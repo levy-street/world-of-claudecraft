@@ -400,6 +400,7 @@ import { canFlee } from './mob/flee_rules';
 import { forgetLeavingPlayer } from './mob/forget_leaver';
 import { wanderPause } from './mob/idle_rng';
 import { shouldSkipIdleMobTick } from './mob/idle_tick_skip';
+import { mobInspectInfo as mobInspectInfoQuery } from './mob/inspection';
 import * as lifecycle from './mob/lifecycle';
 import { resetEvadingMob as resetEvadingMobFn, updateMob as updateMobFn } from './mob/locomotion';
 import { runMobSwingAffixes } from './mob/mob_swing';
@@ -519,6 +520,7 @@ import {
   completeDisenchantCast as completeDisenchantCastImpl,
   type DisenchantResult,
   disenchantItem as disenchantItemImpl,
+  disenchantResultEvent,
 } from './professions/enchanting';
 import { warnDroppedFarmPlotRows } from './professions/farm_load_report';
 import { farmPlotsSaveFragment, normalizeFarmPlots } from './professions/farm_persist';
@@ -8568,17 +8570,7 @@ export class Sim {
     if (result.casting) return;
     const meta = this.players.get(pid ?? this.primaryId);
     if (meta) meta.lastDisenchantResult = result;
-    this.emit({
-      type: 'disenchantResult',
-      ok: result.ok,
-      itemId: result.itemId,
-      materialItemId: result.materialItemId,
-      count: result.count,
-      secondaryItemId: result.secondaryItemId,
-      secondaryCount: result.secondaryCount,
-      reason: result.reason,
-      pid: meta?.entityId,
-    });
+    this.emit(disenchantResultEvent(result, meta?.entityId));
   }
 
   get lastDisenchantResult(): DisenchantResult | null {
@@ -8657,6 +8649,11 @@ export class Sim {
   // which owns the disclosure-safe gate and the admission-derived denial.
   corpseHarvestInfo(mobId: number, pid?: number): CorpseHarvestInfo | null {
     return corpseHarvestInfoQuery(this.ctx, mobId, pid);
+  }
+
+  // The mob inspect window's live stat read: a thin delegate (mob/inspection.ts).
+  mobInspectInfo(mobId: number, pid?: number): ReturnType<typeof mobInspectInfoQuery> {
+    return mobInspectInfoQuery(this.ctx, mobId, pid);
   }
 
   pickUpObject(objId: number, pid?: number): boolean {

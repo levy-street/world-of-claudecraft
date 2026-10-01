@@ -13,33 +13,37 @@ import { t } from '../i18n';
 import { isControllableOwnedPet, isOwnBuddy } from '../pet_entity';
 
 /** Which menu the target frame opens for `target`, or null for a target that
- *  has no menu at all (a hostile mob with no party to mark it for, a corpse,
- *  yourself, someone else's follower).
+ *  has no menu at all (an NPC, yourself, someone else's follower).
  *
  *  - `player`: another player -> the social/party menu.
  *  - `pet`: your own commandable pet -> the pet menu (rename/revive/abandon).
  *  - `buddy`: your own cosmetic buddy -> the buddy menu (autoloot). A buddy
  *    takes no pet commands at all, which is why isControllableOwnedPet
  *    excludes it and this is a separate arm rather than a row over there.
- *  - `marker`: a LIVE WILD hostile mob while you are in a party -> the
- *    raid-marker menu. Mirrors Sim.setMarker's own markable criteria so the
- *    menu never opens where every row would be a no-op.
+ *  - `mob`: any UNOWNED mob, dead or alive, in a party or not -> the mob menu
+ *    (hud/mob_inspect): Inspect, plus the raid-marker rows when
+ *    isRaidMarkable allows them.
  *
  *  Order matters: the pet and buddy arms are both "an owned mob of mine" and
- *  the marker arm excludes owned mobs outright (ownerId === null), so no
- *  target can match two arms. */
+ *  the mob arm excludes owned mobs outright (ownerId === null), so no target
+ *  can match two arms. */
 export function targetFrameMenuKind(
   target: Entity,
   viewerId: number,
-  inParty: boolean,
-): 'player' | 'pet' | 'buddy' | 'marker' | null {
+): 'player' | 'pet' | 'buddy' | 'mob' | null {
   if (target.kind === 'player') return target.id === viewerId ? null : 'player';
   if (isControllableOwnedPet(target, viewerId)) return 'pet';
   if (isOwnBuddy(target, viewerId)) return 'buddy';
-  if (target.kind === 'mob' && !target.dead && target.hostile && target.ownerId === null) {
-    return inParty ? 'marker' : null;
-  }
-  return null;
+  return target.kind === 'mob' && target.ownerId === null ? 'mob' : null;
+}
+
+/** Whether the mob menu offers raid markers: a LIVE WILD hostile mob while you
+ *  are in a party. Mirrors Sim.setMarker's own markable criteria so no marker
+ *  row ever appears where picking it would be a no-op. */
+export function isRaidMarkable(target: Entity, inParty: boolean): boolean {
+  return (
+    inParty && target.kind === 'mob' && !target.dead && target.hostile && target.ownerId === null
+  );
 }
 
 /** Rename, the autoloot errand and Cancel. `armed` is the owner's CURRENT

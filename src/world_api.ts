@@ -425,6 +425,7 @@ export type {
   CivicServiceKind,
   CivicServicePlacement,
   CorpseHarvestInfo,
+  MobInspectInfo,
   WorldInteractionOutcome,
 } from './world_api/interaction';
 export type { LanceGuidanceView, LanceTrialView } from './world_api/lance_trial';
@@ -1009,6 +1010,10 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // The mob inspect window's live stat read (IWorldInteraction.mobInspectInfo):
+  // a correlated, non-mutating read (`{id, rid}` in, `{t:'mobInspectInfo', id,
+  // rid, info}` out), the sibling of inspectCorpseHarvest.
+  'inspectMob',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch

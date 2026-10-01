@@ -554,7 +554,10 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED by the mob inspect window: the raid marker menu moved out to
+    // hud/mob_inspect/mob_target_menu_controller.ts (which also carries the
+    // Inspect row), paying for the window's wiring. wc -l, exact count.
+    ceiling: 17722,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1318,7 +1321,10 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // LOWERED by the mob inspect window: the disenchantResult event assembly moved beside
+    // its result type (professions/enchanting.ts), paying for the mobInspectInfo delegate.
+    // wc -l, exact count.
+    ceiling: 11406,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

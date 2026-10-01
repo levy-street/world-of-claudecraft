@@ -607,8 +607,9 @@ same file), and each module's header carries its own contract.
   is the button; a nested control is the axe nested-interactive violation).
 - **hud/target_frame_menu.ts**: the pure half of the target frame's right-click menu.
   `targetFrameMenuKind` is the ONE place that decides which menu a target opens (another
-  player, your own pet, your own cosmetic buddy, or a markable wild hostile), and
-  `buddyMenuHtml` builds the buddy menu's rows; `hud.ts` keeps only the openers, which
+  player, your own pet, your own cosmetic buddy, or any unowned mob, whose menu is
+  `hud/mob_inspect/`), `isRaidMarkable` decides whether that mob menu carries the raid-marker
+  rows, and `buddyMenuHtml` builds the buddy menu's rows; `hud.ts` keeps only the openers, which
   place the popup and bind its rows. A buddy is deliberately NOT a pet here: it takes no
   pet command, so `isControllableOwnedPet` excludes it and `isOwnBuddy` (`pet_entity.ts`)
   routes it to its own one-row menu (autoloot).

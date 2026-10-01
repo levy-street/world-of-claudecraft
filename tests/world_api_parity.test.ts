@@ -201,6 +201,7 @@ export const IWORLD_MEMBERS = [
   { name: 'autoLoot', kind: 'method' },
   { name: 'harvestCorpse', kind: 'method' },
   { name: 'corpseHarvestInfo', kind: 'method' }, // read-returning
+  { name: 'mobInspectInfo', kind: 'method' }, // read-returning
   { name: 'submitLootRoll', kind: 'method' },
   { name: 'activeLootRolls', kind: 'method' }, // read-returning (2/6)
   { name: 'lootRollGroupStatus', kind: 'method' }, // read-returning
@@ -1031,9 +1032,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // Plus the mob inspect window's live stat read (mobInspectInfo, a
+    // read-returning method): 472/140/332.
+    expect(IWORLD_MEMBERS.length).toBe(472);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(332);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1314,6 +1317,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'marketSellPriceCheck',
       'marketSweep',
       'marketSweepQuote',
+      'mobInspectInfo',
       'mountLessonActive',
       'mountRaceCancel',
       'mountRaceStart',
@@ -1847,6 +1851,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'marketSellPriceCheck',
       'marketSweep',
       'marketSweepQuote',
+      'mobInspectInfo',
       'mountLessonActive',
       'mountRaceCancel',
       'mountRaceStart',
@@ -2160,6 +2165,7 @@ const FACET_INTERACTION = [
   'lootCorpse',
   'harvestCorpse',
   'corpseHarvestInfo',
+  'mobInspectInfo',
   'pickUpObject',
   'townFocus',
   'townFocusPending',
@@ -2887,8 +2893,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // Plus the mob inspect window's live stat read (mobInspectInfo, a
+    // read-returning method).
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);
