@@ -105,9 +105,12 @@ payoff lands only on a finish, inside the daily window.
 - Finish (`grantDelveClearTo` then `grantDescentFinish`): the shipped clear payout
   plus banked elite Marks and Votive or Omen finish Marks (inside the window, the
   `delveBonusMarksFor` rule), and the finish XP and copper multipliers.
-- Wipe or abandon (`settleDescentForPlayer`): banked elite Marks pay only inside
+- Wipe, abandon or an idle-out (`settleDescentForPlayer`, also run by
+  `freeDelveRun` for anyone never settled): banked elite Marks pay only inside
   the window and spend one window slot, so an abandon loop never out-earns
-  finishing. Every player settles once (`DelveRun.settled`).
+  finishing. Elite Marks pay once (`DelveRun.settled`) and the finish extras pay
+  once (`DelveRun.finished`), so a player who abandons and later returns to
+  finish still collects the rest of their finish.
 
 ## 6. The unlock ladder
 
@@ -139,6 +142,9 @@ Space: a slot holds two **bays**. `DelveRun.modules` is the physical bay chain
 (`delveBayWindow`): the current floor's module in bay `floorIndex % 2` and the
 next floor's module pre-staged in the other bay, so its interior and colliders
 exist before the party arrives; the bay just left is re-staged on every descent.
+Stacked positions sit a fixed pitch apart (`delveModulePitch`: the deepest
+module's footprint plus the gap), so re-staging one bay never moves the other
+even though Drowned Litany rooms differ in depth.
 The renderer's per-position interior cache rebuilds a bay whose module changes,
 so no renderer change was needed. `stageDelveFloors` stages an exact chain for
 tests and dev tooling.
