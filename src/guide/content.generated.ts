@@ -6059,14 +6059,14 @@ export const GUIDE_DEEDS: GuideDeed[] = [
   },
   {
     "id": "dlv_elite_castellan",
-    "name": "The Castellan Falls",
+    "name": "The Castellan Unseated",
     "category": "delve",
     "renown": 10,
     "feat": false
   },
   {
     "id": "dlv_elite_hierophant",
-    "name": "No More Names",
+    "name": "Gravecall Silenced",
     "category": "delve",
     "renown": 10,
     "feat": false
