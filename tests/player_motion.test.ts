@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isBlocked, moverHeight, resolveMovement } from '../src/sim/colliders';
 import { mountMoveSpeedPct } from '../src/sim/content/mounts';
 import { BUILTIN_WORLD, DELVES, DUNGEON_FLOOR_Y } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import {
   clampDelveDoorSolids,
   clampDelveModuleBounds,
@@ -278,8 +279,7 @@ describe('player motion kernel parity with the live Sim', () => {
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.player.id);
     if (!run) throw new Error('delve run did not spawn');
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     // Freeze the room's plates pre-triggered so the door the test approaches
     // stays closed regardless of where the walked path happens to cross them.

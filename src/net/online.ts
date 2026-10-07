@@ -1,6 +1,9 @@
+import type { DescentUnlockId } from '../sim/content/delves/votives';
+import { descentUnlocksFor } from '../sim/delves/votive_core';
 import type { MaterialComposition } from '../sim/material_sources';
 import type { MaterialStackSelection } from '../sim/material_stack_selection';
 import { resolveInitialActionBarLayout } from './action_bar_restore';
+import { nextLockpickState } from './delve_mirror';
 import { materialStorageTransferPayload } from './material_storage_command';
 import { decodeWeeklyRewardInfo, sendWeekly, type WeeklyRewardInfo } from './weekly_rewards_wire';
 
@@ -1478,6 +1481,10 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // delveShopOffers can resolve the shop lock badge client-side.
   delveClears: Record<string, number> = {};
   delveDaily: DelveDailyInfo = { date: '', firstClearXp: [], markClears: 0 };
+  delveDeepest = 0; // the descent's deepest-run mirror (self-wire `ddeep`)
+  get delveUnlocks(): DescentUnlockId[] {
+    return descentUnlocksFor({ delveDeepest: this.delveDeepest, delveClears: this.delveClears });
+  }
   // Gathering profession proficiency (the GATHERING_PROFESSION_IDS roster),
   // the real read surface for #1119; mirrored from the `prof` wire delta below.
   // Crafting/secondary professions still contribute nothing until later
@@ -3270,6 +3277,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
       if (s.dcomp !== undefined) this.companionUpgrades = s.dcomp ?? {};
       if (s.dclears !== undefined) this.delveClears = s.dclears ?? {};
       if (s.delveDaily !== undefined) this.delveDaily = s.delveDaily;
+      if (s.ddeep !== undefined) this.delveDeepest = s.ddeep ?? 0;
       if (s.tfocus !== undefined) this.townFocus = s.tfocus ?? {};
       // mst -> activeMobileStationCrafts: a comma-joined nullable scalar, so
       // the delta's explicit null (every station expired, out of range, or
@@ -5088,40 +5096,19 @@ export class ClientWorld extends ReconWireState implements IWorld {
   delveRiteChoose(intensity: RiteIntensity): void {
     this.cmd({ cmd: 'delve_rite_choose', intensity });
   }
-  // Mirror the authoritative lockpick lifecycle into lockpickState. The events
-  // still flow to the HUD (drainEvents) for transient feedback (juice/sounds).
+  // The lockpick mirror lives in delve_mirror.ts (monolith ratchet).
   private applyLockpickEvent(ev: SimEvent): void {
-    if (ev.type === 'lockpickSession') {
-      this.lockpickState = {
-        sessionId: ev.sessionId,
-        objectId: ev.objectId,
-        w: ev.w,
-        h: ev.h,
-        col: ev.col,
-        row: ev.row,
-        page: ev.page,
-        pageCount: ev.pageCount,
-        tries: ev.tries,
-        triesTotal: ev.triesTotal,
-        lootTier: ev.lootTier,
-        allowed: ev.allowed,
-        visible: ev.visible,
-        stepTimeoutMs: ev.stepTimeoutMs,
-      };
-    } else if (ev.type === 'lockpickStep') {
-      const s = this.lockpickState;
-      if (s && s.sessionId === ev.sessionId) {
-        s.col = ev.col;
-        s.row = ev.row;
-        s.page = ev.page;
-        s.pageCount = ev.pageCount;
-        s.tries = ev.tries;
-        s.triesTotal = ev.triesTotal;
-        s.visible = ev.visible;
-      }
-    } else if (ev.type === 'lockpickEnd') {
-      if (this.lockpickState?.sessionId === ev.sessionId) this.lockpickState = null;
-    }
+    this.lockpickState = nextLockpickState(this.lockpickState, ev);
+  }
+  // The descent (docs/prd/delves-roguelike.md): Votive, Rekindle and shrine picks.
+  delveVotivePick(votiveId: string): void {
+    this.cmd({ cmd: 'delve_votive_pick', votiveId });
+  }
+  delveVotiveReroll(): void {
+    this.cmd({ cmd: 'delve_votive_reroll' });
+  }
+  delveShrineChoose(choiceId: string): void {
+    this.cmd({ cmd: 'delve_shrine_choose', choiceId });
   }
   // --- IWorldProgressionXp: lifetime-XP leaderboard (REST GET, no wire command) +
   // the opt-in prestige action (cmd 'prestige'). The XP/milestone reads ride the

@@ -30,13 +30,17 @@ import { PLAYER_START } from '../src/sim/data';
 import type { InvSlot } from '../src/sim/types';
 import { CalendarWindow, type CalendarWindowDeps } from '../src/ui/calendar_window';
 import { CardDuelWindow, type CardDuelWindowDeps } from '../src/ui/card_duel_window';
-import { DelveTrackerController } from '../src/ui/hud/delve/delve_tracker_controller';
+import {
+  DelveTrackerController,
+  type DelveTrackerWorld,
+} from '../src/ui/hud/delve/delve_tracker_controller';
 import { LockpickWindow } from '../src/ui/hud/delve/lockpick_window';
 import { ensureLocaleLoaded, setLanguage, type TranslationKey, t } from '../src/ui/i18n';
 import { MailboxWindow, type MailboxWindowDeps } from '../src/ui/mailbox_window';
 import { SocialWindow, type SocialWindowDeps } from '../src/ui/social_window';
 import { TutorialOverlay } from '../src/ui/tutorial';
 import type { DelveRunInfo, IWorld, LockpickView } from '../src/world_api';
+import { DESCENT_RUN_DEFAULTS } from './helpers/delve_run_info';
 
 // A real locale, not the dev pseudo one: the pseudo-locale is a transform of
 // English and would still pass a test that never re-resolved anything.
@@ -517,6 +521,7 @@ function delveRun(): DelveRunInfo {
     exitPortalOpen: false,
     bountiful: false,
     rite: null,
+    ...DESCENT_RUN_DEFAULTS,
   } as unknown as DelveRunInfo;
 }
 
@@ -524,10 +529,7 @@ describe('#2529 delve tracker: the fan-out arm was present but inert', () => {
   it('ignores a plain update() after a language switch and repaints on relocalize()', () => {
     const heading = bilingual('delveUi.tracker.title');
     const element = mount('delve-tracker', 'block');
-    const world = { delveRun: delveRun(), delveMarks: 3 } as Pick<
-      IWorld,
-      'delveRun' | 'delveMarks'
-    >;
+    const world = { delveRun: delveRun(), delveMarks: 3 } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element,
       world: () => world,
@@ -535,6 +537,7 @@ describe('#2529 delve tracker: the fan-out arm was present but inert', () => {
       mobName: () => 'Deacon Vandric',
       attachTooltip: () => {},
       closeRitePanel: () => {},
+      confirmDialog: () => {},
     });
     controller.update();
     const title = (): string => element.querySelector('.dt-header')?.textContent?.trim() ?? '';
@@ -563,11 +566,12 @@ describe('#2529 delve tracker: the fan-out arm was present but inert', () => {
     const closeRitePanel = vi.fn();
     const controller = new DelveTrackerController({
       element,
-      world: () => ({ delveRun: null, delveMarks: 0 }) as Pick<IWorld, 'delveRun' | 'delveMarks'>,
+      world: () => ({ delveRun: null, delveMarks: 0 }) as DelveTrackerWorld,
       delveName: () => 'Collapsed Reliquary',
       mobName: () => 'Deacon Vandric',
       attachTooltip: () => {},
       closeRitePanel,
+      confirmDialog: () => {},
     });
     setLanguage(OTHER);
     controller.relocalize();

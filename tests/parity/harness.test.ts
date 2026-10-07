@@ -237,6 +237,8 @@ describe('exclude lists are pinned and real (anti-loosening guard)', () => {
       'bankWireRev',
       'characterId',
       'craftThrottle',
+      // The descent's live boon pointer + derived cache (justified in trace.ts).
+      'delveBoons',
       // Session-only withered-then-ready correction bookkeeping
       // (farm_ready.ts): derived from sampled inputs, justified in trace.ts.
       'farmWitheredAnnounced',

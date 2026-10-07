@@ -1,5 +1,10 @@
 # PRD — Delve System (Replayable Instanced PvE)
 
+> **Superseded in part by `docs/prd/delves-roguelike.md`** (the roguelike descent):
+> the run structure (module picking, the two-death rule, the reward flow) now
+> follows that PRD. This document still owns the spatial band, pet stow,
+> companions, the finales and the Marks shop.
+
 | | |
 |---|---|
 | **Status** | Approved / Ready to implement |

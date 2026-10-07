@@ -154,6 +154,7 @@ import { ensureWarriorStance } from './combat/warrior_stances';
 // moved to social/fiesta.ts with that logic; sim.ts keeps only the type used by
 // the PlayerMeta interface + the power-up catalog the fiestaMatchInfo accessor reads.
 import { type AugmentSpecial, type AugmentTier, POWERUPS_BY_ID } from './content/augments';
+import type { DescentUnlockId } from './content/delves/votives';
 import { farmCropTier } from './content/farm_crops';
 import {
   FARM_BED_IDS,
@@ -235,8 +236,10 @@ import {
 } from './deeds';
 import { restoreBookOfDeeds, runBookOfDeedsJoinRetro } from './deeds_restore';
 import * as companionMod from './delves/companion';
+import * as descentMod from './delves/descent';
 import * as lockpickMod from './delves/lockpick_controller';
 import * as runsMod from './delves/runs';
+import { delveBoonMods } from './delves/votive_core';
 import { CASCADE_SCENARIO } from './dev/cascade_playtest';
 import { DEV_SANDBOX_CFG, DEV_SANDBOX_CLASSES } from './dev/dev_sandbox_config';
 import { despawnMobsForDev } from './dev_commands';
@@ -850,6 +853,7 @@ import {
   type DamageEventKind,
   DELVE_COMPANION_HEAL_INTERVAL,
   type DeedStats,
+  type DelveBoonState,
   type DelveDef,
   type DelveModuleDef,
   type DelveRun,
@@ -1751,6 +1755,10 @@ export interface PlayerMeta extends worldQuestState.WorldQuestPlayerState {
   companionUpgrades: Record<string, number>;
   delveLoreUnlocked: Set<string>;
   delveDaily: { date: string; firstClearXp: Set<string>; markClears: number };
+  // The descent: most floors cleared in one run (persisted, the unlock ladder reads
+  // it) and the live run's Votives (in-memory pointer into DelveRun.boons).
+  delveDeepest: number;
+  delveBoons: DelveBoonState | null;
   // Persistent town focus allocation (#1143): component type -> points spent.
   // Set only while standing in a town hub; adds a bonus to that component's
   // #1142 harvest yield, on top of the universal baseline, never below it.
@@ -2444,40 +2452,8 @@ export class Sim {
       }
     }
 
-    for (const delve of DELVE_LIST) {
-      for (let i = 0; i < DELVE_SLOT_COUNT; i++) {
-        const origin = delveOrigin(delve.index, i);
-        this.delveRuns.push({
-          delveId: delve.id,
-          slot: i,
-          partyKey: null,
-          seed: 0,
-          tierId: 'normal',
-          affixes: [],
-          modules: [],
-          moduleIndex: 0,
-          origin: { x: origin.x, z: origin.z },
-          mobIds: [],
-          objectIds: [],
-          objective: { kind: delve.objective, counts: [0], complete: false },
-          completed: false,
-          emptyFor: 0,
-          deathsThisRun: {},
-          objectState: {},
-          raiseDeadChannel: null,
-          restlessPending: [],
-          badAirTimer: 0,
-          blackwaterTimer: 0,
-          companionBarks: [],
-          companionReviveUsed: false,
-          exitPortalOpen: false,
-          bountiful: false,
-          rewardChestId: null,
-          surfaceExitId: null,
-          lockpick: null,
-        });
-      }
-    }
+    // The delve run pool: DELVE_SLOT_COUNT free slots per delve (delves/runs.ts).
+    this.delveRuns.push(...runsMod.createDelveRunPool());
 
     // Procedural rift instance pool (empty until a portal is entered).
     for (let i = 0; i < RIFT_SLOT_COUNT; i++) {
@@ -2910,6 +2886,8 @@ export class Sim {
       companionUpgrades: {},
       delveLoreUnlocked: new Set(),
       delveDaily: { date: '', firstClearXp: new Set(), markClears: 0 },
+      delveDeepest: 0,
+      delveBoons: null,
       townFocus: {},
       heroicDaily: { date: '', marked: new Set() },
       wyrmfallDaily: { date: '', sources: new Set() },
@@ -3344,6 +3322,7 @@ export class Sim {
       meta.delveMarks = s.delveMarks ?? 0;
       meta.delveClears = { ...(s.delveClears ?? {}) };
       meta.companionUpgrades = { ...(s.companionUpgrades ?? {}) };
+      meta.delveDeepest = runsMod.sanitizeDelveDeepest(s.delveDeepest);
       loadGatheringSettings(meta, s, this.time);
       // Intentional Gathering PR4: absent/undefined stays absent (no goal); a
       // valid saved goal is restored verbatim; a malformed one loads the
@@ -4023,6 +4002,7 @@ export class Sim {
         markClears: meta.delveDaily.markClears,
       },
       heroicDaily: { date: meta.heroicDaily.date, marked: [...meta.heroicDaily.marked] },
+      ...(meta.delveDeepest > 0 ? { delveDeepest: meta.delveDeepest } : {}),
       // Masterwrought materials: zero-default omission (the honor idiom), so
       // a character the faucets never paid serializes byte-identically to a
       // pre-materials save.
@@ -9795,7 +9775,8 @@ export class Sim {
   // augments folded in. Every stat/ability/threat recompute reads through this,
   // so augments persist through aura procs, gear swaps, and respawns.
   playerMods(meta: PlayerMeta): TalentModifiers {
-    return meta.fiestaMods ?? meta.talentMods;
+    if (meta.fiestaMods) return meta.fiestaMods;
+    return meta.delveBoons ? delveBoonMods(meta.talentMods, meta.delveBoons) : meta.talentMods;
   }
 
   // -------------------------------------------------------------------------
@@ -10926,10 +10907,6 @@ export class Sim {
     runsMod.refreshDelveDaily(this.ctx, meta);
   }
 
-  private pickDelveModules(delve: DelveDef, seed: number, tierId: string): string[] {
-    return runsMod.pickDelveModules(delve, seed, tierId);
-  }
-
   private stowPetForDelve(pid: number): void {
     petCommands.stowPetForDelve(this.ctx, pid);
   }
@@ -11180,6 +11157,19 @@ export class Sim {
   /** The Drowned Litany finale: lock in the chosen rite difficulty (offline). */
   delveRiteChoose(intensity: RiteIntensity, pid?: number): void {
     runsMod.delveRiteChoose(this.ctx, intensity, pid);
+  }
+
+  // The descent's commands (delves/descent.ts).
+  delveVotivePick(votiveId: string, pid?: number): void {
+    descentMod.delveVotivePick(this.ctx, votiveId, pid);
+  }
+
+  delveVotiveReroll(pid?: number): void {
+    descentMod.delveVotiveReroll(this.ctx, pid);
+  }
+
+  delveShrineChoose(choiceId: string, pid?: number): void {
+    descentMod.delveShrineChoose(this.ctx, choiceId, pid);
   }
 
   /** Read-only projection of the active lockpick attempt for IWorld (offline). */
@@ -11618,6 +11608,15 @@ export class Sim {
 
   get delveDaily(): { date: string; firstClearXp: string[]; markClears: number } {
     return this.delveDailyWire(this.primaryId);
+  }
+
+  get delveDeepest(): number {
+    return this.players.get(this.primaryId)?.delveDeepest ?? 0;
+  }
+
+  get delveUnlocks(): DescentUnlockId[] {
+    const meta = this.players.get(this.primaryId);
+    return meta ? descentMod.delveUnlocksForMeta(meta) : [];
   }
 
   // Gathering profession proficiency; crafting/secondary professions still

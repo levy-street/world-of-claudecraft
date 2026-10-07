@@ -164,6 +164,7 @@ export function entityDisplayName(entity: Entity): string {
     if (forgeLabel) return forgeLabel;
     if (entity.templateId === 'north_watch_cannon' || entity.templateId === 'last_keep_cannon')
       return vehicleStationDisplayName(entity.templateId);
+    if (entity.templateId === 'delve_descent_shrine') return t('delveUi.descent.shrineName');
   }
   if (entity.kind === 'mob') {
     return entity.ownerId !== null && !isNecromancyUndead(entity)

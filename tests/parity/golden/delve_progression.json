@@ -173,8 +173,8 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 1032,
-      "state": "a6ae2b8c",
-      "events": "0a737b49",
+      "state": "ee999944",
+      "events": "ac79ea91",
       "rng": {
         "draws": 1,
         "digest": "38457ea8"
@@ -184,7 +184,7 @@
       "tick": 7,
       "time": 0.35,
       "nextId": 1032,
-      "state": "34ba8e79",
+      "state": "a2e870eb",
       "events": "741638a5",
       "rng": {
         "draws": 3,
@@ -215,7 +215,10 @@
           "bgRating": 1500,
           "cls": "warrior",
           "companionUpgrades": {},
-          "counters": {},
+          "copper": 7,
+          "counters": {
+            "xpGained": 50
+          },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
@@ -240,6 +243,7 @@
           ],
           "delveClears": {},
           "delveDaily": {},
+          "delveDeepest": 1,
           "entityId": 1003,
           "equipment": {
             "chest": "recruit_tunic",
@@ -261,7 +265,7 @@
               "itemId": "baked_bread"
             }
           ],
-          "lifetimeXp": 11200,
+          "lifetimeXp": 11250,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {},
           "recipesGrandfathered": true,
@@ -279,7 +283,8 @@
           },
           "vaultAttemptDurable": true,
           "worldQuestReplacements": {},
-          "wyrmfallDaily": {}
+          "wyrmfallDaily": {},
+          "xp": 50
         }
       ],
       "entities": [
@@ -306,12 +311,12 @@
           "dodgeChance": 0.063,
           "fiveSecondRule": 99.35,
           "healPower": 5,
-          "hp": 50000,
+          "hp": 328,
           "id": 1003,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 328,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "eastbrook_buckler",
@@ -351,7 +356,7 @@
       "tick": 7,
       "time": 0.35,
       "nextId": 1032,
-      "state": "6b8cd04c",
+      "state": "fd3e1020",
       "events": "7b005017",
       "rng": {
         "draws": 3,
@@ -385,7 +390,9 @@
             "companion_tessa": 2
           },
           "copper": 100000,
-          "counters": {},
+          "counters": {
+            "xpGained": 50
+          },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
@@ -413,6 +420,7 @@
           "delveDaily": {
             "date": "2099-06-25"
           },
+          "delveDeepest": 1,
           "delveMarks": 89,
           "entityId": 1003,
           "equipment": {
@@ -436,7 +444,7 @@
               "itemId": "baked_bread"
             }
           ],
-          "lifetimeXp": 11200,
+          "lifetimeXp": 11250,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {},
           "recipesGrandfathered": true,
@@ -454,7 +462,8 @@
           },
           "vaultAttemptDurable": true,
           "worldQuestReplacements": {},
-          "wyrmfallDaily": {}
+          "wyrmfallDaily": {},
+          "xp": 50
         }
       ],
       "entities": [
@@ -526,7 +535,7 @@
       "tick": 9,
       "time": 0.45,
       "nextId": 1032,
-      "state": "a95e4bc5",
+      "state": "ccc1524d",
       "events": "741638a5",
       "rng": {
         "draws": 3,
@@ -560,7 +569,9 @@
             "companion_tessa": 2
           },
           "copper": 100000,
-          "counters": {},
+          "counters": {
+            "xpGained": 50
+          },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
@@ -588,6 +599,7 @@
           "delveDaily": {
             "date": "2099-06-25"
           },
+          "delveDeepest": 1,
           "delveMarks": 89,
           "entityId": 1003,
           "equipment": {
@@ -611,7 +623,7 @@
               "itemId": "baked_bread"
             }
           ],
-          "lifetimeXp": 11200,
+          "lifetimeXp": 11250,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {},
           "recipesGrandfathered": true,
@@ -630,7 +642,8 @@
           "vaultAttemptDurable": true,
           "worldQuestCycle": "wq1_26596",
           "worldQuestReplacements": {},
-          "wyrmfallDaily": {}
+          "wyrmfallDaily": {},
+          "xp": 50
         }
       ],
       "entities": [

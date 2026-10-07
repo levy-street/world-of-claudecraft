@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DELVES, MOBS } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { initDrownedLitanyBossState } from '../src/sim/delves/drowned_litany_boss';
 import { Sim } from '../src/sim/sim';
 import { terrainHeight } from '../src/sim/world';
@@ -43,8 +44,7 @@ function enterLitanyFinale(sim: Sim, tier: 'normal' | 'heroic' = 'normal') {
   // We use delveRunForPlayer to get the authoritative run object.
   const run: any = sim.delveRunForPlayer(sim.playerId);
   if (!run) return null;
-  run.modules = [delve.finaleModuleId];
-  run.moduleIndex = 0;
+  stageDelveFloors(run, [delve.finaleModuleId]);
   run.mobIds = [];
   run.objectIds = [];
   run.objectState = {};

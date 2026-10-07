@@ -4644,6 +4644,12 @@ const MOB_KEYS: Record<string, string> = {
   reliquary_funeral_ringer: 'delve_skel_ringer',
   reliquary_gravecall_acolyte: 'delve_mob_acolyte',
   reliquary_saintless_effigy: 'delve_skel_effigy',
+  // Descent elites reuse their family's rig; the template's scale and colour
+  // tint set them apart (no new GLB, no new GPU producer).
+  reliquary_ossuary_castellan: 'delve_skel_effigy',
+  reliquary_gravecall_hierophant: 'delve_mob_acolyte',
+  litany_silt_colossus: 'mob_ogre',
+  litany_drowned_precentor: 'delve_mob_acolyte',
   deacon_varric: 'delve_skel_varric',
   fallen_captain_aldren: 'skel_warrior',
   corrupted_priest_malric: 'skel_necromancer',

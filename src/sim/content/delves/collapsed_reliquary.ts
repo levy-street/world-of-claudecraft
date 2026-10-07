@@ -1,4 +1,5 @@
 import type { DelveDef, DelveModuleDef } from '../../types';
+import { DESCENT_FLOOR_SCHEDULE } from './escalation';
 
 // Ossuary: Wraiths rush in from afar (high aggroRadius), Ringers pulse AoE.
 // Kill wraiths first to avoid corrode stacking while managing Ringer chimes.
@@ -110,6 +111,8 @@ export const COLLAPSED_RELIQUARY_DELVE: DelveDef = {
   modules: ['reliquary_sunken_ossuary', 'reliquary_bell_niche', 'reliquary_saintless_hall'],
   moduleCount: [3, 3],
   finaleModuleId: 'reliquary_finale',
+  floorSchedule: DESCENT_FLOOR_SCHEDULE,
+  elitePool: ['reliquary_ossuary_castellan', 'reliquary_gravecall_hierophant'],
   bosses: ['deacon_varric'],
   objective: 'kill_boss',
   boardNpcId: 'brother_halven',

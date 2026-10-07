@@ -25,6 +25,7 @@
 
 import { ABILITIES, DELVES, GROUP_XP_BONUS, ITEMS, MOBS } from '../data';
 import * as deedsMod from '../deeds';
+import { applyDelveLeech } from '../delves/descent';
 import { recalcPlayerStats } from '../entity';
 import { DAMAGE_IDLE_DESPAWN_MOB_IDS, DAMAGE_IDLE_DESPAWN_SECONDS } from '../entity_roster';
 import { weaponHand } from '../equipment_rules';
@@ -830,6 +831,9 @@ export function dealDamage(
       ctx.emit({ type: 'heal', targetId: sourcePlayer.id, amount: heal });
     }
   }
+  // Descent Votive lifesteal (Ember Tithe, delves/descent.ts): a no-op unless
+  // the attacking player holds a leech Votive in a live descent.
+  if (sourcePlayer && amount > 0) applyDelveLeech(ctx, sourcePlayer, target, amount);
   if (
     guardianWardRestore === 0 &&
     match?.fiesta &&

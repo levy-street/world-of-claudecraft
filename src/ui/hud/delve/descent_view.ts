@@ -1,0 +1,424 @@
+// Pure view core for the roguelike descent HUD (docs/prd/delves-roguelike.md):
+// the Votive and shrine picker, the tracker's descent block, the board's descent
+// summary and unlock ladder, and the chat lines for the descent's sim events.
+// DOM-free and Three-free (registered in UI_PURE_CORES), so every string and
+// decision here is unit-testable; the painters in votive_picker_controller.ts,
+// delve_tracker_controller.ts and delve_board_controller.ts only write it out.
+//
+// Every visible string comes from a delveUi.descent.* t() key; the sim sends ids.
+
+import {
+  DELVE_SHRINE_REST,
+  DELVE_VOTIVES,
+  DESCENT_UNLOCKS,
+  type DescentUnlockId,
+} from '../../../sim/content/delves/votives';
+import type {
+  DelveDef,
+  DelveFloorKind,
+  DelveVotiveTier,
+  DelveVow,
+  SimEvent,
+} from '../../../sim/types';
+import type { DelveRunInfo } from '../../../world_api';
+import { formatMoney, formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
+
+const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
+
+/** The Fiesta card family's tier classes, reused so a Votive card reads as the
+ * same kind of pick-one-of-three choice (tallow, beeswax, hallowed escalate). */
+export const VOTIVE_CARD_CLASS: Record<DelveVotiveTier, 'silver' | 'gold' | 'prismatic'> = {
+  tallow: 'silver',
+  beeswax: 'gold',
+  hallowed: 'prismatic',
+};
+
+/** The Fiesta category colour each Vow borrows (offense, defense, sustain). */
+export const VOW_CATEGORY: Record<DelveVow, 'offense' | 'defense' | 'sustain'> = {
+  ember: 'offense',
+  ward: 'defense',
+  grace: 'sustain',
+};
+
+export function votiveName(id: string): string {
+  return tOptional(`delveUi.descent.votive.${id}.name`) ?? id;
+}
+export function votiveDescription(id: string): string {
+  return tOptional(`delveUi.descent.votive.${id}.desc`) ?? '';
+}
+export function omenName(id: string): string {
+  return tOptional(`delveUi.descent.omen.${id}.name`) ?? id;
+}
+export function omenDescription(id: string): string {
+  return tOptional(`delveUi.descent.omen.${id}.desc`) ?? '';
+}
+export function resonanceName(vow: DelveVow): string {
+  return tOptional(`delveUi.descent.resonance.${vow}.name`) ?? vow;
+}
+export function resonanceDescription(vow: DelveVow): string {
+  return tOptional(`delveUi.descent.resonance.${vow}.desc`) ?? '';
+}
+export function unlockName(id: string): string {
+  return tOptional(`delveUi.descent.unlock.${id}.name`) ?? id;
+}
+export function unlockDescription(id: string): string {
+  return tOptional(`delveUi.descent.unlock.${id}.desc`) ?? '';
+}
+export function vowLabel(vow: DelveVow): string {
+  return t(`delveUi.descent.vow.${vow}` as TranslationKey);
+}
+export function votiveTierLabel(tier: DelveVotiveTier): string {
+  return t(`delveUi.descent.tier.${tier}` as TranslationKey);
+}
+export function floorKindLabel(kind: DelveFloorKind): string {
+  return t(`delveUi.descent.kind.${kind}` as TranslationKey);
+}
+export function shrineChoiceName(id: string): string {
+  return id === DELVE_SHRINE_REST ? t('delveUi.descent.rest.name') : omenName(id);
+}
+export function shrineChoiceDescription(id: string): string {
+  return id === DELVE_SHRINE_REST ? t('delveUi.descent.rest.desc') : omenDescription(id);
+}
+
+// ----- the picker ----------------------------------------------------------------
+
+export interface DescentCardView {
+  id: string;
+  name: string;
+  description: string;
+  /** The Fiesta card family tier class (silver / gold / prismatic). */
+  cardClass: string;
+  /** The small caption under the description (the Vow, or "Omen"). */
+  chip: string;
+  /** The Fiesta category class the chip borrows its colour from. */
+  chipClass: string;
+  aria: string;
+}
+
+export interface DescentPickerView {
+  kind: 'votive' | 'shrine';
+  title: string;
+  subtitle: string;
+  cards: DescentCardView[];
+  /** "N more offers waiting", or null. */
+  pending: string | null;
+  /** Rekindle button text and label, or null when none are left. */
+  reroll: { label: string; aria: string } | null;
+  /** Changes whenever anything visible changes (the painter repaints on it). */
+  signature: string;
+}
+
+export function votiveCardView(id: string): DescentCardView {
+  const def = DELVE_VOTIVES[id];
+  const tier: DelveVotiveTier = def?.tier ?? 'tallow';
+  const vow: DelveVow = def?.vow ?? 'ember';
+  const name = votiveName(id);
+  const description = votiveDescription(id);
+  return {
+    id,
+    name,
+    description,
+    cardClass: VOTIVE_CARD_CLASS[tier],
+    chip: vowLabel(vow),
+    chipClass: `cat-${VOW_CATEGORY[vow]}`,
+    aria: t('delveUi.descent.cardAria', {
+      name,
+      tier: votiveTierLabel(tier),
+      vow: vowLabel(vow),
+      description,
+    }),
+  };
+}
+
+function shrineCardView(id: string): DescentCardView {
+  const rest = id === DELVE_SHRINE_REST;
+  const name = shrineChoiceName(id);
+  const description = shrineChoiceDescription(id);
+  return {
+    id,
+    name,
+    description,
+    cardClass: rest ? 'silver' : 'prismatic',
+    chip: rest ? floorKindLabel('shrine') : t('delveUi.descent.omenLabel'),
+    chipClass: rest ? 'cat-sustain' : 'cat-offense',
+    aria: t('delveUi.descent.shrineCardAria', { name, description }),
+  };
+}
+
+/** What the picker should show, or null when nothing is on offer. A pending
+ * shrine choice wins over a queued Votive (the shrine is the floor's moment). */
+export function descentPickerView(run: DelveRunInfo | null | undefined): DescentPickerView | null {
+  if (!run) return null;
+  if (run.shrine && run.shrine.length > 0 && !run.shrineUsed) {
+    return {
+      kind: 'shrine',
+      title: t('delveUi.descent.shrineTitle'),
+      subtitle: t('delveUi.descent.shrineSub'),
+      cards: run.shrine.map(shrineCardView),
+      pending: null,
+      reroll: null,
+      signature: `shrine:${run.floorIndex}:${run.shrine.join(',')}`,
+    };
+  }
+  const offer = run.offer;
+  if (!offer || offer.choices.length === 0) return null;
+  return {
+    kind: 'votive',
+    title: t('delveUi.descent.pickTitle'),
+    subtitle: t('delveUi.descent.pickTier', { tier: votiveTierLabel(offer.tier) }),
+    cards: offer.choices.map(votiveCardView),
+    pending:
+      run.offersPending > 0
+        ? t('delveUi.descent.pickPending', { count: num(run.offersPending) })
+        : null,
+    reroll:
+      run.rerolls > 0
+        ? {
+            label: t('delveUi.descent.rekindle'),
+            aria: t('delveUi.descent.rekindleAria', { count: num(run.rerolls) }),
+          }
+        : null,
+    signature: `votive:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}`,
+  };
+}
+
+// ----- the tracker -----------------------------------------------------------------
+
+export interface DescentPathStep {
+  kind: DelveFloorKind;
+  state: 'done' | 'here' | 'ahead';
+  label: string;
+}
+
+export interface DescentTrackerView {
+  floorLine: string;
+  path: DescentPathStep[];
+  pathAria: string;
+  nextLine: string | null;
+  depthLine: string | null;
+  candlesLine: string;
+  allyCandles: string[];
+  eliteMarksLine: string | null;
+  affixesPendingLine: string | null;
+  votives: { id: string; name: string; description: string; vow: DelveVow }[];
+  omen: { name: string; description: string } | null;
+  resonance: { name: string; description: string }[];
+}
+
+export function descentTrackerView(
+  run: DelveRunInfo,
+  allyName: (playerId: number) => string,
+): DescentTrackerView {
+  const total = Math.max(1, run.floorCount);
+  const current = Math.min(total, run.floorIndex + 1);
+  const kind = run.floorKinds[run.floorIndex] ?? 'combat';
+  const nextKind = run.floorKinds[run.floorIndex + 1];
+  const pct = Math.round(run.scalePct * 100);
+  return {
+    floorLine: t('delveUi.descent.floorLine', {
+      current: num(current),
+      total: num(total),
+      kind: floorKindLabel(kind),
+    }),
+    path: run.floorKinds.map((k, i) => ({
+      kind: k,
+      state: i < run.floorIndex ? 'done' : i === run.floorIndex ? 'here' : 'ahead',
+      label: floorKindLabel(k),
+    })),
+    pathAria: t('delveUi.descent.pathAria', { current: num(current), total: num(total) }),
+    nextLine: nextKind ? t('delveUi.descent.next', { kind: floorKindLabel(nextKind) }) : null,
+    depthLine:
+      run.levelBonus > 0 || pct > 0
+        ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct: `${num(pct)}%` })
+        : null,
+    candlesLine: t('delveUi.descent.candles', { count: num(run.candles) }),
+    allyCandles: run.party.map((ally) =>
+      t('delveUi.descent.candlesAlly', { name: allyName(ally.playerId), count: num(ally.candles) }),
+    ),
+    eliteMarksLine:
+      run.eliteMarks > 0 ? t('delveUi.descent.eliteMarks', { count: num(run.eliteMarks) }) : null,
+    affixesPendingLine:
+      run.affixesPending > 0
+        ? t('delveUi.descent.affixesPending', { count: num(run.affixesPending) })
+        : null,
+    votives: run.votives.map((id) => ({
+      id,
+      name: votiveName(id),
+      description: votiveDescription(id),
+      vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
+    })),
+    omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
+    resonance: run.resonance.map((vow) => ({
+      name: resonanceName(vow),
+      description: resonanceDescription(vow),
+    })),
+  };
+}
+
+// ----- the board -----------------------------------------------------------------
+
+export interface DescentUnlockView {
+  id: DescentUnlockId;
+  name: string;
+  description: string;
+  earned: boolean;
+}
+
+export function descentScheduleLine(delve: DelveDef, tierId: string): string {
+  const kinds = delve.floorSchedule[tierId] ?? delve.floorSchedule.normal ?? [];
+  return t('delveUi.descent.board.schedule', {
+    count: num(kinds.length),
+    kinds: kinds.map(floorKindLabel).join(', '),
+  });
+}
+
+export function descentDeepestLine(deepest: number): string {
+  return deepest > 0
+    ? t('delveUi.descent.board.deepest', { count: num(deepest) })
+    : t('delveUi.descent.board.deepestNone');
+}
+
+export function descentUnlockViews(earned: readonly DescentUnlockId[]): DescentUnlockView[] {
+  return DESCENT_UNLOCKS.map((rung) => ({
+    id: rung.id,
+    name: unlockName(rung.id),
+    description: unlockDescription(rung.id),
+    earned: earned.includes(rung.id),
+  }));
+}
+
+// ----- event lines ---------------------------------------------------------------
+
+export interface DescentEventLine {
+  text: string;
+  tone: 'gain' | 'info' | 'warn' | 'loss';
+  /** A centre-screen banner to show alongside, when the moment deserves one. */
+  banner?: string;
+}
+
+export interface DescentEventNames {
+  /** The local player's entity id (self vs ally wording). */
+  me: number;
+  playerName(playerId: number): string;
+  affixName(affixId: string): string;
+}
+
+/** The chat line (and optional banner) for one descent event, or null. */
+export function descentEventLine(ev: SimEvent, names: DescentEventNames): DescentEventLine | null {
+  switch (ev.type) {
+    case 'delveFloorCleared': {
+      if (ev.floorKind === 'shrine') return null;
+      const line = t('delveUi.descent.log.floorCleared', {
+        current: num(ev.floorIndex + 1),
+        xp: num(ev.xp),
+        money: formatMoney(ev.copper),
+      });
+      const elite =
+        ev.eliteMarks > 0
+          ? ` ${t('delveUi.descent.log.eliteBanked', { count: num(ev.eliteMarks) })}`
+          : '';
+      return { text: line + elite, tone: 'gain' };
+    }
+    case 'delveFloorEntered':
+      return {
+        text: '',
+        tone: 'info',
+        banner: t('delveUi.descent.banner.floor', {
+          current: num(ev.floorIndex + 1),
+          kind: floorKindLabel(ev.floorKind),
+        }),
+      };
+    case 'delveVotiveOffer':
+      return { text: '', tone: 'info', banner: t('delveUi.descent.banner.offer') };
+    case 'delveVotiveChosen':
+      return ev.playerId === names.me
+        ? {
+            text: t('delveUi.descent.log.votiveSelf', { name: votiveName(ev.votiveId) }),
+            tone: 'gain',
+          }
+        : {
+            text: t('delveUi.descent.log.votiveAlly', {
+              player: names.playerName(ev.playerId),
+              name: votiveName(ev.votiveId),
+            }),
+            tone: 'info',
+          };
+    case 'delveResonance':
+      return ev.playerId === names.me
+        ? {
+            text: t('delveUi.descent.log.resonanceSelf', {
+              vow: vowLabel(ev.vow),
+              description: resonanceDescription(ev.vow),
+            }),
+            tone: 'gain',
+            banner: t('delveUi.descent.banner.resonance', { vow: vowLabel(ev.vow) }),
+          }
+        : {
+            text: t('delveUi.descent.log.resonanceAlly', {
+              player: names.playerName(ev.playerId),
+              vow: vowLabel(ev.vow),
+            }),
+            tone: 'info',
+          };
+    case 'delveAffixAdded':
+      return {
+        text: t('delveUi.descent.log.affixAdded', { affix: names.affixName(ev.affixId) }),
+        tone: 'warn',
+      };
+    case 'delveCandleSpent':
+      return ev.playerId === names.me
+        ? {
+            text: t('delveUi.descent.log.candleSelf', { count: num(ev.candlesLeft) }),
+            tone: 'loss',
+          }
+        : {
+            text: t('delveUi.descent.log.candleAlly', {
+              name: names.playerName(ev.playerId),
+              count: num(ev.candlesLeft),
+            }),
+            tone: 'warn',
+          };
+    case 'delveShrineChosen': {
+      const self = ev.playerId === names.me;
+      if (ev.choiceId === DELVE_SHRINE_REST) {
+        return self
+          ? { text: t('delveUi.descent.log.restSelf'), tone: 'gain' }
+          : {
+              text: t('delveUi.descent.log.restAlly', { player: names.playerName(ev.playerId) }),
+              tone: 'info',
+            };
+      }
+      return self
+        ? { text: t('delveUi.descent.log.omenSelf', { name: omenName(ev.choiceId) }), tone: 'warn' }
+        : {
+            text: t('delveUi.descent.log.omenAlly', {
+              player: names.playerName(ev.playerId),
+              name: omenName(ev.choiceId),
+            }),
+            tone: 'info',
+          };
+    }
+    case 'delveUnlock':
+      return {
+        text: t('delveUi.descent.log.unlock', {
+          name: unlockName(ev.unlockId),
+          description: unlockDescription(ev.unlockId),
+        }),
+        tone: 'gain',
+        banner: t('delveUi.descent.banner.unlock', { name: unlockName(ev.unlockId) }),
+      };
+    case 'delveSettled':
+      return { text: t('delveUi.descent.log.settled', { count: num(ev.marks) }), tone: 'gain' };
+    case 'delveFailed':
+      if (ev.floorIndex === undefined || !ev.floorCount) return null;
+      return {
+        text: t('delveUi.descent.log.failedOn', {
+          current: num(ev.floorIndex + 1),
+          total: num(ev.floorCount),
+        }),
+        tone: 'loss',
+      };
+    default:
+      return null;
+  }
+}

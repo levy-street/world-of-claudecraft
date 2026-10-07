@@ -265,6 +265,9 @@ export interface CharacterState {
   companionUpgrades?: Record<string, number>;
   delveLoreUnlocked?: string[];
   delveDaily?: { date: string; firstClearXp: string[]; markClears: number };
+  // The descent's deepest single-run clear (floors). Omitted at 0, so a character
+  // that never descended serializes byte-identically to a pre-descent save.
+  delveDeepest?: number;
   heroicDaily?: { date: string; marked: string[] };
   // Masterwrought materials (phase 04): both optional so pre-materials saves
   // load with the fields at their fresh defaults, and both omitted from

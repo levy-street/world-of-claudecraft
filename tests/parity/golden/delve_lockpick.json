@@ -168,7 +168,7 @@
       "tick": 10,
       "time": 0.5,
       "nextId": 1021,
-      "state": "c07cdaa1",
+      "state": "765ffa15",
       "events": "707b6954",
       "rng": {
         "draws": 5,
@@ -179,7 +179,7 @@
       "tick": 20,
       "time": 1,
       "nextId": 1021,
-      "state": "9d9ee190",
+      "state": "2eae82b4",
       "events": "6cb80331",
       "rng": {
         "draws": 5,
@@ -190,7 +190,7 @@
       "tick": 30,
       "time": 1.5,
       "nextId": 1021,
-      "state": "958adcfb",
+      "state": "ba4034d7",
       "events": "67fcaac8",
       "rng": {
         "draws": 8,
@@ -201,8 +201,8 @@
       "tick": 38,
       "time": 1.9,
       "nextId": 1023,
-      "state": "3580c0f4",
-      "events": "641e6918",
+      "state": "5ff3a8a1",
+      "events": "b3caeea1",
       "rng": {
         "draws": 11,
         "digest": "6ae3afff"
@@ -287,6 +287,7 @@
             ],
             "markClears": 1
           },
+          "delveDeepest": 1,
           "delveLoreUnlocked": [
             "eastbrook_ledger"
           ],
@@ -346,13 +347,13 @@
           "dualWielding": true,
           "fiveSecondRule": 100.9,
           "healPower": 6,
-          "hp": 50000,
+          "hp": 245,
           "id": 1003,
           "inCombat": true,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 245,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "rusty_dagger",
@@ -543,7 +544,7 @@
       "tick": 40,
       "time": 2,
       "nextId": 1023,
-      "state": "934a3bbe",
+      "state": "857d6a7b",
       "events": "741638a5",
       "rng": {
         "draws": 11,
@@ -554,7 +555,7 @@
       "tick": 40,
       "time": 2,
       "nextId": 1023,
-      "state": "934a3bbe",
+      "state": "857d6a7b",
       "events": "741638a5",
       "rng": {
         "draws": 11,
@@ -640,6 +641,7 @@
             ],
             "markClears": 1
           },
+          "delveDeepest": 1,
           "delveLoreUnlocked": [
             "eastbrook_ledger"
           ],
@@ -699,13 +701,13 @@
           "dualWielding": true,
           "fiveSecondRule": 101,
           "healPower": 6,
-          "hp": 50000,
+          "hp": 245,
           "id": 1003,
           "inCombat": true,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 245,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "rusty_dagger",

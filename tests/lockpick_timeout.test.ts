@@ -15,6 +15,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import type { PickAction } from '../src/sim/lockpick';
 import { ANTE_TO_STEP_TIMEOUT_MS, solveLockActions } from '../src/sim/lockpick';
 import { Sim } from '../src/sim/sim';
@@ -34,8 +35,7 @@ function enterFinale(sim: Sim): { run: any; chestId: number } {
   sim.player.prevPos = { ...sim.player.pos };
   sim.enterDelve('collapsed_reliquary', 'normal');
   const run = sim.delveRunForPlayer(sim.playerId)!;
-  run.modules = ['reliquary_finale'];
-  run.moduleIndex = 0;
+  stageDelveFloors(run, ['reliquary_finale']);
   (sim as any).spawnDelveModule(run);
   const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric')!;
   (sim as any).dealDamage(sim.player, boss, boss.maxHp + 1, false, 'physical', null, 'hit', true);

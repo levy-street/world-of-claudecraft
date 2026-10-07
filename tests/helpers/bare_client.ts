@@ -187,6 +187,7 @@ export function bareClient(pid: number, overrides: BareClientOverrides = {}): Cl
   c.myFarmPlots = [];
   c.delveClears = {};
   c.delveDaily = { date: '', firstClearXp: [], markClears: 0 };
+  c.delveDeepest = 0;
   c.professionsState = { skills: [] };
   c.townFocus = {};
   c.nodeCooldowns = new Map();

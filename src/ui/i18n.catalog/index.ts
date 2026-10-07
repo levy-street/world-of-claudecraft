@@ -1157,6 +1157,13 @@ export const en = {
       moduleEnter: '{name}: {objective}',
       objectiveClearRoom: 'Clear the room.',
       objectiveDefeatBoss: 'Defeat the boss.',
+      objectiveShrine: 'Kneel at the shrine.',
+      noVotive: 'You have no Votive to choose right now.',
+      votiveNotOnOffer: 'That Votive is not on offer.',
+      noRekindle: 'You cannot Rekindle again this descent.',
+      shrineUsed: 'You have already knelt at this shrine.',
+      shrineEmpty: 'The shrine has nothing to offer you.',
+      shrineNotOnOffer: 'That is not on offer at the shrine.',
       tombstoneHint: 'A tombstone passage opens to the north when the room is cleared.',
       tombstoneOpen:
         'A sealed tombstone passage grinds open to the north. Walk into it to continue.',
@@ -1423,6 +1430,7 @@ export const en = {
       kill_boss: 'Slay {boss}',
       recover_artifact: 'Recover the burial ledger',
       clear_room: 'Clear the room',
+      shrine: 'Kneel at the Wayside Shrine, then go on',
     },
     summary: {
       title: 'Delve Complete',
@@ -1434,6 +1442,237 @@ export const en = {
     },
     run: {
       failed: 'The delve run has failed. You are returned to Brother Halven.',
+    },
+    // The roguelike descent (docs/prd/delves-roguelike.md). The votive / resonance /
+    // omen / unlock names and descriptions mirror src/sim/content/delves/votives.ts
+    // word for word (pinned by tests/delve_votives.test.ts).
+    descent: {
+      title: 'The Descent',
+      floorLine: 'Floor {current} of {total}: {kind}',
+      kind: {
+        combat: 'Fight',
+        elite: 'Elite',
+        shrine: 'Shrine',
+        finale: 'Finale',
+      },
+      next: 'Next: {kind}',
+      pathAria: 'Descent map: floor {current} of {total}',
+      depth: 'Enemies here: +{levels} levels, +{pct} health and damage',
+      affixesPending: 'Affixes still to wake: {count}',
+      candles: 'Candles: {count}',
+      candlesAlly: '{name}: {count} Candles',
+      candlesTip:
+        'A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.',
+      eliteMarks: 'Banked Marks: {count}',
+      eliteMarksTip:
+        'Delve Marks the elite floor banked for you. Finish the descent to collect them; a wipe or an abandon still pays them within the daily three full clears.',
+      votivesLabel: 'Votives',
+      omenLabel: 'Omen',
+      resonanceLabel: 'Resonance',
+      abandon: 'Abandon Descent',
+      abandonTitle: 'Abandon the descent?',
+      abandonBody:
+        'You keep the XP and copper each floor banked, and banked elite Marks are paid within the daily three full clears. Your Votives, your Omen and the finale chest are lost.',
+      abandonConfirm: 'Abandon',
+      abandonCancel: 'Keep Going',
+      pickTitle: 'Light a Votive',
+      pickTier: '{tier} Votives',
+      pickPending: '{count} more offers waiting',
+      rekindle: 'Rekindle',
+      later: 'Decide Later',
+      rekindleAria:
+        'Rekindle: replace these three Votives with three new ones ({count} left this descent)',
+      cardAria: '{name}, {tier} {vow} Votive: {description}',
+      shrineTitle: 'Wayside Shrine',
+      shrineSub: 'Rest, or take an Omen for a richer finish.',
+      shrineCardAria: '{name}: {description}',
+      rest: {
+        name: 'Rest',
+        desc: 'Restore your health and mana, and relight a Candle if all of yours have gone out.',
+      },
+      vow: {
+        ember: 'Ember',
+        ward: 'Ward',
+        grace: 'Grace',
+      },
+      tier: {
+        tallow: 'Tallow',
+        beeswax: 'Beeswax',
+        hallowed: 'Hallowed',
+      },
+      banner: {
+        floor: 'Floor {current}: {kind}',
+        offer: 'A Votive awaits',
+        resonance: '{vow} Resonance',
+        unlock: 'Descent unlock: {name}',
+      },
+      log: {
+        floorCleared: 'Floor {current} cleared: +{xp} XP, +{money} banked.',
+        eliteBanked: 'The elite falls. {count} Delve Marks banked for the finish.',
+        affixAdded: 'The delve stirs: {affix} wakes.',
+        candleSelf: 'Your Candle gutters out. Candles left: {count}.',
+        candleAlly: "{name}'s Candle gutters out. Candles left: {count}.",
+        votiveSelf: 'You light {name}.',
+        votiveAlly: '{player} lights {name}.',
+        resonanceSelf: 'Your {vow} Resonance wakes: {description}',
+        resonanceAlly: "{player}'s {vow} Resonance wakes.",
+        restSelf: 'You rest at the shrine.',
+        restAlly: '{player} rests at the shrine.',
+        omenSelf: 'You accept an Omen: {name}.',
+        omenAlly: '{player} accepts an Omen: {name}.',
+        unlock: 'Descent unlock earned: {name}. {description}',
+        settled: '{count} banked Delve Marks paid.',
+        failedOn: 'The descent ends on floor {current} of {total}.',
+      },
+      board: {
+        schedule: '{count} floors: {kinds}',
+        deepest: 'Deepest descent: {count} floors',
+        deepestNone: 'You have not descended yet.',
+        unlocksTitle: 'Descent Unlocks',
+        unlockLocked: 'Locked',
+        unlockEarned: 'Earned',
+      },
+      votive: {
+        vot_whetted_wick: {
+          name: 'Whetted Wick',
+          desc: 'Your physical attacks deal 6% more damage.',
+        },
+        vot_kindled_verse: {
+          name: 'Kindled Verse',
+          desc: 'Your spells deal 6% more damage.',
+        },
+        vot_keen_flame: {
+          name: 'Keen Flame',
+          desc: 'Gain 3% critical strike chance.',
+        },
+        vot_bright_brand: {
+          name: 'Bright Brand',
+          desc: 'Your physical attacks deal 10% more damage, and you gain 2% critical strike chance.',
+        },
+        vot_bright_psalm: {
+          name: 'Bright Psalm',
+          desc: 'Your spells deal 10% more damage, and you gain 2% critical strike chance.',
+        },
+        vot_searing_wick: {
+          name: 'Searing Wick',
+          desc: 'Your critical strikes with attacks and spells deal 15% more damage.',
+        },
+        vot_pyre_heart: {
+          name: 'Pyre Heart',
+          desc: 'Your attacks and spells deal 12% more damage.',
+        },
+        vot_ember_tithe: {
+          name: 'Ember Tithe',
+          desc: 'Heal for 6% of the damage you deal to enemies in the descent.',
+        },
+        vot_tallow_skin: {
+          name: 'Tallow Skin',
+          desc: 'Gain 6% maximum health.',
+        },
+        vot_iron_wick: {
+          name: 'Iron Wick',
+          desc: 'Gain 12% armor.',
+        },
+        vot_steady_flame: {
+          name: 'Steady Flame',
+          desc: 'Gain 3% dodge chance.',
+        },
+        vot_warded_vigil: {
+          name: 'Warded Vigil',
+          desc: 'Gain 10% maximum health and 10% armor.',
+        },
+        vot_spare_candle: {
+          name: 'Spare Candle',
+          desc: 'Gain a Candle. A Candle lets you rise again after a death (2 at most).',
+        },
+        vot_unguttering_flame: {
+          name: 'Unguttering Flame',
+          desc: 'Gain 15% maximum health and 4% dodge chance.',
+        },
+        vot_last_light: {
+          name: 'Last Light',
+          desc: 'Gain a Candle, and rising from a Candle restores your full health and mana instead of half.',
+        },
+        vot_mending_wax: {
+          name: 'Mending Wax',
+          desc: 'Clearing a floor restores 20% of your maximum health and mana.',
+        },
+        vot_soft_glow: {
+          name: 'Soft Glow',
+          desc: 'Your healing spells heal for 8% more.',
+        },
+        vot_gilded_wick: {
+          name: 'Gilded Wick',
+          desc: 'Finish this descent to earn 1 extra Delve Mark (within the daily three full clears).',
+        },
+        vot_warm_hands: {
+          name: 'Warm Hands',
+          desc: 'Your healing spells heal for 15% more, and you gain 10% maximum mana.',
+        },
+        vot_relit_wick: {
+          name: 'Relit Wick',
+          desc: 'Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana.',
+        },
+        vot_sanctified_wax: {
+          name: 'Sanctified Wax',
+          desc: 'Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana.',
+        },
+        vot_golden_censer: {
+          name: 'Golden Censer',
+          desc: 'Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper.',
+        },
+      },
+      resonance: {
+        ember: {
+          name: 'Ember Resonance',
+          desc: 'Your critical strikes with attacks and spells deal 10% more damage.',
+        },
+        ward: {
+          name: 'Ward Resonance',
+          desc: 'Gain 5% maximum health and a Candle.',
+        },
+        grace: {
+          name: 'Grace Resonance',
+          desc: 'Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana.',
+        },
+      },
+      omen: {
+        omen_thin_blood: {
+          name: 'Thin Blood',
+          desc: 'You have 15% less maximum health. Finish the descent for 2 extra Delve Marks (within the daily three full clears).',
+        },
+        omen_rusted_mail: {
+          name: 'Rusted Mail',
+          desc: 'You have 30% less armor. Finish the descent for 2 extra Delve Marks (within the daily three full clears).',
+        },
+        omen_heavy_hands: {
+          name: 'Heavy Hands',
+          desc: 'Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP.',
+        },
+        omen_snuffed_wick: {
+          name: 'Snuffed Wick',
+          desc: 'Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears).',
+        },
+      },
+      unlock: {
+        kindling: {
+          name: 'Kindling',
+          desc: 'Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices.',
+        },
+        first_light: {
+          name: 'First Light',
+          desc: 'Finish a descent: the shrine offers Omens, curses that pay out at the finish.',
+        },
+        candlewatch: {
+          name: 'Candlewatch',
+          desc: 'Finish 5 descents: begin every descent with a Tallow Votive offer.',
+        },
+        hallowed_ground: {
+          name: 'Hallowed Ground',
+          desc: 'Finish a Heroic descent: Ember Tithe and Last Light join the Hallowed Votives.',
+        },
+      },
+      shrineName: 'Wayside Shrine',
     },
     npc: {
       halven: {

@@ -3597,6 +3597,74 @@ export const DEEDS: Record<string, DeedDef> = {
       ],
     },
   },
+  // The roguelike descent (docs/prd/delves-roguelike.md): one deed per elite-floor
+  // elite (conquerable content, docs/design/deeds.md), plus the descent's own
+  // mastery tasks. Granted by the descent sites in src/sim/deeds.ts. Appended at
+  // the END per the append-only contract.
+  dlv_elite_castellan: {
+    id: 'dlv_elite_castellan',
+    name: 'The Castellan Unseated',
+    desc: 'Defeat the Ossuary Castellan on the elite floor of a Collapsed Reliquary descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_elite_hierophant: {
+    id: 'dlv_elite_hierophant',
+    name: 'Gravecall Silenced',
+    desc: 'Defeat the Gravecall Hierophant on the elite floor of a Collapsed Reliquary descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_elite_colossus: {
+    id: 'dlv_elite_colossus',
+    name: 'Silt to Silt',
+    desc: 'Defeat the Silt Colossus on the elite floor of a Drowned Litany descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_elite_precentor: {
+    id: 'dlv_elite_precentor',
+    name: 'Out of Tune',
+    desc: 'Defeat the Drowned Precentor on the elite floor of a Drowned Litany descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_resonance: {
+    id: 'dlv_resonance',
+    name: 'Resonant',
+    desc: 'Wake a Resonance by lighting three Votives of one Vow in a single descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_omen_finish: {
+    id: 'dlv_omen_finish',
+    name: 'Ill-Omened, Undeterred',
+    desc: 'Finish a descent while carrying an Omen.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_heroic_unscathed: {
+    id: 'dlv_heroic_unscathed',
+    name: 'Every Candle Lit',
+    desc: 'Finish a Heroic descent without letting a single one of your Candles go out.',
+    category: 'delve',
+    renown: 25,
+    trigger: { kind: 'manual' },
+  },
+  dlv_descent_ladder: {
+    id: 'dlv_descent_ladder',
+    name: 'Keeper of the Descent',
+    desc: 'Earn every descent unlock: Kindling, First Light, Candlewatch and Hallowed Ground.',
+    category: 'delve',
+    renown: 25,
+    trigger: { kind: 'manual' },
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

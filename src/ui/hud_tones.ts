@@ -109,6 +109,14 @@ export const HUD_LOG = {
   DELVE_COMPANION: '#c9a6e0',
   /** A delve lore unlock. */
   DELVE_LORE: '#cba6f0',
+  /** A descent gain: a floor's banked rewards, a Votive lit, an unlock earned. */
+  DESCENT_GAIN: '#f0cf7a',
+  /** A descent note about an ally (their Votive, their shrine choice). */
+  DESCENT_INFO: '#c4b5e8',
+  /** A descent warning: an affix wakes, an Omen taken, an ally's Candle out. */
+  DESCENT_WARN: '#f0a060',
+  /** A descent loss: your own Candle out, the descent ends. */
+  DESCENT_LOSS: '#ff6a5a',
   /** A soft hint the player may ignore (the crafting trend nudge). */
   HINT: '#c8b888',
 } as const;

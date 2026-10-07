@@ -298,6 +298,10 @@ export const META_EXCLUDE: ReadonlySet<string> = new Set([
   'talentMods', // derived from talents (recomputed)
   'fiestaMods', // derived from talentMods + augments
   'fiestaSpecial', // derived from augments
+  // A live pointer into DelveRun.boons (delves/descent.ts) plus its derived
+  // modifier cache; every gameplay effect lands on the sampled Entity stats and
+  // the event stream (delveVotiveChosen / delveShrineChosen / delveCandleSpent).
+  'delveBoons',
   'bankWireRev', // runtime-only bank snapshot dirty counter; never serialized/persisted
   'vaultWireRev', // runtime-only vault snapshot dirty counter; never serialized/persisted
   'wireRev', // runtime-only wire-dirty counter; never serialized/persisted

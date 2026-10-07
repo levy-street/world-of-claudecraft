@@ -172,9 +172,9 @@
     {
       "tick": 5,
       "time": 0.25,
-      "nextId": 1020,
-      "state": "f92a42a7",
-      "events": "f8ee4d9a",
+      "nextId": 1024,
+      "state": "272b4f3b",
+      "events": "593028ba",
       "rng": {
         "draws": 5,
         "digest": "59be7c21"
@@ -183,8 +183,8 @@
     {
       "tick": 10,
       "time": 0.5,
-      "nextId": 1020,
-      "state": "e9da1e14",
+      "nextId": 1024,
+      "state": "5e9bd1ce",
       "events": "741638a5",
       "rng": {
         "draws": 5,
@@ -194,8 +194,8 @@
     {
       "tick": 15,
       "time": 0.75,
-      "nextId": 1020,
-      "state": "95a7dbaf",
+      "nextId": 1024,
+      "state": "b719e19f",
       "events": "741638a5",
       "rng": {
         "draws": 5,
@@ -205,8 +205,8 @@
     {
       "tick": 20,
       "time": 1,
-      "nextId": 1020,
-      "state": "c44207d8",
+      "nextId": 1024,
+      "state": "6009b866",
       "events": "6cb80331",
       "rng": {
         "draws": 5,
@@ -216,8 +216,8 @@
     {
       "tick": 25,
       "time": 1.25,
-      "nextId": 1020,
-      "state": "46583ec4",
+      "nextId": 1024,
+      "state": "e42e4f06",
       "events": "741638a5",
       "rng": {
         "draws": 5,
@@ -227,9 +227,9 @@
     {
       "tick": 30,
       "time": 1.5,
-      "nextId": 1020,
-      "state": "3cdaea6b",
-      "events": "15371577",
+      "nextId": 1024,
+      "state": "afb15f43",
+      "events": "00e1569e",
       "rng": {
         "draws": 8,
         "digest": "6d2e6d5a"
@@ -238,8 +238,8 @@
     {
       "tick": 35,
       "time": 1.75,
-      "nextId": 1020,
-      "state": "dc1d1389",
+      "nextId": 1024,
+      "state": "210b9917",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -249,8 +249,8 @@
     {
       "tick": 40,
       "time": 2,
-      "nextId": 1020,
-      "state": "11e8c07f",
+      "nextId": 1024,
+      "state": "089d2e8f",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -260,8 +260,8 @@
     {
       "tick": 40,
       "time": 2,
-      "nextId": 1020,
-      "state": "11e8c07f",
+      "nextId": 1024,
+      "state": "089d2e8f",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -385,13 +385,13 @@
           "dodgeChance": 0.063,
           "fiveSecondRule": 101,
           "healPower": 5,
-          "hp": 50000,
+          "hp": 328,
           "id": 1003,
           "inCombat": true,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 328,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "eastbrook_buckler",
@@ -418,7 +418,7 @@
             "sta": 35,
             "str": 35
           },
-          "targetId": 1016,
+          "targetId": 1020,
           "templateId": "warrior",
           "weapon": {
             "max": 5,
@@ -436,7 +436,7 @@
           "facing": -1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1015,
+          "id": 1019,
           "inCombat": true,
           "kind": "mob",
           "level": 5,
@@ -469,7 +469,7 @@
           }
         },
         {
-          "aggroTargetId": 1015,
+          "aggroTargetId": 1019,
           "aiState": "attack",
           "autoAttack": true,
           "combatTimer": 0.55,
@@ -481,7 +481,7 @@
           "fiveSecondRule": 99,
           "hostile": true,
           "hp": 39983,
-          "id": 1016,
+          "id": 1020,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
@@ -513,7 +513,7 @@
           "templateId": "deacon_varric",
           "threat": [
             [
-              1015,
+              1019,
               18
             ]
           ],
@@ -528,9 +528,9 @@
     {
       "tick": 41,
       "time": 2.05,
-      "nextId": 1020,
-      "state": "82244340",
-      "events": "5295e58d",
+      "nextId": 1024,
+      "state": "bc083495",
+      "events": "35ae94a1",
       "rng": {
         "draws": 16,
         "digest": "d89e0835"
@@ -654,13 +654,13 @@
           "fallStartY": 29.884403,
           "fiveSecondRule": 101.05,
           "healPower": 5,
-          "hp": 29000,
+          "hp": 190,
           "id": 1003,
           "inCombat": true,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 328,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "eastbrook_buckler",
@@ -687,7 +687,7 @@
             "sta": 35,
             "str": 35
           },
-          "targetId": 1016,
+          "targetId": 1020,
           "templateId": "warrior",
           "weapon": {
             "max": 5,
@@ -705,7 +705,7 @@
           "facing": -1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1015,
+          "id": 1019,
           "inCombat": true,
           "kind": "mob",
           "level": 5,
@@ -738,7 +738,7 @@
           }
         },
         {
-          "aggroTargetId": 1015,
+          "aggroTargetId": 1019,
           "aiState": "attack",
           "autoAttack": true,
           "combatTimer": 0.6,
@@ -750,7 +750,7 @@
           "fiveSecondRule": 99,
           "hostile": true,
           "hp": 39983,
-          "id": 1016,
+          "id": 1020,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
@@ -782,7 +782,7 @@
           "templateId": "deacon_varric",
           "threat": [
             [
-              1015,
+              1019,
               18
             ]
           ],
@@ -797,8 +797,8 @@
     {
       "tick": 45,
       "time": 2.25,
-      "nextId": 1020,
-      "state": "510770a0",
+      "nextId": 1024,
+      "state": "c55e7859",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -808,8 +808,8 @@
     {
       "tick": 49,
       "time": 2.45,
-      "nextId": 1020,
-      "state": "bfb51691",
+      "nextId": 1024,
+      "state": "8c0b88e0",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -934,12 +934,12 @@
           "fallStartY": 30.257382,
           "fiveSecondRule": 101.45,
           "healPower": 5,
-          "hp": 29000,
+          "hp": 190,
           "id": 1003,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 328,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "eastbrook_buckler",
@@ -983,7 +983,7 @@
           "facing": 1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1015,
+          "id": 1019,
           "kind": "mob",
           "level": 5,
           "lootFfaTimer": "Infinity",
@@ -1019,8 +1019,8 @@
     {
       "tick": 50,
       "time": 2.5,
-      "nextId": 1020,
-      "state": "226e8475",
+      "nextId": 1024,
+      "state": "bd085704",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -1030,8 +1030,8 @@
     {
       "tick": 51,
       "time": 2.55,
-      "nextId": 1020,
-      "state": "1c38790a",
+      "nextId": 1024,
+      "state": "ff5dcea3",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -1156,12 +1156,12 @@
           "fallStartY": 42.029112,
           "fiveSecondRule": 101.55,
           "healPower": 5,
-          "hp": 29000,
+          "hp": 190,
           "id": 1003,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 328,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "eastbrook_buckler",
@@ -1205,7 +1205,7 @@
           "facing": 1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1015,
+          "id": 1019,
           "kind": "mob",
           "level": 5,
           "lootFfaTimer": "Infinity",
@@ -1242,8 +1242,8 @@
     {
       "tick": 51,
       "time": 2.55,
-      "nextId": 1020,
-      "state": "1c38790a",
+      "nextId": 1024,
+      "state": "ff5dcea3",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -1368,12 +1368,12 @@
           "fallStartY": 42.029112,
           "fiveSecondRule": 101.55,
           "healPower": 5,
-          "hp": 29000,
+          "hp": 190,
           "id": 1003,
           "kind": "player",
           "level": 7,
           "lootFfaTimer": "Infinity",
-          "maxHp": 50000,
+          "maxHp": 328,
           "maxResource": 100,
           "moveSpeed": 7,
           "offhandItemId": "eastbrook_buckler",
@@ -1417,7 +1417,7 @@
           "facing": 1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1015,
+          "id": 1019,
           "kind": "mob",
           "level": 5,
           "lootFfaTimer": "Infinity",

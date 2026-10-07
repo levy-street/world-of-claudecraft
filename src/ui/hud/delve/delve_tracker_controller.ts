@@ -4,6 +4,7 @@ import { currencyIconHtml } from '../../currency_art';
 import { esc } from '../../esc';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { delveAffixImageUrl } from './delve_affix_art';
+import { type DescentTrackerView, descentTrackerView, VOW_CATEGORY } from './descent_view';
 
 const DELVE_AFFIX_COLORS: Record<string, string> = {
   restless_graves: 'var(--color-delve-affix-restless-graves)',
@@ -20,13 +21,23 @@ const DELVE_AFFIX_COLORS: Record<string, string> = {
   belligerent_dead: 'var(--color-delve-affix-belligerent-dead)',
 };
 
+/** The IWorld slice the tracker reads (and Abandon writes). */
+export type DelveTrackerWorld = Pick<IWorld, 'delveRun' | 'delveMarks' | 'leaveDelve' | 'entities'>;
+
 export interface DelveTrackerControllerDeps {
   element: HTMLElement;
-  world(): Pick<IWorld, 'delveRun' | 'delveMarks'>;
+  world(): DelveTrackerWorld;
   delveName(delveId: string): string;
   mobName(mobId: string): string;
   attachTooltip(element: HTMLElement, html: () => string): void;
   closeRitePanel(restoreFocus: boolean): void;
+  confirmDialog(
+    title: string,
+    body: string,
+    okText: string,
+    cancelText: string,
+    onOk: () => void,
+  ): void;
 }
 
 /** Paints the authoritative delve run tracker only when its visible state changes. */
@@ -74,6 +85,17 @@ export class DelveTrackerController {
       run.exitPortalOpen,
       run.rite,
       world.delveMarks,
+      run.floorIndex,
+      run.floorKinds,
+      run.candles,
+      run.party,
+      run.votives,
+      run.omen,
+      run.resonance,
+      run.eliteMarks,
+      run.affixesPending,
+      run.levelBonus,
+      run.scalePct,
     ]);
     if (signature === this.lastSignature) return;
     this.lastSignature = signature;
@@ -84,10 +106,8 @@ export class DelveTrackerController {
       run.tierId === 'heroic' ? t('delveUi.board.tier.heroic') : t('delveUi.board.tier.normal');
     const moduleId = run.modules[run.moduleIndex];
     const moduleName = moduleId ? t(`delveUi.moduleName.${moduleId}` as TranslationKey) : '';
-    const moduleLine = t('delveUi.tracker.module', {
-      current: formatNumber(run.moduleIndex + 1, { maximumFractionDigits: 0 }),
-      total: formatNumber(run.moduleCount, { maximumFractionDigits: 0 }),
-    });
+    const descent = descentTrackerView(run, (id) => world.entities.get(id)?.name ?? '?');
+    const moduleLine = descent.floorLine;
     const objectiveLine = this.objectiveLine(run);
     const complete =
       run.objective.complete || run.completed
@@ -111,7 +131,7 @@ export class DelveTrackerController {
       riteHint = `<div class="dt-obj dt-hint ui-meta">-> ${esc(riteText)}</div>`;
     }
     let exitHint = '';
-    if (run.moduleIndex < run.moduleCount - 1) {
+    if (run.floorIndex < run.floorCount - 1) {
       exitHint = run.exitPortalOpen
         ? `<div class="dt-obj dt-hint ui-meta">-> ${esc(t('delveUi.tracker.exitHintOpen'))}</div>`
         : `<div class="dt-obj dt-hint ui-meta">${esc(t('delveUi.tracker.exitHintLocked'))}</div>`;
@@ -124,14 +144,90 @@ export class DelveTrackerController {
       riteHint +
       exitHint +
       `<div class="dt-obj ui-meta ui-num">- ${currencyIconHtml('delve_mark')}${esc(t('delveUi.tracker.marks', { count: marks }))}</div>` +
-      affixHtml;
+      affixHtml +
+      this.descentHtml(descent);
     element.querySelectorAll<HTMLElement>('.dt-affix-icon').forEach((icon) => {
       this.attachAffixIcon(icon);
+    });
+    this.bindDescent(element, descent);
+  }
+
+  /** The descent block: the floor map, depth, Candles, banked Marks, and the
+   * player's Votives, Omen and Resonances (strings from descent_view.ts). */
+  private descentHtml(d: DescentTrackerView): string {
+    const pips = d.path
+      .map(
+        (step, i) =>
+          `<span class="dt-pip ${step.state} kind-${step.kind}" data-pip="${i}" aria-hidden="true"></span>`,
+      )
+      .join('');
+    const line = (text: string | null): string =>
+      text ? `<div class="dt-obj ui-meta">- ${esc(text)}</div>` : '';
+    const chip = (cls: string, label: string, index: number, kind: string): string =>
+      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" tabindex="0">${esc(label)}</span>`;
+    const boons =
+      d.votives.map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, i, 'votive')).join('') +
+      d.resonance.map((r, i) => chip('dt-resonance', r.name, i, 'resonance')).join('') +
+      (d.omen ? chip('dt-omen', d.omen.name, 0, 'omen') : '');
+    const allies = d.allyCandles
+      .map((a) => ` <span class="quest-muted">(${esc(a)})</span>`)
+      .join('');
+    return (
+      `<div class="dt-path" role="img" aria-label="${esc(d.pathAria)}">${pips}</div>` +
+      line(d.nextLine) +
+      line(d.depthLine) +
+      line(d.affixesPendingLine) +
+      `<div class="dt-obj ui-meta dt-candles" tabindex="0">- ${esc(d.candlesLine)}${allies}</div>` +
+      (d.eliteMarksLine
+        ? `<div class="dt-obj ui-meta dt-elite-marks" tabindex="0">- ${currencyIconHtml('delve_mark')}${esc(d.eliteMarksLine)}</div>`
+        : '') +
+      (boons
+        ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${boons}</div>`
+        : '') +
+      `<button type="button" class="btn dt-abandon">${esc(t('delveUi.descent.abandon'))}</button>`
+    );
+  }
+
+  private bindDescent(element: HTMLElement, d: DescentTrackerView): void {
+    const tip = (title: string, body: string): string =>
+      `<div class="tt-title">${esc(title)}</div><div>${esc(body)}</div>`;
+    element.querySelectorAll<HTMLElement>('[data-pip]').forEach((pip) => {
+      const step = d.path[Number(pip.dataset.pip)];
+      if (step)
+        this.deps.attachTooltip(pip, () => `<div class="tt-title">${esc(step.label)}</div>`);
+    });
+    element.querySelectorAll<HTMLElement>('[data-boon]').forEach((boon) => {
+      const [kind, index] = (boon.dataset.boon ?? '').split(':');
+      const at = Number(index);
+      const entry =
+        kind === 'votive' ? d.votives[at] : kind === 'resonance' ? d.resonance[at] : d.omen;
+      if (entry) this.deps.attachTooltip(boon, () => tip(entry.name, entry.description));
+    });
+    element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {
+      this.deps.attachTooltip(candles, () => tip(d.candlesLine, t('delveUi.descent.candlesTip')));
+    });
+    const eliteLabel = d.eliteMarksLine;
+    element.querySelectorAll<HTMLElement>('.dt-elite-marks').forEach((elite) => {
+      if (eliteLabel) {
+        this.deps.attachTooltip(elite, () => tip(eliteLabel, t('delveUi.descent.eliteMarksTip')));
+      }
+    });
+    element.querySelectorAll<HTMLElement>('.dt-abandon').forEach((button) => {
+      button.addEventListener('click', () => {
+        this.deps.confirmDialog(
+          t('delveUi.descent.abandonTitle'),
+          t('delveUi.descent.abandonBody'),
+          t('delveUi.descent.abandonConfirm'),
+          t('delveUi.descent.abandonCancel'),
+          () => this.deps.world().leaveDelve(),
+        );
+      });
     });
   }
 
   private objectiveLine(run: NonNullable<IWorld['delveRun']>): string {
-    const isFinale = run.moduleIndex >= run.moduleCount - 1;
+    const isFinale = run.floorIndex >= run.floorCount - 1;
+    if (run.floorKinds[run.floorIndex] === 'shrine') return t('delveUi.objective.shrine');
     if (!isFinale) return t('delveUi.objective.clear_room');
     if (run.objective.kind === 'kill_boss') {
       const bossId = DELVES[run.delveId]?.bosses[0] ?? 'deacon_varric';

@@ -537,7 +537,9 @@ const MONOLITHS: MonolithRow[] = [
     // (Reuben's call): both parent pins for the record, the release 18081 and the
     // branch 18235; the two sides' additions compose to 18093 by wc -l on the merged
     // tree (after biome). Exact count, zero slack.
-    ceiling: 18093,
+    // The roguelike descent extracted the delve event router (src/ui/hud/delve/delve_event_router.ts) and wired its own
+    // descent hooks; the ceiling follows the file down to the exact count.
+    ceiling: 18010,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1207,7 +1209,9 @@ const MONOLITHS: MonolithRow[] = [
     // integration/world-quests-v0440 (the Eastbrook ferry, PR 4225, composes
     // with the branch's): exact count measured on the MERGED working tree
     // (wc -l after biome), never reconciled by arithmetic. Zero slack.
-    ceiling: 11642,
+    // The roguelike descent extracted the delve run-pool factory (delves/runs.ts createDelveRunPool) and wired its own
+    // descent hooks; the ceiling follows the file down to the exact count.
+    ceiling: 11635,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1689,7 +1693,9 @@ const MONOLITHS: MonolithRow[] = [
     // (Reuben's call): both parent pins for the record, the release 9827 and the
     // branch 9965; the two sides' additions compose to 9840 by wc -l on the merged
     // tree (after biome). Exact count, zero slack.
-    ceiling: 9840,
+    // The roguelike descent extracted the delve command family (server/delve_commands.ts) and wired its own
+    // descent hooks; the ceiling follows the file down to the exact count.
+    ceiling: 9785,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
@@ -1868,7 +1874,9 @@ const MONOLITHS: MonolithRow[] = [
     // (Reuben's call): both parent pins for the record, the release 5354 and the
     // branch 5426; the two sides' additions compose to 5356 by wc -l on the merged
     // tree (after biome). Exact count, zero slack.
-    ceiling: 5356,
+    // The roguelike descent extracted the lockpick mirror (src/net/delve_mirror.ts) and wired its own
+    // descent hooks; the ceiling follows the file down to the exact count.
+    ceiling: 5343,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {
