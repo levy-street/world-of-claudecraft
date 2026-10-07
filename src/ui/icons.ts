@@ -5608,6 +5608,16 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'cmb_coinsack_caught',
   // The ferry round trip (exp_harbor_to_harbor): procedural exploration crest until commissioned.
   'exp_harbor_to_harbor',
+  // The roguelike descent's eight delve deeds ride the delve category crest
+  // until their commissioned art lands (docs/prd/delves-roguelike.md).
+  'dlv_elite_castellan',
+  'dlv_elite_hierophant',
+  'dlv_elite_colossus',
+  'dlv_elite_precentor',
+  'dlv_resonance',
+  'dlv_omen_finish',
+  'dlv_heroic_unscathed',
+  'dlv_descent_ladder',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {

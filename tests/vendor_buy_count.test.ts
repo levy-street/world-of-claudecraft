@@ -98,7 +98,15 @@ describe('count stays a plain-vendor verb (Q17/Q18 exclusion pins)', () => {
   });
 
   it('delve_buy dispatches the single-purchase entry and reads no count (Q17)', () => {
-    const body = caseBody('delve_buy');
+    // The delve command family moved to server/delve_commands.ts (game.ts keeps
+    // only the fall-through routing label), so read the arm where it lives.
+    const delve = readFileSync(new URL('../server/delve_commands.ts', import.meta.url), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/[^\n]*/g, '');
+    const start = delve.indexOf("case 'delve_buy':");
+    expect(start, "case 'delve_buy' present").toBeGreaterThan(-1);
+    const rest = delve.slice(start + "case 'delve_buy':".length);
+    const body = rest.slice(0, rest.search(/case '/));
     expect(body).toContain('sim.delveBuyShopItem(msg.delveId, msg.itemId, pid);');
     expect(body).not.toContain('count');
   });

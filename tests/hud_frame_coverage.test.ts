@@ -189,6 +189,8 @@ const UI_ROOT_TOUCHERS: Record<string, string> = {
   'src/ui/keyboard_map_window.ts':
     'the keyboard overview pop-out (a .window, window_drag governs it; closeManagedWindow closes it)',
   'src/ui/hud/fiesta/fiesta_controller.ts': 'match-scoped fiesta strips and confetti',
+  'src/ui/hud/delve/votive_picker_controller.ts':
+    'run-scoped descent Votive/shrine pick overlay and its folded pill (the fiesta augment pattern)',
   'src/ui/hud/loot/loot_roll_controller.ts': 'transient loot roll stack',
   'src/ui/hud/practice/hub_lesson_controller.ts':
     'world-anchored "target the dummy" coachmark bubble, transient (the bootcamp.ts pattern)',

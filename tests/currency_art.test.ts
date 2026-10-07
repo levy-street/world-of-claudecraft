@@ -59,9 +59,10 @@ describe('currency art', () => {
         needle: "currencyIconHtml('delve_mark')",
         count: 3,
       },
+      // The Marks line plus the descent's banked elite Marks line.
       'src/ui/hud/delve/delve_tracker_controller.ts': {
         needle: "currencyIconHtml('delve_mark')",
-        count: 1,
+        count: 2,
       },
       'src/ui/hud/vendor/heroic_vendor_window.ts': { needle: 'heroicMarkIconHtml()', count: 2 },
       'src/ui/hud/vendor/vendor_window.ts': { needle: "currencyIconHtml('honor')", count: 2 },

@@ -20,7 +20,7 @@ import {
   DESCENT_UNLOCKS,
   type DescentUnlockId,
 } from '../content/delves/votives';
-import { DELVES } from '../data';
+import { DELVES, isDelvePos } from '../data';
 import * as deedsMod from '../deeds';
 import { recalcPlayerStats } from '../entity';
 import { Rng } from '../rng';
@@ -30,6 +30,7 @@ import type { DelveBoonState, DelveFloorPlan, DelveRun, DelveVotiveOffer, Entity
 import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
 import { delveActiveAffixCount } from './floor_plan';
 import {
+  boonsTouchMods,
   descentUnlocksFor,
   drawShrineChoices,
   drawVotiveChoices,
@@ -179,15 +180,18 @@ export function joinDelveDescent(ctx: SimContext, run: DelveRun, pid: number): v
   }
   if (meta.delveBoons !== b) {
     meta.delveBoons = b;
-    refreshDelveStats(ctx, meta);
+    // Only re-bake when the held boons change the modifiers: a fresh join holds
+    // none, and re-baking would reset stats for nothing.
+    if (boonsTouchMods(b)) refreshDelveStats(ctx, meta);
   }
 }
 
 /** Detach a player from their descent boons (they left, failed or finished). */
 export function releaseDelveBoons(ctx: SimContext, meta: PlayerMeta): void {
-  if (!meta.delveBoons) return;
+  const b = meta.delveBoons;
+  if (!b) return;
   meta.delveBoons = null;
-  refreshDelveStats(ctx, meta);
+  if (boonsTouchMods(b)) refreshDelveStats(ctx, meta);
 }
 
 /** Once a second: drop any boon pointer whose run no longer holds the player
@@ -200,12 +204,13 @@ export function sweepStaleDelveBoons(ctx: SimContext): void {
     if (!b) {
       // Re-attach a player the run still holds but whose pointer was lost (a
       // reconnect rebuilds PlayerMeta, a party rebind skips enterDelve).
-      if (ctx.delveRuns.length === 0) continue;
+      const e = ctx.entities.get(meta.entityId);
+      if (!e || !isDelvePos(e.pos.x)) continue;
       const run = ctx.delveRunForPlayer(meta.entityId);
       const held = run?.boons[meta.entityId];
       if (held && held.runSeed === run.seed) {
         meta.delveBoons = held;
-        refreshDelveStats(ctx, meta);
+        if (boonsTouchMods(held)) refreshDelveStats(ctx, meta);
       }
       continue;
     }

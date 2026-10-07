@@ -11158,7 +11158,7 @@ export class Hud {
       this.meters.onEvent(ev);
       if (this.isNythraxisEvent(ev)) this.lastNythraxisCombatEventAt = performance.now();
       if (applyQuestEventPresentation(this, ev)) continue;
-      if (this.delveEvents.handle(ev)) continue; // delve + descent (hud/delve/)
+      if (this.delveEvents?.handle(ev)) continue; // delve + descent (hud/delve/)
       if (ev.type === 'worldQuestInvestigationDialogue') this.questDialog.open(ev.targetId);
       if (ev.type === 'worldQuestWeeklyOpen') this.weeklyQuestsWindow.open();
       switch (ev.type) {

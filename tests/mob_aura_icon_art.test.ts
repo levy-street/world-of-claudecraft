@@ -162,8 +162,10 @@ describe('mob aura icon art', () => {
     // the Buried Hoard Marrow Golem (rift_marrow_golem) carries frenzyOnHit,
     // whose shared blood_frenzy runtime id already resolves to painted art, so
     // the identity count holds.
-    expect(census.carrierCount).toBe(110);
-    expect(census.identities.size).toBe(90);
+    // 111 with the roguelike descent's Silt Colossus (Silt Hide), whose
+    // stoneskin_litany_silt_colossus runtime id joins the stoneskin family's art.
+    expect(census.carrierCount).toBe(111);
+    expect(census.identities.size).toBe(91);
     expect([...MOB_AURA_IMAGE_IDS].sort()).toEqual([...new Set(census.identities.values())].sort());
     expect(MOB_AURA_IMAGE_IDS.size).toBe(44);
     for (const [runtimeId, artIdentity] of census.identities) {
