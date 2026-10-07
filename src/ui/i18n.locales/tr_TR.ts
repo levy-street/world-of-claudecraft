@@ -10511,7 +10511,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Yetenekler',
   'guide.controls.targetFriendly': 'En yakın dostu hedefle',
   'guide.delvesPage.affixesBody':
-    'Daha zorlu seferler, inişin nasıl oynandığını değiştiren bir değiştirici atar: huzursuz ölülerden kötü havaya, çökmeye yüz tutmuş tavan işçiliğine kadar. Tehlikeyi ve ödülü birlikte yükseltirler. Her mağara seferi kendi temasına uyan değiştiricilerden çeker; diyar genelinde havuz şöyle görünür:',
+    'Sefer değiştiricileri iniş derinleştikçe uyanır: zorlu seviye bir tanesiyle başlar ve her iniş, elitini devirdiği anda bir tane daha kazanır. Her biri seferin geri kalanının nasıl oynandığını değiştirir: huzursuz ölülerden kötü havaya, yükselen suya kadar. Her mağara seferi kendi temasına uyan değiştiricilerden çeker; diyar genelinde havuz şöyle görünür:',
   'guide.delvesPage.affixesHeading': 'Sefer değiştiricileri',
   'guide.delvesPage.affixesLabel': 'Olası değiştiriciler',
   'guide.delvesPage.companionBody':

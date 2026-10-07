@@ -12722,7 +12722,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Výprava nabízí víc než jednu obtížnost. Vyšší zesílí nepřátele, přidá modifikátor běhu a zaplatí víc. Také chce, abys měl pár úrovní za sebou, než tě pustí dovnitř.',
   'guide.delvesPage.affixesHeading': 'Modifikátory běhu',
   'guide.delvesPage.affixesBody':
-    'Těžší běhy losují modifikátor, který mění, jak sestup probíhá, od neklidných mrtvých přes zkažený vzduch po selhávající strop. Zvedají nebezpečí i odměnu společně. Každá výprava čerpá z modifikátorů, které sedí jejímu tématu; napříč říší vypadá jejich zásoba takto:',
+    'Modifikátory se probouzejí, jak sestup klesá do hloubky: těžší obtížnost začíná s jedním a každý sestup získá další, jakmile padne jeho elita. Každý mění, jak se zbytek běhu hraje, od neklidných mrtvých přes zkažený vzduch po stoupající vodu. Každá výprava čerpá z modifikátorů, které sedí jejímu tématu; napříč říší vypadá jejich zásoba takto:',
   'guide.delvesPage.marksHeading': 'Známky výprav',
   'guide.delvesPage.marksBody':
     'Čištění výprav vynáší Známky výprav, měnu drženou zvlášť od tvých peněz. Utrať je u strážce, abys posílil svou společnici a získal výbavu, kterou nikde jinde nenajdeš.\n\nZnámky odměňují nejvíc první běhy tvého dne. První tři dokončení každého dne platí plně a poté výprava platí dál, jen méně spolehlivě, přičemž těžší stupeň se drží lépe než ten lehčí. Počet se denně překlápí, takže není třeba vyždímat výpravu do dna: přijď zítra a dobrá sazba na tebe čeká.',

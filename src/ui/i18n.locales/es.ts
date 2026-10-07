@@ -11378,7 +11378,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talentos',
   'guide.controls.targetFriendly': 'Objetivo amistoso más cercano',
   'guide.delvesPage.affixesBody':
-    'Las expediciones más difíciles añaden un modificador que cambia cómo se juega el descenso, desde muertos inquietos hasta aire viciado o estructuras a punto de ceder. Suben a la vez el peligro y la recompensa. Cada expedición saca de los modificadores que encajan con su tema; a lo largo del reino, el conjunto es este:',
+    'Los modificadores despiertan a medida que el descenso se hace más hondo: la dificultad más alta empieza con uno, y cada descenso gana otro en cuanto cae su élite. Cada uno cambia cómo se juega el resto de la partida, desde muertos inquietos hasta aire viciado o aguas que suben. Cada expedición saca de los modificadores que encajan con su tema; a lo largo del reino, el conjunto es este:',
   'guide.delvesPage.affixesHeading': 'Modificadores de partida',
   'guide.delvesPage.affixesLabel': 'Modificadores posibles',
   'guide.delvesPage.companionBody':

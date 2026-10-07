@@ -10624,7 +10624,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Thiên Phú',
   'guide.controls.targetFriendly': 'Chọn mục tiêu thân thiện gần nhất',
   'guide.delvesPage.affixesBody':
-    'Những lượt khó hơn sẽ bốc một đặc tính làm thay đổi cách cuộc xuống hầm diễn ra, từ người chết không yên đến không khí độc hại đến mái vòm rệu rã. Chúng nâng cả hiểm nguy lẫn phần thưởng lên cùng lúc. Mỗi hang sâu bốc từ những đặc tính hợp với chủ đề của nó; trên khắp vương quốc, kho đặc tính trông như thế này:',
+    'Các đặc tính thức tỉnh khi cuộc xuống hầm càng sâu: độ khó cao hơn bắt đầu với một đặc tính, và mỗi cuộc xuống hầm nhận thêm một đặc tính khi tinh nhuệ của nó gục ngã. Mỗi đặc tính thay đổi cách phần còn lại của lượt chơi diễn ra, từ người chết không yên đến không khí độc hại đến nước dâng. Mỗi hang sâu bốc từ những đặc tính hợp với chủ đề của nó; trên khắp vương quốc, kho đặc tính trông như thế này:',
   'guide.delvesPage.affixesHeading': 'Đặc tính lượt chơi',
   'guide.delvesPage.affixesLabel': 'Đặc tính có thể gặp',
   'guide.delvesPage.companionBody':

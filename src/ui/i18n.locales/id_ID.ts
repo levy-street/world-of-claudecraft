@@ -10654,7 +10654,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Bakat',
   'guide.controls.targetFriendly': 'Targetkan kawan terdekat',
   'guide.delvesPage.affixesBody':
-    'Penjelajahan yang lebih sulit akan memunculkan satu pengubah yang mengubah jalannya penurunan, dari mayat yang gelisah, udara busuk, hingga atap yang mulai runtuh. Semuanya menaikkan bahaya dan ganjaran sekaligus. Setiap delve menarik dari pengubah yang cocok dengan temanya; di seluruh realm, kumpulannya tampak seperti ini:',
+    'Pengubah penjelajahan terbangun seiring penurunan makin dalam: tingkat kesulitan yang lebih berat dimulai dengan satu, dan setiap penurunan mendapat satu lagi begitu elitenya tumbang. Masing-masing mengubah jalannya sisa penjelajahan, dari mayat yang gelisah, udara busuk, hingga air yang naik. Setiap delve menarik dari pengubah yang cocok dengan temanya; di seluruh realm, kumpulannya tampak seperti ini:',
   'guide.delvesPage.affixesHeading': 'Pengubah penjelajahan',
   'guide.delvesPage.affixesLabel': 'Pengubah yang mungkin',
   'guide.delvesPage.companionBody':

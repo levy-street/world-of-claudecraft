@@ -8256,7 +8256,7 @@ export const cs_CZ: EnTranslations = {
       "votivesHeading": "Votives",
       "votivesBody": "Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
       "candlesHeading": "Candles, the shrine and Omens",
-      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
+      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
       "keepHeading": "What you keep",
       "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.",
       "affixesLabel": "Možné modifikátory",
@@ -8271,7 +8271,7 @@ export const cs_CZ: EnTranslations = {
       "tiersHeading": "Obtížnost",
       "tiersBody": "Výprava nabízí víc než jednu obtížnost. Vyšší zesílí nepřátele, přidá modifikátor běhu a zaplatí víc. Také chce, abys měl pár úrovní za sebou, než tě pustí dovnitř.",
       "affixesHeading": "Modifikátory běhu",
-      "affixesBody": "Těžší běhy losují modifikátor, který mění, jak sestup probíhá, od neklidných mrtvých přes zkažený vzduch po selhávající strop. Zvedají nebezpečí i odměnu společně. Každá výprava čerpá z modifikátorů, které sedí jejímu tématu; napříč říší vypadá jejich zásoba takto:",
+      "affixesBody": "Modifikátory se probouzejí, jak sestup klesá do hloubky: těžší obtížnost začíná s jedním a každý sestup získá další, jakmile padne jeho elita. Každý mění, jak se zbytek běhu hraje, od neklidných mrtvých přes zkažený vzduch po stoupající vodu. Každá výprava čerpá z modifikátorů, které sedí jejímu tématu; napříč říší vypadá jejich zásoba takto:",
       "marksHeading": "Známky výprav",
       "marksBody": "Čištění výprav vynáší Známky výprav, měnu drženou zvlášť od tvých peněz. Utrať je u strážce, abys posílil svou společnici a získal výbavu, kterou nikde jinde nenajdeš.\n\nZnámky odměňují nejvíc první běhy tvého dne. První tři dokončení každého dne platí plně a poté výprava platí dál, jen méně spolehlivě, přičemž těžší stupeň se drží lépe než ten lehčí. Počet se denně překlápí, takže není třeba vyždímat výpravu do dna: přijď zítra a dobrá sazba na tebe čeká.",
       "whereHeading": "Kde nějakou najít",
@@ -10743,13 +10743,13 @@ export const cs_CZ: EnTranslations = {
       "candlesAlly": "{name}: {count} Candles",
       "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
       "eliteMarks": "Banked Marks: {count}",
-      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them; a wipe or an abandon still pays them within the daily three full clears.",
+      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.",
       "votivesLabel": "Votives",
       "omenLabel": "Omen",
       "resonanceLabel": "Resonance",
       "abandon": "Abandon Descent",
       "abandonTitle": "Abandon the descent?",
-      "abandonBody": "You keep the XP and copper each floor banked, and banked elite Marks are paid within the daily three full clears. Your Votives, your Omen and the finale chest are lost.",
+      "abandonBody": "You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Votives, your Omen and the finale chest are lost.",
       "abandonConfirm": "Abandon",
       "abandonCancel": "Keep Going",
       "pickTitle": "Light a Votive",
@@ -10784,7 +10784,7 @@ export const cs_CZ: EnTranslations = {
       },
       "log": {
         "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
-        "eliteBanked": "The elite falls. {count} Delve Marks banked for the finish.",
+        "floorClearedElite": "Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.",
         "affixAdded": "The delve stirs: {affix} wakes.",
         "candleSelf": "Your Candle gutters out. Candles left: {count}.",
         "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
@@ -10811,7 +10811,7 @@ export const cs_CZ: EnTranslations = {
       "votive": {
         "vot_whetted_wick": {
           "name": "Whetted Wick",
-          "desc": "Your physical attacks deal 6% more damage."
+          "desc": "Your physical abilities deal 6% more damage."
         },
         "vot_kindled_verse": {
           "name": "Kindled Verse",
@@ -10823,7 +10823,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_bright_brand": {
           "name": "Bright Brand",
-          "desc": "Your physical attacks deal 10% more damage, and you gain 2% critical strike chance."
+          "desc": "Your physical abilities deal 10% more damage, and you gain 2% critical strike chance."
         },
         "vot_bright_psalm": {
           "name": "Bright Psalm",
@@ -10831,15 +10831,15 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_searing_wick": {
           "name": "Searing Wick",
-          "desc": "Your critical strikes with attacks and spells deal 15% more damage."
+          "desc": "Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells."
         },
         "vot_pyre_heart": {
           "name": "Pyre Heart",
-          "desc": "Your attacks and spells deal 12% more damage."
+          "desc": "Your abilities and spells deal 12% more damage."
         },
         "vot_ember_tithe": {
           "name": "Ember Tithe",
-          "desc": "Heal for 6% of the damage you deal to enemies in the descent."
+          "desc": "Heal for 6% of the damage you and your pet deal to enemies in the descent."
         },
         "vot_tallow_skin": {
           "name": "Tallow Skin",
@@ -10859,7 +10859,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_spare_candle": {
           "name": "Spare Candle",
-          "desc": "Gain a Candle. A Candle lets you rise again after a death (2 at most)."
+          "desc": "Gain a Candle (you can hold 2 at most). A Candle lets you rise again after a death."
         },
         "vot_unguttering_flame": {
           "name": "Unguttering Flame",
@@ -10867,11 +10867,11 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_last_light": {
           "name": "Last Light",
-          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
+          "desc": "Gain a Candle (2 at most), and rising from a Candle restores your full health and mana instead of half."
         },
         "vot_mending_wax": {
           "name": "Mending Wax",
-          "desc": "Clearing a floor restores 20% of your maximum health and mana."
+          "desc": "Clearing a fight floor restores 20% of your maximum health and mana."
         },
         "vot_soft_glow": {
           "name": "Soft Glow",
@@ -10887,29 +10887,29 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_relit_wick": {
           "name": "Relit Wick",
-          "desc": "Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana."
+          "desc": "Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana."
         },
         "vot_sanctified_wax": {
           "name": "Sanctified Wax",
-          "desc": "Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana."
+          "desc": "Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana."
         },
         "vot_golden_censer": {
           "name": "Golden Censer",
-          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper."
+          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish."
         }
       },
       "resonance": {
         "ember": {
           "name": "Ember Resonance",
-          "desc": "Your critical strikes with attacks and spells deal 10% more damage."
+          "desc": "Your critical strikes deal an extra 10% of a normal hit: from 200% to 210% for attacks and abilities, and from 150% to 160% for spells."
         },
         "ward": {
           "name": "Ward Resonance",
-          "desc": "Gain 5% maximum health and a Candle."
+          "desc": "Gain 5% maximum health and a Candle (2 at most)."
         },
         "grace": {
           "name": "Grace Resonance",
-          "desc": "Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana."
+          "desc": "Your healing spells heal for 5% more, and clearing a fight floor restores 25% of your maximum health and mana."
         }
       },
       "omen": {
@@ -10923,11 +10923,11 @@ export const cs_CZ: EnTranslations = {
         },
         "omen_heavy_hands": {
           "name": "Heavy Hands",
-          "desc": "Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
+          "desc": "Your abilities, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
         },
         "omen_snuffed_wick": {
           "name": "Snuffed Wick",
-          "desc": "Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears)."
+          "desc": "Every Candle you hold goes out. Until you gain another, your next death ends the descent for your whole party. Finish it for 3 extra Delve Marks (within the daily three full clears)."
         }
       },
       "unlock": {

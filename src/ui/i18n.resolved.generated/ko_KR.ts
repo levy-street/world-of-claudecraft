@@ -8243,22 +8243,22 @@ export const ko_KR: EnTranslations = {
       "companionLabel": "동료",
       "companionFmt": "{name}, {role}",
       "tiersLabel": "난이도",
-      "floorsLabel": "Descent",
-      "floorsFmt": "{tier}: {floors}",
+      "floorsLabel": "하강",
+      "floorsFmt": "{tier} 난이도: {floors}",
       "floorKind": {
-        "combat": "Fight",
-        "elite": "Elite",
-        "shrine": "Shrine",
-        "finale": "Guardian"
+        "combat": "전투",
+        "elite": "정예",
+        "shrine": "성소",
+        "finale": "수호자"
       },
-      "descentHeading": "The descent",
-      "descentBody": "Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.",
-      "votivesHeading": "Votives",
-      "votivesBody": "Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
-      "candlesHeading": "Candles, the shrine and Omens",
-      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
-      "keepHeading": "What you keep",
-      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.",
+      "descentHeading": "하강",
+      "descentBody": "모든 탐굴은 내려갈 때마다 새로 짜이는 새로운 하강입니다. 몇 차례의 전투, 3분의 1 지점에서 길을 지키는 정예, 숨을 고를 고요한 성소, 그리고 맨 아래의 수호자가 기다립니다. 방과 그 안의 적, 그리고 그들이 나타나는 순서는 매번 달라지며, 깊이 내려갈수록 탐굴은 더 거세게 저항합니다.",
+      "votivesHeading": "봉헌초",
+      "votivesBody": "전투에서 승리할 때마다 봉헌초 하나를 밝힐 수 있습니다. 세 가지 축복 중 하나를 고르면 다시 지상으로 올라갈 때까지 유지됩니다. 봉헌초는 세 서약에 속합니다. 더 강한 공격을 위한 잉걸불, 생존을 위한 수호, 치유와 행운을 위한 은총이며, 한 서약의 봉헌초를 셋 밝히면 그 서약의 공명이 깨어나 추가 보너스를 줍니다. 같은 선택지를 주는 하강은 없으니, 같은 빌드도 나오지 않습니다.",
+      "candlesHeading": "양초, 성소, 그리고 흉조",
+      "candlesBody": "하강할 때는 양초 하나를 지니고 내려갑니다. 쓰러지면 양초가 꺼지면서 방의 입구에서 되살아나고, 남은 양초 없이 다시 쓰러지면 하강은 끝납니다. 일부 봉헌초는 양초를 더해 주며, 중간쯤의 성소에서는 휴식할 수 있고 양초가 모두 꺼졌다면 하나를 다시 밝힐 수 있습니다. 노련한 탐굴자는 그 성소에서 흉조도 찾아냅니다. 남은 여정을 더 어렵게 만드는 대신, 살아서 거둘 수만 있다면 더 풍성한 보상을 안겨 주는 저주입니다.",
+      "keepHeading": "얻어 가는 것",
+      "keepBody": "정리한 방마다 그 자리에서 약간의 경험치와 돈을 받고, 정예는 탐굴 증표를 적립해 주므로 일찍 끝난 하강도 결코 헛되지 않습니다. 수호자와 그 뒤의 전리품은 끝까지 내려간 이들의 몫입니다. 더 깊이 내려가고 더 많은 하강을 완료할수록 관리인이 더 많은 것을 내어줍니다. 제안을 재점화할 기회, 성소의 흉조, 첫 전투 전의 봉헌초, 그리고 가장 깊은 곳의 제안에 나오는 더 희귀한 봉헌초까지.",
       "affixesLabel": "나타날 수 있는 고난 요소",
       "whatHeading": "탐굴이란",
       "whatBody": "탐굴은 당신과 많아야 한 명의 동료만을 위해 만들어지는 작은 인스턴스 던전으로, 방해받지 않는 개인 사본입니다. 세계에 선 탐굴 관리인이 지키는 게시판에서 시작해 아래로 내려가, 몇 개의 방을 싸워 지나고, 단 하나의 수호자로 끝을 맺습니다. 그 수호자 너머에 무엇이 기다리는지는 탐굴마다 다릅니다. 어떤 곳은 전리품을 자물쇠 뒤에 봉하고, 어떤 곳은 당신에게 의식을 요구합니다. 여정은 짧고 되풀이하도록 만들어졌으니, 열린 세계가 메마를 때마다 탐굴은 믿음직한 진전이 되어 줍니다.",
@@ -8271,7 +8271,7 @@ export const ko_KR: EnTranslations = {
       "tiersHeading": "난이도",
       "tiersBody": "탐굴은 둘 이상의 난이도를 제공합니다. 높은 난이도는 적을 더 강하게 만들고 고난 요소를 하나 더하며, 그만큼 더 많은 보상을 줍니다. 또한 입장하려면 일정 레벨 이상에 도달해 있어야 합니다.",
       "affixesHeading": "고난 요소",
-      "affixesBody": "더 어려운 탐굴에서는 진행 방식을 바꾸는 고난 요소가 하나 붙습니다. 잠들지 못한 죽은 자부터 탁한 공기, 무너져 가는 천장까지 그 종류는 다양합니다. 고난 요소는 위험과 보상을 함께 끌어올립니다. 각 탐굴은 저마다의 주제에 어울리는 고난 요소만 뽑아 쓰며, 왕국 전체로 보면 그 목록은 다음과 같습니다:",
+      "affixesBody": "고난 요소는 하강이 깊어질수록 깨어납니다. 더 높은 난이도는 하나를 안고 시작하며, 모든 하강은 정예가 쓰러지면 하나를 더 얻습니다. 각 고난 요소는 남은 여정의 흐름을 바꿉니다. 잠들지 못한 망자부터 탁한 공기, 불어나는 물까지. 각 탐굴은 그 주제에 맞는 고난 요소에서 뽑으며, 왕국 전체에서 그 목록은 다음과 같습니다:",
       "marksHeading": "탐굴 증표",
       "marksBody": "탐굴을 정리하면 탐굴 증표가 들어오는데, 당신의 돈과 따로 보관되는 화폐입니다. 관리인에게 써서 동료를 강하게 하고, 다른 어디에서도 찾을 수 없는 장비를 손에 넣으세요.\n\n증표는 하루의 첫 여정들에 가장 후하게 보답합니다. 매일 처음 세 번의 완주는 온전히 지급되고, 그 뒤로도 탐굴은 여전히 보답하지만 그만큼 미덥지는 않으며, 어려운 단계가 쉬운 단계보다 더 잘 버팁니다. 셈은 날마다 새로 돌아가므로 탐굴 하나를 바닥까지 짜낼 필요는 없습니다. 내일 다시 오면 좋은 비율이 기다리고 있습니다.",
       "whereHeading": "어디서 찾을 수 있나",
@@ -10489,13 +10489,13 @@ export const ko_KR: EnTranslations = {
       "moduleEnter": "{name}: {objective}",
       "objectiveClearRoom": "방을 정리하세요.",
       "objectiveDefeatBoss": "우두머리를 처치하세요.",
-      "objectiveShrine": "Kneel at the shrine.",
-      "noVotive": "You have no Votive to choose right now.",
-      "votiveNotOnOffer": "That Votive is not on offer.",
-      "noRekindle": "You cannot Rekindle again this descent.",
-      "shrineUsed": "You have already knelt at this shrine.",
-      "shrineEmpty": "The shrine has nothing to offer you.",
-      "shrineNotOnOffer": "That is not on offer at the shrine.",
+      "objectiveShrine": "성소에 무릎 꿇으세요.",
+      "noVotive": "지금은 선택할 봉헌초가 없습니다.",
+      "votiveNotOnOffer": "제안된 봉헌초가 아닙니다.",
+      "noRekindle": "이번 하강에서는 더 이상 재점화할 수 없습니다.",
+      "shrineUsed": "이미 이 성소에 무릎 꿇었습니다.",
+      "shrineEmpty": "성소가 당신에게 내어줄 것이 없습니다.",
+      "shrineNotOnOffer": "성소에서 제공하는 것이 아닙니다.",
       "tombstoneHint": "방을 정리하면 북쪽으로 묘비 통로가 열립니다.",
       "tombstoneOpen": "봉인된 묘비 통로가 북쪽으로 갈리며 열립니다. 그 안으로 걸어 들어가 계속 진행하세요.",
       "tombstoneInto": "묘비를 통과해 {name}(으)로 들어갑니다.",
@@ -10713,7 +10713,7 @@ export const ko_KR: EnTranslations = {
       "kill_boss": "{boss} 처치",
       "recover_artifact": "매장 명부 회수",
       "clear_room": "방 정리",
-      "shrine": "Kneel at the Wayside Shrine, then go on"
+      "shrine": "길가 성소에 무릎 꿇은 뒤 계속 나아가세요"
     },
     "summary": {
       "title": "탐굴 완료",
@@ -10727,228 +10727,228 @@ export const ko_KR: EnTranslations = {
       "failed": "탐굴에 실패했습니다. 브라더 할벤에게로 돌아갑니다."
     },
     "descent": {
-      "title": "The Descent",
-      "floorLine": "Floor {current} of {total}: {kind}",
+      "title": "하강",
+      "floorLine": "{total}층 중 {current}층: {kind}",
       "kind": {
-        "combat": "Fight",
-        "elite": "Elite",
-        "shrine": "Shrine",
-        "finale": "Finale"
+        "combat": "전투",
+        "elite": "정예",
+        "shrine": "성소",
+        "finale": "결전"
       },
-      "next": "Next: {kind}",
-      "pathAria": "Descent map: floor {current} of {total}",
-      "depth": "Enemies here: +{levels} levels, +{pct} health and damage",
-      "affixesPending": "Affixes still to wake: {count}",
-      "candles": "Candles: {count}",
-      "candlesAlly": "{name}: {count} Candles",
-      "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
-      "eliteMarks": "Banked Marks: {count}",
-      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them; a wipe or an abandon still pays them within the daily three full clears.",
-      "votivesLabel": "Votives",
-      "omenLabel": "Omen",
-      "resonanceLabel": "Resonance",
-      "abandon": "Abandon Descent",
-      "abandonTitle": "Abandon the descent?",
-      "abandonBody": "You keep the XP and copper each floor banked, and banked elite Marks are paid within the daily three full clears. Your Votives, your Omen and the finale chest are lost.",
-      "abandonConfirm": "Abandon",
-      "abandonCancel": "Keep Going",
-      "pickTitle": "Light a Votive",
-      "pickTier": "{tier} Votives",
-      "pickPending": "{count} more offers waiting",
-      "rekindle": "Rekindle",
-      "later": "Decide Later",
-      "rekindleAria": "Rekindle: replace these three Votives with three new ones ({count} left this descent)",
-      "cardAria": "{name}, {tier} {vow} Votive: {description}",
-      "shrineTitle": "Wayside Shrine",
-      "shrineSub": "Rest, or take an Omen for a richer finish.",
-      "shrineCardAria": "{name}: {description}",
+      "next": "다음: {kind}",
+      "pathAria": "하강 지도: {total}층 중 {current}층",
+      "depth": "이곳의 적: 레벨 +{levels}, 생명력과 피해 +{pct}",
+      "affixesPending": "아직 깨어나지 않은 고난 요소: {count}",
+      "candles": "양초: {count}",
+      "candlesAlly": "{name}: 양초 {count}개",
+      "candlesTip": "양초가 있으면 죽은 뒤 층 입구에서 다시 일어날 수 있습니다. 남은 양초가 없으면 다음 죽음으로 파티의 하강이 끝납니다.",
+      "eliteMarks": "적립된 증표: {count}",
+      "eliteMarksTip": "정예 층에서 적립된 탐굴 증표입니다. 하강을 완료하면 받을 수 있습니다. 전멸하거나 포기해도 일일 완전 클리어 3회 한도 내에서 지급되지만, 그 3회 중 1회를 소모합니다.",
+      "votivesLabel": "봉헌초",
+      "omenLabel": "흉조",
+      "resonanceLabel": "공명",
+      "abandon": "하강 포기",
+      "abandonTitle": "하강을 포기하시겠습니까?",
+      "abandonBody": "각 층에서 적립한 경험치와 동화는 유지됩니다. 적립된 정예 증표는 일일 완전 클리어 3회 한도 내에서 지급되며, 그 3회 중 1회를 소모합니다. 봉헌초, 흉조, 결전 상자는 잃게 됩니다.",
+      "abandonConfirm": "포기",
+      "abandonCancel": "계속 진행",
+      "pickTitle": "봉헌초 밝히기",
+      "pickTier": "{tier} 봉헌초",
+      "pickPending": "대기 중인 제안 {count}개 더",
+      "rekindle": "재점화",
+      "later": "나중에 결정",
+      "rekindleAria": "재점화: 이 봉헌초 3개를 새 봉헌초 3개로 교체 (이번 하강에서 {count}회 남음)",
+      "cardAria": "{name}, {tier} {vow} 봉헌초: {description}",
+      "shrineTitle": "길가 성소",
+      "shrineSub": "휴식하거나, 더 풍성한 완료 보상을 위해 흉조를 받아들이세요.",
+      "shrineCardAria": "{name} 선택지: {description}",
       "rest": {
-        "name": "Rest",
-        "desc": "Restore your health and mana, and relight a Candle if all of yours have gone out."
+        "name": "휴식",
+        "desc": "생명력과 마나를 회복하고, 양초가 모두 꺼졌다면 하나를 다시 밝힙니다."
       },
       "vow": {
-        "ember": "Ember",
-        "ward": "Ward",
-        "grace": "Grace"
+        "ember": "잉걸불",
+        "ward": "수호",
+        "grace": "은총"
       },
       "tier": {
-        "tallow": "Tallow",
-        "beeswax": "Beeswax",
-        "hallowed": "Hallowed"
+        "tallow": "수지",
+        "beeswax": "밀랍",
+        "hallowed": "축성"
       },
       "banner": {
-        "floor": "Floor {current}: {kind}",
-        "offer": "A Votive awaits",
-        "resonance": "{vow} Resonance",
-        "unlock": "Descent unlock: {name}"
+        "floor": "{current}층: {kind}",
+        "offer": "봉헌초가 기다립니다",
+        "resonance": "{vow} 공명",
+        "unlock": "하강 해금: {name}"
       },
       "log": {
-        "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
-        "eliteBanked": "The elite falls. {count} Delve Marks banked for the finish.",
-        "affixAdded": "The delve stirs: {affix} wakes.",
-        "candleSelf": "Your Candle gutters out. Candles left: {count}.",
-        "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
-        "votiveSelf": "You light {name}.",
-        "votiveAlly": "{player} lights {name}.",
-        "resonanceSelf": "Your {vow} Resonance wakes: {description}",
-        "resonanceAlly": "{player}'s {vow} Resonance wakes.",
-        "restSelf": "You rest at the shrine.",
-        "restAlly": "{player} rests at the shrine.",
-        "omenSelf": "You accept an Omen: {name}.",
-        "omenAlly": "{player} accepts an Omen: {name}.",
-        "unlock": "Descent unlock earned: {name}. {description}",
-        "settled": "{count} banked Delve Marks paid.",
-        "failedOn": "The descent ends on floor {current} of {total}."
+        "floorCleared": "{current}층 정리: 경험치 +{xp}, {money} 적립.",
+        "floorClearedElite": "{current}층 정리: 경험치 +{xp}, {money} 적립. 정예가 쓰러졌고, 완료 시 받을 탐굴 증표 {count}개가 적립됩니다.",
+        "affixAdded": "탐굴이 꿈틀거립니다: {affix}이(가) 깨어납니다.",
+        "candleSelf": "당신의 양초가 꺼집니다. 남은 양초: {count}개.",
+        "candleAlly": "{name}의 양초가 꺼집니다. 남은 양초: {count}개.",
+        "votiveSelf": "{name}에 불을 밝힙니다.",
+        "votiveAlly": "{player} 님이 {name}에 불을 밝힙니다.",
+        "resonanceSelf": "{vow} 공명이 깨어납니다: {description}",
+        "resonanceAlly": "{player} 님의 {vow} 공명이 깨어납니다.",
+        "restSelf": "성소에서 휴식합니다.",
+        "restAlly": "{player} 님이 성소에서 휴식합니다.",
+        "omenSelf": "흉조를 받아들입니다: {name}.",
+        "omenAlly": "{player} 님이 흉조를 받아들입니다: {name}.",
+        "unlock": "하강 해금 획득: {name}. {description}",
+        "settled": "적립된 탐굴 증표 {count}개가 지급되었습니다.",
+        "failedOn": "하강이 {total}층 중 {current}층에서 끝납니다."
       },
       "board": {
-        "schedule": "{count} floors: {kinds}",
-        "deepest": "Deepest descent: {count} floors",
-        "deepestNone": "You have not descended yet.",
-        "unlocksTitle": "Descent Unlocks",
-        "unlockLocked": "Locked",
-        "unlockEarned": "Earned"
+        "schedule": "{count}개 층: {kinds}",
+        "deepest": "최고 하강 기록: {count}층",
+        "deepestNone": "아직 하강한 적이 없습니다.",
+        "unlocksTitle": "하강 해금",
+        "unlockLocked": "잠김",
+        "unlockEarned": "획득"
       },
       "votive": {
         "vot_whetted_wick": {
-          "name": "Whetted Wick",
-          "desc": "Your physical attacks deal 6% more damage."
+          "name": "벼린 심지",
+          "desc": "물리 능력의 피해가 6% 증가합니다."
         },
         "vot_kindled_verse": {
-          "name": "Kindled Verse",
-          "desc": "Your spells deal 6% more damage."
+          "name": "불붙은 구절",
+          "desc": "주문 피해가 6% 증가합니다."
         },
         "vot_keen_flame": {
-          "name": "Keen Flame",
-          "desc": "Gain 3% critical strike chance."
+          "name": "예리한 불꽃",
+          "desc": "치명타 확률이 3% 증가합니다."
         },
         "vot_bright_brand": {
-          "name": "Bright Brand",
-          "desc": "Your physical attacks deal 10% more damage, and you gain 2% critical strike chance."
+          "name": "찬란한 칼날",
+          "desc": "물리 능력의 피해가 10% 증가하고, 치명타 확률이 2% 증가합니다."
         },
         "vot_bright_psalm": {
-          "name": "Bright Psalm",
-          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
+          "name": "찬란한 시편",
+          "desc": "주문 피해가 10% 증가하고, 치명타 확률이 2% 증가합니다."
         },
         "vot_searing_wick": {
-          "name": "Searing Wick",
-          "desc": "Your critical strikes with attacks and spells deal 15% more damage."
+          "name": "작열하는 심지",
+          "desc": "치명타가 일반 적중의 15%만큼 추가 피해를 입힙니다. 공격과 능력은 200%에서 215%로, 주문은 150%에서 165%로 증가합니다."
         },
         "vot_pyre_heart": {
-          "name": "Pyre Heart",
-          "desc": "Your attacks and spells deal 12% more damage."
+          "name": "화장단의 심장",
+          "desc": "능력과 주문의 피해가 12% 증가합니다."
         },
         "vot_ember_tithe": {
-          "name": "Ember Tithe",
-          "desc": "Heal for 6% of the damage you deal to enemies in the descent."
+          "name": "잉걸불 십일조",
+          "desc": "하강 중 자신과 소환수가 적에게 입힌 피해의 6%만큼 생명력을 회복합니다."
         },
         "vot_tallow_skin": {
-          "name": "Tallow Skin",
-          "desc": "Gain 6% maximum health."
+          "name": "수지 살갗",
+          "desc": "최대 생명력이 6% 증가합니다."
         },
         "vot_iron_wick": {
-          "name": "Iron Wick",
-          "desc": "Gain 12% armor."
+          "name": "강철 심지",
+          "desc": "방어도가 12% 증가합니다."
         },
         "vot_steady_flame": {
-          "name": "Steady Flame",
-          "desc": "Gain 3% dodge chance."
+          "name": "흔들림 없는 불꽃",
+          "desc": "회피 확률이 3% 증가합니다."
         },
         "vot_warded_vigil": {
-          "name": "Warded Vigil",
-          "desc": "Gain 10% maximum health and 10% armor."
+          "name": "수호의 철야",
+          "desc": "최대 생명력과 방어도가 각각 10% 증가합니다."
         },
         "vot_spare_candle": {
-          "name": "Spare Candle",
-          "desc": "Gain a Candle. A Candle lets you rise again after a death (2 at most)."
+          "name": "여분의 양초",
+          "desc": "양초를 1개 얻습니다(최대 2개까지 보유 가능). 양초가 있으면 죽은 뒤 다시 일어날 수 있습니다."
         },
         "vot_unguttering_flame": {
-          "name": "Unguttering Flame",
-          "desc": "Gain 15% maximum health and 4% dodge chance."
+          "name": "꺼지지 않는 불꽃",
+          "desc": "최대 생명력이 15%, 회피 확률이 4% 증가합니다."
         },
         "vot_last_light": {
-          "name": "Last Light",
-          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
+          "name": "마지막 불빛",
+          "desc": "양초를 1개 얻고(최대 2개), 양초로 다시 일어날 때 생명력과 마나가 절반이 아닌 전부 회복됩니다."
         },
         "vot_mending_wax": {
-          "name": "Mending Wax",
-          "desc": "Clearing a floor restores 20% of your maximum health and mana."
+          "name": "치유의 밀랍",
+          "desc": "전투 층을 정리하면 최대 생명력과 마나의 20%가 회복됩니다."
         },
         "vot_soft_glow": {
-          "name": "Soft Glow",
-          "desc": "Your healing spells heal for 8% more."
+          "name": "은은한 빛",
+          "desc": "치유 주문의 치유량이 8% 증가합니다."
         },
         "vot_gilded_wick": {
-          "name": "Gilded Wick",
-          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
+          "name": "금빛 심지",
+          "desc": "이번 하강을 완료하면 탐굴 증표 1개를 추가로 받습니다(일일 완전 클리어 3회 한도 내)."
         },
         "vot_warm_hands": {
-          "name": "Warm Hands",
-          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
+          "name": "따스한 손",
+          "desc": "치유 주문의 치유량이 15% 증가하고, 최대 마나가 10% 증가합니다."
         },
         "vot_relit_wick": {
-          "name": "Relit Wick",
-          "desc": "Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana."
+          "name": "다시 붙인 심지",
+          "desc": "체력이 10% 증가하고, 전투 층을 정리하면 최대 생명력과 마나의 10%가 회복됩니다."
         },
         "vot_sanctified_wax": {
-          "name": "Sanctified Wax",
-          "desc": "Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana."
+          "name": "성화된 밀랍",
+          "desc": "치유 주문의 치유량이 10% 증가하고, 전투 층을 정리하면 최대 생명력과 마나의 35%가 회복됩니다."
         },
         "vot_golden_censer": {
-          "name": "Golden Censer",
-          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper."
+          "name": "황금 향로",
+          "desc": "이번 하강을 완료하면 탐굴 증표 2개를 추가로 받고(일일 완전 클리어 3회 한도 내), 완료 보상 동화가 두 배가 됩니다."
         }
       },
       "resonance": {
         "ember": {
-          "name": "Ember Resonance",
-          "desc": "Your critical strikes with attacks and spells deal 10% more damage."
+          "name": "잉걸불 공명",
+          "desc": "치명타가 일반 적중의 10%만큼 추가 피해를 입힙니다. 공격과 능력은 200%에서 210%로, 주문은 150%에서 160%로 증가합니다."
         },
         "ward": {
-          "name": "Ward Resonance",
-          "desc": "Gain 5% maximum health and a Candle."
+          "name": "수호 공명",
+          "desc": "최대 생명력이 5% 증가하고 양초를 1개 얻습니다(최대 2개)."
         },
         "grace": {
-          "name": "Grace Resonance",
-          "desc": "Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana."
+          "name": "은총 공명",
+          "desc": "치유 주문의 치유량이 5% 증가하고, 전투 층을 정리하면 최대 생명력과 마나의 25%가 회복됩니다."
         }
       },
       "omen": {
         "omen_thin_blood": {
-          "name": "Thin Blood",
-          "desc": "You have 15% less maximum health. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+          "name": "묽은 피",
+          "desc": "최대 생명력이 15% 감소합니다. 하강을 완료하면 탐굴 증표 2개를 추가로 받습니다(일일 완전 클리어 3회 한도 내)."
         },
         "omen_rusted_mail": {
-          "name": "Rusted Mail",
-          "desc": "You have 30% less armor. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+          "name": "녹슨 사슬갑옷",
+          "desc": "방어도가 30% 감소합니다. 하강을 완료하면 탐굴 증표 2개를 추가로 받습니다(일일 완전 클리어 3회 한도 내)."
         },
         "omen_heavy_hands": {
-          "name": "Heavy Hands",
-          "desc": "Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
+          "name": "무거운 손",
+          "desc": "능력, 주문, 치유 효과가 10% 약해집니다. 하강을 완료하면 탐굴 증표 2개를 추가로 받고(일일 완전 클리어 3회 한도 내) 클리어 경험치가 50% 증가합니다."
         },
         "omen_snuffed_wick": {
-          "name": "Snuffed Wick",
-          "desc": "Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears)."
+          "name": "꺼진 심지",
+          "desc": "가진 양초가 모두 꺼집니다. 양초를 새로 얻기 전까지는 다음 죽음으로 파티 전체의 하강이 끝납니다. 하강을 완료하면 탐굴 증표 3개를 추가로 받습니다(일일 완전 클리어 3회 한도 내)."
         }
       },
       "unlock": {
         "kindling": {
-          "name": "Kindling",
-          "desc": "Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices."
+          "name": "불쏘시개",
+          "desc": "정예 층 정리: 하강마다 한 번, 봉헌초 제안을 재점화해 새로운 선택지 3개를 받습니다."
         },
         "first_light": {
-          "name": "First Light",
-          "desc": "Finish a descent: the shrine offers Omens, curses that pay out at the finish."
+          "name": "첫 불빛",
+          "desc": "하강 1회 완료: 성소에서 완료 시 보상을 주는 저주, 흉조를 제안합니다."
         },
         "candlewatch": {
-          "name": "Candlewatch",
-          "desc": "Finish 5 descents: begin every descent with a Tallow Votive offer."
+          "name": "촛불 파수",
+          "desc": "하강 5회 완료: 모든 하강을 수지 봉헌초 제안으로 시작합니다."
         },
         "hallowed_ground": {
-          "name": "Hallowed Ground",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Hallowed Votives."
+          "name": "축성된 땅",
+          "desc": "영웅 하강 완료: 잉걸불 십일조와 마지막 불빛이 축성 봉헌초에 추가됩니다."
         }
       },
-      "shrineName": "Wayside Shrine"
+      "shrineName": "길가 성소"
     },
     "npc": {
       "halven": {
@@ -19917,10 +19917,10 @@ export const ko_KR: EnTranslations = {
         "name": "성인 잃은 조상"
       },
       "reliquary_ossuary_castellan": {
-        "name": "Ossuary Castellan"
+        "name": "납골당 성주"
       },
       "reliquary_gravecall_hierophant": {
-        "name": "Gravecall Hierophant"
+        "name": "무덤부름 대신관"
       },
       "deacon_varric": {
         "name": "부제 반드릭"
@@ -19968,10 +19968,10 @@ export const ko_KR: EnTranslations = {
         "name": "성가대 노예"
       },
       "litany_silt_colossus": {
-        "name": "Silt Colossus"
+        "name": "진흙 거상"
       },
       "litany_drowned_precentor": {
-        "name": "Drowned Precentor"
+        "name": "익사한 성가대장"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "나할리아 수녀, 익사한 성가"

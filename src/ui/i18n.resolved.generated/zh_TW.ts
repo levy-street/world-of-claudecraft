@@ -8243,22 +8243,22 @@ export const zh_TW: EnTranslations = {
       "companionLabel": "同伴",
       "companionFmt": "{name}，{role}",
       "tiersLabel": "難度",
-      "floorsLabel": "Descent",
-      "floorsFmt": "{tier}: {floors}",
+      "floorsLabel": "下探",
+      "floorsFmt": "{tier}：{floors}",
       "floorKind": {
-        "combat": "Fight",
-        "elite": "Elite",
-        "shrine": "Shrine",
-        "finale": "Guardian"
+        "combat": "戰鬥",
+        "elite": "精英",
+        "shrine": "神龕",
+        "finale": "守護者"
       },
-      "descentHeading": "The descent",
-      "descentBody": "Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.",
-      "votivesHeading": "Votives",
-      "votivesBody": "Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
-      "candlesHeading": "Candles, the shrine and Omens",
-      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
-      "keepHeading": "What you keep",
-      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.",
+      "descentHeading": "下探",
+      "descentBody": "每趟旅程都是一場全新的下探，每次深入都會重新佈局：幾場戰鬥、在三分之一處把守去路的精英、一座讓你喘口氣的寧靜神龕，以及盤踞底層的守護者。房間、其中的敵人與它們出現的順序每趟都不同，而你越往深處走，秘探的反撲就越猛烈。",
+      "votivesHeading": "願燭",
+      "votivesBody": "每贏下一場戰鬥，你就能點亮一盞願燭：從三項賜福中選擇一項，效果持續到你爬回地面為止。願燭分屬三種誓約：餘燼主掌更猛烈的攻擊，庇護主掌存活，恩典主掌治癒與財運；點亮同一誓約的三盞願燭會喚醒其共鳴，帶來額外加成。沒有兩趟下探會給你相同的選擇，因此也不會出現兩套相同的組合。",
+      "candlesHeading": "命燭、神龕與凶兆",
+      "candlesBody": "你會帶著一支命燭向下深入。倒下時，它會熄滅並讓你在房間起點重新起身；若命燭耗盡後再次倒下，這趟下探便告結束。部分願燭會增加命燭，而途中的神龕能讓你歇息，並在命燭全部熄滅時重新點燃一支。老練的秘探者也會在那座神龕發現凶兆：讓剩餘旅程更加艱難的詛咒，以換取更豐厚的終局獎勵，前提是你能活著領取。",
+      "keepHeading": "你能保留什麼",
+      "keepBody": "每清除一個房間都會當場給予少量經驗值與錢幣，精英則會為你存入秘探印記，因此即使下探提前結束也絕不白費。守護者與其後的戰利品只屬於走完全程的人。隨著你越走越深、完成越多次下探，看守人會給你更多可運用的手段：重燃一次選擇的機會、神龕中的凶兆、第一場戰鬥前的一盞願燭，以及最深處選項中更稀有的願燭。",
       "affixesLabel": "可能出現的詞綴",
       "whatHeading": "何謂秘探",
       "whatBody": "秘探是一處小型的獨立地城，只為你和至多一位盟友而生成，是一份不會被人打擾的私人副本。你從世界中由秘探守護者看管的告示板啟動它，往下潛入，一路打穿幾間屋子，最後終結於唯一一名守衛。那名守衛之後等著什麼，各處秘探並不相同：有的把戰利品封在一把鎖後面，有的則要你完成一場儀式。每趟都很快，而且本就為重複而設，因此每當開放世界枯竭時，秘探都是一份可靠的進展。",
@@ -8271,7 +8271,7 @@ export const zh_TW: EnTranslations = {
       "tiersHeading": "難度",
       "tiersBody": "一座秘探提供不只一種難度。較高的難度會讓敵人更強，並擲入一項旅程詞綴，相應地也給予更豐厚的報酬。它同時要求你先累積幾個等級，才會放你進入。",
       "affixesHeading": "旅程詞綴",
-      "affixesBody": "較高難度的旅程會擲出一項詞綴，改變這趟探索的進行方式，從不安的亡者到污濁的空氣，再到搖搖欲墜的屋頂結構。它們同時提高了危險與獎勵。每座秘探都會從契合自身主題的詞綴中抽取；就整個王國而言，詞綴池如下：",
+      "affixesBody": "隨著下探深入，旅程詞綴會逐一甦醒：較高難度一開始便帶有一個，而每趟下探在精英倒下後都會再多一個。每個詞綴都會改變剩餘旅程的玩法，從不安的亡者、污濁的空氣到上漲的水位。每座秘探會從符合其主題的詞綴中抽取；放眼整個國度，詞綴池如下：",
       "marksHeading": "秘探印記",
       "marksBody": "清理秘探可獲得秘探印記，這是一種與你的金錢分開保管的貨幣。把它們花在守護者那裡，用以強化你的同伴，並換取別處找不到的裝備。\n\n印記對你一天中最初的幾趟給予最多回報。每天前三次通關全額支付，此後秘探依然給予回報，只是不那麼穩定，其中較難的層級比較容易的層級更能維持。這個計數每天翻新，所以沒必要把一處秘探刷到榨乾：明天再來，好的回報率依舊等著你。",
       "whereHeading": "何處能找到",
@@ -10489,13 +10489,13 @@ export const zh_TW: EnTranslations = {
       "moduleEnter": "{name}：{objective}",
       "objectiveClearRoom": "清空房間。",
       "objectiveDefeatBoss": "擊敗首領。",
-      "objectiveShrine": "Kneel at the shrine.",
-      "noVotive": "You have no Votive to choose right now.",
-      "votiveNotOnOffer": "That Votive is not on offer.",
-      "noRekindle": "You cannot Rekindle again this descent.",
-      "shrineUsed": "You have already knelt at this shrine.",
-      "shrineEmpty": "The shrine has nothing to offer you.",
-      "shrineNotOnOffer": "That is not on offer at the shrine.",
+      "objectiveShrine": "在神龕前跪拜。",
+      "noVotive": "你目前沒有可選擇的願燭。",
+      "votiveNotOnOffer": "該願燭不在可選之列。",
+      "noRekindle": "本次下探你無法再重燃。",
+      "shrineUsed": "你已經在這座神龕前跪拜過了。",
+      "shrineEmpty": "神龕沒有任何可給予你的事物。",
+      "shrineNotOnOffer": "神龕並未提供該選項。",
       "tombstoneHint": "房間清空後，一條墓碑通道會在北方開啟。",
       "tombstoneOpen": "一條被封的墓碑通道在北方軋軋開啟。走進其中以繼續前進。",
       "tombstoneInto": "你穿過墓碑進入 {name}。",
@@ -10713,7 +10713,7 @@ export const zh_TW: EnTranslations = {
       "kill_boss": "擊殺 {boss}",
       "recover_artifact": "尋回葬儀名冊",
       "clear_room": "清空房間",
-      "shrine": "Kneel at the Wayside Shrine, then go on"
+      "shrine": "在道旁神龕前跪拜，然後繼續前進"
     },
     "summary": {
       "title": "秘探完成",
@@ -10727,228 +10727,228 @@ export const zh_TW: EnTranslations = {
       "failed": "秘探旅程失敗。你被送回哈爾文修士身邊。"
     },
     "descent": {
-      "title": "The Descent",
-      "floorLine": "Floor {current} of {total}: {kind}",
+      "title": "下探",
+      "floorLine": "第 {current} 層，共 {total} 層：{kind}",
       "kind": {
-        "combat": "Fight",
-        "elite": "Elite",
-        "shrine": "Shrine",
-        "finale": "Finale"
+        "combat": "戰鬥",
+        "elite": "精英",
+        "shrine": "神龕",
+        "finale": "終局"
       },
-      "next": "Next: {kind}",
-      "pathAria": "Descent map: floor {current} of {total}",
-      "depth": "Enemies here: +{levels} levels, +{pct} health and damage",
-      "affixesPending": "Affixes still to wake: {count}",
-      "candles": "Candles: {count}",
-      "candlesAlly": "{name}: {count} Candles",
-      "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
-      "eliteMarks": "Banked Marks: {count}",
-      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them; a wipe or an abandon still pays them within the daily three full clears.",
-      "votivesLabel": "Votives",
-      "omenLabel": "Omen",
-      "resonanceLabel": "Resonance",
-      "abandon": "Abandon Descent",
-      "abandonTitle": "Abandon the descent?",
-      "abandonBody": "You keep the XP and copper each floor banked, and banked elite Marks are paid within the daily three full clears. Your Votives, your Omen and the finale chest are lost.",
-      "abandonConfirm": "Abandon",
-      "abandonCancel": "Keep Going",
-      "pickTitle": "Light a Votive",
-      "pickTier": "{tier} Votives",
-      "pickPending": "{count} more offers waiting",
-      "rekindle": "Rekindle",
-      "later": "Decide Later",
-      "rekindleAria": "Rekindle: replace these three Votives with three new ones ({count} left this descent)",
-      "cardAria": "{name}, {tier} {vow} Votive: {description}",
-      "shrineTitle": "Wayside Shrine",
-      "shrineSub": "Rest, or take an Omen for a richer finish.",
-      "shrineCardAria": "{name}: {description}",
+      "next": "下一層：{kind}",
+      "pathAria": "下探地圖：第 {current} 層，共 {total} 層",
+      "depth": "此處敵人：等級 +{levels}，生命值與傷害 +{pct}",
+      "affixesPending": "尚待甦醒的詞綴：{count}",
+      "candles": "命燭：{count}",
+      "candlesAlly": "{name}：{count} 支命燭",
+      "candlesTip": "命燭能讓你在死亡後於該層入口重新起身。命燭耗盡時，你的下一次死亡將使整個隊伍的下探結束。",
+      "eliteMarks": "已存入印記：{count}",
+      "eliteMarksTip": "精英層為你存入的秘探印記。完成下探即可領取。團滅或放棄時仍會在每日三次完整通關的額度內發放，但會佔用其中一次。",
+      "votivesLabel": "願燭",
+      "omenLabel": "凶兆",
+      "resonanceLabel": "共鳴",
+      "abandon": "放棄下探",
+      "abandonTitle": "要放棄這趟下探嗎？",
+      "abandonBody": "你會保留每層已存入的經驗值與銅幣。已存入的精英印記會在每日三次完整通關的額度內發放，並佔用其中一次。你的願燭、凶兆與終局寶箱將會失去。",
+      "abandonConfirm": "放棄",
+      "abandonCancel": "繼續前進",
+      "pickTitle": "點亮一盞願燭",
+      "pickTier": "{tier}願燭",
+      "pickPending": "還有 {count} 組選擇等待中",
+      "rekindle": "重燃",
+      "later": "稍後決定",
+      "rekindleAria": "重燃：以三盞新的願燭替換這三盞（本次下探剩餘 {count} 次）",
+      "cardAria": "{name}，{tier}{vow}願燭：{description}",
+      "shrineTitle": "道旁神龕",
+      "shrineSub": "歇息，或接受凶兆以換取更豐厚的終局獎勵。",
+      "shrineCardAria": "{name}：{description}",
       "rest": {
-        "name": "Rest",
-        "desc": "Restore your health and mana, and relight a Candle if all of yours have gone out."
+        "name": "歇息",
+        "desc": "恢復你的生命值與法力值；若你的命燭已全部熄滅，則重新點燃一支。"
       },
       "vow": {
-        "ember": "Ember",
-        "ward": "Ward",
-        "grace": "Grace"
+        "ember": "餘燼",
+        "ward": "庇護",
+        "grace": "恩典"
       },
       "tier": {
-        "tallow": "Tallow",
-        "beeswax": "Beeswax",
-        "hallowed": "Hallowed"
+        "tallow": "獸脂",
+        "beeswax": "蜂蠟",
+        "hallowed": "聖化"
       },
       "banner": {
-        "floor": "Floor {current}: {kind}",
-        "offer": "A Votive awaits",
-        "resonance": "{vow} Resonance",
-        "unlock": "Descent unlock: {name}"
+        "floor": "第 {current} 層：{kind}",
+        "offer": "一盞願燭正等待著你",
+        "resonance": "{vow}共鳴",
+        "unlock": "下探解鎖：{name}"
       },
       "log": {
-        "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
-        "eliteBanked": "The elite falls. {count} Delve Marks banked for the finish.",
-        "affixAdded": "The delve stirs: {affix} wakes.",
-        "candleSelf": "Your Candle gutters out. Candles left: {count}.",
-        "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
-        "votiveSelf": "You light {name}.",
-        "votiveAlly": "{player} lights {name}.",
-        "resonanceSelf": "Your {vow} Resonance wakes: {description}",
-        "resonanceAlly": "{player}'s {vow} Resonance wakes.",
-        "restSelf": "You rest at the shrine.",
-        "restAlly": "{player} rests at the shrine.",
-        "omenSelf": "You accept an Omen: {name}.",
-        "omenAlly": "{player} accepts an Omen: {name}.",
-        "unlock": "Descent unlock earned: {name}. {description}",
-        "settled": "{count} banked Delve Marks paid.",
-        "failedOn": "The descent ends on floor {current} of {total}."
+        "floorCleared": "第 {current} 層已清除：+{xp} 經驗值，存入 +{money}。",
+        "floorClearedElite": "第 {current} 層已清除：+{xp} 經驗值，存入 +{money}。精英倒下了，{count} 枚秘探印記已存入，待完成時領取。",
+        "affixAdded": "秘探騷動起來：{affix}甦醒了。",
+        "candleSelf": "你的命燭熄滅了。剩餘命燭：{count}。",
+        "candleAlly": "{name}的命燭熄滅了。剩餘命燭：{count}。",
+        "votiveSelf": "你點亮了{name}。",
+        "votiveAlly": "{player} 點亮了{name}。",
+        "resonanceSelf": "你的{vow}共鳴甦醒了：{description}",
+        "resonanceAlly": "{player}的{vow}共鳴甦醒了。",
+        "restSelf": "你在神龕旁歇息。",
+        "restAlly": "{player} 在神龕旁歇息。",
+        "omenSelf": "你接受了凶兆：{name}。",
+        "omenAlly": "{player} 接受了凶兆：{name}。",
+        "unlock": "獲得下探解鎖：{name}。{description}",
+        "settled": "已發放 {count} 枚存入的秘探印記。",
+        "failedOn": "下探止於第 {current} 層（共 {total} 層）。"
       },
       "board": {
-        "schedule": "{count} floors: {kinds}",
-        "deepest": "Deepest descent: {count} floors",
-        "deepestNone": "You have not descended yet.",
-        "unlocksTitle": "Descent Unlocks",
-        "unlockLocked": "Locked",
-        "unlockEarned": "Earned"
+        "schedule": "{count} 層：{kinds}",
+        "deepest": "最深下探：{count} 層",
+        "deepestNone": "你尚未下探過。",
+        "unlocksTitle": "下探解鎖",
+        "unlockLocked": "未解鎖",
+        "unlockEarned": "已獲得"
       },
       "votive": {
         "vot_whetted_wick": {
-          "name": "Whetted Wick",
-          "desc": "Your physical attacks deal 6% more damage."
+          "name": "磨利燭芯",
+          "desc": "你的物理技能造成的傷害提高 6%。"
         },
         "vot_kindled_verse": {
-          "name": "Kindled Verse",
-          "desc": "Your spells deal 6% more damage."
+          "name": "燃火詩篇",
+          "desc": "你的法術造成的傷害提高 6%。"
         },
         "vot_keen_flame": {
-          "name": "Keen Flame",
-          "desc": "Gain 3% critical strike chance."
+          "name": "銳焰",
+          "desc": "獲得 3% 暴擊機率。"
         },
         "vot_bright_brand": {
-          "name": "Bright Brand",
-          "desc": "Your physical attacks deal 10% more damage, and you gain 2% critical strike chance."
+          "name": "熾亮烙印",
+          "desc": "你的物理技能造成的傷害提高 10%，並獲得 2% 暴擊機率。"
         },
         "vot_bright_psalm": {
-          "name": "Bright Psalm",
-          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
+          "name": "熾亮聖詩",
+          "desc": "你的法術造成的傷害提高 10%，並獲得 2% 暴擊機率。"
         },
         "vot_searing_wick": {
-          "name": "Searing Wick",
-          "desc": "Your critical strikes with attacks and spells deal 15% more damage."
+          "name": "灼熱燭芯",
+          "desc": "你的暴擊額外造成普通命中 15% 的傷害：攻擊與技能從 200% 提升至 215%，法術從 150% 提升至 165%。"
         },
         "vot_pyre_heart": {
-          "name": "Pyre Heart",
-          "desc": "Your attacks and spells deal 12% more damage."
+          "name": "焚柴之心",
+          "desc": "你的技能與法術造成的傷害提高 12%。"
         },
         "vot_ember_tithe": {
-          "name": "Ember Tithe",
-          "desc": "Heal for 6% of the damage you deal to enemies in the descent."
+          "name": "燼之什一",
+          "desc": "在下探中，回復你與你的寵物對敵人所造成傷害 6% 的生命值。"
         },
         "vot_tallow_skin": {
-          "name": "Tallow Skin",
-          "desc": "Gain 6% maximum health."
+          "name": "脂蠟之膚",
+          "desc": "獲得 6% 最大生命值。"
         },
         "vot_iron_wick": {
-          "name": "Iron Wick",
-          "desc": "Gain 12% armor."
+          "name": "鐵鑄燭芯",
+          "desc": "獲得 12% 護甲。"
         },
         "vot_steady_flame": {
-          "name": "Steady Flame",
-          "desc": "Gain 3% dodge chance."
+          "name": "穩定火焰",
+          "desc": "獲得 3% 閃躲機率。"
         },
         "vot_warded_vigil": {
-          "name": "Warded Vigil",
-          "desc": "Gain 10% maximum health and 10% armor."
+          "name": "庇護守夜",
+          "desc": "獲得 10% 最大生命值與 10% 護甲。"
         },
         "vot_spare_candle": {
-          "name": "Spare Candle",
-          "desc": "Gain a Candle. A Candle lets you rise again after a death (2 at most)."
+          "name": "備用命燭",
+          "desc": "獲得一支命燭（最多可持有 2 支）。命燭能讓你在死亡後重新起身。"
         },
         "vot_unguttering_flame": {
-          "name": "Unguttering Flame",
-          "desc": "Gain 15% maximum health and 4% dodge chance."
+          "name": "不熄之焰",
+          "desc": "獲得 15% 最大生命值與 4% 閃躲機率。"
         },
         "vot_last_light": {
-          "name": "Last Light",
-          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
+          "name": "最後微光",
+          "desc": "獲得一支命燭（最多 2 支），且藉命燭起身時會恢復全部生命值與法力值，而非一半。"
         },
         "vot_mending_wax": {
-          "name": "Mending Wax",
-          "desc": "Clearing a floor restores 20% of your maximum health and mana."
+          "name": "癒合之蠟",
+          "desc": "清除戰鬥層時恢復你 20% 的最大生命值與法力值。"
         },
         "vot_soft_glow": {
-          "name": "Soft Glow",
-          "desc": "Your healing spells heal for 8% more."
+          "name": "柔和微光",
+          "desc": "你的治療法術治療量提高 8%。"
         },
         "vot_gilded_wick": {
-          "name": "Gilded Wick",
-          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
+          "name": "鍍金燭芯",
+          "desc": "完成此次下探可額外獲得 1 枚秘探印記（以每日三次完整通關為限）。"
         },
         "vot_warm_hands": {
-          "name": "Warm Hands",
-          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
+          "name": "溫暖之手",
+          "desc": "你的治療法術治療量提高 15%，並獲得 10% 最大法力值。"
         },
         "vot_relit_wick": {
-          "name": "Relit Wick",
-          "desc": "Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana."
+          "name": "復燃燭芯",
+          "desc": "獲得 10% 耐力，且清除戰鬥層時恢復你 10% 的最大生命值與法力值。"
         },
         "vot_sanctified_wax": {
-          "name": "Sanctified Wax",
-          "desc": "Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana."
+          "name": "聖潔之蠟",
+          "desc": "你的治療法術治療量提高 10%，且清除戰鬥層時恢復你 35% 的最大生命值與法力值。"
         },
         "vot_golden_censer": {
-          "name": "Golden Censer",
-          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper."
+          "name": "黃金香爐",
+          "desc": "完成此次下探可額外獲得 2 枚秘探印記（以每日三次完整通關為限），且完成時獲得的銅幣加倍。"
         }
       },
       "resonance": {
         "ember": {
-          "name": "Ember Resonance",
-          "desc": "Your critical strikes with attacks and spells deal 10% more damage."
+          "name": "餘燼共鳴",
+          "desc": "你的暴擊額外造成普通命中 10% 的傷害：攻擊與技能從 200% 提升至 210%，法術從 150% 提升至 160%。"
         },
         "ward": {
-          "name": "Ward Resonance",
-          "desc": "Gain 5% maximum health and a Candle."
+          "name": "庇護共鳴",
+          "desc": "獲得 5% 最大生命值與一支命燭（最多 2 支）。"
         },
         "grace": {
-          "name": "Grace Resonance",
-          "desc": "Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana."
+          "name": "恩典共鳴",
+          "desc": "你的治療法術治療量提高 5%，且清除戰鬥層時恢復你 25% 的最大生命值與法力值。"
         }
       },
       "omen": {
         "omen_thin_blood": {
-          "name": "Thin Blood",
-          "desc": "You have 15% less maximum health. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+          "name": "稀薄之血",
+          "desc": "你的最大生命值降低 15%。完成下探可額外獲得 2 枚秘探印記（以每日三次完整通關為限）。"
         },
         "omen_rusted_mail": {
-          "name": "Rusted Mail",
-          "desc": "You have 30% less armor. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+          "name": "鏽蝕鎖甲",
+          "desc": "你的護甲降低 30%。完成下探可額外獲得 2 枚秘探印記（以每日三次完整通關為限）。"
         },
         "omen_heavy_hands": {
-          "name": "Heavy Hands",
-          "desc": "Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
+          "name": "沉重之手",
+          "desc": "你的技能、法術與治療效果減弱 10%。完成下探可額外獲得 2 枚秘探印記（以每日三次完整通關為限），且通關經驗值增加 50%。"
         },
         "omen_snuffed_wick": {
-          "name": "Snuffed Wick",
-          "desc": "Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears)."
+          "name": "熄滅燭芯",
+          "desc": "你持有的所有命燭都會熄滅。在你獲得新的命燭之前，你的下一次死亡將使整個隊伍的下探結束。完成下探可額外獲得 3 枚秘探印記（以每日三次完整通關為限）。"
         }
       },
       "unlock": {
         "kindling": {
-          "name": "Kindling",
-          "desc": "Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices."
+          "name": "引火",
+          "desc": "清除一個精英層：每次下探可重燃一次願燭選擇，換來三個新選項。"
         },
         "first_light": {
-          "name": "First Light",
-          "desc": "Finish a descent: the shrine offers Omens, curses that pay out at the finish."
+          "name": "初光",
+          "desc": "完成一次下探：神龕會提供凶兆，也就是在完成時給予回報的詛咒。"
         },
         "candlewatch": {
-          "name": "Candlewatch",
-          "desc": "Finish 5 descents: begin every descent with a Tallow Votive offer."
+          "name": "守燭夜",
+          "desc": "完成 5 次下探：每次下探開始時都會提供一次獸脂願燭選擇。"
         },
         "hallowed_ground": {
-          "name": "Hallowed Ground",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Hallowed Votives."
+          "name": "聖化之地",
+          "desc": "完成一次英雄難度下探：燼之什一與最後微光加入聖化願燭。"
         }
       },
-      "shrineName": "Wayside Shrine"
+      "shrineName": "道旁神龕"
     },
     "npc": {
       "halven": {
@@ -19917,10 +19917,10 @@ export const zh_TW: EnTranslations = {
         "name": "無聖肖像"
       },
       "reliquary_ossuary_castellan": {
-        "name": "Ossuary Castellan"
+        "name": "葬骨堂堡主"
       },
       "reliquary_gravecall_hierophant": {
-        "name": "Gravecall Hierophant"
+        "name": "喚墓大祭司"
       },
       "deacon_varric": {
         "name": "執事凡德里克"
@@ -19968,10 +19968,10 @@ export const zh_TW: EnTranslations = {
         "name": "唱詩奴僕"
       },
       "litany_silt_colossus": {
-        "name": "Silt Colossus"
+        "name": "淤泥巨像"
       },
       "litany_drowned_precentor": {
-        "name": "Drowned Precentor"
+        "name": "溺亡領唱者"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "娜哈莉亞修女，溺亡的聖歌"

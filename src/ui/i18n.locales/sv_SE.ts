@@ -9814,7 +9814,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talanger',
   'guide.controls.targetFriendly': 'Måla in närmaste vänliga',
   'guide.delvesPage.affixesBody':
-    'Svårare omgångar slumpar fram en modifierare som ändrar hur nedstigningen spelas, från rastlösa döda, till dålig luft, till takverk som ger vika. De höjer faran och belöningen tillsammans. Varje delve drar från de modifierare som passar dess tema; i hela riket ser poolen ut så här:',
+    'Omgångsmodifierare vaknar allteftersom nedstigningen blir djupare: den svårare svårighetsgraden börjar med en, och varje nedstigning får ytterligare en när dess elit faller. Var och en ändrar hur resten av omgången spelas, från rastlösa döda, till dålig luft, till stigande vatten. Varje delve drar från de modifierare som passar dess tema; i hela riket ser poolen ut så här:',
   'guide.delvesPage.affixesHeading': 'Omgångsmodifierare',
   'guide.delvesPage.affixesLabel': 'Möjliga modifierare',
   'guide.delvesPage.companionBody':

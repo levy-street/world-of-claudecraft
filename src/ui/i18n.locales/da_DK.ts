@@ -9698,7 +9698,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talenter',
   'guide.controls.targetFriendly': 'Vælg nærmeste venlige',
   'guide.delvesPage.affixesBody':
-    'Sværere løb ruller en modifikator, der ændrer, hvordan nedstigningen forløber, fra rastløse døde til dårlig luft til svigtende tagværk. De hæver faren og belønningen sammen. Hver delve trækker fra de modifikatorer, der passer til dens tema; på tværs af riget ser puljen sådan ud:',
+    'Løbsmodifikatorer vågner, efterhånden som nedstigningen bliver dybere: den sværere sværhedsgrad starter med én, og hver nedstigning får endnu en, når dens elite falder. Hver af dem ændrer, hvordan resten af løbet forløber, fra rastløse døde til dårlig luft til stigende vand. Hver delve trækker fra de modifikatorer, der passer til dens tema; på tværs af riget ser puljen sådan ud:',
   'guide.delvesPage.affixesHeading': 'Løbsmodifikatorer',
   'guide.delvesPage.affixesLabel': 'Mulige modifikatorer',
   'guide.delvesPage.companionBody':

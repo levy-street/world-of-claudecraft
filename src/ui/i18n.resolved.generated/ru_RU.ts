@@ -8243,22 +8243,22 @@ export const ru_RU: EnTranslations = {
       "companionLabel": "Спутница",
       "companionFmt": "{name}, {role}",
       "tiersLabel": "Сложности",
-      "floorsLabel": "Descent",
-      "floorsFmt": "{tier}: {floors}",
+      "floorsLabel": "Спуск",
+      "floorsFmt": "Сложность «{tier}»: {floors}",
       "floorKind": {
-        "combat": "Fight",
-        "elite": "Elite",
-        "shrine": "Shrine",
-        "finale": "Guardian"
+        "combat": "Бой",
+        "elite": "Элита",
+        "shrine": "Святилище",
+        "finale": "Страж"
       },
-      "descentHeading": "The descent",
-      "descentBody": "Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.",
-      "votivesHeading": "Votives",
-      "votivesBody": "Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
-      "candlesHeading": "Candles, the shrine and Omens",
-      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
-      "keepHeading": "What you keep",
-      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.",
+      "descentHeading": "Спуск",
+      "descentBody": "Каждый раз вас ждёт новый спуск, выстроенный заново: несколько боёв, элита, преграждающая путь на первой трети пути, тихое святилище, где можно перевести дух, и страж на самом дне. Комнаты, враги в них и порядок, в котором они идут, меняются от раза к разу, и чем глубже вы спускаетесь, тем яростнее сопротивляется вылазка.",
+      "votivesHeading": "Лампады",
+      "votivesBody": "Каждый выигранный бой позволяет зажечь лампаду: выберите одно из трёх благословений, которое действует, пока вы не выберетесь наверх. Лампады принадлежат трём обетам: Жар, чтобы бить сильнее, Оберег, чтобы выжить, и Благодать для исцеления и удачи. Три лампады одного обета пробуждают его Созвучие, дополнительный бонус сверху. Ни один спуск не повторяет выбор другого, поэтому и сборки никогда не совпадают.",
+      "candlesHeading": "Свечи, святилище и знамения",
+      "candlesBody": "Вы берёте с собой вниз свечу. Падёте, и она догорит, чтобы вернуть вас к началу комнаты; падёте снова, когда свечей не останется, и спуск окончен. Некоторые лампады дают ещё одну свечу, а святилище на полпути позволяет отдохнуть и зажечь свечу заново, если все ваши погасли. Опытные искатели находят в этом святилище и знамения: проклятия, которые усложняют остаток пути в обмен на более богатую награду в финале, если вы доживёте до неё.",
+      "keepHeading": "Что остаётся у вас",
+      "keepBody": "Каждая зачищенная комната сразу приносит немного опыта и монет, а элита откладывает для вас Метки Вылазок, так что даже рано оборвавшийся спуск не бывает напрасным. Страж и добыча за ним достаются тем, кто дойдёт до конца. Чем глубже вы спускаетесь и чем больше спусков завершаете, тем больше возможностей даёт хранитель: шанс разжечь выбор лампад вновь, знамения в святилище, лампаду перед первым боем и более редкие лампады в самых глубоких предложениях.",
       "affixesLabel": "Возможные модификаторы",
       "whatHeading": "Что такое вылазка",
       "whatBody": "Вылазка — это небольшое отдельное подземелье, созданное лишь для вас и не более чем одного союзника, личная копия, в которой вас не потревожат. Вы начинаете её с доски, которую держит хранитель вылазок в мире, спускаетесь вниз, пробиваетесь через горстку залов и заканчиваете на единственном страже. Что ждёт за этим стражем, разнится от вылазки к вылазке: одна запирает свои трофеи за замком, другая требует от вас обряда. Проходы быстры и задуманы для повторения, поэтому вылазка — надёжный кусочек продвижения всякий раз, когда открытый мир иссякает.",
@@ -8271,7 +8271,7 @@ export const ru_RU: EnTranslations = {
       "tiersHeading": "Сложность",
       "tiersBody": "Вылазка предлагает не одну сложность. Высшая делает врагов сильнее и добавляет модификатор прохождения, а взамен платит больше. Ещё она потребует, чтобы за плечами у вас было несколько уровней, прежде чем впустит внутрь.",
       "affixesHeading": "Модификаторы прохождения",
-      "affixesBody": "Прохождения посложнее выпадают с модификатором, что меняет ход спуска: от беспокойных мертвецов до спёртого воздуха и осыпающихся сводов. Он поднимает и опасность, и награду разом. Каждая вылазка черпает из модификаторов, что подходят её духу; по всему королевству набор выглядит так:",
+      "affixesBody": "Модификаторы прохождения пробуждаются по мере спуска: на высокой сложности один действует с самого начала, и каждый спуск получает ещё один, когда падёт элита. Каждый из них меняет ход оставшегося пути: от беспокойных мертвецов до спёртого воздуха и поднимающейся воды. Каждая вылазка берёт модификаторы, подходящие к её теме; по всему миру набор выглядит так:",
       "marksHeading": "Метки Вылазок",
       "marksBody": "Зачистка вылазок приносит Метки Вылазок, валюту, которую держат отдельно от ваших денег. Тратьте их у хранителя, чтобы усилить свою спутницу и раздобыть снаряжение, какого не найти нигде больше.\n\nМетки вознаграждают прежде всего первые проходы вашего дня. Первые три зачистки каждого дня платят полностью, а после этого вылазка платит по-прежнему, только менее надёжно, причём более трудная ступень держится лучше лёгкой. Счёт обновляется каждый день, поэтому вылазку незачем загонять до дна: возвращайтесь завтра, и хорошая ставка будет вас ждать.",
       "whereHeading": "Где её найти",
@@ -10489,13 +10489,13 @@ export const ru_RU: EnTranslations = {
       "moduleEnter": "{name}: {objective}",
       "objectiveClearRoom": "Зачистите комнату.",
       "objectiveDefeatBoss": "Победите босса.",
-      "objectiveShrine": "Kneel at the shrine.",
-      "noVotive": "You have no Votive to choose right now.",
-      "votiveNotOnOffer": "That Votive is not on offer.",
-      "noRekindle": "You cannot Rekindle again this descent.",
-      "shrineUsed": "You have already knelt at this shrine.",
-      "shrineEmpty": "The shrine has nothing to offer you.",
-      "shrineNotOnOffer": "That is not on offer at the shrine.",
+      "objectiveShrine": "Преклоните колени у святилища.",
+      "noVotive": "Сейчас вам не из чего выбрать лампаду.",
+      "votiveNotOnOffer": "Эта лампада сейчас не предлагается.",
+      "noRekindle": "На этом спуске вы больше не можете разжечь выбор вновь.",
+      "shrineUsed": "Вы уже преклоняли колени у этого святилища.",
+      "shrineEmpty": "Святилищу нечего вам предложить.",
+      "shrineNotOnOffer": "Святилище этого не предлагает.",
       "tombstoneHint": "Когда комната будет зачищена, на севере откроется надгробный проход.",
       "tombstoneOpen": "Запечатанный надгробный проход со скрежетом открывается на севере. Войдите в него, чтобы продолжить.",
       "tombstoneInto": "Вы проходите сквозь надгробие в {name}.",
@@ -10713,7 +10713,7 @@ export const ru_RU: EnTranslations = {
       "kill_boss": "Убейте: {boss}",
       "recover_artifact": "Вернуть погребальную книгу",
       "clear_room": "Зачистите комнату",
-      "shrine": "Kneel at the Wayside Shrine, then go on"
+      "shrine": "Преклоните колени у придорожного святилища, затем идите дальше"
     },
     "summary": {
       "title": "Вылазка завершена",
@@ -10727,228 +10727,228 @@ export const ru_RU: EnTranslations = {
       "failed": "Вылазка провалена. Вы возвращены к Брату Хальвену."
     },
     "descent": {
-      "title": "The Descent",
-      "floorLine": "Floor {current} of {total}: {kind}",
+      "title": "Спуск",
+      "floorLine": "Ярус {current} из {total}: {kind}",
       "kind": {
-        "combat": "Fight",
-        "elite": "Elite",
-        "shrine": "Shrine",
-        "finale": "Finale"
+        "combat": "Бой",
+        "elite": "Элита",
+        "shrine": "Святилище",
+        "finale": "Финал"
       },
-      "next": "Next: {kind}",
-      "pathAria": "Descent map: floor {current} of {total}",
-      "depth": "Enemies here: +{levels} levels, +{pct} health and damage",
-      "affixesPending": "Affixes still to wake: {count}",
-      "candles": "Candles: {count}",
-      "candlesAlly": "{name}: {count} Candles",
-      "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
-      "eliteMarks": "Banked Marks: {count}",
-      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them; a wipe or an abandon still pays them within the daily three full clears.",
-      "votivesLabel": "Votives",
-      "omenLabel": "Omen",
-      "resonanceLabel": "Resonance",
-      "abandon": "Abandon Descent",
-      "abandonTitle": "Abandon the descent?",
-      "abandonBody": "You keep the XP and copper each floor banked, and banked elite Marks are paid within the daily three full clears. Your Votives, your Omen and the finale chest are lost.",
-      "abandonConfirm": "Abandon",
-      "abandonCancel": "Keep Going",
-      "pickTitle": "Light a Votive",
-      "pickTier": "{tier} Votives",
-      "pickPending": "{count} more offers waiting",
-      "rekindle": "Rekindle",
-      "later": "Decide Later",
-      "rekindleAria": "Rekindle: replace these three Votives with three new ones ({count} left this descent)",
-      "cardAria": "{name}, {tier} {vow} Votive: {description}",
-      "shrineTitle": "Wayside Shrine",
-      "shrineSub": "Rest, or take an Omen for a richer finish.",
-      "shrineCardAria": "{name}: {description}",
+      "next": "Далее: {kind}",
+      "pathAria": "Карта спуска: ярус {current} из {total}",
+      "depth": "Враги здесь: +{levels} к уровню, +{pct} к здоровью и урону",
+      "affixesPending": "Аффиксов ещё не пробудилось: {count}",
+      "candles": "Свечей: {count}",
+      "candlesAlly": "{name}, свечей: {count}",
+      "candlesTip": "Свеча позволяет после смерти снова подняться у входа на ярус. Если свечей не осталось, следующая смерть завершит спуск для всей группы.",
+      "eliteMarks": "Меток в запасе: {count}",
+      "eliteMarksTip": "Метки Вылазок, отложенные для вас на ярусе элиты. Завершите спуск, чтобы получить их. Если группа погибнет или вы покинете спуск, они всё равно будут выплачены в пределах трёх полных прохождений в день, но израсходуют одно из них.",
+      "votivesLabel": "Лампады",
+      "omenLabel": "Знамение",
+      "resonanceLabel": "Созвучие",
+      "abandon": "Покинуть спуск",
+      "abandonTitle": "Покинуть спуск?",
+      "abandonBody": "Опыт и медь, отложенные за каждый ярус, останутся у вас. Отложенные Метки Вылазок с элиты выплачиваются в пределах трёх полных прохождений в день и расходуют одно из них. Ваши лампады, знамение и финальный сундук будут потеряны.",
+      "abandonConfirm": "Покинуть",
+      "abandonCancel": "Продолжить",
+      "pickTitle": "Зажгите лампаду",
+      "pickTier": "Уровень лампад: {tier}",
+      "pickPending": "Ожидает ещё предложений: {count}",
+      "rekindle": "Разжечь вновь",
+      "later": "Решить позже",
+      "rekindleAria": "Разжечь вновь: заменить эти три лампады тремя новыми (осталось на этот спуск: {count})",
+      "cardAria": "{name}, лампада обета «{vow}», уровень «{tier}»: {description}",
+      "shrineTitle": "Придорожное святилище",
+      "shrineSub": "Отдохните или примите знамение ради более богатой награды в финале.",
+      "shrineCardAria": "{name}. {description}",
       "rest": {
-        "name": "Rest",
-        "desc": "Restore your health and mana, and relight a Candle if all of yours have gone out."
+        "name": "Отдых",
+        "desc": "Восстановите здоровье и ману, а если все ваши свечи погасли, зажгите одну заново."
       },
       "vow": {
-        "ember": "Ember",
-        "ward": "Ward",
-        "grace": "Grace"
+        "ember": "Жар",
+        "ward": "Оберег",
+        "grace": "Благодать"
       },
       "tier": {
-        "tallow": "Tallow",
-        "beeswax": "Beeswax",
-        "hallowed": "Hallowed"
+        "tallow": "Сальная",
+        "beeswax": "Восковая",
+        "hallowed": "Освящённая"
       },
       "banner": {
-        "floor": "Floor {current}: {kind}",
-        "offer": "A Votive awaits",
-        "resonance": "{vow} Resonance",
-        "unlock": "Descent unlock: {name}"
+        "floor": "Ярус {current}: {kind}",
+        "offer": "Вас ждёт лампада",
+        "resonance": "Созвучие: {vow}",
+        "unlock": "Открыто для спуска: {name}"
       },
       "log": {
-        "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
-        "eliteBanked": "The elite falls. {count} Delve Marks banked for the finish.",
-        "affixAdded": "The delve stirs: {affix} wakes.",
-        "candleSelf": "Your Candle gutters out. Candles left: {count}.",
-        "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
-        "votiveSelf": "You light {name}.",
-        "votiveAlly": "{player} lights {name}.",
-        "resonanceSelf": "Your {vow} Resonance wakes: {description}",
-        "resonanceAlly": "{player}'s {vow} Resonance wakes.",
-        "restSelf": "You rest at the shrine.",
-        "restAlly": "{player} rests at the shrine.",
-        "omenSelf": "You accept an Omen: {name}.",
-        "omenAlly": "{player} accepts an Omen: {name}.",
-        "unlock": "Descent unlock earned: {name}. {description}",
-        "settled": "{count} banked Delve Marks paid.",
-        "failedOn": "The descent ends on floor {current} of {total}."
+        "floorCleared": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено.",
+        "floorClearedElite": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено. Элита повержена, и до конца спуска отложено Меток Вылазок: {count}.",
+        "affixAdded": "Глубины шевелятся: пробуждается «{affix}».",
+        "candleSelf": "Ваша свеча гаснет. Осталось свечей: {count}.",
+        "candleAlly": "{name}: свеча гаснет. Осталось свечей: {count}.",
+        "votiveSelf": "Вы зажигаете лампаду «{name}».",
+        "votiveAlly": "{player} зажигает лампаду «{name}».",
+        "resonanceSelf": "Пробуждается ваше Созвучие обета «{vow}»: {description}",
+        "resonanceAlly": "{player}: пробуждается Созвучие обета «{vow}».",
+        "restSelf": "Вы отдыхаете у святилища.",
+        "restAlly": "{player} отдыхает у святилища.",
+        "omenSelf": "Вы принимаете знамение: {name}.",
+        "omenAlly": "{player} принимает знамение: {name}.",
+        "unlock": "Открыто для спуска: {name}. {description}",
+        "settled": "Выплачено отложенных Меток Вылазок: {count}.",
+        "failedOn": "Спуск окончен на ярусе {current} из {total}."
       },
       "board": {
-        "schedule": "{count} floors: {kinds}",
-        "deepest": "Deepest descent: {count} floors",
-        "deepestNone": "You have not descended yet.",
-        "unlocksTitle": "Descent Unlocks",
-        "unlockLocked": "Locked",
-        "unlockEarned": "Earned"
+        "schedule": "Ярусов: {count} ({kinds})",
+        "deepest": "Глубочайший спуск, ярусов: {count}",
+        "deepestNone": "Вы ещё не спускались.",
+        "unlocksTitle": "Открытия спуска",
+        "unlockLocked": "Закрыто",
+        "unlockEarned": "Получено"
       },
       "votive": {
         "vot_whetted_wick": {
-          "name": "Whetted Wick",
-          "desc": "Your physical attacks deal 6% more damage."
+          "name": "Отточенный фитиль",
+          "desc": "Ваши физические способности наносят на 6% больше урона."
         },
         "vot_kindled_verse": {
-          "name": "Kindled Verse",
-          "desc": "Your spells deal 6% more damage."
+          "name": "Зажжённый стих",
+          "desc": "Ваши заклинания наносят на 6% больше урона."
         },
         "vot_keen_flame": {
-          "name": "Keen Flame",
-          "desc": "Gain 3% critical strike chance."
+          "name": "Острое пламя",
+          "desc": "Шанс критического удара повышается на 3%."
         },
         "vot_bright_brand": {
-          "name": "Bright Brand",
-          "desc": "Your physical attacks deal 10% more damage, and you gain 2% critical strike chance."
+          "name": "Сияющий клинок",
+          "desc": "Ваши физические способности наносят на 10% больше урона, а шанс критического удара повышается на 2%."
         },
         "vot_bright_psalm": {
-          "name": "Bright Psalm",
-          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
+          "name": "Сияющий псалом",
+          "desc": "Ваши заклинания наносят на 10% больше урона, а шанс критического удара повышается на 2%."
         },
         "vot_searing_wick": {
-          "name": "Searing Wick",
-          "desc": "Your critical strikes with attacks and spells deal 15% more damage."
+          "name": "Палящий фитиль",
+          "desc": "Ваши критические удары наносят дополнительно 15% от обычного удара: с 200% до 215% для атак и способностей и со 150% до 165% для заклинаний."
         },
         "vot_pyre_heart": {
-          "name": "Pyre Heart",
-          "desc": "Your attacks and spells deal 12% more damage."
+          "name": "Сердце костра",
+          "desc": "Ваши способности и заклинания наносят на 12% больше урона."
         },
         "vot_ember_tithe": {
-          "name": "Ember Tithe",
-          "desc": "Heal for 6% of the damage you deal to enemies in the descent."
+          "name": "Десятина жара",
+          "desc": "Вы исцеляетесь на 6% от урона, который вы и ваш питомец наносите врагам на спуске."
         },
         "vot_tallow_skin": {
-          "name": "Tallow Skin",
-          "desc": "Gain 6% maximum health."
+          "name": "Сальная кожа",
+          "desc": "Максимальный запас здоровья повышается на 6%."
         },
         "vot_iron_wick": {
-          "name": "Iron Wick",
-          "desc": "Gain 12% armor."
+          "name": "Железный фитиль",
+          "desc": "Броня повышается на 12%."
         },
         "vot_steady_flame": {
-          "name": "Steady Flame",
-          "desc": "Gain 3% dodge chance."
+          "name": "Ровное пламя",
+          "desc": "Шанс уклонения повышается на 3%."
         },
         "vot_warded_vigil": {
-          "name": "Warded Vigil",
-          "desc": "Gain 10% maximum health and 10% armor."
+          "name": "Бдение под оберегом",
+          "desc": "Максимальный запас здоровья и броня повышаются на 10%."
         },
         "vot_spare_candle": {
-          "name": "Spare Candle",
-          "desc": "Gain a Candle. A Candle lets you rise again after a death (2 at most)."
+          "name": "Запасная свеча",
+          "desc": "Вы получаете свечу (можно иметь не более 2). Свеча позволяет снова подняться после смерти."
         },
         "vot_unguttering_flame": {
-          "name": "Unguttering Flame",
-          "desc": "Gain 15% maximum health and 4% dodge chance."
+          "name": "Негаснущее пламя",
+          "desc": "Максимальный запас здоровья повышается на 15%, а шанс уклонения на 4%."
         },
         "vot_last_light": {
-          "name": "Last Light",
-          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
+          "name": "Последний свет",
+          "desc": "Вы получаете свечу (не более 2), а подъём благодаря свече восстанавливает здоровье и ману полностью, а не наполовину."
         },
         "vot_mending_wax": {
-          "name": "Mending Wax",
-          "desc": "Clearing a floor restores 20% of your maximum health and mana."
+          "name": "Целебный воск",
+          "desc": "Зачистка боевого яруса восстанавливает 20% максимального запаса здоровья и маны."
         },
         "vot_soft_glow": {
-          "name": "Soft Glow",
-          "desc": "Your healing spells heal for 8% more."
+          "name": "Мягкое сияние",
+          "desc": "Ваши исцеляющие заклинания восполняют на 8% больше здоровья."
         },
         "vot_gilded_wick": {
-          "name": "Gilded Wick",
-          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
+          "name": "Позолоченный фитиль",
+          "desc": "Завершите этот спуск, чтобы получить 1 дополнительную Метку Вылазок (в пределах трёх полных прохождений в день)."
         },
         "vot_warm_hands": {
-          "name": "Warm Hands",
-          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
+          "name": "Тёплые руки",
+          "desc": "Ваши исцеляющие заклинания восполняют на 15% больше здоровья, а максимальный запас маны повышается на 10%."
         },
         "vot_relit_wick": {
-          "name": "Relit Wick",
-          "desc": "Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana."
+          "name": "Вновь зажжённый фитиль",
+          "desc": "Выносливость повышается на 10%, а зачистка боевого яруса восстанавливает 10% максимального запаса здоровья и маны."
         },
         "vot_sanctified_wax": {
-          "name": "Sanctified Wax",
-          "desc": "Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana."
+          "name": "Священный воск",
+          "desc": "Ваши исцеляющие заклинания восполняют на 10% больше здоровья, а зачистка боевого яруса восстанавливает 35% максимального запаса здоровья и маны."
         },
         "vot_golden_censer": {
-          "name": "Golden Censer",
-          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper."
+          "name": "Золотое кадило",
+          "desc": "Завершите этот спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день) и вдвое больше меди в финале."
         }
       },
       "resonance": {
         "ember": {
-          "name": "Ember Resonance",
-          "desc": "Your critical strikes with attacks and spells deal 10% more damage."
+          "name": "Созвучие Жара",
+          "desc": "Ваши критические удары наносят дополнительно 10% от обычного удара: с 200% до 210% для атак и способностей и со 150% до 160% для заклинаний."
         },
         "ward": {
-          "name": "Ward Resonance",
-          "desc": "Gain 5% maximum health and a Candle."
+          "name": "Созвучие Оберега",
+          "desc": "Максимальный запас здоровья повышается на 5%, и вы получаете свечу (не более 2)."
         },
         "grace": {
-          "name": "Grace Resonance",
-          "desc": "Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana."
+          "name": "Созвучие Благодати",
+          "desc": "Ваши исцеляющие заклинания восполняют на 5% больше здоровья, а зачистка боевого яруса восстанавливает 25% максимального запаса здоровья и маны."
         }
       },
       "omen": {
         "omen_thin_blood": {
-          "name": "Thin Blood",
-          "desc": "You have 15% less maximum health. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+          "name": "Жидкая кровь",
+          "desc": "Ваш максимальный запас здоровья снижен на 15%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день)."
         },
         "omen_rusted_mail": {
-          "name": "Rusted Mail",
-          "desc": "You have 30% less armor. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+          "name": "Ржавая кольчуга",
+          "desc": "Ваша броня снижена на 30%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день)."
         },
         "omen_heavy_hands": {
-          "name": "Heavy Hands",
-          "desc": "Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
+          "name": "Тяжёлые руки",
+          "desc": "Ваши способности, заклинания и исцеление слабее на 10%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день) и на 50% больше опыта за прохождение."
         },
         "omen_snuffed_wick": {
-          "name": "Snuffed Wick",
-          "desc": "Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears)."
+          "name": "Задутый фитиль",
+          "desc": "Все ваши свечи гаснут. Пока вы не получите новую, следующая смерть завершит спуск для всей группы. Завершите его, чтобы получить 3 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день)."
         }
       },
       "unlock": {
         "kindling": {
-          "name": "Kindling",
-          "desc": "Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices."
+          "name": "Растопка",
+          "desc": "Зачистите ярус элиты: раз за спуск можно разжечь выбор лампад вновь и получить три новых варианта."
         },
         "first_light": {
-          "name": "First Light",
-          "desc": "Finish a descent: the shrine offers Omens, curses that pay out at the finish."
+          "name": "Первый свет",
+          "desc": "Завершите спуск: святилище предлагает знамения, проклятия, которые окупаются в финале."
         },
         "candlewatch": {
-          "name": "Candlewatch",
-          "desc": "Finish 5 descents: begin every descent with a Tallow Votive offer."
+          "name": "Свечной дозор",
+          "desc": "Завершите 5 спусков: каждый спуск начинается с выбора сальной лампады."
         },
         "hallowed_ground": {
-          "name": "Hallowed Ground",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Hallowed Votives."
+          "name": "Освящённая земля",
+          "desc": "Завершите героический спуск: «Десятина жара» и «Последний свет» пополняют освящённые лампады."
         }
       },
-      "shrineName": "Wayside Shrine"
+      "shrineName": "Придорожное святилище"
     },
     "npc": {
       "halven": {
@@ -19917,10 +19917,10 @@ export const ru_RU: EnTranslations = {
         "name": "Изваяние без святого"
       },
       "reliquary_ossuary_castellan": {
-        "name": "Ossuary Castellan"
+        "name": "Кастелян костницы"
       },
       "reliquary_gravecall_hierophant": {
-        "name": "Gravecall Hierophant"
+        "name": "Иерофант могильного зова"
       },
       "deacon_varric": {
         "name": "Дьякон Вандрик"
@@ -19968,10 +19968,10 @@ export const ru_RU: EnTranslations = {
         "name": "Раб Хора"
       },
       "litany_silt_colossus": {
-        "name": "Silt Colossus"
+        "name": "Илистый колосс"
       },
       "litany_drowned_precentor": {
-        "name": "Drowned Precentor"
+        "name": "Утопший регент хора"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "Сестра Нхалия, Утонувшая Песнь"

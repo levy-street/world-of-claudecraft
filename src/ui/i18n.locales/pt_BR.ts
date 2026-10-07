@@ -11194,7 +11194,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talentos',
   'guide.controls.targetFriendly': 'Mirar o aliado mais próximo',
   'guide.delvesPage.affixesBody':
-    'Incursões mais difíceis sorteiam um modificador que muda como a descida se desenrola, de mortos inquietos a ar viciado, até obras de teto que cedem. Eles elevam o perigo e a recompensa na mesma medida. Cada incursão recorre aos modificadores que combinam com seu tema; pelo reino afora, o conjunto é assim:',
+    'Os modificadores despertam conforme a descida se aprofunda: a dificuldade maior começa com um, e cada descida ganha outro assim que sua elite cai. Cada um muda como o resto da incursão se desenrola, de mortos inquietos a ar viciado, até águas que sobem. Cada incursão recorre aos modificadores que combinam com seu tema; pelo reino afora, o conjunto é assim:',
   'guide.delvesPage.affixesHeading': 'Modificadores de incursão',
   'guide.delvesPage.affixesLabel': 'Modificadores possíveis',
   'guide.delvesPage.companionBody':

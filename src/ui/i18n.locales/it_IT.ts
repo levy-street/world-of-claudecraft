@@ -11306,7 +11306,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talenti',
   'guide.controls.targetFriendly': "Bersaglia l'amico più vicino",
   'guide.delvesPage.affixesBody':
-    "Le incursioni più difficili estraggono un modificatore che cambia come si svolge la discesa, dai morti inquieti all'aria viziata fino alle volte cadenti. Alzano insieme il pericolo e la ricompensa. Ogni incursione attinge ai modificatori adatti al proprio tema; in tutto il reame, l'insieme si presenta così:",
+    "I modificatori si risvegliano man mano che la discesa si fa profonda: la difficoltà più alta parte con uno, e ogni discesa ne guadagna un altro quando cade la sua élite. Ognuno cambia come si gioca il resto dell'incursione, dai morti inquieti all'aria viziata fino all'acqua che sale. Ogni incursione attinge ai modificatori adatti al proprio tema; in tutto il reame, l'insieme si presenta così:",
   'guide.delvesPage.affixesHeading': "Modificatori dell'incursione",
   'guide.delvesPage.affixesLabel': 'Modificatori possibili',
   'guide.delvesPage.companionBody':

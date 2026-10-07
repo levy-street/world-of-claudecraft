@@ -12005,7 +12005,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talents',
   'guide.controls.targetFriendly': "Cibler l'allié le plus proche",
   'guide.delvesPage.affixesBody':
-    "Les plongées plus ardues tirent un modificateur qui change la façon dont se déroule la descente, des morts agités à l'air vicié en passant par une charpente qui menace de céder. Ils augmentent ensemble le danger et la récompense. Chaque plongée puise dans les modificateurs qui conviennent à son thème ; à l'échelle du royaume, l'éventail ressemble à ceci :",
+    "Les modificateurs s'éveillent à mesure que la descente s'enfonce : la difficulté supérieure commence avec un, et chaque descente en gagne un autre dès que son élite tombe. Chacun change la façon dont se joue le reste de la plongée, des morts agités à l'air vicié en passant par l'eau qui monte. Chaque plongée puise dans les modificateurs qui conviennent à son thème ; à l'échelle du royaume, l'éventail ressemble à ceci :",
   'guide.delvesPage.affixesHeading': 'Modificateurs de plongée',
   'guide.delvesPage.affixesLabel': 'Modificateurs possibles',
   'guide.delvesPage.companionBody':
