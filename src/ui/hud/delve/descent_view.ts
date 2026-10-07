@@ -21,7 +21,14 @@ import type {
   SimEvent,
 } from '../../../sim/types';
 import type { DelveRunInfo } from '../../../world_api';
-import { formatMoney, formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
+import {
+  formatList,
+  formatMoney,
+  formatNumber,
+  type TranslationKey,
+  t,
+  tOptional,
+} from '../../i18n';
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
 
@@ -213,7 +220,7 @@ export function descentTrackerView(
   const current = Math.min(total, run.floorIndex + 1);
   const kind = run.floorKinds[run.floorIndex] ?? 'combat';
   const nextKind = run.floorKinds[run.floorIndex + 1];
-  const pct = Math.round(run.scalePct * 100);
+  const pct = formatNumber(run.scalePct, { style: 'percent', maximumFractionDigits: 0 });
   return {
     floorLine: t('delveUi.descent.floorLine', {
       current: num(current),
@@ -228,8 +235,8 @@ export function descentTrackerView(
     pathAria: t('delveUi.descent.pathAria', { current: num(current), total: num(total) }),
     nextLine: nextKind ? t('delveUi.descent.next', { kind: floorKindLabel(nextKind) }) : null,
     depthLine:
-      run.levelBonus > 0 || pct > 0
-        ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct: `${num(pct)}%` })
+      run.levelBonus > 0 || run.scalePct > 0
+        ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct })
         : null,
     candlesLine: t('delveUi.descent.candles', { count: num(run.candles) }),
     allyCandles: run.party.map((ally) =>
@@ -268,7 +275,7 @@ export function descentScheduleLine(delve: DelveDef, tierId: string): string {
   const kinds = delve.floorSchedule[tierId] ?? delve.floorSchedule.normal ?? [];
   return t('delveUi.descent.board.schedule', {
     count: num(kinds.length),
-    kinds: kinds.map(floorKindLabel).join(', '),
+    kinds: formatList(kinds.map(floorKindLabel)),
   });
 }
 
@@ -308,16 +315,17 @@ export function descentEventLine(ev: SimEvent, names: DescentEventNames): Descen
   switch (ev.type) {
     case 'delveFloorCleared': {
       if (ev.floorKind === 'shrine') return null;
-      const line = t('delveUi.descent.log.floorCleared', {
+      const vars = {
         current: num(ev.floorIndex + 1),
         xp: num(ev.xp),
         money: formatMoney(ev.copper),
-      });
-      const elite =
+      };
+      // One sentence per case (never two localized fragments glued together).
+      const text =
         ev.eliteMarks > 0
-          ? ` ${t('delveUi.descent.log.eliteBanked', { count: num(ev.eliteMarks) })}`
-          : '';
-      return { text: line + elite, tone: 'gain' };
+          ? t('delveUi.descent.log.floorClearedElite', { ...vars, count: num(ev.eliteMarks) })
+          : t('delveUi.descent.log.floorCleared', vars);
+      return { text, tone: 'gain' };
     }
     case 'delveFloorEntered':
       return {

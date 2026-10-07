@@ -10,6 +10,7 @@
 //
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
+import type { DelveRunInfo } from '../../world_api';
 import { DESCENT_TUNING, delveVotiveTierForFloor } from '../content/delves/escalation';
 import {
   DELVE_OMENS,
@@ -27,6 +28,7 @@ import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { DelveBoonState, DelveFloorPlan, DelveRun, DelveVotiveOffer, Entity } from '../types';
 import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
+import { delveActiveAffixCount } from './floor_plan';
 import {
   descentUnlocksFor,
   drawShrineChoices,
@@ -195,7 +197,18 @@ export function releaseDelveBoons(ctx: SimContext, meta: PlayerMeta): void {
 export function sweepStaleDelveBoons(ctx: SimContext): void {
   for (const meta of ctx.players.values()) {
     const b = meta.delveBoons;
-    if (!b) continue;
+    if (!b) {
+      // Re-attach a player the run still holds but whose pointer was lost (a
+      // reconnect rebuilds PlayerMeta, a party rebind skips enterDelve).
+      if (ctx.delveRuns.length === 0) continue;
+      const run = ctx.delveRunForPlayer(meta.entityId);
+      const held = run?.boons[meta.entityId];
+      if (held && held.runSeed === run.seed) {
+        meta.delveBoons = held;
+        refreshDelveStats(ctx, meta);
+      }
+      continue;
+    }
     const run = ctx.delveRunForPlayer(meta.entityId);
     if (run && run.boons[meta.entityId] === b && run.seed === b.runSeed) continue;
     releaseDelveBoons(ctx, meta);
@@ -406,6 +419,9 @@ export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: numbe
     b.omen = choiceId;
     if (omen.special.snuffCandles) run.candles[meta.entityId] = 0;
     b.special = sumBoonSpecial(b);
+    // Bump the rev BEFORE the re-bake: playerMods caches on it, and the cache was
+    // already rebuilt at the current rev on an earlier tick.
+    b.rev += 1;
     refreshDelveStats(ctx, meta);
   }
   b.rev += 1;
@@ -451,6 +467,8 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     if (!meta || !e) continue;
     const before = delveUnlocksForMeta(meta);
     meta.delveDeepest = Math.max(meta.delveDeepest, run.floorIndex + 1);
+    // Everyone the run holds shares the floor (copper, elite Marks, depth); XP
+    // follows the classic kill-credit rule and skips a member who is dead.
     let xp = 0;
     let copper = 0;
     let eliteMarks = 0;
@@ -491,12 +509,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
 
 /** Bring the active affixes up to what the plan allows after `floorsCleared`. */
 export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: number): void {
-  const delve = DELVES[run.delveId];
-  const tier = delve.tiers.find((t) => t.id === run.tierId) ?? delve.tiers[0];
-  let want = Math.max(0, tier.affixCount);
-  for (let i = 0; i < Math.min(floorsCleared, run.floors.length); i++) {
-    if (run.floors[i].kind === 'elite') want += DESCENT_TUNING.affixesAfterElite;
-  }
+  const want = delveActiveAffixCount(DELVES[run.delveId], run.tierId, run.floors, floorsCleared);
   while (run.affixes.length < Math.min(want, run.affixPlan.length)) {
     const affixId = run.affixPlan[run.affixes.length];
     run.affixes.push(affixId);
@@ -539,10 +552,14 @@ export function grantDescentFinish(
   pid: number,
   base: { xp: number; copper: number },
 ): void {
-  if (run.settled.includes(pid)) return;
-  run.settled.push(pid);
+  if (run.finished.includes(pid)) return;
+  run.finished.push(pid);
+  // Banked elite Marks pay once: a player who abandoned (and settled them), then
+  // came back to finish, still collects every other finish extra.
+  const elite = run.settled.includes(pid) ? 0 : (run.eliteMarks[pid] ?? 0);
+  if (!run.settled.includes(pid)) run.settled.push(pid);
   const sp = run.boons[pid]?.special ?? {};
-  const marks = delveBonusMarksFor(meta, (run.eliteMarks[pid] ?? 0) + (sp.finishMarks ?? 0));
+  const marks = delveBonusMarksFor(meta, elite + (sp.finishMarks ?? 0));
   meta.delveMarks += marks;
   const xp = Math.round(base.xp * (sp.finishXpPct ?? 0));
   if (xp > 0) ctx.grantXp(xp, meta);
@@ -577,26 +594,29 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
 
 // ----- wire --------------------------------------------------------------------
 
-export interface DescentWire {
-  floorIndex: number;
-  floorCount: number;
-  floorKinds: string[];
-  levelBonus: number;
-  scalePct: number;
-  eliteMobId: string | null;
-  affixesPending: number;
-  candles: number;
-  party: { playerId: number; candles: number }[];
-  votives: string[];
-  omen: string | null;
-  resonance: string[];
-  offer: DelveVotiveOffer | null;
-  offersPending: number;
-  rerolls: number;
-  shrine: string[] | null;
-  shrineUsed: boolean;
-  eliteMarks: number;
-}
+/** The descent half of DelveRunInfo: typed against the IWorld shape so a field
+ * added on one side only fails tsc instead of drifting silently. */
+export type DescentWire = Pick<
+  DelveRunInfo,
+  | 'floorIndex'
+  | 'floorCount'
+  | 'floorKinds'
+  | 'levelBonus'
+  | 'scalePct'
+  | 'eliteMobId'
+  | 'affixesPending'
+  | 'candles'
+  | 'party'
+  | 'votives'
+  | 'omen'
+  | 'resonance'
+  | 'offer'
+  | 'offersPending'
+  | 'rerolls'
+  | 'shrine'
+  | 'shrineUsed'
+  | 'eliteMarks'
+>;
 
 export function descentWire(ctx: SimContext, run: DelveRun, pid: number): DescentWire {
   const floor = currentDelveFloor(run);

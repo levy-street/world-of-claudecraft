@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // The roguelike descent: floor schedule and depth tuning (data-as-code).
 // docs/prd/delves-roguelike.md is the design; src/sim/delves/floor_plan.ts and
-// src/sim/delves/escalation.ts are the pure code that reads these tables.
+// src/sim/delves/descent.ts are the code that reads these tables.
 // ---------------------------------------------------------------------------
 
 import type { DelveFloorKind, DelveVotiveTier } from '../../types';

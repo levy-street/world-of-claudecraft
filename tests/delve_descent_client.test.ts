@@ -141,7 +141,7 @@ describe('descent view core', () => {
 
   it('summarizes the board: schedule per tier, deepest descent, the unlock ladder', () => {
     expect(descentScheduleLine(DELVES.collapsed_reliquary, 'heroic')).toBe(
-      '7 floors: Fight, Fight, Elite, Fight, Shrine, Fight, Finale',
+      '7 floors: Fight, Fight, Elite, Fight, Shrine, Fight, and Finale',
     );
     expect(descentDeepestLine(0)).toBe(t('delveUi.descent.board.deepestNone'));
     expect(descentDeepestLine(4)).toContain('4');

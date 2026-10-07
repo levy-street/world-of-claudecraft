@@ -1495,13 +1495,26 @@ function delveModuleFootprint(moduleId: string): number {
   return mod?.length ?? 50;
 }
 
-/** World-z offset of a delve module within its instance slot (matches Sim). */
-export function delveModuleZOffset(modules: readonly string[], moduleIndex: number): number {
-  let z = DELVE_MODULE_Z_START;
-  for (let i = 0; i < moduleIndex; i++) {
-    z += delveModuleFootprint(modules[i]) + DELVE_MODULE_GAP;
+let delveModulePitchMemo = 0;
+/** The fixed pitch between stacked module positions: the deepest module's
+ *  footprint plus the gap. A FIXED pitch (rather than the sum of the rooms
+ *  before) keeps a position still when the one before it is re-staged with a
+ *  room of a different depth, which the descent's two-bay window does on every
+ *  floor (docs/prd/delves-roguelike.md section 7). Every Collapsed Reliquary room
+ *  is the deepest footprint, so its stacking is unchanged. */
+export function delveModulePitch(): number {
+  if (delveModulePitchMemo === 0) {
+    let deepest = 0;
+    for (const id of Object.keys(DELVE_MODULES))
+      deepest = Math.max(deepest, delveModuleFootprint(id));
+    delveModulePitchMemo = deepest + DELVE_MODULE_GAP;
   }
-  return z;
+  return delveModulePitchMemo;
+}
+
+/** World-z offset of a delve module within its instance slot (matches Sim). */
+export function delveModuleZOffset(_modules: readonly string[], moduleIndex: number): number {
+  return DELVE_MODULE_Z_START + Math.max(0, moduleIndex) * delveModulePitch();
 }
 
 /** Relative-z extent of a full module chain from the slot door (matches renderer gate). */
@@ -1581,10 +1594,12 @@ export function delveModuleLocal(
   const ox = slot.x;
   const slotOz = slot.z;
   const relZ = z - slotOz;
+  // Each position owns the band up to one deepest footprint past its origin:
+  // past every room's north wall, short of the next room's south lip.
+  const pitch = delveModulePitch();
   let zCursor = DELVE_MODULE_Z_START;
   for (let i = 0; i < mods.length; i++) {
-    const len = delveModuleFootprint(mods[i]);
-    if (relZ < zCursor + len || i === mods.length - 1) {
+    if (relZ < zCursor + pitch - DELVE_MODULE_GAP || i === mods.length - 1) {
       return {
         ox,
         oz: slotOz + zCursor,
@@ -1594,7 +1609,7 @@ export function delveModuleLocal(
         localZ: relZ - zCursor,
       };
     }
-    zCursor += len + DELVE_MODULE_GAP;
+    zCursor += pitch;
   }
   const last = mods[mods.length - 1];
   return {

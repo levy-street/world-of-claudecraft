@@ -140,6 +140,7 @@ const FANOUT_ARMS: readonly string[] = [
   'this.refreshKeybindLabels|',
   'this.questTracker.relocalize|',
   'this.delveTracker.relocalize|',
+  'this.votivePicker.relocalize|',
   'this.riftTracker.relocalize|',
   // The gathering goal tracker (Intentional Gathering PR4): its repaint
   // signature is the raw GatheringGoalView (ids/counts/enums), all

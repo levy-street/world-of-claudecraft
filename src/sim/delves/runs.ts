@@ -24,7 +24,6 @@ import { bagsFullError } from '../bags';
 import type { DelveShopGate, DelveShopOffer } from '../data';
 import {
   COMPANION_UPGRADE_COSTS,
-  DELVE_AFFIXES,
   DELVE_COMPANIONS,
   DELVE_LIST,
   DELVE_MODULES,
@@ -177,6 +176,7 @@ export function createDelveRun(delve: DelveDef, slot: number): DelveRun {
     memberOrder: [],
     eliteMarks: {},
     settled: [],
+    finished: [],
     origin: { x: origin.x, z: origin.z },
     mobIds: [],
     objectIds: [],
@@ -581,6 +581,7 @@ export function claimDelveRun(
   run.memberOrder = [];
   run.eliteMarks = {};
   run.settled = [];
+  run.finished = [];
   run.completed = false;
   run.emptyFor = 0;
   run.deathsThisRun = {};
@@ -699,6 +700,9 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
 }
 
 export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
+  // Any member the run never settled (an idle timeout after a hearth, a stale
+  // eject) still collects their banked elite Marks; settle is idempotent.
+  for (const pid of run.memberOrder) settleDescentForPlayer(ctx, run, pid);
   for (const [pid, b] of Object.entries(run.boons)) {
     const meta = ctx.players.get(Number(pid));
     if (meta && meta.delveBoons === b) releaseDelveBoons(ctx, meta);
@@ -731,6 +735,7 @@ export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
   run.memberOrder = [];
   run.eliteMarks = {};
   run.settled = [];
+  run.finished = [];
   run.mobIds = [];
   run.objectIds = [];
   run.objective = { kind: DELVES[run.delveId].objective, counts: [0], complete: false };
@@ -1391,6 +1396,7 @@ export function tickDelveRaiseDeadChannel(ctx: SimContext, run: DelveRun): void 
 }
 
 export function tickDelveBadAir(ctx: SimContext, run: DelveRun): void {
+  if (currentDelveFloor(run)?.kind === 'shrine') return;
   if (!run.affixes.includes('bad_air')) return;
   run.badAirTimer += DT;
   if (run.badAirTimer < DELVE_BAD_AIR_INTERVAL) return;

@@ -10028,10 +10028,13 @@ export interface DelveRun {
   /** Join order of every player who has entered this run (stable Votive streams). */
   memberOrder: number[];
   /** Marks banked per player by an elite floor, paid at the finish or settled
-   * on a failed or abandoned run (see src/sim/delves/descent_rewards.ts). */
+   * on a failed or abandoned run (grantDescentFinish / settleDescentForPlayer in
+   * src/sim/delves/descent.ts). */
   eliteMarks: Record<number, number>;
-  /** Players whose banked elite Marks were already settled (no double pay). */
+  /** Players whose banked elite Marks were already paid (no double pay). */
   settled: number[];
+  /** Players already credited with the finish extras (no double pay). */
+  finished: number[];
   origin: { x: number; z: number };
   mobIds: number[];
   objectIds: number[];

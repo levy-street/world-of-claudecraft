@@ -994,12 +994,16 @@ describe('delve interactables and affixes', () => {
     // 60 seeds keep full affix-pool coverage. The fixture contains only the
     // delve under test, so this sweep does not repeatedly spawn the unrelated
     // overworld continent.
-    for (let seed = 1; seed <= 60; seed++) {
-      const sim = makeSim('warrior', seed);
+    // One Sim, 60 descents: a solo Abandon frees the slot, so every re-entry
+    // claims a fresh run seed off the shared stream (cheap, and still 60 rolls).
+    const sim = makeSim('warrior', 1);
+    for (let i = 0; i < 60; i++) {
       enterReliquary(sim, 'heroic');
       const run = sim.delveRunForPlayer(sim.playerId)!;
       for (const id of run.affixes) expect(DELVE_IMPLEMENTED_AFFIXES.has(id)).toBe(true);
       expect(run.affixes.length).toBe(1); // Heroic affixCount = 1
+      sim.leaveDelve();
+      expect(run.partyKey).toBeNull();
     }
   });
 

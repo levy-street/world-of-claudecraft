@@ -2544,7 +2544,9 @@ describe('a pick of nothing but unmapped families is refused, claim intact (#250
     // them, plus the Boneyard's rift_marrow_golem) ship untagged like every rift
     // template the release already carries, so they grow MOBS without touching
     // `tagged`.
-    expect(Object.keys(MOBS).length - tagged.length).toBe(216);
+    // 220, not 216: the roguelike descent's four elite-floor elites
+    // (content/delves/mobs.ts) ship untagged like every delve template beside them.
+    expect(Object.keys(MOBS).length - tagged.length).toBe(220);
     withMixedTemplates(() => {
       const mixed = mixedTemplates();
       expect(mixed.map(([id]) => id).sort()).toEqual(

@@ -210,10 +210,7 @@ import {
   arenaOrigin,
   CLASSES,
   DELVE_COMPANIONS,
-  DELVE_LIST,
-  DELVE_SLOT_COUNT,
   DUNGEON_LIST,
-  delveOrigin,
   dungeonAt,
   getActiveWorldContent,
   ITEMS,
@@ -7690,11 +7687,13 @@ export class Sim {
   // Recompute a player victim's derived stats after the Devour Magic cascade in
   // mob_swing.ts strips a beneficial aura, so a stripped buff_armor/buff_ap/buff_int
   // actually un-folds. Routed through SimContext (ctx.recalcPlayer) so the extracted
-  // module never reaches into the Sim players map directly.
+  // module never reaches into the Sim players map directly. Reads playerMods so
+  // a descent's Votives (and a Fiesta bout's augments) survive the strip.
   private recalcPlayer(target: Entity): void {
     const meta = this.players.get(target.id);
-    if (meta)
-      recalcPlayerStats(target, meta.cls, meta.equipment, meta.talentMods, meta.equipmentInstance);
+    const mods = meta && this.playerMods(meta);
+    if (meta && mods)
+      recalcPlayerStats(target, meta.cls, meta.equipment, mods, meta.equipmentInstance);
   }
 
   private updateRangedPetAttack(

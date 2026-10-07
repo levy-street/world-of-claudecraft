@@ -7,9 +7,15 @@
 import { describe, expect, it } from 'vitest';
 import { DESCENT_TUNING, delveVotiveTierForFloor } from '../src/sim/content/delves/escalation';
 import { DELVE_VOTIVES } from '../src/sim/content/delves/votives';
-import { BUILTIN_WORLD, DELVES, MOBS } from '../src/sim/data';
+import { BUILTIN_WORLD, DELVES, delveModuleZOffset, MOBS } from '../src/sim/data';
 import { DELVE_DAILY_FULL_CLEARS } from '../src/sim/delves/daily_window';
-import { delveBayWindow, queueVotiveOffer, stageDelveFloors } from '../src/sim/delves/descent';
+import {
+  delveBayWindow,
+  grantDescentFinish,
+  queueVotiveOffer,
+  settleDescentForPlayer,
+  stageDelveFloors,
+} from '../src/sim/delves/descent';
 import { isDelvePuzzleKind } from '../src/sim/delves/drowned_litany_rooms';
 import {
   applyDelveFloorScaling,
@@ -19,7 +25,12 @@ import {
   delveFloorLevelBonus,
   delveFloorScalePct,
 } from '../src/sim/delves/floor_plan';
-import { grantDelveRewards, rollDelveAffixes, sanitizeDelveDeepest } from '../src/sim/delves/runs';
+import {
+  freeDelveRun,
+  grantDelveRewards,
+  rollDelveAffixes,
+  sanitizeDelveDeepest,
+} from '../src/sim/delves/runs';
 import { descentUnlocksFor } from '../src/sim/delves/votive_core';
 import { createMob } from '../src/sim/entity';
 import { Sim } from '../src/sim/sim';
@@ -701,3 +712,80 @@ describe('the unlock ladder and persistence', () => {
     expect(run.modules).toEqual(['reliquary_bell_niche', 'reliquary_finale']);
   });
 });
+
+describe('review regressions', () => {
+  it('an Omen applies its stat curse even after the boon cache was rebuilt on a tick', () => {
+    const sim = makeSim();
+    const run = enter(sim);
+    run.boons[sim.playerId].shrine = ['rest', 'omen_thin_blood'];
+    sim.tick(); // playerMods rebuilds its cache at the current rev
+    const hp0 = sim.player.maxHp;
+    sim.delveShrineChoose('omen_thin_blood');
+    expect(sim.player.maxHp).toBeLessThan(hp0);
+  });
+
+  it('a recalc from a stripped aura keeps the Votives (playerMods, not raw talents)', () => {
+    const sim = makeSim();
+    const run = enter(sim);
+    offer(run, sim.playerId, ['vot_tallow_skin', 'vot_keen_flame', 'vot_iron_wick']);
+    sim.delveVotivePick('vot_tallow_skin');
+    const boosted = sim.player.maxHp;
+    (sim as any).recalcPlayer(sim.player);
+    expect(sim.player.maxHp).toBe(boosted);
+  });
+
+  it('keeps the pre-staged bay still when the bay before it is re-staged (Litany rooms differ in depth)', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const sim = makeSim(seed);
+      const run = enter(sim, 'drowned_litany');
+      for (let i = 0; i < run.floors.length - 1; i++) {
+        const nextBay = (run.floorIndex + 1) % 2;
+        const before = delveModuleZOffset(run.modules, nextBay);
+        stageAdvance(run);
+        expect(delveModuleZOffset(run.modules, run.moduleIndex)).toBe(before);
+      }
+    }
+  });
+
+  it('freeing a run settles every member who never settled (an idle timeout after the elite)', () => {
+    const sim = makeSim();
+    const run = enter(sim);
+    run.eliteMarks[sim.playerId] = 1;
+    const marks0 = meta(sim).delveMarks;
+    freeDelveRun((sim as any).ctx, run);
+    expect(meta(sim).delveMarks - marks0).toBe(1);
+  });
+
+  it('elite Marks pay once, and a later finish still pays the other finish extras', () => {
+    const sim = makeSim();
+    const run = enter(sim);
+    const pid = sim.playerId;
+    run.eliteMarks[pid] = 1;
+    run.boons[pid].votives = ['vot_gilded_wick'];
+    run.boons[pid].special = { finishMarks: 1 };
+    settleDescentForPlayer((sim as any).ctx, run, pid);
+    const afterSettle = meta(sim).delveMarks;
+    grantDescentFinish((sim as any).ctx, run, meta(sim), pid, { xp: 0, copper: 0 });
+    // the Gilded Wick Mark lands; the elite Mark does not pay twice
+    expect(meta(sim).delveMarks - afterSettle).toBe(1);
+    grantDescentFinish((sim as any).ctx, run, meta(sim), pid, { xp: 0, copper: 0 });
+    expect(meta(sim).delveMarks - afterSettle).toBe(1);
+  });
+
+  it('re-attaches a lost boon pointer for a player the run still holds', () => {
+    const sim = makeSim();
+    const run = enter(sim);
+    offer(run, sim.playerId, ['vot_tallow_skin', 'vot_keen_flame', 'vot_iron_wick']);
+    sim.delveVotivePick('vot_tallow_skin');
+    meta(sim).delveBoons = null; // a reconnect rebuilds PlayerMeta
+    for (let i = 0; i < 21; i++) sim.tick();
+    expect(meta(sim).delveBoons).toBe(run.boons[sim.playerId]);
+  });
+});
+
+/** Advance the bookkeeping exactly as advanceDelveModule does, without combat. */
+function stageAdvance(run: DelveRun): void {
+  run.floorIndex += 1;
+  run.moduleIndex = run.floorIndex % 2;
+  run.modules = delveBayWindow(run.floors, run.floorIndex);
+}

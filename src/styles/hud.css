@@ -6444,6 +6444,16 @@
     border-radius: 2px;
     border-color: var(--color-xp);
   }
+  /* Floor state reads by fill alone, which forced colors flatten: give the
+     current floor a system-colour ring and the cleared ones a solid fill. */
+  @media (forced-colors: active) {
+    #delve-tracker .dt-pip.here {
+      outline: 2px solid Highlight;
+    }
+    #delve-tracker .dt-pip.done {
+      background: CanvasText;
+    }
+  }
   #delve-tracker .dt-candles,
   #delve-tracker .dt-elite-marks {
     pointer-events: auto;

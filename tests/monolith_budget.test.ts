@@ -1211,7 +1211,7 @@ const MONOLITHS: MonolithRow[] = [
     // (wc -l after biome), never reconciled by arithmetic. Zero slack.
     // The roguelike descent extracted the delve run-pool factory (delves/runs.ts createDelveRunPool) and wired its own
     // descent hooks; the ceiling follows the file down to the exact count.
-    ceiling: 11635,
+    ceiling: 11634,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

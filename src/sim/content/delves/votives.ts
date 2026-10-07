@@ -72,7 +72,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_whetted_wick: {
     id: 'vot_whetted_wick',
     name: 'Whetted Wick',
-    description: 'Your physical attacks deal 6% more damage.',
+    description: 'Your physical abilities deal 6% more damage.',
     tier: 'tallow',
     vow: 'ember',
     classes: PHYSICAL,
@@ -99,7 +99,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_bright_brand',
     name: 'Bright Brand',
     description:
-      'Your physical attacks deal 10% more damage, and you gain 2% critical strike chance.',
+      'Your physical abilities deal 10% more damage, and you gain 2% critical strike chance.',
     tier: 'beeswax',
     vow: 'ember',
     classes: PHYSICAL,
@@ -117,7 +117,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_searing_wick: {
     id: 'vot_searing_wick',
     name: 'Searing Wick',
-    description: 'Your critical strikes with attacks and spells deal 15% more damage.',
+    description:
+      'Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells.',
     tier: 'beeswax',
     vow: 'ember',
     effect: { global: { critDmgPhysPct: 0.15, critDmgSpellPct: 0.15 } },
@@ -125,7 +126,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_pyre_heart: {
     id: 'vot_pyre_heart',
     name: 'Pyre Heart',
-    description: 'Your attacks and spells deal 12% more damage.',
+    description: 'Your abilities and spells deal 12% more damage.',
     tier: 'hallowed',
     vow: 'ember',
     effect: { global: { meleeDmgPct: 0.12, spellDmgPct: 0.12 } },
@@ -133,7 +134,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_ember_tithe: {
     id: 'vot_ember_tithe',
     name: 'Ember Tithe',
-    description: 'Heal for 6% of the damage you deal to enemies in the descent.',
+    description: 'Heal for 6% of the damage you and your pet deal to enemies in the descent.',
     tier: 'hallowed',
     vow: 'ember',
     effect: {},
@@ -177,7 +178,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_spare_candle: {
     id: 'vot_spare_candle',
     name: 'Spare Candle',
-    description: 'Gain a Candle. A Candle lets you rise again after a death (2 at most).',
+    description:
+      'Gain a Candle (you can hold 2 at most). A Candle lets you rise again after a death.',
     tier: 'beeswax',
     vow: 'ward',
     effect: {},
@@ -195,7 +197,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_last_light',
     name: 'Last Light',
     description:
-      'Gain a Candle, and rising from a Candle restores your full health and mana instead of half.',
+      'Gain a Candle (2 at most), and rising from a Candle restores your full health and mana instead of half.',
     tier: 'hallowed',
     vow: 'ward',
     effect: {},
@@ -207,7 +209,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_mending_wax: {
     id: 'vot_mending_wax',
     name: 'Mending Wax',
-    description: 'Clearing a floor restores 20% of your maximum health and mana.',
+    description: 'Clearing a fight floor restores 20% of your maximum health and mana.',
     tier: 'tallow',
     vow: 'grace',
     effect: {},
@@ -245,7 +247,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_relit_wick',
     name: 'Relit Wick',
     description:
-      'Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana.',
+      'Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana.',
     tier: 'beeswax',
     vow: 'grace',
     effect: { stats: { staPct: 0.1 } },
@@ -255,7 +257,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_sanctified_wax',
     name: 'Sanctified Wax',
     description:
-      'Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana.',
+      'Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana.',
     tier: 'hallowed',
     vow: 'grace',
     effect: { global: { healPct: 0.1 } },
@@ -265,7 +267,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_golden_censer',
     name: 'Golden Censer',
     description:
-      'Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper.',
+      'Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish.',
     tier: 'hallowed',
     vow: 'grace',
     effect: {},
@@ -290,13 +292,14 @@ export const DELVE_RESONANCES: Record<DelveVow, DelveResonanceDef> = {
   ember: {
     vow: 'ember',
     name: 'Ember Resonance',
-    description: 'Your critical strikes with attacks and spells deal 10% more damage.',
+    description:
+      'Your critical strikes deal an extra 10% of a normal hit: from 200% to 210% for attacks and abilities, and from 150% to 160% for spells.',
     effect: { global: { critDmgPhysPct: 0.1, critDmgSpellPct: 0.1 } },
   },
   ward: {
     vow: 'ward',
     name: 'Ward Resonance',
-    description: 'Gain 5% maximum health and a Candle.',
+    description: 'Gain 5% maximum health and a Candle (2 at most).',
     effect: { stats: { maxHpPct: 0.05 } },
     special: { candles: 1 },
   },
@@ -304,7 +307,7 @@ export const DELVE_RESONANCES: Record<DelveVow, DelveResonanceDef> = {
     vow: 'grace',
     name: 'Grace Resonance',
     description:
-      'Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana.',
+      'Your healing spells heal for 5% more, and clearing a fight floor restores 25% of your maximum health and mana.',
     effect: { global: { healPct: 0.05 } },
     special: { floorHealPct: 0.25 },
   },
@@ -346,7 +349,7 @@ export const DELVE_OMENS: Record<string, DelveOmenDef> = {
     id: 'omen_heavy_hands',
     name: 'Heavy Hands',
     description:
-      'Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP.',
+      'Your abilities, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP.',
     effect: { global: { meleeDmgPct: -0.1, spellDmgPct: -0.1, healPct: -0.1 } },
     special: { finishMarks: 2, finishXpPct: 0.5 },
   },
@@ -354,7 +357,7 @@ export const DELVE_OMENS: Record<string, DelveOmenDef> = {
     id: 'omen_snuffed_wick',
     name: 'Snuffed Wick',
     description:
-      'Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears).',
+      'Every Candle you hold goes out. Until you gain another, your next death ends the descent for your whole party. Finish it for 3 extra Delve Marks (within the daily three full clears).',
     effect: {},
     special: { snuffCandles: true, finishMarks: 3 },
   },

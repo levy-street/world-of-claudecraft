@@ -373,8 +373,10 @@ describe('isHarvestableCorpse', () => {
     // hoard_* bosses, adds and summons (the Healing Tide Totem, the Bloated Cap,
     // the Coinsack Scurrier and the rest) and the Boneyard's rift_marrow_golem,
     // all rift-instance templates that ship untagged like every rift template
-    // the release already carries: 216.
-    expect(untagged).toHaveLength(216);
+    // the release already carries: 216. Plus the roguelike descent's four
+    // elite-floor elites (content/delves/mobs.ts), untagged like every delve
+    // template beside them: 220.
+    expect(untagged).toHaveLength(220);
     for (const m of untagged) expect(isHarvestableCorpse(m.componentTags)).toBe(false);
     // The three literals above are the load-bearing ones; this sum states that
     // they partition MOBS, so a template that fell out of all three would read

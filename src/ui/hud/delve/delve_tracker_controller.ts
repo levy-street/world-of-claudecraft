@@ -2,6 +2,7 @@ import { DELVE_AFFIXES, DELVES } from '../../../sim/data';
 import type { IWorld } from '../../../world_api';
 import { currencyIconHtml } from '../../currency_art';
 import { esc } from '../../esc';
+import { captureFocusKey, findFocusKey, restoreFirstEnabled } from '../../focus_restore';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { delveAffixImageUrl } from './delve_affix_art';
 import { type DescentTrackerView, descentTrackerView, VOW_CATEGORY } from './descent_view';
@@ -96,9 +97,16 @@ export class DelveTrackerController {
       run.affixesPending,
       run.levelBonus,
       run.scalePct,
+      run.floorCount,
+      // Resolved ally names: online, an ally's entity can mirror in after the
+      // first paint, and the Candles line must then repaint off "?".
+      run.party.map((ally) => world.entities.get(ally.playerId)?.name ?? ''),
     ]);
     if (signature === this.lastSignature) return;
     this.lastSignature = signature;
+    // The descent block holds focusable chips and Abandon: keep keyboard focus
+    // across a mid-fight rebuild (a Candle or Marks change).
+    const focusKey = element.ownerDocument ? captureFocusKey(element) : null;
     element.style.display = 'block';
 
     const delveName = this.deps.delveName(run.delveId);
@@ -150,6 +158,8 @@ export class DelveTrackerController {
       this.attachAffixIcon(icon);
     });
     this.bindDescent(element, descent);
+    if (focusKey)
+      restoreFirstEnabled([findFocusKey(element, focusKey) as HTMLButtonElement | null]);
   }
 
   /** The descent block: the floor map, depth, Candles, banked Marks, and the
@@ -163,12 +173,18 @@ export class DelveTrackerController {
       .join('');
     const line = (text: string | null): string =>
       text ? `<div class="dt-obj ui-meta">- ${esc(text)}</div>` : '';
-    const chip = (cls: string, label: string, index: number, kind: string): string =>
-      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" tabindex="0">${esc(label)}</span>`;
+    // Each chip names itself AND its effect for assistive tech (the tooltip is
+    // pointer-only), and carries a focus key so a rebuild keeps focus on it.
+    const chip = (cls: string, label: string, desc: string, index: number, kind: string): string =>
+      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" data-focus-key="boon:${kind}:${index}" role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
     const boons =
-      d.votives.map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, i, 'votive')).join('') +
-      d.resonance.map((r, i) => chip('dt-resonance', r.name, i, 'resonance')).join('') +
-      (d.omen ? chip('dt-omen', d.omen.name, 0, 'omen') : '');
+      d.votives
+        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive'))
+        .join('') +
+      d.resonance
+        .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))
+        .join('') +
+      (d.omen ? chip('dt-omen', d.omen.name, d.omen.description, 0, 'omen') : '');
     const allies = d.allyCandles
       .map((a) => ` <span class="quest-muted">(${esc(a)})</span>`)
       .join('');
@@ -184,7 +200,7 @@ export class DelveTrackerController {
       (boons
         ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${boons}</div>`
         : '') +
-      `<button type="button" class="btn dt-abandon">${esc(t('delveUi.descent.abandon'))}</button>`
+      `<button type="button" class="btn dt-abandon" data-focus-key="abandon">${esc(t('delveUi.descent.abandon'))}</button>`
     );
   }
 

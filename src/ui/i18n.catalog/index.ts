@@ -1465,14 +1465,14 @@ export const en = {
         'A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.',
       eliteMarks: 'Banked Marks: {count}',
       eliteMarksTip:
-        'Delve Marks the elite floor banked for you. Finish the descent to collect them; a wipe or an abandon still pays them within the daily three full clears.',
+        'Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.',
       votivesLabel: 'Votives',
       omenLabel: 'Omen',
       resonanceLabel: 'Resonance',
       abandon: 'Abandon Descent',
       abandonTitle: 'Abandon the descent?',
       abandonBody:
-        'You keep the XP and copper each floor banked, and banked elite Marks are paid within the daily three full clears. Your Votives, your Omen and the finale chest are lost.',
+        'You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Votives, your Omen and the finale chest are lost.',
       abandonConfirm: 'Abandon',
       abandonCancel: 'Keep Going',
       pickTitle: 'Light a Votive',
@@ -1508,7 +1508,8 @@ export const en = {
       },
       log: {
         floorCleared: 'Floor {current} cleared: +{xp} XP, +{money} banked.',
-        eliteBanked: 'The elite falls. {count} Delve Marks banked for the finish.',
+        floorClearedElite:
+          'Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.',
         affixAdded: 'The delve stirs: {affix} wakes.',
         candleSelf: 'Your Candle gutters out. Candles left: {count}.',
         candleAlly: "{name}'s Candle gutters out. Candles left: {count}.",
@@ -1535,7 +1536,7 @@ export const en = {
       votive: {
         vot_whetted_wick: {
           name: 'Whetted Wick',
-          desc: 'Your physical attacks deal 6% more damage.',
+          desc: 'Your physical abilities deal 6% more damage.',
         },
         vot_kindled_verse: {
           name: 'Kindled Verse',
@@ -1547,7 +1548,7 @@ export const en = {
         },
         vot_bright_brand: {
           name: 'Bright Brand',
-          desc: 'Your physical attacks deal 10% more damage, and you gain 2% critical strike chance.',
+          desc: 'Your physical abilities deal 10% more damage, and you gain 2% critical strike chance.',
         },
         vot_bright_psalm: {
           name: 'Bright Psalm',
@@ -1555,15 +1556,15 @@ export const en = {
         },
         vot_searing_wick: {
           name: 'Searing Wick',
-          desc: 'Your critical strikes with attacks and spells deal 15% more damage.',
+          desc: 'Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells.',
         },
         vot_pyre_heart: {
           name: 'Pyre Heart',
-          desc: 'Your attacks and spells deal 12% more damage.',
+          desc: 'Your abilities and spells deal 12% more damage.',
         },
         vot_ember_tithe: {
           name: 'Ember Tithe',
-          desc: 'Heal for 6% of the damage you deal to enemies in the descent.',
+          desc: 'Heal for 6% of the damage you and your pet deal to enemies in the descent.',
         },
         vot_tallow_skin: {
           name: 'Tallow Skin',
@@ -1583,7 +1584,7 @@ export const en = {
         },
         vot_spare_candle: {
           name: 'Spare Candle',
-          desc: 'Gain a Candle. A Candle lets you rise again after a death (2 at most).',
+          desc: 'Gain a Candle (you can hold 2 at most). A Candle lets you rise again after a death.',
         },
         vot_unguttering_flame: {
           name: 'Unguttering Flame',
@@ -1591,11 +1592,11 @@ export const en = {
         },
         vot_last_light: {
           name: 'Last Light',
-          desc: 'Gain a Candle, and rising from a Candle restores your full health and mana instead of half.',
+          desc: 'Gain a Candle (2 at most), and rising from a Candle restores your full health and mana instead of half.',
         },
         vot_mending_wax: {
           name: 'Mending Wax',
-          desc: 'Clearing a floor restores 20% of your maximum health and mana.',
+          desc: 'Clearing a fight floor restores 20% of your maximum health and mana.',
         },
         vot_soft_glow: {
           name: 'Soft Glow',
@@ -1611,29 +1612,29 @@ export const en = {
         },
         vot_relit_wick: {
           name: 'Relit Wick',
-          desc: 'Gain 10% stamina, and clearing a floor restores 10% of your maximum health and mana.',
+          desc: 'Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana.',
         },
         vot_sanctified_wax: {
           name: 'Sanctified Wax',
-          desc: 'Your healing spells heal for 10% more, and clearing a floor restores 35% of your maximum health and mana.',
+          desc: 'Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana.',
         },
         vot_golden_censer: {
           name: 'Golden Censer',
-          desc: 'Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double copper.',
+          desc: 'Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish.',
         },
       },
       resonance: {
         ember: {
           name: 'Ember Resonance',
-          desc: 'Your critical strikes with attacks and spells deal 10% more damage.',
+          desc: 'Your critical strikes deal an extra 10% of a normal hit: from 200% to 210% for attacks and abilities, and from 150% to 160% for spells.',
         },
         ward: {
           name: 'Ward Resonance',
-          desc: 'Gain 5% maximum health and a Candle.',
+          desc: 'Gain 5% maximum health and a Candle (2 at most).',
         },
         grace: {
           name: 'Grace Resonance',
-          desc: 'Your healing spells heal for 5% more, and clearing a floor restores 25% of your maximum health and mana.',
+          desc: 'Your healing spells heal for 5% more, and clearing a fight floor restores 25% of your maximum health and mana.',
         },
       },
       omen: {
@@ -1647,11 +1648,11 @@ export const en = {
         },
         omen_heavy_hands: {
           name: 'Heavy Hands',
-          desc: 'Your attacks, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP.',
+          desc: 'Your abilities, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP.',
         },
         omen_snuffed_wick: {
           name: 'Snuffed Wick',
-          desc: 'Every Candle you hold goes out, so your next death ends the descent. Finish it for 3 extra Delve Marks (within the daily three full clears).',
+          desc: 'Every Candle you hold goes out. Until you gain another, your next death ends the descent for your whole party. Finish it for 3 extra Delve Marks (within the daily three full clears).',
         },
       },
       unlock: {
