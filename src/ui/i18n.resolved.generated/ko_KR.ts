@@ -1845,6 +1845,11 @@ export const ko_KR: EnTranslations = {
       "mainHud": "메인 HUD로 건너뛰기",
       "chat": "채팅으로 건너뛰기"
     },
+    "cinematic": {
+      "skipKey": "Esc: 건너뛰기",
+      "skipTouch": "네 번 탭: 건너뛰기",
+      "skipPad": "B 또는 Start: 건너뛰기"
+    },
     "mobile": {
       "jump": "점프",
       "leaderboard": "순위",
@@ -7673,7 +7678,8 @@ export const ko_KR: EnTranslations = {
         "slay_b": "네 피는 광맥으로 돌아간다.",
         "slay_c": "또 하나의 온기를 봉인했다.",
         "wipe": "봉인되었다. 고요하다. 그분이 바란 대로.",
-        "death": "그 손은... 결코 돌아오지 않았다. 불씨 하나가 아직 타오른다... 그것을 가져가라. 그리고 산을 잠들게 하라."
+        "death": "우리는 산을 봉인했다... 너희를 위해. 그리고 너희는 우리를 부숴 버렸다.",
+        "deathDoor": "이제 문을 지키는 자는 없다. 그들은 이미 오고 있다."
       }
     },
     "breathWind": {

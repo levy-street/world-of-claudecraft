@@ -26868,8 +26868,11 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finalBoss.say.slay_b': '네 피는 광맥으로 돌아간다.',
   'hudChrome.finalBoss.say.slay_c': '또 하나의 온기를 봉인했다.',
   'hudChrome.finalBoss.say.wipe': '봉인되었다. 고요하다. 그분이 바란 대로.',
-  'hudChrome.finalBoss.say.death':
-    '그 손은... 결코 돌아오지 않았다. 불씨 하나가 아직 타오른다... 그것을 가져가라. 그리고 산을 잠들게 하라.',
+  'hudChrome.finalBoss.say.death': '우리는 산을 봉인했다... 너희를 위해. 그리고 너희는 우리를 부숴 버렸다.',
+  'hudChrome.finalBoss.say.deathDoor': '이제 문을 지키는 자는 없다. 그들은 이미 오고 있다.',
+  'hudChrome.cinematic.skipKey': 'Esc: 건너뛰기',
+  'hudChrome.cinematic.skipTouch': '네 번 탭: 건너뛰기',
+  'hudChrome.cinematic.skipPad': 'B 또는 Start: 건너뛰기',
   // The Smith's Heart tank swaps (quench_temper.ts, breath_blow.ts).
   'abilityUi.cast.heart_breath_bellows_blow': '풀무 강타',
   'abilityUi.cast.heart_breath_thunder_lash': '천둥 채찍',

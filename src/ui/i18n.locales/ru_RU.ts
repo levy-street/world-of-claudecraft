@@ -27083,7 +27083,11 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finalBoss.say.slay_b': 'Твоя кровь возвращается в жилу.',
   'hudChrome.finalBoss.say.slay_c': 'Ещё одно тепло запечатано.',
   'hudChrome.finalBoss.say.wipe': 'Запечатано. Тихо. Как он и хотел.',
-  'hudChrome.finalBoss.say.death': 'Рука... так и не вернулась. Один уголёк ещё горит... Возьмите его и дайте горе уснуть.',
+  'hudChrome.finalBoss.say.death': 'Мы запечатали гору... ради вас. А вы сломили нас.',
+  'hudChrome.finalBoss.say.deathDoor': 'Теперь никто не стережёт дверь. Они уже идут.',
+  'hudChrome.cinematic.skipKey': 'Esc: пропустить',
+  'hudChrome.cinematic.skipTouch': 'Четыре касания: пропустить',
+  'hudChrome.cinematic.skipPad': 'B или Start: пропустить',
   // The Smith's Heart tank swaps (quench_temper.ts, breath_blow.ts).
   "abilityUi.cast.heart_breath_bellows_blow": "Удар мехов",
   "abilityUi.cast.heart_breath_thunder_lash": "Громовой хлыст",

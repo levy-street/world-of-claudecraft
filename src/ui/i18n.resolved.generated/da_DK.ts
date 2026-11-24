@@ -1845,6 +1845,11 @@ export const da_DK: EnTranslations = {
       "mainHud": "Spring til hoved-HUD",
       "chat": "Spring til chat"
     },
+    "cinematic": {
+      "skipKey": "Esc: skip",
+      "skipTouch": "Tap four times: skip",
+      "skipPad": "B or Start: skip"
+    },
     "mobile": {
       "jump": "Hop",
       "leaderboard": "Rangliste",
@@ -7673,7 +7678,8 @@ export const da_DK: EnTranslations = {
         "slay_b": "Your blood returns to the vein.",
         "slay_c": "One more warmth, sealed in.",
         "wipe": "Sealed. Silent. As he wanted.",
-        "death": "Useless... all of them. The Guardians... Varkhul... useless, every one. But you cannot kill the elements. Stone, fire, wind and ice do not die... they wait. We will return... and the mountain will remember your names."
+        "death": "We sealed the mountain... for you. And you have broken us.",
+        "deathDoor": "Now nothing guards the door. They are already coming."
       }
     },
     "breathWind": {

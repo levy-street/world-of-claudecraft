@@ -1845,6 +1845,11 @@ export const zh_TW: EnTranslations = {
       "mainHud": "跳至主介面",
       "chat": "跳至聊天"
     },
+    "cinematic": {
+      "skipKey": "Esc：跳過",
+      "skipTouch": "連點四下：跳過",
+      "skipPad": "B 或 Start：跳過"
+    },
     "mobile": {
       "jump": "跳躍",
       "leaderboard": "排行榜",
@@ -7673,7 +7678,8 @@ export const zh_TW: EnTranslations = {
         "slay_b": "你的血回歸礦脈。",
         "slay_c": "又一份溫暖，被封存了。",
         "wipe": "封存了。寂靜了。正如他所願。",
-        "death": "那隻手……再也不會回來了。還有一點餘燼在燃燒……帶上它，讓大山安眠吧。"
+        "death": "我們封印了大山……是為了你們。而你們擊碎了我們。",
+        "deathDoor": "如今再無人守護那扇門。它們已經在路上了。"
       }
     },
     "breathWind": {

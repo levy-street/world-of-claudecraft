@@ -26855,8 +26855,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finalBoss.say.slay_b': 'お前の血は鉱脈へ還る。',
   'hudChrome.finalBoss.say.slay_c': 'またひとつ、温もりを封じた。',
   'hudChrome.finalBoss.say.wipe': '封じられた。静まった。あの方の望んだとおりに。',
-  'hudChrome.finalBoss.say.death':
-    'あの手は……二度と戻らなかった。ひとつの残り火が、まだ燃えている……それを持って行け。そして山を眠らせよ。',
+  'hudChrome.finalBoss.say.death': '我らは山を封じた……お前たちのために。そしてお前たちは我らを砕いた。',
+  'hudChrome.finalBoss.say.deathDoor': 'もはや扉を守る者はいない。奴らはもう来ている。',
+  'hudChrome.cinematic.skipKey': 'Esc：スキップ',
+  'hudChrome.cinematic.skipTouch': '4回タップ：スキップ',
+  'hudChrome.cinematic.skipPad': 'B または Start：スキップ',
   // The Smith's Heart tank swaps (quench_temper.ts, breath_blow.ts).
   'abilityUi.cast.heart_breath_bellows_blow': 'ふいごの一撃',
   'abilityUi.cast.heart_breath_thunder_lash': '雷の鞭',

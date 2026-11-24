@@ -1845,6 +1845,11 @@ export const zh_CN: EnTranslations = {
       "mainHud": "跳转到主界面",
       "chat": "跳转到聊天"
     },
+    "cinematic": {
+      "skipKey": "Esc：跳过",
+      "skipTouch": "连点四下：跳过",
+      "skipPad": "B 或 Start：跳过"
+    },
     "mobile": {
       "jump": "跳跃",
       "leaderboard": "排行榜",
@@ -7673,7 +7678,8 @@ export const zh_CN: EnTranslations = {
         "slay_b": "你的血回归矿脉。",
         "slay_c": "又一份温暖，被封存了。",
         "wipe": "封存了。寂静了。正如他所愿。",
-        "death": "那只手……再也不会回来了。还有一点余烬在燃烧……带上它，让大山安眠吧。"
+        "death": "我们封印了大山……是为了你们。而你们击碎了我们。",
+        "deathDoor": "如今再无人守护那扇门。它们已经在路上了。"
       }
     },
     "breathWind": {

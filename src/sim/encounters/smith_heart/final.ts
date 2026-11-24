@@ -66,6 +66,7 @@ import {
   stepDrawn,
   stepOrbs,
 } from './final_breath';
+import { beginDeathRite } from './final_death_rite';
 import {
   clearElements,
   elementsDev,
@@ -476,7 +477,8 @@ function finishFinal(ctx: SimContext, inst: InstanceSlot, boss: Entity, st: Fina
   watchFeatDeaths(st, heartListeners(ctx, inst), (id) => ctx.entities.get(id));
   st.finished = true;
   settleSmithHeartFeat(ctx, inst, { encounter: 'masterless', st });
-  finalSay(scopeOf(ctx, inst, st, boss), 'death');
+  // The death cinematic: its two lines on their beats, the Heart warded.
+  beginDeathRite(ctx, inst);
   cueOn(scopeOf(ctx, inst, st, boss), boss, FINAL_CUES.settle, 'arcane');
   clearFight(ctx, inst, boss, st);
 }

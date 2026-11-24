@@ -1303,6 +1303,14 @@ export const hudChromeStrings = {
     mainHud: 'Skip to Main HUD',
     chat: 'Skip to Chat',
   },
+  // A scripted cinematic's skip hint (src/ui/cinematic_overlay.ts; the first is
+  // the Masterless Strength's death): the keyboard's, the touch screen's (a
+  // quick burst of taps) and the gamepad's.
+  cinematic: {
+    skipKey: 'Esc: skip',
+    skipTouch: 'Tap four times: skip',
+    skipPad: 'B or Start: skip',
+  },
   // On-screen / mobile control labels and their accessible names. char/bags/music
   // reuse existing keys (hud.keybinds.actions.*, hud.options.music) at the call site.
   mobile: {
@@ -10790,8 +10798,8 @@ export const hudChromeStrings = {
       slay_b: 'Your blood returns to the vein.',
       slay_c: 'One more warmth, sealed in.',
       wipe: 'Sealed. Silent. As he wanted.',
-      death:
-        'Useless... all of them. The Guardians... Varkhul... useless, every one. But you cannot kill the elements. Stone, fire, wind and ice do not die... they wait. We will return... and the mountain will remember your names.',
+      death: 'We sealed the mountain... for you. And you have broken us.',
+      deathDoor: 'Now nothing guards the door. They are already coming.',
     },
   },
   // The Masterless Strength's raid HUD (src/ui/hud/dungeon/heart_final_phase_view.ts):

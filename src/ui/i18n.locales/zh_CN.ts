@@ -25459,8 +25459,11 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finalBoss.say.slay_b': '你的血回归矿脉。',
   'hudChrome.finalBoss.say.slay_c': '又一份温暖，被封存了。',
   'hudChrome.finalBoss.say.wipe': '封存了。寂静了。正如他所愿。',
-  'hudChrome.finalBoss.say.death':
-    '那只手……再也不会回来了。还有一点余烬在燃烧……带上它，让大山安眠吧。',
+  'hudChrome.finalBoss.say.death': '我们封印了大山……是为了你们。而你们击碎了我们。',
+  'hudChrome.finalBoss.say.deathDoor': '如今再无人守护那扇门。它们已经在路上了。',
+  'hudChrome.cinematic.skipKey': 'Esc：跳过',
+  'hudChrome.cinematic.skipTouch': '连点四下：跳过',
+  'hudChrome.cinematic.skipPad': 'B 或 Start：跳过',
   // The Smith's Heart tank swaps (quench_temper.ts, breath_blow.ts).
   'abilityUi.cast.heart_breath_bellows_blow': '风箱重击',
   'abilityUi.cast.heart_breath_thunder_lash': '雷霆鞭笞',

@@ -166,6 +166,7 @@ export const SMITH_HEART_DIRECTIONS = {
   'final.slay_c': '[quiet, satisfied]',
   'final.wipe': '[cold, quiet, menacing]',
   'final.death': '[gasping, broken]',
+  'final.deathDoor': '[fading, a low, ominous whisper]',
 };
 
 /** Mid-line performance turns (eleven_v3 audio tags), by pack id: each tag
@@ -173,10 +174,7 @@ export const SMITH_HEART_DIRECTIONS = {
  *  game text. */
 export const SMITH_HEART_INLINE_DIRECTIONS = {
   'final.pull': { 'Good.': '[laughs darkly]', 'We will wear': '[furious roar]' },
-  'final.death': {
-    'But you cannot': '[bitter, defiant]',
-    'We will return': '[low, menacing threat]',
-  },
+  'final.death': { 'And you have broken us': '[bitter, grieving]' },
   'heat.sinkAgain': { 'Again you burn': '[roaring]' },
   // The Quench's entrance (quench_intro.ts): a soft, menacing whisper that
   // hardens (the fx beats ride these turns).

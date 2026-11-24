@@ -63,6 +63,7 @@ import { tickBreathGuardian } from './breath';
 import { noteSmithHeartKills } from './checkpoint_order';
 import { tickHammerCouncil } from './council';
 import { finalBoss, tickFinalBoss } from './final';
+import { stepDeathRite } from './final_death_rite';
 import { beginArrivalVoice, stepArrivalVoice } from './final_voice';
 import { tickHeatGuardian } from './heat';
 import { tickSmithHeartPortal } from './portal';
@@ -373,5 +374,6 @@ export function tickSmithHeart(ctx: SimContext): void {
     if (value !== null)
       tickSmithHeartPortal(ctx, inst, smithHeartPortalBitSet(value), smithHeartExitBitSet(value));
     stepArrivalVoice(ctx, inst, finalBoss(ctx, inst));
+    stepDeathRite(ctx, inst, finalBoss(ctx, inst));
   }
 }

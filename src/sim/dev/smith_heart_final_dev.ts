@@ -53,6 +53,7 @@ import {
 } from '../content/smith_heart_quarters';
 import { DUNGEONS, instanceOrigin } from '../data';
 import {
+  finalBoss,
   finalDevMechanic,
   finalDifficulty,
   finalReadout,
@@ -60,6 +61,7 @@ import {
   resetFinalForDev,
   setFinalDevTier,
 } from '../encounters/smith_heart';
+import { beginDeathRite } from '../encounters/smith_heart/final_death_rite';
 import { FINAL_DEV_CUES } from '../encounters/smith_heart/final_ids';
 import type { InstanceSlot } from '../sim';
 import type { SimContext } from '../sim_context';
@@ -110,6 +112,28 @@ function quarterVerb(ctx: SimContext, inst: InstanceSlot, arg: string, pid: numb
   return `The Masterless Strength stands in the ${zone} quarter.`;
 }
 
+/** `/dev heart cinematic` (and `/dev heart final death`): the death
+ *  cinematic again, on the living body (it kneels and stands back up at the
+ *  scene's end) or on the corpse left on the Anvil: the renderer's replay
+ *  cue, plus the sim's half of the scene (its two lines on their beats, the
+ *  Heart warded, final_death_rite.ts). Returns the reply line. */
+export function replayFinalDeathForDev(ctx: SimContext, inst: InstanceSlot): string {
+  const boss = finalBoss(ctx, inst);
+  if (!boss) return 'No Masterless Strength in this run.';
+  ctx.emit({
+    type: 'spellfx',
+    sourceId: boss.id,
+    targetId: boss.id,
+    school: 'arcane',
+    fx: 'nova',
+    ability: FINAL_DEV_CUES.deathReplay,
+  });
+  beginDeathRite(ctx, inst);
+  return boss.dead
+    ? 'The Masterless Strength plays its death cinematic again over its body.'
+    : 'The Masterless Strength plays its death cinematic (presentation only: it still stands).';
+}
+
 /** Handles `final ...` (the words after `/dev heart`); returns the reply
  *  line, or null when the words name nothing (the caller prints the help). */
 export function smithHeartFinalDevTrigger(
@@ -129,19 +153,9 @@ export function smithHeartFinalDevTrigger(
     if (live) live.difficulty = finalDifficulty(inst);
     return `The Masterless Strength fights on ${finalDifficulty(inst)} for this run.`;
   }
+  if (verb === 'death') return replayFinalDeathForDev(ctx, inst);
   const boss = smithHeartFinalBoss(ctx, inst);
   if (!boss) return 'The Masterless Strength has fallen in this run (/dev heart reset).';
-  if (verb === 'death') {
-    ctx.emit({
-      type: 'spellfx',
-      sourceId: boss.id,
-      targetId: boss.id,
-      school: 'arcane',
-      fx: 'nova',
-      ability: FINAL_DEV_CUES.deathReplay,
-    });
-    return 'The Masterless Strength plays its death (presentation only: it still stands).';
-  }
   const me = ctx.entities.get(pid);
   if (verb === 'pull') {
     if (me) displacePlayerForDev(ctx, me, boss.pos.x + 6, boss.pos.z - 6);

@@ -1845,6 +1845,11 @@ export const ja_JP: EnTranslations = {
       "mainHud": "メインHUDへスキップ",
       "chat": "チャットへスキップ"
     },
+    "cinematic": {
+      "skipKey": "Esc：スキップ",
+      "skipTouch": "4回タップ：スキップ",
+      "skipPad": "B または Start：スキップ"
+    },
     "mobile": {
       "jump": "ジャンプ",
       "leaderboard": "ランキング",
@@ -7673,7 +7678,8 @@ export const ja_JP: EnTranslations = {
         "slay_b": "お前の血は鉱脈へ還る。",
         "slay_c": "またひとつ、温もりを封じた。",
         "wipe": "封じられた。静まった。あの方の望んだとおりに。",
-        "death": "あの手は……二度と戻らなかった。ひとつの残り火が、まだ燃えている……それを持って行け。そして山を眠らせよ。"
+        "death": "我らは山を封じた……お前たちのために。そしてお前たちは我らを砕いた。",
+        "deathDoor": "もはや扉を守る者はいない。奴らはもう来ている。"
       }
     },
     "breathWind": {
