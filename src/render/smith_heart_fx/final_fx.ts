@@ -105,6 +105,7 @@ import { clearFinalBodySockets, finalSocketPoint } from './final_body_sockets';
 import { FinalDeathCinematic, viewerInHeart } from './final_death_cinematic';
 import {
   DEATH_END,
+  DEATH_HOVER_LIFT,
   DEATH_TEAR,
   DEATH_VEINS,
   type DeathCrystalLook,
@@ -116,6 +117,7 @@ import {
   deathSkyFlare,
 } from './final_death_core';
 import { type FinalDeathFrame, FinalDeathFx } from './final_death_fx';
+import { deathRentPoint } from './final_death_rent_core';
 import {
   COLOSSUS_FIST_IMPACT,
   COLOSSUS_FIST_SECONDS,
@@ -242,6 +244,8 @@ void main() {
 
 const _e = new THREE.Euler();
 const _sock = new THREE.Vector3();
+const _eyes = new THREE.Vector3();
+const _hover = { x: 0, y: 0, z: 0 };
 /** The floor's rite marks rise in and fade out over these (seconds). */
 const RITE_RISE = 0.6;
 const RITE_FADE = 2.5;
@@ -386,6 +390,7 @@ export class FinalFx {
     chestY: 0,
     chestZ: 0,
     facing: 0,
+    height: FINAL_BODY_HEIGHT,
     crystalX: 0,
     crystalY: 0,
     crystalZ: 0,
@@ -797,6 +802,7 @@ export class FinalFx {
     df.chestY = this.diedHeart.y;
     df.chestZ = this.diedHeart.z;
     df.facing = boss.facing;
+    df.height = FINAL_BODY_HEIGHT * (boss.scale > 0 ? boss.scale : 1);
     df.crystalX = this.originX + this.heartPos.x;
     df.crystalY = this.heartPos.y;
     df.crystalZ = this.originZ + this.heartPos.z;
@@ -1029,9 +1035,23 @@ export class FinalFx {
     c.foot.y = df.footY;
     c.foot.z = df.footZ;
     c.facing = df.facing;
-    c.head.x = fr.eyeX;
-    c.head.y = fr.eyeY;
-    c.head.z = fr.eyeZ;
+    // The eyes off the rig's own head socket (final_body_sockets.ts: it bows
+    // as it kneels); the body's anchor when no view stands.
+    const eyes = finalSocketPoint('head', _eyes);
+    if (eyes) {
+      c.head.x = eyes.x;
+      c.head.y = eyes.y;
+      c.head.z = eyes.z;
+    } else {
+      c.head.x = fr.eyeX;
+      c.head.y = fr.eyeY;
+      c.head.z = fr.eyeZ;
+    }
+    c.height = df.height;
+    _hover.x = this.originX + this.diedHeart.x;
+    _hover.y = this.diedHeart.y + DEATH_HOVER_LIFT;
+    _hover.z = this.originZ + this.diedHeart.z;
+    deathRentPoint(_hover, c.rent);
     c.chest.x = this.originX + this.heartAt.x;
     c.chest.y = this.heartAt.y;
     c.chest.z = this.originZ + this.heartAt.z;

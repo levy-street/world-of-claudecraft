@@ -52,6 +52,8 @@ export class FinalDeathCinematic {
     facing: 0,
     head: p3(),
     chest: p3(),
+    height: 20,
+    rent: p3(),
     crystal: p3(),
     center: p3(),
     viewer: p3(),

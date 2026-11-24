@@ -5,35 +5,40 @@
 // authored with, stamped the first time this skin meets it; given back the
 // moment the scene lets go (a dev replay's end, the body gone). Scalar and
 // colour uniforms only, never a program change; no allocation per frame (the
-// traversal's callback is bound once).
+// traversal's callback is bound once). The values are final_death_skin_core.ts's:
+// cold, the gold paint is tinted to ash grey and the metal goes dull.
 
 import type * as THREE from 'three';
 import { finalBodyRoot } from './final_body_root';
 import type { DeathTemperLook } from './final_death_core';
+import {
+  type DeathSkinPristine,
+  type DeathSkinValues,
+  deathSkinValues,
+} from './final_death_skin_core';
 
 type Skin = THREE.Material & {
   emissiveIntensity?: number;
   emissive?: THREE.Color;
   color?: THREE.Color;
+  metalness?: number;
+  roughness?: number;
+  map?: THREE.Texture | null;
 };
 
-interface Pristine {
-  intensity: number;
-  er: number;
-  eg: number;
-  eb: number;
-  r: number;
-  g: number;
-  b: number;
-}
-
 /** Each material's authored look (module-wide). */
-const PRISTINE = new WeakMap<THREE.Material, Pristine>();
-
-/** White-hot's colour, the forge red's, cold stone's grey (linear). */
-const WHITE = { r: 1, g: 0.86, b: 0.62 } as const;
-const RED = { r: 1, g: 0.16, b: 0.03 } as const;
-const ASH = { r: 0.24, g: 0.235, b: 0.23 } as const;
+const PRISTINE = new WeakMap<THREE.Material, DeathSkinPristine>();
+const _vals: DeathSkinValues = {
+  intensity: 0,
+  er: 0,
+  eg: 0,
+  eb: 0,
+  r: 0,
+  g: 0,
+  b: 0,
+  metalness: 0,
+  roughness: 1,
+};
 
 export class FinalDeathSkin {
   private readonly touched: Skin[] = [];
@@ -64,6 +69,8 @@ export class FinalDeathSkin {
     let p = PRISTINE.get(mat);
     if (!p) {
       p = {
+        name: mat.name,
+        textured: !!mat.map,
         intensity: mat.emissiveIntensity,
         er: mat.emissive.r,
         eg: mat.emissive.g,
@@ -71,30 +78,18 @@ export class FinalDeathSkin {
         r: mat.color.r,
         g: mat.color.g,
         b: mat.color.b,
+        metalness: mat.metalness ?? 0,
+        roughness: mat.roughness ?? 1,
       };
       PRISTINE.set(mat, p);
     }
     if (!this.touched.includes(mat)) this.touched.push(mat);
-    // The emissive's colour: its own, pushed white-gold, then forge red.
-    const w = L.white;
-    const rd = L.red;
-    let er = p.er + (WHITE.r - p.er) * w;
-    let eg = p.eg + (WHITE.g - p.eg) * w;
-    let eb = p.eb + (WHITE.b - p.eb) * w;
-    er += (RED.r - er) * rd;
-    eg += (RED.g - eg) * rd;
-    eb += (RED.b - eb) * rd;
-    mat.emissive.setRGB(er, eg, eb);
-    mat.emissiveIntensity = p.intensity * L.glow;
-    // The stone: lifted white while it burns, cold grey once it cools.
-    const lift = 1 + 0.35 * w;
-    // (A multiplier over the painted texture: cold, it is dark and dull.)
-    const g = L.grey;
-    mat.color.setRGB(
-      p.r * lift * (1 - g) + ASH.r * g,
-      p.g * lift * (1 - g) + ASH.g * g,
-      p.b * lift * (1 - g) + ASH.b * g,
-    );
+    const v = deathSkinValues(p, L, _vals);
+    mat.emissive.setRGB(v.er, v.eg, v.eb);
+    mat.emissiveIntensity = v.intensity;
+    mat.color.setRGB(v.r, v.g, v.b);
+    if (mat.metalness !== undefined) mat.metalness = v.metalness;
+    if (mat.roughness !== undefined) mat.roughness = v.roughness;
   }
 
   /** Give every written material its authored values back. */
@@ -105,6 +100,8 @@ export class FinalDeathSkin {
       mat.emissiveIntensity = p.intensity;
       mat.emissive.setRGB(p.er, p.eg, p.eb);
       mat.color.setRGB(p.r, p.g, p.b);
+      if (mat.metalness !== undefined) mat.metalness = p.metalness;
+      if (mat.roughness !== undefined) mat.roughness = p.roughness;
     }
     this.touched.length = 0;
     this.look = null;

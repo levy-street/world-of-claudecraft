@@ -144,7 +144,7 @@ describe("the death cinematic's timeline", () => {
 
   it('cools the metal white-hot, then red, then cold grey stone that stays', () => {
     const hot = deathTemper(3, false);
-    expect(hot.glow).toBeGreaterThan(2);
+    expect(hot.glow).toBeGreaterThan(1.6);
     expect(hot.white).toBeGreaterThan(0.9);
     expect(hot.grey).toBe(0);
     const red = deathTemper(DEATH_COOL.red, false);
@@ -154,6 +154,9 @@ describe("the death cinematic's timeline", () => {
     const cold = deathTemper(DEATH_COOL.grey + 0.5, false);
     expect(cold.grey).toBeCloseTo(1, 2);
     expect(cold.glow).toBeLessThan(0.05);
+    // Dead stone: no glow at all once cold (never a lit husk).
+    expect(deathTemper(DEATH_COOL.grey, false).glow).toBe(0);
+    expect(deathTemper(DEATH_END + 600, false).glow).toBe(0);
     // The corpse stays cold long after; a replay gives the model back.
     expect(deathTemper(DEATH_END + 600, false).grey).toBe(1);
     expect(deathTemper(DEATH_END, true)).toEqual({ glow: 1, white: 0, red: 0, grey: 0 });

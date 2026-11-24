@@ -1306,6 +1306,12 @@ const RENDER_PURE_CORES = [
   'src/render/smith_heart_fx/final_arrival_core.ts',
   'src/render/smith_heart_fx/final_death_core.ts',
   'src/render/smith_heart_fx/final_death_camera_core.ts',
+  // Its second pass: the cooling skin, the close-up's eyes, the vault tearing
+  // open over the crystal, the last shot's framing round the husk.
+  'src/render/smith_heart_fx/final_death_skin_core.ts',
+  'src/render/smith_heart_fx/final_death_face_core.ts',
+  'src/render/smith_heart_fx/final_death_rent_core.ts',
+  'src/render/smith_heart_fx/final_death_return_core.ts',
   'src/render/scripted_cinematic_core.ts',
   // The Hammer Council's deaths, the quarry falling silent.
   'src/render/smith_heart_fx/council_death_core.ts',

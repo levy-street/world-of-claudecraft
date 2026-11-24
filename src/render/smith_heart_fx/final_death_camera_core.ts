@@ -8,13 +8,16 @@
 //  1. the fall      low and wide, in front of the body, a slow push in;
 //  2. the veins     high over the Anvil, all four altars in frame, a slow
 //                   turn as they go out one by one;
-//  3. the face      close and a little under it as it speaks, a slow push;
+//  3. the face      on its eyes (the rig's head bone), from a little under
+//                   them on a long lens, a slow push;
 //  4. the cooling   three-quarters on, a slow arc round the cooling body;
-//  5. the heart     low before the husk, looking up at the crystal;
-//  6. the call      from the south, the lens widening as it follows the
-//                   crystal up into the northern sky;
-//  7. the return    behind the viewer, the exit portal opening ahead, then
-//                   the shot hands back to the chase camera.
+//  5. the heart     low before the husk, looking up at the crystal, then
+//                   tilting up as the vault over it splits open;
+//  6. the call      from the south, craning up after the crystal on a
+//                   tightening lens as it shoots through the gap;
+//  7. the return    behind the viewer, the exit portal opening ahead, the
+//                   husk whole or out of frame (final_death_return_core.ts),
+//                   then the shot hands back to the chase camera.
 // Hard cuts between shots, as a film cuts; the bars and the blend ease in
 // and out at the ends. Reduced motion holds every shot still (no push, no
 // arc), the cuts and the framing unchanged.
@@ -30,6 +33,8 @@ import {
   DEATH_VEIN_FIRST,
   DEATH_VOICE,
 } from './final_death_core';
+import { DEATH_RENT } from './final_death_rent_core';
+import { type DeathReturnShot, deathReturnShot } from './final_death_return_core';
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (v: number) => {
@@ -85,9 +90,13 @@ export interface DeathCameraInput {
   /** The body's feet and facing (radians; forward is (sin, cos)). */
   foot: P3;
   facing: number;
-  /** Its head (the eyes) and its chest, kneel-aware. */
+  /** Its eyes (the head bone's, kneel-aware) and its chest. */
   head: P3;
   chest: P3;
+  /** Its drawn standing height (yards). */
+  height: number;
+  /** The vault that splits open over the crystal (final_death_rent_core.ts). */
+  rent: P3;
   /** The crystal (its hover point before the tear). */
   crystal: P3;
   /** The room's centre on the floor. */
@@ -193,86 +202,83 @@ export function deathCamera(
       break;
     }
     case 'face': {
-      const d = lerp(H * 1.75, H * 1.4, m);
+      // On the eyes, from a little under them (the bowed head looks down at
+      // the lens), on a long lens so the face fills the frame, not the crown.
+      const S = Math.max(4, c.height);
+      const d = lerp(S * 0.8, S * 0.66, m);
       set(
         out,
-        c.head.x + fx * d + lx * H * 0.3,
-        c.head.y - H * 0.12,
-        c.head.z + fz * d + lz * H * 0.3,
+        c.head.x + fx * d + lx * S * 0.07,
+        c.head.y - S * 0.11,
+        c.head.z + fz * d + lz * S * 0.07,
         c.head.x,
-        c.head.y - H * 0.1,
+        c.head.y + S * 0.025,
         c.head.z,
-        38,
+        26,
       );
       break;
     }
     case 'cooling': {
+      // A little over it, looking down onto the cooling crust (the floor
+      // behind it, never the far spires over its head), on a longer lens.
       const a = c.facing + lerp(0.95, 0.55, m);
-      const d = H * 2.6;
+      const d = H * 2.5;
       set(
         out,
         c.foot.x + Math.sin(a) * d,
-        c.foot.y + H * 0.62,
+        c.foot.y + H * 1.05,
         c.foot.z + Math.cos(a) * d,
         c.chest.x,
-        lerp(c.chest.y, c.foot.y + H * 0.5, 0.4),
+        lerp(c.chest.y, c.foot.y + H * 0.5, 0.5),
         c.chest.z,
-        44,
+        40,
       );
       break;
     }
     case 'heart': {
       const d = H * 2.3;
+      // The vault splitting overhead draws the eye up (the crystal stays in
+      // the lower frame, the gap and its shaft above it).
+      const up = c.calm ? 0 : smooth((t - DEATH_RENT.crack) / 1.6);
       set(
         out,
         c.foot.x + fx * d - lx * H * 0.5,
         c.foot.y + H * 0.25,
         c.foot.z + fz * d - lz * H * 0.5,
-        c.crystal.x,
-        c.crystal.y,
-        c.crystal.z,
-        lerp(46, 42, m),
+        lerp(c.crystal.x, c.rent.x, 0.16 * up),
+        lerp(c.crystal.y, c.rent.y, 0.16 * up),
+        lerp(c.crystal.z, c.rent.z, 0.16 * up),
+        lerp(46, 42, m) + 14 * up,
       );
       break;
     }
     case 'call': {
-      // From the south of the body (north is +z), looking after it.
-      const d = H * 3.4;
+      // From the south of the body (north is +z) and low, looking up past
+      // the crystal at the open gap; once it is called the camera cranes
+      // after it on a tightening lens, so it stays big in the frame.
+      const d = H * 2.6;
+      const go = smooth((t - DEATH_LAUNCH) / 1.3);
+      const crane = c.calm ? 0 : go;
       set(
         out,
-        c.foot.x + lx * H * 0.6,
-        c.foot.y + H * 0.4,
+        c.foot.x + lx * H * 0.5,
+        c.foot.y + H * 0.3 + (c.crystal.y - c.foot.y) * 0.3 * crane,
         c.foot.z - d,
-        c.crystal.x,
-        c.crystal.y,
-        c.crystal.z,
-        lerp(44, 64, smooth((t - DEATH_LAUNCH) / 1.2)),
+        lerp(c.crystal.x, c.rent.x, 0.35 * (1 - go)),
+        lerp(c.crystal.y, c.rent.y, 0.35 * (1 - go)),
+        lerp(c.crystal.z, c.rent.z, 0.35 * (1 - go)),
+        lerp(58, 30, go),
       );
       break;
     }
     case 'return': {
-      // Behind the viewer, the portal ahead.
-      const dx = c.portal.x - c.viewer.x;
-      const dz = c.portal.z - c.viewer.z;
-      const l = Math.hypot(dx, dz) || 1;
-      const ux = dx / l;
-      const uz = dz / l;
-      // A step to the side away from the husk, so its body never fills the
-      // lens between the viewer and the way out.
-      const sx = -uz;
-      const sz = ux;
-      const side = (c.foot.x - c.viewer.x) * sx + (c.foot.z - c.viewer.z) * sz > 0 ? -1 : 1;
-      const back = lerp(12, 10, m);
-      set(
-        out,
-        c.viewer.x - ux * back + sx * side * 5,
-        c.viewer.y + lerp(6, 4.6, m),
-        c.viewer.z - uz * back + sz * side * 5,
-        lerp(c.viewer.x + ux * 6, c.portal.x, 0.6),
-        c.viewer.y + 2.2,
-        lerp(c.viewer.z + uz * 6, c.portal.z, 0.6),
-        52,
-      );
+      // Behind the viewer, the portal ahead, the husk whole or out of frame.
+      // The kneeling mass sits a little ahead of its feet.
+      _husk.x = c.foot.x + fx * c.height * 0.1;
+      _husk.y = c.foot.y;
+      _husk.z = c.foot.z + fz * c.height * 0.1;
+      const r = deathReturnShot(c.viewer, c.portal, _husk, Math.max(4, c.height), m, _ret);
+      set(out, r.px, r.py, r.pz, r.tx, r.ty, r.tz, r.fov);
       break;
     }
   }
@@ -280,6 +286,9 @@ export function deathCamera(
   out.weight = deathBlend(t);
   return out;
 }
+
+const _husk = { x: 0, y: 0, z: 0 };
+const _ret: DeathReturnShot = { px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0, fov: 50, pick: 0 };
 
 /** The letterbox at `t`: in at the start, out over the hand-back. */
 export function deathBars(t: number): number {

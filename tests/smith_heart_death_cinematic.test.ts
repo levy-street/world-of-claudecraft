@@ -251,6 +251,8 @@ describe("the camera's shots", () => {
     facing: Math.PI / 4,
     head: { x: 100, y: 22, z: 200 },
     chest: { x: 100, y: 18, z: 200 },
+    height: 14,
+    rent: { x: 100, y: 150, z: 296 },
     crystal: {
       x: 100,
       y: 30 + Math.max(0, t - DEATH_LAUNCH) * 100,
@@ -279,22 +281,25 @@ describe("the camera's shots", () => {
 
   it('frames what each beat shows', () => {
     const c = (t: number) => deathCamera(input(t));
-    // The face: close on the head (inside two body heights), at it.
+    // The face: close on the eyes (inside one body height), from a little
+    // under them, on a long lens.
     const face = c(DEATH_FACE + 2);
-    expect(dist(face, input(0).head)).toBeLessThan(2 * 12);
-    expect(face.ty).toBeLessThanOrEqual(input(0).head.y);
-    expect(face.ty).toBeGreaterThan(input(0).chest.y);
-    expect(face.fov).toBeLessThan(40);
+    const eyes = input(0).head;
+    expect(dist(face, eyes)).toBeLessThan(14);
+    expect(face.py).toBeLessThan(eyes.y);
+    expect(Math.abs(face.ty - eyes.y)).toBeLessThan(14 * 0.06);
+    expect(face.fov).toBeLessThanOrEqual(30);
     // The veins: high over the Anvil, looking down at its centre.
     const veins = c(3.5);
     expect(veins.py - input(0).center.y).toBeGreaterThan(50);
     expect(Math.hypot(veins.tx - 95, veins.tz - 195)).toBeLessThan(6);
-    // The call: looking after the crystal, the lens widening.
+    // The call: craning up after the crystal on a tightening lens (it stays
+    // big in the frame as it climbs).
     const call0 = c(DEATH_LAUNCH);
     const call1 = c(DEATH_LAUNCH + 1.2);
     expect(call1.ty).toBeGreaterThan(call0.ty);
-    expect(call1.tz).toBeGreaterThan(call0.tz);
-    expect(call1.fov).toBeGreaterThan(call0.fov);
+    expect(call1.py).toBeGreaterThan(call0.py);
+    expect(call1.fov).toBeLessThan(call0.fov);
     // The return: behind the viewer, the portal ahead.
     const back = c(DEATH_RETURN + 1);
     const v = input(0).viewer;

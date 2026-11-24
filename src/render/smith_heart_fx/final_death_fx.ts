@@ -41,7 +41,9 @@ import {
   DEATH_DEBRIS,
   DEATH_END,
   DEATH_GONE,
+  DEATH_HOVER_LIFT,
   DEATH_KNEE_STRIKE,
+  DEATH_LAST_SMOKE,
   DEATH_LAUNCH,
   DEATH_OUT_ORDER,
   DEATH_PORTAL,
@@ -57,6 +59,8 @@ import {
   deathTemper,
   deathVeinOutAt,
 } from './final_death_core';
+import { FinalDeathFaceFx } from './final_death_face_fx';
+import { FinalDeathRentFx } from './final_death_rent_fx';
 import { FinalDeathSkin } from './final_death_skin';
 import { colossusChunk, colossusRockMaterial } from './final_kit_shapes';
 
@@ -84,6 +88,8 @@ export interface FinalDeathFrame {
   chestY: number;
   chestZ: number;
   facing: number;
+  /** The body's drawn standing height (yards). */
+  height: number;
   crystalX: number;
   crystalY: number;
   crystalZ: number;
@@ -104,6 +110,9 @@ const EMBER: readonly [number, number, number] = [1, 0.36, 0.08];
 const DUST: readonly [number, number, number] = [0.4, 0.36, 0.34];
 const STONE: readonly [number, number, number] = [0.2, 0.17, 0.16];
 const ASH: readonly [number, number, number] = [0.46, 0.44, 0.42];
+const FLAKE: readonly [number, number, number] = [0.2, 0.19, 0.18];
+const FLAKE_HOT: readonly [number, number, number] = [0.9, 0.3, 0.08];
+const SMOKE: readonly [number, number, number] = [0.3, 0.29, 0.28];
 const PORTAL_BLUE: readonly [number, number, number] = [0.7, 0.88, 1];
 const UP = new THREE.Vector3(0, 1, 0);
 const _m = new THREE.Matrix4();
@@ -115,7 +124,8 @@ const _axis = new THREE.Vector3();
 const _deb = { side: 0, fwd: 0, y: 0, scale: 0, turn: 0 };
 /** Reused puff sizes and heading (no per-particle allocation). */
 const SIZE_EMBER: readonly [number, number] = [0.5, 0.08];
-const SIZE_ASH: readonly [number, number] = [0.55, 0.9];
+const SIZE_FLAKE: readonly [number, number] = [0.22, 0.16];
+const SIZE_WISP: readonly [number, number] = [2.5, 7];
 const SIZE_SPARK: readonly [number, number] = [0.9, 0.12];
 const SIZE_TAIL: readonly [number, number] = [2.2, 0.3];
 const DIR: [number, number, number] = [0, 1, 0];
@@ -132,11 +142,15 @@ export class FinalDeathFx {
   private readonly skyFlare: THREE.Sprite;
   private readonly debris: THREE.InstancedMesh;
   private readonly skin = new FinalDeathSkin();
+  /** The close-up's eyes, rim and embers; the vault tearing open overhead. */
+  private readonly face: FinalDeathFaceFx;
+  private readonly rent: FinalDeathRentFx;
   private readonly temper: DeathTemperLook = { glow: 1, white: 0, red: 0, grey: 0 };
   /** The low tier sheds the cosmetic doubles (entrance_budget_core.ts). */
   private readonly rich: boolean;
   private emberDebt = 0;
   private ashDebt = 0;
+  private wispDebt = 0;
   private sparkDebt = 0;
   /** The crystal's world point last frame (its tail and sparks). */
   private readonly lastCrystal = { x: 0, y: 0, z: 0, set: false };
@@ -227,6 +241,8 @@ export class FinalDeathFx {
     for (let i = 0; i < DEATH_DEBRIS.length; i++) this.debris.setMatrixAt(i, _m.makeScale(0, 0, 0));
     this.debris.visible = false;
     this.group.add(this.debris);
+    this.face = new FinalDeathFaceFx(this.group, host);
+    this.rent = new FinalDeathRentFx(this.group, host, rockGeo, rockMat);
   }
 
   /** Paint the scene at the frame's clock (the moments fire as they pass). */
@@ -243,6 +259,8 @@ export class FinalDeathFx {
       this.skyFlare.visible = false;
       this.lastCrystal.set = false;
       if (f.t < 0 || f.replay) this.torn.set = false;
+      this.face.update(-1, f.facing, f.height, f.dt);
+      this.rent.update(-1, -1, 0, 0, 0, f.dt);
       // The stone lies round a corpse (a replay's end clears it).
       this.paintDebris(f);
       this.group.visible = this.debris.visible;
@@ -259,6 +277,15 @@ export class FinalDeathFx {
     }
     this.paintDebris(f);
     this.cooling(f);
+    this.face.update(f.t, f.facing, f.height, f.dt);
+    this.rent.update(
+      f.t,
+      f.prev,
+      f.ox + f.chestX,
+      f.chestY + DEATH_HOVER_LIFT,
+      f.oz + f.chestZ,
+      f.dt,
+    );
     this.paintCrystal(f);
     this.moments(f);
     this.sounds(f);
@@ -304,32 +331,64 @@ export class FinalDeathFx {
         o,
       );
     }
-    this.ashDebt += f.dt * 34 * a.ash * h.density;
+    // Ash: flakes of the crust peeling off and tumbling away on the
+    // Heart's slow draught (the first still glowing at their edge), never a
+    // plume.
+    this.ashDebt = Math.min(10, this.ashDebt + f.dt * 70 * a.ash * h.density);
     while (this.ashDebt >= 1) {
       this.ashDebt -= 1;
       const ang = h.rand() * Math.PI * 2;
-      const r = H * (0.1 + 0.32 * h.rand());
-      // Up and drifting off on the Heart's slow draught (to the north, where
-      // the crystal goes).
-      DIR[0] = 0.1 + 0.2 * h.rand();
-      DIR[1] = 1;
-      DIR[2] = 0.35 + 0.2 * h.rand();
-      o.speed = 1.2 + h.rand() * 1.2;
+      const r = H * (0.2 + 0.28 * h.rand());
+      DIR[0] = Math.cos(ang) * 0.8 + 0.3;
+      DIR[1] = 0.25 + 0.5 * h.rand();
+      DIR[2] = Math.sin(ang) * 0.8 + 0.4;
+      o.speed = 1 + h.rand() * 2.2;
       o.up = undefined;
-      o.life = 3 + h.rand() * 1.5;
-      o.size = SIZE_ASH;
-      o.color = ASH;
-      o.alpha = 0.55;
+      o.life = 2.2 + h.rand() * 1.6;
+      o.size = SIZE_FLAKE;
+      o.color = h.rand() < 0.2 * (1 - this.temper.grey) ? FLAKE_HOT : FLAKE;
+      o.alpha = 0.95;
       o.pool = undefined;
       o.dir = DIR;
-      o.spread = 0.5;
-      o.drag = 0.25;
+      o.spread = 0.6;
+      o.drag = 0.5;
+      o.gravity = 1.2;
+      o.radius = undefined;
+      o.floor = f.footY;
+      P.puff(
+        f.footX + Math.cos(ang) * r,
+        f.footY + H * (0.25 + 0.95 * h.rand()),
+        f.footZ + Math.sin(ang) * r,
+        1,
+        o,
+      );
+    }
+    // Thin smoke off the hot metal, spreading wide as it rises (a haze, not
+    // a column), dying with the heat.
+    this.wispDebt = Math.min(4, this.wispDebt + f.dt * 5 * a.embers * h.density);
+    while (this.wispDebt >= 1) {
+      this.wispDebt -= 1;
+      const ang = h.rand() * Math.PI * 2;
+      const r = H * (0.15 + 0.3 * h.rand());
+      DIR[0] = Math.cos(ang) * 0.9;
+      DIR[1] = 0.7;
+      DIR[2] = Math.sin(ang) * 0.9;
+      o.speed = 1.6 + h.rand();
+      o.up = undefined;
+      o.life = 2.4;
+      o.size = SIZE_WISP;
+      o.color = SMOKE;
+      o.alpha = 0.14;
+      o.pool = undefined;
+      o.dir = DIR;
+      o.spread = 0.9;
+      o.drag = 0.9;
       o.gravity = undefined;
       o.radius = undefined;
       o.floor = undefined;
       P.puff(
         f.footX + Math.cos(ang) * r,
-        f.footY + H * (0.3 + 0.9 * h.rand()),
+        f.footY + H * (0.5 + 0.6 * h.rand()),
         f.footZ + Math.sin(ang) * r,
         1,
         o,
@@ -536,6 +595,30 @@ export class FinalDeathFx {
       });
       h.shakeNear(x, z, DEATH_SHAKES.crack.amount, DEATH_SHAKES.crack.reach);
     }
+    if (deathBeatCrossed(prev, t, DEATH_LAST_SMOKE)) {
+      // The last heat leaves it: one soft breath of smoke off the whole husk.
+      const H = Math.max(4, f.chestY - f.footY);
+      for (let i = 0; i < Math.round(26 * h.density) + 8; i++) {
+        const a = h.rand() * Math.PI * 2;
+        const r = H * (0.2 + 0.35 * h.rand());
+        P.puff(
+          f.footX + Math.cos(a) * r,
+          f.footY + H * (0.2 + 1.0 * h.rand()),
+          f.footZ + Math.sin(a) * r,
+          1,
+          {
+            speed: 2 + h.rand() * 2,
+            life: 2.6 + h.rand(),
+            size: [3, 9],
+            color: SMOKE,
+            alpha: 0.3,
+            dir: [Math.cos(a), 0.9, Math.sin(a)],
+            spread: 0.5,
+            drag: 1.1,
+          },
+        );
+      }
+    }
     if (deathBeatCrossed(prev, t, DEATH_TEAR)) {
       // The crystal rips out: white-gold light and broken stone.
       h.flash(cx, f.chestY, cz, 34 * rm, 0.5, 0xffffff);
@@ -649,6 +732,8 @@ export class FinalDeathFx {
 
   dispose(): void {
     this.skin.restore();
+    this.face.dispose();
+    this.rent.dispose();
     this.group.removeFromParent();
     this.debris.dispose();
     for (const g of this.geometries) g.dispose();

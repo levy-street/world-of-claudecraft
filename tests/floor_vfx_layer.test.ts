@@ -502,6 +502,9 @@ const FLOOR_VFX_OUT_OF_SCOPE: readonly string[] = [
   'src/render/smith_heart_fx/council_entrance_fx.ts',
   'src/render/smith_heart_fx/final_arrival_beam.ts',
   'src/render/smith_heart_fx/final_death_fx.ts',
+  // its close-up's eye and rim glows, and the vault tearing open far over the room
+  'src/render/smith_heart_fx/final_death_face_fx.ts',
+  'src/render/smith_heart_fx/final_death_rent_fx.ts',
   // the Hammer vein's fire bowls: upright flames over bowls on a terrace, never on a floor
   'src/render/smith_heart/hammer_env_flames.ts',
   // The Quench's freeze: a crystal of ice round a frozen body, ordered after

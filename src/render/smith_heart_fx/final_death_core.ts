@@ -74,11 +74,15 @@ export const DEATH_VOICE: readonly { at: number; moment: FinalMoment; seconds: n
 /** The close-up of the face opens a breath before the first line. */
 export const DEATH_FACE = 5.15;
 
-/** The cooling: white-hot until `from`, red by `red`, cold grey by `grey`. */
-export const DEATH_COOL = { from: 8.8, red: 12.2, grey: 15.4 } as const;
+/** The cooling: white-hot until `from`, cherry red by `red`, dead charcoal
+ *  grey by `grey`. */
+export const DEATH_COOL = { from: 9.2, red: 12.0, grey: 15.0 } as const;
 
 /** The cracks splitting the cooling stone (a crack's light and a spall). */
-export const DEATH_CRACKS: readonly number[] = [11.0, 12.6, 13.9, 15.0];
+export const DEATH_CRACKS: readonly number[] = [10.6, 11.9, 13.1, 14.2];
+
+/** The last heat leaves it: a final puff of smoke off the cold husk. */
+export const DEATH_LAST_SMOKE = DEATH_COOL.grey + 0.2;
 
 /** The crystal tears out of the chest (with the second line). */
 export const DEATH_TEAR = 16.0;
@@ -137,10 +141,11 @@ export interface DeathTemperLook {
   grey: number;
 }
 
-/** The body's metal at `t`: white-hot as it falls, held so through the
- *  veins and the first words, then cooling like iron off the anvil:
- *  white-hot, orange, deep red, the glow dying in the cracks, cold grey
- *  stone. A replay gives the model back over its last second. */
+/** The body's metal at `t`: white-hot as it falls, settling to a hot
+ *  gold glow for the close-up (never a clipped white), then cooling like iron
+ *  off the anvil: orange, cherry red, the light shrinking into the cracks and
+ *  going out, dead charcoal stone with no glow at all. A replay gives the
+ *  model back over its last second. */
 export function deathTemper(
   t: number,
   replay: boolean,
@@ -155,12 +160,16 @@ export function deathTemper(
   }
   const C = DEATH_COOL;
   const heat = smooth(t / 1.2);
+  // The close-up wants the face, not a blaze: the heat settles as it speaks.
+  const settle = 1 - 0.55 * smooth((t - (DEATH_FACE - 1)) / 1.2);
   const toRed = smooth((t - C.from) / (C.red - C.from));
   const toGrey = smooth((t - C.red) / (C.grey - C.red));
-  out.white = heat * (1 - toRed);
-  out.red = toRed * (1 - 0.6 * toGrey);
-  // The glow: up to white-hot, down through the red, out in the grey.
-  out.glow = lerp(1, 2.6, heat) * (1 - 0.45 * toRed) * (1 - toGrey) + 0.02 * toGrey;
+  out.white = heat * (1 - toRed) * settle * settle;
+  out.red = toRed;
+  // The glow: up to white-hot, down through the red; the last of it shrinks
+  // into the deepest cracks (a falling square) and is gone, exactly 0.
+  const fade = (1 - toGrey) * (1 - toGrey);
+  out.glow = lerp(1, 1.9, heat) * settle * (1 - 0.4 * toRed) * fade;
   out.grey = toGrey;
   // A replay's last second fills the model's own look back in.
   if (replay && t > DEATH_END - 1) {
@@ -180,16 +189,24 @@ const _ash = { ash: 0, embers: 0 };
  *  record, read at once). */
 export function deathAsh(t: number): { ash: number; embers: number } {
   const C = DEATH_COOL;
-  _ash.embers = t < C.from ? 0 : smooth((t - C.from) / 1.5) * (1 - smooth((t - C.grey) / 1.5));
+  _ash.embers =
+    t < C.from ? 0 : smooth((t - C.from) / 1.2) * (1 - smooth((t - C.grey + 0.6) / 1.2));
+  // Flakes off the darkening crust from the red on, thinning once it is cold.
   _ash.ash =
-    t < C.red - 1 ? 0 : smooth((t - (C.red - 1)) / 2) * (1 - smooth((t - DEATH_END + 2) / 2));
+    t < C.red - 1.2
+      ? 0
+      : smooth((t - (C.red - 1.2)) / 1.5) * (1 - 0.7 * smooth((t - C.grey - 1) / 3));
   return _ash;
 }
 
 // ---- the heart crystal --------------------------------------------------------------------
 
+/** The torn crystal's drawn scale over the kit's own (the heart kit's gem is
+ *  about 6 yards at 1): big enough to read against the husk and the sky. */
+export const DEATH_CRYSTAL_SCALE = 1.6;
+
 /** How high over its chest the crystal hangs (yards). */
-export const DEATH_HOVER_LIFT = 7;
+export const DEATH_HOVER_LIFT = 9;
 
 /** Where it flies (instance-local offset from its hover point, yards): up
  *  into the sky and away to the north (+z), as if called. */
@@ -255,28 +272,29 @@ export function deathCrystal(
     out.spin = 0.4;
     out.level = 1;
     out.flare = 0.15 + 0.5 * beat;
-    out.halo = 9 + 6 * beat;
+    out.halo = 3.5 + 3.5 * beat;
     return out;
   }
   const k = (t - DEATH_TEAR) / (DEATH_HOVER_AT - DEATH_TEAR);
   out.lift = easeOut(k);
-  out.scale = 0.75 + 0.35 * easeOut(k);
+  out.scale = DEATH_CRYSTAL_SCALE * (0.6 + 0.2 * easeOut(k));
   out.level = 1;
   if (t < DEATH_LAUNCH) {
     // Hanging: a heartbeat, and a quickening as the call grows.
     const call = smooth((t - (DEATH_LAUNCH - 1.2)) / 1.2);
     const beat = Math.exp(-((((t - DEATH_HOVER_AT + 10) % 1.1) - 0.15) ** 2) * 50);
     out.spin = 1.2 + 6 * call;
-    out.flare = 0.1 + 0.35 * beat + 0.4 * call;
-    out.halo = 13 + 6 * beat + 8 * call;
+    out.flare = 0.04 + 0.22 * beat + 0.2 * call;
+    out.halo = 10 + 5 * beat + 6 * call;
     return out;
   }
   const f = deathFlight(t);
   out.flight = f;
-  out.spin = 14;
+  out.spin = 9;
   out.flare = 0.55 + 0.4 * f;
-  out.scale = 1.1 * (1 - 0.35 * f);
-  out.halo = 22 + 30 * f;
+  // Held big as it climbs away (the lens tightens after it too).
+  out.scale = DEATH_CRYSTAL_SCALE * (0.8 + 0.7 * f);
+  out.halo = 14 + 22 * f;
   return out;
 }
 
