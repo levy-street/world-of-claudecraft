@@ -18893,3 +18893,69 @@
     min-height: 40px;
   }
 }
+
+@layer components {
+  /* ---------- scripted cinematic (letterbox, subtitle, skip; src/ui/cinematic_overlay.ts) ---------- */
+  .cinematic-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+  }
+  .cinematic-overlay[hidden] {
+    display: none;
+  }
+  .cinematic-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12vh;
+    background: var(--color-cinematic-bar);
+    transform: scaleY(0);
+    will-change: transform;
+  }
+  .cinematic-bar-top {
+    top: 0;
+    transform-origin: top;
+  }
+  .cinematic-bar-bottom {
+    bottom: 0;
+    transform-origin: bottom;
+  }
+  .cinematic-subtitle {
+    position: absolute;
+    left: 50%;
+    bottom: 6vh;
+    width: min(1100px, calc(100vw - 32px));
+    transform: translate(-50%, 50%);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: clamp(15px, 2.1vw, 26px);
+    line-height: 1.35;
+    color: var(--color-cinematic-subtitle);
+    text-shadow:
+      0 0 2px var(--color-cinematic-shadow),
+      0 2px 6px var(--color-cinematic-shadow),
+      0 0 18px var(--color-cinematic-shadow-soft);
+    opacity: 0;
+    overflow-wrap: anywhere;
+  }
+  .cinematic-skip {
+    position: absolute;
+    right: 24px;
+    top: calc(6vh - 0.6em);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--color-cinematic-skip);
+  }
+  @media (max-width: 640px) {
+    .cinematic-subtitle {
+      line-height: 1.2;
+    }
+    .cinematic-skip {
+      right: 16px;
+      font-size: 12px;
+    }
+  }
+}

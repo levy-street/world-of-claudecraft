@@ -1074,7 +1074,9 @@ const MONOLITHS: MonolithRow[] = [
     // Exact count.
     // First-person camera integration extracts the spatial-audio listener.
     // Keep the release branch ceiling ratcheted down by the same eight lines.
-    ceiling: 12193,
+    // LOWERED to 12188: the editor's free camera moved into src/render/scripted_camera.ts
+    // beside the scripted cinematic's shot. wc -l.
+    ceiling: 12188,
     seam: 'a new src/render/<thing>.ts module the renderer calls (src/render/CLAUDE.md)',
   },
   {
@@ -1598,7 +1600,9 @@ const MONOLITHS: MonolithRow[] = [
     // Re-pin the combined release entrypoint at its measured size, with zero slack.
     // LOWERED to 10773 at the merge of PR 4390 (riding ranks) over release/v0.45.0. wc -l.
     // LOWERED to 10761: the entry's paint wait moved into src/game/next_paint.ts. wc -l.
-    ceiling: 10761,
+    // LOWERED to 10751: the island arrival fall's frame step moved into
+    // src/game/arrival_cinematic.ts (the scripted cinematic's hold rides beside it). wc -l.
+    ceiling: 10751,
     seam: 'a src/game/ or src/ui/ sibling module; main.ts is a firewall, not a home',
   },
   {

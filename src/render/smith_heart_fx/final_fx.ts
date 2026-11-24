@@ -29,14 +29,14 @@
 //  - an Overload Burst: the heart's flash and a wall of the quarter's light
 //    riding out of the body over the whole Anvil on the trash engine's wave
 //    clock, a pulse a low ring of it (the floor's light the room's);
-//  - the death (final_death_core.ts, painted by final_death_fx.ts): the
-//    body kneels and its essence tears free: the heart (the Heart kit's
-//    crystal) rips out of its chest and bursts into four comets that race
-//    to their altars and down the spiral grooves into the central well,
-//    plunging into the pit; the room goes dark with it
-//    (../smith_heart/heart_final_core.ts). A dev replay cue
-//    (FINAL_DEV_CUES.deathReplay, `/dev heart final death`) plays it on a
-//    living body.
+//  - the death cinematic (final_death_core.ts, painted by
+//    final_death_fx.ts, framed by final_death_cinematic.ts): the body falls
+//    to its knees, the four veins go out one by one, it speaks, its metal
+//    cools to grey stone, and its heart (the Heart kit's crystal) tears out
+//    of its chest, hangs over the husk and shoots up into the northern sky;
+//    the room's heart goes dark with it (../smith_heart/heart_final_core.ts).
+//    A dev replay cue (FINAL_DEV_CUES.deathReplay, `/dev heart cinematic`)
+//    plays it again on a living body or over the corpse.
 // Cosmetic layers thin on the low tier (particles) and under reduced
 // motion (the shake); the model, the scene and the timelines never do.
 //
@@ -46,7 +46,11 @@
 // hidden carrier); no light; fixed pools, no per-frame allocation.
 
 import * as THREE from 'three';
-import { SMITH_HEART_VEIN_COLORS, type SmithHeartVein } from '../../sim/content/smith_heart_layout';
+import {
+  HEART_ROOM,
+  SMITH_HEART_VEIN_COLORS,
+  type SmithHeartVein,
+} from '../../sim/content/smith_heart_layout';
 import { heartFinalPhase } from '../../sim/content/smith_heart_quarters';
 import { DUNGEONS, instanceOrigin, instanceSlotForZ } from '../../sim/data';
 import {
@@ -98,6 +102,7 @@ import {
 import { FINAL_BODY_HEIGHT, type FinalBodySocketId, finalBodyKneelPoint } from './final_body_core';
 import { FinalBodyFx } from './final_body_fx';
 import { clearFinalBodySockets, finalSocketPoint } from './final_body_sockets';
+import { FinalDeathCinematic, viewerInHeart } from './final_death_cinematic';
 import {
   DEATH_END,
   DEATH_TEAR,
@@ -105,7 +110,7 @@ import {
   type DeathCrystalLook,
   deathAltarLevel,
   deathCrystal,
-  deathHoverPoint,
+  deathCrystalPoint,
   deathKneel,
   deathSceneTime,
   deathSkyFlare,
@@ -357,6 +362,7 @@ export class FinalFx {
   private readonly crystal: DeathCrystalLook = {
     shown: false,
     lift: 0,
+    flight: 0,
     scale: 1,
     spin: 0,
     level: 1,
@@ -365,11 +371,12 @@ export class FinalFx {
   };
   private readonly hover = { x: 0, y: 0, z: 0 };
   private crystalSpin = 0;
+  /** The scene through this viewer's camera (final_death_cinematic.ts). */
+  private readonly cinematic = new FinalDeathCinematic();
   private readonly deathFrame: FinalDeathFrame = {
     t: -1,
     prev: -1,
     replay: false,
-    bossId: -1,
     ox: 0,
     oz: 0,
     footX: 0,
@@ -379,6 +386,12 @@ export class FinalFx {
     chestY: 0,
     chestZ: 0,
     facing: 0,
+    crystalX: 0,
+    crystalY: 0,
+    crystalZ: 0,
+    portalX: 0,
+    portalY: 0,
+    portalZ: 0,
     dt: 0,
   };
 
@@ -533,7 +546,6 @@ export class FinalFx {
     this.death = new FinalDeathFx(this.root, {
       ...host,
       reducedMotion: () => this.reducedMotion(),
-      playGesture,
     });
     this.readyForEntry = attachSceneGroupGated(scene, this.root, compileGate, () => this.disposed)
       .then(() => {})
@@ -602,8 +614,11 @@ export class FinalFx {
   handleEvent(ev: SimEvent): boolean {
     if (!this.world || this.disposed) return false;
     if (ev.type === 'spellfx' && ev.ability === FINAL_DEV_CUES.deathReplay) {
+      // On the living body it kneels and stands again; over the corpse the
+      // scene's clock starts again from the fall.
       const e = this.world.entities.get(ev.sourceId);
       if (e && e.templateId === FINAL_BOSS && !e.dead) this.replayAt = this.clock;
+      else if (e && e.templateId === FINAL_BOSS && this.deadKnown) this.deadAt = this.clock;
       return true;
     }
     if (ev.type === 'damage') {
@@ -647,6 +662,7 @@ export class FinalFx {
       if (this.slotKey) noteHeartArrivalLight(this.slotKey, null);
       this.arrival.hide();
       this.death.hide();
+      this.cinematic.stop();
       this.overloadRing.hide();
       this.particles.update(this.clock);
       return;
@@ -737,8 +753,7 @@ export class FinalFx {
     // The room's altars and sky through the scene (the interior reads it):
     // the death's while it plays, else the arrival's.
     if (this.deathT >= 0 && this.deathT < DEATH_END) {
-      for (let i = 0; i < DEATH_VEINS.length; i++)
-        ARRIVAL_LIGHT.veins[DEATH_VEINS[i]] = deathAltarLevel(this.deathT, i);
+      for (const v of DEATH_VEINS) ARRIVAL_LIGHT.veins[v] = deathAltarLevel(this.deathT, v);
       ARRIVAL_LIGHT.flare = deathSkyFlare(this.deathT);
       ARRIVAL_LIGHT.rite = heartFloorRite(this.deathT, DEATH_END, RITE_RISE, RITE_FADE);
       noteHeartArrivalLight(this.slotKey, ARRIVAL_LIGHT);
@@ -773,7 +788,6 @@ export class FinalFx {
     df.t = this.deathT;
     df.prev = this.prevDeath;
     df.replay = replaying;
-    df.bossId = boss.id;
     df.ox = o.x;
     df.oz = o.z;
     df.footX = at.x;
@@ -783,8 +797,16 @@ export class FinalFx {
     df.chestY = this.diedHeart.y;
     df.chestZ = this.diedHeart.z;
     df.facing = boss.facing;
+    df.crystalX = this.originX + this.heartPos.x;
+    df.crystalY = this.heartPos.y;
+    df.crystalZ = this.originZ + this.heartPos.z;
+    const exit = def.bossExitPortal;
+    df.portalX = o.x + (exit?.x ?? HEART_ROOM.x);
+    df.portalZ = o.z + (exit?.z ?? HEART_ROOM.z);
+    df.portalY = this.groundY(df.portalX, df.portalZ);
     df.dt = dt;
     this.death.update(df);
+    this.frameCinematic(world, df, fr);
     this.prevDeath = this.deathT;
     this.updateFlashes();
     this.updateTint(boss, dt);
@@ -928,10 +950,10 @@ export class FinalFx {
     let flare = 0;
     const cr = deathCrystal(this.deathT, this.crystal);
     if (dying) {
-      // The struggle throbs in the chest; torn out, it climbs to its hover
-      // point spinning and blazing, then bursts (the painter's comets).
-      deathHoverPoint(this.diedHeart, this.hover);
-      this.heartPos.y += (this.hover.y - this.diedHeart.y) * cr.lift;
+      // A failing heartbeat in the chest; torn out, it climbs over the husk,
+      // hangs, and is pulled away up into the northern sky.
+      deathCrystalPoint(this.deathT, this.diedHeart, cr, this.hover);
+      this.heartPos.set(this.hover.x, this.hover.y, this.hover.z);
       heartLevel = cr.level;
       flare = cr.flare;
       this.crystalSpin += cr.spin * dt;
@@ -996,6 +1018,39 @@ export class FinalFx {
     out.x = p.x - this.originX;
     out.y = p.y;
     out.z = p.z - this.originZ;
+  }
+
+  /** The scene through this viewer's camera: its points handed to
+   *  final_death_cinematic.ts, which decides whether it plays for them. */
+  private frameCinematic(world: IWorld, df: FinalDeathFrame, fr: FinalArrivalFrame): void {
+    const c = this.cinematic.input;
+    c.t = df.t;
+    c.foot.x = df.footX;
+    c.foot.y = df.footY;
+    c.foot.z = df.footZ;
+    c.facing = df.facing;
+    c.head.x = fr.eyeX;
+    c.head.y = fr.eyeY;
+    c.head.z = fr.eyeZ;
+    c.chest.x = this.originX + this.heartAt.x;
+    c.chest.y = this.heartAt.y;
+    c.chest.z = this.originZ + this.heartAt.z;
+    c.crystal.x = df.crystalX;
+    c.crystal.y = df.crystalY;
+    c.crystal.z = df.crystalZ;
+    c.center.x = this.originX + HEART_ROOM.x;
+    c.center.z = this.originZ + HEART_ROOM.z;
+    c.center.y = this.groundY(c.center.x, c.center.z);
+    const me = world.entities.get(world.playerId);
+    c.viewer.x = me ? me.pos.x : c.center.x;
+    c.viewer.y = me ? me.pos.y : c.center.y;
+    c.viewer.z = me ? me.pos.z : c.center.z;
+    c.portal.x = df.portalX;
+    c.portal.y = df.portalY;
+    c.portal.z = df.portalZ;
+    c.calm = this.reducedMotion();
+    const here = !!me && viewerInHeart(me.pos.x - this.originX, me.pos.z - this.originZ);
+    this.cinematic.update(df.prev, here);
   }
 
   private updateFlashes(): void {
@@ -1139,6 +1194,7 @@ export class FinalFx {
     this.particles.dispose();
     this.bodyFx.dispose();
     this.arrival.dispose();
+    this.cinematic.stop();
     this.death.dispose();
     this.overloadRing.dispose();
     for (const g of this.geometries) g.dispose();

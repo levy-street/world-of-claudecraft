@@ -28,10 +28,13 @@ export interface ArrivalCinematicState {
   /** The chase framing to settle back into. */
   endDist: number;
   endPitch: number;
+  /** The camDist the fall last applied (null none): a differing value next
+   *  frame means the player zoomed (the wheel writes camDist directly). */
+  appliedDist: number | null;
 }
 
 export function createArrivalCinematic(): ArrivalCinematicState {
-  return { t: -1, endDist: 12, endPitch: 0.32 };
+  return { t: -1, endDist: 12, endPitch: 0.32, appliedDist: null };
 }
 
 /** Arm the fall, remembering the framing to settle into. */
@@ -76,4 +79,38 @@ export function stepArrivalCinematic(
     dist: ARRIVAL_CINEMATIC_START_DIST + (state.endDist - ARRIVAL_CINEMATIC_START_DIST) * u,
     pitch: ARRIVAL_CINEMATIC_START_PITCH + (state.endPitch - ARRIVAL_CINEMATIC_START_PITCH) * u,
   };
+}
+
+/** The camera knobs the fall drives (main.ts's Input). */
+export interface ArrivalCinematicCamera {
+  camDist: number;
+  camPitch: number;
+  isMouselookActive(): boolean;
+}
+
+/** main.ts's frame step: ONCE per frame with the real frame dt (a fixed
+ *  1/60 ran the 4.5 s fall in 1.9 s at 144 Hz and 9 s at 30 fps). Any camera
+ *  look input (mouse drag, touch drag, pad look via isMouselookActive) or a
+ *  zoom change since the last applied frame cancels the remainder. */
+export function stepArrivalCinematicFrame(
+  state: ArrivalCinematicState,
+  cam: ArrivalCinematicCamera,
+  frameDt: number,
+): void {
+  if (!arrivalCinematicActive(state)) {
+    state.appliedDist = null;
+    return;
+  }
+  const userZoomed = state.appliedDist !== null && cam.camDist !== state.appliedDist;
+  if (cam.isMouselookActive() || userZoomed) {
+    cancelArrivalCinematic(state);
+    state.appliedDist = null;
+    return;
+  }
+  const cine = stepArrivalCinematic(state, frameDt);
+  if (cine) {
+    cam.camDist = cine.dist;
+    cam.camPitch = cine.pitch;
+    state.appliedDist = cine.dist;
+  }
 }

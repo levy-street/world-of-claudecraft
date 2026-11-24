@@ -807,6 +807,7 @@ import { sceneKeyLightUniform } from './scene_sampling';
 import * as sceneryDetail from './scenery_detail';
 import { type FlamePerceptualState, updateSceneryFlame } from './scenery_flame';
 import { captureRendererScreenshot } from './screenshot_capture';
+import { applyScriptedCamera, placeEditorCamera } from './scripted_camera';
 import { SeasonalDecor } from './seasonal_decor';
 import { applySeatAnim } from './seated_pose';
 import { createSelectionReticle, type SelectionReticle } from './selection_reticle';
@@ -11970,16 +11971,8 @@ export class Renderer {
     // Map-editor free camera: use the editor pose verbatim and skip the entire
     // player-chase path. Every camera-relative cull in sync() then
     // runs off this free camera with no other change.
-    if (this.editorCam) {
-      this.camera.position.copy(this.editorCam.pos);
-      this.cameraLookAt.copy(this.editorCam.target);
-      if (Math.abs(this.camera.fov - CAMERA_BASE_FOV) > 0.01) {
-        this.camera.fov = CAMERA_BASE_FOV;
-        this.camera.updateProjectionMatrix();
-      }
-      lookAtFrozen(this.camera, this.cameraLookAt);
-      return;
-    }
+    const ed = this.editorCam;
+    if (ed && placeEditorCamera(this.camera, this.cameraLookAt, ed, CAMERA_BASE_FOV)) return;
     const p = this.sim.player;
     const seed = this.sim.cfg.seed;
     const reduce = this.reducedMotion();
@@ -12137,6 +12130,8 @@ export class Renderer {
       this.camDist,
       fpBlocked,
     );
+    // A scripted cinematic's shot over the finished pose (scripted_camera.ts).
+    applyScriptedCamera(this.camera, this.cameraLookAt);
     // Spatial-audio listener (at the camera, facing the player) + ambience state.
     updateCameraAudioListener(this, this.cameraLookAt);
   }

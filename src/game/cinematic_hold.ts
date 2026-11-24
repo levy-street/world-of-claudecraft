@@ -1,0 +1,181 @@
+// The client's half of a scripted cinematic (the scene and its shot are the
+// owning effect's, published through src/render/scripted_cinematic_core.ts;
+// the first is the Masterless Strength's death): while a scene plays for this
+// viewer the HUD, the nameplates and the touch controls are hidden, the
+// letterbox and the subtitle are drawn (src/ui/cinematic_overlay.ts), and the
+// player's input is held: every key, click, tap and wheel is swallowed, and
+// main.ts suspends movement and the gamepad's actions on `holding()`. Only
+// the skip acts: Escape, a quick burst of taps (the spawn intro's,
+// spawn_cinematic.ts recordSkipTap), or a gamepad's B or Start. A skip ends
+// the scene for THIS viewer only (its camera, bars and hold); the world plays
+// on and the sim's ward stays until the scene's end (nothing can hurt the
+// raid either way: final_death_rite.ts).
+//
+// The decisions are pure (`cinematicHoldStep`, `isCinematicSkipKey`,
+// `padSkipPressed`); the driver is a thin DOM consumer stepped once a frame.
+
+import { scriptedCinematic, skipScriptedCinematic } from '../render/scripted_cinematic_core';
+import { CinematicOverlay, cinematicOverlayView } from '../ui/cinematic_overlay';
+import { GP } from './gamepad_map';
+import { recordSkipTap } from './spawn_cinematic';
+
+/** What the driver must do this frame. */
+export type CinematicHoldAction = 'start' | 'stop' | 'paint' | 'none';
+
+/** The hold's decision for a frame: a scene playing for this viewer starts
+ *  (or keeps) the hold, its end (or a skip) lets go. */
+export function cinematicHoldStep(holding: boolean, active: boolean): CinematicHoldAction {
+  if (active) return holding ? 'paint' : 'start';
+  return holding ? 'stop' : 'none';
+}
+
+/** Is `key` the keyboard's skip? */
+export function isCinematicSkipKey(key: string): boolean {
+  return key === 'Escape';
+}
+
+/** The gamepad skip buttons (the pad's cancel and its menu). */
+export const PAD_SKIP_BUTTONS: readonly number[] = [GP.B, GP.START];
+
+/** Is a skip button down on `pads` (a gamepad snapshot, nulls allowed)? */
+export function padSkipDown(
+  pads: ArrayLike<{ buttons: ArrayLike<{ pressed: boolean }> } | null> | null | undefined,
+): boolean {
+  if (!pads) return false;
+  for (let i = 0; i < pads.length; i++) {
+    const p = pads[i];
+    if (!p) continue;
+    for (const b of PAD_SKIP_BUTTONS) if (p.buttons[b]?.pressed) return true;
+  }
+  return false;
+}
+
+/** A skip press is an edge: down now, up before (a button held from the
+ *  fight never skips the scene it opens). */
+export function padSkipPressed(down: boolean, wasDown: boolean): boolean {
+  return down && !wasDown;
+}
+
+/** The events the hold swallows (keyup and pointerup pass, so nothing held
+ *  before the scene sticks down after it). */
+const SWALLOWED = [
+  'keydown',
+  'keypress',
+  'pointerdown',
+  'mousedown',
+  'click',
+  'dblclick',
+  'contextmenu',
+  'wheel',
+  'touchstart',
+] as const;
+
+/** The HUD layers hidden while a scene plays. */
+const HIDDEN_LAYERS = ['ui', 'nameplates', 'mobile-controls'] as const;
+
+export interface CinematicHoldDeps {
+  win: Window;
+  doc: Document;
+  /** Drop autorun and click-to-move as a scene opens. */
+  stopMoving(): void;
+  /** Is this a touch device (the hint's wording)? */
+  touch(): boolean;
+}
+
+export interface CinematicHold {
+  /** One frame (`nowSec` a monotonic clock in seconds). */
+  tick(nowSec: number): void;
+  /** Is the player's input held now? */
+  holding(): boolean;
+  dispose(): void;
+}
+
+export function createCinematicHold(deps: CinematicHoldDeps): CinematicHold {
+  const { win, doc } = deps;
+  let holding = false;
+  let overlay: CinematicOverlay | null = null;
+  const taps: number[] = [];
+  let padWasDown = true;
+  let now = 0;
+  const saved = new Map<string, string>();
+  const view = cinematicOverlayView({ bars: 0, subtitle: null, subtitleAlpha: 0 }, false, false);
+  const skip = (): void => {
+    skipScriptedCinematic(scriptedCinematic().scene);
+    stop();
+  };
+  const swallow = (e: Event): void => {
+    e.stopPropagation();
+    if (e.type === 'keydown') {
+      e.preventDefault();
+      if (isCinematicSkipKey((e as KeyboardEvent).key)) skip();
+      return;
+    }
+    if (e.type === 'pointerdown') {
+      if (recordSkipTap(taps, now)) skip();
+      return;
+    }
+    if (e.cancelable && e.type !== 'touchstart') e.preventDefault();
+  };
+  const pads = (): ReturnType<Navigator['getGamepads']> | null => {
+    try {
+      return typeof win.navigator.getGamepads === 'function' ? win.navigator.getGamepads() : null;
+    } catch {
+      return null;
+    }
+  };
+  const start = (): void => {
+    holding = true;
+    taps.length = 0;
+    // A skip button already held (a pad's B mid-fight) waits for its release.
+    padWasDown = true;
+    deps.stopMoving();
+    for (const id of HIDDEN_LAYERS) {
+      const el = doc.getElementById(id);
+      if (!el) continue;
+      saved.set(id, el.style.display);
+      el.style.display = 'none';
+    }
+    for (const type of SWALLOWED) win.addEventListener(type, swallow, true);
+    overlay ??= new CinematicOverlay(doc);
+  };
+  function stop(): void {
+    if (!holding) return;
+    holding = false;
+    for (const type of SWALLOWED) win.removeEventListener(type, swallow, true);
+    for (const [id, display] of saved) {
+      const el = doc.getElementById(id);
+      if (el) el.style.display = display;
+    }
+    saved.clear();
+    overlay?.hide();
+  }
+  return {
+    tick(nowSec: number): void {
+      now = nowSec;
+      const f = scriptedCinematic();
+      const action = cinematicHoldStep(holding, f.active);
+      if (action === 'start') start();
+      else if (action === 'stop') {
+        stop();
+        return;
+      } else if (action === 'none') return;
+      const ps = pads();
+      const down = padSkipDown(ps);
+      if (padSkipPressed(down, padWasDown)) {
+        padWasDown = down;
+        skip();
+        return;
+      }
+      padWasDown = down;
+      let pad = false;
+      if (ps) for (let i = 0; i < ps.length; i++) if (ps[i]) pad = true;
+      overlay?.paint(cinematicOverlayView(f, deps.touch(), pad, view));
+    },
+    holding: () => holding,
+    dispose(): void {
+      stop();
+      overlay?.dispose();
+      overlay = null;
+    },
+  };
+}

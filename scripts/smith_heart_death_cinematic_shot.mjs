@@ -1,0 +1,237 @@
+// Evidence captures for the Masterless Strength's death cinematic (src/render/
+// smith_heart_fx/final_death_core.ts, framed by final_death_camera_core.ts,
+// held by src/game/cinematic_hold.ts): the scene replayed with
+// `/dev heart cinematic` (or, with SHOT_KILL=1, the real trigger:
+// `/dev heart kill final` after a pull) and filmed through the game's own
+// cinematic camera with the HUD's own hold (no style overrides), as a CDP
+// screencast; one still per beat; an mp4 with the two voice clips laid on
+// their beats when ffmpeg is at hand. A few dev-only stand-in raiders stand
+// for scale. Evidence tooling, not a repo test. Needs a dev Vite serving the
+// worktree.
+//
+//   node scripts/smith_heart_death_cinematic_shot.mjs <outDir>
+//
+// Env: SHOT_URL (http://127.0.0.1:5191/), SHOT_W / SHOT_H (1600x900),
+// SHOT_PRESET (4), SHOT_KILL (0), SHOT_SETTLE (16000: the arrival plays out
+// first), SHOT_BEATS (comma list of scene seconds for the stills),
+// SHOT_VIDEO (1).
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import puppeteer from 'puppeteer-core';
+import { BROWSER_PATH } from './browser_path.mjs';
+import { enterOfflineGame } from './enter_offline_game.mjs';
+
+const URL = process.env.SHOT_URL ?? 'http://127.0.0.1:5191/';
+const OUT = process.argv[2] ?? path.join('tmp', 'smith_heart_death_cinematic');
+const W = Number(process.env.SHOT_W ?? 1600);
+const H = Number(process.env.SHOT_H ?? 900);
+const PRESET = Number(process.env.SHOT_PRESET ?? 4);
+const KILL = process.env.SHOT_KILL === '1';
+const VIDEO = process.env.SHOT_VIDEO !== '0';
+const SECONDS = 27;
+const BEATS = (process.env.SHOT_BEATS ?? '1.2,3.6,8.5,13.5,18.2,20.4,23.8').split(',').map(Number);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** The terrace's arrival and the platform's centre (instance-local). */
+const ARRIVAL = { x: 128.25, z: 112.25 };
+const BOSS = { x: 188, z: 172 };
+/** The two lines' beats and clips (final_death_core.ts DEATH_VOICE). */
+const VOICE = [
+  {
+    at: 5.4,
+    clip: 'public/audio/voice/heart_masterless_strength/yell__we_sealed_the_mountain_for_you_and_you_have_broken_us.mp3',
+  },
+  {
+    at: 16.1,
+    clip: 'public/audio/voice/heart_masterless_strength/yell__now_nothing_guards_the_door_they_are_already_coming.mp3',
+  },
+];
+
+const browser = await puppeteer.launch({
+  executablePath: BROWSER_PATH,
+  headless: 'new',
+  args: [`--window-size=${W},${H}`, '--use-angle=d3d11', '--ignore-gpu-blocklist'],
+  defaultViewport: { width: W, height: H },
+  protocolTimeout: 240000,
+});
+try {
+  const page = await browser.newPage();
+  page.on('pageerror', (e) => console.log('PAGEERROR:', e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error' || /THREE\.|shader|WebGL/i.test(m.text()))
+      console.log('CONSOLE:', m.type(), m.text().slice(0, 400));
+  });
+  await page.evaluateOnNewDocument((preset) => {
+    try {
+      localStorage.setItem('woc_settings', JSON.stringify({ graphicsPreset: preset }));
+    } catch {
+      /* ignore */
+    }
+  }, PRESET);
+  await page.goto(URL, { waitUntil: 'networkidle0', timeout: 180000 });
+  const booted = await enterOfflineGame(page, {
+    charClass: 'warrior',
+    charName: 'Deathwitness',
+    gameBootTimeoutMs: 180000,
+    selectorTimeoutMs: 90000,
+    settleMs: 4000,
+  });
+  if (!booted) throw new Error('offline world did not boot');
+  const chat = async (c, wait = 900) => {
+    await page.evaluate((line) => window.__game.world.chat(line), c);
+    await sleep(wait);
+  };
+  for (const c of ['/dev level 20', '/dev god', '/dev heart enter', '/dev noaggro'])
+    await chat(c, 1500);
+  await chat('/dev heart kill trash', 600);
+  await chat('/dev heart gates', 600);
+  await chat('/dev heart tp final', 4000);
+  await page.waitForFunction(
+    () => {
+      let found = false;
+      window.__game.renderer.scene.traverse((o) => {
+        if (o.name === 'smith-heart-final-fx') found = true;
+      });
+      return found;
+    },
+    { timeout: 180000, polling: 1000 },
+  );
+  const O = await page.evaluate(
+    ([ax, az]) => {
+      const p = window.__game.world.player;
+      return { x: p.pos.x - ax, z: p.pos.z - az };
+    },
+    [ARRIVAL.x, ARRIVAL.z],
+  );
+  // The viewer and a few raiders on the Anvil, a little in front of the boss.
+  await page.evaluate(
+    ([ox, oz, ax, az, bx, bz]) => {
+      const w = window.__game.world;
+      const p = w.player;
+      const x = ax + (bx - ax) * 0.62;
+      const z = az + (bz - az) * 0.62;
+      const g = w.ctx.groundPos(ox + x, oz + z);
+      p.pos = { ...g };
+      p.prevPos = { ...g };
+      p.facing = Math.atan2(bx - x, bz - z);
+      p.prevFacing = p.facing;
+      w.ctx.rebucket(p);
+      ['paladin', 'mage', 'priest', 'rogue', 'hunter'].forEach((c, i) => {
+        const id = w.addPlayer(c, `Raider${i + 1}`);
+        const e = w.entities.get(id);
+        e.devGod = true;
+        const a = p.facing + Math.PI / 2 + (i - 2) * 0.5;
+        const r = 4 + (i % 2) * 3;
+        const q = w.ctx.groundPos(g.x + Math.sin(a) * r, g.z + Math.cos(a) * r);
+        e.pos = { ...q };
+        e.prevPos = { ...q };
+        e.facing = p.facing;
+        w.ctx.rebucket(e);
+      });
+      const input = window.__game.input;
+      input.camYaw = p.facing + Math.PI;
+      input.camPitch = 0.32;
+      input.camDist = 14;
+    },
+    [O.x, O.z, ARRIVAL.x, ARRIVAL.z, BOSS.x, BOSS.z],
+  );
+  await sleep(1500);
+  await page.waitForFunction(
+    () => !document.querySelector('#loading-screen')?.classList.contains('visible'),
+    { timeout: 240000, polling: 500 },
+  );
+  await sleep(Number(process.env.SHOT_SETTLE ?? 16000));
+  fs.mkdirSync(OUT, { recursive: true });
+  // The screencast: every frame Chrome paints, stamped.
+  const cdp = await page.createCDPSession();
+  const frames = [];
+  const frameDir = path.join(OUT, 'frames');
+  fs.mkdirSync(frameDir, { recursive: true });
+  let t0 = 0;
+  cdp.on('Page.screencastFrame', async (ev) => {
+    const t = ev.metadata.timestamp - t0;
+    if (t0 > 0 && t >= 0 && t <= SECONDS) {
+      const file = path.join(frameDir, `f_${String(frames.length).padStart(4, '0')}.jpg`);
+      fs.writeFileSync(file, Buffer.from(ev.data, 'base64'));
+      frames.push({ file, t });
+    }
+    await cdp.send('Page.screencastFrameAck', { sessionId: ev.sessionId }).catch(() => {});
+  });
+  if (VIDEO)
+    await cdp.send('Page.startScreencast', {
+      format: 'jpeg',
+      quality: 88,
+      maxWidth: W,
+      maxHeight: H,
+      everyNthFrame: 1,
+    });
+  if (KILL) await chat('/dev heart final pull', 3000);
+  t0 = Date.now() / 1000;
+  await chat(KILL ? '/dev heart kill final' : '/dev heart cinematic', 0);
+  // The stills on their beats.
+  for (const at of BEATS) {
+    const wait = t0 * 1000 + at * 1000 - Date.now();
+    if (wait > 0) await sleep(wait);
+    const file = path.join(OUT, `beat_${at.toFixed(1)}s.png`);
+    fs.writeFileSync(file, await page.screenshot({ type: 'png' }));
+    console.log('STILL', file);
+  }
+  const rest = t0 * 1000 + SECONDS * 1000 - Date.now();
+  if (rest > 0) await sleep(rest);
+  if (VIDEO) await cdp.send('Page.stopScreencast');
+  console.log('frames', frames.length);
+  if (VIDEO && frames.length > 1) {
+    try {
+      const require = createRequire(import.meta.url);
+      const ffmpeg = require('ffmpeg-static');
+      const list = path.join(OUT, 'frames.txt');
+      const lines = [];
+      for (let i = 0; i < frames.length; i++) {
+        const d = i + 1 < frames.length ? frames[i + 1].t - frames[i].t : 0.05;
+        lines.push(`file '${path.resolve(frames[i].file).replace(/\\/g, '/')}'`, `duration ${d}`);
+      }
+      lines.push(`file '${path.resolve(frames[frames.length - 1].file).replace(/\\/g, '/')}'`);
+      fs.writeFileSync(list, lines.join('\n'));
+      const lead = frames[0].t;
+      const voice = VOICE.flatMap((v) => ['-i', v.clip]);
+      const delays = VOICE.map(
+        (v, i) => `[${i + 1}:a]adelay=${Math.round((v.at - lead) * 1000)}:all=1[a${i}]`,
+      );
+      const mix = `${delays.join(';')};${VOICE.map((_, i) => `[a${i}]`).join('')}amix=inputs=${VOICE.length}:normalize=0[aout]`;
+      execFileSync(ffmpeg, [
+        '-y',
+        '-f',
+        'concat',
+        '-safe',
+        '0',
+        '-i',
+        list,
+        ...voice,
+        '-filter_complex',
+        mix,
+        '-map',
+        '0:v',
+        '-map',
+        '[aout]',
+        '-vf',
+        'fps=30,format=yuv420p',
+        '-c:v',
+        'libx264',
+        '-crf',
+        '20',
+        '-c:a',
+        'aac',
+        '-b:a',
+        '160k',
+        path.join(OUT, 'cinematica_muerte.mp4'),
+      ]);
+      console.log('VIDEO', path.join(OUT, 'cinematica_muerte.mp4'));
+    } catch (e) {
+      console.log('no video:', e.message);
+    }
+  }
+} finally {
+  await browser.close();
+}
