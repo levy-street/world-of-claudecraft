@@ -118,6 +118,7 @@ import {
 } from './final_death_core';
 import { type FinalDeathFrame, FinalDeathFx } from './final_death_fx';
 import { deathRentPoint } from './final_death_rent_core';
+import { heartBackdrop } from './final_death_return_core';
 import {
   COLOSSUS_FIST_IMPACT,
   COLOSSUS_FIST_SECONDS,
@@ -166,6 +167,7 @@ const HEART_FRAG = /* glsl */ `
 uniform float uTime;
 uniform float uLevel;
 uniform float uFlare;
+uniform float uCrisp;
 uniform vec3 uV0;
 uniform vec3 uV1;
 uniform vec3 uV2;
@@ -198,6 +200,10 @@ void main() {
   lit *= 1.05 + beat * 0.35;
   vec3 dark = mix(vec3(0.05, 0.045, 0.05), vec3(0.16, 0.12, 0.09), shade) + vec3(0.25, 0.13, 0.05) * rim * 0.3;
   vec3 col = mix(dark, lit, clamp(uLevel, 0.0, 1.0));
+  // Torn out and flown, it reads as a cut gem: the facets turned away sink
+  // to deep gold, the ones facing the lens burn to a crisp white core.
+  vec3 cut = col * (0.3 + 0.8 * vRim) * vec3(1.0, 0.86, 0.62) + core * smoothstep(0.8, 0.97, vRim) * 0.8;
+  col = mix(col, cut, uCrisp);
   col += vec3(1.0, 0.97, 0.9) * uFlare;
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
@@ -375,6 +381,8 @@ export class FinalFx {
   };
   private readonly hover = { x: 0, y: 0, z: 0 };
   private crystalSpin = 0;
+  /** The Heart's roots in the world, for the death's last shot. */
+  private readonly backdrop: { x: number; y: number; z: number }[] = [];
   /** The scene through this viewer's camera (final_death_cinematic.ts). */
   private readonly cinematic = new FinalDeathCinematic();
   private readonly deathFrame: FinalDeathFrame = {
@@ -438,6 +446,7 @@ export class FinalFx {
         uTime: sharedUniforms.uTime,
         uLevel: { value: 1 },
         uFlare: { value: 0 },
+        uCrisp: { value: 0 },
         uV0: { value: new THREE.Color(VEINS[0]) },
         uV1: { value: new THREE.Color(VEINS[1]) },
         uV2: { value: new THREE.Color(VEINS[2]) },
@@ -986,6 +995,7 @@ export class FinalFx {
     }
     this.heartMat.uniforms.uLevel.value = heartLevel;
     this.heartMat.uniforms.uFlare.value = flare;
+    this.heartMat.uniforms.uCrisp.value = dying && cr.shown ? 1 : 0;
     if (this.heartMesh) {
       this.heartMesh.position.copy(this.heartPos);
       _e.set(
@@ -1068,6 +1078,7 @@ export class FinalFx {
     c.portal.x = df.portalX;
     c.portal.y = df.portalY;
     c.portal.z = df.portalZ;
+    c.backdrop = heartBackdrop(this.originX, this.originZ, c.center.y, this.backdrop);
     c.calm = this.reducedMotion();
     const here = !!me && viewerInHeart(me.pos.x - this.originX, me.pos.z - this.originZ);
     this.cinematic.update(df.prev, here);

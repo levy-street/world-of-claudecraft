@@ -104,6 +104,9 @@ export interface DeathCameraInput {
   /** The viewer's own body, and the exit portal. */
   viewer: P3;
   portal: P3;
+  /** The room's tall backdrop columns (the Heart's roots, world, on the
+   *  floor): the last shot keeps them from standing behind the husk. */
+  backdrop?: readonly P3[];
   /** Reduced motion: every shot held still. */
   calm: boolean;
 }
@@ -277,7 +280,15 @@ export function deathCamera(
       _husk.x = c.foot.x + fx * c.height * 0.1;
       _husk.y = c.foot.y;
       _husk.z = c.foot.z + fz * c.height * 0.1;
-      const r = deathReturnShot(c.viewer, c.portal, _husk, Math.max(4, c.height), m, _ret);
+      const r = deathReturnShot(
+        c.viewer,
+        c.portal,
+        _husk,
+        Math.max(4, c.height),
+        m,
+        _ret,
+        c.backdrop,
+      );
       set(out, r.px, r.py, r.pz, r.tx, r.ty, r.tz, r.fov);
       break;
     }

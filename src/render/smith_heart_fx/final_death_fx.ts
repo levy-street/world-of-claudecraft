@@ -127,7 +127,7 @@ const SIZE_EMBER: readonly [number, number] = [0.5, 0.08];
 const SIZE_FLAKE: readonly [number, number] = [0.22, 0.16];
 const SIZE_WISP: readonly [number, number] = [2.5, 7];
 const SIZE_SPARK: readonly [number, number] = [0.9, 0.12];
-const SIZE_TAIL: readonly [number, number] = [2.2, 0.3];
+const SIZE_TAIL: readonly [number, number] = [1.5, 0.22];
 const DIR: [number, number, number] = [0, 1, 0];
 /** The comet tail's length (yards) and radius at the head. */
 const TAIL = { length: 46, radius: 1.5 } as const;
@@ -242,7 +242,7 @@ export class FinalDeathFx {
     this.debris.visible = false;
     this.group.add(this.debris);
     this.face = new FinalDeathFaceFx(this.group, host);
-    this.rent = new FinalDeathRentFx(this.group, host, rockGeo, rockMat);
+    this.rent = new FinalDeathRentFx(this.group, host);
   }
 
   /** Paint the scene at the frame's clock (the moments fire as they pass). */
@@ -422,9 +422,15 @@ export class FinalDeathFx {
       this.tail.scale.set(TAIL.radius, len, TAIL.radius);
       this.tailMat.uniforms.uHeight.value = len;
       this.tailMat.uniforms.uGlow.value = 1.2 * (1 - 0.3 * k);
-      this.tailHalo.position.set(x, y, z);
-      this.tailHalo.scale.setScalar(30 + 40 * k);
-      (this.tailHalo.material as THREE.SpriteMaterial).opacity = 0.6;
+      // The halo trails a little behind the head and stays small, so the
+      // gem itself reads crisp against it.
+      this.tailHalo.position.set(
+        x + _v.x * len * 0.18,
+        y + _v.y * len * 0.18,
+        z + _v.z * len * 0.18,
+      );
+      this.tailHalo.scale.setScalar(12 + 14 * k);
+      (this.tailHalo.material as THREE.SpriteMaterial).opacity = 0.38;
     }
     // Sparks: a slow heartbeat of gold motes while it hangs; a stream along
     // the stretch it covered this frame while it flies.

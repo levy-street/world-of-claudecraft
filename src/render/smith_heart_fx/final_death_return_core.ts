@@ -10,10 +10,16 @@
 //  - the husk never cut by the frame's edge (whole in frame, or wholly out);
 //  - the husk never filling the frame;
 //  - the viewer and the portal comfortably inside the frame;
+//  - no tall backdrop column (the Heart's four roots, rising into the sky)
+//    standing right behind the husk's silhouette, so the husk reads clean
+//    against the room's air;
 // and the least swing wins. The fan and the scores are fixed, so the same
 // scene always picks the same place (no frame-to-frame jump).
 //
 // Node-only (RENDER_PURE_CORES): no three.js, no DOM, deterministic.
+
+import { SMITH_HEART_VEINS } from '../../sim/content/smith_heart_layout';
+import { heartRootFrame } from '../smith_heart/heart_room_kit_plan_core';
 
 interface P3 {
   x: number;
@@ -47,6 +53,10 @@ export function returnRise(back: number): number {
   return 3 + back * 0.2;
 }
 
+/** A backdrop column's drawn radius (yards): the Heart's roots are thick
+ *  shafts of painted stone rising out of their landmarks into the sky. */
+export const RETURN_BACKDROP_R = 6;
+
 /** The kneeling husk's top (a share of its standing height). */
 export const HUSK_TOP = 0.8;
 /** The letterbox keeps this share of the frame's height. */
@@ -78,6 +88,7 @@ export function returnShotScore(
   portal: P3,
   foot: P3,
   height: number,
+  backdrop: readonly P3[] = NO_BACKDROP,
 ): number {
   const br = huskRadius(height);
   const dB = Math.hypot(foot.x - cx, foot.z - cz);
@@ -102,7 +113,33 @@ export function returnShotScore(
   const thF = wrap(Math.atan2(foot.x - cx, foot.z - cz) - look);
   score += seenPenalty(cx, cz, look, half, viewer, dB, thF, aB);
   score += seenPenalty(cx, cz, look, half, portal, dB, thF, aB);
+  // A tall column standing right behind the husk in frame (it reads as part
+  // of the body's silhouette, a shape growing out of its head).
+  if (thB - aB < half) score += backdropPenalty(cx, cz, look, backdrop, dB, thF, aB);
   return score;
+}
+
+const NO_BACKDROP: readonly P3[] = [];
+
+/** The backdrop columns behind the husk's silhouette (beyond it, their
+ *  bearing within its drawn width): 5 each. */
+function backdropPenalty(
+  cx: number,
+  cz: number,
+  look: number,
+  backdrop: readonly P3[],
+  dB: number,
+  thF: number,
+  aB: number,
+): number {
+  let s = 0;
+  for (const p of backdrop) {
+    const d = Math.hypot(p.x - cx, p.z - cz);
+    if (d <= dB) continue;
+    const thP = wrap(Math.atan2(p.x - cx, p.z - cz) - look);
+    if (Math.abs(wrap(thF - thP)) < aB + Math.atan(RETURN_BACKDROP_R / d)) s += 5;
+  }
+  return s;
 }
 
 /** A point the shot must show: out of the frame's comfort, or behind the
@@ -171,7 +208,8 @@ export function lookHeight(
 
 /** The return shot: the viewer, the portal, the husk (`foot` the middle of
  *  its kneeling mass on the floor, `height` its drawn standing height), `m`
- *  the shot's slow move (0 to 1). */
+ *  the shot's slow move (0 to 1), and the tall backdrop columns (world, on
+ *  the floor) the husk should never stand in front of. */
 export function deathReturnShot(
   viewer: P3,
   portal: P3,
@@ -179,6 +217,7 @@ export function deathReturnShot(
   height: number,
   m: number,
   out: DeathReturnShot,
+  backdrop: readonly P3[] = NO_BACKDROP,
 ): DeathReturnShot {
   const dx = portal.x - viewer.x;
   const dz = portal.z - viewer.z;
@@ -206,6 +245,7 @@ export function deathReturnShot(
           portal,
           foot,
           height,
+          backdrop,
         ) +
         Math.abs(swing) * 1.2 +
         (back - RETURN_BACKS[0]) * 0.12;
@@ -230,5 +270,23 @@ export function deathReturnShot(
   out.tz = _aim.z;
   out.fov = RETURN_FOV;
   out.pick = best;
+  return out;
+}
+
+/** The Heart's four roots (instance-local, on the floor): the tall columns
+ *  the last shot keeps out from behind the husk. */
+const ROOTS = SMITH_HEART_VEINS.map((v) => heartRootFrame(v));
+
+/** The room's backdrop columns in the world for the slot at (`ox`, `oz`),
+ *  written into `out` (four points, reused). */
+export function heartBackdrop(ox: number, oz: number, y: number, out: P3[]): P3[] {
+  for (let i = 0; i < ROOTS.length; i++) {
+    const p = out[i] ?? { x: 0, y: 0, z: 0 };
+    p.x = ox + ROOTS[i].x;
+    p.y = y;
+    p.z = oz + ROOTS[i].z;
+    out[i] = p;
+  }
+  out.length = ROOTS.length;
   return out;
 }

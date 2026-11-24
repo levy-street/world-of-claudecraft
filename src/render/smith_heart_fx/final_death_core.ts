@@ -291,10 +291,12 @@ export function deathCrystal(
   const f = deathFlight(t);
   out.flight = f;
   out.spin = 9;
-  out.flare = 0.55 + 0.4 * f;
+  // A crisp cut gem with a bright core as it goes through the hole, never a
+  // white blob: the flare and the halo stay low so its facets read.
+  out.flare = 0.1 + 0.12 * f;
   // Held big as it climbs away (the lens tightens after it too).
   out.scale = DEATH_CRYSTAL_SCALE * (0.8 + 0.7 * f);
-  out.halo = 14 + 22 * f;
+  out.halo = 7 + 6 * f;
   return out;
 }
 

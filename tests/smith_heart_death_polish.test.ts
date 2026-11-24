@@ -27,11 +27,9 @@ import {
 import {
   DEATH_RENT,
   DEATH_RENT_OPEN,
-  DEATH_RENT_PIECES,
   DEATH_RENT_R,
   type DeathRentLook,
   deathRent,
-  deathRentPieceAt,
   deathRentPoint,
 } from '../src/render/smith_heart_fx/final_death_rent_core';
 import {
@@ -209,19 +207,6 @@ describe('the vault tearing open for the crystal', () => {
     expect(off).toBeLessThan(DEATH_RENT_R * 0.2);
     // ...and the gap is open when it gets there.
     expect(deathRent(crossed.t, look()).open).toBeGreaterThan(0.4);
-  });
-
-  it('breaks slabs off the rim that fall and are lost, the same for everyone', () => {
-    expect(DEATH_RENT_PIECES.length).toBeGreaterThan(8);
-    const p = DEATH_RENT_PIECES[3];
-    const out = { x: 0, y: 0, z: 0, scale: 0, turn: 0 };
-    expect(deathRentPieceAt(p, p.delay - 0.01, out).scale).toBe(0);
-    const a = { ...deathRentPieceAt(p, p.delay + 0.5, out) };
-    const b = { ...deathRentPieceAt(p, p.delay + 1.5, out) };
-    expect(a.scale).toBeGreaterThan(0);
-    expect(b.y).toBeLessThan(a.y);
-    expect(Math.hypot(a.x, a.z)).toBeGreaterThanOrEqual(DEATH_RENT_R * DEATH_RENT_OPEN);
-    expect(deathRentPieceAt(p, p.delay + 10, out).scale).toBe(0);
   });
 
   it('makes the torn crystal big enough to read', () => {
