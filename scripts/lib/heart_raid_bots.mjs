@@ -728,6 +728,8 @@ async function fight(world, bots, byKey, boss) {
     deaths: [],
     lastHit: new Map(),
     dmgTaken: new Map(),
+    /** Per player: what landed on them, by ability (the tank-damage calibration). */
+    takenBy: new Map(),
     dmgDone: new Map(),
     dmgDoneTo: {},
     healDone: new Map(),
@@ -871,6 +873,10 @@ function processEvents(world, bots, st) {
               at: now,
             });
           const who = nameOf(ev.targetId);
+          const mineTaken = st.takenBy.get(who) ?? { total: 0, by: {} };
+          mineTaken.total += amount;
+          mineTaken.by[ab] = (mineTaken.by[ab] ?? 0) + amount;
+          st.takenBy.set(who, mineTaken);
           st.hitLog.push({ at: now, ability: ab, who, amount });
           if (st.hitLog.length > 600) st.hitLog.splice(0, st.hitLog.length - 600);
           const rec = st.hitsBy.get(ab) ?? { n: 0, total: 0, max: 0 };
@@ -1794,6 +1800,12 @@ function writeReport(world, st, boss) {
     deaths: st.deaths.map((d) => ({ ...d, role: roleOf.get(d.who) ?? '?' })),
     damageTaken: Object.fromEntries(
       [...st.hitsBy.entries()].map(([k, v]) => [k, { total: v.total, hits: v.n, max: v.max }]),
+    ),
+    takenBy: Object.fromEntries(
+      [...st.takenBy.entries()].map(([who, v]) => [
+        who,
+        { role: roleOf.get(who) ?? '?', total: v.total, by: v.by },
+      ]),
     ),
     kicks: st.kicks.map((k) => k.result),
     taunts: st.taunts.length,

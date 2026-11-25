@@ -48,6 +48,11 @@ export function quenchFight(n = 6, seed = 29, classes: PlayerClass[] = []): Quen
   });
   const pids: number[] = [];
   for (let i = 0; i < n; i++) pids.push(sim.addPlayer(classes[i] ?? 'warrior', `Raider${i + 1}`));
+  // Raid-level raiders: a fresh level-1 body's real health is about 100, and
+  // any aura landing mid-tick recomputes it back from the 50,000 pinned below,
+  // so a mechanic hit right after an aura (Tempering Strike's own blow, after
+  // its Rime-Tempered stack) would kill a level-1 tank the raid never fields.
+  for (const pid of pids) sim.chat('/dev level 20', pid);
   if (!enterDungeon(sim.ctx, SMITH_HEART_DUNGEON, pids[0])) throw new Error('enter');
   const inst = sim.ctx.instances.find(
     (i) => i.dungeonId === SMITH_HEART_DUNGEON && i.partyKey !== null,

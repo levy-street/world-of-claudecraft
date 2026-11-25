@@ -4903,7 +4903,7 @@ export const ko_KR: EnTranslations = {
         "rime": "살아 있는 서리가 다음에 받는 치유를 {left}만큼 흡수합니다(전체 {whole}). 남아 있는 동안 이동 속도가 {slow}% 느려지고 냉기가 {normalMult}배(영웅과 신화에서는 {heroicMult}배) 빠르게 오르니 무리에서 벗어나십시오. {seconds}초 안에 치유로 깨뜨리면 사라집니다. 깨뜨리지 못하면 즉시 서리에 갇히고, {radius}미터 안의 모두에게 냉기가 터져 냉기 {cold}을 더합니다(영웅과 신화에서는 {heroicCold}). 일반: 1명에게 {normalAbsorb}. 영웅: {heroicTargets}명에게 {heroicAbsorb}, 터지면 가장 가까운 다른 플레이어에게 새 서리가 옮겨 갑니다. 신화: 영웅과 같으며 {mythicTargets}명.",
         "rimePool": "살아 있는 서리: 깨뜨리려면 최대 생명력의 {pct}%만큼 치유가 더 필요합니다. 걸린 뒤 {seconds}초 안에 깨지 못하면 서리에 갇히고 {radius}미터 안의 모두에게 냉기가 터집니다.",
         "rimeSlow": "살아 있는 서리로 느려짐: 서리가 치유로 깨지거나 터질 때까지 이동 속도가 {slow}% 느려지고 냉기가 {normalMult}배(영웅과 신화에서는 {heroicMult}배) 빠르게 오릅니다.",
-        "tempered": "담금질 일격에 {stacks}번 담금질되었습니다: 냉기가 {floor} 아래로 내려가지 않고, 받는 냉기 피해가 {pct}% 증가합니다. 당신을 맞히는 담금질 일격마다 1중첩이 쌓이고(중첩당 냉기 {cold}, 냉기 피해 {per}%) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicMax}중첩이 냉기를 {max}로 유지해 얼어붙습니다. 일반은 최대 {normalMax}중첩(냉기 {normalFloor})입니다."
+        "tempered": "담금질 일격에 {stacks}번 담금질되었습니다: 냉기가 {floor} 아래로 내려가지 않고, 받는 냉기 피해가 {pct}% 증가합니다. 당신을 맞히는 담금질 일격마다 {hitMin}에서 {hitMax}의 냉기 피해를 입고(중첩에 따라 증가) 1중첩이 쌓이고(중첩당 냉기 {cold}, 냉기 피해 {per}%) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicMax}중첩이 냉기를 {max}로 유지해 얼어붙습니다. 일반은 최대 {normalMax}중첩(냉기 {normalFloor})입니다."
       },
       "forgeFury": {
         "gathering": "용광로의 분노는 전투 시작 {minutes}분 후에 찾아옵니다. 이 효과가 끝나면 {every}초마다 전투 중인 모두를 태웁니다: 먼저 최대 생명력의 {share}%, 그다음 {share2}%, 세 번째에는 어떤 보호막이 있어도 모두 죽습니다. 그 전에 우두머리를 쓰러뜨리십시오. 영웅 및 신화 전용이며, 우두머리가 피해를 입지 않는 동안에는 절대 오지 않습니다.",

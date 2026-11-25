@@ -25420,7 +25420,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
     '你受到的自然及其他魔法伤害提高{pct}%（{stacks}层，每层{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}点自然伤害，叠加一层，并将持续时间重置为{seconds}秒。达到{draw}层起，每道跳跃雷击也会跳到你身上。达到{swap}层时换坦。英雄和史诗难度：{heroicMin}到{heroicMax}点伤害。',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '淬火打击已淬炼你{stacks}次：你的寒意不会低于{floor}，你受到的冰霜伤害提高{pct}%。每次命中你的淬火打击都会叠加一层（每层{cold}点寒意和{per}%冰霜伤害），并将持续时间重置为{seconds}秒。达到{swap}层时换坦。英雄和史诗难度下，{heroicMax}层会将你的寒意维持在{max}，你会被冻结；普通难度最多{normalMax}层（{normalFloor}点寒意）。',
+    '淬火打击已淬炼你{stacks}次：你的寒意不会低于{floor}，你受到的冰霜伤害提高{pct}%。每次命中你的淬火打击都会造成{hitMin}到{hitMax}点冰霜伤害（随层数提高）并叠加一层（每层{cold}点寒意和{per}%冰霜伤害），并将持续时间重置为{seconds}秒。达到{swap}层时换坦。英雄和史诗难度下，{heroicMax}层会将你的寒意维持在{max}，你会被冻结；普通难度最多{normalMax}层（{normalFloor}点寒意）。',
   'hudChrome.knotAlert.batteredTitle': '风蚀 x{stacks}：换坦！',
   'hudChrome.knotAlert.chargedTitle': '雷霆缠身 x{stacks}：换坦！',
   'hudChrome.knotAlert.ruinTitle': '风箱重击会把你掀出边缘！',

@@ -175,6 +175,8 @@ export function quenchAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           cold: perStack,
           per: pct((a.value ?? N.temperFrost * stacks) / stacks),
           seconds: T.temperSeconds,
+          hitMin: tierValue(T.temperHitMin, N.damageMult),
+          hitMax: tierValue(T.temperHitMax, N.damageMult),
           swap: a.value3 ?? N.temperSwap,
           heroicMax: H.temperMax,
           max: T.coldMax,

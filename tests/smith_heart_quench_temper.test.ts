@@ -195,6 +195,37 @@ describe('Rime-Tempered: the stacks', () => {
     expect(stacks(tank)).toBe(before + 1);
   });
 
+  it('a landed Tempering Strike hits the tank it tempers with its own Frost blow, after the stack', () => {
+    const f = pulled('normal');
+    const b = f.boss();
+    const tankId = b.aggroTargetId as number;
+    const tank = f.players.find((p) => p.id === tankId) as Entity;
+    const strikes = (ev: ReturnType<QuenchFight['tick']>) =>
+      ev.filter(
+        (e) =>
+          e.type === 'damage' &&
+          e.targetId === tankId &&
+          e.ability === 'Tempering Strike' &&
+          e.school === 'frost',
+      ) as Array<{ amount: number }>;
+    // A tick without a reset count deals no blow.
+    expect(strikes(f.tick(1))).toHaveLength(0);
+    b.swingCleaveCount = T.strikeEvery - 1;
+    f.tick(1);
+    b.swingCleaveCount = 0;
+    const hits = strikes(f.tick(1));
+    expect(stacks(tank)).toBe(1);
+    expect(hits).toHaveLength(1);
+    // The tuned range at Normal's damage factor, raised by the one stack's
+    // Frost vulnerability (the blow lands after the stack).
+    const dm = QUENCH_DIFFICULTY.normal.damageMult;
+    const vuln = 1 + QUENCH_DIFFICULTY.normal.temperFrost;
+    expect(T.temperHitMin).toBeGreaterThan(0);
+    expect(hits[0].amount).toBeGreaterThanOrEqual(Math.floor(T.temperHitMin * dm));
+    expect(hits[0].amount).toBeLessThanOrEqual(Math.ceil(T.temperHitMax * dm * vuln) + 1);
+    expect(tank.dead).toBe(false);
+  });
+
   it('the guardian really strikes: a held tank builds stacks over a fight', () => {
     const f = pulled('heroic');
     const b = f.boss();

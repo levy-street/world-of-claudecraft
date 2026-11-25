@@ -20,7 +20,8 @@
 //
 // The strike is read off the swing kernel's count (a reset to 0 is the
 // cleave landing, as final.ts watches the Forge Fist): the swing's target is
-// the guardian's aggro target that tick. Zero rng.
+// the guardian's aggro target that tick. The only rng is the strike's own
+// blow on the tank (its damage roll, after the stack).
 
 import type { Entity } from '../../types';
 import { addCold, chillOf, freezePlayer, isFrozen } from './quench_cold';
@@ -31,7 +32,7 @@ import {
   temperFloor,
   temperStacks,
 } from './quench_ids';
-import { auraOf, type QuenchScope } from './quench_scope';
+import { auraOf, frostHit, type QuenchScope, roll } from './quench_scope';
 
 /** Temper `p` once (a Tempering Strike landed on them): one stack more (at
  *  most the tier's), the timer refreshed, the magic damage taken raised, the
@@ -88,5 +89,11 @@ export function watchTemperingStrike(s: QuenchScope): void {
   const id = b.aggroTargetId;
   if (id === null) return;
   const t = s.players.find((p) => p.id === id);
-  if (t && !t.dead) temper(s, t);
+  if (!t || t.dead) return;
+  temper(s, t);
+  // The strike's own frost blow, after the stack (so it rides the new
+  // stack's Frost vulnerability): the tank swap's pressure. A freeze the
+  // stack just brought (Heroic, Mythic) takes the blow too.
+  if (!t.dead && T.temperHitMax > 0)
+    frostHit(s, t, roll(s, T.temperHitMin, T.temperHitMax), QUENCH_NAMES.strike);
 }

@@ -532,7 +532,7 @@ export const SMITH_HEART_MOBS: Record<string, MobTemplate> = {
       arcDeg: QUENCH_TUNING.strikeArcDeg,
       range: QUENCH_TUNING.strikeRange,
       mult: 0.6,
-      name: 'Tempering Strike',
+      name: QUENCH_NAMES.strike,
     },
     trashKit: {
       cone: {

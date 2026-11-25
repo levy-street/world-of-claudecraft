@@ -26801,7 +26801,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
     '受ける自然ダメージとその他の魔法ダメージが{pct}%増える（{stacks}スタック、1つにつき{per}%）。あなたに当たる雷の鞭ごとに{min}～{max}の自然ダメージを受け、1スタック増え、効果時間が{seconds}秒に戻る。{draw}スタック以上では、跳ねる雷撃がすべてあなたにも跳ぶ。{swap}スタックでタンクを交代しよう。ヒロイック・ミシック：{heroicMin}～{heroicMax}のダメージ。',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '焼き入れの一撃に{stacks}回鍛えられた：冷気は{floor}より下がらず、受ける冷気ダメージが{pct}%増える。あなたに当たる焼き入れの一撃ごとに1スタック増え（1つにつき冷気{cold}と冷気ダメージ{per}%）、効果時間が{seconds}秒に戻る。{swap}スタックでタンクを交代しよう。ヒロイックとミシックでは{heroicMax}スタックで冷気が{max}に保たれ、凍りつく。ノーマルは最大{normalMax}スタック（冷気{normalFloor}）。',
+    '焼き入れの一撃に{stacks}回鍛えられた：冷気は{floor}より下がらず、受ける冷気ダメージが{pct}%増える。あなたに当たる焼き入れの一撃ごとに{hitMin}から{hitMax}の冷気ダメージを受け（スタックに応じて増加）、1スタック増え（1つにつき冷気{cold}と冷気ダメージ{per}%）、効果時間が{seconds}秒に戻る。{swap}スタックでタンクを交代しよう。ヒロイックとミシックでは{heroicMax}スタックで冷気が{max}に保たれ、凍りつく。ノーマルは最大{normalMax}スタック（冷気{normalFloor}）。',
   'hudChrome.knotAlert.batteredTitle': '風に打たれた x{stacks}：タンク交代！',
   'hudChrome.knotAlert.chargedTitle': '雷を帯びた x{stacks}：タンク交代！',
   'hudChrome.knotAlert.ruinTitle': 'ふいごの一撃で縁の外へ飛ばされる！',

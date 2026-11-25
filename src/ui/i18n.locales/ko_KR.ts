@@ -26814,7 +26814,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
     '받는 자연 피해와 기타 마법 피해가 {pct}% 증가합니다({stacks}중첩, 중첩당 {per}%). 당신을 맞히는 천둥 채찍마다 {min}~{max}의 자연 피해를 입고 1중첩이 쌓이며 지속시간이 {seconds}초로 초기화됩니다. {draw}중첩부터는 모든 튀어 오르는 번개가 당신에게도 튑니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화: {heroicMin}~{heroicMax}의 피해.',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '담금질 일격에 {stacks}번 담금질되었습니다: 냉기가 {floor} 아래로 내려가지 않고, 받는 냉기 피해가 {pct}% 증가합니다. 당신을 맞히는 담금질 일격마다 1중첩이 쌓이고(중첩당 냉기 {cold}, 냉기 피해 {per}%) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicMax}중첩이 냉기를 {max}로 유지해 얼어붙습니다. 일반은 최대 {normalMax}중첩(냉기 {normalFloor})입니다.',
+    '담금질 일격에 {stacks}번 담금질되었습니다: 냉기가 {floor} 아래로 내려가지 않고, 받는 냉기 피해가 {pct}% 증가합니다. 당신을 맞히는 담금질 일격마다 {hitMin}에서 {hitMax}의 냉기 피해를 입고(중첩에 따라 증가) 1중첩이 쌓이고(중첩당 냉기 {cold}, 냉기 피해 {per}%) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicMax}중첩이 냉기를 {max}로 유지해 얼어붙습니다. 일반은 최대 {normalMax}중첩(냉기 {normalFloor})입니다.',
   'hudChrome.knotAlert.batteredTitle': '바람에 시달림 x{stacks}: 탱커 교대!',
   'hudChrome.knotAlert.chargedTitle': '천둥 충전 x{stacks}: 탱커 교대!',
   'hudChrome.knotAlert.ruinTitle': '풀무 강타가 당신을 가장자리 밖으로 날립니다!',

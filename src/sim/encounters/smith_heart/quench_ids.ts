@@ -187,6 +187,9 @@ export const QUENCH_NAMES = {
   /** Tempering Strike's stacks on the tank (quench_temper.ts; IP-checked
    *  2026-11-16, docs/design/naming-audit.md). */
   tempered: 'Rime-Tempered',
+  /** The swing cleave itself (the template's arcCleave name): its frost
+   *  blow on the tank it tempers is dealt under this name (quench_temper.ts). */
+  strike: 'Tempering Strike',
   /** Healing received lowers the receiver's cold (quench_life_warmth.ts):
    *  a fight rule, named on the cold's tooltip and in the guide. */
   lifeWarmth: 'Living Warmth',
@@ -443,6 +446,14 @@ export const QUENCH_TUNING = {
    *  guardian stops striking loses every stack this long after the last
    *  (a strike lands about every 10 s). */
   temperSeconds: 25,
+  /** Tempering Strike's own frost blow on the tank it tempers (before the
+   *  tier's damageMult; the new stack's Frost vulnerability applies). The
+   *  cleave's arc only strikes the OTHER players in front of her, so before
+   *  this the tank took the plain swing and the stack alone; the dev parses
+   *  of 2026-11-25 had the tank taking 60 to 75 percent of a similarly
+   *  geared normal Crucible tank's damage, the gap all in tank abilities. */
+  temperHitMin: 210,
+  temperHitMax: 250,
   // Phase 2: the deepening cold (the soft enrage).
   deepenEvery: 20,
   deepenStep: 0.1,

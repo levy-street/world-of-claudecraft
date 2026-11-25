@@ -544,7 +544,9 @@ export const COUNCIL_TUNING = {
   weightFirst: 10,
   weightEvery: 18,
   weightCast: 1.5,
-  weightMult: 2.2,
+  // The tank-damage pass of 2026-11-25 (was 2.2: about 300 on a tank, the
+  // dev parses' tank at 60 to 75 percent of a similarly geared normal Crucible tank's damage taken).
+  weightMult: 8,
   weightSeconds: 25,
   /** Physical damage taken while it holds (+100 percent). */
   weightTaken: 1,

@@ -750,8 +750,13 @@ export const BREATH_TUNING = {
   blowFirst: 8,
   blowEvery: 10,
   blowCast: 1.5,
-  blowHitMin: 200,
-  blowHitMax: 240,
+  // The tank-damage pass of 2026-11-25 (was 200 to 240): the dev parses had
+  // the tank at 60 to 75 percent of a similarly geared normal Crucible tank's damage taken. A blow
+  // lands every 11 to 18 s (its bar, the throw and the calm after it), so
+  // each one carries a Crucible-sized tank hit (Maker's Brand about 640,
+  // Forge Strike about 1,000). 1,150 to 1,300 killed a kit-geared bot tank.
+  blowHitMin: 800,
+  blowHitMax: 900,
   blowStackSeconds: 25,
   blowLipMargin: 3,
   /** The ruinous throw's slide runs at this pace (yards a second, half the
@@ -764,8 +769,9 @@ export const BREATH_TUNING = {
   thunderFirst: 6,
   thunderEvery: 10,
   thunderCast: 1.5,
-  thunderMin: 220,
-  thunderMax: 260,
+  // The same pass (was 220 to 260).
+  thunderMin: 840,
+  thunderMax: 940,
   thunderSeconds: 25,
   // Heroic and Mythic: the Knotted Gale (breath_heart.ts). The numbers that
   // differ by tier (the fuse, the walk, how many balls) are the tier row's
