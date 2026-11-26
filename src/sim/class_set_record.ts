@@ -8,11 +8,17 @@
 // Pure and host-agnostic: no SimContext, no rng, no clock.
 
 import {
+  ACTION_BAR_LAYOUT_MAX_ID_LEN,
   type ActionBarLayout,
   actionBarLayoutIsEmpty,
   sanitizeActionBarLayout,
 } from '../world_api/action_bar';
-import { cloneAllocation, type SavedLoadout, type SavedSetPet } from './content/talents';
+import {
+  cloneAllocation,
+  SAVED_LOADOUT_BAR_SLOTS,
+  type SavedLoadout,
+  type SavedSetPet,
+} from './content/talents';
 import { cloneGearSet } from './loadout_gear';
 import { isPetMode } from './pet/pet_assist';
 
@@ -22,6 +28,33 @@ export const SET_NAME_MAX_LEN = 24;
 /** Trim and bound a set name; empty means "no usable name". */
 export function cleanSetName(value: unknown): string {
   return typeof value === 'string' ? value.trim().slice(0, SET_NAME_MAX_LEN).trim() : '';
+}
+
+/** `name`, or `name (2)`, `name (3)`... until no set in `taken` already uses it
+ *  (case-insensitively), kept within SET_NAME_MAX_LEN. */
+export function uniqueSetName(name: string, taken: readonly { name: string }[]): string {
+  const used = new Set(taken.map((set) => setNameKey(set.name)));
+  if (!used.has(setNameKey(name))) return name;
+  for (let n = 2; ; n++) {
+    const suffix = ` (${n})`;
+    const candidate = `${name.slice(0, SET_NAME_MAX_LEN - suffix.length).trimEnd()}${suffix}`;
+    if (!used.has(setNameKey(candidate))) return candidate;
+  }
+}
+
+/** Bound a set's legacy `bar` (ability ids by slot): at most SAVED_LOADOUT_BAR_SLOTS
+ *  entries, each an id of 1 to ACTION_BAR_LAYOUT_MAX_ID_LEN characters, anything
+ *  else an empty slot. The same id cap the layout path uses, so a crafted save
+ *  cannot park a frame-sized string in every snapshot. */
+export function cleanSetBar(value: unknown): (string | null)[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .slice(0, SAVED_LOADOUT_BAR_SLOTS)
+    .map((slot) =>
+      typeof slot === 'string' && slot.length > 0 && slot.length <= ACTION_BAR_LAYOUT_MAX_ID_LEN
+        ? slot
+        : null,
+    );
 }
 
 /** Set names compare case-insensitively: "Tank" and "tank" are one set, so

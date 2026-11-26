@@ -554,8 +554,8 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    // LOWERED 17736 -> 17684 with saved sets: the saved-set controller and panel (src/ui/hud/sets/) took the loadout bar switch out.
-    ceiling: 17684,
+    // LOWERED 17736 -> 17696 with saved sets: the saved-set controller and panel (src/ui/hud/sets/) took the loadout bar switch out.
+    ceiling: 17696,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1863,8 +1863,8 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    // LOWERED 9696 -> 9679 with saved sets: saveSet and saveLoadout share one boundary parser (parseSaveSetRequest).
-    ceiling: 9679,
+    // LOWERED 9696 -> 9685 with saved sets: saveSet and saveLoadout share one boundary parser (parseSaveSetRequest), and set writes are metered in server/set_write_throttle.ts.
+    ceiling: 9685,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {

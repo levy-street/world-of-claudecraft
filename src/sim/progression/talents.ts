@@ -351,7 +351,7 @@ function stripOrphanedFormAuras(ctx: SimContext, meta: PlayerMeta, e: Entity | u
 // was always swappable in there (equipItem carries no match gate), so blocking
 // the talent half left a fighter with no way to fix a build the queue chose for
 // them. The arena stays locked; its matches are short and start on a prep hold.
-export function talentLockReason(ctx: SimContext, p: Entity): string | null {
+function talentLockReason(ctx: SimContext, p: Entity): string | null {
   if (p.inCombat) return 'You cannot change talents in combat.';
   if (ctx.arenaMatches.has(p.id)) return 'You cannot change talents during an arena match.';
   return null;

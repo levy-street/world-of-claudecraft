@@ -19,7 +19,7 @@ import type { IWorld } from '../../../world_api';
 import type { ActionBarLayout } from '../../../world_api/action_bar';
 import { type BagGearSetIndex, buildBagGearSetIndex, setNamesFor } from '../../bag_gear_sets_core';
 import { esc } from '../../esc';
-import { formatNumber, t } from '../../i18n';
+import { formatList, formatNumber, t } from '../../i18n';
 import { gearResultLines, resolveSetCommand } from './set_command_core';
 import type { SetDevicePrefs } from './set_device_prefs';
 
@@ -43,6 +43,9 @@ export interface SetControllerDeps {
   showError(text: string): void;
   /** Repaint whatever lists sets (the character sheet, the talents window). */
   changed(): void;
+  /** True while this session watches ANOTHER character (a moderator's spectate):
+   *  that character's set events arrive here too and must install nothing. */
+  spectating(): boolean;
   now(): number;
 }
 
@@ -137,7 +140,7 @@ export class SetController {
         return true;
       case 'usage':
         this.deps.showError(
-          t('hudChrome.sets.commandUsage', { names: this.sets.map((s) => s.name).join(', ') }),
+          t('hudChrome.sets.commandUsage', { names: formatList(this.sets.map((s) => s.name)) }),
         );
         return true;
       case 'notFound':
@@ -158,6 +161,7 @@ export class SetController {
       return;
     }
     if (ev.type !== 'setApplied') return;
+    if (this.deps.spectating()) return;
     const pending = this.pending;
     this.pending = null;
     // Install the record this controller asked for; an apply it did not ask for
@@ -183,7 +187,7 @@ export class SetController {
     }
     const names = setNamesFor(this.tagIndex, this.tagIndex.setsForWorn(itemId, instance));
     if (names.length === 0) return '';
-    return `<div class="tt-sub tt-set-tag">${esc(t('hudChrome.sets.tagLine', { names: names.join(', ') }))}</div>`;
+    return `<div class="tt-sub tt-set-tag">${esc(t('hudChrome.sets.tagLine', { names: formatList(names) }))}</div>`;
   }
 
   /** Per-frame: drop an apply the server never confirmed. */

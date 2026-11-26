@@ -1,10 +1,11 @@
-import { cleanSetName, repairSetPet, sanitizeSetLayout } from './class_set_record';
 import {
-  MAX_LOADOUTS,
-  repairAllocation,
-  SAVED_LOADOUT_BAR_SLOTS,
-  type SavedLoadout,
-} from './content/talents';
+  cleanSetBar,
+  cleanSetName,
+  repairSetPet,
+  sanitizeSetLayout,
+  uniqueSetName,
+} from './class_set_record';
+import { MAX_LOADOUTS, repairAllocation, type SavedLoadout } from './content/talents';
 import { ITEMS } from './data';
 import { slotAcceptsItem } from './equipment_rules';
 import type { SavedGearSet } from './loadout_gear';
@@ -61,13 +62,6 @@ function repairGearSet(value: unknown): SavedGearSet | undefined {
   return kept > 0 ? out : undefined;
 }
 
-function repairBar(value: unknown): (string | null)[] {
-  if (!Array.isArray(value)) return [];
-  return value
-    .slice(0, SAVED_LOADOUT_BAR_SLOTS)
-    .map((slot) => (typeof slot === 'string' ? slot : null));
-}
-
 /**
  * Repair every persisted loadout and remap the active index after malformed
  * entries are dropped. The helper is pure and bounded for untrusted JSONB.
@@ -89,11 +83,11 @@ export function repairTalentLoadouts(
   for (let rawIndex = 0; rawIndex < source.length; rawIndex++) {
     const raw = recordValue(source[rawIndex]);
     if (!raw) continue;
-    const name = cleanSetName(raw.name) || 'Build';
+    const name = uniqueSetName(cleanSetName(raw.name) || 'Build', loadouts);
     const repaired: SavedLoadout = {
       name,
       alloc: repairAllocation(cls, raw.alloc, playerLevel),
-      bar: repairBar(raw.bar),
+      bar: cleanSetBar(raw.bar),
     };
     // Assigned conditionally so a loadout with no gear carries no `gear` KEY at
     // all, rather than an explicit undefined. Snapshot and persistence shapes are

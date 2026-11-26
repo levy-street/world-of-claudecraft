@@ -636,7 +636,13 @@ import { advanceFactionTierObservation } from './hud/reputation/faction_tier_cel
 import { RiftMapPainter } from './hud/rift';
 import { RiftFloorTrackerController } from './hud/rift/rift_floor_tracker_controller';
 import { RiftForgeWindow, riftForgeInReach } from './hud/rift_forge';
-import { SetController, SetDevicePrefs, SetsPanel, setPrefSources } from './hud/sets';
+import {
+  keybindPrefSource,
+  SetController,
+  SetDevicePrefs,
+  SetsPanel,
+  setPrefSources,
+} from './hud/sets';
 import { createShardpikeBar, shardpikeBlindFeedback } from './hud/shardpike';
 import { skullBagTooltipLines } from './hud/skull_bag';
 import { StanceBarController } from './hud/stance';
@@ -5171,7 +5177,7 @@ export class Hud {
     selectRow: (level, optionId) => this.sim.selectTalentRow(level, optionId),
     applyTalents: (allocation) => this.sim.applyTalents(allocation),
     respec: () => this.sim.respec(),
-    saveSet: (name, alloc) => this.setsPanel.saveNamed(name, alloc),
+    saveSet: (name, alloc) => this.sets.save(name, alloc),
     newSet: (alloc) => this.setsPanel.promptNew(alloc),
     applySet: (i) => this.sets.apply(i),
     deleteSet: (i) => this.sets.delete(i),
@@ -5191,7 +5197,12 @@ export class Hud {
     prefs: new SetDevicePrefs(
       safeLocalStorage(),
       () => `${this.sim.cfg.playerClass}:${this.sim.player.name}`,
-      () => setPrefSources(this.keybinds, this.cooldownManager, this.auraOverlayController),
+      () =>
+        setPrefSources(
+          keybindPrefSource(this.keybinds, () => this.refreshKeybindLabels()),
+          this.cooldownManager,
+          this.auraOverlayController,
+        ),
     ),
     log: (text, tone) => this.log(text, tone === 'notice' ? HUD_LOG.NOTICE : HUD_LOG.SHORTFALL),
     showError: (text) => this.showError(text),
@@ -5200,6 +5211,7 @@ export class Hud {
       this.talentsWindow.render();
     },
     now: () => performance.now(),
+    spectating: () => typeof this.sim.spectating === 'string',
   });
   private readonly setsPanel = new SetsPanel({
     sets: this.sets,

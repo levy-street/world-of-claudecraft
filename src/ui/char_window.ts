@@ -166,7 +166,7 @@ export interface CharWindowDeps extends Omit<PainterHostPresentation, 'itemToolt
   renderPreview(): void;
   /** Paint the cosmetic skin picker into the skin row (HUD-owned cosmetics). */
   renderSkinPicker(): void;
-  /** The Sets tab's rail beside the paperdoll (src/ui/hud/sets/sets_panel.ts). */
+  /** The Sets tab's rail beside the paperdoll (src/ui/hud/sets/sets_tab.ts). */
   setsPanel: { html(): string; wire(root: HTMLElement): void };
   openPlayerCard(): void;
   openPrestige(): void;

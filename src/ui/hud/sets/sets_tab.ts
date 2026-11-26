@@ -37,7 +37,24 @@ function specName(cls: PlayerClass, specId: string | null): string {
 }
 
 export class SetsPanel {
+  private root: HTMLElement | null = null;
+
   constructor(private readonly deps: SetsPanelDeps) {}
+
+  /** After a dialog's OK the sheet has rebuilt under it, so the dialog's own focus
+   *  return points at a destroyed button. Land on the same control in the new
+   *  sheet, else New set, once the dialog has released. */
+  private refocus(act: string | null): void {
+    setTimeout(() => {
+      const root = this.root;
+      if (!root?.isConnected) return;
+      const controls = [...root.querySelectorAll<HTMLElement>('[data-act]')];
+      const target =
+        (act ? controls.find((el) => el.dataset.act === act) : undefined) ??
+        controls.find((el) => el.dataset.act === 'set-new');
+      target?.focus();
+    }, 0);
+  }
 
   html(): string {
     const cls = this.deps.playerClass();
@@ -73,6 +90,7 @@ export class SetsPanel {
 
   /** Bind the panel's buttons inside `root` (the sheet, after its rebuild). */
   wire(root: HTMLElement): void {
+    this.root = root;
     root
       .querySelector<HTMLButtonElement>('[data-act="set-new"]')
       ?.addEventListener('click', () => this.promptNew());
@@ -93,7 +111,10 @@ export class SetsPanel {
         t('hudChrome.sets.updateBody', { name: set.name }),
         t('hudChrome.sets.updateConfirm'),
         t('game.talents.cancel'),
-        () => this.deps.sets.save(set.name),
+        () => {
+          this.deps.sets.save(set.name);
+          this.refocus(`set-update-${index}`);
+        },
       );
     } else if (act === 'rename') {
       this.deps.inputDialog({
@@ -102,7 +123,10 @@ export class SetsPanel {
         value: set.name,
         okText: t('hudChrome.sets.save'),
         selectText: true,
-        onOk: (name) => this.deps.sets.rename(index, name),
+        onOk: (name) => {
+          this.deps.sets.rename(index, name);
+          this.refocus(`set-rename-${index}`);
+        },
       });
     } else if (act === 'delete') {
       this.deps.confirmDialog(
@@ -110,7 +134,11 @@ export class SetsPanel {
         t('hudChrome.sets.deleteBody', { name: set.name }),
         t('hudChrome.sets.delete'),
         t('game.talents.cancel'),
-        () => this.deps.sets.delete(index),
+        () => {
+          this.deps.sets.delete(index);
+          // Indices shift after a delete, so never aim at a row by index.
+          this.refocus(null);
+        },
       );
     }
   }
@@ -132,6 +160,7 @@ export class SetsPanel {
     const existing = this.deps.sets.indexOf(name);
     if (existing < 0) {
       this.deps.sets.save(name, alloc);
+      this.refocus(null);
       return;
     }
     const taken = this.deps.sets.sets[existing]?.name ?? name;
@@ -140,7 +169,10 @@ export class SetsPanel {
       t('hudChrome.sets.overwriteBody', { name: taken }),
       t('hudChrome.sets.updateConfirm'),
       t('game.talents.cancel'),
-      () => this.deps.sets.save(taken, alloc),
+      () => {
+        this.deps.sets.save(taken, alloc);
+        this.refocus(null);
+      },
     );
   }
 }

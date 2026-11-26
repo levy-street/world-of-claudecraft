@@ -12,21 +12,27 @@
 //
 // `src/sim`-pure: no DOM/Three/render/ui/game/net imports, no Math.random/Date.now.
 
-import { cleanSetName, sanitizeSetLayout, setNameKey } from '../class_set_record';
+import { cleanSetBar, cleanSetName, sanitizeSetLayout, setNameKey } from '../class_set_record';
 import {
   cloneAllocation,
   MAX_LOADOUTS,
-  SAVED_LOADOUT_BAR_SLOTS,
   type SavedLoadout,
   type SavedSetPet,
   type TalentAllocation,
 } from '../content/talents';
 import { ITEMS } from '../data';
-import { masterwroughtConflictSlot, uniqueEquipConflictSlot } from '../equipment_rules';
+import {
+  displacedSlotForEquip,
+  equipCandidateInstance,
+  equipCandidateQuality,
+  masterwroughtConflictSlot,
+  uniqueEquipConflictSlot,
+} from '../equipment_rules';
 import { itemCopyPin } from '../item_copy_ref';
 import { equipItem as equipItemImpl } from '../items';
 import { buildGearSet, planGearSwap, type SavedGearSet, wornAsBagSlot } from '../loadout_gear';
 import {
+  petCommandBlockedByControl,
   petOf,
   setPetAutoSpecial,
   setPetAutoTaunt,
@@ -90,11 +96,7 @@ export function saveClassSet(ctx: SimContext, request: SaveSetRequest, pid?: num
     return -1;
   }
   if (request.alloc && !commitTalentAllocation(ctx, r.meta, r.e, request.alloc, null)) return -1;
-  const bar = Array.isArray(request.bar)
-    ? request.bar
-        .slice(0, SAVED_LOADOUT_BAR_SLOTS)
-        .map((slot) => (typeof slot === 'string' ? slot : null))
-    : [];
+  const bar = cleanSetBar(request.bar);
   const set: SavedLoadout = { name: clean, alloc: cloneAllocation(r.meta.talents), bar };
   if (request.captureGear) {
     const captured = buildGearSet(r.meta.equipment, r.meta.equipmentInstance);
@@ -109,7 +111,9 @@ export function saveClassSet(ctx: SimContext, request: SaveSetRequest, pid?: num
   else if (existing >= 0 && r.meta.loadouts[existing].layout && request.layout === undefined) {
     set.layout = r.meta.loadouts[existing].layout;
   }
-  const pet = capturePet(ctx, r.meta);
+  // Like gear and layout: a re-save with no pet out keeps the stance it had.
+  const pet =
+    capturePet(ctx, r.meta) ?? (existing >= 0 ? r.meta.loadouts[existing].pet : undefined);
   if (pet) set.pet = pet;
 
   if (existing >= 0) {
@@ -124,17 +128,47 @@ export function saveClassSet(ctx: SimContext, request: SaveSetRequest, pid?: num
   return r.meta.activeLoadout;
 }
 
-/** Would equipping `itemId` into `slot` be refused by a COUNTED worn-gear rule
- *  (unique-equipped, the Masterwrought caps) against what is worn right now? Those
- *  are the only refusals that depend on the order a set is put on, so they are
- *  the only ones worth deferring to a later pass. */
-function blockedByWornPiece(meta: PlayerMeta, slot: EquipSlot, itemId: string): boolean {
+/** Would equipping the bag copy at `bagIndex` into `slot` be refused by a COUNTED
+ *  worn-gear rule (unique-equipped, the Masterwrought caps) against what is worn
+ *  right now? Those are the only refusals that depend on the order a set goes on.
+ *  The question is equipItem's own (src/sim/items.ts): the same ignored slots (the
+ *  target and any hand the swap benches) and the same peek at the incoming COPY's
+ *  payload, so a perfected or promoted copy is judged as itself. */
+function blockedByWornPiece(
+  meta: PlayerMeta,
+  slot: EquipSlot,
+  itemId: string,
+  bagIndex: number,
+): boolean {
   const def = ITEMS[itemId];
   if (!def) return false;
   const lookup = (id: string) => ITEMS[id];
+  const displaced = displacedSlotForEquip(
+    def,
+    slot,
+    meta.equipment,
+    lookup,
+    meta.cls,
+    meta.talents.spec,
+  );
+  const ignore = displaced ? [slot, displaced] : [slot];
   return (
-    uniqueEquipConflictSlot(def, meta.equipment, lookup, [slot], meta.equipmentInstance) !== null ||
-    masterwroughtConflictSlot(def, meta.equipment, lookup, [slot], meta.equipmentInstance) !== null
+    uniqueEquipConflictSlot(
+      def,
+      meta.equipment,
+      lookup,
+      ignore,
+      meta.equipmentInstance,
+      equipCandidateInstance(meta.inventory, itemId, bagIndex),
+    ) !== null ||
+    masterwroughtConflictSlot(
+      def,
+      meta.equipment,
+      lookup,
+      ignore,
+      meta.equipmentInstance,
+      def.masterwrought ? equipCandidateQuality(meta.inventory, itemId, def, bagIndex) : undefined,
+    ) !== null
   );
 }
 
@@ -172,9 +206,11 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
       : itemCopyPin(wornAsBagSlot(worn, meta.equipmentInstance?.[slot]));
   };
 
-  // One attempt at one slot. 'done' and 'unavailable' are final; 'deferred' means
-  // a counted rule refuses it until another slot of this set moves.
-  const attempt = (slot: EquipSlot, force: boolean): 'done' | 'deferred' | 'unavailable' => {
+  // One attempt at one slot. 'done' and 'refused' are final. 'waiting' means the
+  // slot cannot go on YET: a counted rule refuses it, or its copy is not in the bags
+  // (it may still be worn in another slot this set is about to change). It retries
+  // after any pass that moved something; only the last pass counts its reason.
+  const attempt = (slot: EquipSlot, last: boolean): 'done' | 'waiting' | 'refused' => {
     const want = set[slot];
     if (!want) return 'done';
     const plan = planGearSwap(
@@ -189,12 +225,13 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
     }
     const step = plan.equips[0];
     if (!step) {
+      if (!last) return 'waiting';
       let reason = plan.unavailable[0]?.reason ?? 'notHeld';
       if (reason === 'notHeld' && consumedPins.has(want.pin)) reason = 'takenByOtherSlot';
       reasons[reason]++;
-      return 'unavailable';
+      return 'refused';
     }
-    if (!force && blockedByWornPiece(meta, slot, step.itemId)) return 'deferred';
+    if (!last && blockedByWornPiece(meta, slot, step.itemId, step.bagIndex)) return 'waiting';
     const beforePin = pinAt(slot);
     equipItemImpl(ctx, step.itemId, meta.entityId, step.slot, step.bagIndex);
     const afterPin = pinAt(slot);
@@ -206,19 +243,20 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
       return 'done';
     }
     reasons.blocked++;
-    return 'unavailable';
+    return 'refused';
   };
 
   const wanted = new Set(Object.keys(set) as EquipSlot[]);
   let pending = ALL_EQUIP_SLOTS.filter((slot) => wanted.has(slot));
-  // Each pass either finishes a slot or stops, so this runs at most once per slot.
+  // Every pass either finishes a slot or is the last one, so this runs at most
+  // once per slot plus one final pass.
   while (pending.length > 0) {
-    const deferred = pending.filter((slot) => attempt(slot, false) === 'deferred');
-    if (deferred.length === pending.length) {
-      for (const slot of deferred) attempt(slot, true);
+    const waiting = pending.filter((slot) => attempt(slot, false) === 'waiting');
+    if (waiting.length === pending.length) {
+      for (const slot of waiting) attempt(slot, true);
       break;
     }
-    pending = deferred;
+    pending = waiting;
   }
 
   ctx.emit({
@@ -238,6 +276,8 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
 function applySetPet(ctx: SimContext, meta: PlayerMeta, want: SavedSetPet): void {
   const pet = petOf(ctx, meta.entityId, true);
   if (!pet) return;
+  const owner = ctx.entities.get(meta.entityId);
+  if (owner && petCommandBlockedByControl(ctx, owner)) return;
   if (want.mode && pet.petMode !== want.mode) setPetMode(ctx, want.mode, meta.entityId);
   if (want.autoTaunt !== undefined && (pet.petAutoTaunt === true) !== want.autoTaunt) {
     setPetAutoTaunt(ctx, want.autoTaunt, meta.entityId);

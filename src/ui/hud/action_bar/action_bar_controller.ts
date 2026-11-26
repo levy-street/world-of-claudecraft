@@ -16,7 +16,7 @@ import {
 } from '../../../world_api/action_bar';
 import { knownItemDef } from '../../known_item';
 import { isStanceBarAbilityGroup } from '../../stance_bar_view';
-import { filterSetLayout, layoutToWrite, setLayoutFromCapture } from '../sets/set_layout_core';
+import { filterSetLayout, layoutToWrite, setLayoutFromCapture } from '../sets';
 import { isActionBarItem } from './action_bar_item_core';
 import { ACTION_BAR_ABILITY_SLOTS } from './action_bar_layout_core';
 import {

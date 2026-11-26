@@ -6,9 +6,12 @@ import { describe, expect, it } from 'vitest';
 import { sanitizeSetLayout } from '../src/sim/class_set_record';
 import { ITEMS } from '../src/sim/data';
 import { slotAcceptsItem } from '../src/sim/equipment_rules';
+import { itemCopyPin } from '../src/sim/item_copy_ref';
+import { wornAsBagSlot } from '../src/sim/loadout_gear';
 import { petOf, summonPet } from '../src/sim/pet/pet_commands';
 import { findSetIndex } from '../src/sim/progression/class_sets';
 import { Sim } from '../src/sim/sim';
+import { migrateCharacterTalentsV2 } from '../src/sim/talent_save_migration';
 import type { EquipSlot, ItemDef, SimEvent } from '../src/sim/types';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
@@ -275,5 +278,183 @@ describe('set names', () => {
     for (let i = 0; i < 10; i++) expect(sim.saveSet({ name: `S${i}`, bar: [] })).toBe(i);
     expect(sim.saveSet({ name: 'Eleven', bar: [] })).toBe(-1);
     expect(sim.saveSet({ name: 's3', bar: [] })).toBe(3);
+  });
+});
+
+describe('review follow-ups: the gear loop', () => {
+  it('reports one genuine refusal once, when a set asks for more Masterwrought than the cap', () => {
+    const { sim } = warrior();
+    const m = meta(sim);
+    m.inventory.length = 0;
+    const mw = (def: ItemDef) => def.masterwrought === true && def.quality !== 'legendary';
+    const chest = findWearable(sim, 'chest', mw);
+    const waist = findWearable(sim, 'waist', mw);
+    const feet = findWearable(sim, 'feet', mw);
+    for (const id of [chest, waist, feet]) sim.addItem(id, 1);
+    // Pin the copies actually in the bags (tracked copies carry a guid).
+    const pin = (id: string) => itemCopyPin(m.inventory.find((slot) => slot.itemId === id));
+    m.loadouts = [
+      {
+        name: 'Greedy',
+        alloc: { ...m.talents },
+        bar: [],
+        gear: {
+          chest: { itemId: chest, pin: pin(chest) },
+          waist: { itemId: waist, pin: pin(waist) },
+          feet: { itemId: feet, pin: pin(feet) },
+        },
+      },
+    ];
+    sim.drainEvents();
+    expect(sim.switchLoadout(0)).toBe(true);
+    const events = sim.drainEvents();
+    const result = gearResult(events);
+    expect(result?.equipped).toBe(2);
+    expect(result?.blocked).toBe(1);
+    expect(
+      events.filter((e) => e.type === 'error'),
+      'the refusal is reported once',
+    ).toHaveLength(1);
+  });
+
+  it('retries a piece whose copy another slot of the set frees up', () => {
+    const { sim } = warrior();
+    const m = meta(sim);
+    m.inventory.length = 0;
+    const plain = (def: ItemDef) => !def.masterwrought && def.quality !== 'legendary';
+    const ringX = findWearable(sim, 'ring1', plain);
+    const ringY = findWearable(sim, 'ring2', plain, new Set([ringX]));
+    // X is worn in ring2 and the set wants it in ring1; Y waits in the bags for ring2.
+    expect(wear(sim, ringX, 'ring2')).toBe(true);
+    sim.addItem(ringY, 1);
+    const pin = (id: string) =>
+      id === ringX
+        ? itemCopyPin(wornAsBagSlot(ringX, m.equipmentInstance?.ring2))
+        : itemCopyPin(m.inventory.find((slot) => slot.itemId === id));
+    m.loadouts = [
+      {
+        name: 'Rings',
+        alloc: { ...m.talents },
+        bar: [],
+        gear: {
+          ring1: { itemId: ringX, pin: pin(ringX) },
+          ring2: { itemId: ringY, pin: pin(ringY) },
+        },
+      },
+    ];
+    sim.drainEvents();
+    sim.switchLoadout(0);
+    expect(m.equipment.ring1).toBe(ringX);
+    expect(m.equipment.ring2).toBe(ringY);
+    expect(gearResult(sim.drainEvents())?.notHeld).toBe(0);
+  });
+});
+
+describe('review follow-ups: the record', () => {
+  it('keeps the saved pet stance when a set is re-saved with no pet out', () => {
+    const { sim } = warrior();
+    const m = meta(sim);
+    sim.saveSet({ name: 'Calm', bar: [] });
+    m.loadouts[0] = { ...m.loadouts[0], pet: { mode: 'passive' } };
+    sim.saveSet({ name: 'Calm', bar: ['charge'] });
+    expect(m.loadouts[0].pet).toEqual({ mode: 'passive' });
+  });
+
+  it('keeps gear and layout on a talent-only re-save, and drops a malformed layout', () => {
+    const { sim } = warrior();
+    const m = meta(sim);
+    const chest = findWearable(sim, 'chest', () => true);
+    wear(sim, chest, 'chest');
+    const layout = { v: 1, forms: { normal: { bar: [{ type: 'ability', id: 'charge' }] } } };
+    sim.saveSet({ name: 'Keep', bar: [], captureGear: true, layout });
+    sim.saveSet({ name: 'Keep', bar: [] });
+    expect(m.loadouts[0].gear?.chest?.itemId).toBe(chest);
+    expect(m.loadouts[0].layout).toEqual(layout);
+    sim.saveSet({ name: 'Keep', bar: [], layout: 'garbage' });
+    expect(m.loadouts[0].layout).toBeUndefined();
+  });
+
+  it('caps legacy bar ids at the action-bar id length', () => {
+    const { sim } = warrior();
+    sim.saveSet({ name: 'Long', bar: ['x'.repeat(65), 'charge', 7] });
+    expect(meta(sim).loadouts[0].bar).toEqual([null, 'charge', null]);
+  });
+
+  it('round-trips a guid and a pet stance through a reconnect, and repairs bad rows', () => {
+    const { sim, pid } = warrior();
+    const m = meta(sim);
+    m.loadouts = [
+      {
+        name: 'Raid',
+        alloc: { ...m.talents },
+        bar: [],
+        gear: { chest: { itemId: findWearable(sim, 'chest', () => true), pin: 'p', guid: 'g-1' } },
+        pet: { mode: 'defensive', autoTaunt: true },
+      },
+    ];
+    const state = JSON.parse(JSON.stringify(sim.serializeCharacter(pid)));
+    state.loadouts.push({ name: 'Bad', alloc: m.talents, bar: [], pet: { mode: 'berserk' } });
+    state.loadouts[0].gear.chest.guid = 'g'.repeat(100);
+    const again = new Sim({
+      seed: 7,
+      playerClass: 'warrior',
+      autoEquip: false,
+      world: EMPTY_TEST_WORLD,
+    });
+    const pid2 = again.addPlayer('warrior', 'Again', { state });
+    const sets = again.players.get(pid2)?.loadouts ?? [];
+    expect(sets[0].gear?.chest?.guid).toHaveLength(64);
+    expect(sets[0].pet).toEqual({ mode: 'defensive', autoTaunt: true });
+    expect(sets[1].pet, 'an unknown pet mode is dropped').toBeUndefined();
+  });
+
+  it('makes case-duplicate names from an older save unique on load', () => {
+    const { sim, pid } = warrior();
+    const state = JSON.parse(JSON.stringify(sim.serializeCharacter(pid)));
+    const m = meta(sim);
+    state.loadouts = [
+      { name: 'Tank', alloc: m.talents, bar: [] },
+      { name: 'tank', alloc: m.talents, bar: [] },
+    ];
+    const again = new Sim({
+      seed: 7,
+      playerClass: 'warrior',
+      autoEquip: false,
+      world: EMPTY_TEST_WORLD,
+    });
+    const pid2 = again.addPlayer('warrior', 'Again', { state });
+    expect(again.players.get(pid2)?.loadouts.map((s) => s.name)).toEqual(['Tank', 'tank (2)']);
+  });
+
+  it('scrubs abilities a talent migration took away out of a saved layout', () => {
+    const state = {
+      level: 20,
+      talents: { spec: 'arms', rows: {} },
+      loadouts: [
+        {
+          name: 'Old',
+          alloc: { spec: 'arms', rows: {} },
+          bar: [],
+          layout: {
+            v: 1,
+            forms: {
+              normal: {
+                bar: [
+                  { type: 'ability', id: 'not_a_real_ability' },
+                  { type: 'item', id: 'minor_healing_potion' },
+                ],
+              },
+            },
+          },
+        },
+      ],
+      activeLoadout: 0,
+      contentRevision: 0,
+    } as unknown as Parameters<typeof migrateCharacterTalentsV2>[1];
+    const migrated = migrateCharacterTalentsV2('warrior', state);
+    expect(migrated.loadouts?.[0].layout?.forms.normal?.bar).toEqual([
+      null,
+      { type: 'item', id: 'minor_healing_potion' },
+    ]);
   });
 });

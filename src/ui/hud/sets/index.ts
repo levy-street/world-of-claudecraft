@@ -4,7 +4,8 @@
 
 export { type SetActionBar, SetController, type SetControllerDeps } from './set_controller';
 export { SET_PREFS_PREFIX, SetDevicePrefs, type SetPrefSource } from './set_device_prefs';
-export { SetsPanel, type SetsPanelDeps } from './sets_panel';
+export { filterSetLayout, layoutToWrite, setLayoutFromCapture } from './set_layout_core';
+export { SetsPanel, type SetsPanelDeps } from './sets_tab';
 
 import type { SetPrefSource } from './set_device_prefs';
 
@@ -26,4 +27,21 @@ export function setPrefSources(
     });
   }
   return out;
+}
+
+/** The key-binding source: reloading the bindings also repaints every label that
+ *  shows a key (side buttons, an open options window), which only the HUD can do. */
+export function keybindPrefSource(
+  keybinds: { readonly storageKey: string; reload(): void },
+  refreshLabels: () => void,
+): { storageKey: string; reload(): void } {
+  return {
+    get storageKey() {
+      return keybinds.storageKey;
+    },
+    reload: () => {
+      keybinds.reload();
+      refreshLabels();
+    },
+  };
 }

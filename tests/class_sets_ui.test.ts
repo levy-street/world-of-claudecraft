@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { SavedLoadout, TalentAllocation } from '../src/sim/content/talents';
 import { itemCopyPin } from '../src/sim/item_copy_ref';
 import { buildBagGearSetIndex, setNamesFor } from '../src/ui/bag_gear_sets_core';
+import { setPrefSources } from '../src/ui/hud/sets';
 import { gearResultLines, resolveSetCommand } from '../src/ui/hud/sets/set_command_core';
 import { SetController, type SetControllerDeps } from '../src/ui/hud/sets/set_controller';
 import { SetDevicePrefs } from '../src/ui/hud/sets/set_device_prefs';
@@ -183,6 +184,7 @@ function controller(sets: SavedLoadout[]) {
   const prefs = { capture: vi.fn(), apply: vi.fn(), rename: vi.fn(), remove: vi.fn() };
   const errors: string[] = [];
   let now = 0;
+  let spectating = false;
   const deps: SetControllerDeps = {
     world: () => world as unknown as ReturnType<SetControllerDeps['world']>,
     actionBar: () => bar,
@@ -193,6 +195,7 @@ function controller(sets: SavedLoadout[]) {
     showError: (text) => errors.push(text),
     changed: vi.fn(),
     now: () => now,
+    spectating: () => spectating,
   };
   return {
     sets: new SetController(deps),
@@ -202,6 +205,9 @@ function controller(sets: SavedLoadout[]) {
     errors,
     advance: (ms: number) => {
       now += ms;
+    },
+    setSpectating: (on: boolean) => {
+      spectating = on;
     },
   };
 }
@@ -270,7 +276,7 @@ describe('SetController', () => {
       set('PvP', { gear: { helmet: piece } }),
     ]);
     const html = sets.tagLineHtml('iron_helm', undefined);
-    expect(html).toContain('Tank, PvP');
+    expect(html).toContain('Tank and PvP');
     expect(sets.tagLineHtml('other_helm', undefined)).toBe('');
   });
 });
@@ -304,5 +310,62 @@ describe('sets_panel_view', () => {
     ]);
     expect(view.canAdd).toBe(true);
     expect(buildSetsPanelView('warrior', [set('A')], -1, 1).canAdd).toBe(false);
+  });
+});
+
+describe('review follow-ups: the client half', () => {
+  it('words each missing-piece reason with its own line', () => {
+    const base = {
+      type: 'loadoutGearResult' as const,
+      pid: 1,
+      equipped: 0,
+      alreadyWorn: 0,
+      notHeld: 0,
+      copyGone: 0,
+      takenByOtherSlot: 0,
+    };
+    expect(gearResultLines({ ...base, notHeld: 2 }).map((l) => l.key)).toEqual([
+      'hudChrome.talents.gearNotHeld',
+    ]);
+    expect(gearResultLines({ ...base, copyGone: 1 }).map((l) => l.key)).toEqual([
+      'hudChrome.talents.gearCopyGone',
+    ]);
+    expect(gearResultLines({ ...base, takenByOtherSlot: 1 }).map((l) => l.key)).toEqual([
+      'hudChrome.talents.gearTakenByOtherSlot',
+    ]);
+  });
+
+  it('installs the confirmed record for the index the server applied, and persists the bar', () => {
+    const { sets, bar } = controller([set('Tank'), set('DPS')]);
+    sets.apply(0);
+    // The server applied set 1 (another tab of this character asked for it).
+    sets.onEvent({ type: 'setApplied', pid: 1, index: 1 });
+    expect(bar.applyLoadout).toHaveBeenCalledWith(set('DPS').bar, ARMS);
+  });
+
+  it('installs nothing while spectating another character', () => {
+    const { sets, bar, prefs, setSpectating } = controller([set('Tank')]);
+    setSpectating(true);
+    sets.onEvent({ type: 'setApplied', pid: 2, index: 0 });
+    expect(bar.applyLoadout).not.toHaveBeenCalled();
+    expect(prefs.apply).not.toHaveBeenCalled();
+  });
+
+  it('names the taken set in the rename refusal', () => {
+    const { sets, errors } = controller([set('Tank'), set('DPS')]);
+    sets.rename(0, 'dps');
+    expect(errors[0]).toContain('dps');
+  });
+
+  it('routes a device-pref owner to reloadFromStorage when it has one', () => {
+    const owner = { storageKey: 'k', reload: vi.fn(), reloadFromStorage: vi.fn() };
+    const plain = { storageKey: 'p', reload: vi.fn() };
+    const [a, b] = setPrefSources(owner, null, plain);
+    a.reload();
+    b.reload();
+    expect(owner.reloadFromStorage).toHaveBeenCalledOnce();
+    expect(owner.reload).not.toHaveBeenCalled();
+    expect(plain.reload).toHaveBeenCalledOnce();
+    expect([a.storageKey(), b.storageKey()]).toEqual(['k', 'p']);
   });
 });

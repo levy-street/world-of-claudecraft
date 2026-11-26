@@ -169,6 +169,7 @@ export class AuraOverlayController {
     this.knownIds = [];
     this.watchlistDirty = true;
     this.syncLoadout();
+    if (this.placement) this.refreshPlacement();
   }
 
   private syncLoadout(): void {

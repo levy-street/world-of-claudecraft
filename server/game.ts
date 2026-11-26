@@ -434,6 +434,7 @@ import { runPeriodicSaveFlush } from './periodic_save_flush';
 import * as presence from './presence_privacy';
 import { decodeReferralAction } from './referral_command';
 import { ReferralGameAdapter } from './referral_game_adapter';
+import { SetWriteThrottle } from './set_write_throttle';
 import { VaultGameServices, type VaultMailSaveCapture } from './vault_game_services';
 import { dispatchVehicleCommand } from './vehicle_command_wire';
 import { dispatchWeeklyRewardCommand } from './weekly_reward_open';
@@ -1613,6 +1614,8 @@ export class GameServer {
   private restartCountdownStartedAt: number | null = null;
   private readonly restartCountdownTimers: NodeJS.Timeout[] = [];
   private readonly startedAt = Date.now();
+  // Saved-set writes get their own small budget (server/set_write_throttle.ts).
+  private readonly setWrites = new SetWriteThrottle();
   private peakOnline = 0;
   private tickMsAvg = 0;
   // Achieved sim ticks per wall-clock second. The cost metrics above go blind
@@ -7330,12 +7333,15 @@ export class GameServer {
       case 'saveLoadout':
       case 'saveSet': {
         const request = parseSaveSetRequest(msg);
-        if (request) sim.saveSet(request, pid);
+        if (request && this.setWrites.allow(session, receivedAtMs / 1000))
+          sim.saveSet(request, pid);
         break;
       }
       case 'renameLoadout': {
         const index = parseTalentLoadoutIndex(msg.index);
-        if (index !== null && typeof msg.name === 'string') sim.renameLoadout(index, msg.name, pid);
+        if (index === null || typeof msg.name !== 'string') break;
+        if (this.setWrites.allow(session, receivedAtMs / 1000))
+          sim.renameLoadout(index, msg.name, pid);
         break;
       }
       case 'switchLoadout': {

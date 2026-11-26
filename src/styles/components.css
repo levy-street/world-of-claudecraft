@@ -2028,7 +2028,7 @@
   #char-window .char-tab-panel {
     padding-right: var(--spacing-xs);
   }
-  /* Saved sets (src/ui/hud/sets/sets_panel.ts): the Sets tab's rail beside the
+  /* Saved sets (src/ui/hud/sets/sets_tab.ts): the Sets tab's rail beside the
      paperdoll, one row per set with its spec, piece count and actions. */
   #char-window .char-sets {
     display: flex;
@@ -2089,6 +2089,10 @@
   }
   #char-window .char-set-btn {
     min-height: 28px;
+  }
+  body.mobile-touch #char-window .char-set-btn {
+    min-height: 40px;
+    min-width: 40px;
   }
   #char-window .char-set-del {
     margin-left: auto;

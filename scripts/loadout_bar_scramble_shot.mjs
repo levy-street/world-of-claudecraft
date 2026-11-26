@@ -106,7 +106,8 @@ const setup = await page.evaluate(() => {
   sim.switchLoadout(idx);
   // Reach past the private TS modifier (erased at runtime) to call the same
   // method the Talents window dropdown handler calls.
-  hud.applyLoadoutBar(lo.bar, lo.alloc);
+  hud.actionBarController.applyLoadout(lo.bar, lo.alloc);
+  hud.saveSlotMap();
 
   hud.toggleTalents();
   return {

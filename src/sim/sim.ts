@@ -5818,8 +5818,8 @@ export class Sim {
 
   // -------------------------------------------------------------------------
   // Talents & Specializations (server-authoritative). The application layer
-  // (validate -> bake the flat TalentModifiers struct -> manage specs + the named
-  // loadouts) lives in progression/talents.ts (G1a). These stay here as thin wrappers
+  // (validate -> bake the flat TalentModifiers struct -> manage specs) lives in
+  // progression/talents.ts (G1a); saved sets live in progression/class_sets.ts. These stay here as thin wrappers
   // that delegate into the module via this.ctx, so the IWorld / server-command surface
   // (sim.applyTalents(...) etc.) is unchanged. recomputeTalents (the SOLE tree walk),
   // talentLockReason, and sanitizeTalentAllocation are module-internal there. The

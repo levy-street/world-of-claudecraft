@@ -104,7 +104,8 @@ const result = await page.evaluate(() => {
   sim.applyTalents({ spec: 'enhancement', rows: {} });
   const lo = sim.loadouts[restoIdx];
   sim.switchLoadout(restoIdx);
-  hud.applyLoadoutBar(lo.bar, lo.alloc);
+  hud.actionBarController.applyLoadout(lo.bar, lo.alloc);
+  hud.saveSlotMap();
 
   const slot0 = hud.actionBarController.actionForSlot(0);
   const displayAbility = hud.abilityForSlot(0);

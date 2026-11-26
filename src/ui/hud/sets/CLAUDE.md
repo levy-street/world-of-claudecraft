@@ -12,7 +12,7 @@ worn gear, the action-bar layout, and the pet stance. This directory is the CLIE
 | Action-bar capture and install | `set_layout_core.ts` + `ActionBarController.captureSetLayout` / `applySetLayout` | The bar is client presentation state (`src/world_api/action_bar.ts`) |
 | Key bindings, cooldown manager, aura overlays | `set_device_prefs.ts` | Already device-local; a set snapshots them where they live |
 | Save / apply / rename / delete / `/set` | `set_controller.ts` | The one path the Sets tab, the talents window and chat share |
-| Sets tab on the character sheet | `sets_panel.ts` (painter) + `sets_panel_view.ts` (pure rows) | |
+| Sets tab on the character sheet | `sets_tab.ts` (painter) + `sets_panel_view.ts` (pure rows) | |
 | Set tag on gear tooltips | `SetController.tagLineHtml` over `src/ui/bag_gear_sets_core.ts` | Same matching rule as the swap and the bag Favorites headings |
 
 ## Rules
