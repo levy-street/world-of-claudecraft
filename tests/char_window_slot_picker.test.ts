@@ -49,6 +49,7 @@ function harness(
     endUnequipDrag: vi.fn(),
     renderPreview: vi.fn(),
     renderSkinPicker: vi.fn(),
+    setsPanel: { html: () => '', wire: vi.fn() },
     openPlayerCard: vi.fn(),
     openPrestige: vi.fn(),
     openDeeds: vi.fn(),

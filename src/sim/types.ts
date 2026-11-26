@@ -10704,6 +10704,14 @@ export type SimEvent = { pid?: number } & (
       blocked?: number;
     }
   | {
+      /** A saved set was applied (src/sim/progression/class_sets.ts). The
+       *  client installs the set's bar and device prefs on this, so a refused
+       *  apply (in combat, an arena match) never changes the bar. */
+      type: 'setApplied';
+      pid: number;
+      index: number;
+    }
+  | {
       type: 'salvageResult';
       ok: boolean;
       itemId: string;

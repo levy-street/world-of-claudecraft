@@ -9671,6 +9671,11 @@
     color: var(--color-text-muted);
     font-size: 11px;
   }
+  /* The saved-set tag on a gear tooltip ("Sets: Tank, PvP"), in the set gold
+     the character sheet's Sets tab uses for set names. */
+  #tooltip .tt-set-tag {
+    color: var(--gold);
+  }
   #tooltip .tt-masterwork-seal,
   #tooltip .tt-makers-mark {
     display: flex;

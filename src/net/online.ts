@@ -68,6 +68,7 @@ import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import type { PerfectingSwapRequest } from '../sim/professions/perfecting_swap';
 import type { TownFocusPendingView } from '../sim/professions/town_focus_pending';
 import { emptyCraftSkills } from '../sim/professions/wheel';
+import type { SaveSetRequest } from '../sim/progression/class_sets';
 import { isResting } from '../sim/progression/xp';
 import {
   accountReliquaryOwnershipOpts,
@@ -5270,19 +5271,11 @@ export class ClientWorld extends ReconWireState implements IWorld {
   selectTalentRow(level: TalentRowLevel, optionId: string | null): void {
     this.cmd({ cmd: 'selectTalentRow', level, optionId });
   }
-  saveLoadout(
-    name: string,
-    bar: (string | null)[],
-    alloc?: TalentAllocation,
-    captureGear?: boolean,
-  ): void {
-    // `captureGear` rides only when true, the craftItem `commission` idiom: an
-    // ordinary talent-only save sends a byte-identical message to before.
-    if (captureGear === true) {
-      this.cmd({ cmd: 'saveLoadout', name, bar, alloc, captureGear: true });
-    } else {
-      this.cmd({ cmd: 'saveLoadout', name, bar, alloc });
-    }
+  saveSet(request: SaveSetRequest): void {
+    this.cmd({ cmd: 'saveSet', ...request });
+  }
+  renameLoadout(index: number, name: string): void {
+    this.cmd({ cmd: 'renameLoadout', index, name });
   }
   switchLoadout(index: number): void {
     this.cmd({ cmd: 'switchLoadout', index });

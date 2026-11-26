@@ -282,6 +282,17 @@ export class AuraOverlayConfigStore {
     this.configs = this.load();
   }
 
+  /** The localStorage key this store reads and writes (a saved set's device prefs
+   *  snapshot it, src/ui/hud/sets/set_device_prefs.ts). */
+  get storageKey(): string {
+    return this.key;
+  }
+
+  /** Re-read the stored configs, after a saved set wrote them back. */
+  reload(): void {
+    this.configs = this.load();
+  }
+
   private load(): StoredConfigs {
     const fresh = (): StoredConfigs => {
       const next: StoredConfigs = { __layoutVersion: LAYOUT_VERSION };

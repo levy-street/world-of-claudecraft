@@ -79,6 +79,7 @@ const SLOT_EMPTY_BORDER_COLOR = 'var(--color-slot-empty-border)';
 
 const CHARACTER_SIDEBAR_LABEL_KEYS: Record<CharacterSidebarTab, TranslationKey> = {
   stats: 'hudChrome.charSidebar.character',
+  sets: 'hudChrome.charSidebar.sets',
   progression: 'hudChrome.charSidebar.progression',
   skills: 'hudChrome.charSidebar.professions',
   reputation: 'hudChrome.charSidebar.reputation',
@@ -165,6 +166,8 @@ export interface CharWindowDeps extends Omit<PainterHostPresentation, 'itemToolt
   renderPreview(): void;
   /** Paint the cosmetic skin picker into the skin row (HUD-owned cosmetics). */
   renderSkinPicker(): void;
+  /** The Sets tab's rail beside the paperdoll (src/ui/hud/sets/sets_panel.ts). */
+  setsPanel: { html(): string; wire(root: HTMLElement): void };
   openPlayerCard(): void;
   openPrestige(): void;
   /** Open the Book of Deeds (the active-title line's button). */
@@ -256,6 +259,14 @@ export class CharWindow {
     if (this.isOpen) this.render();
   }
 
+  /** Open the sheet on `tab` (the talents window's Manage sets entry), or switch
+   *  an open sheet to it. */
+  openTab(tab: CharacterSidebarTab): void {
+    this.sidebarTab = tab;
+    if (this.isOpen) this.render();
+    else this.toggle();
+  }
+
   /** The title chip carries the player's own COMPOSED face, and that portrait
    *  is captured off the frame that asks for it: a miss paints the class crest,
    *  so the open sheet rebuilds once the real headshot lands. hydratePortraits
@@ -342,6 +353,9 @@ export class CharWindow {
     html += '<div class="char-sheet">';
     if (sidebar.selected === 'stats') {
       html += `<div class="char-body char-body--sheet">${paperdoll}<aside id="char-sidebar-panel" class="char-sidebar-panel char-stats-rail" role="tabpanel" tabindex="0" ${panelLabel}>${this.statsRailHtml(world)}</aside></div><div class="char-attr-row stat-panel attrs-tiles">${this.attributeTilesHtml()}</div>`;
+    } else if (sidebar.selected === 'sets') {
+      // Sets keep the paperdoll in view: a set is what you are wearing.
+      html += `<div class="char-body char-body--sheet">${paperdoll}<aside id="char-sidebar-panel" class="char-sidebar-panel char-stats-rail char-sets-rail" role="tabpanel" tabindex="0" ${panelLabel}>${this.deps.setsPanel.html()}</aside></div>`;
     } else {
       html += `<div class="char-body char-body--tab"><div id="char-sidebar-panel" class="char-sidebar-panel char-tab-panel" role="tabpanel" tabindex="0" ${panelLabel}>${this.sidebarHtml(world, sidebar.selected)}</div></div>`;
     }
@@ -362,6 +376,7 @@ export class CharWindow {
     )}<div class="pc-share-row"><button type="button" class="btn ui-btn char-cosmetics-btn" data-act="open-cosmetics">${esc(t('hudChrome.cosmetics.title'))}</button><button type="button" class="pc-share-btn ui-btn ui-btn--red" data-act="share-card">${SHARE_GLYPH}<span>${esc(t('playerCard.shareButton'))}</span></button></div></footer></div>`;
     el.innerHTML = html;
     hydratePortraits(el);
+    if (sidebar.selected === 'sets') this.deps.setsPanel.wire(el);
     wireTabStrip(el, 'char-sidebar-tab', (id, focusFollow) => {
       this.sidebarTab = buildCharacterSidebarView(id).selected;
       this.render();

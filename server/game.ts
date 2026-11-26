@@ -65,6 +65,7 @@ import { MAX_CHAT_MESSAGE_LEN, Sim } from '../src/sim/sim';
 import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
+  parseSaveSetRequest,
   parseTalentAllocation,
   parseTalentLoadoutIndex,
   parseTalentOptionId,
@@ -7326,31 +7327,15 @@ export class GameServer {
         if (level !== null && optionId !== undefined) sim.selectTalentRow(level, optionId, pid);
         break;
       }
-      case 'saveLoadout': {
-        const hasAlloc = Object.hasOwn(msg, 'alloc');
-        // Strict === true, never a truthy coerce: an absent or malformed field must
-        // read as "do not capture", so a crafted frame cannot opt a player in.
-        const captureGear = msg.captureGear === true;
-        if (hasAlloc) {
-          const alloc = parseTalentAllocation(msg.alloc);
-          if (typeof msg.name === 'string' && alloc) {
-            sim.saveLoadout(
-              msg.name,
-              Array.isArray(msg.bar) ? msg.bar : [],
-              pid,
-              alloc,
-              captureGear,
-            );
-          }
-        } else if (typeof msg.name === 'string') {
-          sim.saveLoadout(
-            msg.name,
-            Array.isArray(msg.bar) ? msg.bar : [],
-            pid,
-            undefined,
-            captureGear,
-          );
-        }
+      case 'saveLoadout':
+      case 'saveSet': {
+        const request = parseSaveSetRequest(msg);
+        if (request) sim.saveSet(request, pid);
+        break;
+      }
+      case 'renameLoadout': {
+        const index = parseTalentLoadoutIndex(msg.index);
+        if (index !== null && typeof msg.name === 'string') sim.renameLoadout(index, msg.name, pid);
         break;
       }
       case 'switchLoadout': {

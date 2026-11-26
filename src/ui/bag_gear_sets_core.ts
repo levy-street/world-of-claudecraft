@@ -5,17 +5,23 @@
 // than inventing a second tagging system, the Favorites tab reads those sets
 // back and shows each one as a sub-heading over the bag copies it names.
 //
-// MATCHING IS THE SWAP'S OWN RULE. A copy belongs to a set exactly when its id
-// AND its itemCopyPin equal a saved piece, the test planGearSwap runs to decide
-// what a swap would equip. So the copy listed under "Tank set" is the copy the
-// swap would put on, never an id-mate that happens to share a name (an
-// enchanted piece and a plain duplicate stay apart).
+// MATCHING IS THE SWAP'S OWN RULE (savedPieceMatches, src/sim/loadout_gear.ts):
+// a tracked copy belongs to a set when its guid equals the saved piece's guid
+// (so an enchant applied after saving keeps it in the set), any other copy when
+// its id AND itemCopyPin equal the saved piece. So the copy listed under "Tank
+// set" is the copy the swap would put on, never an id-mate that happens to share
+// a name (an enchanted piece and a plain duplicate stay apart).
+//
+// The same index is the set TAG every gear tooltip shows ("Sets: Tank, PvP"),
+// for a bag copy and for a worn one (setsForWorn), so a tag can never disagree
+// with what a swap would equip.
 //
 // DOM/Three-free (registered in tests/architecture.test.ts UI_PURE_CORES).
 
 import type { SavedLoadout } from '../sim/content/talents';
 import { itemCopyPin } from '../sim/item_copy_ref';
-import type { InvSlot } from '../sim/types';
+import { wornAsBagSlot } from '../sim/loadout_gear';
+import type { InvSlot, ItemInstancePayload } from '../sim/types';
 
 /** One loadout that captured a gear set, in loadout order. */
 export interface BagGearSet {
@@ -30,12 +36,24 @@ export interface BagGearSetIndex {
   sets: readonly BagGearSet[];
   /** Indices into `sets` of every set naming this bag copy (empty when none). */
   setsFor(slot: InvSlot): readonly number[];
+  /** The same, for a copy worn on the paperdoll (its payload in worn shape). */
+  setsForWorn(itemId: string, payload: ItemInstancePayload | undefined): readonly number[];
 }
 
 const NO_SETS: readonly number[] = [];
 
 function pieceKey(itemId: string, pin: string): string {
   return `${itemId}\u0000${pin}`;
+}
+
+function guidKey(itemId: string, guid: string): string {
+  return `${itemId}\u0000guid\u0000${guid}`;
+}
+
+function addSet(map: Map<string, number[]>, key: string, setIndex: number): void {
+  const list = map.get(key);
+  if (!list) map.set(key, [setIndex]);
+  else if (list[list.length - 1] !== setIndex) list.push(setIndex);
 }
 
 /** Build the lookup from the loadout list. Loadouts without a captured set are
@@ -55,18 +73,23 @@ export function buildBagGearSetIndex(loadouts: readonly SavedLoadout[]): BagGear
     const setIndex = sets.length;
     sets.push({ loadoutIndex, name: loadout.name });
     for (const piece of pieces) {
-      const key = pieceKey(piece.itemId, piece.pin);
-      const list = byKey.get(key);
-      if (!list) byKey.set(key, [setIndex]);
-      else if (list[list.length - 1] !== setIndex) list.push(setIndex);
+      if (piece.guid) addSet(byKey, guidKey(piece.itemId, piece.guid), setIndex);
+      else addSet(byKey, pieceKey(piece.itemId, piece.pin), setIndex);
     }
   });
+  const setsFor = (slot: InvSlot): readonly number[] => {
+    if (byKey.size === 0) return NO_SETS;
+    const guid = slot.instance?.guid;
+    const byGuid = guid ? byKey.get(guidKey(slot.itemId, guid)) : undefined;
+    const byPin = byKey.get(pieceKey(slot.itemId, itemCopyPin(slot)));
+    if (!byGuid) return byPin ?? NO_SETS;
+    if (!byPin) return byGuid;
+    return [...new Set([...byGuid, ...byPin])].sort((a, b) => a - b);
+  };
   return {
     sets,
-    setsFor(slot) {
-      if (byKey.size === 0) return NO_SETS;
-      return byKey.get(pieceKey(slot.itemId, itemCopyPin(slot))) ?? NO_SETS;
-    },
+    setsFor,
+    setsForWorn: (itemId, payload) => setsFor(wornAsBagSlot(itemId, payload)),
   };
 }
 
@@ -74,4 +97,10 @@ export function buildBagGearSetIndex(loadouts: readonly SavedLoadout[]): BagGear
 export const EMPTY_BAG_GEAR_SET_INDEX: BagGearSetIndex = {
   sets: [],
   setsFor: () => NO_SETS,
+  setsForWorn: () => NO_SETS,
 };
+
+/** The set names a copy carries, in set order, for its tooltip tag line. */
+export function setNamesFor(index: BagGearSetIndex, setIndices: readonly number[]): string[] {
+  return setIndices.map((i) => index.sets[i]?.name).filter((name): name is string => !!name);
+}

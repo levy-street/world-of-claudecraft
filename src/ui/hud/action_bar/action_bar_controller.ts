@@ -16,6 +16,7 @@ import {
 } from '../../../world_api/action_bar';
 import { knownItemDef } from '../../known_item';
 import { isStanceBarAbilityGroup } from '../../stance_bar_view';
+import { filterSetLayout, layoutToWrite, setLayoutFromCapture } from '../sets/set_layout_core';
 import { isActionBarItem } from './action_bar_item_core';
 import { ACTION_BAR_ABILITY_SLOTS } from './action_bar_layout_core';
 import {
@@ -355,6 +356,56 @@ export class ActionBarController {
       known,
       loadoutGrantedAbilityIds(cls, alloc, level),
     );
+  }
+
+  /** The arrangement a saved set captures: the bar in view for the active spec
+   *  plus every form bar, item and pet shortcuts and the Attack slot included.
+   *  The in-memory bar is flushed first so an unsaved edit is captured too. */
+  captureSetLayout(): ActionBarLayout {
+    this.writeActions();
+    this.writeAttackAction();
+    return setLayoutFromCapture(this.captureLayout(this.profile), this.activeSpecState);
+  }
+
+  /** Install a saved set's arrangement for its allocation: its normal bar under the
+   *  target spec's key and its form bars, abilities the target build does not
+   *  grant dropped (set_layout_core.ts). The bar in view swaps in place when it is
+   *  the normal bar; a form bar in view reloads from the keys just written. The
+   *  result uploads like any other edit. */
+  applySetLayout(layout: ActionBarLayout, alloc: TalentAllocation): void {
+    if (this.isSpectating()) return;
+    const cls = this.deps.playerClass;
+    const level = this.deps.playerLevel();
+    const known = loadoutKnownAbilityIds(cls, alloc, level);
+    const filtered = filterSetLayout(layout, known);
+    applyActionBarLayout(
+      this.deps.storage,
+      cls,
+      this.deps.playerName,
+      this.profile,
+      layoutToWrite(filtered, alloc.spec),
+    );
+    const normal = filtered.forms.normal;
+    if (normal && this.activeFormState === 'normal') {
+      const bar: HotbarAction[] = Array.from(
+        { length: ACTION_BAR_ABILITY_SLOTS },
+        (_, i) => (normal.bar[i] ?? null) as HotbarAction,
+      );
+      this.replaceActionsForLoadout(bar, known, loadoutGrantedAbilityIds(cls, alloc, level));
+      if ('attack' in normal) {
+        this.attackActionState = sanitizeHotbarAction(
+          (normal.attack ?? null) as HotbarAction,
+          (id) => known.has(id) || this.isAbilityPlacementAllowed(id),
+        );
+      }
+      this.writeActions();
+      this.writeAttackAction();
+    } else {
+      this.activeSpecState = this.deps.talentSpec();
+      this.reload();
+    }
+    this.persist();
+    this.unsavedChanges = false;
   }
 
   get attackAction(): HotbarAction {

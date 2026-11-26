@@ -69,6 +69,7 @@ const FULL_KEY_PREFIXES = [
   'woc_gamepad_xhb:',
   'woc_aura_overlays:',
   'woc_cooldown_manager:',
+  'woc_set_prefs:',
   'woc_emote_wheel_',
   'woc_deed_watch_',
   'woc_reliquary_pins_',

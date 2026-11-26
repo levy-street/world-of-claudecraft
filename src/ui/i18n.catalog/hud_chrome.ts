@@ -4094,6 +4094,7 @@ export const hudChromeStrings = {
     skills: 'Skills',
     reputation: 'Reputation',
     currencies: 'Currencies',
+    sets: 'Sets',
     // The sheet's bottom tab strip: the paperdoll tab and the skills tab read
     // as Character and Professions there (stats/skills keep their ids).
     character: 'Character',
@@ -4349,6 +4350,51 @@ export const hudChromeStrings = {
     gearNotHeld: "You no longer have {n} of this build's saved pieces.",
     gearCopyGone: '{n} saved pieces were not the copy this build pinned.',
     gearTakenByOtherSlot: '{n} saved pieces need another copy you do not have.',
+    gearBlocked: '{n} saved pieces could not be equipped right now.',
+    // The talents window's build menu entry that opens the character sheet's Sets tab.
+    manageSets: 'Manage sets',
+  },
+  // Saved sets: the character sheet's Sets tab (gear, talents and spec, action
+  // bars, pet stance, key bindings and cooldown/aura layouts in one save), the
+  // set tag on gear tooltips, and the /set chat command's replies. A set name is
+  // the player's own text and is spliced in as {name}.
+  sets: {
+    heading: 'Saved sets',
+    intro:
+      'A set saves your gear, talents and spec, action bars, pet stance, key bindings and cooldown and aura layouts.',
+    chatHint: 'Type /set and a set name in chat to switch sets.',
+    empty: 'No saved sets yet.',
+    newSet: 'New set',
+    defaultName: 'Set {n}',
+    namePrompt: 'Name this set:',
+    saveAs: 'Save set as',
+    save: 'Save',
+    equip: 'Equip',
+    update: 'Update',
+    rename: 'Rename',
+    delete: 'Delete',
+    active: 'Active',
+    pieces: '{n} pieces',
+    summary: '{spec}, {pieces}',
+    equipAria: 'Equip set {name}',
+    updateAria: 'Update set {name} with your current setup',
+    renameAria: 'Rename set {name}',
+    deleteAria: 'Delete set {name}',
+    updateTitle: 'Update set',
+    updateBody: 'Replace "{name}" with your current gear, talents and action bars?',
+    updateConfirm: 'Replace',
+    overwriteTitle: 'Replace set?',
+    overwriteBody: 'A set named "{name}" already exists. Replace it with your current setup?',
+    deleteTitle: 'Delete set',
+    deleteBody: 'Delete the set "{name}"? Your gear and talents stay as they are.',
+    renameTitle: 'Rename set',
+    renamePrompt: 'New name:',
+    nameTaken: 'A set named "{name}" already exists.',
+    limit: 'You can save at most {n} sets.',
+    tagLine: 'Sets: {names}',
+    commandUsage: 'Type /set and a set name. Your sets: {names}',
+    commandNoSets: 'You have no saved sets. Save one on the Sets tab of your character sheet.',
+    commandNotFound: 'You have no set named "{name}".',
   },
   // One-off chat-log tips shown at HUD bootstrap. The /join command tokens stay
   // literal (they are commands); the surrounding prose localizes.

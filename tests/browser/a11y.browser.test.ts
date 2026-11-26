@@ -158,7 +158,6 @@ describe('axe: talents window', () => {
         currentAllocation: () => allocation,
         activeLoadout: () => -1,
         loadouts: () => [],
-        currentBar: () => [],
         captureFocus: () => null,
       }),
     );
@@ -181,7 +180,6 @@ describe('axe: talents window', () => {
           currentAllocation: () => allocation,
           activeLoadout: () => -1,
           loadouts: () => [],
-          currentBar: () => [],
           captureFocus: () => null,
         }),
       );

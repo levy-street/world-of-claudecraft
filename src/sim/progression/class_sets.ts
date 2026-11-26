@@ -272,6 +272,7 @@ export function applyClassSet(ctx: SimContext, index: number, pid?: number): boo
   r.meta.activeLoadout = index;
   markTalentSnapshotDirty(r.meta, revisionBeforeMutation);
   ctx.emit({ type: 'log', pid: r.e.id, text: `Loadout "${set.name}" applied.`, color: '#ffd100' });
+  ctx.emit({ type: 'setApplied', pid: r.e.id, index });
   return true;
 }
 
@@ -293,7 +294,7 @@ export function renameClassSet(
   }
   const clash = findSetIndex(r.meta.loadouts, clean);
   if (clash >= 0 && clash !== index) {
-    ctx.error(r.e.id, `A set named "${clean}" already exists.`);
+    // Silent: the client refuses a taken name before it sends (with its own t() copy), so only a crafted or racing frame lands here.
     return false;
   }
   const revisionBeforeMutation = r.meta.wireRev;
