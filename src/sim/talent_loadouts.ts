@@ -1,3 +1,4 @@
+import { cleanSetName, repairSetPet, sanitizeSetLayout } from './class_set_record';
 import {
   MAX_LOADOUTS,
   repairAllocation,
@@ -49,7 +50,12 @@ function repairGearSet(value: unknown): SavedGearSet | undefined {
     // disagree with what equipping actually allows.
     const def = ITEMS[itemId];
     if (!def || !slotAcceptsItem(def, key)) continue;
-    out[key] = { itemId, pin: typeof piece.pin === 'string' ? piece.pin : '' };
+    const guid = typeof piece.guid === 'string' && piece.guid !== '' ? piece.guid.slice(0, 64) : '';
+    out[key] = {
+      itemId,
+      pin: typeof piece.pin === 'string' ? piece.pin : '',
+      ...(guid ? { guid } : {}),
+    };
     kept++;
   }
   return kept > 0 ? out : undefined;
@@ -83,7 +89,7 @@ export function repairTalentLoadouts(
   for (let rawIndex = 0; rawIndex < source.length; rawIndex++) {
     const raw = recordValue(source[rawIndex]);
     if (!raw) continue;
-    const name = (typeof raw.name === 'string' && raw.name ? raw.name : 'Build').slice(0, 24);
+    const name = cleanSetName(raw.name) || 'Build';
     const repaired: SavedLoadout = {
       name,
       alloc: repairAllocation(cls, raw.alloc, playerLevel),
@@ -95,6 +101,10 @@ export function repairTalentLoadouts(
     // wire payload for every existing loadout.
     const gear = repairGearSet(raw.gear);
     if (gear) repaired.gear = gear;
+    const layout = sanitizeSetLayout(raw.layout);
+    if (layout) repaired.layout = layout;
+    const pet = repairSetPet(raw.pet);
+    if (pet) repaired.pet = pet;
     if (rawIndex === rawActive) activeLoadout = loadouts.length;
     loadouts.push(repaired);
   }

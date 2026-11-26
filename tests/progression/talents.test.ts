@@ -14,15 +14,13 @@ import {
   type TalentAllocation,
   talentPointsAtLevel,
 } from '../../src/sim/content/talents';
+import { applyClassSet, deleteClassSet, saveClassSet } from '../../src/sim/progression/class_sets';
 import {
   applyTalentAllocation,
-  deleteTalentLoadout,
   respecTalents,
-  saveTalentLoadout,
   selectTalentRow,
   setTalentSpec,
   spendTalentPoint,
-  switchTalentLoadout,
   talentPointBudget,
 } from '../../src/sim/progression/talents';
 import { Sim } from '../../src/sim/sim';
@@ -90,12 +88,11 @@ describe('progression/talents: loadouts', () => {
     const { ctx, meta } = setup();
     // Save build A into slot 0 via the positional-alloc overload (the HUD path).
     expect(
-      saveTalentLoadout(
-        ctx,
-        'Arms',
-        ['mortal_strike', 'overpower'],
-        alloc({ spec: 'arms', rows: { 8: 'war_row_die_by_the_sword' } }),
-      ),
+      saveClassSet(ctx, {
+        name: 'Arms',
+        bar: ['mortal_strike', 'overpower'],
+        alloc: alloc({ spec: 'arms', rows: { 8: 'war_row_die_by_the_sword' } }),
+      }),
     ).toBe(0);
     expect(meta.activeLoadout).toBe(0);
     const knownArms = knownIds(meta);
@@ -108,7 +105,7 @@ describe('progression/talents: loadouts', () => {
     expect(knownIds(meta)).not.toEqual(knownArms);
 
     // Switch back to slot 0: the build + known list flip back.
-    expect(switchTalentLoadout(ctx, 0)).toBe(true);
+    expect(applyClassSet(ctx, 0)).toBe(true);
     expect(meta.talents.spec).toBe('arms');
     expect(meta.talents.rows).toEqual({ 8: 'war_row_die_by_the_sword' });
     expect(knownIds(meta)).toEqual(knownArms);
@@ -116,9 +113,9 @@ describe('progression/talents: loadouts', () => {
 
   it('deleteLoadout removes a saved build', () => {
     const { ctx, meta } = setup();
-    expect(saveTalentLoadout(ctx, 'A', [])).toBe(0);
+    expect(saveClassSet(ctx, { name: 'A', bar: [] })).toBe(0);
     expect(meta.loadouts.length).toBe(1);
-    expect(deleteTalentLoadout(ctx, 0)).toBe(true);
+    expect(deleteClassSet(ctx, 0)).toBe(true);
     expect(meta.loadouts.length).toBe(0);
   });
 });

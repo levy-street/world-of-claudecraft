@@ -126,6 +126,8 @@ function migrateLoadouts(
         alloc,
         bar: migrateLoadoutBar(cls, level, alloc, loadout.bar),
         ...(loadout.gear ? { gear: cloneGearSet(loadout.gear) } : {}),
+        ...(loadout.layout ? { layout: loadout.layout } : {}),
+        ...(loadout.pet ? { pet: loadout.pet } : {}),
       };
     }),
   };

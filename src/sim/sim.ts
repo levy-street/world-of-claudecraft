@@ -83,6 +83,7 @@ import { spawnBuiltWorldKeepers } from './built_world_keepers';
 import { campPrivateRng } from './camp_private_rng';
 import { savedCharacterCalendar } from './character_calendar_save';
 import { buildCivicServicePlacements } from './civic_service_placements';
+import { cloneSetRecord } from './class_set_record';
 import * as clueMod from './clue_scrolls';
 import {
   allocRiftCollisionToken,
@@ -339,7 +340,6 @@ import {
   paginateLeaderboard,
 } from './leaderboard_page';
 import { entityLineOfSightClear } from './line_of_sight_elevation';
-import { cloneGearSet } from './loadout_gear';
 import type { Ante, PickAction } from './lockpick';
 import { rebindHeldAwardsOnJoin } from './loot/awarded_loot_hold';
 import { retirePartyTradeOnLoad, retirePartyTradeOnSave } from './loot/bop_trade_persistence';
@@ -647,14 +647,18 @@ import {
   normalizeCraftSkills,
 } from './professions/wheel';
 import {
+  applyClassSet,
+  deleteClassSet,
+  renameClassSet,
+  type SaveSetRequest,
+  saveClassSet,
+} from './progression/class_sets';
+import {
   applyTalentAllocation,
-  deleteTalentLoadout,
   respecTalents,
-  saveTalentLoadout,
   selectTalentRow as selectTalentRowImpl,
   setTalentSpec,
   spendTalentPoint,
-  switchTalentLoadout,
   talentPointBudget,
 } from './progression/talents';
 import { isResting, prestige as prestigeImpl, updateRested } from './progression/xp';
@@ -3946,12 +3950,7 @@ export class Sim {
           }
         : {}),
       talents: cloneAllocation(restore ? restore.talents : meta.talents),
-      loadouts: meta.loadouts.map((l) => ({
-        name: l.name,
-        alloc: cloneAllocation(l.alloc),
-        bar: [...l.bar],
-        ...(l.gear ? { gear: cloneGearSet(l.gear) } : {}),
-      })),
+      loadouts: meta.loadouts.map(cloneSetRecord),
       activeLoadout: meta.activeLoadout,
       raidLockouts: Object.fromEntries(
         [...meta.raidLockouts].filter(([, until]) => until > this.lockoutNowMs()),
@@ -5870,9 +5869,18 @@ export class Sim {
     return this.markTalentDeeds(respecTalents(this.ctx, pid), pid);
   }
 
-  // Save the current build (talents + spec + the given action-bar slot map) as a
-  // named loadout. A same-named loadout is overwritten; otherwise appended up to
-  // MAX_LOADOUTS. Returns the loadout index (-1 on failure).
+  // Saved sets (talents + gear + bar layout + pet stance) live in
+  // progression/class_sets.ts. A successful save commits the staged allocation, and
+  // an apply can newly satisfy a talent deed, so both mark talent deeds on success.
+  saveSet(request: SaveSetRequest, pid?: number): number {
+    const idx = saveClassSet(this.ctx, request, pid);
+    this.markTalentDeeds(idx >= 0, pid);
+    return idx;
+  }
+
+  // The legacy positional save, kept for sim/server/RL callers and older clients:
+  // (name, bar, alloc?, captureGear?) from IWorld, or (name, bar, pid, alloc?,
+  // captureGear?) from a host. The argument types are disjoint, so both resolve.
   saveLoadout(
     name: string,
     bar: (string | null)[],
@@ -5880,11 +5888,6 @@ export class Sim {
     allocOrCapture?: TalentAllocation | boolean,
     captureMaybe = false,
   ): number {
-    // BOTH overloaded positions, because the two caller families disagree on every
-    // slot after `bar`. An IWorld caller passes (alloc?, captureGear?); a
-    // sim/server/RL caller passes (pid, alloc?, captureGear?). So position 3 is
-    // pid-or-alloc and position 4 is alloc-or-captureGear, and all four live call
-    // shapes resolve unambiguously because the types are disjoint.
     const alloc =
       typeof pidOrAlloc === 'object'
         ? pidOrAlloc
@@ -5892,25 +5895,20 @@ export class Sim {
           ? allocOrCapture
           : undefined;
     const captureGear = typeof allocOrCapture === 'boolean' ? allocOrCapture : captureMaybe;
-    const idx = saveTalentLoadout(this.ctx, name, bar, pidOrAlloc, alloc, captureGear);
-    // A successful save applies the staged allocation (the UI's Save flow always
-    // passes it), so mark the talent deeds like the sibling wrappers; -1 is a
-    // rejected save. saveTalentLoadout derives its pid the same way.
     const pid = typeof pidOrAlloc === 'number' ? pidOrAlloc : undefined;
-    this.markTalentDeeds(idx >= 0, pid);
-    return idx;
+    return this.saveSet({ name, bar, alloc, captureGear }, pid);
   }
 
-  // Apply a saved loadout's talents (out of combat). The action bar is restored
-  // client-side from the loadout's stored slot map. Re-validated server-side.
   switchLoadout(index: number, pid?: number): boolean {
-    return this.markTalentDeeds(switchTalentLoadout(this.ctx, index, pid), pid);
+    return this.markTalentDeeds(applyClassSet(this.ctx, index, pid), pid);
+  }
+
+  renameLoadout(index: number, name: string, pid?: number): boolean {
+    return renameClassSet(this.ctx, index, name, pid);
   }
 
   deleteLoadout(index: number, pid?: number): boolean {
-    // Deleting the active loadout auto-applies the next one (talents.ts), which
-    // can newly satisfy a talent deed, so mark on success like switchLoadout.
-    return this.markTalentDeeds(deleteTalentLoadout(this.ctx, index, pid), pid);
+    return deleteClassSet(this.ctx, index, pid);
   }
 
   private threatMod(source: Entity, school: string): number {

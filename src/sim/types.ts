@@ -10698,6 +10698,10 @@ export type SimEvent = { pid?: number } & (
       notHeld: number;
       copyGone: number;
       takenByOtherSlot: number;
+      /** Pieces held but refused by an equip rule (a level requirement, a
+       *  unique-equipped or Masterwrought cap the rest of the set could not clear).
+       *  Optional so a server that predates it still reads as zero. */
+      blocked?: number;
     }
   | {
       type: 'salvageResult';
