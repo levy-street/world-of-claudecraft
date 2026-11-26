@@ -6458,7 +6458,7 @@ export class Hud {
       }
       html += `<div class="tt-sub">${qualityKindHtml}</div>`;
     }
-    html += this.sets.tagLineHtml(item.id, instance);
+    html += this.sets?.tagLineHtml(item.id, instance) ?? '';
     // Weapon type (Sword/Dagger/Mace/...) as its own plain line under the
     // quality/kind line and above the slot/handedness line, classic-style, so a
     // player can tell a dagger from a sword at a glance (rogues need daggers). It
