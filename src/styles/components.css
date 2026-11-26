@@ -2056,6 +2056,7 @@
     list-style: none;
   }
   #char-window .char-set-row {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
@@ -2067,6 +2068,7 @@
     border-color: var(--gold);
   }
   #char-window .char-set-main {
+    padding-right: 32px;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -2094,8 +2096,11 @@
     min-height: 40px;
     min-width: 40px;
   }
+  /* Delete sits in the row's top corner, apart from the actions you use often. */
   #char-window .char-set-del {
-    margin-left: auto;
+    position: absolute;
+    top: var(--spacing-xs);
+    right: var(--spacing-xs);
   }
   /* The Specialization board's mastery line: name in gold, the description in
      the muted note tone, under a hairline like the board title's. */

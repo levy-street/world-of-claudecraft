@@ -5770,6 +5770,102 @@ export const TARGETS = [
     },
   },
   {
+    key: 'char-sets',
+    label: 'Character sheet Sets tab: saved sets beside the paperdoll',
+    when: ['ui/hud/sets/', 'sim/progression/class_sets'],
+    // Lowest preset. Two sets are saved from the real offline sim (one with the
+    // worn gear), then the sheet opens on its Sets tab. On a base without sets the
+    // same recipe opens the talents window's build menu, which is what sets replace.
+    variants: [{ key: 'desktop' }, { key: 'mobile', mobile: true }].map((v) => ({
+      ...v,
+      async beforeLoad(page) {
+        await page.evaluateOnNewDocument(() => {
+          localStorage.setItem('woc_settings', JSON.stringify({ graphicsPreset: 1 }));
+        });
+      },
+    })),
+    async capture(page) {
+      const hasSets = await page.evaluate(() => {
+        const game = window.__game;
+        const sim = game?.sim;
+        if (sim?.saveSet) {
+          sim.saveSet({ name: 'Tank', bar: [], captureGear: true });
+          sim.saveSet({ name: 'PvP Burst', bar: [], captureGear: true });
+        } else {
+          sim?.saveLoadout?.('Tank', [], undefined, true);
+          sim?.saveLoadout?.('PvP Burst', [], undefined, true);
+        }
+        const charWindow = game?.hud?.charWindow;
+        if (charWindow?.openTab) {
+          charWindow.openTab('sets');
+          return true;
+        }
+        game?.hud?.toggleTalents?.();
+        return false;
+      });
+      await wait(900);
+      if (!hasSets) {
+        await page.click('#talents-window [data-act="loadout-menu"]').catch(() => {});
+        await wait(400);
+        return { clip: '#talents-window' };
+      }
+      // On touch the rail stacks under the paperdoll: scroll it into view and
+      // shoot the rail itself.
+      const touch = await page.evaluate(() => {
+        const rail = document.querySelector('#char-window .char-sets-rail');
+        rail?.scrollIntoView({ block: 'end' });
+        return document.body.classList.contains('mobile-touch');
+      });
+      await wait(300);
+      return { clip: touch ? '#char-window .char-sets-rail' : '#char-window' };
+    },
+  },
+  {
+    key: 'set-tag-tooltip',
+    label: 'Gear tooltip naming the saved sets a piece belongs to',
+    when: ['ui/hud/sets/set_controller', 'ui/bag_gear_sets_core'],
+    // Lowest preset. The worn chest is saved into two sets, then the real
+    // paperdoll chest slot is hovered so the shared tooltip paints.
+    variants: [{ key: 'desktop' }].map((v) => ({
+      ...v,
+      async beforeLoad(page) {
+        await page.evaluateOnNewDocument(() => {
+          localStorage.setItem('woc_settings', JSON.stringify({ graphicsPreset: 1 }));
+        });
+      },
+    })),
+    async capture(page) {
+      await page.evaluate(() => {
+        const game = window.__game;
+        const sim = game?.sim;
+        for (const name of ['Tank', 'PvP Burst']) {
+          if (sim?.saveSet) sim.saveSet({ name, bar: [], captureGear: true });
+          else sim?.saveLoadout?.(name, [], undefined, true);
+        }
+        game?.hud?.toggleChar?.();
+      });
+      await wait(900);
+      const slot = (await page.$('#char-window #equip-slot-chest'))
+        ? '#char-window #equip-slot-chest'
+        : '#char-window .equip-slot';
+      await page.hover(slot);
+      await wait(600);
+      const clip = await page.evaluate((sel) => {
+        const rects = [document.querySelector(sel), document.querySelector('#tooltip')]
+          .filter((el) => el && el.getBoundingClientRect().width > 0)
+          .map((el) => el.getBoundingClientRect());
+        if (rects.length === 0) return null;
+        const pad = 8;
+        const x = Math.max(0, Math.min(...rects.map((r) => r.left)) - pad);
+        const y = Math.max(0, Math.min(...rects.map((r) => r.top)) - pad);
+        const r = Math.max(...rects.map((q) => q.right)) + pad;
+        const b = Math.max(...rects.map((q) => q.bottom)) + pad;
+        return { x, y, width: r - x, height: b - y };
+      }, slot);
+      return { clip: clip ?? '#tooltip' };
+    },
+  },
+  {
     key: 'ink-map-picker',
     label: "Cartographer's Ink map picker",
     when: ['ui/hud/treasure/ink_map_picker', 'sim/treasure_vault'],
