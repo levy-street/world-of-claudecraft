@@ -182,6 +182,7 @@ import { clearSpiritmendCurrents, UNLEASH_WEAPON_GUARD_ID } from './shaman_spiri
 import { clearShamanTalentState, onShamanDamageTaken } from './shaman_talents';
 import { elementalTranceManaFromDamage } from './shaman_warspirit';
 import { fallDamageKeepsStealth } from './stealth_fall';
+import { isAutoAttackHit, swingVulnAmp } from './swing_vuln';
 import { onDamageTaken, onShieldConsumed, onSpellCrit, resetProcState } from './talent_procs';
 import { onTrinketDamage } from './trinkets';
 import { emitRainOfFireStop } from './warlock_meteor_events';
@@ -475,6 +476,12 @@ export function dealDamage(
     }
     if (sourceVulnerability > 0) {
       amount = Math.round(amount * (1 + sourceVulnerability));
+    }
+    // A boss's tank-swap stacks (combat/swing_vuln.ts) raise only its own
+    // auto-attack swings on the carrier.
+    if (isAutoAttackHit(ability, school)) {
+      const swing = swingVulnAmp(target.auras, source.id);
+      if (swing > 0) amount = Math.round(amount * (1 + swing));
     }
   }
 

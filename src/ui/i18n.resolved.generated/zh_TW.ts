@@ -4857,7 +4857,8 @@ export const zh_TW: EnTranslations = {
         "collapse": "採石場正在坍塌：每{every}秒，你每層受到{min}到{max}點傷害，且每次增加一層。詛咒石柱碎裂時結束。",
         "memory": "造成的傷害提高{pct}%：重錘議會中倒下同伴的靈魂在其體內燃燒。",
         "fury": "攻擊、施法及其所有技能的速度提高{pct}%，並以全部威力使用倒下同伴的技能。將兩者同時擊殺即可避免。",
-        "pillarLimit": "每根石柱最多只能為{limit}名玩家擋住山岳之怒。躲在後面的人更多時，每人承受衝擊的{share}%。未躲藏者在普通難度受到{min}到{max}點傷害，英雄難度{heroicMin}到{heroicMax}點，傳奇難度{mythicMin}到{mythicMax}點。"
+        "pillarLimit": "每根石柱最多只能為{limit}名玩家擋住山岳之怒。躲在後面的人更多時，每人承受衝擊的{share}%。未躲藏者在普通難度受到{min}到{max}點傷害，英雄難度{heroicMin}到{heroicMax}點，傳奇難度{mythicMin}到{mythicMax}點。",
+        "weight": "重錘守護者的自動攻擊對你造成的傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的重錘之壓都會疊加一層（沒有上限），並將持續時間重置為{seconds}秒。重錘之壓本身的傷害不會提高。達到{swap}層時換坦。"
       },
       "breathGuardian": {
         "intro": "沉睡中：在風暴將它放下之前，無法被攻擊或傷害。",
@@ -4884,8 +4885,8 @@ export const zh_TW: EnTranslations = {
         "blown": "被風箱重擊掀飛：落地之前無法移動。",
         "blowMark": "施法結束時風箱重擊命中你：造成{min}到{max}點自然傷害，並將你徑直向遠離氣息守護者的方向掀飛{yards}碼。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。",
         "blowMarkRuin": "施法結束時風箱重擊命中你：造成{min}到{max}點自然傷害，並將你徑直向遠離氣息守護者的方向掀出崖台。只有瑟薩莉隊長的錨定能讓你站穩。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。",
-        "battered": "你的下一次風箱重擊會將你徑直向遠離氣息守護者的方向掀飛{next}碼（{stacks}層：每層都讓它掀得更遠）。每次命中你的風箱重擊都會疊加一層，並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicRuin}層時的重擊會將你掀出崖台；普通難度下它總會在邊緣前停下。",
-        "thunderLaden": "你受到的自然及其他魔法傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}點自然傷害，疊加一層，並將持續時間重置為{seconds}秒。達到{draw}層起，每道跳躍雷擊也會跳到你身上。達到{swap}層時換坦。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。",
+        "battered": "你的下一次風箱重擊會將你徑直向遠離氣息守護者的方向掀飛{next}碼，它的自動攻擊對你造成的傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的風箱重擊都會疊加一層（沒有上限），並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicRuin}層時的重擊會將你掀出崖台；普通難度下它總會在邊緣前停下。",
+        "thunderLaden": "氣息守護者的自動攻擊對你造成的傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}點自然傷害，疊加一層（沒有上限），並將持續時間重置為{seconds}秒。達到{draw}層起，每道跳躍雷擊也會跳到你身上。達到{swap}層時換坦。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。",
         "stormForm": "撕裂為閃電之軀：戰鬥的風暴後半段，直到氣息守護者倒下。",
         "swell": "每{every}秒，膨脹的風暴對崖台上的所有人造成{min}到{max}點傷害，之前每次脈動使其增強{growth}%：目前已有{stacks}次。英雄和傳奇難度：{heroicMin}到{heroicMax}點傷害，之前每次脈動增強{heroicGrowth}%。"
       },
@@ -4903,7 +4904,7 @@ export const zh_TW: EnTranslations = {
         "rime": "活體霜殼吸收你受到的接下來{left}點治療（共{whole}點）。存在期間你的移動速度降低{slow}%，寒意上升速度變為{normalMult}倍（英雄和傳奇難度為{heroicMult}倍），所以請離開隊伍。在{seconds}秒內用治療將其擊碎即可消失。否則你會立刻被冰霜封住，寒意在{radius}碼內爆發，使所有人獲得{cold}點寒意（英雄和傳奇難度為{heroicCold}點）。普通難度：1名玩家，{normalAbsorb}點。英雄難度：{heroicTargets}名玩家，各{heroicAbsorb}點，爆發後會以新的霜殼跳到最近的另一名玩家身上。傳奇難度：同英雄難度，{mythicTargets}名玩家。",
         "rimePool": "活體霜殼：還需要相當於其最大生命值{pct}%的治療才能擊碎。施加後{seconds}秒內未被擊碎，其將被冰霜封住，寒意在{radius}碼內對所有人爆發。",
         "rimeSlow": "被活體霜殼減速：在霜殼被治療擊碎或爆發前，你的移動速度降低{slow}%，寒意上升速度變為{normalMult}倍（英雄和傳奇難度為{heroicMult}倍）。",
-        "tempered": "淬火打擊已淬鍊你{stacks}次：你的寒意不會低於{floor}，你受到的冰霜傷害提高{pct}%。每次命中你的淬火打擊都會造成{hitMin}到{hitMax}點冰霜傷害（隨層數提高）並疊加一層（每層{cold}點寒意和{per}%冰霜傷害），並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicMax}層會將你的寒意維持在{max}，你會被凍結；普通難度最多{normalMax}層（{normalFloor}點寒意）。"
+        "tempered": "淬火打擊已淬鍊你{stacks}次：你的寒意不會低於{floor}，淬火守護者的自動攻擊對你造成的傷害提高{pct}%。每次命中你的淬火打擊都會造成{hitMin}到{hitMax}點冰霜傷害，並疊加一層（沒有上限；每層{cold}點寒意，自動攻擊傷害提高{per}%），並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicMax}層會將你的寒意維持在{max}，你會被凍結；普通難度下寒意下限最多為{normalFloor}。"
       },
       "forgeFury": {
         "gathering": "熔爐之怒在開戰{minutes}分鐘後到來。此效果結束時，它每{every}秒灼燒戰鬥中的所有人：先是最大生命值的{share}%，然後是{share2}%，第三次灼燒無論有何護盾都會殺死他們。先擊敗首領。僅限英雄和傳奇難度；首領無法受到傷害時它絕不會降臨。",
@@ -5173,6 +5174,7 @@ export const zh_TW: EnTranslations = {
       "physVuln": "受到的物理傷害提高 {pct}%",
       "bleedVuln": "受到的流血傷害提高 {pct}%",
       "sourceVuln": "受到施加此效果的施法者造成的傷害提高 {pct}%",
+      "swingVuln": "施加此效果的施法者的自動攻擊對你造成的傷害提高 {pct}%",
       "spellVuln": "受到的魔法傷害提高 {pct}%",
       "critVuln": "被致命一擊的機率提高 {pct}%",
       "costTax": "技能消耗增加 {pct}%",

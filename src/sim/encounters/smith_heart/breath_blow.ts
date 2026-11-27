@@ -7,16 +7,19 @@
 //                   wind: Nature damage, and a throw straight away from the
 //                   guardian that SLIDES (breath_shove.ts 'knock', the Summit
 //                   own hold aura `blown`, the hop drawn as the Roar's), its length the tier's
-//                   `blowThrow` by the Wind-Battered stacks already on, then
-//                   one stack more (`blowStackSeconds`, refreshed by each blow).
+//                   `blowThrow` by the Wind-Battered stacks already on (a
+//                   fresh tank is thrown too), then one stack more, no limit
+//                   (`blowStackSeconds`, refreshed by each blow): each makes
+//                   the guardian's own auto-attacks land the tier's
+//                   `blowStep` harder on the tank (swing_stack.ts).
 //                   Heroic and Mythic: the fifth blow throws 60 yd, off the
 //                   Cornice from anywhere on it (the void kills): swap at 3.
 //                   Normal: the throw stops `blowLipMargin` in from any lip
 //                   (`blowSafe`): it displaces, never kills.
 //   Thunder Lash    the Storm (50 to 0): the same bar and cadence, a lash of
 //                   lightning at the tank (Nature damage) and a stack of
-//                   Thunder-Laden: more magic damage taken per stack (a
-//                   `spellvuln`; every hit of the Storm is Nature), and from
+//                   Thunder-Laden, no limit: the guardian's own auto-attacks
+//                   land the tier's `thunderStep` harder per stack, and from
 //                   the tier's `thunderDraw` stacks every Leaping Bolt leaps
 //                   on to them after its path (`drawBolts`, called by
 //                   breath_storm.ts landFork: the path itself unchanged).
@@ -40,7 +43,6 @@ import {
   BREATH_TUNING as T,
 } from './breath_ids';
 import {
-  auraOf,
   type BreathScope,
   beginBar,
   dropAura,
@@ -52,6 +54,7 @@ import {
 } from './breath_scope';
 import { type BreathShove, beginShove, clearShoves, stepShoves } from './breath_shove';
 import { warnTankBuster } from './tank_buster';
+import { addSwingStack } from './swing_stack';
 
 /** A body's stacks of `aura` (0 without it). */
 export function stacksOf(p: Pick<Entity, 'auras'>, aura: string): number {
@@ -148,82 +151,35 @@ export function startBlow(s: BreathScope): boolean {
   return true;
 }
 
-/** Add a stack of `aura` to `p` (at most `max`), refreshed for `seconds`;
- *  `vuln` a stack's magic damage taken (0: a plain marker), `info` the
- *  numbers the client reads off it for the stacks it now has. */
-function stack(
-  s: BreathScope,
-  p: Entity,
-  aura: string,
-  name: string,
-  max: number,
-  seconds: number,
-  vuln: number,
-  info: (stacks: number) => { value2: number; value3: number; value?: number },
-): number {
-  const have = auraOf(p, aura);
-  const stacks = Math.min(max, (have ? Math.max(1, have.stacks ?? 1) : 0) + 1);
-  const nums = info(stacks);
-  const value = vuln > 0 ? vuln * stacks : (nums.value ?? 0);
-  if (have) {
-    have.stacks = stacks;
-    have.remaining = seconds;
-    have.duration = seconds;
-    have.value = value;
-    have.value2 = nums.value2;
-    have.value3 = nums.value3;
-    s.ctx.emit({ type: 'aura', targetId: p.id, name, gained: true });
-    return stacks;
-  }
-  s.ctx.applyAura(p, {
-    id: aura,
-    name,
-    kind: vuln > 0 ? 'spellvuln' : 'internal_cd',
-    remaining: seconds,
-    duration: seconds,
-    value,
-    value2: nums.value2,
-    value3: nums.value3,
-    stacks,
-    sourceId: s.boss.id,
-    school: 'nature',
-    undispellable: true,
-  });
-  return stacks;
-}
-
-/** Wind-Battered's stack on `p` (the next throw and the swap ride on it). */
+/** Wind-Battered's stack on `p`: the guardian's swings land harder on them
+ *  (swing_stack.ts), and `value2` the throw the next blow sends them. */
 function batter(s: BreathScope, p: Entity): number {
   const r = s.rules;
-  return stack(
-    s,
-    p,
-    BREATH_AURAS.battered,
-    BREATH_NAMES.battered,
-    r.blowMax,
-    T.blowStackSeconds,
-    0,
-    (k) => ({
-      value: blowThrow(r, k),
-      value2: blowRuinous(r, k) ? 1 : 0,
-      value3: r.blowSwap,
-    }),
-  );
+  const k = stacksOf(p, BREATH_AURAS.battered) + 1;
+  return addSwingStack(s.ctx, p, s.boss, {
+    id: BREATH_AURAS.battered,
+    name: BREATH_NAMES.battered,
+    step: r.blowStep,
+    seconds: T.blowStackSeconds,
+    school: 'nature',
+    value2: blowThrow(r, k),
+    value3: r.blowSwap,
+  });
 }
 
-/** Thunder-Laden's stack on `p`. */
+/** Thunder-Laden's stack on `p`: the guardian's swings land harder on them,
+ *  and `value2` the stacks that draw every Leaping Bolt. */
 function charge(s: BreathScope, p: Entity): number {
   const r = s.rules;
-  return stack(
-    s,
-    p,
-    BREATH_AURAS.thunderLaden,
-    BREATH_NAMES.thunderLaden,
-    r.thunderMax,
-    T.thunderSeconds,
-    r.thunderPct,
-    () => ({ value2: r.thunderDraw, value3: r.thunderSwap }),
-  );
+  return addSwingStack(s.ctx, p, s.boss, {
+    id: BREATH_AURAS.thunderLaden,
+    name: BREATH_NAMES.thunderLaden,
+    step: r.thunderStep,
+    seconds: T.thunderSeconds,
+    school: 'nature',
+    value2: r.thunderDraw,
+    value3: r.thunderSwap,
+  });
 }
 
 /** Bellows Blow lands on the tank: the hit, the throw, the stack. Returns

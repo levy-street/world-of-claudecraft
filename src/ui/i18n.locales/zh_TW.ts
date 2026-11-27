@@ -20054,6 +20054,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.sated': '無法再獲得團隊加速效果',
   'hudChrome.auraEffect.solarReprisal':
     '你的下一次向陽飛盾不消耗法力、無視冷卻時間且傷害提高 {pct}%；恩典之錘無視冷卻時間並為你恢復相當於傷害量 100% 的生命值；或使治癒之光立即施放',
+  'hudChrome.auraEffect.swingVuln': '施加此效果的施法者的自動攻擊對你造成的傷害提高 {pct}%',
   'hudChrome.auraEffect.sourceVuln': '受到施加此效果的施法者造成的傷害提高 {pct}%',
   'hudChrome.auraEffect.spellDamage': '法術傷害提高 {pct}%',
   'hudChrome.auraEffect.spellHaste': '施法速度提高 {pct}%',
@@ -23734,6 +23735,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.council.rushExposed': '受到的傷害提高{pct}%：山岳衝鋒撞碎了詛咒石柱。',
   'hudChrome.auraEffect.council.collapse':
     '採石場正在坍塌：每{every}秒，你每層受到{min}到{max}點傷害，且每次增加一層。詛咒石柱碎裂時結束。',
+  'hudChrome.auraEffect.council.weight':
+    '重錘守護者的自動攻擊對你造成的傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的重錘之壓都會疊加一層（沒有上限），並將持續時間重置為{seconds}秒。重錘之壓本身的傷害不會提高。達到{swap}層時換坦。',
   'hudChrome.auraEffect.council.pillarLimit':
     '每根石柱最多只能為{limit}名玩家擋住山岳之怒。躲在後面的人更多時，每人承受衝擊的{share}%。未躲藏者在普通難度受到{min}到{max}點傷害，英雄難度{heroicMin}到{heroicMax}點，傳奇難度{mythicMin}到{mythicMax}點。',
   'hudChrome.council.say.guardian_rush': '那就站在我的路上吧。群山從不繞行。',
@@ -25438,11 +25441,11 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.blowMarkRuin':
     '施法結束時風箱重擊命中你：造成{min}到{max}點自然傷害，並將你徑直向遠離氣息守護者的方向掀出崖台。只有瑟薩莉隊長的錨定能讓你站穩。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。',
   'hudChrome.auraEffect.breathGuardian.battered':
-    '你的下一次風箱重擊會將你徑直向遠離氣息守護者的方向掀飛{next}碼（{stacks}層：每層都讓它掀得更遠）。每次命中你的風箱重擊都會疊加一層，並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicRuin}層時的重擊會將你掀出崖台；普通難度下它總會在邊緣前停下。',
+    '你的下一次風箱重擊會將你徑直向遠離氣息守護者的方向掀飛{next}碼，它的自動攻擊對你造成的傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的風箱重擊都會疊加一層（沒有上限），並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicRuin}層時的重擊會將你掀出崖台；普通難度下它總會在邊緣前停下。',
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
-    '你受到的自然及其他魔法傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}點自然傷害，疊加一層，並將持續時間重置為{seconds}秒。達到{draw}層起，每道跳躍雷擊也會跳到你身上。達到{swap}層時換坦。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。',
+    '氣息守護者的自動攻擊對你造成的傷害提高{pct}%（{stacks}層，每層{per}%）。每次命中你的雷霆鞭笞造成{min}到{max}點自然傷害，疊加一層（沒有上限），並將持續時間重置為{seconds}秒。達到{draw}層起，每道跳躍雷擊也會跳到你身上。達到{swap}層時換坦。英雄和史詩難度：{heroicMin}到{heroicMax}點傷害。',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '淬火打擊已淬鍊你{stacks}次：你的寒意不會低於{floor}，你受到的冰霜傷害提高{pct}%。每次命中你的淬火打擊都會造成{hitMin}到{hitMax}點冰霜傷害（隨層數提高）並疊加一層（每層{cold}點寒意和{per}%冰霜傷害），並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicMax}層會將你的寒意維持在{max}，你會被凍結；普通難度最多{normalMax}層（{normalFloor}點寒意）。',
+    '淬火打擊已淬鍊你{stacks}次：你的寒意不會低於{floor}，淬火守護者的自動攻擊對你造成的傷害提高{pct}%。每次命中你的淬火打擊都會造成{hitMin}到{hitMax}點冰霜傷害，並疊加一層（沒有上限；每層{cold}點寒意，自動攻擊傷害提高{per}%），並將持續時間重置為{seconds}秒。達到{swap}層時換坦。英雄和史詩難度下，{heroicMax}層會將你的寒意維持在{max}，你會被凍結；普通難度下寒意下限最多為{normalFloor}。',
   'hudChrome.knotAlert.batteredTitle': '風蝕 x{stacks}：換坦！',
   'hudChrome.knotAlert.chargedTitle': '雷霆纏身 x{stacks}：換坦！',
   'hudChrome.knotAlert.ruinTitle': '風箱重擊會把你掀出邊緣！',

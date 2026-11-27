@@ -19334,6 +19334,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.sated': '別のグループ加速効果を受けられない',
   'hudChrome.auraEffect.solarReprisal':
     '次の陽光の円盤はマナを消費せず、クールダウンを無視してダメージが{pct}%増加する。恩寵の槌はクールダウンを無視し、与えたダメージの100%を回復する。または癒やしの光が即時発動になる',
+  'hudChrome.auraEffect.swingVuln':
+    'この効果を付与した術者の自動攻撃から受けるダメージが{pct}%増加する',
   'hudChrome.auraEffect.sourceVuln': 'この効果を付与した術者から受けるダメージが{pct}%増加する',
   'hudChrome.auraEffect.spellDamage': '呪文ダメージが{pct}%増加する',
   'hudChrome.auraEffect.spellHaste': '呪文の詠唱速度が{pct}%上昇する',
@@ -23243,6 +23245,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '受けるダメージが{pct}%増加：山の突進が呪われた柱を砕いた。',
   'hudChrome.auraEffect.council.collapse':
     '採石場が崩落している：{every}秒ごとにスタック1つにつき{min}から{max}のダメージを受け、そのたびにスタックが1つ増える。呪われた柱が砕けると終わる。',
+  'hudChrome.auraEffect.council.weight':
+    '槌の守護者の自動攻撃から受けるダメージが{pct}%増える（{stacks}スタック、1つにつき{per}%）。あなたに当たる槌の重みごとに1スタック増え（上限なし）、効果時間が{seconds}秒に戻る。槌の重みそのもののダメージは増えない。{swap}スタックでタンクを交代しよう。',
   'hudChrome.auraEffect.council.pillarLimit':
     '各柱が山の怒りから守れるのは最大{limit}人まで。それより多く隠れると、全員が爆発の{share}%を受ける。隠れていない者は、ノーマルで{min}から{max}、ヒロイックで{heroicMin}から{heroicMax}、ミシックで{mythicMin}から{mythicMax}のダメージを受ける。',
   'hudChrome.council.say.guardian_rush': 'ならば我が道に立つがいい。山は道を譲らぬ。',
@@ -26797,11 +26801,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.blowMarkRuin':
     '詠唱が終わるとふいごの一撃があなたに当たる：{min}～{max}の自然ダメージを受け、息吹の守護者からまっすぐ岩棚の外へ吹き飛ばされる。踏みとどまれるのはテサリー隊長の錨だけ。ヒロイック・ミシック：{heroicMin}～{heroicMax}のダメージ。',
   'hudChrome.auraEffect.breathGuardian.battered':
-    '次のふいごの一撃は、あなたを息吹の守護者からまっすぐ{next}ヤード吹き飛ばす（{stacks}スタック：1つごとにさらに遠くへ）。あなたに当たるふいごの一撃ごとに1スタック増え、効果時間が{seconds}秒に戻る。{swap}スタックでタンクを交代しよう。ヒロイックとミシックでは{heroicRuin}スタック時の一撃で岩棚の外へ飛ばされる。ノーマルでは必ず縁の手前で止まる。',
+    '次のふいごの一撃は、あなたを息吹の守護者からまっすぐ{next}ヤード吹き飛ばし、守護者の自動攻撃から受けるダメージが{pct}%増える（{stacks}スタック、1つにつき{per}%）。あなたに当たるふいごの一撃ごとに1スタック増え（上限なし）、効果時間が{seconds}秒に戻る。{swap}スタックでタンクを交代しよう。ヒロイックとミシックでは{heroicRuin}スタック時の一撃で岩棚の外へ飛ばされる。ノーマルでは必ず縁の手前で止まる。',
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
-    '受ける自然ダメージとその他の魔法ダメージが{pct}%増える（{stacks}スタック、1つにつき{per}%）。あなたに当たる雷の鞭ごとに{min}～{max}の自然ダメージを受け、1スタック増え、効果時間が{seconds}秒に戻る。{draw}スタック以上では、跳ねる雷撃がすべてあなたにも跳ぶ。{swap}スタックでタンクを交代しよう。ヒロイック・ミシック：{heroicMin}～{heroicMax}のダメージ。',
+    '息吹の守護者の自動攻撃から受けるダメージが{pct}%増える（{stacks}スタック、1つにつき{per}%）。あなたに当たる雷の鞭ごとに{min}～{max}の自然ダメージを受け、1スタック増え（上限なし）、効果時間が{seconds}秒に戻る。{draw}スタック以上では、跳ねる雷撃がすべてあなたにも跳ぶ。{swap}スタックでタンクを交代しよう。ヒロイック・ミシック：{heroicMin}～{heroicMax}のダメージ。',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '焼き入れの一撃に{stacks}回鍛えられた：冷気は{floor}より下がらず、受ける冷気ダメージが{pct}%増える。あなたに当たる焼き入れの一撃ごとに{hitMin}から{hitMax}の冷気ダメージを受け（スタックに応じて増加）、1スタック増え（1つにつき冷気{cold}と冷気ダメージ{per}%）、効果時間が{seconds}秒に戻る。{swap}スタックでタンクを交代しよう。ヒロイックとミシックでは{heroicMax}スタックで冷気が{max}に保たれ、凍りつく。ノーマルは最大{normalMax}スタック（冷気{normalFloor}）。',
+    '焼き入れの一撃に{stacks}回鍛えられた：冷気は{floor}より下がらず、焼き入れの守護者の自動攻撃から受けるダメージが{pct}%増える。あなたに当たる焼き入れの一撃ごとに{hitMin}から{hitMax}の冷気ダメージを受け、1スタック増え（上限なし。1つにつき冷気{cold}、自動攻撃のダメージ{per}%）、効果時間が{seconds}秒に戻る。{swap}スタックでタンクを交代しよう。ヒロイックとミシックでは{heroicMax}スタックで冷気が{max}に保たれ、凍りつく。ノーマルでは冷気の下限は最大{normalFloor}。',
   'hudChrome.knotAlert.batteredTitle': '風に打たれた x{stacks}：タンク交代！',
   'hudChrome.knotAlert.chargedTitle': '雷を帯びた x{stacks}：タンク交代！',
   'hudChrome.knotAlert.ruinTitle': 'ふいごの一撃で縁の外へ飛ばされる！',

@@ -630,6 +630,9 @@ export type AuraKind =
   | 'lockout'
   | 'vulnerability'
   | 'vuln_source'
+  // A boss's stacking tank-swap debuff (combat/swing_vuln.ts): its own auto-
+  // attacks land `value` harder on the carrier; nothing else is amplified.
+  | 'swing_vuln'
   | 'hex'
   | 'tongues'
   | 'cost_tax'

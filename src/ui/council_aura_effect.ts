@@ -7,8 +7,8 @@
 // says its rule instead; Memory of Stone and Grieving Fury say the survivor's
 // share. Every
 // number comes from the council's tuning (src/sim/encounters/smith_heart/
-// council_ids.ts), the same constants the fight reads; Hammer's Weight keeps
-// the generic physical-damage-taken line, which is exactly what it does.
+// council_ids.ts), the same constants the fight reads; Hammer's Weight says
+// its stacks' raise to the Guardian's own swings and the tier's swap count.
 // Pinned by tests/smith_heart_council_ui.test.ts.
 
 import {
@@ -139,6 +139,23 @@ export function councilAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
           mythicMax: wrath(T.wrathMax, 'mythic'),
         },
       };
+    // Hammer's Weight (council_wrath.ts landWeight): the live tier's stacks
+    // ride the aura (`value` the summed raise to her swings, `value3` the
+    // swap count).
+    case COUNCIL_AURAS.weight: {
+      const stacks = Math.max(1, a.stacks ?? 1);
+      const total = a.value ?? COUNCIL_DIFFICULTY.normal.weightStep * stacks;
+      return {
+        key: `${KEY}.weight`,
+        nums: {
+          stacks,
+          pct: pct(total),
+          per: pct(total / stacks),
+          seconds: T.weightSeconds,
+          swap: a.value3 ?? COUNCIL_DIFFICULTY.normal.weightSwap,
+        },
+      };
+    }
     default:
       return null;
   }

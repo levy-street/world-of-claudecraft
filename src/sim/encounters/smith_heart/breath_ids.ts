@@ -367,18 +367,19 @@ export interface BreathDifficultyRules {
   stormHeart: BreathKnotRules | null;
   /** The tank swap (breath_blow.ts). Bellows Blow's throw by the
    *  Wind-Battered stacks the tank already carries (the last entry for any
-   *  more), whether the throw always stops short of the lip (Normal: it
-   *  displaces, never kills), the most stacks, and the count the tanks are
+   *  more; every blow throws, a fresh tank too), whether the throw always
+   *  stops short of the lip (Normal: it displaces, never kills), a stack's
+   *  raise to the guardian's own auto-attacks on the tank (a `swing_vuln`,
+   *  swing_stack.ts: no limit to the stacks), and the count the tanks are
    *  told to swap at (the alert, the bots). */
   blowThrow: readonly number[];
   blowSafe: boolean;
-  blowMax: number;
+  blowStep: number;
   blowSwap: number;
-  /** Thunder Lash: the magic damage each Thunder-Laden stack adds, the most
-   *  stacks, the swap count, and the stacks from which every Leaping Bolt
-   *  leaps to them too. */
-  thunderPct: number;
-  thunderMax: number;
+  /** Thunder Lash: a Thunder-Laden stack's raise to the guardian's own
+   *  auto-attacks on the tank (no limit to the stacks), the swap count, and
+   *  the stacks from which every Leaping Bolt leaps to them too. */
+  thunderStep: number;
   thunderSwap: number;
   thunderDraw: number;
 }
@@ -489,10 +490,9 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     // A swap asked for: the blow displaces, never throws off the Cornice.
     blowThrow: [3, 5, 7, 9, 10, 11],
     blowSafe: true,
-    blowMax: 6,
+    blowStep: 0.6,
     blowSwap: 4,
-    thunderPct: 0.08,
-    thunderMax: 6,
+    thunderStep: 0.6,
     thunderSwap: 4,
     thunderDraw: 4,
   },
@@ -531,10 +531,9 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     // anywhere on it: swap at 3.
     blowThrow: [6, 10, 15, 22, 60],
     blowSafe: false,
-    blowMax: 5,
+    blowStep: 1,
     blowSwap: 3,
-    thunderPct: 0.2,
-    thunderMax: 8,
+    thunderStep: 1,
     thunderSwap: 3,
     thunderDraw: 3,
   },
@@ -573,10 +572,9 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     // anywhere on it: swap at 3.
     blowThrow: [6, 10, 15, 22, 60],
     blowSafe: false,
-    blowMax: 5,
+    blowStep: 1,
     blowSwap: 3,
-    thunderPct: 0.2,
-    thunderMax: 8,
+    thunderStep: 1,
     thunderSwap: 3,
     thunderDraw: 3,
   },

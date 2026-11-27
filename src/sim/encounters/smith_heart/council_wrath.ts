@@ -16,7 +16,10 @@
 //                     is warned), so each landing brings the next Wake due.
 //                     After the 4th Wrath the energy fills much faster.
 //   Hammer's Weight   every 18 s: a 1.5 s bar at the tank, a heavy blow and
-//                     +100 percent physical damage taken for 25 s (swap).
+//                     a stack more (no limit, 45 s after the last): each
+//                     makes the Guardian's own auto-attacks land the tier's
+//                     `weightStep` harder on the tank (swing_stack.ts). The
+//                     tanks swap at the tier's `weightSwap` stacks.
 //   Heir              the Guardian fallen, once his soul reaches her the Seam
 //                     Singer takes the energy where he left it and casts the
 //                     SAME Wrath (Grieving Fury, council_fury.ts: its fill
@@ -55,6 +58,7 @@ import {
 } from './council_scope';
 import { councilSay } from './council_voice';
 import { warnTankBuster } from './tank_buster';
+import { addSwingStack } from './swing_stack';
 
 /** Every member carries the energy bar's frame; only the Wrath's holder's
  *  fills (an empty bar on the others says the stone could take it up). */
@@ -254,16 +258,15 @@ export function landWeight(s: CouncilScope, g: Entity, targetId: number | null):
     COUNCIL_NAMES.weight,
   );
   if (tank.dead) return;
-  s.ctx.applyAura(tank, {
+  // The swap: a stack more, no limit, each raising her own swings on the
+  // tank (swing_stack.ts); the Weight itself, a named blow, never rides it.
+  addSwingStack(s.ctx, tank, g, {
     id: COUNCIL_AURAS.weight,
     name: COUNCIL_NAMES.weight,
-    kind: 'expose',
-    remaining: T.weightSeconds,
-    duration: T.weightSeconds,
-    value: T.weightTaken,
-    sourceId: g.id,
+    step: s.rules.weightStep,
+    seconds: T.weightSeconds,
     school: 'physical',
-    undispellable: true,
+    value3: s.rules.weightSwap,
   });
 }
 

@@ -2,7 +2,8 @@
 // breath_blow.ts; docs/design/raid/smith_heart.md 7.2): Bellows Blow in the
 // Wind (a throw that grows with Wind-Battered: Heroic's fifth goes off the
 // Cornice, Normal's never does), Thunder Lash in the Storm (Thunder-Laden:
-// more magic damage taken, the Leaping Bolt drawn on to it), the stacks
+// the Leaping Bolt drawn on to it), both raising the guardian's own swings on
+// the tank per stack with no limit (swing_stack.ts), the stacks
 // lapsing, the storm spending the Wind's, the anchored keeping their feet,
 // and the guardian's own clock casting both at its tank.
 
@@ -108,7 +109,7 @@ describe('Bellows Blow and Thunder Lash: the rows', () => {
     expect(H).toMatchObject({ blowSafe: false, blowSwap: 3, thunderSwap: 3, thunderDraw: 3 });
     expect(N).toMatchObject({ blowSafe: true, blowSwap: 4, thunderSwap: 4, thunderDraw: 4 });
     expect(blowRuinous(N, 9)).toBe(false);
-    for (const k of ['blowThrow', 'blowSafe', 'blowMax', 'blowSwap', 'thunderPct'] as const)
+    for (const k of ['blowThrow', 'blowSafe', 'blowStep', 'blowSwap', 'thunderStep'] as const)
       expect(BREATH_DIFFICULTY.mythic[k]).toEqual(H[k]);
     // The ruinous throw is longer than the Cornice is wide from its middle.
     expect(blowThrow(H, 4)).toBeGreaterThan(50);
@@ -196,7 +197,8 @@ describe('Bellows Blow: the Wind', () => {
       expect(t.dead).toBe(false);
       expect(inBreathArena(at.x, at.z)).toBe(true);
     }
-    expect(stacksOf(t, BREATH_AURAS.battered)).toBe(BREATH_DIFFICULTY.normal.blowMax);
+    // No limit to the stacks: every blow lays one more.
+    expect(stacksOf(t, BREATH_AURAS.battered)).toBe(8);
   });
 
   it('the anchored keep their feet (the blow still lands and stacks)', () => {
@@ -249,7 +251,7 @@ describe('Thunder Lash: the Storm', () => {
     return f;
   }
 
-  it('the guardian lashes its tank on its clock; each stack adds magic damage taken', () => {
+  it('the guardian lashes its tank on its clock; each stack raises its swings on them', () => {
     const f = storm('heroic');
     const st = f.state();
     if (!st) throw new Error('no fight');
@@ -261,12 +263,14 @@ describe('Thunder Lash: the Storm', () => {
     f.tick(ticks(T.thunderCast) + 2);
     const a = t.auras.find((x) => x.id === BREATH_AURAS.thunderLaden);
     expect(a?.stacks).toBe(1);
-    expect(a?.kind).toBe('spellvuln');
-    expect(a?.value).toBeCloseTo(0.2, 6);
+    expect(a?.kind).toBe('swing_vuln');
+    expect(a?.sourceId).toBe(f.boss().id);
+    const step = BREATH_DIFFICULTY.heroic.thunderStep;
+    expect(a?.value).toBeCloseTo(step, 6);
     const s = scope(f);
     landThunder(s, t.id);
     landThunder(s, t.id);
-    expect(t.auras.find((x) => x.id === BREATH_AURAS.thunderLaden)?.value).toBeCloseTo(0.6, 6);
+    expect(t.auras.find((x) => x.id === BREATH_AURAS.thunderLaden)?.value).toBeCloseTo(3 * step, 6);
     // No throw in the Storm: the Wind's stacks stay away.
     expect(stacksOf(t, BREATH_AURAS.battered)).toBe(0);
   });
@@ -285,13 +289,18 @@ describe('Thunder Lash: the Storm', () => {
     expect(drawBolts(s, [other, t], T.forkMin, T.forkMax)).toEqual([]);
   });
 
-  it('Normal draws later (4) and adds less (8 percent a stack)', () => {
+  it('Normal draws later (4) and its stacks raise the swings less than Heroic', () => {
     const f = storm('normal');
     const s = scope(f);
     const t = tankOf(f);
     const other = f.players.find((p) => p.id !== t.id) as Entity;
     for (let k = 0; k < 3; k++) landThunder(s, t.id);
-    expect(t.auras.find((x) => x.id === BREATH_AURAS.thunderLaden)?.value).toBeCloseTo(0.24, 6);
+    const N = BREATH_DIFFICULTY.normal;
+    expect(N.thunderStep).toBeLessThan(BREATH_DIFFICULTY.heroic.thunderStep);
+    expect(t.auras.find((x) => x.id === BREATH_AURAS.thunderLaden)?.value).toBeCloseTo(
+      3 * N.thunderStep,
+      6,
+    );
     expect(drawBolts(s, [other], T.forkMin, T.forkMax)).toEqual([]);
     landThunder(s, t.id);
     expect(drawBolts(s, [other], T.forkMin, T.forkMax).map((p) => p.id)).toEqual([t.id]);
@@ -320,11 +329,17 @@ describe('The Breath swap: what the tank reads', () => {
     landBlow(s, t0.id);
     const bat = t0.auras.find((a) => a.id === BREATH_AURAS.battered);
     if (!bat) throw new Error('no aura');
-    expect([bat.value, bat.value2, bat.value3]).toEqual([15, 0, 3]);
+    // `value` the raise to its swings, `value2` the next throw, `value3` the swap.
+    const step = BREATH_DIFFICULTY.heroic.blowStep;
+    expect(bat.kind).toBe('swing_vuln');
+    expect(bat.value).toBeCloseTo(2 * step, 6);
+    expect([bat.value2, bat.value3]).toEqual([15, 3]);
     const d = auraEffectDescriptor(bat);
     const text = t(d?.key as never, d?.nums as never);
     expect(text).toContain('Your next Bellows Blow throws you 15 yd');
-    expect(text).toContain('(2 stacks');
+    expect(text).toContain(
+      `its auto-attacks hit you ${Math.round(200 * step)}% harder (${Math.round(100 * step)}% for each of 2 stacks)`,
+    );
     expect(text).toContain(`resets this to ${T.blowStackSeconds} sec`);
     expect(text).toContain('Swap tanks at 3 stacks');
     expect(text).toContain('the blow at 4 stacks throws you off the Cornice');
@@ -344,14 +359,15 @@ describe('The Breath swap: what the tank reads', () => {
     expect(t(ruin?.key as never, ruin?.nums as never)).toContain('off the Cornice');
     const laden = auraEffectDescriptor({
       id: BREATH_AURAS.thunderLaden,
-      kind: 'spellvuln',
-      value: 0.6,
+      kind: 'swing_vuln',
+      value: 6,
       value2: 3,
       value3: 3,
       stacks: 3,
     });
     const lt = t(laden?.key as never, laden?.nums as never);
-    expect(lt).toContain('60% more Nature and other magic damage (20% for each of 3 stacks)');
+    expect(lt).toContain('auto-attacks hit you 600% harder (200% for each of 3 stacks)');
+    expect(lt).not.toContain('magic damage');
     expect(lt).toContain('From 3 stacks, every Leaping Bolt also leaps to you');
     for (const n of ['Bellows Blow', 'Wind-Battered', 'Thunder Lash', 'Thunder-Laden'])
       expect(localizeSimAuraName(n), n).toBe(n);

@@ -388,6 +388,14 @@ export interface CouncilDifficultyRules {
   /** A Rush that hits no pillar sets the Quarry collapsing (mythic) until
    *  the cursed pillar breaks. */
   missCollapse: boolean;
+  /** Hammer's Weight (council_wrath.ts landWeight): each Weight lays a stack
+   *  on the tank, no limit, and every stack makes the Guardian's own auto-
+   *  attacks land `weightStep` harder on it (a `swing_vuln`,
+   *  combat/swing_vuln.ts; the Weight itself and every other hit unchanged).
+   *  The tanks swap at `weightSwap` stacks (the HUD's alert, the bots):
+   *  Heroic and Mythic at fewer, their stacks steeper. */
+  weightStep: number;
+  weightSwap: number;
 }
 
 export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDifficultyRules>> = {
@@ -424,6 +432,8 @@ export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDiffi
     cursedPulseMin: 7,
     cursedPulseMax: 9,
     missCollapse: false,
+    weightStep: 1.2,
+    weightSwap: 3,
   },
   heroic: {
     wakeMarks: 3,
@@ -460,6 +470,8 @@ export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDiffi
     cursedPulseMin: 36,
     cursedPulseMax: 43.2,
     missCollapse: false,
+    weightStep: 2,
+    weightSwap: 2,
   },
   // Everything heroic has, the inheritances stronger, and the souls.
   mythic: {
@@ -491,6 +503,8 @@ export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDiffi
     cursedPulseMin: 48,
     cursedPulseMax: 56,
     missCollapse: true,
+    weightStep: 2,
+    weightSwap: 2,
   },
 };
 
@@ -547,12 +561,13 @@ export const COUNCIL_TUNING = {
   // The tank-damage pass of 2026-11-25 (was 2.2: about 300 on a tank, the
   // dev parses' tank at 60 to 75 percent of a similarly geared normal Crucible tank's damage taken).
   weightMult: 8,
-  weightSeconds: 25,
-  /** Physical damage taken while it holds (+100 percent). */
-  weightTaken: 1,
-  /** The tank swap is due at this many Hammer's Weights (one: the debuff
-   *  itself; the HUD's tank swap alert reads it, tank_swap_ids.ts). */
-  weightSwap: 1,
+  /** Hammer's Weight's stacks last this long after the last Weight (each
+   *  refreshes them). Longer than the Weight's real cadence (the bar waits
+   *  for a free Guardian: about 26 to 42 sec apart in the bot raids), so the
+   *  stacks build on the tank that keeps her and fall off the one that
+   *  swapped out. The step and the swap count are each tier's
+   *  (COUNCIL_DIFFICULTY weightStep, weightSwap). */
+  weightSeconds: 45,
   // Mountain's Rush (the Guardian's charge): its first bar, the time between
   // two, the bar (the mark's warning), the lane's half width, the wind-up
   // (the line is fixed when the bar lands; the Guardian plants and braces

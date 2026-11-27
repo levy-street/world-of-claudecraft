@@ -3,8 +3,9 @@
 // (src/ui/hud/dungeon/tank_swap_alert_view.ts) and its tests read this table;
 // the sim itself never does (each fight applies its own debuff).
 //
-//   Hammer Council           Hammer's Weight (council_wrath.ts): one stack is
-//                            the swap (+100 percent physical damage taken).
+//   Hammer Council           Hammer's Weight (council_wrath.ts): the tier's
+//                            count rides the aura's `value3`
+//                            (COUNCIL_DIFFICULTY weightSwap).
 //   Guardian of the Breath   Wind-Battered in the Wind, Thunder-Laden in the
 //                            Storm (breath_blow.ts): the tier's count rides
 //                            the aura's `value3` (BREATH_DIFFICULTY blowSwap,
@@ -24,7 +25,7 @@
 // Pure data and one pure reader; no rng, no state.
 
 import { BREATH_AURAS } from './breath_ids';
-import { COUNCIL_AURAS, COUNCIL_TUNING } from './council_ids';
+import { COUNCIL_AURAS } from './council_ids';
 import { ELEMENT_TUNING, STRIKE_AURAS } from './final_elements_ids';
 import { HEAT_AURAS, HEAT_TUNING } from './heat_ids';
 import { QUENCH_AURAS } from './quench_ids';
@@ -40,7 +41,7 @@ export interface HeartTankSwap {
 }
 
 export const HEART_TANK_SWAPS: readonly HeartTankSwap[] = [
-  { boss: 'council', auras: [COUNCIL_AURAS.weight], swapAt: COUNCIL_TUNING.weightSwap },
+  { boss: 'council', auras: [COUNCIL_AURAS.weight], swapAt: null },
   { boss: 'breath', auras: [BREATH_AURAS.battered], swapAt: null },
   { boss: 'breath', auras: [BREATH_AURAS.thunderLaden], swapAt: null },
   { boss: 'heat', auras: [HEAT_AURAS.grip], swapAt: HEAT_TUNING.gripSwap },

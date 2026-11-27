@@ -9,6 +9,7 @@ import { COUNCIL_MARK_SPECS, rushLane } from '../src/render/smith_heart_fx/counc
 import {
   COUNCIL_AURAS,
   COUNCIL_CASTS,
+  COUNCIL_DIFFICULTY,
   COUNCIL_NAMES,
   COUNCIL_TUNING as T,
 } from '../src/sim/encounters/smith_heart/council_ids';
@@ -134,9 +135,26 @@ describe('Hammer Council tooltips and names', () => {
       stacks: 2,
     });
     expect(t(mem?.key as never, mem?.nums as never)).toContain('30%');
-    // Hammer's Weight keeps the generic physical line, which is exactly what it does.
-    const weight = auraEffectDescriptor({ id: COUNCIL_AURAS.weight, kind: 'expose', value: 1 });
-    expect(weight?.key).toBe('hudChrome.auraEffect.physVuln');
+    // Hammer's Weight says its stacks' raise to the Guardian's own swings, the
+    // live tier's swap count and the stacks' clock, never a damage-taken line.
+    const weight = auraEffectDescriptor({
+      id: COUNCIL_AURAS.weight,
+      kind: 'swing_vuln',
+      value: 2 * COUNCIL_DIFFICULTY.normal.weightStep,
+      stacks: 2,
+      value3: COUNCIL_DIFFICULTY.normal.weightSwap,
+    });
+    expect(weight?.key).toBe('hudChrome.auraEffect.council.weight');
+    const weightText = t(weight?.key as never, weight?.nums as never);
+    expect(weightText).toContain(
+      `${Math.round(200 * COUNCIL_DIFFICULTY.normal.weightStep)}% harder`,
+    );
+    expect(weightText).toContain(
+      `${Math.round(100 * COUNCIL_DIFFICULTY.normal.weightStep)}% for each of 2`,
+    );
+    expect(weightText).toContain(`${T.weightSeconds} sec`);
+    expect(weightText).toContain(`Swap tanks at ${COUNCIL_DIFFICULTY.normal.weightSwap} stacks`);
+    expect(weightText).not.toMatch(/\{\w+\}|NaN/);
   });
 
   it('every cast bar and damage name has its localized form', () => {

@@ -4857,7 +4857,8 @@ export const tr_TR: EnTranslations = {
         "collapse": "The Quarry is collapsing: every {every} sec you take {min} to {max} damage for each stack, and a stack is added each time. It ends when the Cursed Pillar breaks.",
         "memory": "Deals {pct}% more damage: the soul of its fallen partner in the Hammer Council burns in it.",
         "fury": "Attacks, casts and runs every one of its abilities {pct}% faster, and uses its fallen partner's abilities at full strength. Kill the two together to deny it.",
-        "pillarLimit": "Each pillar shields at most {limit} players from Mountain's Wrath. With more behind it, each of them takes {share}% of the blast. Anyone it finds unhidden takes {min} to {max} damage on Normal, {heroicMin} to {heroicMax} on Heroic and {mythicMin} to {mythicMax} on Mythic."
+        "pillarLimit": "Each pillar shields at most {limit} players from Mountain's Wrath. With more behind it, each of them takes {share}% of the blast. Anyone it finds unhidden takes {min} to {max} damage on Normal, {heroicMin} to {heroicMax} on Heroic and {mythicMin} to {mythicMax} on Mythic.",
+        "weight": "The Guardian of the Hammer's auto-attacks hit you {pct}% harder ({per}% for each of {stacks} stacks). Each Hammer's Weight on you adds a stack, with no limit, and resets this to {seconds} sec. Hammer's Weight itself never hits harder. Swap tanks at {swap} stacks."
       },
       "breathGuardian": {
         "intro": "Dormant: cannot be attacked or harmed until the storm sets it down.",
@@ -4884,8 +4885,8 @@ export const tr_TR: EnTranslations = {
         "blown": "Thrown by Bellows Blow: you cannot move until the throw sets you down.",
         "blowMark": "Bellows Blow strikes you when the cast ends: {min} to {max} Nature damage, and it throws you {yards} yd straight away from the Guardian of the Breath. Heroic and Mythic: {heroicMin} to {heroicMax} damage.",
         "blowMarkRuin": "Bellows Blow strikes you when the cast ends: {min} to {max} Nature damage, and it throws you off the Cornice, straight away from the Guardian of the Breath. Only Captain Thessaly's anchor keeps your feet. Heroic and Mythic: {heroicMin} to {heroicMax} damage.",
-        "battered": "Your next Bellows Blow throws you {next} yd straight away from the Guardian of the Breath ({stacks} stacks: each one throws it further). Each Bellows Blow on you adds a stack and resets this to {seconds} sec. Swap tanks at {swap} stacks. On Heroic and Mythic, the blow at {heroicRuin} stacks throws you off the Cornice; on Normal it always stops short of the edge.",
-        "thunderLaden": "You take {pct}% more Nature and other magic damage ({per}% for each of {stacks} stacks). Each Thunder Lash on you deals {min} to {max} Nature damage, adds a stack and resets this to {seconds} sec. From {draw} stacks, every Leaping Bolt also leaps to you. Swap tanks at {swap} stacks. Heroic and Mythic: {heroicMin} to {heroicMax} damage.",
+        "battered": "Your next Bellows Blow throws you {next} yd straight away from the Guardian of the Breath, and its auto-attacks hit you {pct}% harder ({per}% for each of {stacks} stacks). Each Bellows Blow on you adds a stack, with no limit, and resets this to {seconds} sec. Swap tanks at {swap} stacks. On Heroic and Mythic, the blow at {heroicRuin} stacks throws you off the Cornice; on Normal it always stops short of the edge.",
+        "thunderLaden": "The Guardian of the Breath's auto-attacks hit you {pct}% harder ({per}% for each of {stacks} stacks). Each Thunder Lash on you deals {min} to {max} Nature damage, adds a stack, with no limit, and resets this to {seconds} sec. From {draw} stacks, every Leaping Bolt also leaps to you. Swap tanks at {swap} stacks. Heroic and Mythic: {heroicMin} to {heroicMax} damage.",
         "stormForm": "Torn open into a body of lightning: the Storm half of the fight, until the Guardian of the Breath falls.",
         "swell": "Every {every} sec the swelling storm deals {min} to {max} damage to everyone on the Cornice, {growth}% more for every pulse before it: {stacks} so far. Heroic and Mythic: {heroicMin} to {heroicMax} damage, {heroicGrowth}% more for every pulse before it."
       },
@@ -4903,7 +4904,7 @@ export const tr_TR: EnTranslations = {
         "rime": "Living Rime absorbs the next {left} healing you receive ({whole} in all). While it holds you move {slow}% slower and your cold rises {normalMult} times as fast ({heroicMult} times on Heroic and Mythic), so leave the group. Heal it through within {seconds} sec and it falls away. If not, you are Encased in Rime at once and the cold bursts on everyone within {radius} yd, adding {cold} cold ({heroicCold} on Heroic and Mythic). Normal: {normalAbsorb} on one player. Heroic: {heroicAbsorb} on {heroicTargets} players, and a burst leaps to the nearest other player with a fresh crust. Mythic: as Heroic, on {mythicTargets} players.",
         "rimePool": "Living Rime: {pct}% of their maximum health in healing still to break it. Not healed through within {seconds} sec of landing, they freeze and the cold bursts on everyone within {radius} yd.",
         "rimeSlow": "Slowed by Living Rime: you move {slow}% slower and your cold rises {normalMult} times as fast ({heroicMult} times on Heroic and Mythic) until the crust is healed through or bursts.",
-        "tempered": "Tempering Strike tempered you {stacks} times: your cold cannot fall below {floor}, and you take {pct}% more Frost damage. Each Tempering Strike on you hits for {hitMin} to {hitMax} Frost damage, raised by your stacks, adds a stack ({cold} cold and {per}% Frost damage each) and resets this to {seconds} sec. Swap tanks at {swap} stacks. On Heroic and Mythic, stack {heroicMax} fills your cold to {max} and you freeze solid; Normal stops at {normalMax} stacks ({normalFloor} cold)."
+        "tempered": "Tempering Strike tempered you {stacks} times: your cold cannot fall below {floor}, and the Guardian of the Quench's auto-attacks hit you {pct}% harder. Each Tempering Strike on you hits for {hitMin} to {hitMax} Frost damage, adds a stack, with no limit ({cold} cold and {per}% harder auto-attacks each), and resets this to {seconds} sec. Swap tanks at {swap} stacks. On Heroic and Mythic, stack {heroicMax} fills your cold to {max} and you freeze solid; on Normal your cold floor stops at {normalFloor}."
       },
       "forgeFury": {
         "gathering": "Forge-Fury comes {minutes} min after the pull. When this runs out, every {every} sec it burns everyone in the fight: {share}% of their maximum health, then {share2}%, and the third burn kills them whatever shields them. Defeat the boss first. Heroic and Mythic only; it never lands while the boss cannot be harmed.",
@@ -5173,6 +5174,7 @@ export const tr_TR: EnTranslations = {
       "physVuln": "Aumenta el daño físico recibido un {pct}%",
       "bleedVuln": "Alınan kanama hasarını {pct}% artırır",
       "sourceVuln": "Bu etkiyi uygulayan büyücüden {pct}% daha fazla hasar alır",
+      "swingVuln": "The caster's auto-attacks deal {pct}% more damage to you",
       "spellVuln": "Aumenta el daño mágico recibido un {pct}%",
       "critVuln": "Aumenta la probabilidad de recibir golpes críticos un {pct}%",
       "costTax": "Aumenta los costes de habilidades un {pct}%",

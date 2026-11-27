@@ -19284,6 +19284,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.sated': '다른 파티 가속 효과를 받을 수 없습니다',
   'hudChrome.auraEffect.solarReprisal':
     '다음 태양 수호 원반은 마나를 소모하지 않고 재사용 대기시간을 무시하며 피해가 {pct}% 증가합니다. 은총의 망치는 재사용 대기시간을 무시하고 준 피해의 100%만큼 생명력을 회복합니다. 또는 치유의 빛이 즉시 시전됩니다',
+  'hudChrome.auraEffect.swingVuln':
+    '이 효과를 건 시전자의 자동 공격에 받는 피해가 {pct}% 증가합니다',
   'hudChrome.auraEffect.sourceVuln': '이 효과를 건 시전자에게 받는 피해가 {pct}% 증가합니다',
   'hudChrome.auraEffect.spellDamage': '주문 공격력이 {pct}% 증가합니다',
   'hudChrome.auraEffect.spellHaste': '주문 시전 속도가 {pct}% 증가합니다',
@@ -23218,6 +23220,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '받는 피해가 {pct}% 증가합니다: 산의 돌진이 저주받은 기둥을 부쉈습니다.',
   'hudChrome.auraEffect.council.collapse':
     '채석장이 무너지고 있습니다: {every}초마다 중첩 하나당 {min}에서 {max}의 피해를 받으며, 매번 중첩이 하나씩 쌓입니다. 저주받은 기둥이 부서지면 끝납니다.',
+  'hudChrome.auraEffect.council.weight':
+    '망치의 수호자의 자동 공격이 당신에게 주는 피해가 {pct}% 증가합니다({stacks}중첩, 중첩당 {per}%). 당신을 맞히는 망치의 무게마다 1중첩이 쌓이고(제한 없음) 지속시간이 {seconds}초로 초기화됩니다. 망치의 무게 자체의 피해는 증가하지 않습니다. {swap}중첩에서 탱커를 교대하세요.',
   'hudChrome.auraEffect.council.pillarLimit':
     '기둥 하나는 산의 분노로부터 최대 {limit}명만 지켜 줍니다. 그보다 많이 숨으면 모두가 폭발의 {share}%를 받습니다. 숨지 않은 대상은 일반에서 {min}에서 {max}, 영웅에서 {heroicMin}에서 {heroicMax}, 신화에서 {mythicMin}에서 {mythicMax}의 피해를 받습니다.',
   'hudChrome.council.say.guardian_rush': '그렇다면 내 길을 막아 보아라. 산은 비켜 가지 않는다.',
@@ -26810,11 +26814,11 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.breathGuardian.blowMarkRuin':
     '시전이 끝나면 풀무 강타가 당신을 강타합니다: {min}~{max}의 자연 피해를 입고 숨결의 수호자 반대 방향으로 곧장 벼랑 밖으로 날아갑니다. 테살리 대장의 닻만이 당신을 붙잡아 줍니다. 영웅 및 신화: {heroicMin}~{heroicMax}의 피해.',
   'hudChrome.auraEffect.breathGuardian.battered':
-    '다음 풀무 강타는 당신을 숨결의 수호자 반대 방향으로 곧장 {next}야드 날려 보냅니다({stacks}중첩: 중첩마다 더 멀리). 당신을 맞히는 풀무 강타마다 1중첩이 쌓이고 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicRuin}중첩일 때의 강타가 당신을 벼랑 밖으로 날려 보냅니다. 일반에서는 항상 가장자리 앞에서 멈춥니다.',
+    '다음 풀무 강타는 당신을 숨결의 수호자 반대 방향으로 곧장 {next}야드 날려 보내며, 수호자의 자동 공격이 당신에게 주는 피해가 {pct}% 증가합니다({stacks}중첩, 중첩당 {per}%). 당신을 맞히는 풀무 강타마다 1중첩이 쌓이고(제한 없음) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicRuin}중첩일 때의 강타가 당신을 벼랑 밖으로 날려 보냅니다. 일반에서는 항상 가장자리 앞에서 멈춥니다.',
   'hudChrome.auraEffect.breathGuardian.thunderLaden':
-    '받는 자연 피해와 기타 마법 피해가 {pct}% 증가합니다({stacks}중첩, 중첩당 {per}%). 당신을 맞히는 천둥 채찍마다 {min}~{max}의 자연 피해를 입고 1중첩이 쌓이며 지속시간이 {seconds}초로 초기화됩니다. {draw}중첩부터는 모든 튀어 오르는 번개가 당신에게도 튑니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화: {heroicMin}~{heroicMax}의 피해.',
+    '숨결의 수호자의 자동 공격이 당신에게 주는 피해가 {pct}% 증가합니다({stacks}중첩, 중첩당 {per}%). 당신을 맞히는 천둥 채찍마다 {min}~{max}의 자연 피해를 입고 1중첩이 쌓이며(제한 없음) 지속시간이 {seconds}초로 초기화됩니다. {draw}중첩부터는 모든 튀어 오르는 번개가 당신에게도 튑니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화: {heroicMin}~{heroicMax}의 피해.',
   'hudChrome.auraEffect.quenchGuardian.tempered':
-    '담금질 일격에 {stacks}번 담금질되었습니다: 냉기가 {floor} 아래로 내려가지 않고, 받는 냉기 피해가 {pct}% 증가합니다. 당신을 맞히는 담금질 일격마다 {hitMin}에서 {hitMax}의 냉기 피해를 입고(중첩에 따라 증가) 1중첩이 쌓이고(중첩당 냉기 {cold}, 냉기 피해 {per}%) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicMax}중첩이 냉기를 {max}로 유지해 얼어붙습니다. 일반은 최대 {normalMax}중첩(냉기 {normalFloor})입니다.',
+    '담금질 일격에 {stacks}번 담금질되었습니다: 냉기가 {floor} 아래로 내려가지 않고, 담금질의 수호자의 자동 공격이 당신에게 주는 피해가 {pct}% 증가합니다. 당신을 맞히는 담금질 일격마다 {hitMin}에서 {hitMax}의 냉기 피해를 입고 1중첩이 쌓이며(제한 없음, 중첩당 냉기 {cold}, 자동 공격 피해 {per}%) 지속시간이 {seconds}초로 초기화됩니다. {swap}중첩에서 탱커를 교대하세요. 영웅 및 신화에서는 {heroicMax}중첩이 냉기를 {max}로 유지해 당신이 얼어붙습니다. 일반에서는 냉기 하한이 최대 {normalFloor}입니다.',
   'hudChrome.knotAlert.batteredTitle': '바람에 시달림 x{stacks}: 탱커 교대!',
   'hudChrome.knotAlert.chargedTitle': '천둥 충전 x{stacks}: 탱커 교대!',
   'hudChrome.knotAlert.ruinTitle': '풀무 강타가 당신을 가장자리 밖으로 날립니다!',

@@ -249,11 +249,13 @@ export interface QuenchDifficultyRules {
    *  receiver's maximum health healed (effective healing only). */
   lifeWarmth: number;
   /** Rime-Tempered (quench_temper.ts): the cold a stack holds the tank's bar
-   *  at (at least), the magic damage each stack adds, the most stacks, and
-   *  the count the tanks are told to swap at (the alert, the bots), and
-   *  whether the last stack freezes the tank solid (Heroic and Mythic). */
+   *  at (at least), a stack's raise to the guardian's own auto-attacks on the
+   *  tank (a `swing_vuln`, swing_stack.ts: no limit to the stacks), the
+   *  stacks whose cold is the most the floor climbs to (Normal) or that
+   *  freeze the tank solid (`temperFreezes`: Heroic and Mythic), the count
+   *  the tanks are told to swap at (the alert, the bots). */
   temperCold: number;
-  temperFrost: number;
+  temperStep: number;
   temperMax: number;
   temperSwap: number;
   temperFreezes: boolean;
@@ -288,9 +290,10 @@ export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficul
     rimeLeap: false,
     rimeColdMult: 2,
     lifeWarmth: 0.5,
-    // A swap asked for, never forced: six stacks hold the bar at 72 at most.
+    // The swing stacks force the swap (2026-11-28); the cold floor still
+    // stops at six stacks' worth (72), never a freeze on its own.
     temperCold: 12,
-    temperFrost: 0.06,
+    temperStep: 0.5,
     temperMax: 6,
     temperSwap: 4,
     temperFreezes: false,
@@ -329,7 +332,7 @@ export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficul
     // the bot raid of 2026-11-16: with Quenching Breath's +20 on top, a tank
     // at three froze before the swap could land).
     temperCold: 15,
-    temperFrost: 0.12,
+    temperStep: 0.8,
     temperMax: 5,
     temperSwap: 3,
     temperFreezes: true,
@@ -360,7 +363,7 @@ export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficul
     rimeColdMult: 1.5,
     lifeWarmth: 0.25,
     temperCold: 15,
-    temperFrost: 0.12,
+    temperStep: 0.8,
     temperMax: 5,
     temperSwap: 3,
     temperFreezes: true,
@@ -527,12 +530,15 @@ export function temperStacks(auras: readonly { id: string; stacks?: number }[]):
 }
 
 /** The cold a body wearing `auras` has its bar held at (at least) by its
- *  Rime-Tempered stacks, `perStack` a stack (the tier's temperCold). Pure. */
+ *  Rime-Tempered stacks, `perStack` a stack (the tier's temperCold), counting
+ *  at most `maxStacks` of them (the tier's temperMax: the stacks themselves
+ *  have no limit, the floor does). Pure. */
 export function temperFloor(
   auras: readonly { id: string; stacks?: number }[],
   perStack: number,
+  maxStacks = Number.POSITIVE_INFINITY,
 ): number {
-  return Math.min(QUENCH_TUNING.coldMax, temperStacks(auras) * perStack);
+  return Math.min(QUENCH_TUNING.coldMax, Math.min(maxStacks, temperStacks(auras)) * perStack);
 }
 
 /** A small integer hash (no rng in a pick). */

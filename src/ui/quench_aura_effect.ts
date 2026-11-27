@@ -161,26 +161,29 @@ export function quenchAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
         },
       };
     // Rime-Tempered (quench_temper.ts): the live tier's numbers ride the
-    // aura (`value` the Frost damage taken, `value2` the cold a stack,
-    // `value3` the swap count); the tiers' limits come from the rows.
+    // aura (`value` the summed raise to her swings, `value2` the cold a
+    // stack, `value3` the swap count); the tiers' limits come from the rows.
+    // Normal's floor stops at its `temperMax` stacks' worth (Normal's cold a
+    // stack is its own: pinned apart from Heroic's).
     case QUENCH_AURAS.tempered: {
       const stacks = Math.max(1, a.stacks ?? 1);
       const perStack = a.value2 ?? N.temperCold;
+      const total = a.value ?? N.temperStep * stacks;
+      const floorCap = perStack === N.temperCold ? N.temperMax * N.temperCold : T.coldMax;
       return {
         key: `${KEY}.tempered`,
         nums: {
           stacks,
-          floor: Math.min(T.coldMax, stacks * perStack),
-          pct: pct(a.value ?? N.temperFrost * stacks),
+          floor: Math.min(T.coldMax, floorCap, stacks * perStack),
+          pct: pct(total),
           cold: perStack,
-          per: pct((a.value ?? N.temperFrost * stacks) / stacks),
+          per: pct(total / stacks),
           seconds: T.temperSeconds,
           hitMin: tierValue(T.temperHitMin, N.damageMult),
           hitMax: tierValue(T.temperHitMax, N.damageMult),
           swap: a.value3 ?? N.temperSwap,
           heroicMax: H.temperMax,
           max: T.coldMax,
-          normalMax: N.temperMax,
           normalFloor: N.temperMax * N.temperCold,
         },
       };

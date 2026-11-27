@@ -211,20 +211,27 @@ export function breathAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           ...tierRange('heroic', T.blowHitMin, T.blowHitMax, HM),
         },
       };
-    case BREATH_AURAS.battered:
+    // Wind-Battered (breath_blow.ts batter): `value` the summed raise to the
+    // guardian's swings, `value2` the next blow's throw, `value3` the swap.
+    case BREATH_AURAS.battered: {
+      const stacks = Math.max(1, a.stacks ?? 1);
+      const total = a.value ?? BREATH_DIFFICULTY.normal.blowStep * stacks;
       return {
         key: `${KEY}.battered`,
         nums: {
-          stacks: Math.max(1, a.stacks ?? 1),
-          next: Math.round(a.value ?? 0),
+          stacks,
+          next: Math.round(a.value2 ?? 0),
+          pct: pct(total),
+          per: pct(total / stacks),
           seconds: T.blowStackSeconds,
           swap: a.value3 ?? BREATH_DIFFICULTY.normal.blowSwap,
           heroicRuin: BREATH_DIFFICULTY.heroic.blowThrow.length - 1,
         },
       };
+    }
     case BREATH_AURAS.thunderLaden: {
       const stacks = Math.max(1, a.stacks ?? 1);
-      const total = a.value ?? BREATH_DIFFICULTY.normal.thunderPct * stacks;
+      const total = a.value ?? BREATH_DIFFICULTY.normal.thunderStep * stacks;
       return {
         key: `${KEY}.thunderLaden`,
         nums: {

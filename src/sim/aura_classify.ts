@@ -21,6 +21,7 @@ export const DEBUFF_AURA_KINDS: ReadonlySet<AuraKind> = new Set<AuraKind>([
   'attackspeed',
   'bleed_vuln',
   'vuln_source',
+  'swing_vuln',
   'debuff_ap',
   'sunder',
   'corrode',

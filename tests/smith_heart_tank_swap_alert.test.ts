@@ -8,7 +8,7 @@
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { BREATH_AURAS, BREATH_DIFFICULTY } from '../src/sim/encounters/smith_heart/breath_ids';
-import { COUNCIL_AURAS, COUNCIL_TUNING } from '../src/sim/encounters/smith_heart/council_ids';
+import { COUNCIL_AURAS, COUNCIL_DIFFICULTY } from '../src/sim/encounters/smith_heart/council_ids';
 import { ELEMENT_TUNING, STRIKE_AURAS } from '../src/sim/encounters/smith_heart/final_elements_ids';
 import { HEAT_AURAS, HEAT_TUNING } from '../src/sim/encounters/smith_heart/heat_ids';
 import { QUENCH_AURAS, QUENCH_DIFFICULTY } from '../src/sim/encounters/smith_heart/quench_ids';
@@ -37,7 +37,7 @@ const HEALER = 3;
 
 /** The swap count each boss asks for, per tier: the table the brief lists. */
 const EXPECTED: Record<string, Record<(typeof TIERS)[number], number>> = {
-  council: { normal: 1, heroic: 1, mythic: 1 },
+  council: { normal: 3, heroic: 2, mythic: 2 },
   breath: { normal: 4, heroic: 3, mythic: 3 },
   heat: { normal: 5, heroic: 5, mythic: 5 },
   quench: { normal: 4, heroic: 3, mythic: 3 },
@@ -54,7 +54,12 @@ function swapAura(
   const base = { stacks, remaining: 15, duration: 30, sourceId: BOSS };
   switch (boss) {
     case 'council':
-      return { id: COUNCIL_AURAS.weight, ...base, stacks: undefined, ...over };
+      return {
+        id: COUNCIL_AURAS.weight,
+        ...base,
+        value3: COUNCIL_DIFFICULTY[tier].weightSwap,
+        ...over,
+      };
     case 'breath':
       return {
         id: BREATH_AURAS.battered,
@@ -124,7 +129,6 @@ describe("the Smith's Heart's swap table (the sim's data)", () => {
   });
 
   it('pins the fixed counts and leaves the tiered ones to the aura (value3)', () => {
-    expect(COUNCIL_TUNING.weightSwap).toBe(1);
     expect(HEAT_TUNING.gripSwap).toBe(5);
     expect(HEAT_TUNING.gripSwap).toBeLessThanOrEqual(HEAT_TUNING.gripMaxStacks);
     expect(ELEMENT_TUNING.swapAt).toBe(4);
@@ -132,7 +136,9 @@ describe("the Smith's Heart's swap table (the sim's data)", () => {
     const by = (id: string) => heartTankSwapOf(id);
     expect(by(BREATH_AURAS.battered)?.swapAt).toBeNull();
     expect(by(QUENCH_AURAS.tempered)?.swapAt).toBeNull();
+    expect(by(COUNCIL_AURAS.weight)?.swapAt).toBeNull();
     for (const tier of TIERS) {
+      expect(COUNCIL_DIFFICULTY[tier].weightSwap, tier).toBe(EXPECTED.council[tier]);
       expect(BREATH_DIFFICULTY[tier].blowSwap, tier).toBe(EXPECTED.breath[tier]);
       expect(BREATH_DIFFICULTY[tier].thunderSwap, tier).toBe(EXPECTED.breath[tier]);
       expect(QUENCH_DIFFICULTY[tier].temperSwap, tier).toBe(EXPECTED.quench[tier]);
@@ -140,10 +146,10 @@ describe("the Smith's Heart's swap table (the sim's data)", () => {
   });
 
   it('reads the count: the fixed one first, else the value3 (none: never due)', () => {
-    const council = heartTankSwapOf(COUNCIL_AURAS.weight);
+    const heat = heartTankSwapOf(HEAT_AURAS.grip);
     const breath = heartTankSwapOf(BREATH_AURAS.battered);
-    if (!council || !breath) throw new Error('no swap');
-    expect(heartTankSwapAt(council, 9)).toBe(1);
+    if (!heat || !breath) throw new Error('no swap');
+    expect(heartTankSwapAt(heat, 9)).toBe(HEAT_TUNING.gripSwap);
     expect(heartTankSwapAt(breath, 3)).toBe(3);
     expect(heartTankSwapAt(breath, undefined)).toBe(Number.POSITIVE_INFINITY);
     expect(heartTankSwapAt(breath, 0)).toBe(Number.POSITIVE_INFINITY);
@@ -218,7 +224,7 @@ describe('the tank swap alert: who sees what, per boss and tier', () => {
   });
 
   it('reads a mirror-shaped aura (no stacks for one, no duration) without NaN', () => {
-    const w = world([{ id: COUNCIL_AURAS.weight, remaining: 12 }]);
+    const w = world([{ id: COUNCIL_AURAS.weight, remaining: 12, value3: 1 }]);
     const v = w.view(TANK_A);
     if (!v.visible) throw new Error('hidden');
     expect(v.title).toBe('Swap x1');

@@ -542,7 +542,12 @@ describe('DungeonPrompts: the Hammer Council paints nothing on the screen', () =
       COUNCIL_AURAS.wakeMark,
       COUNCIL_AURAS.weight,
       COUNCIL_AURAS.resonance,
-    ].map((id) => ({ id, remaining: 2, duration: 5, value: 0 }));
+    ].map((id) =>
+      // Hammer's Weight at the tier's swap count (its `value3`), the chip due.
+      id === COUNCIL_AURAS.weight
+        ? { id, remaining: 2, duration: 5, value: 3, stacks: 3, value3: 3 }
+        : { id, remaining: 2, duration: 5, value: 0 },
+    );
     for (const hints of [true, false]) {
       for (const mark of marks) {
         const r = rig();

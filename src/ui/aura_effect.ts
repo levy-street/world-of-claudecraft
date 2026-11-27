@@ -747,6 +747,9 @@ export function auraEffectDescriptor(
       return { key: `${KEY}.bleedVuln`, nums: { pct: pctFromFrac(a.value) } };
     case 'vuln_source':
       return { key: `${KEY}.sourceVuln`, nums: { pct: pctFromFrac(a.value) } };
+    // A boss's tank-swap stacks (combat/swing_vuln.ts): its own swings only.
+    case 'swing_vuln':
+      return { key: `${KEY}.swingVuln`, nums: { pct: pctFromFrac(a.value) } };
 
     // Crowd control / silence-family: the meaningful summary is the restriction,
     // not a number.

@@ -288,7 +288,7 @@ export function stepCold(s: QuenchScope): void {
     const cap = trapped ? T.coldMax - 1 : T.coldMax;
     // Rime-Tempered holds the bar at its floor (quench_temper.ts): a huddle
     // warms the tank no lower.
-    const floor = temperFloor(p.auras, s.rules.temperCold);
+    const floor = temperFloor(p.auras, s.rules.temperCold, s.rules.temperMax);
     c.cold = Math.max(Math.min(floor, cap), Math.min(cap, c.cold + step * DT));
     if (!trapped && c.cold >= T.coldMax - 1e-9) {
       freezePlayer(s, p);

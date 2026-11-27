@@ -2,7 +2,8 @@
 // smith_heart/quench_temper.ts; docs/design/raid/smith_heart.md 7.3): the
 // rows per tier, a stack per Tempering Strike off the real swing kernel, the
 // cold floor and its freeze (Heroic and Mythic) or its cap (Normal), the
-// stacks lapsing on a tank the guardian stops striking, the immunity rule,
+// stacks raising the guardian's own swings with no limit (swing_stack.ts),
+// the stacks lapsing on a tank the guardian stops striking, the immunity rule,
 // and the tier damage of the pass that came with it (every Heroic hit at
 // least Normal's).
 
@@ -59,20 +60,22 @@ describe('Rime-Tempered: the rows', () => {
   it('Heroic freezes on the fifth stack (15 a stack), Normal caps at 72 (12 x 6)', () => {
     const N = QUENCH_DIFFICULTY.normal;
     const H = QUENCH_DIFFICULTY.heroic;
-    expect(N).toMatchObject({ temperCold: 12, temperMax: 6, temperSwap: 4, temperFrost: 0.06 });
+    expect(N).toMatchObject({ temperCold: 12, temperMax: 6, temperSwap: 4 });
     expect(H).toMatchObject({
       temperCold: 15,
       temperMax: 5,
       temperSwap: 3,
-      temperFrost: 0.12,
       temperFreezes: true,
     });
+    // Heroic's stacks are steeper than Normal's and its swap comes sooner.
+    expect(H.temperStep).toBeGreaterThan(N.temperStep);
+    expect(H.temperSwap).toBeLessThan(N.temperSwap);
     expect(N.temperFreezes).toBe(false);
     expect(N.temperCold * N.temperMax).toBeLessThan(T.coldMax);
     // Mythic is Heroic's swap whole.
     for (const k of [
       'temperCold',
-      'temperFrost',
+      'temperStep',
       'temperMax',
       'temperSwap',
       'temperFreezes',
@@ -101,7 +104,7 @@ describe('Rime-Tempered: the rows', () => {
 });
 
 describe('Rime-Tempered: the stacks', () => {
-  it('Heroic: each stack lifts the floor and the magic damage taken; the fifth freezes', () => {
+  it('Heroic: each stack lifts the floor and raises her swings; the fifth freezes', () => {
     const f = pulled('heroic');
     const s = scope(f);
     const p = f.players[0];
@@ -109,8 +112,9 @@ describe('Rime-Tempered: the stacks', () => {
     for (let k = 1; k <= 4; k++) {
       expect(temper(s, p)).toBe(k);
       const a = aura(p, QUENCH_AURAS.tempered);
-      expect(a?.kind).toBe('spellvuln');
-      expect(a?.value).toBeCloseTo(0.12 * k, 6);
+      expect(a?.kind).toBe('swing_vuln');
+      expect(a?.sourceId).toBe(f.boss().id);
+      expect(a?.value).toBeCloseTo(QUENCH_DIFFICULTY.heroic.temperStep * k, 6);
       expect(a?.undispellable).toBe(true);
       expect(f.cold(p)).toBeGreaterThanOrEqual(15 * k);
     }
@@ -125,14 +129,17 @@ describe('Rime-Tempered: the stacks', () => {
     expect(stacks(p)).toBe(0);
   });
 
-  it('Normal: six stacks at most, the bar held at 72, never a freeze from them', () => {
+  it('Normal: no limit to the stacks, the bar held at 72 at most, never a freeze', () => {
     const f = pulled('normal');
     const s = scope(f);
     const p = f.players[0];
     huddleRound(f, p);
     for (let k = 0; k < 9; k++) temper(s, p);
-    expect(stacks(p)).toBe(6);
-    expect(aura(p, QUENCH_AURAS.tempered)?.value).toBeCloseTo(0.36, 6);
+    expect(stacks(p)).toBe(9);
+    expect(aura(p, QUENCH_AURAS.tempered)?.value).toBeCloseTo(
+      9 * QUENCH_DIFFICULTY.normal.temperStep,
+      6,
+    );
     f.tick(ticks(6));
     const c = f.cold(p) ?? 0;
     expect(c).toBeGreaterThanOrEqual(72);
@@ -216,13 +223,12 @@ describe('Rime-Tempered: the stacks', () => {
     const hits = strikes(f.tick(1));
     expect(stacks(tank)).toBe(1);
     expect(hits).toHaveLength(1);
-    // The tuned range at Normal's damage factor, raised by the one stack's
-    // Frost vulnerability (the blow lands after the stack).
+    // The tuned range at Normal's damage factor: a named blow, so the stack
+    // it lands after never raises it.
     const dm = QUENCH_DIFFICULTY.normal.damageMult;
-    const vuln = 1 + QUENCH_DIFFICULTY.normal.temperFrost;
     expect(T.temperHitMin).toBeGreaterThan(0);
     expect(hits[0].amount).toBeGreaterThanOrEqual(Math.floor(T.temperHitMin * dm));
-    expect(hits[0].amount).toBeLessThanOrEqual(Math.ceil(T.temperHitMax * dm * vuln) + 1);
+    expect(hits[0].amount).toBeLessThanOrEqual(Math.ceil(T.temperHitMax * dm) + 1);
     expect(tank.dead).toBe(false);
   });
 
@@ -261,7 +267,7 @@ describe('Rime-Tempered: the stacks', () => {
 });
 
 describe('Rime-Tempered: what the tank reads', () => {
-  it('the tooltip reads the live stacks, floor and Frost damage, and every tier', () => {
+  it('the tooltip reads the live stacks, floor and swing raise, and every tier', () => {
     const f = pulled('heroic');
     const s = scope(f);
     const p = f.players[0];
@@ -274,12 +280,14 @@ describe('Rime-Tempered: what the tank reads', () => {
     const text = t(d?.key as never, d?.nums as never);
     expect(text).toContain('tempered you 2 times');
     expect(text).toContain('cannot fall below 30');
-    expect(text).toContain('24% more Frost damage');
-    expect(text).toContain('(15 cold and 12% Frost damage each)');
+    const step = Math.round(100 * QUENCH_DIFFICULTY.heroic.temperStep);
+    expect(text).toContain(`auto-attacks hit you ${2 * step}% harder`);
+    expect(text).toContain(`(15 cold and ${step}% harder auto-attacks each)`);
+    expect(text).not.toContain('more Frost damage');
     expect(text).toContain(`resets this to ${T.temperSeconds} sec`);
     expect(text).toContain('Swap tanks at 3 stacks');
     expect(text).toContain('stack 5 fills your cold to 100 and you freeze solid');
-    expect(text).toContain('Normal stops at 6 stacks (72 cold)');
+    expect(text).toContain('on Normal your cold floor stops at 72');
     expect(localizeSimAuraName('Rime-Tempered')).toBe('Rime-Tempered');
   });
 

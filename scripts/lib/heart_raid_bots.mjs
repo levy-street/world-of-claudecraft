@@ -60,6 +60,12 @@ export const JOIN_ROLE = (process.env.JOIN_ROLE ?? 'dps').toLowerCase();
  *  (`bis`: the top Nythraxis parse loadouts), a Normal raid the fresh level-20
  *  preset (`kit`), unless GEAR says otherwise. */
 export const GEAR = (process.env.GEAR ?? (DIFF === 'normal' ? 'kit' : 'bis')).toLowerCase();
+/** TANK_GEAR=<path>: a JSON { slot: itemId } loadout (a real player's parse
+ *  snapshot) both tanks wear over the GEAR preset, so a tuning run measures
+ *  the boss against the gear its tanks actually bring. */
+export const TANK_GEAR = process.env.TANK_GEAR
+  ? JSON.parse(fs.readFileSync(process.env.TANK_GEAR, 'utf8'))
+  : null;
 /** A second raid at once (its own ten accounts): BOT_TAG=b logs in as
  *  hcbot_<key>b, so two bot raids can fight side by side on one server. */
 export const BOT_TAG = (process.env.BOT_TAG ?? '').replace(/[^a-z0-9]/gi, '');
@@ -214,7 +220,7 @@ async function raidMain(boss) {
   liveBots.push(...bots);
   const byKey = Object.fromEntries(bots.map((b) => [b.spec.key, b]));
   console.log(
-    `${boss.title} raid: ${DIFF}, ${bots.length} bots${JOIN ? ` + ${JOIN} (${JOIN_ROLE})` : ''}, gear ${GEAR}${IGNORE ? `, IGNORING ${IGNORE}` : ''}`,
+    `${boss.title} raid: ${DIFF}, ${bots.length} bots${JOIN ? ` + ${JOIN} (${JOIN_ROLE})` : ''}, gear ${GEAR}${TANK_GEAR ? ' (tanks: TANK_GEAR)' : ''}${IGNORE ? `, IGNORING ${IGNORE}` : ''}`,
   );
   for (const b of bots) {
     await b.login();
@@ -243,6 +249,16 @@ async function raidMain(boss) {
   await sleep(600);
   for (const b of bots)
     b.chat(GEAR === 'bis' ? `/dev bis ${b.spec.spec}` : `/dev kit ${b.spec.spec}`);
+  if (TANK_GEAR) {
+    await flushAll(bots);
+    await sleep(1200);
+    const tanks = bots.filter((b) => b.spec.role === 'tank');
+    for (const b of tanks) for (const id of Object.values(TANK_GEAR)) b.chat(`/dev give ${id}`);
+    await flushAll(bots);
+    await sleep(1500);
+    for (const b of tanks)
+      for (const [slot, id] of Object.entries(TANK_GEAR)) b.cmd({ cmd: 'equip', item: id, slot });
+  }
   // Every mana user brings mana potions, as a raid does.
   for (const b of bots) if (MANA_CLASSES.has(b.cls)) b.chat(`/dev give ${MANA_POTION} 6`);
   await flushAll(bots);
@@ -730,6 +746,8 @@ async function fight(world, bots, byKey, boss) {
     dmgTaken: new Map(),
     /** Per player: what landed on them, by ability (the tank-damage calibration). */
     takenBy: new Map(),
+    /** Per player: healing and shields that landed on them (the heal-side calibration). */
+    healIn: new Map(),
     dmgDone: new Map(),
     dmgDoneTo: {},
     healDone: new Map(),
@@ -875,6 +893,7 @@ function processEvents(world, bots, st) {
           const who = nameOf(ev.targetId);
           const mineTaken = st.takenBy.get(who) ?? { total: 0, by: {} };
           mineTaken.total += amount;
+          mineTaken.absorbed = (mineTaken.absorbed ?? 0) + (ev.absorbed ?? 0);
           mineTaken.by[ab] = (mineTaken.by[ab] ?? 0) + amount;
           st.takenBy.set(who, mineTaken);
           st.hitLog.push({ at: now, ability: ab, who, amount });
@@ -897,6 +916,21 @@ function processEvents(world, bots, st) {
           st.dmgDoneTo[role] = (st.dmgDoneTo[role] ?? 0) + amount;
         }
         continue;
+      }
+      if ((ev.type === 'heal2' && !ev.cueOnly) || ev.type === 'absorb') {
+        if (mine(b, ev.targetId)) {
+          const who = nameOf(ev.targetId);
+          const rec = st.healIn.get(who) ?? { heal: 0, overheal: 0, absorb: 0, by: {} };
+          if (ev.type === 'absorb') rec.absorb += ev.amount ?? 0;
+          else {
+            rec.heal += ev.amount ?? 0;
+            rec.overheal += ev.overheal ?? 0;
+          }
+          const k = `${nameOf(ev.sourceId)}: ${ev.ability ?? '?'}`;
+          rec.by[k] = (rec.by[k] ?? 0) + (ev.amount ?? 0);
+          st.healIn.set(who, rec);
+        }
+        if (ev.type === 'absorb') continue;
       }
       if (ev.type === 'heal2') {
         if (mine(b, ev.sourceId) && world.pids.has(ev.targetId))
@@ -1804,8 +1838,11 @@ function writeReport(world, st, boss) {
     takenBy: Object.fromEntries(
       [...st.takenBy.entries()].map(([who, v]) => [
         who,
-        { role: roleOf.get(who) ?? '?', total: v.total, by: v.by },
+        { role: roleOf.get(who) ?? '?', total: v.total, absorbed: v.absorbed ?? 0, by: v.by },
       ]),
+    ),
+    healIn: Object.fromEntries(
+      [...st.healIn.entries()].map(([who, v]) => [who, { role: roleOf.get(who) ?? '?', ...v }]),
     ),
     kicks: st.kicks.map((k) => k.result),
     taunts: st.taunts.length,
