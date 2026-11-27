@@ -100,6 +100,39 @@ describe('swing_vuln in the damage path', () => {
   });
 });
 
+describe('the real swing: Sim.mobSwing on a stacked tank', () => {
+  it('lands the stacks onto the same roll, an unstacked twin the control', () => {
+    const swings = (stacked: boolean): number[] => {
+      const { f, g, tank } = pulledCouncil();
+      if (stacked)
+        addSwingStack(f.sim.ctx, tank, g, {
+          id: 'test_swing_stack',
+          name: 'Test Stack',
+          step: 1.5,
+          seconds: 30,
+          school: 'physical',
+          value3: 3,
+        });
+      const out: number[] = [];
+      for (let i = 0; i < 12; i++) {
+        tank.maxHp = 50000;
+        tank.hp = 50000;
+        f.sim.mobSwing(g, tank);
+        out.push(50000 - tank.hp);
+      }
+      return out;
+    };
+    const plain = swings(false);
+    const raised = swings(true);
+    // The stack draws no rng: both twins roll the same swings.
+    expect(plain.some((d) => d > 0)).toBe(true);
+    for (const [i, d] of plain.entries()) {
+      if (d === 0) expect(raised[i]).toBe(0);
+      else expect(Math.abs(raised[i] - d * 2.5)).toBeLessThanOrEqual(2);
+    }
+  });
+});
+
 describe('addSwingStack', () => {
   it('has no limit, refreshes the clock and follows the body that laid the last', () => {
     const { f, g, singer, tank } = pulledCouncil();
@@ -108,7 +141,7 @@ describe('addSwingStack', () => {
       name: 'Test Stack',
       step: 0.4,
       seconds: 25,
-      school: 'physical',
+      school: 'physical' as const,
       value2: 7,
       value3: 4,
     };

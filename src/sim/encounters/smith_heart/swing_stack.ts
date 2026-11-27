@@ -15,7 +15,7 @@
 // No rng; one aura event per stack. `src/sim`-pure.
 
 import type { SimContext } from '../../sim_context';
-import type { Entity } from '../../types';
+import type { Aura, Entity } from '../../types';
 
 export interface SwingStackSpec {
   id: string;
@@ -24,7 +24,7 @@ export interface SwingStackSpec {
   step: number;
   /** How long the stacks last after the last one (each refreshes them). */
   seconds: number;
-  school: string;
+  school: Aura['school'];
   /** The fight's own number for the client (the throw, the draw, the cold). */
   value2?: number;
   /** The tier's swap count (the HUD's tank swap alert, the bots). */
@@ -59,7 +59,18 @@ export function addSwingStack(
     have.duration = spec.seconds;
     // The heir that took the job up (the council) swings with them now.
     have.sourceId = boss.id;
-    ctx.emit({ type: 'aura', targetId: p.id, name: spec.name, gained: true });
+    // The refresh event carries what applyAura's does (the parse recorder
+    // and the combat log read the stack count and the refresh mark).
+    ctx.emit({
+      type: 'aura',
+      targetId: p.id,
+      name: spec.name,
+      gained: true,
+      sourceId: boss.id,
+      abilityId: spec.id,
+      stacks,
+      refresh: true,
+    });
     return stacks;
   }
   ctx.applyAura(p, {
@@ -73,7 +84,7 @@ export function addSwingStack(
     value3: spec.value3,
     stacks,
     sourceId: boss.id,
-    school: spec.school as Entity['auras'][number]['school'],
+    school: spec.school,
     undispellable: true,
   });
   return stacks;

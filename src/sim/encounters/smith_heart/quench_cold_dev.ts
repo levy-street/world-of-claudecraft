@@ -18,7 +18,7 @@
 import { displacePlayerForDev } from '../../dev/dev_displace';
 import type { Entity } from '../../types';
 import { chillOf, freezePlayer, shatter } from './quench_cold';
-import { QUENCH_TUNING as T } from './quench_ids';
+import { QUENCH_TUNING as T, temperFloor } from './quench_ids';
 import { putMarker, type QuenchScope } from './quench_scope';
 import { temper } from './quench_temper';
 
@@ -68,7 +68,7 @@ export function quenchColdDev(
     for (let i = 0; i < n && !me.dead; i++) stacks = temper(s, me);
     if (chillOf(s, me.id).frozen > 0) return 'The rime takes you: frozen solid, the stacks spent.';
     return stacks > 0
-      ? `Rime-Tempered x${stacks}: your cold holds at ${Math.min(T.coldMax, stacks * s.rules.temperCold)} or more.`
+      ? `Rime-Tempered x${stacks}: your cold holds at ${temperFloor(me.auras, s.rules.temperCold, s.rules.temperMax)} or more.`
       : 'The rime took you: frozen solid.';
   }
   if (verb === 'huddle') {

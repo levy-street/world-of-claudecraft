@@ -232,7 +232,9 @@ export const council = {
   title: 'Hammer Council',
   tids: { guardian: 'heart_hammer_guardian', singer: 'heart_seam_singer' },
   swapAura: AURA.weight,
-  swapStacks: 1,
+  // The tier's count rides the aura's value3 (COUNCIL_DIFFICULTY weightSwap);
+  // this is only the fallback for an aura without it (Normal's).
+  swapStacks: 3,
   tp: '/dev heart tp pit',
   setup(diff) {
     const out = ['/dev heart kill pack h1', '/dev heart kill pack h2', '/dev heart kill pack h3'];
