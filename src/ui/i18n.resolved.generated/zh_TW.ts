@@ -2227,6 +2227,7 @@ export const zh_TW: EnTranslations = {
       "lockedToast": "你已鎖定到{raid}。{time}後解鎖。",
       "heroicName": "英雄難度:{name}",
       "heroicLocked": "你已被鎖定至英雄難度的{name}。",
+      "noDuel": "你不能在{name}中進行決鬥。",
       "bossName": "{raid}: {boss}",
       "bossNameHeroic": "{raid}:{boss}(英雄難度)",
       "bossSavedNoLoot": "你本週已擊敗過這個首領，它不會再為你掉落戰利品。"

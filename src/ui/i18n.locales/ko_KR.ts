@@ -8570,6 +8570,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '장인의 불씨',
   'hudChrome.raidLockout.heroicName': '영웅: {name}',
   'hudChrome.raidLockout.heroicLocked': '영웅 난이도 {name}에 귀속되었습니다.',
+  'hudChrome.raidLockout.noDuel': '{name}에서는 결투할 수 없습니다.',
   'hudChrome.raidLockout.bossSavedNoLoot':
     '이번 주에 이미 이 우두머리를 처치했으므로 당신을 위한 전리품이 없습니다.',
   'hudChrome.raidLockout.bossNameHeroic': '{raid}: {boss} (영웅)',

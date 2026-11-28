@@ -2227,6 +2227,7 @@ export const vi_VN: EnTranslations = {
       "lockedToast": "Bạn đang bị khóa với {raid}. Mở khóa sau {time}.",
       "heroicName": "{name} Anh Hùng",
       "heroicLocked": "Bạn đang bị khóa với {name} Anh Hùng.",
+      "noDuel": "You cannot duel in {name}.",
       "bossName": "{raid}: {boss}",
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."

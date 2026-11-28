@@ -2227,6 +2227,7 @@ export const en_XA: EnTranslations = {
       "lockedToast": "[Ýóú áŕé ļóçķéð ţó {raid}. Úñļóçķš íñ {time}.]",
       "heroicName": "[Ĥéŕóíç {name}]",
       "heroicLocked": "[Ýóú áŕé ļóçķéð ţó Ĥéŕóíç {name}.]",
+      "noDuel": "[Ýóú çáññóţ ðúéļ íñ {name}.]",
       "bossName": "[{raid}: {boss}]",
       "bossNameHeroic": "[{raid}: {boss} (Ĥéŕóíç)]",
       "bossSavedNoLoot": "[Ýóú ĥáʋé áļŕéáðý ðéƒéáţéð ţĥíš ƀóšš ţĥíš ŵééķ, šó íţ ĥóļðš ñó ļóóţ ƒóŕ ýóú.]"

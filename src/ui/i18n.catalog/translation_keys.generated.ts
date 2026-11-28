@@ -18376,6 +18376,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.raidLockout.lessThanMinute'
   | 'hudChrome.raidLockout.lockedToast'
   | 'hudChrome.raidLockout.minutes'
+  | 'hudChrome.raidLockout.noDuel'
   | 'hudChrome.raidLockout.title'
   | 'hudChrome.raidTargets.bindCategory'
   | 'hudChrome.raidTargets.bindClear'

@@ -2227,6 +2227,7 @@ export const ja_JP: EnTranslations = {
       "lockedToast": "{raid}にロックされています。解除まで{time}。",
       "heroicName": "ヒロイック:{name}",
       "heroicLocked": "ヒロイックの{name}にロックされています。",
+      "noDuel": "{name}では決闘できません。",
       "bossName": "{raid}: {boss}",
       "bossNameHeroic": "{raid}:{boss}(ヒロイック)",
       "bossSavedNoLoot": "今週はすでにこのボスを倒しているため、あなたへの戦利品はありません。"

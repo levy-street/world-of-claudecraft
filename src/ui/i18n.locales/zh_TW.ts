@@ -9901,6 +9901,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '匠人餘燼',
   'hudChrome.raidLockout.heroicName': '英雄難度:{name}',
   'hudChrome.raidLockout.heroicLocked': '你已被鎖定至英雄難度的{name}。',
+  'hudChrome.raidLockout.noDuel': '你不能在{name}中進行決鬥。',
   'hudChrome.raidLockout.bossSavedNoLoot': '你本週已擊敗過這個首領，它不會再為你掉落戰利品。',
   'hudChrome.raidLockout.bossNameHeroic': '{raid}:{boss}(英雄難度)',
   'hudChrome.practiceDps.title': '訓練假人',

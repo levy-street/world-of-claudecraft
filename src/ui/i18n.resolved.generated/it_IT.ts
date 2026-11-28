@@ -2227,6 +2227,7 @@ export const it_IT: EnTranslations = {
       "lockedToast": "Sei bloccato in {raid}. Si sblocca tra {time}.",
       "heroicName": "{name} Eroico",
       "heroicLocked": "Sei bloccato sulla versione Eroica di {name}.",
+      "noDuel": "You cannot duel in {name}.",
       "bossName": "{raid}: {boss}",
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."

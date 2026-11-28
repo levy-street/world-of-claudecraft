@@ -2050,6 +2050,10 @@ export const hudChromeStrings = {
     // Entry-denied toast for a heroic daily lockout when no live countdown is
     // mirrored yet ({name} = dungeon name).
     heroicLocked: 'You are locked to Heroic {name}.',
+    // A duel refused inside a raid that forbids them (src/sim/social/duel.ts; the
+    // Smith's Heart, {name} = the raid's localized name). Wordy (M16): non-Latin
+    // fills in the overlays.
+    noDuel: 'You cannot duel in {name}.',
     // Display name for one boss of a per-boss raid lockout (the Smith's Heart:
     // src/sim/raid_boss_lockout_id.ts). {raid} = the raid's name, {boss} = the
     // boss page's name as the Adventure Journal titles it.
