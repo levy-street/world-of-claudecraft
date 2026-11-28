@@ -14,6 +14,8 @@
 //   (journal_progress_view.ts journalSavedPages). The Smith's Heart locks per
 //   boss to the weekly reset, the Crucible per room to the weekly reset,
 //   Nythraxis per room to the realm day, a five-player dungeon only on Heroic.
+//   One lock that covers the whole instance (a Heroic dungeon, Nythraxis)
+//   reads Cleared once it holds: the sim stamps it on the final boss.
 //   Nothing defeated reads as the plain boss count.
 // - The Dungeons bar's "cleared": a dungeon counts once this character has
 //   ever felled its final boss on any difficulty (the lifetime kill tally, so
@@ -22,6 +24,7 @@
 import { FINDER_ACTIVITIES } from '../../../sim/content/dungeon_finder';
 import { SMITH_HEART_DUNGEON } from '../../../sim/content/smith_heart';
 import { MOBS } from '../../../sim/data';
+import { PER_BOSS_LOCKOUT_RAIDS } from '../../../sim/raid_boss_lockout_id';
 import { PARTY_MAX, RAID_MAX } from '../../../sim/social/party';
 import type { RaidLockout } from '../../../world_api/dungeons';
 import { activitySceneUrl } from '../../dungeon_activity_art';
@@ -34,7 +37,7 @@ import {
   type JournalNavInstance,
   journalClampTier,
 } from './journal_nav_view';
-import { journalPageKills, journalSavedPages } from './journal_progress_view';
+import { journalLockRooms, journalPageKills, journalSavedPages } from './journal_progress_view';
 
 /** The key the folded Dungeons group keeps in the window's expanded set. */
 export const JOURNAL_DUNGEON_GROUP = 'group:dungeon';
@@ -176,10 +179,28 @@ export function journalSavedPagesFor(
   );
 }
 
+/** Whether one lock covers the whole instance (a five-player dungeon, the
+ *  Nythraxis arena): the sim stamps it on the room's final boss, so with that
+ *  page down the whole room is done for the lockout, while the list's rows
+ *  keep marking only the page the sim locked. False for a per-boss raid and
+ *  for an instance of several rooms (the Crucible: a room per page). */
+function singleRoomLock(instance: JournalInstance): string | null {
+  if (PER_BOSS_LOCKOUT_RAIDS.has(instance.id)) return null;
+  const rooms = journalLockRooms(instance);
+  return rooms.length === 1 ? rooms[0].bossKey : null;
+}
+
 /** A card's progress from its boss rows (each row's Defeated is the run plus
- *  the lockouts on the difficulty being read). */
-export function journalCardProgress(nav: JournalNavInstance): JournalCardProgress {
-  const segments = nav.bosses.map((boss) => boss.defeated);
+ *  the lockouts on the difficulty being read). `wholeRoomKey` is the page
+ *  whose fall saves the instance's one room: down, the card reads Cleared
+ *  with every segment lit (a Heroic dungeon saved is done, never "1/6"). */
+export function journalCardProgress(
+  nav: JournalNavInstance,
+  wholeRoomKey: string | null = null,
+): JournalCardProgress {
+  const roomDone =
+    wholeRoomKey !== null && nav.bosses.some((boss) => boss.key === wholeRoomKey && boss.defeated);
+  const segments = nav.bosses.map((boss) => roomDone || boss.defeated);
   const defeated = segments.filter(Boolean).length;
   const total = segments.length;
   const status: JournalCardStatus =
@@ -222,7 +243,11 @@ export function journalBossBadge(
 function card(nav: JournalNavInstance): JournalSidebarCard | null {
   const instance = journalInstance(nav.id);
   if (!instance) return null;
-  return { nav, meta: journalCardMeta(instance), progress: journalCardProgress(nav) };
+  return {
+    nav,
+    meta: journalCardMeta(instance),
+    progress: journalCardProgress(nav, singleRoomLock(instance)),
+  };
 }
 
 /** The whole list: the folded Dungeons bar (its cards only while it is

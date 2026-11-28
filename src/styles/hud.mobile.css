@@ -3807,6 +3807,7 @@
     width: min(330px, 88%);
     height: auto;
     padding: 0 10px 12px;
+    scroll-padding-top: 62px;
     border-right: 1px solid var(--color-aj-line);
     background: var(--color-aj-nav);
     box-shadow: 8px 0 24px var(--color-aj-shadow);

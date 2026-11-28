@@ -143,6 +143,35 @@ describe('journal sidebar: raid progress is the current lockout on the tier read
     ).toBe('cleared');
   });
 
+  it('reads a Heroic dungeon saved as Cleared, its rows keeping the one locked page', () => {
+    const input: Input = {
+      lockouts: [lock('hollow_crypt:heroic')],
+      tier: 'heroic',
+      expanded: [JOURNAL_DUNGEON_GROUP, 'hollow_crypt'],
+    };
+    const crypt = sidebarOf(input).dungeons?.cards.find((entry) => entry.nav.id === 'hollow_crypt');
+    if (!crypt) throw new Error('crypt card');
+    const total = crypt.nav.bosses.length;
+    expect(crypt.progress).toEqual({
+      status: 'cleared',
+      defeated: total,
+      total,
+      segments: Array.from({ length: total }, () => true),
+    });
+    // The rows mark only the page the sim locked (the final boss's), and
+    // nothing is Next up on a finished lockout.
+    const finalBody = HEROIC_DUNGEON_TUNING.hollow_crypt.finalBossId;
+    expect(crypt.nav.bosses.filter((boss) => boss.defeated).map((boss) => boss.members)).toEqual([
+      expect.arrayContaining([finalBody]),
+    ]);
+    expect(crypt.nav.bosses.some((boss) => boss.next)).toBe(false);
+    // Normal never locks a dungeon: the same character reads fresh there.
+    const normal = sidebarOf({ ...input, tier: 'normal' }).dungeons?.cards.find(
+      (entry) => entry.nav.id === 'hollow_crypt',
+    );
+    expect(normal?.progress.status).toBe('fresh');
+  });
+
   it('shows the plain boss count, never invented progress, on a fresh character', () => {
     const fresh = sidebarOf();
     for (const entry of fresh.raids?.cards ?? []) {

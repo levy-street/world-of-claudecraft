@@ -13007,6 +13007,9 @@
       var(--color-aj-nav);
     scrollbar-width: thin;
     scrollbar-color: var(--color-aj-ring) transparent;
+    /* Arrow keys focus rows above the fold: they land below the sticky
+       search, never hidden under it. */
+    scroll-padding-top: 66px;
   }
   /* The search stays in reach while the list scrolls under it. */
   #adventure-journal-window .aj-nav-top {
@@ -13148,8 +13151,12 @@
     width: 16px;
     height: 16px;
   }
-  /* The Dungeons, folded into one bar: the name, how many are cleared, and a
-     stack of their round scene thumbnails. */
+  /* The Dungeons, folded into one bar (a disclosure inside its heading): the
+     name, how many are cleared, and a stack of their round scene thumbnails. */
+  #adventure-journal-window .aj-group-heading {
+    margin: 0;
+    font: inherit;
+  }
   #adventure-journal-window .aj-group-bar {
     display: flex;
     align-items: center;
@@ -13227,6 +13234,11 @@
   #adventure-journal-window .aj-group-bar[aria-expanded="true"] .aj-chevron .aj-glyph,
   #adventure-journal-window .aj-card.expanded .aj-chevron .aj-glyph {
     transform: none;
+  }
+  /* On a card the chevron sits over the art's lightest edge: the soft ink
+     keeps it 3:1 there. */
+  #adventure-journal-window .aj-card .aj-chevron {
+    color: var(--color-aj-soft);
   }
   #adventure-journal-window .aj-group-dungeon .aj-cards {
     margin-top: 8px;
@@ -14997,6 +15009,14 @@
     #adventure-journal-window .aj-card,
     #adventure-journal-window .aj-group-bar {
       outline: 1px solid CanvasText;
+    }
+    /* The progress bar keeps its lit segments in system colours. */
+    #adventure-journal-window .aj-card-bar i {
+      background: Canvas;
+      outline: 1px solid CanvasText;
+    }
+    #adventure-journal-window .aj-card-bar i.on {
+      background: Highlight;
     }
     #adventure-journal-window .aj-card.expanded,
     #adventure-journal-window .aj-boss.active,

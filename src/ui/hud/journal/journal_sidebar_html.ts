@@ -161,7 +161,7 @@ function dungeonsHtml(bar: JournalDungeonsBar, cards: readonly JournalSidebarCar
         )}" decoding="async">`,
     )
     .join('');
-  return `<section class="aj-group aj-group-dungeon${bar.expanded ? ' expanded' : ''}" aria-labelledby="aj-group-dungeon"><button type="button" class="aj-group-bar" data-nav-item data-group="dungeon" ${FOCUS_KEY_ATTR}="${JOURNAL_DUNGEON_GROUP}" aria-expanded="${
+  return `<section class="aj-group aj-group-dungeon${bar.expanded ? ' expanded' : ''}" aria-labelledby="aj-group-dungeon"><h3 class="aj-group-heading"><button type="button" class="aj-group-bar" data-nav-item data-group="dungeon" ${FOCUS_KEY_ATTR}="${JOURNAL_DUNGEON_GROUP}" aria-expanded="${
     bar.expanded
   }"${bar.expanded ? ` aria-controls="${listId}"` : ''}><span class="aj-group-ico" aria-hidden="true">${svgIcon(
     'dfinder',
@@ -169,7 +169,7 @@ function dungeonsHtml(bar: JournalDungeonsBar, cards: readonly JournalSidebarCar
     t('hudChrome.adventureJournal.groupDungeons'),
   )}${bar.current ? '<span class="aj-here-dot" aria-hidden="true"></span>' : ''}</span><span class="aj-group-sub">${esc(
     cleared,
-  )}</span></span><span class="aj-thumbs" aria-hidden="true">${thumbs}</span><span class="aj-chevron" aria-hidden="true">${GLYPH_CHEVRON}</span></button>${
+  )}</span></span><span class="aj-thumbs" aria-hidden="true">${thumbs}</span><span class="aj-chevron" aria-hidden="true">${GLYPH_CHEVRON}</span></button></h3>${
     bar.expanded ? `<div class="aj-cards" id="${listId}">${cards.map(cardHtml).join('')}</div>` : ''
   }</section>`;
 }

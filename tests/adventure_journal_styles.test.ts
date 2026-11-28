@@ -355,8 +355,22 @@ describe('Adventure Journal styles', () => {
       alphaOf('--color-aj-accent-strong'),
       over(token('--color-aj-win'), 1, [0, 0, 0]),
     );
-    expect(contrast(token('--color-aj-bright'), hexOf(plate))).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(token('--color-aj-accent-hi'), hexOf(plate))).toBeGreaterThanOrEqual(4.5);
+    for (const ink of [
+      '--color-aj-bright',
+      '--color-aj-accent-hi',
+      '--color-aj-done',
+      '--color-aj-everyone',
+      '--color-aj-mute',
+    ]) {
+      expect(contrast(token(ink), hexOf(plate)), `${ink} on the plate`).toBeGreaterThanOrEqual(4.5);
+    }
+    // The card's chevron (a state glyph, 3:1) at the art's light right edge.
+    expect(rule(desktopCss, '#adventure-journal-window .aj-card .aj-chevron')).toContain(
+      'var(--color-aj-soft)',
+    );
+    expect(
+      contrast(token('--color-aj-soft'), hexOf(worstAt('--color-aj-card-veil-end'))),
+    ).toBeGreaterThanOrEqual(3);
     // The check badge's glyph on its green.
     expect(
       contrast(token('--color-aj-done-ink'), token('--color-aj-done-deep')),
@@ -388,6 +402,28 @@ describe('Adventure Journal styles', () => {
           '  body.mobile-touch #adventure-journal-window .aj-group-bar',
       ),
     ).toMatch(/min-height:\s*44px/);
+    // A row focused above the fold lands below the sticky search, not under it.
+    const navTop = rule(desktopCss, '#adventure-journal-window .aj-nav-top');
+    const topHeight = (body: string, input: number) => {
+      const pad = body.match(/padding:\s*(\d+)px \d+px (\d+)px/);
+      return Number(pad?.[1]) + Number(pad?.[2]) + input;
+    };
+    const desktopPad = Number(
+      rule(desktopCss, '#adventure-journal-window .aj-nav').match(
+        /scroll-padding-top:\s*(\d+)px/,
+      )?.[1],
+    );
+    expect(desktopPad).toBeGreaterThanOrEqual(topHeight(navTop, 38));
+    const phonePad = Number(
+      rule(mobileCss, 'body.mobile-touch #adventure-journal-window .aj-nav').match(
+        /scroll-padding-top:\s*(\d+)px/,
+      )?.[1],
+    );
+    expect(phonePad).toBeGreaterThanOrEqual(
+      topHeight(rule(mobileCss, 'body.mobile-touch #adventure-journal-window .aj-nav-top'), 44),
+    );
+    // Forced colours keep the bar's lit segments.
+    expect(desktopCss).toMatch(/\.aj-card-bar i\.on\s*\{\s*background:\s*Highlight/);
     // The search stays on top of the scrolling list, and steps aside for its results.
     expect(rule(desktopCss, '#adventure-journal-window .aj-nav-top')).toMatch(/position:\s*sticky/);
     expect(rule(desktopCss, '#adventure-journal-window .aj-nav.aj-searching .aj-nav-top')).toMatch(
