@@ -917,6 +917,7 @@ export const cs_CZ: AdminTranslations = {
   "dungeon.drowned_temple": "Utopený chrám",
   "dungeon.nythraxis_crypt": "Nythraxisova krypta",
   "dungeon.nythraxis_boss_arena": "Raidová aréna Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Zhroucený relikviář",
   "poi.eastbrook_vale.0": "Eastbrook",
   "poi.eastbrook_vale.1": "Vlčí běh",

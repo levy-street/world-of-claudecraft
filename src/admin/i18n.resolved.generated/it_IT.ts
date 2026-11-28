@@ -917,6 +917,7 @@ export const it_IT: AdminTranslations = {
   "dungeon.drowned_temple": "Il Tempio Annegato",
   "dungeon.nythraxis_crypt": "Cripta abbandonata",
   "dungeon.nythraxis_boss_arena": "Arena d'incursione di Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Il Reliquiario Crollato",
   "poi.eastbrook_vale.0": "Eastbrook",
   "poi.eastbrook_vale.1": "Pista dei Lupi",

@@ -917,6 +917,7 @@ export const id_ID: AdminTranslations = {
   "dungeon.drowned_temple": "Kuil Tenggelam",
   "dungeon.nythraxis_crypt": "Kripta Terbengkalai",
   "dungeon.nythraxis_boss_arena": "Arena Raid Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Reliquary yang Runtuh",
   "poi.eastbrook_vale.0": "Eastbrook",
   "poi.eastbrook_vale.1": "Jalur Serigala",

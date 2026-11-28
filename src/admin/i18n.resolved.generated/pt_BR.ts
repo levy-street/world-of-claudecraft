@@ -917,6 +917,7 @@ export const pt_BR: AdminTranslations = {
   "dungeon.drowned_temple": "O Templo Afogado",
   "dungeon.nythraxis_crypt": "Cripta abandonada",
   "dungeon.nythraxis_boss_arena": "Arena de raide de Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "O Relicário Desmoronado",
   "poi.eastbrook_vale.0": "Eastbrook",
   "poi.eastbrook_vale.1": "Trilha dos Lobos",

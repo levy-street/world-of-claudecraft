@@ -917,6 +917,7 @@ export const vi_VN: AdminTranslations = {
   "dungeon.drowned_temple": "Ngôi Đền Chết Chìm",
   "dungeon.nythraxis_crypt": "Hầm Mộ Hoang Phế",
   "dungeon.nythraxis_boss_arena": "Đấu Trường Raid Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Thánh Tích Sụp Đổ",
   "poi.eastbrook_vale.0": "Đông Khê",
   "poi.eastbrook_vale.1": "Đường Sói",
