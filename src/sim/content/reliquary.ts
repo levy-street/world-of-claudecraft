@@ -32,6 +32,8 @@ import {
   RIFT_LEGENDARY_ITEM_IDS,
   RIFT_RARE_ITEM_IDS,
 } from './rift/items';
+import { SMITH_HEART_PLAYABLE } from './smith_heart';
+import { SMITH_HEART_FEAT_DEEDS } from './smith_heart_rewards';
 import { VAULT_MATERIAL_POOL } from './treasure_maps';
 
 /** Top-level shelf ids (Overview is virtual UI, not a catalog shelf row). */
@@ -251,6 +253,8 @@ const fromActivity = (activityId: ReliquaryActivitySourceId): ReliquarySourceHin
   hint({ sourceKind: 'activity', sourceId: activityId });
 const fromZone = (zoneId: string): ReliquarySourceHint =>
   hint({ sourceKind: 'zone', sourceId: zoneId });
+const fromDeed = (deedId: string): ReliquarySourceHint =>
+  hint({ sourceKind: 'deed', sourceId: deedId });
 
 function items(...entries: readonly RelicEntry[]): ReliquaryRelicDef[] {
   return entries.map((e) => withSource({ kind: 'item', itemId: entryId(e) }, e));
@@ -423,10 +427,20 @@ export const RELIQUARY_HORIZON_WEAPON_SKINS = [
   'encore_bow',
   'meteorlatch_crossbow',
   'lantern_hall_sword',
-  // The Smith's Heart arms (seamcaller_maul, squallcrest_sword, rimelight_staff,
-  // hearthbrand_sword, duskwick_staff) are earned only through the raid's encounter feats, and
-  // the raid is dev-gated, so they get no Reliquary row until it ships
-  // (tests/smith_heart_launch_guard.test.ts demands the rows in the change that flips it).
+  // The Smith's Heart arms (content/weapon_skins.ts SMITHS_HEART_WEAPON_SKINS, in encounter
+  // order), earned only through the raid's encounter feats. Listed only once
+  // SMITH_HEART_PLAYABLE flips: until then the feats are hidden deeds, and a hidden deed's
+  // reward never enters the Reliquary (tests/smith_heart_launch_guard.test.ts and
+  // tests/smith_heart_launch_preview.test.ts pin both sides).
+  ...(SMITH_HEART_PLAYABLE
+    ? ([
+        'seamcaller_maul',
+        'squallcrest_sword',
+        'rimelight_staff',
+        'hearthbrand_sword',
+        'duskwick_staff',
+      ] as const)
+    : []),
 ] as const;
 
 // The skins NOT sold by the store (WeaponSkinDef.earnedFrom), each naming where it is earned.
@@ -436,6 +450,12 @@ const WEAPON_SKIN_SOURCES: Readonly<
   Partial<Record<(typeof RELIQUARY_HORIZON_WEAPON_SKINS)[number], ReliquarySourceHints>>
 > = {
   lantern_hall_sword: fromActivity('lantern_hall_quartermaster'),
+  // Each Smith's Heart arm's one door is its encounter's feat deed.
+  seamcaller_maul: fromDeed(SMITH_HEART_FEAT_DEEDS.hammer_council),
+  squallcrest_sword: fromDeed(SMITH_HEART_FEAT_DEEDS.breath),
+  rimelight_staff: fromDeed(SMITH_HEART_FEAT_DEEDS.quench),
+  hearthbrand_sword: fromDeed(SMITH_HEART_FEAT_DEEDS.heat),
+  duskwick_staff: fromDeed(SMITH_HEART_FEAT_DEEDS.masterless),
 };
 
 function weaponSkinEntries(

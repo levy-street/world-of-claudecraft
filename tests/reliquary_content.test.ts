@@ -2732,9 +2732,12 @@ describe('Reliquary Horizons shelf (Phase 8)', () => {
     const page = RELIQUARY_PAGES_BY_ID.horizons_weapon_skins;
     const ids = page.relics.filter((r) => r.kind === 'weapon_skin').map((r) => r.skinId);
     expect(ids).toEqual([...RELIQUARY_HORIZON_WEAPON_SKINS]);
-    // every skin but the ones reserved for a future raid (obtainable nowhere yet, so no row)
+    // every skin but the Smith's Heart's while the raid is closed (obtainable nowhere yet,
+    // so no row); they join the page the day SMITH_HEART_PLAYABLE flips
     expect(RESERVED_WEAPON_SKIN_IDS.length).toBeGreaterThan(0);
-    const live = WEAPON_SKIN_LIST.filter((s) => !RESERVED_WEAPON_SKIN_IDS.includes(s.id))
+    const live = WEAPON_SKIN_LIST.filter(
+      (s) => SMITH_HEART_PLAYABLE || !RESERVED_WEAPON_SKIN_IDS.includes(s.id),
+    )
       .map((s) => s.id)
       .sort();
     expect([...ids].sort()).toEqual(live);
@@ -4412,7 +4415,8 @@ describe('Reliquary source hint coverage', () => {
     // executed ruling this row can no longer show.
     // 29 store skins plus Lantern Hall's earned blade, each row naming its own door (the four
     // elemental arms are reserved for a future raid and have no row)
-    expect(RELIQUARY_HORIZON_WEAPON_SKINS.length).toBe(30);
+    // (the Smith's Heart's five arms join with the raid, each naming its feat deed)
+    expect(RELIQUARY_HORIZON_WEAPON_SKINS.length).toBe(SMITH_HEART_PLAYABLE ? 35 : 30);
     // two doors now, so no page default: every row names its own
     expect(RELIQUARY_PAGES_BY_ID.horizons_weapon_skins.sourceDefault).toBeUndefined();
     const skins = RELIQUARY_PAGES_BY_ID.horizons_weapon_skins;
@@ -4428,7 +4432,8 @@ describe('Reliquary source hint coverage', () => {
       { sourceKind: 'activity', sourceId: 'lantern_hall_quartermaster' },
     ]);
     // the reserved elemental arms have no row, so no door to name
-    for (const id of RESERVED_WEAPON_SKIN_IDS) expect(() => row(id), id).toThrow(/no .* row/);
+    if (!SMITH_HEART_PLAYABLE)
+      for (const id of RESERVED_WEAPON_SKIN_IDS) expect(() => row(id), id).toThrow(/no .* row/);
   });
 
   it('multi-source pages give every relic its OWN hint (no inherited stragglers)', () => {
