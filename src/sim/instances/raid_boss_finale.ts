@@ -66,7 +66,11 @@ export function payPerBossRaidHeroicFinale(
       grantEarnedHeroicMarks(ctx, meta.entityId, finale.marksPerParticipant);
     } else if (inst.enteredBy.has(meta.entityId)) {
       ctx.mailHeroicMarks(meta.entityId, HEROIC_MARK_CURRENCY_ID, finale.marksPerParticipant);
-    }
+    } else continue;
+    // A paid raider's Book of Deeds re-evaluates, as awardHeroicMarks does. The
+    // heroic daily circuit (PlayerMeta.heroicDaily) is left alone: it reads the
+    // five-player heroics only (deeds.ts MARK_CIRCUIT_DUNGEONS).
+    ctx.markDeedsDirty(meta.entityId);
   }
   const count = ctx.rng.int(WYRMFALL_BOSS_MIN, WYRMFALL_BOSS_MAX);
   deliverWyrmfallCores(ctx, inst, unsaved, presentIds, count);

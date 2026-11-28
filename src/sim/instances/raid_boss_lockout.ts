@@ -34,7 +34,10 @@
 // judge the pre-kill locks, and it pays its own vault and quest credit before
 // it stamps; a council's lock lands with its LAST body
 // (boss_kill_tally.ts completedBossEncounter), while every body's corpse is
-// gated. Draws NO rng; reads only the host lockout clock.
+// gated. Draws NO rng of its own and reads only the host lockout clock; the
+// Heroic finale it settles (raid_boss_finale.ts) draws ONE int, the Wyrmfall
+// Cores' count, on a credited Heroic final-boss kill with an unsaved raider,
+// after every loot and companion roll of the death.
 
 import {
   BOSS_KILL_ENCOUNTERS,
