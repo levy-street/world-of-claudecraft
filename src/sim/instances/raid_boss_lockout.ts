@@ -50,6 +50,7 @@ import { onRaidBossKilledForWeeklyQuests } from '../weekly_quests';
 import { recordWeeklyRaidClear } from '../weekly_rewards';
 import { instanceLockoutMetas } from './dungeons';
 import { payPerBossRaidHeroicFinale } from './raid_boss_finale';
+import { durableMemberKey } from './raid_return';
 
 /** The lock a dying body of a per-boss raid is judged on. */
 export interface BossLockout {
@@ -131,6 +132,12 @@ export function settleBossLockoutDeath(
   // every kill they help with).
   const until = ctx.weeklyRaidResetMs(ctx.lockoutNowMs());
   for (const meta of struck.values()) {
-    if (fresh.has(meta.entityId)) meta.raidLockouts.set(lock.lockId, until);
+    if (!fresh.has(meta.entityId)) continue;
+    meta.raidLockouts.set(lock.lockId, until);
+    // The raid return route's ledger (raid_return.ts): a raider this kill saves
+    // who walked through the door may find the way back to this run once it is
+    // cleared, after leaving the group (a parked alt never entered: no key).
+    if (inst.enteredBy.has(meta.entityId))
+      inst.raidReturnKeys.add(durableMemberKey(ctx, meta.entityId));
   }
 }

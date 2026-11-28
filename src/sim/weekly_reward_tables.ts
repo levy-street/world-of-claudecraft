@@ -1,5 +1,5 @@
 // Boss-table eligibility is content-bounded. No character cache or random draws here.
-import { HEROIC_DUNGEON_TUNING, PER_BOSS_RAID_HEROIC_FINALES } from './content/dungeon_difficulty';
+import { HEROIC_DUNGEON_TUNING } from './content/dungeon_difficulty';
 import { FINDER_ACTIVITIES, finderEncounterBodyIds } from './content/dungeon_finder';
 import { HEROIC_BOSS_LOOT, NYTHRAXIS_RAID_BOSS_ID } from './content/heroic_loot';
 import {
@@ -7,6 +7,7 @@ import {
   NYTHRAXIS_RELOCATED_TRINKET_IDS,
 } from './content/nythraxis_loot';
 import { DUNGEONS, ITEMS, MOBS } from './data';
+import { finalBossIdFor } from './instances/difficulty';
 import { RAID_MIN_PLAYERS } from './item_level';
 import { heroicLootItemId } from './loot/heroic_item';
 import { PER_BOSS_LOCKOUT_RAIDS } from './raid_boss_lockout_id';
@@ -24,12 +25,8 @@ export type WeeklyBossUnlocks = Record<string, number>;
  *  tuning row: its fights own their Heroic numbers). Undefined for an instance
  *  the vault does not track. */
 export function weeklyFinalBossOf(dungeonId: string): string | undefined {
-  return (
-    HEROIC_DUNGEON_TUNING[dungeonId]?.finalBossId ??
-    (PER_BOSS_LOCKOUT_RAIDS.has(dungeonId)
-      ? PER_BOSS_RAID_HEROIC_FINALES[dungeonId]?.finalBossId
-      : undefined)
-  );
+  if (HEROIC_DUNGEON_TUNING[dungeonId]) return finalBossIdFor(dungeonId);
+  return PER_BOSS_LOCKOUT_RAIDS.has(dungeonId) ? finalBossIdFor(dungeonId) : undefined;
 }
 
 // The finder owns the authored encounter list, including named mid-bosses that

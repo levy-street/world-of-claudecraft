@@ -3,6 +3,7 @@ import {
   HEROIC_MOB_TUNING,
   type HeroicMobTuning,
   NORMAL_DUNGEON_TUNING,
+  PER_BOSS_RAID_HEROIC_FINALES,
   SELF_TUNED_HEROIC_DUNGEON_IDS,
 } from '../content/dungeon_difficulty';
 import { MOBS } from '../data';
@@ -33,6 +34,15 @@ export const HEROIC_MIN_MOVE_SPEED = 8;
 export function heroicMoveSpeed(templateMoveSpeed: number): number {
   if (templateMoveSpeed <= 0) return templateMoveSpeed;
   return Math.max(templateMoveSpeed, HEROIC_MIN_MOVE_SPEED);
+}
+
+/** The final boss of an instance with one (its heroic tuning row's, else a per-boss raid's
+ *  finale, the Smith's Heart's Ashgrand), or undefined. Difficulty-agnostic. */
+export function finalBossIdFor(dungeonId: string): string | undefined {
+  return (
+    HEROIC_DUNGEON_TUNING[dungeonId]?.finalBossId ??
+    PER_BOSS_RAID_HEROIC_FINALES[dungeonId]?.finalBossId
+  );
 }
 
 export function claimDifficultyForDungeon(
