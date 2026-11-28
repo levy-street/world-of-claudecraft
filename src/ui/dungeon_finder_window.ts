@@ -58,6 +58,7 @@ import {
   type FinderActivityDetailView,
   type FinderActivityRowView,
   type FinderBoardPanelView,
+  type FinderBossSaves,
   type FinderClocksView,
   type FinderEncounterViewModel,
   type FinderLootGroupView,
@@ -791,13 +792,20 @@ export class DungeonFinderWindow {
     return `<div class="df-cols df-pane-${this.pane}">${rail}${detailHtml}</div>`;
   }
 
+  /** A per-boss raid's weekly saves, partly saved (a whole save reads as a lock). */
+  private bossSavesLabel(saves: FinderBossSaves): string {
+    return t('hudChrome.finder.bossSaves', { saved: num(saves.saved), total: num(saves.total) });
+  }
+
   private rowHtml(r: FinderActivityRowView): string {
     const name = adventureName(r);
     const badge = r.kind === 'delve' ? '' : this.difficultyBadge(r.difficulty);
     const lock =
       r.lockedMinutes > 0
         ? `<span class="df-lock">${esc(t('hudChrome.finder.lockedFor', { minutes: num(r.lockedMinutes) }))}</span>`
-        : '';
+        : r.bossSaves && r.bossSaves.saved > 0
+          ? `<span class="df-lock">${esc(this.bossSavesLabel(r.bossSaves))}</span>`
+          : '';
     const blocked = r.blocked
       ? `<span class="df-blocked">${esc(t('hudChrome.finder.levelUnavailable'))}</span>`
       : '';
@@ -837,13 +845,15 @@ export class DungeonFinderWindow {
     const lockLine =
       d.lockedMinutes > 0
         ? esc(t('hudChrome.finder.lockedFor', { minutes: num(d.lockedMinutes) }))
-        : esc(
-            d.lockout === 'daily'
-              ? t('hudChrome.finder.lockoutDaily')
-              : d.lockout === 'weekly'
-                ? t('hudChrome.finder.lockoutWeekly')
-                : t('hudChrome.finder.lockoutNone'),
-          );
+        : d.bossSaves && d.bossSaves.saved > 0
+          ? esc(this.bossSavesLabel(d.bossSaves))
+          : esc(
+              d.lockout === 'daily'
+                ? t('hudChrome.finder.lockoutDaily')
+                : d.lockout === 'weekly'
+                  ? t('hudChrome.finder.lockoutWeekly')
+                  : t('hudChrome.finder.lockoutNone'),
+            );
     const attunement = d.attunementQuestId
       ? `<div class="df-meta-row">${esc(
           t('hudChrome.finder.attunement', {

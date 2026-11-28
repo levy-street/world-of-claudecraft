@@ -8,10 +8,15 @@
 //     (a quest-only drop, the essence quest's remnant, is not loot, and neither is
 //     the finale's money entry) and its Guide
 //     page in the same change, give the five raid weapon appearances their
-//     Reliquary rows and fill the essence coffer's Normal table, or this reds.
+//     Reliquary rows and fill the essence coffer's Normal table, or this reds;
+//   - its Dungeon Finder rows stay out of every offered surface until then,
+//     and the flip brings each finder encounter's prerendered portrait
+//     (scripts/render_finder_portraits.mjs, once the bodies are its own).
 
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEEDS } from '../src/sim/content/deeds';
+import { FINDER_ACTIVITIES, FINDER_ACTIVITY_CATALOGUE } from '../src/sim/content/dungeon_finder';
 import { RELIQUARY_HORIZON_WEAPON_SKINS } from '../src/sim/content/reliquary';
 import {
   SMITH_HEART_DUNGEON,
@@ -44,10 +49,12 @@ describe("the Smith's Heart launch guard", () => {
   });
 
   it.runIf(!SMITH_HEART_PLAYABLE)(
-    'while dev-gated: hidden from the Guide, every deed hidden',
+    'while dev-gated: hidden from the Guide, every deed hidden, no finder row offered',
     () => {
       expect(DUNGEONS[SMITH_HEART_DUNGEON].guideVisible).toBe(false);
       for (const d of raidDeeds) expect(d.hidden, d.id).toBe(true);
+      expect(FINDER_ACTIVITIES.some((a) => a.dungeonId === SMITH_HEART_DUNGEON)).toBe(false);
+      expect(FINDER_ACTIVITY_CATALOGUE.some((a) => a.dungeonId === SMITH_HEART_DUNGEON)).toBe(true);
     },
   );
 
@@ -65,6 +72,11 @@ describe("the Smith's Heart launch guard", () => {
     }
     // The essence quest's weekly coffer must have something to give.
     expect(SMITH_HEART_NORMAL_LOOT_ITEM_IDS.length).toBeGreaterThan(0);
+    // The finder offers the raid, each encounter with its prerendered portrait.
+    const rows = FINDER_ACTIVITIES.filter((a) => a.dungeonId === SMITH_HEART_DUNGEON);
+    expect(rows.length).toBe(2);
+    for (const e of rows[0].encounters)
+      expect(existsSync(`public/ui/dungeons/${e.mobId}.webp`), e.mobId).toBe(true);
     for (const skin of Object.values(SMITHS_HEART_WEAPON_SKINS))
       expect(RELIQUARY_HORIZON_WEAPON_SKINS as readonly string[], skin).toContain(skin);
   });

@@ -16519,6 +16519,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lockoutWeekly': 'Еженедельное закрепление за каждым боссом',
   'hudChrome.finder.lockoutNone': 'Без закрепления',
   'hudChrome.finder.lockedFor': 'Закрыто еще примерно {minutes} мин',
+  'hudChrome.finder.bossSaves': 'Боссов с сохранением на этой неделе: {saved} из {total}',
   'hudChrome.finder.attunement': 'Требуется допуск: {quest}',
   'hudChrome.finder.heroicMarks': 'Героические знаки: {count} на игрока',
   'hudChrome.finder.entrance': 'Вход: {zone}',
@@ -16737,6 +16738,71 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Указ наковальни (три удара молотом по всему рейду, вылечивайте)',
   'hudChrome.finder.mech.masters_assembly':
     'Сборка мастера (блокируйте лучи кузни, меняйте блокирующих)',
+  'hudChrome.finder.mech.heart_mountains_wrath':
+    'Гнев горы (прячьтесь в тени за колонной, с противоположной от заклинателя стороны)',
+  'hudChrome.finder.mech.heart_wake_the_stone':
+    'Пробуждение камня (пропустите заклинание, нужное для следующего Гнева, остальные прерывайте)',
+  'hudChrome.finder.mech.heart_mountains_rush':
+    'Натиск горы (отмеченный: поставьте Проклятую колонну между собой и Хротмаром)',
+  'hudChrome.finder.mech.heart_hammers_weight': 'Тяжесть Молота (смена танков сразу после удара)',
+  'hudChrome.finder.mech.heart_song_of_the_seam': 'Песнь жилы (прерывайте её каждый раз)',
+  'hudChrome.finder.mech.heart_grieving_fury':
+    'Скорбная ярость (доведите обоих до низкого здоровья и убейте почти одновременно)',
+  'hudChrome.finder.mech.heart_bellows_wind':
+    'Ветер мехов (идите против ветра, никогда не стойте на месте у края)',
+  'hudChrome.finder.mech.heart_circle_of_calm':
+    'Круг затишья (круги капитана Тессали удерживают игроков внутри)',
+  'hudChrome.finder.mech.heart_indrawn_breath': 'Вдох (идите прямо прочь от его пасти)',
+  'hudChrome.finder.mech.heart_summit_roar':
+    'Рёв вершины (стойте рядом, затем идите назад против порыва)',
+  'hudChrome.finder.mech.heart_bellows_blow':
+    'Удар мехов (накапливающийся отброс для смены танков)',
+  'hudChrome.finder.mech.heart_islands_of_the_wind':
+    'Острова ветра (на половине здоровья очистите острова и усмирите оба Камня затишья)',
+  'hudChrome.finder.mech.heart_thunders_cradle':
+    'Колыбель грома (соберитесь под золотым кругом поднятого игрока)',
+  'hudChrome.finder.mech.heart_knotted_gale':
+    'Узел бури (только героический режим, поднимите его и бросьте с ближайшего края)',
+  'hudChrome.finder.mech.heart_quenching_cold':
+    'Холод закалки (держитесь группами по трое и больше и не стойте на месте)',
+  'hudChrome.finder.mech.heart_encased_in_rime':
+    'Оковы изморози (не давайте шкале холода заполниться)',
+  'hudChrome.finder.mech.heart_groaning_ice':
+    'Стонущий лёд (переводите группу, пока лёд не треснул)',
+  'hudChrome.finder.mech.heart_living_rime':
+    'Живая изморозь (лекари в первую очередь пробивают корку)',
+  'hudChrome.finder.mech.heart_tempering_strike':
+    'Закаляющий удар (накапливающийся дебафф для смены танков)',
+  'hudChrome.finder.mech.heart_crossing_blade':
+    'Скрещённый клинок (отмеченный: уведите линию от рейда)',
+  'hudChrome.finder.mech.heart_wheel_of_the_hearth':
+    'Колесо Очага (стойте в тёмном секторе, переходите, когда огонь погаснет)',
+  'hudChrome.finder.mech.heart_basalt_fist':
+    'Базальтовый кулак (отмеченный: уйдите с точки, стойте между полосами)',
+  'hudChrome.finder.mech.heart_cinder_grip':
+    'Пепельная Хватка (накапливающийся дебафф для смены танков)',
+  'hudChrome.finder.mech.heart_overflows':
+    'Переполнение источника (идите к светящимся проходам в лавовых волнах, остановите Порождения источника)',
+  'hudChrome.finder.mech.heart_hearthseeds':
+    'Семя Очага (сбрасывайте вместе, подальше от рейда, затем убегайте)',
+  'hudChrome.finder.mech.heart_rolling_cinder':
+    'Катящийся уголь (преследуемый уводит его, остальные отбивают)',
+  'hudChrome.finder.mech.heart_live_coal':
+    'Живой уголь (только героический режим, лекари пробивают поглощение, носители держатся порознь)',
+  'hudChrome.finder.mech.heart_four_quarters':
+    'Четыре четверти (Эшгранд черпает силу той четверти, где стоит)',
+  'hudChrome.finder.mech.heart_overload':
+    'Перегрузка (танки по очереди проводят его через четверти)',
+  'hudChrome.finder.mech.heart_elemental_strike':
+    'Стихийный удар (накапливающийся дебафф для смены танков)',
+  'hudChrome.finder.mech.heart_weight_of_the_anvil':
+    'Тяжесть наковальни (весь рейд собирается на отмеченном игроке)',
+  'hudChrome.finder.mech.heart_opposing_elements':
+    'Противоположные стихии (встретьтесь со своей противоположностью: Огонь со Льдом, Земля с Молнией)',
+  'hudChrome.finder.mech.heart_call_of_the_quarters':
+    'Зов четвертей (убейте каждый Осколок до конца поддержания)',
+  'hudChrome.finder.mech.heart_forge_fury':
+    'Ярость горна (только героический режим, жёсткий энрейдж: победите босса вовремя)',
 
   'hudChrome.steam.link': 'Привязать Steam',
   'hudChrome.steam.unlink': 'Отвязать Steam',

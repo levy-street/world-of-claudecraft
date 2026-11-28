@@ -25,7 +25,15 @@ location, difficulty, and lockouts without adding a continuous rendering cost to
 | Abandoned Crypt | Normal | 20 | No automatic queue |
 | Nythraxis Raid Arena | Normal | 20 | 2 tanks, 2 healers, 6 DPS |
 | Crucible of the Last Spring (Ignivar raid) | Normal | 20 | 2 tanks, 2 healers, 6 DPS |
+| The Smith's Heart (closed until launch) | Normal | 20 | 2 tanks, 2 healers, 6 DPS |
 | Every supported heroic dungeon or raid | Heroic | 20 | Same size and role split as normal |
+
+The Smith's Heart is authored in the catalogue (`FINDER_ACTIVITY_CATALOGUE`, ONE activity for the
+whole raid on each difficulty) but carries `released: SMITH_HEART_PLAYABLE`, so it stays out of
+`FINDER_ACTIVITIES` (every queue, listing, window and id lookup) until the raid opens; its
+encounters already count for the boss kill tally and its per-boss lockout. It locks per boss on
+the weekly raid reset, so the window names a partly saved run's count ("Bosses saved this week")
+and reads it as locked only once every boss is saved.
 
 Eligibility is strict inside the finder. Every member of a queued partial group, every listing
 member, and every applicant must be eligible for the selected activity. This prevents finder-made

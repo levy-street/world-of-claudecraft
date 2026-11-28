@@ -28,7 +28,6 @@ import { PER_BOSS_LOCKOUT_RAIDS } from '../../../sim/raid_boss_lockout_id';
 import { PARTY_MAX, RAID_MAX } from '../../../sim/social/party';
 import type { RaidLockout } from '../../../world_api/dungeons';
 import { activitySceneUrl } from '../../dungeon_activity_art';
-import { JOURNAL_BACKDROP_DIR } from './journal_backdrop_view';
 import type { JournalInstance, JournalTier } from './journal_catalog';
 import { journalInstance, journalPageBodies } from './journal_catalog';
 import {
@@ -93,13 +92,6 @@ export interface JournalSidebar {
   raids: { cards: readonly JournalSidebarCard[] } | null;
 }
 
-// The Smith's Heart has no Dungeon Finder scene yet: its card wears its own
-// room picture (the Hearth, Ignazhar's wellspring), one of the journal's
-// committed banner backdrops.
-const CARD_ART: Readonly<Record<string, string>> = {
-  [SMITH_HEART_DUNGEON]: `${JOURNAL_BACKDROP_DIR}smith_heart_heat.webp`,
-};
-
 // Where each scene's subject sits, so the wide picture's interesting part
 // shows in the card's short strip (CSS object-position). Cosmetic only.
 const CARD_ART_FOCUS: Readonly<Record<string, string>> = {
@@ -151,9 +143,7 @@ export function journalCardMeta(instance: JournalInstance): JournalCardMeta {
     size,
     minLevel,
     maxLevel,
-    artUrl: Object.hasOwn(CARD_ART, instance.id)
-      ? CARD_ART[instance.id]
-      : activitySceneUrl(instance.id),
+    artUrl: activitySceneUrl(instance.id),
     artFocus: Object.hasOwn(CARD_ART_FOCUS, instance.id)
       ? CARD_ART_FOCUS[instance.id]
       : DEFAULT_FOCUS,

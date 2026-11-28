@@ -4,12 +4,20 @@
 // multi-player Sim, per docs/prd/dungeon-finder.md.
 
 import { describe, expect, it } from 'vitest';
+import { BOSS_KILL_ENCOUNTERS } from '../src/sim/boss_kill_tally';
 import {
   FINDER_ACTIVITIES,
+  FINDER_ACTIVITY_CATALOGUE,
   FINDER_CLASS_ROLES,
   finderActivity,
   finderEncounterBodyIds,
 } from '../src/sim/content/dungeon_finder';
+import {
+  SMITH_HEART_COUNCIL,
+  SMITH_HEART_FINAL_BOSS,
+  SMITH_HEART_GUARDIANS,
+  SMITH_HEART_PLAYABLE,
+} from '../src/sim/content/smith_heart';
 import { FIRST_TALENT_LEVEL, type Role, TALENTS } from '../src/sim/content/talents';
 import { DUNGEONS, MOBS } from '../src/sim/data';
 import { Sim } from '../src/sim/sim';
@@ -98,8 +106,11 @@ function acceptAll(sim: Sim, pids: number[]): SimEvent[] {
 // Catalogue metadata pins (the approved product table, literal by literal).
 // ---------------------------------------------------------------------------
 
+// The Smith's Heart's two rows join the offered list the day its flag flips.
+const HEART_ROWS = SMITH_HEART_PLAYABLE ? ['smith_heart_normal', 'smith_heart_heroic'] : [];
+
 describe('finder catalogue metadata', () => {
-  it('pins the 15 activity ids in catalogue order', () => {
+  it('pins the 15 released activity ids in catalogue order', () => {
     expect(FINDER_ACTIVITIES.map((a) => a.id)).toEqual([
       'hollow_crypt_normal',
       'sunken_bastion_normal',
@@ -116,6 +127,7 @@ describe('finder catalogue metadata', () => {
       'nythraxis_boss_arena_heroic',
       'ignivar_raid_arena_normal',
       'ignivar_raid_arena_heroic',
+      ...HEART_ROWS,
     ]);
   });
 
@@ -139,6 +151,7 @@ describe('finder catalogue metadata', () => {
       nythraxis_boss_arena_heroic: [20, 20],
       ignivar_raid_arena_normal: [20, 20],
       ignivar_raid_arena_heroic: [20, 20],
+      ...Object.fromEntries(HEART_ROWS.map((id) => [id, [20, 20]])),
     });
   });
 
@@ -270,7 +283,9 @@ describe('finder catalogue metadata', () => {
       const locked = a.difficulty === 'heroic' || a.kind === 'raid';
       // The Ignivar rooms are the weekly-reset raid (WEEKLY_LOCKOUT_RAID_ROOMS
       // in src/sim/instances/dungeons.ts); everything else locks daily.
-      const expected = !locked ? 'none' : a.dungeonId === 'ignivar_raid_arena' ? 'weekly' : 'daily';
+      // The Smith's Heart locks per boss on the same weekly reset.
+      const weekly = a.dungeonId === 'ignivar_raid_arena' || a.dungeonId === 'smith_heart';
+      const expected = !locked ? 'none' : weekly ? 'weekly' : 'daily';
       expect(a.lockout, a.id).toBe(expected);
     }
   });
@@ -364,12 +379,100 @@ describe('finder catalogue metadata', () => {
   it('names every encounter mechanic key in the English finder catalogue', () => {
     const keys = new Set(Object.keys(hudChromeStrings.finder.mech));
     const missing: string[] = [];
-    for (const a of FINDER_ACTIVITIES) {
+    // The whole catalogue: an unreleased row ships its copy ahead of its launch.
+    for (const a of FINDER_ACTIVITY_CATALOGUE) {
       for (const e of a.encounters) {
         for (const m of e.mechanics) if (!keys.has(m)) missing.push(`${a.id}/${e.mobId}: ${m}`);
       }
     }
     expect(missing).toEqual([]);
+  });
+});
+
+describe("the Smith's Heart activity", () => {
+  const rows = FINDER_ACTIVITY_CATALOGUE.filter((a) => a.dungeonId === 'smith_heart');
+  const normal = rows.find((a) => a.difficulty === 'normal');
+  const heroic = rows.find((a) => a.difficulty === 'heroic');
+
+  it('is ONE whole-raid activity on both difficulties, authored ahead of its launch', () => {
+    expect(rows.map((a) => a.id)).toEqual(['smith_heart_normal', 'smith_heart_heroic']);
+    for (const a of rows) {
+      expect(a.kind).toBe('raid');
+      expect([a.minLevel, a.maxLevel]).toEqual([20, 20]);
+      expect(a.size).toBe(10);
+      expect(a.composition).toEqual(TEN);
+      expect(a.autoQueue).toBe(true);
+      // Its own cleft is the door; open entry like the Crucible (no attunement).
+      expect(a.entranceDungeonId).toBe('smith_heart');
+      expect(a.attunementQuestId).toBeUndefined();
+      // Every boss locks on its own weekly; no extra room ids to read.
+      expect(a.lockout).toBe('weekly');
+      expect(a.lockoutDungeonIds).toBeUndefined();
+      expect(a.released).toBe(SMITH_HEART_PLAYABLE);
+    }
+  });
+
+  it('stays out of every offered surface while the raid is closed, and joins them when it opens', () => {
+    for (const id of ['smith_heart_normal', 'smith_heart_heroic']) {
+      expect(
+        FINDER_ACTIVITIES.some((a) => a.id === id),
+        id,
+      ).toBe(SMITH_HEART_PLAYABLE);
+      expect(finderActivity(id) !== null, id).toBe(SMITH_HEART_PLAYABLE);
+    }
+    // The offered list is exactly the released catalogue rows, in order.
+    expect(FINDER_ACTIVITIES).toEqual(
+      FINDER_ACTIVITY_CATALOGUE.filter((a) => a.released !== false),
+    );
+    const closed = FINDER_ACTIVITY_CATALOGUE.filter((a) => a.released === false).map((a) => a.id);
+    expect(closed).toEqual(
+      SMITH_HEART_PLAYABLE ? [] : ['smith_heart_normal', 'smith_heart_heroic'],
+    );
+  });
+
+  it('walks the route in order: the council as one encounter of two bodies, Ashgrand last', () => {
+    for (const a of [normal, heroic]) {
+      expect(a?.encounters.map((e) => e.mobId)).toEqual([
+        SMITH_HEART_COUNCIL[0],
+        SMITH_HEART_GUARDIANS.breath,
+        SMITH_HEART_GUARDIANS.quench,
+        SMITH_HEART_GUARDIANS.heat,
+        SMITH_HEART_FINAL_BOSS,
+      ]);
+      expect(a ? finderEncounterBodyIds(a.encounters[0]) : []).toEqual([...SMITH_HEART_COUNCIL]);
+      expect(a?.encounters.filter((e) => e.final).map((e) => e.mobId)).toEqual([
+        SMITH_HEART_FINAL_BOSS,
+      ]);
+      for (const e of a?.encounters ?? []) {
+        expect(MOBS[e.mobId], e.mobId).toBeDefined();
+        expect(e.mechanics.length, e.mobId).toBeGreaterThan(0);
+        for (const m of e.mechanics) expect(m.startsWith('heart_'), m).toBe(true);
+      }
+    }
+  });
+
+  it('heroic keeps every normal chip and adds the hard enrage and the heroic-only mechanics', () => {
+    const n = normal?.encounters ?? [];
+    const h = heroic?.encounters ?? [];
+    expect(h).toHaveLength(n.length);
+    n.forEach((e, i) => {
+      for (const m of e.mechanics) expect(h[i].mechanics).toContain(m);
+      expect(e.mechanics).not.toContain('heart_forge_fury');
+      expect(h[i].mechanics).toContain('heart_forge_fury');
+    });
+    const normalAll = n.flatMap((e) => e.mechanics);
+    for (const heroicOnly of ['heart_knotted_gale', 'heart_live_coal']) {
+      expect(normalAll).not.toContain(heroicOnly);
+      expect(h.flatMap((e) => e.mechanics)).toContain(heroicOnly);
+    }
+  });
+
+  it('every one of its encounters is a tracked boss kill (the per-boss lock reads them)', () => {
+    for (const e of normal?.encounters ?? []) {
+      for (const body of finderEncounterBodyIds(e)) {
+        expect(BOSS_KILL_ENCOUNTERS.get(body)?.mobId, body).toBe(e.mobId);
+      }
+    }
   });
 });
 

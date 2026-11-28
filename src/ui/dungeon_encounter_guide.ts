@@ -1,5 +1,11 @@
 // Emit-only encounter guidance. Raid tactics and tuning stay in the existing journal.
 import type { DungeonDifficulty } from '../sim/types';
+import {
+  type DungeonJournalDef,
+  dungeonJournalSource,
+  type JournalSource,
+} from './boss_journal/journal_view';
+import { SMITH_HEART_JOURNAL } from './boss_journal/raids/smith_heart';
 import { DUNGEON_JOURNALS, dungeonJournalSourceFor } from './boss_journal/registry';
 import type { FinderEncounterViewModel } from './dungeon_finder_view';
 import { esc } from './esc';
@@ -15,6 +21,16 @@ const RAID_BOSSES: Readonly<Record<string, RaidBossGuideBoss>> = {
   varkhul_forgefather_of_the_last_flame: 'varkhul',
   nythraxis_scourge_of_thornpeak: 'nythraxis',
 };
+
+// Raids authored as data-as-code journals, like the five-mans (the Smith's
+// Heart: SMITH_HEART_JOURNAL, the record the Adventure Journal shows), resolve
+// their finder encounters to the same page; the older raids keep the raid
+// guide above.
+const RAID_JOURNALS: readonly DungeonJournalDef[] = [SMITH_HEART_JOURNAL];
+const RAID_JOURNAL_SOURCES = new Map<string, JournalSource>(
+  RAID_JOURNALS.map((def) => [def.dungeonId, dungeonJournalSource(def, 'raid')]),
+);
+const JOURNAL_DEFS: readonly DungeonJournalDef[] = [...DUNGEON_JOURNALS, ...RAID_JOURNALS];
 
 // The regular dungeon drivers are instant, not interruptible casts. Cleaves
 // splash around the primary target, unlike the frontal-only rift variant.
@@ -79,13 +95,15 @@ export function encounterGuideHtml(
   difficulty: DungeonDifficulty,
 ): string {
   const boss = RAID_BOSSES[encounter.mobId];
-  const dungeon = DUNGEON_JOURNALS.find((entry) =>
+  const dungeon = JOURNAL_DEFS.find((entry) =>
     entry.bosses.some((entry) => entry.mobId === encounter.mobId),
   );
   const guide = boss
     ? raidBossGuideView(boss, difficulty)
     : dungeon
-      ? dungeonJournalSourceFor(dungeon.dungeonId)?.view(encounter.mobId, difficulty)
+      ? (
+          dungeonJournalSourceFor(dungeon.dungeonId) ?? RAID_JOURNAL_SOURCES.get(dungeon.dungeonId)
+        )?.view(encounter.mobId, difficulty)
       : null;
   if (guide) {
     const overviewValues =
