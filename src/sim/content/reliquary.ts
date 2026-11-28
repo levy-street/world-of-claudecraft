@@ -33,7 +33,7 @@ import {
   RIFT_RARE_ITEM_IDS,
 } from './rift/items';
 import { SMITH_HEART_PLAYABLE } from './smith_heart';
-import { SMITH_HEART_FEAT_DEEDS } from './smith_heart_rewards';
+import { SMITH_HEART_FEAT_DEEDS, SMITH_HEART_META_DEED } from './smith_heart_rewards';
 import { VAULT_MATERIAL_POOL } from './treasure_maps';
 
 /** Top-level shelf ids (Overview is virtual UI, not a catalog shelf row). */
@@ -307,8 +307,9 @@ export const RELIQUARY_HORIZON_MOUNTS = [
   // Emberwoven Sheaves. Earned reins remain owned after the event closes.
   'emberbristle_broom',
   // The Smith's Heart raid's reward (content/mounts.ts SMITHS_HEART_META_MOUNT). Its one door is
-  // the raid's meta-achievement, built in a later step, so it has no source hint yet and stays on
-  // the pending list (tests/reliquary_content.test.ts SOURCE_PENDING_RULING) until that lands.
+  // the raid's meta deed (src/sim/smith_heart_feat_rewards.ts grants it), a hidden deed while the
+  // raid is closed, so the hint naming it joins MOUNT_SOURCES with the flip and the slot stays on
+  // the pending list (tests/reliquary_content.test.ts SOURCE_PENDING_RULING) until then.
   'quarryheart_charger',
 ] as const;
 
@@ -383,6 +384,9 @@ const MOUNT_SOURCES: Readonly<
   // Hester sells it for five Emberwoven Sheaves (one per daily Old Thatchgrin kill), and
   // since round 10 Old Thatchgrin himself rarely drops it on a daily looted kill.
   emberbristle_broom: [fromVendor('gourdlight_keeper'), fromBoss('gourdlight_thatchgrin')],
+  // The Smith's Heart meta deed's mount: its door is that deed, named only once the raid opens
+  // (a hidden deed never surfaces in the Reliquary, not even as a source hint).
+  ...(SMITH_HEART_PLAYABLE ? { quarryheart_charger: fromDeed(SMITH_HEART_META_DEED) } : {}),
 };
 
 /** Mount slots carrying their MOUNT_SOURCES hints, with RELIQUARY_HORIZON_MOUNTS

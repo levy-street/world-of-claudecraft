@@ -106,6 +106,18 @@ describe("the Smith's Heart, the day it opens", () => {
     }
   });
 
+  it("the Reliquary's charger slot names the meta deed as its door", () => {
+    const page = RELIQUARY_PAGES_BY_ID.horizons_mounts;
+    const relic = page.relics.find(
+      (r) => r.kind === 'mount' && r.mountId === 'quarryheart_charger',
+    );
+    if (!relic) throw new Error('no charger row');
+    expect(reliquaryRelicSource(page, relic)).toEqual([
+      { sourceKind: 'deed', sourceId: 'dgn_heart_meta' },
+    ]);
+    expect(DEEDS.dgn_heart_meta.hidden).toBe(false);
+  });
+
   it('its deeds unhide and its flawless title reaches the Discord feed', () => {
     for (const id of ['dgn_smith_heart_heroic', 'dgn_smith_heart_flawless'])
       expect(DEEDS[id].hidden, id).toBe(false);

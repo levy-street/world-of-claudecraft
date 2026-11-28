@@ -17,7 +17,11 @@ import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEEDS } from '../src/sim/content/deeds';
 import { FINDER_ACTIVITIES, FINDER_ACTIVITY_CATALOGUE } from '../src/sim/content/dungeon_finder';
-import { RELIQUARY_HORIZON_WEAPON_SKINS } from '../src/sim/content/reliquary';
+import {
+  RELIQUARY_HORIZON_WEAPON_SKINS,
+  RELIQUARY_PAGES_BY_ID,
+  reliquaryRelicSource,
+} from '../src/sim/content/reliquary';
 import {
   SMITH_HEART_DUNGEON,
   SMITH_HEART_FINAL_BOSS,
@@ -55,6 +59,17 @@ describe("the Smith's Heart launch guard", () => {
       for (const d of raidDeeds) expect(d.hidden, d.id).toBe(true);
       expect(FINDER_ACTIVITIES.some((a) => a.dungeonId === SMITH_HEART_DUNGEON)).toBe(false);
       expect(FINDER_ACTIVITY_CATALOGUE.some((a) => a.dungeonId === SMITH_HEART_DUNGEON)).toBe(true);
+      // No Reliquary surface names one of its hidden deeds, not even as a source hint.
+      const hidden = new Set(raidDeeds.map((d) => d.id));
+      for (const page of Object.values(RELIQUARY_PAGES_BY_ID)) {
+        for (const relic of page.relics) {
+          if (relic.kind === 'title') expect(hidden.has(relic.deedId), relic.deedId).toBe(false);
+          for (const hint of reliquaryRelicSource(page, relic) ?? []) {
+            if (hint.sourceKind === 'deed')
+              expect(hidden.has(hint.sourceId), `${page.id}: ${hint.sourceId}`).toBe(false);
+          }
+        }
+      }
     },
   );
 

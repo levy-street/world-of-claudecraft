@@ -3258,13 +3258,13 @@ const SOURCE_PENDING_RULING: Readonly<Record<string, readonly string[]>> = {
   // avian_strider left this list when the Rift Watch quartermaster's Champion
   // row gave it a route (content/faction_vendors.ts), and drakemaw_raptor when
   // Balgath's table did (MOUNT_SOURCES hints both).
-  // quarryheart_charger: the Smith's Heart meta-achievement's mount, reserved until the
-  // achievement step wires its grant (content/mounts.ts SMITHS_HEART_META_MOUNT).
+  // quarryheart_charger: the Smith's Heart meta deed's mount; its hint names that deed, a
+  // hidden deed until SMITH_HEART_PLAYABLE flips, so the hint and this exemption swap then.
   horizons_mounts: [
     'lanternback_troll',
     'referral_tank',
     'terrorspark_groundshaker',
-    'quarryheart_charger',
+    ...(SMITH_HEART_PLAYABLE ? [] : ['quarryheart_charger']),
   ],
   // masterwork:engineering rode here as unearnable (QA ruling 2026-08-07,
   // R1 suppression on the craft's only stats-bearing output) until
@@ -4402,8 +4402,8 @@ describe('Reliquary source hint coverage', () => {
       'lanternback_troll',
       'referral_tank',
       'terrorspark_groundshaker',
-      // reserved for the Smith's Heart meta-achievement until its grant lands
-      'quarryheart_charger',
+      // the Smith's Heart meta deed's mount, pending while its deed is hidden
+      ...(SMITH_HEART_PLAYABLE ? [] : ['quarryheart_charger']),
     ]);
     // All are still live catalog slots, so the exclusion cannot outlive them.
     for (const mountId of SOURCE_PENDING_RULING.horizons_mounts) {
