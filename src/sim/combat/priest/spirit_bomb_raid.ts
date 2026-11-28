@@ -1,3 +1,4 @@
+import { FINDER_ACTIVITY_CATALOGUE, finderEncounterBodyIds } from '../../content/dungeon_finder';
 import { DUNGEONS, MOBS } from '../../data';
 import { VARKHUL_BOSS_ID } from '../../ignivar_raid_ids';
 import { claimedInstanceForMob, instanceKeyFor } from '../../instances/dungeons';
@@ -24,6 +25,32 @@ const SCRIPTED_RAID_BOSSES: ReadonlySet<string> = new Set([
  *  only; the lock sets themselves stay as they are. */
 function isRaidEncounterInstance(dungeonId: string): boolean {
   return isRaidRoom(dungeonId) || PER_BOSS_LOCKOUT_RAIDS.has(dungeonId);
+}
+
+// A boss of several placed bodies (the Smith's Heart's Hammer Council): each
+// body's template to every body of its encounter. Built once from content.
+const ENCOUNTER_BODIES: ReadonlyMap<string, ReadonlySet<string>> = new Map(
+  FINDER_ACTIVITY_CATALOGUE.flatMap((activity) =>
+    activity.encounters
+      .filter((encounter) => encounter.otherBodyIds !== undefined)
+      .flatMap((encounter) => {
+        const bodies: ReadonlySet<string> = new Set(finderEncounterBodyIds(encounter));
+        return [...bodies].map((body): [string, ReadonlySet<string>] => [body, bodies]);
+      }),
+  ),
+);
+
+/** Has a fellow body of `boss`'s own encounter, in the same claim, already
+ *  begun this attempt? Then `boss` joins that attempt rather than starting a
+ *  second one, which would spend the progress the raid built since. */
+function fellowBodyStarted(ctx: SimContext, boss: Entity, slot: InstanceSlot | null): boolean {
+  const bodies = ENCOUNTER_BODIES.get(boss.templateId);
+  if (!bodies || !slot) return false;
+  return slot.mobIds.some((id) => {
+    if (id === boss.id) return false;
+    const other = ctx.entities.get(id);
+    return !!other && bodies.has(other.templateId) && other.spiritBombRaidPullStarted === true;
+  });
 }
 
 function isRaidBoss(ctx: SimContext, boss: Entity): boolean {
@@ -82,6 +109,7 @@ export function beginSpiritBombRaidPull(ctx: SimContext, boss: Entity): void {
   const slot = claimedInstanceForMob(ctx, boss.id);
   if (!actualPullEligible(ctx, boss, slot)) return;
   boss.spiritBombRaidPullStarted = true;
+  if (fellowBodyStarted(ctx, boss, slot)) return;
   for (const meta of ctx.players.values()) {
     const player = ctx.entities.get(meta.entityId);
     if (player?.kind === 'player' && belongsToPull(ctx, player, boss, slot)) {

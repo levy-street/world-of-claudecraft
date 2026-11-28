@@ -394,4 +394,19 @@ describe("Spirit Bomb raid pull guard in the Smith's Heart", () => {
       expect(spiritBombProgress(f.players[1])).toBe(0);
     });
   }
+
+  it('a council body pulled after the first joins its attempt and spends nothing', () => {
+    const f = councilFight(3);
+    expect(f.dev('/dev heart council reset')).toBe(true);
+    const { guardian, singer } = f.bodies();
+    if (!guardian || !singer) throw new Error('council');
+    beginSpiritBombRaidPull(f.sim.ctx, guardian);
+    expect(guardian.spiritBombRaidPullStarted).toBe(true);
+    // Progress built inside the fight, then the Seam Singer comes in late.
+    bank(f.players[1], 7);
+    expect(singer.spiritBombRaidPullStarted).toBeUndefined();
+    beginSpiritBombRaidPull(f.sim.ctx, singer);
+    expect(singer.spiritBombRaidPullStarted).toBe(true);
+    expect(spiritBombProgress(f.players[1])).toBe(7);
+  });
 });
