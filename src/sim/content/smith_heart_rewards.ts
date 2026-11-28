@@ -41,11 +41,21 @@ export const SMITH_HEART_META_DEED = 'dgn_heart_meta';
 /** The raid's clear deed: the Masterless Strength defeated on any difficulty. */
 export const SMITH_HEART_CLEAR_DEED = 'dgn_smith_heart';
 
+/** The raid's Heroic clear deed: the Masterless Strength defeated on Heroic. */
+export const SMITH_HEART_HEROIC_DEED = 'dgn_smith_heart_heroic';
+
+/** The raid's title deed: the Masterless Strength defeated on Heroic with no raider dying
+ *  (deeds.ts FLAWLESS_TASKS, the Crucible's dgn_varkhul_flawless shape); its title is what
+ *  carries a Heart achievement to the Discord feed. */
+export const SMITH_HEART_TITLE_DEED = 'dgn_smith_heart_flawless';
+
 /** Every Book of Deeds record the raid owns (the launch guard and the dev command read it). */
 export const SMITH_HEART_DEED_IDS: readonly string[] = [
   SMITH_HEART_CLEAR_DEED,
   ...SMITH_HEART_FEAT_ORDER.map((e) => SMITH_HEART_FEAT_DEEDS[e]),
   SMITH_HEART_META_DEED,
+  SMITH_HEART_HEROIC_DEED,
+  SMITH_HEART_TITLE_DEED,
 ];
 
 /** The encounter a feat deed belongs to, or null. */

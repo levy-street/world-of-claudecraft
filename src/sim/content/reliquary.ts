@@ -574,6 +574,9 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_pumpkin_hunter',
   // Gourdlight Eve's whole-event meta (round 12): the Gourdsworn, same locked rule.
   'feat_gourdlight_eve_complete',
+  // The Smith's Heart's flawless Heroic title (the Unshattered): a hidden deed until the raid
+  // ships, and a hidden deed never pages here, so it joins the page with the flip.
+  ...(SMITH_HEART_PLAYABLE ? (['dgn_smith_heart_flawless'] as const) : []),
 ] as const;
 
 // Profession lifetime mark ids (Phase 7). Prefer existing visited namespaces

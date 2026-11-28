@@ -12,6 +12,7 @@
 // Marks and the Wyrmfall Cores to every raider the finale's Heroic lock finds
 // unsaved, and the 20g raid Heroic money base on the corpse.
 import { describe, expect, it } from 'vitest';
+import { discordFeedDeed } from '../server/deeds_records';
 import {
   HEROIC_DUNGEON_TUNING,
   HEROIC_MARK_CURRENCY_ID,
@@ -26,7 +27,12 @@ import {
   SMITH_HEART_FINAL_BOSS,
   SMITH_HEART_GUARDIANS,
 } from '../src/sim/content/smith_heart';
+import {
+  SMITH_HEART_HEROIC_DEED,
+  SMITH_HEART_TITLE_DEED,
+} from '../src/sim/content/smith_heart_rewards';
 import { BUILTIN_WORLD, DUNGEONS, MOBS } from '../src/sim/data';
+import { FLAWLESS_TASKS } from '../src/sim/deeds';
 import { breathDifficulty, setBreathDevTier } from '../src/sim/encounters/smith_heart/breath';
 import { councilDifficulty } from '../src/sim/encounters/smith_heart/council';
 import { finalDifficulty } from '../src/sim/encounters/smith_heart/final';
@@ -224,5 +230,45 @@ describe("the Smith's Heart Heroic finale pay", () => {
     payPerBossRaidHeroicFinale(sim.ctx, inst, SMITH_HEART_FINAL_BOSS, metas, fresh, []);
     expect(draws).toBe(0);
     expect(metas[0].heroicMarks).toBe(3);
+  });
+});
+
+describe("the Smith's Heart Heroic deeds", () => {
+  it('a Heroic kill earns the Heroic clear and, with nobody dead, the Unshattered title', () => {
+    expect(FLAWLESS_TASKS[SMITH_HEART_FINAL_BOSS]).toBe(SMITH_HEART_TITLE_DEED);
+    const { sim, inst, pids } = heart(true);
+    killFinal(sim, inst, pids);
+    sim.tick();
+    for (const pid of pids) {
+      const earned = sim.meta(pid)?.deedsEarned;
+      expect(earned?.has(SMITH_HEART_HEROIC_DEED), `${pid}`).toBe(true);
+      expect(earned?.has(SMITH_HEART_TITLE_DEED), `${pid}`).toBe(true);
+    }
+  });
+
+  it('a raider dying during the fight keeps the title back; Normal pays neither', () => {
+    const { sim, inst, pids } = heart(true);
+    const boss = body(sim, inst, SMITH_HEART_FINAL_BOSS);
+    const fallen = sim.ctx.entities.get(pids[1]) as Entity;
+    fallen.pos = { x: boss.pos.x + 2, y: boss.pos.y, z: boss.pos.z };
+    boss.threat.set(pids[0], 10);
+    sim.ctx.handleDeath(fallen, boss);
+    killFinal(sim, inst, [pids[0]]);
+    sim.tick();
+    expect(sim.meta(pids[0])?.deedsEarned.has(SMITH_HEART_HEROIC_DEED)).toBe(true);
+    expect(sim.meta(pids[0])?.deedsEarned.has(SMITH_HEART_TITLE_DEED)).toBe(false);
+    const normal = heart(false);
+    killFinal(normal.sim, normal.inst, normal.pids);
+    normal.sim.tick();
+    for (const pid of normal.pids) {
+      const earned = normal.sim.meta(pid)?.deedsEarned;
+      expect(earned?.has(SMITH_HEART_HEROIC_DEED)).toBe(false);
+      expect(earned?.has(SMITH_HEART_TITLE_DEED)).toBe(false);
+    }
+  });
+
+  it('stays off the Discord feed while the raid is closed (hidden deeds never post)', () => {
+    expect(discordFeedDeed(SMITH_HEART_TITLE_DEED)).toBeNull();
+    expect(discordFeedDeed(SMITH_HEART_HEROIC_DEED)).toBeNull();
   });
 });

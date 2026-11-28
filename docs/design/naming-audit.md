@@ -1139,6 +1139,19 @@ exact phrase on the open web and against the game wikis named in `src/sim/conten
 | Ashgrand, Remnant of the Masterless Strength | the final boss | KEEP (web-checked 2026-11-27). No exact-phrase hit for "Ashgrand" in any game; the nearest are "Ashcrown" and "Crown of Ash", different tokens. The title reuses the raid's own boss name already recorded above. |
 | Calderra (first draft for the Heat boss) | none | WITHDRAWN before shipping (2026-11-27): replaced by Ignazhar on the owner's call, never shipped. Its check found no game hit (nearest: the word "caldera", "Great Houses of Calderia"). |
 
+### The Smith's Heart parity closeout (web-checked 2026-11-28)
+
+The names the raid's parity pass with the other raids adds (its Heroic clear and title deeds),
+plus the Hammer Council's weapon appearance the earlier passes left without a row. Same
+protocol: an exact-phrase web search plus the coined token against the game wikis.
+
+| Name | Where | Verdict |
+|---|---|---|
+| Seamcaller Maul | the Hammer Council's encounter-feat weapon appearance | KEEP (web-checked 2026-11-28). No exact-phrase hit for "Seamcaller Maul" and no game item, NPC or term for the token "Seamcaller" (nearest: D&D's "Tidecaller's Maul" and The Wandering Inn's "Seamwalker", different tokens; WoW's "Coilskar Sea-Caller" and "Windcaller Claw" share only the generic "caller"). Built on the raid's own Seam Singer. |
+| Heroic: The Heart Stills | the raid's Heroic clear deed | KEEP. The repo's "Heroic: <clear>" pattern around the clear deed's own name, recorded above. |
+| Whole Upon the Anvil | the raid's flawless Heroic title deed (Ashgrand on Heroic, no raider dies) | KEEP (web-checked 2026-11-28). No exact-phrase hit anywhere (only blacksmithing pages about anvils). Plain English around the raid's own Anvil of the World. |
+| the Unshattered | that deed's title reward | KEEP (web-checked 2026-11-28). No game title, achievement or name "the Unshattered" found (nearest: Destiny 2's "Unbroken" title and Lords of the Fallen's "Unbroken Promise", a different word). Plain English, the Crucible's "the Unscorched" shape. "the Heartsworn" was considered and dropped: "Heartsworn" is an indie visual novel's title. |
+
 ## Recorded for the maintainer (stopping rule: no unilateral rename)
 
 STATUS 2026-08-20, SETTLED BY THE MAINTAINER, and the scope is narrow on purpose.

@@ -179,6 +179,8 @@ export const FLAWLESS_TASKS: Record<string, string> = {
   korzul_the_gravewyrm: 'dgn_korzul_flawless',
   nythraxis_scourge_of_thornpeak: 'dgn_nythraxis_deathless',
   varkhul_forgefather_of_the_last_flame: 'dgn_varkhul_flawless',
+  // The Smith's Heart's title deed (content/smith_heart_rewards.ts SMITH_HEART_TITLE_DEED).
+  heart_masterless_strength: 'dgn_smith_heart_flawless',
 };
 
 // Kill-order tasks: at boss death, every add it summoned this attempt is dead.

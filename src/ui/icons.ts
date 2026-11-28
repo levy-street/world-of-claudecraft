@@ -6075,6 +6075,8 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'dgn_heart_heat_feat',
   'dgn_heart_final_feat',
   'dgn_heart_meta',
+  'dgn_smith_heart_heroic',
+  'dgn_smith_heart_flawless',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {

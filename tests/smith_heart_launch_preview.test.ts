@@ -13,6 +13,7 @@ vi.mock('../src/sim/content/smith_heart', async (importOriginal) => ({
   SMITH_HEART_PLAYABLE: true,
 }));
 
+import { discordFeedDeed } from '../server/deeds_records';
 import { DEEDS } from '../src/sim/content/deeds';
 import { FINDER_ACTIVITIES, finderActivity } from '../src/sim/content/dungeon_finder';
 import {
@@ -103,6 +104,17 @@ describe("the Smith's Heart, the day it opens", () => {
       // A hidden deed never enters the Reliquary: the flip unhides the feat with its row.
       expect(DEEDS[deedId].hidden, deedId).toBe(false);
     }
+  });
+
+  it('its deeds unhide and its flawless title reaches the Discord feed', () => {
+    for (const id of ['dgn_smith_heart_heroic', 'dgn_smith_heart_flawless'])
+      expect(DEEDS[id].hidden, id).toBe(false);
+    expect(discordFeedDeed('dgn_smith_heart_flawless')).toEqual({
+      deedName: 'Whole Upon the Anvil',
+      deedTitle: 'the Unshattered',
+    });
+    // A plain clear pays no title or border, so it never posts (the other raids' rule).
+    expect(discordFeedDeed('dgn_smith_heart_heroic')).toBeNull();
   });
 
   it('its door lets players in without dev commands', () => {
