@@ -3,6 +3,11 @@
 // (boss-flagged template) or a trash segment; per-tick observation only closes
 // them (boss death, boss reset/wipe, trash quiet, slot vacancy). One active
 // fight per slot at a time; a boss pull during trash closes the trash segment.
+import {
+  FINDER_ACTIVITY_CATALOGUE,
+  finderEncounterBodyIds,
+} from '../../src/sim/content/dungeon_finder';
+import { SMITH_HEART_DUNGEON } from '../../src/sim/content/smith_heart';
 import { IGNIVAR_RAID_ROOM_IDS } from '../../src/sim/ignivar_raid_ids';
 import type { FightParticipant, Surface } from './contract';
 import { OpenFight, type PendingClose } from './fights';
@@ -11,11 +16,29 @@ import type { InstanceSlotView, SegmenterHost } from './types';
 /** Trash segments close after this many quiet ticks (5s, aligned with the
  * in-game damage meter's ENCOUNTER_END_SECONDS in src/ui/meters.ts). */
 const TRASH_QUIET_TICKS = 100;
-/** Instance ids whose fights are raids, not dungeons. */
-const RAID_DUNGEON_IDS: ReadonlySet<string> = new Set([
+/** Instance ids whose fights are raids, not dungeons. The Smith's Heart is one
+ * claim for the whole raid, so its every fight records as a raid fight. */
+export const RAID_DUNGEON_IDS: ReadonlySet<string> = new Set([
   'nythraxis_boss_arena',
   ...IGNIVAR_RAID_ROOM_IDS,
+  SMITH_HEART_DUNGEON,
 ]);
+
+/** A boss of several placed bodies (the Smith's Heart's Hammer Council, the Mere
+ * Hydra's heads; content/dungeon_finder.ts FinderEncounter.otherBodyIds): every
+ * body's template to all of the encounter's, so ONE boss fight spans the
+ * encounter and closes as a kill only when its last body falls. Built once
+ * from immutable content (the whole catalogue, launched or not). */
+const ENCOUNTER_BODIES: ReadonlyMap<string, ReadonlySet<string>> = new Map(
+  FINDER_ACTIVITY_CATALOGUE.flatMap((activity) =>
+    activity.encounters
+      .filter((encounter) => encounter.otherBodyIds !== undefined)
+      .flatMap((encounter) => {
+        const bodies: ReadonlySet<string> = new Set(finderEncounterBodyIds(encounter));
+        return [...bodies].map((body): [string, ReadonlySet<string>] => [body, bodies]);
+      }),
+  ),
+);
 
 interface SlotState {
   slotKey: string;
@@ -154,6 +177,12 @@ export class DungeonSegmenter {
       const boss =
         fight.primaryBossId === null ? undefined : host.sim.entities.get(fight.primaryBossId);
       if (boss === undefined || boss.dead === true) {
+        // A fellow body of the same encounter still standing carries the fight.
+        const survivor = boss === undefined ? null : this.livingFellowBody(host, state, boss);
+        if (survivor !== null) {
+          fight.primaryBossId = survivor;
+          return;
+        }
         closing.push({ fight, outcome: 'kill' });
         state.activeFight = null;
         return;
@@ -170,6 +199,23 @@ export class DungeonSegmenter {
       closing.push({ fight, outcome: 'clear' });
       state.activeFight = null;
     }
+  }
+
+  /** A living body of the dead boss's own several-bodied encounter in this
+   * slot, or null (a single-body boss, or every body down). */
+  private livingFellowBody(
+    host: SegmenterHost,
+    state: SlotState,
+    boss: { id: number; templateId: string },
+  ): number | null {
+    const bodies = ENCOUNTER_BODIES.get(boss.templateId);
+    if (bodies === undefined) return null;
+    for (const mobId of state.view.mobIds) {
+      if (mobId === boss.id) continue;
+      const mob = host.sim.entities.get(mobId);
+      if (mob !== undefined && mob.dead !== true && bodies.has(mob.templateId)) return mobId;
+    }
+    return null;
   }
 
   private anyParticipantAlive(host: SegmenterHost, fight: OpenFight): boolean {
