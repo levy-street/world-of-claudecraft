@@ -210,12 +210,16 @@ export class DungeonSegmenter {
   ): number | null {
     const bodies = ENCOUNTER_BODIES.get(boss.templateId);
     if (bodies === undefined) return null;
+    // A body in the fight first: an idle one at full health would read as a reset.
+    let living: number | null = null;
     for (const mobId of state.view.mobIds) {
       if (mobId === boss.id) continue;
       const mob = host.sim.entities.get(mobId);
-      if (mob !== undefined && mob.dead !== true && bodies.has(mob.templateId)) return mobId;
+      if (mob === undefined || mob.dead === true || !bodies.has(mob.templateId)) continue;
+      if (mob.inCombat === true) return mobId;
+      living ??= mobId;
     }
-    return null;
+    return living;
   }
 
   private anyParticipantAlive(host: SegmenterHost, fight: OpenFight): boolean {

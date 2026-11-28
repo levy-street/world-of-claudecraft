@@ -358,6 +358,48 @@ describe('DungeonSegmenter via ParseRecorder', () => {
     expect(closes[0]).toMatchObject({ outcome: 'kill', endedTick: 30 });
   });
 
+  test("the Mere Hydra's heads are one boss fight through a regrowth, then a single kill", () => {
+    const sim = fakeSim();
+    seedDungeon(sim, { dungeonId: 'drowned_temple', mobIds: [500, 501, 502] });
+    const heads = ['mere_hydra_head_center', 'mere_hydra_head_left', 'mere_hydra_head_right'];
+    const bodies = [500, 501, 502].map((id, i) => {
+      const base = sim.entities.get(500);
+      if (!base) throw new Error('head');
+      const head = { ...base, id, templateId: heads[i], hp: 5000, maxHp: 5000, dead: false };
+      sim.entities.set(id, head);
+      return head;
+    });
+    const { recorder, records } = makeRecorder(sim, heads);
+    sim.tickCount = 10;
+    recorder.observe([]);
+    sim.tickCount = 11;
+    recorder.observe([dmg(5, 500, 120)]);
+    // The first-hit head falls, then another; the third still fights.
+    bodies[0].dead = true;
+    sim.tickCount = 20;
+    recorder.observe([{ type: 'death', entityId: 500, killerId: 5 }]);
+    bodies[1].dead = true;
+    sim.tickCount = 21;
+    recorder.observe([{ type: 'death', entityId: 501, killerId: 5 }]);
+    // The first head grows back at half health while the third stands.
+    bodies[0].dead = false;
+    bodies[0].hp = 2500;
+    sim.tickCount = 25;
+    recorder.observe([dmg(5, 502, 300)]);
+    expect(records.filter((r) => r.t === 'fight_open')).toHaveLength(1);
+    expect(records.filter((r) => r.t === 'fight_close')).toHaveLength(0);
+    // Both remaining heads down: one kill.
+    bodies[2].dead = true;
+    bodies[0].dead = true;
+    sim.tickCount = 30;
+    recorder.observe([{ type: 'death', entityId: 502, killerId: 5 }]);
+    sim.tickCount = 31;
+    recorder.observe([]);
+    const closes = records.filter((r) => r.t === 'fight_close');
+    expect(closes).toHaveLength(1);
+    expect(closes[0]).toMatchObject({ outcome: 'kill' });
+  });
+
   test('slot vacancy closes an open boss fight as reset', () => {
     const sim = fakeSim();
     const slot = seedDungeon(sim);
