@@ -3573,23 +3573,34 @@ captures and review before the next:
 - [ ] Set `guideVisible` true and regenerate the wiki (`npm run wiki:content`), plus
       any `guide.*` prose keys.
 - [x] Book of Deeds records for the raid and its bosses (`src/sim/content/deeds.ts`,
-      `docs/design/deeds.md`): seven, hidden while gated; unhide them with the flag.
-- [ ] Reliquary rows for the five raid weapon appearances (the launch guard demands them).
+      `docs/design/deeds.md`): nine (the clear, five feats, the meta, the Heroic clear and
+      the flawless Heroic title, the Unshattered), hidden while gated; they unhide with the flag.
+- [x] Reliquary rows for the five raid weapon appearances and the title: authored behind
+      the flag (`src/sim/content/reliquary.ts`), so they appear with it.
 - [ ] Fill `SMITH_HEART_NORMAL_LOOT_ITEM_IDS` with the Normal items (the essence coffer's pool).
 - [ ] Reliquary pages for its unique loot (`docs/design/reliquary.md`).
 - [ ] i18n: English `t()` keys for every player string, entity names in
       `src/ui/world_entity_i18n.ts`, sim lines in `src/ui/sim_i18n.ts`, non-Latin
       fills for wordy names (M16).
-- [ ] Finder entry next to the Ignivar raid family (`src/sim/content/dungeon_finder.ts`).
-- [ ] Raid lockout, loot tables, committed WebP art for every new item id.
+- [x] Finder entry next to the Ignivar raid family (`src/sim/content/dungeon_finder.ts`):
+      ONE whole-raid activity per difficulty, `released: SMITH_HEART_PLAYABLE`; the finder
+      reads its per-boss saves, its tactics panel is this raid's journal page, its card art
+      the Hearth. The flip still needs each finder encounter's prerendered portrait
+      (`scripts/render_finder_portraits.mjs`, once the bodies are the raid's own).
+- [x] Raid lockout (per boss, weekly).
+- [x] Heroic claimable in play (`SELF_TUNED_HEROIC_DUNGEON_IDS`: no generic heroic
+      transform) and paid like the other raids' finals (3 Heroic Marks, the Wyrmfall
+      Cores, the 20g raid finale gold), Spirit Bomb raid-pull guard, combat parses as a
+      raid, duels refused, the raid return route, the Weekly Vault's per-boss shelves.
+- [ ] Loot tables, committed WebP art for every new item id (the loot design).
 - [ ] Placeholder list empty; all names IP-checked.
 - [ ] `content-obligations-reviewer` run over the content diff.
 
 ## 14. Open questions
 
-1. Heroic at launch, or later as Ignivar did?
-2. Attunement quest to enter (proposed: a short one with Thessaly at Highwatch), or
-   open entry?
+1. Resolved (owner, 2026-11-28: "do everything the other raids have"): Heroic ships
+   with the raid; Mythic stays dev-only ("coming soon" in the journal).
+2. Resolved (owner, 2026-11-28): open entry, no attunement quest, as the Crucible.
 3. Ring width: keep 16 yd, or narrow to the pages' 14 yd once packs and pulls are
    playtested?
 4. Resolved (phase 2C, owner): the dais has a second way in, the North Stair from the
