@@ -3,9 +3,10 @@
 // the start (showTierHealth), the pull scales the body's pool by it
 // (its current share kept, so a pull that already landed a hit keeps that
 // share) and remembers the pool it had, and the fight's end (a wipe's reset)
-// gives that pool back. The raid has no heroic tier of its own yet (no
-// `HEROIC_DUNGEON_IDS` row scales its spawns), so the tier's pool lives here
-// with the rest of its tier numbers.
+// gives that pool back. The raid claims Heroic through
+// `SELF_TUNED_HEROIC_DUNGEON_IDS` (content/dungeon_difficulty.ts), which
+// claims the tier without the generic heroic template transform, so the
+// tier's pool lives here with the rest of its tier numbers.
 //
 // Pure over the entity: no rng, no clock. `src/sim`-pure.
 

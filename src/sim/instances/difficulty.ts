@@ -3,6 +3,7 @@ import {
   HEROIC_MOB_TUNING,
   type HeroicMobTuning,
   NORMAL_DUNGEON_TUNING,
+  SELF_TUNED_HEROIC_DUNGEON_IDS,
 } from '../content/dungeon_difficulty';
 import { MOBS } from '../data';
 import { IGNIVAR_LIFT_ROOM_ID } from '../ignivar_raid_ids';
@@ -12,6 +13,9 @@ export const HEROIC_DUNGEON_IDS = new Set([
   ...Object.keys(HEROIC_DUNGEON_TUNING),
   ...Object.keys(HEROIC_MOB_TUNING),
   IGNIVAR_LIFT_ROOM_ID,
+  // Claimable on Heroic with no generic record: their fights own the tier
+  // (heroicMobTuningFor finds nothing, so spawns stay the base templates).
+  ...SELF_TUNED_HEROIC_DUNGEON_IDS,
 ]);
 
 function heroicMobTuningFor(dungeonId: string): HeroicMobTuning | undefined {

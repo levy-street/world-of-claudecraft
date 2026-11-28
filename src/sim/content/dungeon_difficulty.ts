@@ -60,6 +60,18 @@ export interface HeroicDungeonTuning {
 
 export type HeroicMobTuning = Omit<HeroicDungeonTuning, 'finalBossId' | 'marksPerParticipant'>;
 
+// Heroic-claimable instances that carry NO generic heroic record: every
+// fight there owns its own Heroic numbers (the Smith's Heart: each
+// encounter's difficulty row, encounters/smith_heart/tier_health.ts and
+// tier_swing.ts), so the level-22 template transform and the multipliers
+// above would scale it twice. A Heroic selection claims Heroic here and
+// nothing else changes at spawn. Its Heroic pay settles per boss
+// (instances/raid_boss_lockout.ts over PER_BOSS_RAID_HEROIC_FINALES below),
+// never through HEROIC_DUNGEON_TUNING. The literal is
+// SMITH_HEART_DUNGEON (pinned by tests/smith_heart_heroic.test.ts): content
+// files stay leaves, and the raid opts in here by name.
+export const SELF_TUNED_HEROIC_DUNGEON_IDS: readonly string[] = ['smith_heart'];
+
 // Tuning model (heroic pack budget, 2026-10-08): every heroic mob is pinned
 // to LEVEL 22 (two above the level-20 player cap) on the economy retune's
 // DOUBLED health. Damage is priced per PULL. The five-mans' trash comes in
