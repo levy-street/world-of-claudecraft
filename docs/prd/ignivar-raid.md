@@ -175,8 +175,10 @@ remove the safe lanes.
 Ignivar uses Forge Strike every 14 seconds while its target is in melee range.
 The strike deals 35% maximum health as fire damage, then applies one stack of
 Molten Armor for 26 seconds. Each stack increases all damage received by 35%,
-including the next Forge Strike and Ignivar's melee swings. The intended Normal
-response is to swap tanks at two stacks. With a 14-second strike cadence, the
+including the next Forge Strike and Ignivar's melee swings. The stacks have no
+limit (2026-11-28: with a cap of three a lone tank sat at the cap all fight and
+lived, so no raid brought a second tank), so a tank that stays takes a bigger
+strike every time. The intended Normal response is to swap tanks at two stacks. With a 14-second strike cadence, the
 first tank's mark expires before the complete two-strike rotation returns to
 them. Conduit water only removes Brand of the Pyre and never removes Molten
 Armor.
@@ -257,8 +259,9 @@ its boss and summoned Assembly automata.
 ### Maker's Brand
 
 Every 14 seconds Varkhul strikes his current melee target for 30% maximum health
-and applies Maker's Brand for 30 seconds. The mark stacks to three and increases
-damage received from Varkhul by 35% per stack. Tanks swap at two stacks. A taunt
+and applies Maker's Brand for 30 seconds. The mark stacks with no limit (it
+stopped at three until 2026-11-28) and increases damage received from Varkhul
+by 35% per stack, the next Brand included. Tanks swap at two stacks. A taunt
 changes the target of the next Brand without transferring or clearing the old
 tank's stacks.
 

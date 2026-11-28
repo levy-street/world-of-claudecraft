@@ -84,7 +84,6 @@ import {
 import {
   NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
-  NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
   NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
@@ -572,7 +571,6 @@ const NYTHRAXIS_PHASES: readonly PhaseDefinition[] = [
           perStackNormal: NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
           perStackHeroic: NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
           duration: NYTHRAXIS_DREAD_CURSE_DURATION,
-          max: NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
         },
         percentValues: ['hitNormal', 'hitHeroic', 'perStackNormal', 'perStackHeroic'],
       },

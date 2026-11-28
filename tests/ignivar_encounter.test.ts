@@ -2070,6 +2070,31 @@ describe('Ignivar encounter', () => {
     );
   });
 
+  it('lets Molten Armor stack without a limit on a tank that never swaps', () => {
+    const { sim, boss } = claimedEncounter();
+    sim.setPlayerLevel(20);
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
+    updateIgnivarEncounter(sim.ctx, boss);
+    if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+    boss.ignivar.brandTimer = 999;
+    boss.ignivar.frontalTimer = 999;
+    boss.ignivar.overlapTimer = 999;
+    boss.swingTimer = 999;
+    const base = Math.ceil(sim.player.maxHp * IGNIVAR_FORGE_STRIKE_MAX_HP);
+    for (let k = 0; k < 6; k++) {
+      sim.player.hp = sim.player.maxHp;
+      boss.ignivar.forgeStrikeTimer = 0;
+      updateIgnivarEncounter(sim.ctx, boss);
+      // Each strike rides every stack already on: no cap at three.
+      expect(sim.player.maxHp - sim.player.hp).toBe(
+        Math.round(base * (1 + k * IGNIVAR_MOLTEN_ARMOR_PER_STACK)),
+      );
+      const armor = sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID);
+      expect(armor?.stacks).toBe(k + 1);
+      expect(armor?.value).toBeCloseTo((k + 1) * IGNIVAR_MOLTEN_ARMOR_PER_STACK, 8);
+    }
+  });
+
   it('clears the first tank before a complete two-strike rotation returns to them', () => {
     const { sim, boss } = claimedEncounter(7440);
     const secondTankPid = sim.addPlayer('paladin', 'Rotation Tank');

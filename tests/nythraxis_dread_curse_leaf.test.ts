@@ -8,7 +8,6 @@ import {
   NYTHRAXIS_DREAD_CURSE_AURA_ID,
   NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
-  NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
   NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
   nythraxisDreadCurseHitMaxHp,
   nythraxisDreadCursePerStack,
@@ -28,13 +27,10 @@ describe('Nythraxis Dread Curse leaf', () => {
     // swap cycle later, so a taunt never lands on live stacks.
     const swapCycle = NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS * NYTHRAXIS_DREAD_CURSE_EVERY;
     expect(swapCycle + NYTHRAXIS_DREAD_CURSE_DURATION).toBeLessThan(2 * swapCycle);
-    expect(NYTHRAXIS_DREAD_CURSE_MAX_STACKS).toBe(3);
     expect(NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS).toBe(2);
     expect([nythraxisDreadCursePerStack('normal'), nythraxisDreadCursePerStack('heroic')]).toEqual([
       0.35, 0.45,
     ]);
-    // The swap point sits strictly inside the cap: a third stack is the punishment.
-    expect(NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS).toBeLessThan(NYTHRAXIS_DREAD_CURSE_MAX_STACKS);
   });
 
   it('reads this boss stacks only, never another source or another aura', () => {

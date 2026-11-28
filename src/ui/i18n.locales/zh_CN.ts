@@ -12173,7 +12173,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '生命值降至{health}时，伊格尼瓦进入有严格时限的最终爆发阶段，重复机制也会加快。',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': '熔炉打击',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    '伊格尼瓦打击当前坦克并施加熔火护甲，使其受到伊格尼瓦的伤害提高。',
+    '伊格尼瓦打击当前坦克并叠加一层熔火护甲，使其受到伊格尼瓦的伤害提高。叠加层数没有上限。',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     '坦克在{stacks}层时换坦。治疗为这次打击和新坦克承受的最初几次近战攻击做好准备。',
   'hudChrome.raidBossGuide.ignivar.brandName': '柴堆印记',
@@ -12259,7 +12259,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '生命值降至{health}时，瓦尔库尔放弃大部分早期机制，世界之火向内收缩并吞噬整个坩埚。',
   'hudChrome.raidBossGuide.varkhul.makersBrandName': '制作者印记',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    '瓦尔库尔打击当前坦克并施加可叠加效果，使其受到瓦尔库尔的所有伤害提高。',
+    '瓦尔库尔打击当前坦克并叠加一层效果，使其受到瓦尔库尔的所有伤害提高。叠加层数没有上限。',
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     '坦克在{stacks}层时换坦。治疗在瓦尔库尔更换目标前保护即将接怪的坦克。',
   'hudChrome.raidBossGuide.varkhul.frontalName': '锻炉之父横扫',
@@ -12371,9 +12371,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '坦克始终让尼思拉克西斯背对团队。其余所有人站在他身后或侧面，绝不进入扇形范围。',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': '恐惧诅咒',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    '每 {every} 秒，尼思拉克西斯打击当前坦克，造成 {hitNormal} 最大生命值的暗影伤害，并叠加一层恐惧诅咒。持续 {duration} 秒内，每层都会使该坦克受到尼思拉克西斯的伤害提高 {perStackNormal}，最多叠加 {max} 层。',
+    '每 {every} 秒，尼思拉克西斯打击当前坦克，造成 {hitNormal} 最大生命值的暗影伤害，并叠加一层恐惧诅咒。持续 {duration} 秒内，每层都会使该坦克受到尼思拉克西斯的伤害提高 {perStackNormal}。叠加层数没有上限。',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    '每 {every} 秒，尼思拉克西斯打击当前坦克，造成 {hitHeroic} 最大生命值的暗影伤害，并叠加一层恐惧诅咒。持续 {duration} 秒内，每层都会使该坦克受到尼思拉克西斯的伤害提高 {perStackHeroic}，最多叠加 {max} 层。',
+    '每 {every} 秒，尼思拉克西斯打击当前坦克，造成 {hitHeroic} 最大生命值的暗影伤害，并叠加一层恐惧诅咒。持续 {duration} 秒内，每层都会使该坦克受到尼思拉克西斯的伤害提高 {perStackHeroic}。叠加层数没有上限。',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     '坦克应在 {stacks} 层时轮换：另一名坦克嘲讽接怪，被诅咒的坦克则远离碎墓打击的扇形范围，直到层数消退。治疗在轮换前为即将接怪的坦克做好准备。',
   'hudChrome.raidBossGuide.nythraxis.boneSpikeName': '骨刺',
@@ -20078,12 +20078,12 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.otaUpdate.progressLabel': '更新下载进度',
   'hudChrome.otaUpdate.title': '游戏更新',
   'hudChrome.auraEffect.makersBrand':
-    '持续 {duration} 秒，每层使你受到瓦尔库尔的伤害提高 {pct}%。最多叠加 {max} 层。坦克应在 {swap} 层时换坦。',
+    '持续 {duration} 秒，每层使你受到瓦尔库尔的伤害提高 {pct}%。叠加层数没有上限。坦克应在 {swap} 层时换坦。',
   'hudChrome.auraEffect.varkhulSentinelsGaze': '余烬哨兵正在追击你。将它带离团队，直到它被消灭。',
   'hudChrome.auraEffect.varkhulMoltenCore':
     '将核心运到锻炉。熔融重压每 {interval} 秒造成不断提高的伤害，从最大生命值的 {min}% 增至 {max}%。',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    '每层使受到尼思拉克西斯的伤害提高 {perStack}%，持续 {duration} 秒：当前 {stacks}/{max} 层，伤害提高 {pct}%。每 {every} 秒，他对目标的下一次打击造成 {hit}% 最大生命值的伤害并叠加一层。坦克应在 {swap} 层时更换。',
+    '每层使受到尼思拉克西斯的伤害提高 {perStack}%，持续 {duration} 秒，叠加层数没有上限：当前 {stacks} 层，伤害提高 {pct}%。每 {every} 秒，他对目标的下一次打击造成 {hit}% 最大生命值的伤害并叠加一层。坦克应在 {swap} 层时更换。',
   'hudChrome.auraEffect.nythraxisImpaled':
     '被骨刺穿刺：你无法行动，每 {interval} 秒损失 {normal}% 最大生命值（英雄难度为 {heroic}%），直到团队摧毁骨刺。',
   'hudChrome.auraEffect.nythraxisAscension':

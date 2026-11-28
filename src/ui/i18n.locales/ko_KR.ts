@@ -10956,7 +10956,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '생명력이{health}가 되면 이그니바르가 엄격한 제한 시간이 있는 마지막 공격 단계에 들어가며 반복 메커니즘도 빨라집니다.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': '대장간 일격',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    '이그니바르가 현재 방어 담당을 공격하고 용융 갑옷을 부여하여 자신에게 받는 피해를 증가시킵니다.',
+    '이그니바르가 현재 방어 담당을 공격하고 용융 갑옷을 1중첩 추가하여 자신에게 받는 피해를 증가시킵니다. 중첩 횟수에는 제한이 없습니다.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     '방어 담당은{stacks}중첩에 교대합니다. 치유 담당은 일격과 새 방어 담당이 받는 첫 근접 공격에 대비합니다.',
   'hudChrome.raidBossGuide.ignivar.brandName': '장작더미의 징표',
@@ -11043,7 +11043,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '생명력이{health}가 되면 바르쿨이 이전 메커니즘 대부분을 버리고 세계불꽃이 안쪽으로 좁혀져 도가니를 삼킵니다.',
   'hudChrome.raidBossGuide.varkhul.makersBrandName': '제작자의 징표',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    '바르쿨이 현재 방어 담당을 공격하고 자신에게 받는 모든 피해를 증가시키는 중첩 효과를 부여합니다.',
+    '바르쿨이 현재 방어 담당을 공격하고 자신에게 받는 모든 피해를 증가시키는 효과를 1중첩 추가합니다. 중첩 횟수에는 제한이 없습니다.',
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     '방어 담당은{stacks}중첩에 교대합니다. 치유 담당은 바르쿨이 대상을 바꾸기 전에 다음 방어 담당을 보호합니다.',
   'hudChrome.raidBossGuide.varkhul.frontalName': '대장간 아버지의 휩쓸기',
@@ -11155,9 +11155,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '방어 담당은 나이트락시스가 계속 공격대 반대쪽을 향하게 합니다. 나머지 인원은 그의 뒤나 옆에 머물며 절대 부채꼴 범위를 가로지르지 않습니다.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': '공포의 저주',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    '{every}초마다 나이트락시스가 현재 방어 담당을 공격해 최대 생명력의 {hitNormal}만큼 암흑 피해를 입히고 공포의 저주를 1중첩 추가합니다. {duration}초 동안 중첩당 그 방어 담당이 나이트락시스에게 받는 피해가 {perStackNormal}만큼 증가하며, 최대 {max}중첩까지 쌓입니다.',
+    '{every}초마다 나이트락시스가 현재 방어 담당을 공격해 최대 생명력의 {hitNormal}만큼 암흑 피해를 입히고 공포의 저주를 1중첩 추가합니다. {duration}초 동안 중첩당 그 방어 담당이 나이트락시스에게 받는 피해가 {perStackNormal}만큼 증가합니다. 중첩 횟수에는 제한이 없습니다.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    '{every}초마다 나이트락시스가 현재 방어 담당을 공격해 최대 생명력의 {hitHeroic}만큼 암흑 피해를 입히고 공포의 저주를 1중첩 추가합니다. {duration}초 동안 중첩당 그 방어 담당이 나이트락시스에게 받는 피해가 {perStackHeroic}만큼 증가하며, 최대 {max}중첩까지 쌓입니다.',
+    '{every}초마다 나이트락시스가 현재 방어 담당을 공격해 최대 생명력의 {hitHeroic}만큼 암흑 피해를 입히고 공포의 저주를 1중첩 추가합니다. {duration}초 동안 중첩당 그 방어 담당이 나이트락시스에게 받는 피해가 {perStackHeroic}만큼 증가합니다. 중첩 횟수에는 제한이 없습니다.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     '방어 담당은 {stacks}중첩에서 교대합니다: 다른 방어 담당이 도발하고, 저주에 걸린 방어 담당은 중첩이 사라질 때까지 무덤파괴자의 부채꼴 밖에 머뭅니다. 치유 담당은 교대 전에 새로 들어올 방어 담당의 생명력을 채워 둡니다.',
   'hudChrome.raidBossGuide.nythraxis.boneSpikeName': '뼈가시',
@@ -19334,13 +19334,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.otaUpdate.progressLabel': '업데이트 다운로드 진행률',
   'hudChrome.otaUpdate.title': '게임 업데이트',
   'hudChrome.auraEffect.makersBrand':
-    '{duration}초 동안 중첩당 발쿨에게 받는 피해가 {pct}% 증가합니다. 최대 {max}회 중첩됩니다. 탱커는 {swap}중첩에서 교대하세요.',
+    '{duration}초 동안 중첩당 발쿨에게 받는 피해가 {pct}% 증가합니다. 중첩 횟수에는 제한이 없습니다. 탱커는 {swap}중첩에서 교대하세요.',
   'hudChrome.auraEffect.varkhulSentinelsGaze':
     '잔불 감시자가 당신을 추격합니다. 처치할 때까지 공격대에서 멀리 떨어뜨리세요.',
   'hudChrome.auraEffect.varkhulMoltenCore':
     '이 핵을 용광로로 운반하세요. 용융물의 무게는 {interval}초마다 최대 생명력의 {min}%에서 {max}%까지 증가하는 피해를 입힙니다.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    '중첩당 나이트락시스에게 받는 피해가 {duration}초 동안 {perStack}% 증가합니다: 현재 {stacks}/{max}중첩, 피해 {pct}% 증가 중. {every}초마다 대상에게 가하는 다음 일격이 최대 생명력의 {hit}%를 입히고 중첩을 추가합니다. 탱커는 {swap}중첩에서 교대하세요.',
+    '중첩당 나이트락시스에게 받는 피해가 {duration}초 동안 {perStack}% 증가하며, 중첩 횟수에는 제한이 없습니다: 현재 {stacks}중첩, 피해 {pct}% 증가 중. {every}초마다 대상에게 가하는 다음 일격이 최대 생명력의 {hit}%를 입히고 중첩을 추가합니다. 탱커는 {swap}중첩에서 교대하세요.',
   'hudChrome.auraEffect.nythraxisImpaled':
     '뼈가시에 꿰뚫림: 행동할 수 없으며 공격대가 가시를 파괴할 때까지 {interval}초마다 최대 생명력의 {normal}%(영웅 {heroic}%)를 잃습니다.',
   'hudChrome.auraEffect.nythraxisAscension':

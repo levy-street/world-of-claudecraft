@@ -40,7 +40,6 @@ import {
   VARKHUL_MAKERS_BRAND_DAMAGE_MAX_HP,
   VARKHUL_MAKERS_BRAND_DURATION,
   VARKHUL_MAKERS_BRAND_EVERY,
-  VARKHUL_MAKERS_BRAND_MAX_STACKS,
   VARKHUL_MAKERS_BRAND_PER_STACK,
   VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
   VARKHUL_MASTERPIECE_UNBOUND_AURA_ID,
@@ -234,7 +233,6 @@ describe('Varkhul encounter behavior', () => {
     expect(VARKHUL_MAKERS_BRAND_EVERY).toBe(14);
     expect(VARKHUL_MAKERS_BRAND_DAMAGE_MAX_HP).toBe(0.3);
     expect(VARKHUL_MAKERS_BRAND_DURATION).toBe(30);
-    expect(VARKHUL_MAKERS_BRAND_MAX_STACKS).toBe(3);
     expect(VARKHUL_MAKERS_BRAND_PER_STACK).toBe(0.35);
     expect(VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS).toBe(2);
     expect(VARKHUL_CINDER_ORBS_MARK_SECONDS).toBe(4);
@@ -309,14 +307,19 @@ describe('Varkhul encounter behavior', () => {
       sourceId: boss.id + 10_000,
       school: 'fire',
     });
-    for (let cast = 0; cast < 2; cast++) {
+    // No limit to the stacks (2026-11-28): a tank that stays past the swap
+    // takes a bigger Brand every time, and the foreign brand never counts.
+    for (let cast = 0; cast < 3; cast++) {
       sim.player.hp = primaryMaxHp;
       state.makersBrandTimer = DT;
       updateVarkhulEncounter(sim.ctx, boss);
     }
+    expect(sim.player.hp).toBe(
+      primaryMaxHp - Math.round(primaryBrandDamage * (1 + 4 * VARKHUL_MAKERS_BRAND_PER_STACK)),
+    );
     brand = brandFromBoss();
-    expect(brand?.stacks).toBe(3);
-    expect(brand?.value).toBeCloseTo(1.05, 8);
+    expect(brand?.stacks).toBe(5);
+    expect(brand?.value).toBeCloseTo(5 * VARKHUL_MAKERS_BRAND_PER_STACK, 8);
     expect(sim.player.auras.find((aura) => aura.sourceId === boss.id + 10_000)).toMatchObject({
       stacks: 9,
       value: 9,
@@ -330,7 +333,7 @@ describe('Varkhul encounter behavior', () => {
     boss.swingTimer = Number.POSITIVE_INFINITY;
     updateVarkhulEncounter(sim.ctx, boss);
     expect(offTank.auras.find((aura) => aura.id === VARKHUL_MAKERS_BRAND_AURA_ID)?.stacks).toBe(1);
-    expect(brand?.stacks).toBe(VARKHUL_MAKERS_BRAND_MAX_STACKS);
+    expect(brand?.stacks).toBe(5);
   });
 
   it('marks three non-tanks, keeps fire at their spread positions, and emits radial orbs', () => {

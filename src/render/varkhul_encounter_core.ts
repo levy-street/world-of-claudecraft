@@ -2,13 +2,16 @@ import {
   VARKHUL_BOSS_ID,
   VARKHUL_CINDER_ORBS_AURA_ID,
   VARKHUL_MAKERS_BRAND_AURA_ID,
-  VARKHUL_MAKERS_BRAND_MAX_STACKS,
 } from '../sim/encounters/varkhul';
 import { VARKHUL_FRONTAL_CAST_ID } from '../sim/varkhul_frontal';
 import {
   VARKHUL_SHARED_PYRE_AURA_ID,
   VARKHUL_SHARED_PYRE_REQUIRED_NORMAL,
 } from '../sim/varkhul_shared_pyre';
+
+/** The Maker's Brand telegraph draws one ring a stack, three at most: a
+ *  display count, since the sim's stacks have no limit. */
+export const VARKHUL_MAKERS_BRAND_RINGS = 3;
 
 export type VarkhulVisualEntity = {
   id?: number;
@@ -92,7 +95,7 @@ export function varkhulEncounterVisualPlan(
       : undefined;
   return {
     makersBrandStacks: brand
-      ? Math.max(1, Math.min(VARKHUL_MAKERS_BRAND_MAX_STACKS, brand.stacks ?? 1))
+      ? Math.max(1, Math.min(VARKHUL_MAKERS_BRAND_RINGS, brand.stacks ?? 1))
       : 0,
     cinderOrbsVisible: cinderOrbs !== undefined,
     cinderOrbsProgress: auraProgress(cinderOrbs),

@@ -249,7 +249,7 @@ Unbound sigils (compounding boss damage against the clock).
 
 | Mechanic | Normal | Heroic |
 |---|---|---|
-| Dread Curse | 25% hit, +35% per stack, swap at 2 | 30% hit, +45% per stack, swap at 2 |
+| Dread Curse | 25% hit, +35% per stack, swap at 2, no stack limit (capped at 3 until 2026-11-28) | 30% hit, +45% per stack, swap at 2, no stack limit |
 | Bone Spike | every 24 s, 2 victims, 8%/s, 4 hits to shatter, 55 s per-raider cooldown (v0.42.2) | every 20 s, 3 victims, 10%/s, 6 hits to shatter, 55 s per-raider cooldown (v0.42.2) |
 | Grave Eruption | every 15 s, 4 circles, 45%, flame 12 s at 6%/s | every 12 s, 6 circles, 75%, flame never goes out (clears at the transition) at 9%/s |
 | Binding Sigil | every 45 s, on one of the two flanking platforms 30 yd to the raid's left or right of the spawn (alternating, v0.42.2), 4 yd, 15 s to bind, +4%/stack, Bound 10 s, Unbound 40%, keeps +20% | every 40 s, same placement, 3 yd, 12 s, +5%/stack, Bound 8 s, Unbound 60%, keeps +25%, may land in fire |

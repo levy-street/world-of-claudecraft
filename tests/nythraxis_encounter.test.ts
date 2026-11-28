@@ -605,6 +605,29 @@ describe('Nythraxis encounter module (N1)', () => {
     }
   });
 
+  it('Dread Curse stacks without a limit on a tank that never swaps, each hit bigger', () => {
+    for (const difficulty of ['normal', 'heroic'] as const) {
+      const { ctx, boss, tank } = setup({ difficulty });
+      const st = nythraxis.initNythraxisEncounter(boss);
+      st.phase = 1;
+      const perStack = difficulty === 'heroic' ? 0.45 : 0.35;
+      const hit = difficulty === 'heroic' ? 0.3 : 0.25;
+      const base = Math.ceil(tank.maxHp * hit);
+      // Five strikes: past the old cap of three, the fifth still under max health.
+      for (let k = 0; k < 5; k++) {
+        tank.hp = tank.maxHp;
+        st.dreadCurseTimer = 0.01;
+        nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
+        expect(tank.maxHp - tank.hp, `${difficulty} hit ${k + 1}`).toBe(
+          Math.round(base * (1 + k * perStack)),
+        );
+        const curse = tank.auras.find((a) => a.id === 'nythraxis_dread_curse');
+        expect(curse?.stacks, difficulty).toBe(k + 1);
+        expect(curse?.value, difficulty).toBeCloseTo(perStack * (k + 1));
+      }
+    }
+  });
+
   it('Dread Curse swap holds: a decoy taunt cannot hand the boss back to a still-cursed tank', () => {
     const { sim, ctx, boss, tank, dps } = setup();
     const st = nythraxis.initNythraxisEncounter(boss);

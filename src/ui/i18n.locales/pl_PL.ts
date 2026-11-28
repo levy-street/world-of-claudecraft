@@ -17263,7 +17263,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Ukryj pasek akcji',
   'hudChrome.actionBar.showExtraBar': 'Pokaż kolejny pasek akcji',
   'hudChrome.auraEffect.makersBrand':
-    'Przez {duration} sek. każdy ładunek zwiększa obrażenia otrzymywane od Varkhula o {pct}%. Nakłada się maksymalnie {max} razy. Tankowie powinni się zmieniać przy {swap} ładunkach.',
+    'Przez {duration} sek. każdy ładunek zwiększa obrażenia otrzymywane od Varkhula o {pct}%. Liczba ładunków nie jest ograniczona. Tankowie powinni się zmieniać przy {swap} ładunkach.',
   'hudChrome.auraEffect.sharedPyre':
     'Zadaje {total}% maksymalnego zdrowia każdego gracza, podzielone przez liczbę graczy wewnątrz kręgu ({perPlayer}% każdy przy {players} graczach).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17445,7 +17445,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'Tankowie zmieniają się przy {stacks} ładunkach. Uzdrowiciele przygotowują się na uderzenie i pierwsze ciosy wręcz nowego tanka.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar uderza obecnego tanka i nakłada Roztopioną Zbroję, zwiększającą obrażenia otrzymywane od Ignivara.',
+    'Ignivar uderza obecnego tanka i dodaje ładunek Roztopionej Zbroi, zwiększającej obrażenia otrzymywane od Ignivara. Liczba ładunków nie jest ograniczona.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Rozszerzająca się ściana ognia przemierza arenę, zostawiając dwie przeciwległe luki i odrzucając trafionych graczy znacznie dalej.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Fala Kuźni',
@@ -17573,7 +17573,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tankowie zmieniają się przy {stacks} ładunkach. Uzdrowiciele przygotowują nadchodzącego tanka, zanim Varkhul zmieni cel.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul uderza obecnego tanka i nakłada narastający efekt zwiększający wszystkie obrażenia od niego otrzymywane.',
+    'Varkhul uderza obecnego tanka i dodaje ładunek efektu zwiększającego wszystkie obrażenia od niego otrzymywane. Liczba ładunków nie jest ograniczona.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Varkhul atakuje szybciej i zadaje więcej obrażeń, podczas gdy Pożoga Świata zastępuje większość wcześniejszych mechanik w ostatniej fazie spalania.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Arcydzieło Uwolnione',
@@ -18346,7 +18346,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Korona Trwa: {stacks} ładunków, o {pct}% więcej obrażeń i o {haste}% szybsze ataki. Rajdowi skończył się czas.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Każdy ładunek zwiększa obrażenia otrzymywane od Nythraxis o {perStack}% przez {duration} sek.: teraz {stacks} z {max} ładunków, o {pct}% więcej obrażeń. Co {every} sek. jego następne trafienie w cel zadaje {hit}% maksymalnego zdrowia i dodaje ładunek. Tankowie powinni zmienić się przy {swap} ładunkach.',
+    'Każdy ładunek zwiększa obrażenia otrzymywane od Nythraxis o {perStack}% przez {duration} sek., bez limitu ładunków: teraz {stacks} ładunków, o {pct}% więcej obrażeń. Co {every} sek. jego następne trafienie w cel zadaje {hit}% maksymalnego zdrowia i dodaje ładunek. Tankowie powinni zmienić się przy {swap} ładunkach.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Nadziany na kościany kolec: nie możesz działać i tracisz {normal}% swojego maksymalnego zdrowia co {interval} sek. ({heroic}% na Heroic), dopóki rajd nie zniszczy kolca.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18534,12 +18534,12 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Co {every} sek. Nythraxis rzuca Nieśmiertelny Szał przez {cast} sek. Podczas rzucania każdy zapalony kamień ochronny może być kanałowany przez jednego rajdera przez {channel} sek. Jeśli trzech różnych rajderów ukończy po jednym kamieniu ochronnym przed końcem rzucania, Szał zostaje przerwany, a Nythraxis ogłuszony na {stun} sek. W przeciwnym razie każdy rajder otrzymuje {damageNormal} maksymalnego zdrowia jako obrażenia Cienia.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Co {every} sek. Nythraxis uderza obecnego tanka za {hitHeroic} maksymalnego zdrowia jako obrażenia Cienia i dodaje ładunek Straszliwej Klątwy. Przez {duration} sek. każdy ładunek zwiększa obrażenia, które ten tank otrzymuje od Nythraxis, o {perStackHeroic}, do {max} ładunków.',
+    'Co {every} sek. Nythraxis uderza obecnego tanka za {hitHeroic} maksymalnego zdrowia jako obrażenia Cienia i dodaje ładunek Straszliwej Klątwy. Przez {duration} sek. każdy ładunek zwiększa obrażenia, które ten tank otrzymuje od Nythraxis, o {perStackHeroic}. Liczba ładunków nie jest ograniczona.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Straszliwa Klątwa',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'Tankowie zmieniają się przy {stacks} ładunkach: drugi tank prowokuje, a przeklęty tank zostaje poza stożkiem Grobołamacza, aż ładunki znikną. Uzdrowiciele przygotowują wchodzącego tanka przed zmianą.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Co {every} sek. Nythraxis uderza obecnego tanka za {hitNormal} maksymalnego zdrowia jako obrażenia Cienia i dodaje ładunek Straszliwej Klątwy. Przez {duration} sek. każdy ładunek zwiększa obrażenia, które ten tank otrzymuje od Nythraxis, o {perStackNormal}, do {max} ładunków.',
+    'Co {every} sek. Nythraxis uderza obecnego tanka za {hitNormal} maksymalnego zdrowia jako obrażenia Cienia i dodaje ładunek Straszliwej Klątwy. Przez {duration} sek. każdy ładunek zwiększa obrażenia, które ten tank otrzymuje od Nythraxis, o {perStackNormal}. Liczba ładunków nie jest ograniczona.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Co {everyHeroic} sek. szkieletowe dłonie oznaczają pod rajderami {countHeroic} kręgów o promieniu {radius} jardów. Po {warning} sek. każdy krąg wybucha za {burstHeroic} maksymalnego zdrowia jako obrażenia Cienia, potem płonie jako Grobowy Płomień przez {flameHeroic} sek., zadając {tickHeroic} maksymalnego zdrowia co sekundę każdemu, kto w nim stoi. Nigdy nie następuje, gdy aktywne są znaki Rozdarcia Duszy, ani w ciągu {gap} sek. po ich zniknięciu.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Grobowa Erupcja',

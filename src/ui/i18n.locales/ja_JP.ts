@@ -10981,7 +10981,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '体力{health}で、イグニヴァルは厳しい時間制限のある最終攻撃段階に入り、繰り返すメカニクスも加速する。',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': '鍛冶の一撃',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'イグニヴァルは現在のタンクを攻撃し、イグニヴァルから受けるダメージを増加させる溶融鎧を付与する。',
+    'イグニヴァルは現在のタンクを攻撃し、イグニヴァルから受けるダメージを増加させる溶融鎧を1スタック追加する。スタック数に上限はない。',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'タンクは{stacks}スタックで交代する。ヒーラーは一撃と、新しいタンクが受ける最初の近接攻撃に備える。',
   'hudChrome.raidBossGuide.ignivar.brandName': '火葬の印',
@@ -11068,7 +11068,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '体力{health}でヴァークルは以前のメカニクスの大半をやめ、世界炎が内側へ迫ってるつぼを飲み込む。',
   'hudChrome.raidBossGuide.varkhul.makersBrandName': '創造者の印',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'ヴァークルは現在のタンクを攻撃し、自身から受けるすべてのダメージを増加させる累積効果を付与する。',
+    'ヴァークルは現在のタンクを攻撃し、自身から受けるすべてのダメージを増加させる効果を1スタック追加する。スタック数に上限はない。',
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'タンクは{stacks}スタックで交代する。ヒーラーはヴァークルが対象を変える前に次のタンクを守る。',
   'hudChrome.raidBossGuide.varkhul.frontalName': '鍛冶の父の薙ぎ払い',
@@ -11180,9 +11180,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     'タンクはナイスラクシスをレイドに向けさせないよう位置取りする。それ以外の全員は彼の後方か側面に留まり、扇形範囲を横切らない。',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'ドレッドカース',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    '{every}秒ごとに、ナイスラクシスは現在のタンクへ最大体力の{hitNormal}を闇ダメージとして与え、ドレッドカースを1スタック追加する。{duration}秒間、スタックごとにそのタンクがナイスラクシスから受けるダメージが{perStackNormal}増加し、最大{max}スタックまで蓄積する。',
+    '{every}秒ごとに、ナイスラクシスは現在のタンクへ最大体力の{hitNormal}を闇ダメージとして与え、ドレッドカースを1スタック追加する。{duration}秒間、スタックごとにそのタンクがナイスラクシスから受けるダメージが{perStackNormal}増加する。スタック数に上限はない。',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    '{every}秒ごとに、ナイスラクシスは現在のタンクへ最大体力の{hitHeroic}を闇ダメージとして与え、ドレッドカースを1スタック追加する。{duration}秒間、スタックごとにそのタンクがナイスラクシスから受けるダメージが{perStackHeroic}増加し、最大{max}スタックまで蓄積する。',
+    '{every}秒ごとに、ナイスラクシスは現在のタンクへ最大体力の{hitHeroic}を闇ダメージとして与え、ドレッドカースを1スタック追加する。{duration}秒間、スタックごとにそのタンクがナイスラクシスから受けるダメージが{perStackHeroic}増加する。スタック数に上限はない。',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'タンクは{stacks}スタックで交代する：もう一方のタンクが挑発し、呪われたタンクはスタックが消えるまでグレイブブレイカーの扇形範囲外に留まる。ヒーラーは交代前に次のタンクへ備える。',
   'hudChrome.raidBossGuide.nythraxis.boneSpikeName': '骨の棘',
@@ -19396,13 +19396,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.otaUpdate.progressLabel': 'アップデートのダウンロード進行状況',
   'hudChrome.otaUpdate.title': 'ゲームアップデート',
   'hudChrome.auraEffect.makersBrand':
-    '{duration}秒間、1スタックごとにヴァルクルから受けるダメージが{pct}%増加する。最大{max}スタック。タンクは{swap}スタックで交代すること。',
+    '{duration}秒間、1スタックごとにヴァルクルから受けるダメージが{pct}%増加する。スタック数に上限はない。タンクは{swap}スタックで交代すること。',
   'hudChrome.auraEffect.varkhulSentinelsGaze':
     '残り火の番兵に追われている。倒すまでレイドから離しておくこと。',
   'hudChrome.auraEffect.varkhulMoltenCore':
     'このコアを炉へ運ぶ。溶融の重荷は{interval}秒ごとに最大体力の{min}%から{max}%まで増加するダメージを与える。',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'スタックごとにナイスラクシスから受けるダメージが{duration}秒間{perStack}%増加する：{stacks}/{max}スタック、ダメージ増加{pct}%。{every}秒ごとに対象への次の一撃が最大体力の{hit}%を与え、スタックを追加する。タンクは{swap}スタックで交代すべき。',
+    'スタックごとにナイスラクシスから受けるダメージが{duration}秒間{perStack}%増加し、スタック数に上限はない：現在{stacks}スタック、ダメージ増加{pct}%。{every}秒ごとに対象への次の一撃が最大体力の{hit}%を与え、スタックを追加する。タンクは{swap}スタックで交代すべき。',
   'hudChrome.auraEffect.nythraxisImpaled':
     '骨の棘に串刺しにされている：行動不能になり、レイドが棘を破壊するまで{interval}秒ごとに最大体力の{normal}%を失う（英雄で{heroic}%）。',
   'hudChrome.auraEffect.nythraxisAscension':

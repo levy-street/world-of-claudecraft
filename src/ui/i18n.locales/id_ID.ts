@@ -17338,7 +17338,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Sembunyikan Bilah Aksi',
   'hudChrome.actionBar.showExtraBar': 'Tampilkan Bilah Aksi Lain',
   'hudChrome.auraEffect.makersBrand':
-    'Selama {duration} dtk, setiap tumpukan meningkatkan kerusakan yang diterima dari Varkhul sebesar {pct}%. Menumpuk hingga {max} kali. Tank harus berganti pada {swap} tumpukan.',
+    'Selama {duration} dtk, setiap tumpukan meningkatkan kerusakan yang diterima dari Varkhul sebesar {pct}%. Jumlah tumpukan tidak terbatas. Tank harus berganti pada {swap} tumpukan.',
   'hudChrome.auraEffect.sharedPyre':
     'Memberikan {total}% dari kesehatan maksimum setiap pemain, dibagi berdasarkan jumlah pemain di dalam lingkaran ({perPlayer}% masing-masing dengan {players} pemain).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17521,7 +17521,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'Tank berganti pada {stacks} tumpukan. Penyembuh bersiap untuk hantaman itu dan ayunan jarak dekat pertama dari tank baru.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar menghantam tank yang sedang dipegangnya dan menerapkan Zirah Cair, meningkatkan kerusakan yang diterima dari Ignivar.',
+    'Ignivar menghantam tank yang sedang dipegangnya dan menambah satu tumpukan Zirah Cair, meningkatkan kerusakan yang diterima dari Ignivar. Jumlah tumpukan tidak terbatas.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Dinding api yang meluas melintasi arena, menyisakan dua celah yang berhadapan dan mendorong pemain yang terkena jauh lebih jauh.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Gelombang Tempa',
@@ -17649,7 +17649,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tank berganti pada {stacks} tumpukan. Penyembuh bersiap untuk tank yang akan masuk sebelum Varkhul berganti target.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul menghantam tank yang sedang dipegangnya dan menerapkan efek bertumpuk yang meningkatkan semua kerusakan yang diterima darinya.',
+    'Varkhul menghantam tank yang sedang dipegangnya dan menambah satu tumpukan efek yang meningkatkan semua kerusakan yang diterima darinya. Jumlah tumpukan tidak terbatas.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Varkhul menyerang lebih cepat dan memberikan lebih banyak kerusakan sementara Api Dunia menggantikan sebagian besar mekanik sebelumnya untuk pembakaran akhir.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Mahakarya Terlepas',
@@ -18436,7 +18436,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Mahkota Bertahan: {stacks} tumpukan, {pct}% lebih banyak kerusakan dan serangan {haste}% lebih cepat. Raid kehabisan waktu.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Setiap tumpukan meningkatkan kerusakan yang diterima dari Nythraxis sebesar {perStack}% selama {duration} dtk: sekarang {stacks} dari {max} tumpukan, {pct}% lebih banyak kerusakan. Setiap {every} dtk, pukulan berikutnya pada targetnya menghasilkan {hit}% kesehatan maksimum dan menambah satu tumpukan. Tank sebaiknya bertukar pada {swap} tumpukan.',
+    'Setiap tumpukan meningkatkan kerusakan yang diterima dari Nythraxis sebesar {perStack}% selama {duration} dtk, tanpa batas tumpukan: sekarang {stacks} tumpukan, {pct}% lebih banyak kerusakan. Setiap {every} dtk, pukulan berikutnya pada targetnya menghasilkan {hit}% kesehatan maksimum dan menambah satu tumpukan. Tank sebaiknya bertukar pada {swap} tumpukan.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Tertusuk Pancang Tulang: kamu tidak bisa bertindak dan kehilangan {normal}% kesehatan maksimummu setiap {interval} dtk ({heroic}% pada Heroic) sampai raid menghancurkan pancang itu.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18623,12 +18623,12 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Setiap {every} dtk, Nythraxis merapal Amarah Tanpa Kematian selama {cast} dtk. Saat ia merapal, setiap batu pelindung yang menyala dapat disalurkan oleh satu raider selama {channel} dtk. Jika tiga raider berbeda masing-masing menyelesaikan satu batu pelindung sebelum cast berakhir, Amarah itu terputus dan Nythraxis terkena stun selama {stun} dtk. Jika tidak, setiap raider menerima {damageNormal} kesehatan maksimum sebagai kerusakan Bayangan.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Setiap {every} dtk, Nythraxis menghantam tank saat ini sebesar {hitHeroic} kesehatan maksimum sebagai kerusakan Bayangan dan menambah satu tumpukan Kutukan Ngeri. Selama {duration} dtk, setiap tumpukan meningkatkan kerusakan yang diterima tank itu dari Nythraxis sebesar {perStackHeroic}, hingga {max} tumpukan.',
+    'Setiap {every} dtk, Nythraxis menghantam tank saat ini sebesar {hitHeroic} kesehatan maksimum sebagai kerusakan Bayangan dan menambah satu tumpukan Kutukan Ngeri. Selama {duration} dtk, setiap tumpukan meningkatkan kerusakan yang diterima tank itu dari Nythraxis sebesar {perStackHeroic}. Jumlah tumpukan tidak terbatas.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Kutukan Ngeri',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'Tank bertukar pada {stacks} tumpukan: tank lain melakukan taunt dan tank terkutuk tetap di luar kerucut Penghancur Makam sampai tumpukan memudar. Penyembuh menyiapkan tank yang masuk sebelum pertukaran.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Setiap {every} dtk, Nythraxis menghantam tank saat ini sebesar {hitNormal} kesehatan maksimum sebagai kerusakan Bayangan dan menambah satu tumpukan Kutukan Ngeri. Selama {duration} dtk, setiap tumpukan meningkatkan kerusakan yang diterima tank itu dari Nythraxis sebesar {perStackNormal}, hingga {max} tumpukan.',
+    'Setiap {every} dtk, Nythraxis menghantam tank saat ini sebesar {hitNormal} kesehatan maksimum sebagai kerusakan Bayangan dan menambah satu tumpukan Kutukan Ngeri. Selama {duration} dtk, setiap tumpukan meningkatkan kerusakan yang diterima tank itu dari Nythraxis sebesar {perStackNormal}. Jumlah tumpukan tidak terbatas.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Setiap {everyHeroic} dtk, tangan kerangka menandai {countHeroic} lingkaran {radius} yd di bawah raider. Setelah {warning} dtk, setiap lingkaran meletus sebesar {burstHeroic} kesehatan maksimum sebagai kerusakan Bayangan, lalu terbakar sebagai Api Makam selama {flameHeroic} dtk, menghasilkan {tickHeroic} kesehatan maksimum setiap detik kepada siapa pun yang berdiri di dalamnya. Ini tidak pernah terjadi selama tanda Robekan Jiwa masih aktif atau dalam {gap} dtk setelah tanda itu hilang.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Erupsi Makam',

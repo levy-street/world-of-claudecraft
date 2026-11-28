@@ -13,7 +13,6 @@ import {
   VARKHUL_INTERCEPT_BEAM_DEBUFF_DAMAGE_TAKEN,
   VARKHUL_MAKERS_BRAND_AURA_ID,
   VARKHUL_MAKERS_BRAND_DURATION,
-  VARKHUL_MAKERS_BRAND_MAX_STACKS,
   VARKHUL_MAKERS_BRAND_PER_STACK,
   VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
 } from '../src/sim/encounters/varkhul';
@@ -41,7 +40,6 @@ import {
   NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
   NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL,
-  NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
   NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
@@ -176,13 +174,12 @@ describe('auraEffectDescriptor', () => {
       key: 'hudChrome.auraEffect.makersBrand',
       nums: {
         duration: VARKHUL_MAKERS_BRAND_DURATION,
-        max: VARKHUL_MAKERS_BRAND_MAX_STACKS,
         pct: Math.round(VARKHUL_MAKERS_BRAND_PER_STACK * 100),
         swap: VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
       },
     });
     expect(hudChromeStrings.auraEffect.makersBrand).toBe(
-      'For {duration} sec, each stack increases damage taken from Varkhul by {pct}%. Stacks up to {max} times. Tanks should swap at {swap} stacks.',
+      'For {duration} sec, each stack increases damage taken from Varkhul by {pct}%. The stacks have no limit. Tanks should swap at {swap} stacks.',
     );
   });
 
@@ -201,7 +198,6 @@ describe('auraEffectDescriptor', () => {
         perStack: 35,
         duration: NYTHRAXIS_DREAD_CURSE_DURATION,
         stacks: 1,
-        max: NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
         pct: 35,
         hit: 25,
         every: NYTHRAXIS_DREAD_CURSE_EVERY,
@@ -230,7 +226,7 @@ describe('auraEffectDescriptor', () => {
     expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC).toBe(0.45);
     expect(NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL).toBe(0.25);
     expect(hudChromeStrings.auraEffect.nythraxisDreadCurse).toBe(
-      'Each stack increases damage taken from Nythraxis by {perStack}% for {duration} sec: {stacks} of {max} stacks now, {pct}% more damage. Every {every} sec his next hit on his target deals {hit}% of maximum health and adds a stack. Tanks should swap at {swap} stacks.',
+      'Each stack increases damage taken from Nythraxis by {perStack}% for {duration} sec, with no limit to the stacks: {stacks} stacks now, {pct}% more damage. Every {every} sec his next hit on his target deals {hit}% of maximum health and adds a stack. Tanks should swap at {swap} stacks.',
     );
   });
 

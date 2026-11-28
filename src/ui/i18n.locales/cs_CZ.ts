@@ -17043,7 +17043,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Skrýt akční lištu',
   'hudChrome.actionBar.showExtraBar': 'Zobrazit další akční lištu',
   'hudChrome.auraEffect.makersBrand':
-    'Po dobu {duration} s zvyšuje každý stack poškození utrpěné od Varkhula o {pct} %. Stackuje se až {max}krát. Tankové by se měli střídat při {swap} stacích.',
+    'Po dobu {duration} s zvyšuje každý stack poškození utrpěné od Varkhula o {pct} %. Počet stacků není omezen. Tankové by se měli střídat při {swap} stacích.',
   'hudChrome.auraEffect.sharedPyre':
     'Způsobí {total} % maximálního zdraví každého hráče, rozděleno počtem hráčů uvnitř kruhu ({perPlayer} % na hráče při {players} hráčích).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17223,7 +17223,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'Tankové se střídají při {stacks} stascích. Léčitelé se připraví na úder a první výpady nového tanka na blízko.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar udeří svého aktuálního tanka a uvalí na něj Roztavené brnění, které zvyšuje poškození utrpěné od Ignivara.',
+    'Ignivar udeří svého aktuálního tanka a přidá mu stack Roztaveného brnění, který zvyšuje poškození utrpěné od Ignivara. Počet stacků není omezen.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Rozpínající se ohnivá stěna projde arénou, ponechá dvě protilehlé mezery a zasažené hráče odhodí mnohem dál.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Vlna výhně',
@@ -17351,7 +17351,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tankové se střídají při {stacks} stascích. Léčitelé připraví přicházejícího tanka, než Varkhul změní cíl.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul udeří svého aktuálního tanka a uvalí na něj stackující se efekt, který zvyšuje veškeré poškození utrpěné od něj.',
+    'Varkhul udeří svého aktuálního tanka a přidá mu stack efektu, který zvyšuje veškeré poškození utrpěné od něj. Počet stacků není omezen.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Varkhul útočí rychleji a způsobuje více poškození, zatímco Světový požár nahrazuje většinu dřívějších mechanik pro poslední spalující fázi.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Rozpoutané mistrovské dílo',
@@ -18117,7 +18117,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Koruna vytrvá: {stacks} sad, o {pct}% vyšší poškození a o {haste}% rychlejší útoky. Raidu došel čas.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Každá sada zvyšuje poškození utržené od Nythraxise o {perStack}% po dobu {duration} s: nyní {stacks} z {max} sad, o {pct}% vyšší poškození. Každých {every} s jeho další zásah do cíle způsobí {hit}% maximálního zdraví a přidá sadu. Tankové by se měli vystřídat při {swap} sadách.',
+    'Každá sada zvyšuje poškození utržené od Nythraxise o {perStack}% po dobu {duration} s, počet sad není omezen: nyní {stacks} sad, o {pct}% vyšší poškození. Každých {every} s jeho další zásah do cíle způsobí {hit}% maximálního zdraví a přidá sadu. Tankové by se měli vystřídat při {swap} sadách.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Nabodnut na kostěný bodec: nemůžeš jednat a ztrácíš {normal}% svého maximálního zdraví každých {interval} s ({heroic}% na Heroic), dokud raid bodec nezničí.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18300,12 +18300,12 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Každých {every} s Nythraxis sesílá Nesmrtelné běsnění po dobu {cast} s. Během sesílání může každý rozsvícený ochranný kámen kanalizovat jeden raider po dobu {channel} s. Pokud tři různí raideři každý dokončí svůj ochranný kámen před koncem sesílání, běsnění se přeruší a Nythraxis je omráčen na {stun} s. Jinak každý raider utrpí {damageNormal} maximálního zdraví jako stínové poškození.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Každých {every} s Nythraxis zasáhne svého aktuálního tanka za {hitHeroic} maximálního zdraví jako stínové poškození a přidá sadu Děsivé kletby. Po dobu {duration} s každá sada zvyšuje poškození, které tank utrpí od Nythraxise, o {perStackHeroic}, až do {max} sad.',
+    'Každých {every} s Nythraxis zasáhne svého aktuálního tanka za {hitHeroic} maximálního zdraví jako stínové poškození a přidá sadu Děsivé kletby. Po dobu {duration} s každá sada zvyšuje poškození, které tank utrpí od Nythraxise, o {perStackHeroic}. Počet sad není omezen.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Děsivá kletba',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'Tankové se střídají při {stacks} sadách: druhý tank provokuje a prokletý tank zůstává mimo kužel Hrobobijce, než sady vyprchají. Léčitelé připraví přebírajícího tanka před výměnou.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Každých {every} s Nythraxis zasáhne svého aktuálního tanka za {hitNormal} maximálního zdraví jako stínové poškození a přidá sadu Děsivé kletby. Po dobu {duration} s každá sada zvyšuje poškození, které tank utrpí od Nythraxise, o {perStackNormal}, až do {max} sad.',
+    'Každých {every} s Nythraxis zasáhne svého aktuálního tanka za {hitNormal} maximálního zdraví jako stínové poškození a přidá sadu Děsivé kletby. Po dobu {duration} s každá sada zvyšuje poškození, které tank utrpí od Nythraxise, o {perStackNormal}. Počet sad není omezen.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Každých {everyHeroic} s kostlivé ruce označí {countHeroic} kruhů o poloměru {radius} yardů pod raidery. Po {warning} s každý kruh vybuchne za {burstHeroic} maximálního zdraví jako stínové poškození, potom hoří jako hrobový plamen po dobu {flameHeroic} s a každou sekundu způsobuje {tickHeroic} maximálního zdraví každému, kdo v něm stojí. Nikdy k tomu nedojde, dokud jsou aktivní značky Trhání duše, ani do {gap} s po jejich zmizení.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Hrobová erupce',

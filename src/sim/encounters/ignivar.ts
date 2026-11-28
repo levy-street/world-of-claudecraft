@@ -116,7 +116,6 @@ export const IGNIVAR_FORGE_WAVE_CAST_ID = 'Forge Wave';
 export const IGNIVAR_MOLTEN_ARMOR_AURA_ID = 'ignivar_molten_armor';
 export const IGNIVAR_MOLTEN_ARMOR_DURATION = 26;
 export const IGNIVAR_MOLTEN_ARMOR_PER_STACK = 0.35;
-export const IGNIVAR_MOLTEN_ARMOR_MAX_STACKS = 3;
 export const IGNIVAR_FRONTAL_EVERY = 28;
 export const IGNIVAR_FRONTAL_CAST_SECONDS = 3;
 export const IGNIVAR_FRONTAL_VFX_DISTANCE = 30;
@@ -734,10 +733,9 @@ function castForgeStrike(ctx: SimContext, boss: Entity, target: Entity): boolean
   );
   if (!target.dead) {
     if (existing) {
-      existing.stacks = Math.min(
-        IGNIVAR_MOLTEN_ARMOR_MAX_STACKS,
-        Math.max(1, existing.stacks ?? 1) + 1,
-      );
+      // No limit to the stacks (2026-11-28): a tank that stays past the swap
+      // takes a bigger Forge Strike every time.
+      existing.stacks = Math.max(1, existing.stacks ?? 1) + 1;
       existing.value = existing.stacks * IGNIVAR_MOLTEN_ARMOR_PER_STACK;
       existing.remaining = IGNIVAR_MOLTEN_ARMOR_DURATION;
       ctx.emit({

@@ -7,7 +7,10 @@
 // stacks live on the aura, not on the encounter state: a taunt swap leaves the
 // old tank's stacks to expire on their own while the new tank starts at zero,
 // which is what makes the swap a real swap. Heroic only raises the per-stack
-// bonus; the cadence, cap, duration, and swap point are shared.
+// bonus; the cadence, duration, and swap point are shared. The stacks have
+// no limit (the owner's call of 2026-11-28: with a cap of three a lone tank
+// sat at three stacks all fight and lived, so no raid brought a second tank);
+// a tank that stays past the swap takes a bigger hit every time.
 //
 // `src/sim`-pure: no rng, no wall clock, no DOM. The driver in
 // encounters/nythraxis.ts owns the cadence timer and calls castNythraxisDreadCurse.
@@ -28,7 +31,6 @@ export const NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_HEROIC = 0.3;
  * 2026-09-04).
  */
 export const NYTHRAXIS_DREAD_CURSE_DURATION = 20;
-export const NYTHRAXIS_DREAD_CURSE_MAX_STACKS = 3;
 export const NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL = 0.35;
 export const NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC = 0.45;
 /** The stack count at which the other tank must taunt (published to the guide). */
@@ -97,7 +99,7 @@ export function castNythraxisDreadCurse(
   const perStack = nythraxisDreadCursePerStack(difficulty);
   let stacks: number;
   if (existing) {
-    stacks = Math.min(NYTHRAXIS_DREAD_CURSE_MAX_STACKS, Math.max(1, existing.stacks ?? 1) + 1);
+    stacks = Math.max(1, existing.stacks ?? 1) + 1;
     existing.stacks = stacks;
     existing.value = stacks * perStack;
     existing.value2 = hit;

@@ -214,7 +214,6 @@ export const VARKHUL_MAKERS_BRAND_CAST_ID = "Maker's Brand";
 export const VARKHUL_MAKERS_BRAND_EVERY = 14;
 export const VARKHUL_MAKERS_BRAND_DAMAGE_MAX_HP = 0.3;
 export const VARKHUL_MAKERS_BRAND_DURATION = 30;
-export const VARKHUL_MAKERS_BRAND_MAX_STACKS = 3;
 export const VARKHUL_MAKERS_BRAND_PER_STACK = 0.35;
 export const VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS = 2;
 
@@ -627,10 +626,9 @@ function castMakersBrand(ctx: SimContext, boss: Entity, target: Entity): boolean
   );
   if (!target.dead) {
     if (existing) {
-      existing.stacks = Math.min(
-        VARKHUL_MAKERS_BRAND_MAX_STACKS,
-        Math.max(1, existing.stacks ?? 1) + 1,
-      );
+      // No limit to the stacks (2026-11-28): a tank that stays past the swap
+      // takes a bigger Brand every time.
+      existing.stacks = Math.max(1, existing.stacks ?? 1) + 1;
       existing.value = existing.stacks * VARKHUL_MAKERS_BRAND_PER_STACK;
       existing.remaining = VARKHUL_MAKERS_BRAND_DURATION;
       ctx.emit({ type: 'aura', targetId: target.id, name: existing.name, gained: true });

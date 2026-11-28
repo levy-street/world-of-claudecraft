@@ -17083,7 +17083,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Skjul en handlingslinje',
   'hudChrome.actionBar.showExtraBar': 'Vis endnu en handlingslinje',
   'hudChrome.auraEffect.makersBrand':
-    'I {duration} sek. øger hver stak den skade, du tager fra Varkhul, med {pct}%. Stakker op til {max} gange. Tanks bør skifte ved {swap} stakke.',
+    'I {duration} sek. øger hver stak den skade, du tager fra Varkhul, med {pct}%. Der er ingen grænse for antallet af stakke. Tanks bør skifte ved {swap} stakke.',
   'hudChrome.auraEffect.sharedPyre':
     'Giver {total}% af hver spillers maksimale helbred, delt med antallet af spillere inde i cirklen ({perPlayer}% hver med {players} spillere).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17264,7 +17264,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'Tanks skifter ved {stacks} stakke. Helbredere forbereder sig på slaget og den nye tanks første nærkampssving.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar slår sin nuværende tank og pålægger Smeltet Rustning, som øger skaden, der tages fra Ignivar.',
+    'Ignivar slår sin nuværende tank og tilføjer en stak Smeltet Rustning, som øger skaden, der tages fra Ignivar. Der er ingen grænse for antallet af stakke.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'En voksende ildmur krydser arenaen, efterlader to modstående åbninger og slår ramte spillere meget længere væk.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Essebølge',
@@ -17392,7 +17392,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tanks skifter ved {stacks} stakke. Helbredere forbereder den kommende tank, før Varkhul skifter mål.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul slår sin nuværende tank og pålægger en stakbar effekt, der øger al skade, der tages fra ham.',
+    'Varkhul slår sin nuværende tank og tilføjer en stak af en effekt, der øger al skade, der tages fra ham. Der er ingen grænse for antallet af stakke.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Varkhul angriber hurtigere og giver mere skade, mens Verdensild erstatter de fleste tidligere mekanikker i den sidste brænding.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Løsladt Mesterværk',
@@ -18161,7 +18161,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Kronen holder stand: {stacks} stakke, {pct}% mere skade og {haste}% hurtigere angreb. Raidet er løbet tør for tid.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Hver stak øger skaden taget fra Nythraxis med {perStack}% i {duration} sek: {stacks} af {max} stakke nu, {pct}% mere skade. Hvert {every} sek giver hans næste træffer på sit mål {hit}% af maksimal sundhed og tilføjer en stak. Tanks bør skifte ved {swap} stakke.',
+    'Hver stak øger skaden taget fra Nythraxis med {perStack}% i {duration} sek, uden grænse for antallet af stakke: {stacks} stakke nu, {pct}% mere skade. Hvert {every} sek giver hans næste træffer på sit mål {hit}% af maksimal sundhed og tilføjer en stak. Tanks bør skifte ved {swap} stakke.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Spiddet på et Knoglespyd: du kan ikke handle og mister {normal}% af din maksimale sundhed hvert {interval} sek ({heroic}% på Heroic), indtil raidet ødelægger spyddet.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18346,12 +18346,12 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Hvert {every} sek kaster Nythraxis Dødsløs Rasen i {cast} sek. Mens han kaster, kan hver tændt værnsten kanaliseres af én raiddeltager i {channel} sek. Hvis tre forskellige raiddeltagere hver fuldfører en værnsten, før kastet slutter, afbrydes Rasen, og Nythraxis bedøves i {stun} sek. Ellers tager hver raiddeltager {damageNormal} af maksimal sundhed som Skyggeskade.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Hvert {every} sek rammer Nythraxis sin nuværende tank for {hitHeroic} af maksimal sundhed som Skyggeskade og tilføjer en stak Rædselsforbandelse. I {duration} sek øger hver stak den skade, den tank tager fra Nythraxis, med {perStackHeroic}, op til {max} stakke.',
+    'Hvert {every} sek rammer Nythraxis sin nuværende tank for {hitHeroic} af maksimal sundhed som Skyggeskade og tilføjer en stak Rædselsforbandelse. I {duration} sek øger hver stak den skade, den tank tager fra Nythraxis, med {perStackHeroic}. Der er ingen grænse for antallet af stakke.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Rædselsforbandelse',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'Tanks skifter ved {stacks} stakke: den anden tank håner, og den forbandede tank bliver ude af Gravbryder-keglen, mens stakkene forsvinder. Helbredere forbereder den indkommende tank før skiftet.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Hvert {every} sek rammer Nythraxis sin nuværende tank for {hitNormal} af maksimal sundhed som Skyggeskade og tilføjer en stak Rædselsforbandelse. I {duration} sek øger hver stak den skade, den tank tager fra Nythraxis, med {perStackNormal}, op til {max} stakke.',
+    'Hvert {every} sek rammer Nythraxis sin nuværende tank for {hitNormal} af maksimal sundhed som Skyggeskade og tilføjer en stak Rædselsforbandelse. I {duration} sek øger hver stak den skade, den tank tager fra Nythraxis, med {perStackNormal}. Der er ingen grænse for antallet af stakke.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Hvert {everyHeroic} sek markerer skelethænder {countHeroic} cirkler på {radius} yd under raiddeltagere. Efter {warning} sek bryder hver cirkel ud for {burstHeroic} af maksimal sundhed som Skyggeskade og brænder derefter som Gravflamme i {flameHeroic} sek, hvilket giver {tickHeroic} af maksimal sundhed hvert sekund til alle, der står i den. Det sker aldrig, mens Sjæleflængen-mærker er aktive, eller inden for {gap} sek efter, at de er forsvundet.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Gravudbrud',

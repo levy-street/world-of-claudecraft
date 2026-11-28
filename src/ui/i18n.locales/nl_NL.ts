@@ -17323,7 +17323,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Een Actiebalk Verbergen',
   'hudChrome.actionBar.showExtraBar': 'Nog een Actiebalk Tonen',
   'hudChrome.auraEffect.makersBrand':
-    'Gedurende {duration} sec verhoogt elke stapeling de schade die je van Varkhul oploopt met {pct}%. Stapelt tot {max} keer. Tanks moeten wisselen bij {swap} stapelingen.',
+    'Gedurende {duration} sec verhoogt elke stapeling de schade die je van Varkhul oploopt met {pct}%. Het aantal stapelingen is onbeperkt. Tanks moeten wisselen bij {swap} stapelingen.',
   'hudChrome.auraEffect.sharedPyre':
     'Doet {total}% van de maximale gezondheid van elke speler, verdeeld over het aantal spelers in de cirkel ({perPlayer}% elk bij {players} spelers).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17506,7 +17506,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'Tanks wisselen bij {stacks} stapels. Genezers bereiden zich voor op de slag en de eerste melee-klappen van de nieuwe tank.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar slaat zijn huidige tank en past Gesmolten Pantser toe, wat de schade die je van Ignivar oploopt verhoogt.',
+    'Ignivar slaat zijn huidige tank en voegt een stapel Gesmolten Pantser toe, wat de schade die je van Ignivar oploopt verhoogt. Het aantal stapels is onbeperkt.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Een uitdijende muur van vuur trekt door de arena, met twee tegenoverliggende openingen, en stoot geraakte spelers veel verder weg.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Smidsgolf',
@@ -17634,7 +17634,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tanks wisselen bij {stacks} stapels. Genezers bereiden de binnenkomende tank voor voordat Varkhul van doelwit wisselt.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul slaat zijn huidige tank en past een stapelend effect toe dat alle schade die je van hem oploopt verhoogt.',
+    'Varkhul slaat zijn huidige tank en voegt een stapel toe van een effect dat alle schade die je van hem oploopt verhoogt. Het aantal stapels is onbeperkt.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Varkhul valt sneller aan en richt meer schade aan, terwijl Wereldvuur de meeste eerdere mechanieken vervangt voor de laatste verbranding.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Ontketend Meesterwerk',
@@ -18419,7 +18419,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'De Kroon houdt stand: {stacks} stapels, {pct}% meer schade en {haste}% snellere aanvallen. De raid heeft geen tijd meer.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Elke stapel verhoogt de schade van Nythraxis met {perStack}% gedurende {duration} sec: nu {stacks} van {max} stapels, {pct}% meer schade. Elke {every} sec richt zijn volgende treffer op zijn doelwit {hit}% van maximale gezondheid aan en voegt een stapel toe. Tanks moeten wisselen bij {swap} stapels.',
+    'Elke stapel verhoogt de schade van Nythraxis met {perStack}% gedurende {duration} sec, zonder limiet op het aantal stapels: nu {stacks} stapels, {pct}% meer schade. Elke {every} sec richt zijn volgende treffer op zijn doelwit {hit}% van maximale gezondheid aan en voegt een stapel toe. Tanks moeten wisselen bij {swap} stapels.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Gespietst op een Beenderspies: je kunt niet handelen en verliest elke {interval} sec {normal}% van je maximale gezondheid ({heroic}% op Heroic) totdat de raid de spies vernietigt.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18605,12 +18605,12 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Elke {every} sec cast Nythraxis Doodloze Razernij gedurende {cast} sec. Terwijl hij cast, kan elke verlichte wachtsteen door één raider gedurende {channel} sec worden gekanaliseerd. Als drie verschillende raiders elk een wachtsteen voltooien voordat de cast eindigt, wordt de Razernij onderbroken en is Nythraxis {stun} sec verdoofd. Anders loopt elke raider {damageNormal} van maximale gezondheid als Schaduwschade op.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Elke {every} sec slaat Nythraxis zijn huidige tank voor {hitHeroic} van maximale gezondheid als Schaduwschade en voegt een stapel Schrikvloek toe. Gedurende {duration} sec verhoogt elke stapel de schade die die tank van Nythraxis oploopt met {perStackHeroic}, tot {max} stapels.',
+    'Elke {every} sec slaat Nythraxis zijn huidige tank voor {hitHeroic} van maximale gezondheid als Schaduwschade en voegt een stapel Schrikvloek toe. Gedurende {duration} sec verhoogt elke stapel de schade die die tank van Nythraxis oploopt met {perStackHeroic}. Het aantal stapels is onbeperkt.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Schrikvloek',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'Tanks wisselen bij {stacks} stapels: de andere tank taunt en de vervloekte tank blijft uit de Grafbreker-kegel terwijl de stapels vervagen. Healers bereiden de binnenkomende tank voor op de wissel.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Elke {every} sec slaat Nythraxis zijn huidige tank voor {hitNormal} van maximale gezondheid als Schaduwschade en voegt een stapel Schrikvloek toe. Gedurende {duration} sec verhoogt elke stapel de schade die die tank van Nythraxis oploopt met {perStackNormal}, tot {max} stapels.',
+    'Elke {every} sec slaat Nythraxis zijn huidige tank voor {hitNormal} van maximale gezondheid als Schaduwschade en voegt een stapel Schrikvloek toe. Gedurende {duration} sec verhoogt elke stapel de schade die die tank van Nythraxis oploopt met {perStackNormal}. Het aantal stapels is onbeperkt.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Elke {everyHeroic} sec markeren skelethanden {countHeroic} cirkels van {radius} yd onder raiders. Na {warning} sec barst elke cirkel uit voor {burstHeroic} van maximale gezondheid als Schaduwschade en brandt daarna {flameHeroic} sec als Grafvlam, die elke seconde {tickHeroic} van maximale gezondheid aanricht aan iedereen die erin staat. Dit gebeurt nooit zolang er Zielenscheur-markeringen actief zijn, of binnen {gap} sec nadat ze verdwenen zijn.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Grafuitbarsting',

@@ -66,7 +66,6 @@ import {
   VARKHUL_FORGE_BEAM_EXPOSURE_AURA_ID,
   VARKHUL_MAKERS_BRAND_AURA_ID,
   VARKHUL_MAKERS_BRAND_DURATION,
-  VARKHUL_MAKERS_BRAND_MAX_STACKS,
   VARKHUL_MAKERS_BRAND_PER_STACK,
   VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
 } from '../sim/encounters/varkhul';
@@ -96,7 +95,6 @@ import {
   NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
   NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL,
-  NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
   NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
 } from '../sim/nythraxis_dread_curse';
@@ -285,7 +283,6 @@ export function auraEffectDescriptor(
       key: `${KEY}.makersBrand`,
       nums: {
         duration: VARKHUL_MAKERS_BRAND_DURATION,
-        max: VARKHUL_MAKERS_BRAND_MAX_STACKS,
         pct: pctFromFrac(VARKHUL_MAKERS_BRAND_PER_STACK),
         swap: VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
       },
@@ -363,7 +360,6 @@ export function auraEffectDescriptor(
         perStack: pctFromFrac(perStackFrac),
         duration: NYTHRAXIS_DREAD_CURSE_DURATION,
         stacks,
-        max: NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
         pct: pctFromFrac(perStackFrac * stacks),
         hit: pctFromFrac(a.value2 ?? NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL),
         every: NYTHRAXIS_DREAD_CURSE_EVERY,

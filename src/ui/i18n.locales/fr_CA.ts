@@ -332,14 +332,14 @@ export const fr_CA: Partial<Record<TranslationKey, string>> = {
   // hudChrome.interfaceTabs.chat). Every other autoFillable key in this batch
   // resolves identically to its filled fr_FR value, so no override is added for it.
   'hudChrome.auraEffect.makersBrand':
-    "Pendant {duration} s, chaque cumul accroît les dégâts subis de la part de Varkhul de {pct}%. Cumul jusqu'à {max} fois. Les tanks doivent échanger à {swap} cumuls.",
+    'Pendant {duration} s, chaque cumul accroît les dégâts subis de la part de Varkhul de {pct}%. Le nombre de cumuls est illimité. Les tanks doivent échanger à {swap} cumuls.',
   'hudChrome.bank.vaultUpgrade': 'Accroître chaque plafond à {cap}',
   'hudChrome.bank.vaultUpgradeConfirm':
     'Accroître chaque plafond de matériau à {cap} pour {price}?',
   'hudChrome.raidBossGuide.varkhul.legionSummary':
     'Les Gardiens du creuset incantent Séisme du creuset pour accroître la chaleur de la forge, tandis que les Artificiers des cendres utilisent Protocole de réparation pour soigner Varkhul.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul frappe son tank actuel et applique un effet cumulable qui accroît tous les dégâts subis de sa part.',
+    "Varkhul frappe son tank actuel et ajoute un cumul d'un effet qui accroît tous les dégâts subis de sa part. Le nombre de cumuls est illimité.",
   'hudChrome.interfaceUnlock.frameNames.chat': 'Clavardage',
   'hudChrome.bags.capacityPools':
     'Articles {generalUsed}/{generalTotal}, matériaux {materialsUsed}/{materialsTotal}',

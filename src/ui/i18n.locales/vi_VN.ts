@@ -17203,7 +17203,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Ẩn Một Thanh Hành Động',
   'hudChrome.actionBar.showExtraBar': 'Hiện Thêm Một Thanh Hành Động',
   'hudChrome.auraEffect.makersBrand':
-    'Trong {duration} giây, mỗi tầng cộng dồn tăng thêm {pct}% sát thương nhận từ Varkhul. Cộng dồn tối đa {max} tầng. Tank nên đổi người ở {swap} tầng.',
+    'Trong {duration} giây, mỗi tầng cộng dồn tăng thêm {pct}% sát thương nhận từ Varkhul. Số tầng cộng dồn không có giới hạn. Tank nên đổi người ở {swap} tầng.',
   'hudChrome.auraEffect.sharedPyre':
     'Gây {total}% máu tối đa của mỗi người chơi, chia đều cho số người chơi đứng trong vòng tròn ({perPlayer}% mỗi người khi có {players} người).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17388,7 +17388,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
     'Tank nên đổi người ở {stacks} tầng. Healer cần chuẩn bị cho đòn đánh và những đòn cận chiến đầu tiên của tank mới.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar giáng đòn vào tank hiện tại và áp đặt Giáp Nóng Chảy, làm tăng sát thương nhận từ Ignivar.',
+    'Ignivar giáng đòn vào tank hiện tại và thêm một cộng dồn Giáp Nóng Chảy, làm tăng sát thương nhận từ Ignivar. Số cộng dồn không có giới hạn.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Một bức tường lửa đang mở rộng quét qua đấu trường, chừa lại hai khoảng hở đối diện nhau và hất văng người chơi bị trúng xa hơn nhiều.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Sóng Lò Rèn',
@@ -17516,7 +17516,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tank nên đổi người ở {stacks} tầng. Healer cần chuẩn bị cho tank sắp lên trước khi Varkhul đổi mục tiêu.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul giáng đòn vào tank hiện tại và áp đặt một hiệu ứng cộng dồn làm tăng mọi sát thương nhận từ hắn.',
+    'Varkhul giáng đòn vào tank hiện tại và thêm một cộng dồn hiệu ứng làm tăng mọi sát thương nhận từ hắn. Số cộng dồn không có giới hạn.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Varkhul tấn công nhanh hơn và gây nhiều sát thương hơn trong khi Lửa Diệt Thế thay thế phần lớn các cơ chế trước đó cho đợt thiêu đốt cuối cùng.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Kiệt Tác Giải Phóng',
@@ -18294,7 +18294,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Vương Miện Trường Tồn: {stacks} cộng dồn, thêm {pct}% sát thương và đòn đánh nhanh hơn {haste}%. Raid đã hết thời gian.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Mỗi cộng dồn tăng sát thương nhận từ Nythraxis thêm {perStack}% trong {duration} giây: hiện {stacks} trên {max} cộng dồn, thêm {pct}% sát thương. Mỗi {every} giây, đòn đánh tiếp theo của hắn lên mục tiêu gây {hit}% máu tối đa và thêm một cộng dồn. Tank nên đổi ở {swap} cộng dồn.',
+    'Mỗi cộng dồn tăng sát thương nhận từ Nythraxis thêm {perStack}% trong {duration} giây, không giới hạn số cộng dồn: hiện {stacks} cộng dồn, thêm {pct}% sát thương. Mỗi {every} giây, đòn đánh tiếp theo của hắn lên mục tiêu gây {hit}% máu tối đa và thêm một cộng dồn. Tank nên đổi ở {swap} cộng dồn.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Bị Cọc Xương xuyên thủng: bạn không thể hành động và mất {normal}% máu tối đa mỗi {interval} giây ({heroic}% ở Heroic) cho đến khi raid phá hủy cọc.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18480,12 +18480,12 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Mỗi {every} giây, Nythraxis niệm Cơn Thịnh Nộ Bất Tử trong {cast} giây. Trong lúc hắn niệm, mỗi đá hộ vệ đang sáng có thể được một raider dẫn truyền trong {channel} giây. Nếu ba raider khác nhau mỗi người hoàn tất một đá hộ vệ trước khi phép kết thúc, Cơn Thịnh Nộ bị ngắt và Nythraxis bị choáng trong {stun} giây. Nếu không, mỗi raider nhận {damageNormal} máu tối đa dưới dạng sát thương Bóng Tối.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Mỗi {every} giây, Nythraxis đánh tank hiện tại của hắn gây {hitHeroic} máu tối đa dưới dạng sát thương Bóng Tối và thêm một cộng dồn Lời Nguyền Kinh Hoàng. Trong {duration} giây, mỗi cộng dồn tăng sát thương tank đó nhận từ Nythraxis thêm {perStackHeroic}, tối đa {max} cộng dồn.',
+    'Mỗi {every} giây, Nythraxis đánh tank hiện tại của hắn gây {hitHeroic} máu tối đa dưới dạng sát thương Bóng Tối và thêm một cộng dồn Lời Nguyền Kinh Hoàng. Trong {duration} giây, mỗi cộng dồn tăng sát thương tank đó nhận từ Nythraxis thêm {perStackHeroic}. Số cộng dồn không có giới hạn.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Lời Nguyền Kinh Hoàng',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
     'Tank đổi ở {stacks} cộng dồn: tank kia khiêu khích và tank bị nguyền rủa đứng ngoài hình nón Phá Mộ trong lúc cộng dồn phai đi. Người hồi máu chuẩn bị cho tank sắp nhận boss trước khi đổi.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Mỗi {every} giây, Nythraxis đánh tank hiện tại của hắn gây {hitNormal} máu tối đa dưới dạng sát thương Bóng Tối và thêm một cộng dồn Lời Nguyền Kinh Hoàng. Trong {duration} giây, mỗi cộng dồn tăng sát thương tank đó nhận từ Nythraxis thêm {perStackNormal}, tối đa {max} cộng dồn.',
+    'Mỗi {every} giây, Nythraxis đánh tank hiện tại của hắn gây {hitNormal} máu tối đa dưới dạng sát thương Bóng Tối và thêm một cộng dồn Lời Nguyền Kinh Hoàng. Trong {duration} giây, mỗi cộng dồn tăng sát thương tank đó nhận từ Nythraxis thêm {perStackNormal}. Số cộng dồn không có giới hạn.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Mỗi {everyHeroic} giây, bàn tay xương đánh dấu {countHeroic} vòng tròn bán kính {radius} yd dưới chân raider. Sau {warning} giây, mỗi vòng phun trào gây {burstHeroic} máu tối đa dưới dạng sát thương Bóng Tối, rồi cháy thành Lửa Mộ trong {flameHeroic} giây, gây {tickHeroic} máu tối đa mỗi giây cho bất kỳ ai đứng trong đó. Điều này không bao giờ xảy ra khi dấu Xé Linh Hồn còn hiệu lực hoặc trong vòng {gap} giây sau khi dấu biến mất.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Mộ Phần Phun Trào',
