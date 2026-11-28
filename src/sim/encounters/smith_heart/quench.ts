@@ -54,6 +54,10 @@
 // entity fields (quench_ids.ts says which), so the online client mirrors the
 // whole fight with no wire or IWorld change.
 
+import {
+  beginSpiritBombRaidPull,
+  resetSpiritBombRaidPull,
+} from '../../combat/priest/spirit_bomb_raid';
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
 import { clearThreat } from '../../threat';
@@ -332,6 +336,8 @@ function resetQuench(ctx: SimContext, inst: InstanceSlot, boss: Entity): void {
   restoreTierHealth(boss, st?.basePool);
   restoreTierSwing(boss, st?.baseSwing);
   boss.smithHeartQuench = undefined;
+  // The next attempt is a fresh pull for the Spirit Bomb guard.
+  resetSpiritBombRaidPull(boss);
 }
 
 /** The guardian has fallen: the end is resolved once. */
@@ -358,6 +364,9 @@ function finishQuench(
 
 /** The pull: one state for the fight, the shore ice rising. */
 function beginQuench(ctx: SimContext, inst: InstanceSlot, boss: Entity): QuenchFightState {
+  // A bank charged outside the fight is spent before any preloaded cast
+  // resolves (combat/priest/spirit_bomb_raid.ts).
+  beginSpiritBombRaidPull(ctx, boss);
   const st = freshState(ctx, inst, boss, quenchDifficulty(inst));
   st.basePool = applyTierHealth(
     boss,

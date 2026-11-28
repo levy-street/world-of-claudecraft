@@ -48,6 +48,10 @@
 // (src/sim/wind_drift.ts), predicted on both hosts.
 
 import { setDownBody } from '../../carried_body';
+import {
+  beginSpiritBombRaidPull,
+  resetSpiritBombRaidPull,
+} from '../../combat/priest/spirit_bomb_raid';
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
 import { clearThreat } from '../../threat';
@@ -367,6 +371,8 @@ function resetBreath(ctx: SimContext, inst: InstanceSlot, boss: Entity): void {
   restoreTierHealth(boss, st?.basePool);
   restoreTierSwing(boss, st?.baseSwing);
   boss.smithHeartBreath = undefined;
+  // The next attempt is a fresh pull for the Spirit Bomb guard.
+  resetSpiritBombRaidPull(boss);
 }
 
 /** The guardian has fallen: the end is resolved once. */
@@ -386,6 +392,9 @@ function finishBreath(
 
 /** The pull: one state for the fight, the wind about to stir. */
 function beginBreath(ctx: SimContext, inst: InstanceSlot, boss: Entity): BreathFightState {
+  // A bank charged outside the fight is spent before any preloaded cast
+  // resolves (combat/priest/spirit_bomb_raid.ts).
+  beginSpiritBombRaidPull(ctx, boss);
   const st = freshState(boss, breathDifficulty(inst));
   st.basePool = applyTierHealth(
     boss,

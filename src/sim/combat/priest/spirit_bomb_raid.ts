@@ -2,6 +2,7 @@ import { DUNGEONS, MOBS } from '../../data';
 import { VARKHUL_BOSS_ID } from '../../ignivar_raid_ids';
 import { claimedInstanceForMob, instanceKeyFor } from '../../instances/dungeons';
 import { claimedSlotOf } from '../../instances/instance_combat_hold';
+import { PER_BOSS_LOCKOUT_RAIDS } from '../../raid_boss_lockout_id';
 import { isRaidRoom } from '../../raid_rooms';
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
@@ -17,6 +18,14 @@ const SCRIPTED_RAID_BOSSES: ReadonlySet<string> = new Set([
   VARKHUL_BOSS_ID,
 ]);
 
+/** A raid's encounter instance: a per-room raid boss room (either lock
+ *  boundary) or a raid that locks per boss (the Smith's Heart), which sits in
+ *  neither room set because its door never reads a lock. Read for the guard
+ *  only; the lock sets themselves stay as they are. */
+function isRaidEncounterInstance(dungeonId: string): boolean {
+  return isRaidRoom(dungeonId) || PER_BOSS_LOCKOUT_RAIDS.has(dungeonId);
+}
+
 function isRaidBoss(ctx: SimContext, boss: Entity): boolean {
   if (boss.kind !== 'mob' || boss.ownerId !== null) return false;
   if (MOBS[boss.templateId]?.boss !== true && !SCRIPTED_RAID_BOSSES.has(boss.templateId))
@@ -24,7 +33,7 @@ function isRaidBoss(ctx: SimContext, boss: Entity): boolean {
   const slot = claimedInstanceForMob(ctx, boss.id);
   if (slot) {
     return (
-      isRaidRoom(slot.dungeonId) &&
+      isRaidEncounterInstance(slot.dungeonId) &&
       MOBS[boss.templateId]?.boss === true &&
       DUNGEONS[slot.dungeonId]?.spawns.some((spawn) => spawn.mobId === boss.templateId) === true
     );
@@ -87,6 +96,25 @@ export function spiritBombResidualBlocked(ctx: SimContext, target: Entity): bool
   return !target.spiritBombRaidPullStarted && isRaidBoss(ctx, target);
 }
 
+/** One attempt of an encounter made of several bodies (the Smith's Heart's
+ *  Hammer Council): the first living body begins the pull, and the others join
+ *  the SAME attempt, so a body begun a tick later never resets the progress the
+ *  raid has built since the first one began. */
+export function beginSpiritBombRaidEncounter(
+  ctx: SimContext,
+  bodies: readonly (Entity | null | undefined)[],
+): void {
+  const living = bodies.filter((b): b is Entity => !!b && !b.dead);
+  const started = living.find((b) => b.spiritBombRaidPullStarted);
+  if (!started) {
+    const first = living[0];
+    if (!first) return;
+    beginSpiritBombRaidPull(ctx, first);
+    if (!first.spiritBombRaidPullStarted) return;
+  }
+  for (const b of living) if (isRaidBoss(ctx, b)) b.spiritBombRaidPullStarted = true;
+}
+
 /** Rearm the next attempt without spending progress gained outside the fight. */
 export function resetSpiritBombRaidPull(boss: Entity): void {
   boss.spiritBombRaidPullStarted = undefined;
@@ -108,7 +136,7 @@ export function spiritBombBlockedByRaidPull(
   const slot = claimedSlotOf(ctx, priest);
   return (
     slot !== null &&
-    isRaidRoom(slot.dungeonId) &&
+    isRaidEncounterInstance(slot.dungeonId) &&
     slot.mobIds.some((id) => {
       const boss = ctx.entities.get(id);
       return !!boss && boss.inCombat && unstarted(boss) && actualPullEligible(ctx, boss, slot);
