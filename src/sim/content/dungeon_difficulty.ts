@@ -72,6 +72,28 @@ export type HeroicMobTuning = Omit<HeroicDungeonTuning, 'finalBossId' | 'marksPe
 // files stay leaves, and the raid opts in here by name.
 export const SELF_TUNED_HEROIC_DUNGEON_IDS: readonly string[] = ['smith_heart'];
 
+/** The Heroic finale of a raid that locks per boss: its last boss and the
+ *  Heroic Marks it pays each unsaved participant. */
+export interface PerBossRaidHeroicFinale {
+  finalBossId: string;
+  marksPerParticipant: number;
+}
+
+// The Heroic finale pay of a per-boss raid (raid_boss_lockout_id.ts
+// PER_BOSS_LOCKOUT_RAIDS), which has no HEROIC_DUNGEON_TUNING row to carry it.
+// Paid by instances/raid_boss_finale.ts on the final boss's Heroic kill to the
+// raiders its per-boss Heroic lock found unsaved (the weekly lock is the income
+// gate, as the room lock is for the other raids), with the shipped raids' own
+// numbers: the 3 Heroic Marks every raid boss room pays (nythraxis_boss_arena,
+// ignivar_raid_arena, ignivar_inner_crucible above) and the Wyrmfall Cores of
+// a heroic final (professions/masterwrought_materials.ts). The finale gold is
+// the final boss's own LootEntry.heroicCopper (NYTHRAXIS_HEROIC_COPPER).
+// Keyed by the raid id literal (SMITH_HEART_DUNGEON / SMITH_HEART_FINAL_BOSS,
+// pinned by tests/smith_heart_heroic.test.ts).
+export const PER_BOSS_RAID_HEROIC_FINALES: Readonly<Record<string, PerBossRaidHeroicFinale>> = {
+  smith_heart: { finalBossId: 'heart_masterless_strength', marksPerParticipant: 3 },
+};
+
 // Tuning model (heroic pack budget, 2026-10-08): every heroic mob is pinned
 // to LEVEL 22 (two above the level-20 player cap) on the economy retune's
 // DOUBLED health. Damage is priced per PULL. The five-mans' trash comes in

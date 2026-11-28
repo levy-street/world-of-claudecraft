@@ -5,7 +5,8 @@
 //     every deed it owns is HIDDEN (invisible until earned, so no player sees a
 //     deed they cannot earn; dev testers who earn one through /dev heart see it);
 //   - the change that flips the flag must bring its visible deeds, its real loot
-//     (a quest-only drop, the essence quest's remnant, is not loot) and its Guide
+//     (a quest-only drop, the essence quest's remnant, is not loot, and neither is
+//     the finale's money entry) and its Guide
 //     page in the same change, give the five raid weapon appearances their
 //     Reliquary rows and fill the essence coffer's Normal table, or this reds.
 
@@ -55,7 +56,11 @@ describe("the Smith's Heart launch guard", () => {
     expect(raidDeeds.length).toBeGreaterThan(0);
     for (const d of raidDeeds) expect(d.hidden, d.id).not.toBe(true);
     for (const id of bosses) {
-      const realLoot = (SMITH_HEART_MOBS[id].loot ?? []).filter((l) => !l.questId);
+      // An item a player can win: the quest-only remnant and the finale's
+      // copper entry never count.
+      const realLoot = (SMITH_HEART_MOBS[id].loot ?? []).filter(
+        (l) => l.itemId !== undefined && !l.questId,
+      );
       expect(realLoot.length, id).toBeGreaterThan(0);
     }
     // The essence quest's weekly coffer must have something to give.

@@ -13,6 +13,8 @@
 //   corpse whose every participant is saved rolls nothing at all), and boss
 //   companion rolls skip them the same way. The corpse then keeps them off
 //   whatever it holds (Entity.bossLootLock, loot/boss_loot_lock.ts).
+// - The Heroic finale (the final boss on Heroic) pays its Heroic Marks and
+//   Wyrmfall Cores to the unsaved raiders only (raid_boss_finale.ts).
 // - The Weekly Vault's raid row (one raid clear of the kill's difficulty,
 //   weekly_rewards.ts recordWeeklyRaidClear, never the dungeon row) and the
 //   weekly raid quest (wk_raid) count the kill only for a raider it found
@@ -47,6 +49,7 @@ import type { Entity } from '../types';
 import { onRaidBossKilledForWeeklyQuests } from '../weekly_quests';
 import { recordWeeklyRaidClear } from '../weekly_rewards';
 import { instanceLockoutMetas } from './dungeons';
+import { payPerBossRaidHeroicFinale } from './raid_boss_finale';
 
 /** The lock a dying body of a per-boss raid is judged on. */
 export interface BossLockout {
@@ -113,6 +116,9 @@ export function settleBossLockoutDeath(
   const tier = inst.difficulty === 'heroic' ? 2 : 1;
   for (const meta of paid) recordWeeklyRaidClear(ctx, meta, tier);
   onRaidBossKilledForWeeklyQuests(ctx, paid);
+  // The Heroic finale's Marks and Wyrmfall Cores (raid_boss_finale.ts), to the
+  // unsaved only, judged before the stamp below.
+  payPerBossRaidHeroicFinale(ctx, inst, encounter.mobId, struck.values(), fresh, recipients);
   for (const meta of credited) {
     if (fresh.has(meta.entityId)) continue;
     ctx.notice(

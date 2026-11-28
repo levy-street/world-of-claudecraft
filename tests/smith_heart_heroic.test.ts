@@ -6,11 +6,18 @@
 // tier_swing.ts and each fight's difficulty table). The per-boss Heroic lock
 // strikes apart from the Normal one, nobody is ever stamped with a room-style
 // `smith_heart:heroic` lock, and the dev tier switch still reaches Heroic on a
-// Normal claim. Mythic stays dev-only.
+// Normal claim. Mythic stays dev-only. Its Heroic finale pays what the other
+// raids' Heroic finals pay (content/dungeon_difficulty.ts
+// PER_BOSS_RAID_HEROIC_FINALES, instances/raid_boss_finale.ts): 3 Heroic
+// Marks and the Wyrmfall Cores to every raider the finale's Heroic lock finds
+// unsaved, and the 20g raid Heroic money base on the corpse.
 import { describe, expect, it } from 'vitest';
 import {
   HEROIC_DUNGEON_TUNING,
+  HEROIC_MARK_CURRENCY_ID,
   HEROIC_MOB_TUNING,
+  NYTHRAXIS_HEROIC_COPPER,
+  PER_BOSS_RAID_HEROIC_FINALES,
   SELF_TUNED_HEROIC_DUNGEON_IDS,
 } from '../src/sim/content/dungeon_difficulty';
 import {
@@ -31,6 +38,8 @@ import {
   mobTemplateForDungeonDifficulty,
 } from '../src/sim/instances/difficulty';
 import { enterDungeon, heroicLockoutId } from '../src/sim/instances/dungeons';
+import { payPerBossRaidHeroicFinale } from '../src/sim/instances/raid_boss_finale';
+import { WYRMFALL_CORE_ITEM_ID } from '../src/sim/professions/masterwrought_materials';
 import { type InstanceSlot, Sim } from '../src/sim/sim';
 import type { Entity, WorldContent } from '../src/sim/types';
 
@@ -129,5 +138,91 @@ describe("the Smith's Heart Heroic tier", () => {
     // Mythic is reached only through the dev switch, never a claim.
     setBreathDevTier(inst, 'mythic', true);
     expect(breathDifficulty(inst)).toBe('mythic');
+  });
+});
+
+const FINAL_HEROIC_LOCK = `${SMITH_HEART_DUNGEON}:${SMITH_HEART_FINAL_BOSS}:heroic`;
+
+function killFinal(sim: Sim, inst: InstanceSlot, pids: number[]): Entity {
+  const boss = body(sim, inst, SMITH_HEART_FINAL_BOSS);
+  for (const pid of pids) {
+    const p = sim.ctx.entities.get(pid) as Entity;
+    p.pos = { x: boss.pos.x + 2, y: boss.pos.y, z: boss.pos.z };
+    p.prevPos = { ...p.pos };
+    sim.ctx.rebucket(p);
+  }
+  sim.ctx.handleDeath(boss, sim.ctx.entities.get(pids[0]) as Entity);
+  return boss;
+}
+
+describe("the Smith's Heart Heroic finale pay", () => {
+  it("names the raid finale and pays the raid boss rooms' 3 marks", () => {
+    expect(Object.keys(PER_BOSS_RAID_HEROIC_FINALES)).toEqual([SMITH_HEART_DUNGEON]);
+    const finale = PER_BOSS_RAID_HEROIC_FINALES[SMITH_HEART_DUNGEON];
+    expect(finale.finalBossId).toBe(SMITH_HEART_FINAL_BOSS);
+    expect(finale.marksPerParticipant).toBe(
+      HEROIC_DUNGEON_TUNING.nythraxis_boss_arena.marksPerParticipant,
+    );
+    expect(finale.marksPerParticipant).toBe(3);
+  });
+
+  it('a Heroic kill pays every unsaved raider marks, cores and the raid Heroic gold', () => {
+    const { sim, inst, pids } = heart(true);
+    const boss = killFinal(sim, inst, pids);
+    for (const pid of pids) {
+      expect(sim.meta(pid)?.heroicMarks, `${pid}`).toBe(3);
+      const cores = sim.countItem(WYRMFALL_CORE_ITEM_ID, pid);
+      expect(cores, `${pid}`).toBeGreaterThanOrEqual(1);
+      expect(cores, `${pid}`).toBeLessThanOrEqual(3);
+    }
+    const copper = boss.loot?.copper ?? 0;
+    expect(copper).toBeGreaterThanOrEqual(Math.ceil(NYTHRAXIS_HEROIC_COPPER * 0.6));
+    expect(copper).toBeLessThanOrEqual(Math.ceil(NYTHRAXIS_HEROIC_COPPER * 1.4));
+  });
+
+  it('a raider already saved to the Heroic finale is paid nothing', () => {
+    const { sim, inst, pids } = heart(true);
+    sim.meta(pids[1])?.raidLockouts.set(FINAL_HEROIC_LOCK, T0 + WEEK);
+    killFinal(sim, inst, pids);
+    expect(sim.meta(pids[0])?.heroicMarks).toBe(3);
+    expect(sim.meta(pids[1])?.heroicMarks).toBe(0);
+    expect(sim.countItem(WYRMFALL_CORE_ITEM_ID, pids[1])).toBe(0);
+  });
+
+  it('a Normal kill and a guardian kill pay no Heroic finale', () => {
+    const normal = heart(false);
+    killFinal(normal.sim, normal.inst, normal.pids);
+    for (const pid of normal.pids) {
+      expect(normal.sim.meta(pid)?.heroicMarks).toBe(0);
+      expect(normal.sim.countItem(WYRMFALL_CORE_ITEM_ID, pid)).toBe(0);
+    }
+    const heroic = heart(true);
+    const guardian = body(heroic.sim, heroic.inst, SMITH_HEART_GUARDIANS.heat);
+    heroic.sim.ctx.handleDeath(guardian, heroic.sim.ctx.entities.get(heroic.pids[0]) as Entity);
+    for (const pid of heroic.pids) expect(heroic.sim.meta(pid)?.heroicMarks).toBe(0);
+  });
+
+  it('mails an unsaved raider who entered but stood away, and pays no one on an uncredited kill', () => {
+    const { sim, inst, pids } = heart(true);
+    const mailed: [number, string, number][] = [];
+    sim.ctx.mailHeroicMarks = (pid, itemId, count) => {
+      mailed.push([pid, itemId, count]);
+    };
+    const metas = pids.map((pid) => sim.meta(pid) as NonNullable<ReturnType<Sim['meta']>>);
+    const fresh = new Set(pids);
+    payPerBossRaidHeroicFinale(sim.ctx, inst, SMITH_HEART_FINAL_BOSS, metas, fresh, [metas[0]]);
+    expect(metas[0].heroicMarks).toBe(3);
+    expect(metas[1].heroicMarks).toBe(0);
+    expect(mailed).toEqual([[pids[1], HEROIC_MARK_CURRENCY_ID, 3]]);
+    // No credited participant: nothing is paid, nothing is drawn.
+    const before = sim.ctx.rng.next;
+    let draws = 0;
+    sim.ctx.rng.next = () => {
+      draws++;
+      return before.call(sim.ctx.rng);
+    };
+    payPerBossRaidHeroicFinale(sim.ctx, inst, SMITH_HEART_FINAL_BOSS, metas, fresh, []);
+    expect(draws).toBe(0);
+    expect(metas[0].heroicMarks).toBe(3);
   });
 });
