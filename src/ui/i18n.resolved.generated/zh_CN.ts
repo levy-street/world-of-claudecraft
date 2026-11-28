@@ -4477,6 +4477,13 @@ export const zh_CN: EnTranslations = {
       "expandInstance": "显示{instance}的首领",
       "collapseInstance": "隐藏{instance}的首领",
       "bossProgress": "已击败 {defeated}/{total}",
+      "dungeonsCleared": "已通关 {cleared}/{total}",
+      "cardCleared": "已通关",
+      "cardProgress": "{defeated}/{total}",
+      "cardBossesPlural": {
+        "one": "{count}个首领",
+        "other": "{count}个首领"
+      },
       "youAreHere": "你在这里",
       "inCombat": "战斗中",
       "kindRaid": "团队副本",

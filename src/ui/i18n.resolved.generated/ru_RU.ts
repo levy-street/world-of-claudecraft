@@ -4477,6 +4477,13 @@ export const ru_RU: EnTranslations = {
       "expandInstance": "Показать боссов: {instance}",
       "collapseInstance": "Скрыть боссов: {instance}",
       "bossProgress": "Повержено: {defeated} из {total}",
+      "dungeonsCleared": "Пройдено: {cleared} из {total}",
+      "cardCleared": "Пройдено",
+      "cardProgress": "{defeated}/{total}",
+      "cardBossesPlural": {
+        "one": "Боссов: {count}",
+        "other": "Боссов: {count}"
+      },
       "youAreHere": "Вы здесь",
       "inCombat": "В бою",
       "kindRaid": "Рейд",

@@ -4477,6 +4477,13 @@ export const ja_JP: EnTranslations = {
       "expandInstance": "{instance}のボスを表示",
       "collapseInstance": "{instance}のボスを隠す",
       "bossProgress": "撃破 {defeated}/{total}",
+      "dungeonsCleared": "クリア {cleared}/{total}",
+      "cardCleared": "クリア済み",
+      "cardProgress": "{defeated}/{total}",
+      "cardBossesPlural": {
+        "one": "ボス{count}体",
+        "other": "ボス{count}体"
+      },
       "youAreHere": "現在地",
       "inCombat": "戦闘中",
       "kindRaid": "レイド",

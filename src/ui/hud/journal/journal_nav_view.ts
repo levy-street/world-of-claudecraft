@@ -127,8 +127,10 @@ export interface JournalNavBoss {
   selected: boolean;
   defeated: boolean;
   engaged: boolean;
-  /** The next page standing in the run the player is in (none while a pull
-   *  is engaged, and none outside the run's instance). */
+  /** The next page standing: in the run the player is in (none while a pull
+   *  is engaged), else, outside it, the first page not yet saved once some
+   *  page of the instance is saved on the difficulty read (none once the
+   *  final page is down, and none with nothing saved). */
   next: boolean;
 }
 
@@ -154,6 +156,20 @@ export interface JournalSelection {
   bossKey: string;
 }
 
+/** Outside the run, the next page of an instance the character is saved to:
+ *  the first page not saved, once any page is saved and while the final page
+ *  stands (a cleared lockout has nothing next). Null with nothing saved. */
+function savedNextPage(instance: JournalInstance, defeatedAt: readonly boolean[]): string | null {
+  const keys = instance.source.bossKeys;
+  if (!defeatedAt.some(Boolean)) return null;
+  const finalAt = keys.findIndex(
+    (key) => (instance.source.view(key, 'normal').rank ?? 'boss') === 'final',
+  );
+  if (defeatedAt[finalAt >= 0 ? finalAt : keys.length - 1]) return null;
+  const first = defeatedAt.indexOf(false);
+  return first >= 0 ? keys[first] : null;
+}
+
 /** The navigation list: Dungeons then Raids (a group with nothing to show is
  *  left out), each instance with its boss rows in route order. A page the
  *  character is saved on (`savedPages`: instance id to its saved page keys on
@@ -175,14 +191,19 @@ export function buildJournalNav(
         const states = instance.source.bossKeys.map((key) =>
           journalPageState(instance, key, progress),
         );
-        const nextKey =
-          own && !states.some((state) => state.engaged)
-            ? journalLandingBoss(instance, own, null)
-            : null;
+        const saved = savedPages.get(instance.id);
+        const defeatedAt = instance.source.bossKeys.map(
+          (key, index) => states[index].defeated || (saved?.has(key) ?? false),
+        );
+        const nextKey = own
+          ? states.some((state) => state.engaged)
+            ? null
+            : journalLandingBoss(instance, own, null)
+          : savedNextPage(instance, defeatedAt);
         const bosses = instance.source.bossKeys.map((key, index): JournalNavBoss => {
           const view = instance.source.view(key, 'normal');
           const state = states[index];
-          const defeated = state.defeated || (savedPages.get(instance.id)?.has(key) ?? false);
+          const defeated = defeatedAt[index];
           return {
             key,
             mobId: view.mobId,

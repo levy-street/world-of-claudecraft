@@ -3806,6 +3806,7 @@
     z-index: 4;
     width: min(330px, 88%);
     height: auto;
+    padding: 0 10px 12px;
     border-right: 1px solid var(--color-aj-line);
     background: var(--color-aj-nav);
     box-shadow: 8px 0 24px var(--color-aj-shadow);
@@ -3828,8 +3829,32 @@
     background: var(--color-aj-scrim);
   }
   body.mobile-touch #adventure-journal-window .aj-instance-toggle,
-  body.mobile-touch #adventure-journal-window .aj-boss {
+  body.mobile-touch #adventure-journal-window .aj-boss,
+  body.mobile-touch #adventure-journal-window .aj-group-bar {
     min-height: 44px;
+  }
+  /* The drawer's instance cards: a little tighter, the search pinned on top
+     with a soft edge so the cards slide under it. */
+  body.mobile-touch #adventure-journal-window .aj-nav-top {
+    margin: 0 -10px;
+    padding: 8px 10px 6px;
+    background: var(--color-aj-nav);
+    box-shadow: 0 6px 8px -4px var(--color-aj-shadow);
+  }
+  body.mobile-touch #adventure-journal-window .aj-nav.aj-searching .aj-nav-top {
+    box-shadow: none;
+  }
+  body.mobile-touch #adventure-journal-window .aj-card.expanded > .aj-instance-toggle {
+    min-height: 58px;
+    padding-top: 8px;
+    padding-bottom: 13px;
+  }
+  body.mobile-touch #adventure-journal-window .aj-boss-list {
+    padding-top: 4px;
+  }
+  body.mobile-touch #adventure-journal-window .aj-boss {
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
   /* A phone is held sideways in game: the breadcrumb and the boss row share
      one line, and the banner keeps the desktop's three columns. */

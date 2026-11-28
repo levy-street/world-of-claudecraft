@@ -1,11 +1,12 @@
-// Markup for the Adventure Journal (strings only, never DOM): the instance
-// list, the phone's breadcrumb and boss strip, the boss banner (portrait,
+// Markup for the Adventure Journal (strings only, never DOM): the phone's
+// breadcrumb and boss strip, the boss banner (portrait,
 // "raid, boss N of M", the one-line summary and stat chips; the difficulty
 // crests are journal_difficulty_html.ts), the underline section tabs, the
 // Overview (the encounter and its 3D model, Strategy by role), the Abilities
 // (phase headers with their health pill, one row per ability that opens on its
 // full text and fact chips) and Mythic's Coming soon panel (the Loot tab is
-// journal_loot_html.ts, the search journal_search_html.ts). Every label is a t() key, every number
+// journal_loot_html.ts, the search journal_search_html.ts, the instance list
+// journal_sidebar_html.ts). Every label is a t() key, every number
 // goes through the locale formatters, every interpolation through esc(). The
 // window (adventure_journal_window.ts) owns the state, the DOM, the events and
 // the focus; the decisions (pill shape, fact chips, list status) are the pure
@@ -62,7 +63,7 @@ import type {
 // Small line glyphs drawn for this window (a chevron, a back arrow, the people
 // of an everyone tag, a clock and a flame for the fact chips). Decorative:
 // every control that carries one has its own accessible name.
-const GLYPH_CHEVRON =
+export const GLYPH_CHEVRON =
   '<svg class="aj-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GLYPH_BACK =
   '<svg class="aj-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -225,86 +226,6 @@ export function navStatusText(status: JournalNavStatus): string | null {
     default:
       return null;
   }
-}
-
-function navBossHtml(instance: JournalNavInstance, boss: JournalNavBoss): string {
-  const bossName = pageName(boss.members, boss.nameKey);
-  const status = journalNavStatus(boss);
-  const statusText = navStatusText(status);
-  const label = formatList([bossName, statusText].filter((part): part is string => !!part));
-  const mark =
-    status === 'defeated' ? svgIcon('check') : status === 'engaged' ? svgIcon('attack') : '';
-  return `<li><button type="button" class="aj-boss${boss.selected ? ' active' : ''}${
-    boss.defeated ? ' defeated' : ''
-  }${boss.engaged ? ' engaged' : ''}${boss.next ? ' next' : ''}" data-nav-item data-boss="${esc(
-    boss.key,
-  )}" data-boss-instance="${esc(instance.id)}" ${FOCUS_KEY_ATTR}="boss:${esc(instance.id)}:${esc(
-    boss.key,
-  )}"${boss.selected ? ' aria-current="page"' : ''} aria-label="${esc(
-    label,
-  )}"><span class="aj-boss-portrait"><img src="${esc(
-    boss.portraitUrl,
-  )}" alt="" aria-hidden="true"></span><span class="aj-boss-text"><span class="aj-boss-name">${esc(
-    bossName,
-  )}</span>${
-    statusText
-      ? `<span class="aj-boss-status aj-status-${status}">${mark}<span>${esc(statusText)}</span></span>`
-      : ''
-  }</span></button></li>`;
-}
-
-/** The list. `top` is the markup above the groups (the boss search), and
- *  `searching` hides the groups while a query shows its results instead. */
-export function navHtml(groups: readonly JournalNavGroup[], top = '', searching = false): string {
-  return `<nav class="aj-nav${searching ? ' aj-searching' : ''}" id="aj-nav" aria-label="${esc(t('hudChrome.adventureJournal.navLabel'))}">${top}${groups
-    .map((group) => {
-      const titleId = `aj-group-${group.kind}`;
-      return `<section class="aj-group" aria-labelledby="${titleId}"><h3 class="aj-group-title" id="${titleId}">${esc(
-        t(GROUP_KEYS[group.kind]),
-      )}</h3>${group.instances
-        .map((instance) => {
-          const name = instanceName(instance.id);
-          const listId = `aj-bosses-${instance.id}`;
-          const total = formatNumber(instance.bosses.length);
-          const defeated = formatNumber(instance.defeatedCount);
-          const toggleLabel = formatList(
-            [
-              t(
-                instance.expanded
-                  ? 'hudChrome.adventureJournal.collapseInstance'
-                  : 'hudChrome.adventureJournal.expandInstance',
-                { instance: name },
-              ),
-              instance.current ? t('hudChrome.adventureJournal.youAreHere') : null,
-              instance.defeatedCount > 0
-                ? t('hudChrome.adventureJournal.bossProgress', { defeated, total })
-                : null,
-            ].filter((part): part is string => part !== null),
-          );
-          const count =
-            instance.defeatedCount > 0
-              ? `<span class="aj-instance-count" aria-hidden="true">${esc(
-                  t('hudChrome.adventureJournal.bossCount', { defeated, total }),
-                )}</span>`
-              : '';
-          const bosses = instance.expanded
-            ? `<ul class="aj-boss-list" id="${esc(listId)}">${instance.bosses
-                .map((boss) => navBossHtml(instance, boss))
-                .join('')}</ul>`
-            : '';
-          return `<div class="aj-instance${instance.expanded ? ' expanded' : ''}${
-            instance.current ? ' current' : ''
-          }${instance.holdsSelection ? ' holds-selection' : ''}"><button type="button" class="aj-instance-toggle" data-nav-item data-instance="${esc(
-            instance.id,
-          )}" ${FOCUS_KEY_ATTR}="instance:${esc(instance.id)}" aria-expanded="${instance.expanded}"${
-            instance.expanded ? ` aria-controls="${esc(listId)}"` : ''
-          } aria-label="${esc(toggleLabel)}"><span class="aj-chevron" aria-hidden="true">${GLYPH_CHEVRON}</span><span class="aj-instance-name">${esc(
-            name,
-          )}</span>${instance.current ? '<span class="aj-here-dot" aria-hidden="true"></span>' : ''}${count}</button>${bosses}</div>`;
-        })
-        .join('')}</section>`;
-    })
-    .join('')}</nav>`;
 }
 
 /** The phone's top of page: a breadcrumb that opens the instance list, and a

@@ -378,6 +378,36 @@
     --color-aj-metal: #8c7049;
     --color-aj-metal-hi: #d9b97c;
     --color-aj-metal-lo: #3a2e1f;
+    /* The same metal for the list's instance cards: the portrait ring's mid
+       and deep stops, the Raids rule and the open card's seam, and the lit
+       portrait ring's deep gold. */
+    --color-aj-metal-mid: #6b5a40;
+    --color-aj-metal-deep: #2a241b;
+    --color-aj-metal-line: #8c704966;
+    --color-aj-metal-faint: #8c704910;
+    --color-aj-gold-deep: #c27a2c;
+    /* The list's instance cards (src/ui/hud/journal/journal_sidebar_html.ts):
+       a card's ground, edge and lift, the veil over its scene art (the veil
+       colour at four strengths, strongest where the name and the size and
+       level sit; pinned with the art's brightness filters by
+       tests/adventure_journal_styles.test.ts so every word keeps 4.5:1 over
+       any pixel), the progress pill's dark well, the bar's resting segment and
+       lit glow, a defeated boss's check badge, and the words' drop shadow. */
+    --color-aj-card: #191c22;
+    --color-aj-card-edge: #353b45;
+    --color-aj-card-lift: #00000066;
+    --color-aj-card-lift-hi: #000000a0;
+    --color-aj-card-veil: #14161bf7;
+    --color-aj-card-veil-mid: #14161be6;
+    --color-aj-card-veil-soft: #14161ba6;
+    --color-aj-card-veil-end: #14161b7a;
+    --color-aj-pill: #0c0d10b3;
+    --color-aj-seg-off: #ffffff26;
+    --color-aj-seg-glow: #f0a24a66;
+    --color-aj-done-line: #8fd19e55;
+    --color-aj-done-deep: #2f6b40;
+    --color-aj-done-ink: #d9ffe2;
+    --color-aj-ink-shadow: #000;
     /* The veil over a banner's room picture: the banner colour at 69 percent,
        so every banner word keeps 4.5:1 over even a white pixel of the picture
        (pinned by tests/adventure_journal_styles.test.ts with the picture's

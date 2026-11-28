@@ -4477,6 +4477,13 @@ export const ko_KR: EnTranslations = {
       "expandInstance": "{instance}의 우두머리 보기",
       "collapseInstance": "{instance}의 우두머리 숨기기",
       "bossProgress": "처치 {defeated}/{total}",
+      "dungeonsCleared": "클리어 {cleared}/{total}",
+      "cardCleared": "클리어함",
+      "cardProgress": "{defeated}/{total}",
+      "cardBossesPlural": {
+        "one": "우두머리 {count}명",
+        "other": "우두머리 {count}명"
+      },
       "youAreHere": "현재 위치",
       "inCombat": "전투 중",
       "kindRaid": "공격대",

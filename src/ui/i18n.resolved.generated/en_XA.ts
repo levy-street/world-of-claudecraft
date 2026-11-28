@@ -4477,6 +4477,13 @@ export const en_XA: EnTranslations = {
       "expandInstance": "[Šĥóŵ ţĥé ƀóššéš óƒ {instance}]",
       "collapseInstance": "[Ĥíðé ţĥé ƀóššéš óƒ {instance}]",
       "bossProgress": "[{defeated} óƒ {total} ðéƒéáţéð]",
+      "dungeonsCleared": "[{cleared} óƒ {total} çļéáŕéð]",
+      "cardCleared": "[Çļéáŕéð]",
+      "cardProgress": "[{defeated}/{total}]",
+      "cardBossesPlural": {
+        "one": "[{count} ƀóšš]",
+        "other": "[{count} ƀóššéš]"
+      },
       "youAreHere": "[Ýóú áŕé ĥéŕé]",
       "inCombat": "[Íñ çóɱƀáţ]",
       "kindRaid": "[Ŕáíð]",

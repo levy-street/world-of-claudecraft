@@ -4477,6 +4477,13 @@ export const da_DK: EnTranslations = {
       "expandInstance": "Show the bosses of {instance}",
       "collapseInstance": "Hide the bosses of {instance}",
       "bossProgress": "{defeated} of {total} defeated",
+      "dungeonsCleared": "{cleared} of {total} cleared",
+      "cardCleared": "Cleared",
+      "cardProgress": "{defeated}/{total}",
+      "cardBossesPlural": {
+        "one": "{count} boss",
+        "other": "{count} bosses"
+      },
       "youAreHere": "You are here",
       "inCombat": "In combat",
       "kindRaid": "Raid",

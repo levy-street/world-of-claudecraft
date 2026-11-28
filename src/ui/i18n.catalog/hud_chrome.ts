@@ -5490,6 +5490,14 @@ export const hudChromeStrings = {
     expandInstance: 'Show the bosses of {instance}',
     collapseInstance: 'Hide the bosses of {instance}',
     bossProgress: '{defeated} of {total} defeated',
+    // The list's instance cards ({cleared}, {total}, {defeated}, {count} are
+    // formatted numbers): the folded Dungeons bar counts the dungeons whose
+    // final boss the character has ever felled; a card's pill reads Cleared,
+    // the bosses down this lockout, or its boss count.
+    dungeonsCleared: '{cleared} of {total} cleared',
+    cardCleared: 'Cleared',
+    cardProgress: '{defeated}/{total}',
+    cardBossesPlural: { one: '{count} boss', other: '{count} bosses' },
     youAreHere: 'You are here',
     inCombat: 'In combat',
     kindRaid: 'Raid',
