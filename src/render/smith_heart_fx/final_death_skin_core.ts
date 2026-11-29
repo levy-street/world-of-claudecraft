@@ -1,12 +1,17 @@
 // The Masterless Strength's cooling skin, the pure half (the live half:
 // final_death_skin.ts, which writes these values on the boss view's
-// materials each frame of its death cinematic). The metal cools the way iron
-// does off the anvil: white-gold, orange, cherry red, then dead charcoal
-// stone. Cold, the skin is NOT the model's painted gold darkened: its base
-// colour is tinted against the texture's own average so the painted albedo
-// lands on a neutral ash grey, the metal goes dull (metalness out, roughness
-// up, so the room's environment no longer paints it gold) and the emissive
-// dies to nothing. Scalars and colours only (never a program change).
+// materials each frame of its death cinematic; the shader hook that reads
+// the body-wide values is final_death_ash_shader.ts). The metal cools the
+// way iron does off the anvil: white-hot, orange, cherry red, then dead ash
+// grey stone. The new titan-king wears painted, compressed maps (five
+// paintings over one mesh), so no colour multiplier can grey them: the hook
+// desaturates the painted albedo toward a tone (`mix`, `tone`) and lays a
+// body-wide heat glow over it (`glow`, scaled by the paint's own brightness so
+// its forms still read). Cold, the paint is a dull, unlit ash grey: the tone
+// is neutral and a breath cool, the metal goes dull (metalness out,
+// roughness up) and every glow dies to nothing. Scalars and colours only;
+// the hook is installed when the view is built (never a program change
+// mid-scene).
 //
 // Node-only (RENDER_PURE_CORES): no three.js, no DOM, deterministic.
 
@@ -18,22 +23,17 @@ interface Rgb {
   b: number;
 }
 
-/** The average linear albedo of each body texture (measured off the shipped
- *  GLB's base maps, smith_heart_masterless_strength.glb, by rendering each
- *  map to a 64x64 target and averaging). A textured material missing here
- *  cools to a plain dark multiplier. */
-export const DEATH_SKIN_ALBEDO: Readonly<Record<string, Rgb>> = {
-  Mat_Hammer: { r: 0.148, g: 0.072, b: 0.025 },
-  Mat_Breath: { r: 0.072, g: 0.084, b: 0.103 },
-  Mat_Heat: { r: 0.019, g: 0.007, b: 0.004 },
-  Mat_Quench: { r: 0.219, g: 0.34, b: 0.483 },
-};
+/** The cold ash tone the desaturated paint lands on (linear, a breath cool
+ *  so it reads dead grey under the room's warm light), and the albedo's
+ *  level once cold (the stone a shade darker than the living paint). */
+export const DEATH_ASH_TONE: Readonly<Rgb> = { r: 0.86, g: 0.9, b: 0.98 };
+export const DEATH_ASH_LEVEL = 0.8;
 
-/** The cold stone's linear colour (charcoal: dark, never black, a breath
- *  cool so it reads dead grey under the room's warm light) and how far a
- *  channel's tint may reach (a near-black map is never blown up to noise). */
-export const DEATH_ASH_GREY: Readonly<Rgb> = { r: 0.062, g: 0.072, b: 0.092 };
-export const DEATH_ASH_TINT_MAX = 5;
+/** The body-wide heat's colours (linear, before its level): the forge's
+ *  white-hot, orange, and the last cherry red. */
+export const DEATH_BODY_HOT: Readonly<Rgb> = { r: 1, g: 0.8, b: 0.52 };
+export const DEATH_BODY_ORANGE: Readonly<Rgb> = { r: 1, g: 0.36, b: 0.06 };
+export const DEATH_BODY_CHERRY: Readonly<Rgb> = { r: 0.7, g: 0.05, b: 0.015 };
 
 /** The cooling emissive's stops (linear). */
 const WHITE_HOT: Rgb = { r: 1, g: 0.78, b: 0.5 };
@@ -57,6 +57,15 @@ export interface DeathSkinPristine {
 
 /** What the skin writes on a material this frame. */
 export interface DeathSkinValues {
+  /** How far the painted albedo is pulled to its luminance times `tone`. */
+  mix: number;
+  tr: number;
+  tg: number;
+  tb: number;
+  /** The body-wide heat glow (linear colour times level). */
+  gr: number;
+  gg: number;
+  gb: number;
   intensity: number;
   er: number;
   eg: number;
@@ -68,29 +77,6 @@ export interface DeathSkinValues {
   roughness: number;
 }
 
-/** The base-colour multiplier that lands `p`'s painted albedo on the ash
- *  grey (against its texture's average; untextured, the grey itself). */
-export function deathAshTint(p: DeathSkinPristine, out: Rgb): Rgb {
-  // Untextured, the written colour IS what shows: the grey itself.
-  if (!p.textured) {
-    out.r = DEATH_ASH_GREY.r;
-    out.g = DEATH_ASH_GREY.g;
-    out.b = DEATH_ASH_GREY.b;
-    return out;
-  }
-  const avg: Rgb | undefined = DEATH_SKIN_ALBEDO[p.name];
-  if (!avg) {
-    out.r = out.g = out.b = 0.45;
-    return out;
-  }
-  const k = (to: number, v: number) => Math.min(DEATH_ASH_TINT_MAX, to / Math.max(1e-3, v));
-  out.r = k(DEATH_ASH_GREY.r, avg.r);
-  out.g = k(DEATH_ASH_GREY.g, avg.g);
-  out.b = k(DEATH_ASH_GREY.b, avg.b);
-  return out;
-}
-
-const _tint: Rgb = { r: 0, g: 0, b: 0 };
 const smooth = (v: number) => {
   const c = Math.max(0, Math.min(1, v));
   return c * c * (3 - 2 * c);
@@ -121,14 +107,37 @@ export function deathSkinValues(
   out.eg = eg;
   out.eb = eb;
   out.intensity = p.intensity * L.glow;
-  // The painted metal dims as the glow sinks into its cracks, then goes to
-  // ash grey (tinted against its own paint).
+  // The painted metal dims as the glow sinks into its cracks, then settles
+  // on the ash's level (the hook greys it).
   const g = L.grey;
-  const dim = 1 - 0.4 * rd;
-  const t = deathAshTint(p, _tint);
-  out.r = p.r * dim * (1 - g) + t.r * g;
-  out.g = p.g * dim * (1 - g) + t.g * g;
-  out.b = p.b * dim * (1 - g) + t.b * g;
+  const dim = (1 - 0.35 * rd) * (1 - g) + DEATH_ASH_LEVEL * g;
+  out.r = p.r * dim;
+  out.g = p.g * dim;
+  out.b = p.b * dim;
+  // The paint pulled toward the heat's colour as it burns, then to ash.
+  const hot = Math.max(w, 0);
+  let tr = DEATH_BODY_HOT.r;
+  let tg = DEATH_BODY_HOT.g;
+  let tb = DEATH_BODY_HOT.b;
+  tr += (DEATH_BODY_ORANGE.r - tr) * o;
+  tg += (DEATH_BODY_ORANGE.g - tg) * o;
+  tb += (DEATH_BODY_ORANGE.b - tb) * o;
+  tr += (DEATH_BODY_CHERRY.r - tr) * c;
+  tg += (DEATH_BODY_CHERRY.g - tg) * c;
+  tb += (DEATH_BODY_CHERRY.b - tb) * c;
+  // The heat glow: blazing as it falls, settled for the close-up, a forge
+  // glow through orange and red, dying as square as the cracks' light.
+  const fade = (1 - g) * (1 - g);
+  const level = Math.max(1.1 * hot, rd > 0 ? 0.8 * (1 - 0.5 * rd) * Math.min(1, rd * 6) : 0) * fade;
+  out.gr = tr * level;
+  out.gg = tg * level;
+  out.gb = tb * level;
+  const heatMix = Math.max(0.45 * hot, 0.55 * Math.min(1, rd * 3)) * (1 - g);
+  out.mix = heatMix + 0.96 * g;
+  // The tone: the heat's colour, then the ash.
+  out.tr = tr * (1 - g) + DEATH_ASH_TONE.r * g;
+  out.tg = tg * (1 - g) + DEATH_ASH_TONE.g * g;
+  out.tb = tb * (1 - g) + DEATH_ASH_TONE.b * g;
   // Dull: the metal stops mirroring the room as it cools (and the white-hot
   // close-up never reads as a clipped gold mirror).
   const dull = smooth(Math.max(0.75 * w, 0.6 * rd, g));

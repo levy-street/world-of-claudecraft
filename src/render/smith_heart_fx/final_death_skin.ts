@@ -8,8 +8,9 @@
 // traversal's callback is bound once). The values are final_death_skin_core.ts's:
 // cold, the gold paint is tinted to ash grey and the metal goes dull.
 
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { finalBodyRoot } from './final_body_root';
+import { installFinalAshShader, setFinalAsh } from './final_death_ash_shader';
 import type { DeathTemperLook } from './final_death_core';
 import {
   type DeathSkinPristine,
@@ -28,7 +29,15 @@ type Skin = THREE.Material & {
 
 /** Each material's authored look (module-wide). */
 const PRISTINE = new WeakMap<THREE.Material, DeathSkinPristine>();
+const newColor = () => new THREE.Color(0, 0, 0);
 const _vals: DeathSkinValues = {
+  mix: 0,
+  tr: 0,
+  tg: 0,
+  tb: 0,
+  gr: 0,
+  gg: 0,
+  gb: 0,
   intensity: 0,
   er: 0,
   eg: 0,
@@ -90,6 +99,9 @@ export class FinalDeathSkin {
     mat.color.setRGB(v.r, v.g, v.b);
     if (mat.metalness !== undefined) mat.metalness = v.metalness;
     if (mat.roughness !== undefined) mat.roughness = v.roughness;
+    // The paint itself (a view built before its hook was hung takes it now).
+    installFinalAshShader(mat, newColor);
+    setFinalAsh(mat, v.mix, v.tr, v.tg, v.tb, v.gr, v.gg, v.gb);
   }
 
   /** Give every written material its authored values back. */
@@ -102,6 +114,7 @@ export class FinalDeathSkin {
       mat.color.setRGB(p.r, p.g, p.b);
       if (mat.metalness !== undefined) mat.metalness = p.metalness;
       if (mat.roughness !== undefined) mat.roughness = p.roughness;
+      setFinalAsh(mat, 0, 0, 0, 0, 0, 0, 0);
     }
     this.touched.length = 0;
     this.look = null;

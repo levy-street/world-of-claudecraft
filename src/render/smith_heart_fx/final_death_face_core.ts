@@ -14,20 +14,15 @@ const smooth = (v: number) => {
   return c * c * (3 - 2 * c);
 };
 
-/** Where its eyes sit in its head bone's own frame (the rig's `head`;
- *  measured on the rest pose against the drawn model: a little under the
- *  visor, ahead of the bone). Mirrored on x for the second eye. */
-export const DEATH_EYE_LOCAL = { x: 0.21, y: 0.16, z: 0.36 } as const;
+/** The eyes either side of the head socket's brow point (final_body_core.ts
+ *  FINAL_BODY_SOCKETS 'head'), yards across the facing: the arrival's own
+ *  eye gap (final_arrival_beam.ts), so the dying light sits where its eyes
+ *  first lit. */
+export const DEATH_EYE_GAP = 0.55;
 
-/** The gem in its chest in its chest bone's own frame (the rig's `chest`;
- *  measured on the rest pose at final_body_core.ts's `heart` anchor), so
- *  the heart, its halo and the torn crystal sit in the real chest however
- *  it leans as it kneels. */
-export const DEATH_HEART_LOCAL = { x: 0, y: 0.286, z: 0.666 } as const;
-
-/** Behind the head, in the same frame: where the rim's glow sits (the head
- *  itself occludes its middle, so it reads as light round the silhouette). */
-export const DEATH_RIM_LOCAL = { x: 0, y: 0.18, z: -0.55 } as const;
+/** How far behind the brow the rim's glow sits, a share of the drawn height
+ *  (the head occludes its middle, so it reads as light round the silhouette). */
+export const DEATH_RIM_BACK = 0.06;
 
 /** The close-up's window (the shot cuts to the cooling at `end`). */
 export const DEATH_FACE_END = 11.4;

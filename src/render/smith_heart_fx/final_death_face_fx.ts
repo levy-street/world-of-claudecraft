@@ -1,7 +1,8 @@
 // The Masterless Strength's close-up in its death cinematic, painted (plan:
 // final_death_face_core.ts; the shot: final_death_camera_core.ts 'face'):
-// its eyes' dying inner light (a soft glow and a hot core per eye, set on
-// the rig's own head bone so they ride the kneel), a warm rim of light
+// its eyes' dying inner light (a soft glow and a hot core per eye, set
+// either side of the rig's own head socket, final_body_sockets.ts, so they
+// ride the kneel the way the arrival's eyes do), a warm rim of light
 // behind its head that lifts the silhouette off the dark room, and embers
 // drifting before the lens. Hosted by final_death_fx.ts.
 //
@@ -13,10 +14,10 @@
 import * as THREE from 'three';
 import type { SanctumPuffOptions } from '../gravewyrm_sanctum_fx/sanctum_fx_core';
 import { radialGlowTexture } from '../textures';
-import { finalBodyBone } from './final_body_root';
+import { finalSocketPoint } from './final_body_sockets';
 import {
-  DEATH_EYE_LOCAL,
-  DEATH_RIM_LOCAL,
+  DEATH_EYE_GAP,
+  DEATH_RIM_BACK,
   deathEyes,
   deathFaceEmbers,
   deathFaceRim,
@@ -28,6 +29,7 @@ const EMBER_B: readonly [number, number, number] = [1, 0.72, 0.3];
 const SIZE_EMBER: readonly [number, number] = [0.32, 0.06];
 const DIR: [number, number, number] = [0, 1, 0];
 const _v = new THREE.Vector3();
+const _head = new THREE.Vector3();
 
 export class FinalDeathFaceFx {
   private readonly materials: THREE.SpriteMaterial[] = [];
@@ -83,29 +85,36 @@ export class FinalDeathFaceFx {
 
   /** One frame at the scene's clock `t` (the body's `facing`). */
   update(t: number, facing: number, height: number, dt: number): void {
-    const head = t >= 0 ? finalBodyBone('head') : null;
+    const head = t >= 0 ? finalSocketPoint('head', _head) : null;
     const eyes = head ? deathEyes(t) : 0;
     const rim = head ? deathFaceRim(t) : 0;
     const S = Math.max(4, height);
+    // Across the brow (the body's left), and its forward.
+    const lx = Math.cos(facing);
+    const lz = -Math.sin(facing);
+    const fx = Math.sin(facing);
+    const fz = Math.cos(facing);
     for (let i = 0; i < 2; i++) {
       const on = eyes > 0.002;
       this.eyes[i].visible = on;
       this.cores[i].visible = on;
       if (!on || !head) continue;
-      head.localToWorld(
-        _v.set(DEATH_EYE_LOCAL.x * (i === 0 ? 1 : -1), DEATH_EYE_LOCAL.y, DEATH_EYE_LOCAL.z),
-      );
+      const sd = (i === 0 ? 1 : -1) * DEATH_EYE_GAP;
+      _v.set(head.x + lx * sd, head.y, head.z + lz * sd);
       this.eyes[i].position.copy(_v);
       this.cores[i].position.copy(_v);
-      this.eyes[i].scale.setScalar(S * 0.045 * (0.75 + 0.25 * eyes));
-      this.cores[i].scale.setScalar(S * 0.015 * (0.6 + 0.4 * eyes));
-      this.eyes[i].material.opacity = 0.85 * eyes;
-      this.cores[i].material.opacity = Math.min(1, 1.2 * eyes);
+      this.eyes[i].scale.setScalar(S * 0.05 * (0.7 + 0.3 * eyes));
+      this.cores[i].scale.setScalar(S * 0.016 * (0.6 + 0.4 * eyes));
+      this.eyes[i].material.opacity = 0.9 * eyes;
+      this.cores[i].material.opacity = Math.min(1, 1.25 * eyes);
     }
     this.rim.visible = rim > 0.002 && !!head;
     if (this.rim.visible && head) {
-      head.localToWorld(_v.set(DEATH_RIM_LOCAL.x, DEATH_RIM_LOCAL.y, DEATH_RIM_LOCAL.z));
-      this.rim.position.copy(_v);
+      this.rim.position.set(
+        head.x - fx * S * DEATH_RIM_BACK,
+        head.y + S * 0.02,
+        head.z - fz * S * DEATH_RIM_BACK,
+      );
       this.rim.scale.setScalar(S * 0.62);
       this.rim.material.opacity = 0.42 * rim;
     }
@@ -119,7 +128,7 @@ export class FinalDeathFaceFx {
     facing: number,
     S: number,
     dt: number,
-    head: THREE.Object3D | null,
+    head: THREE.Vector3 | null,
   ): void {
     const k = head ? deathFaceEmbers(t) : 0;
     if (k <= 0 || !head) {
@@ -127,7 +136,7 @@ export class FinalDeathFaceFx {
       return;
     }
     const h = this.host;
-    head.getWorldPosition(_v);
+    _v.copy(head);
     const fx = Math.sin(facing);
     const fz = Math.cos(facing);
     const lx = Math.cos(facing);

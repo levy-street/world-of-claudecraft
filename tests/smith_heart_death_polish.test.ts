@@ -18,8 +18,9 @@ import {
   deathTemper,
 } from '../src/render/smith_heart_fx/final_death_core';
 import {
-  DEATH_EYE_LOCAL,
+  DEATH_EYE_GAP,
   DEATH_FACE_END,
+  DEATH_RIM_BACK,
   deathEyes,
   deathFaceEmbers,
   deathFaceRim,
@@ -39,14 +40,21 @@ import {
   returnShotScore,
 } from '../src/render/smith_heart_fx/final_death_return_core';
 import {
-  DEATH_ASH_GREY,
-  DEATH_SKIN_ALBEDO,
+  DEATH_ASH_LEVEL,
+  DEATH_ASH_TONE,
   type DeathSkinPristine,
   type DeathSkinValues,
   deathSkinValues,
 } from '../src/render/smith_heart_fx/final_death_skin_core';
 
 const vals = (): DeathSkinValues => ({
+  mix: 0,
+  tr: 0,
+  tg: 0,
+  tb: 0,
+  gr: 0,
+  gg: 0,
+  gb: 0,
   intensity: 0,
   er: 0,
   eg: 0,
@@ -73,23 +81,49 @@ const HAMMER: DeathSkinPristine = {
 };
 
 describe('the cooling skin', () => {
-  it('lands the painted gold on a neutral, dull, unlit ash grey once cold', () => {
+  it('lands the painted titan-king on a neutral, dull, unlit ash grey once cold', () => {
     const v = deathSkinValues(HAMMER, deathTemper(DEATH_END + 600, false), vals());
-    const avg = DEATH_SKIN_ALBEDO.Mat_Hammer;
-    // What the eye sees: the texture's average times the written colour.
-    const seen = [avg.r * v.r, avg.g * v.g, avg.b * v.b];
-    expect(seen[0]).toBeCloseTo(DEATH_ASH_GREY.r, 3);
-    expect(seen[1]).toBeCloseTo(DEATH_ASH_GREY.g, 3);
-    expect(seen[2]).toBeCloseTo(DEATH_ASH_GREY.b, 3);
-    // Grey, not gold: the channels close together and a breath cool (the
-    // gold paint was 6x more red than blue; the room's light is warm).
-    expect(Math.max(...seen) - Math.min(...seen)).toBeLessThan(0.035);
-    expect(seen[2]).toBeGreaterThanOrEqual(seen[1]);
-    expect(seen[1]).toBeGreaterThanOrEqual(seen[0]);
+    // The hook pulls the paint almost all the way to its luminance times the
+    // ash tone: grey, never the painted elements' colours.
+    expect(v.mix).toBeGreaterThan(0.9);
+    expect(v.tr).toBeCloseTo(DEATH_ASH_TONE.r, 5);
+    expect(v.tg).toBeCloseTo(DEATH_ASH_TONE.g, 5);
+    expect(v.tb).toBeCloseTo(DEATH_ASH_TONE.b, 5);
+    // A neutral tone a breath cool (the room's light is warm).
+    expect(Math.max(v.tr, v.tg, v.tb) - Math.min(v.tr, v.tg, v.tb)).toBeLessThan(0.15);
+    expect(v.tb).toBeGreaterThanOrEqual(v.tg);
+    expect(v.tg).toBeGreaterThanOrEqual(v.tr);
+    // The stone a shade darker than the living paint.
+    expect(v.r).toBeCloseTo(HAMMER.r * DEATH_ASH_LEVEL, 5);
     // Dull stone: the metal no longer mirrors the room; no glow at all.
     expect(v.metalness).toBeLessThan(0.05);
     expect(v.roughness).toBeCloseTo(1, 5);
     expect(v.intensity).toBe(0);
+    expect(v.gr + v.gg + v.gb).toBe(0);
+  });
+
+  it('glows the whole body white-hot, then orange, then cherry red, then out', () => {
+    const at = (t: number) => deathSkinValues(HAMMER, deathTemper(t, false), vals());
+    const hot = at(2);
+    const orange = at((DEATH_COOL.from + DEATH_COOL.red) / 2);
+    const cherry = at(DEATH_COOL.red);
+    const cold = at(DEATH_COOL.grey + 0.5);
+    // White-hot: bright, its green and blue well up (near white).
+    expect(hot.gr).toBeGreaterThan(1);
+    expect(hot.gg / hot.gr).toBeGreaterThan(0.7);
+    expect(hot.gb / hot.gr).toBeGreaterThan(0.4);
+    // Orange: red-led, green about a third, blue nearly gone.
+    expect(orange.gg / orange.gr).toBeGreaterThan(0.15);
+    expect(orange.gg / orange.gr).toBeLessThan(0.6);
+    expect(orange.gb / orange.gr).toBeLessThan(0.15);
+    // Cherry red: deep red, dimmer than the orange.
+    expect(cherry.gg / cherry.gr).toBeLessThan(0.15);
+    expect(cherry.gr).toBeLessThan(orange.gr);
+    // Cold: no heat left at all.
+    expect(cold.gr + cold.gg + cold.gb).toBe(0);
+    // The paint follows: pulled to the heat's colour while it burns.
+    expect(hot.mix).toBeGreaterThan(0.4);
+    expect(cherry.tr).toBeGreaterThan(cherry.tg * 5);
   });
 
   it('runs white-gold, through orange, to a cherry red as it cools', () => {
@@ -119,7 +153,7 @@ describe('the cooling skin', () => {
     expect(v.r).toBeLessThanOrEqual(HAMMER.r);
   });
 
-  it('gives an untextured part its own colour as the average', () => {
+  it('greys an untextured part through the same hook (its own colour dimmed, then desaturated)', () => {
     const icicle: DeathSkinPristine = {
       ...HAMMER,
       name: 'Mat_Icicle',
@@ -129,8 +163,9 @@ describe('the cooling skin', () => {
       b: 1,
     };
     const v = deathSkinValues(icicle, deathTemper(DEATH_END + 1, false), vals());
-    expect(v.r).toBeCloseTo(DEATH_ASH_GREY.r, 3);
-    expect(v.b).toBeCloseTo(DEATH_ASH_GREY.b, 3);
+    expect(v.mix).toBeGreaterThan(0.9);
+    expect(v.r).toBeCloseTo(0.7 * DEATH_ASH_LEVEL, 5);
+    expect(v.b).toBeCloseTo(1 * DEATH_ASH_LEVEL, 5);
   });
 });
 
@@ -154,9 +189,12 @@ describe("the close-up's eyes", () => {
     expect(deathEyes(lineEnd - 0.3)).toBeLessThan(deathEyes(DEATH_FACE + 2) + 0.01);
   });
 
-  it('sits the eyes ahead of the head bone, mirrored either side of it', () => {
-    expect(DEATH_EYE_LOCAL.z).toBeGreaterThan(0);
-    expect(DEATH_EYE_LOCAL.x).toBeGreaterThan(0);
+  it('sits the eyes either side of the head socket at the arrival eyes gap, the rim behind', () => {
+    // The new rig's own eye place (final_arrival_beam.ts paints its eyes 0.55
+    // yd either side of the same socket); no old-rig bone-frame offsets.
+    expect(DEATH_EYE_GAP).toBe(0.55);
+    expect(DEATH_RIM_BACK).toBeGreaterThan(0);
+    expect(DEATH_RIM_BACK).toBeLessThan(0.2);
   });
 
   it('lights the rim and the embers only through the close-up', () => {
