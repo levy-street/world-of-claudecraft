@@ -153,7 +153,7 @@ void main() {
     // The eye: clean, deep, slowly turning (one faint inner ring).
     float eye = 1.0 - smoothstep(0.1, 0.42, rb);
     float band = smoothstep(0.3, 0.7, rb) * (1.0 - smoothstep(0.93, 1.0, rb));
-    float hotRing = exp(-pow((rb - 0.7) / 0.08, 2.0)) * (0.35 + 0.9 * arm);
+    float hotRing = exp(-pow(abs(rb - 0.7) / 0.08, 2.0)) * (0.35 + 0.9 * arm);
     vec3 c = mix(uDeep, uBody, clamp(0.2 + 0.45 * turb + 0.45 * armTrail, 0.0, 1.0));
     c = mix(c, uDeep * 0.6, eye * 0.85);
     c = mix(c, uBright, clamp(arm * 1.25, 0.0, 1.0) * (1.0 - 0.4 * smoke));
@@ -200,7 +200,7 @@ void main() {
       glow += g;
     }
     // The birth's bright front at the vortex's edge: the bloom lands.
-    float front = exp(-pow((rb - 0.96) / 0.07, 2.0)) * smoothstep(0.98, 0.6, uBloom) * step(rb, 1.1);
+    float front = exp(-pow(abs(rb - 0.96) / 0.07, 2.0)) * smoothstep(0.98, 0.6, uBloom) * step(rb, 1.1);
     c = mix(c, uHot, clamp(front * 1.2, 0.0, 1.0));
     glow += front;
     // The converging rings inside (gather in): one leaves the rim every
@@ -243,7 +243,7 @@ void main() {
   float fume = fbm(vec2(t * 9.0 + time * 0.4, 5.0)) * uChar.w;
   float rimFlick = clamp(0.8 + 0.5 * lick + 0.6 * crack + 0.3 * sand - 0.35 * fume, 0.45, 1.6);
   float rimBand = smoothstep(1.0 - rw - aa, 1.0 - rw, r) * (1.0 - smoothstep(1.0, 1.0 + aa, r));
-  float rimInner = exp(-pow((r - (1.0 - rw)) / (rw * 0.45), 2.0));
+  float rimInner = exp(-pow(abs((r - (1.0 - rw)) / (rw * 0.45)), 2.0));
   vec3 rimCol = mix(uBright, uHot, clamp(0.15 + 0.55 * rimInner + 0.5 * uFlare, 0.0, 1.0));
   float rimL = rimBand * uRimOn;
   col = mix(col, rimCol, rimL);
@@ -363,9 +363,9 @@ uniform float uCount;
 // Ribbon 0 is the faint glow column on the axis that binds them.
 vec3 wispPoint(float k, float v) {
   float ang = k / uCount * 6.2831853 + uSpin * uSpeed * 0.45 + v * 5.2;
-  float rad = mix(0.97, uCurl > 0.0 ? 0.3 : 0.18, pow(v, 0.8));
+  float rad = mix(0.97, uCurl > 0.0 ? 0.3 : 0.18, pow(max(v, 0.0), 0.8));
   // It lifts off the rim briskly, then winds on up toward the top.
-  float y = (1.0 - pow(1.0 - v, 1.5)) * uRise * (0.82 + 0.18 * h1(k + 4.0));
+  float y = (1.0 - pow(max(1.0 - v, 0.0), 1.5)) * uRise * (0.82 + 0.18 * h1(k + 4.0));
   return vec3(sin(ang) * rad, y, cos(ang) * rad);
 }
 void main() {
@@ -385,7 +385,7 @@ void main() {
   // vortex as a loop: it fades out as the view runs along it.
   float endOn = 1.0 - smoothstep(0.7, 0.95, abs(dot(tng, toCam))) * smoothstep(0.7, 0.95, toCam.y);
   // Wide at the foot, easing to a fine tip (the column a broad soft mist).
-  float taper = smoothstep(0.0, 0.08, vv) * pow(1.0 - vv, 0.85);
+  float taper = smoothstep(0.0, 0.08, vv) * pow(max(1.0 - vv, 0.0), 0.85);
   float width = column ? uWidth * 5.0 * (0.4 + 0.6 * (1.0 - vv)) : uWidth * (0.12 + 0.88 * taper);
   w.xyz += side * aSide * width;
   vSide = aSide;

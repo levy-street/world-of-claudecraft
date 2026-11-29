@@ -534,6 +534,10 @@ describe('everything a player acts on draws below the set piece veil', () => {
     // Mountain's Rush's arrow over the marked player: an actionable overhead
     // marker drawn over the world, never depth tested, so no ghost hides it.
     'src/render/smith_heart_fx/council_rush_arrow.ts': /depthTest: false/,
+    // The Masterless Strength's Opposing Elements sigils over the marked
+    // players: actionable marks drawn over the world, never depth tested (its
+    // standing bodies draw at BODY_ORDER, below the veil).
+    'src/render/smith_heart_fx/final_elements_fx.ts': /depthTest: false/,
   };
 
   function renderSources(dir: string, out: string[] = []): string[] {

@@ -507,6 +507,10 @@ const FLOOR_VFX_OUT_OF_SCOPE: readonly string[] = [
   // The Quench's freeze: a crystal of ice round a frozen body, ordered after
   // the body's own frost shell; a body mesh, never a floor mark
   'src/render/smith_heart_fx/quench_encase_fx.ts',
+  // The Heat's Live Coal arrow: a camera-facing arrowhead floating over a
+  // bearer's head (heat_coal_fx_core.ts coalLook height), never on the floor;
+  // its leap ring and burst reach ride the floor kit's fans on the ladder
+  'src/render/smith_heart_fx/heat_coal_fx.ts',
   // The Breath's summit: two decks of cloud sea far below the Cornice, ordered
   // between themselves (the lower first); scenery in the air, never a floor mark
   'src/render/smith_heart/breath_summit.ts',

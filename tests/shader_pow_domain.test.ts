@@ -216,6 +216,9 @@ const POW_SITES_PER_FILE: Record<string, number> = {
   'src/render/drowned_temple/temple_sky_lagoon.ts': 7,
   'src/render/drowned_temple/temple_tsunami_core.ts': 1,
   'src/render/drowned_temple/temple_tsunami_fx.ts': 3,
+  // The shared raid soak marker: the ring Gaussians take abs(), the rising
+  // wisps' heights max(x, 0.0) (a strand's lookahead runs past v = 1).
+  'src/render/floor_telegraph/soak_marker.ts': 6,
   'src/render/floor_telegraph/telegraph_material.ts': 1,
   'src/render/gravewyrm_sanctum/sanctum_air.ts': 2,
   'src/render/gravewyrm_sanctum/sanctum_face.ts': 3,
@@ -311,6 +314,8 @@ const POW_SITES_PER_FILE: Record<string, number> = {
   'src/render/smith_heart/quench_air.ts': 1,
   'src/render/smith_heart/quench_lake_ice.ts': 1,
   'src/render/smith_heart/ring_crystal_material.ts': 2,
+  // The Wind Bridge tunnel's gust Gaussian (abs()) and fresnel rim (max(x, 0.0)).
+  'src/render/smith_heart_fx/breath_bridge_fx.ts': 2,
   'src/render/smith_heart_fx/breath_fight_fx.ts': 2,
   'src/render/smith_heart_fx/breath_heart_glsl.ts': 5,
   'src/render/smith_heart_fx/breath_isle_phase_glsl.ts': 7,

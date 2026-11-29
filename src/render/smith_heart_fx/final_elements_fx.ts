@@ -197,8 +197,13 @@ const _pb = { x: 0, y: 0, z: 0 };
 const _room = { x: 0, z: 0, r: HEART_ROOM.r };
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 /** The draw order of the standing bodies: past the encounter floor band's
- *  rungs (floorVfxRenderOrder), under the sigils drawn over the world. */
-const BODY_ORDER = 5000;
+ *  rungs (floorVfxRenderOrder), under the sigils drawn over the world, and
+ *  below the set piece veil (SET_PIECE_VEIL_ORDER, 900): an actionable body
+ *  never draws after it (tests/set_piece_occluders.test.ts). */
+const BODY_ORDER = 800;
+/** The lane-key base of the spire links: far past any entity id, negated so
+ *  a link key can never collide with a Firestorm or Avalanche lane's id. */
+const SPIRE_LINK_KEY_BASE = 100000;
 
 interface Uni {
   [k: string]: THREE.IUniform;
@@ -1461,7 +1466,7 @@ export class FinalElementsFx {
         const A = list[a];
         const B = list[b];
         if (!A || !B) continue;
-        const key = -(100000 + group * 16 + a);
+        const key = -(SPIRE_LINK_KEY_BASE + group * 16 + a);
         const lane = this.laneFor(key, 'spireLink');
         if (!lane) continue;
         const len = Math.hypot(B.x - A.x, B.z - A.z);

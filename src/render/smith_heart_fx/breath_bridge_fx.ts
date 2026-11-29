@@ -26,6 +26,7 @@ import { CORNICE_BRIDGE } from '../../sim/content/smith_heart_layout';
 import { BRIDGE_OBJECT } from '../../sim/encounters/smith_heart/breath_bridge_ids';
 import type { Entity } from '../../sim/types';
 import type { IWorld } from '../../world_api';
+import { CAMERA_RELATIVE_GLSL } from '../camera_relative_glsl';
 import { floorVfxRenderOrder } from '../floor_vfx_layer';
 import {
   BRIDGE_LOOK,
@@ -47,7 +48,7 @@ import {
 import { ribbonGeometry } from './breath_ride_fx';
 
 /** The tunnel: uv.x along, uv.y round; a view-facing rim term for depth. */
-const TUBE_VERT = /* glsl */ `
+const TUBE_VERT = /* glsl */ `${CAMERA_RELATIVE_GLSL}
 varying vec2 vUv;
 varying float vRim;
 void main() {
@@ -56,7 +57,7 @@ void main() {
   vec3 n = normalize(mat3(modelMatrix) * normal);
   vec3 v = normalize(cameraPosition - wp.xyz);
   vRim = 1.0 - abs(dot(n, v));
-  gl_Position = projectionMatrix * viewMatrix * wp;
+  gl_Position = projectionMatrix * wocCamRelView(wp.xyz);
 }
 `;
 
@@ -86,11 +87,11 @@ void main() {
   float pulse = 0.0;
   for (int k = 0; k < 3; k++) {
     float at = fract(uTime * 0.55 + float(k) / 3.0);
-    pulse += exp(-pow((vUv.x - at) * 14.0, 2.0));
+    pulse += exp(-pow(abs(vUv.x - at) * 14.0, 2.0));
   }
   // Born out of the mouths, round at the silhouette, thin face-on.
   float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.92, 1.0, vUv.x));
-  float body = mix(0.02, 0.42, pow(vRim, 2.2));
+  float body = mix(0.02, 0.42, pow(max(vRim, 0.0), 2.2));
   float a = (body * (0.2 + streak * 1.2) + streak * 0.12 + pulse * 0.28 * (0.3 + vRim)) * ends * uForm;
   if (a < 0.01) discard;
   vec3 col = mix(uColor * 0.85, uCore, clamp(streak * 0.7 + pulse * 0.6, 0.0, 1.0));

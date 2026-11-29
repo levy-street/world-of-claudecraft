@@ -126,8 +126,9 @@ const _v = new THREE.Vector3();
 const _v2 = new THREE.Vector3();
 const _s = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
-/** The pools' fire stands with the bodies (past every floor rung). */
-const POOL_FLAME_ORDER = 5000;
+/** The pools' fire stands with the bodies (past every floor rung, below the
+ *  set piece veil at 900: tests/set_piece_occluders.test.ts). */
+const POOL_FLAME_ORDER = 800;
 
 interface FootSlot {
   d: FinalTelegraphFan;

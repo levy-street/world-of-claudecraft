@@ -75,7 +75,10 @@ describe('constrained renderer integration', () => {
     const remoteViews = source.indexOf('visibleRigCount++; // crowd-density signal');
     const shadowGate = source.indexOf('if (shadowsEnabled) {', remoteViews);
     const shadowGateEnd = closingBrace(source, source.indexOf('{', shadowGate));
-    const cadence = source.indexOf('const cadence = animCadenceFrames(d2, lodBands);');
+    // The raid bosses' always-articulated flag rides the same call (the third
+    // argument, boss_far_lod_core.ts keepsArticulatedRig), so the pin matches
+    // the call's head, never its full argument list.
+    const cadence = source.indexOf('const cadence = animCadenceFrames(d2, lodBands');
     expect(remoteViews).toBeGreaterThan(-1);
     expect(shadowGate).toBeGreaterThan(remoteViews);
     expect(cadence).toBeGreaterThan(shadowGateEnd);
@@ -87,9 +90,7 @@ describe('constrained renderer integration', () => {
       let conditionAt = source.indexOf(condition);
       while (conditionAt >= 0) {
         const blockEnd = closingBrace(source, source.indexOf('{', conditionAt));
-        expect(source.slice(conditionAt, blockEnd)).not.toContain(
-          'animCadenceFrames(d2, lodBands)',
-        );
+        expect(source.slice(conditionAt, blockEnd)).not.toContain('animCadenceFrames(d2, lodBands');
         conditionAt = source.indexOf(condition, blockEnd);
       }
     }

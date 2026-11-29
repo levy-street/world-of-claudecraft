@@ -63,8 +63,9 @@ const SPAN_UNIT = 2.5;
 const _foot = { near: 0, far: 0 };
 const _spray = { x: 0, y: 0, z: 0, sin: 0, cos: 1, half: 1, k: 0 };
 const FWD: [number, number, number] = [0, 0, 0];
-/** The crest's flames draw over the floor and after the wall's opaque body. */
-const SWELL_FLAME_ORDER = 5000;
+/** The crest's flames draw over the floor and after the wall's opaque body,
+ *  below the set piece veil at 900 (tests/set_piece_occluders.test.ts). */
+const SWELL_FLAME_ORDER = 800;
 
 /** Drops torn off the crest and flung ahead of the wave. */
 const DROP: Puff = {
