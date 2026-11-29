@@ -2232,6 +2232,9 @@ export const zh_CN: EnTranslations = {
       "bossNameHeroic": "{raid}：{boss}（英雄难度）",
       "bossSavedNoLoot": "你本周已击败过这个首领，它不会再为你掉落战利品。"
     },
+    "antiBoost": {
+      "noKillXp": "有队员比这些敌人高出{levels}级或更多，因此在这里击杀不会获得经验。"
+    },
     "practiceDps": {
       "title": "训练假人",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const zh_CN: EnTranslations = {
       "yourRole": "你的职责",
       "createQueueLocked": "发布前请先退出匹配。",
       "noCreateActivities": "此类别没有符合条件的活动。",
+      "levelMinimum": "需要等级{level}",
+      "createOverLevelHint": "你的等级高于该活动的等级范围（最高{max}级）。比队伍中最高等级成员低{gap}级或更多的敌人，击杀后队伍中任何人都得不到经验。",
       "needsSpec": "选择一个专精才能使用地下城查找器。",
       "leaderNote": "只有队长才能为队伍排队。",
       "chooseActivities": "选择活动",

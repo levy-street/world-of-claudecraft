@@ -1244,7 +1244,11 @@ describe('premade board', () => {
     expect(party?.leader).toBe(leader);
   });
 
-  it('an out-of-range member invalidates the whole listing (anti-boost, sweep)', () => {
+  // Owner decision 2026-11-29: a premade listing has no maxLevel cap (only
+  // Quick Match keeps the strict band). Boosting is stopped by the anti-boost
+  // kill XP rule inside the instance (tests/anti_boost_xp.test.ts), not by
+  // the board.
+  it('a member outleveling the band keeps the listing open (no maxLevel cap)', () => {
     const sim = makeSim();
     const { leader, applicant } = listedPair(sim);
     const listingId = sim.dungeonFinderBoardView()[0].id;
@@ -1252,10 +1256,48 @@ describe('premade board', () => {
     sim.dungeonFinderApplicationRespond(applicant, true, leader);
     tickAll(sim, 1);
     expect(sim.dungeonFinderBoardView()).toHaveLength(1);
-    // The accepted healer outlevels the band: the listing must close.
     sim.setPlayerLevel(12, applicant);
     tickAll(sim, 21);
-    expect(sim.dungeonFinderBoardView()).toHaveLength(0);
+    expect(sim.dungeonFinderBoardView()).toHaveLength(1);
+  });
+
+  it('a leader above maxLevel may list the activity; below minLevel may not', () => {
+    const sim = makeSim();
+    const [high, low] = addPlayers(sim, [
+      { cls: 'warrior', roles: ['tank'], level: 20, name: 'Veteran' },
+      { cls: 'mage', roles: ['dps'], level: 6, name: 'Fresh' },
+    ]);
+    sim.dungeonFinderListingCreate('hollow_crypt_normal', [], high);
+    sim.dungeonFinderListingCreate('hollow_crypt_normal', [], low);
+    const events = tickAll(sim, 1);
+    expect(errorsFor(events, high)).toEqual([]);
+    expect(sim.dungeonFinderInfoFor(high)?.myListing?.activityId).toBe('hollow_crypt_normal');
+    expect(errorsFor(events, low)).toContain('You do not meet the level range for that activity.');
+    expect(sim.dungeonFinderInfoFor(low)?.myListing).toBeNull();
+  });
+
+  it('an applicant above maxLevel may apply and be accepted into the group', () => {
+    const sim = makeSim();
+    const { leader } = listedPair(sim);
+    const listingId = sim.dungeonFinderBoardView()[0].id;
+    const [high] = addPlayers(sim, [{ cls: 'priest', roles: ['healer'], level: 20 }]);
+    sim.dungeonFinderApply(listingId, high);
+    expect(errorsFor(tickAll(sim, 1), high)).toEqual([]);
+    sim.dungeonFinderApplicationRespond(high, true, leader);
+    tickAll(sim, 1);
+    expect(sim.partyOf(high)?.members).toContain(leader);
+    // A level-20 leader's own party joining a lower listing is fine too.
+    expect(sim.dungeonFinderBoardView()).toHaveLength(1);
+  });
+
+  it('Quick Match keeps the strict band: a level-20 player cannot queue a 7 to 10 dungeon', () => {
+    const sim = makeSim();
+    const [high] = addPlayers(sim, [{ cls: 'warrior', roles: ['tank'], level: 20 }]);
+    sim.dungeonFinderQueueJoin(['hollow_crypt_normal'], high);
+    expect(errorsFor(tickAll(sim, 1), high)).toContain(
+      'You do not meet the level range for that activity.',
+    );
+    expect(sim.dungeonFinderInfoFor(high)?.queue).toBeNull();
   });
 });
 

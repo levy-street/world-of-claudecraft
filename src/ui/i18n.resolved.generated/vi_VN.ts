@@ -2232,6 +2232,9 @@ export const vi_VN: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Hình nộm luyện tập",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const vi_VN: EnTranslations = {
       "yourRole": "Vai Trò Của Bạn",
       "createQueueLocked": "Rời ghép đội trước khi đăng.",
       "noCreateActivities": "Không có hoạt động đủ điều kiện trong loại này.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Hãy chọn chuyên môn hóa để sử dụng Tìm Hầm Ngục.",
       "leaderNote": "Chỉ trưởng nhóm mới có thể đưa cả nhóm vào hàng chờ.",
       "chooseActivities": "Chọn hoạt động",

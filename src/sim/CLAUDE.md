@@ -81,6 +81,7 @@ plausibly covers means the table needs a new row in the same change.
 | `player_movement_modes.ts` | exclusive locomotion order before ordinary walking: vehicle freeze, rift lift strip, deliberate-input AFK clear, Valkyr, race countdown, leap and ledge climb |
 | `npc_update.ts` | friendly NPC aura upkeep and scripted walks through the existing entity-owned `wanderTarget`; movement continues after an encounter ends |
 | `combat/damage.ts` | `dealDamage`, `handleDeath`, `grantXp` (+ lifetime-XP; milestone unlocks absorbed into `deeds.ts`) |
+| `progression/anti_boost_xp.ts` | the instance anti-boost kill XP rule (`ANTI_BOOST_LEVEL_GAP`): a 2+ roster whose highest member is 5+ levels above the mob earns no kill XP; once-per-run notice latch; called from `handleDeath`, draws no rng |
 | `combat/heal.ts` | `applyHeal`, healing threat/taken-mult, hex/crit-vuln mults, heal-absorb |
 | `combat/threat_modifiers.ts` | aura, talent, and known-passive threat multipliers through `SimContext` |
 | `combat/engaged_combat.ts` | the per-tick player combat flag (`collectEngagedPids`): the classic hate-table rule (anyone a live mob still carries on its table stays in combat, pets flag their owner), the hate-table reach (an attacker beyond `THREAT_DROP_RANGE` is dropped off the table on the same walk), and the boss "zone in combat" rule (an engaged boss holds its attackers' nearby group members); called from the coordinator's engaged pass, draws no rng |

@@ -913,6 +913,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.yourRole': '自分の役割',
   'hudChrome.finder.createQueueLocked': '公開する前にマッチング待機列から抜けてください。',
   'hudChrome.finder.noCreateActivities': 'このカテゴリには参加条件を満たすコンテンツがありません。',
+  'hudChrome.finder.levelMinimum': 'レベル{level}以上が必要',
+  'hudChrome.finder.createOverLevelHint':
+    'あなたはこのコンテンツのレベル範囲（最大{max}）を超えています。グループ内で最もレベルの高いメンバーより{gap}レベル以上低い敵を倒しても、グループの誰にも経験値が入りません。',
+  'hudChrome.antiBoost.noKillXp':
+    'グループメンバーの誰かがこの敵より{levels}レベル以上高いため、ここで倒しても経験値は得られません。',
   'hudChrome.finder.showGuide': '攻略を見る',
   'hudChrome.finder.hideGuide': '攻略を隠す',
   'hudChrome.finder.levelUnavailable': '対象レベル範囲外',

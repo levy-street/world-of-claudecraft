@@ -65,14 +65,25 @@ describe('finderCreateBlock reasons (priority order)', () => {
   it('gives the lowest level that opens a group activity, and the raid level', () => {
     // Below everything: the first dungeon opens at 10.
     expect(gate({ level: 5 })).toEqual({ reason: 'level', nextLevel: 10, raidLevel: 20 });
-    // In a gap between bands: the next band, never one already passed.
-    expect(gate({ level: 13 })).toEqual({ reason: 'level', nextLevel: 14, raidLevel: 20 });
-    // Only the raid is ahead: it is the next level itself.
-    expect(gate({ level: 17 })).toEqual({ reason: 'level', nextLevel: 20, raidLevel: 20 });
+    expect(gate({ level: 9 })).toEqual({ reason: 'level', nextLevel: 10, raidLevel: 20 });
+  });
+
+  it('never caps a listing at maxLevel: above a band, the activity is still open', () => {
+    // Level 13 is past five_a (10 to 12) and short of five_b: five_a lists.
+    expect(gate({ level: 13 })).toBeNull();
+    expect(gate({ level: 17 })).toBeNull();
+    expect(finderCreateOptions(SET, 17, 1)).toEqual([
+      { id: 'five_a', dungeonId: 'five_a', difficulty: 'normal', maxLevel: 12, overLevelCap: true },
+      { id: 'five_b', dungeonId: 'five_b', difficulty: 'normal', maxLevel: 16, overLevelCap: true },
+    ]);
+    // Inside the band the option carries no over-level hint.
+    expect(finderCreateOptions(SET, 11, 1)[0]).toMatchObject({ id: 'five_a', overLevelCap: false });
+    // At exactly maxLevel the leader is still in range.
+    expect(finderCreateOptions(SET, 12, 1)[0]).toMatchObject({ id: 'five_a', overLevelCap: false });
   });
 
   it('skips activities my party is already too big for when naming the next level', () => {
-    expect(gate({ level: 13, partySize: 5 })).toEqual({
+    expect(gate({ level: 5, partySize: 5 })).toEqual({
       reason: 'level',
       nextLevel: 20,
       raidLevel: 20,
@@ -80,7 +91,9 @@ describe('finderCreateBlock reasons (priority order)', () => {
   });
 
   it('reports no level at all when nothing lies ahead', () => {
-    expect(finderCreateBlock({ ...baseInput(), activities: [FIVE_A], level: 13 })).toEqual({
+    expect(
+      finderCreateBlock({ ...baseInput(), activities: [FIVE_A], level: 5, partySize: 5 }),
+    ).toEqual({
       reason: 'level',
       nextLevel: null,
       raidLevel: null,
@@ -153,7 +166,7 @@ describe('create form level-locked rows', () => {
     for (const button of raids) {
       expect(button.disabled).toBe(true);
       expect(button.getAttribute('aria-checked')).toBe('false');
-      expect(button.querySelector('.df-difficulty-level')?.textContent).toBe('Level 20');
+      expect(button.querySelector('.df-difficulty-level')?.textContent).toBe('Requires level 20');
       // The level caption is part of the accessible name.
       const ids = button.getAttribute('aria-labelledby')?.split(' ') ?? [];
       expect(ids).toContain(button.querySelector('.df-difficulty-level')?.id);
@@ -172,7 +185,8 @@ describe('create form level-locked rows', () => {
     const root = document.createElement('div');
     root.innerHTML = createGroupFormHtml(view.board, view.queue, {
       kind: 'dungeon',
-      activity: null,
+      // Lower dungeons list too now (no maxLevel cap), so pick the Temple.
+      activity: 'drowned_temple_normal',
       role: 'tank',
       tags: new Set(),
       guildOnly: false,
@@ -188,13 +202,42 @@ describe('create form level-locked rows', () => {
     expect(normal?.getAttribute('aria-checked')).toBe('true');
     expect(normal?.querySelector('.df-difficulty-level')).toBeNull();
     expect(heroic?.disabled).toBe(true);
-    expect(heroic?.querySelector('.df-difficulty-level')?.textContent).toBe('Level 20');
+    expect(heroic?.querySelector('.df-difficulty-level')?.textContent).toBe('Requires level 20');
     // A group with one open difficulty is not dimmed as a whole.
     expect(
       root
         .querySelector('[data-dungeon="drowned_temple"]')
         ?.classList.contains('df-activity-group--locked'),
     ).toBe(false);
+  });
+});
+
+describe('create form over-level hint (anti-boost)', () => {
+  function form(level: number, activity: string | null): HTMLElement {
+    const view = buildDungeonFinderView(viewInput({ playerLevel: level }));
+    if (view.kind !== 'live') throw new Error('expected live view');
+    const root = document.createElement('div');
+    root.innerHTML = createGroupFormHtml(view.board, view.queue, {
+      kind: 'dungeon',
+      activity,
+      role: 'tank',
+      tags: new Set(),
+      guildOnly: false,
+      partyRoles: new Map(),
+    });
+    return root;
+  }
+
+  it('warns a leader above the picked activity that kill XP stops, and still lets it publish', () => {
+    const root = form(15, 'hollow_crypt_normal');
+    expect(root.querySelector('.df-create-over-level')?.textContent).toBe(
+      "You are above this activity's level range (up to 10). Enemies 5 or more levels below the group's highest member give no kill experience to anyone in the group.",
+    );
+    expect(root.querySelector('[data-act="create"]')?.hasAttribute('disabled')).toBe(false);
+  });
+
+  it('says nothing to a leader inside the band', () => {
+    expect(form(8, 'hollow_crypt_normal').querySelector('.df-create-over-level')).toBeNull();
   });
 });
 
@@ -231,9 +274,18 @@ describe('view core wiring on the real catalogue', () => {
     return view.board;
   }
 
-  it('a level 15 solo character sits in the gap before the Drowned Temple', () => {
-    expect(board().createBlock).toEqual({ reason: 'level', nextLevel: 16, raidLevel: 20 });
-    expect(board().createOptions).toEqual([]);
+  it('a level 15 solo character may list the lower dungeons it has outgrown', () => {
+    expect(board().createBlock).toBeNull();
+    const crypt = board().createOptions.find((o) => o.id === 'hollow_crypt_normal');
+    expect(crypt).toMatchObject({ maxLevel: 10, overLevelCap: true });
+    // Below every dungeon's minLevel the notice still names the next level.
+    const first = Math.min(
+      ...FINDER_ACTIVITIES.filter((a) => a.kind === 'dungeon').map((a) => a.minLevel),
+    );
+    expect(board({ playerLevel: first - 1 }).createBlock).toMatchObject({
+      reason: 'level',
+      nextLevel: first,
+    });
   });
 
   it('a level 20 leader can create; a non-leader member is told why not', () => {
@@ -344,12 +396,18 @@ describe('Groups board window', () => {
     return root;
   }
 
-  it('a level 15 solo character sees why, not a silent gap', () => {
+  it('a level 15 solo character keeps the button: outgrown dungeons still list', () => {
     const root = open(15);
+    expect(root.querySelector('[data-start-create]')).not.toBeNull();
+    expect(root.querySelector('.df-create-gate')).toBeNull();
+  });
+
+  it('a level 5 solo character sees why, not a silent gap', () => {
+    const root = open(5);
     expect(root.querySelector('[data-start-create]')).toBeNull();
     const notice = root.querySelector('.df-navigation .df-create-gate');
     expect(notice?.getAttribute('data-create-gate')).toBe('level');
-    expect(notice?.textContent).toContain('Reach level 16 to create a group.');
+    expect(notice?.textContent).toContain('Reach level 7 to create a group.');
     expect(notice?.textContent).toContain('Raids open at level 20.');
     expect(root.querySelector('.df-board-empty')?.textContent).toBe('No listings right now.');
   });

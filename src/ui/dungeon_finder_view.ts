@@ -33,13 +33,14 @@ import { bossLockoutId, PER_BOSS_LOCKOUT_RAIDS } from '../sim/raid_boss_lockout_
 import { compatibleFinderRoles } from '../sim/social/dungeon_finder';
 import type { FinderAdvertCooldownView } from '../sim/social/finder_advert';
 import { FINDER_PLAYER_APPLICATION_CAP } from '../sim/social/finder_applications';
+import { finderLevelEligible, finderListingLevelEligible } from '../sim/social/finder_level_band';
 import { finderDifficultySiblings } from '../sim/social/finder_listing_edit';
 import type { DungeonDifficulty, PlayerClass } from '../sim/types';
 import { delveCatalogueDetail, delveCatalogueRows } from './dungeon_catalogue_view';
 import {
+  type FinderCreateAvailableOptionView,
   type FinderCreateBlock,
   type FinderCreateLockedOptionView,
-  type FinderCreateOptionView,
   finderCreateBlock,
   finderCreateLockedOptions,
   finderCreateOptions,
@@ -207,7 +208,7 @@ export interface FinderBoardPanelView {
   createGate: 'leader' | 'exists' | null;
   // All eligible activities for a new listing (the whole catalogue, filtered
   // to what my current group could lead).
-  createOptions: FinderCreateOptionView[];
+  createOptions: FinderCreateAvailableOptionView[];
   // Activities my group has room for but my level falls outside of: the
   // create form lists them disabled with their level band.
   createLocked: FinderCreateLockedOptionView[];
@@ -339,13 +340,19 @@ function difficultyOptionsFor(
       current: activity.id === current.id,
       eligible:
         activity.id === current.id ||
-        (size < activity.size && levels.every((l) => blockReasonFor(activity, l) === null)),
+        (size < activity.size && levels.every((l) => listingBlockReasonFor(activity, l) === null)),
     }));
 }
 
+// The catalogue and Quick Match read the strict band; the Groups board (a
+// listing's Apply and its difficulty switch) only needs minLevel, the sim's
+// own rule (src/sim/social/finder_level_band.ts).
 function blockReasonFor(activity: FinderActivity, level: number): FinderBlockReason {
-  if (level < activity.minLevel || level > activity.maxLevel) return 'level';
-  return null;
+  return finderLevelEligible(activity, level) ? null : 'level';
+}
+
+function listingBlockReasonFor(activity: FinderActivity, level: number): FinderBlockReason {
+  return finderListingLevelEligible(activity, level) ? null : 'level';
 }
 
 /** The remaining ms of each lock id still held (absent = not saved). */
@@ -673,7 +680,7 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
     // separate `myListing` panel, which no lockout ever filters. The `!mine`
     // guard stays as belt and braces should the skip above ever narrow.
     if (!applied && !mine && locked) continue;
-    const blocked = blockReasonFor(activity, level);
+    const blocked = listingBlockReasonFor(activity, level);
     const guildLocked =
       listing.tags.includes(FINDER_GUILD_TAG) &&
       (!input.playerGuild || input.playerGuild !== listing.guild);

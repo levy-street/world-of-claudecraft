@@ -137,10 +137,15 @@ describe('grouped dungeon activities', () => {
     const checked = root.querySelectorAll('[data-createopt][aria-checked="true"]');
     expect(checked).toHaveLength(1);
     expect(checked[0].getAttribute('data-createopt')).toBe('gravewyrm_sanctum_heroic');
-    // Outside the level band: listed, disabled, captioned with the band, never picked.
+    // Above the band: a listing has no maxLevel cap, so the crypt stays
+    // selectable (uncaptioned) and picking it shows the anti-boost hint.
     const crypt = root.querySelector<HTMLButtonElement>('[data-createopt="hollow_crypt_normal"]');
-    expect(crypt?.disabled).toBe(true);
-    expect(crypt?.querySelector('.df-difficulty-level')?.textContent).toBe('Levels 7 to 10');
+    expect(crypt?.disabled).toBe(false);
+    expect(crypt?.querySelector('.df-difficulty-level')).toBeNull();
+    expect(root.querySelector('.df-create-over-level')).toBeNull();
+    click('[data-createopt="hollow_crypt_normal"]');
+    expect(root.querySelector('.df-create-over-level')).not.toBeNull();
+    click('[data-createopt="gravewyrm_sanctum_heroic"]');
     click('[data-act="create"]');
     expect(world.dungeonFinderListingCreate).toHaveBeenLastCalledWith(
       'gravewyrm_sanctum_heroic',

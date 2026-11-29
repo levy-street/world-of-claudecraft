@@ -2232,6 +2232,9 @@ export const pl_PL: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Manekin treningowy",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const pl_PL: EnTranslations = {
       "yourRole": "Twoja rola",
       "createQueueLocked": "Opuść dobieranie graczy przed publikacją.",
       "noCreateActivities": "Brak dostępnych aktywności w tej kategorii.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Wybierz specjalizację, aby korzystać z Znajdywacza Lochów.",
       "leaderNote": "Tylko lider grupy może umieścić grupę w kolejce.",
       "chooseActivities": "Wybierz aktywności",

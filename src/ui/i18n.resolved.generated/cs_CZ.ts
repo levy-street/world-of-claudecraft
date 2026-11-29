@@ -2232,6 +2232,9 @@ export const cs_CZ: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Cvičná figurína",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const cs_CZ: EnTranslations = {
       "yourRole": "Tvá role",
       "createQueueLocked": "Před zveřejněním opusť automatické hledání skupiny.",
       "noCreateActivities": "V této kategorii nejsou žádné dostupné činnosti.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Zvol specializaci, abys mohl/a využívat Hledač dungeonů.",
       "leaderNote": "Do fronty může skupinu zařadit pouze vůdce skupiny.",
       "chooseActivities": "Zvolte aktivity",

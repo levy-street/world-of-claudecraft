@@ -2498,6 +2498,11 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.yourRole': '你的職責',
   'hudChrome.finder.createQueueLocked': '發布前請先退出配對。',
   'hudChrome.finder.noCreateActivities': '此類別沒有符合條件的活動。',
+  'hudChrome.finder.levelMinimum': '需要等級{level}',
+  'hudChrome.finder.createOverLevelHint':
+    '你的等級高於此活動的等級範圍（最高{max}級）。比隊伍中最高等級成員低{gap}級或更多的敵人，擊殺後隊伍中任何人都得不到經驗。',
+  'hudChrome.antiBoost.noKillXp':
+    '有隊員比這些敵人高出{levels}級或更多，因此在這裡擊殺不會獲得經驗。',
   'hudChrome.finder.showGuide': '顯示攻略',
   'hudChrome.finder.hideGuide': '隱藏攻略',
   'hudChrome.finder.levelUnavailable': '超出你的等級範圍',

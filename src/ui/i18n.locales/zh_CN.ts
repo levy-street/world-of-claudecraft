@@ -2495,6 +2495,11 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.yourRole': '你的职责',
   'hudChrome.finder.createQueueLocked': '发布前请先退出匹配。',
   'hudChrome.finder.noCreateActivities': '此类别没有符合条件的活动。',
+  'hudChrome.finder.levelMinimum': '需要等级{level}',
+  'hudChrome.finder.createOverLevelHint':
+    '你的等级高于该活动的等级范围（最高{max}级）。比队伍中最高等级成员低{gap}级或更多的敌人，击杀后队伍中任何人都得不到经验。',
+  'hudChrome.antiBoost.noKillXp':
+    '有队员比这些敌人高出{levels}级或更多，因此在这里击杀不会获得经验。',
   'hudChrome.finder.showGuide': '显示攻略',
   'hudChrome.finder.hideGuide': '隐藏攻略',
   'hudChrome.finder.levelUnavailable': '超出你的等级范围',

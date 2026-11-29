@@ -2232,6 +2232,9 @@ export const fr_CA: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Mannequin d’entraînement",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const fr_CA: EnTranslations = {
       "yourRole": "Votre rôle",
       "createQueueLocked": "Quittez la recherche automatique de groupe avant de publier.",
       "noCreateActivities": "Aucune activité admissible dans cette catégorie.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Choisissez une spécialisation pour utiliser le Chercheur de donjons.",
       "leaderNote": "Seul le chef de groupe peut mettre le groupe en file d'attente.",
       "chooseActivities": "Choisir des activités",

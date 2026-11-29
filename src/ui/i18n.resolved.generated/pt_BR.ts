@@ -2232,6 +2232,9 @@ export const pt_BR: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Boneco de prática",
       "liveDps": "DPS: {value}",
@@ -7165,6 +7168,8 @@ export const pt_BR: EnTranslations = {
       "yourRole": "Sua função",
       "createQueueLocked": "Saia do pareamento antes de publicar.",
       "noCreateActivities": "Nenhuma atividade elegível nesta categoria.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Escolha uma especialização para usar o Localizador de Masmorras.",
       "leaderNote": "Somente o líder do grupo pode colocar o grupo na fila.",
       "chooseActivities": "Escolher atividades",

@@ -6,11 +6,18 @@
 // (tests/architecture.test.ts), driven directly by
 // tests/dungeon_finder_create_gate.test.ts.
 //
+// A listing only needs the activity's minLevel (src/sim/social/finder_level_band.ts
+// finderListingLevelEligible, the same rule the sim enforces): a player above an
+// activity's maxLevel may still list it, and the option says so (overLevelCap)
+// so the form can warn that a member that far above the enemies turns off kill
+// experience for the group. Quick Match keeps the strict band elsewhere.
+//
 // The caller passes the RELEASED activity list (FINDER_ACTIVITIES), so an
 // unreleased activity (the Smith's Heart while SMITH_HEART_PLAYABLE is false)
 // is never offered, never locked and never named as a level target.
 
 import type { FinderActivity } from '../sim/content/dungeon_finder';
+import { finderListingLevelEligible } from '../sim/social/finder_level_band';
 import type { DungeonDifficulty } from '../sim/types';
 
 /** Why the board shows a notice in place of the Create Group button, in
@@ -31,7 +38,14 @@ export interface FinderCreateOptionView {
   difficulty: DungeonDifficulty;
 }
 
-/** An activity the create form lists, disabled, with the levels it needs. */
+/** An activity my group can list now. `overLevelCap` is set when I am above
+ *  its maxLevel (the form's anti-boost hint, naming `maxLevel`). */
+export interface FinderCreateAvailableOptionView extends FinderCreateOptionView {
+  maxLevel: number;
+  overLevelCap: boolean;
+}
+
+/** An activity the create form lists, disabled, with the level it needs. */
 export interface FinderCreateLockedOptionView extends FinderCreateOptionView {
   minLevel: number;
   maxLevel: number;
@@ -47,7 +61,7 @@ export interface FinderCreateGateInput {
 }
 
 function fitsLevel(activity: FinderActivity, level: number): boolean {
-  return level >= activity.minLevel && level <= activity.maxLevel;
+  return finderListingLevelEligible(activity, level);
 }
 
 // The kinds the create form offers (its Dungeons / Raids picker).
@@ -60,19 +74,20 @@ function option(activity: FinderActivity): FinderCreateOptionView {
 }
 
 /** Every activity my group could list right now: a kind the create form
- *  offers, my level fits its band, and the group still has a free seat. */
+ *  offers, my level is at least its minLevel, and the group still has a free
+ *  seat. */
 export function finderCreateOptions(
   activities: readonly FinderActivity[],
   level: number,
   partySize: number,
-): FinderCreateOptionView[] {
+): FinderCreateAvailableOptionView[] {
   return activities
     .filter((a) => creatable(a) && fitsLevel(a, level) && partySize < a.size)
-    .map(option);
+    .map((a) => ({ ...option(a), maxLevel: a.maxLevel, overLevelCap: level > a.maxLevel }));
 }
 
 /** The create form's level-locked rows: activities my group has room for
- *  but my level falls outside of. Shown disabled with their level band. */
+ *  but my level has not reached yet. Shown disabled with their minLevel. */
 export function finderCreateLockedOptions(
   activities: readonly FinderActivity[],
   level: number,

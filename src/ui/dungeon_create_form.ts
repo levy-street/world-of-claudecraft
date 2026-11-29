@@ -5,15 +5,21 @@ import {
   finderActivity,
 } from '../sim/content/dungeon_finder';
 import type { Role } from '../sim/content/talents';
+import { ANTI_BOOST_LEVEL_GAP } from '../sim/progression/anti_boost_xp';
 import { compatibleFinderRoles } from '../sim/social/dungeon_finder';
+import { finderListingLevelEligible } from '../sim/social/finder_level_band';
 import type { IWorld } from '../world_api';
-import { activityLevelsLabel, groupedActivityOptionsHtml } from './dungeon_activity_chrome';
+import { groupedActivityOptionsHtml } from './dungeon_activity_chrome';
 import { boardTagLabel } from './dungeon_board_chrome';
 import type { FinderBoardPanelView, FinderQueuePanelView } from './dungeon_finder_view';
 import { partyRolesHtml } from './dungeon_listing_edit_chrome';
 import { esc } from './esc';
-import { t } from './i18n';
+import { formatNumber, t } from './i18n';
 import { svgIcon } from './ui_icons';
+
+function levelText(level: number): string {
+  return formatNumber(level, { maximumFractionDigits: 0 });
+}
 
 export interface GroupDraft {
   kind: 'dungeon' | 'raid';
@@ -35,7 +41,11 @@ export function createFormState(
   const lockedOptions = (b.createLocked ?? []).filter(
     (o) => finderActivity(o.id)?.kind === draft.kind,
   );
-  const activity = options.find((o) => o.id === draft.activity)?.id ?? options[0]?.id ?? null;
+  const picked = options.find((o) => o.id === draft.activity) ?? options[0] ?? null;
+  const activity = picked?.id ?? null;
+  // Above the picked activity's level range: the form warns that kill XP
+  // stops (src/sim/progression/anti_boost_xp.ts), it never blocks the listing.
+  const overLevelCap = picked?.overLevelCap ? picked.maxLevel : null;
   const preferred = q.roles.filter((r) => r.selected && r.eligible);
   const role =
     draft.role === null
@@ -50,6 +60,7 @@ export function createFormState(
     options,
     lockedOptions,
     activity,
+    overLevelCap,
     role,
     locked,
     guildOnly: draft.guildOnly && b.guild !== '',
@@ -77,8 +88,7 @@ export function publishGroupDraft(
     !role ||
     (party && party.leader !== world.playerId) ||
     (party?.members.length ?? 1) >= activity.size ||
-    world.player.level < activity.minLevel ||
-    world.player.level > activity.maxLevel ||
+    !finderListingLevelEligible(activity, world.player.level) ||
     !compatibleFinderRoles(world.cfg.playerClass, world.player.level, world.talentRole).includes(
       role,
     )
@@ -115,7 +125,7 @@ export function createGroupFormHtml(
         difficulty: o.difficulty,
         checked: false,
         disabled: true,
-        levelNote: activityLevelsLabel(o.minLevel, o.maxLevel),
+        levelNote: t('hudChrome.finder.levelMinimum', { level: levelText(o.minLevel) }),
       })),
     ].sort((a, b) => catalogueOrder(a.id) - catalogueOrder(b.id)),
     'create',
@@ -133,5 +143,5 @@ export function createGroupFormHtml(
     )
     .join('');
   const guild = `<section class="df-create-guild"><label class="df-guild-toggle"><input type="checkbox" data-create-guild${state.guildOnly ? ' checked' : ''}${b.guild ? '' : ' disabled'}><span>${esc(t('hudChrome.finder.guildPartyToggle'))}</span></label><p class="df-note">${esc(b.guild ? t('hudChrome.finder.guildPartyHint', { guild: b.guild }) : t('hudChrome.finder.guildPartyNeedsGuild'))}</p></section>`;
-  return `<div class="df-create ui-card"><div class="df-create-heading"><label class="df-create-filter"><span>${esc(t('hudChrome.finder.activity'))}</span><select class="ui-input" data-create-kind><option value="dungeon"${draft.kind === 'dungeon' ? ' selected' : ''}>${esc(t('hudChrome.adventureGuide.dungeons'))}</option><option value="raid"${draft.kind === 'raid' ? ' selected' : ''}>${esc(t('hudChrome.adventureGuide.raids'))}</option></select></label><div class="df-create-actions"><button type="button" class="df-create-cancel ui-btn" data-cancel-create>${esc(t('hudChrome.finder.cancelCreate'))}</button><button type="button" class="btn df-create-btn ui-btn ui-btn--gold" data-act="create"${state.canPublish ? '' : ' disabled'}>${esc(t('hudChrome.finder.publish'))}</button></div></div><section class="df-create-role-section"><div class="df-sub" id="df-create-role-label">${esc(t('hudChrome.finder.yourRole'))}</div><div class="df-create-roles" role="group" aria-labelledby="df-create-role-label">${roles}</div>${state.locked ? `<p class="df-note">${esc(t('hudChrome.finder.createQueueLocked'))}</p>` : ''}</section>${guild}${partyRolesHtml(b.partyMembers, (pid) => draft.partyRoles.get(pid) ?? null)}${state.options.length ? '' : `<p class="df-note">${esc(t('hudChrome.finder.noCreateActivities'))}</p>`}<div class="df-options df-activity-options" role="radiogroup" aria-label="${esc(t('hudChrome.finder.activity'))}">${options}</div><div class="df-create-tags">${tags}</div></div>`;
+  return `<div class="df-create ui-card"><div class="df-create-heading"><label class="df-create-filter"><span>${esc(t('hudChrome.finder.activity'))}</span><select class="ui-input" data-create-kind><option value="dungeon"${draft.kind === 'dungeon' ? ' selected' : ''}>${esc(t('hudChrome.adventureGuide.dungeons'))}</option><option value="raid"${draft.kind === 'raid' ? ' selected' : ''}>${esc(t('hudChrome.adventureGuide.raids'))}</option></select></label><div class="df-create-actions"><button type="button" class="df-create-cancel ui-btn" data-cancel-create>${esc(t('hudChrome.finder.cancelCreate'))}</button><button type="button" class="btn df-create-btn ui-btn ui-btn--gold" data-act="create"${state.canPublish ? '' : ' disabled'}>${esc(t('hudChrome.finder.publish'))}</button></div></div><section class="df-create-role-section"><div class="df-sub" id="df-create-role-label">${esc(t('hudChrome.finder.yourRole'))}</div><div class="df-create-roles" role="group" aria-labelledby="df-create-role-label">${roles}</div>${state.locked ? `<p class="df-note">${esc(t('hudChrome.finder.createQueueLocked'))}</p>` : ''}</section>${guild}${partyRolesHtml(b.partyMembers, (pid) => draft.partyRoles.get(pid) ?? null)}${state.options.length ? '' : `<p class="df-note">${esc(t('hudChrome.finder.noCreateActivities'))}</p>`}${state.overLevelCap === null ? '' : `<p class="df-note df-create-over-level">${esc(t('hudChrome.finder.createOverLevelHint', { max: levelText(state.overLevelCap), gap: levelText(ANTI_BOOST_LEVEL_GAP + 1) }))}</p>`}<div class="df-options df-activity-options" role="radiogroup" aria-label="${esc(t('hudChrome.finder.activity'))}">${options}</div><div class="df-create-tags">${tags}</div></div>`;
 }

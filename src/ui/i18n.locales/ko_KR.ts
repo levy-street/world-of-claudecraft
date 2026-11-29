@@ -905,6 +905,11 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.yourRole': '내 역할',
   'hudChrome.finder.createQueueLocked': '공개하기 전에 매칭 대기열에서 나가세요.',
   'hudChrome.finder.noCreateActivities': '이 분류에는 참가 가능한 활동이 없습니다.',
+  'hudChrome.finder.levelMinimum': '레벨 {level} 이상 필요',
+  'hudChrome.finder.createOverLevelHint':
+    '이 활동의 레벨 범위(최대 {max})보다 레벨이 높습니다. 파티에서 레벨이 가장 높은 구성원보다 {gap}레벨 이상 낮은 적을 처치하면 파티의 누구도 경험치를 얻지 못합니다.',
+  'hudChrome.antiBoost.noKillXp':
+    '파티원 중 한 명이 이 적들보다 {levels}레벨 이상 높아서 여기서 처치해도 경험치를 얻지 못합니다.',
   'hudChrome.finder.showGuide': '공략 보기',
   'hudChrome.finder.hideGuide': '공략 숨기기',
   'hudChrome.finder.levelUnavailable': '참가 가능 레벨 범위 밖',

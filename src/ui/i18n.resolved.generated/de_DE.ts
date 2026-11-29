@@ -2232,6 +2232,9 @@ export const de_DE: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Übungspuppe",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const de_DE: EnTranslations = {
       "yourRole": "Deine Rolle",
       "createQueueLocked": "Verlasse vor dem Veröffentlichen die automatische Gruppensuche.",
       "noCreateActivities": "Keine geeigneten Aktivitäten in dieser Kategorie.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Wahle eine Spezialisierung, um den Instanzfinder zu nutzen.",
       "leaderNote": "Nur dein Gruppenanfuhrer kann die Gruppe einreihen.",
       "chooseActivities": "Aktivitaten wahlen",

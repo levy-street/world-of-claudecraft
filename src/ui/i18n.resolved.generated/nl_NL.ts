@@ -2232,6 +2232,9 @@ export const nl_NL: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Oefenpop",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const nl_NL: EnTranslations = {
       "yourRole": "Jouw rol",
       "createQueueLocked": "Verlaat de groepszoeker voordat je publiceert.",
       "noCreateActivities": "Geen geschikte activiteiten in deze categorie.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Kies een specialisatie om de Kerkerzoekmachine te gebruiken.",
       "leaderNote": "Alleen je groepsleider kan de groep in de wachtrij plaatsen.",
       "chooseActivities": "Kies activiteiten",

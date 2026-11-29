@@ -2232,6 +2232,9 @@ export const ko_KR: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (영웅)",
       "bossSavedNoLoot": "이번 주에 이미 이 우두머리를 처치했으므로 당신을 위한 전리품이 없습니다."
     },
+    "antiBoost": {
+      "noKillXp": "파티원 중 한 명이 이 적들보다 {levels}레벨 이상 높아서 여기서 처치해도 경험치를 얻지 못합니다."
+    },
     "practiceDps": {
       "title": "훈련용 허수아비",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const ko_KR: EnTranslations = {
       "yourRole": "내 역할",
       "createQueueLocked": "공개하기 전에 매칭 대기열에서 나가세요.",
       "noCreateActivities": "이 분류에는 참가 가능한 활동이 없습니다.",
+      "levelMinimum": "레벨 {level} 이상 필요",
+      "createOverLevelHint": "이 활동의 레벨 범위(최대 {max})보다 레벨이 높습니다. 파티에서 레벨이 가장 높은 구성원보다 {gap}레벨 이상 낮은 적을 처치하면 파티의 누구도 경험치를 얻지 못합니다.",
       "needsSpec": "던전 찾기를 사용하려면 전문화를 선택하세요.",
       "leaderNote": "파티장만 파티를 대기열에 등록할 수 있습니다.",
       "chooseActivities": "콘텐츠 선택",

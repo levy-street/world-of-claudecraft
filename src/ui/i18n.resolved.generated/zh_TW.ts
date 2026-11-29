@@ -2232,6 +2232,9 @@ export const zh_TW: EnTranslations = {
       "bossNameHeroic": "{raid}:{boss}(英雄難度)",
       "bossSavedNoLoot": "你本週已擊敗過這個首領，它不會再為你掉落戰利品。"
     },
+    "antiBoost": {
+      "noKillXp": "有隊員比這些敵人高出{levels}級或更多，因此在這裡擊殺不會獲得經驗。"
+    },
     "practiceDps": {
       "title": "訓練假人",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const zh_TW: EnTranslations = {
       "yourRole": "你的職責",
       "createQueueLocked": "發布前請先退出配對。",
       "noCreateActivities": "此類別沒有符合條件的活動。",
+      "levelMinimum": "需要等級{level}",
+      "createOverLevelHint": "你的等級高於此活動的等級範圍（最高{max}級）。比隊伍中最高等級成員低{gap}級或更多的敵人，擊殺後隊伍中任何人都得不到經驗。",
       "needsSpec": "選擇一個專精才能使用地城搜尋器。",
       "leaderNote": "只有隊長才能為隊伍排隊。",
       "chooseActivities": "選擇活動",

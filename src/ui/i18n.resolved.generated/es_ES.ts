@@ -2232,6 +2232,9 @@ export const es_ES: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Muñeco de prácticas",
       "liveDps": "DPS: {value}",
@@ -7165,6 +7168,8 @@ export const es_ES: EnTranslations = {
       "yourRole": "Tu función",
       "createQueueLocked": "Sal del emparejamiento antes de publicar.",
       "noCreateActivities": "No hay actividades aptas en esta categoría.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Elige una especializacion para usar el Buscador de Mazmorras.",
       "leaderNote": "Solo el lider del grupo puede poner al grupo completo en cola.",
       "chooseActivities": "Elige actividades",

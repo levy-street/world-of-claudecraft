@@ -35,9 +35,35 @@ encounters already count for the boss kill tally and its per-boss lockout. It lo
 the weekly raid reset, so the window names a partly saved run's count ("Bosses saved this week")
 and reads it as locked only once every boss is saved.
 
-Eligibility is strict inside the finder. Every member of a queued partial group, every listing
-member, and every applicant must be eligible for the selected activity. This prevents finder-made
-boost groups. Existing manually created groups and physical dungeon entry rules remain unchanged.
+Automatic matchmaking (Quick Match) keeps the strict band: every member of a queued partial group
+must sit between the activity's minimum and maximum level. Premade listings only need the minimum:
+a leader, a listing member, or an applicant above an activity's maximum level may still list it,
+apply, and be accepted (`finderListingLevelEligible`, `src/sim/social/finder_level_band.ts`; Quick
+Match reads `finderLevelEligible` from the same leaf). Raids and heroics open at level 20, the cap,
+so their rule does not change. Existing manually created groups and physical dungeon entry rules
+remain unchanged.
+
+What stops a premade listing from becoming a boost group is the anti-boost kill XP rule inside the
+instance, not the board (`src/sim/progression/anti_boost_xp.ts`, pinned by
+`tests/anti_boost_xp.test.ts`):
+
+- It applies to every instance: party dungeons and raids on every difficulty, and delve runs. The
+  open world is never affected.
+- At each mob death it reads the players sharing the kill (every party member inside the same
+  instance claim, or near the mob; members elsewhere do not count). With two or more of them, if
+  the highest is more than `ANTI_BOOST_LEVEL_GAP` (4) levels above the mob, that is 5 or more,
+  nobody in the group earns kill XP from it. A gap of 4 or less pays the classic amount.
+- A player alone in an instance boosts nobody and keeps the classic level-difference XP.
+- Quest credit, quest reward XP, loot, reputation, deed credit, and Heroic marks are unaffected.
+- The first suppressed kill of a run sends each affected member one system line ("A group member
+  is 5 or more levels above these enemies, so kills here give no experience."); a new claim of
+  the instance is a new run.
+- The gap models WoW Forever's 15 November 2026 hotfix (a member 12 levels above a dungeon mob, on
+  a level 60 cap, zeroes its kill XP for the group), scaled to our level 20 cap: 12 of 60 is a
+  fifth, and a fifth of 20 is 4, so the rule fires at more than 4.
+
+The create form shows a leader above the picked activity's maximum level a one-line warning that
+enemies 5 or more levels below the group's highest member give no kill experience to anyone.
 
 ### Roles
 
@@ -113,8 +139,8 @@ boost groups. Existing manually created groups and physical dungeon entry rules 
   never changes the member's own role selection.
 - The leader can switch a published listing to the same content's other difficulty (the
   `difficulty` configure kind). The switch keeps the listing and its applicants, refuses when a
-  member is outside the new level band, and releases any pending applicant outside it with a
-  notice. A running expedition's listing keeps its instance difficulty.
+  member is below the new difficulty's minimum level, and releases any pending applicant below it
+  with a notice. A running expedition's listing keeps its instance difficulty.
 
 ### Travel and entry
 
@@ -129,7 +155,7 @@ Finder presentation must come from explicit declarative metadata, not name or sp
 Each activity record identifies:
 
 - Dungeon id and supported difficulty.
-- Strict finder level range.
+- Finder level range (strict for Quick Match; the minimum only for premade listings).
 - Group size and required role counts.
 - Entrance zone and map position.
 - Short localized summary and structured activity type.
@@ -208,7 +234,10 @@ money, and counts use locale-aware formatters.
 
 ### Pure and simulation tests
 
-- Activity level boundaries, including every minimum and maximum.
+- Activity level boundaries, including every minimum and maximum (Quick Match), and the
+  minimum-only rule for listings, applications, and acceptance.
+- The anti-boost kill XP rule: gap 4 pays, gap 5 pays nobody, the highest member decides, a solo
+  player is exempt, quest credit unaffected, one notice per run.
 - Class role compatibility independent of level or active specialization; unsupported roles rejected.
 - Exact 1/1/3 and 2/2/6 role assignment, multi-role selection, and impossible compositions.
 - FIFO deterministic activity intersection and partial-party preservation.

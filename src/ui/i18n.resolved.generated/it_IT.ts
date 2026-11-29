@@ -2232,6 +2232,9 @@ export const it_IT: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Manichino da pratica",
       "liveDps": "DPS: {value}",
@@ -7165,6 +7168,8 @@ export const it_IT: EnTranslations = {
       "yourRole": "Il tuo ruolo",
       "createQueueLocked": "Esci dalla ricerca automatica prima di pubblicare.",
       "noCreateActivities": "Nessuna attività idonea in questa categoria.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Scegli una specializzazione per usare il Cercatore di Dungeon.",
       "leaderNote": "Solo il capo gruppo puo mettere il gruppo in coda.",
       "chooseActivities": "Scegli le attivita",

@@ -2232,6 +2232,9 @@ export const en_CA: EnTranslations = {
       "bossNameHeroic": "{raid}: {boss} (Heroic)",
       "bossSavedNoLoot": "You have already defeated this boss this week, so it holds no loot for you."
     },
+    "antiBoost": {
+      "noKillXp": "A group member is {levels} or more levels above these enemies, so kills here give no experience."
+    },
     "practiceDps": {
       "title": "Practice Dummy",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const en_CA: EnTranslations = {
       "yourRole": "Your role",
       "createQueueLocked": "Leave matchmaking before publishing.",
       "noCreateActivities": "No eligible activities in this category.",
+      "levelMinimum": "Requires level {level}",
+      "createOverLevelHint": "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
       "needsSpec": "Choose a specialization to use the Dungeon Finder.",
       "leaderNote": "Only your party leader can queue the group.",
       "chooseActivities": "Choose activities",

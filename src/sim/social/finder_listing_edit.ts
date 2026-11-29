@@ -11,7 +11,7 @@ import {
 } from '../content/dungeon_finder';
 import type { Role } from '../content/talents';
 import type { SimContext } from '../sim_context';
-import { finderLevelEligible } from './finder_recruitment';
+import { finderListingLevelEligible } from './finder_level_band';
 
 export interface FinderPartyRole {
   pid: number;
@@ -74,7 +74,7 @@ export function planFinderDifficulty(
     return null;
   }
   for (const memberPid of members) {
-    if (!finderLevelEligible(target, ctx.entities.get(memberPid)?.level ?? 0)) {
+    if (!finderListingLevelEligible(target, ctx.entities.get(memberPid)?.level ?? 0)) {
       memberBlocksError(leaderPid, memberPid);
       return null;
     }

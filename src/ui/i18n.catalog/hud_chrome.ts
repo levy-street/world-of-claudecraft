@@ -2064,6 +2064,14 @@ export const hudChromeStrings = {
     // boss this week: the boss still falls, it just pays them nothing.
     bossSavedNoLoot: 'You have already defeated this boss this week, so it holds no loot for you.',
   },
+  // The anti-boost kill XP rule (src/sim/progression/anti_boost_xp.ts): the
+  // sim's once-per-run line when a group member 5 or more levels above an
+  // instance mob turns off kill experience ({levels} = that gap). Wordy (M16):
+  // non-Latin fills in the overlays.
+  antiBoost: {
+    noKillXp:
+      'A group member is {levels} or more levels above these enemies, so kills here give no experience.',
+  },
   // The practice DPS tracker (src/ui/hud/practice/): the compact readout that
   // appears while the player targets or hits a training dummy. It reads the
   // Damage Meters' own encounter ledger, so its numbers are the meters' numbers
@@ -10083,6 +10091,16 @@ export const hudChromeStrings = {
     yourRole: 'Your role',
     createQueueLocked: 'Leave matchmaking before publishing.',
     noCreateActivities: 'No eligible activities in this category.',
+    // A create-form row the leader's level has not reached ({level} = its
+    // minLevel). A listing has no level cap, so only the minimum is named.
+    // Wordy (M16): non-Latin fills in the overlays.
+    levelMinimum: 'Requires level {level}',
+    // Create-form hint when the leader is above the picked activity's maxLevel
+    // ({max}); {gap} = the anti-boost gap that zeroes kill XP inside an
+    // instance (src/sim/progression/anti_boost_xp.ts, gap 4 + 1 = 5).
+    // Wordy (M16): non-Latin fills in the overlays.
+    createOverLevelHint:
+      "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
     needsSpec: 'Choose a specialization to use the Dungeon Finder.',
     leaderNote: 'Only your party leader can queue the group.',
     chooseActivities: 'Choose activities',

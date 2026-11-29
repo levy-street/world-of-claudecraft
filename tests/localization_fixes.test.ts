@@ -1245,6 +1245,8 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/combat/trinkets.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/talents.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/xp.ts'), 'utf8'),
+    // The anti-boost kill XP notice (progression/anti_boost_xp.ts).
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/anti_boost_xp.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/mob/mob_swing.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/mob/lifecycle.ts'), 'utf8'),
     // M5 -> src/sim/mob/boss_mechanics.ts (the boss support kit: "calls for aid!",
@@ -1810,6 +1812,7 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
       'finder_advert.ts',
       'finder_applications.ts',
       'finder_guild.ts',
+      'finder_level_band.ts',
       'finder_listing_edit.ts',
       'finder_recruitment.ts',
       'map_objective_bots.ts',

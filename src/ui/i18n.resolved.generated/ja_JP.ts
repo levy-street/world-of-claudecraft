@@ -2232,6 +2232,9 @@ export const ja_JP: EnTranslations = {
       "bossNameHeroic": "{raid}:{boss}(ヒロイック)",
       "bossSavedNoLoot": "今週はすでにこのボスを倒しているため、あなたへの戦利品はありません。"
     },
+    "antiBoost": {
+      "noKillXp": "グループメンバーの誰かがこの敵より{levels}レベル以上高いため、ここで倒しても経験値は得られません。"
+    },
     "practiceDps": {
       "title": "練習用ダミー",
       "liveDps": "{value} DPS",
@@ -7165,6 +7168,8 @@ export const ja_JP: EnTranslations = {
       "yourRole": "自分の役割",
       "createQueueLocked": "公開する前にマッチング待機列から抜けてください。",
       "noCreateActivities": "このカテゴリには参加条件を満たすコンテンツがありません。",
+      "levelMinimum": "レベル{level}以上が必要",
+      "createOverLevelHint": "あなたはこのコンテンツのレベル範囲（最大{max}）を超えています。グループ内で最もレベルの高いメンバーより{gap}レベル以上低い敵を倒しても、グループの誰にも経験値が入りません。",
       "needsSpec": "ダンジョンファインダーを使うには特性を選択してください。",
       "leaderNote": "キューに入れられるのはパーティリーダーだけです。",
       "chooseActivities": "コンテンツを選択",

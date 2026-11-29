@@ -5,9 +5,10 @@ import type { Role } from '../content/talents';
 import type { SimContext } from '../sim_context';
 import { type ExpeditionDetails, validExpeditionDetails } from './expedition_social';
 
-export function finderLevelEligible(activity: FinderActivity, level: number): boolean {
-  return level >= activity.minLevel && level <= activity.maxLevel;
-}
+import { finderListingLevelEligible } from './finder_level_band';
+
+// The level rules live in their own leaf (Quick Match strict, listings min-only).
+export { finderLevelEligible, finderListingLevelEligible } from './finder_level_band';
 
 interface ListingAdmission {
   hasListing: (pid: number) => boolean;
@@ -40,7 +41,7 @@ export function planFinderListing(
     return null;
   }
   for (const memberPid of members) {
-    if (!finderLevelEligible(activity, ctx.entities.get(memberPid)?.level ?? 0)) {
+    if (!finderListingLevelEligible(activity, ctx.entities.get(memberPid)?.level ?? 0)) {
       admission.memberBlocksError(pid, memberPid);
       return null;
     }
