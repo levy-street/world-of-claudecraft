@@ -35,13 +35,16 @@ page.on('pageerror', (e) => console.log('PAGEERROR:', e.message));
 page.on('console', (m) => {
   if (m.type() === 'error') console.log('CONSOLE:', m.text().slice(0, 300));
 });
-await page.evaluateOnNewDocument(() => {
-  try {
-    localStorage.setItem('woc_settings', JSON.stringify({ graphicsPreset: 4 }));
-  } catch {
-    /* ignore */
-  }
-});
+await page.evaluateOnNewDocument(
+  (preset) => {
+    try {
+      localStorage.setItem('woc_settings', JSON.stringify({ graphicsPreset: preset }));
+    } catch {
+      /* ignore */
+    }
+  },
+  Number(process.env.SHOT_PRESET ?? 4),
+);
 await page.goto(URL, { waitUntil: 'networkidle0', timeout: 180000 });
 const booted = await enterOfflineGame(page, {
   charClass: 'warrior',

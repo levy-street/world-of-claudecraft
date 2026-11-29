@@ -16,7 +16,11 @@
 // Env: SHOT_URL (http://127.0.0.1:5195/), SHOT_W / SHOT_H (1920x1080),
 // SHOT_PRESET (4), SHOT_KILL (0), SHOT_SETTLE (16000: the arrival plays out
 // first), SHOT_BEATS (comma list of scene seconds for the stills),
-// SHOT_VIDEO (1), SHOT_SECONDS (25.95: the scene to its hand-back, never the HUD after).
+// SHOT_VIDEO (1), SHOT_SECONDS (30.5: the scene to the end of its fade back
+// in), SHOT_BOSS_AT ("dx,dz": move the boss that far off the Anvil's centre
+// before the kill, to prove the framing holds anywhere), SHOT_AUDIO (1: the
+// game's own WebAudio (its SFX) recorded in the page and laid under the
+// voice clips).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -32,7 +36,9 @@ const H = Number(process.env.SHOT_H ?? 1080);
 const PRESET = Number(process.env.SHOT_PRESET ?? 4);
 const KILL = process.env.SHOT_KILL === '1';
 const VIDEO = process.env.SHOT_VIDEO !== '0';
-const SECONDS = Number(process.env.SHOT_SECONDS ?? 25.95);
+const SECONDS = Number(process.env.SHOT_SECONDS ?? 30.5);
+const AUDIO = process.env.SHOT_AUDIO !== '0';
+const BOSS_AT = (process.env.SHOT_BOSS_AT ?? '0,0').split(',').map(Number);
 const BEATS = (process.env.SHOT_BEATS ?? '1.2,3.6,8.5,13.5,18.2,20.4,23.8').split(',').map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -54,7 +60,12 @@ const VOICE = [
 const browser = await puppeteer.launch({
   executablePath: BROWSER_PATH,
   headless: 'new',
-  args: [`--window-size=${W},${H}`, '--use-angle=d3d11', '--ignore-gpu-blocklist'],
+  args: [
+    `--window-size=${W},${H}`,
+    '--use-angle=d3d11',
+    '--ignore-gpu-blocklist',
+    '--autoplay-policy=no-user-gesture-required',
+  ],
   defaultViewport: { width: W, height: H },
   protocolTimeout: 240000,
 });
@@ -64,6 +75,57 @@ try {
   page.on('console', (m) => {
     if (m.type() === 'error' || /THREE\.|shader|WebGL/i.test(m.text()))
       console.log('CONSOLE:', m.type(), m.text().slice(0, 400));
+  });
+  // The game's own sound: every WebAudio graph that reaches a speaker is
+  // teed into a recorder stream (the page's SFX; the voices are HTMLAudio and
+  // are laid in from their clips below).
+  await page.evaluateOnNewDocument(() => {
+    const streams = new Set();
+    window.__recStreams = streams;
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (dest, ...rest) {
+      const out = connect.call(this, dest, ...rest);
+      try {
+        if (dest instanceof AudioDestinationNode) {
+          const ctx = dest.context;
+          if (!ctx.__rec) {
+            ctx.__rec = ctx.createMediaStreamDestination();
+            streams.add(ctx.__rec.stream);
+          }
+          connect.call(this, ctx.__rec);
+        }
+      } catch {
+        /* a node that cannot tee keeps its own route */
+      }
+      return out;
+    };
+    window.__startRec = () => {
+      window.__recs = [];
+      for (const st of streams) {
+        const r = new MediaRecorder(st, { mimeType: 'audio/webm;codecs=opus' });
+        const chunks = [];
+        r.ondataavailable = (e) => chunks.push(e.data);
+        r.start(250);
+        window.__recs.push({ r, chunks });
+      }
+      return Date.now() / 1000;
+    };
+    window.__stopRec = async () => {
+      const out = [];
+      for (const { r, chunks } of window.__recs ?? []) {
+        await new Promise((res) => {
+          r.onstop = res;
+          r.stop();
+        });
+        const buf = await new Blob(chunks, { type: 'audio/webm' }).arrayBuffer();
+        let bin = '';
+        const bytes = new Uint8Array(buf);
+        for (let i = 0; i < bytes.length; i += 0x8000)
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        out.push(btoa(bin));
+      }
+      return out;
+    };
   });
   await page.evaluateOnNewDocument((preset) => {
     try {
@@ -212,6 +274,24 @@ try {
     },
     [BOSS.x, BOSS.z],
   );
+  if (BOSS_AT[0] !== 0 || BOSS_AT[1] !== 0) {
+    // Somewhere else on the Anvil: the boss (and the viewer beside it) moved
+    // off the centre before the kill.
+    await page.evaluate(([dx, dz]) => {
+      const w = window.__game.world;
+      const boss = [...w.entities.values()].find(
+        (e) => e.templateId === 'heart_masterless_strength',
+      );
+      if (!boss) return;
+      const g = w.ctx.groundPos(boss.pos.x + dx, boss.pos.z + dz);
+      boss.pos = { ...g };
+      boss.prevPos = { ...g };
+      w.ctx.rebucket(boss);
+    }, BOSS_AT);
+    await sleep(1500);
+  }
+  let recAt = 0;
+  if (AUDIO) recAt = await page.evaluate(() => window.__startRec());
   t0 = Date.now() / 1000;
   await chat(KILL ? '/dev heart kill final' : '/dev heart cinematic', 0);
   // The stills on their beats.
@@ -225,6 +305,15 @@ try {
   const rest = t0 * 1000 + SECONDS * 1000 - Date.now();
   if (rest > 0) await sleep(rest);
   if (VIDEO) await cdp.send('Page.stopScreencast');
+  const recs = AUDIO ? await page.evaluate(() => window.__stopRec()) : [];
+  const recFiles = recs
+    .map((b64, i) => {
+      const f = path.join(OUT, `game_audio_${i}.webm`);
+      fs.writeFileSync(f, Buffer.from(b64, 'base64'));
+      return f;
+    })
+    .filter((f) => fs.statSync(f).size > 2000);
+  console.log('AUDIO', recFiles.length, 'streams');
   console.log('frames', frames.length);
   if (VIDEO && frames.length > 1) {
     try {
@@ -243,7 +332,16 @@ try {
       const delays = VOICE.map(
         (v, i) => `[${i + 1}:a]adelay=${Math.round((v.at - lead) * 1000)}:all=1[a${i}]`,
       );
-      const mix = `${delays.join(';')};${VOICE.map((_, i) => `[a${i}]`).join('')}amix=inputs=${VOICE.length}:normalize=0[aout]`;
+      // The recorded game audio: sample tau of a recording is wall time
+      // recAt + tau, video time recAt + tau - t0 - lead.
+      const skip = Math.max(0, t0 + lead - recAt);
+      const games = recFiles.map(
+        (_, i) =>
+          `[${VOICE.length + 1 + i}:a]atrim=start=${skip.toFixed(3)},asetpts=PTS-STARTPTS[g${i}]`,
+      );
+      const inputs = [...VOICE.map((_, i) => `[a${i}]`), ...recFiles.map((_, i) => `[g${i}]`)];
+      const mix = `${[...delays, ...games].join(';')};${inputs.join('')}amix=inputs=${inputs.length}:normalize=0[aout]`;
+      voice.push(...recFiles.flatMap((f) => ['-i', f]));
       execFileSync(ffmpeg, [
         '-y',
         '-f',
