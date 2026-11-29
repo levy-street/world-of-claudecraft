@@ -4535,6 +4535,8 @@ export const nl_NL: EnTranslations = {
       "factDamagePhysical": "{min} to {max} Physical damage",
       "factDamageShadow": "{min} to {max} Shadow damage",
       "factEvery": "Every {seconds} sec",
+      "heroicNormalValue": "{tier}: {value}",
+      "heroicNormalAside": "({tier}: {value})",
       "progressLabel": "Your progress on this boss",
       "killsLabel": "Your kills",
       "killsCell": "{difficulty} kills: {count}",

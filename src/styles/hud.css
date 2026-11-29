@@ -14449,6 +14449,57 @@
     height: 13px;
     color: var(--color-aj-accent);
   }
+  /* On the Heroic tab, a number that moved from Normal reads in the Heroic
+     crest's forge fire (bold on a faint fire wash, a fire underline), the same
+     colour as its Changed on Heroic mark, so the mark points at what moved.
+     The Normal value is the hover title and an aside right after the number:
+     read aloud everywhere, shown in the opened ability's full text and in the
+     hover card, hidden (still read) on the clamped row line and the fact
+     chips, where the title carries it. */
+  #adventure-journal-window .aj-heroic-value,
+  #tooltip .aj-heroic-value {
+    padding: 0 3px;
+    border-radius: 4px;
+    background: var(--color-aj-tier-heroic-wash);
+    box-shadow: inset 0 -1px 0 var(--color-aj-tier-heroic-mid);
+    color: var(--color-aj-tier-heroic);
+    font-weight: 700;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  #adventure-journal-window .aj-heroic-value {
+    cursor: help;
+  }
+  #adventure-journal-window .aj-heroic-was {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #adventure-journal-window .aj-ab-detail > p .aj-heroic-was {
+    position: static;
+    overflow: visible;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+    white-space: normal;
+    color: var(--color-aj-mute);
+  }
+  #tooltip .aj-heroic-was {
+    color: var(--color-aj-mute);
+  }
+  /* The mark itself wears the Heroic fire, like the numbers it points at. */
+  #adventure-journal-window .rbg-mark-heroicChanged {
+    border-color: var(--color-aj-tier-heroic-mid);
+    background: var(--color-aj-tier-heroic-wash);
+    color: var(--color-aj-tier-heroic);
+  }
 
   /* Overview: the encounter beside its 3D model, the Heroic callout, Strategy
      by role and the key choices */

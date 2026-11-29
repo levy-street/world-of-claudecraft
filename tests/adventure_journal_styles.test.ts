@@ -546,6 +546,44 @@ describe('Adventure Journal styles', () => {
     expect(tokensCss).not.toContain('--tex-aj-');
   });
 
+  it('lights a moved Heroic number in the Heroic fire, readable, with its mark to match', () => {
+    const lit = rule(
+      desktopCss,
+      '#adventure-journal-window .aj-heroic-value,\n  #tooltip .aj-heroic-value',
+    );
+    expect(lit).toContain('color: var(--color-aj-tier-heroic)');
+    expect(lit).toContain('var(--color-aj-tier-heroic-wash)');
+    expect(lit).toMatch(/font-weight:\s*700/);
+    const mark = rule(desktopCss, '#adventure-journal-window .rbg-mark-heroicChanged');
+    expect(mark).toContain('color: var(--color-aj-tier-heroic)');
+    // The ink keeps 4.5:1 over its own wash laid on any panel it sits on.
+    const wash = tokensCss.match(/--color-aj-tier-heroic-wash:\s*(#[0-9a-f]{8})/i)?.[1] ?? '';
+    expect(wash).toMatch(/^#[0-9a-f]{8}$/i);
+    const alpha = Number.parseInt(wash.slice(7), 16) / 255;
+    for (const ground of ['--color-aj-panel', '--color-aj-panel-hover', '--color-aj-well']) {
+      const base = token(ground);
+      const mixed = `#${[1, 3, 5]
+        .map((i) =>
+          Math.round(
+            alpha * Number.parseInt(wash.slice(i, i + 2), 16) +
+              (1 - alpha) * Number.parseInt(base.slice(i, i + 2), 16),
+          )
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')}`;
+      expect(contrast(token('--color-aj-tier-heroic'), mixed), ground).toBeGreaterThanOrEqual(4.5);
+    }
+    // The Normal value aside: hidden but read aloud on a row, shown in the
+    // opened ability's full text.
+    expect(rule(desktopCss, '#adventure-journal-window .aj-heroic-was')).toMatch(
+      /clip-path:\s*inset\(50%\)/,
+    );
+    expect(rule(desktopCss, '#adventure-journal-window .aj-ab-detail > p .aj-heroic-was')).toMatch(
+      /position:\s*static/,
+    );
+  });
+
   it('retires the party-frames guide button and the old window id', () => {
     for (const css of [desktopCss, mobileCss]) {
       expect(css).not.toContain('party-boss-guide-button');

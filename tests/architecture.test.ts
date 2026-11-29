@@ -463,6 +463,9 @@ const UI_PURE_CORES = [
   'src/ui/hud/battleground/battleground_proposal_view.ts',
   'src/ui/raid_boss_guide_view.ts',
   'src/ui/boss_journal/journal_view.ts',
+  // What a journal mechanic reads differently on Heroic: the tier mark and the
+  // values the Heroic tab lights, decided on the formatted text.
+  'src/ui/boss_journal/journal_heroic_diff_view.ts',
   // The Adventure Journal's navigation and loot models (hud/journal/).
   'src/ui/hud/journal/journal_nav_view.ts',
   'src/ui/hud/journal/journal_loot_view.ts',

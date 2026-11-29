@@ -4535,6 +4535,8 @@ export const ja_JP: EnTranslations = {
       "factDamagePhysical": "{min}〜{max}の物理ダメージ",
       "factDamageShadow": "{min}〜{max}の闇ダメージ",
       "factEvery": "{seconds}秒ごと",
+      "heroicNormalValue": "{tier}: {value}",
+      "heroicNormalAside": "({tier}: {value})",
       "progressLabel": "このボスでのあなたの進捗",
       "killsLabel": "あなたの撃破数",
       "killsCell": "{difficulty}の撃破数: {count}",

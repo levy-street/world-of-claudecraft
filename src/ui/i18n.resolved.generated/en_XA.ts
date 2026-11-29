@@ -4535,6 +4535,8 @@ export const en_XA: EnTranslations = {
       "factDamagePhysical": "[{min} ţó {max} Þĥýšíçáļ ðáɱáĝé]",
       "factDamageShadow": "[{min} ţó {max} Šĥáðóŵ ðáɱáĝé]",
       "factEvery": "[Éʋéŕý {seconds} šéç]",
+      "heroicNormalValue": "[{tier}: {value}]",
+      "heroicNormalAside": "[({tier}: {value})]",
       "progressLabel": "[Ýóúŕ þŕóĝŕéšš óñ ţĥíš ƀóšš]",
       "killsLabel": "[Ýóúŕ ķíļļš]",
       "killsCell": "[{difficulty} ķíļļš: {count}]",

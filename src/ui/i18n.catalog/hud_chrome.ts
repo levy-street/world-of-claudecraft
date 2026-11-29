@@ -5550,6 +5550,12 @@ export const hudChromeStrings = {
     factDamagePhysical: '{min} to {max} Physical damage',
     factDamageShadow: '{min} to {max} Shadow damage',
     factEvery: 'Every {seconds} sec',
+    // A number that moved on the Heroic tab, given its Normal value ({tier} =
+    // the Normal tier's name, {value} = the formatted Normal number): the
+    // hover title on the lit number, and the aside a screen reader (and a
+    // phone's opened line) reads right after it.
+    heroicNormalValue: '{tier}: {value}',
+    heroicNormalAside: '({tier}: {value})',
     // The personal progress strip on a boss page ({difficulty} = Normal or
     // Heroic, {count} = a formatted number of kills).
     progressLabel: 'Your progress on this boss',

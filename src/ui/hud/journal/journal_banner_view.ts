@@ -15,7 +15,6 @@ import type {
   JournalRank,
   JournalValues,
 } from '../../boss_journal/journal_view';
-import { en } from '../../i18n.resolved.generated/en';
 
 /** A phase pill's shape, before translation. Fractions of 1. */
 export type JournalRangeLabel =
@@ -67,14 +66,7 @@ export function journalMechanicFacts(
 }
 
 /** A catalog key's English template (the source the facts are read from). */
-export function englishTemplate(key: string): string | null {
-  let current: unknown = en;
-  for (const part of key.split('.')) {
-    if (!current || typeof current !== 'object' || !(part in current)) return null;
-    current = (current as Record<string, unknown>)[part];
-  }
-  return typeof current === 'string' ? current : null;
-}
+export { englishTemplate } from '../../boss_journal/journal_heroic_diff_view';
 
 /** The line under a boss in the list. */
 export type JournalNavStatus = 'engaged' | 'defeated' | 'next' | 'final' | 'miniboss' | null;

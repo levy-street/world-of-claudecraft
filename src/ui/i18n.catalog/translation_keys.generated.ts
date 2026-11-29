@@ -13120,6 +13120,8 @@ export type TranslationKeyFlat =
   | 'hudChrome.adventureJournal.factEvery'
   | 'hudChrome.adventureJournal.groupDungeons'
   | 'hudChrome.adventureJournal.groupRaids'
+  | 'hudChrome.adventureJournal.heroicNormalAside'
+  | 'hudChrome.adventureJournal.heroicNormalValue'
   | 'hudChrome.adventureJournal.inCombat'
   | 'hudChrome.adventureJournal.jumpToAbility'
   | 'hudChrome.adventureJournal.killsCell'

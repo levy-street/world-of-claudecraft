@@ -4535,6 +4535,8 @@ export const zh_TW: EnTranslations = {
       "factDamagePhysical": "{min}到{max}點物理傷害",
       "factDamageShadow": "{min}到{max}點暗影傷害",
       "factEvery": "每{seconds}秒",
+      "heroicNormalValue": "{tier}: {value}",
+      "heroicNormalAside": "({tier}: {value})",
       "progressLabel": "你在此首領上的進度",
       "killsLabel": "你的擊殺",
       "killsCell": "{difficulty}擊殺：{count}",

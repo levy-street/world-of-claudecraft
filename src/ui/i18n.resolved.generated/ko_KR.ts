@@ -4535,6 +4535,8 @@ export const ko_KR: EnTranslations = {
       "factDamagePhysical": "{min}~{max}의 물리 피해",
       "factDamageShadow": "{min}~{max}의 암흑 피해",
       "factEvery": "{seconds}초마다",
+      "heroicNormalValue": "{tier}: {value}",
+      "heroicNormalAside": "({tier}: {value})",
       "progressLabel": "이 우두머리에 대한 내 진행도",
       "killsLabel": "내 처치 횟수",
       "killsCell": "{difficulty} 처치: {count}",

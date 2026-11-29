@@ -4535,6 +4535,8 @@ export const ru_RU: EnTranslations = {
       "factDamagePhysical": "от {min} до {max} ед. физического урона",
       "factDamageShadow": "от {min} до {max} ед. урона от темной магии",
       "factEvery": "Каждые {seconds} сек.",
+      "heroicNormalValue": "{tier}: {value}",
+      "heroicNormalAside": "({tier}: {value})",
       "progressLabel": "Ваш прогресс по этому боссу",
       "killsLabel": "Ваши победы",
       "killsCell": "{difficulty}, побед: {count}",
