@@ -10038,7 +10038,7 @@ export const ja_JP: EnTranslations = {
         "phaseThreeName": "フェーズ3",
         "phaseThreeSummary": "体力{two}から最後まで。",
         "cinderName": "転がる燃え殻",
-        "cinderSummary": "{every}秒ごとに、巨大な火球が岸に落ちて{land}ヤード以内に{lMin}～{lMax}を与え、プレイヤー1人を毎秒{speed}ヤードで追う。追いつかれるとそのプレイヤーは死に、{splash}ヤード以内の全員が{sMin}～{sMax}を受ける。打つたびに{knock}ヤード押し返され、その後{crust}秒間は押し返せない。倒すことはできない。",
+        "cinderSummary": "{every}秒ごとに、巨大な燃え殻が岸に落ちて{land}ヤード以内に{lMin}～{lMax}を与え、プレイヤー1人を毎秒{speed}ヤードで追う。追いつかれるとそのプレイヤーは死に、{splash}ヤード以内の全員が{sMin}～{sMax}を受ける。打つたびに{knock}ヤード押し返され、その後{crust}秒間は押し返せない。倒すことはできない。",
         "cinderResponse": "追われているプレイヤーが引き回し、担当のプレイヤーが交代で打ち返すこと。",
         "lateSummary": "フェーズ3が{after}秒続くと、転がる燃え殻は代わりに{late}秒ごとに落ちてくる。",
         "lateResponse": "燃え殻が増えすぎる前に、火力を上げてイグナザールを倒しきること。",

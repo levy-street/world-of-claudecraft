@@ -410,7 +410,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.heat.phaseThreeSummary': '생명력 {two}부터 끝까지.',
   'bossJournal.smithHeart.heat.cinderName': '구르는 잉걸불',
   'bossJournal.smithHeart.heat.cinderSummary':
-    '{every}초마다 거대한 불덩이가 물가에 떨어져 {land}야드 안에 {lMin}~{lMax}의 피해를 주고, 초당 {speed}야드로 플레이어 한 명을 쫓습니다. 붙잡히면 그 플레이어는 죽고 {splash}야드 안의 모두가 {sMin}~{sMax}의 피해를 입습니다. 때릴 때마다 {knock}야드 밀려나며, 그 뒤 {crust}초 동안은 밀려나지 않습니다. 처치할 수 없습니다.',
+    '{every}초마다 거대한 잉걸불이 물가에 떨어져 {land}야드 안에 {lMin}~{lMax}의 피해를 주고, 초당 {speed}야드로 플레이어 한 명을 쫓습니다. 붙잡히면 그 플레이어는 죽고 {splash}야드 안의 모두가 {sMin}~{sMax}의 피해를 입습니다. 때릴 때마다 {knock}야드 밀려나며, 그 뒤 {crust}초 동안은 밀려나지 않습니다. 처치할 수 없습니다.',
   'bossJournal.smithHeart.heat.cinderResponse':
     '쫓기는 플레이어가 끌고 다니는 동안, 지정된 플레이어들이 차례로 때려 밀어내세요.',
   'bossJournal.smithHeart.heat.lateSummary':

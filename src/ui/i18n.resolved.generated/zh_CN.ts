@@ -10038,7 +10038,7 @@ export const zh_CN: EnTranslations = {
         "phaseThreeName": "第三阶段",
         "phaseThreeSummary": "从生命值{two}到战斗结束。",
         "cinderName": "滚动余烬",
-        "cinderSummary": "每{every}秒，一颗巨大的火球落在岸边，对{land}码内造成{lMin}到{lMax}点伤害，并以每秒{speed}码的速度追猎一名玩家。被它追上的玩家会死亡，{splash}码内的所有人受到{sMin}到{sMax}点伤害。每次击打都会把它打退{knock}码，之后{crust}秒内无法再次打退。它无法被击杀。",
+        "cinderSummary": "每{every}秒，一块巨大的余烬落在岸边，对{land}码内造成{lMin}到{lMax}点伤害，并以每秒{speed}码的速度追猎一名玩家。被它追上的玩家会死亡，{splash}码内的所有人受到{sMin}到{sMax}点伤害。每次击打都会把它打退{knock}码，之后{crust}秒内无法再次打退。它无法被击杀。",
         "cinderResponse": "被追猎的玩家风筝它，指定的玩家轮流把它打退。",
         "lateSummary": "第三阶段进行{after}秒后，滚动余烬改为每{late}秒落下一次。",
         "lateResponse": "在余烬越积越多之前全力输出击败伊格纳扎尔。",

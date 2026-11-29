@@ -10038,7 +10038,7 @@ export const ko_KR: EnTranslations = {
         "phaseThreeName": "3단계",
         "phaseThreeSummary": "생명력 {two}부터 끝까지.",
         "cinderName": "구르는 잉걸불",
-        "cinderSummary": "{every}초마다 거대한 불덩이가 물가에 떨어져 {land}야드 안에 {lMin}~{lMax}의 피해를 주고, 초당 {speed}야드로 플레이어 한 명을 쫓습니다. 붙잡히면 그 플레이어는 죽고 {splash}야드 안의 모두가 {sMin}~{sMax}의 피해를 입습니다. 때릴 때마다 {knock}야드 밀려나며, 그 뒤 {crust}초 동안은 밀려나지 않습니다. 처치할 수 없습니다.",
+        "cinderSummary": "{every}초마다 거대한 잉걸불이 물가에 떨어져 {land}야드 안에 {lMin}~{lMax}의 피해를 주고, 초당 {speed}야드로 플레이어 한 명을 쫓습니다. 붙잡히면 그 플레이어는 죽고 {splash}야드 안의 모두가 {sMin}~{sMax}의 피해를 입습니다. 때릴 때마다 {knock}야드 밀려나며, 그 뒤 {crust}초 동안은 밀려나지 않습니다. 처치할 수 없습니다.",
         "cinderResponse": "쫓기는 플레이어가 끌고 다니는 동안, 지정된 플레이어들이 차례로 때려 밀어내세요.",
         "lateSummary": "3단계가 {after}초 동안 이어지면, 구르는 잉걸불이 대신 {late}초마다 떨어집니다.",
         "lateResponse": "잉걸불이 쌓이기 전에 피해를 몰아 이그나자르를 마무리하세요.",

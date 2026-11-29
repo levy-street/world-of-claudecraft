@@ -257,7 +257,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.heat.phaseThreeName': "Фаза 3",
   'bossJournal.smithHeart.heat.phaseThreeSummary': "С {two} здоровья и до конца боя.",
   'bossJournal.smithHeart.heat.cinderName': "Катящийся уголь",
-  'bossJournal.smithHeart.heat.cinderSummary': "Каждые {every} сек. на берег падает огромный огненный шар, нанося от {lMin} до {lMax} в радиусе {land} м, и преследует одного игрока со скоростью {speed} м в секунду. Если шар настигнет его, игрок погибнет, а все в радиусе {splash} м получат от {sMin} до {sMax}. Каждый удар отбрасывает шар на {knock} м, после чего {crust} сек. его нельзя отбросить. Убить его невозможно.",
+  'bossJournal.smithHeart.heat.cinderSummary': "Каждые {every} сек. на берег падает огромный раскалённый уголь, нанося от {lMin} до {lMax} в радиусе {land} м, и преследует одного игрока со скоростью {speed} м в секунду. Если уголь настигнет его, игрок погибнет, а все в радиусе {splash} м получат от {sMin} до {sMax}. Каждый удар отбрасывает уголь на {knock} м, после чего {crust} сек. его нельзя отбросить. Убить его невозможно.",
   'bossJournal.smithHeart.heat.cinderResponse': "Преследуемый уводит его за собой, пока назначенные игроки по очереди отбивают его.",
   'bossJournal.smithHeart.heat.lateSummary': "Через {after} сек. после начала фазы 3 Катящиеся угли падают уже каждые {late} сек.",
   'bossJournal.smithHeart.heat.lateResponse': "Наращивайте урон, чтобы добить Игназара, пока угли не накопились.",

@@ -10038,7 +10038,7 @@ export const sv_SE: EnTranslations = {
         "phaseThreeName": "Phase Three",
         "phaseThreeSummary": "From {two} health to the end.",
         "cinderName": "Rolling Cinder",
-        "cinderSummary": "Every {every} sec, a great fireball lands on the shore, dealing {lMin} to {lMax} within {land} yd, and hunts one player at {speed} yd a second. If it reaches them they die, and everyone within {splash} yd takes {sMin} to {sMax}. Every strike knocks it {knock} yd back, then not again for {crust} sec. It cannot be killed.",
+        "cinderSummary": "Every {every} sec, a great cinder lands on the shore, dealing {lMin} to {lMax} within {land} yd, and hunts one player at {speed} yd a second. If it reaches them they die, and everyone within {splash} yd takes {sMin} to {sMax}. Every strike knocks it {knock} yd back, then not again for {crust} sec. It cannot be killed.",
         "cinderResponse": "The hunted player kites it while assigned players strike it back in turn.",
         "lateSummary": "Once phase three has run {after} sec, the Rolling Cinders fall every {late} sec instead.",
         "lateResponse": "Push damage to finish Ignazhar before the cinders pile up.",

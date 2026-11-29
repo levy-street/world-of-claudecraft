@@ -10038,7 +10038,7 @@ export const zh_TW: EnTranslations = {
         "phaseThreeName": "第三階段",
         "phaseThreeSummary": "從生命值{two}到戰鬥結束。",
         "cinderName": "滾動餘燼",
-        "cinderSummary": "每{every}秒，一顆巨大的火球落在岸上，對{land}碼內造成{lMin}到{lMax}點傷害，並以每秒{speed}碼追獵一名玩家。若追上，該玩家死亡，{splash}碼內所有人受到{sMin}到{sMax}點傷害。每次擊打都會把它打退{knock}碼，之後{crust}秒內無法再次打退。它無法被殺死。",
+        "cinderSummary": "每{every}秒，一塊巨大的餘燼落在岸上，對{land}碼內造成{lMin}到{lMax}點傷害，並以每秒{speed}碼追獵一名玩家。若追上，該玩家死亡，{splash}碼內所有人受到{sMin}到{sMax}點傷害。每次擊打都會把它打退{knock}碼，之後{crust}秒內無法再次打退。它無法被殺死。",
         "cinderResponse": "被追獵者帶著它跑，指定的玩家輪流把它打退。",
         "lateSummary": "第三階段進行{after}秒後，滾動餘燼改為每{late}秒落下一顆。",
         "lateResponse": "全力輸出，在餘燼堆積之前解決伊格納扎爾。",
