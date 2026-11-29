@@ -51,7 +51,11 @@ import {
   publishGroupDraft,
 } from './dungeon_create_form';
 import { encounterGuideHtml } from './dungeon_encounter_guide';
-import { finderNavigationHtml, finderTitle } from './dungeon_finder_navigation';
+import {
+  finderCreateGateHtml,
+  finderNavigationHtml,
+  finderTitle,
+} from './dungeon_finder_navigation';
 import {
   buildDungeonFinderView,
   type DungeonFinderViewModel,
@@ -750,15 +754,14 @@ export class DungeonFinderWindow {
     allRows: FinderActivityRowView[],
     selection: LootPreviewSelection,
   ): string {
+    const boardHome = view.tab === 'board' && !this.creatingGroup;
+    const gate = view.board.createBlock;
     const navigation = finderNavigationHtml(
       view.tab,
       view.queue.queued,
-      view.tab === 'board' &&
-        !view.board.myListing &&
-        !this.creatingGroup &&
-        view.board.canCreate &&
-        view.board.createOptions.length > 0,
+      boardHome && gate === null,
       !this.creatingGroup,
+      boardHome && gate !== null ? finderCreateGateHtml(gate) : '',
     );
     const proposal = view.queue.proposal ? this.proposalHtml(view.queue) : '';
     const body =

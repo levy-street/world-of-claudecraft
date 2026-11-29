@@ -754,6 +754,9 @@ const UI_PURE_CORES = [
   'src/ui/pvp_hostile_core.ts',
   'src/ui/pvp_risk_core.ts',
   'src/ui/dungeon_finder_view.ts',
+  // Why the Groups board cannot offer Create Group, and the create form's
+  // level-locked rows.
+  'src/ui/dungeon_finder_create_gate_core.ts',
   'src/ui/dungeon_catalogue_view.ts',
   'src/ui/dungeon_loot_preview_view.ts',
   'src/ui/hud/expeditions/expedition_view.ts',

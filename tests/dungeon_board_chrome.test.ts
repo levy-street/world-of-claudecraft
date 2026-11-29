@@ -173,6 +173,8 @@ describe('premade board chrome', () => {
       canCreate: false,
       createGate: 'exists',
       createOptions: [],
+      createLocked: [],
+      createBlock: { reason: 'exists' },
       tags: [],
       guild: '',
       advert: null,

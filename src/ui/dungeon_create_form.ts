@@ -1,9 +1,13 @@
 // Staged group creation: filtering and role choice never mutate the world.
-import { type FinderListingTag, finderActivity } from '../sim/content/dungeon_finder';
+import {
+  FINDER_ACTIVITIES,
+  type FinderListingTag,
+  finderActivity,
+} from '../sim/content/dungeon_finder';
 import type { Role } from '../sim/content/talents';
 import { compatibleFinderRoles } from '../sim/social/dungeon_finder';
 import type { IWorld } from '../world_api';
-import { groupedActivityOptionsHtml } from './dungeon_activity_chrome';
+import { activityLevelsLabel, groupedActivityOptionsHtml } from './dungeon_activity_chrome';
 import { boardTagLabel } from './dungeon_board_chrome';
 import type { FinderBoardPanelView, FinderQueuePanelView } from './dungeon_finder_view';
 import { partyRolesHtml } from './dungeon_listing_edit_chrome';
@@ -27,6 +31,10 @@ export function createFormState(
   draft: GroupDraft,
 ) {
   const options = b.createOptions.filter((o) => finderActivity(o.id)?.kind === draft.kind);
+  // Shown disabled beside the real choices, never selectable.
+  const lockedOptions = (b.createLocked ?? []).filter(
+    (o) => finderActivity(o.id)?.kind === draft.kind,
+  );
   const activity = options.find((o) => o.id === draft.activity)?.id ?? options[0]?.id ?? null;
   const preferred = q.roles.filter((r) => r.selected && r.eligible);
   const role =
@@ -40,6 +48,7 @@ export function createFormState(
   const locked = q.queued || q.proposal !== null;
   return {
     options,
+    lockedOptions,
     activity,
     role,
     locked,
@@ -96,8 +105,19 @@ export function createGroupFormHtml(
       ? `<div class="df-note">${esc(t('hudChrome.finder.boardLeaderGate'))}</div>`
       : '';
   const state = createFormState(b, q, draft);
+  const catalogueOrder = (id: string) => FINDER_ACTIVITIES.findIndex((a) => a.id === id);
   const options = groupedActivityOptionsHtml(
-    state.options.map((o) => ({ ...o, checked: o.id === state.activity, disabled: false })),
+    [
+      ...state.options.map((o) => ({ ...o, checked: o.id === state.activity, disabled: false })),
+      ...state.lockedOptions.map((o) => ({
+        id: o.id,
+        dungeonId: o.dungeonId,
+        difficulty: o.difficulty,
+        checked: false,
+        disabled: true,
+        levelNote: activityLevelsLabel(o.minLevel, o.maxLevel),
+      })),
+    ].sort((a, b) => catalogueOrder(a.id) - catalogueOrder(b.id)),
     'create',
   );
   const tags = b.tags

@@ -36,6 +36,14 @@ import { FINDER_PLAYER_APPLICATION_CAP } from '../sim/social/finder_applications
 import { finderDifficultySiblings } from '../sim/social/finder_listing_edit';
 import type { DungeonDifficulty, PlayerClass } from '../sim/types';
 import { delveCatalogueDetail, delveCatalogueRows } from './dungeon_catalogue_view';
+import {
+  type FinderCreateBlock,
+  type FinderCreateLockedOptionView,
+  type FinderCreateOptionView,
+  finderCreateBlock,
+  finderCreateLockedOptions,
+  finderCreateOptions,
+} from './dungeon_finder_create_gate_core';
 
 // ItemDef.quality is an inline optional union in sim/types.ts; name it here for
 // the loot rows (undefined quality renders as 'common').
@@ -148,6 +156,9 @@ export interface FinderQueueOptionView {
   dungeonId: string;
   difficulty: DungeonDifficulty;
   kind: FinderActivityKind;
+  // The level band, captioned on a level-blocked option.
+  minLevel: number;
+  maxLevel: number;
   eligible: boolean;
   blocked: FinderBlockReason;
   checked: boolean; // painter-staged pre-join selection, or live selection while queued
@@ -196,7 +207,13 @@ export interface FinderBoardPanelView {
   createGate: 'leader' | 'exists' | null;
   // All eligible activities for a new listing (the whole catalogue, filtered
   // to what my current group could lead).
-  createOptions: { id: string; dungeonId: string; difficulty: DungeonDifficulty }[];
+  createOptions: FinderCreateOptionView[];
+  // Activities my group has room for but my level falls outside of: the
+  // create form lists them disabled with their level band.
+  createLocked: FinderCreateLockedOptionView[];
+  // Why Create Group cannot show (null = it can): the board words this
+  // reason in the button's place (dungeon_finder_create_gate_core.ts).
+  createBlock: FinderCreateBlock | null;
   tags: readonly FinderListingTag[];
   // My guild name ('' = none): a Guild Party needs one to be created.
   guild: string;
@@ -590,6 +607,8 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
       dungeonId: a.dungeonId,
       difficulty: a.difficulty,
       kind: a.kind,
+      minLevel: a.minLevel,
+      maxLevel: a.maxLevel,
       eligible: blocked === null,
       blocked,
       checked: queued
@@ -690,15 +709,22 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
         roleFit,
     });
   }
+  const partySize = input.party?.size ?? 1;
   const boardPanel: FinderBoardPanelView = {
     listings,
     myListing: info.myListing,
     myApplicationListingId: applications[0]?.listingId ?? null,
     canCreate: info.myListing === null && isLeader,
     createGate: info.myListing !== null ? 'exists' : isLeader ? null : 'leader',
-    createOptions: FINDER_ACTIVITIES.filter(
-      (a) => blockReasonFor(a, level) === null && (input.party?.size ?? 1) < a.size,
-    ).map((a) => ({ id: a.id, dungeonId: a.dungeonId, difficulty: a.difficulty })),
+    createOptions: finderCreateOptions(FINDER_ACTIVITIES, level, partySize),
+    createLocked: finderCreateLockedOptions(FINDER_ACTIVITIES, level, partySize),
+    createBlock: finderCreateBlock({
+      activities: FINDER_ACTIVITIES,
+      level,
+      partySize,
+      hasListing: info.myListing !== null,
+      isLeader,
+    }),
     tags: FINDER_LISTING_TAGS,
     guild: input.playerGuild ?? '',
     advert: info.advert ?? null,
@@ -762,6 +788,8 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
       : null,
     applications.map((app) => app.listingId),
     boardPanel.canCreate,
+    boardPanel.createBlock,
+    boardPanel.createLocked.map((o) => o.id),
     input.stagedActivityIds,
   ]);
 

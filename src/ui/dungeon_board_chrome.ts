@@ -225,6 +225,13 @@ function contentFilterHtml(filter: BoardContentFilter): string {
   return `<label class="df-board-filter"><span>${esc(t('hudChrome.finder.filterContent'))}</span><select class="ui-input" data-board-filter>${options}</select></label>`;
 }
 
+/** The empty browse column's line: it invites a new listing only when the
+ *  player can actually publish one (no createBlock). */
+function boardEmptyKey(board: FinderBoardPanelView, anyListings: boolean): TranslationKey {
+  if (anyListings) return 'hudChrome.finder.filterEmpty';
+  return board.createBlock ? 'hudChrome.finder.boardEmptyNoPublish' : 'hudChrome.finder.boardEmpty';
+}
+
 /** The caller supplies only the staged creation form; all live cards use the view.
  *  `listings` is the browse column after the painter's content-type filter. */
 export function premadeBoardHtml(
@@ -243,7 +250,7 @@ export function premadeBoardHtml(
   const anyListings = board.listings.some((row) => !row.mine);
   const rows = visible.length
     ? visible.map((listing) => boardListingHtml(listing, maskPlayerText)).join('')
-    : `<div class="df-board-empty df-note">${svgIcon('social')}<p>${esc(t(anyListings ? 'hudChrome.finder.filterEmpty' : 'hudChrome.finder.boardEmpty'))}</p></div>`;
+    : `<div class="df-board-empty df-note">${svgIcon('social')}<p>${esc(t(boardEmptyKey(board, anyListings)))}</p></div>`;
   const guildNote = visible.some((row) => row.guild !== undefined)
     ? `<p class="df-guild-note ui-meta">${svgIcon('social')}${esc(t('hudChrome.finder.guildPartyNote'))}</p>`
     : '';

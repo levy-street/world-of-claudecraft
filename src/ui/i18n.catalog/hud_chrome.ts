@@ -10102,7 +10102,20 @@ export const hudChromeStrings = {
     slotState: '{role}: {accepted} of {total} ready',
     openListings: 'Open listings',
     boardEmpty: 'No listings right now. Publish one!',
+    // The same empty board when this player cannot publish (a createGate
+    // notice already says why), so it never invites an impossible action.
+    boardEmptyNoPublish: 'No listings right now.',
     boardLeaderGate: 'Only your party leader can publish a listing.',
+    // The Groups board notice shown in place of Create Group
+    // (dungeon_finder_create_gate_core.ts reasons, dungeon_finder_navigation.ts
+    // painter). {level} is a character level. Wordy (M16): non-Latin fills
+    // in the overlays.
+    createGateExists: 'Your group is already listed.',
+    createGateExistsHint: 'Close your listing to publish a different one.',
+    createGateLevel: 'Reach level {level} to create a group.',
+    createGateNoLevel: 'No group activity matches your level.',
+    createGateFull: 'Your party is already full for every activity at your level.',
+    createGateRaidLevel: 'Raids open at level {level}.',
     publishListing: 'Publish a listing',
     activity: 'Activity',
     publish: 'Publish',

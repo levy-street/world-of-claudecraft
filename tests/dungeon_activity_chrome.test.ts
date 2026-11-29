@@ -137,7 +137,10 @@ describe('grouped dungeon activities', () => {
     const checked = root.querySelectorAll('[data-createopt][aria-checked="true"]');
     expect(checked).toHaveLength(1);
     expect(checked[0].getAttribute('data-createopt')).toBe('gravewyrm_sanctum_heroic');
-    expect(root.querySelector('[data-createopt="hollow_crypt_normal"]')).toBeNull();
+    // Outside the level band: listed, disabled, captioned with the band, never picked.
+    const crypt = root.querySelector<HTMLButtonElement>('[data-createopt="hollow_crypt_normal"]');
+    expect(crypt?.disabled).toBe(true);
+    expect(crypt?.querySelector('.df-difficulty-level')?.textContent).toBe('Levels 7 to 10');
     click('[data-act="create"]');
     expect(world.dungeonFinderListingCreate).toHaveBeenLastCalledWith(
       'gravewyrm_sanctum_heroic',
@@ -161,6 +164,8 @@ describe('grouped dungeon activities', () => {
           dungeonId: 'hollow_crypt',
           difficulty: 'normal',
           kind: 'dungeon',
+          minLevel: 7,
+          maxLevel: 10,
           eligible: true,
           blocked: null,
           checked: true,
