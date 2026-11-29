@@ -15,6 +15,7 @@ import { selfMotionPredictionEnabled } from '../src/game/self_motion_gate';
 import { offerResurrection, respondToResurrection } from '../src/sim/combat/resurrection_offer';
 import { isRiftPos } from '../src/sim/data';
 import { descendRift, riftInstanceAtPos, updateRiftInstances } from '../src/sim/rift/runs';
+import { riftRegionAt } from '../src/sim/rift_regions';
 import type { Sim } from '../src/sim/sim';
 import {
   enterNaturalRift,
@@ -71,6 +72,30 @@ function releasedInRift(): { sim: Sim; pid: number; healer: number; stream: Rift
   return { sim, pid, healer, stream: [entry, ...exits] };
 }
 
+/** Clear the runner's floor 0 and descend the run with the healer (made a party
+ *  member so the descent carries them down). Drains the descent's events. */
+function descendWithHealer(sim: Sim, healer: number): void {
+  const h = sim.entities.get(healer)!;
+  const run = riftInstanceAtPos(sim.ctx, h.pos)!;
+  run.memberIds.add(healer);
+  expect(run.floorCount, 'sanity: the run has a floor below').toBeGreaterThan(1);
+  for (const id of run.mobIds) {
+    const mob = sim.entities.get(id);
+    if (mob) {
+      mob.hp = 0;
+      mob.dead = true;
+    }
+  }
+  run.litPylons = new Set(run.pylonIds);
+  run.puzzleSolved = true;
+  sim.tickCount += (20 - (sim.tickCount % 20)) % 20;
+  updateRiftInstances(sim.ctx);
+  expect(run.descentOpen, 'sanity: the descent opened').toBe(true);
+  descendRift(sim.ctx, healer);
+  expect(run.floorIndex, 'sanity: the run is on floor 1').toBe(1);
+  sim.drainEvents();
+}
+
 describe('a resurrection that lands on a rift floor rebuilds the online rift floor', () => {
   it('a ghost rezzed back onto the floor gets the active floor, so prediction stays on', () => {
     const { sim, pid, healer, stream } = releasedInRift();
@@ -109,27 +134,8 @@ describe('a resurrection that lands on a rift floor rebuilds the online rift flo
   // The rez must describe the floor the body lands on NOW, not the one it died on.
   it('a ghost rezzed after the run descended gets the CURRENT floor', () => {
     const { sim, pid, healer, stream } = releasedInRift();
+    descendWithHealer(sim, healer);
     const h = sim.entities.get(healer)!;
-    const run = riftInstanceAtPos(sim.ctx, h.pos)!;
-    // The healer is the runner's party member, so the descent carries them down.
-    run.memberIds.add(healer);
-    expect(run.floorCount, 'sanity: the run has a floor below').toBeGreaterThan(1);
-    for (const id of run.mobIds) {
-      const mob = sim.entities.get(id);
-      if (mob) {
-        mob.hp = 0;
-        mob.dead = true;
-      }
-    }
-    run.litPylons = new Set(run.pylonIds);
-    run.puzzleSolved = true;
-    sim.tickCount += (20 - (sim.tickCount % 20)) % 20;
-    updateRiftInstances(sim.ctx);
-    expect(run.descentOpen, 'sanity: the descent opened').toBe(true);
-    descendRift(sim.ctx, healer);
-    expect(run.floorIndex, 'sanity: the run is on floor 1').toBe(1);
-    sim.drainEvents();
-
     const runner = sim.entities.get(pid)!;
     expect(offerResurrection(sim.ctx, h, runner, 0.5, 30)).toBe(true);
     respondToResurrection(sim.ctx, true, pid);
@@ -141,6 +147,52 @@ describe('a resurrection that lands on a rift floor rebuilds the online rift flo
     expect(arrival[0].origin).not.toEqual(stream[0].origin);
     const modes = onlineMapModes([...stream, ...arrival], runner.pos);
     expect(predicts(runner.pos.x, modes.riftFloor)).toBe(true);
+  });
+
+  // The rez was cast on floor 0, then the run descended and the caster died before
+  // the accept. With no live caster the accept falls back to where the rez was
+  // CAST, a floor descendRift has torn down: the body landed on a dead floor in the
+  // rift band (no collision, no riftState, no prediction). It lands at the body
+  // instead, which the descent already carried to the new floor's entry.
+  it('a stale cast spot on a torn-down floor lands the rez at the body', () => {
+    const { sim, pid, healer, stream } = releasedInRift();
+    const h = sim.entities.get(healer)!;
+    const runner = sim.entities.get(pid)!;
+    const castSpot = { ...h.pos };
+    expect(offerResurrection(sim.ctx, h, runner, 0.5, 30)).toBe(true);
+    descendWithHealer(sim, healer);
+    kill(sim, healer);
+    respondToResurrection(sim.ctx, true, pid);
+
+    expect(runner.dead, 'the rez landed').toBe(false);
+    expect(isRiftPos(runner.pos.x)).toBe(true);
+    expect(Math.abs(runner.pos.z - castSpot.z), 'not on the torn-down floor').toBeGreaterThan(100);
+    expect(riftRegionAt(sim.ctx.riftCollisionToken, runner.pos.x, runner.pos.z)).not.toBeNull();
+    const arrival = riftStates(sim.drainEvents(), pid);
+    expect(arrival.map((e) => e.active)).toEqual([true]);
+    expect(arrival[0].floorIndex).toBe(1);
+    const modes = onlineMapModes([...stream, ...arrival], runner.pos);
+    expect(predicts(runner.pos.x, modes.riftFloor)).toBe(true);
+  });
+
+  // Body and cast spot both on a dead floor (a run torn down without a descent
+  // carrying the corpse): there is no live ground to raise onto, so the accept is
+  // refused and the player keeps the release (they are a ghost at the graveyard).
+  it('a rez with no live floor at the cast spot or the body is refused', () => {
+    const { sim, pid, healer } = releasedInRift();
+    const h = sim.entities.get(healer)!;
+    const runner = sim.entities.get(pid)!;
+    expect(offerResurrection(sim.ctx, h, runner, 0.5, 30)).toBe(true);
+    const deadFloor = { ...runner.corpsePos! };
+    descendWithHealer(sim, healer);
+    kill(sim, healer);
+    runner.corpsePos = deadFloor;
+    const graveyard = { ...runner.pos };
+    respondToResurrection(sim.ctx, true, pid);
+    expect(runner.dead, 'refused: still dead').toBe(true);
+    expect(runner.ghost).toBe(true);
+    expect(runner.pos).toEqual(graveyard);
+    expect(riftStates(sim.drainEvents(), pid)).toEqual([]);
   });
 
   it('a corpse rezzed in place (never released) emits no second floor', () => {
