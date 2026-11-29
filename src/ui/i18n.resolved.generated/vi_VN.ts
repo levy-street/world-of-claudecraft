@@ -3785,7 +3785,7 @@ export const vi_VN: EnTranslations = {
     },
     "sets": {
       "heading": "Saved sets",
-      "intro": "A set saves your gear, talents and spec, action bars, pet stance, key bindings and cooldown and aura layouts.",
+      "intro": "A set saves your gear, talents and spec, action bars and pet stance. Key bindings and cooldown and aura layouts come back on this device only.",
       "chatHint": "Type /set and a set name in chat to switch sets.",
       "empty": "No saved sets yet.",
       "newSet": "New set",
@@ -3798,7 +3798,6 @@ export const vi_VN: EnTranslations = {
       "rename": "Rename",
       "delete": "Delete",
       "active": "Active",
-      "pieces": "{n} pieces",
       "summary": "{spec}, {pieces}",
       "equipAria": "Equip set {name}",
       "updateAria": "Update set {name} with your current setup",
@@ -3977,6 +3976,12 @@ export const vi_VN: EnTranslations = {
         "few": "còn lại {count} giây",
         "many": "còn lại {count} giây",
         "other": "còn lại {count} giây"
+      },
+      "setPieces": {
+        "one": "{count} piece",
+        "few": "{count} pieces",
+        "many": "{count} pieces",
+        "other": "{count} pieces"
       },
       "buffsHidden": {
         "one": "Còn {count} hiệu ứng tăng cường đang hoạt động nhưng bị ẩn trên thiết lập đồ họa này",

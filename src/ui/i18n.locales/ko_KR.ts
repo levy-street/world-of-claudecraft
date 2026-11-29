@@ -9031,6 +9031,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.plurals.secondsRemaining.few': '{count}초 남음',
   'hudChrome.plurals.secondsRemaining.many': '{count}초 남음',
   'hudChrome.plurals.secondsRemaining.other': '{count}초 남음',
+  'hudChrome.plurals.setPieces.one': '{count}개',
+  'hudChrome.plurals.setPieces.few': '{count}개',
+  'hudChrome.plurals.setPieces.many': '{count}개',
+  'hudChrome.plurals.setPieces.other': '{count}개',
   'hudChrome.plurals.buffsHidden.one':
     '{count}개의 버프가 활성 상태이지만 그래픽 설정으로 아이콘이 숨겨져 있습니다',
   'hudChrome.plurals.buffsHidden.few':
@@ -25703,7 +25707,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.manageSets': '세트 관리',
   'hudChrome.sets.heading': '저장한 세트',
   'hudChrome.sets.intro':
-    '세트에는 장비, 특성과 전문화, 행동 단축바, 소환수 태세, 키 설정, 재사용 대기시간과 오라 배치가 저장됩니다.',
+    '세트에는 장비, 특성과 전문화, 행동 단축바, 소환수 태세가 저장됩니다. 키 설정과 재사용 대기시간 및 오라 배치는 이 기기에서만 복원됩니다.',
   'hudChrome.sets.chatHint': '채팅에 /set과 세트 이름을 입력하면 세트를 바꿉니다.',
   'hudChrome.sets.empty': '아직 저장한 세트가 없습니다.',
   'hudChrome.sets.newSet': '새 세트',
@@ -25716,7 +25720,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.sets.rename': '이름 변경',
   'hudChrome.sets.delete': '삭제',
   'hudChrome.sets.active': '사용 중',
-  'hudChrome.sets.pieces': '{n}개',
   'hudChrome.sets.summary': '{spec}, {pieces}',
   'hudChrome.sets.equipAria': '{name} 세트 장착',
   'hudChrome.sets.updateAria': '현재 구성으로 {name} 세트 갱신',

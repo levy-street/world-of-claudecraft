@@ -65,9 +65,7 @@ import { MAX_CHAT_MESSAGE_LEN, Sim } from '../src/sim/sim';
 import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
-  parseSaveSetRequest,
   parseTalentAllocation,
-  parseTalentLoadoutIndex,
   parseTalentOptionId,
   parseTalentRowLevel,
 } from '../src/sim/talent_allocation_input';
@@ -434,6 +432,7 @@ import { runPeriodicSaveFlush } from './periodic_save_flush';
 import * as presence from './presence_privacy';
 import { decodeReferralAction } from './referral_command';
 import { ReferralGameAdapter } from './referral_game_adapter';
+import { dispatchSetCommand } from './set_commands';
 import { SetWriteThrottle } from './set_write_throttle';
 import { VaultGameServices, type VaultMailSaveCapture } from './vault_game_services';
 import { dispatchVehicleCommand } from './vehicle_command_wire';
@@ -7330,30 +7329,22 @@ export class GameServer {
         if (level !== null && optionId !== undefined) sim.selectTalentRow(level, optionId, pid);
         break;
       }
+      // Class sets: the bodies, the shared throttle and the accept-time heavy
+      // mark live in server/set_commands.ts; the labels stay here for the schema.
       case 'saveLoadout':
-      case 'saveSet': {
-        const request = parseSaveSetRequest(msg);
-        if (request && this.setWrites.allow(session, receivedAtMs / 1000))
-          sim.saveSet(request, pid);
+      case 'saveSet':
+      case 'renameLoadout':
+      case 'switchLoadout':
+      case 'deleteLoadout':
+        dispatchSetCommand(command, msg, {
+          sim,
+          pid,
+          allow: () => this.setWrites.allow(session, receivedAtMs / 1000),
+          accepted: () => {
+            if (heavySelfMarkOnAccept(command)) session.selfHeavyDirty = true;
+          },
+        });
         break;
-      }
-      case 'renameLoadout': {
-        const index = parseTalentLoadoutIndex(msg.index);
-        if (index === null || typeof msg.name !== 'string') break;
-        if (this.setWrites.allow(session, receivedAtMs / 1000))
-          sim.renameLoadout(index, msg.name, pid);
-        break;
-      }
-      case 'switchLoadout': {
-        const index = parseTalentLoadoutIndex(msg.index);
-        if (index !== null) sim.switchLoadout(index, pid);
-        break;
-      }
-      case 'deleteLoadout': {
-        const index = parseTalentLoadoutIndex(msg.index);
-        if (index !== null) sim.deleteLoadout(index, pid);
-        break;
-      }
       // World Market (the Merchant's auction house). The command bodies live
       // whole in server/market_commands.ts (the farming_commands precedent);
       // the labels stay HERE because the command-schema suite scans this

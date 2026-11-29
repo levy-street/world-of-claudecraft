@@ -6458,7 +6458,7 @@ export class Hud {
       }
       html += `<div class="tt-sub">${qualityKindHtml}</div>`;
     }
-    html += this.sets?.tagLineHtml(item.id, instance) ?? '';
+    if (!inspectedWearer) html += this.sets?.tagLineHtml(item.id, instance) ?? '';
     // Weapon type (Sword/Dagger/Mace/...) as its own plain line under the
     // quality/kind line and above the slot/handedness line, classic-style, so a
     // player can tell a dagger from a sword at a glance (rogues need daggers). It
@@ -16611,7 +16611,7 @@ export class Hud {
   // window (tree, spec tabs, loadout footer) lives in TalentsWindow; Hud stays the
   // coordinator (closeOtherWindows needs its private window state). The staged build
   // commits through the server-authoritative IWorld on save / loadout switch /
-  // delete (saveLoadout / switchLoadout / deleteLoadout), never inline.
+  // delete (saveSet / switchLoadout / deleteLoadout), never inline.
   // -------------------------------------------------------------------------
 
   toggleTalents(): void {

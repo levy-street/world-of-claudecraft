@@ -3785,7 +3785,7 @@ export const zh_TW: EnTranslations = {
     },
     "sets": {
       "heading": "已儲存的方案",
-      "intro": "方案會儲存你的裝備、天賦與專精、快捷列、寵物姿態、按鍵綁定以及冷卻和光環版面配置。",
+      "intro": "方案會儲存你的裝備、天賦與專精、快捷列和寵物姿態。按鍵綁定以及冷卻和光環版面配置僅在此裝置上恢復。",
       "chatHint": "在聊天中輸入 /set 加上方案名稱即可切換方案。",
       "empty": "還沒有已儲存的方案。",
       "newSet": "新增方案",
@@ -3798,7 +3798,6 @@ export const zh_TW: EnTranslations = {
       "rename": "重新命名",
       "delete": "刪除",
       "active": "目前",
-      "pieces": "{n} 件",
       "summary": "{spec}，{pieces}",
       "equipAria": "裝備方案 {name}",
       "updateAria": "以目前配置更新方案 {name}",
@@ -3977,6 +3976,12 @@ export const zh_TW: EnTranslations = {
         "few": "剩餘 {count} 秒",
         "many": "剩餘 {count} 秒",
         "other": "剩餘 {count} 秒"
+      },
+      "setPieces": {
+        "one": "{count} 件",
+        "few": "{count} 件",
+        "many": "{count} 件",
+        "other": "{count} 件"
       },
       "buffsHidden": {
         "one": "還有 {count} 個增益效果仍在生效，只是因畫質設定未顯示圖示",

@@ -3785,7 +3785,7 @@ export const en: EnTranslations = {
     },
     "sets": {
       "heading": "Saved sets",
-      "intro": "A set saves your gear, talents and spec, action bars, pet stance, key bindings and cooldown and aura layouts.",
+      "intro": "A set saves your gear, talents and spec, action bars and pet stance. Key bindings and cooldown and aura layouts come back on this device only.",
       "chatHint": "Type /set and a set name in chat to switch sets.",
       "empty": "No saved sets yet.",
       "newSet": "New set",
@@ -3798,7 +3798,6 @@ export const en: EnTranslations = {
       "rename": "Rename",
       "delete": "Delete",
       "active": "Active",
-      "pieces": "{n} pieces",
       "summary": "{spec}, {pieces}",
       "equipAria": "Equip set {name}",
       "updateAria": "Update set {name} with your current setup",
@@ -3977,6 +3976,12 @@ export const en: EnTranslations = {
         "few": "{count} seconds remaining",
         "many": "{count} seconds remaining",
         "other": "{count} seconds remaining"
+      },
+      "setPieces": {
+        "one": "{count} piece",
+        "few": "{count} pieces",
+        "many": "{count} pieces",
+        "other": "{count} pieces"
       },
       "buffsHidden": {
         "one": "{count} more buff is active but hidden on this graphics preset",

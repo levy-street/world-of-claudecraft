@@ -10,7 +10,7 @@
 import { MAX_LOADOUTS, talentsFor } from '../../../sim/content/talents';
 import type { PlayerClass } from '../../../sim/types';
 import { esc } from '../../esc';
-import { formatNumber, t } from '../../i18n';
+import { formatNumber, t, tPlural } from '../../i18n';
 import type { InputDialogOpts } from '../../input_controller';
 import { tTalent } from '../../talent_i18n';
 import { svgIcon } from '../../ui_icons';
@@ -76,10 +76,16 @@ export class SetsPanel {
 
   private rowHtml(cls: PlayerClass, row: SetRowView): string {
     const name = esc(row.name);
-    const summary = t('hudChrome.sets.summary', {
-      spec: specName(cls, row.specId),
-      pieces: t('hudChrome.sets.pieces', { n: formatNumber(row.pieces) }),
-    });
+    const spec = specName(cls, row.specId);
+    const summary =
+      row.pieces > 0
+        ? t('hudChrome.sets.summary', {
+            spec,
+            pieces: tPlural('hudChrome.plurals.setPieces', row.pieces, {
+              count: formatNumber(row.pieces),
+            }),
+          })
+        : spec;
     const active = row.active
       ? `<span class="char-set-active ui-chip">${esc(t('hudChrome.sets.active'))}</span>`
       : '';

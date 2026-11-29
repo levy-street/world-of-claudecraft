@@ -1,5 +1,5 @@
-// Per-session budget for saved-set writes (saveSet, the legacy saveLoadout, and
-// renameLoadout).
+// Per-session budget for saved-set writes and applies (saveSet, the legacy
+// saveLoadout, renameLoadout, and switchLoadout).
 //
 // Every accepted write rebuilds and resends the player's whole set list in the
 // heavy self snapshot: up to MAX_LOADOUTS records, each with its bounded bar
@@ -7,8 +7,8 @@
 // person ever does with sets and well within what a script could use to force that
 // resend every frame, so writes get their own small token bucket: a burst no one
 // clicking reaches, then a couple a second. A drained bucket drops the frame
-// silently, like the message lanes. Applying a set is not metered here: it is
-// combat-locked and its cost is the gear swap, which the command lane covers.
+// silently, like the message lanes. Applying a set shares the bucket: it changes
+// the active set, which resends the same list, and it runs the gear swap.
 //
 // Wall clock on purpose: this is server transport policy, never sim state, so it
 // does not belong in the deterministic sim (src/sim/CLAUDE.md).

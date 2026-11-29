@@ -69,7 +69,7 @@ function capturePet(ctx: SimContext, meta: PlayerMeta): SavedSetPet | undefined 
   const pet = petOf(ctx, meta.entityId, true);
   if (!pet) return undefined;
   return {
-    mode: pet.petMode,
+    ...(pet.petMode !== undefined ? { mode: pet.petMode } : {}),
     autoTaunt: pet.petAutoTaunt === true,
     autoWaterJet: pet.petAutoWaterJet === true,
     autoSkill: pet.petAutoSkill === true,
@@ -195,9 +195,11 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
   let equipped = 0;
   let alreadyWorn = 0;
   const reasons = { notHeld: 0, copyGone: 0, takenByOtherSlot: 0, blocked: 0 };
-  // Pins this apply has already put on: one held ring saved into both ring slots
-  // is "taken by the other slot", not "not held".
+  // Copies this apply has already put on: one held ring saved into both ring slots
+  // is "taken by the other slot", not "not held". Tracked copies key by guid, since
+  // an enchant after saving changes the pin but not the guid.
   const consumedPins = new Set<string>();
+  const consumedGuids = new Set<string>();
 
   const pinAt = (slot: EquipSlot): string => {
     const worn = meta.equipment[slot];
@@ -227,7 +229,8 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
     if (!step) {
       if (!last) return 'waiting';
       let reason = plan.unavailable[0]?.reason ?? 'notHeld';
-      if (reason === 'notHeld' && consumedPins.has(want.pin)) reason = 'takenByOtherSlot';
+      const consumed = want.guid ? consumedGuids.has(want.guid) : consumedPins.has(want.pin);
+      if (reason === 'notHeld' && consumed) reason = 'takenByOtherSlot';
       reasons[reason]++;
       return 'refused';
     }
@@ -240,6 +243,8 @@ function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): v
     if (meta.equipment[slot] !== undefined && afterPin !== beforePin) {
       equipped++;
       consumedPins.add(afterPin);
+      const guid = meta.equipmentInstance?.[slot]?.guid;
+      if (guid) consumedGuids.add(guid);
       return 'done';
     }
     reasons.blocked++;

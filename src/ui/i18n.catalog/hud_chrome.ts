@@ -4361,7 +4361,7 @@ export const hudChromeStrings = {
   sets: {
     heading: 'Saved sets',
     intro:
-      'A set saves your gear, talents and spec, action bars, pet stance, key bindings and cooldown and aura layouts.',
+      'A set saves your gear, talents and spec, action bars and pet stance. Key bindings and cooldown and aura layouts come back on this device only.',
     chatHint: 'Type /set and a set name in chat to switch sets.',
     empty: 'No saved sets yet.',
     newSet: 'New set',
@@ -4374,7 +4374,6 @@ export const hudChromeStrings = {
     rename: 'Rename',
     delete: 'Delete',
     active: 'Active',
-    pieces: '{n} pieces',
     summary: '{spec}, {pieces}',
     equipAria: 'Equip set {name}',
     updateAria: 'Update set {name} with your current setup',
@@ -4664,6 +4663,14 @@ export const hudChromeStrings = {
     // The native-tooltip text on the buff-bar overflow badge (hudChrome.unitFrame.
     // buffOverflowLabel): {count} buffs are active but past the low-tier cap, so their
     // icon is hidden. Read tPlural('hudChrome.plurals.buffsHidden', count).
+    // The gear count on a Sets tab row (hudChrome.sets.summary's {pieces}).
+    // Read tPlural('hudChrome.plurals.setPieces', count).
+    setPieces: {
+      one: '{count} piece',
+      few: '{count} pieces',
+      many: '{count} pieces',
+      other: '{count} pieces',
+    },
     buffsHidden: {
       one: '{count} more buff is active but hidden on this graphics preset',
       few: '{count} more buffs are active but hidden on this graphics preset',

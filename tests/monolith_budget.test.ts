@@ -1863,8 +1863,8 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    // LOWERED 9696 -> 9685 with saved sets: saveSet and saveLoadout share one boundary parser (parseSaveSetRequest), and set writes are metered in server/set_write_throttle.ts.
-    ceiling: 9685,
+    // LOWERED 9696 -> 9680 with saved sets: the set command bodies live in server/set_commands.ts (one dispatch call here), metered by server/set_write_throttle.ts.
+    ceiling: 9680,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {

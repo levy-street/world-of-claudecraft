@@ -3,7 +3,13 @@
 // riding the record, rename and case-insensitive names, and persistence.
 
 import { describe, expect, it } from 'vitest';
-import { sanitizeSetLayout } from '../src/sim/class_set_record';
+import {
+  cleanSetName,
+  SET_NAME_MAX_LEN,
+  SET_PET_SLOT_COMMANDS,
+  sanitizeSetLayout,
+  uniqueSetName,
+} from '../src/sim/class_set_record';
 import { ITEMS } from '../src/sim/data';
 import { slotAcceptsItem } from '../src/sim/equipment_rules';
 import { itemCopyPin } from '../src/sim/item_copy_ref';
@@ -13,6 +19,7 @@ import { findSetIndex } from '../src/sim/progression/class_sets';
 import { Sim } from '../src/sim/sim';
 import { migrateCharacterTalentsV2 } from '../src/sim/talent_save_migration';
 import type { EquipSlot, ItemDef, SimEvent } from '../src/sim/types';
+import { PET_SLOT_COMMANDS } from '../src/ui/hud/action_bar/pet_slot_core';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 type GearResult = Extract<SimEvent, { type: 'loadoutGearResult' }>;
@@ -193,7 +200,7 @@ describe('a set carries its action-bar layout and pet stance', () => {
             null,
             { type: 'item', id: 'minor_healing_potion' },
           ],
-          attack: { type: 'ability', id: 'attack' },
+          attack: { type: 'ability', id: 'charge' },
         },
       },
       specs: { arms: { bar: [{ type: 'ability', id: 'mortal_strike' }] } },
@@ -204,7 +211,7 @@ describe('a set carries its action-bar layout and pet stance', () => {
       type: 'item',
       id: 'minor_healing_potion',
     });
-    expect(saved.layout?.forms.normal?.attack).toEqual({ type: 'ability', id: 'attack' });
+    expect(saved.layout?.forms.normal?.attack).toEqual({ type: 'ability', id: 'charge' });
     expect(saved.layout && 'specs' in saved.layout, 'per-spec bars are never stored').toBe(false);
 
     const state = JSON.parse(JSON.stringify(sim.serializeCharacter(pid)));
@@ -388,13 +395,31 @@ describe('review follow-ups: the record', () => {
         name: 'Raid',
         alloc: { ...m.talents },
         bar: [],
-        gear: { chest: { itemId: findWearable(sim, 'chest', () => true), pin: 'p', guid: 'g-1' } },
+        gear: {
+          chest: {
+            itemId: findWearable(sim, 'chest', () => true),
+            pin: 'p',
+            guid: '0f8e2a6c-1b3d-4a5e-9f70-112233445566',
+          },
+        },
         pet: { mode: 'defensive', autoTaunt: true },
       },
     ];
     const state = JSON.parse(JSON.stringify(sim.serializeCharacter(pid)));
     state.loadouts.push({ name: 'Bad', alloc: m.talents, bar: [], pet: { mode: 'berserk' } });
     state.loadouts[0].gear.chest.guid = 'g'.repeat(100);
+    state.loadouts.push({
+      name: 'Kept',
+      alloc: m.talents,
+      bar: [],
+      gear: {
+        chest: {
+          itemId: state.loadouts[0].gear.chest.itemId,
+          pin: 'p',
+          guid: '0f8e2a6c-1b3d-4a5e-9f70-112233445566',
+        },
+      },
+    });
     const again = new Sim({
       seed: 7,
       playerClass: 'warrior',
@@ -403,7 +428,9 @@ describe('review follow-ups: the record', () => {
     });
     const pid2 = again.addPlayer('warrior', 'Again', { state });
     const sets = again.players.get(pid2)?.loadouts ?? [];
-    expect(sets[0].gear?.chest?.guid).toHaveLength(64);
+    // A malformed guid is dropped, not cut, so the piece still matches by its pin.
+    expect(sets[0].gear?.chest).toEqual({ itemId: sets[0].gear?.chest?.itemId, pin: 'p' });
+    expect(sets[2].gear?.chest?.guid).toBe('0f8e2a6c-1b3d-4a5e-9f70-112233445566');
     expect(sets[0].pet).toEqual({ mode: 'defensive', autoTaunt: true });
     expect(sets[1].pet, 'an unknown pet mode is dropped').toBeUndefined();
   });
@@ -456,5 +483,78 @@ describe('review follow-ups: the record', () => {
       null,
       { type: 'item', id: 'minor_healing_potion' },
     ]);
+  });
+});
+
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+
+describe('review follow-ups: persisted shape and bounds', () => {
+  it('re-saves a record from before sets existed without adding layout, pet or guid keys', () => {
+    const { sim, pid } = warrior();
+    const state = JSON.parse(JSON.stringify(sim.serializeCharacter(pid)));
+    const chest = findWearable(sim, 'chest', () => true);
+    const old = {
+      name: 'Old',
+      alloc: meta(sim).talents,
+      bar: ['heroic_strike', null],
+      gear: { chest: { itemId: chest, pin: 'p' } },
+    };
+    state.loadouts = [old];
+    const again = new Sim({
+      seed: 7,
+      playerClass: 'warrior',
+      autoEquip: false,
+      world: EMPTY_TEST_WORLD,
+    });
+    const pid2 = again.addPlayer('warrior', 'Again', { state });
+    const resaved = JSON.parse(JSON.stringify(again.serializeCharacter(pid2))).loadouts[0];
+    expect(Object.keys(resaved).sort()).toEqual(['alloc', 'bar', 'gear', 'name']);
+    expect(resaved.gear).toEqual({ chest: { itemId: chest, pin: 'p' } });
+    expect(resaved.bar).toEqual(['heroic_strike', null]);
+  });
+
+  it('keeps only slots that name a real ability, item or pet command, in place', () => {
+    const layout = sanitizeSetLayout({
+      v: 1,
+      forms: {
+        normal: {
+          bar: [
+            { type: 'ability', id: 'heroic_strike' },
+            { type: 'ability', id: 'x'.repeat(60) },
+            { type: 'item', id: 'minor_healing_potion' },
+            { type: 'item', id: 'not_an_item' },
+            { type: 'pet', id: 'taunt' },
+            { type: 'pet', id: 'dance' },
+          ],
+          attack: { type: 'ability', id: 'made_up' },
+        },
+      },
+    });
+    expect(layout?.forms.normal?.bar).toEqual([
+      { type: 'ability', id: 'heroic_strike' },
+      null,
+      { type: 'item', id: 'minor_healing_potion' },
+      null,
+      { type: 'pet', id: 'taunt' },
+      null,
+    ]);
+    expect(layout?.forms.normal?.attack).toBeNull();
+  });
+
+  it('holds the same pet commands the client pet slot does', () => {
+    expect([...SET_PET_SLOT_COMMANDS].sort()).toEqual([...PET_SLOT_COMMANDS].sort());
+  });
+
+  it('never cuts a name inside an emoji', () => {
+    const emoji = '\u{1F6E1}';
+    const name = `${'a'.repeat(SET_NAME_MAX_LEN - 1)}${emoji}`;
+    const clean = cleanSetName(name);
+    expect(clean).toBe('a'.repeat(SET_NAME_MAX_LEN - 1));
+    expect(LONE_SURROGATE.test(clean)).toBe(false);
+    const dup = `${'b'.repeat(18)}${emoji}x`;
+    const unique = uniqueSetName(dup, [{ name: dup }]);
+    expect(LONE_SURROGATE.test(unique)).toBe(false);
+    expect(unique.length).toBeLessThanOrEqual(SET_NAME_MAX_LEN);
+    expect(unique.endsWith(' (2)')).toBe(true);
   });
 });

@@ -3785,7 +3785,7 @@ export const ja_JP: EnTranslations = {
     },
     "sets": {
       "heading": "保存したセット",
-      "intro": "セットには装備、タレントと専門化、アクションバー、ペットの構え、キー割り当て、クールダウンとオーラの配置が保存されます。",
+      "intro": "セットには装備、タレントと専門化、アクションバー、ペットの構えが保存されます。キー割り当てとクールダウンとオーラの配置は、このデバイスでのみ復元されます。",
       "chatHint": "チャットで /set とセット名を入力すると切り替えられます。",
       "empty": "保存したセットはまだありません。",
       "newSet": "新規セット",
@@ -3798,7 +3798,6 @@ export const ja_JP: EnTranslations = {
       "rename": "名前を変更",
       "delete": "削除",
       "active": "使用中",
-      "pieces": "{n}点",
       "summary": "{spec}、{pieces}",
       "equipAria": "セット{name}を装備",
       "updateAria": "現在の構成でセット{name}を更新",
@@ -3977,6 +3976,12 @@ export const ja_JP: EnTranslations = {
         "few": "残り {count} 秒",
         "many": "残り {count} 秒",
         "other": "残り {count} 秒"
+      },
+      "setPieces": {
+        "one": "{count}点",
+        "few": "{count}点",
+        "many": "{count}点",
+        "other": "{count}点"
       },
       "buffsHidden": {
         "one": "あと{count}個のバフが有効ですが、画質設定によりアイコンが非表示です",

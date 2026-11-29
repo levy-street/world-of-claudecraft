@@ -110,6 +110,33 @@ describe('saved sets through the server', () => {
     expect(lastTal(server, sent)?.loadouts).toHaveLength(SET_WRITE_BURST);
   });
 
+  it('meters applies with the same budget, and a dropped frame marks no heavy rebuild', () => {
+    vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    const { server, session } = setup();
+    command(server, session, { cmd: 'saveSet', name: 'A', bar: [] });
+    const applies = vi.spyOn(server.sim, 'switchLoadout');
+    for (let i = 0; i < SET_WRITE_BURST + 3; i++) {
+      command(server, session, { cmd: 'switchLoadout', index: 0 });
+    }
+    expect(applies).toHaveBeenCalledTimes(SET_WRITE_BURST - 1);
+    const s = session as unknown as { selfHeavyDirty: boolean };
+    s.selfHeavyDirty = false;
+    command(server, session, { cmd: 'switchLoadout', index: 0 });
+    command(server, session, { cmd: 'saveSet', name: 'B', bar: [] });
+    expect(s.selfHeavyDirty, 'a throttled frame must not buy a heavy re-serialize').toBe(false);
+  });
+
+  it('marks the heavy self once an accepted set write reaches the sim', () => {
+    const { server, session } = setup();
+    const s = session as unknown as { selfHeavyDirty: boolean };
+    s.selfHeavyDirty = false;
+    command(server, session, { cmd: 'saveSet', name: 'A', bar: [] });
+    expect(s.selfHeavyDirty).toBe(true);
+    s.selfHeavyDirty = false;
+    command(server, session, { cmd: 'saveSet', bar: [] });
+    expect(s.selfHeavyDirty, 'a malformed frame marks nothing').toBe(false);
+  });
+
   it('delivers setApplied to the owning client when a set is applied', () => {
     const { server, sent, session } = setup();
     command(server, session, { cmd: 'saveSet', name: 'Tank', bar: [] });

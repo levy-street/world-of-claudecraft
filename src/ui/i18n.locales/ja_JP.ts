@@ -9080,6 +9080,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.plurals.secondsRemaining.few': '残り {count} 秒',
   'hudChrome.plurals.secondsRemaining.many': '残り {count} 秒',
   'hudChrome.plurals.secondsRemaining.other': '残り {count} 秒',
+  'hudChrome.plurals.setPieces.one': '{count}点',
+  'hudChrome.plurals.setPieces.few': '{count}点',
+  'hudChrome.plurals.setPieces.many': '{count}点',
+  'hudChrome.plurals.setPieces.other': '{count}点',
   'hudChrome.plurals.buffsHidden.one':
     'あと{count}個のバフが有効ですが、画質設定によりアイコンが非表示です',
   'hudChrome.plurals.buffsHidden.few':
@@ -25703,7 +25707,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.manageSets': 'セットを管理',
   'hudChrome.sets.heading': '保存したセット',
   'hudChrome.sets.intro':
-    'セットには装備、タレントと専門化、アクションバー、ペットの構え、キー割り当て、クールダウンとオーラの配置が保存されます。',
+    'セットには装備、タレントと専門化、アクションバー、ペットの構えが保存されます。キー割り当てとクールダウンとオーラの配置は、このデバイスでのみ復元されます。',
   'hudChrome.sets.chatHint': 'チャットで /set とセット名を入力すると切り替えられます。',
   'hudChrome.sets.empty': '保存したセットはまだありません。',
   'hudChrome.sets.newSet': '新規セット',
@@ -25716,7 +25720,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.sets.rename': '名前を変更',
   'hudChrome.sets.delete': '削除',
   'hudChrome.sets.active': '使用中',
-  'hudChrome.sets.pieces': '{n}点',
   'hudChrome.sets.summary': '{spec}、{pieces}',
   'hudChrome.sets.equipAria': 'セット{name}を装備',
   'hudChrome.sets.updateAria': '現在の構成でセット{name}を更新',

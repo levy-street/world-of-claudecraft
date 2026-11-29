@@ -10,7 +10,7 @@
 // visibly vanishes on every build switch, not just after a relog.
 //
 // This drives the REAL Loadout-switch path a player uses (src/ui/talents_window.ts's
-// Loadout menu -> Sim.switchLoadout + Hud.applyLoadoutBar), not a raw reload(), and
+// Loadout menu -> Sim.switchLoadout + ActionBarController.applyLoadout), not a raw reload(), and
 // captures the action bar while a NON-granting build (Restoration) is active with the
 // Enhancement-only stormstrike still assigned to the freed slot 1.
 //
@@ -100,7 +100,7 @@ const result = await page.evaluate(() => {
 
   // 4. Switch back to Enhancement (normal play), THEN switch to the Restoration
   //    Loadout the way the Talents window dropdown does: switchLoadout, then
-  //    applyLoadoutBar(lo.bar, lo.alloc) (Hud.requestLoadoutSwitch's own sequence).
+  //    applyLoadout(lo.bar, lo.alloc) (the set controller's own sequence on setApplied).
   sim.applyTalents({ spec: 'enhancement', rows: {} });
   const lo = sim.loadouts[restoIdx];
   sim.switchLoadout(restoIdx);

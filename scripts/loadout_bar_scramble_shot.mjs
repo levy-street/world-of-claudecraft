@@ -99,7 +99,7 @@ const setup = await page.evaluate(() => {
 
   // 3. Switch back to Enhancement (simulating normal play away from the saved
   //    build), then switch to the saved Restoration loadout the way the Talents
-  //    window dropdown does: switchLoadout, then applyLoadoutBar(lo.bar, lo.alloc).
+  //    window dropdown does: switchLoadout, then applyLoadout(lo.bar, lo.alloc).
   sim.applyTalents({ spec: 'enhancement', ranks: {}, choices: {} });
   const idx = sim.loadouts.findIndex((l) => l.name === 'Restoration');
   const lo = sim.loadouts[idx];

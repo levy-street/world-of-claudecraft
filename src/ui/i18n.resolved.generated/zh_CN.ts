@@ -3785,7 +3785,7 @@ export const zh_CN: EnTranslations = {
     },
     "sets": {
       "heading": "已保存的方案",
-      "intro": "方案会保存你的装备、天赋与专精、动作条、宠物姿态、按键绑定以及冷却和光环布局。",
+      "intro": "方案会保存你的装备、天赋与专精、动作条和宠物姿态。按键绑定以及冷却和光环布局仅在此设备上恢复。",
       "chatHint": "在聊天中输入 /set 加方案名称即可切换方案。",
       "empty": "还没有保存的方案。",
       "newSet": "新建方案",
@@ -3798,7 +3798,6 @@ export const zh_CN: EnTranslations = {
       "rename": "重命名",
       "delete": "删除",
       "active": "当前",
-      "pieces": "{n} 件",
       "summary": "{spec}，{pieces}",
       "equipAria": "装备方案 {name}",
       "updateAria": "用当前配置更新方案 {name}",
@@ -3977,6 +3976,12 @@ export const zh_CN: EnTranslations = {
         "few": "剩余 {count} 秒",
         "many": "剩余 {count} 秒",
         "other": "剩余 {count} 秒"
+      },
+      "setPieces": {
+        "one": "{count} 件",
+        "few": "{count} 件",
+        "many": "{count} 件",
+        "other": "{count} 件"
       },
       "buffsHidden": {
         "one": "还有 {count} 个增益效果仍然生效，只是因画质设置未显示图标",

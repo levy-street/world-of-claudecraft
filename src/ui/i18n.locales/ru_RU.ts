@@ -10986,6 +10986,10 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.plurals.secondsRemaining.few': 'Осталось {count} сек.',
   'hudChrome.plurals.secondsRemaining.many': 'Осталось {count} сек.',
   'hudChrome.plurals.secondsRemaining.other': 'Осталось {count} сек.',
+  'hudChrome.plurals.setPieces.one': "{count} предмет",
+  'hudChrome.plurals.setPieces.few': "{count} предмета",
+  'hudChrome.plurals.setPieces.many': "{count} предметов",
+  'hudChrome.plurals.setPieces.other': "{count} предмета",
   'hudChrome.plurals.buffsHidden.one':
     'Ещё активно {count} эффектов, но их значки скрыты из-за настроек графики',
   'hudChrome.plurals.buffsHidden.few':
@@ -26169,7 +26173,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.gearBlocked': "Сохраненных предметов, которые сейчас нельзя надеть: {n}.",
   'hudChrome.talents.manageSets': "Управление наборами",
   'hudChrome.sets.heading': "Сохраненные наборы",
-  'hudChrome.sets.intro': "Набор сохраняет снаряжение, таланты и специализацию, панели команд, стойку питомца, назначения клавиш и расположение восстановления и аур.",
+  'hudChrome.sets.intro': "Набор сохраняет снаряжение, таланты и специализацию, панели команд и стойку питомца. Назначения клавиш и расположение восстановления и аур возвращаются только на этом устройстве.",
   'hudChrome.sets.chatHint': "Введите в чате /set и название набора, чтобы переключиться.",
   'hudChrome.sets.empty': "Сохраненных наборов пока нет.",
   'hudChrome.sets.newSet': "Новый набор",
@@ -26182,7 +26186,6 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.sets.rename': "Переименовать",
   'hudChrome.sets.delete': "Удалить",
   'hudChrome.sets.active': "Активен",
-  'hudChrome.sets.pieces': "Предметов: {n}",
   'hudChrome.sets.summary': "{spec}, {pieces}",
   'hudChrome.sets.equipAria': "Надеть набор {name}",
   'hudChrome.sets.updateAria': "Обновить набор {name} текущими настройками",

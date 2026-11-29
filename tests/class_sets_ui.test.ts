@@ -3,8 +3,11 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import type { SavedLoadout, TalentAllocation } from '../src/sim/content/talents';
+import { ITEMS } from '../src/sim/data';
 import { itemCopyPin } from '../src/sim/item_copy_ref';
+import { Sim } from '../src/sim/sim';
 import { buildBagGearSetIndex, setNamesFor } from '../src/ui/bag_gear_sets_core';
+import { Hud } from '../src/ui/hud';
 import { setPrefSources } from '../src/ui/hud/sets';
 import { gearResultLines, resolveSetCommand } from '../src/ui/hud/sets/set_command_core';
 import { SetController, type SetControllerDeps } from '../src/ui/hud/sets/set_controller';
@@ -15,6 +18,7 @@ import {
   setLayoutFromCapture,
 } from '../src/ui/hud/sets/set_layout_core';
 import { buildSetsPanelView } from '../src/ui/hud/sets/sets_panel_view';
+import { SetsPanel } from '../src/ui/hud/sets/sets_tab';
 import type { ActionBarLayout } from '../src/world_api/action_bar';
 
 const ARMS: TalentAllocation = { spec: 'arms', rows: {} };
@@ -367,5 +371,34 @@ describe('review follow-ups: the client half', () => {
     expect(owner.reload).not.toHaveBeenCalled();
     expect(plain.reload).toHaveBeenCalledOnce();
     expect([a.storageKey(), b.storageKey()]).toEqual(['k', 'p']);
+  });
+});
+
+describe('review follow-ups: the tag and the row summary', () => {
+  it('shows the set tag on your own gear but never on an inspected player', () => {
+    const hud = Object.create(Hud.prototype);
+    hud.sim = new Sim({ seed: 42, playerClass: 'warrior', autoEquip: false });
+    hud.optionsHooks = null;
+    hud.sets = { tagLineHtml: () => '<div class="tt-set-tag">Sets: Tank</div>' };
+    const helm = Object.values(ITEMS).find((def) => def.slot === 'helmet');
+    if (!helm) throw new Error('no helmet fixture');
+    expect(hud.itemTooltip(helm, false)).toContain('tt-set-tag');
+    const wearer = { templateId: 'mage', level: 20, specId: 'arcane', membershipActive: false };
+    expect(hud.itemTooltip(helm, false, undefined, undefined, wearer)).not.toContain('tt-set-tag');
+  });
+
+  it('counts pieces with a plural and leaves the count off a talents-only set', () => {
+    const panel = new SetsPanel({} as never);
+    const row = (pieces: number) =>
+      (panel as unknown as { rowHtml(c: string, r: unknown): string }).rowHtml('warrior', {
+        index: 0,
+        name: 'A',
+        active: false,
+        pieces,
+        specId: 'arms',
+      });
+    expect(row(1)).toContain('1 piece<');
+    expect(row(3)).toContain('3 pieces');
+    expect(row(0)).not.toMatch(/\d piece/);
   });
 });

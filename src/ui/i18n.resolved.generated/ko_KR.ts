@@ -3785,7 +3785,7 @@ export const ko_KR: EnTranslations = {
     },
     "sets": {
       "heading": "저장한 세트",
-      "intro": "세트에는 장비, 특성과 전문화, 행동 단축바, 소환수 태세, 키 설정, 재사용 대기시간과 오라 배치가 저장됩니다.",
+      "intro": "세트에는 장비, 특성과 전문화, 행동 단축바, 소환수 태세가 저장됩니다. 키 설정과 재사용 대기시간 및 오라 배치는 이 기기에서만 복원됩니다.",
       "chatHint": "채팅에 /set과 세트 이름을 입력하면 세트를 바꿉니다.",
       "empty": "아직 저장한 세트가 없습니다.",
       "newSet": "새 세트",
@@ -3798,7 +3798,6 @@ export const ko_KR: EnTranslations = {
       "rename": "이름 변경",
       "delete": "삭제",
       "active": "사용 중",
-      "pieces": "{n}개",
       "summary": "{spec}, {pieces}",
       "equipAria": "{name} 세트 장착",
       "updateAria": "현재 구성으로 {name} 세트 갱신",
@@ -3977,6 +3976,12 @@ export const ko_KR: EnTranslations = {
         "few": "{count}초 남음",
         "many": "{count}초 남음",
         "other": "{count}초 남음"
+      },
+      "setPieces": {
+        "one": "{count}개",
+        "few": "{count}개",
+        "many": "{count}개",
+        "other": "{count}개"
       },
       "buffsHidden": {
         "one": "{count}개의 버프가 활성 상태이지만 그래픽 설정으로 아이콘이 숨겨져 있습니다",

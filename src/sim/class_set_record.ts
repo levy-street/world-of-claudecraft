@@ -9,25 +9,40 @@
 
 import {
   ACTION_BAR_LAYOUT_MAX_ID_LEN,
+  type ActionBarFormLayout,
   type ActionBarLayout,
+  type ActionBarLayoutForm,
+  type ActionBarSlotAction,
   actionBarLayoutIsEmpty,
   sanitizeActionBarLayout,
 } from '../world_api/action_bar';
+import type { PetCommand } from '../world_api/pet';
+import { ABILITIES } from './content/classes';
 import {
   cloneAllocation,
   SAVED_LOADOUT_BAR_SLOTS,
   type SavedLoadout,
   type SavedSetPet,
 } from './content/talents';
+import { ITEMS } from './data';
 import { cloneGearSet } from './loadout_gear';
 import { isPetMode } from './pet/pet_assist';
 
 /** Longest set name, in UTF-16 units. Shared by save, rename, and repair. */
 export const SET_NAME_MAX_LEN = 24;
 
+/** Cut `value` to at most `max` UTF-16 units without splitting a surrogate pair,
+ *  so an emoji at the cut is dropped whole rather than left as half a character. */
+function cutName(value: string, max: number): string {
+  let out = value.slice(0, max);
+  const last = out.charCodeAt(out.length - 1);
+  if (last >= 0xd800 && last <= 0xdbff) out = out.slice(0, -1);
+  return out;
+}
+
 /** Trim and bound a set name; empty means "no usable name". */
 export function cleanSetName(value: unknown): string {
-  return typeof value === 'string' ? value.trim().slice(0, SET_NAME_MAX_LEN).trim() : '';
+  return typeof value === 'string' ? cutName(value.trim(), SET_NAME_MAX_LEN).trim() : '';
 }
 
 /** `name`, or `name (2)`, `name (3)`... until no set in `taken` already uses it
@@ -37,7 +52,7 @@ export function uniqueSetName(name: string, taken: readonly { name: string }[]):
   if (!used.has(setNameKey(name))) return name;
   for (let n = 2; ; n++) {
     const suffix = ` (${n})`;
-    const candidate = `${name.slice(0, SET_NAME_MAX_LEN - suffix.length).trimEnd()}${suffix}`;
+    const candidate = `${cutName(name, SET_NAME_MAX_LEN - suffix.length).trimEnd()}${suffix}`;
     if (!used.has(setNameKey(candidate))) return candidate;
   }
 }
@@ -63,16 +78,47 @@ export function setNameKey(name: string): string {
   return name.toLowerCase();
 }
 
+/** The pet-bar commands a set's pet slot may hold. The client's pet slot core
+ *  (PET_SLOT_COMMANDS) owns the same list; tests/class_sets.test.ts pins them equal. */
+export const SET_PET_SLOT_COMMANDS: ReadonlySet<string> = new Set<PetCommand>([
+  'attack',
+  'taunt',
+  'stop',
+  'defensive',
+  'aggressive',
+  'assist',
+]);
+
+/** A slot survives only if it names something real: a known ability, a known
+ *  item, or a pet-bar command. A crafted save cannot fill every slot of every
+ *  form with made-up ids that the snapshot and the autosave then carry forever. */
+function realSlot(action: ActionBarSlotAction | null): ActionBarSlotAction | null {
+  if (!action) return null;
+  if (action.type === 'ability') return ABILITIES[action.id] ? action : null;
+  if (action.type === 'item') return ITEMS[action.id] ? action : null;
+  return SET_PET_SLOT_COMMANDS.has(action.id) ? action : null;
+}
+
 /**
  * Bound a set's action-bar layout. The shared action-bar sanitizer owns slot and
- * id validation (the same one the server's hotbar column uses); this then drops
- * `specs`, which a set never stores (its normal bar IS its spec's bar), so a set
- * can never carry more than one bar per form.
+ * id shape (the same one the server's hotbar column uses); this then drops slots
+ * naming nothing real (keeping its position empty) and `specs`, which a set
+ * never stores (its normal bar IS its spec's bar), so a set can never carry more
+ * than one bar per form.
  */
 export function sanitizeSetLayout(value: unknown): ActionBarLayout | undefined {
   const clean = sanitizeActionBarLayout(value);
   if (!clean) return undefined;
-  const layout: ActionBarLayout = { v: clean.v, forms: clean.forms };
+  const forms: Partial<Record<ActionBarLayoutForm, ActionBarFormLayout>> = {};
+  for (const [key, form] of Object.entries(clean.forms) as [
+    ActionBarLayoutForm,
+    ActionBarFormLayout,
+  ][]) {
+    const bar = form.bar.map(realSlot);
+    const attack = form.attack === undefined ? undefined : realSlot(form.attack);
+    forms[key] = { ...form, bar, ...(attack !== undefined ? { attack } : {}) };
+  }
+  const layout: ActionBarLayout = { v: clean.v, forms };
   return actionBarLayoutIsEmpty(layout) ? undefined : layout;
 }
 

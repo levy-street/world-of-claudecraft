@@ -8,6 +8,7 @@ import {
 import { MAX_LOADOUTS, repairAllocation, type SavedLoadout } from './content/talents';
 import { ITEMS } from './data';
 import { slotAcceptsItem } from './equipment_rules';
+import { isItemGuid } from './item_provenance';
 import type { SavedGearSet } from './loadout_gear';
 import { isEquipSlot, type PlayerClass } from './types';
 
@@ -51,7 +52,9 @@ function repairGearSet(value: unknown): SavedGearSet | undefined {
     // disagree with what equipping actually allows.
     const def = ITEMS[itemId];
     if (!def || !slotAcceptsItem(def, key)) continue;
-    const guid = typeof piece.guid === 'string' && piece.guid !== '' ? piece.guid.slice(0, 64) : '';
+    // A malformed guid is dropped, not cut: a cut guid can never match a copy, while
+    // without one the piece still matches by its pin.
+    const guid = isItemGuid(piece.guid) ? piece.guid : '';
     out[key] = {
       itemId,
       pin: typeof piece.pin === 'string' ? piece.pin : '',
