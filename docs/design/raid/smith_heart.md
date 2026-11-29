@@ -3469,7 +3469,7 @@ IP-checked in `docs/design/naming-audit.md`). Cosmetic only, like every deed rew
 | Command | Does |
 |---|---|
 | `/dev heart` | help line |
-| `/dev heart enter [normal]` | claim a fresh run and step in at the Cleft |
+| `/dev heart enter [normal\|heroic]` | step in at the Cleft through the real claim path: a named tier (the leader's) gives up a live run of the other tier and claims a fresh one, so `heroic` playtests the Heroic trash, the per-boss Heroic lock and the finale pay; bare, the party's live run, else a fresh Normal one |
 | `/dev heart tp <area or boss>` | jump inside the run (enters first): cleft, gallery, pit, balcony, ring, ringse, ringsw, breath, bridge, cornice, quench, ice, lake, heat, forge, anvil, heart or portal (the Seal Dais beside the portal), heartroom or final (the Heart's Arrival Terrace); a guardian's name (hammer, breathboss, quenchboss, heatboss) lands beside it |
 | `/dev heart kill <what>` | kill a vein's fight (hammer: the whole Hammer Council; breath, quench, heat), the final boss (final), all four guardians (guardians), one pack (`pack h1` and so on), every pack (trash), or all; kills credit through the normal death path, so gates and seal follow on the next tick |
 | `/dev heart gates` | open every gate of the run |

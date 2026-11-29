@@ -94,6 +94,65 @@ describe('/dev heart', () => {
     expect(Math.hypot(p.x - o.x - entry.x, p.z - o.z - entry.z)).toBeLessThan(4);
   });
 
+  it('enter defaults to Normal and enter heroic claims a fresh Heroic run', () => {
+    const { sim, dev, claim } = devSim();
+    dev('/dev heart enter');
+    const normal = claim();
+    expect(normal?.difficulty).toBe('normal');
+    // Inside a Normal run: heroic gives it up and claims Heroic through the
+    // real path, its trash on the raid's Heroic step.
+    sim.drainEvents();
+    expect(dev('/dev heart enter heroic')).toBe(true);
+    const heroic = claim();
+    expect(heroic).not.toBeNull();
+    expect(heroic?.difficulty).toBe('heroic');
+    expect(sim.ctx.dungeonDifficulty(sim.player.id)).toBe('heroic');
+    expect(
+      sim.ctx.instances.filter((i) => i.dungeonId === SMITH_HEART_DUNGEON && i.partyKey !== null),
+    ).toHaveLength(1);
+    const warder = heroic?.mobIds
+      .map((id) => sim.ctx.entities.get(id))
+      .find((e) => e?.templateId === 'heart_ring_warder');
+    expect(warder?.mechanicDamageMult).toBe(1.03);
+    expect(logs(sim.tick())).toContain("[dev] Entering the Smith's Heart (heroic).");
+    // Heroic again keeps the live Heroic run; normal swaps back.
+    dev('/dev heart enter heroic');
+    expect(claim()).toBe(heroic);
+    dev('/dev heart enter normal');
+    expect(claim()?.difficulty).toBe('normal');
+    expect(sim.ctx.dungeonDifficulty(sim.player.id)).toBe('normal');
+  });
+
+  it("a bare enter, or a member's, joins the party's live run whatever its tier", () => {
+    const sim = new Sim({ seed: 17, playerClass: 'warrior', autoEquip: false, devCommands: true });
+    const lead = sim.player.id;
+    const other = sim.addPlayer('mage', 'Joiner');
+    sim.partyInvite(other, lead);
+    sim.partyAccept(other);
+    const dev = (line: string, pid: number) => handleSmithHeartDevChat(sim.ctx, line, pid);
+    dev('/dev heart enter heroic', lead);
+    const runs = () =>
+      sim.ctx.instances.filter((i) => i.dungeonId === SMITH_HEART_DUNGEON && i.partyKey !== null);
+    expect(runs()).toHaveLength(1);
+    const heroic = runs()[0];
+    expect(heroic.difficulty).toBe('heroic');
+    // The member's bare enter and its named Normal both join the Heroic run.
+    dev('/dev heart enter', other);
+    dev('/dev heart enter normal', other);
+    expect(runs()).toEqual([heroic]);
+    expect(sim.ctx.dungeonDifficulty(lead)).toBe('heroic');
+    // The leader's bare enter keeps it too.
+    dev('/dev heart enter', lead);
+    expect(runs()).toEqual([heroic]);
+    expect(heroic.difficulty).toBe('heroic');
+  });
+
+  it('enter refuses an unknown tier with the help line', () => {
+    const { dev, claim } = devSim();
+    expect(dev('/dev heart enter mythic')).toBe(true);
+    expect(claim()).toBeNull();
+  });
+
   it('tp lands on walkable floor at the field height for every area', () => {
     const { sim, dev, claim } = devSim();
     dev('/dev heart enter');

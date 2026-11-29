@@ -4,7 +4,13 @@
 // dev-only too, encounters/smith_heart/entry.ts).
 //
 //   /dev heart                       this help line
-//   /dev heart enter [normal]        claim a fresh run and step in at the Cleft
+//   /dev heart enter [normal|heroic] step in at the Cleft through the real
+//                                    claim path: a named tier (the leader's)
+//                                    gives up a live run of the other tier and
+//                                    claims a fresh one (heroic plays the
+//                                    Heroic trash, the per-boss Heroic lock and
+//                                    the finale pay); bare, the party's live
+//                                    run, else a fresh Normal one
 //   /dev heart feat <council|breath|quench|heat|final|all> <grant|reset>
 //                                    the encounter feats and their rewards
 //                                    (smith_heart_feat_dev.ts)
@@ -238,7 +244,7 @@ const GUARDIAN_IDS: ReadonlySet<string> = new Set([
 const COUNCIL_IDS: ReadonlySet<string> = new Set(COUNCIL_TEMPLATE_IDS);
 
 const HELP =
-  '[dev] /dev heart enter [normal] | feat <council|breath|quench|heat|final|all> <grant|reset> | tp <cleft|gallery|pit|hammer|balcony|ring|ringse|ringsw|breath|bridge|cornice|breathboss|quench|ice|lake|quenchboss|heat|forge|anvil|heatboss|heart|portal|heartroom|final> | kill <hammer|guardian|singer|council|breath|quench|heat|final|guardians|ring|pack <id>|trash|all> | loot [boss] | gates | portal | seal | pool <k> | arrival | final [pull|reset|death|normal|heroic|mythic|quarter <breath|quench|hammer|heat|ring>|fill [vein|all] [pct]|burst|shock|fist|whirl|devils|embers|freeze|cold <n>|ice|wind [deg]|bolt|drawn|orbs|tremor|anvil|shell|strike [n]|fusion <steam|magma|firestorm|hail|avalanche|spires> [now]|opposites] | regroup [area] | reset | council [pull|reset|intro|death [guardian|singer]|heroic [on|off]|mythic [on|off]|energy <n>|hp <guardian|singer|both> <pct>|wrath|weight|rush|wake|rock|bolt|song|resonance [n]|soul <guardian|singer>|soulpip <n>] | breath [pull|reset|intro|death|heroic [on|off]|mythic [on|off]|phase2|blow [deg|n|e|s|w]|calm|circle|inhale|roar|sky|chain|eye|conductor|tornado|gust [deg]|isles [0|1]|ride [0|1]|home|killisle|bulwark|windworn|heart [2|portal a|b|c|d|carry|burst]] | quench [pull|reset|intro|death|heroic [on|off]|mythic [on|off]|phase2|blades|cold <n>|burst|splash|chain [n]|immune|huddle|hole|crack|breath|slash|flurry] | heat [pull|reset|intro|death|heroic [on|off]|mythic [on|off]|phase <1-3>|intermission|fist|flare|seeds|zones|ember|coal|brand]';
+  '[dev] /dev heart enter [normal|heroic] | feat <council|breath|quench|heat|final|all> <grant|reset> | tp <cleft|gallery|pit|hammer|balcony|ring|ringse|ringsw|breath|bridge|cornice|breathboss|quench|ice|lake|quenchboss|heat|forge|anvil|heatboss|heart|portal|heartroom|final> | kill <hammer|guardian|singer|council|breath|quench|heat|final|guardians|ring|pack <id>|trash|all> | loot [boss] | gates | portal | seal | pool <k> | arrival | final [pull|reset|death|normal|heroic|mythic|quarter <breath|quench|hammer|heat|ring>|fill [vein|all] [pct]|burst|shock|fist|whirl|devils|embers|freeze|cold <n>|ice|wind [deg]|bolt|drawn|orbs|tremor|anvil|shell|strike [n]|fusion <steam|magma|firestorm|hail|avalanche|spires> [now]|opposites] | regroup [area] | reset | council [pull|reset|intro|death [guardian|singer]|heroic [on|off]|mythic [on|off]|energy <n>|hp <guardian|singer|both> <pct>|wrath|weight|rush|wake|rock|bolt|song|resonance [n]|soul <guardian|singer>|soulpip <n>] | breath [pull|reset|intro|death|heroic [on|off]|mythic [on|off]|phase2|blow [deg|n|e|s|w]|calm|circle|inhale|roar|sky|chain|eye|conductor|tornado|gust [deg]|isles [0|1]|ride [0|1]|home|killisle|bulwark|windworn|heart [2|portal a|b|c|d|carry|burst]] | quench [pull|reset|intro|death|heroic [on|off]|mythic [on|off]|phase2|blades|cold <n>|burst|splash|chain [n]|immune|huddle|hole|crack|breath|slash|flurry] | heat [pull|reset|intro|death|heroic [on|off]|mythic [on|off]|phase <1-3>|intermission|fist|flare|seeds|zones|ember|coal|brand]';
 
 /** Where `/dev heart breath pull` sets the player down: on the Cornice, a
  *  few strides west of the guardian. */
@@ -354,10 +360,35 @@ export function handleSmithHeartDevChat(ctx: SimContext, raw: string, pid: numbe
     return true;
   }
   if (verb === 'enter') {
-    // The blockout has one tier; heroic waits for phase 2.
-    ctx.setDungeonDifficulty('normal', pid);
-    if (enterDungeon(ctx, SMITH_HEART_DUNGEON, pid, true))
-      log(ctx, pid, "[dev] Entering the Smith's Heart (normal).");
+    // Either tier the raid claims in play (Heroic since the parity pass:
+    // SELF_TUNED_HEROIC_DUNGEON_IDS). The claim is the real one (the
+    // selection, then enterDungeon), so a Heroic run carries the Heroic trash,
+    // the per-boss Heroic lock and the finale pay. A named tier from the
+    // party's leader (or a lone player) gives up a live run of the other tier
+    // first (the reset verb's path); a bare `enter`, or a member's, joins the
+    // party's live run whatever its tier (the bot raid's members enter after
+    // their leader), and claims Normal when there is none.
+    const tier = arg === '' ? null : arg === 'normal' || arg === 'heroic' ? arg : undefined;
+    if (tier === undefined) {
+      ctx.error(pid, HELP);
+      return true;
+    }
+    const party = ctx.partyOf(pid);
+    const leads = !party || party.leader === pid;
+    const key = ctx.instanceKeyFor(pid);
+    const held = ctx.instances.find(
+      (i) => i.dungeonId === SMITH_HEART_DUNGEON && i.partyKey === key,
+    );
+    if (tier !== null && leads && held && held.difficulty !== tier) {
+      if (claimFor(ctx, pid) === held) leaveDungeon(ctx, pid);
+      freeInstance(ctx, held);
+    }
+    const kept = tier === null || !leads ? held : undefined;
+    if (!kept && leads) ctx.setDungeonDifficulty(tier ?? 'normal', pid);
+    if (enterDungeon(ctx, SMITH_HEART_DUNGEON, pid, true)) {
+      const claimed = claimFor(ctx, pid)?.difficulty ?? tier ?? 'normal';
+      log(ctx, pid, `[dev] Entering the Smith's Heart (${claimed}).`);
+    }
     return true;
   }
   if (verb === 'tp') {
