@@ -49,8 +49,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.council.enrageResponse': '計畫在此之前擊敗議會。',
   'bossJournal.smithHeart.council.weightSummary':
     '每{every}秒對他的坦克施法{cast}秒：一記相當於普通攻擊{mult}倍的重擊，並疊加一層重錘之壓，持續{seconds}秒。每層使他的自動攻擊對該坦克的傷害提高{per}，層數沒有上限。',
-  'bossJournal.smithHeart.council.weightResponse':
-    '{swap}層時換坦。',
+  'bossJournal.smithHeart.council.weightResponse': '{swap}層時換坦。',
   'bossJournal.smithHeart.council.hammerfallName': '落錘',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '每攻擊{every}次，他的重擊會橫掃前方{arc}度弧形範圍，最遠{range}碼，對範圍內所有人造成相當於一次普通攻擊{share}的傷害。',

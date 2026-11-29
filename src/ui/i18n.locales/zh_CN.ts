@@ -49,8 +49,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.council.enrageResponse': '计划在此之前击败议会。',
   'bossJournal.smithHeart.council.weightSummary':
     '每{every}秒，对他的坦克施法{cast}秒：一记相当于普通攻击{mult}倍的重击，并施加一层重锤之压，持续{seconds}秒。每层使他的自动攻击对该坦克的伤害提高{per}，层数没有上限。',
-  'bossJournal.smithHeart.council.weightResponse':
-    '{swap}层时换坦。',
+  'bossJournal.smithHeart.council.weightResponse': '{swap}层时换坦。',
   'bossJournal.smithHeart.council.hammerfallName': '锤落',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '每{every}次攻击，他的重击会横扫前方{arc}度、{range}码内的扇形区域，对其中的所有人造成相当于一次攻击{share}的伤害。',

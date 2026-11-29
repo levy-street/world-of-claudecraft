@@ -49,8 +49,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.council.enrageResponse': 'それまでに評議会を倒しきる計画を立てること。',
   'bossJournal.smithHeart.council.weightSummary':
     '{every}秒ごとに、タンクへ{cast}秒の詠唱：通常攻撃の{mult}倍の一撃を与え、{seconds}秒間の槌の重みを1スタック付与する。スタックごとに、彼の自動攻撃がそのタンクに{per}強く当たる。スタックの上限はない。',
-  'bossJournal.smithHeart.council.weightResponse':
-    '{swap}スタックでタンクを交代すること。',
+  'bossJournal.smithHeart.council.weightResponse': '{swap}スタックでタンクを交代すること。',
   'bossJournal.smithHeart.council.hammerfallName': '槌落とし',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '{every}回の攻撃ごとに、その一撃が前方{arc}度、{range}ヤードまでを薙ぎ払い、範囲内の全員に通常攻撃の{share}を与える。',

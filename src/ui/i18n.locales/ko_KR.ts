@@ -49,8 +49,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.council.enrageResponse': '그 전에 의회를 끝낼 계획을 세우세요.',
   'bossJournal.smithHeart.council.weightSummary':
     '{every}초마다 자신의 방어 담당에게 {cast}초 시전: 일반 공격의 {mult}배에 달하는 일격을 가하고 {seconds}초 동안 망치의 무게 중첩을 하나 남깁니다. 중첩마다 그의 자동 공격이 그 방어 담당에게 {per} 더 강하게 들어가며, 중첩에는 제한이 없습니다.',
-  'bossJournal.smithHeart.council.weightResponse':
-    '{swap}중첩에서 방어 담당을 교대하세요.',
+  'bossJournal.smithHeart.council.weightResponse': '{swap}중첩에서 방어 담당을 교대하세요.',
   'bossJournal.smithHeart.council.hammerfallName': '망치 내려찍기',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '{every}번째 공격마다 일격이 앞쪽 {arc}도 범위를 {range}야드까지 휩쓸어, 범위 안의 모두에게 일반 공격의 {share}만큼 피해를 줍니다.',
