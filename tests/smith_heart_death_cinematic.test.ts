@@ -38,6 +38,7 @@ vi.mock('../server/db', () => ({
 import { existsSync } from 'node:fs';
 import { GameServer } from '../server/game';
 import { VOICE_LINES } from '../src/game/voice_manifest.generated';
+import { cinematicHidesEntity } from '../src/render/cinematic_cast_core';
 import { sharedUniforms } from '../src/render/gfx';
 import {
   beginScriptedScene,
@@ -53,9 +54,11 @@ import { clearHeartFinalMemoryForTest } from '../src/render/smith_heart/heart_fi
 import { FinalFx } from '../src/render/smith_heart_fx';
 import {
   DEATH_BARS_IN,
+  DEATH_CAMERA_AIR,
   DEATH_HAND_BACK,
   DEATH_SHOTS,
   type DeathCameraInput,
+  type DeathCameraShot,
   deathBars,
   deathBlend,
   deathCamera,
@@ -281,32 +284,193 @@ describe("the camera's shots", () => {
 
   it('frames what each beat shows', () => {
     const c = (t: number) => deathCamera(input(t));
-    // The face: close on the eyes (inside one body height), from a little
-    // under them, on a long lens.
+    // The face: a medium close-up from a breath under the eyes, the crown
+    // above them in frame (aimed over the eyes), on a long lens.
     const face = c(DEATH_FACE + 2);
     const eyes = input(0).head;
-    expect(dist(face, eyes)).toBeLessThan(14);
+    expect(dist(face, eyes)).toBeLessThan(14 * 1.4);
     expect(face.py).toBeLessThan(eyes.y);
-    expect(Math.abs(face.ty - eyes.y)).toBeLessThan(14 * 0.06);
-    expect(face.fov).toBeLessThanOrEqual(30);
-    // The veins: high over the Anvil, looking down at its centre.
+    expect(face.ty).toBeGreaterThan((eyes.y + input(0).chest.y) / 2);
+    expect(face.fov).toBeLessThanOrEqual(36);
+    // The veins: high over the Anvil, looking down at the body.
     const veins = c(3.5);
-    expect(veins.py - input(0).center.y).toBeGreaterThan(50);
-    expect(Math.hypot(veins.tx - 95, veins.tz - 195)).toBeLessThan(6);
-    // The call: craning up after the crystal on a tightening lens (it stays
-    // big in the frame as it climbs).
+    expect(veins.py - input(0).foot.y).toBeGreaterThan(35);
+    expect(Math.hypot(veins.tx - 100, veins.tz - 200)).toBeLessThan(6);
+    // The call: tilting up after the crystal on a tightening lens.
     const call0 = c(DEATH_LAUNCH);
     const call1 = c(DEATH_LAUNCH + 1.2);
     expect(call1.ty).toBeGreaterThan(call0.ty);
-    expect(call1.py).toBeGreaterThan(call0.py);
     expect(call1.fov).toBeLessThan(call0.fov);
-    // The return: behind the viewer, the portal ahead.
-    const back = c(DEATH_RETURN + 1);
-    const v = input(0).viewer;
-    const portal = input(0).portal;
-    expect(Math.hypot(back.px - portal.x, back.pz - portal.z)).toBeGreaterThan(
-      Math.hypot(v.x - portal.x, v.z - portal.z),
-    );
+    // The return: a high crane over the husk, rising as it goes.
+    const r0 = c(DEATH_RETURN + 0.2);
+    const r1 = c(DEATH_END - DEATH_HAND_BACK - 0.1);
+    expect(r1.py).toBeGreaterThan(r0.py);
+    expect(r1.py - input(0).foot.y).toBeGreaterThan(40);
+  });
+
+  describe('the storyboard in the room (the body at the Anvil, its drawn size)', () => {
+    // The live points as the room gives them (final_fx.ts frameCinematic):
+    // the body knelt at the Anvil, its Head and Chest sockets, the breach
+    // north of the crystal's hover, the exit 20 yd NE of the centre.
+    const S = 21.6;
+    const foot = { x: 0, y: 0, z: 0 };
+    const facing = -2.356;
+    const head = { x: -2.3, y: 10.7, z: -3.7 };
+    const chest = { x: -2.3, y: 7.0, z: -3.7 };
+    const crystalAt = (t: number) => {
+      if (t < DEATH_TEAR) return { ...chest };
+      // Torn out and lifted over the head (deathCrystalPoint's hover).
+      if (t < DEATH_LAUNCH)
+        return {
+          x: -2.3,
+          y: chest.y + (15.7 - chest.y) * Math.min(1, (t - DEATH_TEAR) / 0.8),
+          z: -3.7,
+        };
+      const k = Math.min(1, (t - DEATH_LAUNCH) / 1.5);
+      return { x: -2.3, y: 15.7 + 300 * k, z: -3.7 + 240 * k };
+    };
+    const room = (t: number, calm = false): DeathCameraInput => ({
+      t,
+      foot,
+      facing,
+      head,
+      chest,
+      height: S,
+      rent: { x: -2.1, y: 137.6, z: 93.9 },
+      crystal: crystalAt(t),
+      center: { x: 0, y: 0, z: 0 },
+      viewer: { x: -33, y: 0, z: -33 },
+      portal: { x: 20, y: 0, z: 20 },
+      calm,
+    });
+    /** Where `p` lands in the letterboxed 16:9 frame (|x| <= 1 and
+     *  |y| <= the bars' share is on screen; null when behind the lens). */
+    const project = (s: DeathCameraShot, p: { x: number; y: number; z: number }) => {
+      const f = new THREE.Vector3(s.tx - s.px, s.ty - s.py, s.tz - s.pz).normalize();
+      const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
+      const u = new THREE.Vector3().crossVectors(r, f);
+      const d = new THREE.Vector3(p.x - s.px, p.y - s.py, p.z - s.pz);
+      const z = d.dot(f);
+      if (z <= 0) return null;
+      const th = Math.tan(((s.fov / 2) * Math.PI) / 180);
+      return { x: d.dot(r) / z / (th * (16 / 9)), y: d.dot(u) / z / th };
+    };
+    /** The letterbox's bars cover 12% of the height top and bottom. */
+    const BAR = 0.76;
+    const inFrame = (s: DeathCameraShot, p: { x: number; y: number; z: number }) => {
+      const q = project(s, p);
+      return !!q && Math.abs(q.x) <= 1 && Math.abs(q.y) <= BAR;
+    };
+    // The crown: the halo of crystals over the kneeling head.
+    const crown = { x: head.x, y: head.y + 0.2 * S, z: head.z };
+    const times = (from: number, to: number) => {
+      const out: number[] = [];
+      for (let t = from; t < to; t += 0.1) out.push(t);
+      return out;
+    };
+    const span = (shot: string) => {
+      const i = DEATH_SHOTS.findIndex((x) => x.shot === shot);
+      const next = DEATH_SHOTS[i + 1]?.at ?? DEATH_END - DEATH_HAND_BACK;
+      return [DEATH_SHOTS[i].at + 0.05, next - 0.05] as const;
+    };
+
+    it('keeps the whole kneeling body, crown to knees, in every wide shot', () => {
+      // The fall (a low hero angle: crown to knee, from the knee's strike;
+      // before it the body stands), the veins, the cooling, the heart's
+      // opening framing, the return: crown to feet.
+      const knee = { x: 0, y: 0.15 * S, z: 0 };
+      for (const t of times(0.7, span('fall')[1])) {
+        const s = deathCamera(room(t));
+        expect(inFrame(s, crown), `crown at ${t.toFixed(1)}`).toBe(true);
+        expect(inFrame(s, knee), `knee at ${t.toFixed(1)}`).toBe(true);
+      }
+      const wide: [number, number][] = [
+        [...span('veins')],
+        [...span('cooling')],
+        [span('heart')[0], 17.0],
+        [...span('return')],
+      ];
+      for (const [a, b] of wide)
+        for (const t of times(a, b)) {
+          const s = deathCamera(room(t));
+          expect(inFrame(s, crown), `crown at ${t.toFixed(1)}`).toBe(true);
+          expect(inFrame(s, foot), `feet at ${t.toFixed(1)}`).toBe(true);
+        }
+    });
+
+    it('keeps the standing crown in frame as the fall opens', () => {
+      const standing = { x: 0, y: S, z: 0 };
+      for (const t of times(0.6, 0.7)) expect(inFrame(deathCamera(room(t)), standing)).toBe(true);
+      for (const t of [0.05, 0.2, 0.4])
+        expect(inFrame(deathCamera(room(t)), standing), `crown at ${t}`).toBe(true);
+    });
+
+    it('holds the face with its crown and its chest gem through the close-up', () => {
+      for (const t of times(...span('face'))) {
+        const s = deathCamera(room(t));
+        expect(inFrame(s, crown), `crown at ${t.toFixed(1)}`).toBe(true);
+        expect(inFrame(s, head), `eyes at ${t.toFixed(1)}`).toBe(true);
+        expect(inFrame(s, chest), `gem at ${t.toFixed(1)}`).toBe(true);
+      }
+    });
+
+    it('frames the torn crystal over the husk, then the breach, then the flight', () => {
+      for (const t of times(span('heart')[0], 17.0))
+        expect(inFrame(deathCamera(room(t)), crystalAt(t))).toBe(true);
+      // The far framing: the husk and the cracking vault in one frame.
+      const far = deathCamera(room(18.8));
+      expect(inFrame(far, crown)).toBe(true);
+      expect(inFrame(far, { x: -2.1, y: 110, z: 80 })).toBe(true);
+      // The call: the husk at the foot of the frame as the crystal goes.
+      for (const t of times(...span('call'))) {
+        const s = deathCamera(room(t));
+        expect(inFrame(s, crown), `husk at ${t.toFixed(1)}`).toBe(true);
+      }
+    });
+
+    it('never shows the exit portal in the farewell, and the renderer hides it throughout', () => {
+      const gate = [
+        { x: 20, y: 0, z: 20 },
+        { x: 20, y: 8, z: 20 },
+        { x: 20, y: 30, z: 20 },
+      ];
+      for (const t of times(...span('return'))) {
+        const s = deathCamera(room(t));
+        for (const p of gate) expect(inFrame(s, p), `exit at ${t.toFixed(1)}`).toBe(false);
+      }
+      // Wherever a shot's geometry cannot promise it (the call looks north
+      // over the room), the exit is never drawn while the scene plays.
+      expect(cinematicHidesEntity({ kind: 'object', templateId: 'dungeon_exit' })).toBe(true);
+    });
+
+    it('never stands inside the body or the rock, and never jumps within a shot', () => {
+      let prev: DeathCameraShot | null = null;
+      let prevShot = '';
+      for (let t = 0.02; t < DEATH_END - DEATH_HAND_BACK; t += 1 / 60) {
+        const s = { ...deathCamera(room(t)) };
+        const shot = deathShotAt(t).shot;
+        // Clear of the body (its kneeling bulk round its feet and chest).
+        const across = Math.hypot(s.px - foot.x, s.pz - foot.z);
+        expect(across > 0.5 * S || s.py > 1.2 * S, `inside the body at ${t.toFixed(2)}`).toBe(true);
+        // In the chasm's open air.
+        expect(Math.hypot(s.px, s.pz)).toBeLessThanOrEqual(DEATH_CAMERA_AIR + 1e-6);
+        // A film's moves: within a shot, never more than a stride a frame.
+        if (prev && shot === prevShot) {
+          const step = Math.hypot(s.px - prev.px, s.py - prev.py, s.pz - prev.pz);
+          expect(step, `jump at ${t.toFixed(2)} in ${shot}`).toBeLessThan(1.5);
+          const aim = Math.hypot(s.tx - prev.tx, s.ty - prev.ty, s.tz - prev.tz);
+          expect(aim, `aim jump at ${t.toFixed(2)} in ${shot}`).toBeLessThan(2.5);
+        }
+        prev = s;
+        prevShot = shot;
+      }
+    });
+
+    it('glides from the heart into the call with no jump cut', () => {
+      const a = { ...deathCamera(room(DEATH_SHOTS[5].at - 0.01)) };
+      const b = deathCamera(room(DEATH_SHOTS[5].at + 0.01));
+      expect(Math.hypot(a.px - b.px, a.py - b.py, a.pz - b.pz)).toBeLessThan(0.5);
+    });
   });
 
   it('holds every shot still under reduced motion, and moves it otherwise', () => {

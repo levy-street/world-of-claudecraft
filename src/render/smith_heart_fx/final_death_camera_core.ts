@@ -1,26 +1,33 @@
 // The Masterless Strength's death cinematic through the camera, the pure
 // half (the scene: final_death_core.ts; final_fx.ts feeds the points and
 // publishes the shot through ../scripted_cinematic_core.ts, which the
-// renderer lays over its chase camera). Each shot is a camera position and a
-// look target built from the scene's own points this frame (the body's feet
-// and facing, its head and chest, the crystal, the viewer, the exit portal),
-// so it frames the body wherever the fight left it and whatever its size:
-//  1. the fall      low and wide, in front of the body, a slow push in;
-//  2. the veins     high over the Anvil, all four altars in frame, a slow
-//                   turn as they go out one by one;
-//  3. the face      on its eyes (the rig's head bone), from a little under
-//                   them on a long lens, a slow push;
-//  4. the cooling   three-quarters on, a slow arc round the cooling body;
-//  5. the heart     low before the husk, looking up at the crystal, then
-//                   tilting up as the vault over it splits open;
-//  6. the call      from the south, craning up after the crystal on a
-//                   tightening lens as it shoots through the gap;
-//  7. the return    behind the viewer, the exit portal opening ahead, the
-//                   husk whole or out of frame (final_death_return_core.ts),
-//                   then the shot hands back to the chase camera.
-// Hard cuts between shots, as a film cuts; the bars and the blend ease in
-// and out at the ends. Reduced motion holds every shot still (no push, no
-// arc), the cuts and the framing unchanged.
+// renderer lays over its chase camera). The owner's approved storyboard
+// (2026-11-29, framings 1B 2A 3B 4A 5A-to-B 6A 7C), each shot built from the
+// scene's own points this frame (the body's feet and facing, its Head and
+// Chest sockets, the crystal, the breach), so it frames the body wherever it
+// fell and at its drawn size:
+//  1. the fall      a low hero angle off its left shoulder, looking up at it
+//                   as it drops to its knee, a slow push in;
+//  2. the veins     high over the Anvil on a diagonal, the whole platform
+//                   and the body at its heart, a slow orbit and settle;
+//  3. the face      a medium close-up: face, crown and the chest gem, from a
+//                   breath under the eyes, a slow push;
+//  4. the cooling   three-quarters on, the whole kneeling body, a slow arc;
+//  5. the heart     the body whole with the crystal torn out over its head,
+//                   then the camera swings low round it (never through it)
+//                   to the breach's far side and tilts up at the cracking
+//                   vault;
+//  6. the call      from the far side of the breach, low: the husk whole at
+//                   the foot of the frame, tilting after the crystal as it
+//                   shoots through the gap;
+//  7. the return    a high crane over the husk, rising, looking down on it
+//                   from the exit's side (the exit itself always behind the
+//                   lens; the renderer also hides it until the scene hands
+//                   back), then the shot hands back to the chase camera.
+// Hard cuts between shots, as a film cuts; every move is eased. No camera
+// ever leaves the chasm's open air (`DEATH_CAMERA_AIR`). Reduced motion
+// holds every shot still (no push, no arc, no crane), the cuts and the
+// framing unchanged.
 //
 // Node-only (RENDER_PURE_CORES): no three.js, no DOM, deterministic.
 
@@ -33,8 +40,6 @@ import {
   DEATH_VEIN_FIRST,
   DEATH_VOICE,
 } from './final_death_core';
-import { DEATH_RENT } from './final_death_rent_core';
-import { type DeathReturnShot, deathReturnShot } from './final_death_return_core';
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (v: number) => {
@@ -125,25 +130,38 @@ export interface DeathCameraShot {
   bars: number;
 }
 
-function set(
-  out: DeathCameraShot,
-  px: number,
-  py: number,
-  pz: number,
-  tx: number,
-  ty: number,
-  tz: number,
-  fov: number,
-): DeathCameraShot {
-  out.px = px;
-  out.py = py;
-  out.pz = pz;
-  out.tx = tx;
-  out.ty = ty;
-  out.tz = tz;
-  out.fov = fov;
-  return out;
-}
+/** No camera stands further than this from the room's centre (yards,
+ *  across the floor): the chasm's open air (no rock within 88 yd). */
+export const DEATH_CAMERA_AIR = 82;
+
+/** The framings, in the body's drawn heights (`S`) where they scale with it
+ *  and in yards where they are the room's (the veins, the breach's far
+ *  side). Angles are off the body's facing toward its left (radians); a pair
+ *  is the move's two ends. */
+export const DEATH_FRAMES = {
+  fall: { angle: 0.43, push: [1.5, 1.25], up: 0.05, aim: [0.64, 0.53], fov: 52 },
+  veins: { angle: 0.4, swing: 0.12, dist: 52, up: [45, 40], aim: 2, fov: 52 },
+  face: { side: 0.14, push: [1.3, 1.14], under: 0.05, lift: 0.17, fov: 35 },
+  cooling: { arc: [0.62, 0.26], dist: 1.74, up: 0.28, aim: 0.42, fov: 42 },
+  heart: {
+    a: { angle: 0.175, push: [1.7, 1.55], up: 0.14, lift: 3, fov: 50 },
+    b: { side: -18, along: -46, up: 2, aimSide: -7.4, aimAlong: 46, aimUp: 44, fov: 66 },
+    /** The swing from A to B (scene seconds). */
+    swing: [17.0, 18.7],
+  },
+  call: {
+    side: -14,
+    along: -55,
+    up: 1,
+    aimAlong: 38,
+    aimUp: [37, 50],
+    fov: [60, 55],
+    /** Seconds the call glides on from the heart's last framing (one
+     *  continuous move across the two beats, never a jump cut). */
+    glide: 1.1,
+  },
+  ret: { dist: [15, 22], up: [38, 54], aim: 6, fov: [46, 40] },
+} as const;
 
 /** The scene's camera at `t`: the shot, its lens, the blend and the bars. */
 export function deathCamera(
@@ -164,142 +182,185 @@ export function deathCamera(
   const { shot, since, span } = deathShotAt(t);
   // The shot's own move (held still under reduced motion).
   const m = c.calm ? 0.5 : smooth(since / span);
-  const fx = Math.sin(c.facing);
-  const fz = Math.cos(c.facing);
-  // The body's left (cos f, -sin f).
-  const lx = Math.cos(c.facing);
-  const lz = -Math.sin(c.facing);
-  const H = Math.max(3, c.head.y - c.foot.y);
+  const f = c.facing;
+  const F = c.foot;
+  const S = Math.max(8, c.height);
+  // The breach's heading off the body (the call and the heart's far side).
+  const br = Math.atan2(c.rent.x - F.x, c.rent.z - F.z);
   switch (shot) {
     case 'fall': {
-      const d = lerp(H * 3.9, H * 3.1, m);
-      set(
-        out,
-        c.foot.x + fx * d + lx * H * 1.6,
-        c.foot.y + H * 0.35,
-        c.foot.z + fz * d + lz * H * 1.6,
-        c.foot.x,
-        c.foot.y + H * 0.55,
-        c.foot.z,
-        48,
-      );
+      const k = DEATH_FRAMES.fall;
+      polar(out, F, f + k.angle, lerp(k.push[0], k.push[1], m) * S, k.up * S);
+      // Standing as it opens, the aim settles down with the body onto its knee
+      // (its crown never leaves the frame).
+      const sink = c.calm ? 1 : smooth(t / 0.9);
+      aim(out, F.x, F.y + lerp(k.aim[0], k.aim[1], sink) * S, F.z, k.fov);
       break;
     }
     case 'veins': {
-      // High over the Anvil, from the side the body faces, turning slowly.
-      const a0 = Math.atan2(fx, fz) + 0.35;
-      const a = a0 + lerp(-0.18, 0.18, m);
-      // Inside the chasm's open air (no rock within 88 yd of the centre),
-      // high enough that the near altar and the far one are both in frame.
-      const r = 80;
-      set(
-        out,
-        c.center.x + Math.sin(a) * r,
-        c.center.y + 80,
-        c.center.z + Math.cos(a) * r,
-        c.center.x - Math.sin(a) * 4,
-        c.center.y,
-        c.center.z - Math.cos(a) * 4,
-        62,
-      );
+      const k = DEATH_FRAMES.veins;
+      const a = f + k.angle + lerp(-k.swing, k.swing, m);
+      polar(out, F, a, k.dist, lerp(k.up[0], k.up[1], m));
+      // A little past the body, so the platform beyond fills the frame.
+      aim(out, F.x - Math.sin(f) * 4, F.y + k.aim, F.z - Math.cos(f) * 4, k.fov);
       break;
     }
     case 'face': {
-      // On the eyes, from a little under them (the bowed head looks down at
-      // the lens), on a long lens so the face fills the frame, not the crown.
-      const S = Math.max(4, c.height);
-      const d = lerp(S * 0.8, S * 0.66, m);
-      set(
+      const k = DEATH_FRAMES.face;
+      const d = lerp(k.push[0], k.push[1], m) * S;
+      const H = c.head;
+      out.px = H.x + Math.sin(f) * d + Math.cos(f) * k.side * S;
+      out.py = H.y - k.under * S;
+      out.pz = H.z + Math.cos(f) * d - Math.sin(f) * k.side * S;
+      aim(
         out,
-        c.head.x + fx * d + lx * S * 0.07,
-        c.head.y - S * 0.11,
-        c.head.z + fz * d + lz * S * 0.07,
-        c.head.x,
-        c.head.y + S * 0.025,
-        c.head.z,
-        26,
+        (H.x + c.chest.x) / 2,
+        (H.y + c.chest.y) / 2 + k.lift * S,
+        (H.z + c.chest.z) / 2,
+        k.fov,
       );
       break;
     }
     case 'cooling': {
-      // A little over it, looking down onto the cooling crust (the floor
-      // behind it, never the far spires over its head), on a longer lens.
-      const a = c.facing + lerp(0.95, 0.55, m);
-      const d = H * 2.5;
-      set(
-        out,
-        c.foot.x + Math.sin(a) * d,
-        c.foot.y + H * 1.05,
-        c.foot.z + Math.cos(a) * d,
-        c.chest.x,
-        lerp(c.chest.y, c.foot.y + H * 0.5, 0.5),
-        c.chest.z,
-        40,
-      );
+      const k = DEATH_FRAMES.cooling;
+      polar(out, F, f + lerp(k.arc[0], k.arc[1], m), k.dist * S, k.up * S);
+      aim(out, F.x, F.y + k.aim * S, F.z, k.fov);
       break;
     }
     case 'heart': {
-      const d = H * 2.3;
-      // The vault splitting overhead draws the eye up (the crystal stays in
-      // the lower frame, the gap and its shaft above it).
-      const up = c.calm ? 0 : smooth((t - DEATH_RENT.crack) / 1.6);
-      set(
-        out,
-        c.foot.x + fx * d - lx * H * 0.5,
-        c.foot.y + H * 0.25,
-        c.foot.z + fz * d - lz * H * 0.5,
-        lerp(c.crystal.x, c.rent.x, 0.16 * up),
-        lerp(c.crystal.y, c.rent.y, 0.16 * up),
-        lerp(c.crystal.z, c.rent.z, 0.16 * up),
-        lerp(46, 42, m) + 14 * up,
-      );
+      const k = DEATH_FRAMES.heart;
+      const C = c.crystal;
+      // A: the body whole, the crystal over its head (a slow push).
+      const pa = c.calm
+        ? 0.5
+        : smooth((t - (DEATH_TEAR - 0.3)) / (k.swing[0] - (DEATH_TEAR - 0.3)));
+      const aA = f + k.a.angle;
+      const dA = lerp(k.a.push[0], k.a.push[1], pa) * S;
+      const yA = k.a.up * S;
+      const tAx = (F.x + C.x) / 2;
+      const tAy = F.y + (C.y - F.y) / 2 + k.a.lift;
+      const tAz = (F.z + C.z) / 2;
+      // B: low on the breach's far side, the vault cracking overhead.
+      const aB = br + Math.atan2(k.b.side, k.b.along);
+      const dB = Math.hypot(k.b.side, k.b.along);
+      const tBx = F.x + Math.cos(br) * k.b.aimSide + Math.sin(br) * k.b.aimAlong;
+      const tBz = F.z - Math.sin(br) * k.b.aimSide + Math.cos(br) * k.b.aimAlong;
+      const tBy = F.y + k.b.aimUp;
+      // The swing round the body (the shorter way, never through it).
+      const w = c.calm ? 0 : smooth((t - k.swing[0]) / (k.swing[1] - k.swing[0]));
+      polar(out, F, aA + angleDelta(aA, aB) * w, lerp(dA, dB, w), lerp(yA, k.b.up, w));
+      aim(out, lerp(tAx, tBx, w), lerp(tAy, tBy, w), lerp(tAz, tBz, w), lerp(k.a.fov, k.b.fov, w));
       break;
     }
     case 'call': {
-      // From the south of the body (north is +z) and low, looking up past
-      // the crystal at the open gap; once it is called the camera cranes
-      // after it on a tightening lens, so it stays big in the frame.
-      const d = H * 2.6;
-      const go = smooth((t - DEATH_LAUNCH) / 1.3);
-      const crane = c.calm ? 0 : go;
-      set(
+      const k = DEATH_FRAMES.call;
+      const go = c.calm ? 0 : smooth((t - DEATH_LAUNCH) / 1.4);
+      polar(out, F, br + Math.atan2(k.side, k.along), Math.hypot(k.side, k.along), k.up);
+      aim(
         out,
-        c.foot.x + lx * H * 0.5,
-        c.foot.y + H * 0.3 + (c.crystal.y - c.foot.y) * 0.3 * crane,
-        c.foot.z - d,
-        lerp(c.crystal.x, c.rent.x, 0.35 * (1 - go)),
-        lerp(c.crystal.y, c.rent.y, 0.35 * (1 - go)),
-        lerp(c.crystal.z, c.rent.z, 0.35 * (1 - go)),
-        lerp(58, 30, go),
+        F.x + Math.cos(br) * k.side + Math.sin(br) * k.aimAlong,
+        F.y + lerp(k.aimUp[0], k.aimUp[1], go),
+        F.z - Math.sin(br) * k.side + Math.cos(br) * k.aimAlong,
+        lerp(k.fov[0], k.fov[1], go),
       );
+      // It opens where the heart's swing left the lens and glides on.
+      const g = c.calm ? 1 : smooth(since / k.glide);
+      if (g < 1) {
+        heartFar(_far, F, br);
+        out.px = lerp(_far.px, out.px, g);
+        out.py = lerp(_far.py, out.py, g);
+        out.pz = lerp(_far.pz, out.pz, g);
+        out.tx = lerp(_far.tx, out.tx, g);
+        out.ty = lerp(_far.ty, out.ty, g);
+        out.tz = lerp(_far.tz, out.tz, g);
+        out.fov = lerp(_far.fov, out.fov, g);
+      }
       break;
     }
     case 'return': {
-      // Behind the viewer, the portal ahead, the husk whole or out of frame.
-      // The kneeling mass sits a little ahead of its feet.
-      _husk.x = c.foot.x + fx * c.height * 0.1;
-      _husk.y = c.foot.y;
-      _husk.z = c.foot.z + fz * c.height * 0.1;
-      const r = deathReturnShot(
-        c.viewer,
-        c.portal,
-        _husk,
-        Math.max(4, c.height),
-        m,
-        _ret,
-        c.backdrop,
+      const k = DEATH_FRAMES.ret;
+      // From the exit's side, so the exit stays behind and under the lens.
+      const dx = c.portal.x - F.x;
+      const dz = c.portal.z - F.z;
+      const toward = dx * dx + dz * dz > 1 ? Math.atan2(dx, dz) : f + Math.PI;
+      polar(out, F, toward, lerp(k.dist[0], k.dist[1], m), lerp(k.up[0], k.up[1], m));
+      // On the kneeling mass (between its feet and its bowed head).
+      aim(
+        out,
+        (F.x + c.head.x) / 2,
+        F.y + k.aim,
+        (F.z + c.head.z) / 2,
+        lerp(k.fov[0], k.fov[1], m),
       );
-      set(out, r.px, r.py, r.pz, r.tx, r.ty, r.tz, r.fov);
       break;
     }
   }
+  inAir(out, c.center);
   out.bars = deathBars(t);
   out.weight = deathBlend(t);
   return out;
 }
 
-const _husk = { x: 0, y: 0, z: 0 };
-const _ret: DeathReturnShot = { px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0, fov: 50, pick: 0 };
+/** The camera `d` yards from `o` across the floor at heading `a`, `up` over it. */
+function polar(out: DeathCameraShot, o: P3, a: number, d: number, up: number): void {
+  out.px = o.x + Math.sin(a) * d;
+  out.py = o.y + up;
+  out.pz = o.z + Math.cos(a) * d;
+}
+
+function aim(out: DeathCameraShot, x: number, y: number, z: number, fov: number): void {
+  out.tx = x;
+  out.ty = y;
+  out.tz = z;
+  out.fov = fov;
+}
+
+/** The heart's far framing (its B: low on the breach's far side, the vault
+ *  overhead), the call's opening. */
+function heartFar(out: DeathCameraShot, F: P3, br: number): DeathCameraShot {
+  const k = DEATH_FRAMES.heart.b;
+  polar(out, F, br + Math.atan2(k.side, k.along), Math.hypot(k.side, k.along), k.up);
+  aim(
+    out,
+    F.x + Math.cos(br) * k.aimSide + Math.sin(br) * k.aimAlong,
+    F.y + k.aimUp,
+    F.z - Math.sin(br) * k.aimSide + Math.cos(br) * k.aimAlong,
+    k.fov,
+  );
+  return out;
+}
+
+const _far: DeathCameraShot = {
+  px: 0,
+  py: 0,
+  pz: 0,
+  tx: 0,
+  ty: 0,
+  tz: 0,
+  fov: 50,
+  weight: 0,
+  bars: 0,
+};
+
+/** The signed shortest turn from heading `a` to `b` (radians). */
+export function angleDelta(a: number, b: number): number {
+  let d = (b - a) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
+
+/** Keep the camera inside the chasm's open air (pulled in toward the room's
+ *  centre across the floor, its height kept). */
+function inAir(out: DeathCameraShot, center: P3): void {
+  const dx = out.px - center.x;
+  const dz = out.pz - center.z;
+  const r = Math.hypot(dx, dz);
+  if (r <= DEATH_CAMERA_AIR) return;
+  const k = DEATH_CAMERA_AIR / r;
+  out.px = center.x + dx * k;
+  out.pz = center.z + dz * k;
+}
 
 /** The letterbox at `t`: in at the start, out over the hand-back. */
 export function deathBars(t: number): number {
