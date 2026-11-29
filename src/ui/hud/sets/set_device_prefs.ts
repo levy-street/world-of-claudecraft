@@ -39,9 +39,10 @@ export class SetDevicePrefs {
     return `${SET_PREFS_PREFIX}${this.scope()}:${setNameKey(name)}`;
   }
 
-  /** Snapshot every source's stored value under set `name`. */
-  capture(name: string): void {
-    if (!this.storage) return;
+  /** The live sources' stored values as one snapshot, not yet kept under any
+   *  set: a save stages this and commits it (store) once the server accepts. */
+  snapshot(): string | null {
+    if (!this.storage) return null;
     const blob: Record<string, string | null> = {};
     for (const source of this.sources()) {
       const key = source.storageKey();
@@ -51,11 +52,22 @@ export class SetDevicePrefs {
         blob[key] = null;
       }
     }
+    return JSON.stringify(blob);
+  }
+
+  /** Keep a staged snapshot under set `name`. */
+  store(name: string, snapshot: string | null): void {
+    if (snapshot === null) return;
     try {
-      this.storage.setItem(this.key(name), JSON.stringify(blob));
+      this.storage?.setItem(this.key(name), snapshot);
     } catch {
       // Storage can be unavailable in private browsing modes.
     }
+  }
+
+  /** Snapshot every source's stored value under set `name` right away. */
+  capture(name: string): void {
+    this.store(name, this.snapshot());
   }
 
   /** Write set `name`'s snapshot back and reload each source. Returns false when

@@ -185,7 +185,14 @@ function controller(sets: SavedLoadout[]) {
     applySetLayout: vi.fn(),
     applyLoadout: vi.fn(),
   };
-  const prefs = { capture: vi.fn(), apply: vi.fn(), rename: vi.fn(), remove: vi.fn() };
+  const prefs = {
+    capture: vi.fn(),
+    snapshot: vi.fn(() => 'SNAP'),
+    store: vi.fn(),
+    apply: vi.fn(),
+    rename: vi.fn(),
+    remove: vi.fn(),
+  };
   const errors: string[] = [];
   let now = 0;
   let spectating = false;
@@ -227,7 +234,9 @@ describe('SetController', () => {
       captureGear: true,
       layout: { v: 1, forms: { normal: { bar: [] } } },
     });
-    expect(prefs.capture).toHaveBeenCalledWith('Tank');
+    expect(prefs.store, 'the device snapshot waits for the server').not.toHaveBeenCalled();
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank' });
+    expect(prefs.store).toHaveBeenCalledWith('Tank', 'SNAP');
   });
 
   it('installs the bar and prefs only once the apply is confirmed for that index', () => {
@@ -400,5 +409,95 @@ describe('review follow-ups: the tag and the row summary', () => {
     expect(row(1)).toContain('1 piece<');
     expect(row(3)).toContain('3 pieces');
     expect(row(0)).not.toMatch(/\d piece/);
+  });
+});
+
+describe('device prefs follow only an accepted save or rename', () => {
+  function realPrefs() {
+    const data = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+      removeItem: (k: string) => void data.delete(k),
+    };
+    const source = { storageKey: () => 'woc_keybinds:x', reload: vi.fn() };
+    const prefs = new SetDevicePrefs(
+      storage,
+      () => 'warrior:Bob',
+      () => [source],
+    );
+    return { storage, prefs };
+  }
+
+  function withPrefs(sets: SavedLoadout[], prefs: SetDevicePrefs) {
+    const world = {
+      loadouts: sets,
+      saveSet: vi.fn(),
+      switchLoadout: vi.fn(),
+      renameLoadout: vi.fn(),
+      deleteLoadout: vi.fn(),
+    };
+    let now = 0;
+    const deps: SetControllerDeps = {
+      world: () => world as unknown as ReturnType<SetControllerDeps['world']>,
+      actionBar: () => ({
+        captureSetLayout: () => ({ v: 1, forms: {} }),
+        applySetLayout: vi.fn(),
+        applyLoadout: vi.fn(),
+      }),
+      currentBar: () => [],
+      barChanged: vi.fn(),
+      prefs,
+      log: vi.fn(),
+      showError: vi.fn(),
+      changed: vi.fn(),
+      now: () => now,
+      spectating: () => false,
+    };
+    return {
+      sets: new SetController(deps),
+      advance: (ms: number) => {
+        now += ms;
+      },
+    };
+  }
+
+  it('keeps the old snapshot when the server refuses or drops a save', () => {
+    const { storage, prefs } = realPrefs();
+    storage.setItem('woc_keybinds:x', 'OLD');
+    prefs.capture('Tank');
+    const { sets, advance } = withPrefs([set('Tank')], prefs);
+    storage.setItem('woc_keybinds:x', 'NEW');
+    sets.save('Tank');
+    // Refused (in combat) or throttled: no setSaved ever arrives.
+    advance(6000);
+    sets.tick();
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank' });
+    prefs.apply('Tank');
+    expect(storage.getItem('woc_keybinds:x'), 'the old snapshot survives').toBe('OLD');
+  });
+
+  it('stores the snapshot taken at save time once the save is accepted', () => {
+    const { storage, prefs } = realPrefs();
+    const { sets } = withPrefs([], prefs);
+    storage.setItem('woc_keybinds:x', 'AT_SAVE');
+    sets.save('Tank');
+    storage.setItem('woc_keybinds:x', 'LATER');
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'tank' });
+    prefs.apply('Tank');
+    expect(storage.getItem('woc_keybinds:x')).toBe('AT_SAVE');
+  });
+
+  it('leaves the snapshot under the current name when a rename is refused', () => {
+    const { storage, prefs } = realPrefs();
+    storage.setItem('woc_keybinds:x', 'A');
+    prefs.capture('Tank');
+    const { sets } = withPrefs([set('Tank')], prefs);
+    expect(sets.rename(0, 'Prot')).toBe(true);
+    expect(prefs.has('Tank'), 'nothing moves before the server accepts').toBe(true);
+    expect(prefs.has('Prot')).toBe(false);
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Prot', from: 'Tank' });
+    expect(prefs.has('Tank')).toBe(false);
+    expect(prefs.has('Prot')).toBe(true);
   });
 });

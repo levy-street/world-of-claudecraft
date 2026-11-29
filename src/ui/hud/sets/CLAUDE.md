@@ -18,6 +18,9 @@ worn gear, the action-bar layout, and the pet stance. This directory is the CLIE
 ## Rules
 - **Apply is confirmed, never optimistic.** The bar and device prefs install on the sim's
   `setApplied` event for the requested index. A refused apply sends none.
+- **So are a save's and a rename's device prefs.** A save stages its snapshot and stores it
+  on the sim's `setSaved` event; a rename moves it on `setSaved` with `from`. A refused or
+  throttled write sends none, so the set keeps its old snapshot.
 - **One matching rule.** Whether a copy is in a set is `savedPieceMatches`
   (`src/sim/loadout_gear.ts`): guid for a tracked copy, else id plus pin. Tags, the bag
   Favorites headings and the swap all use it.

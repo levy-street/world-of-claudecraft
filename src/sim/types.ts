@@ -10712,6 +10712,16 @@ export type SimEvent = { pid?: number } & (
       index: number;
     }
   | {
+      /** A set save or rename was accepted (src/sim/progression/class_sets.ts).
+       *  The client commits the device prefs it staged for that write on this,
+       *  so a refused or dropped write keeps the set's old snapshot. `from` is
+       *  the old name on a rename. */
+      type: 'setSaved';
+      pid: number;
+      name: string;
+      from?: string;
+    }
+  | {
       type: 'salvageResult';
       ok: boolean;
       itemId: string;

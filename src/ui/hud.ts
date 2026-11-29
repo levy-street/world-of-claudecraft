@@ -5187,8 +5187,7 @@ export class Hud {
       this.confirmDialog(title, body, okText, cancelText, onOk),
     showError: (text) => this.showError(text),
   });
-  // Saved sets (src/ui/hud/sets/): the controller owns save/apply/rename/delete and
-  // the client halves (bar layout, device prefs); the panel is the sheet's Sets tab.
+  // Saved sets (src/ui/hud/sets/): the controller, then the sheet's Sets tab panel.
   private readonly sets: SetController = new SetController({
     world: () => this.sim,
     actionBar: () => this.actionBarController,
@@ -11732,6 +11731,7 @@ export class Hud {
         }
         case 'loadoutGearResult':
         case 'setApplied':
+        case 'setSaved':
           this.sets.onEvent(ev);
           break;
         case 'salvageResult': {

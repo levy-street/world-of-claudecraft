@@ -9,8 +9,13 @@
 // for. A refused apply (in combat, an arena match) sends no event, so the bar can
 // never change under talents that did not. Offline the event lands in the same
 // frame; online it rides the next event batch.
+//
+// SO ARE THE DEVICE PREFS OF A SAVE OR RENAME. A save stages this device's
+// snapshot and a rename only asks; both land on the sim's `setSaved` event. A
+// refused save (in combat) or a frame the server's set-write throttle dropped
+// sends none, so the set keeps the snapshot it had.
 
-import { cleanSetName } from '../../../sim/class_set_record';
+import { cleanSetName, setNameKey } from '../../../sim/class_set_record';
 import type { SavedLoadout, TalentAllocation } from '../../../sim/content/talents';
 import { MAX_LOADOUTS } from '../../../sim/content/talents';
 import { findSetIndex } from '../../../sim/progression/class_sets';
@@ -58,8 +63,15 @@ interface PendingApply {
   requestedAt: number;
 }
 
+interface PendingSave {
+  snapshot: string | null;
+  requestedAt: number;
+}
+
 export class SetController {
   private pending: PendingApply | null = null;
+  // Device snapshots staged by a save, by set name key, until its setSaved.
+  private readonly pendingSaves = new Map<string, PendingSave>();
   // The set-membership index behind every tooltip's set tag, rebuilt only when
   // the set list itself changes (a new array from the sim or the mirror).
   private tagIndex: BagGearSetIndex | null = null;
@@ -93,7 +105,10 @@ export class SetController {
       captureGear: true,
       layout: this.deps.actionBar().captureSetLayout(),
     });
-    this.deps.prefs.capture(clean);
+    this.pendingSaves.set(setNameKey(clean), {
+      snapshot: this.deps.prefs.snapshot(),
+      requestedAt: this.deps.now(),
+    });
     this.deps.changed();
     return true;
   }
@@ -115,8 +130,8 @@ export class SetController {
       this.deps.showError(t('hudChrome.sets.nameTaken', { name: clean }));
       return false;
     }
+    // The device snapshot moves on the server's setSaved, never before it.
     this.deps.world().renameLoadout(index, clean);
-    this.deps.prefs.rename(set.name, clean);
     this.deps.changed();
     return true;
   }
@@ -160,6 +175,20 @@ export class SetController {
       }
       return;
     }
+    if (ev.type === 'setSaved') {
+      if (this.deps.spectating()) return;
+      if (ev.from !== undefined) {
+        // A rename moves the snapshot whichever tab asked: it follows the set.
+        this.deps.prefs.rename(ev.from, ev.name);
+      } else {
+        const key = setNameKey(ev.name);
+        const staged = this.pendingSaves.get(key);
+        this.pendingSaves.delete(key);
+        if (staged) this.deps.prefs.store(ev.name, staged.snapshot);
+      }
+      this.deps.changed();
+      return;
+    }
     if (ev.type !== 'setApplied') return;
     if (this.deps.spectating()) return;
     const pending = this.pending;
@@ -190,10 +219,16 @@ export class SetController {
     return `<div class="tt-sub tt-set-tag">${esc(t('hudChrome.sets.tagLine', { names: formatList(names) }))}</div>`;
   }
 
-  /** Per-frame: drop an apply the server never confirmed. */
+  /** Per-frame: drop an apply or a staged save the server never confirmed. */
   tick(): void {
-    if (this.pending && this.deps.now() - this.pending.requestedAt > APPLY_TIMEOUT_MS) {
+    const now = this.deps.now();
+    if (this.pending && now - this.pending.requestedAt > APPLY_TIMEOUT_MS) {
       this.pending = null;
+    }
+    if (this.pendingSaves.size > 0) {
+      for (const [key, staged] of this.pendingSaves) {
+        if (now - staged.requestedAt > APPLY_TIMEOUT_MS) this.pendingSaves.delete(key);
+      }
     }
   }
 }

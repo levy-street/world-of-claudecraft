@@ -125,6 +125,7 @@ export function saveClassSet(ctx: SimContext, request: SaveSetRequest, pid?: num
   }
   markTalentSnapshotDirty(r.meta, revisionBeforeMutation);
   ctx.emit({ type: 'log', pid: r.e.id, text: `Saved build "${clean}".`, color: '#ffd100' });
+  ctx.emit({ type: 'setSaved', pid: r.e.id, name: clean });
   return r.meta.activeLoadout;
 }
 
@@ -343,10 +344,12 @@ export function renameClassSet(
     return false;
   }
   const revisionBeforeMutation = r.meta.wireRev;
+  const from = r.meta.loadouts[index].name;
   r.meta.loadouts = r.meta.loadouts.map((saved, savedIndex) =>
     savedIndex === index ? { ...saved, name: clean } : saved,
   );
   markTalentSnapshotDirty(r.meta, revisionBeforeMutation);
+  ctx.emit({ type: 'setSaved', pid: r.e.id, name: clean, from });
   return true;
 }
 
