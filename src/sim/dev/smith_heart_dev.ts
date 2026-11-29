@@ -181,7 +181,12 @@ import {
 import { HEAT_LIP_WALL } from '../encounters/smith_heart/heat_ids';
 import { setTierHealthDevScale } from '../encounters/smith_heart/tier_health';
 import { setDungeonGatesDevOpen } from '../instances/dungeon_gates';
-import { enterDungeon, freeInstance, leaveDungeon } from '../instances/dungeons';
+import {
+  enterDungeon,
+  freeInstance,
+  instanceClaimContains,
+  leaveDungeon,
+} from '../instances/dungeons';
 import { instanceHalfWidthOf } from '../instances/instance_footprint';
 import type { InstanceSlot } from '../sim';
 import type { SimContext } from '../sim_context';
@@ -380,6 +385,15 @@ export function handleSmithHeartDevChat(ctx: SimContext, raw: string, pid: numbe
       (i) => i.dungeonId === SMITH_HEART_DUNGEON && i.partyKey === key,
     );
     if (tier !== null && leads && held && held.difficulty !== tier) {
+      // freeInstance moves nobody: with anyone else inside, giving the run up
+      // would strand them in a dropped claim, so the swap waits for them.
+      for (const meta of ctx.players.values()) {
+        const e = ctx.entities.get(meta.entityId);
+        if (meta.entityId !== pid && e && instanceClaimContains(held, e.pos)) {
+          ctx.error(pid, "[dev] Someone is still inside the Smith's Heart run; it stays.");
+          return true;
+        }
+      }
       if (claimFor(ctx, pid) === held) leaveDungeon(ctx, pid);
       freeInstance(ctx, held);
     }

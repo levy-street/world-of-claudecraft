@@ -145,6 +145,12 @@ describe('/dev heart', () => {
     dev('/dev heart enter', lead);
     expect(runs()).toEqual([heroic]);
     expect(heroic.difficulty).toBe('heroic');
+    // With the member inside, the leader's named Normal never drops the run
+    // under them (freeInstance moves nobody).
+    dev('/dev heart enter normal', lead);
+    expect(runs()).toEqual([heroic]);
+    expect(heroic.difficulty).toBe('heroic');
+    expect(heroic.partyKey).not.toBeNull();
   });
 
   it('enter refuses an unknown tier with the help line', () => {
