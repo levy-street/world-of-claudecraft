@@ -113,7 +113,7 @@ describe('/dev heart', () => {
     const warder = heroic?.mobIds
       .map((id) => sim.ctx.entities.get(id))
       .find((e) => e?.templateId === 'heart_ring_warder');
-    expect(warder?.mechanicDamageMult).toBe(1.03);
+    expect(warder?.mechanicDamageMult).toBe(1.29);
     expect(logs(sim.tick())).toContain("[dev] Entering the Smith's Heart (heroic).");
     // Heroic again keeps the live Heroic run; normal swaps back.
     dev('/dev heart enter heroic');

@@ -1,7 +1,9 @@
 // The Smith's Heart's Heroic trash (content/dungeon_difficulty.ts
 // SELF_TUNED_HEROIC_TRASH_TUNING, applied by instances/difficulty.ts): on a
-// Heroic claim the eight trash templates of the spawn list take the raid's own
-// boss step (health 1.29, melee and kit 1.03, the heroic move-speed floor),
+// Heroic claim the eight trash templates of the spawn list take health 1.29
+// (the raid's own boss step), melee and kit 1.29 (the owner's decision of
+// 2026-11-29: the damage step equals the health step) and the heroic
+// move-speed floor (the Hammer Vein Warder exempt: it keeps its slow 4.2),
 // Normal spawns them as authored, the boss bodies and every encounter add keep
 // their own tier numbers (no double scale), and the claim draws exactly the
 // rng it drew before (determinism).
@@ -85,7 +87,7 @@ describe("the Smith's Heart Heroic trash row", () => {
       ).toBe(false);
   });
 
-  it("derives its factors from the raid's own boss steps", () => {
+  it("derives its health from the raid's boss steps; its damage equals the health step", () => {
     const rows = [
       BREATH_DIFFICULTY,
       COUNCIL_DIFFICULTY,
@@ -96,17 +98,27 @@ describe("the Smith's Heart Heroic trash row", () => {
     const health = rows.map((r) => r.heroic.healthMult / r.normal.healthMult);
     expect(health.reduce((a, b) => a + b, 0) / health.length).toBeCloseTo(1.289, 3);
     expect(ROW.healthMultiplier).toBe(1.29);
-    // The swing ratio over the three bosses whose Heroic swing was set against
-    // Normal's on purpose (the Council's and the final's Heroic swing was left
-    // at its old 1 when the Normal swing rose; see the row's comment).
-    const swing = [BREATH_DIFFICULTY, HEAT_DIFFICULTY, QUENCH_DIFFICULTY].map(
-      (r) => r.heroic.swingMult / r.normal.swingMult,
-    );
-    expect(swing.reduce((a, b) => a + b, 0) / swing.length).toBeCloseTo(1.029, 3);
-    expect(ROW.damageMultiplier).toBe(1.03);
-    for (const r of [COUNCIL_DIFFICULTY, FINAL_DIFFICULTY]) {
-      expect(r.heroic.swingMult).toBe(1);
-      expect(r.normal.swingMult).toBe(1.15);
+    // The owner's decision of 2026-11-29: Heroic trash hits harder by the
+    // same step it gains in health (no longer the bosses' swing ratio).
+    expect(ROW.damageMultiplier).toBe(1.29);
+    expect(ROW.damageMultiplier).toBe(ROW.healthMultiplier);
+  });
+
+  it('exempts only the Hammer Vein Warder from the heroic move-speed floor', () => {
+    expect(ROW.keepAuthoredSpeed).toEqual(['heart_hammer_warder']);
+    const hammer = MOBS.heart_hammer_warder;
+    expect(hammer.moveSpeed).toBe(4.2);
+    const tuned = mobTemplateForDungeonDifficulty(hammer, SMITH_HEART_DUNGEON, 'heroic');
+    expect(tuned.moveSpeed).toBe(4.2);
+    // Still on the Heroic health and damage step.
+    expect(tuned.hpBase).toBeCloseTo(hammer.hpBase * ROW.healthMultiplier, 6);
+    expect(tuned.dmgBase).toBeCloseTo(hammer.dmgBase * ROW.damageMultiplier, 6);
+    // Every other trash template keeps the floor.
+    for (const id of ROW.mobs.filter((m) => m !== 'heart_hammer_warder')) {
+      const base = MOBS[id];
+      const t = mobTemplateForDungeonDifficulty(base, SMITH_HEART_DUNGEON, 'heroic');
+      expect(t.moveSpeed, id).toBe(Math.max(base.moveSpeed, HEROIC_MIN_MOVE_SPEED));
+      expect(t.moveSpeed, id).toBeGreaterThanOrEqual(HEROIC_MIN_MOVE_SPEED);
     }
   });
 
@@ -167,8 +179,15 @@ describe("a Heroic Smith's Heart claim's trash", () => {
       expect(Math.abs(wb.min - wa.min * ROW.damageMultiplier), spawn.mobId).toBeLessThanOrEqual(1);
       expect(Math.abs(wb.max - wa.max * ROW.damageMultiplier), spawn.mobId).toBeLessThanOrEqual(1);
       expect(wb.max).toBeGreaterThan(wa.max);
-      expect(b.moveSpeed, spawn.mobId).toBe(Math.max(t.moveSpeed, HEROIC_MIN_MOVE_SPEED));
-      expect(b.moveSpeed).toBeGreaterThanOrEqual(HEROIC_MIN_MOVE_SPEED);
+      if (spawn.mobId === 'heart_hammer_warder') {
+        // The slow stone keeps its authored pace (its run clip tops out near
+        // 5 yd/s): exempt from the floor on Heroic.
+        expect(b.moveSpeed, spawn.mobId).toBe(t.moveSpeed);
+        expect(b.moveSpeed).toBeLessThan(HEROIC_MIN_MOVE_SPEED);
+      } else {
+        expect(b.moveSpeed, spawn.mobId).toBe(Math.max(t.moveSpeed, HEROIC_MIN_MOVE_SPEED));
+        expect(b.moveSpeed).toBeGreaterThanOrEqual(HEROIC_MIN_MOVE_SPEED);
+      }
       expect(b.mechanicDamageMult, spawn.mobId).toBe(ROW.damageMultiplier);
     });
     expect(trash).toBe(SPAWNS.filter((s) => !MOBS[s.mobId].boss).length);
@@ -178,7 +197,7 @@ describe("a Heroic Smith's Heart claim's trash", () => {
     const { sim, inst } = claim(true);
     const caller = bodies(sim, inst).find((e) => e.templateId === 'heart_breath_caller');
     expect(MOBS.heart_breath_caller.trashKit?.bolt).toBeTruthy();
-    expect(caller?.mechanicDamageMult).toBe(1.03);
+    expect(caller?.mechanicDamageMult).toBe(1.29);
   });
 
   it('draws the same rng as a Normal claim and reproduces from its seed', () => {

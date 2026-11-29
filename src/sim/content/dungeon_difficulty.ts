@@ -83,6 +83,10 @@ export interface SelfTunedHeroicTrashTuning {
    *  spawns (a boss body, an encounter's add) owns its tier numbers and
    *  spawns as authored. */
   mobs: readonly string[];
+  /** Named trash that keeps its authored move speed on Heroic (exempt from
+   *  the heroic move-speed floor): a template whose run clip cannot stretch
+   *  to the floor's pace without sliding its feet. */
+  keepAuthoredSpeed?: readonly string[];
 }
 
 // The Smith's Heart's Heroic trash (the owner's call of 2026-11-29: Heroic
@@ -92,31 +96,32 @@ export interface SelfTunedHeroicTrashTuning {
 // (the Hammer Council's two, the three guardians, the final boss) and never a
 // fight's add (the isles' adds, the Hearth's Wellspawn, Wellkeepers,
 // Seedflames and Rolling Cinder, the Splinters: none of them is in the spawn
-// list). Each factor is the raid's own boss step, Heroic row over Normal row
-// (encounters/smith_heart/*_ids.ts), never a number of its own:
+// list). Health is the raid's own boss step, Heroic row over Normal row
+// (encounters/smith_heart/*_ids.ts), never a number of its own; damage is the
+// owner's decision:
 // - health 1.29: the mean of the five `healthMult` ratios, Breath 1.09,
 //   Council 1.18, Heat 1.47, Quench 1.18, final 1.525 (6.445 / 5 = 1.289);
-// - damage 1.03: the mean `swingMult` ratio over the three bosses whose
-//   Heroic swing was set against Normal's on purpose, Breath 1.25 / 1.15
-//   (the pass of 2026-11-16: Normal +15 percent, Heroic +25), Heat 1.5 / 1.5
-//   (the tanks' +30 percent of 2026-11-25 on every tier) and Quench 1.75 /
-//   1.75 (her tank swap: every Heroic hit at least Normal's), so
-//   (1.087 + 1 + 1) / 3 = 1.029. The Council's and the final's rows (Heroic
-//   1 under Normal's 1.15) are left out: that pass raised their Normal swing
-//   only, leaving Heroic at its old 1 because those fights' damage was
-//   already the raid's hardest, so the inversion is the pass's leftover, not
-//   a softer Heroic (counted at their old parity, 1, the five read 1.017);
-// - the trash kits' bolts take the same 1.03 (mechanicDamageMult), so a
-//   caller's bolt keeps pace with the swing it lands between;
+// - damage 1.29: the owner's decision of 2026-11-29, Heroic trash must HIT
+//   harder, not only last longer, so the damage step equals the health step.
+//   It reaches the melee swing (dmgBase and dmgPerLevel, the swing cleave
+//   follows) and the callers' bolts (mechanicDamageMult), so a caller's bolt
+//   keeps pace with the swing it lands between. (The bosses' own swing step
+//   reads lower, the mean `swingMult` ratio of Breath, Heat and Quench about
+//   1.03, but the trash no longer follows it);
 // - the heroic move-speed floor (instances/difficulty.ts heroicMoveSpeed,
 //   HEROIC_MIN_MOVE_SPEED) every heroic instance's mobs walk at: no kiting.
+//   One exemption, the owner's decision of 2026-11-29 (keepAuthoredSpeed):
+//   the Hammer Vein Warder keeps its authored 4.2 on Heroic. It is meant to
+//   be the slow stone, and its run clip only stretches to about 5 yd/s, so
+//   the floor's 8 would slide its feet. Every other Heart trash template
+//   keeps the floor.
 // Level and armor stay the template's (no boss row moves either). Pinned by
 // tests/smith_heart_heroic_trash.test.ts.
 export const SELF_TUNED_HEROIC_TRASH_TUNING: Readonly<Record<string, SelfTunedHeroicTrashTuning>> =
   {
     smith_heart: {
       healthMultiplier: 1.29,
-      damageMultiplier: 1.03,
+      damageMultiplier: 1.29,
       mobs: [
         'heart_hammer_warder',
         'heart_ring_warder',
@@ -127,6 +132,7 @@ export const SELF_TUNED_HEROIC_TRASH_TUNING: Readonly<Record<string, SelfTunedHe
         'heart_heat_warder',
         'heart_heat_caller',
       ],
+      keepAuthoredSpeed: ['heart_hammer_warder'],
     },
   };
 

@@ -104,16 +104,18 @@ export function mobTemplateForDungeonDifficulty(
   const tuning = heroicMobTuningFor(dungeonId);
   if (!tuning) {
     // A self-tuned raid: its named trash takes the raid's own Heroic step
-    // (level and armor kept), every other template spawns as authored.
+    // (level and armor kept), every other template spawns as authored. A
+    // keepAuthoredSpeed template skips the move-speed floor.
     const trash = selfTunedHeroicTrashFor(dungeonId, template.id);
     if (!trash) return template;
+    const keepSpeed = trash.keepAuthoredSpeed?.includes(template.id) ?? false;
     return {
       ...template,
       hpBase: template.hpBase * trash.healthMultiplier,
       hpPerLevel: template.hpPerLevel * trash.healthMultiplier,
       dmgBase: template.dmgBase * trash.damageMultiplier,
       dmgPerLevel: template.dmgPerLevel * trash.damageMultiplier,
-      moveSpeed: heroicMoveSpeed(template.moveSpeed),
+      moveSpeed: keepSpeed ? template.moveSpeed : heroicMoveSpeed(template.moveSpeed),
     };
   }
   const dmgMult =

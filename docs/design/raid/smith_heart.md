@@ -1954,32 +1954,39 @@ eight trash templates of the spawn list (the Hammer, Ring, Breath, Quench and He
 three callers) on the raid's own Heroic step, `SELF_TUNED_HEROIC_TRASH_TUNING` in
 `src/sim/content/dungeon_difficulty.ts` (applied by `src/sim/instances/difficulty.ts`); no boss
 body and no fight's add is named, since those own their tier numbers (the pull's `healthMult` and
-`swingMult`, the adds' own rows), so nothing is scaled twice. Each factor is the bosses' step,
-Heroic row over Normal row, never a number of its own:
+`swingMult`, the adds' own rows), so nothing is scaled twice. Health is the bosses' step, Heroic
+row over Normal row; damage is the owner's decision:
 
 - Health x1.29: the mean of the five `healthMult` ratios (the Breath 1.09, the Council 1.18, the
   Heat 1.47, the Quench 1.18, the Masterless Strength 1.525).
-- Melee x1.03 (the swing cleave follows the swing) and the callers' bolts x1.03
-  (`mechanicDamageMult`): the mean `swingMult` ratio over the Breath (1.25 over 1.15), the Heat
-  (1.5 over 1.5) and the Quench (1.75 over 1.75). The Council's and the final boss's rows (Heroic
-  1 under Normal's 1.15) are left out: the pass of 2026-11-16 raised their Normal swing only,
-  leaving Heroic at its old 1 because their damage was already the raid's hardest, so that
-  inversion is a leftover, not a softer Heroic.
+- Melee x1.29 (the swing cleave follows the swing) and the callers' bolts x1.29
+  (`mechanicDamageMult`): the owner's decision of 2026-11-29, Heroic trash must hit harder, not
+  only last longer, so the damage step equals the health step. (The bosses' own swing step reads
+  lower, the mean `swingMult` ratio of the Breath, the Heat and the Quench about 1.03; the first
+  cut of this rule used it and left Heroic trash barely harder hitting than Normal's.)
 - The heroic move-speed floor every heroic instance uses (`heroicMoveSpeed`, 8 yd/s): Heroic
-  trash cannot be kited on foot.
+  trash cannot be kited on foot. One exemption, the owner's decision of 2026-11-29
+  (`keepAuthoredSpeed`): the Hammer Vein Warder keeps its authored 4.2 yd/s on Heroic. It is
+  meant to be the slow stone, and its run clip only stretches to about 5 yd/s, so 8 would slide
+  its feet. Every other trash template keeps the floor.
 - Level and armor stay the template's (no boss row moves either).
 
 Measured on 2026-11-29 with the intake bench of `scripts/healing_montecarlo.ts` (the level-20
 best-in-slot prot warrior, buffed, Defensive Stance, threat pinned, every pack of three in melee,
-4 runs of 90 s, trash kits inert, so the callers' bolts are not in it), Normal then Heroic: the
-tank takes 41 to 46 then 42 to 47 damage a second per pack (biggest hit 55 then 57), the pack's
-pool is 7,682 to 8,280 then 9,909 to 10,680, about 5.5 to 5.9 then 7.1 to 7.6 seconds of a
-1,400 DPS raid, so a pull deals the tank about 35 percent more over its life. A caller's bolt
-adds about 18 a second, unmitigated, to whoever it targets (110 to 140 every 7 s, x1.03). Far
-under the five-mans' heroic pack budget (about 250 a second on the same bench) and one healer's
-150 to 205: a fair pull on both tiers, the Heart's trash a route, not a check.
+4 runs of 90 s, trash kits inert, so the callers' bolts are not in it), Normal then Heroic, after
+the owner's damage step: the tank takes 41 to 44 then 53 to 57 damage a second per pack (the
+Hammer and the Ring packs 41 and 44 then 53 and 57, the Breath, Quench and Heat packs 41 then
+53; biggest hit 55 then 71; a warder swings 115 to 180 then 149 to 232), the pack's pool is
+7,682 to 8,280 then 9,909 to 10,680, about 5.5 to 5.9 then 7.1 to 7.6 seconds of a 1,400 DPS
+raid, so a Heroic pull deals the tank about 1.66 times a Normal pull's damage over its life
+(1.29 squared). A caller's bolt adds about 23 a second on Heroic (18 on Normal), unmitigated,
+to whoever it targets (110 to 140 every 7 s, x1.29: about 142 to 181). Still well under the
+five-mans' heroic pack budget (about 250 a second average, 450 at the heaviest, on the same
+bench) and within one healer's 150 to 205: a fair pull on both tiers, the Heart's trash a
+route, not a check.
 
-Pinned by `tests/smith_heart_heroic_trash.test.ts` (the derivation from the five rows included).
+Pinned by `tests/smith_heart_heroic_trash.test.ts` (the health derivation from the five rows, the
+decided damage step equal to it, and the Hammer Vein Warder's speed exemption included).
 
 
 **The hard enrage: Forge-Fury (owner-approved, 2026-11-25).** One berserk every boss of the raid
