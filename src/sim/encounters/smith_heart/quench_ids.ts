@@ -450,7 +450,8 @@ export const QUENCH_TUNING = {
    *  (a strike lands about every 10 s). */
   temperSeconds: 25,
   /** Tempering Strike's own frost blow on the tank it tempers (before the
-   *  tier's damageMult; the new stack's Frost vulnerability applies). The
+   *  tier's damageMult; a named blow, so the Rime-Tempered stacks, which raise
+   *  only her auto-attacks, never raise it). The
    *  cleave's arc only strikes the OTHER players in front of her, so before
    *  this the tank took the plain swing and the stack alone; the dev parses
    *  of 2026-11-25 had the tank taking 60 to 75 percent of a similarly

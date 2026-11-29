@@ -53,8 +53,8 @@ import {
   roll,
 } from './breath_scope';
 import { type BreathShove, beginShove, clearShoves, stepShoves } from './breath_shove';
-import { warnTankBuster } from './tank_buster';
 import { addSwingStack } from './swing_stack';
+import { warnTankBuster } from './tank_buster';
 
 /** A body's stacks of `aura` (0 without it). */
 export function stacksOf(p: Pick<Entity, 'auras'>, aura: string): number {

@@ -57,8 +57,8 @@ import {
   punishRoll,
 } from './council_scope';
 import { councilSay } from './council_voice';
-import { warnTankBuster } from './tank_buster';
 import { addSwingStack } from './swing_stack';
+import { warnTankBuster } from './tank_buster';
 
 /** Every member carries the energy bar's frame; only the Wrath's holder's
  *  fills (an empty bar on the others says the stone could take it up). */

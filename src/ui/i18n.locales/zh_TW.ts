@@ -48,9 +48,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '山岳之怒命中{wraths}次後，他的能量充能速度變為{mult}倍：約每{cycle}秒一次山岳之怒。',
   'bossJournal.smithHeart.council.enrageResponse': '計畫在此之前擊敗議會。',
   'bossJournal.smithHeart.council.weightSummary':
-    '每{every}秒對他的坦克施法{cast}秒：一記相當於普通攻擊{mult}倍的重擊，之後坦克在{seconds}秒內受到的物理傷害提高{taken}。',
+    '每{every}秒對他的坦克施法{cast}秒：一記相當於普通攻擊{mult}倍的重擊，並疊加一層重錘之壓，持續{seconds}秒。每層使他的自動攻擊對該坦克的傷害提高{per}，層數沒有上限。',
   'bossJournal.smithHeart.council.weightResponse':
-    '命中後另一名坦克立刻嘲諷。坦克絕不能連續承受兩次。',
+    '{swap}層時換坦。',
   'bossJournal.smithHeart.council.hammerfallName': '落錘',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '每攻擊{every}次，他的重擊會橫掃前方{arc}度弧形範圍，最遠{range}碼，對範圍內所有人造成相當於一次普通攻擊{share}的傷害。',
@@ -160,9 +160,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '在狂風與風暴階段，每{every}秒閃電會標記{marks}名玩家及另外{spots}個地點。{warn}秒後劈下，對{radius}碼內造成{min}到{max}點傷害。',
   'bossJournal.smithHeart.breath.skyResponse': '走出你的圓圈，並讓圓圈遠離團隊。',
   'bossJournal.smithHeart.breath.blowSummary':
-    '每{every}秒對坦克施法{cast}秒：{min}到{max}點自然傷害，並將坦克徑直向遠離艾爾溫的方向擊飛，起初{first}碼，每層風蝕都會更遠，最遠{last}碼。它絕不會把坦克擊出崖台。層數持續{seconds}秒。',
+    '每{every}秒對坦克施法{cast}秒：{min}到{max}點自然傷害，並將坦克徑直向遠離艾爾溫的方向擊飛，起初{first}碼，每層風蝕都會更遠，最遠{last}碼。它絕不會把坦克擊出崖台。每層還使它的自動攻擊對該坦克的傷害提高{per}，沒有上限，持續{seconds}秒。',
   'bossJournal.smithHeart.breath.blowHeroicSummary':
-    '每{every}秒對坦克施法{cast}秒：{min}到{max}點自然傷害，並將坦克徑直向遠離艾爾溫的方向擊飛，起初{first}碼，每層風蝕都會更遠。{ruin}層時的重擊會把坦克擊出崖台。層數持續{seconds}秒。',
+    '每{every}秒對坦克施法{cast}秒：{min}到{max}點自然傷害，並將坦克徑直向遠離艾爾溫的方向擊飛，起初{first}碼，每層風蝕都會更遠。{ruin}層時的重擊會把坦克擊出崖台。每層還使它的自動攻擊對該坦克的傷害提高{per}，沒有上限，持續{seconds}秒。',
   'bossJournal.smithHeart.breath.blowResponse': '{swap}層時換坦。',
   'bossJournal.smithHeart.breath.galeName': '遊蕩狂風',
   'bossJournal.smithHeart.breath.galeSummary':
@@ -229,7 +229,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '每{every}秒，一名玩家被標記{seconds}秒。每{strike}秒會有一道落雷劈在其腳下：{warn}秒後對{radius}碼內造成{min}到{max}點傷害，並留下帶電的地面，在{charged}秒內每秒造成{cMin}到{cMax}點傷害。',
   'bossJournal.smithHeart.breath.drawnResponse': '被標記者：持續移動，把落雷引向邊緣，遠離團隊。',
   'bossJournal.smithHeart.breath.thunderSummary':
-    '每{every}秒對坦克施法{cast}秒：{min}到{max}點自然傷害並附加一層雷霆纏身，持續{seconds}秒，每層使坦克受到的自然及其他魔法傷害提高{per}。達到{draw}層起，每道跳躍雷擊也會跳到該坦克身上。',
+    '每{every}秒對坦克施法{cast}秒：{min}到{max}點自然傷害並附加一層雷霆纏身，持續{seconds}秒，每層使它的自動攻擊對坦克的傷害提高{per}，層數沒有上限。達到{draw}層起，每道跳躍雷擊也會跳到該坦克身上。',
   'bossJournal.smithHeart.breath.thunderResponse': '{swap}層時換坦。',
   'bossJournal.smithHeart.breath.swellName': '膨脹風暴',
   'bossJournal.smithHeart.breath.swellSummary':
@@ -284,9 +284,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '每{every}秒施法{cast}秒：她前方{arc}度錐形範圍、最遠{range}碼，造成{min}到{max}點冰霜傷害並增加{cold}點寒意。',
   'bossJournal.smithHeart.quench.breathResponse': '坦克讓她背對團隊；其他人都不要站在她面前。',
   'bossJournal.smithHeart.quench.temperSummary':
-    '每命中{every}次，她的雙拳會猛擊前方{arc}度弧形範圍，最遠{range}碼。每次淬火打擊命中坦克都會疊加一層霜淬，持續{seconds}秒：每層使坦克的寒意下限提高{cold}，受到的冰霜傷害提高{frost}。最多{most}層。',
+    '每命中{every}次，她的雙拳會猛擊前方{arc}度弧形範圍，最遠{range}碼。每次淬火打擊命中坦克都會疊加一層霜淬，持續{seconds}秒：每層使坦克的寒意下限提高{cold}，並使她的自動攻擊對其傷害提高{frost}，層數沒有上限。寒意下限最多計算{most}層。',
   'bossJournal.smithHeart.quench.temperHeroicSummary':
-    '每命中{every}次，她的雙拳會猛擊前方{arc}度弧形範圍，最遠{range}碼。每次淬火打擊命中坦克都會疊加一層霜淬，持續{seconds}秒：每層使坦克的寒意下限提高{cold}，受到的冰霜傷害提高{frost}。達到{most}層時坦克會被凍結。',
+    '每命中{every}次，她的雙拳會猛擊前方{arc}度弧形範圍，最遠{range}碼。每次淬火打擊命中坦克都會疊加一層霜淬，持續{seconds}秒：每層使坦克的寒意下限提高{cold}，並使她的自動攻擊對其傷害提高{frost}，層數沒有上限。達到{most}層時坦克會被凍結。',
   'bossJournal.smithHeart.quench.temperResponse': '{swap}層時換坦。',
   'bossJournal.smithHeart.quench.bladeSummary':
     '每{every}秒，甦醒的利刃會輪流標記玩家（每輪{marks}名）。利刃沿著穿過每名玩家的直線飛越湖面，直線會跟隨他們，直到飛出前{lock}秒鎖定：線上的人受到{min}到{max}點冰霜傷害並獲得{cold}點寒意。她越虛弱，輪次來得越快。',
@@ -335,7 +335,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '被標記者：離開落點。所有人站在湧浪路線之間的空隙；朝向伊格納扎爾的那一側總是安全的。',
   'bossJournal.smithHeart.heat.gripName': '餘燼之握',
   'bossJournal.smithHeart.heat.gripSummary':
-    '伊格納扎爾每次命中都會對其坦克疊加一層：每層每秒{per}點火焰傷害，最多{most}層，持續{seconds}秒。伊格納扎爾沉下期間，層數保持不變：既不灼燒也不消退。',
+    '伊格納扎爾每次命中都會對其坦克疊加一層：每層每秒{per}點火焰傷害，層數沒有上限，持續{seconds}秒。伊格納扎爾沉下期間，層數保持不變：既不灼燒也不消退。',
   'bossJournal.smithHeart.heat.gripResponse': '{swap}層時換坦。',
   'bossJournal.smithHeart.heat.brandSummary':
     '每{every}秒，無論伊格納扎爾在做什麼，都會向其坦克擲出一枚烙印，提前{lead}秒預告：{min}到{max}點火焰傷害，且坦克在{seconds}秒內受到的火焰及其他魔法傷害提高{taken}。伊格納扎爾沉下期間絕不會出現。',
@@ -23663,7 +23663,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.heatGuardian.scorched':
     '受到的火焰、冰霜、自然、暗影和祕法傷害提高{pct}%。每{every}秒，爐心閃焰會擊中所有距離湧泉超過{reach}碼的人並刷新此效果。',
   'hudChrome.auraEffect.heatGuardian.grip':
-    '每秒受到{total}點火焰傷害（{stacks}層中每層{per}點）。守護者每次命中都會疊加一層（最多{most}層），持續{seconds}秒：在灼燒過重之前換坦克。',
+    '每秒受到{total}點火焰傷害（{stacks}層中每層{per}點）。守護者每次命中都會疊加一層（沒有上限），持續{seconds}秒：在灼燒過重之前換坦克。',
   'hudChrome.auraEffect.heatGuardian.kindling':
     '{seconds}秒後你會在{trail}秒內留下火焰足跡。每一塊足跡每秒對友方造成{min}到{max}點火焰傷害，並為站在其中的湧泉之子每秒恢復{heal}%生命值：離開團隊和湧泉之子的路線。英雄和傳奇難度：{heroicMin}到{heroicMax}點傷害。',
   'hudChrome.auraEffect.heatGuardian.trail':

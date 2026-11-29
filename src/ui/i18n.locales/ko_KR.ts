@@ -48,9 +48,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '분노가 {wraths}번 적중하면 기력이 {mult}배 빠르게 차, 약 {cycle}초마다 분노가 옵니다.',
   'bossJournal.smithHeart.council.enrageResponse': '그 전에 의회를 끝낼 계획을 세우세요.',
   'bossJournal.smithHeart.council.weightSummary':
-    '{every}초마다 자신의 방어 담당에게 {cast}초 시전: 일반 공격의 {mult}배에 달하는 일격을 가한 뒤, 방어 담당이 {seconds}초 동안 받는 물리 피해가 {taken} 증가합니다.',
+    '{every}초마다 자신의 방어 담당에게 {cast}초 시전: 일반 공격의 {mult}배에 달하는 일격을 가하고 {seconds}초 동안 망치의 무게 중첩을 하나 남깁니다. 중첩마다 그의 자동 공격이 그 방어 담당에게 {per} 더 강하게 들어가며, 중첩에는 제한이 없습니다.',
   'bossJournal.smithHeart.council.weightResponse':
-    '적중하자마자 다른 방어 담당이 도발하세요. 방어 담당이 두 번 연속으로 맞아서는 안 됩니다.',
+    '{swap}중첩에서 방어 담당을 교대하세요.',
   'bossJournal.smithHeart.council.hammerfallName': '망치 내려찍기',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '{every}번째 공격마다 일격이 앞쪽 {arc}도 범위를 {range}야드까지 휩쓸어, 범위 안의 모두에게 일반 공격의 {share}만큼 피해를 줍니다.',
@@ -164,9 +164,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.breath.skyResponse':
     '자신의 원에서 벗어나고, 원이 공격대에 겹치지 않게 하세요.',
   'bossJournal.smithHeart.breath.blowSummary':
-    '{every}초마다 방어 담당에게 {cast}초 시전: {min}~{max}의 자연 피해를 주고 방어 담당을 에어윈에게서 정반대로 날려 보냅니다. 처음에는 {first}야드, 바람에 시달림 중첩마다 더 멀리, 최대 {last}야드까지 날아갑니다. 방어 담당을 벼랑 밖으로 날려 보내지는 않습니다. 중첩은 {seconds}초 동안 지속됩니다.',
+    '{every}초마다 방어 담당에게 {cast}초 시전: {min}~{max}의 자연 피해를 주고 방어 담당을 에어윈에게서 정반대로 날려 보냅니다. 처음에는 {first}야드, 바람에 시달림 중첩마다 더 멀리, 최대 {last}야드까지 날아갑니다. 방어 담당을 벼랑 밖으로 날려 보내지는 않습니다. 중첩마다 그 자동 공격도 그 방어 담당에게 {per} 더 강하게 들어가며, 제한 없이 {seconds}초 동안 지속됩니다.',
   'bossJournal.smithHeart.breath.blowHeroicSummary':
-    '{every}초마다 방어 담당에게 {cast}초 시전: {min}~{max}의 자연 피해를 주고 방어 담당을 에어윈에게서 정반대로 날려 보냅니다. 처음에는 {first}야드, 바람에 시달림 중첩마다 더 멀리 날아갑니다. {ruin}중첩일 때의 강타는 방어 담당을 벼랑 밖으로 날려 보냅니다. 중첩은 {seconds}초 동안 지속됩니다.',
+    '{every}초마다 방어 담당에게 {cast}초 시전: {min}~{max}의 자연 피해를 주고 방어 담당을 에어윈에게서 정반대로 날려 보냅니다. 처음에는 {first}야드, 바람에 시달림 중첩마다 더 멀리 날아갑니다. {ruin}중첩일 때의 강타는 방어 담당을 벼랑 밖으로 날려 보냅니다. 중첩마다 그 자동 공격도 그 방어 담당에게 {per} 더 강하게 들어가며, 제한 없이 {seconds}초 동안 지속됩니다.',
   'bossJournal.smithHeart.breath.blowResponse': '{swap}중첩에서 방어 담당을 교대하세요.',
   'bossJournal.smithHeart.breath.galeName': '떠도는 돌풍',
   'bossJournal.smithHeart.breath.galeSummary':
@@ -237,7 +237,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.breath.drawnResponse':
     '표식 대상: 계속 움직이며 번개를 공격대에서 먼 가장자리로 유도하세요.',
   'bossJournal.smithHeart.breath.thunderSummary':
-    '{every}초마다 방어 담당에게 {cast}초 시전: {min}~{max}의 자연 피해와 함께 {seconds}초 동안 천둥 충전 중첩을 하나 남기며, 중첩마다 방어 담당이 받는 자연 피해와 기타 마법 피해가 {per} 증가합니다. {draw}중첩부터는 모든 튀어 오르는 번개가 그 방어 담당에게도 튑니다.',
+    '{every}초마다 방어 담당에게 {cast}초 시전: {min}~{max}의 자연 피해와 함께 {seconds}초 동안 천둥 충전 중첩을 하나 남기며, 중첩마다 그 자동 공격이 방어 담당에게 {per} 더 강하게 들어갑니다. 중첩에는 제한이 없습니다. {draw}중첩부터는 모든 튀어 오르는 번개가 그 방어 담당에게도 튑니다.',
   'bossJournal.smithHeart.breath.thunderResponse': '{swap}중첩에서 방어 담당을 교대하세요.',
   'bossJournal.smithHeart.breath.swellName': '부풀어 오르는 폭풍',
   'bossJournal.smithHeart.breath.swellSummary':
@@ -297,9 +297,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.quench.breathResponse':
     '방어 담당이 오로라를 공격대 반대쪽으로 돌려 두세요. 다른 누구도 그녀의 정면에 서지 마세요.',
   'bossJournal.smithHeart.quench.temperSummary':
-    '적중한 공격 {every}번마다 주먹이 앞쪽 {arc}도 범위를 {range}야드까지 내리칩니다. 방어 담당에게 적중한 담금질 일격마다 {seconds}초 동안 서리 담금질 중첩이 쌓입니다: 중첩마다 방어 담당의 냉기가 {cold} 아래로 내려가지 않고, 받는 냉기 피해가 {frost} 증가합니다. 중첩은 {most}개에서 멈춥니다.',
+    '적중한 공격 {every}번마다 주먹이 앞쪽 {arc}도 범위를 {range}야드까지 내리칩니다. 방어 담당에게 적중한 담금질 일격마다 {seconds}초 동안 서리 담금질 중첩이 쌓입니다: 중첩마다 방어 담당의 냉기가 {cold} 아래로 내려가지 않고, 그녀의 자동 공격이 {frost} 더 강하게 들어갑니다. 중첩에는 제한이 없으며, 냉기 하한은 {most}중첩 분량에서 멈춥니다.',
   'bossJournal.smithHeart.quench.temperHeroicSummary':
-    '적중한 공격 {every}번마다 주먹이 앞쪽 {arc}도 범위를 {range}야드까지 내리칩니다. 방어 담당에게 적중한 담금질 일격마다 {seconds}초 동안 서리 담금질 중첩이 쌓입니다: 중첩마다 방어 담당의 냉기가 {cold} 아래로 내려가지 않고, 받는 냉기 피해가 {frost} 증가합니다. {most}중첩이 되면 방어 담당이 꽁꽁 얼어붙습니다.',
+    '적중한 공격 {every}번마다 주먹이 앞쪽 {arc}도 범위를 {range}야드까지 내리칩니다. 방어 담당에게 적중한 담금질 일격마다 {seconds}초 동안 서리 담금질 중첩이 쌓입니다: 중첩마다 방어 담당의 냉기가 {cold} 아래로 내려가지 않고, 그녀의 자동 공격이 {frost} 더 강하게 들어갑니다. 중첩에는 제한이 없습니다. {most}중첩이 되면 방어 담당이 꽁꽁 얼어붙습니다.',
   'bossJournal.smithHeart.quench.temperResponse': '{swap}중첩에서 방어 담당을 교대하세요.',
   'bossJournal.smithHeart.quench.bladeSummary':
     '{every}초마다 깨어 있는 칼날이 차례로 플레이어에게 표식을 남깁니다(한 차례에 {marks}명). 칼날은 각 대상을 지나는 선을 따라 호수를 가로질러 날아가며, 날아가기 {lock}초 전에 고정될 때까지 대상을 따라갑니다: 선 위의 모두가 {min}~{max}의 냉기 피해를 입고 냉기 {cold}을 얻습니다. 오로라가 약해질수록 차례가 빨라집니다.',
@@ -353,7 +353,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '표식 대상: 그 자리를 떠나세요. 모두 줄기 사이의 틈에 서세요. 이그나자르 쪽은 항상 비어 있습니다.',
   'bossJournal.smithHeart.heat.gripName': '잿불 손아귀',
   'bossJournal.smithHeart.heat.gripSummary':
-    '이그나자르의 공격이 적중할 때마다 방어 담당에게 중첩이 하나씩 쌓입니다: {seconds}초 동안 중첩마다 매초 {per}의 화염 피해를 주며, 최대 {most}중첩입니다. 이그나자르가 가라앉아 있는 동안에는 중첩이 유지됩니다: 타지도 줄어들지도 않습니다.',
+    '이그나자르의 공격이 적중할 때마다 방어 담당에게 중첩이 하나씩 쌓입니다: {seconds}초 동안 중첩마다 매초 {per}의 화염 피해를 주며, 중첩에는 제한이 없습니다. 이그나자르가 가라앉아 있는 동안에는 중첩이 유지됩니다: 타지도 줄어들지도 않습니다.',
   'bossJournal.smithHeart.heat.gripResponse': '{swap}중첩에서 방어 담당을 교대하세요.',
   'bossJournal.smithHeart.heat.brandSummary':
     '{every}초마다 이그나자르는 무엇을 하고 있든 {lead}초 전에 예고한 뒤 방어 담당에게 낙인을 던집니다: {min}~{max}의 화염 피해를 주고, {seconds}초 동안 방어 담당이 받는 화염 피해와 기타 마법 피해가 {taken} 증가합니다. 이그나자르가 가라앉아 있는 동안에는 오지 않습니다.',
@@ -23141,7 +23141,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.heatGuardian.scorched':
     '받는 화염, 냉기, 자연, 암흑, 비전 피해가 {pct}% 증가합니다. {every}초마다 화로의 섬광이 샘에서 {reach}미터보다 멀리 있는 모두를 치고 이 효과를 갱신합니다.',
   'hudChrome.auraEffect.heatGuardian.grip':
-    '매초 화염 피해를 {total} 받습니다(중첩 {stacks}개마다 {per}). 수호자의 공격이 적중할 때마다 중첩이 하나씩 쌓이고(최대 {most}개) {seconds}초 동안 지속됩니다: 너무 무거워지기 전에 방어 전담을 교대하십시오.',
+    '매초 화염 피해를 {total} 받습니다(중첩 {stacks}개마다 {per}). 수호자의 공격이 적중할 때마다 중첩이 하나씩 쌓이고(제한 없음) {seconds}초 동안 지속됩니다: 너무 무거워지기 전에 방어 전담을 교대하십시오.',
   'hudChrome.auraEffect.heatGuardian.kindling':
     '{seconds}초 뒤 {trail}초 동안 불의 자취를 남깁니다. 자취마다 아군에게 매초 {min}~{max}의 화염 피해를 주고, 그 위에 선 샘의 자식의 생명력을 매초 {heal}% 회복시킵니다: 무리와 샘의 자식이 지나는 길에서 벗어나십시오. 영웅·신화: {heroicMin}에서 {heroicMax}의 피해.',
   'hudChrome.auraEffect.heatGuardian.trail':

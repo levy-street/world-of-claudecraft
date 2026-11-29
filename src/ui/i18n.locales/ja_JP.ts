@@ -48,9 +48,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '山の怒りが{wraths}回命中すると、エネルギーの溜まる速さが{mult}倍になる：約{cycle}秒ごとに山の怒りが来る。',
   'bossJournal.smithHeart.council.enrageResponse': 'それまでに評議会を倒しきる計画を立てること。',
   'bossJournal.smithHeart.council.weightSummary':
-    '{every}秒ごとに、タンクへ{cast}秒の詠唱：通常攻撃の{mult}倍の一撃を与え、その後{seconds}秒間タンクの受ける物理ダメージが{taken}増加する。',
+    '{every}秒ごとに、タンクへ{cast}秒の詠唱：通常攻撃の{mult}倍の一撃を与え、{seconds}秒間の槌の重みを1スタック付与する。スタックごとに、彼の自動攻撃がそのタンクに{per}強く当たる。スタックの上限はない。',
   'bossJournal.smithHeart.council.weightResponse':
-    '命中したらすぐにもう一人のタンクが挑発する。同じタンクが2回続けて受けてはならない。',
+    '{swap}スタックでタンクを交代すること。',
   'bossJournal.smithHeart.council.hammerfallName': '槌落とし',
   'bossJournal.smithHeart.council.hammerfallSummary':
     '{every}回の攻撃ごとに、その一撃が前方{arc}度、{range}ヤードまでを薙ぎ払い、範囲内の全員に通常攻撃の{share}を与える。',
@@ -164,9 +164,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '風と嵐のフェーズでは、{every}秒ごとに雷が{marks}人のプレイヤーとさらに{spots}か所に印を付ける。{warn}秒後、{radius}ヤード以内に{min}～{max}のダメージを与える。',
   'bossJournal.smithHeart.breath.skyResponse': '自分の円から出て、円をレイドから離すこと。',
   'bossJournal.smithHeart.breath.blowSummary':
-    '{every}秒ごとに、タンクへ{cast}秒の詠唱：{min}～{max}の自然ダメージを与え、タンクをエアウィンからまっすぐ吹き飛ばす。最初は{first}ヤード、風に打たれたのスタックごとに遠くなり、最大{last}ヤード。タンクを岩棚の外へ飛ばすことはない。スタックは{seconds}秒続く。',
+    '{every}秒ごとに、タンクへ{cast}秒の詠唱：{min}～{max}の自然ダメージを与え、タンクをエアウィンからまっすぐ吹き飛ばす。最初は{first}ヤード、風に打たれたのスタックごとに遠くなり、最大{last}ヤード。タンクを岩棚の外へ飛ばすことはない。スタックごとに、その自動攻撃もそのタンクに{per}強く当たる。上限はなく、{seconds}秒続く。',
   'bossJournal.smithHeart.breath.blowHeroicSummary':
-    '{every}秒ごとに、タンクへ{cast}秒の詠唱：{min}～{max}の自然ダメージを与え、タンクをエアウィンからまっすぐ吹き飛ばす。最初は{first}ヤード、風に打たれたのスタックごとに遠くなる。{ruin}スタック時の一撃はタンクを岩棚の外へ飛ばす。スタックは{seconds}秒続く。',
+    '{every}秒ごとに、タンクへ{cast}秒の詠唱：{min}～{max}の自然ダメージを与え、タンクをエアウィンからまっすぐ吹き飛ばす。最初は{first}ヤード、風に打たれたのスタックごとに遠くなる。{ruin}スタック時の一撃はタンクを岩棚の外へ飛ばす。スタックごとに、その自動攻撃もそのタンクに{per}強く当たる。上限はなく、{seconds}秒続く。',
   'bossJournal.smithHeart.breath.blowResponse': '{swap}スタックでタンクを交代すること。',
   'bossJournal.smithHeart.breath.galeName': '吹きすさぶ旋風',
   'bossJournal.smithHeart.breath.galeSummary':
@@ -235,7 +235,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.breath.drawnResponse':
     '印を受けたら：動き続け、落雷をレイドから離れた縁へ導くこと。',
   'bossJournal.smithHeart.breath.thunderSummary':
-    '{every}秒ごとに、タンクへ{cast}秒の詠唱：{min}～{max}の自然ダメージを与え、{seconds}秒間の雷を帯びたを1スタック付与する。スタックごとにタンクの受ける自然ダメージとその他の魔法ダメージが{per}増加する。{draw}スタック以上では、跳ねる雷撃がすべてそのタンクにも跳ぶ。',
+    '{every}秒ごとに、タンクへ{cast}秒の詠唱：{min}～{max}の自然ダメージを与え、{seconds}秒間の雷を帯びたを1スタック付与する。スタックごとに、その自動攻撃がタンクに{per}強く当たる。スタックの上限はない。{draw}スタック以上では、跳ねる雷撃がすべてそのタンクにも跳ぶ。',
   'bossJournal.smithHeart.breath.thunderResponse': '{swap}スタックでタンクを交代すること。',
   'bossJournal.smithHeart.breath.swellName': '膨れ上がる嵐',
   'bossJournal.smithHeart.breath.swellSummary':
@@ -295,9 +295,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.quench.breathResponse':
     'タンクはオーロラをレイドから背けさせること。他の者は正面に立たない。',
   'bossJournal.smithHeart.quench.temperSummary':
-    '攻撃が{every}回命中するごとに、拳で前方{arc}度、{range}ヤードまでを叩きつける。タンクに当たる焼き入れの一撃ごとに、{seconds}秒間の霧氷の焼き入れを1スタック付与する：スタックごとにタンクの冷気は{cold}より下がらなくなり、受ける冷気ダメージが{frost}増加する。スタックは{most}で止まる。',
+    '攻撃が{every}回命中するごとに、拳で前方{arc}度、{range}ヤードまでを叩きつける。タンクに当たる焼き入れの一撃ごとに、{seconds}秒間の霧氷の焼き入れを1スタック付与する：スタックごとにタンクの冷気は{cold}より下がらなくなり、彼女の自動攻撃がタンクに{frost}強く当たる。スタックの上限はない。冷気の下限は{most}スタック分で止まる。',
   'bossJournal.smithHeart.quench.temperHeroicSummary':
-    '攻撃が{every}回命中するごとに、拳で前方{arc}度、{range}ヤードまでを叩きつける。タンクに当たる焼き入れの一撃ごとに、{seconds}秒間の霧氷の焼き入れを1スタック付与する：スタックごとにタンクの冷気は{cold}より下がらなくなり、受ける冷気ダメージが{frost}増加する。{most}スタックでタンクは凍りつく。',
+    '攻撃が{every}回命中するごとに、拳で前方{arc}度、{range}ヤードまでを叩きつける。タンクに当たる焼き入れの一撃ごとに、{seconds}秒間の霧氷の焼き入れを1スタック付与する：スタックごとにタンクの冷気は{cold}より下がらなくなり、彼女の自動攻撃がタンクに{frost}強く当たる。スタックの上限はない。{most}スタックでタンクは凍りつく。',
   'bossJournal.smithHeart.quench.temperResponse': '{swap}スタックでタンクを交代すること。',
   'bossJournal.smithHeart.quench.bladeSummary':
     '{every}秒ごとに、目覚めた剣がプレイヤーに順番に印を付ける（1巡に{marks}人）。剣はそれぞれを貫く線に沿って湖を横切って飛び、飛ぶ{lock}秒前に固定されるまで対象を追う。線上の者は{min}～{max}の冷気ダメージを受け、冷気が{cold}上がる。オーロラが弱るほど巡は速くなる。',
@@ -351,7 +351,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '印を受けたら：その場を離れること。全員がうねりの通り道の隙間に立つ。イグナザール側は常に安全。',
   'bossJournal.smithHeart.heat.gripName': '燼の握り',
   'bossJournal.smithHeart.heat.gripSummary':
-    'イグナザールの攻撃が命中するたびに、タンクに1スタック付与する：{seconds}秒間、スタックごとに毎秒{per}の火炎ダメージ、最大{most}スタック。イグナザールが沈んでいる間スタックは保持され、燃えることも減ることもない。',
+    'イグナザールの攻撃が命中するたびに、タンクに1スタック付与する：{seconds}秒間、スタックごとに毎秒{per}の火炎ダメージ、スタックの上限はない。イグナザールが沈んでいる間スタックは保持され、燃えることも減ることもない。',
   'bossJournal.smithHeart.heat.gripResponse': '{swap}スタックでタンクを交代すること。',
   'bossJournal.smithHeart.heat.brandSummary':
     '{every}秒ごとに、イグナザールは何をしていてもタンクへ烙印を投げつけ、{lead}秒前に予告される：{min}～{max}の火炎ダメージを与え、{seconds}秒間タンクの受ける火炎ダメージとその他の魔法ダメージが{taken}増加する。イグナザールが沈んでいる間は来ない。',
@@ -23168,7 +23168,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.heatGuardian.scorched':
     '受ける火炎・冷気・自然・闇・秘術ダメージが{pct}%増加。{every}秒ごとに、炉床の閃火が湧泉から{reach}ヤードより遠くにいる全員を撃ち、この効果を更新する。',
   'hudChrome.auraEffect.heatGuardian.grip':
-    '毎秒{total}の火炎ダメージを受ける（スタック{stacks}個それぞれ{per}）。守護者の攻撃が命中するたびに1スタック増え（最大{most}個）、{seconds}秒続く：重くなりすぎる前にタンクを交代せよ。',
+    '毎秒{total}の火炎ダメージを受ける（スタック{stacks}個それぞれ{per}）。守護者の攻撃が命中するたびに1スタック増え（上限なし）、{seconds}秒続く：重くなりすぎる前にタンクを交代せよ。',
   'hudChrome.auraEffect.heatGuardian.kindling':
     '{seconds}秒後、{trail}秒間あなたは炎の跡を残す。跡の一つひとつが味方に毎秒{min}～{max}の火炎ダメージを与え、その上に立つ湧泉の落とし子の体力を毎秒{heal}%回復させる：集団と湧泉の落とし子の通り道から離れよ。ヒロイック・ミシック：{heroicMin}から{heroicMax}のダメージ。',
   'hudChrome.auraEffect.heatGuardian.trail':
