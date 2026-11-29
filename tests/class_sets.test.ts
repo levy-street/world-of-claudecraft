@@ -563,9 +563,9 @@ describe('setSaved confirms only an accepted write', () => {
   it('fires on a save and a rename, and not on a refused save', () => {
     const { sim } = warrior();
     sim.drainEvents();
-    expect(sim.saveSet({ name: 'Tank', bar: [] })).toBe(0);
+    expect(sim.saveSet({ name: 'Tank', bar: [], requestId: 4 })).toBe(0);
     expect(sim.drainEvents()).toContainEqual(
-      expect.objectContaining({ type: 'setSaved', name: 'Tank' }),
+      expect.objectContaining({ type: 'setSaved', name: 'Tank', requestId: 4 }),
     );
     expect(sim.renameLoadout(0, 'Prot')).toBe(true);
     expect(sim.drainEvents()).toContainEqual(

@@ -11,9 +11,11 @@
 // frame; online it rides the next event batch.
 //
 // SO ARE THE DEVICE PREFS OF A SAVE OR RENAME. A save stages this device's
-// snapshot and a rename only asks; both land on the sim's `setSaved` event. A
-// refused save (in combat) or a frame the server's set-write throttle dropped
-// sends none, so the set keeps the snapshot it had.
+// snapshot under a fresh request id and a rename only asks; both land on the
+// sim's `setSaved` event, which echoes the save's id. A refused save (in combat)
+// or a frame the server's set-write throttle dropped sends none, so the set keeps
+// the snapshot it had, and an earlier save's late confirmation can only commit
+// its own snapshot, never a later refused save's.
 
 import { cleanSetName, setNameKey } from '../../../sim/class_set_record';
 import type { SavedLoadout, TalentAllocation } from '../../../sim/content/talents';
@@ -64,14 +66,16 @@ interface PendingApply {
 }
 
 interface PendingSave {
+  name: string;
   snapshot: string | null;
   requestedAt: number;
 }
 
 export class SetController {
   private pending: PendingApply | null = null;
-  // Device snapshots staged by a save, by set name key, until its setSaved.
-  private readonly pendingSaves = new Map<string, PendingSave>();
+  // Device snapshots staged by a save, by its request id, until its setSaved.
+  private readonly pendingSaves = new Map<number, PendingSave>();
+  private nextRequestId = 1;
   // The set-membership index behind every tooltip's set tag, rebuilt only when
   // the set list itself changes (a new array from the sim or the mirror).
   private tagIndex: BagGearSetIndex | null = null;
@@ -98,16 +102,19 @@ export class SetController {
       this.deps.showError(t('hudChrome.sets.limit', { n: formatNumber(MAX_LOADOUTS) }));
       return false;
     }
+    const requestId = this.nextRequestId++;
+    this.pendingSaves.set(requestId, {
+      name: clean,
+      snapshot: this.deps.prefs.snapshot(),
+      requestedAt: this.deps.now(),
+    });
     this.deps.world().saveSet({
       name: clean,
       bar: this.deps.currentBar(),
       alloc,
       captureGear: true,
       layout: this.deps.actionBar().captureSetLayout(),
-    });
-    this.pendingSaves.set(setNameKey(clean), {
-      snapshot: this.deps.prefs.snapshot(),
-      requestedAt: this.deps.now(),
+      requestId,
     });
     this.deps.changed();
     return true;
@@ -180,11 +187,13 @@ export class SetController {
       if (ev.from !== undefined) {
         // A rename moves the snapshot whichever tab asked: it follows the set.
         this.deps.prefs.rename(ev.from, ev.name);
-      } else {
-        const key = setNameKey(ev.name);
-        const staged = this.pendingSaves.get(key);
-        this.pendingSaves.delete(key);
-        if (staged) this.deps.prefs.store(ev.name, staged.snapshot);
+      } else if (ev.requestId !== undefined) {
+        // Only the snapshot staged for THIS save, and only under its own name.
+        const staged = this.pendingSaves.get(ev.requestId);
+        this.pendingSaves.delete(ev.requestId);
+        if (staged && setNameKey(staged.name) === setNameKey(ev.name)) {
+          this.deps.prefs.store(ev.name, staged.snapshot);
+        }
       }
       this.deps.changed();
       return;

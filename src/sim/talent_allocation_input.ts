@@ -90,5 +90,9 @@ export function parseSaveSetRequest(msg: Record<string, unknown>): SaveSetReques
     alloc,
     captureGear: msg.captureGear === true,
     ...(Object.hasOwn(msg, 'layout') ? { layout: msg.layout } : {}),
+    // Echoed back verbatim on setSaved, so only a bounded non-negative integer.
+    ...(Number.isSafeInteger(msg.requestId) && (msg.requestId as number) >= 0
+      ? { requestId: msg.requestId as number }
+      : {}),
   };
 }

@@ -56,6 +56,9 @@ export interface SaveSetRequest {
   captureGear?: boolean;
   /** The action-bar arrangement in view (untrusted: bounded by sanitizeSetLayout). */
   layout?: unknown;
+  /** The client's id for this save, echoed on its setSaved so the client commits
+   *  the device snapshot it staged for THIS save, never a later one's. */
+  requestId?: number;
 }
 
 /** Index of the set named `name` (case-insensitive), or -1. */
@@ -125,7 +128,12 @@ export function saveClassSet(ctx: SimContext, request: SaveSetRequest, pid?: num
   }
   markTalentSnapshotDirty(r.meta, revisionBeforeMutation);
   ctx.emit({ type: 'log', pid: r.e.id, text: `Saved build "${clean}".`, color: '#ffd100' });
-  ctx.emit({ type: 'setSaved', pid: r.e.id, name: clean });
+  ctx.emit({
+    type: 'setSaved',
+    pid: r.e.id,
+    name: clean,
+    ...(request.requestId !== undefined ? { requestId: request.requestId } : {}),
+  });
   return r.meta.activeLoadout;
 }
 

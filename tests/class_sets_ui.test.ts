@@ -233,9 +233,10 @@ describe('SetController', () => {
       alloc: ARMS,
       captureGear: true,
       layout: { v: 1, forms: { normal: { bar: [] } } },
+      requestId: 1,
     });
     expect(prefs.store, 'the device snapshot waits for the server').not.toHaveBeenCalled();
-    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank' });
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank', requestId: 1 });
     expect(prefs.store).toHaveBeenCalledWith('Tank', 'SNAP');
   });
 
@@ -472,9 +473,25 @@ describe('device prefs follow only an accepted save or rename', () => {
     // Refused (in combat) or throttled: no setSaved ever arrives.
     advance(6000);
     sets.tick();
+    // A confirmation for a save this device did not stage (another tab) commits nothing.
     sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank' });
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank', requestId: 1 });
     prefs.apply('Tank');
     expect(storage.getItem('woc_keybinds:x'), 'the old snapshot survives').toBe('OLD');
+  });
+
+  it('commits an accepted save its own snapshot when a later save to the same set is refused', () => {
+    const { storage, prefs } = realPrefs();
+    const { sets } = withPrefs([set('Tank')], prefs);
+    storage.setItem('woc_keybinds:x', 'A');
+    sets.save('Tank'); // request 1, accepted
+    storage.setItem('woc_keybinds:x', 'B');
+    sets.save('Tank'); // request 2, refused: never confirmed
+    // A's confirmation arrives only after B was staged.
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'Tank', requestId: 1 });
+    storage.setItem('woc_keybinds:x', 'LIVE');
+    prefs.apply('Tank');
+    expect(storage.getItem('woc_keybinds:x'), "A's snapshot, not refused B's").toBe('A');
   });
 
   it('stores the snapshot taken at save time once the save is accepted', () => {
@@ -483,7 +500,7 @@ describe('device prefs follow only an accepted save or rename', () => {
     storage.setItem('woc_keybinds:x', 'AT_SAVE');
     sets.save('Tank');
     storage.setItem('woc_keybinds:x', 'LATER');
-    sets.onEvent({ type: 'setSaved', pid: 1, name: 'tank' });
+    sets.onEvent({ type: 'setSaved', pid: 1, name: 'tank', requestId: 1 });
     prefs.apply('Tank');
     expect(storage.getItem('woc_keybinds:x')).toBe('AT_SAVE');
   });

@@ -45,6 +45,15 @@ afterEach(() => {
 });
 
 describe('parseSaveSetRequest', () => {
+  it('keeps a safe non-negative integer requestId and drops anything else', () => {
+    expect(parseSaveSetRequest({ name: 'A', requestId: 7 })?.requestId).toBe(7);
+    for (const bad of ['7', -1, 1.5, 2 ** 60, null]) {
+      expect(parseSaveSetRequest({ name: 'A', requestId: bad }), String(bad)).not.toHaveProperty(
+        'requestId',
+      );
+    }
+  });
+
   it('opts into gear only on a strict true and keeps an untrusted layout for the sim to bound', () => {
     expect(parseSaveSetRequest({ name: 'A', captureGear: 'true' })?.captureGear).toBe(false);
     expect(parseSaveSetRequest({ name: 'A', captureGear: 1 })?.captureGear).toBe(false);
