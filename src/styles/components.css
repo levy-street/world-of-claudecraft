@@ -15483,20 +15483,23 @@
      drawn on its own DPR-sharp canvas that takes the shared map canvas's
      place while the controller stamps #map-window.raid-atlas-on, with its
      chrome (page tabs, zoom, pin tools, pin editor, legend) laid over it.
-     The window itself fades and lifts in on open and fades out on close. */
+     The window itself fades and lifts in on open and fades out on close, and
+     ONLY while it shows the atlas: the scale lift is a transform, so an
+     unscoped rule shrank the ordinary world map's measured layout (its rail,
+     stage and resize floor) for the length of every open. */
   @media (prefers-reduced-motion: no-preference) {
-    #map-window {
+    #map-window.raid-atlas-on {
       transition:
         opacity 0.18s ease-out,
         scale 0.18s ease-out,
         display 0.18s allow-discrete;
     }
-    #map-window[style*="display: none"] {
+    #map-window.raid-atlas-on[style*="display: none"] {
       opacity: 0;
       scale: 0.985;
     }
     @starting-style {
-      #map-window {
+      #map-window.raid-atlas-on {
         opacity: 0;
         scale: 0.975;
       }

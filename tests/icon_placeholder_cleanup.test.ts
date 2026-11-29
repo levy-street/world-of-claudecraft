@@ -32,8 +32,10 @@ describe('placeholder glyph cleanup', () => {
       "closeBtn.innerHTML = svgIcon('close')",
     );
     expect(source('src/ui/store_promo_card.ts')).toContain("close.innerHTML = svgIcon('close')");
-    expect(source('src/ui/hud.ts')).toContain(
-      'current === i ? `<span class="ctx-selected">$' + "{svgIcon('check')}</span>` : ''",
+    // The target-frame menu's picker rows moved out of hud.ts into their own module.
+    expect(source('src/ui/hud/target_frame_menu.ts')).toContain(
+      'const check = current === i ? `<span class="ctx-selected">$' +
+        "{svgIcon('check')}</span>` : ''",
     );
   });
 });

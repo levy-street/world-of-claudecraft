@@ -211,6 +211,9 @@ describe('both tiles hydrate and stay under the rail height budget', () => {
       'mm-deeds',
       'mm-reliquary',
       'mm-loot-explorer',
+      // The Adventure Journal launcher sits beside the Loot Explorer (both read
+      // dungeon and raid content), still inside the height budget below.
+      'mm-journal',
       'mm-professions',
       'mm-harvest-journal',
       'mm-bag',

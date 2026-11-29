@@ -127,14 +127,18 @@ export class PingWheelController {
     const parts = this.build();
     if (!parts) return;
     // Labels re-read per open, so a language switch never shows a stale wheel.
-    this.relocalize();
+    // That is the whole answer to a language change: the wheel lives only while
+    // the Ping key is held, so it can never be open across the switch and needs
+    // no arm in Hud.refreshLocalizedDynamicUi.
+    this.paintLabels();
     const view = this.deps.viewport();
     const c = clampPingWheelCenter(this.centerX, this.centerY, view.width, view.height);
     this.centerX = c.x;
     this.centerY = c.y;
     const w = this.deps.writers;
     w.setTransform(parts.root, `translate(${c.x}px, ${c.y}px)`);
-    w.setDisplay(parts.root, 'block');
+    // display on its own (element, prop) slot: setTransform owns the single slot.
+    w.setStyleProp(parts.root, 'display', 'block');
     w.toggleClass(parts.root, 'is-open', true);
     this.light(null);
     const win = this.deps.doc.defaultView;
@@ -174,7 +178,7 @@ export class PingWheelController {
     win?.removeEventListener('keydown', this.onKey, true);
     if (!wasOpen || !this.parts) return;
     this.deps.writers.toggleClass(this.parts.root, 'is-open', false);
-    this.deps.writers.setDisplay(this.parts.root, 'none');
+    this.deps.writers.setStyleProp(this.parts.root, 'display', 'none');
   }
 
   /** Build the wheel once: the backdrop, four wedges, the cancel centre, and
@@ -284,8 +288,8 @@ export class PingWheelController {
     return this.parts;
   }
 
-  /** Re-read the wheel's localized labels (a language change). */
-  relocalize(): void {
+  /** Re-read the wheel's localized labels, on every open. */
+  private paintLabels(): void {
     const parts = this.parts;
     if (!parts) return;
     parts.root.setAttribute('aria-label', t('hudChrome.pings.wheelAria'));

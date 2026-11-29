@@ -33,6 +33,7 @@ const HUD_MOBILE_CSS = readCss('../src/styles/hud.mobile.css');
 const PAINTER_TS = read('../src/ui/bag_item_action_menu.ts');
 const HUD_TS = read('../src/ui/hud.ts');
 const CHAT_TS = read('../src/ui/hud/chat/chat_window_controller.ts');
+const RAID_TARGET_MENU_TS = read('../src/ui/hud/raid_target_menu.ts');
 
 function block(css: string, selectorPattern: RegExp): string {
   const match = css.match(selectorPattern);
@@ -139,8 +140,11 @@ describe('#ctx-menu picker sizing (Apply Enchant picker)', () => {
     // so those menus render byte-identically to the pre-amendment popup even
     // when opened without an intervening close (keyboard-activated openers
     // fire click with no pointerdown, skipping the outside-click dismiss).
+    // The marker (raid target icon) picker left hud.ts for its own module, so
+    // its clear is pinned there and the coordinator keeps the other five.
     const hudClears = HUD_TS.match(/classList\.remove\(CTX_MENU_PICKER_CLASS\)/g) ?? [];
-    expect(hudClears.length).toBeGreaterThanOrEqual(6);
+    expect(hudClears.length).toBeGreaterThanOrEqual(5);
+    expect(RAID_TARGET_MENU_TS).toMatch(/classList\.remove\(CTX_MENU_PICKER_CLASS\)/);
     expect(CHAT_TS).toMatch(/classList\.remove\(CTX_MENU_PICKER_CLASS\)/);
   });
 });

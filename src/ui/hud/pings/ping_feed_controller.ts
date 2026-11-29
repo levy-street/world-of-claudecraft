@@ -127,11 +127,14 @@ export class PingFeedController {
           const w = this.deps.writers;
           w.setTransform(mark.el, `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`);
           w.toggleClass(mark.el, 'is-edge', p.edge);
-          w.setDisplay(mark.el, 'block');
+          // display rides its own (element, prop) slot: setTransform owns this
+          // node's single slot, and two single-slot writers would never elide.
+          w.setStyleProp(mark.el, 'display', 'block');
         }
       }
     }
-    for (let i = n; i < this.shown; i++) this.deps.writers.setDisplay(this.marks[i].el, 'none');
+    for (let i = n; i < this.shown; i++)
+      this.deps.writers.setStyleProp(this.marks[i].el, 'display', 'none');
     this.shown = n;
   }
 

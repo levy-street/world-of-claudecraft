@@ -1394,7 +1394,12 @@ describe('Ignivar encounter renderer', () => {
       new URL('../src/render/raid_encounter_visuals.ts', import.meta.url),
       'utf8',
     );
-    const hud = readFileSync(new URL('../src/ui/hud.ts', import.meta.url), 'utf8');
+    // The target cast bar's wiring left hud.ts for its own module (the boss
+    // ability painting on the boss cast bar), so the resolver pin reads it there.
+    const targetCastBar = readFileSync(
+      new URL('../src/ui/target_cast_bar.ts', import.meta.url),
+      'utf8',
+    );
     expect(renderer).toContain('disposeRaidEncounterVisuals(v.group);');
     // The renderer asks the object seam; the seam still answers for the conduit.
     expect(renderer).toContain('isStableObjectTransition(v.builtTemplateId, e.templateId)');
@@ -1436,7 +1441,7 @@ describe('Ignivar encounter renderer', () => {
     // path; farming's plant cast no longer needs a front-running HUD arm.
     // Buried Hoards (the 2026-09-28 release/v0.44.0 merge) names its hoard and
     // rift wind-up cast ids first, then falls through to that same path.
-    expect(hud).toContain('resolveCastLabel: (s) => targetCastDisplayName(s.label),');
+    expect(targetCastBar).toContain('resolveCastLabel: (s) => targetCastDisplayName(s.label),');
     const castNames = readFileSync(
       new URL('../src/ui/cast_display_name.ts', import.meta.url),
       'utf8',

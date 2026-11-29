@@ -1159,8 +1159,11 @@ describe('border accent graphics fairness (cosmetic identity, preset-identical)'
       // combat text crit and big-hit glows (tokens.css --glow-fct-crit x2,
       // --glow-fct-big, --glow-fct-big-crit) and the dungeon tracker completion flash add 6 decorative blurs: 119. Their
       // keyline (--fct-vivid-outline) is legibility and never rides the tier.
-      'the style graph owns 119 reviewed tier-shadow uses',
-    ).toHaveLength(119);
+      // 119 -> 120: the party and raid frame raid-marker badge (.pfm-mark) scales
+      // its drop-shadow bloom by the tier, exactly like .uf-raid-marker; the
+      // symbol itself renders at every tier.
+      'the style graph owns 120 reviewed tier-shadow uses',
+    ).toHaveLength(120);
 
     for (const [name, body] of [
       [

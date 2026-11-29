@@ -159,6 +159,12 @@ const FANOUT_ARMS: readonly string[] = [
   // would fail as stale rather than as unclassified.
   'this.gatheringGoalController.relocalize|',
   'this.partyFramesPainter.relocalize|',
+  // The raid's world-marker flyout (hud/world_markers/): built lazily by
+  // createHudWorldMarkers, hence the optional receiver. Its paint gate is the
+  // view key (placed symbols, armed symbol, editable), which a locale switch
+  // never moves; relocalize() rewrites the constructor-written flyout label and
+  // Clear button and voids the key so the next band tick repaints the tiles.
+  'this.worldMarkerHost.controller.relocalize|',
   // The leader's ready-check window caches only its bottom status line, since
   // the roster itself is player names plus icons and the static title/close
   // chrome rides data-i18n on the page shell.
@@ -368,6 +374,12 @@ const ANSWERED: readonly AnsweredSurface[] = [
     memos: ['corpseSig', 'harvestStatusSig'],
     answer: 'this.lootWindow.relocalize',
     why: 'the corpse signature holds action availability and loot quantities, and the harvest-status signature holds the deliberate timed-harvest cast/reservation state (Intentional Gathering PR3); locale changes rebuild once while preserving explicit choices and focus',
+  },
+  {
+    file: 'hud/world_markers/world_markers_controller.ts',
+    memos: ['paintedKey'],
+    answer: 'this.worldMarkerHost.controller.relocalize',
+    why: 'the world-marker bar view key digests the placed symbols, the armed symbol and the editable flag, none of which moves with the locale; relocalize() voids it (paintedKey = -1) so the next band tick repaints the button and tile labels in the new language',
   },
   {
     file: 'world_quest_puzzle_window.ts',
@@ -731,6 +743,12 @@ const NOT_A_LANGUAGE_GATE: ReadonlyArray<{
   readonly memos: readonly string[];
   readonly reason: string;
 }> = [
+  {
+    file: 'hud/raid_atlas/raid_atlas_controller.ts',
+    memos: ['lastPlayerFloor', 'lastPointerType'],
+    reason:
+      "lastPlayerFloor is the raid atlas floor id (a RaidAtlasFloorId) the player last stood on, compared so the atlas follows a portal hop to the new page once; lastPointerType is the PointerEvent pointerType string ('mouse', 'touch', 'pen') that decides whether a contextmenu is a right-click. Neither holds text: the floor name, legend and boss cards are re-resolved through t() on every paint, so a language switch lands on the next atlas frame.",
+  },
   {
     file: 'hud/dungeon/tank_swap_alert_view.ts',
     memos: ['lastAt'],
@@ -1749,7 +1767,9 @@ describe('language fan-out: half 2, every signature-gated src/ui surface is clas
       // 40 with the Smith's Heart tank buster alert: TankBusterLatch's
       // `lastAt` is a UI-clock number that times the last-second pulse; the
       // alert's text is re-resolved through t() on every view build.
-    ).toBe(40);
+      // 41 with the Smith's Heart raid atlas: its floor-follow and pointer-type
+      // memos hold an id and a pointerType string, never text.
+    ).toBe(41);
   });
 
   it('gives every relocalize() in src/ui a caller in the fan-out', () => {
@@ -1820,7 +1840,8 @@ function builderOwnedClasses(armCall: string): Set<string> {
   const owner = assigned?.[1] ?? path[0];
   const property = assigned?.[2] ?? path[1];
   const direct = new RegExp(`\\b${field}\\s*=\\s*(\\w+)\\(`).exec(hud);
-  const built = direct ?? new RegExp(`\\b${owner}\\s*=\\s*(\\w+)\\(`).exec(hud);
+  // `??=` is the lazy fill (the world-marker host is built on first use).
+  const built = direct ?? new RegExp(`\\b${owner}\\s*(?:\\?\\?)?=\\s*(\\w+)\\(`).exec(hud);
   if (!built) return owned;
   for (const { source } of uiSources) {
     if (!new RegExp(`export function ${built[1]}\\b`).test(source)) continue;
@@ -1835,7 +1856,11 @@ function builderOwnedClasses(armCall: string): Set<string> {
     // A returned shorthand property can refer to a local constructor binding.
     // Require both edges instead of crediting unrelated classes in the factory.
     const returned = new RegExp(`return\\s*\\{[\\s\\S]*?\\b${property}\\s*[,}]`).test(source);
-    const binding = new RegExp(`\\bconst ${property}\\s*=\\s*new (\\w+)\\(`).exec(source);
+    // A `let` binding filled after declaration (a closure above it reads it)
+    // counts the same as a `const` one: the edge is the `= new X(` assignment.
+    const binding = new RegExp(`(?:\\bconst |^\\s*)${property}\\s*=\\s*new (\\w+)\\(`, 'm').exec(
+      source,
+    );
     if (returned && binding) owned.add(binding[1]);
     return owned;
   }

@@ -207,6 +207,8 @@ const UI_ROOT_TOUCHERS: Record<string, string> = {
     'the shadow infiltration action bar, shown only while the cloak is active (transient, activity-scoped)',
   'src/ui/world_quest_puzzle_window.ts':
     'the world-quest puzzle window (a .window, window_drag governs it; closeManagedWindow closes it), minted at runtime like perfecting_window.ts',
+  'src/ui/hud/pings/hud_pings.ts':
+    'mounts the ping wheel, a transient radial picker shown only while the Ping key is held (the frame_context_menu.ts pattern)',
   'src/ui/hud/vehicle/vehicle_action_bar_controller.ts':
     'the cannon vehicle action bar, shown only while the player mans a cannon (transient, activity-scoped)',
 };

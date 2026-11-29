@@ -1320,6 +1320,13 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     why: 'the minimap canvas redraw, tier-coarsened only outside a Rift so lethal mechanics stay on the graphics-neutral fast cadence',
   },
   {
+    call: 'this.pings.frame',
+    band: 'fast',
+    gate: '',
+    surface: 'chrome',
+    why: 'the party pings feed (hud/pings/ping_feed_controller.ts): sounds and logs each new in-view ping once and paints the minimap marks; early-returns with no DOM write while there are no pings',
+  },
+  {
     call: 'this.updateClock',
     band: 'fast',
     gate: '',
@@ -1988,7 +1995,9 @@ describe('Hud.update() drives exactly the registered set, on the registered band
       // window 53 -> 54: Lantern Hall's guild window (hud/guild_hall/guild_hall_window.ts).
       // window 55 -> 56: the raid atlas's per-frame tick (interiorMaps.frame), which
       // shipped with the atlas without its row.
-    ).toEqual({ window: 56, chrome: 101, none: 21 });
+      // chrome 101 -> 102: the party pings' fast-band feed (pings.frame: the
+      // ping sound, its chat line and the minimap marks).
+    ).toEqual({ window: 56, chrome: 102, none: 21 });
     const windows = HUD_UPDATE_DRIVES.filter((r) => r.surface === 'window');
     expect(windows.map((r) => r.call)).toContain('this.spellbookWindow.tickOpen');
     expect(windows.map((r) => r.call)).toContain('this.refreshOpenTownFocusIfChanged');
