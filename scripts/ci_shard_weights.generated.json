@@ -2,8 +2,8 @@
   "__provenance": {
     "run": "40304367651",
     "harvested": "2026-10-26",
-    "files": 6160,
-    "harvestedFiles": 6160,
+    "files": 6157,
+    "harvestedFiles": 6157,
     "carried": {}
   },
   "tests/_debug_i18n.test.ts": 142,
@@ -538,7 +538,6 @@
   "tests/boss_impostor_core.test.ts": 20,
   "tests/boss_journal_model.test.ts": 319,
   "tests/boss_journal_view.test.ts": 143,
-  "tests/boss_journal_window.test.ts": 202,
   "tests/boss_music_loop.test.ts": 85,
   "tests/boss_music_residency.test.ts": 350,
   "tests/boss_skinning.test.ts": 376,
@@ -4125,9 +4124,7 @@
   "tests/raid_avoidable_damage_tuning.test.ts": 4,
   "tests/raid_boss_guide_model_controller.test.ts": 847,
   "tests/raid_boss_guide_scroll.test.ts": 10,
-  "tests/raid_boss_guide_styles.test.ts": 13,
   "tests/raid_boss_guide_view.test.ts": 31,
-  "tests/raid_boss_guide_window.test.ts": 444,
   "tests/raid_boss_melee_reach.test.ts": 3922,
   "tests/raid_boss_room_welcome.test.ts": 4287,
   "tests/raid_boss_room_welcome_voice_pack.test.ts": 4,

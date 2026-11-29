@@ -1448,7 +1448,9 @@ const ACCEPTED_POLISH_V2_METADATA_SHA256 =
   // (renderer.ts). No capture was retaken.
   // Re-minted for the merge of the PR head into the Smith's Heart tuning branch
   // (renderer.ts takes the PR head's room crossfade). No capture was retaken.
-  '00b1a75320572ebc511228187d9d1e23f069189334de354f9a25cc1a5ff9a1fd';
+  // Re-minted for the party pings' world icons, the Masterless Strength's reachable
+  // body and the raid boss mixer cadence (renderer.ts). No capture was retaken.
+  'c629504a9a2aedafc1e9606f44696e3804528257e3784f2b7b2ef532d4f0d29b';
 const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
   // down under promotedScenery.authoredTownDressing. No capture was retaken.
@@ -1516,7 +1518,9 @@ const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // (renderer.ts). No capture was retaken.
   // Re-minted for the merge of the PR head into the Smith's Heart tuning branch
   // (renderer.ts takes the PR head's room crossfade). No capture was retaken.
-  '91a8d3942ce39407ecada55f70784800439f4837a784aab36f9377fc39beee4c';
+  // Re-minted for the party pings' world icons, the Masterless Strength's reachable
+  // body and the raid boss mixer cadence (renderer.ts). No capture was retaken.
+  '45e1e197bcde383611c78ae326d6f786eacad852607a16bb7df898303f7eb2b7';
 const ACCEPTED_POLISH_V2_METADATA = readJsonFile<CaptureMetadata>(ACCEPTED_POLISH_V2_METADATA_PATH);
 const ACCEPTED_POLISH_V2_PROVENANCE = ACCEPTED_POLISH_V2_METADATA.polishProvenance;
 const ACCEPTED_POLISH_V2_TOWN_CONTRACT = ACCEPTED_POLISH_V2_METADATA.records[0]?.townContract;
@@ -2935,7 +2939,9 @@ describe('Eastbrook polish performance and contact evidence', () => {
       // swept evidence. No capture was retaken.
       // The merge of the PR head into the Smith's Heart tuning branch: recomputed
       // from the swept evidence. No capture was retaken.
-    ).toBe('9f9e51a0fd6eb7ad294ffc209753d36366fd89e55ae70e7c5c3cc6a3de0d9e44');
+      // The party pings' world icons, the Masterless Strength's reachable body and the
+      // raid boss mixer cadence: recomputed from the swept evidence. No capture was retaken.
+    ).toBe('ed8369b670a6b151d98ab51917c90fe5beefb4aa81d640e8e9dfa967380f06c7');
   });
 
   it('binds every historical after record to its accepted source and asset provenance', () => {

@@ -224,6 +224,8 @@ const TREE_ALLOWANCES: ReadonlyArray<[file: string, value: number, anchor: strin
   ['src/net/wallet_connect.ts', 120000, '}, 120000);'],
   // The bounded preparation retry delay, in milliseconds.
   ['src/render/ability_vfx/active_kit_prewarm.ts', 120000, 'ACTIVE_KIT_RETRY_DELAYS_MS'],
+  // The Smith's Heart spire-link lane-key base (an id offset), not money.
+  ['src/render/smith_heart_fx/final_elements_fx.ts', 100000, 'SPIRE_LINK_KEY_BASE = 100000'],
   // A render triangle budget, not money.
   ['src/render/render_budget.ts', 1600000, 'targetTriangles: 1600000'],
 ];

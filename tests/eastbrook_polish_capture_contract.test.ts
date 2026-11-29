@@ -750,7 +750,9 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // (renderer.ts). No capture was retaken.
   // Re-minted for the merge of the PR head into the Smith's Heart tuning branch
   // (renderer.ts takes the PR head's room crossfade). No capture was retaken.
-  '91a8d3942ce39407ecada55f70784800439f4837a784aab36f9377fc39beee4c';
+  // Re-minted for the party pings' world icons, the Masterless Strength's reachable
+  // body and the raid boss mixer cadence (renderer.ts). No capture was retaken.
+  '45e1e197bcde383611c78ae326d6f786eacad852607a16bb7df898303f7eb2b7';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

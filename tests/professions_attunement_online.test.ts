@@ -46,6 +46,7 @@ vi.mock('../server/db', () => ({
 import { type ClientSession, GameServer } from '../server/game';
 import { GuildBankLogMirror } from '../src/net/guild_bank_log_mirror';
 import { ClientWorld } from '../src/net/online';
+import { PartyPingReplayGuard } from '../src/net/party_pings_wire';
 import { MASTER_TIER_LETTERS } from '../src/sim/content/letters';
 import { QUESTS, zoneAt } from '../src/sim/data';
 import { announceAttunement } from '../src/sim/professions/attunement_events';
@@ -417,6 +418,9 @@ function snapshotClient(pid: number): ClientWorld {
   // applySnapshot resets the guild bank history mirror when the bank gate
   // flips; a constructor-less client carries the field like the shared fixture.
   c.guildBankLogMirror = new GuildBankLogMirror();
+  // applySnapshot marks the self-wire party pings through the replay guard.
+  c.partyPingList = [];
+  c.pingReplay = new PartyPingReplayGuard();
   c.entities = new Map();
   c.playerId = pid;
   c.ownPlayerId = pid;

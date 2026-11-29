@@ -1378,7 +1378,7 @@ describe('Masterwrought art completion evidence', () => {
       ],
       [
         '| HUD chrome launcher icons (`public/ui/chrome/*.webp`',
-        'd93e1808bea695afe46fbae5d9f98ee0a90a704b8e3b70a2bbac431a3fa96896',
+        '46cc47abc0e4bdce314c6c7f429a45f093f83199ac2bac0ea251e1c67a277297',
       ],
       [
         '| Map and minimap marker paintings (`public/ui/map-markers/*.webp`)',
