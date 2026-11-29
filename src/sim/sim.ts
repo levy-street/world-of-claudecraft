@@ -5466,7 +5466,7 @@ export class Sim {
       leaveDungeon: sim.leaveDungeon.bind(sim),
       enterRift: sim.enterRift.bind(sim),
       leaveRift: sim.leaveRift.bind(sim),
-      emitRiftDeparture: (pid, from) => emitRiftDepartureImpl(sim.ctx, pid, from),
+      emitRiftDeparture: (pid, from, to) => emitRiftDepartureImpl(sim.ctx, pid, from, to),
       riftOpenTreasure: sim.riftOpenTreasure.bind(sim),
       resetDungeonInstances: sim.resetDungeonInstances.bind(sim),
       inheritDungeonResetLocks: sim.inheritDungeonResetLocks.bind(sim),

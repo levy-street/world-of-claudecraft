@@ -20,7 +20,7 @@ export const RESURRECTION_RANGE = 40;
 export type ResurrectionReachErrorKind = 'range' | 'los';
 
 // The point being raised: the released body when there is one, else the entity.
-function resurrectionBodyPos(dead: Entity): Vec3 {
+export function resurrectionBodyPos(dead: Entity): Vec3 {
   return dead.corpsePos ?? dead.pos;
 }
 
