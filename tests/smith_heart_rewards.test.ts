@@ -236,14 +236,17 @@ describe('the Book of Deeds view model', () => {
 });
 
 describe('the Book of Deeds records', () => {
-  it('all seven are hidden while the raid is dev-gated, the feats manual, Renown on the scale', () => {
-    expect(SMITH_HEART_DEED_IDS).toHaveLength(7);
+  it('all nine are hidden while the raid is dev-gated, the feats manual, Renown on the scale', () => {
+    expect(SMITH_HEART_DEED_IDS).toHaveLength(9);
     for (const id of SMITH_HEART_DEED_IDS) {
       const d = DEEDS[id];
       expect(d, id).toBeDefined();
       expect(d.hidden, id).toBe(true);
-      expect(d.reward, id).toBeUndefined();
       expect(d.feat, id).toBeUndefined();
+      // Only the flawless Heroic title deed pays a Book reward of its own.
+      if (id === 'dgn_smith_heart_flawless')
+        expect(d.reward).toEqual({ kind: 'title', text: 'the Unshattered' });
+      else expect(d.reward, id).toBeUndefined();
     }
     for (const e of SMITH_HEART_FEAT_ORDER) {
       expect(DEEDS[SMITH_HEART_FEAT_DEEDS[e]].trigger).toEqual({ kind: 'manual' });
@@ -266,9 +269,11 @@ describe('the essence quest: What the Heart Let Go', () => {
     expect(Object.values(q.itemRewards)).toHaveLength(9);
     for (const id of Object.values(q.itemRewards)) expect(id).toBe(SMITH_HEART_CHEST_ITEM);
     expect(NPCS[SMITH_HEART_ESSENCE_NPC].questIds).toEqual([SMITH_HEART_ESSENCE_QUEST]);
-    // The remnant is the final boss's personal quest drop, every time.
+    // The remnant is the final boss's personal quest drop, every time (its only item;
+    // the raid finale's money entry follows it).
     expect(MOBS.heart_masterless_strength.loot).toEqual([
       { itemId: SMITH_HEART_ESSENCE_ITEM, chance: 1, questId: SMITH_HEART_ESSENCE_QUEST },
+      { copper: 150000, heroicCopper: 200000, chance: 1 },
     ]);
   });
 
