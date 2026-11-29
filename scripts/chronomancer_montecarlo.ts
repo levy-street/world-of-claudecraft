@@ -632,7 +632,7 @@ export function runIgnivarSim(
   for (; tick < ticks && !boss.dead; tick++) {
     const t = tick / 20;
 
-    // Tank swap mechanic (Molten Armor >= 2 stacks or death)
+    // Tank swap mechanic (Molten Armor >= 3 stacks or death)
     const activeTank = sim.entities.get(activeTankPid);
 
     if (!activeTank || activeTank.dead) {
@@ -646,9 +646,9 @@ export function runIgnivarSim(
       boss.threat.set(replacement, top + 10000);
       boss.aggroTargetId = replacement;
     } else {
-      // Tank swap on 2+ stacks of Molten Armor
+      // Tank swap on 3+ stacks of Molten Armor
       const moltenStacks = activeTank.auras.find((a) => a.id === IGNIVAR_MOLTEN_ARMOR)?.stacks ?? 0;
-      if (moltenStacks >= 2) {
+      if (moltenStacks >= 3) {
         const otherTankPid = activeTankPid === mtPid ? otPid : mtPid;
         const otherTank = sim.entities.get(otherTankPid);
         const otherStacks =

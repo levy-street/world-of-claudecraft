@@ -8869,9 +8869,11 @@ export interface NythraxisEncounterState {
   // hand-built state literals in tests stay valid; initNythraxisEncounter sets
   // every one, and the driver backfills a missing field with its default
   // (encounters/nythraxis.ts nythraxisMechanicState) before reading it.
-  // Dread Curse (the tank swap, both difficulties): only the cadence lives
-  // here; the stacks live on the victim's aura (nythraxis_dread_curse.ts).
+  // Dread Curse (the tank swap, both difficulties): the cadence of the hit,
+  // and the held time per tank that the stacks are counted from
+  // (encounters/tank_swap_stacks.ts, nythraxis_dread_curse.ts).
   dreadCurseTimer?: number;
+  dreadCurseHolds?: TankSwapHold[];
   // Who Dread Curse currently treats as the settled tank, tracked separately
   // from the live boss.aggroTargetId so a taunt back onto a still-cursed
   // player can be told apart from a genuine swap-in and refused (see
@@ -8990,6 +8992,19 @@ export interface StarwakeShowerState {
   falling: number[];
 }
 
+/**
+ * One tank's held-time record for a boss's tank-swap stacks
+ * (encounters/tank_swap_stacks.ts). Whole sim ticks, so the stack count is an
+ * exact integer division with no float drift.
+ */
+export interface TankSwapHold {
+  playerId: number;
+  /** Ticks this player has held the boss while he was fighting them. */
+  heldTicks: number;
+  /** Ticks since the boss moved to another player (0 while holding). */
+  offTicks: number;
+}
+
 export interface IgnivarEncounterState {
   /** Players seen alive in this pull, used for wipe recovery and defeat barks. */
   attemptParticipantIds?: number[];
@@ -8999,6 +9014,8 @@ export interface IgnivarEncounterState {
   finalBrandYellSpoken?: boolean;
   brandTimer: number;
   forgeStrikeTimer: number;
+  /** Molten Armor: held time per tank (encounters/tank_swap_stacks.ts). */
+  moltenArmorHolds?: TankSwapHold[];
   frontalTimer: number;
   frontalCastRemaining: number;
   frontalFacing: number;

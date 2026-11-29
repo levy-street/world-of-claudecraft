@@ -212,7 +212,8 @@ describe('raid boss guide view', () => {
     expect(dreadCurse?.roles).toEqual(['tank', 'healer']);
     expect(dreadCurse?.flags).toEqual(['important']);
     expect(dreadCurse?.values).toMatchObject({ stacks: NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS });
-    expect(NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS).toBe(2);
+    expect(NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS).toBe(3);
+    expect(dreadCurse?.values).toMatchObject({ stackEvery: 6, drop: 14, every: 12 });
 
     const gravebreaker = normalMechanics.find((mechanic) => mechanic.id === 'gravebreaker');
     expect(gravebreaker?.values?.arc).toBe(
@@ -413,6 +414,20 @@ describe('raid boss guide view', () => {
     expect(summaryOf(heroic, 'dread-curse')).toContain(
       `by ${pct(NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC)}`,
     );
+    // The held-time rule, spelled with resolved numbers on both tiers.
+    for (const view of [normal, heroic]) {
+      expect(summaryOf(view, 'dread-curse')).toContain('gains a stack of Dread Curse every 6 sec');
+      expect(summaryOf(view, 'dread-curse')).toContain(
+        'All stacks drop 14 sec after Nythraxis attacks another player.',
+      );
+      expect(summaryOf(view, 'dread-curse')).not.toMatch(/\{[A-Za-z0-9_]+\}/);
+    }
+    expect(summaryOf(normal, 'dread-curse')).toContain(`for ${pct(0.25)} of maximum health`);
+    expect(summaryOf(heroic, 'dread-curse')).toContain(`for ${pct(0.3)} of maximum health`);
+    const ignivar = raidBossGuideView('ignivar', 'normal');
+    expect(summaryOf(ignivar, 'forge-strike')).toBe(
+      `The tank Ignivar is attacking gains a stack of Molten Armor every 6 sec, with no limit. Each stack increases all damage that tank takes from Ignivar by ${pct(0.35)}. All stacks drop 14 sec after Ignivar attacks another player. Forge Strike also hits his current tank for ${pct(0.35)} of maximum health as Fire damage.`,
+    );
     expect(summaryOf(normal, 'bone-spike')).toContain(
       `impales ${NYTHRAXIS_BONE_SPIKE_VICTIMS_NORMAL} raiders`,
     );
@@ -479,7 +494,7 @@ describe('raid boss guide view', () => {
     );
     // The literal tuning the copy is written against; a retune must revisit the prose.
     expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL).toBe(0.35);
-    expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC).toBe(0.45);
+    expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC).toBe(0.5);
     expect(NYTHRAXIS_DEATHLESS_PCT_HEROIC).toBe(1.15);
   });
 
@@ -524,7 +539,7 @@ describe('raid boss guide view', () => {
       view.phases
         .flatMap((phase) => phase.mechanics)
         .find((mechanic) => mechanic.id === 'forge-strike')?.values,
-    ).toEqual({ stacks: 2 });
+    ).toEqual({ stacks: 3, stackEvery: 6, drop: 14, perStack: 0.35, hit: 0.35 });
   });
 
   it('adds Heroic-only mechanics and selects Heroic-specific explanations', () => {

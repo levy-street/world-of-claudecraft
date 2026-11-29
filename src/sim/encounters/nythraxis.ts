@@ -123,8 +123,8 @@ import {
 import {
   castNythraxisDreadCurse,
   clearNythraxisDreadCurse,
-  NYTHRAXIS_DREAD_CURSE_AURA_ID,
   NYTHRAXIS_DREAD_CURSE_EVERY,
+  nythraxisDreadCurseAuraSpec,
   nythraxisDreadCurseStacks,
 } from '../nythraxis_dread_curse';
 import {
@@ -220,6 +220,7 @@ type NythraxisCallout = Extract<SimEvent, { type: 'nythraxisCallout' }>['call'];
 type NythraxisState = NonNullable<Entity['nythraxis']>;
 type NythraxisMechanicField =
   | 'dreadCurseTimer'
+  | 'dreadCurseHolds'
   | 'dreadCurseHolderId'
   | 'boneSpikeTimer'
   | 'boneSpikes'
@@ -259,6 +260,7 @@ const NYTHRAXIS_MAJOR_GAP_SECONDS = 6;
  */
 export function nythraxisMechanicState(st: NythraxisState): NythraxisMechanicState {
   st.dreadCurseTimer ??= NYTHRAXIS_DREAD_CURSE_EVERY;
+  st.dreadCurseHolds ??= [];
   st.dreadCurseHolderId ??= null;
   st.boneSpikeTimer ??= NYTHRAXIS_BONE_SPIKE_FIRST_SECONDS;
   st.boneSpikes ??= [];
@@ -288,6 +290,7 @@ export function nythraxisMechanicState(st: NythraxisState): NythraxisMechanicSta
 }
 
 import { summonQuestMob } from './quest_summon';
+import { tickTankSwapStacks } from './tank_swap_stacks';
 
 const NYTHRAXIS_RELIC_SUMMONS: Record<string, string> = {
   captains_crest: 'fallen_captain_aldren',
@@ -470,6 +473,9 @@ export function onBossDeath(ctx: SimContext, mob: Entity): void {
   clearNythraxisGraveHazards(mob);
   clearNythraxisSigil(mob);
   clearNythraxisBoneStorm(mob);
+  // The holder's Dread Curse has no timer: it ends with the fight.
+  clearNythraxisDreadCurse(ctx, mob, nythraxisPlayerEntities(ctx));
+  mob.nythraxis.dreadCurseHolds = [];
   mob.nythraxis.deathSpoken = true;
   mob.nythraxis.phase = 'dead';
   nythraxisDialogueSet(ctx, mob, [
@@ -506,6 +512,7 @@ export function initNythraxisEncounter(boss: Entity): NonNullable<Entity['nythra
       deathlessCastRemaining: 0,
       deathlessStunRemaining: 0,
       dreadCurseTimer: NYTHRAXIS_DREAD_CURSE_EVERY,
+      dreadCurseHolds: [],
       dreadCurseHolderId: null,
       boneSpikeTimer: NYTHRAXIS_BONE_SPIKE_FIRST_SECONDS,
       boneSpikes: [],
@@ -551,11 +558,13 @@ export function resetNythraxisEncounter(ctx: SimContext, boss: Entity): void {
       (a) =>
         a.id !== NYTHRAXIS_SOUL_REND_AURA_ID &&
         a.id !== 'nythraxis_transition_stun' &&
-        a.id !== NYTHRAXIS_DREAD_CURSE_AURA_ID &&
         a.id !== NYTHRAXIS_IMPALED_AURA_ID,
     );
     clearNythraxisWardChannelCast(p);
   }
+  // Dread Curse comes off EVERY player, not just the room: the holder's aura
+  // has no timer, so a tank who stepped out as the pull ended must not keep it.
+  clearNythraxisDreadCurse(ctx, boss, nythraxisPlayerEntities(ctx));
   clearNythraxisTransitionControl(ctx, boss);
   const aldric = findNythraxisAldric(ctx, boss);
   if (aldric) ctx.dropEntity(aldric.id);
@@ -649,6 +658,9 @@ export function updateNythraxisEncounter(ctx: SimContext, boss: Entity): void {
   if (st.phase !== 'dead' && st.phase !== 'transition') updateNythraxisEnrageClock(ctx, boss, st);
   updateNythraxisSoulRend(ctx, boss, st);
   if (st.phase === 'transition') {
+    // Brother Aldric's entrance: the boss keeps his target but is not fighting
+    // it, so the holder's Dread Curse clock stands still.
+    tickNythraxisDreadCurseStacks(ctx, boss, st, room, false);
     updateNythraxisTransition(ctx, boss, st);
     return;
   }
@@ -865,6 +877,15 @@ export function findNythraxisAldric(ctx: SimContext, boss: Entity): Entity | nul
   return null;
 }
 
+function nythraxisPlayerEntities(ctx: SimContext): Entity[] {
+  const out: Entity[] = [];
+  for (const meta of ctx.players.values()) {
+    const p = ctx.entities.get(meta.entityId);
+    if (p) out.push(p);
+  }
+  return out;
+}
+
 export function playersInNythraxisRoom(ctx: SimContext, boss: Entity): Entity[] {
   const out: Entity[] = [];
   for (const meta of ctx.players.values()) {
@@ -1002,18 +1023,19 @@ export function emitNythraxisCallout(
 // ----- Dread Curse: the tank swap (both difficulties) --------------------------
 
 /**
- * The swap must hold: once the boss has settled onto a raider who does not
- * carry a live Dread Curse stack, he must not be turned back onto whoever
- * still does, even by their own taunt. Without this a momentary taunt (from
- * anyone, tank-specced or not) intercepts a single scheduled application, and
- * the old holder's own stack then lapses on its unrefreshed 20 s clock before
- * the next one lands, which reads to the raid as the debuff "resetting"
- * rather than forcing the real hold it exists for. Runs every tick, ahead of
- * the cadence check, so a taunt-back is corrected the same tick it lands.
- * Compares against the LAST settled holder rather than scanning the threat
- * table, so it never second-guesses a tank who simply hasn't been swapped off
- * yet: a threat-table scan would pick off the top DPS the instant the tank's
- * own stack lands, since they always outrank a DPS's threat.
+ * The swap must hold: the boss stays on whichever of the two tanks carries
+ * FEWER Dread Curse stacks. Once he has settled onto a raider, he is not
+ * turned back onto the previous holder while that holder still carries more
+ * stacks than the raider he is on, even by their own taunt. Without this a
+ * tank who should be shedding stacks can taunt straight back and keep the
+ * boss, and the raid never has to make the real swap the mechanic exists for.
+ * The stacks are counted from held time, so the raider now holding him gains
+ * them within seconds: the rule compares the two counts rather than waiting
+ * for the old holder to be clean, and a tie lets the taunt through. Runs
+ * every tick, ahead of the held clock and the cadence check, so a taunt-back
+ * is corrected the same tick it lands. Compares against the LAST settled
+ * holder rather than scanning the threat table, so it never second-guesses a
+ * tank who simply hasn't been swapped off yet.
  */
 export function enforceNythraxisDreadCurseSwap(
   ctx: SimContext,
@@ -1033,8 +1055,7 @@ export function enforceNythraxisDreadCurseSwap(
     !held.dead &&
     priorCanHold &&
     prior.id !== held.id &&
-    nythraxisDreadCurseStacks(prior, boss.id) === 0 &&
-    nythraxisDreadCurseStacks(held, boss.id) > 0
+    nythraxisDreadCurseStacks(prior, boss.id) < nythraxisDreadCurseStacks(held, boss.id)
   ) {
     boss.aggroTargetId = prior.id;
     return;
@@ -1051,6 +1072,32 @@ export function enforceNythraxisDreadCurseSwap(
   }
 }
 
+/**
+ * One tick of the held-time Dread Curse stacks (encounters/tank_swap_stacks.ts)
+ * against the boss's current target. `fighting` is false for a window where he
+ * keeps his target without attacking it. Raises the swap callout when the
+ * holder reaches the swap point, and again on every stack past it.
+ */
+function tickNythraxisDreadCurseStacks(
+  ctx: SimContext,
+  boss: Entity,
+  st: NonNullable<Entity['nythraxis']>,
+  room: readonly Entity[],
+  fighting: boolean,
+): void {
+  const ms = nythraxisMechanicState(st);
+  const swapCall = tickTankSwapStacks(
+    ctx,
+    boss,
+    ms.dreadCurseHolds,
+    nythraxisDreadCurseAuraSpec(nythraxisDifficulty(ctx, boss)),
+    room,
+    boss.aggroTargetId,
+    fighting,
+  );
+  if (swapCall) emitNythraxisCallout(ctx, boss, 'dreadCurseSwap');
+}
+
 export function updateNythraxisDreadCurse(
   ctx: SimContext,
   boss: Entity,
@@ -1058,18 +1105,14 @@ export function updateNythraxisDreadCurse(
 ): void {
   const ms = nythraxisMechanicState(st);
   enforceNythraxisDreadCurseSwap(ctx, boss, ms);
+  tickNythraxisDreadCurseStacks(ctx, boss, st, playersInNythraxisRoom(ctx, boss), true);
   const target = boss.aggroTargetId !== null ? ctx.entities.get(boss.aggroTargetId) : null;
   if (!target || target.dead || target.kind !== 'player') return;
   ms.dreadCurseTimer -= DT;
   if (ms.dreadCurseTimer > 0) return;
   const outcome = castNythraxisDreadCurse(ctx, boss, target, nythraxisDifficulty(ctx, boss));
-  if (outcome === 'outOfReach') {
-    // Out of melee reach (kited, knocked, mid-drag): hold, re-check shortly.
-    ms.dreadCurseTimer = 1;
-    return;
-  }
-  ms.dreadCurseTimer = NYTHRAXIS_DREAD_CURSE_EVERY;
-  if (outcome === 'swapCall') emitNythraxisCallout(ctx, boss, 'dreadCurseSwap');
+  // Out of melee reach (kited, knocked, mid-drag): hold, re-check shortly.
+  ms.dreadCurseTimer = outcome === 'outOfReach' ? 1 : NYTHRAXIS_DREAD_CURSE_EVERY;
 }
 
 // ----- Bone Spike: impale raiders, the raid shatters the spikes ------------------
@@ -2077,13 +2120,15 @@ export function startNythraxisBoneStorm(
   boss.castRemaining = 0;
   boss.castTotal = 0;
   boss.castTargetId = null;
-  // The storm already holds new Dread Curse applications for as long as it
-  // runs; a stack landed just before it began must not ride along either, or
-  // its vuln_source amplifier doubles onto the storm's own whirl/slam
-  // damage (the "Curse and Bone Storm land together" wipes players cannot
-  // heal through or play around). Clearing it here, not merely pausing the
-  // cadence, is what makes the two majors independent instead of stacking.
+  // The storm already stops the Dread Curse clock for as long as it runs;
+  // the stacks a tank carries into it must not ride along either, or their
+  // vuln_source amplifier doubles onto the storm's own whirl/slam damage
+  // (the "Curse and Bone Storm land together" wipes players cannot heal
+  // through or play around). Clearing them here, held time included, not
+  // merely pausing the clock, is what makes the two majors independent
+  // instead of stacking: every tank starts the count again after the storm.
   clearNythraxisDreadCurse(ctx, boss, playersInNythraxisRoom(ctx, boss));
+  ms.dreadCurseHolds = [];
   ms.dreadCurseHolderId = null;
   ctx.applyAura(boss, {
     id: NYTHRAXIS_BONE_STORM_AURA_ID,

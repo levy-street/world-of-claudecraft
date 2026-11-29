@@ -34,8 +34,8 @@ import {
   IGNIVAR_LAST_INFERNO_SECONDS,
   IGNIVAR_MAJOR_ABILITY_GAP_SECONDS,
   IGNIVAR_MOLTEN_ARMOR_AURA_ID,
-  IGNIVAR_MOLTEN_ARMOR_DURATION,
   IGNIVAR_MOLTEN_ARMOR_PER_STACK,
+  IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS,
   IGNIVAR_ROTATING_RAYS_ACTIVE_SECONDS,
   IGNIVAR_ROTATING_RAYS_ANGULAR_SPEED,
   IGNIVAR_ROTATING_RAYS_CAST_ID,
@@ -62,6 +62,11 @@ import {
   updateIgnivarEncounter,
 } from '../src/sim/encounters/ignivar';
 import { IGNIVAR_DIALOGUE } from '../src/sim/encounters/ignivar_dialogue';
+import {
+  TANK_SWAP_DROP_SECONDS,
+  TANK_SWAP_STACK_SECONDS,
+  TANK_SWAP_STACKS,
+} from '../src/sim/encounters/tank_swap_stacks';
 import { polygonContainsPoint } from '../src/sim/geometry2d';
 import {
   IGNIVAR_WATER_CONDUIT_TEMPLATES,
@@ -113,6 +118,7 @@ import {
   type SimEvent,
 } from '../src/sim/types';
 import { VARKHUL_FORGE_PORTAL_ABILITY_ID } from '../src/sim/varkhul_forge_intermission';
+import { parkTankSwapStacks } from './helpers/park_tank_swap_stacks';
 
 function claimedEncounter(seed = 42): {
   sim: Sim;
@@ -149,6 +155,54 @@ function claimedHeroicEncounter(seed = 42): ReturnType<typeof claimedEncounter> 
   boss.aiState = 'attack';
   boss.aggroTargetId = sim.player.id;
   return { sim, boss, conduit };
+}
+
+type EncounterEntity = ReturnType<typeof claimedEncounter>['boss'];
+
+/** Sim ticks of holding Ignivar per Molten Armor stack: 6 s at 20 Hz. */
+const MOLTEN_STACK_TICKS = 120;
+/** Sim ticks off-aggro before every Molten Armor stack drops: 14 s at 20 Hz. */
+const MOLTEN_DROP_TICKS = 280;
+
+function moltenArmor(player: EncounterEntity, boss: EncounterEntity) {
+  return player.auras.find(
+    (aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID && aura.sourceId === boss.id,
+  );
+}
+
+/**
+ * Put `player` one encounter tick short of `stacks` Molten Armor stacks, so
+ * the next tick they hold Ignivar lands exactly that count (the real held-time
+ * path applies the aura; only the waiting is skipped).
+ */
+function primeMoltenHold(boss: EncounterEntity, player: EncounterEntity, stacks: number): void {
+  if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+  boss.ignivar.moltenArmorHolds ??= [];
+  const holds = boss.ignivar.moltenArmorHolds;
+  const heldTicks = stacks * MOLTEN_STACK_TICKS - 1;
+  const existing = holds.find((hold) => hold.playerId === player.id);
+  if (existing) {
+    existing.heldTicks = heldTicks;
+    existing.offTicks = 0;
+  } else {
+    holds.push({ playerId: player.id, heldTicks, offTicks: 0 });
+  }
+}
+
+/** Park every Ignivar cadence so only what a test arms can fire. */
+function parkIgnivarCadences(boss: EncounterEntity): void {
+  if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+  boss.ignivar.brandTimer = 999;
+  boss.ignivar.forgeStrikeTimer = 999;
+  boss.ignivar.frontalTimer = 999;
+  boss.ignivar.skyfireTimer = 999;
+  boss.ignivar.meteorTimer = 999;
+  boss.ignivar.rotatingRaysTimer = 999;
+  boss.ignivar.forgeWaveTimer = 999;
+  boss.ignivar.forgeChainsTimer = 999;
+  boss.ignivar.soakTimer = 999;
+  boss.ignivar.overlapTimer = 999;
+  boss.swingTimer = 999;
 }
 
 function isolateForgeChains(boss: ReturnType<typeof claimedEncounter>['boss'], timer = 0): void {
@@ -767,7 +821,10 @@ describe('Ignivar encounter', () => {
     expect(IGNIVAR_FORGE_WAVE_KNOCKBACK_HEROIC).toBe(6);
     expect(ignivarForgeWaveKnockback('normal')).toBe(4);
     expect(ignivarForgeWaveKnockback('heroic')).toBe(6);
-    expect(IGNIVAR_MOLTEN_ARMOR_DURATION).toBe(26);
+    expect(IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS).toBe(3);
+    expect(TANK_SWAP_STACKS).toBe(3);
+    expect(TANK_SWAP_STACK_SECONDS).toBe(6);
+    expect(TANK_SWAP_DROP_SECONDS).toBe(14);
     expect(IGNIVAR_MOLTEN_ARMOR_PER_STACK).toBe(0.35);
     expect(IGNIVAR_FRONTAL_CAST_SECONDS).toBe(3);
     expect(IGNIVAR_CONDUIT_ACTIVE_SECONDS).toBe(10);
@@ -1002,7 +1059,11 @@ describe('Ignivar encounter', () => {
       {
         startTick: 1802,
         endTick: 1912,
-        facingSlot: 3,
+        // The facing is an rng draw. By this wave the tank has held Ignivar
+        // long enough for Molten Armor to kill them, so the pull has changed
+        // hands and the shared stream sits at a different draw than it did
+        // when stacks came from Forge Strike. The cadence itself is unmoved.
+        facingSlot: 1,
         windupFrames: 50,
         activeFrames: 60,
       },
@@ -2008,7 +2069,7 @@ describe('Ignivar encounter', () => {
     });
   });
 
-  it('makes Forge Strike force a tank swap at two Molten Armor stacks', () => {
+  it('counts Molten Armor from held time, not from Forge Strike, and swaps at three stacks', () => {
     const { sim, boss } = claimedEncounter();
     const secondTankPid = sim.addPlayer('paladin', 'Second Tank');
     sim.setPlayerLevel(20);
@@ -2017,60 +2078,102 @@ describe('Ignivar encounter', () => {
     if (!secondTank) throw new Error('Second tank did not spawn');
     sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
     secondTank.pos = { ...sim.player.pos };
+    boss.forcedTargetId = sim.player.id;
+    boss.forcedTargetTimer = 60;
     updateIgnivarEncounter(sim.ctx, boss);
     if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
-    boss.ignivar.brandTimer = 999;
-    boss.ignivar.frontalTimer = 999;
-    boss.ignivar.overlapTimer = 999;
-    boss.swingTimer = 999;
+    parkIgnivarCadences(boss);
+    let heldTicks = 1;
+
+    // A landed Forge Strike is the same 35% hit and adds no stack of its own.
     boss.ignivar.forgeStrikeTimer = 0;
     sim.player.hp = sim.player.maxHp;
     secondTank.hp = secondTank.maxHp;
-    const firstTankHp = sim.player.hp;
-
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(sim.player.hp).toBe(
-      firstTankHp - Math.ceil(sim.player.maxHp * IGNIVAR_FORGE_STRIKE_MAX_HP),
-    );
-    expect(sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toMatchObject(
-      {
-        kind: 'vuln_source',
-        stacks: 1,
-        value: IGNIVAR_MOLTEN_ARMOR_PER_STACK,
-        remaining: IGNIVAR_MOLTEN_ARMOR_DURATION,
-        encounterOwned: true,
-      },
-    );
-    expect(boss.ignivar.forgeStrikeTimer).toBe(IGNIVAR_FORGE_STRIKE_EVERY);
+    heldTicks++;
+    expect(sim.player.maxHp - sim.player.hp).toBe(Math.ceil(sim.player.maxHp * 0.35));
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
+    expect(boss.ignivar.forgeStrikeTimer).toBe(14);
 
+    // The first stack lands on the 120th tick of holding him (6 s), not before.
+    while (heldTicks < MOLTEN_STACK_TICKS - 1) {
+      updateIgnivarEncounter(sim.ctx, boss);
+      heldTicks++;
+    }
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
+    updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)).toMatchObject({
+      kind: 'vuln_source',
+      sourceId: boss.id,
+      stacks: 1,
+      value: 0.35,
+      // No countdown while the tank holds him: nothing is running down.
+      permanent: true,
+      encounterOwned: true,
+    });
+    expect(secondTank.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(false);
+
+    // The next strike rides the stack: 35% of maximum health, 35% harder.
     boss.ignivar.forgeStrikeTimer = 0;
-    const hpBeforeSecond = sim.player.hp;
+    sim.player.hp = sim.player.maxHp;
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(sim.player.hp).toBe(
-      hpBeforeSecond -
-        Math.round(
-          Math.ceil(sim.player.maxHp * IGNIVAR_FORGE_STRIKE_MAX_HP) *
-            (1 + IGNIVAR_MOLTEN_ARMOR_PER_STACK),
-        ),
+    expect(sim.player.maxHp - sim.player.hp).toBe(
+      Math.round(Math.ceil(sim.player.maxHp * 0.35) * 1.35),
     );
-    expect(sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)?.stacks).toBe(
-      2,
-    );
+    expect(moltenArmor(sim.player, boss)?.stacks).toBe(1);
 
+    // The swap point is three stacks.
+    primeMoltenHold(boss, sim.player, 3);
+    updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)).toMatchObject({ stacks: 3, permanent: true });
+    expect(moltenArmor(sim.player, boss)?.value).toBeCloseTo(1.05, 8);
+
+    // The second tank taunts: their strike is unamplified and they start clean,
+    // while the first tank's stacks now show the real time left before the drop.
     boss.forcedTargetId = secondTank.id;
-    boss.forcedTargetTimer = 3;
+    boss.forcedTargetTimer = 60;
     boss.ignivar.forgeStrikeTimer = 0;
-    const secondTankHp = secondTank.hp;
+    secondTank.hp = secondTank.maxHp;
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(secondTank.hp).toBe(
-      secondTankHp - Math.ceil(secondTank.maxHp * IGNIVAR_FORGE_STRIKE_MAX_HP),
-    );
-    expect(secondTank.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)?.stacks).toBe(
-      1,
-    );
+    expect(secondTank.maxHp - secondTank.hp).toBe(Math.ceil(secondTank.maxHp * 0.35));
+    expect(secondTank.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(false);
+    const fading = moltenArmor(sim.player, boss);
+    expect(fading?.stacks).toBe(3);
+    expect(fading?.permanent).not.toBe(true);
+    expect(fading?.duration).toBe(14);
+    expect(fading?.remaining).toBeCloseTo(14 - DT, 8);
   });
 
-  it('clears the first tank before a complete two-strike rotation returns to them', () => {
+  it('lets Molten Armor stack without a limit on a tank that never swaps', () => {
+    const { sim, boss } = claimedEncounter();
+    sim.setPlayerLevel(20);
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
+    updateIgnivarEncounter(sim.ctx, boss);
+    if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+    parkIgnivarCadences(boss);
+    for (const stacks of [1, 2, 3, 4, 5]) {
+      primeMoltenHold(boss, sim.player, stacks);
+      sim.player.hp = sim.player.maxHp;
+      boss.ignivar.forgeStrikeTimer = 0;
+      updateIgnivarEncounter(sim.ctx, boss);
+      const armor = moltenArmor(sim.player, boss);
+      // No cap at three: the count and the bonus keep climbing.
+      expect(armor?.stacks).toBe(stacks);
+      expect(armor?.value).toBeCloseTo(stacks * 0.35, 8);
+      // The strike lands in the same tick the stack does and rides all of them.
+      expect(sim.player.maxHp - sim.player.hp).toBe(
+        Math.round(Math.ceil(sim.player.maxHp * 0.35) * (1 + stacks * 0.35)),
+      );
+    }
+    // Real time, no priming: 60 s more of holding him is ten more stacks.
+    sim.player.devGod = true;
+    boss.ignivar.forgeStrikeTimer = 999;
+    for (let tick = 0; tick < 60 / DT; tick++) updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)?.stacks).toBe(15);
+    expect(moltenArmor(sim.player, boss)?.value).toBeCloseTo(15 * 0.35, 8);
+  });
+
+  it('drops the swapped-out tank after fourteen seconds off-aggro, before the swap returns', () => {
     const { sim, boss } = claimedEncounter(7440);
     const secondTankPid = sim.addPlayer('paladin', 'Rotation Tank');
     const secondTank = sim.entities.get(secondTankPid);
@@ -2081,48 +2184,109 @@ describe('Ignivar encounter', () => {
     secondTank.prevPos = { ...secondTank.pos };
     sim.player.devGod = true;
     secondTank.devGod = true;
-    updateIgnivarEncounter(sim.ctx, boss);
-    if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
-    boss.ignivar.brandTimer = 999;
-    boss.ignivar.frontalTimer = 999;
-    boss.ignivar.skyfireTimer = 999;
-    boss.ignivar.meteorTimer = 999;
-    boss.ignivar.rotatingRaysTimer = 999;
-    boss.ignivar.forgeWaveTimer = 999;
-    boss.ignivar.soakTimer = 999;
-    boss.ignivar.overlapTimer = 999;
-    boss.swingTimer = 999;
     boss.forcedTargetId = sim.player.id;
     boss.forcedTargetTimer = 60;
-
-    boss.ignivar.forgeStrikeTimer = 0;
     updateIgnivarEncounter(sim.ctx, boss);
-    boss.ignivar.forgeStrikeTimer = 0;
-    updateIgnivarEncounter(sim.ctx, boss);
-    expect(sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toMatchObject(
-      { stacks: 2, remaining: 26, duration: 26 },
-    );
+    if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+    parkIgnivarCadences(boss);
 
+    primeMoltenHold(boss, sim.player, 3);
+    updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)).toMatchObject({ stacks: 3, permanent: true });
+
+    // The swap: Ignivar is on the second tank from here on.
     boss.forcedTargetId = secondTank.id;
     boss.forcedTargetTimer = 60;
-    boss.ignivar.forgeStrikeTimer = IGNIVAR_FORGE_STRIKE_EVERY;
-    for (let tick = 0; tick < (IGNIVAR_FORGE_STRIKE_EVERY * 2) / DT; tick++) sim.tick();
+    for (let tick = 0; tick < MOLTEN_DROP_TICKS - 1; tick++) sim.tick();
+    // One tick short of 14 s off-aggro the first tank still carries all three.
+    const fading = moltenArmor(sim.player, boss);
+    expect(fading?.stacks).toBe(3);
+    expect(fading?.permanent).not.toBe(true);
+    expect(fading?.remaining).toBeCloseTo(DT, 8);
+    expect(moltenArmor(secondTank, boss)?.stacks).toBe(2);
 
-    expect(secondTank.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)?.stacks).toBe(
-      2,
+    sim.tick();
+    // At 14 s every stack drops at once, while the new tank is still on two.
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
+    expect(boss.ignivar.moltenArmorHolds?.some((hold) => hold.playerId === sim.player.id)).toBe(
+      false,
     );
-    expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(false);
+    expect(moltenArmor(secondTank, boss)?.stacks).toBe(2);
+
+    // The new tank reaches the swap point at 18 s, 4 s after the first is clean.
+    for (let tick = 0; tick < 4 / DT; tick++) sim.tick();
+    expect(moltenArmor(secondTank, boss)).toMatchObject({ stacks: 3, permanent: true });
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
   });
 
-  it('makes two real Forge Strike stacks amplify Ignivar melee swings by seventy percent', () => {
+  it('keeps the stacks and resets the off-aggro clock when the tank regains Ignivar', () => {
+    const { sim, boss } = claimedEncounter(7444);
+    const secondTankPid = sim.addPlayer('paladin', 'Flicker Tank');
+    const secondTank = sim.entities.get(secondTankPid);
+    if (!secondTank) throw new Error('Flicker tank did not spawn');
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
+    secondTank.pos = { ...sim.player.pos };
+    sim.player.devGod = true;
+    secondTank.devGod = true;
+    boss.forcedTargetId = sim.player.id;
+    boss.forcedTargetTimer = 600;
+    updateIgnivarEncounter(sim.ctx, boss);
+    if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+    parkIgnivarCadences(boss);
+    primeMoltenHold(boss, sim.player, 2);
+    updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)).toMatchObject({ stacks: 2, permanent: true });
+
+    // 13 s on the other tank: one second short of the drop.
+    boss.forcedTargetId = secondTank.id;
+    for (let tick = 0; tick < 13 / DT; tick++) updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)?.stacks).toBe(2);
+    expect(moltenArmor(sim.player, boss)?.remaining).toBeCloseTo(1, 8);
+
+    // Back on the first tank: the stacks stay and the countdown is gone.
+    boss.forcedTargetId = sim.player.id;
+    updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)).toMatchObject({ stacks: 2, permanent: true });
+
+    // Off again: the clock starts from zero, so another 13 s still does not drop them.
+    boss.forcedTargetId = secondTank.id;
+    for (let tick = 0; tick < 13 / DT; tick++) updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)?.stacks).toBe(2);
+    for (let tick = 0; tick < 1 / DT; tick++) updateIgnivarEncounter(sim.ctx, boss);
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
+  });
+
+  it('keeps the Molten Armor clock running through a cast window, on Heroic at 35% too', () => {
+    for (const encounter of [claimedEncounter(7445), claimedHeroicEncounter(7445)]) {
+      const { sim, boss } = encounter;
+      sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
+      sim.player.devGod = true;
+      updateIgnivarEncounter(sim.ctx, boss);
+      if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+      parkIgnivarCadences(boss);
+      primeMoltenHold(boss, sim.player, 1);
+      // Hold him one tick short of the stack, then let Searing Torrent begin:
+      // the cast returns early every tick, and the tank is still holding him.
+      const hold = boss.ignivar.moltenArmorHolds?.find((row) => row.playerId === sim.player.id);
+      if (!hold) throw new Error('Molten Armor hold was not primed');
+      hold.heldTicks -= 5;
+      boss.ignivar.frontalTimer = 0;
+      updateIgnivarEncounter(sim.ctx, boss);
+      expect(boss.ignivar.frontalCastRemaining).toBeGreaterThan(5 * DT);
+      for (let tick = 0; tick < 4; tick++) updateIgnivarEncounter(sim.ctx, boss);
+      expect(boss.castingAbility).toBe(IGNIVAR_FRONTAL_CAST_ID);
+      expect(moltenArmor(sim.player, boss)).toBeUndefined();
+      updateIgnivarEncounter(sim.ctx, boss);
+      expect(boss.castingAbility).toBe(IGNIVAR_FRONTAL_CAST_ID);
+      expect(moltenArmor(sim.player, boss)).toMatchObject({ stacks: 1, value: 0.35 });
+    }
+  });
+
+  it('makes two Molten Armor stacks amplify Ignivar melee swings by seventy percent', () => {
     const normal = claimedEncounter(7441);
     const molten = claimedEncounter(7441);
     normal.sim.setPlayerLevel(20);
     molten.sim.setPlayerLevel(20);
-    normal.sim.player.maxHp = 1_000_000;
-    normal.sim.player.hp = normal.sim.player.maxHp;
-    molten.sim.player.maxHp = 1_000_000;
-    molten.sim.player.hp = molten.sim.player.maxHp;
     molten.sim.player.pos = {
       x: molten.boss.pos.x,
       y: molten.boss.pos.y,
@@ -2130,17 +2294,15 @@ describe('Ignivar encounter', () => {
     };
     updateIgnivarEncounter(molten.sim.ctx, molten.boss);
     if (!molten.boss.ignivar) throw new Error('Ignivar state was not initialized');
-    molten.boss.ignivar.brandTimer = 999;
-    molten.boss.ignivar.frontalTimer = 999;
-    molten.boss.ignivar.overlapTimer = 999;
-    molten.boss.swingTimer = 999;
-    molten.boss.ignivar.forgeStrikeTimer = 0;
+    parkIgnivarCadences(molten.boss);
+    primeMoltenHold(molten.boss, molten.sim.player, 2);
     updateIgnivarEncounter(molten.sim.ctx, molten.boss);
-    molten.boss.ignivar.forgeStrikeTimer = 0;
-    updateIgnivarEncounter(molten.sim.ctx, molten.boss);
-    expect(
-      molten.sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID),
-    ).toMatchObject({ stacks: 2, value: 0.7 });
+    expect(moltenArmor(molten.sim.player, molten.boss)).toMatchObject({ stacks: 2, value: 0.7 });
+    // The first application re-derives the tank's stats, so the big health
+    // pool goes on afterwards, on both sides.
+    normal.sim.player.maxHp = 1_000_000;
+    normal.sim.player.hp = normal.sim.player.maxHp;
+    molten.sim.player.maxHp = 1_000_000;
     molten.sim.player.hp = molten.sim.player.maxHp;
     normal.sim.rng = new Rng(1907);
     molten.sim.rng = new Rng(1907);
@@ -2162,22 +2324,20 @@ describe('Ignivar encounter', () => {
     const moltenEncounter = (seed: number) => {
       const encounter = claimedEncounter(seed);
       const { sim, boss } = encounter;
-      sim.player.maxHp = 1_000_000;
-      sim.player.hp = sim.player.maxHp;
+      sim.setPlayerLevel(20);
       sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
       updateIgnivarEncounter(sim.ctx, boss);
       if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
-      boss.ignivar.brandTimer = 999;
-      boss.ignivar.frontalTimer = 999;
-      boss.ignivar.overlapTimer = 999;
-      boss.swingTimer = 999;
-      boss.ignivar.forgeStrikeTimer = 0;
+      parkIgnivarCadences(boss);
+      primeMoltenHold(boss, sim.player, 2);
       updateIgnivarEncounter(sim.ctx, boss);
-      boss.ignivar.forgeStrikeTimer = 0;
-      updateIgnivarEncounter(sim.ctx, boss);
-      expect(
-        sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID),
-      ).toMatchObject({ kind: 'vuln_source', sourceId: boss.id, stacks: 2, value: 0.7 });
+      expect(moltenArmor(sim.player, boss)).toMatchObject({
+        kind: 'vuln_source',
+        sourceId: boss.id,
+        stacks: 2,
+        value: 0.7,
+      });
+      sim.player.maxHp = 1_000_000;
       sim.player.hp = sim.player.maxHp;
       return encounter;
     };
@@ -2214,27 +2374,28 @@ describe('Ignivar encounter', () => {
   it('holds a due Forge Strike out of melee, then repeats exactly fourteen seconds after landing', () => {
     const { sim, boss } = claimedEncounter();
     sim.setPlayerLevel(20);
-    sim.player.devGod = true;
     updateIgnivarEncounter(sim.ctx, boss);
     if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
-    boss.ignivar.brandTimer = 999;
-    boss.ignivar.frontalTimer = 999;
-    boss.ignivar.overlapTimer = 999;
-    boss.swingTimer = 999;
+    parkIgnivarCadences(boss);
+    // The strike is the subject: with the stacks parked every hit is the bare 35%.
+    parkTankSwapStacks(sim, boss);
+    const strike = Math.ceil(sim.player.maxHp * 0.35);
     boss.ignivar.forgeStrikeTimer = 0;
 
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(false);
+    expect(sim.player.hp).toBe(sim.player.maxHp);
     expect(boss.ignivar.forgeStrikeTimer).toBeLessThanOrEqual(0);
 
     sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
     updateIgnivarEncounter(sim.ctx, boss);
-    const armor = sim.player.auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID);
-    expect(armor?.stacks).toBe(1);
+    expect(sim.player.maxHp - sim.player.hp).toBe(strike);
+    expect(boss.ignivar.forgeStrikeTimer).toBe(14);
+    sim.player.hp = sim.player.maxHp;
     for (let i = 0; i < 279; i++) updateIgnivarEncounter(sim.ctx, boss);
-    expect(armor?.stacks).toBe(1);
+    expect(sim.player.hp).toBe(sim.player.maxHp);
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(armor?.stacks).toBe(2);
+    expect(sim.player.maxHp - sim.player.hp).toBe(strike);
+    expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(false);
   });
 
   it('retargets a living tank before a melee swing when Forge Strike kills its target', () => {
@@ -2388,11 +2549,12 @@ describe('Ignivar encounter', () => {
     if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
     boss.ignivar.brandTimer = 999;
     boss.ignivar.frontalTimer = 999;
-    boss.ignivar.forgeStrikeTimer = 0;
+    boss.ignivar.forgeStrikeTimer = 999;
     boss.swingTimer = 999;
     conduit.templateId = IGNIVAR_WATER_CONDUIT_TEMPLATES.active;
     boss.ignivar.conduitTimers.north_west = 5;
 
+    primeMoltenHold(boss, sim.player, 1);
     updateIgnivarEncounter(sim.ctx, boss);
     expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(true);
     sim.player.auras.push({
@@ -2414,6 +2576,27 @@ describe('Ignivar encounter', () => {
     resetIgnivarEncounter(sim.ctx, boss);
     expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toBe(false);
     expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_SOAK_AURA_ID)).toBe(false);
+    // The held time goes with the encounter state: the next pull starts at zero.
+    expect(boss.ignivar).toBeUndefined();
+  });
+
+  it("ends the holder's timer-less Molten Armor when Ignivar dies", () => {
+    const { sim, boss } = claimedEncounter();
+    sim.setPlayerLevel(20);
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
+    updateIgnivarEncounter(sim.ctx, boss);
+    parkIgnivarCadences(boss);
+    boss.swingTimer = 999;
+    primeMoltenHold(boss, sim.player, 2);
+    updateIgnivarEncounter(sim.ctx, boss);
+    // The live held shape: no timer of its own to run out after the kill.
+    expect(moltenArmor(sim.player, boss)).toMatchObject({ stacks: 2, permanent: true });
+
+    boss.dead = true;
+    sim.tick();
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
+    for (let tick = 0; tick < 20 * 30; tick++) sim.tick();
+    expect(moltenArmor(sim.player, boss)).toBeUndefined();
   });
 
   it('survives a real friendly dispel effect and still requires encounter water', () => {
@@ -3242,8 +3425,8 @@ describe('Ignivar encounter', () => {
       id: IGNIVAR_MOLTEN_ARMOR_AURA_ID,
       name: 'Molten Armor',
       kind: 'vuln_source',
-      remaining: IGNIVAR_MOLTEN_ARMOR_DURATION,
-      duration: IGNIVAR_MOLTEN_ARMOR_DURATION,
+      remaining: TANK_SWAP_DROP_SECONDS,
+      duration: TANK_SWAP_DROP_SECONDS,
       value: IGNIVAR_MOLTEN_ARMOR_PER_STACK,
       stacks: 1,
       sourceId: boss.id,

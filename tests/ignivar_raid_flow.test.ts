@@ -134,14 +134,39 @@ describe('Ignivar ten-player Normal mechanics smoke', () => {
 
     tanks[0].pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2 };
     tanks[1].pos = { ...tanks[0].pos };
+    // Molten Armor is counted from held time (6 s a stack, 120 ticks): put each
+    // tank one tick short of the swap point, then let the encounter land it.
+    const primeSwapPoint = (tank: (typeof tanks)[number]) => {
+      if (!boss.ignivar) throw new Error('Ignivar state was not initialized');
+      boss.ignivar.moltenArmorHolds ??= [];
+      const holds = boss.ignivar.moltenArmorHolds;
+      const heldTicks = 3 * 120 - 1;
+      const existing = holds.find((hold) => hold.playerId === tank.id);
+      if (existing) existing.heldTicks = heldTicks;
+      else holds.push({ playerId: tank.id, heldTicks, offTicks: 0 });
+    };
+    boss.forcedTargetId = tanks[0].id;
+    boss.forcedTargetTimer = 3;
+    primeSwapPoint(tanks[0]);
     boss.ignivar.forgeStrikeTimer = 0;
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(tanks[0].auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)?.stacks).toBe(1);
+    expect(tanks[0].auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toMatchObject({
+      stacks: 3,
+      permanent: true,
+    });
     boss.forcedTargetId = tanks[1].id;
     boss.forcedTargetTimer = 3;
+    primeSwapPoint(tanks[1]);
     boss.ignivar.forgeStrikeTimer = 0;
     updateIgnivarEncounter(sim.ctx, boss);
-    expect(tanks[1].auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)?.stacks).toBe(1);
+    expect(tanks[1].auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID)).toMatchObject({
+      stacks: 3,
+      permanent: true,
+    });
+    // The tank swapped out keeps the stacks on a real countdown to the drop.
+    const swappedOut = tanks[0].auras.find((aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID);
+    expect(swappedOut?.stacks).toBe(3);
+    expect(swappedOut?.permanent).not.toBe(true);
 
     boss.hp = Math.floor(boss.maxHp * IGNIVAR_APOCALYPSE_HP_THRESHOLD);
     updateIgnivarEncounter(sim.ctx, boss);

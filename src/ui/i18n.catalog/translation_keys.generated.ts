@@ -12749,6 +12749,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.auraEffect.hunterFerocity'
   | 'hudChrome.auraEffect.iceFloesCasts'
   | 'hudChrome.auraEffect.icicles'
+  | 'hudChrome.auraEffect.ignivarMoltenArmor'
   | 'hudChrome.auraEffect.imbue'
   | 'hudChrome.auraEffect.imbueRange'
   | 'hudChrome.auraEffect.incapacitate'

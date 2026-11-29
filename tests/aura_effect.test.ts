@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  IGNIVAR_MOLTEN_ARMOR_AURA_ID,
   IGNIVAR_SOAK_REQUIRED_PLAYERS,
   IGNIVAR_SOAK_SHARED_MAX_HP,
 } from '../src/sim/encounters/ignivar';
@@ -13,7 +14,6 @@ import {
   VARKHUL_INTERCEPT_BEAM_DEBUFF_DAMAGE_TAKEN,
   VARKHUL_MAKERS_BRAND_AURA_ID,
   VARKHUL_MAKERS_BRAND_DURATION,
-  VARKHUL_MAKERS_BRAND_MAX_STACKS,
   VARKHUL_MAKERS_BRAND_PER_STACK,
   VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
 } from '../src/sim/encounters/varkhul';
@@ -38,10 +38,8 @@ import {
 } from '../src/sim/nythraxis_bone_storm';
 import {
   NYTHRAXIS_DREAD_CURSE_AURA_ID,
-  NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
   NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL,
-  NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
   NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
@@ -176,13 +174,12 @@ describe('auraEffectDescriptor', () => {
       key: 'hudChrome.auraEffect.makersBrand',
       nums: {
         duration: VARKHUL_MAKERS_BRAND_DURATION,
-        max: VARKHUL_MAKERS_BRAND_MAX_STACKS,
         pct: Math.round(VARKHUL_MAKERS_BRAND_PER_STACK * 100),
         swap: VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
       },
     });
     expect(hudChromeStrings.auraEffect.makersBrand).toBe(
-      'For {duration} sec, each stack increases damage taken from Varkhul by {pct}%. Stacks up to {max} times. Tanks should swap at {swap} stacks.',
+      'For {duration} sec, each stack increases damage taken from Varkhul by {pct}%. The stacks have no limit. Tanks should swap at {swap} stacks.',
     );
   });
 
@@ -199,38 +196,49 @@ describe('auraEffectDescriptor', () => {
       key: 'hudChrome.auraEffect.nythraxisDreadCurse',
       nums: {
         perStack: 35,
-        duration: NYTHRAXIS_DREAD_CURSE_DURATION,
-        stacks: 1,
-        max: NYTHRAXIS_DREAD_CURSE_MAX_STACKS,
         pct: 35,
+        stackEvery: 6,
+        drop: 14,
         hit: 25,
         every: NYTHRAXIS_DREAD_CURSE_EVERY,
-        swap: NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
+        swap: 3,
       },
     });
-    // Heroic at the swap point: value = 2 x 0.45, read back as 45% per stack.
+    // Heroic at the swap point: value = 3 x 0.5, read back as 50% per stack.
     expect(
       desc({
         id: NYTHRAXIS_DREAD_CURSE_AURA_ID,
         kind: 'vuln_source',
-        value: 2 * NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
-        stacks: 2,
+        value: 3 * NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
+        value2: 0.3,
+        stacks: 3,
       })?.nums,
-    ).toMatchObject({
-      perStack: 45,
-      pct: 90,
-      stacks: 2,
-      swap: NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
-    });
+    ).toMatchObject({ perStack: 50, pct: 150, hit: 30, swap: 3 });
     // A mirror that has not carried the value yet falls back to the normal bonus.
     expect(
       desc({ id: NYTHRAXIS_DREAD_CURSE_AURA_ID, kind: 'vuln_source', value: 0, stacks: 2 })?.nums,
-    ).toMatchObject({ perStack: 35, pct: 70, stacks: 2 });
+    ).toMatchObject({ perStack: 35, pct: 70 });
     expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL).toBe(0.35);
-    expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC).toBe(0.45);
+    expect(NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC).toBe(0.5);
     expect(NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL).toBe(0.25);
+    expect(NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS).toBe(3);
     expect(hudChromeStrings.auraEffect.nythraxisDreadCurse).toBe(
-      'Each stack increases damage taken from Nythraxis by {perStack}% for {duration} sec: {stacks} of {max} stacks now, {pct}% more damage. Every {every} sec his next hit on his target deals {hit}% of maximum health and adds a stack. Tanks should swap at {swap} stacks.',
+      'Increases damage taken from Nythraxis by {pct}% ({perStack}% per stack). The tank Nythraxis is attacking gains a stack every {stackEvery} sec, with no limit. All stacks drop {drop} sec after he attacks another player. Every {every} sec he also strikes his target for {hit}% of maximum health. Tanks should swap at {swap} stacks.',
+    );
+  });
+
+  it('teaches Molten Armor from the live stack count, not the generic source debuff', () => {
+    expect(
+      desc({ id: IGNIVAR_MOLTEN_ARMOR_AURA_ID, kind: 'vuln_source', value: 0.35, stacks: 1 }),
+    ).toEqual({
+      key: 'hudChrome.auraEffect.ignivarMoltenArmor',
+      nums: { perStack: 35, pct: 35, stackEvery: 6, drop: 14, swap: 3 },
+    });
+    expect(
+      desc({ id: IGNIVAR_MOLTEN_ARMOR_AURA_ID, kind: 'vuln_source', value: 1.4, stacks: 4 })?.nums,
+    ).toMatchObject({ perStack: 35, pct: 140 });
+    expect(hudChromeStrings.auraEffect.ignivarMoltenArmor).toBe(
+      'Increases damage taken from Ignivar by {pct}% ({perStack}% per stack). The tank Ignivar is attacking gains a stack every {stackEvery} sec, with no limit. All stacks drop {drop} sec after he attacks another player. Tanks should swap at {swap} stacks.',
     );
   });
 

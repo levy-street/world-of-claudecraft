@@ -10,7 +10,11 @@ import {
   buildVarkhulCinderFire,
   buildVarkhulCinderOrbProjectile,
 } from './varkhul_cinder_orb_visual';
-import { type VarkhulVisualEntity, varkhulEncounterVisualPlan } from './varkhul_encounter_core';
+import {
+  VARKHUL_MAKERS_BRAND_RINGS,
+  type VarkhulVisualEntity,
+  varkhulEncounterVisualPlan,
+} from './varkhul_encounter_core';
 import {
   buildVarkhulFrontalVisual,
   syncVarkhulFrontalVisual,
@@ -126,7 +130,7 @@ export function buildVarkhulMakersBrandTelegraph(): THREE.Group {
 function syncBrandTelegraph(visual: THREE.Object3D, stacks: number, inverseScale: number): void {
   visual.visible = stacks > 0;
   visual.scale.setScalar(inverseScale);
-  for (let stack = 1; stack <= 3; stack++) {
+  for (let stack = 1; stack <= VARKHUL_MAKERS_BRAND_RINGS; stack++) {
     const ring = visual.getObjectByName(`varkhulMakersBrandStack${stack}`);
     if (ring) ring.visible = stack <= stacks;
   }

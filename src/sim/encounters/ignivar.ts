@@ -92,6 +92,7 @@ import {
 } from './ignivar_dialogue';
 import { resolveLivingTarget } from './living_target';
 import { walkEncounterActorTo } from './scripted_walk';
+import { TANK_SWAP_STACKS, type TankSwapAuraSpec, tickTankSwapStacks } from './tank_swap_stacks';
 
 export const IGNIVAR_BRAND_AURA_ID = 'ignivar_brand_of_the_pyre';
 export const IGNIVAR_FRONTAL_CAST_ID = 'Searing Torrent';
@@ -114,9 +115,21 @@ export const IGNIVAR_FORGE_STRIKE_EVERY = 14;
 export const IGNIVAR_FORGE_STRIKE_MAX_HP = 0.35;
 export const IGNIVAR_FORGE_WAVE_CAST_ID = 'Forge Wave';
 export const IGNIVAR_MOLTEN_ARMOR_AURA_ID = 'ignivar_molten_armor';
-export const IGNIVAR_MOLTEN_ARMOR_DURATION = 26;
 export const IGNIVAR_MOLTEN_ARMOR_PER_STACK = 0.35;
-export const IGNIVAR_MOLTEN_ARMOR_MAX_STACKS = 3;
+/** The stack count at which the other tank must taunt (published to the guide). */
+export const IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS = TANK_SWAP_STACKS;
+/**
+ * Molten Armor is counted from held time, not from Forge Strike: the tank
+ * Ignivar is on gains a stack per TANK_SWAP_STACK_SECONDS of holding him, on
+ * both difficulties (encounters/tank_swap_stacks.ts). Forge Strike keeps its
+ * size and cadence and is amplified by the stacks like the rest of his damage.
+ */
+const IGNIVAR_MOLTEN_ARMOR: TankSwapAuraSpec = {
+  id: IGNIVAR_MOLTEN_ARMOR_AURA_ID,
+  name: 'Molten Armor',
+  school: 'fire',
+  perStack: IGNIVAR_MOLTEN_ARMOR_PER_STACK,
+};
 export const IGNIVAR_FRONTAL_EVERY = 28;
 export const IGNIVAR_FRONTAL_CAST_SECONDS = 3;
 export const IGNIVAR_FRONTAL_VFX_DISTANCE = 30;
@@ -257,6 +270,7 @@ function initIgnivarEncounter(boss: Entity): IgnivarEncounterState {
       finalBrandYellSpoken: false,
       brandTimer: IGNIVAR_FIRST_BRAND_SECONDS,
       forgeStrikeTimer: IGNIVAR_FIRST_FORGE_STRIKE_SECONDS,
+      moltenArmorHolds: [],
       frontalTimer: IGNIVAR_FIRST_FRONTAL_SECONDS,
       frontalCastRemaining: 0,
       frontalFacing: boss.facing,
@@ -715,9 +729,8 @@ function castBrandOfThePyre(ctx: SimContext, boss: Entity, players: readonly Ent
 
 function castForgeStrike(ctx: SimContext, boss: Entity, target: Entity): boolean {
   if (dist2d(boss.pos, target.pos) > mobEffectiveMeleeRange(boss)) return false;
-  const existing = target.auras.find(
-    (aura) => aura.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID && aura.sourceId === boss.id,
-  );
+  // The strike adds no Molten Armor of its own: the stacks come from held
+  // time (IGNIVAR_MOLTEN_ARMOR above) and amplify this hit through dealDamage.
   ctx.dealDamage(
     boss,
     target,
@@ -732,35 +745,6 @@ function castForgeStrike(ctx: SimContext, boss: Entity, target: Entity): boolean
     false,
     true,
   );
-  if (!target.dead) {
-    if (existing) {
-      existing.stacks = Math.min(
-        IGNIVAR_MOLTEN_ARMOR_MAX_STACKS,
-        Math.max(1, existing.stacks ?? 1) + 1,
-      );
-      existing.value = existing.stacks * IGNIVAR_MOLTEN_ARMOR_PER_STACK;
-      existing.remaining = IGNIVAR_MOLTEN_ARMOR_DURATION;
-      ctx.emit({
-        type: 'aura',
-        targetId: target.id,
-        name: existing.name,
-        gained: true,
-      });
-    } else {
-      ctx.applyAura(target, {
-        id: IGNIVAR_MOLTEN_ARMOR_AURA_ID,
-        name: 'Molten Armor',
-        kind: 'vuln_source',
-        remaining: IGNIVAR_MOLTEN_ARMOR_DURATION,
-        duration: IGNIVAR_MOLTEN_ARMOR_DURATION,
-        value: IGNIVAR_MOLTEN_ARMOR_PER_STACK,
-        stacks: 1,
-        sourceId: boss.id,
-        school: 'fire',
-        encounterOwned: true,
-      });
-    }
-  }
   ctx.emit({
     type: 'spellfx',
     sourceId: boss.id,
@@ -1647,6 +1631,18 @@ export function updateIgnivarEncounter(ctx: SimContext, boss: Entity, pursueTarg
   boss.inCombat = true;
   boss.aiState = 'attack';
   beginSpiritBombRaidPull(ctx, boss);
+  // Molten Armor counts every tick Ignivar is on a living tank, his cast
+  // windows included: the tank is still the one holding him through them.
+  st.moltenArmorHolds ??= [];
+  tickTankSwapStacks(
+    ctx,
+    boss,
+    st.moltenArmorHolds,
+    IGNIVAR_MOLTEN_ARMOR,
+    players,
+    target.id,
+    true,
+  );
 
   const heroic = encounterInstance(ctx, boss)?.difficulty === 'heroic';
   if (heroic && st.forgeChainsPlayerIds !== null) {

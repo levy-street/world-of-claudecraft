@@ -27,6 +27,7 @@ import {
   type WorldContent,
 } from '../src/sim/types';
 import { groundHeight } from '../src/sim/world';
+import { parkTankSwapStacks } from './helpers/park_tank_swap_stacks';
 
 // The two rollGroups APPENDED to the raid base table since it shipped, in
 // append order. Named once so the sweeps below read as "the base walk, then
@@ -153,8 +154,10 @@ const QUIET_REDO_MECHANICS = {
   eruptionTimer: 999,
 } as const;
 
-function quietRedoMechanics(boss: Entity): void {
+function quietRedoMechanics(sim: Sim, boss: Entity): void {
   Object.assign(initNythraxisEncounter(boss), QUIET_REDO_MECHANICS);
+  // The Dread Curse stacks have no cadence to park: they count held time.
+  parkTankSwapStacks(sim, boss);
 }
 
 function tickSeconds(sim: Sim, seconds: number) {
@@ -668,7 +671,7 @@ describe('Nythraxis raid encounter', () => {
     // swing while the opening dialogue is still in scope.
     teleport(sim, tankPid, boss.pos.x, boss.pos.z + 2);
     engage(boss, tank);
-    quietRedoMechanics(boss);
+    quietRedoMechanics(sim, boss);
 
     const events = collectEventsForSeconds(sim, 18);
     const bossYells = events
@@ -736,6 +739,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
 
     const events = collectEventsForSeconds(sim, 66);
     const gravebreakerFx = events
@@ -1158,7 +1162,7 @@ describe('Nythraxis raid encounter', () => {
     boss.swingTimer = 0;
     teleport(sim, tankPid, boss.pos.x, boss.pos.z - 6);
     engage(boss, tank);
-    quietRedoMechanics(boss);
+    quietRedoMechanics(sim, boss);
     boss.aiState = 'attack';
 
     const hitTimes: number[] = [];
@@ -1226,6 +1230,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
 
     const hitTimes: number[] = [];
     for (let i = 0; i < 20 * 24; i++) {
@@ -1392,6 +1397,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
     // The redo fields no waves (NYTHRAXIS_ADDS_ENABLED); raise the guards
     // directly, this test is about the add's own AI.
     spawnNythraxisAdds(sim.ctx, boss);
@@ -1461,6 +1467,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
     // The redo fields no waves (NYTHRAXIS_ADDS_ENABLED); raise the guards
     // directly, this test is about the add's own AI.
     spawnNythraxisAdds(sim.ctx, boss);
@@ -1884,6 +1891,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
     // The redo fields no waves (NYTHRAXIS_ADDS_ENABLED); raise the guards
     // directly, this test is about the add's own AI.
     spawnNythraxisAdds(sim.ctx, boss);
@@ -2089,7 +2097,7 @@ describe('Nythraxis raid encounter', () => {
     boss.swingTimer = 999;
     teleport(sim, tankPid, origin.x, origin.z + 36);
     engage(boss, tank);
-    quietRedoMechanics(boss);
+    quietRedoMechanics(sim, boss);
 
     tickSeconds(sim, 64);
     expect(
@@ -2581,6 +2589,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
     sim.tick();
 
     const ward = objects(sim, 'bastion_ward_stone', origin)[0];
@@ -2632,6 +2641,7 @@ describe('Nythraxis raid encounter', () => {
       deathSpoken: false,
       ...QUIET_REDO_MECHANICS,
     };
+    parkTankSwapStacks(sim, boss);
     sim.tick();
 
     expect(deathlessChannelObjects(sim, origin)).toHaveLength(3);

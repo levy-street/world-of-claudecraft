@@ -172,14 +172,27 @@ remove the safe lanes.
 
 ## Tank swap
 
-Ignivar uses Forge Strike every 14 seconds while its target is in melee range.
-The strike deals 35% maximum health as fire damage, then applies one stack of
-Molten Armor for 26 seconds. Each stack increases all damage received by 35%,
-including the next Forge Strike and Ignivar's melee swings. The intended Normal
-response is to swap tanks at two stacks. With a 14-second strike cadence, the
-first tank's mark expires before the complete two-strike rotation returns to
-them. Conduit water only removes Brand of the Pyre and never removes Molten
-Armor.
+Molten Armor is counted from held time (2026-11-29, replacing a stack per
+Forge Strike). The tank Ignivar is targeting gains one stack for every 6
+seconds of holding him, with no limit, on both difficulties. Each stack
+increases all damage that tank takes from Ignivar by 35%: melee swings, Forge
+Strike, and his abilities. Held time is tracked per tank, so a threat flicker
+barely moves the count. Once Ignivar targets another player, the old tank's
+stacks all drop together after 14 seconds off-aggro; regaining aggro before
+then resets that clock and keeps the stacks. The intended response on both
+difficulties is to swap tanks at three stacks (18 seconds), which leaves the
+first tank clean 4 seconds before the swap comes back to them. A wipe, a
+reset, or leaving the arena clears everything.
+
+Forge Strike keeps its size and cadence: every 14 seconds while its target is
+in melee range it deals 35% maximum health as fire damage. It no longer adds a
+stack; it is amplified by the stacks the tank already carries.
+
+The numbers were chosen from Monte Carlo runs against parsed tanks and real
+kill lengths: two tanks swapping at three stacks live at real healing levels,
+and a lone tank does not. The stack rule is shared with Nythraxis's Dread
+Curse (`src/sim/encounters/tank_swap_stacks.ts`). Conduit water only removes
+Brand of the Pyre and never removes Molten Armor.
 
 ## Apocalypse add
 
@@ -257,8 +270,9 @@ its boss and summoned Assembly automata.
 ### Maker's Brand
 
 Every 14 seconds Varkhul strikes his current melee target for 30% maximum health
-and applies Maker's Brand for 30 seconds. The mark stacks to three and increases
-damage received from Varkhul by 35% per stack. Tanks swap at two stacks. A taunt
+and applies Maker's Brand for 30 seconds. The mark stacks with no limit (it
+stopped at three until 2026-11-28) and increases damage received from Varkhul
+by 35% per stack, the next Brand included. Tanks swap at two stacks. A taunt
 changes the target of the next Brand without transferring or clearing the old
 tank's stacks.
 

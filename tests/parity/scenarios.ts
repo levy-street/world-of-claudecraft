@@ -3384,7 +3384,7 @@ function nythraxisFullPull(): Scenario {
 
       // ----- Redo mechanics, each fired once: Dread Curse, Bone Spike, Grave Eruption -----
       nyx().dreadCurseTimer = DT;
-      step(1); // castNythraxisDreadCurse -> 25% hit + the first vuln_source stack on the tank
+      step(1); // castNythraxisDreadCurse -> the 25% hit (the stacks come from held time)
       nyx().boneSpikeTimer = DT;
       step(1); // castNythraxisBoneSpike -> two rng.int picks, two spikes, two impales
       const spikes = [...sim.entities.values()].filter(

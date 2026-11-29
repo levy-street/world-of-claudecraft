@@ -3,6 +3,7 @@ import { BUILTIN_WORLD, DUNGEONS, instanceOrigin } from '../src/sim/data';
 import { Sim } from '../src/sim/sim';
 import type { Entity, WorldContent } from '../src/sim/types';
 import { groundHeight } from '../src/sim/world';
+import { parkTankSwapStacks } from './helpers/park_tank_swap_stacks';
 
 // Gravebreaker is a CHARGED AUTO-ATTACK, not a scripted cast: the 12s cadence
 // charges the boss, the next LANDED melee swing releases it. The swing target
@@ -190,6 +191,7 @@ describe('Nythraxis Gravebreaker as a charged auto-attack', () => {
     const boss = bossOf(sim);
     boss.moveSpeed = 0;
     boss.nythraxis = isolatedState(3);
+    parkTankSwapStacks(sim, boss);
     // Boss holds still; tank in melee in front, bystander beside the tank
     // (inside the 11yd 60 degree arc), third player directly behind the boss.
     teleport(sim, tankPid, boss.pos.x, boss.pos.z + 2);
@@ -302,6 +304,7 @@ describe('Nythraxis Gravebreaker as a charged auto-attack', () => {
     const boss = bossOf(sim);
     boss.moveSpeed = 0;
     boss.nythraxis = isolatedState(2);
+    parkTankSwapStacks(sim, boss);
     teleport(sim, tankPid, boss.pos.x, boss.pos.z + 2);
     teleport(sim, bystanderPid, boss.pos.x + 2, boss.pos.z + 4);
     boss.facing = Math.atan2(tank.pos.x - boss.pos.x, tank.pos.z - boss.pos.z);

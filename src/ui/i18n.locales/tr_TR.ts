@@ -6079,7 +6079,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lootMaybe': 'En fazla bunlardan biri düşebilir:',
   'hudChrome.finder.mech.deathless_rage': 'Ölümsüz Öfke (koruma taşlarında kesilir)',
   'hudChrome.finder.mech.dread_curse':
-    'Dehşet Laneti (biriken tank değişimi zayıflatması, 2 birikimde değiştirin)',
+    'Dehşet Laneti (biriken tank değişimi zayıflatması, 3 birikimde değiştirin)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Ölüm Avcısının Biçişi (öne doğru yay saldırısı)',
   'hudChrome.finder.mech.enrage': 'Düşük canda çılgına döner',
   'hudChrome.finder.mech.grave_cleaver': 'Mezar Biçici (öne doğru yay saldırısı)',
@@ -17138,7 +17138,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.actionBar.hideExtraBar': 'Bir Eylem Çubuğunu Gizle',
   'hudChrome.actionBar.showExtraBar': 'Başka Bir Eylem Çubuğu Göster',
   'hudChrome.auraEffect.makersBrand':
-    "{duration} sn boyunca her yığın, Varkhul'dan alınan hasarı {pct}% artırır. En fazla {max} kez yığılır. Tanklar {swap} yığında değişim yapmalı.",
+    "{duration} sn boyunca her yığın, Varkhul'dan alınan hasarı {pct}% artırır. Yığın sayısının sınırı yoktur. Tanklar {swap} yığında değişim yapmalı.",
   'hudChrome.auraEffect.sharedPyre':
     'Her oyuncunun azami canının %{total} kadarını, çemberin içindeki oyuncu sayısına bölerek verir ({players} oyuncuyla her birine %{perPlayer}).',
   'hudChrome.auraEffect.varkhulCrucibleExposure':
@@ -17318,9 +17318,9 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     "Son Alev: daha hızlı göktaşları, önden saldırılar ve Dönen Alev devam ederken kesin akın silinmesinden önce Ignivar'ı bitir.",
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Demirhane Darbesi',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Tanklar {stacks} yığında değişim yapar. Şifacılar darbeye ve yeni tankın ilk yakın dövüş vuruşlarına hazırlansın.',
+    "Tanklar {stacks} yığında değişim yapar: diğer tank kışkırtır ve ilk tankın yığınları düşene kadar Ignivar'ı tutar. Şifacılar darbeye ve yeni tankın ilk yakın dövüş vuruşlarına hazırlansın.",
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    "Ignivar mevcut tankına vurur ve Ignivar'dan alınan hasarı artıran Ergimiş Zırh uygular.",
+    "Ignivar'ın saldırdığı tank her {stackEvery} sn'de bir Ergimiş Zırh yığını kazanır, sınır yoktur. Her yığın, o tankın Ignivar'dan aldığı tüm hasarı {perStack} artırır. Ignivar başka bir oyuncuya saldırdıktan {drop} sn sonra tüm yığınlar düşer. Demirhane Darbesi ayrıca mevcut tankına azami canın {hit} kadarı kadar Ateş hasarı vurur.",
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Genişleyen bir ateş duvarı arenayı boydan boya kat eder, karşılıklı iki boşluk bırakır ve vurulan oyuncuları çok daha uzağa savurur.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Demirhane Dalgası',
@@ -17448,7 +17448,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.varkhul.makersBrandResponse':
     'Tanklar {stacks} yığında değişim yapar. Şifacılar, Varkhul hedef değiştirmeden önce gelen tanka hazırlansın.',
   'hudChrome.raidBossGuide.varkhul.makersBrandSummary':
-    'Varkhul mevcut tankına vurur ve ondan alınan tüm hasarı artıran, yığılan bir etki uygular.',
+    'Varkhul mevcut tankına vurur ve ondan alınan tüm hasarı artıran bir etki yığını ekler. Yığın sayısının sınırı yoktur.',
   'hudChrome.raidBossGuide.varkhul.masterpieceHeroicSummary':
     'Dünya Yangını son yanma için önceki mekaniklerin çoğunun yerini alırken Varkhul daha hızlı saldırır ve daha fazla hasar verir.',
   'hudChrome.raidBossGuide.varkhul.masterpieceName': 'Başıboş Şaheser',
@@ -18219,7 +18219,9 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Taç Dayanır: {stacks} yük, {pct}% daha fazla hasar ve %{haste} daha hızlı saldırılar. Akının zamanı tükendi.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Her yük, Nythraxis’ten alınan hasarı {duration} sn boyunca %{perStack} artırır: şu anda {stacks}/{max} yük, {pct}% daha fazla hasar. Her {every} sn hedefindeki sonraki vuruşu azami canın %{hit} kadarını verir ve bir yük ekler. Tanklar {swap} yükte değişmeli.',
+    'Nythraxis’ten alınan hasarı %{pct} artırır (yük başına %{perStack}). Nythraxis’in saldırdığı tank her {stackEvery} sn’de bir yük kazanır, sınır yoktur. Başka bir oyuncuya saldırdıktan {drop} sn sonra tüm yükler düşer. Ayrıca her {every} sn hedefine azami canın %{hit} kadarını vurur. Tanklar {swap} yükte değişmeli.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Ignivar’dan alınan hasarı %{pct} artırır (yığın başına %{perStack}). Ignivar’ın saldırdığı tank her {stackEvery} sn’de bir yığın kazanır, sınır yoktur. Başka bir oyuncuya saldırdıktan {drop} sn sonra tüm yığınlar düşer. Tanklar {swap} yığında değişmeli.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Kemik Dikenine saplandın: hareket edemezsin ve akın dikeni yok edene kadar her {interval} sn azami canının %{normal} kadarını kaybedersin (Heroic’te %{heroic}).',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18404,12 +18406,12 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Her {every} sn, Nythraxis {cast} sn boyunca Ölümsüz Öfke kullanır. Kullanırken, yanan her muhafaza taşı bir akıncı tarafından {channel} sn kanalize edilebilir. Üç farklı akıncı kullanım bitmeden birer muhafaza taşını tamamlarsa Öfke kesilir ve Nythraxis {stun} sn sersemletilir. Aksi halde her akıncı azami canın {damageNormal} kadarı kadar Gölge hasarı alır.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Her {every} sn, Nythraxis mevcut tankına azami canın {hitHeroic} kadarı kadar Gölge hasarı vurur ve bir Dehşet Laneti yükü ekler. {duration} sn boyunca her yük, o tankın Nythraxis’ten aldığı hasarı {perStackHeroic} artırır, en fazla {max} yüke kadar.',
+    'Nythraxis’in saldırdığı tank her {stackEvery} sn’de bir Dehşet Laneti yükü kazanır, sınır yoktur. Her yük, o tankın Nythraxis’ten aldığı tüm hasarı {perStackHeroic} artırır. Nythraxis başka bir oyuncuya saldırdıktan {drop} sn sonra tüm yükler düşer. Ayrıca her {every} sn, mevcut tankına azami canın {hitHeroic} kadarı kadar Gölge hasarı vurur.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Dehşet Laneti',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Tanklar {stacks} yükte değişir: diğer tank kışkırtır ve lanetli tank yükler kaybolurken Mezarparçalayan konisinin dışında kalır. Şifacılar değişimden önce gelen tankı hazırlar.',
+    'Tanklar {stacks} yükte değişir: diğer tank kışkırtır ve lanetli tank yükler düşene kadar Mezarparçalayan konisinin dışında kalır. Şifacılar değişimden önce gelen tankı hazırlar.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Her {every} sn, Nythraxis mevcut tankına azami canın {hitNormal} kadarı kadar Gölge hasarı vurur ve bir Dehşet Laneti yükü ekler. {duration} sn boyunca her yük, o tankın Nythraxis’ten aldığı hasarı {perStackNormal} artırır, en fazla {max} yüke kadar.',
+    'Nythraxis’in saldırdığı tank her {stackEvery} sn’de bir Dehşet Laneti yükü kazanır, sınır yoktur. Her yük, o tankın Nythraxis’ten aldığı tüm hasarı {perStackNormal} artırır. Nythraxis başka bir oyuncuya saldırdıktan {drop} sn sonra tüm yükler düşer. Ayrıca her {every} sn, mevcut tankına azami canın {hitNormal} kadarı kadar Gölge hasarı vurur.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Her {everyHeroic} sn, iskelet eller akıncıların altında {radius} yd yarıçaplı {countHeroic} çember işaretler. {warning} sn sonra her çember azami canın {burstHeroic} kadarı kadar Gölge hasarıyla patlar, ardından {flameHeroic} sn boyunca Mezar Alevi olarak yanar ve içinde duran herkese her saniye azami canın {tickHeroic} kadarını verir. Ruh Yırtma işaretleri etkinken veya kaybolduktan sonraki {gap} sn içinde asla gerçekleşmez.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Mezar Patlaması',

@@ -50,7 +50,7 @@ the Dungeon Finder blurb no longer list it.
 
 | Command | What you should see |
 |---|---|
-| `/dev nyx curse` | Dread Curse hits you (you must be in melee reach); at 2 stacks the swap callout |
+| `/dev nyx curse` | Dread Curse hits you (you must be in melee reach). The stacks are separate: hold the boss and you gain one every 6 s, with the swap callout at 3 stacks and on every stack after |
 | `/dev nyx spike` | Two bots (three on heroic) impaled with a spike through them; hit the spikes. A spike is a ward (v0.42.2): 4 hits on normal, 6 on heroic, from anyone, each hit counting one whatever it deals, and its health bar reads as hits remaining. Cast it again inside 55 s: the same bots are never re-picked (the per-raider cooldown) |
 | `/dev nyx eruption` | Purple warning rings under bots, the burst, then purple Grave Flame (12 s normal, 8 s heroic). No ring ever opens right beside a hall pillar |
 | `/dev nyx sigil` | The sigil flares on one of the two platforms flanking the throne, 30 yd to the raid's left or right of where the boss spawned (alternating each cast, v0.42.2); drag him up onto it |

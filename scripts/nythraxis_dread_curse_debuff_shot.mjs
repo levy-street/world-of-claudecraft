@@ -26,18 +26,20 @@ async function applyDreadCurse(page) {
     const world = window.__game.world;
     const p = world.player;
     p.hp = p.maxHp;
-    // The swap-trigger stack (NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS = 2): the
-    // exact shape castNythraxisDreadCurse (src/sim/nythraxis_dread_curse.ts)
-    // applies on a refresh, so the debuff bar and its tooltip render for real.
+    // The swap-trigger stack (NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS = 3): the
+    // exact shape the held-time stacks (src/sim/encounters/tank_swap_stacks.ts)
+    // keep on the tank holding the boss, so the debuff bar and its tooltip
+    // render for real: no countdown while held (permanent).
     world.applyAura(p, {
       id: 'nythraxis_dread_curse',
       name: 'Dread Curse',
       kind: 'vuln_source',
-      remaining: 20,
-      duration: 20,
-      value: 0.7, // 2 stacks x 0.35 per-stack (normal)
+      remaining: 14,
+      duration: 14,
+      permanent: true,
+      value: 1.05, // 3 stacks x 0.35 per-stack (normal)
       value2: 0.25, // the max-hp hit fraction (normal)
-      stacks: 2,
+      stacks: 3,
       sourceId: p.id,
       school: 'shadow',
       encounterOwned: true,

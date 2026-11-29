@@ -53,6 +53,35 @@ describe('StableAuraWireCache', () => {
     expect(cache.rebuilds).toBe(1);
   });
 
+  it('carries a held tank-swap debuff as timer-less, then as one stable deadline off-aggro', () => {
+    // encounters/tank_swap_stacks.ts flips the SAME aura object between permanent
+    // (its owner holds the boss) and a pinned 14 s countdown (off-aggro).
+    const cache = new StableAuraWireCache();
+    const curse = aura('nythraxis_dread_curse', 14);
+    curse.kind = 'vuln_source';
+    curse.stacks = 3;
+    curse.permanent = true;
+    const held = JSON.parse(cache.encode([curse], 100, false).json)[0];
+    expect(held).toMatchObject({ id: 'nythraxis_dread_curse', perm: 1, stacks: 3 });
+    expect(held).not.toHaveProperty('exp');
+    expect(held).not.toHaveProperty('rem');
+
+    // Off-aggro: the module re-pins remaining each tick as the sim clock advances.
+    curse.permanent = undefined;
+    curse.remaining = 14 - 0.05;
+    const off = cache.encode([curse], 100.05, false);
+    const offRow = JSON.parse(off.json)[0];
+    expect(offRow).not.toHaveProperty('perm');
+    expect(offRow).toMatchObject({ dur: 14, exp: 114, stacks: 3 });
+    curse.remaining = 14 - 5;
+    expect(cache.encode([curse], 105, false)).toBe(off);
+
+    // Aggro regained: timer-less again.
+    curse.permanent = true;
+    curse.remaining = 14;
+    expect(JSON.parse(cache.encode([curse], 106, false).json)[0]).toMatchObject({ perm: 1 });
+  });
+
   it('does not rebuild while live remaining time and sim time advance together', () => {
     const cache = new StableAuraWireCache();
     const active = aura('long_buff', 10);
