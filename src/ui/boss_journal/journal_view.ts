@@ -260,7 +260,8 @@ function pick(value: JournalText, difficulty: JournalDifficulty): TranslationKey
 
 /** Whether a mechanic reads differently on Heroic: its Heroic text (its own
  *  heroic keys, or a printed number that formats differently) is not its
- *  Normal text. Values the templates never print do not count. */
+ *  Normal text. Values the templates never print do not count. The same
+ *  decision buildJournalPhases marks, for one definition on its own. */
 export function mechanicChangesOnHeroic(def: JournalMechanicDef): boolean {
   if (def.availability === 'heroic') return false;
   const phase: JournalPhaseDef = {

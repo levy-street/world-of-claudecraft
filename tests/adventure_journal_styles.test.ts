@@ -574,13 +574,21 @@ describe('Adventure Journal styles', () => {
         .join('')}`;
       expect(contrast(token('--color-aj-tier-heroic'), mixed), ground).toBeGreaterThanOrEqual(4.5);
     }
-    // The Normal value aside: hidden but read aloud on a row, shown in the
-    // opened ability's full text.
+    // The Normal value aside: hidden but read aloud on a closed row, shown in
+    // an opened ability's full text and do-line.
     expect(rule(desktopCss, '#adventure-journal-window .aj-heroic-was')).toMatch(
       /clip-path:\s*inset\(50%\)/,
     );
-    expect(rule(desktopCss, '#adventure-journal-window .aj-ab-detail > p .aj-heroic-was')).toMatch(
-      /position:\s*static/,
+    expect(
+      rule(
+        desktopCss,
+        '#adventure-journal-window .aj-ab-detail > p .aj-heroic-was,\n  #adventure-journal-window .aj-ab.open .aj-ab-do .aj-heroic-was',
+      ),
+    ).toMatch(/position:\s*static/);
+    // Forced colours drop the wash and the fire ink: an underline and a
+    // system outline keep the number apart.
+    expect(desktopCss).toMatch(
+      /@media \(forced-colors: active\) \{[^@]*\.aj-heroic-value,\s*#tooltip \.aj-heroic-value \{\s*outline: 1px solid Highlight;\s*text-decoration: underline;/,
     );
   });
 

@@ -186,15 +186,23 @@ export function boldValuesHtml(
 
 const NO_CHANGES: JournalValueChanges = {};
 
-/** A Heroic value that moved, lit in the Heroic colour. Its Normal value is
- *  the hover title, and rides beside it as an aside: hidden on a desktop row
- *  (the title carries it) but read by a screen reader, shown on a phone's
- *  opened line and in the hover card, where no title can be reached. */
-export function heroicValueHtml(text: string, change: JournalValueChange): string {
+/** A Heroic value that moved, lit in the Heroic colour, with its Normal value
+ *  as an aside right after it: always read by a screen reader, shown in an
+ *  opened ability (its full text and its do-line) and in the hover card,
+ *  hidden on a closed row and in the fact chips. Where the aside is hidden and
+ *  no hover card covers the spot (the fact chips) the Normal value is also the
+ *  hover title (`withTitle`); a closed row leaves it to the row's hover card. */
+export function heroicValueHtml(
+  text: string,
+  change: JournalValueChange,
+  withTitle = false,
+): string {
   const tier = tierName('normal');
-  const title = t('hudChrome.adventureJournal.heroicNormalValue', { tier, value: change.normal });
   const aside = t('hudChrome.adventureJournal.heroicNormalAside', { tier, value: change.normal });
-  return `<span class="aj-heroic-value" title="${esc(title)}">${text}</span><span class="aj-heroic-was"> ${esc(
+  const title = withTitle
+    ? ` title="${esc(t('hudChrome.adventureJournal.heroicNormalValue', { tier, value: change.normal }))}"`
+    : '';
+  return `<span class="aj-heroic-value${withTitle ? ' aj-heroic-titled' : ''}"${title}>${text}</span><span class="aj-heroic-was"> ${esc(
     aside,
   )}</span>`;
 }
@@ -205,11 +213,12 @@ export function heroicLineHtml(
   key: TranslationKey,
   values: InterpolationValues | undefined,
   changes: JournalValueChanges,
+  withTitle = false,
 ): string {
   if (Object.keys(changes).length === 0) return esc(t(key, values));
   return paintedValuesHtml(key, values, (name, text) => {
     const change = changes[name];
-    return change ? heroicValueHtml(text, change) : text;
+    return change ? heroicValueHtml(text, change, withTitle) : text;
   });
 }
 
@@ -576,7 +585,7 @@ function factLineHtml(
   normal: InterpolationValues | null,
 ): string {
   const changes = normal ? heroicValueChanges([englishTemplate(key)], normal, values) : NO_CHANGES;
-  return heroicLineHtml(key, values, changes);
+  return heroicLineHtml(key, values, changes, true);
 }
 
 /** An opened ability's fact chips: its hit at this tier and its timer. On
@@ -647,8 +656,10 @@ function mechanicHtml(
     doId,
   )}" aria-label="${esc(accessible)}"><span class="ui-socket aj-ab-socket" aria-hidden="true"><img class="aj-ab-icon" src="${esc(
     iconDataUrl('ability', mechanic.iconId, 48),
-  )}" alt=""></span><span class="aj-ab-main"><span class="aj-ab-name"><span class="aj-ab-title">${esc(
-    name,
+  )}" alt=""></span><span class="aj-ab-main"><span class="aj-ab-name"><span class="aj-ab-title">${heroicLineHtml(
+    mechanic.nameKey,
+    values,
+    changes,
   )}</span>${flagTagsHtml(mechanic)}${markChipsHtml(mechanic.marks)}</span><span class="aj-ab-do" id="${esc(
     doId,
   )}">${heroicLineHtml(mechanic.responseKey, values, changes)}</span></span><span class="aj-ab-tags">${roleTagsHtml(

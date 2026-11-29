@@ -172,6 +172,14 @@ export function mechanicReading(
   };
 }
 
+/** Whether two value bags hold any different number (a shared bag, as the
+ *  shipped raid guide passes to both tiers, never does). */
+function valuesDiffer(a: JournalValues | undefined, b: JournalValues | undefined): boolean {
+  if (a === b) return false;
+  const names = new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})]);
+  return [...names].some((name) => a?.[name] !== b?.[name]);
+}
+
 /** The Heroic phases with their tier marks: a mechanic Normal lacks is
  *  Heroic only; one whose Heroic text reads differently is Changed on Heroic
  *  and carries its Normal values, so the page can show what moved. */
@@ -197,10 +205,14 @@ export function markHeroicPhases(
         mechanicReading(mechanic, 'heroic', format),
       );
       if (!changed) return bare;
+      // The Normal values ride along only when a number moved: a line whose
+      // own Heroic words are the change has nothing to light.
       return {
         ...bare,
         marks: ['heroicChanged'],
-        ...(normal.values ? { normalValues: normal.values } : {}),
+        ...(normal.values && valuesDiffer(normal.values, mechanic.values)
+          ? { normalValues: normal.values }
+          : {}),
       };
     }),
   }));

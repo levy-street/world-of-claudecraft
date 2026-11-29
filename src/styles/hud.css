@@ -14452,10 +14452,11 @@
   /* On the Heroic tab, a number that moved from Normal reads in the Heroic
      crest's forge fire (bold on a faint fire wash, a fire underline), the same
      colour as its Changed on Heroic mark, so the mark points at what moved.
-     The Normal value is the hover title and an aside right after the number:
-     read aloud everywhere, shown in the opened ability's full text and in the
-     hover card, hidden (still read) on the clamped row line and the fact
-     chips, where the title carries it. */
+     The Normal value is an aside right after the number: read aloud
+     everywhere, shown in an opened ability (its full text and its do-line)
+     and in the hover card, hidden (still read) on a closed row, where the
+     row's hover card shows it, and in the fact chips, where the number's
+     hover title carries it. */
   #adventure-journal-window .aj-heroic-value,
   #tooltip .aj-heroic-value {
     padding: 0 3px;
@@ -14467,7 +14468,7 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  #adventure-journal-window .aj-heroic-value {
+  #adventure-journal-window .aj-heroic-titled {
     cursor: help;
   }
   #adventure-journal-window .aj-heroic-was {
@@ -14481,7 +14482,8 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  #adventure-journal-window .aj-ab-detail > p .aj-heroic-was {
+  #adventure-journal-window .aj-ab-detail > p .aj-heroic-was,
+  #adventure-journal-window .aj-ab.open .aj-ab-do .aj-heroic-was {
     position: static;
     overflow: visible;
     width: auto;
@@ -15052,6 +15054,13 @@
   @media (forced-colors: active) {
     #adventure-journal-window .aj-banner-art {
       display: none;
+    }
+    /* A moved Heroic number loses its wash and fire ink: an underline and a
+       system outline keep it apart from the words around it. */
+    #adventure-journal-window .aj-heroic-value,
+    #tooltip .aj-heroic-value {
+      outline: 1px solid Highlight;
+      text-decoration: underline;
     }
     /* A card's scene art too, and its edges come back as system lines. */
     #adventure-journal-window .aj-card-art {

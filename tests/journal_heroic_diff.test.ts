@@ -186,13 +186,17 @@ describe('journal Heroic diff core', () => {
 });
 
 describe('journal Heroic highlight markup', () => {
-  it('lights only the moved values, with the Normal value as title and aside', () => {
+  it('lights only the moved values, with the Normal value as aside (and title on request)', () => {
     const values = { speed: '6.6', gather: '5', blow: '7', calmMin: '9', calmMax: '12' };
-    const html = heroicLineHtml(WIND_SUMMARY, values, { speed: { normal: '6.2', heroic: '6.6' } });
+    const moved = { speed: { normal: '6.2', heroic: '6.6' } };
+    const html = heroicLineHtml(WIND_SUMMARY, values, moved);
     const el = host(html);
     const lit = [...el.querySelectorAll('.aj-heroic-value')];
     expect(lit.map((node) => node.textContent)).toEqual(['6.6']);
-    expect(lit[0].getAttribute('title')).toBe('Normal: 6.2');
+    // No native title by default: a row's own hover card already shows it.
+    expect(lit[0].hasAttribute('title')).toBe(false);
+    const titled = host(heroicLineHtml(WIND_SUMMARY, values, moved, true));
+    expect(titled.querySelector('.aj-heroic-value')?.getAttribute('title')).toBe('Normal: 6.2');
     expect(el.querySelector('.aj-heroic-was')?.textContent?.trim()).toBe('(Normal: 6.2)');
     // The words around the lit value are the translated line unchanged.
     expect(el.textContent?.replace(' (Normal: 6.2)', '')).toBe(t(WIND_SUMMARY, values));
@@ -201,9 +205,12 @@ describe('journal Heroic highlight markup', () => {
   it('prints the plain line when nothing moved, and escapes every value', () => {
     const values = { speed: '<b>6</b>', gather: '5', blow: '7', calmMin: '9', calmMax: '12' };
     expect(heroicLineHtml(WIND_SUMMARY, values, {})).not.toContain('<b>6</b>');
-    const lit = heroicLineHtml(WIND_SUMMARY, values, {
-      speed: { normal: '"x"', heroic: '<b>6</b>' },
-    });
+    const lit = heroicLineHtml(
+      WIND_SUMMARY,
+      values,
+      { speed: { normal: '"x"', heroic: '<b>6</b>' } },
+      true,
+    );
     expect(lit).not.toContain('<b>6</b>');
     expect(lit).not.toContain('title=""x""');
     // The chips keep their bold values.
@@ -229,7 +236,6 @@ describe("Bellows Wind on the Smith's Heart Heroic tab", () => {
     const row = host(html).querySelector('[data-ability="bellows-wind"]')!;
     const lit = [...row.querySelectorAll('.aj-ab-detail .aj-heroic-value')];
     expect(lit.map((node) => node.textContent)).toEqual([speed('heroic')]);
-    expect(lit[0].getAttribute('title')).toBe(`Normal: ${speed('normal')}`);
     expect(row.querySelector('.aj-ab-detail .aj-heroic-was')?.textContent).toContain(
       `Normal: ${speed('normal')}`,
     );
@@ -241,12 +247,66 @@ describe("Bellows Wind on the Smith's Heart Heroic tab", () => {
     ).toBe(speed('heroic'));
   });
 
+  it('gives the Normal value as a hover title on a lit fact chip', () => {
+    // Ashgrand's Wheel of the Hearth: its fact chips print the tier's hit.
+    const heroic = heart()
+      .source.view('heart_heat_guardian', 'heroic')
+      .phases.flatMap((p) => p.mechanics)
+      .find((m) => m.normalValues && /aj-heroic-value/.test(factsHtml(m, 'heroic')));
+    expect(heroic, 'a Heat mechanic with a lit fact chip').toBeTruthy();
+    if (!heroic) return;
+    const chip = host(factsHtml(heroic, 'heroic')).querySelector('.aj-fact .aj-heroic-value');
+    expect(chip?.getAttribute('title')).toMatch(/^Normal: /);
+  });
+
   it('renders Normal unchanged: no mark and nothing lit', () => {
     const { view, mechanic } = wind('normal');
     expect(mechanic.marks).toBeUndefined();
     const html = abilitiesHtml(heart(), view, new Set(), 'bellows-wind', 'normal');
     expect(html).not.toContain('aj-heroic-value');
     expect(html).not.toContain('aj-heroic-was');
+  });
+});
+
+describe('a number that moves only in the do-line', () => {
+  it("lights it in the opened row's do-line, with its Normal value beside it", () => {
+    const heart = journalInstance(SMITH_HEART_DUNGEON)!;
+    let found = 0;
+    for (const bossKey of heart.source.bossKeys) {
+      const view = heart.source.view(bossKey, 'heroic');
+      for (const mechanic of view.phases.flatMap((p) => p.mechanics)) {
+        const changes = mechanicValueChanges(heart, mechanic, 'heroic');
+        const inResponse = templatePlaceholders(englishTemplate(mechanic.responseKey)).some(
+          (name) => changes[name],
+        );
+        if (!inResponse) continue;
+        found += 1;
+        const row = host(
+          abilitiesHtml(heart, view, new Set(), mechanic.id, 'heroic'),
+        ).querySelector(`[data-ability="${mechanic.id}"]`);
+        const doLine = row?.querySelector('.aj-ab-do');
+        expect(doLine?.querySelector('.aj-heroic-value'), mechanic.id).not.toBeNull();
+        expect(doLine?.querySelector('.aj-heroic-was')?.textContent, mechanic.id).toMatch(
+          /Normal: /,
+        );
+      }
+    }
+    // The Hammer Council's Mountain's Wrath and the tank swaps print theirs there.
+    expect(found).toBeGreaterThan(0);
+  });
+});
+
+describe('the shipped raid guide pages', () => {
+  it('mark their own Heroic words and carry no Normal values to light', () => {
+    for (const instance of JOURNAL_INSTANCES.filter((i) => i.legacyFormat)) {
+      for (const bossKey of instance.source.bossKeys) {
+        for (const mechanic of instance.source
+          .view(bossKey, 'heroic')
+          .phases.flatMap((p) => p.mechanics)) {
+          expect(mechanic.normalValues, mechanic.id).toBeUndefined();
+        }
+      }
+    }
   });
 });
 
