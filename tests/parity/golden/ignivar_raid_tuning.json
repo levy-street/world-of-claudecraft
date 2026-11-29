@@ -175,7 +175,7 @@
       "tick": 1,
       "time": 0.05,
       "nextId": 1023,
-      "state": "20aca11b",
+      "state": "db3dc584",
       "events": "8e1aa1d8",
       "rng": {
         "draws": 1,
@@ -186,7 +186,7 @@
       "tick": 2,
       "time": 0.1,
       "nextId": 1023,
-      "state": "bafbb0c3",
+      "state": "9274ec25",
       "events": "297199ca",
       "rng": {
         "draws": 1,
@@ -197,7 +197,7 @@
       "tick": 3,
       "time": 0.15,
       "nextId": 1023,
-      "state": "3d570d04",
+      "state": "beacb9f7",
       "events": "ca032752",
       "rng": {
         "draws": 1,
@@ -208,7 +208,7 @@
       "tick": 4,
       "time": 0.2,
       "nextId": 1023,
-      "state": "5d4cdb43",
+      "state": "fb899ca7",
       "events": "741638a5",
       "rng": {
         "draws": 1,
@@ -219,7 +219,7 @@
       "tick": 4,
       "time": 0.2,
       "nextId": 1023,
-      "state": "5d4cdb43",
+      "state": "fb899ca7",
       "events": "741638a5",
       "rng": {
         "draws": 1,
@@ -771,6 +771,12 @@
             "frontalFacing": 3.141593,
             "frontalTimer": 998.85,
             "meteorTimer": 998.85,
+            "moltenArmorHolds": [
+              {
+                "heldTicks": 4,
+                "playerId": 1004
+              }
+            ],
             "overlapTimer": 998.95,
             "rotatingRaysActiveRemaining": 7.9,
             "rotatingRaysDirection": 1,
@@ -971,7 +977,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 1023,
-      "state": "3b2143f9",
+      "state": "83614644",
       "events": "0ac0528e",
       "rng": {
         "draws": 4,
@@ -982,7 +988,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 1023,
-      "state": "3b2143f9",
+      "state": "83614644",
       "events": "741638a5",
       "rng": {
         "draws": 4,
@@ -1542,6 +1548,12 @@
             "lastInfernoRemaining": 998.95,
             "lastInfernoTriggered": true,
             "meteorTimer": 998.8,
+            "moltenArmorHolds": [
+              {
+                "heldTicks": 5,
+                "playerId": 1004
+              }
+            ],
             "overlapTimer": 998.9,
             "rotatingRaysDirection": 1,
             "rotatingRaysFacing": 0.031416,
