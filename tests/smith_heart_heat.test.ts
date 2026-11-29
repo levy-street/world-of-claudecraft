@@ -781,7 +781,9 @@ describe('Guardian of the Heat: Basalt Fist waits out Wakefire and the Wheel', (
         expect(gap).toBeGreaterThanOrEqual(T.fistEvery / 2 - DT);
       }
     }
-  });
+    // Nine full phase-and-tier fights: about 20 s on a CI shard, so the long
+    // budget the other full-fight Smith's Heart sims use.
+  }, 60_000);
 });
 
 describe('Guardian of the Heat: phase 2', () => {
