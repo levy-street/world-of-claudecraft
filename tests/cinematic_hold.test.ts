@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   CINEMATIC_HOLD_CLASS,
+  cinematicHoldDeps,
   cinematicHoldStep,
   createCinematicHold,
   isCinematicSkipKey,
@@ -192,5 +193,52 @@ describe("the hold's stylesheet rule", () => {
       ),
     ).map((e) => e.id || e.className);
     expect(hidden).toEqual(['ui', 'nameplates', 'loot-roll']);
+  });
+});
+
+describe('the fade and the cut back', () => {
+  it('paints the black over the frame and turns the chase camera once as the scene cuts back', () => {
+    document.body.innerHTML = '<div id="ui"></div>';
+    const input = {
+      autorun: true,
+      cleared: 0,
+      camYaw: 0,
+      setAutorun(on: boolean) {
+        this.autorun = on;
+      },
+      clearClickMove() {
+        this.cleared++;
+      },
+    };
+    let synced: boolean | null = null;
+    const hold = createCinematicHold(
+      cinematicHoldDeps(input, (on) => {
+        synced = on;
+      }),
+    );
+    const scene = beginScriptedScene();
+    const f = claimScriptedCinematic('test', scene);
+    if (!f) throw new Error('no channel');
+    f.bars = 1;
+    f.fade = 0.5;
+    hold.tick(1);
+    // The scene opened: autorun and click-to-move dropped.
+    expect(input.autorun).toBe(false);
+    expect(input.cleared).toBe(1);
+    expect(synced).toBe(false);
+    const black = document.querySelector('.cinematic-fade') as HTMLElement;
+    expect(black.style.opacity).toBe('0.5');
+    // Not cut yet: the camera is left alone.
+    expect(input.camYaw).toBe(0);
+    f.fade = 1;
+    f.returnYaw = 2.5;
+    hold.tick(1.1);
+    expect(input.camYaw).toBe(2.5);
+    // Once per scene: the player may turn it again during the fade in.
+    input.camYaw = 1;
+    hold.tick(1.2);
+    expect(input.camYaw).toBe(1);
+    expect(black.style.opacity).toBe('1');
+    hold.dispose();
   });
 });

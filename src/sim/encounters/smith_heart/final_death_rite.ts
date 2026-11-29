@@ -27,7 +27,7 @@ import { beginDeathVoice, stepDeathVoice } from './final_voice';
  *  DEATH_END (src/render/smith_heart_fx/final_death_core.ts, pinned equal by
  *  tests/smith_heart_death_cinematic.test.ts) plus a breath for a client a
  *  little behind the server. */
-export const DEATH_RITE_SECONDS = 27;
+export const DEATH_RITE_SECONDS = 31;
 
 interface Rite {
   exitId: number | null;

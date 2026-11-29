@@ -1,8 +1,8 @@
 // The Masterless Strength's close-up in its death cinematic, painted (plan:
 // final_death_face_core.ts; the shot: final_death_camera_core.ts 'face'):
 // its eyes' dying inner light (a soft glow and a hot core per eye, set
-// either side of the rig's own head socket, final_body_sockets.ts, so they
-// ride the kneel the way the arrival's eyes do), a warm rim of light
+// on the rig's own head socket, final_body_sockets.ts, at the eye places
+// measured on the close-up, so they ride the kneel), a warm rim of light
 // behind its head that lifts the silhouette off the dark room, and embers
 // drifting before the lens. Hosted by final_death_fx.ts.
 //
@@ -15,8 +15,9 @@ import * as THREE from 'three';
 import type { SanctumPuffOptions } from '../gravewyrm_sanctum_fx/sanctum_fx_core';
 import { radialGlowTexture } from '../textures';
 import { finalSocketPoint } from './final_body_sockets';
+import { deathEmberLight } from './final_death_core';
 import {
-  DEATH_EYE_GAP,
+  DEATH_EYE,
   DEATH_RIM_BACK,
   deathEyes,
   deathFaceEmbers,
@@ -30,12 +31,17 @@ const SIZE_EMBER: readonly [number, number] = [0.32, 0.06];
 const DIR: [number, number, number] = [0, 1, 0];
 const _v = new THREE.Vector3();
 const _head = new THREE.Vector3();
+const _chest = new THREE.Vector3();
 
 export class FinalDeathFaceFx {
   private readonly materials: THREE.SpriteMaterial[] = [];
   private readonly eyes: THREE.Sprite[] = [];
   private readonly cores: THREE.Sprite[] = [];
   private readonly rim: THREE.Sprite;
+  /** The last ember in the hollow chest (a soft glow and a hot core). */
+  private readonly ember: THREE.Sprite;
+  private readonly emberCore: THREE.Sprite;
+  private emberWas = 0;
   private emberDebt = 0;
   private readonly puffO: SanctumPuffOptions = {
     speed: 1,
@@ -81,6 +87,8 @@ export class FinalDeathFaceFx {
       this.cores.push(sprite('smithHeartDeathEyeCore', 0xffe6b0, true));
     }
     this.rim = sprite('smithHeartDeathFaceRim', 0xff9a50, true);
+    this.ember = sprite('smithHeartDeathLastEmber', 0xff6a1c, true);
+    this.emberCore = sprite('smithHeartDeathLastEmberCore', 0xffd08a, true);
   }
 
   /** One frame at the scene's clock `t` (the body's `facing`). */
@@ -99,8 +107,8 @@ export class FinalDeathFaceFx {
       this.eyes[i].visible = on;
       this.cores[i].visible = on;
       if (!on || !head) continue;
-      const sd = (i === 0 ? 1 : -1) * DEATH_EYE_GAP;
-      _v.set(head.x + lx * sd, head.y, head.z + lz * sd);
+      const sd = DEATH_EYE.shift + (i === 0 ? 1 : -1) * DEATH_EYE.gap;
+      _v.set(head.x + lx * sd, head.y - DEATH_EYE.drop, head.z + lz * sd);
       this.eyes[i].position.copy(_v);
       this.cores[i].position.copy(_v);
       this.eyes[i].scale.setScalar(S * 0.05 * (0.7 + 0.3 * eyes));
@@ -119,6 +127,34 @@ export class FinalDeathFaceFx {
       this.rim.material.opacity = 0.42 * rim;
     }
     this.embers(t, facing, S, dt, head);
+    this.lastEmber(t, S);
+  }
+
+  /** The last ember in the hollow chest where the heart was (the rig's own
+   *  Chest socket): kindled, flickering, one flare, out, a wisp rising. */
+  private lastEmber(t: number, S: number): void {
+    const k = t >= 0 ? deathEmberLight(t) : 0;
+    const chest = k > 0.002 || this.emberWas > 0 ? finalSocketPoint('heart', _chest) : null;
+    const on = k > 0.002 && !!chest;
+    this.ember.visible = on;
+    this.emberCore.visible = on;
+    if (on && chest) {
+      this.ember.position.copy(chest);
+      this.emberCore.position.copy(chest);
+      this.ember.scale.setScalar(S * 0.16 * (0.6 + 0.4 * k));
+      this.emberCore.scale.setScalar(S * 0.04 * (0.5 + 0.5 * k));
+      this.ember.material.opacity = Math.min(1, 1.1 * k);
+      this.emberCore.material.opacity = Math.min(1, 1.3 * k);
+    }
+    // Out: a thin wisp and two sparks lift off where it died.
+    if (this.emberWas > 0.05 && k <= 0.002 && chest) {
+      const o = this.puffO;
+      o.speed = 0.6;
+      o.life = 2.4;
+      o.color = EMBER_A;
+      this.host.particles.puff(chest.x, chest.y + 0.2, chest.z, 2, o);
+    }
+    this.emberWas = k;
   }
 
   /** Embers drifting slowly up and across before the lens, between the

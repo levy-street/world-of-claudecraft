@@ -92,15 +92,23 @@ export const DEATH_HOVER_AT = DEATH_TEAR + 0.8;
 export const DEATH_LAUNCH = 19.6;
 /** ...and is gone into the sky (the sky's flare; the room's heart goes dark). */
 export const DEATH_GONE = DEATH_LAUNCH + 1.5;
-/** The camera is back with the raid. */
-export const DEATH_RETURN = 21.4;
-/** The scene is over (the camera handed back; a later sight: the husk). */
-export const DEATH_END = 26;
-/** The way out's sound, a breath before the scene hands back: the exit
- *  itself is never shown in the scene (the room keeps it shut while a
- *  cinematic plays, heart_portal_core.ts heartExitSinceShown) and whirls
- *  open as the chase camera returns. */
-export const DEATH_PORTAL = DEATH_END - 0.25;
+/** The last ray: the sky light through the breach falls on the husk. */
+export const DEATH_RETURN = 21.3;
+/** The close on the hollow chest, where one last ember glows and dies. */
+export const DEATH_EMBER_SHOT = 22.8;
+/** The ember's life: kindled, flickering, its last flare, out. */
+export const DEATH_EMBER = { on: 23.0, flare: 24.15, out: 24.6 } as const;
+/** The pull-back and rise over the husk alone in the vast room. */
+export const DEATH_RISE = 24.8;
+/** A shard of its crown cracks off, falls and strikes the floor (the only
+ *  sound in the ending). */
+export const DEATH_CROWN_CRACK = 26.0;
+/** The fade to black, the cut under it to the chase camera, and the fade
+ *  back in on the player's own view. */
+export const DEATH_FADE = { out: 28.4, black: 29.4, cut: 29.6, in: 29.7 } as const;
+/** The scene is over (faded back in on the chase camera; a later sight:
+ *  the husk). */
+export const DEATH_END = 30.5;
 
 /** Kept for the readers of the old beat (the room's dark, the loot coffer):
  *  the moment the heart leaves the mountain. */
@@ -449,10 +457,72 @@ export function deathDebrisAt(
   return out;
 }
 
+// ---- the last ray: the crown's shard and the last ember ----------------------------------------
+
+/** The shard's crack (it trembles and splits off) and its fall (seconds): a
+ *  fixed fall time, so its strike lands on one beat whatever the drop. */
+export const DEATH_CROWN_SPLIT = 0.35;
+export const DEATH_CROWN_FALL = 1.05;
+/** The shard strikes the floor. */
+export const DEATH_CROWN_LAND = DEATH_CROWN_CRACK + DEATH_CROWN_SPLIT + DEATH_CROWN_FALL;
+/** Where the shard sits on the crown (yards off the head socket: up, and
+ *  to the body's left) and its size (the debris pieces' scale). */
+export const DEATH_CROWN_SHARD = { up: 4.6, side: 1.6, size: 1.15, out: 2.2 } as const;
+
+/** The crown's shard at `t`, `drop` yards over the floor where it broke:
+ *  its offset (the body's left, forward, down), tumble and scale (0 before
+ *  it cracks off). It trembles in place, falls with gravity's curve, then
+ *  lies where it struck. */
+export function deathCrownShardAt(
+  t: number,
+  drop: number,
+  out: { side: number; fwd: number; y: number; turn: number; scale: number } = {
+    side: 0,
+    fwd: 0,
+    y: 0,
+    turn: 0,
+    scale: 0,
+  },
+): { side: number; fwd: number; y: number; turn: number; scale: number } {
+  const age = t - DEATH_CROWN_CRACK;
+  if (age < 0) {
+    out.scale = 0;
+    return out;
+  }
+  out.scale = DEATH_CROWN_SHARD.size;
+  if (age < DEATH_CROWN_SPLIT) {
+    // The tremble as it splits off (deterministic, a few hundredths).
+    const k = age / DEATH_CROWN_SPLIT;
+    out.side = 0.06 * Math.sin(age * 90) * k;
+    out.fwd = 0;
+    out.y = 0;
+    out.turn = 0.05 * k;
+    return out;
+  }
+  const k = Math.min(1, (age - DEATH_CROWN_SPLIT) / DEATH_CROWN_FALL);
+  out.side = DEATH_CROWN_SHARD.out * k;
+  out.fwd = 0.6 * k;
+  out.y = -drop * k * k;
+  out.turn = 0.05 + 2.4 * k;
+  return out;
+}
+
+/** The last ember in the hollow chest at `t` (0 dark, 1 full): it kindles,
+ *  flickers like a coal in the wind, flares once and goes out for good. */
+export function deathEmberLight(t: number): number {
+  const E = DEATH_EMBER;
+  if (t < E.on || t >= E.out) return 0;
+  const rise = smooth((t - E.on) / 0.3);
+  const fade = 1 - smooth((t - E.flare) / (E.out - E.flare));
+  const flicker = 0.7 + 0.3 * Math.sin(t * 31) * Math.sin(t * 11.7 + 0.6);
+  const flare = 1 + 0.9 * Math.exp(-((t - E.flare) ** 2) * 60);
+  return Math.max(0, Math.min(1, rise * fade * flicker * flare * 0.85));
+}
+
 // ---- the sounds -----------------------------------------------------------------------------
 
-/** Where a sound sits: on the husk, the crystal, an altar, the portal. */
-export type DeathSoundAt = 'body' | 'crystal' | 'altar' | 'portal';
+/** Where a sound sits: on the husk, the crystal, an altar, the crown's shard. */
+export type DeathSoundAt = 'body' | 'crystal' | 'altar' | 'crown';
 
 /** The scene's sounds on their beats (the raid's own samples, the SFX
  *  manifest's `heart_*` keys; no new asset). The two lines are the sim's
@@ -494,7 +564,8 @@ export const DEATH_SOUNDS: readonly {
     where: 'crystal',
   },
   { at: DEATH_LAUNCH, key: 'heart_final_quarter_shift', gain: 1, rate: 0.8, where: 'crystal' },
-  { at: DEATH_PORTAL, key: 'heart_final_rebirth', gain: 0.7, rate: 1.2, where: 'portal' },
+  // The ending's one sound: the crown's shard striking the floor.
+  { at: DEATH_CROWN_LAND, key: 'heart_council_rock_impact', gain: 0.9, rate: 0.82, where: 'crown' },
 ];
 
 // ---- the clock ----------------------------------------------------------------------------

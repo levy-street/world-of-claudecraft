@@ -7,6 +7,7 @@
 // tall roots from standing behind the husk's silhouette.
 import { describe, expect, it } from 'vitest';
 import { heartRootFrame } from '../src/render/smith_heart/heart_room_kit_plan_core';
+import { heartBackdrop } from '../src/render/smith_heart_fx/final_death_backdrop_core';
 import { DEATH_LAUNCH, deathCrystal } from '../src/render/smith_heart_fx/final_death_core';
 import {
   DEATH_RENT,
@@ -28,13 +29,6 @@ import {
   RENT_CHUNK_FRAG,
   RENT_SHELL_FRAG,
 } from '../src/render/smith_heart_fx/final_death_rent_glsl';
-import {
-  deathReturnShot,
-  heartBackdrop,
-  huskRadius,
-  RETURN_BACKDROP_R,
-  returnShotScore,
-} from '../src/render/smith_heart_fx/final_death_return_core';
 import { HEART_ROOM, SMITH_HEART_VEINS } from '../src/sim/content/smith_heart_layout';
 
 const place = (): DeathRentChunkPlace => ({ x: 0, y: 0, z: 0, scale: 0, turn: 0, falling: false });
@@ -151,10 +145,7 @@ describe('the torn crystal reads as a gem', () => {
   });
 });
 
-describe('the last shot keeps the Heart roots out from behind the husk', () => {
-  const height = 20;
-  const out = () => ({ px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0, fov: 0, pick: -1 });
-
+describe('the Heart roots the breach shots keep clear of the husk', () => {
   it('places the four roots in the world', () => {
     const b = heartBackdrop(1000, -500, 3, []);
     expect(b).toHaveLength(SMITH_HEART_VEINS.length);
@@ -162,78 +153,5 @@ describe('the last shot keeps the Heart roots out from behind the husk', () => {
       const r = heartRootFrame(v);
       expect(b[i]).toEqual({ x: 1000 + r.x, y: 3, z: -500 + r.z });
     });
-  });
-
-  it('penalises a root standing right behind the husk, and swings away from it', () => {
-    // The real kill (captured 2026-11-24): the husk kneels at the platform's
-    // middle facing south-west, the viewer just south-east of it, the exit
-    // portal to the north-east; straight back, the breath root (north) stood
-    // right behind the husk's head.
-    const roots = heartBackdrop(0, 0, 0, []);
-    const viewer = { x: HEART_ROOM.x + 6, y: 0, z: HEART_ROOM.z - 6 };
-    const portal = { x: HEART_ROOM.x + 20, y: 0, z: HEART_ROOM.z + 20 };
-    const facing = -2.356194490192345;
-    const foot = {
-      x: HEART_ROOM.x + Math.sin(facing) * height * 0.1,
-      y: 0,
-      z: HEART_ROOM.z + Math.cos(facing) * height * 0.1,
-    };
-    const without = deathReturnShot(viewer, portal, foot, height, 0.5, out());
-    const behind = returnShotScore(
-      without.px,
-      without.py,
-      without.pz,
-      without.tx,
-      without.ty,
-      without.tz,
-      viewer,
-      portal,
-      foot,
-      height,
-      roots,
-    );
-    const s = deathReturnShot(viewer, portal, foot, height, 0.5, out(), roots);
-    const score = returnShotScore(
-      s.px,
-      s.py,
-      s.pz,
-      s.tx,
-      s.ty,
-      s.tz,
-      viewer,
-      portal,
-      foot,
-      height,
-      roots,
-    );
-    expect(behind).toBeGreaterThan(0);
-    expect(score).toBeLessThan(behind);
-    expect(score).toBe(0);
-    // Still clear of the husk.
-    expect(Math.hypot(s.px - foot.x, s.pz - foot.z)).toBeGreaterThan(huskRadius(height) + 3);
-    // No root within the husk's drawn width behind it.
-    const look = Math.atan2(s.tx - s.px, s.tz - s.pz);
-    const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-    const dB = Math.hypot(foot.x - s.px, foot.z - s.pz);
-    const thF = wrap(Math.atan2(foot.x - s.px, foot.z - s.pz) - look);
-    const aB = Math.atan(huskRadius(height) / dB);
-    for (const r of roots) {
-      const d = Math.hypot(r.x - s.px, r.z - s.pz);
-      if (d <= dB) continue;
-      const thR = wrap(Math.atan2(r.x - s.px, r.z - s.pz) - look);
-      expect(Math.abs(wrap(thF - thR))).toBeGreaterThanOrEqual(
-        aB + Math.atan(RETURN_BACKDROP_R / d) - 1e-9,
-      );
-    }
-  });
-
-  it('changes nothing when no root stands behind the husk', () => {
-    const viewer = { x: 0, y: 0, z: 0 };
-    const portal = { x: 0, y: 0, z: 40 };
-    const foot = { x: 90, y: 0, z: 20 };
-    const far = [{ x: -400, y: 0, z: -400 }];
-    expect(deathReturnShot(viewer, portal, foot, height, 0.5, out(), far).pick).toBe(
-      deathReturnShot(viewer, portal, foot, height, 0.5, out()).pick,
-    );
   });
 });

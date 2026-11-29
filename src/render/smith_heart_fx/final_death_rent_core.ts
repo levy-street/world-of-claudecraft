@@ -19,7 +19,7 @@
 //
 // Node-only (RENDER_PURE_CORES): no three.js, no DOM, deterministic.
 
-import { DEATH_FLIGHT, DEATH_GONE, DEATH_LAUNCH, DEATH_TEAR } from './final_death_core';
+import { DEATH_FADE, DEATH_FLIGHT, DEATH_GONE, DEATH_LAUNCH, DEATH_TEAR } from './final_death_core';
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (v: number) => {
@@ -28,15 +28,29 @@ const smooth = (v: number) => {
 };
 
 /** The beats (seconds after the death): the vault gathers in the dark, the
- *  first crack, the break, wide open for the launch, closing, gone. */
+ *  first crack, the break, wide open for the launch; left open over the
+ *  last ray (its sky light falling on the husk) until the fade, then gone. */
 export const DEATH_RENT = {
   gather: DEATH_TEAR,
   crack: 17.3,
   split: 18.3,
   wide: 19.3,
-  close: 22.0,
-  gone: 24.2,
+  close: DEATH_FADE.out + 0.2,
+  gone: DEATH_FADE.in,
 } as const;
+
+/** How far the shaft has swung from the crystal's hover to the husk's
+ *  hollow chest (0 to 1): once the crystal is gone, the sky's light falls
+ *  on what is left. */
+export function deathShaftOnHusk(t: number): number {
+  return smooth((t - DEATH_GONE) / 1.2);
+}
+
+/** The shaft's strength over the last ray (a share above its launch level):
+ *  the light gathering on the husk as the scene's last beat. */
+export function deathShaftGlow(t: number): number {
+  return 1 + 0.8 * deathShaftOnHusk(t);
+}
 
 /** How high over the crystal's hover point the vault hangs (yards); it sits
  *  on the flight line, so the crystal passes through the middle of the hole. */

@@ -52,28 +52,36 @@ import {
 import { clearHeartArrivalLightForTest } from '../src/render/smith_heart/heart_arrival_light_core';
 import { clearHeartFinalMemoryForTest } from '../src/render/smith_heart/heart_final_core';
 import { FinalFx } from '../src/render/smith_heart_fx';
+import { heartBackdrop } from '../src/render/smith_heart_fx/final_death_backdrop_core';
 import {
+  breachClear,
   DEATH_BARS_IN,
   DEATH_CAMERA_AIR,
-  DEATH_HAND_BACK,
   DEATH_SHOTS,
   type DeathCameraInput,
   type DeathCameraShot,
   deathBars,
   deathBlend,
   deathCamera,
+  deathFade,
+  deathReturnYaw,
   deathShotAt,
   deathSubtitle,
+  rootMargin,
 } from '../src/render/smith_heart_fx/final_death_camera_core';
 import {
   deathCinematicStarts,
   viewerInHeart,
 } from '../src/render/smith_heart_fx/final_death_cinematic';
 import {
+  DEATH_CROWN_LAND,
+  DEATH_EMBER,
   DEATH_END,
   DEATH_FACE,
+  DEATH_FADE,
   DEATH_LAUNCH,
   DEATH_RETURN,
+  DEATH_RISE,
   DEATH_TEAR,
   DEATH_VOICE,
 } from '../src/render/smith_heart_fx/final_death_core';
@@ -273,13 +281,25 @@ describe("the camera's shots", () => {
 
   it('cuts through its shots in order, each at its beat', () => {
     const order = DEATH_SHOTS.map((s) => s.shot);
-    expect(order).toEqual(['fall', 'veins', 'face', 'cooling', 'heart', 'call', 'return']);
+    expect(order).toEqual([
+      'fall',
+      'veins',
+      'face',
+      'cooling',
+      'heart',
+      'call',
+      'ray',
+      'ember',
+      'rise',
+    ]);
     for (let i = 1; i < DEATH_SHOTS.length; i++)
       expect(DEATH_SHOTS[i].at).toBeGreaterThan(DEATH_SHOTS[i - 1].at);
     expect(deathShotAt(DEATH_FACE + 0.1).shot).toBe('face');
     expect(deathShotAt(DEATH_TEAR).shot).toBe('heart');
     expect(deathShotAt(DEATH_LAUNCH).shot).toBe('call');
-    expect(deathShotAt(DEATH_RETURN + 0.1).shot).toBe('return');
+    expect(deathShotAt(DEATH_RETURN + 0.1).shot).toBe('ray');
+    expect(deathShotAt(DEATH_EMBER.on).shot).toBe('ember');
+    expect(deathShotAt(DEATH_CROWN_LAND).shot).toBe('rise');
   });
 
   it('frames what each beat shows', () => {
@@ -301,11 +321,15 @@ describe("the camera's shots", () => {
     const call1 = c(DEATH_LAUNCH + 1.2);
     expect(call1.ty).toBeGreaterThan(call0.ty);
     expect(call1.fov).toBeLessThan(call0.fov);
-    // The return: a high crane over the husk, rising as it goes.
-    const r0 = c(DEATH_RETURN + 0.2);
-    const r1 = c(DEATH_END - DEATH_HAND_BACK - 0.1);
-    expect(r1.py).toBeGreaterThan(r0.py);
-    expect(r1.py - input(0).foot.y).toBeGreaterThan(40);
+    // The ember: close on the hollow chest, on a long lens.
+    const em = c(DEATH_EMBER.on + 0.5);
+    expect(Math.hypot(em.tx - 100, em.ty - 18, em.tz - 200)).toBeLessThan(0.01);
+    expect(dist(em, input(0).chest)).toBeLessThan(14 * 1.4);
+    // The rise: pulled back and climbing, clearly moving, through the fade.
+    const r0 = c(DEATH_RISE + 0.1);
+    const r1 = c(DEATH_FADE.cut - 0.05);
+    expect(r1.py - r0.py).toBeGreaterThan(14);
+    expect(dist(r1, input(0).foot)).toBeGreaterThan(dist(r0, input(0).foot) + 14);
   });
 
   describe('the storyboard in the room (the body at the Anvil, its drawn size)', () => {
@@ -370,14 +394,14 @@ describe("the camera's shots", () => {
     };
     const span = (shot: string) => {
       const i = DEATH_SHOTS.findIndex((x) => x.shot === shot);
-      const next = DEATH_SHOTS[i + 1]?.at ?? DEATH_END - DEATH_HAND_BACK;
+      const next = DEATH_SHOTS[i + 1]?.at ?? DEATH_FADE.black;
       return [DEATH_SHOTS[i].at + 0.05, next - 0.05] as const;
     };
 
     it('keeps the whole kneeling body, crown to knees, in every wide shot', () => {
       // The fall (a low hero angle: crown to knee, from the knee's strike;
       // before it the body stands), the veins, the cooling, the heart's
-      // opening framing, the return: crown to feet.
+      // opening framing, the last ray, the rise: crown to feet.
       const knee = { x: 0, y: 0.15 * S, z: 0 };
       for (const t of times(0.7, span('fall')[1])) {
         const s = deathCamera(room(t));
@@ -388,7 +412,9 @@ describe("the camera's shots", () => {
         [...span('veins')],
         [...span('cooling')],
         [span('heart')[0], 17.0],
-        [...span('return')],
+        [...span('ray')],
+        // The rise from where it has pulled back off the shoulder.
+        [DEATH_RISE + 1.2, DEATH_FADE.black],
       ];
       for (const [a, b] of wide)
         for (const t of times(a, b)) {
@@ -428,25 +454,74 @@ describe("the camera's shots", () => {
       }
     });
 
-    it('never shows the exit portal in the farewell, and the renderer hides it throughout', () => {
+    it('never shows the exit portal in the ending, and the renderer hides it throughout', () => {
       const gate = [
         { x: 20, y: 0, z: 20 },
         { x: 20, y: 8, z: 20 },
         { x: 20, y: 30, z: 20 },
       ];
-      for (const t of times(...span('return'))) {
+      // The rise opens off the shoulder on the exit's side, the way out
+      // behind the lens; once it climbs wide over the whole platform no
+      // framing can leave a spot on it out.
+      for (const t of times(DEATH_RISE + 0.05, DEATH_RISE + 1.2)) {
         const s = deathCamera(room(t));
         for (const p of gate) expect(inFrame(s, p), `exit at ${t.toFixed(1)}`).toBe(false);
       }
-      // Wherever a shot's geometry cannot promise it (the call looks north
-      // over the room), the exit is never drawn while the scene plays.
+      // Wherever a shot's geometry cannot promise it (the call, the ray, the
+      // ember, the wide rise), the exit is never drawn while the scene
+      // plays: the entity is hidden and the room keeps its funnel, its beam
+      // and its return portal shut (tests/cinematic_cast.test.ts).
       expect(cinematicHidesEntity({ kind: 'object', templateId: 'dungeon_exit' })).toBe(true);
     });
 
+    it('keeps the ending on its subject: the ray on the husk, the ember centred', () => {
+      for (const t of times(...span('ray'))) {
+        const s = deathCamera(room(t));
+        expect(inFrame(s, crown), `crown at ${t.toFixed(1)}`).toBe(true);
+        expect(inFrame(s, foot), `feet at ${t.toFixed(1)}`).toBe(true);
+      }
+      for (const t of times(...span('ember'))) {
+        const q = project(deathCamera(room(t)), chest);
+        expect(q).not.toBeNull();
+        expect(Math.abs(q?.x ?? 9)).toBeLessThan(0.05);
+        expect(Math.abs(q?.y ?? 9)).toBeLessThan(0.05);
+      }
+    });
+
+    it('swings the breach shots and the ray clear of every Heart root', () => {
+      const roots = heartBackdrop(0, 0, 0, []);
+      const at = (dx: number, dz: number): DeathCameraInput => ({
+        ...room(18.8),
+        foot: { x: dx, y: 0, z: dz },
+        head: { x: dx - 2.3, y: 10.7, z: dz - 3.7 },
+        chest: { x: dx - 2.3, y: 7, z: dz - 3.7 },
+        rent: { x: dx - 2.1, y: 137.6, z: dz + 93.9 },
+        center: { x: HEART_ROOM.x, y: 0, z: HEART_ROOM.z },
+        backdrop: roots,
+      });
+      // The body wherever it fell on the Anvil (round the room's centre).
+      for (const [ox, oz] of [
+        [0, 0],
+        [20, 10],
+        [-25, 15],
+        [10, -30],
+        [-20, -20],
+        [24, -16],
+      ]) {
+        const c = at(HEART_ROOM.x + ox, HEART_ROOM.z + oz);
+        for (const t of [18.8, 19.5, 20.4, DEATH_RETURN + 0.05]) {
+          const s = deathCamera({ ...c, t });
+          const m = rootMargin(s.px, s.pz, c.foot, roots, S);
+          expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(0);
+        }
+        const br = Math.atan2(c.rent.x - c.foot.x, c.rent.z - c.foot.z);
+        expect(Number.isFinite(breachClear(c, br))).toBe(true);
+      }
+    });
     it('never stands inside the body or the rock, and never jumps within a shot', () => {
       let prev: DeathCameraShot | null = null;
       let prevShot = '';
-      for (let t = 0.02; t < DEATH_END - DEATH_HAND_BACK; t += 1 / 60) {
+      for (let t = 0.02; t < DEATH_FADE.cut; t += 1 / 60) {
         const s = { ...deathCamera(room(t)) };
         const shot = deathShotAt(t).shot;
         // Clear of the body (its kneeling bulk round its feet and chest).
@@ -483,18 +558,44 @@ describe("the camera's shots", () => {
     expect(Math.abs(m1.px - m0.px) + Math.abs(m1.pz - m0.pz)).toBeGreaterThan(0.5);
   });
 
-  it('brings the bars in at the start and hands the camera back at the end', () => {
+  it('brings the bars in, fades to black, cuts under it and fades back in on the chase camera', () => {
     expect(deathBars(-0.1)).toBe(0);
     expect(deathBars(DEATH_BARS_IN / 2)).toBeGreaterThan(0);
     expect(deathBars(DEATH_BARS_IN + 0.1)).toBe(1);
     expect(deathBlend(0.01)).toBe(1);
-    expect(deathBlend(DEATH_END - DEATH_HAND_BACK - 0.01)).toBe(1);
-    expect(deathBlend(DEATH_END - DEATH_HAND_BACK / 2)).toBeGreaterThan(0);
-    expect(deathBlend(DEATH_END - DEATH_HAND_BACK / 2)).toBeLessThan(1);
+    // The fade: clear until the rise's last second, black, held through the
+    // cut, then up again on the chase camera by the scene's end.
+    expect(deathFade(DEATH_FADE.out - 0.01)).toBe(0);
+    expect(deathFade((DEATH_FADE.out + DEATH_FADE.black) / 2)).toBeGreaterThan(0.2);
+    expect(deathFade(DEATH_FADE.black)).toBe(1);
+    expect(deathFade(DEATH_FADE.cut)).toBe(1);
+    expect(DEATH_FADE.cut).toBeGreaterThan(DEATH_FADE.black);
+    expect(DEATH_FADE.in).toBeGreaterThan(DEATH_FADE.cut);
+    expect(deathFade((DEATH_FADE.in + DEATH_END) / 2)).toBeLessThan(0.8);
+    expect(deathFade(DEATH_END)).toBe(0);
+    expect(DEATH_FADE.black - DEATH_FADE.out).toBeCloseTo(1, 5);
+    // The cut happens under full black: the shot and the bars let go there,
+    // never a glide from the crane through the husk to the chase camera.
+    expect(deathBlend(DEATH_FADE.cut - 0.01)).toBe(1);
+    expect(deathBlend(DEATH_FADE.cut)).toBe(0);
+    expect(deathBars(DEATH_FADE.cut)).toBe(0);
     expect(deathBlend(DEATH_END)).toBe(0);
-    expect(deathBars(DEATH_END)).toBe(0);
   });
 
+  it('turns the chase camera to look past the viewer at the husk as it cuts back', () => {
+    const viewer = { x: 10, y: 0, z: 0 };
+    const foot = { x: 0, y: 0, z: 0 };
+    expect(deathReturnYaw(DEATH_FADE.cut - 0.01, viewer, foot)).toBeNull();
+    const yaw = deathReturnYaw(DEATH_FADE.cut + 0.01, viewer, foot) ?? Number.NaN;
+    // The chase camera sits along its yaw from the viewer (the rig's
+    // convention: camYaw = facing + PI puts it behind): away from the husk.
+    const camX = viewer.x + Math.sin(yaw) * 14;
+    const camZ = viewer.z + Math.cos(yaw) * 14;
+    expect(Math.hypot(camX - foot.x, camZ - foot.z)).toBeGreaterThan(
+      Math.hypot(viewer.x - foot.x, viewer.z - foot.z) + 13,
+    );
+    expect(deathReturnYaw(DEATH_END + 0.1, viewer, foot)).toBeNull();
+  });
   it("subtitles each line for its clip's length on its beat", () => {
     expect(deathSubtitle(DEATH_VOICE[0].at - 0.5).key).toBeNull();
     expect(deathSubtitle(DEATH_VOICE[0].at + 1).key).toBe(`${P}death`);
@@ -635,7 +736,9 @@ describe('the scene offline and online alike', () => {
         'cooling',
         'heart',
         'call',
-        'return',
+        'ray',
+        'ember',
+        'rise',
       ]);
       expect(r.after.active).toBeGreaterThan(sec(DEATH_END - 1.5));
     }

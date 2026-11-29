@@ -14,11 +14,14 @@ const smooth = (v: number) => {
   return c * c * (3 - 2 * c);
 };
 
-/** The eyes either side of the head socket's brow point (final_body_core.ts
- *  FINAL_BODY_SOCKETS 'head'), yards across the facing: the arrival's own
- *  eye gap (final_arrival_beam.ts), so the dying light sits where its eyes
- *  first lit. */
-export const DEATH_EYE_GAP = 0.55;
+/** The eyes against the head socket (final_body_core.ts FINAL_BODY_SOCKETS
+ *  'head') in the kneel the close-up films, yards: either side across the
+ *  facing (`gap`), the pair's middle off the socket toward the body's left
+ *  (`shift`) and under it (`drop`). Measured 2026-11-30 off the close-up
+ *  itself (the sprites projected onto the frame against the model's own
+ *  eye sockets in a capture with the sprites hidden): the arrival's 0.55 yd
+ *  gap set them on the cheekbones, half a yard off the face's middle. */
+export const DEATH_EYE = { gap: 0.24, shift: 0.4, drop: 0.17 } as const;
 
 /** How far behind the brow the rim's glow sits, a share of the drawn height
  *  (the head occludes its middle, so it reads as light round the silhouette). */

@@ -46,34 +46,47 @@ import { FINAL_BODY_GESTURES } from '../src/render/smith_heart_fx/final_body_cor
 import { attachFinalBodyRoot } from '../src/render/smith_heart_fx/final_body_root';
 import {
   DEATH_COOL,
+  DEATH_CROWN_CRACK,
+  DEATH_CROWN_LAND,
+  DEATH_CROWN_SPLIT,
   DEATH_DARK,
   DEATH_DEBRIS,
+  DEATH_EMBER,
+  DEATH_EMBER_SHOT,
   DEATH_END,
   DEATH_FACE,
+  DEATH_FADE,
   DEATH_FLIGHT,
   DEATH_GONE,
   DEATH_HOVER_AT,
   DEATH_KNEE_STRIKE,
   DEATH_LAUNCH,
   DEATH_OUT_ORDER,
-  DEATH_PORTAL,
   DEATH_REPLAY_SECONDS,
   DEATH_RETURN,
+  DEATH_RISE,
   DEATH_SOUNDS,
   DEATH_TEAR,
   DEATH_VOICE,
   deathAltarLevel,
   deathAsh,
   deathBeatCrossed,
+  deathCrownShardAt,
   deathCrystal,
   deathCrystalPoint,
   deathDebrisAt,
   deathDebrisKept,
+  deathEmberLight,
   deathKneel,
   deathSceneTime,
   deathTemper,
   deathVeinOutAt,
 } from '../src/render/smith_heart_fx/final_death_core';
+import {
+  DEATH_RENT,
+  deathShaftGlow,
+  deathShaftOnHusk,
+} from '../src/render/smith_heart_fx/final_death_rent_core';
 import { FINAL_BOSS } from '../src/render/smith_heart_fx/final_fx_core';
 import { colossusRockMaterial } from '../src/render/smith_heart_fx/final_kit_shapes';
 import { HEART_ROOM } from '../src/sim/content/smith_heart_layout';
@@ -105,13 +118,24 @@ describe("the death cinematic's timeline", () => {
       DEATH_LAUNCH,
       DEATH_GONE,
       DEATH_RETURN,
-      DEATH_PORTAL,
+      DEATH_EMBER_SHOT,
+      DEATH_EMBER.on,
+      DEATH_EMBER.out,
+      DEATH_RISE,
+      DEATH_CROWN_LAND,
+      DEATH_FADE.out,
+      DEATH_FADE.black,
+      DEATH_FADE.cut,
+      DEATH_FADE.in,
       DEATH_END,
     ];
     for (let i = 1; i < beats.length; i++)
       expect(beats[i], `beat ${i}`).toBeGreaterThan(beats[i - 1]);
     expect(DEATH_END).toBeGreaterThanOrEqual(23);
-    expect(DEATH_END).toBeLessThanOrEqual(28);
+    expect(DEATH_END).toBeLessThanOrEqual(32);
+    // The last ray breathes: six to eight seconds from the crystal gone to black.
+    expect(DEATH_FADE.black - DEATH_GONE).toBeGreaterThanOrEqual(6);
+    expect(DEATH_FADE.black - DEATH_GONE).toBeLessThanOrEqual(8.5);
   });
 
   it('says its lines over the face and the heart, one after the other, inside the scene', () => {
@@ -460,5 +484,56 @@ describe('FinalFx plays the death cinematic', () => {
     s.step(DEATH_GONE + 0.2 - (DEATH_LAUNCH + 0.5));
     expect(shown(s.scene, DEATH_SECONDARY_LAYERS[1])).toBe(true);
     s.fx.dispose();
+  });
+});
+
+describe('the last ray (the ending after the crystal leaves)', () => {
+  it('swings the sky light from the crystal onto the husk once the crystal is gone', () => {
+    expect(deathShaftOnHusk(DEATH_GONE - 0.1)).toBe(0);
+    expect(deathShaftOnHusk(DEATH_GONE + 1.2)).toBe(1);
+    expect(deathShaftGlow(DEATH_RETURN + 1)).toBeGreaterThan(deathShaftGlow(DEATH_GONE - 0.1));
+    // The breach stays open (and its light falling) until the fade.
+    expect(DEATH_RENT.close).toBeGreaterThanOrEqual(DEATH_FADE.out);
+    expect(DEATH_RENT.gone).toBeLessThanOrEqual(DEATH_END);
+  });
+
+  it('kindles one last ember in the hollow chest, flickers, flares once and dies', () => {
+    expect(deathEmberLight(DEATH_EMBER.on - 0.01)).toBe(0);
+    expect(deathEmberLight(DEATH_EMBER.on + 0.5)).toBeGreaterThan(0.3);
+    let lo = 1;
+    let hi = 0;
+    for (let t = DEATH_EMBER.on + 0.35; t < DEATH_EMBER.flare - 0.2; t += 0.02) {
+      lo = Math.min(lo, deathEmberLight(t));
+      hi = Math.max(hi, deathEmberLight(t));
+    }
+    expect(hi - lo).toBeGreaterThan(0.15);
+    expect(deathEmberLight(DEATH_EMBER.flare)).toBeGreaterThanOrEqual(hi * 0.95);
+    expect(deathEmberLight(DEATH_EMBER.out)).toBe(0);
+    // It lives inside the close shot on the chest.
+    expect(DEATH_EMBER.on).toBeGreaterThan(DEATH_EMBER_SHOT);
+    expect(DEATH_EMBER.out).toBeLessThan(DEATH_RISE);
+  });
+
+  it("cracks a shard off the crown that falls and lies where it struck, on the ending's one sound", () => {
+    const drop = 15;
+    expect(deathCrownShardAt(DEATH_CROWN_CRACK - 0.01, drop).scale).toBe(0);
+    const tremble = deathCrownShardAt(DEATH_CROWN_CRACK + 0.2, drop);
+    expect(tremble.scale).toBeGreaterThan(0);
+    expect(Math.abs(tremble.y)).toBeLessThan(1e-9);
+    expect(deathCrownShardAt(DEATH_CROWN_LAND, drop).y).toBeCloseTo(-drop, 5);
+    expect(deathCrownShardAt(DEATH_CROWN_LAND + 2, drop).y).toBeCloseTo(-drop, 5);
+    // Falling with gravity's curve: slow off the crown, fast at the floor.
+    const a = deathCrownShardAt(DEATH_CROWN_CRACK + DEATH_CROWN_SPLIT + 0.25, drop).y;
+    const b = deathCrownShardAt(DEATH_CROWN_LAND - 0.05, drop).y;
+    expect(-a).toBeLessThan(drop * 0.15);
+    expect(-b).toBeGreaterThan(drop * 0.85);
+    // The strike is the only sound after the crystal has gone, and an
+    // existing sample.
+    const late = DEATH_SOUNDS.filter((s) => s.at > DEATH_GONE);
+    expect(late.map((s) => [s.at, s.where])).toEqual([[DEATH_CROWN_LAND, 'crown']]);
+    expect(SFX_FIXED_CATALOG_KEYS as readonly string[]).toContain(late[0].key);
+    // It strikes during the rise, before the fade.
+    expect(DEATH_CROWN_LAND).toBeGreaterThan(DEATH_RISE);
+    expect(DEATH_CROWN_LAND).toBeLessThan(DEATH_FADE.out);
   });
 });

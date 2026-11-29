@@ -102,6 +102,7 @@ import {
 import { FINAL_BODY_HEIGHT, type FinalBodySocketId, finalBodyKneelPoint } from './final_body_core';
 import { FinalBodyFx } from './final_body_fx';
 import { clearFinalBodySockets, finalSocketPoint } from './final_body_sockets';
+import { heartBackdrop } from './final_death_backdrop_core';
 import { FinalDeathCinematic, viewerInHeart } from './final_death_cinematic';
 import {
   DEATH_END,
@@ -118,7 +119,6 @@ import {
 } from './final_death_core';
 import { type FinalDeathFrame, FinalDeathFx } from './final_death_fx';
 import { deathRentPoint } from './final_death_rent_core';
-import { heartBackdrop } from './final_death_return_core';
 import {
   COLOSSUS_FIST_IMPACT,
   COLOSSUS_FIST_SECONDS,
@@ -405,6 +405,9 @@ export class FinalFx {
     portalX: 0,
     portalY: 0,
     portalZ: 0,
+    headX: 0,
+    headY: 0,
+    headZ: 0,
     dt: 0,
   };
 
@@ -829,6 +832,9 @@ export class FinalFx {
     df.portalX = o.x + (exit?.x ?? HEART_ROOM.x);
     df.portalZ = o.z + (exit?.z ?? HEART_ROOM.z);
     df.portalY = this.groundY(df.portalX, df.portalZ);
+    df.headX = this.originX + this.eyeAt.x;
+    df.headY = this.eyeAt.y;
+    df.headZ = this.originZ + this.eyeAt.z;
     df.dt = dt;
     this.death.update(df);
     this.frameCinematic(world, df, fr);

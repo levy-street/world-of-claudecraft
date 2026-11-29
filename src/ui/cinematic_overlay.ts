@@ -22,6 +22,8 @@ export interface CinematicOverlayView {
    *  (the skip still works throughout). */
   hint: TranslationKey;
   hintAlpha: number;
+  /** The black over the whole screen (0 clear, 1 black). */
+  fade: number;
 }
 
 /** How long the skip hint shows as a scene opens (seconds), and its fade. */
@@ -37,7 +39,13 @@ export function cinematicSkipHint(touch: boolean, pad: boolean): TranslationKey 
 
 /** The overlay's view of a frame of the scene. */
 export function cinematicOverlayView(
-  frame: { bars: number; subtitle: string | null; subtitleAlpha: number; t?: number },
+  frame: {
+    bars: number;
+    subtitle: string | null;
+    subtitleAlpha: number;
+    t?: number;
+    fade?: number;
+  },
   touch: boolean,
   pad: boolean,
   out: CinematicOverlayView = {
@@ -46,6 +54,7 @@ export function cinematicOverlayView(
     subtitleAlpha: 0,
     hint: 'hudChrome.cinematic.skipKey',
     hintAlpha: 0,
+    fade: 0,
   },
 ): CinematicOverlayView {
   out.bars = Math.max(0, Math.min(1, frame.bars));
@@ -55,6 +64,7 @@ export function cinematicOverlayView(
   const since = frame.t ?? 0;
   const fade = Math.max(0, Math.min(1, (since - CINEMATIC_HINT_SECONDS) / HINT_FADE));
   out.hintAlpha = out.bars * (1 - fade);
+  out.fade = Math.max(0, Math.min(1, frame.fade ?? 0));
   return out;
 }
 
@@ -65,11 +75,13 @@ export class CinematicOverlay {
   private readonly bottom: HTMLDivElement;
   private readonly line: HTMLDivElement;
   private readonly hint: HTMLDivElement;
+  private readonly black: HTMLDivElement;
   private shownBars = -1;
   private shownKey: string | null = '';
   private shownAlpha = -1;
   private shownHint = '';
   private shownHintAlpha = -1;
+  private shownFade = -1;
   private shown = false;
 
   constructor(doc: Document) {
@@ -86,7 +98,9 @@ export class CinematicOverlay {
     this.line.setAttribute('aria-live', 'polite');
     this.hint = doc.createElement('div');
     this.hint.className = 'cinematic-skip';
-    this.root.append(this.top, this.bottom, this.line, this.hint);
+    this.black = doc.createElement('div');
+    this.black.className = 'cinematic-fade';
+    this.root.append(this.top, this.bottom, this.line, this.hint, this.black);
     doc.body.appendChild(this.root);
   }
 
@@ -106,6 +120,11 @@ export class CinematicOverlay {
     if (hintAlpha !== this.shownHintAlpha) {
       this.shownHintAlpha = hintAlpha;
       this.hint.style.opacity = String(hintAlpha);
+    }
+    const fade = Math.round(v.fade * 100) / 100;
+    if (fade !== this.shownFade) {
+      this.shownFade = fade;
+      this.black.style.opacity = String(fade);
     }
     if (v.subtitle !== this.shownKey) {
       this.shownKey = v.subtitle;
@@ -131,6 +150,7 @@ export class CinematicOverlay {
     this.shownKey = '';
     this.shownAlpha = -1;
     this.shownHintAlpha = -1;
+    this.shownFade = -1;
   }
 
   dispose(): void {

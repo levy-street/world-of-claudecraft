@@ -18946,6 +18946,13 @@
     opacity: 0;
     overflow-wrap: anywhere;
   }
+  .cinematic-fade {
+    position: absolute;
+    inset: 0;
+    background: var(--color-cinematic-bar);
+    opacity: 0;
+    will-change: opacity;
+  }
   .cinematic-skip {
     position: absolute;
     right: 24px;

@@ -28,6 +28,10 @@ interface Rgb {
  *  level once cold (the stone a shade darker than the living paint). */
 export const DEATH_ASH_TONE: Readonly<Rgb> = { r: 0.86, g: 0.9, b: 0.98 };
 export const DEATH_ASH_LEVEL = 0.8;
+/** The cold stone's faint fill (linear, times the paint's brightness in
+ *  the hook): its shadowed side reads as grey stone, never a black hole,
+ *  under the last ray's hard light. */
+export const DEATH_ASH_FILL: Readonly<Rgb> = { r: 0.2, g: 0.21, b: 0.23 };
 
 /** The body-wide heat's colours (linear, before its level): the forge's
  *  white-hot, orange, and the last cherry red. */
@@ -129,9 +133,9 @@ export function deathSkinValues(
   // glow through orange and red, dying as square as the cracks' light.
   const fade = (1 - g) * (1 - g);
   const level = Math.max(1.1 * hot, rd > 0 ? 0.8 * (1 - 0.5 * rd) * Math.min(1, rd * 6) : 0) * fade;
-  out.gr = tr * level;
-  out.gg = tg * level;
-  out.gb = tb * level;
+  out.gr = tr * level + DEATH_ASH_FILL.r * g;
+  out.gg = tg * level + DEATH_ASH_FILL.g * g;
+  out.gb = tb * level + DEATH_ASH_FILL.b * g;
   const heatMix = Math.max(0.45 * hot, 0.55 * Math.min(1, rd * 3)) * (1 - g);
   out.mix = heatMix + 0.96 * g;
   // The tone: the heat's colour, then the ash.

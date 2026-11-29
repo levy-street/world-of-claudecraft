@@ -1605,7 +1605,9 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED to 10761: the entry's paint wait moved into src/game/next_paint.ts. wc -l.
     // LOWERED to 10751: the island arrival fall's frame step moved into
     // src/game/arrival_cinematic.ts (the scripted cinematic's hold rides beside it). wc -l.
-    ceiling: 10751,
+    // LOWERED to 10744: the cinematic hold's deps moved into
+    // src/game/cinematic_hold.ts (cinematicHoldDeps). wc -l.
+    ceiling: 10744,
     seam: 'a src/game/ or src/ui/ sibling module; main.ts is a firewall, not a home',
   },
   {

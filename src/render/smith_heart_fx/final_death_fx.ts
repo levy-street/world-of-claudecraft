@@ -39,6 +39,10 @@ import type { FinalArrivalHost } from './final_arrival_beam';
 import { ARRIVAL_BEAM_VERT, ARRIVAL_CORE_FRAG } from './final_arrival_glsl';
 import {
   DEATH_CRACKS,
+  DEATH_CROWN_CRACK,
+  DEATH_CROWN_LAND,
+  DEATH_CROWN_SHARD,
+  DEATH_CROWN_SPLIT,
   DEATH_DEBRIS,
   DEATH_END,
   DEATH_GONE,
@@ -54,6 +58,7 @@ import {
   deathAltar,
   deathAsh,
   deathBeatCrossed,
+  deathCrownShardAt,
   deathDebrisAt,
   deathDebrisKept,
   deathTemper,
@@ -96,6 +101,10 @@ export interface FinalDeathFrame {
   portalX: number;
   portalY: number;
   portalZ: number;
+  /** The head socket (world, live): the crown's shard breaks off over it. */
+  headX: number;
+  headY: number;
+  headZ: number;
   dt: number;
 }
 
@@ -121,6 +130,8 @@ const _v = new THREE.Vector3();
 const _s = new THREE.Vector3();
 const _axis = new THREE.Vector3();
 const _deb = { side: 0, fwd: 0, y: 0, scale: 0, turn: 0 };
+const _crown = { side: 0, fwd: 0, y: 0, turn: 0, scale: 0 };
+const _struck = { x: 0, y: 0, z: 0 };
 /** Reused puff sizes and heading (no per-particle allocation). */
 const SIZE_EMBER: readonly [number, number] = [0.5, 0.08];
 const SIZE_FLAKE: readonly [number, number] = [0.22, 0.16];
@@ -156,6 +167,9 @@ export class FinalDeathFx {
   /** The kneel's foot point and facing, held from the tear (the debris
    *  lands round where the body knelt). */
   private readonly torn = { x: 0, y: 0, z: 0, chestY: 0, facing: 0, set: false };
+  /** Where the crown's shard broke off (held from its crack), and the
+   *  floor under it. */
+  private readonly crown = { x: 0, y: 0, z: 0, floor: 0, facing: 0, set: false };
   private readonly puffO: SanctumPuffOptions = {
     speed: 3,
     life: 1,
@@ -229,15 +243,17 @@ export class FinalDeathFx {
     this.geometries.push(rockGeo);
     const rockMat = colossusRockMaterial('smithHeartDeathDebris');
     // The cooled husk's stone: dark and dull (a colour, never a program change).
-    rockMat.color.setHex(0x5a5550);
-    rockMat.emissiveIntensity = 0.08;
+    rockMat.color.setHex(0x9a948c);
+    rockMat.emissiveIntensity = 0.12;
     this.materials.push(rockMat);
-    this.debris = new THREE.InstancedMesh(rockGeo, rockMat, DEATH_DEBRIS.length);
+    // One instance per thrown piece, and the crown's shard last.
+    this.debris = new THREE.InstancedMesh(rockGeo, rockMat, DEATH_DEBRIS.length + 1);
     this.debris.name = 'smithHeartDeathDebris';
     this.debris.frustumCulled = false;
     this.debris.castShadow = false;
     this.debris.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    for (let i = 0; i < DEATH_DEBRIS.length; i++) this.debris.setMatrixAt(i, _m.makeScale(0, 0, 0));
+    for (let i = 0; i <= DEATH_DEBRIS.length; i++)
+      this.debris.setMatrixAt(i, _m.makeScale(0, 0, 0));
     this.debris.visible = false;
     this.group.add(this.debris);
     this.face = new FinalDeathFaceFx(this.group, host);
@@ -284,6 +300,11 @@ export class FinalDeathFx {
       f.chestY + DEATH_HOVER_LIFT,
       f.oz + f.chestZ,
       f.dt,
+      // The last ray lands on its back and shoulders, behind the hollow
+      // chest: a rim of light on the grey stone, never a veil over its front.
+      f.ox + f.chestX - Math.sin(f.facing) * f.height * 0.26,
+      f.chestY + f.height * 0.12,
+      f.oz + f.chestZ - Math.cos(f.facing) * f.height * 0.26,
     );
     this.paintCrystal(f);
     this.moments(f);
@@ -488,6 +509,7 @@ export class FinalDeathFx {
       return;
     }
     this.debris.visible = true;
+    this.paintCrown(f);
     // Long settled: the stone lies still (no matrix rewrite).
     if (age > 4 && f.prev - DEATH_TEAR > 4) return;
     const T = this.torn;
@@ -514,6 +536,51 @@ export class FinalDeathFx {
       this.debris.setMatrixAt(i, _m);
     }
     this.debris.instanceMatrix.needsUpdate = true;
+  }
+
+  /** The crown's shard: held where it breaks off the halo until its crack,
+   *  trembling, falling, then lying where it struck. */
+  private paintCrown(f: FinalDeathFrame): void {
+    const C = this.crown;
+    if (f.t < DEATH_CROWN_CRACK || !C.set) {
+      C.x = f.headX;
+      C.y = f.headY + DEATH_CROWN_SHARD.up;
+      C.z = f.headZ;
+      C.facing = f.facing;
+      C.floor = this.host.groundY(f.headX, f.headZ);
+      C.set = true;
+    }
+    const i = DEATH_DEBRIS.length;
+    // Long struck: it lies still (no matrix rewrite).
+    if (f.t > DEATH_CROWN_LAND + 1 && f.prev > DEATH_CROWN_LAND + 1) return;
+    const s = Math.sin(C.facing);
+    const c = Math.cos(C.facing);
+    const d = deathCrownShardAt(f.t, Math.max(0, C.y - C.floor - 0.5), _crown);
+    if (d.scale <= 0) {
+      this.debris.setMatrixAt(i, _m.makeScale(0, 0, 0));
+      this.debris.instanceMatrix.needsUpdate = true;
+      return;
+    }
+    const side = DEATH_CROWN_SHARD.side + d.side;
+    const x = C.x + s * d.fwd + c * side;
+    const z = C.z + c * d.fwd - s * side;
+    _axis.set(0.4, 0.3, 1).normalize();
+    _q.setFromAxisAngle(_axis, d.turn);
+    const sc = d.scale;
+    _m.compose(_v.set(x, C.y + d.y, z), _q, _s.set(sc * 1.3, sc * 0.7, sc));
+    this.debris.setMatrixAt(i, _m);
+    this.debris.instanceMatrix.needsUpdate = true;
+  }
+
+  /** Where the crown's shard struck (world), for its sound and its dust. */
+  private crownStruck(out: { x: number; y: number; z: number }): void {
+    const C = this.crown;
+    const s = Math.sin(C.facing);
+    const c = Math.cos(C.facing);
+    const side = DEATH_CROWN_SHARD.side + DEATH_CROWN_SHARD.out;
+    out.x = C.x + s * 0.6 + c * side;
+    out.z = C.z + c * 0.6 - s * side;
+    out.y = C.floor;
   }
 
   /** The beats as they pass (never replayed for a body first seen long
@@ -677,6 +744,36 @@ export class FinalDeathFx {
     if (deathBeatCrossed(prev, t, DEATH_GONE - 0.15)) {
       h.flash(f.crystalX, f.crystalY, f.crystalZ, 120 * rm, 1.4, 0xfff4dc);
     }
+    if (deathBeatCrossed(prev, t, DEATH_CROWN_CRACK + DEATH_CROWN_SPLIT)) {
+      // The shard splits off the halo: a breath of grit where it broke.
+      const C = this.crown;
+      P.puff(C.x, C.y, C.z, Math.round(10 * h.density) + 3, {
+        speed: 1.2,
+        up: 0.4,
+        life: 1.4,
+        size: [0.5, 0.1],
+        color: DUST,
+        alpha: 0.8,
+        pool: 'smoke',
+        radius: 0.8,
+        drag: 0.8,
+      });
+    }
+    if (deathBeatCrossed(prev, t, DEATH_CROWN_LAND)) {
+      // It strikes the floor: one dry puff of stone dust, low and wide.
+      this.crownStruck(_struck);
+      P.puff(_struck.x, _struck.y + 0.4, _struck.z, Math.round(26 * h.density) + 6, {
+        speed: 3.2,
+        up: 0.9,
+        life: 1.8,
+        size: [1.2, 0.3],
+        color: DUST,
+        alpha: 0.85,
+        pool: 'smoke',
+        radius: 1.2,
+        drag: 0.85,
+      });
+    }
   }
 
   /** The sounds on their beats (only for a scene seen crossing them). */
@@ -699,10 +796,11 @@ export class FinalDeathFx {
         x = f.ox + p.x;
         z = f.oz + p.z;
         y = h.groundY(x, z) + 2;
-      } else if (snd.where === 'portal') {
-        x = f.portalX;
-        y = f.portalY + 2;
-        z = f.portalZ;
+      } else if (snd.where === 'crown') {
+        this.crownStruck(_struck);
+        x = _struck.x;
+        y = _struck.y + 1;
+        z = _struck.z;
       }
       sfx.playAt(snd.key, x, y, z, {
         gain: snd.gain,

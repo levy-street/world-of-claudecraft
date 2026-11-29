@@ -18,7 +18,7 @@ import {
   deathTemper,
 } from '../src/render/smith_heart_fx/final_death_core';
 import {
-  DEATH_EYE_GAP,
+  DEATH_EYE,
   DEATH_FACE_END,
   DEATH_RIM_BACK,
   deathEyes,
@@ -34,12 +34,7 @@ import {
   deathRentPoint,
 } from '../src/render/smith_heart_fx/final_death_rent_core';
 import {
-  deathReturnShot,
-  huskRadius,
-  RETURN_FOV,
-  returnShotScore,
-} from '../src/render/smith_heart_fx/final_death_return_core';
-import {
+  DEATH_ASH_FILL,
   DEATH_ASH_LEVEL,
   DEATH_ASH_TONE,
   type DeathSkinPristine,
@@ -99,7 +94,11 @@ describe('the cooling skin', () => {
     expect(v.metalness).toBeLessThan(0.05);
     expect(v.roughness).toBeCloseTo(1, 5);
     expect(v.intensity).toBe(0);
-    expect(v.gr + v.gg + v.gb).toBe(0);
+    // No heat left: only the faint neutral fill that keeps its shadowed
+    // side grey stone.
+    expect(v.gr).toBeCloseTo(DEATH_ASH_FILL.r, 6);
+    expect(v.gg).toBeCloseTo(DEATH_ASH_FILL.g, 6);
+    expect(v.gb).toBeCloseTo(DEATH_ASH_FILL.b, 6);
   });
 
   it('glows the whole body white-hot, then orange, then cherry red, then out', () => {
@@ -119,8 +118,11 @@ describe('the cooling skin', () => {
     // Cherry red: deep red, dimmer than the orange.
     expect(cherry.gg / cherry.gr).toBeLessThan(0.15);
     expect(cherry.gr).toBeLessThan(orange.gr);
-    // Cold: no heat left at all.
-    expect(cold.gr + cold.gg + cold.gb).toBe(0);
+    // Cold: no heat left, only the faint neutral fill.
+    expect(cold.gr).toBeLessThan(0.3);
+    expect(Math.max(cold.gr, cold.gg, cold.gb) - Math.min(cold.gr, cold.gg, cold.gb)).toBeLessThan(
+      0.04,
+    );
     // The paint follows: pulled to the heat's colour while it burns.
     expect(hot.mix).toBeGreaterThan(0.4);
     expect(cherry.tr).toBeGreaterThan(cherry.tg * 5);
@@ -189,10 +191,14 @@ describe("the close-up's eyes", () => {
     expect(deathEyes(lineEnd - 0.3)).toBeLessThan(deathEyes(DEATH_FACE + 2) + 0.01);
   });
 
-  it('sits the eyes either side of the head socket at the arrival eyes gap, the rim behind', () => {
-    // The new rig's own eye place (final_arrival_beam.ts paints its eyes 0.55
-    // yd either side of the same socket); no old-rig bone-frame offsets.
-    expect(DEATH_EYE_GAP).toBe(0.55);
+  it('sits the eyes on the measured eye places off the head socket, the rim behind', () => {
+    // Measured off the close-up (the sprites against the model's own eye
+    // sockets): a narrow pair, its middle a little to the body's left of the
+    // socket and under it; never the arrival's wide 0.55 yd cheekbone gap.
+    expect(DEATH_EYE.gap).toBeGreaterThan(0.15);
+    expect(DEATH_EYE.gap).toBeLessThan(0.35);
+    expect(DEATH_EYE.shift).toBeCloseTo(0.4, 5);
+    expect(DEATH_EYE.drop).toBeCloseTo(0.17, 5);
     expect(DEATH_RIM_BACK).toBeGreaterThan(0);
     expect(DEATH_RIM_BACK).toBeLessThan(0.2);
   });
@@ -252,62 +258,5 @@ describe('the vault tearing open for the crystal', () => {
     expect(deathCrystal(DEATH_LAUNCH - 0.5).scale).toBeGreaterThan(1.2);
     // Held big as it climbs away into the sky.
     expect(deathCrystal(DEATH_GONE - 0.1).scale).toBeGreaterThan(deathCrystal(DEATH_LAUNCH).scale);
-  });
-});
-
-describe('the return shot', () => {
-  const height = 20;
-  const out = () => ({ px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0, fov: 0, pick: -1 });
-  const ok = (
-    s: ReturnType<typeof out>,
-    viewer: { x: number; y: number; z: number },
-    portal: { x: number; y: number; z: number },
-    foot: { x: number; y: number; z: number },
-  ) => {
-    // Clear of the husk.
-    expect(Math.hypot(s.px - foot.x, s.pz - foot.z)).toBeGreaterThan(huskRadius(height) + 3);
-    // No penalty: whole or out of frame, never covering the viewer or portal.
-    expect(returnShotScore(s.px, s.py, s.pz, s.tx, s.ty, s.tz, viewer, portal, foot, height)).toBe(
-      0,
-    );
-  };
-
-  it('frames the viewer and the portal from straight back when the husk is clear', () => {
-    const viewer = { x: 0, y: 0, z: 0 };
-    const portal = { x: 0, y: 0, z: 40 };
-    const foot = { x: 90, y: 0, z: 20 };
-    const s = deathReturnShot(viewer, portal, foot, height, 0.5, out());
-    expect(s.pick).toBe(0);
-    expect(s.pz).toBeLessThan(viewer.z);
-    ok(s, viewer, portal, foot);
-    expect(s.fov).toBe(RETURN_FOV);
-  });
-
-  it('swings clear when the viewer stands right against the corpse', () => {
-    const viewer = { x: 0, y: 0, z: 0 };
-    const portal = { x: 0, y: 0, z: 40 };
-    // The husk right behind the viewer, where the straight-back camera goes.
-    const foot = { x: 0, y: 0, z: -11 };
-    const straight = returnShotScore(0, 5, -11, 0, 2.4, 14, viewer, portal, foot, height);
-    expect(straight).toBe(Number.POSITIVE_INFINITY);
-    const s = deathReturnShot(viewer, portal, foot, height, 0.5, out());
-    expect(s.pick).not.toBe(0);
-    ok(s, viewer, portal, foot);
-  });
-
-  it('never lets the husk beside the viewer cut the frame or cover the way out', () => {
-    const viewer = { x: 0, y: 0, z: 0 };
-    const portal = { x: 0, y: 0, z: 40 };
-    for (const foot of [
-      { x: 9, y: 0, z: 0 },
-      { x: -9, y: 0, z: 2 },
-      { x: 6, y: 0, z: -8 },
-      { x: -5, y: 0, z: 10 },
-    ]) {
-      const s = deathReturnShot(viewer, portal, foot, height, 0.5, out());
-      ok(s, viewer, portal, foot);
-      // Stable: the same scene picks the same place every frame.
-      expect(deathReturnShot(viewer, portal, foot, height, 0.9, out()).pick).toBe(s.pick);
-    }
   });
 });

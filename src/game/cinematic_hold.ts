@@ -85,6 +85,40 @@ export interface CinematicHoldDeps {
   stopMoving(): void;
   /** Is this a touch device (the hint's wording)? */
   touch(): boolean;
+  /** Turn the player's own camera (the chase camera's yaw) as the scene cuts
+   *  back under its black (the scene's `returnYaw`; once per scene). */
+  faceCamera?(yaw: number): void;
+}
+
+/** The slice of the player's input the hold drives. */
+export interface CinematicHoldInput {
+  setAutorun(on: boolean): void;
+  clearClickMove(): void;
+  camYaw: number;
+}
+
+/** The hold's deps over the page and the player's input (main.ts wires it):
+ *  a scene drops autorun and click-to-move as it opens, and turns the chase
+ *  camera as it cuts back. */
+export function cinematicHoldDeps(
+  input: CinematicHoldInput,
+  syncAutorun: (on: boolean) => void,
+  win: Window = window,
+  doc: Document = document,
+): CinematicHoldDeps {
+  return {
+    win,
+    doc,
+    stopMoving: () => {
+      input.setAutorun(false);
+      input.clearClickMove();
+      syncAutorun(false);
+    },
+    touch: () => doc.body.classList.contains('mobile-touch'),
+    faceCamera: (yaw) => {
+      input.camYaw = yaw;
+    },
+  };
 }
 
 export interface CinematicHold {
@@ -127,6 +161,8 @@ export function createCinematicHold(deps: CinematicHoldDeps): CinematicHold {
       return null;
     }
   };
+  /** The scene whose return yaw was already handed to the camera. */
+  let facedScene = 0;
   const start = (): void => {
     holding = true;
     taps.length = 0;
@@ -164,6 +200,12 @@ export function createCinematicHold(deps: CinematicHoldDeps): CinematicHold {
       padWasDown = down;
       let pad = false;
       if (ps) for (let i = 0; i < ps.length; i++) if (ps[i]) pad = true;
+      // The scene cut back to the chase camera under its black: turn the
+      // player's camera once, so it opens clear of the body.
+      if (f.returnYaw !== null && facedScene !== f.scene) {
+        facedScene = f.scene;
+        deps.faceCamera?.(f.returnYaw);
+      }
       overlay?.paint(cinematicOverlayView(f, deps.touch(), pad, view));
     },
     holding: () => holding,

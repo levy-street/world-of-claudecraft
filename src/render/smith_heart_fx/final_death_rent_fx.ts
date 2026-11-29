@@ -39,6 +39,8 @@ import {
   deathRent,
   deathRentChunkAt,
   deathRentPoint,
+  deathShaftGlow,
+  deathShaftOnHusk,
 } from './final_death_rent_core';
 import {
   RENT_CHUNK_FRAG,
@@ -68,6 +70,8 @@ const _place: DeathRentChunkPlace = { x: 0, y: 0, z: 0, scale: 0, turn: 0, falli
 
 /** The shaft's radius at the crystal and at the hole (yards), and its haze's. */
 const SHAFT = { foot: 8, top: 22 } as const;
+/** The last ray's narrower shaft once it has settled on the husk. */
+const SHAFT_ON_HUSK = { foot: 3.6, top: 14 } as const;
 const HAZE = { foot: 17, top: 34 } as const;
 
 /** A broken block of unit size: a coarse icosahedron, each corner pushed
@@ -247,7 +251,17 @@ export class FinalDeathRentFx {
 
   /** One frame: the scene's clock (`prev` last frame's) and the crystal's
    *  hover point (world). */
-  update(t: number, prev: number, hx: number, hy: number, hz: number, dt: number): void {
+  update(
+    t: number,
+    prev: number,
+    hx: number,
+    hy: number,
+    hz: number,
+    dt: number,
+    lx = hx,
+    ly = hy,
+    lz = hz,
+  ): void {
     const L = deathRent(t, this.look);
     const on = L.deck > 0.002 || L.shaft > 0.002;
     this.group.visible = on;
@@ -285,14 +299,25 @@ export class FinalDeathRentFx {
     this.shaft.visible = L.shaft > 0.002;
     this.haze.visible = this.shaft.visible;
     if (this.shaft.visible) {
-      _d.set(c.x - hx, c.y - hy, c.z - hz);
+      // Through the crystal while it hangs, then down onto the husk's
+      // hollow chest (`l`) once it has gone: the last ray.
+      const k = deathShaftOnHusk(t);
+      const rx = hx + (lx - hx) * k;
+      const ry = hy + (ly - hy) * k;
+      const rz = hz + (lz - hz) * k;
+      _d.set(c.x - rx, c.y - ry, c.z - rz);
       const toGap = _d.length();
       _d.multiplyScalar(1 / toGap);
-      const under = Math.max(0, hy - this.host.groundY(hx, hz)) / Math.max(0.2, _d.y);
-      this.layShaft(this.shaft, hx, hy, hz, under, toGap);
-      this.layShaft(this.haze, hx, hy, hz, under, toGap);
-      this.shaftMat.uniforms.uAlpha.value = 0.34 * L.shaft;
-      this.hazeMat.uniforms.uAlpha.value = 0.1 * L.shaft;
+      const under = Math.max(0, ry - this.host.groundY(rx, rz)) / Math.max(0.2, _d.y);
+      this.layShaft(this.shaft, rx, ry, rz, under, toGap);
+      this.layShaft(this.haze, rx, ry, rz, under, toGap);
+      const glow = deathShaftGlow(t);
+      // On the husk it narrows to a clean ray (its foot behind the chest).
+      this.shaftMat.uniforms.uFoot.value = SHAFT.foot + (SHAFT_ON_HUSK.foot - SHAFT.foot) * k;
+      this.shaftMat.uniforms.uTop.value = SHAFT.top + (SHAFT_ON_HUSK.top - SHAFT.top) * k;
+      this.shaftMat.uniforms.uAlpha.value = 0.34 * L.shaft * glow;
+      // Its haze thins as it settles on the husk: a clean ray, never a wash.
+      this.hazeMat.uniforms.uAlpha.value = 0.1 * L.shaft * (1 - 0.75 * k);
     }
     this.paintChunks(t, c, dt);
     this.rain(t, prev, c, L, dt);

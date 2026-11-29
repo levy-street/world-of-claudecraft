@@ -49,7 +49,7 @@ import { applyCameraViewSetting, applyCameraViewSettings } from './game/camera_v
 import { tickCameraZoomCeiling } from './game/camera_zoom_wiring';
 import { initCharselectWocMarket } from './game/charselect_woc_market_wiring';
 import { shouldRecoverOnComposerBlur } from './game/chat_keyboard_dismiss';
-import { createCinematicHold } from './game/cinematic_hold';
+import { cinematicHoldDeps, createCinematicHold } from './game/cinematic_hold';
 import {
   clickMoveBrokenByTeleport,
   clickMoveShouldWalk,
@@ -1911,16 +1911,9 @@ async function startGame(
   const arrivalCinematic = createArrivalCinematic();
   // A scripted cinematic's hold (game/cinematic_hold.ts: HUD hidden, input
   // held, the skip): stepped in the frame loop, read by the movement lock.
-  const cinematicHold = createCinematicHold({
-    win: window,
-    doc: document,
-    stopMoving: () => {
-      input.setAutorun(false);
-      input.clearClickMove();
-      mobileControls.syncAutorun(false);
-    },
-    touch: () => document.body.classList.contains('mobile-touch'),
-  });
+  const cinematicHold = createCinematicHold(
+    cinematicHoldDeps(input, (on) => mobileControls.syncAutorun(on)),
+  );
   hud.onIslandFirstArrival = () => {
     // Reduce motion is the EFFECTIVE flag (OS query OR in-game switch, the
     // spawn intro's contract below): a 4.5 s sweeping camera fall is exactly

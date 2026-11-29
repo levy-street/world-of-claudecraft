@@ -40,6 +40,13 @@ export interface ScriptedCinematicFrame {
   /** The subtitle's catalog key (null none) and its fade (0 to 1). */
   subtitle: string | null;
   subtitleAlpha: number;
+  /** A fade to black over the whole screen (0 clear, 1 black): the scene's
+   *  cut back to the chase camera happens under it. */
+  fade: number;
+  /** Where the player's own camera should turn as the scene cuts back
+   *  (radians, the chase camera's yaw; null keep it): published once the
+   *  scene has cut under its black. */
+  returnYaw: number | null;
 }
 
 const frame: ScriptedCinematicFrame = {
@@ -57,6 +64,8 @@ const frame: ScriptedCinematicFrame = {
   bars: 0,
   subtitle: null,
   subtitleAlpha: 0,
+  fade: 0,
+  returnYaw: null,
 };
 
 let skipped = -1;
@@ -93,6 +102,8 @@ export function releaseScriptedCinematic(who: string): void {
   frame.bars = 0;
   frame.subtitle = null;
   frame.subtitleAlpha = 0;
+  frame.fade = 0;
+  frame.returnYaw = null;
 }
 
 /** What plays this frame (read by the renderer's camera and the driver). */
@@ -109,6 +120,8 @@ export function skipScriptedCinematic(scene: number): void {
   frame.bars = 0;
   frame.subtitle = null;
   frame.subtitleAlpha = 0;
+  frame.fade = 0;
+  frame.returnYaw = null;
 }
 
 /** Was `scene` skipped by this viewer? */
@@ -126,4 +139,6 @@ export function resetScriptedCinematicForTest(): void {
   frame.bars = 0;
   frame.subtitle = null;
   frame.subtitleAlpha = 0;
+  frame.fade = 0;
+  frame.returnYaw = null;
 }

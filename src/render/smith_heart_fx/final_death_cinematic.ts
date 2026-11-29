@@ -22,6 +22,8 @@ import {
   type DeathCameraInput,
   type DeathCameraShot,
   deathCamera,
+  deathFade,
+  deathReturnYaw,
   deathSubtitle,
 } from './final_death_camera_core';
 import { DEATH_END } from './final_death_core';
@@ -111,6 +113,8 @@ export class FinalDeathCinematic {
     f.fov = s.fov;
     f.weight = s.weight;
     f.bars = s.bars;
+    f.fade = deathFade(t);
+    f.returnYaw = deathReturnYaw(t, this.input.viewer, this.input.foot);
     const sub = deathSubtitle(t);
     f.subtitle = sub.key;
     f.subtitleAlpha = sub.alpha;
