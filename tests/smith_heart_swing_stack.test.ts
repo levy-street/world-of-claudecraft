@@ -20,7 +20,7 @@ import {
 import { landWeight } from '../src/sim/encounters/smith_heart/council_wrath';
 import { QUENCH_DIFFICULTY } from '../src/sim/encounters/smith_heart/quench_ids';
 import { addSwingStack, swingStacks } from '../src/sim/encounters/smith_heart/swing_stack';
-import { type Aura, type Entity, mobArmorReduction } from '../src/sim/types';
+import { type Aura, type Entity, mobArmorReduction, type SimEvent } from '../src/sim/types';
 import { councilFight, hitsOf } from './helpers/council_fight';
 
 function pulledCouncil() {
@@ -156,6 +156,41 @@ describe('addSwingStack', () => {
     expect(a.remaining).toBe(25);
     expect(a.sourceId).toBe(singer.id);
     expect(swingStacks(tank, 'none')).toBe(0);
+  });
+
+  it("a re-stack emits applyAura's refresh event: stacks, source and the refresh mark", () => {
+    const { f, g, tank } = pulledCouncil();
+    const spec = {
+      id: 'test_swing_stack',
+      name: 'Test Stack',
+      step: 0.4,
+      seconds: 25,
+      school: 'physical' as const,
+      value3: 4,
+    };
+    addSwingStack(f.sim.ctx, tank, g, spec);
+    const seen: SimEvent[] = [];
+    const emit = f.sim.ctx.emit;
+    f.sim.ctx.emit = (e: SimEvent) => {
+      seen.push(e);
+      emit(e);
+    };
+    try {
+      addSwingStack(f.sim.ctx, tank, g, spec);
+    } finally {
+      f.sim.ctx.emit = emit;
+    }
+    const ev = seen.filter((e) => e.type === 'aura' && e.targetId === tank.id);
+    expect(ev).toHaveLength(1);
+    expect(ev[0]).toMatchObject({
+      type: 'aura',
+      name: 'Test Stack',
+      gained: true,
+      sourceId: g.id,
+      abilityId: 'test_swing_stack',
+      stacks: 2,
+      refresh: true,
+    });
   });
 });
 

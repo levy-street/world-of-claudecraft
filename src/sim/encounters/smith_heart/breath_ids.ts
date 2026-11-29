@@ -116,12 +116,14 @@ export const BREATH_AURAS = {
    *  still air, or waking with the scene's clock in `remaining` and
    *  `duration`). */
   intro: 'heart_breath_intro',
-  /** Wind-Battered (breath_blow.ts): Bellows Blow's stacks on the tank
-   *  (`stacks`; `value` the next blow's throw in yards, `value2` 1 when that
-   *  throw is the ruinous one, `value3` the tier's swap count). */
+  /** Wind-Battered (breath_blow.ts): Bellows Blow's stacks on the tank, no
+   *  limit (`stacks`; `value` the raise to the guardian's own auto-attacks on
+   *  it, a `swing_vuln`; `value2` the next blow's throw in yards; `value3` the
+   *  tier's swap count). */
   battered: 'heart_breath_wind_battered',
   /** Thunder-Laden (breath_blow.ts): Thunder Lash's stacks on the tank
-   *  (`stacks`; `value` the magic damage taken, a `spellvuln`; `value2` the
+   *  (`stacks`, no limit; `value` the raise to the guardian's own
+   *  auto-attacks on it, a `swing_vuln`; `value2` the
    *  tier's `thunderDraw`, from which every Leaping Bolt leaps to them too;
    *  `value3` the tier's swap count). */
   thunderLaden: 'heart_breath_thunder_laden',

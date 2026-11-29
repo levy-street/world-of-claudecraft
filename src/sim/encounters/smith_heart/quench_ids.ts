@@ -83,7 +83,8 @@ export const QUENCH_AURAS = {
   /** Living Rime's slow on its carrier (`value` the speed multiplier). */
   rimeSlow: 'heart_quench_rime_slow',
   /** Rime-Tempered (quench_temper.ts): Tempering Strike's stacks on the tank
-   *  (`stacks`; `value` the magic damage taken, a `spellvuln`; `value2` the
+   *  (`stacks`, no limit; `value` the raise to the guardian's own
+   *  auto-attacks on it, a `swing_vuln`; `value2` the
    *  tier's `temperCold`, `value3` its swap count). Each stack holds the
    *  tank's cold at least `temperCold` a stack. */
   tempered: 'heart_quench_tempered',
