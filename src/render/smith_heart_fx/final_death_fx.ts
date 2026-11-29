@@ -15,7 +15,8 @@
 //    husk), the crystal's heartbeat sparks while it hangs, the launch's
 //    ring, its comet tail (the arrival's beam core program on a tapered
 //    cylinder) and sparks up into the north, the sky's flare;
-//  - the portal's opening flash and ring;
+//  - no portal: the way out stays shut until the scene hands back (the
+//    room's own exit, heart_portal_core.ts heartExitSinceShown);
 //  - the scene's sounds on their beats (existing samples).
 // Cosmetic layers thin on the low tier (the particles, the debris share, the
 // tail's soft halo and the sky's wide flare, `DEATH_SECONDARY_LAYERS`) and
@@ -46,7 +47,6 @@ import {
   DEATH_LAST_SMOKE,
   DEATH_LAUNCH,
   DEATH_OUT_ORDER,
-  DEATH_PORTAL,
   DEATH_SHAKES,
   DEATH_SOUNDS,
   DEATH_TEAR,
@@ -113,7 +113,6 @@ const ASH: readonly [number, number, number] = [0.46, 0.44, 0.42];
 const FLAKE: readonly [number, number, number] = [0.2, 0.19, 0.18];
 const FLAKE_HOT: readonly [number, number, number] = [0.9, 0.3, 0.08];
 const SMOKE: readonly [number, number, number] = [0.3, 0.29, 0.28];
-const PORTAL_BLUE: readonly [number, number, number] = [0.7, 0.88, 1];
 const UP = new THREE.Vector3(0, 1, 0);
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -677,27 +676,6 @@ export class FinalDeathFx {
     }
     if (deathBeatCrossed(prev, t, DEATH_GONE - 0.15)) {
       h.flash(f.crystalX, f.crystalY, f.crystalZ, 120 * rm, 1.4, 0xfff4dc);
-    }
-    if (deathBeatCrossed(prev, t, DEATH_PORTAL)) {
-      // The way out opens: its flash, a ring on the floor, sparks.
-      h.flash(f.portalX, f.portalY + 3, f.portalZ, 22 * rm, 0.8, 0xbfe6ff);
-      h.flash(f.portalX, f.portalY + 2, f.portalZ, 12 * rm, 1.4, 0xffffff);
-      P.shockRing(f.portalX, f.portalZ, 0xa8dcff, 10, 0.9, {
-        wake: 0.2,
-        crest: 0.08,
-        strength: 0.8,
-      });
-      P.puff(f.portalX, f.portalY + 1.5, f.portalZ, Math.round(40 * h.density) + 8, {
-        speed: 4,
-        up: 5,
-        life: 1.6,
-        size: [0.8, 0.12],
-        color: PORTAL_BLUE,
-        alpha: 1,
-        pool: 'glow',
-        radius: 1.6,
-        drag: 0.9,
-      });
     }
   }
 

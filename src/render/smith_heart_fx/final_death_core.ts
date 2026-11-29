@@ -94,10 +94,13 @@ export const DEATH_LAUNCH = 19.6;
 export const DEATH_GONE = DEATH_LAUNCH + 1.5;
 /** The camera is back with the raid. */
 export const DEATH_RETURN = 21.4;
-/** The exit portal opens. */
-export const DEATH_PORTAL = 22.4;
 /** The scene is over (the camera handed back; a later sight: the husk). */
 export const DEATH_END = 26;
+/** The way out's sound, a breath before the scene hands back: the exit
+ *  itself is never shown in the scene (the room keeps it shut while a
+ *  cinematic plays, heart_portal_core.ts heartExitSinceShown) and whirls
+ *  open as the chase camera returns. */
+export const DEATH_PORTAL = DEATH_END - 0.25;
 
 /** Kept for the readers of the old beat (the room's dark, the loot coffer):
  *  the moment the heart leaves the mountain. */

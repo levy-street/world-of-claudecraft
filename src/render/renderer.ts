@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { CAM_PITCH_UP } from '../game/input';
 import { NumberSampleRing } from '../game/sample_ring';
 import { coerceFxTier, nameplateIntervalSec, nameplatePixelRatio } from '../game/ui_tier_knobs';
-import { supportHeightAt } from '../sim/colliders';
 import {
   emptyPriestMarkerState,
   priestMarkerStateForAuras,
@@ -269,6 +268,7 @@ import {
   resetChosenCadenceForRenderer,
 } from './chosen_cadence';
 import { fogFarForBuiltGround, groundViewConeHalfAngle } from './chunk_residency_core';
+import { applyCinematicCast } from './cinematic_cast_core';
 import { buildCityClutter, type CityClutterView } from './city_clutter';
 import { CLICK_MARKER_LIFETIME } from './click_marker';
 import { buildCliffScree, type CliffScreeView } from './cliff_scree';
@@ -11162,25 +11162,12 @@ export class Renderer {
       this.selectionReticle.hide();
     }
     const playerView = this.views.get(p.id);
-    if (playerView && !p.dead && this.playerAuraRings.hasVisibleRings()) {
-      const px = playerView.group.position.x;
-      const pz = playerView.group.position.z;
-      const seed = this.sim.cfg.seed;
-      const supportY = supportHeightAt(seed, px, pz, 0.5, playerView.group.position.y + 0.01);
-      const baseY = Math.max(groundHeight(px, pz, seed), supportY);
-      this.playerAuraRings.update(
-        true,
-        px,
-        pz,
-        baseY,
-        seed,
-        supportY,
-        this.time,
-        this.reducedMotion(),
-      );
-    } else {
-      this.playerAuraRings.update(false, 0, 0, 0, this.sim.cfg.seed, 0, this.time);
-    }
+    this.playerAuraRings.followView(
+      playerView && !p.dead ? playerView.group : null,
+      this.sim.cfg.seed,
+      this.time,
+      this.reducedMotion(),
+    );
     this.groundFeedback.updateClickMarkers(dt);
     this.groundFeedback.updateAoeRings(dt);
     this.recklessSkulls.update(dt);
@@ -11207,6 +11194,13 @@ export class Renderer {
         this.groundSample,
       );
     }
+    // A scripted cinematic's frame: the world and its subject only (cinematic_cast_core.ts).
+    applyCinematicCast(this.views, (id) => this.sim.entities.get(id), [
+      this.selectionReticle.group,
+      this.playerAuraRings.group,
+      this.worldMarkers.group,
+      this.pings.group,
+    ]);
     phaseStart = this.markRendererPhase(framePhaseMs, 'entities', phaseStart);
 
     // Corpse beacon (corpse_beacon.ts), built on the first ghost run.

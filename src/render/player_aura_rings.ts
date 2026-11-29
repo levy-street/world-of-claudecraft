@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { supportHeightAt } from '../sim/colliders';
 import { groundHeight } from '../sim/world';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import {
@@ -258,6 +259,25 @@ export class PlayerAuraRings {
       if (view.visible) return true;
     }
     return false;
+  }
+
+  /** Follow the local player's view (`group`, null while it is dead or
+   *  unbuilt): the rings draped on the floor or ledge it stands on. */
+  followView(
+    group: THREE.Object3D | null,
+    seed: number,
+    time: number,
+    reducedMotion: boolean,
+  ): void {
+    if (!group || !this.hasVisibleRings()) {
+      this.update(false, 0, 0, 0, seed, 0, time);
+      return;
+    }
+    const px = group.position.x;
+    const pz = group.position.z;
+    const supportY = supportHeightAt(seed, px, pz, 0.5, group.position.y + 0.01);
+    const baseY = Math.max(groundHeight(px, pz, seed), supportY);
+    this.update(true, px, pz, baseY, seed, supportY, time, reducedMotion);
   }
 
   update(

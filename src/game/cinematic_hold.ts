@@ -1,7 +1,11 @@
 // The client's half of a scripted cinematic (the scene and its shot are the
 // owning effect's, published through src/render/scripted_cinematic_core.ts;
 // the first is the Masterless Strength's death): while a scene plays for this
-// viewer the HUD, the nameplates and the touch controls are hidden, the
+// viewer every page layer but the world's canvas and the scene's own overlay
+// is hidden (the HUD, unit and raid frames, nameplates, floating combat text,
+// chat bubbles, toasts, roll windows, touch controls: `CINEMATIC_HOLD_CLASS`
+// on the body, src/styles/hud.css; the world's own player models, pets and
+// the exit portal are src/render/cinematic_cast_core.ts's), the
 // letterbox and the subtitle are drawn (src/ui/cinematic_overlay.ts), and the
 // player's input is held: every key, click, tap and wheel is swallowed, and
 // main.ts suspends movement and the gamepad's actions on `holding()`. Only
@@ -70,8 +74,9 @@ const SWALLOWED = [
   'touchstart',
 ] as const;
 
-/** The HUD layers hidden while a scene plays. */
-const HIDDEN_LAYERS = ['ui', 'nameplates', 'mobile-controls'] as const;
+/** The class the body wears while a scene plays: the stylesheet hides every
+ *  body layer but the world's canvas and the scene's overlay (hud.css). */
+export const CINEMATIC_HOLD_CLASS = 'cinematic-hold';
 
 export interface CinematicHoldDeps {
   win: Window;
@@ -97,7 +102,6 @@ export function createCinematicHold(deps: CinematicHoldDeps): CinematicHold {
   const taps: number[] = [];
   let padWasDown = true;
   let now = 0;
-  const saved = new Map<string, string>();
   const view = cinematicOverlayView({ bars: 0, subtitle: null, subtitleAlpha: 0 }, false, false);
   const skip = (): void => {
     skipScriptedCinematic(scriptedCinematic().scene);
@@ -129,12 +133,7 @@ export function createCinematicHold(deps: CinematicHoldDeps): CinematicHold {
     // A skip button already held (a pad's B mid-fight) waits for its release.
     padWasDown = true;
     deps.stopMoving();
-    for (const id of HIDDEN_LAYERS) {
-      const el = doc.getElementById(id);
-      if (!el) continue;
-      saved.set(id, el.style.display);
-      el.style.display = 'none';
-    }
+    doc.body.classList.add(CINEMATIC_HOLD_CLASS);
     for (const type of SWALLOWED) win.addEventListener(type, swallow, true);
     overlay ??= new CinematicOverlay(doc);
   };
@@ -142,11 +141,7 @@ export function createCinematicHold(deps: CinematicHoldDeps): CinematicHold {
     if (!holding) return;
     holding = false;
     for (const type of SWALLOWED) win.removeEventListener(type, swallow, true);
-    for (const [id, display] of saved) {
-      const el = doc.getElementById(id);
-      if (el) el.style.display = display;
-    }
-    saved.clear();
+    doc.body.classList.remove(CINEMATIC_HOLD_CLASS);
     overlay?.hide();
   }
   return {

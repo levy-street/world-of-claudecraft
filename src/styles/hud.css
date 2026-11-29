@@ -18905,6 +18905,12 @@
   .cinematic-overlay[hidden] {
     display: none;
   }
+  /* While a scene plays (src/game/cinematic_hold.ts) the frame is the world
+     and its subject only: every other body layer (HUD, unit and raid frames,
+     nameplates, floating combat text, toasts, roll windows) is hidden. */
+  body.cinematic-hold > :not(#game-canvas):not(.cinematic-overlay) {
+    display: none !important;
+  }
   .cinematic-bar {
     position: absolute;
     left: 0;

@@ -1076,7 +1076,10 @@ const MONOLITHS: MonolithRow[] = [
     // Keep the release branch ceiling ratcheted down by the same eight lines.
     // LOWERED to 12188: the editor's free camera moved into src/render/scripted_camera.ts
     // beside the scripted cinematic's shot. wc -l.
-    ceiling: 12188,
+    // LOWERED to 12182: the player aura rings' floor-follow moved into
+    // src/render/player_aura_rings.ts (followView), paying for the cinematic
+    // cast pass (src/render/cinematic_cast_core.ts) with lines to spare. wc -l.
+    ceiling: 12182,
     seam: 'a new src/render/<thing>.ts module the renderer calls (src/render/CLAUDE.md)',
   },
   {

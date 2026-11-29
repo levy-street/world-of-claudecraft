@@ -2,13 +2,16 @@
 // A scripted cinematic's hold on the client (src/game/cinematic_hold.ts over
 // src/render/scripted_cinematic_core.ts, drawn by src/ui/cinematic_overlay.ts;
 // the first scene is the Masterless Strength's death,
-// tests/smith_heart_death_cinematic.test.ts): while a scene plays the HUD,
-// the nameplates and the touch controls are hidden and every gameplay input
+// tests/smith_heart_death_cinematic.test.ts): while a scene plays every
+// page layer but the world's canvas and the scene's overlay is hidden (the
+// body's CINEMATIC_HOLD_CLASS and its hud.css rule) and every gameplay input
 // is swallowed; Escape, a burst of four taps, or a pad's B or Start (on its
 // press) skips the scene for this viewer; its end gives the HUD back.
 
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  CINEMATIC_HOLD_CLASS,
   cinematicHoldStep,
   createCinematicHold,
   isCinematicSkipKey,
@@ -23,7 +26,11 @@ import {
   scriptedSceneSkipped,
 } from '../src/render/scripted_cinematic_core';
 import { FINAL_LINES } from '../src/sim/encounters/smith_heart/final_voice';
-import { cinematicOverlayView, cinematicSkipHint } from '../src/ui/cinematic_overlay';
+import {
+  CINEMATIC_HINT_SECONDS,
+  cinematicOverlayView,
+  cinematicSkipHint,
+} from '../src/ui/cinematic_overlay';
 
 const P = 'hudChrome.finalBoss.say.';
 
@@ -40,6 +47,17 @@ describe('the overlay view', () => {
     const v = cinematicOverlayView({ bars: 3, subtitle: null, subtitleAlpha: 1 }, false, false);
     expect(v.bars).toBe(1);
     expect(v.subtitleAlpha).toBe(0);
+  });
+
+  it('shows the skip hint as the scene opens, then leaves the frame to the film', () => {
+    const at = (t: number) =>
+      cinematicOverlayView({ bars: 1, subtitle: null, subtitleAlpha: 0, t }, false, false)
+        .hintAlpha;
+    expect(at(1)).toBe(1);
+    expect(at(CINEMATIC_HINT_SECONDS + 0.3)).toBeGreaterThan(0);
+    expect(at(CINEMATIC_HINT_SECONDS + 0.3)).toBeLessThan(1);
+    expect(at(CINEMATIC_HINT_SECONDS + 1)).toBe(0);
+    expect(at(20)).toBe(0);
   });
 });
 
@@ -83,8 +101,7 @@ describe('the hold and the skip', () => {
     p.hold.tick(1);
     expect(p.hold.holding()).toBe(true);
     expect(p.stops()).toBe(1);
-    expect(document.getElementById('ui')?.style.display).toBe('none');
-    expect(document.getElementById('mobile-controls')?.style.display).toBe('none');
+    expect(document.body.classList.contains(CINEMATIC_HOLD_CLASS)).toBe(true);
     const overlay = document.querySelector('.cinematic-overlay') as HTMLElement;
     expect(overlay.hidden).toBe(false);
     expect(document.querySelector('.cinematic-subtitle')?.textContent).toBe(FINAL_LINES.death);
@@ -102,7 +119,7 @@ describe('the hold and the skip', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(p.hold.holding()).toBe(false);
     expect(scriptedSceneSkipped(scene)).toBe(true);
-    expect(document.getElementById('ui')?.style.display).toBe('');
+    expect(document.body.classList.contains(CINEMATIC_HOLD_CLASS)).toBe(false);
     expect(overlay.hidden).toBe(true);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
     expect(reached).toBe(1);
@@ -147,7 +164,33 @@ describe('the hold and the skip', () => {
     releaseScriptedCinematic('test');
     p.hold.tick(1.1);
     expect(p.hold.holding()).toBe(false);
-    expect(document.getElementById('ui')?.style.display).toBe('');
+    expect(document.body.classList.contains(CINEMATIC_HOLD_CLASS)).toBe(false);
     p.hold.dispose();
+  });
+});
+
+describe("the hold's stylesheet rule", () => {
+  // Every body layer (the HUD, unit and raid frames, nameplates, floating
+  // combat text, chat bubbles, toasts, a loot roll window appended to the
+  // body) is hidden; only the world's canvas and the scene's own overlay stay.
+  const css = readFileSync('src/styles/hud.css', 'utf8');
+  it('hides every body child but the canvas and the overlay, over inline styles', () => {
+    const flat = css.replace(/\s+/g, ' ');
+    expect(flat).toContain(
+      `body.${CINEMATIC_HOLD_CLASS} > :not(#game-canvas):not(.cinematic-overlay) { display: none !important; }`,
+    );
+  });
+
+  it('matches every page layer but the two it spares', () => {
+    document.body.innerHTML =
+      '<canvas id="game-canvas"></canvas><div id="ui"></div><div id="nameplates"></div>' +
+      '<div class="loot-roll"></div><div class="cinematic-overlay"></div>';
+    document.body.classList.add(CINEMATIC_HOLD_CLASS);
+    const hidden = Array.from(
+      document.querySelectorAll(
+        `body.${CINEMATIC_HOLD_CLASS} > :not(#game-canvas):not(.cinematic-overlay)`,
+      ),
+    ).map((e) => e.id || e.className);
+    expect(hidden).toEqual(['ui', 'nameplates', 'loot-roll']);
   });
 });

@@ -17,9 +17,16 @@ export interface CinematicOverlayView {
   /** The subtitle's catalog key (null none) and its fade. */
   subtitle: string | null;
   subtitleAlpha: number;
-  /** The skip hint's catalog key. */
+  /** The skip hint's catalog key, and its fade: shown as the scene opens,
+   *  gone after `CINEMATIC_HINT_SECONDS` so the frame is the film's alone
+   *  (the skip still works throughout). */
   hint: TranslationKey;
+  hintAlpha: number;
 }
+
+/** How long the skip hint shows as a scene opens (seconds), and its fade. */
+export const CINEMATIC_HINT_SECONDS = 3;
+const HINT_FADE = 0.6;
 
 /** The hint for the input in use: a gamepad's when one is connected, the
  *  touch screen's on a touch device, else the keyboard's. */
@@ -30,7 +37,7 @@ export function cinematicSkipHint(touch: boolean, pad: boolean): TranslationKey 
 
 /** The overlay's view of a frame of the scene. */
 export function cinematicOverlayView(
-  frame: { bars: number; subtitle: string | null; subtitleAlpha: number },
+  frame: { bars: number; subtitle: string | null; subtitleAlpha: number; t?: number },
   touch: boolean,
   pad: boolean,
   out: CinematicOverlayView = {
@@ -38,12 +45,16 @@ export function cinematicOverlayView(
     subtitle: null,
     subtitleAlpha: 0,
     hint: 'hudChrome.cinematic.skipKey',
+    hintAlpha: 0,
   },
 ): CinematicOverlayView {
   out.bars = Math.max(0, Math.min(1, frame.bars));
   out.subtitle = frame.subtitle;
   out.subtitleAlpha = frame.subtitle ? Math.max(0, Math.min(1, frame.subtitleAlpha)) : 0;
   out.hint = cinematicSkipHint(touch, pad);
+  const since = frame.t ?? 0;
+  const fade = Math.max(0, Math.min(1, (since - CINEMATIC_HINT_SECONDS) / HINT_FADE));
+  out.hintAlpha = out.bars * (1 - fade);
   return out;
 }
 
@@ -58,6 +69,7 @@ export class CinematicOverlay {
   private shownKey: string | null = '';
   private shownAlpha = -1;
   private shownHint = '';
+  private shownHintAlpha = -1;
   private shown = false;
 
   constructor(doc: Document) {
@@ -89,7 +101,11 @@ export class CinematicOverlay {
       this.shownBars = bars;
       this.top.style.transform = `scaleY(${bars})`;
       this.bottom.style.transform = `scaleY(${bars})`;
-      this.hint.style.opacity = String(bars);
+    }
+    const hintAlpha = Math.round(v.hintAlpha * 100) / 100;
+    if (hintAlpha !== this.shownHintAlpha) {
+      this.shownHintAlpha = hintAlpha;
+      this.hint.style.opacity = String(hintAlpha);
     }
     if (v.subtitle !== this.shownKey) {
       this.shownKey = v.subtitle;
@@ -114,6 +130,7 @@ export class CinematicOverlay {
     this.shownBars = -1;
     this.shownKey = '';
     this.shownAlpha = -1;
+    this.shownHintAlpha = -1;
   }
 
   dispose(): void {
