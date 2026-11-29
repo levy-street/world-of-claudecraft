@@ -132,6 +132,9 @@ describe('isAuraDebuff: the allowlist classification (lifted into the core)', ()
         'stun',
         'sun_verdict',
         'sunder',
+        // The Smith's Heart swap stacks (swing_stack.ts): a raise to the laying
+        // boss's own auto-attacks on the carrier.
+        'swing_vuln',
         'tongues',
         'vuln_source',
         'vulnerability',
