@@ -63,7 +63,14 @@ export function respondToResurrection(ctx: SimContext, accept: boolean, pid?: nu
   if (!accept || ctx.time >= offer.expiresAt || !r.e.dead) return;
   const arrivalAnchor = resurrectionArrivalAnchor(ctx, offer, r.e);
   const destination = arrivalAnchor?.pos ?? offer.fallbackDestination;
+  const from = { ...r.e.pos };
   revivePlayerAt(ctx, r.e.id, destination, offer.hpFrac);
+  // The accept teleports the body (a released ghost stands at the graveyard, or
+  // has walked onto a rift floor its corpse is not on), and the online client
+  // mirrors its rift floor from riftState alone: send the floor transition, or
+  // a ghost raised back onto a floor stands there with no floor and no movement
+  // prediction (src/game/self_motion_gate.ts). Same floor at both ends: nothing.
+  ctx.emitRiftDeparture(r.e.id, from, r.e.pos);
   if (arrivalAnchor) inheritArrivalAnchorControl(ctx, arrivalAnchor, r.e);
 }
 
