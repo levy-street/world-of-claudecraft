@@ -470,6 +470,7 @@ export async function buildSmithHeartInterior(
         hop,
         hopSide,
         heartExitSinceShown(view.exitSince, scene, now - sceneSeenAt),
+        scene,
       );
       portals.wash(hop.flash, local);
       gates.update();

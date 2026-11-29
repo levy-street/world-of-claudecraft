@@ -268,7 +268,7 @@ import {
   resetChosenCadenceForRenderer,
 } from './chosen_cadence';
 import { fogFarForBuiltGround, groundViewConeHalfAngle } from './chunk_residency_core';
-import { applyCinematicCast } from './cinematic_cast_core';
+import { applyCinematicCast, cinematicHidesNow } from './cinematic_cast_core';
 import { buildCityClutter, type CityClutterView } from './city_clutter';
 import { CLICK_MARKER_LIFETIME } from './click_marker';
 import { buildCliffScree, type CliffScreeView } from './cliff_scree';
@@ -10563,7 +10563,7 @@ export class Renderer {
             blobBaseRadius(active.height, v.liveScale),
             d2,
             BLOB_SHADOW_RANGE_SQ,
-            v.group.visible && active.root.visible && charOnScreen,
+            v.group.visible && active.root.visible && charOnScreen && !cinematicHidesNow(e),
           ),
         );
       }

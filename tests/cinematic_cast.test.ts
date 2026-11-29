@@ -11,6 +11,7 @@ import {
   applyCinematicCast,
   type CinematicCastEntity,
   cinematicHidesEntity,
+  cinematicHidesNow,
 } from '../src/render/cinematic_cast_core';
 import {
   beginScriptedScene,
@@ -101,8 +102,24 @@ describe("the Heart's own exit portal (its funnel and light column)", () => {
   it('is wired into the room so the scene can never show it', () => {
     const src = readFileSync('src/render/smith_heart/heart_interior.ts', 'utf8');
     expect(src).toMatch(
-      /portals\.update\(\s*stage,\s*hop,\s*hopSide,\s*heartExitSinceShown\(view\.exitSince, scene, now - sceneSeenAt\),?\s*\)/,
+      /portals\.update\(\s*stage,\s*hop,\s*hopSide,\s*heartExitSinceShown\(view\.exitSince, scene, now - sceneSeenAt\),\s*scene,?\s*\)/,
     );
     expect(src).toContain('const scene = scriptedCinematic().active;');
+  });
+});
+
+describe('residue outside the view groups', () => {
+  it("drops a hidden player's floor contact blob while a scene plays (every tier)", () => {
+    expect(cinematicHidesNow(raider)).toBe(false);
+    claimScriptedCinematic('test', beginScriptedScene());
+    expect(cinematicHidesNow(raider)).toBe(true);
+    expect(cinematicHidesNow(pet)).toBe(true);
+    expect(cinematicHidesNow(boss)).toBe(false);
+    // The renderer's blob for each body is planned visible only when the
+    // body is drawn and the scene does not hide it.
+    const src = readFileSync('src/render/renderer.ts', 'utf8');
+    expect(src).toContain(
+      'v.group.visible && active.root.visible && charOnScreen && !cinematicHidesNow(e),',
+    );
   });
 });

@@ -30,6 +30,13 @@ export function cinematicHidesEntity(e: CinematicCastEntity): boolean {
   return e.kind === 'object' && e.templateId === 'dungeon_exit';
 }
 
+/** Is `e` kept out of the frame right now (a scene is playing)? For the
+ *  renderer's per-entity draws that sit outside the entity's own view group
+ *  (its floor contact blob). */
+export function cinematicHidesNow(e: CinematicCastEntity): boolean {
+  return scriptedCinematic().active && cinematicHidesEntity(e);
+}
+
 /** Hide the cast (`views` the renderer's entity views, `extras` its
  *  player-facing overlay groups) while a scene plays. Returns how many views
  *  it hid (0 when no scene plays). */

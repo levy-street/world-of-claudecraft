@@ -149,6 +149,9 @@ export interface HeartPortals {
     hop: HeartHopStage,
     hopSide: 'heart' | 'ring' | null,
     exitSince?: number,
+    /** A scripted cinematic plays here: no portal of the Heart is drawn
+     *  (the way in and the way out both stay out of the scene's frame). */
+    sceneActive?: boolean,
   ): void;
   /** Place the view wash at the camera (instance-local) at `k` (0 to 1). */
   wash(k: number, camera: { x: number; y: number; z: number }): void;
@@ -226,6 +229,7 @@ export function buildHeartPortals(
 
   // ---- the Heart's return portal (always open) ---------------------------------------
   const retY = ground(HEART_RETURN_PORTAL.x, HEART_RETURN_PORTAL.z);
+  const retFrom = group.children.length;
   const ret = portalRig(
     group,
     'return',
@@ -237,6 +241,7 @@ export function buildHeartPortals(
   ret.vortex.uniforms.uSpin.value = -1.2;
   ret.funnel.uniforms.uK.value = 0.85;
   ret.motes.uniforms.uK.value = 1;
+  const retMeshes = group.children.slice(retFrom);
 
   // ---- the Heart's exit portal (open once the final boss falls) ---------------------
   const exitY = ground(HEART_EXIT_PORTAL.x, HEART_EXIT_PORTAL.z);
@@ -286,9 +291,14 @@ export function buildHeartPortals(
   let lastRing = -1;
   let lastHop = -1;
   let lastExit = -1;
+  let lastScene = false;
   return {
     group,
-    update(portal, hop, hopSide, exitSince = -1) {
+    update(portal, hop, hopSide, exitSince = -1, sceneActive = false) {
+      if (sceneActive !== lastScene) {
+        lastScene = sceneActive;
+        for (const m of retMeshes) m.visible = !sceneActive;
+      }
       // The way out whirls open once the final boss has fallen.
       const ex = Math.round(heartExitOpen(exitSince) * 100) / 100;
       if (ex !== lastExit) {
