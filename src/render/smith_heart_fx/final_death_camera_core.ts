@@ -151,8 +151,9 @@ export interface DeathCameraShot {
 }
 
 /** No camera stands further than this from the room's centre (yards,
- *  across the floor): the chasm's open air (no rock within 88 yd). */
-export const DEATH_CAMERA_AIR = 82;
+ *  across the floor): over the platform (its rim at 60 yd), never out among
+ *  the boulders and cliffs round the chasm's edge, wherever the body fell. */
+export const DEATH_CAMERA_AIR = 58;
 
 /** The framings, in the body's drawn heights (`S`) where they scale with it
  *  and in yards where they are the room's (the veins, the breach's far
@@ -199,7 +200,7 @@ export const DEATH_FRAMES = {
  *  the first clear of the Heart's roots wins (fixed, so the same death
  *  always frames the same way). */
 export const DEATH_ROOT_SWINGS: readonly number[] = [
-  0, -0.2, 0.2, -0.4, 0.4, -0.6, 0.6, -0.8, 0.8, -1.0, 1.0,
+  0, -0.2, 0.2, -0.4, 0.4, -0.6, 0.6, -0.8, 0.8, -1.0, 1.0, -1.2, 1.2, -1.4, 1.4,
 ];
 /** A root's drawn radius (yards), the husk's half-width (a share of its
  *  height) and the margin kept between their silhouettes (radians). */
