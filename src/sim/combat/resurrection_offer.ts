@@ -3,12 +3,12 @@
 // through SimContext, while this module owns every mutation and the expiry sweep.
 
 import { isRiftPos } from '../data';
-import { riftRegionAt } from '../rift_regions';
+import { riftMemberFloorAt } from '../rift/member_floor';
 import type { SimContext } from '../sim_context';
 import { revivePlayerAt } from '../spirit';
 import type { Aura, Entity, PendingResurrection, Vec3 } from '../types';
 import { isUnbreakableControlAura } from './cc';
-import { resurrectionReachError } from './resurrection_reach';
+import { resurrectionBodyPos, resurrectionReachError } from './resurrection_reach';
 
 export const RESURRECTION_OFFER_SECONDS = 30;
 
@@ -40,9 +40,8 @@ export function offerResurrection(
 // instance door and walk inside during the offer window, and the accept would
 // teleport a lockout-barred player past the door gate (instances/dungeons.ts
 // owns that gate; the fallback is where the offer was cast, which the cast
-// already proved reachable from the body). THE one arrival-destination rule:
-// the accept below and the Nythraxis transition-stun prediction
-// (encounters/nythraxis.ts) must both derive it from here, never re-inline it.
+// already proved reachable from the body). The anchor feeds
+// resurrectionDestination below, the one arrival-destination rule.
 export function resurrectionArrivalAnchor(
   ctx: SimContext,
   offer: PendingResurrection,
@@ -64,11 +63,7 @@ export function respondToResurrection(ctx: SimContext, accept: boolean, pid?: nu
   ctx.pendingResurrections.delete(r.e.id);
   if (!accept || ctx.time >= offer.expiresAt || !r.e.dead) return;
   const arrivalAnchor = resurrectionArrivalAnchor(ctx, offer, r.e);
-  const destination = resurrectionLanding(
-    ctx,
-    arrivalAnchor?.pos ?? offer.fallbackDestination,
-    r.e.corpsePos ?? r.e.pos,
-  );
+  const destination = resurrectionDestination(ctx, offer, r.e, arrivalAnchor);
   if (!destination) return;
   const from = { ...r.e.pos };
   revivePlayerAt(ctx, r.e.id, destination, offer.hpFrac);
@@ -78,23 +73,42 @@ export function respondToResurrection(ctx: SimContext, accept: boolean, pid?: nu
   // a ghost raised back onto a floor stands there with no floor and no movement
   // prediction (src/game/self_motion_gate.ts). Same floor at both ends: nothing.
   ctx.emitRiftDeparture(r.e.id, from, r.e.pos);
-  if (arrivalAnchor) inheritArrivalAnchorControl(ctx, arrivalAnchor, r.e);
+  // Only a body that actually arrives at the anchor shares its encounter control.
+  if (arrivalAnchor && destination === arrivalAnchor.pos) {
+    inheritArrivalAnchorControl(ctx, arrivalAnchor, r.e);
+  }
 }
 
-// Where an accepted rez may set the body down. The cast spot (the offer's fallback)
-// can be a rift floor descendRift has since torn down: in the rift band but on no
-// live floor (no collision, no riftState, nothing to stand on). The body is then
-// the landing, since the descent carried the corpse to the new floor's entry; a
-// body on a dead floor too (a run torn down without a descent) has no live ground,
-// so the accept is refused (null) and the player keeps the release. Outside the
-// rift band every spot is live ground, so this never changes a non-rift rez.
-function resurrectionLanding(ctx: SimContext, destination: Vec3, body: Vec3): Vec3 | null {
-  if (onLiveGround(ctx, destination)) return destination;
-  return onLiveGround(ctx, body) ? body : null;
+/**
+ * THE one arrival-destination rule, where accepting `offer` will set `dead` down, or
+ * null when the accept will raise nobody. The accept above and the Nythraxis
+ * transition-stun prediction (encounters/nythraxis.ts) must both derive it from
+ * here, never re-inline it.
+ *
+ * The live in-reach caster, else the cast spot. Either can stand in the rift band on
+ * ground that is no longer the player's run: a floor descendRift tore down (no
+ * collision, no riftState, nothing to stand on), or a freed slot another party has
+ * since reused (their private floor). The body is then the landing, since a descent
+ * carries the corpse to the new floor's entry. A body off the player's run too is
+ * fail-closed: refused (null), and the player keeps the release. Every reachable
+ * teardown moves member corpses off the floor first, so that arm is a safety net.
+ * Outside the rift band every spot qualifies, so a non-rift rez is unchanged.
+ * `anchor` lets a caller that already resolved the anchor pass it in.
+ */
+export function resurrectionDestination(
+  ctx: SimContext,
+  offer: PendingResurrection,
+  dead: Entity,
+  anchor: Entity | null = resurrectionArrivalAnchor(ctx, offer, dead),
+): Vec3 | null {
+  const spot = anchor?.pos ?? offer.fallbackDestination;
+  if (onOwnGround(ctx, dead.id, spot)) return spot;
+  const body = resurrectionBodyPos(dead);
+  return onOwnGround(ctx, dead.id, body) ? body : null;
 }
 
-function onLiveGround(ctx: SimContext, pos: Vec3): boolean {
-  return !isRiftPos(pos.x) || riftRegionAt(ctx.riftCollisionToken, pos.x, pos.z) !== null;
+function onOwnGround(ctx: SimContext, pid: number, pos: Vec3): boolean {
+  return !isRiftPos(pos.x) || riftMemberFloorAt(ctx, pid, pos) !== null;
 }
 
 // A live caster is also the authoritative arrival anchor. If that anchor is held

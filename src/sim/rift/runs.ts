@@ -66,6 +66,7 @@ import {
   spawnHoardRewardChest,
 } from './hoard_reward_chest';
 import { rollHoardReward } from './hoard_reward_roll';
+import { riftMemberFloorAt } from './member_floor';
 import {
   RIFT_LOOT_RECOVERY_GRACE,
   RIFT_MIN_LEVEL,
@@ -331,16 +332,11 @@ export function riftStateEventFor(ctx: SimContext, pid: number): RiftStateEvent 
  * prediction off on a rift floor it cannot see (src/game/self_motion_gate.ts),
  * so every step waited a server round trip. Same floor at both ends: nothing. */
 export function emitRiftDeparture(ctx: SimContext, pid: number, from: Vec3, to?: Vec3): void {
-  const left = memberFloorAt(ctx, pid, from);
-  const arrived = to ? memberFloorAt(ctx, pid, to) : null;
+  const left = riftMemberFloorAt(ctx, pid, from);
+  const arrived = to ? riftMemberFloorAt(ctx, pid, to) : null;
   if (left === arrived) return;
   if (left) emitRiftState(ctx, pid, left, false);
   if (arrived) emitRiftState(ctx, pid, arrived, true);
-}
-
-function memberFloorAt(ctx: SimContext, pid: number, pos: Vec3): RiftInstance | null {
-  const inst = riftInstanceAtPos(ctx, pos);
-  return inst?.memberIds.has(pid) ? inst : null;
 }
 
 /** Detach `p` from the rift floor they stand on ahead of a teleport somewhere

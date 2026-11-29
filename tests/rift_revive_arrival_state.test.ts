@@ -60,6 +60,8 @@ function releasedInRift(): { sim: Sim; pid: number; healer: number; stream: Rift
   h.pos = { ...runner.pos, x: runner.pos.x + 1 };
   h.prevPos = { ...h.pos };
   sim.ctx.rebucket(h);
+  // The healer is the runner's party member on the same run.
+  riftInstanceAtPos(sim.ctx, runner.pos)!.memberIds.add(healer);
   kill(sim, pid);
   sim.releaseSpirit(pid);
   expect(runner.ghost, 'sanity: the spirit released').toBe(true);
@@ -72,12 +74,11 @@ function releasedInRift(): { sim: Sim; pid: number; healer: number; stream: Rift
   return { sim, pid, healer, stream: [entry, ...exits] };
 }
 
-/** Clear the runner's floor 0 and descend the run with the healer (made a party
- *  member so the descent carries them down). Drains the descent's events. */
+/** Clear the runner's floor 0 and descend the run with the healer (a member, so the
+ *  descent carries them down). Drains the descent's events. */
 function descendWithHealer(sim: Sim, healer: number): void {
   const h = sim.entities.get(healer)!;
   const run = riftInstanceAtPos(sim.ctx, h.pos)!;
-  run.memberIds.add(healer);
   expect(run.floorCount, 'sanity: the run has a floor below').toBeGreaterThan(1);
   for (const id of run.mobIds) {
     const mob = sim.entities.get(id);
@@ -162,11 +163,14 @@ describe('a resurrection that lands on a rift floor rebuilds the online rift flo
     expect(offerResurrection(sim.ctx, h, runner, 0.5, 30)).toBe(true);
     descendWithHealer(sim, healer);
     kill(sim, healer);
+    const bodyAfterDescent = { ...runner.corpsePos! };
     respondToResurrection(sim.ctx, true, pid);
 
     expect(runner.dead, 'the rez landed').toBe(false);
     expect(isRiftPos(runner.pos.x)).toBe(true);
     expect(Math.abs(runner.pos.z - castSpot.z), 'not on the torn-down floor').toBeGreaterThan(100);
+    expect(runner.pos.x).toBeCloseTo(bodyAfterDescent.x, 5);
+    expect(runner.pos.z, 'landed at the body').toBeCloseTo(bodyAfterDescent.z, 5);
     expect(riftRegionAt(sim.ctx.riftCollisionToken, runner.pos.x, runner.pos.z)).not.toBeNull();
     const arrival = riftStates(sim.drainEvents(), pid);
     expect(arrival.map((e) => e.active)).toEqual([true]);
@@ -175,9 +179,11 @@ describe('a resurrection that lands on a rift floor rebuilds the online rift flo
     expect(predicts(runner.pos.x, modes.riftFloor)).toBe(true);
   });
 
-  // Body and cast spot both on a dead floor (a run torn down without a descent
-  // carrying the corpse): there is no live ground to raise onto, so the accept is
-  // refused and the player keeps the release (they are a ghost at the graveyard).
+  // Body and cast spot both on a dead floor. Every reachable teardown moves member
+  // corpses off the floor first (descent, vault expiry, logout), so this is the
+  // fail-closed safety net, driven by hand: with no ground of the player's own to
+  // raise onto, the accept is refused (offer consumed, like an expired one) and the
+  // player keeps the release (a ghost at the graveyard).
   it('a rez with no live floor at the cast spot or the body is refused', () => {
     const { sim, pid, healer } = releasedInRift();
     const h = sim.entities.get(healer)!;
@@ -192,7 +198,71 @@ describe('a resurrection that lands on a rift floor rebuilds the online rift flo
     expect(runner.dead, 'refused: still dead').toBe(true);
     expect(runner.ghost).toBe(true);
     expect(runner.pos).toEqual(graveyard);
+    expect(sim.ctx.pendingResurrections.has(pid), 'the offer is consumed').toBe(false);
     expect(riftStates(sim.drainEvents(), pid)).toEqual([]);
+  });
+
+  // The run's slot was freed (everyone left, the empty timer ran out) while the rez
+  // waited, and another party took the slot: its floor 0 now stands exactly where
+  // the cast spot and the body are. That ground is live but not the runner's run,
+  // and landing there would drop them inside a stranger's private floor with no
+  // riftState (the same no-floor lag), so the accept is refused instead.
+  it("a cast spot on another party's reused slot never lands the rez there", () => {
+    const { sim, pid, healer } = releasedInRift();
+    const h = sim.entities.get(healer)!;
+    const runner = sim.entities.get(pid)!;
+    const run = riftInstanceAtPos(sim.ctx, h.pos)!;
+    const slot = run.slot;
+    expect(offerResurrection(sim.ctx, h, runner, 0.5, 30)).toBe(true);
+    sim.leaveRift(healer);
+    run.memberIds.clear();
+    run.emptyFor = 180;
+    sim.tickCount += (20 - (sim.tickCount % 20)) % 20;
+    updateRiftInstances(sim.ctx);
+    expect(run.partyKey, 'sanity: the slot was freed').toBeNull();
+
+    const stranger = sim.addPlayer('warrior', 'Stranger');
+    sim.setPlayerLevel(20, stranger);
+    const portal = sim.entities.get(sim.naturalRiftPortals[0].id)!;
+    sim.enterRift(portal.riftSeed!, portal.riftBaseLevel!, stranger, undefined, portal);
+    const theirs = riftInstanceAtPos(sim.ctx, sim.entities.get(stranger)!.pos)!;
+    expect(theirs.slot, 'sanity: the stranger reused the slot').toBe(slot);
+    expect(riftInstanceAtPos(sim.ctx, runner.corpsePos!), 'sanity: body on their floor').toBe(
+      theirs,
+    );
+    sim.drainEvents();
+
+    kill(sim, healer);
+    respondToResurrection(sim.ctx, true, pid);
+    expect(runner.dead, 'refused: never raised into a stranger run').toBe(true);
+    expect(isRiftPos(runner.pos.x)).toBe(false);
+    expect(riftStates(sim.drainEvents(), pid)).toEqual([]);
+  });
+
+  // A move from one member floor straight onto another: the client must see the
+  // exit BEFORE the arrival, or it applies the arrival and then drops it.
+  it('a move between two member floors emits the exit, then the arrival', () => {
+    const sim = makeRiftSim();
+    const a = sim.addPlayer('warrior', 'A');
+    sim.setPlayerLevel(20, a);
+    const b = sim.addPlayer('warrior', 'B');
+    sim.setPlayerLevel(20, b);
+    const entryA = enterNaturalRift(sim, a);
+    const portal = sim.entities.get(sim.naturalRiftPortals[0].id)!;
+    sim.enterRift(portal.riftSeed!, portal.riftBaseLevel!, b, undefined, portal);
+    const posA = { ...sim.entities.get(a)!.pos };
+    const posB = { ...sim.entities.get(b)!.pos };
+    const runB = riftInstanceAtPos(sim.ctx, posB)!;
+    expect(runB.instanceId, 'sanity: two separate runs').not.toBe(entryA.instanceId);
+    runB.memberIds.add(a);
+    sim.drainEvents();
+
+    sim.ctx.emitRiftDeparture(a, posA, posB);
+    const events = riftStates(sim.drainEvents(), a);
+    expect(events.map((e) => [e.instanceId, e.active])).toEqual([
+      [entryA.instanceId, false],
+      [runB.instanceId, true],
+    ]);
   });
 
   it('a corpse rezzed in place (never released) emits no second floor', () => {
