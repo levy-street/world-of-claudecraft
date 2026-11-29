@@ -166,8 +166,12 @@ describe('anti-boost: kills inside a dungeon claim', () => {
   it('a fresh claim of the slot is a new run and tells the group again', () => {
     const r = run([10, 15]);
     kill(r, trash(r, 0, 10));
-    // The claim lifecycle stamps claimedAt on every claim (instances/dungeons.ts).
-    r.inst.claimedAt = (r.inst.claimedAt ?? 0) + 60;
+    // Every claim spawns a fresh exit portal, even a same-tick Reset All
+    // reclaim whose claimedAt is unchanged (instances/dungeons.ts), so the
+    // latch keys on exitId. Same sim time, new exit: a new run.
+    const claimedAt = r.inst.claimedAt;
+    r.inst.exitId = (r.inst.exitId ?? 0) + 100_000;
+    expect(r.inst.claimedAt).toBe(claimedAt);
     kill(r, trash(r, 0, 10));
     for (const pid of r.pids) expect(notices(r, pid)).toHaveLength(2);
   });

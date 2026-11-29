@@ -18,11 +18,15 @@
 // THE NOTICE. The first suppressed kill of a run tells each affected member
 // once, as a personal system line (English here, re-localized client side by
 // the sim_i18n matcher rule for this line). The latch is keyed to
-// the run: a claim's slot record plus its claim stamp (a reclaimed slot is a
-// new run), or the delve run record itself. It is a session-only WeakMap of
+// the run: a claim's slot record plus its exit portal id (every claim, even a
+// same-tick Reset All reclaim, spawns a fresh exit entity), or the delve run
+// record itself. It is a session-only WeakMap of
 // presentation state: it gates one log line, never an outcome, and draws no
 // rng, so the sim stays deterministic and multi-Sim isolated (each Sim owns
-// its own slot and run objects).
+// its own slot and run objects). Same idiom as boss_kill_tally.ts
+// countedByClaim (a slot-keyed WeakMap stamped with the claim's exitId); it
+// lives here because sim.ts, which owns InstanceSlot, is at its monolith
+// ceiling. A relog (new entity id) or a host restart can repeat the line once.
 
 import type { InstanceSlot, PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
@@ -84,7 +88,7 @@ export function resolveAntiBoostKill(
   }
   if (!antiBoostSuppressesKillXp(mob.level, levels)) return false;
   const latch =
-    claim !== null ? latchFor(claim, claim.claimedAt ?? -1) : latchFor(delveRun as DelveRun, 0);
+    claim !== null ? latchFor(claim, claim.exitId ?? -1) : latchFor(delveRun as DelveRun, 0);
   // The level count is the smallest suppressing gap. The literal stays inline
   // so the S3 emit scanner (tests/localization_fixes.test.ts) can see it.
   const gap = ANTI_BOOST_LEVEL_GAP + 1;
