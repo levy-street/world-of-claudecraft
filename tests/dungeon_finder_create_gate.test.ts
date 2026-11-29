@@ -160,8 +160,10 @@ describe('create form level-locked rows', () => {
     }
     expect(root.querySelector('.df-activity-group--locked')).not.toBeNull();
     expect(root.querySelector('[data-act="create"]')?.hasAttribute('disabled')).toBe(true);
-    // The old dead-end line is gone: the raids show instead of "no activities".
-    expect(root.textContent).not.toContain('No eligible activities in this category.');
+    // The empty-category line still heads the list; the locked raids say why.
+    expect(root.querySelector('.df-create > p.df-note')).not.toBeNull();
+    expect(root.textContent).toContain('No eligible activities in this category.');
+    expect(root.querySelector('[role="radiogroup"] .df-note')).toBeNull();
   });
 
   it('keeps a mixed group: the open difficulty selectable, the locked one captioned', () => {
@@ -365,6 +367,25 @@ describe('Groups board window', () => {
       'Only your party leader can publish a listing.',
     );
     expect(root.querySelector('.df-board-empty')?.textContent).toBe('No listings right now.');
+  });
+
+  it('a full party of five below the raid level is told it is full (ClientWorld-shaped roster)', () => {
+    // The online mirror decodes partyInfo from JSON; the roster includes me.
+    const members = [1, 2, 3, 4, 5].map((pid) => ({
+      pid,
+      name: `M${pid}`,
+      cls: 'warrior',
+      level: 17,
+    }));
+    const root = open(17, JSON.parse(JSON.stringify({ leader: 1, members, junk: 1 })));
+    expect(root.querySelector('[data-start-create]')).toBeNull();
+    const notice = root.querySelector('.df-create-gate');
+    expect(notice?.getAttribute('data-create-gate')).toBe('full');
+    expect(notice?.getAttribute('role')).toBe('note');
+    expect(notice?.textContent).toContain(
+      'Your party is already full for every activity at your level.',
+    );
+    expect(notice?.textContent).toContain('Raids open at level 20.');
   });
 
   it('a level 20 solo character keeps the button and the invitation', () => {

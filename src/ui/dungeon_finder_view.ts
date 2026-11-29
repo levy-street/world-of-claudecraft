@@ -755,7 +755,7 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
     queuePanel.queued,
     queuePanel.onCooldown,
     queuePanel.canQueue,
-    options.map((o) => [o.id, o.eligible, o.checked]),
+    options.map((o) => [o.id, o.eligible, o.blocked, o.checked]),
     info.proposal ? [info.proposal.id, info.proposal.role, info.proposal.myResponse] : null,
     listings.map((l) => [
       l.id,

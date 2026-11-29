@@ -30,7 +30,7 @@ import { ALL_CLASSES, type DungeonDifficulty, type PlayerClass } from '../sim/ty
 import type { IWorld } from '../world_api';
 import { clockSeconds } from './clock_seconds_core';
 import { markDialogRoot } from './dialog_root';
-import { quickMatchHtml } from './dungeon_activity_chrome';
+import { activityLevelsLabel, quickMatchHtml } from './dungeon_activity_chrome';
 import { premadeBoardHtml } from './dungeon_board_chrome';
 import {
   type BoardContentFilter,
@@ -657,7 +657,7 @@ export class DungeonFinderWindow {
         rerender();
       });
     });
-    el.querySelectorAll('[data-createopt]').forEach((btn) => {
+    el.querySelectorAll('[data-createopt]:not([disabled])').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.stagedListingActivity = (btn as HTMLElement).dataset.createopt ?? null;
         audio.click();
@@ -1094,9 +1094,7 @@ export class DungeonFinderWindow {
   }
 
   private levelsLabel(min: number, max: number): string {
-    return min === max
-      ? t('hudChrome.finder.levelOne', { level: num(min) })
-      : t('hudChrome.finder.levels', { min: num(min), max: num(max) });
+    return activityLevelsLabel(min, max);
   }
 }
 

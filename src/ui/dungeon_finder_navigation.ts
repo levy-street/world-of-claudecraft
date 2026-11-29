@@ -47,7 +47,7 @@ export function finderCreateGateHtml(block: FinderCreateBlock): string {
       detail = t('hudChrome.finder.createGateRaidLevel', { level: level(raid) });
   }
   return (
-    `<div class="df-create-gate ui-card-tile" data-create-gate="${block.reason}">${svgIcon(icon)}` +
+    `<div class="df-create-gate ui-card-tile" role="note" data-create-gate="${block.reason}">${svgIcon(icon)}` +
     `<div class="df-create-gate-copy"><p class="df-create-gate-title">${esc(headline)}</p>` +
     `${detail ? `<p class="df-create-gate-detail">${esc(detail)}</p>` : ''}</div></div>`
   );
