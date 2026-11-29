@@ -361,8 +361,8 @@ describe("the camera's shots", () => {
       const q = project(s, p);
       return !!q && Math.abs(q.x) <= 1 && Math.abs(q.y) <= BAR;
     };
-    // The crown: the halo of crystals over the kneeling head.
-    const crown = { x: head.x, y: head.y + 0.2 * S, z: head.z };
+    // The crown: the halo of crystals over the kneeling head, to its top.
+    const crown = { x: head.x, y: head.y + 0.25 * S, z: head.z };
     const times = (from: number, to: number) => {
       const out: number[] = [];
       for (let t = from; t < to; t += 0.1) out.push(t);

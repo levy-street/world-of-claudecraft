@@ -142,9 +142,9 @@ export const DEATH_FRAMES = {
   fall: { angle: 0.43, push: [1.5, 1.25], up: 0.05, aim: [0.64, 0.53], fov: 52 },
   veins: { angle: 0.4, swing: 0.12, dist: 52, up: [45, 40], aim: 2, fov: 52 },
   face: { side: 0.14, push: [1.3, 1.14], under: 0.05, lift: 0.17, fov: 35 },
-  cooling: { arc: [0.62, 0.26], dist: 1.74, up: 0.28, aim: 0.42, fov: 42 },
+  cooling: { arc: [0.62, 0.26], dist: 1.8, up: 0.28, aim: 0.47, fov: 44 },
   heart: {
-    a: { angle: 0.175, push: [1.7, 1.55], up: 0.14, lift: 3, fov: 50 },
+    a: { angle: 0.175, push: [1.8, 1.62], up: 0.14, lift: 3, fov: 52 },
     b: { side: -18, along: -46, up: 2, aimSide: -7.4, aimAlong: 46, aimUp: 44, fov: 66 },
     /** The swing from A to B (scene seconds). */
     swing: [17.0, 18.7],
