@@ -745,16 +745,18 @@ describe('CI workflow parity', () => {
     // auto-rerunnable setup class.
     expect(browserGate).toContain(PLAYWRIGHT_INSTALL_BLOCK);
     expect(browserGate).not.toContain('--with-deps');
-    // Two halves in two fresh sessions (a long single session lost its server
-    // connection at the 48th file on the v0.45.0 integration). Pinned whole:
-    // both halves always run and either failing fails the step, so a half can
-    // never drop out or mask the other.
+    // Three thirds in three fresh sessions (a long single session lost its
+    // server connection at the 48th file on the v0.45.0 integration, and a half
+    // at its 31st once the Smith's Heart raid landed). Pinned whole: every
+    // third always runs and any failing fails the step, so a third can never
+    // drop out or mask the others.
     expect(browserGate).toContain(
       [
         '        run: |',
         '          status=0',
-        '          npm run test:browser -- --shard=1/2 || status=1',
-        '          npm run test:browser -- --shard=2/2 || status=1',
+        '          npm run test:browser -- --shard=1/3 || status=1',
+        '          npm run test:browser -- --shard=2/3 || status=1',
+        '          npm run test:browser -- --shard=3/3 || status=1',
         '          exit "$status"',
       ].join('\n'),
     );

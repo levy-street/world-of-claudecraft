@@ -692,19 +692,23 @@ jobs:
           fi
 
       - name: Run browser regressions
-        # Two halves in two fresh browser and dev-server sessions, one after the
-        # other. On the v0.45.0 integration one long session intermittently lost
-        # its server connection at the 48th file (varkhul_assembly_links_visual;
+        # Three thirds in three fresh browser and dev-server sessions, one after
+        # the other. On the v0.45.0 integration one long session intermittently
+        # lost its server connection at the 48th file (varkhul_assembly_links_visual;
         # Chromium itself stayed healthy and exited cleanly), which skipped the
-        # remaining 29 files. Both halves always run and either failing fails the
-        # step, so no file is ever skipped. DEBUG=pw:browser echoes Chromium's
-        # stderr in case the drop moves; remove it once the cause is understood.
+        # remaining 29 files, so the suite ran in halves. With the Smith's Heart
+        # raid's heavier bundle a half then lost it at its 31st file
+        # (focus_frames_layout, three CI runs in a row), so it now runs in
+        # thirds. Every third always runs and any failing fails the step, so no
+        # file is ever skipped. DEBUG=pw:browser echoes Chromium's stderr in case
+        # the drop moves; remove it once the cause is understood.
         env:
           DEBUG: pw:browser
         run: |
           status=0
-          npm run test:browser -- --shard=1/2 || status=1
-          npm run test:browser -- --shard=2/2 || status=1
+          npm run test:browser -- --shard=1/3 || status=1
+          npm run test:browser -- --shard=2/3 || status=1
+          npm run test:browser -- --shard=3/3 || status=1
           exit "$status"
 
   # The PR tier is two parallel jobs: pr-gate runs the test suite while pr-checks
