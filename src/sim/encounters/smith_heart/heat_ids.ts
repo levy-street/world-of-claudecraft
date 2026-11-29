@@ -612,7 +612,10 @@ export const HEAT_TUNING = {
   // raid of 2026-11-04 found more than two healers keep up).
   gripPerTick: 15,
   gripSeconds: 15,
-  gripMaxStacks: 10,
+  // No limit to the stacks (the owner's call of 2026-11-30): at 10 a tank
+  // who never swapped settled at about 150 a second, which two healers hold,
+  // so Cinder Grip never forced the swap. Unlimited, it keeps climbing until
+  // the tank hands it over (the template's stackPoison `maxStacks`).
   /** The tanks swap at this many Cinder Grip stacks, every tier (the bot
    *  raid of 2026-11-04; the HUD's tank swap alert reads it, tank_swap_ids.ts). */
   gripSwap: 5,

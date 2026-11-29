@@ -240,15 +240,16 @@ const COUNCIL: JournalBossDef = {
           values: {
             every: CT.weightEvery,
             cast: CT.weightCast,
-            taken: CT.weightTaken,
             seconds: CT.weightSeconds,
           },
           // The blow against the boss's own swing on that tier (council_wrath.ts
           // landWeight: weightMult times the tier's damage over its swing factor).
           difficultyValues: tiers((t) => ({
             mult: (CT.weightMult * CD[t].damageMult) / CD[t].swingMult,
+            per: CD[t].weightStep,
+            swap: CD[t].weightSwap,
           })),
-          percentValues: ['taken'],
+          percentValues: ['per'],
         },
         {
           id: 'hammerfall',
@@ -661,8 +662,10 @@ const BREATH: JournalBossDef = {
             first: BD[t].blowThrow[0] ?? 0,
             last: BD[t].blowThrow[BD[t].blowThrow.length - 1] ?? 0,
             ruin: BD[t].blowThrow.length - 1,
+            per: BD[t].blowStep,
             swap: BD[t].blowSwap,
           })),
+          percentValues: ['per'],
           compare: true,
         },
         {
@@ -928,7 +931,7 @@ const BREATH: JournalBossDef = {
           },
           difficultyValues: tiers((t) => ({
             ...span(BT.thunderMin, BT.thunderMax, bdm(t)),
-            per: BD[t].thunderPct,
+            per: BD[t].thunderStep,
             draw: BD[t].thunderDraw,
             swap: BD[t].thunderSwap,
           })),
@@ -1150,7 +1153,7 @@ const QUENCH: JournalBossDef = {
           },
           difficultyValues: tiers((t) => ({
             cold: QD[t].temperCold,
-            frost: QD[t].temperFrost,
+            frost: QD[t].temperStep,
             most: QD[t].temperMax,
             swap: QD[t].temperSwap,
           })),
@@ -1317,7 +1320,7 @@ const HEAT: JournalBossDef = {
           responseKey: k('heat.gripResponse'),
           roles: ['tank', 'healer'],
           flags: ['important'],
-          values: { most: HT.gripMaxStacks, seconds: HT.gripSeconds, swap: HT.gripSwap },
+          values: { seconds: HT.gripSeconds, swap: HT.gripSwap },
           difficultyValues: tiers((t) => ({ per: HD[t].gripPerTick })),
         },
         {

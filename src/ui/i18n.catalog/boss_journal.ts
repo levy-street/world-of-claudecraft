@@ -1131,9 +1131,8 @@ export const bossJournalStrings = {
         'Once {wraths} Wraths have landed, his energy fills {mult} times as fast: a Wrath about every {cycle} sec.',
       enrageResponse: 'Plan to finish the council before then.',
       weightSummary:
-        'Every {every} sec, a {cast} sec cast at his tank: a blow of {mult} times a normal swing, then the tank takes {taken} more physical damage for {seconds} sec.',
-      weightResponse:
-        'The other tank taunts as soon as it lands. A tank must never take two in a row.',
+        "Every {every} sec, a {cast} sec cast at his tank: a blow of {mult} times a normal swing, and a Hammer's Weight stack for {seconds} sec. Each stack makes his auto-attacks hit that tank {per} harder, with no limit to the stacks.",
+      weightResponse: 'Swap tanks at {swap} stacks.',
       hammerfallName: 'Hammerfall',
       hammerfallSummary:
         'Every {every} swings, his blow sweeps a {arc} degree arc in front of him, out to {range} yd, hitting everyone in it for {share} of a swing.',
@@ -1243,9 +1242,9 @@ export const bossJournalStrings = {
         'In the Wind and the Storm, every {every} sec, lightning marks {marks} players and {spots} more spots. After {warn} sec it strikes for {min} to {max} damage within {radius} yd.',
       skyResponse: 'Step out of your circle, and keep the circles off the raid.',
       blowSummary:
-        'Every {every} sec, a {cast} sec cast at the tank: {min} to {max} Nature damage, and it throws the tank straight away from Aerwyn, {first} yd at first and farther with each Wind-Battered stack, up to {last} yd. It never throws the tank off the Cornice. Stacks last {seconds} sec.',
+        'Every {every} sec, a {cast} sec cast at the tank: {min} to {max} Nature damage, and it throws the tank straight away from Aerwyn, {first} yd at first and farther with each Wind-Battered stack, up to {last} yd. It never throws the tank off the Cornice. Each stack also makes its auto-attacks hit that tank {per} harder, with no limit, for {seconds} sec.',
       blowHeroicSummary:
-        'Every {every} sec, a {cast} sec cast at the tank: {min} to {max} Nature damage, and it throws the tank straight away from Aerwyn, {first} yd at first and farther with each Wind-Battered stack. The blow at {ruin} stacks throws the tank off the Cornice. Stacks last {seconds} sec.',
+        'Every {every} sec, a {cast} sec cast at the tank: {min} to {max} Nature damage, and it throws the tank straight away from Aerwyn, {first} yd at first and farther with each Wind-Battered stack. The blow at {ruin} stacks throws the tank off the Cornice. Each stack also makes its auto-attacks hit that tank {per} harder, with no limit, for {seconds} sec.',
       blowResponse: 'Swap tanks at {swap} stacks.',
       galeName: 'Loose Gale',
       galeSummary:
@@ -1310,7 +1309,7 @@ export const bossJournalStrings = {
         'Every {every} sec, a player is marked for {seconds} sec. Every {strike} sec a strike falls at their feet: after {warn} sec it deals {min} to {max} damage within {radius} yd and leaves charged ground that deals {cMin} to {cMax} a second for {charged} sec.',
       drawnResponse: 'Marked: keep moving and lead the strikes to the edge, away from the raid.',
       thunderSummary:
-        'Every {every} sec, a {cast} sec cast at the tank: {min} to {max} Nature damage and a Thunder-Laden stack for {seconds} sec, each making the tank take {per} more Nature and other magic damage. From {draw} stacks, every Leaping Bolt also leaps to that tank.',
+        'Every {every} sec, a {cast} sec cast at the tank: {min} to {max} Nature damage and a Thunder-Laden stack for {seconds} sec, each making its auto-attacks hit the tank {per} harder, with no limit to the stacks. From {draw} stacks, every Leaping Bolt also leaps to that tank.',
       thunderResponse: 'Swap tanks at {swap} stacks.',
       swellName: 'Swelling Storm',
       swellSummary:
@@ -1365,9 +1364,9 @@ export const bossJournalStrings = {
         'Every {every} sec, a {cast} sec cast: a {arc} degree cone in front of her, out to {range} yd, deals {min} to {max} Frost damage and adds {cold} cold.',
       breathResponse: 'The tank keeps her facing away; nobody else stands in front of her.',
       temperSummary:
-        "Every {every} landed swings, her fists slam a {arc} degree arc in front of her, out to {range} yd. Each Tempering Strike on the tank adds a Rime-Tempered stack for {seconds} sec: the tank's cold cannot fall below {cold} a stack, and it takes {frost} more Frost damage a stack. Stacks stop at {most}.",
+        "Every {every} landed swings, her fists slam a {arc} degree arc in front of her, out to {range} yd. Each Tempering Strike on the tank adds a Rime-Tempered stack for {seconds} sec: the tank's cold cannot fall below {cold} a stack, and her auto-attacks hit it {frost} harder a stack, with no limit to the stacks. The cold floor stops at {most} stacks' worth.",
       temperHeroicSummary:
-        "Every {every} landed swings, her fists slam a {arc} degree arc in front of her, out to {range} yd. Each Tempering Strike on the tank adds a Rime-Tempered stack for {seconds} sec: the tank's cold cannot fall below {cold} a stack, and it takes {frost} more Frost damage a stack. At {most} stacks the tank freezes solid.",
+        "Every {every} landed swings, her fists slam a {arc} degree arc in front of her, out to {range} yd. Each Tempering Strike on the tank adds a Rime-Tempered stack for {seconds} sec: the tank's cold cannot fall below {cold} a stack, and her auto-attacks hit it {frost} harder a stack, with no limit to the stacks. At {most} stacks the tank freezes solid.",
       temperResponse: 'Swap tanks at {swap} stacks.',
       bladeSummary:
         'Every {every} sec, the awake blades mark players in turn ({marks} a round). A blade flies across the lake down a line through each, following them until it locks {lock} sec before it flies: anyone on the line takes {min} to {max} Frost damage and gains {cold} cold. The rounds come faster as she weakens.',
@@ -1416,7 +1415,7 @@ export const bossJournalStrings = {
         'Marked: leave the spot. Everyone stands in the gaps between the lanes; the side toward Ignazhar is always clear.',
       gripName: 'Cinder Grip',
       gripSummary:
-        "Each of Ignazhar's landed swings adds a stack to its tank: {per} Fire damage a second for each stack, up to {most}, for {seconds} sec. While Ignazhar is sunk, the stacks hold: they neither burn nor run down.",
+        "Each of Ignazhar's landed swings adds a stack to its tank: {per} Fire damage a second for each stack, with no limit, for {seconds} sec. While Ignazhar is sunk, the stacks hold: they neither burn nor run down.",
       gripResponse: 'Swap tanks at {swap} stacks.',
       brandSummary:
         'Every {every} sec, whatever Ignazhar is doing, it hurls a brand at its tank, told {lead} sec ahead: {min} to {max} Fire damage, and the tank takes {taken} more Fire and other magic damage for {seconds} sec. It never comes while Ignazhar is sunk.',

@@ -154,7 +154,7 @@ describe('Guardian of the Heat: tooltips and names', () => {
     const text = say(auraEffectDescriptor(a));
     expect(text).toContain(`each of your ${a.stacks} stacks`);
     expect(text).toContain(`${T.gripPerTick} for each`);
-    expect(text).toContain(`up to ${T.gripMaxStacks}`);
+    expect(text).toContain('with no limit');
     expect(text).toContain(`lasts ${T.gripSeconds} sec`);
   });
 

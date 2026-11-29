@@ -130,7 +130,6 @@ describe("the Smith's Heart's swap table (the sim's data)", () => {
 
   it('pins the fixed counts and leaves the tiered ones to the aura (value3)', () => {
     expect(HEAT_TUNING.gripSwap).toBe(5);
-    expect(HEAT_TUNING.gripSwap).toBeLessThanOrEqual(HEAT_TUNING.gripMaxStacks);
     expect(ELEMENT_TUNING.swapAt).toBe(4);
     expect(ELEMENT_TUNING.swapAt).toBeLessThanOrEqual(ELEMENT_TUNING.stackCap);
     const by = (id: string) => heartTankSwapOf(id);

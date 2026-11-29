@@ -77,7 +77,6 @@ export function heatAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescript
           per: Math.round(total / stacks),
           stacks,
           seconds: T.gripSeconds,
-          most: T.gripMaxStacks,
         },
       };
     }
