@@ -1947,6 +1947,40 @@ fights here, 73 on the Quench (no pressure on its healers). So:
 - Every aura tooltip names the resolved Normal value too (`src/ui/*_aura_effect.ts`, Normal's
   factor no longer 1).
 
+**The trash tier rule (owner's call of 2026-11-29: Heroic trash is harder than Normal's).** Until
+then the trash spawned as authored on both tiers (the raid claims Heroic through
+`SELF_TUNED_HEROIC_DUNGEON_IDS`, with no generic heroic transform). Now a Heroic claim spawns the
+eight trash templates of the spawn list (the Hammer, Ring, Breath, Quench and Heat warders and the
+three callers) on the raid's own Heroic step, `SELF_TUNED_HEROIC_TRASH_TUNING` in
+`src/sim/content/dungeon_difficulty.ts` (applied by `src/sim/instances/difficulty.ts`); no boss
+body and no fight's add is named, since those own their tier numbers (the pull's `healthMult` and
+`swingMult`, the adds' own rows), so nothing is scaled twice. Each factor is the bosses' step,
+Heroic row over Normal row, never a number of its own:
+
+- Health x1.29: the mean of the five `healthMult` ratios (the Breath 1.09, the Council 1.18, the
+  Heat 1.47, the Quench 1.18, the Masterless Strength 1.525).
+- Melee x1.03 (the swing cleave follows the swing) and the callers' bolts x1.03
+  (`mechanicDamageMult`): the mean `swingMult` ratio over the Breath (1.25 over 1.15), the Heat
+  (1.5 over 1.5) and the Quench (1.75 over 1.75). The Council's and the final boss's rows (Heroic
+  1 under Normal's 1.15) are left out: the pass of 2026-11-16 raised their Normal swing only,
+  leaving Heroic at its old 1 because their damage was already the raid's hardest, so that
+  inversion is a leftover, not a softer Heroic.
+- The heroic move-speed floor every heroic instance uses (`heroicMoveSpeed`, 8 yd/s): Heroic
+  trash cannot be kited on foot.
+- Level and armor stay the template's (no boss row moves either).
+
+Measured on 2026-11-29 with the intake bench of `scripts/healing_montecarlo.ts` (the level-20
+best-in-slot prot warrior, buffed, Defensive Stance, threat pinned, every pack of three in melee,
+4 runs of 90 s, trash kits inert, so the callers' bolts are not in it), Normal then Heroic: the
+tank takes 41 to 46 then 42 to 47 damage a second per pack (biggest hit 55 then 57), the pack's
+pool is 7,682 to 8,280 then 9,909 to 10,680, about 5.5 to 5.9 then 7.1 to 7.6 seconds of a
+1,400 DPS raid, so a pull deals the tank about 35 percent more over its life. A caller's bolt
+adds about 18 a second, unmitigated, to whoever it targets (110 to 140 every 7 s, x1.03). Far
+under the five-mans' heroic pack budget (about 250 a second on the same bench) and one healer's
+150 to 205: a fair pull on both tiers, the Heart's trash a route, not a check.
+
+Pinned by `tests/smith_heart_heroic_trash.test.ts` (the derivation from the five rows included).
+
 
 **The hard enrage: Forge-Fury (owner-approved, 2026-11-25).** One berserk every boss of the raid
 shares on Heroic and Mythic (`encounters/smith_heart/hard_enrage.ts`, its rules and numbers

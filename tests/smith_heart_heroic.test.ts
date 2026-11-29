@@ -90,11 +90,15 @@ describe("the Smith's Heart Heroic tier", () => {
     expect(HEROIC_MOB_TUNING[SMITH_HEART_DUNGEON]).toBeUndefined();
     expect(claimDifficultyForDungeon(SMITH_HEART_DUNGEON, 'heroic')).toBe('heroic');
     expect(claimDifficultyForDungeon(SMITH_HEART_DUNGEON, 'normal')).toBe('normal');
-    // Every Heart template spawns as authored on Heroic: no level-22 lift, no
-    // multipliers, no move-speed floor.
+    // Every Heart boss spawns as authored on Heroic: no level-22 lift, no
+    // multipliers, no move-speed floor. Its trash takes the raid's own Heroic
+    // step instead (SELF_TUNED_HEROIC_TRASH_TUNING,
+    // tests/smith_heart_heroic_trash.test.ts), never the generic level 22.
     for (const spawn of DUNGEONS[SMITH_HEART_DUNGEON].spawns) {
       const base = MOBS[spawn.mobId];
-      expect(mobTemplateForDungeonDifficulty(base, SMITH_HEART_DUNGEON, 'heroic')).toBe(base);
+      const tuned = mobTemplateForDungeonDifficulty(base, SMITH_HEART_DUNGEON, 'heroic');
+      if (base.boss) expect(tuned, spawn.mobId).toBe(base);
+      else expect(tuned.maxLevel, spawn.mobId).toBe(base.maxLevel);
     }
   });
 

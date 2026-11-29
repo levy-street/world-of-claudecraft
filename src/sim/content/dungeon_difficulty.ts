@@ -64,13 +64,71 @@ export type HeroicMobTuning = Omit<HeroicDungeonTuning, 'finalBossId' | 'marksPe
 // fight there owns its own Heroic numbers (the Smith's Heart: each
 // encounter's difficulty row, encounters/smith_heart/tier_health.ts and
 // tier_swing.ts), so the level-22 template transform and the multipliers
-// above would scale it twice. A Heroic selection claims Heroic here and
-// nothing else changes at spawn. Its Heroic pay settles per boss
+// above would scale it twice. A Heroic selection claims Heroic here and only
+// its trash changes at spawn (SELF_TUNED_HEROIC_TRASH_TUNING below). Its Heroic pay settles per boss
 // (instances/raid_boss_lockout.ts over PER_BOSS_RAID_HEROIC_FINALES below),
 // never through HEROIC_DUNGEON_TUNING. The literal is
 // SMITH_HEART_DUNGEON (pinned by tests/smith_heart_heroic.test.ts): content
 // files stay leaves, and the raid opts in here by name.
 export const SELF_TUNED_HEROIC_DUNGEON_IDS: readonly string[] = ['smith_heart'];
+
+/** A self-tuned raid's Heroic TRASH step: the spawn-list mobs no fight owns. */
+export interface SelfTunedHeroicTrashTuning {
+  /** Health pool (hpBase and hpPerLevel) against the template's. */
+  healthMultiplier: number;
+  /** Melee (dmgBase and dmgPerLevel, so the swing cleave, a share of the
+   *  swing, follows) and every trash-kit mechanic (mechanicDamageMult). */
+  damageMultiplier: number;
+  /** The trash templates it reaches, by id. Every other template the raid
+   *  spawns (a boss body, an encounter's add) owns its tier numbers and
+   *  spawns as authored. */
+  mobs: readonly string[];
+}
+
+// The Smith's Heart's Heroic trash (the owner's call of 2026-11-29: Heroic
+// trash is harder than Normal's; it spawned as authored on both tiers).
+// No generic transform (it would double-scale the bosses and the fights'
+// adds): only the eight trash templates of the spawn list, never a boss body
+// (the Hammer Council's two, the three guardians, the final boss) and never a
+// fight's add (the isles' adds, the Hearth's Wellspawn, Wellkeepers,
+// Seedflames and Rolling Cinder, the Splinters: none of them is in the spawn
+// list). Each factor is the raid's own boss step, Heroic row over Normal row
+// (encounters/smith_heart/*_ids.ts), never a number of its own:
+// - health 1.29: the mean of the five `healthMult` ratios, Breath 1.09,
+//   Council 1.18, Heat 1.47, Quench 1.18, final 1.525 (6.445 / 5 = 1.289);
+// - damage 1.03: the mean `swingMult` ratio over the three bosses whose
+//   Heroic swing was set against Normal's on purpose, Breath 1.25 / 1.15
+//   (the pass of 2026-11-16: Normal +15 percent, Heroic +25), Heat 1.5 / 1.5
+//   (the tanks' +30 percent of 2026-11-25 on every tier) and Quench 1.75 /
+//   1.75 (her tank swap: every Heroic hit at least Normal's), so
+//   (1.087 + 1 + 1) / 3 = 1.029. The Council's and the final's rows (Heroic
+//   1 under Normal's 1.15) are left out: that pass raised their Normal swing
+//   only, leaving Heroic at its old 1 because those fights' damage was
+//   already the raid's hardest, so the inversion is the pass's leftover, not
+//   a softer Heroic (counted at their old parity, 1, the five read 1.017);
+// - the trash kits' bolts take the same 1.03 (mechanicDamageMult), so a
+//   caller's bolt keeps pace with the swing it lands between;
+// - the heroic move-speed floor (instances/difficulty.ts heroicMoveSpeed,
+//   HEROIC_MIN_MOVE_SPEED) every heroic instance's mobs walk at: no kiting.
+// Level and armor stay the template's (no boss row moves either). Pinned by
+// tests/smith_heart_heroic_trash.test.ts.
+export const SELF_TUNED_HEROIC_TRASH_TUNING: Readonly<Record<string, SelfTunedHeroicTrashTuning>> =
+  {
+    smith_heart: {
+      healthMultiplier: 1.29,
+      damageMultiplier: 1.03,
+      mobs: [
+        'heart_hammer_warder',
+        'heart_ring_warder',
+        'heart_breath_warder',
+        'heart_breath_caller',
+        'heart_quench_warder',
+        'heart_quench_caller',
+        'heart_heat_warder',
+        'heart_heat_caller',
+      ],
+    },
+  };
 
 /** The Heroic finale of a raid that locks per boss: its last boss and the
  *  Heroic Marks it pays each unsaved participant. */
