@@ -66,7 +66,6 @@ import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
   parseTalentAllocation,
-  parseTalentLoadoutIndex,
   parseTalentOptionId,
   parseTalentRowLevel,
 } from '../src/sim/talent_allocation_input';
@@ -433,6 +432,8 @@ import { runPeriodicSaveFlush } from './periodic_save_flush';
 import * as presence from './presence_privacy';
 import { decodeReferralAction } from './referral_command';
 import { ReferralGameAdapter } from './referral_game_adapter';
+import { dispatchSetCommand } from './set_commands';
+import { SetWriteThrottle } from './set_write_throttle';
 import { VaultGameServices, type VaultMailSaveCapture } from './vault_game_services';
 import { dispatchVehicleCommand } from './vehicle_command_wire';
 import { dispatchWeeklyRewardCommand } from './weekly_reward_open';
@@ -1612,6 +1613,8 @@ export class GameServer {
   private restartCountdownStartedAt: number | null = null;
   private readonly restartCountdownTimers: NodeJS.Timeout[] = [];
   private readonly startedAt = Date.now();
+  // Saved-set writes get their own small budget (server/set_write_throttle.ts).
+  private readonly setWrites = new SetWriteThrottle();
   private peakOnline = 0;
   private tickMsAvg = 0;
   // Achieved sim ticks per wall-clock second. The cost metrics above go blind
@@ -7326,43 +7329,22 @@ export class GameServer {
         if (level !== null && optionId !== undefined) sim.selectTalentRow(level, optionId, pid);
         break;
       }
-      case 'saveLoadout': {
-        const hasAlloc = Object.hasOwn(msg, 'alloc');
-        // Strict === true, never a truthy coerce: an absent or malformed field must
-        // read as "do not capture", so a crafted frame cannot opt a player in.
-        const captureGear = msg.captureGear === true;
-        if (hasAlloc) {
-          const alloc = parseTalentAllocation(msg.alloc);
-          if (typeof msg.name === 'string' && alloc) {
-            sim.saveLoadout(
-              msg.name,
-              Array.isArray(msg.bar) ? msg.bar : [],
-              pid,
-              alloc,
-              captureGear,
-            );
-          }
-        } else if (typeof msg.name === 'string') {
-          sim.saveLoadout(
-            msg.name,
-            Array.isArray(msg.bar) ? msg.bar : [],
-            pid,
-            undefined,
-            captureGear,
-          );
-        }
+      // Class sets: the bodies, the shared throttle and the accept-time heavy
+      // mark live in server/set_commands.ts; the labels stay here for the schema.
+      case 'saveLoadout':
+      case 'saveSet':
+      case 'renameLoadout':
+      case 'switchLoadout':
+      case 'deleteLoadout':
+        dispatchSetCommand(command, msg, {
+          sim,
+          pid,
+          allow: () => this.setWrites.allow(session, receivedAtMs / 1000),
+          accepted: () => {
+            if (heavySelfMarkOnAccept(command)) session.selfHeavyDirty = true;
+          },
+        });
         break;
-      }
-      case 'switchLoadout': {
-        const index = parseTalentLoadoutIndex(msg.index);
-        if (index !== null) sim.switchLoadout(index, pid);
-        break;
-      }
-      case 'deleteLoadout': {
-        const index = parseTalentLoadoutIndex(msg.index);
-        if (index !== null) sim.deleteLoadout(index, pid);
-        break;
-      }
       // World Market (the Merchant's auction house). The command bodies live
       // whole in server/market_commands.ts (the farming_commands precedent);
       // the labels stay HERE because the command-schema suite scans this

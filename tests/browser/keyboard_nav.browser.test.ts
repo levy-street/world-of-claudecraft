@@ -144,7 +144,6 @@ describe('keyboard-nav: a REAL window painter through the captureFocus bridge', 
         currentAllocation: () => allocation,
         activeLoadout: () => -1,
         loadouts: () => [],
-        currentBar: () => [],
       }),
     );
     opener.focus();
@@ -188,7 +187,6 @@ describe('keyboard-nav: Talents V2 authoritative choices', () => {
         currentAllocation: () => allocation.value,
         activeLoadout: () => -1,
         loadouts: () => [],
-        currentBar: () => [],
         commitSpec: (specId: string) => commits.push(specId),
         selectRow: (level: TalentRowLevel, optionId: string | null) => {
           rowSelections.push([level, optionId]);

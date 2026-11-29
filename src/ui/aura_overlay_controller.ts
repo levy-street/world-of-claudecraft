@@ -151,6 +151,27 @@ export class AuraOverlayController {
     return config;
   }
 
+  /** The store key a saved set snapshots for its device prefs. */
+  get storageKey(): string {
+    return this.store.storageKey;
+  }
+
+  /** Cold path: a saved set wrote this character's overlay configs back, so drop
+   *  every built frame and cached config and rebuild them from storage. */
+  reloadFromStorage(): void {
+    this.store.reload();
+    this.configById.clear();
+    this.layout = this.store.getLayout();
+    this.watchedIds = this.store.getWatched();
+    for (const target of this.targets) target.el.remove();
+    this.targets.length = 0;
+    this.targetById.clear();
+    this.knownIds = [];
+    this.watchlistDirty = true;
+    this.syncLoadout();
+    if (this.placement) this.refreshPlacement();
+  }
+
   private syncLoadout(): void {
     const known = this.deps.known();
     const talents = this.deps.talents?.();

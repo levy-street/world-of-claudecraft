@@ -97,6 +97,7 @@ const GROUPS: Group[] = [
       { cmds: ['/bags', '/inv', '/inventory'], desc: 'guide.commandsPage.bags' },
       { cmds: ['/abilities', '/spells', '/spellbook'], desc: 'guide.commandsPage.abilities' },
       { cmds: ['/talents', '/talent', '/spec'], desc: 'guide.commandsPage.talents' },
+      { cmds: ['/set <name>'], desc: 'guide.commandsPage.set' },
       { cmds: ['/quest', '/quests', '/ql'], desc: 'guide.commandsPage.quests' },
       { cmds: ['/completed', '/questsdone', '/qdone'], desc: 'guide.commandsPage.completed' },
       { cmds: ['/session', '/sess', '/sessionstats'], desc: 'guide.commandsPage.session' },

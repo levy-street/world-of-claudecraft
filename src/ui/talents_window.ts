@@ -63,15 +63,17 @@ export interface TalentsWindowDeps extends PainterHostPresentation {
   selectRow(level: TalentRowLevel, optionId: string | null): void;
   applyTalents(allocation: TalentAllocation): void;
   respec(): void;
-  currentBar(): (string | null)[];
-  saveLoadout(
-    name: string,
-    bar: (string | null)[],
-    alloc: TalentAllocation,
-    captureGear?: boolean,
-  ): void;
-  switchLoadout(index: number, bar: (string | null)[], alloc: TalentAllocation): void;
-  deleteLoadout(index: number): void;
+  // Saved sets (src/ui/hud/sets/): this window's build menu is a shortcut onto
+  // the character sheet's Sets tab, so every save, apply and delete goes through
+  // the one SetController (gear, bar layout and device prefs included).
+  /** Save the staged allocation as set `name` (asks before replacing a taken name). */
+  saveSet(name: string, alloc: TalentAllocation): void;
+  /** Name a new set for the staged allocation and save it. */
+  newSet(alloc: TalentAllocation): void;
+  applySet(index: number): void;
+  deleteSet(index: number): void;
+  /** Open the character sheet on its Sets tab. */
+  openSets(): void;
   // Shared HUD chrome components.
   inputDialog(opts: {
     title: string;
@@ -481,30 +483,24 @@ export class TalentsWindow {
     const loadouts = this.deps.loadouts();
     const activeIndex = this.deps.activeLoadout();
 
-    // `captureGear` is threaded rather than read from a checkbox: the shared
-    // inputDialog carries no checkbox, and extending it for one caller would change
-    // a component every other dialog uses. Two explicit menu entries also read more
-    // clearly than a hidden tick box on a name prompt.
-    const saveCurrent = (name: string, captureGear = false): void => {
-      const clean = name.trim();
-      if (!clean) return;
+    // The staged allocation must be legal before it can become a set.
+    const stagedAllocation = (): TalentAllocation | null => {
       const allocation = this.deps.currentAllocation();
       if (!validateAllocation(cls, allocation, this.deps.playerLevel()).ok) {
         this.deps.showError(t('game.talents.buildInvalid'));
-        return;
+        return null;
       }
-      this.deps.saveLoadout(clean, this.deps.currentBar(), allocation, captureGear);
+      return allocation;
+    };
+    const saveCurrent = (name: string): void => {
+      const allocation = stagedAllocation();
+      if (!allocation) return;
+      this.deps.saveSet(name, allocation);
       this.refreshFromAuthority();
     };
-    const promptNewBuild = (captureGear = false): void => {
-      this.deps.inputDialog({
-        title: t('game.talents.saveBuildAs'),
-        label: t('game.talents.namePrompt'),
-        value: t('hudChrome.talents.defaultBuildName', { n: this.deps.loadouts().length + 1 }),
-        okText: t('game.talents.save'),
-        selectText: true,
-        onOk: (name) => saveCurrent(name, captureGear),
-      });
+    const promptNewBuild = (): void => {
+      const allocation = stagedAllocation();
+      if (allocation) this.deps.newSet(allocation);
     };
 
     const menu = document.createElement('div');
@@ -541,7 +537,7 @@ export class TalentsWindow {
         cls: 'tal-lo-pick',
         onPick: () => {
           this.closeLoadoutMenu(root);
-          this.deps.switchLoadout(index, loadout.bar, loadout.alloc);
+          this.deps.applySet(index);
           this.refreshFromAuthority();
         },
       });
@@ -561,7 +557,7 @@ export class TalentsWindow {
           t('game.talents.deleteBuildConfirm'),
           t('game.talents.cancel'),
           () => {
-            this.deps.deleteLoadout(index);
+            this.deps.deleteSet(index);
             this.refreshFromAuthority();
           },
         );
@@ -587,7 +583,7 @@ export class TalentsWindow {
       }),
     );
     menu.appendChild(
-      item(t('game.talents.newBuild'), {
+      item(t('hudChrome.sets.newSet'), {
         cls: 'tal-lo-new ui-btn--gold',
         disabled: !view.valid,
         onPick: () => {
@@ -596,15 +592,12 @@ export class TalentsWindow {
         },
       }),
     );
-    // The gear arm. Separate entry rather than a modifier on the one above, so
-    // "this saves my gear too" is visible before the click rather than after.
     menu.appendChild(
-      item(t('hudChrome.talents.newBuildWithGear'), {
-        cls: 'tal-lo-new ui-btn--gold',
-        disabled: !view.valid,
+      item(t('hudChrome.talents.manageSets'), {
+        action: 'manage-sets',
         onPick: () => {
           this.closeLoadoutMenu(root);
-          promptNewBuild(true);
+          this.deps.openSets();
         },
       }),
     );

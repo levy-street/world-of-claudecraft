@@ -108,6 +108,7 @@ describe('char_view: sidebar tabs', () => {
   it('models the Stats, Progression, and Skills tabs with one selected tab', () => {
     expect(CHARACTER_SIDEBAR_TABS).toEqual([
       'stats',
+      'sets',
       'reputation',
       'currencies',
       'progression',
@@ -117,6 +118,7 @@ describe('char_view: sidebar tabs', () => {
       selected: 'progression',
       tabs: [
         { id: 'stats', selected: false },
+        { id: 'sets', selected: false },
         { id: 'reputation', selected: false },
         { id: 'currencies', selected: false },
         { id: 'progression', selected: true },

@@ -2028,6 +2028,80 @@
   #char-window .char-tab-panel {
     padding-right: var(--spacing-xs);
   }
+  /* Saved sets (src/ui/hud/sets/sets_tab.ts): the Sets tab's rail beside the
+     paperdoll, one row per set with its spec, piece count and actions. */
+  #char-window .char-sets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  #char-window .char-sets-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+  #char-window .char-sets-intro,
+  #char-window .char-sets-hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #char-window .char-sets-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  #char-window .char-set-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--color-border-showcase);
+    border-radius: 4px;
+  }
+  #char-window .char-set-row.is-active {
+    border-color: var(--gold);
+  }
+  #char-window .char-set-main {
+    padding-right: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-xs) var(--spacing-sm);
+  }
+  #char-window .char-set-name {
+    font-family: var(--title-font);
+    color: var(--gold);
+    overflow-wrap: anywhere;
+  }
+  #char-window .char-set-summary {
+    flex-basis: 100%;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  #char-window .char-set-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+  #char-window .char-set-btn {
+    min-height: 28px;
+  }
+  body.mobile-touch #char-window .char-set-btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  /* Delete sits in the row's top corner, apart from the actions you use often. */
+  #char-window .char-set-del {
+    position: absolute;
+    top: var(--spacing-xs);
+    right: var(--spacing-xs);
+  }
   /* The Specialization board's mastery line: name in gold, the description in
      the muted note tone, under a hairline like the board title's. */
   #char-window .char-spec-mastery {

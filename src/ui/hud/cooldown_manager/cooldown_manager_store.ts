@@ -64,6 +64,17 @@ export class CooldownManagerStore {
     this.data = this.load();
   }
 
+  /** The localStorage key this store reads and writes (a saved set's device prefs
+   *  snapshot it, src/ui/hud/sets/set_device_prefs.ts). */
+  get storageKey(): string {
+    return this.key;
+  }
+
+  /** Re-read the stored document, after a saved set wrote it back. */
+  reload(): void {
+    this.data = this.load();
+  }
+
   private load(): StoredCooldownManager {
     try {
       const raw: unknown = JSON.parse(this.storage?.getItem(this.key) ?? 'null');

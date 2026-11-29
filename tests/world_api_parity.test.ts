@@ -553,7 +553,8 @@ export const IWORLD_MEMBERS = [
   { name: 'respec', kind: 'method' },
   { name: 'setSpec', kind: 'method' },
   { name: 'selectTalentRow', kind: 'method' },
-  { name: 'saveLoadout', kind: 'method' },
+  { name: 'saveSet', kind: 'method' },
+  { name: 'renameLoadout', kind: 'method' },
   { name: 'switchLoadout', kind: 'method' },
   { name: 'deleteLoadout', kind: 'method' },
   // --- rideable ground mounts (IWorldMounts) ---
@@ -1031,9 +1032,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // Saved sets replace saveLoadout with saveSet and add renameLoadout: 472/140/332.
+    expect(IWORLD_MEMBERS.length).toBe(472);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(332);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1384,6 +1386,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'reliquaryRarity',
       'reliquaryRecent',
       'renameBuddy',
+      'renameLoadout',
       'renamePet',
       'renown',
       'reportTelemetry',
@@ -1408,7 +1411,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
       'saveActionBarLayout',
-      'saveLoadout',
+      'saveSet',
       'searchCharacters',
       'selectAccountBank',
       'selectTalentRow',
@@ -1898,6 +1901,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'reliquaryPageCompletion',
       'reliquaryRarity',
       'renameBuddy',
+      'renameLoadout',
       'renamePet',
       'reportTelemetry',
       'requestAccountBanks',
@@ -1917,7 +1921,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
       'saveActionBarLayout',
-      'saveLoadout',
+      'saveSet',
       'searchCharacters',
       'selectAccountBank',
       'selectTalentRow',
@@ -2298,7 +2302,8 @@ const FACET_TALENTS = [
   'respec',
   'setSpec',
   'selectTalentRow',
-  'saveLoadout',
+  'saveSet',
+  'renameLoadout',
   'switchLoadout',
   'deleteLoadout',
 ] as const satisfies readonly (keyof IWorldTalents)[];
@@ -2887,8 +2892,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

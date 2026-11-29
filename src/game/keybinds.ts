@@ -804,6 +804,17 @@ export class Keybinds {
     this.load();
   }
 
+  /** The localStorage key this profile reads and writes (a saved set's device
+   *  prefs snapshot it, src/ui/hud/sets/set_device_prefs.ts). */
+  get storageKey(): string {
+    return this.storeKey;
+  }
+
+  /** Re-read this profile from storage, after a saved set wrote it back. */
+  reload(): void {
+    this.load();
+  }
+
   private defaults(): Map<string, (string | null)[]> {
     const m = new Map<string, (string | null)[]>();
     for (const a of BIND_ACTIONS) {
