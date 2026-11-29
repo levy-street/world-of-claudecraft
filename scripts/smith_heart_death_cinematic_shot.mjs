@@ -5,16 +5,18 @@
 // `/dev heart kill final` after a pull) and filmed through the game's own
 // cinematic camera with the HUD's own hold (no style overrides), as a CDP
 // screencast; one still per beat; an mp4 with the two voice clips laid on
-// their beats when ffmpeg is at hand. A few dev-only stand-in raiders stand
-// for scale. Evidence tooling, not a repo test. Needs a dev Vite serving the
-// worktree.
+// their beats when ffmpeg is at hand, and a contact sheet of a frame every
+// two seconds. A few dev-only raiders (and the exit portal, spawned by hand
+// when the dev instance has none) stand in the room: the cinematic itself
+// must keep every one of them out of its frame. Evidence tooling, not a repo
+// test. Needs a dev Vite serving the worktree.
 //
 //   node scripts/smith_heart_death_cinematic_shot.mjs <outDir>
 //
-// Env: SHOT_URL (http://127.0.0.1:5191/), SHOT_W / SHOT_H (1600x900),
+// Env: SHOT_URL (http://127.0.0.1:5195/), SHOT_W / SHOT_H (1920x1080),
 // SHOT_PRESET (4), SHOT_KILL (0), SHOT_SETTLE (16000: the arrival plays out
 // first), SHOT_BEATS (comma list of scene seconds for the stills),
-// SHOT_VIDEO (1).
+// SHOT_VIDEO (1), SHOT_SECONDS (25.95: the scene to its hand-back, never the HUD after).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -23,14 +25,14 @@ import puppeteer from 'puppeteer-core';
 import { BROWSER_PATH } from './browser_path.mjs';
 import { enterOfflineGame } from './enter_offline_game.mjs';
 
-const URL = process.env.SHOT_URL ?? 'http://127.0.0.1:5191/';
+const URL = process.env.SHOT_URL ?? 'http://127.0.0.1:5195/';
 const OUT = process.argv[2] ?? path.join('tmp', 'smith_heart_death_cinematic');
-const W = Number(process.env.SHOT_W ?? 1600);
-const H = Number(process.env.SHOT_H ?? 900);
+const W = Number(process.env.SHOT_W ?? 1920);
+const H = Number(process.env.SHOT_H ?? 1080);
 const PRESET = Number(process.env.SHOT_PRESET ?? 4);
 const KILL = process.env.SHOT_KILL === '1';
 const VIDEO = process.env.SHOT_VIDEO !== '0';
-const SECONDS = 27;
+const SECONDS = Number(process.env.SHOT_SECONDS ?? 25.95);
 const BEATS = (process.env.SHOT_BEATS ?? '1.2,3.6,8.5,13.5,18.2,20.4,23.8').split(',').map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -146,6 +148,21 @@ try {
   fs.mkdirSync(OUT, { recursive: true });
   // The screencast: every frame Chrome paints, stamped.
   const cdp = await page.createCDPSession();
+  // The screencast films the window, not the emulated viewport: size the
+  // window to the frame first (else a headless 800x600 window crops it).
+  try {
+    const { windowId } = await cdp.send('Browser.getWindowForTarget');
+    await cdp.send('Browser.setWindowBounds', { windowId, bounds: { width: W, height: H } });
+  } catch {
+    /* not every host exposes the window */
+  }
+  await cdp.send('Emulation.setDeviceMetricsOverride', {
+    width: W,
+    height: H,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await sleep(1500);
   const frames = [];
   const frameDir = path.join(OUT, 'frames');
   fs.mkdirSync(frameDir, { recursive: true });
@@ -168,6 +185,33 @@ try {
       everyNthFrame: 1,
     });
   if (KILL) await chat('/dev heart final pull', 3000);
+  // The exit the real kill opens (a dev instance may never spawn it): set
+  // down by hand so the capture proves the scene keeps it out of frame.
+  await page.evaluate(
+    async ([bx, bz]) => {
+      const w = window.__game.world;
+      const c = w.ctx;
+      if ([...w.entities.values()].some((e) => e.templateId === 'dungeon_exit')) return;
+      const m = await import('/src/sim/entity.ts');
+      const p = w.player;
+      const boss = [...w.entities.values()].find(
+        (e) => e.templateId === 'heart_masterless_strength',
+      );
+      const o = boss ? { x: boss.pos.x - bx, z: boss.pos.z - bz } : { x: p.pos.x, z: p.pos.z };
+      const e = m.createGroundObject(
+        c.nextId++,
+        '',
+        'Exit',
+        c.groundPos(o.x + bx + 20, o.z + bz + 20),
+      );
+      e.templateId = 'dungeon_exit';
+      e.dungeonId = 'smith_heart';
+      e.objectItemId = null;
+      e.lootable = true;
+      c.addEntity(e);
+    },
+    [BOSS.x, BOSS.z],
+  );
   t0 = Date.now() / 1000;
   await chat(KILL ? '/dev heart kill final' : '/dev heart cinematic', 0);
   // The stills on their beats.
@@ -228,6 +272,20 @@ try {
         path.join(OUT, 'cinematica_muerte.mp4'),
       ]);
       console.log('VIDEO', path.join(OUT, 'cinematica_muerte.mp4'));
+      // A contact sheet: one frame every two seconds, four across.
+      execFileSync(ffmpeg, [
+        '-y',
+        '-i',
+        path.join(OUT, 'cinematica_muerte.mp4'),
+        '-vf',
+        'fps=0.5,scale=480:-1,tile=4x4:padding=4:color=black',
+        '-frames:v',
+        '1',
+        '-update',
+        '1',
+        path.join(OUT, 'contact_sheet.jpg'),
+      ]);
+      console.log('SHEET', path.join(OUT, 'contact_sheet.jpg'));
     } catch (e) {
       console.log('no video:', e.message);
     }

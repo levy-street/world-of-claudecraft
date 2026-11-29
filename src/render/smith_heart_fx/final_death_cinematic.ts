@@ -93,10 +93,14 @@ export class FinalDeathCinematic {
       return;
     }
     const s = deathCamera(this.input, this.shot);
-    // STORYBOARD (wip only): a capture rig may reframe the shot.
-    const cam = (globalThis as { __wocDeathCam?: (i: DeathCameraInput, s: DeathCameraShot) => void })
-      .__wocDeathCam;
-    if (cam) cam(this.input, s);
+    // Dev builds only: a capture rig may read (or reframe) the shot
+    // (scripts/death_storyboard_rig.mjs).
+    if (import.meta.env?.DEV) {
+      const cam = (
+        globalThis as { __wocDeathCam?: (i: DeathCameraInput, s: DeathCameraShot) => void }
+      ).__wocDeathCam;
+      if (cam) cam(this.input, s);
+    }
     f.t = t;
     f.px = s.px;
     f.py = s.py;

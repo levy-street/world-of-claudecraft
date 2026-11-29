@@ -714,8 +714,11 @@ export class FinalFx {
     const dead = this.deadKnown;
     // The death's clock (a dev replay plays it on the living body).
     this.deathT = deathSceneTime(this.clock, this.deadAt, this.replayAt, dead);
-    // STORYBOARD (wip only): hold the scene's clock on a chosen second.
-    const hold = (globalThis as { __wocDeathHold?: number }).__wocDeathHold;
+    // Dev builds only: a capture rig may hold the scene's clock on a chosen
+    // second (scripts/death_storyboard_rig.mjs).
+    const hold = import.meta.env?.DEV
+      ? (globalThis as { __wocDeathHold?: number }).__wocDeathHold
+      : undefined;
     if (typeof hold === 'number' && this.deathT >= 0) {
       if (!dead) this.replayAt = this.clock - hold;
       else this.deadAt = this.clock - hold;

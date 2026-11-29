@@ -55,7 +55,8 @@ const chat = async (c, wait = 900) => {
   await page.evaluate((line) => window.__game.world.chat(line), c);
   await sleep(wait);
 };
-for (const c of ['/dev level 20', '/dev god', '/dev heart enter', '/dev noaggro']) await chat(c, 1500);
+for (const c of ['/dev level 20', '/dev god', '/dev heart enter', '/dev noaggro'])
+  await chat(c, 1500);
 await chat('/dev heart kill trash', 600);
 await chat('/dev heart gates', 600);
 await chat('/dev heart tp final', 4000);
@@ -94,15 +95,27 @@ await page.evaluate(
     input.camYaw = p.facing + Math.PI;
     input.camPitch = 0.32;
     input.camDist = 14;
-    setInterval(() => {
-      const v = window.__game.renderer.views.get(w.playerId);
-      if (v) v.group.traverse((o) => o.layers.set(31));
-    }, 250);
+    // Raiders and a pet stand round the viewer: the cinematic itself must
+    // keep every one of them (and the viewer) out of its frame.
+    ['paladin', 'mage', 'priest', 'hunter', 'warlock'].forEach((c, i) => {
+      const id = w.addPlayer(c, `Raider${i + 1}`);
+      const e = w.entities.get(id);
+      e.devGod = true;
+      const a = p.facing + Math.PI / 2 + (i - 2) * 0.5;
+      const r = 4 + (i % 2) * 3;
+      const q = w.ctx.groundPos(g.x + Math.sin(a) * r, g.z + Math.cos(a) * r);
+      e.pos = { ...q };
+      e.prevPos = { ...q };
+      e.facing = p.facing;
+      w.ctx.rebucket(e);
+    });
     window.__wocDeathCam = (i, s) => {
       window.__lastIn = JSON.parse(JSON.stringify(i));
-      if (window.__camFn) window.__camFn(i, s);
-      s.bars = 1;
-      s.weight = 1;
+      if (window.__camFn) {
+        window.__camFn(i, s);
+        s.bars = 1;
+        s.weight = 1;
+      }
       window.__lastShot = { ...s };
     };
   },
@@ -131,7 +144,7 @@ for (;;) {
     let jobs;
     try {
       jobs = JSON.parse(fs.readFileSync(fp, 'utf8'));
-    } catch (e) {
+    } catch {
       await sleep(300);
       continue;
     }
