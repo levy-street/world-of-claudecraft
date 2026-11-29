@@ -4,7 +4,10 @@
 
 import {
   IGNIVAR_APOCALYPSE_HP_THRESHOLD,
+  IGNIVAR_FORGE_STRIKE_MAX_HP,
   IGNIVAR_LAST_INFERNO_HP_THRESHOLD,
+  IGNIVAR_MOLTEN_ARMOR_PER_STACK,
+  IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS,
 } from '../sim/encounters/ignivar';
 import {
   NYTHRAXIS_DEATHLESS_CAST,
@@ -25,6 +28,10 @@ import {
   NYTHRAXIS_SOUL_REND_MARKS_HEROIC,
   NYTHRAXIS_SOUL_REND_STACK_RANGE,
 } from '../sim/encounters/nythraxis';
+import {
+  TANK_SWAP_DROP_SECONDS,
+  TANK_SWAP_STACK_SECONDS,
+} from '../sim/encounters/tank_swap_stacks';
 import {
   VARKHUL_FORGESTORM_WAVES,
   VARKHUL_MAKERS_BRAND_TANK_SWAP_STACKS,
@@ -82,7 +89,6 @@ import {
   nythraxisBoneStormWhirlTickMaxHp,
 } from '../sim/nythraxis_bone_storm';
 import {
-  NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
@@ -218,7 +224,14 @@ const IGNIVAR_PHASES: readonly PhaseDefinition[] = [
         responseKey: key('ignivar.forgeStrikeResponse'),
         roles: ['tank', 'healer'],
         flags: ['important'],
-        values: { stacks: 2 },
+        values: {
+          stacks: IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS,
+          stackEvery: TANK_SWAP_STACK_SECONDS,
+          drop: TANK_SWAP_DROP_SECONDS,
+          perStack: IGNIVAR_MOLTEN_ARMOR_PER_STACK,
+          hit: IGNIVAR_FORGE_STRIKE_MAX_HP,
+        },
+        percentValues: ['perStack', 'hit'],
       },
       {
         id: 'brand-of-the-pyre',
@@ -570,7 +583,8 @@ const NYTHRAXIS_PHASES: readonly PhaseDefinition[] = [
           hitHeroic: nythraxisDreadCurseHitMaxHp('heroic'),
           perStackNormal: NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
           perStackHeroic: NYTHRAXIS_DREAD_CURSE_PER_STACK_HEROIC,
-          duration: NYTHRAXIS_DREAD_CURSE_DURATION,
+          stackEvery: TANK_SWAP_STACK_SECONDS,
+          drop: TANK_SWAP_DROP_SECONDS,
         },
         percentValues: ['hitNormal', 'hitHeroic', 'perStackNormal', 'perStackHeroic'],
       },

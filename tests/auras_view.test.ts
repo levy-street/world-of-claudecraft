@@ -433,6 +433,44 @@ describe('createAurasView: derivation per mode', () => {
     expect(text(Number.POSITIVE_INFINITY)).toBe(''); // truly permanent: no label
   });
 
+  it('shows a held tank-swap debuff as a stack count with no countdown, and a real timer off-aggro', () => {
+    // The shape src/sim/encounters/tank_swap_stacks.ts keeps on the tank: permanent
+    // while they hold the boss (nothing is running down, so no number may count),
+    // a true 14 s countdown once the boss is on someone else.
+    const v = createAurasView('debuffs', deps());
+    const held = v.tick(
+      entity([
+        aura({
+          id: 'nythraxis_dread_curse',
+          kind: 'vuln_source',
+          remaining: 14,
+          duration: 14,
+          permanent: true,
+          stacks: 3,
+          value: 1.05,
+        }),
+      ]),
+    ).slots[0];
+    expect(held.stacksText).toBe('3');
+    expect(held.durationText).toBe('');
+    expect(held.expiring).toBe(false);
+    const off = v.tick(
+      entity([
+        aura({
+          id: 'nythraxis_dread_curse',
+          kind: 'vuln_source',
+          remaining: 9,
+          duration: 14,
+          stacks: 3,
+          value: 1.05,
+        }),
+      ]),
+    ).slots[0];
+    expect(off.stacksText).toBe('3');
+    expect(off.durationText).toBe('9s');
+    expect(off.toggle).toBe(false);
+  });
+
   it('hides the countdown under a PERMANENT aura: a state, not a timer', () => {
     // The world boss's standing ward and the slumber he wears in bed are backed by a long
     // finite duration purely so nothing expires them; "1h" under the icon and "3600 seconds

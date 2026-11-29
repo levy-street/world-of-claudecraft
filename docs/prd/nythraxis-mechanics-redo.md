@@ -227,7 +227,7 @@ the fire patches are shader-driven ground visuals and need no GLB).
 
 | Role | Task | What failure costs |
 |---|---|---|
-| Tanks | Taunt-swap at 2 Dread Curse stacks | Third stack plus Gravebreaker kills the tank |
+| Tanks | Taunt-swap at 3 Dread Curse stacks | Each further stack, one every 6 s, makes every hit bigger until the tank dies |
 | Tanks | Face Gravebreaker away from the raid | 1.5x splash on the melee |
 | Tank | Drag him onto every Binding Sigil inside 15 s, through the fire | 40% raid hit and a permanent +20% until the next binding |
 | Off-tank | Pick up Royal Guards (phase 1) and the heroic court (phase 2) | Guards free-cast on healers; Malric heals the boss |
@@ -249,7 +249,7 @@ Unbound sigils (compounding boss damage against the clock).
 
 | Mechanic | Normal | Heroic |
 |---|---|---|
-| Dread Curse | 25% hit, +35% per stack, swap at 2, no stack limit (capped at 3 until 2026-11-28) | 30% hit, +45% per stack, swap at 2, no stack limit |
+| Dread Curse | 25% hit every 12 s; one stack per 6 s of holding the boss, +35% per stack, no stack limit, swap at 3, all stacks drop after 14 s off-aggro (section 20) | 30% hit every 12 s; same stacking, +50% per stack |
 | Bone Spike | every 24 s, 2 victims, 8%/s, 4 hits to shatter, 55 s per-raider cooldown (v0.42.2) | every 20 s, 3 victims, 10%/s, 6 hits to shatter, 55 s per-raider cooldown (v0.42.2) |
 | Grave Eruption | every 15 s, 4 circles, 45%, flame 12 s at 6%/s | every 12 s, 6 circles, 75%, flame never goes out (clears at the transition) at 9%/s |
 | Binding Sigil | every 45 s, on one of the two flanking platforms 30 yd to the raid's left or right of the spawn (alternating, v0.42.2), 4 yd, 15 s to bind, +4%/stack, Bound 10 s, Unbound 40%, keeps +20% | every 40 s, same placement, 3 yd, 12 s, +5%/stack, Bound 8 s, Unbound 60%, keeps +25%, may land in fire |
@@ -687,3 +687,39 @@ and the `openingSlamSpent` storm flag, the opening constants and
 slam number per difficulty; the sentence about the first slam is deleted
 from the English copy and every locale overlay. Whirl tick, cadence, charge
 count and radius are unchanged.
+
+## 20. Dread Curse counted from held time (2026-11-29)
+
+This supersedes the Dread Curse stacking rules in sections 3, 7, 12 and 13
+above; the hit itself is unchanged.
+
+- Stacks no longer come from the Dread Curse hit. The tank Nythraxis is
+  targeting gains one stack for every 6 seconds of holding him, with no
+  limit. Held time is tracked per tank (stacks are the whole number of 6
+  second blocks held), so a threat flicker barely moves the count.
+- The held clock only runs while he is fighting that tank. It stands still
+  through the Aldric transition (he keeps his target but does not attack) and
+  while he has no target. Bone Storm still clears every stack, and the held
+  time with it, the instant it begins.
+- Each stack is still a source-scoped vulnerability on ALL damage from
+  Nythraxis: +35% per stack on Normal, +50% on Heroic (was +45%).
+- The hit keeps its size and cadence: 25% of maximum health on Normal, 30% on
+  Heroic, every 12 seconds in melee reach. It is amplified by the stacks.
+- The swap point is three stacks (was two). The swap callout fires when the
+  holder reaches three and again on every stack past it.
+- Once Nythraxis targets another player, the old tank's stacks all drop
+  together after 14 seconds off-aggro, shorter than the 18 seconds the new
+  tank takes to reach the swap point. Regaining aggro before then resets that
+  clock and keeps the stacks. A wipe, a reset, or the kill clears everything.
+- The swap rule (`enforceNythraxisDreadCurseSwap`) keeps the boss on
+  whichever of the two tanks has fewer stacks: a taunt back by the tank who
+  still carries more is refused, and a tie lets the taunt through. The old
+  rule waited for the previous holder to be at zero, which the new holder now
+  leaves within 6 seconds.
+- The debuff shows no countdown while its owner holds the boss, and the real
+  time left before the drop once they are off-aggro.
+
+The numbers come from Monte Carlo runs against parsed tanks and real kill
+lengths: two tanks swapping at three stacks live at real healing levels, and
+a lone tank does not. The stacking is shared with Ignivar's Molten Armor
+(`src/sim/encounters/tank_swap_stacks.ts`).

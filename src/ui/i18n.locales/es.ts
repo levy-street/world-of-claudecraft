@@ -6169,7 +6169,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.mech.deathless_rage':
     'Furia Inmortal (se interrumpe en las piedras de guardia)',
   'hudChrome.finder.mech.dread_curse':
-    'Maldición pavorosa (perjuicio acumulativo para cambiar de tanque, cambia con 2 acumulaciones)',
+    'Maldición pavorosa (perjuicio acumulativo para cambiar de tanque, cambia con 3 acumulaciones)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Tajo del Acechador de la Muerte (tajo frontal)',
   'hudChrome.finder.mech.enrage': 'Entra en furia al tener poca salud',
   'hudChrome.finder.mech.grave_cleaver': 'Hacha Funebra (tajo frontal)',
@@ -17567,9 +17567,9 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Ignivar enlaza a las parejas cercanas. Separarse demasiado o cruzar la cadena de otra pareja provoca daño letal.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Golpe de la Forja',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Los tanques deben rotar a las {stacks} acumulaciones. Los sanadores deben prepararse para el golpe y los primeros ataques cuerpo a cuerpo del nuevo tanque.',
+    'Los tanques deben rotar a las {stacks} acumulaciones: el otro tanque provoca y mantiene a Ignivar hasta que desaparezcan las acumulaciones del primer tanque. Los sanadores deben prepararse para el golpe y los primeros ataques cuerpo a cuerpo del nuevo tanque.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar golpea a su tanque actual y añade una acumulación de Armadura fundida, que aumenta el daño recibido de Ignivar. Las acumulaciones no tienen límite.',
+    'El tanque al que ataca Ignivar gana una acumulación de Armadura fundida cada {stackEvery} s, sin límite. Cada acumulación aumenta todo el daño que ese tanque recibe de Ignivar en {perStack}. Todas las acumulaciones desaparecen {drop} s después de que Ignivar ataque a otro jugador. Golpe de la Forja también golpea a su tanque actual con {hit} de la salud máxima como daño de Fuego.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Un muro de fuego en expansión cruza la arena, dejando dos huecos opuestos y lanzando mucho más lejos a los jugadores golpeados.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Ola de la Forja',
@@ -18436,7 +18436,9 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'La Corona perdura: {stacks} acumulaciones, {pct}% más de daño y ataques un {haste}% más rápidos. La banda se quedó sin tiempo.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Cada acumulación aumenta el daño recibido de Nythraxis en un {perStack}% durante {duration} s, sin límite de acumulaciones: ahora {stacks} acumulaciones, {pct}% más de daño. Cada {every} s, su siguiente golpe contra su objetivo inflige un {hit}% de la salud máxima y añade una acumulación. Los tanques deben cambiar a las {swap} acumulaciones.',
+    'Aumenta el daño recibido de Nythraxis en un {pct}% ({perStack}% por acumulación). El tanque al que ataca Nythraxis gana una acumulación cada {stackEvery} s, sin límite. Todas las acumulaciones desaparecen {drop} s después de que ataque a otro jugador. Cada {every} s, también golpea a su objetivo con un {hit}% de la salud máxima. Los tanques deben cambiar a las {swap} acumulaciones.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Aumenta el daño recibido de Ignivar en un {pct}% ({perStack}% por acumulación). El tanque al que ataca Ignivar gana una acumulación cada {stackEvery} s, sin límite. Todas las acumulaciones desaparecen {drop} s después de que ataque a otro jugador. Los tanques deben cambiar a las {swap} acumulaciones.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Empalado en una Púa ósea: no puedes actuar y pierdes un {normal}% de tu salud máxima cada {interval} s ({heroic}% en heroico) hasta que la banda destruya la púa.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18627,12 +18629,12 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Cada {every} s, Nythraxis lanza Rabia inmortal durante {cast} s. Mientras lanza, cada piedra de resguardo encendida puede ser canalizada por un miembro de la banda durante {channel} s. Si tres miembros distintos completan cada uno una piedra de resguardo antes de que termine el lanzamiento, la Rabia se interrumpe y Nythraxis queda aturdido durante {stun} s. Si no, cada miembro de la banda recibe {damageNormal} de su salud máxima como daño de las Sombras.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Cada {every} s, Nythraxis golpea a su tanque actual con {hitHeroic} de la salud máxima como daño de las Sombras y añade una acumulación de Maldición pavorosa. Durante {duration} s, cada acumulación aumenta el daño que ese tanque recibe de Nythraxis en {perStackHeroic}. Las acumulaciones no tienen límite.',
+    'El tanque al que ataca Nythraxis gana una acumulación de Maldición pavorosa cada {stackEvery} s, sin límite. Cada acumulación aumenta todo el daño que ese tanque recibe de Nythraxis en {perStackHeroic}. Todas las acumulaciones desaparecen {drop} s después de que Nythraxis ataque a otro jugador. Cada {every} s, también golpea a su tanque actual con {hitHeroic} de la salud máxima como daño de las Sombras.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Maldición pavorosa',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Los tanques cambian a {stacks} acumulaciones: el otro tanque provoca y el tanque maldito permanece fuera del cono de Quebrantatumbas mientras se desvanecen las acumulaciones. Los sanadores preparan al tanque entrante antes del cambio.',
+    'Los tanques cambian a {stacks} acumulaciones: el otro tanque provoca y el tanque maldito permanece fuera del cono de Quebrantatumbas hasta que desaparezcan las acumulaciones. Los sanadores preparan al tanque entrante antes del cambio.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Cada {every} s, Nythraxis golpea a su tanque actual con {hitNormal} de la salud máxima como daño de las Sombras y añade una acumulación de Maldición pavorosa. Durante {duration} s, cada acumulación aumenta el daño que ese tanque recibe de Nythraxis en {perStackNormal}. Las acumulaciones no tienen límite.',
+    'El tanque al que ataca Nythraxis gana una acumulación de Maldición pavorosa cada {stackEvery} s, sin límite. Cada acumulación aumenta todo el daño que ese tanque recibe de Nythraxis en {perStackNormal}. Todas las acumulaciones desaparecen {drop} s después de que Nythraxis ataque a otro jugador. Cada {every} s, también golpea a su tanque actual con {hitNormal} de la salud máxima como daño de las Sombras.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Cada {everyHeroic} s, manos esqueléticas marcan {countHeroic} círculos de {radius} yd bajo miembros de la banda. Tras {warning} s, cada círculo erupciona e inflige {burstHeroic} de la salud máxima como daño de las Sombras; luego arde como Llama sepulcral durante {flameHeroic} s e inflige {tickHeroic} de la salud máxima cada segundo a cualquiera que permanezca dentro. Nunca ocurre mientras haya marcas de Desgarro de alma activas ni en los {gap} s posteriores a que desaparezcan.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Erupción sepulcral',

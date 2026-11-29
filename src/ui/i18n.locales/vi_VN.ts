@@ -6118,7 +6118,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lootMaybe': 'Tối đa một trong số này có thể rơi:',
   'hudChrome.finder.mech.deathless_rage': 'Thịnh Nộ Bất Tử (bị gián đoạn tại các đá hộ mệnh)',
   'hudChrome.finder.mech.dread_curse':
-    'Lời Nguyền Kinh Hoàng (hiệu ứng bất lợi cộng dồn để đổi tank, đổi ở 2 cộng dồn)',
+    'Lời Nguyền Kinh Hoàng (hiệu ứng bất lợi cộng dồn để đổi tank, đổi ở 3 cộng dồn)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Chém Ngang Thần Chết (chém ngang phía trước)',
   'hudChrome.finder.mech.enrage': 'Nổi giận khi máu thấp',
   'hudChrome.finder.mech.grave_cleaver': 'Chém Mộ Phần (chém ngang phía trước)',
@@ -17386,9 +17386,9 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Hỏa Ngục Cuối Cùng: hạ gục Ignivar trước khi toàn đội bị diệt, trong khi thiên thạch, đòn quét phía trước nhanh hơn, và Hỏa Ngục Xoay Vòng vẫn tiếp diễn.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Đòn Lò Rèn',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Tank nên đổi người ở {stacks} tầng. Healer cần chuẩn bị cho đòn đánh và những đòn cận chiến đầu tiên của tank mới.',
+    'Tank nên đổi người ở {stacks} tầng: tank kia khiêu khích và giữ Ignivar cho đến khi các tầng của tank đầu tiên biến mất. Healer cần chuẩn bị cho đòn đánh và những đòn cận chiến đầu tiên của tank mới.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar giáng đòn vào tank hiện tại và thêm một cộng dồn Giáp Nóng Chảy, làm tăng sát thương nhận từ Ignivar. Số cộng dồn không có giới hạn.',
+    'Tank đang bị Ignivar tấn công nhận một cộng dồn Giáp Nóng Chảy mỗi {stackEvery} giây, không có giới hạn. Mỗi cộng dồn tăng mọi sát thương tank đó nhận từ Ignivar thêm {perStack}. Mọi cộng dồn biến mất {drop} giây sau khi Ignivar tấn công người chơi khác. Đòn Lò Rèn còn đánh tank hiện tại của hắn gây {hit} máu tối đa dưới dạng sát thương Lửa.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Một bức tường lửa đang mở rộng quét qua đấu trường, chừa lại hai khoảng hở đối diện nhau và hất văng người chơi bị trúng xa hơn nhiều.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Sóng Lò Rèn',
@@ -18294,7 +18294,9 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Vương Miện Trường Tồn: {stacks} cộng dồn, thêm {pct}% sát thương và đòn đánh nhanh hơn {haste}%. Raid đã hết thời gian.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Mỗi cộng dồn tăng sát thương nhận từ Nythraxis thêm {perStack}% trong {duration} giây, không giới hạn số cộng dồn: hiện {stacks} cộng dồn, thêm {pct}% sát thương. Mỗi {every} giây, đòn đánh tiếp theo của hắn lên mục tiêu gây {hit}% máu tối đa và thêm một cộng dồn. Tank nên đổi ở {swap} cộng dồn.',
+    'Tăng sát thương nhận từ Nythraxis thêm {pct}% ({perStack}% mỗi cộng dồn). Tank đang bị Nythraxis tấn công nhận một cộng dồn mỗi {stackEvery} giây, không có giới hạn. Mọi cộng dồn biến mất {drop} giây sau khi hắn tấn công người chơi khác. Mỗi {every} giây, hắn còn đánh mục tiêu gây {hit}% máu tối đa. Tank nên đổi ở {swap} cộng dồn.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Tăng sát thương nhận từ Ignivar thêm {pct}% ({perStack}% mỗi cộng dồn). Tank đang bị Ignivar tấn công nhận một cộng dồn mỗi {stackEvery} giây, không có giới hạn. Mọi cộng dồn biến mất {drop} giây sau khi hắn tấn công người chơi khác. Tank nên đổi ở {swap} cộng dồn.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Bị Cọc Xương xuyên thủng: bạn không thể hành động và mất {normal}% máu tối đa mỗi {interval} giây ({heroic}% ở Heroic) cho đến khi raid phá hủy cọc.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18480,12 +18482,12 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Mỗi {every} giây, Nythraxis niệm Cơn Thịnh Nộ Bất Tử trong {cast} giây. Trong lúc hắn niệm, mỗi đá hộ vệ đang sáng có thể được một raider dẫn truyền trong {channel} giây. Nếu ba raider khác nhau mỗi người hoàn tất một đá hộ vệ trước khi phép kết thúc, Cơn Thịnh Nộ bị ngắt và Nythraxis bị choáng trong {stun} giây. Nếu không, mỗi raider nhận {damageNormal} máu tối đa dưới dạng sát thương Bóng Tối.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Mỗi {every} giây, Nythraxis đánh tank hiện tại của hắn gây {hitHeroic} máu tối đa dưới dạng sát thương Bóng Tối và thêm một cộng dồn Lời Nguyền Kinh Hoàng. Trong {duration} giây, mỗi cộng dồn tăng sát thương tank đó nhận từ Nythraxis thêm {perStackHeroic}. Số cộng dồn không có giới hạn.',
+    'Tank đang bị Nythraxis tấn công nhận một cộng dồn Lời Nguyền Kinh Hoàng mỗi {stackEvery} giây, không có giới hạn. Mỗi cộng dồn tăng mọi sát thương tank đó nhận từ Nythraxis thêm {perStackHeroic}. Mọi cộng dồn biến mất {drop} giây sau khi Nythraxis tấn công người chơi khác. Mỗi {every} giây, hắn còn đánh tank hiện tại của hắn gây {hitHeroic} máu tối đa dưới dạng sát thương Bóng Tối.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Lời Nguyền Kinh Hoàng',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Tank đổi ở {stacks} cộng dồn: tank kia khiêu khích và tank bị nguyền rủa đứng ngoài hình nón Phá Mộ trong lúc cộng dồn phai đi. Người hồi máu chuẩn bị cho tank sắp nhận boss trước khi đổi.',
+    'Tank đổi ở {stacks} cộng dồn: tank kia khiêu khích và tank bị nguyền rủa đứng ngoài hình nón Phá Mộ cho đến khi cộng dồn biến mất. Người hồi máu chuẩn bị cho tank sắp nhận boss trước khi đổi.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Mỗi {every} giây, Nythraxis đánh tank hiện tại của hắn gây {hitNormal} máu tối đa dưới dạng sát thương Bóng Tối và thêm một cộng dồn Lời Nguyền Kinh Hoàng. Trong {duration} giây, mỗi cộng dồn tăng sát thương tank đó nhận từ Nythraxis thêm {perStackNormal}. Số cộng dồn không có giới hạn.',
+    'Tank đang bị Nythraxis tấn công nhận một cộng dồn Lời Nguyền Kinh Hoàng mỗi {stackEvery} giây, không có giới hạn. Mỗi cộng dồn tăng mọi sát thương tank đó nhận từ Nythraxis thêm {perStackNormal}. Mọi cộng dồn biến mất {drop} giây sau khi Nythraxis tấn công người chơi khác. Mỗi {every} giây, hắn còn đánh tank hiện tại của hắn gây {hitNormal} máu tối đa dưới dạng sát thương Bóng Tối.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Mỗi {everyHeroic} giây, bàn tay xương đánh dấu {countHeroic} vòng tròn bán kính {radius} yd dưới chân raider. Sau {warning} giây, mỗi vòng phun trào gây {burstHeroic} máu tối đa dưới dạng sát thương Bóng Tối, rồi cháy thành Lửa Mộ trong {flameHeroic} giây, gây {tickHeroic} máu tối đa mỗi giây cho bất kỳ ai đứng trong đó. Điều này không bao giờ xảy ra khi dấu Xé Linh Hồn còn hiệu lực hoặc trong vòng {gap} giây sau khi dấu biến mất.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Mộ Phần Phun Trào',

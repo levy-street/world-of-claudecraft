@@ -82,6 +82,6 @@ describe('raid avoidable damage tuning', () => {
       nythraxisUnboundHitMaxHp('heroic'),
       nythraxisBoneSlamDamageMaxHp('heroic'),
       nythraxisBoneStormWhirlTickMaxHp('heroic'),
-    ]).toEqual([0.75, 0.09, 0.1, 0.45, 0.6, 0.37, 0.2]);
+    ]).toEqual([0.75, 0.09, 0.1, 0.5, 0.6, 0.37, 0.2]);
   });
 });

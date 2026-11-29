@@ -69,6 +69,22 @@ function setup(opts: { difficulty?: 'normal' | 'heroic'; dpsCount?: number } = {
   return { sim, ctx: ctxOf(sim), tank, dps, boss };
 }
 
+const curseOf = (e: AnyEntity) => e.auras.find((a) => a.id === 'nythraxis_dread_curse');
+
+// Run the Dread Curse driver for `ticks` sim ticks with the HIT parked, so the
+// only thing moving is the held-time stacks (one driver call is one tick).
+function holdDreadCurse(
+  ctx: SimContext,
+  boss: AnyEntity,
+  st: NonNullable<Entity['nythraxis']>,
+  ticks: number,
+): void {
+  for (let i = 0; i < ticks; i++) {
+    st.dreadCurseTimer = 999;
+    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
+  }
+}
+
 describe('Nythraxis encounter module (N1)', () => {
   it('CC-immunity predicates classify raid enemies and control auras', () => {
     const { ctx, boss } = setup();
@@ -567,109 +583,183 @@ describe('Nythraxis encounter module (N1)', () => {
     expect(boss.auras.some((a) => a.id === 'nythraxis_deathless_stun')).toBe(true);
   });
 
-  it('Dread Curse stacks on the aggro holder on BOTH difficulties and survives a tank swap', () => {
+  it('Dread Curse stacks from held time on BOTH difficulties, calls the swap at 3 and past it, and drops off-aggro', () => {
     for (const difficulty of ['normal', 'heroic'] as const) {
       const { sim, ctx, boss, tank, dps } = setup({ difficulty });
       const st = nythraxis.initNythraxisEncounter(boss);
       st.phase = 1;
-      const perStack = difficulty === 'heroic' ? 0.45 : 0.35;
-      st.dreadCurseTimer = 0.01;
-      nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-      let curse = tank.auras.find((a) => a.id === 'nythraxis_dread_curse');
+      const perStack = difficulty === 'heroic' ? 0.5 : 0.35;
+      const swapCallsFor = (pid: number) =>
+        (sim.events as Array<{ type: string; call?: string; pid?: number }>).filter(
+          (e) => e.type === 'nythraxisCallout' && e.call === 'dreadCurseSwap' && e.pid === pid,
+        ).length;
+
+      // One tick short of six seconds held: nothing yet.
+      holdDreadCurse(ctx, boss, st, 6 * 20 - 1);
+      expect(curseOf(tank), difficulty).toBeUndefined();
+      holdDreadCurse(ctx, boss, st, 1);
+      let curse = curseOf(tank);
       expect(curse?.stacks, difficulty).toBe(1);
       expect(curse?.value, difficulty).toBeCloseTo(perStack);
       expect(curse?.kind, difficulty).toBe('vuln_source');
       expect(curse?.encounterOwned, difficulty).toBe(true);
-      expect(st.dreadCurseTimer, difficulty).toBe(12);
+      // No countdown while he holds the boss: nothing is running down.
+      expect(curse?.permanent, difficulty).toBe(true);
 
-      st.dreadCurseTimer = 0.01;
-      nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-      curse = tank.auras.find((a) => a.id === 'nythraxis_dread_curse');
-      expect(curse?.stacks, difficulty).toBe(2);
-      expect(curse?.value, difficulty).toBeCloseTo(perStack * 2);
-      // The second stack is the swap point: the raid gets the callout once.
-      const swapCalls = (sim.events as Array<{ type: string; call?: string }>).filter(
-        (e) => e.type === 'nythraxisCallout' && e.call === 'dreadCurseSwap',
-      );
-      expect(swapCalls.length, difficulty).toBeGreaterThan(0);
+      holdDreadCurse(ctx, boss, st, 6 * 20);
+      expect(curseOf(tank)?.stacks, difficulty).toBe(2);
+      expect(swapCallsFor(tank.id), difficulty).toBe(0);
+      // The third stack is the swap point: the raid gets the callout.
+      holdDreadCurse(ctx, boss, st, 6 * 20);
+      curse = curseOf(tank);
+      expect(curse?.stacks, difficulty).toBe(3);
+      expect(curse?.value, difficulty).toBeCloseTo(perStack * 3);
+      expect(swapCallsFor(tank.id), difficulty).toBe(1);
+      // No limit, and the call repeats on every stack past the swap point.
+      holdDreadCurse(ctx, boss, st, 6 * 20);
+      expect(curseOf(tank)?.stacks, difficulty).toBe(4);
+      expect(swapCallsFor(tank.id), difficulty).toBe(2);
 
       // The swap: the new tank starts at zero while the old tank KEEPS his
-      // stacks (they expire on their own), which is what forces the rotation.
+      // stacks on a real 14 s countdown, which is what forces the rotation.
       boss.aggroTargetId = dps[0].id;
       teleport(sim, dps[0], boss.pos.x, boss.pos.z - 4, boss.pos.y);
-      st.dreadCurseTimer = 0.01;
-      nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-      const swapped = dps[0].auras.find((a) => a.id === 'nythraxis_dread_curse');
-      expect(swapped?.stacks, difficulty).toBe(1);
-      expect(tank.auras.find((a) => a.id === 'nythraxis_dread_curse')?.stacks, difficulty).toBe(2);
+      holdDreadCurse(ctx, boss, st, 1);
+      expect(curseOf(dps[0]), difficulty).toBeUndefined();
+      curse = curseOf(tank);
+      expect(curse?.stacks, difficulty).toBe(4);
+      expect(curse?.permanent, difficulty).not.toBe(true);
+      expect(curse?.remaining, difficulty).toBeCloseTo(14 - 0.05);
+      holdDreadCurse(ctx, boss, st, 6 * 20 - 1);
+      expect(curseOf(dps[0])?.stacks, difficulty).toBe(1);
+      expect(curseOf(tank)?.remaining, difficulty).toBeCloseTo(8);
+      // One tick short of fourteen seconds off-aggro the stacks are all there;
+      // on the tick that completes it they all drop at once.
+      holdDreadCurse(ctx, boss, st, 8 * 20 - 1);
+      expect(curseOf(tank)?.stacks, difficulty).toBe(4);
+      holdDreadCurse(ctx, boss, st, 1);
+      expect(curseOf(tank), difficulty).toBeUndefined();
+      expect(
+        st.dreadCurseHolds?.some((hold) => hold.playerId === tank.id),
+        difficulty,
+      ).toBe(false);
+      expect(curseOf(dps[0])?.stacks, difficulty).toBe(2);
     }
   });
 
-  it('Dread Curse stacks without a limit on a tank that never swaps, each hit bigger', () => {
+  it('the Dread Curse hit adds no stack and is amplified by the live stacks, with no limit', () => {
     for (const difficulty of ['normal', 'heroic'] as const) {
       const { ctx, boss, tank } = setup({ difficulty });
       const st = nythraxis.initNythraxisEncounter(boss);
       st.phase = 1;
-      const perStack = difficulty === 'heroic' ? 0.45 : 0.35;
+      const perStack = difficulty === 'heroic' ? 0.5 : 0.35;
       const hit = difficulty === 'heroic' ? 0.3 : 0.25;
       const base = Math.ceil(tank.maxHp * hit);
-      // Five strikes: past the old cap of three, the fifth still under max health.
+      // Zero through four stacks: past the old cap of three, the last hit
+      // still under max health on both tiers.
       for (let k = 0; k < 5; k++) {
         tank.hp = tank.maxHp;
         st.dreadCurseTimer = 0.01;
         nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-        expect(tank.maxHp - tank.hp, `${difficulty} hit ${k + 1}`).toBe(
+        expect(st.dreadCurseTimer, difficulty).toBe(12);
+        expect(tank.maxHp - tank.hp, `${difficulty} hit at ${k} stacks`).toBe(
           Math.round(base * (1 + k * perStack)),
         );
-        const curse = tank.auras.find((a) => a.id === 'nythraxis_dread_curse');
-        expect(curse?.stacks, difficulty).toBe(k + 1);
-        expect(curse?.value, difficulty).toBeCloseTo(perStack * (k + 1));
+        // The hit itself never changes the count.
+        expect(curseOf(tank)?.stacks ?? 0, difficulty).toBe(k);
+        tank.hp = tank.maxHp;
+        holdDreadCurse(ctx, boss, st, 6 * 20);
+        expect(curseOf(tank)?.stacks, difficulty).toBe(k + 1);
       }
     }
   });
 
-  it('Dread Curse swap holds: a decoy taunt cannot hand the boss back to a still-cursed tank', () => {
+  it('Dread Curse swap holds: the boss stays on whichever tank has fewer stacks', () => {
     const { sim, ctx, boss, tank, dps } = setup();
     const st = nythraxis.initNythraxisEncounter(boss);
     st.phase = 1;
 
-    // First application lands on the tank, who has held aggro from the start.
-    st.dreadCurseTimer = 0.01;
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-    const tankCurse = tank.auras.find((a) => a.id === 'nythraxis_dread_curse');
-    expect(tankCurse?.stacks).toBe(1);
-    const tankRemaining = tankCurse?.remaining;
+    // The tank holds to the swap point.
+    holdDreadCurse(ctx, boss, st, 18 * 20);
+    expect(curseOf(tank)?.stacks).toBe(3);
 
-    // A decoy (any taunt-capable raider, not the assigned off tank) actually
-    // takes the boss for a pass, then the tank immediately taunts back.
-    // Into melee reach first: setup() parks dps back at range, and a taunt
-    // does not by itself walk anyone in.
+    // The other tank takes the boss, then the first tank immediately taunts
+    // back. Into melee reach first: setup() parks dps back at range, and a
+    // taunt does not by itself walk anyone in.
     teleport(sim, dps[0], boss.pos.x, boss.pos.z - 4, boss.pos.y);
     ctx.applyTaunt(dps[0], boss);
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
+    holdDreadCurse(ctx, boss, st, 1);
     expect(boss.aggroTargetId).toBe(dps[0].id);
     ctx.applyTaunt(tank, boss);
     expect(boss.aggroTargetId).toBe(tank.id); // the taunt itself always lands...
 
-    // ...but the swap sticks: the tank still carries a live stack, so the
-    // very next Dread Curse pass refuses the re-taunt and settles the boss
-    // back on the decoy, who takes the next scheduled application instead.
-    st.dreadCurseTimer = 0.01;
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
+    // ...but the swap sticks: the first tank carries more stacks than the
+    // raider now holding the boss, so the very next pass settles him back.
+    holdDreadCurse(ctx, boss, st, 1);
     expect(boss.aggroTargetId).toBe(dps[0].id);
-    expect(dps[0].auras.find((a) => a.id === 'nythraxis_dread_curse')?.stacks).toBe(1);
+    expect(st.dreadCurseHolderId).toBe(dps[0].id);
+    // The refused taunt neither refreshed nor reset the old tank's stacks:
+    // two ticks off-aggro, still counting down.
+    expect(curseOf(tank)?.stacks).toBe(3);
+    expect(curseOf(tank)?.remaining).toBeCloseTo(14 - 2 * 0.05);
 
-    // The tank's original stack is left completely alone: nothing refreshed
-    // or reapplied it, so it is free to fall off on its own clock rather than
-    // reading to the raid as the debuff "resetting".
-    expect(tank.auras.find((a) => a.id === 'nythraxis_dread_curse')?.stacks).toBe(1);
-    expect(tank.auras.find((a) => a.id === 'nythraxis_dread_curse')?.remaining).toBe(tankRemaining);
+    // Still refused while the new holder has gained stacks but fewer than
+    // the old tank (2 against 3): the rule compares counts, not "clean".
+    holdDreadCurse(ctx, boss, st, 12 * 20);
+    expect(curseOf(dps[0])?.stacks).toBe(2);
+    expect(curseOf(tank)?.stacks).toBe(3);
+    ctx.applyTaunt(tank, boss);
+    holdDreadCurse(ctx, boss, st, 1);
+    expect(boss.aggroTargetId).toBe(dps[0].id);
 
-    // A second application on the decoy reaches the swap point in turn: the
-    // boss now genuinely depends on them, exactly like it did the tank.
-    st.dreadCurseTimer = 0.01;
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-    expect(dps[0].auras.find((a) => a.id === 'nythraxis_dread_curse')?.stacks).toBe(2);
+    // Once the old tank's stacks have dropped he has fewer, and his taunt
+    // goes through.
+    holdDreadCurse(ctx, boss, st, 2 * 20);
+    expect(curseOf(tank)).toBeUndefined();
+    ctx.applyTaunt(tank, boss);
+    holdDreadCurse(ctx, boss, st, 1);
+    expect(boss.aggroTargetId).toBe(tank.id);
+    expect(st.dreadCurseHolderId).toBe(tank.id);
+
+    // A tie lets the taunt through too: both at two stacks.
+    holdDreadCurse(ctx, boss, st, 12 * 20 - 1);
+    expect(curseOf(tank)?.stacks).toBe(2);
+    expect(curseOf(dps[0])?.stacks).toBe(2);
+    ctx.applyTaunt(dps[0], boss);
+    holdDreadCurse(ctx, boss, st, 1);
+    expect(boss.aggroTargetId).toBe(dps[0].id);
+  });
+
+  it('regaining aggro before the drop resets the off-aggro clock and keeps the Dread Curse stacks', () => {
+    const { sim, ctx, boss, tank, dps } = setup();
+    const st = nythraxis.initNythraxisEncounter(boss);
+    st.phase = 1;
+    teleport(sim, dps[0], boss.pos.x, boss.pos.z - 4, boss.pos.y);
+
+    holdDreadCurse(ctx, boss, st, 12 * 20);
+    expect(curseOf(tank)?.stacks).toBe(2);
+    // Twelve seconds off-aggro: two seconds from the drop.
+    boss.aggroTargetId = dps[0].id;
+    holdDreadCurse(ctx, boss, st, 12 * 20);
+    expect(curseOf(tank)?.remaining).toBeCloseTo(2);
+    expect(curseOf(dps[0])?.stacks).toBe(2);
+    // He takes the boss back (a tie, so the swap rule allows it): the stacks
+    // stay, the countdown is gone, and the held clock carries on from 12 s.
+    boss.aggroTargetId = tank.id;
+    holdDreadCurse(ctx, boss, st, 1);
+    expect(boss.aggroTargetId).toBe(tank.id);
+    expect(curseOf(tank)?.stacks).toBe(2);
+    expect(curseOf(tank)?.permanent).toBe(true);
+    holdDreadCurse(ctx, boss, st, 6 * 20 - 1);
+    expect(curseOf(tank)?.stacks).toBe(3);
+    // Off again: the off-aggro clock starts from zero, not from the 12 s it
+    // had reached, so the stacks are still there 13.95 s later.
+    boss.aggroTargetId = dps[0].id;
+    holdDreadCurse(ctx, boss, st, 14 * 20 - 1);
+    expect(boss.aggroTargetId).toBe(dps[0].id);
+    expect(curseOf(tank)?.stacks).toBe(3);
+    holdDreadCurse(ctx, boss, st, 1);
+    expect(curseOf(tank)).toBeUndefined();
   });
 
   it('Dread Curse swap ignores a prior clean holder who has left the room', () => {
@@ -677,24 +767,114 @@ describe('Nythraxis encounter module (N1)', () => {
     const st = nythraxis.initNythraxisEncounter(boss);
     st.phase = 1;
 
-    st.dreadCurseTimer = 0.01;
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
-    expect(tank.auras.find((a) => a.id === 'nythraxis_dread_curse')?.stacks).toBe(1);
+    holdDreadCurse(ctx, boss, st, 6 * 20);
+    expect(curseOf(tank)?.stacks).toBe(1);
 
     teleport(sim, dps[0], boss.pos.x, boss.pos.z - 4, boss.pos.y);
     ctx.applyTaunt(dps[0], boss);
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
+    holdDreadCurse(ctx, boss, st, 1);
     expect(st.dreadCurseHolderId).toBe(dps[0].id);
 
     teleport(sim, dps[0], boss.spawnPos.x + NYTHRAXIS_ROOM_RADIUS + 5, boss.spawnPos.z, boss.pos.y);
     ctx.applyTaunt(tank, boss);
-    st.dreadCurseTimer = 0.01;
-    nythraxis.updateNythraxisDreadCurse(ctx, boss, st);
+    holdDreadCurse(ctx, boss, st, 1);
 
     expect(boss.aggroTargetId).toBe(tank.id);
     expect(st.dreadCurseHolderId).toBe(tank.id);
-    expect(tank.auras.find((a) => a.id === 'nythraxis_dread_curse')?.stacks).toBe(2);
-    expect(dps[0].auras.some((a) => a.id === 'nythraxis_dread_curse')).toBe(false);
+    expect(curseOf(tank)?.stacks).toBe(1);
+    expect(curseOf(tank)?.permanent).toBe(true);
+    expect(curseOf(dps[0])).toBeUndefined();
+    expect(st.dreadCurseHolds?.some((hold) => hold.playerId === dps[0].id)).toBe(false);
+  });
+
+  it('the Dread Curse held clock stands still through the Aldric transition', () => {
+    const { ctx, boss, tank } = setup();
+    const st = nythraxis.initNythraxisEncounter(boss);
+    st.phase = 1;
+    st.introSpoken = true;
+    // One tick short of the first stack, then the transition begins.
+    holdDreadCurse(ctx, boss, st, 6 * 20 - 1);
+    st.phase = 'transition';
+    st.transitionTimer = 20;
+    for (let i = 0; i < 40; i++) {
+      tank.hp = tank.maxHp;
+      nythraxis.updateNythraxisEncounter(ctx, boss);
+    }
+    expect(boss.nythraxis?.phase).toBe('transition');
+    expect(boss.aggroTargetId).toBe(tank.id);
+    expect(curseOf(tank)).toBeUndefined();
+    expect(st.dreadCurseHolds).toEqual([{ playerId: tank.id, heldTicks: 6 * 20 - 1, offTicks: 0 }]);
+    // Back in the fight, the very next held tick completes the stack.
+    st.phase = 2;
+    holdDreadCurse(ctx, boss, st, 1);
+    expect(curseOf(tank)?.stacks).toBe(1);
+  });
+
+  it('Bone Storm and the boss dying both clear the Dread Curse stacks and the held time', () => {
+    for (const end of ['storm', 'death'] as const) {
+      const { ctx, boss, tank } = setup();
+      const st = nythraxis.initNythraxisEncounter(boss);
+      st.phase = 2;
+      holdDreadCurse(ctx, boss, st, 12 * 20);
+      expect(curseOf(tank)?.stacks, end).toBe(2);
+      expect(curseOf(tank)?.permanent, end).toBe(true);
+      if (end === 'storm') nythraxis.startNythraxisBoneStorm(ctx, boss, st);
+      else nythraxis.onBossDeath(ctx, boss);
+      expect(curseOf(tank), end).toBeUndefined();
+      expect(st.dreadCurseHolds, end).toEqual([]);
+    }
+  });
+
+  it('a reset clears the timer-less Dread Curse from the holder, even one who stepped out', () => {
+    for (const where of ['in the room', 'outside the room'] as const) {
+      const { sim, ctx, boss, tank } = setup();
+      const st = nythraxis.initNythraxisEncounter(boss);
+      st.phase = 1;
+      holdDreadCurse(ctx, boss, st, 18 * 20);
+      expect(curseOf(tank), where).toMatchObject({ stacks: 3, permanent: true });
+      if (where === 'outside the room') {
+        teleport(sim, tank, boss.spawnPos.x + 500, boss.spawnPos.z, boss.pos.y);
+      }
+      nythraxis.resetNythraxisEncounter(ctx, boss);
+      expect(curseOf(tank), where).toBeUndefined();
+      // The next pull starts every tank's count from nothing.
+      expect(
+        nythraxis.nythraxisMechanicState(nythraxis.initNythraxisEncounter(boss)).dreadCurseHolds,
+      ).toEqual([]);
+    }
+  });
+
+  it('Dread Curse stacks amplify every hit from Nythraxis, and nothing from anyone else', () => {
+    const { ctx, boss, tank, dps } = setup();
+    const st = nythraxis.initNythraxisEncounter(boss);
+    st.phase = 1;
+    holdDreadCurse(ctx, boss, st, 12 * 20);
+    expect(curseOf(tank)).toMatchObject({ stacks: 2, value: 0.7 });
+    tank.maxHp = 100000;
+    const taken = (source: AnyEntity, ability: string | null): number => {
+      tank.hp = tank.maxHp;
+      ctx.dealDamage(source, tank, 1000, false, 'shadow', ability, 'hit', true, undefined, false);
+      return tank.maxHp - tank.hp;
+    };
+    const clean = dps[0];
+    const baseline = (source: AnyEntity, ability: string | null): number => {
+      const saved = tank.auras;
+      tank.auras = saved.filter((a) => a.id !== 'nythraxis_dread_curse');
+      const amount = taken(source, ability);
+      tank.auras = saved;
+      return amount;
+    };
+    // A melee swing (no ability name) and a named ability, both from the boss:
+    // +70% at two stacks.
+    for (const ability of [null, 'Gravebreaker']) {
+      const base = baseline(boss, ability);
+      expect(base).toBeGreaterThan(0);
+      expect(taken(boss, ability)).toBe(Math.round(base * 1.7));
+    }
+    // The same blow from anyone else is not amplified.
+    const other = baseline(clean, 'Shadow Bolt');
+    expect(other).toBeGreaterThan(0);
+    expect(taken(clean, 'Shadow Bolt')).toBe(other);
   });
 
   it('Dread Curse holds while the aggro holder is out of melee reach', () => {

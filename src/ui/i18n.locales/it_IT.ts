@@ -6355,7 +6355,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lootMaybe': 'Al massimo uno di questi puo cadere:',
   'hudChrome.finder.mech.deathless_rage': 'Furia Immortale (interrotta alle pietre di guardia)',
   'hudChrome.finder.mech.dread_curse':
-    'Maledizione del Terrore (debilitazione cumulativa per il cambio del tank, cambia a 2 cariche)',
+    'Maledizione del Terrore (debilitazione cumulativa per il cambio del tank, cambia a 3 cariche)',
   'hudChrome.finder.mech.deathstalker_cleave':
     'Fendente del Cacciatore di Morti (fendente frontale)',
   'hudChrome.finder.mech.enrage': 'Va in furia con poca salute',
@@ -18255,9 +18255,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Ultimo Inferno: finisci Ignivar prima dell'annientamento totale, mentre meteore più veloci, coni frontali e l'Inferno Rotante continuano.",
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Colpo della Forgia',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'I tank si danno il cambio a {stacks} accumuli. I guaritori si preparano al colpo e ai primi attacchi in mischia del nuovo tank.',
+    "I tank si danno il cambio a {stacks} accumuli: l'altro tank provoca e tiene Ignivar finché gli accumuli del primo tank non svaniscono. I guaritori si preparano al colpo e ai primi attacchi in mischia del nuovo tank.",
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar colpisce il suo tank attuale e aggiunge un accumulo di Armatura Fusa, aumentando i danni subiti da Ignivar. Gli accumuli non hanno limite.',
+    'Il tank che Ignivar sta attaccando ottiene un accumulo di Armatura Fusa ogni {stackEvery} s, senza limite. Ogni accumulo aumenta di {perStack} tutti i danni che quel tank subisce da Ignivar. Tutti gli accumuli svaniscono {drop} s dopo che Ignivar attacca un altro giocatore. Colpo della Forgia colpisce inoltre il suo tank attuale per {hit} della salute massima come danni da Fuoco.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     "Un muro di fuoco in espansione attraversa l'arena, lasciando due varchi opposti e respingendo molto più lontano i giocatori colpiti.",
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Onda della Forgia',
@@ -19183,7 +19183,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'La Corona perdura: {stacks} accumuli, {pct}% di danni in più e attacchi più rapidi del {haste}%. L incursione ha esaurito il tempo.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Ogni accumulo aumenta del {perStack}% i danni subiti da Nythraxis per {duration} s, senza limite di accumuli: ora {stacks} accumuli, {pct}% di danni in più. Ogni {every} s, il suo prossimo colpo sul bersaglio infligge il {hit}% della salute massima e aggiunge un accumulo. I tank devono scambiarsi a {swap} accumuli.',
+    'Aumenta del {pct}% i danni subiti da Nythraxis ({perStack}% per accumulo). Il tank che Nythraxis sta attaccando ottiene un accumulo ogni {stackEvery} s, senza limite. Tutti gli accumuli svaniscono {drop} s dopo che attacca un altro giocatore. Ogni {every} s, colpisce inoltre il suo bersaglio per il {hit}% della salute massima. I tank devono scambiarsi a {swap} accumuli.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Aumenta del {pct}% i danni subiti da Ignivar ({perStack}% per accumulo). Il tank che Ignivar sta attaccando ottiene un accumulo ogni {stackEvery} s, senza limite. Tutti gli accumuli svaniscono {drop} s dopo che attacca un altro giocatore. I tank devono scambiarsi a {swap} accumuli.',
   'hudChrome.auraEffect.nythraxisImpaled':
     "Impalato su una Spina ossea: non puoi agire e perdi il {normal}% della tua salute massima ogni {interval} s ({heroic}% in eroica) finché l'incursione non distrugge la spina.",
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -19374,12 +19376,12 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     "Ogni {every} s, Nythraxis lancia Furia immortale per {cast} s. Mentre lancia, ogni pietra di guardia accesa può essere canalizzata da un membro dell'incursione per {channel} s. Se tre membri diversi completano ciascuno una pietra di guardia prima della fine del lancio, la Furia viene interrotta e Nythraxis resta stordito per {stun} s. Altrimenti ogni membro dell'incursione subisce {damageNormal} della salute massima come danni da Ombra.",
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Ogni {every} s, Nythraxis colpisce il suo tank attuale per {hitHeroic} della salute massima come danni da Ombra e aggiunge un accumulo di Maledizione funesta. Per {duration} s, ogni accumulo aumenta di {perStackHeroic} i danni che quel tank subisce da Nythraxis. Gli accumuli non hanno limite.',
+    'Il tank che Nythraxis sta attaccando ottiene un accumulo di Maledizione funesta ogni {stackEvery} s, senza limite. Ogni accumulo aumenta di {perStackHeroic} tutti i danni che quel tank subisce da Nythraxis. Tutti gli accumuli svaniscono {drop} s dopo che Nythraxis attacca un altro giocatore. Ogni {every} s, colpisce inoltre il suo tank attuale per {hitHeroic} della salute massima come danni da Ombra.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Maledizione funesta',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'I tank si scambiano a {stacks} accumuli: l altro tank provoca e il tank maledetto resta fuori dal cono di Spezzatombe mentre gli accumuli svaniscono. I guaritori preparano il tank entrante prima dello scambio.',
+    "I tank si scambiano a {stacks} accumuli: l'altro tank provoca e il tank maledetto resta fuori dal cono di Spezzatombe finché gli accumuli non svaniscono. I guaritori preparano il tank entrante prima dello scambio.",
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Ogni {every} s, Nythraxis colpisce il suo tank attuale per {hitNormal} della salute massima come danni da Ombra e aggiunge un accumulo di Maledizione funesta. Per {duration} s, ogni accumulo aumenta di {perStackNormal} i danni che quel tank subisce da Nythraxis. Gli accumuli non hanno limite.',
+    'Il tank che Nythraxis sta attaccando ottiene un accumulo di Maledizione funesta ogni {stackEvery} s, senza limite. Ogni accumulo aumenta di {perStackNormal} tutti i danni che quel tank subisce da Nythraxis. Tutti gli accumuli svaniscono {drop} s dopo che Nythraxis attacca un altro giocatore. Ogni {every} s, colpisce inoltre il suo tank attuale per {hitNormal} della salute massima come danni da Ombra.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     "Ogni {everyHeroic} s, mani scheletriche segnano {countHeroic} cerchi da {radius} yd sotto i membri dell'incursione. Dopo {warning} s ogni cerchio erutta per {burstHeroic} della salute massima come danni da Ombra, poi brucia come Fiamma sepolcrale per {flameHeroic} s, infliggendo {tickHeroic} della salute massima ogni secondo a chiunque vi stia dentro. Non accade mai mentre sono attivi i marchi di Squarcio d'anima, né nei {gap} s successivi alla loro scomparsa.",
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Eruzione sepolcrale',

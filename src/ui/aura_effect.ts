@@ -55,9 +55,16 @@ import {
   WARSPIRIT_CADENCE_STEPS,
 } from '../sim/combat/shaman_warspirit';
 import {
+  IGNIVAR_MOLTEN_ARMOR_AURA_ID,
+  IGNIVAR_MOLTEN_ARMOR_PER_STACK,
+  IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS,
   IGNIVAR_SOAK_REQUIRED_PLAYERS,
   IGNIVAR_SOAK_SHARED_MAX_HP,
 } from '../sim/encounters/ignivar';
+import {
+  TANK_SWAP_DROP_SECONDS,
+  TANK_SWAP_STACK_SECONDS,
+} from '../sim/encounters/tank_swap_stacks';
 import {
   VARKHUL_ASSEMBLY_CORE_AURA_ID,
   VARKHUL_ASSEMBLY_FIXATE_AURA_ID,
@@ -92,7 +99,6 @@ import {
 } from '../sim/nythraxis_bone_storm';
 import {
   NYTHRAXIS_DREAD_CURSE_AURA_ID,
-  NYTHRAXIS_DREAD_CURSE_DURATION,
   NYTHRAXIS_DREAD_CURSE_EVERY,
   NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL,
   NYTHRAXIS_DREAD_CURSE_PER_STACK_NORMAL,
@@ -358,12 +364,27 @@ export function auraEffectDescriptor(
       key: `${KEY}.nythraxisDreadCurse`,
       nums: {
         perStack: pctFromFrac(perStackFrac),
-        duration: NYTHRAXIS_DREAD_CURSE_DURATION,
-        stacks,
         pct: pctFromFrac(perStackFrac * stacks),
+        stackEvery: TANK_SWAP_STACK_SECONDS,
+        drop: TANK_SWAP_DROP_SECONDS,
         hit: pctFromFrac(a.value2 ?? NYTHRAXIS_DREAD_CURSE_HIT_MAX_HP_NORMAL),
         every: NYTHRAXIS_DREAD_CURSE_EVERY,
         swap: NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS,
+      },
+    };
+  }
+  if (a.id === IGNIVAR_MOLTEN_ARMOR_AURA_ID) {
+    // Same held-time stacks as Dread Curse (encounters/tank_swap_stacks.ts);
+    // the per-stack bonus is the same on both difficulties.
+    const stacks = Math.max(1, Math.trunc(a.stacks ?? 1));
+    return {
+      key: `${KEY}.ignivarMoltenArmor`,
+      nums: {
+        perStack: pctFromFrac(IGNIVAR_MOLTEN_ARMOR_PER_STACK),
+        pct: pctFromFrac(IGNIVAR_MOLTEN_ARMOR_PER_STACK * stacks),
+        stackEvery: TANK_SWAP_STACK_SECONDS,
+        drop: TANK_SWAP_DROP_SECONDS,
+        swap: IGNIVAR_MOLTEN_ARMOR_TANK_SWAP_STACKS,
       },
     };
   }

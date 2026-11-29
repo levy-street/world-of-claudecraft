@@ -6156,7 +6156,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lootMaybe': 'Högst ett av dessa kan falla:',
   'hudChrome.finder.mech.deathless_rage': 'Dödsfri vrede (avbryts vid väktarstenarna)',
   'hudChrome.finder.mech.dread_curse':
-    'Skräckförbannelse (staplande försvagning för tankbyte, byt vid 2 staplar)',
+    'Skräckförbannelse (staplande försvagning för tankbyte, byt vid 3 staplar)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Dödsstalkarens huggsving (frontalt huggsving)',
   'hudChrome.finder.mech.enrage': 'Rasar vid låga livspunkter',
   'hudChrome.finder.mech.grave_cleaver': 'Grav-klyvare (frontalt huggsving)',
@@ -17318,9 +17318,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Sista infernot: besegra Ignivar innan det garanterade nederlaget, medan snabbare meteorer, frontalattacker och Roterande inferno fortsätter.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Smedjeslag',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Tankar byter vid {stacks} staplar. Helare förbereder sig för slaget och den nya tankens första närstridssvingar.',
+    'Tankar byter vid {stacks} staplar: den andra tanken hånar och håller Ignivar tills den första tankens staplar försvinner. Helare förbereder sig för slaget och den nya tankens första närstridssvingar.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar slår sin nuvarande tank och lägger till en stapel Smält rustning, vilket ökar skadan som tas från Ignivar. Antalet staplar är obegränsat.',
+    'Tanken som Ignivar anfaller får en stapel Smält rustning var {stackEvery} sek, utan gräns. Varje stapel ökar all skada den tanken tar från Ignivar med {perStack}. Alla staplar försvinner {drop} sek efter att Ignivar anfaller en annan spelare. Smedjeslag träffar dessutom hans nuvarande tank för {hit} av maximal hälsa som Eldskada.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'En växande eldvägg korsar arenan och lämnar två motstående luckor, och knuffar träffade spelare mycket längre.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Smedjevåg',
@@ -18217,7 +18217,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Kronan består: {stacks} staplar, {pct}% mer skada och {haste}% snabbare anfall. Raiden har slut på tid.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Varje stapel ökar skadan från Nythraxis med {perStack}% i {duration} sek, utan gräns för antalet staplar: {stacks} staplar nu, {pct}% mer skada. Varje {every} sek orsakar hans nästa träff på sitt mål {hit}% av maximal hälsa och lägger till en stapel. Tankar bör byta vid {swap} staplar.',
+    'Ökar skadan från Nythraxis med {pct}% ({perStack}% per stapel). Tanken som Nythraxis anfaller får en stapel var {stackEvery} sek, utan gräns. Alla staplar försvinner {drop} sek efter att han anfaller en annan spelare. Var {every} sek träffar han dessutom sitt mål för {hit}% av maximal hälsa. Tankar bör byta vid {swap} staplar.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Ökar skadan från Ignivar med {pct}% ({perStack}% per stapel). Tanken som Ignivar anfaller får en stapel var {stackEvery} sek, utan gräns. Alla staplar försvinner {drop} sek efter att han anfaller en annan spelare. Tankar bör byta vid {swap} staplar.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Spetsad på ett Benspett: du kan inte agera och förlorar {normal}% av din maximala hälsa var {interval} sek ({heroic}% på Heroic) tills raiden förstör spettet.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18400,12 +18402,12 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Var {every} sek kastar Nythraxis Dödslöst Raseri i {cast} sek. Medan han kastar kan varje tänt värnsten kanaliseras av en raiddeltagare i {channel} sek. Om tre olika raiddeltagare var slutför en värnsten innan kastet slutar avbryts Raseriet och Nythraxis bedövas i {stun} sek. Annars tar varje raiddeltagare {damageNormal} av maximal hälsa som Skuggskada.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Var {every} sek träffar Nythraxis sin nuvarande tank för {hitHeroic} av maximal hälsa som Skuggskada och lägger till en stapel Skräckförbannelse. I {duration} sek ökar varje stapel skadan den tanken tar från Nythraxis med {perStackHeroic}. Antalet staplar är obegränsat.',
+    'Tanken som Nythraxis anfaller får en stapel Skräckförbannelse var {stackEvery} sek, utan gräns. Varje stapel ökar all skada den tanken tar från Nythraxis med {perStackHeroic}. Alla staplar försvinner {drop} sek efter att Nythraxis anfaller en annan spelare. Var {every} sek träffar han dessutom sin nuvarande tank för {hitHeroic} av maximal hälsa som Skuggskada.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Skräckförbannelse',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Tankar byter vid {stacks} staplar: den andra tanken hånar och den förbannade tanken håller sig utanför Gravbrytarkonen medan staplarna bleknar. Helare förbereder den inkommande tanken före bytet.',
+    'Tankar byter vid {stacks} staplar: den andra tanken hånar och den förbannade tanken håller sig utanför Gravbrytarkonen tills staplarna försvinner. Helare förbereder den inkommande tanken före bytet.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Var {every} sek träffar Nythraxis sin nuvarande tank för {hitNormal} av maximal hälsa som Skuggskada och lägger till en stapel Skräckförbannelse. I {duration} sek ökar varje stapel skadan den tanken tar från Nythraxis med {perStackNormal}. Antalet staplar är obegränsat.',
+    'Tanken som Nythraxis anfaller får en stapel Skräckförbannelse var {stackEvery} sek, utan gräns. Varje stapel ökar all skada den tanken tar från Nythraxis med {perStackNormal}. Alla staplar försvinner {drop} sek efter att Nythraxis anfaller en annan spelare. Var {every} sek träffar han dessutom sin nuvarande tank för {hitNormal} av maximal hälsa som Skuggskada.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Var {everyHeroic} sek markerar skeletthänder {countHeroic} cirklar på {radius} yd under raiddeltagare. Efter {warning} sek bryter varje cirkel ut för {burstHeroic} av maximal hälsa som Skuggskada och brinner sedan som Gravflamma i {flameHeroic} sek, vilket orsakar {tickHeroic} av maximal hälsa varje sekund för alla som står i den. Det sker aldrig medan Själsslitning-märken är aktiva, eller inom {gap} sek efter att de försvunnit.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Gravutbrott',

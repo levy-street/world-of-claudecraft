@@ -172,16 +172,27 @@ remove the safe lanes.
 
 ## Tank swap
 
-Ignivar uses Forge Strike every 14 seconds while its target is in melee range.
-The strike deals 35% maximum health as fire damage, then applies one stack of
-Molten Armor for 26 seconds. Each stack increases all damage received by 35%,
-including the next Forge Strike and Ignivar's melee swings. The stacks have no
-limit (2026-11-28: with a cap of three a lone tank sat at the cap all fight and
-lived, so no raid brought a second tank), so a tank that stays takes a bigger
-strike every time. The intended Normal response is to swap tanks at two stacks. With a 14-second strike cadence, the
-first tank's mark expires before the complete two-strike rotation returns to
-them. Conduit water only removes Brand of the Pyre and never removes Molten
-Armor.
+Molten Armor is counted from held time (2026-11-29, replacing a stack per
+Forge Strike). The tank Ignivar is targeting gains one stack for every 6
+seconds of holding him, with no limit, on both difficulties. Each stack
+increases all damage that tank takes from Ignivar by 35%: melee swings, Forge
+Strike, and his abilities. Held time is tracked per tank, so a threat flicker
+barely moves the count. Once Ignivar targets another player, the old tank's
+stacks all drop together after 14 seconds off-aggro; regaining aggro before
+then resets that clock and keeps the stacks. The intended response on both
+difficulties is to swap tanks at three stacks (18 seconds), which leaves the
+first tank clean 4 seconds before the swap comes back to them. A wipe, a
+reset, or leaving the arena clears everything.
+
+Forge Strike keeps its size and cadence: every 14 seconds while its target is
+in melee range it deals 35% maximum health as fire damage. It no longer adds a
+stack; it is amplified by the stacks the tank already carries.
+
+The numbers were chosen from Monte Carlo runs against parsed tanks and real
+kill lengths: two tanks swapping at three stacks live at real healing levels,
+and a lone tank does not. The stack rule is shared with Nythraxis's Dread
+Curse (`src/sim/encounters/tank_swap_stacks.ts`). Conduit water only removes
+Brand of the Pyre and never removes Molten Armor.
 
 ## Apocalypse add
 

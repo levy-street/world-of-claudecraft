@@ -6341,7 +6341,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.mech.deathless_rage':
     'Unsterbliche Raserei (an den Schutzsteinen unterbrochen)',
   'hudChrome.finder.mech.dread_curse':
-    'Schreckensfluch (stapelnder Schwächungseffekt für Tankwechsel, bei 2 Stapeln wechseln)',
+    'Schreckensfluch (stapelnder Schwächungseffekt für Tankwechsel, bei 3 Stapeln wechseln)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Todjaeger-Schwung (frontaler Schwung)',
   'hudChrome.finder.mech.enrage': 'Rasiert bei geringer Gesundheit',
   'hudChrome.finder.mech.grave_cleaver': 'Grabspalter (frontaler Schwung)',
@@ -17730,9 +17730,9 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Letztes Inferno: Besiege Ignivar vor der unausweichlichen Niederlage, während schnellere Meteore, Frontalangriffe und Kreisendes Inferno weiterlaufen.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Schmiedeschlag',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Tanks wechseln bei {stacks} Stapeln. Heiler bereiten sich auf den Schlag und die ersten Nahkampftreffer des neuen Tanks vor.',
+    'Tanks wechseln bei {stacks} Stapeln: Der andere Tank verspottet und hält Ignivar, bis die Stapel des ersten Tanks abfallen. Heiler bereiten sich auf den Schlag und die ersten Nahkampftreffer des neuen Tanks vor.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar schlägt seinen aktuellen Tank und fügt einen Stapel Glühende Rüstung hinzu, der den von Ignivar erlittenen Schaden erhöht. Die Anzahl der Stapel ist unbegrenzt.',
+    'Der Tank, den Ignivar angreift, erhält alle {stackEvery} Sek. einen Stapel Glühende Rüstung, ohne Begrenzung. Jeder Stapel erhöht allen Schaden, den dieser Tank von Ignivar erleidet, um {perStack}. Alle Stapel fallen {drop} Sek., nachdem Ignivar einen anderen Spieler angreift, ab. Schmiedeschlag trifft außerdem seinen aktuellen Tank für {hit} der maximalen Gesundheit als Feuerschaden.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Eine sich ausbreitende Feuerwand durchquert die Arena, lässt zwei gegenüberliegende Lücken offen und schleudert getroffene Spieler deutlich weiter fort.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Schmiedewoge',
@@ -18604,7 +18604,9 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'Die Krone hält stand: {stacks} Stapel, {pct}% mehr Schaden und {haste}% schnellere Angriffe. Dem Schlachtzug läuft die Zeit davon.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Jeder Stapel erhöht den von Nythraxis erlittenen Schaden {duration} Sek. lang um {perStack}%, ohne Stapelbegrenzung: jetzt {stacks} Stapel, {pct}% mehr Schaden. Alle {every} Sek. verursacht sein nächster Treffer gegen sein Ziel {hit}% der maximalen Gesundheit und fügt einen Stapel hinzu. Tanks sollten bei {swap} Stapeln wechseln.',
+    'Erhöht den von Nythraxis erlittenen Schaden um {pct}% ({perStack}% pro Stapel). Der Tank, den Nythraxis angreift, erhält alle {stackEvery} Sek. einen Stapel, ohne Begrenzung. Alle Stapel fallen {drop} Sek., nachdem er einen anderen Spieler angreift, ab. Alle {every} Sek. trifft er außerdem sein Ziel für {hit}% der maximalen Gesundheit. Tanks sollten bei {swap} Stapeln wechseln.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Erhöht den von Ignivar erlittenen Schaden um {pct}% ({perStack}% pro Stapel). Der Tank, den Ignivar angreift, erhält alle {stackEvery} Sek. einen Stapel, ohne Begrenzung. Alle Stapel fallen {drop} Sek., nachdem er einen anderen Spieler angreift, ab. Tanks sollten bei {swap} Stapeln wechseln.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Auf einem Knochenspieß aufgespießt: Ihr könnt nicht handeln und verliert alle {interval} Sek. {normal}% Eurer maximalen Gesundheit ({heroic}% auf Heroisch), bis der Schlachtzug den Spieß zerstört.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18794,12 +18796,12 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'Alle {every} Sek. wirkt Nythraxis {cast} Sek. lang Todlose Raserei. Während er wirkt, kann jeder erleuchtete Schutzstein von einem Schlachtzügler {channel} Sek. lang kanalisiert werden. Wenn drei verschiedene Schlachtzügler jeweils einen Schutzstein abschließen, bevor der Zauber endet, wird die Raserei unterbrochen und Nythraxis {stun} Sek. lang betäubt. Andernfalls erleidet jeder Schlachtzügler {damageNormal} der maximalen Gesundheit als Schattenschaden.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'Alle {every} Sek. trifft Nythraxis seinen aktuellen Tank für {hitHeroic} der maximalen Gesundheit als Schattenschaden und fügt einen Stapel Schreckensfluch hinzu. Für {duration} Sek. erhöht jeder Stapel den Schaden, den dieser Tank von Nythraxis erleidet, um {perStackHeroic}. Die Anzahl der Stapel ist unbegrenzt.',
+    'Der Tank, den Nythraxis angreift, erhält alle {stackEvery} Sek. einen Stapel Schreckensfluch, ohne Begrenzung. Jeder Stapel erhöht allen Schaden, den dieser Tank von Nythraxis erleidet, um {perStackHeroic}. Alle Stapel fallen {drop} Sek., nachdem Nythraxis einen anderen Spieler angreift, ab. Alle {every} Sek. trifft er außerdem seinen aktuellen Tank für {hitHeroic} der maximalen Gesundheit als Schattenschaden.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Schreckensfluch',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Tanks wechseln bei {stacks} Stapeln: Der andere Tank verspottet, und der verfluchte Tank bleibt aus dem Grabbrecher-Kegel, während die Stapel auslaufen. Heiler bereiten den kommenden Tank vor dem Wechsel vor.',
+    'Tanks wechseln bei {stacks} Stapeln: Der andere Tank verspottet, und der verfluchte Tank bleibt aus dem Grabbrecher-Kegel, bis die Stapel abfallen. Heiler bereiten den kommenden Tank vor dem Wechsel vor.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'Alle {every} Sek. trifft Nythraxis seinen aktuellen Tank für {hitNormal} der maximalen Gesundheit als Schattenschaden und fügt einen Stapel Schreckensfluch hinzu. Für {duration} Sek. erhöht jeder Stapel den Schaden, den dieser Tank von Nythraxis erleidet, um {perStackNormal}. Die Anzahl der Stapel ist unbegrenzt.',
+    'Der Tank, den Nythraxis angreift, erhält alle {stackEvery} Sek. einen Stapel Schreckensfluch, ohne Begrenzung. Jeder Stapel erhöht allen Schaden, den dieser Tank von Nythraxis erleidet, um {perStackNormal}. Alle Stapel fallen {drop} Sek., nachdem Nythraxis einen anderen Spieler angreift, ab. Alle {every} Sek. trifft er außerdem seinen aktuellen Tank für {hitNormal} der maximalen Gesundheit als Schattenschaden.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'Alle {everyHeroic} Sek. markieren Skeletthände {countHeroic} Kreise von {radius} yd unter Schlachtzüglern. Nach {warning} Sek. bricht jeder Kreis für {burstHeroic} der maximalen Gesundheit als Schattenschaden aus und brennt dann {flameHeroic} Sek. lang als Grabflamme, die jedem darin Stehenden jede Sekunde {tickHeroic} der maximalen Gesundheit zufügt. Das geschieht nie, solange Seelenriss-Markierungen aktiv sind, oder innerhalb von {gap} Sek. nach ihrem Ende.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Graberuption',

@@ -14,7 +14,8 @@ export interface PartyFrameAuraSummary {
   id: string;
   kind: Aura['kind'];
   neg?: 1;
-  remaining: number;
+  /** Whole seconds left; absent on a permanent aura, which has no countdown. */
+  remaining?: number;
   poolPct?: number;
 }
 
@@ -40,7 +41,9 @@ function partyFrameAuraSummary(aura: Aura, maxHp: number | undefined): PartyFram
     id: aura.id,
     kind: aura.kind,
     ...(aura.value < 0 ? { neg: 1 as const } : {}),
-    remaining: Math.max(0, Math.ceil(aura.remaining)),
+    // A permanent aura has no countdown: leave the field out so the frame
+    // shows none (the row reads a missing value as no timer).
+    ...(aura.permanent === true ? {} : { remaining: Math.max(0, Math.ceil(aura.remaining)) }),
     ...(poolPct !== undefined ? { poolPct } : {}),
   };
 }

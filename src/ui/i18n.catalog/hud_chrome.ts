@@ -5529,9 +5529,9 @@ export const hudChromeStrings = {
         'At {health} health, Ignivar begins a final burn phase with a hard deadline and faster repeating mechanics.',
       forgeStrikeName: 'Forge Strike',
       forgeStrikeSummary:
-        'Ignivar strikes his current tank and adds a stack of Molten Armor, increasing damage taken from Ignivar. The stacks have no limit.',
+        'The tank Ignivar is attacking gains a stack of Molten Armor every {stackEvery} sec, with no limit. Each stack increases all damage that tank takes from Ignivar by {perStack}. All stacks drop {drop} sec after Ignivar attacks another player. Forge Strike also hits his current tank for {hit} of maximum health as Fire damage.',
       forgeStrikeResponse:
-        "Tanks swap at {stacks} stacks. Healers prepare for the strike and the new tank's first melee swings.",
+        "Tanks swap at {stacks} stacks: the other tank taunts and holds Ignivar until the first tank's stacks drop. Healers prepare for the strike and the new tank's first melee swings.",
       brandName: 'Brand of the Pyre',
       brandSummary:
         'Ignivar marks non-tank players with persistent fire damage. Branded players also burn nearby allies.',
@@ -5732,11 +5732,11 @@ export const hudChromeStrings = {
         'Tanks keep Nythraxis facing away from the raid. Everyone else stays behind or beside him and never crosses the cone.',
       dreadCurseName: 'Dread Curse',
       dreadCurseSummary:
-        'Every {every} sec, Nythraxis strikes his current tank for {hitNormal} of maximum health as Shadow damage and adds a stack of Dread Curse. For {duration} sec, each stack increases the damage that tank takes from Nythraxis by {perStackNormal}. The stacks have no limit.',
+        'The tank Nythraxis is attacking gains a stack of Dread Curse every {stackEvery} sec, with no limit. Each stack increases all damage that tank takes from Nythraxis by {perStackNormal}. All stacks drop {drop} sec after Nythraxis attacks another player. Every {every} sec, he also strikes his current tank for {hitNormal} of maximum health as Shadow damage.',
       dreadCurseHeroicSummary:
-        'Every {every} sec, Nythraxis strikes his current tank for {hitHeroic} of maximum health as Shadow damage and adds a stack of Dread Curse. For {duration} sec, each stack increases the damage that tank takes from Nythraxis by {perStackHeroic}. The stacks have no limit.',
+        'The tank Nythraxis is attacking gains a stack of Dread Curse every {stackEvery} sec, with no limit. Each stack increases all damage that tank takes from Nythraxis by {perStackHeroic}. All stacks drop {drop} sec after Nythraxis attacks another player. Every {every} sec, he also strikes his current tank for {hitHeroic} of maximum health as Shadow damage.',
       dreadCurseResponse:
-        'Tanks swap at {stacks} stacks: the other tank taunts and the cursed tank stays out of the Gravebreaker cone while the stacks fade. Healers prepare the incoming tank before the swap.',
+        'Tanks swap at {stacks} stacks: the other tank taunts and the cursed tank stays out of the Gravebreaker cone until the stacks drop. Healers prepare the incoming tank before the swap.',
       boneSpikeName: 'Bone Spike',
       boneSpikeSummary:
         'Every {everyNormal} sec, Nythraxis impales {victimsNormal} raiders other than his current target on Bone Spikes. An impaled raider cannot act and loses {drainNormal} of maximum health every second until their spike is shattered. A spike shatters after {hitsNormal} hits from anyone, whatever the hits deal. A raider who has been impaled cannot be chosen again for {cooldown} sec, so the spikes spread across the raid.',
@@ -5949,7 +5949,9 @@ export const hudChromeStrings = {
     varkhulCrucibleExposure:
       'Blocking a Crucible Beam deals increasing maximum-health damage every second. The stacks reset 10 seconds after leaving a beam in Normal and after 60 seconds in Heroic.',
     nythraxisDreadCurse:
-      'Each stack increases damage taken from Nythraxis by {perStack}% for {duration} sec, with no limit to the stacks: {stacks} stacks now, {pct}% more damage. Every {every} sec his next hit on his target deals {hit}% of maximum health and adds a stack. Tanks should swap at {swap} stacks.',
+      'Increases damage taken from Nythraxis by {pct}% ({perStack}% per stack). The tank Nythraxis is attacking gains a stack every {stackEvery} sec, with no limit. All stacks drop {drop} sec after he attacks another player. Every {every} sec he also strikes his target for {hit}% of maximum health. Tanks should swap at {swap} stacks.',
+    ignivarMoltenArmor:
+      'Increases damage taken from Ignivar by {pct}% ({perStack}% per stack). The tank Ignivar is attacking gains a stack every {stackEvery} sec, with no limit. All stacks drop {drop} sec after he attacks another player. Tanks should swap at {swap} stacks.',
     nythraxisImpaled:
       'Impaled on a Bone Spike: you cannot act and lose {normal}% of your maximum health every {interval} sec ({heroic}% on Heroic) until the raid destroys the spike.',
     nythraxisAscension:
@@ -9908,7 +9910,7 @@ export const hudChromeStrings = {
       wardstones: 'Wardstone channels (phase transition)',
       // The swap point spelled here is pinned to NYTHRAXIS_DREAD_CURSE_TANK_SWAP_STACKS
       // by tests/nythraxis_callout.test.ts (the finder chips take no values).
-      dread_curse: 'Dread Curse (stacking tank-swap debuff, swap at 2 stacks)',
+      dread_curse: 'Dread Curse (stacking tank-swap debuff, swap at 3 stacks)',
       bone_spike:
         'Bone Spike (impaled raiders drain until anyone shatters the spike with a few hits)',
       grave_eruption: 'Grave Eruption (warning circles that leave burning ground)',

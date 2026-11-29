@@ -6310,7 +6310,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lootMaybe': 'No máximo um destes pode cair:',
   'hudChrome.finder.mech.deathless_rage': 'Fúria Imortal (interrompida nas pedras de guarda)',
   'hudChrome.finder.mech.dread_curse':
-    'Maldição do Pavor (penalidade cumulativa para troca de tanque; troque com 2 acúmulos)',
+    'Maldição do Pavor (penalidade cumulativa para troca de tanque; troque com 3 acúmulos)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Corte do Caçador da Morte (golpe em cone frontal)',
   'hudChrome.finder.mech.enrage': 'Entra em frenesi com pouca vida',
   'hudChrome.finder.mech.grave_cleaver': 'Ceifador de Tumbas (golpe em cone frontal)',
@@ -18150,9 +18150,9 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Último Inferno: derrote Ignivar antes da derrota total enquanto meteoros mais rápidos, frontais e o Inferno Giratório continuam.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Golpe da Forja',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Os tanques trocam ao atingir {stacks} cargas. Os curadores se preparam para o golpe e para os primeiros ataques corpo a corpo do novo tanque.',
+    'Os tanques trocam ao atingir {stacks} cargas: o outro tanque provoca e segura Ignivar até as cargas do primeiro tanque sumirem. Os curadores se preparam para o golpe e para os primeiros ataques corpo a corpo do novo tanque.',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    'Ignivar golpeia seu tanque atual e adiciona um acúmulo de Armadura em Fusão, aumentando o dano recebido de Ignivar. Os acúmulos não têm limite.',
+    'O tanque que Ignivar está atacando ganha um acúmulo de Armadura em Fusão a cada {stackEvery} s, sem limite. Cada acúmulo aumenta em {perStack} todo o dano que esse tanque recebe de Ignivar. Todos os acúmulos somem {drop} s depois que Ignivar ataca outro jogador. Golpe da Forja também atinge seu tanque atual causando {hit} da vida máxima como dano de Fogo.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     'Uma parede de fogo em expansão atravessa a arena, deixando duas aberturas opostas e arremessando os jogadores atingidos muito mais longe.',
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Onda da Forja',
@@ -19067,7 +19067,9 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     'A Coroa perdura: {stacks} acúmulos, {pct}% a mais de dano e ataques {haste}% mais rápidos. A raide ficou sem tempo.',
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Cada acúmulo aumenta em {perStack}% o dano recebido de Nythraxis por {duration} s, sem limite de acúmulos: agora {stacks} acúmulos, {pct}% a mais de dano. A cada {every} s, o próximo golpe dele no alvo causa {hit}% da vida máxima e adiciona um acúmulo. Os tanks devem trocar com {swap} acúmulos.',
+    'Aumenta em {pct}% o dano recebido de Nythraxis ({perStack}% por acúmulo). O tank que Nythraxis está atacando ganha um acúmulo a cada {stackEvery} s, sem limite. Todos os acúmulos somem {drop} s depois que ele ataca outro jogador. A cada {every} s, ele também golpeia o alvo causando {hit}% da vida máxima. Os tanks devem trocar com {swap} acúmulos.',
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    'Aumenta em {pct}% o dano recebido de Ignivar ({perStack}% por acúmulo). O tank que Ignivar está atacando ganha um acúmulo a cada {stackEvery} s, sem limite. Todos os acúmulos somem {drop} s depois que ele ataca outro jogador. Os tanks devem trocar com {swap} acúmulos.',
   'hudChrome.auraEffect.nythraxisImpaled':
     'Empalado em um Espinho ósseo: você não pode agir e perde {normal}% da sua vida máxima a cada {interval} s ({heroic}% no heroico) até a raide destruir o espinho.',
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -19256,12 +19258,12 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     'A cada {every} s, Nythraxis lança Fúria imortal por {cast} s. Enquanto lança, cada pedra de proteção acesa pode ser canalizada por um raider por {channel} s. Se três raiders diferentes completarem uma pedra de proteção cada antes do fim do lançamento, a Fúria é interrompida e Nythraxis fica atordoado por {stun} s. Caso contrário, cada raider sofre {damageNormal} da vida máxima como dano de Sombra.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    'A cada {every} s, Nythraxis golpeia o tank atual causando {hitHeroic} da vida máxima como dano de Sombra e adiciona um acúmulo de Maldição temível. Por {duration} s, cada acúmulo aumenta em {perStackHeroic} o dano que esse tank sofre de Nythraxis. Os acúmulos não têm limite.',
+    'O tank que Nythraxis está atacando ganha um acúmulo de Maldição temível a cada {stackEvery} s, sem limite. Cada acúmulo aumenta em {perStackHeroic} todo o dano que esse tank sofre de Nythraxis. Todos os acúmulos somem {drop} s depois que Nythraxis ataca outro jogador. A cada {every} s, ele também golpeia o tank atual causando {hitHeroic} da vida máxima como dano de Sombra.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Maldição temível',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Os tanks trocam com {stacks} acúmulos: o outro tank provoca e o tank amaldiçoado fica fora do cone de Quebra-túmulos enquanto os acúmulos desaparecem. Os curadores preparam o tank que entra antes da troca.',
+    'Os tanks trocam com {stacks} acúmulos: o outro tank provoca e o tank amaldiçoado fica fora do cone de Quebra-túmulos até os acúmulos sumirem. Os curadores preparam o tank que entra antes da troca.',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    'A cada {every} s, Nythraxis golpeia o tank atual causando {hitNormal} da vida máxima como dano de Sombra e adiciona um acúmulo de Maldição temível. Por {duration} s, cada acúmulo aumenta em {perStackNormal} o dano que esse tank sofre de Nythraxis. Os acúmulos não têm limite.',
+    'O tank que Nythraxis está atacando ganha um acúmulo de Maldição temível a cada {stackEvery} s, sem limite. Cada acúmulo aumenta em {perStackNormal} todo o dano que esse tank sofre de Nythraxis. Todos os acúmulos somem {drop} s depois que Nythraxis ataca outro jogador. A cada {every} s, ele também golpeia o tank atual causando {hitNormal} da vida máxima como dano de Sombra.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     'A cada {everyHeroic} s, mãos esqueléticas marcam {countHeroic} círculos de {radius} yd sob raiders. Após {warning} s, cada círculo explode causando {burstHeroic} da vida máxima como dano de Sombra, depois queima como Chama sepulcral por {flameHeroic} s, causando {tickHeroic} da vida máxima por segundo a quem ficar nele. Isso nunca acontece enquanto houver marcas de Rasgo de alma ativas nem nos {gap} s após elas sumirem.',
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Erupção sepulcral',

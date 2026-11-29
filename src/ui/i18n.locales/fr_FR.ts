@@ -6461,7 +6461,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lootMaybe': "Au plus l'un de ces objets peut tomber:",
   'hudChrome.finder.mech.deathless_rage': 'Fureur immortelle (interrompue aux pierres de garde)',
   'hudChrome.finder.mech.dread_curse':
-    'Malédiction d’effroi (héroïque seulement, affaiblissement cumulatif pour échange de tank)',
+    'Malédiction d’effroi (affaiblissement cumulatif pour échange de tank, échange à 3 cumuls)',
   'hudChrome.finder.mech.deathstalker_cleave': 'Balayage du traqueur de mort (cleave frontal)',
   'hudChrome.finder.mech.enrage': 'Entre en rage à faible santé',
   'hudChrome.finder.mech.grave_cleaver': 'Faucheur de tombes (cleave frontal)',
@@ -17852,9 +17852,9 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     "Brasier final : achevez Ignivar avant l'anéantissement total, tandis que météores, frontaux et Brasier tournant s'accélèrent.",
   'hudChrome.raidBossGuide.ignivar.forgeStrikeName': 'Frappe de la forge',
   'hudChrome.raidBossGuide.ignivar.forgeStrikeResponse':
-    'Les tanks échangent à {stacks} cumuls. Les soigneurs se préparent à la frappe et aux premiers coups au corps à corps subis par le nouveau tank.',
+    "Les tanks échangent à {stacks} cumuls : l'autre tank provoque et garde Ignivar jusqu'à ce que les cumuls du premier tank tombent. Les soigneurs se préparent à la frappe et aux premiers coups au corps à corps subis par le nouveau tank.",
   'hudChrome.raidBossGuide.ignivar.forgeStrikeSummary':
-    "Ignivar frappe son tank actuel et ajoute un cumul d'Armure en fusion, augmentant les dégâts subis de la part d'Ignivar. Le nombre de cumuls est illimité.",
+    "Le tank qu'Ignivar attaque gagne un cumul d'Armure en fusion toutes les {stackEvery} s, sans limite. Chaque cumul augmente de {perStack} tous les dégâts que ce tank subit de la part d'Ignivar. Tous les cumuls tombent {drop} s après qu'Ignivar attaque un autre joueur. Frappe de la forge frappe aussi son tank actuel pour {hit} des points de vie maximum en dégâts de Feu.",
   'hudChrome.raidBossGuide.ignivar.forgeWaveHeroicSummary':
     "Un mur de feu grandissant traverse l'arène, laissant deux ouvertures opposées et projetant beaucoup plus loin les joueurs touchés.",
   'hudChrome.raidBossGuide.ignivar.forgeWaveName': 'Vague de la forge',
@@ -18735,7 +18735,9 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.nythraxisCrownEndures':
     "La Couronne perdure : {stacks} charges, {pct}% de dégâts supplémentaires et attaques {haste}% plus rapides. Le raid n'a plus de temps.",
   'hudChrome.auraEffect.nythraxisDreadCurse':
-    'Chaque charge augmente les dégâts subis de Nythraxis de {perStack}% pendant {duration} s, sans limite de charges : {stacks} charges maintenant, {pct}% de dégâts supplémentaires. Toutes les {every} s, son prochain coup sur sa cible inflige {hit}% des points de vie maximum et ajoute une charge. Les tanks doivent échanger à {swap} charges.',
+    "Augmente les dégâts subis de Nythraxis de {pct}% ({perStack}% par charge). Le tank que Nythraxis attaque gagne une charge toutes les {stackEvery} s, sans limite. Toutes les charges tombent {drop} s après qu'il attaque un autre joueur. Toutes les {every} s, il frappe aussi sa cible pour {hit}% des points de vie maximum. Les tanks doivent échanger à {swap} charges.",
+  'hudChrome.auraEffect.ignivarMoltenArmor':
+    "Augmente les dégâts subis de la part d'Ignivar de {pct}% ({perStack}% par cumul). Le tank qu'Ignivar attaque gagne un cumul toutes les {stackEvery} s, sans limite. Tous les cumuls tombent {drop} s après qu'il attaque un autre joueur. Les tanks doivent échanger à {swap} cumuls.",
   'hudChrome.auraEffect.nythraxisImpaled':
     "Empalé sur une Pointe d'os : vous ne pouvez pas agir et perdez {normal}% de vos points de vie maximum toutes les {interval} s ({heroic}% en héroïque) jusqu'à ce que le raid détruise la pointe.",
   'hudChrome.auraEffect.nythraxisKingsWrath':
@@ -18926,12 +18928,12 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.nythraxis.deathlessRageSummary':
     "Toutes les {every} s, Nythraxis lance Rage immortelle pendant {cast} s. Pendant l incantation, chaque pierre de garde allumée peut être canalisée par un membre du raid pendant {channel} s. Si trois membres différents terminent chacun une pierre de garde avant la fin de l incantation, la Rage est interrompue et Nythraxis est étourdi pendant {stun} s. Sinon, chaque membre du raid subit {damageNormal} des points de vie maximum en dégâts d'Ombre.",
   'hudChrome.raidBossGuide.nythraxis.dreadCurseHeroicSummary':
-    "Toutes les {every} s, Nythraxis frappe son tank actuel pour {hitHeroic} des points de vie maximum en dégâts d'Ombre et ajoute une charge de Malédiction funeste. Pendant {duration} s, chaque charge augmente de {perStackHeroic} les dégâts que ce tank subit de Nythraxis. Le nombre de charges est illimité.",
+    "Le tank que Nythraxis attaque gagne une charge de Malédiction funeste toutes les {stackEvery} s, sans limite. Chaque charge augmente de {perStackHeroic} tous les dégâts que ce tank subit de Nythraxis. Toutes les charges tombent {drop} s après que Nythraxis attaque un autre joueur. Toutes les {every} s, il frappe aussi son tank actuel pour {hitHeroic} des points de vie maximum en dégâts d'Ombre.",
   'hudChrome.raidBossGuide.nythraxis.dreadCurseName': 'Malédiction funeste',
   'hudChrome.raidBossGuide.nythraxis.dreadCurseResponse':
-    'Les tanks échangent à {stacks} charges : l autre tank provoque, et le tank maudit reste hors du cône de Brise-tombe pendant que les charges disparaissent. Les soigneurs préparent le tank entrant avant l échange.',
+    "Les tanks échangent à {stacks} charges : l'autre tank provoque, et le tank maudit reste hors du cône de Brise-tombe jusqu'à ce que les charges tombent. Les soigneurs préparent le tank entrant avant l'échange.",
   'hudChrome.raidBossGuide.nythraxis.dreadCurseSummary':
-    "Toutes les {every} s, Nythraxis frappe son tank actuel pour {hitNormal} des points de vie maximum en dégâts d'Ombre et ajoute une charge de Malédiction funeste. Pendant {duration} s, chaque charge augmente de {perStackNormal} les dégâts que ce tank subit de Nythraxis. Le nombre de charges est illimité.",
+    "Le tank que Nythraxis attaque gagne une charge de Malédiction funeste toutes les {stackEvery} s, sans limite. Chaque charge augmente de {perStackNormal} tous les dégâts que ce tank subit de Nythraxis. Toutes les charges tombent {drop} s après que Nythraxis attaque un autre joueur. Toutes les {every} s, il frappe aussi son tank actuel pour {hitNormal} des points de vie maximum en dégâts d'Ombre.",
   'hudChrome.raidBossGuide.nythraxis.graveEruptionHeroicSummary':
     "Toutes les {everyHeroic} s, des mains squelettiques marquent {countHeroic} cercles de {radius} yd sous des membres du raid. Après {warning} s, chaque cercle explose pour {burstHeroic} des points de vie maximum en dégâts d'Ombre, puis brûle sous forme de Flamme sépulcrale pendant {flameHeroic} s, infligeant {tickHeroic} des points de vie maximum chaque seconde à quiconque s'y tient. Cela ne se produit jamais tant que des marques de Déchirure d'âme sont actives, ni dans les {gap} s qui suivent leur disparition.",
   'hudChrome.raidBossGuide.nythraxis.graveEruptionName': 'Éruption sépulcrale',
