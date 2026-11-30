@@ -302,16 +302,17 @@ describe('Moonscorch 4pc: Moonsurge and Sunwake strike 25 percent harder, delive
       const burn = expectDefined(sunlance.effects.find((eff) => eff.type === 'dot'));
       return { moonlash: direct(moonlash), sunlance: direct(sunlance), burn };
     }
-    // Authored 136-162 / 80-100 / 45 burn, rounded at the 1.08 committed
-    // multiplier (1.23 less the Tidewheel payoff rows' 0.15).
+    // Authored 27-33 / 18-22 / 45 burn, rounded at the 1.08 committed
+    // multiplier (1.23 less the Tidewheel payoff rows' 0.15). The same
+    // multiplier reaches the Spell Power rider in effect_dispatch.
     const base = payoffEffects(false);
-    expect(base.moonlash).toMatchObject({ min: 147, max: 175 });
-    expect(base.sunlance).toMatchObject({ min: 86, max: 108 });
+    expect(base.moonlash).toMatchObject({ min: 29, max: 36 });
+    expect(base.sunlance).toMatchObject({ min: 19, max: 24 });
     expect('total' in base.burn ? base.burn.total : 0).toBe(49);
     // The same authored values at 1.08 + MOONSCORCH_4PC_PAYOFF_DMG_PCT.
     const bent = payoffEffects(true);
-    expect(bent.moonlash).toMatchObject({ min: 184, max: 219 });
-    expect(bent.sunlance).toMatchObject({ min: 108, max: 135 });
+    expect(bent.moonlash).toMatchObject({ min: 36, max: 45 });
+    expect(bent.sunlance).toMatchObject({ min: 24, max: 30 });
     expect('total' in bent.burn ? bent.burn.total : 0).toBe(61);
     // The 2pc alone must NOT move the damage (the rows are the 4pc's): the
     // payoff rows read only the Balance baseline.

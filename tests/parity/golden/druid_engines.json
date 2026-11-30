@@ -239,8 +239,8 @@
       "tick": 400,
       "time": 20,
       "nextId": 1015,
-      "state": "0428f598",
-      "events": "867087b7",
+      "state": "9593e270",
+      "events": "297c5a5c",
       "rng": {
         "draws": 3408,
         "digest": "8250f90c"
@@ -250,8 +250,8 @@
       "tick": 420,
       "time": 21,
       "nextId": 1015,
-      "state": "cc035b78",
-      "events": "79658832",
+      "state": "fe98847c",
+      "events": "5a0d91d3",
       "rng": {
         "draws": 3597,
         "digest": "b155e238"
@@ -261,7 +261,7 @@
       "tick": 435,
       "time": 21.75,
       "nextId": 1015,
-      "state": "1edd5f78",
+      "state": "5172887c",
       "events": "741638a5",
       "rng": {
         "draws": 3719,
@@ -295,13 +295,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1316
+            "damageDealt": 1094
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1316
+              "dummyDamage": 1094
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -895,7 +895,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 998684,
+          "hp": 998906,
           "id": 1014,
           "inCombat": true,
           "kind": "mob",
@@ -927,7 +927,7 @@
           "threat": [
             [
               1011,
-              1316
+              1094
             ]
           ],
           "weapon": {
@@ -940,7 +940,7 @@
       "tick": 440,
       "time": 22,
       "nextId": 1015,
-      "state": "54243ca5",
+      "state": "8fb44de1",
       "events": "6f5b56bc",
       "rng": {
         "draws": 3762,
@@ -951,7 +951,7 @@
       "tick": 460,
       "time": 23,
       "nextId": 1015,
-      "state": "e18419d3",
+      "state": "13a93703",
       "events": "205881d2",
       "rng": {
         "draws": 3937,
@@ -962,7 +962,7 @@
       "tick": 480,
       "time": 24,
       "nextId": 1015,
-      "state": "bcd8bc80",
+      "state": "f35d3341",
       "events": "df47d05c",
       "rng": {
         "draws": 4108,
@@ -973,7 +973,7 @@
       "tick": 500,
       "time": 25,
       "nextId": 1015,
-      "state": "27794f2c",
+      "state": "17f0aa50",
       "events": "cbdc7433",
       "rng": {
         "draws": 4276,
@@ -984,7 +984,7 @@
       "tick": 520,
       "time": 26,
       "nextId": 1015,
-      "state": "a0e0d879",
+      "state": "1e004f95",
       "events": "554419e0",
       "rng": {
         "draws": 4443,
@@ -995,7 +995,7 @@
       "tick": 540,
       "time": 27,
       "nextId": 1015,
-      "state": "175a0595",
+      "state": "481e96fd",
       "events": "2c4f3138",
       "rng": {
         "draws": 4614,
@@ -1006,7 +1006,7 @@
       "tick": 560,
       "time": 28,
       "nextId": 1015,
-      "state": "fdb9eaf3",
+      "state": "2aa1dabe",
       "events": "31a8eae1",
       "rng": {
         "draws": 4787,
@@ -1017,7 +1017,7 @@
       "tick": 580,
       "time": 29,
       "nextId": 1015,
-      "state": "a1b0b929",
+      "state": "dd588924",
       "events": "8ecac11e",
       "rng": {
         "draws": 4941,
@@ -1028,7 +1028,7 @@
       "tick": 600,
       "time": 30,
       "nextId": 1015,
-      "state": "9ae4fc09",
+      "state": "6fcf02bc",
       "events": "e67322a8",
       "rng": {
         "draws": 5119,
@@ -1039,7 +1039,7 @@
       "tick": 620,
       "time": 31,
       "nextId": 1015,
-      "state": "e3bf5b5d",
+      "state": "7167a57d",
       "events": "53c71a4d",
       "rng": {
         "draws": 5289,
@@ -1050,7 +1050,7 @@
       "tick": 640,
       "time": 32,
       "nextId": 1015,
-      "state": "5b2f1f91",
+      "state": "5806e801",
       "events": "086ae53e",
       "rng": {
         "draws": 5441,
@@ -1061,7 +1061,7 @@
       "tick": 660,
       "time": 33,
       "nextId": 1015,
-      "state": "711086cb",
+      "state": "531acdef",
       "events": "c7582c3c",
       "rng": {
         "draws": 5620,
@@ -1072,7 +1072,7 @@
       "tick": 680,
       "time": 34,
       "nextId": 1015,
-      "state": "e26e9a18",
+      "state": "7ac7bcbc",
       "events": "741638a5",
       "rng": {
         "draws": 5807,
@@ -1083,7 +1083,7 @@
       "tick": 700,
       "time": 35,
       "nextId": 1015,
-      "state": "448a703f",
+      "state": "0f479f53",
       "events": "c9705ea9",
       "rng": {
         "draws": 5952,
@@ -1094,7 +1094,7 @@
       "tick": 720,
       "time": 36,
       "nextId": 1015,
-      "state": "2c62c94b",
+      "state": "a69c9e16",
       "events": "b7c2379c",
       "rng": {
         "draws": 6114,
@@ -1105,7 +1105,7 @@
       "tick": 740,
       "time": 37,
       "nextId": 1015,
-      "state": "878e9d71",
+      "state": "04014ad0",
       "events": "741638a5",
       "rng": {
         "draws": 6298,
@@ -1116,7 +1116,7 @@
       "tick": 760,
       "time": 38,
       "nextId": 1015,
-      "state": "738cbbab",
+      "state": "5ed1029f",
       "events": "5f3bb634",
       "rng": {
         "draws": 6469,
@@ -1127,7 +1127,7 @@
       "tick": 780,
       "time": 39,
       "nextId": 1015,
-      "state": "d3c8f5e1",
+      "state": "764a3875",
       "events": "741638a5",
       "rng": {
         "draws": 6650,
@@ -1138,7 +1138,7 @@
       "tick": 800,
       "time": 40,
       "nextId": 1015,
-      "state": "9a247d65",
+      "state": "e6dec8f1",
       "events": "554419e0",
       "rng": {
         "draws": 6824,
@@ -1149,7 +1149,7 @@
       "tick": 820,
       "time": 41,
       "nextId": 1015,
-      "state": "feccc512",
+      "state": "64614aae",
       "events": "741638a5",
       "rng": {
         "draws": 7004,
@@ -1160,7 +1160,7 @@
       "tick": 840,
       "time": 42,
       "nextId": 1015,
-      "state": "60dac72d",
+      "state": "266e4078",
       "events": "8be4f7df",
       "rng": {
         "draws": 7193,
@@ -1171,7 +1171,7 @@
       "tick": 860,
       "time": 43,
       "nextId": 1015,
-      "state": "14e83277",
+      "state": "3265d1ce",
       "events": "741638a5",
       "rng": {
         "draws": 7388,
@@ -1182,7 +1182,7 @@
       "tick": 880,
       "time": 44,
       "nextId": 1015,
-      "state": "a13f856d",
+      "state": "0d89d489",
       "events": "c65fb6ce",
       "rng": {
         "draws": 7568,
@@ -1193,7 +1193,7 @@
       "tick": 900,
       "time": 45,
       "nextId": 1015,
-      "state": "3f03f870",
+      "state": "36f5a4bc",
       "events": "6671290d",
       "rng": {
         "draws": 7752,
@@ -1204,7 +1204,7 @@
       "tick": 920,
       "time": 46,
       "nextId": 1015,
-      "state": "251b169e",
+      "state": "15b2c422",
       "events": "741638a5",
       "rng": {
         "draws": 7930,
@@ -1215,7 +1215,7 @@
       "tick": 940,
       "time": 47,
       "nextId": 1015,
-      "state": "aef83e93",
+      "state": "b79f055f",
       "events": "b7c2379c",
       "rng": {
         "draws": 8115,
@@ -1226,7 +1226,7 @@
       "tick": 960,
       "time": 48,
       "nextId": 1015,
-      "state": "8d2e91cf",
+      "state": "44d2f7f3",
       "events": "741638a5",
       "rng": {
         "draws": 8303,
@@ -1237,7 +1237,7 @@
       "tick": 980,
       "time": 49,
       "nextId": 1015,
-      "state": "755a0de3",
+      "state": "9f6e461f",
       "events": "3e7084cf",
       "rng": {
         "draws": 8440,
@@ -1248,7 +1248,7 @@
       "tick": 1000,
       "time": 50,
       "nextId": 1015,
-      "state": "ebe86cd2",
+      "state": "7cfd715e",
       "events": "741638a5",
       "rng": {
         "draws": 8619,
@@ -1259,7 +1259,7 @@
       "tick": 1020,
       "time": 51,
       "nextId": 1015,
-      "state": "23278310",
+      "state": "00acc018",
       "events": "3e7084cf",
       "rng": {
         "draws": 8805,
@@ -1270,7 +1270,7 @@
       "tick": 1040,
       "time": 52,
       "nextId": 1015,
-      "state": "16c8dc64",
+      "state": "3d2a6c7c",
       "events": "facf8a87",
       "rng": {
         "draws": 8967,
@@ -1281,7 +1281,7 @@
       "tick": 1060,
       "time": 53,
       "nextId": 1015,
-      "state": "248f78fd",
+      "state": "58fa2b1d",
       "events": "741638a5",
       "rng": {
         "draws": 9152,
@@ -1292,7 +1292,7 @@
       "tick": 1075,
       "time": 53.75,
       "nextId": 1015,
-      "state": "f93ab8b9",
+      "state": "62a15769",
       "events": "21274fd0",
       "rng": {
         "draws": 9285,
@@ -1326,13 +1326,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1544
+            "damageDealt": 1322
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1544
+              "dummyDamage": 1322
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -1907,7 +1907,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 995589,
+          "hp": 995811,
           "id": 1014,
           "inCombat": true,
           "kind": "mob",
@@ -1939,7 +1939,7 @@
           "threat": [
             [
               1011,
-              1544
+              1322
             ],
             [
               1012,
@@ -1956,7 +1956,7 @@
       "tick": 1080,
       "time": 54,
       "nextId": 1015,
-      "state": "8b43edba",
+      "state": "d0d1c6fa",
       "events": "0a4f63f0",
       "rng": {
         "draws": 9342,
@@ -1967,7 +1967,7 @@
       "tick": 1100,
       "time": 55,
       "nextId": 1015,
-      "state": "224fa6a0",
+      "state": "2533c21c",
       "events": "26a44910",
       "rng": {
         "draws": 9523,
@@ -1978,7 +1978,7 @@
       "tick": 1120,
       "time": 56,
       "nextId": 1015,
-      "state": "b2bb3323",
+      "state": "2a4dfaaf",
       "events": "257d1fea",
       "rng": {
         "draws": 9696,
@@ -1989,7 +1989,7 @@
       "tick": 1140,
       "time": 57,
       "nextId": 1015,
-      "state": "d3c4aab4",
+      "state": "97bcc600",
       "events": "e5cd7fab",
       "rng": {
         "draws": 9868,
@@ -2000,7 +2000,7 @@
       "tick": 1160,
       "time": 58,
       "nextId": 1015,
-      "state": "e12350c1",
+      "state": "0736ba61",
       "events": "4b01eab3",
       "rng": {
         "draws": 10030,
@@ -2011,7 +2011,7 @@
       "tick": 1180,
       "time": 59,
       "nextId": 1015,
-      "state": "a45bc029",
+      "state": "07b41449",
       "events": "c22d7b2b",
       "rng": {
         "draws": 10191,
@@ -2022,7 +2022,7 @@
       "tick": 1200,
       "time": 60,
       "nextId": 1015,
-      "state": "7123836e",
+      "state": "f1da228e",
       "events": "94ca48bc",
       "rng": {
         "draws": 10381,
@@ -2033,7 +2033,7 @@
       "tick": 1220,
       "time": 61,
       "nextId": 1015,
-      "state": "c1e86958",
+      "state": "bcee0aa8",
       "events": "97eb6c01",
       "rng": {
         "draws": 10553,
@@ -2044,7 +2044,7 @@
       "tick": 1240,
       "time": 62,
       "nextId": 1015,
-      "state": "f223fcec",
+      "state": "a2de20dc",
       "events": "fb0e50e0",
       "rng": {
         "draws": 10743,
@@ -2055,7 +2055,7 @@
       "tick": 1260,
       "time": 63,
       "nextId": 1015,
-      "state": "7df6b353",
+      "state": "2e718703",
       "events": "f420d0bf",
       "rng": {
         "draws": 10914,
@@ -2066,7 +2066,7 @@
       "tick": 1280,
       "time": 64,
       "nextId": 1015,
-      "state": "5af16d02",
+      "state": "d63eb922",
       "events": "e6bb6729",
       "rng": {
         "draws": 11089,
@@ -2077,7 +2077,7 @@
       "tick": 1285,
       "time": 64.25,
       "nextId": 1015,
-      "state": "210a2a9f",
+      "state": "d4b1066f",
       "events": "60ca9d75",
       "rng": {
         "draws": 11130,
@@ -2111,13 +2111,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1544
+            "damageDealt": 1322
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1544
+              "dummyDamage": 1322
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -2740,7 +2740,7 @@
       "tick": 1285,
       "time": 64.25,
       "nextId": 1015,
-      "state": "210a2a9f",
+      "state": "d4b1066f",
       "events": "741638a5",
       "rng": {
         "draws": 11130,
@@ -2774,13 +2774,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1544
+            "damageDealt": 1322
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1544
+              "dummyDamage": 1322
             },
             "dungeonClears": {},
             "itemsDiscovered": [

@@ -8313,7 +8313,11 @@ export const ABILITIES: Record<string, AbilityDef> = {
     requiresAuraStacks: 3,
     requiresOwnAura: true,
     consumesRequiredAura: false,
-    effects: [{ type: 'directDamage', min: 136, max: 162, spellPowerCoeff: 0.32 }],
+    // Mostly Spell Power: the Tidewheel fires both payoffs every few casts,
+    // so a large flat base made an ungeared Moongrove the top naked spec.
+    // The hit at 207 Spell Power (best-in-slot) matches the old 136-162 at
+    // 0.32; less gear now means a smaller strike.
+    effects: [{ type: 'directDamage', min: 27, max: 33, spellPowerCoeff: 0.9 }],
     description:
       'Moonwing Form only, usable at 3 or more Moontide. Spends all your Moontide for a heavy strike of $d Arcane damage, 20% more for each Moontide past 3 (up to 5), refreshes your Lunar Tempest to full duration, and opens Moonrise for 10 sec: Wildbolt deals 25% more damage and Stinging Swarm ticks 20% faster. Opening Moonrise closes Sunrise. Tidecross: cast during Sunrise, the strike deals 30% more damage.',
   },
@@ -8334,8 +8338,10 @@ export const ABILITIES: Record<string, AbilityDef> = {
     requiresAuraStacks: 3,
     requiresOwnAura: true,
     consumesRequiredAura: false,
+    // Re-seated onto Spell Power like Moonsurge (matches the old 80-100 at
+    // 0.32 at 207 Spell Power); the dot and the mana stay flat.
     effects: [
-      { type: 'directDamage', min: 80, max: 100, spellPowerCoeff: 0.32 },
+      { type: 'directDamage', min: 18, max: 22, spellPowerCoeff: 0.66 },
       { type: 'dot', total: 45, duration: 9, interval: 3 },
       { type: 'gainResource', amount: 35 },
     ],
