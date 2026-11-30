@@ -287,6 +287,12 @@ try {
       boss.pos = { ...g };
       boss.prevPos = { ...g };
       w.ctx.rebucket(boss);
+      // The viewer fought beside it: it stands the same way off the body.
+      const p = w.player;
+      const q = w.ctx.groundPos(p.pos.x + dx, p.pos.z + dz);
+      p.pos = { ...q };
+      p.prevPos = { ...q };
+      w.ctx.rebucket(p);
     }, BOSS_AT);
     await sleep(1500);
   }
