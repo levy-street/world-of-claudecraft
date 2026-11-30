@@ -3250,7 +3250,7 @@ as an NPC with the raid's hook onward.
   starts it, never Mythic's false death at 1 percent (`final_hidden.ts` kneel and rebirth). She
   is spawned `AFTERMATH_ENTER_AT` (the rite's 31 s) after the fall at the portal's landing, walks
   the bridge and the Anvil to a spot short of the husk (`aftermathStandSpot`, `AFTERMATH_STAND_OFF`
-  11 yd from its centre: past the husk's whole footprint, `AFTERMATH_HUSK_FOOTPRINT`, 9.9 yd
+  13 yd from its centre: well past the husk's whole footprint, `AFTERMATH_HUSK_FOOTPRINT`, 9.9 yd
   measured off the rendered corpse below head height on its widest side, so she never brushes
   its rocks from any camera; the body's 5 yd sim radius is half of it), kneels, and says
   her lines on `AFTERMATH_LINE_AT` (each after the clip before it has played; the last two turned

@@ -68,9 +68,10 @@ export const AFTERMATH_WALK_SPEED = 3.4;
  *  she stopped at 7.5 and brushed its rocks. */
 export const AFTERMATH_HUSK_FOOTPRINT = 9.9;
 /** How far short of the husk's centre she stops: past its whole footprint on
- *  every bearing, so no camera angle sets her against its rocks (about 5 yd
- *  clear of the nearest stone on her line). */
-export const AFTERMATH_STAND_OFF = FINAL_BODY_RADIUS + 6;
+ *  every bearing with three yards to spare, so no camera angle sets her
+ *  against its rocks (about 7 yd clear of the nearest stone on her line; at
+ *  11 yd its knee and fist still read against her from the raid's side). */
+export const AFTERMATH_STAND_OFF = FINAL_BODY_RADIUS + 8;
 /** How long her kneel by the husk shows. */
 export const AFTERMATH_KNEEL_SECONDS = 4;
 
