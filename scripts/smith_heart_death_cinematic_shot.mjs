@@ -20,7 +20,11 @@
 // in), SHOT_BOSS_AT ("dx,dz": move the boss that far off the Anvil's centre
 // before the kill, to prove the framing holds anywhere), SHOT_AUDIO (1: the
 // game's own WebAudio (its SFX) recorded in the page and laid under the
-// voice clips).
+// voice clips), SHOT_FPS (0: the realtime screencast; 30 or 60: a frame by
+// frame film on a virtual clock, see `filmStepped`), SHOT_END (with
+// SHOT_FPS: the scene second the film ends on, held black from the scene's
+// cut to the hand-back), SHOT_AUDIO_FROM / SHOT_AUDIO_WARP / SHOT_AUDIO_GAIN (with SHOT_FPS: the
+// sound rebuilt on scene time, see `layAudio`).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -39,6 +43,9 @@ const VIDEO = process.env.SHOT_VIDEO !== '0';
 const SECONDS = Number(process.env.SHOT_SECONDS ?? 30.5);
 const AUDIO = process.env.SHOT_AUDIO !== '0';
 const BOSS_AT = (process.env.SHOT_BOSS_AT ?? '0,0').split(',').map(Number);
+const FPS = Number(process.env.SHOT_FPS ?? 0);
+const END = Number(process.env.SHOT_END ?? 30);
+const AUDIO_FROM = process.env.SHOT_AUDIO_FROM ?? '';
 const BEATS = (process.env.SHOT_BEATS ?? '1.2,3.6,8.5,13.5,18.2,20.4,23.8').split(',').map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -125,6 +132,51 @@ try {
         out.push(btoa(bin));
       }
       return out;
+    };
+  });
+  // A virtual clock for the stepped film: off (the real clock) until the
+  // film starts; then performance.now, Date.now and every animation frame
+  // advance only when the film steps them, exactly one frame at a time.
+  await page.evaluateOnNewDocument(() => {
+    const realNow = performance.now.bind(performance);
+    const realDate = Date.now;
+    const realRaf = window.requestAnimationFrame.bind(window);
+    const realCancel = window.cancelAnimationFrame.bind(window);
+    let virt = null;
+    let dateBase = 0;
+    const queue = new Map();
+    let nextId = 1;
+    performance.now = () => (virt === null ? realNow() : virt);
+    Date.now = () => (virt === null ? realDate() : dateBase + virt);
+    window.requestAnimationFrame = (cb) => {
+      const id = -nextId++;
+      if (virt === null) {
+        const real = realRaf((t) => {
+          queue.delete(id);
+          if (virt === null) cb(t);
+          else queue.set(id, cb);
+        });
+        queue.set(id, { real });
+        return id;
+      }
+      queue.set(id, cb);
+      return id;
+    };
+    window.cancelAnimationFrame = (id) => {
+      const q = queue.get(id);
+      if (q && typeof q === 'object' && 'real' in q) realCancel(q.real);
+      queue.delete(id);
+    };
+    window.__vtOn = () => {
+      virt = realNow();
+      dateBase = realDate() - virt;
+    };
+    window.__vtStep = (ms) => {
+      virt += ms;
+      const due = [...queue.entries()].filter(([, cb]) => typeof cb === 'function');
+      for (const [id] of due) queue.delete(id);
+      for (const [, cb] of due) cb(virt);
+      return window.__sceneT ?? -1;
     };
   });
   await page.evaluateOnNewDocument((preset) => {
@@ -238,7 +290,7 @@ try {
     }
     await cdp.send('Page.screencastFrameAck', { sessionId: ev.sessionId }).catch(() => {});
   });
-  if (VIDEO)
+  if (VIDEO && FPS === 0)
     await cdp.send('Page.startScreencast', {
       format: 'jpeg',
       quality: 88,
@@ -318,6 +370,11 @@ try {
       };
     }
   });
+  if (FPS > 0) {
+    await filmStepped(page, cdp);
+    await browser.close();
+    process.exit(0);
+  }
   let recAt = 0;
   if (AUDIO) recAt = await page.evaluate(() => window.__startRec());
   t0 = Date.now() / 1000;
@@ -435,4 +492,177 @@ try {
   }
 } finally {
   await browser.close();
+}
+
+/** The stepped film: the page on the virtual clock, the kill sent, then one
+ *  animation frame of exactly 1/FPS s per captured frame (the sim, the scene
+ *  and every effect advance by the same step, however long a capture takes),
+ *  from the scene's first frame to its cut (the black), held black to END,
+ *  encoded at a constant FPS. Video second t is scene second t. */
+async function filmStepped(page, cdp) {
+  await page.evaluate(() => {
+    window.__wocDeathCam = (i) => {
+      window.__sceneT = i.t;
+    };
+  });
+  await page.evaluate(() => window.__vtOn());
+  await page.evaluate((line) => window.__game.world.chat(line), '/dev heart kill final');
+  const dt = 1000 / FPS;
+  const frameDir = path.join(OUT, 'frames');
+  fs.rmSync(frameDir, { recursive: true, force: true });
+  fs.mkdirSync(frameDir, { recursive: true });
+  // The scene's cut (final_death_core.ts DEATH_FADE.cut): black from there on.
+  const CUT = 29.6;
+  const shots = [];
+  for (let i = 0; i < FPS * 40; i++) {
+    const t = await page.evaluate((ms) => window.__vtStep(ms), dt);
+    if (t < 0) {
+      if (shots.length > 0) break;
+      continue;
+    }
+    if (t >= Math.min(CUT, END)) break;
+    const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93 });
+    const file = path.join(frameDir, `f_${String(shots.length).padStart(5, '0')}.jpg`);
+    fs.writeFileSync(file, Buffer.from(data, 'base64'));
+    shots.push({ file, t });
+    if (shots.length % 120 === 0) console.log('STEP', shots.length, t.toFixed(3));
+  }
+  console.log('frames', shots.length, 'first', shots[0]?.t, 'last', shots.at(-1)?.t);
+  const require = createRequire(import.meta.url);
+  const ffmpeg = require('ffmpeg-static');
+  // Each output frame k (video second k / FPS) shows the shot whose scene
+  // second is nearest at or before it; past the cut, black.
+  const list = [];
+  const black = path.join(OUT, 'black.jpg');
+  execFileSync(ffmpeg, [
+    '-y',
+    '-f',
+    'lavfi',
+    '-i',
+    `color=c=black:s=${W}x${H}`,
+    '-frames:v',
+    '1',
+    black,
+  ]);
+  const total = Math.round(END * FPS);
+  let j = 0;
+  let dups = 0;
+  for (let k = 0; k < total; k++) {
+    const vt = k / FPS;
+    // By frame index (the clock's float sum drifts off exact multiples).
+    while (j + 1 < shots.length && Math.round(shots[j + 1].t * FPS) <= k) j++;
+    const past = vt >= CUT || vt > shots.at(-1).t + 1 / FPS;
+    const f = past ? black : shots[j].file;
+    if (!past && list.length > 0 && list.at(-1) === f) dups++;
+    list.push(f);
+  }
+  console.log('OUTFRAMES', list.length, 'repeated', dups);
+  const listFile = path.join(OUT, 'frames.txt');
+  fs.writeFileSync(
+    listFile,
+    list
+      .map((f) => `file '${path.resolve(f).replace(/\\/g, '/')}'\nduration ${1 / FPS}`)
+      .join('\n'),
+  );
+  const silent = path.join(OUT, 'video_only.mp4');
+  execFileSync(ffmpeg, [
+    '-y',
+    '-f',
+    'concat',
+    '-safe',
+    '0',
+    '-i',
+    listFile,
+    '-vf',
+    `fps=${FPS},format=yuv420p`,
+    '-r',
+    String(FPS),
+    '-c:v',
+    'libx264',
+    '-crf',
+    '18',
+    '-t',
+    String(END),
+    silent,
+  ]);
+  layAudio(ffmpeg, silent);
+}
+
+/** The sound under the stepped film, rebuilt on scene time from a realtime
+ *  take's recorded game audio (SHOT_AUDIO_FROM: its game_audio_*.webm stem,
+ *  the scene's sound bed with no chime) and the two voice clips laid on
+ *  their beats (VOICE). A realtime take lags scene time where the frame rate
+ *  sagged: SHOT_AUDIO_WARP maps it back ("takeSec:sceneSec,..." anchors read
+ *  off the take's own cuts; each span between anchors is retimed with
+ *  atempo, pitch kept). SHOT_AUDIO_GAIN ("bed,voice") matches the take's
+ *  loudness. Faded out with the picture's fade to black. */
+function layAudio(ffmpeg, silent) {
+  const out = path.join(OUT, 'cinematica_muerte.mp4');
+  if (!AUDIO_FROM) {
+    fs.copyFileSync(silent, out);
+    return;
+  }
+  const anchors = [
+    [0, 0],
+    ...(process.env.SHOT_AUDIO_WARP ?? '')
+      .split(',')
+      .filter(Boolean)
+      .map((p) => p.split(':').map(Number)),
+  ];
+  const [bedGain, voiceGain] = (process.env.SHOT_AUDIO_GAIN ?? '1,1').split(',').map(Number);
+  const n = anchors.length;
+  const parts = [`[1:a]asplit=${n}${anchors.map((_, i) => `[s${i}]`).join('')}`];
+  anchors.forEach(([take, scene], i) => {
+    const next = anchors[i + 1];
+    const span = next ? `atrim=${take}:${next[0]}` : `atrim=start=${take}`;
+    const tempo = next ? (next[0] - take) / (next[1] - scene) : 1;
+    parts.push(`[s${i}]${span},asetpts=PTS-STARTPTS,atempo=${tempo.toFixed(5)}[b${i}]`);
+  });
+  parts.push(
+    `${anchors.map((_, i) => `[b${i}]`).join('')}concat=n=${n}:v=0:a=1,volume=${bedGain}[bed]`,
+  );
+  for (let i = 0; i < VOICE.length; i++)
+    parts.push(
+      `[${i + 2}:a]adelay=${Math.round(VOICE[i].at * 1000)}:all=1,volume=${voiceGain}[v${i}]`,
+    );
+  parts.push(
+    `[bed]${VOICE.map((_, i) => `[v${i}]`).join('')}amix=inputs=${VOICE.length + 1}:normalize=0,afade=t=out:st=28.4:d=1.0,apad[aout]`,
+  );
+  execFileSync(ffmpeg, [
+    '-y',
+    '-i',
+    silent,
+    '-i',
+    AUDIO_FROM,
+    ...VOICE.flatMap((v) => ['-i', v.clip]),
+    '-filter_complex',
+    parts.join(';'),
+    '-map',
+    '0:v',
+    '-map',
+    '[aout]',
+    '-c:v',
+    'copy',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '192k',
+    '-t',
+    String(END),
+    out,
+  ]);
+  console.log('VIDEO', out);
+  execFileSync(ffmpeg, [
+    '-y',
+    '-i',
+    out,
+    '-vf',
+    'fps=0.5,scale=480:-1,tile=4x4:padding=4:color=black',
+    '-frames:v',
+    '1',
+    '-update',
+    '1',
+    path.join(OUT, 'contact_sheet.jpg'),
+  ]);
+  console.log('SHEET', path.join(OUT, 'contact_sheet.jpg'));
 }
