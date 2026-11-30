@@ -1312,6 +1312,8 @@ const RENDER_PURE_CORES = [
   'src/render/smith_heart_fx/final_death_face_core.ts',
   'src/render/smith_heart_fx/final_death_rent_core.ts',
   'src/render/smith_heart_fx/final_death_backdrop_core.ts',
+  // The last wide's ridges lighting and going out.
+  'src/render/smith_heart_fx/final_death_ridges_core.ts',
   'src/render/scripted_cinematic_core.ts',
   // Who stands in a cinematic's frame (players, pets and the exit kept out).
   'src/render/cinematic_cast_core.ts',

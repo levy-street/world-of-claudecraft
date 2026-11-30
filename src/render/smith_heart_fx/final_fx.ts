@@ -264,6 +264,8 @@ const ARRIVAL_LIGHT = {
   veins: { hammer: 1, breath: 1, quench: 1, heat: 1 } as Record<SmithHeartVein, number>,
   flare: 0,
   rite: 0,
+  /** The death scene's clock while it plays (-1 otherwise). */
+  deathT: -1,
 };
 
 export class FinalFx {
@@ -791,6 +793,7 @@ export class FinalFx {
       for (const v of DEATH_VEINS) ARRIVAL_LIGHT.veins[v] = deathAltarLevel(this.deathT, v);
       ARRIVAL_LIGHT.flare = deathSkyFlare(this.deathT);
       ARRIVAL_LIGHT.rite = heartFloorRite(this.deathT, DEATH_END, RITE_RISE, RITE_FADE);
+      ARRIVAL_LIGHT.deathT = this.deathT;
       noteHeartArrivalLight(this.slotKey, ARRIVAL_LIGHT);
     } else if (!dead && t < ARRIVAL_END) {
       for (let i = 0; i < ARRIVAL_VEINS.length; i++)
@@ -799,6 +802,7 @@ export class FinalFx {
       // The floor's rite marks (the grooves the veins run down, the sockets):
       // in with the veins, gone as it rises (Jose's playtest of 2026-11-19).
       ARRIVAL_LIGHT.rite = heartFloorRite(t, ARRIVAL_END, RITE_RISE, ARRIVAL_END - ARRIVAL_RISE_AT);
+      ARRIVAL_LIGHT.deathT = -1;
       noteHeartArrivalLight(this.slotKey, ARRIVAL_LIGHT);
     } else noteHeartArrivalLight(this.slotKey, null);
     const at = fxAnchor(boss);

@@ -34,6 +34,7 @@ import { materialProgramSignature } from '../src/render/prewarm_policy';
 import { resetScriptedCinematicForTest } from '../src/render/scripted_cinematic_core';
 import {
   clearHeartArrivalLightForTest,
+  heartArrivalDeathT,
   heartArrivalVein,
 } from '../src/render/smith_heart/heart_arrival_light_core';
 import {
@@ -388,6 +389,9 @@ describe('FinalFx plays the death cinematic', () => {
     // Fire went out first; frost still burns.
     expect(heartArrivalVein(s.key, 'heat')).toBeLessThan(0.1);
     expect(heartArrivalVein(s.key, 'quench')).toBe(1);
+    // The scene's clock handed to the interior (the ridges' last light reads it).
+    expect(heartArrivalDeathT(s.key)).toBeGreaterThan(3);
+    expect(heartArrivalDeathT(s.key)).toBeLessThan(3.7);
     s.step(DEATH_DARK + 0.1 - 3.3);
     for (const v of DEATH_OUT_ORDER) expect(heartArrivalVein(s.key, v), v).toBeLessThan(0.1);
     // Cold grey stone by the tear.
@@ -398,6 +402,8 @@ describe('FinalFx plays the death cinematic', () => {
     expect(shown(s.scene, 'smithHeartDeathTail')).toBe(true);
     s.step(DEATH_END + 0.5 - (DEATH_LAUNCH + 0.5));
     expect(shown(s.scene, 'smithHeartDeathTail')).toBe(false);
+    // The scene over: no clock left for the ridges (the fight's floor as it is).
+    expect(heartArrivalDeathT(s.key)).toBe(-1);
     // The room's heart gone dark with it; the husk's stone lies there; the
     // skin stays cold on the corpse.
     expect(heartFinalDarkness(s.key, sharedUniforms.uTime.value)).toBe(1);
