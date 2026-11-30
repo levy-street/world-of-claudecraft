@@ -204,12 +204,12 @@ export const DEATH_FRAMES = {
  *  always frames the same way). */
 export const DEATH_ROOT_SWINGS: readonly number[] = (() => {
   const out = [0];
-  for (let k = 1; k <= 20; k++) out.push(-0.1 * k, 0.1 * k);
+  for (let k = 1; k <= 24; k++) out.push(-0.1 * k, 0.1 * k);
   return out;
 })();
 /** A root's drawn radius (yards), the husk's half-width (a share of its
  *  height) and the margin kept between their silhouettes (radians). */
-const ROOT_R = 13;
+const ROOT_R = 12;
 const HUSK_HALF = 0.3;
 const ROOT_MARGIN = 0.08;
 /** A doorway look-alike's drawn half-width (yards) and the margin it keeps
@@ -297,8 +297,8 @@ export function deathCamera(
       const tAy = F.y + (C.y - F.y) / 2 + k.a.lift;
       const tAz = (F.z + C.z) / 2;
       // B: low on the breach's far side, the vault cracking overhead.
-      const bc = breachClear(c, br);
-      heartFar(_far, F, bc);
+      const bf = breachFrame(c, br);
+      heartFar(_far, F, bf.h, bf.reach);
       const aB = Math.atan2(_far.px - F.x, _far.pz - F.z);
       const dB = Math.hypot(_far.px - F.x, _far.pz - F.z);
       // The swing round the body (the shorter way, never through it).
@@ -315,9 +315,11 @@ export function deathCamera(
     }
     case 'call': {
       const k = DEATH_FRAMES.call;
-      const bc = breachClear(c, br);
+      const bf = breachFrame(c, br);
+      const bc = bf.h;
+      const reach = bf.reach;
       const go = c.calm ? 0 : smooth((t - DEATH_LAUNCH) / 1.4);
-      polar(out, F, bc + Math.atan2(k.side, k.along), Math.hypot(k.side, k.along), k.up);
+      callAt(out, F, bc, reach);
       aim(
         out,
         F.x + Math.cos(bc) * k.side + Math.sin(bc) * k.aimAlong,
@@ -328,7 +330,7 @@ export function deathCamera(
       // It opens where the heart's swing left the lens and glides on.
       const g = c.calm ? 1 : smooth(since / k.glide);
       if (g < 1) {
-        heartFar(_far, F, bc);
+        heartFar(_far, F, bc, reach);
         out.px = lerp(_far.px, out.px, g);
         out.py = lerp(_far.py, out.py, g);
         out.pz = lerp(_far.pz, out.pz, g);
@@ -405,9 +407,9 @@ function aim(out: DeathCameraShot, x: number, y: number, z: number, fov: number)
 
 /** The heart's far framing (its B: low on the breach's far side, the vault
  *  overhead), the call's opening. */
-function heartFar(out: DeathCameraShot, F: P3, br: number): DeathCameraShot {
+function heartFar(out: DeathCameraShot, F: P3, br: number, reach = 1): DeathCameraShot {
   const k = DEATH_FRAMES.heart.b;
-  polar(out, F, br + Math.atan2(k.side, k.along), Math.hypot(k.side, k.along), k.up);
+  polar(out, F, br + Math.atan2(k.side, k.along), Math.hypot(k.side, k.along) * reach, k.up);
   aim(
     out,
     F.x + Math.cos(br) * k.aimSide + Math.sin(br) * k.aimAlong,
@@ -496,30 +498,80 @@ export function deathReturnYaw(t: number, viewer: P3, foot: P3): number | null {
 export const DEATH_RETURN_SIDE = 0.5;
 
 /** The breach shots' heading (the breach's own, `br`), swung to the first of
- *  `DEATH_ROOT_SWINGS` whose far-side cameras keep every Heart root and every
- *  look-alike of a doorway (`avoid`) clear of the frame round the husk (the
- *  best when none is wholly clear: roots first, then the rest). */
+ *  `DEATH_ROOT_SWINGS` (and, failing all, pulled in to `DEATH_BREACH_REACH`)
+ *  whose far-side cameras keep every Heart root and every look-alike of a
+ *  doorway (`avoid`) clear of the frame round the husk (the best when none
+ *  is wholly clear: roots first, then the rest). */
 export function breachClear(c: DeathCameraInput, br: number): number {
+  return breachFrame(c, br).h;
+}
+
+/** How far the breach shots may pull in toward the husk (shares of their
+ *  planned distance) when no heading at full reach is clear. */
+export const DEATH_BREACH_REACH: readonly number[] = [1, 0.9, 0.8, 0.7, 0.6, 0.5];
+
+/** The breach shots' heading and reach (see `breachClear`). */
+export function breachFrame(c: DeathCameraInput, br: number): { h: number; reach: number } {
   const S = Math.max(8, c.height);
+  let rootsOnly: { h: number; reach: number } | null = null;
+  let rootsOnlyAvoid = Number.NEGATIVE_INFINITY;
+  let best = { h: br, reach: 1 };
+  let bestRoots = Number.NEGATIVE_INFINITY;
+  for (const reach of DEATH_BREACH_REACH)
+    for (const sw of DEATH_ROOT_SWINGS) {
+      const h = br + sw;
+      const sc = breachScore(c, h, reach, S);
+      if (sc.roots >= 0 && sc.avoid >= 0) {
+        _breach.h = h;
+        _breach.reach = reach;
+        return _breach;
+      }
+      if (sc.roots >= 0 && sc.avoid > rootsOnlyAvoid) {
+        rootsOnlyAvoid = sc.avoid;
+        rootsOnly = { h, reach };
+      }
+      if (sc.roots > bestRoots) {
+        bestRoots = sc.roots;
+        best = { h, reach };
+      }
+    }
+  const pick = rootsOnly ?? best;
+  _breach.h = pick.h;
+  _breach.reach = pick.reach;
+  return _breach;
+}
+
+const _breach = { h: 0, reach: 1 };
+
+/** The breach shots' clearance at heading `h` and `reach`: the heart's far
+ *  framing and the call's, each where it will really stand. */
+function breachScore(
+  c: DeathCameraInput,
+  h: number,
+  reach: number,
+  S: number,
+): { roots: number; avoid: number } {
   const kb = DEATH_FRAMES.heart.b;
   const kc = DEATH_FRAMES.call;
-  return pickHeading(c, br, DEATH_ROOT_SWINGS, (h) => {
-    // Each far-side camera where it will really stand (pulled into the air),
-    // aimed where it will really aim.
-    heartFar(_probe, c.foot, h);
-    inAir(_probe, c.center);
-    const a = frameClear(_probe, c, S, kb.fov);
-    const aRoots = a.roots;
-    const aAvoid = a.avoid;
-    polar(_probe, c.foot, h + Math.atan2(kc.side, kc.along), Math.hypot(kc.side, kc.along), 0);
-    inAir(_probe, c.center);
-    _probe.tx = c.foot.x + Math.cos(h) * kc.side + Math.sin(h) * kc.aimAlong;
-    _probe.tz = c.foot.z - Math.sin(h) * kc.side + Math.cos(h) * kc.aimAlong;
-    const b = frameClear(_probe, c, S, kc.fov[0]);
-    _clear.roots = Math.min(aRoots, b.roots);
-    _clear.avoid = Math.min(aAvoid, b.avoid);
-    return _clear;
-  });
+  heartFar(_probe, c.foot, h, reach);
+  inAir(_probe, c.center);
+  const a = frameClear(_probe, c, S, kb.fov);
+  const aRoots = a.roots;
+  const aAvoid = a.avoid;
+  callAt(_probe, c.foot, h, reach);
+  inAir(_probe, c.center);
+  _probe.tx = c.foot.x + Math.cos(h) * kc.side + Math.sin(h) * kc.aimAlong;
+  _probe.tz = c.foot.z - Math.sin(h) * kc.side + Math.cos(h) * kc.aimAlong;
+  const b = frameClear(_probe, c, S, kc.fov[0]);
+  _clear.roots = Math.min(aRoots, b.roots);
+  _clear.avoid = Math.min(aAvoid, b.avoid);
+  return _clear;
+}
+
+/** The call's camera place at heading `h` and `reach`. */
+function callAt(out: DeathCameraShot, F: P3, h: number, reach: number): void {
+  const k = DEATH_FRAMES.call;
+  polar(out, F, h + Math.atan2(k.side, k.along), Math.hypot(k.side, k.along) * reach, k.up);
 }
 
 /** The ray's heading: across the shaft (a right angle off the breach, either
@@ -692,7 +744,7 @@ export function rootMargin(
 
 /** How far in over the room a root's lean is tested (shares of the way from
  *  its foot to the room's centre: the foot, its bend, its crest). */
-const ROOT_LEAN_STEPS: readonly number[] = [0, 0.15, 0.3];
+const ROOT_LEAN_STEPS: readonly number[] = [0, 0.12];
 
 /** How far (radians) a look-alike at `p` stays outside the frame's sides. */
 function lookalikeGap(p: P3, s: DeathCameraShot, look: number, half: number): number {
