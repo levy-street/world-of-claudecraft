@@ -102,11 +102,12 @@ export interface CinematicHoldInput {
 
 /** The chase camera's pull-back and pitch as a scene hands back (yards,
  *  radians): far enough that the scene's subject sits at mid distance in the
- *  room, not filling the view, however close the player stood; a shallow
- *  pitch, so the subject beyond the player sits mid frame, never at its top
- *  edge. */
+ *  room, not filling the view, however close the player stood; a near-level
+ *  pitch, so a tall subject beyond the player (the kneeling husk, some 20 yd
+ *  high, a few yards past them) reads whole, its crown never cut by the
+ *  frame's top edge. */
 export const CINEMATIC_RETURN_DIST = 20;
-export const CINEMATIC_RETURN_PITCH = 0.25;
+export const CINEMATIC_RETURN_PITCH = 0.03;
 
 /** The hold's deps over the page and the player's input (main.ts wires it):
  *  a scene drops autorun and click-to-move as it opens, and turns the chase

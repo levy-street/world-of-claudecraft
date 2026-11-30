@@ -234,18 +234,6 @@ const AVOID_MARGIN = 0.04;
 const ALTAR_R = 12;
 /** The heart's black hollow at the room's centre (its drawn radius, yards). */
 const HOLE_R = 12;
-/** A body fallen off the centre: the wide stands nearly opposite the hollow
- *  (the share of the body's distance off the centre the hollow lies beyond
- *  it), on a longer lens so the husk, not the hollow, holds the frame. */
-const WIDE_HOLE_BEHIND = 0.75;
-const WIDE_OFF_FOV = 52;
-
-/** The final wide's lens: its own over the centre, a longer one for a body
- *  fallen off it (the hollow beyond it kept small). */
-function wideFov(c: DeathCameraInput): number {
-  const off = Math.hypot(c.foot.x - c.center.x, c.foot.z - c.center.z);
-  return off < HOLE_R ? DEATH_FRAMES.rise.end.fov : WIDE_OFF_FOV;
-}
 /** The ray keeps this far (radians) off the breach's own heading: never
  *  standing under the shaft, looking up through its haze. */
 const RAY_UNDER = 0.8;
@@ -413,7 +401,7 @@ export function deathCamera(
         lerp(c.chest.x, F.x, r),
         F.y + lerp(k.start.aim * S, k.end.aim, r),
         lerp(c.chest.z, F.z, r),
-        lerp(k.start.fov, wideFov(c), r),
+        lerp(k.start.fov, k.end.fov, r),
       );
       break;
     }
@@ -749,27 +737,19 @@ const EMBER_TURNS: readonly number[] = [0.32];
  *  lens, the far altars round the husk), swung clear of the roots. */
 export function wideHeading(c: DeathCameraInput, br: number, S: number): number {
   const k = DEATH_FRAMES.rise;
-  const off = Math.hypot(c.foot.x - c.center.x, c.foot.z - c.center.z);
-  // Over the centre: opposite the breach. Off it: take 1's framing turned
-  // to stand out past the body, the heart's hollow behind it.
-  const base =
-    off < HOLE_R ? br + Math.PI : Math.atan2(c.foot.x - c.center.x, c.foot.z - c.center.z);
-  return pickHeading(c, base, DEATH_ROOT_SWINGS, (h) => {
+  // Opposite the breach wherever the body fell: the shaft falls straight
+  // away from the lens, a vertical column on the husk (any other bearing
+  // leans it across the frame).
+  return pickHeading(c, br + Math.PI, DEATH_ROOT_SWINGS, (h) => {
     polar(_probe, c.foot, h, k.end.dist, k.end.up);
     inAir(_probe, c.center);
-    aim(_probe, c.foot.x, c.foot.y + k.end.aim, c.foot.z, wideFov(c));
-    const r = frameClear(_probe, c, S, wideFov(c));
+    aim(_probe, c.foot.x, c.foot.y + k.end.aim, c.foot.z, k.end.fov);
+    const r = frameClear(_probe, c, S, k.end.fov);
     // The wide shows the whole platform: no framing keeps a doorway spot on
-    // it out (the room keeps its exit shut anyway). A body fallen off the
-    // centre keeps the heart's black hollow (the room's centre) beyond it,
-    // small behind the husk and its column of light, never in the
-    // foreground filling the frame beside it.
-    const hd = Math.hypot(c.center.x - _probe.px, c.center.z - _probe.pz);
-    const fd = Math.hypot(c.foot.x - _probe.px, c.foot.z - _probe.pz);
-    const off = Math.hypot(c.foot.x - c.center.x, c.foot.z - c.center.z);
-    r.avoid = off < HOLE_R ? 0 : (hd - fd) / off - WIDE_HOLE_BEHIND;
-    // From this high the roots are the room's own walls round the platform,
-    // never a column standing at the husk's side: they do not steer it.
+    // it out (the room keeps its exit shut anyway), and from this high the
+    // roots are the room's own walls round it: neither steers it, so it
+    // holds the breach's line (the shaft vertical).
+    r.avoid = 0;
     r.roots = 0;
     return r;
   });

@@ -610,17 +610,16 @@ describe("the camera's shots", () => {
         }
         const br = Math.atan2(c.rent.x - c.foot.x, c.rent.z - c.foot.z);
         expect(Number.isFinite(breachClear(c, br))).toBe(true);
-        // The final wide keeps the heart's black hollow (the room's centre)
-        // beyond the husk, never in the foreground beside it.
+        // The final wide holds the breach's line wherever the body fell:
+        // the shaft falls straight away from the lens, a vertical column
+        // (any other bearing leans it across the frame), the husk centred.
         const w = deathCamera({ ...c, t: DEATH_FADE.out });
-        if (ox !== 0 || oz !== 0) {
-          const behind =
-            Math.hypot(w.px - c.center.x, w.pz - c.center.z) -
-            Math.hypot(w.px - c.foot.x, w.pz - c.foot.z);
-          expect(behind, `hollow in the wide's foreground at ${ox},${oz}`).toBeGreaterThan(
-            0.6 * Math.hypot(ox, oz),
-          );
-        }
+        const wl = Math.atan2(w.tx - w.px, w.tz - w.pz);
+        const along = Math.abs(
+          ((((wl - br) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI,
+        );
+        expect(along, `the wide leans its shaft at ${ox},${oz}`).toBeLessThan(0.05);
+        expect(Math.hypot(w.tx - c.foot.x, w.tz - c.foot.z)).toBeLessThan(0.5);
       }
     });
     it('never stands inside the body or the rock, and never jumps within a shot', () => {

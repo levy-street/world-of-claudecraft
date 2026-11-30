@@ -241,7 +241,7 @@ describe('the fade and the cut back', () => {
     // view however close the player stood (within the zoom's own cap), on
     // a shallow pitch so it sits mid frame beyond the player.
     expect(input.camDist).toBe(20);
-    expect(input.camPitch).toBe(0.25);
+    expect(input.camPitch).toBe(0.03);
     // Once per scene: the player may turn it again during the fade in.
     input.camYaw = 1;
     hold.tick(1.2);
