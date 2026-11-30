@@ -1175,6 +1175,8 @@ export const ZONE3_NPCS: Record<string, NpcDef> = {
       'q_drogmar',
       'q_revenants',
       'q_revenant_vanguard',
+      // The Smith's Heart's report (content/smith_heart_aftermath.ts): turned in here.
+      'q_heart_where_the_heart_went',
     ],
     greeting:
       'Two hundred years this wall has held, $C. It will not break on my watch, but it groans.',

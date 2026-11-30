@@ -209,6 +209,20 @@ export const HEART_EXIT_SIZE = {
 /** Seconds the exit portal takes to whirl open after the fall. */
 export const HEART_EXIT_OPEN_SECONDS = 2.5;
 
+/** The exit's opening clock as the room shows it (`exitSince` the seal
+ *  memory's, -1 shut): kept shut while a scripted cinematic plays for this
+ *  viewer (the Masterless Strength's death never shows the way out), then
+ *  whirling open from the moment the scene hands back (`sinceScene` seconds
+ *  since it last played; Infinity never). */
+export function heartExitSinceShown(
+  exitSince: number,
+  sceneActive: boolean,
+  sinceScene: number,
+): number {
+  if (exitSince < 0 || sceneActive) return -1;
+  return Math.min(exitSince, sinceScene);
+}
+
 /** How open the exit portal stands (0 shut, 1 whole) `since` seconds after
  *  the final boss fell (-1: still standing): eased out, a portal first seen
  *  already open (a late arrival) whole at once. Pure. */

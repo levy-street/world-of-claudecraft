@@ -175,7 +175,11 @@ describe('the Masterless Strength speaks', () => {
     );
     ev = f.tick(2);
     expect(f.boss().dead).toBe(true);
-    expect(said(ev, P, pid)).toContain('death');
+    // The fall is the death cinematic's: its two lines on their beats
+    // (DEATH_LINE_AT), never said at the kill itself.
+    expect(said(ev, P, pid)).not.toContain('death');
+    ev = f.tick(sec(17));
+    expect(said(ev, P, pid)).toEqual(['death', 'deathDoor']);
   });
 
   it('a quarter drunk again inside DRINK_EVERY is said once', () => {

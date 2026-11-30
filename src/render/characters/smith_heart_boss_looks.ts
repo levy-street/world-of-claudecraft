@@ -48,7 +48,6 @@ import {
   FINAL_BODY_HEIGHT,
   FINAL_BODY_NODES,
 } from '../smith_heart_fx/final_body_core';
-import { DEATH_GESTURES, DEATH_HUSK_SHADE } from '../smith_heart_fx/final_death_core';
 import { FORGE_FIST_CUE } from '../smith_heart_fx/final_fx_core';
 import { ARC_CLEAVE_ABILITY } from '../smith_heart_fx/hammer_fx_core';
 import {
@@ -774,22 +773,10 @@ export const SMITH_HEART_BOSS_LOOKS: Record<string, VisualDef> = {
           peak: 0,
           shade: 0.1,
         },
-        // The death (final_death_core.ts): the cracks blazing as the four
-        // colours fight in the kneeling body, then the husk the essence
-        // leaves, its stone gone dark at once under the tear's flash
-        // (re-sent while it holds, as the dark pulse is: a re-send restarts
-        // the envelope, so it rises at once).
-        { gesture: DEATH_GESTURES.blaze, rise: 0.25, hold: 1.0, fall: 0.5, peak: 4 },
-        {
-          gesture: DEATH_GESTURES.husk,
-          rise: 0,
-          hold: 1.0,
-          fall: 1.4,
-          peak: 0,
-          shade: DEATH_HUSK_SHADE,
-        },
       ],
-      deathFade: 3,
+      // Dead, its metal cools through the death cinematic
+      // (smith_heart_fx/final_death_fx.ts writes its skin: white-hot, red,
+      // cold grey stone), never a fade of its own.
     },
     oneShotsHoldAttacks: ['Shift', 'Rise'],
     // Its stride, measured on the planted foot (scripts/anim/measure_gait.mjs

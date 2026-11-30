@@ -26,7 +26,10 @@
 //   anvilsEnd    Mythic: the ring breaks (Anvil's End)
 //   slay_*       a player falls: its three kill lines in turn, at most one in
 //                SLAY_EVERY (voice_slain.ts)
-//   wipe, death  the raid lies still on the Anvil; its fall
+//   wipe         the raid lies still on the Anvil
+//   death, deathDoor  its fall: the death cinematic's two lines on its
+//                beats (final_death_rite.ts DEATH_LINE_AT, the renderer's
+//                death timeline), spoken over the close-up of its face
 //
 // An observer: it reads the fight's state after the tick and speaks, and
 // changes nothing in the fight (every mechanic's timing and number is the
@@ -74,7 +77,8 @@ export type FinalMoment =
   | 'slay_b'
   | 'slay_c'
   | 'wipe'
-  | 'death';
+  | 'death'
+  | 'deathDoor';
 
 /** Every line (English source; the catalog's `hudChrome.finalBoss.say.*`
  *  rows are the same text). */
@@ -103,8 +107,8 @@ export const FINAL_LINES: Readonly<Record<FinalMoment, string>> = {
   slay_b: 'Your blood returns to the vein.',
   slay_c: 'One more warmth, sealed in.',
   wipe: 'Sealed. Silent. As he wanted.',
-  death:
-    'Useless... all of them. The Guardians... Varkhul... useless, every one. But you cannot kill the elements. Stone, fire, wind and ice do not die... they wait. We will return... and the mountain will remember your names.',
+  death: 'We sealed the mountain... for you. And you have broken us.',
+  deathDoor: 'Now nothing guards the door. They are already coming.',
 };
 
 /** The catalog key of a line. */
@@ -290,5 +294,45 @@ export function stepArrivalVoice(ctx: SimContext, inst: InstanceSlot, boss: Enti
   a.next++;
   // A raid that pulls straight away hears the fight's lines instead.
   if (boss.smithHeartFinal) return;
+  yell(ctx, inst, boss, line.moment);
+}
+
+// ---- the death -----------------------------------------------------------------------------
+
+/** Seconds after its fall each death line is said (the death cinematic,
+ *  final_death_rite.ts; the renderer's death timeline,
+ *  src/render/smith_heart_fx/final_death_core.ts DEATH_VOICE, pinned equal by
+ *  tests/smith_heart_death_cinematic.test.ts): the first over the close-up
+ *  of its face once the four veins have gone out, the second as the heart
+ *  tears free (its clip runs 10.2 s, so the second is said after it ends:
+ *  one voice queues behind another, src/game/voice.ts). */
+export const DEATH_LINE_AT: readonly { at: number; moment: FinalMoment }[] = [
+  { at: 5.4, moment: 'death' },
+  { at: 16.1, moment: 'deathDoor' },
+];
+
+/** The death's lines of the run in progress: the claim time it fell and the
+ *  next line, keyed by the claim's identity and its exit (a recycled slot
+ *  never inherits them). */
+const deaths = new WeakMap<InstanceSlot, { exitId: number | null; from: number; next: number }>();
+
+/** It fell in this claim (or a dev replay plays its fall): its two lines
+ *  follow over the scene. */
+export function beginDeathVoice(ctx: SimContext, inst: InstanceSlot): void {
+  deaths.set(inst, { exitId: inst.exitId, from: ctx.time, next: 0 });
+}
+
+/** One tick of a claim's death lines (spoken by the body, alive for a dev
+ *  replay or the corpse that stays on the Anvil). */
+export function stepDeathVoice(ctx: SimContext, inst: InstanceSlot, boss: Entity | null): void {
+  const d = deaths.get(inst);
+  if (!d) return;
+  if (d.exitId !== inst.exitId || !boss || d.next >= DEATH_LINE_AT.length) {
+    deaths.delete(inst);
+    return;
+  }
+  const line = DEATH_LINE_AT[d.next];
+  if (ctx.time - d.from + 1e-9 < line.at) return;
+  d.next++;
   yell(ctx, inst, boss, line.moment);
 }

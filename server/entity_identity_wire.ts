@@ -102,6 +102,7 @@ export function identityFields(e: Entity): Record<string, unknown> {
   writePlayerIdentityWire(e, out); // guild, pledge, guild tier, deed title/border, spec
   if (e.dungeonId) out.dgn = e.dungeonId;
   if (e.guideState) out.gds = e.guideState; // a dungeon guide's offer (src/sim/dungeon_guide)
+  if (e.questsHeld) out.qh = 1; // a giver's quest offers held back (sim/quests/quest_offer_hold.ts)
   if (e.riftTier) out.rt = e.riftTier; // ranked rift portal badge (render-only)
   if (e.vaultRarity) out.vr = e.vaultRarity; // buried-hoard rarity (render-only)
   if (e.objectItemId) out.obj = e.objectItemId;

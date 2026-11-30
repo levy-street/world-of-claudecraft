@@ -22,6 +22,10 @@
 //   - in the ring in its final phase all four wake and the ring blazes: the
 //     dais's crystal, a column of its light, motes of the four veins
 //     spiralling up; in the ring otherwise no quarter wakes.
+//   - the death scene's last wide (../smith_heart_fx/final_death_ridges_core.ts):
+//     the four ridges light along their crests and go out one by one, on the
+//     ridges' own glow and curtain materials (`uCine`; the curtain laid flat
+//     along the spine), dark whenever no death scene plays.
 // The ridges' spines draw after the floors with no depth write
 // (HEART_PLATFORM_ORDER), so a floor telegraph always shows over a spine.
 // Gameplay-neutral at every tier: the seams, the floods, the ridges, the
@@ -47,8 +51,10 @@ import {
 } from '../../sim/content/smith_heart_quarters';
 import { floorVfxRenderOrder } from '../floor_vfx_layer';
 import { sharedUniforms } from '../gfx';
+import { deathRidgeLight } from '../smith_heart_fx/final_death_ridges_core';
 import { eruptLevel, floorThrob } from '../smith_heart_fx/final_overload_core';
 import { type HeartAirV3, type HeartAirV4, heartQuadGeometry } from './heart_air_quads';
+import { heartArrivalDeathT } from './heart_arrival_light_core';
 import { buildHeartCollapse } from './heart_collapse';
 import {
   heartCollapseView,
@@ -281,14 +287,24 @@ function curtainGeometry(k: number): THREE.BufferGeometry {
   const pos: number[] = [];
   const v: number[] = [];
   const rr: number[] = [];
+  const side: number[] = [];
   const steps = 64;
+  const at = (r: number) => {
+    const b = (heartRidgeBearingDeg(k, r) * Math.PI) / 180;
+    return [Math.sin(b) * r, Math.cos(b) * r];
+  };
   for (let i = 0; i <= steps; i++) {
     const r = ringR + 0.2 + ((rimR - ringR - 0.4) * i) / steps;
-    const b = (heartRidgeBearingDeg(k, r) * Math.PI) / 180;
+    const [x, z] = at(r);
+    // Square to the line in the plan (the death's flat ribbon spreads along it).
+    const [x0, z0] = at(r - 0.25);
+    const [x1, z1] = at(r + 0.25);
+    const l = Math.hypot(x1 - x0, z1 - z0) || 1;
     for (const t of [0, 1]) {
-      pos.push(Math.sin(b) * r, 0, Math.cos(b) * r);
+      pos.push(x, 0, z);
       v.push(t);
       rr.push(r);
+      side.push((z1 - z0) / l, -(x1 - x0) / l);
     }
   }
   const idx: number[] = [];
@@ -300,6 +316,7 @@ function curtainGeometry(k: number): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('aV', new THREE.Float32BufferAttribute(v, 1));
   g.setAttribute('aR', new THREE.Float32BufferAttribute(rr, 1));
+  g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 2));
   g.setIndex(idx);
   g.boundingSphere = AIR_BOUNDS.clone();
   return g;
@@ -611,6 +628,8 @@ export function buildHeartQuarters(
         uFront: { value: HEART_QUARTERS.ringR },
         uShockR: { value: 0 },
         uShockAge: { value: -1 },
+        // The death scene's last light (final_death_ridges_core.ts).
+        uCine: { value: new THREE.Vector4() },
       });
     // The spine's light draws over the spine (neither writes depth: a
     // floor telegraph always shows over them); the horn's is plain.
@@ -682,6 +701,8 @@ export function buildHeartQuarters(
         uShockR: { value: 0 },
         uShockAge: { value: -1 },
         uDark: { value: 0 },
+        // The death scene's last light: the ribbon laid flat on the spine.
+        uCine: { value: new THREE.Vector4() },
       },
       vertexShader: CURTAIN_VERT,
       fragmentShader: CURTAIN_FRAG,
@@ -876,6 +897,7 @@ export function buildHeartQuarters(
   };
   const ca = new THREE.Color();
   const cb = new THREE.Color();
+  const cine = { level: 0, front: 0, heat: 0, bead: 0 };
   return {
     group,
     update(key, now, dt, dark) {
@@ -959,6 +981,8 @@ export function buildHeartQuarters(
         if (wa + wb > 0.02) r.color.copy(ca).lerp(cb, wb / (wa + wb));
         else r.color.copy(gold);
         const shock = state.ridges[k];
+        // The death's last wide: its vein lights and goes out (dark outside the scene).
+        deathRidgeLight(heartArrivalDeathT(key), k, cine);
         const awake = Math.max(qa.awake, qb.awake);
         const front = Math.max(qa.awake > 0 ? qa.front : 0, qb.awake > 0 ? qb.front : 0);
         for (const g of r.glows) {
@@ -971,6 +995,14 @@ export function buildHeartQuarters(
           set(u.uShockR, shock.r, 100);
           set(u.uShockAge, shock.age);
           set(u.uDark, dark);
+          const cv = u.uCine.value as THREE.Vector4;
+          if (
+            cv.x !== cine.level ||
+            cv.y !== cine.front ||
+            cv.z !== cine.heat ||
+            cv.w !== cine.bead
+          )
+            cv.set(cine.level, cine.front, cine.heat, cine.bead);
         }
         for (const s of r.shocks) {
           const su = s.uniforms;
@@ -986,6 +1018,14 @@ export function buildHeartQuarters(
         set(cu.uShockR, shock.r, 100);
         set(cu.uShockAge, shock.age);
         set(cu.uDark, dark);
+        const ccv = cu.uCine.value as THREE.Vector4;
+        if (
+          ccv.x !== cine.level ||
+          ccv.y !== cine.front ||
+          ccv.z !== cine.heat ||
+          ccv.w !== cine.bead
+        )
+          ccv.set(cine.level, cine.front, cine.heat, cine.bead);
       }
       for (const [i, vein] of HEART_QUARTER_ORDER.entries()) {
         const q = state.quarters[vein];

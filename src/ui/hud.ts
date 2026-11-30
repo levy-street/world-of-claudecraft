@@ -187,6 +187,7 @@ import {
   bannerSubtextLines,
   isBannerStale,
 } from './banner_queue';
+import { createCinematicCelebrationGate } from './cinematic_celebration_gate';
 import { treasureMapTooltipLine } from './treasure_map_tooltip_view';
 
 export type { BannerVariant } from './banner_queue';
@@ -6020,6 +6021,7 @@ export class Hud {
       this.commitHotbarActions(swapHotbarSlots(this.hotbarActions, slotA - 1, slotB - 1)),
     clearSlot: (slot) => this.commitHotbarActions(clearHotbarSlot(this.hotbarActions, slot - 1)),
   });
+  private readonly cine = createCinematicCelebrationGate({ play: () => audio.achievement() });
   private readonly referralCards = createReferralCardsHud({
     playReward: () => audio.achievement(),
     world: () => this.sim,
@@ -10859,6 +10861,7 @@ export class Hud {
   }
 
   handleEvents(events: SimEvent[]): void {
+    this.cine.tick(performance.now() / 1000);
     const sim = this.sim;
     // Book of Deeds unlocks batch across the whole drain (handleDeedUnlocks):
     // banners coalesce to the last unlock, retro back-credits collapse into
@@ -13441,12 +13444,11 @@ export class Hud {
         const name = reliquaryRelicDisplayName(relic.kind, relic.id);
         bannerText = t('hudChrome.reliquary.unlockToast', { name });
       }
-      this.showCelebrationBanner(bannerText, 'deed', 'deed', plan.motion);
+      this.cine.banner(() => this.showCelebrationBanner(bannerText, 'deed', 'deed', plan.motion));
       this.combatAnnouncer.push(bannerText, performance.now());
     }
-    if (plan.playSound) audio.achievement();
-    // Immediate open-window refresh so silhouette grids fill live.
-    // refreshIfChanged, NOT bare render(): the prebuilt-input path
+    if (plan.playSound) this.cine.chime();
+    // Live grid refresh via refreshIfChanged, NOT bare render(): the prebuilt-input path
     // classifies the repaint as world-driven, which keeps the live region
     // silent when the announced count did not change; a bare render() reads
     // as player-driven and re-announces a count the player never asked
@@ -13521,18 +13523,16 @@ export class Hud {
       const bannerText = t('hudChrome.deeds.unlockedBanner', { name: deedName(plan.bannerId) });
       // The 'deed' variant, NOT the shared gold level-up treatment: an early
       // character trips three or more deeds in its first five gathering
-      // actions, and an identical banner made those read as levels. Copy,
-      // lifetime and the announcer push below are untouched: this is
-      // presentation only, never information.
-      // R38: a deed is a celebration; it queues behind whatever is live
-      // instead of replacing it (the first-level-up collision).
-      this.showCelebrationBanner(bannerText, 'deed', 'deed');
-      // The banner div carries no live semantics and the chat log is
-      // deliberately aria-live off, so the polite #combat-live region is what
-      // a screen reader hears (the throttled self-note precedent above).
+      // actions, and an identical banner made those read as levels (copy,
+      // lifetime and announcer untouched: presentation only).
+      // R38: a deed queues behind whatever is live (never replacing it); a
+      // scene playing holds it (cinematic_celebration_gate.ts).
+      this.cine.banner(() => this.showCelebrationBanner(bannerText, 'deed', 'deed'));
+      // The banner div and chat log carry no live semantics: the polite
+      // #combat-live region is what a screen reader hears.
       this.combatAnnouncer.push(bannerText, performance.now());
     }
-    if (plan.playSound) audio.achievement();
+    if (plan.playSound) this.cine.chime();
     if (plan.retroCount > 0) {
       const retroText = tPlural('hudChrome.plurals.deedsRetroSummary', plan.retroCount, {
         count: formatNumber(plan.retroCount, { maximumFractionDigits: 0 }),

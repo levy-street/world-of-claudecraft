@@ -532,6 +532,8 @@ const NPC_IDS = [
   'heart_captain_thessaly',
   // The essence quest's giver at the Smith's Heart's Cleft (content/smith_heart_rewards.ts).
   'heart_warden_ada_collier',
+  // The same captain by the Masterless Strength's husk (content/smith_heart_aftermath.ts).
+  'heart_captain_thessaly_husk',
   'brother_aldric_highwatch',
   'scout_maren_highwatch',
   'quartermaster_bree',
@@ -751,6 +753,7 @@ const QUEST_IDS = [
   'q_forgefathers_requiem',
   'q_requiem_at_the_forge',
   'q_heart_what_the_heart_let_go',
+  'q_heart_where_the_heart_went',
   'q_mogger',
   'q_prof_attune_smith',
   'q_prof_attune_outfitter',

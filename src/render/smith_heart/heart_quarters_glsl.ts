@@ -180,10 +180,40 @@ void main() {
 }`;
 }
 
+/** The death scene's last light along a ridge's vein (`uCine`: level, the
+ *  radius it reaches, its heat, the bead at its end;
+ *  ../smith_heart_fx/final_death_ridges_core.ts): white-gold cooling through
+ *  ember to a dull red, a hot bead at the moving end. Burns past the heart's
+ *  dark (the room is dead; this is its last breath). Sets `cine`. */
+const CINE_COLOR = /* glsl */ `
+vec3 cineColor(float heat) {
+  vec3 chot = vec3(1.0, 0.74, 0.38);
+  vec3 cember = vec3(0.95, 0.36, 0.1);
+  vec3 cred = vec3(0.55, 0.1, 0.035);
+  float ch = clamp(heat, 0.0, 1.0);
+  return ch > 0.5 ? mix(cember, chot, ch * 2.0 - 1.0) : mix(cred, cember, ch * 2.0);
+}`;
+/** The ribbon's half width across a ridge's spine in the death's last light
+ *  (yards: the spine's foot, SPINE_HALF in heart_quarters.ts, and a little). */
+export const RIDGE_CINE_HALF = 2.3;
+const RIDGE_CINE = /* glsl */ `
+  vec3 cine = vec3(0.0);
+  if (uCine.x > 0.0) {
+    float cin = uCine.x * (1.0 - smoothstep(uCine.y - 2.6, uCine.y, r));
+    float cbd = r - (uCine.y - 1.3);
+    float bead = uCine.x * uCine.w * exp(-cbd * cbd / 1.4);
+    float cflow = 0.86 + 0.14 * sin(r * 0.8 - uCine.y * 1.7);
+    vec3 ccol = cineColor(uCine.z);
+    cine = ccol * (0.55 + 0.6 * vShade.r) * cin * cflow * 1.45;
+    cine += mix(ccol, vec3(1.0, 0.93, 0.78), 0.5) * bead * 1.5;
+  }`;
+
 /** A ridge's vein (its kit glow slot, the ridge turned into place): the
  *  awake neighbours' light running out along it to its horn, and the
  *  shockwave racing both ways from where the boss crossed. */
 export const RIDGE_GLOW_FRAG = /* glsl */ `
+uniform vec4 uCine;
+${CINE_COLOR}
 uniform vec3 uColor;
 uniform vec3 uShockColor;
 uniform float uBase;
@@ -209,7 +239,8 @@ void main() {
   vec3 white = vec3(1.0, 0.97, 0.9);
   vec3 lit = uColor * (0.5 + 0.65 * vShade.r) * level * 2.3;
   lit += mix(uShockColor, white, 0.55) * shock * 5.0;
-  gl_FragColor = vec4((dark + lit) * (1.0 - 0.85 * uDark), 1.0);
+${RIDGE_CINE}
+  gl_FragColor = vec4((dark + lit) * (1.0 - 0.85 * uDark) + cine, 1.0);
   #include <colorspace_fragment>
 }`;
 
@@ -730,8 +761,10 @@ void main() {
 export const CURTAIN_VERT = /* glsl */ `
 uniform float uShockR;
 uniform float uShockAge;
+uniform vec4 uCine;
 attribute float aV;
 attribute float aR;
+attribute vec2 aSide;
 varying float vV;
 varying float vR;
 varying float vShock;
@@ -744,12 +777,26 @@ void main() {
   vec3 p = position;
   // Phase 2N: at 120 yd the crossing's wall of light stands taller.
   p.y = 0.45 + aV * (1.3 + 13.0 * shock);
+  // The death's last light (uCine.x > 0, the fight's curtain long dark): the
+  // ribbon laid flat along the spine's crest, aV across it.
+  if (uCine.x > 0.0) {
+    p = position + vec3(aSide.x, 0.0, aSide.y) * (aV * 2.0 - 1.0) * ${f(RIDGE_CINE_HALF)};
+    p.y = 0.32;
+  }
   vV = aV;
   vR = aR;
   vShock = shock;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }`;
 export const CURTAIN_FRAG = /* glsl */ `
+uniform vec4 uCine;
+${CINE_COLOR}
+float cineHash(float v) { return fract(sin(v * 127.1) * 43758.5453); }
+float cineNoise(float v) {
+  float i = floor(v);
+  float u = fract(v);
+  return mix(cineHash(i), cineHash(i + 1.0), u * u * (3.0 - 2.0 * u));
+}
 uniform vec3 uColor;
 uniform vec3 uShockColor;
 uniform float uLit;
@@ -760,6 +807,33 @@ varying float vV;
 varying float vR;
 varying float vShock;
 void main() {
+  if (uCine.x > 0.0) {
+    // Across the spine: a hot thread down its crest in a soft spill of light
+    // over its rock; lit inside the front, a bead at the moving end, faded
+    // in off the ring and out at the rim.
+    float x = (vV * 2.0 - 1.0) * ${f(RIDGE_CINE_HALF)};
+    // The thread wanders a little across the crest and breaks into brighter
+    // runs and dimmer stretches along it (light through the spine's joints),
+    // the spill over the rock soft and low.
+    float n1 = cineNoise(vR * 0.85);
+    float n2 = cineNoise(vR * 2.7 + 13.0);
+    float xc = x - (n1 - 0.5) * 0.35;
+    float core = exp(-xc * xc / 0.07) * (0.55 + 0.75 * n2);
+    float halo = exp(-x * x / 0.7) * (0.7 + 0.5 * n1);
+    float cin = uCine.x * (1.0 - smoothstep(uCine.y - 3.0, uCine.y, vR));
+    float cbd = vR - (uCine.y - 1.5);
+    float bead = uCine.x * uCine.w * exp(-cbd * cbd / 1.8);
+    float ends = smoothstep(${RING}, ${RING} + 2.5, vR) * (1.0 - smoothstep(${RIM} - 3.0, ${RIM} - 0.3, vR));
+    float cflow = 0.82 + 0.18 * sin(vR * 0.7 - uCine.y * 1.9);
+    vec3 cc = cineColor(uCine.z);
+    vec3 col = (mix(cc, vec3(1.0, 0.9, 0.7), 0.3) * core * 0.95 + cc * halo * 0.26) * cin * cflow;
+    col += mix(cc, vec3(1.0, 0.93, 0.78), 0.5) * bead * (core * 1.3 + halo * 0.35);
+    col *= ends;
+    if (max(col.r, max(col.g, col.b)) < 0.003) discard;
+    gl_FragColor = vec4(col, 1.0);
+    #include <colorspace_fragment>
+    return;
+  }
   float inside = uLit * (1.0 - smoothstep(uFront - 2.2, uFront, vR));
   float flick = 0.7 + 0.3 * sin(vR * 1.3 - uTime * 4.0 + vV * 3.0);
   float fall = (1.0 - vV) * (1.0 - vV);

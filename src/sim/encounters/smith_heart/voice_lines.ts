@@ -8,6 +8,7 @@
 
 import { BREATH_LINES } from './breath_voice';
 import { COUNCIL_LINES } from './council_voice';
+import { AFTERMATH_LINES } from './final_aftermath_lines';
 import { FINAL_LINES } from './final_voice';
 import { HEAT_LINES } from './heat_voice';
 import { QUENCH_LINES } from './quench_voice';
@@ -67,4 +68,6 @@ export const SMITH_HEART_VOICE_LINES: readonly SmithHeartVoiceLine[] = [
   ...rows(SMITH_HEART_VOICES.quench, 'quench', QUENCH_LINES),
   ...rows(SMITH_HEART_VOICES.heat, 'heat', HEAT_LINES),
   ...rows(SMITH_HEART_VOICES.final, 'final', FINAL_LINES),
+  // Thessaly by the husk after the death cinematic (final_aftermath.ts).
+  ...rows(SMITH_HEART_VOICES.thessaly, 'thessaly', AFTERMATH_LINES),
 ];

@@ -1,252 +1,248 @@
-// The Masterless Strength's death, "The essence escapes" (Jose's lore idea,
-// 2026-11-12; src/render/smith_heart_fx/final_death_core.ts, painted by
-// final_death_fx.ts, hosted by final_fx.ts):
-//   - the timeline's beats in order and inside the 6 to 10 seconds asked for;
-//   - the crystal torn out at the tear and gone at the split; each comet
-//     arcing to its own groove's head, racing down its spiral (never back),
-//     winding up over the well into one core that dives under the floor;
-//   - the grooves burning behind their comets, cooling to embers, dying out;
-//     the room going dark from the impact (heart_final_core.ts);
-//   - the broken stone: a fixed plan that lands on the floor and thins on
-//     the low tier;
+// The Masterless Strength's death cinematic, the world's half (the owner's
+// script of 2026-11-24; src/render/smith_heart_fx/final_death_core.ts,
+// painted by final_death_fx.ts, hosted by final_fx.ts; the camera, the
+// channel, the hold and the sim's half are tests/smith_heart_death_cinematic.
+// test.ts):
+//   - the timeline's beats in order, about 25 s, timed to the two clips;
+//   - the four veins going out one by one, fire, storm, stone, frost, each
+//     altar dying to an ember and staying dark;
+//   - the metal cooling white-hot, red, cold grey, and the ash after;
+//   - the crystal torn out at the tear, hanging, then flown up and NORTH;
+//   - the broken stone: a fixed plan that lands and stays, thinned on the
+//     low tier;
 //   - every sound a shipped sample on a beat inside the scene;
 //   - the clock: a death, a dev replay, neither;
-//   - the rig: the corpse kneels (its Kneel clip is its death clip), the
-//     cracks blaze and the husk darkens through glow pulses;
-//   - FinalFx over a fake world: a death seen live plays the whole scene
-//     (the gestures, the trails, the crystal, the room's light memory) and
-//     leaves a husk; a body first seen long dead shows none of it; a dev
-//     replay cue is claimed, kneels the living body and stands it back up;
-//     the low tier plays every beat and sheds only its named doubles;
-//   - `/dev heart final death` over a real Sim emits the cue and kills
-//     nothing; the cue makes no sound of its own.
+//   - the rig: the corpse kneels (its Kneel clip is its death clip) and no
+//     glow fade fights the skin;
+//   - FinalFx over a fake world: a death seen live plays the scene (the
+//     altars dark one by one, the crystal flown, the skin written cold), a
+//     body first seen long dead shows the cold husk and no scene, a dev
+//     replay on the living body kneels it and stands it back up with its own
+//     look, a replay over the corpse plays it again; the low tier sheds only
+//     its named doubles.
 
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SFX_FIXED_CATALOG_KEYS } from '../src/game/sfx_manifest.generated';
-import { finalSoundClaims } from '../src/game/smith_heart_final_audio_core';
-import { GlowPulse } from '../src/render/characters/glow_pulse';
 import {
   MASTERLESS_STRENGTH_CLIPS,
   SMITH_HEART_BOSS_LOOKS,
 } from '../src/render/characters/smith_heart_boss_looks';
 import { gfxInternalsForTest, sharedUniforms } from '../src/render/gfx';
 import { materialProgramSignature } from '../src/render/prewarm_policy';
+import { resetScriptedCinematicForTest } from '../src/render/scripted_cinematic_core';
 import {
   clearHeartArrivalLightForTest,
-  heartArrivalFlare,
+  heartArrivalDeathT,
   heartArrivalVein,
 } from '../src/render/smith_heart/heart_arrival_light_core';
 import {
   clearHeartFinalMemoryForTest,
-  HEART_FINAL_DARK,
   heartFinalDarkness,
 } from '../src/render/smith_heart/heart_final_core';
 import { heartSealSlotKey, observeHeartSealMask } from '../src/render/smith_heart/heart_seal_core';
 import { FinalFx } from '../src/render/smith_heart_fx';
 import { DEATH_SECONDARY_LAYERS } from '../src/render/smith_heart_fx/entrance_budget_core';
 import { FINAL_BODY_GESTURES } from '../src/render/smith_heart_fx/final_body_core';
+import { attachFinalBodyRoot } from '../src/render/smith_heart_fx/final_body_root';
 import {
+  DEATH_COOL,
+  DEATH_CROWN_CRACK,
+  DEATH_CROWN_LAND,
+  DEATH_CROWN_SPLIT,
+  DEATH_DARK,
   DEATH_DEBRIS,
+  DEATH_EMBER,
+  DEATH_EMBER_SHOT,
   DEATH_END,
-  DEATH_GATHER,
-  DEATH_GESTURES,
+  DEATH_FACE,
+  DEATH_FADE,
+  DEATH_FLIGHT,
+  DEATH_GONE,
   DEATH_HOVER_AT,
-  DEATH_HUSK_SHADE,
-  DEATH_IMPACT,
   DEATH_KNEE_STRIKE,
-  DEATH_MERGE,
-  DEATH_PLUNGE_DEPTH,
+  DEATH_LAUNCH,
+  DEATH_OUT_ORDER,
   DEATH_REPLAY_SECONDS,
+  DEATH_RETURN,
+  DEATH_RISE,
   DEATH_SOUNDS,
-  DEATH_SPLIT,
   DEATH_TEAR,
-  DEATH_THROB,
-  DEATH_VEINS,
+  DEATH_VOICE,
   deathAltarLevel,
+  deathAsh,
   deathBeatCrossed,
-  deathComet,
-  deathCore,
+  deathCrownShardAt,
   deathCrystal,
+  deathCrystalPoint,
   deathDebrisAt,
   deathDebrisKept,
-  deathFlyStart,
-  deathGroovePath,
-  deathHusk,
+  deathEmberLight,
   deathKneel,
-  deathLandAt,
-  deathRaceEnd,
-  deathRaceFront,
-  deathRaceStart,
   deathSceneTime,
-  deathTrail,
-  deathWell,
+  deathSkyFlareLen,
+  deathTemper,
+  deathVeinOutAt,
 } from '../src/render/smith_heart_fx/final_death_core';
+import {
+  DEATH_RENT,
+  deathShaftGlow,
+  deathShaftOnHusk,
+} from '../src/render/smith_heart_fx/final_death_rent_core';
 import { FINAL_BOSS } from '../src/render/smith_heart_fx/final_fx_core';
 import { colossusRockMaterial } from '../src/render/smith_heart_fx/final_kit_shapes';
-import { SMITH_HEART_DUNGEON } from '../src/sim/content/smith_heart';
 import { HEART_ROOM } from '../src/sim/content/smith_heart_layout';
 import { DUNGEONS, instanceOrigin } from '../src/sim/data';
-import { handleSmithHeartDevChat } from '../src/sim/dev/smith_heart_dev';
-import { smithHeartFinalBoss } from '../src/sim/dev/smith_heart_final_dev';
 import {
   SMITH_HEART_AWAKE_BIT,
   SMITH_HEART_PORTAL_BIT,
   SMITH_HEART_SEAL_FULL,
 } from '../src/sim/encounters/smith_heart';
 import { FINAL_DEV_CUES } from '../src/sim/encounters/smith_heart/final_ids';
-import type { InstanceSlot } from '../src/sim/sim';
-import { Sim } from '../src/sim/sim';
 import type { Entity, SimEvent } from '../src/sim/types';
 import type { IWorld } from '../src/world_api';
 
-const ground = () => 0;
-const HOVER = { x: HEART_ROOM.x + 3, y: 22, z: HEART_ROOM.z - 2 };
-
-describe("the death's timeline", () => {
-  it('runs its beats in order, inside the 6 to 10 seconds asked for', () => {
+describe("the death cinematic's timeline", () => {
+  it('runs its beats in order, about 25 seconds', () => {
     const beats = [
       0,
+      DEATH_KNEE_STRIKE,
+      deathVeinOutAt(0),
+      deathVeinOutAt(3),
+      DEATH_DARK,
+      DEATH_FACE,
+      DEATH_VOICE[0].at,
+      DEATH_COOL.from,
+      DEATH_COOL.red,
+      DEATH_COOL.grey,
       DEATH_TEAR,
       DEATH_HOVER_AT,
-      DEATH_SPLIT,
-      deathLandAt(0),
-      deathRaceStart(0),
-      DEATH_GATHER,
-      DEATH_MERGE,
-      DEATH_IMPACT,
-      DEATH_THROB,
+      DEATH_LAUNCH,
+      DEATH_GONE,
+      DEATH_RETURN,
+      DEATH_EMBER_SHOT,
+      DEATH_EMBER.on,
+      DEATH_EMBER.out,
+      DEATH_RISE,
+      DEATH_CROWN_LAND,
+      DEATH_FADE.out,
+      DEATH_FADE.black,
+      DEATH_FADE.cut,
+      DEATH_FADE.in,
       DEATH_END,
     ];
     for (let i = 1; i < beats.length; i++)
       expect(beats[i], `beat ${i}`).toBeGreaterThan(beats[i - 1]);
-    expect(DEATH_END).toBeGreaterThanOrEqual(6);
-    expect(DEATH_END).toBeLessThanOrEqual(10);
-    // The four comets leave one after another and each lands before it runs.
-    for (let i = 0; i < DEATH_VEINS.length; i++) {
-      expect(deathFlyStart(i)).toBeGreaterThanOrEqual(DEATH_SPLIT);
-      expect(deathRaceStart(i)).toBeGreaterThan(deathLandAt(i));
-      expect(deathRaceEnd(i)).toBeLessThanOrEqual(DEATH_GATHER);
+    expect(DEATH_END).toBeGreaterThanOrEqual(23);
+    expect(DEATH_END).toBeLessThanOrEqual(32);
+    // The last ray breathes: six to eight seconds from the crystal gone to black.
+    expect(DEATH_FADE.black - DEATH_GONE).toBeGreaterThanOrEqual(6);
+    expect(DEATH_FADE.black - DEATH_GONE).toBeLessThanOrEqual(8.5);
+  });
+
+  it('says its lines over the face and the heart, one after the other, inside the scene', () => {
+    const [first, second] = DEATH_VOICE;
+    expect(first.moment).toBe('death');
+    expect(second.moment).toBe('deathDoor');
+    expect(first.at).toBeGreaterThan(DEATH_FACE);
+    // One voice at a time (src/game/voice.ts queues): the second waits for
+    // the first clip to end, and starts with the heart torn free.
+    expect(second.at).toBeGreaterThanOrEqual(first.at + first.seconds);
+    expect(second.at).toBeGreaterThanOrEqual(DEATH_TEAR);
+    expect(second.at + second.seconds).toBeLessThan(DEATH_END);
+  });
+
+  it('puts the four veins out one by one, fire, storm, stone, frost, to an ember', () => {
+    expect([...DEATH_OUT_ORDER]).toEqual(['heat', 'breath', 'hammer', 'quench']);
+    for (let i = 0; i < 4; i++) {
+      const v = DEATH_OUT_ORDER[i];
+      const at = deathVeinOutAt(i);
+      expect(deathAltarLevel(at - 0.01, v)).toBe(1);
+      // A last flare as it goes...
+      expect(deathAltarLevel(at + 0.02, v)).toBeGreaterThan(1);
+      // ...out before the next one goes, and dark from then on.
+      expect(deathAltarLevel(at + 0.6, v)).toBeLessThan(0.1);
+      expect(deathAltarLevel(DEATH_END + 100, v)).toBeLessThan(0.1);
+      // The ones still to go burn on.
+      for (let j = i + 1; j < 4; j++) expect(deathAltarLevel(at + 0.1, DEATH_OUT_ORDER[j])).toBe(1);
     }
   });
 
-  it('tears the crystal out at the tear, lifts it, and lets it go at the split', () => {
+  it('cools the metal white-hot, then red, then cold grey stone that stays', () => {
+    const hot = deathTemper(3, false);
+    expect(hot.glow).toBeGreaterThan(1.6);
+    expect(hot.white).toBeGreaterThan(0.9);
+    expect(hot.grey).toBe(0);
+    const red = deathTemper(DEATH_COOL.red, false);
+    expect(red.red).toBeGreaterThan(0.9);
+    expect(red.white).toBeLessThan(0.05);
+    expect(red.glow).toBeLessThan(hot.glow);
+    const cold = deathTemper(DEATH_COOL.grey + 0.5, false);
+    expect(cold.grey).toBeCloseTo(1, 2);
+    expect(cold.glow).toBeLessThan(0.05);
+    // Dead stone: no glow at all once cold (never a lit husk).
+    expect(deathTemper(DEATH_COOL.grey, false).glow).toBe(0);
+    expect(deathTemper(DEATH_END + 600, false).glow).toBe(0);
+    // The corpse stays cold long after; a replay gives the model back.
+    expect(deathTemper(DEATH_END + 600, false).grey).toBe(1);
+    expect(deathTemper(DEATH_END, true)).toEqual({ glow: 1, white: 0, red: 0, grey: 0 });
+    // Embers off the red, ash after.
+    expect(deathAsh(3).embers).toBe(0);
+    expect(deathAsh(DEATH_COOL.red).embers).toBeGreaterThan(0.5);
+    expect(deathAsh(DEATH_COOL.grey + 2).ash).toBeGreaterThan(0.5);
+  });
+
+  it('tears the crystal out, hangs it, then flies it up and to the north (+z)', () => {
     expect(deathCrystal(DEATH_TEAR - 0.1).shown).toBe(false);
     expect(deathCrystal(DEATH_TEAR - 0.1).halo).toBeGreaterThan(0);
-    const torn = deathCrystal(DEATH_TEAR + 0.05);
-    expect(torn.shown).toBe(true);
-    const hung = deathCrystal(DEATH_HOVER_AT + 0.1);
-    expect(hung.lift).toBeGreaterThan(torn.lift);
+    expect(deathCrystal(DEATH_TEAR + 0.05).shown).toBe(true);
+    const hung = deathCrystal(DEATH_HOVER_AT + 0.5);
     expect(hung.lift).toBeCloseTo(1, 2);
-    // Hot, never a white blank.
-    for (let t = DEATH_TEAR; t < DEATH_SPLIT; t += 0.05)
-      expect(deathCrystal(t).flare).toBeLessThan(0.7);
-    expect(deathCrystal(DEATH_SPLIT).shown).toBe(false);
-    expect(deathCrystal(DEATH_END + 5).shown).toBe(false);
-  });
-});
-
-describe('the comets', () => {
-  it('arc from the burst to their own groove head, then race down it to the well', () => {
-    for (let i = 0; i < DEATH_VEINS.length; i++) {
-      const path = deathGroovePath(i);
-      expect(deathComet(deathFlyStart(i) - 0.01, i, HOVER, ground).phase).toBe('off');
-      const mid = deathComet((deathFlyStart(i) + deathLandAt(i)) / 2, i, HOVER, ground);
-      expect(mid.phase).toBe('fly');
-      // Raised over the straight line between its ends.
-      expect(mid.y).toBeGreaterThan(Math.max(HOVER.y, 2.4));
-      const landed = deathComet(deathLandAt(i) + 0.01, i, HOVER, ground);
-      expect(landed.phase).toBe('altar');
-      expect(Math.hypot(landed.x - path.from.x, landed.z - path.from.z)).toBeLessThan(0.01);
-      const run = deathComet((deathRaceStart(i) + deathRaceEnd(i)) / 2, i, HOVER, ground);
-      expect(run.phase).toBe('race');
-      // On its own groove: one of the polyline's points lies within a yard.
-      let near = Infinity;
-      for (let k = 0; k < path.x.length; k++)
-        near = Math.min(near, Math.hypot(path.x[k] - run.x, path.z[k] - run.z));
-      expect(near).toBeLessThan(1);
+    expect(hung.flight).toBe(0);
+    const chest = { x: 10, y: 8, z: 20 };
+    const at = (t: number) => deathCrystalPoint(t, chest, deathCrystal(t), { x: 0, y: 0, z: 0 });
+    const hang = at(DEATH_LAUNCH - 0.01);
+    expect(hang.y).toBeGreaterThan(chest.y + 5);
+    let prev = hang;
+    for (let t = DEATH_LAUNCH + 0.1; t < DEATH_GONE; t += 0.1) {
+      const p = at(t);
+      expect(p.y).toBeGreaterThan(prev.y);
+      expect(p.z).toBeGreaterThan(prev.z);
+      expect(p.x).toBe(chest.x);
+      prev = p;
     }
+    expect(deathCrystal(DEATH_GONE - 0.001).flight).toBeGreaterThan(0.99);
+    expect(prev.z - chest.z).toBeGreaterThan(DEATH_FLIGHT.north * 0.8);
+    expect(deathCrystal(DEATH_GONE).shown).toBe(false);
   });
 
-  it('runs each front from its altar to the well, never back, gathering pace', () => {
-    for (let i = 0; i < DEATH_VEINS.length; i++) {
-      expect(deathRaceFront(deathRaceStart(i) - 0.01, i)).toBe(-1);
-      let last = -1;
-      let lastStep = 0;
-      for (let t = deathRaceStart(i); t <= deathRaceEnd(i) + 0.001; t += 0.05) {
-        const f = deathRaceFront(t, i);
-        expect(f).toBeGreaterThanOrEqual(last);
-        if (last >= 0 && t > deathRaceStart(i) + 0.5)
-          expect(f - last).toBeGreaterThanOrEqual(lastStep - 1e-9);
-        if (last >= 0) lastStep = f - last;
-        last = f;
-      }
-      expect(deathRaceFront(deathRaceEnd(i), i)).toBeCloseTo(1, 6);
-    }
-  });
-
-  it('winds the four up over the well into one core that dives under the floor', () => {
-    for (let i = 0; i < DEATH_VEINS.length; i++) {
-      const g = deathComet(DEATH_MERGE - 0.02, i, HOVER, ground);
-      expect(g.phase).toBe('gather');
-      expect(Math.hypot(g.x - HEART_ROOM.x, g.z - HEART_ROOM.z)).toBeLessThan(1);
-      expect(deathComet(DEATH_MERGE + 0.01, i, HOVER, ground).phase).toBe('gone');
-    }
-    const born = deathCore(DEATH_MERGE);
-    expect(born.shown).toBe(true);
-    expect(born.y).toBeGreaterThan(15);
-    const diving = deathCore(DEATH_IMPACT - 0.01);
-    expect(diving.y).toBeLessThan(0);
-    expect(diving.y).toBeGreaterThan(-DEATH_PLUNGE_DEPTH - 0.01);
-    expect(deathCore(DEATH_IMPACT).shown).toBe(false);
-  });
-});
-
-describe('the grooves, the well and the room', () => {
-  afterEach(() => clearHeartFinalMemoryForTest());
-
-  it('burns each groove behind its comet, cools it to embers after the impact, puts it out', () => {
-    for (let i = 0; i < DEATH_VEINS.length; i++) {
-      expect(deathTrail(deathRaceStart(i) - 0.01, i).level).toBe(0);
-      const hot = deathTrail(deathRaceStart(i) + 0.6, i);
-      expect(hot.level).toBeGreaterThan(0.9);
-      expect(hot.head).toBe(1);
-      expect(hot.ember).toBe(0);
-      const cooling = deathTrail(DEATH_IMPACT + 1.2, i);
-      expect(cooling.ember).toBeCloseTo(1, 3);
-      expect(cooling.head).toBe(0);
-      expect(cooling.level).toBeGreaterThan(0);
-      expect(deathTrail(DEATH_END, i).level).toBeCloseTo(0, 3);
-    }
-  });
-
-  it('throws the column up out of the pit at the impact, never before', () => {
-    expect(deathWell(DEATH_IMPACT - 0.01).geyserTop).toBe(0);
-    expect(deathWell(DEATH_IMPACT + 0.2).geyserTop).toBeGreaterThan(0.8);
-    expect(deathWell(DEATH_IMPACT + 1.5).geyserTop).toBe(0);
-    expect(deathWell(DEATH_GATHER + 0.9).funnel).toBeGreaterThan(0);
-    expect(deathWell(DEATH_THROB).pool).toBeGreaterThan(0.3);
-  });
-
-  it('darkens the room from the impact on, and hands the altars back whole by the end', () => {
-    expect(HEART_FINAL_DARK.at).toBe(DEATH_IMPACT);
-    expect(HEART_FINAL_DARK.at + HEART_FINAL_DARK.seconds).toBeLessThanOrEqual(DEATH_END);
-    for (let i = 0; i < DEATH_VEINS.length; i++) {
-      expect(deathAltarLevel(deathLandAt(i) - 0.01, i)).toBe(1);
-      expect(deathAltarLevel(DEATH_IMPACT + 0.6, i)).toBeLessThan(0.9);
-    }
-  });
-});
-
-describe('the beats and the stone', () => {
   it('fires a beat once, only for a scene seen crossing it', () => {
     expect(deathBeatCrossed(0.6, 0.7, 0.65)).toBe(true);
     expect(deathBeatCrossed(0.7, 0.8, 0.65)).toBe(false);
     expect(deathBeatCrossed(-1, 0.7, 0.65)).toBe(false);
     expect(deathBeatCrossed(5, 6, 0.65)).toBe(false);
-    // The knee lands while the body sinks onto it.
     expect(deathKneel(DEATH_KNEE_STRIKE)).toBeGreaterThan(0.5);
-    expect(DEATH_KNEE_STRIKE).toBeLessThan(DEATH_TEAR);
+  });
+});
+
+describe('the broken stone', () => {
+  it('is a fixed plan that lands on the floor and stays there', () => {
+    for (const p of DEATH_DEBRIS) {
+      const landed = deathDebrisAt(p, 6, 5);
+      expect(landed.y).toBe(-5);
+      expect(landed.scale).toBe(p.size);
+      expect(deathDebrisAt(p, 600, 5).scale).toBe(p.size);
+    }
+    expect(deathDebrisAt(DEATH_DEBRIS[0], -1, 5).scale).toBe(0);
+  });
+
+  it('keeps every piece on a detail tier and a share of them on the low tier', () => {
+    const all = DEATH_DEBRIS.filter((_, i) => deathDebrisKept(i, 1)).length;
+    const low = DEATH_DEBRIS.filter((_, i) => deathDebrisKept(i, 0.35)).length;
+    expect(all).toBe(DEATH_DEBRIS.length);
+    expect(low).toBeGreaterThan(0);
+    expect(low).toBeLessThan(all);
   });
 
   it("draws the broken stone in the body rocks' own program", () => {
@@ -255,26 +251,6 @@ describe('the beats and the stone', () => {
     expect(materialProgramSignature(a)).toBe(materialProgramSignature(b));
     a.dispose();
     b.dispose();
-  });
-});
-
-describe('the broken stone', () => {
-  it('is a fixed plan that lands on the floor and sinks away by the end', () => {
-    expect(DEATH_DEBRIS.length).toBeGreaterThan(10);
-    for (const p of DEATH_DEBRIS) {
-      const drop = 9;
-      const late = deathDebrisAt(p, 3, drop);
-      expect(late.y).toBeCloseTo(-drop, 6);
-      expect(deathDebrisAt(p, 0.05, drop).y).toBeGreaterThan(-drop);
-      expect(deathDebrisAt(p, DEATH_END - DEATH_TEAR, drop).scale).toBeCloseTo(0, 6);
-    }
-  });
-
-  it('keeps every piece on a detail tier and a share of them on the low tier', () => {
-    const kept = DEATH_DEBRIS.filter((_, i) => deathDebrisKept(i, 0.4)).length;
-    expect(DEATH_DEBRIS.filter((_, i) => deathDebrisKept(i, 1)).length).toBe(DEATH_DEBRIS.length);
-    expect(kept).toBeGreaterThan(0);
-    expect(kept).toBeLessThan(DEATH_DEBRIS.length);
   });
 });
 
@@ -290,15 +266,10 @@ describe("the death's sounds and clock", () => {
 
   it('runs off a death, off a dev replay on a living body, or not at all', () => {
     expect(deathSceneTime(10, 7, -1, true)).toBe(3);
-    // A corpse first seen early in a session is dated before the clock began.
     expect(deathSceneTime(0.05, 0.05 - DEATH_END - 1, -1, true)).toBeGreaterThan(DEATH_END);
     expect(deathSceneTime(10, -1, 8, false)).toBe(2);
     expect(deathSceneTime(10, -1, 10 - DEATH_REPLAY_SECONDS - 0.1, false)).toBe(-1);
     expect(deathSceneTime(10, -1, -1, false)).toBe(-1);
-    // A husk holds on a corpse for good; a replay gives the colour back.
-    expect(deathHusk(DEATH_TEAR - 0.01, false)).toBe(false);
-    expect(deathHusk(DEATH_END + 60, false)).toBe(true);
-    expect(deathHusk(DEATH_END + 0.01, true)).toBe(false);
   });
 });
 
@@ -312,29 +283,16 @@ describe('the rig', () => {
       expect(phase.clips.death).toBe('Kneel');
   });
 
-  it('blazes its cracks, then darkens to a husk while the shade is re-sent', () => {
-    const set = look.glowPulses;
-    if (!set) throw new Error('no glow pulses');
-    const blaze = set.pulses.find((p) => p.gesture === DEATH_GESTURES.blaze);
-    const husk = set.pulses.find((p) => p.gesture === DEATH_GESTURES.husk);
-    expect(blaze?.peak).toBeGreaterThan(1);
-    expect(husk?.shade).toBe(DEATH_HUSK_SHADE);
-    expect(husk?.rise).toBe(0);
-    const pulse = new GlowPulse(set);
-    pulse.handle(DEATH_GESTURES.husk);
-    for (let i = 0; i < 40; i++) {
-      pulse.step(0.05, true);
-      if (i % 7 === 0) pulse.handle(DEATH_GESTURES.husk);
-    }
-    // Held dark (the shade never strobes back up while re-sent).
-    expect(pulse.active).toBe(true);
+  it('never fades its own glow on death (the cinematic writes its cooling skin)', () => {
+    expect(look.glowPulses?.deathFade).toBeUndefined();
   });
 });
 
-describe('FinalFx plays the death', () => {
+describe('FinalFx plays the death cinematic', () => {
   afterEach(() => {
     clearHeartArrivalLightForTest();
     clearHeartFinalMemoryForTest();
+    resetScriptedCinematicForTest();
     sharedUniforms.uTime.value = 0;
   });
 
@@ -367,6 +325,16 @@ describe('FinalFx plays the death', () => {
     entities.set(boss.id, boss);
     const world = { entities, player: me, playerId: me.id } as unknown as IWorld;
     const scene = new THREE.Scene();
+    // A stand-in for the boss's view: one mesh in the model's emissive
+    // material, in the scene (a live view).
+    const skinMat = new THREE.MeshStandardMaterial({ name: 'Mat_Heat' });
+    skinMat.emissive.setRGB(1, 1, 1);
+    skinMat.emissiveIntensity = 2;
+    skinMat.color.setRGB(0.5, 0.4, 0.3);
+    const view = new THREE.Group();
+    view.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), skinMat));
+    scene.add(view);
+    attachFinalBodyRoot(view);
     const sent: string[] = [];
     let shakes = 0;
     const fx = new FinalFx(
@@ -380,7 +348,6 @@ describe('FinalFx plays the death', () => {
       },
       (_id, g) => sent.push(g),
     );
-    // The heart long awake (no arrival in the way).
     sharedUniforms.uTime.value = 3000;
     observeHeartSealMask(
       key,
@@ -393,7 +360,15 @@ describe('FinalFx plays the death', () => {
         fx.update(0.05);
       }
     };
-    return { scene, fx, boss, sent, key, step, entities, shakes: () => shakes };
+    const cue = (): SimEvent => ({
+      type: 'spellfx',
+      sourceId: boss.id,
+      targetId: boss.id,
+      school: 'arcane',
+      fx: 'nova',
+      ability: FINAL_DEV_CUES.deathReplay,
+    });
+    return { scene, fx, boss, sent, key, step, cue, skinMat, shakes: () => shakes };
   }
 
   const shown = (scene: THREE.Scene, name: string) => {
@@ -403,29 +378,41 @@ describe('FinalFx plays the death', () => {
     return v;
   };
 
-  it('a death seen live plays the whole scene and leaves a husk in a dark room', () => {
+  it('a death seen live puts the veins out, cools the body grey and flies the heart', () => {
     const s = setup();
     s.step(1);
     expect(shown(s.scene, 'smithHeartFinalDeath')).toBe(false);
     s.boss.dead = true;
-    s.step(DEATH_TEAR + 0.2);
-    expect(s.sent).toContain(DEATH_GESTURES.blaze);
-    expect(s.sent).toContain(DEATH_GESTURES.husk);
-    s.step(deathRaceStart(3) + 0.4 - (DEATH_TEAR + 0.2));
-    expect(shown(s.scene, 'smithHeartDeathTrails')).toBe(true);
-    expect(shown(s.scene, 'smithHeartDeathCometHead')).toBe(true);
-    expect(heartArrivalVein(s.key, 'hammer')).toBe(1);
-    s.step(DEATH_IMPACT + 0.15 - (deathRaceStart(3) + 0.4));
-    expect(shown(s.scene, 'smithHeartDeathGeyserCore')).toBe(true);
-    expect(heartArrivalFlare(s.key)).toBeGreaterThan(0.5);
-    s.step(DEATH_END + 0.5 - (DEATH_IMPACT + 0.15));
-    expect(shown(s.scene, 'smithHeartFinalDeath')).toBe(false);
+    s.step(3.3);
+    // White-hot as it falls.
+    expect(s.skinMat.emissiveIntensity).toBeGreaterThan(2 * 1.5);
+    // Fire went out first; frost still burns.
+    expect(heartArrivalVein(s.key, 'heat')).toBeLessThan(0.1);
+    expect(heartArrivalVein(s.key, 'quench')).toBe(1);
+    // The scene's clock handed to the interior (the ridges' last light reads it).
+    expect(heartArrivalDeathT(s.key)).toBeGreaterThan(3);
+    expect(heartArrivalDeathT(s.key)).toBeLessThan(3.7);
+    s.step(DEATH_DARK + 0.1 - 3.3);
+    for (const v of DEATH_OUT_ORDER) expect(heartArrivalVein(s.key, v), v).toBeLessThan(0.1);
+    // Cold grey stone by the tear.
+    s.step(DEATH_TEAR + 0.2 - (DEATH_DARK + 0.1));
+    expect(s.skinMat.emissiveIntensity).toBeLessThan(0.2);
+    // The crystal flies with its tail.
+    s.step(DEATH_LAUNCH + 0.5 - (DEATH_TEAR + 0.2));
+    expect(shown(s.scene, 'smithHeartDeathTail')).toBe(true);
+    s.step(DEATH_END + 0.5 - (DEATH_LAUNCH + 0.5));
+    expect(shown(s.scene, 'smithHeartDeathTail')).toBe(false);
+    // The scene over: no clock left for the ridges (the fight's floor as it is).
+    expect(heartArrivalDeathT(s.key)).toBe(-1);
+    // The room's heart gone dark with it; the husk's stone lies there; the
+    // skin stays cold on the corpse.
     expect(heartFinalDarkness(s.key, sharedUniforms.uTime.value)).toBe(1);
-    // The husk's shade keeps being re-sent on the corpse.
-    const before = s.sent.filter((g) => g === DEATH_GESTURES.husk).length;
-    s.step(2);
-    expect(s.sent.filter((g) => g === DEATH_GESTURES.husk).length).toBeGreaterThan(before);
+    expect(shown(s.scene, 'smithHeartDeathDebris')).toBe(true);
+    s.step(5);
+    expect(s.skinMat.emissiveIntensity).toBeLessThan(0.2);
     s.fx.dispose();
+    // Disposed: the model's own look given back.
+    expect(s.skinMat.emissiveIntensity).toBe(2);
   });
 
   it('thuds the camera at its beats, never under reduced motion', () => {
@@ -433,83 +420,51 @@ describe('FinalFx plays the death', () => {
       const s = setup(reduced);
       s.step(0.5);
       s.boss.dead = true;
-      s.step(DEATH_IMPACT + 0.3);
+      s.step(DEATH_LAUNCH + 0.3);
       if (reduced) expect(s.shakes()).toBe(0);
       else expect(s.shakes()).toBeGreaterThan(3);
-      // The scene itself still plays in full.
-      expect(shown(s.scene, 'smithHeartDeathGeyserCore')).toBe(true);
+      expect(shown(s.scene, 'smithHeartDeathTail')).toBe(true);
       s.fx.dispose();
     }
   });
 
-  it('a boss out of view mid-scene and back still dead resumes, never restarts', () => {
-    const s = setup();
-    s.step(0.5);
-    s.boss.dead = true;
-    s.step(DEATH_TEAR + 0.3);
-    const blazes = s.sent.filter((g) => g === DEATH_GESTURES.blaze).length;
-    expect(blazes).toBe(1);
-    s.entities.delete(s.boss.id);
-    s.step(1.5);
-    expect(shown(s.scene, 'smithHeartFinalDeath')).toBe(false);
-    s.entities.set(s.boss.id, s.boss);
-    s.step(1);
-    expect(s.sent.filter((g) => g === DEATH_GESTURES.blaze).length).toBe(blazes);
-    expect(shown(s.scene, 'smithHeartFinalDeath')).toBe(true);
-    s.fx.dispose();
-  });
-
-  it('claims a replay cue from a dead or unseen boss and plays nothing', () => {
-    const s = setup();
-    s.step(0.5);
-    const cue = (sourceId: number): SimEvent => ({
-      type: 'spellfx',
-      sourceId,
-      targetId: sourceId,
-      school: 'arcane',
-      fx: 'nova',
-      ability: FINAL_DEV_CUES.deathReplay,
-    });
-    expect(s.fx.handleEvent(cue(999))).toBe(true);
-    s.step(1);
-    expect(shown(s.scene, 'smithHeartFinalDeath')).toBe(false);
-    expect(s.sent).not.toContain(FINAL_BODY_GESTURES.kneel);
-    s.fx.dispose();
-  });
-
-  it('a body first seen long dead shows none of the scene, only the husk', () => {
+  it('a body first seen long dead shows the cold husk and none of the scene', () => {
     const s = setup();
     s.boss.dead = true;
-    s.step(DEATH_END);
-    expect(s.sent).not.toContain(DEATH_GESTURES.blaze);
-    expect(s.sent).toContain(DEATH_GESTURES.husk);
-    expect(shown(s.scene, 'smithHeartDeathTrails')).toBe(false);
-    expect(shown(s.scene, 'smithHeartDeathCometHead')).toBe(false);
+    s.step(2);
+    expect(shown(s.scene, 'smithHeartDeathTail')).toBe(false);
+    expect(s.skinMat.emissiveIntensity).toBeLessThan(0.2);
     s.fx.dispose();
   });
 
-  it('a dev replay cue is claimed, kneels the living body and stands it back up', () => {
+  it('a dev replay on the living body kneels it, plays, and gives it back whole', () => {
     const s = setup();
     s.step(1);
-    const cue: SimEvent = {
-      type: 'spellfx',
-      sourceId: s.boss.id,
-      targetId: s.boss.id,
-      school: 'arcane',
-      fx: 'nova',
-      ability: FINAL_DEV_CUES.deathReplay,
-    };
-    expect(s.fx.handleEvent(cue)).toBe(true);
-    s.step(deathRaceStart(0) + 0.3);
+    expect(s.fx.handleEvent(s.cue())).toBe(true);
+    s.step(DEATH_LAUNCH + 0.4);
     expect(s.sent).toContain(FINAL_BODY_GESTURES.kneel);
-    expect(shown(s.scene, 'smithHeartDeathTrails')).toBe(true);
+    expect(shown(s.scene, 'smithHeartDeathTail')).toBe(true);
     const kneelAt = s.sent.lastIndexOf(FINAL_BODY_GESTURES.kneel);
     s.step(DEATH_REPLAY_SECONDS + 1);
     expect(s.sent.lastIndexOf(FINAL_BODY_GESTURES.stand)).toBeGreaterThan(kneelAt);
     expect(shown(s.scene, 'smithHeartFinalDeath')).toBe(false);
-    // The room is lit again once the replay is over.
     expect(heartFinalDarkness(s.key, sharedUniforms.uTime.value)).toBe(0);
+    expect(s.skinMat.emissiveIntensity).toBe(2);
     expect(s.boss.dead).toBe(false);
+    s.fx.dispose();
+  });
+
+  it('a dev replay over the corpse plays the whole scene again', () => {
+    const s = setup();
+    s.step(0.5);
+    s.boss.dead = true;
+    s.step(DEATH_END + 2);
+    expect(shown(s.scene, 'smithHeartDeathTail')).toBe(false);
+    expect(s.fx.handleEvent(s.cue())).toBe(true);
+    s.step(3);
+    expect(heartArrivalVein(s.key, 'heat')).toBeLessThan(0.1);
+    expect(heartArrivalVein(s.key, 'quench')).toBe(1);
+    expect(s.skinMat.emissiveIntensity).toBeGreaterThan(3);
     s.fx.dispose();
   });
 
@@ -519,12 +474,9 @@ describe('FinalFx plays the death', () => {
       const s = setup();
       s.step(0.5);
       s.boss.dead = true;
-      s.step(deathLandAt(0) - 0.2);
-      expect(shown(s.scene, 'smithHeartDeathCometHead')).toBe(true);
+      s.step(DEATH_LAUNCH + 1.4);
+      expect(shown(s.scene, 'smithHeartDeathTail')).toBe(true);
       for (const layer of DEATH_SECONDARY_LAYERS) expect(shown(s.scene, layer), layer).toBe(false);
-      s.step(DEATH_IMPACT + 0.15 - deathLandAt(0) + 0.2);
-      expect(shown(s.scene, 'smithHeartDeathGeyserCore')).toBe(true);
-      expect(shown(s.scene, 'smithHeartDeathGeyserSwirl')).toBe(true);
       s.fx.dispose();
     } finally {
       restore();
@@ -535,48 +487,96 @@ describe('FinalFx plays the death', () => {
     const s = setup();
     s.step(0.5);
     s.boss.dead = true;
-    s.step(deathLandAt(0) - 0.2);
-    expect(shown(s.scene, DEATH_SECONDARY_LAYERS[1])).toBe(true);
-    s.step(DEATH_IMPACT + 0.15 - deathLandAt(0) + 0.2);
+    s.step(DEATH_LAUNCH + 0.5);
     expect(shown(s.scene, DEATH_SECONDARY_LAYERS[0])).toBe(true);
+    s.step(DEATH_GONE + 0.05 - (DEATH_LAUNCH + 0.5));
+    expect(shown(s.scene, DEATH_SECONDARY_LAYERS[1])).toBe(true);
     s.fx.dispose();
   });
 });
 
-describe('/dev heart final death', () => {
-  it('emits the replay cue on the living boss and kills nothing', () => {
-    const sim = new Sim({ seed: 23, playerClass: 'warrior', autoEquip: false, devCommands: true });
-    const dev = (line: string) => handleSmithHeartDevChat(sim.ctx, line, sim.player.id);
-    sim.setPlayerLevel(20);
-    expect(dev('/dev heart tp heartroom')).toBe(true);
-    sim.tick();
-    const DUNGEON = DUNGEONS[SMITH_HEART_DUNGEON];
-    const inst: InstanceSlot | undefined = sim.ctx.instances.find((i) => {
-      if (i.dungeonId !== SMITH_HEART_DUNGEON || i.partyKey === null || i.exitId === null)
-        return false;
-      const o = instanceOrigin(DUNGEON.index, i.slot);
-      return Math.abs(sim.player.pos.x - o.x) < 300 && Math.abs(sim.player.pos.z - o.z) < 250;
-    });
-    if (!inst) throw new Error('no claim');
-    const boss = smithHeartFinalBoss(sim.ctx, inst);
-    if (!boss) throw new Error('no boss');
-    const hp = boss.hp;
-    expect(dev('/dev heart final death')).toBe(true);
-    const events = sim.tick();
-    expect(
-      events.some(
-        (e) =>
-          e.type === 'spellfx' &&
-          e.ability === FINAL_DEV_CUES.deathReplay &&
-          e.sourceId === boss.id,
-      ),
-    ).toBe(true);
-    expect(boss.dead).toBe(false);
-    expect(boss.hp).toBe(hp);
-    expect(boss.inCombat).toBe(false);
+describe('the last ray (the ending after the crystal leaves)', () => {
+  it('swings the sky light from the crystal onto the husk once the crystal is gone', () => {
+    expect(deathShaftOnHusk(DEATH_GONE - 0.1)).toBe(0);
+    expect(deathShaftOnHusk(DEATH_GONE + 1.2)).toBe(1);
+    // Dimmed off the husk's front while the camera is close on the ember,
+    // whole again for the ray and the wide.
+    expect(deathShaftGlow(DEATH_EMBER.on + 0.3)).toBeLessThan(0.3);
+    expect(deathShaftGlow(DEATH_RETURN + 0.5)).toBeCloseTo(1, 5);
+    expect(deathShaftGlow(DEATH_RISE + 1.5)).toBeCloseTo(1, 5);
+    // The breach stays open (and its light falling) until the fade.
+    expect(DEATH_RENT.close).toBeGreaterThanOrEqual(DEATH_FADE.out);
+    expect(DEATH_RENT.gone).toBeLessThanOrEqual(DEATH_END);
   });
 
-  it('the cue makes no sound of its own (the scene plays its own)', () => {
-    expect(finalSoundClaims(FINAL_DEV_CUES.deathReplay)).toBe(true);
+  it('kindles one last ember in the hollow chest, flickers, flares once and dies', () => {
+    expect(deathEmberLight(DEATH_EMBER.on - 0.01)).toBe(0);
+    expect(deathEmberLight(DEATH_EMBER.on + 0.5)).toBeGreaterThan(0.3);
+    let lo = 1;
+    let hi = 0;
+    for (let t = DEATH_EMBER.on + 0.35; t < DEATH_EMBER.flare - 0.2; t += 0.02) {
+      lo = Math.min(lo, deathEmberLight(t));
+      hi = Math.max(hi, deathEmberLight(t));
+    }
+    expect(hi - lo).toBeGreaterThan(0.15);
+    expect(deathEmberLight(DEATH_EMBER.flare)).toBeGreaterThanOrEqual(hi * 0.95);
+    expect(deathEmberLight(DEATH_EMBER.out)).toBe(0);
+    // It lives inside the close shot on the chest.
+    expect(DEATH_EMBER.on).toBeGreaterThan(DEATH_EMBER_SHOT);
+    expect(DEATH_EMBER.out).toBeLessThan(DEATH_RISE);
+  });
+
+  it("cracks a shard off the crown that falls and lies where it struck, on the ending's one sound", () => {
+    const drop = 15;
+    expect(deathCrownShardAt(DEATH_CROWN_CRACK - 0.01, drop).scale).toBe(0);
+    const tremble = deathCrownShardAt(DEATH_CROWN_CRACK + 0.2, drop);
+    expect(tremble.scale).toBeGreaterThan(0);
+    expect(Math.abs(tremble.y)).toBeLessThan(1e-9);
+    expect(deathCrownShardAt(DEATH_CROWN_LAND, drop).y).toBeCloseTo(-drop, 5);
+    expect(deathCrownShardAt(DEATH_CROWN_LAND + 2, drop).y).toBeCloseTo(-drop, 5);
+    // Falling with gravity's curve: slow off the crown, fast at the floor.
+    const a = deathCrownShardAt(DEATH_CROWN_CRACK + DEATH_CROWN_SPLIT + 0.25, drop).y;
+    const b = deathCrownShardAt(DEATH_CROWN_LAND - 0.05, drop).y;
+    expect(-a).toBeLessThan(drop * 0.15);
+    expect(-b).toBeGreaterThan(drop * 0.85);
+    // The strike is the only sound after the crystal has gone, and an
+    // existing sample.
+    const late = DEATH_SOUNDS.filter((s) => s.at > DEATH_GONE);
+    expect(late.map((s) => [s.at, s.where])).toEqual([[DEATH_CROWN_LAND, 'crown']]);
+    expect(SFX_FIXED_CATALOG_KEYS as readonly string[]).toContain(late[0].key);
+    // It strikes during the rise, before the fade.
+    expect(DEATH_CROWN_LAND).toBeGreaterThan(DEATH_RISE);
+    expect(DEATH_CROWN_LAND).toBeLessThan(DEATH_FADE.out);
+  });
+});
+
+describe('the veins going out', () => {
+  it('burst off each altar as a column of its colour, never a thin ground ring', () => {
+    // From high over the room a thin ring round an altar's statue read as a
+    // target marker round a figure: the altar's last light is a flash and a
+    // column of its colour only.
+    const src = readFileSync('src/render/smith_heart_fx/final_death_fx.ts', 'utf8');
+    const from = src.indexOf("// Each vein's last light");
+    const to = src.indexOf('// The cooling stone cracks', from);
+    expect(from).toBeGreaterThan(-1);
+    const block = src.slice(from, to);
+    expect(block).not.toContain('shockRing');
+    expect(block).toContain('h.flash(x, y + 12, z');
+  });
+});
+
+describe("the sky's flare", () => {
+  it('is spent before the last ray (its sprite never veils the low shots)', () => {
+    expect(DEATH_GONE - 0.15 + deathSkyFlareLen()).toBeLessThan(DEATH_RETURN);
+    expect(deathSkyFlareLen()).toBeGreaterThan(0.2);
+  });
+});
+
+describe('the cold ash', () => {
+  it('keeps a floor in proportion to the stone, so a face turned from every light reads as stone', () => {
+    // The kneel turns the right foot's sole (one broad flat face) to a
+    // camera behind the body: with no light on it, it read as a black slab.
+    const src = readFileSync('src/render/smith_heart_fx/final_death_ash_shader.ts', 'utf8');
+    expect(src).toContain('diffuseColor.rgb * (0.12 * uFinalAshMix)');
   });
 });

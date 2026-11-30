@@ -20,6 +20,10 @@ interface ArrivalLight {
   /** How much of the floor's rite marks show (the grooves and the sockets:
    *  heart_floor_rite_core.ts); 0 with no note. */
   rite: number;
+  /** The death scene's clock (seconds after the body died) while it plays,
+   *  -1 otherwise: the ridges' last light reads it
+   *  (../smith_heart_fx/final_death_ridges_core.ts). */
+  deathT: number;
 }
 
 const memory = new Map<string, ArrivalLight>();
@@ -31,6 +35,7 @@ export function noteHeartArrivalLight(
     veins: Readonly<Record<SmithHeartVein, number>>;
     flare: number;
     rite: number;
+    deathT?: number;
   } | null,
 ): void {
   if (!light) {
@@ -39,7 +44,7 @@ export function noteHeartArrivalLight(
   }
   let m = memory.get(key);
   if (!m) {
-    m = { veins: { hammer: 1, breath: 1, quench: 1, heat: 1 }, flare: 0, rite: 0 };
+    m = { veins: { hammer: 1, breath: 1, quench: 1, heat: 1 }, flare: 0, rite: 0, deathT: -1 };
     memory.set(key, m);
   }
   m.veins.hammer = light.veins.hammer;
@@ -48,6 +53,12 @@ export function noteHeartArrivalLight(
   m.veins.heat = light.veins.heat;
   m.flare = light.flare;
   m.rite = light.rite;
+  m.deathT = light.deathT ?? -1;
+}
+
+/** The death scene's clock in slot `key` (-1: no death scene playing). */
+export function heartArrivalDeathT(key: string): number {
+  return memory.get(key)?.deathT ?? -1;
 }
 
 /** How much of the floor's rite marks show in slot `key` (0: none). */

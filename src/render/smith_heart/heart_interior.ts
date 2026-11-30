@@ -22,6 +22,7 @@ import { authoredFieldHeight } from '../../sim/instances/authored_field';
 import { buildAuthoredFieldTerrain } from '../authored_field/field_terrain';
 import { sharedUniforms } from '../gfx';
 import type { FireLightSink } from '../point_light_budget';
+import { scriptedCinematic } from '../scripted_cinematic_core';
 import { buildBreathAir } from './breath_air';
 import {
   breathEnvFloorMaterial,
@@ -61,6 +62,7 @@ import { buildHeartMountain } from './heart_mountain';
 import { buildHeartPortals } from './heart_portal';
 import {
   heartAreaBlend,
+  heartExitSinceShown,
   heartHopLanding,
   heartHopStage,
   heartPortalStage,
@@ -375,6 +377,8 @@ export async function buildSmithHeartInterior(
   let heatBlend = 0;
   let hammerBlend = 0;
   let hopAt = -1;
+  /** When a scripted cinematic last played here (the exit opens after it). */
+  let sceneSeenAt = Number.NEGATIVE_INFINITY;
   let hopSide: 'heart' | 'ring' | null = null;
   const sky = buildHeartSky({
     lowGfx: deps.lowGfx,
@@ -458,7 +462,16 @@ export async function buildSmithHeartInterior(
       veinCrystals.update(view);
       ringSet.update(view);
       seal.update(view);
-      portals.update(stage, hop, hopSide, view.exitSince);
+      // The way out stays shut while a cinematic plays here, then opens.
+      const scene = scriptedCinematic().active;
+      if (scene) sceneSeenAt = now;
+      portals.update(
+        stage,
+        hop,
+        hopSide,
+        heartExitSinceShown(view.exitSince, scene, now - sceneSeenAt),
+        scene,
+      );
       portals.wash(hop.flash, local);
       gates.update();
     },

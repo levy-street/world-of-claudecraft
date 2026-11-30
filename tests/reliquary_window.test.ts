@@ -1216,8 +1216,11 @@ describe('entry HTML and i18n chrome', () => {
     // nothing else in this suite would notice.
     expect(handler).toContain('reliquaryPageName(plan.illuminatedPageId)');
     expect(handler).toContain('reliquaryPageName(banner.pageId)');
-    expect(handler).toContain("showCelebrationBanner(bannerText, 'deed', 'deed', plan.motion)");
-    expect(handler).toContain('if (plan.playSound) audio.achievement()');
+    expect(handler).toContain(
+      "this.cine.banner(() => this.showCelebrationBanner(bannerText, 'deed', 'deed', plan.motion))",
+    );
+    // The chime rides the cinematic celebration gate (silent during a scene).
+    expect(handler).toContain('if (plan.playSound) this.cine.chime()');
     // Force an immediate open-window refresh on unlock; membership still comes
     // from mirrors. refreshIfChanged and NEVER bare render(): the prebuilt
     // input path is what classifies the repaint as world-driven, so an unlock

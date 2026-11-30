@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { CAM_PITCH_UP } from '../game/input';
 import { NumberSampleRing } from '../game/sample_ring';
 import { coerceFxTier, nameplateIntervalSec, nameplatePixelRatio } from '../game/ui_tier_knobs';
-import { supportHeightAt } from '../sim/colliders';
 import {
   emptyPriestMarkerState,
   priestMarkerStateForAuras,
@@ -269,6 +268,7 @@ import {
   resetChosenCadenceForRenderer,
 } from './chosen_cadence';
 import { fogFarForBuiltGround, groundViewConeHalfAngle } from './chunk_residency_core';
+import { applyCinematicCast, cinematicHidesNow } from './cinematic_cast_core';
 import { buildCityClutter, type CityClutterView } from './city_clutter';
 import { CLICK_MARKER_LIFETIME } from './click_marker';
 import { buildCliffScree, type CliffScreeView } from './cliff_scree';
@@ -807,6 +807,7 @@ import { sceneKeyLightUniform } from './scene_sampling';
 import * as sceneryDetail from './scenery_detail';
 import { type FlamePerceptualState, updateSceneryFlame } from './scenery_flame';
 import { captureRendererScreenshot } from './screenshot_capture';
+import { applyScriptedCamera, placeEditorCamera } from './scripted_camera';
 import { SeasonalDecor } from './seasonal_decor';
 import { applySeatAnim } from './seated_pose';
 import { createSelectionReticle, type SelectionReticle } from './selection_reticle';
@@ -10562,7 +10563,7 @@ export class Renderer {
             blobBaseRadius(active.height, v.liveScale),
             d2,
             BLOB_SHADOW_RANGE_SQ,
-            v.group.visible && active.root.visible && charOnScreen,
+            v.group.visible && active.root.visible && charOnScreen && !cinematicHidesNow(e),
           ),
         );
       }
@@ -11161,25 +11162,12 @@ export class Renderer {
       this.selectionReticle.hide();
     }
     const playerView = this.views.get(p.id);
-    if (playerView && !p.dead && this.playerAuraRings.hasVisibleRings()) {
-      const px = playerView.group.position.x;
-      const pz = playerView.group.position.z;
-      const seed = this.sim.cfg.seed;
-      const supportY = supportHeightAt(seed, px, pz, 0.5, playerView.group.position.y + 0.01);
-      const baseY = Math.max(groundHeight(px, pz, seed), supportY);
-      this.playerAuraRings.update(
-        true,
-        px,
-        pz,
-        baseY,
-        seed,
-        supportY,
-        this.time,
-        this.reducedMotion(),
-      );
-    } else {
-      this.playerAuraRings.update(false, 0, 0, 0, this.sim.cfg.seed, 0, this.time);
-    }
+    this.playerAuraRings.followView(
+      playerView && !p.dead ? playerView.group : null,
+      this.sim.cfg.seed,
+      this.time,
+      this.reducedMotion(),
+    );
     this.groundFeedback.updateClickMarkers(dt);
     this.groundFeedback.updateAoeRings(dt);
     this.recklessSkulls.update(dt);
@@ -11206,6 +11194,13 @@ export class Renderer {
         this.groundSample,
       );
     }
+    // A scripted cinematic's frame: the world and its subject only (cinematic_cast_core.ts).
+    applyCinematicCast(this.views, (id) => this.sim.entities.get(id), [
+      this.selectionReticle.group,
+      this.playerAuraRings.group,
+      this.worldMarkers.group,
+      this.pings.group,
+    ]);
     phaseStart = this.markRendererPhase(framePhaseMs, 'entities', phaseStart);
 
     // Corpse beacon (corpse_beacon.ts), built on the first ghost run.
@@ -11970,16 +11965,8 @@ export class Renderer {
     // Map-editor free camera: use the editor pose verbatim and skip the entire
     // player-chase path. Every camera-relative cull in sync() then
     // runs off this free camera with no other change.
-    if (this.editorCam) {
-      this.camera.position.copy(this.editorCam.pos);
-      this.cameraLookAt.copy(this.editorCam.target);
-      if (Math.abs(this.camera.fov - CAMERA_BASE_FOV) > 0.01) {
-        this.camera.fov = CAMERA_BASE_FOV;
-        this.camera.updateProjectionMatrix();
-      }
-      lookAtFrozen(this.camera, this.cameraLookAt);
-      return;
-    }
+    const ed = this.editorCam;
+    if (ed && placeEditorCamera(this.camera, this.cameraLookAt, ed, CAMERA_BASE_FOV)) return;
     const p = this.sim.player;
     const seed = this.sim.cfg.seed;
     const reduce = this.reducedMotion();
@@ -12137,6 +12124,8 @@ export class Renderer {
       this.camDist,
       fpBlocked,
     );
+    // A scripted cinematic's shot over the finished pose (scripted_camera.ts).
+    applyScriptedCamera(this.camera, this.cameraLookAt);
     // Spatial-audio listener (at the camera, facing the player) + ambience state.
     updateCameraAudioListener(this, this.cameraLookAt);
   }

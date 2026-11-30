@@ -2054,11 +2054,14 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The Smith's Heart rewards add +373 (measured): the charger's reins, the
     // essence quest's remnant and coffer as discoverable item ids, and the
     // raid's seven deeds in the earned map.
-    expect(baselineBytes).toBe(261938);
+    // The Smith's Heart aftermath adds +31 (measured): its report quest's id in
+    // questsDone (`"q_heart_where_the_heart_went",`).
+    expect(baselineBytes).toBe(261969);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
     // +85 with the Smith's Heart raid (see the baseline above).
-    expect(bytes).toBe(270222);
+    // +31 with the Smith's Heart aftermath quest (see the baseline above).
+    expect(bytes).toBe(270253);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2454,7 +2457,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The Smith's Heart rewards add +373 (measured): the charger's reins, the
     // essence quest's remnant and coffer as discoverable item ids, and the
     // raid's seven deeds in the earned map.
-    expect(beforeReferralBytes).toBe(251373);
+    // The Smith's Heart aftermath adds +31 (measured): its report quest's id in
+    // questsDone (`"q_heart_where_the_heart_went",`).
+    expect(beforeReferralBytes).toBe(251404);
     expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
     expect(
       fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),

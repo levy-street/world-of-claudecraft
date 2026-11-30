@@ -108,6 +108,16 @@ export const SMITH_HEART_DIRECTIONS = {
   'thessaly.fall': '[shouting]',
   'thessaly.victory': '[relieved, proud]',
   'thessaly.wipe': '[steady, encouraging]',
+  // Thessaly by the Masterless Strength's husk (final_aftermath.ts): not a
+  // victory speech. Worried, never heroic: tired and uneasy as she sees her
+  // order was wrong for generations, the worry rising into fear for what
+  // comes next, then firm but heavy, a hard task accepted.
+  'thessaly.aftermath_standDown': '[low, tired, uneasy]',
+  'thessaly.aftermath_generations': '[quietly, tired, troubled]',
+  'thessaly.aftermath_promise': '[low, uneasy, almost reverent]',
+  'thessaly.aftermath_seal': '[worried, tense]',
+  'thessaly.aftermath_north': '[worried, tense, a hint of fear]',
+  'thessaly.aftermath_rest': '[firm but heavy, resigned]',
   // The Guardian of the Quench: the frozen lake's keeper.
   'quench.intro': '[soft, menacing whisper]',
   'quench.pull': '[regal, cold, elegant]',
@@ -166,6 +176,7 @@ export const SMITH_HEART_DIRECTIONS = {
   'final.slay_c': '[quiet, satisfied]',
   'final.wipe': '[cold, quiet, menacing]',
   'final.death': '[gasping, broken]',
+  'final.deathDoor': '[fading, a low, ominous whisper]',
 };
 
 /** Mid-line performance turns (eleven_v3 audio tags), by pack id: each tag
@@ -173,10 +184,10 @@ export const SMITH_HEART_DIRECTIONS = {
  *  game text. */
 export const SMITH_HEART_INLINE_DIRECTIONS = {
   'final.pull': { 'Good.': '[laughs darkly]', 'We will wear': '[furious roar]' },
-  'final.death': {
-    'But you cannot': '[bitter, defiant]',
-    'We will return': '[low, menacing threat]',
-  },
+  'final.death': { 'And you have broken us': '[bitter, grieving]' },
+  // Her realisation lands on the last sentence; the fear on where it went.
+  'thessaly.aftermath_generations': { 'We were guarding the mountain.': '[a bitter realisation]' },
+  'thessaly.aftermath_north': { 'North.': '[afraid, hushed]' },
   'heat.sinkAgain': { 'Again you burn': '[roaring]' },
   // The Quench's entrance (quench_intro.ts): a soft, menacing whisper that
   // hardens (the fx beats ride these turns).

@@ -263,21 +263,28 @@ describe('PlayerAuraRings procedural ornaments', () => {
     const renderer = readFileSync(new URL('../src/render/renderer.ts', import.meta.url), 'utf8');
 
     expect(renderer).toContain('new PlayerAuraRings(GFX.effectsTier, GFX.composer)');
-    const activeGuard = renderer.indexOf('this.playerAuraRings.hasVisibleRings()');
-    const supportSample = renderer.indexOf('supportHeightAt(seed, px', activeGuard);
-    const auraSync = renderer.slice(
-      renderer.lastIndexOf('const playerView = this.views.get(p.id)', activeGuard),
-      renderer.indexOf('this.updateClickMarkers(dt)', activeGuard),
-    );
-    expect(activeGuard).toBeGreaterThan(-1);
-    expect(supportSample).toBeGreaterThan(activeGuard);
-    expect(renderer.match(/supportHeightAt\(seed, px/g)).toHaveLength(1);
-    expect(auraSync.match(/groundHeight\(px, pz, seed\)/g)).toHaveLength(1);
-    expect(auraSync).toMatch(
-      /if \(playerView && !p\.dead && this\.playerAuraRings\.hasVisibleRings\(\)\) \{[\s\S]*?supportHeightAt\(seed, px[\s\S]*?groundHeight\(px, pz, seed\)[\s\S]*?this\.playerAuraRings\.update\([\s\S]*?\n\s*\} else \{\n\s*this\.playerAuraRings\.update\(false/,
-    );
+    // The renderer hands the local player's view (null while dead) to the
+    // rings' own floor-follow, with the live reduced-motion setting.
     expect(renderer).toMatch(
-      /this\.playerAuraRings\.update\([\s\S]*?this\.reducedMotion\(\),[\s\S]*?\);/,
+      /this\.playerAuraRings\.followView\(\s*playerView && !p\.dead \? playerView\.group : null,\s*this\.sim\.cfg\.seed,\s*this\.time,\s*this\.reducedMotion\(\),\s*\);/,
+    );
+    // The follow drapes on the floor or the ledge underfoot, only while a
+    // ring shows (player_aura_rings.ts followView).
+    const rings = readFileSync(
+      new URL('../src/render/player_aura_rings.ts', import.meta.url),
+      'utf8',
+    );
+    const follow = rings.slice(
+      rings.indexOf('followView('),
+      rings.indexOf('  update(', rings.indexOf('followView(')),
+    );
+    expect(follow).toMatch(
+      /if \(!group \|\| !this\.hasVisibleRings\(\)\) \{\s*this\.update\(false/,
+    );
+    expect(follow.match(/supportHeightAt\(seed, px/g)).toHaveLength(1);
+    expect(follow.match(/groundHeight\(px, pz, seed\)/g)).toHaveLength(1);
+    expect(follow).toMatch(
+      /this\.update\(true, px, pz, baseY, seed, supportY, time, reducedMotion\)/,
     );
   });
 });

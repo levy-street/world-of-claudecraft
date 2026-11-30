@@ -264,6 +264,11 @@ import {
   SMITH_HEART_NPCS,
 } from './content/smith_heart';
 import {
+  SMITH_HEART_AFTERMATH_NPCS,
+  SMITH_HEART_AFTERMATH_QUEST_ORDER,
+  SMITH_HEART_AFTERMATH_QUESTS,
+} from './content/smith_heart_aftermath';
+import {
   SMITH_HEART_REWARD_ITEMS,
   SMITH_HEART_REWARD_NPCS,
   SMITH_HEART_REWARD_QUEST_ORDER,
@@ -623,6 +628,9 @@ export const NPCS: Record<string, NpcDef> = {
   ...SMITH_HEART_NPCS,
   // Warden Collier, the essence quest's giver at the raid's entrance (dynamic, per claim).
   ...SMITH_HEART_REWARD_NPCS,
+  // Thessaly by the Masterless Strength's husk after its death cinematic
+  // (dynamic, spawned by encounters/smith_heart/final_aftermath.ts).
+  ...SMITH_HEART_AFTERMATH_NPCS,
 };
 
 // Graveyards + the Spirit Healer: re-exported so the Sim and spirit.ts import the
@@ -658,6 +666,7 @@ export const QUESTS: Record<string, QuestDef> = {
   ...GOURDLIGHT_EVE_QUESTS,
   ...GOURDLIGHT_DAILY_QUESTS,
   ...SMITH_HEART_REWARD_QUESTS,
+  ...SMITH_HEART_AFTERMATH_QUESTS,
 };
 
 // The choose-one leveling gear rides on the quest records (QuestDef.choiceRewards),
@@ -690,6 +699,7 @@ export const QUEST_ORDER: string[] = [
   ...Object.keys(GOURDLIGHT_EVE_QUESTS),
   ...Object.keys(GOURDLIGHT_DAILY_QUESTS),
   ...SMITH_HEART_REWARD_QUEST_ORDER,
+  ...SMITH_HEART_AFTERMATH_QUEST_ORDER,
 ];
 
 // The Book of Deeds catalog (content/deeds.ts) is deliberately NOT re-exported

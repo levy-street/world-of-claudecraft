@@ -1074,7 +1074,12 @@ const MONOLITHS: MonolithRow[] = [
     // Exact count.
     // First-person camera integration extracts the spatial-audio listener.
     // Keep the release branch ceiling ratcheted down by the same eight lines.
-    ceiling: 12193,
+    // LOWERED to 12188: the editor's free camera moved into src/render/scripted_camera.ts
+    // beside the scripted cinematic's shot. wc -l.
+    // LOWERED to 12182: the player aura rings' floor-follow moved into
+    // src/render/player_aura_rings.ts (followView), paying for the cinematic
+    // cast pass (src/render/cinematic_cast_core.ts) with lines to spare. wc -l.
+    ceiling: 12182,
     seam: 'a new src/render/<thing>.ts module the renderer calls (src/render/CLAUDE.md)',
   },
   {
@@ -1598,7 +1603,11 @@ const MONOLITHS: MonolithRow[] = [
     // Re-pin the combined release entrypoint at its measured size, with zero slack.
     // LOWERED to 10773 at the merge of PR 4390 (riding ranks) over release/v0.45.0. wc -l.
     // LOWERED to 10761: the entry's paint wait moved into src/game/next_paint.ts. wc -l.
-    ceiling: 10761,
+    // LOWERED to 10751: the island arrival fall's frame step moved into
+    // src/game/arrival_cinematic.ts (the scripted cinematic's hold rides beside it). wc -l.
+    // LOWERED to 10744: the cinematic hold's deps moved into
+    // src/game/cinematic_hold.ts (cinematicHoldDeps). wc -l.
+    ceiling: 10744,
     seam: 'a src/game/ or src/ui/ sibling module; main.ts is a firewall, not a home',
   },
   {
@@ -2091,7 +2100,9 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED 5330 -> 5326: the corpse-loot decode (tap, hcb, ffa, and the new
     // per-boss lock bll) moved to src/net/corpse_loot_wire.ts, paying for the
     // corpseBossLootDenied read. wc -l. Exact count.
-    ceiling: 5326,
+    // LOWERED 5326 -> 5322: an NPC's offers decode (quests, held or not, and
+    // vendor stock) moved to src/net/npc_offer_wire.ts. wc -l. Exact count.
+    ceiling: 5322,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {

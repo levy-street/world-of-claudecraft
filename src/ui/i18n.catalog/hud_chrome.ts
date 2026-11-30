@@ -1303,6 +1303,14 @@ export const hudChromeStrings = {
     mainHud: 'Skip to Main HUD',
     chat: 'Skip to Chat',
   },
+  // A scripted cinematic's skip hint (src/ui/cinematic_overlay.ts; the first is
+  // the Masterless Strength's death): the keyboard's, the touch screen's (a
+  // quick burst of taps) and the gamepad's.
+  cinematic: {
+    skipKey: 'Esc: skip',
+    skipTouch: 'Tap four times: skip',
+    skipPad: 'B or Start: skip',
+  },
   // On-screen / mobile control labels and their accessible names. char/bags/music
   // reuse existing keys (hud.keybinds.actions.*, hud.options.music) at the call site.
   mobile: {
@@ -10646,6 +10654,23 @@ export const hudChromeStrings = {
       thessaly_wipe: 'Fall back and catch your breath. We go again.',
     },
   },
+  // Captain Thessaly by the Masterless Strength's husk, after its death
+  // cinematic (encounters/smith_heart/final_aftermath_lines.ts
+  // AFTERMATH_LINES, the same English). Wordy (M16): non-Latin fills in the
+  // overlays.
+  heartAftermath: {
+    say: {
+      standDown: 'Stand down. It is over... and it should never have begun.',
+      generations:
+        'Forty generations my order watched that wall. We thought we kept the world safe from what lay outside. We were guarding the mountain.',
+      promise:
+        "That was no monster. It was the Smith's own strength, still keeping his last promise: hold the seal, whatever the cost.",
+      seal: 'The seal is broken. What sleeps beneath Thornpeak will feel it.',
+      north:
+        "And the heart... you saw where it went. North. Something called it, and whoever reaches it first holds the Smith's power.",
+      rest: 'Rest tonight. Tomorrow, we follow the heart.',
+    },
+  },
   // The Smith's Heart's Guardian of the Quench (encounters/smith_heart/
   // quench*.ts): what the guardian SAYS (quench_voice.ts QUENCH_LINES, the
   // same English). Its fight calls no raid warning banner (the owner's rule
@@ -10790,8 +10815,8 @@ export const hudChromeStrings = {
       slay_b: 'Your blood returns to the vein.',
       slay_c: 'One more warmth, sealed in.',
       wipe: 'Sealed. Silent. As he wanted.',
-      death:
-        'Useless... all of them. The Guardians... Varkhul... useless, every one. But you cannot kill the elements. Stone, fire, wind and ice do not die... they wait. We will return... and the mountain will remember your names.',
+      death: 'We sealed the mountain... for you. And you have broken us.',
+      deathDoor: 'Now nothing guards the door. They are already coming.',
     },
   },
   // The Masterless Strength's raid HUD (src/ui/hud/dungeon/heart_final_phase_view.ts):

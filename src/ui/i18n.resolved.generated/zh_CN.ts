@@ -1845,6 +1845,11 @@ export const zh_CN: EnTranslations = {
       "mainHud": "跳转到主界面",
       "chat": "跳转到聊天"
     },
+    "cinematic": {
+      "skipKey": "Esc：跳过",
+      "skipTouch": "连点四下：跳过",
+      "skipPad": "B 或 Start：跳过"
+    },
     "mobile": {
       "jump": "跳跃",
       "leaderboard": "排行榜",
@@ -7571,6 +7576,16 @@ export const zh_CN: EnTranslations = {
         "thessaly_wipe": "退后，喘口气。我们再来一次。"
       }
     },
+    "heartAftermath": {
+      "say": {
+        "standDown": "放下武器。结束了……它本就不该开始。",
+        "generations": "我的骑士团守望那道城墙已有四十代。我们以为自己在保护世界免受外面的东西侵害。可我们守着的，其实是这座山。",
+        "promise": "那不是怪物。那是铁匠自己的力量，仍在信守他最后的承诺：不惜一切代价，守住封印。",
+        "seal": "封印已破。沉睡在荆峰之下的东西会感觉到的。",
+        "north": "而那颗心脏……你们看到它去了哪里。北方。有什么东西在召唤它，谁先找到它，谁就掌握铁匠的力量。",
+        "rest": "今晚休息吧。明天，我们去追那颗心脏。"
+      }
+    },
     "quenchGuardian": {
       "say": {
         "intro": "嘘……湖本在沉睡。你们唤醒了寒冷，而寒冷从不宽恕。",
@@ -7673,7 +7688,8 @@ export const zh_CN: EnTranslations = {
         "slay_b": "你的血回归矿脉。",
         "slay_c": "又一份温暖，被封存了。",
         "wipe": "封存了。寂静了。正如他所愿。",
-        "death": "那只手……再也不会回来了。还有一点余烬在燃烧……带上它，让大山安眠吧。"
+        "death": "我们封印了大山……是为了你们。而你们击碎了我们。",
+        "deathDoor": "如今再无人守护那扇门。它们已经在路上了。"
       }
     },
     "breathWind": {
@@ -28145,6 +28161,11 @@ export const zh_CN: EnTranslations = {
         "title": "高望守夜会",
         "greeting": "守夜会四十代人守望这座山，却不知为何。如今我们知道了，{className}。当心你在里面唤醒的东西。"
       },
+      "heart_captain_thessaly_husk": {
+        "name": "瑟萨莉队长",
+        "title": "高望队长",
+        "greeting": "石头已经冷了，{className}，可我还是忍不住等它动起来。四十代人，我们没有一个知道自己守护的是什么。"
+      },
       "brother_aldric_highwatch": {
         "name": "奥德里克修士",
         "title": "山谷牧师",
@@ -29612,6 +29633,16 @@ export const zh_CN: EnTranslations = {
         "objectives": {
           "0": {
             "label": "无主之力的残余"
+          }
+        }
+      },
+      "q_heart_where_the_heart_went": {
+        "title": "心脏的去向",
+        "text": "你看到它挣脱了，{playerName}，我也看到了。守夜不能从信使潦草的字条里得知这件事，必须由站在铁砧上的人亲口告诉他们。下山去高望，到城墙上找我。我很快就会跟上，到时我们再决定如何向北追寻它。",
+        "completion": "你平安下来了。很好。我已派骑手沿北方的道路出发，{playerName}，但他们谁都不知道该找什么，而你知道。等找到踪迹，守夜还会需要你。在那之前，好好休息。这是你应得的。",
+        "objectives": {
+          "0": {
+            "label": "向高望的瑟萨莉队长报告"
           }
         }
       },

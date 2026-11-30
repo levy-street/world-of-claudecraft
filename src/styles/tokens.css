@@ -144,6 +144,12 @@
     --color-finder-accept-hi: #245f48;
     --color-finder-accept-lo: #123e30;
     --dur-finder-reveal: 440ms;
+    /* A scripted cinematic's letterbox, subtitle and skip hint (hud.css). */
+    --color-cinematic-bar: #000;
+    --color-cinematic-subtitle: #f3e6c8;
+    --color-cinematic-shadow: #000;
+    --color-cinematic-shadow-soft: rgb(0 0 0 / 0.85);
+    --color-cinematic-skip: rgb(230 220 200 / 0.6);
     --font-display: "Cinzel", "Palatino Linotype", Palatino, Georgia, serif;
     --font-ui: "Alegreya Sans", "Segoe UI", system-ui, "Helvetica Neue", sans-serif;
     --font-serif: "Alegreya", "Palatino Linotype", Palatino, Georgia, serif;

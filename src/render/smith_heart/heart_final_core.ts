@@ -21,9 +21,9 @@ export function noteHeartFinalDeath(key: string, since: number | null): void {
 }
 
 /** When the heart starts going dark after the fall, and how long it takes:
- *  from the moment the boss's essence plunges into the well (the death
- *  scene's impact, ../smith_heart_fx/final_death_core.ts), as its burning
- *  grooves cool to embers. */
+ *  from the moment the boss's heart crystal is gone into the northern sky
+ *  (the death cinematic's DEATH_IMPACT, ../smith_heart_fx/final_death_core.ts):
+ *  the mountain's heart leaves with it. */
 export const HEART_FINAL_DARK = { at: DEATH_IMPACT, seconds: 2.4 } as const;
 
 /** How dark the slot's heart is at `now` (0 burning, 1 dark). */

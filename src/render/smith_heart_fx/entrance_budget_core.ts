@@ -112,13 +112,14 @@ export const ENTRANCE_SECONDARY_LAYERS: Readonly<Record<SmithHeartEntrance, read
     final: ['smithHeartArrivalCrown', 'smithHeartArrivalSheath'],
   });
 
-/** The final boss's death (final_death_core.ts, painted with its arrival's
- *  budget): the cosmetic doubles the low tier never draws, the column's
- *  soft sheath and the comets' coloured halos (the white heads, their
- *  sparks, the grooves, the well and every beat stay on every tier). */
+/** The final boss's death cinematic (final_death_core.ts, painted with its
+ *  arrival's budget): the cosmetic doubles the low tier never draws, the
+ *  soft halo round the crystal's comet tail and the sky's wide flare where
+ *  it vanishes (the crystal, its tail, the cooling skin, the altars, the
+ *  camera, the subtitles and every beat stay on every tier). */
 export const DEATH_SECONDARY_LAYERS = Object.freeze([
-  'smithHeartDeathSheath',
-  'smithHeartDeathCometHalo',
+  'smithHeartDeathTailHalo',
+  'smithHeartDeathSkyFlare',
 ] as const);
 
 /** The Hammer Council's deaths (council_death_core.ts, painted with its

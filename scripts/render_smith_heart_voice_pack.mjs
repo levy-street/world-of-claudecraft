@@ -8,9 +8,13 @@
 // raw takes and treated clips stay under tmp until published.
 //
 //   node scripts/render_smith_heart_voice_pack.mjs [--only <id part>] [--force]
-//        [--review <dir>] [--publish]
+//        [--review <dir>] [--publish] [--dry-run] [--no-retry]
 //
 // --only     render only lines whose pack id contains the text
+// --dry-run  list the synthesis requests the run would send (and the
+//            characters they bill), then stop: no request, no file written
+// --no-retry a failed request stops the run instead of being sent again
+//            (every request bills; use it for a paid one-take render)
 // --force    synthesize the selected lines again (a new take)
 // --review   copy every treated clip to <dir>/<voice>/<NN>_<moment>.mp3
 // --publish  copy every treated clip to public/audio/voice/<voice>/<key>.mp3
@@ -68,7 +72,18 @@ const only = optionValue('--only');
 const review = optionValue('--review');
 const force = args.includes('--force');
 const publish = args.includes('--publish');
-const allowed = new Set(['--only', '--review', '--force', '--publish', only, review]);
+const dryRun = args.includes('--dry-run');
+const noRetry = args.includes('--no-retry');
+const allowed = new Set([
+  '--only',
+  '--review',
+  '--force',
+  '--publish',
+  '--dry-run',
+  '--no-retry',
+  only,
+  review,
+]);
 const unknown = args.find((arg) => !allowed.has(arg));
 if (unknown) throw new Error(`Unknown argument: ${unknown}`);
 
@@ -106,7 +121,7 @@ try {
 const apiKey = process.env.ELEVENLABS_API_KEY;
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
-async function synthesize(voiceId, text, { retries = 4 } = {}) {
+async function synthesize(voiceId, text, { retries = noRetry ? 0 : 4 } = {}) {
   if (!apiKey) throw new Error('ELEVENLABS_API_KEY is not set');
   for (let attempt = 0; ; attempt++) {
     let response;
@@ -201,6 +216,20 @@ function treat(input, output, preset) {
 
 let billed = 0;
 const selected = lines.filter((line) => !only || line.id.includes(only));
+if (dryRun) {
+  let chars = 0;
+  let requests = 0;
+  for (const line of selected) {
+    const raw = path.join(rawDir, line.voiceNpc, `${line.key}.mp3`);
+    if (!force && existsSync(raw)) continue;
+    if (!ids[line.voiceNpc]) throw new Error(`No finalized voice for ${line.voiceNpc}`);
+    requests++;
+    chars += line.synthesisText.length;
+    console.log(`would synthesize ${line.id} (${line.voiceNpc}): ${line.synthesisText}`);
+  }
+  console.log(`dry run: ${requests} requests, ${chars} characters, nothing sent`);
+  process.exit(0);
+}
 for (const line of selected) {
   const voiceId = ids[line.voiceNpc];
   if (!voiceId) throw new Error(`No finalized voice for ${line.voiceNpc}`);

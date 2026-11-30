@@ -3237,6 +3237,53 @@ line before it instead of cutting it (a stale one is dropped); and it fades with
 speaker's distance, full within 45 yd, silent at 160 (`SMITH_HEART_VOICE_FADE`). No mechanic's
 timing or number changed. Pinned by `tests/smith_heart_voice.test.ts`.
 
+### 7.7 The aftermath: Captain Thessaly by the husk
+
+The designer's brief of 2026-11-30. Right after the Masterless Strength's death cinematic (which
+is unchanged), a playable in-world scene: the raid is free to move while Captain Thessaly comes
+into the Heart the way the raid did, from the Arrival Terrace over the Heart Bridge (never through
+the exit portal), walks to the stone husk, kneels by it and speaks six lines. Then she stays there
+as an NPC with the raid's hook onward.
+
+- **Driven by the sim** (`encounters/smith_heart/final_aftermath.ts`, behind the SimContext seam
+  like `final_death_rite.ts`): begun by the death rite (`beginDeathRite`), so only the REAL fall
+  starts it, never Mythic's false death at 1 percent (`final_hidden.ts` kneel and rebirth). She
+  is spawned `AFTERMATH_ENTER_AT` (the rite's 31 s) after the fall at the portal's landing, walks
+  the bridge and the Anvil to a spot short of the husk (`aftermathStandSpot`, `AFTERMATH_STAND_OFF`
+  13 yd from its centre: well past the husk's whole footprint, `AFTERMATH_HUSK_FOOTPRINT`, 9.9 yd
+  measured off the rendered corpse below head height on its widest side, so she never brushes
+  its rocks from any camera; the body's 5 yd sim radius is half of it), kneels, and says
+  her lines on `AFTERMATH_LINE_AT` (each after the clip before it has played; the last two turned
+  to the raid). Once a claim; `/dev heart cinematic` over the corpse sends her out and plays it
+  again (over the living body nobody comes). A body killed outside its fight (no rite, but every
+  client still plays the cinematic) begins the same scene the tick the sim finds it dead; a raid
+  arriving later finds her by the husk. Gone after her scene (a GM despawn) she comes back by the
+  husk silent; a husk that stands up again (a reset that revives it) sends her out of the arena.
+  A friendly NPC in the claim's npcIds. The renderer keeps her out of the cinematic's frame until
+  the scene lets go (`render/cinematic_cast_core.ts`), for a client whose scene runs behind the sim.
+- **One Thessaly.** As she comes in, the Breath fight's Thessaly (`heart_captain_thessaly`, at her
+  post on the Cornice) leaves the claim, so only one Captain Thessaly exists in it from then on
+  (also when she comes back silent).
+- **Sheathed.** Her sword and shield ride on her back the whole scene and after (walk, kneel,
+  bow, idle as the quest giver): the sim sets the Z-key sheathe's own bit (`weaponStowed`, wired
+  as `ws`) on her, and the renderer's stow overlay puts them on her back. Only her; the Breath
+  fight's Thessaly keeps them drawn.
+- **The lines** (`final_aftermath_lines.ts`, `hudChrome.heartAftermath.say.*`): worried, never
+  heroic. Voiced in her own Highwatch voice (`captain_thessaly`) through the raid's voice pack
+  (`thessaly.aftermath_*`, rendered one take each with `--only thessaly.aftermath --no-retry`).
+- **The quest** (`content/smith_heart_aftermath.ts`): *Where the Heart Went*, offered by her by the
+  husk (`heart_captain_thessaly_husk`): carry word of the fled heart to the Vigil and report to her
+  at the wall in Highwatch. Level 20, XP and silver only, no gear. There is no northern content
+  yet; this is the honest hook. **Offered only after her sixth line**: until then her quest
+  offers are held (`sim/quests/quest_offer_hold.ts`: her entity's quest list is empty, so no
+  '!' draws and her gossip lists none, and the accept path refuses a held giver with "That quest
+  is not available."); the last line releases them. Server-authoritative: the hold rides her
+  identity record as `qh` (`server/entity_identity_wire.ts`) and the online client rebuilds her
+  list from the template only while it is clear (`src/net/npc_offer_wire.ts`). A raid arriving
+  after the speech, or her silent return, finds the quest offered at once.
+
+Pinned by `tests/smith_heart_aftermath.test.ts`.
+
 ## 8. Loot hook (not wired in phase 1)
 
 Every template in `SMITH_HEART_MOBS` ships `loot: []` on purpose. Phase 2 wires:

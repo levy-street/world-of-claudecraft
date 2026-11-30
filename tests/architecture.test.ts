@@ -1305,6 +1305,18 @@ const RENDER_PURE_CORES = [
   // The final boss's rebuild drawn into its own model.
   'src/render/smith_heart_fx/final_arrival_core.ts',
   'src/render/smith_heart_fx/final_death_core.ts',
+  'src/render/smith_heart_fx/final_death_camera_core.ts',
+  // Its second pass: the cooling skin, the close-up's eyes, the vault tearing
+  // open over the crystal, the last shot's framing round the husk.
+  'src/render/smith_heart_fx/final_death_skin_core.ts',
+  'src/render/smith_heart_fx/final_death_face_core.ts',
+  'src/render/smith_heart_fx/final_death_rent_core.ts',
+  'src/render/smith_heart_fx/final_death_backdrop_core.ts',
+  // The last wide's ridges lighting and going out.
+  'src/render/smith_heart_fx/final_death_ridges_core.ts',
+  'src/render/scripted_cinematic_core.ts',
+  // Who stands in a cinematic's frame (players, pets and the exit kept out).
+  'src/render/cinematic_cast_core.ts',
   // The Hammer Council's deaths, the quarry falling silent.
   'src/render/smith_heart_fx/council_death_core.ts',
   // The Guardian of the Heat's death, the fire going home.
