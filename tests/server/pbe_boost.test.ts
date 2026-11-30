@@ -741,12 +741,27 @@ describe('tank, dual-wield, and shadow kits', () => {
     expect(
       canEquipItemInSlot('shaman', ITEMS[kit.offhand as string], 'offhand', 'enhancement'),
     ).toBe(true);
+    // The pair must be wearable together: only fury's Titan's Grip lets a
+    // two-hander share the hands, so equipping the offhand beside the
+    // mainhand must not bench it.
+    expect(
+      displacedSlotForEquip(
+        ITEMS[kit.offhand as string],
+        'offhand',
+        { mainhand: kit.mainhand },
+        (id) => ITEMS[id],
+        'shaman',
+        'enhancement',
+      ),
+      'enhancement offhand displaces nothing',
+    ).toBeNull();
   });
 
   it('every spec the /dev kit dual-wields is a dual-wield boost role too', () => {
     // The two kit builders must agree on which specs fill both hands. A
     // class that dual-wields with no spec chosen (rogue) gets its second
     // weapon from the spec-less offhand path, so it needs no flag.
+    let checked = 0;
     for (const [cls, roles] of Object.entries(DEV_KIT_ROLES) as [
       PlayerClass,
       readonly DevKitRole[],
@@ -756,8 +771,11 @@ describe('tank, dual-wield, and shadow kits', () => {
         const boostRole = CLASS_ROLES[cls].find((r) => r.id === devRole.spec);
         if (!boostRole) continue;
         expect(boostRole.hands, `${cls}/${devRole.spec} boost role dual-wields`).toBe('dualWield');
+        checked += 1;
       }
     }
+    // Fury and enhancement today; a renamed role must not thin this to zero.
+    expect(checked, 'dual-wield role pairs checked').toBeGreaterThanOrEqual(2);
   });
 
   it('the shadow kit differs from holy: the heroic cloth pool differentiates (tripwire flip)', () => {

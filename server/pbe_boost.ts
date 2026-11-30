@@ -38,6 +38,7 @@ import { ITEM_SETS } from '../src/sim/content/item_sets';
 import { ITEMS } from '../src/sim/data';
 import {
   canDualWield,
+  canDualWieldTwoHand,
   canEquipItem,
   canEquipItemInSlot,
   isShieldItem,
@@ -593,8 +594,14 @@ function fillHands(
   }
   if (role.hands === 'dualWield') {
     // Both hands get the best distinct spec-legal weapons; under Titan's
-    // Grip (fury) canEquipItemInSlot admits two-handers in either hand.
-    const main = weapons.find((w) => reads.canEquipInSlot(cls, w.id, 'mainhand', role.id));
+    // Grip (fury) canEquipItemInSlot admits two-handers in either hand. Any
+    // other dual-wielder (enhancement) needs a ONE-hand mainhand: a
+    // two-hander there is benched the moment the offhand weapon is equipped
+    // (displacedSlotForEquip), the same demotion src/sim/dev_kit.ts makes.
+    const twoHandOk = canDualWieldTwoHand(cls, role.id);
+    const main = weapons.find(
+      (w) => (twoHandOk || !w.twoHand) && reads.canEquipInSlot(cls, w.id, 'mainhand', role.id),
+    );
     const off = weapons.find(
       (w) => w.id !== main?.id && reads.canEquipInSlot(cls, w.id, 'offhand', role.id),
     );
