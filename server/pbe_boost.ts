@@ -38,6 +38,7 @@ import { ITEM_SETS } from '../src/sim/content/item_sets';
 import { ITEMS } from '../src/sim/data';
 import {
   canDualWield,
+  canDualWieldTwoHand,
   canEquipItem,
   canEquipItemInSlot,
   isShieldItem,
@@ -271,7 +272,14 @@ export const CLASS_ROLES: Record<PlayerClass, readonly BoostRole[]> = {
   ],
   shaman: [
     { id: 'elemental', weights: { int: 1, spi: 0.7, sta: 0.5 }, melee: false },
-    { id: 'enhancement', weights: { str: 1, agi: 0.6, sta: 0.5 }, melee: true },
+    // Enhancement dual-wields under its spec (canDualWield), and its swing
+    // cadence advances from both hands, so the kit fills both hands.
+    {
+      id: 'enhancement',
+      weights: { str: 1, agi: 0.6, sta: 0.5 },
+      melee: true,
+      hands: 'dualWield',
+    },
   ],
   mage: [{ id: 'frost', weights: { int: 1, spi: 0.6, sta: 0.4 }, melee: false }],
   warlock: [{ id: 'demonology', weights: { int: 1, sta: 0.6, spi: 0.5 }, melee: false }],
@@ -586,8 +594,14 @@ function fillHands(
   }
   if (role.hands === 'dualWield') {
     // Both hands get the best distinct spec-legal weapons; under Titan's
-    // Grip (fury) canEquipItemInSlot admits two-handers in either hand.
-    const main = weapons.find((w) => reads.canEquipInSlot(cls, w.id, 'mainhand', role.id));
+    // Grip (fury) canEquipItemInSlot admits two-handers in either hand. Any
+    // other dual-wielder (enhancement) needs a ONE-hand mainhand: a
+    // two-hander there is benched the moment the offhand weapon is equipped
+    // (displacedSlotForEquip), the same demotion src/sim/dev_kit.ts makes.
+    const twoHandOk = canDualWieldTwoHand(cls, role.id);
+    const main = weapons.find(
+      (w) => (twoHandOk || !w.twoHand) && reads.canEquipInSlot(cls, w.id, 'mainhand', role.id),
+    );
     const off = weapons.find(
       (w) => w.id !== main?.id && reads.canEquipInSlot(cls, w.id, 'offhand', role.id),
     );
@@ -717,7 +731,9 @@ export const NYTHRAXIS_ATTUNEMENT_QUESTS: readonly string[] = [
 // (Loop of Quiet Springs joins the holy priest and holy paladin rings), and
 // casters now weigh a two-hander against a one-hander plus its offhand so the
 // healer staff's new Crit cannot strip the holy kits' orb and shield.
-export const BOOST_KIT_VERSION = 7;
+// v8: enhancement fills both hands (it dual-wields under its spec), so its
+// bagged kit gains an offhand weapon; the bump re-kits the fleet.
+export const BOOST_KIT_VERSION = 8;
 
 /**
  * Bring one live player up to the current boost kit: level 20, the best

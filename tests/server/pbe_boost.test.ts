@@ -39,6 +39,7 @@ import {
   roleItemScore,
 } from '../../server/pbe_boost';
 import { bagCapacity, bagSlotsOf, stackSizeOf } from '../../src/sim/bags';
+import { DEV_KIT_ROLES, type DevKitRole } from '../../src/sim/content/dev_kit_roles';
 import { HEROIC_ITEMS } from '../../src/sim/content/heroic_loot';
 import { IGNIVAR_DROP_PLACEHOLDER_IDS } from '../../src/sim/content/ignivar_drops';
 import { ITEM_SETS } from '../../src/sim/content/item_sets';
@@ -46,6 +47,7 @@ import { WARFARE_ITEMS } from '../../src/sim/content/pvp_honor';
 import { BUILTIN_WORLD, ITEMS, QUESTS } from '../../src/sim/data';
 import { bestKitBag } from '../../src/sim/dev_kit';
 import {
+  canDualWield,
   canEquipItem,
   canEquipItemInSlot,
   displacedSlotForEquip,
@@ -726,6 +728,54 @@ describe('tank, dual-wield, and shadow kits', () => {
     expect(canEquipItemInSlot('warrior', ITEMS[kit.offhand as string], 'offhand', 'fury')).toBe(
       true,
     );
+  });
+
+  it('the shaman enhancement kit fills both hands with distinct spec-legal weapons', () => {
+    // Enhancement dual-wields (canDualWield grants it under the spec, and its
+    // swing cadence advances from both hands), so a kit with an empty or
+    // non-weapon offhand would never exercise its real rotation.
+    const kit = bisKitForRole('shaman', roleOf('shaman', 'enhancement'));
+    expect(ITEMS[kit.mainhand as string].kind).toBe('weapon');
+    expect(ITEMS[kit.offhand as string]?.kind).toBe('weapon');
+    expect(kit.mainhand).not.toBe(kit.offhand);
+    expect(
+      canEquipItemInSlot('shaman', ITEMS[kit.offhand as string], 'offhand', 'enhancement'),
+    ).toBe(true);
+    // The pair must be wearable together: only fury's Titan's Grip lets a
+    // two-hander share the hands, so equipping the offhand beside the
+    // mainhand must not bench it.
+    expect(
+      displacedSlotForEquip(
+        ITEMS[kit.offhand as string],
+        'offhand',
+        { mainhand: kit.mainhand },
+        (id) => ITEMS[id],
+        'shaman',
+        'enhancement',
+      ),
+      'enhancement offhand displaces nothing',
+    ).toBeNull();
+  });
+
+  it('every spec the /dev kit dual-wields is a dual-wield boost role too', () => {
+    // The two kit builders must agree on which specs fill both hands. A
+    // class that dual-wields with no spec chosen (rogue) gets its second
+    // weapon from the spec-less offhand path, so it needs no flag.
+    let checked = 0;
+    for (const [cls, roles] of Object.entries(DEV_KIT_ROLES) as [
+      PlayerClass,
+      readonly DevKitRole[],
+    ][]) {
+      for (const devRole of roles) {
+        if (devRole.hands !== 'dualWield' || canDualWield(cls, null)) continue;
+        const boostRole = CLASS_ROLES[cls].find((r) => r.id === devRole.spec);
+        if (!boostRole) continue;
+        expect(boostRole.hands, `${cls}/${devRole.spec} boost role dual-wields`).toBe('dualWield');
+        checked += 1;
+      }
+    }
+    // Fury and enhancement today; a renamed role must not thin this to zero.
+    expect(checked, 'dual-wield role pairs checked').toBeGreaterThanOrEqual(2);
   });
 
   it('the shadow kit differs from holy: the heroic cloth pool differentiates (tripwire flip)', () => {
