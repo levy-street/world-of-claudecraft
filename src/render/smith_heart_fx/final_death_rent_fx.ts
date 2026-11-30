@@ -75,8 +75,8 @@ const SHAFT = { foot: 8, top: 22 } as const;
 const SHAFT_ON_HUSK = { foot: 3.6, top: 14 } as const;
 const HAZE = { foot: 17, top: 34 } as const;
 /** The column over the final wide: broad and soft round the husk. */
-const SHAFT_WIDE = { foot: 7, top: 26 } as const;
-const HAZE_WIDE = { foot: 15, top: 42 } as const;
+const SHAFT_WIDE = { foot: 6, top: 20 } as const;
+const HAZE_WIDE = { foot: 12, top: 28 } as const;
 
 /** A broken block of unit size: a coarse icosahedron, each corner pushed
  *  in or out (the same in every face it shares, so its facets stay whole
@@ -331,7 +331,7 @@ export class FinalDeathRentFx {
       this.hazeMat.uniforms.uTop.value = HAZE.top + (HAZE_WIDE.top - HAZE.top) * w;
       // Its haze thins as it settles on the husk (a clean ray, never a
       // wash) and fills the wide column again over the final wide.
-      this.hazeMat.uniforms.uAlpha.value = 0.1 * L.shaft * (1 - 0.75 * nk + 0.4 * w);
+      this.hazeMat.uniforms.uAlpha.value = 0.1 * L.shaft * (1 - 0.75 * nk + 0.15 * w);
     }
     this.paintChunks(t, c, dt);
     this.rain(t, prev, c, L, dt);

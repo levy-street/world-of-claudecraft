@@ -565,3 +565,12 @@ describe("the sky's flare", () => {
     expect(deathSkyFlareLen()).toBeGreaterThan(0.2);
   });
 });
+
+describe('the cold ash', () => {
+  it('keeps a floor in proportion to the stone, so a face turned from every light reads as stone', () => {
+    // The kneel turns the right foot's sole (one broad flat face) to a
+    // camera behind the body: with no light on it, it read as a black slab.
+    const src = readFileSync('src/render/smith_heart_fx/final_death_ash_shader.ts', 'utf8');
+    expect(src).toContain('diffuseColor.rgb * (0.12 * uFinalAshMix)');
+  });
+});

@@ -165,6 +165,11 @@ export interface DeathCameraShot {
  *  across the floor): over the platform (its rim at 60 yd), never out among
  *  the boulders and cliffs round the chasm's edge, wherever the body fell. */
 export const DEATH_CAMERA_AIR = 58;
+/** A camera this high (yards over the floor) clears the rim's boulders and
+ *  cliffs, so it may stand out to `DEATH_CAMERA_AIR_HIGH` (the final wide
+ *  over a body fallen toward the rim). */
+export const DEATH_HIGH_Y = 30;
+export const DEATH_CAMERA_AIR_HIGH = 86;
 
 /** The framings, in the body's drawn heights (`S`) where they scale with it
  *  and in yards where they are the room's (the veins, the breach's far
@@ -233,7 +238,7 @@ const HOLE_R = 12;
  *  (the share of the body's distance off the centre the hollow lies beyond
  *  it), on a longer lens so the husk, not the hollow, holds the frame. */
 const WIDE_HOLE_BEHIND = 0.75;
-const WIDE_OFF_FOV = 54;
+const WIDE_OFF_FOV = 52;
 
 /** The final wide's lens: its own over the centre, a longer one for a body
  *  fallen off it (the hollow beyond it kept small). */
@@ -474,8 +479,11 @@ function inAir(out: DeathCameraShot, center: P3): void {
   const dx = out.px - center.x;
   const dz = out.pz - center.z;
   const r = Math.hypot(dx, dz);
-  if (r <= DEATH_CAMERA_AIR) return;
-  const k = DEATH_CAMERA_AIR / r;
+  // High over the chasm (the final wide) it clears the boulders and cliffs
+  // round the rim: it may stand further out.
+  const air = out.py >= DEATH_HIGH_Y ? DEATH_CAMERA_AIR_HIGH : DEATH_CAMERA_AIR;
+  if (r <= air) return;
+  const k = air / r;
   out.px = center.x + dx * k;
   out.pz = center.z + dz * k;
 }
@@ -509,7 +517,7 @@ export function deathFade(t: number): number {
 /** The chase camera's yaw as the scene cuts back (null before the cut): set
  *  behind the viewer, looking past them at the husk, so the camera opens
  *  clear of the body however close they stood. */
-export function deathReturnYaw(t: number, viewer: P3, foot: P3): number | null {
+export function deathReturnYaw(t: number, viewer: P3, foot: P3, center?: P3): number | null {
   if (t < DEATH_FADE.cut || t >= DEATH_END) return null;
   const dx = foot.x - viewer.x;
   const dz = foot.z - viewer.z;
@@ -518,12 +526,30 @@ export function deathReturnYaw(t: number, viewer: P3, foot: P3): number | null {
   // frame's middle at mid distance, the room open beside it.
   // The chase camera sits at the viewer minus its yaw's heading (the yaw
   // is where it looks): looking toward the husk puts it behind the viewer.
-  return Math.atan2(dx, dz) + DEATH_RETURN_SIDE;
+  const to = Math.atan2(dx, dz);
+  if (!center || Math.hypot(foot.x - center.x, foot.z - center.z) < HOLE_R)
+    return to + DEATH_RETURN_SIDE;
+  // A body fallen off the centre: the side that keeps the heart's hollow
+  // furthest off the view (never looking across it at the husk).
+  const hole = Math.atan2(center.x - viewer.x, center.z - viewer.z);
+  let best = to + DEATH_RETURN_SIDE;
+  let bestOff = -1;
+  for (const side of DEATH_RETURN_SIDES) {
+    const off = Math.abs(angleDelta(to + side, hole));
+    if (off > bestOff + 1e-6) {
+      bestOff = off;
+      best = to + side;
+    }
+  }
+  return best;
 }
 
 /** How far (radians) the chase camera swings off straight behind the viewer
  *  as the scene cuts back. */
 export const DEATH_RETURN_SIDE = 0.5;
+/** The sides the hand-back may take (radians off looking straight at the
+ *  husk): the husk stays in the chase view, off its middle. */
+export const DEATH_RETURN_SIDES: readonly number[] = [0.5, -0.5, 0.75, -0.75];
 
 /** The breach shots' heading (the breach's own, `br`), swung to the first of
  *  `DEATH_ROOT_SWINGS` (and, failing all, pulled in to `DEATH_BREACH_REACH`)
@@ -631,11 +657,11 @@ export const DEATH_RAY_REACH: readonly number[] = [1, 0.85, 0.7, 0.55];
  *  look-alikes too, else the one keeping them furthest out. */
 export function rayFrame(c: DeathCameraInput, br: number, S: number): { h: number; reach: number } {
   const k = DEATH_FRAMES.ray;
-  let best = { h: br + k.across, reach: 1 };
-  let bestRoots = Number.NEGATIVE_INFINITY;
-  for (const reach of DEATH_RAY_REACH) {
-    let rootsOnly = Number.NaN;
-    let rootsOnlyAvoid = Number.NEGATIVE_INFINITY;
+  const half = Math.atan(Math.tan(((k.fov / 2) * Math.PI) / 180) * (16 / 9));
+  // Every candidate scored once: its roots (and altars), its doorway
+  // look-alikes, and what is drawn behind it of the heat quarter.
+  const cands: { h: number; reach: number; roots: number; avoid: number; heat: number }[] = [];
+  for (const reach of DEATH_RAY_REACH)
     for (const side of [-1, 1])
       for (const sw of DEATH_ROOT_SWINGS) {
         const rel = side * k.across + sw;
@@ -646,21 +672,41 @@ export function rayFrame(c: DeathCameraInput, br: number, S: number): { h: numbe
         inAir(_probe, c.center);
         aim(_probe, c.chest.x, c.foot.y + k.aim * S, c.chest.z, k.fov);
         const sc = frameClear(_probe, c, S, k.fov);
-        sc.roots = Math.min(sc.roots, altarGap(_probe, c));
-        if (sc.roots >= 0 && sc.avoid >= 0) return setRay(h, reach);
-        if (sc.roots >= 0 && sc.avoid > rootsOnlyAvoid) {
-          rootsOnlyAvoid = sc.avoid;
-          rootsOnly = h;
-        }
-        if (sc.roots > bestRoots) {
-          bestRoots = sc.roots;
-          best = { h, reach };
-        }
+        const look = Math.atan2(_probe.tx - _probe.px, _probe.tz - _probe.pz);
+        let heat = Number.POSITIVE_INFINITY;
+        for (const p of c.breachAvoid ?? [])
+          heat = Math.min(heat, lookalikeGap(p, _probe, look, half));
+        cands.push({
+          h,
+          reach,
+          roots: Math.min(sc.roots, altarGap(_probe, c)),
+          avoid: Math.min(sc.avoid, heat),
+          heat,
+        });
       }
-    if (!Number.isNaN(rootsOnly)) return setRay(rootsOnly, reach);
+  // Clear of everything; else a root no nearer the husk's side than its
+  // margin allows, clear of everything else; else clean ground behind it
+  // (ice or plain rock, never the heat quarter's lava, its fall or its
+  // carved landmark; the exit is shut while the scene plays) with the
+  // look-alikes as far out as it can; else the best root clearance.
+  const tiers: ((x: (typeof cands)[number]) => boolean)[] = [
+    (x) => x.roots >= 0 && x.avoid >= 0,
+    (x) => x.roots >= RAY_ROOT_SOFT && x.avoid >= 0,
+  ];
+  for (const ok of tiers) {
+    const hit = cands.find(ok);
+    if (hit) return setRay(hit.h, hit.reach);
   }
-  return setRay(best.h, best.reach);
+  let pick: (typeof cands)[number] | null = null;
+  for (const x of cands)
+    if (x.roots >= RAY_ROOT_SOFT && x.heat >= 0 && (!pick || x.avoid > pick.avoid)) pick = x;
+  if (!pick) for (const x of cands) if (!pick || x.roots > pick.roots) pick = x;
+  return pick ? setRay(pick.h, pick.reach) : setRay(br + k.across, 1);
 }
+
+/** How far into a root's margin (radians, ROOT_MARGIN) the ray may stand
+ *  for a clean ground behind the husk: its silhouette still clear. */
+const RAY_ROOT_SOFT = -0.07;
 
 const _ray = { h: 0, reach: 1 };
 function setRay(h: number, reach: number): { h: number; reach: number } {
@@ -703,7 +749,12 @@ const EMBER_TURNS: readonly number[] = [0.32];
  *  lens, the far altars round the husk), swung clear of the roots. */
 export function wideHeading(c: DeathCameraInput, br: number, S: number): number {
   const k = DEATH_FRAMES.rise;
-  return pickHeading(c, br + Math.PI, DEATH_ROOT_SWINGS, (h) => {
+  const off = Math.hypot(c.foot.x - c.center.x, c.foot.z - c.center.z);
+  // Over the centre: opposite the breach. Off it: take 1's framing turned
+  // to stand out past the body, the heart's hollow behind it.
+  const base =
+    off < HOLE_R ? br + Math.PI : Math.atan2(c.foot.x - c.center.x, c.foot.z - c.center.z);
+  return pickHeading(c, base, DEATH_ROOT_SWINGS, (h) => {
     polar(_probe, c.foot, h, k.end.dist, k.end.up);
     inAir(_probe, c.center);
     aim(_probe, c.foot.x, c.foot.y + k.end.aim, c.foot.z, wideFov(c));

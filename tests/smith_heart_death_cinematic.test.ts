@@ -62,6 +62,7 @@ import {
   breachClear,
   DEATH_BARS_IN,
   DEATH_CAMERA_AIR,
+  DEATH_RETURN_SIDE,
   DEATH_SHOTS,
   type DeathCameraInput,
   type DeathCameraShot,
@@ -570,7 +571,23 @@ describe("the camera's shots", () => {
           const look = Math.atan2(s.tx - s.px, s.tz - s.pz);
           const half = Math.atan(Math.tan(((s.fov / 2) * Math.PI) / 180) * (16 / 9));
           const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look);
-          expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(0);
+          // The ray may spend most of its margin for a clean ground behind
+          // the husk (ice or plain rock); the silhouettes never touch.
+          expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(
+            t >= DEATH_RETURN ? -0.07 : 0,
+          );
+          // The ray's ground is ice or plain rock: never the lava fall
+          // filling it (where the roots leave no other side, its very edge
+          // may stand at the frame's side).
+          if (t >= DEATH_RETURN) {
+            const p = heat[1];
+            const off = Math.abs(
+              ((((Math.atan2(p.x - s.px, p.z - s.pz) - look) % (2 * Math.PI)) + 3 * Math.PI) %
+                (2 * Math.PI)) -
+                Math.PI,
+            );
+            expect(off - half, `lava fall behind the ray at ${ox},${oz}`).toBeGreaterThan(-0.15);
+          }
           // The low ray never stands in an altar's statue or its ice.
           if (t >= DEATH_RETURN)
             for (const a of c.altars ?? [])
@@ -684,6 +701,23 @@ describe("the camera's shots", () => {
       Math.hypot(viewer.x - foot.x, viewer.z - foot.z) + 13,
     );
     expect(deathReturnYaw(DEATH_END + 0.1, viewer, foot)).toBeNull();
+  });
+
+  it("hands back with the heart's hollow off to the side for a body fallen off the centre", () => {
+    // The off-centre take: the viewer by the hollow, the husk out east of it.
+    const center = { x: 0, y: 0, z: 0 };
+    const viewer = { x: -23, y: 0, z: -23 };
+    const foot = { x: 24, y: 0, z: -16 };
+    const yaw = deathReturnYaw(DEATH_FADE.cut + 0.01, viewer, foot, center) ?? Number.NaN;
+    const off = (a: number, b: number) =>
+      Math.abs(((((a - b) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+    // The husk still in the view, off its middle; the hollow further off it
+    // than the plain side would have put it.
+    const toHusk = Math.atan2(foot.x - viewer.x, foot.z - viewer.z);
+    const toHole = Math.atan2(center.x - viewer.x, center.z - viewer.z);
+    expect(off(yaw, toHusk)).toBeLessThanOrEqual(0.76);
+    expect(off(yaw, toHole)).toBeGreaterThan(off(toHusk + DEATH_RETURN_SIDE, toHole));
+    expect(off(yaw, toHole)).toBeGreaterThan(1);
   });
   it("subtitles each line for its clip's length on its beat", () => {
     expect(deathSubtitle(DEATH_VOICE[0].at - 0.5).key).toBeNull();

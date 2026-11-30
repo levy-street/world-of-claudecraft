@@ -114,7 +114,7 @@ export class FinalDeathCinematic {
     f.weight = s.weight;
     f.bars = s.bars;
     f.fade = deathFade(t);
-    f.returnYaw = deathReturnYaw(t, this.input.viewer, this.input.foot);
+    f.returnYaw = deathReturnYaw(t, this.input.viewer, this.input.foot, this.input.center);
     const sub = deathSubtitle(t);
     f.subtitle = sub.key;
     f.subtitleAlpha = sub.alpha;
