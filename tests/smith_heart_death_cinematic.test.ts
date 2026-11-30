@@ -52,7 +52,10 @@ import {
 import { clearHeartArrivalLightForTest } from '../src/render/smith_heart/heart_arrival_light_core';
 import { clearHeartFinalMemoryForTest } from '../src/render/smith_heart/heart_final_core';
 import { FinalFx } from '../src/render/smith_heart_fx';
-import { heartBackdrop } from '../src/render/smith_heart_fx/final_death_backdrop_core';
+import {
+  heartBackdrop,
+  heartLookalikes,
+} from '../src/render/smith_heart_fx/final_death_backdrop_core';
 import {
   breachClear,
   DEATH_BARS_IN,
@@ -323,7 +326,8 @@ describe("the camera's shots", () => {
     expect(call1.fov).toBeLessThan(call0.fov);
     // The ember: close on the hollow chest, on a long lens.
     const em = c(DEATH_EMBER.on + 0.5);
-    expect(Math.hypot(em.tx - 100, em.ty - 18, em.tz - 200)).toBeLessThan(0.01);
+    expect(Math.hypot(em.tx - 100, em.tz - 200)).toBeLessThan(0.01);
+    expect(em.ty).toBeGreaterThan(18);
     expect(dist(em, input(0).chest)).toBeLessThan(14 * 1.4);
     // The rise: pulled back and climbing, clearly moving, through the fade.
     const r0 = c(DEATH_RISE + 0.1);
@@ -365,6 +369,9 @@ describe("the camera's shots", () => {
       center: { x: 0, y: 0, z: 0 },
       viewer: { x: -33, y: 0, z: -33 },
       portal: { x: 20, y: 0, z: 20 },
+      // The room as final_fx.ts hands it (the room's centre at the origin).
+      backdrop: heartBackdrop(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
+      avoid: heartLookalikes(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       calm,
     });
     /** Where `p` lands in the letterboxed 16:9 frame (|x| <= 1 and
@@ -454,24 +461,62 @@ describe("the camera's shots", () => {
       }
     });
 
-    it('never shows the exit portal in the ending, and the renderer hides it throughout', () => {
-      const gate = [
+    it('never frames a doorway look-alike where the camera can help it, and the renderer hides the exit throughout', () => {
+      // The exit (the boss's and the room's funnel), the way back, the bridge
+      // gate, the lava fall: out of the frame's sides in the ray (the ember's
+      // near-front view has them behind the husk's own body). The breach shots look across the room at the vault from its far
+      // side, and the exit stands a few strides off the husk on that line:
+      // no framing that keeps the husk and the breach can leave it out.
+      const doors = [
         { x: 20, y: 0, z: 20 },
-        { x: 20, y: 8, z: 20 },
-        { x: 20, y: 30, z: 20 },
+        ...heartLookalikes(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       ];
-      // The rise opens off the shoulder on the exit's side, the way out
-      // behind the lens; once it climbs wide over the whole platform no
-      // framing can leave a spot on it out.
-      for (const t of times(DEATH_RISE + 0.05, DEATH_RISE + 1.2)) {
-        const s = deathCamera(room(t));
-        for (const p of gate) expect(inFrame(s, p), `exit at ${t.toFixed(1)}`).toBe(false);
-      }
-      // Wherever a shot's geometry cannot promise it (the call, the ray, the
-      // ember, the wide rise), the exit is never drawn while the scene
-      // plays: the entity is hidden and the room keeps its funnel, its beam
-      // and its return portal shut (tests/cinematic_cast.test.ts).
+      const sideways = (s: DeathCameraShot, p: { x: number; z: number }) => {
+        const look = Math.atan2(s.tx - s.px, s.tz - s.pz);
+        const off = Math.abs(
+          ((((Math.atan2(p.x - s.px, p.z - s.pz) - look) % (2 * Math.PI)) + 3 * Math.PI) %
+            (2 * Math.PI)) -
+            Math.PI,
+        );
+        const half = Math.atan(Math.tan(((s.fov / 2) * Math.PI) / 180) * (16 / 9));
+        return off - half;
+      };
+      for (const shot of ['ray'])
+        for (const t of times(...span(shot))) {
+          const s = { ...deathCamera(room(t)) };
+          for (const p of doors)
+            expect(sideways(s, p), `${shot} frames a door at ${t.toFixed(1)}`).toBeGreaterThan(0);
+        }
+      // Where no framing can leave it out (the breach shots, the wide over the
+      // whole platform),
+      // the exit is never drawn while the scene plays: the entity is hidden
+      // and the room keeps its funnel, its beam and its way back shut
+      // (tests/cinematic_cast.test.ts).
       expect(cinematicHidesEntity({ kind: 'object', templateId: 'dungeon_exit' })).toBe(true);
+    });
+
+    it('ends on a held, level, grand wide: the husk central, the far altars in frame', () => {
+      const end = { ...deathCamera(room(DEATH_FADE.out)) };
+      const hold = { ...deathCamera(room(DEATH_FADE.out - 1.4)) };
+      // Held: barely moving over its last second and a half before the fade.
+      expect(Math.hypot(end.px - hold.px, end.py - hold.py, end.pz - hold.pz)).toBeLessThan(3);
+      // A level horizon: the aim is pitched down, never rolled (the camera's
+      // up is the world's), and not steeply (no top-down floor pattern).
+      const pitch = Math.atan2(end.py - end.ty, Math.hypot(end.tx - end.px, end.tz - end.pz));
+      expect(pitch).toBeGreaterThan(0.2);
+      expect(pitch).toBeLessThan(0.75);
+      // The husk on the frame's middle third, whole.
+      const q = project(end, foot);
+      expect(Math.abs(q?.x ?? 9)).toBeLessThan(0.34);
+      expect(inFrame(end, crown)).toBe(true);
+      // The altars round the platform: at least three legible in the frame.
+      const altars = [
+        { x: 54, y: 4, z: 0 },
+        { x: -54, y: 4, z: 0 },
+        { x: 0, y: 4, z: 54 },
+        { x: 0, y: 4, z: -54 },
+      ];
+      expect(altars.filter((a) => inFrame(end, a)).length).toBeGreaterThanOrEqual(3);
     });
 
     it('keeps the ending on its subject: the ray on the husk, the ember centred', () => {
@@ -481,10 +526,13 @@ describe("the camera's shots", () => {
         expect(inFrame(s, foot), `feet at ${t.toFixed(1)}`).toBe(true);
       }
       for (const t of times(...span('ember'))) {
-        const q = project(deathCamera(room(t)), chest);
+        const s = deathCamera(room(t));
+        const q = project(s, chest);
         expect(q).not.toBeNull();
+        // The hollow chest on the frame's middle line, the lower face over it.
         expect(Math.abs(q?.x ?? 9)).toBeLessThan(0.05);
-        expect(Math.abs(q?.y ?? 9)).toBeLessThan(0.05);
+        expect(Math.abs(q?.y ?? 9)).toBeLessThan(0.5);
+        expect(inFrame(s, head), `face at ${t.toFixed(1)}`).toBe(true);
       }
     });
 
@@ -511,10 +559,10 @@ describe("the camera's shots", () => {
         const c = at(HEART_ROOM.x + ox, HEART_ROOM.z + oz);
         for (const t of [18.8, 19.5, 20.4, DEATH_RETURN + 0.05]) {
           const s = deathCamera({ ...c, t });
-          const m = rootMargin(s.px, s.pz, c.foot, roots, S);
-          // Clear of the silhouette (the margin built into rootMargin keeps a
-          // gap; a body at the very rim may use part of it, never all).
-          expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(-0.04);
+          const look = Math.atan2(s.tx - s.px, s.tz - s.pz);
+          const half = Math.atan(Math.tan(((s.fov / 2) * Math.PI) / 180) * (16 / 9));
+          const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look);
+          expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(0);
         }
         const br = Math.atan2(c.rent.x - c.foot.x, c.rent.z - c.foot.z);
         expect(Number.isFinite(breachClear(c, br))).toBe(true);

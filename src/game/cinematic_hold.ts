@@ -95,7 +95,16 @@ export interface CinematicHoldInput {
   setAutorun(on: boolean): void;
   clearClickMove(): void;
   camYaw: number;
+  camDist: number;
+  camPitch: number;
+  zoomMax: number;
 }
+
+/** The chase camera's pull-back and pitch as a scene hands back (yards,
+ *  radians): far enough that the scene's subject sits at mid distance in the
+ *  room, not filling the view, however close the player stood. */
+export const CINEMATIC_RETURN_DIST = 24;
+export const CINEMATIC_RETURN_PITCH = 0.42;
 
 /** The hold's deps over the page and the player's input (main.ts wires it):
  *  a scene drops autorun and click-to-move as it opens, and turns the chase
@@ -117,6 +126,8 @@ export function cinematicHoldDeps(
     touch: () => doc.body.classList.contains('mobile-touch'),
     faceCamera: (yaw) => {
       input.camYaw = yaw;
+      input.camDist = Math.max(input.camDist, Math.min(input.zoomMax, CINEMATIC_RETURN_DIST));
+      input.camPitch = Math.max(input.camPitch, CINEMATIC_RETURN_PITCH);
     },
   };
 }

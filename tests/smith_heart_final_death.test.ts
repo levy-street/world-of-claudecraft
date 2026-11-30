@@ -21,6 +21,7 @@
 //     look, a replay over the corpse plays it again; the low tier sheds only
 //     its named doubles.
 
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SFX_FIXED_CATALOG_KEYS } from '../src/game/sfx_manifest.generated';
@@ -491,7 +492,11 @@ describe('the last ray (the ending after the crystal leaves)', () => {
   it('swings the sky light from the crystal onto the husk once the crystal is gone', () => {
     expect(deathShaftOnHusk(DEATH_GONE - 0.1)).toBe(0);
     expect(deathShaftOnHusk(DEATH_GONE + 1.2)).toBe(1);
-    expect(deathShaftGlow(DEATH_RETURN + 1)).toBeGreaterThan(deathShaftGlow(DEATH_GONE - 0.1));
+    // Dimmed off the husk's front while the camera is close on the ember,
+    // whole again for the ray and the wide.
+    expect(deathShaftGlow(DEATH_EMBER.on + 0.3)).toBeLessThan(0.3);
+    expect(deathShaftGlow(DEATH_RETURN + 0.5)).toBeCloseTo(1, 5);
+    expect(deathShaftGlow(DEATH_RISE + 1.5)).toBeCloseTo(1, 5);
     // The breach stays open (and its light falling) until the fade.
     expect(DEATH_RENT.close).toBeGreaterThanOrEqual(DEATH_FADE.out);
     expect(DEATH_RENT.gone).toBeLessThanOrEqual(DEATH_END);
@@ -535,5 +540,20 @@ describe('the last ray (the ending after the crystal leaves)', () => {
     // It strikes during the rise, before the fade.
     expect(DEATH_CROWN_LAND).toBeGreaterThan(DEATH_RISE);
     expect(DEATH_CROWN_LAND).toBeLessThan(DEATH_FADE.out);
+  });
+});
+
+describe('the veins going out', () => {
+  it('burst off each altar as a column of its colour, never a thin ground ring', () => {
+    // From high over the room a thin ring round an altar's statue read as a
+    // target marker round a figure: the altar's last light is a flash and a
+    // column of its colour only.
+    const src = readFileSync('src/render/smith_heart_fx/final_death_fx.ts', 'utf8');
+    const from = src.indexOf("// Each vein's last light");
+    const to = src.indexOf('// The cooling stone cracks', from);
+    expect(from).toBeGreaterThan(-1);
+    const block = src.slice(from, to);
+    expect(block).not.toContain('shockRing');
+    expect(block).toContain('h.flash(x, y + 12, z');
   });
 });

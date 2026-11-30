@@ -19,7 +19,15 @@
 //
 // Node-only (RENDER_PURE_CORES): no three.js, no DOM, deterministic.
 
-import { DEATH_FADE, DEATH_FLIGHT, DEATH_GONE, DEATH_LAUNCH, DEATH_TEAR } from './final_death_core';
+import {
+  DEATH_EMBER_SHOT,
+  DEATH_FADE,
+  DEATH_FLIGHT,
+  DEATH_GONE,
+  DEATH_LAUNCH,
+  DEATH_RISE,
+  DEATH_TEAR,
+} from './final_death_core';
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (v: number) => {
@@ -46,10 +54,13 @@ export function deathShaftOnHusk(t: number): number {
   return smooth((t - DEATH_GONE) / 1.2);
 }
 
-/** The shaft's strength over the last ray (a share above its launch level):
- *  the light gathering on the husk as the scene's last beat. */
+/** The shaft's strength over the last ray (a share of its launch level):
+ *  a clean ray on the husk, dimmed off its front while the camera is close
+ *  on the chest (the ember is the brightest thing there). */
 export function deathShaftGlow(t: number): number {
-  return 1 + 0.8 * deathShaftOnHusk(t);
+  const close =
+    smooth((t - (DEATH_EMBER_SHOT - 0.05)) / 0.1) * (1 - smooth((t - DEATH_RISE) / 0.8));
+  return 1 - 0.85 * close;
 }
 
 /** How high over the crystal's hover point the vault hangs (yards); it sits

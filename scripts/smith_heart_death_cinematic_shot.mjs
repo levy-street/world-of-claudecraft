@@ -305,6 +305,23 @@ try {
   const rest = t0 * 1000 + SECONDS * 1000 - Date.now();
   if (rest > 0) await sleep(rest);
   if (VIDEO) await cdp.send('Page.stopScreencast');
+  // The chase camera the scene handed back to: how far from the husk.
+  const back = await page.evaluate(() => {
+    const g = window.__game;
+    const cam = g.renderer.camera.position;
+    const boss = [...g.world.entities.values()].find(
+      (e) => e.templateId === 'heart_masterless_strength',
+    );
+    const p = g.world.player;
+    return boss
+      ? {
+          camToHusk: Math.hypot(cam.x - boss.pos.x, cam.z - boss.pos.z),
+          viewerToHusk: Math.hypot(p.pos.x - boss.pos.x, p.pos.z - boss.pos.z),
+          camHeight: cam.y - boss.pos.y,
+        }
+      : null;
+  });
+  console.log('RETURNCAM', JSON.stringify(back));
   const recs = AUDIO ? await page.evaluate(() => window.__stopRec()) : [];
   const recFiles = recs
     .map((b64, i) => {

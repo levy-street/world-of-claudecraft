@@ -130,8 +130,12 @@ export interface DeathCameraInput {
   viewer: P3;
   portal: P3;
   /** The room's tall backdrop columns (the Heart's roots, world, on the
-   *  floor): the last shot keeps them from standing behind the husk. */
+   *  floor): the breach shots and the ray keep them off the husk. */
   backdrop?: readonly P3[];
+  /** What must never read in a frame though the room may draw it: the exit
+   *  and the way back (shut while the scene plays anyway), the bridge's lit
+   *  gate, the heat quarter's lava fall (a lit doorway at a glance). */
+  avoid?: readonly P3[];
   /** Reduced motion: every shot held still. */
   calm: boolean;
 }
@@ -182,31 +186,36 @@ export const DEATH_FRAMES = {
     glide: 1.1,
   },
   /** The last ray: across the shaft, low, the light falling on the husk. */
-  ray: { across: 1.45, push: [2.0, 1.8], up: 0.3, aim: 0.6, fov: 58 },
-  /** The hollow chest, close, where the last ember dies. */
-  ember: { push: [0.95, 0.82], turn: 0.3, lift: 0.04, fov: 34 },
-  /** The pull-back and rise: from the husk's shoulder up over the room,
-   *  turning a little as it climbs (shares of the drawn height). */
+  ray: { across: 1.45, push: [2.0, 1.9], up: 0.25, aim: 0.5, fov: 40 },
+  /** The hollow chest and the lower face, a tight medium shot. */
+  ember: { push: [1.3, 1.18], turn: 0.32, lift: 0.1, aimUp: 0.09, fov: 30 },
+  /** The pull-back and rise into the final wide: from the husk's shoulder
+   *  (shares of the drawn height), over `travel` seconds, to the wide (in
+   *  the room's yards) that holds until the fade. */
   rise: {
-    dist: [1.15, 2.9],
-    up: [0.42, 3.0],
-    aim: [0.5, 0.12],
-    fov: [46, 54],
-    swing: [0.35, 0],
+    travel: 2.1,
+    start: { dist: 1.15, up: 0.42, aim: 0.5, fov: 46, swing: 0.75 },
+    end: { dist: 58, up: 34, aim: 4, fov: 70 },
   },
 } as const;
 
 /** The headings the breach shots may swing to (radians off their plan):
  *  the first clear of the Heart's roots wins (fixed, so the same death
  *  always frames the same way). */
-export const DEATH_ROOT_SWINGS: readonly number[] = [
-  0, -0.2, 0.2, -0.4, 0.4, -0.6, 0.6, -0.8, 0.8, -1.0, 1.0, -1.2, 1.2, -1.4, 1.4,
-];
+export const DEATH_ROOT_SWINGS: readonly number[] = (() => {
+  const out = [0];
+  for (let k = 1; k <= 20; k++) out.push(-0.1 * k, 0.1 * k);
+  return out;
+})();
 /** A root's drawn radius (yards), the husk's half-width (a share of its
  *  height) and the margin kept between their silhouettes (radians). */
 const ROOT_R = 13;
 const HUSK_HALF = 0.3;
 const ROOT_MARGIN = 0.08;
+/** A doorway look-alike's drawn half-width (yards) and the margin it keeps
+ *  outside the frame's sides (radians). */
+const AVOID_R = 7;
+const AVOID_MARGIN = 0.04;
 /** The ray keeps this far (radians) off the body's front. */
 const RAY_FRONT = 1.2;
 
@@ -340,36 +349,36 @@ export function deathCamera(
       break;
     }
     case 'ember': {
-      // Close on the hollow chest (the rig's own Chest socket), from in front
-      // and turned away from the breach (out of the shaft's haze), the last
-      // ember in the middle of the frame.
+      // A tight medium shot of the hollow chest (the rig's own Chest socket)
+      // and the lower face over it, turned out of the breach's light: the
+      // last ember the brightest thing in the frame.
       const k = DEATH_FRAMES.ember;
       const H = c.chest;
-      const away = angleDelta(br, f) >= 0 ? 1 : -1;
-      polar(out, H, f + away * k.turn, lerp(k.push[0], k.push[1], m) * S, k.lift * S);
-      aim(out, H.x, H.y, H.z, k.fov);
+      const turn = emberSide(c, br, S);
+      polar(out, H, f + turn, lerp(k.push[0], k.push[1], m) * S, k.lift * S);
+      aim(out, H.x, H.y + k.aimUp * S, H.z, k.fov);
       break;
     }
     case 'rise': {
-      // Pulled back and up off its shoulder (from the exit's side, the way
-      // out always behind the lens), turning as it climbs, until the husk
-      // kneels alone under the light in the vast dark room. It keeps
-      // climbing under the fade to black.
+      // Pulled back and up off its shoulder into the final wide: from across
+      // the room from the breach, its light falling toward the lens onto the
+      // husk alone at the heart of the dark platform, the dead altars round
+      // it. It arrives, holds, and the fade comes down over the hold.
       const k = DEATH_FRAMES.rise;
-      const r = c.calm ? 0.5 : smooth((t - DEATH_RISE) / (DEATH_FADE.cut - DEATH_RISE));
-      const dx = c.portal.x - F.x;
-      const dz = c.portal.z - F.z;
-      const toward = dx * dx + dz * dz > 1 ? Math.atan2(dx, dz) : f + Math.PI;
-      // Always on the exit's side (within `swing` of it), turning back toward
-      // it as it climbs: the way out stays behind and under the lens.
-      const a = toward + lerp(k.swing[0], k.swing[1], r);
-      polar(out, F, a, lerp(k.dist[0], k.dist[1], r) * S, lerp(k.up[0], k.up[1], r) * S);
+      const r = c.calm ? 1 : smooth((t - DEATH_RISE) / k.travel);
+      const hold = c.calm
+        ? 0
+        : clamp01((t - DEATH_RISE - k.travel) / (DEATH_FADE.cut - DEATH_RISE - k.travel));
+      const hw = wideHeading(c, br, S);
+      const a = hw + lerp(k.start.swing, 0, r);
+      const dist = lerp(k.start.dist * S, k.end.dist, r) * (1 - 0.03 * hold);
+      polar(out, F, a, dist, lerp(k.start.up * S, k.end.up, r));
       aim(
         out,
         lerp(c.chest.x, F.x, r),
-        F.y + lerp(k.aim[0], k.aim[1], r) * S,
+        F.y + lerp(k.start.aim * S, k.end.aim, r),
         lerp(c.chest.z, F.z, r),
-        lerp(k.fov[0], k.fov[1], r),
+        lerp(k.start.fov, k.end.fov, r),
       );
       break;
     }
@@ -475,89 +484,209 @@ export function deathReturnYaw(t: number, viewer: P3, foot: P3): number | null {
   const dx = foot.x - viewer.x;
   const dz = foot.z - viewer.z;
   if (dx * dx + dz * dz < 1e-6) return null;
-  return Math.atan2(dx, dz) + Math.PI;
+  // Behind the viewer and a little to one side, so the husk sits off the
+  // frame's middle at mid distance, the room open beside it.
+  return Math.atan2(dx, dz) + Math.PI + DEATH_RETURN_SIDE;
 }
+
+/** How far (radians) the chase camera swings off straight behind the viewer
+ *  as the scene cuts back. */
+export const DEATH_RETURN_SIDE = 0.5;
 
 /** The breach shots' heading (the breach's own, `br`), swung to the first of
- *  `DEATH_ROOT_SWINGS` whose far-side cameras keep every Heart root clear of
- *  the husk's silhouette (the best margin when none is wholly clear). */
+ *  `DEATH_ROOT_SWINGS` whose far-side cameras keep every Heart root and every
+ *  look-alike of a doorway (`avoid`) clear of the frame round the husk (the
+ *  best when none is wholly clear: roots first, then the rest). */
 export function breachClear(c: DeathCameraInput, br: number): number {
-  const roots = c.backdrop;
-  if (!roots || roots.length === 0) return br;
   const S = Math.max(8, c.height);
-  let best = br;
-  let bestMargin = Number.NEGATIVE_INFINITY;
-  for (const sw of DEATH_ROOT_SWINGS) {
-    const h = br + sw;
-    // Each far-side camera where it will really stand (pulled into the air).
+  const kb = DEATH_FRAMES.heart.b;
+  const kc = DEATH_FRAMES.call;
+  return pickHeading(c, br, DEATH_ROOT_SWINGS, (h) => {
+    // Each far-side camera where it will really stand (pulled into the air),
+    // aimed where it will really aim.
     heartFar(_probe, c.foot, h);
     inAir(_probe, c.center);
-    let margin = rootMargin(_probe.px, _probe.pz, c.foot, roots, S);
-    const kc = DEATH_FRAMES.call;
+    const a = frameClear(_probe, c, S, kb.fov);
+    const aRoots = a.roots;
+    const aAvoid = a.avoid;
     polar(_probe, c.foot, h + Math.atan2(kc.side, kc.along), Math.hypot(kc.side, kc.along), 0);
     inAir(_probe, c.center);
-    margin = Math.min(margin, rootMargin(_probe.px, _probe.pz, c.foot, roots, S));
-    if (margin >= 0) return h;
-    if (margin > bestMargin) {
-      bestMargin = margin;
-      best = h;
-    }
-  }
-  return best;
+    _probe.tx = c.foot.x + Math.cos(h) * kc.side + Math.sin(h) * kc.aimAlong;
+    _probe.tz = c.foot.z - Math.sin(h) * kc.side + Math.cos(h) * kc.aimAlong;
+    const b = frameClear(_probe, c, S, kc.fov[0]);
+    _clear.roots = Math.min(aRoots, b.roots);
+    _clear.avoid = Math.min(aAvoid, b.avoid);
+    return _clear;
+  });
 }
 
-/** The ray's heading: across the shaft (a right angle off the breach),
- *  the side and swing whose camera keeps the roots off the husk. */
+/** The ray's heading: across the shaft (a right angle off the breach, either
+ *  side), never across the body's front, clear of the roots and the
+ *  doorway look-alikes. */
 export function rayHeading(c: DeathCameraInput, br: number, S: number): number {
   const k = DEATH_FRAMES.ray;
-  const roots = c.backdrop;
-  let best = br + k.across;
-  let bestMargin = Number.NEGATIVE_INFINITY;
-  for (const side of [-1, 1]) {
+  const cands: number[] = [];
+  for (const side of [-1, 1])
     for (const sw of DEATH_ROOT_SWINGS) {
-      const h = br + side * k.across + sw;
-      // Never across the body's front (its own seal stands before it there).
-      if (Math.abs(angleDelta(h, c.facing)) < RAY_FRONT) continue;
-      if (!roots || roots.length === 0) return h;
-      polar(_probe, c.foot, h, k.push[0] * S, 0);
-      inAir(_probe, c.center);
-      const margin = rootMargin(_probe.px, _probe.pz, c.foot, roots, S);
-      if (margin >= 0) return h;
-      if (margin > bestMargin) {
-        bestMargin = margin;
-        best = h;
+      const h = side * k.across + sw;
+      if (Math.abs(angleDelta(br + h, c.facing)) < RAY_FRONT) continue;
+      cands.push(h);
+    }
+  return pickHeading(c, br, cands, (h) => {
+    polar(_probe, c.foot, h, k.push[0] * S, k.up * S);
+    inAir(_probe, c.center);
+    aim(_probe, c.chest.x, c.foot.y + k.aim * S, c.chest.z, k.fov);
+    return frameClear(_probe, c, S, k.fov);
+  });
+}
+
+/** The ember's turn off the facing (radians): the nearest three-quarter that
+ *  keeps every doorway look-alike out of the frame, away from the breach's
+ *  light first. */
+export function emberSide(c: DeathCameraInput, br: number, S: number): number {
+  const k = DEATH_FRAMES.ember;
+  const away = angleDelta(br, c.facing) >= 0 ? 1 : -1;
+  let best = away * k.turn;
+  let bestScore = Number.NEGATIVE_INFINITY;
+  for (const turn of EMBER_TURNS) {
+    for (const side of [away, -away]) {
+      const a = side * turn;
+      polar(_probe, c.chest, c.facing + a, k.push[0] * S, k.lift * S);
+      aim(_probe, c.chest.x, c.chest.y + k.aimUp * S, c.chest.z, k.fov);
+      const s = frameClear(_probe, c, S, k.fov).avoid;
+      if (s >= 0) return a;
+      if (s > bestScore) {
+        bestScore = s;
+        best = a;
       }
     }
   }
   return best;
 }
 
+/** The ember's turn off the body's facing (radians): a near-front view, the
+ *  hollow chest never hidden behind a hanging arm (a wider turn puts the
+ *  kneeling forearm across it). The look-alikes it might face stand behind
+ *  the husk, hidden by its own body, and are never drawn in the scene. */
+const EMBER_TURNS: readonly number[] = [0.32];
+
+/** The final wide's heading: opposite the breach (its light falls toward the
+ *  lens, the far altars round the husk), swung clear of the roots. */
+export function wideHeading(c: DeathCameraInput, br: number, S: number): number {
+  const k = DEATH_FRAMES.rise;
+  return pickHeading(c, br + Math.PI, DEATH_ROOT_SWINGS, (h) => {
+    polar(_probe, c.foot, h, k.end.dist, k.end.up);
+    inAir(_probe, c.center);
+    aim(_probe, c.foot.x, c.foot.y + k.end.aim, c.foot.z, k.end.fov);
+    const r = frameClear(_probe, c, S, k.end.fov);
+    // The wide shows the whole platform: no framing keeps a spot on it out,
+    // so here only the roots decide (the room keeps its exit shut anyway).
+    r.avoid = 0;
+    return r;
+  });
+}
+
+/** The first heading off `base` (by `swings`) whose framing is clear of the
+ *  roots and the doorway look-alikes; else the first clear of the roots
+ *  with the best look-alike margin; else the best root margin. */
+function pickHeading(
+  c: DeathCameraInput,
+  base: number,
+  swings: readonly number[],
+  score: (h: number) => { roots: number; avoid: number },
+): number {
+  let rootsOnly = Number.NaN;
+  let rootsOnlyAvoid = Number.NEGATIVE_INFINITY;
+  let best = base + (swings[0] ?? 0);
+  let bestRoots = Number.NEGATIVE_INFINITY;
+  for (const sw of swings) {
+    const h = base + sw;
+    const s = score(h);
+    if (s.roots >= 0 && s.avoid >= 0) return h;
+    if (s.roots >= 0 && s.avoid > rootsOnlyAvoid) {
+      rootsOnlyAvoid = s.avoid;
+      rootsOnly = h;
+    }
+    if (s.roots > bestRoots) {
+      bestRoots = s.roots;
+      best = h;
+    }
+  }
+  return Number.isNaN(rootsOnly) ? best : rootsOnly;
+}
+
+/** How clear a framing (`s`: its camera and aim; `fov` its vertical lens) is
+ *  across the floor: `roots`, the smallest gap (radians) between the husk's
+ *  silhouette and a Heart root's (a root nearer the lens than the husk must
+ *  be out of the frame altogether); `avoid`, the smallest angle by which a
+ *  doorway look-alike (the exit, the way back, the bridge gate, a lava fall)
+ *  stays outside the frame's sides. Negative is a fault. */
+export function frameClear(
+  s: DeathCameraShot,
+  c: DeathCameraInput,
+  S: number,
+  fov: number,
+): { roots: number; avoid: number } {
+  const ax = s.tx - s.px;
+  const az = s.tz - s.pz;
+  const look =
+    Math.hypot(ax, az) > 1e-3 ? Math.atan2(ax, az) : Math.atan2(c.foot.x - s.px, c.foot.z - s.pz);
+  const half = Math.atan(Math.tan(((fov / 2) * Math.PI) / 180) * (16 / 9));
+  _clear.roots = c.backdrop ? rootMargin(s.px, s.pz, c.foot, c.backdrop, S, half, look) : 1;
+  // The boss's own exit (where the kill opens it) and the room's look-alikes.
+  let avoid = lookalikeGap(c.portal, s, look, half);
+  for (const p of c.avoid ?? []) avoid = Math.min(avoid, lookalikeGap(p, s, look, half));
+  _clear.avoid = avoid;
+  return _clear;
+}
+
 /** The smallest gap (radians) across the floor between the husk's
  *  silhouette and any root's, seen from (`px`, `pz`); negative when a root
- *  stands beside or behind it (or in front of it). */
+ *  stands beside or behind it, or (nearer the lens than the husk) anywhere
+ *  inside the frame (`half`, its half-width, about the heading `look`). */
 export function rootMargin(
   px: number,
   pz: number,
   foot: P3,
   roots: readonly P3[],
   S: number,
+  half = 0,
+  look = Number.NaN,
 ): number {
   const hx = foot.x - px;
   const hz = foot.z - pz;
   const hd = Math.hypot(hx, hz);
   const huskHalf = Math.atan((HUSK_HALF * S) / Math.max(1, hd));
+  const toHusk = Math.atan2(hx, hz);
+  const view = Number.isNaN(look) ? toHusk : look;
   let worst = Number.POSITIVE_INFINITY;
   for (const r of roots) {
     const rx = r.x - px;
     const rz = r.z - pz;
     const rd = Math.hypot(rx, rz);
     const rootHalf = Math.atan(ROOT_R / Math.max(1, rd));
-    const between = Math.abs(angleDelta(Math.atan2(hx, hz), Math.atan2(rx, rz)));
-    worst = Math.min(worst, between - huskHalf - rootHalf - ROOT_MARGIN);
+    const dir = Math.atan2(rx, rz);
+    const between = Math.abs(angleDelta(toHusk, dir));
+    let m = between - huskHalf - rootHalf - ROOT_MARGIN;
+    // A root nearer the lens than the husk stands across the frame: it must
+    // be out of the frame altogether (or behind the lens).
+    if (half > 0 && rd < hd) {
+      const off = Math.abs(angleDelta(view, dir));
+      if (off < Math.PI / 2) m = Math.min(m, off - half - rootHalf);
+    }
+    worst = Math.min(worst, m);
   }
   return worst;
 }
 
+/** How far (radians) a look-alike at `p` stays outside the frame's sides. */
+function lookalikeGap(p: P3, s: DeathCameraShot, look: number, half: number): number {
+  const off = Math.abs(angleDelta(look, Math.atan2(p.x - s.px, p.z - s.pz)));
+  const r = Math.atan(AVOID_R / Math.max(1, Math.hypot(p.x - s.px, p.z - s.pz)));
+  return off - half - r - AVOID_MARGIN;
+}
+
+const _clear = { roots: 0, avoid: 0 };
 const _probe: DeathCameraShot = {
   px: 0,
   py: 0,

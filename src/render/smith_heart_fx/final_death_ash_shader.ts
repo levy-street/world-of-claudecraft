@@ -30,7 +30,7 @@ float wocFinalAshLum;
 `;
 const AFTER_MAP = `#include <map_fragment>
 wocFinalAshLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(wocFinalAshLum) * uFinalAshTone, uFinalAshMix);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06 + 0.7 * wocFinalAshLum) * uFinalAshTone, uFinalAshMix);
 `;
 const AFTER_EMISSIVE = `#include <emissivemap_fragment>
 totalEmissiveRadiance += uFinalAshGlow * (0.12 + 1.5 * wocFinalAshLum);

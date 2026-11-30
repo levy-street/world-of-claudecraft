@@ -102,7 +102,7 @@ import {
 import { FINAL_BODY_HEIGHT, type FinalBodySocketId, finalBodyKneelPoint } from './final_body_core';
 import { FinalBodyFx } from './final_body_fx';
 import { clearFinalBodySockets, finalSocketPoint } from './final_body_sockets';
-import { heartBackdrop } from './final_death_backdrop_core';
+import { heartBackdrop, heartLookalikes } from './final_death_backdrop_core';
 import { FinalDeathCinematic, viewerInHeart } from './final_death_cinematic';
 import {
   DEATH_END,
@@ -383,6 +383,7 @@ export class FinalFx {
   private crystalSpin = 0;
   /** The Heart's roots in the world, for the death's last shot. */
   private readonly backdrop: { x: number; y: number; z: number }[] = [];
+  private readonly lookalikes: { x: number; y: number; z: number }[] = [];
   /** The scene through this viewer's camera (final_death_cinematic.ts). */
   private readonly cinematic = new FinalDeathCinematic();
   private readonly deathFrame: FinalDeathFrame = {
@@ -1095,6 +1096,7 @@ export class FinalFx {
     c.portal.y = df.portalY;
     c.portal.z = df.portalZ;
     c.backdrop = heartBackdrop(this.originX, this.originZ, c.center.y, this.backdrop);
+    c.avoid = heartLookalikes(this.originX, this.originZ, c.center.y, this.lookalikes);
     c.calm = this.reducedMotion();
     const here = !!me && viewerInHeart(me.pos.x - this.originX, me.pos.z - this.originZ);
     this.cinematic.update(df.prev, here);

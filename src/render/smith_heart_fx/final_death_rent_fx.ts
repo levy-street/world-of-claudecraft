@@ -308,7 +308,9 @@ export class FinalDeathRentFx {
       _d.set(c.x - rx, c.y - ry, c.z - rz);
       const toGap = _d.length();
       _d.multiplyScalar(1 / toGap);
-      const under = Math.max(0, ry - this.host.groundY(rx, rz)) / Math.max(0.2, _d.y);
+      // Through the crystal it runs on down to the floor; on the husk it
+      // ends on the stone it lands on (never on through its front).
+      const under = ((1 - k) * Math.max(0, ry - this.host.groundY(rx, rz))) / Math.max(0.2, _d.y);
       this.layShaft(this.shaft, rx, ry, rz, under, toGap);
       this.layShaft(this.haze, rx, ry, rz, under, toGap);
       const glow = deathShaftGlow(t);

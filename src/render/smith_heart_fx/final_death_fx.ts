@@ -618,13 +618,15 @@ export class FinalDeathFx {
       const z = f.oz + p.z;
       const y = h.groundY(x, z);
       const col = SMITH_HEART_VEIN_COLORS[DEATH_OUT_ORDER[i]];
-      h.flash(x, y + 4, z, 30 * rm, 0.7, col);
-      h.flash(x, y + 12, z, 18 * rm, 1.0, col);
-      P.shockRing(x, z, col, 14, 0.8, { wake: 0.2, crest: 0.08, strength: 0.8 });
-      P.puff(x, y + 1.5, z, Math.round(40 * h.density) + 8, {
-        speed: 5,
-        up: 7,
-        life: 1.6,
+      // A last burst off the altar itself, a column of its colour rising
+      // (no ground ring: from high over the room a thin ring reads as a
+      // target marker, never as the altar).
+      h.flash(x, y + 4, z, 40 * rm, 0.8, col);
+      h.flash(x, y + 12, z, 26 * rm, 1.2, col);
+      P.puff(x, y + 1.5, z, Math.round(70 * h.density) + 12, {
+        speed: 4,
+        up: 14,
+        life: 2,
         size: [1, 0.12],
         color: VEIN_RGB[i],
         alpha: 1,

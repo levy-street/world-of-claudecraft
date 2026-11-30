@@ -203,6 +203,9 @@ describe('the fade and the cut back', () => {
       autorun: true,
       cleared: 0,
       camYaw: 0,
+      camDist: 8,
+      camPitch: 0.2,
+      zoomMax: 22,
       setAutorun(on: boolean) {
         this.autorun = on;
       },
@@ -234,6 +237,10 @@ describe('the fade and the cut back', () => {
     f.returnYaw = 2.5;
     hold.tick(1.1);
     expect(input.camYaw).toBe(2.5);
+    // Pulled back and up so the subject sits at mid distance, never filling
+    // the view however close the player stood (within the zoom's own cap).
+    expect(input.camDist).toBe(22);
+    expect(input.camPitch).toBeGreaterThanOrEqual(0.42);
     // Once per scene: the player may turn it again during the fade in.
     input.camYaw = 1;
     hold.tick(1.2);

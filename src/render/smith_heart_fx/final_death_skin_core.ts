@@ -27,11 +27,11 @@ interface Rgb {
  *  so it reads dead grey under the room's warm light), and the albedo's
  *  level once cold (the stone a shade darker than the living paint). */
 export const DEATH_ASH_TONE: Readonly<Rgb> = { r: 0.86, g: 0.9, b: 0.98 };
-export const DEATH_ASH_LEVEL = 0.8;
+export const DEATH_ASH_LEVEL = 0.45;
 /** The cold stone's faint fill (linear, times the paint's brightness in
  *  the hook): its shadowed side reads as grey stone, never a black hole,
  *  under the last ray's hard light. */
-export const DEATH_ASH_FILL: Readonly<Rgb> = { r: 0.2, g: 0.21, b: 0.23 };
+export const DEATH_ASH_FILL: Readonly<Rgb> = { r: 0.04, g: 0.043, b: 0.05 };
 
 /** The body-wide heat's colours (linear, before its level): the forge's
  *  white-hot, orange, and the last cherry red. */
