@@ -486,7 +486,9 @@ export function deathReturnYaw(t: number, viewer: P3, foot: P3): number | null {
   if (dx * dx + dz * dz < 1e-6) return null;
   // Behind the viewer and a little to one side, so the husk sits off the
   // frame's middle at mid distance, the room open beside it.
-  return Math.atan2(dx, dz) + Math.PI + DEATH_RETURN_SIDE;
+  // The chase camera sits at the viewer minus its yaw's heading (the yaw
+  // is where it looks): looking toward the husk puts it behind the viewer.
+  return Math.atan2(dx, dz) + DEATH_RETURN_SIDE;
 }
 
 /** How far (radians) the chase camera swings off straight behind the viewer
@@ -632,7 +634,9 @@ export function frameClear(
   const look =
     Math.hypot(ax, az) > 1e-3 ? Math.atan2(ax, az) : Math.atan2(c.foot.x - s.px, c.foot.z - s.pz);
   const half = Math.atan(Math.tan(((fov / 2) * Math.PI) / 180) * (16 / 9));
-  _clear.roots = c.backdrop ? rootMargin(s.px, s.pz, c.foot, c.backdrop, S, half, look) : 1;
+  _clear.roots = c.backdrop
+    ? rootMargin(s.px, s.pz, c.foot, c.backdrop, S, half, look, c.center)
+    : 1;
   // The boss's own exit (where the kill opens it) and the room's look-alikes.
   let avoid = lookalikeGap(c.portal, s, look, half);
   for (const p of c.avoid ?? []) avoid = Math.min(avoid, lookalikeGap(p, s, look, half));
@@ -643,7 +647,9 @@ export function frameClear(
 /** The smallest gap (radians) across the floor between the husk's
  *  silhouette and any root's, seen from (`px`, `pz`); negative when a root
  *  stands beside or behind it, or (nearer the lens than the husk) anywhere
- *  inside the frame (`half`, its half-width, about the heading `look`). */
+ *  inside the frame (`half`, its half-width, about the heading `look`). A
+ *  root climbs leaning in over the room (its crest out toward `center` by
+ *  `ROOT_LEAN` of the way): its silhouette is tested along that lean. */
 export function rootMargin(
   px: number,
   pz: number,
@@ -652,6 +658,7 @@ export function rootMargin(
   S: number,
   half = 0,
   look = Number.NaN,
+  center?: P3,
 ): number {
   const hx = foot.x - px;
   const hz = foot.z - pz;
@@ -661,23 +668,31 @@ export function rootMargin(
   const view = Number.isNaN(look) ? toHusk : look;
   let worst = Number.POSITIVE_INFINITY;
   for (const r of roots) {
-    const rx = r.x - px;
-    const rz = r.z - pz;
-    const rd = Math.hypot(rx, rz);
-    const rootHalf = Math.atan(ROOT_R / Math.max(1, rd));
-    const dir = Math.atan2(rx, rz);
-    const between = Math.abs(angleDelta(toHusk, dir));
-    let m = between - huskHalf - rootHalf - ROOT_MARGIN;
-    // A root nearer the lens than the husk stands across the frame: it must
-    // be out of the frame altogether (or behind the lens).
-    if (half > 0 && rd < hd) {
-      const off = Math.abs(angleDelta(view, dir));
-      if (off < Math.PI / 2) m = Math.min(m, off - half - rootHalf);
+    for (const lean of ROOT_LEAN_STEPS) {
+      const qx = center ? r.x + (center.x - r.x) * lean : r.x;
+      const qz = center ? r.z + (center.z - r.z) * lean : r.z;
+      const rx = qx - px;
+      const rz = qz - pz;
+      const rd = Math.hypot(rx, rz);
+      const rootHalf = Math.atan(ROOT_R / Math.max(1, rd));
+      const dir = Math.atan2(rx, rz);
+      const between = Math.abs(angleDelta(toHusk, dir));
+      let m = between - huskHalf - rootHalf - ROOT_MARGIN;
+      // A root nearer the lens than the husk stands across the frame: it
+      // must be out of the frame altogether (or behind the lens).
+      if (half > 0 && rd < hd) {
+        const off = Math.abs(angleDelta(view, dir));
+        if (off < Math.PI / 2) m = Math.min(m, off - half - rootHalf);
+      }
+      worst = Math.min(worst, m);
     }
-    worst = Math.min(worst, m);
   }
   return worst;
 }
+
+/** How far in over the room a root's lean is tested (shares of the way from
+ *  its foot to the room's centre: the foot, its bend, its crest). */
+const ROOT_LEAN_STEPS: readonly number[] = [0, 0.15, 0.3];
 
 /** How far (radians) a look-alike at `p` stays outside the frame's sides. */
 function lookalikeGap(p: P3, s: DeathCameraShot, look: number, half: number): number {

@@ -561,7 +561,7 @@ describe("the camera's shots", () => {
           const s = deathCamera({ ...c, t });
           const look = Math.atan2(s.tx - s.px, s.tz - s.pz);
           const half = Math.atan(Math.tan(((s.fov / 2) * Math.PI) / 180) * (16 / 9));
-          const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look);
+          const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look, c.center);
           expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(0);
         }
         const br = Math.atan2(c.rent.x - c.foot.x, c.rent.z - c.foot.z);
@@ -637,10 +637,11 @@ describe("the camera's shots", () => {
     const foot = { x: 0, y: 0, z: 0 };
     expect(deathReturnYaw(DEATH_FADE.cut - 0.01, viewer, foot)).toBeNull();
     const yaw = deathReturnYaw(DEATH_FADE.cut + 0.01, viewer, foot) ?? Number.NaN;
-    // The chase camera sits along its yaw from the viewer (the rig's
-    // convention: camYaw = facing + PI puts it behind): away from the husk.
-    const camX = viewer.x + Math.sin(yaw) * 14;
-    const camZ = viewer.z + Math.cos(yaw) * 14;
+    // The chase camera sits back along its yaw from the viewer (the yaw is
+    // where it looks; measured in the capture: camera to husk distance):
+    // away from the husk.
+    const camX = viewer.x - Math.sin(yaw) * 14;
+    const camZ = viewer.z - Math.cos(yaw) * 14;
     expect(Math.hypot(camX - foot.x, camZ - foot.z)).toBeGreaterThan(
       Math.hypot(viewer.x - foot.x, viewer.z - foot.z) + 13,
     );
