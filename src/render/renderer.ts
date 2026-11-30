@@ -482,6 +482,7 @@ import { createGroundTilt, type GroundTiltState, stepGroundTilt } from './ground
 import { buildHauntFeatures, type HauntFeaturesView } from './haunt_features';
 import { buildHauntedPumpkin, syncHauntedPumpkin } from './haunted_pumpkin';
 import { usedJsHeapMb } from './heap_sample';
+import { HillRingVisuals } from './hill_ring';
 import { createHitchFrameAligner } from './hitch_frame_align_core';
 import { HOARD_BODY_IDS, hoardEntrance } from './hoard_entrance';
 import * as hoardValley from './hoard_valley_frame';
@@ -3061,8 +3062,14 @@ export class Renderer {
         this.sim, (amount) => this.addShake(amount), () => this.reducedMotion(), (id, gesture) => this.triggerAttack(id, gesture),
       );
     });
-    this.pvpGroundVisuals = new PvpGroundVisuals(this.scene, gate, (x, z) =>
-      groundHeight(x, z, this.sim.cfg.seed),
+    // The hill ring is built here so it gets the world compile gate (pinned by
+    // tests/hill_ring_twin.test.ts); the PvP ground owns and drives it.
+    const pvpGroundY = (x: number, z: number) => groundHeight(x, z, this.sim.cfg.seed);
+    this.pvpGroundVisuals = new PvpGroundVisuals(
+      this.scene,
+      gate,
+      pvpGroundY,
+      new HillRingVisuals(this.scene, gate, pvpGroundY),
     );
     this.temporalHourglassGroundVisuals = new TemporalHourglassGroundVisuals(this.scene, (x, z) =>
       groundHeight(x, z, this.sim.cfg.seed),
@@ -3360,6 +3367,7 @@ export class Renderer {
     this.varkhulForgestormVisuals = undefined;
     bestEffort(() => this.nythraxisMechanicVisuals?.dispose());
     this.nythraxisMechanicVisuals = undefined;
+    bestEffort(() => this.pvpGroundVisuals?.dispose());
     // Renderer-owned (not a module singleton): the graphics-rebuild teardown
     // comes through HERE (shutdown -> disposeRendererResources), so the blob
     // pool, texture and material release with the rest of the GPU state.
@@ -11894,6 +11902,7 @@ export class Renderer {
     this.varkhulForgestormVisuals?.dispose();
     this.nythraxisMechanicVisuals?.dispose();
     this.riftDeathZoneVisuals?.dispose();
+    this.pvpGroundVisuals?.dispose();
     this.blobShadows?.dispose();
     this.worldBoss.dispose();
     this.scarecrowFx.dispose();

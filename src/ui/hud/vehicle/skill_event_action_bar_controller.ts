@@ -25,6 +25,7 @@ import {
 import {
   COMMON_HAND_DIRECT_SHARE,
   COMMON_HAND_HEAL_SHARE,
+  COMMON_HAND_KILLS_TO_WIN,
   COMMON_HAND_PERIODIC_SHARE,
   COMMON_HAND_SHIELD_SHARE,
 } from '../../../sim/pvp/skill_event_common_hand';
@@ -60,7 +61,7 @@ import {
 } from '../../../sim/pvp/skill_event_tongues';
 import { abilityDisplayName } from '../../ability_display_name';
 import { esc } from '../../esc';
-import { formatNumber, t } from '../../i18n';
+import { formatNumber, getI18nRevision, t } from '../../i18n';
 import type { TranslationKey } from '../../i18n.catalog';
 import { iconDataUrl } from '../../icons';
 import type { PainterHostWriters } from '../../painter_host';
@@ -101,8 +102,14 @@ const GOAL_KEYS: Readonly<Record<string, TranslationKey>> = {
   common_hand: 'hud.skillEvent.goals.common_hand',
 };
 
+/** The win goal a goal line quotes, from the event's own rule constant. */
+const GOAL_COUNTS: Readonly<Record<string, number>> = {
+  tongues: TONGUES_RITES_TO_WIN,
+  common_hand: COMMON_HAND_KILLS_TO_WIN,
+};
+
 /** The live numbers the verb tooltips quote (docs/design/tooltip-writing.md). */
-const SKILL_EVENT_TIP_VALUES = {
+const SKILL_EVENT_TIP_VALUES: Readonly<Record<string, number>> = {
   windup: RIPOSTE_LUNGE_WINDUP,
   range: RIPOSTE_LUNGE_RANGE,
   max: RIPOSTE_GUARD_MAX,
@@ -135,6 +142,13 @@ const SKILL_EVENT_TIP_VALUES = {
   dashCd: BANKSHOT_DASH_COOLDOWN,
 };
 
+/** The tooltip numbers in the current locale's digits and separators. */
+function skillEventTipValues(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(SKILL_EVENT_TIP_VALUES)) out[key] = formatNumber(value);
+  return out;
+}
+
 const MAX_CHOICES = 12;
 
 /** The Common Hand's four kinds, in bar order (skill_event_common_hand.ts). */
@@ -149,6 +163,11 @@ export class SkillEventActionBarController {
   private readonly root = document.createElement('section');
   private readonly title = document.createElement('div');
   private readonly status = document.createElement('div');
+  /** The status line's state words (stance, seen, ready): the polite live region. */
+  private readonly statusLive = document.createElement('span');
+  /** The status line's countdowns (the start, the next hand): ticking text that
+   *  stays OUT of the live region, so a screen reader is not read it every second. */
+  private readonly statusClock = document.createElement('span');
   private readonly hint = document.createElement('div');
   private readonly picker = document.createElement('div');
   private readonly pickerTitle = document.createElement('div');
@@ -158,6 +177,8 @@ export class SkillEventActionBarController {
   private readonly view = createSkillEventBarView();
   private readonly painter: ActionBarPainter;
   private kitActive = false;
+  /** The painted choice set, keyed with the i18n revision: the buttons carry
+   *  localized ability names, so a language switch moves it too. */
   private choiceSignature = '';
 
   constructor(
@@ -177,7 +198,8 @@ export class SkillEventActionBarController {
     this.pickerTitle.className = 'skill-event-picker-title';
     this.choiceRow.className = 'skill-event-choices';
     this.picker.append(this.pickerTitle, this.choiceRow);
-    writers.setAttr(this.status, 'role', 'status');
+    this.status.append(this.statusLive, this.statusClock);
+    writers.setAttr(this.statusLive, 'role', 'status');
     const bar = document.createElement('div');
     bar.className = 'vehicle-action-slots';
     const slots: ActionBarSlotElements[] = [];
@@ -252,7 +274,7 @@ export class SkillEventActionBarController {
     }
     if (verb) {
       const tip = SKILL_EVENT_VERB_TIPS[verb.id];
-      return tip ? esc(t(tip, SKILL_EVENT_TIP_VALUES)) : '';
+      return tip ? esc(t(tip, skillEventTipValues())) : '';
     }
     if (kit && index === kit.verbs.length) {
       return esc(
@@ -278,18 +300,25 @@ export class SkillEventActionBarController {
     if (!shown || !info || !kit) return;
     this.writers.setText(this.title, t(EVENT_NAME_KEYS[info.kind]));
     const stance = this.world.player.eventStance;
-    this.writers.setText(
-      this.status,
+    // One visible line, two channels: a state word is announced when it
+    // changes, a countdown is shown but never announced (it would be every tick).
+    const clock =
       info.phase === 'warning'
-        ? t('hud.skillEvent.startsIn', { minutes: info.minutesLeft })
+        ? t('hud.skillEvent.startsIn', { minutes: formatNumber(info.minutesLeft) })
+        : !stance && info.kind !== 'footprints' && info.hand
+          ? t('hud.skillEvent.bellIn', { seconds: formatNumber(info.hand.bellIn) })
+          : '';
+    this.writers.setText(
+      this.statusLive,
+      clock
+        ? ''
         : stance
           ? t(STANCE_KEYS[stance])
           : info.kind === 'footprints'
             ? t(this.world.player.eventUnseen ? 'hud.skillEvent.unseen' : 'hud.skillEvent.seen')
-            : info.hand
-              ? t('hud.skillEvent.bellIn', { seconds: formatNumber(info.hand.bellIn) })
-              : t('hud.skillEvent.ready'),
+            : t('hud.skillEvent.ready'),
     );
+    this.writers.setText(this.statusClock, clock);
     // A scoring event's tally rides the goal line (Rite of Tongues: Rites done).
     const score = info.score;
     this.writers.toggleClass(this.root, 'has-score', !!score);
@@ -303,7 +332,7 @@ export class SkillEventActionBarController {
             goal: formatNumber(score.toWin),
             best: formatNumber(score.best),
           })
-        : t(GOAL_KEYS[info.kind]),
+        : t(GOAL_KEYS[info.kind], { goal: formatNumber(GOAL_COUNTS[info.kind] ?? 0) }),
     );
     const keepsakeCd = kit.keepsake ? (this.world.player.cooldowns.get(kit.keepsake) ?? 0) : 0;
     this.painter.paint(this.view.tick(info, keepsakeCd, (slot) => this.keyLabel(slot)));
@@ -325,7 +354,7 @@ export class SkillEventActionBarController {
       this.pickerTitle,
       preview ? t('hud.skillEvent.nextHand') : t('hud.skillEvent.pickTitle'),
     );
-    const signature = `${preview ? 'next:' : ''}${choices.join(',')}`;
+    const signature = `${getI18nRevision()}:${preview ? 'next:' : ''}${choices.join(',')}`;
     if (signature === this.choiceSignature) return;
     this.choiceSignature = signature;
     for (let i = 0; i < this.choiceButtons.length; i++) {

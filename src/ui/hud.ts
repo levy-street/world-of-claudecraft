@@ -5674,7 +5674,7 @@ export class Hud {
   private readonly skillEventPrompt = new SkillEventHud(
     (text, accept, onAccept, onDecline) => this.showPrompt(text, accept, onAccept, onDecline),
     () => this.sim.joinSkillEvent(),
-    this.writerFacet,
+    { writers: this.writerFacet, healthFill: this.pfHpEl },
   );
   // Dungeon prompts: the Iron Cage escape (a tap is an interact press), Ossick's chains.
   private readonly dungeonPrompts = new DungeonPrompts({

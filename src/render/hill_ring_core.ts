@@ -109,8 +109,14 @@ export function hillRadialStops(
   return Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
 }
 
-/** The identity a ring visual is keyed by: a new hill is a new mesh set, a
- *  holder change only retints the one that stands. */
+/** The identity of a ring's whole shape: its spot and its size. */
 export function hillRingKey(info: Pick<HillInfo, 'x' | 'z' | 'radius'>): string {
   return `${info.x},${info.z},${info.radius}`;
+}
+
+/** The identity a ring visual is keyed by: a new spot is a new mesh set, a
+ *  radius change (an event arena's closing field) swaps only the geometry
+ *  under the standing materials, and a holder change only retints. */
+export function hillRingSpotKey(info: Pick<HillInfo, 'x' | 'z'>): string {
+  return `${info.x},${info.z}`;
 }

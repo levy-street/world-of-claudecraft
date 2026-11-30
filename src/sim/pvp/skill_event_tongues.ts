@@ -64,7 +64,7 @@ function insideCircle(ev: ActiveSkillEvent, e: Entity): boolean {
 /** A participant who can take part right now: alive, a player, in the circle. */
 function inRite(ctx: SimContext, ev: ActiveSkillEvent, pid: number): Entity | null {
   const e = ctx.entities.get(pid);
-  if (!e || e.dead || e.kind !== 'player' || !ev.participants.includes(pid)) return null;
+  if (!e || e.dead || e.kind !== 'player' || !ev.joined.has(pid)) return null;
   return insideCircle(ev, e) ? e : null;
 }
 

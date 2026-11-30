@@ -20,6 +20,7 @@ import type {
   SkillEventMark,
   SkillEventMarkBook,
 } from '../world_api/world_pvp';
+import { CAMERA_RELATIVE_GLSL } from './camera_relative_glsl';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import { attachSceneGroupGated } from './gated_scene_attach';
 import { SUN_DIR } from './gfx';
@@ -32,6 +33,7 @@ import {
   SKILL_EVENT_STEP_HALF_LENGTH,
   SKILL_EVENT_STEP_HALF_WIDTH,
   type SkillEventMarkPose,
+  setInstanceDrawCount,
   skillEventMarkPose,
   skillEventRingInput,
   skillEventStepBucket,
@@ -50,7 +52,10 @@ const LIGHT_GAIN = 0.7;
 const RINGS = 10;
 const SEGMENTS = 24;
 
+// Camera-relative (camera_relative_glsl.ts): a print is a floor effect a few
+// hundredths of a yard over the ground.
 const STEP_VERTEX = /* glsl */ `
+${CAMERA_RELATIVE_GLSL}
 varying vec3 vNormalW;
 void main() {
   mat4 m = modelMatrix;
@@ -58,7 +63,7 @@ void main() {
     m = modelMatrix * instanceMatrix;
   #endif
   vNormalW = normalize(mat3(m) * normal);
-  gl_Position = projectionMatrix * viewMatrix * (m * vec4(position, 1.0));
+  gl_Position = projectionMatrix * wocCamRelView((m * vec4(position, 1.0)).xyz);
 }`;
 // Light on the dent over light on flat ground is the factor the ground's own
 // colour is multiplied by (1 leaves it untouched), written as half colour plus
@@ -167,10 +172,13 @@ class SkillEventMarkVisuals {
   private readonly s = new THREE.Vector3();
   private readonly one = new THREE.Vector3(1, 1, 1);
   private readonly up = new THREE.Vector3(0, 1, 0);
+  private readonly stepGeo: THREE.BufferGeometry;
+  private readonly puff: THREE.Texture;
   private drawn = false;
+  private disposed = false;
 
   constructor(
-    scene: THREE.Scene,
+    private readonly scene: THREE.Scene,
     compileGate: HillRingCompileGate | undefined,
     private readonly groundY: (x: number, z: number) => number,
   ) {
@@ -178,6 +186,8 @@ class SkillEventMarkVisuals {
     const keyLight =
       scene instanceof THREE.Scene ? sceneKeyLightUniform(scene) : { value: SUN_DIR.clone() };
     const geo = stepGeometry();
+    this.stepGeo = geo;
+    this.puff = puffTexture();
     for (let bucket = 0; bucket < SKILL_EVENT_STEP_FADE_BUCKETS; bucket++) {
       const material = new THREE.ShaderMaterial({
         vertexShader: STEP_VERTEX,
@@ -200,7 +210,7 @@ class SkillEventMarkVisuals {
       material.name = `skill-event-marks:step-${bucket}`;
       const mesh = new THREE.InstancedMesh(geo, material, MAX_MARKS);
       mesh.name = `skill-event-marks-step-${bucket}`;
-      mesh.count = 0;
+      setInstanceDrawCount(mesh, 0);
       mesh.frustumCulled = false; // instances span the arena
       mesh.renderOrder = floorVfxRenderOrder('player', 8);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -214,7 +224,7 @@ class SkillEventMarkVisuals {
     const breathMat = new THREE.ShaderMaterial({
       name: 'skill-event-marks:breath',
       uniforms: {
-        uMap: { value: puffTexture() },
+        uMap: { value: this.puff },
         uColor: { value: new THREE.Color(BREATH_COLOR) },
       },
       vertexShader: BREATH_VERTEX,
@@ -224,19 +234,31 @@ class SkillEventMarkVisuals {
     });
     this.breaths = new THREE.InstancedMesh(breathGeo, breathMat, MAX_MARKS);
     this.breaths.name = 'skill-event-marks-breath';
-    this.breaths.count = 0;
+    setInstanceDrawCount(this.breaths, 0);
     this.breaths.frustumCulled = false;
     this.breaths.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.group.add(this.breaths);
-    attachSceneGroupGated(scene, this.group, compileGate).catch(() => {});
+    attachSceneGroupGated(scene, this.group, compileGate, () => this.disposed).catch(() => {});
+  }
+
+  /** Detach and release every mesh resource (the renderer's teardown). */
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.scene.remove(this.group);
+    this.stepGeo.dispose();
+    for (const mesh of this.steps) (mesh.material as THREE.Material).dispose();
+    this.breaths.geometry.dispose();
+    (this.breaths.material as THREE.Material).dispose();
+    this.puff.dispose();
   }
 
   sync(book: SkillEventMarkBook, camera: THREE.Camera): void {
     if (book.marks.length === 0) {
       if (!this.drawn) return;
       this.drawn = false;
-      for (const mesh of this.steps) mesh.count = 0;
-      this.breaths.count = 0;
+      for (const mesh of this.steps) setInstanceDrawCount(mesh, 0);
+      setInstanceDrawCount(this.breaths, 0);
       this.groundYBySeq.clear();
       return;
     }
@@ -271,10 +293,10 @@ class SkillEventMarkVisuals {
     }
     for (let bucket = 0; bucket < SKILL_EVENT_STEP_FADE_BUCKETS; bucket++) {
       const mesh = this.steps[bucket];
-      mesh.count = Math.min(this.stepCounts[bucket], MAX_MARKS);
+      setInstanceDrawCount(mesh, Math.min(this.stepCounts[bucket], MAX_MARKS));
       mesh.instanceMatrix.needsUpdate = true;
     }
-    this.breaths.count = nBreaths;
+    setInstanceDrawCount(this.breaths, nBreaths);
     this.breaths.instanceMatrix.needsUpdate = true;
     this.breathAlpha.needsUpdate = true;
     for (const seq of this.groundYBySeq.keys()) if (seq < minSeq) this.groundYBySeq.delete(seq);
@@ -290,24 +312,35 @@ class SkillEventMarkVisuals {
   }
 }
 
-/** The world PvP ground: the King of the Hill circle, the skill event arena
- *  (at its live field radius), the Footprints in Ash marks and the Bankshot
- *  stones and bolts. */
+/** The world PvP ground: the King of the Hill circle (built by the renderer,
+ *  owned here), the skill event arena (at its live field radius), the
+ *  Footprints in Ash marks and the Bankshot stones and bolts. */
 export class PvpGroundVisuals {
-  private readonly hill: HillRingVisuals;
   private readonly arena: HillRingVisuals;
   private readonly marks: SkillEventMarkVisuals;
   private readonly bankshot: BankshotVisuals;
+  private disposed = false;
 
   constructor(
     scene: THREE.Scene,
     compileGate: HillRingCompileGate | undefined,
     groundY: (x: number, z: number) => number,
+    private readonly hill: HillRingVisuals,
   ) {
-    this.hill = new HillRingVisuals(scene, compileGate, groundY);
-    this.arena = new HillRingVisuals(scene, compileGate, groundY);
+    // The arena fires every hour: its twin warms now, not at the first warning.
+    this.arena = new HillRingVisuals(scene, compileGate, groundY, { warmAtConstruction: true });
     this.marks = new SkillEventMarkVisuals(scene, compileGate, groundY);
     this.bankshot = new BankshotVisuals(scene, compileGate, groundY);
+  }
+
+  /** Release every ring, mark and stone (the renderer's teardown). */
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.hill.dispose();
+    this.arena.dispose();
+    this.marks.dispose();
+    this.bankshot.dispose();
   }
 
   /** Each frame, from IWorld. */

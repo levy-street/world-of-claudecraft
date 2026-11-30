@@ -52,6 +52,7 @@ import {
   partyFrameIncomingHeals,
   partyFrameRole,
   partyFrameVitals,
+  positionHiddenFrom,
 } from '../src/sim/party_frame_info';
 import { effectiveFishingBand } from '../src/sim/professions/fishing';
 import { cancelProfessionSessionOnDisplacement } from '../src/sim/professions/session_teardown';
@@ -424,7 +425,7 @@ import {
   type ParseSubsystem,
   readBuildVersion,
 } from './parse';
-import { PartyFrameProjectionCache } from './party_frame_projection';
+import { PartyFrameProjectionCache, partyFrameHiddenPos } from './party_frame_projection';
 import { applyBoostKitToPlayer, pbeBoostEnabled } from './pbe_boost';
 import type { PerfCaptureResult, PerfCaptureStatus } from './perf_capture_types';
 import { dispatchPerfectItemCommand } from './perfect_item_command';
@@ -662,6 +663,8 @@ export const SIM_LAP_PHASES = [
   'battleground',
   'worldPvp',
   'hill',
+  'skillEvents', // the hourly skill events, then the seasonal pass, each its own lap
+  'seasonal',
   'dfinder',
   'market',
   'postOffice',
@@ -2228,6 +2231,7 @@ export class GameServer {
     // reports that first, but an idle /afk player shows 'afk' over plain 'online'.
     else if (this.sim.meta(session.pid)?.away?.mode === 'afk') status = 'afk';
     const zone = instanceZone ?? zoneAt(pos.x, pos.z).name;
+    if (positionHiddenFrom(e, -1)) return { zone, status }; // Footprints in Ash: no position
     return { zone, status, x: pos.x, z: pos.z };
   }
 
@@ -8415,15 +8419,9 @@ export class GameServer {
     maybe('trade', tradeWire(this.sim, anchorSession.pid));
     maybe('duel', duelWire(this.sim, anchorSession.pid));
     maybe('cardDuel', this.sim.cardMinigameInfoFor(anchorSession.pid));
-    // PvP-ledger scalars and the per-tick Footprints in Ash marks (server/world_pvp_wire.ts).
+    // PvP ledger, Footprints marks, Bankshot bolts, then the 2 Hz wpvp/hill/sevg/sevt/skb
+    // readouts on their own gate (server/world_pvp_wire.ts).
     worldPvpWire.emitPvpLedgerKeys(maybe, maybeRaw, this.sim, session, meta, anchorSession.pid);
-    if (this.sim.tickCount - session.lastWpvpWireTick >= worldPvpWire.WPVP_WIRE_INTERVAL_TICKS) {
-      session.lastWpvpWireTick = this.sim.tickCount;
-      maybe('wpvp', this.sim.worldPvpInfoFor(anchorSession.pid));
-      maybe('hill', this.sim.hillInfoFor(anchorSession.pid));
-      maybe('sevt', this.sim.skillEventInfoFor(anchorSession.pid));
-      worldPvpWire.emitSkullBagSelfKey(maybe, this.sim, session, anchorSession.pid);
-    }
     if (this.sim.tickCount - session.lastArenaWireTick >= ARENA_WIRE_INTERVAL_TICKS) {
       session.lastArenaWireTick = this.sim.tickCount;
       maybe('arena', this.sim.arenaInfoFor(anchorSession.pid));
@@ -8744,6 +8742,7 @@ export class GameServer {
         if (!meta || !e) return null;
         const pos = e.pos;
         return {
+          ...partyFrameHiddenPos(e, this.sim.skillEventState.active), // Footprints in Ash
           member: {
             pid: mPid,
             name: meta.name,

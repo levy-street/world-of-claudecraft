@@ -344,3 +344,112 @@ describe('hill ring warm twin', () => {
     expect(between).not.toMatch(/\n {2}\}/);
   });
 });
+
+// The hourly skill event arena (src/render/skill_event_ground.ts) draws through
+// the same builder: it fires every hour, so its twin warms at construction,
+// and its field closes, so a radius change keeps the standing materials.
+describe('event arena ring', () => {
+  function arenaRig(gate?: (target: THREE.Object3D) => Promise<unknown>) {
+    const scene = new THREE.Scene();
+    const submitted: THREE.Object3D[] = [];
+    const visuals = new HillRingVisuals(
+      scene,
+      (target) => {
+        submitted.push(target);
+        return gate ? gate(target) : Promise.resolve();
+      },
+      unevenGround,
+      { warmAtConstruction: true },
+    );
+    const liveRing = () => scene.getObjectByName('hill-ring') ?? null;
+    return { scene, submitted, visuals, liveRing };
+  }
+
+  it('hands its hidden, detached twin to the gate at construction, once', () => {
+    const { submitted, visuals, liveRing } = arenaRig();
+    expect(submitted).toHaveLength(1);
+    const twin = submitted[0];
+    expect(twin.name).toBe('hill-ring-twin');
+    expect(twin.visible).toBe(false);
+    expect(twin.parent).toBeNull();
+    expect(materialNames(twin)).toEqual(['hill-ring:fill', 'hill-ring:rim']);
+    expect(liveRing()).toBeNull();
+    visuals.sync(hill({ radius: 25 }));
+    visuals.sync(hill({ radius: 25, phase: 'active', holder: 'other' }));
+    expect(submitted).toHaveLength(1);
+    expect(submitted).not.toContain(liveRing());
+    expect(keySet(liveRing() as THREE.Object3D)).toEqual(keySet(twin));
+  });
+
+  it('a hill ring without the option still waits for its first sighting', () => {
+    const { submitted } = rig();
+    expect(submitted).toHaveLength(0);
+  });
+
+  it('a radius change swaps only the geometry under the same group and materials', () => {
+    const { scene, visuals, liveRing } = arenaRig();
+    visuals.sync(hill({ radius: 20, phase: 'active', holder: 'other' }));
+    const live = liveRing() as THREE.Object3D;
+    const meshes = meshesOf(live);
+    const materials = meshes.map((mesh) => mesh.material);
+    const geometries = meshes.map((mesh) => mesh.geometry);
+    const disposed = watchDisposals(live);
+    const create = vi.spyOn(
+      HillRingVisuals.prototype as unknown as { create: () => unknown },
+      'create',
+    );
+    try {
+      visuals.sync(hill({ radius: 19, phase: 'active', holder: 'other' }));
+      visuals.update(0.2);
+      expect(create).not.toHaveBeenCalled();
+    } finally {
+      create.mockRestore();
+    }
+    expect(liveRing()).toBe(live);
+    expect(ringsIn(scene)).toEqual([live]);
+    expect(meshesOf(live)).toEqual(meshes);
+    expect(meshes.map((mesh) => mesh.material)).toEqual(materials);
+    for (const [i, mesh] of meshes.entries()) expect(mesh.geometry).not.toBe(geometries[i]);
+    expect(disposed).toEqual(['geometry', 'geometry']);
+    const size = new THREE.Vector3();
+    new THREE.Box3().setFromObject(live).getSize(size);
+    // The rim feathers out to 1.05 of the radius: 39.9 yd across at 19, 42 at 20.
+    expect(size.x).toBeGreaterThan(38);
+    expect(size.x).toBeLessThan(41);
+    // A new spot is a new mesh set.
+    visuals.sync(hill({ x: 9, radius: 19, phase: 'active', holder: 'other' }));
+    expect(liveRing()).not.toBe(live);
+    expect(live.parent).toBeNull();
+  });
+
+  it('a rejected construction twin warns and retries at the first ring', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      let reject = true;
+      const { submitted, visuals } = arenaRig(() =>
+        reject ? Promise.reject(new Error('link failed')) : Promise.resolve(),
+      );
+      const disposed = watchDisposals(submitted[0]);
+      await settle();
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(disposed).toHaveLength(4);
+      reject = false;
+      visuals.sync(hill({ radius: 25 }));
+      visuals.sync(hill({ radius: 24 }));
+      expect(submitted).toHaveLength(2);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it('dispose releases the live ring and the twin', () => {
+    const { scene, submitted, visuals, liveRing } = arenaRig();
+    visuals.sync(hill({ radius: 25 }));
+    const live = watchDisposals(liveRing() as THREE.Object3D);
+    const twin = watchDisposals(submitted[0]);
+    visuals.dispose();
+    expect(live).toHaveLength(4);
+    expect(twin).toHaveLength(4);
+    expect(ringsIn(scene)).toEqual([]);
+  });
+});

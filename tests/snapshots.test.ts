@@ -5917,6 +5917,7 @@ const ALL_DELTA_KEYS = [
   'salv',
   'scb',
   'season',
+  'sevg',
   'sevt',
   'sh',
   'skb',
@@ -6071,6 +6072,7 @@ const TERSE_TO_IWORLD: Record<string, string> = {
   rxp: 'restedXp',
   salv: 'lastSalvageResult',
   season: 'activeSeasonalEvent',
+  sevg: 'skillEventInfo',
   sevt: 'skillEventInfo',
   sh: 'spellHaste',
   sp: 'spellPower',
@@ -6290,6 +6292,8 @@ function dirtyEveryDeltaField(): {
     startsAt: sim.time + 300,
     endsAt: sim.time + 1020,
     participants: [],
+    joined: new Set(),
+    left: new Set(),
     presence: new Map(),
     hearts: new Map(),
     heartLostAt: new Map(),
@@ -6821,6 +6825,9 @@ describe('full self-state snapshot delta fixture', () => {
       minutesLeft: 30,
     });
     expect(['drakelands', 'frostveil', 'amberfall']).toContain(client.hillInfo?.zoneId);
+    // sevg + sevt -> skillEventInfo (skill_event_wire.ts): the realm-shared and
+    // per-viewer halves merge back into the one readout the sim builds.
+    expect(client.skillEventInfo).toEqual(server.sim.skillEventInfoFor(leader.pid));
     expect(client.restedXp).toBe(222); // rxp -> restedXp
     expect(client.prestigeRank).toBe(3); // prk -> prestigeRank
 
@@ -7668,8 +7675,9 @@ describe('delta-key contract pins (anti-drift)', () => {
     // +1: Lantern Hall's weekly contract board gcon (server/quest_snapshot_wire.ts), for 125.
     // Courier vault and other-character stores add one owner delta key.
     // +1: the portrait menu's unapplied claim tier udiff (server/self_scalar_wire.ts).
-    expect(ALL_DELTA_KEYS).toHaveLength(137);
-    expect(new Set(ALL_DELTA_KEYS).size).toBe(137);
+    // +1: the skill event's realm-shared half sevg (server/skill_event_wire.ts).
+    expect(ALL_DELTA_KEYS).toHaveLength(138);
+    expect(new Set(ALL_DELTA_KEYS).size).toBe(138);
     expect([...ALL_DELTA_KEYS]).toEqual([...ALL_DELTA_KEYS].sort());
   });
 
@@ -7850,7 +7858,8 @@ describe('delta-key contract pins (anti-drift)', () => {
     // Lantern Hall's contract board gcon (quest_snapshot_wire.ts) makes 125.
     // Courier vault and other-character stores add one owner delta key.
     // The unapplied claim tier udiff (self_scalar_wire.ts) adds one more.
-    expect(scraped.size).toBe(137);
+    // The skill event's realm-shared half sevg (world_pvp_wire.ts) makes 138.
+    expect(scraped.size).toBe(138);
     expect([...scraped].sort()).toEqual([...ALL_DELTA_KEYS].sort());
   });
 

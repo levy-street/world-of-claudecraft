@@ -15964,9 +15964,9 @@ export const zh_TW: EnTranslations = {
       "goals": {
         "riposte": "最後站著的劍士獲勝。",
         "footprints": "最後仍有紅心的人獲勝。",
-        "tongues": "最先完成 5 次吟誦者獲勝。",
+        "tongues": "最先完成 {goal} 次吟誦者獲勝。",
         "bankshot": "最後站著的人獲勝。",
-        "common_hand": "最先完成 4 次擊殺者獲勝。"
+        "common_hand": "最先完成 {goal} 次擊殺者獲勝。"
       },
       "verbs": {
         "lunge": "突刺",

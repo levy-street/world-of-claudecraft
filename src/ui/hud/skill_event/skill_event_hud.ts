@@ -17,13 +17,20 @@ export class SkillEventHud {
   private readonly prompt: SkillEventPromptController;
   private readonly hearts: HeartBar;
 
+  /**
+   * @param paint the elided writers, and the player frame's health FILL element
+   *   (the Hud's cached #pf-hp ref) the heart row seats itself beside.
+   */
   constructor(
     show: ShowSkillEventPrompt,
     join: () => void,
-    writers: Pick<PainterHostWriters, 'setAttr' | 'setStyleProp'>,
+    paint: {
+      writers: Pick<PainterHostWriters, 'setAttr' | 'setStyleProp'>;
+      healthFill: HTMLElement | null;
+    },
   ) {
     this.prompt = new SkillEventPromptController(show, join);
-    this.hearts = new HeartBar(writers);
+    this.hearts = new HeartBar(paint.writers, paint.healthFill);
   }
 
   /** The join prompt, on the Hud's medium band. */

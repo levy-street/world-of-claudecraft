@@ -1698,7 +1698,7 @@ export function runEffects(
           // The Common Hand: a dealt shield holds a fixed share of the
           // shielded fighter's health, whatever the caster's gear.
           value:
-            skillEventHandShieldPoints(ctx, shieldTarget, ability.id) ??
+            skillEventHandShieldPoints(ctx, p, shieldTarget, ability.id) ??
             eff.amount +
               Math.round(p.maxHp * (eff.casterMaxHpPct ?? 0)) +
               absorbBonus(

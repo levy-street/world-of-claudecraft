@@ -5,16 +5,27 @@
 
 import type { SimContext } from '../sim_context';
 import type { Entity } from '../types';
+import { withinSkillEventPrompt } from './skill_event_rules';
 import type { ActiveSkillEvent } from './skill_events';
 
-/** A participant still in the heart fight: alive, a player, hearts left. */
+/** A participant still in the heart fight: alive, a player, hearts left, and
+ *  at the event (a kit verb never reaches, and Bankshot's wall never pulls, a
+ *  fighter who is anywhere else). */
 export function heartFighting(ev: ActiveSkillEvent, e: Entity | undefined): e is Entity {
-  return !!e && !e.dead && e.kind === 'player' && (ev.hearts.get(e.id) ?? 0) > 0;
+  return (
+    !!e &&
+    !e.dead &&
+    e.kind === 'player' &&
+    (ev.hearts.get(e.id) ?? 0) > 0 &&
+    withinSkillEventPrompt(ev, e.pos.x, e.pos.z)
+  );
 }
 
 /** The once-a-second win check of a heart event. */
 export function lastFighterStandingTick(ctx: SimContext, ev: ActiveSkillEvent): void {
-  if (ev.hearts.size < 2) return;
+  // Fighters who left (out of hearts, out of reach) still count toward the
+  // fight having had two sides, so the last one in can win it.
+  if (ev.hearts.size + ev.left.size < 2) return;
   let standing: number | null = null;
   let count = 0;
   for (const pid of ev.hearts.keys()) {

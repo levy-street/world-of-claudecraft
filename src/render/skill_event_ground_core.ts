@@ -162,3 +162,15 @@ export function skillEventBoltPositionInto(
   out.z = bolt.z + bolt.dz * speed * t;
   return out;
 }
+
+/** Set an instanced mesh's live instance count and draw it only while it has
+ *  one: the event meshes are never frustum culled (their instances span the
+ *  arena), so a zero-count mesh left visible would still issue a draw every
+ *  frame of the session. */
+export function setInstanceDrawCount(
+  mesh: { count: number; visible: boolean },
+  count: number,
+): void {
+  mesh.count = count;
+  mesh.visible = count > 0;
+}

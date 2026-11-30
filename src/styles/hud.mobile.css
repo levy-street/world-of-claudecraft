@@ -85,9 +85,10 @@
     top: 6%;
     bottom: auto;
   }
+  /* The keepsake picks are real taps: the 40px touch target floor. */
   body.mobile-touch .skill-event-choice {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
   /* The Common Hand's next-hand preview: the status line already counts down
      to the bell, so a phone keeps only a short row of small icons. */
@@ -117,12 +118,6 @@
     top: calc(50% + 32px);
     bottom: auto;
     transform: none;
-  }
-  @media (orientation: landscape) {
-    body.mobile-touch.skill-event-kit.skill-event-kit #player-frame:not(.pf-detached) {
-      transform: translateY(-50%)
-        scale(calc(var(--mobile-unit-frame-scale-landscape) * var(--mobile-chrome-scale, 1)));
-    }
   }
   body.mobile-touch.operating-vehicle #player-frame:not(.pf-detached) {
     top: calc(var(--app-vh, 100dvh) - 230px);
@@ -9557,6 +9552,12 @@
     body.mobile-touch.xhb-mode #player-frame {
       transform: translateX(-50%)
         translateY(calc(-1 * var(--xhb-lift, var(--mobile-xhb-lift-fallback))))
+        scale(calc(var(--mobile-unit-frame-scale-landscape) * var(--mobile-chrome-scale, 1)));
+    }
+    /* The skill event's left-edge frame seat (portrait rule near the top of this
+       sheet) at landscape's own scale. */
+    body.mobile-touch.skill-event-kit.skill-event-kit #player-frame:not(.pf-detached) {
+      transform: translateY(-50%)
         scale(calc(var(--mobile-unit-frame-scale-landscape) * var(--mobile-chrome-scale, 1)));
     }
     body.mobile-touch #player-frame .uf-bars {

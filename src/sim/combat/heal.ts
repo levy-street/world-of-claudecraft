@@ -129,7 +129,7 @@ export function applyHeal(
   if (target.dead) return 0;
   // The Common Hand: a dealt heal on one of its fighters restores a fixed share
   // of health, whatever the gear (pvp/skill_events.ts skillEventHandHealPoints).
-  const handHeal = skillEventHandHealPoints(ctx, target, abilityId ?? ability);
+  const handHeal = skillEventHandHealPoints(ctx, source, target, abilityId ?? ability);
   if (handHeal !== null) {
     amount = handHeal;
     alreadyResolved = true;

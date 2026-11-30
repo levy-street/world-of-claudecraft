@@ -15964,9 +15964,9 @@ export const id_ID: EnTranslations = {
       "goals": {
         "riposte": "Last fencer standing wins.",
         "footprints": "Last one with hearts left wins.",
-        "tongues": "First to finish 5 chants wins.",
+        "tongues": "First to finish {goal} chants wins.",
         "bankshot": "Last one standing wins.",
-        "common_hand": "First to 4 killing blows wins."
+        "common_hand": "First to {goal} killing blows wins."
       },
       "verbs": {
         "lunge": "Lunge",

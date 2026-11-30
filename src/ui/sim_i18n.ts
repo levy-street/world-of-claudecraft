@@ -722,6 +722,12 @@ const baseEnTable = {
   'skillEvent.tooFar': 'You are too far from the event to join it.',
   'skillEvent.none': 'There is no event to join right now.',
   'skillEvent.notYet': "You can't do that yet.",
+  // Leaving an event, being out of one, and the keepsake-only cast lock
+  // (SKILL_EVENT_LEFT_LINE, _OUT_LINE, _KEEPSAKE_ONLY_LINE, _NO_KEEPSAKE_LINE).
+  'skillEvent.left': 'You have left the event.',
+  'skillEvent.out': 'You are out of this event.',
+  'skillEvent.keepsakeOnly': 'Only your keepsake can be used during the event.',
+  'skillEvent.noKeepsake': 'Choose a keepsake to use a class ability during the event.',
   // The aid refusal (WORLD_PVP_AID_REFUSED_LINE, voiced by
   // src/sim/combat/casting_lifecycle.ts): placeholder-free, EXACT-mapped too.
   'worldPvp.aidRefused': 'You cannot aid a World PvP enemy: invite them to your party first.',

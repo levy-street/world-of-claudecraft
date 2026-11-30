@@ -6,7 +6,7 @@
 //            where, the map marks the arena, and a player near it is offered
 //            the join prompt (joining raises the World PvP flag);
 //   running  from the start until the rule set names a winner or the hard
-//            cap; a flagged player who steps into the arena joins on entry;
+//            cap; anyone near the arena may still join through the prompt;
 //   ended    the winner earns SKILL_EVENT_WIN_HONOR and every other
 //            participant SKILL_EVENT_PARTICIPATION_HONOR; each player killing
 //            blow inside the event already paid SKILL_EVENT_KILL_HONOR, with no
@@ -25,7 +25,7 @@ import { ZONES } from '../data';
 import { Rng } from '../rng';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import type { Entity } from '../types';
+import type { Entity, SimConfig } from '../types';
 import { grantHonor } from './honor';
 import {
   BANKSHOT_BOLT_SPEED,
@@ -82,8 +82,14 @@ export interface ActiveSkillEvent {
   phase: SkillEventPhase;
   startsAt: number;
   endsAt: number;
-  /** Everyone who joined, by pid, in join order. */
+  /** Everyone taking part, by pid, in join order. A fighter who leaves (out of
+   *  reach, out of hearts, logged out: leaveSkillEvent) is removed. */
   participants: number[];
+  /** The same pids as `participants`, for the per-hit and per-tick lookups. */
+  joined: Set<number>;
+  /** Fighters who left a running heart event: they may not join it again (a
+   *  rejoin would hand them fresh hearts). */
+  left: Set<number>;
   /** Seconds each participant has spent inside the running arena. */
   presence: Map<number, number>;
   /** Hearts left, by pid, in a heart event once it runs (SKILL_EVENT_HEART_KINDS). */
@@ -215,6 +221,14 @@ export const SKILL_EVENT_NONE_LINE = 'There is no event to join right now.';
 /** A kit button pressed when its verb cannot fire (a cooldown, silenced, no
  *  one in reach): the error toast says so instead of nothing happening. */
 export const SKILL_EVENT_NOT_YET_LINE = "You can't do that yet.";
+/** Told to a fighter who walks out of reach, runs out of hearts or teleports away. */
+export const SKILL_EVENT_LEFT_LINE = 'You have left the event.';
+/** A fighter who left a running heart event tries to join it again. */
+export const SKILL_EVENT_OUT_LINE = 'You are out of this event.';
+/** The cast lock, said instead of a silent refusal. */
+export const SKILL_EVENT_KEEPSAKE_ONLY_LINE = 'Only your keepsake can be used during the event.';
+export const SKILL_EVENT_NO_KEEPSAKE_LINE =
+  'Choose a keepsake to use a class ability during the event.';
 
 function zoneName(zoneId: string): string {
   return ZONES.find((zone) => zone.id === zoneId)?.name ?? zoneId;
@@ -272,6 +286,8 @@ function openEvent(ctx: SimContext, ordinal: number, startsAt: number): ActiveSk
     startsAt,
     endsAt: startsAt + SKILL_EVENT_MAX_SECONDS,
     participants: [],
+    joined: new Set(),
+    left: new Set(),
     presence: new Map(),
     hearts: new Map(),
     heartLostAt: new Map(),
@@ -321,9 +337,18 @@ function clearHearts(ctx: SimContext, ev: ActiveSkillEvent): void {
   ev.hearts.clear();
 }
 
+/** Standing at the event: inside the arena or within the join prompt's reach.
+ *  Every event rule (hearts, the cast lock, kit verbs, the Common Hand's equal
+ *  shares, Bankshot's wall) applies only here; a fighter found anywhere else
+ *  has left. Instances, rifts and flight paths are all far outside it. */
+export function atSkillEvent(ev: ActiveSkillEvent, e: Entity): boolean {
+  return withinSkillEventPrompt(ev, e.pos.x, e.pos.z);
+}
+
 function addParticipant(ctx: SimContext, ev: ActiveSkillEvent, pid: number): void {
-  if (ev.participants.includes(pid)) return;
+  if (ev.joined.has(pid)) return;
   ev.participants.push(pid);
+  ev.joined.add(pid);
   // A player who joins a running heart event starts on full hearts.
   if (ev.phase === 'running' && SKILL_EVENT_HEART_KINDS.has(ev.kind)) {
     setHearts(ctx, ev, pid, SKILL_EVENT_HEARTS);
@@ -331,18 +356,62 @@ function addParticipant(ctx: SimContext, ev: ActiveSkillEvent, pid: number): voi
   notice(ctx, pid, SKILL_EVENT_JOINED_LINE);
 }
 
-/** While running, a flagged player who walks into the arena joins on entry,
- *  and every living participant inside it banks a second of presence. */
+/** Every living participant inside the running arena banks a second of
+ *  presence. Nobody joins by walking in: joining is always the prompt's
+ *  Accept, so a flagged player passing through is never locked into the kit. */
 function updatePresence(ctx: SimContext, ev: ActiveSkillEvent, seconds: number): void {
-  for (const [pid, meta] of ctx.players) {
+  for (const pid of ev.participants) {
     const e = ctx.entities.get(pid);
     if (!e || e.hp <= 0 || e.dead) continue;
     if (!insideSkillEventCircle(ev, SKILL_EVENT_RADIUS, e.pos.x, e.pos.z)) continue;
-    if (!ev.participants.includes(pid)) {
-      if (!isWorldPvpFlagged(meta)) continue;
-      addParticipant(ctx, ev, pid);
-    }
     ev.presence.set(pid, (ev.presence.get(pid) ?? 0) + seconds);
+  }
+}
+
+/** Take `pid` out of the event: the cast lock, hearts, kit and tells go with
+ *  them, and the event's rules stop applying to them at once. What they earned
+ *  stays (kills, hearts taken, presence), so the end still pays them. Leaving a
+ *  running heart event is final for that event. `notify` is false for a logout
+ *  (nobody to tell). */
+export function leaveSkillEvent(
+  ctx: SimContext,
+  ev: ActiveSkillEvent,
+  pid: number,
+  notify = true,
+): void {
+  if (!ev.joined.delete(pid)) return;
+  const i = ev.participants.indexOf(pid);
+  if (i >= 0) ev.participants.splice(i, 1);
+  if (ev.phase === 'running' && SKILL_EVENT_HEART_KINDS.has(ev.kind)) ev.left.add(pid);
+  ev.hearts.delete(pid);
+  ev.heartLostAt.delete(pid);
+  ev.kits.delete(pid);
+  ev.commonHand?.casts.delete(pid);
+  ev.commonHand?.respawnAt.delete(pid);
+  const e = ctx.entities.get(pid);
+  if (e) {
+    delete e.eventHearts;
+    delete e.eventStance;
+    delete e.eventStanceFill;
+    delete e.eventCastId;
+    delete e.eventUnseen;
+  }
+  if (notify && e) notice(ctx, pid, SKILL_EVENT_LEFT_LINE);
+}
+
+/** Every tick: drop each participant who is no longer at the event. Gone or
+ *  logged out, out of reach (walked off, hearthed, took a flight or a portal),
+ *  or knocked out of a running heart event (no hearts left). */
+function sweepLeavers(ctx: SimContext, ev: ActiveSkillEvent): void {
+  const hearts = ev.phase === 'running' && SKILL_EVENT_HEART_KINDS.has(ev.kind);
+  for (let i = ev.participants.length - 1; i >= 0; i--) {
+    const pid = ev.participants[i];
+    const e = ctx.entities.get(pid);
+    if (!e || e.kind !== 'player' || !ctx.players.has(pid)) {
+      leaveSkillEvent(ctx, ev, pid, false);
+    } else if (!atSkillEvent(ev, e) || (hearts && (ev.hearts.get(pid) ?? 0) <= 0)) {
+      leaveSkillEvent(ctx, ev, pid);
+    }
   }
 }
 
@@ -385,10 +454,20 @@ function updateSchedule(ctx: SimContext): void {
   state.active = openEvent(ctx, plan.ordinal, plan.startsAt);
 }
 
-/** The once-a-second pass, from the Sim tick. */
-export function updateSkillEvents(ctx: SimContext): void {
+/** From the Sim tick, right after the hill: closes the hill's profiler lap, runs
+ *  the events, and times them as their own lap. */
+export function updateSkillEvents(ctx: SimContext, lap?: SimConfig['perfLap']): void {
+  lap?.('hill');
+  runSkillEvents(ctx);
+  lap?.('skillEvents');
+}
+
+/** Every tick (the leaver sweep and the rule's per-tick hook), then the
+ *  once-a-second pass. */
+function runSkillEvents(ctx: SimContext): void {
   const state = ctx.skillEventState;
   const live = state.active;
+  if (live) sweepLeavers(ctx, live);
   if (live?.phase === 'running') {
     skillEventRules(live.kind)?.everyTick?.(ctx, live);
     syncStances(ctx, live);
@@ -433,7 +512,11 @@ export function joinSkillEvent(ctx: SimContext, pid: number): boolean {
   }
   const r = livePlayer(ctx, pid);
   if (!r) return false;
-  if (ev.participants.includes(pid)) return false;
+  if (ev.joined.has(pid)) return false;
+  if (ev.left.has(pid)) {
+    ctx.error(pid, SKILL_EVENT_OUT_LINE);
+    return false;
+  }
   if (!withinSkillEventPrompt(ev, r.e.pos.x, r.e.pos.z)) {
     ctx.error(pid, SKILL_EVENT_TOO_FAR_LINE);
     return false;
@@ -462,7 +545,7 @@ export function skillEventOnPlayerDeath(
   if (!owner || victim.kind !== 'player' || owner.kind !== 'player' || owner.id === victim.id) {
     return;
   }
-  if (!ev.participants.includes(victim.id) || !ev.participants.includes(owner.id)) return;
+  if (!ev.joined.has(victim.id) || !ev.joined.has(owner.id)) return;
   // Only a kill AT the event counts: both players within the prompt reach.
   if (!withinSkillEventPrompt(ev, victim.pos.x, victim.pos.z)) return;
   if (!withinSkillEventPrompt(ev, owner.pos.x, owner.pos.z)) return;
@@ -485,7 +568,7 @@ export function skillEventInfoFor(
   if (!ev || pid < 0) return null; // pid -1: a host with no primary player
   const e = ctx.entities.get(pid);
   const meta = ctx.players.get(pid);
-  const joined = ev.participants.includes(pid);
+  const joined = ev.joined.has(pid);
   const near = !!e && withinSkillEventPrompt(ev, e.pos.x, e.pos.z);
   return {
     kind: ev.kind,
@@ -500,9 +583,10 @@ export function skillEventInfoFor(
         : SKILL_EVENT_RADIUS,
     minutesLeft: skillEventMinutesUntil(ev.phase === 'warning' ? ev.startsAt : ev.endsAt, ctx.time),
     joined,
-    // The join prompt: near the arena, not in it yet, and not already flagged
-    // (a flagged player joins by stepping in, so they are never asked).
-    canJoin: near && !joined && !!meta && !isWorldPvpFlagged(meta),
+    // The join prompt: near the arena and not in the event. A flagged player is
+    // asked too (nobody joins by walking in). Never after leaving a running
+    // heart event.
+    canJoin: near && !joined && !!meta && !ev.left.has(pid),
     participants: ev.participants.length,
     yourKills: ev.kills.get(pid) ?? 0,
     score: joined ? (skillEventRules(ev.kind)?.scoreFor?.(ev, pid) ?? null) : null,
@@ -525,7 +609,8 @@ function skillEventBlocksDamage(ctx: SimContext, source: Entity | null, target: 
   const owner =
     source.kind === 'mob' && source.ownerId !== null ? ctx.entities.get(source.ownerId) : source;
   if (!owner || owner.kind !== 'player') return false;
-  return ev.participants.includes(target.id) && ev.participants.includes(owner.id);
+  if (!ev.joined.has(target.id) || !ev.joined.has(owner.id)) return false;
+  return atSkillEvent(ev, target) && atSkillEvent(ev, owner);
 }
 
 /** The hit rule of the heart events, from the top of dealDamage (before any
@@ -549,12 +634,18 @@ export function skillEventTakeHeart(
     delete target.eventHearts; // stale: the fight is over for this entity
     return false;
   }
+  // Away from the arena the hearts protect nobody: the fighter has left
+  // (walked off, teleported), and the hit lands as an ordinary one.
+  if (!atSkillEvent(ev, target)) {
+    leaveSkillEvent(ctx, ev, target.id);
+    return false;
+  }
   const owner =
     source?.kind === 'mob' && source.ownerId !== null
       ? (ctx.entities.get(source.ownerId) ?? null)
       : source;
   if (!owner || owner.eventHearts === undefined) return true;
-  if (!ev.hearts.has(owner.id) || owner.dead) return true;
+  if (!ev.hearts.has(owner.id) || owner.dead || !atSkillEvent(ev, owner)) return true;
   // Only a kit verb's hit counts, and only a kit verb can strike its own
   // owner (a Bankshot bolt coming back): nothing else ever self-damages here.
   if (ev.verbHitFrom !== owner.id) return true;
@@ -627,8 +718,12 @@ function syncStances(ctx: SimContext, ev: ActiveSkillEvent): void {
 /** A fighter pressed one of the event's kit verbs. */
 export function skillEventAction(ctx: SimContext, pid: number, verb: string): boolean {
   const ev = ctx.skillEventState.active;
-  if (!ev || ev.phase !== 'running' || !ev.participants.includes(pid)) return false;
+  if (!ev || ev.phase !== 'running' || !ev.joined.has(pid)) return false;
   if (!SKILL_EVENT_VERBS[ev.kind].includes(verb)) return false;
+  // A verb works only at the event (a dash or sidestep is no blink anywhere
+  // else); the per-tick sweep removes anyone away from it.
+  const p = ctx.entities.get(pid);
+  if (!p || !atSkillEvent(ev, p)) return false;
   const done = skillEventRules(ev.kind)?.action?.(ctx, ev, pid, verb) ?? false;
   if (!done) ctx.error(pid, SKILL_EVENT_NOT_YET_LINE);
   return done;
@@ -638,7 +733,7 @@ export function skillEventAction(ctx: SimContext, pid: number, verb: string): bo
  *  warning or while it runs). Refused for an unknown or ineligible ability. */
 export function skillEventPickKeepsake(ctx: SimContext, pid: number, abilityId: string): boolean {
   const ev = ctx.skillEventState.active;
-  if (!ev || !ev.participants.includes(pid)) return false;
+  if (!ev || !ev.joined.has(pid)) return false;
   const meta = ctx.players.get(pid);
   const known = meta?.known.find((k) => k.def.id === abilityId);
   if (!known || !keepsakeEligible(known.def)) return false;
@@ -646,11 +741,16 @@ export function skillEventPickKeepsake(ctx: SimContext, pid: number, abilityId: 
   return true;
 }
 
-/** The cast lock: while an event runs, a fighter may cast only their keepsake. */
+/** The cast lock: while an event runs, a fighter may cast only their keepsake.
+ *  A refusal says why (no keepsake chosen yet, or not the keepsake). The lock
+ *  ends the moment the fighter leaves (leaveSkillEvent). */
 export function skillEventCastAllowed(ctx: SimContext, pid: number, abilityId: string): boolean {
   const ev = ctx.skillEventState.active;
-  if (!ev || ev.phase !== 'running' || !ev.participants.includes(pid)) return true;
-  return ev.kits.get(pid)?.keepsake === abilityId;
+  if (!ev || ev.phase !== 'running' || !ev.joined.has(pid)) return true;
+  const keepsake = ev.kits.get(pid)?.keepsake ?? null;
+  if (keepsake === abilityId) return true;
+  ctx.error(pid, keepsake === null ? SKILL_EVENT_NO_KEEPSAKE_LINE : SKILL_EVENT_KEEPSAKE_ONLY_LINE);
+  return false;
 }
 
 /** The viewer's kit for the readout: verbs with their wait, the keepsake, and
@@ -746,20 +846,33 @@ export function skillEventHandHitPoints(
   const owner =
     source.kind === 'mob' && source.ownerId !== null ? ctx.entities.get(source.ownerId) : source;
   if (!owner || owner.kind !== 'player' || owner.id === target.id) return null;
-  if (!ev.participants.includes(target.id) || !ev.participants.includes(owner.id)) return null;
+  if (!handPair(ev, owner, target)) return null;
   return commonHandHitPoints(ev, target, abilityId, direct);
 }
 
-/** The Common Hand's equal-heal rule, from applyHeal: a dealt heal on one of
- *  its fighters restores a fixed share, or null when the rule does not apply. */
+/** Both sides of a Common Hand rule: two fighters, both at the event. */
+function handPair(ev: ActiveSkillEvent, source: Entity, target: Entity): boolean {
+  return (
+    ev.joined.has(source.id) &&
+    ev.joined.has(target.id) &&
+    atSkillEvent(ev, source) &&
+    atSkillEvent(ev, target)
+  );
+}
+
+/** The Common Hand's equal-heal rule, from applyHeal: a dealt heal from one of
+ *  its fighters on one of its fighters (yourself included) restores a fixed
+ *  share, or null when the rule does not apply (an outsider's heal stays an
+ *  ordinary heal). */
 export function skillEventHandHealPoints(
   ctx: SimContext,
+  source: Entity,
   target: Entity,
   abilityId: string,
 ): number | null {
   const ev = ctx.skillEventState.active;
   if (!ev || ev.kind !== 'common_hand' || ev.phase !== 'running') return null;
-  if (!ev.participants.includes(target.id)) return null;
+  if (!handPair(ev, source, target)) return null;
   return commonHandHealPoints(ev, target, abilityId);
 }
 
@@ -768,11 +881,12 @@ export function skillEventHandHealPoints(
  *  the rule does not apply. */
 export function skillEventHandShieldPoints(
   ctx: SimContext,
+  source: Entity,
   target: Entity,
   abilityId: string,
 ): number | null {
   const ev = ctx.skillEventState.active;
   if (!ev || ev.kind !== 'common_hand' || ev.phase !== 'running') return null;
-  if (!ev.participants.includes(target.id)) return null;
+  if (!handPair(ev, source, target)) return null;
   return commonHandShieldPoints(ev, target, abilityId);
 }

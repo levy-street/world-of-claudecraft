@@ -25,6 +25,13 @@
 // ring link them: that residual is accepted. A rejected twin is disposed and
 // the next hill tries again; the same hill never does, since sync runs every
 // frame.
+//
+// An hourly skill event's arena draws through the same builder. It fires every
+// hour, so its owner warms the twin at construction (`warmAtConstruction`) and
+// the first warning ring of the session already finds both programs linked.
+// The arena's field closes, so a radius change keeps the standing group and
+// both materials and swaps only the two draped geometries; only a new spot
+// builds a new mesh set.
 
 import * as THREE from 'three';
 import type { HillInfo } from '../world_api/world_pvp';
@@ -39,8 +46,8 @@ import {
   hillPulseSpeed,
   hillRadialStops,
   hillRimAlpha,
-  hillRingKey,
   hillRingPlan,
+  hillRingSpotKey,
 } from './hill_ring_core';
 
 /** Around the circumference: about two yards apart on a 50 yd circle. */
@@ -61,11 +68,29 @@ export type HillRingInput = Pick<
  *  parallel compile is not supported. */
 export type HillRingCompileGate = (target: THREE.Object3D) => Promise<unknown>;
 
+export interface HillRingOptions {
+  /** Hand the twin to the gate now instead of at the first ring: the hourly
+   *  skill event arena, whose first warning must never link live. */
+  warmAtConstruction?: boolean;
+}
+
+/** What a twin warmed before any ring is seen is built from: no program key
+ *  input reads the spot, the size or the colour. */
+const CONSTRUCTION_TWIN_INPUT: HillRingInput = {
+  x: 0,
+  z: 0,
+  radius: TWIN_RADIUS,
+  phase: 'warning',
+  holder: 'none',
+  challenger: 'none',
+};
+
 interface RingVisual {
   group: THREE.Group;
+  fill: THREE.Mesh;
+  rim: THREE.Mesh;
   rimMat: THREE.MeshBasicMaterial;
   fillMat: THREE.MeshBasicMaterial;
-  ownedGeometries: THREE.BufferGeometry[];
   phase: number;
   hillPhase: HillInfo['phase'];
   holder: HillInfo['holder'];
@@ -73,15 +98,20 @@ interface RingVisual {
 }
 
 export class HillRingVisuals {
-  private visual: { key: string; ring: RingVisual } | null = null;
-  private twin: THREE.Group | null = null;
+  private visual: { spot: string; radius: number; ring: RingVisual } | null = null;
+  private twin: RingVisual | null = null;
   private failedTwinKey: string | null = null;
 
   constructor(
     private readonly scene: THREE.Scene,
     private readonly compileGate: HillRingCompileGate | undefined,
     private readonly groundY: (x: number, z: number) => number,
-  ) {}
+    options: HillRingOptions = {},
+  ) {
+    if (options.warmAtConstruction && compileGate) {
+      this.warmTwin(CONSTRUCTION_TWIN_INPUT, null, compileGate);
+    }
+  }
 
   /** Called each frame with IWorld.hillInfo (null while no hill stands), or an
    *  event arena's ring input. */
@@ -90,15 +120,18 @@ export class HillRingVisuals {
       this.clear();
       return;
     }
-    const key = hillRingKey(info);
-    if (!this.twin && this.compileGate && key !== this.failedTwinKey) {
-      this.warmTwin(info, key, this.compileGate);
+    const spot = hillRingSpotKey(info);
+    if (!this.twin && this.compileGate && spot !== this.failedTwinKey) {
+      this.warmTwin(info, spot, this.compileGate);
     }
-    if (this.visual && this.visual.key !== key) this.clear();
+    if (this.visual && this.visual.spot !== spot) this.clear();
     if (!this.visual) {
       const ring = this.create(info);
       this.scene.add(ring.group);
-      this.visual = { key, ring };
+      this.visual = { spot, radius: info.radius, ring };
+    } else if (this.visual.radius !== info.radius) {
+      this.reshape(this.visual.ring, info);
+      this.visual.radius = info.radius;
     }
     this.visual.ring.hillPhase = info.phase;
     this.visual.ring.holder = info.holder;
@@ -130,16 +163,36 @@ export class HillRingVisuals {
     this.visual = null;
   }
 
-  private warmTwin(info: HillRingInput, key: string, gate: HillRingCompileGate): void {
+  /** Release the live ring and the twin (the renderer's teardown). */
+  dispose(): void {
+    this.clear();
+    const twin = this.twin;
+    this.twin = null;
+    if (twin) disposeRing(twin);
+  }
+
+  /** A radius change on the standing spot: new draped geometries under the
+   *  same group and the same two materials, so no program is touched. */
+  private reshape(ring: RingVisual, info: HillRingInput): void {
+    const { fill, rim } = this.bands(info);
+    ring.fill.geometry.dispose();
+    ring.rim.geometry.dispose();
+    ring.fill.geometry = fill;
+    ring.rim.geometry = rim;
+  }
+
+  /** `key` is the spot the twin was warmed at, null for one warmed at
+   *  construction: a rejected twin retries at the next spot. */
+  private warmTwin(info: HillRingInput, key: string | null, gate: HillRingCompileGate): void {
     const ring = this.create({ ...info, radius: TWIN_RADIUS });
     const twin = ring.group;
     twin.name = 'hill-ring-twin';
     twin.visible = false;
-    this.twin = twin;
+    this.twin = ring;
     gate(twin).catch((error) => {
-      if (this.twin !== twin) return;
+      if (this.twin !== ring) return;
       this.twin = null;
-      this.failedTwinKey = key;
+      this.failedTwinKey = key ?? this.visual?.spot ?? null;
       disposeRing(ring);
       // A renderer shutdown rejects its queued work on purpose.
       if (isGpuQueueShutdown(error)) return;
@@ -169,6 +222,29 @@ export class HillRingVisuals {
     const plan = hillRingPlan(0, info);
     const fillMat = this.material(plan.color, plan.fillOpacity, false);
     const rimMat = this.material(plan.color, plan.ringOpacity, true);
+    const bands = this.bands(info);
+    const fill = new THREE.Mesh(bands.fill, fillMat);
+    // Ground band, above the world's own marks and under every player and boss
+    // floor effect (docs/design/vfx-floor-layering.md).
+    fill.renderOrder = floorVfxRenderOrder('ground', 5);
+    const rim = new THREE.Mesh(bands.rim, rimMat);
+    rim.renderOrder = floorVfxRenderOrder('ground', 6);
+    group.add(fill, rim);
+    return {
+      group,
+      fill,
+      rim,
+      rimMat,
+      fillMat,
+      phase: 0,
+      hillPhase: info.phase,
+      holder: info.holder,
+      challenger: info.challenger,
+    };
+  }
+
+  /** The wash and the rim draped at the ring's spot and size. */
+  private bands(info: HillRingInput): { fill: THREE.BufferGeometry; rim: THREE.BufferGeometry } {
     const fillStops = hillRadialStops(info.radius, 0, 1, HILL_RADIAL_STEP_YARDS);
     const rimStops = hillRadialStops(
       info.radius,
@@ -176,24 +252,9 @@ export class HillRingVisuals {
       HILL_RIM_OUTER_T,
       HILL_RIM_STEP_YARDS,
     );
-    const fillGeo = this.drapedBand(info, fillStops, hillFillAlpha);
-    const rimGeo = this.drapedBand(info, rimStops, hillRimAlpha);
-    const fill = new THREE.Mesh(fillGeo, fillMat);
-    // Ground band, above the world's own marks and under every player and boss
-    // floor effect (docs/design/vfx-floor-layering.md).
-    fill.renderOrder = floorVfxRenderOrder('ground', 5);
-    const rim = new THREE.Mesh(rimGeo, rimMat);
-    rim.renderOrder = floorVfxRenderOrder('ground', 6);
-    group.add(fill, rim);
     return {
-      group,
-      rimMat,
-      fillMat,
-      ownedGeometries: [fillGeo, rimGeo],
-      phase: 0,
-      hillPhase: info.phase,
-      holder: info.holder,
-      challenger: info.challenger,
+      fill: this.drapedBand(info, fillStops, hillFillAlpha),
+      rim: this.drapedBand(info, rimStops, hillRimAlpha),
     };
   }
 
@@ -238,5 +299,6 @@ export class HillRingVisuals {
 function disposeRing(ring: RingVisual): void {
   ring.rimMat.dispose();
   ring.fillMat.dispose();
-  for (const geo of ring.ownedGeometries) geo.dispose();
+  ring.fill.geometry.dispose();
+  ring.rim.geometry.dispose();
 }

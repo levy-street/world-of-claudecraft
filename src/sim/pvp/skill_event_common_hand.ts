@@ -29,7 +29,7 @@ import type { SimContext } from '../sim_context';
 import { revivePlayerAt } from '../spirit';
 import type { AbilityDef, Entity } from '../types';
 import { KEEPSAKE_EXCLUDED_IDS, kitFor, verbReady } from './skill_event_kit';
-import { SKILL_EVENT_RADIUS } from './skill_event_rules';
+import { SKILL_EVENT_RADIUS, withinSkillEventPrompt } from './skill_event_rules';
 import type { ActiveSkillEvent, SkillEventRuleSet, SkillEventStance } from './skill_events';
 
 export const COMMON_HAND_SECONDS = 60;
@@ -213,8 +213,9 @@ export function commonHandInfo(
 
 function fighter(ctx: SimContext, ev: ActiveSkillEvent, pid: number): Entity | null {
   const e = ctx.entities.get(pid);
-  if (!e || e.dead || e.kind !== 'player' || !ev.participants.includes(pid)) return null;
-  return e;
+  if (!e || e.dead || e.kind !== 'player' || !ev.joined.has(pid)) return null;
+  // Only at the event: a dealt ability never reaches, or fires from, anywhere else.
+  return withinSkillEventPrompt(ev, e.pos.x, e.pos.z) ? e : null;
 }
 
 /** Your target if it is a fighter in reach, else the nearest fighter in front. */
@@ -359,7 +360,7 @@ function everyTick(ctx: SimContext, ev: ActiveSkillEvent): void {
     if (now < at) continue;
     book.respawnAt.delete(pid);
     const e = ctx.entities.get(pid);
-    if (!e || !ev.participants.includes(pid)) continue;
+    if (!e || !ev.joined.has(pid)) continue;
     const rng = new Rng(
       (ctx.cfg.seed ^
         Math.imul(ev.ordinal + 7, 0x85ebca6b) ^
@@ -393,7 +394,7 @@ function stanceOf(
 }
 
 function onDeath(ctx: SimContext, ev: ActiveSkillEvent, victim: Entity): void {
-  if (!ev.participants.includes(victim.id)) return;
+  if (!ev.joined.has(victim.id)) return;
   const book = commonHandBookOf(ctx, ev);
   book.casts.delete(victim.id);
   book.respawnAt.set(victim.id, ctx.time + COMMON_HAND_RESPAWN);

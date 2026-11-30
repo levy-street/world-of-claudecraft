@@ -15964,9 +15964,9 @@ export const ja_JP: EnTranslations = {
       "goals": {
         "riposte": "最後まで立っていた剣士の勝ち。",
         "footprints": "最後までハートが残った者の勝ち。",
-        "tongues": "先に詠唱を5回終えた者の勝ち。",
+        "tongues": "先に詠唱を{goal}回終えた者の勝ち。",
         "bankshot": "最後まで立っていた者の勝ち。",
-        "common_hand": "先にとどめを4回刺した者の勝ち。"
+        "common_hand": "先にとどめを{goal}回刺した者の勝ち。"
       },
       "verbs": {
         "lunge": "突き",

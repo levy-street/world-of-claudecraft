@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   SKILL_EVENT_MARK_DRAW_LIFETIME,
   SKILL_EVENT_STEP_FADE_BUCKETS,
+  setInstanceDrawCount,
   skillEventMarkPose,
   skillEventRingInput,
   skillEventStepBucket,
@@ -86,5 +87,17 @@ describe('skillEventMarkPose', () => {
     expect(later.scale).toBeGreaterThan(fresh.scale);
     expect(later.alpha).toBeLessThan(fresh.alpha);
     expect(skillEventMarkPose('breath', SKILL_EVENT_MARK_DRAW_LIFETIME, out).alpha).toBe(0);
+  });
+});
+
+describe('setInstanceDrawCount', () => {
+  it('draws an instanced mesh only while it has an instance', () => {
+    const mesh = { count: 7, visible: true };
+    setInstanceDrawCount(mesh, 0);
+    expect(mesh).toEqual({ count: 0, visible: false });
+    setInstanceDrawCount(mesh, 3);
+    expect(mesh).toEqual({ count: 3, visible: true });
+    setInstanceDrawCount(mesh, 0);
+    expect(mesh.visible).toBe(false);
   });
 });

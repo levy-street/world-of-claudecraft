@@ -269,6 +269,8 @@ function everyTick(ctx: SimContext, ev: ActiveSkillEvent): void {
   const fighters: Entity[] = [];
   for (const pid of ev.hearts.keys()) {
     const e = ctx.entities.get(pid);
+    // heartFighting holds only at the event: a fighter who hearthed, took a
+    // flight or a portal is never pulled back (and leaves on this tick's sweep).
     if (heartFighting(ev, e)) {
       keepOutOfStones(e, ev, stones, field);
       fighters.push(e);

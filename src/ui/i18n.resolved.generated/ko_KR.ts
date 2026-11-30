@@ -15964,9 +15964,9 @@ export const ko_KR: EnTranslations = {
       "goals": {
         "riposte": "마지막까지 서 있는 검사가 승리합니다.",
         "footprints": "마지막까지 하트가 남은 사람이 승리합니다.",
-        "tongues": "영창을 먼저 5번 마친 사람이 승리합니다.",
+        "tongues": "영창을 먼저 {goal}번 마친 사람이 승리합니다.",
         "bankshot": "마지막까지 서 있는 사람이 승리합니다.",
-        "common_hand": "먼저 결정타 4번을 넣은 사람이 승리합니다."
+        "common_hand": "먼저 결정타 {goal}번을 넣은 사람이 승리합니다."
       },
       "verbs": {
         "lunge": "찌르기",

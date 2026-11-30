@@ -2,6 +2,11 @@
 // vault_wire.ts precedents): the `/pvp` flag and Skull Bag command boundary,
 // the `wpvp` self key's cadence, and the Skull Bag's own `skb` self key.
 //
+// The hourly skill event rides the same 2 Hz gate, split in two
+// (server/skill_event_wire.ts): the viewer-identical `sevg` is built and
+// stringified once per broadcast pass by a realm-readout memo and shipped raw
+// (the `dfb` pattern), and only the per-viewer fields ride `sevt`.
+//
 // Commands: every field is checked here at the trust boundary; src/sim/pvp/
 // owns every rule, and the Skull Bag's sim entry re-validates the whole action.
 //
@@ -18,7 +23,17 @@ import { skullBagInfoFor } from '../src/sim/pvp/skull_bag';
 import type { PlayerMeta } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
 import { DT } from '../src/sim/types';
-import type { SkullBagAction } from '../src/world_api';
+import type { SkillEventInfo, SkullBagAction } from '../src/world_api';
+import {
+  createRealmReadoutMemo,
+  type RealmReadoutMemo,
+  realmReadoutJson,
+} from './realm_readout_memo';
+import {
+  type SkillEventSharedWire,
+  skillEventSharedWire,
+  skillEventViewerWire,
+} from './skill_event_wire';
 
 // World PvP `wpvp` self key (and the King of the Hill `hill` key, whose 60 s
 // contest bar and whole-minute clock tolerate half-second steps, and the Skull
@@ -209,13 +224,39 @@ export function emitSkillEventBoltsKey(
   emitRaw('sevb', wire.json);
 }
 
+/** The GameServer sim surface the 2 Hz World PvP readouts read. */
+export interface WorldPvpReadoutSim {
+  ctx: SimContext;
+  tickCount: number;
+  meta(pid: number): PlayerMeta | null | undefined;
+  worldPvpInfoFor(pid: number): unknown;
+  hillInfoFor(pid: number): unknown;
+  skillEventInfoFor(pid: number): SkillEventInfo | null;
+}
+
+/** Per sim (one per GameServer): the skill event's viewer-identical readout,
+ *  shared by every session whose gate opens on the same tick; null while no
+ *  event stands. */
+const skillEventReadouts = new WeakMap<object, RealmReadoutMemo<SkillEventSharedWire | null>>();
+
+export function skillEventReadoutOf(sim: object): RealmReadoutMemo<SkillEventSharedWire | null> {
+  let memo = skillEventReadouts.get(sim);
+  if (!memo) {
+    memo = createRealmReadoutMemo<SkillEventSharedWire | null>();
+    skillEventReadouts.set(sim, memo);
+  }
+  return memo;
+}
+
 /** The PvP-ledger scalars (delta-guarded like delve marks, so a fresh session
- *  gets both), the per-tick Footprints in Ash marks and the Bankshot bolts. */
+ *  gets both), the per-tick Footprints in Ash marks and the Bankshot bolts,
+ *  then the 2 Hz readouts: `wpvp`, `hill`, the skill event's `sevg` and
+ *  `sevt`, and the Skull Bag's `skb`. */
 export function emitPvpLedgerKeys(
   maybe: (key: string, value: unknown) => void,
-  maybeRaw: (key: 'sevm' | 'sevb', serialized: string) => void,
-  sim: { ctx: SimContext },
-  session: { lastSent: Record<string, string> },
+  maybeRaw: (key: 'sevm' | 'sevb' | 'sevg', serialized: string) => void,
+  sim: WorldPvpReadoutSim,
+  session: { lastSent: Record<string, string>; lastWpvpWireTick: number },
   meta: Pick<PlayerMeta, 'honor' | 'lifetimeHonor'>,
   anchorPid: number,
 ): void {
@@ -223,4 +264,19 @@ export function emitPvpLedgerKeys(
   maybe('lhonor', meta.lifetimeHonor);
   emitSkillEventMarksKey(maybeRaw, sim, session, anchorPid);
   emitSkillEventBoltsKey(maybeRaw, sim, session, anchorPid);
+  if (sim.tickCount - session.lastWpvpWireTick < WPVP_WIRE_INTERVAL_TICKS) return;
+  session.lastWpvpWireTick = sim.tickCount;
+  maybe('wpvp', sim.worldPvpInfoFor(anchorPid));
+  maybe('hill', sim.hillInfoFor(anchorPid));
+  // Every shared field is pid-independent, so the first due viewer's readout
+  // builds the pass's shared half.
+  const skillEvent = sim.skillEventInfoFor(anchorPid);
+  maybeRaw(
+    'sevg',
+    realmReadoutJson(skillEventReadoutOf(sim), sim.tickCount, () =>
+      skillEventSharedWire(skillEvent),
+    ),
+  );
+  maybe('sevt', skillEventViewerWire(skillEvent));
+  emitSkullBagSelfKey(maybe, sim, session, anchorPid);
 }

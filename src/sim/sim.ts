@@ -6168,9 +6168,9 @@ export class Sim {
     worldPvpMod.updateWorldPvp(this.ctx); // the /pvp clock, zone pass + books sweep; zero rng
     lap?.('worldPvp');
     hillMod.updateHill(this.ctx, weeklyMod.recordWeeklyPvpWin); // King of the Hill (pvp/hill.ts): PRIVATE rng
-    skillEventsMod.updateSkillEvents(this.ctx); // hourly skill events: PRIVATE rng
+    skillEventsMod.updateSkillEvents(this.ctx, lap); // hourly skill events (own lap): PRIVATE rng
     seasonalMod.updateSeasonal(this.ctx); // seasonal events + field boss (rng only in his pull)
-    lap?.('hill');
+    lap?.('seasonal');
     // The Dungeon Finder phase draws ZERO rng (queue bookkeeping + role
     // matching on the sim clock), so appending it here cannot fork the draw order.
     this.updateDungeonFinder();

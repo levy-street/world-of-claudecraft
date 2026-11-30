@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import type { SkillEventInfo, SkillEventMarkBook } from '../world_api/world_pvp';
 import { attachSceneGroupGated } from './gated_scene_attach';
-import { skillEventBoltPositionInto } from './skill_event_ground_core';
+import { setInstanceDrawCount, skillEventBoltPositionInto } from './skill_event_ground_core';
 
 const MAX_STONES = 16;
 const MAX_BOLTS = 128;
@@ -33,9 +33,10 @@ export class BankshotVisuals {
   private readonly s = new THREE.Vector3();
   private readonly e = new THREE.Euler();
   private readonly at = { x: 0, z: 0 };
+  private disposed = false;
 
   constructor(
-    scene: THREE.Scene,
+    private readonly scene: THREE.Scene,
     compileGate: ((target: THREE.Object3D) => Promise<unknown>) | undefined,
     private readonly groundY: (x: number, z: number) => number,
   ) {
@@ -47,7 +48,7 @@ export class BankshotVisuals {
     stoneMat.name = 'skill-event-bankshot:stone';
     this.stones = new THREE.InstancedMesh(stoneGeo, stoneMat, MAX_STONES);
     this.stones.name = 'skill-event-bankshot-stones';
-    this.stones.count = 0;
+    setInstanceDrawCount(this.stones, 0);
     this.stones.frustumCulled = false;
     const boltGeo = new THREE.SphereGeometry(BOLT_RADIUS, 12, 8);
     // Solid, unlit colour: an added glow washed out over bright grass, and a
@@ -56,13 +57,25 @@ export class BankshotVisuals {
     boltMat.name = 'skill-event-bankshot:bolt';
     this.bolts = new THREE.InstancedMesh(boltGeo, boltMat, MAX_BOLTS);
     this.bolts.name = 'skill-event-bankshot-bolts';
-    this.bolts.count = 0;
+    setInstanceDrawCount(this.bolts, 0);
     this.bolts.frustumCulled = false;
     this.bolts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     // Seed the colour attribute so its program key is settled before the gate.
     this.bolts.setColorAt(0, BOLT_SAFE);
     this.group.add(this.stones, this.bolts);
-    attachSceneGroupGated(scene, this.group, compileGate).catch(() => {});
+    attachSceneGroupGated(scene, this.group, compileGate, () => this.disposed).catch(() => {});
+  }
+
+  /** Detach and release both meshes (the renderer's teardown). */
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.scene.remove(this.group);
+    for (const mesh of [this.stones, this.bolts]) {
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+      mesh.dispose();
+    }
   }
 
   sync(info: SkillEventInfo | null, book: SkillEventMarkBook): void {
@@ -78,7 +91,7 @@ export class BankshotVisuals {
       n++;
     }
     if (n > 0 || this.bolts.count > 0) {
-      this.bolts.count = n;
+      setInstanceDrawCount(this.bolts, n);
       this.bolts.instanceMatrix.needsUpdate = true;
       if (this.bolts.instanceColor) this.bolts.instanceColor.needsUpdate = true;
     }
@@ -103,7 +116,7 @@ export class BankshotVisuals {
       this.stones.setMatrixAt(n, this.m.compose(this.p, this.q.setFromEuler(this.e), this.s));
       n++;
     }
-    this.stones.count = n;
+    setInstanceDrawCount(this.stones, n);
     this.stones.instanceMatrix.needsUpdate = true;
   }
 }
