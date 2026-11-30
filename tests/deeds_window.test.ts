@@ -387,6 +387,7 @@ describe('hud wiring', () => {
       h.cine = createCinematicCelebrationGate({
         play: () => audio.achievement(),
         active: () => false,
+        beat: 0,
       });
 
       h.handleDeedUnlocks([{ deedId: 'prog_first_steps' }]);
@@ -489,6 +490,7 @@ describe('hud wiring', () => {
     h.cine = createCinematicCelebrationGate({
       play: () => audio.achievement(),
       active: () => false,
+      beat: 0,
     });
     return h;
   }
