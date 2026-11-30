@@ -4,8 +4,10 @@
 // built at most once per tick and reused by every session in that broadcast
 // pass, instead of once per online viewer. Server-host state only; draws no
 // rng, so it cannot perturb sim determinism. Payload-agnostic: the Vale Cup
-// readout (vcupb) and the dungeon-finder board (dfb) are the two tenants, each
-// on its own GameServer memo field.
+// readout (vcupb) and the dungeon-finder board (dfb) were the first tenants,
+// each on its own GameServer memo field. A payload may itself be null (the
+// skill event's shared readout, sevg, while no event stands): the tick key
+// alone decides a rebuild, so a null payload is still built once per tick.
 export interface RealmReadoutMemo<T> {
   tick: number; // the sim tick the cached object/string were built for (-1 = never)
   shared: T | null;
@@ -19,15 +21,16 @@ export function createRealmReadoutMemo<T>(): RealmReadoutMemo<T> {
 }
 
 // The shared readout object for `tick`, built via `build` only on a tick miss.
-// A rebuild invalidates the cached JSON so realmReadoutJson restringifies.
+// A rebuild invalidates the cached JSON so realmReadoutJson restringifies. The
+// memo starts at tick -1, which no sim tick ever is, so the first read builds.
 export function realmReadoutObject<T>(memo: RealmReadoutMemo<T>, tick: number, build: () => T): T {
-  if (memo.tick !== tick || memo.shared === null) {
+  if (memo.tick !== tick) {
     memo.shared = build();
     memo.json = null;
     memo.tick = tick;
     memo.objectBuilds++;
   }
-  return memo.shared;
+  return memo.shared as T;
 }
 
 // The JSON string of the shared readout for `tick`, stringified only once per

@@ -418,6 +418,13 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     why: 'the player unit frame, facet-routed',
   },
   {
+    call: 'this.skillEventPrompt.paintHearts',
+    band: 'frame',
+    gate: '',
+    surface: 'chrome',
+    why: 'the skill event heart row that stands in for the player health bar during a heart fight; hidden with no eventHearts, facet-routed, and the aria label is cached per (filled, max)',
+  },
+  {
     call: 'this.updateLowHealthVignette',
     band: 'frame',
     gate: '',
@@ -1091,6 +1098,13 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     gate: '',
     surface: 'chrome',
     why: 'the King of the Hill strip while the player stands in the hill zone; the view core short-circuits to hidden with no hill or out of the zone, and the painter elides every repeat',
+  },
+  {
+    call: 'this.skillEventPrompt.update',
+    band: 'medium',
+    gate: '',
+    surface: 'chrome',
+    why: 'the hourly skill event join prompt: the pure core turns canJoin into an edge, so it opens the shared Accept prompt once per arrival in range and closes it when it stops applying, else does nothing',
   },
   {
     call: 'this.bgKillFeed.update',
@@ -1974,7 +1988,9 @@ describe('Hud.update() drives exactly the registered set, on the registered band
       // chrome 99 -> 100: the dungeon objectives tracker's medium-band paint
       // (hud/dungeon/dungeon_tracker_painter.ts), facet-routed like the deed strip.
       // window 53 -> 54: Lantern Hall's guild window (hud/guild_hall/guild_hall_window.ts).
-    ).toEqual({ window: 55, chrome: 101, none: 21 });
+      // chrome 101 -> 103: the hourly skill event join prompt (medium band) and its
+      // heart row (frame band), both hud/skill_event/skill_event_hud.ts.
+    ).toEqual({ window: 55, chrome: 103, none: 21 });
     const windows = HUD_UPDATE_DRIVES.filter((r) => r.surface === 'window');
     expect(windows.map((r) => r.call)).toContain('this.spellbookWindow.tickOpen');
     expect(windows.map((r) => r.call)).toContain('this.refreshOpenTownFocusIfChanged');

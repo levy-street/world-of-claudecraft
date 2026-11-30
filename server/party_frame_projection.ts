@@ -1,10 +1,13 @@
 import {
   type PreparedPartyFrameAura,
   partyFrameAurasForViewer,
+  partyFramePosition,
+  positionHiddenFrom,
   preparePartyFrameAuras,
 } from '../src/sim/party_frame_info';
-import type { Aura } from '../src/sim/types';
+import type { Aura, Entity } from '../src/sim/types';
 import type { PartyInfo, PartyMemberInfo } from '../src/world_api';
+import { round2 } from './tick_perf_log';
 
 export interface PartyFrameProjectionParty {
   id: number;
@@ -17,6 +20,22 @@ export interface PartyFrameProjectionParty {
 export interface PartyFrameMemberProjection {
   member: Omit<PartyMemberInfo, 'auras'>;
   auras: readonly Aura[];
+  /** Footprints in Ash: where every viewer but the member sees them while they
+   *  are unseen (src/sim/party_frame_info.ts partyFramePosition). The shared
+   *  row keeps the live position for the member's own frame. */
+  hiddenPos?: { x: number; z: number };
+}
+
+/** Footprints in Ash: the `hiddenPos` a member projection carries while the
+ *  member is unseen (where every other viewer sees them, rounded like the
+ *  live x/z), or nothing. Spread into the projection the host returns. */
+export function partyFrameHiddenPos(
+  e: Pick<Entity, 'id' | 'eventUnseen' | 'pos'>,
+  eventCentre: { x: number; z: number } | null,
+): { hiddenPos?: { x: number; z: number } } {
+  if (!positionHiddenFrom(e, -1)) return {};
+  const at = partyFramePosition(e, -1, eventCentre);
+  return { hiddenPos: { x: round2(at.x), z: round2(at.z) } };
 }
 
 export type ProjectPartyFrameMember = (pid: number) => PartyFrameMemberProjection | null;
@@ -24,6 +43,7 @@ export type ProjectPartyFrameMember = (pid: number) => PartyFrameMemberProjectio
 interface CachedPartyFrameMember {
   member: Omit<PartyMemberInfo, 'auras'>;
   auras: PreparedPartyFrameAura[];
+  hiddenPos?: { x: number; z: number };
 }
 
 interface CachedPartyFrameProjection {
@@ -59,8 +79,10 @@ export class PartyFrameProjectionCache {
       leader: projection.leader,
       raid: projection.raid,
       master: { ...projection.master },
-      members: projection.members.map(({ member, auras }) => ({
+      members: projection.members.map(({ member, auras, hiddenPos }) => ({
         ...member,
+        // An unseen fighter's live position goes to their own frame only.
+        ...(hiddenPos && member.pid !== viewerId ? hiddenPos : null),
         // Prepared summaries are immutable for the lifetime of this broadcast.
         // Only the per-viewer array is new; rows are safe to share through stringify.
         auras: partyFrameAurasForViewer(auras, viewerId),
@@ -79,6 +101,7 @@ export class PartyFrameProjectionCache {
       members.push({
         member: projection.member,
         auras: preparePartyFrameAuras(projection.auras, projection.member.mhp),
+        ...(projection.hiddenPos ? { hiddenPos: projection.hiddenPos } : null),
       });
     }
     return {

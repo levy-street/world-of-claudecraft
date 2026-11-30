@@ -620,6 +620,18 @@ const HOT_PAINTERS: ReadonlyArray<ScannedPainter> = [
   { file: 'hud/cross_hotbar/cross_hotbar_painter.ts', allow: {}, reflowAllow: {} },
   { file: 'hud/warlock/doom_meter_painter.ts', allow: {}, reflowAllow: {} },
   { file: 'hud/priest/shadow_charge_painter.ts', allow: {}, reflowAllow: {} },
+  // The skill event heart row (hud/skill_event/), painted every frame beside the
+  // player frame. Every raw write sits in ensure(), which builds the row on the
+  // first heart frame and again only if the heart max changes: two className
+  // writes (row, heart), four setAttribute calls (the row's role, aria-valuemin
+  // and aria-valuemax, each heart's aria-hidden) and one innerHTML per heart
+  // (its static SVG). The per-frame writes (both displays, aria-valuenow, the
+  // cached aria-label, each heart's state) are facet-routed.
+  {
+    file: 'hud/skill_event/heart_bar_painter.ts',
+    allow: { '.className': 2, '.setAttribute': 4, '.innerHTML': 1 },
+    reflowAllow: {},
+  },
   // target_dots is the tracker-painter contract on the same budget as the deed
   // and reliquary strips: ONE constructor innerHTML write for the whole row pool,
   // the frame's role + aria-label set once in that same constructor, and every

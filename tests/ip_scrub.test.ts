@@ -290,6 +290,12 @@ const KEEP_EXEMPTIONS: { entry: string; value: string; fieldIncludes: string }[]
   // name (both fields end in items.infernal_quiver.name); any other 'Infernal'
   // still fails the gate.
   { entry: 'Infernal', value: 'Infernal Quiver', fieldIncludes: 'items.infernal_quiver.name' },
+  // PROVISIONAL, pending the maintainer's sign-off on PR #4756: the hourly
+  // duelling skill event keeps the name Riposte at the operator's request. The
+  // denylist arms 'Riposte' for the rogue ability; here it names an open-world
+  // fencing event, never an ability. Scoped to the event's catalog name; any other
+  // 'Riposte' still fails the gate.
+  { entry: 'Riposte', value: 'Riposte', fieldIncludes: 'hud.skillEvent.names.riposte' },
 ];
 function isKeptException(field: string, value: string, entry: string): boolean {
   return KEEP_EXEMPTIONS.some(

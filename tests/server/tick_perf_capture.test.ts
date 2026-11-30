@@ -299,11 +299,12 @@ describe('tick perf capture lifecycle', () => {
     }
   });
 
-  it('registers the 36 base lap names first, then the 13 mob-family buckets', () => {
+  it('registers the 38 base lap names first, then the 13 mob-family buckets', () => {
     // Literal pins: the registry is built by mapping the base names plus the buckets
     // through `sim.${n}`, so comparing these literals against the derived array proves
     // the mapping, not a constant against itself. 35 -> 36: the membership bank
     // courier (5769f2a2596, PR 4281) laps its per-player step as p.courier.
+    // 36 -> 38: the hourly skill events and the seasonal pass get their own laps.
     const base = [
       'sim.respawns',
       'sim.worldBosses',
@@ -334,6 +335,8 @@ describe('tick perf capture lifecycle', () => {
       'sim.battleground',
       'sim.worldPvp',
       'sim.hill',
+      'sim.skillEvents',
+      'sim.seasonal',
       'sim.dfinder',
       'sim.market',
       'sim.postOffice',
@@ -357,12 +360,12 @@ describe('tick perf capture lifecycle', () => {
       'sim.mob.update|reptile',
       'sim.mob.update|other',
     ];
-    expect(base).toHaveLength(36);
+    expect(base).toHaveLength(38);
     expect(buckets).toHaveLength(13);
     // Base names are byte-identical and first; the buckets are appended after and
     // nothing else, so every registered name still reaches the TickProfiler ctor.
-    expect(SIM_LAP_PHASES.slice(0, 36)).toEqual(base);
-    expect(SIM_LAP_PHASES.slice(36)).toEqual(buckets);
+    expect(SIM_LAP_PHASES.slice(0, 38)).toEqual(base);
+    expect(SIM_LAP_PHASES.slice(38)).toEqual(buckets);
     // Each bucket is registered (present in the set the ctor pre-registers).
     const registered = new Set(SIM_LAP_PHASES);
     for (const name of buckets) {

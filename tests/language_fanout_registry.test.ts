@@ -744,6 +744,12 @@ const NOT_A_LANGUAGE_GATE: ReadonlyArray<{
       'lastClock is the authoritative world-quest clock in seconds, compared so the bar can re-anchor its wall-clock extrapolation of the forge timer between snapshots. It is a number that never holds text, and the bar repaints its localized labels on every update through the shared action bar painter, so a locale switch lands on the next frame.',
   },
   {
+    file: 'hud/vehicle/skill_event_action_bar_controller.ts',
+    memos: ['choiceSignature'],
+    reason:
+      "choiceSignature gates the keepsake picker's buttons, whose aria-labels are localized ability names. It is keyed with getI18nRevision() ahead of the ability ids, so setLanguage moves it and the next update() (every frame while the bar is shown, through the vehicle bar) repaints the labels in the new locale. Every other text on the bar (title, status, goal, picker title) is written through the elided writers on every update, and the tooltips resolve on hover.",
+  },
+  {
     file: 'movable_frame.ts',
     memos: ['lastBottom', 'lastHoverCursor', 'lastHoverEdge'],
     reason:
@@ -1740,7 +1746,9 @@ describe('language fan-out: half 2, every signature-gated src/ui surface is clas
       // 37 on the merged tree: both pairs above are present.
       // 38 at the release/v0.43.0 merge into feature/world-quests: the forge
       // action bar's numeric world-quest clock memo.
-    ).toBe(39);
+      // 40 with the hourly skill event bar's choiceSignature, keyed with the
+      // i18n revision so a language switch moves it.
+    ).toBe(40);
   });
 
   it('gives every relocalize() in src/ui a caller in the fan-out', () => {

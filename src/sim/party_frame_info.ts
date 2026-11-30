@@ -160,6 +160,37 @@ export function partyFrameIncomingHeals(
   return incoming;
 }
 
+/** Footprints in Ash (src/sim/pvp/skill_event_footprints.ts): an unseen
+ * fighter (`eventUnseen`) reaches no other client through the entity stream
+ * (server/entity_observation.ts), so no other position readout may carry them
+ * either: not the party and raid frames (which feed the map and minimap dots),
+ * not the friend and guild presence rows. True when `viewerId` must not learn
+ * where `e` stands; the fighter always sees themselves. Pass -1 for a readout
+ * that only ever goes to other players (presence). */
+export function positionHiddenFrom(
+  e: Pick<Entity, 'id' | 'eventUnseen'>,
+  viewerId: number,
+): boolean {
+  return !!e.eventUnseen && e.id !== viewerId;
+}
+
+/** Where a party frame puts a member for one viewer: the live position, except
+ * that an unseen fighter is pinned to the skill event's centre for everyone but
+ * themselves, so the frame says only that they are somewhere in the ash. The
+ * unseen flag lives only while an event runs (the event's end clears it), so
+ * `eventCentre` is null only when nothing is hidden. Both hosts (offline
+ * collectPartyInfo and the server party wire) resolve through here. */
+export function partyFramePosition(
+  e: Pick<Entity, 'id' | 'eventUnseen' | 'pos'>,
+  viewerId: number,
+  eventCentre: { x: number; z: number } | null,
+): { x: number; z: number } {
+  if (eventCentre && positionHiddenFrom(e, viewerId)) {
+    return { x: eventCentre.x, z: eventCentre.z };
+  }
+  return { x: e.pos.x, z: e.pos.z };
+}
+
 /** The role a party/raid frame shows for a member. The spec role is the
  * baseline, with one form-aware exception: a tank-spec druid (Wildfang) in
  * Wolf Form (the `form_cat` shapeshift aura) is a melee damage dealer, so the
@@ -181,6 +212,7 @@ export function collectPartyInfo(ctx: SimContext): PartyInfo | null {
   const incomingHeals = partyFrameIncomingHeals(ctx.entities.values(), (abilityId, casterId) =>
     ctx.resolvedAbility(abilityId, casterId),
   );
+  const eventCentre = ctx.skillEventState.active;
   return {
     leader: party.leader,
     raid: party.raid,
@@ -199,8 +231,8 @@ export function collectPartyInfo(ctx: SimContext): PartyInfo | null {
               mhp: e.maxHp,
               mres: e.maxResource,
               rtype: e.resourceType,
-              x: e.pos.x,
-              z: e.pos.z,
+              // Footprints in Ash: an unseen partner shows at the event centre.
+              ...partyFramePosition(e, ctx.primaryId, eventCentre),
               inCombat: e.inCombat ? 1 : 0,
               group: party.raidGroups.get(mPid) ?? 1,
               absorb: partyFrameAbsorb(e.auras),

@@ -192,7 +192,8 @@ that shape.
 - **The broadcast loop builds shared things once per pass, never per session.** A
   realm-wide viewer-independent readout builds and stringifies ONCE per pass via
   `realm_readout_memo.ts` and rides `maybeRaw(...)` (the dungeon-finder
-  boards are the tenants); events stringify once per batch (`event_frame.ts`) and go out
+  boards and the skill event's shared `sevg` half are the tenants; a null payload
+  still builds once per tick); events stringify once per batch (`event_frame.ts`) and go out
   via `sendRaw`, never re-`send` per session; interest gathering scans each occupied
   grid cell once (`interest_candidates.ts`) and re-applies each viewer's exact radius.
   Refactors here prove byte-identity with pinned tests (`tests/bandwidth.test.ts`,

@@ -55,10 +55,8 @@ describe('realm readout per-pass memo', () => {
 
     // Case 4: repeated object/JSON reads at the SAME tick 5 recompute NEITHER. Dropping
     // the short-circuit entirely (always rebuild) reds this case: every repeated call
-    // would rebuild (objectBuilds/builds would climb past 1). NOTE the narrower mutation
-    // of dropping ONLY the `memo.tick !== tick` operand (leaving `memo.shared === null`)
-    // does NOT red here, because memo.shared is already set; that mutation is caught by
-    // case 5 instead (a new tick would never rebuild).
+    // would rebuild (objectBuilds/builds would climb past 1). Dropping the
+    // `memo.tick !== tick` test is caught by case 5 instead (a new tick would never rebuild).
     realmReadoutObject(memo, 5, build);
     realmReadoutObject(memo, 5, build);
     realmReadoutJson(memo, 5, build);
@@ -77,6 +75,24 @@ describe('realm readout per-pass memo', () => {
     const json6 = realmReadoutJson(memo, 6, build);
     expect(memo.stringifies).toBe(2);
     expect(JSON.parse(json6).queueSizes[3]).toBe(9);
+  });
+
+  it('builds a null payload once per tick too (the skill event sevg while no event stands)', () => {
+    const memo = createRealmReadoutMemo<{ kind: string } | null>();
+    let builds = 0;
+    const build = (): { kind: string } | null => {
+      builds++;
+      return null;
+    };
+    expect(realmReadoutJson(memo, 5, build)).toBe('null');
+    expect(realmReadoutJson(memo, 5, build)).toBe('null');
+    expect(realmReadoutObject(memo, 5, build)).toBeNull();
+    expect(builds).toBe(1);
+    expect(memo.objectBuilds).toBe(1);
+    expect(memo.stringifies).toBe(1);
+    // A new tick still rebuilds, and a payload appearing is served at once.
+    expect(realmReadoutJson(memo, 6, () => ({ kind: 'riposte' }))).toBe('{"kind":"riposte"}');
+    expect(memo.objectBuilds).toBe(2);
   });
 
   it('serves two tenants of distinct types with independent tick keys and counters', () => {
