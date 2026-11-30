@@ -424,7 +424,7 @@ describe('attachTouchFrameDrags', () => {
     };
   }
 
-  it('attaches all four engine indicators by their registry element ids', () => {
+  it('attaches all five engine indicators by their registry element ids', () => {
     const ids = TOUCH_DRAG_FRAMES.map((row) => row.elementId);
     const { els, doc } = fakeDocument(ids);
     const host = fakeHost(
@@ -433,7 +433,7 @@ describe('attachTouchFrameDrags', () => {
       ),
     );
     const drags = attachTouchFrameDrags(doc, () => true, host);
-    expect(drags.drags).toHaveLength(4);
+    expect(drags.drags).toHaveLength(5);
     for (const id of ids) expect(els.get(id)?.classes.has(TOUCH_PLACED_CLASS), id).toBe(true);
     drags.resetAll();
     for (const id of ids) expect(els.get(id)?.classes.size, id).toBe(0);

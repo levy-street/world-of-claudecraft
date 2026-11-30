@@ -1037,6 +1037,18 @@ export const zh_CN: EnTranslations = {
       "fateThreadsConsumeReady": "三层命运丝线：吞噬可将其编织为额外的谴罪。",
       "fateThreadsSentenceReady": "三层命运丝线：裁决可消耗它们以提高18%的伤害。"
     },
+    "druid": {
+      "suntideLabel": "日潮",
+      "moontideLabel": "月潮",
+      "tideFrameLabel": "潮轮",
+      "suntideStatus": "{value}/{max} 日潮",
+      "moontideStatus": "{value}/{max} 月潮",
+      "sunriseOpen": "日出已开启：施放天陨，月涌的打击也会更强",
+      "moonriseOpen": "月出已开启：施放野性弹，日醒的打击也会更强",
+      "noWindow": "潮轮窗口期未开启",
+      "suntideTooltip": "日潮：施放野性弹与蜇刺虫群的每跳伤害会使其累积，最多{max}层。达到{min}层时日醒就绪：它会耗尽全部日潮，超过{min}层的每层使其伤害提高{pct}%，同时刷新蜇刺虫群并开启日出。",
+      "moontideTooltip": "月潮：施放天陨与月光风暴的每跳伤害会使其累积，最多{max}层。达到{min}层时月涌就绪：它会耗尽全部月潮，超过{min}层的每层使其伤害提高{pct}%，同时刷新月光风暴并开启月出。"
+    },
     "priest": {
       "gloomtitheLabel": "幽暗什一",
       "bombLabel": "献纳灵魂炸弹",
@@ -2893,6 +2905,7 @@ export const zh_CN: EnTranslations = {
       "showFriendlyTrack": "显示我给队友的增益",
       "showShieldTrack": "显示我的护盾",
       "classicCombatText": "经典战斗文字",
+      "tidewheelEdgeGlow": "月翼潮轮屏幕光晕",
       "waterRipples": "水面涟漪（尾波）",
       "spellEffects": "法术特效",
       "actionCam": "动作镜头",
@@ -4841,7 +4854,10 @@ export const zh_CN: EnTranslations = {
       "veiledEdgeStrike": "你的下一次潜伏突袭造成的武器伤害提高{pct}%",
       "coldsightRead": "你的下一次引弓长射造成的伤害提高{longDrawPct}%，或你的下一次凶邪射击造成的伤害提高{fellShotPct}%",
       "duskEconomy": "技能的能量消耗降低{pct}%",
-      "moontide": "月潮：第{stacks}/{max}层。月翼形态下，野性弹、天陨与月种的施法各累积1层。达到{max}层时：月种变为月涌，天陨变为日醒，使用任意一个都会消耗全部3层",
+      "moontide": "月潮：第{stacks}/{max}层。月翼形态下，每次施放天陨累积1层，月光风暴的每跳伤害最多每{icd}秒累积1层。达到{min}层时月涌就绪并消耗全部层数，超过{min}层的每层使其强化{pct}%",
+      "suntide": "日潮：第{stacks}/{max}层。月翼形态下，每次施放野性弹累积1层，蜇刺虫群的每跳伤害最多每{icd}秒累积1层。达到{min}层时日醒就绪并消耗全部层数，超过{min}层的每层使其强化{pct}%",
+      "sunrise": "天陨的施法时间缩短{castPct}%，月光风暴的跳动速度加快{tickPct}%。此时施放的月涌造成的伤害提高{crossPct}%",
+      "moonrise": "野性弹造成的伤害提高{dmgPct}%，蜇刺虫群的跳动速度加快{tickPct}%。此时施放的日醒造成的伤害提高{crossPct}%",
       "oldBlood": "古血：第{stacks}/{max}层。裂爪、剐削、血裂、血噬、横扫利爪与碎骨击的命中各累积1层。达到{max}层时：豹形态下血噬变为血收，巨熊形态下碎骨击变为碎髓",
       "verdance": "繁茂：第{stacks}/{max}层。每施放一次孢愈术、二度绽放或野性愈合累积1层，每层都会缩短野性愈合的施法时间。达到{max}层时，迅捷治愈变为盛放",
       "freeExecute": "下一个符合条件的斩杀技能不消耗资源",
@@ -9668,6 +9684,7 @@ export const zh_CN: EnTranslations = {
       "framesGovernedShardpike": "“编辑框体”也会解锁碎晶长矛栏：这一小排任务道具动作只在你携带碎晶长矛时才会出现在动作条旁；处于解锁状态时它会显示自己的名称标签，因此你可以在战斗开始前就把它摆好，而不必临阵调整。",
       "framesGovernedUnitTooltip": "“编辑框体”也会解锁提示框框体，也就是鼠标所停留对象的信息卡出现的位置：生物的等级与种类，或其他玩家的头衔、公会、等级与职业，以及专精和对应定位。把它拖到任意位置，信息卡就会从那里朝远离屏幕最近边缘的方向展开。在“框体设置”的“显示或隐藏框体”中取消勾选“提示框”，即可完全隐藏这张信息卡。",
       "framesGovernedPriest": "编辑框架还可移动暗影牧师显示幽暗什一和献纳灵魂炸弹的徽章。",
+      "framesGovernedDruid": "编辑框体还可移动月翼德鲁伊的日潮与月潮宝珠。",
       "framesGovernedResourceAndHill": "在“头像框”标签页中开启“分离资源条”后，“编辑框体”也会解锁你的资源条，让你的法力、能量或怒气可以单独放在任意位置；同一标签页中的“资源条宽度”和“资源条高度”可调整它的大小。“编辑框体”也会解锁山丘之王条，同一标签页中的“山丘之王背景不透明度”可淡化它的面板，而文字保持清晰。",
       "barsTitle": "各类条、计时与战斗文字",
       "barsBody": "你施法或引导时，施法条会出现在屏幕中央、动作条正上方，并带着法术的名称与剩余时间。你的目标在它自己的框体上也有一条施法条，好让你看清接下来会发生什么并作出应对。\n\n施法条下方是一条细细的挥击条，它在你两次武器挥击之间填充，让近战或远程攻击者看清下一次自动攻击何时落下。\n\n你的经验条横贯动作条下方的整个宽度，被刻成一段一段，其中较亮的一截表示你已经存下的休息经验。\n\n潜入水下时，屏幕顶部会出现一条蓝色的呼吸条。头没在水里时它会一直下降，耗尽后会闪红并让你开始溺水，而你一浮出水面它就迅速回满。空格键让你上浮，下潜键（默认为 Ctrl）带你潜得更深。\n\n伤害与治疗会以小小的数字从命中之处向上飘起，让你不必读文字也能看懂一场战斗。聊天框里的“战斗”标签页保留着完整的文字记录。",
@@ -10168,7 +10185,7 @@ export const zh_CN: EnTranslations = {
       "healing_touch": "一记施法时间较长的单体大治疗，用于把人奶满。",
       "mark_of_the_wild": "开战前为自己或盟友施加的持续祝福。",
       "moonfire": "瞬间命中并让目标持续燃烧，移动时也很好用。",
-      "moonseed": "在月翼形态下，推进一层月潮并延长月光风暴。",
+      "moonlash": "处于月翼形态时，消耗3层或更多月潮，打出一记强力奥术打击；超过3层的每层都会使其伤害更高。",
       "rejuvenation": "瞬发施放，持续治疗盟友，让你可以继续行动。",
       "thorns": "守护盟友，让近战攻击者在打击时反伤自己。"
     },
@@ -18371,7 +18388,7 @@ export const zh_CN: EnTranslations = {
       },
       "moonfire": {
         "name": "月光风暴",
-        "description": "以月火灼烧敌人，造成 {damage} 点奥术伤害，并附加持续伤害。",
+        "description": "以月火灼烧敌人，造成 {damage} 点奥术伤害，随后在 {duration} 秒内造成 {overTime} 点奥术伤害。",
         "specNote_balance": "让它持续燃烧：月种可将其延长6秒。"
       },
       "moonseed": {
@@ -18389,7 +18406,8 @@ export const zh_CN: EnTranslations = {
       },
       "entangling_roots": {
         "name": "缠握根须",
-        "description": "将目标缠绕在原地，最多持续 12 秒。"
+        "description": "将目标缠绕在原地，最多持续 12 秒。对玩家使用时，{pvpRootDrReset}秒内每次重复的持续时间都减半，第4次无效。",
+        "descriptionWithDot": "将目标缠绕在原地，最多持续 12 秒，并在 12 秒内造成 {overTime} 点自然伤害。对玩家使用时，{pvpRootDrReset}秒内每次重复的持续时间都减半，第4次无效。"
       },
       "bear_form": {
         "name": "巨熊形态",
@@ -18492,7 +18510,8 @@ export const zh_CN: EnTranslations = {
       },
       "insect_swarm": {
         "name": "蜇刺虫群",
-        "description": "敌人被虫群侵袭，在 12 秒内受到 {damage} 点自然伤害。"
+        "description": "敌人被虫群侵袭，在 12 秒内受到 {damage} 点自然伤害。",
+        "specNote_balance": "让它持续嗡鸣：野性弹可将其延长2秒，每次施加最多延长6秒。月翼形态下，其每跳伤害累积1层日潮，最多每8秒一次。日醒会刷新它，月出期间其跳动速度加快20%。"
       },
       "tigers_fury": {
         "name": "豹血",

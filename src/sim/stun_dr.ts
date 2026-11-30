@@ -40,7 +40,8 @@ export function isStunDrCategory(category: CrowdControlDrCategory): boolean {
 // over), the shared 100/50/25/immune multiplier ladder that root and lockout
 // walk, the fixed staged durations for polymorph, and the fear multipliers that
 // scale each ability's authored duration.
-const PVP_ROOT_DR_RESET = 18; // seconds before a repeated PvP root is fresh again
+// Exported for the Gripping Roots tooltip ({pvpRootDrReset}, src/ui/ability_description.ts).
+export const PVP_ROOT_DR_RESET = 18; // seconds before a repeated PvP root is fresh again
 const PVP_STUN_DR_RESET = 18; // stuns share the root-style 100/50/25/immune scheme
 const PVP_POLYMORPH_DR_RESET = 60;
 const PVP_FEAR_DR_RESET = 60;

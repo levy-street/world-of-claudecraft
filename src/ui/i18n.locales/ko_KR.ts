@@ -6273,7 +6273,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '아군 대상에게 야생의 수호를 걸어 30분 동안 방어도를 {buff}만큼 증가시킵니다.',
   'entities.abilities.moonfire.name': '달빛 폭풍',
   'entities.abilities.moonfire.description':
-    '달빛불로 적을 태워 {damage}의 비전 피해와 지속 피해를 입힙니다.',
+    '달빛불로 적을 태워 {damage}의 비전 피해를 입히고, 이후 {duration}초에 걸쳐 {overTime}의 비전 피해를 입힙니다.',
   'entities.abilities.rejuvenation.name': '포자치유',
   'entities.abilities.rejuvenation.description':
     '12초에 걸쳐 대상의 생명력을 {damage}만큼 회복시킵니다.',
@@ -6281,7 +6281,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.thorns.description':
     '대상에게 가시가 돋아 근접 공격자가 {buff}의 자연 피해를 받습니다.',
   'entities.abilities.entangling_roots.name': '옥죄는 뿌리',
-  'entities.abilities.entangling_roots.description': '대상을 최대 12초 동안 제자리에 묶습니다.',
+  'entities.abilities.entangling_roots.description':
+    '대상을 최대 12초 동안 제자리에 묶습니다. 플레이어에게는 {pvpRootDrReset}초 내 반복할 때마다 지속 시간이 이전의 절반이 되며 네 번째는 실패합니다.',
+  'entities.abilities.entangling_roots.descriptionWithDot':
+    '대상을 최대 12초 동안 제자리에 묶고 12초에 걸쳐 {overTime}의 자연 피해를 입힙니다. 플레이어에게는 {pvpRootDrReset}초 내 반복할 때마다 지속 시간이 이전의 절반이 되며 네 번째는 실패합니다.',
   'entities.abilities.bear_form.name': '큰곰 변신',
   'entities.abilities.bear_form.description':
     "곰으로 변신합니다. 방어도 +110%, 최대 생명력 +30%, 전투력이 크게 증가하고, 공격이 분노와 30% 더 많은 위협 수준을 생성합니다. 공격 속도가 두 배가 되는 대신 타격당 피해가 절반이 되며, 각 타격은 두 배의 분노를 생성합니다. 어떤 형상으로 변신하든 짧은 이동 속도 증가 효과인 '성큼걸음'을 얻습니다. 다시 시전하면 시전자 형태로 돌아갑니다.",
@@ -6351,6 +6354,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.insect_swarm.name': '쏘는 벌레 떼',
   'entities.abilities.insect_swarm.description':
     '적이 곤충 떼에 휩싸여 12초에 걸쳐 {damage}의 자연 피해를 입습니다.',
+  'entities.abilities.insect_swarm.specNote_balance':
+    '계속 윙윙거리게 유지하세요: 야생 벼락이 지속시간을 2초 연장하며, 적용 한 번당 최대 6초입니다. 달날개 형상에서는 주기적 피해가 해물결을 1단계 쌓으며, 최대 8초에 한 번입니다. 해돋움이 이를 갱신하며, 월출 동안 주기적 피해가 20% 빨라집니다.',
   'entities.abilities.tigers_fury.name': '스라소니의 피',
   'entities.abilities.tigers_fury.description':
     '기력을 {rage}만큼 즉시 회복하고 전투력을 {duration}초 동안 {buff}만큼 증가시킵니다. 표범 변신 전용.',
@@ -9913,6 +9918,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.abilityHook.mark_of_the_wild': '전투 전에 자신이나 아군에게 걸어 두는 지속형 축복입니다.',
   'guide.abilityHook.mongoose_bite': '적이 회피한 직후에 사용할 수 있게 열리는 반격기입니다.',
   'guide.abilityHook.moonfire': '즉시 타격하고 대상을 계속 불태우므로, 이동 중에 쓰기 좋습니다.',
+  'guide.abilityHook.moonlash':
+    '달날개 형상일 때 달물결을 3단계 이상 소모해 강력한 비전 일격을 가합니다. 3단계를 넘는 1단계마다 더 강하게 적중합니다.',
   'guide.abilityHook.power_word_fortitude':
     '아군의 생명력을 높여 주므로, 전투를 시작하기 전에 시전하고 유지하세요.',
   'guide.abilityHook.power_word_shield': '아군을 보호막으로 감싸 타격이 닿기 전에 흡수합니다.',
@@ -15001,6 +15008,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.options.showFriendlyTrack': '아군에게 건 내 버프 표시',
   'hudChrome.options.showShieldTrack': '내 보호막 표시',
   'hudChrome.options.classicCombatText': '클래식 전투 문자',
+  'hudChrome.options.tidewheelEdgeGlow': '달날개 물결 바퀴 화면 광채',
   'hudChrome.options.stickyTarget': '지면 클릭 시 대상 유지',
   'hudChrome.options.showNameplateDots': '이름표에 내 디버프 표시',
   'hudChrome.options.nameplateDotScale': '이름표 디버프 아이콘 크기',
@@ -17664,8 +17672,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '무기에 치유의 물을 불어넣어 이어지는 회복 흐름을 강화합니다.',
   'guide.abilityHook.measured_shot':
     '신중하게 조준한 원거리 사격으로, 강력한 공격에 쓸 집중을 회복합니다.',
-  'guide.abilityHook.moonseed':
-    '달날개 형상일 때 달물결을 1단계 진행시키고 달빛 폭풍 지속시간을 연장합니다.',
   'guide.abilityHook.oath_chain': '멀리 있는 적을 무리 안으로 끌어당기고 도주를 늦춥니다.',
   'guide.abilityHook.pack_command':
     '동료에게 공격을 명령하고, 야수 해방에 필요한 흉포함을 쌓습니다.',
@@ -18611,7 +18617,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.mendingCurrentPercent':
     '최대 생명력의 {pct}%에 해당하는 치유량을 쇄도하는 치유용으로 저장합니다',
   'hudChrome.auraEffect.moontide':
-    '달물결: {stacks}/{max}단계. 달날개 형상에서 야생 벼락, 창공 낙하, 달씨앗 시전이 각각 1단계를 쌓습니다. {max}단계에서 달씨앗이 달의 격동으로, 창공 낙하가 해돋움으로 변하며, 어느 쪽을 써도 3단계를 모두 소모합니다',
+    '달물결: {stacks}/{max}단계. 달날개 형상에서 창공 낙하 시전마다 1단계, 달빛 폭풍의 주기적 피해로 최대 {icd}초에 한 번 1단계를 쌓습니다. {min}단계부터 달의 격동을 사용할 수 있으며 모든 단계를 소모하고, {min}단계를 넘는 1단계마다 {pct}% 강해집니다',
+  'hudChrome.auraEffect.suntide':
+    '해물결: {stacks}/{max}단계. 달날개 형상에서 야생 벼락 시전마다 1단계, 쏘는 벌레 떼의 주기적 피해로 최대 {icd}초에 한 번 1단계를 쌓습니다. {min}단계부터 해돋움을 사용할 수 있으며 모든 단계를 소모하고, {min}단계를 넘는 1단계마다 {pct}% 강해집니다',
+  'hudChrome.auraEffect.sunrise':
+    '창공 낙하 시전 시간이 {castPct}% 짧아지고 달빛 폭풍의 주기적 피해가 {tickPct}% 빨라집니다. 이 동안 시전한 달의 격동은 {crossPct}% 더 큰 피해를 입힙니다',
+  'hudChrome.auraEffect.moonrise':
+    '야생 벼락이 {dmgPct}% 더 큰 피해를 입히고 쏘는 벌레 떼의 주기적 피해가 {tickPct}% 빨라집니다. 이 동안 시전한 해돋움은 {crossPct}% 더 큰 피해를 입힙니다',
   'hudChrome.auraEffect.necromancyDeathEcho':
     '이전 버전의 죽음의 메아리입니다. 현재 어떤 능력도 이를 소모하지 않습니다',
   'hudChrome.auraEffect.necromancyHarvestMark': '대상이 죽으면 영혼 조각 1개를 생성할 수 있습니다',
@@ -18684,6 +18696,20 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.warlock.fateThreadsLabel': '운명의 실타래',
   'hudChrome.warlock.fateThreadsSentenceReady':
     '운명의 실타래 3개: 선고로 소모하면 피해가 18% 증가합니다.',
+  'hudChrome.druid.suntideLabel': '해물결',
+  'hudChrome.druid.moontideLabel': '달물결',
+  'hudChrome.druid.tideFrameLabel': '물결 바퀴',
+  'hudChrome.druid.suntideStatus': '해물결 {value}/{max}',
+  'hudChrome.druid.moontideStatus': '달물결 {value}/{max}',
+  'hudChrome.druid.sunriseOpen':
+    '일출 활성: 창공 낙하를 시전하세요. 달의 격동이 더 강하게 적중합니다',
+  'hudChrome.druid.moonriseOpen':
+    '월출 활성: 야생 벼락을 시전하세요. 해돋움이 더 강하게 적중합니다',
+  'hudChrome.druid.noWindow': '활성화된 물결 바퀴 효과 없음',
+  'hudChrome.druid.suntideTooltip':
+    '해물결: 야생 벼락 시전과 쏘는 벌레 떼의 주기적 피해로 최대 {max}단계까지 쌓입니다. {min}단계부터 해돋움을 사용할 수 있습니다. 해돋움은 쌓인 해물결을 모두 소모하고, {min}단계를 넘는 1단계마다 {pct}% 더 강하게 적중하며, 쏘는 벌레 떼를 갱신하고 일출을 엽니다.',
+  'hudChrome.druid.moontideTooltip':
+    '달물결: 창공 낙하 시전과 달빛 폭풍의 주기적 피해로 최대 {max}단계까지 쌓입니다. {min}단계부터 달의 격동을 사용할 수 있습니다. 달의 격동은 쌓인 달물결을 모두 소모하고, {min}단계를 넘는 1단계마다 {pct}% 더 강하게 적중하며, 달빛 폭풍을 갱신하고 월출을 엽니다.',
   'hudChrome.warlock.fateThreadsStatus': '운명의 실타래 {value}/{max}.',
   'itemUi.tooltip.useHealingPotionPct':
     '사용: 즉시 최대 생명력의 {percent}%를 회복합니다. 전투 중 사용 가능. 재사용 대기시간 2분.',
@@ -21466,6 +21492,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.priest.bombLabel': '헌납 폭탄',
   'guide.interfacePage.framesGovernedPriest':
     '프레임 편집으로 암흑 사제의 암흑 십일조와 헌납 폭탄 메달도 이동할 수 있습니다.',
+  'guide.interfacePage.framesGovernedDruid':
+    '프레임 편집으로 달날개 드루이드의 해물결과 달물결 구슬도 이동할 수 있습니다.',
   'hudChrome.priest.gloomtitheStatus': '암흑 십일조 {value} / {max}',
   'hudChrome.priest.bombStatus': '헌납 폭탄 충전 {value} / {max}',
   'hudChrome.priest.bombReady': '준비 완료',

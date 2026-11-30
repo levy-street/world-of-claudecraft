@@ -2,15 +2,15 @@
   "scenario": "druid_engines",
   "seed": 2930,
   "sampleEvery": 20,
-  "ticks": 1225,
+  "ticks": 1285,
   "coverage": [
     "class:druid (Moongrove, Wildfang, Groveheart)",
-    "Moontide and Sunwake action replacements with Moonlash and Sunlance phase flips",
+    "Tidewheel Moontide and Suntide banks with Moonlash and Sunlance phase flips",
     "Old Blood landed-strike bank across Wolf and Bruin with both payoffs",
     "Verdance completed-HoT bank and Overbloom harvest"
   ],
-  "draws": 10533,
-  "drawDigest": "68f7577a",
+  "draws": 11130,
+  "drawDigest": "d18161f8",
   "frames": [
     {
       "tick": 0,
@@ -31,7 +31,7 @@
       "time": 1,
       "nextId": 1015,
       "state": "189f93da",
-      "events": "5ce1a959",
+      "events": "a7d6be45",
       "rng": {
         "draws": 0,
         "digest": "811c9dc5"
@@ -41,8 +41,8 @@
       "tick": 40,
       "time": 2,
       "nextId": 1015,
-      "state": "87c037d6",
-      "events": "ab39c33c",
+      "state": "6e8aa076",
+      "events": "0336fae5",
       "rng": {
         "draws": 0,
         "digest": "811c9dc5"
@@ -52,7 +52,7 @@
       "tick": 60,
       "time": 3,
       "nextId": 1015,
-      "state": "62b0cdc5",
+      "state": "7b49d47f",
       "events": "52610379",
       "rng": {
         "draws": 148,
@@ -63,176 +63,209 @@
       "tick": 80,
       "time": 4,
       "nextId": 1015,
-      "state": "bfb43e30",
-      "events": "faa1cca9",
+      "state": "5588b111",
+      "events": "741638a5",
       "rng": {
-        "draws": 335,
-        "digest": "95438f7a"
+        "draws": 330,
+        "digest": "fed98fb6"
       }
     },
     {
       "tick": 100,
       "time": 5,
       "nextId": 1015,
-      "state": "240989ef",
-      "events": "ab39c33c",
+      "state": "f12003b6",
+      "events": "7fc58472",
       "rng": {
-        "draws": 508,
-        "digest": "5c0a76ea"
+        "draws": 506,
+        "digest": "ee832cfb"
       }
     },
     {
       "tick": 120,
       "time": 6,
       "nextId": 1015,
-      "state": "ff0e482a",
-      "events": "c1f324b6",
+      "state": "8e43be28",
+      "events": "0336fae5",
       "rng": {
-        "draws": 705,
-        "digest": "8c7ccaf5"
+        "draws": 707,
+        "digest": "a94aba6b"
       }
     },
     {
       "tick": 140,
       "time": 7,
       "nextId": 1015,
-      "state": "c3c895f1",
-      "events": "ab39c33c",
+      "state": "f3e54e6d",
+      "events": "741638a5",
       "rng": {
-        "draws": 935,
-        "digest": "c16cf65c"
+        "draws": 939,
+        "digest": "2e460279"
       }
     },
     {
       "tick": 160,
       "time": 8,
       "nextId": 1015,
-      "state": "251a08c0",
-      "events": "741638a5",
+      "state": "9a9e2088",
+      "events": "147d606f",
       "rng": {
-        "draws": 1181,
-        "digest": "dfc6915f"
+        "draws": 1169,
+        "digest": "f7fad694"
       }
     },
     {
       "tick": 180,
       "time": 9,
       "nextId": 1015,
-      "state": "c9a02ab5",
-      "events": "57fd8199",
+      "state": "1441d4bb",
+      "events": "0336fae5",
       "rng": {
-        "draws": 1441,
-        "digest": "4bebe501"
+        "draws": 1415,
+        "digest": "c4cbe1fb"
       }
     },
     {
       "tick": 200,
       "time": 10,
       "nextId": 1015,
-      "state": "56985ea0",
-      "events": "ebb6ddc8",
+      "state": "e75dfd04",
+      "events": "741638a5",
       "rng": {
-        "draws": 1703,
-        "digest": "817e16a1"
+        "draws": 1668,
+        "digest": "865e9d8f"
       }
     },
     {
       "tick": 220,
       "time": 11,
       "nextId": 1015,
-      "state": "24006e73",
-      "events": "ab39c33c",
+      "state": "cb89bcfa",
+      "events": "741638a5",
       "rng": {
-        "draws": 1858,
-        "digest": "abf5028e"
+        "draws": 1816,
+        "digest": "d243a1d4"
       }
     },
     {
       "tick": 240,
       "time": 12,
       "nextId": 1015,
-      "state": "53603ec7",
-      "events": "969f2173",
+      "state": "62b5289f",
+      "events": "19285b05",
       "rng": {
-        "draws": 1994,
-        "digest": "d1713953"
+        "draws": 1992,
+        "digest": "c706be52"
       }
     },
     {
       "tick": 260,
       "time": 13,
       "nextId": 1015,
-      "state": "4f41dd98",
+      "state": "1569b3ac",
       "events": "ab39c33c",
       "rng": {
-        "draws": 2155,
-        "digest": "6bc50c41"
+        "draws": 2147,
+        "digest": "70b78059"
       }
     },
     {
       "tick": 280,
       "time": 14,
       "nextId": 1015,
-      "state": "7c38039b",
-      "events": "741638a5",
+      "state": "254f113d",
+      "events": "11596054",
       "rng": {
-        "draws": 2298,
-        "digest": "e915ddd0"
+        "draws": 2294,
+        "digest": "4817e72c"
       }
     },
     {
       "tick": 300,
       "time": 15,
       "nextId": 1015,
-      "state": "2f9667e8",
-      "events": "d59c4c74",
+      "state": "23300ef8",
+      "events": "ab39c33c",
       "rng": {
-        "draws": 2485,
-        "digest": "75e10bac"
+        "draws": 2452,
+        "digest": "32355ae4"
       }
     },
     {
       "tick": 320,
       "time": 16,
       "nextId": 1015,
-      "state": "02dc0afc",
-      "events": "ab39c33c",
+      "state": "e97832dd",
+      "events": "741638a5",
       "rng": {
-        "draws": 2705,
-        "digest": "6ade2ae0"
+        "draws": 2656,
+        "digest": "2b59d777"
       }
     },
     {
       "tick": 340,
       "time": 17,
       "nextId": 1015,
-      "state": "f13f6571",
-      "events": "dad93025",
+      "state": "5c64bc6e",
+      "events": "a13ed0a8",
       "rng": {
-        "draws": 2921,
-        "digest": "c7f711b1"
+        "draws": 2865,
+        "digest": "44d4a973"
       }
     },
     {
       "tick": 360,
       "time": 18,
       "nextId": 1015,
-      "state": "1ecfba5c",
-      "events": "4dd40847",
+      "state": "33220f44",
+      "events": "ab39c33c",
       "rng": {
-        "draws": 3111,
-        "digest": "ef4e524f"
+        "draws": 3048,
+        "digest": "826f95f5"
       }
     },
     {
-      "tick": 375,
-      "time": 18.75,
+      "tick": 380,
+      "time": 19,
       "nextId": 1015,
-      "state": "9cdaa302",
+      "state": "3aca85c7",
+      "events": "a3e9fc5a",
+      "rng": {
+        "draws": 3241,
+        "digest": "d8a32ac0"
+      }
+    },
+    {
+      "tick": 400,
+      "time": 20,
+      "nextId": 1015,
+      "state": "9593e270",
+      "events": "297c5a5c",
+      "rng": {
+        "draws": 3408,
+        "digest": "8250f90c"
+      }
+    },
+    {
+      "tick": 420,
+      "time": 21,
+      "nextId": 1015,
+      "state": "fe98847c",
+      "events": "5a0d91d3",
+      "rng": {
+        "draws": 3597,
+        "digest": "b155e238"
+      }
+    },
+    {
+      "tick": 435,
+      "time": 21.75,
+      "nextId": 1015,
+      "state": "5172887c",
       "events": "741638a5",
       "rng": {
-        "draws": 3234,
-        "digest": "58d0f684"
+        "draws": 3719,
+        "digest": "25922aec"
       },
       "label": "moongrove-choice",
       "players": [
@@ -262,13 +295,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 967
+            "damageDealt": 1094
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 967
+              "dummyDamage": 1094
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -282,6 +315,10 @@
             ]
           },
           "deedsEarned": [
+            [
+              "chr_peaks_sparring",
+              ""
+            ],
             [
               "feat_era_cap",
               ""
@@ -345,7 +382,7 @@
             "counts": {},
             "firstFind": {}
           },
-          "renown": 65,
+          "renown": 70,
           "talents": {
             "rows": {},
             "spec": "balance"
@@ -605,7 +642,7 @@
               "id": "moonkin_form",
               "kind": "form_moonkin",
               "name": "Moonwing Form",
-              "remaining": 3581.25,
+              "remaining": 3578.25,
               "school": "arcane",
               "sourceId": 1011
             },
@@ -617,7 +654,7 @@
               "id": "natures_boon",
               "kind": "next_cast_free",
               "name": "Nature's Boon",
-              "remaining": 5.45,
+              "remaining": 6.95,
               "school": "nature",
               "sourceId": 1011
             },
@@ -627,6 +664,24 @@
               "kind": "moontide",
               "name": "Moontide",
               "remaining": 3600,
+              "school": "nature",
+              "sourceId": 1011
+            },
+            {
+              "duration": 3600,
+              "id": "suntide",
+              "kind": "suntide",
+              "name": "Suntide",
+              "remaining": 3600,
+              "school": "nature",
+              "sourceId": 1011
+            },
+            {
+              "duration": 10,
+              "id": "sunrise",
+              "kind": "internal_cd",
+              "name": "Sunrise",
+              "remaining": 9,
               "school": "nature",
               "sourceId": 1011
             }
@@ -662,11 +717,10 @@
           "procState": {
             "counters": {},
             "icds": {
-              "dru_loping_stride": 1.25,
-              "dru_moon_natures_boon": 5.45
+              "dru_moon_natures_boon": 6.95
             }
           },
-          "resource": 1146,
+          "resource": 1138,
           "resourceType": "mana",
           "spawnPos": {
             "x": -94,
@@ -694,13 +748,13 @@
         {
           "aiState": "idle",
           "attackPower": 75,
-          "combatTimer": 117.75,
+          "combatTimer": 120.75,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
           "fallStartY": -2,
-          "fiveSecondRule": 117.75,
+          "fiveSecondRule": 120.75,
           "healPower": 29,
           "hp": 802,
           "id": 1012,
@@ -745,13 +799,13 @@
         {
           "aiState": "idle",
           "attackPower": 68,
-          "combatTimer": 117.75,
+          "combatTimer": 120.75,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
           "fallStartY": -2,
-          "fiveSecondRule": 117.75,
+          "fiveSecondRule": 120.75,
           "healPower": 31,
           "hp": 662,
           "id": 1013,
@@ -797,6 +851,30 @@
           "aiState": "idle",
           "auras": [
             {
+              "duration": 12,
+              "id": "moonfire",
+              "kind": "dot",
+              "name": "Lunar Tempest",
+              "remaining": 10,
+              "school": "arcane",
+              "sourceId": 1011,
+              "tickInterval": 3,
+              "tickTimer": 0.8,
+              "value": 22
+            },
+            {
+              "duration": 12,
+              "id": "insect_swarm",
+              "kind": "dot",
+              "name": "Stinging Swarm",
+              "remaining": 11,
+              "school": "nature",
+              "sourceId": 1011,
+              "tickInterval": 3,
+              "tickTimer": 2,
+              "value": 23
+            },
+            {
               "duration": 9,
               "id": "sunlance",
               "kind": "dot",
@@ -806,7 +884,7 @@
               "sourceId": 1011,
               "tickInterval": 3,
               "tickTimer": 2.1,
-              "value": 18
+              "value": 16
             }
           ],
           "combatTimer": 0.9,
@@ -817,7 +895,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 999033,
+          "hp": 998906,
           "id": 1014,
           "inCombat": true,
           "kind": "mob",
@@ -849,7 +927,7 @@
           "threat": [
             [
               1011,
-              967
+              1094
             ]
           ],
           "weapon": {
@@ -859,366 +937,366 @@
       ]
     },
     {
-      "tick": 380,
-      "time": 19,
-      "nextId": 1015,
-      "state": "52dd4399",
-      "events": "6f5b56bc",
-      "rng": {
-        "draws": 3276,
-        "digest": "246a0c8a"
-      }
-    },
-    {
-      "tick": 400,
-      "time": 20,
-      "nextId": 1015,
-      "state": "78141ea9",
-      "events": "741638a5",
-      "rng": {
-        "draws": 3450,
-        "digest": "a806cad2"
-      }
-    },
-    {
-      "tick": 420,
-      "time": 21,
-      "nextId": 1015,
-      "state": "256cf970",
-      "events": "b4c2cb25",
-      "rng": {
-        "draws": 3602,
-        "digest": "e1281142"
-      }
-    },
-    {
       "tick": 440,
       "time": 22,
       "nextId": 1015,
-      "state": "3453c0e1",
-      "events": "26a44910",
+      "state": "8fb44de1",
+      "events": "6f5b56bc",
       "rng": {
-        "draws": 3754,
-        "digest": "cabecd39"
+        "draws": 3762,
+        "digest": "726451dc"
       }
     },
     {
       "tick": 460,
       "time": 23,
       "nextId": 1015,
-      "state": "60257fee",
-      "events": "13b6ae9a",
+      "state": "13a93703",
+      "events": "205881d2",
       "rng": {
-        "draws": 3929,
-        "digest": "4138842d"
+        "draws": 3937,
+        "digest": "c43d1d4a"
       }
     },
     {
       "tick": 480,
       "time": 24,
       "nextId": 1015,
-      "state": "f7791034",
-      "events": "196fa208",
+      "state": "f35d3341",
+      "events": "df47d05c",
       "rng": {
-        "draws": 4092,
-        "digest": "6d399319"
+        "draws": 4108,
+        "digest": "0df9626d"
       }
     },
     {
       "tick": 500,
       "time": 25,
       "nextId": 1015,
-      "state": "b3d02408",
-      "events": "883fcf08",
+      "state": "17f0aa50",
+      "events": "cbdc7433",
       "rng": {
-        "draws": 4277,
-        "digest": "6cdce862"
+        "draws": 4276,
+        "digest": "eaa4eacc"
       }
     },
     {
       "tick": 520,
       "time": 26,
       "nextId": 1015,
-      "state": "0fb4c1e9",
-      "events": "693f5886",
+      "state": "1e004f95",
+      "events": "554419e0",
       "rng": {
-        "draws": 4465,
-        "digest": "4a4c56ad"
+        "draws": 4443,
+        "digest": "37f8c1d0"
       }
     },
     {
       "tick": 540,
       "time": 27,
       "nextId": 1015,
-      "state": "e87e80ba",
-      "events": "c5a07f08",
+      "state": "481e96fd",
+      "events": "2c4f3138",
       "rng": {
-        "draws": 4648,
-        "digest": "e51da314"
+        "draws": 4614,
+        "digest": "2cd1c300"
       }
     },
     {
       "tick": 560,
       "time": 28,
       "nextId": 1015,
-      "state": "ea56acfb",
-      "events": "57613c00",
+      "state": "2aa1dabe",
+      "events": "31a8eae1",
       "rng": {
-        "draws": 4827,
-        "digest": "002c69de"
+        "draws": 4787,
+        "digest": "fdd0bd11"
       }
     },
     {
       "tick": 580,
       "time": 29,
       "nextId": 1015,
-      "state": "9bf09809",
-      "events": "741638a5",
+      "state": "dd588924",
+      "events": "8ecac11e",
       "rng": {
-        "draws": 4975,
-        "digest": "616bd6d4"
+        "draws": 4941,
+        "digest": "fb24b685"
       }
     },
     {
       "tick": 600,
       "time": 30,
       "nextId": 1015,
-      "state": "01b8a4c4",
-      "events": "3e7084cf",
+      "state": "6fcf02bc",
+      "events": "e67322a8",
       "rng": {
-        "draws": 5144,
-        "digest": "48e18e1b"
+        "draws": 5119,
+        "digest": "b7bf5716"
       }
     },
     {
       "tick": 620,
       "time": 31,
       "nextId": 1015,
-      "state": "224ba50f",
-      "events": "741638a5",
+      "state": "7167a57d",
+      "events": "53c71a4d",
       "rng": {
-        "draws": 5311,
-        "digest": "b2691ac2"
+        "draws": 5289,
+        "digest": "c5b49ad3"
       }
     },
     {
       "tick": 640,
       "time": 32,
       "nextId": 1015,
-      "state": "9be1e117",
-      "events": "987d7502",
+      "state": "5806e801",
+      "events": "086ae53e",
       "rng": {
-        "draws": 5470,
-        "digest": "9bf129f1"
+        "draws": 5441,
+        "digest": "694c6e97"
       }
     },
     {
       "tick": 660,
       "time": 33,
       "nextId": 1015,
-      "state": "1144ccb4",
-      "events": "55c7f3bd",
+      "state": "531acdef",
+      "events": "c7582c3c",
       "rng": {
-        "draws": 5647,
-        "digest": "82e17d8b"
+        "draws": 5620,
+        "digest": "0162c145"
       }
     },
     {
       "tick": 680,
       "time": 34,
       "nextId": 1015,
-      "state": "e66483b3",
+      "state": "7ac7bcbc",
       "events": "741638a5",
       "rng": {
-        "draws": 5826,
-        "digest": "59685024"
+        "draws": 5807,
+        "digest": "33563b84"
       }
     },
     {
       "tick": 700,
       "time": 35,
       "nextId": 1015,
-      "state": "1698dd44",
-      "events": "1cd278e9",
+      "state": "0f479f53",
+      "events": "c9705ea9",
       "rng": {
-        "draws": 5983,
-        "digest": "c1278efe"
+        "draws": 5952,
+        "digest": "f0735e44"
       }
     },
     {
       "tick": 720,
       "time": 36,
       "nextId": 1015,
-      "state": "bfd648c3",
-      "events": "741638a5",
+      "state": "a69c9e16",
+      "events": "b7c2379c",
       "rng": {
-        "draws": 6144,
-        "digest": "065459ed"
+        "draws": 6114,
+        "digest": "c1c0ab55"
       }
     },
     {
       "tick": 740,
       "time": 37,
       "nextId": 1015,
-      "state": "9d602f42",
-      "events": "554419e0",
+      "state": "04014ad0",
+      "events": "741638a5",
       "rng": {
-        "draws": 6311,
-        "digest": "0f2850a5"
+        "draws": 6298,
+        "digest": "35efe3f8"
       }
     },
     {
       "tick": 760,
       "time": 38,
       "nextId": 1015,
-      "state": "c270661c",
-      "events": "741638a5",
+      "state": "5ed1029f",
+      "events": "5f3bb634",
       "rng": {
-        "draws": 6480,
-        "digest": "86358eae"
+        "draws": 6469,
+        "digest": "f0fac3cf"
       }
     },
     {
       "tick": 780,
       "time": 39,
       "nextId": 1015,
-      "state": "ddf83a15",
-      "events": "8be4f7df",
+      "state": "764a3875",
+      "events": "741638a5",
       "rng": {
-        "draws": 6659,
-        "digest": "ad56c4cd"
+        "draws": 6650,
+        "digest": "dd29ecb8"
       }
     },
     {
       "tick": 800,
       "time": 40,
       "nextId": 1015,
-      "state": "194ae6f4",
-      "events": "741638a5",
+      "state": "e6dec8f1",
+      "events": "554419e0",
       "rng": {
-        "draws": 6856,
-        "digest": "a1f768af"
+        "draws": 6824,
+        "digest": "ee788309"
       }
     },
     {
       "tick": 820,
       "time": 41,
       "nextId": 1015,
-      "state": "a4fead3a",
-      "events": "642ade18",
+      "state": "64614aae",
+      "events": "741638a5",
       "rng": {
-        "draws": 7013,
-        "digest": "fea7c469"
+        "draws": 7004,
+        "digest": "1835d7f2"
       }
     },
     {
       "tick": 840,
       "time": 42,
       "nextId": 1015,
-      "state": "53ddeee8",
-      "events": "987d7502",
+      "state": "266e4078",
+      "events": "8be4f7df",
       "rng": {
-        "draws": 7202,
-        "digest": "a0a9748a"
+        "draws": 7193,
+        "digest": "7f6860d3"
       }
     },
     {
       "tick": 860,
       "time": 43,
       "nextId": 1015,
-      "state": "8452edd8",
+      "state": "3265d1ce",
       "events": "741638a5",
       "rng": {
-        "draws": 7389,
-        "digest": "3f5d414c"
+        "draws": 7388,
+        "digest": "70967ae0"
       }
     },
     {
       "tick": 880,
       "time": 44,
       "nextId": 1015,
-      "state": "ec15449d",
-      "events": "960394b3",
+      "state": "0d89d489",
+      "events": "c65fb6ce",
       "rng": {
-        "draws": 7555,
-        "digest": "8f264083"
+        "draws": 7568,
+        "digest": "ea43542c"
       }
     },
     {
       "tick": 900,
       "time": 45,
       "nextId": 1015,
-      "state": "ff9f4ac9",
-      "events": "741638a5",
+      "state": "36f5a4bc",
+      "events": "6671290d",
       "rng": {
-        "draws": 7709,
-        "digest": "f98470e3"
+        "draws": 7752,
+        "digest": "8953b948"
       }
     },
     {
       "tick": 920,
       "time": 46,
       "nextId": 1015,
-      "state": "a5dae04c",
-      "events": "66b12449",
+      "state": "15b2c422",
+      "events": "741638a5",
       "rng": {
-        "draws": 7928,
-        "digest": "51e4baef"
+        "draws": 7930,
+        "digest": "80c5727b"
       }
     },
     {
       "tick": 940,
       "time": 47,
       "nextId": 1015,
-      "state": "dc3302b4",
-      "events": "741638a5",
+      "state": "b79f055f",
+      "events": "b7c2379c",
       "rng": {
-        "draws": 8085,
-        "digest": "a1fc7e2f"
+        "draws": 8115,
+        "digest": "ff529bd2"
       }
     },
     {
       "tick": 960,
       "time": 48,
       "nextId": 1015,
-      "state": "1527d5be",
-      "events": "3e7084cf",
+      "state": "44d2f7f3",
+      "events": "741638a5",
       "rng": {
-        "draws": 8253,
-        "digest": "9e0e2f8e"
+        "draws": 8303,
+        "digest": "0e859f77"
       }
     },
     {
       "tick": 980,
       "time": 49,
       "nextId": 1015,
-      "state": "fe44cf98",
-      "events": "facf8a87",
+      "state": "9f6e461f",
+      "events": "3e7084cf",
       "rng": {
-        "draws": 8433,
-        "digest": "0a5b7978"
+        "draws": 8440,
+        "digest": "450b185c"
       }
     },
     {
       "tick": 1000,
       "time": 50,
       "nextId": 1015,
-      "state": "cce27408",
+      "state": "7cfd715e",
       "events": "741638a5",
       "rng": {
-        "draws": 8591,
-        "digest": "0d16b0c3"
+        "draws": 8619,
+        "digest": "5aed02d4"
       }
     },
     {
-      "tick": 1015,
-      "time": 50.75,
+      "tick": 1020,
+      "time": 51,
       "nextId": 1015,
-      "state": "a66d33ac",
-      "events": "a2567847",
+      "state": "00acc018",
+      "events": "3e7084cf",
       "rng": {
-        "draws": 8718,
-        "digest": "68910d36"
+        "draws": 8805,
+        "digest": "c0de091f"
+      }
+    },
+    {
+      "tick": 1040,
+      "time": 52,
+      "nextId": 1015,
+      "state": "3d2a6c7c",
+      "events": "facf8a87",
+      "rng": {
+        "draws": 8967,
+        "digest": "4392b516"
+      }
+    },
+    {
+      "tick": 1060,
+      "time": 53,
+      "nextId": 1015,
+      "state": "58fa2b1d",
+      "events": "741638a5",
+      "rng": {
+        "draws": 9152,
+        "digest": "04255742"
+      }
+    },
+    {
+      "tick": 1075,
+      "time": 53.75,
+      "nextId": 1015,
+      "state": "62a15769",
+      "events": "21274fd0",
+      "rng": {
+        "draws": 9285,
+        "digest": "972be9fb"
       },
       "label": "wildfang-spend",
       "players": [
@@ -1248,13 +1326,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1021
+            "damageDealt": 1322
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1021
+              "dummyDamage": 1322
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -1374,13 +1452,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 2715
+            "damageDealt": 2867
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 2715
+              "dummyDamage": 2867
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -1603,7 +1681,7 @@
               "id": "moonkin_form",
               "kind": "form_moonkin",
               "name": "Moonwing Form",
-              "remaining": 3549.25,
+              "remaining": 3546.25,
               "school": "arcane",
               "sourceId": 1011
             },
@@ -1614,11 +1692,22 @@
               "name": "Moontide",
               "remaining": 3600,
               "school": "nature",
-              "sourceId": 1011
+              "sourceId": 1011,
+              "stacks": 1
+            },
+            {
+              "duration": 3600,
+              "id": "suntide",
+              "kind": "suntide",
+              "name": "Suntide",
+              "remaining": 3600,
+              "school": "nature",
+              "sourceId": 1011,
+              "stacks": 2
             }
           ],
           "castTotal": 1.454545,
-          "combatTimer": 23.9,
+          "combatTimer": 21,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
@@ -1699,7 +1788,7 @@
           ],
           "combatTimer": 0.25,
           "comboPoints": 5,
-          "comboUntil": 77,
+          "comboUntil": 80,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
@@ -1717,8 +1806,8 @@
           "maxResource": 100,
           "moveSpeed": 7,
           "onGround": true,
-          "overpowerUntil": 50.25,
-          "parkedEnergyDeficit": 5,
+          "overpowerUntil": -1,
+          "parkedEnergyDeficit": 25,
           "petMode": "defensive",
           "pos": {
             "x": -94,
@@ -1760,13 +1849,13 @@
         {
           "aiState": "idle",
           "attackPower": 68,
-          "combatTimer": 149.75,
+          "combatTimer": 152.75,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
           "fallStartY": -2,
-          "fiveSecondRule": 149.75,
+          "fiveSecondRule": 152.75,
           "healPower": 31,
           "hp": 662,
           "id": 1013,
@@ -1818,7 +1907,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 996264,
+          "hp": 995811,
           "id": 1014,
           "inCombat": true,
           "kind": "mob",
@@ -1850,11 +1939,11 @@
           "threat": [
             [
               1011,
-              1021
+              1322
             ],
             [
               1012,
-              3912.414
+              4109.193
             ]
           ],
           "weapon": {
@@ -1864,135 +1953,135 @@
       ]
     },
     {
-      "tick": 1020,
-      "time": 51,
-      "nextId": 1015,
-      "state": "7084be25",
-      "events": "0a4f63f0",
-      "rng": {
-        "draws": 8765,
-        "digest": "b782b887"
-      }
-    },
-    {
-      "tick": 1040,
-      "time": 52,
-      "nextId": 1015,
-      "state": "417e3daf",
-      "events": "26a44910",
-      "rng": {
-        "draws": 8908,
-        "digest": "f959c8b8"
-      }
-    },
-    {
-      "tick": 1060,
-      "time": 53,
-      "nextId": 1015,
-      "state": "4f2a1c14",
-      "events": "257d1fea",
-      "rng": {
-        "draws": 9088,
-        "digest": "23c985d8"
-      }
-    },
-    {
       "tick": 1080,
       "time": 54,
       "nextId": 1015,
-      "state": "fa60c7d5",
-      "events": "e5cd7fab",
+      "state": "d0d1c6fa",
+      "events": "0a4f63f0",
       "rng": {
-        "draws": 9280,
-        "digest": "044b88a7"
+        "draws": 9342,
+        "digest": "faec5744"
       }
     },
     {
       "tick": 1100,
       "time": 55,
       "nextId": 1015,
-      "state": "504bae84",
-      "events": "23cab34e",
+      "state": "2533c21c",
+      "events": "26a44910",
       "rng": {
-        "draws": 9460,
-        "digest": "8f3041ef"
+        "draws": 9523,
+        "digest": "ee418f60"
       }
     },
     {
       "tick": 1120,
       "time": 56,
       "nextId": 1015,
-      "state": "c0968d93",
-      "events": "c22d7b2b",
+      "state": "2a4dfaaf",
+      "events": "257d1fea",
       "rng": {
-        "draws": 9626,
-        "digest": "becce2a7"
+        "draws": 9696,
+        "digest": "cb5aa23d"
       }
     },
     {
       "tick": 1140,
       "time": 57,
       "nextId": 1015,
-      "state": "1be7eb8b",
-      "events": "94ca48bc",
+      "state": "97bcc600",
+      "events": "e5cd7fab",
       "rng": {
-        "draws": 9793,
-        "digest": "e62911b7"
+        "draws": 9868,
+        "digest": "68a3406a"
       }
     },
     {
       "tick": 1160,
       "time": 58,
       "nextId": 1015,
-      "state": "af497eef",
-      "events": "3db09dc7",
+      "state": "0736ba61",
+      "events": "4b01eab3",
       "rng": {
-        "draws": 9962,
-        "digest": "a3c41b9e"
+        "draws": 10030,
+        "digest": "0318abc6"
       }
     },
     {
       "tick": 1180,
       "time": 59,
       "nextId": 1015,
-      "state": "bb4ad970",
-      "events": "3744600c",
+      "state": "07b41449",
+      "events": "c22d7b2b",
       "rng": {
-        "draws": 10145,
-        "digest": "0ef14f20"
+        "draws": 10191,
+        "digest": "ae12c8fb"
       }
     },
     {
       "tick": 1200,
       "time": 60,
       "nextId": 1015,
-      "state": "2f9fbbe2",
-      "events": "3a71f6f9",
+      "state": "f1da228e",
+      "events": "94ca48bc",
       "rng": {
-        "draws": 10319,
-        "digest": "37a2a78c"
+        "draws": 10381,
+        "digest": "f6a32e47"
       }
     },
     {
       "tick": 1220,
       "time": 61,
       "nextId": 1015,
-      "state": "50ca12ec",
-      "events": "47b08750",
+      "state": "bcee0aa8",
+      "events": "97eb6c01",
       "rng": {
-        "draws": 10481,
-        "digest": "aed7d5b0"
+        "draws": 10553,
+        "digest": "86423583"
       }
     },
     {
-      "tick": 1225,
-      "time": 61.25,
+      "tick": 1240,
+      "time": 62,
       "nextId": 1015,
-      "state": "ed45f0b8",
+      "state": "a2de20dc",
+      "events": "fb0e50e0",
+      "rng": {
+        "draws": 10743,
+        "digest": "9bd06e3c"
+      }
+    },
+    {
+      "tick": 1260,
+      "time": 63,
+      "nextId": 1015,
+      "state": "2e718703",
+      "events": "f420d0bf",
+      "rng": {
+        "draws": 10914,
+        "digest": "30a0dec4"
+      }
+    },
+    {
+      "tick": 1280,
+      "time": 64,
+      "nextId": 1015,
+      "state": "d63eb922",
+      "events": "e6bb6729",
+      "rng": {
+        "draws": 11089,
+        "digest": "72338eb2"
+      }
+    },
+    {
+      "tick": 1285,
+      "time": 64.25,
+      "nextId": 1015,
+      "state": "d4b1066f",
       "events": "60ca9d75",
       "rng": {
-        "draws": 10533,
-        "digest": "68f7577a"
+        "draws": 11130,
+        "digest": "d18161f8"
       },
       "label": "groveheart-harvest",
       "players": [
@@ -2022,13 +2111,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1021
+            "damageDealt": 1322
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1021
+              "dummyDamage": 1322
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -2148,13 +2237,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 2715
+            "damageDealt": 2867
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 2715
+              "dummyDamage": 2867
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -2377,7 +2466,7 @@
               "id": "moonkin_form",
               "kind": "form_moonkin",
               "name": "Moonwing Form",
-              "remaining": 3538.75,
+              "remaining": 3535.75,
               "school": "arcane",
               "sourceId": 1011
             },
@@ -2388,11 +2477,22 @@
               "name": "Moontide",
               "remaining": 3600,
               "school": "nature",
-              "sourceId": 1011
+              "sourceId": 1011,
+              "stacks": 1
+            },
+            {
+              "duration": 3600,
+              "id": "suntide",
+              "kind": "suntide",
+              "name": "Suntide",
+              "remaining": 3600,
+              "school": "nature",
+              "sourceId": 1011,
+              "stacks": 2
             }
           ],
           "castTotal": 1.454545,
-          "combatTimer": 34.4,
+          "combatTimer": 31.5,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
@@ -2463,7 +2563,7 @@
           ],
           "combatTimer": 10.75,
           "comboPoints": 5,
-          "comboUntil": 77,
+          "comboUntil": 80,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
@@ -2479,7 +2579,7 @@
           "maxResource": 100,
           "moveSpeed": 7,
           "onGround": true,
-          "overpowerUntil": 50.25,
+          "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
             "x": -94,
@@ -2523,18 +2623,6 @@
           "attackPower": 68,
           "auras": [
             {
-              "duration": 10,
-              "empowerAbilities": [
-                "spore_burst"
-              ],
-              "id": "natures_boon",
-              "kind": "next_cast_free",
-              "name": "Nature's Boon",
-              "remaining": 6.2,
-              "school": "nature",
-              "sourceId": 1013
-            },
-            {
               "duration": 12,
               "id": "rejuvenation",
               "kind": "hot",
@@ -2548,7 +2636,7 @@
             }
           ],
           "castTotal": 2,
-          "combatTimer": 160.25,
+          "combatTimer": 163.25,
           "comboUntil": -1,
           "cooldowns": [
             [
@@ -2580,12 +2668,6 @@
             "z": -58
           },
           "potionCooldownUntil": -1,
-          "procState": {
-            "counters": {},
-            "icds": {
-              "dru_grove_natures_boon": 6.2
-            }
-          },
           "resource": 1093,
           "resourceType": "mana",
           "spawnPos": {
@@ -2655,14 +2737,14 @@
       ]
     },
     {
-      "tick": 1225,
-      "time": 61.25,
+      "tick": 1285,
+      "time": 64.25,
       "nextId": 1015,
-      "state": "ed45f0b8",
+      "state": "d4b1066f",
       "events": "741638a5",
       "rng": {
-        "draws": 10533,
-        "digest": "68f7577a"
+        "draws": 11130,
+        "digest": "d18161f8"
       },
       "label": "final",
       "players": [
@@ -2692,13 +2774,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1021
+            "damageDealt": 1322
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 1021
+              "dummyDamage": 1322
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -2818,13 +2900,13 @@
           "cls": "druid",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 2715
+            "damageDealt": 2867
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "dummyDamage": 2715
+              "dummyDamage": 2867
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -3047,7 +3129,7 @@
               "id": "moonkin_form",
               "kind": "form_moonkin",
               "name": "Moonwing Form",
-              "remaining": 3538.75,
+              "remaining": 3535.75,
               "school": "arcane",
               "sourceId": 1011
             },
@@ -3058,11 +3140,22 @@
               "name": "Moontide",
               "remaining": 3600,
               "school": "nature",
-              "sourceId": 1011
+              "sourceId": 1011,
+              "stacks": 1
+            },
+            {
+              "duration": 3600,
+              "id": "suntide",
+              "kind": "suntide",
+              "name": "Suntide",
+              "remaining": 3600,
+              "school": "nature",
+              "sourceId": 1011,
+              "stacks": 2
             }
           ],
           "castTotal": 1.454545,
-          "combatTimer": 34.4,
+          "combatTimer": 31.5,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
@@ -3133,7 +3226,7 @@
           ],
           "combatTimer": 10.75,
           "comboPoints": 5,
-          "comboUntil": 77,
+          "comboUntil": 80,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
@@ -3149,7 +3242,7 @@
           "maxResource": 100,
           "moveSpeed": 7,
           "onGround": true,
-          "overpowerUntil": 50.25,
+          "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
             "x": -94,
@@ -3193,18 +3286,6 @@
           "attackPower": 68,
           "auras": [
             {
-              "duration": 10,
-              "empowerAbilities": [
-                "spore_burst"
-              ],
-              "id": "natures_boon",
-              "kind": "next_cast_free",
-              "name": "Nature's Boon",
-              "remaining": 6.2,
-              "school": "nature",
-              "sourceId": 1013
-            },
-            {
               "duration": 12,
               "id": "rejuvenation",
               "kind": "hot",
@@ -3218,7 +3299,7 @@
             }
           ],
           "castTotal": 2,
-          "combatTimer": 160.25,
+          "combatTimer": 163.25,
           "comboUntil": -1,
           "cooldowns": [
             [
@@ -3250,12 +3331,6 @@
             "z": -58
           },
           "potionCooldownUntil": -1,
-          "procState": {
-            "counters": {},
-            "icds": {
-              "dru_grove_natures_boon": 6.2
-            }
-          },
           "resource": 1093,
           "resourceType": "mana",
           "spawnPos": {

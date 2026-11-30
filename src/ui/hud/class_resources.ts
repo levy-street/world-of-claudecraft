@@ -1,6 +1,12 @@
+import {
+  TIDE_PAYOFF_MIN_STACKS,
+  TIDE_SURPLUS_DMG_PER_STACK,
+} from '../../sim/combat/druid_tidewheel';
 import { esc } from '../esc';
 import { formatNumber, t, tPlural } from '../i18n';
 import type { PainterHostWriters } from '../painter_host';
+import { createTideOrbsMeter } from './druid';
+import { TIDE_BANK_MAX, type TideOrbsPlayer } from './druid/tide_orbs_view';
 import { createShadowChargeMeter } from './priest';
 import type { ShadowChargePlayer } from './priest/shadow_charge_view';
 import { createDoomMeter } from './warlock';
@@ -15,7 +21,7 @@ export function createClassResourceMeters(
   attachTooltip: (element: HTMLElement, html: () => string) => void,
 ): {
   paint(input: DoomMeterInput): void;
-  paintShadow(player: ShadowChargePlayer, spec: string | null): void;
+  paintSpecMeters(player: ShadowChargePlayer & TideOrbsPlayer, spec: string | null): void;
   relocalize(): void;
 } {
   const count = (value: number): string => formatNumber(value, { maximumFractionDigits: 0 });
@@ -52,12 +58,47 @@ export function createClassResourceMeters(
     },
     attachTooltip,
   );
+  // The bank tooltips read the sim's own numbers: the bank size, the payoff
+  // threshold and the per-point surplus of each payoff strike.
+  const tideNumbers = () => ({
+    max: count(TIDE_BANK_MAX),
+    min: count(TIDE_PAYOFF_MIN_STACKS),
+    pct: count(Math.round(TIDE_SURPLUS_DMG_PER_STACK * 100)),
+  });
+  const tide = createTideOrbsMeter(
+    doc,
+    doc.getElementById('ui') ?? parent,
+    writers,
+    {
+      sunLabel: () => t('hudChrome.druid.suntideLabel'),
+      moonLabel: () => t('hudChrome.druid.moontideLabel'),
+      sunStatus: (value, max) =>
+        t('hudChrome.druid.suntideStatus', { value: count(value), max: count(max) }),
+      moonStatus: (value, max) =>
+        t('hudChrome.druid.moontideStatus', { value: count(value), max: count(max) }),
+      windowStatus: (tideWindow) =>
+        t(
+          tideWindow === 'sun'
+            ? 'hudChrome.druid.sunriseOpen'
+            : tideWindow === 'moon'
+              ? 'hudChrome.druid.moonriseOpen'
+              : 'hudChrome.druid.noWindow',
+        ),
+      sunTooltip: () => esc(t('hudChrome.druid.suntideTooltip', tideNumbers())),
+      moonTooltip: () => esc(t('hudChrome.druid.moontideTooltip', tideNumbers())),
+    },
+    attachTooltip,
+  );
   return {
     paint: doom.paint,
-    paintShadow: shadow.paint,
+    paintSpecMeters(player, spec) {
+      shadow.paint(player, spec);
+      tide.paint(player, spec);
+    },
     relocalize() {
       doom.relocalize();
       shadow.relocalize();
+      tide.relocalize();
     },
   };
 }

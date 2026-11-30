@@ -8145,7 +8145,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Накладывает Оберег дикой природы на дружественную цель, повышая броню на {buff} на 30 мин.',
   'entities.abilities.moonfire.name': 'Лунная буря',
   'entities.abilities.moonfire.description':
-    'Сжигает врага лунным огнем, нанося {damage} ед. урона от тайной магии и периодический урон.',
+    'Сжигает врага лунным огнем, нанося {damage} ед. урона от тайной магии, а затем {overTime} ед. урона от тайной магии в течение {duration} сек.',
   'entities.abilities.rejuvenation.name': 'Спороисцеление',
   'entities.abilities.rejuvenation.description': 'Исцеляет цель на {damage} за 12 сек.',
   'entities.abilities.thorns.name': 'Терновая защита',
@@ -8153,7 +8153,9 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Из цели вырастают шипы: атакующие в ближнем бою получают {buff} ед. урона от сил природы.',
   'entities.abilities.entangling_roots.name': 'Хватающие корни',
   'entities.abilities.entangling_roots.description':
-    'Оплетает цель корнями на месте на срок до 12 сек.',
+    'Оплетает цель корнями на месте на срок до 12 сек. Против игроков каждое повторение в течение {pvpRootDrReset} сек. длится вдвое меньше предыдущего, а четвёртое не действует.',
+  'entities.abilities.entangling_roots.descriptionWithDot':
+    'Оплетает цель корнями на месте на срок до 12 сек. и наносит {overTime} ед. урона от сил природы в течение 12 сек. Против игроков каждое повторение в течение {pvpRootDrReset} сек. длится вдвое меньше предыдущего, а четвёртое не действует.',
   'entities.abilities.bear_form.name': 'Облик бурого',
   'entities.abilities.bear_form.description':
     'Вы принимаете облик медведя: броня +110%, максимальное здоровье +30%, значительно повышенная сила атаки, ваши атаки накапливают ярость и создают на 30% больше угрозы. Вы атакуете вдвое быстрее, нанося вдвое меньше урона за удар, и каждый удар накапливает вдвое больше ярости. Смена облика также даёт эффект «Стремительная поступь» — краткий всплеск скорости передвижения. Примените снова, чтобы вернуться к облику заклинателя.',
@@ -8224,6 +8226,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.insect_swarm.name': 'Жалящий рой',
   'entities.abilities.insect_swarm.description':
     'Враг атакован роем насекомых и получает {damage} ед. урона от сил Природы в течение 12 сек.',
+  'entities.abilities.insect_swarm.specNote_balance':
+    'Не давайте рою утихнуть: Дикая стрела продлевает его на 2 сек., не более 6 сек. за одно наложение. В облике Лунного крыла его тики добавляют 1 стадию Солнечного прилива, не чаще раза в 8 сек. Пробуждение солнца обновляет его, а во время Восхода луны он тикает на 20% быстрее.',
   'entities.abilities.tigers_fury.name': 'Рысья кровь',
   'entities.abilities.tigers_fury.description':
     'Мгновенно восстанавливает {rage} ед. энергии и повышает силу атаки на {buff} на {duration} сек. Только в облике кота.',
@@ -11896,6 +11900,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Контрудар, который становится доступен сразу после того, как враг уклонился.',
   'guide.abilityHook.moonfire':
     'Бьет мгновенно и оставляет цель гореть, удобно использовать в движении.',
+  'guide.abilityHook.moonlash':
+    'В облике Лунного крыла тратит 3 или более стадии Лунного прилива на мощный удар тайной магией; каждая стадия сверх 3 делает удар сильнее.',
   'guide.abilityHook.power_word_fortitude':
     'Повышает запас здоровья союзника, так что накладывайте перед боем и поддерживайте.',
   'guide.abilityHook.power_word_shield':
@@ -17056,6 +17062,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.options.showFriendlyTrack': 'Показывать мои эффекты на союзниках',
   'hudChrome.options.showShieldTrack': 'Показывать мои щиты',
   'hudChrome.options.classicCombatText': 'Классический боевой текст',
+  'hudChrome.options.tidewheelEdgeGlow': 'Свечение экрана Колеса приливов (Лунное крыло)',
   'hudChrome.options.stickyTarget': 'Сохранять цель при клике по земле',
   'hudChrome.options.showNameplateDots': 'Показывать мои эффекты на полосах имён',
   'hudChrome.options.nameplateDotScale': 'Размер эффектов на полосах имён',
@@ -19775,8 +19782,6 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Наполняет оружие целебной водой и усиливает непрерывный поток исцеления.',
   'guide.abilityHook.measured_shot':
     'Выверенный дальний выстрел, восстанавливающий концентрацию для более мощных атак.',
-  'guide.abilityHook.moonseed':
-    'В облике Лунного крыла добавляет стадию Лунного прилива и продлевает Лунную бурю.',
   'guide.abilityHook.oath_chain':
     'Притягивает далекого врага к вашей группе и замедляет его отступление.',
   'guide.abilityHook.pack_command':
@@ -20736,7 +20741,13 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.mendingCurrentPercent':
     'Накапливает исцеление в размере {pct}% от максимума здоровья для Каскадного исцеления',
   'hudChrome.auraEffect.moontide':
-    'Лунный прилив: стадия {stacks} из {max}. Применения Дикой стрелы, Падения небес и Лунного семени в облике Лунного крыла добавляют по 1 стадии. На {max}: Лунное семя становится Лунным всплеском, а Падение небес — Пробуждением солнца; любое из них тратит все 3 стадии',
+    'Лунный прилив: стадия {stacks} из {max}. В облике Лунного крыла каждое применение Падения небес добавляет 1 стадию, а тики Лунной бури добавляют 1 не чаще раза в {icd} сек. С {min} стадий готов Лунный всплеск: он тратит все стадии и бьёт на {pct}% сильнее за каждую стадию сверх {min}',
+  'hudChrome.auraEffect.suntide':
+    'Солнечный прилив: стадия {stacks} из {max}. В облике Лунного крыла каждое применение Дикой стрелы добавляет 1 стадию, а тики Жалящего роя добавляют 1 не чаще раза в {icd} сек. С {min} стадий готово Пробуждение солнца: оно тратит все стадии и бьёт на {pct}% сильнее за каждую стадию сверх {min}',
+  'hudChrome.auraEffect.sunrise':
+    'Время применения Падения небес сокращено на {castPct}%, а Лунная буря тикает на {tickPct}% быстрее. Лунный всплеск, примененный сейчас, наносит на {crossPct}% больше урона',
+  'hudChrome.auraEffect.moonrise':
+    'Дикая стрела наносит на {dmgPct}% больше урона, а Жалящий рой тикает на {tickPct}% быстрее. Пробуждение солнца, примененное сейчас, наносит на {crossPct}% больше урона',
   'hudChrome.auraEffect.necromancyDeathEcho':
     'Устаревшее Эхо смерти; ни одна текущая способность его не поглощает',
   'hudChrome.auraEffect.necromancyHarvestMark': 'Смерть может создать 1 осколок души',
@@ -20813,6 +20824,20 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.warlock.fateThreadsLabel': 'Нити судьбы',
   'hudChrome.warlock.fateThreadsSentenceReady':
     'Три Нити судьбы: «Приговор» может израсходовать их ради 18% дополнительного урона.',
+  'hudChrome.druid.suntideLabel': 'Солнечный прилив',
+  'hudChrome.druid.moontideLabel': 'Лунный прилив',
+  'hudChrome.druid.tideFrameLabel': 'Колесо приливов',
+  'hudChrome.druid.suntideStatus': 'Солнечный прилив: {value} из {max}',
+  'hudChrome.druid.moontideStatus': 'Лунный прилив: {value} из {max}',
+  'hudChrome.druid.sunriseOpen':
+    'Восход солнца активен: применяйте Падение небес, и Лунный всплеск бьёт сильнее',
+  'hudChrome.druid.moonriseOpen':
+    'Восход луны активен: применяйте Дикую стрелу, и Пробуждение солнца бьёт сильнее',
+  'hudChrome.druid.noWindow': 'Окно Колеса приливов не открыто',
+  'hudChrome.druid.suntideTooltip':
+    'Солнечный прилив: копится от применений Дикой стрелы и тиков Жалящего роя, до {max}. С {min} готово Пробуждение солнца: оно тратит весь запас, бьёт на {pct}% сильнее за каждую стадию сверх {min}, обновляет Жалящий рой и открывает Восход солнца.',
+  'hudChrome.druid.moontideTooltip':
+    'Лунный прилив: копится от применений Падения небес и тиков Лунной бури, до {max}. С {min} готов Лунный всплеск: он тратит весь запас, бьёт на {pct}% сильнее за каждую стадию сверх {min}, обновляет Лунную бурю и открывает Восход луны.',
   'hudChrome.warlock.fateThreadsStatus': 'Нити судьбы: {value} из {max}.',
   'itemUi.tooltip.useHealingPotionPct':
     'Использование: мгновенно восстанавливает {percent}% максимального здоровья. Можно использовать в бою. Восстановление 2 мин.',
@@ -23633,6 +23658,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.priest.gloomtitheLabel': 'Мрачная десятина',
   'hudChrome.priest.bombLabel': 'Бомба подношения',
   'guide.interfacePage.framesGovernedPriest': 'Редактирование рамок также позволяет перемещать медальон жреца Тьмы с Мрачной десятиной и Бомбой подношения.',
+  'guide.interfacePage.framesGovernedDruid':
+    'Редактирование фреймов также позволяет перемещать сферы Солнечного и Лунного прилива друида Лунного крыла.',
   'hudChrome.priest.gloomtitheStatus': 'Мрачная десятина: {value} из {max}',
   'hudChrome.priest.bombStatus': 'Заряды Бомбы подношения: {value} из {max}',
   'hudChrome.priest.bombReady': 'Готова',

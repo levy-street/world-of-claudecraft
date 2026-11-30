@@ -148,6 +148,8 @@ import {
   druidFormEntryTarget,
 } from './druid_form_entry';
 import { naturesBoonArmedFor, naturesBoonPowerFor } from './druid_natures_boon';
+import { starfallSnareCastTime, starfallSnareStrikeLost } from './druid_starfall_snare';
+import { tidewheelPayoffBlocked, tidewheelStrikeLost } from './druid_tidewheel';
 import { resolveDualPurposeTarget } from './dual_purpose_target';
 import {
   consumeFreeCostFor,
@@ -1388,6 +1390,13 @@ export function castAbility(
     ctx.error(p.id, 'That ability is not ready yet.');
     return;
   }
+  // Sunwake and Moonsurge gate on their Tidewheel bank (above), and a bank
+  // outlives Moonwing Form: outside the form the press is not ready either
+  // (the same literal the form-gated Moonseed always answered with).
+  if (tidewheelPayoffBlocked(p, ability.id)) {
+    ctx.error(p.id, 'That ability is not ready yet.');
+    return;
+  }
   if (ability.id === 'summon_tithefiend' && !hasTithefiendTarget(ctx, p.id)) {
     ctx.error(p.id, 'Your Tithefiend needs an enemy affected by Dirge of Decay.');
     return;
@@ -1859,14 +1868,23 @@ export function castAbility(
     consumedInstantAura !== null ? 0 : res.castTime * shamanCastTimeMultiplier(p, ability.id);
   // Brineward 2pc (Warfare Season 2) reads the resolved friendly target's
   // health; a pass-through for every other ability and caster.
-  const castTime = brinewardMendingCastTime(
+  // Starwarden 4pc (combat/druid_starfall_snare.ts) reads the target too:
+  // the first Skyfall or Wildbolt into the wearer's own Gripping Roots is
+  // instant.
+  const castTime = starfallSnareCastTime(
     ctx,
     p,
     ability.id,
     target,
-    afflictionAdjustedCastTime(p, ability.id, instantBaseCastTime) *
-      destructionCastTimeMult(p, ability.id) *
-      ashenFocusCastTimeMult(ctx, p, meta, ability.id),
+    brinewardMendingCastTime(
+      ctx,
+      p,
+      ability.id,
+      target,
+      afflictionAdjustedCastTime(p, ability.id, instantBaseCastTime) *
+        destructionCastTimeMult(p, ability.id) *
+        ashenFocusCastTimeMult(ctx, p, meta, ability.id),
+    ),
   );
   // A press that cannot survive movement (abilityCastSurvivesMovement) is denied
   // OUTRIGHT here, before the GCD arms or any cast-commit body state is changed,
@@ -3169,13 +3187,17 @@ function applyAbility(
         }
         if (isSpell && !isTaunt && resolveHostileSpellResist(ctx, src, tgt, ability)) {
           restoreStormcastReservation(ctx, src, stormcastReservation);
+          dropArmedDruidStrike(src, ability.id, tgt);
           return;
         }
         ctx.runEffects(src, meta, tgt, res, !isSpell);
         completeStormcastReservation(ctx, src, stormcastReservation);
       },
       p.pos,
-      () => restoreStormcastReservation(ctx, p, stormcastReservation),
+      () => {
+        restoreStormcastReservation(ctx, p, stormcastReservation);
+        dropArmedDruidStrike(p, ability.id, target);
+      },
     );
     // 'spellCast' set procs (Clearcasting) roll at CAST COMPLETION, matching the
     // trigger name: the cast is done even though the bolt is still in flight (a
@@ -3243,4 +3265,12 @@ function applyAbility(
   if (p.kind === 'player' && ability.school !== 'physical' && !togglingOff)
     ctx.applySetProcs(p, target, 'spellCast');
   if (p.kind === 'player' && !togglingOff) onCastCompleted(ctx, p, ability.id, target);
+}
+
+// The cast-completed hook arms a Tidewheel payoff's or a snared bolt's bonus
+// for its in-flight strike; a bolt that never lands (resisted or fizzled)
+// drops that arm so it cannot ride on a later cast.
+function dropArmedDruidStrike(caster: Entity, abilityId: string, target: Entity): void {
+  tidewheelStrikeLost(caster, abilityId, target);
+  starfallSnareStrikeLost(caster, abilityId, target);
 }

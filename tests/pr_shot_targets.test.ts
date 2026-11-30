@@ -496,6 +496,13 @@ describe('classifyDiff', () => {
       'thundercall-arc-overload',
       'thundercall-stormbreak',
       'thundercall-earthen-jolt',
+      'moongrove-wildbolt',
+      'moongrove-skyfall',
+      'moongrove-lunar-tempest',
+      'moongrove-stinging-swarm',
+      'moongrove-moonsurge',
+      'moongrove-sunwake',
+      'moongrove-gripping-roots',
       'thundercall-magma-burst-mobile',
     ]);
     // The tooltip is the point, so the recipe must hover the row and prove the

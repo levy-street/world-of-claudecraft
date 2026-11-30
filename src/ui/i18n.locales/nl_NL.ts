@@ -8142,8 +8142,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.enrage.description':
     'Genereert ogenblikkelijk 20 woede. Alleen in Bruingedaante.',
   'entities.abilities.enrage.name': 'Opstoken',
-  'entities.abilities.entangling_roots.description':
-    'Wortelt het doelwit ter plaatse gedurende maximaal 12 sec.',
   'entities.abilities.entangling_roots.name': 'Grijpende Wortels',
   'entities.abilities.evasion.description': 'Verhoogt je ontwijkkans met 50% gedurende 15 sec.',
   'entities.abilities.evasion.name': 'Spookvoet',
@@ -16136,10 +16134,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.sunlance.name': 'Zonnespoor',
   'entities.abilities.sunlance.description':
     'Verbruikt je 3 Maanvloed voor een slag van {damage} Natuur-schade plus een brandwond van {overTime} over 9 sec, en herstelt 35 mana: de manakeuze. Maangolf verbruikt dezelfde 3 Maanvloed, dus kies er een.',
-  'guide.abilityHook.moonseed':
-    'Voegt een Maanvloed-stadium toe en verlengt Maanstorm zolang je in Maanuilvorm bent.',
-  'hudChrome.auraEffect.moontide':
-    'Maanvloed: stadium {stacks} van {max}. Wildbout-, Hemelval- en Maanzaad-spreuken vullen haar in Maanuilvorm; bij {max} wordt Maanzaad Maangolf en Hemelval Zonnespoor, en beide geven haar uit',
   'hudChrome.auraEffect.oldBlood':
     'Oud Bloed: stadium {stacks} van {max}. Gelande Kat- en Bruin-slagen delen deze bank; bij {max} transformeert Bloedbeet of Botverbrijzelen',
   'hudChrome.auraEffect.verdance':
@@ -16695,8 +16689,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Een verpletterende aanval die je meleeschade met {damage} verhoogt en veel dreiging veroorzaakt. Wordt geactiveerd bij je volgende slag. Alleen in Bruingedaante.',
   'entities.abilities.maul.specNote_feral':
     'Elke slag die raakt voegt 1 Oud Bloed toe; bij 3 Oud Bloed wordt deze knop Mergbreker: een slag voor 78 tot 96 schade met hoge dreiging; onder de helft van je gezondheid geneest hij je in plaats daarvan voor 18% van je maximale gezondheid en geeft 15 woede terug.',
-  'entities.abilities.moonfire.description':
-    'Verbrandt de vijand met maanvuur voor {damage} Arcaneschade plus schade over tijd.',
   'entities.abilities.moonfire.specNote_balance':
     'Houd het brandend: Maanzaad verlengt het met 6 sec.',
   'entities.abilities.needle_of_fate.description':
