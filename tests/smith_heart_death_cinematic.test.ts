@@ -53,6 +53,7 @@ import { clearHeartArrivalLightForTest } from '../src/render/smith_heart/heart_a
 import { clearHeartFinalMemoryForTest } from '../src/render/smith_heart/heart_final_core';
 import { FinalFx } from '../src/render/smith_heart_fx';
 import {
+  heartAltarSpots,
   heartBackdrop,
   heartBreachAvoid,
   heartLookalikes,
@@ -374,6 +375,7 @@ describe("the camera's shots", () => {
       backdrop: heartBackdrop(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       avoid: heartLookalikes(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       breachAvoid: heartBreachAvoid(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
+      altars: heartAltarSpots(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       calm,
     });
     /** Where `p` lands in the letterboxed 16:9 frame (|x| <= 1 and
@@ -550,6 +552,7 @@ describe("the camera's shots", () => {
         backdrop: roots,
         avoid: heartLookalikes(0, 0, 0, []),
         breachAvoid: heat,
+        altars: heartAltarSpots(0, 0, 0, []),
       });
       const heat = heartBreachAvoid(0, 0, 0, []);
       // The body wherever it fell on the Anvil (round the room's centre).
@@ -568,8 +571,16 @@ describe("the camera's shots", () => {
           const half = Math.atan(Math.tan(((s.fov / 2) * Math.PI) / 180) * (16 / 9));
           const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look);
           expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(0);
+          // The low ray never stands in an altar's statue or its ice.
+          if (t >= DEATH_RETURN)
+            for (const a of c.altars ?? [])
+              expect(
+                Math.hypot(s.px - a.x, s.pz - a.z),
+                `in an altar at ${ox},${oz} t ${t}`,
+              ).toBeGreaterThanOrEqual(12);
           // Looking up across the room, never into the heat quarter's lava
-          // field and its red glare (the altar and the great fall).
+          // field and its red glare (the altar and the great fall; a body
+          // fallen right by the heat altar keeps it at the very edge).
           if (t > 18.8 && t < DEATH_RETURN)
             for (const p of heat.slice(0, 2)) {
               const off = Math.abs(
@@ -577,13 +588,22 @@ describe("the camera's shots", () => {
                   (2 * Math.PI)) -
                   Math.PI,
               );
-              // (A body fallen right by the heat altar keeps it at the very
-              // edge: its lava never fills the shot.)
               expect(off - half, `heat in the call at ${ox},${oz} t ${t}`).toBeGreaterThan(-0.1);
             }
         }
         const br = Math.atan2(c.rent.x - c.foot.x, c.rent.z - c.foot.z);
         expect(Number.isFinite(breachClear(c, br))).toBe(true);
+        // The final wide keeps the heart's black hollow (the room's centre)
+        // beyond the husk, never in the foreground beside it.
+        const w = deathCamera({ ...c, t: DEATH_FADE.out });
+        if (ox !== 0 || oz !== 0) {
+          const behind =
+            Math.hypot(w.px - c.center.x, w.pz - c.center.z) -
+            Math.hypot(w.px - c.foot.x, w.pz - c.foot.z);
+          expect(behind, `hollow in the wide's foreground at ${ox},${oz}`).toBeGreaterThan(
+            0.6 * Math.hypot(ox, oz),
+          );
+        }
       }
     });
     it('never stands inside the body or the rock, and never jumps within a shot', () => {

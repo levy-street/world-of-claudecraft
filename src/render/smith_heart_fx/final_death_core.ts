@@ -362,6 +362,12 @@ export function deathAltarLevel(t: number, vein: SmithHeartVein): number {
 
 /** The sky's flare (0 to 1): a breath of it at the tear, a blaze as the
  *  crystal pierces it. */
+/** How long the sky's flare sprite burns after the crystal is gone
+ *  (seconds): out before the last ray, so it never veils the low shots. */
+export function deathSkyFlareLen(): number {
+  return Math.min(2.2, DEATH_RETURN - 0.02 - (DEATH_GONE - 0.15));
+}
+
 export function deathSkyFlare(t: number): number {
   const tear = t >= DEATH_TEAR ? 0.3 * Math.exp(-(t - DEATH_TEAR) * 3) : 0;
   const gone = t >= DEATH_GONE - 0.15 ? 0.9 * Math.exp(-(t - DEATH_GONE + 0.15) * 1.4) : 0;

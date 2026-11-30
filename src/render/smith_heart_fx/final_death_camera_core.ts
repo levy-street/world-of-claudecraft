@@ -140,6 +140,9 @@ export interface DeathCameraInput {
    *  furthest from their frame (heartBreachAvoid): the heat quarter's lava
    *  and red glare, the bridge's gate. */
   breachAvoid?: readonly P3[];
+  /** The altars' places (heartAltarSpots): a low camera never stands in an
+   *  altar's statue or its ice. */
+  altars?: readonly P3[];
   /** Reduced motion: every shot held still. */
   calm: boolean;
 }
@@ -221,6 +224,26 @@ const ROOT_MARGIN = 0.08;
  *  outside the frame's sides (radians). */
 const AVOID_R = 7;
 const AVOID_MARGIN = 0.04;
+/** How far (yards) the low ray keeps off an altar's place (its statue and
+ *  its ice stand tall over the floor). */
+const ALTAR_R = 12;
+/** The heart's black hollow at the room's centre (its drawn radius, yards). */
+const HOLE_R = 12;
+/** A body fallen off the centre: the wide stands nearly opposite the hollow
+ *  (the share of the body's distance off the centre the hollow lies beyond
+ *  it), on a longer lens so the husk, not the hollow, holds the frame. */
+const WIDE_HOLE_BEHIND = 0.75;
+const WIDE_OFF_FOV = 54;
+
+/** The final wide's lens: its own over the centre, a longer one for a body
+ *  fallen off it (the hollow beyond it kept small). */
+function wideFov(c: DeathCameraInput): number {
+  const off = Math.hypot(c.foot.x - c.center.x, c.foot.z - c.center.z);
+  return off < HOLE_R ? DEATH_FRAMES.rise.end.fov : WIDE_OFF_FOV;
+}
+/** The ray keeps this far (radians) off the breach's own heading: never
+ *  standing under the shaft, looking up through its haze. */
+const RAY_UNDER = 0.8;
 /** The ray keeps this far (radians) off the body's front. */
 const RAY_FRONT = 1.2;
 
@@ -350,8 +373,8 @@ export function deathCamera(
       // Across the shaft (it falls from the breach onto the husk in the
       // frame's plane), low, the light pouring down onto the grey stone.
       const k = DEATH_FRAMES.ray;
-      const a = rayHeading(c, br, S);
-      polar(out, F, a, lerp(k.push[0], k.push[1], m) * S, k.up * S);
+      const rf = rayFrame(c, br, S);
+      polar(out, F, rf.h, lerp(k.push[0], k.push[1], m) * S * rf.reach, k.up * S);
       aim(out, c.chest.x, F.y + k.aim * S, c.chest.z, k.fov);
       break;
     }
@@ -385,7 +408,7 @@ export function deathCamera(
         lerp(c.chest.x, F.x, r),
         F.y + lerp(k.start.aim * S, k.end.aim, r),
         lerp(c.chest.z, F.z, r),
-        lerp(k.start.fov, k.end.fov, r),
+        lerp(k.start.fov, wideFov(c), r),
       );
       break;
     }
@@ -596,20 +619,54 @@ function callAt(out: DeathCameraShot, F: P3, h: number, reach: number): void {
  *  side), never across the body's front, clear of the roots and the
  *  doorway look-alikes. */
 export function rayHeading(c: DeathCameraInput, br: number, S: number): number {
+  return rayFrame(c, br, S).h;
+}
+
+/** How far the ray may pull in toward the husk (shares of its planned
+ *  distance) when no heading at full reach keeps the roots and altars off. */
+export const DEATH_RAY_REACH: readonly number[] = [1, 0.85, 0.7, 0.55];
+
+/** The ray's heading and reach (see `rayHeading`): the fullest reach with a
+ *  heading clear of the roots and altars wins; at it, the one clear of the
+ *  look-alikes too, else the one keeping them furthest out. */
+export function rayFrame(c: DeathCameraInput, br: number, S: number): { h: number; reach: number } {
   const k = DEATH_FRAMES.ray;
-  const cands: number[] = [];
-  for (const side of [-1, 1])
-    for (const sw of DEATH_ROOT_SWINGS) {
-      const h = side * k.across + sw;
-      if (Math.abs(angleDelta(br + h, c.facing)) < RAY_FRONT) continue;
-      cands.push(h);
-    }
-  return pickHeading(c, br, cands, (h) => {
-    polar(_probe, c.foot, h, k.push[0] * S, k.up * S);
-    inAir(_probe, c.center);
-    aim(_probe, c.chest.x, c.foot.y + k.aim * S, c.chest.z, k.fov);
-    return frameClear(_probe, c, S, k.fov);
-  });
+  let best = { h: br + k.across, reach: 1 };
+  let bestRoots = Number.NEGATIVE_INFINITY;
+  for (const reach of DEATH_RAY_REACH) {
+    let rootsOnly = Number.NaN;
+    let rootsOnlyAvoid = Number.NEGATIVE_INFINITY;
+    for (const side of [-1, 1])
+      for (const sw of DEATH_ROOT_SWINGS) {
+        const rel = side * k.across + sw;
+        if (Math.abs(angleDelta(br + rel, c.facing)) < RAY_FRONT) continue;
+        if (Math.abs(angleDelta(rel, 0)) < RAY_UNDER) continue;
+        const h = br + rel;
+        polar(_probe, c.foot, h, k.push[0] * S * reach, k.up * S);
+        inAir(_probe, c.center);
+        aim(_probe, c.chest.x, c.foot.y + k.aim * S, c.chest.z, k.fov);
+        const sc = frameClear(_probe, c, S, k.fov);
+        sc.roots = Math.min(sc.roots, altarGap(_probe, c));
+        if (sc.roots >= 0 && sc.avoid >= 0) return setRay(h, reach);
+        if (sc.roots >= 0 && sc.avoid > rootsOnlyAvoid) {
+          rootsOnlyAvoid = sc.avoid;
+          rootsOnly = h;
+        }
+        if (sc.roots > bestRoots) {
+          bestRoots = sc.roots;
+          best = { h, reach };
+        }
+      }
+    if (!Number.isNaN(rootsOnly)) return setRay(rootsOnly, reach);
+  }
+  return setRay(best.h, best.reach);
+}
+
+const _ray = { h: 0, reach: 1 };
+function setRay(h: number, reach: number): { h: number; reach: number } {
+  _ray.h = h;
+  _ray.reach = reach;
+  return _ray;
 }
 
 /** The ember's turn off the facing (radians): the nearest three-quarter that
@@ -649,11 +706,20 @@ export function wideHeading(c: DeathCameraInput, br: number, S: number): number 
   return pickHeading(c, br + Math.PI, DEATH_ROOT_SWINGS, (h) => {
     polar(_probe, c.foot, h, k.end.dist, k.end.up);
     inAir(_probe, c.center);
-    aim(_probe, c.foot.x, c.foot.y + k.end.aim, c.foot.z, k.end.fov);
-    const r = frameClear(_probe, c, S, k.end.fov);
-    // The wide shows the whole platform: no framing keeps a spot on it out,
-    // so here only the roots decide (the room keeps its exit shut anyway).
-    r.avoid = 0;
+    aim(_probe, c.foot.x, c.foot.y + k.end.aim, c.foot.z, wideFov(c));
+    const r = frameClear(_probe, c, S, wideFov(c));
+    // The wide shows the whole platform: no framing keeps a doorway spot on
+    // it out (the room keeps its exit shut anyway). A body fallen off the
+    // centre keeps the heart's black hollow (the room's centre) beyond it,
+    // small behind the husk and its column of light, never in the
+    // foreground filling the frame beside it.
+    const hd = Math.hypot(c.center.x - _probe.px, c.center.z - _probe.pz);
+    const fd = Math.hypot(c.foot.x - _probe.px, c.foot.z - _probe.pz);
+    const off = Math.hypot(c.foot.x - c.center.x, c.foot.z - c.center.z);
+    r.avoid = off < HOLE_R ? 0 : (hd - fd) / off - WIDE_HOLE_BEHIND;
+    // From this high the roots are the room's own walls round the platform,
+    // never a column standing at the husk's side: they do not steer it.
+    r.roots = 0;
     return r;
   });
 }
@@ -750,6 +816,15 @@ export function rootMargin(
     worst = Math.min(worst, m);
   }
   return worst;
+}
+
+/** How far a low camera stands off the nearest altar (a share of
+ *  `ALTAR_R`; negative inside an altar's statue or its ice). */
+function altarGap(s: DeathCameraShot, c: DeathCameraInput): number {
+  let g = Number.POSITIVE_INFINITY;
+  for (const a of c.altars ?? [])
+    g = Math.min(g, (Math.hypot(s.px - a.x, s.pz - a.z) - ALTAR_R) / ALTAR_R);
+  return g;
 }
 
 /** How far (radians) a look-alike at `p` stays outside the frame's sides. */

@@ -87,6 +87,21 @@ export const HEART_BREACH_AVOID: readonly { x: number; z: number }[] = [
   { x: HEART_BRIDGE_GATE.x, z: HEART_BRIDGE_GATE.z },
 ];
 
+/** The four altars' places in world yards (the slot's origin `ox`, `oz`):
+ *  their statues and ice stand tall over the floor, so a low camera keeps
+ *  well off them (written into `out`, reused). */
+export function heartAltarSpots(ox: number, oz: number, y: number, out: P3[]): P3[] {
+  for (let i = 0; i < HEART_ALTARS.length; i++) {
+    const p = out[i] ?? { x: 0, y: 0, z: 0 };
+    p.x = ox + HEART_ALTARS[i].x;
+    p.y = y;
+    p.z = oz + HEART_ALTARS[i].z;
+    out[i] = p;
+  }
+  out.length = HEART_ALTARS.length;
+  return out;
+}
+
 /** `HEART_BREACH_AVOID` in world yards (see `heartLookalikes`). */
 export function heartBreachAvoid(ox: number, oz: number, y: number, out: P3[]): P3[] {
   for (let i = 0; i < HEART_BREACH_AVOID.length; i++) {

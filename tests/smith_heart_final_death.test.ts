@@ -80,6 +80,7 @@ import {
   deathEmberLight,
   deathKneel,
   deathSceneTime,
+  deathSkyFlareLen,
   deathTemper,
   deathVeinOutAt,
 } from '../src/render/smith_heart_fx/final_death_core';
@@ -482,7 +483,7 @@ describe('FinalFx plays the death cinematic', () => {
     s.boss.dead = true;
     s.step(DEATH_LAUNCH + 0.5);
     expect(shown(s.scene, DEATH_SECONDARY_LAYERS[0])).toBe(true);
-    s.step(DEATH_GONE + 0.2 - (DEATH_LAUNCH + 0.5));
+    s.step(DEATH_GONE + 0.05 - (DEATH_LAUNCH + 0.5));
     expect(shown(s.scene, DEATH_SECONDARY_LAYERS[1])).toBe(true);
     s.fx.dispose();
   });
@@ -555,5 +556,12 @@ describe('the veins going out', () => {
     const block = src.slice(from, to);
     expect(block).not.toContain('shockRing');
     expect(block).toContain('h.flash(x, y + 12, z');
+  });
+});
+
+describe("the sky's flare", () => {
+  it('is spent before the last ray (its sprite never veils the low shots)', () => {
+    expect(DEATH_GONE - 0.15 + deathSkyFlareLen()).toBeLessThan(DEATH_RETURN);
+    expect(deathSkyFlareLen()).toBeGreaterThan(0.2);
   });
 });

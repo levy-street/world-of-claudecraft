@@ -61,6 +61,7 @@ import {
   deathCrownShardAt,
   deathDebrisAt,
   deathDebrisKept,
+  deathSkyFlareLen,
   deathTemper,
   deathVeinOutAt,
 } from './final_death_core';
@@ -482,12 +483,14 @@ export class FinalDeathFx {
         h.particles.puff(px, py, pz, 1, o);
       }
     }
-    // The sky's flare where it pierces the cloud.
+    // The sky's flare where it pierces the cloud: spent before the last
+    // ray (its sprite is drawn over the room, a veil over every low shot).
     const sky = f.t - (DEATH_GONE - 0.15);
-    this.skyFlare.visible = this.rich && sky >= 0 && sky < 2.2;
+    const skyLen = deathSkyFlareLen();
+    this.skyFlare.visible = this.rich && sky >= 0 && sky < skyLen;
     if (this.skyFlare.visible) {
       this.skyFlare.position.set(last.x, last.y, last.z);
-      const k = sky / 2.2;
+      const k = sky / skyLen;
       this.skyFlare.scale.setScalar(140 + 260 * k);
       (this.skyFlare.material as THREE.SpriteMaterial).opacity = 0.75 * (1 - k) * (1 - k);
     }

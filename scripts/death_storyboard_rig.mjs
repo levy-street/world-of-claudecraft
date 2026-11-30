@@ -130,6 +130,20 @@ await page.waitForFunction(
   { timeout: 240000, polling: 500 },
 );
 await sleep(12000);
+const BOSS_AT = (process.env.SHOT_BOSS_AT ?? '0,0').split(',').map(Number);
+if (BOSS_AT[0] !== 0 || BOSS_AT[1] !== 0) {
+  // The off-centre take: the boss moved that far off the Anvil's centre.
+  await page.evaluate(([dx, dz]) => {
+    const w = window.__game.world;
+    const boss = [...w.entities.values()].find((e) => e.templateId === 'heart_masterless_strength');
+    if (!boss) return;
+    const g = w.ctx.groundPos(boss.pos.x + dx, boss.pos.z + dz);
+    boss.pos = { ...g };
+    boss.prevPos = { ...g };
+    w.ctx.rebucket(boss);
+  }, BOSS_AT);
+  await sleep(1500);
+}
 await chat('/dev heart cinematic', 1500);
 await page.evaluate(() => {
   window.__wocDeathHold = 1;
