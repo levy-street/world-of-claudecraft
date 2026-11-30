@@ -1040,13 +1040,14 @@ export const de_DE: EnTranslations = {
     "druid": {
       "suntideLabel": "Suntide",
       "moontideLabel": "Moontide",
+      "tideFrameLabel": "Tidewheel",
       "suntideStatus": "{value} of {max} Suntide",
       "moontideStatus": "{value} of {max} Moontide",
       "sunriseOpen": "Sunrise is open: cast Skyfall, and Moonsurge strikes harder",
       "moonriseOpen": "Moonrise is open: cast Wildbolt, and Sunwake strikes harder",
       "noWindow": "No Tidewheel window open",
-      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to 5. From 3, Sunwake is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Stinging Swarm and opens Sunrise.",
-      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to 5. From 3, Moonsurge is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Lunar Tempest and opens Moonrise."
+      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to {max}. From {min}, Sunwake is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Stinging Swarm and opens Sunrise.",
+      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to {max}. From {min}, Moonsurge is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Lunar Tempest and opens Moonrise."
     },
     "priest": {
       "gloomtitheLabel": "Düsterzehnt",
@@ -4853,9 +4854,9 @@ export const de_DE: EnTranslations = {
       "veiledEdgeStrike": "Euer nächster Lauerschlag verursacht {pct}% mehr Waffenschaden",
       "coldsightRead": "Euer nächster Langer Zug verursacht {longDrawPct}% mehr Schaden, oder Euer nächster Unheilsschuss verursacht {fellShotPct}% mehr",
       "duskEconomy": "Fähigkeiten kosten {pct}% weniger Energie",
-      "moontide": "Mondflut: Stufe {stacks} von {max}. Wildblitz-, Himmelssturz- und Mondsaat-Zauber füllen sie in Mondkingestalt; bei {max} wird Mondsaat zu Mondwoge und Himmelssturz zu Sonnenspur, und beide zehren von ihr",
-      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every 8 sec. From 3, Sunwake is ready and spends them all, 20% stronger for each point past 3",
-      "sunrise": "Skyfall casts {castPct}% faster and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
+      "moontide": "Moontide {stacks}/{max}. In Moonwing Form, Skyfall casts each add 1, and Lunar Tempest ticks add 1 at most once every {icd} sec. From {min}, Moonsurge is ready and spends them all, {pct}% stronger for each point past {min}",
+      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every {icd} sec. From {min}, Sunwake is ready and spends them all, {pct}% stronger for each point past {min}",
+      "sunrise": "Skyfall cast time is {castPct}% shorter and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
       "moonrise": "Wildbolt deals {dmgPct}% more damage and Stinging Swarm ticks {tickPct}% faster. Sunwake cast now deals {crossPct}% more damage",
       "oldBlood": "Altes Blut: Stufe {stacks} von {max}. Gelandete Katzen- und Bruin-Schläge teilen sich diese Bank; bei {max} verwandelt sich Blutbiss oder Knochenmalmer",
       "verdance": "Grünkraft: Stufe {stacks} von {max}. Jede Sporenheilung, Zweite Blüte oder Wildheilung, die du wirkst, fügt 1 hinzu, und jede Stufe verkürzt die Zauberzeit von Wildheilung. Bei {max} wird Rasche Heilung zu Überblüte.",
@@ -18387,7 +18388,7 @@ export const de_DE: EnTranslations = {
       },
       "moonfire": {
         "name": "Mondsturm",
-        "description": "Versengt den Gegner mit Mondfeuer für {damage} Arkanschaden plus Schaden über Zeit.",
+        "description": "Burns the enemy with moonfire for {damage} Arcane damage, then {overTime} Arcane damage over {duration} sec.",
         "specNote_balance": "Haltet es brennend: Mondsaat verlängert es um 6 Sek."
       },
       "moonseed": {
@@ -18405,8 +18406,8 @@ export const de_DE: EnTranslations = {
       },
       "entangling_roots": {
         "name": "Greifende Wurzeln",
-        "description": "Verwurzelt das Ziel bis zu 12 Sek. lang an Ort und Stelle.",
-        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails."
+        "description": "Roots the target in place for up to 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails.",
+        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails."
       },
       "bear_form": {
         "name": "Bruin-Gestalt",

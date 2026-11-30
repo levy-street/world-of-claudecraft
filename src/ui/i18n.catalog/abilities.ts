@@ -1258,7 +1258,7 @@ const classAbilityNamesEn = {
       [
         'moonseed',
         'Moonseed',
-        'Moonwing Form only. Strikes for {damage} Arcane damage, adds 1 Moontide (max 3), and extends your Lunar Tempest by 6 sec, up to {duration} sec per application. At 3 Moontide, this button becomes Moonsurge.',
+        'Retired: Moonsurge took its place, and no class teaches it any more. Moonwing Form only. Strikes for {damage} Arcane damage and extends your Lunar Tempest by 6 sec, up to {duration} sec per application. It fills no Moontide.',
       ],
       [
         'rejuvenation',
@@ -1277,10 +1277,10 @@ const classAbilityNamesEn = {
       [
         'entangling_roots',
         'Gripping Roots',
-        'Roots the target in place for up to 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails.',
+        'Roots the target in place for up to 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails.',
         undefined,
         undefined,
-        'Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails.',
+        'Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails.',
       ],
       [
         'bear_form',
@@ -1688,7 +1688,7 @@ const classAbilityNamesEn = {
       [
         'sunlance',
         'Sunwake',
-        'Moonwing Form only, usable at 3 or more Suntide. Spends all your Suntide for a strike of {damage} Nature damage (20% more for each Suntide past 3, up to 5) plus {overTime} Nature damage over 9 sec, restores 35 mana, refreshes your Stinging Swarm to full duration, and opens Sunrise for 10 sec: Skyfall casts 20% faster and Lunar Tempest ticks 20% faster. Opening Sunrise closes Moonrise. Tidecross: cast during Moonrise, the strike deals 30% more damage.',
+        'Moonwing Form only, usable at 3 or more Suntide. Spends all your Suntide for a strike of {damage} Nature damage (20% more for each Suntide past 3, up to 5) plus {overTime} Nature damage over 9 sec, restores 35 mana, refreshes your Stinging Swarm to full duration, and opens Sunrise for 10 sec: Skyfall cast time is 20% shorter and Lunar Tempest ticks 20% faster. Opening Sunrise closes Moonrise. Tidecross: cast during Moonrise, the strike deals 30% more damage.',
       ],
       [
         'redharvest',
@@ -1721,7 +1721,7 @@ const classAbilityNamesEn = {
         'Summons a spore burster onto the target area. After {duration} sec it bursts, healing allies for {healing} and dealing {damage} Nature damage to enemies within 8 yards.',
         {
           balance:
-            'At 3 or more Moontide it is 25% stronger, plus 20% for each Moontide past 3, and spends your Moontide.',
+            'At 3 or more Moontide it is 25% stronger and spends your Moontide. Each Moontide past 3 adds a further 20% of that stronger burst, for 75% stronger at 5.',
           restoration:
             'Also applies Sporemending to each ally it heals. At full Verdance it is 25% stronger and spends your Verdance.',
         },

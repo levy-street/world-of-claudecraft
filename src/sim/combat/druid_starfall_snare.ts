@@ -11,9 +11,12 @@
 // server-side bookkeeping, never an aura, so nothing extra shows on the HUD.
 //
 // Both are projectiles: their damage lands AFTER onCastCompleted ran. So the
-// completed cast also ARMS the bonus for that target (a short-lived icd), and
-// the impact consumes it. A hit that resolves before the cast-completed hook
-// (no travel) takes the bonus directly and marks the target spent itself.
+// completed cast also ARMS the bonus for that spell and target (a short-lived
+// icd), and the impact consumes it. A bolt that never lands (resisted on
+// impact, or fizzled in flight) drops its arm (starfallSnareStrikeLost), so
+// the bonus cannot ride on a later cast. A hit that resolves before the
+// cast-completed hook (no travel) takes the bonus directly and marks the
+// target spent itself.
 //
 // Three hooks, all deterministic and rng-free:
 //   cast time  casting_lifecycle.ts startCast (the Brineward target-aware seam)
@@ -41,8 +44,10 @@ function spentKey(target: Entity): string {
   return `${SPENT_KEY_PREFIX}${target.id}`;
 }
 
-function armedKey(target: Entity): string {
-  return `${ARMED_KEY_PREFIX}${target.id}`;
+/** Armed per spell and target: an in-flight snared Skyfall's arm is never
+ *  spent by a Wildbolt into the same target, or the reverse. */
+function armedKey(abilityId: string, target: Entity): string {
+  return `${ARMED_KEY_PREFIX}${abilityId}_${target.id}`;
 }
 
 function icds(caster: Entity): Record<string, number> {
@@ -95,7 +100,7 @@ export function starfallSnarePending(
   target: Entity | null | undefined,
 ): boolean {
   if (!SNARE_SPELL_IDS.has(abilityId) || !target) return false;
-  if (caster.procState?.icds[armedKey(target)] !== undefined) return true;
+  if (caster.procState?.icds[armedKey(abilityId, target)] !== undefined) return true;
   return starfallSnareActive(ctx, caster, abilityId, target);
 }
 
@@ -109,7 +114,7 @@ export function starfallSnareDamageMult(
   target: Entity | null | undefined,
 ): number {
   if (!SNARE_SPELL_IDS.has(abilityId) || !target) return 1;
-  const armed = armedKey(target);
+  const armed = armedKey(abilityId, target);
   if (caster.procState?.icds[armed] !== undefined) {
     delete caster.procState.icds[armed];
     return VANGUARD_BALANCE_4PC_SKYFALL_DMG_MULT;
@@ -133,7 +138,9 @@ export function starfallSnareOnCast(
   if (abilityId === GRIPPING_ROOTS_ID) {
     if (caster.procState) {
       delete caster.procState.icds[spentKey(target)];
-      delete caster.procState.icds[armedKey(target)];
+      for (const spellId of SNARE_SPELL_IDS) {
+        delete caster.procState.icds[armedKey(spellId, target)];
+      }
     }
     return;
   }
@@ -142,5 +149,27 @@ export function starfallSnareOnCast(
   if (!root) return;
   const marks = icds(caster);
   marks[spentKey(target)] = root.remaining;
-  marks[armedKey(target)] = ARMED_SECONDS;
+  marks[armedKey(abilityId, target)] = ARMED_SECONDS;
+}
+
+/** A snared Skyfall or Wildbolt that will never land (resisted on impact, or
+ *  fizzled because its caster or target died in flight) drops its arm. The
+ *  target stays spent: the free strike was used, it just did not land. */
+export function starfallSnareStrikeLost(
+  caster: Entity,
+  abilityId: string,
+  target: Entity | null | undefined,
+): void {
+  if (!target || !SNARE_SPELL_IDS.has(abilityId) || !caster.procState) return;
+  delete caster.procState.icds[armedKey(abilityId, target)];
+}
+
+/** Every Starfall Snare procState key (spent and armed marks): a respec drops
+ *  them all. */
+export function clearStarfallSnareProcState(caster: Entity): void {
+  const marks = caster.procState?.icds;
+  if (!marks) return;
+  for (const key of Object.keys(marks)) {
+    if (key.startsWith(SPENT_KEY_PREFIX) || key.startsWith(ARMED_KEY_PREFIX)) delete marks[key];
+  }
 }

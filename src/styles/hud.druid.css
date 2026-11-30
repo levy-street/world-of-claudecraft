@@ -4,7 +4,7 @@
    last) sits in an arc of full-size orbs above the gem, the other as five small
    beads hugging the gem's lower edge (tidePlace in tide_orbs_view.ts). Swapping banks glides the orbs
    between the two arcs. A filled orb glows in its school's color, a bank at 3 or
-   more (payoff ready) breathes, and the gem shows the spell the open window favors
+   more (payoff ready) takes a bright rim and breathes, and the gem shows the spell the open window favors
    (Skyfall in moon blue during Sunrise, Wildbolt in sun gold during Moonrise) with a
    ring that drains with the window. The composition sits a little below the plate's
    center (--tide-cy) so the arcs fill it evenly. The screen-edge overlay carries a
@@ -26,9 +26,11 @@
     --tide-r: 44px;
     --tide-cy: 15px;
     --tide-plate-tint: var(--color-tide-rim);
+    --tide-w: 108px;
+    --tide-h: 90px;
     display: none;
-    width: 108px;
-    height: 90px;
+    width: var(--tide-w);
+    height: var(--tide-h);
     box-sizing: border-box;
     border: 1px solid var(--color-tide-rim);
     border-radius: 20px;
@@ -67,6 +69,43 @@
     width: 0;
     height: 0;
     pointer-events: auto;
+  }
+  /* The anchor has no size, so each bank's meter is this face: the focusable,
+     labelled element the tooltip hangs on and the focus ring draws around. It
+     is sized from the same variables as the orbs, so it hugs the bank's arc in
+     either place and on touch, and sits over the gem (z-index 2) so the ring
+     is never cut by it. It has no fill. It follows the orbs in the DOM, so
+     their nth-child angles hold. */
+  .druid-tide-bank-face {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--tide-box-w) / -2);
+    width: var(--tide-box-w);
+    box-sizing: border-box;
+    border-radius: calc(var(--tide-orb) / 2 + 2px);
+  }
+  /* The top arc runs 212 to 328 deg: cos(32deg) of the radius each side, from
+     the full radius above the center up to sin(32deg) of it, plus half an orb
+     all round. */
+  .druid-tide-bank.place-top .druid-tide-bank-face {
+    --tide-box-w: calc(2 * (cos(32deg) * var(--tide-r) + var(--tide-orb) / 2));
+    top: calc(-1 * (var(--tide-r) + var(--tide-orb) / 2));
+    height: calc((1 - sin(32deg)) * var(--tide-r) + var(--tide-orb));
+  }
+  /* The beads run 42 to 138 deg at the scaled radius and orb size. */
+  .druid-tide-bank.place-below .druid-tide-bank-face {
+    --tide-box-w: calc(
+      2 *
+      (cos(42deg) * var(--tide-r) * var(--tide-rr) + var(--tide-orb) * var(--tide-s) / 2)
+    );
+    top: calc(sin(42deg) * var(--tide-r) * var(--tide-rr) - var(--tide-orb) * var(--tide-s) / 2);
+    height: calc(
+      (1 - sin(42deg)) *
+      var(--tide-r) *
+      var(--tide-rr) +
+      var(--tide-orb) *
+      var(--tide-s)
+    );
   }
   /* The bank being charged: five full-size orbs in an arc above the gem,
      29 deg apart (20px orbs clear each other at 44px), filling left to right. */
@@ -161,7 +200,20 @@
       0 0 var(--tide-glow) color-mix(in srgb, var(--color-tide-moon) 80%, transparent),
       inset 0 -2px 3px color-mix(in srgb, var(--color-tide-moon-deep) 70%, transparent);
   }
-  /* A bank at 3 or more is a spend cue: its lit orbs breathe together. */
+  /* A bank at 3 or more is a spend cue. Its lit orbs take a bright rim and a
+     thin halo, which hold still, so the cue survives reduced motion (the
+     breathe below only animates glow and brightness on top of it). */
+  .druid-tide-bank.sun.ready .druid-tide-orb.on {
+    border-color: var(--color-tide-sun-hi);
+    outline: 1.5px solid color-mix(in srgb, var(--color-tide-sun-hi) 75%, transparent);
+    outline-offset: 1px;
+  }
+  .druid-tide-bank.moon.ready .druid-tide-orb.on {
+    border-color: var(--color-tide-moon-hi);
+    outline: 1.5px solid color-mix(in srgb, var(--color-tide-moon-hi) 75%, transparent);
+    outline-offset: 1px;
+  }
+  /* With motion on, the lit orbs of a ready bank also breathe together. */
   .druid-tide-bank.sun.ready .druid-tide-orb.on {
     --tide-breathe-color: var(--color-tide-sun);
     animation: druid-tide-breathe calc(1.4s * var(--motion-scale)) ease-in-out infinite alternate;
@@ -359,9 +411,20 @@
   body.reduce-motion .druid-tide-edge-max {
     animation: none;
   }
-  .druid-tide-bank:focus-visible {
+  /* The ring goes on the bank's sized face, never the zero-size anchor (which
+     would draw a dot at the composition's center). */
+  .druid-tide-bank-face:focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
+  }
+  /* The in-game Reduce Motion setting: --motion-scale drops to 0.001 there,
+     which would turn the breathe into a strobe rather than stop it, so the
+     frame's loops are dropped outright like under the media query below. The
+     ready rim above still marks a spendable bank. */
+  body.reduce-motion .druid-tide-frame *,
+  body.reduce-motion .druid-tide-frame *::before,
+  body.reduce-motion .druid-tide-frame *::after {
+    animation: none !important;
   }
   @keyframes druid-tide-breathe {
     from {
@@ -407,6 +470,9 @@
       forced-color-adjust: none;
       background: Highlight;
     }
+    .druid-tide-bank.ready .druid-tide-orb.on {
+      outline-color: CanvasText;
+    }
   }
 }
 @layer hud-mobile {
@@ -417,15 +483,37 @@
     --tide-gem: 26px;
     --tide-r: 35px;
     --tide-cy: 12px;
+    --tide-w: 86px;
+    --tide-h: 72px;
+    --tide-touch-scale: var(--ui-scale, 1);
     top: 66%;
-    width: 86px;
-    height: 72px;
     border-radius: 16px;
     pointer-events: auto;
     touch-action: none;
     cursor: var(--cursor-move, move);
     -webkit-touch-callout: none;
     user-select: none;
+  }
+  /* Touch inspection (press and hold a bank for its tooltip): the arc-hugging
+     faces are too small to hit, so they split the plate instead, full width.
+     The top bank's face is 40px tall at the rendered scale, the 40px floor
+     (its orbs end above that line); the plate is too short for two 40px rows,
+     so the bank below takes the rest, never under the 24px minimum, running
+     past the plate's lower edge if a small UI Scale demands it. */
+  body.mobile-touch .druid-tide-bank-face {
+    --tide-box-w: var(--tide-w);
+    border-radius: 12px;
+  }
+  body.mobile-touch .druid-tide-bank.place-top .druid-tide-bank-face {
+    top: calc(-1 * (var(--tide-h) / 2 + var(--tide-cy)));
+    height: calc(40px / var(--tide-touch-scale));
+  }
+  body.mobile-touch .druid-tide-bank.place-below .druid-tide-bank-face {
+    top: calc(40px / var(--tide-touch-scale) - (var(--tide-h) / 2 + var(--tide-cy)));
+    height: max(
+      calc(var(--tide-h) - 40px / var(--tide-touch-scale)),
+      calc(24px / var(--tide-touch-scale))
+    );
   }
   body.mobile-touch .druid-tide-gem::after {
     left: 6px;

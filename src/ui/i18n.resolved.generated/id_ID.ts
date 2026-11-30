@@ -1040,13 +1040,14 @@ export const id_ID: EnTranslations = {
     "druid": {
       "suntideLabel": "Suntide",
       "moontideLabel": "Moontide",
+      "tideFrameLabel": "Tidewheel",
       "suntideStatus": "{value} of {max} Suntide",
       "moontideStatus": "{value} of {max} Moontide",
       "sunriseOpen": "Sunrise is open: cast Skyfall, and Moonsurge strikes harder",
       "moonriseOpen": "Moonrise is open: cast Wildbolt, and Sunwake strikes harder",
       "noWindow": "No Tidewheel window open",
-      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to 5. From 3, Sunwake is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Stinging Swarm and opens Sunrise.",
-      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to 5. From 3, Moonsurge is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Lunar Tempest and opens Moonrise."
+      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to {max}. From {min}, Sunwake is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Stinging Swarm and opens Sunrise.",
+      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to {max}. From {min}, Moonsurge is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Lunar Tempest and opens Moonrise."
     },
     "priest": {
       "gloomtitheLabel": "Upeti Kelam",
@@ -4853,9 +4854,9 @@ export const id_ID: EnTranslations = {
       "veiledEdgeStrike": "Serangan Tepi Terselubungmu berikutnya menghasilkan {pct}% lebih banyak kerusakan senjata",
       "coldsightRead": "Tarikan Panjangmu berikutnya menghasilkan {longDrawPct}% lebih banyak kerusakan, atau Tembakan Jatuhmu berikutnya menghasilkan {fellShotPct}% lebih banyak",
       "duskEconomy": "Kemampuan menghabiskan {pct}% lebih sedikit energi",
-      "moontide": "Pasang Rembulan: tahap {stacks} dari {max}. Rapalan Panah Liar, Langit Runtuh, dan Benih Rembulan mengisinya dalam Wujud Burung Bulan; pada {max}, Benih Rembulan menjadi Gelombang Rembulan dan Langit Runtuh menjadi Jejak Surya, dan keduanya memakainya",
-      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every 8 sec. From 3, Sunwake is ready and spends them all, 20% stronger for each point past 3",
-      "sunrise": "Skyfall casts {castPct}% faster and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
+      "moontide": "Moontide {stacks}/{max}. In Moonwing Form, Skyfall casts each add 1, and Lunar Tempest ticks add 1 at most once every {icd} sec. From {min}, Moonsurge is ready and spends them all, {pct}% stronger for each point past {min}",
+      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every {icd} sec. From {min}, Sunwake is ready and spends them all, {pct}% stronger for each point past {min}",
+      "sunrise": "Skyfall cast time is {castPct}% shorter and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
       "moonrise": "Wildbolt deals {dmgPct}% more damage and Stinging Swarm ticks {tickPct}% faster. Sunwake cast now deals {crossPct}% more damage",
       "oldBlood": "Darah Tua: tahap {stacks} dari {max}. Serangan Kucing dan Bruin yang kena berbagi simpanan ini; pada {max}, Gigitan Berdarah atau Remuk Tulang bertransformasi",
       "verdance": "Kehijauan: tahap {stacks} dari {max}. Setiap Pemulihan Spora, Mekar Kedua, atau Penyembuhan Liar yang kamu rapal menambah 1, dan setiap tahap mempersingkat rapalan Penyembuhan Liar. Pada {max}, Pemulihan Cepat menjadi Mekar Raya",
@@ -18387,7 +18388,7 @@ export const id_ID: EnTranslations = {
       },
       "moonfire": {
         "name": "Badai Rembulan",
-        "description": "Membakar musuh dengan api rembulan sebesar {damage} kerusakan Arkana ditambah kerusakan seiring waktu.",
+        "description": "Burns the enemy with moonfire for {damage} Arcane damage, then {overTime} Arcane damage over {duration} sec.",
         "specNote_balance": "Jaga agar tetap membara: Moonseed memperpanjangnya selama 6 detik."
       },
       "moonseed": {
@@ -18405,8 +18406,8 @@ export const id_ID: EnTranslations = {
       },
       "entangling_roots": {
         "name": "Akar Cengkeram",
-        "description": "Mengakar target di tempatnya hingga 12 detik.",
-        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails."
+        "description": "Roots the target in place for up to 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails.",
+        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails."
       },
       "bear_form": {
         "name": "Wujud Bruin",

@@ -57,7 +57,7 @@ export const MOONRISE_ID = 'moonrise';
 export const MOONRISE_NAME = 'Moonrise';
 /** How long Sunrise and Moonrise last. */
 export const TIDEWHEEL_WINDOW_SECONDS = 10;
-/** Sunrise: Skyfall's cast time multiplier (0.8 = 25% faster). */
+/** Sunrise: Skyfall's cast time multiplier (0.8 = cast time 20% shorter). */
 export const SUNRISE_SKYFALL_CAST_MULT = 0.8;
 /** Moonrise: Wildbolt's damage multiplier. */
 export const MOONRISE_WILDBOLT_DMG_MULT = 1.25;
@@ -97,6 +97,12 @@ function selfMarker(source: Entity, id: string): Aura | undefined {
   );
 }
 
+/** Is this actor in Moonwing Form? Sunrise and Moonrise outlive a shift out,
+ *  but their effects apply only while the druid is back in the form. */
+function inMoonwingForm(actor: { readonly auras: readonly { readonly kind: string }[] }): boolean {
+  return actor.auras.some((aura) => aura.kind === 'form_moonkin');
+}
+
 /** Sunwake or Moonsurge. */
 export function isTidewheelPayoff(abilityId: string): boolean {
   return abilityId === SUNWAKE_ID || abilityId === MOONSURGE_ID;
@@ -110,7 +116,7 @@ export function tidewheelPayoffBlocked(
   abilityId: string,
 ): boolean {
   if (!isTidewheelPayoff(abilityId)) return false;
-  return !actor.auras.some((aura) => aura.kind === 'form_moonkin');
+  return !inMoonwingForm(actor);
 }
 
 /** The window that crosses this payoff: Sunrise for Moonsurge, Moonrise for
@@ -173,13 +179,16 @@ export function tidewheelPayoffMult(
 ): number {
   if (!isTidewheelPayoff(abilityId) || !target) return 1;
   const armed = tidecrossKey(TIDECROSS_ARMED_PREFIX, abilityId, target);
+  const multKey = tidecrossKey(PAYOFF_MULT_PREFIX, abilityId, target);
   if (source.procState?.icds[armed] !== undefined) {
     delete source.procState.icds[armed];
-    const multKey = tidecrossKey(PAYOFF_MULT_PREFIX, abilityId, target);
     const mult = source.procState.counters[multKey] ?? TIDECROSS_PAYOFF_DMG_MULT;
     delete source.procState.counters[multKey];
     return mult;
   }
+  // A stored multiplier only counts while its arm is live: one left behind
+  // by an arm that aged out is dropped, never spent.
+  if (source.procState) delete source.procState.counters[multKey];
   const mult = livePayoffMult(source, abilityId);
   if (mult === 1) return 1;
   tidecrossIcds(source)[tidecrossKey(TIDECROSS_TAKEN_PREFIX, abilityId, target)] =
@@ -204,7 +213,9 @@ export function tidewheelPayoffCrossPending(
 /** Called from the payoff's cast-completed hook BEFORE it spends its bank and
  *  opens its own window: a crossed payoff, or one spent past 3 points, arms
  *  its in-flight strike with the whole multiplier, unless the strike already
- *  landed and took it. */
+ *  landed and took it. A cast with no bonus clears any arm left on this
+ *  payoff and target, so an earlier strike that never landed cannot lend its
+ *  multiplier to this one. */
 export function tidewheelArmTidecross(
   source: Entity,
   abilityId: string,
@@ -217,11 +228,44 @@ export function tidewheelArmTidecross(
     return;
   }
   const mult = livePayoffMult(source, abilityId);
-  if (mult === 1) return;
+  if (mult === 1) {
+    tidewheelStrikeLost(source, abilityId, target);
+    return;
+  }
   tidecrossIcds(source)[tidecrossKey(TIDECROSS_ARMED_PREFIX, abilityId, target)] =
     TIDECROSS_ARMED_SECONDS;
   if (!source.procState) source.procState = { counters: {}, icds: {} };
   source.procState.counters[tidecrossKey(PAYOFF_MULT_PREFIX, abilityId, target)] = mult;
+}
+
+/** A payoff strike that will never land (resisted on impact, or fizzled
+ *  because its caster or target died in flight) drops its arm and stored
+ *  multiplier, so neither can ride on a later strike. */
+export function tidewheelStrikeLost(
+  source: Entity,
+  abilityId: string,
+  target: Entity | null | undefined,
+): void {
+  if (!target || !isTidewheelPayoff(abilityId) || !source.procState) return;
+  delete source.procState.icds[tidecrossKey(TIDECROSS_ARMED_PREFIX, abilityId, target)];
+  delete source.procState.counters[tidecrossKey(PAYOFF_MULT_PREFIX, abilityId, target)];
+}
+
+/** Every Tidewheel procState key (the tick icds, the armed and taken
+ *  markers and the stored payoff multipliers): a respec drops them all. */
+export function clearTidewheelProcState(source: Entity): void {
+  const state = source.procState;
+  if (!state) return;
+  delete state.icds[SUNTIDE_TICK_ICD_KEY];
+  delete state.icds[MOONTIDE_TICK_ICD_KEY];
+  for (const key of Object.keys(state.icds)) {
+    if (key.startsWith(TIDECROSS_ARMED_PREFIX) || key.startsWith(TIDECROSS_TAKEN_PREFIX)) {
+      delete state.icds[key];
+    }
+  }
+  for (const key of Object.keys(state.counters)) {
+    if (key.startsWith(PAYOFF_MULT_PREFIX)) delete state.counters[key];
+  }
 }
 
 export function isTidewheelDruid(ctx: SimContext, player: Entity): boolean {
@@ -259,34 +303,36 @@ export function openTidewheelWindow(
   });
 }
 
-/** Skyfall's cast time under Sunrise (ability_resolution's cast-time chain). */
+/** Skyfall's cast time under Sunrise in Moonwing Form (ability_resolution's
+ *  cast-time chain). */
 export function tidewheelCastTime(
   actor: Pick<Entity, 'auras' | 'id'>,
   abilityId: string,
   castTime: number,
 ): number {
-  if (abilityId !== SKYFALL_ID || castTime <= 0) return castTime;
+  if (abilityId !== SKYFALL_ID || castTime <= 0 || !inMoonwingForm(actor)) return castTime;
   const sunrise = actor.auras.some(
     (aura) => aura.id === SUNRISE_ID && aura.sourceId === actor.id && aura.kind === 'internal_cd',
   );
   return sunrise ? castTime * SUNRISE_SKYFALL_CAST_MULT : castTime;
 }
 
-/** Wildbolt's direct damage multiplier under Moonrise. */
+/** Wildbolt's direct damage multiplier under Moonrise in Moonwing Form. */
 export function tidewheelDirectMult(source: Entity, abilityId: string): number {
-  if (abilityId !== WILDBOLT_ID) return 1;
+  if (abilityId !== WILDBOLT_ID || !inMoonwingForm(source)) return 1;
   return selfMarker(source, MOONRISE_ID) ? MOONRISE_WILDBOLT_DMG_MULT : 1;
 }
 
 /** How fast this aura's tick clock runs: Lunar Tempest under its owner's
- *  Sunrise, Stinging Swarm under its owner's Moonrise, else 1. */
+ *  Sunrise, Stinging Swarm under its owner's Moonrise (the owner in Moonwing
+ *  Form), else 1. */
 export function tidewheelTickRate(ctx: SimContext, aura: Aura): number {
   if (aura.kind !== 'dot') return 1;
   const window =
     aura.id === LUNAR_TEMPEST_ID ? SUNRISE_ID : aura.id === STINGING_SWARM_ID ? MOONRISE_ID : null;
   if (!window) return 1;
   const source = ctx.entities.get(aura.sourceId);
-  if (!source || !selfMarker(source, window)) return 1;
+  if (!source || !inMoonwingForm(source) || !selfMarker(source, window)) return 1;
   return TIDEWHEEL_TICK_RATE;
 }
 

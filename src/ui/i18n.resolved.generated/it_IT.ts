@@ -1040,13 +1040,14 @@ export const it_IT: EnTranslations = {
     "druid": {
       "suntideLabel": "Suntide",
       "moontideLabel": "Moontide",
+      "tideFrameLabel": "Tidewheel",
       "suntideStatus": "{value} of {max} Suntide",
       "moontideStatus": "{value} of {max} Moontide",
       "sunriseOpen": "Sunrise is open: cast Skyfall, and Moonsurge strikes harder",
       "moonriseOpen": "Moonrise is open: cast Wildbolt, and Sunwake strikes harder",
       "noWindow": "No Tidewheel window open",
-      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to 5. From 3, Sunwake is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Stinging Swarm and opens Sunrise.",
-      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to 5. From 3, Moonsurge is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Lunar Tempest and opens Moonrise."
+      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to {max}. From {min}, Sunwake is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Stinging Swarm and opens Sunrise.",
+      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to {max}. From {min}, Moonsurge is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Lunar Tempest and opens Moonrise."
     },
     "priest": {
       "gloomtitheLabel": "Decima oscura",
@@ -4853,9 +4854,9 @@ export const it_IT: EnTranslations = {
       "veiledEdgeStrike": "Il tuo prossimo Colpo del predatore infligge il {pct}% di danni dell'arma in più",
       "coldsightRead": "Il tuo prossimo Tiro lungo infligge il {longDrawPct}% di danni in più, oppure il tuo prossimo Tiro funesto ne infligge il {fellShotPct}% in più",
       "duskEconomy": "Le abilità costano il {pct}% di energia in meno",
-      "moontide": "Marea Lunare: stadio {stacks} di {max}. I lanci di Dardo Silvano, Caduta Celeste e Seme Lunare la riempiono in Forma di Lunagufo; a {max}, Seme Lunare diventa Ondata Lunare e Caduta Celeste diventa Scia Solare, ed entrambe la spendono",
-      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every 8 sec. From 3, Sunwake is ready and spends them all, 20% stronger for each point past 3",
-      "sunrise": "Skyfall casts {castPct}% faster and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
+      "moontide": "Moontide {stacks}/{max}. In Moonwing Form, Skyfall casts each add 1, and Lunar Tempest ticks add 1 at most once every {icd} sec. From {min}, Moonsurge is ready and spends them all, {pct}% stronger for each point past {min}",
+      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every {icd} sec. From {min}, Sunwake is ready and spends them all, {pct}% stronger for each point past {min}",
+      "sunrise": "Skyfall cast time is {castPct}% shorter and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
       "moonrise": "Wildbolt deals {dmgPct}% more damage and Stinging Swarm ticks {tickPct}% faster. Sunwake cast now deals {crossPct}% more damage",
       "oldBlood": "Sangue Antico: stadio {stacks} di {max}. I colpi a segno in Gatto e Bruin condividono questa riserva; a {max}, Morso Cruento o Frantumaossa si trasforma",
       "verdance": "Verzura {stacks}/{max}. Ogni Cura delle Spore, Seconda Fioritura o Rammendo Selvaggio che lanci aggiunge 1, e ogni Verzura accorcia il lancio di Rammendo Selvaggio. A {max}, Rapidità di Guarigione diventa Sovrafioritura",
@@ -18387,7 +18388,7 @@ export const it_IT: EnTranslations = {
       },
       "moonfire": {
         "name": "Tempesta Lunare",
-        "description": "Brucia il nemico con fuoco lunare per {damage} danni Arcani più danni nel tempo.",
+        "description": "Burns the enemy with moonfire for {damage} Arcane damage, then {overTime} Arcane damage over {duration} sec.",
         "specNote_balance": "Mantienilo acceso: Seme Lunare lo estende di 6 sec."
       },
       "moonseed": {
@@ -18405,8 +18406,8 @@ export const it_IT: EnTranslations = {
       },
       "entangling_roots": {
         "name": "Radici Avvinghianti",
-        "description": "Radica il bersaglio sul posto per un massimo di 12 s.",
-        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails."
+        "description": "Roots the target in place for up to 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails.",
+        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails."
       },
       "bear_form": {
         "name": "Forma di Bruin",

@@ -14,6 +14,7 @@ import {
   TEMPORAL_ECHO_SINGLE_CONVERSION,
 } from '../sim/content/chronomancy_tuning';
 import type { ResolvedAbility } from '../sim/sim';
+import { PVP_ROOT_DR_RESET } from '../sim/stun_dr';
 import {
   type AbilityEffect,
   FAERIE_FIRE_ARMOR_PCT,
@@ -370,6 +371,7 @@ export function abilityDisplayDescription(
     charges: charges === undefined ? '' : formatAbilityNumber(charges),
     echoSinglePct: formatAbilityNumber(echoSingle * 100),
     echoAreaPct: formatAbilityNumber(TEMPORAL_ECHO_AREA_CONVERSION * 100),
+    pvpRootDrReset: formatAbilityNumber(PVP_ROOT_DR_RESET),
     echoDriverPct: formatAbilityNumber(
       echoSingle * TEMPORAL_ECHO_ROTATION_CONVERSION_MULTIPLIER * 100,
     ),

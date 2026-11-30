@@ -7686,13 +7686,16 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '为一个友方目标施加野性守护，使护甲提高 {buff}，持续 30 分钟。',
   'entities.abilities.moonfire.name': '月光风暴',
   'entities.abilities.moonfire.description':
-    '以月火灼烧敌人，造成 {damage} 点奥术伤害，并附加持续伤害。',
+    '以月火灼烧敌人，造成 {damage} 点奥术伤害，随后在 {duration} 秒内造成 {overTime} 点奥术伤害。',
   'entities.abilities.rejuvenation.name': '孢愈术',
   'entities.abilities.rejuvenation.description': '在 12 秒内为目标恢复 {damage} 点生命值。',
   'entities.abilities.thorns.name': '荆棘守护',
   'entities.abilities.thorns.description': '目标身上长出荆棘：近战攻击者受到 {buff} 点自然伤害。',
   'entities.abilities.entangling_roots.name': '缠握根须',
-  'entities.abilities.entangling_roots.description': '将目标缠绕在原地，最多持续 12 秒。',
+  'entities.abilities.entangling_roots.description':
+    '将目标缠绕在原地，最多持续 12 秒。对玩家使用时，{pvpRootDrReset}秒内每次重复的持续时间都减半，第4次无效。',
+  'entities.abilities.entangling_roots.descriptionWithDot':
+    '将目标缠绕在原地，最多持续 12 秒，并在 12 秒内造成 {overTime} 点自然伤害。对玩家使用时，{pvpRootDrReset}秒内每次重复的持续时间都减半，第4次无效。',
   'entities.abilities.bear_form.name': '巨熊形态',
   'entities.abilities.bear_form.description':
     '变形为熊：护甲 +110%，最大生命值 +30%，攻击强度大幅提高，你的攻击会产生怒气并额外产生 30% 威胁值。攻击速度提高一倍，但每次攻击的伤害减半，每次攻击产生的怒气翻倍。变形进入任意形态都会获得大步疾驰，带来短暂的移动速度提升。再次施放可返回施法者形态。',
@@ -7759,6 +7762,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.insect_swarm.name': '蜇刺虫群',
   'entities.abilities.insect_swarm.description':
     '敌人被虫群侵袭，在 12 秒内受到 {damage} 点自然伤害。',
+  'entities.abilities.insect_swarm.specNote_balance':
+    '让它持续嗡鸣：野性弹可将其延长2秒，每次施加最多延长6秒。月翼形态下，其每跳伤害累积1层日潮，最多每8秒一次。日醒会刷新它，月出期间其跳动速度加快20%。',
   'entities.abilities.tigers_fury.name': '豹血',
   'entities.abilities.tigers_fury.description':
     '涌起{rage}点能量，并使攻击强度提高 {buff}，持续 {duration} 秒。仅限豹形态。',
@@ -11169,6 +11174,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.abilityHook.mark_of_the_wild': '开战前为自己或盟友施加的持续祝福。',
   'guide.abilityHook.mongoose_bite': '在敌人闪躲之后立即可用的反击技。',
   'guide.abilityHook.moonfire': '瞬间命中并让目标持续燃烧，移动时也很好用。',
+  'guide.abilityHook.moonlash':
+    '处于月翼形态时，消耗3层或更多月潮，打出一记强力奥术打击；超过3层的每层都会使其伤害更高。',
   'guide.abilityHook.power_word_fortitude': '提升盟友的生命上限，开怪前施放并保持它的存在。',
   'guide.abilityHook.power_word_shield': '为盟友裹上一层护盾，在伤害落地前先吸收。',
   'guide.abilityHook.raptor_strike': '一记沉重的近战挥击，用于有东西贴近你时。',
@@ -15954,6 +15961,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.options.showFriendlyTrack': '显示我给队友的增益',
   'hudChrome.options.showShieldTrack': '显示我的护盾',
   'hudChrome.options.classicCombatText': '经典战斗文字',
+  'hudChrome.options.tidewheelEdgeGlow': '月翼潮轮屏幕光晕',
   'hudChrome.options.stickyTarget': '点击地面时保留目标',
   'hudChrome.options.showNameplateDots': '在姓名板上显示我的减益',
   'hudChrome.options.nameplateDotScale': '姓名板减益图标大小',
@@ -19413,7 +19421,13 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.mendingCurrentPercent':
     '储存相当于最大生命值 {pct}% 的治疗量，供湍流愈合消耗',
   'hudChrome.auraEffect.moontide':
-    '月潮：第{stacks}/{max}层。月翼形态下，野性弹、天陨与月种的施法各累积1层。达到{max}层时：月种变为月涌，天陨变为日醒，使用任意一个都会消耗全部3层',
+    '月潮：第{stacks}/{max}层。月翼形态下，每次施放天陨累积1层，月光风暴的每跳伤害最多每{icd}秒累积1层。达到{min}层时月涌就绪并消耗全部层数，超过{min}层的每层使其强化{pct}%',
+  'hudChrome.auraEffect.suntide':
+    '日潮：第{stacks}/{max}层。月翼形态下，每次施放野性弹累积1层，蜇刺虫群的每跳伤害最多每{icd}秒累积1层。达到{min}层时日醒就绪并消耗全部层数，超过{min}层的每层使其强化{pct}%',
+  'hudChrome.auraEffect.sunrise':
+    '天陨的施法时间缩短{castPct}%，月光风暴的跳动速度加快{tickPct}%。此时施放的月涌造成的伤害提高{crossPct}%',
+  'hudChrome.auraEffect.moonrise':
+    '野性弹造成的伤害提高{dmgPct}%，蜇刺虫群的跳动速度加快{tickPct}%。此时施放的日醒造成的伤害提高{crossPct}%',
   'hudChrome.auraEffect.necromancyDeathEcho': '旧版本遗留的死亡回响；当前没有技能会消耗它',
   'hudChrome.auraEffect.necromancyHarvestMark': '目标死亡时可生成 1 个灵魂碎片',
   'hudChrome.auraEffect.necromancyOssuaryMark':
@@ -19476,6 +19490,18 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.warlock.fateThreadsConsumeReady': '三层命运丝线：吞噬可将其编织为额外的谴罪。',
   'hudChrome.warlock.fateThreadsLabel': '命运丝线',
   'hudChrome.warlock.fateThreadsSentenceReady': '三层命运丝线：裁决可消耗它们以提高18%的伤害。',
+  'hudChrome.druid.suntideLabel': '日潮',
+  'hudChrome.druid.moontideLabel': '月潮',
+  'hudChrome.druid.tideFrameLabel': '潮轮',
+  'hudChrome.druid.suntideStatus': '{value}/{max} 日潮',
+  'hudChrome.druid.moontideStatus': '{value}/{max} 月潮',
+  'hudChrome.druid.sunriseOpen': '日出已开启：施放天陨，月涌的打击也会更强',
+  'hudChrome.druid.moonriseOpen': '月出已开启：施放野性弹，日醒的打击也会更强',
+  'hudChrome.druid.noWindow': '潮轮窗口期未开启',
+  'hudChrome.druid.suntideTooltip':
+    '日潮：施放野性弹与蜇刺虫群的每跳伤害会使其累积，最多{max}层。达到{min}层时日醒就绪：它会耗尽全部日潮，超过{min}层的每层使其伤害提高{pct}%，同时刷新蜇刺虫群并开启日出。',
+  'hudChrome.druid.moontideTooltip':
+    '月潮：施放天陨与月光风暴的每跳伤害会使其累积，最多{max}层。达到{min}层时月涌就绪：它会耗尽全部月潮，超过{min}层的每层使其伤害提高{pct}%，同时刷新月光风暴并开启月出。',
   'hudChrome.warlock.fateThreadsStatus': '{value}/{max} 命运丝线。',
   'itemUi.tooltip.useHealingPotionPct':
     '使用：立即恢复最大生命值的 {percent}%。战斗中可用。2 分钟冷却。',
@@ -22077,6 +22103,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.priest.bombLabel': '献纳灵魂炸弹',
   'guide.interfacePage.framesGovernedPriest':
     '编辑框架还可移动暗影牧师显示幽暗什一和献纳灵魂炸弹的徽章。',
+  'guide.interfacePage.framesGovernedDruid': '编辑框体还可移动月翼德鲁伊的日潮与月潮宝珠。',
   'hudChrome.priest.gloomtitheStatus': '幽暗什一：{value} / {max}',
   'hudChrome.priest.bombStatus': '献纳灵魂炸弹充能：{value} / {max}',
   'hudChrome.priest.bombReady': '就绪',

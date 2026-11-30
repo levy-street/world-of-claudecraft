@@ -1040,13 +1040,14 @@ export const tr_TR: EnTranslations = {
     "druid": {
       "suntideLabel": "Suntide",
       "moontideLabel": "Moontide",
+      "tideFrameLabel": "Tidewheel",
       "suntideStatus": "{value} of {max} Suntide",
       "moontideStatus": "{value} of {max} Moontide",
       "sunriseOpen": "Sunrise is open: cast Skyfall, and Moonsurge strikes harder",
       "moonriseOpen": "Moonrise is open: cast Wildbolt, and Sunwake strikes harder",
       "noWindow": "No Tidewheel window open",
-      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to 5. From 3, Sunwake is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Stinging Swarm and opens Sunrise.",
-      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to 5. From 3, Moonsurge is ready: it spends the bank, hitting 20% harder for each point past 3, refreshes Lunar Tempest and opens Moonrise."
+      "suntideTooltip": "Suntide: Wildbolt casts and Stinging Swarm ticks fill it, up to {max}. From {min}, Sunwake is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Stinging Swarm and opens Sunrise.",
+      "moontideTooltip": "Moontide: Skyfall casts and Lunar Tempest ticks fill it, up to {max}. From {min}, Moonsurge is ready: it spends the bank, hitting {pct}% harder for each point past {min}, refreshes Lunar Tempest and opens Moonrise."
     },
     "priest": {
       "gloomtitheLabel": "Kasvet Öşrü",
@@ -4853,9 +4854,9 @@ export const tr_TR: EnTranslations = {
       "veiledEdgeStrike": "Sonraki Pusucunun Darbesi {pct}% daha fazla silah hasarı verir",
       "coldsightRead": "Sonraki Uzun Çekişin %{longDrawPct} daha fazla hasar verir veya sonraki Düşüş Atışın %{fellShotPct} daha fazla verir",
       "duskEconomy": "Yetenekler {pct}% daha az enerji harcar",
-      "moontide": "Ay Gelgiti: aşama {stacks} / {max}. Yaban Oku, Gök Düşüşü ve Ay Tohumu büyüleri Aykuşu Formunda onu doldurur; {max} olduğunda Ay Tohumu Ay Kabarışına, Gök Düşüşü Güneş İzine dönüşür ve ikisi de onu harcar",
-      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every 8 sec. From 3, Sunwake is ready and spends them all, 20% stronger for each point past 3",
-      "sunrise": "Skyfall casts {castPct}% faster and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
+      "moontide": "Moontide {stacks}/{max}. In Moonwing Form, Skyfall casts each add 1, and Lunar Tempest ticks add 1 at most once every {icd} sec. From {min}, Moonsurge is ready and spends them all, {pct}% stronger for each point past {min}",
+      "suntide": "Suntide {stacks}/{max}. In Moonwing Form, Wildbolt casts each add 1, and Stinging Swarm ticks add 1 at most once every {icd} sec. From {min}, Sunwake is ready and spends them all, {pct}% stronger for each point past {min}",
+      "sunrise": "Skyfall cast time is {castPct}% shorter and Lunar Tempest ticks {tickPct}% faster. Moonsurge cast now deals {crossPct}% more damage",
       "moonrise": "Wildbolt deals {dmgPct}% more damage and Stinging Swarm ticks {tickPct}% faster. Sunwake cast now deals {crossPct}% more damage",
       "oldBlood": "Kadim Kan: aşama {stacks} / {max}. İsabet eden Kedi ve Bruin vuruşları bu birikimi paylaşır; {max} olduğunda Kanlı Isırık veya Kemik Kıran dönüşür",
       "verdance": "Yeşillik: aşama {stacks} / {max}. Kullandığın her Spor Şifası, İkinci Çiçeklenme veya Yaban Şifası 1 ekler ve her aşama Yaban Şifası'nın kullanım süresini kısaltır. {max} olduğunda Hızlı İyileştirme Taşkın Çiçeklenmeye dönüşür",
@@ -18387,7 +18388,7 @@ export const tr_TR: EnTranslations = {
       },
       "moonfire": {
         "name": "Ay Fırtınası",
-        "description": "Düşmanı ay ateşiyle yakarak {damage} Gizemli hasar artı zamana yayılı hasar verir.",
+        "description": "Burns the enemy with moonfire for {damage} Arcane damage, then {overTime} Arcane damage over {duration} sec.",
         "specNote_balance": "Yanmaya devam ettir: Ay Tohumu süresini 6 sn uzatır."
       },
       "moonseed": {
@@ -18405,8 +18406,8 @@ export const tr_TR: EnTranslations = {
       },
       "entangling_roots": {
         "name": "Kavrayan Kökler",
-        "description": "Hedefi 12 saniyeye kadar yerine sabitler.",
-        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails."
+        "description": "Roots the target in place for up to 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails.",
+        "descriptionWithDot": "Roots the target in place for up to 12 sec and deals {overTime} Nature damage over 12 sec. Against players, each repeat within {pvpRootDrReset} sec lasts half as long as the one before, and the fourth fails."
       },
       "bear_form": {
         "name": "Bruin Formu",

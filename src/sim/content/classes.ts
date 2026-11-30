@@ -6524,7 +6524,9 @@ export const ABILITIES: Record<string, AbilityDef> = {
   // RETIRED with the Tidewheel's separate payoff buttons: Moonsurge took its
   // place in the druid kit and on the default bar. The def stays (hidden, the
   // paladin legacy-id contract) so a saved hotbar or replay that still names
-  // it resolves instead of crashing; no class list teaches it any more.
+  // it resolves instead of crashing; no class list teaches it any more, a
+  // press is refused as unknown, and the engine banks nothing for it (Skyfall
+  // is the one Moontide builder, druid_engines.ts MOONTIDE_BUILDER_IDS).
   moonseed: {
     id: 'moonseed',
     name: 'Moonseed',
@@ -6545,7 +6547,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       { type: 'extendDot', dot: 'moonfire', seconds: 6, maxBonus: 6 },
     ],
     description:
-      'Moonwing Form only. Strikes for $d Arcane damage, adds 1 Moontide (max 3), and extends your Lunar Tempest by 6 sec, up to $t sec per application. At 3 Moontide, this button becomes Moonsurge.',
+      'Retired: Moonsurge took its place, and no class teaches it any more. Moonwing Form only. Strikes for $d Arcane damage and extends your Lunar Tempest by 6 sec, up to $t sec per application. It fills no Moontide.',
   },
   rejuvenation: {
     id: 'rejuvenation',
@@ -6640,7 +6642,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       },
     ],
     description:
-      'Roots the target in place for up to 12 sec. Against players, each repeat within 18 sec lasts half as long as the one before, and the fourth fails.',
+      'Roots the target in place for up to 12 sec. Against players, each repeat within $r sec lasts half as long as the one before, and the fourth fails.',
   },
   bear_form: {
     id: 'bear_form',
@@ -8224,7 +8226,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       'Summons a spore burster onto the target area. After $t sec it bursts, healing allies for $h and dealing $d Nature damage to enemies within 8 yards.',
     specNotes: {
       balance:
-        'At 3 or more Moontide it is 25% stronger, plus 20% for each Moontide past 3, and spends your Moontide.',
+        'At 3 or more Moontide it is 25% stronger and spends your Moontide. Each Moontide past 3 adds a further 20% of that stronger burst, for 75% stronger at 5.',
       restoration:
         'Also applies Sporemending to each ally it heals. At full Verdance it is 25% stronger and spends your Verdance.',
     },
@@ -8338,7 +8340,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
       { type: 'gainResource', amount: 35 },
     ],
     description:
-      'Moonwing Form only, usable at 3 or more Suntide. Spends all your Suntide for a strike of $d Nature damage (20% more for each Suntide past 3, up to 5) plus $o Nature damage over 9 sec, restores 35 mana, refreshes your Stinging Swarm to full duration, and opens Sunrise for 10 sec: Skyfall casts 20% faster and Lunar Tempest ticks 20% faster. Opening Sunrise closes Moonrise. Tidecross: cast during Moonrise, the strike deals 30% more damage.',
+      'Moonwing Form only, usable at 3 or more Suntide. Spends all your Suntide for a strike of $d Nature damage (20% more for each Suntide past 3, up to 5) plus $o Nature damage over 9 sec, restores 35 mana, refreshes your Stinging Swarm to full duration, and opens Sunrise for 10 sec: Skyfall cast time is 20% shorter and Lunar Tempest ticks 20% faster. Opening Sunrise closes Moonrise. Tidecross: cast during Moonrise, the strike deals 30% more damage.',
   },
   redharvest: {
     id: 'redharvest',

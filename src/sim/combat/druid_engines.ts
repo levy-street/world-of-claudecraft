@@ -31,7 +31,9 @@ import {
   bruinRushWindowTargetId,
   openBruinRushWindow,
 } from './druid_rush_window';
+import { clearStarfallSnareProcState } from './druid_starfall_snare';
 import {
+  clearTidewheelProcState,
   isTidewheelDruid,
   LUNAR_TEMPEST_ID,
   MOONRISE_ID,
@@ -166,7 +168,18 @@ export function bruinRushMakesCatFormFree(
   return abilityId === CAT_FORM_ID && bruinRushWindowTargetId(actor) !== null;
 }
 
-const ENGINE_AURA_IDS = new Set([MOONTIDE_ID, OLD_BLOOD_ID, VERDANCE_ID, BRUIN_RUSH_WINDOW_ID]);
+// The Tidewheel's Suntide bank and its Sunrise and Moonrise windows are
+// Moongrove state too: a respec drops them with Moontide, so a druid who
+// leaves Balance and comes back starts both banks empty.
+const ENGINE_AURA_IDS = new Set([
+  MOONTIDE_ID,
+  SUNTIDE_ID,
+  SUNRISE_ID,
+  MOONRISE_ID,
+  OLD_BLOOD_ID,
+  VERDANCE_ID,
+  BRUIN_RUSH_WINDOW_ID,
+]);
 const FORM_ABILITY_IDS = new Set([
   'bear_form',
   'cat_form',
@@ -790,6 +803,8 @@ export function cleanDruidEngineState(
     delete player.procState.icds[LOPING_STRIDE_ICD_KEY];
     delete player.procState.icds[GROVEHEART_BOON_ICD_KEY];
     delete player.procState.icds[MOONGROVE_BOON_ICD_KEY];
+    clearTidewheelProcState(player);
+    clearStarfallSnareProcState(player);
   }
 }
 

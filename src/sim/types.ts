@@ -485,15 +485,17 @@ export type AuraKind =
   | 'veiled_edge'
   // Druid spec engines (combat/druid_engines.ts): pure stage markers, one per
   // engine. moontide and suntide are Moongrove's Tidewheel banks
-  // (combat/druid_tidewheel.ts): Skyfall and Moonseed fill Moontide
-  // (Moonseed becomes Moonsurge at full), Wildbolt fills Suntide (Skyfall
-  // becomes Sunwake at full), and each payoff spends its own bank. old_blood is Wildfang's shared bank: form strikes fill
+  // (combat/druid_tidewheel.ts): Skyfall casts and Lunar Tempest ticks fill
+  // Moontide, Wildbolt casts and Stinging Swarm ticks fill Suntide (5 points
+  // each), and each payoff is its own button, usable from 3 points in
+  // Moonwing Form, that spends its own bank (Moonsurge spends Moontide, Sunwake
+  // spends Suntide; the retired Moonseed fills nothing). old_blood is Wildfang's shared bank: form strikes fill
   // it in either form and the form worn at the spend decides the payoff
   // (Redharvest in Cat, Marrowbreak in Bruin). verdance is Groveheart's
   // garden: completed HoT casts plant stages toward Overbloom.
   | 'moontide'
   // Tidewheel's Solar bank (combat/druid_tidewheel.ts): Wildbolt casts and
-  // Stinging Swarm ticks fill it; at 3, Skyfall becomes Sunwake.
+  // Stinging Swarm ticks fill it; from 3, the Sunwake button can spend it.
   | 'suntide'
   | 'old_blood'
   | 'verdance'

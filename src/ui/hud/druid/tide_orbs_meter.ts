@@ -39,12 +39,13 @@ export function createTideOrbsMeter(
   };
   const frame = node('div', 'druid-tide-frame');
   frame.id = 'druid-tide-frame';
-  const bank = (school: 'sun' | 'moon'): { root: HTMLElement; orbs: HTMLElement[] } => {
+  const bank = (
+    school: 'sun' | 'moon',
+  ): { root: HTMLElement; meter: HTMLElement; orbs: HTMLElement[] } => {
+    // The root is a zero-size anchor the orbs are placed around; the meter is
+    // the sized face over the bank's arc that carries the role, the label,
+    // the tooltip and the focus ring (hud.druid.css).
     const root = node('div', `druid-tide-bank ${school}`);
-    root.setAttribute('role', 'meter');
-    root.setAttribute('aria-valuemin', '0');
-    root.setAttribute('aria-valuemax', String(TIDE_BANK_MAX));
-    root.tabIndex = 0;
     const orbs: HTMLElement[] = [];
     for (let i = 0; i < TIDE_BANK_MAX; i++) {
       const orb = node('span', 'druid-tide-orb');
@@ -52,7 +53,14 @@ export function createTideOrbsMeter(
       orbs.push(orb);
       root.append(orb);
     }
-    return { root, orbs };
+    // After the orbs, so their nth-child angles hold.
+    const meter = node('span', 'druid-tide-bank-face');
+    meter.setAttribute('role', 'meter');
+    meter.setAttribute('aria-valuemin', '0');
+    meter.setAttribute('aria-valuemax', String(TIDE_BANK_MAX));
+    meter.tabIndex = 0;
+    root.append(meter);
+    return { root, meter, orbs };
   };
   const sun = bank('sun');
   const moon = bank('moon');
@@ -78,13 +86,15 @@ export function createTideOrbsMeter(
   // already carry the attunement tint and the ready flash).
   edge.append(node('span', 'druid-tide-edge-max'));
   parent.append(edge);
-  attachTooltip(sun.root, strings.sunTooltip);
-  attachTooltip(moon.root, strings.moonTooltip);
+  attachTooltip(sun.meter, strings.sunTooltip);
+  attachTooltip(moon.meter, strings.moonTooltip);
   const painter = new TideOrbsPainter(writers, {
     frame,
     sunRoot: sun.root,
+    sunMeter: sun.meter,
     sunOrbs: sun.orbs,
     moonRoot: moon.root,
+    moonMeter: moon.meter,
     moonOrbs: moon.orbs,
     gem,
     edge,
@@ -92,8 +102,8 @@ export function createTideOrbsMeter(
   const view = createTideOrbsView(strings);
   const relocalize = (): void => {
     view.invalidateLabels();
-    writers.setAttr(sun.root, 'aria-label', strings.sunLabel());
-    writers.setAttr(moon.root, 'aria-label', strings.moonLabel());
+    writers.setAttr(sun.meter, 'aria-label', strings.sunLabel());
+    writers.setAttr(moon.meter, 'aria-label', strings.moonLabel());
   };
   relocalize();
   writers.setDisplay(frame, 'none');

@@ -402,7 +402,7 @@ export const HUD_FRAME_SPECS: readonly HudFrameSpec[] = [
     id: 'druidTide',
     elementId: 'druid-tide-frame',
     storageKey: 'woc_hud_frame_druid_tide',
-    labelKey: 'hudChrome.druid.moontideLabel',
+    labelKey: 'hudChrome.druid.tideFrameLabel',
     fallbackSize: { w: 108, h: 90 },
     detachToUiRoot: false,
   },

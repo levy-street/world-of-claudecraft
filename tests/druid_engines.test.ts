@@ -106,13 +106,14 @@ describe('Moongrove engine', () => {
     sim.drainEvents();
 
     sim.castAbility('moonseed');
-    for (let tick = 0; tick < 20; tick++) sim.tick();
-
+    // The press itself emits the refusal, and each tick flushes the event
+    // buffer, so read it before ticking.
     expect(
       sim
         .drainEvents()
         .some((e) => e.type === 'error' && e.text === 'You do not know that ability.'),
     ).toBe(true);
+    for (let tick = 0; tick < 20; tick++) sim.tick();
     expect(mob.hp).toBe(hpBefore);
     expect(mob.auras.find((aura) => aura.id === 'moonfire')?.extendedBy).toBe(0);
     expect(player.cooldowns.has('moonseed')).toBe(false);
@@ -220,6 +221,9 @@ describe('Moongrove engine', () => {
     completed(sim, 'starfire');
     expect(sim.resolvedAbility('moonlash')?.def.id).toBe('moonlash');
 
+    // Fixed rolls (hit, no crit): this pins the bank spend and the landed
+    // strike, not the resist roll (seed 29 rolls a resist on this bolt).
+    sim.rng.chance = (chance) => chance > 0.5;
     player.resource = player.maxResource;
     player.gcdRemaining = 0;
     sim.castAbility('moonlash');
@@ -253,6 +257,9 @@ describe('Moongrove engine', () => {
       { ...apex, target: apexTarget },
     ]) {
       player.auras.push(formAura(player, 'form_moonkin'));
+      // Fixed rolls (hit, no crit): the burn comparison must not hinge on
+      // the resist roll.
+      sim.rng.chance = (chance) => chance > 0.5;
       completed(sim, 'wrath');
       completed(sim, 'wrath');
       completed(sim, 'wrath');

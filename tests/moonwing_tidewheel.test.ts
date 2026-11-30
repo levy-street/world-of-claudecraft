@@ -16,6 +16,7 @@ import {
   MOONTIDE_ID,
   MOONTIDE_STAGES,
 } from '../src/sim/combat/druid_engines';
+import { SPORE_BURST_FULL_BANK_POWER } from '../src/sim/combat/druid_spore_burst';
 import {
   isTidewheelPayoff,
   LUNAR_TEMPEST_EXTEND_CAP,
@@ -23,6 +24,7 @@ import {
   MOONRISE_ID,
   MOONRISE_WILDBOLT_DMG_MULT,
   MOONSURGE_ID,
+  MOONTIDE_TICK_ICD_KEY,
   openTidewheelWindow,
   SKYFALL_ID,
   STINGING_SWARM_EXTEND_CAP,
@@ -31,6 +33,7 @@ import {
   SUNRISE_SKYFALL_CAST_MULT,
   SUNTIDE_ID,
   SUNTIDE_STAGES,
+  SUNTIDE_TICK_ICD_KEY,
   SUNWAKE_ID,
   TIDE_CAST_EXTEND_SECONDS,
   TIDE_PAYOFF_MIN_STACKS,
@@ -367,13 +370,21 @@ describe('Tidecross', () => {
     expect(hasWindow(player, SUNRISE_ID)).toBe(false);
     expect(tidewheelCrossed(player, MOONSURGE_ID)).toBe(false);
     expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(true);
-    // Keyed to the strike's own target and payoff.
-    expect(tidewheelPayoffCrossPending(player, SUNWAKE_ID, mob)).toBe(false);
+    // Keyed to the strike's own target: another target has no arm (and
+    // Moonsurge is not crossed under its own Moonrise).
+    const elsewhere = { ...mob, id: mob.id + 1 } as Entity;
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, elsewhere)).toBe(false);
+    // Sunwake reads pending only because the Moonrise this cast opened is its
+    // cross window (live), not through Moonsurge's arm.
+    expect(tidewheelCrossed(player, SUNWAKE_ID)).toBe(true);
+    expect(tidewheelPayoffCrossPending(player, SUNWAKE_ID, mob)).toBe(true);
 
     // The impact takes the bonus exactly once.
     expect(tidewheelPayoffMult(player, MOONSURGE_ID, mob)).toBe(TIDECROSS_PAYOFF_DMG_MULT);
     expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(false);
     expect(tidewheelPayoffMult(player, MOONSURGE_ID, mob)).toBe(1);
+    // Spending Moonsurge's arm leaves Sunwake's live cross untouched.
+    expect(tidewheelPayoffCrossPending(player, SUNWAKE_ID, mob)).toBe(true);
   });
 
   it('leaves an uncrossed payoff at 3 points at 1, including one cast inside its own window', () => {
@@ -673,6 +684,7 @@ describe('Tidewheel dot ticks', () => {
 describe('Tidewheel window helpers', () => {
   it('Sunrise speeds only Skyfall casts', () => {
     const { sim, player } = rig();
+    player.auras.push(formAura(player));
     expect(tidewheelCastTime(player, SKYFALL_ID, 2.5)).toBe(2.5);
     openTidewheelWindow(ctx(sim), player, SUNRISE_ID);
     expect(tidewheelCastTime(player, SKYFALL_ID, 2.5)).toBeCloseTo(
@@ -697,6 +709,7 @@ describe('Tidewheel window helpers', () => {
 
   it('Moonrise makes only Wildbolt hit harder', () => {
     const { sim, player } = rig();
+    player.auras.push(formAura(player));
     expect(tidewheelDirectMult(player, WILDBOLT_ID)).toBe(1);
     openTidewheelWindow(ctx(sim), player, MOONRISE_ID);
     expect(tidewheelDirectMult(player, WILDBOLT_ID)).toBe(MOONRISE_WILDBOLT_DMG_MULT);
@@ -707,6 +720,7 @@ describe('Tidewheel window helpers', () => {
 
   it('each window speeds the other school dot', () => {
     const { sim, player } = rig();
+    player.auras.push(formAura(player));
     const swarm = dot(player, STINGING_SWARM_ID);
     const tempest = dot(player, LUNAR_TEMPEST_ID);
     expect(tidewheelTickRate(ctx(sim), swarm)).toBe(1);
@@ -721,5 +735,164 @@ describe('Tidewheel window helpers', () => {
     expect(tidewheelTickRate(ctx(sim), tempest)).toBe(1);
     // A dot the window does not name keeps its clock.
     expect(tidewheelTickRate(ctx(sim), dot(player, 'rake'))).toBe(1);
+  });
+});
+
+describe('Tidewheel windows need Moonwing Form', () => {
+  it('a window left open after a shift out changes no cast time, damage or tick rate', () => {
+    const { sim, player } = rig();
+    const form = formAura(player);
+    player.auras.push(form);
+    const tempest = dot(player, LUNAR_TEMPEST_ID);
+    const swarm = dot(player, STINGING_SWARM_ID);
+
+    openTidewheelWindow(ctx(sim), player, SUNRISE_ID);
+    expect(tidewheelCastTime(player, SKYFALL_ID, 2.5)).toBeLessThan(2.5);
+    expect(tidewheelTickRate(ctx(sim), tempest)).toBe(TIDEWHEEL_TICK_RATE);
+    const inForm = sim.resolvedAbility(SKYFALL_ID)?.castTime ?? 0;
+
+    // Shift out: Sunrise is still on the druid, but does nothing.
+    player.auras = player.auras.filter((aura) => aura !== form);
+    expect(hasWindow(player, SUNRISE_ID)).toBe(true);
+    expect(tidewheelCastTime(player, SKYFALL_ID, 2.5)).toBe(2.5);
+    expect(tidewheelTickRate(ctx(sim), tempest)).toBe(1);
+    const outOfForm = sim.resolvedAbility(SKYFALL_ID)?.castTime ?? 0;
+    expect(inForm / outOfForm).toBeCloseTo(SUNRISE_SKYFALL_CAST_MULT, 10);
+
+    openTidewheelWindow(ctx(sim), player, MOONRISE_ID);
+    expect(tidewheelDirectMult(player, WILDBOLT_ID)).toBe(1);
+    expect(tidewheelTickRate(ctx(sim), swarm)).toBe(1);
+
+    // Back in the form, the open window works again.
+    player.auras.push(form);
+    expect(tidewheelDirectMult(player, WILDBOLT_ID)).toBe(MOONRISE_WILDBOLT_DMG_MULT);
+    expect(tidewheelTickRate(ctx(sim), swarm)).toBe(TIDEWHEEL_TICK_RATE);
+  });
+});
+
+describe('Tidewheel payoff that never lands', () => {
+  function payoffMultKeys(player: Entity): string[] {
+    return Object.keys(player.procState?.counters ?? {}).filter((key) =>
+      key.startsWith('dru_tide_payoff_mult_'),
+    );
+  }
+
+  it('a resisted Moonsurge drops its armed surplus, so the next uncrossed one lands plain', () => {
+    const { sim, player } = rig();
+    const mob = targetMob(sim);
+    player.autoAttack = false;
+    player.auras.push(formAura(player));
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, 5);
+    // Every roll fails: the bolt is resisted on impact.
+    sim.rng.chance = () => false;
+    player.resource = player.maxResource;
+    player.gcdRemaining = 0;
+    sim.castAbility(MOONSURGE_ID);
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(true);
+    const events: SimEvent[] = [];
+    for (let tick = 0; tick < 60 && ctx(sim).pendingProjectiles.length > 0; tick++) {
+      events.push(...sim.tick());
+    }
+    expect(events.some((e) => e.type === 'damage' && e.kind === 'resist')).toBe(true);
+    // The arm and its stored multiplier are gone with the lost strike.
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(false);
+    expect(payoffMultKeys(player)).toEqual([]);
+
+    // The next Moonsurge at 3 points (no surplus, own window open) is plain.
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, TIDE_PAYOFF_MIN_STACKS);
+    completed(sim, MOONSURGE_ID, mob);
+    expect(tidewheelPayoffMult(player, MOONSURGE_ID, mob)).toBe(1);
+  });
+
+  it('an arm left behind is cleared by the next plain cast, never lent to it', () => {
+    const { sim, player } = rig();
+    const mob = targetMob(sim);
+    player.auras.push(formAura(player));
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, 5);
+    completed(sim, MOONSURGE_ID, mob);
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(true);
+    // Its strike never lands; a plain Moonsurge completes before the arm ages.
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, TIDE_PAYOFF_MIN_STACKS);
+    completed(sim, MOONSURGE_ID, mob);
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(false);
+    expect(payoffMultKeys(player)).toEqual([]);
+    expect(tidewheelPayoffMult(player, MOONSURGE_ID, mob)).toBe(1);
+  });
+
+  it('a stored multiplier whose arm aged out is dropped, not spent', () => {
+    const { sim, player } = rig();
+    const mob = targetMob(sim);
+    player.auras.push(formAura(player));
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, 5);
+    completed(sim, MOONSURGE_ID, mob);
+    expect(payoffMultKeys(player)).toHaveLength(1);
+    tickProcState(player, 10);
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(false);
+    expect(tidewheelPayoffMult(player, MOONSURGE_ID, mob)).toBe(1);
+    expect(payoffMultKeys(player)).toEqual([]);
+  });
+});
+
+describe('Tidewheel respec', () => {
+  it('leaving Balance and coming back starts both banks and the windows empty', () => {
+    const { sim, player } = rig();
+    const mob = targetMob(sim);
+    player.auras.push(formAura(player));
+    fillBank(sim, WILDBOLT_ID, SUNTIDE_ID, SUNTIDE_STAGES);
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, 4);
+    // Moonsurge at 4 arms its strike and opens Moonrise.
+    completed(sim, MOONSURGE_ID, mob);
+    fillBank(sim, SKYFALL_ID, MOONTIDE_ID, TIDE_PAYOFF_MIN_STACKS);
+    const procState = player.procState;
+    if (!procState) throw new Error('missing procState');
+    procState.icds[SUNTIDE_TICK_ICD_KEY] = TIDE_TICK_ICD;
+    procState.icds[MOONTIDE_TICK_ICD_KEY] = TIDE_TICK_ICD;
+    procState.icds[`dru_starfall_snare_spent_${mob.id}`] = 6;
+    expect(hasWindow(player, MOONRISE_ID)).toBe(true);
+    expect(tidewheelPayoffCrossPending(player, MOONSURGE_ID, mob)).toBe(true);
+
+    // Talents only change out of combat (the payoff's replant entered it).
+    player.inCombat = false;
+    expect(sim.applyTalents({ spec: 'feral', rows: {} })).toBe(true);
+    expect(sim.applyTalents({ spec: 'balance', rows: {} })).toBe(true);
+
+    for (const id of [SUNTIDE_ID, MOONTIDE_ID, SUNRISE_ID, MOONRISE_ID]) {
+      expect(
+        player.auras.some((aura) => aura.id === id),
+        id,
+      ).toBe(false);
+    }
+    const leftover = [
+      ...Object.keys(player.procState?.icds ?? {}),
+      ...Object.keys(player.procState?.counters ?? {}),
+    ].filter((key) => /^dru_(suntide|moontide|tidecross|tide_payoff|starfall_snare)/.test(key));
+    expect(leftover).toEqual([]);
+
+    // Back in Moonwing Form, Sunwake is not pressable at once.
+    if (!player.auras.some((aura) => aura.kind === 'form_moonkin')) {
+      player.auras.push(formAura(player));
+    }
+    player.resource = player.maxResource;
+    player.gcdRemaining = 0;
+    sim.drainEvents();
+    sim.castAbility(SUNWAKE_ID);
+    expect(
+      sim
+        .drainEvents()
+        .some((e) => e.type === 'error' && e.text === 'That ability is not ready yet.'),
+    ).toBe(true);
+    expect(ctx(sim).pendingProjectiles).toHaveLength(0);
+  });
+});
+
+describe('Spore Burst Moontide copy', () => {
+  it('describes the surplus multiplying the 25 percent boost (75 percent at 5)', () => {
+    const note = ABILITIES.spore_burst.specNotes?.balance ?? '';
+    const atFive = SPORE_BURST_FULL_BANK_POWER * tidewheelSurplusMult(SUNTIDE_STAGES);
+    expect(note).toContain(`${Math.round((SPORE_BURST_FULL_BANK_POWER - 1) * 100)}% stronger`);
+    expect(note).toContain(
+      `a further ${Math.round(TIDE_SURPLUS_DMG_PER_STACK * 100)}% of that stronger burst`,
+    );
+    expect(note).toContain(`${Math.round((atFive - 1) * 100)}% stronger at ${SUNTIDE_STAGES}`);
   });
 });

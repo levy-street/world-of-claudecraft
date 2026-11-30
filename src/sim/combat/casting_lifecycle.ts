@@ -148,8 +148,8 @@ import {
   druidFormEntryTarget,
 } from './druid_form_entry';
 import { naturesBoonArmedFor, naturesBoonPowerFor } from './druid_natures_boon';
-import { starfallSnareCastTime } from './druid_starfall_snare';
-import { tidewheelPayoffBlocked } from './druid_tidewheel';
+import { starfallSnareCastTime, starfallSnareStrikeLost } from './druid_starfall_snare';
+import { tidewheelPayoffBlocked, tidewheelStrikeLost } from './druid_tidewheel';
 import { resolveDualPurposeTarget } from './dual_purpose_target';
 import {
   consumeFreeCostFor,
@@ -3187,13 +3187,17 @@ function applyAbility(
         }
         if (isSpell && !isTaunt && resolveHostileSpellResist(ctx, src, tgt, ability)) {
           restoreStormcastReservation(ctx, src, stormcastReservation);
+          dropArmedDruidStrike(src, ability.id, tgt);
           return;
         }
         ctx.runEffects(src, meta, tgt, res, !isSpell);
         completeStormcastReservation(ctx, src, stormcastReservation);
       },
       p.pos,
-      () => restoreStormcastReservation(ctx, p, stormcastReservation),
+      () => {
+        restoreStormcastReservation(ctx, p, stormcastReservation);
+        dropArmedDruidStrike(p, ability.id, target);
+      },
     );
     // 'spellCast' set procs (Clearcasting) roll at CAST COMPLETION, matching the
     // trigger name: the cast is done even though the bolt is still in flight (a
@@ -3261,4 +3265,12 @@ function applyAbility(
   if (p.kind === 'player' && ability.school !== 'physical' && !togglingOff)
     ctx.applySetProcs(p, target, 'spellCast');
   if (p.kind === 'player' && !togglingOff) onCastCompleted(ctx, p, ability.id, target);
+}
+
+// The cast-completed hook arms a Tidewheel payoff's or a snared bolt's bonus
+// for its in-flight strike; a bolt that never lands (resisted or fizzled)
+// drops that arm so it cannot ride on a later cast.
+function dropArmedDruidStrike(caster: Entity, abilityId: string, target: Entity): void {
+  tidewheelStrikeLost(caster, abilityId, target);
+  starfallSnareStrikeLost(caster, abilityId, target);
 }

@@ -18,8 +18,10 @@ gem's lower edge.
 The orbs are placed by CSS angle and radius (`--tide-a`, `--tide-r`, `--tide-rr`) around
 a center a little below the plate's (`--tide-cy`), so a swap glides each orb between
 the two arcs; the gem is the frame's last child, painting over orbs passing behind it.
-A filled orb glows in its school's color; a bank at 3 or more breathes so the ready
-payoff reads at a glance. The gem shows the spell the open window favors, in that
+A filled orb glows in its school's color; a bank at 3 or more takes a bright rim and
+halo (static, so it holds under reduced motion) and breathes so the ready payoff reads
+at a glance. Each bank's meter (role, label, tooltip, focus ring) is a sized face
+element over its arc, since the bank root is a zero-size anchor. The gem shows the spell the open window favors, in that
 spell's color, not the window's: Skyfall (moon) during Sunrise, Wildbolt (sun) during
 Moonrise; its ring drains with the window.
 

@@ -268,7 +268,10 @@ function interpolateSource(source: string, values?: InterpolationValues): string
     // alphabet compact; translated catalogs use the descriptive brace names.
     .replace(/\$x/g, String(values.echoSinglePct ?? '$x'))
     .replace(/\$y/g, String(values.echoAreaPct ?? '$y'))
-    .replace(/\$z/g, String(values.echoDriverPct ?? '$z'));
+    .replace(/\$z/g, String(values.echoDriverPct ?? '$z'))
+    // The PvP root diminishing-returns reset window (Gripping Roots): the
+    // sim's PVP_ROOT_DR_RESET (src/sim/stun_dr.ts).
+    .replace(/\$r/g, String(values.pvpRootDrReset ?? '$r'));
   return legacy.replace(/\{([A-Za-z0-9_]+)\}/g, (match, name: string) => {
     const value = values[name];
     return value === undefined ? match : String(value);

@@ -5,9 +5,13 @@ const TIDE_PLACES: readonly TidePlace[] = ['top', 'below'];
 
 export interface TideOrbsElements {
   frame: HTMLElement;
+  /** A bank's zero-size anchor: carries the place and ready classes. */
   sunRoot: HTMLElement;
+  /** A bank's sized face (role=meter): carries the value and its text. */
+  sunMeter: HTMLElement;
   sunOrbs: readonly HTMLElement[];
   moonRoot: HTMLElement;
+  moonMeter: HTMLElement;
   moonOrbs: readonly HTMLElement[];
   gem: HTMLElement;
   /** The screen-edge glow overlay (shown only under the tidewheel-edge-glow
@@ -28,18 +32,18 @@ export class TideOrbsPainter {
     w.setAttr(el.frame, 'aria-hidden', state.visible ? 'false' : 'true');
     w.toggleClass(el.edge, 'on', state.visible);
     if (!state.visible) return;
-    w.setAttr(el.sunRoot, 'aria-valuenow', String(state.suntide));
-    w.setAttr(el.sunRoot, 'aria-valuetext', state.sunStatus);
-    w.setAttr(el.moonRoot, 'aria-valuenow', String(state.moontide));
-    w.setAttr(el.moonRoot, 'aria-valuetext', state.moonStatus);
+    w.setAttr(el.sunMeter, 'aria-valuenow', String(state.suntide));
+    w.setAttr(el.sunMeter, 'aria-valuetext', state.sunStatus);
+    w.setAttr(el.moonMeter, 'aria-valuenow', String(state.moontide));
+    w.setAttr(el.moonMeter, 'aria-valuetext', state.moonStatus);
     for (let i = 0; i < el.sunOrbs.length; i++) {
       w.toggleClass(el.sunOrbs[i], 'on', i < state.suntide);
     }
     for (let i = 0; i < el.moonOrbs.length; i++) {
       w.toggleClass(el.moonOrbs[i], 'on', i < state.moontide);
     }
-    // A bank at 3 or more has its payoff ready: its orbs breathe and the
-    // edge pulses once as it gets there.
+    // A bank at 3 or more has its payoff ready: its lit orbs take a bright
+    // rim and breathe, and the edge pulses once as it gets there.
     const sunReady = state.sunReady;
     const moonReady = state.moonReady;
     w.toggleClass(el.sunRoot, 'ready', sunReady);

@@ -15,9 +15,10 @@
 // A full engine bank empowers it: at full Verdance (Groveheart) or 3 or more
 // Moontide (Moongrove) the cast is 25% stronger and spends the whole bank, like
 // the spec's other payoffs (druid_engines.ts druidEngineOnCast); it still costs
-// its mana. Each Moontide past 3 adds another 20% (the Tidewheel surplus,
-// druid_tidewheel.ts tidewheelSurplusMult), the same as Moonsurge. That
-// stacks with an armed Nature's Boon window (free, +25%).
+// its mana. Each Moontide past 3 then adds 20% of that stronger burst (the
+// Tidewheel surplus, druid_tidewheel.ts tidewheelSurplusMult, multiplied in:
+// 1.25 x 1.4 = 1.75 at 5), the same surplus as Moonsurge. That stacks with
+// an armed Nature's Boon window (free, +25%).
 //
 // Numbers are snapshotted when the cast resolves, the way groundAoE snapshots
 // its Spell Power rider: the Healing Power and Spell Power riders, the talent

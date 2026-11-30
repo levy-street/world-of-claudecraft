@@ -7687,13 +7687,16 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '為一個友方目標施加野性守護，使護甲提高 {buff}，持續 30 分鐘。',
   'entities.abilities.moonfire.name': '月光風暴',
   'entities.abilities.moonfire.description':
-    '以月火灼燒敵人，造成 {damage} 點秘法傷害，並附加持續傷害。',
+    '以月火灼燒敵人，造成 {damage} 點秘法傷害，隨後在 {duration} 秒內造成 {overTime} 點秘法傷害。',
   'entities.abilities.rejuvenation.name': '孢癒術',
   'entities.abilities.rejuvenation.description': '在 12 秒內為目標恢復 {damage} 點生命值。',
   'entities.abilities.thorns.name': '荊棘守衛',
   'entities.abilities.thorns.description': '目標身上長出荊棘：近戰攻擊者受到 {buff} 點自然傷害。',
   'entities.abilities.entangling_roots.name': '攫纏根鬚',
-  'entities.abilities.entangling_roots.description': '將目標纏繞在原地，最多持續 12 秒。',
+  'entities.abilities.entangling_roots.description':
+    '將目標纏繞在原地，最多持續 12 秒。對玩家使用時，{pvpRootDrReset}秒內每次重複的持續時間都減半，第4次無效。',
+  'entities.abilities.entangling_roots.descriptionWithDot':
+    '將目標纏繞在原地，最多持續 12 秒，並在 12 秒內造成 {overTime} 點自然傷害。對玩家使用時，{pvpRootDrReset}秒內每次重複的持續時間都減半，第4次無效。',
   'entities.abilities.bear_form.name': '巨熊形態',
   'entities.abilities.bear_form.description':
     '變形為熊：護甲 +110%，最大生命值 +30%，攻擊強度大幅提高，你的攻擊會產生怒氣並額外產生 30% 威脅值。攻擊速度提高一倍，但每次攻擊的傷害減半，每次攻擊產生的怒氣加倍。變形為任何形態時都會獲得「輕捷步伐」，短暫提升移動速度。再次施放可返回施法者形態。',
@@ -7760,6 +7763,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.insect_swarm.name': '螫刺蟲群',
   'entities.abilities.insect_swarm.description':
     '敵人被蟲群侵襲，在 12 秒內受到 {damage} 點自然傷害。',
+  'entities.abilities.insect_swarm.specNote_balance':
+    '讓它持續嗡鳴：狂野奔雷可將其延長 2 秒，每次施加最多延長 6 秒。月翼形態下，其每跳傷害累積 1 層日潮，最多每 8 秒一次。日醒會刷新它，月出期間其跳動速度加快 20%。',
   'entities.abilities.tigers_fury.name': '猞猁血之力',
   'entities.abilities.tigers_fury.description':
     '湧起{rage}點能量，並使攻擊強度提高 {buff}，持續 {duration} 秒。僅限貓形態。',
@@ -11183,6 +11188,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.abilityHook.mark_of_the_wild': '戰鬥前替自己或友方施加的持久祝福。',
   'guide.abilityHook.mongoose_bite': '在敵人閃躲後立刻可用的反擊。',
   'guide.abilityHook.moonfire': '瞬間命中並讓目標持續燃燒，移動時也很好用。',
+  'guide.abilityHook.moonlash':
+    '處於月翼形態時，消耗3層或更多月潮，打出一記強力秘法打擊；超過3層的每層都會使其傷害更高。',
   'guide.abilityHook.power_word_fortitude': '提升友方的生命上限，開怪前先施放並隨時維持。',
   'guide.abilityHook.power_word_shield': '為友方罩上護盾，在傷害落下前先行吸收。',
   'guide.abilityHook.raptor_strike': '在有東西貼上你時可用的一記重力近戰揮擊。',
@@ -15954,6 +15961,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.options.showFriendlyTrack': '顯示我給隊友的增益',
   'hudChrome.options.showShieldTrack': '顯示我的護盾',
   'hudChrome.options.classicCombatText': '經典戰鬥文字',
+  'hudChrome.options.tidewheelEdgeGlow': '月翼潮輪螢幕光暈',
   'hudChrome.options.stickyTarget': '點擊地面時保留目標',
   'hudChrome.options.showNameplateDots': '在名條上顯示我的減益',
   'hudChrome.options.nameplateDotScale': '名條減益圖示大小',
@@ -19418,7 +19426,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.mendingCurrentPercent':
     '儲存相當於最大生命值 {pct}% 的治療量，供湧流癒合消耗',
   'hudChrome.auraEffect.moontide':
-    '月潮：第{stacks}/{max}層。月翼形態下，狂野奔雷、隕天術與月種的施法各累積1層。達到{max}層時，月種變為月湧、隕天術變為日醒，使用任一個都會耗盡全部3層',
+    '月潮：第{stacks}/{max}層。月翼形態下，每次施放隕天術累積1層，月光風暴的每跳傷害最多每{icd}秒累積1層。達到{min}層時月湧就緒並耗盡全部層數，超過{min}層的每層使其強化{pct}%',
+  'hudChrome.auraEffect.suntide':
+    '日潮：第{stacks}/{max}層。月翼形態下，每次施放狂野奔雷累積1層，螫刺蟲群的每跳傷害最多每{icd}秒累積1層。達到{min}層時日醒就緒並耗盡全部層數，超過{min}層的每層使其強化{pct}%',
+  'hudChrome.auraEffect.sunrise':
+    '隕天術的施法時間縮短{castPct}%，月光風暴的跳動速度加快{tickPct}%。此時施放的月湧造成的傷害提高{crossPct}%',
+  'hudChrome.auraEffect.moonrise':
+    '狂野奔雷造成的傷害提高{dmgPct}%，螫刺蟲群的跳動速度加快{tickPct}%。此時施放的日醒造成的傷害提高{crossPct}%',
   'hudChrome.auraEffect.necromancyDeathEcho': '舊版本遺留的死亡迴響；目前沒有技能會消耗它',
   'hudChrome.auraEffect.necromancyHarvestMark': '目標死亡時可產生 1 個靈魂碎片',
   'hudChrome.auraEffect.necromancyOssuaryMark':
@@ -19481,6 +19495,18 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.warlock.fateThreadsConsumeReady': '三層命運絲線：吞噬可將其編織為額外的譴罪。',
   'hudChrome.warlock.fateThreadsLabel': '命運絲線',
   'hudChrome.warlock.fateThreadsSentenceReady': '三層命運絲線：裁決可消耗它們以提高18%的傷害。',
+  'hudChrome.druid.suntideLabel': '日潮',
+  'hudChrome.druid.moontideLabel': '月潮',
+  'hudChrome.druid.tideFrameLabel': '潮輪',
+  'hudChrome.druid.suntideStatus': '{value}/{max} 日潮',
+  'hudChrome.druid.moontideStatus': '{value}/{max} 月潮',
+  'hudChrome.druid.sunriseOpen': '日出已開啟：施放隕天術，月湧的打擊也會更強',
+  'hudChrome.druid.moonriseOpen': '月出已開啟：施放狂野奔雷，日醒的打擊也會更強',
+  'hudChrome.druid.noWindow': '潮輪時機未開啟',
+  'hudChrome.druid.suntideTooltip':
+    '日潮：施放狂野奔雷與螫刺蟲群的每跳傷害會使其累積，最多{max}層。達到{min}層時日醒就緒：它會耗盡全部日潮，超過{min}層的每層使其傷害提高{pct}%，同時刷新螫刺蟲群並開啟日出。',
+  'hudChrome.druid.moontideTooltip':
+    '月潮：施放隕天術與月光風暴的每跳傷害會使其累積，最多{max}層。達到{min}層時月湧就緒：它會耗盡全部月潮，超過{min}層的每層使其傷害提高{pct}%，同時刷新月光風暴並開啟月出。',
   'hudChrome.warlock.fateThreadsStatus': '{value}/{max} 命運絲線。',
   'itemUi.tooltip.useHealingPotionPct':
     '使用：立即恢復最大生命值的 {percent}%。戰鬥中可用。2 分鐘冷卻。',
@@ -22093,6 +22119,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.priest.bombLabel': '獻納靈魂炸彈',
   'guide.interfacePage.framesGovernedPriest':
     '編輯框架還可移動暗影牧師顯示幽暗什一與獻納靈魂炸彈的徽章。',
+  'guide.interfacePage.framesGovernedDruid': '編輯框體還可移動月翼德魯伊的日潮與月潮寶珠。',
   'hudChrome.priest.gloomtitheStatus': '幽暗什一：{value} / {max}',
   'hudChrome.priest.bombStatus': '獻納靈魂炸彈充能：{value} / {max}',
   'hudChrome.priest.bombReady': '就緒',

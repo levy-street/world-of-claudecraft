@@ -8,7 +8,10 @@
 import { describe, expect, it } from 'vitest';
 import { HOURBINDER_HASTE_ID } from '../src/sim/combat/chronomancy';
 import { gainRuin, ruinAmount } from '../src/sim/combat/destruction';
-import { starfallSnarePending } from '../src/sim/combat/druid_starfall_snare';
+import {
+  starfallSnareDamageMult,
+  starfallSnarePending,
+} from '../src/sim/combat/druid_starfall_snare';
 import { refundFlitstep } from '../src/sim/combat/frost_mage';
 import { BRINEWARD_SHIELD_ID, brinewardMendingCastTime } from '../src/sim/combat/shaman_spiritmend';
 import { spellHasteMult } from '../src/sim/combat/spell_combat';
@@ -685,6 +688,26 @@ describe('Starwarden Raiment (balance)', () => {
     expect(skyfallHasCastBar(sim, mob)).toBe(false);
     cast(sim, 'entangling_roots', mob);
     expect(starfallSnarePending(sim.ctx, p, 'starfire', mob)).toBe(true);
+  });
+
+  it('4pc: the armed bonus is per spell, and a resisted snared bolt drops it', () => {
+    const { sim, mob, p } = rooted(4);
+    // A snared Wildbolt in flight never lends its bonus to a Skyfall.
+    onCastCompleted(sim.ctx, p, 'wrath', mob);
+    expect(starfallSnareDamageMult(sim.ctx, p, 'starfire', mob)).toBe(1);
+    expect(starfallSnareDamageMult(sim.ctx, p, 'wrath', mob)).toBe(
+      B.VANGUARD_BALANCE_4PC_SKYFALL_DMG_MULT,
+    );
+
+    // A fresh root, then a snared Wildbolt that is resisted on impact.
+    cast(sim, 'entangling_roots', mob);
+    expect(starfallSnarePending(sim.ctx, p, 'wrath', mob)).toBe(true);
+    p.hitBonus = -1;
+    const events = cast(sim, 'wrath', mob);
+    expect(events.some((e) => e.type === 'damage' && e.kind === 'resist')).toBe(true);
+    // Spent (the free strike was used) and no arm left to ride a later cast.
+    expect(starfallSnarePending(sim.ctx, p, 'wrath', mob)).toBe(false);
+    expect(starfallSnareDamageMult(sim.ctx, p, 'wrath', mob)).toBe(1);
   });
 
   it('4pc: nothing at 3 pieces, and nothing without your own root', () => {

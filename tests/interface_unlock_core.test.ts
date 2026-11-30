@@ -112,6 +112,7 @@ describe('HUD_FRAME_SPECS', () => {
       'recipe-tracker',
       'paladin-devotion-frame',
       'priest-charge-frame',
+      'druid-tide-frame',
       'warlock-doom-frame',
       'proc-overlay',
       'talking-head',

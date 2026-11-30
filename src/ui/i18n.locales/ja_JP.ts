@@ -6321,14 +6321,17 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '味方対象にワイルドワードを付与し、30分間アーマーを{buff}増加させます。',
   'entities.abilities.moonfire.name': '月の嵐',
   'entities.abilities.moonfire.description':
-    '月の炎で敵を焼き、{damage} の秘術ダメージと継続ダメージを与えます。',
+    '月の炎で敵を焼き、{damage}の秘術ダメージを与え、さらに{duration}秒かけて{overTime}の秘術ダメージを与えます。',
   'entities.abilities.rejuvenation.name': 'スポアメンディング',
   'entities.abilities.rejuvenation.description': '12秒間で対象の体力を {damage} 回復します。',
   'entities.abilities.thorns.name': '茨の守り',
   'entities.abilities.thorns.description':
     '対象から棘が生えます。近接攻撃者は{buff}の自然ダメージを受けます。',
   'entities.abilities.entangling_roots.name': '締めつける根',
-  'entities.abilities.entangling_roots.description': '対象を最大12秒間その場に根付かせます。',
+  'entities.abilities.entangling_roots.description':
+    '対象を最大12秒間その場に根付かせます。プレイヤーには{pvpRootDrReset}秒以内の再使用ごとに持続時間が前回の半分になり、4回目は失敗します。',
+  'entities.abilities.entangling_roots.descriptionWithDot':
+    '対象を最大12秒間その場に根付かせ、12秒かけて{overTime}の自然ダメージを与えます。プレイヤーには{pvpRootDrReset}秒以内の再使用ごとに持続時間が前回の半分になり、4回目は失敗します。',
   'entities.abilities.bear_form.name': 'ブルーインフォーム',
   'entities.abilities.bear_form.description':
     '熊に変身します。アーマー +110%、最大体力 +30%、攻撃力が大きく増加し、攻撃が怒りを生成し、脅威生成が30%増加します。攻撃速度が2倍になる代わりに1回あたりのダメージは半分になり、各攻撃が生成する怒りは2倍になります。どの姿に変身しても、移動速度が短時間上昇する『軽快な足取り』を得ます。再度使用すると術者形態に戻ります。',
@@ -6398,6 +6401,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.insect_swarm.name': '刺す虫の群れ',
   'entities.abilities.insect_swarm.description':
     '敵が虫の群れに襲われ、12秒かけて{damage}の自然ダメージを受けます。',
+  'entities.abilities.insect_swarm.specNote_balance':
+    '羽音を絶やさないこと：野生の稲妻が効果を2秒延長する（1回の付与につき最大6秒）。月翼形態では、継続ダメージごとに陽潮が1段階進む（最大8秒に1回）。陽醒で効果が更新され、月の出の間は継続ダメージ間隔が20%速くなる。',
   'entities.abilities.tigers_fury.name': '山猫の血',
   'entities.abilities.tigers_fury.description':
     'エネルギーを{rage}回復し、攻撃力を{duration}秒間{buff}上昇させます。キャットフォーム専用。',
@@ -9950,6 +9955,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.abilityHook.mark_of_the_wild': '戦闘の前に自分や味方に付与する、持続する祝福です。',
   'guide.abilityHook.mongoose_bite': '敵の回避の直後に使える反撃です。',
   'guide.abilityHook.moonfire': '即座に当たり標的を燃焼させるため、移動中にも向いています。',
+  'guide.abilityHook.moonlash':
+    '月翼形態中、3段階以上の月潮を消費して強力な秘術の一撃を放ちます。3段階を超える1段階ごとに威力が上がります。',
   'guide.abilityHook.power_word_fortitude':
     '味方の体力総量を上げます。プルの前に唱え、維持し続けましょう。',
   'guide.abilityHook.power_word_shield': '味方をシールドで包み、攻撃が当たる前に吸収します。',
@@ -15054,6 +15061,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.options.showFriendlyTrack': '味方へのバフを表示',
   'hudChrome.options.showShieldTrack': '自分のシールドを表示',
   'hudChrome.options.classicCombatText': 'クラシック戦闘テキスト',
+  'hudChrome.options.tidewheelEdgeGlow': '月翼の潮輪の画面発光',
   'hudChrome.options.stickyTarget': '地面クリックでターゲットを維持',
   'hudChrome.options.showNameplateDots': 'ネームプレートに自分のデバフを表示',
   'hudChrome.options.nameplateDotScale': 'ネームプレートのデバフ表示サイズ',
@@ -18662,7 +18670,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '{value}の回復量を蓄え、時間経過または流転の癒しで消費して解放する',
   'hudChrome.auraEffect.mendingCurrentPercent': '最大体力の{pct}%分の回復量を流転の癒し用に蓄える',
   'hudChrome.auraEffect.moontide':
-    '月潮：{stacks}/{max}段階。月翼形態での野生の稲妻・天墜・月の種の詠唱ごとに1段階進む。{max}段階で月の種はムーンサージに、天墜は陽醒に変化し、どちらを使っても3段階すべてを消費する',
+    '月潮：{stacks}/{max}段階。月翼形態では天墜の詠唱ごとに1段階、月の嵐の継続ダメージで最大{icd}秒に1回1段階蓄える。{min}段階からムーンサージが使用可能になり、すべてを消費する。{min}段階を超える1段階ごとに{pct}%強化される',
+  'hudChrome.auraEffect.suntide':
+    '陽潮：{stacks}/{max}段階。月翼形態では野生の稲妻の詠唱ごとに1段階、刺す虫の群れの継続ダメージで最大{icd}秒に1回1段階蓄える。{min}段階から陽醒が使用可能になり、すべてを消費する。{min}段階を超える1段階ごとに{pct}%強化される',
+  'hudChrome.auraEffect.sunrise':
+    '天墜の詠唱時間が{castPct}%短縮され、月の嵐の継続ダメージ間隔が{tickPct}%速くなる。この間に詠唱したムーンサージのダメージが{crossPct}%増加する',
+  'hudChrome.auraEffect.moonrise':
+    '野生の稲妻のダメージが{dmgPct}%増加し、刺す虫の群れの継続ダメージ間隔が{tickPct}%速くなる。この間に詠唱した陽醒のダメージが{crossPct}%増加する',
   'hudChrome.auraEffect.necromancyDeathEcho':
     '旧仕様のデス・エコー。現在これを消費するアビリティはない',
   'hudChrome.auraEffect.necromancyHarvestMark': '死亡時に魂の欠片を1個生成することがある',
@@ -18733,6 +18747,18 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.warlock.fateThreadsLabel': '運命の糸',
   'hudChrome.warlock.fateThreadsSentenceReady':
     '運命の糸が3本: 宣告で消費するとダメージが18%増加します。',
+  'hudChrome.druid.suntideLabel': '陽潮',
+  'hudChrome.druid.moontideLabel': '月潮',
+  'hudChrome.druid.tideFrameLabel': '潮輪',
+  'hudChrome.druid.suntideStatus': '陽潮 {value}/{max}',
+  'hudChrome.druid.moontideStatus': '月潮 {value}/{max}',
+  'hudChrome.druid.sunriseOpen': '日の出が発動中：天墜を詠唱しよう。ムーンサージの一撃も強化される',
+  'hudChrome.druid.moonriseOpen': '月の出が発動中：野生の稲妻を詠唱しよう。陽醒の一撃も強化される',
+  'hudChrome.druid.noWindow': '潮輪の好機は発動していない',
+  'hudChrome.druid.suntideTooltip':
+    '陽潮：野生の稲妻の詠唱と刺す虫の群れの継続ダメージで最大{max}段階まで溜まる。{min}段階から陽醒が使用可能になり、溜めた陽潮をすべて消費する。{min}段階を超える1段階ごとに威力が{pct}%上がり、刺す虫の群れを更新して日の出を開く。',
+  'hudChrome.druid.moontideTooltip':
+    '月潮：天墜の詠唱と月の嵐の継続ダメージで最大{max}段階まで溜まる。{min}段階からムーンサージが使用可能になり、溜めた月潮をすべて消費する。{min}段階を超える1段階ごとに威力が{pct}%上がり、月の嵐を更新して月の出を開く。',
   'hudChrome.warlock.fateThreadsStatus': '運命の糸 {value}/{max}。',
   'itemUi.tooltip.useHealingPotionPct':
     '使用: 即座に最大体力の{percent}%を回復します。戦闘中に使用可能。クールダウン2分。',
@@ -21503,6 +21529,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.priest.bombLabel': '献納の爆弾',
   'guide.interfacePage.framesGovernedPriest':
     'フレーム編集では、シャドウプリーストの闇の献納と献納の爆弾を表示するメダリオンも移動できます。',
+  'guide.interfacePage.framesGovernedDruid':
+    'フレーム編集では、月翼のドルイドの陽潮と月潮のオーブも移動できます。',
   'hudChrome.priest.gloomtitheStatus': '闇の献納 {value} / {max}',
   'hudChrome.priest.bombStatus': '献納の爆弾のチャージ {value} / {max}',
   'hudChrome.priest.bombReady': '準備完了',

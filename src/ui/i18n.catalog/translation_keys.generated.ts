@@ -14557,6 +14557,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.druid.suntideLabel'
   | 'hudChrome.druid.suntideStatus'
   | 'hudChrome.druid.suntideTooltip'
+  | 'hudChrome.druid.tideFrameLabel'
   | 'hudChrome.dungeonDifficulty.entryMismatchHeroic'
   | 'hudChrome.dungeonDifficulty.entryMismatchNormal'
   | 'hudChrome.dungeonDifficulty.queuedCancelled'
