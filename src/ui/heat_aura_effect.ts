@@ -13,6 +13,7 @@
 // tests/smith_heart_heat_ui.test.ts.
 
 import {
+  dodgeRange,
   HEAT_AURAS,
   HEAT_DIFFICULTY,
   HEAT_STAGES,
@@ -29,6 +30,17 @@ const NM = HEAT_DIFFICULTY.normal.damageMult;
 /** Heroic's extra damage over Normal's, as a percent. */
 const HEROIC_PCT = pct(HEAT_DIFFICULTY.heroic.damageMult / NM - 1);
 
+/** Heroic's range of a dodgeable mechanic under `heroicMin/Max`, as the
+ *  fight rolls it: its dodge row (heat_ids.ts dodgeRange, a burn's for one
+ *  tick of `tick` seconds) or, with none, the tuned range times its factor.
+ *  The trails' line still names Heroic's for Mythic too (Mythic's dodge row
+ *  is harder; its own range needs a reword with every locale's fill). */
+function heroicDodge(min: number, max: number, tick?: number): Record<string, number> {
+  const H = HEAT_DIFFICULTY.heroic;
+  const r = tick === undefined ? dodgeRange(H, 'strike') : dodgeRange(H, 'burn', tick);
+  return r ? tierRange('heroic', r[0], r[1], 1) : tierRange('heroic', min, max, H.damageMult);
+}
+
 /** The guardian's state aura's line: its stage, else its phase. */
 function stateDescriptor(a: AuraEffectInput): AuraEffectDescriptor {
   const stage = a.value2 ?? HEAT_STAGES.fight;
@@ -38,7 +50,7 @@ function stateDescriptor(a: AuraEffectInput): AuraEffectDescriptor {
       nums: {
         min: tierValue(T.ringMin, NM),
         max: tierValue(T.ringMax, NM),
-        ...tierRange('heroic', T.ringMin, T.ringMax, HEAT_DIFFICULTY.heroic.damageMult),
+        ...heroicDodge(T.ringMin, T.ringMax),
       },
     };
   const phase = Math.max(1, Math.min(3, Math.round(a.value ?? 1)));
@@ -89,7 +101,7 @@ export function heatAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescript
           trail: T.trailSeconds,
           min: T.trailMin,
           max: T.trailMax,
-          ...tierRange('heroic', T.trailMin, T.trailMax, HEAT_DIFFICULTY.heroic.damageMult),
+          ...heroicDodge(T.trailMin, T.trailMax, T.trailTick),
           heal: pct(T.trailHealPct),
         },
       };
@@ -101,7 +113,7 @@ export function heatAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescript
           life: T.trailLife,
           min: T.trailMin,
           max: T.trailMax,
-          ...tierRange('heroic', T.trailMin, T.trailMax, HEAT_DIFFICULTY.heroic.damageMult),
+          ...heroicDodge(T.trailMin, T.trailMax, T.trailTick),
           heal: pct(T.trailHealPct),
         },
       };

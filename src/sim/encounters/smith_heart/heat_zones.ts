@@ -18,14 +18,15 @@ import { inBand } from './heat_geometry';
 import { HEAT_CUES, HEAT_NAMES, HEAT_TUNING as T, ZONE_BANDS, zoneTemplate } from './heat_ids';
 import {
   at,
+  burnRoll,
   cueAt,
   dropFightObject,
   fireHit,
   type HeatScope,
   livePlayers,
   punishMult,
-  roll,
   spawnFightObject,
+  strikeRoll,
 } from './heat_scope';
 import type { HeatZone } from './heat_state';
 import { heatSay } from './heat_voice';
@@ -92,7 +93,7 @@ export function stepZones(s: HeatScope): void {
         cueAt(s, HEAT_CUES.ignite, HEARTH_WELL.x, HEARTH_WELL.z, ZONE_BANDS[z.band][1]);
         // The ignite on whoever stayed in the band: a punishment (punishMult).
         for (const p of inZone(s, z.band))
-          fireHit(s, p, roll(s, T.zoneMin, T.zoneMax, punishMult(s)), HEAT_NAMES.zone);
+          fireHit(s, p, strikeRoll(s, T.zoneMin, T.zoneMax, punishMult(s)), HEAT_NAMES.zone);
       }
       keep.push(z);
       continue;
@@ -105,7 +106,7 @@ export function stepZones(s: HeatScope): void {
     if (z.tick <= 1e-9) {
       z.tick += T.zoneTick;
       for (const p of inZone(s, z.band))
-        fireHit(s, p, roll(s, T.zoneBurnMin, T.zoneBurnMax), HEAT_NAMES.zone);
+        fireHit(s, p, burnRoll(s, T.zoneBurnMin, T.zoneBurnMax, T.zoneTick), HEAT_NAMES.zone);
     }
     keep.push(z);
   }

@@ -40,6 +40,7 @@ import {
 import {
   at,
   auraOf,
+  burnRoll,
   cueAt,
   cueOn,
   dropAura,
@@ -51,9 +52,9 @@ import {
   livePlayers,
   pickPlayers,
   putMarker,
-  roll,
   spawnFightObject,
   spawnHeatMob,
+  strikeRoll,
 } from './heat_scope';
 import type { HeatCinder, HeatPatch } from './heat_state';
 import { heatSay } from './heat_voice';
@@ -168,7 +169,7 @@ function landCinder(s: HeatScope, x: number, z: number, quarry: number | null): 
   for (const p of livePlayers(s)) {
     const here = at(s, p);
     if (Math.hypot(here.x - x, here.z - z) > T.cinderLandR) continue;
-    fireHit(s, p, roll(s, T.cinderLandMin, T.cinderLandMax), HEAT_NAMES.cinderLand);
+    fireHit(s, p, strikeRoll(s, T.cinderLandMin, T.cinderLandMax), HEAT_NAMES.cinderLand);
   }
   // At the cap the oldest scorch goes out (the renderer's pool is sized to it).
   while (s.st.scorches.length >= T.scorchCap) {
@@ -208,7 +209,7 @@ function burstCinder(s: HeatScope, cinder: Entity, quarry: Entity): Entity[] {
     const there = at(s, p);
     if (Math.hypot(there.x - here.x, there.z - here.z) > T.cinderSplashR) continue;
     hit.push(p);
-    fireHit(s, p, roll(s, T.cinderSplashMin, T.cinderSplashMax), HEAT_NAMES.cinder);
+    fireHit(s, p, strikeRoll(s, T.cinderSplashMin, T.cinderSplashMax), HEAT_NAMES.cinder);
   }
   dropHeatMob(s, cinder.id);
   return hit;
@@ -300,7 +301,7 @@ function stepScorches(s: HeatScope): void {
     for (const p of livePlayers(s)) {
       const here = at(s, p);
       if (Math.hypot(here.x - t.x, here.z - t.z) > T.cinderLandR) continue;
-      fireHit(s, p, roll(s, T.scorchMin, T.scorchMax), HEAT_NAMES.cinderLand);
+      fireHit(s, p, burnRoll(s, T.scorchMin, T.scorchMax, T.scorchTick), HEAT_NAMES.cinderLand);
     }
   }
   const gone: HeatPatch[] = st.scorches.filter((t) => t.life <= 1e-9);

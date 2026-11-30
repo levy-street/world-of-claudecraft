@@ -57,6 +57,7 @@ import {
   punishMult,
   roll,
   spawnFightObject,
+  strikeRoll,
 } from './heat_scope';
 import type { HeatFightState, HeatFist, HeatSwell } from './heat_state';
 import { heatSay } from './heat_voice';
@@ -238,7 +239,7 @@ function stepSwell(s: HeatScope, w: HeatSwell): boolean {
     const here = at(s, p);
     if (!inWave(w.x, w.z, w.facing, Math.min(w.front, T.laneLength), here.x, here.z)) continue;
     w.struck.push(p.id);
-    fireHit(s, p, roll(s, T.waveMin, T.waveMax), HEAT_NAMES.swell);
+    fireHit(s, p, strikeRoll(s, T.waveMin, T.waveMax), HEAT_NAMES.swell);
   }
   return w.front < T.laneLength + T.waveDepth;
 }

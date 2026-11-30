@@ -38,6 +38,7 @@ import {
 import {
   at,
   beamCue,
+  burnRoll,
   cueAt,
   dropAura,
   dropFightObject,
@@ -241,7 +242,7 @@ export function stepTrails(s: HeatScope): void {
     for (const p of livePlayers(s)) {
       const here = at(s, p);
       if (Math.hypot(here.x - t.x, here.z - t.z) > T.trailR) continue;
-      fireHit(s, p, roll(s, T.trailMin, T.trailMax), HEAT_NAMES.trail);
+      fireHit(s, p, burnRoll(s, T.trailMin, T.trailMax, T.trailTick), HEAT_NAMES.trail);
     }
   }
   const gone = st.trails.filter((t) => t.life <= 1e-9);

@@ -31,7 +31,11 @@ import {
   FINAL_PHASES as FP,
   MOUNTING_WEIGHT_AURA,
 } from '../src/sim/encounters/smith_heart/final_phase_ids';
-import { HEAT_AURAS, HEAT_DIFFICULTY } from '../src/sim/encounters/smith_heart/heat_ids';
+import {
+  dodgeRange,
+  HEAT_AURAS,
+  HEAT_DIFFICULTY,
+} from '../src/sim/encounters/smith_heart/heat_ids';
 import {
   QUENCH_TUNING as QT,
   QUENCH_AURAS,
@@ -137,7 +141,11 @@ describe("Smith's Heart tooltips: resolved damage per difficulty", () => {
 
   it("the Heat's trail and the final boss name each tier's range", () => {
     const trail = say({ id: HEAT_AURAS.trail, kind: 'internal_cd' });
-    expect(trail).toMatch(/Heroic and Mythic: \d+ to \d+ damage\.$/);
+    // Its Heroic range is Heroic's dodge row's burn (one 1 s tick).
+    const [hMin, hMax] = dodgeRange(HEAT_DIFFICULTY.heroic, 'burn', 1) ?? [0, 0];
+    expect(trail).toContain(
+      `Heroic and Mythic: ${Math.round(hMin)} to ${Math.round(hMax)} damage.`,
+    );
     const ember = say({ id: FINAL_AURAS.ember, kind: 'internal_cd' });
     const hm = FINAL_DIFFICULTY.heroic.damageMult;
     const mm = FINAL_DIFFICULTY.mythic.damageMult;

@@ -16,7 +16,7 @@ import type { Entity } from '../../types';
 import { dropEncounterBody, pickMarkTargets, startBar } from '../sunken_bastion/claim';
 import { local } from './fight_kit';
 import { type HPoint, inHearthFloor } from './heat_geometry';
-import { HEAT_MOBS, type HeatDifficultyRules } from './heat_ids';
+import { dodgeMid, dodgeRange, HEAT_MOBS, HEAT_TUNING, type HeatDifficultyRules } from './heat_ids';
 import type { HeatFightState } from './heat_state';
 import { applyDevAddPool } from './tier_health';
 
@@ -133,6 +133,33 @@ export function punishMult(s: Pick<HeatScope, 'rules' | 'boss'>): number {
 /** A mechanic's damage roll (the only rng the fight draws). */
 export function roll(s: HeatScope, min: number, max: number, mult = damageMult(s)): number {
   return Math.max(1, Math.round(s.ctx.rng.range(min, max) * mult));
+}
+
+/** The body's own damage factor (1 unless a transform set it). */
+function bodyMult(s: Pick<HeatScope, 'boss'>): number {
+  return s.boss.mechanicDamageMult ?? 1;
+}
+
+/** A dodgeable strike's roll (heat_ids.ts HeatDodgeRules): the tier's dodge
+ *  range, or on a tier with none (Normal) the tuned range times `mult`, the
+ *  very roll it was. One rng draw either way. */
+export function strikeRoll(s: HeatScope, min: number, max: number, mult = damageMult(s)): number {
+  const r = dodgeRange(s.rules, 'strike');
+  return r ? roll(s, r[0], r[1], bodyMult(s)) : roll(s, min, max, mult);
+}
+
+/** A dodgeable burning floor's tick of `tick` seconds: the tier's dodge burn,
+ *  or on a tier with none (Normal) the tuned range times damageMult. */
+export function burnRoll(s: HeatScope, min: number, max: number, tick: number): number {
+  const r = dodgeRange(s.rules, 'burn', tick);
+  return r ? roll(s, r[0], r[1], bodyMult(s)) : roll(s, min, max);
+}
+
+/** A Hearthseed burst's factor on its falloff (seedFalloff, seedMax at the
+ *  seed): the tier's dodge strike at the seed, or damageMult (Normal). */
+export function seedMult(s: Pick<HeatScope, 'rules' | 'boss'>): number {
+  const mid = dodgeMid(s.rules, 'strike');
+  return mid === null ? damageMult(s) : (mid / HEAT_TUNING.seedMax) * bodyMult(s);
 }
 
 /** Fire from the guardian. */

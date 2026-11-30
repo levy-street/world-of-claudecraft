@@ -63,6 +63,8 @@ import {
   type HeartEnrageBoss,
 } from '../../../sim/encounters/smith_heart/hard_enrage_ids';
 import {
+  dodgeMid,
+  dodgeRange,
   HEAT_CASTS,
   HEAT_DIFFICULTY,
   HEAT_GUARDIAN,
@@ -1239,6 +1241,25 @@ const HD = HEAT_DIFFICULTY;
 const HT = HEAT_TUNING;
 const hdm = (t: Tier): number => HD[t].damageMult;
 const hpm = (t: Tier): number => HD[t].punishMult;
+/** A dodgeable strike's tier range under `<prefix>Min/Max` (`min`/`max` with
+ *  no prefix): the tier's dodge row (heat_ids.ts dodgeRange, rolled at a
+ *  factor of one) or the tuned range times `mult` (Normal), as the fight
+ *  rolls it (heat_scope.ts strikeRoll). */
+function heatStrike(t: Tier, min: number, max: number, mult: number, prefix = ''): JournalValues {
+  const r = dodgeRange(HD[t], 'strike');
+  const [lo, hi, m] = r ? [r[0], r[1], 1] : [min, max, mult];
+  return prefix ? tierRange(prefix, lo, hi, m) : span(lo, hi, m);
+}
+/** A dodgeable burn's tick range on a tier (heat_scope.ts burnRoll). */
+function heatBurn(t: Tier, min: number, max: number, tick: number): JournalValues {
+  const r = dodgeRange(HD[t], 'burn', tick);
+  return r ? span(r[0], r[1], 1) : span(min, max, hdm(t));
+}
+/** A Hearthseed's burst at the seed on a tier (heat_scope.ts seedMult). */
+function heatSeedMax(t: Tier): number {
+  const mid = dodgeMid(HD[t], 'strike');
+  return mid === null ? tierValue(HT.seedMax, hdm(t)) : tierValue(mid, 1);
+}
 
 const HEAT: JournalBossDef = {
   mobId: HEAT_GUARDIAN,
@@ -1303,7 +1324,7 @@ const HEAT: JournalBossDef = {
           },
           difficultyValues: tiers((t) => ({
             ...span(HT.fistMin, HT.fistMax, hpm(t)),
-            ...tierRange('w', HT.waveMin, HT.waveMax, hdm(t)),
+            ...heatStrike(t, HT.waveMin, HT.waveMax, hdm(t), 'w'),
             marks: HD[t].fistMarks,
           })),
           compare: true,
@@ -1387,7 +1408,7 @@ const HEAT: JournalBossDef = {
             pct: HT.scorchedPct,
             seconds: HT.scorchedSeconds,
           },
-          difficultyValues: tiers((t) => span(HT.flareMin, HT.flareMax, hdm(t))),
+          difficultyValues: tiers((t) => heatStrike(t, HT.flareMin, HT.flareMax, hdm(t))),
           percentValues: ['pct'],
           compare: true,
         },
@@ -1413,7 +1434,7 @@ const HEAT: JournalBossDef = {
           difficultyValues: tiers((t) => ({
             first: HD[t].waves[0].count,
             second: HD[t].waves[1].count,
-            ...span(HT.ringMin, HT.ringMax, hdm(t)),
+            ...heatStrike(t, HT.ringMin, HT.ringMax, hdm(t)),
           })),
           compare: true,
         },
@@ -1466,7 +1487,7 @@ const HEAT: JournalBossDef = {
             mark: HT.markSeconds,
             trail: HT.trailSeconds,
             heal: HT.trailHealPct,
-            ...span(HT.trailMin, HT.trailMax, hdm('heroic')),
+            ...heatBurn('heroic', HT.trailMin, HT.trailMax, HT.trailTick),
           },
           percentValues: ['heal'],
         },
@@ -1502,7 +1523,7 @@ const HEAT: JournalBossDef = {
             life: HT.seedLife,
             reach: HT.seedReach,
           },
-          difficultyValues: tiers((t) => ({ max: tierValue(HT.seedMax, hdm(t)) })),
+          difficultyValues: tiers((t) => ({ max: heatSeedMax(t) })),
         },
         {
           id: 'wakefire',
@@ -1519,7 +1540,7 @@ const HEAT: JournalBossDef = {
             burn: HT.zoneBurn,
             step: HT.zoneStep,
           },
-          difficultyValues: tiers((t) => span(HT.zoneMin, HT.zoneMax, hpm(t))),
+          difficultyValues: tiers((t) => heatStrike(t, HT.zoneMin, HT.zoneMax, hpm(t))),
           compare: true,
         },
       ],
@@ -1550,8 +1571,8 @@ const HEAT: JournalBossDef = {
             crust: HT.crustSeconds,
           },
           difficultyValues: tiers((t) => ({
-            ...tierRange('l', HT.cinderLandMin, HT.cinderLandMax, hdm(t)),
-            ...tierRange('s', HT.cinderSplashMin, HT.cinderSplashMax, hdm(t)),
+            ...heatStrike(t, HT.cinderLandMin, HT.cinderLandMax, hdm(t), 'l'),
+            ...heatStrike(t, HT.cinderSplashMin, HT.cinderSplashMax, hdm(t), 's'),
             speed: HD[t].cinderSpeed,
           })),
         },

@@ -53,8 +53,8 @@ import {
   type HeatScope,
   livePlayers,
   moveFightObject,
-  roll,
   spawnFightObject,
+  strikeRoll,
 } from './heat_scope';
 import type { HeatOverflow, HeatRing, HeatRingPlan } from './heat_state';
 
@@ -159,7 +159,7 @@ export function stepWaves(s: HeatScope, o: HeatOverflow): void {
       moveFightObject(s.ctx, s.inst, obj, spot.x, spot.z);
     }
     for (const p of ringStrikes(s, o, r))
-      fireHit(s, p, roll(s, T.ringMin, T.ringMax), HEAT_NAMES.overflow);
+      fireHit(s, p, strikeRoll(s, T.ringMin, T.ringMax), HEAT_NAMES.overflow);
     keep.push(r);
   }
   o.rings = keep;

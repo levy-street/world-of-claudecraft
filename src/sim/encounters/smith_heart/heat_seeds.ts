@@ -38,6 +38,7 @@ import {
   livePlayers,
   pickPlayers,
   roll,
+  seedMult,
   spawnFightObject,
   spawnHeatMob,
 } from './heat_scope';
@@ -90,7 +91,7 @@ export function burstSeed(s: HeatScope, seed: HeatSeed): Entity[] {
     const mid = seedFalloff(Math.hypot(here.x - seed.x, here.z - seed.z));
     if (mid < 1) continue;
     hit.push(p);
-    fireHit(s, p, roll(s, mid * 0.95, mid * 1.05), HEAT_NAMES.seed);
+    fireHit(s, p, roll(s, mid * 0.95, mid * 1.05, seedMult(s)), HEAT_NAMES.seed);
   }
   if (s.rules.seedHatch) hatch(s, seed);
   return hit;

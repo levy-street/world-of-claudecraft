@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { isDebuffDisplayAura } from '../src/sim/aura_classify';
 import {
+  dodgeRange,
   HEAT_AURAS,
   HEAT_CASTS,
   HEAT_DIFFICULTY,
@@ -100,9 +101,11 @@ describe('Guardian of the Heat: tooltips and names', () => {
     expect(under).toContain(
       `take ${Math.round(T.ringMin * nm)} to ${Math.round(T.ringMax * nm)} Fire`,
     );
-    expect(under).toContain(
-      `(${Math.round(T.ringMin * hc)} to ${Math.round(T.ringMax * hc)} on Heroic)`,
-    );
+    // Heroic's ring is a dodgeable strike: its dodge row, not damageMult.
+    const hr = dodgeRange(HEAT_DIFFICULTY.heroic, 'strike');
+    if (!hr) throw new Error('heroic dodge row');
+    expect(under).toContain(`(${Math.round(hr[0])} to ${Math.round(hr[1])} on Heroic)`);
+    expect(Math.round(hr[0])).toBeGreaterThan(Math.round(T.ringMax * hc));
   });
 
   it('each mark says its rule with the live numbers', () => {

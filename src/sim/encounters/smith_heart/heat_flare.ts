@@ -33,11 +33,13 @@ import {
   at,
   auraOf,
   beamCue,
+  burnRoll,
   fireHit,
   type HeatScope,
   hearthPlayers,
   livePlayers,
   roll,
+  strikeRoll,
 } from './heat_scope';
 
 /** Mark `p` Flare-Scorched (or refresh it). */
@@ -76,7 +78,13 @@ export function flare(s: HeatScope, mode: FlareMode = 'all'): Entity[] {
     if (!beyondFlare(here.x, here.z)) continue;
     hit.push(p);
     beamCue(s, s.boss.id, p.id, HEAT_CUES.flare);
-    fireHit(s, p, roll(s, T.flareMin, T.flareMax), HEAT_NAMES.flare);
+    // Out of position is a dodgeable strike; on the guardian's own target
+    // (the tank's leash) the tuned range.
+    const amount =
+      p.id === s.boss.aggroTargetId
+        ? roll(s, T.flareMin, T.flareMax)
+        : strikeRoll(s, T.flareMin, T.flareMax);
+    fireHit(s, p, amount, HEAT_NAMES.flare);
     if (!p.dead) scorch(s, p);
   }
   return hit;
@@ -99,7 +107,7 @@ export function stepWellFire(s: HeatScope): Entity[] {
     const here = at(s, p);
     if (!inWell(here.x, here.z)) continue;
     hit.push(p);
-    fireHit(s, p, roll(s, T.wellMin, T.wellMax), HEAT_NAMES.wellFire);
+    fireHit(s, p, burnRoll(s, T.wellMin, T.wellMax, T.wellTick), HEAT_NAMES.wellFire);
   }
   return hit;
 }

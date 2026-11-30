@@ -20,6 +20,8 @@ import {
   type HeartEnrageBoss,
 } from '../src/sim/encounters/smith_heart/hard_enrage_ids';
 import {
+  dodgeMid,
+  dodgeRange,
   HEAT_DIFFICULTY,
   HEAT_GUARDIAN,
   HEAT_TUNING,
@@ -339,6 +341,44 @@ describe("the Smith's Heart journal's numbers are the live tuning", () => {
     expect(text).toContain(`${HEAT_DIFFICULTY.normal.overflowAdds[0].spawn} Wellspawn`);
     expect(maybeMechanic(HEAT_GUARDIAN, 'normal', 'live-coal')).toBeUndefined();
     expect(maybeMechanic(HEAT_GUARDIAN, 'normal', 'wellkeepers')).toBeUndefined();
+  });
+
+  it("shows the Heat's dodgeable hits as they land: Normal's old ranges, Heroic's dodge row", () => {
+    const T = HEAT_TUNING;
+    const N = HEAT_DIFFICULTY.normal;
+    const v = (id: string, tier: JournalDifficulty) => mechanic(HEAT_GUARDIAN, tier, id).values;
+    // Normal: byte for byte the tuned range times its factor, as before.
+    expect(v('lava-waves', 'normal')?.min).toBe(tierValue(T.ringMin, N.damageMult));
+    expect(v('lava-waves', 'normal')?.max).toBe(tierValue(T.ringMax, N.damageMult));
+    expect(v('basalt-fist', 'normal')?.wMin).toBe(tierValue(T.waveMin, N.damageMult));
+    expect(v('basalt-fist', 'normal')?.wMax).toBe(tierValue(T.waveMax, N.damageMult));
+    expect(v('hearth-flare', 'normal')?.min).toBe(tierValue(T.flareMin, N.damageMult));
+    expect(v('wakefire', 'normal')?.min).toBe(tierValue(T.zoneMin, N.punishMult));
+    expect(v('wakefire', 'normal')?.max).toBe(tierValue(T.zoneMax, N.punishMult));
+    expect(v('rolling-cinders', 'normal')?.lMin).toBe(tierValue(T.cinderLandMin, N.damageMult));
+    expect(v('rolling-cinders', 'normal')?.sMax).toBe(tierValue(T.cinderSplashMax, N.damageMult));
+    expect(v('hearthseeds', 'normal')?.max).toBe(tierValue(T.seedMax, N.damageMult));
+    // Heroic: every one of them its dodge row's strike, as the fight rolls it.
+    const [lo, hi] = dodgeRange(HEAT_DIFFICULTY.heroic, 'strike') ?? [0, 0];
+    const strike = { min: tierValue(lo, 1), max: tierValue(hi, 1) };
+    expect(v('lava-waves', 'heroic')).toMatchObject(strike);
+    expect(v('hearth-flare', 'heroic')).toMatchObject(strike);
+    expect(v('wakefire', 'heroic')).toMatchObject(strike);
+    expect(v('basalt-fist', 'heroic')).toMatchObject({ wMin: strike.min, wMax: strike.max });
+    expect(v('rolling-cinders', 'heroic')).toMatchObject({
+      lMin: strike.min,
+      lMax: strike.max,
+      sMin: strike.min,
+      sMax: strike.max,
+    });
+    expect(v('hearthseeds', 'heroic')?.max).toBe(
+      tierValue(dodgeMid(HEAT_DIFFICULTY.heroic, 'strike') ?? 0, 1),
+    );
+    const [bLo, bHi] = dodgeRange(HEAT_DIFFICULTY.heroic, 'burn', T.trailTick) ?? [0, 0];
+    expect(v('wellkeepers', 'heroic')).toMatchObject({
+      min: tierValue(bLo, 1),
+      max: tierValue(bHi, 1),
+    });
   });
 
   it("resolves the final boss's Weight of the Anvil at the punishment factor", () => {
