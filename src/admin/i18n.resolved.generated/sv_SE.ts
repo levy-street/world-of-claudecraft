@@ -917,6 +917,7 @@ export const sv_SE: AdminTranslations = {
   "dungeon.drowned_temple": "Det dränkta templet",
   "dungeon.nythraxis_crypt": "Den övergivna kryptan",
   "dungeon.nythraxis_boss_arena": "Nythraxis raidarena",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Det rasade relikvariet",
   "poi.eastbrook_vale.0": "Östbäck",
   "poi.eastbrook_vale.1": "Vargstråket",

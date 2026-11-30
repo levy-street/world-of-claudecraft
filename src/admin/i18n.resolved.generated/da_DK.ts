@@ -917,6 +917,7 @@ export const da_DK: AdminTranslations = {
   "dungeon.drowned_temple": "Det Druknede Tempel",
   "dungeon.nythraxis_crypt": "Den Forladte Krypt",
   "dungeon.nythraxis_boss_arena": "Nythraxis Raidarena",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Det Sammenstyrtede Relikvarium",
   "poi.eastbrook_vale.0": "Østbæk",
   "poi.eastbrook_vale.1": "Ulveløb",

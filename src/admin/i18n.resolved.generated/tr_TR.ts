@@ -917,6 +917,7 @@ export const tr_TR: AdminTranslations = {
   "dungeon.drowned_temple": "Boğulmuş Tapınak",
   "dungeon.nythraxis_crypt": "Terk Edilmiş Mahzen",
   "dungeon.nythraxis_boss_arena": "Nythraxis Akın Arenası",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Çökmüş Emanetlik",
   "poi.eastbrook_vale.0": "Doğudere",
   "poi.eastbrook_vale.1": "Kurt Geçidi",

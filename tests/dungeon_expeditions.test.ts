@@ -205,6 +205,13 @@ describe('open dungeon expeditions through the real Sim', () => {
     expect(sim.partyOf(helper)).toBeNull();
   });
 
+  it('admits a helper above the activity maxLevel (a listing has no level cap)', () => {
+    const ctx = setup();
+    // The normal crypt is a 7 to 10 activity; a level-20 helper may still join.
+    ctx.sim.setPlayerLevel(20, ctx.helper);
+    acceptHelper(ctx);
+  });
+
   it('rejects an incompatible heroic lockout both when applying and after acceptance', () => {
     const ctx = setup(true);
     const { sim, leader, helper, listing, claim } = ctx;

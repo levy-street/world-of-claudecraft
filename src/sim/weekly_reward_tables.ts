@@ -7,8 +7,10 @@ import {
   NYTHRAXIS_RELOCATED_TRINKET_IDS,
 } from './content/nythraxis_loot';
 import { DUNGEONS, ITEMS, MOBS } from './data';
+import { finalBossIdFor } from './instances/difficulty';
 import { RAID_MIN_PLAYERS } from './item_level';
 import { heroicLootItemId } from './loot/heroic_item';
+import { PER_BOSS_LOCKOUT_RAIDS } from './raid_boss_lockout_id';
 import type { PlayerMeta } from './sim';
 import type { PlayerClass } from './types';
 import { weeklyLootSpecFitsItem } from './weekly_loot_spec';
@@ -18,11 +20,24 @@ import type { WeeklyChoice, WeeklyPoolId, WeeklyVaultBatch } from './weekly_rewa
 /** Highest recorded clear: 1 normal, 2 heroic (also unlocks normal loot). */
 export type WeeklyBossUnlocks = Record<string, number>;
 
+/** The final boss whose clear a dungeon's weekly bookkeeping reads: its heroic
+ *  tuning row's, else a per-boss raid's finale (the Smith's Heart, which has no
+ *  tuning row: its fights own their Heroic numbers). Undefined for an instance
+ *  the vault does not track. */
+export function weeklyFinalBossOf(dungeonId: string): string | undefined {
+  if (HEROIC_DUNGEON_TUNING[dungeonId]) return finalBossIdFor(dungeonId);
+  return PER_BOSS_LOCKOUT_RAIDS.has(dungeonId) ? finalBossIdFor(dungeonId) : undefined;
+}
+
 // The finder owns the authored encounter list, including named mid-bosses that
 // intentionally lack boss:true. Match their actual room, including Varkhul's room.
+// A raid that locks per boss (the Smith's Heart) has no tuning row but one
+// table per boss all the same, each its own per-boss shelf; it reads the
+// RELEASED finder rows, so its tables appear the day the raid opens (and offer
+// a boss's shelf only once that boss has loot: an empty table is skipped).
 export const WEEKLY_BOSS_TABLES = Object.freeze(
   Object.values(DUNGEONS).flatMap((dungeon) => {
-    if (!HEROIC_DUNGEON_TUNING[dungeon.id]) return [];
+    if (weeklyFinalBossOf(dungeon.id) === undefined) return [];
     const encounters = new Set(
       FINDER_ACTIVITIES.filter((activity) => activity.kind !== 'solo').flatMap((activity) =>
         activity.encounters.map((encounter) => encounter.mobId),
@@ -101,7 +116,7 @@ export function weeklyBossTable(id: unknown) {
 export function historicalWeeklyBossUnlocks(meta: PlayerMeta): WeeklyBossUnlocks {
   const unlocks: WeeklyBossUnlocks = {};
   for (const { bossId, dungeonId } of WEEKLY_BOSS_TABLES) {
-    if (HEROIC_DUNGEON_TUNING[dungeonId].finalBossId !== bossId) continue;
+    if (weeklyFinalBossOf(dungeonId) !== bossId) continue;
     const clears = meta.deedStats.dungeonClears;
     const tier = clears[`${dungeonId}:heroic`] > 0 ? 2 : clears[dungeonId] > 0 ? 1 : 0;
     if (tier) unlocks[bossId] = tier;

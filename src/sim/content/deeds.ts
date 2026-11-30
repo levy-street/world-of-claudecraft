@@ -22,7 +22,9 @@ import { SMITH_HEART_DUNGEON, SMITH_HEART_PLAYABLE } from './smith_heart';
 import {
   SMITH_HEART_CLEAR_DEED,
   SMITH_HEART_FEAT_DEEDS,
+  SMITH_HEART_HEROIC_DEED,
   SMITH_HEART_META_DEED,
+  SMITH_HEART_TITLE_DEED,
 } from './smith_heart_rewards';
 
 // The current content era. Bumped ONLY by the maintainer at era boundaries;
@@ -4135,7 +4137,7 @@ export const DEEDS: Record<string, DeedDef> = {
   // HIDDEN while the raid is dev-gated (SMITH_HEART_DEEDS_HIDDEN): no player can earn them
   // yet, and a hidden deed is invisible until earned, stripped from the Guide and every
   // public surface, so none of them shows as unearnable. Flipping SMITH_HEART_PLAYABLE
-  // unhides all seven in the same change (tests/smith_heart_launch_guard.test.ts).
+  // unhides every one of them in the same change (tests/smith_heart_launch_guard.test.ts).
   // Each feat is granted by encounters/smith_heart/feats.ts at its boss's fall and pays
   // that encounter's weapon appearance (src/sim/smith_heart_feat_rewards.ts); the meta pays
   // the Quarryheart Charger. Cosmetic only, like every deed reward.
@@ -4209,6 +4211,35 @@ export const DEEDS: Record<string, DeedDef> = {
         SMITH_HEART_FEAT_DEEDS.masterless,
       ],
     },
+    hidden: SMITH_HEART_DEEDS_HIDDEN,
+  },
+  // The Heart's Heroic parity with the other raids (Nythraxis and the Crucible each pay a
+  // Heroic clear, the Crucible a flawless title): appended, hidden with the rest until the
+  // raid ships. The clear reads the final boss's Heroic clear record (deeds.ts
+  // FINAL_BOSS_DUNGEONS); the title is a perfection task (FLAWLESS_TASKS), and its title
+  // is what brings a Heart achievement to the Discord feed.
+  [SMITH_HEART_HEROIC_DEED]: {
+    id: SMITH_HEART_HEROIC_DEED,
+    name: 'Heroic: The Heart Stills',
+    desc: "Defeat Ashgrand in the Smith's Heart on Heroic difficulty.",
+    category: 'dungeon',
+    renown: 25,
+    trigger: {
+      kind: 'dungeonClears',
+      dungeonId: SMITH_HEART_DUNGEON,
+      difficulty: 'heroic',
+      count: 1,
+    },
+    hidden: SMITH_HEART_DEEDS_HIDDEN,
+  },
+  [SMITH_HEART_TITLE_DEED]: {
+    id: SMITH_HEART_TITLE_DEED,
+    name: 'Whole Upon the Anvil',
+    desc: "Defeat Ashgrand in the Smith's Heart on Heroic difficulty without a single raider dying.",
+    category: 'dungeon',
+    renown: 50,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'the Unshattered' },
     hidden: SMITH_HEART_DEEDS_HIDDEN,
   },
 };

@@ -183,7 +183,13 @@ describe('publishGroupDraft: the party roles follow the create', () => {
       [2, 'healer'],
       [99, 'dps'],
     ]);
-    expect(publishGroupDraft(world, 'hollow_crypt_normal', 'tank', new Set(), roles)).toBe(false);
+    // Below the activity's minLevel: refused before any command is sent. Above
+    // maxLevel is fine (a listing has no level cap), see the create test below.
+    (world.player as { level: number }).level = 5;
+    expect(publishGroupDraft(world, 'gravewyrm_sanctum_normal', 'tank', new Set(), roles)).toBe(
+      false,
+    );
+    (world.player as { level: number }).level = 20;
     expect(publishGroupDraft(world, 'gravewyrm_sanctum_normal', 'tank', new Set(), roles)).toBe(
       true,
     );
@@ -195,5 +201,12 @@ describe('publishGroupDraft: the party roles follow the create', () => {
     calls.length = 0;
     publishGroupDraft(world, 'gravewyrm_sanctum_normal', 'tank', new Set());
     expect(calls.map((c) => (c as unknown[])[0])).toEqual(['roles', 'create']);
+    // A level-20 leader may list the 7 to 10 crypt.
+    calls.length = 0;
+    expect(publishGroupDraft(world, 'hollow_crypt_normal', 'tank', new Set())).toBe(true);
+    expect(calls).toEqual([
+      ['roles', ['tank']],
+      ['create', 'hollow_crypt_normal'],
+    ]);
   });
 });

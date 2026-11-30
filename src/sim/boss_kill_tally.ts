@@ -5,9 +5,10 @@
 // (`bkills`) for the online mirror.
 //
 // WHAT COUNTS is content, never a rule in here: every encounter the Dungeon
-// Finder catalogue authors (content/dungeon_finder.ts, every activity kind:
-// five-player dungeons, the shipped raids, the solo crypt) plus the Smith's
-// Heart's own route (its council as ONE encounter of two bodies). A boss made
+// Finder catalogue authors (content/dungeon_finder.ts FINDER_ACTIVITY_CATALOGUE,
+// every activity kind: five-player dungeons, the raids, the solo crypt, the
+// Smith's Heart included before its launch, its council as ONE encounter of
+// two bodies). A boss made
 // of several bodies (the Mere Hydra's heads, the Hammer Council) is one kill,
 // counted when its LAST body falls while every other body lies dead in the
 // same claim, so a head that grows back or a council member that falls first
@@ -31,12 +32,7 @@
 // object until a count moves. Persisted inside the character save
 // (character_storage.ts), absent while empty, so an old save loads as no kills.
 
-import { FINDER_ACTIVITIES, finderEncounterBodyIds } from './content/dungeon_finder';
-import {
-  SMITH_HEART_COUNCIL,
-  SMITH_HEART_FINAL_BOSS,
-  SMITH_HEART_GUARDIANS,
-} from './content/smith_heart';
+import { FINDER_ACTIVITY_CATALOGUE, finderEncounterBodyIds } from './content/dungeon_finder';
 import { dungeonPlacedBossDead } from './instances/dungeon_gates';
 import { instanceLockoutMetas } from './instances/dungeons';
 import type { InstanceSlot, PlayerMeta } from './sim';
@@ -106,7 +102,10 @@ function buildEncounters(): ReadonlyMap<string, BossKillEncounter> {
     });
     for (const body of bodyIds) byBody.set(body, encounter);
   };
-  for (const activity of FINDER_ACTIVITIES) {
+  // The whole catalogue, launched or not: the Smith's Heart's rows stay out of
+  // the Finder until SMITH_HEART_PLAYABLE flips, but its per-boss lockout and
+  // its journal kills count every one of its encounters already.
+  for (const activity of FINDER_ACTIVITY_CATALOGUE) {
     for (const encounter of activity.encounters) {
       add(encounter.mobId, finderEncounterBodyIds(encounter));
     }
@@ -116,12 +115,6 @@ function buildEncounters(): ReadonlyMap<string, BossKillEncounter> {
   // Hollow Crypt's summoned finale. tests/boss_kill_tally.test.ts fails any
   // journal page with no tracked body, so a new page cannot read 0 forever.
   for (const mobId of JOURNAL_PAGE_BOSSES) add(mobId, [mobId]);
-  // The Smith's Heart is not in the Finder yet: its route, the council as one.
-  add(SMITH_HEART_COUNCIL[0], SMITH_HEART_COUNCIL);
-  add(SMITH_HEART_GUARDIANS.breath, [SMITH_HEART_GUARDIANS.breath]);
-  add(SMITH_HEART_GUARDIANS.quench, [SMITH_HEART_GUARDIANS.quench]);
-  add(SMITH_HEART_GUARDIANS.heat, [SMITH_HEART_GUARDIANS.heat]);
-  add(SMITH_HEART_FINAL_BOSS, [SMITH_HEART_FINAL_BOSS]);
   return byBody;
 }
 

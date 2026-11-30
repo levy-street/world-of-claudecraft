@@ -917,6 +917,7 @@ export const fr_CA: AdminTranslations = {
   "dungeon.drowned_temple": "Le Temple noyé",
   "dungeon.nythraxis_crypt": "Crypte abandonnée",
   "dungeon.nythraxis_boss_arena": "Arène de raid de Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Le Reliquaire effondré",
   "poi.eastbrook_vale.0": "Eastbrook",
   "poi.eastbrook_vale.1": "Piste des Loups",

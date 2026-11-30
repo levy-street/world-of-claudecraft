@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { FINDER_ACTIVITIES } from '../src/sim/content/dungeon_finder';
+import { FINDER_ACTIVITIES, FINDER_ACTIVITY_CATALOGUE } from '../src/sim/content/dungeon_finder';
 import { encounterGuideHtml } from '../src/ui/dungeon_encounter_guide';
 import { t } from '../src/ui/i18n';
 
@@ -26,6 +26,32 @@ describe('catalogue encounter guide', () => {
         }
       }
     }
+  });
+
+  it("resolves the Smith's Heart bosses to the raid's own journal page, heroic included", () => {
+    const heart = FINDER_ACTIVITY_CATALOGUE.filter((a) => a.dungeonId === 'smith_heart');
+    expect(heart).toHaveLength(2);
+    for (const activity of heart) {
+      for (const encounter of activity.encounters) {
+        const root = markup(encounter.mobId, [...encounter.mechanics], activity.difficulty);
+        expect(root.textContent, encounter.mobId).not.toMatch(
+          /hudChrome\.|bossJournal\.|\{[a-zA-Z]+\}/,
+        );
+        expect(root.textContent).not.toContain(t('hudChrome.finder.guideUnavailable'));
+        expect(root.querySelectorAll('.df-encounter-guide-phase').length).toBeGreaterThan(0);
+        expect(root.querySelectorAll('.df-encounter-guide-response').length).toBeGreaterThan(0);
+      }
+    }
+    // The council page (keyed on Hrothmar) and a Heroic-only mechanic.
+    expect(markup('heart_hammer_guardian').textContent).toContain(
+      t('bossJournal.smithHeart.council.overview'),
+    );
+    expect(markup('heart_breath_guardian').textContent).not.toContain(
+      t('bossJournal.smithHeart.breath.knotName'),
+    );
+    expect(markup('heart_breath_guardian', [], 'heroic').textContent).toContain(
+      t('bossJournal.smithHeart.breath.knotName'),
+    );
   });
 
   it('uses difficulty-specific raid phases and real numerical interpolation', () => {

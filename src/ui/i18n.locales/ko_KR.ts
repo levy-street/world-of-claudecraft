@@ -410,7 +410,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.heat.phaseThreeSummary': '생명력 {two}부터 끝까지.',
   'bossJournal.smithHeart.heat.cinderName': '구르는 잉걸불',
   'bossJournal.smithHeart.heat.cinderSummary':
-    '{every}초마다 거대한 잉걸불이 물가에 떨어져 {land}야드 안에 {lMin}~{lMax}의 피해를 주고, 초당 {speed}야드로 플레이어 한 명을 쫓습니다. 붙잡히면 그 플레이어는 죽고 {splash}야드 안의 모두가 {sMin}~{sMax}의 피해를 입습니다. 때릴 때마다 {knock}야드 밀려나며, 그 뒤 {crust}초 동안은 밀려나지 않습니다. 처치할 수 없습니다.',
+    '{every}초마다 거대한 불덩이가 물가에 떨어져 {land}야드 안에 {lMin}~{lMax}의 피해를 주고, 초당 {speed}야드로 플레이어 한 명을 쫓습니다. 붙잡히면 그 플레이어는 죽고 {splash}야드 안의 모두가 {sMin}~{sMax}의 피해를 입습니다. 때릴 때마다 {knock}야드 밀려나며, 그 뒤 {crust}초 동안은 밀려나지 않습니다. 처치할 수 없습니다.',
   'bossJournal.smithHeart.heat.cinderResponse':
     '쫓기는 플레이어가 끌고 다니는 동안, 지정된 플레이어들이 차례로 때려 밀어내세요.',
   'bossJournal.smithHeart.heat.lateSummary':
@@ -904,6 +904,11 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.yourRole': '내 역할',
   'hudChrome.finder.createQueueLocked': '공개하기 전에 매칭 대기열에서 나가세요.',
   'hudChrome.finder.noCreateActivities': '이 분류에는 참가 가능한 활동이 없습니다.',
+  'hudChrome.finder.levelMinimum': '레벨 {level} 이상 필요',
+  'hudChrome.finder.createOverLevelHint':
+    '이 활동의 레벨 범위(최대 {max})보다 레벨이 높습니다. 파티에서 레벨이 가장 높은 구성원보다 {gap}레벨 이상 낮은 적을 처치하면 파티의 누구도 경험치를 얻지 못합니다.',
+  'hudChrome.antiBoost.noKillXp':
+    '파티원 중 한 명이 이 적들보다 {levels}레벨 이상 높아서 여기서 처치해도 경험치를 얻지 못합니다.',
   'hudChrome.finder.showGuide': '공략 보기',
   'hudChrome.finder.hideGuide': '공략 숨기기',
   'hudChrome.finder.levelUnavailable': '참가 가능 레벨 범위 밖',
@@ -8569,6 +8574,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '장인의 불씨',
   'hudChrome.raidLockout.heroicName': '영웅: {name}',
   'hudChrome.raidLockout.heroicLocked': '영웅 난이도 {name}에 귀속되었습니다.',
+  'hudChrome.raidLockout.noDuel': '{name}에서는 결투할 수 없습니다.',
   'hudChrome.raidLockout.bossSavedNoLoot':
     '이번 주에 이미 이 우두머리를 처치했으므로 당신을 위한 전리품이 없습니다.',
   'hudChrome.raidLockout.bossNameHeroic': '{raid}: {boss} (영웅)',
@@ -14737,6 +14743,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lockoutWeekly': '각 우두머리 주간 귀속',
   'hudChrome.finder.lockoutNone': '귀속 없음',
   'hudChrome.finder.lockedFor': '약 {minutes}분 동안 귀속됨',
+  'hudChrome.finder.bossSaves': '이번 주 귀속된 우두머리: {saved}/{total}',
   'hudChrome.finder.attunement': '선행 퀘스트 필요: {quest}',
   'hudChrome.finder.heroicMarks': '영웅의 징표: 1인당 {count}개',
   'hudChrome.finder.entrance': '입구: {zone}',
@@ -14783,6 +14790,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.openListings': '공개 모집',
   'hudChrome.finder.boardEmpty': '지금은 모집이 없습니다. 직접 올려 보세요!',
   'hudChrome.finder.boardLeaderGate': '파티장만 모집 글을 올릴 수 있습니다.',
+  'hudChrome.finder.boardEmptyNoPublish': '지금은 모집이 없습니다.',
+  'hudChrome.finder.createGateExists': '파티가 이미 모집 글을 올렸습니다.',
+  'hudChrome.finder.createGateExistsHint': '다른 모집 글을 올리려면 지금 모집을 마감하세요.',
+  'hudChrome.finder.createGateLevel': '파티를 만들려면 레벨 {level}에 도달하세요.',
+  'hudChrome.finder.createGateNoLevel': '레벨에 맞는 파티 활동이 없습니다.',
+  'hudChrome.finder.createGateFull': '파티 인원이 레벨에 맞는 모든 활동의 정원을 이미 채웠습니다.',
+  'hudChrome.finder.createGateRaidLevel': '공격대는 레벨 {level}에 열립니다.',
   'hudChrome.finder.publishListing': '모집 등록',
   'hudChrome.finder.activity': '콘텐츠',
   'hudChrome.finder.publish': '등록',
@@ -14939,6 +14953,62 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.mech.shared_pyre': '공유 화장단(집결 원, 피해 분담)',
   'hudChrome.finder.mech.anvils_decree': '모루의 칙령(공격대 전체 망치 강타 세 번, 치유로 버티기)',
   'hudChrome.finder.mech.masters_assembly': '장인의 조립(대장간 광선 막기, 막는 사람 교대)',
+  'hudChrome.finder.mech.heart_mountains_wrath':
+    '산의 분노(시전자 반대편, 기둥 뒤의 그림자에 숨기)',
+  'hudChrome.finder.mech.heart_wake_the_stone':
+    '돌 깨우기(다음 분노에 필요한 시전은 허용하고 나머지는 차단)',
+  'hudChrome.finder.mech.heart_mountains_rush':
+    '산의 돌진(표식 대상: 저주받은 기둥을 자신과 흐로스마르 사이에 두기)',
+  'hudChrome.finder.mech.heart_hammers_weight': '망치의 무게(적중하자마자 방어 전담 교체)',
+  'hudChrome.finder.mech.heart_song_of_the_seam': '광맥의 노래(매번 차단하기)',
+  'hudChrome.finder.mech.heart_grieving_fury':
+    '비탄의 분노(둘의 생명력을 함께 낮추고 가까운 간격으로 처치)',
+  'hudChrome.finder.mech.heart_bellows_wind':
+    '풀무 바람(바람을 거슬러 걷고, 가장자리 근처에서 멈추지 않기)',
+  'hudChrome.finder.mech.heart_circle_of_calm':
+    '고요의 원(대장 테살리의 원이 안에 있는 플레이어를 붙잡아 줌)',
+  'hudChrome.finder.mech.heart_indrawn_breath': '들이쉬는 숨(입에서 곧장 멀어지는 방향으로 걷기)',
+  'hudChrome.finder.mech.heart_summit_roar':
+    '정상의 포효(가까이 서 있다가 돌풍 속으로 걸어 돌아가기)',
+  'hudChrome.finder.mech.heart_bellows_blow': '풀무 강타(중첩되는 방어 전담 교체 밀쳐내기)',
+  'hudChrome.finder.mech.heart_islands_of_the_wind':
+    '바람의 섬(생명력 절반에서 섬을 정리하고 고요석 두 개를 잠재우기)',
+  'hudChrome.finder.mech.heart_thunders_cradle':
+    '천둥의 요람(들어 올려진 플레이어의 금색 원 아래에 모이기)',
+  'hudChrome.finder.mech.heart_knotted_gale':
+    '얽힌 질풍(영웅 전용, 집어 들어 가장 가까운 가장자리 밖으로 던지기)',
+  'hudChrome.finder.mech.heart_quenching_cold':
+    '담금질의 냉기(세 명 이상씩 무리를 짓고 계속 움직이기)',
+  'hudChrome.finder.mech.heart_encased_in_rime': '서리에 갇힘(냉기 막대가 가득 차지 않게 하기)',
+  'hudChrome.finder.mech.heart_groaning_ice': '신음하는 얼음(얼음에 금이 가기 전에 무리를 옮기기)',
+  'hudChrome.finder.mech.heart_living_rime': '살아 있는 서리(치유 담당이 껍질부터 깨뜨리기)',
+  'hudChrome.finder.mech.heart_tempering_strike': '담금질 일격(중첩되는 방어 전담 교체 약화)',
+  'hudChrome.finder.mech.heart_crossing_blade':
+    '교차하는 칼날(표식 대상: 선을 공격대에서 멀리 유도하기)',
+  'hudChrome.finder.mech.heart_wheel_of_the_hearth':
+    '화로의 바퀴(어두운 조각에 서 있다가 불이 꺼지면 건너가기)',
+  'hudChrome.finder.mech.heart_basalt_fist':
+    '현무암 주먹(표식 대상: 그 자리를 떠나 줄기 사이의 틈에 서기)',
+  'hudChrome.finder.mech.heart_cinder_grip': '잿불 손아귀(중첩되는 방어 전담 교체 약화)',
+  'hudChrome.finder.mech.heart_overflows':
+    '샘의 넘침(용암 파도의 빛나는 틈으로 걸어가고 샘의 자식을 막기)',
+  'hudChrome.finder.mech.heart_hearthseeds':
+    '화로 씨앗(공격대에서 떨어진 곳에 함께 떨어뜨린 뒤 달아나기)',
+  'hudChrome.finder.mech.heart_rolling_cinder':
+    '구르는 잉걸불(쫓기는 플레이어가 끌고 다니고 다른 이들이 때려 밀어내기)',
+  'hudChrome.finder.mech.heart_live_coal':
+    '살아있는 숯불(영웅 전용, 치유 담당이 흡수량을 깎고 지닌 자는 서로 떨어지기)',
+  'hudChrome.finder.mech.heart_four_quarters': '네 구역(애시그랜드는 서 있는 구역의 힘을 끌어옴)',
+  'hudChrome.finder.mech.heart_overload': '과부하(방어 담당이 차례로 구역을 돌며 끌고 다니기)',
+  'hudChrome.finder.mech.heart_elemental_strike': '원소 일격(중첩되는 방어 전담 교체 약화)',
+  'hudChrome.finder.mech.heart_weight_of_the_anvil':
+    '모루의 무게(공격대 전체가 표식 대상에게 모이기)',
+  'hudChrome.finder.mech.heart_opposing_elements':
+    '대립하는 원소(반대 짝과 만나기: 화염과 얼음, 대지와 번개)',
+  'hudChrome.finder.mech.heart_call_of_the_quarters':
+    '네 구역의 부름(정신 집중이 끝나기 전에 파편을 모두 처치)',
+  'hudChrome.finder.mech.heart_forge_fury':
+    '용광로의 분노(영웅 전용, 강제 격노: 제때 우두머리를 쓰러뜨리기)',
 
   'hudChrome.steam.link': 'Steam 연동',
   'hudChrome.steam.unlink': 'Steam 연동 해제',
@@ -26995,6 +27065,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureJournal.expandInstance': '{instance}의 우두머리 보기',
   'hudChrome.adventureJournal.collapseInstance': '{instance}의 우두머리 숨기기',
   'hudChrome.adventureJournal.bossProgress': '처치 {defeated}/{total}',
+  'hudChrome.adventureJournal.dungeonsCleared': '클리어 {cleared}/{total}',
+  'hudChrome.adventureJournal.cardCleared': '클리어함',
+  'hudChrome.adventureJournal.cardBossesPlural.one': '우두머리 {count}명',
+  'hudChrome.adventureJournal.cardBossesPlural.other': '우두머리 {count}명',
   'hudChrome.adventureJournal.youAreHere': '현재 위치',
   'hudChrome.adventureJournal.inCombat': '전투 중',
   'hudChrome.adventureJournal.kindRaid': '공격대',

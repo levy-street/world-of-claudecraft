@@ -41,6 +41,10 @@
 // claim-player order. Every visible state rides existing entity fields
 // (final_ids.ts says which): no wire or IWorld change.
 
+import {
+  beginSpiritBombRaidPull,
+  resetSpiritBombRaidPull,
+} from '../../combat/priest/spirit_bomb_raid';
 import { HEART_ROOM, HEART_TERRACE } from '../../content/smith_heart_layout';
 import { HEART_QUARTER_ORDER } from '../../content/smith_heart_quarters';
 import type { InstanceSlot } from '../../sim';
@@ -462,6 +466,8 @@ function resetFinal(ctx: SimContext, inst: InstanceSlot, boss: Entity): void {
   restoreTierHealth(boss, boss.smithHeartFinal?.basePool);
   restoreTierSwing(boss, boss.smithHeartFinal?.baseSwing);
   boss.smithHeartFinal = undefined;
+  // The next attempt is a fresh pull for the Spirit Bomb guard.
+  resetSpiritBombRaidPull(boss);
   reHome(ctx, inst, boss);
 }
 
@@ -476,6 +482,9 @@ function finishFinal(ctx: SimContext, inst: InstanceSlot, boss: Entity, st: Fina
 }
 
 function beginFinal(ctx: SimContext, inst: InstanceSlot, boss: Entity): FinalFightState {
+  // A bank charged outside the fight is spent before any preloaded cast
+  // resolves (combat/priest/spirit_bomb_raid.ts).
+  beginSpiritBombRaidPull(ctx, boss);
   const st = freshState(finalDifficulty(inst));
   st.basePool = applyTierHealth(
     boss,

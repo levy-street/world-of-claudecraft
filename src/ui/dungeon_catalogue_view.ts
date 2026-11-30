@@ -29,6 +29,7 @@ export function delveCatalogueRows(
     eligible: level >= d.minLevel,
     blocked: level < d.minLevel ? 'level' : null,
     lockedMinutes: 0,
+    bossSaves: null,
     selected: selected === `delve:${d.id}`,
     portraitUrl: '',
   }));

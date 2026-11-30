@@ -13,6 +13,7 @@ import { instanceLockoutMetas } from './instances/dungeons';
 import { RAID_MIN_PLAYERS } from './item_level';
 import { grantFreshLoot } from './loot/fresh_quality_grant';
 import { heroicLootItemId } from './loot/heroic_item';
+import { bossLockoutId, PER_BOSS_LOCKOUT_RAIDS } from './raid_boss_lockout_id';
 import type { InstanceSlot, PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
 import type { NpcDef } from './types';
@@ -46,6 +47,7 @@ import {
   weeklyAvailableBossTables,
   weeklyBossBodies,
   weeklyBossTable,
+  weeklyFinalBossOf,
 } from './weekly_reward_tables';
 
 // Reserved singleton id (the 1_000_000_x band; see STATIC_WORLD_SERVICE_ENTITY_ID_MIN
@@ -434,9 +436,14 @@ export function recordWeeklyBossKill(
   if (recipients.length === 0 && !(bodies && boss.regrown === true)) return;
   const bossId = bodies?.bossId ?? boss.templateId;
   const dungeon = DUNGEONS[inst.dungeonId];
-  const tuning = HEROIC_DUNGEON_TUNING[inst.dungeonId];
+  const finalBossId = weeklyFinalBossOf(inst.dungeonId);
   const table = weeklyBossTable(bossId);
-  if (!dungeon || !tuning || table?.dungeonId !== inst.dungeonId) return;
+  if (!dungeon || finalBossId === undefined || table?.dungeonId !== inst.dungeonId) return;
+  // A per-boss raid (the Smith's Heart) unlocks a boss's shelf only for the
+  // raiders not saved to it this week (the lock is stamped after this read,
+  // instances/raid_boss_lockout.ts), and credits its raid row per boss there.
+  const perBoss = PER_BOSS_LOCKOUT_RAIDS.has(inst.dungeonId);
+  const savedLock = perBoss ? bossLockoutId(inst.dungeonId, bossId, inst.difficulty) : null;
   if (bodies && !bodies.bodyIds.every((bodyId) => dungeonPlacedBossDead(ctx, inst, bodyId))) return;
   const raid = (dungeon.suggestedPlayers ?? 0) >= RAID_MIN_PLAYERS;
   const eligible = new Map(recipients.map((meta) => [meta.entityId, meta]));
@@ -444,11 +451,13 @@ export function recordWeeklyBossKill(
   for (const meta of eligible.values()) {
     if (meta.leaving || (!recipients.includes(meta) && !inst.enteredBy.has(meta.entityId)))
       continue;
+    if (savedLock !== null && (meta.raidLockouts.get(savedLock) ?? 0) > ctx.lockoutNowMs())
+      continue;
     const state = stateFor(ctx, meta);
     const tier = inst.difficulty === 'heroic' ? 2 : 1;
     state.bossUnlocks![bossId] = Math.max(state.bossUnlocks![bossId] ?? 0, tier);
     state.weeklyBossUnlocks![bossId] = Math.max(state.weeklyBossUnlocks![bossId] ?? 0, tier);
-    if (tuning.finalBossId !== bossId) continue;
+    if (perBoss || finalBossId !== bossId) continue;
     if (raid) {
       const i = WEEKLY_RAID_BOSSES.indexOf(bossId);
       if (i >= 0) {

@@ -463,6 +463,9 @@ const UI_PURE_CORES = [
   'src/ui/hud/battleground/battleground_proposal_view.ts',
   'src/ui/raid_boss_guide_view.ts',
   'src/ui/boss_journal/journal_view.ts',
+  // What a journal mechanic reads differently on Heroic: the tier mark and the
+  // values the Heroic tab lights, decided on the formatted text.
+  'src/ui/boss_journal/journal_heroic_diff_view.ts',
   // The Adventure Journal's navigation and loot models (hud/journal/).
   'src/ui/hud/journal/journal_nav_view.ts',
   'src/ui/hud/journal/journal_loot_view.ts',
@@ -475,6 +478,8 @@ const UI_PURE_CORES = [
   // The boss search's matcher and the Loot tab's class/spec filter.
   'src/ui/hud/journal/journal_search_view.ts',
   'src/ui/hud/journal/journal_loot_filter_view.ts',
+  // The list's instance cards: size, level, art, progress, the cleared count.
+  'src/ui/hud/journal/journal_sidebar_view.ts',
   'src/ui/raid_lockout_view.ts',
   'src/ui/restart_strip_core.ts',
   'src/ui/playtime_view.ts',
@@ -749,6 +754,9 @@ const UI_PURE_CORES = [
   'src/ui/pvp_hostile_core.ts',
   'src/ui/pvp_risk_core.ts',
   'src/ui/dungeon_finder_view.ts',
+  // Why the Groups board cannot offer Create Group, and the create form's
+  // level-locked rows.
+  'src/ui/dungeon_finder_create_gate_core.ts',
   'src/ui/dungeon_catalogue_view.ts',
   'src/ui/dungeon_loot_preview_view.ts',
   'src/ui/hud/expeditions/expedition_view.ts',

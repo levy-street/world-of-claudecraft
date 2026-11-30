@@ -13,6 +13,8 @@
 //   corpse whose every participant is saved rolls nothing at all), and boss
 //   companion rolls skip them the same way. The corpse then keeps them off
 //   whatever it holds (Entity.bossLootLock, loot/boss_loot_lock.ts).
+// - The Heroic finale (the final boss on Heroic) pays its Heroic Marks and
+//   Wyrmfall Cores to the unsaved raiders only (raid_boss_finale.ts).
 // - The Weekly Vault's raid row (one raid clear of the kill's difficulty,
 //   weekly_rewards.ts recordWeeklyRaidClear, never the dungeon row) and the
 //   weekly raid quest (wk_raid) count the kill only for a raider it found
@@ -32,7 +34,10 @@
 // judge the pre-kill locks, and it pays its own vault and quest credit before
 // it stamps; a council's lock lands with its LAST body
 // (boss_kill_tally.ts completedBossEncounter), while every body's corpse is
-// gated. Draws NO rng; reads only the host lockout clock.
+// gated. Draws NO rng of its own and reads only the host lockout clock; the
+// Heroic finale it settles (raid_boss_finale.ts) draws ONE int, the Wyrmfall
+// Cores' count, on a credited Heroic final-boss kill with an unsaved raider,
+// after every loot and companion roll of the death.
 
 import {
   BOSS_KILL_ENCOUNTERS,
@@ -47,6 +52,8 @@ import type { Entity } from '../types';
 import { onRaidBossKilledForWeeklyQuests } from '../weekly_quests';
 import { recordWeeklyRaidClear } from '../weekly_rewards';
 import { instanceLockoutMetas } from './dungeons';
+import { payPerBossRaidHeroicFinale } from './raid_boss_finale';
+import { durableMemberKey } from './raid_return';
 
 /** The lock a dying body of a per-boss raid is judged on. */
 export interface BossLockout {
@@ -113,6 +120,9 @@ export function settleBossLockoutDeath(
   const tier = inst.difficulty === 'heroic' ? 2 : 1;
   for (const meta of paid) recordWeeklyRaidClear(ctx, meta, tier);
   onRaidBossKilledForWeeklyQuests(ctx, paid);
+  // The Heroic finale's Marks and Wyrmfall Cores (raid_boss_finale.ts), to the
+  // unsaved only, judged before the stamp below.
+  payPerBossRaidHeroicFinale(ctx, inst, encounter.mobId, struck.values(), fresh, recipients);
   for (const meta of credited) {
     if (fresh.has(meta.entityId)) continue;
     ctx.notice(
@@ -125,6 +135,12 @@ export function settleBossLockoutDeath(
   // every kill they help with).
   const until = ctx.weeklyRaidResetMs(ctx.lockoutNowMs());
   for (const meta of struck.values()) {
-    if (fresh.has(meta.entityId)) meta.raidLockouts.set(lock.lockId, until);
+    if (!fresh.has(meta.entityId)) continue;
+    meta.raidLockouts.set(lock.lockId, until);
+    // The raid return route's ledger (raid_return.ts): a raider this kill saves
+    // who walked through the door may find the way back to this run once it is
+    // cleared, after leaving the group (a parked alt never entered: no key).
+    if (inst.enteredBy.has(meta.entityId))
+      inst.raidReturnKeys.add(durableMemberKey(ctx, meta.entityId));
   }
 }

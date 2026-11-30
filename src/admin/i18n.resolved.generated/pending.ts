@@ -10,25 +10,55 @@
 // and `pretest`). Reproducibility is checked by tests/i18n_admin_catalog.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "dungeon.smith_heart"
+  ],
+  "es_ES": [
+    "dungeon.smith_heart"
+  ],
+  "fr_FR": [
+    "dungeon.smith_heart"
+  ],
+  "fr_CA": [
+    "dungeon.smith_heart"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "dungeon.smith_heart"
+  ],
+  "de_DE": [
+    "dungeon.smith_heart"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "dungeon.smith_heart"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "dungeon.smith_heart"
+  ],
+  "nl_NL": [
+    "dungeon.smith_heart"
+  ],
+  "pl_PL": [
+    "dungeon.smith_heart"
+  ],
+  "id_ID": [
+    "dungeon.smith_heart"
+  ],
+  "tr_TR": [
+    "dungeon.smith_heart"
+  ],
+  "sv_SE": [
+    "dungeon.smith_heart"
+  ],
+  "vi_VN": [
+    "dungeon.smith_heart"
+  ],
+  "da_DK": [
+    "dungeon.smith_heart"
+  ]
 };

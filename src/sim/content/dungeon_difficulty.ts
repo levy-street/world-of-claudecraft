@@ -60,6 +60,104 @@ export interface HeroicDungeonTuning {
 
 export type HeroicMobTuning = Omit<HeroicDungeonTuning, 'finalBossId' | 'marksPerParticipant'>;
 
+// Heroic-claimable instances that carry NO generic heroic record: every
+// fight there owns its own Heroic numbers (the Smith's Heart: each
+// encounter's difficulty row, encounters/smith_heart/tier_health.ts and
+// tier_swing.ts), so the level-22 template transform and the multipliers
+// above would scale it twice. A Heroic selection claims Heroic here and only
+// its trash changes at spawn (SELF_TUNED_HEROIC_TRASH_TUNING below). Its Heroic pay settles per boss
+// (instances/raid_boss_lockout.ts over PER_BOSS_RAID_HEROIC_FINALES below),
+// never through HEROIC_DUNGEON_TUNING. The literal is
+// SMITH_HEART_DUNGEON (pinned by tests/smith_heart_heroic.test.ts): content
+// files stay leaves, and the raid opts in here by name.
+export const SELF_TUNED_HEROIC_DUNGEON_IDS: readonly string[] = ['smith_heart'];
+
+/** A self-tuned raid's Heroic TRASH step: the spawn-list mobs no fight owns. */
+export interface SelfTunedHeroicTrashTuning {
+  /** Health pool (hpBase and hpPerLevel) against the template's. */
+  healthMultiplier: number;
+  /** Melee (dmgBase and dmgPerLevel, so the swing cleave, a share of the
+   *  swing, follows) and every trash-kit mechanic (mechanicDamageMult). */
+  damageMultiplier: number;
+  /** The trash templates it reaches, by id. Every other template the raid
+   *  spawns (a boss body, an encounter's add) owns its tier numbers and
+   *  spawns as authored. */
+  mobs: readonly string[];
+  /** Named trash that keeps its authored move speed on Heroic (exempt from
+   *  the heroic move-speed floor): a template whose run clip cannot stretch
+   *  to the floor's pace without sliding its feet. */
+  keepAuthoredSpeed?: readonly string[];
+}
+
+// The Smith's Heart's Heroic trash (the owner's call of 2026-11-29: Heroic
+// trash is harder than Normal's; it spawned as authored on both tiers).
+// No generic transform (it would double-scale the bosses and the fights'
+// adds): only the eight trash templates of the spawn list, never a boss body
+// (the Hammer Council's two, the three guardians, the final boss) and never a
+// fight's add (the isles' adds, the Hearth's Wellspawn, Wellkeepers,
+// Seedflames and Rolling Cinder, the Splinters: none of them is in the spawn
+// list). Health is the raid's own boss step, Heroic row over Normal row
+// (encounters/smith_heart/*_ids.ts), never a number of its own; damage is the
+// owner's decision:
+// - health 1.29: the mean of the five `healthMult` ratios, Breath 1.09,
+//   Council 1.18, Heat 1.47, Quench 1.18, final 1.525 (6.445 / 5 = 1.289);
+// - damage 1.29: the owner's decision of 2026-11-29, Heroic trash must HIT
+//   harder, not only last longer, so the damage step equals the health step.
+//   It reaches the melee swing (dmgBase and dmgPerLevel, the swing cleave
+//   follows) and the callers' bolts (mechanicDamageMult), so a caller's bolt
+//   keeps pace with the swing it lands between. (The bosses' own swing step
+//   reads lower, the mean `swingMult` ratio of Breath, Heat and Quench about
+//   1.03, but the trash no longer follows it);
+// - the heroic move-speed floor (instances/difficulty.ts heroicMoveSpeed,
+//   HEROIC_MIN_MOVE_SPEED) every heroic instance's mobs walk at: no kiting.
+//   One exemption, the owner's decision of 2026-11-29 (keepAuthoredSpeed):
+//   the Hammer Vein Warder keeps its authored 4.2 on Heroic. It is meant to
+//   be the slow stone, and its run clip only stretches to about 5 yd/s, so
+//   the floor's 8 would slide its feet. Every other Heart trash template
+//   keeps the floor.
+// Level and armor stay the template's (no boss row moves either). Pinned by
+// tests/smith_heart_heroic_trash.test.ts.
+export const SELF_TUNED_HEROIC_TRASH_TUNING: Readonly<Record<string, SelfTunedHeroicTrashTuning>> =
+  {
+    smith_heart: {
+      healthMultiplier: 1.29,
+      damageMultiplier: 1.29,
+      mobs: [
+        'heart_hammer_warder',
+        'heart_ring_warder',
+        'heart_breath_warder',
+        'heart_breath_caller',
+        'heart_quench_warder',
+        'heart_quench_caller',
+        'heart_heat_warder',
+        'heart_heat_caller',
+      ],
+      keepAuthoredSpeed: ['heart_hammer_warder'],
+    },
+  };
+
+/** The Heroic finale of a raid that locks per boss: its last boss and the
+ *  Heroic Marks it pays each unsaved participant. */
+export interface PerBossRaidHeroicFinale {
+  finalBossId: string;
+  marksPerParticipant: number;
+}
+
+// The Heroic finale pay of a per-boss raid (raid_boss_lockout_id.ts
+// PER_BOSS_LOCKOUT_RAIDS), which has no HEROIC_DUNGEON_TUNING row to carry it.
+// Paid by instances/raid_boss_finale.ts on the final boss's Heroic kill to the
+// raiders its per-boss Heroic lock found unsaved (the weekly lock is the income
+// gate, as the room lock is for the other raids), with the shipped raids' own
+// numbers: the 3 Heroic Marks every raid boss room pays (nythraxis_boss_arena,
+// ignivar_raid_arena, ignivar_inner_crucible above) and the Wyrmfall Cores of
+// a heroic final (professions/masterwrought_materials.ts). The finale gold is
+// the final boss's own LootEntry.heroicCopper (NYTHRAXIS_HEROIC_COPPER).
+// Keyed by the raid id literal (SMITH_HEART_DUNGEON / SMITH_HEART_FINAL_BOSS,
+// pinned by tests/smith_heart_heroic.test.ts).
+export const PER_BOSS_RAID_HEROIC_FINALES: Readonly<Record<string, PerBossRaidHeroicFinale>> = {
+  smith_heart: { finalBossId: 'heart_masterless_strength', marksPerParticipant: 3 },
+};
+
 // Tuning model (heroic pack budget, 2026-10-08): every heroic mob is pinned
 // to LEVEL 22 (two above the level-20 player cap) on the economy retune's
 // DOUBLED health. Damage is priced per PULL. The five-mans' trash comes in

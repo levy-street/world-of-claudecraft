@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { HEROIC_DUNGEON_TUNING } from '../src/sim/content/dungeon_difficulty';
+import {
+  HEROIC_DUNGEON_TUNING,
+  PER_BOSS_RAID_HEROIC_FINALES,
+} from '../src/sim/content/dungeon_difficulty';
 import { HEROIC_BOSS_LOOT } from '../src/sim/content/heroic_loot';
 import { MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
@@ -132,10 +135,28 @@ describe('heroic finale gold policy', () => {
     expect(Object.keys(NORMAL_FINALE_COPPER).sort()).toEqual(tunings.map((t) => t.id).sort());
   });
 
+  it("a per-boss raid finale (the Smith's Heart) pays the shared raid bases", () => {
+    const finales = Object.entries(PER_BOSS_RAID_HEROIC_FINALES);
+    expect(finales.length).toBeGreaterThanOrEqual(1);
+    for (const [raidId, finale] of finales) {
+      const money = copperEntries(MOBS[finale.finalBossId].loot);
+      expect(money, raidId).toHaveLength(1);
+      expect(money[0].chance, raidId).toBe(1);
+      expect(money[0].copper, raidId).toBe(150000);
+      expect(money[0].heroicCopper, raidId).toBe(RAID_HEROIC_COPPER);
+      for (let seed = 1; seed <= 3; seed++) {
+        const { copper } = rollWithClaim(MOBS[finale.finalBossId], true, seed * 101);
+        expect(copper, `${raidId} seed ${seed}`).toBeGreaterThanOrEqual(RAID_ROLL_MIN);
+        expect(copper, `${raidId} seed ${seed}`).toBeLessThanOrEqual(RAID_ROLL_MAX);
+      }
+    }
+  });
+
   it('no mob outside the heroic finale set carries the heroic money base', () => {
-    const finaleBossIds = new Set(
-      Object.values(HEROIC_DUNGEON_TUNING).map((tuning) => tuning.finalBossId),
-    );
+    const finaleBossIds = new Set([
+      ...Object.values(HEROIC_DUNGEON_TUNING).map((tuning) => tuning.finalBossId),
+      ...Object.values(PER_BOSS_RAID_HEROIC_FINALES).map((finale) => finale.finalBossId),
+    ]);
     const carriers = Object.values(MOBS)
       .filter((mob) => (mob.loot ?? []).some((entry) => entry.heroicCopper !== undefined))
       .map((mob) => mob.id)

@@ -73,7 +73,6 @@ import {
   headHtml,
   mechanicTooltipHtml,
   mobileTopHtml,
-  navHtml,
   overviewHtml,
   pageName,
   SECTION_TAB_ACTIVE,
@@ -81,9 +80,16 @@ import {
   tabBarHtml,
 } from './journal_page_html';
 import { progressHtml, savedChipHtml } from './journal_progress_html';
-import { journalPageProgress, journalSavedPages } from './journal_progress_view';
+import { journalPageProgress } from './journal_progress_view';
 import { JournalSearchController } from './journal_search_controller';
 import { journalSearchPages } from './journal_search_html';
+import { journalSidebarHtml } from './journal_sidebar_html';
+import {
+  buildJournalSidebar,
+  JOURNAL_DUNGEON_GROUP,
+  type JournalSidebar,
+  journalSavedPagesFor,
+} from './journal_sidebar_view';
 
 export interface AdventureJournalDeps
   extends Pick<PainterHostPresentation, 'itemIcon' | 'itemTooltip' | 'attachTooltip'> {
@@ -283,9 +289,11 @@ export class AdventureJournalWindow {
     if (tier) this.tier = tier;
     this.tier = journalClampTier(instance, this.tier);
     // An accordion: landing on a page opens its instance and folds the rest,
-    // so the selected boss is always in view in the list.
+    // so the selected boss is always in view in the list (a dungeon's page
+    // opens the folded Dungeons group too).
     if (changed) this.expanded.clear();
     this.expanded.add(instance.id);
+    if (instance.kind === 'dungeon') this.expanded.add(JOURNAL_DUNGEON_GROUP);
     if (changed) {
       this.expandedMechanic = null;
       this.closedPhases.clear();
@@ -383,9 +391,7 @@ export class AdventureJournalWindow {
       if (row.msRemaining > 0) soonest = Math.min(soonest, row.msRemaining);
     this.lockoutLapseAtMs = nowMs + soonest;
     const visible = this.visible();
-    const savedPages = new Map(
-      visible.map((entry) => [entry.id, journalSavedPages(entry, this.tier, lockouts)]),
-    );
+    const savedPages = journalSavedPagesFor(visible, this.tier, lockouts);
     const groups = buildJournalNav(
       visible,
       selection,
@@ -394,6 +400,12 @@ export class AdventureJournalWindow {
       currentId,
       savedPages,
     );
+    const sidebar = buildJournalSidebar(
+      groups,
+      world.bossKills,
+      this.expanded.has(JOURNAL_DUNGEON_GROUP),
+    );
+    this.holdCardArt(sidebar);
     const personal = journalPageProgress(
       instance,
       selection.bossKey,
@@ -433,8 +445,8 @@ export class AdventureJournalWindow {
     root.innerHTML =
       frameCornersHtml() +
       headHtml(instance) +
-      `<div class="aj-shell${this.navOpen ? ' aj-nav-open' : ''}">${navHtml(
-        groups,
+      `<div class="aj-shell${this.navOpen ? ' aj-nav-open' : ''}">${journalSidebarHtml(
+        sidebar,
         this.search.html(),
         this.search.searching,
       )}<section class="aj-page" tabindex="0" data-focus-key="journal" aria-labelledby="aj-boss-name">${mobileTopHtml(
@@ -478,6 +490,13 @@ export class AdventureJournalWindow {
       ]);
       this.search.restoreCaret(root);
     }
+  }
+
+  /** The list's card art and dungeon thumbnails, held decoded like the
+   *  banner pictures so a repaint never blanks a card. */
+  private holdCardArt(sidebar: JournalSidebar): void {
+    for (const thumb of sidebar.dungeons?.bar.thumbs ?? []) this.holdBackdrop(thumb.artUrl);
+    for (const entry of sidebar.raids?.cards ?? []) this.holdBackdrop(entry.meta.artUrl);
   }
 
   private holdBackdrop(url: string | null): string | null {
@@ -584,6 +603,11 @@ export class AdventureJournalWindow {
           : 'browse',
       );
     });
+    root
+      .querySelector<HTMLButtonElement>('[data-group="dungeon"]')
+      ?.addEventListener('click', () => {
+        this.toggleDungeons();
+      });
     for (const toggle of root.querySelectorAll<HTMLButtonElement>('[data-instance]')) {
       toggle.addEventListener('click', () => {
         const id = toggle.dataset.instance ?? '';
@@ -774,8 +798,16 @@ export class AdventureJournalWindow {
     this.render(keepFocus ? `difficulty:${value}` : undefined);
   }
 
+  /** Open or fold the Dungeons group (its bar's click, Right and Left). */
+  private toggleDungeons(): void {
+    if (this.expanded.has(JOURNAL_DUNGEON_GROUP)) this.expanded.delete(JOURNAL_DUNGEON_GROUP);
+    else this.expanded.add(JOURNAL_DUNGEON_GROUP);
+    this.render(JOURNAL_DUNGEON_GROUP);
+  }
+
   /** Arrow keys walk the list (Up/Down, Home/End); Right opens an instance or
-   *  steps into it, Left closes it or steps back out to it. */
+   *  the Dungeons group, or steps into it; Left closes it or steps back out to
+   *  it (a closed dungeon card steps out to the Dungeons bar). */
   private navKey(nav: HTMLElement, event: KeyboardEvent): void {
     const items = [...nav.querySelectorAll<HTMLElement>('[data-nav-item]')];
     const current = event.target instanceof HTMLElement ? event.target : null;
@@ -799,6 +831,12 @@ export class AdventureJournalWindow {
         move(items.length - 1);
         return;
       case 'ArrowRight': {
+        if (current?.dataset.group === 'dungeon') {
+          event.preventDefault();
+          if (!this.expanded.has(JOURNAL_DUNGEON_GROUP)) this.toggleDungeons();
+          else items[at + 1]?.focus();
+          return;
+        }
         const id = current?.dataset.instance;
         if (!id) return;
         event.preventDefault();
@@ -810,11 +848,19 @@ export class AdventureJournalWindow {
       }
       case 'ArrowLeft': {
         event.preventDefault();
+        if (current?.dataset.group === 'dungeon') {
+          if (this.expanded.has(JOURNAL_DUNGEON_GROUP)) this.toggleDungeons();
+          return;
+        }
         const own = current?.dataset.instance ?? current?.dataset.bossInstance;
         if (!own) return;
         if (current?.dataset.instance && this.expanded.has(own)) {
           this.expanded.delete(own);
           this.render(`instance:${own}`);
+          return;
+        }
+        if (current?.dataset.instance && current.dataset.instanceKind === 'dungeon') {
+          nav.querySelector<HTMLElement>('[data-group="dungeon"]')?.focus();
           return;
         }
         nav.querySelector<HTMLElement>(`[data-instance="${own}"]`)?.focus();

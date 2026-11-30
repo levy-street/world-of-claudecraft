@@ -5,13 +5,23 @@
 //     every deed it owns is HIDDEN (invisible until earned, so no player sees a
 //     deed they cannot earn; dev testers who earn one through /dev heart see it);
 //   - the change that flips the flag must bring its visible deeds, its real loot
-//     (a quest-only drop, the essence quest's remnant, is not loot) and its Guide
+//     (a quest-only drop, the essence quest's remnant, is not loot, and neither is
+//     the finale's money entry) and its Guide
 //     page in the same change, give the five raid weapon appearances their
-//     Reliquary rows and fill the essence coffer's Normal table, or this reds.
+//     Reliquary rows and fill the essence coffer's Normal table, or this reds;
+//   - its Dungeon Finder rows stay out of every offered surface until then,
+//     and the flip brings each finder encounter's prerendered portrait
+//     (scripts/render_finder_portraits.mjs, once the bodies are its own).
 
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEEDS } from '../src/sim/content/deeds';
-import { RELIQUARY_HORIZON_WEAPON_SKINS } from '../src/sim/content/reliquary';
+import { FINDER_ACTIVITIES, FINDER_ACTIVITY_CATALOGUE } from '../src/sim/content/dungeon_finder';
+import {
+  RELIQUARY_HORIZON_WEAPON_SKINS,
+  RELIQUARY_PAGES_BY_ID,
+  reliquaryRelicSource,
+} from '../src/sim/content/reliquary';
 import {
   SMITH_HEART_DUNGEON,
   SMITH_HEART_FINAL_BOSS,
@@ -43,10 +53,23 @@ describe("the Smith's Heart launch guard", () => {
   });
 
   it.runIf(!SMITH_HEART_PLAYABLE)(
-    'while dev-gated: hidden from the Guide, every deed hidden',
+    'while dev-gated: hidden from the Guide, every deed hidden, no finder row offered',
     () => {
       expect(DUNGEONS[SMITH_HEART_DUNGEON].guideVisible).toBe(false);
       for (const d of raidDeeds) expect(d.hidden, d.id).toBe(true);
+      expect(FINDER_ACTIVITIES.some((a) => a.dungeonId === SMITH_HEART_DUNGEON)).toBe(false);
+      expect(FINDER_ACTIVITY_CATALOGUE.some((a) => a.dungeonId === SMITH_HEART_DUNGEON)).toBe(true);
+      // No Reliquary surface names one of its hidden deeds, not even as a source hint.
+      const hidden = new Set(raidDeeds.map((d) => d.id));
+      for (const page of Object.values(RELIQUARY_PAGES_BY_ID)) {
+        for (const relic of page.relics) {
+          if (relic.kind === 'title') expect(hidden.has(relic.deedId), relic.deedId).toBe(false);
+          for (const hint of reliquaryRelicSource(page, relic) ?? []) {
+            if (hint.sourceKind === 'deed')
+              expect(hidden.has(hint.sourceId), `${page.id}: ${hint.sourceId}`).toBe(false);
+          }
+        }
+      }
     },
   );
 
@@ -55,11 +78,20 @@ describe("the Smith's Heart launch guard", () => {
     expect(raidDeeds.length).toBeGreaterThan(0);
     for (const d of raidDeeds) expect(d.hidden, d.id).not.toBe(true);
     for (const id of bosses) {
-      const realLoot = (SMITH_HEART_MOBS[id].loot ?? []).filter((l) => !l.questId);
+      // An item a player can win: the quest-only remnant and the finale's
+      // copper entry never count.
+      const realLoot = (SMITH_HEART_MOBS[id].loot ?? []).filter(
+        (l) => l.itemId !== undefined && !l.questId,
+      );
       expect(realLoot.length, id).toBeGreaterThan(0);
     }
     // The essence quest's weekly coffer must have something to give.
     expect(SMITH_HEART_NORMAL_LOOT_ITEM_IDS.length).toBeGreaterThan(0);
+    // The finder offers the raid, each encounter with its prerendered portrait.
+    const rows = FINDER_ACTIVITIES.filter((a) => a.dungeonId === SMITH_HEART_DUNGEON);
+    expect(rows.length).toBe(2);
+    for (const e of rows[0].encounters)
+      expect(existsSync(`public/ui/dungeons/${e.mobId}.webp`), e.mobId).toBe(true);
     for (const skin of Object.values(SMITHS_HEART_WEAPON_SKINS))
       expect(RELIQUARY_HORIZON_WEAPON_SKINS as readonly string[], skin).toContain(skin);
   });

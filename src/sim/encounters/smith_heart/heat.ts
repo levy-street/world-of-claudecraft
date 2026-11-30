@@ -49,6 +49,10 @@
 // entity fields (heat_ids.ts says which), so the online client mirrors the
 // whole fight with no wire or IWorld change.
 
+import {
+  beginSpiritBombRaidPull,
+  resetSpiritBombRaidPull,
+} from '../../combat/priest/spirit_bomb_raid';
 import { HEARTH_WELL } from '../../content/smith_heart_layout';
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
@@ -558,6 +562,8 @@ function resetHeat(ctx: SimContext, inst: InstanceSlot, boss: Entity): void {
   restoreTierHealth(boss, boss.smithHeartHeat?.basePool);
   restoreTierSwing(boss, boss.smithHeartHeat?.baseSwing);
   boss.smithHeartHeat = undefined;
+  // The next attempt is a fresh pull for the Spirit Bomb guard.
+  resetSpiritBombRaidPull(boss);
   // It stands as it stood before the pull, facing the Hearth's door (it
   // never walks home, so nothing else turns it back: Jose's playtest of
   // 2026-11-24 found it staring at the side the last tank held).
@@ -577,6 +583,9 @@ function finishHeat(ctx: SimContext, inst: InstanceSlot, boss: Entity, st: HeatF
 
 /** The pull: one state for the fight. */
 function beginHeat(ctx: SimContext, inst: InstanceSlot, boss: Entity): HeatFightState {
+  // A bank charged outside the fight is spent before any preloaded cast
+  // resolves (combat/priest/spirit_bomb_raid.ts).
+  beginSpiritBombRaidPull(ctx, boss);
   const st = freshState(heatDifficulty(inst));
   st.basePool = applyTierHealth(
     boss,

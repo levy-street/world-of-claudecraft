@@ -248,14 +248,33 @@ export function awardWyrmfallCores(
   // awardHeroicMarks rule, and draws nothing.
   if (recipients.length === 0) return;
   const count = ctx.rng.int(WYRMFALL_BOSS_MIN, WYRMFALL_BOSS_MAX);
-  const sourceKey = `${inst.dungeonId}:${inst.difficulty}`;
   const presentIds = new Set(recipients.map((meta) => meta.entityId));
   const deliveryMetas = new Map<number, PlayerMeta>();
   for (const meta of instanceLockoutMetas(ctx, inst)) deliveryMetas.set(meta.entityId, meta);
   // A tap holder who left both party and instance before the kill remains in
   // the death snapshot and keeps their share (the marks precedent).
   for (const meta of recipients) deliveryMetas.set(meta.entityId, meta);
-  for (const meta of deliveryMetas.values()) {
+  deliverWyrmfallCores(ctx, inst, deliveryMetas.values(), presentIds, count);
+}
+
+/** The boss faucet's delivery, once the count is drawn: each character of
+ *  `deliveryMetas` present at the kill (`presentIds`) takes the cores to the
+ *  bags, one who walked through the door this run but stands elsewhere has
+ *  them mailed, anyone else gets nothing; the per-source reset-day gate keeps
+ *  it once a day per source (`<dungeonId>:<difficulty>`), and a present
+ *  participant ticks the weekly ember check either way. Shared by
+ *  awardWyrmfallCores and the per-boss raid's Heroic finale
+ *  (instances/raid_boss_finale.ts), which hands over only its unsaved
+ *  raiders. Draws no rng. */
+export function deliverWyrmfallCores(
+  ctx: SimContext,
+  inst: InstanceSlot,
+  deliveryMetas: Iterable<PlayerMeta>,
+  presentIds: ReadonlySet<number>,
+  count: number,
+): void {
+  const sourceKey = `${inst.dungeonId}:${inst.difficulty}`;
+  for (const meta of deliveryMetas) {
     const present = presentIds.has(meta.entityId);
     if (!present && !inst.enteredBy.has(meta.entityId)) continue;
     refreshWyrmfallDaily(ctx, meta);

@@ -21,23 +21,32 @@
 // the raid's live progression. Pure helpers over live SimContext views;
 // instances/dungeons.ts owns the door and every mutation.
 
-import { HEROIC_DUNGEON_TUNING } from '../content/dungeon_difficulty';
 import { IGNIVAR_RAID_ROOM_IDS, isIgnivarRaidRoom } from '../ignivar_raid_ids';
+import { PER_BOSS_LOCKOUT_RAIDS, parseBossLockoutId } from '../raid_boss_lockout_id';
 import type { InstanceSlot } from '../sim';
 import type { SimContext } from '../sim_context';
-import { claimDifficultyForDungeon } from './difficulty';
+import { claimDifficultyForDungeon, finalBossIdFor } from './difficulty';
 import { RAID_REQUIRED_DUNGEON_IDS } from './reset_cooldown_policy';
 
 // The Nythraxis raid's two linked claims: the approach crypt the overworld
 // door opens onto, and the boss arena behind its royal door.
 const NYTHRAXIS_RAID_ROOM_IDS: readonly string[] = ['nythraxis_crypt', 'nythraxis_boss_arena'];
 
+// A raid that locks per boss (the Smith's Heart) is ONE claim: a family of its
+// one room. Its run counts as cleared for the route once its final boss is
+// down (the other raids' bar: a raider who left mid-run must not walk back into
+// the group's live progression), and the lock the route reads is any of that
+// raid's per-boss locks on the claim's difficulty (clearedFor below).
+const PER_BOSS_RAID_FAMILIES: ReadonlyMap<string, readonly string[]> = new Map(
+  [...PER_BOSS_LOCKOUT_RAIDS].map((raidId) => [raidId, Object.freeze([raidId])]),
+);
+
 /** Every room of the raid `dungeonId` belongs to (the claims one run spans),
  *  or null for a standard dungeon. */
 export function raidFamilyOf(dungeonId: string): readonly string[] | null {
   if (isIgnivarRaidRoom(dungeonId)) return IGNIVAR_RAID_ROOM_IDS;
   if (NYTHRAXIS_RAID_ROOM_IDS.includes(dungeonId)) return NYTHRAXIS_RAID_ROOM_IDS;
-  return null;
+  return PER_BOSS_RAID_FAMILIES.get(dungeonId) ?? null;
 }
 
 // The durable per-player membership key for a claim's session ledgers: the
@@ -55,11 +64,11 @@ export function durableMemberKey(ctx: SimContext, entityId: number): string {
 // corpse already swept) stays re-enterable for loot and corpse-runs; a run
 // with the boss alive is a fresh farm a locked player must not join.
 export function finalBossAlive(ctx: SimContext, inst: InstanceSlot): boolean {
-  const tuning = HEROIC_DUNGEON_TUNING[inst.dungeonId];
-  if (!tuning) return false;
+  const finalBossId = finalBossIdFor(inst.dungeonId);
+  if (finalBossId === undefined) return false;
   for (const id of inst.mobIds) {
     const e = ctx.entities.get(id);
-    if (e && e.templateId === tuning.finalBossId && !e.dead) return true;
+    if (e && e.templateId === finalBossId && !e.dead) return true;
   }
   return false;
 }
@@ -212,7 +221,19 @@ function clearedFor(
   inst: InstanceSlot,
 ): boolean {
   if (!inst.raidReturnKeys.has(memberKey) || finalBossAlive(ctx, inst)) return false;
+  const meta = ctx.players.get(entityId);
+  if (!meta) return false;
+  const now = ctx.lockoutNowMs();
+  // A per-boss raid: any boss of it this player is still saved to on the claim's
+  // difficulty (the return ledger names only raiders a kill of THIS run saved).
+  if (PER_BOSS_LOCKOUT_RAIDS.has(inst.dungeonId)) {
+    for (const [id, until] of meta.raidLockouts) {
+      const ref = parseBossLockoutId(id);
+      if (ref?.raidId === inst.dungeonId && ref.difficulty === inst.difficulty && until > now)
+        return true;
+    }
+    return false;
+  }
   const lockId = inst.difficulty === 'heroic' ? `${inst.dungeonId}:heroic` : inst.dungeonId;
-  const until = ctx.players.get(entityId)?.raidLockouts.get(lockId) ?? 0;
-  return until > ctx.lockoutNowMs();
+  return (meta.raidLockouts.get(lockId) ?? 0) > now;
 }

@@ -31238,6 +31238,17 @@ const RULES: Rule[] = [
     re: /^You have already defeated this boss this week, so it holds no loot for you\.$/,
     build: () => t('hudChrome.raidLockout.bossSavedNoLoot'),
   },
+  // The anti-boost kill XP notice (src/sim/progression/anti_boost_xp.ts
+  // antiBoostNoticeText): once per instance run per member.
+  {
+    re: /^A group member is (.+) or more levels above these enemies, so kills here give no experience\.$/,
+    build: (m) => {
+      const n = Number(m[1]);
+      return t('hudChrome.antiBoost.noKillXp', {
+        levels: Number.isInteger(n) ? formatNumber(n, { maximumFractionDigits: 0 }) : m[1],
+      });
+    },
+  },
   {
     re: /^This instance is set to Normal difficulty\. Use Reset All Instances to start a fresh Heroic run\.$/,
     build: () => t('hudChrome.dungeonDifficulty.entryMismatchNormal'),

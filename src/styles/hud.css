@@ -12377,6 +12377,7 @@
   }
   #adventure-journal-window .aj-boss:focus-visible,
   #adventure-journal-window .aj-instance-toggle:focus-visible,
+  #adventure-journal-window .aj-group-bar:focus-visible,
   #adventure-journal-window .aj-tab:focus-visible,
   #adventure-journal-window .aj-step:focus-visible,
   #adventure-journal-window .aj-crumb:focus-visible,
@@ -12987,19 +12988,44 @@
   #adventure-journal-window .aj-shell {
     position: relative;
     display: grid;
-    grid-template-columns: 268px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
     height: min(calc(var(--app-vh, 100vh) * 0.9 / var(--window-scale, 1) - 70px), 806px);
     min-height: 0;
   }
 
-  /* the instance list */
+  /* the instance list: the search on top, the Dungeons folded into one bar,
+     then each raid as a small banner card on its scene art that opens into
+     its bosses (journal_sidebar_html.ts) */
   #adventure-journal-window .aj-nav {
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 14px 10px;
+    padding: 0 12px 14px;
     border-right: 1px solid var(--color-aj-line);
-    background: var(--color-aj-nav);
+    background:
+      radial-gradient(120% 40% at 50% 0%, var(--color-aj-panel) 0%, transparent 70%),
+      var(--color-aj-nav);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-aj-ring) transparent;
+    /* Arrow keys focus rows above the fold: they land below the sticky
+       search, never hidden under it. */
+    scroll-padding-top: 66px;
+  }
+  /* The search stays in reach while the list scrolls under it. */
+  #adventure-journal-window .aj-nav-top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin: 0 -12px;
+    padding: 14px 12px 10px;
+    background: linear-gradient(180deg, var(--color-aj-nav) 82%, transparent);
+  }
+  #adventure-journal-window .aj-nav.aj-searching .aj-nav-top {
+    position: static;
+    background: none;
+  }
+  #adventure-journal-window .aj-nav-top .aj-search {
+    margin: 0;
   }
   /* The boss search at the top of the list: the library's input with a
      magnifier, and its results (portrait, name, instance) in place of the
@@ -13107,51 +13133,343 @@
     font-size: 14px;
     text-align: center;
   }
+  #adventure-journal-window .aj-group {
+    margin-top: 4px;
+  }
   #adventure-journal-window .aj-group + .aj-group {
-    margin-top: 12px;
+    margin-top: 16px;
   }
-  #adventure-journal-window .aj-group-title {
-    margin: 6px 10px;
+  #adventure-journal-window .aj-group-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: var(--color-aj-metal-hi);
+  }
+  #adventure-journal-window .aj-group-ico .ui-icon {
+    width: 16px;
+    height: 16px;
+  }
+  /* The Dungeons, folded into one bar (a disclosure inside its heading): the
+     name, how many are cleared, and a stack of their round scene thumbnails. */
+  #adventure-journal-window .aj-group-heading {
+    margin: 0;
+    font: inherit;
+  }
+  #adventure-journal-window .aj-group-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 10px 9px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(180deg, var(--color-aj-panel), var(--color-aj-tabbar));
+    box-shadow:
+      0 0 0 1px var(--color-aj-card-edge),
+      0 2px 6px var(--color-aj-card-lift);
+    color: inherit;
+    font-family: var(--font-aj);
+    text-align: left;
+    cursor: var(--cursor-point);
+    transition: box-shadow calc(150ms * var(--motion-scale));
+  }
+  #adventure-journal-window .aj-group-bar:hover {
+    box-shadow:
+      0 0 0 1px var(--color-aj-metal),
+      0 4px 12px var(--color-aj-card-lift-hi);
+  }
+  #adventure-journal-window .aj-group-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  #adventure-journal-window .aj-group-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-aj-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  #adventure-journal-window .aj-group-sub {
     color: var(--color-aj-mute);
-    font: 600 13px / 1.4 var(--font-aj);
+    font-size: 14px;
+    line-height: 1.3;
   }
-  #adventure-journal-window .aj-instance-toggle {
+  #adventure-journal-window .aj-thumbs {
+    display: flex;
+    flex: none;
+    padding-left: 12px;
+  }
+  #adventure-journal-window .aj-thumbs img {
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 2px var(--color-aj-tabbar),
+      0 0 0 3px var(--color-aj-metal-mid);
+    filter: brightness(0.9);
+  }
+  #adventure-journal-window .aj-chevron {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: var(--color-aj-mute);
+  }
+  #adventure-journal-window .aj-chevron .aj-glyph {
+    width: 16px;
+    height: 16px;
+    transform: rotate(-90deg);
+    transition: transform calc(150ms * var(--motion-scale));
+  }
+  #adventure-journal-window .aj-group-bar[aria-expanded="true"] .aj-chevron .aj-glyph,
+  #adventure-journal-window .aj-card.expanded .aj-chevron .aj-glyph {
+    transform: none;
+  }
+  /* On a card the chevron sits over the art's lightest edge: the soft ink
+     keeps it 3:1 there. */
+  #adventure-journal-window .aj-card .aj-chevron {
+    color: var(--color-aj-soft);
+  }
+  #adventure-journal-window .aj-group-dungeon .aj-cards {
+    margin-top: 8px;
+  }
+  /* The Raids header: a glyph, the word, a bronze rule and the count. */
+  #adventure-journal-window .aj-group-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 2px 8px;
+    color: var(--color-aj-soft);
+    font: 600 14px / 1.3 var(--font-aj);
+  }
+  #adventure-journal-window .aj-group-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-aj-metal-line), var(--color-aj-metal-faint));
+  }
+  #adventure-journal-window .aj-group-count {
+    min-width: 22px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--color-aj-chip);
+    color: var(--color-aj-soft);
+    font: 600 14px / 20px var(--font-aj);
+    text-align: center;
+  }
+  #adventure-journal-window .aj-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  /* One instance: a small banner card on its scene art, darkened under a veil
+     that stays strong where the words sit (pinned readable over any pixel by
+     tests/adventure_journal_styles.test.ts with the art's brightness). */
+  #adventure-journal-window .aj-card {
+    position: relative;
+    border-radius: 9px;
+    background: var(--color-aj-card);
+    box-shadow:
+      0 0 0 1px var(--color-aj-card-edge),
+      0 2px 6px var(--color-aj-card-lift);
+    transition:
+      box-shadow calc(150ms * var(--motion-scale)),
+      translate calc(150ms * var(--motion-scale));
+  }
+  #adventure-journal-window .aj-card > .aj-instance-toggle {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
     width: 100%;
-    padding: 7px 10px;
+    min-height: 58px;
+    padding: 9px 10px 13px 13px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 9px;
     background: transparent;
-    color: var(--color-aj-soft);
-    font-size: 14.5px;
-    line-height: 1.4;
+    color: inherit;
+    font-family: var(--font-aj);
     text-align: left;
     cursor: var(--cursor-point);
   }
-  #adventure-journal-window .aj-instance-toggle:hover {
-    background: var(--color-aj-panel);
-    color: var(--color-aj-text);
+  #adventure-journal-window .aj-card-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
   }
-  #adventure-journal-window .aj-instance.expanded .aj-instance-toggle {
+  #adventure-journal-window .aj-card-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.62) saturate(0.9);
+    transition: filter calc(150ms * var(--motion-scale));
+  }
+  #adventure-journal-window .aj-card-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--color-aj-card-veil) 0%,
+      var(--color-aj-card-veil-mid) 38%,
+      var(--color-aj-card-veil-soft) 75%,
+      var(--color-aj-card-veil-end) 100%
+    );
+  }
+  #adventure-journal-window .aj-card-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  #adventure-journal-window .aj-card .aj-instance-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: var(--color-aj-text);
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.25;
+    text-shadow: 0 1px 2px var(--color-aj-ink-shadow);
   }
-  #adventure-journal-window .aj-chevron {
+  #adventure-journal-window .aj-card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #adventure-journal-window .aj-card-meta {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: var(--color-aj-soft);
+    font-size: 14px;
+    line-height: 1.25;
+    text-shadow: 0 1px 2px var(--color-aj-ink-shadow);
+    white-space: nowrap;
+  }
+  #adventure-journal-window .aj-card-size {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+  }
+  #adventure-journal-window .aj-card-size .ui-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--color-aj-metal-hi);
+  }
+  #adventure-journal-window .aj-card-level {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #adventure-journal-window .aj-card-side {
     display: flex;
     flex: none;
-    color: var(--color-aj-mute);
+    align-items: center;
+    gap: 4px;
   }
-  #adventure-journal-window .aj-instance-toggle .aj-chevron .aj-glyph {
-    transform: rotate(-90deg);
-    transition: transform calc(150ms * var(--motion-scale, 1));
+  /* The progress pill on its own dark well: the boss count, "3/5" in amber,
+     or Cleared in green with a check. */
+  #adventure-journal-window .aj-card-prog {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--color-aj-pill);
+    color: var(--color-aj-soft);
+    font-size: 14px;
+    line-height: 1.35;
+    white-space: nowrap;
   }
-  #adventure-journal-window .aj-instance.expanded .aj-instance-toggle .aj-chevron .aj-glyph {
-    transform: none;
+  #adventure-journal-window .aj-card-prog .ui-icon {
+    width: 13px;
+    height: 13px;
   }
-  #adventure-journal-window .aj-instance-name {
-    min-width: 0;
+  #adventure-journal-window .aj-prog-partial {
+    color: var(--color-aj-accent-hi);
+    box-shadow: inset 0 0 0 1px var(--color-aj-accent-line);
+  }
+  #adventure-journal-window .aj-prog-cleared {
+    color: var(--color-aj-done);
+    box-shadow: inset 0 0 0 1px var(--color-aj-done-line);
+  }
+  /* The segmented progress bar: one segment per boss, gold where it is down. */
+  #adventure-journal-window .aj-card-bar {
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+    left: 13px;
+    z-index: 1;
+    display: flex;
+    gap: 3px;
+    height: 3px;
+  }
+  #adventure-journal-window .aj-card-bar i {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--color-aj-seg-off);
+  }
+  #adventure-journal-window .aj-card-bar i.on {
+    background: linear-gradient(90deg, var(--color-aj-metal-hi), var(--color-aj-accent));
+    box-shadow: 0 0 6px var(--color-aj-seg-glow);
+  }
+  #adventure-journal-window .aj-card:hover {
+    box-shadow:
+      0 0 0 1px var(--color-aj-metal),
+      0 4px 12px var(--color-aj-card-lift-hi);
+    translate: 0 -1px;
+  }
+  #adventure-journal-window .aj-card:hover .aj-card-art img,
+  #adventure-journal-window .aj-card.expanded .aj-card-art img {
+    filter: brightness(0.72) saturate(1.05);
+  }
+  #adventure-journal-window .aj-card:hover .aj-chevron {
+    color: var(--color-aj-text);
+  }
+  /* The open instance: a gold edge, a brighter picture, its bosses below. */
+  #adventure-journal-window .aj-card.expanded {
+    background: var(--color-aj-head);
+    box-shadow:
+      0 0 0 1px var(--color-aj-metal-hi),
+      0 0 0 2px var(--color-aj-metal-lo),
+      0 0 18px var(--color-aj-accent-strong),
+      0 4px 14px var(--color-aj-card-lift-hi);
+    translate: none;
+  }
+  #adventure-journal-window .aj-card.expanded > .aj-instance-toggle {
+    min-height: 70px;
+    padding-top: 12px;
+    padding-bottom: 16px;
+    border-radius: 9px 9px 0 0;
+  }
+  #adventure-journal-window .aj-card.expanded .aj-instance-name {
+    color: var(--color-aj-bright);
+    font-size: 16px;
+  }
+  #adventure-journal-window .aj-card.expanded .aj-chevron {
+    color: var(--color-aj-metal-hi);
+  }
+  #adventure-journal-window .aj-card.expanded .aj-card-bar {
+    bottom: 7px;
   }
   #adventure-journal-window .aj-here-dot {
     flex: none;
@@ -13161,34 +13479,32 @@
     background: var(--color-aj-accent);
     box-shadow: 0 0 0 3px var(--color-aj-accent-glow);
   }
-  #adventure-journal-window .aj-instance-count {
-    margin-left: auto;
-    color: var(--color-aj-mute);
-    font-size: 12.5px;
-    font-weight: 400;
-    white-space: nowrap;
-  }
+  /* The open card's bosses, each on a bronze portrait ring. */
   #adventure-journal-window .aj-boss-list {
-    margin: 4px 0 6px 10px;
-    padding: 0 0 0 8px;
-    border-left: 1px solid var(--color-aj-line);
+    margin: 0;
+    padding: 6px 3px 8px;
+    border-top: 1px solid var(--color-aj-metal-line);
+    border-radius: 0 0 9px 9px;
+    background: linear-gradient(180deg, var(--color-aj-well), var(--color-aj-win));
     list-style: none;
   }
   #adventure-journal-window .aj-boss {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
     width: 100%;
-    padding: 6px 8px;
+    padding: 6px 6px 6px 9px;
     border: 0;
     border-radius: 8px;
     background: transparent;
-    color: var(--color-aj-soft);
+    color: inherit;
+    font-family: var(--font-aj);
     text-align: left;
     cursor: var(--cursor-point);
   }
   #adventure-journal-window .aj-boss:hover {
-    background: var(--color-aj-panel);
+    background: var(--color-aj-panel-hover);
   }
   #adventure-journal-window .aj-boss-portrait {
     flex: none;
@@ -13205,30 +13521,73 @@
     height: 100%;
     object-fit: cover;
   }
+  #adventure-journal-window .aj-boss .aj-boss-portrait {
+    position: relative;
+    width: 39px;
+    height: 39px;
+    overflow: visible;
+    padding: 2px;
+    border: 0;
+    background: linear-gradient(160deg, var(--color-aj-metal-mid), var(--color-aj-metal-deep));
+    box-shadow: 0 1px 3px var(--color-aj-ink-shadow);
+  }
+  #adventure-journal-window .aj-boss .aj-boss-portrait img {
+    border-radius: 50%;
+    background: var(--color-aj-portrait-bg);
+    box-shadow: inset 0 0 0 1px var(--color-aj-ink-shadow);
+  }
   #adventure-journal-window .aj-boss.defeated .aj-boss-portrait img {
-    filter: saturate(0.5) brightness(0.8);
+    filter: saturate(0.45) brightness(0.75);
+  }
+  /* A defeated boss's green check, the final boss's crown. */
+  #adventure-journal-window .aj-boss-badge {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--color-aj-head);
+  }
+  #adventure-journal-window .aj-boss-badge .ui-icon {
+    width: 11px;
+    height: 11px;
+  }
+  #adventure-journal-window .aj-badge-defeated {
+    background: var(--color-aj-done-deep);
+    color: var(--color-aj-done-ink);
+  }
+  #adventure-journal-window .aj-badge-final {
+    background: var(--color-aj-metal-lo);
+    color: var(--color-aj-accent-hi);
+    box-shadow:
+      0 0 0 2px var(--color-aj-head),
+      inset 0 0 0 1px var(--color-aj-metal-hi);
   }
   #adventure-journal-window .aj-boss-text {
     display: flex;
     flex-direction: column;
+    gap: 1px;
     min-width: 0;
   }
   #adventure-journal-window .aj-boss-name {
     color: var(--color-aj-soft);
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.3;
   }
   #adventure-journal-window .aj-boss-status {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     color: var(--color-aj-mute);
-    font-size: 12.5px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.3;
   }
   #adventure-journal-window .aj-boss-status .ui-icon {
-    width: 12px;
-    height: 12px;
+    width: 13px;
+    height: 13px;
   }
   #adventure-journal-window .aj-status-defeated {
     color: var(--color-aj-done);
@@ -13237,16 +13596,39 @@
   #adventure-journal-window .aj-status-engaged {
     color: var(--color-aj-accent-hi);
   }
-  #adventure-journal-window .aj-boss.active {
-    background: linear-gradient(90deg, var(--color-aj-accent-strong), var(--color-aj-accent-faint));
-    box-shadow: inset 3px 0 0 var(--color-aj-accent);
+  #adventure-journal-window .aj-status-final {
+    color: var(--color-aj-everyone);
   }
-  #adventure-journal-window .aj-boss.active .aj-boss-name {
-    color: var(--color-aj-text);
-    font-weight: 600;
+  /* The boss being read: a lit gold plate, a gold bar at its edge and a gold
+     ring round its portrait. */
+  #adventure-journal-window .aj-boss.active {
+    background: linear-gradient(
+      90deg,
+      var(--color-aj-accent-strong),
+      var(--color-aj-accent-faint) 85%
+    );
+    box-shadow: inset 0 0 0 1px var(--color-aj-accent-line);
+  }
+  #adventure-journal-window .aj-boss.active::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--color-aj-accent-hi), var(--color-aj-accent));
+    box-shadow: 0 0 8px var(--color-aj-accent);
   }
   #adventure-journal-window .aj-boss.active .aj-boss-portrait {
-    border-color: var(--color-aj-accent);
+    background: linear-gradient(160deg, var(--color-aj-accent-hi), var(--color-aj-gold-deep));
+    box-shadow:
+      0 0 0 1px var(--color-aj-metal-lo),
+      0 0 12px var(--color-aj-seg-glow);
+  }
+  #adventure-journal-window .aj-boss.active .aj-boss-name {
+    color: var(--color-aj-bright);
+    font-weight: 600;
   }
 
   /* the page: the phone top (hidden here), the banner, the tabs */
@@ -14067,6 +14449,59 @@
     height: 13px;
     color: var(--color-aj-accent);
   }
+  /* On the Heroic tab, a number that moved from Normal reads in the Heroic
+     crest's forge fire (bold on a faint fire wash, a fire underline), the same
+     colour as its Changed on Heroic mark, so the mark points at what moved.
+     The Normal value is an aside right after the number: read aloud
+     everywhere, shown in an opened ability (its full text and its do-line)
+     and in the hover card, hidden (still read) on a closed row, where the
+     row's hover card shows it, and in the fact chips, where the number's
+     hover title carries it. */
+  #adventure-journal-window .aj-heroic-value,
+  #tooltip .aj-heroic-value {
+    padding: 0 3px;
+    border-radius: 4px;
+    background: var(--color-aj-tier-heroic-wash);
+    box-shadow: inset 0 -1px 0 var(--color-aj-tier-heroic-mid);
+    color: var(--color-aj-tier-heroic);
+    font-weight: 700;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  #adventure-journal-window .aj-heroic-titled {
+    cursor: help;
+  }
+  #adventure-journal-window .aj-heroic-was {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #adventure-journal-window .aj-ab-detail > p .aj-heroic-was,
+  #adventure-journal-window .aj-ab.open .aj-ab-do .aj-heroic-was {
+    position: static;
+    overflow: visible;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+    white-space: normal;
+    color: var(--color-aj-mute);
+  }
+  #tooltip .aj-heroic-was {
+    color: var(--color-aj-mute);
+  }
+  /* The mark itself wears the Heroic fire, like the numbers it points at. */
+  #adventure-journal-window .rbg-mark-heroicChanged {
+    border-color: var(--color-aj-tier-heroic-mid);
+    background: var(--color-aj-tier-heroic-wash);
+    color: var(--color-aj-tier-heroic);
+  }
 
   /* Overview: the encounter beside its 3D model, the Heroic callout, Strategy
      by role and the key choices */
@@ -14620,6 +15055,30 @@
     #adventure-journal-window .aj-banner-art {
       display: none;
     }
+    /* A moved Heroic number loses its wash and fire ink: an underline and a
+       system outline keep it apart from the words around it. */
+    #adventure-journal-window .aj-heroic-value,
+    #tooltip .aj-heroic-value {
+      outline: 1px solid Highlight;
+      text-decoration: underline;
+    }
+    /* A card's scene art too, and its edges come back as system lines. */
+    #adventure-journal-window .aj-card-art {
+      display: none;
+    }
+    #adventure-journal-window .aj-card,
+    #adventure-journal-window .aj-group-bar {
+      outline: 1px solid CanvasText;
+    }
+    /* The progress bar keeps its lit segments in system colours. */
+    #adventure-journal-window .aj-card-bar i {
+      background: Canvas;
+      outline: 1px solid CanvasText;
+    }
+    #adventure-journal-window .aj-card-bar i.on {
+      background: Highlight;
+    }
+    #adventure-journal-window .aj-card.expanded,
     #adventure-journal-window .aj-boss.active,
     #adventure-journal-window .aj-tab.active,
     #adventure-journal-window .aj-ab.open,

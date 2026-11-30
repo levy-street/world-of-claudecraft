@@ -3,8 +3,12 @@
 One window (`#adventure-journal-window`) for every five-player dungeon and raid boss
 page, in the owner-approved "clean modern" look (a calm dark panel, one amber accent,
 the system sans at 15px and up, Cinzel only for the boss name, no letter-spaced
-capitals): a Dungeons and Raids list with expandable instances and a status under each
-boss (Defeated, Next up, Final boss) under a boss search, a banner (circular portrait, "raid, boss N of M",
+capitals): a list of instance cards under a boss search (the owner's "Option 1": the
+Dungeons folded into one bar with round art thumbnails and how many are cleared, then
+each raid as a small banner card on its scene art with its size, level, a progress pill
+and a gold segmented bar, the open one edged in gold and listing its bosses on portrait
+rings with a status under each: Defeated with a green check badge, Next up, Final boss
+with a crown, the boss being read on a lit gold plate), a banner (circular portrait, "raid, boss N of M",
 a one-line summary, stat chips, the Normal / Heroic / Mythic crests), underline tabs
 for Overview (the encounter beside its 3D model, Strategy by role), Abilities (phase
 headers with a health pill; each row shows what to do and opens on the full text plus
@@ -34,7 +38,9 @@ dungeon pages, the Smith's Heart in `raids/`) and the shipped raid guide
 | `journal_hit_icons.ts` | Pure: the death recap's icon lookup, one index over every catalog page (both tiers) of (dealer's mob template, damage label) to the mechanic's `iconId`, from the pages' `hits` and `hitSources`. A label matches only on the page whose body dealt it. |
 | `journal_progress_view.ts` | Pure core: the personal layer of a page. Kills per difficulty from `IWorld.bossKills` (a council reads the member the sim keys it under), and the lockout from `IWorld.raidLockouts` with the sim's own ids: each instance's rooms are its Finder activity's, each room's lock belongs to the page holding that room's final boss, the boundary is the room's (weekly or the realm day). An instance whose rooms the sim never locks (the Smith's Heart today) shows kills only. |
 | `journal_progress_html.ts` | Markup strings only: the "Your kills" strip under the banner chips, the lockout line ("Saved on Heroic: 1 of 2 bosses", resets in, and when) and the kicker's "Defeated this week" chip. |
-| `journal_page_html.ts` | Markup strings only (no DOM): head, nav, the phone's breadcrumb and strip, banner, tab bar, Overview, Abilities, Coming soon. |
+| `journal_sidebar_view.ts` | Pure core: the list as instance cards. Each card's size and level (the Dungeon Finder's Normal activity, else the raid cap and its bosses' level), its art (the finder scene, the Smith's Heart its own room picture) and its progress (each boss row's Defeated: the run plus the lockouts on the difficulty read, an instance without that tier reading the one its page would open on); the Dungeons bar's cleared count (a dungeon whose final boss the character has ever felled, on any difficulty, from the lifetime kill tally); the portrait badges. |
+| `journal_sidebar_html.ts` | Markup strings only: the search slot, the Dungeons bar, the Raids header and count, the cards and their boss rows. |
+| `journal_page_html.ts` | Markup strings only (no DOM): head, the phone's breadcrumb and strip, banner, tab bar, Overview, Abilities, Coming soon. |
 | `journal_difficulty_html.ts` | Markup strings only: the difficulty crests (a shield per tier wearing its skulls, Mythic's lock, the Coming soon note) and the tier names. Each tier's colour identity is the `--color-aj-tier-*` tokens, pinned readable by `tests/adventure_journal_styles.test.ts`. |
 | `journal_search_view.ts` | Pure core: the boss search's matcher (case and accent folding, a page found by its title, a council member or its instance, best match first) and the results cursor. Names arrive localized. |
 | `journal_search_html.ts` | Markup strings only: the search field, its results (portrait, name, instance) and empty state, and the page list in the current language. |
@@ -67,6 +73,13 @@ dungeon pages, the Smith's Heart in `raids/`) and the shipped raid guide
   button opens it. Abilities and Loot hold no WebGL context.
 - The Raids list reads in catalog order (`RAID_INSTANCES`): Nythraxis, the Crucible, the
   Smith's Heart (pinned by `tests/adventure_journal_view.test.ts`).
+- A card's numbers are never invented: its pill is Cleared, the bosses down in the current
+  lockout ("3/5"), or the plain boss count; Next up marks the next boss standing (in the run,
+  else after a saved boss while the final one stands). The Dungeons bar's "cleared" is
+  lifetime, so it never resets. A dev-gated instance is out of every count exactly as it is
+  out of the list. The card words keep 4.5:1 over any pixel of the art: the art's brightness
+  filters and the `--color-aj-card-veil*` stops are pinned together by
+  `tests/adventure_journal_styles.test.ts`; a hovered card lifts a pixel and never scales.
 - A new instance is a source plus one catalog row; Mythic is a tier entry, never content.
 - A banner picture is a REAL in-game frame of the arena (offline world on a dev Vite,
   `/dev heart enter` and the boss's floor, UI and nameplates hidden, the player's body

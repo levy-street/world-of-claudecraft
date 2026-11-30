@@ -71,12 +71,13 @@ import {
 import { cleanFinderPartyRoles, planFinderDifficulty } from './finder_listing_edit';
 import {
   finderLevelEligible,
+  finderListingLevelEligible,
   planFinderListing,
   planFinderRecruitment,
 } from './finder_recruitment';
 import { changeQueueReward, loadQueueRewards } from './queue_rewards';
 
-export { finderLevelEligible } from './finder_recruitment';
+export { finderLevelEligible, finderListingLevelEligible } from './finder_recruitment';
 
 // Host-only note admission runs after the machine rejects unchanged details.
 export type FinderConfigureArgs = [
@@ -453,7 +454,7 @@ export class DungeonFinderMachine {
     if (!target) return;
     listing.activityId = target.id;
     for (const app of this.applicationsFor(listing)) {
-      if (finderLevelEligible(target, this.levelOf(app.pid))) {
+      if (finderListingLevelEligible(target, this.levelOf(app.pid))) {
         // Kept applicants see the group's new difficulty in their applications.
         app.activityId = target.id;
         continue;
@@ -831,7 +832,7 @@ export class DungeonFinderMachine {
     }
     for (const memberPid of members) {
       if (
-        !finderLevelEligible(activity, this.levelOf(memberPid)) ||
+        !finderListingLevelEligible(activity, this.levelOf(memberPid)) ||
         this.ctx.players.get(memberPid)?.leaving
       ) {
         this.memberBlocksError(id, memberPid);
@@ -961,7 +962,7 @@ export class DungeonFinderMachine {
       this.ctx.error(id, 'That listing is no longer available.');
       return;
     }
-    if (!finderLevelEligible(activity, r.e.level)) {
+    if (!finderListingLevelEligible(activity, r.e.level)) {
       this.ctx.error(id, 'You do not meet the level range for that activity.');
       return;
     }
@@ -1126,7 +1127,7 @@ export class DungeonFinderMachine {
       return;
     }
     if (
-      !finderLevelEligible(activity, applicant.e.level) ||
+      !finderListingLevelEligible(activity, applicant.e.level) ||
       (isGuildParty(listing.tags) && !sharesLeaderGuild(this.ctx, id, applicantPid))
     ) {
       this.ctx.error(id, 'That player is no longer available.');
@@ -1298,7 +1299,7 @@ export class DungeonFinderMachine {
           !!viewer &&
           !!activity &&
           viewer.ownListing !== row.id &&
-          finderLevelEligible(activity, viewer.level) &&
+          finderListingLevelEligible(activity, viewer.level) &&
           row.size < row.capacity &&
           (row.guild === undefined || finderGuildOf(this.ctx, pid) === row.guild) &&
           selected.some((role) => viewer.roles.includes(role))
@@ -1381,7 +1382,7 @@ export class DungeonFinderMachine {
         alive &&
         activity !== null &&
         this.ctx.partyOf(pid) === null &&
-        finderLevelEligible(activity, this.levelOf(pid)) &&
+        finderListingLevelEligible(activity, this.levelOf(pid)) &&
         !this.ctx.players.get(pid)?.leaving &&
         (listing.expeditionExitId !== undefined
           ? (app.expiresAt ?? 0) > this.ctx.time &&
@@ -1444,7 +1445,7 @@ export class DungeonFinderMachine {
       if (
         !this.ctx.players.has(memberPid) ||
         this.ctx.players.get(memberPid)?.leaving ||
-        !finderLevelEligible(activity, this.levelOf(memberPid))
+        !finderListingLevelEligible(activity, this.levelOf(memberPid))
       )
         return false;
     }

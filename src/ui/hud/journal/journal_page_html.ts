@@ -1,20 +1,28 @@
-// Markup for the Adventure Journal (strings only, never DOM): the instance
-// list, the phone's breadcrumb and boss strip, the boss banner (portrait,
+// Markup for the Adventure Journal (strings only, never DOM): the phone's
+// breadcrumb and boss strip, the boss banner (portrait,
 // "raid, boss N of M", the one-line summary and stat chips; the difficulty
 // crests are journal_difficulty_html.ts), the underline section tabs, the
 // Overview (the encounter and its 3D model, Strategy by role), the Abilities
 // (phase headers with their health pill, one row per ability that opens on its
 // full text and fact chips) and Mythic's Coming soon panel (the Loot tab is
-// journal_loot_html.ts, the search journal_search_html.ts). Every label is a t() key, every number
+// journal_loot_html.ts, the search journal_search_html.ts, the instance list
+// journal_sidebar_html.ts). Every label is a t() key, every number
 // goes through the locale formatters, every interpolation through esc(). The
 // window (adventure_journal_window.ts) owns the state, the DOM, the events and
 // the focus; the decisions (pill shape, fact chips, list status) are the pure
 // core's (journal_banner_view.ts).
 
 import {
+  englishTemplate,
+  formattedJournalValues,
+  heroicValueChanges,
+  type JournalValueChange,
+  type JournalValueChanges,
+  legacyJournalValues,
+} from '../../boss_journal/journal_heroic_diff_view';
+import {
   choicesHtml,
   damageCompareText,
-  formattedJournalValues,
   heroicNotesHtml,
   markChipsHtml,
   markLabels,
@@ -42,7 +50,6 @@ import { iconDataUrl } from '../../icons';
 import { targetPortraitUrl } from '../../target_portrait_view';
 import { svgIcon, type UiIconName } from '../../ui_icons';
 import {
-  englishTemplate,
   type JournalDamageSchool,
   type JournalNavStatus,
   journalMechanicFacts,
@@ -62,7 +69,7 @@ import type {
 // Small line glyphs drawn for this window (a chevron, a back arrow, the people
 // of an everyone tag, a clock and a flame for the fact chips). Decorative:
 // every control that carries one has its own accessible name.
-const GLYPH_CHEVRON =
+export const GLYPH_CHEVRON =
   '<svg class="aj-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GLYPH_BACK =
   '<svg class="aj-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -130,17 +137,9 @@ export function pageValues(
   values: Readonly<Record<string, number>> | undefined,
   percentValues: readonly string[] = [],
 ): InterpolationValues | undefined {
-  if (!instance.legacyFormat) return formattedJournalValues(values, percentValues);
-  if (!values) return undefined;
-  return Object.fromEntries(
-    Object.entries(values).map(([name, value]) => [
-      name,
-      formatNumber(
-        value,
-        percentValues.includes(name) ? { style: 'percent', maximumFractionDigits: 0 } : undefined,
-      ),
-    ]),
-  );
+  return instance.legacyFormat
+    ? legacyJournalValues(values, percentValues)
+    : formattedJournalValues(values, percentValues);
 }
 
 const percent = (value: number): string =>
@@ -152,14 +151,15 @@ const MARK_OPEN = String.fromCharCode(0xe000);
 const MARK_CLOSE = String.fromCharCode(0xe001);
 const MARKED_VALUE = new RegExp(`${MARK_OPEN}([0-9]+)${MARK_CLOSE}`, 'g');
 
-/** A translated line whose placeholder values print bold. The values are
- *  marked with private-use characters (no catalog string carries them)
- *  before translation and the whole line is escaped afterwards, so neither
- *  the template nor a value can inject markup. */
-export function boldValuesHtml(
+/** A translated line whose placeholder values are painted by `paint` (given
+ *  the value's name and its escaped text, it returns markup). The values are
+ *  marked with private-use characters (no catalog string carries them) before
+ *  translation and the whole line is escaped afterwards, so neither the
+ *  template nor a value can inject markup. */
+function paintedValuesHtml(
   key: TranslationKey,
   values: InterpolationValues | undefined,
-  plain: readonly string[] = [],
+  paint: (name: string, text: string) => string,
 ): string {
   if (!values) return esc(t(key));
   const names = Object.keys(values);
@@ -168,9 +168,73 @@ export function boldValuesHtml(
   );
   return esc(t(key, marked)).replace(MARKED_VALUE, (_, i: string) => {
     const name = names[Number(i)];
-    const text = esc(String(values[name] ?? ''));
-    return plain.includes(name) ? text : `<b>${text}</b>`;
+    return paint(name, esc(String(values[name] ?? '')));
   });
+}
+
+/** A translated line whose placeholder values print bold (`plain` names
+ *  excepted). */
+export function boldValuesHtml(
+  key: TranslationKey,
+  values: InterpolationValues | undefined,
+  plain: readonly string[] = [],
+): string {
+  return paintedValuesHtml(key, values, (name, text) =>
+    plain.includes(name) ? text : `<b>${text}</b>`,
+  );
+}
+
+const NO_CHANGES: JournalValueChanges = {};
+
+/** A Heroic value that moved, lit in the Heroic colour, with its Normal value
+ *  as an aside right after it: always read by a screen reader, shown in an
+ *  opened ability (its full text and its do-line) and in the hover card,
+ *  hidden on a closed row and in the fact chips. Where the aside is hidden and
+ *  no hover card covers the spot (the fact chips) the Normal value is also the
+ *  hover title (`withTitle`); a closed row leaves it to the row's hover card. */
+export function heroicValueHtml(
+  text: string,
+  change: JournalValueChange,
+  withTitle = false,
+): string {
+  const tier = tierName('normal');
+  const aside = t('hudChrome.adventureJournal.heroicNormalAside', { tier, value: change.normal });
+  const title = withTitle
+    ? ` title="${esc(t('hudChrome.adventureJournal.heroicNormalValue', { tier, value: change.normal }))}"`
+    : '';
+  return `<span class="aj-heroic-value${withTitle ? ' aj-heroic-titled' : ''}"${title}>${text}</span><span class="aj-heroic-was"> ${esc(
+    aside,
+  )}</span>`;
+}
+
+/** A mechanic line with every value that moved on Heroic lit (`changes`
+ *  empty: the plain line, exactly as t() prints it). */
+export function heroicLineHtml(
+  key: TranslationKey,
+  values: InterpolationValues | undefined,
+  changes: JournalValueChanges,
+  withTitle = false,
+): string {
+  if (Object.keys(changes).length === 0) return esc(t(key, values));
+  return paintedValuesHtml(key, values, (name, text) => {
+    const change = changes[name];
+    return change ? heroicValueHtml(text, change, withTitle) : text;
+  });
+}
+
+/** The values a Changed on Heroic mechanic prints differently on the Heroic
+ *  tab, formatted the way its page prints them; none elsewhere. */
+export function mechanicValueChanges(
+  instance: JournalInstance,
+  mechanic: JournalMechanic,
+  tier: JournalTier,
+): JournalValueChanges {
+  if (tier !== 'heroic' || !mechanic.normalValues) return NO_CHANGES;
+  return heroicValueChanges(
+    [mechanic.nameKey, mechanic.summaryKey, mechanic.responseKey].map(englishTemplate),
+    pageValues(instance, mechanic.normalValues, mechanic.percentValues),
+    pageValues(instance, mechanic.values, mechanic.percentValues),
+  );
 }
 
 export { difficultyHtml, TIER_SKULLS, tierName } from './journal_difficulty_html';
@@ -225,86 +289,6 @@ export function navStatusText(status: JournalNavStatus): string | null {
     default:
       return null;
   }
-}
-
-function navBossHtml(instance: JournalNavInstance, boss: JournalNavBoss): string {
-  const bossName = pageName(boss.members, boss.nameKey);
-  const status = journalNavStatus(boss);
-  const statusText = navStatusText(status);
-  const label = formatList([bossName, statusText].filter((part): part is string => !!part));
-  const mark =
-    status === 'defeated' ? svgIcon('check') : status === 'engaged' ? svgIcon('attack') : '';
-  return `<li><button type="button" class="aj-boss${boss.selected ? ' active' : ''}${
-    boss.defeated ? ' defeated' : ''
-  }${boss.engaged ? ' engaged' : ''}${boss.next ? ' next' : ''}" data-nav-item data-boss="${esc(
-    boss.key,
-  )}" data-boss-instance="${esc(instance.id)}" ${FOCUS_KEY_ATTR}="boss:${esc(instance.id)}:${esc(
-    boss.key,
-  )}"${boss.selected ? ' aria-current="page"' : ''} aria-label="${esc(
-    label,
-  )}"><span class="aj-boss-portrait"><img src="${esc(
-    boss.portraitUrl,
-  )}" alt="" aria-hidden="true"></span><span class="aj-boss-text"><span class="aj-boss-name">${esc(
-    bossName,
-  )}</span>${
-    statusText
-      ? `<span class="aj-boss-status aj-status-${status}">${mark}<span>${esc(statusText)}</span></span>`
-      : ''
-  }</span></button></li>`;
-}
-
-/** The list. `top` is the markup above the groups (the boss search), and
- *  `searching` hides the groups while a query shows its results instead. */
-export function navHtml(groups: readonly JournalNavGroup[], top = '', searching = false): string {
-  return `<nav class="aj-nav${searching ? ' aj-searching' : ''}" id="aj-nav" aria-label="${esc(t('hudChrome.adventureJournal.navLabel'))}">${top}${groups
-    .map((group) => {
-      const titleId = `aj-group-${group.kind}`;
-      return `<section class="aj-group" aria-labelledby="${titleId}"><h3 class="aj-group-title" id="${titleId}">${esc(
-        t(GROUP_KEYS[group.kind]),
-      )}</h3>${group.instances
-        .map((instance) => {
-          const name = instanceName(instance.id);
-          const listId = `aj-bosses-${instance.id}`;
-          const total = formatNumber(instance.bosses.length);
-          const defeated = formatNumber(instance.defeatedCount);
-          const toggleLabel = formatList(
-            [
-              t(
-                instance.expanded
-                  ? 'hudChrome.adventureJournal.collapseInstance'
-                  : 'hudChrome.adventureJournal.expandInstance',
-                { instance: name },
-              ),
-              instance.current ? t('hudChrome.adventureJournal.youAreHere') : null,
-              instance.defeatedCount > 0
-                ? t('hudChrome.adventureJournal.bossProgress', { defeated, total })
-                : null,
-            ].filter((part): part is string => part !== null),
-          );
-          const count =
-            instance.defeatedCount > 0
-              ? `<span class="aj-instance-count" aria-hidden="true">${esc(
-                  t('hudChrome.adventureJournal.bossCount', { defeated, total }),
-                )}</span>`
-              : '';
-          const bosses = instance.expanded
-            ? `<ul class="aj-boss-list" id="${esc(listId)}">${instance.bosses
-                .map((boss) => navBossHtml(instance, boss))
-                .join('')}</ul>`
-            : '';
-          return `<div class="aj-instance${instance.expanded ? ' expanded' : ''}${
-            instance.current ? ' current' : ''
-          }${instance.holdsSelection ? ' holds-selection' : ''}"><button type="button" class="aj-instance-toggle" data-nav-item data-instance="${esc(
-            instance.id,
-          )}" ${FOCUS_KEY_ATTR}="instance:${esc(instance.id)}" aria-expanded="${instance.expanded}"${
-            instance.expanded ? ` aria-controls="${esc(listId)}"` : ''
-          } aria-label="${esc(toggleLabel)}"><span class="aj-chevron" aria-hidden="true">${GLYPH_CHEVRON}</span><span class="aj-instance-name">${esc(
-            name,
-          )}</span>${instance.current ? '<span class="aj-here-dot" aria-hidden="true"></span>' : ''}${count}</button>${bosses}</div>`;
-        })
-        .join('')}</section>`;
-    })
-    .join('')}</nav>`;
 }
 
 /** The phone's top of page: a breadcrumb that opens the instance list, and a
@@ -592,26 +576,48 @@ function flagTagsHtml(mechanic: JournalMechanic): string {
     .join('');
 }
 
-/** An opened ability's fact chips: its hit at this tier and its timer. */
-export function factsHtml(mechanic: JournalMechanic): string {
-  const facts = journalMechanicFacts(englishTemplate(mechanic.summaryKey), mechanic.values);
+const decimal = (value: number): string => formatNumber(value, { maximumFractionDigits: 1 });
+
+/** One fact chip's line, its values lit where they moved on Heroic. */
+function factLineHtml(
+  key: TranslationKey,
+  values: InterpolationValues,
+  normal: InterpolationValues | null,
+): string {
+  const changes = normal ? heroicValueChanges([englishTemplate(key)], normal, values) : NO_CHANGES;
+  return heroicLineHtml(key, values, changes, true);
+}
+
+/** An opened ability's fact chips: its hit at this tier and its timer. On
+ *  Heroic a number that moved is lit like the line it comes from. */
+export function factsHtml(mechanic: JournalMechanic, tier: JournalTier = 'normal'): string {
+  const template = englishTemplate(mechanic.summaryKey);
+  const facts = journalMechanicFacts(template, mechanic.values);
+  const before =
+    tier === 'heroic' && mechanic.normalValues
+      ? journalMechanicFacts(template, mechanic.normalValues)
+      : null;
   const parts: string[] = [];
   if (facts.damage) {
-    const range = {
-      min: formatNumber(facts.damage.min, { maximumFractionDigits: 1 }),
-      max: formatNumber(facts.damage.max, { maximumFractionDigits: 1 }),
-    };
+    const range = { min: decimal(facts.damage.min), max: decimal(facts.damage.max) };
+    const normal = before?.damage
+      ? { min: decimal(before.damage.min), max: decimal(before.damage.max) }
+      : null;
     const key = facts.damage.school
       ? SCHOOL_KEYS[facts.damage.school]
       : 'hudChrome.adventureJournal.factDamage';
-    parts.push(`<span class="aj-fact">${GLYPH_FLAME}<span>${esc(t(key, range))}</span></span>`);
+    parts.push(
+      `<span class="aj-fact">${GLYPH_FLAME}<span>${factLineHtml(key, range, normal)}</span></span>`,
+    );
   }
   if (facts.every !== null) {
+    const every = { seconds: decimal(facts.every) };
+    const normal = before && before.every !== null ? { seconds: decimal(before.every) } : null;
     parts.push(
-      `<span class="aj-fact">${GLYPH_CLOCK}<span>${esc(
-        t('hudChrome.adventureJournal.factEvery', {
-          seconds: formatNumber(facts.every, { maximumFractionDigits: 1 }),
-        }),
+      `<span class="aj-fact">${GLYPH_CLOCK}<span>${factLineHtml(
+        'hudChrome.adventureJournal.factEvery',
+        every,
+        normal,
       )}</span></span>`,
     );
   }
@@ -625,6 +631,7 @@ function mechanicHtml(
   tier: JournalTier,
 ): string {
   const values = pageValues(instance, mechanic.values, mechanic.percentValues);
+  const changes = mechanicValueChanges(instance, mechanic, tier);
   const name = t(mechanic.nameKey, values);
   const detailId = `aj-detail-${mechanic.id}`;
   const doId = `aj-do-${mechanic.id}`;
@@ -649,17 +656,21 @@ function mechanicHtml(
     doId,
   )}" aria-label="${esc(accessible)}"><span class="ui-socket aj-ab-socket" aria-hidden="true"><img class="aj-ab-icon" src="${esc(
     iconDataUrl('ability', mechanic.iconId, 48),
-  )}" alt=""></span><span class="aj-ab-main"><span class="aj-ab-name"><span class="aj-ab-title">${esc(
-    name,
+  )}" alt=""></span><span class="aj-ab-main"><span class="aj-ab-name"><span class="aj-ab-title">${heroicLineHtml(
+    mechanic.nameKey,
+    values,
+    changes,
   )}</span>${flagTagsHtml(mechanic)}${markChipsHtml(mechanic.marks)}</span><span class="aj-ab-do" id="${esc(
     doId,
-  )}">${esc(t(mechanic.responseKey, values))}</span></span><span class="aj-ab-tags">${roleTagsHtml(
+  )}">${heroicLineHtml(mechanic.responseKey, values, changes)}</span></span><span class="aj-ab-tags">${roleTagsHtml(
     mechanic,
   )}</span><span class="aj-ab-chev" aria-hidden="true">${GLYPH_CHEVRON}</span></button>${
     expanded
-      ? `<div class="aj-ab-detail" id="${esc(detailId)}" data-detail="${esc(mechanic.id)}"><p>${esc(
-          t(mechanic.summaryKey, values),
-        )}</p>${compare}${factsHtml(mechanic)}</div>`
+      ? `<div class="aj-ab-detail" id="${esc(detailId)}" data-detail="${esc(mechanic.id)}"><p>${heroicLineHtml(
+          mechanic.summaryKey,
+          values,
+          changes,
+        )}</p>${compare}${factsHtml(mechanic, tier)}</div>`
       : ''
   }</article>`;
 }
@@ -735,19 +746,24 @@ export function mechanicTooltipHtml(
   tier: JournalTier,
 ): string {
   const values = pageValues(instance, mechanic.values, mechanic.percentValues);
+  const changes = mechanicValueChanges(instance, mechanic, tier);
   const meta = t('hudChrome.raidBossGuide.tooltipMeta', {
     phase: t(phase.nameKey),
     difficulty: tierName(tier),
   });
-  const response = t('hudChrome.raidBossGuide.whatToDoResponse', {
-    response: t(mechanic.responseKey, values),
-  });
+  const response = paintedValuesHtml(
+    'hudChrome.raidBossGuide.whatToDoResponse',
+    { response: '' },
+    () => heroicLineHtml(mechanic.responseKey, values, changes),
+  );
   const compare = mechanic.compare
     ? `<div class="tt-desc">${esc(damageCompareText(mechanic.compare))}</div>`
     : '';
   return `<div class="tt-title">${esc(t(mechanic.nameKey, values))}</div><div class="tt-sub">${esc(
     meta,
-  )}</div><div class="tt-desc">${esc(t(mechanic.summaryKey, values))}</div><div class="tt-desc">${esc(
-    response,
-  )}</div>${compare}`;
+  )}</div><div class="tt-desc">${heroicLineHtml(
+    mechanic.summaryKey,
+    values,
+    changes,
+  )}</div><div class="tt-desc">${response}</div>${compare}`;
 }

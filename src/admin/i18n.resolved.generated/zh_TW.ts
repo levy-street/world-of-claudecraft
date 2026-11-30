@@ -917,6 +917,7 @@ export const zh_TW: AdminTranslations = {
   "dungeon.drowned_temple": "溺亡神殿",
   "dungeon.nythraxis_crypt": "廢棄墓穴",
   "dungeon.nythraxis_boss_arena": "尼思拉克西斯團隊競技場",
+  "dungeon.smith_heart": "鐵匠之心",
   "delve.collapsed_reliquary": "崩塌的聖物庫",
   "poi.eastbrook_vale.0": "東溪",
   "poi.eastbrook_vale.1": "狼徑",

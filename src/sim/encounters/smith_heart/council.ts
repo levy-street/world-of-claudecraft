@@ -47,6 +47,10 @@
 // the pillar, rubble and rise-spot objects, `spellfx` cues), so the online
 // client mirrors the whole fight with no wire or IWorld change.
 
+import {
+  beginSpiritBombRaidEncounter,
+  resetSpiritBombRaidPull,
+} from '../../combat/priest/spirit_bomb_raid';
 import { instanceHalfWidthOf } from '../../instances/instance_footprint';
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
@@ -470,6 +474,8 @@ function resetCouncil(ctx: SimContext, inst: InstanceSlot, bodies: CouncilBodies
     restoreTierHealth(b, st?.basePools?.[r]);
     restoreTierSwing(b, st?.baseSwings?.[r]);
     b.resource = 0;
+    // The next attempt is a fresh pull for the Spirit Bomb guard.
+    resetSpiritBombRaidPull(b);
   }
   attach(bodies, undefined);
   restorePillars(ctx, inst);
@@ -532,6 +538,12 @@ function beginCouncil(
   inst: InstanceSlot,
   bodies: CouncilBodies,
 ): CouncilFightState {
+  // One attempt for both members: a bank charged outside the fight is spent
+  // here, before any preloaded cast resolves (combat/priest/spirit_bomb_raid.ts).
+  beginSpiritBombRaidEncounter(
+    ctx,
+    COUNCIL_ROLES.map((r) => bodies[r]),
+  );
   const st = freshState(councilDifficulty(inst));
   const mult = tierPoolMult(inst, COUNCIL_DIFFICULTY[st.difficulty].healthMult);
   const swing = COUNCIL_DIFFICULTY[st.difficulty].swingMult;

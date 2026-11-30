@@ -53,7 +53,7 @@ describe('Adventure Journal styles', () => {
     const shell = rule(desktopCss, '#adventure-journal-window .aj-shell');
     expect(shell).toContain('var(--app-vh, 100vh)');
     expect(shell).toContain('/ var(--window-scale, 1)');
-    expect(shell).toMatch(/grid-template-columns:\s*268px minmax\(0, 1fr\)/);
+    expect(shell).toMatch(/grid-template-columns:\s*280px minmax\(0, 1fr\)/);
     const page = rule(desktopCss, '#adventure-journal-window .aj-page');
     expect(page).toMatch(/min-height:\s*0/);
     expect(page).toMatch(/overflow-y:\s*auto/);
@@ -106,6 +106,7 @@ describe('Adventure Journal styles', () => {
     for (const selector of [
       '#adventure-journal-window .aj-boss:focus-visible',
       '#adventure-journal-window .aj-instance-toggle:focus-visible',
+      '#adventure-journal-window .aj-group-bar:focus-visible',
       '#adventure-journal-window .aj-tab:focus-visible',
       '#adventure-journal-window .aj-step:focus-visible',
       '#adventure-journal-window .aj-crumb:focus-visible',
@@ -263,6 +264,173 @@ describe('Adventure Journal styles', () => {
     }
   });
 
+  it('keeps every card word AA over any pixel of its scene art', () => {
+    const alphaOf = (name: string): number => {
+      const hex = tokensCss.match(new RegExp(`${name}:\\s*#([0-9a-f]{8})\\b`, 'i'))?.[1];
+      expect(hex, name).toBeTruthy();
+      return Number.parseInt((hex ?? '00000000').slice(6), 16) / 255;
+    };
+    /** One sRGB channel stack (0..1): `top` at `alpha` over `under`. */
+    const over = (top: string, alpha: number, under: number[]): number[] =>
+      [1, 3, 5].map(
+        (i, c) => alpha * (Number.parseInt(top.slice(i, i + 2), 16) / 255) + (1 - alpha) * under[c],
+      );
+    const hexOf = (rgb: number[]): string =>
+      `#${rgb
+        .map((v) =>
+          Math.round(v * 255)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')}`;
+    // The art's brightest state: resting, hovered or open.
+    const brights = [
+      rule(desktopCss, '#adventure-journal-window .aj-card-art img'),
+      rule(
+        desktopCss,
+        '#adventure-journal-window .aj-card:hover .aj-card-art img,\n  #adventure-journal-window .aj-card.expanded .aj-card-art img',
+      ),
+    ].map((body) => Number(body.match(/brightness\(([\d.]+)\)/)?.[1]));
+    for (const b of brights) {
+      expect(b).toBeGreaterThan(0);
+      expect(b).toBeLessThanOrEqual(0.72);
+    }
+    const bright = Math.max(...brights);
+    const white = [bright, bright, bright];
+    const veil = rule(desktopCss, '#adventure-journal-window .aj-card-art::after');
+    const stops = [
+      '--color-aj-card-veil',
+      '--color-aj-card-veil-mid',
+      '--color-aj-card-veil-soft',
+      '--color-aj-card-veil-end',
+    ];
+    for (const stop of stops) expect(veil).toContain(`var(${stop})`);
+    // The veil is one colour, strongest at the left where the words start.
+    const alphas = stops.map(alphaOf);
+    expect([...alphas].sort((a, b) => b - a)).toEqual(alphas);
+    const ground = token('--color-aj-card-veil');
+    const worstAt = (stop: string) => over(ground, alphaOf(stop), white);
+    // The name may run the card's whole width; the size and level sit in the
+    // left three quarters.
+    for (const ink of ['--color-aj-text', '--color-aj-bright']) {
+      expect(
+        contrast(token(ink), hexOf(worstAt('--color-aj-card-veil-end'))),
+        ink,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(
+      contrast(token('--color-aj-soft'), hexOf(worstAt('--color-aj-card-veil-soft'))),
+    ).toBeGreaterThanOrEqual(4.5);
+    // The progress pill rides at the right edge on its own dark well.
+    const pill = over(
+      token('--color-aj-pill'),
+      alphaOf('--color-aj-pill'),
+      worstAt('--color-aj-card-veil-end'),
+    );
+    for (const ink of ['--color-aj-soft', '--color-aj-accent-hi', '--color-aj-done']) {
+      expect(contrast(token(ink), hexOf(pill)), `${ink} on the pill`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(rule(desktopCss, '#adventure-journal-window .aj-card-prog')).toContain(
+      'var(--color-aj-pill)',
+    );
+    // The words over the plain card while its picture loads.
+    for (const ink of ['--color-aj-text', '--color-aj-soft', '--color-aj-mute']) {
+      expect(contrast(token(ink), token('--color-aj-card')), ink).toBeGreaterThanOrEqual(4.5);
+    }
+    // The open card's boss rows sit on the well fading to the window.
+    for (const ink of [
+      '--color-aj-soft',
+      '--color-aj-mute',
+      '--color-aj-done',
+      '--color-aj-accent-hi',
+      '--color-aj-everyone',
+    ]) {
+      for (const g of ['--color-aj-well', '--color-aj-win', '--color-aj-head']) {
+        expect(contrast(token(ink), token(g)), `${ink} on ${g}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    // The selected boss's lit plate: the bright name over the amber wash.
+    const plate = over(
+      token('--color-aj-accent'),
+      alphaOf('--color-aj-accent-strong'),
+      over(token('--color-aj-win'), 1, [0, 0, 0]),
+    );
+    for (const ink of [
+      '--color-aj-bright',
+      '--color-aj-accent-hi',
+      '--color-aj-done',
+      '--color-aj-everyone',
+      '--color-aj-mute',
+    ]) {
+      expect(contrast(token(ink), hexOf(plate)), `${ink} on the plate`).toBeGreaterThanOrEqual(4.5);
+    }
+    // The card's chevron (a state glyph, 3:1) at the art's light right edge.
+    expect(rule(desktopCss, '#adventure-journal-window .aj-card .aj-chevron')).toContain(
+      'var(--color-aj-soft)',
+    );
+    expect(
+      contrast(token('--color-aj-soft'), hexOf(worstAt('--color-aj-card-veil-end'))),
+    ).toBeGreaterThanOrEqual(3);
+    // The check badge's glyph on its green.
+    expect(
+      contrast(token('--color-aj-done-ink'), token('--color-aj-done-deep')),
+    ).toBeGreaterThanOrEqual(4.5);
+    // Forced colours drop the art; the system backplate carries the words.
+    expect(desktopCss).toMatch(/#adventure-journal-window \.aj-card-art\s*\{\s*display:\s*none/);
+  });
+
+  it('lifts a hovered card without scaling it, and keeps the drawer cards 44px tall', () => {
+    for (const selector of [
+      '#adventure-journal-window .aj-card:hover',
+      '#adventure-journal-window .aj-card',
+      '#adventure-journal-window .aj-card-art img',
+    ]) {
+      expect(rule(desktopCss, selector), selector).not.toMatch(/scale\(|transform:/);
+    }
+    for (const line of rule(desktopCss, '#adventure-journal-window .aj-card')
+      .split(/[;,]/)
+      .filter((l) => l.includes('calc('))) {
+      expect(line).toContain('var(--motion-scale)');
+    }
+    const card = rule(desktopCss, '#adventure-journal-window .aj-card > .aj-instance-toggle');
+    expect(Number(card.match(/min-height:\s*(\d+)px/)?.[1])).toBeGreaterThanOrEqual(44);
+    expect(
+      rule(
+        mobileCss,
+        'body.mobile-touch #adventure-journal-window .aj-instance-toggle,\n' +
+          '  body.mobile-touch #adventure-journal-window .aj-boss,\n' +
+          '  body.mobile-touch #adventure-journal-window .aj-group-bar',
+      ),
+    ).toMatch(/min-height:\s*44px/);
+    // A row focused above the fold lands below the sticky search, not under it.
+    const navTop = rule(desktopCss, '#adventure-journal-window .aj-nav-top');
+    const topHeight = (body: string, input: number) => {
+      const pad = body.match(/padding:\s*(\d+)px \d+px (\d+)px/);
+      return Number(pad?.[1]) + Number(pad?.[2]) + input;
+    };
+    const desktopPad = Number(
+      rule(desktopCss, '#adventure-journal-window .aj-nav').match(
+        /scroll-padding-top:\s*(\d+)px/,
+      )?.[1],
+    );
+    expect(desktopPad).toBeGreaterThanOrEqual(topHeight(navTop, 38));
+    const phonePad = Number(
+      rule(mobileCss, 'body.mobile-touch #adventure-journal-window .aj-nav').match(
+        /scroll-padding-top:\s*(\d+)px/,
+      )?.[1],
+    );
+    expect(phonePad).toBeGreaterThanOrEqual(
+      topHeight(rule(mobileCss, 'body.mobile-touch #adventure-journal-window .aj-nav-top'), 44),
+    );
+    // Forced colours keep the bar's lit segments.
+    expect(desktopCss).toMatch(/\.aj-card-bar i\.on\s*\{\s*background:\s*Highlight/);
+    // The search stays on top of the scrolling list, and steps aside for its results.
+    expect(rule(desktopCss, '#adventure-journal-window .aj-nav-top')).toMatch(/position:\s*sticky/);
+    expect(rule(desktopCss, '#adventure-journal-window .aj-nav.aj-searching .aj-nav-top')).toMatch(
+      /position:\s*static/,
+    );
+  });
+
   it('gives each difficulty crest its own lit colour identity, readable and motion-safe', () => {
     for (const tier of ['normal', 'heroic', 'mythic']) {
       const own = rule(desktopCss, `#adventure-journal-window .aj-tier-${tier}`);
@@ -376,6 +544,52 @@ describe('Adventure Journal styles', () => {
     // The rejected skins' palettes are gone.
     expect(tokensCss).not.toContain('--color-rbg-');
     expect(tokensCss).not.toContain('--tex-aj-');
+  });
+
+  it('lights a moved Heroic number in the Heroic fire, readable, with its mark to match', () => {
+    const lit = rule(
+      desktopCss,
+      '#adventure-journal-window .aj-heroic-value,\n  #tooltip .aj-heroic-value',
+    );
+    expect(lit).toContain('color: var(--color-aj-tier-heroic)');
+    expect(lit).toContain('var(--color-aj-tier-heroic-wash)');
+    expect(lit).toMatch(/font-weight:\s*700/);
+    const mark = rule(desktopCss, '#adventure-journal-window .rbg-mark-heroicChanged');
+    expect(mark).toContain('color: var(--color-aj-tier-heroic)');
+    // The ink keeps 4.5:1 over its own wash laid on any panel it sits on.
+    const wash = tokensCss.match(/--color-aj-tier-heroic-wash:\s*(#[0-9a-f]{8})/i)?.[1] ?? '';
+    expect(wash).toMatch(/^#[0-9a-f]{8}$/i);
+    const alpha = Number.parseInt(wash.slice(7), 16) / 255;
+    for (const ground of ['--color-aj-panel', '--color-aj-panel-hover', '--color-aj-well']) {
+      const base = token(ground);
+      const mixed = `#${[1, 3, 5]
+        .map((i) =>
+          Math.round(
+            alpha * Number.parseInt(wash.slice(i, i + 2), 16) +
+              (1 - alpha) * Number.parseInt(base.slice(i, i + 2), 16),
+          )
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')}`;
+      expect(contrast(token('--color-aj-tier-heroic'), mixed), ground).toBeGreaterThanOrEqual(4.5);
+    }
+    // The Normal value aside: hidden but read aloud on a closed row, shown in
+    // an opened ability's full text and do-line.
+    expect(rule(desktopCss, '#adventure-journal-window .aj-heroic-was')).toMatch(
+      /clip-path:\s*inset\(50%\)/,
+    );
+    expect(
+      rule(
+        desktopCss,
+        '#adventure-journal-window .aj-ab-detail > p .aj-heroic-was,\n  #adventure-journal-window .aj-ab.open .aj-ab-do .aj-heroic-was',
+      ),
+    ).toMatch(/position:\s*static/);
+    // Forced colours drop the wash and the fire ink: an underline and a
+    // system outline keep the number apart.
+    expect(desktopCss).toMatch(
+      /@media \(forced-colors: active\) \{[^@]*\.aj-heroic-value,\s*#tooltip \.aj-heroic-value \{\s*outline: 1px solid Highlight;\s*text-decoration: underline;/,
+    );
   });
 
   it('retires the party-frames guide button and the old window id', () => {

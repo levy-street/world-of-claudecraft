@@ -5,6 +5,7 @@ import { DUNGEON_X_THRESHOLD } from '../data';
 import { IGNIVAR_RAID_ROOM_IDS, isIgnivarRaidRoom } from '../ignivar_raid_ids';
 import type { InstanceSlot } from '../sim';
 import type { SimContext } from '../sim_context';
+import { finderListingLevelEligible } from '../social/finder_level_band';
 import type { Entity } from '../types';
 import { claimedInstanceAt, enterDungeon, instanceClaimHolds } from './dungeons';
 
@@ -126,8 +127,10 @@ export function expeditionAdmission(
     !ctx.entities.has(claim.exitId) ||
     !expeditionPlayerAvailable(ctx, pid) ||
     expeditionFinished(ctx, claim, activity) ||
-    player.level < activity.minLevel ||
-    player.level > activity.maxLevel
+    // A recruitment listing is a premade listing: minLevel only, no maxLevel
+    // cap (social/finder_level_band.ts). The anti-boost kill XP rule
+    // (progression/anti_boost_xp.ts) handles a high-level helper.
+    !finderListingLevelEligible(activity, player.level)
   )
     return false;
   // The shared door preflight also checks attunement, difficulty lockouts,

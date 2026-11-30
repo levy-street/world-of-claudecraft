@@ -408,7 +408,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'bossJournal.smithHeart.heat.phaseThreeSummary': '体力{two}から最後まで。',
   'bossJournal.smithHeart.heat.cinderName': '転がる燃え殻',
   'bossJournal.smithHeart.heat.cinderSummary':
-    '{every}秒ごとに、巨大な燃え殻が岸に落ちて{land}ヤード以内に{lMin}～{lMax}を与え、プレイヤー1人を毎秒{speed}ヤードで追う。追いつかれるとそのプレイヤーは死に、{splash}ヤード以内の全員が{sMin}～{sMax}を受ける。打つたびに{knock}ヤード押し返され、その後{crust}秒間は押し返せない。倒すことはできない。',
+    '{every}秒ごとに、巨大な火球が岸に落ちて{land}ヤード以内に{lMin}～{lMax}を与え、プレイヤー1人を毎秒{speed}ヤードで追う。追いつかれるとそのプレイヤーは死に、{splash}ヤード以内の全員が{sMin}～{sMax}を受ける。打つたびに{knock}ヤード押し返され、その後{crust}秒間は押し返せない。倒すことはできない。',
   'bossJournal.smithHeart.heat.cinderResponse':
     '追われているプレイヤーが引き回し、担当のプレイヤーが交代で打ち返すこと。',
   'bossJournal.smithHeart.heat.lateSummary':
@@ -912,6 +912,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.yourRole': '自分の役割',
   'hudChrome.finder.createQueueLocked': '公開する前にマッチング待機列から抜けてください。',
   'hudChrome.finder.noCreateActivities': 'このカテゴリには参加条件を満たすコンテンツがありません。',
+  'hudChrome.finder.levelMinimum': 'レベル{level}以上が必要',
+  'hudChrome.finder.createOverLevelHint':
+    'あなたはこのコンテンツのレベル範囲（最大{max}）を超えています。グループ内で最もレベルの高いメンバーより{gap}レベル以上低い敵を倒しても、グループの誰にも経験値が入りません。',
+  'hudChrome.antiBoost.noKillXp':
+    'グループメンバーの誰かがこの敵より{levels}レベル以上高いため、ここで倒しても経験値は得られません。',
   'hudChrome.finder.showGuide': '攻略を見る',
   'hudChrome.finder.hideGuide': '攻略を隠す',
   'hudChrome.finder.levelUnavailable': '対象レベル範囲外',
@@ -8609,6 +8614,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '匠の残り火',
   'hudChrome.raidLockout.heroicName': 'ヒロイック:{name}',
   'hudChrome.raidLockout.heroicLocked': 'ヒロイックの{name}にロックされています。',
+  'hudChrome.raidLockout.noDuel': '{name}では決闘できません。',
   'hudChrome.raidLockout.bossSavedNoLoot':
     '今週はすでにこのボスを倒しているため、あなたへの戦利品はありません。',
   'hudChrome.raidLockout.bossNameHeroic': '{raid}:{boss}(ヒロイック)',
@@ -14783,6 +14789,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.lockoutWeekly': '各ボスに週間ロックアウト',
   'hudChrome.finder.lockoutNone': 'ロックアウトなし',
   'hudChrome.finder.lockedFor': '約 {minutes} 分ロック中',
+  'hudChrome.finder.bossSaves': '今週セーブ済みのボス：{saved}/{total}',
   'hudChrome.finder.attunement': '前提クエストが必要：{quest}',
   'hudChrome.finder.heroicMarks': 'ヒロイックの証：1 人 {count} 個',
   'hudChrome.finder.entrance': '入口：{zone}',
@@ -14829,6 +14836,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.openListings': '公開中の募集',
   'hudChrome.finder.boardEmpty': '現在募集はありません。作成してみましょう！',
   'hudChrome.finder.boardLeaderGate': '募集を出せるのはパーティリーダーだけです。',
+  'hudChrome.finder.boardEmptyNoPublish': '現在募集はありません。',
+  'hudChrome.finder.createGateExists': 'あなたのグループはすでに募集中です。',
+  'hudChrome.finder.createGateExistsHint': '別の募集を出すには、今の募集を終了してください。',
+  'hudChrome.finder.createGateLevel': 'グループを作成するにはレベル {level} に到達してください。',
+  'hudChrome.finder.createGateNoLevel': 'あなたのレベルに合うグループ活動はありません。',
+  'hudChrome.finder.createGateFull':
+    'あなたのレベルで参加できる活動はすべて、パーティがすでに満員です。',
+  'hudChrome.finder.createGateRaidLevel': 'レイドはレベル {level} で解放されます。',
   'hudChrome.finder.publishListing': '募集を作成',
   'hudChrome.finder.activity': 'コンテンツ',
   'hudChrome.finder.publish': '掲載',
@@ -14986,6 +15001,61 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.mech.shared_pyre': '共有の火葬（集合円、ダメージを分担）',
   'hudChrome.finder.mech.anvils_decree': '金床の勅令（全体への三連ハンマー打撃、回復で耐える）',
   'hudChrome.finder.mech.masters_assembly': '匠の組立（鍛冶場の光線を遮る、遮る役を交代）',
+  'hudChrome.finder.mech.heart_mountains_wrath':
+    '山の怒り（術者から見て柱の反対側、柱の陰に隠れる）',
+  'hudChrome.finder.mech.heart_wake_the_stone':
+    '石の目覚め（次の山の怒りに必要な詠唱だけを通し、残りは妨害する）',
+  'hudChrome.finder.mech.heart_mountains_rush':
+    '山の突進（印を受けたら、自分とフロスマールの間に呪われた柱を挟む）',
+  'hudChrome.finder.mech.heart_hammers_weight': '槌の重み（命中したらすぐにタンク交代）',
+  'hudChrome.finder.mech.heart_song_of_the_seam': '鉱脈の歌（毎回詠唱妨害する）',
+  'hudChrome.finder.mech.heart_grieving_fury':
+    '嘆きの憤怒（2体の体力を一緒に削り、近い間隔で倒す）',
+  'hudChrome.finder.mech.heart_bellows_wind':
+    'ふいごの風（風に向かって歩き、縁の近くで立ち止まらない）',
+  'hudChrome.finder.mech.heart_circle_of_calm':
+    '凪の円（隊長テサリーの円が中のプレイヤーを錨で留める）',
+  'hudChrome.finder.mech.heart_indrawn_breath': '吸い込む息（口からまっすぐ離れる方向へ歩く）',
+  'hudChrome.finder.mech.heart_summit_roar': '頂の咆哮（近くに立ち、突風の間は向かって歩いて戻る）',
+  'hudChrome.finder.mech.heart_bellows_blow': 'ふいごの一撃（重複するタンク交代の吹き飛ばし）',
+  'hudChrome.finder.mech.heart_islands_of_the_wind':
+    '風の浮島（体力半分で浮島を片付け、両方の静風石を鎮める）',
+  'hudChrome.finder.mech.heart_thunders_cradle':
+    '雷のゆりかご（持ち上げられたプレイヤーの金色の円の下に集まる）',
+  'hudChrome.finder.mech.heart_knotted_gale':
+    '結ばれた疾風（ヒロイック限定、拾って最寄りの縁から投げ捨てる）',
+  'hudChrome.finder.mech.heart_quenching_cold':
+    '焼き入れの冷気（3人以上で身を寄せ合い、動き続ける）',
+  'hudChrome.finder.mech.heart_encased_in_rime':
+    '霜に閉ざされる（冷気のバーを決して満タンにしない）',
+  'hudChrome.finder.mech.heart_groaning_ice': '軋む氷（氷にひびが入る前に集団を移動させる）',
+  'hudChrome.finder.mech.heart_living_rime': '生ける霧氷（ヒーラーは真っ先に殻を砕く）',
+  'hudChrome.finder.mech.heart_tempering_strike': '焼き入れの一撃（重複するタンク交代デバフ）',
+  'hudChrome.finder.mech.heart_crossing_blade': '交差する刃（印を受けたら、線をレイドから離す）',
+  'hudChrome.finder.mech.heart_wheel_of_the_hearth': '炉床の輪（暗い区画に立ち、炎が消えたら移る）',
+  'hudChrome.finder.mech.heart_basalt_fist':
+    '玄武岩の拳（印を受けたらその場を離れ、通り道の隙間に立つ）',
+  'hudChrome.finder.mech.heart_cinder_grip': '燼の握り（重複するタンク交代デバフ）',
+  'hudChrome.finder.mech.heart_overflows':
+    '湧泉の氾濫（溶岩の波の光る隙間へ歩き、湧泉の落とし子を止める）',
+  'hudChrome.finder.mech.heart_hearthseeds':
+    '炉床の種（レイドから離れた場所にまとめて落とし、走って離れる）',
+  'hudChrome.finder.mech.heart_rolling_cinder':
+    '転がる燃え殻（追われているプレイヤーが引き回し、他の者が打ち返す）',
+  'hudChrome.finder.mech.heart_live_coal':
+    '生きた熾火（ヒロイック限定、ヒーラーが吸収を削り、抱えた者は互いに離れる）',
+  'hudChrome.finder.mech.heart_four_quarters':
+    '四つの区画（アッシュグランドは立っている区画の力を取り込む）',
+  'hudChrome.finder.mech.heart_overload': '過負荷（タンクが順番に区画を引きずって回る）',
+  'hudChrome.finder.mech.heart_elemental_strike': '元素の一撃（重複するタンク交代デバフ）',
+  'hudChrome.finder.mech.heart_weight_of_the_anvil':
+    '金床の重み（レイド全員が印を受けたプレイヤーのもとへ集まる）',
+  'hudChrome.finder.mech.heart_opposing_elements':
+    '対立する元素（自分の対と合流する。火と氷、大地と雷）',
+  'hudChrome.finder.mech.heart_call_of_the_quarters':
+    '四区画の呼び声（詠唱が終わる前に欠片をすべて倒す）',
+  'hudChrome.finder.mech.heart_forge_fury':
+    '炉の怒り（ヒロイック限定、ハードエンレイジ。時間内にボスを倒す）',
 
   'hudChrome.steam.link': 'Steamと連携',
   'hudChrome.steam.unlink': 'Steam連携を解除',
@@ -26982,6 +27052,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureJournal.expandInstance': '{instance}のボスを表示',
   'hudChrome.adventureJournal.collapseInstance': '{instance}のボスを隠す',
   'hudChrome.adventureJournal.bossProgress': '撃破 {defeated}/{total}',
+  'hudChrome.adventureJournal.dungeonsCleared': 'クリア {cleared}/{total}',
+  'hudChrome.adventureJournal.cardCleared': 'クリア済み',
+  'hudChrome.adventureJournal.cardBossesPlural.one': 'ボス{count}体',
+  'hudChrome.adventureJournal.cardBossesPlural.other': 'ボス{count}体',
   'hudChrome.adventureJournal.youAreHere': '現在地',
   'hudChrome.adventureJournal.inCombat': '戦闘中',
   'hudChrome.adventureJournal.kindRaid': 'レイド',

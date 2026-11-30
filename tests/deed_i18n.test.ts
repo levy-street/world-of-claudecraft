@@ -103,25 +103,28 @@ describe('deed_i18n English resolution', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346.
     // 352 with Lantern Hall's six (three contract milestones, three bought titles).
     // 376 with the Smith's Heart's seven (hidden while the raid is dev-gated).
-    expect(manifest.filter((row) => row.field === 'name').length).toBe(376);
+    // 378 with its Heroic parity pair (the Heroic clear and the flawless title).
+    expect(manifest.filter((row) => row.field === 'name').length).toBe(378);
     // 289 descs at the release/v0.43.0 merge: plus the eight world-quest deeds.
     // 296 with the seven faction standing deeds. 298 with the two Clue Scroll
     // casket deeds. 300 with the Coinsack deed, 303 with the Mirefen three.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 327.
     // 333 with Lantern Hall's six.
-    // 357 with the Smith's Heart's seven.
-    expect(manifest.filter((row) => row.field === 'desc').length).toBe(357);
+    // 357 with the Smith's Heart's seven. 359 with its Heroic parity pair.
+    expect(manifest.filter((row) => row.field === 'desc').length).toBe(359);
     // 668 rows: 318 names + 299 descs + 51 titles (the three faction Champion
     // titles Riftwarden, Dawnkeeper and Forgemaster join the 47, then the
     // Clue Scroll Treasure Hunter title); 670 with the Coinsack deed's name and desc;
     // 676 with the Mirefen three.
     // 740 with Lantern Hall's six names, six descs and three titles.
     // 799 with the Smith's Heart's seven names and seven descs (no titles).
-    expect(manifest.length).toBe(799);
+    // 804 with its Heroic parity pair: two names, two descs, the Unshattered title.
+    expect(manifest.length).toBe(804);
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 725 rows, 52 titles
     // (the Drowned Temple lore guide's Witness of the Choir).
     // 55 with Lantern Hall's three (Writ-Runner, Hallsworn, of Lantern Hall).
-    expect(manifest.filter((row) => row.field === 'title').length).toBe(66);
+    // 67 with the Smith's Heart's flawless title (the Unshattered).
+    expect(manifest.filter((row) => row.field === 'title').length).toBe(67);
     expect(manifest.filter((row) => row.id === 'cmb_balgath')).toEqual([
       { id: 'cmb_balgath', field: 'name', source: 'Foreman No More' },
       {

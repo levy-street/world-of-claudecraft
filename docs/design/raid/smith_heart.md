@@ -1947,6 +1947,47 @@ fights here, 73 on the Quench (no pressure on its healers). So:
 - Every aura tooltip names the resolved Normal value too (`src/ui/*_aura_effect.ts`, Normal's
   factor no longer 1).
 
+**The trash tier rule (owner's call of 2026-11-29: Heroic trash is harder than Normal's).** Until
+then the trash spawned as authored on both tiers (the raid claims Heroic through
+`SELF_TUNED_HEROIC_DUNGEON_IDS`, with no generic heroic transform). Now a Heroic claim spawns the
+eight trash templates of the spawn list (the Hammer, Ring, Breath, Quench and Heat warders and the
+three callers) on the raid's own Heroic step, `SELF_TUNED_HEROIC_TRASH_TUNING` in
+`src/sim/content/dungeon_difficulty.ts` (applied by `src/sim/instances/difficulty.ts`); no boss
+body and no fight's add is named, since those own their tier numbers (the pull's `healthMult` and
+`swingMult`, the adds' own rows), so nothing is scaled twice. Health is the bosses' step, Heroic
+row over Normal row; damage is the owner's decision:
+
+- Health x1.29: the mean of the five `healthMult` ratios (the Breath 1.09, the Council 1.18, the
+  Heat 1.47, the Quench 1.18, the Masterless Strength 1.525).
+- Melee x1.29 (the swing cleave follows the swing) and the callers' bolts x1.29
+  (`mechanicDamageMult`): the owner's decision of 2026-11-29, Heroic trash must hit harder, not
+  only last longer, so the damage step equals the health step. (The bosses' own swing step reads
+  lower, the mean `swingMult` ratio of the Breath, the Heat and the Quench about 1.03; the first
+  cut of this rule used it and left Heroic trash barely harder hitting than Normal's.)
+- The heroic move-speed floor every heroic instance uses (`heroicMoveSpeed`, 8 yd/s): Heroic
+  trash cannot be kited on foot. One exemption, the owner's decision of 2026-11-29
+  (`keepAuthoredSpeed`): the Hammer Vein Warder keeps its authored 4.2 yd/s on Heroic. It is
+  meant to be the slow stone, and its run clip only stretches to about 5 yd/s, so 8 would slide
+  its feet. Every other trash template keeps the floor.
+- Level and armor stay the template's (no boss row moves either).
+
+Measured on 2026-11-29 with the intake bench of `scripts/healing_montecarlo.ts` (the level-20
+best-in-slot prot warrior, buffed, Defensive Stance, threat pinned, every pack of three in melee,
+4 runs of 90 s, trash kits inert, so the callers' bolts are not in it), Normal then Heroic, after
+the owner's damage step: the tank takes 41 to 44 then 53 to 57 damage a second per pack (the
+Hammer and the Ring packs 41 and 44 then 53 and 57, the Breath, Quench and Heat packs 41 then
+53; biggest hit 55 then 71; a warder swings 115 to 180 then 149 to 232), the pack's pool is
+7,682 to 8,280 then 9,909 to 10,680, about 5.5 to 5.9 then 7.1 to 7.6 seconds of a 1,400 DPS
+raid, so a Heroic pull deals the tank about 1.66 times a Normal pull's damage over its life
+(1.29 squared). A caller's bolt adds about 23 a second on Heroic (18 on Normal), unmitigated,
+to whoever it targets (110 to 140 every 7 s, x1.29: about 142 to 181). Still well under the
+five-mans' heroic pack budget (about 250 a second average, 450 at the heaviest, on the same
+bench) and within one healer's 150 to 205: a fair pull on both tiers, the Heart's trash a
+route, not a check.
+
+Pinned by `tests/smith_heart_heroic_trash.test.ts` (the health derivation from the five rows, the
+decided damage step equal to it, and the Hammer Vein Warder's speed exemption included).
+
 
 **The hard enrage: Forge-Fury (owner-approved, 2026-11-25).** One berserk every boss of the raid
 shares on Heroic and Mythic (`encounters/smith_heart/hard_enrage.ts`, its rules and numbers
@@ -3470,7 +3511,7 @@ IP-checked in `docs/design/naming-audit.md`). Cosmetic only, like every deed rew
 | Command | Does |
 |---|---|
 | `/dev heart` | help line |
-| `/dev heart enter [normal]` | claim a fresh run and step in at the Cleft |
+| `/dev heart enter [normal\|heroic]` | step in at the Cleft through the real claim path: a named tier (the leader's) gives up a live run of the other tier and claims a fresh one, so `heroic` playtests the Heroic trash, the per-boss Heroic lock and the finale pay; bare, the party's live run, else a fresh Normal one |
 | `/dev heart tp <area or boss>` | jump inside the run (enters first): cleft, gallery, pit, balcony, ring, ringse, ringsw, breath, bridge, cornice, quench, ice, lake, heat, forge, anvil, heart or portal (the Seal Dais beside the portal), heartroom or final (the Heart's Arrival Terrace); a guardian's name (hammer, breathboss, quenchboss, heatboss) lands beside it |
 | `/dev heart kill <what>` | kill a vein's fight (hammer: the whole Hammer Council; breath, quench, heat), the final boss (final), all four guardians (guardians), one pack (`pack h1` and so on), every pack (trash), or all; kills credit through the normal death path, so gates and seal follow on the next tick |
 | `/dev heart gates` | open every gate of the run |
@@ -3608,23 +3649,34 @@ captures and review before the next:
 - [ ] Set `guideVisible` true and regenerate the wiki (`npm run wiki:content`), plus
       any `guide.*` prose keys.
 - [x] Book of Deeds records for the raid and its bosses (`src/sim/content/deeds.ts`,
-      `docs/design/deeds.md`): seven, hidden while gated; unhide them with the flag.
-- [ ] Reliquary rows for the five raid weapon appearances (the launch guard demands them).
+      `docs/design/deeds.md`): nine (the clear, five feats, the meta, the Heroic clear and
+      the flawless Heroic title, the Unshattered), hidden while gated; they unhide with the flag.
+- [x] Reliquary rows for the five raid weapon appearances and the title: authored behind
+      the flag (`src/sim/content/reliquary.ts`), so they appear with it.
 - [ ] Fill `SMITH_HEART_NORMAL_LOOT_ITEM_IDS` with the Normal items (the essence coffer's pool).
 - [ ] Reliquary pages for its unique loot (`docs/design/reliquary.md`).
 - [ ] i18n: English `t()` keys for every player string, entity names in
       `src/ui/world_entity_i18n.ts`, sim lines in `src/ui/sim_i18n.ts`, non-Latin
       fills for wordy names (M16).
-- [ ] Finder entry next to the Ignivar raid family (`src/sim/content/dungeon_finder.ts`).
-- [ ] Raid lockout, loot tables, committed WebP art for every new item id.
+- [x] Finder entry next to the Ignivar raid family (`src/sim/content/dungeon_finder.ts`):
+      ONE whole-raid activity per difficulty, `released: SMITH_HEART_PLAYABLE`; the finder
+      reads its per-boss saves, its tactics panel is this raid's journal page, its card art
+      the Hearth. The flip still needs each finder encounter's prerendered portrait
+      (`scripts/render_finder_portraits.mjs`, once the bodies are the raid's own).
+- [x] Raid lockout (per boss, weekly).
+- [x] Heroic claimable in play (`SELF_TUNED_HEROIC_DUNGEON_IDS`: no generic heroic
+      transform) and paid like the other raids' finals (3 Heroic Marks, the Wyrmfall
+      Cores, the 20g raid finale gold), Spirit Bomb raid-pull guard, combat parses as a
+      raid, duels refused, the raid return route, the Weekly Vault's per-boss shelves.
+- [ ] Loot tables, committed WebP art for every new item id (the loot design).
 - [ ] Placeholder list empty; all names IP-checked.
 - [ ] `content-obligations-reviewer` run over the content diff.
 
 ## 14. Open questions
 
-1. Heroic at launch, or later as Ignivar did?
-2. Attunement quest to enter (proposed: a short one with Thessaly at Highwatch), or
-   open entry?
+1. Resolved (owner, 2026-11-28: "do everything the other raids have"): Heroic ships
+   with the raid; Mythic stays dev-only ("coming soon" in the journal).
+2. Resolved (owner, 2026-11-28): open entry, no attunement quest, as the Crucible.
 3. Ring width: keep 16 yd, or narrow to the pages' 14 yd once packs and pulls are
    playtested?
 4. Resolved (phase 2C, owner): the dais has a second way in, the North Stair from the

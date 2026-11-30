@@ -52,6 +52,7 @@ import type {
   NpcDef,
   TrashKitDef,
 } from '../types';
+import { NYTHRAXIS_HEROIC_COPPER } from './dungeon_difficulty';
 import {
   BREATH,
   CLEFT,
@@ -718,8 +719,14 @@ export const SMITH_HEART_MOBS: Record<string, MobTemplate> = {
       3.6,
     ),
     // Its essence flees at its fall; the remnant it leaves is a personal quest drop for
-    // everyone on the entrance's essence quest (content/smith_heart_rewards.ts).
-    loot: [{ itemId: SMITH_HEART_ESSENCE_ITEM, chance: 1, questId: SMITH_HEART_ESSENCE_QUEST }],
+    // everyone on the entrance's essence quest (content/smith_heart_rewards.ts). Then the
+    // raid finale's money (the shipped raids' bases: 15g Normal, the 20g raid Heroic base,
+    // docs/design/dungeon-gold.md). Its gear is the loot design's (not wired yet); entries
+    // APPEND, never reorder (the roll's draw order).
+    loot: [
+      { itemId: SMITH_HEART_ESSENCE_ITEM, chance: 1, questId: SMITH_HEART_ESSENCE_QUEST },
+      { copper: 150000, heroicCopper: NYTHRAXIS_HEROIC_COPPER, chance: 1 },
+    ],
     ccImmune: true,
     slowImmune: true,
     // Its body's edge (the team's playtest of 2026-11-25: the hitbox felt too

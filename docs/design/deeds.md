@@ -240,9 +240,13 @@ authors deeds like any other.
 
 One deferral, not an exemption: **the Smith's Heart** raid ships dev-gated
 (`SMITH_HEART_PLAYABLE = false` in `src/sim/content/smith_heart.ts`: no
-overworld door, no loot, hidden from the Guide). Its seven deeds (the clear,
-five encounter feats paying the raid's weapon appearances, and the meta paying
-the Quarryheart Charger; `src/sim/content/smith_heart_rewards.ts`) are authored
+overworld door, no loot, hidden from the Guide). Its nine deeds (the clear,
+five encounter feats paying the raid's weapon appearances, the meta paying
+the Quarryheart Charger, and the parity pair the other raids carry: the Heroic
+clear `dgn_smith_heart_heroic` and the flawless Heroic title deed
+`dgn_smith_heart_flawless`, "the Unshattered", a `FLAWLESS_TASKS` perfection task
+whose title is what brings a Heart achievement to the Discord feed;
+`src/sim/content/smith_heart_rewards.ts`) are authored
 now but carry `hidden: SMITH_HEART_DEEDS_HIDDEN`: invisible until earned, out of
 the Guide and every public surface, out of Book completion, so no player sees a
 deed they cannot earn while dev testers can earn and inspect them. They are the

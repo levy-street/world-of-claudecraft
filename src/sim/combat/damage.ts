@@ -68,6 +68,7 @@ import {
   recordCorpseHarvestDeath,
   releaseCorpseHarvest,
 } from '../professions/corpse_harvest_session';
+import { resolveAntiBoostKill } from '../progression/anti_boost_xp';
 import {
   pvpDamageMultiplier,
   worldPvpOnOwnedPetDamaged,
@@ -1987,6 +1988,10 @@ export function handleDeath(
       }
       // combo points are character-bound: unspent points survive the kill and
       // carry to the next target (they fade on their own via updateComboExpiry)
+      // Anti-boost (progression/anti_boost_xp.ts): inside an instance, a group
+      // member far above the mob zeroes the kill's XP for everyone; quest
+      // credit below still runs. Draws no rng.
+      const noKillXp = resolveAntiBoostKill(ctx, e, eligible, claimedInst, run);
       for (const member of eligible) {
         const mE = ctx.entities.get(member.entityId);
         if (!mE) continue;
@@ -1996,7 +2001,7 @@ export function handleDeath(
         const xpGain = Math.round(
           (mobXpValue(e.level, mE.level) * eliteMult * bonus) / eligible.length,
         );
-        if (xpGain > 0) grantXp(ctx, xpGain, member, { fromKill: true });
+        if (xpGain > 0 && !noKillXp) grantXp(ctx, xpGain, member, { fromKill: true });
         ctx.onMobKilledForQuests(e, member);
         ctx.onMobKilledForWorldQuests(e, member);
       }

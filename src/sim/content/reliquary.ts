@@ -32,6 +32,8 @@ import {
   RIFT_LEGENDARY_ITEM_IDS,
   RIFT_RARE_ITEM_IDS,
 } from './rift/items';
+import { SMITH_HEART_PLAYABLE } from './smith_heart';
+import { SMITH_HEART_FEAT_DEEDS, SMITH_HEART_META_DEED } from './smith_heart_rewards';
 import { VAULT_MATERIAL_POOL } from './treasure_maps';
 
 /** Top-level shelf ids (Overview is virtual UI, not a catalog shelf row). */
@@ -251,6 +253,8 @@ const fromActivity = (activityId: ReliquaryActivitySourceId): ReliquarySourceHin
   hint({ sourceKind: 'activity', sourceId: activityId });
 const fromZone = (zoneId: string): ReliquarySourceHint =>
   hint({ sourceKind: 'zone', sourceId: zoneId });
+const fromDeed = (deedId: string): ReliquarySourceHint =>
+  hint({ sourceKind: 'deed', sourceId: deedId });
 
 function items(...entries: readonly RelicEntry[]): ReliquaryRelicDef[] {
   return entries.map((e) => withSource({ kind: 'item', itemId: entryId(e) }, e));
@@ -303,8 +307,9 @@ export const RELIQUARY_HORIZON_MOUNTS = [
   // Emberwoven Sheaves. Earned reins remain owned after the event closes.
   'emberbristle_broom',
   // The Smith's Heart raid's reward (content/mounts.ts SMITHS_HEART_META_MOUNT). Its one door is
-  // the raid's meta-achievement, built in a later step, so it has no source hint yet and stays on
-  // the pending list (tests/reliquary_content.test.ts SOURCE_PENDING_RULING) until that lands.
+  // the raid's meta deed (src/sim/smith_heart_feat_rewards.ts grants it), a hidden deed while the
+  // raid is closed, so the hint naming it joins MOUNT_SOURCES with the flip and the slot stays on
+  // the pending list (tests/reliquary_content.test.ts SOURCE_PENDING_RULING) until then.
   'quarryheart_charger',
 ] as const;
 
@@ -379,6 +384,9 @@ const MOUNT_SOURCES: Readonly<
   // Hester sells it for five Emberwoven Sheaves (one per daily Old Thatchgrin kill), and
   // since round 10 Old Thatchgrin himself rarely drops it on a daily looted kill.
   emberbristle_broom: [fromVendor('gourdlight_keeper'), fromBoss('gourdlight_thatchgrin')],
+  // The Smith's Heart meta deed's mount: its door is that deed, named only once the raid opens
+  // (a hidden deed never surfaces in the Reliquary, not even as a source hint).
+  ...(SMITH_HEART_PLAYABLE ? { quarryheart_charger: fromDeed(SMITH_HEART_META_DEED) } : {}),
 };
 
 /** Mount slots carrying their MOUNT_SOURCES hints, with RELIQUARY_HORIZON_MOUNTS
@@ -423,10 +431,20 @@ export const RELIQUARY_HORIZON_WEAPON_SKINS = [
   'encore_bow',
   'meteorlatch_crossbow',
   'lantern_hall_sword',
-  // The Smith's Heart arms (seamcaller_maul, squallcrest_sword, rimelight_staff,
-  // hearthbrand_sword, duskwick_staff) are earned only through the raid's encounter feats, and
-  // the raid is dev-gated, so they get no Reliquary row until it ships
-  // (tests/smith_heart_launch_guard.test.ts demands the rows in the change that flips it).
+  // The Smith's Heart arms (content/weapon_skins.ts SMITHS_HEART_WEAPON_SKINS, in encounter
+  // order), earned only through the raid's encounter feats. Listed only once
+  // SMITH_HEART_PLAYABLE flips: until then the feats are hidden deeds, and a hidden deed's
+  // reward never enters the Reliquary (tests/smith_heart_launch_guard.test.ts and
+  // tests/smith_heart_launch_preview.test.ts pin both sides).
+  ...(SMITH_HEART_PLAYABLE
+    ? ([
+        'seamcaller_maul',
+        'squallcrest_sword',
+        'rimelight_staff',
+        'hearthbrand_sword',
+        'duskwick_staff',
+      ] as const)
+    : []),
 ] as const;
 
 // The skins NOT sold by the store (WeaponSkinDef.earnedFrom), each naming where it is earned.
@@ -436,6 +454,12 @@ const WEAPON_SKIN_SOURCES: Readonly<
   Partial<Record<(typeof RELIQUARY_HORIZON_WEAPON_SKINS)[number], ReliquarySourceHints>>
 > = {
   lantern_hall_sword: fromActivity('lantern_hall_quartermaster'),
+  // Each Smith's Heart arm's one door is its encounter's feat deed.
+  seamcaller_maul: fromDeed(SMITH_HEART_FEAT_DEEDS.hammer_council),
+  squallcrest_sword: fromDeed(SMITH_HEART_FEAT_DEEDS.breath),
+  rimelight_staff: fromDeed(SMITH_HEART_FEAT_DEEDS.quench),
+  hearthbrand_sword: fromDeed(SMITH_HEART_FEAT_DEEDS.heat),
+  duskwick_staff: fromDeed(SMITH_HEART_FEAT_DEEDS.masterless),
 };
 
 function weaponSkinEntries(
@@ -554,6 +578,9 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_pumpkin_hunter',
   // Gourdlight Eve's whole-event meta (round 12): the Gourdsworn, same locked rule.
   'feat_gourdlight_eve_complete',
+  // The Smith's Heart's flawless Heroic title (the Unshattered): a hidden deed until the raid
+  // ships, and a hidden deed never pages here, so it joins the page with the flip.
+  ...(SMITH_HEART_PLAYABLE ? (['dgn_smith_heart_flawless'] as const) : []),
 ] as const;
 
 // Profession lifetime mark ids (Phase 7). Prefer existing visited namespaces

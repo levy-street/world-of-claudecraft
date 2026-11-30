@@ -415,6 +415,61 @@ describe('AdventureJournalWindow', () => {
     ).toBe('false');
   });
 
+  it('folds the Dungeons into one bar that opens on a click or Right and folds on Left', () => {
+    journal.openJournal(SMITH_HEART_DUNGEON, HEAT_GUARDIAN, 'normal');
+    const bar = () => root.querySelector<HTMLElement>('[data-group="dungeon"]')!;
+    expect(bar().getAttribute('aria-expanded')).toBe('false');
+    expect(root.querySelector('[data-instance="hollow_crypt"]')).toBeNull();
+    expect(root.querySelectorAll('.aj-thumbs img')).toHaveLength(5);
+    bar().click();
+    expect(bar().getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(bar());
+    expect(root.querySelectorAll('#aj-cards-dungeon [data-instance]')).toHaveLength(5);
+    // A folded dungeon card steps back out to the bar with Left.
+    const crypt = root.querySelector<HTMLElement>('[data-instance="hollow_crypt"]')!;
+    crypt.focus();
+    crypt.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(document.activeElement).toBe(bar());
+    bar().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(bar().getAttribute('aria-expanded')).toBe('false');
+    bar().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(bar().getAttribute('aria-expanded')).toBe('true');
+    bar().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(document.activeElement?.getAttribute('data-instance')).toBe('hollow_crypt');
+    // Landing on a dungeon's page opens the group around it.
+    journal.close();
+    journal.openJournal('gravewyrm_sanctum', 'korzul_the_gravewyrm', 'normal');
+    expect(bar().getAttribute('aria-expanded')).toBe('true');
+    expect(selected()).toBe('korzul_the_gravewyrm');
+  });
+
+  it('paints the cards from the real lockouts and the lifetime kills', () => {
+    const week = 7 * 86_400_000;
+    world.lockouts = [COUNCIL_GUARDIAN, 'heart_breath_guardian', 'heart_quench_guardian'].map(
+      (mob) => ({ id: `smith_heart:${mob}`, msRemaining: week }),
+    );
+    world.bossKills = { morthen: 1 };
+    journal.openJournal(SMITH_HEART_DUNGEON, HEAT_GUARDIAN, 'normal');
+    expect(root.querySelector('.aj-group-sub')?.textContent).toBe('1 of 5 cleared');
+    const heart = () => root.querySelector(`[data-instance="${SMITH_HEART_DUNGEON}"]`)!;
+    expect(heart().querySelector('.aj-card-prog')?.textContent).toBe('3/5');
+    expect(heart().querySelectorAll('.aj-card-bar i.on')).toHaveLength(3);
+    expect(heart().getAttribute('aria-label')).toContain('3 of 5 defeated');
+    const status = (key: string) =>
+      root.querySelector(`.aj-nav [data-boss="${key}"] .aj-boss-status`)?.textContent;
+    expect(status('heart_quench_guardian')).toBe('Defeated');
+    expect(status(HEAT_GUARDIAN)).toBe('Next up');
+    expect(root.querySelector('.aj-boss.active .aj-boss-badge')).toBeNull();
+    expect(root.querySelectorAll('.aj-nav .aj-badge-defeated')).toHaveLength(3);
+    expect(root.querySelectorAll('.aj-nav .aj-badge-final')).toHaveLength(1);
+    // Heroic is its own lockout: nothing down there yet.
+    root.querySelector<HTMLButtonElement>('.rbg-segmented [data-difficulty="heroic"]')?.click();
+    expect(heart().querySelector('.aj-card-prog')?.textContent).toBe('5 bosses');
+    expect(status(HEAT_GUARDIAN)).toBeUndefined();
+    // The dungeons' cleared count is lifetime, so it holds on every tier.
+    expect(root.querySelector('.aj-group-sub')?.textContent).toBe('1 of 5 cleared');
+  });
+
   it('paints the banner with its summary, stat chips and the Mythic note', () => {
     journal.openJournal(SMITH_HEART_DUNGEON, HEAT_GUARDIAN, 'normal');
     expect(root.querySelector('.aj-kicker')?.textContent).toContain(

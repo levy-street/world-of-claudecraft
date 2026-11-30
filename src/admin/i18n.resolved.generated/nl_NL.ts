@@ -917,6 +917,7 @@ export const nl_NL: AdminTranslations = {
   "dungeon.drowned_temple": "De Verdronken Tempel",
   "dungeon.nythraxis_crypt": "Verlaten Crypte",
   "dungeon.nythraxis_boss_arena": "Nythraxis Raid-Arena",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "Het Ingestorte Reliekschrijn",
   "poi.eastbrook_vale.0": "Oostbeek",
   "poi.eastbrook_vale.1": "Wolvenloop",

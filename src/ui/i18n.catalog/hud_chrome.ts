@@ -2050,6 +2050,10 @@ export const hudChromeStrings = {
     // Entry-denied toast for a heroic daily lockout when no live countdown is
     // mirrored yet ({name} = dungeon name).
     heroicLocked: 'You are locked to Heroic {name}.',
+    // A duel refused inside a raid that forbids them (src/sim/social/duel.ts; the
+    // Smith's Heart, {name} = the raid's localized name). Wordy (M16): non-Latin
+    // fills in the overlays.
+    noDuel: 'You cannot duel in {name}.',
     // Display name for one boss of a per-boss raid lockout (the Smith's Heart:
     // src/sim/raid_boss_lockout_id.ts). {raid} = the raid's name, {boss} = the
     // boss page's name as the Adventure Journal titles it.
@@ -2059,6 +2063,14 @@ export const hudChromeStrings = {
     // The sim's line (and loot refusal) for a raider saved to a per-boss raid
     // boss this week: the boss still falls, it just pays them nothing.
     bossSavedNoLoot: 'You have already defeated this boss this week, so it holds no loot for you.',
+  },
+  // The anti-boost kill XP rule (src/sim/progression/anti_boost_xp.ts): the
+  // sim's once-per-run line when a group member 5 or more levels above an
+  // instance mob turns off kill experience ({levels} = that gap). Wordy (M16):
+  // non-Latin fills in the overlays.
+  antiBoost: {
+    noKillXp:
+      'A group member is {levels} or more levels above these enemies, so kills here give no experience.',
   },
   // The practice DPS tracker (src/ui/hud/practice/): the compact readout that
   // appears while the player targets or hits a training dummy. It reads the
@@ -5490,6 +5502,14 @@ export const hudChromeStrings = {
     expandInstance: 'Show the bosses of {instance}',
     collapseInstance: 'Hide the bosses of {instance}',
     bossProgress: '{defeated} of {total} defeated',
+    // The list's instance cards ({cleared}, {total}, {defeated}, {count} are
+    // formatted numbers): the folded Dungeons bar counts the dungeons whose
+    // final boss the character has ever felled; a card's pill reads Cleared,
+    // the bosses down this lockout, or its boss count.
+    dungeonsCleared: '{cleared} of {total} cleared',
+    cardCleared: 'Cleared',
+    cardProgress: '{defeated}/{total}',
+    cardBossesPlural: { one: '{count} boss', other: '{count} bosses' },
     youAreHere: 'You are here',
     inCombat: 'In combat',
     kindRaid: 'Raid',
@@ -5538,6 +5558,12 @@ export const hudChromeStrings = {
     factDamagePhysical: '{min} to {max} Physical damage',
     factDamageShadow: '{min} to {max} Shadow damage',
     factEvery: 'Every {seconds} sec',
+    // A number that moved on the Heroic tab, given its Normal value ({tier} =
+    // the Normal tier's name, {value} = the formatted Normal number): the
+    // hover title on the lit number, and the aside a screen reader (and a
+    // phone's opened line) reads right after it.
+    heroicNormalValue: '{tier}: {value}',
+    heroicNormalAside: '({tier}: {value})',
     // The personal progress strip on a boss page ({difficulty} = Normal or
     // Heroic, {count} = a formatted number of kills).
     progressLabel: 'Your progress on this boss',
@@ -10044,6 +10070,10 @@ export const hudChromeStrings = {
     lockoutWeekly: 'Weekly lockout on each boss',
     lockoutNone: 'No lockout',
     lockedFor: 'Locked for about {minutes} min',
+    // A raid that locks per boss (the Smith's Heart), partly saved this week
+    // (dungeon_finder_view.ts bossSavesFor). Wordy (M16): non-Latin fills in
+    // the overlays.
+    bossSaves: 'Bosses saved this week: {saved} of {total}',
     attunement: 'Requires attunement: {quest}',
     heroicMarks: 'Heroic Marks: {count} per player',
     entrance: 'Entrance: {zone}',
@@ -10064,6 +10094,16 @@ export const hudChromeStrings = {
     yourRole: 'Your role',
     createQueueLocked: 'Leave matchmaking before publishing.',
     noCreateActivities: 'No eligible activities in this category.',
+    // A create-form row the leader's level has not reached ({level} = its
+    // minLevel). A listing has no level cap, so only the minimum is named.
+    // Wordy (M16): non-Latin fills in the overlays.
+    levelMinimum: 'Requires level {level}',
+    // Create-form hint when the leader is above the picked activity's maxLevel
+    // ({max}); {gap} = the anti-boost gap that zeroes kill XP inside an
+    // instance (src/sim/progression/anti_boost_xp.ts, gap 4 + 1 = 5).
+    // Wordy (M16): non-Latin fills in the overlays.
+    createOverLevelHint:
+      "You are above this activity's level range (up to {max}). Enemies {gap} or more levels below the group's highest member give no kill experience to anyone in the group.",
     needsSpec: 'Choose a specialization to use the Dungeon Finder.',
     leaderNote: 'Only your party leader can queue the group.',
     chooseActivities: 'Choose activities',
@@ -10083,7 +10123,20 @@ export const hudChromeStrings = {
     slotState: '{role}: {accepted} of {total} ready',
     openListings: 'Open listings',
     boardEmpty: 'No listings right now. Publish one!',
+    // The same empty board when this player cannot publish (a createGate
+    // notice already says why), so it never invites an impossible action.
+    boardEmptyNoPublish: 'No listings right now.',
     boardLeaderGate: 'Only your party leader can publish a listing.',
+    // The Groups board notice shown in place of Create Group
+    // (dungeon_finder_create_gate_core.ts reasons, dungeon_finder_navigation.ts
+    // painter). {level} is a character level. Wordy (M16): non-Latin fills
+    // in the overlays.
+    createGateExists: 'Your group is already listed.',
+    createGateExistsHint: 'Close your listing to publish a different one.',
+    createGateLevel: 'Reach level {level} to create a group.',
+    createGateNoLevel: 'No group activity matches your level.',
+    createGateFull: 'Your party is already full for every activity at your level.',
+    createGateRaidLevel: 'Raids open at level {level}.',
     publishListing: 'Publish a listing',
     activity: 'Activity',
     publish: 'Publish',
@@ -10303,6 +10356,53 @@ export const hudChromeStrings = {
       shared_pyre: 'Shared Pyre (gathering circle, split the damage)',
       anvils_decree: "Anvil's Decree (three raid-wide hammer strikes, heal through)",
       masters_assembly: "The Master's Assembly (block the forge beams, rotate blockers)",
+      // The Smith's Heart (content/dungeon_finder.ts SMITH_HEART_RAID_ENCOUNTERS),
+      // the Hammer Council, the three guardians, then Ashgrand; each names the live
+      // mechanic and its answer, as the Adventure Journal's page does. Wordy (M16):
+      // non-Latin fills in the overlays.
+      heart_mountains_wrath:
+        "Mountain's Wrath (hide in a pillar's shadow, on the far side from the caster)",
+      heart_wake_the_stone:
+        'Wake the Stone (let through the cast the next Wrath needs, interrupt the rest)',
+      heart_mountains_rush:
+        "Mountain's Rush (marked: put the Cursed Pillar between you and Hrothmar)",
+      heart_hammers_weight: "Hammer's Weight (tank swap as soon as it lands)",
+      heart_song_of_the_seam: 'Song of the Seam (interrupt it every time)',
+      heart_grieving_fury: 'Grieving Fury (bring both low and kill them close together)',
+      heart_bellows_wind: 'Bellows Wind (walk into the wind, never stand still near the edge)',
+      heart_circle_of_calm: "Circle of Calm (Captain Thessaly's circles anchor the players inside)",
+      heart_indrawn_breath: 'Indrawn Breath (walk straight away from its mouth)',
+      heart_summit_roar: 'Summit Roar (stand close, then walk back into the gust)',
+      heart_bellows_blow: 'Bellows Blow (stacking tank-swap throw)',
+      heart_islands_of_the_wind:
+        'Islands of the Wind (at half health, clear the isles and still both Stillstones)',
+      heart_thunders_cradle: "Thunder's Cradle (gather under the lifted player's gold circle)",
+      heart_knotted_gale: 'Knotted Gale (heroic only, carry it and throw it off the nearest edge)',
+      heart_quenching_cold: 'Quenching Cold (huddle in groups of three or more and keep moving)',
+      heart_encased_in_rime: 'Encased in Rime (never let your cold bar fill)',
+      heart_groaning_ice: 'Groaning Ice (move the huddle before the ice cracks)',
+      heart_living_rime: 'Living Rime (healers break the crust first)',
+      heart_tempering_strike: 'Tempering Strike (stacking tank-swap debuff)',
+      heart_crossing_blade: 'Crossing Blade (marked: lead the line away from the raid)',
+      heart_wheel_of_the_hearth:
+        'Wheel of the Hearth (stand in a dark wedge, cross when the fire dies)',
+      heart_basalt_fist: 'Basalt Fist (marked: leave the spot, stand between the lanes)',
+      heart_cinder_grip: 'Cinder Grip (stacking tank-swap debuff)',
+      heart_overflows: 'Overflows (walk to the glowing gaps in the lava waves, stop the Wellspawn)',
+      heart_hearthseeds: 'Hearthseeds (drop them together away from the raid, then run)',
+      heart_rolling_cinder: 'Rolling Cinder (the hunted player kites it while others strike it)',
+      heart_live_coal: 'Live Coal (heroic only, healers burn the absorb, carriers keep apart)',
+      heart_four_quarters:
+        'The Four Quarters (Ashgrand draws the strength of the quarter it stands in)',
+      heart_overload: 'Overload (tanks drag it through the quarters in turn)',
+      heart_elemental_strike: 'Elemental Strike (stacking tank-swap debuff)',
+      heart_weight_of_the_anvil:
+        'Weight of the Anvil (the whole raid gathers on the marked player)',
+      heart_opposing_elements:
+        'Opposing Elements (meet your opposite: Fire with Ice, Earth with Lightning)',
+      heart_call_of_the_quarters:
+        'Call of the Quarters (kill every Splinter before the channel ends)',
+      heart_forge_fury: 'Forge-Fury (heroic only, a hard enrage: finish the boss in time)',
       // The Sunken Bastion's fifth pass (encounters/sunken_bastion).
       iron_cage: 'Iron Cage (mash your interact key to break out, allies can smash the bars)',
       drowned_anchor:

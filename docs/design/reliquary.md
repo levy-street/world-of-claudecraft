@@ -514,8 +514,14 @@ evaluated over the ownership options.
   must not reappear as an attribution.
 - **Source-hint vocabulary.** An uncollected silhouette lists EVERY real way to
   get it, in collection-log voice, with multiple hints per relic where multiple
-  routes exist. Kinds are `delve`, `rift`, `quest`, `store`, `activity`. All
-  weapon skins are `store`. The **Rift gear exclusion is permanent**: derived
+  routes exist. Kinds are `delve`, `rift`, `quest`, `store`, `activity`. The
+  weapon skins are `store`, except the earned ones: Lantern Hall's blade names
+  its `activity`, and the Smith's Heart's five arms (`SMITHS_HEART_WEAPON_SKINS`,
+  earned only through the raid's encounter feats) each name their feat `deed`.
+  Those five rows are listed only once `SMITH_HEART_PLAYABLE` flips, since the
+  feats are hidden deeds until then and a hidden deed's reward never enters the
+  Reliquary (`tests/smith_heart_launch_guard.test.ts`,
+  `tests/smith_heart_launch_preview.test.ts`). The **Rift gear exclusion is permanent**: derived
   tier-mirror pools paid out as one uniform pick are not a route a player can
   aim at a single relic, so they are not listed. The reins ladder IS such a
   route and is listed. The **recipe-pattern exclusion is likewise permanent**

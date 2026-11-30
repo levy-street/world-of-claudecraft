@@ -591,6 +591,7 @@ export const ko_KR: Record<string, string> = {
   'dungeon.drowned_temple': '익사한 신전',
   'dungeon.nythraxis_crypt': '버려진 납골당',
   'dungeon.nythraxis_boss_arena': '니트락시스 공격대 투기장',
+  'dungeon.smith_heart': '대장장이의 심장',
   'delve.collapsed_reliquary': '무너진 성물실',
   'poi.eastbrook_vale.0': '이스트브룩',
   'poi.eastbrook_vale.1': '늑대 사냥터',

@@ -42,6 +42,8 @@ const panel = (over: Partial<FinderBoardPanelView> = {}): FinderBoardPanelView =
   canCreate: true,
   createGate: null,
   createOptions: [],
+  createLocked: [],
+  createBlock: null,
   tags: [],
   guild: '',
   advert: null,
