@@ -2100,7 +2100,9 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED 5330 -> 5326: the corpse-loot decode (tap, hcb, ffa, and the new
     // per-boss lock bll) moved to src/net/corpse_loot_wire.ts, paying for the
     // corpseBossLootDenied read. wc -l. Exact count.
-    ceiling: 5326,
+    // LOWERED 5326 -> 5322: an NPC's offers decode (quests, held or not, and
+    // vendor stock) moved to src/net/npc_offer_wire.ts. wc -l. Exact count.
+    ceiling: 5322,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {

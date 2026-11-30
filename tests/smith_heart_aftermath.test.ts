@@ -36,8 +36,11 @@ import {
   HEART_TERRACE,
 } from '../src/sim/content/smith_heart_layout';
 import { NPCS, QUESTS } from '../src/sim/data';
+import { thessalyOf } from '../src/sim/encounters/smith_heart/breath_gale';
+import { BREATH_THESSALY_NPC } from '../src/sim/encounters/smith_heart/breath_ids';
 import {
   AFTERMATH_ENTER_AT,
+  AFTERMATH_HUSK_FOOTPRINT,
   AFTERMATH_LINE_AT,
   AFTERMATH_STAND_OFF,
   AFTERMATH_WALK_SPEED,
@@ -53,6 +56,7 @@ import {
 import { DEATH_RITE_SECONDS } from '../src/sim/encounters/smith_heart/final_death_rite';
 import { SMITH_HEART_VOICE_LINES } from '../src/sim/encounters/smith_heart/voice_lines';
 import { acceptQuest, questState } from '../src/sim/quests/quest_commands';
+import { npcQuestMarkerKind } from '../src/sim/quests/quest_marker_kind';
 import type { Entity, SimEvent } from '../src/sim/types';
 import { yellVoiceKey } from '../src/ui/hud_voice_cues';
 import { t } from '../src/ui/i18n';
@@ -79,6 +83,40 @@ function heard(events: SimEvent[], pid: number, fromId?: number): string[] {
 
 const TAILS = AFTERMATH_MOMENTS.map((m) => aftermathLineKey(m).slice(P.length));
 
+/** The nameplate's fold (render/nameplate_painter.ts questMarker) over an
+ *  NPC entity's own quest list: '!' for an available offer, '' for none. */
+function bang(
+  npc: Pick<Entity, 'questIds' | 'templateId'>,
+  state: (q: string) => ReturnType<typeof questState>,
+  done: ReadonlySet<string>,
+): string {
+  for (const q of npc.questIds) {
+    const k = npcQuestMarkerKind(QUESTS[q], npc.templateId, state(q), done);
+    if (k === 'available' || k === 'repeat') return '!';
+  }
+  return '';
+}
+
+/** Every Captain Thessaly (the Breath's and the husk's) in a claim. */
+function thessalys(f: FinalFight): Entity[] {
+  return f.inst.npcIds
+    .map((id) => f.sim.ctx.entities.get(id) as Entity)
+    .filter(
+      (e) =>
+        e && (e.templateId === BREATH_THESSALY_NPC || e.templateId === SMITH_HEART_AFTERMATH_NPC),
+    );
+}
+
+/** Try to take her quest from beside her; true when it went into the log. */
+function tryAccept(f: FinalFight, her: Entity, pid: number): boolean {
+  const me = f.sim.ctx.entities.get(pid) as Entity;
+  const at = f.local(her);
+  f.put(me, at.x + 1.5, at.z);
+  f.tick(1);
+  acceptQuest(f.sim.ctx, SMITH_HEART_AFTERMATH_QUEST, pid);
+  return questState(f.sim.ctx, SMITH_HEART_AFTERMATH_QUEST, pid) === 'active';
+}
+
 /** The whole walk's length, from the terrace to her spot. */
 function walkSeconds(f: FinalFight): number {
   const b = f.local(f.boss());
@@ -103,6 +141,9 @@ describe('the scene over a real Sim', () => {
     const pid = f.pids[0];
     killIn(f);
     const husk = f.local(f.boss());
+    // The Breath fight's Thessaly still stands at her post on the Cornice.
+    const breathOne = thessalyOf(f.sim.ctx, f.inst) as Entity;
+    expect(breathOne).not.toBeNull();
     // Nobody through the whole cinematic.
     let ev: SimEvent[] = [];
     for (let i = 0; i < sec(AFTERMATH_ENTER_AT) - 2; i++) {
@@ -116,6 +157,15 @@ describe('the scene over a real Sim', () => {
     expect(her.templateId).toBe(SMITH_HEART_AFTERMATH_NPC);
     expect(her.kind).toBe('npc');
     expect(her.name).toBe('Captain Thessaly');
+    // One Thessaly in the claim from now on: the Breath's left as she came.
+    expect(thessalyOf(f.sim.ctx, f.inst)).toBeNull();
+    expect(f.sim.ctx.entities.has(breathOne.id)).toBe(false);
+    expect(thessalys(f)).toEqual([her]);
+    // Her sword and shield on her back (the Z-key sheathe's bit).
+    expect(her.weaponStowed).toBe(true);
+    // Her quest is held: no '!', and no accept, until her last line.
+    expect(her.questsHeld).toBe(true);
+    expect(her.questIds).toEqual([]);
     // She comes in where the raid did: the terrace, at the portal's landing.
     const start = f.local(her);
     expect(Math.hypot(start.x - HEART_TERRACE.x, start.z - HEART_TERRACE.z)).toBeLessThan(
@@ -154,18 +204,28 @@ describe('the scene over a real Sim', () => {
     expect(Math.abs(Math.atan2(husk.x - at.x, husk.z - at.z) - her.facing)).toBeLessThan(1e-6);
     expect(her.overheadEmoteId).toBe('kneel');
     expect(heard(ev, pid)).toEqual([]);
-    // Her lines, each on its beat, in order, from her.
+    const sim = f.sim.ctx;
+    const stateOf = (q: string) => questState(sim, q, pid);
+    const done = f.sim.meta(pid)?.questsDone ?? new Set<string>();
+    // Her lines, each on its beat, in order, from her; her quest held until
+    // the sixth: no '!' over her before it.
     let t0 = 0;
     for (const line of AFTERMATH_LINE_AT) {
       ev = f.tick(sec(line.at - t0) - 1);
       expect(heard(ev, pid), `${line.moment} early`).toEqual([]);
+      expect(her.questsHeld, line.moment).toBe(true);
+      expect(bang(her, stateOf, done), line.moment).toBe('');
       ev = f.tick(1);
       expect(heard(ev, pid, her.id), line.moment).toEqual([
         aftermathLineKey(line.moment).slice(P.length),
       ]);
+      expect(her.weaponStowed, line.moment).toBe(true);
       t0 = line.at;
     }
     expect(aftermathStage(f.inst)).toBe('settled');
+    // The sixth said: her quest is offered at once.
+    expect(her.questsHeld).toBe(false);
+    expect(bang(her, stateOf, done)).toBe('!');
     // Every player in the Heart hears them.
     // Once a claim: nothing more, and she stays.
     ev = f.tick(sec(90));
@@ -175,11 +235,53 @@ describe('the scene over a real Sim', () => {
     // She offers her quest, and a level-20 raider takes it.
     expect(her.questIds).toEqual([SMITH_HEART_AFTERMATH_QUEST]);
     expect(questState(f.sim.ctx, SMITH_HEART_AFTERMATH_QUEST, pid)).toBe('available');
-    const me = f.players[0];
-    f.put(me, at.x + 1.5, at.z);
-    f.tick(1);
-    acceptQuest(f.sim.ctx, SMITH_HEART_AFTERMATH_QUEST, pid);
-    expect(questState(f.sim.ctx, SMITH_HEART_AFTERMATH_QUEST, pid)).toBe('active');
+    expect(her.weaponStowed).toBe(true);
+    expect(thessalys(f)).toEqual([her]);
+    expect(tryAccept(f, her, pid)).toBe(true);
+  });
+
+  it('refuses her quest from beside her while she speaks, and gives it after the sixth line', () => {
+    const f = finalFight(2);
+    const pid = f.pids[0];
+    killIn(f);
+    f.tick(sec(AFTERMATH_ENTER_AT + walkSeconds(f) + 1));
+    expect(aftermathStage(f.inst)).toBe('speaking');
+    const her = aftermathNpcOf(f.sim.ctx, f.inst) as Entity;
+    const errors: string[] = [];
+    const spy = vi.spyOn(f.sim.ctx, 'error').mockImplementation((_p, text) => {
+      errors.push(text);
+    });
+    // A breath before her sixth line.
+    const arrived = f.sim.ctx.time;
+    const last = AFTERMATH_LINE_AT[AFTERMATH_LINE_AT.length - 1].at;
+    f.tick(sec(last - 2));
+    expect(f.sim.ctx.time - arrived).toBeLessThan(last);
+    expect(aftermathStage(f.inst)).toBe('speaking');
+    expect(tryAccept(f, her, pid)).toBe(false);
+    expect(errors).toContain('That quest is not available.');
+    spy.mockRestore();
+    // The sixth line: she gives it.
+    f.tick(sec(4));
+    expect(aftermathStage(f.inst)).toBe('settled');
+    expect(tryAccept(f, her, pid)).toBe(true);
+  });
+
+  it("stops clear of the husk's whole footprint", () => {
+    // The footprint was measured off the rendered corpse (final_aftermath.ts
+    // AFTERMATH_HUSK_FOOTPRINT): she stands past it on every bearing with a
+    // stride to spare, far wider than the body's sim radius.
+    expect(AFTERMATH_STAND_OFF).toBeGreaterThanOrEqual(AFTERMATH_HUSK_FOOTPRINT + 1);
+    const f = finalFight(2);
+    killIn(f);
+    f.tick(sec(AFTERMATH_ENTER_AT + walkSeconds(f) + 2));
+    const her = aftermathNpcOf(f.sim.ctx, f.inst) as Entity;
+    const at = f.local(her);
+    const husk = f.local(f.boss());
+    expect(Math.hypot(at.x - husk.x, at.z - husk.z)).toBeGreaterThan(
+      AFTERMATH_HUSK_FOOTPRINT + 0.9,
+    );
+    // Still on the Anvil, not back on the bridge.
+    expect(Math.hypot(at.x - HEART_ROOM.x, at.z - HEART_ROOM.z)).toBeLessThan(HEART_ROOM.r);
   });
 
   it('every player in the Heart hears every line, in order', () => {
@@ -266,6 +368,11 @@ describe('the scene over a real Sim', () => {
     const at = f.local(again);
     const husk = f.local(f.boss());
     expect(Math.hypot(at.x - husk.x, at.z - husk.z)).toBeCloseTo(AFTERMATH_STAND_OFF, 0);
+    // Back after her speech: her quest offered at once, her blades still sheathed.
+    expect(again.questsHeld).toBeFalsy();
+    expect(again.questIds).toEqual([SMITH_HEART_AFTERMATH_QUEST]);
+    expect(again.weaponStowed).toBe(true);
+    expect(thessalys(f)).toEqual([again]);
     ev = [...ev, ...f.tick(sec(120))];
     expect(heard(ev, pid)).toEqual([]);
     expect(aftermathStage(f.inst)).toBe('settled');
@@ -360,13 +467,44 @@ describe('the scene online', () => {
         (e: Entity) => e.templateId === SMITH_HEART_AFTERMATH_NPC,
       ) as Entity | undefined;
     expect(mirrored()).toBeUndefined();
-    tick(sec(70));
+    const inst = sim.ctx.instances.find((i: Any) =>
+      i.npcIds.some((id: number) => sim.ctx.entities.get(id)?.templateId === BREATH_THESSALY_NPC),
+    );
+    expect(inst).toBeDefined();
+    // Until she kneels by the husk.
+    for (let i = 0; i < sec(90) && aftermathStage(inst) !== 'speaking'; i++) tick(1);
+    expect(aftermathStage(inst)).toBe('speaking');
+    tick(sec(2));
+    const real = aftermathNpcOf(sim.ctx, inst) as Entity;
+    // The Breath's Thessaly is gone from the claim: one Thessaly.
+    expect(thessalyOf(sim.ctx, inst)).toBeNull();
+    // While she speaks the client mirrors her quest HELD: no '!', no list.
     const her = mirrored();
     expect(her).toBeDefined();
     expect(her?.kind).toBe('npc');
+    expect(her?.questsHeld).toBe(true);
+    expect(her?.questIds).toEqual([]);
+    const clientState = (q: string) => client.questState(q);
+    expect(bang(her as Entity, clientState, client.questsDone)).toBe('');
+    // Her blades on her back, on the client too.
+    expect(her?.weaponStowed).toBe(true);
+    // An accept from beside her is refused by the server.
+    const me = sim.entities.get(pid) as Entity;
+    me.pos = { ...real.pos, x: real.pos.x + 1.5 };
+    sim.ctx.rebucket(me);
+    tick(1);
+    sim.acceptQuest(SMITH_HEART_AFTERMATH_QUEST, pid);
+    tick(1);
+    expect(questState(sim.ctx, SMITH_HEART_AFTERMATH_QUEST, pid)).toBe('available');
+    // Her sixth line said: the record re-sent with the hold cleared, and the
+    // client offers her quest ('!').
+    for (let i = 0; i < sec(70) && aftermathStage(inst) !== 'settled'; i++) tick(1);
+    expect(aftermathStage(inst)).toBe('settled');
+    tick(2);
+    expect(her?.questsHeld).toBe(false);
     expect(her?.questIds).toEqual([SMITH_HEART_AFTERMATH_QUEST]);
-    const inst = sim.ctx.instances.find((i: Any) => i.npcIds.includes(her?.id));
-    const real = aftermathNpcOf(sim.ctx, inst) as Entity;
+    expect(bang(her as Entity, clientState, client.questsDone)).toBe('!');
+    expect(her?.weaponStowed).toBe(true);
     expect(Math.hypot((her?.pos.x ?? 0) - real.pos.x, (her?.pos.z ?? 0) - real.pos.z)).toBeLessThan(
       0.5,
     );

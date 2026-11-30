@@ -10,12 +10,18 @@
 //
 //   waiting   from the fall (or a dev replay of it) until the scene ends:
 //             nobody, so she never stands in a shot of the cinematic
-//   walking   spawned on the terrace at the portal's landing, she walks the
-//             bridge and the Anvil to a spot short of the husk
+//   walking   spawned on the terrace at the portal's landing (the Breath
+//             fight's Thessaly leaving the claim the same tick: one
+//             Thessaly), her quest held (quests/quest_offer_hold.ts: no '!',
+//             no accept), she walks the bridge and the Anvil to a spot clear
+//             of the husk's whole footprint
 //   speaking  she kneels, then her lines on their beats (AFTERMATH_LINE_AT,
 //             each after the clip before it has played); she turns to the
 //             raid for the last two
-//   settled   she stays, offering her quest
+//   settled   her sixth line said, she stays, offering her quest
+//
+// Her sword and shield stay sheathed on her back throughout (the Z-key
+// sheathe's own `weaponStowed` bit).
 //
 // Only the REAL fall begins it (final.ts finishFinal, through
 // beginDeathRite): Mythic's false death at 1 percent (final_hidden.ts, the
@@ -36,9 +42,11 @@ import { HEART_ARRIVAL, HEART_ROOM, HEART_TERRACE } from '../../content/smith_he
 import { NPCS } from '../../data';
 import { stepAlongPath } from '../../dungeon_guide/follow';
 import { createNpc } from '../../entity';
+import { holdQuestOffers, releaseQuestOffers } from '../../quests/quest_offer_hold';
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
 import { angleTo, DT, type Entity, type Vec3 } from '../../types';
+import { thessalyOf } from './breath_gale';
 import { AFTERMATH_LINES, type AftermathMoment, aftermathLineKey } from './final_aftermath_lines';
 import { FINAL_BODY_RADIUS } from './final_ids';
 import { heartListeners } from './final_scope';
@@ -51,9 +59,18 @@ import { heartListeners } from './final_scope';
 export const AFTERMATH_ENTER_AT = 31;
 /** Her walk (yards a second): an unhurried walk, under the run gait. */
 export const AFTERMATH_WALK_SPEED = 3.4;
-/** How far short of the husk's centre she stops (its body's edge plus a
- *  stride). */
-export const AFTERMATH_STAND_OFF = FINAL_BODY_RADIUS + 2.5;
+/** The husk's real footprint: the farthest its kneeling stone body reaches
+ *  over the floor below head height (6 yd), on any bearing from its centre,
+ *  measured off the rendered corpse after the cinematic (every vertex of the
+ *  skinned mesh at its template scale; 9.9 yd on its widest side, 4.6 on
+ *  her side of it, but its arm and knee rocks reach past 7 a few degrees
+ *  off her line). The body's sim radius (FINAL_BODY_RADIUS) is half of it:
+ *  she stopped at 7.5 and brushed its rocks. */
+export const AFTERMATH_HUSK_FOOTPRINT = 9.9;
+/** How far short of the husk's centre she stops: past its whole footprint on
+ *  every bearing, so no camera angle sets her against its rocks (about 5 yd
+ *  clear of the nearest stone on her line). */
+export const AFTERMATH_STAND_OFF = FINAL_BODY_RADIUS + 6;
 /** How long her kneel by the husk shows. */
 export const AFTERMATH_KNEEL_SECONDS = 4;
 
@@ -157,10 +174,27 @@ function dropThessaly(ctx: SimContext, inst: InstanceSlot): void {
   inst.npcIds = inst.npcIds.filter((id) => id !== npc.id);
 }
 
+/** The Breath fight's Thessaly (at her post on the Cornice) leaves the claim
+ *  as this one comes in: one Thessaly in the claim from then on. */
+function dropBreathThessaly(ctx: SimContext, inst: InstanceSlot): void {
+  const old = thessalyOf(ctx, inst);
+  if (!old) return;
+  for (const meta of ctx.players.values()) {
+    const e = ctx.entities.get(meta.entityId);
+    if (e?.targetId === old.id) e.targetId = null;
+  }
+  ctx.dropEntity(old.id);
+  inst.npcIds = inst.npcIds.filter((id) => id !== old.id);
+}
+
 function spawnThessaly(ctx: SimContext, inst: InstanceSlot, at: Vec3, facing: number): Entity {
+  dropBreathThessaly(ctx, inst);
   const npc = createNpc(ctx.nextId++, NPCS[SMITH_HEART_AFTERMATH_NPC], at);
   npc.facing = facing;
   npc.prevFacing = facing;
+  // Her sword and shield on her back the whole scene (the Z-key sheathe's
+  // own bit, wired as `ws`): she comes to mourn, not to fight.
+  npc.weaponStowed = true;
   ctx.addEntity(npc);
   inst.npcIds.push(npc.id);
   return npc;
@@ -257,6 +291,8 @@ function enter(ctx: SimContext, inst: InstanceSlot, s: Scene, boss: Entity): voi
   const start = s.path[0];
   const npc = spawnThessaly(ctx, inst, { ...start }, angleTo(start, s.path[1]));
   npc.prevPos = { ...npc.pos };
+  // Her quest waits for her last line (no '!', no accept until then).
+  holdQuestOffers(npc);
   s.npcId = npc.id;
   s.index = 1;
   s.stage = 'walking';
@@ -276,7 +312,7 @@ function walk(ctx: SimContext, s: Scene, npc: Entity): void {
 function speak(ctx: SimContext, inst: InstanceSlot, s: Scene, npc: Entity): void {
   const line = AFTERMATH_LINE_AT[s.next];
   if (!line) {
-    s.stage = 'settled';
+    settle(s, npc);
     return;
   }
   if (ctx.time - s.arrivedAt + 1e-9 < line.at) return;
@@ -287,7 +323,13 @@ function speak(ctx: SimContext, inst: InstanceSlot, s: Scene, npc: Entity): void
   }
   if (line.emote) emote(ctx, npc, line.emote, 3);
   yell(ctx, inst, npc, line.moment);
-  if (s.next >= AFTERMATH_LINE_AT.length) s.stage = 'settled';
+  if (s.next >= AFTERMATH_LINE_AT.length) settle(s, npc);
+}
+
+/** Her last line said: she settles, and offers her quest from now on. */
+function settle(s: Scene, npc: Entity): void {
+  s.stage = 'settled';
+  releaseQuestOffers(npc, NPCS[SMITH_HEART_AFTERMATH_NPC].questIds);
 }
 
 /** One tick of the claim's aftermath (seal.ts tickSmithHeart, after the

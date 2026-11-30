@@ -50,7 +50,6 @@ import {
   dungeonAt,
   farmPatchesInActiveWorld,
   getActiveWorldContent,
-  NPCS,
   resolveDelveShopOffers,
 } from '../sim/data';
 import { deadTargetSelectable } from '../sim/dead_target';
@@ -264,6 +263,7 @@ import {
 import { applyReconSelfWire, ReconWireState } from './movement_reconciliation_wire';
 import { createNativeAttestationProof } from './native_attestation';
 import { createNetPipelineStats, type NetPipelineStats } from './net_pipeline_stats';
+import { applyNpcOfferWire } from './npc_offer_wire';
 import { decodePartyPings, PartyPingReplayGuard } from './party_pings_wire';
 import { applyPeerMajorCooldownWire } from './peer_major_cooldown_wire';
 import { perfectingCommand } from './perfecting_command';
@@ -2705,11 +2705,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
         e.vaultRarity = ['common', 'rare', 'epic', 'legendary'].includes(w.vr) ? w.vr : undefined;
         e.objectItemId = w.obj ?? null;
         Object.assign(e, decodePlayerIdentityWire(w)); // guild, pledge, tier, deed title/border, spec
-        if (e.kind === 'npc') {
-          const def = NPCS[e.templateId];
-          e.questIds = def ? [...def.questIds] : [];
-          e.vendorItems = def?.vendorItems ? [...def.vendorItems] : [];
-        }
+        if (e.kind === 'npc') applyNpcOfferWire(e, w); // quests (held or not), vendor stock
       }
       // Re-anchor remote and self interpolation on their respective clocks.
       const prevUpdatedAt = e.netUpdatedAt;

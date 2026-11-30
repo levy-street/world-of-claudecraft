@@ -8417,6 +8417,10 @@ export interface Entity extends ClientMirroredEntityFields {
   xpValue: number;
   // npc
   questIds: string[];
+  /** An NPC whose quest offers are held back for now (sim/quests/
+   *  quest_offer_hold.ts): its `questIds` empty, no '!' and no accept from it
+   *  until the scene that holds it releases them. Wired as `qh`. */
+  questsHeld?: boolean;
   vendorItems: string[];
   devVendor?: boolean; // dev free-epic vendor (ptr_dev_vendor.ts)
   // Authored patrol route deep-copied at spawn from NpcDef (createNpc) or from
