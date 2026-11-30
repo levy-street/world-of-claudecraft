@@ -12,6 +12,7 @@
 // The decision is pure (`cinematicHidesEntity`); the pass is a thin loop the
 // renderer calls once a frame after its entity views are placed.
 
+import { SMITH_HEART_AFTERMATH_NPC } from '../sim/content/smith_heart_aftermath';
 import { scriptedCinematic } from './scripted_cinematic_core';
 
 /** The slice of an entity the decision reads. */
@@ -22,11 +23,15 @@ export interface CinematicCastEntity {
 }
 
 /** Is `e` kept out of a playing cinematic's frame? Players and anything a
- *  player owns (pets, totems, summons), and the dungeon exit (its door and
- *  its light column open only once the scene hands back). */
+ *  player owns (pets, totems, summons), the dungeon exit (its door and its
+ *  light column open only once the scene hands back), and Captain Thessaly
+ *  of the Heart's aftermath (sim/encounters/smith_heart/final_aftermath.ts:
+ *  the sim brings her in once the scene's seconds have run, but a client
+ *  whose scene runs behind the sim must still never hold her in a shot). */
 export function cinematicHidesEntity(e: CinematicCastEntity): boolean {
   if (e.kind === 'player') return true;
   if (e.ownerId !== undefined && e.ownerId !== null && e.ownerId >= 0) return true;
+  if (e.kind === 'npc' && e.templateId === SMITH_HEART_AFTERMATH_NPC) return true;
   return e.kind === 'object' && e.templateId === 'dungeon_exit';
 }
 
@@ -38,7 +43,14 @@ export function cinematicHidesEntity(e: CinematicCastEntity): boolean {
 export function cinematicHidesNow(e: CinematicCastEntity): boolean {
   const f = scriptedCinematic();
   if (!f.active || !cinematicHidesEntity(e)) return false;
-  return f.weight > 0 || (e.kind === 'object' && e.templateId === 'dungeon_exit');
+  return f.weight > 0 || waitsForHandBack(e);
+}
+
+/** Kept out until the scene lets go (past its cut back to the chase camera):
+ *  the exit, and Thessaly. */
+function waitsForHandBack(e: CinematicCastEntity): boolean {
+  if (e.kind === 'object') return e.templateId === 'dungeon_exit';
+  return e.kind === 'npc' && e.templateId === SMITH_HEART_AFTERMATH_NPC;
 }
 
 /** Hide the cast (`views` the renderer's entity views, `extras` its

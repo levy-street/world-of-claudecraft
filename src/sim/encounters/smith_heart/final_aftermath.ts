@@ -21,9 +21,11 @@
 // beginDeathRite): Mythic's false death at 1 percent (final_hidden.ts, the
 // kneel and the rebirth) is no fall and never wakes it. Once a claim; a dev
 // replay of the cinematic (`/dev heart cinematic`) plays it again, and only
-// over the corpse (a replay on the living body brings nobody). A claim whose
-// boss already lies dead with no scene running (a body killed outside its
-// fight, a raid arriving later) simply finds her by the husk, silent.
+// over the corpse (a replay on the living body brings nobody). A body that
+// falls outside its fight (a dev kill: no rite, but every client in the Heart
+// still plays the cinematic on the death it sees) begins the same scene from
+// the tick the sim first finds it dead with nobody by it. A raid arriving
+// later finds her by the husk: she stays for the claim's life.
 //
 // She is a friendly NPC in the claim's npcIds (spawned here, freed with the
 // claim): never attacked, no collision, no threat. Zero rng, no clock but
@@ -125,6 +127,9 @@ interface Scene {
 }
 
 const scenes = new WeakMap<InstanceSlot, Scene>();
+/** The claim (its exit id) whose scene has already brought her in: if she is
+ *  ever gone again while the husk lies there, she comes back silent. */
+const played = new WeakMap<InstanceSlot, number | null>();
 
 /** Thessaly by the husk in this claim, or null. */
 export function aftermathNpcOf(ctx: SimContext, inst: InstanceSlot): Entity | null {
@@ -222,7 +227,8 @@ function raidMiddle(ctx: SimContext, inst: InstanceSlot): { x: number; z: number
   return n > 0 ? { x: x / n, z: z / n } : null;
 }
 
-/** A claim whose husk lies there with no scene: she stands by it, silent. */
+/** The scene has played in this claim and she is gone: she stands by the
+ *  husk again, silent. */
 function settleAtHusk(ctx: SimContext, inst: InstanceSlot, boss: Entity): void {
   const o = ctx.instanceOriginOf(inst);
   const spot = aftermathStandSpot(boss.pos.x - o.x, boss.pos.z - o.z);
@@ -242,6 +248,7 @@ function settleAtHusk(ctx: SimContext, inst: InstanceSlot, boss: Entity): void {
 }
 
 function enter(ctx: SimContext, inst: InstanceSlot, s: Scene, boss: Entity): void {
+  played.set(inst, inst.exitId);
   const o = ctx.instanceOriginOf(inst);
   s.husk = { x: boss.pos.x, z: boss.pos.z };
   s.path = aftermathPath(boss.pos.x - o.x, boss.pos.z - o.z).map((p) =>
@@ -293,7 +300,20 @@ export function stepAftermath(ctx: SimContext, inst: InstanceSlot, boss: Entity 
     s = undefined;
   }
   if (!s) {
-    if (boss?.dead && !aftermathNpcOf(ctx, inst)) settleAtHusk(ctx, inst, boss);
+    if (!boss?.dead || aftermathNpcOf(ctx, inst)) return;
+    // Already played in this claim and she is gone: back by the husk, silent.
+    if (played.has(inst) && played.get(inst) === inst.exitId) settleAtHusk(ctx, inst, boss);
+    // A fall with no rite (outside its fight): the clients still play the
+    // cinematic, so she still waits it out.
+    else beginAftermath(ctx, inst);
+    return;
+  }
+  // The husk stands up again (a reset that revives it): she leaves the
+  // arena, and its next fall brings her anew.
+  if (boss && !boss.dead && s.stage !== 'waiting') {
+    dropThessaly(ctx, inst);
+    scenes.delete(inst);
+    played.delete(inst);
     return;
   }
   if (s.stage === 'waiting') {

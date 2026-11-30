@@ -102,6 +102,39 @@ describe('the pass', () => {
   });
 });
 
+describe("the Heart's aftermath: Captain Thessaly never stands in the scene", () => {
+  // The sim brings her in once the scene's seconds have run
+  // (sim/encounters/smith_heart/final_aftermath.ts); a client whose scene runs
+  // behind still keeps her out of every shot, and until the scene lets go.
+  const thessaly: CinematicCastEntity = {
+    kind: 'npc',
+    templateId: 'heart_captain_thessaly_husk',
+    ownerId: null,
+  };
+  const otherNpc: CinematicCastEntity = {
+    kind: 'npc',
+    templateId: 'heart_captain_thessaly',
+    ownerId: null,
+  };
+
+  it('hides her, and no other NPC', () => {
+    expect(cinematicHidesEntity(thessaly)).toBe(true);
+    expect(cinematicHidesEntity(otherNpc)).toBe(false);
+  });
+
+  it('keeps her out through the fade in after the cut, and gives her back once it lets go', () => {
+    expect(cinematicHidesNow(thessaly)).toBe(false);
+    const f = claimScriptedCinematic('test', beginScriptedScene());
+    if (f) f.weight = 1;
+    expect(cinematicHidesNow(thessaly)).toBe(true);
+    if (f) f.weight = 0;
+    expect(cinematicHidesNow(thessaly)).toBe(true);
+    expect(cinematicHidesNow(viewer)).toBe(false);
+    resetScriptedCinematicForTest();
+    expect(cinematicHidesNow(thessaly)).toBe(false);
+  });
+});
+
 describe("the Heart's own exit portal (its funnel and light column)", () => {
   it('stays shut while the scene plays and whirls open only once it hands back', () => {
     // Opened by the kill 10 s ago, but the scene is still playing: shut.

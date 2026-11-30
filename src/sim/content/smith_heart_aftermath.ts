@@ -56,6 +56,8 @@ export const SMITH_HEART_AFTERMATH_QUESTS: Record<string, QuestDef> = {
     copperReward: 2500,
     itemRewards: {},
     minLevel: 20,
+    // A raid's quest, never one of Highwatch's town errands (sim/town_quests.ts).
+    suggestedPlayers: 10,
   },
 };
 

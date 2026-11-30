@@ -79,6 +79,8 @@ describe('townQuestIds', () => {
       'q_old_cragmaw',
       'q_crushers',
       'q_drogmar',
+      // The Smith's Heart's report quest, offered inside the raid (turned in here).
+      'q_heart_where_the_heart_went',
       'q_korgath',
       'q_velkhar',
       'q_gravewyrm',

@@ -129,8 +129,13 @@ describe('the scene over a real Sim', () => {
     for (let i = 0; i < sec(walkSeconds(f) + 2); i++) {
       ev.push(...f.tick(1));
       const at = f.local(her);
-      if (Math.hypot(at.x - HEART_BRIDGE_GATE.x, at.z - HEART_BRIDGE_GATE.z) < 1.5)
+      if (Math.hypot(at.x - HEART_BRIDGE_GATE.x, at.z - HEART_BRIDGE_GATE.z) < 1.5) {
         crossedGate = true;
+        // On the bridge's deck, between the terrace and the Anvil: never the chasm.
+        const floor = f.boss().pos.y;
+        expect(her.pos.y - floor).toBeGreaterThan(-0.5);
+        expect(her.pos.y - floor).toBeLessThan(HEART_TERRACE.h + 0.5);
+      }
       nearestExit = Math.min(
         nearestExit,
         Math.hypot(at.x - HEART_EXIT_PORTAL.x, at.z - HEART_EXIT_PORTAL.z),
@@ -219,20 +224,58 @@ describe('the scene over a real Sim', () => {
     expect(aftermathNpcOf(f.sim.ctx, f.inst)).toBeNull();
   });
 
-  it('a husk that lies there with no scene finds her by it at once, silent', () => {
+  it('a body killed outside its fight still waits out the cinematic, then the scene plays once', () => {
     const f = finalFight(2);
     const pid = f.pids[0];
-    // Killed outside its fight: no cinematic, no scene to wait for.
+    // No fight, so no rite: but every client in the Heart still plays the
+    // cinematic on the death it sees, so she waits it out all the same.
     f.dev('/dev heart kill final');
-    const ev = f.tick(2);
+    f.tick(1);
     expect(f.boss().dead).toBe(true);
+    for (let i = 0; i < sec(AFTERMATH_ENTER_AT) - 3; i++) {
+      f.tick(1);
+      expect(aftermathNpcOf(f.sim.ctx, f.inst), `tick ${i}`).toBeNull();
+    }
+    const ev = f.tick(sec(walkSeconds(f) + 60));
     const her = aftermathNpcOf(f.sim.ctx, f.inst) as Entity;
     expect(her).not.toBeNull();
     const at = f.local(her);
     const husk = f.local(f.boss());
-    expect(Math.hypot(at.x - husk.x, at.z - husk.z)).toBeLessThan(AFTERMATH_STAND_OFF + 1.5);
+    expect(Math.hypot(at.x - husk.x, at.z - husk.z)).toBeCloseTo(AFTERMATH_STAND_OFF, 0);
     expect(her.questIds).toEqual([SMITH_HEART_AFTERMATH_QUEST]);
-    expect(heard([...ev, ...f.tick(sec(80))], pid)).toEqual([]);
+    expect(heard(ev, pid)).toEqual(TAILS);
+    // A raid arriving later finds her there; she says nothing again.
+    expect(heard(f.tick(sec(120)), pid)).toEqual([]);
+    expect(aftermathNpcOf(f.sim.ctx, f.inst)).toBe(her);
+  });
+
+  it('gone after her scene, she comes back by the husk silent; a husk that stands up sends her away', () => {
+    const f = finalFight(2);
+    const pid = f.pids[0];
+    killIn(f);
+    f.tick(sec(AFTERMATH_ENTER_AT + walkSeconds(f) + 60));
+    const first = aftermathNpcOf(f.sim.ctx, f.inst) as Entity;
+    expect(first).not.toBeNull();
+    // Dropped by hand (a GM despawn): back at once, by the husk, saying nothing.
+    f.sim.ctx.dropEntity(first.id);
+    f.inst.npcIds = f.inst.npcIds.filter((id) => id !== first.id);
+    let ev = f.tick(3);
+    const again = aftermathNpcOf(f.sim.ctx, f.inst) as Entity;
+    expect(again).not.toBeNull();
+    expect(again.id).not.toBe(first.id);
+    const at = f.local(again);
+    const husk = f.local(f.boss());
+    expect(Math.hypot(at.x - husk.x, at.z - husk.z)).toBeCloseTo(AFTERMATH_STAND_OFF, 0);
+    ev = [...ev, ...f.tick(sec(120))];
+    expect(heard(ev, pid)).toEqual([]);
+    expect(aftermathStage(f.inst)).toBe('settled');
+    // The body stands up again (a reset that revives it): she leaves the arena.
+    const b = f.boss();
+    b.dead = false;
+    b.hp = b.maxHp;
+    f.tick(2);
+    expect(aftermathNpcOf(f.sim.ctx, f.inst)).toBeNull();
+    expect(aftermathStage(f.inst)).toBeNull();
   });
 
   it("Mythic's false death brings nobody; the real fall after the rebirth does", () => {

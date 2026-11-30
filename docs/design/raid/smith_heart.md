@@ -3252,8 +3252,12 @@ as an NPC with the raid's hook onward.
   the bridge and the Anvil to a spot short of the husk (`aftermathStandSpot`), kneels, and says
   her lines on `AFTERMATH_LINE_AT` (each after the clip before it has played; the last two turned
   to the raid). Once a claim; `/dev heart cinematic` over the corpse sends her out and plays it
-  again (over the living body nobody comes). A claim whose husk lies there with no scene simply
-  finds her by it, silent. A friendly NPC in the claim's npcIds: no wire or IWorld change.
+  again (over the living body nobody comes). A body killed outside its fight (no rite, but every
+  client still plays the cinematic) begins the same scene the tick the sim finds it dead; a raid
+  arriving later finds her by the husk. Gone after her scene (a GM despawn) she comes back by the
+  husk silent; a husk that stands up again (a reset that revives it) sends her out of the arena. A friendly NPC in the claim's npcIds: no wire or IWorld
+  change. The renderer keeps her out of the cinematic's frame until the scene lets go
+  (`render/cinematic_cast_core.ts`), for a client whose scene runs behind the sim.
 - **The lines** (`final_aftermath_lines.ts`, `hudChrome.heartAftermath.say.*`): worried, never
   heroic. Voiced in her own Highwatch voice (`captain_thessaly`) through the raid's voice pack
   (`thessaly.aftermath_*`, rendered one take each with `--only thessaly.aftermath --no-retry`).
