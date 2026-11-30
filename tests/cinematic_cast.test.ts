@@ -71,6 +71,7 @@ describe('the pass', () => {
   it('while a scene plays, hides the cast and the overlays and keeps the subject', () => {
     const f = claimScriptedCinematic('test', beginScriptedScene());
     expect(f?.active).toBe(true);
+    if (f) f.weight = 1;
     const v = views();
     const reticle = { visible: true };
     const rings = { visible: true };
@@ -83,6 +84,21 @@ describe('the pass', () => {
     expect(v.get(6)?.group.visible).toBe(true);
     expect(reticle.visible).toBe(false);
     expect(rings.visible).toBe(false);
+  });
+
+  it('gives the players back on the fade in after the cut, the exit still shut', () => {
+    const f = claimScriptedCinematic('test', beginScriptedScene());
+    // Cut back to the chase camera (no scripted weight), the fade coming up.
+    if (f) f.weight = 0;
+    const v = views();
+    const reticle = { visible: true };
+    applyCinematicCast(v, (id) => world.get(id), [reticle]);
+    for (const [id, e] of world) {
+      const exit = e.kind === 'object' && e.templateId === 'dungeon_exit';
+      expect(v.get(id)?.group.visible, `entity ${id}`).toBe(!exit);
+    }
+    // The overlays (reticle, rings, markers) wait for the scene to let go.
+    expect(reticle.visible).toBe(false);
   });
 });
 
@@ -111,7 +127,8 @@ describe("the Heart's own exit portal (its funnel and light column)", () => {
 describe('residue outside the view groups', () => {
   it("drops a hidden player's floor contact blob while a scene plays (every tier)", () => {
     expect(cinematicHidesNow(raider)).toBe(false);
-    claimScriptedCinematic('test', beginScriptedScene());
+    const f = claimScriptedCinematic('test', beginScriptedScene());
+    if (f) f.weight = 1;
     expect(cinematicHidesNow(raider)).toBe(true);
     expect(cinematicHidesNow(pet)).toBe(true);
     expect(cinematicHidesNow(boss)).toBe(false);

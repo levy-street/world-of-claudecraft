@@ -136,6 +136,10 @@ export interface DeathCameraInput {
    *  and the way back (shut while the scene plays anyway), the bridge's lit
    *  gate, the heat quarter's lava fall (a lit doorway at a glance). */
   avoid?: readonly P3[];
+  /** What the breach shots, looking up from low across the room, keep
+   *  furthest from their frame (heartBreachAvoid): the heat quarter's lava
+   *  and red glare, the bridge's gate. */
+  breachAvoid?: readonly P3[];
   /** Reduced motion: every shot held still. */
   calm: boolean;
 }
@@ -170,17 +174,18 @@ export const DEATH_FRAMES = {
   cooling: { arc: [0.62, 0.26], dist: 1.8, up: 0.28, aim: 0.47, fov: 44 },
   heart: {
     a: { angle: 0.175, push: [1.8, 1.62], up: 0.14, lift: 3, fov: 52 },
-    b: { side: -18, along: -46, up: 2, aimSide: -7.4, aimAlong: 46, aimUp: 44, fov: 66 },
+    b: { side: -17, along: -35, up: 6, aimSide: 0, aimAlong: 0, aimUp: 22, fov: 72 },
     /** The swing from A to B (scene seconds). */
     swing: [17.0, 18.7],
   },
   call: {
     side: -14,
-    along: -55,
-    up: 1,
-    aimAlong: 38,
-    aimUp: [37, 50],
-    fov: [60, 55],
+    along: -29,
+    up: 4,
+    aimSide: 0,
+    aimAlong: 0,
+    aimUp: [20, 30],
+    fov: [72, 68],
     /** Seconds the call glides on from the heart's last framing (one
      *  continuous move across the two beats, never a jump cut). */
     glide: 1.1,
@@ -195,7 +200,7 @@ export const DEATH_FRAMES = {
   rise: {
     travel: 2.1,
     start: { dist: 1.15, up: 0.42, aim: 0.5, fov: 46, swing: 0.75 },
-    end: { dist: 58, up: 34, aim: 4, fov: 70 },
+    end: { dist: 54, up: 44, aim: 8, fov: 62 },
   },
 } as const;
 
@@ -322,9 +327,9 @@ export function deathCamera(
       callAt(out, F, bc, reach);
       aim(
         out,
-        F.x + Math.cos(bc) * k.side + Math.sin(bc) * k.aimAlong,
+        F.x + Math.cos(bc) * k.aimSide + Math.sin(bc) * k.aimAlong,
         F.y + lerp(k.aimUp[0], k.aimUp[1], go),
-        F.z - Math.sin(bc) * k.side + Math.cos(bc) * k.aimAlong,
+        F.z - Math.sin(bc) * k.aimSide + Math.cos(bc) * k.aimAlong,
         lerp(k.fov[0], k.fov[1], go),
       );
       // It opens where the heart's swing left the lens and glides on.
@@ -513,31 +518,35 @@ export const DEATH_BREACH_REACH: readonly number[] = [1, 0.9, 0.8, 0.7, 0.6, 0.5
 /** The breach shots' heading and reach (see `breachClear`). */
 export function breachFrame(c: DeathCameraInput, br: number): { h: number; reach: number } {
   const S = Math.max(8, c.height);
-  let rootsOnly: { h: number; reach: number } | null = null;
-  let rootsOnlyAvoid = Number.NEGATIVE_INFINITY;
   let best = { h: br, reach: 1 };
   let bestRoots = Number.NEGATIVE_INFINITY;
-  for (const reach of DEATH_BREACH_REACH)
+  // The fullest reach that keeps the roots clear wins (a nearer lens crops
+  // the husk): at it, a heading clear of the look-alikes too, else the one
+  // that keeps them furthest out.
+  for (const reach of DEATH_BREACH_REACH) {
+    let rootsOnly = Number.NaN;
+    let rootsOnlyAvoid = Number.NEGATIVE_INFINITY;
     for (const sw of DEATH_ROOT_SWINGS) {
       const h = br + sw;
       const sc = breachScore(c, h, reach, S);
-      if (sc.roots >= 0 && sc.avoid >= 0) {
-        _breach.h = h;
-        _breach.reach = reach;
-        return _breach;
-      }
+      if (sc.roots >= 0 && sc.avoid >= 0) return set(h, reach);
       if (sc.roots >= 0 && sc.avoid > rootsOnlyAvoid) {
         rootsOnlyAvoid = sc.avoid;
-        rootsOnly = { h, reach };
+        rootsOnly = h;
       }
       if (sc.roots > bestRoots) {
         bestRoots = sc.roots;
         best = { h, reach };
       }
     }
-  const pick = rootsOnly ?? best;
-  _breach.h = pick.h;
-  _breach.reach = pick.reach;
+    if (!Number.isNaN(rootsOnly)) return set(rootsOnly, reach);
+  }
+  return set(best.h, best.reach);
+}
+
+function set(h: number, reach: number): { h: number; reach: number } {
+  _breach.h = h;
+  _breach.reach = reach;
   return _breach;
 }
 
@@ -545,7 +554,7 @@ const _breach = { h: 0, reach: 1 };
 
 /** The breach shots' clearance at heading `h` and `reach`: the heart's far
  *  framing and the call's, each where it will really stand. */
-function breachScore(
+export function breachScore(
   c: DeathCameraInput,
   h: number,
   reach: number,
@@ -560,11 +569,20 @@ function breachScore(
   const aAvoid = a.avoid;
   callAt(_probe, c.foot, h, reach);
   inAir(_probe, c.center);
-  _probe.tx = c.foot.x + Math.cos(h) * kc.side + Math.sin(h) * kc.aimAlong;
-  _probe.tz = c.foot.z - Math.sin(h) * kc.side + Math.cos(h) * kc.aimAlong;
+  _probe.tx = c.foot.x + Math.cos(h) * kc.aimSide + Math.sin(h) * kc.aimAlong;
+  _probe.tz = c.foot.z - Math.sin(h) * kc.aimSide + Math.cos(h) * kc.aimAlong;
   const b = frameClear(_probe, c, S, kc.fov[0]);
   _clear.roots = Math.min(aRoots, b.roots);
   _clear.avoid = Math.min(aAvoid, b.avoid);
+  if (c.breachAvoid) {
+    // Looking up across the room, these frame a far wall the exit's own
+    // spot (shut while the scene plays) never does: only what is drawn.
+    const look = Math.atan2(_probe.tx - _probe.px, _probe.tz - _probe.pz);
+    const half = Math.atan(Math.tan(((kc.fov[0] / 2) * Math.PI) / 180) * (16 / 9));
+    let avoid = Number.POSITIVE_INFINITY;
+    for (const p of c.breachAvoid) avoid = Math.min(avoid, lookalikeGap(p, _probe, look, half));
+    _clear.avoid = avoid;
+  }
   return _clear;
 }
 
@@ -686,9 +704,7 @@ export function frameClear(
   const look =
     Math.hypot(ax, az) > 1e-3 ? Math.atan2(ax, az) : Math.atan2(c.foot.x - s.px, c.foot.z - s.pz);
   const half = Math.atan(Math.tan(((fov / 2) * Math.PI) / 180) * (16 / 9));
-  _clear.roots = c.backdrop
-    ? rootMargin(s.px, s.pz, c.foot, c.backdrop, S, half, look, c.center)
-    : 1;
+  _clear.roots = c.backdrop ? rootMargin(s.px, s.pz, c.foot, c.backdrop, S, half, look) : 1;
   // The boss's own exit (where the kill opens it) and the room's look-alikes.
   let avoid = lookalikeGap(c.portal, s, look, half);
   for (const p of c.avoid ?? []) avoid = Math.min(avoid, lookalikeGap(p, s, look, half));
@@ -699,9 +715,8 @@ export function frameClear(
 /** The smallest gap (radians) across the floor between the husk's
  *  silhouette and any root's, seen from (`px`, `pz`); negative when a root
  *  stands beside or behind it, or (nearer the lens than the husk) anywhere
- *  inside the frame (`half`, its half-width, about the heading `look`). A
- *  root climbs leaning in over the room (its crest out toward `center` by
- *  `ROOT_LEAN` of the way): its silhouette is tested along that lean. */
+ *  inside the frame (`half`, its half-width, about the heading `look`).
+ *  `roots` samples each root along its leaning run (heartBackdrop). */
 export function rootMargin(
   px: number,
   pz: number,
@@ -710,7 +725,6 @@ export function rootMargin(
   S: number,
   half = 0,
   look = Number.NaN,
-  center?: P3,
 ): number {
   const hx = foot.x - px;
   const hz = foot.z - pz;
@@ -720,31 +734,23 @@ export function rootMargin(
   const view = Number.isNaN(look) ? toHusk : look;
   let worst = Number.POSITIVE_INFINITY;
   for (const r of roots) {
-    for (const lean of ROOT_LEAN_STEPS) {
-      const qx = center ? r.x + (center.x - r.x) * lean : r.x;
-      const qz = center ? r.z + (center.z - r.z) * lean : r.z;
-      const rx = qx - px;
-      const rz = qz - pz;
-      const rd = Math.hypot(rx, rz);
-      const rootHalf = Math.atan(ROOT_R / Math.max(1, rd));
-      const dir = Math.atan2(rx, rz);
-      const between = Math.abs(angleDelta(toHusk, dir));
-      let m = between - huskHalf - rootHalf - ROOT_MARGIN;
-      // A root nearer the lens than the husk stands across the frame: it
-      // must be out of the frame altogether (or behind the lens).
-      if (half > 0 && rd < hd) {
-        const off = Math.abs(angleDelta(view, dir));
-        if (off < Math.PI / 2) m = Math.min(m, off - half - rootHalf);
-      }
-      worst = Math.min(worst, m);
+    const rx = r.x - px;
+    const rz = r.z - pz;
+    const rd = Math.hypot(rx, rz);
+    const rootHalf = Math.atan(ROOT_R / Math.max(1, rd));
+    const dir = Math.atan2(rx, rz);
+    const between = Math.abs(angleDelta(toHusk, dir));
+    let m = between - huskHalf - rootHalf - ROOT_MARGIN;
+    // A root nearer the lens than the husk stands across the frame: it
+    // must be out of the frame altogether (or behind the lens).
+    if (half > 0 && rd < hd) {
+      const off = Math.abs(angleDelta(view, dir));
+      if (off < Math.PI / 2) m = Math.min(m, off - half - rootHalf);
     }
+    worst = Math.min(worst, m);
   }
   return worst;
 }
-
-/** How far in over the room a root's lean is tested (shares of the way from
- *  its foot to the room's centre: the foot, its bend, its crest). */
-const ROOT_LEAN_STEPS: readonly number[] = [0, 0.12];
 
 /** How far (radians) a look-alike at `p` stays outside the frame's sides. */
 function lookalikeGap(p: P3, s: DeathCameraShot, look: number, half: number): number {

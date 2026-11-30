@@ -32,9 +32,13 @@ export function cinematicHidesEntity(e: CinematicCastEntity): boolean {
 
 /** Is `e` kept out of the frame right now (a scene is playing)? For the
  *  renderer's per-entity draws that sit outside the entity's own view group
- *  (its floor contact blob). */
+ *  (its floor contact blob). Once the scene has cut back to the chase
+ *  camera (its weight 0, the fade coming up), the players and their pets
+ *  stand in the room again; the exit stays shut until the scene lets go. */
 export function cinematicHidesNow(e: CinematicCastEntity): boolean {
-  return scriptedCinematic().active && cinematicHidesEntity(e);
+  const f = scriptedCinematic();
+  if (!f.active || !cinematicHidesEntity(e)) return false;
+  return f.weight > 0 || (e.kind === 'object' && e.templateId === 'dungeon_exit');
 }
 
 /** Hide the cast (`views` the renderer's entity views, `extras` its
@@ -49,7 +53,7 @@ export function applyCinematicCast(
   let hidden = 0;
   for (const [id, v] of views) {
     const e = entity(id);
-    if (!e || !cinematicHidesEntity(e)) continue;
+    if (!e || !cinematicHidesNow(e)) continue;
     v.group.visible = false;
     hidden++;
   }

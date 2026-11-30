@@ -7,7 +7,10 @@
 // tall roots from standing behind the husk's silhouette.
 import { describe, expect, it } from 'vitest';
 import { heartRootFrame } from '../src/render/smith_heart/heart_room_kit_plan_core';
-import { heartBackdrop } from '../src/render/smith_heart_fx/final_death_backdrop_core';
+import {
+  HEART_ROOT_RUN,
+  heartBackdrop,
+} from '../src/render/smith_heart_fx/final_death_backdrop_core';
 import { DEATH_LAUNCH, deathCrystal } from '../src/render/smith_heart_fx/final_death_core';
 import {
   DEATH_RENT,
@@ -146,12 +149,20 @@ describe('the torn crystal reads as a gem', () => {
 });
 
 describe('the Heart roots the breach shots keep clear of the husk', () => {
-  it('places the four roots in the world', () => {
+  it('places the four roots in the world, sampled along their leaning run', () => {
     const b = heartBackdrop(1000, -500, 3, []);
-    expect(b).toHaveLength(SMITH_HEART_VEINS.length);
+    const n = HEART_ROOT_RUN.length;
+    expect(b).toHaveLength(SMITH_HEART_VEINS.length * n);
     SMITH_HEART_VEINS.forEach((v, i) => {
       const r = heartRootFrame(v);
-      expect(b[i]).toEqual({ x: 1000 + r.x, y: 3, z: -500 + r.z });
+      // Its foot first, then out along the piece's outward (local -Z) run,
+      // the way the drawn root leans as it climbs (its crest ~50 yd out).
+      expect(b[i * n]).toEqual({ x: 1000 + r.x, y: 3, z: -500 + r.z });
+      const crest = b[i * n + n - 1];
+      const out = HEART_ROOT_RUN[n - 1];
+      expect(crest.x).toBeCloseTo(1000 + r.x - Math.sin(r.rot) * out, 6);
+      expect(crest.z).toBeCloseTo(-500 + r.z - Math.cos(r.rot) * out, 6);
+      expect(out).toBeGreaterThanOrEqual(45);
     });
   });
 });

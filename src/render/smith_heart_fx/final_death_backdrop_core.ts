@@ -28,17 +28,30 @@ export const HEART_BACKDROP_R = 6;
 
 const ROOTS = SMITH_HEART_VEINS.map((v) => heartRootFrame(v));
 
-/** The four roots' feet in world yards (the slot's origin `ox`, `oz`, on the
- *  floor at `y`), written into `out` (reused; no allocation once filled). */
+/** How far along its run (yards out from its foot, the way the piece leans
+ *  as it climbs: heart_room_kit_plan_core.ts heartRootFrame's outward) a
+ *  root's silhouette is sampled: its foot, its bend, its crest (measured off
+ *  the drawn kit: the crest stands about fifty yards out, sixty up). */
+export const HEART_ROOT_RUN: readonly number[] = [0, 18, 36, 50];
+
+/** The four roots' silhouettes in world yards (the slot's origin `ox`, `oz`,
+ *  on the floor at `y`): each root's foot and points along its leaning run
+ *  (`HEART_ROOT_RUN`), written into `out` (reused; no allocation once
+ *  filled). */
 export function heartBackdrop(ox: number, oz: number, y: number, out: P3[]): P3[] {
-  for (let i = 0; i < ROOTS.length; i++) {
-    const p = out[i] ?? { x: 0, y: 0, z: 0 };
-    p.x = ox + ROOTS[i].x;
-    p.y = y;
-    p.z = oz + ROOTS[i].z;
-    out[i] = p;
+  let n = 0;
+  for (const r of ROOTS) {
+    const dx = -Math.sin(r.rot);
+    const dz = -Math.cos(r.rot);
+    for (const s of HEART_ROOT_RUN) {
+      const p = out[n] ?? { x: 0, y: 0, z: 0 };
+      p.x = ox + r.x + dx * s;
+      p.y = y;
+      p.z = oz + r.z + dz * s;
+      out[n++] = p;
+    }
   }
-  out.length = ROOTS.length;
+  out.length = n;
   return out;
 }
 
@@ -64,6 +77,29 @@ export const HEART_LOOKALIKES: readonly { x: number; z: number }[] = [
 
 /** The look-alikes in the world for the slot at (`ox`, `oz`), on the floor
  *  at `y`, written into `out` (reused). */
+/** What the breach shots look away from (instance-local): the heat
+ *  quarter's lit lava (its altar's field, its great fall, the red glare over
+ *  it) and the bridge's lit gate. The exit and the way back stay shut while
+ *  the scene plays, so only what is drawn counts here. */
+export const HEART_BREACH_AVOID: readonly { x: number; z: number }[] = [
+  { x: HEAT.x, z: HEAT.z },
+  HEART_LOOKALIKES[3],
+  { x: HEART_BRIDGE_GATE.x, z: HEART_BRIDGE_GATE.z },
+];
+
+/** `HEART_BREACH_AVOID` in world yards (see `heartLookalikes`). */
+export function heartBreachAvoid(ox: number, oz: number, y: number, out: P3[]): P3[] {
+  for (let i = 0; i < HEART_BREACH_AVOID.length; i++) {
+    const p = out[i] ?? { x: 0, y: 0, z: 0 };
+    p.x = ox + HEART_BREACH_AVOID[i].x;
+    p.y = y;
+    p.z = oz + HEART_BREACH_AVOID[i].z;
+    out[i] = p;
+  }
+  out.length = HEART_BREACH_AVOID.length;
+  return out;
+}
+
 export function heartLookalikes(ox: number, oz: number, y: number, out: P3[]): P3[] {
   for (let i = 0; i < HEART_LOOKALIKES.length; i++) {
     const p = out[i] ?? { x: 0, y: 0, z: 0 };

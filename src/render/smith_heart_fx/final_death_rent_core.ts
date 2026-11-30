@@ -57,6 +57,12 @@ export function deathShaftOnHusk(t: number): number {
 /** The shaft's strength over the last ray (a share of its launch level):
  *  a clean ray on the husk, dimmed off its front while the camera is close
  *  on the chest (the ember is the brightest thing there). */
+/** How far the last ray has opened back into a broad column over the final
+ *  wide (0 a narrow ray on the husk, 1 the wide's soft column of sky). */
+export function deathShaftWide(t: number): number {
+  return smooth((t - (DEATH_RISE + 0.6)) / 1.6);
+}
+
 export function deathShaftGlow(t: number): number {
   const close =
     smooth((t - (DEATH_EMBER_SHOT - 0.05)) / 0.1) * (1 - smooth((t - DEATH_RISE) / 0.8));

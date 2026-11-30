@@ -54,6 +54,7 @@ import { clearHeartFinalMemoryForTest } from '../src/render/smith_heart/heart_fi
 import { FinalFx } from '../src/render/smith_heart_fx';
 import {
   heartBackdrop,
+  heartBreachAvoid,
   heartLookalikes,
 } from '../src/render/smith_heart_fx/final_death_backdrop_core';
 import {
@@ -372,6 +373,7 @@ describe("the camera's shots", () => {
       // The room as final_fx.ts hands it (the room's centre at the origin).
       backdrop: heartBackdrop(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       avoid: heartLookalikes(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
+      breachAvoid: heartBreachAvoid(-HEART_ROOM.x, -HEART_ROOM.z, 0, []),
       calm,
     });
     /** Where `p` lands in the letterboxed 16:9 frame (|x| <= 1 and
@@ -546,7 +548,10 @@ describe("the camera's shots", () => {
         rent: { x: dx - 2.1, y: 137.6, z: dz + 93.9 },
         center: { x: HEART_ROOM.x, y: 0, z: HEART_ROOM.z },
         backdrop: roots,
+        avoid: heartLookalikes(0, 0, 0, []),
+        breachAvoid: heat,
       });
+      const heat = heartBreachAvoid(0, 0, 0, []);
       // The body wherever it fell on the Anvil (round the room's centre).
       for (const [ox, oz] of [
         [0, 0],
@@ -561,8 +566,21 @@ describe("the camera's shots", () => {
           const s = deathCamera({ ...c, t });
           const look = Math.atan2(s.tx - s.px, s.tz - s.pz);
           const half = Math.atan(Math.tan(((s.fov / 2) * Math.PI) / 180) * (16 / 9));
-          const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look, c.center);
+          const m = rootMargin(s.px, s.pz, c.foot, roots, S, half, look);
           expect(m, `root beside the husk at ${ox},${oz} t ${t}`).toBeGreaterThanOrEqual(0);
+          // Looking up across the room, never into the heat quarter's lava
+          // field and its red glare (the altar and the great fall).
+          if (t > 18.8 && t < DEATH_RETURN)
+            for (const p of heat.slice(0, 2)) {
+              const off = Math.abs(
+                ((((Math.atan2(p.x - s.px, p.z - s.pz) - look) % (2 * Math.PI)) + 3 * Math.PI) %
+                  (2 * Math.PI)) -
+                  Math.PI,
+              );
+              // (A body fallen right by the heat altar keeps it at the very
+              // edge: its lava never fills the shot.)
+              expect(off - half, `heat in the call at ${ox},${oz} t ${t}`).toBeGreaterThan(-0.1);
+            }
         }
         const br = Math.atan2(c.rent.x - c.foot.x, c.rent.z - c.foot.z);
         expect(Number.isFinite(breachClear(c, br))).toBe(true);

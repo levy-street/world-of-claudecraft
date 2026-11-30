@@ -41,6 +41,7 @@ import {
   deathRentPoint,
   deathShaftGlow,
   deathShaftOnHusk,
+  deathShaftWide,
 } from './final_death_rent_core';
 import {
   RENT_CHUNK_FRAG,
@@ -73,6 +74,9 @@ const SHAFT = { foot: 8, top: 22 } as const;
 /** The last ray's narrower shaft once it has settled on the husk. */
 const SHAFT_ON_HUSK = { foot: 3.6, top: 14 } as const;
 const HAZE = { foot: 17, top: 34 } as const;
+/** The column over the final wide: broad and soft round the husk. */
+const SHAFT_WIDE = { foot: 7, top: 26 } as const;
+const HAZE_WIDE = { foot: 15, top: 42 } as const;
 
 /** A broken block of unit size: a coarse icosahedron, each corner pushed
  *  in or out (the same in every face it shares, so its facets stay whole
@@ -308,18 +312,26 @@ export class FinalDeathRentFx {
       _d.set(c.x - rx, c.y - ry, c.z - rz);
       const toGap = _d.length();
       _d.multiplyScalar(1 / toGap);
-      // Through the crystal it runs on down to the floor; on the husk it
-      // ends on the stone it lands on (never on through its front).
-      const under = ((1 - k) * Math.max(0, ry - this.host.groundY(rx, rz))) / Math.max(0.2, _d.y);
+      // It ends on the crystal while that hangs and climbs, then on the
+      // stone it lands on: never on down through the husk's silhouette.
+      const under = 0;
       this.layShaft(this.shaft, rx, ry, rz, under, toGap);
       this.layShaft(this.haze, rx, ry, rz, under, toGap);
       const glow = deathShaftGlow(t);
-      // On the husk it narrows to a clean ray (its foot behind the chest).
-      this.shaftMat.uniforms.uFoot.value = SHAFT.foot + (SHAFT_ON_HUSK.foot - SHAFT.foot) * k;
-      this.shaftMat.uniforms.uTop.value = SHAFT.top + (SHAFT_ON_HUSK.top - SHAFT.top) * k;
-      this.shaftMat.uniforms.uAlpha.value = 0.34 * L.shaft * glow;
-      // Its haze thins as it settles on the husk: a clean ray, never a wash.
-      this.hazeMat.uniforms.uAlpha.value = 0.1 * L.shaft * (1 - 0.75 * k);
+      // On the husk it narrows to a clean ray (its foot behind the chest),
+      // then opens again over the final wide: a broad soft column of sky.
+      const w = deathShaftWide(t);
+      const nk = k * (1 - w);
+      this.shaftMat.uniforms.uFoot.value =
+        SHAFT.foot + (SHAFT_ON_HUSK.foot - SHAFT.foot) * nk + (SHAFT_WIDE.foot - SHAFT.foot) * w;
+      this.shaftMat.uniforms.uTop.value =
+        SHAFT.top + (SHAFT_ON_HUSK.top - SHAFT.top) * nk + (SHAFT_WIDE.top - SHAFT.top) * w;
+      this.shaftMat.uniforms.uAlpha.value = 0.34 * L.shaft * glow * (1 - 0.35 * w);
+      this.hazeMat.uniforms.uFoot.value = HAZE.foot + (HAZE_WIDE.foot - HAZE.foot) * w;
+      this.hazeMat.uniforms.uTop.value = HAZE.top + (HAZE_WIDE.top - HAZE.top) * w;
+      // Its haze thins as it settles on the husk (a clean ray, never a
+      // wash) and fills the wide column again over the final wide.
+      this.hazeMat.uniforms.uAlpha.value = 0.1 * L.shaft * (1 - 0.75 * nk + 0.4 * w);
     }
     this.paintChunks(t, c, dt);
     this.rain(t, prev, c, L, dt);
