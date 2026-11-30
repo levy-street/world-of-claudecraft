@@ -1174,6 +1174,8 @@ export const VOICE_ALIAS = {
   // Captain Thessaly herself, recurring inside the Smith's Heart raid
   // (content/smith_heart.ts) where she fights beside the raid on the Storm Cornice.
   heart_captain_thessaly: 'captain_thessaly',
+  // And by the Masterless Strength's husk in the Heart (content/smith_heart_aftermath.ts).
+  heart_captain_thessaly_husk: 'captain_thessaly',
   // Warden Ada Collier, the Vigil's veteran at the Smith's Heart's Cleft, borrows Warden
   // Kaldra's hard, low mountain contralto until she gets her own performance.
   heart_warden_ada_collier: 'warden_kaldra',

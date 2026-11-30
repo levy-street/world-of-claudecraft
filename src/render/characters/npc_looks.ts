@@ -3328,6 +3328,8 @@ function baseId(templateId: string): string {
   // Captain Thessaly at the head of the Smith's Heart's Storm Cornice (a
   // quest-less copy of her Highwatch NPC): the same face, sword and shield.
   if (templateId === 'heart_captain_thessaly') return 'captain_thessaly';
+  // And by the Masterless Strength's husk in the Heart (final_aftermath.ts).
+  if (templateId === 'heart_captain_thessaly_husk') return 'captain_thessaly';
   // The Muster Standard's soldiers (combat/balgath_trinkets.ts) are the camp's own.
   if (templateId === 'guardian_muster_standard_spear') return 'muster_footman';
   if (templateId === 'guardian_muster_standard_sword') return 'muster_sergeant';

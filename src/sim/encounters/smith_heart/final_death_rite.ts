@@ -20,6 +20,7 @@
 import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
 import type { Entity } from '../../types';
+import { beginAftermath } from './final_aftermath';
 import { heartListeners } from './final_scope';
 import { beginDeathVoice, stepDeathVoice } from './final_voice';
 
@@ -44,6 +45,8 @@ export function beginDeathRite(ctx: SimContext, inst: InstanceSlot): void {
   if (old) unward(ctx, old, null);
   rites.set(inst, { exitId: inst.exitId, from: ctx.time, warded: new Set() });
   beginDeathVoice(ctx, inst);
+  // Captain Thessaly comes in once the scene has ended (final_aftermath.ts).
+  beginAftermath(ctx, inst);
 }
 
 /** Is the claim's death scene running (seconds left, 0 none)? */

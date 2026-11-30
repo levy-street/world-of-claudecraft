@@ -7576,6 +7576,16 @@ export const fr_FR: EnTranslations = {
         "thessaly_wipe": "Fall back and catch your breath. We go again."
       }
     },
+    "heartAftermath": {
+      "say": {
+        "standDown": "Stand down. It is over... and it should never have begun.",
+        "generations": "Forty generations my order watched that wall. We thought we kept the world safe from what lay outside. We were guarding the mountain.",
+        "promise": "That was no monster. It was the Smith's own strength, still keeping his last promise: hold the seal, whatever the cost.",
+        "seal": "The seal is broken. What sleeps beneath Thornpeak will feel it.",
+        "north": "And the heart... you saw where it went. North. Something called it, and whoever reaches it first holds the Smith's power.",
+        "rest": "Rest tonight. Tomorrow, we follow the heart."
+      }
+    },
     "quenchGuardian": {
       "say": {
         "intro": "Hush... the lake was sleeping. You have woken the cold, and the cold does not forgive.",
@@ -28151,6 +28161,11 @@ export const fr_FR: EnTranslations = {
         "title": "Vigil of Highwatch",
         "greeting": "Forty generations of the Vigil watched this mountain without knowing why. Now we know, {className}. Mind what you wake in there."
       },
+      "heart_captain_thessaly_husk": {
+        "name": "Captain Thessaly",
+        "title": "Highwatch Captain",
+        "greeting": "The stone has gone cold, {className}, and still I keep waiting for it to move. Forty generations, and none of us knew what we guarded."
+      },
       "brother_aldric_highwatch": {
         "name": "Frère Aldric",
         "title": "Prêtre du Val",
@@ -29618,6 +29633,16 @@ export const fr_FR: EnTranslations = {
         "objectives": {
           "0": {
             "label": "Remnant of the Masterless Strength"
+          }
+        }
+      },
+      "q_heart_where_the_heart_went": {
+        "title": "Where the Heart Went",
+        "text": "You saw it tear loose, {playerName}, and so did I. The Vigil cannot hear this from a runner's scrawl: it must hear it from someone who stood on the Anvil. Go down to Highwatch and find me at the wall. I will not be long behind you, and when I get there, we decide how to follow it north.",
+        "completion": "You made it down. Good. I have sent riders up the north road, {playerName}, but none of them knows what to look for, and you do. When the trail is found, the Vigil will need you again. Until then, rest. You have earned that much.",
+        "objectives": {
+          "0": {
+            "label": "Report to Captain Thessaly at Highwatch"
           }
         }
       },

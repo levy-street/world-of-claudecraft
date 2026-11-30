@@ -3237,6 +3237,33 @@ line before it instead of cutting it (a stale one is dropped); and it fades with
 speaker's distance, full within 45 yd, silent at 160 (`SMITH_HEART_VOICE_FADE`). No mechanic's
 timing or number changed. Pinned by `tests/smith_heart_voice.test.ts`.
 
+### 7.7 The aftermath: Captain Thessaly by the husk
+
+The designer's brief of 2026-11-30. Right after the Masterless Strength's death cinematic (which
+is unchanged), a playable in-world scene: the raid is free to move while Captain Thessaly comes
+into the Heart the way the raid did, from the Arrival Terrace over the Heart Bridge (never through
+the exit portal), walks to the stone husk, kneels by it and speaks six lines. Then she stays there
+as an NPC with the raid's hook onward.
+
+- **Driven by the sim** (`encounters/smith_heart/final_aftermath.ts`, behind the SimContext seam
+  like `final_death_rite.ts`): begun by the death rite (`beginDeathRite`), so only the REAL fall
+  starts it, never Mythic's false death at 1 percent (`final_hidden.ts` kneel and rebirth). She
+  is spawned `AFTERMATH_ENTER_AT` (the rite's 31 s) after the fall at the portal's landing, walks
+  the bridge and the Anvil to a spot short of the husk (`aftermathStandSpot`), kneels, and says
+  her lines on `AFTERMATH_LINE_AT` (each after the clip before it has played; the last two turned
+  to the raid). Once a claim; `/dev heart cinematic` over the corpse sends her out and plays it
+  again (over the living body nobody comes). A claim whose husk lies there with no scene simply
+  finds her by it, silent. A friendly NPC in the claim's npcIds: no wire or IWorld change.
+- **The lines** (`final_aftermath_lines.ts`, `hudChrome.heartAftermath.say.*`): worried, never
+  heroic. Voiced in her own Highwatch voice (`captain_thessaly`) through the raid's voice pack
+  (`thessaly.aftermath_*`, rendered one take each with `--only thessaly.aftermath --no-retry`).
+- **The quest** (`content/smith_heart_aftermath.ts`): *Where the Heart Went*, offered by her by the
+  husk (`heart_captain_thessaly_husk`): carry word of the fled heart to the Vigil and report to her
+  at the wall in Highwatch. Level 20, XP and silver only, no gear. There is no northern content
+  yet; this is the honest hook.
+
+Pinned by `tests/smith_heart_aftermath.test.ts`.
+
 ## 8. Loot hook (not wired in phase 1)
 
 Every template in `SMITH_HEART_MOBS` ships `loot: []` on purpose. Phase 2 wires:

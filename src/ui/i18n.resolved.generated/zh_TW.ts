@@ -7576,6 +7576,16 @@ export const zh_TW: EnTranslations = {
         "thessaly_wipe": "退後，喘口氣。我們再來一次。"
       }
     },
+    "heartAftermath": {
+      "say": {
+        "standDown": "放下武器。結束了……它本就不該開始。",
+        "generations": "我的騎士團守望那道城牆已有四十代。我們以為自己在保護世界免受外面的東西侵害。可我們守著的，其實是這座山。",
+        "promise": "那不是怪物。那是鐵匠自己的力量，仍在信守他最後的承諾：不惜一切代價，守住封印。",
+        "seal": "封印已破。沉睡在荊峰之下的東西會感覺到的。",
+        "north": "而那顆心臟……你們看到它去了哪裡。北方。有什麼東西在召喚它，誰先找到它，誰就掌握鐵匠的力量。",
+        "rest": "今晚休息吧。明天，我們去追那顆心臟。"
+      }
+    },
     "quenchGuardian": {
       "say": {
         "intro": "噓……湖本在沉睡。你們喚醒了寒冷，而寒冷從不寬恕。",
@@ -28151,6 +28161,11 @@ export const zh_TW: EnTranslations = {
         "title": "高望守夜會",
         "greeting": "守夜會四十代人守望這座山，卻不知為何。如今我們知道了，{className}。當心你在裡面喚醒的東西。"
       },
+      "heart_captain_thessaly_husk": {
+        "name": "瑟薩莉隊長",
+        "title": "高望隊長",
+        "greeting": "石頭已經冷了，{className}，可我還是忍不住等它動起來。四十代人，我們沒有一個知道自己守護的是什麼。"
+      },
       "brother_aldric_highwatch": {
         "name": "奧德里克修士",
         "title": "山谷牧師",
@@ -29618,6 +29633,16 @@ export const zh_TW: EnTranslations = {
         "objectives": {
           "0": {
             "label": "無主之力的殘餘"
+          }
+        }
+      },
+      "q_heart_where_the_heart_went": {
+        "title": "心臟的去向",
+        "text": "你看到它掙脫了，{playerName}，我也看到了。守夜不能從信使潦草的字條裡得知這件事，必須由站在鐵砧上的人親口告訴他們。下山去高望，到城牆上找我。我很快就會跟上，到時我們再決定如何向北追尋它。",
+        "completion": "你平安下來了。很好。我已派騎手沿北方的道路出發，{playerName}，但他們誰都不知道該找什麼，而你知道。等找到蹤跡，守夜還會需要你。在那之前，好好休息。這是你應得的。",
+        "objectives": {
+          "0": {
+            "label": "向高望的瑟薩莉隊長報告"
           }
         }
       },

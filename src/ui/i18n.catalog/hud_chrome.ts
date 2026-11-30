@@ -10654,6 +10654,23 @@ export const hudChromeStrings = {
       thessaly_wipe: 'Fall back and catch your breath. We go again.',
     },
   },
+  // Captain Thessaly by the Masterless Strength's husk, after its death
+  // cinematic (encounters/smith_heart/final_aftermath_lines.ts
+  // AFTERMATH_LINES, the same English). Wordy (M16): non-Latin fills in the
+  // overlays.
+  heartAftermath: {
+    say: {
+      standDown: 'Stand down. It is over... and it should never have begun.',
+      generations:
+        'Forty generations my order watched that wall. We thought we kept the world safe from what lay outside. We were guarding the mountain.',
+      promise:
+        "That was no monster. It was the Smith's own strength, still keeping his last promise: hold the seal, whatever the cost.",
+      seal: 'The seal is broken. What sleeps beneath Thornpeak will feel it.',
+      north:
+        "And the heart... you saw where it went. North. Something called it, and whoever reaches it first holds the Smith's power.",
+      rest: 'Rest tonight. Tomorrow, we follow the heart.',
+    },
+  },
   // The Smith's Heart's Guardian of the Quench (encounters/smith_heart/
   // quench*.ts): what the guardian SAYS (quench_voice.ts QUENCH_LINES, the
   // same English). Its fight calls no raid warning banner (the owner's rule

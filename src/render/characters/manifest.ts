@@ -8829,6 +8829,9 @@ const NPC_KEYS: Record<string, string> = {
   // Captain Thessaly at the head of the Storm Cornice (the Smith's Heart's
   // Guardian of the Breath): the same captain, the same knight.
   heart_captain_thessaly: 'npc_knight',
+  // The same captain by the Masterless Strength's husk after its death
+  // cinematic (sim/encounters/smith_heart/final_aftermath.ts).
+  heart_captain_thessaly_husk: 'npc_knight',
   // Warden Ada Collier at the Smith's Heart's Cleft: the same Vigil's knight.
   heart_warden_ada_collier: 'npc_knight',
   // The two WARFARE quartermasters (one stock, two placements). Both sell the
