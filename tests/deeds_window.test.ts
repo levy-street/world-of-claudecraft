@@ -20,6 +20,7 @@ vi.mock('../src/render/characters/portrait', () => inertCharacters.portrait());
 
 import { audio } from '../src/game/audio';
 import { CHROME_GUARDED_PANELS } from '../src/ui/chrome_focus_wiring';
+import { createCinematicCelebrationGate } from '../src/ui/cinematic_celebration_gate';
 import { deedName } from '../src/ui/deed_i18n';
 import { Hud } from '../src/ui/hud';
 import { bindChromeButtonKeyGuard } from '../src/ui/pointer_blur';
@@ -218,7 +219,9 @@ describe('hud wiring', () => {
     // Banner and audio are gated on the PLAN's fresh-unlock fields; the retro
     // count only ever feeds the one localized summary log line.
     expect(body).toContain('if (plan.bannerId !== null)');
-    expect(body).toContain('if (plan.playSound) audio.achievement();');
+    // The chime rides the cinematic celebration gate (silent while a scene
+    // plays and just after); it still plays the shared achievement cue.
+    expect(body).toContain('if (plan.playSound) this.cine.chime();');
     // The RAW plan.retroCount is the second argument on purpose: it is what
     // tPlural feeds Intl.PluralRules, so pinning it stops a refactor from
     // passing the pre-formatted string and collapsing every locale onto the
@@ -230,7 +233,7 @@ describe('hud wiring', () => {
     // formatNumber even though the selection arg above is the raw count.
     expect(body).toContain('count: formatNumber(plan.retroCount, { maximumFractionDigits: 0 })');
     expect(body.match(/showCelebrationBanner/g)?.length).toBe(1);
-    expect(body.match(/audio\.achievement/g)?.length).toBe(1);
+    expect(body.match(/this\.cine\.chime\(\)/g)?.length).toBe(1);
   });
 
   it('logs BOTH worn-cosmetic hints, each from its own plan list', () => {
@@ -292,7 +295,9 @@ describe('hud wiring', () => {
     // (the celebration wrapper's second and third arguments): the class is
     // what queues it behind a live level-up instead of replacing it, the
     // variant is the visual split from the level-up gold.
-    expect(body).toContain("this.showCelebrationBanner(bannerText, 'deed', 'deed');");
+    expect(body).toContain(
+      "this.cine.banner(() => this.showCelebrationBanner(bannerText, 'deed', 'deed'));",
+    );
     expect(body).toContain('this.combatAnnouncer.push(bannerText, performance.now());');
   });
 
@@ -369,6 +374,7 @@ describe('hud wiring', () => {
         logNodes: ReturnType<typeof vi.fn>;
         deedsWindow: { noteUnlocks: ReturnType<typeof vi.fn> };
         combatAnnouncer: { push: ReturnType<typeof vi.fn> };
+        cine: ReturnType<typeof createCinematicCelebrationGate>;
         handleDeedUnlocks(events: { deedId: string; retro?: boolean }[]): void;
         showBanner(text: string): void;
       };
@@ -378,6 +384,10 @@ describe('hud wiring', () => {
       h.logNodes = vi.fn();
       h.deedsWindow = { noteUnlocks: vi.fn() };
       h.combatAnnouncer = { push: vi.fn() };
+      h.cine = createCinematicCelebrationGate({
+        play: () => audio.achievement(),
+        active: () => false,
+      });
 
       h.handleDeedUnlocks([{ deedId: 'prog_first_steps' }]);
 
@@ -453,6 +463,7 @@ describe('hud wiring', () => {
       logNodes: ReturnType<typeof vi.fn>;
       deedsWindow: { noteUnlocks: ReturnType<typeof vi.fn> };
       combatAnnouncer: { push: ReturnType<typeof vi.fn> };
+      cine: ReturnType<typeof createCinematicCelebrationGate>;
       handleDeedUnlocks(events: { deedId: string; retro?: boolean }[]): void;
       showBanner(
         text: string,
@@ -475,6 +486,10 @@ describe('hud wiring', () => {
     h.logNodes = vi.fn();
     h.deedsWindow = { noteUnlocks: vi.fn() };
     h.combatAnnouncer = { push: vi.fn() };
+    h.cine = createCinematicCelebrationGate({
+      play: () => audio.achievement(),
+      active: () => false,
+    });
     return h;
   }
 

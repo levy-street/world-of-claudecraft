@@ -296,6 +296,28 @@ try {
     }, BOSS_AT);
     await sleep(1500);
   }
+  // Every UI celebration cue during the take, logged with its caller (the
+  // dev server's own module instance, so the app's calls are the ones seen).
+  page.on('console', (m) => {
+    if (m.text().startsWith('CUE ')) console.log(m.text());
+  });
+  await page.evaluate(async () => {
+    const mod = await import('/src/game/audio.ts');
+    const proto = Object.getPrototypeOf(mod.audio);
+    const t0 = performance.now();
+    for (const name of ['achievement', 'cosmeticUnlock', 'levelUp', 'play', 'playFeedback']) {
+      const orig = proto[name];
+      proto[name] = function (...args) {
+        const at = ((performance.now() - t0) / 1000).toFixed(2);
+        const stack = (new Error().stack ?? '')
+          .split(String.fromCharCode(10))
+          .slice(2, 6)
+          .join(' | ');
+        console.log(`CUE ${name}(${String(args[0] ?? '')}) +${at}s ${stack}`);
+        return orig.apply(this, args);
+      };
+    }
+  });
   let recAt = 0;
   if (AUDIO) recAt = await page.evaluate(() => window.__startRec());
   t0 = Date.now() / 1000;
