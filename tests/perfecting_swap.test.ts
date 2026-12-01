@@ -22,6 +22,10 @@ import { EMPTY_TEST_WORLD } from './sim_shared';
 
 const CHEST = 'crucible_str_mail_chest';
 const WAIST = 'crucible_str_mail_waist';
+// The frozen primary records a real craft mints for the two fixture pieces
+// (perfecting_bonus.ts perfectedBonusStats at six item levels above the craft).
+const CHEST_BONUS = { str: 2, sta: 2 };
+const WAIST_BONUS = { str: 2, sta: 1 };
 
 function fixture(sourceRank = 4, targetRank = 1) {
   const sim = new Sim({
@@ -253,20 +257,20 @@ describe('Perfecting rank exchange', () => {
           name: 'A Name Kept',
           perfectingBound: true,
           boundTo: 991,
-          perfectingBonus: { str: 1, sta: 1 },
+          perfectingBonus: CHEST_BONUS,
           rolled: { quality: 'legendary' },
         });
         expect(second).toMatchObject({
           perfectingBound: true,
           boundTo: w.pid,
-          perfectingBonus: { str: 1, sta: 1 },
+          perfectingBonus: WAIST_BONUS,
           rolled: { quality: 'epic' },
         });
         expect(first?.rolled?.stats).toEqual(
-          nextSource === 4 ? { str: 8, sta: 12, armor: 19 } : { str: 7, sta: 11, armor: 19 },
+          nextSource === 4 ? { str: 9, sta: 13, armor: 19 } : { str: 7, sta: 11, armor: 19 },
         );
         expect(second?.rolled?.stats).toEqual(
-          nextTarget === 4 ? { str: 4, sta: 6, armor: 13 } : { str: 3, sta: 5, armor: 13 },
+          nextTarget === 4 ? { str: 5, sta: 6, armor: 13 } : { str: 3, sta: 5, armor: 13 },
         );
         expect(first?.perfectingBonus).toEqual(before[0].instance?.perfectingBonus);
         expect(second?.perfectingBonus).toEqual(before[1].instance?.perfectingBonus);
@@ -356,7 +360,7 @@ describe('Perfecting rank exchange', () => {
           expect(w.view().reason).toBeUndefined();
           expect(swapPerfectingRanks(w.sim.ctx, w.pid, w.request()).ok).toBe(true);
           expect(w.meta.inventory[index].instance).toMatchObject({
-            perfectingBonus: { str: 1, sta: 1 },
+            perfectingBonus: index === 0 ? CHEST_BONUS : WAIST_BONUS,
             perfectingBound: true,
             boundTo: w.pid,
             rolled: { stats },
@@ -515,7 +519,9 @@ describe('Perfecting rank exchange', () => {
       target: capturePerfectItemRef(w.reads(), { bag: 0, itemId: WAIST }),
     });
     expect(swapPerfectingRanks(w.sim.ctx, w.pid, request()).ok).toBe(true);
-    expect(w.e.stats.sta).toBe(before - 13);
+    // The dormant enchant's Stamina plus the derived Perfected top-up the chest
+    // carried beyond this fixture's str-only record (CHEST_BONUS.sta).
+    expect(w.e.stats.sta).toBe(before - 13 - CHEST_BONUS.sta);
     expect(w.meta.equipmentInstance.chest?.enchant).toBe('enchant_lucent_infusion');
     expect(activeItemInstanceStats(w.meta.equipmentInstance.chest)?.sta ?? 0).toBe(0);
     expect(swapPerfectingRanks(w.sim.ctx, w.pid, request()).ok).toBe(true);

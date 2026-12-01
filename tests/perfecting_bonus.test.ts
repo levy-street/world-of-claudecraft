@@ -5,12 +5,17 @@ import {
 } from '../src/sim/content/crucible_collections';
 import { STATIONS } from '../src/sim/content/professions';
 import { ITEMS } from '../src/sim/data';
+import { recalcPlayerStats } from '../src/sim/entity';
 import { primaryStatBudget, staminaBaseline, statIdentity } from '../src/sim/item_budget';
+import { activeItemInstanceStats } from '../src/sim/item_instance_stats';
+import { itemInstanceLevel } from '../src/sim/item_level';
 import { isEnchantedInstance } from '../src/sim/professions/enchanting';
 import {
   COLLECTION_PERFECTING_SOURCE_INCREASE,
   isValidPerfectingBonus,
   perfectedBonusStats,
+  perfectedCollectionProfile,
+  perfectedCollectionTopUp,
   withPerfectingBonus,
 } from '../src/sim/professions/perfecting_bonus';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
@@ -18,15 +23,15 @@ import { runCraft } from './helpers/enchant_family_cast';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 describe('immutable Perfecting collection contributions', () => {
-  it('budgets every collection piece at primary-equivalent 38 without changing its base 35', () => {
-    expect(COLLECTION_PERFECTING_SOURCE_INCREASE).toBe(3);
+  it('budgets every collection piece at primary-equivalent 41 without changing its base 35', () => {
+    expect(COLLECTION_PERFECTING_SOURCE_INCREASE).toBe(6);
     expect(CRUCIBLE_COLLECTION_RECIPES).toHaveLength(33);
     for (const recipe of CRUCIBLE_COLLECTION_RECIPES) {
       const def = CRUCIBLE_COLLECTION_ITEMS[recipe.resultItemId];
       expect(recipe.level).toBe(29);
       const bonus = perfectedBonusStats(def, recipe)!;
       const lineBefore = primaryStatBudget(35, 'epic', def.slot);
-      const lineAfter = primaryStatBudget(38, 'epic', def.slot);
+      const lineAfter = primaryStatBudget(41, 'epic', def.slot);
       const delta = lineAfter - lineBefore;
       // Model-aware (item_budget.ts' tierDeltaStats, used by perfectedBonusStats):
       // a caster piece (int/spi, no str/agi) also gains the growth of its free
@@ -104,4 +109,130 @@ describe('immutable Perfecting collection contributions', () => {
       expect(output?.perfectingBound).toBeUndefined();
     },
   );
+});
+
+describe('a Perfected collection piece reads as the whole item six levels higher', () => {
+  const chest = CRUCIBLE_COLLECTION_ITEMS.crucible_str_mail_chest;
+  const boots = CRUCIBLE_COLLECTION_ITEMS.crucible_str_mail_feet;
+  const robe = CRUCIBLE_COLLECTION_ITEMS.crucible_caster_cloth_chest;
+  const healerBoots = CRUCIBLE_COLLECTION_ITEMS.crucible_healer_leather_feet;
+
+  it('pins the full Perfected delta: primaries, ratings, armor, and Spell or Healing Power', () => {
+    expect(perfectedCollectionProfile(chest)).toEqual({
+      str: 2,
+      sta: 2,
+      armor: 61,
+      critRating: 10,
+      hasteRating: 4,
+    });
+    // The retune's motivating case: boots used to gain a single Stamina point.
+    expect(perfectedCollectionProfile(boots)).toEqual({
+      str: 2,
+      sta: 1,
+      armor: 48,
+      critRating: 11,
+      hasteRating: 5,
+    });
+    expect(perfectedCollectionProfile(robe)).toEqual({
+      int: 3,
+      spi: 1,
+      sta: 2,
+      armor: 17,
+      critRating: 4,
+      hasteRating: 10,
+      spellPower: 3,
+    });
+    expect(perfectedCollectionProfile(healerBoots)).toMatchObject({
+      spellPower: 2,
+      healingPower: 1,
+    });
+  });
+
+  it('grows every collection piece on every line it carries, never shrinking one', () => {
+    for (const def of Object.values(CRUCIBLE_COLLECTION_ITEMS)) {
+      const profile = perfectedCollectionProfile(def)!;
+      expect(profile.armor, def.id).toBeGreaterThan(0);
+      expect(profile.critRating, def.id).toBeGreaterThan(0);
+      expect(profile.hasteRating, def.id).toBeGreaterThan(0);
+      if (def.spellPower) expect(profile.spellPower, def.id).toBeGreaterThan(0);
+      for (const value of Object.values(profile)) expect(value, def.id).toBeGreaterThan(0);
+      // The primary half is exactly the frozen per-copy record a new craft mints.
+      const primaries = perfectedBonusStats(def, { level: 29 })!;
+      for (const [stat, value] of Object.entries(primaries)) {
+        expect(profile[stat] ?? 0, `${def.id} ${stat}`).toBe(value ?? 0);
+      }
+    }
+  });
+
+  it('leaves non-collection Masterwrought items and unperfected copies alone', () => {
+    expect(perfectedCollectionProfile(ITEMS.wyrmfall_pendant)).toBeNull();
+    expect(
+      perfectedCollectionTopUp(ITEMS.wyrmfall_pendant, {
+        perfected: true,
+        rolled: { stats: { int: 1 } },
+      }),
+    ).toBeUndefined();
+    const fresh = withPerfectingBonus(chest, { level: 29 }, {});
+    expect(perfectedCollectionTopUp(chest, fresh)).toBeUndefined();
+    expect(perfectedCollectionTopUp(chest, { ...fresh, perfecting: 3 })).toBeUndefined();
+    expect(activeItemInstanceStats({ ...fresh, perfecting: 3 }, chest)).toBeUndefined();
+  });
+
+  it('projects a newly Perfected copy at the full profile, enchant lines untouched', () => {
+    const bonus = perfectedBonusStats(chest, { level: 29 })!;
+    const enchant = { sta: 5 };
+    const payload = {
+      perfected: true as const,
+      perfectingBonus: bonus,
+      rolled: { stats: { str: bonus.str!, sta: bonus.sta! + enchant.sta } },
+    };
+    expect(activeItemInstanceStats(payload, chest)).toEqual({
+      str: 2,
+      sta: 2 + enchant.sta,
+      armor: 61,
+      critRating: 10,
+      hasteRating: 4,
+    });
+  });
+
+  it('lifts a copy Perfected under the old three-level rule to the same full profile', () => {
+    // The pre-retune bake for this boot was a lone Stamina point; it is
+    // already merged into rolled.stats and frozen on the copy.
+    const legacy = { sta: 1 };
+    const payload = {
+      perfected: true as const,
+      perfectingBonus: legacy,
+      rolled: { stats: { ...legacy } },
+    };
+    expect(activeItemInstanceStats(payload, boots)).toEqual(perfectedCollectionProfile(boots));
+    expect(itemInstanceLevel(boots, payload)).toBe(41);
+    expect(itemInstanceLevel(boots, { perfecting: 3 })).toBe(35);
+  });
+
+  it('feeds the live recalc: wearing the Perfected chest raises armor and ratings', () => {
+    const sim = new Sim({
+      seed: 86,
+      playerClass: 'warrior',
+      autoEquip: false,
+      world: EMPTY_TEST_WORLD,
+    });
+    const e = sim.player;
+    e.level = 20;
+    const equipment = { chest: chest.id };
+    const bonus = perfectedBonusStats(chest, { level: 29 })!;
+    recalcPlayerStats(e, 'warrior', equipment, undefined, {});
+    const armorBefore = e.stats.armor;
+    const critBefore = e.critRating;
+    const hasteBefore = e.hasteRating;
+    recalcPlayerStats(e, 'warrior', equipment, undefined, {
+      chest: {
+        perfected: true,
+        perfectingBonus: bonus,
+        rolled: { stats: { ...bonus } as Record<string, number> },
+      },
+    });
+    expect(e.stats.armor).toBeGreaterThanOrEqual(armorBefore + 61);
+    expect(e.critRating - critBefore).toBe(10);
+    expect(e.hasteRating - hasteBefore).toBe(4);
+  });
 });
