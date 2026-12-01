@@ -31,6 +31,16 @@
 //     Cinders): mobs, and the marks and hunts they lay as auras;
 //   - the moments as `spellfx` cues (HEAT_CUES).
 
+import {
+  DODGE_HEROIC,
+  DODGE_MYTHIC,
+  DODGE_TUNING,
+  type DodgeKind,
+  type DodgeTierRules,
+  dodgeTierMid,
+  dodgeTierRange,
+} from './dodge_tiers';
+
 /** The guardian (template id, frozen: its death lights the Heat vein). */
 export const HEAT_GUARDIAN = 'heart_heat_guardian';
 
@@ -304,7 +314,8 @@ export interface HeatDifficultyRules {
 }
 
 /** One tier's dodgeable damage (heat_scope.ts strikeRoll, burnRoll and
- *  seedMult; the owner's call of 2026-11-30: Normal forgiving, Heroic very
+ *  seedMult; the shared rows of dodge_tiers.ts, the owner's call of
+ *  2026-11-30: Normal forgiving, Heroic very
  *  punishing for a failed mechanic, Mythic a failed mechanic kills). Shares of
  *  HEAT_TUNING.dodgeHealth, a level-20 cloth damage dealer's raid health, so
  *  the number that lands is the tier's, whatever the mechanic's own range.
@@ -316,12 +327,7 @@ export interface HeatDifficultyRules {
  *  the swing, Hearth Flare on its target), the Wheel of the Hearth, the Live
  *  Coals, the targeted Falling Cinders and a Wellspawn's feeding keep their
  *  tuned ranges, and the Basalt Fist its lethal punishment. */
-export interface HeatDodgeRules {
-  /** One strike's landed middle (the share of dodgeHealth). */
-  strike: number;
-  /** A burning floor's a second: each tick lands its part of it. */
-  burn: number;
-}
+export type HeatDodgeRules = DodgeTierRules;
 
 /** One tier's Wellspring Brand (seconds; heat_brand.ts). Its hit is
  *  HEAT_TUNING brandMin to brandMax times the tier's damageMult, like every
@@ -500,7 +506,7 @@ export const HEAT_DIFFICULTY: Readonly<Record<HeatDifficulty, HeatDifficultyRule
     // times, and lived): a failed mechanic leaves a full cloth damage dealer
     // at about 15 percent (1,190 of 1,400), two without a heal kill. A floor
     // burns 616 a second, so about 2 s in it is nearly a death.
-    dodge: { strike: 0.85, burn: 0.44 },
+    dodge: DODGE_HEROIC,
   },
   // Heroic whole, its Wheel quicker and a round longer.
   mythic: {
@@ -534,7 +540,7 @@ export const HEAT_DIFFICULTY: Readonly<Record<HeatDifficulty, HeatDifficultyRule
     // the highest cloth health (about 1,480 BiS) and a full tank's (about
     // 2,730 BiS) alike, since every one of these is the tank's to dodge too;
     // a floor burns 1,750 a second, a cloth wearer dead in under a second.
-    dodge: { strike: 2.5, burn: 1.25 },
+    dodge: DODGE_MYTHIC,
   },
 };
 
@@ -811,8 +817,8 @@ export const HEAT_TUNING = {
   // damage specs 1,295 (Frost) to 1,477 (Demonology), the bot raid's BiS pull
   // logged a mage at 1,395 and a warlock at 1,437. Each roll lands within
   // dodgeSpread of its middle.
-  dodgeHealth: 1400,
-  dodgeSpread: 0.03,
+  dodgeHealth: DODGE_TUNING.health,
+  dodgeSpread: DODGE_TUNING.spread,
   /** The tanks swap at this many brands (one: the mark itself is the swap). */
   brandSwap: 1,
 } as const;
@@ -847,27 +853,18 @@ export function spawnPace(hpFrac: number): number {
 /** A dodgeable hit's landed middle on `rules`' tier (before the body's own
  *  factor; a burn's for one tick of `tick` seconds), or null on a tier with
  *  no dodge row (Normal: the mechanic's tuned range times its factor). */
-export function dodgeMid(
-  rules: HeatDifficultyRules,
-  kind: 'strike' | 'burn',
-  tick = 1,
-): number | null {
-  const d = rules.dodge;
-  if (!d) return null;
-  return HEAT_TUNING.dodgeHealth * (kind === 'strike' ? d.strike : d.burn * tick);
+export function dodgeMid(rules: HeatDifficultyRules, kind: DodgeKind, tick = 1): number | null {
+  return dodgeTierMid(rules.dodge, kind, tick);
 }
 
 /** A dodgeable hit's roll range on `rules`' tier (dodgeMid within
  *  dodgeSpread), or null on a tier with no dodge row. */
 export function dodgeRange(
   rules: HeatDifficultyRules,
-  kind: 'strike' | 'burn',
+  kind: DodgeKind,
   tick = 1,
 ): readonly [number, number] | null {
-  const mid = dodgeMid(rules, kind, tick);
-  if (mid === null) return null;
-  const k = HEAT_TUNING.dodgeSpread;
-  return [mid * (1 - k), mid * (1 + k)];
+  return dodgeTierRange(rules.dodge, kind, tick);
 }
 
 /** A Hearthseed's burst at `d` yards (before the roll and the multiplier). */
