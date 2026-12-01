@@ -22618,6 +22618,11 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.tutorialLink': 'Обучение профессиям',
   'hudChrome.marketWindow.mixedListingsFooter':
     'Торговец пополняет обычные товары; лоты игроков размещаются рядом по назначенной ими цене.',
+  'hudChrome.marketWindow.autoRelistNew': 'Автоматически выставлять снова по этой цене, если лот не продан',
+  'hudChrome.marketWindow.autoRelistNewHint': 'Каждый раз, когда срок лота истекает без продажи, он снова выставляется по той же цене, пока не будет продан или вы его не заберёте.',
+  'hudChrome.marketWindow.autoRelistAll': 'Автоматически перевыставлять все мои лоты (активных: {count})',
+  'hudChrome.marketWindow.autoRelistAllHint': 'Включает или выключает автоперевыставление для всех ваших текущих лотов и задаёт настройку выше для новых.',
+  'hudChrome.marketWindow.relistedLog': 'Срок вашего лота «{item}» на рынке истёк, и он снова выставлен за {money}.',
   'hudChrome.mapAtlas.track': 'Отследить',
   'hudChrome.mapAtlas.worldQuests.heading': 'Мировые задания на сегодня',
   'hudChrome.mapAtlas.worldQuests.empty': 'Сегодня мировых заданий нет',

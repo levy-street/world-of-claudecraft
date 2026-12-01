@@ -21151,6 +21151,13 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.tutorialLink': '专业教程',
   'hudChrome.marketWindow.mixedListingsFooter':
     '商人会补充普通商品；玩家上架的物品会以其要价并列显示。',
+  'hudChrome.marketWindow.autoRelistNew': '若到期未售出，按此价格自动重新上架',
+  'hudChrome.marketWindow.autoRelistNewHint':
+    '每次到期未售出时，都会以相同价格重新上架，直到售出或你将其收回。',
+  'hudChrome.marketWindow.autoRelistAll': '自动重新上架我的所有商品（{count} 件在售）',
+  'hudChrome.marketWindow.autoRelistAllHint':
+    '为你当前所有在售商品开启或关闭自动重新上架，并同步设置上方的新商品选项。',
+  'hudChrome.marketWindow.relistedLog': '你在市场上架的{item}已到期，并以{money}重新上架。',
   'hudChrome.mapAtlas.track': '追踪',
   'hudChrome.mapAtlas.worldQuests.heading': '今日世界任务',
   'hudChrome.mapAtlas.worldQuests.empty': '今日没有世界任务',

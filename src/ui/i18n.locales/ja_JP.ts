@@ -20521,6 +20521,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.tutorialLink': '専門技能チュートリアル',
   'hudChrome.marketWindow.mixedListingsFooter':
     '商人はコモンの商品を補充し、プレイヤーの出品は希望価格でその隣に並びます。',
+  'hudChrome.marketWindow.autoRelistNew': '売れずに期限切れになったら、この価格で自動再出品する',
+  'hudChrome.marketWindow.autoRelistNewHint':
+    '売れずに期限切れになるたびに同じ価格で再出品され、売れるか取り戻すまで続きます。',
+  'hudChrome.marketWindow.autoRelistAll': '出品中のすべてを自動再出品する（出品中 {count} 件）',
+  'hudChrome.marketWindow.autoRelistAllHint':
+    '現在出品中のすべてに対して自動再出品をオン/オフし、新しい出品用の上の設定も合わせます。',
+  'hudChrome.marketWindow.relistedLog':
+    'マーケットに出品した{item}が期限切れになり、{money}で再出品されました。',
   'hudChrome.mapAtlas.track': '追跡',
   'hudChrome.mapAtlas.worldQuests.heading': '今日のワールドクエスト',
   'hudChrome.mapAtlas.worldQuests.empty': '今日はワールドクエストがありません',

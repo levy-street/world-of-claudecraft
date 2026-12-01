@@ -6601,7 +6601,12 @@ export const vi_VN: EnTranslations = {
       "commissionBound": "Đồ ủy thác: đã ràng buộc với người nhận"
     },
     "marketWindow": {
-      "mixedListingsFooter": "Người bán bổ sung hàng hóa thông thường; danh sách người chơi ngồi bên cạnh họ với mức giá chào bán."
+      "mixedListingsFooter": "Người bán bổ sung hàng hóa thông thường; danh sách người chơi ngồi bên cạnh họ với mức giá chào bán.",
+      "autoRelistNew": "Auto-relist at this price if it expires unsold",
+      "autoRelistNewHint": "Each time it expires unsold, it goes back up at the same price until it sells or you reclaim it.",
+      "autoRelistAll": "Auto-relist all my listings ({count} active)",
+      "autoRelistAllHint": "Turns auto-relist on or off for every listing you have up now, and sets the box above for new ones.",
+      "relistedLog": "Your market listing of {item} expired and was relisted for {money}."
     },
     "itemMenu": {
       "use": "Sử Dụng",

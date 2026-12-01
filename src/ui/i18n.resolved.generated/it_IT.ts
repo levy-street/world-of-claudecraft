@@ -6601,7 +6601,12 @@ export const it_IT: EnTranslations = {
       "commissionBound": "Pezzo su commissione: legato al suo destinatario"
     },
     "marketWindow": {
-      "mixedListingsFooter": "Il Mercante rifornisce i beni comuni; gli elenchi dei giocatori si trovano accanto a loro al prezzo richiesto."
+      "mixedListingsFooter": "Il Mercante rifornisce i beni comuni; gli elenchi dei giocatori si trovano accanto a loro al prezzo richiesto.",
+      "autoRelistNew": "Auto-relist at this price if it expires unsold",
+      "autoRelistNewHint": "Each time it expires unsold, it goes back up at the same price until it sells or you reclaim it.",
+      "autoRelistAll": "Auto-relist all my listings ({count} active)",
+      "autoRelistAllHint": "Turns auto-relist on or off for every listing you have up now, and sets the box above for new ones.",
+      "relistedLog": "Your market listing of {item} expired and was relisted for {money}."
     },
     "itemMenu": {
       "use": "Usa",

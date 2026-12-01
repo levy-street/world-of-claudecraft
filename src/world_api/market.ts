@@ -1,3 +1,4 @@
+import type { MarketAutoRelistScope } from '../sim/market_auto_relist';
 import type { MarketOrderView } from '../sim/market_orders';
 import type {
   MarketArmorClassFilter,
@@ -81,6 +82,10 @@ export interface MarketInfo {
   cutPct: number; // the Merchant's cut on a sale, as a percentage
   maxListings: number; // per-seller active-listing cap
   myListingCount: number; // how many active listings the viewer already has
+  /** Whether the viewer's NEW listings start auto-relisting (src/sim/market_auto_relist.ts). */
+  autoRelistNew: boolean;
+  /** How many of the viewer's active listings are set to auto-relist. */
+  myAutoRelistCount: number;
   // The Sell tab's current-lowest-listing-price reference (issue #3043), echoed
   // alongside the item id it was computed for so a stale snapshot across an item
   // switch is detectable (compare against the currently staged item before
@@ -149,6 +154,11 @@ export interface IWorldMarket {
   marketSweep(itemId: string, count: number, maxCopper: number): void;
   marketCancel(listingId: number): void;
   marketCollect(): void;
+  /** Turn auto-relist on or off (src/sim/market_auto_relist.ts): an expired
+   *  listing goes back up at the same price instead of returning. 'new' sets it
+   *  for the viewer's next listings; 'all' also applies it to every listing they
+   *  have up now. */
+  marketSetAutoRelist(on: boolean, scope: MarketAutoRelistScope): void;
   /** Place a buy order for `count` units of `itemId` at `unitPrice` each: the sim
    *  fills what the book already offers at or under that price, escrows the
    *  rest, and the order stays open until delivered into or withdrawn. */

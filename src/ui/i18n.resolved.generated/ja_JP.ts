@@ -6601,7 +6601,12 @@ export const ja_JP: EnTranslations = {
       "commissionBound": "受注品：受取人にバインド済み"
     },
     "marketWindow": {
-      "mixedListingsFooter": "商人はコモンの商品を補充し、プレイヤーの出品は希望価格でその隣に並びます。"
+      "mixedListingsFooter": "商人はコモンの商品を補充し、プレイヤーの出品は希望価格でその隣に並びます。",
+      "autoRelistNew": "売れずに期限切れになったら、この価格で自動再出品する",
+      "autoRelistNewHint": "売れずに期限切れになるたびに同じ価格で再出品され、売れるか取り戻すまで続きます。",
+      "autoRelistAll": "出品中のすべてを自動再出品する（出品中 {count} 件）",
+      "autoRelistAllHint": "現在出品中のすべてに対して自動再出品をオン/オフし、新しい出品用の上の設定も合わせます。",
+      "relistedLog": "マーケットに出品した{item}が期限切れになり、{money}で再出品されました。"
     },
     "itemMenu": {
       "use": "使用する",

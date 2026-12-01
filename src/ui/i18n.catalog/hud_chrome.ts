@@ -9171,6 +9171,17 @@ export const hudChromeStrings = {
   marketWindow: {
     mixedListingsFooter:
       'The Merchant restocks common goods; player listings sit beside them at their asking price.',
+    // The Sell tab's auto-relist pair (src/sim/market_auto_relist.ts): the first
+    // box is the preference new listings start with, the second flips every
+    // listing up now and sets the first box too.
+    autoRelistNew: 'Auto-relist at this price if it expires unsold',
+    autoRelistNewHint:
+      'Each time it expires unsold, it goes back up at the same price until it sells or you reclaim it.',
+    autoRelistAll: 'Auto-relist all my listings ({count} active)',
+    autoRelistAllHint:
+      'Turns auto-relist on or off for every listing you have up now, and sets the box above for new ones.',
+    // The expiry log line when a flagged listing goes back up (market.ts updateMarket).
+    relistedLog: 'Your market listing of {item} expired and was relisted for {money}.',
   },
   // Bag-item context menu verbs (Professions 2.0): the row labels for
   // the right-click / touch action menu (bag_item_context_menu.ts). The first

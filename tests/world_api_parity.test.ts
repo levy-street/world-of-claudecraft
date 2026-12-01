@@ -372,6 +372,7 @@ export const IWORLD_MEMBERS = [
   { name: 'marketSweep', kind: 'method' },
   { name: 'marketCancel', kind: 'method' },
   { name: 'marketCollect', kind: 'method' },
+  { name: 'marketSetAutoRelist', kind: 'method' },
   { name: 'marketOrderPlace', kind: 'method' },
   { name: 'marketOrderFill', kind: 'method' },
   { name: 'marketOrderCancel', kind: 'method' },
@@ -1031,9 +1032,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // The World Market's marketSetAutoRelist (method) adds one more: 472/140/332.
+    expect(IWORLD_MEMBERS.length).toBe(472);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(332);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1312,6 +1314,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'marketOrderPlace',
       'marketSearch',
       'marketSellPriceCheck',
+      'marketSetAutoRelist',
       'marketSweep',
       'marketSweepQuote',
       'mountLessonActive',
@@ -1845,6 +1848,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'marketOrderPlace',
       'marketSearch',
       'marketSellPriceCheck',
+      'marketSetAutoRelist',
       'marketSweep',
       'marketSweepQuote',
       'mountLessonActive',
@@ -2447,6 +2451,7 @@ const FACET_MARKET = [
   'marketSweep',
   'marketCancel',
   'marketCollect',
+  'marketSetAutoRelist',
   'marketOrderPlace',
   'marketOrderFill',
   'marketOrderCancel',
@@ -2887,8 +2892,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

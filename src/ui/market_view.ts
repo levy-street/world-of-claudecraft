@@ -103,6 +103,30 @@ export interface MarketSellMeta {
   maxListings: number;
 }
 
+/** The Sell tab's two auto-relist boxes (src/sim/market_auto_relist.ts).
+ *  `newChecked` mirrors the seller's preference for new listings; `allChecked`
+ *  reads true only when the seller has listings up and every one is flagged;
+ *  `allEnabled` is false with nothing listed, since "all of none" changes no
+ *  listing (the first box already sets the preference). */
+export interface MarketAutoRelistView {
+  newChecked: boolean;
+  allChecked: boolean;
+  allEnabled: boolean;
+  activeCount: number;
+}
+
+export function buildMarketAutoRelist(
+  info: Pick<MarketInfo, 'autoRelistNew' | 'myListingCount' | 'myAutoRelistCount'>,
+): MarketAutoRelistView {
+  const activeCount = Math.max(0, info.myListingCount);
+  return {
+    newChecked: info.autoRelistNew,
+    allChecked: activeCount > 0 && info.myAutoRelistCount >= activeCount,
+    allEnabled: activeCount > 0,
+    activeCount,
+  };
+}
+
 /** One Collect row: a returned/expired stack waiting to be reclaimed. */
 export interface MarketCollectRow {
   item: ItemDef;

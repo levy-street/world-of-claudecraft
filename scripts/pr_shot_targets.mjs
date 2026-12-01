@@ -9352,6 +9352,66 @@ export const TARGETS = [
     },
   },
   {
+    key: 'market-sell-auto-relist',
+    label: 'World Market Sell tab auto-relist boxes (new listings, and all listings up now)',
+    when: ['ui/market_window', 'ui/market_view', 'sim/market'],
+    variants: [{ key: 'desktop' }, { key: 'mobile', mobile: true }],
+    // Same seeded state on both commits: two of the player's own listings up (so
+    // the "all my listings" count reads 2) and a staged roasted_boar on the Sell
+    // tab through the real bag click path (the market-sell-price-ref recipe). The
+    // auto-relist preference is turned on through marketSetAutoRelist when that
+    // verb exists, so the after shot shows the first box checked; on the base
+    // commit the verb and the boxes do not exist and the Sell form is unchanged.
+    async capture(page) {
+      await page.evaluate(() => {
+        const sim = window.__game?.sim;
+        const p = sim?.player;
+        // Stand on whichever Merchant the live world placed (the market's own
+        // merchantIds list), not a fixed point: the stall has moved between
+        // releases, and the proximity gate refuses every list/open off it.
+        const merchantId = sim?.market?.merchantIds?.[0];
+        const m = merchantId === undefined ? null : sim?.entities?.get(merchantId);
+        if (p?.pos && m?.pos) {
+          p.pos.x = m.pos.x;
+          p.pos.z = m.pos.z + 1.5;
+          p.prevPos = { ...p.pos };
+        }
+        sim?.addItem?.('wolf_fang', 2, p?.id);
+        sim?.marketSetAutoRelist?.(true, 'new', p?.id);
+        sim?.marketList?.('wolf_fang', 1, 120, p?.id);
+        sim?.marketList?.('wolf_fang', 1, 125, p?.id);
+        sim?.addItem?.('roasted_boar', 5, p?.id);
+        const el = document.querySelector('#market-window');
+        if (el) el.style.display = 'none';
+        window.__game?.hud?.openMarket?.();
+      });
+      if (!(await pollForSize(page, '#market-window'))) return {};
+      const staged = await page.evaluate(() => {
+        const tab = document.querySelector('#market-window [data-tab="sell"]');
+        if (!tab) return false;
+        tab.click();
+        const row = document.querySelector('[data-focus-key^="bag:roasted_boar:"]');
+        if (!row) return false;
+        row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        return true;
+      });
+      if (!staged) return {};
+      await wait(300);
+      // The landscape phone sheet scrolls inside the window: bring the boxes (or,
+      // on the base commit, the List button they sit above) into view.
+      await page.evaluate(() => {
+        const target =
+          document.querySelector('#market-window .mkt-relist') ??
+          document.querySelector('#market-window .mkt-list-btn');
+        target?.scrollIntoView({ block: 'end' });
+      });
+      // The teleport onto the stall can raise the zone loading curtain over the
+      // window; shoot only once it has stayed down.
+      await waitForCurtainStreak(page, 1500);
+      return { clip: '#market-window' };
+    },
+  },
+  {
     key: 'market-collect-ledger',
     label:
       'World Market Collect tab (proceeds + returned goods; the sale ledger moved to its own History tab)',

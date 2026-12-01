@@ -80,9 +80,11 @@ import { localizedMarketSearch } from './market_search_localized_core';
 import { sweepEligibleRow } from './market_sweep_core';
 import { MarketSweepPanel } from './market_sweep_panel';
 import {
+  buildMarketAutoRelist,
   buildMarketView,
   COPPER_PER_GOLD,
   COPPER_PER_SILVER,
+  type MarketAutoRelistView,
   type MarketBrowseBody,
   type MarketCollectBody,
   type MarketHistoryBody,
@@ -180,6 +182,11 @@ export class MarketWindow {
   // needs to land once the server's async echo catches up, via a narrow
   // DOM-only patch. See refreshSellPriceRef.
   private lastSellPriceRefSig = '';
+  // The Sell tab's auto-relist boxes (src/sim/market_auto_relist.ts), patched in
+  // place like the price reference: a toggle round-trips to the server, and the
+  // echo must land without rebuilding the typed quantity/price inputs beside it.
+  // See refreshSellAutoRelist.
+  private lastAutoRelistSig = '';
   private openerFocus: HTMLElement | null = null;
   // Armed by onReconnected() and cleared by the next refreshIfChanged() that
   // actually observes a post-reconnect MarketInfo. onReconnected() fires
@@ -391,6 +398,7 @@ export class MarketWindow {
     this.resolvePendingReconnectResync(info);
     if (this.tab === 'sell') {
       this.refreshSellPriceRef(info);
+      this.refreshSellAutoRelist(info);
       return;
     }
     if (this.tab === 'browse') this.sweep.refresh(this.deps.root());
@@ -1154,6 +1162,7 @@ export class MarketWindow {
       pick.className = 'mkt-sell-pick ui-card empty';
       pick.textContent = t('itemUi.market.sellPickEmpty');
       body.appendChild(pick);
+      this.renderAutoRelist(body);
       return;
     }
     if (view.state === 'cannot-market') {
@@ -1164,6 +1173,7 @@ export class MarketWindow {
       pick.className = 'mkt-sell-pick ui-card empty';
       pick.textContent = t('itemUi.tooltip.cannotMarket');
       body.appendChild(pick);
+      this.renderAutoRelist(body);
       return;
     }
     // Keep the release Sell-tab lowest-price fields (priceRef, stagedItemId) AND
@@ -1217,6 +1227,7 @@ export class MarketWindow {
       `<input class="coininput ui-input" id="mkt-s" type="number" min="0" max="99" value="${suggested.silver}" aria-label="${esc(t('itemUi.money.silver'))}"><span class="coin s" aria-hidden="true"></span><span class="mkt-coin-tag">${esc(t('itemUi.money.silverShort'))}</span>` +
       `<input class="coininput ui-input" id="mkt-c" type="number" min="0" max="99" value="${suggested.copper}" aria-label="${esc(t('itemUi.money.copper'))}"><span class="coin c" aria-hidden="true"></span><span class="mkt-coin-tag">${esc(t('itemUi.money.copperShort'))}</span></div>`;
     body.appendChild(form);
+    this.renderAutoRelist(body);
 
     const listBtn = document.createElement('button');
     listBtn.className = 'mkt-list-btn ui-btn ui-btn--gold';
@@ -1261,6 +1272,65 @@ export class MarketWindow {
       this.render(); // the next snapshot echoes the new bags + listings
     });
     body.appendChild(listBtn);
+  }
+
+  // The Sell tab's two auto-relist boxes (src/sim/market_auto_relist.ts): the
+  // preference new listings start with, and a switch for every listing up now
+  // (which sets the preference too). Each toggle goes straight to the server;
+  // refreshSellAutoRelist patches the boxes when the echo lands, so nothing here
+  // predicts the result. Shown in every Sell state: the boxes need no staged item.
+  private renderAutoRelist(body: HTMLElement): void {
+    const info = this.deps.world().marketInfo;
+    if (!info) return;
+    const view = buildMarketAutoRelist(info);
+    const wrap = document.createElement('div');
+    wrap.className = 'mkt-relist';
+    wrap.setAttribute('role', 'group');
+    wrap.innerHTML =
+      `<label class="mkt-relist-toggle"><input type="checkbox" class="mkt-relist-new ui-check" aria-describedby="mkt-relist-new-hint"> <span>${esc(t('hudChrome.marketWindow.autoRelistNew'))}</span></label>` +
+      `<p class="mkt-relist-hint ui-muted" id="mkt-relist-new-hint">${esc(t('hudChrome.marketWindow.autoRelistNewHint'))}</p>` +
+      `<label class="mkt-relist-toggle"><input type="checkbox" class="mkt-relist-all ui-check" aria-describedby="mkt-relist-all-hint"> <span class="mkt-relist-all-label"></span></label>` +
+      `<p class="mkt-relist-hint ui-muted" id="mkt-relist-all-hint">${esc(t('hudChrome.marketWindow.autoRelistAllHint'))}</p>`;
+    const newBox = wrap.querySelector<HTMLInputElement>('.mkt-relist-new');
+    const allBox = wrap.querySelector<HTMLInputElement>('.mkt-relist-all');
+    newBox?.addEventListener('change', () => {
+      this.deps.world().marketSetAutoRelist(newBox.checked, 'new');
+      audio.click();
+    });
+    allBox?.addEventListener('change', () => {
+      this.deps.world().marketSetAutoRelist(allBox.checked, 'all');
+      audio.click();
+    });
+    body.appendChild(wrap);
+    this.lastAutoRelistSig = '';
+    this.applyAutoRelist(wrap, view);
+  }
+
+  // Patch the boxes from the latest echo (the refreshSellPriceRef precedent):
+  // only `checked`, `disabled` and the count label move, so focus and the typed
+  // price inputs beside them are never rebuilt.
+  private refreshSellAutoRelist(info: MarketInfo | null): void {
+    if (!info) return;
+    const wrap = this.deps.root().querySelector<HTMLElement>('#market-body .mkt-relist');
+    if (wrap) this.applyAutoRelist(wrap, buildMarketAutoRelist(info));
+  }
+
+  private applyAutoRelist(wrap: HTMLElement, view: MarketAutoRelistView): void {
+    const sig = `${view.newChecked}|${view.allChecked}|${view.allEnabled}|${view.activeCount}`;
+    if (sig === this.lastAutoRelistSig) return;
+    this.lastAutoRelistSig = sig;
+    const newBox = wrap.querySelector<HTMLInputElement>('.mkt-relist-new');
+    const allBox = wrap.querySelector<HTMLInputElement>('.mkt-relist-all');
+    const allLabel = wrap.querySelector<HTMLElement>('.mkt-relist-all-label');
+    if (newBox) newBox.checked = view.newChecked;
+    if (allBox) {
+      allBox.checked = view.allChecked;
+      allBox.disabled = !view.allEnabled;
+    }
+    if (allLabel)
+      allLabel.textContent = t('hudChrome.marketWindow.autoRelistAll', {
+        count: formatNumber(view.activeCount, { maximumFractionDigits: 0 }),
+      });
   }
 
   private renderCollect(body: HTMLElement, view: MarketCollectBody): void {
