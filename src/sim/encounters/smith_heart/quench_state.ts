@@ -16,6 +16,10 @@ export interface QuenchBar {
   /** Where its feet were planted (world) and the facing it locked. */
   at: { x: number; y: number; z: number };
   facing: number;
+  /** Quenching Breath: the player its cone was aimed at as the bar began
+   *  (the guardian's target then), who keeps the tuned range when it lands
+   *  even if a taunt moved the guardian's target meanwhile. */
+  aimedId?: number | null;
 }
 
 /** One player's cold (the bar's exact value; the aura carries it rounded). */

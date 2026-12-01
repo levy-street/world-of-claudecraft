@@ -237,7 +237,7 @@ function landBar(s: QuenchScope): void {
   s.st.bar = null;
   s.st.gap = T.barGap;
   if (bar.castId === QUENCH_CASTS.breath) {
-    landBreath(s, bar.facing);
+    landBreath(s, bar.facing, bar.aimedId ?? null);
   } else if (bar.castId === QUENCH_CASTS.wake) landWake(s);
   else if (bar.castId === QUENCH_CASTS.flurry) endFlurry(s);
 }

@@ -138,15 +138,6 @@ export function strikeRoll(s: QuenchScope, min: number, max: number): number {
   );
 }
 
-/** A dodgeable burn's tick of `tick` seconds: the tier's dodge burn, or on a
- *  tier with none (Normal) the tuned range times damageMult. */
-export function burnRoll(s: QuenchScope, min: number, max: number, tick: number): number {
-  return (
-    rollDodgeTier(s.ctx.rng, s.rules.dodge, 'burn', s.boss.mechanicDamageMult ?? 1, tick) ??
-    roll(s, min, max)
-  );
-}
-
 /** Frost damage from the guardian. */
 export function frostHit(s: QuenchScope, p: Entity, amount: number, name: string): void {
   s.ctx.dealDamage(s.boss, p, amount, false, 'frost', name, 'hit', true);

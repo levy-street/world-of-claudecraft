@@ -540,7 +540,7 @@ const COUNCIL: JournalBossDef = {
     heal: CD.heroic.furyHealPct,
     minutes: heroicMinutes('council'),
   },
-  heroicNotePercentValues: ['heal'],
+  heroicNotePercentValues: ['share', 'heal'],
 };
 
 // ---- Aerwyn, the Unbound Gale (the Guardian of the Breath) --------------------------------
@@ -904,9 +904,13 @@ const BREATH: JournalBossDef = {
           responseKey: k('breath.forkResponse'),
           roles: ['all'],
           values: { every: BT.forkEvery, cast: BT.forkCast, jump: BT.forkJump },
-          // Its first target's (the tuned range); each player it leaps to
-          // takes the tier's dodge strike (breath_storm.ts landFork).
-          difficultyValues: tiers((t) => span(BT.forkMin, BT.forkMax, bdm(t))),
+          // Its first target takes the tuned range; each player it leaps to
+          // the tier's dodge strike (breath_storm.ts landFork): the line
+          // names one range, the first target's least to a leap's most.
+          difficultyValues: tiers((t) => ({
+            min: span(BT.forkMin, BT.forkMax, bdm(t)).min,
+            max: breathStrike(t, BT.forkMin, BT.forkMax).max,
+          })),
           compare: true,
         },
         {

@@ -58,7 +58,7 @@ import {
   dodgeRange as heatDodgeRange,
 } from '../src/sim/encounters/smith_heart/heat_ids';
 import { quenchScopeForDev } from '../src/sim/encounters/smith_heart/quench';
-import { landBreath } from '../src/sim/encounters/smith_heart/quench_attacks';
+import { landBreath, startBreath } from '../src/sim/encounters/smith_heart/quench_attacks';
 import {
   QUENCH_TUNING as QT,
   QUENCH_DIFFICULTY,
@@ -477,6 +477,37 @@ describe('Guardian of the Quench: the dodgeable hits as they land', () => {
         expect(cloth.dead).toBe(false);
       } else expect(cloth.dead).toBe(true);
     }
+  });
+});
+
+describe('Guardian of the Quench: a taunt during Quenching Breath', () => {
+  it('the tank the cone was aimed at keeps the tuned range, the new target in it the strike', () => {
+    const f = quenchFight(3, 29);
+    f.dev('/dev heart quench heroic');
+    expect(f.dev('/dev heart quench pull')).toBe(true);
+    f.tick(2);
+    const s = quenchScopeForDev(f.sim.ctx, f.inst);
+    if (!s) throw new Error('no quench scope');
+    const at = f.local(f.boss());
+    const [tank, other] = [f.players[0], f.players[1]];
+    fullAt(tank, 1e6);
+    fullAt(other, 1e6);
+    f.put(tank, at.x, at.z + 6);
+    f.put(other, at.x + 1, at.z + 10);
+    f.put(f.players[2], at.x, at.z - 15);
+    // Aimed at the tank as the bar begins, then a taunt moves the guardian.
+    s.boss.aggroTargetId = tank.id;
+    expect(startBreath(s)).toBe(true);
+    const bar = s.st.bar;
+    expect(bar?.aimedId).toBe(tank.id);
+    s.boss.aggroTargetId = other.id;
+    const ev: SimEvent[] = [];
+    f.sim.ctx.emit = ((e: SimEvent) => ev.push(e)) as typeof f.sim.ctx.emit;
+    landBreath(s, bar?.facing ?? 0, bar?.aimedId ?? null);
+    const [onTank] = hitsOf(ev, QUENCH_NAMES.breath, tank.id);
+    expect(onTank).toBeGreaterThanOrEqual(420);
+    expect(onTank).toBeLessThanOrEqual(490);
+    expectHeroicBand(hitsOf(ev, QUENCH_NAMES.breath, other.id)[0], 'taunting tank');
   });
 });
 

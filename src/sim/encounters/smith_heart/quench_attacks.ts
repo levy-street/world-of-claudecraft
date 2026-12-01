@@ -40,6 +40,7 @@ function towardTank(s: QuenchScope): number {
 export function startBreath(s: QuenchScope): boolean {
   const facing = towardTank(s);
   beginBar(s, QUENCH_CASTS.breath, T.breathCast, facing);
+  if (s.st.bar) s.st.bar.aimedId = s.boss.aggroTargetId;
   s.st.breathTimer = T.breathEvery;
   quenchSay(s, s.boss, 'breath');
   return true;
@@ -47,7 +48,11 @@ export function startBreath(s: QuenchScope): boolean {
 
 /** The breath lands down its locked cone: everyone in it is struck and
  *  chilled. Returns who (the tests read it). */
-export function landBreath(s: QuenchScope, facing: number): Entity[] {
+export function landBreath(
+  s: QuenchScope,
+  facing: number,
+  aimedId: number | null = s.boss.aggroTargetId,
+): Entity[] {
   const b = s.boss;
   s.ctx.emit({
     type: 'spellfx',
@@ -64,9 +69,10 @@ export function landBreath(s: QuenchScope, facing: number): Entity[] {
     if (!inAttackReach(from, facing, here, T.breathRange, T.breathArcDeg)) continue;
     hit.push(p);
     // In the cone is a dodgeable strike (quench_ids.ts `dodge`); on the
-    // guardian's own target (the tank it is aimed at) the tuned range.
+    // player it was aimed at (the tank as the bar began, a taunt mid-cast
+    // or not) the tuned range.
     const amount =
-      p.id === s.boss.aggroTargetId
+      p.id === aimedId
         ? roll(s, T.breathMin, T.breathMax)
         : strikeRoll(s, T.breathMin, T.breathMax);
     frostHit(s, p, amount, QUENCH_NAMES.breath);

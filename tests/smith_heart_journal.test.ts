@@ -426,8 +426,14 @@ describe("the Smith's Heart journal's numbers are the live tuning", () => {
       cMin: burn(1).min,
       cMax: burn(1).max,
     });
-    // The Leaping Bolt's line names its first target's hit: the tuned range.
-    expect(v(B, 'leaping-bolt', 'heroic')).toMatchObject({ min: 375, max: 438 });
+    // The Leaping Bolt's one range: its first target's least to a leap's most.
+    expect(v(B, 'leaping-bolt', 'heroic')).toMatchObject({ min: 375, max: strike.max });
+    // The Heroic note says Narrow Shelter's share as a percent of the blast.
+    const notes = view(C, 'heroic').heroicNotes ?? [];
+    const wrathNote = notes
+      .map((n) => t(n.key, formattedJournalValues(n.values, n.percentValues)))
+      .find((s) => s.includes('crowded'));
+    expect(wrathNote).toContain('lets 31% of the blast through');
     const Q = QUENCH_GUARDIAN;
     expect(v(Q, 'crossing-blade', 'normal')).toMatchObject({ min: 525, max: 613 });
     expect(v(Q, 'quenching-breath', 'normal')).toMatchObject({ min: 420, max: 490 });
