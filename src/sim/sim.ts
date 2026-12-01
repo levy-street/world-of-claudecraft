@@ -363,6 +363,7 @@ import {
 } from './loot/loot_roll';
 import { type MailSave, PostOffice } from './mail/post_office';
 import { Market, type MarketListing, type MarketSave } from './market';
+import type { MarketAutoRelistScope } from './market_auto_relist';
 import { defaultMarketQuery, type MarketQuery } from './market_query';
 import {
   type GathererIdentity,
@@ -10036,12 +10037,8 @@ export class Sim {
   // The World Market — the Merchant's auction house
   // -------------------------------------------------------------------------
 
-  // These are thin delegates to the Market instance (this.market), which owns the
-  // listing book / collections / id counter / merchant id and runs the logic
-  // (extracted to market.ts, L2). server/game.ts, server/main.ts, the IWorld
-  // surface, and the /listings readout call these unchanged; the inventory hub
-  // (addItem/removeItem/countItem) stays on Sim and the market reaches it via the
-  // SimContext.
+  // Thin delegates to the Market (this.market, market.ts), which owns the book and
+  // runs the logic; the inventory hub stays on Sim, reached via the SimContext.
 
   /** Live read of the shared listing book (the /listings readout + tests). */
   get marketListings(): MarketListing[] {
@@ -10119,6 +10116,10 @@ export class Sim {
 
   marketCollect(pid?: number): void {
     this.market.marketCollect(pid);
+  }
+
+  marketSetAutoRelist(on: boolean, scope: MarketAutoRelistScope, pid?: number): void {
+    this.market.marketSetAutoRelist(on, scope, pid);
   }
 
   marketInfoFor(pid: number): import('../world_api').MarketInfo | null {

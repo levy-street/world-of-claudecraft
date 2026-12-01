@@ -5595,7 +5595,8 @@
      row, not just the checkbox glyph, to the 40x40px touch-target floor every
      other market control on this row already meets (the .mkt-page-btn fix
      precedent above this file's history). */
-  body.mobile-touch .mkt-collapse-toggle {
+  body.mobile-touch .mkt-collapse-toggle,
+  body.mobile-touch .mkt-relist-toggle {
     min-height: 40px;
   }
   /* The desktop landscape relayout (components.css .mkt-list) auto-fills

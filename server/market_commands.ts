@@ -1,13 +1,15 @@
 // World Market wire surface: the command bodies of the Merchant's auction house
 // (market_search, market_sell_price_check, market_list, market_list_instance,
 // market_buy, market_sweep_quote, market_sweep, market_cancel, market_collect,
-// market_order_place, market_order_fill, market_order_cancel),
+// market_set_auto_relist, market_order_place, market_order_fill,
+// market_order_cancel),
 // extracted whole from server/game.ts with the Market Sweep (the monolith
 // ratchet; the farming_commands precedent). The case labels stay in game.ts:
 // the command-schema suite scans that switch for the dispatch universe, and the
 // labels ARE the protocol surface. This module owns the frame guards only; the
 // sim stays the single definition of legality.
 
+import { isMarketAutoRelistScope } from '../src/sim/market_auto_relist';
 import { sanitizeMarketQuery } from '../src/sim/market_query';
 import type { Sim } from '../src/sim/sim';
 import type { ItemInstancePayload } from '../src/sim/types';
@@ -28,6 +30,7 @@ const MARKET_WIRE_PROMPT_CMDS = new Set<string>([
   'market_sweep',
   'market_cancel',
   'market_collect',
+  'market_set_auto_relist',
   'market_order_place',
   'market_order_fill',
   'market_order_cancel',
@@ -136,6 +139,12 @@ export function dispatchMarketCommand(
     case 'market_collect':
       sim.marketCollect(pid);
       return true;
+    case 'market_set_auto_relist':
+      if (typeof msg.on === 'boolean' && isMarketAutoRelistScope(msg.scope)) {
+        sim.marketSetAutoRelist(msg.on, msg.scope, pid);
+        return true;
+      }
+      return false;
     case 'market_order_place':
       // `price` is per unit; the sim re-sanitizes count (sanitizeOrderCount) and
       // clamps the bid to the market's price band, so a junk frame is refused

@@ -6601,7 +6601,12 @@ export const id_ID: EnTranslations = {
       "commissionBound": "Karya pesanan: terikat pada penerimanya"
     },
     "marketWindow": {
-      "mixedListingsFooter": "Pedagang mengisi kembali barang-barang umum; daftar pemain duduk di samping mereka dengan harga yang diminta."
+      "mixedListingsFooter": "Pedagang mengisi kembali barang-barang umum; daftar pemain duduk di samping mereka dengan harga yang diminta.",
+      "autoRelistNew": "Auto-relist at this price if it expires unsold",
+      "autoRelistNewHint": "Each time it expires unsold, it goes back up at the same price until it sells or you reclaim it.",
+      "autoRelistAll": "Auto-relist all my listings ({count} active)",
+      "autoRelistAllHint": "Turns auto-relist on or off for every listing you have up now, and sets the box above for new ones.",
+      "relistedLog": "Your market listing of {item} expired and was relisted for {money}."
     },
     "itemMenu": {
       "use": "Gunakan",

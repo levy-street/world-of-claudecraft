@@ -6601,7 +6601,12 @@ export const tr_TR: EnTranslations = {
       "commissionBound": "Sipariş parçası: alıcısına bağlı"
     },
     "marketWindow": {
-      "mixedListingsFooter": "Tüccar ortak malları yeniden stoklar; oyuncu listeleri istedikleri fiyatla yanlarında duruyor."
+      "mixedListingsFooter": "Tüccar ortak malları yeniden stoklar; oyuncu listeleri istedikleri fiyatla yanlarında duruyor.",
+      "autoRelistNew": "Auto-relist at this price if it expires unsold",
+      "autoRelistNewHint": "Each time it expires unsold, it goes back up at the same price until it sells or you reclaim it.",
+      "autoRelistAll": "Auto-relist all my listings ({count} active)",
+      "autoRelistAllHint": "Turns auto-relist on or off for every listing you have up now, and sets the box above for new ones.",
+      "relistedLog": "Your market listing of {item} expired and was relisted for {money}."
     },
     "itemMenu": {
       "use": "Kullan",

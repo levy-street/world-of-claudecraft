@@ -29,6 +29,15 @@ import {
 } from './item_instance_transfer';
 import { publicProvenanceView } from './item_provenance';
 import { removeVendorSellUnits } from './items';
+import {
+  type AutoRelistSeenRow,
+  applyAutoRelist,
+  canAutoRelist,
+  type MarketAutoRelistScope,
+  sanitizeAutoRelistSeen,
+  sanitizeAutoRelistSellers,
+  sellerAutoRelistLapsed,
+} from './market_auto_relist';
 import { collapseToLowestPerItem } from './market_collapse';
 import { planListingIds, playerListingIdFloor } from './market_listing_ids';
 import { MARKET_MAX_ORDERS, MarketOrderBook, type MarketOrderSaveRow } from './market_orders';
@@ -170,6 +179,9 @@ export interface MarketListing {
   price: number; // total copper buyout for the whole stack
   /** Fee entitlement captured when listed, honoured even while the seller is offline. */
   membershipDiscount?: true;
+  /** The seller asked for this listing to relist at the same price whenever it
+   *  expires unsold (market_auto_relist.ts). Absent on every plain row. */
+  autoRelist?: true;
   expiresAt: number; // sim.time seconds; Infinity for the Merchant's own stock
   house: boolean; // the Merchant's standing stock: never expires, never depletes, pays no one
   /** The escrowed copy's full payload for an instanced listing (#1165
@@ -214,6 +226,8 @@ export interface MarketSave {
     price: number;
     secondsLeft: number;
     membershipDiscount?: true;
+    /** Additive: the auto-relist flag. Absent on plain rows and every older save. */
+    autoRelist?: true;
     /** Additive (#1165): the escrowed payload of an instanced listing. Absent
      *  on plain rows and on every pre-payload save, which load unchanged. */
     instance?: ItemInstancePayload;
@@ -233,6 +247,12 @@ export interface MarketSave {
    *  pre-order save, which loads to an empty board. */
   orders?: MarketOrderSaveRow[];
   nextOrderId?: number;
+  /** Additive: seller keys whose new listings start auto-relisting. Absent on
+   *  every older save and whenever no seller has opted in. */
+  autoRelistSellers?: string[];
+  /** Additive: when each seller holding a flagged listing was last seen online
+   *  (market_auto_relist.ts inactivity cutoff). Absent when no row is flagged. */
+  autoRelistSeen?: AutoRelistSeenRow[];
 }
 
 export class Market {
@@ -243,6 +263,13 @@ export class Market {
   marketListings: MarketListing[] = [];
   private marketCollections = new Map<string, MarketCollection>();
   private nextListingId = 1;
+  // Seller keys whose NEW listings start with autoRelist (market_auto_relist.ts).
+  private autoRelistSellers = new Set<string>();
+  // Sim time each seller holding a flagged listing was last seen online: the
+  // two-week inactivity cutoff reads it at expiry. Refreshed by a once-a-minute
+  // sweep and pruned to sellers who still hold a flagged row, so it is bounded by
+  // the book itself.
+  private autoRelistSeen = new Map<string, number>();
   // Entity ids of every NPC with `market: true`, assigned by the Sim ctor during NPC
   // placement (the NPC loop stays on Sim). The World Market is a single shared book;
   // any of these merchants is a valid place to stand and deal, so a player can use the
@@ -255,7 +282,9 @@ export class Market {
   // the server's rebuild-only-on-change gate reads through browseRevFor. Every
   // mutation site must go through bumpBook/bumpCollections or the memo and the
   // server gate serve stale views; the wire-reachable mutating verbs (list,
-  // list-instance, buy, cancel, collect, expiry, rekey, purge, load) are each
+  // list-instance, buy, cancel, collect, auto-relist toggle, expiry, rekey,
+  // purge, load) are each (an auto-relist only restarts a row's clock, which no
+  // browse view shows, so it deliberately does not bump)
   // pinned against exactly that in tests/market_browse_cache.test.ts.
   private bookRev = 0;
   private browseRev = 0;
@@ -532,6 +561,8 @@ export class Market {
     if (this.marketCollections.delete(key)) changed = true;
     if (name !== '' && name !== key && this.marketCollections.delete(name)) changed = true;
     if (this.orderBook.purge(key, name)) changed = true;
+    if (this.autoRelistSellers.delete(key)) changed = true;
+    this.autoRelistSeen.delete(key);
     if (changed) this.bumpBook();
     return changed;
   }
@@ -709,6 +740,7 @@ export class Market {
         count: bucketCount,
         price: bucketPrice,
         ...(membershipActive(meta, this.ctx.time) ? { membershipDiscount: true as const } : {}),
+        ...(this.autoRelistSellers.has(sellerKey) ? { autoRelist: true as const } : {}),
         expiresAt: this.ctx.time + MARKET_LISTING_DURATION,
         house: false,
         ...(bucket.materialSources === undefined
@@ -848,6 +880,7 @@ export class Market {
       count: 1,
       price: ask,
       ...(membershipActive(meta, this.ctx.time) ? { membershipDiscount: true as const } : {}),
+      ...(this.autoRelistSellers.has(sellerKey) ? { autoRelist: true as const } : {}),
       expiresAt: this.ctx.time + MARKET_LISTING_DURATION,
       house: false,
       ...(escrowed.instance === undefined ? {} : { instance: escrowed.instance }),
@@ -1270,6 +1303,44 @@ export class Market {
 
   // Take everything waiting for you at the Merchant: sale gold and any items
   // returned from expired listings.
+  // The inactivity cutoff's once-a-minute sweep: stamp every online seller who
+  // holds a flagged listing, and drop rows for sellers who no longer hold one.
+  // O(book + online players) per minute, never per tick.
+  private refreshAutoRelistSeen(): void {
+    const flagged = new Set<string>();
+    for (const l of this.marketListings) if (l.autoRelist === true) flagged.add(l.sellerKey);
+    for (const key of this.autoRelistSeen.keys()) {
+      if (!flagged.has(key)) this.autoRelistSeen.delete(key);
+    }
+    if (flagged.size === 0) return;
+    for (const meta of this.ctx.players.values()) {
+      const key = this.marketSellerKey(meta);
+      if (flagged.has(key)) this.autoRelistSeen.set(key, this.ctx.time);
+    }
+  }
+
+  /** The seller's auto-relist choice (market_auto_relist.ts). 'new' sets whether
+   *  their next listings start flagged; 'all' sets that AND flips every listing
+   *  they have up now. Gated on standing at a Merchant like every other market
+   *  verb (the Sell tab only shows there): a toggle advances the shared browse
+   *  revision, and nobody away from the stall should be able to drive that. */
+  marketSetAutoRelist(on: boolean, scope: MarketAutoRelistScope, pid?: number): void {
+    const r = this.ctx.resolve(pid);
+    if (!r || !this.nearMerchant(r.e)) return;
+    const key = this.marketSellerKey(r.meta);
+    const had = this.autoRelistSellers.has(key);
+    if (on) this.autoRelistSellers.add(key);
+    else this.autoRelistSellers.delete(key);
+    const rows =
+      scope === 'all'
+        ? applyAutoRelist(this.marketListings, (l) => this.marketListingBelongsTo(l, r.meta), on)
+        : 0;
+    // Both the preference and the per-row flags are browse-observable (the Sell
+    // tab's two boxes), and neither changes the sorted book, so the cheap
+    // browse-only bump is the right one.
+    if (rows > 0 || had !== on) this.bumpCollections();
+  }
+
   marketCollect(pid?: number): void {
     const r = this.ctx.resolve(pid);
     if (!r) return;
@@ -1345,10 +1416,46 @@ export class Market {
   // Once a second: return expired player listings to their seller's collection.
   private updateMarket(): void {
     if (this.ctx.tickCount % 20 !== 0) return;
+    if (this.ctx.tickCount % (20 * 60) === 0) this.refreshAutoRelistSeen();
     if (this.orderBook.expire(this.ctx.time)) this.bumpBook();
     for (let i = this.marketListings.length - 1; i >= 0; i--) {
       const l = this.marketListings[i];
       if (l.house || this.ctx.time < l.expiresAt) continue;
+      const def = ITEMS[l.itemId];
+      const relistMeta = this.metaByMarketSellerKey(l.sellerKey);
+      // An online seller is seen now; a flagged seller with no record yet (a
+      // listing made and logged out of between sweeps) starts the clock here.
+      if (l.autoRelist === true && (relistMeta || !this.autoRelistSeen.has(l.sellerKey))) {
+        this.autoRelistSeen.set(l.sellerKey, this.ctx.time);
+      }
+      if (
+        canAutoRelist(l, def, MARKET_MIN_PRICE, MARKET_MAX_PRICE) &&
+        !sellerAutoRelistLapsed(this.autoRelistSeen.get(l.sellerKey), this.ctx.time)
+      ) {
+        // Same row, same id, same price, same escrow: only the clock restarts.
+        // The membership half-cut is an entitlement captured per listing; a
+        // relist is a fresh listing period, so it is re-captured from the
+        // seller's live membership when they are online. An offline seller's
+        // row keeps its stamp, the same rule a listing already follows while
+        // its seller is away.
+        l.expiresAt = this.ctx.time + MARKET_LISTING_DURATION;
+        if (relistMeta) {
+          if (membershipActive(relistMeta, this.ctx.time)) l.membershipDiscount = true;
+          else delete l.membershipDiscount;
+        }
+        // No bump: nothing a browse snapshot shows moved (rows carry no expiry
+        // or cut), and a bumpBook would re-sort the whole book on every relist,
+        // the dominant broadcast cost on a grown book.
+        if (relistMeta && def) {
+          this.ctx.emit({
+            type: 'log',
+            text: `Your market listing of ${def.name} expired and was relisted for ${formatMoney(l.price)}.`,
+            color: '#caa472',
+            pid: relistMeta.entityId,
+          });
+        }
+        continue;
+      }
       this.marketListings.splice(i, 1);
       this.bumpBook();
       // Conditional spread: a plain row must not grow an `instance: undefined`/
@@ -1370,7 +1477,6 @@ export class Market {
       });
       const sellerMeta = this.metaByMarketSellerKey(l.sellerKey);
       if (sellerMeta) {
-        const def = ITEMS[l.itemId];
         this.ctx.emit({
           type: 'log',
           text: `Your market listing of ${def?.name ?? l.itemId} expired and waits at the Merchant.`,
@@ -1454,10 +1560,13 @@ export class Market {
         : { materialSources: cloneMaterialData(l.materialSources) }),
     }));
     const col = this.collectionForSeller(meta);
-    const myListingCount = this.marketListings.reduce(
-      (n, l) => n + (this.marketListingBelongsTo(l, meta) ? 1 : 0),
-      0,
-    );
+    let myListingCount = 0;
+    let myAutoRelistCount = 0;
+    for (const l of this.marketListings) {
+      if (!this.marketListingBelongsTo(l, meta)) continue;
+      myListingCount++;
+      if (l.autoRelist === true) myAutoRelistCount++;
+    }
     return {
       listings,
       // Every visible listing after filters and optional collapse. pageCount below
@@ -1492,6 +1601,11 @@ export class Market {
       cutPct: (membershipActive(meta, this.ctx.time) ? MARKET_CUT / 2 : MARKET_CUT) * 100,
       maxListings: MARKET_MAX_LISTINGS,
       myListingCount,
+      // The Sell tab's two auto-relist boxes (market_auto_relist.ts): the
+      // seller's preference for new listings, and how many of their listings
+      // up now are flagged ("all" reads checked when every one is).
+      autoRelistNew: this.autoRelistSellers.has(this.marketSellerKey(meta)),
+      myAutoRelistCount,
       // The Sell tab's current-lowest-price reference (issue #3043), echoed
       // alongside the item id it was computed for: the UI shows the price only
       // when this echo matches what it currently has staged, so a stale
@@ -1543,6 +1657,7 @@ export class Market {
           count: l.count,
           price: l.price,
           ...(l.membershipDiscount === true ? { membershipDiscount: true as const } : {}),
+          ...(l.autoRelist === true ? { autoRelist: true as const } : {}),
           secondsLeft: Number.isFinite(l.expiresAt)
             ? Math.max(0, Math.round(l.expiresAt - this.ctx.time))
             : MARKET_LISTING_DURATION,
@@ -1566,6 +1681,18 @@ export class Market {
         ...(isSaleLogEmpty(c.sales) ? {} : { sales: cloneSaleLog(c.sales) }),
       })),
       nextListingId: this.nextListingId,
+      // Conditional: no opted-in seller writes no key, so older blobs round-trip.
+      ...(this.autoRelistSellers.size > 0
+        ? { autoRelistSellers: [...this.autoRelistSellers] }
+        : {}),
+      ...(this.autoRelistSeen.size > 0
+        ? {
+            autoRelistSeen: [...this.autoRelistSeen].map(([key, at]) => ({
+              key,
+              secondsAgo: Math.max(0, Math.round(this.ctx.time - at)),
+            })),
+          }
+        : {}),
       // Conditional inside serialize(): an untouched board writes no key at
       // all, so blobs from before the board round-trip byte-identical.
       ...this.orderBook.serialize(this.ctx.time),
@@ -1634,6 +1761,7 @@ export class Market {
       const listing = {
         id: plan.ids[i],
         ...(l.membershipDiscount === true ? { membershipDiscount: true as const } : {}),
+        ...(l.autoRelist === true ? { autoRelist: true as const } : {}),
         sellerKey: String(l.sellerKey ?? ''),
         sellerName: String(l.sellerName ?? l.sellerKey ?? '?'),
         itemId: l.itemId,
@@ -1715,6 +1843,10 @@ export class Market {
     }
     this.reclaimSoulboundListings();
     this.orderBook.load(save.orders, save.nextOrderId, this.ctx.time);
+    this.autoRelistSellers = new Set(sanitizeAutoRelistSellers(save.autoRelistSellers));
+    this.autoRelistSeen = new Map(
+      sanitizeAutoRelistSeen(save.autoRelistSeen).map((r) => [r.key, this.ctx.time - r.secondsAgo]),
+    );
     this.bumpBook();
   }
 

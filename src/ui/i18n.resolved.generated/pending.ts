@@ -9,25 +9,115 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "es_ES": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "fr_FR": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "fr_CA": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "de_DE": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "nl_NL": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "pl_PL": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "id_ID": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "tr_TR": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "sv_SE": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "vi_VN": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ],
+  "da_DK": [
+    "hudChrome.marketWindow.autoRelistAll",
+    "hudChrome.marketWindow.autoRelistAllHint",
+    "hudChrome.marketWindow.autoRelistNew",
+    "hudChrome.marketWindow.autoRelistNewHint",
+    "hudChrome.marketWindow.relistedLog"
+  ]
 };

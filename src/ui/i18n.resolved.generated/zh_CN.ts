@@ -6601,7 +6601,12 @@ export const zh_CN: EnTranslations = {
       "commissionBound": "委托制品：已绑定给收货人"
     },
     "marketWindow": {
-      "mixedListingsFooter": "商人会补充普通商品；玩家上架的物品会以其要价并列显示。"
+      "mixedListingsFooter": "商人会补充普通商品；玩家上架的物品会以其要价并列显示。",
+      "autoRelistNew": "若到期未售出，按此价格自动重新上架",
+      "autoRelistNewHint": "每次到期未售出时，都会以相同价格重新上架，直到售出或你将其收回。",
+      "autoRelistAll": "自动重新上架我的所有商品（{count} 件在售）",
+      "autoRelistAllHint": "为你当前所有在售商品开启或关闭自动重新上架，并同步设置上方的新商品选项。",
+      "relistedLog": "你在市场上架的{item}已到期，并以{money}重新上架。"
     },
     "itemMenu": {
       "use": "使用",

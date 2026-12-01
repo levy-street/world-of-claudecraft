@@ -7376,6 +7376,7 @@ export class GameServer {
       case 'market_sweep':
       case 'market_cancel':
       case 'market_collect':
+      case 'market_set_auto_relist':
       case 'market_order_place':
       case 'market_order_fill':
       case 'market_order_cancel':

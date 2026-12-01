@@ -59,6 +59,8 @@ function info(listings: MarketListingView[], over: Partial<MarketInfo> = {}): Ma
     cutPct: 5,
     maxListings: 16,
     myListingCount: 0,
+    autoRelistNew: false,
+    myAutoRelistCount: 0,
     sellPriceItemId: null,
     sellLowestPrice: null,
     sweepQuote: null,

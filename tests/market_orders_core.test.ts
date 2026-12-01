@@ -53,6 +53,8 @@ function info(over: Partial<MarketInfo> = {}): MarketInfo {
     cutPct: 5,
     maxListings: 12,
     myListingCount: 0,
+    autoRelistNew: false,
+    myAutoRelistCount: 0,
     sellPriceItemId: null,
     sellLowestPrice: null,
     sweepQuote: null,

@@ -58,6 +58,7 @@ import { DEEDS_RECENT_CAP, freshDeedStats } from '../sim/deeds';
 import type { NamedSlotTarget } from '../sim/item_copy_ref';
 import { LEADERBOARD_PAGE_SIZE } from '../sim/leaderboard_page';
 import type { Ante, PickAction } from '../sim/lockpick';
+import type { MarketAutoRelistScope } from '../sim/market_auto_relist';
 import type { MarketQuery } from '../sim/market_query';
 import { normalizeMoveFacing, sanitizeMoveInput } from '../sim/move_input';
 import { isPersistentEngineAura } from '../sim/persistent_aura';
@@ -4548,6 +4549,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   }
   marketCollect(): void {
     this.cmd({ cmd: 'market_collect' });
+  }
+  marketSetAutoRelist(on: boolean, scope: MarketAutoRelistScope): void {
+    this.cmd({ cmd: 'market_set_auto_relist', on, scope });
   }
   marketOrderPlace(itemId: string, count: number, unitPrice: number): void {
     this.cmd({ cmd: 'market_order_place', item: itemId, count, price: unitPrice });

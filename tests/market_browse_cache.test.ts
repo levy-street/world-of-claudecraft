@@ -231,6 +231,14 @@ describe('World Market browse revision (the server rebuild gate signal)', () => 
     sim.marketCollect(seller);
     expect(at()).toBeGreaterThan(rev);
 
+    // the auto-relist toggle (the preference, then every listing up now)
+    rev = at();
+    sim.marketSetAutoRelist(true, 'new', seller);
+    expect(at()).toBeGreaterThan(rev);
+    rev = at();
+    sim.marketSetAutoRelist(false, 'new', seller);
+    expect(at()).toBeGreaterThan(rev);
+
     // cancel (list again, then reclaim)
     sim.marketList('wolf_fang', 1, 100, seller);
     rev = at();

@@ -19634,7 +19634,8 @@
      controls grid with search and the filter selects (issue #3103). Own class, not
      `.mkt-filter`, so its inline label text does not inherit that rule's tiny
      uppercase filter-name styling meant for the select cells above it. */
-  .mkt-collapse-toggle {
+  .mkt-collapse-toggle,
+  .mkt-relist-toggle {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -19642,10 +19643,27 @@
     max-width: none;
     cursor: var(--cursor-point);
   }
-  .mkt-collapse-toggle span {
+  .mkt-collapse-toggle span,
+  .mkt-relist-toggle span {
     font-family: var(--font-ui);
     font-size: 13px;
     color: var(--color-text-light);
+  }
+  /* The Sell tab's auto-relist pair (market_window.ts renderAutoRelist): two
+     checkbox rows, each with its hint indented under the label text. */
+  .mkt-relist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin: 10px 0 12px;
+  }
+  .mkt-relist-toggle:has(input:disabled) {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .mkt-relist-hint {
+    margin: 0 0 var(--spacing-xs) 26px;
+    font-size: 12px;
   }
   .mkt-select {
     position: relative;

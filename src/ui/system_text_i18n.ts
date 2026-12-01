@@ -181,6 +181,14 @@ export function localizeSystemText(text: string): string {
     return t('itemUi.logs.expiredListing', {
       item: itemDisplayNameFromSource(match[1]),
     });
+  // An auto-relisted listing (src/sim/market_auto_relist.ts): same item capture,
+  // plus the sim's formatMoney English re-localized like the order notices below.
+  match = /^Your market listing of (.+) expired and was relisted for (.+)\.$/.exec(text);
+  if (match)
+    return t('hudChrome.marketWindow.relistedLog', {
+      item: itemDisplayNameFromSource(match[1]),
+      money: localizeSimMoney(match[2]),
+    });
   // The buy-order board's notices (src/sim/market_orders.ts): 'log' events, so
   // they land here rather than in the Hud's loot-text arms. The money captures
   // are the sim's formatMoney English and re-localize through localizeSimMoney.

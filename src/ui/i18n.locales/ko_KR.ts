@@ -20470,6 +20470,14 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.tutorialLink': '전문 기술 튜토리얼',
   'hudChrome.marketWindow.mixedListingsFooter':
     '상인은 일반 상품을 보충하며, 플레이어 매물은 판매자가 정한 가격으로 함께 표시됩니다.',
+  'hudChrome.marketWindow.autoRelistNew': '팔리지 않고 만료되면 이 가격으로 자동 재등록',
+  'hudChrome.marketWindow.autoRelistNewHint':
+    '팔리지 않고 만료될 때마다 판매되거나 회수할 때까지 같은 가격으로 다시 등록됩니다.',
+  'hudChrome.marketWindow.autoRelistAll': '내 모든 등록 물품 자동 재등록 (등록 중 {count}개)',
+  'hudChrome.marketWindow.autoRelistAllHint':
+    '현재 등록된 모든 물품의 자동 재등록을 켜거나 끄고, 새 등록에 대한 위 설정도 함께 바꿉니다.',
+  'hudChrome.marketWindow.relistedLog':
+    '시장에 등록한 {item}이(가) 만료되어 {money}에 다시 등록되었습니다.',
   'hudChrome.mapAtlas.track': '추적',
   'hudChrome.mapAtlas.worldQuests.heading': '오늘의 월드 퀘스트',
   'hudChrome.mapAtlas.worldQuests.empty': '오늘은 월드 퀘스트가 없습니다',
