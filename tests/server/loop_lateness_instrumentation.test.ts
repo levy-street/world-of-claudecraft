@@ -277,7 +277,11 @@ describe('saves measures the deferred write, not the enqueue', () => {
     // phase's own budget instead of going unattributed. The sibling suite
     // tests/server/periodic_save_flush.test.ts pins the same property plus
     // exactly-once, which the old bare-statement form could not.
-    expect(GAME_TS).toContain('saveMarket: () => this.saveMarket(sample),');
+    // The market write is additionally gated on an unchanged book
+    // (server/market_autosave_gate.ts); the sample still reaches it.
+    expect(GAME_TS).toContain(
+      'saveMarket: () => this.marketAutosave.ifDue(() => this.saveMarket(sample)),',
+    );
     expect(GAME_TS).toContain('saveMail: () => this.saveMail(sample),');
     expect(GAME_TS).toContain('saveRifts: () => this.saveRifts(sample),');
     expect(GAME_TS).toContain('createSerialWriter(this.onSaveMs)');
