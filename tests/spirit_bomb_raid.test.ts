@@ -21,6 +21,11 @@ import { createMob } from '../src/sim/entity';
 import { enterDungeon } from '../src/sim/instances/dungeons';
 import { Sim } from '../src/sim/sim';
 import { DT, type Entity, IGNIVAR_BOSS_ID, NYTHRAXIS_BOSS_ID } from '../src/sim/types';
+import { breathFight } from './helpers/breath_fight';
+import { councilFight } from './helpers/council_fight';
+import { finalFight } from './helpers/final_fight';
+import { heatFight } from './helpers/heat_fight';
+import { quenchFight } from './helpers/quench_fight';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 function bank(player: Entity, stacks: number) {
@@ -273,5 +278,135 @@ describe('Spirit Bomb raid pull banks', () => {
     expect(sim.aggroMob(boss, sim.player, false)).toBe(true);
     expect(spiritBombProgress(member)).toBe(0);
     expect(spiritBombProgress(stranger)).toBe(20);
+  });
+});
+
+// The Smith's Heart locks per boss (raid_boss_lockout_id.ts), not per room, so
+// it sits in neither raid_rooms lock set; the guard reads it as a raid anyway,
+// and every one of its five fights rearms the guard at its pull and its reset.
+// Both halves together: the guard alone would block Spirit Bomb on a fight
+// whose pull never marked the attempt started.
+interface HeartCase {
+  name: string;
+  verb: string;
+  fight: () => {
+    sim: Sim;
+    players: Entity[];
+    dev: (line: string) => boolean;
+    tick: (n?: number) => unknown;
+    bosses: () => Entity[];
+  };
+}
+
+const HEART_CASES: readonly HeartCase[] = [
+  {
+    name: 'the Hammer Council',
+    verb: 'council',
+    fight: () => {
+      const f = councilFight(3);
+      return { ...f, bosses: () => [f.bodies().guardian!, f.bodies().singer!] };
+    },
+  },
+  {
+    name: 'the Guardian of the Breath',
+    verb: 'breath',
+    fight: () => {
+      const f = breathFight(3);
+      return { ...f, bosses: () => [f.boss()] };
+    },
+  },
+  {
+    name: 'the Guardian of the Quench',
+    verb: 'quench',
+    fight: () => {
+      const f = quenchFight(3);
+      return { ...f, bosses: () => [f.boss()] };
+    },
+  },
+  {
+    name: 'the Guardian of the Heat',
+    verb: 'heat',
+    fight: () => {
+      const f = heatFight(3);
+      return { ...f, bosses: () => [f.boss()] };
+    },
+  },
+  {
+    name: 'the Masterless Strength',
+    verb: 'final',
+    fight: () => {
+      const f = finalFight(3);
+      return { ...f, bosses: () => [f.boss()] };
+    },
+  },
+];
+
+describe("Spirit Bomb raid pull guard in the Smith's Heart", () => {
+  for (const c of HEART_CASES) {
+    it(`${c.name}: a preloaded bank cannot open it; the pull resets it and lifts the guard`, () => {
+      const f = c.fight();
+      const [priest, banked] = f.players;
+      // The helper's raid may already stand in reach: start from a boss at rest.
+      expect(f.dev(`/dev heart ${c.verb} reset`)).toBe(true);
+      const bosses = f.bosses();
+      for (const boss of bosses) {
+        expect(boss.spiritBombRaidPullStarted, boss.templateId).toBeUndefined();
+        expect(spiritBombBlockedByRaidPull(f.sim.ctx, priest, boss, 8), boss.templateId).toBe(true);
+      }
+      bank(banked, 20);
+      expect(f.dev(`/dev heart ${c.verb} pull`)).toBe(true);
+      f.tick(2);
+      for (const boss of bosses) {
+        expect(boss.spiritBombRaidPullStarted, boss.templateId).toBe(true);
+        expect(spiritBombBlockedByRaidPull(f.sim.ctx, priest, boss, 8), boss.templateId).toBe(
+          false,
+        );
+      }
+      expect(spiritBombProgress(banked)).toBe(0);
+      // Progress built inside the fight is the raid's own.
+      bank(banked, 7);
+      f.tick(2);
+      expect(spiritBombProgress(banked)).toBe(7);
+    });
+
+    it(`${c.name}: its reset rearms the guard for the next attempt`, () => {
+      const f = c.fight();
+      expect(f.dev(`/dev heart ${c.verb} pull`)).toBe(true);
+      f.tick(2);
+      expect(f.dev(`/dev heart ${c.verb} reset`)).toBe(true);
+      for (const boss of f.bosses()) {
+        expect(boss.spiritBombRaidPullStarted, boss.templateId).toBeUndefined();
+        expect(spiritBombBlockedByRaidPull(f.sim.ctx, f.players[0], boss, 8)).toBe(true);
+      }
+    });
+
+    it(`${c.name}: the fight's own begin starts the attempt, not only the aggro path`, () => {
+      const f = c.fight();
+      expect(f.dev(`/dev heart ${c.verb} pull`)).toBe(true);
+      // A scripted pull that set combat directly: the aggro path never ran.
+      for (const boss of f.bosses()) boss.spiritBombRaidPullStarted = undefined;
+      expect(f.dev(`/dev heart ${c.verb} reset`)).toBe(true);
+      expect(f.dev(`/dev heart ${c.verb} pull`)).toBe(true);
+      for (const boss of f.bosses()) boss.spiritBombRaidPullStarted = undefined;
+      bank(f.players[1], 20);
+      f.tick(2);
+      for (const boss of f.bosses()) expect(boss.spiritBombRaidPullStarted).toBe(true);
+      expect(spiritBombProgress(f.players[1])).toBe(0);
+    });
+  }
+
+  it('a council body pulled after the first joins its attempt and spends nothing', () => {
+    const f = councilFight(3);
+    expect(f.dev('/dev heart council reset')).toBe(true);
+    const { guardian, singer } = f.bodies();
+    if (!guardian || !singer) throw new Error('council');
+    beginSpiritBombRaidPull(f.sim.ctx, guardian);
+    expect(guardian.spiritBombRaidPullStarted).toBe(true);
+    // Progress built inside the fight, then the Seam Singer comes in late.
+    bank(f.players[1], 7);
+    expect(singer.spiritBombRaidPullStarted).toBeUndefined();
+    beginSpiritBombRaidPull(f.sim.ctx, singer);
+    expect(singer.spiritBombRaidPullStarted).toBe(true);
+    expect(spiritBombProgress(f.players[1])).toBe(7);
   });
 });

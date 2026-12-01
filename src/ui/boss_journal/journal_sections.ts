@@ -2,12 +2,13 @@
 // the Heroic callout, rank chips, tier marks, the two-tier damage line). Pure
 // strings from the view model: every label is a t() key, every number goes
 // through formatNumber, every interpolation through esc(). The window
-// (raid_boss_guide_window.ts) owns the DOM, the events and the focus.
+// (hud/journal/adventure_journal_window.ts) owns the DOM, the events and the focus.
 
 import { esc } from '../esc';
-import { formatNumber, type InterpolationValues, type TranslationKey, t } from '../i18n';
+import { formatNumber, type TranslationKey, t } from '../i18n';
 import { iconDataUrl } from '../icons';
 import { svgIcon, type UiIconName } from '../ui_icons';
+import { formattedJournalValues } from './journal_heroic_diff_view';
 import type {
   JournalChoice,
   JournalDamageCompare,
@@ -16,27 +17,11 @@ import type {
   JournalRank,
   JournalTip,
   JournalTipRole,
-  JournalValues,
 } from './journal_view';
 
-/** Locale-formatted placeholder values (percent style for the listed names). */
-export function formattedJournalValues(
-  values: JournalValues | undefined,
-  percentValues: readonly string[] = [],
-): InterpolationValues | undefined {
-  if (!values) return undefined;
-  return Object.fromEntries(
-    Object.entries(values).map(([name, value]) => [
-      name,
-      formatNumber(
-        value,
-        percentValues.includes(name)
-          ? { style: 'percent', maximumFractionDigits: 0 }
-          : { maximumFractionDigits: 1 },
-      ),
-    ]),
-  );
-}
+// The placeholder formatter lives with the Heroic diff (one format decides both
+// what a page prints and whether a tier reads differently).
+export { formattedJournalValues } from './journal_heroic_diff_view';
 
 const TIP_PRESENTATION: Readonly<Record<JournalTipRole, [TranslationKey, UiIconName]>> = {
   tank: ['hudChrome.raidBossGuide.roleTank', 'tank'],

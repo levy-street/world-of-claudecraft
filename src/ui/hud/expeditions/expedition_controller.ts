@@ -1,4 +1,5 @@
 import { finderActivity } from '../../../sim/content/dungeon_finder';
+import { finderListingLevelEligible } from '../../../sim/social/finder_level_band';
 import type { IWorld } from '../../../world_api';
 import { lockoutMinutesFor } from '../../dungeon_finder_view';
 import { formatNumber, tPlural } from '../../i18n';
@@ -79,8 +80,8 @@ export class ExpeditionController {
         const activity = finderActivity(row.activityId);
         return (
           !!activity &&
-          world.player.level >= activity.minLevel &&
-          world.player.level <= activity.maxLevel &&
+          // A listing has no maxLevel cap (sim/social/finder_level_band.ts).
+          finderListingLevelEligible(activity, world.player.level) &&
           lockoutMinutesFor(activity, lockouts) === 0 &&
           row.size < row.capacity &&
           !applications.some((application) => application.listingId === row.id) &&

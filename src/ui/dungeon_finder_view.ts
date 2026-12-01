@@ -11,7 +11,10 @@
 // repaints structure only when `sig` changes and refreshes the clock text
 // slots in place, so a ticking countdown never rebuilds the window.
 
-import { HEROIC_DUNGEON_TUNING } from '../sim/content/dungeon_difficulty';
+import {
+  HEROIC_DUNGEON_TUNING,
+  PER_BOSS_RAID_HEROIC_FINALES,
+} from '../sim/content/dungeon_difficulty';
 import {
   FINDER_ACTIVITIES,
   FINDER_GUILD_TAG,
@@ -26,12 +29,22 @@ import { HEROIC_BOSS_LOOT } from '../sim/content/heroic_loot';
 import type { Role } from '../sim/content/talents';
 import { activeDungeonDoorPos, DELVE_LIST, DUNGEONS, ITEMS, MOBS, zoneAt } from '../sim/data';
 import { lootEntryRollsOnClaim } from '../sim/loot/loot_difficulty_gate';
+import { bossLockoutId, PER_BOSS_LOCKOUT_RAIDS } from '../sim/raid_boss_lockout_id';
 import { compatibleFinderRoles } from '../sim/social/dungeon_finder';
 import type { FinderAdvertCooldownView } from '../sim/social/finder_advert';
 import { FINDER_PLAYER_APPLICATION_CAP } from '../sim/social/finder_applications';
+import { finderLevelEligible, finderListingLevelEligible } from '../sim/social/finder_level_band';
 import { finderDifficultySiblings } from '../sim/social/finder_listing_edit';
 import type { DungeonDifficulty, PlayerClass } from '../sim/types';
 import { delveCatalogueDetail, delveCatalogueRows } from './dungeon_catalogue_view';
+import {
+  type FinderCreateAvailableOptionView,
+  type FinderCreateBlock,
+  type FinderCreateLockedOptionView,
+  finderCreateBlock,
+  finderCreateLockedOptions,
+  finderCreateOptions,
+} from './dungeon_finder_create_gate_core';
 
 // ItemDef.quality is an inline optional union in sim/types.ts; name it here for
 // the loot rows (undefined quality renders as 'common').
@@ -52,6 +65,14 @@ export const FINDER_PORTRAIT_DIR = '/ui/dungeons';
 
 export type FinderBlockReason = 'level' | null;
 
+/** A per-boss raid's weekly saves on one difficulty (the Smith's Heart): how
+ *  many of its encounters MY character is saved to, out of all of them. Null
+ *  for every activity that locks per room or not at all. */
+export interface FinderBossSaves {
+  saved: number;
+  total: number;
+}
+
 export interface FinderActivityRowView {
   id: string;
   dungeonId: string;
@@ -65,6 +86,9 @@ export interface FinderActivityRowView {
   // Whole minutes left on MY lockout for this activity (0 = unlocked). Minute
   // granularity keeps the render-skip signature from churning every second.
   lockedMinutes: number;
+  // A per-boss raid's saves (null elsewhere): a partly saved run is no lock,
+  // since the door never reads these, so the row names the count instead.
+  bossSaves: FinderBossSaves | null;
   selected: boolean;
   // The final boss's prerendered still: the activity's rail/detail icon.
   portraitUrl: string;
@@ -114,6 +138,7 @@ export interface FinderActivityDetailView {
   entrance: { x: number; z: number; zoneId: string };
   lockout: FinderActivity['lockout'];
   lockedMinutes: number;
+  bossSaves: FinderBossSaves | null;
   attunementQuestId: string | null;
   heroicMarks: number; // marks per participant on the heroic final boss (0 = none)
   eligible: boolean;
@@ -132,6 +157,9 @@ export interface FinderQueueOptionView {
   dungeonId: string;
   difficulty: DungeonDifficulty;
   kind: FinderActivityKind;
+  // The level band, captioned on a level-blocked option.
+  minLevel: number;
+  maxLevel: number;
   eligible: boolean;
   blocked: FinderBlockReason;
   checked: boolean; // painter-staged pre-join selection, or live selection while queued
@@ -180,7 +208,13 @@ export interface FinderBoardPanelView {
   createGate: 'leader' | 'exists' | null;
   // All eligible activities for a new listing (the whole catalogue, filtered
   // to what my current group could lead).
-  createOptions: { id: string; dungeonId: string; difficulty: DungeonDifficulty }[];
+  createOptions: FinderCreateAvailableOptionView[];
+  // Activities my group has room for but my level falls outside of: the
+  // create form lists them disabled with their level band.
+  createLocked: FinderCreateLockedOptionView[];
+  // Why Create Group cannot show (null = it can): the board words this
+  // reason in the button's place (dungeon_finder_create_gate_core.ts).
+  createBlock: FinderCreateBlock | null;
   tags: readonly FinderListingTag[];
   // My guild name ('' = none): a Guild Party needs one to be created.
   guild: string;
@@ -306,20 +340,70 @@ function difficultyOptionsFor(
       current: activity.id === current.id,
       eligible:
         activity.id === current.id ||
-        (size < activity.size && levels.every((l) => blockReasonFor(activity, l) === null)),
+        (size < activity.size && levels.every((l) => listingBlockReasonFor(activity, l) === null)),
     }));
 }
 
+// The catalogue and Quick Match read the strict band; the Groups board (a
+// listing's Apply and its difficulty switch) only needs minLevel, the sim's
+// own rule (src/sim/social/finder_level_band.ts).
 function blockReasonFor(activity: FinderActivity, level: number): FinderBlockReason {
-  if (level < activity.minLevel || level > activity.maxLevel) return 'level';
-  return null;
+  return finderLevelEligible(activity, level) ? null : 'level';
+}
+
+function listingBlockReasonFor(activity: FinderActivity, level: number): FinderBlockReason {
+  return finderListingLevelEligible(activity, level) ? null : 'level';
+}
+
+/** The remaining ms of each lock id still held (absent = not saved). */
+function heldLockMs(lockouts: readonly RaidLockout[], id: string): number {
+  const hit = lockouts.find((l) => l.id === id);
+  return hit && hit.msRemaining > 0 ? hit.msRemaining : 0;
+}
+
+/** A per-boss raid's saves for MY character on the activity's difficulty
+ *  (raid_boss_lockout_id.ts ids, `<raid>:<encounter>[:heroic]`, one per
+ *  finder encounter, a council keyed on its first body), plus the longest
+ *  lock left among them. Null for an activity that does not lock per boss. */
+export function bossSavesFor(
+  activity: FinderActivity,
+  lockouts: readonly RaidLockout[],
+): (FinderBossSaves & { ms: number }) | null {
+  if (!PER_BOSS_LOCKOUT_RAIDS.has(activity.dungeonId)) return null;
+  let saved = 0;
+  let ms = 0;
+  for (const encounter of activity.encounters) {
+    const held = heldLockMs(
+      lockouts,
+      bossLockoutId(activity.dungeonId, encounter.mobId, activity.difficulty),
+    );
+    if (held > 0) saved++;
+    ms = Math.max(ms, held);
+  }
+  return { saved, total: activity.encounters.length, ms };
+}
+
+function bossSavesView(
+  activity: FinderActivity,
+  lockouts: readonly RaidLockout[],
+): FinderBossSaves | null {
+  const saves = bossSavesFor(activity, lockouts);
+  return saves ? { saved: saves.saved, total: saves.total } : null;
 }
 
 // The longest remaining lock across the activity's rooms: a family that locks
 // per boss room (the Ignivar raid) reads every room it declares, so a player
-// locked to Varkhul alone still sees the lock on the one catalogue row.
+// locked to Varkhul alone still sees the lock on the one catalogue row. A raid
+// that locks per BOSS (the Smith's Heart) reads as locked only once every one
+// of its bosses holds a save on that difficulty (until then the run still pays
+// its unsaved bosses, and bossSaves names the count).
 export function lockoutMinutesFor(activity: FinderActivity, lockouts: RaidLockout[]): number {
   if (activity.lockout === 'none') return 0;
+  const saves = bossSavesFor(activity, lockouts);
+  if (saves) {
+    if (saves.total === 0 || saves.saved < saves.total) return 0;
+    return Math.max(1, Math.ceil(saves.ms / 60000));
+  }
   const ids = [activity.dungeonId, ...(activity.lockoutDungeonIds ?? [])];
   let ms = 0;
   for (const id of ids) {
@@ -437,7 +521,11 @@ function buildDetail(
 ): FinderActivityDetailView {
   const entrance = DUNGEONS[activity.entranceDungeonId];
   const door = entrance ? activeDungeonDoorPos(entrance) : { x: 0, z: 0 };
-  const tuning = HEROIC_DUNGEON_TUNING[activity.dungeonId];
+  // The heroic final's marks: the room tuning, else a per-boss raid's finale.
+  const marks =
+    HEROIC_DUNGEON_TUNING[activity.dungeonId]?.marksPerParticipant ??
+    PER_BOSS_RAID_HEROIC_FINALES[activity.dungeonId]?.marksPerParticipant ??
+    0;
   const blocked = blockReasonFor(activity, level);
   return {
     id: activity.id,
@@ -452,8 +540,9 @@ function buildDetail(
     entrance: { x: door.x, z: door.z, zoneId: zoneAt(door.x, door.z).id },
     lockout: activity.lockout,
     lockedMinutes: lockoutMinutesFor(activity, lockouts),
+    bossSaves: bossSavesView(activity, lockouts),
     attunementQuestId: activity.attunementQuestId ?? null,
-    heroicMarks: activity.difficulty === 'heroic' && tuning ? tuning.marksPerParticipant : 0,
+    heroicMarks: activity.difficulty === 'heroic' ? marks : 0,
     eligible: blocked === null,
     blocked,
     encounters: buildEncounters(activity),
@@ -488,6 +577,7 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
       eligible: blocked === null,
       blocked,
       lockedMinutes: lockoutMinutesFor(a, input.lockouts),
+      bossSaves: bossSavesView(a, input.lockouts),
       selected: a.id === selectedId,
     };
   });
@@ -524,6 +614,8 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
       dungeonId: a.dungeonId,
       difficulty: a.difficulty,
       kind: a.kind,
+      minLevel: a.minLevel,
+      maxLevel: a.maxLevel,
       eligible: blocked === null,
       blocked,
       checked: queued
@@ -588,7 +680,7 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
     // separate `myListing` panel, which no lockout ever filters. The `!mine`
     // guard stays as belt and braces should the skip above ever narrow.
     if (!applied && !mine && locked) continue;
-    const blocked = blockReasonFor(activity, level);
+    const blocked = listingBlockReasonFor(activity, level);
     const guildLocked =
       listing.tags.includes(FINDER_GUILD_TAG) &&
       (!input.playerGuild || input.playerGuild !== listing.guild);
@@ -624,15 +716,22 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
         roleFit,
     });
   }
+  const partySize = input.party?.size ?? 1;
   const boardPanel: FinderBoardPanelView = {
     listings,
     myListing: info.myListing,
     myApplicationListingId: applications[0]?.listingId ?? null,
     canCreate: info.myListing === null && isLeader,
     createGate: info.myListing !== null ? 'exists' : isLeader ? null : 'leader',
-    createOptions: FINDER_ACTIVITIES.filter(
-      (a) => blockReasonFor(a, level) === null && (input.party?.size ?? 1) < a.size,
-    ).map((a) => ({ id: a.id, dungeonId: a.dungeonId, difficulty: a.difficulty })),
+    createOptions: finderCreateOptions(FINDER_ACTIVITIES, level, partySize),
+    createLocked: finderCreateLockedOptions(FINDER_ACTIVITIES, level, partySize),
+    createBlock: finderCreateBlock({
+      activities: FINDER_ACTIVITIES,
+      level,
+      partySize,
+      hasListing: info.myListing !== null,
+      isLeader,
+    }),
     tags: FINDER_LISTING_TAGS,
     guild: input.playerGuild ?? '',
     advert: info.advert ?? null,
@@ -656,14 +755,14 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
   const sig = JSON.stringify([
     input.tab,
     selectedId,
-    rows.map((r) => [r.eligible, r.blocked, r.lockedMinutes]),
+    rows.map((r) => [r.eligible, r.blocked, r.lockedMinutes, r.bossSaves?.saved ?? null]),
     info.roles,
     eligibleRoles,
     queuePanel.isLeader,
     queuePanel.queued,
     queuePanel.onCooldown,
     queuePanel.canQueue,
-    options.map((o) => [o.id, o.eligible, o.checked]),
+    options.map((o) => [o.id, o.eligible, o.blocked, o.checked]),
     info.proposal ? [info.proposal.id, info.proposal.role, info.proposal.myResponse] : null,
     listings.map((l) => [
       l.id,
@@ -696,6 +795,8 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
       : null,
     applications.map((app) => app.listingId),
     boardPanel.canCreate,
+    boardPanel.createBlock,
+    boardPanel.createLocked.map((o) => o.id),
     input.stagedActivityIds,
   ]);
 

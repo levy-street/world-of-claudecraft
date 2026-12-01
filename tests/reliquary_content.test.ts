@@ -75,6 +75,7 @@ import {
   RIFT_LEGENDARY_ITEM_IDS,
   RIFT_RARE_ITEM_IDS,
 } from '../src/sim/content/rift/items';
+import { SMITH_HEART_PLAYABLE } from '../src/sim/content/smith_heart';
 import { VAULT_MATERIAL_POOL } from '../src/sim/content/treasure_maps';
 import {
   RESERVED_WEAPON_SKIN_IDS,
@@ -493,7 +494,8 @@ describe('Reliquary Conqueror catalog structure', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 558.
     // Two referral reward mounts and nightwing_chimera join Horizons. Wobbles the
     // Slime (a developer mount, pending its route) takes one more slot: 567.
-    expect(full).toEqual({ owned: 581, total: 581 });
+    // The Smith's Heart's reserved Quarryheart Charger takes one more Horizons mount slot: 582.
+    expect(full).toEqual({ owned: 582, total: 582 });
     // The Warfare Season 2 Vanguard Gallery (135 set pieces and four weapons)
     // is class-personal and sits outside completion, so it moves neither pair.
     const character = catalogCharacterCompletion({
@@ -529,8 +531,9 @@ describe('Reliquary Conqueror catalog structure', () => {
     // 466 + 13 with the Mirefen world boss page's relics, staff and trinkets: 479.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 529;
     // 532 with the two referral reward mounts and nightwing_chimera; 537 with
-    // Wobbles the Slime's character-scoped mount slot.
-    expect(character).toEqual({ owned: 551, total: 551 });
+    // Wobbles the Slime's character-scoped mount slot. 552 with the Smith's Heart's reserved
+    // Quarryheart Charger.
+    expect(character).toEqual({ owned: 552, total: 552 });
     // The Warfare Season 2 page is class-personal, outside completion.
   });
 
@@ -596,7 +599,8 @@ describe('Reliquary Conqueror catalog structure', () => {
       // +32 at the 2026-09-28 merge into feature/buried-hoards: the Buried Hoards page: 682.
       // +13 the Mirefen world boss page (seven relics, his staff and five trinkets): 695.
       // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 745.
-    ).toBe(777); // plus two referral reward mounts, nightwing_chimera and wobbles_slime
+    ).toBe(778); // plus two referral reward mounts, nightwing_chimera, wobbles_slime and the
+    // Smith's Heart's reserved Quarryheart Charger
     // Distinct mark ids: the 10 shipped before Phase 21, the 19 rare-slain
     // proofs of conquerors_rares_of_the_realm, the two craft masterwork
     // marks (masterwork:jewelcrafting, masterwork:inscription), and the
@@ -2287,7 +2291,12 @@ describe('Reliquary growth sweeps (new content must page or opt out)', () => {
     // drops deliberately stay out of the museum. Empty since the Crucible
     // raid pages landed (the PRD obligations closeout); the mechanism stays
     // for the next deliberate opt-out.
-    const EXCLUDED_DUNGEONS: Record<string, string> = {};
+    const EXCLUDED_DUNGEONS: Record<string, string> = {
+      // Dev-gated only: its one drop is the essence quest's personal remnant (a quest item,
+      // no spoils). The opt-out lifts with SMITH_HEART_PLAYABLE, so the raid's real loot
+      // must page here the day it ships.
+      ...(SMITH_HEART_PLAYABLE ? {} : { smith_heart: 'dev-gated raid, quest remnant only' }),
+    };
     const pageByDungeon = new Map<string, string>();
     for (const page of RELIQUARY_PAGES) {
       const src = page.clearSource;
@@ -2723,9 +2732,12 @@ describe('Reliquary Horizons shelf (Phase 8)', () => {
     const page = RELIQUARY_PAGES_BY_ID.horizons_weapon_skins;
     const ids = page.relics.filter((r) => r.kind === 'weapon_skin').map((r) => r.skinId);
     expect(ids).toEqual([...RELIQUARY_HORIZON_WEAPON_SKINS]);
-    // every skin but the ones reserved for a future raid (obtainable nowhere yet, so no row)
+    // every skin but the Smith's Heart's while the raid is closed (obtainable nowhere yet,
+    // so no row); they join the page the day SMITH_HEART_PLAYABLE flips
     expect(RESERVED_WEAPON_SKIN_IDS.length).toBeGreaterThan(0);
-    const live = WEAPON_SKIN_LIST.filter((s) => !RESERVED_WEAPON_SKIN_IDS.includes(s.id))
+    const live = WEAPON_SKIN_LIST.filter(
+      (s) => SMITH_HEART_PLAYABLE || !RESERVED_WEAPON_SKIN_IDS.includes(s.id),
+    )
       .map((s) => s.id)
       .sort();
     expect([...ids].sort()).toEqual(live);
@@ -3246,7 +3258,14 @@ const SOURCE_PENDING_RULING: Readonly<Record<string, readonly string[]>> = {
   // avian_strider left this list when the Rift Watch quartermaster's Champion
   // row gave it a route (content/faction_vendors.ts), and drakemaw_raptor when
   // Balgath's table did (MOUNT_SOURCES hints both).
-  horizons_mounts: ['lanternback_troll', 'referral_tank', 'terrorspark_groundshaker'],
+  // quarryheart_charger: the Smith's Heart meta deed's mount; its hint names that deed, a
+  // hidden deed until SMITH_HEART_PLAYABLE flips, so the hint and this exemption swap then.
+  horizons_mounts: [
+    'lanternback_troll',
+    'referral_tank',
+    'terrorspark_groundshaker',
+    ...(SMITH_HEART_PLAYABLE ? [] : ['quarryheart_charger']),
+  ],
   // masterwork:engineering rode here as unearnable (QA ruling 2026-08-07,
   // R1 suppression on the craft's only stats-bearing output) until
   // masterwrought Phase 11o (2026-08-25) shipped copperlens_ocular, a
@@ -4383,6 +4402,8 @@ describe('Reliquary source hint coverage', () => {
       'lanternback_troll',
       'referral_tank',
       'terrorspark_groundshaker',
+      // the Smith's Heart meta deed's mount, pending while its deed is hidden
+      ...(SMITH_HEART_PLAYABLE ? [] : ['quarryheart_charger']),
     ]);
     // All are still live catalog slots, so the exclusion cannot outlive them.
     for (const mountId of SOURCE_PENDING_RULING.horizons_mounts) {
@@ -4394,7 +4415,8 @@ describe('Reliquary source hint coverage', () => {
     // executed ruling this row can no longer show.
     // 29 store skins plus Lantern Hall's earned blade, each row naming its own door (the four
     // elemental arms are reserved for a future raid and have no row)
-    expect(RELIQUARY_HORIZON_WEAPON_SKINS.length).toBe(30);
+    // (the Smith's Heart's five arms join with the raid, each naming its feat deed)
+    expect(RELIQUARY_HORIZON_WEAPON_SKINS.length).toBe(SMITH_HEART_PLAYABLE ? 35 : 30);
     // two doors now, so no page default: every row names its own
     expect(RELIQUARY_PAGES_BY_ID.horizons_weapon_skins.sourceDefault).toBeUndefined();
     const skins = RELIQUARY_PAGES_BY_ID.horizons_weapon_skins;
@@ -4410,7 +4432,8 @@ describe('Reliquary source hint coverage', () => {
       { sourceKind: 'activity', sourceId: 'lantern_hall_quartermaster' },
     ]);
     // the reserved elemental arms have no row, so no door to name
-    for (const id of RESERVED_WEAPON_SKIN_IDS) expect(() => row(id), id).toThrow(/no .* row/);
+    if (!SMITH_HEART_PLAYABLE)
+      for (const id of RESERVED_WEAPON_SKIN_IDS) expect(() => row(id), id).toThrow(/no .* row/);
   });
 
   it('multi-source pages give every relic its OWN hint (no inherited stragglers)', () => {

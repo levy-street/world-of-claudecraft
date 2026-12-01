@@ -22,11 +22,9 @@ import {
   syncSettledAppViewport,
 } from './game/app_viewport';
 import {
-  arrivalCinematicActive,
-  cancelArrivalCinematic,
   createArrivalCinematic,
   startArrivalCinematic,
-  stepArrivalCinematic,
+  stepArrivalCinematicFrame,
 } from './game/arrival_cinematic';
 import { runBlockingArrivalWarmup, settleWorldEntryCover } from './game/arrival_warmup';
 import { audio } from './game/audio';
@@ -51,6 +49,7 @@ import { applyCameraViewSetting, applyCameraViewSettings } from './game/camera_v
 import { tickCameraZoomCeiling } from './game/camera_zoom_wiring';
 import { initCharselectWocMarket } from './game/charselect_woc_market_wiring';
 import { shouldRecoverOnComposerBlur } from './game/chat_keyboard_dismiss';
+import { cinematicHoldDeps, createCinematicHold } from './game/cinematic_hold';
 import {
   clickMoveBrokenByTeleport,
   clickMoveShouldWalk,
@@ -144,6 +143,7 @@ import {
   activePvpOpponentIds,
   handlePickedEntity,
   isAttackableEntity,
+  pickedEntityApproachPoint,
   shouldApproachPickedEntity,
   shouldDeferPickedCorpseToGatherNode,
 } from './game/interactions';
@@ -196,6 +196,7 @@ import { mouselookReleaseFacing } from './game/mouselook_release';
 import { music } from './game/music';
 import { applyNameplateRowScales, applyNameplateSetting } from './game/nameplate_settings';
 import { tryNearbyInteraction } from './game/nearby_interaction';
+import { nextPaint } from './game/next_paint';
 import { nextNpcTargetForWorld } from './game/npc_cycle';
 import { isOfflineModeAvailable } from './game/offline_mode_gate';
 import { offlineWorldConfig } from './game/offline_world_config';
@@ -1081,17 +1082,10 @@ function hideLoadingScreen(): void {
   }, loadingCurtainFadeDelayMs());
 }
 
-// Resolve only after the browser has actually painted. The scene build
-// (new Renderer/new Hud) runs fully synchronously and blocks the main thread,
-// so without a real paint first the loading screen never shows on warm loads
-// (cached assets ⇒ assetsReady resolves on a microtask) and entry looks frozen.
-// Two rAFs guarantee a paint happened between them, same idiom used to cut to
-// the game on the first rendered frame below.
-function nextPaint(): Promise<void> {
-  return new Promise((resolve) => {
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-  });
-}
+// Resolve only after the browser has actually painted (game/next_paint.ts). The
+// scene build (new Renderer/new Hud) runs fully synchronously and blocks the main
+// thread, so without a real paint first the loading screen never shows on warm
+// loads; a hidden window, which paints nothing, goes on without one.
 
 // The loading screen blocks pointer input but a covered button keeps keyboard
 // focus, so Enter/Space could re-fire it mid-entry. One entry per page load;
@@ -1915,10 +1909,11 @@ async function startGame(
   // HUD signals the sim's per-character first visit; the frame loop below
   // steps the fall and any camera input from the player cancels it.
   const arrivalCinematic = createArrivalCinematic();
-  // The camDist the cinematic last applied: a differing value next frame
-  // means the player zoomed (the wheel writes camDist directly), which
-  // cancels the fall alongside isMouselookActive in the frame loop.
-  let cineAppliedDist: number | null = null;
+  // A scripted cinematic's hold (game/cinematic_hold.ts: HUD hidden, input
+  // held, the skip): stepped in the frame loop, read by the movement lock.
+  const cinematicHold = createCinematicHold(
+    cinematicHoldDeps(input, (on) => mobileControls.syncAutorun(on)),
+  );
   hud.onIslandFirstArrival = () => {
     // Reduce motion is the EFFECTIVE flag (OS query OR in-game switch, the
     // spawn intro's contract below): a 4.5 s sweeping camera fall is exactly
@@ -3445,8 +3440,7 @@ async function startGame(
         const hostile = isAttackableEntity(e, world.playerId, activePvpOpponentIds(world));
         renderer.spawnClickMarker(e.pos.x, e.pos.z, hostile);
       }
-      // The configured click-to-move mouse button approaches the entity while the
-      // regular click handler still performs target/interact behavior.
+      // The click-to-move button approaches the entity; the click handler still interacts.
       if (
         isClickMoveButton &&
         shouldApproachPickedEntity(
@@ -3457,7 +3451,7 @@ async function startGame(
           localPartyMemberIds(world.partyInfo),
         )
       ) {
-        const target = resolvedClickMoveTarget({ x: e.pos.x, z: e.pos.z });
+        const target = resolvedClickMoveTarget(pickedEntityApproachPoint(e));
         input.setClickMoveTarget(target, 3.5, e.id, clickMovePathTo(target));
       }
     }
@@ -4154,28 +4148,10 @@ async function startGame(
     // frame loop keeps the existing simulation/render catch-up clamp.
     if (frameDt > 0.25) frameDt = 0.25;
     // The first-visit island arrival fall (game/arrival_cinematic.ts), stepped
-    // ONCE per frame with the real frame dt: a fixed 1/60 ran the 4.5 s fall
-    // in 1.9 s at 144 Hz and 9 s at 30 fps, and living inside
-    // maybeWarmCurrentZone (which the offline path deliberately calls twice a
-    // frame) doubled it again. Any camera look input (mouse drag, touch drag,
-    // pad look via isMouselookActive) or a zoom change since the last applied
-    // frame (the wheel writes camDist directly) cancels the remainder.
-    if (arrivalCinematicActive(arrivalCinematic)) {
-      const userZoomed = cineAppliedDist !== null && input.camDist !== cineAppliedDist;
-      if (input.isMouselookActive() || userZoomed) {
-        cancelArrivalCinematic(arrivalCinematic);
-        cineAppliedDist = null;
-      } else {
-        const cine = stepArrivalCinematic(arrivalCinematic, frameDt);
-        if (cine) {
-          input.camDist = cine.dist;
-          input.camPitch = cine.pitch;
-          cineAppliedDist = cine.dist;
-        }
-      }
-    } else {
-      cineAppliedDist = null;
-    }
+    // ONCE per frame here, never inside maybeWarmCurrentZone (which the offline
+    // path deliberately calls twice a frame); then a scripted cinematic's hold.
+    stepArrivalCinematicFrame(arrivalCinematic, input, frameDt);
+    cinematicHold.tick(now / 1000);
     // Not sampling a renderless frame reproduces the web hidden-tab shape (rAF
     // pauses there, so hidden frames never reach the sampler, and the reporter
     // is gated on this same shell signal via its shellHidden option below): the
@@ -4210,7 +4186,8 @@ async function startGame(
         hud.isModalOpen() ||
         cameraPromptOpen() ||
         intro !== null ||
-        raceMovementLocked,
+        raceMovementLocked ||
+        cinematicHold.holding(),
     );
     const playerDead = world.player.dead;
     if (shouldClearAutorunOnDeath(playerWasDead, playerDead)) {
@@ -4228,7 +4205,7 @@ async function startGame(
     }
     traceStart = perf.startTrace();
     try {
-      gamepad.poll(frameDt);
+      if (!cinematicHold.holding()) gamepad.poll(frameDt);
     } finally {
       perf.finishTrace('input.gamepad', traceStart, 'frameDtMs', frameDtMs);
     }

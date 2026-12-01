@@ -30,7 +30,7 @@ import { ALL_CLASSES, type DungeonDifficulty, type PlayerClass } from '../sim/ty
 import type { IWorld } from '../world_api';
 import { clockSeconds } from './clock_seconds_core';
 import { markDialogRoot } from './dialog_root';
-import { quickMatchHtml } from './dungeon_activity_chrome';
+import { activityLevelsLabel, quickMatchHtml } from './dungeon_activity_chrome';
 import { premadeBoardHtml } from './dungeon_board_chrome';
 import {
   type BoardContentFilter,
@@ -51,13 +51,18 @@ import {
   publishGroupDraft,
 } from './dungeon_create_form';
 import { encounterGuideHtml } from './dungeon_encounter_guide';
-import { finderNavigationHtml, finderTitle } from './dungeon_finder_navigation';
+import {
+  finderCreateGateHtml,
+  finderNavigationHtml,
+  finderTitle,
+} from './dungeon_finder_navigation';
 import {
   buildDungeonFinderView,
   type DungeonFinderViewModel,
   type FinderActivityDetailView,
   type FinderActivityRowView,
   type FinderBoardPanelView,
+  type FinderBossSaves,
   type FinderClocksView,
   type FinderEncounterViewModel,
   type FinderLootGroupView,
@@ -97,7 +102,7 @@ export interface DungeonFinderWindowDeps extends PainterHostPresentation {
   // (the activity entrance). Never teleports.
   showOnMap(x: number, z: number): void;
   // The dungeon's boss guide page for one encounter, when the dungeon ships one
-  // (raid_boss_guide_window.ts openJournal). Absent: no guide buttons.
+  // (the Adventure Journal's openJournal). Absent: no guide buttons.
   hasBossGuide?(dungeonId: string, mobId: string): boolean;
   openBossGuide?(dungeonId: string, mobId: string, difficulty: DungeonDifficulty): void;
   // Open Player Info for a group applicant: the live card when they are in
@@ -652,7 +657,7 @@ export class DungeonFinderWindow {
         rerender();
       });
     });
-    el.querySelectorAll('[data-createopt]').forEach((btn) => {
+    el.querySelectorAll('[data-createopt]:not([disabled])').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.stagedListingActivity = (btn as HTMLElement).dataset.createopt ?? null;
         audio.click();
@@ -749,15 +754,14 @@ export class DungeonFinderWindow {
     allRows: FinderActivityRowView[],
     selection: LootPreviewSelection,
   ): string {
+    const boardHome = view.tab === 'board' && !this.creatingGroup;
+    const gate = view.board.createBlock;
     const navigation = finderNavigationHtml(
       view.tab,
       view.queue.queued,
-      view.tab === 'board' &&
-        !view.board.myListing &&
-        !this.creatingGroup &&
-        view.board.canCreate &&
-        view.board.createOptions.length > 0,
+      boardHome && gate === null,
       !this.creatingGroup,
+      boardHome && gate !== null ? finderCreateGateHtml(gate) : '',
     );
     const proposal = view.queue.proposal ? this.proposalHtml(view.queue) : '';
     const body =
@@ -791,13 +795,20 @@ export class DungeonFinderWindow {
     return `<div class="df-cols df-pane-${this.pane}">${rail}${detailHtml}</div>`;
   }
 
+  /** A per-boss raid's weekly saves, partly saved (a whole save reads as a lock). */
+  private bossSavesLabel(saves: FinderBossSaves): string {
+    return t('hudChrome.finder.bossSaves', { saved: num(saves.saved), total: num(saves.total) });
+  }
+
   private rowHtml(r: FinderActivityRowView): string {
     const name = adventureName(r);
     const badge = r.kind === 'delve' ? '' : this.difficultyBadge(r.difficulty);
     const lock =
       r.lockedMinutes > 0
         ? `<span class="df-lock">${esc(t('hudChrome.finder.lockedFor', { minutes: num(r.lockedMinutes) }))}</span>`
-        : '';
+        : r.bossSaves && r.bossSaves.saved > 0
+          ? `<span class="df-lock">${esc(this.bossSavesLabel(r.bossSaves))}</span>`
+          : '';
     const blocked = r.blocked
       ? `<span class="df-blocked">${esc(t('hudChrome.finder.levelUnavailable'))}</span>`
       : '';
@@ -837,13 +848,15 @@ export class DungeonFinderWindow {
     const lockLine =
       d.lockedMinutes > 0
         ? esc(t('hudChrome.finder.lockedFor', { minutes: num(d.lockedMinutes) }))
-        : esc(
-            d.lockout === 'daily'
-              ? t('hudChrome.finder.lockoutDaily')
-              : d.lockout === 'weekly'
-                ? t('hudChrome.finder.lockoutWeekly')
-                : t('hudChrome.finder.lockoutNone'),
-          );
+        : d.bossSaves && d.bossSaves.saved > 0
+          ? esc(this.bossSavesLabel(d.bossSaves))
+          : esc(
+              d.lockout === 'daily'
+                ? t('hudChrome.finder.lockoutDaily')
+                : d.lockout === 'weekly'
+                  ? t('hudChrome.finder.lockoutWeekly')
+                  : t('hudChrome.finder.lockoutNone'),
+            );
     const attunement = d.attunementQuestId
       ? `<div class="df-meta-row">${esc(
           t('hudChrome.finder.attunement', {
@@ -1081,9 +1094,7 @@ export class DungeonFinderWindow {
   }
 
   private levelsLabel(min: number, max: number): string {
-    return min === max
-      ? t('hudChrome.finder.levelOne', { level: num(min) })
-      : t('hudChrome.finder.levels', { min: num(min), max: num(max) });
+    return activityLevelsLabel(min, max);
   }
 }
 

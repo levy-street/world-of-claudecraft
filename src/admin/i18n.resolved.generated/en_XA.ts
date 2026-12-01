@@ -917,6 +917,7 @@ export const en_XA: AdminTranslations = {
   "dungeon.drowned_temple": "[Ţĥé Ðŕóŵñéð Ţéɱþļé]",
   "dungeon.nythraxis_crypt": "[Áƀáñðóñéð Çŕýþţ]",
   "dungeon.nythraxis_boss_arena": "[Ñýţĥŕáẋíš Ŕáíð Áŕéñá]",
+  "dungeon.smith_heart": "[Ţĥé Šɱíţĥ'š Ĥéáŕţ]",
   "delve.collapsed_reliquary": "[Ţĥé Çóļļáþšéð Ŕéļíɋúáŕý]",
   "poi.eastbrook_vale.0": "[Éášţƀŕóóķ]",
   "poi.eastbrook_vale.1": "[Ŵóļƒ Ŕúñ]",

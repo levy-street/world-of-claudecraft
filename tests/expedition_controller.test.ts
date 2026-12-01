@@ -94,11 +94,12 @@ describe('unified Groups notification bell', () => {
     expect(badge()?.textContent).toBe('1');
     world.player.level = 20;
     controller.render();
-    // The normal crypt's finder level band has an upper bound too.
-    expect(badge()?.textContent).toBe('1');
+    // A listing has no maxLevel cap: at 20 the normal crypt row still counts,
+    // and the level-20 heroic row joins it.
+    expect(badge()?.textContent).toBe('2');
     world.dungeonFinderBoard = [row];
     controller.render();
-    expect(badge()?.textContent).toBe('0');
+    expect(badge()?.textContent).toBe('1');
     world.player.level = 8;
     controller.toggle();
     world.dungeonFinderBoard.push({ ...row, id: 8 });

@@ -917,6 +917,7 @@ export const ja_JP: AdminTranslations = {
   "dungeon.drowned_temple": "溺れし神殿",
   "dungeon.nythraxis_crypt": "放棄された地下墓所",
   "dungeon.nythraxis_boss_arena": "ナイスラクシスのレイドアリーナ",
+  "dungeon.smith_heart": "鍛冶師の心臓",
   "delve.collapsed_reliquary": "崩れた聖遺物庫",
   "poi.eastbrook_vale.0": "イーストブルック",
   "poi.eastbrook_vale.1": "狼の狩場",

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { FightParticipant } from '../server/parse/contract';
 import { createParseCounters } from '../server/parse/counters';
+import { RAID_DUNGEON_IDS } from '../server/parse/instances';
 import { ParseRecorder } from '../server/parse/recorder';
 import type { InstanceSlotView, RecorderEntityView, RiftInstanceView } from '../server/parse/types';
 import { IGNIVAR_RAID_ROOM_IDS } from '../src/sim/ignivar_raid_ids';
@@ -14,7 +15,7 @@ function player(id: number): RecorderEntityView {
 const FLAGS = FAKE_PARSE_FLAGS;
 
 /** Players are ids under 100 (they have sessions); mobs never resolve. */
-function makeRecorder(sim: FakeSim) {
+function makeRecorder(sim: FakeSim, bosses: readonly string[] = ['morthen', 'nythraxis']) {
   const records: Record<string, unknown>[] = [];
   const counters = createParseCounters();
   let seq = 0;
@@ -38,7 +39,7 @@ function makeRecorder(sim: FakeSim) {
         snapshot: null,
       };
     },
-    isBossTemplate: (templateId) => templateId === 'morthen' || templateId === 'nythraxis',
+    isBossTemplate: (templateId) => bosses.includes(templateId),
     idFactory: () => `fight-${seq++}`,
     clock: () => 0,
   });
@@ -308,6 +309,95 @@ describe('DungeonSegmenter via ParseRecorder', () => {
       groupType: 'raid',
       segment: 'boss',
     });
+  });
+
+  test("the Smith's Heart records as a raid, every fight of its one claim", () => {
+    expect(RAID_DUNGEON_IDS.has('smith_heart')).toBe(true);
+    const sim = fakeSim();
+    seedDungeon(sim, { dungeonId: 'smith_heart', mobIds: [500] });
+    const { recorder, records } = makeRecorder(sim);
+    sim.tickCount = 10;
+    recorder.observe([]);
+    sim.tickCount = 11;
+    recorder.observe([dmg(5, 500, 120)]);
+    expect(records.find((r) => r.t === 'fight_open')).toMatchObject({
+      surface: 'raid',
+      key: 'smith_heart',
+      groupType: 'raid',
+      segment: 'boss',
+    });
+  });
+
+  test("the Hammer Council's two bodies are ONE boss fight, a kill only when both fall", () => {
+    const sim = fakeSim();
+    seedDungeon(sim, { dungeonId: 'smith_heart', mobIds: [500, 501] });
+    const singer = sim.entities.get(500);
+    const guardian = sim.entities.get(501);
+    if (!singer || !guardian) throw new Error('bodies');
+    singer.templateId = 'heart_seam_singer';
+    guardian.templateId = 'heart_hammer_guardian';
+    const { recorder, records } = makeRecorder(sim, ['heart_seam_singer', 'heart_hammer_guardian']);
+    sim.tickCount = 10;
+    recorder.observe([]);
+    // Velmira takes the first blow and falls first: the fight carries on.
+    sim.tickCount = 11;
+    recorder.observe([dmg(5, 500, 120)]);
+    singer.dead = true;
+    sim.tickCount = 20;
+    recorder.observe([dmg(5, 500, 5000), { type: 'death', entityId: 500, killerId: 5 }]);
+    sim.tickCount = 21;
+    recorder.observe([dmg(6, 501, 300)]);
+    expect(records.filter((r) => r.t === 'fight_open')).toHaveLength(1);
+    expect(records.filter((r) => r.t === 'fight_close')).toHaveLength(0);
+    // Hrothmar falls: the one fight closes as a kill.
+    guardian.dead = true;
+    sim.tickCount = 30;
+    recorder.observe([dmg(6, 501, 5000), { type: 'death', entityId: 501, killerId: 6 }]);
+    const closes = records.filter((r) => r.t === 'fight_close');
+    expect(closes).toHaveLength(1);
+    expect(closes[0]).toMatchObject({ outcome: 'kill', endedTick: 30 });
+  });
+
+  test("the Mere Hydra's heads are one boss fight through a regrowth, then a single kill", () => {
+    const sim = fakeSim();
+    seedDungeon(sim, { dungeonId: 'drowned_temple', mobIds: [500, 501, 502] });
+    const heads = ['mere_hydra_head_center', 'mere_hydra_head_left', 'mere_hydra_head_right'];
+    const bodies = [500, 501, 502].map((id, i) => {
+      const base = sim.entities.get(500);
+      if (!base) throw new Error('head');
+      const head = { ...base, id, templateId: heads[i], hp: 5000, maxHp: 5000, dead: false };
+      sim.entities.set(id, head);
+      return head;
+    });
+    const { recorder, records } = makeRecorder(sim, heads);
+    sim.tickCount = 10;
+    recorder.observe([]);
+    sim.tickCount = 11;
+    recorder.observe([dmg(5, 500, 120)]);
+    // The first-hit head falls, then another; the third still fights.
+    bodies[0].dead = true;
+    sim.tickCount = 20;
+    recorder.observe([{ type: 'death', entityId: 500, killerId: 5 }]);
+    bodies[1].dead = true;
+    sim.tickCount = 21;
+    recorder.observe([{ type: 'death', entityId: 501, killerId: 5 }]);
+    // The first head grows back at half health while the third stands.
+    bodies[0].dead = false;
+    bodies[0].hp = 2500;
+    sim.tickCount = 25;
+    recorder.observe([dmg(5, 502, 300)]);
+    expect(records.filter((r) => r.t === 'fight_open')).toHaveLength(1);
+    expect(records.filter((r) => r.t === 'fight_close')).toHaveLength(0);
+    // Both remaining heads down: one kill.
+    bodies[2].dead = true;
+    bodies[0].dead = true;
+    sim.tickCount = 30;
+    recorder.observe([{ type: 'death', entityId: 502, killerId: 5 }]);
+    sim.tickCount = 31;
+    recorder.observe([]);
+    const closes = records.filter((r) => r.t === 'fight_close');
+    expect(closes).toHaveLength(1);
+    expect(closes[0]).toMatchObject({ outcome: 'kill' });
   });
 
   test('slot vacancy closes an open boss fight as reset', () => {

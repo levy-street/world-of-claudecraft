@@ -11,6 +11,8 @@
 // on Sim and are read through the seam.
 
 import { ownedNecromancyUndead } from '../combat/necromancy';
+import { SMITH_HEART_DUNGEON } from '../content/smith_heart';
+import { DUNGEONS } from '../data';
 import type { DuelState } from '../sim';
 import type { SimContext } from '../sim_context';
 import { DT, dist2d, type Entity } from '../types';
@@ -19,17 +21,31 @@ import { duelZoneIdAt } from './duel_zone';
 const DUEL_COUNTDOWN = 3;
 const DUEL_FORFEIT_DISTANCE = 60;
 
+// The raids that refuse duels inside: the Nythraxis arena and the Smith's Heart
+// (one claim for the whole raid). The Crucible allows them.
+const NO_DUEL_RAIDS: readonly string[] = ['nythraxis_boss_arena', SMITH_HEART_DUNGEON];
+
+/** The refusal line when either body stands in a raid that refuses duels, or
+ *  null. English (re-localized by the client: sim_i18n.ts for Nythraxis's
+ *  shipped line, error_text_i18n_core.ts for the rest). */
+function noDuelRefusal(ctx: SimContext, a: Entity, b: Entity): string | null {
+  for (const dungeonId of NO_DUEL_RAIDS) {
+    if (ctx.entityInDungeon(a, dungeonId) || ctx.entityInDungeon(b, dungeonId)) {
+      return `You cannot duel in ${DUNGEONS[dungeonId]?.name ?? dungeonId}.`;
+    }
+  }
+  return null;
+}
+
 export function duelRequest(ctx: SimContext, targetPid: number, pid?: number): void {
   const r = ctx.resolve(pid);
   const target = ctx.players.get(targetPid);
   const targetE = ctx.entities.get(targetPid);
   if (!r || !target || !targetE) return;
   if (targetPid === r.meta.entityId) return;
-  if (
-    ctx.entityInDungeon(r.e, 'nythraxis_boss_arena') ||
-    ctx.entityInDungeon(targetE, 'nythraxis_boss_arena')
-  ) {
-    ctx.error(r.meta.entityId, 'You cannot duel in Nythraxis Raid Arena.');
+  const refusal = noDuelRefusal(ctx, r.e, targetE);
+  if (refusal !== null) {
+    ctx.error(r.meta.entityId, refusal);
     return;
   }
   if (duelFor(ctx, r.meta.entityId) || duelFor(ctx, targetPid)) {
@@ -71,12 +87,13 @@ export function duelAccept(ctx: SimContext, pid?: number): void {
   const other = ctx.players.get(invite.fromPid);
   if (!other) return;
   const otherE = ctx.entities.get(invite.fromPid);
-  if (
-    !otherE ||
-    ctx.entityInDungeon(r.e, 'nythraxis_boss_arena') ||
-    ctx.entityInDungeon(otherE, 'nythraxis_boss_arena')
-  ) {
+  if (!otherE) {
     ctx.error(r.meta.entityId, 'You cannot duel in Nythraxis Raid Arena.');
+    return;
+  }
+  const refusal = noDuelRefusal(ctx, r.e, otherE);
+  if (refusal !== null) {
+    ctx.error(r.meta.entityId, refusal);
     return;
   }
   if (duelFor(ctx, invite.fromPid) || duelFor(ctx, r.meta.entityId)) {

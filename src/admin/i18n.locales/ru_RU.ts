@@ -597,6 +597,7 @@ export const ru_RU: Record<string, string> = {
   'dungeon.drowned_temple': 'Утонувший храм',
   'dungeon.nythraxis_crypt': 'Заброшенный склеп',
   'dungeon.nythraxis_boss_arena': 'Рейдовая арена Нитраксиса',
+  'dungeon.smith_heart': 'Сердце Кузнеца',
   'delve.collapsed_reliquary': 'Обрушившийся Реликварий',
   'poi.eastbrook_vale.0': 'Истбрук',
   'poi.eastbrook_vale.1': 'Волчья тропа',

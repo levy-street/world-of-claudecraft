@@ -79,6 +79,13 @@ export function localizeErrorText(text: string, deps: ErrorTextLockoutDeps): str
     }
     return t('hudChrome.raidLockout.heroicLocked', { name });
   }
+  // A duel refused inside a raid that forbids them (src/sim/social/duel.ts): the
+  // raid's name re-localized. Nythraxis's own shipped line keeps its sim_i18n arm.
+  const noDuel = /^You cannot duel in (?!Nythraxis Raid Arena\.$)(.+)\.$/.exec(text);
+  if (noDuel) {
+    const base = DUNGEON_LIST.find((d) => d.name === noDuel[1]);
+    if (base) return t('hudChrome.raidLockout.noDuel', { name: dungeonDisplayName(base.id) });
+  }
   const exact: Record<string, TranslationKey> = {
     'General chat is temporarily unavailable. Try again shortly.':
       'hudChrome.chatQuota.unavailable',

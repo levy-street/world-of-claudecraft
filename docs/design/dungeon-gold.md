@@ -39,6 +39,15 @@ All money rolls the roller's 0.6x to 1.4x band around the base.
 | Nythraxis raid | Nythraxis, Scourge of Thornpeak | 150000c | 200000c |
 | Ignivar raid (dev tier), Inner Crucible | Varkhul, Forgefather of the Last Flame | 150000c | 200000c |
 | Ignivar raid (dev tier), arena | Ignivar, Herald of the Last Flame | 150000c | 200000c |
+| The Smith's Heart (closed until launch) | Ashgrand, Remnant of the Masterless Strength | 150000c | 200000c |
+
+The Smith's Heart locks per boss on the weekly raid reset
+(`src/sim/raid_boss_lockout_id.ts`), so its finale money rides the
+final boss's own weekly lock: a raider saved to Ashgrand on that difficulty
+is left out of the corpse roll. Its Heroic Marks and Wyrmfall Cores come
+from `PER_BOSS_RAID_HEROIC_FINALES` (`src/sim/content/dungeon_difficulty.ts`),
+paid by `src/sim/instances/raid_boss_finale.ts`; the guardians pay no money
+of their own.
 
 The heroic base is deliberately flat across the five-mans (they all tune to
 level 22; the clear effort is comparable) rather than a multiple of the

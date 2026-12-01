@@ -3,6 +3,10 @@ import {
   HEROIC_MOB_TUNING,
   type HeroicMobTuning,
   NORMAL_DUNGEON_TUNING,
+  PER_BOSS_RAID_HEROIC_FINALES,
+  SELF_TUNED_HEROIC_DUNGEON_IDS,
+  SELF_TUNED_HEROIC_TRASH_TUNING,
+  type SelfTunedHeroicTrashTuning,
 } from '../content/dungeon_difficulty';
 import { MOBS } from '../data';
 import { IGNIVAR_LIFT_ROOM_ID } from '../ignivar_raid_ids';
@@ -12,10 +16,24 @@ export const HEROIC_DUNGEON_IDS = new Set([
   ...Object.keys(HEROIC_DUNGEON_TUNING),
   ...Object.keys(HEROIC_MOB_TUNING),
   IGNIVAR_LIFT_ROOM_ID,
+  // Claimable on Heroic with no generic record: their fights own the tier
+  // (heroicMobTuningFor finds nothing, so spawns stay the base templates,
+  // except the trash a SELF_TUNED_HEROIC_TRASH_TUNING row names).
+  ...SELF_TUNED_HEROIC_DUNGEON_IDS,
 ]);
 
 function heroicMobTuningFor(dungeonId: string): HeroicMobTuning | undefined {
   return HEROIC_MOB_TUNING[dungeonId] ?? HEROIC_DUNGEON_TUNING[dungeonId];
+}
+
+/** A self-tuned raid's Heroic trash row, when it names this template (a boss
+ *  body or an encounter's add is never named: those own their tier). */
+function selfTunedHeroicTrashFor(
+  dungeonId: string,
+  templateId: string,
+): SelfTunedHeroicTrashTuning | undefined {
+  const row = SELF_TUNED_HEROIC_TRASH_TUNING[dungeonId];
+  return row?.mobs.includes(templateId) ? row : undefined;
 }
 
 // Every heroic-instance mob that walks moves at least this fast (player
@@ -29,6 +47,15 @@ export const HEROIC_MIN_MOVE_SPEED = 8;
 export function heroicMoveSpeed(templateMoveSpeed: number): number {
   if (templateMoveSpeed <= 0) return templateMoveSpeed;
   return Math.max(templateMoveSpeed, HEROIC_MIN_MOVE_SPEED);
+}
+
+/** The final boss of an instance with one (its heroic tuning row's, else a per-boss raid's
+ *  finale, the Smith's Heart's Ashgrand), or undefined. Difficulty-agnostic. */
+export function finalBossIdFor(dungeonId: string): string | undefined {
+  return (
+    HEROIC_DUNGEON_TUNING[dungeonId]?.finalBossId ??
+    PER_BOSS_RAID_HEROIC_FINALES[dungeonId]?.finalBossId
+  );
 }
 
 export function claimDifficultyForDungeon(
@@ -75,7 +102,22 @@ export function mobTemplateForDungeonDifficulty(
     };
   }
   const tuning = heroicMobTuningFor(dungeonId);
-  if (!tuning) return template;
+  if (!tuning) {
+    // A self-tuned raid: its named trash takes the raid's own Heroic step
+    // (level and armor kept), every other template spawns as authored. A
+    // keepAuthoredSpeed template skips the move-speed floor.
+    const trash = selfTunedHeroicTrashFor(dungeonId, template.id);
+    if (!trash) return template;
+    const keepSpeed = trash.keepAuthoredSpeed?.includes(template.id) ?? false;
+    return {
+      ...template,
+      hpBase: template.hpBase * trash.healthMultiplier,
+      hpPerLevel: template.hpPerLevel * trash.healthMultiplier,
+      dmgBase: template.dmgBase * trash.damageMultiplier,
+      dmgPerLevel: template.dmgPerLevel * trash.damageMultiplier,
+      moveSpeed: keepSpeed ? template.moveSpeed : heroicMoveSpeed(template.moveSpeed),
+    };
+  }
   const dmgMult =
     tuning.damageMultiplierByMob?.[template.id] ??
     (role?.summonedAdd ? tuning.addDamageMultiplier : tuning.damageMultiplier);
@@ -139,7 +181,14 @@ export function applyDungeonMobTuning(
     return;
   }
   const tuning = heroicMobTuningFor(dungeonId);
-  if (!tuning) return;
+  if (!tuning) {
+    // A self-tuned raid's named trash: its kit keeps pace with its swing.
+    const trash = selfTunedHeroicTrashFor(dungeonId, mob.templateId);
+    if (!trash) return;
+    mob.mechanicDamageMult = trash.damageMultiplier;
+    mob.mechanicHealMult = trash.healthMultiplier;
+    return;
+  }
   mob.mechanicDamageMult =
     tuning.mechanicDamageMultiplierByMob?.[mob.templateId] ??
     tuning.damageMultiplierByMob?.[mob.templateId] ??

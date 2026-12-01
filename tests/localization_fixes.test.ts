@@ -1245,6 +1245,8 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/combat/trinkets.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/talents.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/xp.ts'), 'utf8'),
+    // The anti-boost kill XP notice (progression/anti_boost_xp.ts).
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/anti_boost_xp.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/mob/mob_swing.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/mob/lifecycle.ts'), 'utf8'),
     // M5 -> src/sim/mob/boss_mechanics.ts (the boss support kit: "calls for aid!",
@@ -1262,6 +1264,9 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/pet/pet_return.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/instances/dungeons.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/instances/heroic_vendor.ts'), 'utf8'),
+    // The "encounter in progress" door refusal (a released spirit held outside
+    // while a boss fight of its claim runs).
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/instances/encounter_lock.ts'), 'utf8'),
     // Overworld portal transitions (the Veiled Hollow cave). The live flavor
     // lines are data-routed (PortalDef enterText/leaveText, matched by the
     // sim_i18n EXACT map via log.veilEnter/log.veilLeave); scanning the module
@@ -1807,15 +1812,19 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
       'finder_advert.ts',
       'finder_applications.ts',
       'finder_guild.ts',
+      'finder_level_band.ts',
       'finder_listing_edit.ts',
       'finder_recruitment.ts',
       'map_objective_bots.ts',
       'map_objectives_hooks.ts',
       'map_objectives_run.ts',
       'party.ts',
+      'party_pings.ts',
       'pull_timer.ts',
       'queue_rewards.ts',
+      'raid_target_marks.ts',
       'ready_check.ts',
+      'shared_map_marks.ts',
       'trade.ts',
       'trade_offer_sources.ts',
       'yumi.ts',

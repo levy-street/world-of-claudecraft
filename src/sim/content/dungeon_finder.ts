@@ -11,6 +11,7 @@
 
 import { NYTHRAXIS_BONE_STORM_ENABLED } from '../nythraxis_bone_storm';
 import { type DungeonDifficulty, NYTHRAXIS_ADDS_ENABLED, type PlayerClass } from '../types';
+import { SMITH_HEART_PLAYABLE } from './smith_heart';
 import type { Role } from './talents';
 
 // Structured listing tags: the only "description" a premade listing carries.
@@ -121,6 +122,13 @@ export interface FinderActivity {
   // besides `dungeonId`, for a family that locks per boss room (the Ignivar
   // raid's Inner Crucible). The heroic key derives per id the same way.
   lockoutDungeonIds?: readonly string[];
+  // False for a row authored ahead of its content's launch (the Smith's
+  // Heart while SMITH_HEART_PLAYABLE is false): it stays in
+  // FINDER_ACTIVITY_CATALOGUE, so its encounters keep counting for the boss
+  // kill tally and the per-boss lockout, but it is left out of
+  // FINDER_ACTIVITIES, so no queue, listing, window or id lookup ever offers
+  // it; flipping the flag switches every one of them on. Absent means released.
+  released?: boolean;
 }
 
 const FIVE_MAN: FinderComposition = { tank: 1, healer: 1, dps: 3 };
@@ -409,7 +417,95 @@ const IGNIVAR_RAID_ENCOUNTERS_HEROIC: readonly FinderEncounter[] = [
   IGNIVAR_RAID_ENCOUNTERS[1],
 ];
 
-export const FINDER_ACTIVITIES: readonly FinderActivity[] = [
+// The Smith's Heart (docs/design/raid/smith_heart.md): ONE activity for the
+// whole raid (one dungeon id, one claim; its per-boss weekly saves already let
+// a group stop after any boss), the route in order: the Hammer Council (one
+// encounter of two bodies, keyed on Hrothmar like its per-boss lock and its
+// kill tally), the three guardians, then Ashgrand in the Heart. Each chip
+// names the live mechanic and its answer, as the Adventure Journal's page does
+// (src/ui/boss_journal/raids/smith_heart.ts).
+const SMITH_HEART_RAID_ENCOUNTERS: readonly FinderEncounter[] = [
+  {
+    mobId: 'heart_hammer_guardian',
+    otherBodyIds: ['heart_seam_singer'],
+    mechanics: [
+      'heart_mountains_wrath',
+      'heart_wake_the_stone',
+      'heart_mountains_rush',
+      'heart_hammers_weight',
+      'heart_song_of_the_seam',
+      'heart_grieving_fury',
+    ],
+  },
+  {
+    mobId: 'heart_breath_guardian',
+    mechanics: [
+      'heart_bellows_wind',
+      'heart_circle_of_calm',
+      'heart_indrawn_breath',
+      'heart_summit_roar',
+      'heart_bellows_blow',
+      'heart_islands_of_the_wind',
+      'heart_thunders_cradle',
+    ],
+  },
+  {
+    mobId: 'heart_quench_guardian',
+    mechanics: [
+      'heart_quenching_cold',
+      'heart_encased_in_rime',
+      'heart_groaning_ice',
+      'heart_living_rime',
+      'heart_tempering_strike',
+      'heart_crossing_blade',
+    ],
+  },
+  {
+    mobId: 'heart_heat_guardian',
+    mechanics: [
+      'heart_wheel_of_the_hearth',
+      'heart_basalt_fist',
+      'heart_cinder_grip',
+      'heart_overflows',
+      'heart_hearthseeds',
+      'heart_rolling_cinder',
+    ],
+  },
+  {
+    mobId: 'heart_masterless_strength',
+    final: true,
+    mechanics: [
+      'heart_four_quarters',
+      'heart_overload',
+      'heart_elemental_strike',
+      'heart_weight_of_the_anvil',
+      'heart_opposing_elements',
+      'heart_call_of_the_quarters',
+    ],
+  },
+];
+
+// Heroic adds Forge-Fury, the raid's hard enrage, to every boss, plus the
+// Heroic-only mechanics the journal marks `availability: 'heroic'` (the
+// Knotted Gale, Live Coal); its own array, so the normal preview never
+// carries them.
+const SMITH_HEART_HEROIC_EXTRAS: readonly (readonly string[])[] = [
+  [],
+  ['heart_knotted_gale'],
+  [],
+  ['heart_live_coal'],
+  [],
+];
+const SMITH_HEART_RAID_ENCOUNTERS_HEROIC: readonly FinderEncounter[] =
+  SMITH_HEART_RAID_ENCOUNTERS.map((e, i) => ({
+    ...e,
+    mechanics: [...e.mechanics, ...SMITH_HEART_HEROIC_EXTRAS[i], 'heart_forge_fury'],
+  }));
+
+/** Every authored activity, launched or not (see FinderActivity.released).
+ *  Only the boss kill tally reads this whole list; everything that offers an
+ *  activity to a player reads FINDER_ACTIVITIES. */
+export const FINDER_ACTIVITY_CATALOGUE: readonly FinderActivity[] = [
   {
     id: 'hollow_crypt_normal',
     dungeonId: 'hollow_crypt',
@@ -629,7 +725,45 @@ export const FINDER_ACTIVITIES: readonly FinderActivity[] = [
     lockout: 'weekly',
     lockoutDungeonIds: ['ignivar_inner_crucible'],
   },
+  {
+    // The Smith's Heart: its own overworld cleft is the door; open entry (no
+    // attunement, like the Crucible); every boss locks on its own on the weekly
+    // raid reset (raid_boss_lockout_id.ts), which the window reads per boss.
+    id: 'smith_heart_normal',
+    dungeonId: 'smith_heart',
+    difficulty: 'normal',
+    kind: 'raid',
+    minLevel: 20,
+    maxLevel: 20,
+    size: 10,
+    composition: TEN_RAID,
+    autoQueue: true,
+    entranceDungeonId: 'smith_heart',
+    encounters: SMITH_HEART_RAID_ENCOUNTERS,
+    lockout: 'weekly',
+    released: SMITH_HEART_PLAYABLE,
+  },
+  {
+    id: 'smith_heart_heroic',
+    dungeonId: 'smith_heart',
+    difficulty: 'heroic',
+    kind: 'raid',
+    minLevel: 20,
+    maxLevel: 20,
+    size: 10,
+    composition: TEN_RAID,
+    autoQueue: true,
+    entranceDungeonId: 'smith_heart',
+    encounters: SMITH_HEART_RAID_ENCOUNTERS_HEROIC,
+    lockout: 'weekly',
+    released: SMITH_HEART_PLAYABLE,
+  },
 ];
+
+/** The activities the finder offers: every released row of the catalogue. */
+export const FINDER_ACTIVITIES: readonly FinderActivity[] = FINDER_ACTIVITY_CATALOGUE.filter(
+  (a) => a.released !== false,
+);
 
 /** Every placed body of an encounter: the boss itself, then its further ones. */
 export function finderEncounterBodyIds(encounter: FinderEncounter): readonly string[] {

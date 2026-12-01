@@ -5,15 +5,17 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FINDER_ACTIVITIES } from '../src/sim/content/dungeon_finder';
+import { FINDER_ACTIVITIES, FINDER_ACTIVITY_CATALOGUE } from '../src/sim/content/dungeon_finder';
 import { HEROIC_BOSS_LOOT } from '../src/sim/content/heroic_loot';
 import { ITEMS, MOBS, zoneAt } from '../src/sim/data';
 import {
+  bossSavesFor,
   buildDungeonFinderView,
   buildFinderProposalPopupView,
   type DungeonFinderViewInput,
   FINDER_PORTRAIT_DIR,
   finderLootItemIds,
+  lockoutMinutesFor,
 } from '../src/ui/dungeon_finder_view';
 import type { DungeonFinderInfo, DungeonFinderListingView } from '../src/world_api';
 
@@ -404,6 +406,46 @@ describe('dungeon finder view core', () => {
       ),
     );
     expect(varkhulOnly.detail?.lockedMinutes).toBe(2 * 24 * 60);
+  });
+
+  it("reads the Smith's Heart's per-boss saves: a count until every boss is saved", () => {
+    const row = (difficulty: 'normal' | 'heroic') => {
+      const a = FINDER_ACTIVITY_CATALOGUE.find(
+        (x) => x.dungeonId === 'smith_heart' && x.difficulty === difficulty,
+      );
+      if (!a) throw new Error('no Heart row');
+      return a;
+    };
+    const normal = row('normal');
+    const heroic = row('heroic');
+    const lock = (boss: string, ms: number, tier = '') => ({
+      id: `smith_heart:${boss}${tier}`,
+      msRemaining: ms,
+    });
+    // Nothing saved: no lock, no count.
+    expect(bossSavesFor(normal, [])).toEqual({ saved: 0, total: 5, ms: 0 });
+    expect(lockoutMinutesFor(normal, [])).toBe(0);
+    // Two bosses saved on Normal: the count, still no lock (the run pays the rest).
+    const two = [
+      lock('heart_hammer_guardian', 3 * 86_400_000),
+      lock('heart_breath_guardian', 86_400_000),
+      // Heroic saves and room-style ids never count toward Normal.
+      lock('heart_quench_guardian', 86_400_000, ':heroic'),
+      { id: 'smith_heart', msRemaining: 86_400_000 },
+      { id: 'smith_heart:heroic', msRemaining: 86_400_000 },
+    ];
+    expect(bossSavesFor(normal, two)).toEqual({ saved: 2, total: 5, ms: 3 * 86_400_000 });
+    expect(lockoutMinutesFor(normal, two)).toBe(0);
+    expect(bossSavesFor(heroic, two)?.saved).toBe(1);
+    // The council locks under Hrothmar only: Velmira's id is no lock.
+    expect(bossSavesFor(normal, [lock('heart_seam_singer', 60_000)])?.saved).toBe(0);
+    // Every boss saved: the longest lock reads as a whole-raid lock.
+    const all = normal.encounters.map((e, i) => lock(e.mobId, (i + 1) * 60_000));
+    expect(bossSavesFor(normal, all)).toEqual({ saved: 5, total: 5, ms: 5 * 60_000 });
+    expect(lockoutMinutesFor(normal, all)).toBe(5);
+    expect(lockoutMinutesFor(heroic, all)).toBe(0);
+    // Every other activity reads no per-boss saves.
+    for (const a of FINDER_ACTIVITIES) expect(bossSavesFor(a, all), a.id).toBeNull();
   });
 
   it('surfaces my lockout on the matching difficulty only (minute granularity)', () => {

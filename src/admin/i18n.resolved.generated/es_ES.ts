@@ -917,6 +917,7 @@ export const es_ES: AdminTranslations = {
   "dungeon.drowned_temple": "El Templo Ahogado",
   "dungeon.nythraxis_crypt": "Cripta abandonada",
   "dungeon.nythraxis_boss_arena": "Arena de banda de Nythraxis",
+  "dungeon.smith_heart": "The Smith's Heart",
   "delve.collapsed_reliquary": "El Relicario Hundido",
   "poi.eastbrook_vale.0": "Eastbrook",
   "poi.eastbrook_vale.1": "Sendero del Lobo",

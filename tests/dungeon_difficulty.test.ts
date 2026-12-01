@@ -53,6 +53,8 @@ describe('heroic tuning data contract', () => {
       'ignivar_molten_assembly',
       'ignivar_raid_arena',
       'nythraxis_boss_arena',
+      // Heroic-claimable with no generic record (SELF_TUNED_HEROIC_DUNGEON_IDS).
+      'smith_heart',
       'sunken_bastion',
       'wildheart_basin',
     ]);

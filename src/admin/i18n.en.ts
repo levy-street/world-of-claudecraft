@@ -967,6 +967,7 @@ export const en = {
   'dungeon.drowned_temple': 'The Drowned Temple',
   'dungeon.nythraxis_crypt': 'Abandoned Crypt',
   'dungeon.nythraxis_boss_arena': 'Nythraxis Raid Arena',
+  'dungeon.smith_heart': "The Smith's Heart",
   'delve.collapsed_reliquary': 'The Collapsed Reliquary',
   'poi.eastbrook_vale.0': 'Eastbrook',
   'poi.eastbrook_vale.1': 'Wolf Run',

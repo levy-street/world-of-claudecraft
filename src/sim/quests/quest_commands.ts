@@ -184,17 +184,24 @@ function questNpcFor(
   questId: string,
   role: 'giver' | 'turnIn',
   p: Entity,
-): { npc: Entity | null; tooFar: boolean } {
+): { npc: Entity | null; tooFar: boolean; held: boolean } {
   const quest = QUESTS[questId];
   const templateIds = role === 'giver' ? [quest.giverNpcId] : questTurnInNpcIds(quest);
   let sawNpc = false;
+  let held = false;
   for (const e of ctx.entities.values()) {
     if (!ctx.isQuestInteractionEntity(e) || !templateIds.includes(e.templateId)) continue;
     if (role === 'giver' && e.kind !== 'npc') continue;
+    const near = dist2d(p.pos, e.pos) <= INTERACT_RANGE + 2;
+    // A giver whose offers are held (quest_offer_hold.ts) offers nothing yet.
+    if (role === 'giver' && e.questsHeld) {
+      if (near) held = true;
+      continue;
+    }
     sawNpc = true;
-    if (dist2d(p.pos, e.pos) <= INTERACT_RANGE + 2) return { npc: e, tooFar: false };
+    if (near) return { npc: e, tooFar: false, held: false };
   }
-  return { npc: null, tooFar: sawNpc };
+  return { npc: null, tooFar: sawNpc && !held, held };
 }
 
 // Shared accept core for the NPC, linked-share, AND /dev completer paths. Records
@@ -282,7 +289,14 @@ export function acceptQuest(
   }
   const nearby = questNpcFor(ctx, questId, 'giver', p);
   if (!nearby.npc) {
-    ctx.error(meta.entityId, nearby.tooFar ? 'Too far away.' : 'That quest giver is not nearby.');
+    ctx.error(
+      meta.entityId,
+      nearby.held
+        ? 'That quest is not available.'
+        : nearby.tooFar
+          ? 'Too far away.'
+          : 'That quest giver is not nearby.',
+    );
     return;
   }
   finalizeQuestAccept(ctx, questId, quest, meta, selection);

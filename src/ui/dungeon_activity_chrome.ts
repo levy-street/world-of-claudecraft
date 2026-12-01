@@ -5,7 +5,7 @@ import type { FinderQueuePanelView } from './dungeon_finder_view';
 import { dungeonDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { expeditionImageUrl } from './hud/expeditions/expedition_art';
-import { t } from './i18n';
+import { formatNumber, t } from './i18n';
 import { svgIcon } from './ui_icons';
 
 interface ActivityOption {
@@ -14,6 +14,20 @@ interface ActivityOption {
   difficulty: DungeonDifficulty;
   checked: boolean;
   disabled: boolean;
+  // A level-locked variant names the levels it needs under its difficulty
+  // (already localized: activityLevelsLabel).
+  levelNote?: string;
+}
+
+function level(value: number): string {
+  return formatNumber(value, { maximumFractionDigits: 0, useGrouping: false });
+}
+
+/** "Level 20" or "Levels 16 to 18": the caption on a level-locked variant. */
+export function activityLevelsLabel(min: number, max: number): string {
+  return min === max
+    ? t('hudChrome.finder.levelOne', { level: level(min) })
+    : t('hudChrome.finder.levels', { min: level(min), max: level(max) });
 }
 
 /** Group only the supplied variants; activity IDs still own all selection semantics. */
@@ -34,11 +48,16 @@ export function groupedActivityOptionsHtml(
         .sort((a, b) => Number(a.difficulty === 'heroic') - Number(b.difficulty === 'heroic'))
         .map((option, variantIndex) => {
           const labelId = `${nameId}-difficulty-${variantIndex}`;
+          const levelId = `${labelId}-level`;
           const attribute = mode === 'queue' ? 'data-opt' : 'data-createopt';
-          return `<button type="button" class="df-difficulty ui-btn${option.checked ? ' active' : ''}" ${attribute}="${esc(option.id)}" data-difficulty="${option.difficulty}" role="${mode === 'queue' ? 'checkbox' : 'radio'}" aria-checked="${option.checked}" aria-labelledby="${nameId} ${labelId}"${option.disabled ? ' disabled' : ''}><span id="${labelId}">${esc(t(option.difficulty === 'heroic' ? 'hudChrome.finder.heroic' : 'hudChrome.finder.normal'))}</span></button>`;
+          const note = option.levelNote
+            ? `<span class="df-difficulty-level" id="${levelId}">${esc(option.levelNote)}</span>`
+            : '';
+          return `<button type="button" class="df-difficulty ui-btn${option.checked ? ' active' : ''}${note ? ' df-difficulty--locked' : ''}" ${attribute}="${esc(option.id)}" data-difficulty="${option.difficulty}" role="${mode === 'queue' ? 'checkbox' : 'radio'}" aria-checked="${option.checked}" aria-labelledby="${nameId} ${labelId}${note ? ` ${levelId}` : ''}"${option.disabled ? ' disabled' : ''}><span id="${labelId}">${esc(t(option.difficulty === 'heroic' ? 'hudChrome.finder.heroic' : 'hudChrome.finder.normal'))}</span>${note}</button>`;
         })
         .join('');
-      return `<div class="df-activity-group ui-card ui-card-tile" data-dungeon="${esc(dungeonId)}"><div class="df-activity-art"><img src="${esc(mode === 'create' ? activitySceneUrl(dungeonId) : expeditionImageUrl(dungeonId))}" width="768" height="384" loading="lazy" decoding="async" alt=""></div><div class="df-activity-copy"><div class="df-activity-name" id="${nameId}">${esc(dungeonDisplayName(dungeonId))}</div><div class="df-difficulties">${buttons}</div></div></div>`;
+      const locked = variants.every((option) => option.levelNote);
+      return `<div class="df-activity-group ui-card ui-card-tile${locked ? ' df-activity-group--locked' : ''}" data-dungeon="${esc(dungeonId)}"><div class="df-activity-art"><img src="${esc(mode === 'create' ? activitySceneUrl(dungeonId) : expeditionImageUrl(dungeonId))}" width="768" height="384" loading="lazy" decoding="async" alt=""></div><div class="df-activity-copy"><div class="df-activity-name" id="${nameId}">${esc(dungeonDisplayName(dungeonId))}</div><div class="df-difficulties">${buttons}</div></div></div>`;
     })
     .join('');
 }
@@ -60,7 +79,14 @@ export function quickMatchHtml(q: FinderQueuePanelView): string {
       ? `<div class="df-note">${esc(t('hudChrome.finder.leaderNote'))}</div>`
       : '';
   const options = groupedActivityOptionsHtml(
-    q.options.map((option) => ({ ...option, disabled: !option.eligible || q.queued })),
+    q.options.map((option) => ({
+      ...option,
+      disabled: !option.eligible || q.queued,
+      levelNote:
+        option.blocked === 'level'
+          ? activityLevelsLabel(option.minLevel, option.maxLevel)
+          : undefined,
+    })),
     'queue',
   );
   const status = q.queued
