@@ -19,6 +19,10 @@ import {
   withPerfectingBonus,
 } from '../src/sim/professions/perfecting_bonus';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
+import { type TranslationKey, t } from '../src/ui/i18n';
+import { itemCombatTooltipLines } from '../src/ui/item_combat_tooltip_view';
+import { itemNumber, itemStatName } from '../src/ui/item_instance_tooltip';
+import { statNameKey } from '../src/ui/stat_tooltip_view';
 import { runCraft } from './helpers/enchant_family_cast';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
@@ -209,6 +213,37 @@ describe('a Perfected collection piece reads as the whole item six levels higher
     expect(itemInstanceLevel(boots, { perfecting: 3 })).toBe(35);
   });
 
+  it('shows every Perfected line exactly once in the item tooltip', () => {
+    const bonus = perfectedBonusStats(chest, { level: 29 })!;
+    const perfected = {
+      perfected: true as const,
+      perfectingBonus: bonus,
+      rolled: { stats: { ...bonus } as Record<string, number> },
+    };
+    const line = (value: number, stat: string) =>
+      t('itemUi.tooltip.stat', { value: itemNumber(value), stat: itemStatName(stat) });
+    const html = itemCombatTooltipLines(chest, perfected);
+    // The derived armor folds into the base armor line, never a second line.
+    expect(html).toContain(t('itemUi.tooltip.armorStat', { value: itemNumber(380 + 61) }));
+    expect(html).not.toContain(t('itemUi.tooltip.armorStat', { value: itemNumber(380) }));
+    // The frozen primary record renders once as the copy's own bonus lines.
+    expect(html).toContain(line(2, 'str'));
+    expect(html).toContain(line(17, 'str'));
+    expect(html).not.toContain(line(19, 'str'));
+    // Ratings read at the raised level (60 + 10 crit, 25 + 4 haste).
+    const rating = (value: number, stat: 'critRating' | 'hasteRating') =>
+      t('itemUi.tooltip.stat', {
+        value: itemNumber(value),
+        stat: t(statNameKey(stat) as TranslationKey),
+      });
+    expect(html).toContain(rating(70, 'critRating'));
+    expect(html).toContain(rating(29, 'hasteRating'));
+    expect(html).not.toContain(rating(60, 'critRating'));
+    expect(itemCombatTooltipLines(chest, { ...perfected, perfected: undefined })).toContain(
+      t('itemUi.tooltip.armorStat', { value: itemNumber(380) }),
+    );
+  });
+
   it('feeds the live recalc: wearing the Perfected chest raises armor and ratings', () => {
     const sim = new Sim({
       seed: 86,
@@ -231,7 +266,8 @@ describe('a Perfected collection piece reads as the whole item six levels higher
         rolled: { stats: { ...bonus } as Record<string, number> },
       },
     });
-    expect(e.stats.armor).toBeGreaterThanOrEqual(armorBefore + 61);
+    // Exact: Strength derives no armor, so a double count would read 122.
+    expect(e.stats.armor - armorBefore).toBe(61);
     expect(e.critRating - critBefore).toBe(10);
     expect(e.hasteRating - hasteBefore).toBe(4);
   });
