@@ -89,7 +89,10 @@ export interface CharacterState extends ReferralRewardState {
   copper: number;
   hp: number;
   resource: number;
-  pos: { x: number; z: number };
+  // `y` is written ONLY when the body stood on an authored deck above the
+  // terrain (saved_deck_floor.ts): an ordinary ground save stays x/z only and
+  // loads byte-identically.
+  pos: { x: number; z: number; y?: number };
   facing: number;
   equipment: PlayerEquipment;
   // Per-slot ItemInstancePayload for whichever equipped piece carries one (an

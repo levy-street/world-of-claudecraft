@@ -819,6 +819,7 @@ import {
 } from './rift/runs';
 import { riftSaveCorpsePos, riftSavePlacement } from './rift/save_position';
 import type { RiftEvent, RiftInstance } from './rift/types';
+import { rejoinSavedPos, savePosition } from './saved_deck_floor';
 import { updateSpiritRunTriggers } from './spirit_run_triggers';
 import * as weeklyQuestMod from './weekly_quests';
 import * as questActivity from './world_quest_activity';
@@ -2729,16 +2730,11 @@ export class Sim {
     // shared rule in saved_pos_exit.ts, which the character list reads too so
     // the roster's zone label matches where the character actually lands).
     const savedExit = resolveSavedPosExit(savedState?.pos);
-    let savedPos = savedExit.pos;
-    if (savedPos && !savedExit.instanceExit) {
-      // Authored towns can grow across release boundaries. A living character
-      // saved on what used to be open overworld ground must not resume trapped
-      // inside a newly added solid prop. Preserve valid shoreline and swimming
-      // saves: migration is collision-only and uses the real player body radius,
-      // while instance/delve exits above retain their established behavior.
-      savedPos = this.findSafePos(savedPos.x, savedPos.z, -Infinity, PLAYER_BODY_RADIUS);
-    }
+    // Open-world saves migrate out of any prop grown over them unless the body
+    // fits STANDING on its floor there (saved_deck_floor.ts).
+    const savedPos = rejoinSavedPos(this, savedExit, savedState?.pos?.y);
     const startPos = playerStartPos(this.ctx, savedPos, this.worldContent, this.spawnSlots);
+    if (savedPos?.y !== undefined) startPos.y = savedPos.y;
     const savedArena1v1: ArenaStanding = {
       rating: savedState?.arena1v1Rating ?? savedState?.arenaRating ?? arenaMod.ARENA_BASE_RATING,
       wins: savedState?.arena1v1Wins ?? savedState?.arenaWins ?? 0,
@@ -3882,7 +3878,7 @@ export class Sim {
         e.resource,
         e.savedMana,
       ),
-      pos: riftExit?.pos ?? gatesMod.ferrySavePosition(e), // never the sea: a ride saves the destination pier
+      pos: savePosition(this.cfg.seed, e, riftExit?.pos), // never the sea: a ride saves the destination pier
       facing: riftExit?.facing ?? e.facing,
       // Death state: a released spirit resumes its corpse run on relog, and a
       // dead-but-unreleased corpse auto-releases on load (see addPlayer).
