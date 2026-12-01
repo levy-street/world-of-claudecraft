@@ -2285,7 +2285,7 @@ export class GameServer {
       presenceSubject: (id) => this.sessionByCharacterId(id),
       locationOf: (id) => {
         const s = this.sessionByCharacterId(id);
-        return s ? this.presenceOf(s) : null;
+        return s && !s.left ? this.presenceOf(s) : null;
       },
       deliver: (id, events) => {
         const s = this.sessionByCharacterId(id);
