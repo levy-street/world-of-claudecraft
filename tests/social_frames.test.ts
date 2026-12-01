@@ -493,3 +493,69 @@ describe('socialpos carries the live active title (Book of Deeds)', () => {
     expect(lastSocialPos(watcherFc.sent)).not.toBeNull();
   });
 });
+
+describe('a departing session reads offline to friends and guildmates', () => {
+  // leave() flips session.left at once but keeps the session in the
+  // by-character map until its leave save resolves. Every presence read must
+  // honour `left` the way isOnline() does: otherwise the logout push renders
+  // the leaver online, and the 1 Hz socialpos (which the client folds in as
+  // online=true) re-marks them online after the "has gone offline" notice.
+  function lastSocialPos(sent: any[]): any {
+    for (let i = sent.length - 1; i >= 0; i--) {
+      if (sent[i].t === 'socialpos') return sent[i];
+    }
+    return null;
+  }
+
+  it('socialpos omits a tracked friend whose teardown has begun', () => {
+    const server = new GameServer();
+    const watcherFc = fakeWs();
+    const watcher = joinServer(server, watcherFc, 1, 'Watcher');
+    const leaver = joinServer(server, fakeWs(), 2, 'Leaver');
+    watcher.socialTrackedIds = [leaver.characterId];
+
+    (server as any).broadcastSocialPositions();
+    expect(lastSocialPos(watcherFc.sent)?.list.map((r: any) => r.id)).toEqual([leaver.characterId]);
+
+    watcherFc.sent.length = 0;
+    leaver.left = true; // leave() in flight: still mapped, save not yet resolved
+    (server as any).broadcastSocialPositions();
+    expect(lastSocialPos(watcherFc.sent)).toBeNull();
+  });
+
+  it('the roster presence read (locationOf) reports no location once teardown has begun', () => {
+    const server = new GameServer();
+    joinServer(server, fakeWs(), 1, 'Watcher');
+    const leaver = joinServer(server, fakeWs(), 2, 'Leaver');
+    const tx = (server as any).social.tx;
+
+    expect(tx.isOnline(leaver.characterId)).toBe(true);
+    expect(tx.locationOf(leaver.characterId)).not.toBeNull();
+
+    leaver.left = true;
+    // isOnline already says offline; the roster dot must agree with it.
+    expect(tx.isOnline(leaver.characterId)).toBe(false);
+    expect(tx.locationOf(leaver.characterId)).toBeNull();
+  });
+
+  it('the real leave() reads offline on both paths while its save is still pending', () => {
+    // Pins the ordering inside leave(): `left` must flip before the save await,
+    // so a slow save can never hold a leaver online for friends.
+    const server = new GameServer();
+    const watcherFc = fakeWs();
+    const watcher = joinServer(server, watcherFc, 1, 'Watcher');
+    const leaver = joinServer(server, fakeWs(), 2, 'Leaver');
+    watcher.socialTrackedIds = [leaver.characterId];
+    (server as any).saveCharacterOnLeave = () => new Promise<void>(() => {});
+    const tx = (server as any).social.tx;
+
+    void server.leave(leaver, 'test');
+    expect((server as any).sessionByCharacterId(leaver.characterId)).toBe(leaver);
+
+    watcherFc.sent.length = 0;
+    (server as any).broadcastSocialPositions();
+    expect(lastSocialPos(watcherFc.sent)).toBeNull();
+    expect(tx.isOnline(leaver.characterId)).toBe(false);
+    expect(tx.locationOf(leaver.characterId)).toBeNull();
+  });
+});
