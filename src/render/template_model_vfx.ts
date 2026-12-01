@@ -9,8 +9,8 @@ import { attachIgnivarModelVfx } from './ignivar_model_vfx';
 import { BREATH_GUARDIAN } from './smith_heart_fx/breath_body_core';
 import { attachBreathBodySockets } from './smith_heart_fx/breath_body_sockets';
 import { attachCouncilBodySockets, councilSocketRole } from './smith_heart_fx/council_body_sockets';
-import { attachFinalBodySockets } from './smith_heart_fx/final_body_sockets';
 import { attachFinalBodyRoot } from './smith_heart_fx/final_body_root';
+import { attachFinalBodySockets } from './smith_heart_fx/final_body_sockets';
 import { FINAL_BOSS } from './smith_heart_fx/final_fx_core';
 import { HEAT_GUARDIAN } from './smith_heart_fx/heat_body_core';
 import { attachHeatBodySockets } from './smith_heart_fx/heat_body_sockets';
@@ -42,8 +42,7 @@ export function attachTemplateModelVfx(
   else if (templateId === FINAL_BOSS) {
     attachFinalBodySockets(root);
     attachFinalBodyRoot(root);
-  }
-  else {
+  } else {
     // The Hammer Council's death sockets (read by smith_heart_fx/council_death_fx.ts).
     const role = councilSocketRole(templateId);
     if (role) attachCouncilBodySockets(role, root);
