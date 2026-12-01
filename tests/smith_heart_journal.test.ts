@@ -14,6 +14,7 @@ import {
   COUNCIL_SEAM_SINGER,
   COUNCIL_TUNING,
 } from '../src/sim/encounters/smith_heart/council_ids';
+import { DODGE_HEROIC, dodgeTierRange } from '../src/sim/encounters/smith_heart/dodge_tiers';
 import { FINAL_BOSS, FINAL_DIFFICULTY } from '../src/sim/encounters/smith_heart/final_ids';
 import {
   HARD_ENRAGE_SECONDS,
@@ -379,6 +380,60 @@ describe("the Smith's Heart journal's numbers are the live tuning", () => {
       min: tierValue(bLo, 1),
       max: tierValue(bHi, 1),
     });
+  });
+
+  it("shows the Council's, the Breath's and the Quench's dodgeable hits as they land", () => {
+    const strike = (() => {
+      const [lo, hi] = dodgeTierRange(DODGE_HEROIC, 'strike') ?? [0, 0];
+      return { min: tierValue(lo, 1), max: tierValue(hi, 1) };
+    })();
+    const burn = (tick: number) => {
+      const [lo, hi] = dodgeTierRange(DODGE_HEROIC, 'burn', tick) ?? [0, 0];
+      return { min: tierValue(lo, 1), max: tierValue(hi, 1) };
+    };
+    expect(strike).toEqual({ min: 1154, max: 1226 });
+    const v = (mob: string, id: string, tier: JournalDifficulty) => mechanic(mob, tier, id).values;
+    const C = COUNCIL_GUARDIAN;
+    // Normal: byte for byte the numbers it always showed.
+    expect(v(C, 'mountains-rush', 'normal')).toMatchObject({ min: 552, max: 644 });
+    expect(v(C, 'wake-the-stone', 'normal')).toMatchObject({ min: 138, max: 173 });
+    expect(v(C, 'resonance', 'normal')).toMatchObject({ min: 173, max: 207 });
+    expect(v(C, 'mountains-wrath', 'normal')?.share).toBe(COUNCIL_DIFFICULTY.normal.crowdShare);
+    // Heroic: the dodge row's strike or its burn for one tick.
+    expect(v(C, 'mountains-rush', 'heroic')).toMatchObject(strike);
+    expect(v(C, 'wake-the-stone', 'heroic')).toMatchObject(strike);
+    expect(v(C, 'resonance', 'heroic')).toMatchObject(burn(COUNCIL_TUNING.resonanceEvery));
+    expect(v(C, 'restless-stone', 'heroic')).toMatchObject(burn(1));
+    // Narrow Shelter's share of the blast: Heroic's strike against its Wrath.
+    expect(v(C, 'mountains-wrath', 'heroic')?.share).toBeCloseTo(1190 / 3780, 6);
+    const B = BREATH_GUARDIAN;
+    expect(v(B, 'sky-strike', 'normal')).toMatchObject({ min: 368, max: 437 });
+    expect(v(B, 'storm-breaks', 'normal')).toMatchObject({ min: 368, max: 437 });
+    expect(v(B, 'indrawn-breath', 'normal')).toMatchObject({ min: 103, max: 126 });
+    expect(v(B, 'drawn-lightning', 'normal')).toMatchObject({
+      min: 322,
+      max: 368,
+      cMin: 69,
+      cMax: 86,
+    });
+    expect(v(B, 'leaping-bolt', 'normal')).toMatchObject({ min: 276, max: 322 });
+    expect(v(B, 'sky-strike', 'heroic')).toMatchObject(strike);
+    expect(v(B, 'storm-breaks', 'heroic')).toMatchObject(strike);
+    expect(v(B, 'loose-gales', 'heroic')).toMatchObject(strike);
+    expect(v(B, 'indrawn-breath', 'heroic')).toMatchObject(burn(0.5));
+    expect(v(B, 'drawn-lightning', 'heroic')).toMatchObject({
+      ...strike,
+      cMin: burn(1).min,
+      cMax: burn(1).max,
+    });
+    // The Leaping Bolt's line names its first target's hit: the tuned range.
+    expect(v(B, 'leaping-bolt', 'heroic')).toMatchObject({ min: 375, max: 438 });
+    const Q = QUENCH_GUARDIAN;
+    expect(v(Q, 'crossing-blade', 'normal')).toMatchObject({ min: 525, max: 613 });
+    expect(v(Q, 'quenching-breath', 'normal')).toMatchObject({ min: 420, max: 490 });
+    expect(v(Q, 'crossing-blade', 'heroic')).toMatchObject(strike);
+    // Its one range: the tank's least to anyone else's most.
+    expect(v(Q, 'quenching-breath', 'heroic')).toMatchObject({ min: 420, max: strike.max });
   });
 
   it("resolves the final boss's Weight of the Anvil at the punishment factor", () => {

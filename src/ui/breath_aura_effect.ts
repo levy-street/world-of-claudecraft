@@ -26,7 +26,7 @@ import {
   WIND_PULL_AURA,
 } from '../sim/wind_drift';
 import type { AuraEffectDescriptor, AuraEffectInput } from './aura_effect';
-import { tierRange, tierValue } from './heart_tier_damage';
+import { dodgeTierValues, heroicThroughMythic, tierRange, tierValue } from './heart_tier_damage';
 
 const KEY = 'hudChrome.auraEffect.breathGuardian';
 
@@ -35,8 +35,24 @@ const pct = (frac: number): number => Math.round(Math.abs(frac) * 100);
 const KNOT_WALK = BREATH_KNOT.mythic.walkMult;
 /** Normal's damage factor (x1.15 since the parse-calibrated pass of 2026-11-16). */
 const NM = BREATH_DIFFICULTY.normal.damageMult;
-/** Heroic's damage factor; Mythic shares it (pinned), so one range names both. */
+/** Heroic's damage factor; Mythic shares it (pinned), so one range names both
+ *  wherever no dodge row applies. */
 const HM = BREATH_DIFFICULTY.heroic.damageMult;
+/** Heroic's and Mythic's rows: their dodgeable mechanics land each tier's
+ *  dodge row (breath_ids.ts `dodge`), so each tier names its own range. */
+const H = BREATH_DIFFICULTY.heroic;
+const M = BREATH_DIFFICULTY.mythic;
+/** A dodgeable strike's Heroic and Mythic ranges under `<h>`/`<m>`, as the
+ *  fight rolls them. */
+const strikeTiers = (min: number, max: number, h = 'heroic', m = 'mythic') => ({
+  ...dodgeTierValues(h, H.dodge, 'strike', min, max, H.damageMult),
+  ...dodgeTierValues(m, M.dodge, 'strike', min, max, M.damageMult),
+});
+/** A dodgeable burn's Heroic and Mythic ranges for one tick of `tick` sec. */
+const burnTiers = (min: number, max: number, tick: number, h = 'heroic', m = 'mythic') => ({
+  ...dodgeTierValues(h, H.dodge, 'burn', min, max, H.damageMult, tick),
+  ...dodgeTierValues(m, M.dodge, 'burn', min, max, M.damageMult, tick),
+});
 /** The Cradle's discharge rides the lethal-punishment factor (breath_cradle.ts). */
 const NP = BREATH_DIFFICULTY.normal.punishMult;
 const HP = BREATH_DIFFICULTY.heroic.punishMult;
@@ -93,7 +109,7 @@ export function breathAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           heroicThrow: BREATH_DIFFICULTY.heroic.gustThrow,
           gustSpeed: BREATH_DIFFICULTY.normal.roarGustSpeed,
           heroicGustSpeed: BREATH_DIFFICULTY.heroic.roarGustSpeed,
-          ...tierRange('heroic', T.vortexMin, T.vortexMax, HM),
+          ...heroicThroughMythic(burnTiers(T.vortexMin, T.vortexMax, T.vortexTick)),
           ...tierRange('heroicGust', T.gustMin, T.gustMax, HM),
         },
       };
@@ -103,7 +119,7 @@ export function breathAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
         nums: {
           min: tierValue(T.pinMin, NM),
           max: tierValue(T.pinMax, NM),
-          ...tierRange('heroic', T.pinMin, T.pinMax, HM),
+          ...heroicThroughMythic(burnTiers(T.pinMin, T.pinMax, T.pinTick)),
         },
       };
     case BREATH_AURAS.portalA:
@@ -142,7 +158,7 @@ export function breathAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           min: tierValue(T.strikeMin, NM),
           max: tierValue(T.strikeMax, NM),
           radius: T.strikeR,
-          ...tierRange('heroic', T.strikeMin, T.strikeMax, HM),
+          ...heroicThroughMythic(strikeTiers(T.strikeMin, T.strikeMax)),
         },
       };
     case BREATH_AURAS.drawn:
@@ -157,8 +173,12 @@ export function breathAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           cmin: tierValue(T.chargedMin, NM),
           cmax: tierValue(T.chargedMax, NM),
           charged: T.chargedSeconds,
-          ...tierRange('heroic', T.drawnMin, T.drawnMax, HM),
-          ...tierRange('heroicC', T.chargedMin, T.chargedMax, HM),
+          ...heroicThroughMythic(strikeTiers(T.drawnMin, T.drawnMax)),
+          ...heroicThroughMythic(
+            burnTiers(T.chargedMin, T.chargedMax, T.chargedTick, 'heroicC', 'mythicC'),
+            'heroicC',
+            'mythicC',
+          ),
         },
       };
     case BREATH_AURAS.cradled:

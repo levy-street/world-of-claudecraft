@@ -20,7 +20,7 @@ import {
   HEAT_TUNING as T,
 } from '../sim/encounters/smith_heart/heat_ids';
 import type { AuraEffectDescriptor, AuraEffectInput } from './aura_effect';
-import { tierRange, tierValue } from './heart_tier_damage';
+import { heroicThroughMythic, tierRange, tierValue } from './heart_tier_damage';
 
 const KEY = 'hudChrome.auraEffect.heatGuardian';
 
@@ -30,15 +30,31 @@ const NM = HEAT_DIFFICULTY.normal.damageMult;
 /** Heroic's extra damage over Normal's, as a percent. */
 const HEROIC_PCT = pct(HEAT_DIFFICULTY.heroic.damageMult / NM - 1);
 
-/** Heroic's range of a dodgeable mechanic under `heroicMin/Max`, as the
+/** A tier's range of a dodgeable mechanic under `<tier>Min/Max`, as the
  *  fight rolls it: its dodge row (heat_ids.ts dodgeRange, a burn's for one
- *  tick of `tick` seconds) or, with none, the tuned range times its factor.
- *  The trails' line still names Heroic's for Mythic too (Mythic's dodge row
- *  is harder; its own range needs a reword with every locale's fill). */
+ *  tick of `tick` seconds) or, with none, the tuned range times its factor. */
+function tierDodge(
+  tier: 'heroic' | 'mythic',
+  min: number,
+  max: number,
+  tick?: number,
+): Record<string, number> {
+  const R = HEAT_DIFFICULTY[tier];
+  const r = tick === undefined ? dodgeRange(R, 'strike') : dodgeRange(R, 'burn', tick);
+  return r ? tierRange(tier, r[0], r[1], 1) : tierRange(tier, min, max, R.damageMult);
+}
+
+/** Heroic's range of a dodgeable mechanic under `heroicMin/Max`. */
 function heroicDodge(min: number, max: number, tick?: number): Record<string, number> {
-  const H = HEAT_DIFFICULTY.heroic;
-  const r = tick === undefined ? dodgeRange(H, 'strike') : dodgeRange(H, 'burn', tick);
-  return r ? tierRange('heroic', r[0], r[1], 1) : tierRange('heroic', min, max, H.damageMult);
+  return tierDodge('heroic', min, max, tick);
+}
+
+/** The Cinder Trails' Heroic and Mythic burns (one tick of trailTick). */
+function trailTiers(): Record<string, number> {
+  return {
+    ...tierDodge('heroic', T.trailMin, T.trailMax, T.trailTick),
+    ...tierDodge('mythic', T.trailMin, T.trailMax, T.trailTick),
+  };
 }
 
 /** The guardian's state aura's line: its stage, else its phase. */
@@ -101,7 +117,7 @@ export function heatAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescript
           trail: T.trailSeconds,
           min: T.trailMin,
           max: T.trailMax,
-          ...heroicDodge(T.trailMin, T.trailMax, T.trailTick),
+          ...heroicThroughMythic(trailTiers()),
           heal: pct(T.trailHealPct),
         },
       };
@@ -113,7 +129,7 @@ export function heatAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescript
           life: T.trailLife,
           min: T.trailMin,
           max: T.trailMax,
-          ...heroicDodge(T.trailMin, T.trailMax, T.trailTick),
+          ...heroicThroughMythic(trailTiers()),
           heal: pct(T.trailHealPct),
         },
       };

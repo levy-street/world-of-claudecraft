@@ -16,16 +16,29 @@ import {
   COUNCIL_DIFFICULTY,
   COUNCIL_TUNING as T,
 } from '../sim/encounters/smith_heart/council_ids';
+import { dodgeTierMid } from '../sim/encounters/smith_heart/dodge_tiers';
 import type { AuraEffectDescriptor, AuraEffectInput } from './aura_effect';
-import { tierRange, tierValue } from './heart_tier_damage';
+import { dodgeTierValues, heroicThroughMythic, tierRange, tierValue } from './heart_tier_damage';
 
 const KEY = 'hudChrome.auraEffect.council';
 
 const pct = (frac: number): number => Math.round(Math.abs(frac) * 100);
 /** Normal's damage factor (x1.15 since the parse-calibrated pass of 2026-11-16). */
 const NM = COUNCIL_DIFFICULTY.normal.damageMult;
-/** Heroic's damage factor; Mythic shares it (pinned), so one range names both. */
-const HM = COUNCIL_DIFFICULTY.heroic.damageMult;
+/** Heroic's and Mythic's rows: their dodgeable mechanics land each tier's
+ *  dodge row (council_ids.ts `dodge`), so each tier names its own range. */
+const H = COUNCIL_DIFFICULTY.heroic;
+const M = COUNCIL_DIFFICULTY.mythic;
+/** A dodgeable strike's Heroic and Mythic ranges, as the fight rolls them. */
+const strikeTiers = (min: number, max: number): Record<string, number> => ({
+  ...dodgeTierValues('heroic', H.dodge, 'strike', min, max, H.damageMult),
+  ...dodgeTierValues('mythic', M.dodge, 'strike', min, max, M.damageMult),
+});
+/** A dodgeable burn's Heroic and Mythic ranges for one tick of `tick` sec. */
+const burnTiers = (min: number, max: number, tick: number): Record<string, number> => ({
+  ...dodgeTierValues('heroic', H.dodge, 'burn', min, max, H.damageMult, tick),
+  ...dodgeTierValues('mythic', M.dodge, 'burn', min, max, M.damageMult, tick),
+});
 /** Normal's and Heroic's lethal-punishment factor (Falling Rock and its
  *  tremor; council_scope.ts punishMult). */
 const NP = COUNCIL_DIFFICULTY.normal.punishMult;
@@ -38,15 +51,28 @@ const wrath = (value: number, tier: 'normal' | 'heroic' | 'mythic'): number =>
     COUNCIL_DIFFICULTY[tier].wrathMult,
   );
 
-/** Narrow Shelter's crowded share on the tier the aura was worn on: the
- *  aura carries its tier's limit (value2), and every tier's limit is its own
- *  (pinned in tests/smith_heart_council_pillar_limit.test.ts), so the limit
- *  names the row; an unknown one says Normal's. */
-function crowdShareFor(limit: number | undefined): number {
+type Tier = 'normal' | 'heroic' | 'mythic';
+
+/** The tier the Narrow Shelter aura was worn on: the aura carries its tier's
+ *  limit (value2), and every tier's limit is its own (pinned in
+ *  tests/smith_heart_council_pillar_limit.test.ts), so the limit names the
+ *  row; an unknown one says Normal's. */
+function tierForLimit(limit: number | undefined): Tier {
   for (const tier of ['normal', 'heroic', 'mythic'] as const) {
-    if (COUNCIL_DIFFICULTY[tier].pillarLimit === limit) return COUNCIL_DIFFICULTY[tier].crowdShare;
+    if (COUNCIL_DIFFICULTY[tier].pillarLimit === limit) return tier;
   }
-  return COUNCIL_DIFFICULTY.normal.crowdShare;
+  return 'normal';
+}
+
+/** Narrow Shelter's hit on each player behind a crowded pillar on `tier`, as
+ *  council_wrath.ts lands it, as a percent of that tier's Wrath (the line
+ *  says "{share}% of the blast"): its crowdShare on a tier with no dodge row
+ *  (Normal), else its dodge strike's middle against the Wrath's middle. */
+function crowdSharePct(tier: Tier): number {
+  const row = COUNCIL_DIFFICULTY[tier];
+  const mid = dodgeTierMid(row.dodge, 'strike');
+  if (mid === null) return pct(row.crowdShare);
+  return pct(mid / ((wrath(T.wrathMin, tier) + wrath(T.wrathMax, tier)) / 2));
 }
 
 /** The council aura's descriptor, or null when `a` is not one of them. */
@@ -62,7 +88,7 @@ export function councilAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
           radius: T.riseKnockRadius,
           min: tierValue(T.riseMin, NM),
           max: tierValue(T.riseMax, NM),
-          ...tierRange('heroic', T.riseMin, T.riseMax, HM),
+          ...heroicThroughMythic(strikeTiers(T.riseMin, T.riseMax)),
         },
       };
     case COUNCIL_AURAS.rockMark:
@@ -88,7 +114,7 @@ export function councilAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
           min: tierValue(T.resonanceMin, NM),
           max: tierValue(T.resonanceMax, NM),
           radius: a.value2 && a.value2 > 0 ? a.value2 : T.resonanceRadius,
-          ...tierRange('heroic', T.resonanceMin, T.resonanceMax, HM),
+          ...heroicThroughMythic(burnTiers(T.resonanceMin, T.resonanceMax, T.resonanceEvery)),
         },
       };
     case COUNCIL_AURAS.rushMark:
@@ -101,7 +127,7 @@ export function councilAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
           exposedSeconds: T.rushExposedSeconds,
           min: tierValue(T.rushMin, NM),
           max: tierValue(T.rushMax, NM),
-          ...tierRange('heroic', T.rushMin, T.rushMax, HM),
+          ...heroicThroughMythic(strikeTiers(T.rushMin, T.rushMax)),
         },
       };
     case COUNCIL_AURAS.rushExposed:
@@ -130,7 +156,7 @@ export function councilAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
         // unhidden short of a tank's strong defensive or an immunity).
         nums: {
           limit: a.value2 ?? 0,
-          share: pct(crowdShareFor(a.value2)),
+          share: crowdSharePct(tierForLimit(a.value2)),
           min: wrath(T.wrathMin, 'normal'),
           max: wrath(T.wrathMax, 'normal'),
           heroicMin: wrath(T.wrathMin, 'heroic'),

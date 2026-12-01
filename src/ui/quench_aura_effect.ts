@@ -17,7 +17,7 @@ import {
   QUENCH_TUNING as T,
 } from '../sim/encounters/smith_heart/quench_ids';
 import type { AuraEffectDescriptor, AuraEffectInput } from './aura_effect';
-import { tierRange, tierValue } from './heart_tier_damage';
+import { dodgeTierValues, heroicThroughMythic, tierRange, tierValue } from './heart_tier_damage';
 
 const KEY = 'hudChrome.auraEffect.quenchGuardian';
 const N = QUENCH_DIFFICULTY.normal;
@@ -31,6 +31,12 @@ const pct = (frac: number): number => Math.round(Math.abs(frac) * 100);
 const NM = QUENCH_DIFFICULTY.normal.damageMult;
 /** Heroic's damage factor; Mythic shares it (pinned), so one range names both. */
 const HM = QUENCH_DIFFICULTY.heroic.damageMult;
+/** A Crossing Blade's Heroic and Mythic ranges, as the fight rolls them: each
+ *  tier's dodge strike (quench_ids.ts `dodge`). */
+const CROSS_TIERS = {
+  ...dodgeTierValues('heroic', H.dodge, 'strike', T.crossMin, T.crossMax, H.damageMult),
+  ...dodgeTierValues('mythic', M.dodge, 'strike', T.crossMin, T.crossMax, M.damageMult),
+};
 /** The shatter's factor per tier: damage times the tier's own shatter factor. */
 const shatterMult = (tier: 'normal' | 'heroic' | 'mythic'): number =>
   QUENCH_DIFFICULTY[tier].damageMult * QUENCH_DIFFICULTY[tier].shatterMult;
@@ -106,7 +112,7 @@ export function quenchAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           min: tierValue(T.crossMin, NM),
           max: tierValue(T.crossMax, NM),
           cold: T.crossCold,
-          ...tierRange('heroic', T.crossMin, T.crossMax, HM),
+          ...heroicThroughMythic(CROSS_TIERS),
         },
       };
     case QUENCH_AURAS.marked:
@@ -119,7 +125,7 @@ export function quenchAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescri
           min: tierValue(T.crossMin, NM),
           max: tierValue(T.crossMax, NM),
           cold: T.crossCold,
-          ...tierRange('heroic', T.crossMin, T.crossMax, HM),
+          ...heroicThroughMythic(CROSS_TIERS),
         },
       };
     case QUENCH_AURAS.rime:

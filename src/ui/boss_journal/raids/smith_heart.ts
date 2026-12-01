@@ -36,6 +36,12 @@ import {
   COUNCIL_TUNING,
 } from '../../../sim/encounters/smith_heart/council_ids';
 import {
+  type DodgeKind,
+  type DodgeTierRules,
+  dodgeTierMid,
+  dodgeTierRange,
+} from '../../../sim/encounters/smith_heart/dodge_tiers';
+import {
   ELEMENT_DIFFICULTY,
   ELEMENT_NAMES,
   ELEMENT_TUNING,
@@ -64,7 +70,6 @@ import {
 } from '../../../sim/encounters/smith_heart/hard_enrage_ids';
 import {
   dodgeMid,
-  dodgeRange,
   HEAT_CASTS,
   HEAT_DIFFICULTY,
   HEAT_GUARDIAN,
@@ -112,6 +117,25 @@ function tiers(at: (tier: Tier) => JournalValues): Readonly<Record<Tier, Journal
  *  these), rounded the way every Smith's Heart fight rolls it. */
 function span(min: number, max: number, mult: number): JournalValues {
   return { min: tierValue(min, mult), max: tierValue(max, mult) };
+}
+
+/** A dodgeable hit's range on a tier as the fight rolls it (dodge_tiers.ts
+ *  rollDodgeTier): the tier's dodge row (a strike, or a burn's one tick of
+ *  `tick` seconds, at a factor of one) or, on a tier with none (Normal), the
+ *  tuned range at `mult`; under `<prefix>Min/Max` (`min`/`max` with no
+ *  prefix). */
+function dodgeSpan(
+  row: DodgeTierRules | null,
+  kind: DodgeKind,
+  min: number,
+  max: number,
+  mult: number,
+  tick = 1,
+  prefix = '',
+): JournalValues {
+  const r = dodgeTierRange(row, kind, tick);
+  const [lo, hi, m] = r ? [r[0], r[1], 1] : [min, max, mult];
+  return prefix ? tierRange(prefix, lo, hi, m) : span(lo, hi, m);
 }
 
 /** Forge-Fury, the raid's hard enrage: Heroic only, so its section is absent
@@ -171,6 +195,22 @@ const HAMMERFALL = SMITH_HEART_MOBS[COUNCIL_GUARDIAN]?.arcCleave;
  *  (council_wrath.ts: the punishment roll, then the tier's Wrath factor). */
 const wrath = (value: number, tier: Tier): number =>
   tierValue(tierValue(value, CD[tier].punishMult), CD[tier].wrathMult);
+/** Narrow Shelter's hit on each player behind a crowded pillar as a share of
+ *  the tier's Wrath (council_wrath.ts landWrath; the lines say "{share} of
+ *  the blast"): its crowdShare with no dodge row (Normal), else its dodge
+ *  strike's middle against the Wrath's middle. */
+const crowdShare = (t: Tier): number => {
+  const mid = dodgeTierMid(CD[t].dodge, 'strike');
+  return mid === null
+    ? CD[t].crowdShare
+    : mid / ((wrath(CT.wrathMin, t) + wrath(CT.wrathMax, t)) / 2);
+};
+/** A council strike's range on a tier (council_scope.ts strikeRoll). */
+const councilStrike = (t: Tier, min: number, max: number): JournalValues =>
+  dodgeSpan(CD[t].dodge, 'strike', min, max, CD[t].damageMult);
+/** A council burn's tick range on a tier (council_scope.ts burnRoll). */
+const councilBurn = (t: Tier, min: number, max: number, tick: number): JournalValues =>
+  dodgeSpan(CD[t].dodge, 'burn', min, max, CD[t].damageMult, tick);
 
 const COUNCIL: JournalBossDef = {
   mobId: COUNCIL_GUARDIAN,
@@ -210,7 +250,7 @@ const COUNCIL: JournalBossDef = {
             min: wrath(CT.wrathMin, t),
             max: wrath(CT.wrathMax, t),
             limit: CD[t].pillarLimit ?? 0,
-            share: CD[t].crowdShare,
+            share: crowdShare(t),
           })),
           percentValues: ['share'],
           compare: true,
@@ -286,7 +326,7 @@ const COUNCIL: JournalBossDef = {
             exposed: CT.rushExposed,
             exposedSeconds: CT.rushExposedSeconds,
           },
-          difficultyValues: tiers((t) => span(CT.rushMin, CT.rushMax, CD[t].damageMult)),
+          difficultyValues: tiers((t) => councilStrike(t, CT.rushMin, CT.rushMax)),
           percentValues: ['exposed'],
           compare: true,
         },
@@ -330,7 +370,7 @@ const COUNCIL: JournalBossDef = {
           },
           difficultyValues: tiers((t) => ({
             marks: CD[t].wakeMarks,
-            ...span(CT.riseMin, CT.riseMax, CD[t].damageMult),
+            ...councilStrike(t, CT.riseMin, CT.riseMax),
           })),
           compare: true,
         },
@@ -360,7 +400,7 @@ const COUNCIL: JournalBossDef = {
           values: {
             every: CT.pulseEvery,
             reach: CT.pulseReach,
-            ...span(CT.pulseMin, CT.pulseMax, CD.heroic.damageMult),
+            ...councilBurn('heroic', CT.pulseMin, CT.pulseMax, CT.pulseEvery),
           },
         },
         {
@@ -437,7 +477,9 @@ const COUNCIL: JournalBossDef = {
             every: CT.resonanceEvery,
             radius: CT.resonanceRadius,
           },
-          difficultyValues: tiers((t) => span(CT.resonanceMin, CT.resonanceMax, CD[t].damageMult)),
+          difficultyValues: tiers((t) =>
+            councilBurn(t, CT.resonanceMin, CT.resonanceMax, CT.resonanceEvery),
+          ),
           compare: true,
         },
       ],
@@ -493,12 +535,12 @@ const COUNCIL: JournalBossDef = {
   ],
   heroicNoteValues: {
     limit: CD.heroic.pillarLimit ?? 0,
-    share: CD.heroic.crowdShare,
+    share: crowdShare('heroic'),
     marks: CD.heroic.wakeMarks,
     heal: CD.heroic.furyHealPct,
     minutes: heroicMinutes('council'),
   },
-  heroicNotePercentValues: ['share', 'heal'],
+  heroicNotePercentValues: ['heal'],
 };
 
 // ---- Aerwyn, the Unbound Gale (the Guardian of the Breath) --------------------------------
@@ -509,6 +551,12 @@ const BC = BREATH_CASTS;
 const KNOT = BREATH_KNOT.heroic;
 const LANCE = SMITH_HEART_MOBS[BREATH_GUARDIAN]?.trashKit?.line;
 const bdm = (t: Tier): number => BD[t].damageMult;
+/** A Breath strike's range on a tier (breath_scope.ts strikeRoll). */
+const breathStrike = (t: Tier, min: number, max: number, prefix = ''): JournalValues =>
+  dodgeSpan(BD[t].dodge, 'strike', min, max, bdm(t), 1, prefix);
+/** A Breath burn's tick range on a tier (breath_scope.ts burnRoll). */
+const breathBurn = (t: Tier, min: number, max: number, tick: number, prefix = ''): JournalValues =>
+  dodgeSpan(BD[t].dodge, 'burn', min, max, bdm(t), tick, prefix);
 
 const BREATH: JournalBossDef = {
   mobId: BREATH_GUARDIAN,
@@ -583,7 +631,7 @@ const BREATH: JournalBossDef = {
           values: { every: BT.inhaleEvery, cast: BT.inhaleCast, tick: BT.vortexTick },
           difficultyValues: tiers((t) => ({
             pull: BD[t].pullSpeed,
-            ...span(BT.vortexMin, BT.vortexMax, bdm(t)),
+            ...breathBurn(t, BT.vortexMin, BT.vortexMax, BT.vortexTick),
           })),
           compare: true,
         },
@@ -641,7 +689,7 @@ const BREATH: JournalBossDef = {
             warn: BT.skyWarn,
             radius: BT.strikeR,
           },
-          difficultyValues: tiers((t) => span(BT.strikeMin, BT.strikeMax, bdm(t))),
+          difficultyValues: tiers((t) => breathStrike(t, BT.strikeMin, BT.strikeMax)),
           compare: true,
         },
         {
@@ -680,7 +728,7 @@ const BREATH: JournalBossDef = {
             count: BT.galeCount,
             seconds: BT.galeSeconds,
             toss: BT.galeThrow,
-            ...span(BT.galeMin, BT.galeMax, bdm('heroic')),
+            ...breathStrike('heroic', BT.galeMin, BT.galeMax),
           },
         },
         {
@@ -843,7 +891,7 @@ const BREATH: JournalBossDef = {
             every: BT.barrageEvery,
             radius: BT.strikeR,
           },
-          difficultyValues: tiers((t) => span(BT.strikeMin, BT.strikeMax, bdm(t))),
+          difficultyValues: tiers((t) => breathStrike(t, BT.strikeMin, BT.strikeMax)),
           compare: true,
         },
         {
@@ -856,6 +904,8 @@ const BREATH: JournalBossDef = {
           responseKey: k('breath.forkResponse'),
           roles: ['all'],
           values: { every: BT.forkEvery, cast: BT.forkCast, jump: BT.forkJump },
+          // Its first target's (the tuned range); each player it leaps to
+          // takes the tier's dodge strike (breath_storm.ts landFork).
           difficultyValues: tiers((t) => span(BT.forkMin, BT.forkMax, bdm(t))),
           compare: true,
         },
@@ -908,8 +958,8 @@ const BREATH: JournalBossDef = {
             charged: BT.chargedSeconds,
           },
           difficultyValues: tiers((t) => ({
-            ...span(BT.drawnMin, BT.drawnMax, bdm(t)),
-            ...tierRange('c', BT.chargedMin, BT.chargedMax, bdm(t)),
+            ...breathStrike(t, BT.drawnMin, BT.drawnMax),
+            ...breathBurn(t, BT.chargedMin, BT.chargedMax, BT.chargedTick, 'c'),
           })),
           compare: true,
         },
@@ -996,6 +1046,9 @@ const QD = QUENCH_DIFFICULTY;
 const QT = QUENCH_TUNING;
 const QC = QUENCH_CASTS;
 const qdm = (t: Tier): number => QD[t].damageMult;
+/** A Quench strike's range on a tier (quench_scope.ts strikeRoll). */
+const quenchStrike = (t: Tier, min: number, max: number, prefix = ''): JournalValues =>
+  dodgeSpan(QD[t].dodge, 'strike', min, max, qdm(t), 1, prefix);
 /** Living Warmth as the share of maximum health one point of cold costs. */
 const warmthShare = (t: Tier): number => 1 / QD[t].lifeWarmth / 100;
 
@@ -1129,7 +1182,13 @@ const QUENCH: JournalBossDef = {
             range: QT.breathRange,
             cold: QT.breathCold,
           },
-          difficultyValues: tiers((t) => span(QT.breathMin, QT.breathMax, qdm(t))),
+          // The tank it is aimed at keeps the tuned range; anyone else in the
+          // cone takes the tier's dodge strike (quench_attacks.ts landBreath):
+          // the line names one range, the tank's least to the rest's most.
+          difficultyValues: tiers((t) => ({
+            min: span(QT.breathMin, QT.breathMax, qdm(t)).min,
+            max: quenchStrike(t, QT.breathMin, QT.breathMax).max,
+          })),
           compare: true,
         },
         {
@@ -1171,7 +1230,7 @@ const QUENCH: JournalBossDef = {
           difficultyValues: tiers((t) => ({
             marks: QD[t].slashMarksLake,
             lock: QD[t].slashLock,
-            ...span(QT.crossMin, QT.crossMax, qdm(t)),
+            ...quenchStrike(t, QT.crossMin, QT.crossMax),
           })),
           compare: true,
         },
@@ -1246,14 +1305,11 @@ const hpm = (t: Tier): number => HD[t].punishMult;
  *  factor of one) or the tuned range times `mult` (Normal), as the fight
  *  rolls it (heat_scope.ts strikeRoll). */
 function heatStrike(t: Tier, min: number, max: number, mult: number, prefix = ''): JournalValues {
-  const r = dodgeRange(HD[t], 'strike');
-  const [lo, hi, m] = r ? [r[0], r[1], 1] : [min, max, mult];
-  return prefix ? tierRange(prefix, lo, hi, m) : span(lo, hi, m);
+  return dodgeSpan(HD[t].dodge, 'strike', min, max, mult, 1, prefix);
 }
 /** A dodgeable burn's tick range on a tier (heat_scope.ts burnRoll). */
 function heatBurn(t: Tier, min: number, max: number, tick: number): JournalValues {
-  const r = dodgeRange(HD[t], 'burn', tick);
-  return r ? span(r[0], r[1], 1) : span(min, max, hdm(t));
+  return dodgeSpan(HD[t].dodge, 'burn', min, max, hdm(t), tick);
 }
 /** A Hearthseed's burst at the seed on a tier (heat_scope.ts seedMult). */
 function heatSeedMax(t: Tier): number {

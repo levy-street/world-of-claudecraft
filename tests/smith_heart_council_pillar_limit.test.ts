@@ -241,7 +241,16 @@ describe('Hammer Council: Narrow Shelter', () => {
     });
     const text = t(d?.key as never, d?.nums as never);
     expect(text).toContain('4');
-    expect(text).toContain(`${Math.round(COUNCIL_DIFFICULTY.heroic.crowdShare * 100)}%`);
+    // Heroic's dodge strike (1,190) against its Wrath's middle (3,780).
+    expect(text).toContain('each of them takes 31% of the blast');
+    const m = auraEffectDescriptor({
+      id: COUNCIL_AURAS.pillarLimit,
+      kind: 'vulnerability',
+      value: 0,
+      value2: 3,
+    });
+    // Mythic's (3,500): nearly the whole blast.
+    expect(t(m?.key as never, m?.nums as never)).toContain('each of them takes 93% of the blast');
     // Normal's own share on Normal's limit.
     const n = auraEffectDescriptor({
       id: COUNCIL_AURAS.pillarLimit,

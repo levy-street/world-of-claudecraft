@@ -82,8 +82,9 @@ describe("Smith's Heart tooltips: resolved damage per difficulty", () => {
     const wake = say({ id: COUNCIL_AURAS.wakeMark, kind: 'internal_cd' });
     // Normal's x1.15 since the pass of 2026-11-16: 120 to 150 at x1.15.
     expect(wake).toContain('138 to 173 damage');
-    // 120 to 150 at x1.25.
-    expect(wake).toContain('Heroic and Mythic: 150 to 188 damage.');
+    // A dodgeable strike since 2026-11-30 (dodge_tiers.ts): the line names
+    // the two tiers together, so Heroic's least to Mythic's most.
+    expect(wake).toContain('Heroic and Mythic: 1154 to 3605 damage.');
     expect(wake).not.toMatch(/% more damage/);
     const rock = say({ id: COUNCIL_AURAS.rockMark, kind: 'internal_cd' });
     expect(rock).toContain(
@@ -92,9 +93,7 @@ describe("Smith's Heart tooltips: resolved damage per difficulty", () => {
         `${tierValue(CT.rockTremorMin, 1.25)} to ${tierValue(CT.rockTremorMax, 1.25)} to the raid.`,
     );
     const rush = say({ id: COUNCIL_AURAS.rushMark, kind: 'internal_cd' });
-    expect(rush).toContain(
-      `Heroic and Mythic: ${tierValue(CT.rushMin, 1.25)} to ${tierValue(CT.rushMax, 1.25)} damage.`,
-    );
+    expect(rush).toContain('Heroic and Mythic: 1154 to 3605 damage.');
     // The collapse is Mythic-only: its one range is Mythic's.
     const collapse = say({ id: COUNCIL_AURAS.collapse, kind: 'internal_cd' });
     const m = COUNCIL_DIFFICULTY.mythic.damageMult;
@@ -141,11 +140,14 @@ describe("Smith's Heart tooltips: resolved damage per difficulty", () => {
 
   it("the Heat's trail and the final boss name each tier's range", () => {
     const trail = say({ id: HEAT_AURAS.trail, kind: 'internal_cd' });
-    // Its Heroic range is Heroic's dodge row's burn (one 1 s tick).
-    const [hMin, hMax] = dodgeRange(HEAT_DIFFICULTY.heroic, 'burn', 1) ?? [0, 0];
+    // Its range is the dodge rows' burn (one 1 s tick): the line names the
+    // two tiers together, so Heroic's least to Mythic's most.
+    const [hMin] = dodgeRange(HEAT_DIFFICULTY.heroic, 'burn', 1) ?? [0, 0];
+    const [, mMax] = dodgeRange(HEAT_DIFFICULTY.mythic, 'burn', 1) ?? [0, 0];
     expect(trail).toContain(
-      `Heroic and Mythic: ${Math.round(hMin)} to ${Math.round(hMax)} damage.`,
+      `Heroic and Mythic: ${Math.round(hMin)} to ${Math.round(mMax)} damage.`,
     );
+    expect(trail).toContain('Heroic and Mythic: 598 to 1803 damage.');
     const ember = say({ id: FINAL_AURAS.ember, kind: 'internal_cd' });
     const hm = FINAL_DIFFICULTY.heroic.damageMult;
     const mm = FINAL_DIFFICULTY.mythic.damageMult;
