@@ -476,7 +476,8 @@ export function itemLevel(item: ItemDef): number | undefined {
 }
 
 /** Display a copy's earned tier without repricing static budgets or cosmetic
- *  promotion. Only the new collections earn three item levels when Perfected;
+ *  promotion. Only the new collections earn item levels when Perfected
+ *  (COLLECTION_PERFECTING_SOURCE_INCREASE);
  *  their partial ranks and the 17 legacy Masterwrought items keep the base tier. */
 export function itemInstanceLevel(
   item: ItemDef,

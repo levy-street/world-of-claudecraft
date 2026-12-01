@@ -122,6 +122,8 @@ const PROFILES: readonly Profile[] = [
   },
 ];
 const SLOTS = ['chest', 'waist', 'feet'] as const;
+/** The craft (source) level of every collection recipe; Perfecting raises it. */
+export const CRUCIBLE_COLLECTION_RECIPE_LEVEL = 29;
 const CRAFTS = { mail: 'armorcrafting', leather: 'leatherworking', cloth: 'tailoring' } as const;
 const STATION = { mail: 'forge', leather: 'tannery', cloth: 'loom' } as const;
 const WEIGHT_NAME = { mail: 'Mail', leather: 'Leather', cloth: 'Cloth' } as const;
@@ -207,8 +209,8 @@ export const CRUCIBLE_COLLECTION_RECIPES: ProfessionRecipeRecord[] = CRUCIBLE_CO
       resultItemId: itemId,
       resultCount: 1,
       skillReq: 100,
-      itemLevelBudget: 29,
-      level: 29,
+      itemLevelBudget: CRUCIBLE_COLLECTION_RECIPE_LEVEL,
+      level: CRUCIBLE_COLLECTION_RECIPE_LEVEL,
       acquisition: ['drop'],
       stationType: STATION[collection.armorType],
       reagents: [

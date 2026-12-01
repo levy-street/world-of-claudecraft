@@ -3,6 +3,7 @@
 // replacement still subtracts the full stored contribution exactly once.
 import { ENCHANTS } from './content/enchants';
 import { lootQualityBonuses } from './loot_quality';
+import { perfectedCollectionTopUp } from './professions/perfecting_bonus';
 import type { ItemDef, ItemInstancePayload } from './types';
 
 export function isItemEnchantActive(instance: ItemInstancePayload | undefined): boolean {
@@ -28,6 +29,18 @@ export function activeItemInstanceStats(
     active = { ...active };
     for (const [stat, value] of Object.entries(lootQualityBonuses(item, instance)))
       active[stat] = (active[stat] ?? 0) + value;
+  }
+  // A Perfected Crucible collection piece reads at its raised item level on
+  // every line, not just the primary record baked into rolled.stats
+  // (professions/perfecting_bonus.ts). Derived, never stored.
+  const topUp = perfectedCollectionTopUp(item, instance);
+  if (topUp) {
+    active = { ...active };
+    for (const [stat, value] of Object.entries(topUp)) {
+      const next = (active[stat] ?? 0) + value;
+      if (next !== 0) active[stat] = next;
+      else delete active[stat];
+    }
   }
   return active;
 }
