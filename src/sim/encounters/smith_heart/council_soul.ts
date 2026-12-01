@@ -62,7 +62,7 @@ import {
   raisePillar,
   syncPillarWalls,
 } from './council_pillars';
-import { type CouncilScope, damageMult, living, roll } from './council_scope';
+import { type CouncilScope, damageMult, living, roll, strikeRoll } from './council_scope';
 import type { CouncilSoul } from './council_state';
 
 /** The soul a pillar holds, by its entity id. */
@@ -243,7 +243,8 @@ export function landEcho(s: CouncilScope, pillar: Entity, source: Entity): numbe
       shields.add(shield.e.id);
       continue;
     }
-    const amount = roll(s, source, T.wrathMin * T.echoShare, T.wrathMax * T.echoShare);
+    // A dodgeable strike (council_ids.ts `dodge`: Mythic's).
+    const amount = strikeRoll(s, source, T.wrathMin * T.echoShare, T.wrathMax * T.echoShare);
     ctx.dealDamage(source, p, amount, false, 'physical', COUNCIL_NAMES.echo, 'hit', true);
     struck++;
   }

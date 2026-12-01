@@ -52,6 +52,7 @@ import {
   jobHolder,
   memberFree,
   punishRoll,
+  tierStrike,
 } from './council_scope';
 import { councilSay } from './council_voice';
 import { warnTankBuster } from './tank_buster';
@@ -187,17 +188,10 @@ export function landWrath(s: CouncilScope, caster: Entity): number {
   if (limit !== null) {
     for (const { p, at } of sheltered) {
       if (!at.some((id) => (shields.get(id)?.length ?? 0) > limit)) continue;
-      const amount = wrathRoll(s, caster);
-      ctx.dealDamage(
-        caster,
-        p,
-        Math.round(amount * s.rules.crowdShare),
-        false,
-        'physical',
-        COUNCIL_NAMES.wrath,
-        'hit',
-        true,
-      );
+      // A dodgeable strike on a tier with a dodge row (council_ids.ts
+      // `dodge`: Heroic and Mythic); Normal's share of the blast as before.
+      const amount = tierStrike(s, caster) ?? Math.round(wrathRoll(s, caster) * s.rules.crowdShare);
+      ctx.dealDamage(caster, p, amount, false, 'physical', COUNCIL_NAMES.wrath, 'hit', true);
       struck++;
     }
   }

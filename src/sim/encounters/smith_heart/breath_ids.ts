@@ -27,6 +27,8 @@
 //   - the guardian's bars (cast ids below) and its storm body and the
 //     storm's swell (auras on it), the moments as `spellfx` cues.
 
+import { DODGE_HEROIC, DODGE_MYTHIC, type DodgeTierRules } from './dodge_tiers';
+
 /** The guardian (template id, frozen: its death lights the Breath vein). */
 export const BREATH_GUARDIAN = 'heart_breath_guardian';
 /** Its body's radius (yards; the template's bodyRadius): the column of wind
@@ -381,6 +383,18 @@ export interface BreathDifficultyRules {
   thunderMax: number;
   thunderSwap: number;
   thunderDraw: number;
+  /** The dodgeable mechanics' damage (dodge_tiers.ts, the owner's call of
+   *  2026-11-30: Normal forgiving, Heroic very punishing for a failed
+   *  mechanic, Mythic a failed mechanic kills), or null: their tuned ranges
+   *  times damageMult, as before (Normal). A STRIKE: the barrage's and the
+   *  Sky Strikes' lightning (Breaking Storm), Drawn Lightning's strikes, a
+   *  Loose Gale's touch, the Leaping Bolt on every player it LEAPS to (its
+   *  first target cannot step out of it and keeps the tuned range). A BURN:
+   *  Charged Ground, the Breath Vortex and Pressed to the Rim. The Summit
+   *  Roar, Bellows Blow, Thunder Lash, the Swelling Storm, the Cradle and its
+   *  backlash, the Knotted Gale, the isles' lightning and Sky's Reckoning, the
+   *  void and every bolt Thunder-Laden draws keep their own rules. */
+  dodge: DodgeTierRules | null;
 }
 
 /** One tier's Knotted Gale (Jose's calls of 2026-11-07 and 2026-11-08). No
@@ -495,6 +509,8 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     thunderMax: 6,
     thunderSwap: 4,
     thunderDraw: 4,
+    // Forgiving: the tuned ranges, exactly as before (2026-11-30).
+    dodge: null,
   },
   heroic: {
     windSpeed: 6.6,
@@ -537,6 +553,8 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     thunderMax: 8,
     thunderSwap: 3,
     thunderDraw: 3,
+    // A failed dodge leaves a full cloth damage dealer near 15 percent.
+    dodge: DODGE_HEROIC,
   },
   // Heroic whole (the circle rule included), with its own harder Knotted
   // Gale and Windworn (one ride per player per round of isles: two groups).
@@ -579,6 +597,8 @@ export const BREATH_DIFFICULTY: Readonly<Record<BreathDifficulty, BreathDifficul
     thunderMax: 8,
     thunderSwap: 3,
     thunderDraw: 3,
+    // A failed dodge kills.
+    dodge: DODGE_MYTHIC,
   },
 };
 

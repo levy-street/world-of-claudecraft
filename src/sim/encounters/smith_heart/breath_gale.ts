@@ -60,6 +60,7 @@ import {
   auraOf,
   type BreathScope,
   beginBar,
+  burnRoll,
   corniceListeners,
   dropAura,
   dropBreathObject,
@@ -69,8 +70,8 @@ import {
   local,
   moveBreathObject,
   putMarker,
-  roll,
   spawnBreathObject,
+  strikeRoll,
   throwPlayer,
 } from './breath_scope';
 import { beginShove, clearShoves, stepShoves } from './breath_shove';
@@ -271,7 +272,8 @@ function stepPinned(s: BreathScope): void {
       s.ctx.dealDamage(
         s.boss,
         p,
-        roll(s, T.pinMin, T.pinMax),
+        // A dodgeable burn (breath_ids.ts `dodge`), a tick of pinTick.
+        burnRoll(s, T.pinMin, T.pinMax, T.pinTick),
         false,
         'nature',
         BREATH_NAMES.pinned,
@@ -358,7 +360,8 @@ function stepVortex(s: BreathScope): void {
     s.ctx.dealDamage(
       s.boss,
       p,
-      roll(s, T.vortexMin, T.vortexMax),
+      // A dodgeable burn (breath_ids.ts `dodge`), a tick of vortexTick.
+      burnRoll(s, T.vortexMin, T.vortexMax, T.vortexTick),
       false,
       'nature',
       BREATH_NAMES.vortex,
@@ -453,7 +456,8 @@ function stepGales(s: BreathScope): void {
       s.ctx.dealDamage(
         s.boss,
         p,
-        roll(s, T.galeMin, T.galeMax),
+        // A dodgeable strike (breath_ids.ts `dodge`).
+        strikeRoll(s, T.galeMin, T.galeMax),
         false,
         'nature',
         BREATH_NAMES.gale,

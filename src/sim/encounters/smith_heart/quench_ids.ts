@@ -27,6 +27,8 @@
 //     to heal through and `value2` its whole, `remaining` the seconds before
 //     it bursts; its slow is its own aura.
 
+import { DODGE_HEROIC, DODGE_MYTHIC, type DodgeTierRules } from './dodge_tiers';
+
 /** The guardian (template id, frozen: its death lights the Quench vein). */
 export const QUENCH_GUARDIAN = 'heart_quench_guardian';
 /** Her body's radius (yards; the template's bodyRadius): the column of her gown
@@ -254,6 +256,16 @@ export interface QuenchDifficultyRules {
   temperMax: number;
   temperSwap: number;
   temperFreezes: boolean;
+  /** The dodgeable mechanics' damage (dodge_tiers.ts, the owner's call of
+   *  2026-11-30: Normal forgiving, Heroic very punishing for a failed
+   *  mechanic, Mythic a failed mechanic kills), or null: their tuned ranges
+   *  times damageMult, as before (Normal). A STRIKE: a Crossing Blade on
+   *  anyone its line passes (Mythic's Blades Hunt too) and Quenching Breath
+   *  on anyone in its cone but the guardian's own target (the tank's hit
+   *  keeps the tuned range). The cold, Freezing Water and Under the Ice
+   *  (capped survivable on purpose), the shatter, Tempering Strike and the
+   *  swing keep their own rules. */
+  dodge: DodgeTierRules | null;
 }
 
 export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficultyRules>> = {
@@ -291,6 +303,8 @@ export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficul
     temperMax: 6,
     temperSwap: 4,
     temperFreezes: false,
+    // Forgiving: the tuned ranges, exactly as before (2026-11-30).
+    dodge: null,
   },
   // Contagious cold: a shatter splashes further and harder.
   heroic: {
@@ -330,6 +344,8 @@ export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficul
     temperMax: 5,
     temperSwap: 3,
     temperFreezes: true,
+    // A failed dodge leaves a full cloth damage dealer near 15 percent.
+    dodge: DODGE_HEROIC,
   },
   // Every round one blade, slash after slash from where the last one ended.
   mythic: {
@@ -361,6 +377,8 @@ export const QUENCH_DIFFICULTY: Readonly<Record<QuenchDifficulty, QuenchDifficul
     temperMax: 5,
     temperSwap: 3,
     temperFreezes: true,
+    // A failed dodge kills.
+    dodge: DODGE_MYTHIC,
   },
 };
 

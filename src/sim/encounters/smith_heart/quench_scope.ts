@@ -14,6 +14,7 @@ import type { InstanceSlot } from '../../sim';
 import type { SimContext } from '../../sim_context';
 import type { Entity } from '../../types';
 import { startBar } from '../sunken_bastion/claim';
+import { rollDodgeTier } from './dodge_tiers';
 import { local } from './fight_kit';
 import { inQuenchBasin, type QPoint } from './quench_geometry';
 import type { QuenchDifficultyRules } from './quench_ids';
@@ -124,6 +125,26 @@ export function damageMult(s: Pick<QuenchScope, 'rules' | 'boss'>): number {
 /** A mechanic's damage roll (the only rng the fight draws). */
 export function roll(s: QuenchScope, min: number, max: number, mult = 1): number {
   return Math.max(1, Math.round(s.ctx.rng.range(min, max) * damageMult(s) * mult));
+}
+
+/** A dodgeable strike's roll (dodge_tiers.ts; the tier's `dodge` row): the
+ *  row's strike times the body's own factor, or on a tier with none (Normal)
+ *  the tuned range times damageMult, the very roll it was. One rng draw
+ *  either way. */
+export function strikeRoll(s: QuenchScope, min: number, max: number): number {
+  return (
+    rollDodgeTier(s.ctx.rng, s.rules.dodge, 'strike', s.boss.mechanicDamageMult ?? 1) ??
+    roll(s, min, max)
+  );
+}
+
+/** A dodgeable burn's tick of `tick` seconds: the tier's dodge burn, or on a
+ *  tier with none (Normal) the tuned range times damageMult. */
+export function burnRoll(s: QuenchScope, min: number, max: number, tick: number): number {
+  return (
+    rollDodgeTier(s.ctx.rng, s.rules.dodge, 'burn', s.boss.mechanicDamageMult ?? 1, tick) ??
+    roll(s, min, max)
+  );
 }
 
 /** Frost damage from the guardian. */

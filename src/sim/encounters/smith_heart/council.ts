@@ -91,6 +91,7 @@ import { stepRisenPulse } from './council_risen_pulse';
 import { clearRush, landRush, startRush, stepCursed, stepRush } from './council_rush';
 import {
   type CouncilScope,
+  councilDodge,
   councilHaste,
   damageMult,
   holdPlantedAt,
@@ -644,12 +645,12 @@ export function tickHammerCouncil(ctx: SimContext, inst: InstanceSlot): void {
   stepRisenPulse(s);
   const source = COUNCIL_ROLES.map((r) => bodies[r]).find(living);
   if (source) {
-    stepRubble(ctx, inst, st, source, s.players, damageMult(s, source));
+    stepRubble(ctx, inst, st, source, s.players, damageMult(s, source), councilDodge(s, source));
     if (s.rules.pillarPulse) {
       st.pulseTimer -= DT;
       if (st.pulseTimer <= 1e-9) {
         st.pulseTimer += T.pulseEvery;
-        pulsePillars(ctx, inst, source, s.players, damageMult(s, source));
+        pulsePillars(ctx, inst, source, s.players, damageMult(s, source), councilDodge(s, source));
       }
     }
   }

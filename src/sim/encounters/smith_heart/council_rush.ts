@@ -63,6 +63,7 @@ import {
   living,
   memberFree,
   roll,
+  strikeRoll,
 } from './council_scope';
 import type { CouncilRush } from './council_state';
 import { councilSay } from './council_voice';
@@ -308,7 +309,8 @@ export function stepRush(s: CouncilScope): RushOutcome | null {
     r.struck.push(p.id);
     // The feat asks a Rush that strikes nobody, the marked player too.
     breakFeat(s.st);
-    const amount = roll(s, g, T.rushMin, T.rushMax);
+    // A dodgeable strike (council_ids.ts `dodge`); the throw on every tier.
+    const amount = strikeRoll(s, g, T.rushMin, T.rushMax);
     s.ctx.dealDamage(g, p, amount, false, 'physical', COUNCIL_NAMES.rush, 'hit', true);
     if (!p.dead) s.ctx.applyKnockback(g, p, T.rushKnockback);
   }

@@ -879,7 +879,10 @@ describe('Guardian of the Breath: heroic', () => {
       windwornSeconds: 150,
       // Its own pool since 2026-11-17 (about 7 minutes, Heroic about 5).
       healthMult: BREATH_DIFFICULTY.mythic.healthMult,
+      // Its own dodge row since 2026-11-30: a failed dodge kills.
+      dodge: BREATH_DIFFICULTY.mythic.dodge,
     });
+    expect(BREATH_DIFFICULTY.mythic.dodge).not.toEqual(BREATH_DIFFICULTY.heroic.dodge);
     expect(BREATH_DIFFICULTY.mythic.healthMult).toBeGreaterThan(
       BREATH_DIFFICULTY.heroic.healthMult,
     );

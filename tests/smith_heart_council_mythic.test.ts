@@ -33,6 +33,7 @@ import {
   COUNCIL_TUNING as T,
 } from '../src/sim/encounters/smith_heart';
 import { crackPillar } from '../src/sim/encounters/smith_heart/council_pillars';
+import { DODGE_TUNING, dodgeTierRange } from '../src/sim/encounters/smith_heart/dodge_tiers';
 import {
   COMBAT_WALL_SHAPES,
   combatWallsAt,
@@ -502,13 +503,13 @@ describe("Soul in the Stone: the Guardian's Echo of Wrath", () => {
     const c3After = column(f, 4);
     expect(c3After ? c3After.integrity : 0).toBe(c3Before - 1);
     expect(souls(f).find((p) => p.soul === 'singer')?.integrity).toBe(T.soulPips);
-    // About 60 percent of a Wrath (mythic's damage, and Memory of Stone once
-    // the soul has landed on the survivor).
+    // Mythic's dodge strike (2026-11-30: a failed dodge kills), and Memory
+    // of Stone on top once the soul has landed on the survivor.
     const [hit] = hitsOf(ev, COUNCIL_NAMES.echo, exposed.id);
-    expect(hit).toBeGreaterThanOrEqual(Math.floor(T.wrathMin * T.echoShare * 1.25));
-    expect(hit).toBeLessThanOrEqual(
-      Math.ceil(T.wrathMax * T.echoShare * 1.25 * (1 + COUNCIL_DIFFICULTY.mythic.furyDamage)) + 1,
-    );
+    const [lo, hi] = dodgeTierRange(COUNCIL_DIFFICULTY.mythic.dodge, 'strike') ?? [0, 0];
+    expect(hit).toBeGreaterThanOrEqual(Math.floor(lo));
+    expect(hit).toBeLessThanOrEqual(Math.ceil(hi * (1 + COUNCIL_DIFFICULTY.mythic.furyDamage)) + 1);
+    expect(hit).toBeGreaterThanOrEqual(DODGE_TUNING.health);
     expect(echo.e.castingAbility).toBeNull();
   });
 });

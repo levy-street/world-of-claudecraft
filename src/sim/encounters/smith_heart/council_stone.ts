@@ -48,6 +48,7 @@ import { collapsePillar, councilPillars, raisePillar } from './council_pillars';
 import {
   beginBar,
   type CouncilScope,
+  councilDodge,
   damageMult,
   jobHolder,
   living,
@@ -136,6 +137,11 @@ export function stepRises(s: CouncilScope): void {
           p.pos.x - o.x,
           p.pos.z - o.z,
           damageMult(s, source),
+          false,
+          false,
+          // A dodgeable strike on whoever stays by the mark (council_ids.ts
+          // `dodge`).
+          councilDodge(s, source),
         );
       }
     }

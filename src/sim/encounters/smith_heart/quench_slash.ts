@@ -37,8 +37,8 @@ import {
   moveFightObject,
   putMarker,
   type QuenchScope,
-  roll,
   spawnFightObject,
+  strikeRoll,
 } from './quench_scope';
 import type { QuenchFightState, QuenchLine, QuenchSlash } from './quench_state';
 import { quenchSay } from './quench_voice';
@@ -247,7 +247,8 @@ export function flyLine(s: QuenchScope, line: QuenchLine): void {
     line.struck.push(p.id);
     // The feat asks no blade strike anyone (the Mythic flurry's lines too).
     breakFeat(s.st);
-    frostHit(s, p, roll(s, T.crossMin, T.crossMax), QUENCH_NAMES.cross);
+    // A dodgeable strike (quench_ids.ts `dodge`).
+    frostHit(s, p, strikeRoll(s, T.crossMin, T.crossMax), QUENCH_NAMES.cross);
     if (!s.st.flurry) addCold(s, p, T.crossCold);
   }
 }

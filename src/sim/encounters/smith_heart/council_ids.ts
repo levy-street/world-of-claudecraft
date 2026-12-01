@@ -8,6 +8,8 @@
 // players) and the level-20 cloth reference, to be calibrated with the meters
 // harness before the raid ships.
 
+import { DODGE_HEROIC, DODGE_MYTHIC, type DodgeTierRules } from './dodge_tiers';
+
 /** The two stone beings of the council (template ids; the Guardian's is
  *  the shipped, frozen one, content/smith_heart.ts SMITH_HEART_GUARDIANS). A
  *  leaf: the content imports these, never the other way. (The prototype's
@@ -344,8 +346,8 @@ export interface CouncilDifficultyRules {
    *  Memory of Stone too), and an immunity takes none of it. */
   wrathMult: number;
   /** Narrow Shelter: the share of the Wrath each player behind a crowded
-   *  pillar takes. Heroic and Mythic: about 50 to 65 percent of a
-   *  Heroic-geared cloth body, hurting but never a wipe by itself. */
+   *  pillar takes, on a tier with no `dodge` row (Normal). A tier with one
+   *  (Heroic and Mythic since 2026-11-30) lands its dodge strike instead. */
   crowdShare: number;
   /** Stone Thrum (council_risen_pulse.ts): every pillar Wake the Stone (or
    *  the Guardian after her) raised that still stands rings on the whole
@@ -388,6 +390,18 @@ export interface CouncilDifficultyRules {
   /** A Rush that hits no pillar sets the Quarry collapsing (mythic) until
    *  the cursed pillar breaks. */
   missCollapse: boolean;
+  /** The dodgeable mechanics' damage (dodge_tiers.ts, the owner's call of
+   *  2026-11-30: Normal forgiving, Heroic very punishing for a failed
+   *  mechanic, Mythic a failed mechanic kills), or null: their tuned ranges
+   *  times damageMult, as before (Normal). A STRIKE: Mountain's Rush on whoever
+   *  it runs into, a Wake the Stone pillar bursting under a body, Narrow
+   *  Shelter on a crowded pillar (in place of `crowdShare`), Mythic's Echo of
+   *  Wrath. A BURN: Crumbled Stone's rubble, Restless Stone (Heroic and
+   *  Mythic) and Resonance on an ally within its ring. Mountain's Wrath on
+   *  the unhidden keeps its lethal punishment; Falling Rock, Stone Thrum, the
+   *  cursed pillar, Seam Bolt, Hammer's Weight, the swing, a soul's own
+   *  rise and Quarry Collapse keep their tuned ranges. */
+  dodge: DodgeTierRules | null;
 }
 
 export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDifficultyRules>> = {
@@ -424,6 +438,8 @@ export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDiffi
     cursedPulseMin: 7,
     cursedPulseMax: 9,
     missCollapse: false,
+    // Forgiving: the tuned ranges, exactly as before (2026-11-30).
+    dodge: null,
   },
   heroic: {
     wakeMarks: 3,
@@ -460,6 +476,8 @@ export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDiffi
     cursedPulseMin: 36,
     cursedPulseMax: 43.2,
     missCollapse: false,
+    // A failed dodge leaves a full cloth damage dealer near 15 percent.
+    dodge: DODGE_HEROIC,
   },
   // Everything heroic has, the inheritances stronger, and the souls.
   mythic: {
@@ -491,6 +509,8 @@ export const COUNCIL_DIFFICULTY: Readonly<Record<CouncilDifficulty, CouncilDiffi
     cursedPulseMin: 48,
     cursedPulseMax: 56,
     missCollapse: true,
+    // A failed dodge kills.
+    dodge: DODGE_MYTHIC,
   },
 };
 

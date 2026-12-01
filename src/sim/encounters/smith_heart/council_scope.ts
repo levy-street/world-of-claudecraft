@@ -20,6 +20,7 @@ import {
   JOB_OWNER,
 } from './council_ids';
 import type { CouncilFightState } from './council_state';
+import { type DodgeTierRules, rollDodgeTier } from './dodge_tiers';
 
 /** How far from the Quarry's middle the council's mechanics reach (the pit
  *  floor and its first step: a player on the Gallery's stair is out of it). */
@@ -158,6 +159,45 @@ export function damageMult(s: CouncilScope, body: Entity): number {
 /** A mechanic's damage roll (the only rng the council draws). */
 export function roll(s: CouncilScope, body: Entity, min: number, max: number): number {
   return Math.max(1, Math.round(s.ctx.rng.range(min, max) * damageMult(s, body)));
+}
+
+/** A dodgeable mechanic's tier (council_ids.ts CouncilDifficultyRules
+ *  `dodge`) as the pillar helpers take it: the row and `body`'s own factor. */
+export interface CouncilDodge {
+  row: DodgeTierRules | null;
+  bodyMult: number;
+}
+
+/** `body`'s dodgeable hits on this tier. */
+export function councilDodge(s: CouncilScope, body: Entity): CouncilDodge {
+  return { row: s.rules.dodge, bodyMult: body.mechanicDamageMult ?? 1 };
+}
+
+/** A dodgeable strike on this tier (one rng draw), or null WITHOUT a draw on
+ *  a tier with no dodge row (Normal), so the caller rolls as before. */
+export function tierStrike(s: CouncilScope, body: Entity): number | null {
+  return rollDodgeTier(s.ctx.rng, s.rules.dodge, 'strike', body.mechanicDamageMult ?? 1);
+}
+
+/** A dodgeable strike's roll: the tier's dodge strike, or on a tier with
+ *  none (Normal) the tuned range times damageMult, the very roll it was. */
+export function strikeRoll(s: CouncilScope, body: Entity, min: number, max: number): number {
+  return tierStrike(s, body) ?? roll(s, body, min, max);
+}
+
+/** A dodgeable burn's tick of `tick` seconds: the tier's dodge burn, or on a
+ *  tier with none (Normal) the tuned range times damageMult. */
+export function burnRoll(
+  s: CouncilScope,
+  body: Entity,
+  min: number,
+  max: number,
+  tick: number,
+): number {
+  return (
+    rollDodgeTier(s.ctx.rng, s.rules.dodge, 'burn', body.mechanicDamageMult ?? 1, tick) ??
+    roll(s, body, min, max)
+  );
 }
 
 /** A lethal punishment's damage factor (Mountain's Wrath, Falling Rock): the

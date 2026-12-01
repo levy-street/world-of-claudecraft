@@ -52,7 +52,9 @@ import {
   councilSoulOf,
   COUNCIL_TUNING as T,
 } from './council_ids';
+import type { CouncilDodge } from './council_scope';
 import type { CouncilFightState } from './council_state';
+import { rollDodgeTier } from './dodge_tiers';
 
 /** A wall's life is the fight's, never a clock's: the engine counts it down
  *  every tick (combat_walls.ts stepCombatWall), so it is given a lifetime no
@@ -365,6 +367,10 @@ export function raisePillar(
   force = false,
   /** The Guardian's cursed pillar (council_rush.ts): outside the cap. */
   cursed = false,
+  /** Wake the Stone's rise (council_stone.ts): a dodgeable strike on the
+   *  tier's dodge row (council_ids.ts `dodge`); null: the tuned range times
+   *  `damageMult` on every tier (a soul's own rise, the cursed pillar). */
+  dodge: CouncilDodge | null = null,
 ): Entity | null {
   const standing = councilPillars(ctx, inst);
   if (!force && !cursed && standing.filter((p) => !p.cursed).length >= T.pillarCap) return null;
@@ -387,7 +393,9 @@ export function raisePillar(
     if (p.dead) continue;
     if (Math.hypot(p.pos.x - pillar.pos.x, p.pos.z - pillar.pos.z) > T.riseKnockRadius + 1e-6)
       continue;
-    const amount = Math.max(1, Math.round(ctx.rng.range(T.riseMin, T.riseMax) * damageMult));
+    const amount =
+      (dodge ? rollDodgeTier(ctx.rng, dodge.row, 'strike', dodge.bodyMult) : null) ??
+      Math.max(1, Math.round(ctx.rng.range(T.riseMin, T.riseMax) * damageMult));
     ctx.dealDamage(source, p, amount, false, 'physical', COUNCIL_NAMES.wake, 'hit', true);
     if (!p.dead) ctx.applyKnockback(shove, p, T.riseKnockback);
   }
@@ -427,8 +435,9 @@ export function pillarBetween<P extends { e: { pos: { x: number; z: number } }; 
   return best;
 }
 
-/** One tick of the rubble: it bites whoever stands in it once a second, and
- *  is gone when its time is up. */
+/** One tick of the rubble: it bites whoever stands in it once a second (a
+ *  dodgeable burn: `dodge`'s row, else the tuned range times `damageMult`),
+ *  and is gone when its time is up. */
 export function stepRubble(
   ctx: SimContext,
   inst: InstanceSlot,
@@ -436,6 +445,7 @@ export function stepRubble(
   source: Entity,
   players: readonly Entity[],
   damageMult: number,
+  dodge: CouncilDodge,
 ): void {
   if (st.rubble.length === 0) return;
   const o = ctx.instanceOriginOf(inst);
@@ -447,7 +457,9 @@ export function stepRubble(
     if (!r.bites) continue;
     for (const p of players) {
       if (p.dead || Math.hypot(p.pos.x - o.x - r.x, p.pos.z - o.z - r.z) > r.r) continue;
-      const amount = Math.max(1, Math.round(ctx.rng.range(T.rubbleMin, T.rubbleMax) * damageMult));
+      const amount =
+        rollDodgeTier(ctx.rng, dodge.row, 'burn', dodge.bodyMult, T.rubbleTick) ??
+        Math.max(1, Math.round(ctx.rng.range(T.rubbleMin, T.rubbleMax) * damageMult));
       ctx.dealDamage(source, p, amount, false, 'physical', COUNCIL_NAMES.rubble, 'hit', true);
     }
   }
@@ -457,13 +469,16 @@ export function stepRubble(
   st.rubble = st.rubble.filter((r) => r.remaining > 1e-9);
 }
 
-/** Heroic: every standing pillar hums, hurting whoever stands close. */
+/** Heroic: every standing pillar hums, hurting whoever stands close (a
+ *  dodgeable burn: `dodge`'s row, one tick of pulseEvery, else the tuned
+ *  range times `damageMult`). */
 export function pulsePillars(
   ctx: SimContext,
   inst: InstanceSlot,
   source: Entity,
   players: readonly Entity[],
   damageMult: number,
+  dodge: CouncilDodge,
 ): number {
   let hits = 0;
   for (const p of councilPillars(ctx, inst)) {
@@ -482,7 +497,9 @@ export function pulsePillars(
       if (pl.dead) continue;
       const d = Math.hypot(pl.pos.x - p.e.pos.x, pl.pos.z - p.e.pos.z) - p.r;
       if (d > T.pulseReach) continue;
-      const amount = Math.max(1, Math.round(ctx.rng.range(T.pulseMin, T.pulseMax) * damageMult));
+      const amount =
+        rollDodgeTier(ctx.rng, dodge.row, 'burn', dodge.bodyMult, T.pulseEvery) ??
+        Math.max(1, Math.round(ctx.rng.range(T.pulseMin, T.pulseMax) * damageMult));
       ctx.dealDamage(source, pl, amount, false, 'nature', COUNCIL_NAMES.pulse, 'hit', true);
       hits++;
     }

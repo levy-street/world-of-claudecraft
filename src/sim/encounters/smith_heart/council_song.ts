@@ -42,6 +42,7 @@ import {
 } from './council_ids';
 import {
   beginBar,
+  burnRoll,
   type CouncilScope,
   jobHolder,
   living,
@@ -199,7 +200,8 @@ export function stepResonance(s: CouncilScope): number {
       s.ctx.dealDamage(
         source,
         q,
-        roll(s, source, T.resonanceMin, T.resonanceMax),
+        // A dodgeable burn, one tick of resonanceEvery (council_ids.ts `dodge`).
+        burnRoll(s, source, T.resonanceMin, T.resonanceMax, T.resonanceEvery),
         false,
         'nature',
         COUNCIL_NAMES.resonance,

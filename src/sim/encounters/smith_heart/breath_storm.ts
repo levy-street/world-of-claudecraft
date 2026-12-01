@@ -43,6 +43,7 @@ import {
 import {
   type BreathScope,
   beginBar,
+  burnRoll,
   corniceListeners,
   dropAura,
   dropBreathObject,
@@ -54,6 +55,7 @@ import {
   putMarker,
   roll,
   spawnBreathObject,
+  strikeRoll,
 } from './breath_scope';
 import { clearShoves } from './breath_shove';
 import { stepSky } from './breath_sky';
@@ -186,7 +188,8 @@ function stepSpots(s: BreathScope): void {
           s.ctx.dealDamage(
             s.boss,
             p,
-            roll(s, T.chargedMin, T.chargedMax),
+            // A dodgeable burn (breath_ids.ts `dodge`), a tick of chargedTick.
+            burnRoll(s, T.chargedMin, T.chargedMax, T.chargedTick),
             false,
             'nature',
             BREATH_NAMES.charged,
@@ -220,7 +223,8 @@ function stepSpots(s: BreathScope): void {
       s.ctx.dealDamage(
         s.boss,
         p,
-        barrage ? roll(s, T.strikeMin, T.strikeMax) : roll(s, T.drawnMin, T.drawnMax),
+        // A dodgeable strike either way (breath_ids.ts `dodge`).
+        barrage ? strikeRoll(s, T.strikeMin, T.strikeMax) : strikeRoll(s, T.drawnMin, T.drawnMax),
         false,
         'nature',
         barrage ? BREATH_NAMES.strike : BREATH_NAMES.drawn,
@@ -269,7 +273,7 @@ export function landFork(s: BreathScope, targetId: number | null): Entity[] {
   if (!living(t)) return [];
   const path = forkPath(t, livePlayers(s));
   let from: Entity = s.boss;
-  for (const p of path) {
+  for (const [i, p] of path.entries()) {
     s.ctx.emit({
       type: 'spellfx',
       sourceId: from.id,
@@ -278,10 +282,13 @@ export function landFork(s: BreathScope, targetId: number | null): Entity[] {
       fx: 'beam',
       ability: BREATH_CUES.fork,
     });
+    // Its first target cannot step out of it: the tuned range. Every player
+    // it LEAPS to stood too close (forkJump): a dodgeable strike
+    // (breath_ids.ts `dodge`).
     s.ctx.dealDamage(
       s.boss,
       p,
-      roll(s, T.forkMin, T.forkMax),
+      i === 0 ? roll(s, T.forkMin, T.forkMax) : strikeRoll(s, T.forkMin, T.forkMax),
       false,
       'nature',
       BREATH_NAMES.fork,

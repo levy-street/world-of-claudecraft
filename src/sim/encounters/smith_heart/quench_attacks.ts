@@ -16,7 +16,16 @@ import type { Entity } from '../../types';
 import { addCold } from './quench_cold';
 import { inAttackReach } from './quench_geometry';
 import { QUENCH_CASTS, QUENCH_NAMES, QUENCH_TUNING as T } from './quench_ids';
-import { at, beginBar, frostHit, livePlayers, local, type QuenchScope, roll } from './quench_scope';
+import {
+  at,
+  beginBar,
+  frostHit,
+  livePlayers,
+  local,
+  type QuenchScope,
+  roll,
+  strikeRoll,
+} from './quench_scope';
 import { quenchSay } from './quench_voice';
 
 /** The facing toward the guardian's tank (its current one if it has none). */
@@ -54,7 +63,13 @@ export function landBreath(s: QuenchScope, facing: number): Entity[] {
     const here = at(s, p);
     if (!inAttackReach(from, facing, here, T.breathRange, T.breathArcDeg)) continue;
     hit.push(p);
-    frostHit(s, p, roll(s, T.breathMin, T.breathMax), QUENCH_NAMES.breath);
+    // In the cone is a dodgeable strike (quench_ids.ts `dodge`); on the
+    // guardian's own target (the tank it is aimed at) the tuned range.
+    const amount =
+      p.id === s.boss.aggroTargetId
+        ? roll(s, T.breathMin, T.breathMax)
+        : strikeRoll(s, T.breathMin, T.breathMax);
+    frostHit(s, p, amount, QUENCH_NAMES.breath);
     addCold(s, p, T.breathCold);
   }
   return hit;

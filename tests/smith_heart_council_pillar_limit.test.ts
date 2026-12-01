@@ -20,6 +20,7 @@ import {
   COUNCIL_TUNING as T,
 } from '../src/sim/encounters/smith_heart';
 import { raisePillar } from '../src/sim/encounters/smith_heart/council_pillars';
+import { DODGE_TUNING, dodgeTierRange } from '../src/sim/encounters/smith_heart/dodge_tiers';
 import type { Entity, SimEvent } from '../src/sim/types';
 import { auraEffectDescriptor } from '../src/ui/aura_effect';
 import { t } from '../src/ui/i18n';
@@ -145,22 +146,22 @@ describe('Hammer Council: Narrow Shelter', () => {
     for (const p of behind) expect(wrathOn(ev, p)).toEqual([]);
   });
 
-  it('heroic: a fifth and all five take part of the blast', () => {
+  it('heroic: a fifth and all five take the dodge strike', () => {
     const f = pulled(5, 'heroic');
     const behind = hide(f, 5);
     const ev = land(f);
-    const mult = COUNCIL_DIFFICULTY.heroic.damageMult * COUNCIL_DIFFICULTY.heroic.wrathMult;
+    // Heroic's dodge row (2026-11-30, in place of crowdShare): a full cloth
+    // damage dealer left at 12 to 20 percent, never killed on its own (the
+    // review of 2026-11-09: no accidental wipe).
+    const [lo, hi] = dodgeTierRange(COUNCIL_DIFFICULTY.heroic.dodge, 'strike') ?? [0, 0];
+    const cloth = DODGE_TUNING.health;
     for (const p of behind) {
       const hits = wrathOn(ev, p);
       expect(hits.length).toBe(1);
-      expect(hits[0].amount).toBeLessThanOrEqual(
-        Math.ceil(T.wrathMax * mult * COUNCIL_DIFFICULTY.heroic.crowdShare),
-      );
-      expect(hits[0].amount).toBeGreaterThan(0);
-      // It hurts, about half a Heroic-geared cloth body (1,335), and never
-      // kills one on its own (the review of 2026-11-09: no accidental wipe).
-      expect(hits[0].amount).toBeGreaterThan(1335 * 0.5);
-      expect(hits[0].amount).toBeLessThan(1335 * 0.65);
+      expect(hits[0].amount).toBeGreaterThanOrEqual(Math.round(lo));
+      expect(hits[0].amount).toBeLessThanOrEqual(Math.round(hi));
+      expect(hits[0].amount).toBeGreaterThanOrEqual(cloth * 0.8);
+      expect(hits[0].amount).toBeLessThanOrEqual(cloth * 0.88);
     }
     expect(ev.some((e) => e.type === 'chat' && e.channel === 'raidWarning')).toBe(false);
   });
