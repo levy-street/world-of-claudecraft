@@ -271,7 +271,8 @@ export class Market {
   // the server's rebuild-only-on-change gate reads through browseRevFor. Every
   // mutation site must go through bumpBook/bumpCollections or the memo and the
   // server gate serve stale views; the wire-reachable mutating verbs (list,
-  // list-instance, buy, cancel, collect, expiry, rekey, purge, load) are each
+  // list-instance, buy, cancel, collect, auto-relist toggle, expiry and its
+  // relist, rekey, purge, load) are each
   // pinned against exactly that in tests/market_browse_cache.test.ts.
   private bookRev = 0;
   private browseRev = 0;
@@ -1291,11 +1292,12 @@ export class Market {
   // returned from expired listings.
   /** The seller's auto-relist choice (market_auto_relist.ts). 'new' sets whether
    *  their next listings start flagged; 'all' sets that AND flips every listing
-   *  they have up now. Needs no Merchant proximity: it moves no goods or gold,
-   *  only when the seller's own listings come home. */
+   *  they have up now. Gated on standing at a Merchant like every other market
+   *  verb (the Sell tab only shows there): a toggle advances the shared browse
+   *  revision, and nobody away from the stall should be able to drive that. */
   marketSetAutoRelist(on: boolean, scope: MarketAutoRelistScope, pid?: number): void {
     const r = this.ctx.resolve(pid);
-    if (!r) return;
+    if (!r || !this.nearMerchant(r.e)) return;
     const key = this.marketSellerKey(r.meta);
     const had = this.autoRelistSellers.has(key);
     if (on) this.autoRelistSellers.add(key);
@@ -1393,8 +1395,17 @@ export class Market {
       if (canAutoRelist(l, def, MARKET_MIN_PRICE, MARKET_MAX_PRICE)) {
         // Same row, same id, same price, same escrow: only the clock restarts.
         l.expiresAt = this.ctx.time + MARKET_LISTING_DURATION;
-        this.bumpBook();
         const relistMeta = this.metaByMarketSellerKey(l.sellerKey);
+        // The membership half-cut is an entitlement captured per listing; a
+        // relist is a fresh listing period, so it is re-captured from the
+        // seller's live membership when they are online. An offline seller's
+        // row keeps its stamp, the same rule a listing already follows while
+        // its seller is away.
+        if (relistMeta) {
+          if (membershipActive(relistMeta, this.ctx.time)) l.membershipDiscount = true;
+          else delete l.membershipDiscount;
+        }
+        this.bumpBook();
         if (relistMeta && def) {
           this.ctx.emit({
             type: 'log',

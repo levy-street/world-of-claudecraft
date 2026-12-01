@@ -258,6 +258,84 @@ describe('World Market auto-relist in the sim', () => {
     expect(only(sim, pid)).toMatchObject({ count: 3, autoRelist: true });
   });
 
+  it('ignores a toggle from anyone not standing at a Merchant', () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    const rev = sim.marketBrowseRevFor(pid);
+    const e = sim.entities.get(pid);
+    if (!e) throw new Error('missing entity');
+    e.pos.x += 500;
+    e.prevPos = { ...e.pos };
+    sim.marketSetAutoRelist(true, 'all', pid);
+    standAtMerchant(sim, pid);
+    expect(sim.marketBrowseRevFor(pid)).toBe(rev);
+    expect(info(sim, pid).autoRelistNew).toBe(false);
+  });
+
+  it('relists an instanced listing with its exact escrowed payload', () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    const payload = { enchant: 'ench_stat_str', rolled: { stats: { str: 2 } } };
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItemInstance('oiled_boots', payload, pid);
+    sim.marketListInstance('oiled_boots', 500, payload, pid);
+    const { id } = only(sim, pid);
+    expireNow(sim, only(sim, pid));
+    expect(only(sim, pid)).toMatchObject({ id, count: 1, price: 500, instance: payload });
+    expect(info(sim, pid).collectionItems).toEqual([]);
+  });
+
+  it('relists while the seller is offline, without a log line for anyone', () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItem('wolf_fang', 1, pid);
+    sim.marketList('wolf_fang', 1, 100, pid);
+    const row = only(sim, pid);
+    sim.removePlayer(pid);
+    const events = expireNow(sim, row);
+    expect(sim.marketListings.filter((l) => l.id === row.id)).toHaveLength(1);
+    expect(row.expiresAt).toBeGreaterThan(sim.time);
+    expect(
+      events.some((e) => e.type === 'log' && /relisted/.test((e as { text: string }).text)),
+    ).toBe(false);
+  });
+
+  it("re-captures an online seller's membership discount on each relist", () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItem('wolf_fang', 1, pid);
+    sim.marketList('wolf_fang', 1, 100, pid);
+    const row = only(sim, pid);
+    const meta = sim.players.get(pid);
+    if (!meta) throw new Error('missing meta');
+    // A lapsed member: the stamp from listing time does not ride a new period.
+    row.membershipDiscount = true;
+    meta.membershipExpiresAt = 0;
+    expireNow(sim, row);
+    expect('membershipDiscount' in only(sim, pid)).toBe(false);
+    // An active member picks it up on the next relist.
+    meta.membershipExpiresAt = sim.time + 10 * LISTING_SECONDS;
+    expireNow(sim, only(sim, pid));
+    expect(only(sim, pid).membershipDiscount).toBe(true);
+  });
+
+  it("the expiry relist and turning 'all' off both advance the browse revision", () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItem('wolf_fang', 1, pid);
+    sim.marketList('wolf_fang', 1, 100, pid);
+    const rev = () => sim.marketBrowseRevFor(pid) ?? -1;
+    const r0 = rev();
+    expireNow(sim, only(sim, pid));
+    const r1 = rev();
+    expect(r1).toBeGreaterThan(r0);
+    sim.marketSetAutoRelist(false, 'all', pid);
+    expect(rev()).toBeGreaterThan(r1);
+  });
+
   it('persists the flag and the preference, and an older save loads unflagged', () => {
     const sim = makeWorld();
     const pid = seller(sim);

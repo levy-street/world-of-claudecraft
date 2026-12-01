@@ -197,8 +197,10 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // Sim.sitOnSeat) on feature/walkable-tavern-aaa: 248/262/14 on its own. Merged with
 // the v0.45.0 integration's 262/276: 263/277/14.
 // Main commands plus Gourdlight Eve trick-or-treat.
-const EXPECTED_SEND_COUNT = 273;
-const EXPECTED_DISPATCH_COUNT = 287;
+// The World Market's auto-relist toggle adds market_set_auto_relist (sent by
+// ClientWorld.marketSetAutoRelist, dispatched to Sim.marketSetAutoRelist): 274/288.
+const EXPECTED_SEND_COUNT = 274;
+const EXPECTED_DISPATCH_COUNT = 288;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch

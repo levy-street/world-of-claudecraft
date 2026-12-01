@@ -1285,7 +1285,6 @@ export class MarketWindow {
     const view = buildMarketAutoRelist(info);
     const wrap = document.createElement('div');
     wrap.className = 'mkt-relist';
-    wrap.setAttribute('role', 'group');
     wrap.innerHTML =
       `<label class="mkt-relist-toggle"><input type="checkbox" class="mkt-relist-new ui-check" aria-describedby="mkt-relist-new-hint"> <span>${esc(t('hudChrome.marketWindow.autoRelistNew'))}</span></label>` +
       `<p class="mkt-relist-hint ui-muted" id="mkt-relist-new-hint">${esc(t('hudChrome.marketWindow.autoRelistNewHint'))}</p>` +
@@ -1293,11 +1292,16 @@ export class MarketWindow {
       `<p class="mkt-relist-hint ui-muted" id="mkt-relist-all-hint">${esc(t('hudChrome.marketWindow.autoRelistAllHint'))}</p>`;
     const newBox = wrap.querySelector<HTMLInputElement>('.mkt-relist-new');
     const allBox = wrap.querySelector<HTMLInputElement>('.mkt-relist-all');
+    // Each toggle clears the memo so the next echo always repaints the boxes,
+    // even when the server refused or ignored the change and the signature is
+    // unchanged: the boxes then snap back to what the server holds.
     newBox?.addEventListener('change', () => {
+      this.lastAutoRelistSig = '';
       this.deps.world().marketSetAutoRelist(newBox.checked, 'new');
       audio.click();
     });
     allBox?.addEventListener('change', () => {
+      this.lastAutoRelistSig = '';
       this.deps.world().marketSetAutoRelist(allBox.checked, 'all');
       audio.click();
     });
