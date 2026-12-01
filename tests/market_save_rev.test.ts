@@ -54,10 +54,7 @@ function savedShape(sim: Sim): unknown {
     JSON.stringify({
       ...s,
       listings: s.listings.map(({ secondsLeft: _s, ...l }) => l),
-      orders: s.orders?.map((o) => {
-        const { secondsLeft: _o, expiresIn: _e, ...rest } = o as Record<string, unknown>;
-        return rest;
-      }),
+      orders: s.orders?.map(({ secondsLeft: _o, ...o }) => o),
     }),
   );
 }
