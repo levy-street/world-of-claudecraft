@@ -99,8 +99,10 @@ named legend. The retune changes three things and nothing else:
   `perfectingBonus` record stays primary-only and frozen (swaps move it
   exactly); `perfectedCollectionTopUp` in
   `src/sim/professions/perfecting_bonus.ts` derives every other line (armor,
-  crit and haste rating, Spell and Healing Power) from the def by the item
-  model's own primary-budget ratio between the two item levels, plus any
+  crit and haste rating, Spell and Healing Power) from the def through
+  `itemLevelLineBonuses` (`src/sim/loot_quality/core.ts`), the same rule loot
+  quality uses to raise a piece's item level (armor and ratings linear in the
+  rise, Spell and Healing Power along their own lanes), plus any
   primary difference on a copy minted under the old three-level rule. It is
   added in `activeItemInstanceStats`, the one projection recalc, tooltips,
   comparison, and auto-equip share, so already-Perfected copies are lifted
@@ -109,12 +111,21 @@ named legend. The retune changes three things and nothing else:
   sub-cap rule, its refusal line, and its tooltip key stay for a future lower
   cap; the tooltip row only shows while the sub-cap binds.
 
-Example (Striker mail): the chest gains +2 Str, +2 Sta, +61 armor, +10 crit and
-+4 haste rating (was +1 Str, +1 Sta); the boots gain +2 Str, +1 Sta, +48 armor,
-+11 crit and +5 haste rating (was +1 Sta). Pinned in
+Example (Striker mail): the chest gains +2 Str, +2 Sta, +65 armor, +10 crit and
++4 haste rating (was +1 Str, +1 Sta); the boots gain +2 Str, +1 Sta, +44 armor,
++10 crit and +4 haste rating (was +1 Sta). Pinned in
 `tests/perfecting_bonus.test.ts`. The base-gear budgets and the balance
 report's base-pair measurements are unchanged; its Perfected columns predate
 this retune and understate the Perfected pair.
+
+Balance consequence, stated for the sign-off: no chest in the game is above
+item level 35, and the only armor above it are two outliers (the Heart of the
+Rift neck and the Varkhul Emberward off-hand); every Ignivar raid piece, tier
+sets included, is at most 35. A Perfected collection piece now sits
+six item levels above the raid that supplies its reagents, on every line, and
+a player may wear two. Crafted gear deliberately outranks raid loot here; a
+smaller tier (the whole piece at +3, item level 38) is the fallback if that
+is too far.
 
 ## Ownership and seams
 

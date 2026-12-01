@@ -7,7 +7,8 @@
 // frozen per-copy primary record (`perfectingBonus`, baked into rolled.stats
 // at the rank-4 stamp and moved exactly by swaps) carries the primary lines,
 // and perfectedCollectionTopUp below derives everything else from the def
-// (ratings, flat armor, Spell and Healing Power, plus the primary difference
+// through the loot-quality item-level rule (ratings, flat armor, Spell and
+// Healing Power, plus the primary difference
 // for a copy minted under an earlier, smaller increase). The top-up is never
 // stored: it follows the `perfected` flag through the shared active-stats
 // projection (item_instance_stats.ts), so combat, tooltips and comparison
@@ -25,6 +26,7 @@ import {
   TWOHAND_STAT_MULT,
   tierDeltaStats,
 } from '../item_budget';
+import { itemLevelLineBonuses } from '../loot_quality/core';
 import type { CoreStats, ItemDef, ItemInstancePayload } from '../types';
 import type { ProfessionRecipeRecord } from './types';
 
@@ -32,8 +34,12 @@ export const PERFECTED_SOURCE_LEVEL = 28;
 export const COLLECTION_PERFECTING_SOURCE_INCREASE = 6;
 export const MAX_PERFECTING_BONUS_STAT = 10000;
 
+function itemLevelAtSource(def: ItemDef, sourceLevel: number): number {
+  return Math.max(1, sourceLevel + (QUALITY_ILVL_BONUS[def.quality ?? 'common'] ?? 0));
+}
+
 function budgetAtSource(def: ItemDef, sourceLevel: number): number {
-  const ilvl = Math.max(1, sourceLevel + (QUALITY_ILVL_BONUS[def.quality ?? 'common'] ?? 0));
+  const ilvl = itemLevelAtSource(def, sourceLevel);
   const base = primaryStatBudget(ilvl, def.quality, def.slot, slotStatMultForItem(def));
   return def.kind === 'weapon' && def.hand === 'twohand'
     ? Math.round(base * TWOHAND_STAT_MULT)
@@ -96,21 +102,11 @@ export function withPerfectingBonus(
   return { ...payload, perfectingBonus: perfectedBonusStats(def, recipe) ?? {} };
 }
 
-// The non-primary item lines a Perfected collection piece scales, keyed by
-// the rolled.stats key the recalc merge reads (entity.ts recalcPlayerStats):
-// the def's flat `healPower` lands as rolled `healingPower`.
-const COLLECTION_SCALED_LINES: readonly (readonly [string, (def: ItemDef) => number])[] = [
-  ['armor', (def) => def.stats?.armor ?? 0],
-  ['critRating', (def) => def.critRating ?? 0],
-  ['hasteRating', (def) => def.hasteRating ?? 0],
-  ['spellPower', (def) => def.spellPower ?? 0],
-  ['healingPower', (def) => def.healPower ?? 0],
-];
-
 /** The full Perfected delta of a Crucible collection piece over its crafted
  *  self: the primary lines at the raised source level (perfectedBonusStats),
- *  and every other budgeted line grown by the same primary-budget ratio the
- *  item model applies between the two item levels. Null off-collection. */
+ *  and every other line raised by the same item-level rule loot quality uses
+ *  (itemLevelLineBonuses), so one rise of N item levels grows a piece the
+ *  same way in both systems. Null off-collection. */
 export function perfectedCollectionProfile(def: ItemDef): Record<string, number> | null {
   if (!crucibleCollectionForItem(def.id) || !def.slot || !def.stats) return null;
   const level = CRUCIBLE_COLLECTION_RECIPE_LEVEL;
@@ -119,10 +115,12 @@ export function perfectedCollectionProfile(def: ItemDef): Record<string, number>
   for (const [stat, value] of Object.entries(perfectedBonusStats(def, { level }) ?? {})) {
     if (value) profile[stat] = value;
   }
-  const before = budgetAtSource(def, level);
-  const growth = budgetAtSource(def, level + COLLECTION_PERFECTING_SOURCE_INCREASE) / before - 1;
-  for (const [key, read] of COLLECTION_SCALED_LINES) {
-    const delta = Math.round(read(def) * growth);
+  const lines = itemLevelLineBonuses(
+    def,
+    itemLevelAtSource(def, level),
+    COLLECTION_PERFECTING_SOURCE_INCREASE,
+  );
+  for (const [key, delta] of Object.entries(lines)) {
     if (delta !== 0) profile[key] = (profile[key] ?? 0) + delta;
   }
   return profile;

@@ -6,9 +6,15 @@ import {
 import { STATIONS } from '../src/sim/content/professions';
 import { ITEMS } from '../src/sim/data';
 import { recalcPlayerStats } from '../src/sim/entity';
-import { primaryStatBudget, staminaBaseline, statIdentity } from '../src/sim/item_budget';
+import {
+  PRIMARY_STATS,
+  primaryStatBudget,
+  staminaBaseline,
+  statIdentity,
+} from '../src/sim/item_budget';
 import { activeItemInstanceStats } from '../src/sim/item_instance_stats';
 import { itemInstanceLevel } from '../src/sim/item_level';
+import { qualityBonusesAtLevel } from '../src/sim/loot_quality/core';
 import { isEnchantedInstance } from '../src/sim/professions/enchanting';
 import {
   COLLECTION_PERFECTING_SOURCE_INCREASE,
@@ -125,7 +131,7 @@ describe('a Perfected collection piece reads as the whole item six levels higher
     expect(perfectedCollectionProfile(chest)).toEqual({
       str: 2,
       sta: 2,
-      armor: 61,
+      armor: 65,
       critRating: 10,
       hasteRating: 4,
     });
@@ -133,23 +139,44 @@ describe('a Perfected collection piece reads as the whole item six levels higher
     expect(perfectedCollectionProfile(boots)).toEqual({
       str: 2,
       sta: 1,
-      armor: 48,
-      critRating: 11,
-      hasteRating: 5,
+      armor: 44,
+      critRating: 10,
+      hasteRating: 4,
     });
     expect(perfectedCollectionProfile(robe)).toEqual({
       int: 3,
       spi: 1,
       sta: 2,
-      armor: 17,
+      armor: 18,
       critRating: 4,
       hasteRating: 10,
-      spellPower: 3,
-    });
-    expect(perfectedCollectionProfile(healerBoots)).toMatchObject({
       spellPower: 2,
-      healingPower: 1,
     });
+    // The same item-level rule loot quality uses: Spell and Healing Power
+    // follow their own lanes, so a small Healing Power line can round to no
+    // growth over six levels and is then omitted rather than pinned as 0.
+    const healer = perfectedCollectionProfile(healerBoots)!;
+    expect(healer.spellPower).toBe(1);
+    expect(healer.healingPower).toBeUndefined();
+  });
+
+  it('raises the non-primary lines by the same rule loot quality uses for six item levels', () => {
+    // Loot-quality tier 3 is +6 item levels; both systems share
+    // itemLevelLineBonuses, so a piece raised six levels gains the same armor,
+    // ratings, and Spell or Healing Power either way.
+    const quality = { version: 1, tier: 3, weights: [1, 1, 1, 1, 1] } as const;
+    const nonPrimary = (bonus: Record<string, number>) =>
+      Object.fromEntries(
+        Object.entries(bonus).filter(
+          ([key, value]) => value !== 0 && !(PRIMARY_STATS as readonly string[]).includes(key),
+        ),
+      );
+    expect(quality.tier * 2).toBe(COLLECTION_PERFECTING_SOURCE_INCREASE);
+    for (const def of Object.values(CRUCIBLE_COLLECTION_ITEMS)) {
+      expect(nonPrimary(perfectedCollectionProfile(def)!), def.id).toEqual(
+        nonPrimary(qualityBonusesAtLevel(def, { ...quality, weights: [1, 1, 1, 1, 1] }, 35)),
+      );
+    }
   });
 
   it('grows every collection piece on every line it carries, never shrinking one', () => {
@@ -193,7 +220,7 @@ describe('a Perfected collection piece reads as the whole item six levels higher
     expect(activeItemInstanceStats(payload, chest)).toEqual({
       str: 2,
       sta: 2 + enchant.sta,
-      armor: 61,
+      armor: 65,
       critRating: 10,
       hasteRating: 4,
     });
@@ -224,7 +251,7 @@ describe('a Perfected collection piece reads as the whole item six levels higher
       t('itemUi.tooltip.stat', { value: itemNumber(value), stat: itemStatName(stat) });
     const html = itemCombatTooltipLines(chest, perfected);
     // The derived armor folds into the base armor line, never a second line.
-    expect(html).toContain(t('itemUi.tooltip.armorStat', { value: itemNumber(380 + 61) }));
+    expect(html).toContain(t('itemUi.tooltip.armorStat', { value: itemNumber(380 + 65) }));
     expect(html).not.toContain(t('itemUi.tooltip.armorStat', { value: itemNumber(380) }));
     // The frozen primary record renders once as the copy's own bonus lines.
     expect(html).toContain(line(2, 'str'));
@@ -266,8 +293,8 @@ describe('a Perfected collection piece reads as the whole item six levels higher
         rolled: { stats: { ...bonus } as Record<string, number> },
       },
     });
-    // Exact: Strength derives no armor, so a double count would read 122.
-    expect(e.stats.armor - armorBefore).toBe(61);
+    // Exact: Strength derives no armor, so a double count would read 130.
+    expect(e.stats.armor - armorBefore).toBe(65);
     expect(e.critRating - critBefore).toBe(10);
     expect(e.hasteRating - hasteBefore).toBe(4);
   });
