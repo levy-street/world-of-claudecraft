@@ -7,25 +7,30 @@
 // whole 50 ms tick) before Postgres rewrites and WAL-logs all of it. Most of
 // those writes on a quiet realm carried nothing new.
 //
-// The gate reads Market.saveRev, a revision every saved-state mutation advances
-// (src/sim/market.ts; one pin per mutating verb in
-// tests/market_autosave_gate.test.ts), and lets the AUTOSAVE skip while it holds
+// The gate reads Market.saveRev, a revision every player- or host-driven
+// saved-state mutation advances (src/sim/market.ts; one pin per mutating verb
+// in tests/market_save_rev.test.ts), and lets the AUTOSAVE skip while it holds
 // still since the last successful write.
 //
-// THE CLOCK-DERIVED FIELDS, and why there is a forced-write floor. A listing is
-// saved as `secondsLeft` (expiresAt minus the sim clock) and an order the same
-// way, because sim.time resets each boot. Those values change every second
-// without any mutation, so a skipped save is not byte-identical to the one it
-// skipped: after a crash, every listing restores with the time it had at the
-// last real write, that is, slightly MORE time left than it should. Left
-// unbounded that drift is the length of the quiet spell, which on an empty
-// overnight realm could be hours. So the gate forces a write anyway once
+// THE CLOCK, and why there is a forced-write floor. A listing is saved as
+// `secondsLeft` (expiresAt minus the sim clock) and an order the same way,
+// because sim.time resets each boot. Those values change every second without
+// any mutation, so a skipped save is not byte-identical to the one it skipped:
+// after a crash, every listing restores with the time it had at the last real
+// write, that is, slightly MORE time left than it should. Expiry is treated the
+// same way on purpose (Market.bumpBookByClock): it is a pure function of the
+// saved state and the clock, so a save from before an expiry restores the row
+// live with its last-written secondsLeft (still buyable or fillable for at most
+// the bound below), then the sweep expires it again into the same collection.
+// Counting expiry as a change would keep a big book permanently due (a 60k book
+// expires about ten rows per 30 s window), which is the case this gate exists
+// for. Left unbounded the drift is the length of the quiet spell, which on an
+// empty overnight realm could be hours, so the gate forces a write once
 // MARKET_FORCED_SAVE_SECONDS (10 minutes) of sim time has passed since the last
-// one: a crash can hand a listing at most ten extra minutes on a 48 hour
-// duration (and an order at most ten on its week), while a quiet book still
-// drops from 120 writes an hour to 6. Expiry itself is a mutation (the sweep
-// removes the row and bumps the revision), so an expired listing is never kept
-// alive by a skipped save; the drift only ever applies to rows still listed.
+// one. It fires on the first autosave past that mark, so the bound is about ten
+// and a half minutes plus the crash window the 30 s cadence always had: on a 48
+// hour listing (and an order's week) that is small, while a quiet book drops
+// from 120 writes an hour to 6.
 //
 // SCOPE. Only the autosave consults `due()` (through `ifDue`). Every other market write (shutdown,
 // rekey, purge, the admin paths) stays unconditional, and the leave path's

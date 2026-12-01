@@ -107,7 +107,9 @@ describe('marketAutosaveGateFor', () => {
   });
 });
 
-describe('GameServer periodic market autosave', () => {
+// Building a GameServer takes tens of seconds on a loaded host; the default
+// 20 s timeout would cut a test mid-flight and bleed its writes into the next.
+describe('GameServer periodic market autosave', { timeout: 180_000 }, () => {
   beforeEach(() => vi.clearAllMocks());
 
   const autosave = async (server: GameServer) => {

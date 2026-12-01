@@ -259,9 +259,10 @@ export class Market {
   // pinned against exactly that in tests/market_browse_cache.test.ts.
   private bookRev = 0;
   private browseRev = 0;
-  // Persistence revision: advances on every change to state serializeMarket
-  // writes (listings, collections and their sale ledgers, the order board, the
-  // id counters). It rides the same two bump funnels as browseRev, because every
+  // Persistence revision: advances on every player- or host-driven change to
+  // state serializeMarket writes (listings, collections and their sale ledgers,
+  // the order board, the id counters); clock-driven expiry is the one exception
+  // (see bumpBookByClock). It rides the same two bump funnels as browseRev, because every
   // saved-state mutation already has to reach one of them for the browse gate
   // (the pins in tests/market_browse_cache.test.ts); kept as its own counter so
   // the save gate never depends on what a browse snapshot happens to observe.
@@ -333,9 +334,25 @@ export class Market {
     this.persistRev++;
   }
 
+  // The expiry sweep's bump: the browse views must repaint, but persistRev
+  // deliberately holds. An expiry is a pure function of the saved state and the
+  // clock, so it is self-healing across a crash: a save taken before it restores
+  // the row with the secondsLeft it had at that write (so it stays live, and
+  // buyable or fillable, for at most the forced-write interval), and the sweep
+  // then expires it again with the same return (or refund) into the same
+  // collection. Nothing dupes or is lost: the returned goods and copper existed
+  // only in memory. That is exactly the secondsLeft drift the autosave gate
+  // already bounds with its forced write (server/market_autosave_gate.ts), and counting
+  // it would keep a large book permanently due (a 60k book expires about ten
+  // rows per 30 s autosave window), which is the case the gate exists for.
+  private bumpBookByClock(): void {
+    this.bookRev++;
+    this.browseRev++;
+  }
+
   /** The persistence revision (see the field): unchanged means a fresh
-   *  serializeMarket would match the last one apart from the clock-derived
-   *  secondsLeft / order expiry fields. */
+   *  serializeMarket differs from the last one only by the clock (secondsLeft,
+   *  and expiries the first sweep after a restore would replay). */
   get saveRev(): number {
     return this.persistRev;
   }
@@ -1363,12 +1380,12 @@ export class Market {
   // Once a second: return expired player listings to their seller's collection.
   private updateMarket(): void {
     if (this.ctx.tickCount % 20 !== 0) return;
-    if (this.orderBook.expire(this.ctx.time)) this.bumpBook();
+    if (this.orderBook.expire(this.ctx.time)) this.bumpBookByClock();
     for (let i = this.marketListings.length - 1; i >= 0; i--) {
       const l = this.marketListings[i];
       if (l.house || this.ctx.time < l.expiresAt) continue;
       this.marketListings.splice(i, 1);
-      this.bumpBook();
+      this.bumpBookByClock();
       // Conditional spread: a plain row must not grow an `instance: undefined`/
       // `craftedRecipeId: undefined` key (rows are persisted and diffed
       // byte-for-byte). BOTH are spread independently because a row can carry

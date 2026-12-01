@@ -78,7 +78,7 @@ function myListing(sim: Sim, pid: number) {
 }
 
 describe('Market.saveRev: every mutating verb advances it', () => {
-  it('list, partial buy, full buy, collect, cancel, expiry', () => {
+  it('list, partial buy, full buy, collect, cancel', () => {
     const sim = makeWorld();
     const seller = player(sim, 'Seller');
     const buyer = player(sim, 'Buyer', 100_000);
@@ -93,14 +93,22 @@ describe('Market.saveRev: every mutating verb advances it', () => {
 
     sim.marketList(FANG, 1, 100, seller);
     expectBumps(sim, 'cancel', () => sim.marketCancel(myListing(sim, seller).id, seller));
+  });
 
-    sim.marketCollect(seller);
-    sim.addItem(FANG, 1, seller);
-    sim.marketList(FANG, 1, 100, seller);
-    myListing(sim, seller).expiresAt = sim.time;
-    expectBumps(sim, 'expiry', () => {
-      for (let i = 0; i < 21; i++) sim.tick();
+  it('market sweep, and an order placed against existing listings (instant fill)', () => {
+    const sim = makeWorld();
+    const seller = player(sim, 'Seller');
+    const buyer = player(sim, 'Buyer', 100_000);
+    sim.addItem(ORE, 6, seller);
+    sim.marketList(ORE, 2, 20, seller);
+    sim.marketList(ORE, 2, 20, seller);
+    expectBumps(sim, 'sweep', () => {
+      expect(sim.marketSweep(ORE, 2, 1_000, buyer)).toHaveLength(1);
     });
+    sim.marketList(ORE, 2, 20, seller);
+    const listed = sim.marketListings.filter((l) => !l.house && l.itemId === ORE).length;
+    expectBumps(sim, 'order place instant fill', () => sim.marketOrderPlace(ORE, 2, 10, buyer));
+    expect(sim.marketListings.filter((l) => !l.house && l.itemId === ORE).length).toBe(listed - 1);
   });
 
   it('list-instance', () => {
@@ -112,7 +120,7 @@ describe('Market.saveRev: every mutating verb advances it', () => {
     );
   });
 
-  it('the order board: place, fill, cancel, expiry', () => {
+  it('the order board: place, fill, cancel', () => {
     const sim = makeWorld();
     const buyer = player(sim, 'Buyer', 100_000);
     const seller = player(sim, 'Seller');
@@ -122,13 +130,6 @@ describe('Market.saveRev: every mutating verb advances it', () => {
     const id = sim.marketOrders[0].id;
     expectBumps(sim, 'order fill', () => sim.marketOrderFill(id, 2, seller));
     expectBumps(sim, 'order cancel', () => sim.marketOrderCancel(id, buyer));
-
-    sim.marketOrderPlace(ORE, 2, 10, buyer);
-    sim.marketOrders[0].expiresAt = sim.time - 1;
-    expectBumps(sim, 'order expiry', () => {
-      for (let i = 0; i < 21; i++) sim.tick();
-    });
-    expect(sim.marketOrders).toHaveLength(0);
   });
 
   it('rekey, purge, load, and the legacy name-keyed collection merge', () => {
@@ -175,5 +176,40 @@ describe('Market.saveRev: holds still when nothing saved changed', () => {
 
     expect(sim.market.saveRev).toBe(rev);
     expect(savedShape(sim)).toEqual(shape);
+  });
+});
+
+describe('Market.saveRev: clock-driven expiry is left to the forced write', () => {
+  // Expiry repaints the browse view but holds the save revision
+  // (Market.bumpBookByClock), because it is self-healing across a crash: a save
+  // taken before it, restored, replays the same expiry on the first sweep. Both
+  // halves are pinned: the revision holds, and the replay lands on the exact
+  // state the live book reached.
+  it('listing and order expiry hold saveRev, and a pre-expiry save replays to the same state', () => {
+    const sim = makeWorld();
+    const seller = player(sim, 'Seller');
+    const buyer = player(sim, 'Buyer', 100_000);
+    sim.addItem(FANG, 1, seller);
+    sim.marketList(FANG, 1, 100, seller);
+    sim.marketOrderPlace(ORE, 2, 10, buyer);
+    myListing(sim, seller).expiresAt = sim.time;
+    sim.marketOrders[0].expiresAt = sim.time;
+    const preExpiry = sim.serializeMarket();
+    const rev = sim.market.saveRev;
+    const browseRev = sim.marketBrowseRevFor(seller);
+    const before = savedShape(sim);
+
+    for (let i = 0; i < 21; i++) sim.tick();
+    expect(sim.marketListings.some((l) => !l.house)).toBe(false);
+    expect(sim.marketOrders).toHaveLength(0);
+    expect(savedShape(sim)).not.toEqual(before);
+    expect(sim.market.saveRev).toBe(rev);
+    expect(sim.marketBrowseRevFor(seller)).not.toBe(browseRev);
+
+    // The crash: a fresh process restores the pre-expiry save and runs a sweep.
+    const restored = makeWorld();
+    restored.loadMarket(preExpiry);
+    for (let i = 0; i < 21; i++) restored.tick();
+    expect(savedShape(restored)).toEqual(savedShape(sim));
   });
 });
