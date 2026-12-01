@@ -7,10 +7,13 @@ import { describe, expect, it } from 'vitest';
 import { dispatchMarketCommand } from '../server/market_commands';
 import { ITEMS } from '../src/sim/data';
 import {
+  AUTO_RELIST_INACTIVE_SECONDS,
   applyAutoRelist,
   canAutoRelist,
   isMarketAutoRelistScope,
+  sanitizeAutoRelistSeen,
   sanitizeAutoRelistSellers,
+  sellerAutoRelistLapsed,
 } from '../src/sim/market_auto_relist';
 import { Sim } from '../src/sim/sim';
 import type { Entity, ItemDef } from '../src/sim/types';
@@ -79,6 +82,18 @@ function logTexts(events: ReturnType<Sim['tick']>, pid: number): string[] {
 
 const plainDef = { kind: 'junk' } as unknown as ItemDef;
 
+// The inactivity cutoff's once-a-minute sweep, run directly: a real minute is
+// 1,200 full-world ticks, which one wiring test below pays once.
+function sweepSeen(sim: Sim): void {
+  (sim as unknown as { market: { refreshAutoRelistSeen(): void } }).market.refreshAutoRelistSeen();
+}
+
+// Tick only up to the next minute boundary, where updateMarket runs the sweep.
+function tickToNextMinute(sim: Sim): void {
+  const n = 20 * 60 - (sim.tickCount % (20 * 60));
+  for (let i = 0; i <= n; i++) sim.tick();
+}
+
 describe('market_auto_relist pure rules', () => {
   it('accepts exactly the two named scopes on the wire', () => {
     expect(isMarketAutoRelistScope('new')).toBe(true);
@@ -114,6 +129,31 @@ describe('market_auto_relist pure rules', () => {
     expect(applyAutoRelist(rows, mine, true)).toBe(0);
     expect(applyAutoRelist(rows, mine, false)).toBe(2);
     expect(rows.every((r) => !('autoRelist' in r))).toBe(true);
+  });
+
+  it('reads a seller as lapsed only past two weeks, and unknown as active', () => {
+    expect(sellerAutoRelistLapsed(undefined, 1e9)).toBe(false);
+    expect(sellerAutoRelistLapsed(0, AUTO_RELIST_INACTIVE_SECONDS)).toBe(false);
+    expect(sellerAutoRelistLapsed(0, AUTO_RELIST_INACTIVE_SECONDS + 1)).toBe(true);
+    expect(AUTO_RELIST_INACTIVE_SECONDS).toBe(14 * 24 * 3600);
+  });
+
+  it('sanitizes the persisted last-seen rows', () => {
+    expect(sanitizeAutoRelistSeen(null)).toEqual([]);
+    expect(
+      sanitizeAutoRelistSeen([
+        { key: '7', secondsAgo: 30 },
+        { key: '7', secondsAgo: 99 },
+        { key: '', secondsAgo: 1 },
+        { key: '8', secondsAgo: -5 },
+        { key: '9', secondsAgo: Number.NaN },
+        { key: 9, secondsAgo: 1 },
+        null,
+      ]),
+    ).toEqual([
+      { key: '7', secondsAgo: 30 },
+      { key: '8', secondsAgo: 0 },
+    ]);
   });
 
   it('sanitizes the persisted seller list', () => {
@@ -321,7 +361,7 @@ describe('World Market auto-relist in the sim', () => {
     expect(only(sim, pid).membershipDiscount).toBe(true);
   });
 
-  it("the expiry relist and turning 'all' off both advance the browse revision", () => {
+  it("an expiry relist leaves the browse revision alone, turning 'all' off advances it", () => {
     const sim = makeWorld();
     const pid = seller(sim);
     sim.marketSetAutoRelist(true, 'new', pid);
@@ -329,11 +369,78 @@ describe('World Market auto-relist in the sim', () => {
     sim.marketList('wolf_fang', 1, 100, pid);
     const rev = () => sim.marketBrowseRevFor(pid) ?? -1;
     const r0 = rev();
+    // Nothing a browse row shows moves on a relist, so the sorted book is not
+    // invalidated (a re-sort per relist is the cost this avoids on a big book).
     expireNow(sim, only(sim, pid));
-    const r1 = rev();
-    expect(r1).toBeGreaterThan(r0);
+    expect(rev()).toBe(r0);
     sim.marketSetAutoRelist(false, 'all', pid);
-    expect(rev()).toBeGreaterThan(r1);
+    expect(rev()).toBeGreaterThan(r0);
+  });
+
+  // Builds a book whose only flagged seller is offline and was last seen
+  // `daysAgo` days ago (through the persisted last-seen rows, since 14 days of
+  // ticks is not something a unit test can run), then expires the listing.
+  function offlineSellerExpiry(daysAgo: number) {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItem('wolf_fang', 1, pid);
+    sim.marketList('wolf_fang', 1, 100, pid);
+    const save = sim.serializeMarket();
+    save.autoRelistSeen = [{ key: String(pid), secondsAgo: daysAgo * 24 * 3600 }];
+    const later = makeWorld();
+    later.loadMarket(JSON.parse(JSON.stringify(save)));
+    const row = later.marketListings.find((l) => !l.house);
+    if (!row) throw new Error('missing loaded row');
+    expireNow(later, row);
+    return { later, key: String(pid), id: row.id };
+  }
+
+  it('keeps relisting while the seller was online within the last two weeks', () => {
+    const { later, id } = offlineSellerExpiry(13);
+    expect(later.marketListings.some((l) => l.id === id)).toBe(true);
+  });
+
+  it('sends a flagged listing home once its seller has been away for over two weeks', () => {
+    const { later, key, id } = offlineSellerExpiry(15);
+    expect(later.marketListings.some((l) => l.id === id)).toBe(false);
+    const col = later.serializeMarket().collections.find((c) => c.key === key);
+    expect(col?.items.map((s) => s.itemId)).toEqual(['wolf_fang']);
+  });
+
+  it('an online seller anywhere in the world is seen by the minute sweep', () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItem('wolf_fang', 1, pid);
+    sim.marketList('wolf_fang', 1, 100, pid);
+    const e = sim.entities.get(pid);
+    if (!e) throw new Error('missing entity');
+    e.pos.x += 500; // away from the Merchant, still online
+    e.prevPos = { ...e.pos };
+    tickToNextMinute(sim);
+    const seen = sim.serializeMarket().autoRelistSeen ?? [];
+    expect(seen.map((r) => r.key)).toEqual([String(pid)]);
+    expect(seen[0].secondsAgo).toBeLessThanOrEqual(60);
+  });
+
+  it('round-trips the last-seen rows and drops them with the flag or the seller', () => {
+    const sim = makeWorld();
+    const pid = seller(sim);
+    sim.marketSetAutoRelist(true, 'new', pid);
+    sim.addItem('wolf_fang', 1, pid);
+    sim.marketList('wolf_fang', 1, 100, pid);
+    sweepSeen(sim);
+    expect(sim.serializeMarket().autoRelistSeen?.map((r) => r.key)).toEqual([String(pid)]);
+    // Unflag every row: the next sweep prunes the record.
+    sim.marketSetAutoRelist(false, 'all', pid);
+    sweepSeen(sim);
+    expect('autoRelistSeen' in sim.serializeMarket()).toBe(false);
+    // Purge drops it too.
+    sim.marketSetAutoRelist(true, 'all', pid);
+    sweepSeen(sim);
+    expect(sim.purgeMarketSeller(pid, 'Seller')).toBe(true);
+    expect('autoRelistSeen' in sim.serializeMarket()).toBe(false);
   });
 
   it('persists the flag and the preference, and an older save loads unflagged', () => {

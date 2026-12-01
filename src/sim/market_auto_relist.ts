@@ -6,7 +6,10 @@
 // - A listing carries `autoRelist: true` when its seller wants it relisted.
 //   Expiry then grants the SAME listing (same id, same price, same escrowed
 //   goods) a fresh listing duration instead of returning it to the seller's
-//   collection. There is no cap on how many times a listing relists.
+//   collection. There is no cap on how many times a listing relists while its
+//   seller still plays: relisting stops once the seller has not been online
+//   for AUTO_RELIST_INACTIVE_SECONDS, so a quit player's goods come home instead
+//   of growing the book (and its whole-blob save) for the life of the realm.
 // - A seller preference (keyed by the stable seller key, the character id)
 //   decides whether a NEW listing starts flagged. Scope 'new' sets only that
 //   preference; scope 'all' sets it AND flips every active listing the seller
@@ -18,6 +21,40 @@ import type { ItemDef } from './types';
 
 /** Which of a seller's listings a marketSetAutoRelist call changes. */
 export type MarketAutoRelistScope = 'new' | 'all';
+
+/** Two weeks of sim time without the seller online: past this, an expiring
+ *  flagged listing goes home instead of relisting. Sim time, so server downtime
+ *  does not count against a seller. */
+export const AUTO_RELIST_INACTIVE_SECONDS = 14 * 24 * 3600;
+
+/** Whether a seller last seen at `lastSeenAt` has been away too long for their
+ *  listings to keep relisting. An unknown last-seen reads as active (the caller
+ *  starts the clock there), so a missing record never sends goods home early. */
+export function sellerAutoRelistLapsed(lastSeenAt: number | undefined, now: number): boolean {
+  return lastSeenAt !== undefined && now - lastSeenAt > AUTO_RELIST_INACTIVE_SECONDS;
+}
+
+/** One persisted last-seen row. `secondsAgo` (not an absolute time) because sim
+ *  time restarts at 0 every boot, the MarketSave `secondsLeft` precedent. */
+export interface AutoRelistSeenRow {
+  key: string;
+  secondsAgo: number;
+}
+
+/** The persisted last-seen rows, sanitized: a string key, a finite non-negative
+ *  age; later duplicates of a key are dropped. */
+export function sanitizeAutoRelistSeen(raw: unknown): AutoRelistSeenRow[] {
+  if (!Array.isArray(raw)) return [];
+  const out = new Map<string, number>();
+  for (const row of raw) {
+    if (!row || typeof row !== 'object') continue;
+    const { key, secondsAgo } = row as { key?: unknown; secondsAgo?: unknown };
+    if (typeof key !== 'string' || key === '' || out.has(key)) continue;
+    if (typeof secondsAgo !== 'number' || !Number.isFinite(secondsAgo)) continue;
+    out.set(key, Math.max(0, secondsAgo));
+  }
+  return [...out].map(([key, secondsAgo]) => ({ key, secondsAgo }));
+}
 
 /** The wire guard: anything but the two named scopes is refused, never
  *  laundered into a default the sender did not ask for. */
