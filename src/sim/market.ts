@@ -259,6 +259,15 @@ export class Market {
   // pinned against exactly that in tests/market_browse_cache.test.ts.
   private bookRev = 0;
   private browseRev = 0;
+  // Persistence revision: advances on every change to state serializeMarket
+  // writes (listings, collections and their sale ledgers, the order board, the
+  // id counters). It rides the same two bump funnels as browseRev, because every
+  // saved-state mutation already has to reach one of them for the browse gate
+  // (the pins in tests/market_browse_cache.test.ts); kept as its own counter so
+  // the save gate never depends on what a browse snapshot happens to observe.
+  // server/market_autosave_gate.ts skips the periodic whole-book write while it
+  // holds still.
+  private persistRev = 0;
   private sortedBookCache: { rev: number; source: MarketListing[]; rows: MarketListing[] } | null =
     null;
   // The price-ascending twin of sortedBookCache below (issue 3102): a viewer whose
@@ -316,10 +325,19 @@ export class Market {
   private bumpBook(): void {
     this.bookRev++;
     this.browseRev++;
+    this.persistRev++;
   }
 
   private bumpCollections(): void {
     this.browseRev++;
+    this.persistRev++;
+  }
+
+  /** The persistence revision (see the field): unchanged means a fresh
+   *  serializeMarket would match the last one apart from the clock-derived
+   *  secondsLeft / order expiry fields. */
+  get saveRev(): number {
+    return this.persistRev;
   }
 
   // The whole book, name-then-price sorted, memoized per bookRev. The sort is

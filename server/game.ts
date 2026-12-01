@@ -359,6 +359,7 @@ import { type LiveSharedIp, sharedIpsFromLiveSessions } from './live_shared_ips'
 import { isPickAction } from './lockpick_action';
 import { mergeCustodyParcelOverlay } from './mail_custody_overlay';
 import { rearmMailPartitionsOnFailure, writeDirtyMailPartitions } from './mail_partition_rearm';
+import { marketAutosaveGateFor } from './market_autosave_gate';
 import { dispatchMarketCommand, marketWirePromptCommand } from './market_commands';
 import { dispatchInventoryGroupingCommand } from './material_stack_wire';
 import { EMPTY_ACCOUNT_COSMETICS, reconcileWornMechChromaForJoin } from './mech_chroma_reconcile';
@@ -1609,6 +1610,7 @@ export class GameServer {
     this.onSaveMs,
   );
   private readonly enqueueRiftWrite = createSerialWriter(this.onSaveMs);
+  private readonly marketAutosave = marketAutosaveGateFor(() => this.sim);
   private restartCountdownStartedAt: number | null = null;
   private readonly restartCountdownTimers: NodeJS.Timeout[] = [];
   private readonly startedAt = Date.now();
@@ -2615,7 +2617,7 @@ export class GameServer {
     void this.accountBuddies.refresh();
     runPeriodicSaveFlush({
       saveCharacters: () => this.saveAll('autosave'),
-      saveMarket: () => this.saveMarket(sample),
+      saveMarket: () => this.marketAutosave.ifDue(() => this.saveMarket(sample)),
       saveMail: () => this.saveMail(sample),
       saveRifts: () => this.saveRifts(sample),
       pruneIdleGuards: () => this.bankVaultLedgerGuardCoordinator.pruneIdle(),
@@ -4494,7 +4496,7 @@ export class GameServer {
   async saveMarket(sample?: TickProfilerSample): Promise<void> {
     try {
       await this.enqueueBackgroundMarketWrite(
-        () => saveMarketState(this.sim.serializeMarket()),
+        () => this.marketAutosave.track(() => saveMarketState(this.sim.serializeMarket())),
         sample,
       );
     } catch (err) {
