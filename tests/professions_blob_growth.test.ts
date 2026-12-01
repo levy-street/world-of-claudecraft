@@ -2067,7 +2067,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(baselineBytes).toBe(261560);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    // Crucible Perfecting retune: +80, the same two accounted terms as the
+    // baseline above (the second promotion, the healer waist's Stamina key).
+    expect(bytes).toBe(269844);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2457,7 +2459,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (`"membership_staff",`, +19, PR 4281), isolated with membership below.
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(beforeReferralBytes).toBe(250915);
+    // Crucible Perfecting retune: +80, the same two accounted terms.
+    expect(beforeReferralBytes).toBe(250995);
     expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
     expect(
       fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
@@ -2483,7 +2486,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(membershipIds.size).toBe(9);
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
-    expect(beforeMembershipBytes).toBe(250741);
+    // Crucible Perfecting retune: +80, the same two accounted terms.
+    expect(beforeMembershipBytes).toBe(250821);
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
@@ -2570,9 +2574,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // formula id); the professions band above re-measured at 18,975.
     // The trinket slot (PR 4173) then adds its equipment row (the id-ordered
     // first trinket a warrior can wear, bastion_sigil): 115 to 141.
+    // Crucible Perfecting retune: equipmentInstance -6 to 74 (+80), the
+    // second promoted cap slot (64) and the healer waist's Stamina key (16).
     expect(fixtureDelta).toEqual({
       equipment: 141,
-      equipmentInstance: -6,
+      equipmentInstance: 74,
       inventory: 16400,
       bank: 36080,
       vendorBuyback: 756,
@@ -3121,7 +3127,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
+    ).toBe(248125);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3163,7 +3170,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
+    ).toBe(250983);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3188,7 +3196,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         return [field, beforeReferralBytes - Buffer.byteLength(JSON.stringify(stripped), 'utf8')];
       }),
     );
-    expect(metadataDelta).toEqual({ perfectingBonus: 11872, perfectingBound: 5934 });
+    // Crucible Perfecting retune: perfectingBonus +8, the healer waist record's
+    // new `,"sta":1` key (its rolled.stats twin is not in this field).
+    expect(metadataDelta).toEqual({ perfectingBonus: 11880, perfectingBound: 5934 });
     // Combined fixture (Crucible baseline + hammer recipe/proof content +
     // field_kit + the Bramblehide/Nythgap release content, commit
     // 0ca3d01a60), measured after this release merge's settle: 211,034
@@ -3312,8 +3322,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the Crucible Perfecting retune: 251,117 bytes, +80, the
+    // second promoted cap slot (64) and the healer waist's Stamina key in its
+    // Perfecting record and rolled.stats (16). Same 381-byte band.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250737);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251118);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was
