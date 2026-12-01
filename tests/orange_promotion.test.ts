@@ -641,13 +641,10 @@ describe('the equip interplay: a promoted copy counts on BOTH rules', () => {
     expect(meta.equipment.ring2, 'the free finger stays empty').toBeUndefined();
   });
 
-  it('a WORN promotion refuses when another worn piece is already legendary (the sub-cap)', () => {
-    // The review probe: two worn apex rings, both Perfected; promoting both
-    // in place minted two worn legendaries past MASTERWROUGHT_LEGENDARY_CAP
-    // (and next login benchDuplicateUniqueEquipped... no, distinct defs:
-    // just an illegal worn set). The worn arm now answers the equip path's
-    // sub-cap with the copy's own slot excluded: the second promotion
-    // refuses with the equip path's exact literal, zero draws, deed intact.
+  it('promotes BOTH worn Masterwrought pieces into named legends, one deed each', () => {
+    // The Crucible Perfecting retune raised MASTERWROUGHT_LEGENDARY_CAP to the
+    // equip cap: two worn apex rings, both Perfected, may both be promoted in
+    // place. The promotion stays draw-free and spends exactly one deed each.
     const w = promoter(95);
     const { sim, pid, meta } = w;
     sim.setPlayerLevel(20);
@@ -660,16 +657,19 @@ describe('the equip interplay: a promoted copy counts on BOTH rules', () => {
     const draws = walkToPerfected(w, { slot: 'ring1' });
     for (let i = 0; i < PERFECTING_RANKS; i++) w.sim.perfectItemAs(pid, { slot: 'ring2' });
     expect(meta.equipmentInstance.ring2?.perfected).toBe(true);
+    const deedsBefore = sim.countItem(DEED, pid);
     sim.perfectItemAs(pid, { slot: 'ring1' }, NAME);
     expect(meta.equipmentInstance.ring1?.rolled?.quality).toBe('legendary');
     const base = draws();
     sim.drainEvents();
     sim.perfectItemAs(pid, { slot: 'ring2' }, 'Second Oath');
-    expect(errorsOf(sim)).toEqual(['You can only equip one legendary Masterwrought item.']);
-    expect(draws(), 'zero draws on the deny arm').toBe(base);
-    expect(sim.countItem(DEED, pid), 'only the first promotion spent a deed').toBe(1);
-    expect(meta.equipmentInstance.ring2?.rolled?.quality).toBeUndefined();
-    expect(meta.equipmentInstance.ring2?.name).toBeUndefined();
+    expect(errorsOf(sim)).toEqual([]);
+    expect(draws(), 'the promotion never draws').toBe(base);
+    expect(sim.countItem(DEED, pid), 'one deed per promotion').toBe(deedsBefore - 2);
+    expect(meta.equipmentInstance.ring2?.rolled?.quality).toBe('legendary');
+    expect(meta.equipmentInstance.ring2?.name).toBe('Second Oath');
+    expect(meta.equipment.ring1).toBe(APEX_RING);
+    expect(meta.equipment.ring2).toBe(APEX_RING2);
   });
 
   it('a worn promoted piece plus an ORDINARY Masterwrought piece stays legal inside cap 2', () => {
@@ -689,7 +689,7 @@ describe('the equip interplay: a promoted copy counts on BOTH rules', () => {
     expect(meta.equipment.ring1).toBe(APEX_RING);
   });
 
-  it('a worn promoted piece refuses a SECOND legendary-effective piece (the sub-cap)', () => {
+  it('a worn promoted piece wears a SECOND promoted piece beside it', () => {
     const w = promoter(93);
     const { sim, pid, meta } = w;
     sim.setPlayerLevel(20);
@@ -700,14 +700,14 @@ describe('the equip interplay: a promoted copy counts on BOTH rules', () => {
     sim.equipItem(APEX_NECK, pid);
     expect(meta.equipmentInstance.neck?.rolled?.quality).toBe('legendary');
     // A different apex def, hand-stamped Perfected and promoted for real:
-    // families differ so unique-equipped passes, and the LEGENDARY sub-cap is
-    // the rule that answers.
+    // families differ so unique-equipped passes, and two legends fit the cap.
     sim.addItemInstance(APEX_RING, { perfected: true, boundTo: pid }, pid, 1);
     const ref2 = bagRefOf(meta, APEX_RING);
     sim.perfectItemAs(pid, ref2, 'Second Oath');
     sim.drainEvents();
     sim.equipItem(APEX_RING, pid);
-    expect(errorsOf(sim)).toEqual(['You can only equip one legendary Masterwrought item.']);
-    expect(meta.equipment.ring1).toBeUndefined();
+    expect(errorsOf(sim)).toEqual([]);
+    expect(meta.equipment.ring1).toBe(APEX_RING);
+    expect(meta.equipmentInstance.ring1?.rolled?.quality).toBe('legendary');
   });
 });
