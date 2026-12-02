@@ -1947,7 +1947,8 @@ export const pt_BR: EnTranslations = {
       "nextTipsTitle": "Para onde ir a seguir",
       "nextTipQuestLog": "Abra seu Diário de Missões ({key}) para encontrar a próxima tarefa por perto.",
       "nextTipMap": "Verifique o Mapa Mundial ({key}) para ver onde as missões estão esperando.",
-      "nextTipSocial": "Abra a janela Social ({key}) para encontrar um grupo para os combates mais difíceis."
+      "nextTipSocial": "Abra a janela Social ({key}) para encontrar um grupo para os combates mais difíceis.",
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /1 for General."
     },
     "bootcamp": {
       "title": "Primeiros Passos",
@@ -3806,6 +3807,15 @@ export const pt_BR: EnTranslations = {
     },
     "tips": {
       "joinChannels": "Dica: digite /join world ou /join lfg para conversar com jogadores do mundo inteiro."
+    },
+    "chatHints": {
+      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
+      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "switched": "Now talking in {channel}. Type /s to go back to Say.",
+      "switchedSay": "Now talking in Say (nearby players only).",
+      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "channelsRow": "{channel}: {command}"
     },
     "itemHeroicTag": "[HEROICO]",
     "itemHeroicLabel": "Heroico",
@@ -15297,6 +15307,7 @@ export const pt_BR: EnTranslations = {
       "dungeons": "Dica: tente uma masmorra na dificuldade heroica quando seu equipamento já tiver superado a normal para enfrentar uma batalha mais difícil e recompensadora.",
       "market": "Dica: o Mercado Mundial permite comprar e vender com jogadores de qualquer parte do reino.",
       "guilds": "Dica: entrar em uma guilda oferece um canal de chat privado e uma lista compartilhada dos seus companheiros de guilda.",
+      "chat": "Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Dica: profissões de coleta e criação podem ser aprendidas junto com sua classe de combate.",
       "loadouts": "Dica: salve mais de uma configuração de talentos para alternar entre builds sem gastar os pontos duas vezes.",
       "pvp": "Dica: desafie outro jogador para um duelo amistoso ou entre na fila da arena do Coliseu Cinzento para testar sua build.",

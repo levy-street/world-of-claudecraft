@@ -103,7 +103,12 @@ describe('TUTORIAL_NEXT_TIPS', () => {
     // rename in keybinds.ts (or a typo mirrored into both places) would
     // otherwise slip through and silently render "Unbound" for every player.
     const registeredIds = BIND_ACTIONS.map((a) => a.id);
-    expect(TUTORIAL_NEXT_TIPS.map((t) => t.keybindId)).toEqual(['questlog', 'map', 'social']);
+    expect(TUTORIAL_NEXT_TIPS.map((t) => t.keybindId)).toEqual([
+      'questlog',
+      'map',
+      'social',
+      'chat',
+    ]);
     for (const tip of TUTORIAL_NEXT_TIPS) {
       expect(registeredIds).toContain(tip.keybindId);
     }

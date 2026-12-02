@@ -4276,6 +4276,20 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.defaultBuildName': 'ビルド {n}',
   'hudChrome.tips.joinChannels':
     'ヒント：/join world または /join lfg と入力すると、ワールド全体のプレイヤーとチャットできます。',
+  'hudChrome.chatHints.joinedParty':
+    'パーティに参加しました。メッセージの先頭に /p を付けるか、パーティのチャットタブを使うと、仲間と会話できます。',
+  'hudChrome.chatHints.joinedGuild':
+    'ギルドに参加しました。メッセージの先頭に /gu を付けると、ギルドで会話できます。',
+  'hudChrome.chatHints.firstSay':
+    'ヒント：そのまま入力したメッセージは「発言」になり、近くのプレイヤーにしか見えません。/1 で一般チャンネル、/p でパーティに話せます。/channels で一覧を表示できます。',
+  'hudChrome.chatHints.switched': '{channel}で会話中です。/s で発言に戻ります。',
+  'hudChrome.chatHints.switchedSay': '発言で会話中です（近くのプレイヤーのみ）。',
+  'hudChrome.chatHints.channelsTitle':
+    'チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。',
+  'hudChrome.tutorial.nextTipChat':
+    '{key} でチャット。メッセージの先頭に /p でパーティ、/1 で一般チャンネルに送れます。',
+  'loading.tips.chat':
+    'ヒント：チャットの先頭に /p でパーティ、/1 で一般、/gu でギルドに送れます。/channels で一覧を表示できます。',
   'meta.builtOn': 'ビルド日：{date}',
   'realmTypes.normal': 'ノーマル',
   'realmTypes.pvp': 'PvP',

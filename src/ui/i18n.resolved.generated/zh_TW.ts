@@ -1947,7 +1947,8 @@ export const zh_TW: EnTranslations = {
       "nextTipsTitle": "接下來去哪",
       "nextTipQuestLog": "開啟任務日誌（{key}）尋找附近的下一個任務。",
       "nextTipMap": "查看世界地圖（{key}）了解任務所在位置。",
-      "nextTipSocial": "開啟社交面板（{key}）尋找隊伍應對更強的戰鬥。"
+      "nextTipSocial": "開啟社交面板（{key}）尋找隊伍應對更強的戰鬥。",
+      "nextTipChat": "按 {key} 聊天。訊息以 /p 開頭傳給隊伍，以 /1 開頭傳到綜合頻道。"
     },
     "bootcamp": {
       "title": "最初的腳步",
@@ -3806,6 +3807,15 @@ export const zh_TW: EnTranslations = {
     },
     "tips": {
       "joinChannels": "提示：輸入 /join world 或 /join lfg 可與全世界的玩家聊天。"
+    },
+    "chatHints": {
+      "joinedParty": "你加入了隊伍。在訊息開頭輸入 /p，或使用「隊伍」聊天分頁，即可與隊友交談。",
+      "joinedGuild": "你加入了公會。在訊息開頭輸入 /gu 即可與公會成員交談。",
+      "firstSay": "提示：直接輸入的訊息會送到「說」頻道，只有附近的玩家看得到。以 /1 開頭可在綜合頻道發言，以 /p 開頭可與隊伍交談。輸入 /channels 查看所有頻道。",
+      "switched": "現在在{channel}頻道發言。輸入 /s 可切回「說」。",
+      "switchedSay": "現在在「說」頻道發言（僅附近玩家可見）。",
+      "channelsTitle": "聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。",
+      "channelsRow": "{channel}: {command}"
     },
     "itemHeroicTag": "[英雄]",
     "itemHeroicLabel": "英雄",
@@ -15297,6 +15307,7 @@ export const zh_TW: EnTranslations = {
       "dungeons": "提示：裝備超出普通難度要求後，試試地下城的英雄難度，享受更艱難也更有成就感的戰鬥。",
       "market": "提示：世界市場可以讓你與全服玩家進行買賣交易。",
       "guilds": "提示：加入公會可獲得專屬聊天頻道與公會成員名單。",
+      "chat": "提示：聊天訊息以 /p 開頭傳給隊伍，以 /1 開頭傳到綜合頻道，以 /gu 開頭傳給公會。輸入 /channels 查看所有頻道。",
       "professions": "提示：採集與製造類生活技能可以與你的戰鬥職業同時培養。",
       "loadouts": "提示：保存多套天賦配置，即可在不同組合間切換而無需重新分配天賦點。",
       "pvp": "提示：向其他玩家發起友誼決鬥，或報名灰燼競技場，來檢驗你的組合。",

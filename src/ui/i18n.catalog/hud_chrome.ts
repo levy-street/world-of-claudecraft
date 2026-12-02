@@ -1578,6 +1578,7 @@ export const hudChromeStrings = {
     nextTipQuestLog: 'Open your Quest Log ({key}) to find your next task nearby.',
     nextTipMap: 'Check the World Map ({key}) to see where quests are waiting.',
     nextTipSocial: 'Open Social ({key}) to find a group for tougher fights.',
+    nextTipChat: 'Press {key} to chat. Start a message with /p for your party or /1 for General.',
   },
   // The Proving Shore movement bootcamp (src/ui/bootcamp.ts): the coachmark
   // that meets a fresh arrival at the Gauntlet and walks them through it in
@@ -4390,6 +4391,23 @@ export const hudChromeStrings = {
   // literal (they are commands); the surrounding prose localizes.
   tips: {
     joinChannels: 'Tip: type /join world or /join lfg to chat with players across the world.',
+  },
+  // New-player chat channel teaching (src/ui/hud/chat/chat_channel_hints.ts).
+  // The slash commands (/p, /1, /gu, /s, /channels) stay literal in every
+  // locale: they are what the player types. joinedParty, joinedGuild and firstSay
+  // show at most once per device; switched/switchedSay answer a bare channel
+  // command ("/p" with no message); channelsTitle/channelsRow are the /channels
+  // listing, one row per channel ({channel} is the localized channel name).
+  chatHints: {
+    joinedParty:
+      'You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.',
+    joinedGuild: 'You joined a guild. Start a message with /gu to talk to your guild.',
+    firstSay:
+      'Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.',
+    switched: 'Now talking in {channel}. Type /s to go back to Say.',
+    switchedSay: 'Now talking in Say (nearby players only).',
+    channelsTitle: 'Chat channels: start a message with the command, or pick a chat tab.',
+    channelsRow: '{channel}: {command}',
   },
   // Item-set (tier set) tooltip block. The set name and per-tier bonus text come
   // from content/item_sets.ts via entity_i18n; these two are the surrounding
