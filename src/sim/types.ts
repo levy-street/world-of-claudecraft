@@ -8324,6 +8324,9 @@ export interface Entity extends ClientMirroredEntityFields {
    *  already held this run's lockout, barred from the corpse's shared and
    *  passed-on slots (FFA included). Unset when nobody was a helper. */
   lootHelperIds?: number[];
+  /** True when this kill pays its helpers (the lockout-stamping kill with an
+   *  eligible player in it): only then do they share the corpse's gold. */
+  lootHelpersPaid?: boolean;
   /** Runtime-only stable identity for a soulbound drop's party-trade window.
    *  Captured synchronously when loot rolls, so a later disconnect cannot
    *  erase a kill-eligible character from the copy's transfer group. */

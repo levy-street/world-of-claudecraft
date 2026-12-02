@@ -2,28 +2,38 @@
 // would stamp (a heroic daily, the Nythraxis daily, a Crucible room's weekly)
 // may still enter and fight, as a HELPER. A helper rolls on no ITEM: no
 // need/greed or master-loot candidacy and no shared or passed-on item slot on
-// the corpse (FFA included). Helping SOMEONE pays the rest: when at least one
-// loot-eligible player is in the kill, a helper takes a share of the gold, may
-// be traded a bind-on-pickup drop by an eligible winner, rolls for the boss
-// pet, and counts the kill toward the helper title chain. A kill made by
-// helpers alone pays none of that (no gold, no pet, no helper credit), so a
-// fully locked group cannot disband, re-form a fresh claim and farm the same
-// boss on repeat. Personal quest items and ordinary kill credit (XP, quest
-// progress) are untouched either way.
+// the corpse (FFA included), though an eligible winner may trade them a
+// bind-on-pickup drop. Helping SOMEONE through the run's lockout-stamping
+// kill (the claim's final boss) pays the rest: when at least one loot-eligible
+// player is in that kill, a helper takes a share of its gold, rolls for its
+// pet, and counts it toward the helper title chain. Every other kill pays a
+// helper nothing, and a kill made by helpers alone pays nobody. The stamping
+// kill locks every eligible player in it, so helper pay is capped at one
+// paying run per eligible player per reset: neither a re-formed all-helper
+// group nor one fresh player resetting before the final boss can farm it.
+// Personal quest items and ordinary kill credit (XP, quest progress) are
+// untouched either way.
+//
+// A player whose lockout THIS claim's own final-boss kill stamped is not a
+// helper in it: trash or a straggling add that dies after the final boss
+// still pays the group that walked in fresh (splitLootHelpers'
+// earnedLockoutHere).
 //
 // Only helpers thin the loot, never a small group. A lockout boss killed with
 // no helper pays its full table whatever the group size. With helpers present
 // its shared item slots scale by eligible / (eligible + helpers): 6 eligible
 // and 4 helpers keep 60% of the items, 4 locked players taking 40% off. The
-// fractional slot is a chance, so the expected drop count is exact, and there
-// is no one-item floor, so a carried alt earns exactly its share. Gold is not
-// thinned (everyone present shares it). A lockout-claim mob killed by helpers
-// alone drops neither shared items nor gold, trash included.
+// kept count is integer math: floor(n * eligible / present), plus one more
+// with the remainder's chance, so the expected drop count is exact and a share
+// that divides evenly draws nothing. There is no one-item floor, so a carried
+// alt earns exactly its share. Gold is not thinned. A lockout-claim mob killed
+// by helpers alone drops neither shared items nor gold, trash included.
 //
 // Pure leaf: no SimContext and no clock (the caller passes `nowMs`). The only
 // rng draws happen when a shared item slot is actually thinned, so a
 // full-strength kill draws the same stream it always did.
 
+import { HEROIC_DUNGEON_TUNING } from '../content/dungeon_difficulty';
 import { MOBS } from '../data';
 import { heroicLockoutId, isRaidRoom } from '../raid_rooms';
 import type { Rng } from '../rng';
@@ -63,16 +73,21 @@ export function holdsClaimLockout(
 }
 
 /** Split a kill's participants into loot-eligible players and helpers. Order
- *  is preserved in both halves. Outside a lockout claim nobody is a helper. */
+ *  is preserved in both halves. Outside a lockout claim nobody is a helper,
+ *  and neither is anyone `earnedLockoutHere` names: a player whose lockout
+ *  this claim's own final-boss kill stamped still loots the rest of the run. */
 export function splitLootHelpers<T extends { readonly raidLockouts: ReadonlyMap<string, number> }>(
   participants: readonly T[],
   claim: LockoutClaim | null,
   nowMs: number,
+  earnedLockoutHere?: (participant: T) => boolean,
 ): { eligible: T[]; helpers: T[] } {
   const eligible: T[] = [];
   const helpers: T[] = [];
   for (const p of participants) {
-    if (holdsClaimLockout(p.raidLockouts, claim, nowMs)) helpers.push(p);
+    const helper =
+      holdsClaimLockout(p.raidLockouts, claim, nowMs) && !(earnedLockoutHere?.(p) ?? false);
+    if (helper) helpers.push(p);
     else eligible.push(p);
   }
   return { eligible, helpers };
@@ -92,15 +107,20 @@ export function isLootHelperOf(
 export interface ClaimedLockoutSlot extends LockoutClaim {
   readonly partyKey: string | null;
   readonly mobIds: readonly number[];
+  /** Durable keys of the players this claim's final-boss kill first locked
+   *  (instances/dungeons recordClearedRaidParticipant). */
+  readonly raidReturnKeys?: ReadonlySet<string>;
 }
 
 /** Is `pid` barred from this corpse's shared and passed-on ITEM slots (gold is
- *  not gated here)? A kill-time
- *  helper always is. So is anyone who holds the corpse's claim lockout now
- *  without being on its kill-time loot roster: a locked player who joined
- *  after the kill (the open door lets them in as a helper) must not pick up
- *  leftovers a fresh player would have rights to. Kill-time eligible players
- *  stay on the roster, so the lockout this very kill stamps never bars them. */
+ *  not gated here)? A kill-time helper always is. So is anyone who holds the
+ *  corpse's claim lockout now without being on its kill-time loot roster: a
+ *  locked player who joined after the kill (the open door lets them in as a
+ *  helper) must not pick up leftovers a fresh player would have rights to.
+ *  Kill-time eligible players stay on the roster, so the lockout this very
+ *  kill stamps never bars them; `memberKey` (the durable character key,
+ *  instances/raid_return durableMemberKey) keeps that true across a relog
+ *  that mints a new entity id, for anyone this claim's own kill locked. */
 export function isCorpseLootBarred(
   mob: {
     readonly id: number;
@@ -111,10 +131,12 @@ export function isCorpseLootBarred(
   raidLockouts: ReadonlyMap<string, number> | undefined,
   instances: readonly ClaimedLockoutSlot[],
   nowMs: number,
+  memberKey?: string,
 ): boolean {
   if (isLootHelperOf(mob, pid)) return true;
   if (!raidLockouts || mob.lootRecipientIds?.includes(pid)) return false;
   const claim = instances.find((i) => i.partyKey !== null && i.mobIds.includes(mob.id)) ?? null;
+  if (memberKey !== undefined && claim?.raidReturnKeys?.has(memberKey)) return false;
   return holdsClaimLockout(raidLockouts, claim, nowMs);
 }
 
@@ -131,20 +153,35 @@ export function isHelperOnlyKill(eligibleCount: number, helperCount: number): bo
   return eligibleCount === 0 && helperCount > 0;
 }
 
-/** The share of a boss's items a kill keeps: loot-eligible players over
- *  everyone in the kill (helpers included), capped at 1. */
-export function helperLootRatio(eligibleCount: number, helperCount: number): number {
-  const total = Math.max(0, eligibleCount) + Math.max(0, helperCount);
-  if (total === 0) return 1;
-  return Math.min(1, Math.max(0, eligibleCount) / total);
+/** The kill that stamps the claim's lockout: its final boss (the one
+ *  awardHeroicMarks and the Nythraxis lock key on). Heroic five-mans stamp
+ *  only there, so it is the one kill a fresh player cannot repeat by
+ *  resetting before it. */
+export function isLockoutStampingKill(claim: LockoutClaim | null, templateId: string): boolean {
+  if (!claim || claimLockoutId(claim) === null) return false;
+  return HEROIC_DUNGEON_TUNING[claim.dungeonId]?.finalBossId === templateId;
 }
 
-/** How one kill's corpse is scaled; null means paid in full. */
+/** Do this kill's helpers take their pay (a gold share, the pet roll, helper
+ *  title credit)? Only on the lockout-stamping kill, and only while at least
+ *  one loot-eligible player is in it. */
+export function isHelperPaidKill(
+  claim: LockoutClaim | null,
+  templateId: string,
+  eligibleCount: number,
+  helperCount: number,
+): boolean {
+  return eligibleCount > 0 && helperCount > 0 && isLockoutStampingKill(claim, templateId);
+}
+
+/** How one kill's corpse is scaled; null means paid in full. The kept share
+ *  of the shared item slots is eligible / present; a kill with no eligible
+ *  player keeps no shared item and no gold. */
 export interface HelperLootScale {
-  /** Share of the shared item slots kept: eligible players over everyone. */
-  readonly itemRatio: number;
-  /** Share of the copper kept: 1, or 0 for a kill by helpers alone. */
-  readonly copperRatio: number;
+  /** Loot-eligible players in the kill. */
+  readonly eligible: number;
+  /** Everyone in the kill, helpers included. */
+  readonly present: number;
 }
 
 /** The scale for a kill in a lockout claim, or null when the corpse pays in
@@ -160,15 +197,17 @@ export function helperLootScaleFor(
   helperCount: number,
 ): HelperLootScale | null {
   if (!claim || claimLockoutId(claim) === null || helperCount <= 0) return null;
-  if (isHelperOnlyKill(eligibleCount, helperCount)) return { itemRatio: 0, copperRatio: 0 };
+  const present = Math.max(0, eligibleCount) + helperCount;
+  if (isHelperOnlyKill(eligibleCount, helperCount)) return { eligible: 0, present };
   if (!isHelperScaledBoss(templateId)) return null;
-  return { itemRatio: helperLootRatio(eligibleCount, helperCount), copperRatio: 1 };
+  return { eligible: eligibleCount, present };
 }
 
 /** Scale a rolled corpse: personal slots (quest items) are always kept; the
- *  shared item slots keep floor(n * itemRatio) plus one more with the
- *  fractional chance, the dropped ones picked at random; copper scales by
- *  copperRatio (floored). Draws rng only when a shared slot is thinned. */
+ *  shared item slots keep floor(n * eligible / present) plus one more with the
+ *  remainder's chance, the dropped ones picked at random; copper is kept
+ *  whole, or dropped entirely when no eligible player is in the kill. Integer
+ *  math, so it draws rng only when a shared slot is actually thinned. */
 export function scaleHelperLoot(
   rng: Rng,
   items: readonly LootSlot[],
@@ -176,17 +215,14 @@ export function scaleHelperLoot(
   scale: HelperLootScale,
 ): { items: LootSlot[]; copper: number } {
   const shared = items.filter((slot) => slot.personalFor === undefined);
-  const scaledCopper = Math.floor(copper * scale.copperRatio);
-  if (shared.length === 0 || scale.itemRatio >= 1) {
+  const scaledCopper = scale.eligible > 0 ? copper : 0;
+  if (shared.length === 0 || scale.eligible >= scale.present) {
     return { items: [...items], copper: scaledCopper };
   }
-  let keep = 0;
-  if (scale.itemRatio > 0) {
-    const exact = shared.length * scale.itemRatio;
-    keep = Math.floor(exact);
-    const fraction = exact - keep;
-    if (fraction > 0 && rng.chance(fraction)) keep++;
-  }
+  const weighted = shared.length * Math.max(0, scale.eligible);
+  let keep = Math.floor(weighted / scale.present);
+  const remainder = weighted % scale.present;
+  if (remainder > 0 && rng.chance(remainder / scale.present)) keep++;
   const kept = keep === 0 ? [] : [...shared];
   while (kept.length > keep) kept.splice(rng.int(0, kept.length - 1), 1);
   const keptSet = new Set(kept);

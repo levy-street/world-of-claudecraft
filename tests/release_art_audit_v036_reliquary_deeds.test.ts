@@ -190,11 +190,13 @@ describe('v0.36 release-audit Reliquary deed art', () => {
     }
   });
 
-  it("keeps the historical audit sealed while every current deed but Lantern Hall's six has its painting", () => {
+  it("keeps the historical audit sealed while every current deed but Lantern Hall's six and the helper chain's five has its painting", () => {
     // Historical manifests and their shipping hashes stay pinned above. The
     // integration45 backlog adds the last 57 crests in separate accepted batches; Lantern
-    // Hall's three contract milestones and three quartermaster titles came after it, on the
-    // pending ledger until their paintings are commissioned.
+    // Hall's three contract milestones and three quartermaster titles came after it, and
+    // the locked-out helper title chain's five after those (they borrow a painted crest
+    // meanwhile, src/ui/deed_borrowed_art.ts), on the pending ledger until their
+    // paintings are commissioned.
     expect([...DEED_ART_PENDING]).toEqual([
       'prog_titan',
       // World PvP streak titles currently use the PvP category crest.
@@ -211,6 +213,11 @@ describe('v0.36 release-audit Reliquary deed art', () => {
       'feat_guild_writ_runner',
       'feat_guild_hallsworn',
       'feat_guild_of_lantern_hall',
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
     ]);
     expect(DEED_ORDER).toHaveLength(374);
     expect(DEED_IMAGE_IDS.size).toBe(356);

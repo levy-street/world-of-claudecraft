@@ -4,6 +4,7 @@ import {
   corpseHasOrdinaryLootFor,
   corpseSharedLootRightsFor,
 } from './corpse_loot_state';
+import { durableMemberKey } from './instances/raid_return';
 import { isCorpseLootBarred } from './loot/locked_helper_loot';
 import { corpseHasDecayed } from './respawn_policy';
 import type { SimContext } from './sim_context';
@@ -60,6 +61,7 @@ export function corpseInteractionAvailability(
     ctx.players.get(entityId)?.raidLockouts,
     ctx.instances,
     ctx.lockoutNowMs(),
+    durableMemberKey(ctx, entityId),
   );
   const personal = mob.loot?.items.some((s) => s.personalFor?.includes(entityId)) ?? false;
   const open = !barred && (mob.loot?.items.some((s) => s.openToAll && s.count > 0) ?? false);

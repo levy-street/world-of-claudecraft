@@ -345,7 +345,6 @@ import { rebindHeldAwardsOnJoin } from './loot/awarded_loot_hold';
 import { retirePartyTradeOnLoad, retirePartyTradeOnSave } from './loot/bop_trade_persistence';
 import { withoutPartyTradeMarker } from './loot/bop_trade_window';
 import { replacementTapperForLeave } from './loot/kill_participation';
-import type { HelperLootScale } from './loot/locked_helper_loot';
 // L1: the loot-distribution layer (party-loot strategy, the rollLoot roller, copper
 // split, need-greed roll lifecycle, corpse-loot helpers) moved to ./loot/loot_roll.ts;
 // Sim keeps thin same-named delegates that call these.
@@ -7363,7 +7362,7 @@ export class Sim {
     meta: PlayerMeta,
     eligible: PlayerMeta[] = [meta],
     contributors?: PlayerMeta[],
-    helperLoot?: { scale: HelperLootScale | null; helpers: readonly PlayerMeta[] } | null,
+    helperLoot?: Parameters<typeof rollLootImpl>[5],
   ): void {
     rollLootImpl(this.ctx, mob, meta, eligible, contributors, helperLoot);
   }

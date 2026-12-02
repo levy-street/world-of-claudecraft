@@ -9697,7 +9697,7 @@ export const hudChromeStrings = {
     // (wordy, M16: the five non-Latin fills land in this same change).
     lockoutWeekly: 'Weekly loot lockout on each boss',
     lockoutNone: 'No loot lockout',
-    lockedFor: 'Locked for about {minutes} min',
+    lockedFor: 'Loot locked for about {minutes} min',
     attunement: 'Requires attunement: {quest}',
     heroicMarks: 'Heroic Marks: {count} per player',
     entrance: 'Entrance: {zone}',

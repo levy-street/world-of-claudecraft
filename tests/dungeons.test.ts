@@ -1885,6 +1885,47 @@ describe('dungeons: heroic boss drops', () => {
     expect(dropped.size).toBeGreaterThan(1);
   });
 
+  it('trash killed after the heroic final boss still pays the group that kill locked', () => {
+    // The final-boss kill stamps the heroic lockout on everyone in the claim.
+    // They earned it HERE (clearedBy), so they are no locked-out helpers in
+    // the rest of this run: leftover trash keeps its loot roster and its loot
+    // (loot/locked_helper_loot.ts splitLootHelpers earnedLockoutHere).
+    let paid = 0;
+    for (let seed = 1; seed <= 6; seed++) {
+      const sim = makeSim(seed);
+      const boss = killFinalBoss(sim, 'hollow_crypt', 'morthen');
+      const pid = boss.lootRecipientIds?.[0] as number;
+      expect(sim.players.get(pid)?.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
+      const inst = claimedDungeon(sim, 'hollow_crypt', 'heroic');
+      expect(inst.clearedBy.has(pid)).toBe(true);
+      const trash = inst.mobIds
+        .map((id: number) => sim.entities.get(id))
+        .find(
+          (m: AnyEntity | undefined) =>
+            m !== undefined &&
+            !m.dead &&
+            m.hostile &&
+            MOBS[m.templateId]?.boss !== true &&
+            MOBS[m.templateId]?.bossCorpseHold !== true,
+        ) as AnyEntity;
+      expect(trash, `seed ${seed} has living trash`).toBeTruthy();
+      (sim as any).dealDamage(
+        sim.entities.get(pid),
+        trash,
+        trash.hp + 1000,
+        false,
+        'physical',
+        null,
+        'hit',
+      );
+      expect(trash.dead).toBe(true);
+      expect(trash.lootHelperIds).toBeUndefined();
+      expect(trash.lootRecipientIds).toContain(pid);
+      if ((trash.loot?.copper ?? 0) > 0 || (trash.loot?.items.length ?? 0) > 0) paid++;
+    }
+    expect(paid).toBeGreaterThan(0);
+  });
+
   it('normal final bosses and heroic trash never drop the heroic epics', () => {
     const normal = makeSim(3);
     const nPid = normal.addPlayer('warrior', 'Norm');

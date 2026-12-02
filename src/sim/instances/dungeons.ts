@@ -50,7 +50,7 @@ import {
   VARKHUL_BOSS_ID,
 } from '../ignivar_raid_ids';
 import { updateIgnivarRaidProgression } from '../ignivar_raid_progression';
-import { HELPER_ENTRY_TEXT, holdsClaimLockout } from '../loot/locked_helper_loot';
+import { claimLockoutId, HELPER_ENTRY_TEXT } from '../loot/locked_helper_loot';
 import { placeOnPatrolPoint, stampDungeonPatrol } from '../mob/patrol';
 import { tickTrashKits } from '../mob/trash_kit';
 import { dungeonDoorPos } from '../moved_objects';
@@ -97,7 +97,12 @@ import {
 import { ignivarExitRoom, ignivarExitSealed } from './ignivar_exit';
 import { tickIgnivarLavaHazard } from './ignivar_lava_hazard';
 import { emitFirstRaidBossRoomWelcome } from './raid_boss_room_welcome';
-import { durableMemberKey, isClearedReturnRoom, raidReturnRoute } from './raid_return';
+import {
+  durableMemberKey,
+  earnedClaimLockout,
+  isClearedReturnRoom,
+  raidReturnRoute,
+} from './raid_return';
 import { RAID_REQUIRED_DUNGEON_IDS, resetCooldownApplies } from './reset_cooldown_policy';
 
 const DOOR_TRIGGER_RADIUS = 2.0; // walking this close to a dungeon door teleports you
@@ -589,13 +594,8 @@ export function enterDungeon(
       deny(r.meta.entityId, 'This live raid claim cannot be replaced safely.');
       return false;
     }
-    if (
-      difficulty === 'heroic' &&
-      isRaidLocked(ctx, r.meta, heroicLockoutId(dungeonId), !options.preflightOnly)
-    ) {
-      deny(r.meta.entityId, `You are locked to Heroic ${dungeon.name}.`);
-      return false;
-    }
+    // No lockout refuses this arm either: a locked dev tester walks into the
+    // replacement claim as a helper, like any other door (locked_helper_loot.ts).
     devReplacementSlot = inst;
     devReplacementEnteredBy = [
       ...new Set(familyClaims.flatMap((claim) => [...claim.enteredBy])),
@@ -623,8 +623,8 @@ export function enterDungeon(
   }
   // No lockout bars the door any more (loot/locked_helper_loot.ts): a player
   // already holding this run's heroic, Nythraxis or Crucible lockout walks in
-  // as a HELPER, fights, earns kill credit and a share of the gold, and rolls on
-  // no item. The corpse gate (isCorpseLootBarred) is what keeps a locked player
+  // as a HELPER, fights, earns kill credit (and, on the final boss beside a
+  // player who can still loot, a share of its gold), and rolls on no item. The corpse gate (isCorpseLootBarred) is what keeps a locked player
   // off the items, including
   // the leftovers of a cleared claim they never helped clear, so the old
   // cleared-run and corpse-run door exceptions have nothing left to except.
@@ -736,8 +736,16 @@ export function enterDungeon(
   if (p.ghost && !passingThroughNythraxisCrypt) resurrectOnInstanceReentry(ctx, r.meta, p, p.pos);
   ctx.emit({ type: 'log', text: dungeon.enterText, color: '#b9f', pid: r.meta.entityId });
   // A locked player is in as a helper (loot/locked_helper_loot.ts): say so at the
-  // door, so the missing need/greed window later is never a surprise.
-  if (holdsClaimLockout(r.meta.raidLockouts, inst, ctx.lockoutNowMs())) {
+  // door, so the missing need/greed window later is never a surprise. A player
+  // this claim's own final-boss kill locked is no helper in it (coming back for
+  // loot or a corpse run), and an expired entry is pruned here, as the old door
+  // gate did (isRaidLocked), so the saved map does not keep dead entries.
+  const claimLockId = claimLockoutId(inst);
+  if (
+    claimLockId !== null &&
+    isRaidLocked(ctx, r.meta, claimLockId) &&
+    !earnedClaimLockout(ctx, inst, r.meta.entityId)
+  ) {
     ctx.emit({ type: 'log', text: HELPER_ENTRY_TEXT, color: '#b9f', pid: r.meta.entityId });
   }
   // Stepping through the moongate is a Chronicle task.
@@ -783,7 +791,13 @@ export function nythraxisInstanceSealed(ctx: SimContext, inst: InstanceSlot): bo
 function isDefeatedNythraxisParticipant(ctx: SimContext, inst: InstanceSlot, pid: number): boolean {
   for (const id of inst.mobIds) {
     const boss = ctx.entities.get(id);
-    if (boss?.templateId === NYTHRAXIS_BOSS_ID && boss.dead && boss.lootRecipientIds?.includes(pid))
+    // Helpers fought the kill too (loot/locked_helper_loot.ts): their ghost
+    // passes through the crypt to the arena like any participant's.
+    if (
+      boss?.templateId === NYTHRAXIS_BOSS_ID &&
+      boss.dead &&
+      (boss.lootRecipientIds?.includes(pid) || boss.lootHelperIds?.includes(pid))
+    )
       return true;
   }
   return false;
