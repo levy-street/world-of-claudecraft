@@ -2630,6 +2630,8 @@ export class Hud {
       showError: (text) => this.showError(text),
       openWhoTab: (filter) => this.socialWindow.openWhoTab(filter),
       openGroupFinder: () => this.dungeonFinderWindow.open(),
+      isOnline: () => this.sim.socialInfo !== null,
+      logHint: (text) => this.log(text, HUD_LOG.TIP),
       afterTabShown: (pane) => {
         window.requestAnimationFrame(() => this.chatFollow.scrollToBottomIfPinned(pane));
       },
@@ -8453,6 +8455,7 @@ export class Hud {
     if (fastHud) {
       this.lastHudFastAt = now;
       this.reconcileSfx();
+      this.chatWindow.observeSocial(sim.partyInfo !== null, sim.socialInfo?.guild != null);
     }
     if (now - this.lastIdleSweepAt >= MOB_IDLE_CHECK_INTERVAL_MS) {
       this.lastIdleSweepAt = now;

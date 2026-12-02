@@ -1923,7 +1923,8 @@ export const da_DK: EnTranslations = {
       "nextTipsTitle": "Hvad nu?",
       "nextTipQuestLog": "Åbn din questlog ({key}) for at finde den næste opgave i nærheden.",
       "nextTipMap": "Tjek verdenskortet ({key}) for at se, hvor quests venter.",
-      "nextTipSocial": "Åbn panelet Socialt ({key}) for at finde en gruppe til sværere kampe."
+      "nextTipSocial": "Åbn panelet Socialt ({key}) for at finde en gruppe til sværere kampe.",
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /1 for General."
     },
     "bootcamp": {
       "title": "De første skridt",
@@ -3782,6 +3783,15 @@ export const da_DK: EnTranslations = {
     },
     "tips": {
       "joinChannels": "Tip: skriv /join world eller /join lfg for at chatte med spillere på tværs af verdenen."
+    },
+    "chatHints": {
+      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
+      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "switched": "Now talking in {channel}. Type /s to go back to Say.",
+      "switchedSay": "Now talking in Say (nearby players only).",
+      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "channelsRow": "{channel}: {command}"
     },
     "itemHeroicTag": "[HEROISK]",
     "itemHeroicLabel": "Heroisk",
@@ -15273,6 +15283,7 @@ export const da_DK: EnTranslations = {
       "dungeons": "Tip: Prøv en grotte på heroisk sværhedsgrad, når dit udstyr er blevet for godt til normal, og få en hårdere og mere givende kamp.",
       "market": "Tip: På Verdensmarkedet kan du købe og sælge med spillere fra hele riget.",
       "guilds": "Tip: Når du slutter dig til et laug, får du en privat chatkanal og en fælles liste over dine laugskammerater.",
+      "chat": "Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Tip: Indsamlings- og håndværksfag kan trænes sideløbende med din kampklasse.",
       "loadouts": "Tip: Gem mere end én talentopsætning, så du kan skifte mellem varianter uden at bruge point to gange.",
       "pvp": "Tip: Udfordr en anden spiller til en venskabelig duel, eller stil dig i kø til arenaen i Det Askegrå Colosseum for at afprøve din opbygning.",

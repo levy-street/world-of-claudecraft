@@ -5,6 +5,20 @@ import { blurIfPointerClick } from '../../pointer_blur';
 import { rovingTarget } from '../../roving_index';
 import { parseWhoCommand } from '../../who_tab_view';
 import { tryEncodeItemLink, tryEncodeQuestLink } from '../quest/quest_link';
+import { ChatChannelBadge } from './chat_channel_badge_controller';
+import {
+  bareChannelSwitch,
+  CHAT_HINT_KEYS,
+  type ChatHintId,
+  channelListing,
+  DEFAULT_CHAT_TABS,
+  earnsFirstSayHint,
+  isChannelsCommand,
+  parseShownHints,
+  previewSendTarget,
+  serializeShownHints,
+  socialHintsFor,
+} from './chat_channel_hints';
 import {
   CHANNEL_LABEL_KEYS,
   CHAT_TAB_CHANNELS,
@@ -13,6 +27,7 @@ import {
   type ChatTabChannel,
   type ChatTabId,
   channelNeedsJoin,
+  chatChannelColor,
   chatInputTint,
   chatOpenTabLabelKey,
   composeChatLine,
@@ -30,6 +45,12 @@ import {
 
 const CHAT_TABS_KEY = 'woc_chat_tabs';
 const CHAT_ACTIVE_TAB_KEY = 'woc_chat_active_tab';
+// Per-device record of which one-shot chat hints were already shown.
+const CHAT_HINTS_KEY = 'woc_chat_hints';
+// observeSocial runs on the HUD's fast band (about 10 Hz). The first-Say hint
+// waits this many observations after the send so it lands AFTER the player's own
+// echoed line (offline that is the next tick; online it is one round trip).
+const FIRST_SAY_HINT_DELAY_TICKS = 10;
 
 export interface ChatContextMenuPort {
   readonly element: HTMLElement;
@@ -66,6 +87,10 @@ export interface ChatWindowControllerDeps {
   /** Open the Groups window (the bare `/lfg` command). */
   openGroupFinder(): void;
   afterTabShown?(pane: HTMLElement): void;
+  /** True on the online host: bare "/g" is guild online, general offline. */
+  isOnline(): boolean;
+  /** Print a client-local teaching line into the chat log. */
+  logHint(text: string): void;
 }
 
 /** Owns chat tabs, send-channel state, draft links, persistence, and their DOM wiring. */
@@ -94,21 +119,35 @@ export class ChatWindowController {
   // so a tab moved by drag or reorder stays the keyboard focus target.
   private rovingChatTab: ChatTabId | null = null;
   private readonly unreadTabs = new Map<ChatOpenTab, number>();
+  private readonly badge: ChatChannelBadge;
+  private shownHints = new Set<ChatHintId>();
+  // The last observed social state for the one-shot join hints (null until the
+  // first observation latches a baseline), and the first-Say hint countdown.
+  private lastInParty: boolean | null = null;
+  private lastInGuild = false;
+  private firstSayHintIn = 0;
 
-  constructor(private readonly deps: ChatWindowControllerDeps) {}
+  constructor(private readonly deps: ChatWindowControllerDeps) {
+    this.badge = new ChatChannelBadge(deps.document);
+  }
 
   init(): void {
     if (this.initialized) return;
     this.initialized = true;
     let savedTabs: string | null = null;
     let savedActive: string | null = null;
+    let savedHints: string | null = null;
     try {
       savedTabs = this.deps.storage.getItem(CHAT_TABS_KEY);
       savedActive = this.deps.storage.getItem(CHAT_ACTIVE_TAB_KEY);
+      savedHints = this.deps.storage.getItem(CHAT_HINTS_KEY);
     } catch {
       // Storage can be unavailable in private browsing modes.
     }
-    this.chatTabs = parseChatTabs(savedTabs);
+    // A device that never saved a layout starts with the default channel tabs, so
+    // a new player sees from the first login that chat tabs are channels.
+    this.chatTabs = savedTabs === null ? [...DEFAULT_CHAT_TABS] : parseChatTabs(savedTabs);
+    this.shownHints = parseShownHints(savedHints);
     this.activeChatTab =
       savedActive === 'all' ||
       savedActive === 'combat' ||
@@ -122,6 +161,31 @@ export class ChatWindowController {
     }
     this.renderTabs();
     this.selectTab(this.activeChatTab, false);
+    this.bindLivePreview();
+  }
+
+  /**
+   * Feed the one-shot social hints (joined a party, joined a guild) and run the
+   * first-Say hint countdown. Called on the HUD's fast band; a cheap compare when
+   * nothing changed. The first call only latches the baseline, so logging in
+   * already grouped or guilded never prints a hint.
+   */
+  observeSocial(inParty: boolean, inGuild: boolean): void {
+    if (this.firstSayHintIn > 0 && --this.firstSayHintIn === 0) {
+      this.deps.logHint(t(CHAT_HINT_KEYS.firstSay));
+    }
+    if (inParty === this.lastInParty && inGuild === this.lastInGuild) return;
+    const prev =
+      this.lastInParty === null ? null : { inParty: this.lastInParty, inGuild: this.lastInGuild };
+    this.lastInParty = inParty;
+    this.lastInGuild = inGuild;
+    for (const hint of socialHintsFor(prev, { inParty, inGuild }, this.shownHints)) {
+      this.markHintShown(hint);
+      // Joining a party also opens a Party tab (closable like any other), so the
+      // tab route the hint names is right there. It does not steal the view.
+      if (hint === 'party') this.addTab('party', { join: false });
+      this.deps.logHint(t(CHAT_HINT_KEYS[hint]));
+    }
   }
 
   syncTabsForInput(typed: string): void {
@@ -164,6 +228,10 @@ export class ChatWindowController {
   composeSend(typed: string): string {
     const withLinks = this.applyPendingLinks(typed);
     const target = this.effectiveSendTarget();
+    if (earnsFirstSayHint(typed, target, this.shownHints)) {
+      this.markHintShown('firstSay');
+      this.firstSayHintIn = FIRST_SAY_HINT_DELAY_TICKS;
+    }
     if (target === WHISPER_TAB) return composeWhisperReply(withLinks);
     return composeChatLine(target, withLinks);
   }
@@ -200,6 +268,23 @@ export class ChatWindowController {
     // A bare `/lfg` opens the Groups window; `/lfg <message>` still talks in the LFG channel.
     if (/^\/lfg\s*$/i.test(raw.trim())) {
       this.deps.openGroupFinder();
+      return true;
+    }
+    if (isChannelsCommand(raw)) {
+      this.deps.logHint(t('hudChrome.chatHints.channelsTitle'));
+      for (const row of channelListing()) {
+        this.deps.logHint(
+          t('hudChrome.chatHints.channelsRow', {
+            channel: t(CHANNEL_LABEL_KEYS[row.channel]),
+            command: row.command,
+          }),
+        );
+      }
+      return true;
+    }
+    const switched = bareChannelSwitch(raw, { online: this.deps.isOnline() });
+    if (switched !== null) {
+      this.switchSendChannel(switched);
       return true;
     }
     return this.maybeHandleQuestShareCommand(raw);
@@ -245,6 +330,62 @@ export class ChatWindowController {
     return this.deps.isMobileLayout()
       ? t('hudChrome.mobile.chatPlaceholder')
       : t('hud.core.chatPlaceholder');
+  }
+
+  // A bare channel command ("/p", "/1") makes that channel the target for plain
+  // lines. A tab already open for it is selected; otherwise a channel-bound tab
+  // (which would override the sticky target) yields to the All view.
+  private switchSendChannel(channel: ChatTabChannel): void {
+    this.stickyTarget = channel;
+    if (this.chatTabs.includes(channel)) this.selectTab(channel);
+    else if (this.filterTab() !== null) this.selectTab('all');
+    else this.applyInputPresentation();
+    const label = t(CHANNEL_LABEL_KEYS[channel]);
+    this.deps.logHint(
+      channel === 'say'
+        ? t('hudChrome.chatHints.switchedSay')
+        : t('hudChrome.chatHints.switched', { channel: label }),
+    );
+  }
+
+  private markHintShown(hint: ChatHintId): void {
+    this.shownHints.add(hint);
+    try {
+      this.deps.storage.setItem(CHAT_HINTS_KEY, serializeShownHints(this.shownHints));
+    } catch {
+      // Storage can be unavailable in private browsing modes.
+    }
+  }
+
+  // The live channel preview: as the player types, tint the input and show the
+  // channel badge for where the line will go ("/p " lights up Party before
+  // Enter). Bound at the document so it runs AFTER the composer's own input and
+  // focus listeners (autosize and anchoring), so the badge measures the final box.
+  private bindLivePreview(): void {
+    const doc = this.deps.document;
+    const refresh = (event: Event): void => {
+      const input = event.target as HTMLElement | null;
+      if (!input || input.id !== 'chat-input') return;
+      this.paintLivePreview(input as HTMLTextAreaElement | HTMLInputElement);
+    };
+    doc.addEventListener('input', refresh);
+    doc.addEventListener('focusin', refresh);
+    doc.addEventListener('focusout', (event) => {
+      const input = event.target as HTMLElement | null;
+      if (input && input.id === 'chat-input') this.badge.hide();
+    });
+  }
+
+  private paintLivePreview(input: HTMLTextAreaElement | HTMLInputElement): void {
+    const fallback = this.effectiveSendTarget();
+    const target = previewSendTarget(input.value, fallback, { online: this.deps.isOnline() });
+    input.style.color = chatInputTint(target ?? fallback) ?? '';
+    if (target === null) {
+      this.badge.hide();
+      return;
+    }
+    const label = t(target === WHISPER_TAB ? WHISPER_TAB_LABEL_KEY : CHANNEL_LABEL_KEYS[target]);
+    this.badge.show(label, chatChannelColor(target), input);
   }
 
   private persist(): void {

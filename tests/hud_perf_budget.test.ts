@@ -1374,6 +1374,14 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
     reflowAllow: { '.getBoundingClientRect': 7 },
     driverAllow: {},
   },
+  // The live channel badge over the chat input measures the input's box once per
+  // repaint, and it repaints only on a chat-input keystroke or focus (never per
+  // frame), after the composer's own autosize, so the badge sits on the final box.
+  {
+    file: 'hud/chat/chat_channel_badge_controller.ts',
+    reflowAllow: { '.getBoundingClientRect': 1 },
+    driverAllow: {},
+  },
   {
     file: 'hud/chat/chat_window_controller.ts',
     reflowAllow: {

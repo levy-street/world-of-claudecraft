@@ -5712,6 +5712,18 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.gearRestored': '已从此配置恢复 {n} 件装备。',
   'hudChrome.talents.defaultBuildName': '配置 {n}',
   'hudChrome.tips.joinChannels': '提示：输入 /join world 或 /join lfg，与全服玩家聊天。',
+  'hudChrome.chatHints.joinedParty':
+    '你加入了队伍。在消息开头输入 /p，或使用“小队”聊天标签，即可与队友交谈。',
+  'hudChrome.chatHints.joinedGuild': '你加入了公会。在消息开头输入 /gu 即可与公会成员交谈。',
+  'hudChrome.chatHints.firstSay':
+    '提示：直接输入的消息会发送到“说”频道，只有附近的玩家能看到。以 /1 开头可在综合频道发言，以 /p 开头可与小队交谈。输入 /channels 查看全部频道。',
+  'hudChrome.chatHints.switched': '现在在{channel}频道发言。输入 /s 可切回“说”。',
+  'hudChrome.chatHints.switchedSay': '现在在“说”频道发言（仅附近玩家可见）。',
+  'hudChrome.chatHints.channelsTitle': '聊天频道：在消息开头输入对应命令，或选择一个聊天标签。',
+  'hudChrome.tutorial.nextTipChat':
+    '按 {key} 聊天。消息以 /p 开头发给小队，以 /1 开头发到综合频道。',
+  'loading.tips.chat':
+    '提示：聊天消息以 /p 开头发给小队，以 /1 开头发到综合频道，以 /gu 开头发给公会。输入 /channels 查看全部频道。',
   'meta.builtOn': '构建于 {date}',
   'realmTypes.normal': '普通',
   'realmTypes.pvp': 'PvP',

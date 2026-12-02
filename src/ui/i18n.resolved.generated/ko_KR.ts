@@ -1923,7 +1923,8 @@ export const ko_KR: EnTranslations = {
       "nextTipsTitle": "다음으로 할 일",
       "nextTipQuestLog": "퀘스트 기록({key})을 열어 근처의 다음 임무를 확인하세요.",
       "nextTipMap": "월드 맵({key})에서 퀘스트가 있는 곳을 확인하세요.",
-      "nextTipSocial": "소셜({key})을 열어 강력한 전투를 위한 파티를 찾아보세요."
+      "nextTipSocial": "소셜({key})을 열어 강력한 전투를 위한 파티를 찾아보세요.",
+      "nextTipChat": "{key} 키로 채팅합니다. 메시지 앞에 /p를 붙이면 파티, /1을 붙이면 일반 채널로 보냅니다."
     },
     "bootcamp": {
       "title": "첫걸음",
@@ -3782,6 +3783,15 @@ export const ko_KR: EnTranslations = {
     },
     "tips": {
       "joinChannels": "팁: /join world 또는 /join lfg를 입력하면 월드 전역의 플레이어와 대화할 수 있습니다."
+    },
+    "chatHints": {
+      "joinedParty": "파티에 참가했습니다. 메시지 앞에 /p를 붙이거나 파티 채팅 탭을 사용하면 파티원과 대화할 수 있습니다.",
+      "joinedGuild": "길드에 가입했습니다. 메시지 앞에 /gu를 붙이면 길드원과 대화할 수 있습니다.",
+      "firstSay": "팁: 그냥 입력한 메시지는 일반 대화로 전송되어 근처 플레이어만 볼 수 있습니다. /1로 시작하면 일반 채널에, /p로 시작하면 파티에 말합니다. 전체 목록은 /channels를 입력하세요.",
+      "switched": "이제 {channel} 채널로 대화합니다. 일반 대화로 돌아가려면 /s를 입력하세요.",
+      "switchedSay": "이제 일반 대화로 말합니다(근처 플레이어만).",
+      "channelsTitle": "채팅 채널: 메시지 앞에 명령어를 붙이거나 채팅 탭을 선택하세요.",
+      "channelsRow": "{channel}: {command}"
     },
     "itemHeroicTag": "[영웅]",
     "itemHeroicLabel": "영웅",
@@ -15273,6 +15283,7 @@ export const ko_KR: EnTranslations = {
       "dungeons": "팁: 일반 던전 장비를 갖췄다면 영웅 난이도에 도전해 더 어렵고 보람찬 전투를 즐겨보세요.",
       "market": "팁: 월드 마켓에서 서버 전체 플레이어와 거래할 수 있습니다.",
       "guilds": "팁: 길드에 가입하면 전용 채팅 채널과 길드원 명단을 이용할 수 있습니다.",
+      "chat": "팁: 채팅 메시지 앞에 /p는 파티, /1은 일반 채널, /gu는 길드입니다. 전체 목록은 /channels를 입력하세요.",
       "professions": "팁: 채집이나 제작 같은 생활 전문 기술은 전투 클래스와 함께 키울 수 있습니다.",
       "loadouts": "팁: 특성 로드아웃을 여러 개 저장해 두면 포인트를 다시 쓰지 않고도 빌드를 바꿀 수 있습니다.",
       "pvp": "팁: 다른 플레이어에게 친선 결투를 신청하거나 잿빛 콜로세움 투기장에 참가해 빌드를 시험해보세요.",
