@@ -17730,7 +17730,7 @@ export const nl_NL: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Rijspies",
-        "description": "Bezweer een massieve ijspiek die 5 IJsschilfers verbruikt om {damage} Vorstschade toe te brengen en het doelwit 4 sec op zijn plek te bevriezen. (Vorst)"
+        "description": "Bezweer een ijspiek die 5 IJsschilfers verbruikt om {damage} vorstschade aan te richten, het doelwit 4 sec op zijn plek te bevriezen en er 5 sec Winterkou op te leggen: de volgende 2 compatibele spreuken behandelen het als bevroren, ook als de bevriezing niet aanslaat. (Vorst)"
       },
       "glacial_front": {
         "name": "Gletsjerfront",

@@ -5908,7 +5908,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Mantenha pressionado para acumular uma frente de gelo cada vez mais ampla, depois solte em cone. Cargas mais longas alcançam mais longe e causam mais dano. Todos os inimigos atingidos são desacelerados em 50% por 4 s; a carga máxima também os prende por 1 s. (Gelo)',
   'entities.abilities.glacial_front.name': 'Frente Glacial',
   'entities.abilities.glacial_spike.description':
-    'Conjura um enorme pico de gelo, consumindo 5 Icicles para causar {damage} de dano de Gelo e congelar o alvo no lugar por 4 s. (Gelo)',
+    "Conjura um pico de gelo, consumindo 5 Icicles para causar {damage} de dano de Gelo, congelar o alvo no lugar por 4 s e aplicar Winter's Chill a ele por 5 s: seus próximos 2 feitiços compatíveis recebidos o tratam como congelado, mesmo que o congelamento não funcione. (Gelo)",
   'entities.abilities.ice_lance.description':
     'Arremessa um fragmento de gelo causando {damage} de dano de Gelo, triplicado contra alvos congelados. Gasta Fingers of Frost ou uma carga de Frio de Inverno para tratar o alvo como congelado. (Gelo)',
   'entities.abilities.ice_lance.name': 'Lança de Gelo',

@@ -5835,7 +5835,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Tahan untuk mengumpulkan barisan embun beku yang melebar, lalu lepaskan dalam kerucut. Pengisian lebih lama menjangkau lebih jauh dan memberikan lebih banyak kerusakan. Semua musuh yang terkena diperlambat 50% selama 4 dtk; pengisian maksimum juga mengakar mereka selama 1 dtk. (Beku)',
   'entities.abilities.glacial_front.name': 'Front Glasial',
   'entities.abilities.glacial_spike.description':
-    'Konjur paku es raksasa, mengonsumsi 5 Jarum Es untuk memberikan {damage} kerusakan Beku dan membekukan target di tempat selama 4 dtk. (Beku)',
+    "Konjur paku es, mengonsumsi 5 Jarum Es untuk memberikan {damage} kerusakan Beku, membekukan target di tempat selama 4 dtk dan menerapkan Winter's Chill padanya selama 5 dtk: 2 mantra kompatibel berikutnya yang masuk akan memperlakukannya sebagai beku, meskipun pembekuan tidak berhasil. (Beku)",
   'entities.abilities.ice_lance.description':
     'Lemparkan serpihan es, memberikan {damage} kerusakan Beku, tiga kali lipat terhadap target yang membeku. Menghabiskan Fingers of Frost, atau muatan Dingin Musim Dingin, untuk memperlakukan target seolah membeku. (Beku)',
   'entities.abilities.ice_lance.name': 'Tombak Es',

@@ -17730,7 +17730,7 @@ export const sv_SE: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Frostnål",
-        "description": "Frammanar en massiv istagge och förbrukar 5 Istappar för att orsaka {damage} Frost-skada och frysa målet på plats i 4 sek. (Frost)"
+        "description": "Frammanar en istagg och förbrukar 5 Istappar för att orsaka {damage} frostskada, frysa målet på plats i 4 sek. och lägga Vinterkyla på det i 5 sek.: de nästa 2 kompatibla besvärjelserna mot det behandlar det som fruset, även om frysningen inte biter. (Frost)"
       },
       "glacial_front": {
         "name": "Glaciärfront",
