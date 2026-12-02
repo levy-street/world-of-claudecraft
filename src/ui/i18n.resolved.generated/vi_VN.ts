@@ -17730,7 +17730,7 @@ export const vi_VN: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Kim Sương Giá",
-        "description": "Triệu hồi một gai băng, tiêu hao 5 Băng Nhọn để đóng băng mục tiêu tại chỗ trong 4 giây và đặt Winter's Chill lên mục tiêu trong 5 giây: 2 phép thuật tương thích tiếp theo sẽ coi mục tiêu như bị đóng băng, kể cả khi hiệu ứng đóng băng không trúng. Không gây sát thương. (Băng)"
+        "description": "Triệu hồi một gai băng, tiêu hao 5 Băng Nhọn để gây {damage} sát thương Băng, đóng băng mục tiêu tại chỗ trong 4 giây và đặt Winter's Chill lên mục tiêu trong 5 giây: 2 phép thuật tương thích tiếp theo sẽ coi mục tiêu như bị đóng băng, kể cả khi hiệu ứng đóng băng không trúng. (Băng)"
       },
       "glacial_front": {
         "name": "Tiền Tuyến Băng Hà",

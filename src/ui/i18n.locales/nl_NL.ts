@@ -5878,7 +5878,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Houd ingedrukt om een brede vorstgolf op te laden en laat hem los in een kegel. Langere ladingen reiken verder en richten meer schade aan. Alle getroffen vijanden worden gedurende 4 sec met 50% vertraagd; maximale lading wortelt ze ook 1 sec vast. (Vorst)',
   'entities.abilities.glacial_front.name': 'Gletsjerfront',
   'entities.abilities.glacial_spike.description':
-    'Bezweer een ijspiek die 5 IJsschilfers verbruikt om het doelwit 4 sec op zijn plek te bevriezen en er 5 sec Winterkou op te leggen: de volgende 2 compatibele spreuken behandelen het als bevroren, ook als de bevriezing niet aanslaat. Richt geen schade aan. (Vorst)',
+    'Bezweer een ijspiek die 5 IJsschilfers verbruikt om {damage} vorstschade aan te richten, het doelwit 4 sec op zijn plek te bevriezen en er 5 sec Winterkou op te leggen: de volgende 2 compatibele spreuken behandelen het als bevroren, ook als de bevriezing niet aanslaat. (Vorst)',
   'entities.abilities.ice_lance.description':
     'Slingert een ijsscherf die {damage} Vorstschade toebrengt, verdrievoudigd tegen een bevroren doelwit. Verbruikt Fingers of Frost of een lading Winterskil om het doelwit als bevroren te behandelen. (Vorst)',
   'entities.abilities.ice_lance.name': 'IJslans',

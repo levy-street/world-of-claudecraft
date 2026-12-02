@@ -5836,7 +5836,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Przytrzymaj, aby zebrać rosnący front lodowy, a następnie go wypuść w stożku. Dłuższe ładowanie sięga dalej i zadaje więcej obrażeń. Wszyscy trafieni wrogowie zostają spowolnieni o 50% na 4 sek.; maksymalny ładunek dodatkowo unieruchamia ich na 1 sek. (Mróz)',
   'entities.abilities.glacial_front.name': 'Front lodowcowy',
   'entities.abilities.glacial_spike.description':
-    'Przywołuje sopel lodu, pochłaniając 5 Soplii, aby zamrozić cel w miejscu na 4 sek. i nałożyć na niego Zimowy Chłód na 5 sek.: kolejne 2 nadchodzące kompatybilne zaklęcia traktują go jako zamrożony, nawet jeśli zamrożenie nie zadziała. Nie zadaje obrażeń. (Mróz)',
+    'Przywołuje sopel lodu, pochłaniając 5 Soplii, aby zadać {damage} pkt. obrażeń od mrozu, zamrozić cel w miejscu na 4 sek. i nałożyć na niego Zimowy Chłód na 5 sek.: kolejne 2 nadchodzące kompatybilne zaklęcia traktują go jako zamrożony, nawet jeśli zamrożenie nie zadziała. (Mróz)',
   'entities.abilities.ice_lance.description':
     'Ciska odłamkiem lodu, zadając {damage} obrażeń od Mrozu, potrojonych przeciwko zamrożonemu celowi. Wydaje Palce Mrozu lub ładunek Winterowego Chłodu, traktując cel jako zamrożony. (Mróz)',
   'entities.abilities.ice_lance.name': 'Lodowa lanca',

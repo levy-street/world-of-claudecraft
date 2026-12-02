@@ -17730,7 +17730,7 @@ export const de_DE: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Reifnadel",
-        "description": "Beschwört einen Eiszapfen und verbraucht 5 Eiszapfen, um das Ziel 4 Sek. lang einzufrieren und es 5 Sek. lang mit Winterkälte zu belegen: Die nächsten 2 kompatiblen Zauber gegen das Ziel behandeln es als eingefroren, auch wenn das Einfrieren nicht greift. Verursacht keinen Schaden. (Frost)"
+        "description": "Beschwört einen Eiszapfen und verbraucht 5 Eiszapfen, um {damage} Frostschaden zu verursachen, das Ziel 4 Sek. lang einzufrieren und es 5 Sek. lang mit Winterkälte zu belegen: Die nächsten 2 kompatiblen Zauber gegen das Ziel behandeln es als eingefroren, auch wenn das Einfrieren nicht greift. (Frost)"
       },
       "glacial_front": {
         "name": "Gletscherfront",

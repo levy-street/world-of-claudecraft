@@ -5789,7 +5789,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Podrž pro nabití rozšiřující se mrazivé fronty, pak ji pusť v kuželi. Delší nabití zasáhne dál a způsobí více poškození. Všichni zasažení nepřátelé jsou zpomaleni o 50 % na 4 s; maximální nabití je také ukotvuje na 1 s. (Mráz)',
   'entities.abilities.glacial_front.name': 'Ledová fronta',
   'entities.abilities.glacial_spike.description':
-    'Přivoláš ledový hrot, spotřebuješ 5 Rampouchů, zmrazíš cíl na místě na 4 s a uvalíš na něj Zimní chlad na 5 s: další 2 kompatibilní kouzla jej považují za zmrazený, i když se zmrazení neuchytí. Nezpůsobuje žádné poškození. (Mráz)',
+    'Přivoláš ledový hrot, spotřebuješ 5 Rampouchů, způsobíš {damage} mrazivého poškození, zmrazíš cíl na místě na 4 s a uvalíš na něj Zimní chlad na 5 s: další 2 kompatibilní kouzla jej považují za zmrazený, i když se zmrazení neuchytí. (Mráz)',
   'entities.abilities.ice_lance.description':
     'Vrhneš střep ledu, způsobíš {damage} mrazivého poškození, trojnásobný proti zmrazenému cíli. Spotřebuje Zmrzlé prsty nebo nabití Zimního chladu, aby byl cíl považován za zmrazený. (Mráz)',
   'entities.abilities.ice_lance.name': 'Ledové kopí',

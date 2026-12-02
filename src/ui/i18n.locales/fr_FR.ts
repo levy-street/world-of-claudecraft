@@ -6023,7 +6023,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'Maintenez pour accumuler un front de givre de plus en plus large, puis relâchez-le en cône. Plus la charge est longue, plus la portée et les dégâts augmentent. Tous les ennemis touchés sont ralentis de 50 % pendant 4 s ; une charge maximale les immobilise également pendant 1 s. (Givre)',
   'entities.abilities.glacial_front.name': 'Front glaciaire',
   'entities.abilities.glacial_spike.description':
-    "Conjurez un pic de glace en consommant 5 glaçons pour geler la cible sur place pendant 4 s et lui appliquer Winter's Chill pendant 5 s : ses 2 prochains sorts compatibles entrants la traitent comme gelée, même si le gel ne prend pas. N'inflige aucun dégât. (Givre)",
+    "Conjurez un pic de glace en consommant 5 glaçons pour infliger {damage} points de dégâts de Givre, geler la cible sur place pendant 4 s et lui appliquer Winter's Chill pendant 5 s : ses 2 prochains sorts compatibles entrants la traitent comme gelée, même si le gel ne prend pas. (Givre)",
   'entities.abilities.ice_lance.description':
     "Lancez un éclat de glace infligeant {damage} points de dégâts de Givre, triplés contre une cible gelée. Dépense Fingers of Frost ou une charge de Morsure de l'hiver pour traiter la cible comme gelée. (Givre)",
   'entities.abilities.ice_lance.name': 'Lance de glace',

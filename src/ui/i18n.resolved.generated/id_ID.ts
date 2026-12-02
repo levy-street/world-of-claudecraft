@@ -17730,7 +17730,7 @@ export const id_ID: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Jarum Es",
-        "description": "Konjur paku es, mengonsumsi 5 Jarum Es untuk membekukan target di tempat selama 4 dtk dan menerapkan Winter's Chill padanya selama 5 dtk: 2 mantra kompatibel berikutnya yang masuk akan memperlakukannya sebagai beku, meskipun pembekuan tidak berhasil. Tidak memberikan kerusakan. (Beku)"
+        "description": "Konjur paku es, mengonsumsi 5 Jarum Es untuk memberikan {damage} kerusakan Beku, membekukan target di tempat selama 4 dtk dan menerapkan Winter's Chill padanya selama 5 dtk: 2 mantra kompatibel berikutnya yang masuk akan memperlakukannya sebagai beku, meskipun pembekuan tidak berhasil. (Beku)"
       },
       "glacial_front": {
         "name": "Front Glasial",

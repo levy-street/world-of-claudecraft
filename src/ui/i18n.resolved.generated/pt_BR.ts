@@ -17730,7 +17730,7 @@ export const pt_BR: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Agulha de Gelo",
-        "description": "Conjura um pico de gelo, consumindo 5 Icicles para congelar o alvo no lugar por 4 s e aplicar Winter's Chill a ele por 5 s: seus próximos 2 feitiços compatíveis recebidos o tratam como congelado, mesmo que o congelamento não funcione. Não causa dano. (Gelo)"
+        "description": "Conjura um pico de gelo, consumindo 5 Icicles para causar {damage} de dano de Gelo, congelar o alvo no lugar por 4 s e aplicar Winter's Chill a ele por 5 s: seus próximos 2 feitiços compatíveis recebidos o tratam como congelado, mesmo que o congelamento não funcione. (Gelo)"
       },
       "glacial_front": {
         "name": "Frente Glacial",
