@@ -7,6 +7,9 @@ import {
   accountBankStage,
   accountBankTransferAllowed,
 } from './account_bank_view';
+import { DEFAULT_BAG_FILTER } from './bag_filter';
+import { filterBankSlots } from './bank_filter';
+import { bankSlotDisplayName } from './bank_item_name_core';
 import { buildBankView } from './bank_view';
 import { formatCount } from './count_format';
 import { findFocusKey } from './focus_restore';
@@ -37,6 +40,18 @@ export function openTab(world: IWorld): void {
 }
 
 type AccountBankDeps = PersonalBankItemCellDeps & { world(): IWorld };
+
+// The name search over the selected character's bank. It lives here, not on one
+// character's data, so the query survives switching character tabs: type the item
+// once, then click through the roster to see who holds it. Per visit, like the
+// personal bank's search: BankWindow.close() clears it so a reopened bank never
+// starts pre-narrowed to a stale query.
+let search = '';
+
+/** BankWindow.close() calls this (the personal bank's per-visit search rule). */
+export function resetAccountBankSearch(): void {
+  search = '';
+}
 
 /** The parent bank owns invalidation, focus restoration and the one open-time request. */
 export function renderAccountBank(
@@ -204,8 +219,24 @@ function appendGrids(
       { name },
     );
     box.appendChild(hint);
+    // Only the other character's bank is searchable: the bags below are the
+    // player's own, already searchable in the bags window.
+    const searchable = direction === 'withdraw' && !model.empty;
+    if (searchable) box.appendChild(searchBox(repaint));
+    const query = searchable ? search.trim() : '';
+    // slotIndex rides through the filter untouched: it is the exact
+    // accountBankTransfer argument, so a filtered cell still moves its own stack.
+    const visible = query
+      ? filterBankSlots(
+          model.slots,
+          (id) => knownItemDef(ITEMS, id),
+          { ...DEFAULT_BAG_FILTER, search: query },
+          (slot) => bankSlotDisplayName(knownItemDef(ITEMS, slot.itemId), slot),
+        )
+      : model.slots;
     const grid = document.createElement('div');
     grid.className = 'bank-grid';
+    if (query && visible.length === 0) grid.appendChild(notice('hudChrome.bags.noMatch'));
     if (model.empty) {
       grid.appendChild(
         notice(
@@ -215,7 +246,7 @@ function appendGrids(
         ),
       );
     }
-    for (const slot of model.slots) {
+    for (const slot of visible) {
       const source = slots[slot.slotIndex];
       const allowed = accountBankTransferAllowed(source, knownItemDef(ITEMS, source.itemId));
       const cell = buildPersonalBankItemCell(
@@ -249,7 +280,8 @@ function appendGrids(
       grid.appendChild(cell);
     }
     // Free squares make the selected bank's remaining room visible at a glance.
-    for (let i = 0; showRoom && !model.empty && i < model.emptyCells; i++) {
+    // A narrowed view shows matches only (the personal bank's rule).
+    for (let i = 0; showRoom && !model.empty && !query && i < model.emptyCells; i++) {
       const cell = document.createElement('div');
       cell.className = 'bank-item ui-socket ui-socket--bag empty';
       cell.setAttribute('aria-hidden', 'true');
@@ -260,6 +292,30 @@ function appendGrids(
   };
   section('withdraw', bank.slots, t('hudChrome.bank.accountBankTitle', { name }), true);
   section('deposit', deps.world().inventory, t('hudChrome.bank.accountBagsTitle'), false);
+}
+
+// One `.bag-search` input, the vault's shape: the class is load-bearing, since
+// BankWindow.render captures and restores the caret for exactly that class across
+// the full rebuild each keystroke asks for. The value is re-installed from the
+// remembered query, never read back off the old node.
+function searchBox(repaint: () => void): HTMLElement {
+  const tools = document.createElement('div');
+  tools.className = 'bag-tools account-bank-tools';
+  const input = document.createElement('input');
+  input.type = 'search';
+  input.className = 'bag-search ui-input account-bank-search';
+  input.placeholder = t('hudChrome.bags.searchPlaceholder');
+  input.setAttribute('aria-label', t('hudChrome.bank.searchAria'));
+  input.autocomplete = 'off';
+  input.value = search;
+  input.addEventListener('input', () => {
+    const changed = input.value.trim() !== search.trim();
+    search = input.value;
+    // Whitespace-only edits change nothing visible: skip the rebuild.
+    if (changed) repaint();
+  });
+  tools.appendChild(input);
+  return tools;
 }
 
 function footer(deps: AccountBankDeps): HTMLElement {

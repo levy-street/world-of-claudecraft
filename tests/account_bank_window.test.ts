@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ITEMS } from '../src/sim/data';
 import type { InvSlot } from '../src/sim/types';
 import { accountBankTransferAllowed } from '../src/ui/account_bank_view';
-import { renderAccountBank } from '../src/ui/account_bank_window';
+import { renderAccountBank, resetAccountBankSearch } from '../src/ui/account_bank_window';
 import { BankWindow, type BankWindowDeps } from '../src/ui/bank_window';
 import type { IWorld } from '../src/world_api';
 import type { BankInfo } from '../src/world_api/bank';
@@ -141,6 +141,67 @@ describe('other character banks', () => {
     expect(root.querySelector('.account-bank-deposit h3')?.textContent).toBe('Your bags');
   });
 
+  it('searches the selected bank by name, keeps the query across characters and moves the right stack', () => {
+    const { world, root, repaint, deps } = setup(true);
+    resetAccountBankSearch();
+    world.accountBankInfo.bank = bank([
+      { itemId: 'copper_ore', count: 4 },
+      { itemId: 'iron_ore', count: 2 },
+      { itemId: 'linen_scrap', count: 7 },
+    ]);
+    renderAccountBank(root, deps, repaint);
+    const input = root.querySelector<HTMLInputElement>('.account-bank-withdraw .bag-search');
+    expect(input).not.toBeNull();
+    // The player's own bags keep their grid unfiltered and grow no second box.
+    expect(root.querySelector('.account-bank-deposit .bag-search')).toBeNull();
+    input!.value = 'iron';
+    input!.dispatchEvent(new Event('input'));
+    expect(repaint).toHaveBeenCalledOnce();
+    // A whitespace-only edit changes nothing visible: no rebuild.
+    input!.value = 'iron ';
+    input!.dispatchEvent(new Event('input'));
+    expect(repaint).toHaveBeenCalledOnce();
+
+    const paint = () => {
+      root.replaceChildren();
+      renderAccountBank(root, deps, repaint);
+      return root.querySelector('.account-bank-withdraw')!;
+    };
+    let withdraw = paint();
+    expect(withdraw.querySelector<HTMLInputElement>('.bag-search')?.value).toBe('iron ');
+    const cells = withdraw.querySelectorAll<HTMLElement>('[data-focus-key^="account-withdraw:"]');
+    expect([...cells].map((c) => c.dataset.focusKey)).toEqual(['account-withdraw:1']);
+    // A narrowed view shows matches only: no free squares.
+    expect(withdraw.querySelectorAll('.bank-item.empty').length).toBe(0);
+    expect(root.querySelectorAll('[data-focus-key^="account-deposit:"]').length).toBe(1);
+    cells[0].click();
+    expect(world.accountBankTransfer).toHaveBeenCalledWith(2, 'withdraw', 1, 2, {
+      itemId: 'iron_ore',
+      count: 2,
+    });
+
+    // Another character's bank opens under the same query.
+    Object.assign(world.accountBankInfo, {
+      characters: [
+        { characterId: 2, name: '<Alice>' },
+        { characterId: 3, name: 'Bob' },
+      ],
+      selectedCharacterId: 3,
+      bank: bank([{ itemId: 'copper_ore', count: 1 }]),
+    });
+    withdraw = paint();
+    expect(withdraw.querySelector<HTMLInputElement>('.bag-search')?.value).toBe('iron ');
+    expect(withdraw.querySelectorAll('[data-focus-key^="account-withdraw:"]').length).toBe(0);
+    expect(withdraw.textContent).toContain('No items match your filters.');
+
+    // The per-visit reset (BankWindow.close) brings the whole bank back.
+    resetAccountBankSearch();
+    withdraw = paint();
+    expect(withdraw.querySelector<HTMLInputElement>('.bag-search')?.value).toBe('');
+    expect(withdraw.querySelectorAll('[data-focus-key^="account-withdraw:"]').length).toBe(1);
+    expect(withdraw.querySelectorAll('.bank-item.empty').length).toBe(23);
+  });
+
   it('loads contents only after selecting a character and escapes account names', () => {
     const { world, root, repaint, deps } = setup();
     renderAccountBank(root, deps, repaint);
@@ -246,5 +307,45 @@ describe('other character banks', () => {
     expect(root.querySelector('#account-bank-panel')).toBeNull();
     expect(win.personalTabActive).toBe(true);
     win.close();
+  });
+
+  it('keeps the search caret across the rebuild each keystroke asks for, and forgets the query on close', () => {
+    const { world, root, deps } = setup(true);
+    resetAccountBankSearch();
+    document.body.appendChild(root);
+    Object.assign(world, {
+      bankInfo: bank([]),
+      vaultInfo: null,
+      guildBankInfo: null,
+      bags: [null, null, null, null],
+      copper: 0,
+    });
+    const win = new BankWindow({
+      ...deps,
+      root: () => root,
+      closeOthers: vi.fn(),
+      captureFocus: () => null,
+      restoreFocus: vi.fn(),
+      onClosed: vi.fn(),
+      moneyHtml: () => '',
+    } as BankWindowDeps);
+    win.open();
+    root.querySelector<HTMLButtonElement>('[data-tab="account"]')!.click();
+    const input = root.querySelector<HTMLInputElement>('#account-bank-panel .bag-search')!;
+    input.focus();
+    input.value = 'cop';
+    input.setSelectionRange(3, 3);
+    input.dispatchEvent(new Event('input'));
+    const fresh = root.querySelector<HTMLInputElement>('#account-bank-panel .bag-search')!;
+    expect(fresh).not.toBe(input);
+    expect(fresh.value).toBe('cop');
+    expect(document.activeElement).toBe(fresh);
+    expect(fresh.selectionStart).toBe(3);
+    win.close();
+    win.open();
+    root.querySelector<HTMLButtonElement>('[data-tab="account"]')!.click();
+    expect(root.querySelector<HTMLInputElement>('#account-bank-panel .bag-search')?.value).toBe('');
+    win.close();
+    root.remove();
   });
 });

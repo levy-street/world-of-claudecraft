@@ -10702,6 +10702,12 @@
     font-size: 11px;
     color: var(--color-text-muted);
   }
+  /* The selected bank's name search (account_bank_window.ts): the vault's
+     shape, one `.bag-search` in the shared .bag-tools row, so the family CSS
+     carries its look and BankWindow's search focus carry reaches it. */
+  .account-bank-tools {
+    margin-bottom: var(--spacing-xs);
+  }
   .account-bank-panel .bank-item:disabled {
     opacity: 0.5;
   }
