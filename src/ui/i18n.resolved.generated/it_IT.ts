@@ -17730,7 +17730,7 @@ export const it_IT: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Ago Glaciale",
-        "description": "Evoca un'enorme stalattite di ghiaccio, consumando 5 Stalattiti per infliggere {damage} danni da Gelo e congelare il bersaglio sul posto per 4 secondi. (Gelo)"
+        "description": "Evoca una stalattite di ghiaccio, consumando 5 Stalattiti per congelare il bersaglio sul posto per 4 secondi e piantare Gelo invernale su di esso per 5 secondi: i suoi prossimi 2 incantesimi compatibili in arrivo lo considerano congelato, anche se il congelamento non va a segno. Non infligge danni. (Gelo)"
       },
       "glacial_front": {
         "name": "Fronte Glaciale",

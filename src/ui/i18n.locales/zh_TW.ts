@@ -15747,7 +15747,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '在目標區域召喚持續 6 秒的冰風暴，每秒造成 {damage} 點冰霜傷害並使敵人緩速 40%。每命中一名敵人，寒冰寶珠的冷卻時間縮短 0.5 秒，每次施法最多縮短 3 秒。（冰霜）',
   'entities.abilities.glacial_spike.name': '凝霜冰針',
   'entities.abilities.glacial_spike.description':
-    '凝聚一根巨大的冰刺，消耗 5 枚冰柱，造成 {damage} 點冰霜傷害，並將目標凍結在原地 4 秒。（冰霜）',
+    '凝聚一根冰刺，消耗 5 枚冰柱，將目標凍結在原地 4 秒，並對其施加凜冬之寒 5 秒：即使凍結未生效，接下來 2 個相容法術也會將其視為已凍結。不造成傷害。（冰霜）',
   'entities.abilities.glacial_front.name': '冰川鋒線',
   'entities.abilities.glacial_front.description':
     '按住以積聚逐漸擴大的冰霜鋒線，隨後以錐形釋放。蓄力越久，距離越遠、傷害越高。所有命中的敵人緩速 50%，持續 4 秒；蓄力至最大還會將其定身 1 秒。（冰霜）',

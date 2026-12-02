@@ -1797,12 +1797,15 @@ export const ABILITIES: Record<string, AbilityDef> = {
     description:
       'Release an orb of swirling frost that drifts forward for 8 sec, dealing $d Frost damage each second to nearby enemies and slowing them by 30%. Each striking pulse generates one Icicle. (Frost)',
   },
-  // Rimeneedle: the frost spec's slow, heavy spender. Gated on a FULL Icicles
-  // stack (requiresAuraStacks 5), which the cast consumes; it lands a big frost
-  // hit and freezes the target with a short root, so the follow-up Ice Lance and
-  // spells Brittle Ruin even where the target was not already frozen. The Icicles
-  // build-up lives in combat/frost_mage.ts (fed by Rimelance impacts + Frostglobe
-  // pulses); the freeze reuses the shared root effect so isRooted counts it.
+  // Rimeneedle: the frost spec's setup spender. Gated on a FULL Icicles stack
+  // (requiresAuraStacks 5), which the cast consumes; it deals NO damage. It roots
+  // the target where it can (the shared root effect, so isRooted counts it) and
+  // its impact always plants Winter's Chill (frostMageAfterCast), so the follow-up
+  // Ice Lances Shatter even on a crowd-control-immune target the root bounces off.
+  // The damage was removed and the cast cut to 2.0 sec together: with the old
+  // hit the chill payoff lifted sustained frost past the fire PvE floor pinned in
+  // tests/fire_short_fight_tuning.test.ts. The Icicles build-up lives in
+  // combat/frost_mage.ts (fed by Rimelance impacts + Frostglobe pulses).
   glacial_spike: {
     id: 'glacial_spike',
     name: 'Rimeneedle',
@@ -1810,30 +1813,16 @@ export const ABILITIES: Record<string, AbilityDef> = {
     learnLevel: 16,
     specs: ['frost'],
     cost: 50,
-    castTime: 2.7,
+    castTime: 2,
     cooldown: 0,
     range: 30,
     school: 'frost',
     requiresTarget: true,
     requiresAuraKind: 'icicles',
     requiresAuraStacks: 5,
-    effects: [
-      { type: 'directDamage', min: 90, max: 105 },
-      { type: 'root', duration: 4 },
-    ],
-    ranks: [
-      {
-        rank: 2,
-        level: 20,
-        cost: 65,
-        effects: [
-          { type: 'directDamage', min: 140, max: 160 },
-          { type: 'root', duration: 4 },
-        ],
-      },
-    ],
+    effects: [{ type: 'root', duration: 4 }],
     description:
-      'Conjure a massive spike of ice, consuming 5 Icicles to deal $d Frost damage and freeze the target in place for 4 sec. (Frost)',
+      "Conjure a spike of ice, consuming 5 Icicles to freeze the target in place for 4 sec and plant Winter's Chill on it for 5 sec: its next 2 incoming compatible spells treat it as frozen, even if the freeze does not land. Deals no damage. (Frost)",
   },
   // Blizzard: the frost AoE workhorse, a ground-aimed channel on the
   // rain_of_fire template plus a snare rider (the position-channel aoeSlow

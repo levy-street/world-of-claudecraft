@@ -5772,7 +5772,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Mantén pulsado para concentrar un frente de escarcha cada vez más amplio, luego suéltalo en un cono. Las concentraciones más largas alcanzan más lejos e infligen más daño. Cada enemigo golpeado queda ralentizado un 50% durante 4 s; la concentración máxima también los inmoviliza durante 1 s. (Escarcha)',
   'entities.abilities.glacial_front.name': 'Frente Glacial',
   'entities.abilities.glacial_spike.description':
-    'Conjura una enorme espiga de hielo, consumiendo 5 Carámbanos para causar {damage} de daño de Escarcha e inmovilizar al objetivo durante 4 s. (Escarcha)',
+    "Conjura una espiga de hielo, consumiendo 5 Carámbanos para inmovilizar al objetivo durante 4 s y colocarle Winter's Chill durante 5 s: sus siguientes 2 hechizos compatibles entrantes lo tratan como congelado, aunque la congelación no surta efecto. No causa daño. (Escarcha)",
   'entities.abilities.ice_lance.description':
     'Lanza un fragmento de hielo que causa {damage} de daño de Escarcha, triplicado contra un objetivo congelado. Gasta Fingers of Frost o una carga de Frío Invernal para tratar al objetivo como congelado. (Escarcha)',
   'entities.abilities.ice_lance.name': 'Lanza de Hielo',

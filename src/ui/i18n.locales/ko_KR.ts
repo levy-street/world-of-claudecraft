@@ -14792,7 +14792,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '대상 지역에 6초 동안 얼음 폭풍을 불러 매초 {damage}의 냉기 피해를 입히고 적의 이동 속도를 40% 감소시킵니다. 적 한 명에게 적중할 때마다 서리 구슬의 재사용 대기시간이 0.5초, 한 번 시전할 때 최대 3초 감소합니다. (냉기)',
   'entities.abilities.glacial_spike.name': '서리 바늘',
   'entities.abilities.glacial_spike.description':
-    '거대한 얼음 쐐기를 만들어 고드름 5개를 소모하고 {damage}의 냉기 피해를 입히며 대상을 4초 동안 제자리에 얼립니다. (냉기)',
+    '얼음 쐐기를 만들어 고드름 5개를 소모하고 대상을 4초 동안 제자리에 얼리며 5초 동안 혹한의 추위를 부여합니다. 빙결이 적용되지 않더라도 다음 2회의 호환 주문은 대상을 얼어붙은 것으로 간주합니다. 피해를 입히지 않습니다. (냉기)',
   'entities.abilities.glacial_front.name': '빙하 전선',
   'entities.abilities.glacial_front.description':
     '길게 눌러 점점 넓어지는 냉기 전선을 모은 뒤 전방 부채꼴로 방출합니다. 오래 충전할수록 더 멀리 닿고 피해가 증가합니다. 적중한 모든 적의 이동 속도를 4초 동안 50% 감소시키며, 최대 충전 시 1초 동안 이동 불가 상태로 만듭니다. (냉기)',

@@ -447,7 +447,7 @@ const classAbilityNamesEn = {
       [
         'glacial_spike',
         'Rimeneedle',
-        'Conjure a massive spike of ice, consuming 5 Icicles to deal {damage} Frost damage and freeze the target in place for 4 sec. (Frost)',
+        "Conjure a spike of ice, consuming 5 Icicles to freeze the target in place for 4 sec and plant Winter's Chill on it for 5 sec: its next 2 incoming compatible spells treat it as frozen, even if the freeze does not land. Deals no damage. (Frost)",
       ],
       [
         'glacial_front',

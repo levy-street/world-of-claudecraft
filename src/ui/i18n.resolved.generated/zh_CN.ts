@@ -17730,7 +17730,7 @@ export const zh_CN: EnTranslations = {
       },
       "glacial_spike": {
         "name": "凝霜冰针",
-        "description": "凝聚一根巨大的冰刺，消耗 5 枚冰刺，造成 {damage} 点冰霜伤害，并将目标冻结在原地 4 秒。（冰霜）"
+        "description": "凝聚一根冰刺，消耗 5 枚冰刺，将目标冻结在原地 4 秒，并对其施加凛冬之寒 5 秒：即使冻结未生效，接下来 2 个兼容法术也会将其视为已冻结。不造成伤害。（冰霜）"
       },
       "glacial_front": {
         "name": "冰川锋线",
