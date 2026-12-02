@@ -255,7 +255,7 @@ export function rollLoot(
   // stays the source of truth for everything else this function does.
   contributors?: PlayerMeta[],
   // Locked-out helpers on this kill (loot/locked_helper_loot.ts): `scale` thins
-  // a lockout corpse to its headcount's share (null or absent pays in full and
+  // a lockout corpse to the eligible share of the kill (null or absent pays in full and
   // draws nothing extra), and `helpers` join the bind-on-pickup trade group, so
   // an eligible winner may hand them the item they could not roll on.
   helperLoot?: { scale: HelperLootScale | null; helpers: readonly PlayerMeta[] } | null,
@@ -394,7 +394,7 @@ export function rollLoot(
       }
     }
   }
-  // Thin the finished table to the eligible headcount's share BEFORE quality
+  // Thin the finished table to the eligible share of the kill BEFORE quality
   // and the drop announcement, so neither ever names a slot that was cut.
   if (helperScale) {
     const scaled = scaleHelperLoot(ctx.rng, items, copper, helperScale);
