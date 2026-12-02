@@ -113,10 +113,28 @@ const DEED_CREST_ID_PREFIX = 'deed_';
  *  painted `deed_<id>` art). */
 export const DEED_CATEGORY_CREST_PREFIX = 'deed_cat_';
 
+/** Deeds with no painting of their own that wear another deed's painted crest
+ *  until theirs is commissioned. They stay on icons.ts DEED_ART_PENDING (that
+ *  ledger tracks missing PAINTINGS), and the deed-art bijection forbids a
+ *  byte-identical copy, so the crest id is borrowed instead. The locked-out
+ *  helper title chain wears the heroic Nythraxis kill crest. */
+export const DEED_BORROWED_ART: Readonly<Record<string, string>> = {
+  dgn_helper_helper: 'dgn_nythraxis_heroic',
+  dgn_helper_assistant: 'dgn_nythraxis_heroic',
+  dgn_helper_oathkeeper: 'dgn_nythraxis_heroic',
+  dgn_helper_lightbearer: 'dgn_nythraxis_heroic',
+  dgn_helper_selfless: 'dgn_nythraxis_heroic',
+};
+
 export function deedCrestId(id: string, category: string): string {
-  return DEED_IMAGE_IDS.has(id) || DEED_BESPOKE_CRESTS.has(id)
-    ? `${DEED_CREST_ID_PREFIX}${id}`
-    : `${DEED_CATEGORY_CREST_PREFIX}${deedDisplayCategory(category)}`;
+  if (DEED_IMAGE_IDS.has(id) || DEED_BESPOKE_CRESTS.has(id)) {
+    return `${DEED_CREST_ID_PREFIX}${id}`;
+  }
+  const borrowed = Object.hasOwn(DEED_BORROWED_ART, id) ? DEED_BORROWED_ART[id] : undefined;
+  if (borrowed !== undefined && DEED_IMAGE_IDS.has(borrowed)) {
+    return `${DEED_CREST_ID_PREFIX}${borrowed}`;
+  }
+  return `${DEED_CATEGORY_CREST_PREFIX}${deedDisplayCategory(category)}`;
 }
 
 /**

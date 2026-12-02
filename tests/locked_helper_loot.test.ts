@@ -17,6 +17,7 @@ import {
 } from '../src/sim/loot/locked_helper_loot';
 import { Rng } from '../src/sim/rng';
 import type { LootSlot } from '../src/sim/types';
+import { deedCrestId } from '../src/ui/deeds_view';
 
 const NOW = 1_000_000;
 const LATER = NOW + 60_000;
@@ -182,6 +183,20 @@ describe('the dgn_helper_* title chain', () => {
       expect(DEEDS[id].trigger).toEqual({ kind: 'stat', stat: 'helperBossKills', count });
       expect(DEEDS[id].reward).toEqual({ kind: 'title', text: title });
       expect(DEEDS[id].category).toBe('dungeon');
+    }
+  });
+});
+
+describe('the dgn_helper_* crest', () => {
+  it('wears the heroic Nythraxis kill crest until its own paintings land', () => {
+    for (const id of [
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
+    ]) {
+      expect(deedCrestId(id, DEEDS[id].category), id).toBe('deed_dgn_nythraxis_heroic');
     }
   });
 });

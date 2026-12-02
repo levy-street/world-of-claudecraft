@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { DEED_ORDER, DEEDS } from '../src/sim/content/deeds';
 import { DEED_IMAGE_IDS } from '../src/ui/deed_image_ids';
-import { DEED_BESPOKE_CRESTS, deedCrestId } from '../src/ui/deeds_view';
+import { DEED_BESPOKE_CRESTS, DEED_BORROWED_ART, deedCrestId } from '../src/ui/deeds_view';
 import { DEED_ART_PENDING, deedImageUrl, hasCrestRecipe, iconDataUrl } from '../src/ui/icons';
 
 // Gate for the committed Book of Deeds WebP icons (mirror of tests/skill_icons.test.ts and
@@ -401,6 +401,18 @@ describe('Book of Deeds webp icons', () => {
     ]);
     expect(DEED_ORDER.length - DEED_IMAGE_IDS.size).toBe(DEED_ART_PENDING_IDS.length);
     for (const id of artless) {
+      // A borrowed-art deed (DEED_BORROWED_ART) has no painting of its own but
+      // wears another deed's committed crest instead of its category base.
+      const borrowed = DEED_BORROWED_ART[id];
+      if (borrowed !== undefined) {
+        expect(
+          DEED_IMAGE_IDS.has(borrowed),
+          `${id} borrows ${borrowed}, which must be painted`,
+        ).toBe(true);
+        expect(deedCrestId(id, DEEDS[id].category), id).toBe(`deed_${borrowed}`);
+        expect(deedImageUrl(`deed_${id}`), `${id} itself must have no committed image`).toBeNull();
+        continue;
+      }
       const catCrestId = deedCrestId(id, DEEDS[id].category);
       expect(catCrestId, `${id} must fall back to a category base crest`).toMatch(/^deed_cat_/);
       expect(
