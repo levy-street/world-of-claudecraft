@@ -2219,7 +2219,7 @@ export const vi_VN: EnTranslations = {
       "lockedToast": "Bạn đang bị khóa với {raid}. Mở khóa sau {time}.",
       "heroicName": "{name} Anh Hùng",
       "heroicLocked": "Bạn đang bị khóa với {name} Anh Hùng.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Hình nộm luyện tập",

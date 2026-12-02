@@ -2219,7 +2219,7 @@ export const ko_KR: EnTranslations = {
       "lockedToast": "{raid}에 잠겨 있습니다. {time} 후 해제됩니다.",
       "heroicName": "영웅: {name}",
       "heroicLocked": "영웅 난이도 {name}에 귀속되었습니다.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "이 공략의 전리품 귀속이 이미 적용되어 있습니다. 도우며 골드를 나눠 받을 수 있지만 아이템 주사위에는 참여할 수 없습니다."
     },
     "practiceDps": {
       "title": "훈련용 허수아비",

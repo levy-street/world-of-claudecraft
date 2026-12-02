@@ -2219,7 +2219,7 @@ export const da_DK: EnTranslations = {
       "lockedToast": "Du er låst til {raid}. Låses op om {time}.",
       "heroicName": "Heroisk {name}",
       "heroicLocked": "Du er låst til Heroisk {name}.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Træningsdukke",

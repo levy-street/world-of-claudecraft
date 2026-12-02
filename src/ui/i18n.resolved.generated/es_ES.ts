@@ -2219,7 +2219,7 @@ export const es_ES: EnTranslations = {
       "lockedToast": "Estás bloqueado en {raid}. Se desbloquea en {time}.",
       "heroicName": "{name} Heroico",
       "heroicLocked": "Estás bloqueado en {name} Heroico.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Muñeco de prácticas",

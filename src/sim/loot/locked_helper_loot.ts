@@ -31,7 +31,7 @@ import type { DungeonDifficulty, LootSlot } from '../types';
 /** The log line a locked player reads on walking into a lockout claim (the
  *  client localizes it through src/ui/sim_i18n.ts localizeSimText). */
 export const HELPER_ENTRY_TEXT =
-  'You are already locked to this run: you can help and share the gold, but you will not roll on items.';
+  "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items.";
 
 /** The two fields of a claimed instance that decide its lockout. */
 export interface LockoutClaim {

@@ -9298,6 +9298,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '匠人余烬',
   'hudChrome.raidLockout.heroicName': '英雄难度：{name}',
   'hudChrome.raidLockout.heroicLocked': '你已被锁定至英雄难度的{name}。',
+  'hudChrome.raidLockout.helperEntry':
+    '你已拥有本次副本的战利品锁定：你可以协助队伍并分得金币，但不能参与物品掷骰。',
   'hudChrome.practiceDps.title': '训练假人',
   'hudChrome.practiceDps.prompt': '攻击假人以开始一轮测试',
   'hudChrome.practiceDps.previous': '之前的测试',

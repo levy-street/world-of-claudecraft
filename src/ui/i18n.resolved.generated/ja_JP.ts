@@ -2219,7 +2219,7 @@ export const ja_JP: EnTranslations = {
       "lockedToast": "{raid}にロックされています。解除まで{time}。",
       "heroicName": "ヒロイック:{name}",
       "heroicLocked": "ヒロイックの{name}にロックされています。",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "この攻略の戦利品ロックがかかっています。手伝ってゴールドを分け合えますが、アイテムのロールには参加できません。"
     },
     "practiceDps": {
       "title": "練習用ダミー",

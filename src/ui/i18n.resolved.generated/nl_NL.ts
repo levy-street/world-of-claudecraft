@@ -2219,7 +2219,7 @@ export const nl_NL: EnTranslations = {
       "lockedToast": "Je bent vergrendeld voor {raid}. Ontgrendelt over {time}.",
       "heroicName": "Heroïsch {name}",
       "heroicLocked": "Je bent vergrendeld voor Heroïsch {name}.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Oefenpop",

@@ -2219,7 +2219,7 @@ export const zh_TW: EnTranslations = {
       "lockedToast": "你已鎖定到{raid}。{time}後解鎖。",
       "heroicName": "英雄難度:{name}",
       "heroicLocked": "你已被鎖定至英雄難度的{name}。",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "你已擁有本次副本的戰利品鎖定：你可以協助隊伍並分得金幣，但不能參與物品擲骰。"
     },
     "practiceDps": {
       "title": "訓練假人",

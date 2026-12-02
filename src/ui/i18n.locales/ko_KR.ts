@@ -7934,6 +7934,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '장인의 불씨',
   'hudChrome.raidLockout.heroicName': '영웅: {name}',
   'hudChrome.raidLockout.heroicLocked': '영웅 난이도 {name}에 귀속되었습니다.',
+  'hudChrome.raidLockout.helperEntry':
+    '이 공략의 전리품 귀속이 이미 적용되어 있습니다. 도우며 골드를 나눠 받을 수 있지만 아이템 주사위에는 참여할 수 없습니다.',
   'hudChrome.practiceDps.title': '훈련용 허수아비',
   'hudChrome.practiceDps.prompt': '허수아비를 공격하여 측정을 시작하세요',
   'hudChrome.practiceDps.previous': '이전 측정',

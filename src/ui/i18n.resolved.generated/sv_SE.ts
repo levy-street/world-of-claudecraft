@@ -2219,7 +2219,7 @@ export const sv_SE: EnTranslations = {
       "lockedToast": "Du är låst till {raid}. Låses upp om {time}.",
       "heroicName": "Heroisk {name}",
       "heroicLocked": "Du är låst till Heroisk {name}.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Träningsdocka",

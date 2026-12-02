@@ -9805,6 +9805,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': 'Уголёк мастера',
   'hudChrome.raidLockout.heroicName': 'Героический режим: {name}',
   'hudChrome.raidLockout.heroicLocked': 'Вы закреплены за героическим подземельем: {name}.',
+  'hudChrome.raidLockout.helperEntry': 'У вас уже есть блокировка добычи для этого забега: вы можете помочь и разделить золото, но не будете бросать кости за предметы.',
   'hudChrome.practiceDps.title': 'Тренировочный манекен',
   'hudChrome.practiceDps.prompt': 'Атакуйте манекен, чтобы начать замер',
   'hudChrome.practiceDps.previous': 'Предыдущие замеры',

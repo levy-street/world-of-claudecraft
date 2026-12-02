@@ -2219,7 +2219,7 @@ export const de_DE: EnTranslations = {
       "lockedToast": "Du bist für {raid} gesperrt. Freischaltung in {time}.",
       "heroicName": "Heroisch {name}",
       "heroicLocked": "Du bist für Heroisch {name} gesperrt.",
-      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Übungspuppe",
