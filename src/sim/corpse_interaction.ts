@@ -4,6 +4,7 @@ import {
   corpseHasOrdinaryLootFor,
   corpseSharedLootRightsFor,
 } from './corpse_loot_state';
+import { isCorpseLootBarred } from './loot/locked_helper_loot';
 import { corpseHasDecayed } from './respawn_policy';
 import type { SimContext } from './sim_context';
 import type { Entity } from './types';
@@ -51,9 +52,23 @@ export function corpseInteractionAvailability(
     mob.lootFfaTimer,
     honorFfa,
   );
+  // A locked-out helper (loot/locked_helper_loot.ts) may take the gold and its
+  // personal slots, but no shared or passed-on item: the rule lootCorpse enforces.
+  const barred = isCorpseLootBarred(
+    mob,
+    entityId,
+    ctx.players.get(entityId)?.raidLockouts,
+    ctx.instances,
+    ctx.lockoutNowMs(),
+  );
   const personal = mob.loot?.items.some((s) => s.personalFor?.includes(entityId)) ?? false;
-  const open = mob.loot?.items.some((s) => s.openToAll && s.count > 0) ?? false;
+  const open = !barred && (mob.loot?.items.some((s) => s.openToAll && s.count > 0) ?? false);
   const hasLootRights = mob.lootable && (shared || personal || open);
-  const hasLoot = mob.lootable && corpseHasOrdinaryLootFor(mob.loot, entityId, shared);
+  const hasLoot =
+    mob.lootable &&
+    (barred
+      ? (shared && (mob.loot?.copper ?? 0) > 0) ||
+        (mob.loot?.items.some((s) => s.count > 0 && s.personalFor?.includes(entityId)) ?? false)
+      : corpseHasOrdinaryLootFor(mob.loot, entityId, shared));
   return { harvestable, hasLootRights, hasLoot, canInteract: harvestable || hasLootRights };
 }

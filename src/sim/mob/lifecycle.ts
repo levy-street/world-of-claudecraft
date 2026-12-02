@@ -76,6 +76,7 @@ export function respawnMob(ctx: SimContext, mob: Entity): void {
   mob.lootable = false;
   mob.loot = null;
   mob.lootRecipientIds = undefined;
+  mob.lootHelperIds = undefined;
   mob.lootPartyTradeEligibility = undefined;
   mob.tappedById = null;
   mob.harvestClaimedBy = null;

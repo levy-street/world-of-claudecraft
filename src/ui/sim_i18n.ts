@@ -46,6 +46,7 @@ import { ARENA_NEW, BASE_NEW, ITEM_NEW, PET_NEW, QUEST_NEW, RAID_NEW } from './s
 import { localizeTalentTitle } from './talent_i18n';
 import { localizeWorldQuestFreightYell, worldQuestFreightSpeakerName } from './world_quest_freight_i18n';
 import { localizeWorldQuestTraceReaction } from './world_quest_trace_view';
+import { HELPER_ENTRY_TEXT } from '../sim/loot/locked_helper_loot';
 
 const baseEnTable = {
   'aura.craftedMomentum': 'Crafted Momentum',
@@ -31278,6 +31279,7 @@ export function localizeSimText(text: string): string | null {
   if (hearthstone !== null) return hearthstone;
   if (text === 'That material selection is no longer available.')
     return t('hudChrome.materialStackSelectionUnavailable');
+  if (text === HELPER_ENTRY_TEXT) return t('hudChrome.raidLockout.helperEntry');
   const traceReaction = localizeWorldQuestTraceReaction(text);
   if (traceReaction !== null) return traceReaction;
   const exactKey = EXACT[text];

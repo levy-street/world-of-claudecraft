@@ -69,6 +69,7 @@ import { announceBossDrops } from './boss_drop_announce';
 import { lootItemUsableByClasses, usableRollGroup } from './class_locked_drop';
 import { rollEnemyLootQuality } from './enemy_quality';
 import { heroicLootItemId } from './heroic_item';
+import { type HelperLootScale, scaleHelperLoot } from './locked_helper_loot';
 import { lootEntryRollsOnClaim } from './loot_difficulty_gate';
 import { isTapGroupMember, LOOT_FFA_DELAY } from './loot_ffa';
 
@@ -253,7 +254,15 @@ export function rollLoot(
   // party. Never widens XP/party-loot eligibility: `eligible` (the tap/party set)
   // stays the source of truth for everything else this function does.
   contributors?: PlayerMeta[],
+  // Locked-out helpers on this kill (loot/locked_helper_loot.ts): `scale` thins
+  // a lockout corpse to its headcount's share (null or absent pays in full and
+  // draws nothing extra), and `helpers` join the bind-on-pickup trade group, so
+  // an eligible winner may hand them the item they could not roll on.
+  helperLoot?: { scale: HelperLootScale | null; helpers: readonly PlayerMeta[] } | null,
 ): void {
+  const helperScale = helperLoot?.scale ?? null;
+  const tradeGroup =
+    helperLoot && helperLoot.helpers.length > 0 ? [...eligible, ...helperLoot.helpers] : eligible;
   const template = MOBS[mob.templateId];
   if (!template) return;
   let copper = 0;
@@ -385,17 +394,25 @@ export function rollLoot(
       }
     }
   }
+  // Thin the finished table to the eligible headcount's share BEFORE quality
+  // and the drop announcement, so neither ever names a slot that was cut.
+  if (helperScale) {
+    const scaled = scaleHelperLoot(ctx.rng, items, copper, helperScale);
+    items.splice(0, items.length, ...scaled.items);
+    copper = scaled.copper;
+  }
   // Buddies are deliberately NOT corpse loot: the per-player companion roll
   // rides the boss death site instead (src/sim/buddy_drops.ts, content/
   // buddy_sources.ts), so no kill anywhere draws for one here.
   if (copper > 0 || items.length > 0) {
     // A soulbound drop pins its bind-on-pickup trade group NOW, from the
-    // kill-time `eligible` set, so a member who disconnects before the roll
-    // resolves still counts (killSnapshotEligibility prefers this snapshot).
+    // kill-time `eligible` set (plus any locked-out helpers), so a member who
+    // disconnects before the roll resolves still counts
+    // (killSnapshotEligibility prefers this snapshot).
     if (items.some((slot) => ITEMS[slot.itemId]?.soulbound)) {
       mob.lootPartyTradeEligibility = {
-        names: eligible.map((candidate) => candidate.name),
-        characterIds: eligible.flatMap((candidate) =>
+        names: tradeGroup.map((candidate) => candidate.name),
+        characterIds: tradeGroup.flatMap((candidate) =>
           candidate.characterId === undefined ? [] : [candidate.characterId],
         ),
       };
@@ -432,6 +449,11 @@ function awardAllCopperToLooter(ctx: SimContext, looter: PlayerMeta, copper: num
 function tryAwardCopperByFairSplit(ctx: SimContext, mob: Entity, copper: number): boolean {
   if (effectiveCurrencyLootStrategy(ctx, mob) !== 'fair-split') return false;
   const candidates = partyLootCandidatesForMob(ctx, mob);
+  // Locked-out helpers roll on no item but share the gold (loot/locked_helper_loot.ts).
+  for (const pid of mob.lootHelperIds ?? []) {
+    const helper = ctx.players.get(pid);
+    if (helper && !helper.leaving && !candidates.includes(helper)) candidates.push(helper);
+  }
   if (candidates.length <= 1) return false;
   const base = Math.floor(copper / candidates.length);
   const remainder = copper % candidates.length;

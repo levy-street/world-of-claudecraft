@@ -2048,10 +2048,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // +204 with the locked-out helper title chain: five deed rows (179) and the
+    // helperBossKills counter (25).
+    expect(baselineBytes).toBe(261684);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    expect(bytes).toBe(269968);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2257,17 +2259,43 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The three terms the prediction got EXACTLY right are the ones that are
     // pure content-table arithmetic with no shape question in them: `deeds`
     // (10,369), `questsDone` (4,620) and `raidLockouts` (541).
-    const bytes = Buffer.byteLength(JSON.stringify(s2), 'utf8');
+    // The locked-out helper title chain (five dgn_helper_* deed rows, 179 bytes, and
+    // the helperBossKills counter, 25) is stripped first, so every historical pin
+    // below keeps measuring the catalogue it was minted against.
+    const helperDeedIds = new Set([
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
+    ]);
+    const ledgerS2: CharacterState = {
+      ...s2,
+      deeds: Object.fromEntries(
+        Object.entries(s2.deeds ?? {}).filter(([id]) => !helperDeedIds.has(id)),
+      ),
+      deedStats: {
+        ...s2.deedStats,
+        counters: Object.fromEntries(
+          Object.entries(s2.deedStats?.counters ?? {}).filter(([id]) => id !== 'helperBossKills'),
+        ),
+      } as CharacterState['deedStats'],
+    };
+    expect(
+      Buffer.byteLength(JSON.stringify(s2), 'utf8') -
+        Buffer.byteLength(JSON.stringify(ledgerS2), 'utf8'),
+    ).toBe(179 + 25);
+    const bytes = Buffer.byteLength(JSON.stringify(ledgerS2), 'utf8');
     // The maximal fixture fills every DEEDS row. Isolate the new seasonal Feat
     // before replaying the historical content ledger: exactly 35 bytes for
     // `"feat_pumpkin_hunter":"2026-08-08",`. This does not change any ceiling.
     const withoutPumpkinHunter: CharacterState = {
-      ...s2,
+      ...ledgerS2,
       deeds: Object.fromEntries(
-        Object.entries(s2.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
+        Object.entries(ledgerS2.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
       ),
     };
-    expect(s2.deeds?.feat_pumpkin_hunter).toBe('2026-08-08');
+    expect(ledgerS2.deeds?.feat_pumpkin_hunter).toBe('2026-08-08');
     const pumpkinHunterBytes =
       bytes - Buffer.byteLength(JSON.stringify(withoutPumpkinHunter), 'utf8');
     expect(pumpkinHunterBytes).toBe(35);
@@ -2384,16 +2412,16 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const beforeStampCards: CharacterState = {
       ...withoutGourdlightEve,
       buddies: {
-        ...s2.buddies!,
-        owned: s2.buddies!.owned!.filter((id) => id !== 'sprites'),
+        ...ledgerS2.buddies!,
+        owned: ledgerS2.buddies!.owned!.filter((id) => id !== 'sprites'),
         names: Object.fromEntries(
-          Object.entries(s2.buddies!.names ?? {}).filter(([id]) => id !== 'sprites'),
+          Object.entries(ledgerS2.buddies!.names ?? {}).filter(([id]) => id !== 'sprites'),
         ),
       },
       bank: {
-        ...s2.bank!,
+        ...ledgerS2.bank!,
         bonusSlots: 16,
-        inventory: s2.bank!.inventory.slice(0, -20),
+        inventory: ledgerS2.bank!.inventory.slice(0, -20),
       },
       deedStats: {
         ...withoutGourdlightEve.deedStats,
@@ -2406,7 +2434,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const stampCardBytes =
       bytes - gourdlightEveBytes - Buffer.byteLength(JSON.stringify(beforeStampCards), 'utf8');
     const bankRewardBytes =
-      20 * (Buffer.byteLength(JSON.stringify(s2.bank!.inventory[0]), 'utf8') + 1);
+      20 * (Buffer.byteLength(JSON.stringify(ledgerS2.bank!.inventory[0]), 'utf8') + 1);
     const stampDiscoveryBytes = [...stampIds].reduce((sum, id) => sum + id.length + 3, 0);
     expect(stampCardBytes).toBe(bankRewardBytes + stampDiscoveryBytes + stampBuddyBytes);
     // Check the current payload independently of the historical counterfactual ledger.
@@ -2474,7 +2502,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     ).toBe(174);
 
     // Isolate this retune from all inherited content and identity changes.
-    const priorVault = structuredClone(s2);
+    const priorVault = structuredClone(ledgerS2);
     if (!priorVault.vault) throw new Error('maximal fixture lacks its vault');
     const stockRows = Object.keys(priorVault.vault.stock).length;
     priorVault.vault.upgrades = 5;

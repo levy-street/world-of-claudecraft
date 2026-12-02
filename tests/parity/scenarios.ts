@@ -3200,16 +3200,18 @@ function dungeonInstances(): Scenario {
   };
 }
 
-// Dungeon raid lockout (I1): a five-strong attuned raid is blocked from re-entering
-// the Nythraxis arena by an active raid lockout. Exercises enterDungeon's raid gating
-// (convertPartyToRaid + canEnterNythraxisRaid attunement) and the isRaidLocked block
-// emitting "You are locked to Nythraxis Raid Arena." (no rng drawn).
+// Dungeon raid lockout (I1): a five-strong attuned raid whose leader holds an
+// active Nythraxis lockout still enters the arena, as a loot-less helper
+// (loot/locked_helper_loot.ts): no lockout bars the door any more. Exercises
+// enterDungeon's raid gating (convertPartyToRaid + canEnterNythraxisRaid
+// attunement) and the locked leader minting the arena claim (claimInstance
+// spawns draw rng) with no "You are locked to ..." emit.
 function dungeonRaidLockout(): Scenario {
   return {
     name: 'dungeon_raid_lockout',
     coverage: [
-      'enterDungeon raid gating: convertPartyToRaid + canEnterNythraxisRaid attunement (~14640)',
-      'isRaidLocked active lockout blocks entry (~14706) + locked-to-arena emit',
+      'enterDungeon raid gating: convertPartyToRaid + canEnterNythraxisRaid attunement',
+      'a locked raider enters the arena as a helper: active lockout, no lockout emit, live claim minted',
     ],
     sampleEvery: 10,
     build: () => new Sim({ seed: 1017, playerClass: 'warrior', noPlayer: true }),
@@ -3227,8 +3229,9 @@ function dungeonRaidLockout(): Scenario {
       meta.questsDone.add('q_nythraxis_bound_guardian'); // attune past the royal-door seal
       meta.raidLockouts.set('nythraxis_boss_arena', 999999999); // active lockout (far future ms)
       rec.snapshot('locked');
-      sim.enterDungeon('nythraxis_boss_arena', leader); // blocked by isRaidLocked
-      rec.snapshot('lockout-blocked');
+      sim.enterDungeon('nythraxis_boss_arena', leader); // admitted as a helper despite the lock
+      rec.notes.leaderId = leader;
+      rec.snapshot('entered-as-helper');
       rec.tick(1);
     },
   };

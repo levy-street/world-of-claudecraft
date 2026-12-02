@@ -24,6 +24,7 @@ import type { DeedRuntime } from './deeds';
 import type { DelayedEvent, GroundAoE } from './entity_roster';
 import type { GuildBankState } from './guild_bank';
 import type { InventoryGrantOptions } from './inventory_grant';
+import type { HelperLootScale } from './loot/locked_helper_loot';
 import type { PendingLootRoll } from './loot/loot_roll';
 import type { MarketListing } from './market';
 import { materialItemIds } from './material_ids';
@@ -644,6 +645,7 @@ export interface SimContextCallbacks {
     meta: PlayerMeta,
     eligible?: PlayerMeta[],
     contributors?: PlayerMeta[],
+    helperLoot?: { scale: HelperLootScale | null; helpers: readonly PlayerMeta[] } | null,
   ): void;
   // World-boss personal loot: an independent roll of the boss's loot table per
   // contributor (gated once-per-day per boss). Owned by world_boss.ts.
