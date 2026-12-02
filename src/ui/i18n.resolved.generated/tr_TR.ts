@@ -17754,7 +17754,7 @@ export const tr_TR: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Kırağı İğnesi",
-        "description": "Bir buz dikeni çağırarak 5 Buz Parçası tüketir, hedefi 4 saniye olduğu yere dondurur ve ona 5 saniyeliğine Winter's Chill uygular: sonraki 2 uyumlu büyü, dondurma tutmasa bile hedefi donmuş sayar. Hasar vermez. (Don)"
+        "description": "Bir buz dikeni çağırarak 5 Buz Parçası tüketir, {damage} Don hasarı verir, hedefi 4 saniye olduğu yere dondurur ve ona 5 saniyeliğine Winter's Chill uygular: sonraki 2 uyumlu büyü, dondurma tutmasa bile hedefi donmuş sayar. (Don)"
       },
       "glacial_front": {
         "name": "Buzul Cephesi",

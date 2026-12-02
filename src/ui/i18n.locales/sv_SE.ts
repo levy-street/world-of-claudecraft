@@ -5791,7 +5791,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Håll intryckt för att samla en vidgande frostfront, släpp sedan för en kon. Längre laddningar når längre och gör mer skada. Alla träffade fiender saktas ner med 50% i 4 sek; maximal laddning rotar dem också i 1 sek. (Frost)',
   'entities.abilities.glacial_front.name': 'Glaciärfront',
   'entities.abilities.glacial_spike.description':
-    'Frammanar en istagg och förbrukar 5 Istappar för att frysa målet på plats i 4 sek. och lägga Vinterkyla på det i 5 sek.: de nästa 2 kompatibla besvärjelserna mot det behandlar det som fruset, även om frysningen inte biter. Orsakar ingen skada. (Frost)',
+    'Frammanar en istagg och förbrukar 5 Istappar för att orsaka {damage} frostskada, frysa målet på plats i 4 sek. och lägga Vinterkyla på det i 5 sek.: de nästa 2 kompatibla besvärjelserna mot det behandlar det som fruset, även om frysningen inte biter. (Frost)',
   'entities.abilities.ice_lance.description':
     'Kastar en isbit som orsakar {damage} Frost-skada, trefaldigt mot ett fryst mål. Förbrukar Fingers of Frost, eller en laddning av Vinterkyla, för att behandla målet som fryst. (Frost)',
   'entities.abilities.ice_lance.name': 'Islans',

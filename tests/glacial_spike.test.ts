@@ -22,8 +22,8 @@ import type { Aura, Entity, SimEvent } from '../src/sim/types';
 // Rimeneedle (owner design 2026-07-14, combat/frost_mage.ts + content): the
 // frost spender. Rimelance impacts and Frostglobe pulses bank Icicles (up to 5);
 // at a full stack Rimeneedle is castable and consumes the whole stack. It deals
-// no damage: it freezes the target where it can and always plants Winter's
-// Chill, so the follow-up spells Shatter.
+// a token hit that ignores Spell Power, freezes the target where it can, and
+// always plants Winter's Chill, so the follow-up spells Shatter.
 
 type TestSim = Sim & {
   nextId: number;
@@ -81,8 +81,6 @@ function castAndResolve(
   for (let i = 0; i < maxTicks; i++) {
     events.push(...sim.tick());
     if (damageEvents(events, abilityName).length > 0) break;
-    // Rimeneedle deals no damage, so its landing is read off the chill it plants.
-    if (abilityId === 'glacial_spike' && spikeLanded(sim, p)) break;
   }
   return events;
 }
@@ -110,22 +108,45 @@ const knownIds = (spec: string | null): Set<string> =>
   );
 
 describe('Rimeneedle content def', () => {
-  it('pins the icicle-gated, damageless setup spender', () => {
+  it('pins the icicle-gated setup spender and its token hit', () => {
     const def = ABILITIES.glacial_spike;
     expect(def).toBeDefined();
     expect(def.name).toBe('Rimeneedle');
     expect(def.specs).toEqual(['frost']);
-    // A 2.0 sec cast, no cooldown (the Icicle gate is the limiter).
-    expect(def.castTime).toBe(2);
+    // A 2.2 sec cast, no cooldown (the Icicle gate is the limiter).
+    expect(def.castTime).toBe(2.2);
     expect(def.cooldown).toBe(0);
     expect(def.school).toBe('frost');
     // Gated on a FULL Icicles stack, which the cast consumes.
     expect(def.requiresAuraKind).toBe('icicles');
     expect(def.requiresAuraStacks).toBe(ICICLE_MAX);
-    // It freezes and deals no damage: a lone target root, one rank. Its
-    // Winter's Chill rides frostMageAfterCast, not an effect row.
+    // A token hit plus the target root, one rank. The hit ignores Spell Power
+    // (coefficient 0): at the default cast-time coefficient it would lift
+    // sustained frost past the fire PvE floor. Its Winter's Chill rides
+    // frostMageAfterCast, not an effect row.
     expect(def.ranks ?? []).toHaveLength(0);
-    expect(def.effects.map((e) => e.type)).toEqual(['root']);
+    expect(def.effects).toEqual([
+      { type: 'directDamage', min: 28, max: 36, spellPowerCoeff: 0 },
+      { type: 'root', duration: 4 },
+    ]);
+  });
+
+  it('its hit ignores Spell Power (same seed, same roll, any Spell Power)', () => {
+    const hitWith = (spellPower: number) => {
+      const { sim, p } = makeSim();
+      spawnTarget(sim, p);
+      p.spellPower = spellPower;
+      pushAura(p, { id: 'icicles', name: 'Icicles', kind: 'icicles', stacks: ICICLE_MAX });
+      const hits = damageEvents(
+        castAndResolve(sim, p, 'glacial_spike', 'Rimeneedle'),
+        'Rimeneedle',
+      );
+      expect(hits).toHaveLength(1);
+      return hits[0].amount;
+    };
+    const base = hitWith(0);
+    expect(base).toBeGreaterThan(0);
+    expect(hitWith(2000)).toBe(base);
   });
 
   it('is a frost-only ability', () => {
@@ -180,9 +201,11 @@ describe('Rimeneedle gating + payoff', () => {
     const target = spawnTarget(sim, p);
     pushAura(p, { id: 'icicles', name: 'Icicles', kind: 'icicles', stacks: ICICLE_MAX });
     const events = castAndResolve(sim, p, 'glacial_spike', 'Rimeneedle');
-    // It landed, and it deals no damage.
+    // It landed with its one token hit.
     expect(spikeLanded(sim, p)).toBe(true);
-    expect(damageEvents(events, 'Rimeneedle')).toHaveLength(0);
+    const hits = damageEvents(events, 'Rimeneedle');
+    expect(hits).toHaveLength(1);
+    expect(hits[0].amount).toBeGreaterThan(0);
     // It consumed the whole Icicle stack.
     expect(frostIcicleCharges(p.auras)).toBe(0);
     // It froze the target (a root aura), so isRooted counts it as frozen and the
@@ -262,7 +285,8 @@ describe("Rimeneedle plants Winter's Chill", () => {
     target.ccImmune = true;
     pushAura(p, { id: 'icicles', name: 'Icicles', kind: 'icicles', stacks: ICICLE_MAX });
     const events = castAndResolve(sim, p, 'glacial_spike', 'Rimeneedle');
-    expect(damageEvents(events, 'Rimeneedle')).toHaveLength(0);
+    // The token hit lands even where the freeze cannot.
+    expect(damageEvents(events, 'Rimeneedle')).toHaveLength(1);
     // The freeze bounced off, but Winter's Chill landed with its full charges.
     expect(target.auras.some((a) => a.kind === 'root')).toBe(false);
     expect(chillOf(target)?.charges).toBe(WINTERS_CHILL_CHARGES);

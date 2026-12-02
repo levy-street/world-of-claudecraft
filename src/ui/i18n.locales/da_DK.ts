@@ -5764,7 +5764,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Hold for at samle en stadig bredere front af frost, og slip den derefter i en kegle. Længere opladning rækker længere og gør mere skade. Alle fjender ramt sættes ned med 50% i 4 sek.; maksimal opladning rodfæster dem også i 1 sek. (Frost)',
   'entities.abilities.glacial_front.name': 'Gletsjerfront',
   'entities.abilities.glacial_spike.description':
-    'Fremkald en isspids og forbrug 5 Istapper for at fryse målet på stedet i 4 sek. og påføre det Vinterkulde i 5 sek.: de næste 2 kompatible besværgelser mod det behandler det som frossent, selv hvis frysningen ikke rammer. Giver ingen skade. (Frost)',
+    'Fremkald en isspids og forbrug 5 Istapper for at give {damage} frostskade, fryse målet på stedet i 4 sek. og påføre det Vinterkulde i 5 sek.: de næste 2 kompatible besværgelser mod det behandler det som frossent, selv hvis frysningen ikke rammer. (Frost)',
   'entities.abilities.ice_lance.description':
     'Kast en isskarv og gør {damage} Frost-skade, tredoblet mod et frosset mål. Bruger Fingers of Frost eller en ladning af Vinterkulden til at behandle målet som frosset. (Frost)',
   'entities.abilities.ice_lance.name': 'Islanse',

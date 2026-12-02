@@ -17754,7 +17754,7 @@ export const fr_FR: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Aiguille de givre",
-        "description": "Conjurez un pic de glace en consommant 5 glaçons pour geler la cible sur place pendant 4 s et lui appliquer Winter's Chill pendant 5 s : ses 2 prochains sorts compatibles entrants la traitent comme gelée, même si le gel ne prend pas. N'inflige aucun dégât. (Givre)"
+        "description": "Conjurez un pic de glace en consommant 5 glaçons pour infliger {damage} points de dégâts de Givre, geler la cible sur place pendant 4 s et lui appliquer Winter's Chill pendant 5 s : ses 2 prochains sorts compatibles entrants la traitent comme gelée, même si le gel ne prend pas. (Givre)"
       },
       "glacial_front": {
         "name": "Front glaciaire",
