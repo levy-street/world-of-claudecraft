@@ -11763,6 +11763,53 @@ export const TARGETS = [
     },
   },
   {
+    key: 'deeds-helper-titles',
+    label: 'Book of Deeds: the locked-out helper title chain on the Dungeons shelf',
+    // The five dgn_helper_* deeds (loot/locked_helper_loot.ts): boss kills made
+    // as a locked-out helper, titled the Helper through the Selfless. They sit
+    // together at the tail of the Dungeons shelf; centring the middle one keeps
+    // the chain in frame.
+    when: ['sim/loot/locked_helper_loot.ts'],
+    variants: [
+      { key: 'desktop', beforeLoad: seedLowGraphicsPreset },
+      { key: 'mobile', mobile: true, beforeLoad: seedLowGraphicsPreset },
+    ],
+    async capture(page) {
+      const opened = await page.evaluate(() => {
+        document.querySelector('#gpu-notice')?.remove();
+        document.querySelector('.camera-prompt-confirm')?.click();
+        document.querySelector('.tut-skip')?.click();
+        document.querySelector('button.cd-ok[data-close]')?.click();
+        const game = window.__game;
+        if (!game?.hud) return { ok: false, reason: 'offline world is unavailable' };
+        game.hud.openDeeds('dungeon');
+        return { ok: true };
+      });
+      if (!opened.ok) return { skip: opened.reason };
+      const ready = await pollForSize(page, '#deeds-window');
+      if (!ready) return { skip: 'the deeds window never became visible' };
+      for (let i = 0; i < 6; i++) {
+        const dismissed = await page.evaluate(() => {
+          const btn = document.querySelector('button.cd-ok[data-close]');
+          if (!(btn instanceof HTMLElement)) return false;
+          btn.click();
+          return true;
+        });
+        if (dismissed) break;
+        await wait(300);
+      }
+      const scrolled = await page.evaluate(() => {
+        const card = document.querySelector('.deed-card[data-deed="dgn_helper_oathkeeper"]');
+        if (!card) return false;
+        card.scrollIntoView({ block: 'center' });
+        return true;
+      });
+      if (!scrolled) return { skip: 'the dgn_helper_oathkeeper card is not on the Dungeons tab' };
+      await wait(300);
+      return { clip: '#deeds-window' };
+    },
+  },
+  {
     key: 'deeds-vale-cup-feat',
     label: 'Book of Deeds: Vale Cup deeds marked Feat of Strength on Chronicle and PvP and Sport',
     // Feat status never moves a deed off its home category shelf

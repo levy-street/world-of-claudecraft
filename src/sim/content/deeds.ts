@@ -4126,7 +4126,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_helper: {
     id: 'dgn_helper_helper',
     name: 'Helper',
-    desc: 'Defeat 10 dungeon or raid bosses as a helper, already locked to the run and taking no loot.',
+    desc: 'Defeat 10 dungeon or raid bosses as a helper, already locked to the run so rolling on no item.',
     category: 'dungeon',
     renown: 5,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 10 },
@@ -4135,7 +4135,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_assistant: {
     id: 'dgn_helper_assistant',
     name: 'Assistant',
-    desc: 'Defeat 25 dungeon or raid bosses as a helper, already locked to the run and taking no loot.',
+    desc: 'Defeat 25 dungeon or raid bosses as a helper, already locked to the run so rolling on no item.',
     category: 'dungeon',
     renown: 10,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 25 },
@@ -4144,7 +4144,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_oathkeeper: {
     id: 'dgn_helper_oathkeeper',
     name: 'Oathkeeper',
-    desc: 'Defeat 50 dungeon or raid bosses as a helper, already locked to the run and taking no loot.',
+    desc: 'Defeat 50 dungeon or raid bosses as a helper, already locked to the run so rolling on no item.',
     category: 'dungeon',
     renown: 10,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 50 },
@@ -4153,7 +4153,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_lightbearer: {
     id: 'dgn_helper_lightbearer',
     name: 'Lightbearer',
-    desc: 'Defeat 100 dungeon or raid bosses as a helper, already locked to the run and taking no loot.',
+    desc: 'Defeat 100 dungeon or raid bosses as a helper, already locked to the run so rolling on no item.',
     category: 'dungeon',
     renown: 25,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 100 },
@@ -4162,7 +4162,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_selfless: {
     id: 'dgn_helper_selfless',
     name: 'The Selfless',
-    desc: 'Defeat 250 dungeon or raid bosses as a helper, already locked to the run and taking no loot.',
+    desc: 'Defeat 250 dungeon or raid bosses as a helper, already locked to the run so rolling on no item.',
     category: 'dungeon',
     renown: 50,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 250 },
