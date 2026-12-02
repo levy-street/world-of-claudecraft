@@ -9,25 +9,65 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "es_ES": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "fr_FR": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "fr_CA": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
-  "pt_BR": [],
-  "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "it_IT": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "de_DE": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "zh_CN": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "zh_TW": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "ko_KR": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "ja_JP": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "pt_BR": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "ru_RU": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "cs_CZ": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "nl_NL": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "pl_PL": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "id_ID": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "tr_TR": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "sv_SE": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "vi_VN": [
+    "hudChrome.raidLockout.helperEntry"
+  ],
+  "da_DK": [
+    "hudChrome.raidLockout.helperEntry"
+  ]
 };

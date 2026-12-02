@@ -26,6 +26,7 @@ import {
   updateInstances,
   WEEKLY_LOCKOUT_RAID_ROOMS,
 } from '../src/sim/instances/dungeons';
+import { isCorpseLootBarred } from '../src/sim/loot/locked_helper_loot';
 import { type InstanceSlot, type PlayerMeta, Sim } from '../src/sim/sim';
 import {
   type DungeonDifficulty,
@@ -115,7 +116,7 @@ describe('normal-difficulty weekly lockout on the raid rooms', () => {
       expect(meta.raidLockouts.get('ignivar_raid_arena')).toBe(nowMs + WEEK_MS);
       // The heroic key stays free: normal and heroic lock independently.
       expect(meta.raidLockouts.has(heroicLockoutId('ignivar_raid_arena'))).toBe(false);
-      // The cleared-run door exception can recognize this kill's own claim.
+      // The kill records its own cleared participants on the claim.
       expect(inst.clearedBy.has(meta.entityId)).toBe(true);
     }
   });
@@ -175,7 +176,7 @@ describe('heroic raid kills take the weekly boundary; ordinary heroics stay dail
 });
 
 // A raid-group leader with a full group, the nythraxis entry recipe: the raid
-// door requires a converted raid group before any lock check is reachable.
+// door requires a converted raid group before any room is reachable.
 function raidLeader(sim: Sim): PlayerMeta {
   const lead = addMeta(sim, 'Lead');
   for (let i = 0; i < 4; i += 1) {
@@ -187,8 +188,8 @@ function raidLeader(sim: Sim): PlayerMeta {
   return lead;
 }
 
-describe('the door: a locked player cannot mint a fresh raid claim', () => {
-  it('a normal lock bars fresh normal entry with the lockout error, heroic entry stays open', () => {
+describe('the door: a locked player mints a fresh raid claim as a helper', () => {
+  it('a normal lock no longer bars fresh normal entry: the locked leader walks in', () => {
     const sim = makeSim();
     const lead = raidLeader(sim);
     const nowMs = Math.floor(sim.time * 1000);
@@ -199,31 +200,26 @@ describe('the door: a locked player cannot mint a fresh raid claim', () => {
       errors.push(text);
       restore(pid, text);
     };
-    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', lead.entityId, true)).toBe(false);
-    expect(errors.some((text) => text === 'You are locked to Crucible of the Last Spring.')).toBe(
-      true,
-    );
-    sim.ctx.error = restore;
-    // The heroic difficulty is a separate weekly lock: still enterable.
-    sim.setDungeonDifficulty('heroic', lead.entityId);
     expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', lead.entityId, true)).toBe(true);
+    expect(errors).toEqual([]);
+    sim.ctx.error = restore;
+    // Entering neither spends nor clears the weekly lock: it is still held.
+    expect(lead.raidLockouts.get('ignivar_raid_arena')).toBe(nowMs + WEEK_MS);
   });
 
-  it('an expired lock clears at the door and entry proceeds', () => {
+  it('an expired lock is no lock: entry proceeds', () => {
     const sim = makeSim();
     const lead = raidLeader(sim);
     lead.raidLockouts.set('ignivar_raid_arena', Math.floor(sim.time * 1000) - 1);
     expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', lead.entityId, true)).toBe(true);
-    expect(lead.raidLockouts.has('ignivar_raid_arena')).toBe(false);
   });
 });
 
-// The cleared-claim door exception (the heroic five-man idiom applied to the
-// weekly raid rooms): the kill deliberately records clearedBy so this run's
-// own participants can walk back into their exact still-live claim for loot
-// and corpse runs, while the boss-alive, non-participant, and expired-claim
-// guards keep every other locked entrant out.
-const ARENA_LOCKED_ERROR = 'You are locked to Crucible of the Last Spring.';
+// Re-entry to a weekly raid claim: the kill records clearedBy and the durable
+// return keys so this run's own participants walk back into their exact
+// still-live claim for loot and corpse runs. Every other locked entrant now
+// walks in too, as a loot-less helper (loot/locked_helper_loot.ts): the corpse
+// gate, not the door, keeps them off the shared pool.
 
 function raidWithAlly(sim: Sim): { lead: PlayerMeta; ally: PlayerMeta } {
   const lead = addMeta(sim, 'Lead');
@@ -410,41 +406,60 @@ describe('the cleared-claim door: participants return to their exact live weekly
     expect(sim.instanceInfoAt(allyEntity.pos)?.dungeonId).toBe(IGNIVAR_RAID_ARENA_ID);
   });
 
-  it('keeps a member locked by an EARLIER run out of the cleared claim they took no part in', () => {
+  it('admits a member locked by an EARLIER run into the cleared claim, off its loot', () => {
     const sim = makeSim();
     const { lead, ally } = raidWithAlly(sim);
     // The ally's lock predates this claim's kill, so settlement never adds
-    // them to clearedBy: the door exception must not open for them.
+    // them to clearedBy or the loot roster: they walk in as a helper only.
     ally.raidLockouts.set(IGNIVAR_RAID_ARENA_ID, Math.floor(sim.time * 1000) + WEEK_MS);
     claimRooms(sim, lead, 'normal', [IGNIVAR_RAID_ARENA_ID]);
     const inst = liveClaim(sim, IGNIVAR_RAID_ARENA_ID);
-    killBoss(sim, lead, bossIn(sim, inst, IGNIVAR_BOSS_ID));
+    const boss = bossIn(sim, inst, IGNIVAR_BOSS_ID);
+    killBoss(sim, lead, boss);
     expect(inst.clearedBy.has(lead.entityId)).toBe(true);
     expect(inst.clearedBy.has(ally.entityId)).toBe(false);
     expect(inst.raidReturnKeys.has(`entity:${ally.entityId}`)).toBe(false);
     sim.drainEvents();
 
-    expect(enterDungeon(sim.ctx, IGNIVAR_FORGE_APPROACH_ID, ally.entityId)).toBe(false);
+    expect(enterDungeon(sim.ctx, IGNIVAR_FORGE_APPROACH_ID, ally.entityId)).toBe(true);
 
-    expect(drainedErrors(sim)).toContain(ARENA_LOCKED_ERROR);
-    expect(sim.instanceInfoAt(entityOf(sim, ally).pos)).toBeNull();
+    expect(drainedErrors(sim)).toEqual([]);
+    expect(sim.instanceInfoAt(entityOf(sim, ally).pos)?.dungeonId).toBe(IGNIVAR_RAID_ARENA_ID);
+    // The corpse gate keeps the late locked entrant off the shared pool.
+    expect(boss.lootRecipientIds ?? []).not.toContain(ally.entityId);
+    expect(
+      isCorpseLootBarred(
+        boss,
+        ally.entityId,
+        ally.raidLockouts,
+        sim.ctx.instances,
+        sim.ctx.lockoutNowMs(),
+      ),
+    ).toBe(true);
   });
 
-  it('keeps a locked member out of a fresh live claim whose boss is still alive', () => {
+  it('admits a locked member into a live claim whose boss is alive, as a loot-less helper', () => {
     const sim = makeSim();
     const { lead, ally } = raidWithAlly(sim);
     ally.raidLockouts.set(IGNIVAR_RAID_ARENA_ID, Math.floor(sim.time * 1000) + WEEK_MS);
     claimRooms(sim, lead, 'normal', [IGNIVAR_RAID_ARENA_ID]);
-    expect(bossIn(sim, liveClaim(sim, IGNIVAR_RAID_ARENA_ID), IGNIVAR_BOSS_ID).dead).toBe(false);
+    const boss = bossIn(sim, liveClaim(sim, IGNIVAR_RAID_ARENA_ID), IGNIVAR_BOSS_ID);
+    expect(boss.dead).toBe(false);
     sim.drainEvents();
 
-    expect(enterDungeon(sim.ctx, IGNIVAR_FORGE_APPROACH_ID, ally.entityId)).toBe(false);
+    expect(enterDungeon(sim.ctx, IGNIVAR_FORGE_APPROACH_ID, ally.entityId)).toBe(true);
 
-    expect(drainedErrors(sim)).toContain(ARENA_LOCKED_ERROR);
-    expect(sim.instanceInfoAt(entityOf(sim, ally).pos)).toBeNull();
+    expect(drainedErrors(sim)).toEqual([]);
+    expect(sim.instanceInfoAt(entityOf(sim, ally).pos)?.dungeonId).toBe(IGNIVAR_RAID_ARENA_ID);
+    // At the kill the locked ally is split off as a helper; the fresh leader
+    // alone is loot-eligible.
+    killBoss(sim, lead, boss);
+    expect(boss.lootHelperIds).toEqual([ally.entityId]);
+    expect(boss.lootRecipientIds).toContain(lead.entityId);
+    expect(boss.lootRecipientIds).not.toContain(ally.entityId);
   });
 
-  it('a freed (expired) cleared claim admits nobody: the lockout bars a fresh claim again', () => {
+  it('a freed (expired) cleared claim: the locked leader mints a fresh claim as a helper', () => {
     const sim = makeSim();
     const { lead } = raidWithAlly(sim);
     claimRooms(sim, lead, 'normal', [IGNIVAR_RAID_ARENA_ID]);
@@ -459,10 +474,14 @@ describe('the cleared-claim door: participants return to their exact live weekly
     expect(sim.instances.every((slot) => slot.partyKey === null)).toBe(true);
     sim.drainEvents();
 
-    expect(enterDungeon(sim.ctx, IGNIVAR_RAID_ARENA_ID, lead.entityId, true)).toBe(false);
+    expect(enterDungeon(sim.ctx, IGNIVAR_RAID_ARENA_ID, lead.entityId, true)).toBe(true);
 
-    expect(drainedErrors(sim)).toContain(ARENA_LOCKED_ERROR);
-    expect(sim.instances.every((slot) => slot.partyKey === null)).toBe(true);
+    expect(drainedErrors(sim)).toEqual([]);
+    // The rerun of the fresh claim's boss pays the still-locked leader nothing.
+    const freshBoss = bossIn(sim, liveClaim(sim, IGNIVAR_RAID_ARENA_ID), IGNIVAR_BOSS_ID);
+    expect(freshBoss.dead).toBe(false);
+    killBoss(sim, lead, freshBoss);
+    expect(freshBoss.lootHelperIds).toEqual([lead.entityId]);
   });
 });
 
@@ -491,7 +510,7 @@ function clearedClaimRun(sim: Sim, lead: PlayerMeta): { inst: InstanceSlot; boss
   return { inst, boss };
 }
 
-// The file's ctx.error capture idiom, shared by the refusal pins below.
+// The file's ctx.error capture idiom, shared by the no-refusal pins below.
 function captureErrors(sim: Sim): string[] {
   const errors: string[] = [];
   const restore = sim.ctx.error;
@@ -508,8 +527,6 @@ function arenaClaimsFor(sim: Sim, pid: number): InstanceSlot[] {
     (i) => i.dungeonId === 'ignivar_raid_arena' && i.partyKey === key,
   );
 }
-
-const HEROIC_ARENA_LOCKED_ERROR = 'You are locked to Heroic Crucible of the Last Spring.';
 
 // The heroic twin of clearedClaimRun: the leader flips the party selection to
 // Heroic first, so the settle runs awardHeroicMarks' HEROIC branch and the
@@ -590,15 +607,16 @@ describe('the cleared-run door exception on the weekly rooms', () => {
     expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', backPid, true)).toBe(true);
   });
 
-  it('a claim whose boss is back up is a fresh farm: the lockout still bars it', () => {
+  it('a claim whose boss is back up admits the locked leader as a helper', () => {
     const sim = makeSim();
     const lead = raidLeader(sim);
-    const { boss } = clearedClaimRun(sim, lead);
+    const { inst, boss } = clearedClaimRun(sim, lead);
     stepOutside(sim, lead.entityId);
     boss.dead = false;
     const errors = captureErrors(sim);
-    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', lead.entityId, true)).toBe(false);
-    expect(errors).toContain(ARENA_LOCKED_ERROR);
+    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', lead.entityId, true)).toBe(true);
+    expect(errors).toEqual([]);
+    expect(arenaClaimsFor(sim, lead.entityId)).toEqual([inst]);
   });
 
   it('a raid member who never entered takes the lockout but earns no return key', () => {
@@ -606,13 +624,14 @@ describe('the cleared-run door exception on the weekly rooms', () => {
     const lead = raidLeader(sim);
     const { inst } = clearedClaimRun(sim, lead);
     // The parked alt: locked with the roster (instanceLockoutMetas), but it
-    // never stepped through the door, so the cleared claim stays shut to it.
+    // never stepped through the door, so it earns no return key; the door
+    // still lets it in, as a loot-less helper.
     const parked = [...sim.players.values()].find((m) => m.name === 'M0')!;
     expect(parked.raidLockouts.has('ignivar_raid_arena')).toBe(true);
     expect(inst.raidReturnKeys.has(`entity:${parked.entityId}`)).toBe(false);
     const errors = captureErrors(sim);
-    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', parked.entityId, true)).toBe(false);
-    expect(errors).toContain(ARENA_LOCKED_ERROR);
+    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', parked.entityId, true)).toBe(true);
+    expect(errors).toEqual([]);
   });
 
   it('a heroic relog that mints a new entity id is re-admitted via the character return key', () => {
@@ -645,38 +664,49 @@ describe('the cleared-run door exception on the weekly rooms', () => {
     expect(arenaClaimsFor(sim, backPid)).toEqual([inst]);
   });
 
-  it('a heroic roster member who never entered takes the lockout but is refused at the door', () => {
+  it('a heroic roster member who never entered takes the lockout but no return key', () => {
     const sim = makeSim();
     const lead = raidLeader(sim);
     const inst = heroicClearedClaimRun(sim, lead, lead);
     // The parked alt: the heroic settlement locks it with the roster and adds
-    // it to clearedBy, but it never stepped through the door, so no return key
-    // and the cleared heroic claim stays shut to it.
+    // it to clearedBy, but it never stepped through the door, so no return
+    // key; the door still lets it in, as a loot-less helper.
     const parked = [...sim.players.values()].find((m) => m.name === 'M0')!;
     expect(parked.raidLockouts.has(heroicLockoutId('ignivar_raid_arena'))).toBe(true);
     expect(inst.clearedBy.has(parked.entityId)).toBe(true);
     expect(inst.raidReturnKeys.has(`entity:${parked.entityId}`)).toBe(false);
     const errors = captureErrors(sim);
-    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', parked.entityId, true)).toBe(false);
-    expect(errors).toContain(HEROIC_ARENA_LOCKED_ERROR);
+    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', parked.entityId, true)).toBe(true);
+    expect(errors).toEqual([]);
   });
 
-  it('a player locked by an earlier run is still barred from someone else cleared claim', () => {
+  it('a player locked by an earlier run enters someone else cleared claim, off its loot', () => {
     const sim = makeSim();
     const lead = raidLeader(sim);
-    clearedClaimRun(sim, lead);
+    const { inst, boss } = clearedClaimRun(sim, lead);
     // Late joins the raid AFTER the kill, carrying a lock from an earlier run:
-    // no return key on this claim, so the door must still refuse the ferry.
+    // no return key on this claim, but the door admits them as a helper.
     const latePid = sim.addPlayer('mage', 'Late');
     sim.partyInvite(latePid, lead.entityId);
     sim.partyAccept(latePid);
-    // The join must have landed, or the refusal below proves nothing.
+    // The join must have landed, or the same-claim entry below proves nothing.
     expect(instanceKeyFor(sim.ctx, latePid)).toBe(instanceKeyFor(sim.ctx, lead.entityId));
     const late = sim.players.get(latePid)!;
     late.raidLockouts.set('ignivar_raid_arena', Math.floor(sim.time * 1000) + WEEK_MS);
     const errors = captureErrors(sim);
-    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', latePid, true)).toBe(false);
-    expect(errors).toContain(ARENA_LOCKED_ERROR);
+    expect(enterDungeon(sim.ctx, 'ignivar_raid_arena', latePid, true)).toBe(true);
+    expect(errors).toEqual([]);
+    expect(arenaClaimsFor(sim, latePid)).toEqual([inst]);
+    // The corpse gate, not the door, keeps the late locked entrant off the loot.
+    expect(
+      isCorpseLootBarred(
+        boss,
+        latePid,
+        late.raidLockouts,
+        sim.ctx.instances,
+        sim.ctx.lockoutNowMs(),
+      ),
+    ).toBe(true);
   });
 });
 

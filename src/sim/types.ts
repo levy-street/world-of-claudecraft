@@ -8320,6 +8320,10 @@ export interface Entity extends ClientMirroredEntityFields {
   lootable: boolean;
   loot: CorpseLoot | null;
   lootRecipientIds?: number[];
+  /** Kill-time locked-out helpers (loot/locked_helper_loot.ts): participants who
+   *  already held this run's lockout, barred from the corpse's shared and
+   *  passed-on slots (FFA included). Unset when nobody was a helper. */
+  lootHelperIds?: number[];
   /** Runtime-only stable identity for a soulbound drop's party-trade window.
    *  Captured synchronously when loot rolls, so a later disconnect cannot
    *  erase a kill-eligible character from the copy's transfer group. */
@@ -13102,7 +13106,11 @@ export type DeedStatKey =
   | 'hoardGoblinKills'
   // Old Thatchgrin slain (Gourdlight Eve's field boss, seasonal/scarecrow.ts): bumped
   // for every contributor, feeding feat_old_thatchgrin.
-  | 'thatchgrinKills';
+  | 'thatchgrinKills'
+  // Boss kills made as a locked-out helper (loot/locked_helper_loot.ts): bumped
+  // in onMobKillCreditForDeeds for every helper on a boss's kill credit,
+  // feeding the dgn_helper_* title chain.
+  | 'helperBossKills';
 
 // The canonical counter key list (init/serialize iterate it in this fixed
 // order so equal states always serialize byte-equal).
@@ -13138,6 +13146,7 @@ export const DEED_STAT_KEYS: readonly DeedStatKey[] = [
   'legendariesForged',
   'hoardGoblinKills',
   'thatchgrinKills',
+  'helperBossKills',
 ];
 
 // Numeric readings computed from already-persisted PlayerMeta state (never new

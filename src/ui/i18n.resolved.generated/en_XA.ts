@@ -2218,7 +2218,8 @@ export const en_XA: EnTranslations = {
       "lessThanMinute": "[<1ɱ]",
       "lockedToast": "[Ýóú áŕé ļóçķéð ţó {raid}. Úñļóçķš íñ {time}.]",
       "heroicName": "[Ĥéŕóíç {name}]",
-      "heroicLocked": "[Ýóú áŕé ļóçķéð ţó Ĥéŕóíç {name}.]"
+      "heroicLocked": "[Ýóú áŕé ļóçķéð ţó Ĥéŕóíç {name}.]",
+      "helperEntry": "[Ýóú áŕé áļŕéáðý ļóçķéð ţó ţĥíš ŕúñ: ýóú çáñ ĥéļþ áñð šĥáŕé ţĥé ĝóļð, ƀúţ ýóú ŵíļļ ñóţ ŕóļļ óñ íţéɱš.]"
     },
     "practiceDps": {
       "title": "[Þŕáçţíçé Ðúɱɱý]",

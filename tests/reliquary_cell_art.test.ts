@@ -190,7 +190,8 @@ describe('title relics resolve the deed crest', () => {
     // Pin both routing and file presence so a missing file cannot pass on URL alone.
     expect(RELIQUARY_HORIZON_TITLES.length).toBeGreaterThan(30);
     const pending = RELIQUARY_HORIZON_TITLES.filter((id) => deedImageUrl(`deed_${id}`) === null);
-    // Every shelf title has accepted painted art but Lantern Hall's three bought titles,
+    // Every shelf title has accepted painted art but Lantern Hall's three bought titles
+    // and the locked-out helper chain's five,
     // which ride their category crest until their paintings are commissioned.
     expect(pending, 'artless shelf titles must be the pinned art-pending set').toEqual([
       'feat_guild_writ_runner',
@@ -202,6 +203,11 @@ describe('title relics resolve the deed crest', () => {
       'pvp_flag_6h',
       'pvp_flag_24h',
       'pvp_flag_168h',
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
     ]);
     for (const id of pending) {
       expect(DEED_ART_PENDING.has(id), id).toBe(true);

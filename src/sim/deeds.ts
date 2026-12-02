@@ -41,6 +41,7 @@ import { canWearDevBadgeTitle, devBadgeTitleTier } from './dev_badge_titles';
 import { onKillForGuildContracts } from './guild_contracts';
 import { MUSTER_PIKE_MAX_LEVEL } from './lance_balance_core';
 import { LAUNCH_PAPERDOLL_SLOTS } from './launch_paperdoll_slots';
+import { isHelperScaledBoss } from './loot/locked_helper_loot';
 import { emitReferralBossEvidence } from './referral_evidence';
 import { ownsReferralTitle } from './referral_rewards';
 import {
@@ -1831,6 +1832,14 @@ export function onMobKillCreditForDeeds(
   // counter must match, like every sibling stat in this file (dungeon
   // clears, thunzharr kills, the rare-slain marks two lines below).
   for (const meta of eligible) bumpDeedStat(ctx, meta, 'kills', 1);
+  // dgn_helper_*: a boss felled while already locked to the run. The helper
+  // set is the kill-time snapshot damage.ts stamps before this hook runs.
+  const helperIds = mob.lootHelperIds;
+  if (helperIds && isHelperScaledBoss(mob.templateId)) {
+    for (const meta of eligible) {
+      if (helperIds.includes(meta.entityId)) bumpDeedStat(ctx, meta, 'helperBossKills', 1);
+    }
+  }
 
   // chr_vale_packbreaker: three forest_wolf kill credits inside a rolling
   // 10 s window (session-scoped times; pruned on every push).

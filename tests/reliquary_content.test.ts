@@ -493,7 +493,8 @@ describe('Reliquary Conqueror catalog structure', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 558.
     // Two referral reward mounts and nightwing_chimera join Horizons. Wobbles the
     // Slime (a developer mount, pending its route) takes one more slot: 567.
-    expect(full).toEqual({ owned: 581, total: 581 });
+    // 586 with the locked-out helper title chain's five title slots.
+    expect(full).toEqual({ owned: 586, total: 586 });
     // The Warfare Season 2 Vanguard Gallery (135 set pieces and four weapons)
     // is class-personal and sits outside completion, so it moves neither pair.
     const character = catalogCharacterCompletion({
@@ -530,7 +531,8 @@ describe('Reliquary Conqueror catalog structure', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 529;
     // 532 with the two referral reward mounts and nightwing_chimera; 537 with
     // Wobbles the Slime's character-scoped mount slot.
-    expect(character).toEqual({ owned: 551, total: 551 });
+    // 556 with the locked-out helper title chain's five title slots.
+    expect(character).toEqual({ owned: 556, total: 556 });
     // The Warfare Season 2 page is class-personal, outside completion.
   });
 
@@ -596,7 +598,8 @@ describe('Reliquary Conqueror catalog structure', () => {
       // +32 at the 2026-09-28 merge into feature/buried-hoards: the Buried Hoards page: 682.
       // +13 the Mirefen world boss page (seven relics, his staff and five trinkets): 695.
       // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 745.
-    ).toBe(777); // plus two referral reward mounts, nightwing_chimera and wobbles_slime
+      // +5 the locked-out helper title chain's title slots: 782.
+    ).toBe(782); // plus two referral reward mounts, nightwing_chimera and wobbles_slime
     // Distinct mark ids: the 10 shipped before Phase 21, the 19 rare-slain
     // proofs of conquerors_rares_of_the_realm, the two craft masterwork
     // marks (masterwork:jewelcrafting, masterwork:inscription), and the

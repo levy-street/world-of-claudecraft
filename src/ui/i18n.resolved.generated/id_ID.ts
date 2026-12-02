@@ -2218,7 +2218,8 @@ export const id_ID: EnTranslations = {
       "lessThanMinute": "<1mnt",
       "lockedToast": "Anda terkunci pada {raid}. Terbuka dalam {time}.",
       "heroicName": "{name} Heroik",
-      "heroicLocked": "Anda terkunci pada {name} Heroik."
+      "heroicLocked": "Anda terkunci pada {name} Heroik.",
+      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Boneka Latihan",

@@ -2218,7 +2218,8 @@ export const ru_RU: EnTranslations = {
       "lessThanMinute": "<1м",
       "lockedToast": "Вы привязаны к {raid}. Разблокировка через {time}.",
       "heroicName": "Героический режим: {name}",
-      "heroicLocked": "Вы закреплены за героическим подземельем: {name}."
+      "heroicLocked": "Вы закреплены за героическим подземельем: {name}.",
+      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Тренировочный манекен",

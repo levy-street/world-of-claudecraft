@@ -2218,7 +2218,8 @@ export const en_CA: EnTranslations = {
       "lessThanMinute": "<1m",
       "lockedToast": "You are locked to {raid}. Unlocks in {time}.",
       "heroicName": "Heroic {name}",
-      "heroicLocked": "You are locked to Heroic {name}."
+      "heroicLocked": "You are locked to Heroic {name}.",
+      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Practice Dummy",

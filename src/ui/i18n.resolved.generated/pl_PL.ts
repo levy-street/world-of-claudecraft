@@ -2218,7 +2218,8 @@ export const pl_PL: EnTranslations = {
       "lessThanMinute": "<1m",
       "lockedToast": "Jesteś przypisany do rajdu {raid}. Odblokowanie za {time}.",
       "heroicName": "Heroiczny {name}",
-      "heroicLocked": "Jesteś przypisany do heroicznego {name}."
+      "heroicLocked": "Jesteś przypisany do heroicznego {name}.",
+      "helperEntry": "You are already locked to this run: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Manekin treningowy",

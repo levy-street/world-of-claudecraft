@@ -185,19 +185,20 @@ describe('difficulty selection through the live Sim', () => {
     ).toEqual(['Instances can only be reset once every 5 minutes.']);
     expect(sim.ctx.pendingDifficultyChanges.size).toBe(0);
   });
-  it('reports a target-tier lockout without claiming success', () => {
+  it('applies a switch to a tier the leader is locked to (they rerun it as a helper)', () => {
     const { sim, leader, member, inst } = setup();
     sim.leaveDungeon(member);
     sim.players.get(leader)!.raidLockouts.set('hollow_crypt:heroic', Number.MAX_SAFE_INTEGER);
     sim.drainEvents();
     sim.setDungeonDifficulty('heroic', leader);
-    expect(inst.difficulty).toBe('normal');
-    expect(
-      sim
-        .drainEvents()
-        .filter((e) => e.type === 'error')
-        .map((e) => e.text),
-    ).toEqual(['You are locked to Heroic The Hollow Crypt.']);
+    expect(inst.difficulty).toBe('heroic');
+    const text = sim
+      .drainEvents()
+      .filter((e) => e.type === 'error')
+      .map((e) => e.text);
+    expect(text).toContain('Dungeon difficulty set to Heroic.');
+    expect(text.some((line) => line.startsWith('You are locked to'))).toBe(false);
+    expect(sim.ctx.pendingDifficultyChanges.size).toBe(0);
   });
   it('switches raid difficulty back immediately, preserving the raid cooldown exemption', () => {
     const { sim, leader, member, inst: dungeon } = setup();
@@ -319,22 +320,20 @@ describe('difficulty selection through the live Sim', () => {
     expect(deep.partyKey).toBeNull();
     expect(sim.ctx.pendingDifficultyChanges.size).toBe(0);
   });
-  it('retains the queued request through a target lockout and applies after expiry', () => {
+  it('applies a queued request on exit even while the leader holds the target lockout', () => {
     const { sim, leader, member, inst } = setup();
     sim.players.get(leader)!.raidLockouts.set('hollow_crypt:heroic', Number.MAX_SAFE_INTEGER);
     sim.setDungeonDifficulty('heroic', leader);
     expect(sim.ctx.pendingDifficultyChanges.size).toBe(1);
     sim.drainEvents();
     sim.leaveDungeon(member);
-    expect(
-      advance(sim)
-        .filter((e) => e.type === 'error')
-        .map((e) => e.text),
-    ).toContain('You are locked to Heroic The Hollow Crypt.');
-    expect(advance(sim).filter((e) => e.type === 'error')).toEqual([]);
-    sim.players.get(leader)!.raidLockouts.delete('hollow_crypt:heroic');
-    advance(sim);
+    const text = advance(sim)
+      .filter((e) => e.type === 'error')
+      .map((e) => e.text);
+    expect(text).toContain('Dungeon difficulty set to Heroic.');
+    expect(text.some((line) => line.startsWith('You are locked to'))).toBe(false);
     expect(inst.difficulty).toBe('heroic');
+    expect(sim.ctx.pendingDifficultyChanges.size).toBe(0);
   });
   it('replays queued application with identical state, events, and RNG draws', () => {
     function replay() {
@@ -398,7 +397,7 @@ describe('difficulty selection through the live Sim', () => {
     expect(inst.difficulty).toBe('heroic');
   });
 
-  it.each(['loot', 'cooldown', 'lockout'] as const)(
+  it.each(['loot', 'cooldown'] as const)(
     'reports the live Normal tier after a %s refusal keeps Heroic selected',
     (reason) => {
       const { sim, leader, member, inst } = setup();
@@ -406,14 +405,11 @@ describe('difficulty selection through the live Sim', () => {
       expect(sim.unappliedDungeonDifficulty(leader)).toBeNull();
       if (reason === 'loot') sim.entities.get(inst.mobIds[0])!.lootable = true;
       if (reason === 'cooldown') inst.resetAvailableAt = sim.time + 60;
-      if (reason === 'lockout')
-        sim.players.get(leader)!.raidLockouts.set('hollow_crypt:heroic', Number.MAX_SAFE_INTEGER);
       sim.drainEvents();
       sim.setDungeonDifficulty('heroic', leader);
       const refusal = {
         loot: 'You cannot reset instances while loot remains inside.',
         cooldown: 'Instances can only be reset once every 5 minutes.',
-        lockout: 'You are locked to Heroic The Hollow Crypt.',
       }[reason];
       expect(
         sim

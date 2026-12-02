@@ -2048,6 +2048,11 @@ export const hudChromeStrings = {
     // Entry-denied toast for a heroic daily lockout when no live countdown is
     // mirrored yet ({name} = dungeon name).
     heroicLocked: 'You are locked to Heroic {name}.',
+    // Entering a run you already hold the lockout for: you help and share the gold,
+    // but roll on no item
+    // (src/sim/loot/locked_helper_loot.ts HELPER_ENTRY_TEXT).
+    helperEntry:
+      'You are already locked to this run: you can help and share the gold, but you will not roll on items.',
   },
   // The practice DPS tracker (src/ui/hud/practice/): the compact readout that
   // appears while the player targets or hits a training dummy. It reads the
