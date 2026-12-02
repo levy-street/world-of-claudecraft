@@ -526,11 +526,11 @@ export class BankWindow {
     this.rungFocusReturnKey = null;
     this.rungAnnounceSeq++;
     this.rungPurchase.resetRepromptCap();
-    // The search is a per-visit filter: left set, the next open would start
-    // pre-narrowed to a stale query (slots hidden with no cue why). Reset the
-    // live value; the persist rewrite also scrubs any legacy pre-fix query out
-    // of storage (persistFilter never stores the search). Category/sort stay.
+    // Searches are per-visit: left set, the next open starts pre-narrowed to a
+    // stale query (slots hidden, no cue why). Reset both; the persist rewrite also scrubs
+    // a legacy query out of storage (it never stores the search). Category/sort stay.
     this.filter.search = '';
+    accountBank.resetAccountBankSearch();
     this.persistFilter();
     el.style.display = 'none';
     el.inert = false;
@@ -685,7 +685,7 @@ export class BankWindow {
       accountBank.renderAccountBank(el, this.deps, () => this.render());
       el.querySelector('#bank-tab-account')?.setAttribute('aria-controls', 'account-bank-panel');
       this.restoreScroll(el, prevScroll);
-      if (hadFocus) this.restoreControlFocus(el, focusKey);
+      if (!restoreSearchCaret(el, searchFocus) && hadFocus) this.restoreControlFocus(el, focusKey);
       return;
     }
     if (this.tab === 'vault') {
