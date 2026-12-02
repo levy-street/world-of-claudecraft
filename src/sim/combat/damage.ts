@@ -42,7 +42,7 @@ import {
 import { isImmuneInPlace } from '../instances/instance_combat_hold';
 import { awardQueueEncounter, recordQueueDamage } from '../instances/queue_participation';
 import { isKillParticipant, killParticipationPos } from '../loot/kill_participation';
-import { helperLootScaleFor, splitLootHelpers } from '../loot/locked_helper_loot';
+import { helperLootScaleFor, isHelperOnlyKill, splitLootHelpers } from '../loot/locked_helper_loot';
 import { membershipActive } from '../membership';
 import { wearsMembershipArmour } from '../membership_armour';
 import { perfectMembershipArmour } from '../membership_armour_progression';
@@ -1844,6 +1844,9 @@ export function handleDeath(
     awardQueueEncounter(ctx, claimedInst, e);
     recordExpeditionEncounterDeath(claimedInst, e);
     let heroicRewardRecipients: PlayerMeta[] = [];
+    // A kill made by locked-out helpers alone (loot/locked_helper_loot.ts): it
+    // still locks and credits, but pays the helpers no gold, pet or title credit.
+    let helperOnlyKill = false;
     // A regrown encounter part (the Mere Hydra's head) paid on its first death.
     if (meta && creditEntity && !meta.leaving && !e.regrown) {
       const tmpl = MOBS[e.templateId];
@@ -1899,6 +1902,7 @@ export function handleDeath(
         (member) => member.entityId,
       );
       if (lootHelpers.length > 0) e.lootHelperIds = lootHelpers.map((member) => member.entityId);
+      helperOnlyKill = isHelperOnlyKill(lootEligible.length, lootHelpers.length);
       const bonus = GROUP_XP_BONUS[Math.min(eligible.length, GROUP_XP_BONUS.length) - 1];
 
       meta.counters.kills++;
@@ -2037,8 +2041,10 @@ export function handleDeath(
     // never-pruned contributor roster below instead. Draws rng ONLY for a
     // boss that carries a companion row.
     if (!template?.worldBoss) {
-      // Locked-out helpers roll for the pet too (loot/locked_helper_loot.ts).
-      rollBossBuddyDrops(ctx, e, heroicRewardRecipients, claimedInst);
+      // Locked-out helpers roll for the pet too while they help someone who can
+      // still loot the run; a helper-only kill rolls no pet for anyone
+      // (loot/locked_helper_loot.ts).
+      if (!helperOnlyKill) rollBossBuddyDrops(ctx, e, heroicRewardRecipients, claimedInst);
     }
     ctx.awardHeroicMarks(e, heroicRewardRecipients, claimedInst);
     // Intentional Gathering PR3: the kill-credit priority snapshot for a
