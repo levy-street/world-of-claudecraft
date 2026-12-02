@@ -35,6 +35,7 @@ import {
 import { WEAPON_SKINS } from '../src/sim/content/weapon_skins';
 import { ITEMS } from '../src/sim/data';
 import { mountItemId } from '../src/sim/mounts';
+import { DEED_BORROWED_ART } from '../src/ui/deeds_view';
 import {
   DEED_ART_PENDING,
   deedImageUrl,
@@ -502,6 +503,13 @@ describe('unknown ids fall through to the caller fallback', () => {
     expect(skin !== null && reliquaryCellArtOpaque(skin)).toBe(true);
     for (const id of RELIQUARY_HORIZON_TITLES) {
       const painted = reliquaryCellArt({ kind: 'title', id });
+      // A borrowed-art title wears its lender's painted crest (dark-card).
+      const borrowed = DEED_BORROWED_ART[id];
+      if (borrowed !== undefined) {
+        expect(painted).toEqual({ kind: 'crest', crestId: `deed_${borrowed}` });
+        expect(painted !== null && reliquaryCellArtOpaque(painted), id).toBe(false);
+        continue;
+      }
       // Art-pending shelf titles ride their category crest and are opaque
       // (procedural radial); every painted title is bespoke and dark-card.
       if (DEED_ART_PENDING.has(id)) {
