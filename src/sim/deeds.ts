@@ -41,7 +41,6 @@ import { canWearDevBadgeTitle, devBadgeTitleTier } from './dev_badge_titles';
 import { onKillForGuildContracts } from './guild_contracts';
 import { MUSTER_PIKE_MAX_LEVEL } from './lance_balance_core';
 import { LAUNCH_PAPERDOLL_SLOTS } from './launch_paperdoll_slots';
-import { isHelperScaledBoss } from './loot/locked_helper_loot';
 import { emitReferralBossEvidence } from './referral_evidence';
 import { ownsReferralTitle } from './referral_rewards';
 import {
@@ -1832,16 +1831,13 @@ export function onMobKillCreditForDeeds(
   // counter must match, like every sibling stat in this file (dungeon
   // clears, thunzharr kills, the rare-slain marks two lines below).
   for (const meta of eligible) bumpDeedStat(ctx, meta, 'kills', 1);
-  // dgn_helper_*: a boss felled while already locked to the run, helping at
-  // least one player who could still loot it (a helper-only kill counts for
-  // nobody, or a locked group could re-form and farm the title). The helper
-  // set is the kill-time snapshot damage.ts stamps before this hook runs.
+  // dgn_helper_*: a run's final boss felled while already locked to it,
+  // helping at least one player who could still loot it. Only the kill that
+  // pays helpers counts (damage.ts sets lootHelpersPaid from isHelperPaidKill):
+  // a helper-only kill or an earlier boss counts for nobody, or a locked group
+  // could re-form, or reset before the final boss, and farm the title.
   const helperIds = mob.lootHelperIds;
-  if (
-    helperIds &&
-    isHelperScaledBoss(mob.templateId) &&
-    eligible.some((meta) => !helperIds.includes(meta.entityId))
-  ) {
+  if (helperIds && mob.lootHelpersPaid) {
     for (const meta of eligible) {
       if (helperIds.includes(meta.entityId)) bumpDeedStat(ctx, meta, 'helperBossKills', 1);
     }

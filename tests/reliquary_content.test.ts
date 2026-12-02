@@ -3394,7 +3394,7 @@ const EXPECTED_DISTINCT_SOURCES: Record<string, number> = {
   // Crucible raid's flawless title + the three faction standing Champion
   // titles + the Clue Scroll Treasure Hunter title + the Drowned Temple lore
   // guide's Witness of the Choir.
-  horizons_titles: 64, // +3 Lantern Hall's quartermaster titles
+  horizons_titles: 69, // +3 Lantern Hall's quartermaster titles, +5 the locked-out helper chain
   // 29 = 27 distinct rift mobs across the ten rare multi-hints (eight theme
   // bosses + both citadel bosses + 17 trash carriers), plus the B and S rank
   // doors. The rift_first_clear activity left with the bands.

@@ -187,6 +187,7 @@ import {
 } from '../src/sim/social/dungeon_finder';
 import { CONSUME_DURATION, type DeedDef, DT } from '../src/sim/types';
 import { SYSTEM_EVENTS } from '../src/ui/calendar_view';
+import { DEED_BORROWED_ART } from '../src/ui/deed_borrowed_art';
 import { DEED_IMAGE_IDS } from '../src/ui/deed_image_ids';
 import { entityTranslationKey } from '../src/ui/entity_i18n';
 import { esc } from '../src/ui/esc';
@@ -844,6 +845,12 @@ describe('Guide deeds spoiler safety', () => {
       if (DEED_IMAGE_IDS.has(gd.id)) {
         expect(gd.crest, `art-backed deed "${gd.id}" is missing its crest`).toBe(
           `/ui/deeds/${gd.id}.webp`,
+        );
+      } else if (Object.hasOwn(DEED_BORROWED_ART, gd.id)) {
+        // A pending deed borrowing a painted lender's crest shows the lender's
+        // art, as the Book of Deeds and the Reliquary do (src/ui/deed_borrowed_art.ts).
+        expect(gd.crest, `borrowing deed "${gd.id}" lost its lender's crest`).toBe(
+          `/ui/deeds/${DEED_BORROWED_ART[gd.id]}.webp`,
         );
       } else {
         expect(gd.crest, `artless deed "${gd.id}" grew a crest`).toBeUndefined();

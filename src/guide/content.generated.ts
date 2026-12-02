@@ -6478,7 +6478,8 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "category": "dungeon",
     "renown": 5,
     "feat": false,
-    "rewardTitle": "the Helper"
+    "rewardTitle": "the Helper",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
   },
   {
     "id": "dgn_helper_assistant",
@@ -6486,7 +6487,8 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "category": "dungeon",
     "renown": 10,
     "feat": false,
-    "rewardTitle": "the Assistant"
+    "rewardTitle": "the Assistant",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
   },
   {
     "id": "dgn_helper_oathkeeper",
@@ -6494,7 +6496,8 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "category": "dungeon",
     "renown": 10,
     "feat": false,
-    "rewardTitle": "the Oathkeeper"
+    "rewardTitle": "the Oathkeeper",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
   },
   {
     "id": "dgn_helper_lightbearer",
@@ -6502,15 +6505,17 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "category": "dungeon",
     "renown": 25,
     "feat": false,
-    "rewardTitle": "the Lightbearer"
+    "rewardTitle": "the Lightbearer",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
   },
   {
     "id": "dgn_helper_selfless",
-    "name": "The Selfless",
+    "name": "Selfless",
     "category": "dungeon",
     "renown": 50,
     "feat": false,
-    "rewardTitle": "the Selfless"
+    "rewardTitle": "the Selfless",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
   }
 ];
 

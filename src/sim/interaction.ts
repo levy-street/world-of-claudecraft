@@ -48,6 +48,7 @@ import { trySpearWrench } from './encounters/wildheart_basin/zulgar_spear';
 import { tryStartEscort } from './escort';
 import { interactIgnivarRaidLore } from './ignivar_raid_lore';
 import { isInRaidInstance } from './instances/dungeons';
+import { durableMemberKey } from './instances/raid_return';
 import { FERRY_BELL_OBJECT_ID, tryRingFerryBell } from './interactions/ferry_bell';
 import { HUT_OBJECT_ID, tryBurnHut } from './interactions/firebottle_hut';
 import { mobLootSource } from './loot/awarded_loot_hold';
@@ -120,6 +121,7 @@ function corpseLootRights(
     ctx.players.get(entityId)?.raidLockouts,
     ctx.instances,
     ctx.lockoutNowMs(),
+    durableMemberKey(ctx, entityId),
   );
   const personal = mob.loot?.items.some((s) => s.personalFor?.includes(entityId)) ?? false;
   const open = !barred && (mob.loot?.items.some((s) => s.openToAll && s.count > 0) ?? false);

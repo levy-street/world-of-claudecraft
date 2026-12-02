@@ -449,8 +449,10 @@ function awardAllCopperToLooter(ctx: SimContext, looter: PlayerMeta, copper: num
 function tryAwardCopperByFairSplit(ctx: SimContext, mob: Entity, copper: number): boolean {
   if (effectiveCurrencyLootStrategy(ctx, mob) !== 'fair-split') return false;
   const candidates = partyLootCandidatesForMob(ctx, mob);
-  // Locked-out helpers roll on no item but share the gold (loot/locked_helper_loot.ts).
-  for (const pid of mob.lootHelperIds ?? []) {
+  // Locked-out helpers roll on no item but share the gold of the kill that pays
+  // them: the lockout-stamping kill with an eligible player in it
+  // (loot/locked_helper_loot.ts isHelperPaidKill).
+  for (const pid of mob.lootHelpersPaid ? (mob.lootHelperIds ?? []) : []) {
     const helper = ctx.players.get(pid);
     if (helper && !helper.leaving && !candidates.includes(helper)) candidates.push(helper);
   }

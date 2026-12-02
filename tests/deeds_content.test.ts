@@ -1484,13 +1484,15 @@ describe('table shape', () => {
     // Clue Scroll casket pair, then the release's ferry round trip, then the
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
-    // quartermaster's third title last.
-    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 41]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 17]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER.at(-1)).toBe('feat_gourdlight_eve_complete');
+    // quartermaster's third title, the Gourdlight Eve meta, then the locked-out helper
+    // title chain's five last.
+    expect(DEED_ORDER[DEED_ORDER.length - 56]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 47]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 46]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 22]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 16]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER[DEED_ORDER.length - 6]).toBe('feat_gourdlight_eve_complete');
+    expect(DEED_ORDER.at(-1)).toBe('dgn_helper_selfless');
   });
 
   it('every entry key matches its id and its prefix matches its category', () => {
