@@ -2,9 +2,14 @@
 // would stamp (a heroic daily, the Nythraxis daily, a Crucible room's weekly)
 // may still enter and fight, as a HELPER. A helper rolls on no ITEM: no
 // need/greed or master-loot candidacy and no shared or passed-on item slot on
-// the corpse (FFA included). Everything else stays theirs: a share of the gold,
-// a bind-on-pickup trade from an eligible winner, the boss pet roll, personal
-// quest items and kill credit.
+// the corpse (FFA included). Helping SOMEONE pays the rest: when at least one
+// loot-eligible player is in the kill, a helper takes a share of the gold, may
+// be traded a bind-on-pickup drop by an eligible winner, rolls for the boss
+// pet, and counts the kill toward the helper title chain. A kill made by
+// helpers alone pays none of that (no gold, no pet, no helper credit), so a
+// fully locked group cannot disband, re-form a fresh claim and farm the same
+// boss on repeat. Personal quest items and ordinary kill credit (XP, quest
+// progress) are untouched either way.
 //
 // The item budget follows the players who CAN roll, not the ones present. A
 // lockout boss's shared item slots scale by min(1, eligible / suggestedPlayers):
@@ -17,7 +22,7 @@
 // present the floor is off, so a carried alt earns exactly its per-player
 // share. Gold is shared by everyone present, so a boss's gold scales by the
 // whole headcount (helpers included) over the room size. A lockout-claim mob
-// killed by helpers alone drops no shared item at all, trash included.
+// killed by helpers alone drops neither shared items nor gold, trash included.
 //
 // Pure leaf: no SimContext and no clock (the caller passes `nowMs`). The only
 // rng draws happen when a shared item slot is actually thinned, so a
@@ -124,6 +129,12 @@ export function isHelperScaledBoss(templateId: string): boolean {
   return t?.boss === true || t?.bossCorpseHold === true;
 }
 
+/** A kill whose roster is all helpers: nobody in it can still loot the run,
+ *  so it pays the helpers no gold, no pet roll and no helper-title credit. */
+export function isHelperOnlyKill(eligibleCount: number, helperCount: number): boolean {
+  return eligibleCount === 0 && helperCount > 0;
+}
+
 /** The share of a full clear a headcount earns: players over the room's
  *  suggested size, capped at 1. */
 export function helperLootRatio(count: number, suggestedPlayers: number): number {
@@ -143,8 +154,9 @@ export interface HelperLootScale {
 
 /** The scale for a kill in a lockout claim, or null when the corpse pays in
  *  full. A boss's items follow the eligible headcount and its gold the whole
- *  headcount; any other mob pays in full unless helpers alone killed it, which
- *  strips its shared items (its gold stays). */
+ *  headcount; any other mob pays in full. A kill by helpers alone (no
+ *  loot-eligible player at all) strips every shared item and all the gold,
+ *  boss or trash: helping pays only when someone is being helped. */
 export function helperLootScaleFor(
   claim: LockoutClaim | null,
   templateId: string,
@@ -153,11 +165,10 @@ export function helperLootScaleFor(
 ): HelperLootScale | null {
   if (!claim || claimLockoutId(claim) === null) return null;
   const minimumOne = helperCount === 0;
-  if (!isHelperScaledBoss(templateId)) {
-    return eligibleCount === 0 && helperCount > 0
-      ? { itemRatio: 0, copperRatio: 1, minimumOne }
-      : null;
+  if (isHelperOnlyKill(eligibleCount, helperCount)) {
+    return { itemRatio: 0, copperRatio: 0, minimumOne };
   }
+  if (!isHelperScaledBoss(templateId)) return null;
   const suggested = DUNGEONS[claim.dungeonId]?.suggestedPlayers ?? 0;
   const itemRatio = helperLootRatio(eligibleCount, suggested);
   const copperRatio = helperLootRatio(eligibleCount + helperCount, suggested);

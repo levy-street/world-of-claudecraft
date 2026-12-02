@@ -10,6 +10,7 @@ import {
   helperLootScaleFor,
   holdsClaimLockout,
   isCorpseLootBarred,
+  isHelperOnlyKill,
   isHelperScaledBoss,
   scaleHelperLoot,
   splitLootHelpers,
@@ -85,15 +86,18 @@ describe('loot scaling for the headcount', () => {
     // No lockout claim pays in full; neither does trash with an eligible player.
     expect(helperLootScaleFor(NORMAL_CRYPT, NYTHRAXIS_BOSS, 1, 0)).toBeNull();
     expect(helperLootScaleFor(NYTHRAXIS, 'buddy_horse', 1, 3)).toBeNull();
-    // Helpers alone: no shared item from anything, the gold still drops.
-    expect(helperLootScaleFor(NYTHRAXIS, 'buddy_horse', 0, 3)).toEqual({
-      itemRatio: 0,
+    // Helpers alone: nobody is being helped, so neither items nor gold drop,
+    // boss or trash. A fully locked group gains nothing by re-forming.
+    expect(isHelperOnlyKill(0, 3)).toBe(true);
+    expect(isHelperOnlyKill(1, 3)).toBe(false);
+    expect(isHelperOnlyKill(0, 0)).toBe(false);
+    const nothing = { itemRatio: 0, copperRatio: 0, minimumOne: false };
+    expect(helperLootScaleFor(NYTHRAXIS, 'buddy_horse', 0, 3)).toEqual(nothing);
+    expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 0, 5)).toEqual(nothing);
+    // One eligible player among nine helpers: a tenth of the items, all the gold.
+    expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 1, 9)).toEqual({
+      itemRatio: 0.1,
       copperRatio: 1,
-      minimumOne: false,
-    });
-    expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 0, 5)).toEqual({
-      itemRatio: 0,
-      copperRatio: 0.5,
       minimumOne: false,
     });
   });
@@ -117,18 +121,18 @@ describe('loot scaling for the headcount', () => {
     expect(total / runs).toBeLessThan(2.6);
   });
 
-  it('strips every shared item from a helper-only kill without drawing rng', () => {
+  it('strips every shared item and the gold from a helper-only kill without drawing rng', () => {
     let draws = 0;
     const rng = new Rng(9);
     rng.setObserver(() => draws++);
     const quest: LootSlot = { itemId: 'quest_item', count: 1, personalFor: [7] };
     const out = scaleHelperLoot(rng, [...slots(4), quest], 300, {
       itemRatio: 0,
-      copperRatio: 1,
+      copperRatio: 0,
       minimumOne: false,
     });
     expect(out.items).toEqual([quest]);
-    expect(out.copper).toBe(300);
+    expect(out.copper).toBe(0);
     expect(draws).toBe(0);
   });
 

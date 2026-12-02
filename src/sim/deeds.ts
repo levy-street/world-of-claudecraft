@@ -1832,10 +1832,16 @@ export function onMobKillCreditForDeeds(
   // counter must match, like every sibling stat in this file (dungeon
   // clears, thunzharr kills, the rare-slain marks two lines below).
   for (const meta of eligible) bumpDeedStat(ctx, meta, 'kills', 1);
-  // dgn_helper_*: a boss felled while already locked to the run. The helper
+  // dgn_helper_*: a boss felled while already locked to the run, helping at
+  // least one player who could still loot it (a helper-only kill counts for
+  // nobody, or a locked group could re-form and farm the title). The helper
   // set is the kill-time snapshot damage.ts stamps before this hook runs.
   const helperIds = mob.lootHelperIds;
-  if (helperIds && isHelperScaledBoss(mob.templateId)) {
+  if (
+    helperIds &&
+    isHelperScaledBoss(mob.templateId) &&
+    eligible.some((meta) => !helperIds.includes(meta.entityId))
+  ) {
     for (const meta of eligible) {
       if (helperIds.includes(meta.entityId)) bumpDeedStat(ctx, meta, 'helperBossKills', 1);
     }
