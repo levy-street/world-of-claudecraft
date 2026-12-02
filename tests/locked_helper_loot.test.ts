@@ -1,5 +1,5 @@
 // Locked-out helpers (src/sim/loot/locked_helper_loot.ts): who counts as a
-// helper, how far a lockout boss's loot shrinks for the eligible headcount, the
+// helper, how far a lockout boss's loot shrinks for the helper share, the
 // corpse gate, and the helperBossKills producer behind the dgn_helper_* titles.
 
 import { describe, expect, it } from 'vitest';
@@ -63,50 +63,46 @@ describe('lockout claims and helpers', () => {
   });
 });
 
-describe('loot scaling for the headcount', () => {
-  it('scales a lockout boss: items by eligible players, gold by everyone present', () => {
-    expect(helperLootRatio(6, 10)).toBeCloseTo(0.6);
-    expect(helperLootRatio(12, 10)).toBe(1);
+describe('loot scaling for helpers', () => {
+  it('thins a lockout boss only by the helper share, never by group size', () => {
+    expect(helperLootRatio(6, 4)).toBeCloseTo(0.6);
+    expect(helperLootRatio(3, 0)).toBe(1);
+    expect(helperLootRatio(0, 0)).toBe(1);
     expect(isHelperScaledBoss(NYTHRAXIS_BOSS)).toBe(true);
-    // Full strength pays in full: no scale, so no extra rng draw.
+    // No helper pays in full at any size: no scale, so no extra rng draw.
     expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 10, 0)).toBeNull();
-    // Six fresh players and four helpers: the items six fresh players would
-    // earn, and the gold of a full ten (the helpers share it).
+    expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 2, 0)).toBeNull();
+    expect(helperLootScaleFor(HEROIC_CRYPT, NYTHRAXIS_BOSS, 1, 0)).toBeNull();
+    // Six fresh players and four helpers: four locked players take 40% of the
+    // items off, and the gold is not thinned (the helpers share it).
     expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 6, 4)).toEqual({
       itemRatio: 0.6,
       copperRatio: 1,
-      minimumOne: false,
     });
-    expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 6, 0)).toEqual({
-      itemRatio: 0.6,
-      copperRatio: 0.6,
-      minimumOne: true,
-    });
-    // Heroic five-mans measure against five.
-    expect(helperLootScaleFor(HEROIC_CRYPT, NYTHRAXIS_BOSS, 4, 1)?.itemRatio).toBeCloseTo(0.8);
+    // Two fresh and two helpers in a heroic five-man: half the items.
+    expect(helperLootScaleFor(HEROIC_CRYPT, NYTHRAXIS_BOSS, 2, 2)?.itemRatio).toBeCloseTo(0.5);
     // No lockout claim pays in full; neither does trash with an eligible player.
-    expect(helperLootScaleFor(NORMAL_CRYPT, NYTHRAXIS_BOSS, 1, 0)).toBeNull();
+    expect(helperLootScaleFor(NORMAL_CRYPT, NYTHRAXIS_BOSS, 1, 2)).toBeNull();
     expect(helperLootScaleFor(NYTHRAXIS, 'buddy_horse', 1, 3)).toBeNull();
     // Helpers alone: nobody is being helped, so neither items nor gold drop,
     // boss or trash. A fully locked group gains nothing by re-forming.
     expect(isHelperOnlyKill(0, 3)).toBe(true);
     expect(isHelperOnlyKill(1, 3)).toBe(false);
     expect(isHelperOnlyKill(0, 0)).toBe(false);
-    const nothing = { itemRatio: 0, copperRatio: 0, minimumOne: false };
+    const nothing = { itemRatio: 0, copperRatio: 0 };
     expect(helperLootScaleFor(NYTHRAXIS, 'buddy_horse', 0, 3)).toEqual(nothing);
     expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 0, 5)).toEqual(nothing);
     // One eligible player among nine helpers: a tenth of the items, all the gold.
     expect(helperLootScaleFor(NYTHRAXIS, NYTHRAXIS_BOSS, 1, 9)).toEqual({
       itemRatio: 0.1,
       copperRatio: 1,
-      minimumOne: false,
     });
   });
 
   it('keeps floor(n * ratio) shared slots plus the fractional one by chance, and every personal slot', () => {
     const quest: LootSlot = { itemId: 'quest_item', count: 1, personalFor: [7] };
     const items = [...slots(5), quest];
-    const scale = { itemRatio: 0.5, copperRatio: 0.8, minimumOne: false };
+    const scale = { itemRatio: 0.5, copperRatio: 0.8 };
     let total = 0;
     const runs = 2000;
     for (let seed = 1; seed <= runs; seed++) {
@@ -130,21 +126,14 @@ describe('loot scaling for the headcount', () => {
     const out = scaleHelperLoot(rng, [...slots(4), quest], 300, {
       itemRatio: 0,
       copperRatio: 0,
-      minimumOne: false,
     });
     expect(out.items).toEqual([quest]);
     expect(out.copper).toBe(0);
     expect(draws).toBe(0);
   });
 
-  it('keeps one item when no helper is present, and none of the floor when helpers are', () => {
-    const tiny = { itemRatio: 0.1, copperRatio: 1, minimumOne: true };
-    for (let seed = 1; seed <= 200; seed++) {
-      expect(scaleHelperLoot(new Rng(seed), slots(3), 0, tiny).items.length).toBeGreaterThanOrEqual(
-        1,
-      );
-    }
-    const carried = { itemRatio: 0.1, copperRatio: 1, minimumOne: false };
+  it('has no one-item floor: a heavily carried kill can drop no shared item', () => {
+    const carried = { itemRatio: 0.1, copperRatio: 1 };
     const empties = Array.from({ length: 200 }, (_, i) =>
       scaleHelperLoot(new Rng(i + 1), slots(3), 0, carried),
     ).filter((out) => out.items.length === 0).length;

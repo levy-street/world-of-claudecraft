@@ -1998,8 +1998,8 @@ export function handleDeath(
       // personal quest-item entries (questId, chance:1) can credit every contributing
       // quest-needer, not just the tap-credited party.
       // Helpers roll on no item: the corpse's need/greed set is the eligible
-      // half, a lockout boss's items shrink to that half's share of the room
-      // size (its gold to everyone's), and helpers ride the contributor pool
+      // half, a lockout boss's items shrink to that half's share of the kill
+      // (a kill with no helper pays in full), and helpers ride the contributor pool
       // for personal quest items and the trade group for bind-on-pickup
       // hand-offs. A helper-only kill rolls on the helpers, but its shared
       // items are stripped (helperLootScaleFor), so only gold and quest items remain.

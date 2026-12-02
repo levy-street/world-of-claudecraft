@@ -11,24 +11,20 @@
 // boss on repeat. Personal quest items and ordinary kill credit (XP, quest
 // progress) are untouched either way.
 //
-// The item budget follows the players who CAN roll, not the ones present. A
-// lockout boss's shared item slots scale by min(1, eligible / suggestedPlayers):
-// a 10-player raid with 6 eligible and 4 helpers drops 60% of a full clear's
-// items, exactly as a raid of 6 fresh players would. Counting eligible players
-// (rather than subtracting helpers) means kicking the helpers before the pull
-// can never raise the ratio. The fractional slot is a chance, so the expected
-// drop count is exact. When no helper is present a boss still drops at least
-// one item, so a small fresh group is not left empty-handed; with helpers
-// present the floor is off, so a carried alt earns exactly its per-player
-// share. Gold is shared by everyone present, so a boss's gold scales by the
-// whole headcount (helpers included) over the room size. A lockout-claim mob
-// killed by helpers alone drops neither shared items nor gold, trash included.
+// Only helpers thin the loot, never a small group. A lockout boss killed with
+// no helper pays its full table whatever the group size. With helpers present
+// its shared item slots scale by eligible / (eligible + helpers): 6 eligible
+// and 4 helpers keep 60% of the items, 4 locked players taking 40% off. The
+// fractional slot is a chance, so the expected drop count is exact, and there
+// is no one-item floor, so a carried alt earns exactly its share. Gold is not
+// thinned (everyone present shares it). A lockout-claim mob killed by helpers
+// alone drops neither shared items nor gold, trash included.
 //
 // Pure leaf: no SimContext and no clock (the caller passes `nowMs`). The only
 // rng draws happen when a shared item slot is actually thinned, so a
 // full-strength kill draws the same stream it always did.
 
-import { DUNGEONS, MOBS } from '../data';
+import { MOBS } from '../data';
 import { heroicLockoutId, isRaidRoom } from '../raid_rooms';
 import type { Rng } from '../rng';
 import type { DungeonDifficulty, LootSlot } from '../types';
@@ -122,8 +118,8 @@ export function isCorpseLootBarred(
   return holdsClaimLockout(raidLockouts, claim, nowMs);
 }
 
-/** A boss (or a named mid-boss carrying boss loot) whose drops scale. Trash
- *  keeps its table: only the boss budget follows headcount. */
+/** A boss (or a named mid-boss carrying boss loot) whose items scale with the
+ *  helper share. Trash keeps its table. */
 export function isHelperScaledBoss(templateId: string): boolean {
   const t = MOBS[templateId];
   return t?.boss === true || t?.bossCorpseHold === true;
@@ -135,45 +131,38 @@ export function isHelperOnlyKill(eligibleCount: number, helperCount: number): bo
   return eligibleCount === 0 && helperCount > 0;
 }
 
-/** The share of a full clear a headcount earns: players over the room's
- *  suggested size, capped at 1. */
-export function helperLootRatio(count: number, suggestedPlayers: number): number {
-  if (suggestedPlayers <= 0) return 1;
-  return Math.min(1, Math.max(0, count) / suggestedPlayers);
+/** The share of a boss's items a kill keeps: loot-eligible players over
+ *  everyone in the kill (helpers included), capped at 1. */
+export function helperLootRatio(eligibleCount: number, helperCount: number): number {
+  const total = Math.max(0, eligibleCount) + Math.max(0, helperCount);
+  if (total === 0) return 1;
+  return Math.min(1, Math.max(0, eligibleCount) / total);
 }
 
 /** How one kill's corpse is scaled; null means paid in full. */
 export interface HelperLootScale {
-  /** Share of the shared item slots kept: eligible players over room size. */
+  /** Share of the shared item slots kept: eligible players over everyone. */
   readonly itemRatio: number;
-  /** Share of the copper kept: everyone present over room size. */
+  /** Share of the copper kept: 1, or 0 for a kill by helpers alone. */
   readonly copperRatio: number;
-  /** Keep at least one shared item (only when no helper is present). */
-  readonly minimumOne: boolean;
 }
 
 /** The scale for a kill in a lockout claim, or null when the corpse pays in
- *  full. A boss's items follow the eligible headcount and its gold the whole
- *  headcount; any other mob pays in full. A kill by helpers alone (no
- *  loot-eligible player at all) strips every shared item and all the gold,
- *  boss or trash: helping pays only when someone is being helped. */
+ *  full. A kill with no helper always pays in full, whatever the group size. A
+ *  boss killed with helpers keeps the eligible share of its items and all its
+ *  gold; any other mob pays in full. A kill by helpers alone (no loot-eligible
+ *  player at all) strips every shared item and all the gold, boss or trash:
+ *  helping pays only when someone is being helped. */
 export function helperLootScaleFor(
   claim: LockoutClaim | null,
   templateId: string,
   eligibleCount: number,
   helperCount: number,
 ): HelperLootScale | null {
-  if (!claim || claimLockoutId(claim) === null) return null;
-  const minimumOne = helperCount === 0;
-  if (isHelperOnlyKill(eligibleCount, helperCount)) {
-    return { itemRatio: 0, copperRatio: 0, minimumOne };
-  }
+  if (!claim || claimLockoutId(claim) === null || helperCount <= 0) return null;
+  if (isHelperOnlyKill(eligibleCount, helperCount)) return { itemRatio: 0, copperRatio: 0 };
   if (!isHelperScaledBoss(templateId)) return null;
-  const suggested = DUNGEONS[claim.dungeonId]?.suggestedPlayers ?? 0;
-  const itemRatio = helperLootRatio(eligibleCount, suggested);
-  const copperRatio = helperLootRatio(eligibleCount + helperCount, suggested);
-  if (itemRatio >= 1 && copperRatio >= 1) return null;
-  return { itemRatio, copperRatio, minimumOne };
+  return { itemRatio: helperLootRatio(eligibleCount, helperCount), copperRatio: 1 };
 }
 
 /** Scale a rolled corpse: personal slots (quest items) are always kept; the
@@ -197,7 +186,6 @@ export function scaleHelperLoot(
     keep = Math.floor(exact);
     const fraction = exact - keep;
     if (fraction > 0 && rng.chance(fraction)) keep++;
-    if (scale.minimumOne && keep === 0) keep = 1;
   }
   const kept = keep === 0 ? [] : [...shared];
   while (kept.length > keep) kept.splice(rng.int(0, kept.length - 1), 1);

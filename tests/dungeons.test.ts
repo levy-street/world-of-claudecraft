@@ -3,7 +3,7 @@
 // SimContext (and a few via the Sim facade), proving the door-trigger enter/leave path,
 // the party-shared instance, the claim -> free empty-reset, and the raid lockouts.
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { resolvePosition } from '../src/sim/colliders';
 import {
   HEROIC_DUNGEON_TUNING,
@@ -1853,22 +1853,6 @@ describe('dungeons: heroic marks', () => {
 });
 
 describe('dungeons: heroic boss drops', () => {
-  // These pin the authored drop TABLES, which a solo test kill would see thinned
-  // to the eligible headcount's share of the room (loot/locked_helper_loot.ts).
-  // Count the lone slayer as a full group for the duration, so every kill here
-  // pays the whole table exactly as a full-strength group's would.
-  const FULL_STRENGTH_ROOMS = ['hollow_crypt', 'nythraxis_boss_arena'];
-  const authoredSizes = new Map<string, number>();
-  beforeEach(() => {
-    for (const id of FULL_STRENGTH_ROOMS) {
-      authoredSizes.set(id, DUNGEONS[id].suggestedPlayers);
-      DUNGEONS[id].suggestedPlayers = 1;
-    }
-  });
-  afterEach(() => {
-    for (const [id, size] of authoredSizes) DUNGEONS[id].suggestedPlayers = size;
-  });
-
   function killFinalBoss(sim: AnySim, dungeonId: string, bossId: string): AnyEntity {
     const pid = sim.addPlayer('warrior', 'Slayer');
     sim.setDungeonDifficulty('heroic', pid);
