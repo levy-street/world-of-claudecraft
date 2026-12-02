@@ -28,24 +28,14 @@ export const pending: Record<string, readonly string[]> = {
   "de_DE": [
     "hudChrome.raidLockout.helperEntry"
   ],
-  "zh_CN": [
-    "hudChrome.raidLockout.helperEntry"
-  ],
-  "zh_TW": [
-    "hudChrome.raidLockout.helperEntry"
-  ],
-  "ko_KR": [
-    "hudChrome.raidLockout.helperEntry"
-  ],
-  "ja_JP": [
-    "hudChrome.raidLockout.helperEntry"
-  ],
+  "zh_CN": [],
+  "zh_TW": [],
+  "ko_KR": [],
+  "ja_JP": [],
   "pt_BR": [
     "hudChrome.raidLockout.helperEntry"
   ],
-  "ru_RU": [
-    "hudChrome.raidLockout.helperEntry"
-  ],
+  "ru_RU": [],
   "cs_CZ": [
     "hudChrome.raidLockout.helperEntry"
   ],

@@ -215,8 +215,8 @@ export const en = {
       },
       raid: { label: 'Enter raid', description: 'Enter the Nythraxis arena directly.' },
       raidreset: {
-        label: 'Reset raid lockout',
-        description: 'Clear the current raid lockouts.',
+        label: 'Reset raid loot lockouts',
+        description: 'Clear the current raid loot lockouts.',
       },
       bot: {
         label: 'Spawn social bot',
