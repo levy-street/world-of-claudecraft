@@ -17754,7 +17754,7 @@ export const da_DK: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Rimnål",
-        "description": "Fremkald en massiv isspids og forbrug 5 Istapper for at gøre {damage} Frost-skade og fryse målet på stedet i 4 sek. (Frost)"
+        "description": "Fremkald en isspids og forbrug 5 Istapper for at fryse målet på stedet i 4 sek. og påføre det Vinterkulde i 5 sek.: de næste 2 kompatible besværgelser mod det behandler det som frossent, selv hvis frysningen ikke rammer. Giver ingen skade. (Frost)"
       },
       "glacial_front": {
         "name": "Gletsjerfront",

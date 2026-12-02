@@ -17754,7 +17754,7 @@ export const pl_PL: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Lodowa iglica",
-        "description": "Przywołuje masywny sopel lodu, pochłaniając 5 Soplii, aby zadać {damage} obrażeń od Mrozu i zamrozić cel w miejscu na 4 sek. (Mróz)"
+        "description": "Przywołuje sopel lodu, pochłaniając 5 Soplii, aby zamrozić cel w miejscu na 4 sek. i nałożyć na niego Zimowy Chłód na 5 sek.: kolejne 2 nadchodzące kompatybilne zaklęcia traktują go jako zamrożony, nawet jeśli zamrożenie nie zadziała. Nie zadaje obrażeń. (Mróz)"
       },
       "glacial_front": {
         "name": "Front lodowcowy",

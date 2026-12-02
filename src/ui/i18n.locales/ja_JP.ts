@@ -14874,7 +14874,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '対象地点に6秒間吹雪を呼び、毎秒{damage}の氷ダメージを与えて敵の移動速度を40%低下させます。敵1体に命中するたび、フロストグローブのクールダウンを0.5秒、1回の発動につき最大3秒短縮します。（氷）',
   'entities.abilities.glacial_spike.name': 'リムニードル',
   'entities.abilities.glacial_spike.description':
-    '巨大な氷の槍を作り、アイシクルを5個消費して{damage}の氷ダメージを与え、対象を4秒間その場で凍結させます。（氷）',
+    '氷の槍を作り、アイシクルを5個消費して対象を4秒間その場で凍結させ、5秒間ウィンターズ・チルを付与します。凍結が効かなくても、次に命中する対応呪文2回は対象を凍結状態として扱います。ダメージは与えません。（氷）',
   'entities.abilities.glacial_front.name': '氷河の前線',
   'entities.abilities.glacial_front.description':
     '長押しして広がる冷気を蓄え、円錐状に放出します。チャージが長いほど遠くまで届き、ダメージが増加します。命中したすべての敵の移動速度を4秒間50%低下させ、最大チャージ時はさらに1秒間移動不能にします。（氷）',
