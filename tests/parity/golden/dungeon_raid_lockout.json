@@ -4,11 +4,11 @@
   "sampleEvery": 10,
   "ticks": 1,
   "coverage": [
-    "enterDungeon raid gating: convertPartyToRaid + canEnterNythraxisRaid attunement (~14640)",
-    "isRaidLocked active lockout blocks entry (~14706) + locked-to-arena emit"
+    "enterDungeon raid gating: convertPartyToRaid + canEnterNythraxisRaid attunement",
+    "a locked raider enters the arena as a helper: active lockout, no lockout emit, live claim minted"
   ],
-  "draws": 0,
-  "drawDigest": "811c9dc5",
+  "draws": 1,
+  "drawDigest": "08c7db2d",
   "frames": [
     {
       "tick": 0,
@@ -737,14 +737,14 @@
     {
       "tick": 0,
       "time": 0,
-      "nextId": 1016,
-      "state": "73290689",
-      "events": "259d347d",
+      "nextId": 1021,
+      "state": "8fb74688",
+      "events": "cdc01e54",
       "rng": {
-        "draws": 0,
-        "digest": "811c9dc5"
+        "draws": 1,
+        "digest": "08c7db2d"
       },
-      "label": "lockout-blocked",
+      "label": "entered-as-helper",
       "players": [
         {
           "activeLoadout": -1,
@@ -1195,7 +1195,6 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -1211,9 +1210,8 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -94,
-            "y": -2,
-            "z": -58
+            "x": 103300,
+            "z": -1230
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1447,12 +1445,12 @@
     {
       "tick": 1,
       "time": 0.05,
-      "nextId": 1016,
-      "state": "e214fbcb",
+      "nextId": 1021,
+      "state": "a015bf64",
       "events": "5c44e6c4",
       "rng": {
-        "draws": 0,
-        "digest": "811c9dc5"
+        "draws": 1,
+        "digest": "08c7db2d"
       },
       "label": "final",
       "players": [
@@ -1940,7 +1938,6 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2,
           "fiveSecondRule": 99.05,
           "healPower": 5,
           "hp": 100,
@@ -1956,9 +1953,8 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -94,
-            "y": -2,
-            "z": -58
+            "x": 103300,
+            "z": -1230
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
