@@ -11,6 +11,7 @@ import type { PlayerClass } from '../../../sim/types';
 import {
   ACTION_BAR_LAYOUT_FORMS,
   ACTION_BAR_LAYOUT_LEGACY_PROFILE,
+  type ActionBarKeybinds,
   type ActionBarLayout,
   type ActionBarLayoutForm,
   type ActionBarLayoutProfile,
@@ -70,13 +71,15 @@ type WriteStorage = Pick<HotbarStorage, 'getItem' | 'setItem' | 'removeItem'>;
  * Read one profile's full per-character layout out of storage into a bounded,
  * structured payload. Only forms that have a stored bar or attack key are
  * included; the result is passed through sanitizeActionBarLayout so it is
- * already in-bounds.
+ * already in-bounds. `keybinds` is the character's synced key-binding blob (or
+ * null when this device holds none); only the desktop profile carries it.
  */
 export function captureActionBarLayout(
   storage: ReadStorage,
   playerClass: string,
   playerName: string,
   profile: ActionBarLayoutProfile,
+  keybinds: ActionBarKeybinds | null = null,
 ): ActionBarLayout {
   const forms: Record<string, unknown> = {};
   for (const form of ACTION_BAR_LAYOUT_FORMS) {
@@ -115,6 +118,7 @@ export function captureActionBarLayout(
   if (Object.keys(specs).length > 0) {
     payload.specs = specs;
   }
+  if (keybinds !== null && profile === 'desktop') payload.keybinds = keybinds;
   return sanitizeActionBarLayout(payload) ?? { v: 1, forms: {} };
 }
 

@@ -9,6 +9,7 @@ import { ABILITIES, ITEMS } from '../../../sim/data';
 import type { PlayerClass } from '../../../sim/types';
 import {
   ACTION_BAR_LAYOUT_LEGACY_PROFILE,
+  type ActionBarKeybinds,
   type ActionBarLayout,
   type ActionBarLayoutProfile,
   type ActionBarLayoutRestore,
@@ -74,6 +75,17 @@ const FORM_BAR_ALWAYS_IDS = new Set([
   ...NATURES_BOON_ABILITIES,
 ]);
 
+/** The character's key bindings as the action-bar persistence syncs them
+ *  (src/game/keybinds.ts Keybinds satisfies it). */
+export interface ActionBarKeybindSync {
+  /** The sparse blob to upload, or null when this device holds no saved bindings. */
+  syncedProfile(): ActionBarKeybinds | null;
+  /** Install the server's copy (silently: it is never uploaded back). */
+  applySyncedProfile(blob: ActionBarKeybinds): void;
+  /** Called after every player-driven rebind, reset or import. */
+  onChange(listener: (() => void) | null): void;
+}
+
 export interface ActionBarControllerDeps {
   storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
   playerClass: PlayerClass;
@@ -103,6 +115,10 @@ export interface ActionBarControllerDeps {
   // save. Optional so an offline/test controller with no server persistence just
   // skips it and keeps its byte-identical localStorage behavior.
   persistLayout?(profile: ActionBarLayoutProfile, layout: ActionBarLayout): void;
+  // The character's key bindings, synced with the DESKTOP profile so they follow
+  // the character to any computer (world_api/action_bar.ts header). Absent means
+  // bindings stay device-local, as before (tests, a controller with no keyboard).
+  keybinds?: ActionBarKeybindSync;
   // True while this session views ANOTHER character (a moderator's /spectate):
   // the live deps above (spec, level, known abilities) then describe the
   // watched character, not the owner of this bar. Every per-frame sync AND every
@@ -165,6 +181,15 @@ export class ActionBarController {
     }
     this.activeProfile = this.resolveProfile();
     this.activeSpecState = this.deps.talentSpec();
+    this.deps.keybinds?.onChange(() => this.persistKeybinds());
+  }
+
+  /** A rebind uploads the desktop profile, which now carries the bindings. A
+   *  touch or pad session has no keyboard to bind, and a spectated or read-only
+   *  view never uploads. */
+  private persistKeybinds(): void {
+    if (this.isSpectating() || this.profile !== 'desktop') return;
+    this.persist();
   }
 
   init(): void {
@@ -241,7 +266,20 @@ export class ActionBarController {
       fromView ? inView : plan.layout,
     );
     if (plan.action === 'seed-profile' && plan.upload && !fromView) this.persist();
+    if (plan.action === 'apply-server' && profile === 'desktop')
+      this.reconcileKeybinds(plan.layout);
     return true;
+  }
+
+  /** The desktop profile's server copy wins for key bindings too, but only when
+   *  it holds some: a copy saved before bindings synced (or from a device that
+   *  never saved any) leaves this device's bindings alone, and if this device
+   *  HAS saved bindings they become the server's first copy. */
+  private reconcileKeybinds(server: ActionBarLayout): void {
+    const sync = this.deps.keybinds;
+    if (!sync) return;
+    if (server.keybinds) sync.applySyncedProfile(server.keybinds);
+    else if (sync.syncedProfile() !== null) this.persist();
   }
 
   get profile(): ActionBarLayoutProfile {
@@ -287,6 +325,7 @@ export class ActionBarController {
       this.deps.playerClass,
       this.deps.playerName,
       profile,
+      profile === 'desktop' ? (this.deps.keybinds?.syncedProfile() ?? null) : null,
     );
   }
 

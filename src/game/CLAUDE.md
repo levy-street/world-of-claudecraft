@@ -101,7 +101,9 @@ Turns the player's keyboard/mouse/touch/gamepad into **movement intent** +
   loops pin a track until stopped.
 - **Each module owns its `localStorage` key:** keybinds `woc_keybinds` (namespaced
   per character: `woc_keybinds:char:<id>` online, `woc_keybinds:offline:<class>:<name>`
-  offline, with the bare key kept as a read-only legacy seed for fresh characters),
+  offline, with the bare key kept as a read-only legacy seed for fresh characters;
+  online the per-character profile also syncs to the server inside the desktop
+  action-bar layout, see `syncedProfile` and src/world_api/action_bar.ts),
   settings `woc_settings`, music on/off `ev_music_on`; `gamepad_bindings.ts` and
   `cross_hotbar_bindings.ts` have their own keys too. The cross hotbar is
   namespaced per character exactly as keybinds are (`woc_gamepad_xhb:char:<id>`

@@ -798,6 +798,10 @@ export class Keybinds {
   // localStorage key this profile reads/writes. A non-empty scope namespaces it
   // per character; an empty scope keeps the bare legacy/global key.
   private readonly storeKey: string;
+  // Told after every player-driven save (bind, clear, reset, import), so the
+  // action-bar persistence uploads the bindings with the character's bar. Never
+  // told about applySyncedProfile, which IS the server copy arriving.
+  private changeListener: (() => void) | null = null;
 
   constructor(scope = '') {
     this.storeKey = scope ? `${KEY_PREFIX}:${scope}` : KEY_PREFIX;
@@ -927,6 +931,11 @@ export class Keybinds {
   }
 
   private save(): void {
+    this.writeLocal();
+    this.changeListener?.();
+  }
+
+  private writeLocal(): void {
     const obj: Record<string, (string | null)[] | boolean | ConvertedLayout> = {};
     for (const [id, codes] of this.map) obj[id] = codes;
     obj[REPAIR_MARKER] = true;
@@ -936,6 +945,46 @@ export class Keybinds {
     } catch {
       /* storage unavailable */
     }
+  }
+
+  /** Subscribe to player-driven changes (one listener; a later call replaces it). */
+  onChange(listener: (() => void) | null): void {
+    this.changeListener = listener;
+  }
+
+  /**
+   * The bindings to sync to the server with this character's bar: only the
+   * actions whose binding differs from its default, plus the markers. applyBlob
+   * fills every absent action from its default (minus any code an entry claims),
+   * so this sparse blob restores the exact same setup while staying a few hundred
+   * bytes. Null when this device holds no saved profile for the character (a
+   * fresh install, or bindings still read from the legacy seed), so defaults on a
+   * new computer never overwrite a real setup on the server.
+   */
+  syncedProfile(): Record<string, (string | null)[] | true | ConvertedLayout> | null {
+    if (this.storeKey === KEY_PREFIX || readBindingsBlob(this.storeKey) === null) return null;
+    const defaults = this.defaults();
+    const obj: Record<string, (string | null)[] | true | ConvertedLayout> = {};
+    for (const [id, codes] of this.map) {
+      const fallback = defaults.get(id) ?? [null, null];
+      if (codes.some((code, i) => code !== (fallback[i] ?? null))) obj[id] = [...codes];
+    }
+    obj[REPAIR_MARKER] = true;
+    if (this.layout !== null) obj[LAYOUT_MARKER] = { ...this.layout };
+    return obj;
+  }
+
+  /**
+   * Install the server's copy of this character's bindings (login on another
+   * computer): defaults first, then the blob with load()'s validation, written to
+   * this device's profile. Silent: it is the synced copy arriving, not an edit,
+   * so it is never uploaded back.
+   */
+  applySyncedProfile(obj: Record<string, unknown>): void {
+    this.map = this.defaults();
+    this.applyBlob(obj);
+    this.layout = readConvertedLayout(obj[LAYOUT_MARKER]);
+    this.writeLocal();
   }
 
   /**
