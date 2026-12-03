@@ -5,13 +5,13 @@
 // five-man rule: a standard dungeon's Normal tier has no lockout, so without
 // it a party could reset Normal to Heroic to Normal back-to-back and respawn
 // the Normal bosses for free. The raid rooms are different: every one of
-// them gates a FRESH claim on its own daily or weekly lockout at BOTH tiers
-// (DAILY_LOCKOUT_RAID_ROOMS / WEEKLY_LOCKOUT_RAID_ROOMS at the door and in
-// resetDungeonInstances), so a kill on either tier already bars re-claiming
-// that tier until the boundary. Stacking the five-minute cooldown on top
-// guarded nothing there and only stranded a raid that picked the wrong tier
-// or bounced off Heroic: one Normal to Heroic switch left the whole group
-// unable to switch again for five minutes.
+// them stamps its own daily or weekly lockout at BOTH tiers
+// (DAILY_LOCKOUT_RAID_ROOMS / WEEKLY_LOCKOUT_RAID_ROOMS), so a rerun of a
+// tier the raid already killed is a helper run that rolls on no item
+// (loot/locked_helper_loot.ts). Stacking the five-minute cooldown on top
+// only stranded a raid that picked the wrong tier or bounced off Heroic: one
+// Normal to Heroic switch left the whole group unable to switch again for
+// five minutes.
 //
 // That exemption covers difficulty TRANSITIONS only. A same-difficulty reset
 // (the Reset All Instances button with no tier change) re-spawns the raid's
@@ -35,7 +35,7 @@ export const RAID_REQUIRED_DUNGEON_IDS: ReadonlySet<string> = new Set([
 /** Does a Reset All Instances replacement claim for this dungeon carry the
  *  five-minute reset cooldown? True for every standard dungeon, and for any
  *  claim rebuilt at its old difficulty; false only for a raid room switching
- *  tier, whose own lockouts are the rate limit. */
+ *  tier, whose own lockouts turn any rerun into an item-less helper run. */
 export function resetCooldownApplies(dungeonId: string, sameDifficulty: boolean): boolean {
   return sameDifficulty || !RAID_REQUIRED_DUNGEON_IDS.has(dungeonId);
 }

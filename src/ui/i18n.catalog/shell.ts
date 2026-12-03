@@ -282,7 +282,7 @@ export const shellStrings = {
       // Summary of the roster row's collapsible lockout list ({count} = how
       // many are locked), then its three group headings; each locked entry
       // inside reads "<name> <countdown>" (hudChrome.raidLockout templates).
-      lockouts: 'Lockouts ({count})',
+      lockouts: 'Loot lockouts ({count})',
       lockoutRaids: 'Raids',
       lockoutDungeons: 'Dungeons',
       lockoutWorldBosses: 'World bosses',

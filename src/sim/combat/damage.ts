@@ -41,7 +41,9 @@ import {
 } from '../instances/dungeons';
 import { isImmuneInPlace } from '../instances/instance_combat_hold';
 import { awardQueueEncounter, recordQueueDamage } from '../instances/queue_participation';
+import { earnedClaimLockout } from '../instances/raid_return';
 import { isKillParticipant, killParticipationPos } from '../loot/kill_participation';
+import { helperLootScaleFor, isHelperPaidKill, splitLootHelpers } from '../loot/locked_helper_loot';
 import { membershipActive } from '../membership';
 import { wearsMembershipArmour } from '../membership_armour';
 import { perfectMembershipArmour } from '../membership_armour_progression';
@@ -1843,6 +1845,10 @@ export function handleDeath(
     awardQueueEncounter(ctx, claimedInst, e);
     recordExpeditionEncounterDeath(claimedInst, e);
     let heroicRewardRecipients: PlayerMeta[] = [];
+    // Locked-out helpers this kill does NOT pay (loot/locked_helper_loot.ts):
+    // they still lock and earn kill credit, but roll for no pet. Helpers are
+    // paid only on the lockout-stamping kill with an eligible player in it.
+    let unpaidHelpers: PlayerMeta[] = [];
     // A regrown encounter part (the Mere Hydra's head) paid on its first death.
     if (meta && creditEntity && !meta.leaving && !e.regrown) {
       const tmpl = MOBS[e.templateId];
@@ -1884,7 +1890,30 @@ export function handleDeath(
       }
       if (eligible.length === 0) eligible.push(meta);
       heroicRewardRecipients = eligible;
-      e.lootRecipientIds = eligible.map((member) => member.entityId);
+      // Locked-out helpers (loot/locked_helper_loot.ts) keep XP, quest and kill
+      // credit below, but never the corpse: read BEFORE this kill stamps any
+      // lockout, so a first clear is never mistaken for a helper run, and a
+      // player THIS claim's own final-boss kill locked still loots the rest of
+      // the run. The loot snapshot names only the eligible half; an all-helper
+      // kill keeps the full roster there (it rolls no loot, so nothing is owed).
+      const { eligible: lootEligible, helpers: lootHelpers } = splitLootHelpers(
+        eligible,
+        claimedInst,
+        ctx.lockoutNowMs(),
+        (member) => claimedInst !== null && earnedClaimLockout(ctx, claimedInst, member.entityId),
+      );
+      e.lootRecipientIds = (lootEligible.length > 0 ? lootEligible : eligible).map(
+        (member) => member.entityId,
+      );
+      if (lootHelpers.length > 0) e.lootHelperIds = lootHelpers.map((member) => member.entityId);
+      const helpersPaid = isHelperPaidKill(
+        claimedInst,
+        e.templateId,
+        lootEligible.length,
+        lootHelpers.length,
+      );
+      if (helpersPaid) e.lootHelpersPaid = true;
+      else unpaidHelpers = lootHelpers;
       const bonus = GROUP_XP_BONUS[Math.min(eligible.length, GROUP_XP_BONUS.length) - 1];
 
       meta.counters.kills++;
@@ -1979,7 +2008,33 @@ export function handleDeath(
       // their own damage-contributor snapshot (rareContribs) so rollLoot's guaranteed
       // personal quest-item entries (questId, chance:1) can credit every contributing
       // quest-needer, not just the tap-credited party.
-      if (!template?.worldBoss) ctx.rollLoot(e, meta, eligible, rareContribs ?? undefined);
+      // Helpers roll on no item: the corpse's need/greed set is the eligible
+      // half, a lockout boss's items shrink to that half's share of the kill
+      // (a kill with no helper pays in full), and helpers ride the contributor pool
+      // for personal quest items and the trade group for bind-on-pickup
+      // hand-offs. A helper-only kill rolls on the helpers, but its shared items
+      // and its gold are stripped (helperLootScaleFor), so only quest items remain.
+      if (!template?.worldBoss) {
+        const questContributors =
+          lootHelpers.length > 0 && lootEligible.length > 0
+            ? [...(rareContribs ?? []), ...lootHelpers]
+            : rareContribs;
+        ctx.rollLoot(
+          e,
+          meta,
+          lootEligible.length > 0 ? lootEligible : eligible,
+          questContributors ?? undefined,
+          {
+            scale: helperLootScaleFor(
+              claimedInst,
+              e.templateId,
+              lootEligible.length,
+              lootHelpers.length,
+            ),
+            helpers: lootEligible.length > 0 ? lootHelpers : [],
+          },
+        );
+      }
       // Book of Deeds kill credit: lifetime counters, slain marks, dungeon
       // clears, and the encounter skill tasks that resolve at this death.
       deedsMod.onMobKillCreditForDeeds(ctx, e, killer, meta, eligible);
@@ -1997,7 +2052,14 @@ export function handleDeath(
     // never-pruned contributor roster below instead. Draws rng ONLY for a
     // boss that carries a companion row.
     if (!template?.worldBoss) {
-      rollBossBuddyDrops(ctx, e, heroicRewardRecipients, claimedInst);
+      // Locked-out helpers roll for the pet only on the kill that pays them
+      // (the lockout-stamping kill with an eligible player in it); a
+      // helper-only kill rolls no pet for anyone (loot/locked_helper_loot.ts).
+      const petRecipients =
+        unpaidHelpers.length > 0
+          ? heroicRewardRecipients.filter((member) => !unpaidHelpers.includes(member))
+          : heroicRewardRecipients;
+      rollBossBuddyDrops(ctx, e, petRecipients, claimedInst);
     }
     ctx.awardHeroicMarks(e, heroicRewardRecipients, claimedInst);
     // Intentional Gathering PR3: the kill-credit priority snapshot for a

@@ -23,6 +23,7 @@ import { countsTowardCompletion } from '../sim/deeds_completion';
 import { wearableDevBadgeTitles } from '../sim/dev_badge_titles';
 import type { DeedDef, DeedStats, DeedTrigger } from '../sim/types';
 import type { DeedsRarity } from '../world_api';
+import { deedPaintedArtId } from './deed_borrowed_art';
 import { DEED_IMAGE_IDS } from './deed_image_ids';
 
 /** Watchlist cap: at most this many deeds pinned to the HUD tracker. */
@@ -113,10 +114,17 @@ const DEED_CREST_ID_PREFIX = 'deed_';
  *  painted `deed_<id>` art). */
 export const DEED_CATEGORY_CREST_PREFIX = 'deed_cat_';
 
+// Borrowed crests (a pending deed wearing a painted lender's art) live in a
+// pure leaf the wiki generator shares, so all three surfaces agree.
+export { DEED_BORROWED_ART } from './deed_borrowed_art';
+
 export function deedCrestId(id: string, category: string): string {
-  return DEED_IMAGE_IDS.has(id) || DEED_BESPOKE_CRESTS.has(id)
-    ? `${DEED_CREST_ID_PREFIX}${id}`
-    : `${DEED_CATEGORY_CREST_PREFIX}${deedDisplayCategory(category)}`;
+  if (DEED_IMAGE_IDS.has(id) || DEED_BESPOKE_CRESTS.has(id)) {
+    return `${DEED_CREST_ID_PREFIX}${id}`;
+  }
+  const painted = deedPaintedArtId(id);
+  if (painted !== null) return `${DEED_CREST_ID_PREFIX}${painted}`;
+  return `${DEED_CATEGORY_CREST_PREFIX}${deedDisplayCategory(category)}`;
 }
 
 /**

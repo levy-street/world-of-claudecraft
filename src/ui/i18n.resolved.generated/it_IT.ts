@@ -2218,7 +2218,8 @@ export const it_IT: EnTranslations = {
       "lessThanMinute": "<1m",
       "lockedToast": "Sei bloccato in {raid}. Si sblocca tra {time}.",
       "heroicName": "{name} Eroico",
-      "heroicLocked": "Sei bloccato sulla versione Eroica di {name}."
+      "heroicLocked": "Sei bloccato sulla versione Eroica di {name}.",
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Manichino da pratica",

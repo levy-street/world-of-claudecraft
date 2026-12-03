@@ -35,6 +35,7 @@ import {
 import { WEAPON_SKINS } from '../src/sim/content/weapon_skins';
 import { ITEMS } from '../src/sim/data';
 import { mountItemId } from '../src/sim/mounts';
+import { DEED_BORROWED_ART } from '../src/ui/deeds_view';
 import {
   DEED_ART_PENDING,
   deedImageUrl,
@@ -190,8 +191,10 @@ describe('title relics resolve the deed crest', () => {
     // Pin both routing and file presence so a missing file cannot pass on URL alone.
     expect(RELIQUARY_HORIZON_TITLES.length).toBeGreaterThan(30);
     const pending = RELIQUARY_HORIZON_TITLES.filter((id) => deedImageUrl(`deed_${id}`) === null);
-    // Every shelf title has accepted painted art but Lantern Hall's three bought titles,
-    // which ride their category crest until their paintings are commissioned.
+    // Every shelf title has accepted painted art but Lantern Hall's three bought titles
+    // and the locked-out helper chain's five. The pending titles ride their category
+    // crest until their paintings are commissioned, except a borrower
+    // (src/ui/deed_borrowed_art.ts), which wears its painted lender's crest.
     expect(pending, 'artless shelf titles must be the pinned art-pending set').toEqual([
       'feat_guild_writ_runner',
       'feat_guild_hallsworn',
@@ -202,13 +205,19 @@ describe('title relics resolve the deed crest', () => {
       'pvp_flag_6h',
       'pvp_flag_24h',
       'pvp_flag_168h',
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
     ]);
     for (const id of pending) {
       expect(DEED_ART_PENDING.has(id), id).toBe(true);
-      // a pending title rides its category's crest
+      // a pending title rides its category's crest, or its lender's painted one
+      const borrowed = Object.hasOwn(DEED_BORROWED_ART, id) ? DEED_BORROWED_ART[id] : undefined;
       expect(reliquaryCellArt({ kind: 'title', id }), id).toEqual({
         kind: 'crest',
-        crestId: `deed_cat_${DEEDS[id].category}`,
+        crestId: borrowed !== undefined ? `deed_${borrowed}` : `deed_cat_${DEEDS[id].category}`,
       });
     }
     for (const id of RELIQUARY_HORIZON_TITLES.filter((title) => !pending.includes(title))) {
@@ -496,6 +505,13 @@ describe('unknown ids fall through to the caller fallback', () => {
     expect(skin !== null && reliquaryCellArtOpaque(skin)).toBe(true);
     for (const id of RELIQUARY_HORIZON_TITLES) {
       const painted = reliquaryCellArt({ kind: 'title', id });
+      // A borrowed-art title wears its lender's painted crest (dark-card).
+      const borrowed = DEED_BORROWED_ART[id];
+      if (borrowed !== undefined) {
+        expect(painted).toEqual({ kind: 'crest', crestId: `deed_${borrowed}` });
+        expect(painted !== null && reliquaryCellArtOpaque(painted), id).toBe(false);
+        continue;
+      }
       // Art-pending shelf titles ride their category crest and are opaque
       // (procedural radial); every painted title is bespoke and dark-card.
       if (DEED_ART_PENDING.has(id)) {

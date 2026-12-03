@@ -161,7 +161,7 @@ describe('charselectLockoutsHtml', () => {
       NOW,
     );
     expect(html).toBe(
-      '<details class="char-lockout-hint"><summary class="char-lockout-label">Lockouts (3)</summary>' +
+      '<details class="char-lockout-hint"><summary class="char-lockout-label">Loot lockouts (3)</summary>' +
         '<span class="char-lockout-group" data-kind="raid"><span class="char-lockout-group-name">Raids</span>' +
         '<span class="char-lockout-item" title="You are locked to Nythraxis Raid Arena. Unlocks in 2d 3h.">' +
         '<span class="char-lockout-name">Nythraxis Raid Arena</span> ' +
@@ -198,7 +198,7 @@ describe('charselectLockoutsHtml', () => {
     expect(raidOnly).toContain('data-kind="raid"');
     expect(raidOnly).not.toContain('data-kind="worldBoss"');
     expect(raidOnly).not.toContain('World bosses');
-    expect(raidOnly).toContain('Lockouts (1)');
+    expect(raidOnly).toContain('Loot lockouts (1)');
   });
 
   it('renders nothing when no raid is locked', () => {

@@ -1831,6 +1831,17 @@ export function onMobKillCreditForDeeds(
   // counter must match, like every sibling stat in this file (dungeon
   // clears, thunzharr kills, the rare-slain marks two lines below).
   for (const meta of eligible) bumpDeedStat(ctx, meta, 'kills', 1);
+  // dgn_helper_*: a run's final boss felled while already locked to it,
+  // helping at least one player who could still loot it. Only the kill that
+  // pays helpers counts (damage.ts sets lootHelpersPaid from isHelperPaidKill):
+  // a helper-only kill or an earlier boss counts for nobody, or a locked group
+  // could re-form, or reset before the final boss, and farm the title.
+  const helperIds = mob.lootHelperIds;
+  if (helperIds && mob.lootHelpersPaid) {
+    for (const meta of eligible) {
+      if (helperIds.includes(meta.entityId)) bumpDeedStat(ctx, meta, 'helperBossKills', 1);
+    }
+  }
 
   // chr_vale_packbreaker: three forest_wolf kill credits inside a rolling
   // 10 s window (session-scoped times; pruned on every push).

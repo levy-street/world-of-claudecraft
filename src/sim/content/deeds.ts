@@ -4121,6 +4121,53 @@ export const DEEDS: Record<string, DeedDef> = {
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
   },
+  // Locked-out helper chain (loot/locked_helper_loot.ts): final bosses felled
+  // while already holding the run's lockout, beside a player who could loot it.
+  dgn_helper_helper: {
+    id: 'dgn_helper_helper',
+    name: 'Helper',
+    desc: "Help a group defeat a dungeon or raid's final boss 10 times while already holding that run's loot lockout.",
+    category: 'dungeon',
+    renown: 5,
+    trigger: { kind: 'stat', stat: 'helperBossKills', count: 10 },
+    reward: { kind: 'title', text: 'the Helper' },
+  },
+  dgn_helper_assistant: {
+    id: 'dgn_helper_assistant',
+    name: 'Assistant',
+    desc: "Help a group defeat a dungeon or raid's final boss 25 times while already holding that run's loot lockout.",
+    category: 'dungeon',
+    renown: 10,
+    trigger: { kind: 'stat', stat: 'helperBossKills', count: 25 },
+    reward: { kind: 'title', text: 'the Assistant' },
+  },
+  dgn_helper_oathkeeper: {
+    id: 'dgn_helper_oathkeeper',
+    name: 'Oathkeeper',
+    desc: "Help a group defeat a dungeon or raid's final boss 50 times while already holding that run's loot lockout.",
+    category: 'dungeon',
+    renown: 10,
+    trigger: { kind: 'stat', stat: 'helperBossKills', count: 50 },
+    reward: { kind: 'title', text: 'the Oathkeeper' },
+  },
+  dgn_helper_lightbearer: {
+    id: 'dgn_helper_lightbearer',
+    name: 'Lightbearer',
+    desc: "Help a group defeat a dungeon or raid's final boss 100 times while already holding that run's loot lockout.",
+    category: 'dungeon',
+    renown: 25,
+    trigger: { kind: 'stat', stat: 'helperBossKills', count: 100 },
+    reward: { kind: 'title', text: 'the Lightbearer' },
+  },
+  dgn_helper_selfless: {
+    id: 'dgn_helper_selfless',
+    name: 'Selfless',
+    desc: "Help a group defeat a dungeon or raid's final boss 250 times while already holding that run's loot lockout.",
+    category: 'dungeon',
+    renown: 50,
+    trigger: { kind: 'stat', stat: 'helperBossKills', count: 250 },
+    reward: { kind: 'title', text: 'the Selfless' },
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

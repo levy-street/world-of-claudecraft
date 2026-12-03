@@ -33,7 +33,8 @@ export const hudChromeStrings = {
     delveTravel:
       'Enter at the delve entrance. Choose your tier at the local board; automatic matchmaking is not available.',
     dungeonTravel: 'Explore the encounters below, then choose a group or travel to the entrance.',
-    raidTravel: 'Gather your raid, review the encounters and check your lockout before entering.',
+    raidTravel:
+      'Gather your raid, review the encounters and check your loot lockout before entering.',
     soloTravel: 'A solo adventure. Travel to the entrance to begin.',
     browseOnly: 'Travel to entrance',
     findGroup: 'Find a group',
@@ -2034,7 +2035,7 @@ export const hudChromeStrings = {
   // accessible label, the "all ready" line, and the unlock-countdown templates
   // (digits run through formatNumber; the units reorder per locale).
   raidLockout: {
-    title: 'Raid Lockouts',
+    title: 'Raid Loot Lockouts',
     allReady: 'All raids ready',
     daysHours: '{d}d {h}h',
     hoursMinutes: '{h}h {m}m',
@@ -2048,6 +2049,11 @@ export const hudChromeStrings = {
     // Entry-denied toast for a heroic daily lockout when no live countdown is
     // mirrored yet ({name} = dungeon name).
     heroicLocked: 'You are locked to Heroic {name}.',
+    // Entering a run you already hold the lockout for: you help and share the gold,
+    // but roll on no item
+    // (src/sim/loot/locked_helper_loot.ts HELPER_ENTRY_TEXT).
+    helperEntry:
+      "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items.",
   },
   // The practice DPS tracker (src/ui/hud/practice/): the compact readout that
   // appears while the player targets or hits a training dummy. It reads the
@@ -5276,7 +5282,7 @@ export const hudChromeStrings = {
     resetLoot: 'You cannot reset instances while loot remains inside.',
     resetConfirmTitle: 'Reset All Instances?',
     resetConfirmBody:
-      'This abandons your empty instances so the next run starts fresh at your selected difficulty. Lockouts are not changed. Anyone still inside, or unclaimed loot, will prevent the reset.',
+      'This abandons your empty instances so the next run starts fresh at your selected difficulty. Loot lockouts are not changed. Anyone still inside, or unclaimed loot, will prevent the reset.',
     resetConfirm: 'Reset Instances',
     resetCooldown: 'Instances can only be reset once every 5 minutes.',
     resetAlreadyFresh:
@@ -9686,12 +9692,12 @@ export const hudChromeStrings = {
     roleHealer: 'Healer',
     roleDps: 'Damage',
     freeRoles: 'Any roles welcome',
-    lockoutDaily: 'Daily lockout on the final boss',
+    lockoutDaily: 'Daily loot lockout on the final boss',
     // The Ignivar raid rooms lock on the weekly reset, one lock per boss room
     // (wordy, M16: the five non-Latin fills land in this same change).
-    lockoutWeekly: 'Weekly lockout on each boss',
-    lockoutNone: 'No lockout',
-    lockedFor: 'Locked for about {minutes} min',
+    lockoutWeekly: 'Weekly loot lockout on each boss',
+    lockoutNone: 'No loot lockout',
+    lockedFor: 'Loot locked for about {minutes} min',
     attunement: 'Requires attunement: {quest}',
     heroicMarks: 'Heroic Marks: {count} per player',
     entrance: 'Entrance: {zone}',

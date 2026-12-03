@@ -1,7 +1,7 @@
 // Direct unit tests for the dungeon-instancing module (src/sim/instances/dungeons.ts),
 // extracted in session I1. Drives the module's exported functions against a real Sim's
 // SimContext (and a few via the Sim facade), proving the door-trigger enter/leave path,
-// the party-shared instance, the claim -> free empty-reset, and the raid-lockout gate.
+// the party-shared instance, the claim -> free empty-reset, and the raid lockouts.
 
 import { describe, expect, it } from 'vitest';
 import { resolvePosition } from '../src/sim/colliders';
@@ -33,6 +33,7 @@ import {
   updateDoorTriggers,
   updateInstances,
 } from '../src/sim/instances/dungeons';
+import { isCorpseLootBarred } from '../src/sim/loot/locked_helper_loot';
 import { resetEvadingMob } from '../src/sim/mob/locomotion';
 import { Sim } from '../src/sim/sim';
 import {
@@ -648,7 +649,7 @@ describe('dungeons: heroic difficulty', () => {
     expect(meta.raidLockouts.get('hollow_crypt:heroic')).toBe(heroicUntil);
   });
 
-  it('refuses a same-difficulty Heroic reset while the leader holds that Heroic lockout', () => {
+  it('rebuilds a same-difficulty Heroic claim while the leader holds that Heroic lockout, leaving the lockout untouched', () => {
     const sim = makeSim();
     const pid = sim.addPlayer('warrior', 'HeroicLocked', { characterId: 96 });
     sim.setDungeonDifficulty('heroic', pid);
@@ -663,17 +664,21 @@ describe('dungeons: heroic difficulty', () => {
     sim.drainEvents();
     sim.resetDungeonInstances(pid);
 
-    expect(inst.exitId).toBe(claimId);
+    // No lockout refuses the rebuild: the locked leader reruns the fresh claim
+    // as a loot-less helper, and the lockout itself is never moved.
+    expect(inst.exitId).not.toBe(claimId);
     expect(inst.difficulty).toBe('heroic');
     expect(meta.raidLockouts.get('hollow_crypt:heroic')).toBe(heroicUntil);
+    const events = sim.drainEvents() as any[];
     expect(
-      (sim.drainEvents() as any[]).some(
+      events.some(
         (event) =>
           event.type === 'error' &&
           event.pid === pid &&
-          event.text === 'You are locked to Heroic The Hollow Crypt.',
+          event.text === 'All instances have been reset.',
       ),
     ).toBe(true);
+    expect(events.some((event) => /You are locked to/.test(event.text ?? ''))).toBe(false);
   });
 
   it('refuses a same-difficulty reset while a party member is still inside', () => {
@@ -1148,7 +1153,7 @@ describe('dungeons: heroic difficulty', () => {
     ).toBe(true);
   });
 
-  it('preserves a heroic daily lockout after resetting a cleared normal claim', () => {
+  it('preserves a heroic daily lockout when a used normal claim is rebuilt at Heroic', () => {
     const sim = makeSim();
     const pid = sim.addPlayer('warrior', 'Locked', { characterId: 91 });
     enterDungeon(sim.ctx, 'hollow_crypt', pid);
@@ -1158,21 +1163,25 @@ describe('dungeons: heroic difficulty', () => {
     const meta = sim.players.get(pid);
     expect(meta).toBeTruthy();
     meta?.raidLockouts.set('hollow_crypt:heroic', Number.MAX_SAFE_INTEGER);
-    // Both the change's implicit reset and the explicit one honor the lockout.
+    // The lockout no longer refuses the change's implicit reset: the slot is
+    // rebuilt at Heroic, and the explicit reset then finds it already fresh.
     sim.setDungeonDifficulty('heroic', pid);
-    expect(normalInst.difficulty).toBe('normal');
+    expect(normalInst.difficulty).toBe('heroic');
 
     sim.resetDungeonInstances(pid);
     expect(normalInst.partyKey).not.toBeNull();
     sim.drainEvents();
     enterDungeon(sim.ctx, 'hollow_crypt', pid);
 
-    expect(claimedDungeon(sim, 'hollow_crypt', 'heroic')).toBeUndefined();
+    // The locked player walks into the Heroic rebuild (as a helper), and
+    // neither reset moved the lockout.
+    expect(claimedDungeon(sim, 'hollow_crypt', 'heroic')).toBe(normalInst);
     expect(
       (sim.drainEvents() as any[]).some(
         (event) => event.type === 'log' && event.text === DUNGEONS.hollow_crypt.enterText,
       ),
     ).toBe(true);
+    expect(meta?.raidLockouts.get('hollow_crypt:heroic')).toBe(Number.MAX_SAFE_INTEGER);
   });
 
   it('refuses to reset an owned instance while a player is still inside', () => {
@@ -1876,6 +1885,47 @@ describe('dungeons: heroic boss drops', () => {
     expect(dropped.size).toBeGreaterThan(1);
   });
 
+  it('trash killed after the heroic final boss still pays the group that kill locked', () => {
+    // The final-boss kill stamps the heroic lockout on everyone in the claim.
+    // They earned it HERE (clearedBy), so they are no locked-out helpers in
+    // the rest of this run: leftover trash keeps its loot roster and its loot
+    // (loot/locked_helper_loot.ts splitLootHelpers earnedLockoutHere).
+    let paid = 0;
+    for (let seed = 1; seed <= 6; seed++) {
+      const sim = makeSim(seed);
+      const boss = killFinalBoss(sim, 'hollow_crypt', 'morthen');
+      const pid = boss.lootRecipientIds?.[0] as number;
+      expect(sim.players.get(pid)?.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
+      const inst = claimedDungeon(sim, 'hollow_crypt', 'heroic');
+      expect(inst.clearedBy.has(pid)).toBe(true);
+      const trash = inst.mobIds
+        .map((id: number) => sim.entities.get(id))
+        .find(
+          (m: AnyEntity | undefined) =>
+            m !== undefined &&
+            !m.dead &&
+            m.hostile &&
+            MOBS[m.templateId]?.boss !== true &&
+            MOBS[m.templateId]?.bossCorpseHold !== true,
+        ) as AnyEntity;
+      expect(trash, `seed ${seed} has living trash`).toBeTruthy();
+      (sim as any).dealDamage(
+        sim.entities.get(pid),
+        trash,
+        trash.hp + 1000,
+        false,
+        'physical',
+        null,
+        'hit',
+      );
+      expect(trash.dead).toBe(true);
+      expect(trash.lootHelperIds).toBeUndefined();
+      expect(trash.lootRecipientIds).toContain(pid);
+      if ((trash.loot?.copper ?? 0) > 0 || (trash.loot?.items.length ?? 0) > 0) paid++;
+    }
+    expect(paid).toBeGreaterThan(0);
+  });
+
   it('normal final bosses and heroic trash never drop the heroic epics', () => {
     const normal = makeSim(3);
     const nPid = normal.addPlayer('warrior', 'Norm');
@@ -2114,21 +2164,39 @@ describe('dungeons: heroic daily lockouts', () => {
     for (let i = 0; i < 40; i++) sim.tick();
   }
 
-  it('a heroic clear locks the heroic claim for the day but not the normal run', () => {
+  it('a heroic clear locks the heroic claim for the day: a rerun is a loot-less helper run, the normal run stays open', () => {
     const sim = makeSim(5);
     const pid = sim.addPlayer('warrior', 'Raider');
     heroicClear(sim, pid, 'hollow_crypt', 'morthen');
+    expect(sim.players.get(pid)!.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
+    const marksAfterClear = sim.meta(pid)!.heroicMarks;
 
-    // Heroic re-entry is refused with the heroic-locked message.
+    // Heroic re-entry is no longer refused: the locked player claims a fresh
+    // heroic run and walks in.
     sim.setDungeonDifficulty('heroic', pid);
     sim.drainEvents();
-    enterDungeon(sim.ctx, 'hollow_crypt', pid);
-    expect(claimedDungeon(sim, 'hollow_crypt', 'heroic')).toBeUndefined();
-    expect(
-      (sim.drainEvents() as any[]).some(
-        (e) => e.type === 'error' && e.text === 'You are locked to Heroic The Hollow Crypt.',
-      ),
-    ).toBe(true);
+    expect(enterDungeon(sim.ctx, 'hollow_crypt', pid)).toBe(true);
+    const rerun = claimedDungeon(sim, 'hollow_crypt', 'heroic');
+    expect(rerun).toBeTruthy();
+    const p = sim.entities.get(pid) as AnyEntity;
+    expect(p.pos.x).toBeGreaterThan(DUNGEON_X_THRESHOLD);
+    expect((sim.drainEvents() as any[]).some((e) => /You are locked to/.test(e.text ?? ''))).toBe(
+      false,
+    );
+
+    // ...but as a helper: the rerun kill names them on lootHelperIds, rolls no
+    // corpse loot for an all-helper roster, and pays no second Heroic Mark.
+    const morthen = mobInInstance(sim, rerun, 'morthen');
+    (sim as any).dealDamage(p, morthen, morthen.hp + 1000, false, 'physical', null, 'hit');
+    expect(morthen.dead).toBe(true);
+    expect(morthen.lootHelperIds).toEqual([pid]);
+    expect(sim.meta(pid)!.heroicMarks).toBe(marksAfterClear);
+
+    // Leave and free the rerun claim (fast-forwarded, as heroicClear does).
+    leaveDungeon(sim.ctx, pid);
+    teleport(sim, p, 0, 0);
+    rerun.emptyFor = 100000;
+    for (let i = 0; i < 40; i++) sim.tick();
 
     // The same day, the NORMAL run is still available (independent lockout key).
     sim.setDungeonDifficulty('normal', pid);
@@ -2424,7 +2492,7 @@ describe('dungeons: heroic daily lockouts', () => {
     expect(sim.players.get(member)!.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
   });
 
-  it('a locked party cannot ride an unlocked recruit into a fresh heroic claim', () => {
+  it('a locked party may follow an unlocked recruit into a fresh heroic claim, as loot-less helpers', () => {
     const sim = makeSim(5);
     const leader = sim.addPlayer('warrior', 'Lead');
     const member = sim.addPlayer('mage', 'Mate');
@@ -2460,16 +2528,25 @@ describe('dungeons: heroic daily lockouts', () => {
     expect(fresh).toBeTruthy();
     expect(mobInInstance(sim, fresh, 'morthen').dead).toBe(false);
 
-    // The locked members are barred at the door while that boss is alive: one
-    // unlocked recruit must not ferry the whole locked party into another run.
+    // The locked leader walks in while that boss is alive...
     sim.drainEvents();
-    enterDungeon(sim.ctx, 'hollow_crypt', leader);
-    expect(le.pos.x).toBeLessThan(DUNGEON_X_THRESHOLD); // still outside
-    expect(
-      (sim.drainEvents() as any[]).some(
-        (e) => e.type === 'error' && e.text === 'You are locked to Heroic The Hollow Crypt.',
-      ),
-    ).toBe(true);
+    expect(enterDungeon(sim.ctx, 'hollow_crypt', leader)).toBe(true);
+    expect(le.pos.x).toBeGreaterThan(DUNGEON_X_THRESHOLD);
+    expect((sim.drainEvents() as any[]).some((e) => /You are locked to/.test(e.text ?? ''))).toBe(
+      false,
+    );
+
+    // ...but only the unlocked recruit can loot the kill: the locked leader
+    // helps for nothing, so the recruit cannot ferry the party into a second
+    // day of epics.
+    const freshBoss = mobInInstance(sim, fresh, 'morthen');
+    const re = sim.entities.get(recruit) as AnyEntity;
+    teleport(sim, re, freshBoss.pos.x + 1, freshBoss.pos.z);
+    teleport(sim, le, freshBoss.pos.x - 1, freshBoss.pos.z);
+    (sim as any).dealDamage(re, freshBoss, freshBoss.hp + 10, false, 'physical', null, 'hit');
+    expect(freshBoss.dead).toBe(true);
+    expect(freshBoss.lootHelperIds).toEqual([leader]);
+    expect(freshBoss.lootRecipientIds).toEqual([recruit]);
   });
 
   it('a tap-runner who left the party and the instance is still locked by the kill', () => {
@@ -2506,13 +2583,13 @@ describe('dungeons: heroic daily lockouts', () => {
     ).toBe(false);
 
     // The rewarded runner carries the daily lockout like everyone else: a
-    // rewarded-but-unlocked runner could otherwise claim a fresh solo heroic
-    // and double the day's epics.
+    // rewarded-but-unlocked runner could otherwise loot a fresh solo heroic as
+    // a full player and double the day's epics.
     expect(sim.players.get(runner)!.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
     expect(sim.players.get(leader)!.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
 
-    // Rejoining the party still lets the runner back into the CLEARED claim
-    // (this clear is theirs), even though the mark was already delivered.
+    // Rejoining the party lets the runner back into the CLEARED claim, even
+    // though the mark was already delivered.
     sim.partyInvite(runner, leader);
     sim.partyAccept(runner);
     sim.drainEvents();
@@ -2520,7 +2597,7 @@ describe('dungeons: heroic daily lockouts', () => {
     expect(re.pos.x).toBeGreaterThan(DUNGEON_X_THRESHOLD);
   });
 
-  it('a locked player cannot enter a clear they took no part in, even after its boss dies', () => {
+  it('a locked player may enter a clear they took no part in, but its boss corpse stays barred to them', () => {
     const sim = makeSim(5);
     // A clears heroic solo and is locked; the claim frees.
     const a = sim.addPlayer('warrior', 'LockedA');
@@ -2551,17 +2628,24 @@ describe('dungeons: heroic daily lockouts', () => {
     (sim as any).dealDamage(ce, boss2, boss2.hp + 10, false, 'physical', null, 'hit');
     expect(boss2.dead).toBe(true);
 
-    // The dead boss does NOT open the door for A: this clear was never A's,
-    // and corpse loot rights ride the tapper's current party, so an open door
-    // would hand A the epics of a second run that day.
+    // A walks in: no lockout bars the door any more.
     sim.drainEvents();
-    enterDungeon(sim.ctx, 'hollow_crypt', a);
-    expect(ae.pos.x).toBeLessThan(DUNGEON_X_THRESHOLD);
+    expect(enterDungeon(sim.ctx, 'hollow_crypt', a)).toBe(true);
+    expect(ae.pos.x).toBeGreaterThan(DUNGEON_X_THRESHOLD);
+    expect((sim.drainEvents() as any[]).some((e) => /You are locked to/.test(e.text ?? ''))).toBe(
+      false,
+    );
+    // This clear was never A's, and A already holds the heroic lockout without
+    // being on the corpse's kill-time roster, so the corpse gate keeps A off
+    // the epics of a second run that day. The recruit keeps full rights.
+    expect(boss2.lootRecipientIds).toEqual([c]);
+    const nowMs = sim.ctx.lockoutNowMs();
     expect(
-      (sim.drainEvents() as any[]).some(
-        (e) => e.type === 'error' && e.text === 'You are locked to Heroic The Hollow Crypt.',
-      ),
+      isCorpseLootBarred(boss2, a, sim.players.get(a)!.raidLockouts, sim.instances, nowMs),
     ).toBe(true);
+    expect(
+      isCorpseLootBarred(boss2, c, sim.players.get(c)!.raidLockouts, sim.instances, nowMs),
+    ).toBe(false);
     // The recruit, whose clear it is, can still walk back in.
     leaveDungeon(sim.ctx, c);
     enterDungeon(sim.ctx, 'hollow_crypt', c);
@@ -2580,13 +2664,23 @@ describe('dungeons: heroic daily lockouts', () => {
     (sim as any).dealDamage(p, morthen, morthen.hp + 10, false, 'physical', null, 'hit');
     expect(sim.players.get(pid)!.raidLockouts.has('hollow_crypt:heroic')).toBe(true);
 
-    // Step out and walk back in: the claim is still live and its final boss is
-    // down, so the lockout does NOT bar the door (loot retrieval / corpse-run).
+    // Step out and walk back in (loot retrieval / corpse-run): the claim is
+    // still live, and the lockout this very kill stamped never bars its
+    // kill-time looters from the corpse.
     leaveDungeon(sim.ctx, pid);
     expect(p.pos.x).toBeLessThan(DUNGEON_X_THRESHOLD);
     enterDungeon(sim.ctx, 'hollow_crypt', pid);
     expect(p.pos.x).toBeGreaterThan(DUNGEON_X_THRESHOLD);
     expect(inst.partyKey).not.toBeNull();
+    expect(
+      isCorpseLootBarred(
+        morthen,
+        pid,
+        sim.players.get(pid)!.raidLockouts,
+        sim.instances,
+        sim.ctx.lockoutNowMs(),
+      ),
+    ).toBe(false);
   });
 });
 
@@ -2772,7 +2866,7 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
     ).toBe(false);
   });
 
-  it('rejects a ghost corpse bound to an older Nythraxis instance claim', () => {
+  it('a ghost whose corpse is bound to an older Nythraxis claim walks in but is not resurrected', () => {
     const { sim, tank, raiders, inst } = raidSetup('heroic');
     const boss = mobInInstance(sim, inst, NYTHRAXIS_BOSS_ID);
     raiders.forEach((pid, i) => {
@@ -2803,15 +2897,18 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
 
     enterDungeon(sim.ctx, 'nythraxis_boss_arena', tank);
 
+    // No lockout bars the door, so the locked spirit enters its raid's live
+    // claim; its body lies in a different claim, so the re-entry is no free
+    // resurrection.
     expect(tankEntity.dead).toBe(true);
     expect(tankEntity.ghost).toBe(true);
-    expect(sim.instanceSlotAt(tankEntity.pos)).toBeNull();
+    expect(sim.instanceInfoAt(tankEntity.pos)).toEqual({
+      slot: inst.slot,
+      dungeonId: 'nythraxis_boss_arena',
+    });
     expect(
-      (sim.drainEvents() as any[]).some(
-        (event) =>
-          event.type === 'error' && event.text === 'You are locked to Heroic Nythraxis Raid Arena.',
-      ),
-    ).toBe(true);
+      (sim.drainEvents() as any[]).some((event) => /You are locked to/.test(event.text ?? '')),
+    ).toBe(false);
   });
 
   it('recognizes an eligible corpse in the wide Nythraxis side wing', () => {
@@ -2891,7 +2988,7 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
     ).toBe(false);
   });
 
-  it('keeps a raider locked by an EARLIER run outside the defeated heroic claim', () => {
+  it('admits a raider locked by an EARLIER run into the defeated heroic claim, barred from its corpse', () => {
     const { sim, tank, raiders, inst } = raidSetup('heroic');
     const boss = mobInInstance(sim, inst, NYTHRAXIS_BOSS_ID);
     raiders.forEach((pid, i) => {
@@ -2922,11 +3019,24 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
 
     enterDungeon(sim.ctx, 'nythraxis_boss_arena', recruit);
 
-    expect(sim.instanceSlotAt((sim.entities.get(recruit) as AnyEntity).pos)).toBeNull();
+    // No lockout bars the door: the recruit walks into the cleared claim...
+    expect(sim.instanceInfoAt((sim.entities.get(recruit) as AnyEntity).pos)).toEqual({
+      slot: inst.slot,
+      dungeonId: 'nythraxis_boss_arena',
+    });
     expect(
-      (sim.drainEvents() as any[]).some(
-        (event) =>
-          event.type === 'error' && event.text === 'You are locked to Heroic Nythraxis Raid Arena.',
+      (sim.drainEvents() as any[]).some((event) => /You are locked to/.test(event.text ?? '')),
+    ).toBe(false);
+    // ...but holds the claim's lockout without being on the kill-time loot
+    // roster, so the corpse gate keeps them off the boss's loot.
+    expect(boss.lootRecipientIds).not.toContain(recruit);
+    expect(
+      isCorpseLootBarred(
+        boss,
+        recruit,
+        sim.players.get(recruit)!.raidLockouts,
+        sim.instances,
+        sim.ctx.lockoutNowMs(),
       ),
     ).toBe(true);
   });
@@ -2971,7 +3081,7 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
     expect(sim.instanceInfoAt(tankEntity.pos)?.dungeonId).toBe('nythraxis_boss_arena');
   });
 
-  it('keeps a locked ghost out after its defeated heroic claim is freed', () => {
+  it('a locked ghost whose defeated heroic claim was freed enters a fresh claim without resurrecting', () => {
     const { sim, tank, raiders, inst } = raidSetup('heroic');
     const boss = mobInInstance(sim, inst, NYTHRAXIS_BOSS_ID);
     raiders.forEach((pid, i) => {
@@ -2996,19 +3106,21 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
     inst.emptyFor = 100000;
     updateInstances(sim.ctx);
     expect(inst.partyKey).toBeNull();
+    const corpseClaimId = tankEntity.corpseInstanceId;
     sim.drainEvents();
 
     enterDungeon(sim.ctx, 'nythraxis_boss_arena', tank);
 
+    // No lockout bars the door, so the spirit walks into a freshly claimed
+    // arena (as a helper); its body belonged to the freed claim, so the
+    // fresh one is no free resurrection.
     expect(tankEntity.dead).toBe(true);
     expect(tankEntity.ghost).toBe(true);
-    expect(sim.instanceSlotAt(tankEntity.pos)).toBeNull();
+    expect(sim.instanceSlotAt(tankEntity.pos)).not.toBeNull();
+    expect(sim.ctx.instanceClaimIdAt(tankEntity.pos)).not.toBe(corpseClaimId);
     expect(
-      (sim.drainEvents() as any[]).some(
-        (event) =>
-          event.type === 'error' && event.text === 'You are locked to Heroic Nythraxis Raid Arena.',
-      ),
-    ).toBe(true);
+      (sim.drainEvents() as any[]).some((event) => /You are locked to/.test(event.text ?? '')),
+    ).toBe(false);
   });
 
   it('lets a returning ghost leave the crypt if its defeated claim is freed', () => {
@@ -3048,11 +3160,10 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
     expect(sim.instanceInfoAt(tankEntity.pos)).toBeNull();
   });
 
-  it('keeps a locked ghost out of an undefeated heroic claim', () => {
-    const { sim, tank, inst } = raidSetup('heroic');
+  it('lets a locked ghost corpse-run back into an undefeated heroic claim, as a loot-less helper', () => {
+    const { sim, tank, raiders, inst } = raidSetup('heroic');
     const boss = mobInInstance(sim, inst, NYTHRAXIS_BOSS_ID);
     const tankEntity = sim.entities.get(tank) as AnyEntity;
-    boss.lootRecipientIds = [tank];
     sim.players.get(tank)!.raidLockouts.set('nythraxis_boss_arena:heroic', Number.MAX_SAFE_INTEGER);
     tankEntity.dead = true;
     tankEntity.hp = 0;
@@ -3061,15 +3172,34 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
 
     enterDungeon(sim.ctx, 'nythraxis_boss_arena', tank);
 
-    expect(tankEntity.dead).toBe(true);
-    expect(tankEntity.ghost).toBe(true);
-    expect(sim.instanceSlotAt(tankEntity.pos)).toBeNull();
+    // No lockout bars the door: the spirit returns to the claim its body lies
+    // in and resurrects there, like any corpse run.
+    expect(tankEntity.dead).toBe(false);
+    expect(tankEntity.ghost).toBe(false);
+    expect(sim.instanceInfoAt(tankEntity.pos)).toEqual({
+      slot: inst.slot,
+      dungeonId: 'nythraxis_boss_arena',
+    });
     expect(
-      (sim.drainEvents() as any[]).some(
-        (event) =>
-          event.type === 'error' && event.text === 'You are locked to Heroic Nythraxis Raid Arena.',
-      ),
-    ).toBe(true);
+      (sim.drainEvents() as any[]).some((event) => /You are locked to/.test(event.text ?? '')),
+    ).toBe(false);
+
+    // The kill then names the locked tank a helper, off the loot roster.
+    raiders.slice(1).forEach((pid, i) => {
+      teleport(sim, sim.entities.get(pid) as AnyEntity, boss.pos.x + i, boss.pos.z - 4);
+    });
+    (sim as any).dealDamage(
+      sim.entities.get(raiders[1]),
+      boss,
+      boss.hp + 100,
+      false,
+      'physical',
+      null,
+      'hit',
+    );
+    expect(boss.dead).toBe(true);
+    expect(boss.lootHelperIds).toEqual([tank]);
+    expect(boss.lootRecipientIds).not.toContain(tank);
   });
 
   it('binds a released side-wing corpse to the wide Nythraxis claim', () => {
@@ -3136,26 +3266,32 @@ describe('dungeons: heroic Nythraxis raid arena', () => {
     ).toBe(true);
   });
 
-  it('a heroic-locked raid claim refuses Reset All Instances, the same way a standard heroic-locked claim does (issue #3784)', () => {
+  it('a heroic-locked raid leader can still switch the raid claim to Heroic with Reset All Instances, the same way a standard heroic-locked claim can (issue #3784)', () => {
     const { sim, tank, raiders, inst } = raidSetup('normal');
     raiders.forEach((pid) => {
       teleport(sim, sim.entities.get(pid) as AnyEntity, 0, 0);
     });
     sim.players.get(tank)!.raidLockouts.set('nythraxis_boss_arena:heroic', 999999999);
-    sim.setDungeonDifficulty('heroic', tank);
+    selectDifficultyWithoutSwitch(sim, 'heroic', tank);
     sim.drainEvents();
 
     sim.resetDungeonInstances(tank);
 
-    expect(inst.difficulty).toBe('normal');
+    // No lockout refuses the rebuild (the locked leader runs it as a loot-less
+    // helper), and the lockout itself is never moved.
+    expect(inst.difficulty).toBe('heroic');
+    expect(inst.partyKey).not.toBeNull();
+    expect(sim.players.get(tank)!.raidLockouts.get('nythraxis_boss_arena:heroic')).toBe(999999999);
+    const events = sim.drainEvents() as any[];
     expect(
-      (sim.drainEvents() as any[]).some(
+      events.some(
         (event) =>
           event.type === 'error' &&
           event.pid === tank &&
-          event.text === 'You are locked to Heroic Nythraxis Raid Arena.',
+          event.text === 'All instances have been reset.',
       ),
     ).toBe(true);
+    expect(events.some((event) => /You are locked to/.test(event.text ?? ''))).toBe(false);
   });
 });
 
@@ -3458,7 +3594,7 @@ describe('dungeons: raid lockout gate', () => {
     ).toBe(true);
   });
 
-  it("blocks a normal-tier reset while the raid room's own lockout still applies to the target difficulty", () => {
+  it("allows a normal-tier reset while the raid room's own lockout applies to the target difficulty, leaving the lockout untouched", () => {
     const sim = makeSim();
     const leader = attunedRaid(sim);
     enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader);
@@ -3470,27 +3606,31 @@ describe('dungeons: raid lockout gate', () => {
 
     // As if the leader had already cleared the arena on Normal earlier
     // today: that lockout is keyed on the plain dungeon id (normal-tier),
-    // independent of the heroic key, and must still bar a fresh Normal
-    // claim through Reset All exactly like the door does.
+    // independent of the heroic key. It no longer bars a fresh Normal claim
+    // through Reset All (the locked leader reruns it as a loot-less helper).
     sim.time += INSTANCE_EMPTY_TIMEOUT;
     sim.players.get(leader)!.raidLockouts.set('nythraxis_boss_arena', 999999999);
-    sim.setDungeonDifficulty('normal', leader);
+    selectDifficultyWithoutSwitch(sim, 'normal', leader);
     sim.drainEvents();
 
     sim.resetDungeonInstances(leader);
 
-    expect(inst.difficulty).toBe('heroic');
+    expect(inst.difficulty).toBe('normal');
+    expect(inst.partyKey).not.toBeNull();
+    expect(sim.players.get(leader)!.raidLockouts.get('nythraxis_boss_arena')).toBe(999999999);
+    const events = sim.drainEvents() as any[];
     expect(
-      (sim.drainEvents() as any[]).some(
+      events.some(
         (event) =>
           event.type === 'error' &&
           event.pid === leader &&
-          event.text === 'You are locked to Nythraxis Raid Arena.',
+          event.text === 'All instances have been reset.',
       ),
     ).toBe(true);
+    expect(events.some((event) => /You are locked to/.test(event.text ?? ''))).toBe(false);
   });
 
-  it('a raid can switch difficulty again right after a reset: no five-minute cooldown rides a raid claim, the raid lockout is its rate limit', () => {
+  it('a raid can switch difficulty again right after a reset: no five-minute cooldown rides a raid claim switching tier', () => {
     const sim = makeSim();
     const leader = attunedRaid(sim);
     const members = sim.partyOf(leader)!.members as number[];
@@ -3507,9 +3647,10 @@ describe('dungeons: raid lockout gate', () => {
     // The reported bug: the Normal to Heroic switch stamped the five-minute
     // reset cooldown on the claim AND on every raid member, so a raid that
     // bounced off Heroic could not drop back to Normal (or correct a wrong
-    // pick) for five minutes. Raid rooms carry their own daily/weekly
-    // lockout at both tiers (checked above), so the cooldown guarded
-    // nothing there and only stranded the group.
+    // pick) for five minutes. Raid rooms stamp their own daily/weekly
+    // lockout at both tiers, and a locked raider reruns a fresh claim only
+    // as a loot-less helper, so the cooldown guarded nothing there and only
+    // stranded the group.
     expect(inst.resetAvailableAt).toBeLessThanOrEqual(sim.time);
     for (const m of members) {
       expect(sim.dungeonResetLocks.has(`char:${700 + m}:nythraxis_boss_arena`)).toBe(false);
@@ -3543,7 +3684,7 @@ describe('dungeons: raid lockout gate', () => {
     }
   });
 
-  it('a raid reformed under a fresh party id claims a fresh slot at once, exactly what Reset All now gives it; the daily lockout is what still bars it', () => {
+  it('a raid reformed under a fresh party id claims a fresh slot at once, exactly what Reset All now gives it; a daily-locked leader still switches and enters', () => {
     const sim = makeSim();
     const leader = attunedRaid(sim);
     enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader);
@@ -3565,24 +3706,24 @@ describe('dungeons: raid lockout gate', () => {
       instanceKeyFor(sim.ctx, leader),
     );
 
-    // The reform was never the exploit; a kill's lockout is. With the arena
-    // cleared on Normal today, neither the door nor a reset opens another
-    // Normal claim.
+    // The reform was never the exploit. With the arena cleared on Normal
+    // today, the locked leader may still switch tiers and walk into a fresh
+    // Normal claim: the lockout only makes them a loot-less helper there.
     teleport(sim, sim.entities.get(leader) as AnyEntity, 0, 0);
     sim.players.get(leader)!.raidLockouts.set('nythraxis_boss_arena', 999999999);
+    sim.drainEvents();
     sim.setDungeonDifficulty('heroic', leader);
     sim.setDungeonDifficulty('normal', leader);
-    sim.drainEvents();
-    sim.resetDungeonInstances(leader);
-    expect(claimedDungeon(sim, 'nythraxis_boss_arena', 'heroic')).toBeDefined();
+    const ownClaim = (sim.instances as any[]).find(
+      (i) =>
+        i.dungeonId === 'nythraxis_boss_arena' && i.partyKey === instanceKeyFor(sim.ctx, leader),
+    );
+    expect(ownClaim?.difficulty).toBe('normal');
+    expect(enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader)).toBe(true);
+    expect(sim.instanceSlotAt(sim.entities.get(leader)!.pos)).toBe(ownClaim.slot);
     expect(
-      (sim.drainEvents() as any[]).some(
-        (event) =>
-          event.type === 'error' &&
-          event.pid === leader &&
-          event.text === 'You are locked to Nythraxis Raid Arena.',
-      ),
-    ).toBe(true);
+      (sim.drainEvents() as any[]).some((event) => /You are locked to/.test(event.text ?? '')),
+    ).toBe(false);
   });
 
   it('a fresh recruit joining a raid after a reset inherits no reset lock (there is none to inherit), while a standard-dungeon recruit still inherits one', () => {
@@ -3720,38 +3861,52 @@ describe('dungeons: raid lockout gate', () => {
     ).toBe(true);
   });
 
-  it('an active lockout blocks entry and emits the locked-to-arena error', () => {
+  it('an active lockout no longer blocks entry: the locked raider walks in as a loot-less helper', () => {
     const sim = makeSim();
     const leader = attunedRaid(sim);
     sim.players.get(leader)!.raidLockouts.set('nythraxis_boss_arena', 999999999);
     sim.drainEvents();
 
-    enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader);
+    expect(enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader)).toBe(true);
 
     const events = sim.drainEvents() as any[];
-    expect(
-      events.some(
-        (e) => e.type === 'error' && e.text === 'You are locked to Nythraxis Raid Arena.',
-      ),
-    ).toBe(true);
-    expect(sim.instanceSlotAt(sim.entities.get(leader)!.pos)).toBeNull(); // not entered
+    expect(events.some((e) => /You are locked to/.test(e.text ?? ''))).toBe(false);
+    const le = sim.entities.get(leader) as AnyEntity;
+    expect(sim.instanceSlotAt(le.pos)).not.toBeNull(); // entered
+
+    // The only raider inside is the locked one: the kill names them a helper.
+    const boss = mobInInstance(
+      sim,
+      claimedDungeon(sim, 'nythraxis_boss_arena', 'normal'),
+      NYTHRAXIS_BOSS_ID,
+    );
+    (sim as any).dealDamage(le, boss, boss.hp + 100, false, 'physical', null, 'hit');
+    expect(boss.dead).toBe(true);
+    expect(boss.lootHelperIds).toEqual([leader]);
   });
 
-  it('an expired lockout is deleted and no longer blocks entry', () => {
+  it('an expired lockout neither blocks entry nor makes the raider a helper', () => {
     const sim = makeSim();
     const leader = attunedRaid(sim);
     sim.players.get(leader)!.raidLockouts.set('nythraxis_boss_arena', 0); // 0 <= lockoutNowMs
     sim.drainEvents();
 
-    enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader);
+    expect(enterDungeon(sim.ctx, 'nythraxis_boss_arena', leader)).toBe(true);
 
-    expect(sim.players.get(leader)!.raidLockouts.has('nythraxis_boss_arena')).toBe(false);
     const events = sim.drainEvents() as any[];
-    expect(
-      events.some(
-        (e) => e.type === 'error' && e.text === 'You are locked to Nythraxis Raid Arena.',
-      ),
-    ).toBe(false);
+    expect(events.some((e) => /You are locked to/.test(e.text ?? ''))).toBe(false);
+    const le = sim.entities.get(leader) as AnyEntity;
+    expect(sim.instanceSlotAt(le.pos)).not.toBeNull(); // entered
+
+    const boss = mobInInstance(
+      sim,
+      claimedDungeon(sim, 'nythraxis_boss_arena', 'normal'),
+      NYTHRAXIS_BOSS_ID,
+    );
+    (sim as any).dealDamage(le, boss, boss.hp + 100, false, 'physical', null, 'hit');
+    expect(boss.dead).toBe(true);
+    expect(boss.lootHelperIds).toBeUndefined();
+    expect(boss.lootRecipientIds).toContain(leader);
   });
 
   it('a non-raid party cannot enter the raid-required arena', () => {
@@ -3853,7 +4008,7 @@ describe('dungeons: Ignivar linked-room family in Reset All Instances (issue #37
     expect(arena.exitId).toBeNull();
   });
 
-  it("blocks a normal-tier reset while the raid room's own WEEKLY lockout still applies (Ignivar arm)", () => {
+  it("allows a normal-tier reset while the raid room's own WEEKLY lockout applies, leaving the lockout untouched (Ignivar arm)", () => {
     const sim = makeSim();
     const leader = sim.addPlayer('warrior', 'WeeklyLocked', { characterId: 503 });
     const key = instanceKeyFor(sim.ctx, leader);
@@ -3864,23 +4019,29 @@ describe('dungeons: Ignivar linked-room family in Reset All Instances (issue #37
     // As if the leader had already cleared the arena on Normal earlier this
     // week: WEEKLY_LOCKOUT_RAID_ROOMS carries its own normal-tier lock,
     // independent of the DAILY_LOCKOUT_RAID_ROOMS arm nythraxis_boss_arena
-    // exercises elsewhere.
+    // exercises elsewhere. It no longer refuses the rebuild: the locked
+    // leader reruns the chain as a loot-less helper.
     sim.players.get(leader)!.raidLockouts.set('ignivar_raid_arena', 999999999);
-    sim.setDungeonDifficulty('normal', leader);
+    selectDifficultyWithoutSwitch(sim, 'normal', leader);
     sim.drainEvents();
 
     sim.resetDungeonInstances(leader);
 
-    expect(lift.difficulty).toBe('heroic');
-    expect(arena.difficulty).toBe('heroic');
+    // The lift is reclaimed at Normal; the deeper arena is freed, not rebuilt.
+    expect(lift.difficulty).toBe('normal');
+    expect(lift.partyKey).toBe(key);
+    expect(arena.partyKey).toBeNull();
+    expect(sim.players.get(leader)!.raidLockouts.get('ignivar_raid_arena')).toBe(999999999);
+    const events = sim.drainEvents() as any[];
     expect(
-      (sim.drainEvents() as any[]).some(
+      events.some(
         (event) =>
           event.type === 'error' &&
           event.pid === leader &&
-          event.text === `You are locked to ${DUNGEONS.ignivar_raid_arena.name}.`,
+          event.text === 'All instances have been reset.',
       ),
     ).toBe(true);
+    expect(events.some((event) => /You are locked to/.test(event.text ?? ''))).toBe(false);
   });
 });
 

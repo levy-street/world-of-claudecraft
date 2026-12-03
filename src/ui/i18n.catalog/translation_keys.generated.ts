@@ -17388,6 +17388,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.raidConvert.tooLarge'
   | 'hudChrome.raidLockout.allReady'
   | 'hudChrome.raidLockout.daysHours'
+  | 'hudChrome.raidLockout.helperEntry'
   | 'hudChrome.raidLockout.heroicLocked'
   | 'hudChrome.raidLockout.heroicName'
   | 'hudChrome.raidLockout.hoursMinutes'

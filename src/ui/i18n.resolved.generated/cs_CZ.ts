@@ -2218,7 +2218,8 @@ export const cs_CZ: EnTranslations = {
       "lessThanMinute": "<1 min",
       "lockedToast": "Jsi uzamčen(a) k {raid}. Odemkne se za {time}.",
       "heroicName": "{name} (hrdinská)",
-      "heroicLocked": "Jsi uzamčen(a) k hrdinské verzi {name}."
+      "heroicLocked": "Jsi uzamčen(a) k hrdinské verzi {name}.",
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Cvičná figurína",

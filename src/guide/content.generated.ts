@@ -6471,6 +6471,51 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "dgn_helper_helper",
+    "name": "Helper",
+    "category": "dungeon",
+    "renown": 5,
+    "feat": false,
+    "rewardTitle": "the Helper",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_assistant",
+    "name": "Assistant",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "the Assistant",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_oathkeeper",
+    "name": "Oathkeeper",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "the Oathkeeper",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_lightbearer",
+    "name": "Lightbearer",
+    "category": "dungeon",
+    "renown": 25,
+    "feat": false,
+    "rewardTitle": "the Lightbearer",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_selfless",
+    "name": "Selfless",
+    "category": "dungeon",
+    "renown": 50,
+    "feat": false,
+    "rewardTitle": "the Selfless",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
   }
 ];
 
@@ -8175,6 +8220,26 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "the Gourdsworn"
+      },
+      {
+        "kind": "title",
+        "name": "the Helper"
+      },
+      {
+        "kind": "title",
+        "name": "the Assistant"
+      },
+      {
+        "kind": "title",
+        "name": "the Oathkeeper"
+      },
+      {
+        "kind": "title",
+        "name": "the Lightbearer"
+      },
+      {
+        "kind": "title",
+        "name": "the Selfless"
       }
     ]
   },

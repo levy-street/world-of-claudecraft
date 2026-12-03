@@ -1187,9 +1187,9 @@ export const guideStrings = {
     heroicTerm: 'Heroic',
     heroicDef:
       'The harder version of a dungeon or the raid, tuned for geared endgame parties. Heroic bosses drop upgraded loot, and the final boss pays Heroic Marks.',
-    lockoutTerm: 'Lockout',
+    lockoutTerm: 'Loot lockout',
     lockoutDef:
-      'A daily cap on the biggest repeatable rewards. Each heroic dungeon pays out one clear per day, the raid tracks normal and heroic separately, and looting a world boss starts yours. A cleared five-player run stays open to its own party; the locked raid door does not reopen until reset.',
+      "A cap on how often the biggest repeatable rewards drop for you. Each heroic dungeon gives you one looting clear per day, each raid tracks normal and heroic separately, and looting a world boss starts yours. A loot lockout never bars the door: you can still join a run as a helper and earn kill credit, rolling on no item, and you share the final boss's gold whenever someone in that kill can still loot it.",
     restedTerm: 'Rested',
     restedDef:
       'Bonus experience your character banks while resting at an inn, out of combat. Your next kills earn extra experience until the pool runs dry.',
@@ -2054,7 +2054,7 @@ export const guideStrings = {
     heroicRewardsBody:
       'Heroic bosses drop the loot you know, upgraded and tagged Heroic on the tooltip, and the final boss of each run adds epics found nowhere else. That last kill also leaves Heroic Marks for every participant: a currency spent with Quartermaster Vex in Highwatch, whose counter is a shelf of rings and pendants that nothing but proof of the heroic depths will buy.',
     heroicLockoutBody:
-      "Normal dungeons can be run all day. Heroic asks patience: the final boss kill locks everyone in the run to one heroic clear of that dungeon per day, and the raid keeps a daily lockout for each difficulty. On a live realm every daily lockout clears together at the realm's own nightly reset hour, so a clear taken just before that hour and one taken just after fall on two different days; play offline in your browser instead and a lockout simply runs out a day after your own kill. A cleared five-player run stays open to its own party for corpse runs and loot, so nobody is locked away from what they earned there. The raid is stricter: once its kill locks you the door stays shut until the reset, and the only way back through it is a corpse run by someone who fell in the very run that locked them, so a living raider who walks out has walked out for the day. Collect your spoils before you leave the arena. Every one of these lockouts belongs to the character that earned it, so a clear on your main leaves your other characters free.",
+      "Normal dungeons can be run all day. Heroic asks patience: the final boss kill gives everyone in the run a loot lockout on that heroic dungeon for the day, and each raid keeps a loot lockout for each difficulty, daily or weekly depending on the raid. On a live realm every daily loot lockout clears together at the realm's own nightly reset hour, so a clear taken just before that hour and one taken just after fall on two different days; play offline in your browser instead and a loot lockout simply runs out a day after your own kill. A loot lockout never shuts the door. Walk back in with any group as a helper and you fight beside them and earn kill credit, but you roll on no item until your lockout clears. Help a player who can still loot the run through its final boss and you share that kill's gold too; a group made only of helpers earns nothing from the kill, and the items that drop are paced to the players who can still roll on them. Every one of these loot lockouts belongs to the character that earned it, so a clear on your main leaves your other characters free.",
 
     // Reset All Instances: start a run fresh, same difficulty or a new one. Spoiler-safe: no exact
     // cooldown or timer lengths in the prose.

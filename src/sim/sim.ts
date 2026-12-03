@@ -7362,8 +7362,9 @@ export class Sim {
     meta: PlayerMeta,
     eligible: PlayerMeta[] = [meta],
     contributors?: PlayerMeta[],
+    helperLoot?: Parameters<typeof rollLootImpl>[5],
   ): void {
-    rollLootImpl(this.ctx, mob, meta, eligible, contributors);
+    rollLootImpl(this.ctx, mob, meta, eligible, contributors, helperLoot);
   }
 
   // World-boss personal loot: an independent roll per contributor, once per day.

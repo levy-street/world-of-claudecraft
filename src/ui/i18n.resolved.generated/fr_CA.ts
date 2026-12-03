@@ -2218,7 +2218,8 @@ export const fr_CA: EnTranslations = {
       "lessThanMinute": "<1min",
       "lockedToast": "Vous êtes verrouillé sur {raid}. Déverrouillage dans {time}.",
       "heroicName": "{name} héroïque",
-      "heroicLocked": "Vous êtes verrouillé sur {name} héroïque."
+      "heroicLocked": "Vous êtes verrouillé sur {name} héroïque.",
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Mannequin d’entraînement",

@@ -549,6 +549,12 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_pumpkin_hunter',
   // Gourdlight Eve's whole-event meta (round 12): the Gourdsworn, same locked rule.
   'feat_gourdlight_eve_complete',
+  // The locked-out helper title chain (loot/locked_helper_loot.ts), same locked rule.
+  'dgn_helper_helper',
+  'dgn_helper_assistant',
+  'dgn_helper_oathkeeper',
+  'dgn_helper_lightbearer',
+  'dgn_helper_selfless',
 ] as const;
 
 // Profession lifetime mark ids (Phase 7). Prefer existing visited namespaces

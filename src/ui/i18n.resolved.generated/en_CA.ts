@@ -294,8 +294,8 @@ export const en_CA: EnTranslations = {
         "description": "Enter the Nythraxis arena directly."
       },
       "raidreset": {
-        "label": "Reset raid lockout",
-        "description": "Clear the current raid lockouts."
+        "label": "Reset raid loot lockouts",
+        "description": "Clear the current raid loot lockouts."
       },
       "bot": {
         "label": "Spawn social bot",
@@ -524,7 +524,7 @@ export const en_CA: EnTranslations = {
       "delve": "Delve",
       "delveTravel": "Enter at the delve entrance. Choose your tier at the local board; automatic matchmaking is not available.",
       "dungeonTravel": "Explore the encounters below, then choose a group or travel to the entrance.",
-      "raidTravel": "Gather your raid, review the encounters and check your lockout before entering.",
+      "raidTravel": "Gather your raid, review the encounters and check your loot lockout before entering.",
       "soloTravel": "A solo adventure. Travel to the entrance to begin.",
       "browseOnly": "Travel to entrance",
       "findGroup": "Find a group",
@@ -2210,7 +2210,7 @@ export const en_CA: EnTranslations = {
       "demoteTo": "Demote {name} to {rank}"
     },
     "raidLockout": {
-      "title": "Raid Lockouts",
+      "title": "Raid Loot Lockouts",
       "allReady": "All raids ready",
       "daysHours": "{d}d {h}h",
       "hoursMinutes": "{h}h {m}m",
@@ -2218,7 +2218,8 @@ export const en_CA: EnTranslations = {
       "lessThanMinute": "<1m",
       "lockedToast": "You are locked to {raid}. Unlocks in {time}.",
       "heroicName": "Heroic {name}",
-      "heroicLocked": "You are locked to Heroic {name}."
+      "heroicLocked": "You are locked to Heroic {name}.",
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Practice Dummy",
@@ -4347,7 +4348,7 @@ export const en_CA: EnTranslations = {
       "resetSameDifficulty": "Change dungeon difficulty before resetting these instances. Empty instances reset on their own after 5 minutes.",
       "resetLoot": "You cannot reset instances while loot remains inside.",
       "resetConfirmTitle": "Reset All Instances?",
-      "resetConfirmBody": "This abandons your empty instances so the next run starts fresh at your selected difficulty. Lockouts are not changed. Anyone still inside, or unclaimed loot, will prevent the reset.",
+      "resetConfirmBody": "This abandons your empty instances so the next run starts fresh at your selected difficulty. Loot lockouts are not changed. Anyone still inside, or unclaimed loot, will prevent the reset.",
       "resetConfirm": "Reset Instances",
       "resetCooldown": "Instances can only be reset once every 5 minutes.",
       "resetAlreadyFresh": "Your instances are already fresh. Nobody has entered them since they were last reset.",
@@ -6897,10 +6898,10 @@ export const en_CA: EnTranslations = {
       "roleHealer": "Healer",
       "roleDps": "Damage",
       "freeRoles": "Any roles welcome",
-      "lockoutDaily": "Daily lockout on the final boss",
-      "lockoutWeekly": "Weekly lockout on each boss",
-      "lockoutNone": "No lockout",
-      "lockedFor": "Locked for about {minutes} min",
+      "lockoutDaily": "Daily loot lockout on the final boss",
+      "lockoutWeekly": "Weekly loot lockout on each boss",
+      "lockoutNone": "No loot lockout",
+      "lockedFor": "Loot locked for about {minutes} min",
       "attunement": "Requires attunement: {quest}",
       "heroicMarks": "Heroic Marks: {count} per player",
       "entrance": "Entrance: {zone}",
@@ -9884,8 +9885,8 @@ export const en_CA: EnTranslations = {
       "renownDef": "The lifetime score your deeds add up to. It only ever climbs, and the realm keeps standings of it on the Leaderboard.",
       "heroicTerm": "Heroic",
       "heroicDef": "The harder version of a dungeon or the raid, tuned for geared endgame parties. Heroic bosses drop upgraded loot, and the final boss pays Heroic Marks.",
-      "lockoutTerm": "Lockout",
-      "lockoutDef": "A daily cap on the biggest repeatable rewards. Each heroic dungeon pays out one clear per day, the raid tracks normal and heroic separately, and looting a world boss starts yours. A cleared five-player run stays open to its own party; the locked raid door does not reopen until reset.",
+      "lockoutTerm": "Loot lockout",
+      "lockoutDef": "A cap on how often the biggest repeatable rewards drop for you. Each heroic dungeon gives you one looting clear per day, each raid tracks normal and heroic separately, and looting a world boss starts yours. A loot lockout never bars the door: you can still join a run as a helper and earn kill credit, rolling on no item, and you share the final boss's gold whenever someone in that kill can still loot it.",
       "restedTerm": "Rested",
       "restedDef": "Bonus experience your character banks while resting at an inn, out of combat. Your next kills earn extra experience until the pool runs dry.",
       "petBarTerm": "Pet bar",
@@ -10438,7 +10439,7 @@ export const en_CA: EnTranslations = {
       "heroicHowBody": "Choose the difficulty before your group claims the instance: type /dungeon heroic, or pick Set Dungeon Difficulty on your own portrait menu. On your own you set it yourself; in a group only the leader can, and the choice covers everyone and locks in at the door, so a run stays what it was claimed as.",
       "heroicRewardsTitle": "Heroic Marks and upgraded spoils",
       "heroicRewardsBody": "Heroic bosses drop the loot you know, upgraded and tagged Heroic on the tooltip, and the final boss of each run adds epics found nowhere else. That last kill also leaves Heroic Marks for every participant: a currency spent with Quartermaster Vex in Highwatch, whose counter is a shelf of rings and pendants that nothing but proof of the heroic depths will buy.",
-      "heroicLockoutBody": "Normal dungeons can be run all day. Heroic asks patience: the final boss kill locks everyone in the run to one heroic clear of that dungeon per day, and the raid keeps a daily lockout for each difficulty. On a live realm every daily lockout clears together at the realm's own nightly reset hour, so a clear taken just before that hour and one taken just after fall on two different days; play offline in your browser instead and a lockout simply runs out a day after your own kill. A cleared five-player run stays open to its own party for corpse runs and loot, so nobody is locked away from what they earned there. The raid is stricter: once its kill locks you the door stays shut until the reset, and the only way back through it is a corpse run by someone who fell in the very run that locked them, so a living raider who walks out has walked out for the day. Collect your spoils before you leave the arena. Every one of these lockouts belongs to the character that earned it, so a clear on your main leaves your other characters free.",
+      "heroicLockoutBody": "Normal dungeons can be run all day. Heroic asks patience: the final boss kill gives everyone in the run a loot lockout on that heroic dungeon for the day, and each raid keeps a loot lockout for each difficulty, daily or weekly depending on the raid. On a live realm every daily loot lockout clears together at the realm's own nightly reset hour, so a clear taken just before that hour and one taken just after fall on two different days; play offline in your browser instead and a loot lockout simply runs out a day after your own kill. A loot lockout never shuts the door. Walk back in with any group as a helper and you fight beside them and earn kill credit, but you roll on no item until your lockout clears. Help a player who can still loot the run through its final boss and you share that kill's gold too; a group made only of helpers earns nothing from the kill, and the items that drop are paced to the players who can still roll on them. Every one of these loot lockouts belongs to the character that earned it, so a clear on your main leaves your other characters free.",
       "resetTitle": "Resetting your instances",
       "resetBody": "Empty claimed runs linger for a while before clearing on their own. The party leader can let them go at once instead: choose Reset All Instances on their own portrait menu, or type /dungeon reset, and the next run starts fresh at your current difficulty. Switching difficulty does the same for runs on the old difficulty. A reset works only while nobody, living or fallen, remains inside, and only once every corpse in there has been looted clean. It never shortens a lockout: a locked heroic or raid stays locked until its reset, and a short cooldown separates one reset from the next. Arrive at the door on the wrong difficulty and the game says so before the run starts. The raid resets the same way, its own lockout and corpse-return rules still standing on top, and a raid switching tier skips the cooldown: a raid that picked the wrong tier, or bounced off Heroic, can switch back at once, since its own lockout is what limits repeat runs.",
       "templeLoreTitle": "The Drowned Temple, a little deeper",
@@ -15410,7 +15411,7 @@ export const en_CA: EnTranslations = {
     "takeOver": "Take Over",
     "inWorldHint": "Already in world. Log out elsewhere, or take over.",
     "currentLocation": "Current location: {zone}",
-    "lockouts": "Lockouts ({count})",
+    "lockouts": "Loot lockouts ({count})",
     "lockoutRaids": "Raids",
     "lockoutDungeons": "Dungeons",
     "lockoutWorldBosses": "World bosses",

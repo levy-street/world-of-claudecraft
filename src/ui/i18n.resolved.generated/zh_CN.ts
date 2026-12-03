@@ -2218,7 +2218,8 @@ export const zh_CN: EnTranslations = {
       "lessThanMinute": "<1分",
       "lockedToast": "你已锁定到{raid}。{time}后解锁。",
       "heroicName": "英雄难度：{name}",
-      "heroicLocked": "你已被锁定至英雄难度的{name}。"
+      "heroicLocked": "你已被锁定至英雄难度的{name}。",
+      "helperEntry": "你已拥有本次副本的战利品锁定：你可以协助队伍并分得金币，但不能参与物品掷骰。"
     },
     "practiceDps": {
       "title": "训练假人",
