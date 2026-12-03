@@ -17,10 +17,13 @@ import {
 } from '../sim/content/talents';
 import { ABILITIES } from '../sim/data';
 import type { PlayerClass } from '../sim/types';
+import { type BuildGearWorld, buildPresetTooltipHtml } from './build_preset_tooltip';
 import { SPEC_CARD_INFO } from './class_details_data';
 import { markDialogRoot } from './dialog_root';
 import { classDisplayName, tEntity } from './entity_i18n';
 import { esc } from './esc';
+import { buildNameTaken } from './hud/action_bar/build_slot_core';
+import { writeHotbarDragData } from './hud/action_bar/hotbar';
 import { formatNumber, type TranslationKey, t } from './i18n';
 import { iconDataUrl } from './icons';
 import type { PainterHostPresentation } from './painter_host';
@@ -72,6 +75,15 @@ export interface TalentsWindowDeps extends PainterHostPresentation {
   ): void;
   switchLoadout(index: number, bar: (string | null)[], alloc: TalentAllocation): void;
   deleteLoadout(index: number): void;
+  /** Rename a saved build in place (server re-validated). */
+  renameLoadout(index: number, name: string): void;
+  /** Repoint the action bar's build slots from the old name to the new one. */
+  renameBuildSlots(from: string, to: string): void;
+  /** The worn and carried gear a build's hover card checks its saved set against. */
+  gearWorld(): BuildGearWorld;
+  /** A build row dragged toward the action bar (the spellbook's drag seam). */
+  setDragAction(action: { type: 'build'; id: string } | null): void;
+  clearActionDropTargets(): void;
   // Shared HUD chrome components.
   inputDialog(opts: {
     title: string;
@@ -118,6 +130,8 @@ function specIconHtml(ref: TalentSpecIconRef): string {
 
 export class TalentsWindow {
   private tab: 'spec' | 'rows' = 'spec';
+  /** The saved build whose row is an inline name field, or -1. */
+  private renamingIndex = -1;
   private returnFocus: HTMLElement | null = null;
   // The document-level dismiss handler while the loadout menu is open (cleared
   // on close, and on repaint because a re-render wipes the menu's DOM).
@@ -466,6 +480,7 @@ export class TalentsWindow {
   }
 
   private closeLoadoutMenu(root: HTMLElement): void {
+    this.renamingIndex = -1;
     root.querySelector('.tal-loadout-menu')?.remove();
     root.querySelector('[data-act="loadout-menu"]')?.setAttribute('aria-expanded', 'false');
     if (this.dismissLoadoutMenu) {
@@ -527,17 +542,43 @@ export class TalentsWindow {
       return button;
     };
 
-    // Saved builds: pick applies (server re-validated), the X deletes.
+    // Saved builds: pick applies (server re-validated), the save arrow updates the
+    // build with what the player has now, the pencil renames in place, the X deletes. A pick also drags onto the action bar as a build slot, and a
+    // build saved with its gear wears a green rim and a "Gear" tag.
     if (loadouts.length === 0) {
       const none = document.createElement('div');
       none.className = 'tal-lo-empty';
       none.textContent = t('game.talents.noBuilds');
       menu.appendChild(none);
     }
+    // Rebuild the menu in place. Closing resets rename mode, so the row to rename
+    // (or -1 for none) is set between the close and the rebuild.
+    const reopen = (renaming = -1): void => {
+      this.closeLoadoutMenu(root);
+      this.renamingIndex = renaming;
+      this.openLoadoutMenu(root, btn, view);
+    };
+    const squareButton = (
+      cls: string,
+      icon: 'close' | 'check' | 'pencil' | 'download',
+      label: string,
+    ) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `${cls} ui-x-btn`;
+      button.setAttribute('aria-label', label);
+      button.innerHTML = svgIcon(icon);
+      return button;
+    };
     loadouts.forEach((loadout, index) => {
       const row = document.createElement('div');
-      row.className = `tal-lo-row${index === activeIndex ? ' active' : ''}`;
-      const pick = item(loadout.name, {
+      row.className = `tal-lo-row${index === activeIndex ? ' active' : ''}${loadout.gear ? ' gear' : ''}`;
+      if (index === this.renamingIndex) {
+        row.append(...this.renameRow(loadout.name, index, squareButton, reopen));
+        menu.appendChild(row);
+        return;
+      }
+      const pick = item('', {
         cls: 'tal-lo-pick',
         onPick: () => {
           this.closeLoadoutMenu(root);
@@ -545,13 +586,64 @@ export class TalentsWindow {
           this.refreshFromAuthority();
         },
       });
+      const name = document.createElement('span');
+      name.className = 'tal-lo-pick-name';
+      name.textContent = loadout.name;
+      pick.appendChild(name);
+      if (loadout.gear) {
+        const tag = document.createElement('span');
+        tag.className = 'tal-lo-gear-tag';
+        tag.textContent = t('hudChrome.talents.gearTag');
+        pick.appendChild(tag);
+      }
       pick.setAttribute('role', 'menuitemradio');
       pick.setAttribute('aria-checked', String(index === activeIndex));
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'tal-lo-del ui-x-btn';
-      del.setAttribute('aria-label', `${t('game.talents.deleteBuild')}: ${loadout.name}`);
-      del.innerHTML = svgIcon('close');
+      this.wireBuildDrag(pick, loadout.name);
+      this.deps.attachTooltip(pick, () =>
+        buildPresetTooltipHtml(
+          loadout,
+          cls,
+          this.deps.gearWorld(),
+          t('hudChrome.talents.menuHint'),
+        ),
+      );
+      // Update: save over this build with what the player has now (talents, bar,
+      // and for a build saved with its gear, the gear worn right now), behind a
+      // confirm since it discards what the build held.
+      const upd = squareButton(
+        'tal-lo-ren tal-lo-upd',
+        'download',
+        `${t('hudChrome.talents.update')}: ${loadout.name}`,
+      );
+      upd.disabled = !view.valid;
+      upd.addEventListener('click', (event) => {
+        event.stopPropagation();
+        this.closeLoadoutMenu(root);
+        this.deps.confirmDialog(
+          t('hudChrome.talents.updateTitle', { name: loadout.name }),
+          t(loadout.gear ? 'hudChrome.talents.updateBodyGear' : 'hudChrome.talents.updateBody', {
+            name: loadout.name,
+          }),
+          t('hudChrome.talents.update'),
+          t('game.talents.cancel'),
+          () => saveCurrent(loadout.name, loadout.gear !== undefined),
+        );
+      });
+      const ren = squareButton(
+        'tal-lo-ren',
+        'pencil',
+        `${t('hudChrome.talents.rename')}: ${loadout.name}`,
+      );
+      ren.addEventListener('click', (event) => {
+        event.stopPropagation();
+        this.deps.hideTooltip();
+        reopen(index);
+      });
+      const del = squareButton(
+        'tal-lo-del',
+        'close',
+        `${t('game.talents.deleteBuild')}: ${loadout.name}`,
+      );
       del.addEventListener('click', (event) => {
         event.stopPropagation();
         this.closeLoadoutMenu(root);
@@ -566,7 +658,7 @@ export class TalentsWindow {
           },
         );
       });
-      row.append(pick, del);
+      row.append(pick, upd, ren, del);
       menu.appendChild(row);
     });
 
@@ -663,7 +755,11 @@ export class TalentsWindow {
 
     btn.parentElement?.appendChild(menu);
     btn.setAttribute('aria-expanded', 'true');
-    (menu.querySelector('.tal-lo-item, .tal-lo-pick') as HTMLElement | null)?.focus();
+    const field = menu.querySelector<HTMLInputElement>('.tal-lo-rename-input');
+    if (field) {
+      field.focus();
+      field.select();
+    } else (menu.querySelector('.tal-lo-item, .tal-lo-pick') as HTMLElement | null)?.focus();
     menu.addEventListener('keydown', (event) => {
       if ((event as KeyboardEvent).key === 'Escape') {
         event.stopPropagation();
@@ -678,6 +774,89 @@ export class TalentsWindow {
       if (!menu.contains(target) && !btn.contains(target)) this.closeLoadoutMenu(root);
     };
     document.addEventListener('pointerdown', this.dismissLoadoutMenu, true);
+  }
+
+  /** The rename row: the name field, then save (check) and cancel (X). Enter saves
+   *  and Escape cancels without closing the menu. A name another build already uses
+   *  is refused here with the reason, since the server refuses it silently. */
+  private renameRow(
+    current: string,
+    index: number,
+    squareButton: (
+      cls: string,
+      icon: 'close' | 'check' | 'pencil' | 'download',
+      label: string,
+    ) => HTMLButtonElement,
+    reopen: () => void,
+  ): HTMLElement[] {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'tal-lo-rename-input ui-input';
+    input.maxLength = 24;
+    input.value = current;
+    input.setAttribute('aria-label', t('hudChrome.talents.rename'));
+    const save = squareButton('tal-lo-ren', 'check', t('game.talents.save'));
+    const cancel = squareButton('tal-lo-del', 'close', t('game.talents.cancel'));
+    const commit = (): void => {
+      const clean = input.value.trim();
+      if (!clean || clean === current) {
+        reopen();
+        return;
+      }
+      if (buildNameTaken(this.deps.loadouts(), index, clean)) {
+        this.deps.showError(t('hudChrome.talents.nameTaken', { name: clean }));
+        input.focus();
+        return;
+      }
+      this.deps.renameLoadout(index, clean);
+      this.deps.renameBuildSlots(current, clean);
+      reopen();
+      this.refreshFromAuthority();
+    };
+    save.addEventListener('click', (event) => {
+      event.stopPropagation();
+      commit();
+    });
+    cancel.addEventListener('click', (event) => {
+      event.stopPropagation();
+      reopen();
+    });
+    input.addEventListener('keydown', (event) => {
+      event.stopPropagation();
+      if (event.key === 'Enter') commit();
+      else if (event.key === 'Escape') reopen();
+    });
+    return [input, save, cancel];
+  }
+
+  /** A saved-build row drags onto the action bar the way a spellbook row does. */
+  private wireBuildDrag(pick: HTMLButtonElement, name: string): void {
+    pick.draggable = true;
+    pick.addEventListener('dragstart', (event) => {
+      const action = { type: 'build' as const, id: name };
+      this.deps.setDragAction(action);
+      writeHotbarDragData(event.dataTransfer, action);
+      if (event.dataTransfer) event.dataTransfer.effectAllowed = 'copy';
+      this.deps.hideTooltip();
+    });
+    pick.addEventListener('dragend', () => {
+      this.deps.setDragAction(null);
+      this.deps.clearActionDropTargets();
+    });
+  }
+
+  /** The hover card for an action-bar build slot naming `name`. */
+  buildSlotTooltip(name: string): string {
+    const loadout = this.deps.loadouts().find((saved) => saved.name === name);
+    if (!loadout) {
+      return `<div class="tt-title">${esc(name)}</div><div class="tt-sub">${esc(t('hudChrome.talents.slotGone'))}</div>`;
+    }
+    return buildPresetTooltipHtml(
+      loadout,
+      this.deps.playerClass(),
+      this.deps.gearWorld(),
+      t('hudChrome.talents.slotSwitch'),
+    );
   }
 
   private fitBodyToWindow(root: HTMLElement, body: HTMLElement): void {

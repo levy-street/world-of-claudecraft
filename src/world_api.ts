@@ -666,6 +666,7 @@ export const COMMAND_NAMES = [
   'saveLoadout',
   'switchLoadout',
   'deleteLoadout',
+  'renameLoadout',
   'market_search',
   'market_sell_price_check',
   'market_list',
@@ -1175,6 +1176,7 @@ export const COMMAND_FACETS = {
   saveLoadout: 'IWorldTalents',
   switchLoadout: 'IWorldTalents',
   deleteLoadout: 'IWorldTalents',
+  renameLoadout: 'IWorldTalents',
   // IWorldCosmetics: skin + mech-chroma equips (snake_case wire strings, by design).
   change_skin: 'IWorldCosmetics',
   claim_event_skin: 'IWorldCosmetics',

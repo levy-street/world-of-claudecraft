@@ -3778,7 +3778,21 @@ export const vi_VN: EnTranslations = {
       "gearRestored": "Đã khôi phục {n} món trang bị từ cấu hình này.",
       "gearNotHeld": "Bạn không còn giữ {n} món trang bị đã lưu của cấu hình này nữa.",
       "gearCopyGone": "{n} món đã lưu không phải là bản mà cấu hình này đã ghim.",
-      "gearTakenByOtherSlot": "{n} món đã lưu cần một bản khác mà bạn không có."
+      "gearTakenByOtherSlot": "{n} món đã lưu cần một bản khác mà bạn không có.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "Mẹo: gõ /join world hoặc /join lfg để trò chuyện với người chơi khắp thế giới."

@@ -3778,7 +3778,21 @@ export const ko_KR: EnTranslations = {
       "gearRestored": "이 빌드에서 장비 {n}개를 복원했습니다.",
       "gearNotHeld": "이 빌드가 저장한 장비 {n}개를 더 이상 보유하고 있지 않습니다.",
       "gearCopyGone": "장비 {n}개는 이 빌드가 지정한 사본이 아닙니다.",
-      "gearTakenByOtherSlot": "장비 {n}개는 보유하지 않은 다른 사본이 필요합니다."
+      "gearTakenByOtherSlot": "장비 {n}개는 보유하지 않은 다른 사본이 필요합니다.",
+      "rename": "이름 변경",
+      "nameTaken": "이미 “{name}” 이름의 빌드가 있습니다.",
+      "gearTag": "장비",
+      "gearSaved": "장비 저장됨",
+      "gearMissing": "가방에 없음",
+      "gearOtherCopy": "다른 사본",
+      "gearNeedsSecondCopy": "두 번째 사본 필요",
+      "menuHint": "클릭하여 불러오고, 액션 바로 끌어다 놓으세요.",
+      "update": "업데이트",
+      "updateTitle": "“{name}”을(를) 업데이트할까요?",
+      "updateBodyGear": "“{name}”에 저장된 특성, 액션 바, 장비를 현재 특성, 액션 바, 착용 중인 장비로 교체합니다.",
+      "updateBody": "“{name}”에 저장된 특성과 액션 바를 현재 것으로 교체합니다.",
+      "slotSwitch": "이 빌드로 전환합니다.",
+      "slotGone": "이 저장된 빌드는 더 이상 없습니다."
     },
     "tips": {
       "joinChannels": "팁: /join world 또는 /join lfg를 입력하면 월드 전역의 플레이어와 대화할 수 있습니다."

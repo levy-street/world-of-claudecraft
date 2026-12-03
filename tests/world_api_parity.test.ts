@@ -556,6 +556,7 @@ export const IWORLD_MEMBERS = [
   { name: 'saveLoadout', kind: 'method' },
   { name: 'switchLoadout', kind: 'method' },
   { name: 'deleteLoadout', kind: 'method' },
+  { name: 'renameLoadout', kind: 'method' },
   // --- rideable ground mounts (IWorldMounts) ---
   { name: 'ownedMounts', kind: 'method' }, // read-returning
   { name: 'ridingTrainingTier', kind: 'method' },
@@ -1384,6 +1385,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'reliquaryRarity',
       'reliquaryRecent',
       'renameBuddy',
+      'renameLoadout',
       'renamePet',
       'renown',
       'reportTelemetry',
@@ -1898,6 +1900,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'reliquaryPageCompletion',
       'reliquaryRarity',
       'renameBuddy',
+      'renameLoadout',
       'renamePet',
       'reportTelemetry',
       'requestAccountBanks',
@@ -2301,6 +2304,7 @@ const FACET_TALENTS = [
   'saveLoadout',
   'switchLoadout',
   'deleteLoadout',
+  'renameLoadout',
 ] as const satisfies readonly (keyof IWorldTalents)[];
 type _ExhaustTalents = AssertNever<Exclude<keyof IWorldTalents, (typeof FACET_TALENTS)[number]>>;
 

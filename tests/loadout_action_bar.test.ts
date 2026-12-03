@@ -98,7 +98,7 @@ describe('build save round trip through the action bar controller', () => {
       for (const id of granted(specs[1])) expect(abilityIds(), `${id} on spec B`).toContain(id);
       expect(sim.saveLoadout('B', abilityIds(), sim.talents)).toBe(1);
 
-      // Switch back to A the way Hud.requestLoadoutSwitch + applyLoadoutBar do.
+      // Switch back to A the way LoadoutSwitch.request + applyLoadoutBar do.
       expect(sim.switchLoadout(0)).toBe(true);
       controller.applyLoadout(sim.loadouts[0].bar, sim.loadouts[0].alloc);
       controller.saveActions();

@@ -3778,7 +3778,21 @@ export const zh_CN: EnTranslations = {
       "gearRestored": "已从此配置恢复 {n} 件装备。",
       "gearNotHeld": "你已不再拥有该配置保存的 {n} 件装备。",
       "gearCopyGone": "有 {n} 件装备不是该配置锁定的那一件。",
-      "gearTakenByOtherSlot": "有 {n} 件装备需要你没有的另一件副本。"
+      "gearTakenByOtherSlot": "有 {n} 件装备需要你没有的另一件副本。",
+      "rename": "重命名",
+      "nameTaken": "已有名为“{name}”的配置。",
+      "gearTag": "装备",
+      "gearSaved": "已保存装备",
+      "gearMissing": "不在背包中",
+      "gearOtherCopy": "不是同一件",
+      "gearNeedsSecondCopy": "需要第二件",
+      "menuHint": "点击加载，拖到动作条上。",
+      "update": "更新",
+      "updateTitle": "更新“{name}”？",
+      "updateBodyGear": "这会用你当前的天赋、动作条和身上的装备替换“{name}”中保存的天赋、动作条和装备。",
+      "updateBody": "这会用你当前的天赋和动作条替换“{name}”中保存的天赋和动作条。",
+      "slotSwitch": "切换到此配置。",
+      "slotGone": "此已保存的配置已不存在。"
     },
     "tips": {
       "joinChannels": "提示：输入 /join world 或 /join lfg，与全服玩家聊天。"

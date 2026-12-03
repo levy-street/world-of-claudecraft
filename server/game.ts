@@ -7327,29 +7327,14 @@ export class GameServer {
         break;
       }
       case 'saveLoadout': {
-        const hasAlloc = Object.hasOwn(msg, 'alloc');
         // Strict === true, never a truthy coerce: an absent or malformed field must
         // read as "do not capture", so a crafted frame cannot opt a player in.
         const captureGear = msg.captureGear === true;
-        if (hasAlloc) {
-          const alloc = parseTalentAllocation(msg.alloc);
-          if (typeof msg.name === 'string' && alloc) {
-            sim.saveLoadout(
-              msg.name,
-              Array.isArray(msg.bar) ? msg.bar : [],
-              pid,
-              alloc,
-              captureGear,
-            );
-          }
-        } else if (typeof msg.name === 'string') {
-          sim.saveLoadout(
-            msg.name,
-            Array.isArray(msg.bar) ? msg.bar : [],
-            pid,
-            undefined,
-            captureGear,
-          );
+        // An absent alloc saves the live build; a present but malformed one (null
+        // from the parser) refuses the save outright.
+        const alloc = Object.hasOwn(msg, 'alloc') ? parseTalentAllocation(msg.alloc) : undefined;
+        if (typeof msg.name === 'string' && alloc !== null) {
+          sim.saveLoadout(msg.name, Array.isArray(msg.bar) ? msg.bar : [], pid, alloc, captureGear);
         }
         break;
       }
@@ -7358,9 +7343,12 @@ export class GameServer {
         if (index !== null) sim.switchLoadout(index, pid);
         break;
       }
-      case 'deleteLoadout': {
+      case 'deleteLoadout':
+      case 'renameLoadout': {
         const index = parseTalentLoadoutIndex(msg.index);
-        if (index !== null) sim.deleteLoadout(index, pid);
+        if (index === null) break;
+        if (command === 'deleteLoadout') sim.deleteLoadout(index, pid);
+        else if (typeof msg.name === 'string') sim.renameLoadout(index, msg.name, pid);
         break;
       }
       // World Market (the Merchant's auction house). The command bodies live

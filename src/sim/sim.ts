@@ -649,8 +649,9 @@ import {
 import {
   applyTalentAllocation,
   deleteTalentLoadout,
+  renameTalentLoadout,
   respecTalents,
-  saveTalentLoadout,
+  saveTalentLoadoutFromArgs,
   selectTalentRow as selectTalentRowImpl,
   setTalentSpec,
   spendTalentPoint,
@@ -5880,25 +5881,24 @@ export class Sim {
     allocOrCapture?: TalentAllocation | boolean,
     captureMaybe = false,
   ): number {
-    // BOTH overloaded positions, because the two caller families disagree on every
-    // slot after `bar`. An IWorld caller passes (alloc?, captureGear?); a
-    // sim/server/RL caller passes (pid, alloc?, captureGear?). So position 3 is
-    // pid-or-alloc and position 4 is alloc-or-captureGear, and all four live call
-    // shapes resolve unambiguously because the types are disjoint.
-    const alloc =
-      typeof pidOrAlloc === 'object'
-        ? pidOrAlloc
-        : typeof allocOrCapture === 'object'
-          ? allocOrCapture
-          : undefined;
-    const captureGear = typeof allocOrCapture === 'boolean' ? allocOrCapture : captureMaybe;
-    const idx = saveTalentLoadout(this.ctx, name, bar, pidOrAlloc, alloc, captureGear);
-    // A successful save applies the staged allocation (the UI's Save flow always
-    // passes it), so mark the talent deeds like the sibling wrappers; -1 is a
-    // rejected save. saveTalentLoadout derives its pid the same way.
-    const pid = typeof pidOrAlloc === 'number' ? pidOrAlloc : undefined;
-    this.markTalentDeeds(idx >= 0, pid);
-    return idx;
+    // Overload resolution lives with the op (saveTalentLoadoutFromArgs). A
+    // successful save applies the staged allocation, so mark the talent deeds like
+    // the sibling wrappers; -1 is a rejected save.
+    const saved = saveTalentLoadoutFromArgs(
+      this.ctx,
+      name,
+      bar,
+      pidOrAlloc,
+      allocOrCapture,
+      captureMaybe,
+    );
+    this.markTalentDeeds(saved.index >= 0, saved.pid);
+    return saved.index;
+  }
+
+  // Rename a saved loadout in place (applies nothing, so no deeds to mark).
+  renameLoadout(index: number, name: string, pid?: number): boolean {
+    return renameTalentLoadout(this.ctx, index, name, pid);
   }
 
   // Apply a saved loadout's talents (out of combat). The action bar is restored

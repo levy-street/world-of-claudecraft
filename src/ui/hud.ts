@@ -422,9 +422,11 @@ import {
   type FreedAttackSlotAbility,
   freedAttackSlotDisplayAbility,
   type HotbarAction,
+  hotbarBuildName,
   hotbarPetCommand,
   isAbilityActionBarEligible,
   placeAbilityOnSlot,
+  placeBuildOnSlot,
   placeItemOnSlot,
   placePetOnSlot,
   swapHotbarSlots,
@@ -722,6 +724,7 @@ import { bindActionDisplayName } from './keybind_action_names_core';
 import { knownItemDef, ownEntry } from './known_item';
 import { LeaderboardWindow } from './leaderboard_window';
 import { ReannounceMarker } from './live_region_reannounce';
+import { LoadoutSwitch } from './loadout_switch';
 import { chatBubbleKind, isCombatFlavorLog, logEventCue } from './log_event_route';
 import { craftedLineBody, lootQualityReceiptBody } from './loot_quality_receipt';
 import { lootQualityAriaName } from './loot_quality_view';
@@ -5172,8 +5175,15 @@ export class Hud {
     currentBar: () => this.hotbarActions.map((a) => (a && a.type === 'ability' ? a.id : null)),
     saveLoadout: (name, bar, alloc, captureGear) =>
       this.sim.saveLoadout(name, bar, alloc, captureGear),
-    switchLoadout: (i, bar, alloc) => this.requestLoadoutSwitch(i, bar, alloc),
+    switchLoadout: (i, bar, alloc) => this.loadoutSwitch.request(i, bar, alloc),
     deleteLoadout: (i) => this.sim.deleteLoadout(i),
+    renameLoadout: (i, name) => this.sim.renameLoadout(i, name),
+    renameBuildSlots: (from, to) => this.actionBarController.renameBuild(from, to),
+    gearWorld: () => this.sim,
+    setDragAction: (action) => {
+      this.dragAction = action ? { action, sourceIndex: null } : null;
+    },
+    clearActionDropTargets: () => this.clearActionDropTargets(),
     inputDialog: (opts) => this.inputDialog(opts),
     confirmDialog: (title, body, okText, cancelText, onOk) =>
       this.confirmDialog(title, body, okText, cancelText, onOk),
@@ -7415,6 +7425,8 @@ export class Hud {
       // The same IWorld routing the Ctrl+1..5 pet binds run.
       runPetCommand(this.sim, action.id);
       this.flashActionSlot(barSlot);
+    } else if (action?.type === 'build') {
+      if (this.loadoutSwitch.requestNamed(action.id)) this.flashActionSlot(barSlot);
     }
   }
 
@@ -7590,6 +7602,8 @@ export class Hud {
             const text = petSlotText(petAction.id);
             return `<div class="tt-title">${esc(t(text.title))}</div><div class="tt-desc">${esc(t(text.desc))}</div>${clearHint}`;
           }
+          if (petAction?.type === 'build')
+            return this.talentsWindow.buildSlotTooltip(petAction.id) + clearHint;
           return `<div class="tt-sub">${esc(t('abilityUi.actionBar.emptySlot'))}<br>${esc(t('abilityUi.actionBar.clearHint'))}</div>`;
         },
         () =>
@@ -7667,6 +7681,8 @@ export class Hud {
             this.hotbarActions = placeItemOnSlot(this.hotbarActions, action.id, slot - 1);
           } else if (action.type === 'pet') {
             this.hotbarActions = placePetOnSlot(this.hotbarActions, action.id, slot - 1);
+          } else if (action.type === 'build') {
+            this.hotbarActions = placeBuildOnSlot(this.hotbarActions, action.id, slot - 1);
           }
           if (dragged.sourceAttackSlot) {
             this.attackSlotAction = null;
@@ -7810,6 +7826,7 @@ export class Hud {
                 : (this.abilityForSlot(i) ?? (i === 0 ? this.freedAttackSlotAbility() : null)),
             item: () => this.itemForSlot(i),
             petCommand: () => hotbarPetCommand(this.actionForSlot(i)),
+            buildName: () => hotbarBuildName(this.actionForSlot(i)),
             keybindLabel: () => keyCapLabel(this.keybinds.primaryLabel(slotKey)),
           };
         }),
@@ -8516,7 +8533,7 @@ export class Hud {
     if (slowHud) this.updateInstanceDifficultyBadge();
     if (slowHud) this.dailyRewardsLauncher.refresh();
     this.maybeRestoreActionBarLayout();
-    this.resolvePendingLoadoutBar();
+    this.loadoutSwitch.resolvePending();
     this.syncActiveHotbarForm();
     this.syncSlotMap(); // picks up newly learned abilities mid-session
     this.focusTargets.update(now, targetFrameNonSelfIntervalMs(fxTier));
@@ -9046,6 +9063,8 @@ export class Hud {
       this.actionBarWorldInput = actionBarWorld;
     }
     actionBarWorld.pet = this.renderPetBar(pet);
+    actionBarWorld.loadouts = sim.loadouts;
+    actionBarWorld.activeLoadout = sim.activeLoadout;
     this.cooldownManager.paint(actionBarWorld);
     this.shardpikeBar.paint(p.dead);
     this.renderStanceBar();
@@ -16613,45 +16632,13 @@ export class Hud {
     this.saveSlotMap();
   }
 
-  private pendingLoadoutBar: {
-    index: number;
-    bar: (string | null)[];
-    alloc: TalentAllocation;
-    requestedAt: number;
-  } | null = null;
-
-  /** Apply a saved bar only after the authoritative world confirms the loadout.
-   *  Offline Sim confirms synchronously; ClientWorld waits for its snapshot. */
-  private requestLoadoutSwitch(
-    index: number,
-    bar: (string | null)[],
-    alloc: TalentAllocation,
-  ): void {
-    this.sim.switchLoadout(index);
-    if (this.sim.activeLoadout === index) {
-      this.pendingLoadoutBar = null;
-      this.applyLoadoutBar(bar, alloc);
-      return;
-    }
-    this.pendingLoadoutBar = {
-      index,
-      bar: [...bar],
-      alloc: { spec: alloc.spec, rows: { ...alloc.rows } },
-      requestedAt: performance.now(),
-    };
-  }
-
-  private resolvePendingLoadoutBar(): void {
-    const pending = this.pendingLoadoutBar;
-    if (!pending) return;
-    if (this.sim.activeLoadout === pending.index) {
-      this.pendingLoadoutBar = null;
-      this.applyLoadoutBar(pending.bar, pending.alloc);
-      return;
-    }
-    // A rejected command must never mutate the bar or wait forever.
-    if (performance.now() - pending.requestedAt > 5000) this.pendingLoadoutBar = null;
-  }
+  /** Apply a saved bar only after the authoritative world confirms the loadout
+   *  (loadout_switch.ts): the talents menu switches by index, a build slot by name. */
+  private readonly loadoutSwitch = new LoadoutSwitch({
+    world: () => this.sim,
+    applyBar: (bar, alloc) => this.applyLoadoutBar(bar, alloc),
+    now: () => performance.now(),
+  });
 
   // -------------------------------------------------------------------------
   // Quest log window

@@ -86,6 +86,7 @@ const SECONDARY_CONTROLS: UiIconName[] = [
   'music',
   'nameplates',
   'next',
+  'pencil',
   'prev',
   'skull',
   'sort',

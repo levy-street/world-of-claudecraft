@@ -3778,7 +3778,21 @@ export const nl_NL: EnTranslations = {
       "gearRestored": "{n} uitrustingsstukken van deze build hersteld.",
       "gearNotHeld": "Je hebt {n} van de opgeslagen stukken van deze build niet meer.",
       "gearCopyGone": "{n} opgeslagen stukken waren niet de kopie die deze build had vastgezet.",
-      "gearTakenByOtherSlot": "{n} opgeslagen stukken hebben een andere kopie nodig die je niet hebt."
+      "gearTakenByOtherSlot": "{n} opgeslagen stukken hebben een andere kopie nodig die je niet hebt.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "Tip: typ /join world of /join lfg om te chatten met spelers over de hele wereld."

@@ -38,7 +38,12 @@ import {
   ATTACK_ICON_KEY,
   createActionBarView,
 } from './action_bar_view';
-import { type HotbarAction, handleMobileAttackTap, hotbarPetCommand } from './hotbar';
+import {
+  type HotbarAction,
+  handleMobileAttackTap,
+  hotbarBuildName,
+  hotbarPetCommand,
+} from './hotbar';
 import { MOBILE_ACTION_BUTTONS } from './mobile_action_page_view';
 import { MobileActionRingPainter } from './mobile_action_ring_painter';
 import type { RadialDirection, RadialPlacement } from './radial_action_core';
@@ -238,6 +243,7 @@ export function buildMobileActionRing(deps: MobileActionRingDeps): MobileActionR
           ability: () => deps.abilityForSlot(deps.sourceSlot(i, 'center')),
           item: () => deps.itemForSlot(deps.sourceSlot(i, 'center')),
           petCommand: () => hotbarPetCommand(deps.actionForSlot(deps.sourceSlot(i, 'center'))),
+          buildName: () => hotbarBuildName(deps.actionForSlot(deps.sourceSlot(i, 'center'))),
           keybindLabel: () => '',
           ownsAimSlot: () => deps.aimOwnsButton(i),
         })),
@@ -353,6 +359,10 @@ function buildRadialPetals(
         petCommand: () => {
           const slot = petalSlot(deps, gesture, direction);
           return slot === null ? null : hotbarPetCommand(deps.actionForSlot(slot));
+        },
+        buildName: () => {
+          const slot = petalSlot(deps, gesture, direction);
+          return slot === null ? null : hotbarBuildName(deps.actionForSlot(slot));
         },
         keybindLabel: () => '',
       })),

@@ -3778,7 +3778,21 @@ export const sv_SE: EnTranslations = {
       "gearRestored": "Återställde {n} utrustningsdelar från detta bygge.",
       "gearNotHeld": "Du har inte längre {n} av detta bygges sparade delar.",
       "gearCopyGone": "{n} sparade delar var inte den kopia detta bygge fäste.",
-      "gearTakenByOtherSlot": "{n} sparade delar behöver en annan kopia du inte har."
+      "gearTakenByOtherSlot": "{n} sparade delar behöver en annan kopia du inte har.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "Tips: skriv /join world eller /join lfg för att chatta med spelare över hela världen."

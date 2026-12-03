@@ -6,13 +6,16 @@ import {
 import { abilitiesKnownAt } from '../../../sim/data';
 import type { AbilityDef, PlayerClass } from '../../../sim/types';
 import type { PetCommand } from '../../../world_api/pet';
+import { isBuildSlotName } from './build_slot_core';
 import { isPetSlotCommand } from './pet_slot_core';
 
-// A 'pet' slot runs one of the pet-bar commands (pet_slot_core.ts).
+// A 'pet' slot runs one of the pet-bar commands (pet_slot_core.ts). A 'build' slot
+// loads the saved build its id names (build_slot_core.ts).
 export type HotbarAction =
   | { type: 'ability'; id: string }
   | { type: 'item'; id: string }
   | { type: 'pet'; id: PetCommand }
+  | { type: 'build'; id: string }
   | null;
 
 export interface HotbarStorage {
@@ -112,6 +115,8 @@ export function parseHotbarAction(
     return { type: 'ability', id: action.id };
   if (action.type === 'item' && itemExists(action.id)) return { type: 'item', id: action.id };
   if (action.type === 'pet' && isPetSlotCommand(action.id)) return { type: 'pet', id: action.id };
+  if (action.type === 'build' && isBuildSlotName(action.id))
+    return { type: 'build', id: action.id };
   return null;
 }
 
@@ -310,6 +315,24 @@ export function placePetOnSlot(
   return next;
 }
 
+/** The saved-build name a slot holds, or null: every action-bar view's buildName(). */
+export function hotbarBuildName(action: HotbarAction): string | null {
+  return action?.type === 'build' ? action.id : null;
+}
+
+// A build copies onto the slot like a pet command: the loadout menu keeps its row,
+// and the same build may sit on more than one slot.
+export function placeBuildOnSlot(
+  actions: readonly HotbarAction[],
+  name: string,
+  targetIndex: number,
+): HotbarAction[] {
+  const next = actions.slice();
+  if (targetIndex < 0 || targetIndex >= next.length) return next;
+  next[targetIndex] = { type: 'build', id: name };
+  return next;
+}
+
 export function swapHotbarSlots(
   actions: readonly HotbarAction[],
   sourceIndex: number,
@@ -448,6 +471,12 @@ function normalizeLoadoutBarSlots(
 // slot the loadout never captured. A loadout slot with a resolvable ability id
 // fully replaces whatever was there; every other slot keeps its existing item
 // shortcut (if any) instead of being cleared.
+//
+// A saved-build slot is the exception to "the loadout's ability wins": build slots
+// belong to the bar, not to any one build, so a switch never overwrites one. A build
+// saved before its slot existed would otherwise restore its old spell over the very
+// button the player switched with, leaving no way back. The displaced spell moves
+// to the first slot the switch leaves empty, so it is not lost from the bar.
 export function applyLoadoutBar(
   current: readonly HotbarAction[],
   bar: readonly (string | null)[],
@@ -455,18 +484,30 @@ export function applyLoadoutBar(
   abilityExists: (id: string) => boolean,
 ): HotbarAction[] {
   const normalizedBar = normalizeLoadoutBarSlots(bar, slots, abilityExists);
-  return Array.from({ length: slots }, (_, i) => {
+  const displaced: string[] = [];
+  const next: HotbarAction[] = Array.from({ length: slots }, (_, i) => {
     // A pre-third-row loadout contains only 22 entries. Missing tail entries
     // mean the row did not exist when it was saved, not that the player chose
     // to clear it, so preserve the current action there. An explicit null
     // inside the saved span still clears an ability while retaining items.
     if (i >= normalizedBar.length) return current[i] ?? null;
     const v = normalizedBar[i];
-    if (typeof v === 'string' && abilityExists(v)) return { type: 'ability' as const, id: v };
-    // A pet command is not an ability either, so it survives the switch the same way.
     const existing = current[i];
+    const savedAbility = typeof v === 'string' && abilityExists(v) ? v : null;
+    if (existing?.type === 'build') {
+      if (savedAbility !== null) displaced.push(savedAbility);
+      return existing;
+    }
+    if (savedAbility !== null) return { type: 'ability' as const, id: savedAbility };
+    // Pet commands are not abilities either, so they survive the switch the same way.
     return existing?.type === 'item' || existing?.type === 'pet' ? existing : null;
   });
+  for (const id of displaced) {
+    if (next.some((action) => action?.type === 'ability' && action.id === id)) continue;
+    const empty = next.indexOf(null);
+    if (empty >= 0) next[empty] = { type: 'ability', id };
+  }
+  return next;
 }
 
 export function syncHotbarActions(

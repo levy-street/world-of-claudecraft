@@ -554,7 +554,10 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED 17736 -> 17712 by saved-build slots: the loadout switch handshake
+    // (requestLoadoutSwitch / resolvePendingLoadoutBar) moved to loadout_switch.ts,
+    // paying for the build-slot press, drop, tooltip and talents-window wiring. wc -l.
+    ceiling: 17712,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1861,7 +1864,9 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 9696,
+    // LOWERED 9696 -> 9682 by saved-build rename: the saveLoadout case's two
+    // identical sim.saveLoadout calls fold into one, paying for renameLoadout. wc -l.
+    ceiling: 9682,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {

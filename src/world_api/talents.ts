@@ -23,4 +23,6 @@ export interface IWorldTalents {
   ): void;
   switchLoadout(index: number): void;
   deleteLoadout(index: number): void;
+  /** Rename a saved build in place (its talents, bar and gear are untouched). */
+  renameLoadout(index: number, name: string): void;
 }

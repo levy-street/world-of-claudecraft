@@ -351,6 +351,8 @@ describe('CooldownManagerController', () => {
       activeAimSlot: null,
       wornTrinketId: null,
       pet: null,
+      loadouts: [],
+      activeLoadout: -1,
     };
     const refreshed = Object.keys(sample).filter((key) => key !== 'entities');
     expect([...COOLDOWN_WORLD_FIELDS].sort()).toEqual(refreshed.sort());

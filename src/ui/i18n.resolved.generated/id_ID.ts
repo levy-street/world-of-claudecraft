@@ -3778,7 +3778,21 @@ export const id_ID: EnTranslations = {
       "gearRestored": "Memulihkan {n} potongan perlengkapan dari bangun ini.",
       "gearNotHeld": "Kamu tidak lagi memiliki {n} potongan tersimpan dari bangun ini.",
       "gearCopyGone": "{n} potongan tersimpan bukan salinan yang ditetapkan bangun ini.",
-      "gearTakenByOtherSlot": "{n} potongan tersimpan membutuhkan salinan lain yang tidak kamu miliki."
+      "gearTakenByOtherSlot": "{n} potongan tersimpan membutuhkan salinan lain yang tidak kamu miliki.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "Tips: ketik /join world atau /join lfg untuk mengobrol dengan pemain di seluruh dunia."

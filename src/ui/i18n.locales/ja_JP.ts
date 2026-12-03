@@ -4243,6 +4243,22 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.gearTakenByOtherSlot': '装備{n}点には、所持していない別の個体が必要です。',
   'hudChrome.talents.gearRestored': 'このビルドから装備{n}点を復元しました。',
   'hudChrome.talents.defaultBuildName': 'ビルド {n}',
+  'hudChrome.talents.rename': '名前を変更',
+  'hudChrome.talents.nameTaken': '「{name}」という名前のビルドは既にあります。',
+  'hudChrome.talents.gearTag': '装備',
+  'hudChrome.talents.gearSaved': '装備を保存済み',
+  'hudChrome.talents.gearMissing': 'バッグにありません',
+  'hudChrome.talents.gearOtherCopy': '別の個体です',
+  'hudChrome.talents.gearNeedsSecondCopy': '2つ目が必要です',
+  'hudChrome.talents.menuHint': 'クリックで読み込み、アクションバーへドラッグできます。',
+  'hudChrome.talents.update': '更新',
+  'hudChrome.talents.updateTitle': '「{name}」を更新しますか？',
+  'hudChrome.talents.updateBodyGear':
+    '「{name}」に保存された才能、アクションバー、装備を、現在の才能、アクションバー、装備中の装備で置き換えます。',
+  'hudChrome.talents.updateBody':
+    '「{name}」に保存された才能とアクションバーを、現在のもので置き換えます。',
+  'hudChrome.talents.slotSwitch': 'このビルドに切り替えます。',
+  'hudChrome.talents.slotGone': 'この保存済みビルドはもうありません。',
   'hudChrome.tips.joinChannels':
     'ヒント：/join world または /join lfg と入力すると、ワールド全体のプレイヤーとチャットできます。',
   'meta.builtOn': 'ビルド日：{date}',

@@ -73,6 +73,7 @@ const EXPECTED_CMDS = [
   'place_feast',
   'plant_crop',
   'prestige',
+  'renameLoadout',
   'respec',
   'rift_enchant_item',
   'rift_socket_gem',

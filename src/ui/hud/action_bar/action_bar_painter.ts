@@ -38,6 +38,9 @@ const HEIGHT_PROP = 'height';
 const COOLDOWN_FILL_PROP = '--cd-fill';
 const CLASS_EMPTY = 'empty';
 const CLASS_ABILITY = 'ability';
+// A saved-build slot, and one whose build carries a gear set (the green rim).
+const CLASS_BUILD = 'build-slot';
+const CLASS_BUILD_GEAR = 'build-gear';
 const CLASS_UNUSABLE = 'unusable';
 const CLASS_OUT_OF_RANGE = 'oor';
 const CLASS_QUEUED = 'queued';
@@ -113,6 +116,12 @@ export class ActionBarPainter {
 
       this.writers.toggleClass(el.btn, CLASS_EMPTY, s.kind === 'empty');
       this.writers.toggleClass(el.btn, CLASS_ABILITY, s.kind === 'ability');
+      this.writers.toggleClass(el.btn, CLASS_BUILD, s.kind === 'build');
+      this.writers.toggleClass(
+        el.btn,
+        CLASS_BUILD_GEAR,
+        s.kind === 'build' && s.buildGear === true,
+      );
       this.writers.toggleClass(el.btn, CLASS_UNUSABLE, !s.usable);
       this.writers.toggleClass(el.btn, CLASS_OUT_OF_RANGE, s.outOfRange);
       this.writers.toggleClass(el.btn, CLASS_QUEUED, s.queued);
@@ -128,12 +137,14 @@ export class ActionBarPainter {
       this.writers.setAttr(el.btn, ARIA_LABEL_ATTR, s.ariaLabel);
       this.writers.setAttr(el.btn, ARIA_DESCRIPTION_ATTR, s.ariaDescription);
       this.writers.setAttr(el.btn, ARIA_DISABLED_ATTR, s.usable ? 'false' : 'true');
-      // aria-pressed only where a toggle semantic is real: the Attack toggle
-      // and a pet-stance slot always, any other slot only while it owns the
+      // aria-pressed only where a toggle semantic is real: the Attack toggle,
+      // a saved-build slot (pressed while its build is in use) and a pet-stance
+      // slot always, any other slot only while it owns the
       // armed ground aim (removed afterwards, so ordinary cast buttons stay
       // plain buttons).
       const toggle =
         s.kind === 'attack' ||
+        s.kind === 'build' ||
         (s.kind === 'pet' && s.petCommand !== null && petSlotMode(s.petCommand) !== null);
       this.writers.setAttr(
         el.btn,
