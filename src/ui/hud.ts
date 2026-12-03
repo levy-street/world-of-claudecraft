@@ -2349,6 +2349,7 @@ export class Hud {
       // save; offline, Sim.saveActionBarLayout is a no-op (localStorage is the
       // store). The controller always writes the localStorage mirror itself.
       persistLayout: (profile, layout) => this.sim.saveActionBarLayout(profile, layout),
+      keybinds: this.keybinds, // synced with the desktop profile (follow the character)
       // A /spectate view remaps every live dep above to the watched character.
       spectating: () => typeof this.sim.spectating === 'string',
     });

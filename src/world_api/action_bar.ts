@@ -16,6 +16,13 @@
 // document PLUS a `forms` mirror of the desktop profile (ActionBarLayoutWire), so
 // a pre-profile client still reads a valid v1 layout during a rollout.
 //
+// KEYBINDS ride the desktop profile (optional `keybinds`): the character's key
+// bindings as the sparse "what differs from the defaults" blob src/game/keybinds.ts
+// persists, so a character's hotkeys follow it to any computer the same way its bar
+// does. Only the desktop profile carries them (touch and pad have no keyboard), and
+// only a device where the player has saved bindings uploads them, so a fresh
+// install's defaults never overwrite a real setup.
+//
 // This module is the ONE home both the server and the client share for the wire
 // payload MODEL and its bounds validation: it is DOM-free and sim-free (only
 // plain types), so `server/hotbar_layout.ts` (which cannot import `src/ui/`) and
@@ -71,6 +78,16 @@ export const ACTION_BAR_LAYOUT_MAX_SPEC_KEYS = 8;
 // at most 31 lower-case word characters. The charset guard also keeps a hostile key
 // such as __proto__ from ever being assigned onto the clean specs object.
 export const ACTION_BAR_LAYOUT_SPEC_KEY_RE = /^[a-z][a-z0-9_]{0,31}$/;
+// Keybind blob bounds. A legitimate client sends at most one entry per bindable
+// action (about 130 today) plus two markers; past the key cap the whole save is
+// rejected as abusive. An action id is a word (slot12, moveForward, __layout), a
+// binding is a combo string such as "Ctrl+Alt+Shift+Meta+NumpadMultiply".
+export const ACTION_BAR_KEYBINDS_MAX_KEYS = 256;
+export const ACTION_BAR_KEYBIND_ID_RE = /^[A-Za-z_][A-Za-z0-9_]{0,47}$/;
+export const ACTION_BAR_KEYBIND_COMBO_MAX_LEN = 64;
+export const ACTION_BAR_KEYBIND_SLOTS = 2;
+// Never accepted as an action id, so a hostile key cannot reach an object prototype.
+const KEYBIND_FORBIDDEN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
 
 // 'pet' is a pet-bar command (attack, taunt, stop, defensive, aggressive). This
 // shape check keeps the id unchecked like every other type; the client re-checks
@@ -85,6 +102,14 @@ export interface ActionBarFormLayout {
   attack?: ActionBarSlotAction | null;
 }
 
+/** One keybind blob entry: an action's [primary, secondary] combos, the
+ *  "already repaired" marker, or the layout converter's record. */
+export type ActionBarKeybindEntry =
+  | (string | null)[]
+  | true
+  | { id: string; keptMovement: boolean };
+export type ActionBarKeybinds = Record<string, ActionBarKeybindEntry>;
+
 export interface ActionBarLayout {
   v: number;
   // PARTIAL by design: an absent form means "leave the device's state for that
@@ -92,6 +117,8 @@ export interface ActionBarLayout {
   forms: Partial<Record<ActionBarLayoutForm, ActionBarFormLayout>>;
   // Optional specialization-specific layouts for the normal action bar.
   specs?: Partial<Record<string, ActionBarFormLayout>>;
+  // The character's key bindings (desktop profile only; see the header).
+  keybinds?: ActionBarKeybinds;
 }
 
 // The stored per-character document: one v1 layout per input-surface profile.
@@ -180,6 +207,52 @@ function sanitizeFormLayout(value: unknown): ActionBarFormLayout | null {
   return layout;
 }
 
+function sanitizeKeybindEntry(value: unknown): ActionBarKeybindEntry | null {
+  if (value === true) return true;
+  if (Array.isArray(value)) {
+    if (value.length > ACTION_BAR_KEYBIND_SLOTS) return null;
+    const slots: (string | null)[] = [];
+    for (const combo of value) {
+      if (combo === null) slots.push(null);
+      else if (
+        typeof combo === 'string' &&
+        combo.length > 0 &&
+        combo.length <= ACTION_BAR_KEYBIND_COMBO_MAX_LEN
+      )
+        slots.push(combo);
+      else return null;
+    }
+    return slots;
+  }
+  if (isPlainObject(value)) {
+    const { id, keptMovement } = value;
+    if (typeof id !== 'string' || id.length === 0 || id.length > 32) return null;
+    if (typeof keptMovement !== 'boolean') return null;
+    return { id, keptMovement };
+  }
+  return null;
+}
+
+/**
+ * Validate + bound an untrusted keybind blob. Returns the well-formed entries
+ * (a malformed one is dropped, the rest kept, since the client re-validates
+ * every binding against its own action table on load), null when nothing
+ * usable remains, or undefined when the key count is abusive (the caller then
+ * rejects the whole payload). Never throws.
+ */
+export function sanitizeActionBarKeybinds(value: unknown): ActionBarKeybinds | null | undefined {
+  if (!isPlainObject(value)) return null;
+  const keys = Object.keys(value);
+  if (keys.length > ACTION_BAR_KEYBINDS_MAX_KEYS) return undefined;
+  const clean: ActionBarKeybinds = {};
+  for (const key of keys) {
+    if (!ACTION_BAR_KEYBIND_ID_RE.test(key) || KEYBIND_FORBIDDEN_IDS.has(key)) continue;
+    const entry = sanitizeKeybindEntry(value[key]);
+    if (entry !== null) clean[key] = entry;
+  }
+  return Object.keys(clean).length > 0 ? clean : null;
+}
+
 /**
  * Validate + bound an untrusted action-bar layout payload. Returns a clean,
  * in-bounds ActionBarLayout, or null when the input is fundamentally malformed
@@ -214,6 +287,11 @@ export function sanitizeActionBarLayout(value: unknown): ActionBarLayout | null 
     if (Object.keys(specs).length > 0) {
       result.specs = specs;
     }
+  }
+  if ('keybinds' in value) {
+    const keybinds = sanitizeActionBarKeybinds(value.keybinds);
+    if (keybinds === undefined) return null;
+    if (keybinds !== null) result.keybinds = keybinds;
   }
   return result;
 }
