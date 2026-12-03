@@ -250,6 +250,10 @@
     --panel-edge: #08080d;
     --color-text-error: #ff8f85;
     --color-text-success: #7fdc4f;
+    /* A saved build that carries its gear set: the loadout row's and the action-bar
+       slot's rim, and the hover card's frame and header text. */
+    --color-build-gear: #3fae5a;
+    --color-build-gear-text: #7fd08f;
     --color-candy-berry: #e86b8c;
     --color-candy-citrus: #f0a33a;
     --color-candy-mint: #53c990;

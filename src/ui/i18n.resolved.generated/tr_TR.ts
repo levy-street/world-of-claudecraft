@@ -3778,7 +3778,21 @@ export const tr_TR: EnTranslations = {
       "gearRestored": "Bu yapıdan {n} teçhizat parçası geri yüklendi.",
       "gearNotHeld": "Artık bu yapının kaydedilmiş parçalarından {n} tanesine sahip değilsin.",
       "gearCopyGone": "{n} kaydedilmiş parça, bu yapının sabitlediği kopya değildi.",
-      "gearTakenByOtherSlot": "{n} kaydedilmiş parça, sahip olmadığın başka bir kopyaya ihtiyaç duyuyor."
+      "gearTakenByOtherSlot": "{n} kaydedilmiş parça, sahip olmadığın başka bir kopyaya ihtiyaç duyuyor.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "İpucu: Dünya genelindeki oyuncularla sohbet etmek için /join world ya da /join lfg yaz."

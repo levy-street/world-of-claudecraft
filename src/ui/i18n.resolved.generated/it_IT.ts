@@ -3778,7 +3778,21 @@ export const it_IT: EnTranslations = {
       "gearRestored": "Ripristinati {n} pezzi di equipaggiamento da questa build.",
       "gearNotHeld": "Non possiedi più {n} dei pezzi salvati di questa build.",
       "gearCopyGone": "{n} pezzi salvati non erano la copia associata a questa build.",
-      "gearTakenByOtherSlot": "{n} pezzi salvati richiedono un'altra copia che non possiedi."
+      "gearTakenByOtherSlot": "{n} pezzi salvati richiedono un'altra copia che non possiedi.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "Suggerimento: digita /join world o /join lfg per chattare con i giocatori di tutto il mondo."

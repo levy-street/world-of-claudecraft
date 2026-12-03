@@ -73,6 +73,7 @@ import { flowStateDiscountedCost } from '../../../sim/combat/shaman_talents';
 import { thundercallPayoffGlowActive } from '../../../sim/combat/shaman_thundercall';
 import { leavingRestrictedToggle } from '../../../sim/combat/toggle_buff';
 import { getItemCooldownDuration } from '../../../sim/content/item_cooldowns';
+import type { SavedLoadout } from '../../../sim/content/talents';
 import { countRawInSlots } from '../../../sim/item_lock';
 import { isAscensionEmpoweredAbility } from '../../../sim/paladin_devotion';
 import {
@@ -90,6 +91,7 @@ import {
 } from '../../../sim/types';
 import type { PetCommand } from '../../../world_api/pet';
 import type { InterpolationValues, TranslationKey } from '../../i18n';
+import { buildSlotState } from './build_slot_core';
 import {
   type PetSlotPet,
   petSlotActive,
@@ -101,8 +103,8 @@ import {
 } from './pet_slot_core';
 import { trinketSlotState } from './trinket_slot_core';
 
-// The five slot kinds (a discriminated tag the painter maps to DOM classes).
-export type ActionBarSlotKind = 'attack' | 'empty' | 'item' | 'ability' | 'pet';
+// The six slot kinds (a discriminated tag the painter maps to DOM classes).
+export type ActionBarSlotKind = 'attack' | 'empty' | 'item' | 'ability' | 'pet' | 'build';
 
 // Icon-key identities. The core emits a stable key per slot so the painter can elide
 // the (expensive) icon resolution + background-image write to slot-rebind frames
@@ -117,6 +119,8 @@ export const ABILITY_ICON_PREFIX = 'ability:';
 // denominator is floored so a zero cooldown never divides by zero (byte-identical to
 // the former inline `Math.min(100, (shown / Math.max(0.01, denom)) * 100)`).
 const MAX_COOLDOWN_PERCENT = 100;
+// Shared empty build list, so a world input without builds allocates nothing per frame.
+const NO_LOADOUTS: readonly SavedLoadout[] = [];
 const COOLDOWN_DENOM_FLOOR = 0.01;
 // The numeric countdown ("3", "2", "1") shows only while more than one second
 // remains, matching the former `cd > 1 ? Math.ceil(cd) : ''`.
@@ -212,6 +216,9 @@ export interface ActionBarSlotDescriptor {
   /** The slot's pet-command binding, or null. Omitted by bar families that
    *  cannot hold one. */
   petCommand?(): PetCommand | null;
+  /** The saved-build name the slot loads, or null. Omitted by bar families that
+   *  cannot hold one (build_slot_core.ts). */
+  buildName?(): string | null;
   /** The slot's keybind label. Host resolves from the keybind map. */
   keybindLabel(): string;
   /** Whether this rendered slot owns the source slot of an active ground aim.
@@ -324,6 +331,10 @@ export interface ActionBarTargetInput {
  *  (the item-slot stack count source). */
 export interface ActionBarWorldInput {
   player: ActionBarPlayerInput;
+  /** The saved builds and the active one's index, for build slots. Absent reads as
+   *  no builds, so every build slot greys out. */
+  loadouts?: readonly SavedLoadout[];
+  activeLoadout?: number;
   target: ActionBarTargetInput | null;
   inventory: readonly { itemId: string; count: number }[];
   /** The item id in the player's trinket slot (IWorld equipment.trinket), or
@@ -358,6 +369,10 @@ export interface ActionBarSlotState {
   itemId: string | null;
   /** The bound pet-bar command (kind 'pet' only). */
   petCommand: PetCommand | null;
+  /** The saved build a 'build' slot loads, and whether that build carries a gear
+   *  set (the painter's green rim). Null / false on every other kind. */
+  buildName?: string | null;
+  buildGear?: boolean;
   iconKey: string;
   cooldownRemaining: number;
   cooldownTotal: number;
@@ -420,6 +435,8 @@ export function makeSlotState(): ActionBarSlotState {
     abilityId: null,
     itemId: null,
     petCommand: null,
+    buildName: null,
+    buildGear: false,
     iconKey: EMPTY_ICON_KEY,
     cooldownRemaining: 0,
     cooldownTotal: 0,
@@ -640,6 +657,8 @@ export function createActionBarView(
           slot.abilityId = null;
           slot.itemId = null;
           slot.petCommand = null;
+          slot.buildName = null;
+          slot.buildGear = false;
           slot.iconKey = ATTACK_ICON_KEY;
           slot.cooldownRemaining = 0;
           slot.cooldownTotal = 0;
@@ -679,6 +698,8 @@ export function createActionBarView(
           slot.abilityId = null;
           slot.itemId = null;
           slot.petCommand = petCommand;
+          slot.buildName = null;
+          slot.buildGear = false;
           slot.iconKey = `${ABILITY_ICON_PREFIX}${petSlotIconId(petCommand)}`;
           slot.cooldownRemaining = cd;
           slot.cooldownTotal = cdTotal;
@@ -713,6 +734,47 @@ export function createActionBarView(
           continue;
         }
 
+        const buildName = sd.buildName?.() ?? null;
+        if (buildName !== null) {
+          const build = buildSlotState(
+            buildName,
+            world.loadouts ?? NO_LOADOUTS,
+            world.activeLoadout ?? -1,
+            world.playerClass ?? null,
+          );
+          slot.kind = 'build';
+          slot.abilityId = null;
+          slot.itemId = null;
+          slot.petCommand = null;
+          slot.buildName = buildName;
+          slot.buildGear = build.hasGear;
+          slot.iconKey = build.iconKey;
+          slot.cooldownRemaining = 0;
+          slot.cooldownTotal = 0;
+          slot.cooldownPercent = 0;
+          slot.cdText = '';
+          slot.count = '';
+          slot.isCharges = false;
+          slot.rechargePercent = 0;
+          // A deleted (or elsewhere renamed) build greys out rather than vanishing,
+          // so the slot is still there to clear or to pick up a re-saved build.
+          slot.usable = build.index >= 0;
+          slot.outOfRange = false;
+          // The build in use lights like the current pet stance does.
+          slot.queued = build.active;
+          slot.procGlow = false;
+          slot.empowered = false;
+          slot.naturesBoonGlow = false;
+          slot.ascensionSpender = false;
+          slot.ascensionCostLabel = '';
+          slot.fateConsumeReady = false;
+          slot.fateSentenceReady = false;
+          slot.ariaLabel = deps.t(SLOT_ARIA_KEY, { slot: slotLabel, ability: buildName });
+          slot.ariaDescription = '';
+          slot.keybindLabel = sd.keybindLabel();
+          continue;
+        }
+
         const item = sd.item();
         const ability = sd.ability();
 
@@ -721,6 +783,8 @@ export function createActionBarView(
           slot.abilityId = null;
           slot.itemId = null;
           slot.petCommand = null;
+          slot.buildName = null;
+          slot.buildGear = false;
           slot.iconKey = EMPTY_ICON_KEY;
           slot.cooldownRemaining = 0;
           slot.cooldownTotal = 0;
@@ -767,6 +831,8 @@ export function createActionBarView(
           slot.abilityId = null;
           slot.itemId = item.id;
           slot.petCommand = null;
+          slot.buildName = null;
+          slot.buildGear = false;
           slot.iconKey = `${ITEM_ICON_PREFIX}${item.id}`;
           slot.cooldownRemaining = itemCd;
           slot.cooldownTotal = itemCd > 0 ? itemCdTotal : 0;
@@ -823,6 +889,8 @@ export function createActionBarView(
           slot.abilityId = ability.def.id;
           slot.itemId = null;
           slot.petCommand = null;
+          slot.buildName = null;
+          slot.buildGear = false;
           slot.iconKey = `${ABILITY_ICON_PREFIX}${ability.def.id}`;
           slot.cooldownRemaining = 0;
           slot.cooldownTotal = 0;
@@ -866,6 +934,8 @@ export function createActionBarView(
         slot.abilityId = def.id;
         slot.itemId = null;
         slot.petCommand = null;
+        slot.buildName = null;
+        slot.buildGear = false;
         slot.iconKey = `${ABILITY_ICON_PREFIX}${def.id}`;
         slot.cooldownRemaining = cd;
         slot.cooldownTotal = denom;

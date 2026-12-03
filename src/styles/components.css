@@ -7357,6 +7357,50 @@
     width: 12px;
     height: 12px;
   }
+  /* Rename sits beside delete and shares its square button. */
+  .tal-lo-ren {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tal-lo-ren svg {
+    width: 12px;
+    height: 12px;
+  }
+  /* A row can be dragged onto the action bar (talents_window.ts). */
+  .tal-lo-pick[draggable="true"] {
+    cursor: grab;
+  }
+  .tal-lo-pick {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tal-lo-pick-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* A build saved with its gear: a green rim on the row (kept on the active row,
+     which also takes the selected gold fill) and a short "Gear" tag. */
+  .tal-lo-row.gear .tal-lo-pick,
+  .tal-lo-row.active.gear .tal-lo-pick {
+    border-color: var(--color-build-gear);
+  }
+  .tal-lo-gear-tag {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    color: var(--color-build-gear-text);
+  }
+  /* Inline rename: the name field replaces the pick in the row. */
+  .tal-lo-rename-input {
+    flex: 1;
+    min-width: 0;
+  }
   .tal-lo-sep {
     margin: 4px 6px;
   }

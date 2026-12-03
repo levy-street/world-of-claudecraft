@@ -77,6 +77,7 @@ export type UiIconName =
   | 'book'
   | 'cards'
   | 'trash'
+  | 'pencil'
   | 'mount'
   | 'crafting'
   | 'professions'
@@ -212,6 +213,10 @@ const ICONS: Record<UiIconName, string> = {
   swap: '<path d="M96 150 340 150 340 118 436 174 340 230 340 198 96 198ZM416 314 172 314 172 282 76 338 172 394 172 362 416 362Z"/>',
   // hand-authored sort: three shrinking bars plus a down arrow (the bag
   // clean-up button; matches the swap/meters geometric weight)
+  // hand-authored: a pencil on the diagonal (body with its point, and a separate
+  // eraser cap), the rename affordance beside the saved-builds delete X.
+  pencil:
+    '<path d="M72 440 104 344 344 104 408 168 168 408Z"/><path d="M360 88 392 56 456 120 424 152Z"/>',
   sort: '<path d="M64 104h288v48H64zM64 232h208v48H64zM64 360h128v48H64zM402 104h48v224h-48z"/><path d="M362 328h128l-64 88z"/>',
   // hand-authored download: arrow into a base line (the desktop update card),
   // matching the jump glyph weight

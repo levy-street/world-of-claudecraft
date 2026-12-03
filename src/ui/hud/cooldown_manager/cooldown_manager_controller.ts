@@ -115,6 +115,9 @@ export const COOLDOWN_WORLD_FIELDS = [
   // The commanded pet (pet-command slots): inert in the manager's own view,
   // whose descriptors hold no pet slot, but mirrored so no field is frozen.
   'pet',
+  // The saved builds (build slots): inert here like the pet, mirrored for the same reason.
+  'loadouts',
+  'activeLoadout',
 ] as const satisfies readonly Exclude<keyof ActionBarWorldInput, 'entities'>[];
 
 function copyWorldField<K extends keyof ActionBarWorldInput>(

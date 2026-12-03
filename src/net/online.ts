@@ -5290,6 +5290,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   deleteLoadout(index: number): void {
     this.cmd({ cmd: 'deleteLoadout', index });
   }
+  renameLoadout(index: number, name: string): void {
+    this.cmd({ cmd: 'renameLoadout', index, name });
+  }
   // legacy aliases kept for older scripts
   enterCrypt(): void {
     this.enterDungeon('hollow_crypt');

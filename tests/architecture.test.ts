@@ -400,6 +400,8 @@ const UI_PURE_CORES = [
   'src/ui/hud/shardpike/shardpike_prompt_view.ts',
   'src/ui/hud/shardpike/shardpike_lean_view.ts',
   'src/ui/hud/action_bar/pet_slot_core.ts',
+  // A saved build on an action-bar slot: which names are valid, what the slot paints.
+  'src/ui/hud/action_bar/build_slot_core.ts',
   'src/ui/hud/warlock/doom_meter_view.ts',
   'src/ui/hud/priest/shadow_charge_view.ts',
   'src/ui/hud/aura_tracks/aura_track_catalog.ts',

@@ -5456,6 +5456,40 @@
     border-color: var(--color-white);
     box-shadow: var(--glow-action-queued);
   }
+  /* A saved-build slot whose build carries its gear set (build_slot_core.ts). The
+     queued rim of the build in use still wins, so the active build reads first. */
+  .action-btn.build-gear:not(.queued) {
+    border-color: var(--color-build-gear);
+  }
+  /* The saved-build hover card (build_preset_tooltip.ts). The tooltip box takes
+     the green frame only while it shows a build that carries gear. */
+  #tooltip:has(.build-tt--gear) {
+    border-color: var(--color-build-gear);
+  }
+  #tooltip .build-tt-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--color-border-default);
+    color: var(--color-build-gear-text);
+  }
+  #tooltip .build-tt-gear {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    margin-top: 3px;
+  }
+  #tooltip .build-tt-slot {
+    color: var(--color-text-muted);
+  }
+  #tooltip .build-tt-missing {
+    color: var(--color-text-error);
+  }
+  #tooltip .build-tt-hint {
+    margin-top: 6px;
+  }
   /* Armed ground aim: the queued/proc gold family, double so it can never be
      read as the focus-visible ring (which stays the focus token, solid). */
   .action-btn.aiming,

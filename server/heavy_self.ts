@@ -98,6 +98,7 @@ export const HEAVY_SELF_CMDS = new Set<string>([
   'saveLoadout',
   'switchLoadout',
   'deleteLoadout',
+  'renameLoadout',
   'change_skin',
   'unequip_mech_chroma',
   'claim_event_skin',

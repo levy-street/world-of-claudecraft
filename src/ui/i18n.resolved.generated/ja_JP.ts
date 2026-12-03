@@ -3778,7 +3778,21 @@ export const ja_JP: EnTranslations = {
       "gearRestored": "このビルドから装備{n}点を復元しました。",
       "gearNotHeld": "このビルドが保存した装備{n}点をもう所持していません。",
       "gearCopyGone": "装備{n}点は、このビルドが指定した個体ではありません。",
-      "gearTakenByOtherSlot": "装備{n}点には、所持していない別の個体が必要です。"
+      "gearTakenByOtherSlot": "装備{n}点には、所持していない別の個体が必要です。",
+      "rename": "名前を変更",
+      "nameTaken": "「{name}」という名前のビルドは既にあります。",
+      "gearTag": "装備",
+      "gearSaved": "装備を保存済み",
+      "gearMissing": "バッグにありません",
+      "gearOtherCopy": "別の個体です",
+      "gearNeedsSecondCopy": "2つ目が必要です",
+      "menuHint": "クリックで読み込み、アクションバーへドラッグできます。",
+      "update": "更新",
+      "updateTitle": "「{name}」を更新しますか？",
+      "updateBodyGear": "「{name}」に保存された才能、アクションバー、装備を、現在の才能、アクションバー、装備中の装備で置き換えます。",
+      "updateBody": "「{name}」に保存された才能とアクションバーを、現在のもので置き換えます。",
+      "slotSwitch": "このビルドに切り替えます。",
+      "slotGone": "この保存済みビルドはもうありません。"
     },
     "tips": {
       "joinChannels": "ヒント：/join world または /join lfg と入力すると、ワールド全体のプレイヤーとチャットできます。"

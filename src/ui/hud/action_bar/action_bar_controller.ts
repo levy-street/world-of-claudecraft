@@ -26,6 +26,7 @@ import {
   captureActionBarLayout,
   planActionBarRestore,
 } from './action_bar_layout_sync';
+import { isBuildSlotName, renameBuildSlots } from './build_slot_core';
 import {
   actionForAttackSlot,
   applyLoadoutBar,
@@ -624,6 +625,7 @@ export class ActionBarController {
   isAssignableAction(action: Exclude<HotbarAction, null>): boolean {
     if (action.type === 'item') return this.isHotbarItemId(action.id);
     if (action.type === 'pet') return isPetSlotCommand(action.id);
+    if (action.type === 'build') return isBuildSlotName(action.id);
     return (
       this.deps.knownAbilityIds().includes(action.id) && this.isAbilityPlacementAllowed(action.id)
     );
@@ -638,6 +640,15 @@ export class ActionBarController {
       return actionForAttackSlot(this.isAttackSlotFixed(), this.attackActionState);
     }
     return this.actionState[barSlot - 1] ?? null;
+  }
+
+  /** Repoint the bar's build slots after a saved build is renamed, and persist. A
+   *  bar that holds no slot for that build is left alone (no save). */
+  renameBuild(from: string, to: string): void {
+    const next = renameBuildSlots(this.actionState, from, to);
+    if (!next) return;
+    this.replaceActions(next);
+    this.saveActions();
   }
 
   saveActions(): void {

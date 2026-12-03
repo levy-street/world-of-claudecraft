@@ -3778,7 +3778,21 @@ export const zh_TW: EnTranslations = {
       "gearRestored": "已從此配置恢復 {n} 件裝備。",
       "gearNotHeld": "你已不再擁有該配置儲存的 {n} 件裝備。",
       "gearCopyGone": "有 {n} 件裝備不是該配置鎖定的那一件。",
-      "gearTakenByOtherSlot": "有 {n} 件裝備需要你沒有的另一件副本。"
+      "gearTakenByOtherSlot": "有 {n} 件裝備需要你沒有的另一件副本。",
+      "rename": "重新命名",
+      "nameTaken": "已有名為「{name}」的配置。",
+      "gearTag": "裝備",
+      "gearSaved": "已儲存裝備",
+      "gearMissing": "不在背包中",
+      "gearOtherCopy": "不是同一件",
+      "gearNeedsSecondCopy": "需要第二件",
+      "menuHint": "點擊載入，拖曳到快捷列上。",
+      "update": "更新",
+      "updateTitle": "更新「{name}」？",
+      "updateBodyGear": "這會用你目前的天賦、快捷列和身上的裝備取代「{name}」中儲存的天賦、快捷列和裝備。",
+      "updateBody": "這會用你目前的天賦和快捷列取代「{name}」中儲存的天賦和快捷列。",
+      "slotSwitch": "切換到此配置。",
+      "slotGone": "此已儲存的配置已不存在。"
     },
     "tips": {
       "joinChannels": "提示：輸入 /join world 或 /join lfg 可與全世界的玩家聊天。"

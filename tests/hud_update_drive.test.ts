@@ -200,11 +200,11 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     why: 'reads the STATIC graphics-preset stamp that tiers several cadences below it; no DOM write',
   },
   {
-    call: 'this.resolvePendingLoadoutBar',
+    call: 'this.loadoutSwitch.resolvePending',
     band: 'frame',
     gate: '',
     surface: 'none',
-    why: 'applies a server-acked loadout bar swap the moment activeLoadout confirms (v0.29 class stack); early-returns to bookkeeping only on ordinary frames, no DOM write',
+    why: 'applies a server-acked loadout bar swap the moment activeLoadout confirms (v0.29 class stack; the handshake lives in loadout_switch.ts); early-returns to bookkeeping only on ordinary frames, no DOM write',
   },
   {
     call: 'this.reconcileSfx',

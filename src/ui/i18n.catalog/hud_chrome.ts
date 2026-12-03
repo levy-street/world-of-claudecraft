@@ -4349,6 +4349,30 @@ export const hudChromeStrings = {
     gearNotHeld: "You no longer have {n} of this build's saved pieces.",
     gearCopyGone: '{n} saved pieces were not the copy this build pinned.',
     gearTakenByOtherSlot: '{n} saved pieces need another copy you do not have.',
+    // The saved-builds menu: the pencil that renames a build in place, and the
+    // refusal when the new name is already another build's (saves key on name).
+    rename: 'Rename',
+    nameTaken: 'You already have a build named “{name}”.',
+    // A build saved with its gear: the row's short tag, the hover card's header,
+    // and one status per saved piece the bags cannot supply right now.
+    gearTag: 'Gear',
+    gearSaved: 'Gear saved',
+    gearMissing: 'Not in your bags',
+    gearOtherCopy: 'Different copy',
+    gearNeedsSecondCopy: 'Needs a second copy',
+    menuHint: 'Click to load. Drag onto an action bar.',
+    // Saving over an existing build with what the player has now, and its confirm.
+    // The gear body is for a build saved with its gear, which re-captures the worn set.
+    update: 'Update',
+    updateTitle: 'Update “{name}”?',
+    updateBodyGear:
+      'This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.',
+    updateBody:
+      'This replaces the saved talents and action bar of “{name}” with your current ones.',
+    // A build dragged onto an action-bar slot: its tooltip line, and the line
+    // shown once that build has been deleted or renamed elsewhere.
+    slotSwitch: 'Switch to this build.',
+    slotGone: 'This saved build no longer exists.',
   },
   // One-off chat-log tips shown at HUD bootstrap. The /join command tokens stay
   // literal (they are commands); the surrounding prose localizes.

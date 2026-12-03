@@ -808,3 +808,64 @@ export function deleteTalentLoadout(ctx: SimContext, index: number, pid?: number
   ctx.emit({ type: 'log', pid: r.e.id, text: `Deleted build "${name}".`, color: '#ffd100' });
   return true;
 }
+
+// Rename a saved loadout in place. Its talents, bar, gear set and active flag are
+// untouched, so a rename is allowed in combat and never applies anything. The
+// name is cleaned exactly like saveTalentLoadout's. A name another loadout already
+// uses is refused, because saving keys an overwrite by name and two builds sharing
+// one would make the next save clobber the wrong one. The client checks the same
+// thing first and explains it, so this refusal is silent.
+export function renameTalentLoadout(
+  ctx: SimContext,
+  index: number,
+  name: string,
+  pid?: number,
+): boolean {
+  const r = ctx.resolve(pid);
+  if (!r || !Number.isSafeInteger(index) || index < 0 || index >= r.meta.loadouts.length) {
+    return false;
+  }
+  const clean = String(name).trim().slice(0, 24);
+  if (!clean) {
+    ctx.error(r.e.id, 'Loadout name cannot be empty.');
+    return false;
+  }
+  if (r.meta.loadouts.some((saved, savedIndex) => savedIndex !== index && saved.name === clean)) {
+    return false;
+  }
+  if (r.meta.loadouts[index].name === clean) return true;
+  const revisionBeforeMutation = r.meta.wireRev;
+  r.meta.loadouts = r.meta.loadouts.map((saved, savedIndex) =>
+    savedIndex === index ? { ...saved, name: clean } : saved,
+  );
+  markTalentSnapshotDirty(r.meta, revisionBeforeMutation);
+  return true;
+}
+
+/**
+ * Sim.saveLoadout's overload resolution, moved here so the Sim keeps a thin wrapper.
+ * The two caller families disagree on every slot after `bar`. An IWorld caller
+ * passes (alloc?, captureGear?); a sim/server/RL caller passes (pid, alloc?,
+ * captureGear?). So position 3 is pid-or-alloc and position 4 is
+ * alloc-or-captureGear, and all four live call shapes resolve unambiguously because
+ * the types are disjoint. Returns the save's index (-1 on failure) and the pid the
+ * caller marks talent deeds for.
+ */
+export function saveTalentLoadoutFromArgs(
+  ctx: SimContext,
+  name: string,
+  bar: (string | null)[],
+  pidOrAlloc?: number | TalentAllocation,
+  allocOrCapture?: TalentAllocation | boolean,
+  captureMaybe = false,
+): { index: number; pid: number | undefined } {
+  const alloc =
+    typeof pidOrAlloc === 'object'
+      ? pidOrAlloc
+      : typeof allocOrCapture === 'object'
+        ? allocOrCapture
+        : undefined;
+  const captureGear = typeof allocOrCapture === 'boolean' ? allocOrCapture : captureMaybe;
+  const index = saveTalentLoadout(ctx, name, bar, pidOrAlloc, alloc, captureGear);
+  return { index, pid: typeof pidOrAlloc === 'number' ? pidOrAlloc : undefined };
+}

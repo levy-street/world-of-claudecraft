@@ -3778,7 +3778,21 @@ export const da_DK: EnTranslations = {
       "gearRestored": "Gendannede {n} udstyrsstykker fra denne build.",
       "gearNotHeld": "Du har ikke længere {n} af denne builds gemte stykker.",
       "gearCopyGone": "{n} gemte stykker var ikke den kopi, som denne build fastlåste.",
-      "gearTakenByOtherSlot": "{n} gemte stykker kræver en anden kopi, du ikke har."
+      "gearTakenByOtherSlot": "{n} gemte stykker kræver en anden kopi, du ikke har.",
+      "rename": "Rename",
+      "nameTaken": "You already have a build named “{name}”.",
+      "gearTag": "Gear",
+      "gearSaved": "Gear saved",
+      "gearMissing": "Not in your bags",
+      "gearOtherCopy": "Different copy",
+      "gearNeedsSecondCopy": "Needs a second copy",
+      "menuHint": "Click to load. Drag onto an action bar.",
+      "update": "Update",
+      "updateTitle": "Update “{name}”?",
+      "updateBodyGear": "This replaces the saved talents, action bar and gear of “{name}” with your current talents, action bar and equipped gear.",
+      "updateBody": "This replaces the saved talents and action bar of “{name}” with your current ones.",
+      "slotSwitch": "Switch to this build.",
+      "slotGone": "This saved build no longer exists."
     },
     "tips": {
       "joinChannels": "Tip: skriv /join world eller /join lfg for at chatte med spillere på tværs af verdenen."
