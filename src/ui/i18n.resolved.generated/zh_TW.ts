@@ -14457,6 +14457,7 @@ export const zh_TW: EnTranslations = {
       "hoardStepBack": "你從寶藏入口爬回了地面。",
       "hoardNotYours": "這處寶藏是另一支隊伍挖出的。",
       "hoardEntrantsFull": "這處寶藏已經接納了五名冒險者。",
+      "riftOccupancyFull": "這道裂隙一次最多只能容納五名冒險者。",
       "portalOpens": "一道{tier}級裂隙在{zone}撕裂而開！",
       "portalSealed": "{zone}的{tier}級裂隙已被封印。",
       "portalCollapses": "{zone}的{tier}級裂隙坍塌了。",

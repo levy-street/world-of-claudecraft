@@ -85,6 +85,7 @@ import {
 } from './ranks';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
+import { riftOccupancyFull, riftPlayerCap } from './roster_cap';
 import type { RiftInstance, RiftRoller } from './types';
 import { isRiftEntranceTemplate } from './vault_seed';
 
@@ -946,6 +947,19 @@ export function enterRift(
     reconcileHoardParty(ctx, inst, (pid) => evictHoardEntrant(ctx, inst, pid), r.meta.entityId);
   if (hoardRosterFull(inst, r.meta.entityId, r.meta.characterId)) {
     ctx.error(r.meta.entityId, 'This hoard has already admitted five adventurers.');
+    return;
+  }
+  // Every rift is a five-player encounter: never more than five inside at once. A
+  // dead member keeps their slot (their corpse is still on the floor), so a
+  // released ghost can always make the corpse run and a raid cannot swap a fresh
+  // player in for everyone who dies.
+  if (
+    riftOccupancyFull(riftPlayerCap(inst.vault !== null), riftOccupants(ctx, inst), r.meta.entityId)
+  ) {
+    if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
+      r.e.riftDeniedAt = ctx.time;
+      ctx.error(r.meta.entityId, 'This rift can hold only five adventurers at a time.');
+    }
     return;
   }
   inst.memberIds.add(r.meta.entityId);
@@ -1818,6 +1832,16 @@ export function riftInstanceInCombat(ctx: SimContext, inst: RiftInstance): boole
     if (m && !m.dead && m.inCombat) return true;
   }
   return false;
+}
+
+/** Who holds an occupancy slot on a run: every player on its live floor plus
+ * every member who is dead (a released ghost's corpse still lies inside). */
+function riftOccupants(ctx: SimContext, inst: RiftInstance): number[] {
+  const out = instancePlayerIds(ctx, inst);
+  for (const pid of inst.memberIds) {
+    if (ctx.entities.get(pid)?.dead && !out.includes(pid)) out.push(pid);
+  }
+  return out;
 }
 
 export function instancePlayerIds(ctx: SimContext, inst: RiftInstance): number[] {

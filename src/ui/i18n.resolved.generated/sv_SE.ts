@@ -14457,6 +14457,7 @@ export const sv_SE: EnTranslations = {
       "hoardStepBack": "Du klättrar upp genom lagomets entré.",
       "hoardNotYours": "Detta lagom grävdes upp av annan part.",
       "hoardEntrantsFull": "Detta lagom har redan tillåtit fem äventyrare.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "En reva av grad {tier} rivs upp i {zone}!",
       "portalSealed": "Revan av grad {tier} i {zone} har förseglats.",
       "portalCollapses": "Revan av grad {tier} i {zone} kollapsar.",

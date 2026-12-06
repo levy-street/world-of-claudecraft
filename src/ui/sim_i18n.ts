@@ -30414,6 +30414,11 @@ const RULES: Rule[] = [
   // The Buried Hoard's own entry and clear lines (src/sim/rift/runs.ts, vault arm).
   { re: /^This hoard was dug up by another party\.$/, build: () => t('sim.rift.hoardNotYours') },
   { re: /^This hoard has already admitted five adventurers\.$/, build: () => t('sim.rift.hoardEntrantsFull') },
+  // The S-rank occupancy cap (src/sim/rift/roster_cap.ts, enforced in runs.ts enterRift).
+  {
+    re: /^This rift can hold only five adventurers at a time\.$/,
+    build: () => t('sim.rift.riftOccupancyFull'),
+  },
   {
     re: /^You climb down into (.+)\.$/,
     build: (m) => t('sim.rift.hoardEnter', { name: localizeRiftPlaceName(m[1]) ?? m[1] }),

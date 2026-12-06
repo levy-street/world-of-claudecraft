@@ -14457,6 +14457,7 @@ export const tr_TR: EnTranslations = {
       "hoardStepBack": "Hazine girişi üzerinden çıkıyorsun.",
       "hoardNotYours": "Bu hazine başka bir ekip tarafından kazıldı.",
       "hoardEntrantsFull": "Bu hazine zaten beş maceracıyı kabul etti.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "{zone} bölgesinde {tier} dereceli bir Yarık açılıyor!",
       "portalSealed": "{zone} bölgesindeki {tier} dereceli Yarık mühürlendi.",
       "portalCollapses": "{zone} bölgesindeki {tier} dereceli Yarık çöküyor.",

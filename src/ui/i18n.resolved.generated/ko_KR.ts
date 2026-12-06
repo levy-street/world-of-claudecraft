@@ -14457,6 +14457,7 @@ export const ko_KR: EnTranslations = {
       "hoardStepBack": "보물 입구를 통해 지상으로 올라왔습니다.",
       "hoardNotYours": "이 보물은 다른 파티가 파낸 것입니다.",
       "hoardEntrantsFull": "이 보물 창고에는 이미 모험가 다섯 명이 입장했습니다.",
+      "riftOccupancyFull": "이 균열에는 한 번에 모험가 다섯 명까지만 들어갈 수 있습니다.",
       "portalOpens": "{zone}에 {tier}등급 균열이 찢어져 열렸습니다!",
       "portalSealed": "{zone}의 {tier}등급 균열이 봉인되었습니다.",
       "portalCollapses": "{zone}의 {tier}등급 균열이 무너졌습니다.",

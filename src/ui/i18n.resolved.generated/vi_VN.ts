@@ -14457,6 +14457,7 @@ export const vi_VN: EnTranslations = {
       "hoardStepBack": "Bạn trèo quay trở lại qua lối vào kho báu.",
       "hoardNotYours": "Kho báu này đã được đào lên bởi một nhóm khác.",
       "hoardEntrantsFull": "Kho báu này đã tiếp nhận năm nhà mạo hiểm.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Một Rạn Nứt hạng {tier} xé toạc mở ra tại {zone}!",
       "portalSealed": "Rạn Nứt hạng {tier} tại {zone} đã bị niêm phong.",
       "portalCollapses": "Rạn Nứt hạng {tier} tại {zone} sụp đổ.",

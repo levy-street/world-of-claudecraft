@@ -14457,6 +14457,7 @@ export const nl_NL: EnTranslations = {
       "hoardStepBack": "Je klimt terug naar buiten door de hoard ingang.",
       "hoardNotYours": "Deze hoard werd door een ander groepje opgegraven.",
       "hoardEntrantsFull": "Deze hoard heeft al vijf avonturiers toegelaten.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Een {tier}-rangs rift scheurt open in {zone}!",
       "portalSealed": "De {tier}-rangs rift in {zone} is verzegeld.",
       "portalCollapses": "De {tier}-rangs rift in {zone} stort in.",

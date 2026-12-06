@@ -9,25 +9,55 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "es_ES": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "fr_FR": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "fr_CA": [
+    "sim.rift.riftOccupancyFull"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "de_DE": [
+    "sim.rift.riftOccupancyFull"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "sim.rift.riftOccupancyFull"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "nl_NL": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "pl_PL": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "id_ID": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "tr_TR": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "sv_SE": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "vi_VN": [
+    "sim.rift.riftOccupancyFull"
+  ],
+  "da_DK": [
+    "sim.rift.riftOccupancyFull"
+  ]
 };

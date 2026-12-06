@@ -878,6 +878,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'clues.hunt_evergarden_beacon_road.reply.2':
     '방앗간이 당신을 해안 길로 보냈군. 등대에는 마지막 비밀이 하나 있지. 북서쪽, 오솔길 바로 옆에 잔디를 잘라 냈다가 다시 덮은 자리가 있어. 거기를 파게.',
   'sim.rift.hoardEntrantsFull': '이 보물 창고에는 이미 모험가 다섯 명이 입장했습니다.',
+  'sim.rift.riftOccupancyFull': '이 균열에는 한 번에 모험가 다섯 명까지만 들어갈 수 있습니다.',
   'entities.letters.hoard_vault_reward.sender': '까마귀 우편국',
   'entities.letters.hoard_vault_reward.subject': '보물 창고 보상',
   'entities.letters.hoard_vault_reward.body':

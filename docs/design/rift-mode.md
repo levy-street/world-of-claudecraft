@@ -60,6 +60,15 @@ through the spawn-time stat transform in `rift/ranks.ts`, the rank mechanic
 budget (C=1 .. S=4 of a boss's `rankMechanics` kit), and the hazard gate.
 Rifts are group content at every rank including C.
 
+Every rank is capped at five players inside a run at once
+(`rift/roster_cap.ts`, enforced at `enterRift`): the whole ladder is solved
+against a five-player group, so a raid walking in would halve the intended
+difficulty. The cap counts players present on the live floor plus dead members:
+a living member who steps out frees the slot, while a released ghost keeps
+theirs, so the corpse run is never locked out and a raid cannot swap in a fresh
+player per death. The Buried Hoard keeps its own five-entrant reward
+roster cap (`rift/hoard_party.ts`). Pinned by `tests/rift_occupancy_cap.test.ts`.
+
 The ladder is calibrated onto the v0.30 dungeon ladder: C is a normal dungeon
 (normal Gravewyrm Sanctum's own line), B is the heroic five-man line at 1.0x, A
 is 1.2x heroic, S is 1.33x heroic. Health and damage are split by mob class

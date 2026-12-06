@@ -14457,6 +14457,7 @@ export const en_CA: EnTranslations = {
       "hoardStepBack": "You climb back out through the hoard entrance.",
       "hoardNotYours": "This hoard was dug up by another party.",
       "hoardEntrantsFull": "This hoard has already admitted five adventurers.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "A {tier}-rank rift tears open in {zone}!",
       "portalSealed": "The {tier}-rank rift in {zone} has been sealed.",
       "portalCollapses": "The {tier}-rank rift in {zone} collapses.",

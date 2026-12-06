@@ -14457,6 +14457,7 @@ export const pt_BR: EnTranslations = {
       "hoardStepBack": "Você sobe de volta através da entrada do tesouro.",
       "hoardNotYours": "Este tesouro foi desenterrado por outro grupo.",
       "hoardEntrantsFull": "Este tesouro já admitiu cinco aventureiros.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Uma fenda de nível {tier} se abre em {zone}!",
       "portalSealed": "A fenda de nível {tier} em {zone} foi selada.",
       "portalCollapses": "A fenda de nível {tier} em {zone} entra em colapso.",
