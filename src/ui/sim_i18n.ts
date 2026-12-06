@@ -26,6 +26,7 @@ import {
   STANDING_TIER_LABELS,
   STANDING_TIERS,
 } from '../sim/factions';
+import { HELPER_ENTRY_TEXT } from '../sim/loot/locked_helper_loot';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
 import { durationText } from './duration_text';
@@ -46,7 +47,6 @@ import { ARENA_NEW, BASE_NEW, ITEM_NEW, PET_NEW, QUEST_NEW, RAID_NEW } from './s
 import { localizeTalentTitle } from './talent_i18n';
 import { localizeWorldQuestFreightYell, worldQuestFreightSpeakerName } from './world_quest_freight_i18n';
 import { localizeWorldQuestTraceReaction } from './world_quest_trace_view';
-import { HELPER_ENTRY_TEXT } from '../sim/loot/locked_helper_loot';
 
 const baseEnTable = {
   'aura.craftedMomentum': 'Crafted Momentum',
