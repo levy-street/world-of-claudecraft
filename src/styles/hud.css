@@ -12200,6 +12200,16 @@
     opacity: 1;
     border-color: var(--color-border-focus);
   }
+  /* The tag reads as a picker: a faint rim and a down mark after the code. */
+  .chat-compose-lang {
+    opacity: 0.9;
+    border-color: var(--color-border-default);
+  }
+  .chat-compose-lang span::after {
+    content: "\25BE";
+    margin-left: 3px;
+    opacity: 0.7;
+  }
   .chat-compose-lang select {
     position: absolute;
     inset: 0;

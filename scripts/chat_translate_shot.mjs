@@ -6,7 +6,9 @@
 // Esc -> Interface -> Chat tab, and the mobile landscape chat panel.
 // The canned translator stands in for the server ONLY: the button, the request
 // call, the label, and the body rendering are the shipped client code.
-//   GAME_URL=http://localhost:5173 OUT=tmp/shots TAG=after [MOBILE=1] [OFF=1] \
+// COMPOSE=1 shoots the composer side instead: a line typed in Portuguese, before
+// and after pressing the composer's translate glyph.
+//   GAME_URL=http://localhost:5173 OUT=tmp/shots TAG=after [MOBILE=1] [OFF=1] [COMPOSE=1] \
 //     node scripts/chat_translate_shot.mjs
 // OFF=1 seeds the option off, which is also exactly what a realm without a
 // provider (or the base branch) looks like: no glyphs at all.
@@ -20,6 +22,7 @@ const OUT = process.env.OUT ?? 'tmp/chat-translate';
 const TAG = process.env.TAG ?? 'after';
 const MOBILE = process.env.MOBILE === '1';
 const OFF = process.env.OFF === '1';
+const COMPOSE = process.env.COMPOSE === '1';
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -64,6 +67,7 @@ const logged = await page.evaluate(`(() => {
     'Drowned heroik icin tank ariyoruz, 2 kisi eksik': ['Looking for a tank for Drowned heroic, we are 2 short', 'tr'],
     'alguem pra Gravewyrm normal? sou healer': ['Anyone for Gravewyrm normal? I am a healer', 'pt'],
     '谢谢大家，明天晚上见': ['Thanks everyone, see you tomorrow night', 'zh'],
+    'alguém para a Drowned heroica? falta um tanque': ['anyone for Drowned heroic? we need a tank', 'pt'],
   };
   world.chatTranslator = {
     availability: () => true,
@@ -89,6 +93,64 @@ const logged = await page.evaluate(`(() => {
 })()`);
 console.log('translate buttons drawn:', logged);
 await sleep(300);
+
+if (COMPOSE) {
+  const typed = '/p alguém para a Drowned heroica? falta um tanque';
+  if (MOBILE) {
+    // Clear the arrival chrome (the NPC greeting, the no-GPU notice) without
+    // pressing any of its buttons, then open chat the way a player does.
+    await page.evaluate(`(() => {
+      const q = document.getElementById('quest-dialog');
+      if (q) q.style.display = 'none';
+      for (const n of document.querySelectorAll('.gpu-notice-toast, #gpu-notice')) n.remove();
+    })()`);
+    // A tap on the Chat button (down then up; a lone down is the long-press peek)
+    // opens the read panel with the composer at its top.
+    await page.evaluate(`(() => {
+      const chat = document.getElementById('mobile-chat');
+      for (const type of ['pointerdown', 'pointerup']) {
+        chat.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerType: 'touch' }));
+      }
+    })()`);
+    await sleep(800);
+  } else {
+    await page.evaluate(
+      `(() => { const g = document.getElementById('tutorial-greeting'); if (g) g.remove(); })()`,
+    );
+    await page.keyboard.press('Enter');
+    await sleep(400);
+  }
+  await page.focus('#chat-input');
+  await page.keyboard.type(typed);
+  await sleep(400);
+  const shoot = async (name) => {
+    if (MOBILE) return page.screenshot({ path: `${OUT}/${TAG}-${name}.png` });
+    const box = await page.evaluate(`(() => {
+      const a = document.getElementById('chat-input').getBoundingClientRect();
+      const b = document.getElementById('chatlog-wrap').getBoundingClientRect();
+      return { x: Math.min(a.left, b.left) - 8, y: a.top - 8, w: Math.max(a.right, b.right) - Math.min(a.left, b.left) + 16, h: b.bottom - a.top + 16 };
+    })()`);
+    return page.screenshot({
+      path: `${OUT}/${TAG}-${name}.png`,
+      clip: { x: box.x, y: box.y, width: box.w, height: box.h },
+    });
+  };
+  console.log(
+    'composer control shown:',
+    await page.evaluate(`(() => {
+    const i = document.getElementById('chat-input');
+    const r = document.querySelector('.chat-compose-translate');
+    return JSON.stringify({ root: !!r, hidden: r ? r.hidden : null, display: i.style.display, parent: i.parentElement && i.parentElement.id, avail: window.__game.hud.sim.chatTranslator && window.__game.hud.sim.chatTranslator.availability() });
+  })()`),
+  );
+  await shoot('compose-typed');
+  await page.click('.chat-compose-translate-btn');
+  await sleep(700);
+  console.log('composer now:', await page.evaluate(`document.getElementById('chat-input').value`));
+  await shoot('compose-translated');
+  await browser.close();
+  process.exit(0);
+}
 
 if (!OFF) {
   await page.evaluate(`(() => {
