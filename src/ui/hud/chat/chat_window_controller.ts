@@ -91,6 +91,12 @@ export interface ChatWindowControllerDeps {
   afterTabShown?(pane: HTMLElement): void;
   /** True on the online host: bare "/g" is guild online, general offline. */
   isOnline(): boolean;
+  /**
+   * Whether party and guild membership are settled. Online the guild arrives
+   * with an async social frame after login; latching the join-hint baseline
+   * before it lands would read a veteran's guild as a fresh join.
+   */
+  socialKnown(): boolean;
   /** Print a client-local teaching line into the chat log. */
   logHint(text: string): void;
 }
@@ -176,6 +182,7 @@ export class ChatWindowController {
     if (this.firstSayHintIn > 0 && --this.firstSayHintIn === 0) {
       this.deps.logHint(t(CHAT_HINT_KEYS.firstSay));
     }
+    if (!this.deps.socialKnown()) return;
     if (inParty === this.lastInParty && inGuild === this.lastInGuild) return;
     const prev =
       this.lastInParty === null ? null : { inParty: this.lastInParty, inGuild: this.lastInGuild };

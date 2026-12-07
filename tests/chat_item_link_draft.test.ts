@@ -46,6 +46,7 @@ describe('item links in a chat draft', () => {
       openWhoTab: () => false,
       openGroupFinder: () => {},
       isOnline: () => false,
+      socialKnown: () => true,
       logHint: () => {},
     });
     controller.init();

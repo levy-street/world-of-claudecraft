@@ -46,6 +46,7 @@ function dragEvent(type: string): Event {
 }
 
 interface Harness {
+  social: { known: boolean };
   controller: ChatWindowController;
   document: FakeDocument;
   input: FakeElement;
@@ -65,6 +66,7 @@ function makeHarness(
   isMobileLayout = false,
   online = false,
 ): Harness {
+  const social = { known: true };
   const document = new FakeDocument();
   const tabs = document.element('chatlog-tabs');
   tabs.clientWidth = 400;
@@ -114,9 +116,11 @@ function makeHarness(
     openGroupFinder: () => {},
     afterTabShown: (pane) => shownPanes.push(pane),
     isOnline: () => online,
+    socialKnown: () => social.known,
     logHint: (text) => hints.push(text),
   });
   return {
+    social,
     controller,
     document,
     input,
@@ -841,6 +845,21 @@ describe('ChatWindowController new-player channel teaching', () => {
     later.controller.observeSocial(false, false);
     later.controller.observeSocial(true, true);
     expect(later.hints).toEqual([]);
+  });
+
+  it('online: a guild that lands after login is not read as a fresh join', () => {
+    const harness = makeHarness({}, null, false, true);
+    harness.controller.init();
+    // Before the async social frame: membership unknown, nothing latches.
+    harness.social.known = false;
+    harness.controller.observeSocial(false, false);
+    harness.social.known = true;
+    harness.controller.observeSocial(true, true);
+    expect(harness.hints).toEqual([]);
+    // A real join after the baseline still teaches.
+    harness.controller.observeSocial(false, true);
+    harness.controller.observeSocial(true, true);
+    expect(harness.hints).toEqual([t('hudChrome.chatHints.joinedParty')]);
   });
 
   it('logging in already grouped prints nothing', () => {

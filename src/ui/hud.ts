@@ -1123,6 +1123,8 @@ export interface HudFeatures {
   dailyRewardsEnabled: boolean;
   devCommandsEnabled?: boolean;
   constrainedMemory?: boolean;
+  /** The online host (a ClientWorld): bare "/g" is guild online, general offline. */
+  online?: boolean;
 }
 
 export interface BugReportPayload {
@@ -2631,7 +2633,8 @@ export class Hud {
       showError: (text) => this.showError(text),
       openWhoTab: (filter) => this.socialWindow.openWhoTab(filter),
       openGroupFinder: () => this.dungeonFinderWindow.open(),
-      isOnline: () => this.sim.socialInfo !== null,
+      isOnline: () => this.features.online === true,
+      socialKnown: () => this.features.online !== true || this.sim.socialInfo !== null,
       logHint: (text) => this.log(text, HUD_LOG.TIP),
       afterTabShown: (pane) => {
         window.requestAnimationFrame(() => this.chatFollow.scrollToBottomIfPinned(pane));
