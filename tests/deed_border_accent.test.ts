@@ -1159,8 +1159,11 @@ describe('border accent graphics fairness (cosmetic identity, preset-identical)'
       // combat text crit and big-hit glows (tokens.css --glow-fct-crit x2,
       // --glow-fct-big, --glow-fct-big-crit) and the dungeon tracker completion flash add 6 decorative blurs: 119. Their
       // keyline (--fct-vivid-outline) is legibility and never rides the tier.
-      'the style graph owns 119 reviewed tier-shadow uses',
-    ).toHaveLength(119);
+      // The Extra Action button's frame glow and its urgent glow add 2 decorative
+      // blooms: 121. Its urgency also turns the rim and digits hot at every
+      // preset, so the read never depends on the bloom.
+      'the style graph owns 121 reviewed tier-shadow uses',
+    ).toHaveLength(121);
 
     for (const [name, body] of [
       [
