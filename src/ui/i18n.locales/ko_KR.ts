@@ -25678,21 +25678,28 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
   'hudChrome.extraAction.label': '추가 행동',
-  'hudChrome.extraAction.tooltip.rift_purify': '{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다.',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다.',
   'hudChrome.riftDuel.countdown': '{seconds}초 후 결투 시작',
   'hudChrome.riftDuel.timer': '{seconds}초',
   'hudChrome.riftDuel.winner': '{name} 승리!',
   'hudChrome.riftDuel.winnerYou': '승리했습니다!',
   'hudChrome.riftDuel.draw': '무승부!',
-  'hudChrome.riftDuel.hint': '상대의 기력을 모두 소진시키거나, 시간이 끝났을 때 더 많이 남기세요. 승자는 투사의 격노를 얻습니다.',
+  'hudChrome.riftDuel.hint':
+    '상대의 기력을 모두 소진시키거나, 시간이 끝났을 때 더 많이 남기세요. 승자는 투사의 격노를 얻습니다.',
   'hudChrome.riftDuel.staminaAria': '{name}: 기력 {value}/{max}',
   'hudChrome.keybinds.extraAction': '추가 행동 버튼',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '추가 행동 버튼',
-  'hudChrome.auraEffect.riftKit.corruption': '이 효과가 끝나면 파열하여 사망합니다. 추가 행동 버튼의 정화를 누르고 {channel}초 동안 가만히 있으면 씻어낼 수 있습니다.',
-  'hudChrome.auraEffect.riftKit.tether': '번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.',
-  'hudChrome.auraEffect.riftKit.champion': '도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.',
-  'hudChrome.auraEffect.riftKit.riftFury': '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. {every}초마다 {per}%씩 더 증가합니다.',
-  'hudChrome.auraEffect.riftKit.riftFuryMax': '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. 최대 위력입니다.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    '이 효과가 끝나면 파열하여 사망합니다. 추가 행동 버튼의 정화를 누르고 {channel}초 동안 가만히 있으면 씻어낼 수 있습니다.',
+  'hudChrome.auraEffect.riftKit.tether':
+    '번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.',
+  'hudChrome.auraEffect.riftKit.champion':
+    '도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. {every}초마다 {per}%씩 더 증가합니다.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. 최대 위력입니다.',
   'sim.rift.kit.name.mirror': '공허의 거울',
   'sim.rift.kit.name.mirrorBacklash': '거울 역류',
   'sim.rift.kit.name.mirrorShatter': '산산이 부서진 반영',
@@ -25728,5 +25735,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': '공허예언자 톨라리스',
   'worldContent.riftBossAliases.rift_boss_storm': '폭풍부름이 익사보르',
   'worldContent.riftBossAliases.rift_boss_tide': '심연아귀 크렐룬',
-  'guide.interfacePage.framesGovernedExtraAction': '프레임 편집은 추가 행동 버튼도 해제합니다. 추가 행동 버튼은 우두머리 전투가 한 가지 임무(치명적인 저주를 씻어내는 일 등)를 위해 건네주는 커다란 버튼으로, 전투가 부여하는 동안에만 시전 바 위에 나타나며 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투를 시작하기 전에 손이 닿기 쉬운 곳에 자리를 잡아 둘 수 있습니다.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    '프레임 편집은 추가 행동 버튼도 해제합니다. 추가 행동 버튼은 우두머리 전투가 한 가지 임무(치명적인 저주를 씻어내는 일 등)를 위해 건네주는 커다란 버튼으로, 전투가 부여하는 동안에만 시전 바 위에 나타나며 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투를 시작하기 전에 손이 닿기 쉬운 곳에 자리를 잡아 둘 수 있습니다.',
 };

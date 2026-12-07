@@ -24351,7 +24351,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '太阳出来了。回到木桩上，继续看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.extraAction.label': '额外动作',
-  'hudChrome.extraAction.tooltip.rift_purify': '引导{seconds}秒，洗去你身上的深渊腐化。引导期间你无法攻击或施法，移动或被昏迷会打断引导；受到伤害不会使其减慢。如果腐化在你净化之前结束，它会破裂并杀死你。',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '引导{seconds}秒，洗去你身上的深渊腐化。引导期间你无法攻击或施法，移动或被昏迷会打断引导；受到伤害不会使其减慢。如果腐化在你净化之前结束，它会破裂并杀死你。',
   'hudChrome.riftDuel.countdown': '{seconds}秒后开战',
   'hudChrome.riftDuel.timer': '{seconds}秒',
   'hudChrome.riftDuel.winner': '{name}获胜！',
@@ -24361,11 +24362,15 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.staminaAria': '{name}：耐力{value}/{max}',
   'hudChrome.keybinds.extraAction': '额外动作按钮',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '额外动作按钮',
-  'hudChrome.auraEffect.riftKit.corruption': '此效果结束时会破裂并杀死你。按下额外动作按钮上的净化，并原地不动{channel}秒即可将其洗去。',
-  'hudChrome.auraEffect.riftKit.tether': '闪电将你与另一个目标相连：你的移动速度降低{pct}%。拉开至少{yards}码的距离即可扯断连接，否则连接结束时会过载，同时打击你们两人。',
+  'hudChrome.auraEffect.riftKit.corruption':
+    '此效果结束时会破裂并杀死你。按下额外动作按钮上的净化，并原地不动{channel}秒即可将其洗去。',
+  'hudChrome.auraEffect.riftKit.tether':
+    '闪电将你与另一个目标相连：你的移动速度降低{pct}%。拉开至少{yards}码的距离即可扯断连接，否则连接结束时会过载，同时打击你们两人。',
   'hudChrome.auraEffect.riftKit.champion': '你赢得了挑战：你对裂隙首领造成的伤害提高{pct}%。',
-  'hudChrome.auraEffect.riftKit.riftFury': '裂隙在滋养它的主人：其造成的所有伤害提高{pct}%。每{every}秒再提高{per}%。',
-  'hudChrome.auraEffect.riftKit.riftFuryMax': '裂隙在滋养它的主人：其造成的所有伤害提高{pct}%，已达到最大强度。',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    '裂隙在滋养它的主人：其造成的所有伤害提高{pct}%。每{every}秒再提高{per}%。',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    '裂隙在滋养它的主人：其造成的所有伤害提高{pct}%，已达到最大强度。',
   'sim.rift.kit.name.mirror': '虚空之镜',
   'sim.rift.kit.name.mirrorBacklash': '镜像反噬',
   'sim.rift.kit.name.mirrorShatter': '破碎倒影',
@@ -24401,5 +24406,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': '托拉里斯，虚空先知',
   'worldContent.riftBossAliases.rift_boss_storm': '伊克萨沃，唤暴者',
   'worldContent.riftBossAliases.rift_boss_tide': '克雷伦，深渊巨口',
-  'guide.interfacePage.framesGovernedExtraAction': '“编辑框体”也会解锁额外动作按钮：这是首领战为某项特定任务（例如洗去致命的诅咒）交给你的那个大按钮；它只在战斗赋予它时出现在施法条上方，处于解锁状态时会显示自己的名称标签，因此你可以在开怪前就把它放在顺手的位置。',
+  'guide.interfacePage.framesGovernedExtraAction':
+    '“编辑框体”也会解锁额外动作按钮：这是首领战为某项特定任务（例如洗去致命的诅咒）交给你的那个大按钮；它只在战斗赋予它时出现在施法条上方，处于解锁状态时会显示自己的名称标签，因此你可以在开怪前就把它放在顺手的位置。',
 };

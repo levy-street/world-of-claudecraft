@@ -25678,21 +25678,28 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '日が昇った。柱に戻って、また見張りだ。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.extraAction.label': 'エクストラアクション',
-  'hudChrome.extraAction.tooltip.rift_purify': '{seconds}秒間詠唱し、自身の深淵の腐敗を洗い流す。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ダメージを受けても遅れない。浄化する前に腐敗が切れると、破裂して死亡する。',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '{seconds}秒間詠唱し、自身の深淵の腐敗を洗い流す。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ダメージを受けても遅れない。浄化する前に腐敗が切れると、破裂して死亡する。',
   'hudChrome.riftDuel.countdown': '{seconds}秒後に開始',
   'hudChrome.riftDuel.timer': '{seconds}秒',
   'hudChrome.riftDuel.winner': '{name}の勝利！',
   'hudChrome.riftDuel.winnerYou': 'あなたの勝利！',
   'hudChrome.riftDuel.draw': '引き分け！',
-  'hudChrome.riftDuel.hint': '相手のスタミナを削り切るか、時間切れの時点でより多く残せば勝ち。勝者はチャンピオンの憤怒を得る。',
+  'hudChrome.riftDuel.hint':
+    '相手のスタミナを削り切るか、時間切れの時点でより多く残せば勝ち。勝者はチャンピオンの憤怒を得る。',
   'hudChrome.riftDuel.staminaAria': '{name}：スタミナ {value}/{max}',
   'hudChrome.keybinds.extraAction': 'エクストラアクションボタン',
   'hudChrome.interfaceUnlock.frameNames.extraAction': 'エクストラアクションボタン',
-  'hudChrome.auraEffect.riftKit.corruption': '効果が切れると破裂し、死亡する。エクストラアクションボタンの浄化を押し、{channel}秒間動かずにいれば洗い流せる。',
-  'hudChrome.auraEffect.riftKit.tether': '稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。',
-  'hudChrome.auraEffect.riftKit.champion': '挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。',
-  'hudChrome.auraEffect.riftKit.riftFury': 'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。{every}秒ごとにさらに{per}%増加する。',
-  'hudChrome.auraEffect.riftKit.riftFuryMax': 'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。これが最大の強さだ。',
+  'hudChrome.auraEffect.riftKit.corruption':
+    '効果が切れると破裂し、死亡する。エクストラアクションボタンの浄化を押し、{channel}秒間動かずにいれば洗い流せる。',
+  'hudChrome.auraEffect.riftKit.tether':
+    '稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。',
+  'hudChrome.auraEffect.riftKit.champion':
+    '挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。{every}秒ごとにさらに{per}%増加する。',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。これが最大の強さだ。',
   'sim.rift.kit.name.mirror': '虚空の鏡',
   'sim.rift.kit.name.mirrorBacklash': '鏡の反動',
   'sim.rift.kit.name.mirrorShatter': '砕けた映し身',
@@ -25728,5 +25735,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': 'トラリス、虚空の見者',
   'worldContent.riftBossAliases.rift_boss_storm': 'イクサヴォル、嵐を呼ぶ者',
   'worldContent.riftBossAliases.rift_boss_tide': 'クレラン、深淵の顎',
-  'guide.interfacePage.framesGovernedExtraAction': '「フレームを編集」ではエクストラアクションボタンも動かせるようになります。これはボス戦がひとつの役目（命取りの呪いを洗い流すなど）のために手渡してくる大きなボタンで、戦闘がそれを与えているあいだだけ詠唱バーの上に現れ、ロック解除中は名前チップを表示します。戦闘開始前に、手の届きやすい位置へ置いておけます。',
+  'guide.interfacePage.framesGovernedExtraAction':
+    '「フレームを編集」ではエクストラアクションボタンも動かせるようになります。これはボス戦がひとつの役目（命取りの呪いを洗い流すなど）のために手渡してくる大きなボタンで、戦闘がそれを与えているあいだだけ詠唱バーの上に現れ、ロック解除中は名前チップを表示します。戦闘開始前に、手の届きやすい位置へ置いておけます。',
 };
