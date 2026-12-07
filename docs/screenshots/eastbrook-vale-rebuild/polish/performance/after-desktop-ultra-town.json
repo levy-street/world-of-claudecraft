@@ -14,7 +14,7 @@
     "mode": "composite-sha256",
     "algorithm": "sha256",
     "baselineRevision": "3ab740db453bd8b5858a52c304edc811c9d520ca",
-    "fingerprint": "7c49acee907977cb7566ca0bdf357c3a93291c2beadadf996cddc03dd2c9b67f",
+    "fingerprint": "2042dc9090b47bf6894a80eb795678e12762760b218aa12eff9f33b0c6339c6f",
     "components": {
       "townAsset": {
         "source": "scripts/assets/eastbrook_town/source_fingerprint.mjs",
@@ -31,7 +31,7 @@
       "runtimeRender": {
         "town": {
           "path": "src/render/eastbrook_town.ts",
-          "sha256": "fc61568e3922c96c6275990fce796981890afaf1ef5cca992c790a8a84e136b3"
+          "sha256": "ac79dc486c9d002849aa7f1668851950c2faac819fb41096869a4c435bb25fbf"
         },
         "mailbox": {
           "path": "src/render/mailbox.ts",
@@ -43,7 +43,7 @@
         },
         "renderer": {
           "path": "src/render/renderer.ts",
-          "sha256": "5175470a9e1ace45d3eaa8637d2223fc17e146ed1a71d6af87a84c4ac9e3a77c"
+          "sha256": "71763256f25c748cd43b52d41ef591123642cfd16e813cbdcd247cc887fb9f76"
         },
         "entityGroundSample": {
           "path": "src/render/entity_ground_sample.ts",
@@ -67,7 +67,7 @@
         "sourceFingerprint": "af805f54baf524db91b6f37559ee795eabef847f8cc9e05c6619f2f741502060",
         "glb": {
           "path": "public/models/props/mailbox_pillar.glb",
-          "sha256": "4316868bb3b5f060870049dccae68670d47c70f75c72d643c41a0d2eb17179ef"
+          "sha256": "0664c4c964662992d0acf534b0ff8954a5dc6af0ed6e6b00f4341cb7bc486d51"
         }
       },
       "noticeboard": {
@@ -75,7 +75,7 @@
         "sourceFingerprint": "4da7386767712ba3cfa7aa703d1ec55781f3dc93253d04a7d11cd4d8f945dcc3",
         "glb": {
           "path": "public/models/props/eastbrook_noticeboard.glb",
-          "sha256": "9972881bd536754290f0541d2381928fae65643d53f54bc2cd60b43f193c6153"
+          "sha256": "86aa7cc0d82dcbe26e5cb3783849ad064711dba48635c63e813439c28641b57b"
         }
       },
       "captureContract": {

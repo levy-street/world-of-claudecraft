@@ -1440,7 +1440,9 @@ const ACCEPTED_POLISH_V2_METADATA_SHA256 =
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
   // Re-minted for the per-zone sun: renderer.ts asks zone_sun.ts for the sun and moon of the zone it stands in. No capture was retaken.
-  'd66d129946436947252964ef577ee6bb9ffe7a372358e8898f782440ef32be4b';
+  // Re-minted for the graphics upgrade rebased onto main: renderer.ts, the town, and the
+  // mailbox and noticeboard with their backs sealed. No capture was retaken.
+  '43e774c7c3168f8ac63748e6cf1958328fe421c6b62fa1cba4ff8b2d6084d6cc';
 const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // Re-minted for the painted town buildings and stood-down square dressing (eastbrook_layout.ts records, eastbrook_town.ts dressing gate). No capture was retaken.
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
@@ -1500,7 +1502,9 @@ const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
   // Re-minted for the per-zone sun: renderer.ts asks zone_sun.ts for the sun and moon of the zone it stands in. No capture was retaken.
-  '7c49acee907977cb7566ca0bdf357c3a93291c2beadadf996cddc03dd2c9b67f';
+  // Re-minted for the graphics upgrade rebased onto main: renderer.ts, the town, and the
+  // mailbox and noticeboard with their backs sealed. No capture was retaken.
+  '2042dc9090b47bf6894a80eb795678e12762760b218aa12eff9f33b0c6339c6f';
 const ACCEPTED_POLISH_V2_METADATA = readJsonFile<CaptureMetadata>(ACCEPTED_POLISH_V2_METADATA_PATH);
 const ACCEPTED_POLISH_V2_PROVENANCE = ACCEPTED_POLISH_V2_METADATA.polishProvenance;
 const ACCEPTED_POLISH_V2_TOWN_CONTRACT = ACCEPTED_POLISH_V2_METADATA.records[0]?.townContract;
@@ -2931,7 +2935,10 @@ describe('Eastbrook polish performance and contact evidence', () => {
       // again over the re-swept evidence. No capture was retaken.
       // The per-zone sun (renderer.ts): recomputed LAST over the re-swept evidence. No
       // capture was retaken.
-    ).toBe('505e06a2ad7609fad9141bc16ac65dc848d08a5931c6c08377926b5dea782c6b');
+      // The graphics upgrade rebased onto main (renderer.ts, the town, the sealed
+      // mailbox and noticeboard): recomputed LAST over the re-swept evidence. No
+      // capture was retaken.
+    ).toBe('bf23fd2ef531cf68581087d47de54544c1d3eb2a8f4afe8f02571336432e0d4f');
   });
 
   it('binds every historical after record to its accepted source and asset provenance', () => {

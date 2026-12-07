@@ -742,7 +742,9 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
   // Re-minted for the per-zone sun: renderer.ts asks zone_sun.ts for the sun and moon of the zone it stands in. No capture was retaken.
-  '7c49acee907977cb7566ca0bdf357c3a93291c2beadadf996cddc03dd2c9b67f';
+  // Re-minted for the graphics upgrade rebased onto main: renderer.ts, the town, and the
+  // mailbox and noticeboard with their backs sealed. No capture was retaken.
+  '2042dc9090b47bf6894a80eb795678e12762760b218aa12eff9f33b0c6339c6f';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [
