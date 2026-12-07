@@ -170,6 +170,7 @@ function makeChatWindow(activeTab: 'world' | 'general', chatLog: HTMLElement) {
     openWhoTab: () => false,
     openGroupFinder: () => {},
     isOnline: () => false,
+    socialKnown: () => true,
     logHint: () => {},
   });
   Object.assign(chatWindow as unknown as Record<string, unknown>, { activeChatTab: activeTab });
