@@ -1,0 +1,364 @@
+import { describe, expect, it } from 'vitest';
+import type { GfxTier } from '../src/render/gfx';
+import {
+  createRiftKitShardRowPool,
+  isRiftVoidShard,
+  RIFT_KIT_MIRROR_TELL_MAX,
+  RIFT_KIT_PALETTES,
+  RIFT_VOID_SHARD_CAST_ID,
+  riftKitBarFillCenterX,
+  riftKitBoltPointsInto,
+  riftKitChainHopAlpha,
+  riftKitCorruptionPlanInto,
+  riftKitDomePlanInto,
+  riftKitDuelRingPlanInto,
+  riftKitEffectLayers,
+  riftKitFuryStrength,
+  riftKitLayerRequired,
+  riftKitLayerVisible,
+  riftKitMirrorTellInto,
+  riftKitMirrorTellTargets,
+  riftKitParticleScale,
+  riftKitProgress,
+  riftKitShardWarningsInto,
+  riftKitStaminaFraction,
+  riftKitTetherIntensity,
+  riftKitTetherStretch,
+  riftKitUndertowFlowFraction,
+  riftKitUndertowWavePlanInto,
+} from '../src/render/rift_boss_kit_fx_core';
+import type { RiftBossKitView, RiftKitEffectView } from '../src/sim/rift/rift_boss_kit/types';
+
+const base = { id: 1, remaining: 1, total: 2 };
+
+/** One effect per kind and phase (every case the painters draw). */
+const ALL_EFFECTS: RiftKitEffectView[] = [
+  ...(['gather', 'active', 'shatter', 'broken'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'mirror',
+      phase,
+      realId: 10,
+      copyIds: [11, 12, 13],
+    }),
+  ),
+  ...(['windup', 'active'] as const).map(
+    (phase): RiftKitEffectView => ({ ...base, kind: 'reflect', phase, bossId: 10 }),
+  ),
+  { ...base, kind: 'reflectHit', bossId: 10, casterId: 2 },
+  ...(['falling', 'impact'] as const).map(
+    (phase): RiftKitEffectView => ({ ...base, kind: 'shard', phase, x: 1, z: 2, radius: 3.5 }),
+  ),
+  { ...base, kind: 'chainCast', bossId: 10, targetId: 2, jumpRadius: 6 },
+  { ...base, kind: 'chainBolt', bossId: 10, hops: [2, 3] },
+  ...(['linked', 'broken', 'overload'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'tether',
+      phase,
+      aId: 2,
+      bId: 3,
+      breakDistance: 13,
+    }),
+  ),
+  ...(['cast', 'pull', 'wave'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'undertow',
+      phase,
+      x: 0,
+      z: 0,
+      waveRadius: 8,
+      knockRadius: 18,
+    }),
+  ),
+  ...(['marked', 'purified', 'rupture'] as const).flatMap((phase) =>
+    [false, true].map(
+      (purifying): RiftKitEffectView => ({
+        ...base,
+        kind: 'corruption',
+        phase,
+        targetId: 2,
+        purifying,
+      }),
+    ),
+  ),
+  ...(['countdown', 'fight', 'result'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'duel',
+      phase,
+      x: 0,
+      z: 0,
+      radius: 3.6,
+      aId: 2,
+      bId: 3,
+      aStamina: 50,
+      bStamina: 80,
+      maxStamina: 100,
+      winnerId: phase === 'result' ? 2 : null,
+    }),
+  ),
+];
+
+const TIERS: GfxTier[] = ['low', 'medium', 'high', 'ultra', 'insane'];
+
+describe('rift boss kit fx: layers and presets', () => {
+  it('every kind and phase draws at least one REQUIRED layer, on every preset including low', () => {
+    for (const effect of ALL_EFFECTS) {
+      const layers = riftKitEffectLayers(effect);
+      const required = layers.filter(riftKitLayerRequired);
+      expect(required.length, `${effect.kind}`).toBeGreaterThan(0);
+      for (const tier of TIERS) {
+        for (const layer of required) expect(riftKitLayerVisible(layer, tier)).toBe(true);
+        expect(layers.some((l) => riftKitLayerVisible(l, tier))).toBe(true);
+      }
+    }
+  });
+
+  it('the actionable reads are required layers (never shed by a preset)', () => {
+    for (const layer of [
+      'reflect-dome',
+      'tether-beam',
+      'chain-target-mark',
+      'undertow-danger',
+      'undertow-flow',
+      'corruption-mark',
+      'duel-ring',
+      'duel-bars',
+      'shard-impact',
+    ] as const) {
+      expect(riftKitLayerRequired(layer)).toBe(true);
+      expect(riftKitLayerVisible(layer, 'low')).toBe(true);
+    }
+  });
+
+  it('low sheds garnish only, and thins particles without zeroing them', () => {
+    expect(riftKitLayerVisible('chain-sparks', 'low')).toBe(false);
+    expect(riftKitLayerVisible('chain-sparks', 'medium')).toBe(true);
+    expect(riftKitLayerVisible('undertow-spray', 'low')).toBe(false);
+    expect(riftKitParticleScale('low')).toBeGreaterThan(0);
+    expect(riftKitParticleScale('low')).toBeLessThan(riftKitParticleScale('high'));
+  });
+
+  it('maps the purify channel and the phases to their looks', () => {
+    const marked = ALL_EFFECTS.find(
+      (e) => e.kind === 'corruption' && e.phase === 'marked' && !e.purifying,
+    )!;
+    const purifying = ALL_EFFECTS.find(
+      (e) => e.kind === 'corruption' && e.phase === 'marked' && e.purifying,
+    )!;
+    expect(riftKitEffectLayers(marked)).not.toContain('corruption-purify');
+    expect(riftKitEffectLayers(purifying)).toContain('corruption-purify');
+    const wave = ALL_EFFECTS.find((e) => e.kind === 'undertow' && e.phase === 'wave')!;
+    expect(riftKitEffectLayers(wave)).toContain('undertow-wave');
+    const cast = ALL_EFFECTS.find((e) => e.kind === 'undertow' && e.phase === 'cast')!;
+    expect(riftKitEffectLayers(cast)).toContain('undertow-danger');
+  });
+});
+
+describe('rift boss kit fx: palettes', () => {
+  it('gives each boss its own colour family', () => {
+    expect(RIFT_KIT_PALETTES.arcane.primary).toBe(0x9a4dff);
+    expect(RIFT_KIT_PALETTES.storm.primary).toBe(0x3fb2ff);
+    expect(RIFT_KIT_PALETTES.tide.primary).toBe(0x22d3c5);
+    expect(RIFT_KIT_PALETTES.brute.primary).toBe(0xffa531);
+    const primaries = new Set(Object.values(RIFT_KIT_PALETTES).map((p) => p.primary));
+    expect(primaries.size).toBe(4);
+  });
+});
+
+describe('rift boss kit fx: Tholaris', () => {
+  it('the mirror tell is subtle and only on the real boss', () => {
+    const tell = { glint: 0, glintSize: 0, stream: 0 };
+    let peak = 0;
+    for (let t = 0; t < 12; t += 0.01) {
+      riftKitMirrorTellInto(tell, t);
+      peak = Math.max(peak, tell.glint, tell.stream);
+    }
+    expect(peak).toBeGreaterThan(0.15);
+    expect(peak).toBeLessThanOrEqual(RIFT_KIT_MIRROR_TELL_MAX);
+    expect(riftKitMirrorTellInto(tell, 0).glint).toBe(0);
+    const active: RiftKitEffectView = {
+      ...base,
+      kind: 'mirror',
+      phase: 'active',
+      realId: 10,
+      copyIds: [11, 12, 13],
+    };
+    expect(riftKitMirrorTellTargets(active as Extract<RiftKitEffectView, { kind: 'mirror' }>)).toBe(
+      10,
+    );
+    const gather = { ...active, phase: 'gather' } as Extract<RiftKitEffectView, { kind: 'mirror' }>;
+    expect(riftKitMirrorTellTargets(gather)).toBeNull();
+  });
+
+  it('the reflect dome grows through the windup and holds bright when active', () => {
+    const plan = { scale: 0, edges: 0, fill: 0, ring: 0, spin: 0 };
+    riftKitDomePlanInto(plan, 'windup', 2, 2, 0);
+    const start = { ...plan };
+    riftKitDomePlanInto(plan, 'windup', 0, 2, 0);
+    expect(plan.scale).toBeGreaterThan(start.scale);
+    expect(plan.edges).toBeGreaterThan(start.edges);
+    expect(plan.scale).toBeCloseTo(1);
+    riftKitDomePlanInto(plan, 'active', 1.5, 3, 1);
+    expect(plan.edges).toBeGreaterThan(0.75);
+    expect(plan.fill).toBeGreaterThan(0.15);
+  });
+
+  it('turns live void shards into reused meteor rows, impact rows land at once', () => {
+    const view: RiftBossKitView = {
+      instanceId: 7,
+      bossId: 10,
+      boss: 'arcane',
+      rank: 'A',
+      furyStacks: 0,
+      effects: [
+        {
+          id: 3,
+          kind: 'shard',
+          phase: 'falling',
+          x: 4,
+          z: 5,
+          radius: 3.5,
+          remaining: 1.2,
+          total: 2.2,
+        },
+        {
+          id: 4,
+          kind: 'shard',
+          phase: 'impact',
+          x: 6,
+          z: 7,
+          radius: 3.5,
+          remaining: 0.5,
+          total: 0.7,
+        },
+        { id: 5, kind: 'reflect', phase: 'windup', bossId: 10, remaining: 1, total: 2 },
+      ],
+    };
+    const pool = createRiftKitShardRowPool();
+    const rows = riftKitShardWarningsInto(pool, view);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toMatchObject({
+      id: 'rift-void-shard:7:3',
+      x: 4,
+      z: 5,
+      radius: 3.5,
+      duration: 2.2,
+      remaining: 1.2,
+    });
+    expect(rows[0].warningLead).toBeGreaterThan(0);
+    expect(rows[0].warningLead).toBeLessThan(rows[0].duration);
+    expect(rows[1]).toMatchObject({ id: 'rift-void-shard:7:4', remaining: 0 });
+    const first = rows[0];
+    const firstId = rows[0].id;
+    const again = riftKitShardWarningsInto(pool, view);
+    expect(again).toBe(rows); // the live array is reused
+    expect(again[0]).toBe(first); // and so are the row objects
+    expect(again[0].id).toBe(firstId); // and keeps its id
+    expect(riftKitShardWarningsInto(pool, null)).toHaveLength(0);
+    expect(pool.pool).toHaveLength(2); // pooled rows survive an empty frame
+    expect(riftKitShardWarningsInto(pool, view)[0]).toBe(first);
+    expect(isRiftVoidShard(RIFT_VOID_SHARD_CAST_ID)).toBe(true);
+    expect(isRiftVoidShard('Hoard Sweep')).toBe(false);
+  });
+});
+
+describe('rift boss kit fx: Ixavor', () => {
+  it('chain hops light up in order and fade over the tail', () => {
+    expect(riftKitChainHopAlpha(0, 0, 0.8)).toBe(0);
+    expect(riftKitChainHopAlpha(0.06, 0, 0.8)).toBeGreaterThan(0.9);
+    expect(riftKitChainHopAlpha(0.06, 1, 0.8)).toBe(0);
+    expect(riftKitChainHopAlpha(0.2, 1, 0.8)).toBeGreaterThan(0.9);
+    expect(riftKitChainHopAlpha(0.8, 0, 0.8)).toBe(0);
+  });
+
+  it('the tether escalates as its timer runs out and reads the break distance', () => {
+    expect(riftKitTetherIntensity(6, 6)).toBe(0);
+    expect(riftKitTetherIntensity(0, 6)).toBe(1);
+    expect(riftKitTetherIntensity(2, 6)).toBeGreaterThan(riftKitTetherIntensity(4, 6));
+    expect(riftKitTetherStretch(6.5, 13)).toBeCloseTo(0.5);
+    expect(riftKitTetherStretch(20, 13)).toBe(1);
+  });
+
+  it('bolt points keep exact endpoints and wobble between them', () => {
+    const out = new Float32Array(13 * 3);
+    riftKitBoltPointsInto(0, 1, 0, 10, 1, 0, 3, 7, 0.6, out);
+    expect(out[0]).toBeCloseTo(0);
+    expect(out[1]).toBeCloseTo(1);
+    expect(out[36]).toBeCloseTo(10);
+    expect(out[37]).toBeCloseTo(1);
+    let deviation = 0;
+    for (let i = 1; i < 12; i++) deviation = Math.max(deviation, Math.abs(out[i * 3 + 2]));
+    expect(deviation).toBeGreaterThan(0.05);
+    expect(deviation).toBeLessThan(2);
+  });
+});
+
+describe('rift boss kit fx: Krellun', () => {
+  it('flow rings travel inward', () => {
+    const a = riftKitUndertowFlowFraction(0, 5, 0.1);
+    const b = riftKitUndertowFlowFraction(0, 5, 0.3);
+    expect(b).toBeLessThan(a);
+    expect(a).toBeLessThanOrEqual(1);
+    expect(b).toBeGreaterThanOrEqual(0);
+  });
+
+  it('the breaking wave travels from inside the danger zone past the knock radius', () => {
+    const w = { radius: 0, height: 0, alpha: 0 };
+    riftKitUndertowWavePlanInto(w, 0.9, 0.9, 8, 18);
+    expect(w.radius).toBeLessThan(8);
+    riftKitUndertowWavePlanInto(w, 0, 0.9, 8, 18);
+    expect(w.radius).toBeCloseTo(18);
+    expect(w.alpha).toBe(0);
+    riftKitUndertowWavePlanInto(w, 0.45, 0.9, 8, 18);
+    expect(w.height).toBeGreaterThan(0.5);
+  });
+
+  it('the corruption ring shrinks and turns urgent in the last three seconds', () => {
+    const plan = { ringRadius: 0, urgency: 0, pulseHz: 0 };
+    riftKitCorruptionPlanInto(plan, 9, 9);
+    const start = plan.ringRadius;
+    expect(plan.urgency).toBe(0);
+    riftKitCorruptionPlanInto(plan, 1, 9);
+    expect(plan.ringRadius).toBeLessThan(start);
+    expect(plan.urgency).toBeGreaterThan(0.6);
+    expect(plan.pulseHz).toBeGreaterThan(3);
+  });
+});
+
+describe('rift boss kit fx: Durgan', () => {
+  it('stamina fractions clamp and the fill stays left-anchored', () => {
+    expect(riftKitStaminaFraction(50, 100)).toBe(0.5);
+    expect(riftKitStaminaFraction(-5, 100)).toBe(0);
+    expect(riftKitStaminaFraction(5, 0)).toBe(1);
+    // Fill width f*W with center.x c: its left edge sits at -c*f*W, which must
+    // equal the backing's left edge -W/2 for every fraction.
+    for (const f of [0.1, 0.5, 1]) expect(riftKitBarFillCenterX(f) * f).toBeCloseTo(0.5);
+  });
+
+  it('the ring wall rises through the countdown and heats through the fight', () => {
+    const plan = { wall: 0, rim: 0, heat: 0 };
+    riftKitDuelRingPlanInto(plan, 'countdown', 3, 3);
+    expect(plan.wall).toBe(0);
+    expect(plan.rim).toBeGreaterThan(0.5);
+    riftKitDuelRingPlanInto(plan, 'countdown', 0, 3);
+    expect(plan.wall).toBe(1);
+    riftKitDuelRingPlanInto(plan, 'fight', 0, 10);
+    expect(plan.heat).toBe(1);
+    riftKitDuelRingPlanInto(plan, 'result', 0, 2);
+    expect(plan.wall).toBe(0);
+  });
+});
+
+describe('rift boss kit fx: shared', () => {
+  it('progress and fury strength clamp', () => {
+    expect(riftKitProgress(1, 2)).toBe(0.5);
+    expect(riftKitProgress(5, 2)).toBe(0);
+    expect(riftKitProgress(1, 0)).toBe(1);
+    expect(riftKitFuryStrength(0)).toBe(0);
+    expect(riftKitFuryStrength(1)).toBeGreaterThan(0);
+    expect(riftKitFuryStrength(40)).toBe(1);
+  });
+});

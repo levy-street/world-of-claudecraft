@@ -1,0 +1,266 @@
+// The ranked-rift boss kit VFX coordinator: reads IWorld.riftBossKit() (the
+// wire-safe view both worlds hand the renderer) and drives the four per-boss
+// painters (rift_kit_void_fx.ts Tholaris, rift_kit_storm_fx.ts Ixavor,
+// rift_kit_tide_fx.ts Krellun, rift_kit_duel_fx.ts Durgan) plus the S-rank
+// Rift Fury aura, all on the pooled toolkit in rift_kit_fx_kit.ts. Pure
+// planning lives in rift_boss_kit_fx_core.ts.
+//
+// Lifecycle: RiftDeathZoneVisuals builds it with the rest of the rift scope
+// and syncs it beside the hoard cues (no renderer.ts wiring). Everything is
+// built ONCE here and attached through the compile gate
+// (attachSceneGroupGated), every pool hidden until used: no live-frame
+// material, geometry, light or scene attach. The void shard's falling read is
+// the reused raid meteor (MageGroundFx, fed by riftKitShardWarningsInto).
+//
+// Render never mutates the world: entity positions are read, smoothed and
+// drawn; nothing is written back.
+
+import * as THREE from 'three';
+import type { RiftBossKitView } from '../sim/rift/rift_boss_kit/types';
+import type { IWorld } from '../world_api';
+import { floorVfxRenderOrder } from './floor_vfx_layer';
+import { attachSceneGroupGated } from './gated_scene_attach';
+import { GFX, type GfxTier } from './gfx';
+import { setRenderCategory } from './renderer_diagnostics';
+import {
+  RIFT_KIT_FURY_COLOR,
+  riftKitFuryStrength,
+  riftKitLayerVisible,
+  riftKitParticleScale,
+} from './rift_boss_kit_fx_core';
+import { RiftKitDuelFx } from './rift_kit_duel_fx';
+import {
+  BoltBatch,
+  BurstPool,
+  ColumnPool,
+  FlashPool,
+  KitAnchors,
+  type KitFx,
+  KitGeometry,
+  KitResources,
+  RingPool,
+} from './rift_kit_fx_kit';
+import { RiftKitStormFx } from './rift_kit_storm_fx';
+import { RiftKitTideFx } from './rift_kit_tide_fx';
+import { RiftKitVoidFx } from './rift_kit_void_fx';
+import { buildRiftVoidMeteorStandIn } from './rift_void_meteor_stand_in';
+
+type Glow = THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+
+export class RiftBossKitFx {
+  readonly readyForEntry: Promise<void>;
+  private readonly root = new THREE.Group();
+  private readonly res = new KitResources();
+  private readonly fx: KitFx;
+  private readonly voidFx: RiftKitVoidFx;
+  private readonly stormFx: RiftKitStormFx;
+  private readonly tideFx: RiftKitTideFx;
+  private readonly duelFx: RiftKitDuelFx;
+  private readonly furyShell: Glow;
+  private readonly furyRing: Glow;
+  private readonly bursts: readonly BurstPool[];
+  private readonly oneShots: readonly { update(dt: number): void }[];
+  private view: RiftBossKitView | null = null;
+  private lastInstance = -1;
+  private disposed = false;
+
+  constructor(
+    scene: THREE.Scene,
+    groundY: (x: number, z: number) => number,
+    world: IWorld | undefined,
+    compileGate?: (target: THREE.Object3D) => Promise<unknown>,
+    private readonly reducedMotion: () => boolean = () => false,
+    shake?: (amount: number) => void,
+    tier: GfxTier = GFX.tier,
+  ) {
+    this.root.name = 'rift-boss-kit-fx';
+    setRenderCategory(this.root, 'ui3d');
+    const res = this.res;
+    const geo = new KitGeometry(res);
+    const low = !riftKitLayerVisible('chain-sparks', tier);
+    const sparks = new BurstPool(this.root, res, geo.shard, 320, 'rift-kit-sparks', 3);
+    const shards = new BurstPool(this.root, res, geo.shard, 160, 'rift-kit-shards', 5);
+    const ink = new BurstPool(
+      this.root,
+      res,
+      geo.shard,
+      96,
+      'rift-kit-ink',
+      11,
+      res.wash(0xffffff, 0.92),
+    );
+    const rings = new RingPool(this.root, res, geo, 16);
+    const flashes = new FlashPool(this.root, res, geo, 12);
+    const columns = new ColumnPool(this.root, res, geo, 8);
+    this.fx = {
+      res,
+      geo,
+      bolts: new BoltBatch(this.root, res, geo, 320),
+      sparks,
+      shards,
+      ink,
+      rings,
+      flashes,
+      columns,
+      anchors: new KitAnchors(world),
+      groundY,
+      low,
+      particleScale: riftKitParticleScale(tier),
+      shake: (amount) => {
+        if (!this.reducedMotion()) shake?.(amount);
+      },
+      time: 0,
+      calm: false,
+    };
+    this.bursts = [sparks, shards, ink];
+    this.oneShots = [rings, flashes, columns];
+    this.voidFx = new RiftKitVoidFx(this.root, this.fx);
+    this.stormFx = new RiftKitStormFx(this.root, this.fx);
+    this.tideFx = new RiftKitTideFx(this.root, this.fx);
+    this.duelFx = new RiftKitDuelFx(this.root, this.fx);
+    this.furyShell = new THREE.Mesh(geo.sphere, res.glow(RIFT_KIT_FURY_COLOR, 0, THREE.BackSide));
+    this.furyShell.name = 'rift-kit-fury-aura';
+    this.furyRing = new THREE.Mesh(geo.ring, res.glow(RIFT_KIT_FURY_COLOR, 0));
+    this.furyRing.name = 'rift-kit-fury-ring';
+    this.furyShell.renderOrder = floorVfxRenderOrder('encounter', 19);
+    this.furyRing.renderOrder = floorVfxRenderOrder('encounter', 12);
+    for (const m of [this.furyShell, this.furyRing]) {
+      m.visible = false;
+      m.frustumCulled = false;
+      this.root.add(m);
+    }
+    // The void shard's reused raid meteor mints its `:void` materials at the
+    // first shard; their hidden twin links under this same gate.
+    this.root.add(buildRiftVoidMeteorStandIn(res));
+    // Every pool is built and present (hidden) when the gate compiles the root,
+    // so each program links before the first kit fight ever draws it.
+    this.readyForEntry = attachSceneGroupGated(
+      scene,
+      this.root,
+      compileGate,
+      () => this.disposed,
+    ).catch(() => {});
+  }
+
+  /** The live kit view for this frame (null outside a ranked kit fight). */
+  sync(view: RiftBossKitView | null): void {
+    if (this.disposed) return;
+    this.view = view;
+  }
+
+  update(dt: number): void {
+    if (this.disposed) return;
+    const fx = this.fx;
+    const step = Math.max(0, Math.min(0.1, dt));
+    fx.time += step;
+    fx.calm = this.reducedMotion();
+    const view = this.view;
+    if (view && view.instanceId !== this.lastInstance) {
+      this.lastInstance = view.instanceId;
+      this.voidFx.clear();
+      this.stormFx.clear();
+      this.tideFx.clear();
+      this.duelFx.clear();
+    }
+    fx.anchors.beginFrame(step);
+    fx.bolts.begin();
+    this.voidFx.begin();
+    this.stormFx.begin();
+    this.tideFx.begin();
+    this.duelFx.begin();
+    this.voidFx.reset();
+    this.stormFx.reset();
+    this.tideFx.reset();
+    this.duelFx.reset();
+    this.furyShell.visible = this.furyRing.visible = false;
+    if (view) {
+      const id = view.instanceId;
+      for (const e of view.effects) {
+        switch (e.kind) {
+          case 'mirror':
+            this.voidFx.mirror(e, id, step);
+            break;
+          case 'reflect':
+            this.voidFx.reflect(e, id, step);
+            break;
+          case 'reflectHit':
+            this.voidFx.reflectHit(e, id);
+            break;
+          case 'shard':
+            this.voidFx.shard(e, id);
+            break;
+          case 'chainCast':
+            this.stormFx.chainCast(e, id);
+            break;
+          case 'chainBolt':
+            this.stormFx.chainBolt(e, id);
+            break;
+          case 'tether':
+            this.stormFx.tether(e, id);
+            break;
+          case 'undertow':
+            this.tideFx.undertow(e, id, step);
+            break;
+          case 'corruption':
+            this.tideFx.corruptionMark(e, id);
+            break;
+          case 'duel':
+            this.duelFx.duel(e, id);
+            break;
+        }
+      }
+      this.fury(view);
+    }
+    this.voidFx.end();
+    this.stormFx.end(step);
+    this.tideFx.end(step);
+    this.duelFx.end(step);
+    fx.bolts.end();
+    for (const b of this.bursts) b.update(step);
+    for (const o of this.oneShots) o.update(step);
+    fx.anchors.endFrame();
+  }
+
+  /** S rank: Rift Fury stacks swell a red aura round the boss. */
+  private fury(view: RiftBossKitView): void {
+    const k = riftKitFuryStrength(view.furyStacks);
+    if (k <= 0) return;
+    const boss = this.fx.anchors.get(view.bossId);
+    if (!boss?.live) return;
+    const pulse = 0.8 + 0.2 * Math.sin(this.fx.time * (2 + 4 * k));
+    this.furyShell.visible = this.furyRing.visible = true;
+    const r = boss.height * 0.55;
+    this.furyShell.position.set(boss.x, boss.y + boss.height * 0.5, boss.z);
+    this.furyShell.scale.set(r, boss.height * 0.62, r);
+    this.furyShell.material.opacity = 0.22 * k * pulse;
+    this.furyRing.position.set(boss.x, boss.y + 0.12, boss.z);
+    const rr = r * (1.4 + 0.2 * k);
+    this.furyRing.scale.set(rr, 1, rr);
+    this.furyRing.material.opacity = 0.6 * k * pulse;
+  }
+
+  /** Idempotent. Every step runs even if an earlier one throws; the
+   *  failures are rethrown together (MageGroundFx's disposal contract). */
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.view = null;
+    const errors: unknown[] = [];
+    const step = (fn: () => void): void => {
+      try {
+        fn();
+      } catch (error) {
+        errors.push(error);
+      }
+    };
+    step(() => this.root.removeFromParent());
+    step(() =>
+      this.root.traverse((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
+      }),
+    );
+    step(() => this.tideFx.dispose());
+    step(() => this.res.dispose());
+    if (errors.length > 0) throw new AggregateError(errors, 'RiftBossKitFx disposal failed');
+  }
+}
