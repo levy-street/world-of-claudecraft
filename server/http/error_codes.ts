@@ -411,6 +411,15 @@ export const ERROR_CODES = deepFreeze({
   'woc_market.stepup_binding_mismatch': { params: [] },
   // The wallet signature did not verify against the challenge (403).
   'woc_market.stepup_signature_invalid': { params: [] },
+  // Chat translation (server/chat_translate.ts). invalid_input: an empty or
+  // over-long line, or a target outside the interface locales (400).
+  'chat_translate.invalid_input': { params: [] },
+  // The realm has no translation provider configured (503).
+  'chat_translate.disabled': { params: [] },
+  // The account's daily translations, or the realm's daily ceiling, are spent (429).
+  'chat_translate.quota': { params: [] },
+  // The provider failed, timed out, or broke the output contract (502).
+  'chat_translate.failed': { params: [] },
 } as const);
 
 /** A stable error code: one of the keys of ERROR_CODES. */

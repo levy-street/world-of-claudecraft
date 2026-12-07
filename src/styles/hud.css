@@ -6224,6 +6224,48 @@
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
   }
+  /* Chat translation (hud/chat/chat_translate_control.ts): a quiet glyph at the
+     end of another player's line, and the translation drawn under it. The glyph
+     stays dim until hovered or focused so a busy chat does not turn into a wall
+     of buttons; the translation is indented and italic so it never reads as a
+     message the player typed. */
+  .chat-translate-btn {
+    margin-left: 0.4em;
+    padding: 0 0.25em;
+    font-size: 0.85em;
+    opacity: 0.45;
+    cursor: var(--cursor-point);
+    user-select: none;
+  }
+  .chat-translate-btn:hover,
+  .chat-translate-btn[aria-expanded="true"] {
+    opacity: 1;
+  }
+  .chat-translate-btn:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+  .chat-translate-btn[aria-busy="true"] {
+    cursor: progress;
+  }
+  /* A thumb needs more than a 12 px glyph: pad the hit area on touch. */
+  body.mobile-touch .chat-translate-btn {
+    padding: 0.35em 0.7em;
+    opacity: 0.7;
+  }
+  .chat-translation {
+    display: block;
+    padding-left: 1.2em;
+    font-style: italic;
+  }
+  .chat-translation[hidden] {
+    display: none;
+  }
+  .chat-translation-label {
+    opacity: 0.7;
+    margin-right: 0.4em;
+  }
   /* Deed chat link (the unlock/broadcast announcements): the color inherits
      the line's own announcement color (gold for your unlock, guild green for
      a broadcast), so the underline and hover are what mark it as a jump. */
@@ -12117,6 +12159,72 @@
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
     background: var(--panel-bg-strong);
+  }
+  /* Composer translation (hud/chat/chat_compose_translate.ts): the language tag
+     and the translate glyph, seated by JS inside the right end of #chat-input
+     (which gets a matching inline padding-right while the control shows). The
+     tag is a native <select> made transparent over its short code, so a phone
+     opens the platform picker and a desktop gets a normal dropdown. */
+  .chat-compose-translate {
+    position: absolute;
+    z-index: 26;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .chat-compose-translate[hidden] {
+    display: none;
+  }
+  .chat-compose-lang,
+  .chat-compose-translate-btn {
+    position: relative;
+    min-width: 28px;
+    min-height: 26px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8em;
+    line-height: 26px;
+    text-align: center;
+    opacity: 0.75;
+    cursor: var(--cursor-point);
+    user-select: none;
+  }
+  .chat-compose-lang:hover,
+  .chat-compose-lang:focus-within,
+  .chat-compose-translate-btn:hover,
+  .chat-compose-translate-btn:focus-visible {
+    opacity: 1;
+    border-color: var(--color-border-focus);
+  }
+  /* The tag reads as a picker: a faint rim and a down mark after the code. */
+  .chat-compose-lang {
+    opacity: 0.9;
+    border-color: var(--color-border-default);
+  }
+  .chat-compose-lang span::after {
+    content: "\25BE";
+    margin-left: 3px;
+    opacity: 0.7;
+  }
+  .chat-compose-lang select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: var(--cursor-point);
+  }
+  .chat-compose-translate-btn[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--color-border-focus);
+    background: var(--panel-bg-strong);
+  }
+  .chat-compose-translate-btn[aria-busy="true"] {
+    cursor: progress;
   }
   /* The mobile keyboard-dismiss chevron is hidden by default (desktop AND mobile-when-
      chat-closed); only body.mobile-touch.mobile-chat-open reveals it (hud.mobile.css,

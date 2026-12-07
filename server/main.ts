@@ -151,6 +151,7 @@ import {
   withCreationHelm,
 } from './characters';
 import { pruneChatViolationsBatch } from './chat_filter_db';
+import { configureChatTranslateRuntime } from './chat_translate';
 import {
   claudiumPreAuthMutationRateLimited,
   configureClaudiumRuntime,
@@ -3283,6 +3284,12 @@ configureWalletRuntime({
 // stay intact as the flag-off rollback path.
 configureReportsRuntime({
   reportTargetForPid: (pid) => liveGame().reportTargetForPid(pid),
+});
+
+// The opt-in chat translation (server/chat_translate.ts) refuses any translation
+// that trips the realm's hard-word list, the same check ordinary chat runs.
+configureChatTranslateRuntime({
+  findHardHit: (text) => liveGame().chatFilter.findHardHit(text),
 });
 
 // Inject the two main.ts-local game-session hooks the ported Discord routes

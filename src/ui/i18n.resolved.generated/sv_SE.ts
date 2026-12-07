@@ -1788,6 +1788,20 @@ export const sv_SE: EnTranslations = {
       "resetAction": "Återställ",
       "note": "Dra chattflikraden för att flytta fönstret, eller hörnhandtaget för att ändra storlek. Återställ sätter det till standardläge och -storlek."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated",
+      "outTitle": "Translate what you wrote into {language}",
+      "outOriginal": "Put back what you wrote",
+      "outTarget": "Language to send in",
+      "outNothing": "There is no message to translate. Commands are not translated.",
+      "outTooLong": "The translation is too long for one chat message. Try a shorter message."
+    },
     "chatQuota": {
       "limitReached": "Gränsen för Allmänt-chatten är nådd. Försök igen om {seconds}.",
       "pending": "Ditt föregående meddelande i Allmänt-chatten skickas fortfarande. Försök igen om en stund.",
@@ -8178,6 +8192,12 @@ export const sv_SE: EnTranslations = {
       "stepup_wallet_mismatch": "Din länkade plånbok har ändrats sedan den här bekräftelsen utfärdades. Starta försäljningen igen.",
       "stepup_binding_mismatch": "Den plånboksbekräftelsen matchar inte den här försäljningen. Starta försäljningen igen.",
       "stepup_signature_invalid": "Plånbokssignaturen kunde inte verifieras. Starta försäljningen igen."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

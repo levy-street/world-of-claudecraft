@@ -465,7 +465,7 @@ import {
 } from './hud/battleground';
 import { BgProposalPopup } from './hud/battleground/battleground_proposal_popup';
 import { openBuddyMenu as openBuddyMenuPopup } from './hud/buddy_menu';
-import { ChatAnnouncer, ChatScrollFollow } from './hud/chat';
+import { appendTranslateControl, ChatAnnouncer, ChatScrollFollow } from './hud/chat';
 import { chatChannelColor } from './hud/chat/chat_channels';
 import { ChatGeometryController } from './hud/chat/chat_geometry_controller';
 import {
@@ -13744,6 +13744,15 @@ export class Hud {
       sender,
       appendBody: (parent) => this.appendChatMessageBody(parent, text, fromPid),
     });
+    // The realm's opt-in translation glyph, on other players' lines only.
+    if (fromPid !== undefined && fromPid !== this.sim.playerId) {
+      appendTranslateControl(div, text, {
+        translator: () => this.sim.chatTranslator,
+        enabled: () => this.optionsHooks?.settings.get('chatTranslate') ?? true,
+        target: getLanguage,
+        renderBody: (parent, body) => this.appendChatMessageBody(parent, body, fromPid),
+      });
+    }
     this.chatLogEl.appendChild(div);
     // Announce the player-chat line through the tab-independent #chat-live region.
     this.announceChatLine(div);

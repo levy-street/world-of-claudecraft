@@ -114,6 +114,7 @@ const REGISTRY_ONLY_PATHS = new Set<string>([
   '/api/reliquary/rarity',
   '/api/deeds/broadcasts',
   '/api/discord/queue-pings',
+  '/api/chat/translate',
   '/api/characters/:id/deeds-recent',
   '/api/characters/:id/appearance-reroll',
   '/api/steam/link',
@@ -362,6 +363,9 @@ describe('registry completeness: migrated baseline (public reads + auth + charac
     // registry-only on the deeds broadcasts shape.
     { method: 'GET', path: '/api/discord/queue-pings' },
     { method: 'POST', path: '/api/discord/queue-pings' },
+    // The opt-in chat translation (server/chat_translate.ts): registry-only.
+    { method: 'GET', path: '/api/chat/translate' },
+    { method: 'POST', path: '/api/chat/translate' },
     // The reliquary rarity read (server/reliquary.ts): registry-only on the
     // same terms as the deeds family, and it shares their cache and flight.
     { method: 'GET', path: '/api/reliquary/rarity' },

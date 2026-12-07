@@ -544,6 +544,7 @@ import { installGraphicsRestoreNote } from './ui/graphics_restore_note_controlle
 import { loadHighscoresInto } from './ui/highscore_board';
 import { type ClaudiumHooks, Hud } from './ui/hud';
 import { resolveActionBarVisibility } from './ui/hud/action_bar/action_bar_visibility_core';
+import { mountComposeTranslateInGame } from './ui/hud/chat/chat_compose_translate';
 import { autosizeChatInput } from './ui/hud/chat/chat_input_autosize';
 import { wireSkinPicker } from './ui/hud/cosmetics/skin_picker';
 import {
@@ -1776,6 +1777,7 @@ async function startGame(
   // WITHOUT closing chat.
   const chatDismiss = document.getElementById('chat-dismiss');
   chatDismiss?.addEventListener('click', () => chatInput.blur());
+  mountComposeTranslateInGame({ input: chatInput, world, settings, hud });
 
   // One keyboard/gamepad action gate for every blocking client surface. The
   // camera prompt lives outside Hud, so it reports its open state explicitly, and
@@ -2326,8 +2328,8 @@ async function startGame(
       input.setTouchInvertLook(settings.set('touchInvertLook', !!value));
       return;
     }
-    if (key === 'filterProfanity') {
-      settings.set('filterProfanity', !!value);
+    if (key === 'filterProfanity' || key === 'chatTranslate') {
+      settings.set(key, !!value);
       return;
     }
     if (key === 'startAttackOnAbilityUse' || key === 'touchPreciseGroundAim') {

@@ -208,6 +208,7 @@ describe('live graphics profile architecture', () => {
 // import), so it is registered here even though it lives in src/game. Paths are
 // repo-relative for the failure messages.
 const UI_PURE_CORES = [
+  'src/ui/hud/chat/chat_compose_translate_core.ts',
   'src/ui/hud/referral_cards/referral_reward_core.ts',
   'src/ui/hud/courier/courier_core.ts',
   'src/ui/hud/referral_cards/referral_cards_view.ts',
@@ -3263,6 +3264,7 @@ const UI_DOM_MODULES = [
   'src/ui/input_controller.ts',
   'src/ui/hud.ts',
   'src/ui/hud/action_bar/action_bar_toggle_controller.ts',
+  'src/ui/hud/chat/chat_compose_translate.ts',
   'src/ui/hud/chat/chat_geometry_controller.ts',
   'src/ui/hud/chat/chat_window_controller.ts',
   'src/ui/hud/cosmetics/skin_event_controller.ts',

@@ -28,6 +28,7 @@ import { routes as appleAuthRoutes } from '../apple_auth';
 import { routes as authRoutes } from '../auth_routes';
 import { routes as battlegroundRoutes } from '../battleground';
 import { routes as characterRoutes } from '../characters';
+import { routes as chatTranslateRoutes } from '../chat_translate';
 import { routes as claudiumRoutes } from '../claudium';
 import { routes as dailyRewardRoutes } from '../daily_rewards';
 import { routes as deedsRoutes } from '../deeds';
@@ -162,6 +163,7 @@ export const apiRoutes: readonly RouteDef[] = [
   ...wocMarketRoutes,
   ...guildRosterRoutes,
   ...worldQuestLeaderboardRoutes,
+  ...chatTranslateRoutes,
   // new:endpoint spreads appear above this line (npm run new:endpoint)
 ];
 

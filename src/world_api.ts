@@ -341,6 +341,7 @@ export type {
   BgProposalInfo,
 } from './world_api/battleground';
 export type { CardMinigameInfo } from './world_api/card_minigame';
+export type { ChatTranslateResult, ChatTranslator } from './world_api/chat';
 export { isOverheadEmoteId, OVERHEAD_EMOTES } from './world_api/chat';
 export type {
   ActiveConsecration,

@@ -1788,6 +1788,20 @@ export const nl_NL: EnTranslations = {
       "resetAction": "Resetten",
       "note": "Sleep de chattabbladstrook om het venster te verplaatsen, of de hoekgreep om het te vergroten of verkleinen. Resetten zet het terug naar de standaardpositie en -grootte."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated",
+      "outTitle": "Translate what you wrote into {language}",
+      "outOriginal": "Put back what you wrote",
+      "outTarget": "Language to send in",
+      "outNothing": "There is no message to translate. Commands are not translated.",
+      "outTooLong": "The translation is too long for one chat message. Try a shorter message."
+    },
     "chatQuota": {
       "limitReached": "Limiet voor de algemene chat bereikt. Probeer het over {seconds} opnieuw.",
       "pending": "Je vorige bericht in de algemene chat wordt nog verzonden. Probeer het zo meteen opnieuw.",
@@ -8178,6 +8192,12 @@ export const nl_NL: EnTranslations = {
       "stepup_wallet_mismatch": "Je gekoppelde portemonnee is veranderd sinds deze bevestiging werd uitgegeven. Start de verkoop opnieuw.",
       "stepup_binding_mismatch": "Die portemonneebevestiging komt niet overeen met deze verkoop. Start de verkoop opnieuw.",
       "stepup_signature_invalid": "De portemonneehandtekening kon niet worden geverifieerd. Start de verkoop opnieuw."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

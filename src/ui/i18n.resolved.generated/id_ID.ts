@@ -1788,6 +1788,20 @@ export const id_ID: EnTranslations = {
       "resetAction": "Atur Ulang",
       "note": "Seret bilah tab obrolan untuk memindahkan jendela, atau pegangan sudut untuk mengubah ukurannya. Atur Ulang mengembalikannya ke posisi dan ukuran bawaan."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated",
+      "outTitle": "Translate what you wrote into {language}",
+      "outOriginal": "Put back what you wrote",
+      "outTarget": "Language to send in",
+      "outNothing": "There is no message to translate. Commands are not translated.",
+      "outTooLong": "The translation is too long for one chat message. Try a shorter message."
+    },
     "chatQuota": {
       "limitReached": "Batas obrolan Umum tercapai. Coba lagi dalam {seconds}.",
       "pending": "Pesan Umum sebelumnya masih dikirim. Coba lagi sebentar.",
@@ -8178,6 +8192,12 @@ export const id_ID: EnTranslations = {
       "stepup_wallet_mismatch": "Dompet tertaut Anda berubah sejak konfirmasi ini diterbitkan. Mulai penjualan lagi dari awal.",
       "stepup_binding_mismatch": "Konfirmasi dompet itu tidak cocok dengan penjualan ini. Mulai penjualan lagi dari awal.",
       "stepup_signature_invalid": "Tanda tangan dompet itu tidak terverifikasi. Mulai penjualan lagi dari awal."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

@@ -9253,6 +9253,7 @@ export class Sim {
   guildBankLogOlder(): void {}
   // The Who roster is a realm read, so offline it is null and the request inert.
   whoInfo: null = null;
+  chatTranslator: null = null; // online-only: the realm translates chat (IWorldChat)
   whoRequest(_filter: string): void {}
   searchCharacters(_query: string): Promise<import('../world_api').CharacterSearchResult[]> {
     return Promise.resolve([]);

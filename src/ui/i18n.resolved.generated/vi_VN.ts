@@ -1788,6 +1788,20 @@ export const vi_VN: EnTranslations = {
       "resetAction": "Đặt Lại",
       "note": "Kéo dải thẻ trò chuyện để di chuyển cửa sổ, hoặc kéo góc để thay đổi kích thước. Đặt Lại sẽ đưa cửa sổ về vị trí và kích thước mặc định."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated",
+      "outTitle": "Translate what you wrote into {language}",
+      "outOriginal": "Put back what you wrote",
+      "outTarget": "Language to send in",
+      "outNothing": "There is no message to translate. Commands are not translated.",
+      "outTooLong": "The translation is too long for one chat message. Try a shorter message."
+    },
     "chatQuota": {
       "limitReached": "Đã đạt giới hạn chat Chung. Hãy thử lại sau {seconds}.",
       "pending": "Tin nhắn chat Chung trước đó của bạn vẫn đang được gửi. Hãy thử lại sau giây lát.",
@@ -8178,6 +8192,12 @@ export const vi_VN: EnTranslations = {
       "stepup_wallet_mismatch": "Ví đã liên kết của bạn đã thay đổi kể từ khi xác nhận này được cấp. Hãy bắt đầu lại việc bán.",
       "stepup_binding_mismatch": "Xác nhận ví đó không khớp với giao dịch bán này. Hãy bắt đầu lại việc bán.",
       "stepup_signature_invalid": "Chữ ký ví không xác minh được. Hãy bắt đầu lại việc bán."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

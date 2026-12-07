@@ -3037,6 +3037,14 @@
     -webkit-appearance: none;
     appearance: none;
   }
+  /* The composer's translate control (hud.css) on touch: thumb-sized targets. */
+  body.mobile-touch .chat-compose-lang,
+  body.mobile-touch .chat-compose-translate-btn {
+    min-width: 40px;
+    min-height: 36px;
+    line-height: 36px;
+    font-size: 15px;
+  }
   /* Mobile chat resize handle (hud.ts creates it as a BODY-LEVEL element): a visible grab
      bar pinned to the open panel's bottom edge via the SAME --mobile-chat-bottom var, so it
      tracks the panel with no JS. A very high z-index keeps it above any overlay (the mystery

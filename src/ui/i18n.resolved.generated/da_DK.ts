@@ -1788,6 +1788,20 @@ export const da_DK: EnTranslations = {
       "resetAction": "Nulstil",
       "note": "Træk chatfanestriben for at flytte vinduet, eller hjørnegrebet for at ændre størrelse. Nulstil sætter det tilbage til standardposition og -størrelse."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated",
+      "outTitle": "Translate what you wrote into {language}",
+      "outOriginal": "Put back what you wrote",
+      "outTarget": "Language to send in",
+      "outNothing": "There is no message to translate. Commands are not translated.",
+      "outTooLong": "The translation is too long for one chat message. Try a shorter message."
+    },
     "chatQuota": {
       "limitReached": "Grænsen for Generelt-chatten er nået. Prøv igen om {seconds}.",
       "pending": "Din forrige besked i Generelt-chatten sendes stadig. Prøv igen om et øjeblik.",
@@ -8178,6 +8192,12 @@ export const da_DK: EnTranslations = {
       "stepup_wallet_mismatch": "Din tilknyttede pung har ændret sig, siden denne bekræftelse blev udstedt. Start salget forfra.",
       "stepup_binding_mismatch": "Den pungbekræftelse passer ikke til dette salg. Start salget forfra.",
       "stepup_signature_invalid": "Pungens underskrift kunne ikke verificeres. Start salget forfra."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

@@ -25,7 +25,30 @@ export function isOverheadEmoteId(value: unknown): value is OverheadEmoteId {
   return typeof value === 'string' && OVERHEAD_EMOTE_ID_SET.has(value);
 }
 
+/** One chat line translated by the realm (POST /api/chat/translate). */
+export type ChatTranslateResult =
+  | { ok: true; translation: string /** ISO 639-1, or null when unknown */; source: string | null }
+  | {
+      ok: false;
+      /** a stable server error code, e.g. 'chat_translate.quota' */
+      code: string;
+      /** set on a 'rate_limit.exceeded' answer */
+      retryAfterSeconds?: number;
+    };
+
+/**
+ * The realm's opt-in chat translation. Online only: the offline world has no
+ * realm and exposes null, and a realm that has not configured a provider
+ * reports `availability() === false`, so the HUD draws no control at all.
+ */
+export interface ChatTranslator {
+  /** null while the first probe is in flight (the call starts it), then the realm's answer. */
+  availability(): boolean | null;
+  translate(text: string, target: string): Promise<ChatTranslateResult>;
+}
+
 export interface IWorldChat {
   chat(text: string): void;
   playEmote(emoteId: OverheadEmoteId): void;
+  chatTranslator: ChatTranslator | null;
 }

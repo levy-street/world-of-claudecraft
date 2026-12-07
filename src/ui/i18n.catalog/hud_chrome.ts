@@ -1182,6 +1182,26 @@ export const hudChromeStrings = {
     resetAction: 'Reset',
     note: 'Drag the chat tab strip to move the window, or the corner grip to resize it. Reset returns it to the default position and size.',
   },
+  // The opt-in AI translation of other players' chat lines (src/ui/hud/chat/
+  // chat_translate_control.ts); drawn only when the realm offers it.
+  chatTranslate: {
+    show: 'Show Translate Buttons in Chat',
+    note: 'Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.',
+    // A glyph, not a word: the widely recognized "translate" mark.
+    button: '文A',
+    buttonTitle: 'Translate this message',
+    pending: '...',
+    // {language} is a language name from Intl.DisplayNames, already localized.
+    from: 'Translated from {language}',
+    translated: 'Translated',
+    // The composer control (translate what you wrote before sending it).
+    // {language} is the chosen language's own name, for example "English (US)".
+    outTitle: 'Translate what you wrote into {language}',
+    outOriginal: 'Put back what you wrote',
+    outTarget: 'Language to send in',
+    outNothing: 'There is no message to translate. Commands are not translated.',
+    outTooLong: 'The translation is too long for one chat message. Try a shorter message.',
+  },
   chatQuota: {
     // {seconds} is an already-localized duration phrase, for example "3 seconds".
     limitReached: 'General chat limit reached. Try again in {seconds}.',
