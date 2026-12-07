@@ -47,10 +47,12 @@ const CHAT_TABS_KEY = 'woc_chat_tabs';
 const CHAT_ACTIVE_TAB_KEY = 'woc_chat_active_tab';
 // Per-device record of which one-shot chat hints were already shown.
 const CHAT_HINTS_KEY = 'woc_chat_hints';
-// observeSocial runs on the HUD's fast band (about 10 Hz). The first-Say hint
-// waits this many observations after the send so it lands AFTER the player's own
-// echoed line (offline that is the next tick; online it is one round trip).
-const FIRST_SAY_HINT_DELAY_TICKS = 10;
+// The first-Say hint prints on the first observeSocial after the player's own
+// Say line lands in the log (hideIfFiltered sees it before the HUD appends it, so
+// printing there would put the tip above the line). If no Say line ever comes
+// back (throttled, muted), this many observations is the fallback. Counted in
+// observations, not time, so a slow frame rate only delays it.
+const FIRST_SAY_HINT_FALLBACK_TICKS = 50;
 
 export interface ChatContextMenuPort {
   readonly element: HTMLElement;
@@ -198,6 +200,9 @@ export class ChatWindowController {
   }
 
   hideIfFiltered(element: HTMLElement, channel: string): void {
+    // The player's Say line is arriving: print the pending first-Say tip on the
+    // next observation, after this line is in the log.
+    if (channel === 'say' && this.firstSayHintIn > 1) this.firstSayHintIn = 1;
     const filter = this.filterTab();
     if (filter !== null && channel !== filter) element.classList.add('chat-hidden');
     if (!isChatOpenTab(channel) || !this.chatTabs.includes(channel)) return;
@@ -230,7 +235,7 @@ export class ChatWindowController {
     const target = this.effectiveSendTarget();
     if (earnsFirstSayHint(typed, target, this.shownHints)) {
       this.markHintShown('firstSay');
-      this.firstSayHintIn = FIRST_SAY_HINT_DELAY_TICKS;
+      this.firstSayHintIn = FIRST_SAY_HINT_FALLBACK_TICKS;
     }
     if (target === WHISPER_TAB) return composeWhisperReply(withLinks);
     return composeChatLine(target, withLinks);

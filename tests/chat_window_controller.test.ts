@@ -851,18 +851,32 @@ describe('ChatWindowController new-player channel teaching', () => {
     expect(harness.hints).toEqual([]);
   });
 
-  it('the first plain Say line earns one delayed tip, once', () => {
+  it('the first plain Say line earns one tip, printed after the echoed line, once', () => {
     const harness = makeHarness();
     harness.controller.init();
     harness.controller.composeSend('hello');
     expect(harness.hints).toEqual([]);
-    for (let i = 0; i < 9; i++) harness.controller.observeSocial(false, false);
+    harness.controller.observeSocial(false, false);
+    expect(harness.hints).toEqual([]);
+    // The echoed Say line reaches the log; the tip follows on the next observation.
+    harness.controller.hideIfFiltered(harness.document.createElement('div') as never, 'say');
     expect(harness.hints).toEqual([]);
     harness.controller.observeSocial(false, false);
     expect(harness.hints).toEqual([t('hudChrome.chatHints.firstSay')]);
 
     harness.controller.composeSend('again');
-    for (let i = 0; i < 20; i++) harness.controller.observeSocial(false, false);
+    harness.controller.hideIfFiltered(harness.document.createElement('div') as never, 'say');
+    for (let i = 0; i < 60; i++) harness.controller.observeSocial(false, false);
     expect(harness.hints).toHaveLength(1);
+  });
+
+  it('falls back to a bounded countdown when no Say line comes back', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    harness.controller.composeSend('hello');
+    for (let i = 0; i < 49; i++) harness.controller.observeSocial(false, false);
+    expect(harness.hints).toEqual([]);
+    harness.controller.observeSocial(false, false);
+    expect(harness.hints).toEqual([t('hudChrome.chatHints.firstSay')]);
   });
 });
