@@ -1788,6 +1788,15 @@ export const pl_PL: EnTranslations = {
       "resetAction": "Resetuj",
       "note": "Przeciągnij pasek zakładek czatu, aby przesunąć okno, lub uchwyt w rogu, aby zmienić jego rozmiar. Reset przywraca domyślną pozycję i rozmiar."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players. Press it to translate the message into your interface language. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated"
+    },
     "chatQuota": {
       "limitReached": "Osiągnięto limit czatu Ogólnego. Spróbuj ponownie za {seconds}.",
       "pending": "Twoja poprzednia wiadomość na czacie Ogólnym wciąż się wysyła. Spróbuj ponownie za chwilę.",
@@ -8178,6 +8187,12 @@ export const pl_PL: EnTranslations = {
       "stepup_wallet_mismatch": "Twój podłączony portfel zmienił się, odkąd wydano to potwierdzenie. Rozpocznij sprzedaż od nowa.",
       "stepup_binding_mismatch": "To potwierdzenie portfela nie pasuje do tej sprzedaży. Rozpocznij sprzedaż od nowa.",
       "stepup_signature_invalid": "Podpis portfela nie został zweryfikowany. Rozpocznij sprzedaż od nowa."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

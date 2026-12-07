@@ -24369,4 +24369,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '夜幕降臨南瓜田！誰敢踏進我的田地？',
   'seasonal.thatchgrin.sleepYell': '太陽出來了。回到木樁上，繼續看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
+  'hudChrome.chatTranslate.show': '在聊天中顯示翻譯按鈕',
+  'hudChrome.chatTranslate.note': '在其他玩家的訊息旁加入一個小按鈕。點擊即可將訊息翻譯成你的介面語言。翻譯由 AI 服務完成，可能有誤。',
+  'hudChrome.chatTranslate.buttonTitle': '翻譯這則訊息',
+  'hudChrome.chatTranslate.from': '譯自{language}',
+  'hudChrome.chatTranslate.translated': '已翻譯',
+  'apiError.chat_translate.invalid_input': '這則訊息無法翻譯。',
+  'apiError.chat_translate.disabled': '此伺服器未開放聊天翻譯。',
+  'apiError.chat_translate.quota': '你今天的聊天翻譯次數已用完。',
+  'apiError.chat_translate.failed': '翻譯失敗，請稍後再試。',
 };

@@ -1788,6 +1788,15 @@ export const cs_CZ: EnTranslations = {
       "resetAction": "Reset",
       "note": "Tažením lišty karet chatu přesuneš okno, rohovým úchytem změníš velikost. Reset ho vrátí na výchozí pozici a velikost."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players. Press it to translate the message into your interface language. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated"
+    },
     "chatQuota": {
       "limitReached": "Byl dosažen limit chatu Obecného. Zkus to znovu za {seconds}.",
       "pending": "Tvoje předchozí zpráva v chatu Obecném se ještě odesílá. Zkus to za chvíli znovu.",
@@ -8178,6 +8187,12 @@ export const cs_CZ: EnTranslations = {
       "stepup_wallet_mismatch": "Tvá propojená peněženka se od vydání tohoto potvrzení změnila. Začni prodej znovu.",
       "stepup_binding_mismatch": "Toto potvrzení peněženky neodpovídá tomuto prodeji. Začni prodej znovu.",
       "stepup_signature_invalid": "Podpis peněženky se nepodařilo ověřit. Začni prodej znovu."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

@@ -191,6 +191,10 @@ const KNOWN_CODES = [
   'woc_market.stepup_wallet_mismatch',
   'woc_market.stepup_binding_mismatch',
   'woc_market.stepup_signature_invalid',
+  'chat_translate.invalid_input',
+  'chat_translate.disabled',
+  'chat_translate.quota',
+  'chat_translate.failed',
 ];
 
 // The parametric contract pins: the matcher

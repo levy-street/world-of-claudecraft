@@ -25677,4 +25677,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '夜が畑に降りたぞ！ わしの畑を歩くのは誰だ？',
   'seasonal.thatchgrin.sleepYell': '日が昇った。柱に戻って、また見張りだ。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
+  'hudChrome.chatTranslate.show': 'チャットに翻訳ボタンを表示',
+  'hudChrome.chatTranslate.note': '他のプレイヤーのメッセージに小さなボタンを追加します。押すとメッセージがインターフェースの言語に翻訳されます。翻訳はAIサービスによるもので、誤りがある場合があります。',
+  'hudChrome.chatTranslate.buttonTitle': 'このメッセージを翻訳',
+  'hudChrome.chatTranslate.from': '{language}から翻訳',
+  'hudChrome.chatTranslate.translated': '翻訳済み',
+  'apiError.chat_translate.invalid_input': 'このメッセージは翻訳できません。',
+  'apiError.chat_translate.disabled': 'このレルムではチャット翻訳を利用できません。',
+  'apiError.chat_translate.quota': '本日のチャット翻訳の上限に達しました。',
+  'apiError.chat_translate.failed': '翻訳に失敗しました。しばらくしてからもう一度お試しください。',
 };

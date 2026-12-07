@@ -256,6 +256,8 @@ export const IWORLD_MEMBERS = [
   { name: 'pvpResurrect', kind: 'method' },
   { name: 'respondToResurrection', kind: 'method' },
   { name: 'chat', kind: 'method' },
+  // The realm's opt-in chat translation client (null offline).
+  { name: 'chatTranslator', kind: 'data' },
   { name: 'playEmote', kind: 'method' },
   { name: 'abandonPet', kind: 'method' },
   { name: 'renamePet', kind: 'method' },
@@ -1031,8 +1033,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
-    expect(DATA_MEMBERS.length).toBe(140);
+    // The chat facet's chatTranslator (data; the realm's opt-in chat
+    // translation client, null offline): 472/141/331.
+    expect(IWORLD_MEMBERS.length).toBe(472);
+    expect(DATA_MEMBERS.length).toBe(141);
     expect(METHOD_MEMBERS.length).toBe(331);
   });
   it('has no duplicate member names', () => {
@@ -1129,6 +1133,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'changeWeaponSkin',
       'characterProfile',
       'chat',
+      'chatTranslator',
       'chooseWeeklyQuest',
       'civicServicePlacements',
       'claimEventSkin',
@@ -1554,6 +1559,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'bgInfo',
       'cardMinigameInfo',
       'cfg',
+      'chatTranslator',
       'civicServicePlacements',
       'clueHunt',
       'commissionOrders',
@@ -2353,7 +2359,11 @@ const FACET_TRADE = [
 ] as const satisfies readonly (keyof IWorldTrade)[];
 type _ExhaustTrade = AssertNever<Exclude<keyof IWorldTrade, (typeof FACET_TRADE)[number]>>;
 
-const FACET_CHAT = ['chat', 'playEmote'] as const satisfies readonly (keyof IWorldChat)[];
+const FACET_CHAT = [
+  'chat',
+  'playEmote',
+  'chatTranslator',
+] as const satisfies readonly (keyof IWorldChat)[];
 type _ExhaustChat = AssertNever<Exclude<keyof IWorldChat, (typeof FACET_CHAT)[number]>>;
 
 const FACET_DUEL_ARENA = [
@@ -2887,8 +2897,9 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // Plus the chat facet's chatTranslator.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

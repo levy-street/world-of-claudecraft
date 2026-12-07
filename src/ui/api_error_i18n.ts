@@ -224,6 +224,10 @@ export const API_ERROR_KEYS = {
   'woc_market.stepup_wallet_mismatch': 'apiError.woc_market.stepup_wallet_mismatch',
   'woc_market.stepup_binding_mismatch': 'apiError.woc_market.stepup_binding_mismatch',
   'woc_market.stepup_signature_invalid': 'apiError.woc_market.stepup_signature_invalid',
+  'chat_translate.invalid_input': 'apiError.chat_translate.invalid_input',
+  'chat_translate.disabled': 'apiError.chat_translate.disabled',
+  'chat_translate.quota': 'apiError.chat_translate.quota',
+  'chat_translate.failed': 'apiError.chat_translate.failed',
 } satisfies Record<string, TranslationKey>;
 
 /** The message of an Error, or the string form of any other thrown value. */

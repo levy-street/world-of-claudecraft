@@ -1327,6 +1327,30 @@ export const SURFACE_INVENTORY: readonly SurfaceRoute[] = [
     limiter: null,
     requireOwnedExpected: null,
   },
+  // Chat translation (server/chat_translate.ts): registry-only RouteDefs. The
+  // GET is the realm's anonymous { enabled } read (publicReadRateLimited in the
+  // handler); the POST is a full-scope, moderation-gated write whose per-account
+  // minute window and daily quotas live in the service (chat_translate_core.ts).
+  {
+    dispatcher: DISPATCH.mainApi,
+    method: 'GET',
+    path: '/api/chat/translate',
+    handler: 'server/chat_translate.ts statusHandler (registry-only RouteDef)',
+    contentType: PROBLEM_JSON,
+    authScope: AUTH_SCOPE.public,
+    limiter: 'publicReadRateLimited',
+    requireOwnedExpected: null,
+  },
+  {
+    dispatcher: DISPATCH.mainApi,
+    method: 'POST',
+    path: '/api/chat/translate',
+    handler: 'server/chat_translate.ts translateHandler (registry-only RouteDef)',
+    contentType: PROBLEM_JSON,
+    authScope: AUTH_SCOPE.full,
+    limiter: null,
+    requireOwnedExpected: null,
+  },
   // Reliquary (server/reliquary.ts): the population-rarity aggregate, a
   // registry-only RouteDef born after the migration like the deeds family, and
   // the deeds-rarity row shape exactly (anonymous public JSON read, budgeted

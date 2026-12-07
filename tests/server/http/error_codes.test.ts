@@ -164,6 +164,10 @@ const EXPECTED_CODES = [
   'world_quest_block.reason_required',
   'world_quest_block.already_blocked',
   'world_quest_block.not_blocked',
+  'chat_translate.invalid_input',
+  'chat_translate.disabled',
+  'chat_translate.quota',
+  'chat_translate.failed',
 ];
 
 describe('ERROR_CODES catalog', () => {

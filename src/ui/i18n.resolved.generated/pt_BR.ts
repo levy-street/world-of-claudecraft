@@ -1788,6 +1788,15 @@ export const pt_BR: EnTranslations = {
       "resetAction": "Redefinir",
       "note": "Arraste a faixa de abas do chat para mover a janela, ou a alça do canto para redimensioná-la. Redefinir devolve a janela à posição e ao tamanho padrão."
     },
+    "chatTranslate": {
+      "show": "Show Translate Buttons in Chat",
+      "note": "Adds a small button to messages from other players. Press it to translate the message into your interface language. Translations are made by an AI service and can be wrong.",
+      "button": "文A",
+      "buttonTitle": "Translate this message",
+      "pending": "...",
+      "from": "Translated from {language}",
+      "translated": "Translated"
+    },
     "chatQuota": {
       "limitReached": "Limite da chat Geral atingido. Tente novamente em {seconds}.",
       "pending": "Sua mensagem anterior na chat Geral ainda está sendo enviada. Tente novamente em instantes.",
@@ -8178,6 +8187,12 @@ export const pt_BR: EnTranslations = {
       "stepup_wallet_mismatch": "Sua carteira vinculada mudou desde que essa confirmação foi emitida. Inicie a venda novamente.",
       "stepup_binding_mismatch": "Essa confirmação da carteira não corresponde a essa venda. Inicie a venda novamente.",
       "stepup_signature_invalid": "A assinatura da carteira não pôde ser verificada. Inicie a venda novamente."
+    },
+    "chat_translate": {
+      "invalid_input": "That message cannot be translated.",
+      "disabled": "Chat translation is not available on this realm.",
+      "quota": "You have reached the chat translation limit for today.",
+      "failed": "The translation did not work. Try again in a moment."
     }
   },
   "clues": {

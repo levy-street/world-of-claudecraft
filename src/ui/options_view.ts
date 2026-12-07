@@ -1144,6 +1144,9 @@ export function buildInterfaceControls(
       boolToggle(s, 'compactChat', 'hud.options.compactChat'),
       // A chat setting, so its switch sits with the chat rows (hud.ts maskChat reads it).
       boolToggle(s, 'filterProfanity', 'hud.options.filterProfanity'),
+      // The realm's opt-in chat translation (hud/chat/chat_translate_control.ts).
+      boolToggle(s, 'chatTranslate', 'hudChrome.chatTranslate.show'),
+      note('hudChrome.chatTranslate.note'),
     ]),
     ...tag('combat', [
       boolToggle(s, 'eastbrookGuidance', 'hudChrome.tutorialGreeting.guidanceSetting'),

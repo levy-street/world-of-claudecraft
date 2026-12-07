@@ -2326,8 +2326,8 @@ async function startGame(
       input.setTouchInvertLook(settings.set('touchInvertLook', !!value));
       return;
     }
-    if (key === 'filterProfanity') {
-      settings.set('filterProfanity', !!value);
+    if (key === 'filterProfanity' || key === 'chatTranslate') {
+      settings.set(key, !!value);
       return;
     }
     if (key === 'startAttackOnAbilityUse' || key === 'touchPreciseGroundAim') {

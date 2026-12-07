@@ -1788,6 +1788,15 @@ export const ja_JP: EnTranslations = {
       "resetAction": "リセット",
       "note": "チャットのタブ列をドラッグするとウィンドウを移動でき、右下のグリップをドラッグするとサイズを変更できます。リセットすると既定の位置とサイズに戻ります。"
     },
+    "chatTranslate": {
+      "show": "チャットに翻訳ボタンを表示",
+      "note": "他のプレイヤーのメッセージに小さなボタンを追加します。押すとメッセージがインターフェースの言語に翻訳されます。翻訳はAIサービスによるもので、誤りがある場合があります。",
+      "button": "文A",
+      "buttonTitle": "このメッセージを翻訳",
+      "pending": "...",
+      "from": "{language}から翻訳",
+      "translated": "翻訳済み"
+    },
     "chatQuota": {
       "limitReached": "一般チャットの上限に達しました。{seconds}後にもう一度お試しください。",
       "pending": "直前の一般チャットのメッセージは送信中です。少し待ってからもう一度お試しください。",
@@ -8178,6 +8187,12 @@ export const ja_JP: EnTranslations = {
       "stepup_wallet_mismatch": "この確認の発行後に連携済みウォレットが変更されました。販売をやり直してください。",
       "stepup_binding_mismatch": "そのウォレット確認はこの販売と一致しません。販売をやり直してください。",
       "stepup_signature_invalid": "ウォレット署名を検証できませんでした。販売をやり直してください。"
+    },
+    "chat_translate": {
+      "invalid_input": "このメッセージは翻訳できません。",
+      "disabled": "このレルムではチャット翻訳を利用できません。",
+      "quota": "本日のチャット翻訳の上限に達しました。",
+      "failed": "翻訳に失敗しました。しばらくしてからもう一度お試しください。"
     }
   },
   "clues": {

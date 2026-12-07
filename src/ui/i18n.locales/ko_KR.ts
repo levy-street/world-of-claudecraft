@@ -25677,4 +25677,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '밭에 밤이 내린다! 누가 내 밭을 걷느냐?',
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
+  'hudChrome.chatTranslate.show': '채팅에 번역 버튼 표시',
+  'hudChrome.chatTranslate.note': '다른 플레이어의 메시지에 작은 버튼을 추가합니다. 누르면 메시지가 인터페이스 언어로 번역됩니다. 번역은 AI 서비스가 하며 틀릴 수 있습니다.',
+  'hudChrome.chatTranslate.buttonTitle': '이 메시지 번역',
+  'hudChrome.chatTranslate.from': '{language}에서 번역됨',
+  'hudChrome.chatTranslate.translated': '번역됨',
+  'apiError.chat_translate.invalid_input': '이 메시지는 번역할 수 없습니다.',
+  'apiError.chat_translate.disabled': '이 렐름에서는 채팅 번역을 사용할 수 없습니다.',
+  'apiError.chat_translate.quota': '오늘의 채팅 번역 한도에 도달했습니다.',
+  'apiError.chat_translate.failed': '번역에 실패했습니다. 잠시 후 다시 시도하세요.',
 };

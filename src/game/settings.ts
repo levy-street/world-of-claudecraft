@@ -381,6 +381,10 @@ export const BOOL_SETTINGS = {
   // local display choice; the server sends raw text and each client decides.
   // (Slurs are blocked server-side regardless and never reach here.)
   filterProfanity: { def: true },
+  // on by default: draw the small translate control on other players' chat
+  // lines. Inert unless the realm offers translation (IWorldChat.chatTranslator
+  // reports available), so on a realm without it nothing changes.
+  chatTranslate: { def: true },
   // off by default: MOBA-style "attack move". When on, one rebindable Attack
   // Move key (default A) walks the player toward the cursor, auto-attacking the
   // enemy under it or the nearest one met along the way. Other movement keys

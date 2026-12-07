@@ -331,4 +331,10 @@ export const apiErrorStrings = {
       'That wallet confirmation does not match this sale. Start the sale again.',
     stepup_signature_invalid: 'The wallet signature did not verify. Start the sale again.',
   },
+  chat_translate: {
+    invalid_input: 'That message cannot be translated.',
+    disabled: 'Chat translation is not available on this realm.',
+    quota: 'You have reached the chat translation limit for today.',
+    failed: 'The translation did not work. Try again in a moment.',
+  },
 };

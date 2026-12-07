@@ -1788,6 +1788,15 @@ export const ko_KR: EnTranslations = {
       "resetAction": "초기화",
       "note": "채팅 탭 줄을 드래그하면 창을 이동하고, 모서리 손잡이를 드래그하면 크기를 조절할 수 있습니다. 초기화하면 기본 위치와 크기로 돌아갑니다."
     },
+    "chatTranslate": {
+      "show": "채팅에 번역 버튼 표시",
+      "note": "다른 플레이어의 메시지에 작은 버튼을 추가합니다. 누르면 메시지가 인터페이스 언어로 번역됩니다. 번역은 AI 서비스가 하며 틀릴 수 있습니다.",
+      "button": "文A",
+      "buttonTitle": "이 메시지 번역",
+      "pending": "...",
+      "from": "{language}에서 번역됨",
+      "translated": "번역됨"
+    },
     "chatQuota": {
       "limitReached": "일반 채팅 한도에 도달했습니다. {seconds} 후에 다시 시도하세요.",
       "pending": "이전 일반 채팅 메시지를 아직 보내는 중입니다. 잠시 후 다시 시도하세요.",
@@ -8178,6 +8187,12 @@ export const ko_KR: EnTranslations = {
       "stepup_wallet_mismatch": "이 확인이 발급된 후 연동된 지갑이 변경되었습니다. 판매를 다시 시작하세요.",
       "stepup_binding_mismatch": "해당 지갑 확인은 이 판매와 일치하지 않습니다. 판매를 다시 시작하세요.",
       "stepup_signature_invalid": "지갑 서명을 확인할 수 없습니다. 판매를 다시 시작하세요."
+    },
+    "chat_translate": {
+      "invalid_input": "이 메시지는 번역할 수 없습니다.",
+      "disabled": "이 렐름에서는 채팅 번역을 사용할 수 없습니다.",
+      "quota": "오늘의 채팅 번역 한도에 도달했습니다.",
+      "failed": "번역에 실패했습니다. 잠시 후 다시 시도하세요."
     }
   },
   "clues": {

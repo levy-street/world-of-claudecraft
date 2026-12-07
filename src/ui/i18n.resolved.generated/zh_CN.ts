@@ -1788,6 +1788,15 @@ export const zh_CN: EnTranslations = {
       "resetAction": "重置",
       "note": "拖动聊天标签栏可移动窗口，拖动右下角手柄可调整大小。重置可恢复到默认位置和大小。"
     },
+    "chatTranslate": {
+      "show": "在聊天中显示翻译按钮",
+      "note": "在其他玩家的消息旁添加一个小按钮。点击即可将消息翻译成你的界面语言。翻译由 AI 服务完成，可能有误。",
+      "button": "文A",
+      "buttonTitle": "翻译这条消息",
+      "pending": "...",
+      "from": "译自{language}",
+      "translated": "已翻译"
+    },
     "chatQuota": {
       "limitReached": "综合聊天已达到限额。请在 {seconds} 后重试。",
       "pending": "上一条综合聊天消息仍在发送中。请稍候再试。",
@@ -8178,6 +8187,12 @@ export const zh_CN: EnTranslations = {
       "stepup_wallet_mismatch": "该确认签发后绑定的钱包已变更。请重新发起出售。",
       "stepup_binding_mismatch": "该钱包确认与本次出售不符。请重新发起出售。",
       "stepup_signature_invalid": "钱包签名验证失败。请重新发起出售。"
+    },
+    "chat_translate": {
+      "invalid_input": "这条消息无法翻译。",
+      "disabled": "此服务器未开放聊天翻译。",
+      "quota": "你今天的聊天翻译次数已用完。",
+      "failed": "翻译失败，请稍后再试。"
     }
   },
   "clues": {

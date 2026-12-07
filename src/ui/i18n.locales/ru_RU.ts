@@ -26144,4 +26144,13 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': 'Солнце встало. Обратно на шест, снова сторожить.',
   'seasonal.pumpkins.progress': "{label}: {current}/{total}",
 
+  'hudChrome.chatTranslate.show': 'Кнопки перевода в чате',
+  'hudChrome.chatTranslate.note': 'Добавляет маленькую кнопку к сообщениям других игроков. Нажмите её, чтобы перевести сообщение на язык интерфейса. Перевод выполняет ИИ-сервис, и он может быть неточным.',
+  'hudChrome.chatTranslate.buttonTitle': 'Перевести это сообщение',
+  'hudChrome.chatTranslate.from': 'Переведено с языка: {language}',
+  'hudChrome.chatTranslate.translated': 'Переведено',
+  'apiError.chat_translate.invalid_input': 'Это сообщение нельзя перевести.',
+  'apiError.chat_translate.disabled': 'В этом мире перевод чата недоступен.',
+  'apiError.chat_translate.quota': 'Вы исчерпали лимит переводов чата на сегодня.',
+  'apiError.chat_translate.failed': 'Не удалось перевести. Попробуйте ещё раз чуть позже.',
 };

@@ -125,6 +125,7 @@ import {
   type CardMinigameInfo,
   type CharacterProfile,
   type CharacterSearchResult,
+  type ChatTranslator,
   type CivicServicePlacement,
   type ClientCommand,
   type CorpseHarvestInfo,
@@ -210,6 +211,7 @@ import { blankEntity } from './blank_entity';
 import { applyBookOfDeedsWire } from './book_wire';
 import { type BuddySelfMirror, decodeBuddySelf, emptyBuddySelfMirror } from './buddy_wire';
 import { readCharacterProfile } from './character_profile';
+import { createChatTranslatorWire } from './chat_translate_wire';
 import {
   type CivicServicePlacementsReader,
   createCivicServicePlacementsReader,
@@ -1622,6 +1624,12 @@ export class ClientWorld extends ReconWireState implements IWorld {
   private readonly token: string;
   private readonly base: string;
   private readonly clientSeed: string;
+  // IWorldChat: the realm's opt-in chat translation (REST, see ./chat_translate_wire).
+  // The closures read base/token at call time, so the field can initialize first.
+  readonly chatTranslator: ChatTranslator = createChatTranslatorWire(
+    () => this.base,
+    () => this.token,
+  );
   private eventQueue: SimEvent[] = [];
   activeFrostRings: ActiveFrostRing[] = [];
   activeIgnivarMeteors: ActiveIgnivarMeteorWarning[] = [];
@@ -1694,6 +1702,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     this.bindQuestWorldWire(this.base, (command) => this.cmd(command));
     this.clientSeed = clientSeed;
     this.ownPlayerClass = cls;
+    this.chatTranslator.availability(); // probe once, before the first chat line lands
     // Placeholder until the server's hello supplies the authoritative seed;
     // seeded from the shipped constant so the two can never silently diverge.
     this.cfg = { seed: WORLD_SEED, playerClass: cls };

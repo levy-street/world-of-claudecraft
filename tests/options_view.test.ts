@@ -935,7 +935,15 @@ const FRAMES_KEYS = [
   'showTargetOfTarget',
   'showTargetSwingTimer',
 ];
-const CHAT_KEYS = ['chatFontScale', 'chatOpacity', 'compactChat', 'filterProfanity'];
+const CHAT_KEYS = [
+  'chatFontScale',
+  'chatOpacity',
+  'compactChat',
+  'filterProfanity',
+  // The realm's opt-in chat translation toggle, with the note that says it is AI.
+  'chatTranslate',
+  'note:hudChrome.chatTranslate.note',
+];
 const COMBAT_KEYS = [
   'eastbrookGuidance',
   // The advisory dungeon alerts' switch, with the note that names what stays.
@@ -1097,6 +1105,8 @@ describe('options_view: interface dispatch matrix (cluster 5)', () => {
         category: 'general',
       },
       { control: 'note', textKey: 'hudChrome.options.forceHighPerfGpuNote', category: 'general' },
+      // The Chat tab's one note (the chat translation toggle), unconditional.
+      { control: 'note', textKey: 'hudChrome.chatTranslate.note', category: 'chat' },
       // The Combat tab's one note (the dungeon hints toggle), unconditional.
       { control: 'note', textKey: 'hudChrome.options.showDungeonHintsNote', category: 'combat' },
       {
