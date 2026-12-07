@@ -79,6 +79,7 @@ export function startMirror(ctx: SimContext, boss: Entity, state: RiftBossKitSta
   boss.pos.x = ground.x;
   boss.pos.z = ground.z;
   boss.pos.y = ground.y;
+  boss.prevPos = { ...boss.pos };
   boss.facing = Math.atan2(center.x - home.x, center.z - home.z);
   boss.riftKitHold = true;
   state.mirrorHpAtStart = boss.hp;

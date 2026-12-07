@@ -21,6 +21,7 @@ import {
   RIFT_KIT_TUNING,
 } from '../../content/rift/rift_boss_kit_tuning';
 import type { SimContext } from '../../sim_context';
+import { settleTeleportArrival } from '../../teleport_arrival';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
 import {
@@ -91,6 +92,8 @@ export function startDuel(
     p.pos.x = g.x;
     p.pos.y = g.y;
     p.pos.z = g.z;
+    p.prevPos = { ...p.pos };
+    settleTeleportArrival(p);
     p.facing = axis + (sign < 0 ? 0 : Math.PI);
     p.riftKitDuel = inst.instanceId;
   }
@@ -107,6 +110,9 @@ export function startDuel(
   } as DuelState;
   ctx.duels.set(aId, duel);
   ctx.duels.set(bId, duel);
+  // The opening count (social/duel.ts duelAccept emits the same one).
+  for (const id of [aId, bId])
+    ctx.emit({ type: 'duelCountdown', seconds: D.countdownSec, pid: id });
   // Threat: someone outside the ring holds him for the bout.
   const bout = D.countdownSec + D.fightSec + D.resultSec;
   if (outsiders.length > 0) {
@@ -203,19 +209,45 @@ function crown(ctx: SimContext, boss: Entity, winnerId: number | null, e: RiftKi
   kitYell(ctx, boss, 'Ha! A worthy champion. Come, then!');
 }
 
+/** The live social duel behind a kit bout, or null once it ended (a forfeit,
+ *  a logout, a teardown). */
+function liveDuel(ctx: SimContext, e: RiftKitDuelView): DuelState | null {
+  const duel = ctx.duels.get(e.aId);
+  if (!duel || duel.endedTick !== undefined) return null;
+  if (!((duel.a === e.aId && duel.b === e.bId) || (duel.a === e.bId && duel.b === e.aId)))
+    return null;
+  return duel;
+}
+
 export function tickBruteEffects(
   ctx: SimContext,
   _inst: RiftInstance,
   boss: Entity,
   state: RiftBossKitState,
+  players: readonly Entity[],
 ): void {
+  // The outside holder died: let threat pick the boss's target again.
+  if (state.duelForcedTargetId !== null) {
+    const holder = ctx.entities.get(state.duelForcedTargetId);
+    if (!holder || holder.dead) {
+      if (boss.forcedTargetId === state.duelForcedTargetId) {
+        boss.forcedTargetId = null;
+        boss.forcedTargetTimer = 0;
+      }
+      state.duelForcedTargetId = null;
+    }
+  }
   for (const e of [...state.effects]) {
     if (e.kind !== 'duel') continue;
     e.remaining -= DT;
     const a = ctx.entities.get(e.aId);
     const b = ctx.entities.get(e.bId);
     if (e.phase !== 'result') {
-      if (!a || !b || a.dead || b.dead) {
+      // A duelist who died, left the floor (hearth, leave, a moderation move)
+      // or whose duel ended some other way ends the bout with no winner: the
+      // ring never drags anyone back from outside the rift.
+      const onFloor = (id: number) => players.some((p) => p.id === id);
+      if (!a || !b || a.dead || b.dead || !onFloor(e.aId) || !onFloor(e.bId) || !liveDuel(ctx, e)) {
         releaseBout(ctx, boss, state, e);
         removeEffect(state, e.id);
         finishMechanic(state);
@@ -231,7 +263,9 @@ export function tickBruteEffects(
       }
     }
     if (e.phase === 'countdown') {
-      if (e.remaining > 1e-6) continue;
+      // The fight starts on the social duel's own clock (it turns the pair
+      // hostile), so stamina and hostility can never disagree for a tick.
+      if (liveDuel(ctx, e)?.state !== 'active') continue;
       e.phase = 'fight';
       e.remaining = D.fightSec;
       e.total = D.fightSec;
@@ -263,12 +297,17 @@ export function duelAbsorbHit(
   amount: number,
 ): boolean {
   for (const e of state.effects) {
-    if (e.kind !== 'duel' || e.phase !== 'fight') continue;
-    if (attackerId === e.aId && targetId === e.bId) e.bStamina = Math.max(0, e.bStamina - amount);
-    else if (attackerId === e.bId && targetId === e.aId)
-      e.aStamina = Math.max(0, e.aStamina - amount);
-    else continue;
-    state.dirty = true;
+    if (e.kind !== 'duel' || e.phase === 'result') continue;
+    const aHitsB = attackerId === e.aId && targetId === e.bId;
+    const bHitsA = attackerId === e.bId && targetId === e.aId;
+    if (!aHitsB && !bHitsA) continue;
+    // Every duelist-on-duelist hit is consumed while the bout runs, so health
+    // never moves; it only scores once the fight phase is live.
+    if (e.phase === 'fight') {
+      if (aHitsB) e.bStamina = Math.max(0, e.bStamina - amount);
+      else e.aStamina = Math.max(0, e.aStamina - amount);
+      state.dirty = true;
+    }
     return true;
   }
   return false;

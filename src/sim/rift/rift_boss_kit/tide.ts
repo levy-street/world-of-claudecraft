@@ -166,11 +166,14 @@ function tickCorruption(
   boss: Entity,
   state: RiftBossKitState,
   e: RiftKitCorruptionView,
+  players: readonly Entity[],
 ): void {
   const victim = ctx.entities.get(e.targetId);
   e.remaining -= DT;
   if (e.phase === 'marked') {
-    if (!victim || victim.dead) {
+    // Dead, gone, or off the floor (hearth, leave): the mark simply lifts; it
+    // never ruptures on someone outside the rift.
+    if (!victim || victim.dead || !players.some((p) => p.id === victim.id)) {
       if (victim) removeAuraById(ctx, victim, RIFT_KIT_AURA.corruption);
       removeEffect(state, e.id);
     } else {
@@ -217,7 +220,7 @@ export function tickTideEffects(
 ): void {
   for (const e of [...state.effects]) {
     if (e.kind === 'undertow') tickUndertow(ctx, boss, state, e, players);
-    else if (e.kind === 'corruption') tickCorruption(ctx, boss, state, e);
+    else if (e.kind === 'corruption') tickCorruption(ctx, boss, state, e, players);
   }
 }
 

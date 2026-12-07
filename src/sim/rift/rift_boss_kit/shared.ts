@@ -93,9 +93,14 @@ export function kitYell(ctx: SimContext, boss: Entity, text: string): void {
 }
 
 export function removeAuraById(ctx: SimContext, e: Entity, auraId: string): boolean {
-  const before = e.auras.length;
-  e.auras = e.auras.filter((a) => a.id !== auraId);
-  if (e.auras.length === before) return false;
+  // Spliced in place: live references to the aura list stay valid.
+  let removed = false;
+  for (let i = e.auras.length - 1; i >= 0; i--) {
+    if (e.auras[i].id !== auraId) continue;
+    e.auras.splice(i, 1);
+    removed = true;
+  }
+  if (!removed) return false;
   if (e.kind === 'player') ctx.recalcPlayer(e);
   return true;
 }

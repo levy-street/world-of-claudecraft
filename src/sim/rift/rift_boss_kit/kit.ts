@@ -235,7 +235,7 @@ function tickEffects(
   if (state.boss === 'arcane') tickArcaneEffects(ctx, inst, boss, state, players);
   else if (state.boss === 'storm') tickStormEffects(ctx, inst, boss, state, players);
   else if (state.boss === 'tide') tickTideEffects(ctx, inst, boss, state, players);
-  else tickBruteEffects(ctx, inst, boss, state);
+  else tickBruteEffects(ctx, inst, boss, state, players);
 }
 
 function tickClocks(
@@ -262,7 +262,10 @@ function tickClocks(
 
 export function tickRiftBossKits(ctx: SimContext): void {
   for (const inst of ctx.riftInstances) {
-    if (inst.partyKey === null) continue;
+    if (inst.partyKey === null) {
+      if (inst.riftBossKit) clearRiftBossKit(ctx, inst);
+      continue;
+    }
     const bossId = inst.bossId;
     const boss = bossId !== null ? ctx.entities.get(bossId) : undefined;
     const kit = boss ? riftKitFor(inst, boss) : null;
@@ -287,6 +290,9 @@ export function tickRiftBossKits(ctx: SimContext): void {
     tickFury(ctx, boss, state);
     // Push the view when it changed: structure changes go out at once, the
     // duel stamina ticks at most every other tick.
+    // A slow refresh every two seconds covers a member who reconnects or
+    // arrives mid-fight (the client mirror only knows what it was sent).
+    if (ctx.tickCount - state.lastEmitTick >= 40) state.dirty = true;
     if (state.dirty && ctx.tickCount - state.lastEmitTick >= 2) {
       state.dirty = false;
       state.lastEmitTick = ctx.tickCount;
