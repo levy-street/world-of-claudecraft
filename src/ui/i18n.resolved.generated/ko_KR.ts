@@ -991,6 +991,21 @@ export const ko_KR: EnTranslations = {
       "promptLanternOut": "등불이 꺼졌다, {seconds}초 남았다: 자신의 무기로 쳐라",
       "promptCloserEffigy": "짚 감독관에게 접근하라, {yards}야드 남았다"
     },
+    "extraAction": {
+      "label": "추가 행동",
+      "tooltip": {
+        "rift_purify": "{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다."
+      }
+    },
+    "riftDuel": {
+      "countdown": "{seconds}초 후 결투 시작",
+      "timer": "{seconds}초",
+      "winner": "{name} 승리!",
+      "winnerYou": "승리했습니다!",
+      "draw": "무승부!",
+      "hint": "상대의 기력을 모두 소진시키거나, 시간이 끝났을 때 더 많이 남기세요. 승자는 투사의 격노를 얻습니다.",
+      "staminaAria": "{name}: 기력 {value}/{max}"
+    },
     "vehicle": {
       "title": "북부 감시초소 대포",
       "objective": "북부 감시초소 방어",
@@ -2519,6 +2534,7 @@ export const ko_KR: EnTranslations = {
       "targetPrev": "대상 역방향 순환",
       "discord": "Discord",
       "bgFlag": "전장 깃발 행동",
+      "extraAction": "추가 행동 버튼",
       "friendlyNameplates": "우호 이름표 전환",
       "sheathe": "무기 넣기/빼기",
       "hideInterface": "인터페이스 숨기기",
@@ -4700,6 +4716,13 @@ export const ko_KR: EnTranslations = {
         "brokenVoice": "목소리가 갈라졌습니다: 이 효과가 끝날 때까지 받는 피해가 {pct}% 증가합니다.",
         "spentVoice": "다른 플레이어가 다음 올바른 음을 울릴 때까지 달 타일을 울릴 수 없습니다. 이 동안 타일을 밟아도 답이 초기화되거나 피해를 받지 않습니다. 해제할 수 없습니다. 같은 인스턴스에 살아 있는 플레이어가 자신뿐이거나 악보가 끝나면 사라집니다."
       },
+      "riftKit": {
+        "corruption": "이 효과가 끝나면 파열하여 사망합니다. 추가 행동 버튼의 정화를 누르고 {channel}초 동안 가만히 있으면 씻어낼 수 있습니다.",
+        "tether": "번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.",
+        "champion": "도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.",
+        "riftFury": "균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. {every}초마다 {per}%씩 더 증가합니다.",
+        "riftFuryMax": "균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. 최대 위력입니다."
+      },
       "bastion": {
         "brineColumn": "바닷물 기둥에 갇혔습니다: {tick}초마다 {min}~{max}의 자연 피해를 최대 {seconds}초 동안 받습니다. 조수결속 수행사제를 차단하거나 기절시키면 풀려납니다.",
         "halberdWall": "다른 익사한 파수꾼이 {radius}야드 안에 있는 동안 받는 피해가 {pct}% 감소합니다. 둘을 떼어 놓으세요.",
@@ -5158,6 +5181,7 @@ export const ko_KR: EnTranslations = {
         "minimap": "미니맵",
         "stanceBar": "태세 바",
         "shardpikeBar": "조각창 바",
+        "extraAction": "추가 행동 버튼",
         "xpBar": "경험치 바",
         "chat": "채팅",
         "actionBarGroup": "액션 바",
@@ -9666,6 +9690,7 @@ export const ko_KR: EnTranslations = {
       "frameGroups": "{trackers}는 퀘스트, 업적, 균열, 탐험, 채집 목표, 성유물 추적을 합칠 수 있습니다. {auras}는 대상 지속 피해와 여섯 오라 추적을 합칠 수 있습니다. 프레임 설정에서 각각 활성화하거나 꺼서 개별 이동하세요. {tot}에는 자원 막대가 있습니다. {focus}의 세 대상은 개별 이동하며 Shift+F1~F3으로 지정하고 Ctrl+F1~F3으로 선택합니다. 피해 및 위협 미터는 잠긴 상태에서도 버튼 이외의 영역을 끌어 이동하고 가장자리를 끌어 크기를 조절할 수 있습니다. 잠금 해제 시 프레임 표시 메뉴에서 그룹별로 표시를 바꾸고, 프레임을 우클릭해 크기를 초기화하거나 관련 설정을 열 수 있습니다. 인터페이스의 프레임 탭에는 공통 설정과 접을 수 있는 파티 설정도 있습니다. 대상의 대상을 대상에 고정하는 옵션을 끄면 따로 이동할 수 있고, 다시 켜도 개별 위치는 보관됩니다. 주시 대상을 지정하면 설정 버튼과 안내가 숨겨집니다. 우클릭하여 주시 해제를 선택하면 기본 상태로 돌아갑니다. 마우스오버 시전은 주시 프레임에서도 작동합니다.",
       "framesGovernedTalkingHead": "프레임 편집은 대화 패널도 해제합니다. 대화 패널은 말하는 NPC가 시야 밖에 있을 때 그 NPC의 대사를 담으며, 해제된 동안에는 자신의 이름 칩을 표시합니다.",
       "framesGovernedShardpike": "프레임 편집은 조각창 바도 해제합니다. 조각창 바는 조각창을 들고 있는 동안에만 행동 단축바 옆에 나타나는 퀵스트 도구 행동의 짧은 줄이며, 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투 중이 아니라 전투 전에 자리를 잡아 둘 수 있습니다.",
+      "framesGovernedExtraAction": "프레임 편집은 추가 행동 버튼도 해제합니다. 추가 행동 버튼은 우두머리 전투가 한 가지 임무(치명적인 저주를 씻어내는 일 등)를 위해 건네주는 커다란 버튼으로, 전투가 부여하는 동안에만 시전 바 위에 나타나며 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투를 시작하기 전에 손이 닿기 쉬운 곳에 자리를 잡아 둘 수 있습니다.",
       "framesGovernedUnitTooltip": "\"프레임 편집\"은 툴팁 프레임도 풀어 줍니다. 마우스를 올린 대상의 카드가 나타나는 자리로, 생물이면 레벨과 종류, 다른 플레이어면 칭호, 길드, 레벨과 직업, 그리고 전문화와 그 역할이 표시됩니다. 원하는 곳으로 끌어 놓으면 카드는 그 자리에서 가장 가까운 화면 가장자리를 피하는 방향으로 펼쳐집니다. \"프레임 설정\"의 \"프레임 표시 및 숨기기\"에서 툴팁 체크를 해제하면 이 카드를 완전히 숨길 수 있습니다.",
       "framesGovernedPriest": "프레임 편집으로 암흑 사제의 암흑 십일조와 헌납 폭탄 메달도 이동할 수 있습니다.",
       "framesGovernedResourceAndHill": "프레임 탭에서 자원 바 분리를 켜면 프레임 편집으로 자원 바도 풀려, 마나, 기력, 분노를 원하는 곳에 따로 둘 수 있습니다. 같은 탭의 자원 바 너비와 자원 바 높이로 크기를 조절합니다. 프레임 편집은 언덕의 왕 바도 풀어 주며, 같은 탭의 언덕의 왕 배경 투명도로 글자는 선명하게 둔 채 패널을 흐리게 할 수 있습니다.",
@@ -14616,6 +14641,41 @@ export const ko_KR: EnTranslations = {
           "warren": "소굴",
           "sanctum": "성소",
           "rift": "균열"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "공허의 거울",
+          "mirrorBacklash": "거울 역류",
+          "mirrorShatter": "산산이 부서진 반영",
+          "reflect": "공허 거울",
+          "reflected": "반사된 주문",
+          "voidShards": "공허 파편",
+          "tether": "번개 결속",
+          "tetherOverload": "결속 과부하",
+          "undertowWave": "부서지는 파도",
+          "corruption": "심연의 부패",
+          "corruptionDetonate": "심연 파열",
+          "purify": "정화",
+          "duel": "균열파괴자의 도전",
+          "champion": "투사의 격노",
+          "softEnrage": "균열의 격노"
+        },
+        "yell": {
+          "tideUndertow": "심연이 너를 고향으로 끌어당긴다!",
+          "tideCorruption": "심연이 네 안에서 곪아간다.",
+          "stormTether": "폭풍에 묶여라!",
+          "arcaneMirror": "우리 중 누가 진짜지?",
+          "arcaneReflect": "네 마법은 내 것이다.",
+          "bruteDuel": "너희 둘! 나를 즐겁게 하도록 싸워라!",
+          "bruteChampion": "하! 쓸 만한 투사로군. 그럼 와라!"
+        },
+        "log": {
+          "corruptionMarked": "심연의 부패가 몸에 스며듭니다. 파열하기 전에 정화하세요!",
+          "reflectWarning": "톨라리스가 공허 거울을 들어 올립니다. 시전을 멈추세요!",
+          "duelDraw": "도전이 무승부로 끝났습니다.",
+          "duelWon": "도전에서 승리했습니다! 투사의 격노가 몸속에서 타오릅니다.",
+          "softEnrage": "균열이 주인에게 힘을 불어넣습니다. 균열의 격노가 커집니다!"
         }
       }
     },
@@ -31158,6 +31218,16 @@ export const ko_KR: EnTranslations = {
     "noticeboardName": "게시판",
     "farmPatchName": "텃밭",
     "realmBuilderMonumentName": "왕국 건설자 기념비",
-    "musterRackName": "소집대 무기 거치대"
+    "musterRackName": "소집대 무기 거치대",
+    "riftBossAliases": {
+      "rift_boss_frost": "서리에 묶인 자 카엘비르",
+      "rift_boss_ember": "잿불 감독관 마브로크",
+      "rift_boss_venom": "비단어미 지라",
+      "rift_boss_necro": "무덤부름이 오센스",
+      "rift_boss_brute": "두르간 균열파괴자",
+      "rift_boss_arcane": "공허예언자 톨라리스",
+      "rift_boss_storm": "폭풍부름이 익사보르",
+      "rift_boss_tide": "심연아귀 크렐룬"
+    }
   }
 };

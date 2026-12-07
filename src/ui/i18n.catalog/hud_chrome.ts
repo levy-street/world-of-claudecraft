@@ -326,6 +326,36 @@ export const hudChromeStrings = {
     promptLanternOut: 'The lantern is out, {seconds}s: hit it with your own weapon',
     promptCloserEffigy: 'Get within reach of the Straw Foreman, {yards} yards out',
   },
+  // The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button a fight hands a
+  // player for one job. The action NAMES ride the encounter's own catalog (the Purify row
+  // is sim.rift.kit.name.purify), so only the chrome and the per-action rule live here.
+  // Every wordy value carries its five non-Latin fills in the same change (M16).
+  extraAction: {
+    // The button's group name, and the cast bar's fallback when an extra action channel
+    // cannot tell which action it is (only reachable once a second action exists).
+    label: 'Extra Action',
+    // Per-action hover card, keyed by EXTRA_ACTIONS id. Written from the live rule:
+    // extra_action_run.ts (the channel, its refusals) and rift_boss_kit/tide.ts (what a
+    // purify removes and what the rupture does). {seconds} is the def's channelSec.
+    tooltip: {
+      rift_purify:
+        'Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you.',
+    },
+  },
+  // Durgan Riftsunder's forced duel (src/ui/hud/rift/rift_duel_view.ts): the frame both
+  // duelists (and, compact, the rest of the room) read while the bout runs. Its title is
+  // the challenge's own name (sim.rift.kit.name.duel).
+  riftDuel: {
+    countdown: 'Fight in {seconds}',
+    timer: '{seconds} sec',
+    winner: '{name} wins!',
+    winnerYou: 'You win!',
+    draw: 'A draw!',
+    // Under the bars for the two duelists only, while the bout is undecided.
+    hint: "Empty your rival's stamina, or hold more when time runs out. The winner gains Champion's Fury.",
+    // Each stamina bar's accessible name (the bar is a meter; the numbers are not drawn).
+    staminaAria: '{name}: {value} of {max} stamina',
+  },
   vehicle: {
     title: 'North Watch Cannon',
     objective: 'Defend the north watch',
@@ -2494,6 +2524,9 @@ export const hudChromeStrings = {
     // Discord is a brand name; it stays identical across locales.
     discord: 'Discord',
     bgFlag: 'Battleground Flag Action',
+    // The encounter-granted Extra Action Button (src/ui/hud/extra_action/). Wordy
+    // (M16): the five non-Latin fills land in the same change.
+    extraAction: 'Extra Action Button',
     // The friendly half of the `hud` catalog's existing `nameplates` row: that
     // key (V) hides every mob nameplate, this one (Ctrl+V) hides only the
     // friendly ones and leaves the enemies you are fighting alone.
@@ -5846,6 +5879,19 @@ export const hudChromeStrings = {
       spentVoice:
         'You cannot sound another moon tile until another player sounds the next correct note. Stepping onto a tile while this lasts does not reset the answer or hurt you. Cannot be dispelled. Removed when you are the only living player in your instance or the Score ends.',
     },
+    // The ranked-rift boss kit auras (src/ui/rift_kit_aura_effect.ts). Every number is the
+    // kit tuning the sim reads (content/rift/rift_boss_kit_tuning.ts RIFT_KIT_TUNING).
+    riftKit: {
+      corruption:
+        'When this runs out it ruptures and kills you. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.',
+      tether:
+        'Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.',
+      champion: 'You won the challenge: your damage against the rift boss is increased by {pct}%.',
+      riftFury:
+        'The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.',
+      riftFuryMax:
+        'The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.',
+    },
     // The Sunken Bastion's boss marks (src/ui/bastion_aura_effect.ts).
     // Wordy (M16): non-Latin fills in the overlays.
     bastion: {
@@ -6602,6 +6648,8 @@ export const hudChromeStrings = {
       // The Balgath quest tool's bar, named for the item so a player who has never
       // taken the quest can still tell what the placeholder in the editor belongs to.
       shardpikeBar: 'Shardpike Bar',
+      // The encounter-granted Extra Action Button (src/ui/hud/extra_action/).
+      extraAction: 'Extra Action Button',
       xpBar: 'XP Bar',
       chat: 'Chat',
       actionBarGroup: 'Action Bars',

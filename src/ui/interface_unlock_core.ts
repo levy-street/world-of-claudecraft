@@ -292,6 +292,21 @@ export const HUD_FRAME_SPECS: readonly HudFrameSpec[] = [
     fallbackSize: { w: 140, h: 66 },
     detachToUiRoot: true,
   },
+  // The encounter-granted EXTRA ACTION button (src/ui/hud/extra_action/). A registered row
+  // for the Shardpike bar's reason: it is pressed under boss pressure, so a player who has
+  // rearranged the bottom of the HUD must be able to seat it where their hands already
+  // are. It sits on #ui itself (centred above the cast bar), so it needs no detach.
+  // Content-scoped like the Shardpike bar: isHudFrameActive's default (true) shows it as
+  // a dimmed placeholder while editing, so it can be placed before the fight.
+  {
+    id: 'extraAction',
+    elementId: 'extra-action',
+    storageKey: 'woc_hud_frame_extra_action',
+    labelKey: 'hudChrome.interfaceUnlock.frameNames.extraAction',
+    // The 64px button inside its 4px frame, plus the name line under it.
+    fallbackSize: { w: 120, h: 96 },
+    detachToUiRoot: false,
+  },
   {
     id: 'xpBar',
     elementId: 'xpbar',

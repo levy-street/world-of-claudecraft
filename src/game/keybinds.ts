@@ -259,6 +259,18 @@ export const BIND_ACTIONS: BindAction[] = [
     kind: 'edge',
     defaults: ['Shift+KeyF'],
   },
+  {
+    // The encounter-granted EXTRA ACTION button (src/sim/extra_action.ts, painted by
+    // src/ui/hud/extra_action/). Acts only while a fight has handed the player the
+    // button. Shift+E: free on the shifted layer and under the movement hand, and the press
+    // it fires (Purify) needs the player standing still anyway. Never bare Y: that key is
+    // deliberately left unbound since its old entry was retired (tests/guide.test.ts).
+    id: 'extraAction',
+    label: 'Extra Action Button',
+    category: 'Targeting',
+    kind: 'edge',
+    defaults: ['Shift+KeyE'],
+  },
   // Only acts while the Attack Move setting is on; shares its default key with
   // Turn Left intentionally, and only that key is reserved while active.
   {

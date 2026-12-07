@@ -633,7 +633,7 @@ import { QuestLogWindow } from './hud/quest/questlog_window';
 import { createReferralCardsHud } from './hud/referral_cards/referral_cards_hud_controller';
 import { paintFactionTierCelebrations } from './hud/reputation/faction_tier_celebration_painter';
 import { advanceFactionTierObservation } from './hud/reputation/faction_tier_celebration_view';
-import { RiftMapPainter } from './hud/rift';
+import { createRiftKitChrome, RiftMapPainter } from './hud/rift';
 import { RiftFloorTrackerController } from './hud/rift/rift_floor_tracker_controller';
 import { RiftForgeWindow, riftForgeInReach } from './hud/rift_forge';
 import { createShardpikeBar, shardpikeBlindFeedback } from './hud/shardpike';
@@ -4563,6 +4563,11 @@ export class Hud {
     attachTooltip: (el, html) => this.attachTooltip(el, html),
     consumePeek: () => this.peekGuard.consume(),
     keybinds: () => this.keybinds, // live, for the lean keycaps (hud/shardpike/)
+  });
+  private readonly riftKit = createRiftKitChrome(document, this.writerFacet, () => this.sim, {
+    attachTooltip: (el, html) => this.attachTooltip(el, html),
+    consumePeek: () => this.peekGuard.consume(),
+    keybinds: () => this.keybinds, // live, for the Extra Action keycap (hud/extra_action/)
   });
   private readonly doomMeter = createClassResourceMeters(
     document,
@@ -9048,6 +9053,7 @@ export class Hud {
     actionBarWorld.pet = this.renderPetBar(pet);
     this.cooldownManager.paint(actionBarWorld);
     this.shardpikeBar.paint(p.dead);
+    this.riftKit.paint();
     this.renderStanceBar();
     this.flushPendingProcAuraNotes();
     if (this.spellbookWindow.isOpen) this.spellbookWindow.tickOpen();

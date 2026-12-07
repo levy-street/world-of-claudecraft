@@ -991,6 +991,21 @@ export const tr_TR: EnTranslations = {
       "promptLanternOut": "Fener söndü, {seconds} sn: kendi silahınla vur",
       "promptCloserEffigy": "Saman Ustabaşının erişimine gir, {yards} yarda uzakta"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you."
+      }
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "hint": "Empty your rival's stamina, or hold more when time runs out. The winner gains Champion's Fury.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Kuzey İzlemelik Topu",
       "objective": "Kuzey İzlemelik'i savun",
@@ -2519,6 +2534,7 @@ export const tr_TR: EnTranslations = {
       "targetPrev": "Hedefler Arasında Geri Geç",
       "discord": "Discord",
       "bgFlag": "Savaş Alanı Sancak Eylemi",
+      "extraAction": "Extra Action Button",
       "friendlyNameplates": "Dost İsim Levhalarını Aç/Kapat",
       "sheathe": "Silahı Kın'a Tak / Çıkar",
       "hideInterface": "Arayüzü Gizle",
@@ -4700,6 +4716,13 @@ export const tr_TR: EnTranslations = {
         "brokenVoice": "Sesi kırıldı: bu etki bitene kadar {pct}% daha fazla hasar alır.",
         "spentVoice": "Başka bir oyuncu sonraki doğru notayı çalana kadar başka bir ay karosu çalamazsın. Bu etki sürerken karoya basmak yanıtı sıfırlamaz veya sana zarar vermez. Giderilemez. Kendi örneğindeki tek yaşayan oyuncu olduğunda veya Partisyon bittiğinde kalkar."
       },
+      "riftKit": {
+        "corruption": "When this runs out it ruptures and kills you. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength."
+      },
       "bastion": {
         "brineColumn": "Deniz suyu sütununda köklüsün: en fazla {seconds} sn boyunca her {tick} sn'de {min} ile {max} arası Doğa hasarı alırsın. Kırmak için Gelgite Bağlı Müridi kes veya sersemlet.",
         "halberdWall": "Başka Boğulmuş Nöbetçi {radius} yarda içindeyken %{pct} daha az hasar alır. Onları ayır.",
@@ -5158,6 +5181,7 @@ export const tr_TR: EnTranslations = {
         "minimap": "Mini Harita",
         "stanceBar": "Duruş Çubuğu",
         "shardpikeBar": "Kıymık Kargısı Çubuğu",
+        "extraAction": "Extra Action Button",
         "xpBar": "XP Çubuğu",
         "chat": "Sohbet",
         "actionBarGroup": "Eylem Çubukları",
@@ -9666,6 +9690,7 @@ export const tr_TR: EnTranslations = {
       "frameGroups": "{trackers} görevleri, işleri, riftleri, delveleri, toplama hedeflerini ve Hazine izlemesini birleştirebilir. {auras} Hedef noktalarını ve altı aura izini birleştirebilir. Her grubu Çerçeveler Ayarları'nda etkinleştirin ya da her çerçeveyi ayrı olarak taşımak için kapalı bırakın. {tot} kaynağı çubuğu içerir. {focus} üç bağımsız taşınabilir hedef içerir: Shift+F1 ile Shift+F3 tayin; Ctrl+F1 ile Ctrl+F3 seçin. Hasar ya da tehdit ölçüsünü düğmelerinin dışında herhangi bir yere sürükleyin ve taşınması için kenarlarını sürükleyin, çerçeveler kilitli iken de olsa. Çerçeveler kilitli değilken, Çerçeveleri Göster ya da Gizle kendi gruplanmış menüsü vardır. Kilitli olmayan çerçeve için sağ tıkla Sıfırla boyutu ya da Çerçeve Seçenekleri. Arabirim > Çerçeveler da Çerçeveler Ayarları ve daraltılabilir Puan Çerçevesi Seçenekleri içerir. Hedefin Hedefini Hedefe Kilitle, bu çerçeveleri birlikte tutar. Hedefin Hedefini ayrı olarak taşıyacak şekilde kapatın; geri açmak daha sonra için ayrı konumu saklar. Atanmış odak çerçeveleri kurulum denetimleri saklar; sağ tıkla ve Odak Ayarı'nı seç düzeltmek için. Mouseover dökme da odak çerçevelerde çalışır.",
       "framesGovernedTalkingHead": "Çerçeveleri Düzenle, NPC görüş alanınızın dışındayken bir NPC'nin konuşulan hattını taşıyan Diyalog panelini de gevşetir; gevşekken isim çipini takar.",
       "framesGovernedShardpike": "Çerçeveleri Düzenle, Kıymık Kargısı çubuğunu da serbest bırakır. Bu, yalnızca kargıyı taşırken eylem çubuklarının yanında görünen kısa görev aracı eylem sırasıdır. Serbestken ad etiketini taşır; böylece savaş sırasında değil, öncesinde yerleştirebilirsin.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Çerçeveleri Düzenle, Gölge rahibinin Kasvet Öşrü ve Öşür Bombası madalyonunu da taşımana izin verir.",
       "framesGovernedResourceAndHill": "Çerçeveler sekmesinde Kaynak Çubuğunu Ayır seçeneğini açtığında Çerçeveleri Düzenle, kaynak çubuğunun kilidini de açar. Böylece mana, enerji veya öfke çubuğunu bağımsız olarak istediğin yere yerleştirebilirsin. Aynı sekmedeki Kaynak Çubuğu Genişliği ve Kaynak Çubuğu Yüksekliği boyutunu ayarlar. Çerçeveleri Düzenle, Tepede Kral çubuğunun kilidini de açar. Bu sekmedeki Tepede Kral Arka Plan Opaklığı, yazı net kalırken paneli saydamlaştırır.",
@@ -14616,6 +14641,41 @@ export const tr_TR: EnTranslations = {
           "warren": "Tüneller",
           "sanctum": "Mabet",
           "rift": "Yarık"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "Mirror of the Void",
+          "mirrorBacklash": "Mirror Backlash",
+          "mirrorShatter": "Shattered Reflection",
+          "reflect": "Void Mirror",
+          "reflected": "Reflected Spell",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "softEnrage": "Rift Fury"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneMirror": "Which of us is real?",
+          "arcaneReflect": "Your magic is mine.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!"
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!"
         }
       }
     },
@@ -31158,6 +31218,16 @@ export const tr_TR: EnTranslations = {
     "noticeboardName": "İlan Tahtası",
     "farmPatchName": "Bahçe Yatakları",
     "realmBuilderMonumentName": "Bölge Oluşturucu Anıtı",
-    "musterRackName": "Toplanma Silah Rafı"
+    "musterRackName": "Toplanma Silah Rafı",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw"
+    }
   }
 };

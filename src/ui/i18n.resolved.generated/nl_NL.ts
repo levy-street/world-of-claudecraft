@@ -991,6 +991,21 @@ export const nl_NL: EnTranslations = {
       "promptLanternOut": "De lantaarn is uit, {seconds}s: raak hem met je eigen wapen",
       "promptCloserEffigy": "Kom binnen bereik van de Strovoorman, nog {yards} yard"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you."
+      }
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "hint": "Empty your rival's stamina, or hold more when time runs out. The winner gains Champion's Fury.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Geschut van de Noordwacht",
       "objective": "Verdedig de noordnacht-wacht",
@@ -2519,6 +2534,7 @@ export const nl_NL: EnTranslations = {
       "targetPrev": "Achteruit Door Doelwitten Bladeren",
       "discord": "Discord",
       "bgFlag": "Slagveldvlag-actie",
+      "extraAction": "Extra Action Button",
       "friendlyNameplates": "Naamplaatjes van bondgenoten omschakelen",
       "sheathe": "Wapen Schede In/Uit",
       "hideInterface": "Interface verbergen",
@@ -4700,6 +4716,13 @@ export const nl_NL: EnTranslations = {
         "brokenVoice": "Haar stem is gebroken: ze krijgt {pct}% meer schade tot dit eindigt.",
         "spentVoice": "Je kunt geen andere maantegel laten klinken totdat een andere speler de volgende juiste noot speelt. Op een tegel stappen tijdens dit effect zet het antwoord niet terug en doet je geen pijn. Kan niet worden verdreven. Verwijderd als je de enige levende speler in je instantie bent of de partituur eindigt."
       },
+      "riftKit": {
+        "corruption": "When this runs out it ruptures and kills you. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength."
+      },
       "bastion": {
         "brineColumn": "Vastgezet in een zeewaterzuil: je krijgt elke {tick} sec {min} tot {max} natuurschade, maximaal {seconds} sec. Onderbreek of verdoof de getijdengebonden acoliet om dit te verbreken.",
         "halberdWall": "Krijgt {pct}% minder schade zolang een andere verdronken wachtman binnen {radius} yard staat. Trek ze uit elkaar.",
@@ -5158,6 +5181,7 @@ export const nl_NL: EnTranslations = {
         "minimap": "Minimap",
         "stanceBar": "Houdingsbalk",
         "shardpikeBar": "Schervenpiekbalk",
+        "extraAction": "Extra Action Button",
         "xpBar": "XP-balk",
         "chat": "Chat",
         "actionBarGroup": "Actiebalken",
@@ -9666,6 +9690,7 @@ export const nl_NL: EnTranslations = {
       "frameGroups": "{trackers} kunnen quests, daden, riften, delves, verzameldoelen en Reliquarium-tracking combineren. {auras} kunnen Target dots en de zes aura-paden combineren. Schakel beide groepen in via Frame-instellingen, of laat het uit om elk frame afzonderlijk te verplaatsen. {tot} bevat een bronnenbalk. {focus} heeft drie onafhankelijk verplaatsbare doelen: Shift+F1 tot Shift+F3 wijzen ze toe; Ctrl+F1 tot Ctrl+F3 selecteert ze. Sleep de schade- of bedreiging meter overal buiten de knoppen om het te verplaatsen, en sleep de randen om het grootte aan te passen, zelfs terwijl frames zijn vergrendeld. Terwijl frames ontgrendeld zijn, Show or Hide Frames heeft zijn eigen gegroepeerde menu. Rechtsklik op een ontgrendeld frame voor Grootte resetten of Frame-opties. Interface > Frames bevat ook Frame-instellingen en opvouwbare Partijframe-opties. Target van Target aan Target vergrendelen houdt die frames samen. Zet het uit om Target van Target afzonderlijk te verplaatsen; teruginschakelen bewaart de afzonderlijke positie voor later. Toegewezen focus frames verbergen hun instellingscontroles; rechtsklik en kies Instellen van Focus ontdoen om ze terug te krijgen. Mouseover-casting werkt ook op focus frames.",
       "framesGovernedTalkingHead": "Edit Frames maakt ook het dialoogpaneel losser, waarin de gesproken lijn van een NPC wordt weergegeven terwijl die NPC buiten je zicht is; het draagt ​​zijn naamchip terwijl het los zit.",
       "framesGovernedShardpike": "Kaders bewerken maakt ook de Schervenpiekbalk los: de korte rij handelingen voor het missiehulpmiddel naast je actiebalken, die alleen verschijnt zolang je de Schervenpiek draagt. Losgemaakt heeft hij een naamlabel, zodat je hem vóór het gevecht kunt plaatsen.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Met Kaders bewerken kun je ook het medaillon voor Schemertiende en Tiendbom van de schaduwpriester verplaatsen.",
       "framesGovernedResourceAndHill": "Schakel Hulpbronnenbalk losmaken in op het tabblad Frames. Frames Bewerken maakt dan ook je hulpbronnenbalk los, zodat je mana, energie of woede afzonderlijk overal kunt neerzetten. Breedte van de hulpbronnenbalk en Hoogte van de hulpbronnenbalk op hetzelfde tabblad bepalen het formaat. Frames Bewerken maakt ook de balk van Koning van de Heuvel los. Achtergronddekking van Koning van de Heuvel op dat tabblad vervaagt het paneel terwijl de tekst duidelijk leesbaar blijft.",
@@ -14616,6 +14641,41 @@ export const nl_NL: EnTranslations = {
           "warren": "Gangenstelsel",
           "sanctum": "Heiligdom",
           "rift": "Kloof"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "Mirror of the Void",
+          "mirrorBacklash": "Mirror Backlash",
+          "mirrorShatter": "Shattered Reflection",
+          "reflect": "Void Mirror",
+          "reflected": "Reflected Spell",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "softEnrage": "Rift Fury"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneMirror": "Which of us is real?",
+          "arcaneReflect": "Your magic is mine.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!"
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!"
         }
       }
     },
@@ -31158,6 +31218,16 @@ export const nl_NL: EnTranslations = {
     "noticeboardName": "Mededelingenbord",
     "farmPatchName": "Tuinbedden",
     "realmBuilderMonumentName": "Rijksbouwer Monument",
-    "musterRackName": "Verzamelwapenrek"
+    "musterRackName": "Verzamelwapenrek",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw"
+    }
   }
 };

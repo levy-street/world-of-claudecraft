@@ -991,6 +991,21 @@ export const zh_TW: EnTranslations = {
       "promptLanternOut": "燈籠滅了，還有 {seconds} 秒：用你自己的武器打它",
       "promptCloserEffigy": "靠近稻草工頭，還差 {yards} 碼"
     },
+    "extraAction": {
+      "label": "額外動作",
+      "tooltip": {
+        "rift_purify": "引導{seconds}秒，洗去你身上的深淵腐化。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導；受到傷害不會使其減慢。如果腐化在你淨化之前結束，它會破裂並殺死你。"
+      }
+    },
+    "riftDuel": {
+      "countdown": "{seconds}秒後開戰",
+      "timer": "{seconds}秒",
+      "winner": "{name}獲勝！",
+      "winnerYou": "你贏了！",
+      "draw": "平手！",
+      "hint": "耗盡對手的耐力，或在時間結束時保有更多耐力。勝者將獲得勇士之怒。",
+      "staminaAria": "{name}：耐力{value}/{max}"
+    },
     "vehicle": {
       "title": "北方哨站砲台",
       "objective": "守衛北方哨站",
@@ -2519,6 +2534,7 @@ export const zh_TW: EnTranslations = {
       "targetPrev": "反向切換目標",
       "discord": "Discord",
       "bgFlag": "戰場奪旗動作",
+      "extraAction": "額外動作按鈕",
       "friendlyNameplates": "切換友方姓名板",
       "sheathe": "收起/拔出武器",
       "hideInterface": "隱藏介面",
@@ -4700,6 +4716,13 @@ export const zh_TW: EnTranslations = {
         "brokenVoice": "她的嗓音已破碎：在此效果結束前，她受到的傷害提高{pct}%。",
         "spentVoice": "另一名玩家奏響下一個正確音符前，你無法奏響月亮地磚。在此期間踩上地磚不會重置應答，也不會對你造成傷害。無法驅散。當你成為同一副本內唯一存活的玩家或樂譜結束時移除。"
       },
+      "riftKit": {
+        "corruption": "此效果結束時會破裂並殺死你。按下額外動作按鈕上的淨化，並原地不動{channel}秒即可將其洗去。",
+        "tether": "閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。",
+        "champion": "你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。",
+        "riftFury": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%。每{every}秒再提高{per}%。",
+        "riftFuryMax": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%，已達到最大強度。"
+      },
       "bastion": {
         "brineColumn": "你被困在海水之柱中：每{tick}秒受到{min}到{max}點自然傷害，最多持續{seconds}秒。打斷或擊暈潮縛侍僧即可掙脫。",
         "halberdWall": "另一名溺亡守望者在{radius}碼內時，受到的傷害降低{pct}%。把它們分開。",
@@ -5158,6 +5181,7 @@ export const zh_TW: EnTranslations = {
         "minimap": "小地圖",
         "stanceBar": "姿態欄",
         "shardpikeBar": "碎晶長矛欄",
+        "extraAction": "額外動作按鈕",
         "xpBar": "經驗條",
         "chat": "聊天",
         "actionBarGroup": "動作列群組",
@@ -9666,6 +9690,7 @@ export const zh_TW: EnTranslations = {
       "frameGroups": "{trackers}可合併任務、功績、裂隙、地下探索、採集目標及聖物匣追蹤。{auras}可合併目標持續傷害與六種光環追蹤。在框架設定中分別啟用合併，關閉後可個別移動。{tot}具有資源條。{focus}的三個目標可獨立移動：Shift+F1至F3設定，Ctrl+F1至F3選取。傷害與威脅統計即使在框架鎖定時，也可拖曳按鈕以外的區域移動，拖曳邊緣調整大小。解鎖後，獨立的框架顯示選單依群組控制顯示。右鍵點擊框架可重設大小或開啟相關設定。介面中的框架頁也包含共用設定及可摺疊的隊伍設定。關閉「將目標的目標鎖定至目標」即可獨立移動，重新啟用仍會保留獨立位置。設定焦點後，設定按鈕與說明會隱藏。右鍵選擇「清除焦點」可恢復預設狀態。滑鼠懸停施法同樣適用於焦點框架。",
       "framesGovernedTalkingHead": "「編輯框體」也會解鎖對話面板：當某個 NPC 不在你的視野內時，它承載該 NPC 說出的台詞；處於解鎖狀態時它會顯示自己的名稱標籤。",
       "framesGovernedShardpike": "「編輯框體」也會解鎖碎晶長矛欄：這一小排任務道具動作只在你攜帶碎晶長矛時才會出現在動作列旁；處於解鎖狀態時它會顯示自己的名稱標籤，因此你可以在戰鬥開始前就把它撺好，而不必臨陣調整。",
+      "framesGovernedExtraAction": "「編輯框體」也會解鎖額外動作按鈕：這是首領戰為某項特定任務（例如洗去致命的詛咒）交給你的那個大按鈕；它只在戰鬥賦予它時出現在施法條上方，處於解鎖狀態時會顯示自己的名稱標籤，因此你可以在開怪前就把它放在順手的位置。",
       "framesGovernedUnitTooltip": "「編輯框體」也會解鎖提示框框體，也就是滑鼠所停留對象的資訊卡出現的位置：生物的等級與種類，或其他玩家的頭銜、公會、等級與職業，以及專精和對應定位。把它拖到任意位置，資訊卡就會從那裡朝遠離螢幕最近邊緣的方向展開。在「框體設定」的「顯示或隱藏框體」中取消勾選「提示框」，即可完全隱藏這張資訊卡。",
       "framesGovernedPriest": "編輯框架還可移動暗影牧師顯示幽暗什一與獻納靈魂炸彈的徽章。",
       "framesGovernedResourceAndHill": "在「頭像框」分頁中開啟「分離資源條」後，「編輯框體」也會解鎖你的資源條，讓你的法力、能量或怒氣可以單獨放在任意位置；同一分頁中的「資源條寬度」和「資源條高度」可調整它的大小。「編輯框體」也會解鎖山丘之王條，同一分頁中的「山丘之王背景透明度」可淡化它的面板，而文字保持清晰。",
@@ -14616,6 +14641,41 @@ export const zh_TW: EnTranslations = {
           "warren": "巢穴",
           "sanctum": "聖所",
           "rift": "裂隙"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "虛空之鏡",
+          "mirrorBacklash": "鏡像反噬",
+          "mirrorShatter": "破碎倒影",
+          "reflect": "虛空鏡面",
+          "reflected": "被反射的法術",
+          "voidShards": "虛空碎片",
+          "tether": "閃電繫鏈",
+          "tetherOverload": "繫鏈過載",
+          "undertowWave": "碎浪",
+          "corruption": "深淵腐化",
+          "corruptionDetonate": "深淵破裂",
+          "purify": "淨化",
+          "duel": "碎隙者的挑戰",
+          "champion": "勇士之怒",
+          "softEnrage": "裂隙之怒"
+        },
+        "yell": {
+          "tideUndertow": "深淵要把你拉回故鄉！",
+          "tideCorruption": "深淵在你體內潰爛。",
+          "stormTether": "被風暴束縛吧！",
+          "arcaneMirror": "我們之中，誰才是真的？",
+          "arcaneReflect": "你的魔法歸我了。",
+          "bruteDuel": "你們兩個！打一場給我取樂！",
+          "bruteChampion": "哈！真正的勇士。那就來吧！"
+        },
+        "log": {
+          "corruptionMarked": "深淵腐化滲入了你的身體。在它破裂之前淨化它！",
+          "reflectWarning": "托拉里斯升起了虛空鏡面。停止施法！",
+          "duelDraw": "挑戰以平手告終。",
+          "duelWon": "你贏得了挑戰！勇士之怒在你體內燃燒。",
+          "softEnrage": "裂隙在滋養它的主人。裂隙之怒正在增長！"
         }
       }
     },
@@ -31158,6 +31218,16 @@ export const zh_TW: EnTranslations = {
     "noticeboardName": "告示板",
     "farmPatchName": "菜畦",
     "realmBuilderMonumentName": "王國建造者紀念碑",
-    "musterRackName": "徵召兵器架"
+    "musterRackName": "徵召兵器架",
+    "riftBossAliases": {
+      "rift_boss_frost": "凱爾維爾，霜縛者",
+      "rift_boss_ember": "馬夫羅克，餘燼監工",
+      "rift_boss_venom": "茲希拉，絲母",
+      "rift_boss_necro": "奧森斯，喚墓者",
+      "rift_boss_brute": "杜爾根·碎隙者",
+      "rift_boss_arcane": "托拉里斯，虛空先知",
+      "rift_boss_storm": "伊克薩沃，喚暴者",
+      "rift_boss_tide": "克雷倫，深淵巨口"
+    }
   }
 };

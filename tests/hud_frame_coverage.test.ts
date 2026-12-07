@@ -148,6 +148,8 @@ const FRAME_EXEMPT: Record<string, string> = {
   'subzone-banner': 'transient subzone name fade',
   'shardpike-prompt':
     'transient centre-screen cue for the Balgath balance trial (src/ui/hud/shardpike/shardpike_prompt_painter.ts): one line, shown only while the quest pike is couched and swapped as the trial changes phase, sited mid-screen where the eyes already are during the fight. It is the prompt-stack / ghost-prompt family, not chrome: it has no controls, takes no pointer, and its whole value is being in the one place a player is already looking, so a saved corner would defeat it. Its BAR half is the movable frame (shardpikeBar in HUD_FRAME_SPECS), which is where the buttons and the persisted geometry live.',
+  'rift-duel-frame':
+    "transient encounter readout for Durgan Riftsunder's forced duel in a ranked rift (src/ui/hud/rift/rift_duel_painter.ts): shown only for the few seconds a bout runs, with no controls and no pointer use. It is the raid-warning / prompt family, not standing chrome: its value is sitting top-centre where both duelists already look, so a saved seat would only move it out of the fight.",
   'death-overlay': 'death veil with the Release Spirit prompt, modal by design',
   'ghost-prompt': 'transient ghost-state prompt',
   'ghost-hint': 'ghost-state top-of-screen line naming both ways back, pointer-inert',

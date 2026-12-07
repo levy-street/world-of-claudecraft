@@ -991,6 +991,21 @@ export const id_ID: EnTranslations = {
       "promptLanternOut": "Lentera padam, {seconds} dtk: serang dengan senjatamu sendiri",
       "promptCloserEffigy": "Dekati Mandor Jerami hingga terjangkau, jarak {yards} yard"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you."
+      }
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "hint": "Empty your rival's stamina, or hold more when time runs out. The winner gains Champion's Fury.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Meriam Pengawasan Utara",
       "objective": "Pertahankan pengawasan utara",
@@ -2519,6 +2534,7 @@ export const id_ID: EnTranslations = {
       "targetPrev": "Putar Bidikan Mundur",
       "discord": "Discord",
       "bgFlag": "Aksi Bendera Medan Pertempuran",
+      "extraAction": "Extra Action Button",
       "friendlyNameplates": "Alihkan Papan Nama Sekutu",
       "sheathe": "Sarungkan/Cabut Senjata",
       "hideInterface": "Sembunyikan Antarmuka",
@@ -4700,6 +4716,13 @@ export const id_ID: EnTranslations = {
         "brokenVoice": "Suaranya pecah: kerusakan yang diterima meningkat {pct}% sampai efek ini berakhir.",
         "spentVoice": "Kamu tidak dapat membunyikan ubin bulan lain sampai pemain lain membunyikan nada benar berikutnya. Menginjak ubin selama efek ini tidak mengulang jawaban atau melukaimu. Tidak dapat dihilangkan. Dihapus saat kamu satu-satunya pemain hidup di instansmu atau Partitur berakhir."
       },
+      "riftKit": {
+        "corruption": "When this runs out it ruptures and kills you. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength."
+      },
       "bastion": {
         "brineColumn": "Terjerat dalam pilar air laut: menerima {min} hingga {max} kerusakan Alam setiap {tick} dtk selama maksimal {seconds} dtk. Interupsi atau lumpuhkan Akolit Terikat Pasang untuk mematahkannya.",
         "halberdWall": "Menerima {pct}% lebih sedikit kerusakan selama Penjaga Tenggelam lain berada dalam {radius} yard. Pisahkan mereka.",
@@ -5158,6 +5181,7 @@ export const id_ID: EnTranslations = {
         "minimap": "Peta Mini",
         "stanceBar": "Bilah Kuda-kuda",
         "shardpikeBar": "Bilah Tombak Serpih",
+        "extraAction": "Extra Action Button",
         "xpBar": "Bilah XP",
         "chat": "Obrolan",
         "actionBarGroup": "Bilah Aksi",
@@ -9666,6 +9690,7 @@ export const id_ID: EnTranslations = {
       "frameGroups": "{trackers} dapat menggabungkan pencarian, jasa, celah, menggali, tujuan pengumpulan, dan pelacakan Relikuari. {auras} dapat menggabungkan Target dot dan enam lagu aura. Aktifkan grup apa pun di Pengaturan Bingkai, atau biarkan tetap mati untuk memindahkan setiap bingkai secara terpisah. {tot} mencakup bilah sumber daya. {focus} memiliki tiga target yang dapat dipindahkan secara independen: Shift+F1 hingga Shift+F3 menetapkannya; Ctrl+F1 hingga Ctrl+F3 memilihnya. Seret meter kerusakan atau ancaman ke mana saja di luar tombolnya untuk memindahkannya, dan seret tepinya untuk mengubah ukurannya, bahkan saat bingkai terkunci. Saat bingkai terbuka, Tampilkan atau Sembunyikan Bingkai memiliki menu bergroupe sendiri. Klik kanan bingkai yang terbuka untuk Ukuran Reset atau Opsi Bingkai. Antarmuka > Bingkai juga berisi Pengaturan Bingkai dan Opsi Bingkai Pesta yang dapat runtuh. Kunci Target dari Target ke Target menjaga bingkai-bingkai tersebut bersama. Matikan untuk memindahkan Target dari Target secara terpisah; menyalakannya kembali menyimpan posisi terpisah untuk nanti. Bingkai fokus yang ditetapkan menyembunyikan kontrol penyiapannya; klik kanan dan pilih Batalkan Atur Fokus untuk mengembalikannya. Penyiaran mouseover juga bekerja pada bingkai fokus.",
       "framesGovernedTalkingHead": "Edit Frames juga melonggarkan panel Dialog, yang membawa kalimat lisan NPC saat NPC tersebut berada di luar pandangan Anda; ia memakai chip namanya saat longgar.",
       "framesGovernedShardpike": "Edit Bingkai juga membebaskan bilah Tombak Serpih, deretan pendek tindakan alat misi yang muncul di samping bilah aksi hanya saat kamu membawa Tombak Serpih itu sendiri; label namanya muncul saat bebas agar bisa ditempatkan sebelum pertempuran.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Edit Bingkai juga memungkinkanmu memindahkan medali Upeti Kelam dan Bom Persepuluhan milik priest Bayangan.",
       "framesGovernedResourceAndHill": "Aktifkan Pisahkan bilah sumber daya pada tab Bingkai agar Edit Bingkai juga membuka kunci bilah sumber dayamu, sehingga mana, energi, atau amarah dapat ditempatkan sendiri di mana saja. Lebar bilah sumber daya dan Tinggi bilah sumber daya pada tab yang sama mengatur ukurannya. Edit Bingkai juga membuka kunci bilah Raja Bukit. Opasitas latar Raja Bukit pada tab itu memudarkan panelnya tanpa mengurangi kejelasan teks.",
@@ -14616,6 +14641,41 @@ export const id_ID: EnTranslations = {
           "warren": "Sarang",
           "sanctum": "Sanktum",
           "rift": "Retakan"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "Mirror of the Void",
+          "mirrorBacklash": "Mirror Backlash",
+          "mirrorShatter": "Shattered Reflection",
+          "reflect": "Void Mirror",
+          "reflected": "Reflected Spell",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "softEnrage": "Rift Fury"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneMirror": "Which of us is real?",
+          "arcaneReflect": "Your magic is mine.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!"
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!"
         }
       }
     },
@@ -31158,6 +31218,16 @@ export const id_ID: EnTranslations = {
     "noticeboardName": "Papan Pengumuman",
     "farmPatchName": "Petak Kebun",
     "realmBuilderMonumentName": "Monumen Pembangun Alam",
-    "musterRackName": "Rak Senjata Pasukan"
+    "musterRackName": "Rak Senjata Pasukan",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw"
+    }
   }
 };

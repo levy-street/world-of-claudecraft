@@ -991,6 +991,21 @@ export const pt_BR: EnTranslations = {
       "promptLanternOut": "A lanterna está apagada, {seconds} s: golpeie com sua própria arma",
       "promptCloserEffigy": "Chegue ao alcance do Capataz de Palha, a {yards} jardas"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you."
+      }
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "hint": "Empty your rival's stamina, or hold more when time runs out. The winner gains Champion's Fury.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Canhão da Guarda do Norte",
       "objective": "Defenda a guarda do norte",
@@ -2519,6 +2534,7 @@ export const pt_BR: EnTranslations = {
       "targetPrev": "Alternar alvo para trás",
       "discord": "Discord",
       "bgFlag": "Ação da Bandeira do Campo de Batalha",
+      "extraAction": "Extra Action Button",
       "friendlyNameplates": "Alternar placas de nome de aliados",
       "sheathe": "Embainhar/Desembainhar Arma",
       "hideInterface": "Ocultar interface",
@@ -4700,6 +4716,13 @@ export const pt_BR: EnTranslations = {
         "brokenVoice": "A voz dela está quebrada: ela recebe {pct}% a mais de dano até isto terminar.",
         "spentVoice": "Você não pode soar outro piso lunar até outro jogador tocar a próxima nota correta. Pisar em um piso durante este efeito não reinicia a resposta nem causa dano a você. Não pode ser dissipado. Removido quando você é o único jogador vivo na instância ou a partitura termina."
       },
+      "riftKit": {
+        "corruption": "When this runs out it ruptures and kills you. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength."
+      },
       "bastion": {
         "brineColumn": "Enraizado em uma coluna de água do mar: você recebe de {min} a {max} de dano de Natureza a cada {tick} s por até {seconds} s. Interrompa ou atordoe o Acólito das Marés para romper.",
         "halberdWall": "Recebe {pct}% menos dano enquanto outro Vigia Afogado está a menos de {radius} jardas. Separe-os.",
@@ -5158,6 +5181,7 @@ export const pt_BR: EnTranslations = {
         "minimap": "Minimapa",
         "stanceBar": "Barra de Postura",
         "shardpikeBar": "Barra do Pique de Estilhaços",
+        "extraAction": "Extra Action Button",
         "xpBar": "Barra de XP",
         "chat": "Chat",
         "actionBarGroup": "Barras de Ação",
@@ -9666,6 +9690,7 @@ export const pt_BR: EnTranslations = {
       "frameGroups": "{trackers} podem combinar missões, feitos, fendas, incursões, metas de coleta e o rastreamento do Relicário. {auras} podem combinar os DoTs no alvo e as seis fileiras de auras. Ative qualquer um dos grupos em Configurações de Quadros, ou deixe desativado para mover cada quadro separadamente. {tot} inclui uma barra de recurso. {focus} tem três alvos que se movem de forma independente: Shift+F1 até Shift+F3 os atribui; Ctrl+F1 até Ctrl+F3 os seleciona. Arraste o medidor de dano ou de ameaça para fora dos seus botões para movê-lo, e arraste suas bordas para redimensioná-lo, mesmo com os quadros travados. Enquanto os quadros estão destravados, Mostrar ou Ocultar Quadros tem seu próprio menu agrupado. Clique com o botão direito em um quadro destravado para Redefinir tamanho ou Opções de Quadro. Interface > Quadros também contém Configurações de Quadros e as Opções de Quadros de Grupo, que podem ser recolhidas. Travar Alvo do Alvo ao Alvo mantém esses quadros juntos. Desative para mover o Alvo do Alvo separadamente; reativar preserva a posição separada para depois. Quadros de foco atribuídos escondem seus controles de configuração; clique com o botão direito e escolha Remover Foco para restaurá-los. A conjuração ao apontar também funciona nos quadros de foco.",
       "framesGovernedTalkingHead": "Editar quadros também afrouxa o painel Diálogo, que carrega a linha falada de um NPC enquanto esse NPC está fora de sua vista; ele usa seu chip de nome enquanto está solto.",
       "framesGovernedShardpike": "Editar quadros também permite mover a barra do Pique de Estilhaços, a pequena fileira de ações de ferramenta de missão que aparece ao lado das barras de ações apenas enquanto você carrega o próprio pique. Ela mostra sua etiqueta de nome enquanto está solta para posicioná-la antes do combate, em vez de durante ele.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Editar quadros também permite mover o medalhão de Dízimo sombrio e Bomba do dízimo do sacerdote de Sombra.",
       "framesGovernedResourceAndHill": "Ative Separar barra de recursos na aba Quadros para que Editar Quadros também libere sua barra de recursos, permitindo posicionar mana, energia ou raiva separadamente onde quiser. Largura da barra de recursos e Altura da barra de recursos, na mesma aba, ajustam seu tamanho. Editar Quadros também libera a barra do Rei da Colina; Opacidade do fundo do Rei da Colina, nessa aba, esmaece o painel sem prejudicar a leitura do texto.",
@@ -14616,6 +14641,41 @@ export const pt_BR: EnTranslations = {
           "warren": "Covil",
           "sanctum": "Santuário",
           "rift": "Fenda"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "Mirror of the Void",
+          "mirrorBacklash": "Mirror Backlash",
+          "mirrorShatter": "Shattered Reflection",
+          "reflect": "Void Mirror",
+          "reflected": "Reflected Spell",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "softEnrage": "Rift Fury"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneMirror": "Which of us is real?",
+          "arcaneReflect": "Your magic is mine.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!"
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!"
         }
       }
     },
@@ -31158,6 +31218,16 @@ export const pt_BR: EnTranslations = {
     "noticeboardName": "Quadro de Avisos",
     "farmPatchName": "Canteiros de Jardim",
     "realmBuilderMonumentName": "Monumento ao Construtor de Reino",
-    "musterRackName": "Suporte de Armas da Convocação"
+    "musterRackName": "Suporte de Armas da Convocação",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw"
+    }
   }
 };

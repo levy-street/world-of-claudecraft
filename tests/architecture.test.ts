@@ -399,6 +399,13 @@ const UI_PURE_CORES = [
   'src/ui/hud/shardpike/shardpike_bar_view.ts',
   'src/ui/hud/shardpike/shardpike_prompt_view.ts',
   'src/ui/hud/shardpike/shardpike_lean_view.ts',
+  'src/ui/hud/extra_action/extra_action_view.ts',
+  'src/ui/hud/rift/rift_duel_view.ts',
+  'src/ui/extra_action_name.ts',
+  'src/ui/rift_boss_alias_name.ts',
+  'src/ui/rift_boss_kit_i18n.ts',
+  'src/ui/rift_kit_aura_effect.ts',
+  'src/game/extra_action_press.ts',
   'src/ui/hud/action_bar/pet_slot_core.ts',
   'src/ui/hud/warlock/doom_meter_view.ts',
   'src/ui/hud/priest/shadow_charge_view.ts',
@@ -1469,6 +1476,7 @@ const RENDER_PURE_CORES = [
   'src/render/race_line_core.ts',
   'src/render/renderer_frame_telemetry_core.ts',
   'src/render/rift_death_zone_core.ts',
+  'src/render/rift_boss_kit_fx_core.ts',
   'src/render/hill_ring_core.ts',
   'src/render/scene_census_core.ts',
   'src/render/sea_mist_core.ts',
@@ -1568,6 +1576,11 @@ const RENDER_PURE_CORES = [
 // updating this list) fails the cross-check instead of silently escaping the
 // reverse-completeness guard.
 const BARE_NAMED = [
+  'src/game/extra_action_press.ts',
+  'src/ui/extra_action_name.ts',
+  'src/ui/rift_boss_alias_name.ts',
+  'src/ui/rift_boss_kit_i18n.ts',
+  'src/ui/rift_kit_aura_effect.ts',
   'src/ui/trinket_aura_effect.ts',
   'src/ui/trinket_aura_art.ts',
   'src/ui/ability_tooltip_lines.ts',
@@ -2672,6 +2685,7 @@ function deriveBareNamedCores(uiCores: string[], renderCores: string[]): string[
 // allowlist, so a synchronized delete leaves BARE_NAMED disagreeing with THIS list
 // instead of only agreeing with itself.
 const EXPECTED_BARE_NAMED = [
+  'src/game/extra_action_press.ts',
   'src/game/glider_pitch_input.ts',
   'src/game/nameplate_view_prefs.ts',
   'src/game/presentation_gate.ts',
@@ -2705,6 +2719,7 @@ const EXPECTED_BARE_NAMED = [
   'src/ui/compass.ts',
   'src/ui/coords.ts',
   'src/ui/duration_text.ts',
+  'src/ui/extra_action_name.ts',
   'src/ui/fct_event.ts',
   'src/ui/focus_order.ts',
   'src/ui/gather_rare_event_feedback.ts',
@@ -2751,6 +2766,9 @@ const EXPECTED_BARE_NAMED = [
   'src/ui/realm_builder_name.ts',
   'src/ui/reliquary_cell_art.ts',
   'src/ui/rest_indicator.ts',
+  'src/ui/rift_boss_alias_name.ts',
+  'src/ui/rift_boss_kit_i18n.ts',
+  'src/ui/rift_kit_aura_effect.ts',
   'src/ui/roving_index.ts',
   'src/ui/safe_local_storage.ts',
   'src/ui/store_purchase_intent.ts',
