@@ -1790,12 +1790,17 @@ export const ko_KR: EnTranslations = {
     },
     "chatTranslate": {
       "show": "채팅에 번역 버튼 표시",
-      "note": "다른 플레이어의 메시지에 작은 버튼을 추가합니다. 누르면 메시지가 인터페이스 언어로 번역됩니다. 번역은 AI 서비스가 하며 틀릴 수 있습니다.",
+      "note": "다른 플레이어의 메시지에 작은 버튼을 추가해 인터페이스 언어로 읽을 수 있게 하고, 채팅 입력창에도 버튼을 추가해 보내기 전에 작성한 내용을 번역할 수 있게 합니다. 번역은 AI 서비스가 하며 틀릴 수 있습니다.",
       "button": "文A",
       "buttonTitle": "이 메시지 번역",
       "pending": "...",
       "from": "{language}에서 번역됨",
-      "translated": "번역됨"
+      "translated": "번역됨",
+      "outTitle": "작성한 내용을 {language}(으)로 번역",
+      "outOriginal": "작성한 원문으로 되돌리기",
+      "outTarget": "보낼 언어",
+      "outNothing": "번역할 메시지가 없습니다. 명령어는 번역되지 않습니다.",
+      "outTooLong": "번역문이 너무 길어 채팅 메시지 하나로 보낼 수 없습니다. 메시지를 줄여 주세요."
     },
     "chatQuota": {
       "limitReached": "일반 채팅 한도에 도달했습니다. {seconds} 후에 다시 시도하세요.",

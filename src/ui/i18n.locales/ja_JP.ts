@@ -25679,10 +25679,17 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.chatTranslate.show': 'チャットに翻訳ボタンを表示',
   'hudChrome.chatTranslate.note':
-    '他のプレイヤーのメッセージに小さなボタンを追加します。押すとメッセージがインターフェースの言語に翻訳されます。翻訳はAIサービスによるもので、誤りがある場合があります。',
+    '他のプレイヤーのメッセージに小さなボタンを追加し、インターフェース言語で読めるようにします。チャット欄にもボタンを追加し、送信前に書いた内容を翻訳できます。翻訳はAIサービスによるもので、誤りがある場合があります。',
   'hudChrome.chatTranslate.buttonTitle': 'このメッセージを翻訳',
   'hudChrome.chatTranslate.from': '{language}から翻訳',
   'hudChrome.chatTranslate.translated': '翻訳済み',
+  'hudChrome.chatTranslate.outTitle': '書いた内容を{language}に翻訳',
+  'hudChrome.chatTranslate.outOriginal': '書いた内容に戻す',
+  'hudChrome.chatTranslate.outTarget': '送信する言語',
+  'hudChrome.chatTranslate.outNothing':
+    '翻訳するメッセージがありません。コマンドは翻訳されません。',
+  'hudChrome.chatTranslate.outTooLong':
+    '翻訳が長すぎて1つのチャットメッセージに収まりません。短くしてください。',
   'apiError.chat_translate.invalid_input': 'このメッセージは翻訳できません。',
   'apiError.chat_translate.disabled': 'このレルムではチャット翻訳を利用できません。',
   'apiError.chat_translate.quota': '本日のチャット翻訳の上限に達しました。',

@@ -1790,12 +1790,17 @@ export const zh_TW: EnTranslations = {
     },
     "chatTranslate": {
       "show": "在聊天中顯示翻譯按鈕",
-      "note": "在其他玩家的訊息旁加入一個小按鈕。點擊即可將訊息翻譯成你的介面語言。翻譯由 AI 服務完成，可能有誤。",
+      "note": "在其他玩家的訊息旁加入一個小按鈕，可將訊息翻譯成你的介面語言；聊天框旁也有一個，可在送出前翻譯你寫的內容。翻譯由 AI 服務完成，可能有誤。",
       "button": "文A",
       "buttonTitle": "翻譯這則訊息",
       "pending": "...",
       "from": "譯自{language}",
-      "translated": "已翻譯"
+      "translated": "已翻譯",
+      "outTitle": "將你寫的內容翻譯成{language}",
+      "outOriginal": "恢復你寫的原文",
+      "outTarget": "送出使用的語言",
+      "outNothing": "沒有可翻譯的訊息。指令不會被翻譯。",
+      "outTooLong": "譯文太長，無法作為一則聊天訊息送出。請縮短訊息。"
     },
     "chatQuota": {
       "limitReached": "綜合聊天已達到上限。請在 {seconds} 後再試。",

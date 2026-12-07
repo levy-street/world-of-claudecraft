@@ -1,5 +1,7 @@
 export * from './chat_announcer';
 export * from './chat_channels';
+export * from './chat_compose_translate';
+export * from './chat_compose_translate_core';
 export * from './chat_geometry_controller';
 export * from './chat_input_autosize';
 export * from './chat_line';

@@ -1790,12 +1790,17 @@ export const zh_CN: EnTranslations = {
     },
     "chatTranslate": {
       "show": "在聊天中显示翻译按钮",
-      "note": "在其他玩家的消息旁添加一个小按钮。点击即可将消息翻译成你的界面语言。翻译由 AI 服务完成，可能有误。",
+      "note": "在其他玩家的消息旁添加一个小按钮，可将消息翻译成你的界面语言；聊天框旁也有一个，可在发送前翻译你写的内容。翻译由 AI 服务完成，可能有误。",
       "button": "文A",
       "buttonTitle": "翻译这条消息",
       "pending": "...",
       "from": "译自{language}",
-      "translated": "已翻译"
+      "translated": "已翻译",
+      "outTitle": "将你写的内容翻译成{language}",
+      "outOriginal": "恢复你写的原文",
+      "outTarget": "发送使用的语言",
+      "outNothing": "没有可翻译的消息。命令不会被翻译。",
+      "outTooLong": "译文太长，无法作为一条聊天消息发送。请缩短消息。"
     },
     "chatQuota": {
       "limitReached": "综合聊天已达到限额。请在 {seconds} 后重试。",

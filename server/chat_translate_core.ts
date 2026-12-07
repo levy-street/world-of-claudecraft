@@ -146,6 +146,7 @@ export function systemPrompt(targetName: string): string {
     '- Keep names of players, places, bosses, dungeons, spells, and items exactly as written: never translate them or add a gloss in brackets.',
     '- Difficulty and role words are not names: translate heroic/heroica/heroik, normal, healer/curandeiro and the like.',
     '- Copy every token of the form [[i:...]] or [[q:...]] exactly, unchanged, in a natural position.',
+    '- Text in single square brackets, like [Cord of the Tempest], is an item or quest name: copy it exactly, brackets included.',
     '- If a word is unknown slang or a name, keep it as written; never invent a meaning.',
     `- If the message is already in ${targetName}, return it unchanged.`,
     'Reply with JSON only: {"source": "<ISO 639-1 code of the original language, or \\"und\\">", "translation": "<the translated message>"}',

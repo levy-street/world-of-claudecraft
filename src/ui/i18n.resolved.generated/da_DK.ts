@@ -1790,12 +1790,17 @@ export const da_DK: EnTranslations = {
     },
     "chatTranslate": {
       "show": "Show Translate Buttons in Chat",
-      "note": "Adds a small button to messages from other players. Press it to translate the message into your interface language. Translations are made by an AI service and can be wrong.",
+      "note": "Adds a small button to messages from other players, to read them in your interface language, and one to the chat box, to translate what you wrote before you send it. Translations are made by an AI service and can be wrong.",
       "button": "文A",
       "buttonTitle": "Translate this message",
       "pending": "...",
       "from": "Translated from {language}",
-      "translated": "Translated"
+      "translated": "Translated",
+      "outTitle": "Translate what you wrote into {language}",
+      "outOriginal": "Put back what you wrote",
+      "outTarget": "Language to send in",
+      "outNothing": "There is no message to translate. Commands are not translated.",
+      "outTooLong": "The translation is too long for one chat message. Try a shorter message."
     },
     "chatQuota": {
       "limitReached": "Grænsen for Generelt-chatten er nået. Prøv igen om {seconds}.",

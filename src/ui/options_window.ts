@@ -115,6 +115,7 @@ import {
 } from './keyboard_map';
 import type { KeyboardLayer } from './keyboard_map_core';
 import { KeyboardMapWindow } from './keyboard_map_window';
+import { LANGUAGE_ENDONYMS } from './language_endonyms';
 import { optionsCheckRow, optionsNoteRow, optionsSubheadRow } from './options_check_rows';
 import {
   buildChatTimestampRows,
@@ -191,34 +192,6 @@ interface NumericChoiceBinding {
 // Every action id the registry knows: a pasted hotkey code naming none of them
 // would import as a full reset, so parseKeybindCode refuses it as hollow.
 const KNOWN_ACTION_IDS: ReadonlySet<string> = new Set(BIND_ACTIONS.map((a) => a.id));
-
-// Endonyms for the in-game language picker; never localized (they render
-// identically in every locale, matching the homepage footer picker), keyed by
-// SupportedLanguage so a new locale appears once its label is added here.
-const LANGUAGE_ENDONYMS: Record<SupportedLanguage, string> = {
-  en: 'English (US)',
-  es: 'Español (LatAm)',
-  es_ES: 'Español (España)',
-  fr_FR: 'Français (France)',
-  fr_CA: 'Français (Canada)',
-  en_CA: 'English (Canada)',
-  it_IT: 'Italiano',
-  de_DE: 'Deutsch',
-  zh_CN: '简体中文',
-  zh_TW: '繁體中文',
-  ko_KR: '한국어',
-  ja_JP: '日本語',
-  pt_BR: 'Português (Brasil)',
-  ru_RU: 'Русский',
-  cs_CZ: 'Čeština',
-  nl_NL: 'Nederlands',
-  pl_PL: 'Polski',
-  id_ID: 'Bahasa Indonesia',
-  tr_TR: 'Türkçe',
-  sv_SE: 'Svenska',
-  vi_VN: 'Tiếng Việt',
-  da_DK: 'Dansk',
-};
 
 /**
  * Hud-supplied glue. Standalone (the window composes no PainterHostPresentation:
