@@ -4,7 +4,7 @@
       "src": "tmp/asset_src/woc_mobs/woc_meredark.glb",
       "out": "models/creatures/woc_meredark.glb",
       "type": "character",
-      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
       "maxTex": 512
     }
   ]

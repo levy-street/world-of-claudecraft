@@ -4,7 +4,7 @@
       "src": "tmp/asset_src/woc_mobs/woc_brutok.glb",
       "out": "models/creatures/woc_brutok.glb",
       "type": "character",
-      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
       "maxTex": 512
     }
   ]

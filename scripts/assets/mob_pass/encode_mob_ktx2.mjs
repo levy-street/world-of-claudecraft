@@ -51,7 +51,8 @@ if (!input || !pristine || !out) {
 const srcBuf = fs.readFileSync(input);
 const doc = await io.readBinary(srcBuf);
 const textures = doc.getRoot().listTextures();
-if (textures.length !== 1) throw new Error(`${input}: expected one texture, found ${textures.length}`);
+if (textures.length !== 1)
+  throw new Error(`${input}: expected one texture, found ${textures.length}`);
 const tex = textures[0];
 const size = sizeArg ? [Number(sizeArg), Number(sizeArg)] : (tex.getSize() ?? [512, 512]);
 const png = await sharp(fs.readFileSync(pristine))
@@ -71,7 +72,13 @@ function holdsRest(channel) {
   const path = channel.getTargetPath();
   const out = channel.getSampler().getOutput();
   const rest =
-    path === 'rotation' ? node.getRotation() : path === 'scale' ? node.getScale() : path === 'translation' ? node.getTranslation() : null;
+    path === 'rotation'
+      ? node.getRotation()
+      : path === 'scale'
+        ? node.getScale()
+        : path === 'translation'
+          ? node.getTranslation()
+          : null;
   if (!rest) return false;
   const v = [];
   for (let i = 0; i < out.getCount(); i++) {
@@ -100,7 +107,11 @@ for (const t of targets.values()) {
   for (const ch of t.channels) {
     const sampler = ch.getSampler();
     ch.dispose();
-    if (sampler.listParents().every((p) => p.propertyType === 'Root' || p.propertyType === 'Animation')) {
+    if (
+      sampler
+        .listParents()
+        .every((p) => p.propertyType === 'Root' || p.propertyType === 'Animation')
+    ) {
       sampler.dispose();
     }
     dropped++;
@@ -112,10 +123,14 @@ await doc.transform(
   meshopt({ encoder: MeshoptEncoder, level: 'high' }),
 );
 const outBuf = Buffer.from(await io.writeBinary(doc));
-const bad = snapshotMismatch(structuralSnapshot(glbJsonChunk(srcBuf)), structuralSnapshot(glbJsonChunk(outBuf)));
+const bad = snapshotMismatch(
+  structuralSnapshot(glbJsonChunk(srcBuf)),
+  structuralSnapshot(glbJsonChunk(outBuf)),
+);
 if (bad) throw new Error(`${input}: structure changed: ${bad.join(', ')}`);
 const j = glbJsonChunk(outBuf);
-if ((j.images ?? []).some((i) => i.mimeType !== 'image/ktx2')) throw new Error(`${input}: texture not converted`);
+if ((j.images ?? []).some((i) => i.mimeType !== 'image/ktx2'))
+  throw new Error(`${input}: texture not converted`);
 fs.writeFileSync(out, outBuf);
 const texBytes = j.bufferViews[j.images[0].bufferView].byteLength;
 console.log(

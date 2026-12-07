@@ -4,7 +4,7 @@
       "src": "tmp/asset_src/woc_mobs/woc_treant_elder.glb",
       "out": "models/creatures/woc_treant_elder.glb",
       "type": "character",
-      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Cast","Hit","Death"],
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Cast", "Hit", "Death"],
       "maxTex": 512
     }
   ]

@@ -43,13 +43,13 @@ import {
   islandScopeStreamsZone,
   realGroundRect,
 } from './island_isolation_core';
-import { offRealGround, setRealGroundRect } from './real_ground_core';
 import {
   hasNightLightField,
   NIGHT_LIGHT_DECLARATIONS,
   nightLightFragmentGlsl,
   nightLightUniforms,
 } from './night_light_field';
+import { offRealGround, setRealGroundRect } from './real_ground_core';
 import { renderLayerDisabled } from './render_dev_flags';
 import { activeTerrainGridBox } from './terrain_grid_core';
 

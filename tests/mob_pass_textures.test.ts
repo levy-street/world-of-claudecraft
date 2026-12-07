@@ -16,7 +16,10 @@ const MOB_PASS_KEYS = Object.keys(VISUALS).filter((k) => k.startsWith('mob_woc_'
 const files = [...new Set(MOB_PASS_KEYS.map((k) => VISUALS[k]!.url))];
 const path = (url: string) => new URL(`../public/${url}`, import.meta.url);
 
-function glbJson(buf: Buffer): { images?: { bufferView: number; mimeType: string }[]; bufferViews: { byteOffset?: number }[] } {
+function glbJson(buf: Buffer): {
+  images?: { bufferView: number; mimeType: string }[];
+  bufferViews: { byteOffset?: number }[];
+} {
   return JSON.parse(buf.toString('utf8', 20, 20 + buf.readUInt32LE(12)));
 }
 

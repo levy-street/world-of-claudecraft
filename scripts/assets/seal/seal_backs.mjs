@@ -90,16 +90,26 @@ function blocked(tree, tri, skip, o, d) {
       const t = tree.order[i];
       if (t === skip) continue;
       const p = t * 9;
-      const e1x = tri[p + 3] - tri[p], e1y = tri[p + 4] - tri[p + 1], e1z = tri[p + 5] - tri[p + 2];
-      const e2x = tri[p + 6] - tri[p], e2y = tri[p + 7] - tri[p + 1], e2z = tri[p + 8] - tri[p + 2];
-      const px = d[1] * e2z - d[2] * e2y, py = d[2] * e2x - d[0] * e2z, pz = d[0] * e2y - d[1] * e2x;
+      const e1x = tri[p + 3] - tri[p],
+        e1y = tri[p + 4] - tri[p + 1],
+        e1z = tri[p + 5] - tri[p + 2];
+      const e2x = tri[p + 6] - tri[p],
+        e2y = tri[p + 7] - tri[p + 1],
+        e2z = tri[p + 8] - tri[p + 2];
+      const px = d[1] * e2z - d[2] * e2y,
+        py = d[2] * e2x - d[0] * e2z,
+        pz = d[0] * e2y - d[1] * e2x;
       const det = e1x * px + e1y * py + e1z * pz;
       if (Math.abs(det) < 1e-14) continue;
       const q = 1 / det;
-      const sx = o[0] - tri[p], sy = o[1] - tri[p + 1], sz = o[2] - tri[p + 2];
+      const sx = o[0] - tri[p],
+        sy = o[1] - tri[p + 1],
+        sz = o[2] - tri[p + 2];
       const u = (sx * px + sy * py + sz * pz) * q;
       if (u < -1e-6 || u > 1 + 1e-6) continue;
-      const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x;
+      const qx = sy * e1z - sz * e1y,
+        qy = sz * e1x - sx * e1z,
+        qz = sx * e1y - sy * e1x;
       const v = (d[0] * qx + d[1] * qy + d[2] * qz) * q;
       if (v < -1e-6 || u + v > 1 + 1e-6) continue;
       if ((e2x * qx + e2y * qy + e2z * qz) * q > 1e-7) return true;
@@ -128,7 +138,11 @@ for (const file of files) {
     const mesh = node.getMesh();
     if (!mesh) continue;
     const m = node.getWorldMatrix();
-    const flip = m[0] * (m[5] * m[10] - m[6] * m[9]) - m[4] * (m[1] * m[10] - m[2] * m[9]) + m[8] * (m[1] * m[6] - m[2] * m[5]) < 0;
+    const flip =
+      m[0] * (m[5] * m[10] - m[6] * m[9]) -
+        m[4] * (m[1] * m[10] - m[2] * m[9]) +
+        m[8] * (m[1] * m[6] - m[2] * m[5]) <
+      0;
     for (const prim of mesh.listPrimitives()) {
       const pos = prim.getAttribute('POSITION');
       if (prim.getMode() !== 4 || !pos) continue;
@@ -138,7 +152,11 @@ for (const file of files) {
       const e = [];
       const at = (i) => {
         pos.getElement(i, e);
-        return [m[0] * e[0] + m[4] * e[1] + m[8] * e[2] + m[12], m[1] * e[0] + m[5] * e[1] + m[9] * e[2] + m[13], m[2] * e[0] + m[6] * e[1] + m[10] * e[2] + m[14]];
+        return [
+          m[0] * e[0] + m[4] * e[1] + m[8] * e[2] + m[12],
+          m[1] * e[0] + m[5] * e[1] + m[9] * e[2] + m[13],
+          m[2] * e[0] + m[6] * e[1] + m[10] * e[2] + m[14],
+        ];
       };
       const solid = !mat || mat.getAlphaMode() === 'OPAQUE';
       for (let k = 0; k + 2 < n; k += 3) {
@@ -173,7 +191,12 @@ for (const file of files) {
     for (let a = 0; a < 3; a++) n[a] /= -L; // the back
     let out = 0;
     let tried = 0;
-    for (const [wa, wb, wc] of [[1 / 3, 1 / 3, 1 / 3], [0.7, 0.15, 0.15], [0.15, 0.7, 0.15], [0.15, 0.15, 0.7]]) {
+    for (const [wa, wb, wc] of [
+      [1 / 3, 1 / 3, 1 / 3],
+      [0.7, 0.15, 0.15],
+      [0.15, 0.7, 0.15],
+      [0.15, 0.15, 0.7],
+    ]) {
       const o = [0, 1, 2].map((a) => A[a] * wa + B[a] * wb + C[a] * wc + n[a] * eps);
       for (const d of dirs) {
         if (d[0] * n[0] + d[1] * n[1] + d[2] * n[2] < 0.12) continue;
@@ -191,7 +214,12 @@ for (const file of files) {
     const idx = prim.getIndices();
     const map = new Map();
     const order = [];
-    for (const i of list.values()) for (const v of i) if (!map.has(v)) { map.set(v, order.length); order.push(v); }
+    for (const i of list.values())
+      for (const v of i)
+        if (!map.has(v)) {
+          map.set(v, order.length);
+          order.push(v);
+        }
     const total = prim.getAttribute('POSITION').getCount();
     for (const name of prim.listSemantics()) {
       const old = prim.getAttribute(name);
@@ -199,13 +227,15 @@ for (const file of files) {
       const src = old.getArray();
       const dst = new src.constructor((total + order.length) * size);
       dst.set(src);
-      const lowest = src instanceof Int8Array ? -127 : src instanceof Int16Array ? -32767 : -Infinity;
+      const lowest =
+        src instanceof Int8Array ? -127 : src instanceof Int16Array ? -32767 : -Infinity;
       order.forEach((v, k) => {
         for (let a = 0; a < size; a++) {
           let x = src[v * size + a];
           if (name === 'NORMAL') x = Math.max(lowest, -x);
           if (name === 'TANGENT' && a === 3) x = -x;
-          if (name.startsWith('COLOR') && a < 3) x = src instanceof Float32Array ? x * SHADE : Math.round(x * SHADE);
+          if (name.startsWith('COLOR') && a < 3)
+            x = src instanceof Float32Array ? x * SHADE : Math.round(x * SHADE);
           dst[(total + k) * size + a] = x;
         }
       });
@@ -220,15 +250,25 @@ for (const file of files) {
     const dst = new (big ? Uint32Array : Uint16Array)(from.length + list.size * 3);
     dst.set(from);
     let w = from.length;
-    for (const i of list.values()) for (const v of [i[0], i[2], i[1]]) dst[w++] = total + map.get(v);
+    for (const i of list.values())
+      for (const v of [i[0], i[2], i[1]]) dst[w++] = total + map.get(v);
     prim.setIndices((idx ? idx.clone() : doc.createAccessor().setType('SCALAR')).setArray(dst));
     if (idx && idx.listParents().every((parent) => parent === doc.getRoot())) idx.dispose();
     sealed += list.size;
   }
   if (!DRY && sealed) {
-    const used = doc.getRoot().listExtensionsUsed().some((x) => x.extensionName === 'EXT_meshopt_compression');
-    if (used) doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
+    const used = doc
+      .getRoot()
+      .listExtensionsUsed()
+      .some((x) => x.extensionName === 'EXT_meshopt_compression');
+    if (used)
+      doc
+        .createExtension(EXTMeshoptCompression)
+        .setRequired(true)
+        .setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
     await io.write(file, doc);
   }
-  console.log(`${file.replace('public/models/', '').padEnd(46)} ${String(count).padStart(6)} tris, sealed ${String(sealed).padStart(5)} (${((sealed / count) * 100).toFixed(0)}%)  ${before} -> ${DRY ? '(dry)' : fs.statSync(file).size} bytes`);
+  console.log(
+    `${file.replace('public/models/', '').padEnd(46)} ${String(count).padStart(6)} tris, sealed ${String(sealed).padStart(5)} (${((sealed / count) * 100).toFixed(0)}%)  ${before} -> ${DRY ? '(dry)' : fs.statSync(file).size} bytes`,
+  );
 }

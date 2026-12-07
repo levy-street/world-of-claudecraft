@@ -4,7 +4,7 @@
       "src": "tmp/asset_src/woc_mobs/woc_captain_verlan.glb",
       "out": "models/creatures/woc_captain_verlan.glb",
       "type": "character",
-      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
       "maxTex": 512
     }
   ]

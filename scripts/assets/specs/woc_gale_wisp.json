@@ -4,7 +4,7 @@
       "src": "tmp/asset_src/woc_mobs/woc_gale_wisp.glb",
       "out": "models/creatures/woc_gale_wisp.glb",
       "type": "character",
-      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Cast","Hit","Death"],
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Cast", "Hit", "Death"],
       "maxTex": 512
     }
   ]

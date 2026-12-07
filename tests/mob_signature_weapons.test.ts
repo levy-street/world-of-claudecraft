@@ -29,7 +29,10 @@ function glbNodeNames(url: string): string[] {
 
 describe('named elites hold the weapon they drop', () => {
   it.each(SIGNATURE)('%s holds its own drop', (mob, visual, item) => {
-    expect(MOBS[mob]?.loot?.some((l) => l.itemId === item), `${mob} drops ${item}`).toBe(true);
+    expect(
+      MOBS[mob]?.loot?.some((l) => l.itemId === item),
+      `${mob} drops ${item}`,
+    ).toBe(true);
     expect(mobVisualKey(mob)).toBe(visual);
     const def = VISUALS[visual]!;
     expect(def.attach).toHaveLength(1);

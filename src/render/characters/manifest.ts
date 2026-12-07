@@ -7751,7 +7751,7 @@ export const VISUALS: Record<string, VisualDef> = {
     runRef: 6.45,
     tint: 'entity',
     tintStrength: 0.15,
-  },  // The Riftspawn, off the June-pack cartoon demon: a pot-bellied violet imp
+  }, // The Riftspawn, off the June-pack cartoon demon: a pot-bellied violet imp
   // with horns, bat ears, stub wings, a barbed tail and fel-pink rune veins. It
   // skitters hunched, rakes and lunges. Authored at 1.84 and 4.37 heights/s; at
   // scale 0.85 the wander (8.5 x 0.35) plays at 1.0x and the chase at 1.2x.
@@ -7946,7 +7946,7 @@ export const VISUALS: Record<string, VisualDef> = {
     runRef: 5.8,
     tint: 'entity',
     tintStrength: 0.15,
-  },  // The Gloam Fox, off the June-pack fox: a wolf-sized russet fox fading to
+  }, // The Gloam Fox, off the June-pack fox: a wolf-sized russet fox fading to
   // dusk purple on the legs, with a great bushy tail on its own bone chain. A
   // quick trot, a flat-out gallop, a snapping lunge and a pounce. Authored at
   // 3.0 and 7.2 heights/s at scale 1.0: the wander (9.5 x 0.35) plays at 1.0x
@@ -8059,7 +8059,7 @@ export const VISUALS: Record<string, VisualDef> = {
     runRef: 6.24,
     tint: 'entity',
     tintStrength: 0.08,
-  },  // The Mirefen's rare mudfin warlords (Mirejaw the Ravenous, Sloomtooth the
+  }, // The Mirefen's rare mudfin warlords (Mirejaw the Ravenous, Sloomtooth the
   // Drowned), who wore the same fishfolk body as the pack around them: a
   // bigger, older mudfin with a jagged underbite, a torn dorsal fin, a crown of
   // fish bones and teeth and a rusted spiked pauldron, the Mirejaw Biteblade (his
@@ -8082,7 +8082,7 @@ export const VISUALS: Record<string, VisualDef> = {
     tint: 'entity',
     tintStrength: 0.1,
     attach: [{ url: `${WEAPONS}/dagger_field_bronze.glb`, bone: 'handslot.r', size: 0.4 }],
-  },  // Old Cragmaw (a rare elite), who wore the stock alt yeti: an ancient cave bear
+  }, // Old Cragmaw (a rare elite), who wore the stock alt yeti: an ancient cave bear
   // with a greying muzzle, old scars and moss and stones grown into the fur of
   // his back. A heavy four-beat walk, a bounding charge, a rear-up paw slam and a
   // bite; he dies rolled onto his side. Authored at 1.29 and 3.06 heights/s at

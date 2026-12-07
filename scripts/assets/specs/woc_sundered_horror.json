@@ -4,7 +4,7 @@
       "src": "tmp/asset_src/woc_mobs/woc_sundered_horror.glb",
       "out": "models/creatures/woc_sundered_horror.glb",
       "type": "character",
-      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
       "maxTex": 512
     }
   ]

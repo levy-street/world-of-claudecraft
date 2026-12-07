@@ -1,2366 +1,2053 @@
 {
- "textures": {
-  "leaf": {
-   "file": "leaf_green.png",
-   "size": 1024,
-   "neutral": true,
-   "keep": 0.0,
-   "level": 0.78,
-   "lace": 0.3,
-   "alpha": true,
-   "painted": "leaf_v1.png",
-   "contrast": 1.0,
-   "lift_darks": 0.45
-  },
-  "needle": {
-   "file": "needles.png",
-   "size": 512,
-   "neutral": true,
-   "keep": 0.0,
-   "level": 0.78,
-   "lace": 0.08,
-   "depth_dark": 0.72,
-   "lift": 1.0
-  }
- },
- "materials": {
-  "Bark_Woc": "bark",
-  "Leaves_WocBroad": "leaf",
-  "Leaves_WocNeedle": "needle",
-  "Bark_WocKapok": "giant_kapok",
-  "Bark_WocColossus": "giant_colossus",
-  "Bark_WocPalm": "palm_bark",
-  "Leaves_WocPalm": "palm_leaf",
-  "Leaves_WocStrand": "strand",
-  "Flowers_Woc": "bloom"
- },
- "trees": {
-  "elder_1": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 8.5,
-   "seed": 11,
-   "bole": 0.9,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.4,
-     "up": 0.2,
-     "sink": 0.22
+  "textures": {
+    "leaf": {
+      "file": "leaf_green.png",
+      "size": 1024,
+      "neutral": true,
+      "keep": 0.0,
+      "level": 0.78,
+      "lace": 0.3,
+      "alpha": true,
+      "painted": "leaf_v1.png",
+      "contrast": 1.0,
+      "lift_darks": 0.45
     },
-    {
-     "tip": 1,
-     "r": 0.36,
-     "up": 0.12,
-     "sink": 0.22
-    },
-    {
-     "tip": 2,
-     "r": 0.36,
-     "up": 0.12,
-     "sink": 0.22
-    },
-    {
-     "tip": 3,
-     "r": 0.33,
-     "up": 0.1,
-     "sink": 0.22
-    },
-    {
-     "tip": 4,
-     "r": 0.33,
-     "up": 0.1,
-     "sink": 0.22
-    },
-    {
-     "at": [
-      0.24,
-      0.0,
-      0.95
-     ],
-     "r": 0.34,
-     "sink": 0.22
-    },
-    {
-     "at": [
-      -0.24,
-      0.0,
-      0.93
-     ],
-     "r": 0.34,
-     "sink": 0.22
+    "needle": {
+      "file": "needles.png",
+      "size": 512,
+      "neutral": true,
+      "keep": 0.0,
+      "level": 0.78,
+      "lace": 0.08,
+      "depth_dark": 0.72,
+      "lift": 1.0
     }
-   ]
   },
-  "elder_2": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 9.5,
-   "seed": 23,
-   "bole": 0.9,
-   "mirror": true,
-   "twist": 28,
-   "bend": [
-    0.06,
-    0.0
-   ],
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.44,
-     "up": 0.22,
-     "sink": 0.22
-    },
-    {
-     "tip": 1,
-     "r": 0.4,
-     "up": 0.14,
-     "out": 0.05,
-     "sink": 0.22
-    },
-    {
-     "tip": 2,
-     "r": 0.3,
-     "up": 0.1,
-     "sink": 0.22
-    },
-    {
-     "tip": 3,
-     "r": 0.28,
-     "up": 0.08,
-     "sink": 0.22
-    },
-    {
-     "tip": 4,
-     "r": 0.38,
-     "up": 0.12,
-     "out": 0.06,
-     "sink": 0.22
-    },
-    {
-     "at": [
-      0.2,
-      0.1,
-      1.0
-     ],
-     "r": 0.33,
-     "sink": 0.22
-    }
-   ]
+  "materials": {
+    "Bark_Woc": "bark",
+    "Leaves_WocBroad": "leaf",
+    "Leaves_WocNeedle": "needle",
+    "Bark_WocKapok": "giant_kapok",
+    "Bark_WocColossus": "giant_colossus",
+    "Bark_WocPalm": "palm_bark",
+    "Leaves_WocPalm": "palm_leaf",
+    "Leaves_WocStrand": "strand",
+    "Flowers_Woc": "bloom"
   },
-  "elder_3": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 17.0,
-   "seed": 37,
-   "bole": 0.95,
-   "scale": [
-    1.0,
-    1.0,
-    1.9
-   ],
-   "crown_top": 1.14,
-   "spread": 1.7,
-   "taper": -0.04,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.56,
-     "up": 0.3,
-     "sink": 0.22
+  "trees": {
+    "elder_1": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 8.5,
+      "seed": 11,
+      "bole": 0.9,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.4,
+          "up": 0.2,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.36,
+          "up": 0.12,
+          "sink": 0.22
+        },
+        {
+          "tip": 2,
+          "r": 0.36,
+          "up": 0.12,
+          "sink": 0.22
+        },
+        {
+          "tip": 3,
+          "r": 0.33,
+          "up": 0.1,
+          "sink": 0.22
+        },
+        {
+          "tip": 4,
+          "r": 0.33,
+          "up": 0.1,
+          "sink": 0.22
+        },
+        {
+          "at": [0.24, 0.0, 0.95],
+          "r": 0.34,
+          "sink": 0.22
+        },
+        {
+          "at": [-0.24, 0.0, 0.93],
+          "r": 0.34,
+          "sink": 0.22
+        }
+      ]
     },
-    {
-     "tip": 1,
-     "r": 0.5,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.1
+    "elder_2": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 9.5,
+      "seed": 23,
+      "bole": 0.9,
+      "mirror": true,
+      "twist": 28,
+      "bend": [0.06, 0.0],
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.44,
+          "up": 0.22,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.4,
+          "up": 0.14,
+          "out": 0.05,
+          "sink": 0.22
+        },
+        {
+          "tip": 2,
+          "r": 0.3,
+          "up": 0.1,
+          "sink": 0.22
+        },
+        {
+          "tip": 3,
+          "r": 0.28,
+          "up": 0.08,
+          "sink": 0.22
+        },
+        {
+          "tip": 4,
+          "r": 0.38,
+          "up": 0.12,
+          "out": 0.06,
+          "sink": 0.22
+        },
+        {
+          "at": [0.2, 0.1, 1.0],
+          "r": 0.33,
+          "sink": 0.22
+        }
+      ]
     },
-    {
-     "tip": 2,
-     "r": 0.5,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.1
+    "elder_3": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 17.0,
+      "seed": 37,
+      "bole": 0.95,
+      "scale": [1.0, 1.0, 1.9],
+      "crown_top": 1.14,
+      "spread": 1.7,
+      "taper": -0.04,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.56,
+          "up": 0.3,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.5,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 2,
+          "r": 0.5,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 3,
+          "r": 0.46,
+          "up": 0.14,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "tip": 4,
+          "r": 0.46,
+          "up": 0.14,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "at": [0.5, 0.0, 1.86],
+          "r": 0.46,
+          "sink": 0.22
+        },
+        {
+          "at": [-0.5, 0.0, 1.84],
+          "r": 0.46,
+          "sink": 0.22
+        }
+      ]
     },
-    {
-     "tip": 3,
-     "r": 0.46,
-     "up": 0.14,
-     "sink": 0.22,
-     "out": 0.12
+    "elder_4": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 7.5,
+      "seed": 41,
+      "bole": 1.0,
+      "scale": [1.1, 1.1, 0.88],
+      "crown_top": 1.2,
+      "yaw": 90,
+      "spread": 1.15,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.4,
+          "up": 0.14,
+          "h": 0.95,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.38,
+          "up": 0.08,
+          "h": 0.95,
+          "sink": 0.22
+        },
+        {
+          "tip": 2,
+          "r": 0.38,
+          "up": 0.08,
+          "h": 0.95,
+          "sink": 0.22
+        },
+        {
+          "tip": 3,
+          "r": 0.36,
+          "up": 0.06,
+          "h": 0.9,
+          "sink": 0.22
+        },
+        {
+          "tip": 4,
+          "r": 0.36,
+          "up": 0.06,
+          "h": 0.9,
+          "sink": 0.22
+        },
+        {
+          "at": [0.3, 0.0, 0.86],
+          "r": 0.34,
+          "h": 0.9,
+          "sink": 0.22
+        },
+        {
+          "at": [-0.3, 0.0, 0.86],
+          "r": 0.34,
+          "h": 0.9,
+          "sink": 0.22
+        },
+        {
+          "at": [0.0, 0.0, 1.0],
+          "r": 0.3,
+          "sink": 0.22
+        }
+      ]
     },
-    {
-     "tip": 4,
-     "r": 0.46,
-     "up": 0.14,
-     "sink": 0.22,
-     "out": 0.12
+    "elder_5": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 14.5,
+      "seed": 53,
+      "bole": 1.05,
+      "scale": [1.2, 1.2, 1.5],
+      "crown_top": 1.2,
+      "spread": 1.5,
+      "bend": [0.0, 0.08],
+      "twist": -20,
+      "yaw": 40,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.6,
+          "up": 0.26,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.56,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "tip": 2,
+          "r": 0.52,
+          "up": 0.16,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.14
+        },
+        {
+          "tip": 4,
+          "r": 0.54,
+          "up": 0.12,
+          "sink": 0.22,
+          "out": 0.14
+        },
+        {
+          "at": [0.0, 0.5, 1.5],
+          "r": 0.5,
+          "sink": 0.22
+        },
+        {
+          "at": [0.1, -0.5, 1.46],
+          "r": 0.5,
+          "sink": 0.22
+        },
+        {
+          "at": [0.0, 0.0, 1.62],
+          "r": 0.46,
+          "sink": 0.22
+        }
+      ]
     },
-    {
-     "at": [
-      0.5,
-      0.0,
-      1.86
-     ],
-     "r": 0.46,
-     "sink": 0.22
+    "spire_1": {
+      "trunk": "spire",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 11.5,
+      "seed": 5,
+      "bole": 0.78,
+      "crown_top": 1.3,
+      "clumps": [
+        {
+          "at": [0.0, 0.0, 1.07],
+          "r": 0.27,
+          "h": 1.0
+        },
+        {
+          "tip": 2,
+          "r": 0.16,
+          "out": 0.03,
+          "up": 0.05
+        },
+        {
+          "tip": 3,
+          "r": 0.16,
+          "out": 0.03,
+          "up": 0.05
+        },
+        {
+          "tip": 4,
+          "r": 0.16,
+          "out": 0.03,
+          "up": 0.05
+        }
+      ]
     },
-    {
-     "at": [
-      -0.5,
-      0.0,
-      1.84
-     ],
-     "r": 0.46,
-     "sink": 0.22
-    }
-   ]
-  },
-  "elder_4": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 7.5,
-   "seed": 41,
-   "bole": 1.0,
-   "scale": [
-    1.1,
-    1.1,
-    0.88
-   ],
-   "crown_top": 1.2,
-   "yaw": 90,
-   "spread": 1.15,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.4,
-     "up": 0.14,
-     "h": 0.95,
-     "sink": 0.22
+    "spire_2": {
+      "trunk": "spire",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 12.5,
+      "seed": 9,
+      "bole": 0.78,
+      "crown_top": 1.32,
+      "mirror": true,
+      "twist": -45,
+      "clumps": [
+        {
+          "at": [0.0, 0.0, 1.08],
+          "r": 0.31,
+          "h": 1.0
+        },
+        {
+          "tip": 2,
+          "r": 0.19,
+          "out": 0.04,
+          "up": 0.05
+        },
+        {
+          "tip": 3,
+          "r": 0.15,
+          "out": 0.03,
+          "up": 0.05
+        },
+        {
+          "tip": 4,
+          "r": 0.18,
+          "out": 0.04,
+          "up": 0.05
+        },
+        {
+          "at": [0.12, 0.1, 0.9],
+          "r": 0.17
+        }
+      ]
     },
-    {
-     "tip": 1,
-     "r": 0.38,
-     "up": 0.08,
-     "h": 0.95,
-     "sink": 0.22
+    "spire_3": {
+      "trunk": "spire",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 19.0,
+      "seed": 14,
+      "bole": 0.9,
+      "crown_top": 1.24,
+      "scale": [1.0, 1.0, 1.3],
+      "bend": [0.08, 0.04],
+      "yaw": 120,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.3,
+          "up": 0.14,
+          "out": 0.06
+        },
+        {
+          "tip": 1,
+          "r": 0.32,
+          "up": 0.16,
+          "out": 0.06
+        },
+        {
+          "tip": 2,
+          "r": 0.24,
+          "out": 0.04,
+          "up": 0.06
+        },
+        {
+          "tip": 3,
+          "r": 0.24,
+          "out": 0.04,
+          "up": 0.06
+        },
+        {
+          "tip": 4,
+          "r": 0.2,
+          "out": 0.04,
+          "up": 0.05
+        },
+        {
+          "at": [0.0, 0.0, 1.36],
+          "r": 0.3
+        }
+      ]
     },
-    {
-     "tip": 2,
-     "r": 0.38,
-     "up": 0.08,
-     "h": 0.95,
-     "sink": 0.22
+    "bare_1": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 6.0,
+      "seed": 2,
+      "bole": 1.0,
+      "crown_top": 1.0,
+      "twist": -25,
+      "bark_tint": [0.7, 0.7, 0.76],
+      "clumps": []
     },
-    {
-     "tip": 3,
-     "r": 0.36,
-     "up": 0.06,
-     "h": 0.9,
-     "sink": 0.22
+    "bare_2": {
+      "trunk": "spire",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 9.5,
+      "seed": 3,
+      "bole": 0.75,
+      "crown_top": 1.0,
+      "bark_tint": [0.7, 0.7, 0.76],
+      "clumps": []
     },
-    {
-     "tip": 4,
-     "r": 0.36,
-     "up": 0.06,
-     "h": 0.9,
-     "sink": 0.22
+    "bare_3": {
+      "trunk": "spire",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 8.0,
+      "seed": 4,
+      "bole": 0.8,
+      "crown_top": 1.0,
+      "mirror": true,
+      "bend": [0.14, -0.06],
+      "twist": 35,
+      "scale": [1.1, 1.1, 1.0],
+      "bark_tint": [0.7, 0.7, 0.76],
+      "clumps": []
     },
-    {
-     "at": [
-      0.3,
-      0.0,
-      0.86
-     ],
-     "r": 0.34,
-     "h": 0.9,
-     "sink": 0.22
+    "fir_1": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 10.5,
+      "seed": 31,
+      "tiers": 5
     },
-    {
-     "at": [
-      -0.3,
-      0.0,
-      0.86
-     ],
-     "r": 0.34,
-     "h": 0.9,
-     "sink": 0.22
+    "fir_2": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 23.0,
+      "seed": 32,
+      "tiers": 8,
+      "fat": 0.92,
+      "sag": 0.34,
+      "trunk_r": 0.66
     },
-    {
-     "at": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "r": 0.3,
-     "sink": 0.22
-    }
-   ]
-  },
-  "elder_5": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 14.5,
-   "seed": 53,
-   "bole": 1.05,
-   "scale": [
-    1.2,
-    1.2,
-    1.5
-   ],
-   "crown_top": 1.2,
-   "spread": 1.5,
-   "bend": [
-    0.0,
-    0.08
-   ],
-   "twist": -20,
-   "yaw": 40,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.6,
-     "up": 0.26,
-     "sink": 0.22
+    "fir_3": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 8.0,
+      "seed": 33,
+      "tiers": 4,
+      "fat": 1.18,
+      "sag": 0.26
     },
-    {
-     "tip": 1,
-     "r": 0.56,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.12
+    "fir_4": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 15.5,
+      "seed": 34,
+      "tiers": 6,
+      "lean": [0.07, 0.03],
+      "fat": 0.95,
+      "trunk_r": 0.5
     },
-    {
-     "tip": 2,
-     "r": 0.52,
-     "up": 0.16,
-     "sink": 0.22,
-     "out": 0.1
+    "palm_1": {
+      "trunk": "palm",
+      "bark": "Bark_WocPalm",
+      "leaves": "Leaves_WocPalm",
+      "height": 2.685,
+      "seed": 61,
+      "fat": 0.8
     },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.14
+    "palm_2": {
+      "trunk": "palm",
+      "bark": "Bark_WocPalm",
+      "leaves": "Leaves_WocPalm",
+      "height": 2.689,
+      "seed": 62,
+      "mirror": true,
+      "lean": 0.95,
+      "yaw": 140,
+      "fat": 0.76
     },
-    {
-     "tip": 4,
-     "r": 0.54,
-     "up": 0.12,
-     "sink": 0.22,
-     "out": 0.14
+    "palm_3": {
+      "trunk": "palm",
+      "bark": "Bark_WocPalm",
+      "leaves": "Leaves_WocPalm",
+      "height": 3.587,
+      "seed": 63,
+      "lean": 0.45,
+      "yaw": 250,
+      "fat": 0.74,
+      "frond": 0.33,
+      "tip": [0.05, 0.03],
+      "dead": 4,
+      "nuts": 4
     },
-    {
-     "at": [
-      0.0,
-      0.5,
-      1.5
-     ],
-     "r": 0.5,
-     "sink": 0.22
+    "kapok_1": {
+      "trunk": "kapok",
+      "bark": "Bark_WocKapok",
+      "leaves": "Leaves_WocBroad",
+      "height": 21.0,
+      "seed": 71,
+      "bole": 1.05,
+      "fatten": true,
+      "crown_top": 1.3,
+      "flare": 0.45,
+      "curtain": {
+        "n": 2,
+        "len": 0.34,
+        "kind": "vine",
+        "at": 0.7,
+        "z": -0.45
+      },
+      "clumps": [
+        {
+          "tip": 1,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 2,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 3,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 4,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 5,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 6,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.15,
+            "z": 1.08
+          },
+          "r": 0.27,
+          "h": 1.45,
+          "sink": 0.1,
+          "cards": 14,
+          "curtain": null
+        },
+        {
+          "tip": 0,
+          "r": 0.28,
+          "h": 1.4,
+          "up": 0.2,
+          "sink": 0.1,
+          "cards": 14,
+          "curtain": null
+        },
+        {
+          "ring": {
+            "n": 3,
+            "radius": 0.2,
+            "z": 0.9,
+            "dz": 0.03
+          },
+          "r": 0.3,
+          "h": 1.25,
+          "sink": 0.25,
+          "low": true,
+          "curtain": null
+        }
+      ],
+      "tufts": 0
     },
-    {
-     "at": [
-      0.1,
-      -0.5,
-      1.46
-     ],
-     "r": 0.5,
-     "sink": 0.22
+    "colossus_1": {
+      "trunk": "colossus",
+      "bark": "Bark_WocColossus",
+      "leaves": "Leaves_WocBroad",
+      "height": 21.0,
+      "seed": 81,
+      "bole": 1.12,
+      "crown_top": 1.75,
+      "flare": 0.9,
+      "scale": [1.0, 1.0, 1.7],
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.5,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 1,
+          "r": 0.52,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 2,
+          "r": 0.48,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.5,
+            "z": 1.768
+          },
+          "r": 0.44,
+          "h": 1.2,
+          "sink": 0.2,
+          "cards": 14
+        },
+        {
+          "at": [0.0, 0.0, 2.4139999999999997],
+          "r": 0.55,
+          "h": 1.3,
+          "sink": 0.1,
+          "cards": 16
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.4,
+            "z": 1.462,
+            "dz": 0.04
+          },
+          "r": 0.5,
+          "h": 1.1,
+          "sink": 0.1,
+          "low": true
+        }
+      ],
+      "tufts": 0
     },
-    {
-     "at": [
-      0.0,
-      0.0,
-      1.62
-     ],
-     "r": 0.46,
-     "sink": 0.22
-    }
-   ]
-  },
-  "spire_1": {
-   "trunk": "spire",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 11.5,
-   "seed": 5,
-   "bole": 0.78,
-   "crown_top": 1.3,
-   "clumps": [
-    {
-     "at": [
-      0.0,
-      0.0,
-      1.07
-     ],
-     "r": 0.27,
-     "h": 1.0
+    "kapok_2": {
+      "trunk": "kapok",
+      "bark": "Bark_WocKapok",
+      "leaves": "Leaves_WocBroad",
+      "height": 26.0,
+      "seed": 72,
+      "bole": 1.15,
+      "fatten": true,
+      "crown_top": 1.3,
+      "flare": 0.45,
+      "curtain": {
+        "n": 2,
+        "len": 0.34,
+        "kind": "vine",
+        "at": 0.7,
+        "z": -0.45
+      },
+      "clumps": [
+        {
+          "tip": 1,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 2,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 3,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 4,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 5,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 6,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.15,
+            "z": 1.296
+          },
+          "r": 0.27,
+          "h": 1.45,
+          "sink": 0.1,
+          "cards": 14,
+          "curtain": null
+        },
+        {
+          "tip": 0,
+          "r": 0.28,
+          "h": 1.4,
+          "up": 0.2,
+          "sink": 0.1,
+          "cards": 14,
+          "curtain": null
+        },
+        {
+          "ring": {
+            "n": 3,
+            "radius": 0.2,
+            "z": 1.08,
+            "dz": 0.03
+          },
+          "r": 0.3,
+          "h": 1.25,
+          "sink": 0.25,
+          "low": true,
+          "curtain": null
+        }
+      ],
+      "scale": [1.0, 1.0, 1.2],
+      "mirror": true,
+      "twist": 24,
+      "yaw": 70,
+      "tufts": 0
     },
-    {
-     "tip": 2,
-     "r": 0.16,
-     "out": 0.03,
-     "up": 0.05
+    "colossus_2": {
+      "trunk": "colossus",
+      "bark": "Bark_WocColossus",
+      "leaves": "Leaves_WocBroad",
+      "height": 27.0,
+      "seed": 82,
+      "bole": 1.2,
+      "crown_top": 1.75,
+      "flare": 0.9,
+      "scale": [1.0, 1.0, 2.1],
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.5,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 1,
+          "r": 0.52,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 2,
+          "r": 0.48,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.5,
+            "z": 2.184
+          },
+          "r": 0.44,
+          "h": 1.2,
+          "sink": 0.2,
+          "cards": 14
+        },
+        {
+          "at": [0.0, 0.0, 2.9819999999999998],
+          "r": 0.55,
+          "h": 1.3,
+          "sink": 0.1,
+          "cards": 16
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.4,
+            "z": 1.806,
+            "dz": 0.04
+          },
+          "r": 0.5,
+          "h": 1.1,
+          "sink": 0.1,
+          "low": true
+        }
+      ],
+      "mirror": true,
+      "twist": -30,
+      "yaw": 130,
+      "tufts": 0
     },
-    {
-     "tip": 3,
-     "r": 0.16,
-     "out": 0.03,
-     "up": 0.05
+    "willow_1": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 10.5,
+      "seed": 101,
+      "bole": 1.0,
+      "scale": [1.2, 1.2, 1.0],
+      "crown_top": 1.3,
+      "spread": 1.35,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.4,
+          "up": 0.16,
+          "sink": 0.22,
+          "skirt": {
+            "strands": {
+              "kind": "willow",
+              "drop": 0.7,
+              "floor": 0.45,
+              "pull": 0.06,
+              "per": 2,
+              "gap": 0.3
+            }
+          }
+        },
+        {
+          "tip": 1,
+          "r": 0.38,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 2,
+          "r": 0.38,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 3,
+          "r": 0.36,
+          "up": 0.08,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "tip": 4,
+          "r": 0.36,
+          "up": 0.08,
+          "sink": 0.22,
+          "out": 0.12
+        }
+      ],
+      "skirt": {
+        "strands": {
+          "kind": "willow",
+          "drop": 1.25,
+          "floor": 0.14,
+          "pull": 0.06,
+          "per": 2,
+          "gap": 0.2
+        }
+      },
+      "tufts": 1
     },
-    {
-     "tip": 4,
-     "r": 0.16,
-     "out": 0.03,
-     "up": 0.05
-    }
-   ]
-  },
-  "spire_2": {
-   "trunk": "spire",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 12.5,
-   "seed": 9,
-   "bole": 0.78,
-   "crown_top": 1.32,
-   "mirror": true,
-   "twist": -45,
-   "clumps": [
-    {
-     "at": [
-      0.0,
-      0.0,
-      1.08
-     ],
-     "r": 0.31,
-     "h": 1.0
+    "willow_2": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 12.5,
+      "seed": 102,
+      "bole": 1.0,
+      "scale": [1.15, 1.15, 1.15],
+      "crown_top": 1.3,
+      "spread": 1.35,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.4,
+          "up": 0.16,
+          "sink": 0.22,
+          "skirt": {
+            "strands": {
+              "kind": "willow",
+              "drop": 0.7,
+              "floor": 0.45,
+              "pull": 0.06,
+              "per": 2,
+              "gap": 0.3
+            }
+          }
+        },
+        {
+          "tip": 1,
+          "r": 0.38,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 2,
+          "r": 0.38,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 3,
+          "r": 0.36,
+          "up": 0.08,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "tip": 4,
+          "r": 0.36,
+          "up": 0.08,
+          "sink": 0.22,
+          "out": 0.12
+        }
+      ],
+      "mirror": true,
+      "twist": 30,
+      "yaw": 110,
+      "bend": [0.0, 0.07],
+      "skirt": {
+        "strands": {
+          "kind": "willow",
+          "drop": 1.25,
+          "floor": 0.14,
+          "pull": 0.06,
+          "per": 2,
+          "gap": 0.2
+        }
+      },
+      "tufts": 1
     },
-    {
-     "tip": 2,
-     "r": 0.19,
-     "out": 0.04,
-     "up": 0.05
+    "kapok_great": {
+      "trunk": "kapok",
+      "bark": "Bark_WocKapok",
+      "leaves": "Leaves_WocBroad",
+      "height": 15.0,
+      "seed": 75,
+      "bole": 0.6,
+      "fatten": true,
+      "crown_top": 1.3,
+      "flare": 0.45,
+      "curtain": {
+        "n": 2,
+        "len": 0.34,
+        "kind": "vine",
+        "at": 0.7,
+        "z": -0.45
+      },
+      "clumps": [
+        {
+          "tip": 1,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 2,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 3,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 4,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 5,
+          "r": 0.3,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "tip": 6,
+          "r": 0.28,
+          "h": 1.45,
+          "up": 0.05,
+          "sink": 0.2,
+          "out": 0.07,
+          "cards": 14
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.15,
+            "z": 1.62
+          },
+          "r": 0.27,
+          "h": 1.45,
+          "sink": 0.1,
+          "cards": 14,
+          "curtain": null
+        },
+        {
+          "tip": 0,
+          "r": 0.28,
+          "h": 1.4,
+          "up": 0.2,
+          "sink": 0.1,
+          "cards": 14,
+          "curtain": null
+        },
+        {
+          "ring": {
+            "n": 3,
+            "radius": 0.2,
+            "z": 1.35,
+            "dz": 0.03
+          },
+          "r": 0.3,
+          "h": 1.25,
+          "sink": 0.25,
+          "low": true,
+          "curtain": null
+        }
+      ],
+      "scale": [1.0, 1.0, 1.5],
+      "twist": 10,
+      "leaf_tile": 0.481,
+      "tufts": 0
     },
-    {
-     "tip": 3,
-     "r": 0.15,
-     "out": 0.03,
-     "up": 0.05
+    "colossus_great": {
+      "trunk": "colossus",
+      "bark": "Bark_WocColossus",
+      "leaves": "Leaves_WocBroad",
+      "height": 17.0,
+      "seed": 85,
+      "bole": 0.85,
+      "crown_top": 1.75,
+      "flare": 0.8,
+      "scale": [1.0, 1.0, 2.0],
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.5,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 1,
+          "r": 0.52,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 2,
+          "r": 0.48,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "h": 1.3,
+          "up": 0.12,
+          "sink": 0.2,
+          "out": 0.05,
+          "cards": 16
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.5,
+            "z": 2.08
+          },
+          "r": 0.44,
+          "h": 1.2,
+          "sink": 0.2,
+          "cards": 14
+        },
+        {
+          "at": [0.0, 0.0, 2.84],
+          "r": 0.55,
+          "h": 1.3,
+          "sink": 0.1,
+          "cards": 16
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.4,
+            "z": 1.72,
+            "dz": 0.04
+          },
+          "r": 0.5,
+          "h": 1.1,
+          "sink": 0.1,
+          "low": true
+        }
+      ],
+      "fatten": true,
+      "leaf_tile": 0.481,
+      "tufts": 0
     },
-    {
-     "tip": 4,
-     "r": 0.18,
-     "out": 0.04,
-     "up": 0.05
+    "oakheart_1": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 19.0,
+      "seed": 91,
+      "bole": 1.15,
+      "scale": [1.45, 1.45, 2.0],
+      "crown_top": 1.3,
+      "spread": 1.3,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.58,
+          "h": 1.25,
+          "up": 0.24,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 1,
+          "r": 0.54,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 2,
+          "r": 0.54,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 4,
+          "r": 0.52,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "ring": {
+            "n": 3,
+            "radius": 0.5,
+            "z": 2.0
+          },
+          "r": 0.5,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "at": [0.0, 0.0, 2.38],
+          "r": 0.52,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        }
+      ],
+      "tufts": 1,
+      "segs": 6
     },
-    {
-     "at": [
-      0.12,
-      0.1,
-      0.9
-     ],
-     "r": 0.17
-    }
-   ]
-  },
-  "spire_3": {
-   "trunk": "spire",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 19.0,
-   "seed": 14,
-   "bole": 0.9,
-   "crown_top": 1.24,
-   "scale": [
-    1.0,
-    1.0,
-    1.3
-   ],
-   "bend": [
-    0.08,
-    0.04
-   ],
-   "yaw": 120,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.3,
-     "up": 0.14,
-     "out": 0.06
+    "oakheart_2": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 16.0,
+      "seed": 92,
+      "bole": 1.15,
+      "scale": [1.5, 1.5, 1.7],
+      "crown_top": 1.3,
+      "spread": 1.3,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.58,
+          "h": 1.25,
+          "up": 0.24,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 1,
+          "r": 0.54,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 2,
+          "r": 0.54,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 4,
+          "r": 0.52,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "ring": {
+            "n": 3,
+            "radius": 0.5,
+            "z": 1.7
+          },
+          "r": 0.5,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "at": [0.0, 0.0, 2.0229999999999997],
+          "r": 0.52,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        }
+      ],
+      "mirror": true,
+      "twist": -24,
+      "bend": [0.05, 0.0],
+      "yaw": 200,
+      "tufts": 1,
+      "segs": 6
     },
-    {
-     "tip": 1,
-     "r": 0.32,
-     "up": 0.16,
-     "out": 0.06
+    "oakheart_great": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 15.0,
+      "seed": 95,
+      "bole": 0.58,
+      "scale": [1.45, 1.45, 2.0],
+      "crown_top": 1.3,
+      "spread": 1.3,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.58,
+          "h": 1.25,
+          "up": 0.24,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 1,
+          "r": 0.54,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 2,
+          "r": 0.54,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 3,
+          "r": 0.5,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 4,
+          "r": 0.52,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "ring": {
+            "n": 3,
+            "radius": 0.5,
+            "z": 2.0
+          },
+          "r": 0.5,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "at": [0.0, 0.0, 2.38],
+          "r": 0.52,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        }
+      ],
+      "fatten": true,
+      "leaf_tile": 0.481,
+      "tufts": 1,
+      "segs": 6
     },
-    {
-     "tip": 2,
-     "r": 0.24,
-     "out": 0.04,
-     "up": 0.06
+    "willow_tree": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 0.8,
+      "seed": 111,
+      "bole": 0.092,
+      "scale": [1.0, 1.0, 1.0],
+      "crown_top": 1.3,
+      "spread": 1.0,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.4,
+          "up": 0.16,
+          "sink": 0.22,
+          "skirt": {
+            "strands": {
+              "kind": "willow",
+              "drop": 0.7,
+              "floor": 0.45,
+              "pull": 0.06,
+              "per": 2,
+              "gap": 0.3
+            }
+          }
+        },
+        {
+          "tip": 1,
+          "r": 0.38,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 2,
+          "r": 0.38,
+          "up": 0.1,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 3,
+          "r": 0.36,
+          "up": 0.08,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "tip": 4,
+          "r": 0.36,
+          "up": 0.08,
+          "sink": 0.22,
+          "out": 0.12
+        }
+      ],
+      "skirt": {
+        "strands": {
+          "kind": "willow",
+          "drop": 1.25,
+          "floor": 0.14,
+          "pull": 0.06,
+          "per": 2,
+          "gap": 0.2
+        }
+      },
+      "tufts": 2,
+      "fatten": true,
+      "leaf_tile": 0.11,
+      "leaf_tint": [0.0962, 0.2396, 0.0637],
+      "centre_foot": true,
+      "bark_tint": [0.6, 0.54, 0.5]
     },
-    {
-     "tip": 3,
-     "r": 0.24,
-     "out": 0.04,
-     "up": 0.06
+    "fir_snow_1": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 10.5,
+      "seed": 31,
+      "tiers": 5,
+      "snow": {
+        "leaf": [0.0658, 0.2349, 0.2195]
+      },
+      "trunk_shade": [0.36, 0.5]
     },
-    {
-     "tip": 4,
-     "r": 0.2,
-     "out": 0.04,
-     "up": 0.05
+    "fir_snow_2": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 23.0,
+      "seed": 32,
+      "tiers": 8,
+      "fat": 0.92,
+      "sag": 0.34,
+      "trunk_r": 0.66,
+      "snow": {
+        "leaf": [0.0658, 0.2349, 0.2195]
+      },
+      "trunk_shade": [0.36, 0.5]
     },
-    {
-     "at": [
-      0.0,
-      0.0,
-      1.36
-     ],
-     "r": 0.3
-    }
-   ]
-  },
-  "bare_1": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 6.0,
-   "seed": 2,
-   "bole": 1.0,
-   "crown_top": 1.0,
-   "twist": -25,
-   "bark_tint": [
-    0.7,
-    0.7,
-    0.76
-   ],
-   "clumps": []
-  },
-  "bare_2": {
-   "trunk": "spire",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 9.5,
-   "seed": 3,
-   "bole": 0.75,
-   "crown_top": 1.0,
-   "bark_tint": [
-    0.7,
-    0.7,
-    0.76
-   ],
-   "clumps": []
-  },
-  "bare_3": {
-   "trunk": "spire",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 8.0,
-   "seed": 4,
-   "bole": 0.8,
-   "crown_top": 1.0,
-   "mirror": true,
-   "bend": [
-    0.14,
-    -0.06
-   ],
-   "twist": 35,
-   "scale": [
-    1.1,
-    1.1,
-    1.0
-   ],
-   "bark_tint": [
-    0.7,
-    0.7,
-    0.76
-   ],
-   "clumps": []
-  },
-  "fir_1": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 10.5,
-   "seed": 31,
-   "tiers": 5
-  },
-  "fir_2": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 23.0,
-   "seed": 32,
-   "tiers": 8,
-   "fat": 0.92,
-   "sag": 0.34,
-   "trunk_r": 0.66
-  },
-  "fir_3": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 8.0,
-   "seed": 33,
-   "tiers": 4,
-   "fat": 1.18,
-   "sag": 0.26
-  },
-  "fir_4": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 15.5,
-   "seed": 34,
-   "tiers": 6,
-   "lean": [
-    0.07,
-    0.03
-   ],
-   "fat": 0.95,
-   "trunk_r": 0.5
-  },
-  "palm_1": {
-   "trunk": "palm",
-   "bark": "Bark_WocPalm",
-   "leaves": "Leaves_WocPalm",
-   "height": 2.685,
-   "seed": 61,
-   "fat": 0.8
-  },
-  "palm_2": {
-   "trunk": "palm",
-   "bark": "Bark_WocPalm",
-   "leaves": "Leaves_WocPalm",
-   "height": 2.689,
-   "seed": 62,
-   "mirror": true,
-   "lean": 0.95,
-   "yaw": 140,
-   "fat": 0.76
-  },
-  "palm_3": {
-   "trunk": "palm",
-   "bark": "Bark_WocPalm",
-   "leaves": "Leaves_WocPalm",
-   "height": 3.587,
-   "seed": 63,
-   "lean": 0.45,
-   "yaw": 250,
-   "fat": 0.74,
-   "frond": 0.33,
-   "tip": [
-    0.05,
-    0.03
-   ],
-   "dead": 4,
-   "nuts": 4
-  },
-  "kapok_1": {
-   "trunk": "kapok",
-   "bark": "Bark_WocKapok",
-   "leaves": "Leaves_WocBroad",
-   "height": 21.0,
-   "seed": 71,
-   "bole": 1.05,
-   "fatten": true,
-   "crown_top": 1.3,
-   "flare": 0.45,
-   "curtain": {
-    "n": 2,
-    "len": 0.34,
-    "kind": "vine",
-    "at": 0.7,
-    "z": -0.45
-   },
-   "clumps": [
-    {
-     "tip": 1,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
+    "fir_snow_3": {
+      "trunk": "pine",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocNeedle",
+      "height": 15.5,
+      "seed": 34,
+      "tiers": 6,
+      "lean": [0.07, 0.03],
+      "fat": 0.95,
+      "trunk_r": 0.5,
+      "snow": {
+        "leaf": [0.0658, 0.2349, 0.2195]
+      },
+      "trunk_shade": [0.36, 0.5]
     },
-    {
-     "tip": 2,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 3,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 4,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 5,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 6,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.15,
-      "z": 1.08
-     },
-     "r": 0.27,
-     "h": 1.45,
-     "sink": 0.1,
-     "cards": 14,
-     "curtain": null
-    },
-    {
-     "tip": 0,
-     "r": 0.28,
-     "h": 1.4,
-     "up": 0.2,
-     "sink": 0.1,
-     "cards": 14,
-     "curtain": null
-    },
-    {
-     "ring": {
-      "n": 3,
-      "radius": 0.2,
-      "z": 0.9,
-      "dz": 0.03
-     },
-     "r": 0.3,
-     "h": 1.25,
-     "sink": 0.25,
-     "low": true,
-     "curtain": null
-    }
-   ],
-   "tufts": 0
-  },
-  "colossus_1": {
-   "trunk": "colossus",
-   "bark": "Bark_WocColossus",
-   "leaves": "Leaves_WocBroad",
-   "height": 21.0,
-   "seed": 81,
-   "bole": 1.12,
-   "crown_top": 1.75,
-   "flare": 0.9,
-   "scale": [
-    1.0,
-    1.0,
-    1.7
-   ],
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.5,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 1,
-     "r": 0.52,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 2,
-     "r": 0.48,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.5,
-      "z": 1.768
-     },
-     "r": 0.44,
-     "h": 1.2,
-     "sink": 0.2,
-     "cards": 14
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.4139999999999997
-     ],
-     "r": 0.55,
-     "h": 1.3,
-     "sink": 0.1,
-     "cards": 16
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.4,
-      "z": 1.462,
-      "dz": 0.04
-     },
-     "r": 0.5,
-     "h": 1.1,
-     "sink": 0.1,
-     "low": true
-    }
-   ],
-   "tufts": 0
-  },
-  "kapok_2": {
-   "trunk": "kapok",
-   "bark": "Bark_WocKapok",
-   "leaves": "Leaves_WocBroad",
-   "height": 26.0,
-   "seed": 72,
-   "bole": 1.15,
-   "fatten": true,
-   "crown_top": 1.3,
-   "flare": 0.45,
-   "curtain": {
-    "n": 2,
-    "len": 0.34,
-    "kind": "vine",
-    "at": 0.7,
-    "z": -0.45
-   },
-   "clumps": [
-    {
-     "tip": 1,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 2,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 3,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 4,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 5,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 6,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.15,
-      "z": 1.296
-     },
-     "r": 0.27,
-     "h": 1.45,
-     "sink": 0.1,
-     "cards": 14,
-     "curtain": null
-    },
-    {
-     "tip": 0,
-     "r": 0.28,
-     "h": 1.4,
-     "up": 0.2,
-     "sink": 0.1,
-     "cards": 14,
-     "curtain": null
-    },
-    {
-     "ring": {
-      "n": 3,
-      "radius": 0.2,
-      "z": 1.08,
-      "dz": 0.03
-     },
-     "r": 0.3,
-     "h": 1.25,
-     "sink": 0.25,
-     "low": true,
-     "curtain": null
-    }
-   ],
-   "scale": [
-    1.0,
-    1.0,
-    1.2
-   ],
-   "mirror": true,
-   "twist": 24,
-   "yaw": 70,
-   "tufts": 0
-  },
-  "colossus_2": {
-   "trunk": "colossus",
-   "bark": "Bark_WocColossus",
-   "leaves": "Leaves_WocBroad",
-   "height": 27.0,
-   "seed": 82,
-   "bole": 1.2,
-   "crown_top": 1.75,
-   "flare": 0.9,
-   "scale": [
-    1.0,
-    1.0,
-    2.1
-   ],
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.5,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 1,
-     "r": 0.52,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 2,
-     "r": 0.48,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.5,
-      "z": 2.184
-     },
-     "r": 0.44,
-     "h": 1.2,
-     "sink": 0.2,
-     "cards": 14
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.9819999999999998
-     ],
-     "r": 0.55,
-     "h": 1.3,
-     "sink": 0.1,
-     "cards": 16
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.4,
-      "z": 1.806,
-      "dz": 0.04
-     },
-     "r": 0.5,
-     "h": 1.1,
-     "sink": 0.1,
-     "low": true
-    }
-   ],
-   "mirror": true,
-   "twist": -30,
-   "yaw": 130,
-   "tufts": 0
-  },
-  "willow_1": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 10.5,
-   "seed": 101,
-   "bole": 1.0,
-   "scale": [
-    1.2,
-    1.2,
-    1.0
-   ],
-   "crown_top": 1.3,
-   "spread": 1.35,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.4,
-     "up": 0.16,
-     "sink": 0.22,
-     "skirt": {
-      "strands": {
-       "kind": "willow",
-       "drop": 0.7,
-       "floor": 0.45,
-       "pull": 0.06,
-       "per": 2,
-       "gap": 0.3
+    "elder_snow_1": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 8.5,
+      "seed": 11,
+      "bole": 0.9,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.4,
+          "up": 0.2,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.36,
+          "up": 0.12,
+          "sink": 0.22
+        },
+        {
+          "tip": 2,
+          "r": 0.36,
+          "up": 0.12,
+          "sink": 0.22
+        },
+        {
+          "tip": 3,
+          "r": 0.33,
+          "up": 0.1,
+          "sink": 0.22
+        },
+        {
+          "tip": 4,
+          "r": 0.33,
+          "up": 0.1,
+          "sink": 0.22
+        },
+        {
+          "at": [0.24, 0.0, 0.95],
+          "r": 0.34,
+          "sink": 0.22
+        },
+        {
+          "at": [-0.24, 0.0, 0.93],
+          "r": 0.34,
+          "sink": 0.22
+        }
+      ],
+      "snow": {
+        "leaf": [0.1975, 0.3889, 0.4535]
       }
-     }
     },
-    {
-     "tip": 1,
-     "r": 0.38,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.1
-    },
-    {
-     "tip": 2,
-     "r": 0.38,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.1
-    },
-    {
-     "tip": 3,
-     "r": 0.36,
-     "up": 0.08,
-     "sink": 0.22,
-     "out": 0.12
-    },
-    {
-     "tip": 4,
-     "r": 0.36,
-     "up": 0.08,
-     "sink": 0.22,
-     "out": 0.12
-    }
-   ],
-   "skirt": {
-    "strands": {
-     "kind": "willow",
-     "drop": 1.25,
-     "floor": 0.14,
-     "pull": 0.06,
-     "per": 2,
-     "gap": 0.2
-    }
-   },
-   "tufts": 1
-  },
-  "willow_2": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 12.5,
-   "seed": 102,
-   "bole": 1.0,
-   "scale": [
-    1.15,
-    1.15,
-    1.15
-   ],
-   "crown_top": 1.3,
-   "spread": 1.35,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.4,
-     "up": 0.16,
-     "sink": 0.22,
-     "skirt": {
-      "strands": {
-       "kind": "willow",
-       "drop": 0.7,
-       "floor": 0.45,
-       "pull": 0.06,
-       "per": 2,
-       "gap": 0.3
+    "elder_snow_2": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 17.0,
+      "seed": 37,
+      "bole": 0.95,
+      "scale": [1.0, 1.0, 1.9],
+      "crown_top": 1.14,
+      "spread": 1.7,
+      "taper": -0.04,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.56,
+          "up": 0.3,
+          "sink": 0.22
+        },
+        {
+          "tip": 1,
+          "r": 0.5,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 2,
+          "r": 0.5,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.1
+        },
+        {
+          "tip": 3,
+          "r": 0.46,
+          "up": 0.14,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "tip": 4,
+          "r": 0.46,
+          "up": 0.14,
+          "sink": 0.22,
+          "out": 0.12
+        },
+        {
+          "at": [0.5, 0.0, 1.86],
+          "r": 0.46,
+          "sink": 0.22
+        },
+        {
+          "at": [-0.5, 0.0, 1.84],
+          "r": 0.46,
+          "sink": 0.22
+        }
+      ],
+      "snow": {
+        "leaf": [0.1975, 0.3889, 0.4535]
       }
-     }
     },
-    {
-     "tip": 1,
-     "r": 0.38,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.1
+    "oakheart_town": {
+      "trunk": "elder",
+      "bark": "Bark_Woc",
+      "leaves": "Leaves_WocBroad",
+      "height": 15.0,
+      "seed": 97,
+      "bole": 0.58,
+      "scale": [1.45, 1.45, 2.0],
+      "crown_top": 1.3,
+      "spread": 1.9,
+      "clumps": [
+        {
+          "tip": 0,
+          "r": 0.684,
+          "h": 1.25,
+          "up": 0.24,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 1,
+          "r": 0.637,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 2,
+          "r": 0.637,
+          "h": 1.25,
+          "up": 0.2,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 3,
+          "r": 0.59,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "tip": 4,
+          "r": 0.614,
+          "h": 1.25,
+          "up": 0.18,
+          "sink": 0.22,
+          "out": 0.08,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "ring": {
+            "n": 5,
+            "radius": 0.98,
+            "z": 1.86,
+            "dz": 0.05
+          },
+          "r": 0.56,
+          "h": 1.15,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "ring": {
+            "n": 4,
+            "radius": 0.56,
+            "z": 2.04
+          },
+          "r": 0.59,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        },
+        {
+          "at": [0.0, 0.0, 2.38],
+          "r": 0.614,
+          "h": 1.25,
+          "sink": 0.22,
+          "cards": 15,
+          "size": 0.5
+        }
+      ],
+      "fatten": true,
+      "leaf_tile": 0.481,
+      "tufts": 1,
+      "segs": 6
     },
-    {
-     "tip": 2,
-     "r": 0.38,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.1
+    "bush_woc": {
+      "trunk": "bush",
+      "leaves": "Leaves_WocBroad",
+      "height": 1.5,
+      "seed": 201,
+      "lobes": [
+        {
+          "at": [0.0, 0.0, 0.52],
+          "r": 0.6,
+          "h": 0.95
+        },
+        {
+          "at": [0.36, 0.1, 0.38],
+          "r": 0.42,
+          "h": 0.9
+        },
+        {
+          "at": [-0.32, 0.26, 0.36],
+          "r": 0.4,
+          "h": 0.9
+        },
+        {
+          "at": [-0.05, -0.37, 0.34],
+          "r": 0.38,
+          "h": 0.88
+        }
+      ],
+      "leaf_tile": 1.0,
+      "segs": 6,
+      "tufts": 0
     },
-    {
-     "tip": 3,
-     "r": 0.36,
-     "up": 0.08,
-     "sink": 0.22,
-     "out": 0.12
-    },
-    {
-     "tip": 4,
-     "r": 0.36,
-     "up": 0.08,
-     "sink": 0.22,
-     "out": 0.12
-    }
-   ],
-   "mirror": true,
-   "twist": 30,
-   "yaw": 110,
-   "bend": [
-    0.0,
-    0.07
-   ],
-   "skirt": {
-    "strands": {
-     "kind": "willow",
-     "drop": 1.25,
-     "floor": 0.14,
-     "pull": 0.06,
-     "per": 2,
-     "gap": 0.2
-    }
-   },
-   "tufts": 1
-  },
-  "kapok_great": {
-   "trunk": "kapok",
-   "bark": "Bark_WocKapok",
-   "leaves": "Leaves_WocBroad",
-   "height": 15.0,
-   "seed": 75,
-   "bole": 0.6,
-   "fatten": true,
-   "crown_top": 1.3,
-   "flare": 0.45,
-   "curtain": {
-    "n": 2,
-    "len": 0.34,
-    "kind": "vine",
-    "at": 0.7,
-    "z": -0.45
-   },
-   "clumps": [
-    {
-     "tip": 1,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 2,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 3,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 4,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 5,
-     "r": 0.3,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "tip": 6,
-     "r": 0.28,
-     "h": 1.45,
-     "up": 0.05,
-     "sink": 0.2,
-     "out": 0.07,
-     "cards": 14
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.15,
-      "z": 1.62
-     },
-     "r": 0.27,
-     "h": 1.45,
-     "sink": 0.1,
-     "cards": 14,
-     "curtain": null
-    },
-    {
-     "tip": 0,
-     "r": 0.28,
-     "h": 1.4,
-     "up": 0.2,
-     "sink": 0.1,
-     "cards": 14,
-     "curtain": null
-    },
-    {
-     "ring": {
-      "n": 3,
-      "radius": 0.2,
-      "z": 1.35,
-      "dz": 0.03
-     },
-     "r": 0.3,
-     "h": 1.25,
-     "sink": 0.25,
-     "low": true,
-     "curtain": null
-    }
-   ],
-   "scale": [
-    1.0,
-    1.0,
-    1.5
-   ],
-   "twist": 10,
-   "leaf_tile": 0.481,
-   "tufts": 0
-  },
-  "colossus_great": {
-   "trunk": "colossus",
-   "bark": "Bark_WocColossus",
-   "leaves": "Leaves_WocBroad",
-   "height": 17.0,
-   "seed": 85,
-   "bole": 0.85,
-   "crown_top": 1.75,
-   "flare": 0.8,
-   "scale": [
-    1.0,
-    1.0,
-    2.0
-   ],
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.5,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 1,
-     "r": 0.52,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 2,
-     "r": 0.48,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "h": 1.3,
-     "up": 0.12,
-     "sink": 0.2,
-     "out": 0.05,
-     "cards": 16
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.5,
-      "z": 2.08
-     },
-     "r": 0.44,
-     "h": 1.2,
-     "sink": 0.2,
-     "cards": 14
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.84
-     ],
-     "r": 0.55,
-     "h": 1.3,
-     "sink": 0.1,
-     "cards": 16
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.4,
-      "z": 1.72,
-      "dz": 0.04
-     },
-     "r": 0.5,
-     "h": 1.1,
-     "sink": 0.1,
-     "low": true
-    }
-   ],
-   "fatten": true,
-   "leaf_tile": 0.481,
-   "tufts": 0
-  },
-  "oakheart_1": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 19.0,
-   "seed": 91,
-   "bole": 1.15,
-   "scale": [
-    1.45,
-    1.45,
-    2.0
-   ],
-   "crown_top": 1.3,
-   "spread": 1.3,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.58,
-     "h": 1.25,
-     "up": 0.24,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 1,
-     "r": 0.54,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 2,
-     "r": 0.54,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 4,
-     "r": 0.52,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "ring": {
-      "n": 3,
-      "radius": 0.5,
-      "z": 2.0
-     },
-     "r": 0.5,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.38
-     ],
-     "r": 0.52,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    }
-   ],
-   "tufts": 1,
-   "segs": 6
-  },
-  "oakheart_2": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 16.0,
-   "seed": 92,
-   "bole": 1.15,
-   "scale": [
-    1.5,
-    1.5,
-    1.7
-   ],
-   "crown_top": 1.3,
-   "spread": 1.3,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.58,
-     "h": 1.25,
-     "up": 0.24,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 1,
-     "r": 0.54,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 2,
-     "r": 0.54,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 4,
-     "r": 0.52,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "ring": {
-      "n": 3,
-      "radius": 0.5,
-      "z": 1.7
-     },
-     "r": 0.5,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.0229999999999997
-     ],
-     "r": 0.52,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    }
-   ],
-   "mirror": true,
-   "twist": -24,
-   "bend": [
-    0.05,
-    0.0
-   ],
-   "yaw": 200,
-   "tufts": 1,
-   "segs": 6
-  },
-  "oakheart_great": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 15.0,
-   "seed": 95,
-   "bole": 0.58,
-   "scale": [
-    1.45,
-    1.45,
-    2.0
-   ],
-   "crown_top": 1.3,
-   "spread": 1.3,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.58,
-     "h": 1.25,
-     "up": 0.24,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 1,
-     "r": 0.54,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 2,
-     "r": 0.54,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 3,
-     "r": 0.5,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 4,
-     "r": 0.52,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "ring": {
-      "n": 3,
-      "radius": 0.5,
-      "z": 2.0
-     },
-     "r": 0.5,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.38
-     ],
-     "r": 0.52,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    }
-   ],
-   "fatten": true,
-   "leaf_tile": 0.481,
-   "tufts": 1,
-   "segs": 6
-  },
-  "willow_tree": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 0.8,
-   "seed": 111,
-   "bole": 0.092,
-   "scale": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "crown_top": 1.3,
-   "spread": 1.0,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.4,
-     "up": 0.16,
-     "sink": 0.22,
-     "skirt": {
-      "strands": {
-       "kind": "willow",
-       "drop": 0.7,
-       "floor": 0.45,
-       "pull": 0.06,
-       "per": 2,
-       "gap": 0.3
+    "bush_flowers_woc": {
+      "trunk": "bush",
+      "leaves": "Leaves_WocBroad",
+      "height": 1.5,
+      "seed": 201,
+      "lobes": [
+        {
+          "at": [0.0, 0.0, 0.52],
+          "r": 0.6,
+          "h": 0.95
+        },
+        {
+          "at": [0.36, 0.1, 0.38],
+          "r": 0.42,
+          "h": 0.9
+        },
+        {
+          "at": [-0.32, 0.26, 0.36],
+          "r": 0.4,
+          "h": 0.9
+        },
+        {
+          "at": [-0.05, -0.37, 0.34],
+          "r": 0.38,
+          "h": 0.88
+        }
+      ],
+      "leaf_tile": 1.0,
+      "segs": 6,
+      "tufts": 0,
+      "blooms": {
+        "n": 22,
+        "size": 0.19,
+        "out": 1.02
       }
-     }
-    },
-    {
-     "tip": 1,
-     "r": 0.38,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.1
-    },
-    {
-     "tip": 2,
-     "r": 0.38,
-     "up": 0.1,
-     "sink": 0.22,
-     "out": 0.1
-    },
-    {
-     "tip": 3,
-     "r": 0.36,
-     "up": 0.08,
-     "sink": 0.22,
-     "out": 0.12
-    },
-    {
-     "tip": 4,
-     "r": 0.36,
-     "up": 0.08,
-     "sink": 0.22,
-     "out": 0.12
     }
-   ],
-   "skirt": {
-    "strands": {
-     "kind": "willow",
-     "drop": 1.25,
-     "floor": 0.14,
-     "pull": 0.06,
-     "per": 2,
-     "gap": 0.2
+  },
+  "giants": {
+    "kapok": {
+      "ridges": 6,
+      "blade": 0.24,
+      "swell": 0.5,
+      "rings": [0.0, 0.04, 0.11, 0.2, 0.31, 0.46, 0.68, 1.0],
+      "seed": 7,
+      "limbs": [
+        {
+          "az": 0,
+          "el": 86,
+          "len": 0.13,
+          "r": 0.42,
+          "curl": 0
+        },
+        {
+          "az": 8,
+          "el": 20,
+          "len": 0.25,
+          "r": 0.5
+        },
+        {
+          "az": 70,
+          "el": 26,
+          "len": 0.22,
+          "r": 0.46
+        },
+        {
+          "az": 128,
+          "el": 18,
+          "len": 0.26,
+          "r": 0.5
+        },
+        {
+          "az": 188,
+          "el": 24,
+          "len": 0.23,
+          "r": 0.46
+        },
+        {
+          "az": 250,
+          "el": 20,
+          "len": 0.25,
+          "r": 0.5
+        },
+        {
+          "az": 310,
+          "el": 28,
+          "len": 0.22,
+          "r": 0.46
+        }
+      ],
+      "size": 2048,
+      "grain": [5, 8, 0.75],
+      "paint_grain": 0.24
+    },
+    "colossus": {
+      "ridges": 9,
+      "flute": 0.14,
+      "twist": 80,
+      "swell": 0.45,
+      "rings": [0.0, 0.05, 0.13, 0.25, 0.42, 0.62, 0.82, 1.0],
+      "seed": 11,
+      "limbs": [
+        {
+          "az": 20,
+          "el": 44,
+          "len": 0.42,
+          "r": 0.42,
+          "curl": 26
+        },
+        {
+          "az": 115,
+          "el": 56,
+          "len": 0.46,
+          "r": 0.46,
+          "curl": 20
+        },
+        {
+          "az": 200,
+          "el": 40,
+          "len": 0.42,
+          "r": 0.42,
+          "curl": 28
+        },
+        {
+          "az": 292,
+          "el": 58,
+          "len": 0.44,
+          "r": 0.44,
+          "curl": 18
+        }
+      ],
+      "size": 2048,
+      "grain": [6, 9, 0.75],
+      "paint_grain": 0.24
     }
-   },
-   "tufts": 2,
-   "fatten": true,
-   "leaf_tile": 0.11,
-   "leaf_tint": [
-    0.0962,
-    0.2396,
-    0.0637
-   ],
-   "centre_foot": true,
-   "bark_tint": [
-    0.6,
-    0.54,
-    0.5
-   ]
   },
-  "fir_snow_1": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 10.5,
-   "seed": 31,
-   "tiers": 5,
-   "snow": {
-    "leaf": [
-     0.0658,
-     0.2349,
-     0.2195
-    ]
-   },
-   "trunk_shade": [
-    0.36,
-    0.5
-   ]
-  },
-  "fir_snow_2": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 23.0,
-   "seed": 32,
-   "tiers": 8,
-   "fat": 0.92,
-   "sag": 0.34,
-   "trunk_r": 0.66,
-   "snow": {
-    "leaf": [
-     0.0658,
-     0.2349,
-     0.2195
-    ]
-   },
-   "trunk_shade": [
-    0.36,
-    0.5
-   ]
-  },
-  "fir_snow_3": {
-   "trunk": "pine",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocNeedle",
-   "height": 15.5,
-   "seed": 34,
-   "tiers": 6,
-   "lean": [
-    0.07,
-    0.03
-   ],
-   "fat": 0.95,
-   "trunk_r": 0.5,
-   "snow": {
-    "leaf": [
-     0.0658,
-     0.2349,
-     0.2195
-    ]
-   },
-   "trunk_shade": [
-    0.36,
-    0.5
-   ]
-  },
-  "elder_snow_1": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 8.5,
-   "seed": 11,
-   "bole": 0.9,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.4,
-     "up": 0.2,
-     "sink": 0.22
+  "flat_materials": ["Bark_WocPalm", "Leaves_WocPalm"],
+  "sheets": {
+    "elder": {
+      "grain": 0.26,
+      "level": 0.4,
+      "sat": 0.8
     },
-    {
-     "tip": 1,
-     "r": 0.36,
-     "up": 0.12,
-     "sink": 0.22
-    },
-    {
-     "tip": 2,
-     "r": 0.36,
-     "up": 0.12,
-     "sink": 0.22
-    },
-    {
-     "tip": 3,
-     "r": 0.33,
-     "up": 0.1,
-     "sink": 0.22
-    },
-    {
-     "tip": 4,
-     "r": 0.33,
-     "up": 0.1,
-     "sink": 0.22
-    },
-    {
-     "at": [
-      0.24,
-      0.0,
-      0.95
-     ],
-     "r": 0.34,
-     "sink": 0.22
-    },
-    {
-     "at": [
-      -0.24,
-      0.0,
-      0.93
-     ],
-     "r": 0.34,
-     "sink": 0.22
+    "spire": {
+      "grain": 0.26,
+      "level": 0.34,
+      "sat": 0.82
     }
-   ],
-   "snow": {
-    "leaf": [
-     0.1975,
-     0.3889,
-     0.4535
-    ]
-   }
   },
-  "elder_snow_2": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 17.0,
-   "seed": 37,
-   "bole": 0.95,
-   "scale": [
-    1.0,
-    1.0,
-    1.9
-   ],
-   "crown_top": 1.14,
-   "spread": 1.7,
-   "taper": -0.04,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.56,
-     "up": 0.3,
-     "sink": 0.22
-    },
-    {
-     "tip": 1,
-     "r": 0.5,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.1
-    },
-    {
-     "tip": 2,
-     "r": 0.5,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.1
-    },
-    {
-     "tip": 3,
-     "r": 0.46,
-     "up": 0.14,
-     "sink": 0.22,
-     "out": 0.12
-    },
-    {
-     "tip": 4,
-     "r": 0.46,
-     "up": 0.14,
-     "sink": 0.22,
-     "out": 0.12
-    },
-    {
-     "at": [
-      0.5,
-      0.0,
-      1.86
-     ],
-     "r": 0.46,
-     "sink": 0.22
-    },
-    {
-     "at": [
-      -0.5,
-      0.0,
-      1.84
-     ],
-     "r": 0.46,
-     "sink": 0.22
-    }
-   ],
-   "snow": {
-    "leaf": [
-     0.1975,
-     0.3889,
-     0.4535
-    ]
-   }
-  },
-  "oakheart_town": {
-   "trunk": "elder",
-   "bark": "Bark_Woc",
-   "leaves": "Leaves_WocBroad",
-   "height": 15.0,
-   "seed": 97,
-   "bole": 0.58,
-   "scale": [
-    1.45,
-    1.45,
-    2.0
-   ],
-   "crown_top": 1.3,
-   "spread": 1.9,
-   "clumps": [
-    {
-     "tip": 0,
-     "r": 0.684,
-     "h": 1.25,
-     "up": 0.24,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 1,
-     "r": 0.637,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 2,
-     "r": 0.637,
-     "h": 1.25,
-     "up": 0.2,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 3,
-     "r": 0.59,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "tip": 4,
-     "r": 0.614,
-     "h": 1.25,
-     "up": 0.18,
-     "sink": 0.22,
-     "out": 0.08,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "ring": {
-      "n": 5,
-      "radius": 0.98,
-      "z": 1.86,
-      "dz": 0.05
-     },
-     "r": 0.56,
-     "h": 1.15,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "ring": {
-      "n": 4,
-      "radius": 0.56,
-      "z": 2.04
-     },
-     "r": 0.59,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    },
-    {
-     "at": [
-      0.0,
-      0.0,
-      2.38
-     ],
-     "r": 0.614,
-     "h": 1.25,
-     "sink": 0.22,
-     "cards": 15,
-     "size": 0.5
-    }
-   ],
-   "fatten": true,
-   "leaf_tile": 0.481,
-   "tufts": 1,
-   "segs": 6
-  },
-  "bush_woc": {
-   "trunk": "bush",
-   "leaves": "Leaves_WocBroad",
-   "height": 1.5,
-   "seed": 201,
-   "lobes": [
-    {
-     "at": [
-      0.0,
-      0.0,
-      0.52
-     ],
-     "r": 0.6,
-     "h": 0.95
-    },
-    {
-     "at": [
-      0.36,
-      0.1,
-      0.38
-     ],
-     "r": 0.42,
-     "h": 0.9
-    },
-    {
-     "at": [
-      -0.32,
-      0.26,
-      0.36
-     ],
-     "r": 0.4,
-     "h": 0.9
-    },
-    {
-     "at": [
-      -0.05,
-      -0.37,
-      0.34
-     ],
-     "r": 0.38,
-     "h": 0.88
-    }
-   ],
-   "leaf_tile": 1.0,
-   "segs": 6,
-   "tufts": 0
-  },
-  "bush_flowers_woc": {
-   "trunk": "bush",
-   "leaves": "Leaves_WocBroad",
-   "height": 1.5,
-   "seed": 201,
-   "lobes": [
-    {
-     "at": [
-      0.0,
-      0.0,
-      0.52
-     ],
-     "r": 0.6,
-     "h": 0.95
-    },
-    {
-     "at": [
-      0.36,
-      0.1,
-      0.38
-     ],
-     "r": 0.42,
-     "h": 0.9
-    },
-    {
-     "at": [
-      -0.32,
-      0.26,
-      0.36
-     ],
-     "r": 0.4,
-     "h": 0.9
-    },
-    {
-     "at": [
-      -0.05,
-      -0.37,
-      0.34
-     ],
-     "r": 0.38,
-     "h": 0.88
-    }
-   ],
-   "leaf_tile": 1.0,
-   "segs": 6,
-   "tufts": 0,
-   "blooms": {
-    "n": 22,
-    "size": 0.19,
-    "out": 1.02
-   }
+  "crown_shade": {
+    "floor": 0.52,
+    "low": 0.8,
+    "inner": 0.7
   }
- },
- "giants": {
-  "kapok": {
-   "ridges": 6,
-   "blade": 0.24,
-   "swell": 0.5,
-   "rings": [
-    0.0,
-    0.04,
-    0.11,
-    0.2,
-    0.31,
-    0.46,
-    0.68,
-    1.0
-   ],
-   "seed": 7,
-   "limbs": [
-    {
-     "az": 0,
-     "el": 86,
-     "len": 0.13,
-     "r": 0.42,
-     "curl": 0
-    },
-    {
-     "az": 8,
-     "el": 20,
-     "len": 0.25,
-     "r": 0.5
-    },
-    {
-     "az": 70,
-     "el": 26,
-     "len": 0.22,
-     "r": 0.46
-    },
-    {
-     "az": 128,
-     "el": 18,
-     "len": 0.26,
-     "r": 0.5
-    },
-    {
-     "az": 188,
-     "el": 24,
-     "len": 0.23,
-     "r": 0.46
-    },
-    {
-     "az": 250,
-     "el": 20,
-     "len": 0.25,
-     "r": 0.5
-    },
-    {
-     "az": 310,
-     "el": 28,
-     "len": 0.22,
-     "r": 0.46
-    }
-   ],
-   "size": 2048,
-   "grain": [
-    5,
-    8,
-    0.75
-   ],
-   "paint_grain": 0.24
-  },
-  "colossus": {
-   "ridges": 9,
-   "flute": 0.14,
-   "twist": 80,
-   "swell": 0.45,
-   "rings": [
-    0.0,
-    0.05,
-    0.13,
-    0.25,
-    0.42,
-    0.62,
-    0.82,
-    1.0
-   ],
-   "seed": 11,
-   "limbs": [
-    {
-     "az": 20,
-     "el": 44,
-     "len": 0.42,
-     "r": 0.42,
-     "curl": 26
-    },
-    {
-     "az": 115,
-     "el": 56,
-     "len": 0.46,
-     "r": 0.46,
-     "curl": 20
-    },
-    {
-     "az": 200,
-     "el": 40,
-     "len": 0.42,
-     "r": 0.42,
-     "curl": 28
-    },
-    {
-     "az": 292,
-     "el": 58,
-     "len": 0.44,
-     "r": 0.44,
-     "curl": 18
-    }
-   ],
-   "size": 2048,
-   "grain": [
-    6,
-    9,
-    0.75
-   ],
-   "paint_grain": 0.24
-  }
- },
- "flat_materials": [
-  "Bark_WocPalm",
-  "Leaves_WocPalm"
- ],
- "sheets": {
-  "elder": {
-   "grain": 0.26,
-   "level": 0.4,
-   "sat": 0.8
-  },
-  "spire": {
-   "grain": 0.26,
-   "level": 0.34,
-   "sat": 0.82
-  }
- },
- "crown_shade": {
-  "floor": 0.52,
-  "low": 0.8,
-  "inner": 0.7
- }
 }
