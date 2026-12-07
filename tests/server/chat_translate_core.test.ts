@@ -4,6 +4,7 @@ import {
   type ChatTranslateConfig,
   ChatTranslateService,
   chatTranslateConfigFromEnv,
+  inTargetScript,
   isTranslateTarget,
   MAX_TRANSLATION_LEN,
   parseTranslationReply,
@@ -135,6 +136,9 @@ describe('targets and prompt', () => {
     expect(p).toContain('wts/wtb = want to sell/buy');
     expect(p).toContain('[[i:...]]');
     expect(p).toContain('Reply with JSON only');
+    // The target is restated last: small models drift back to English without it.
+    expect(p.trim().endsWith('must be written in Brazilian Portuguese.')).toBe(true);
+    expect(p).toContain('never translate them or add a gloss');
   });
 });
 
@@ -181,6 +185,42 @@ describe('parseTranslationReply: the output contract', () => {
         src,
       ),
     ).toBeNull();
+  });
+});
+
+describe('inTargetScript: a reply in the wrong language is refused', () => {
+  it('requires the target script for zh, ja, ko, and ru targets', () => {
+    // Seen live: a small model asked for Korean answered in English.
+    expect(inTargetScript('ko_KR', 'precisamos de mais dano', 'We need more damage')).toBe(false);
+    expect(inTargetScript('ko_KR', 'precisamos de mais dano', '딜이 더 필요해')).toBe(true);
+    expect(inTargetScript('zh_CN', 'bom dia', 'good morning')).toBe(false);
+    expect(inTargetScript('zh_TW', 'bom dia', '早安')).toBe(true);
+    expect(inTargetScript('ja_JP', 'bom dia', 'おはよう')).toBe(true);
+    expect(inTargetScript('ru_RU', 'bom dia', 'Доброе утро')).toBe(true);
+  });
+
+  it('lets an unchanged reply through (names, shorthand, already in the target)', () => {
+    expect(inTargetScript('ko_KR', 'gg', 'gg')).toBe(true);
+  });
+
+  it('does not count link tokens as script, and trusts Latin targets to the prompt', () => {
+    expect(inTargetScript('ru_RU', 'x [[i:cord]]', 'cord [[i:cord]]')).toBe(false);
+    expect(inTargetScript('pt_BR', 'merhaba', 'hello')).toBe(true);
+  });
+
+  it('refuses a wrong-script reply through the service and reports it', async () => {
+    const reasons: string[] = [];
+    const { svc } = service(
+      anthropicFetch(
+        '{"source":"pt","translation":"We need more damage"}',
+      ) as unknown as typeof fetch,
+      { onFailure: (r) => reasons.push(r) },
+    );
+    expect(await svc.translate(1, 'precisamos de mais dano', 'ko_KR')).toEqual({
+      ok: false,
+      reason: 'failed',
+    });
+    expect(reasons).toEqual(['reply not in the target script']);
   });
 });
 

@@ -143,11 +143,13 @@ export function systemPrompt(targetName: string): string {
     'Rules:',
     '- Translate the meaning, keeping the tone (casual stays casual, short stays short).',
     '- Read MMO shorthand as gamers mean it: lf/lfg/lfm = looking for (group/more), wts/wtb = want to sell/buy, hc = heroic, tank/healer/dps = party roles, aggro, pull, wipe, buff, nerf, loot, ilvl = item level, inv = invite, gg, ty, np, brb, afk.',
-    '- Keep names of players, places, bosses, dungeons, spells, and items exactly as written.',
+    '- Keep names of players, places, bosses, dungeons, spells, and items exactly as written: never translate them or add a gloss in brackets.',
+    '- Difficulty and role words are not names: translate heroic/heroica/heroik, normal, healer/curandeiro and the like.',
     '- Copy every token of the form [[i:...]] or [[q:...]] exactly, unchanged, in a natural position.',
     '- If a word is unknown slang or a name, keep it as written; never invent a meaning.',
     `- If the message is already in ${targetName}, return it unchanged.`,
     'Reply with JSON only: {"source": "<ISO 639-1 code of the original language, or \\"und\\">", "translation": "<the translated message>"}',
+    `The "translation" value must be written in ${targetName}.`,
   ].join('\n');
 }
 
@@ -155,6 +157,30 @@ export interface TranslationOutcome {
   translation: string;
   /** ISO 639-1 code of the source language, or null when the model could not tell. */
   source: string | null;
+}
+
+// Targets written in their own script. A reply for one of these that carries no
+// character of that script is in the wrong language (a small model will now and
+// then answer in English whatever it was asked), so it is refused rather than
+// shown under a "Translated" label. Latin-script targets cannot be told apart
+// this cheaply and are trusted to the prompt.
+const TARGET_SCRIPT: Readonly<Record<string, RegExp>> = Object.freeze({
+  zh_CN: /\p{Script=Han}/u,
+  zh_TW: /\p{Script=Han}/u,
+  ja_JP: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u,
+  ko_KR: /\p{Script=Hangul}/u,
+  ru_RU: /\p{Script=Cyrillic}/u,
+});
+
+/**
+ * Whether a translation is plausibly in the target's script. A reply equal to the
+ * source passes (the rule for a message already in the target, or one made only
+ * of names and shorthand like "gg").
+ */
+export function inTargetScript(target: string, source: string, translation: string): boolean {
+  const script = Object.hasOwn(TARGET_SCRIPT, target) ? TARGET_SCRIPT[target] : null;
+  if (!script || translation === source) return true;
+  return script.test(translation.replace(LINK_TOKEN_RE, ''));
 }
 
 /** Strip anything that could break a single chat line: control characters, newlines. */
@@ -405,6 +431,10 @@ export class ChatTranslateService {
     }
     const outcome = await this.callProvider(config, text, TRANSLATE_TARGETS[target]);
     if (!outcome) return { ok: false, reason: 'failed' };
+    if (!inTargetScript(target, text, outcome.translation)) {
+      this.fail('reply not in the target script');
+      return { ok: false, reason: 'failed' };
+    }
     if (this.deps.findHardHit?.(outcome.translation)) return { ok: false, reason: 'failed' };
     this.cache.set(key, outcome);
     if (this.cache.size > CHAT_TRANSLATE_CACHE_MAX) {
