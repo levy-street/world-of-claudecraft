@@ -23,6 +23,7 @@
 
 import type { LootEntry, MobTemplate } from '../../types';
 import { RIFT_ESSENCE_ITEM_ID } from './items';
+import { RIFT_KIT_RANK_KEYS } from './rift_boss_kit_tuning';
 
 /** Trash loot: coin, a slim shot at the environment's signature rare, and a
  * trickle of Rift Essence so clearing packs pays even outside a ranked race. */
@@ -1229,7 +1230,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'YOU FALL HERE.',
       detonateText: 'Final Judgment lands!',
     },
-    rankMechanics: ['stomp', 'terrify', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.5, hasteMult: 1.3 },
     yells: { engage: 'I will crush you!', enrage: 'RAAAGH!' },
   },
@@ -1298,7 +1302,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'ANNIHILATED.',
       detonateText: 'Arcane Annihilation erupts!',
     },
-    rankMechanics: ['bigCast', 'stoneskin', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.4, hasteMult: 1.25 },
     yells: { engage: 'You should not have come.', enrage: 'KNEEL!' },
   },
@@ -1376,7 +1383,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'THE STORM DEVOURS.',
       detonateText: "Stormcaller's Wrath erupts!",
     },
-    rankMechanics: ['aoePulse', 'bigCast', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.4, hasteMult: 1.25 },
     yells: { engage: 'The storm answers to me!', enrage: 'THE SKY FALLS!' },
   },
@@ -1436,7 +1446,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'DRAWN INTO THE ABYSS.',
       detonateText: 'Crushing Depth crushes!',
     },
-    rankMechanics: ['terrify', 'summonAdds', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.4, hasteMult: 1.25 },
     yells: { engage: 'The deep claims you.', summon: 'Rise from the depths!' },
   },

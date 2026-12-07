@@ -1,0 +1,302 @@
+// The ranked-rift boss kit driver: one pass per tick over the live rift
+// instances (called from rift/runs.ts updateRiftInstances, right after the
+// Buried Hoard kits, which only ever run in VAULTS; this one never does).
+//
+// Per kit boss: build state on engage, tick every live effect, count the
+// mechanic clocks down, start the next one when the busy gate and the spacing
+// allow, grow the S-rank soft enrage, and push the derived view to every
+// player on the floor when it changed. Teardown on evade/death/floor reset.
+// Rng: drawn only at a mechanic's start/landing (target picks, damage rolls),
+// in fixed instance + effect order.
+
+import {
+  RIFT_KIT_AURA,
+  RIFT_KIT_NAMES,
+  RIFT_KIT_TUNING,
+  type RiftKitBoss,
+  riftKitBossFor,
+} from '../../content/rift/rift_boss_kit_tuning';
+import type { SimContext } from '../../sim_context';
+import { DT, type Entity } from '../../types';
+import { riftRankForBaseLevel } from '../ranks';
+import type { RiftInstance } from '../types';
+import {
+  clearArcane,
+  startMirror,
+  startReflect,
+  startVoidShards,
+  tickArcaneEffects,
+} from './arcane';
+import { clearBrute, startBruteSecond, startDuel, tickBruteEffects } from './brute';
+import { riftKitCadence, riftKitSlots, softEnrageStacks } from './rules';
+import { kitPlayers, removeAuraById } from './shared';
+import { clearStorm, startChain, startTether, tickStormEffects } from './storm';
+import { clearTide, startCorruption, startUndertow, tickTideEffects } from './tide';
+import type { RiftBossKitState, RiftBossKitView } from './types';
+import { riftBossKitView } from './view';
+
+/** One mechanic a kit can start: its clock key, first/interval seconds, the
+ *  slot that opens it, and whether it takes the busy gate. */
+interface KitMechanic {
+  key: string;
+  firstSec: number;
+  everySec: number;
+  slot: 'a' | 'b' | 'tempo';
+  busy: boolean;
+  start: (
+    ctx: SimContext,
+    inst: RiftInstance,
+    boss: Entity,
+    state: RiftBossKitState,
+    players: readonly Entity[],
+  ) => boolean;
+}
+
+const T = RIFT_KIT_TUNING;
+
+export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
+  arcane: [
+    {
+      key: 'mirror',
+      firstSec: T.mirror.firstSec,
+      everySec: T.mirror.everySec,
+      slot: 'a',
+      busy: true,
+      start: (ctx, _i, boss, state) => (startMirror(ctx, boss, state), true),
+    },
+    {
+      key: 'reflect',
+      firstSec: T.reflect.firstSec,
+      everySec: T.reflect.everySec,
+      slot: 'b',
+      busy: true,
+      start: (ctx, _i, boss, state) => (startReflect(ctx, boss, state), true),
+    },
+    {
+      key: 'voidShards',
+      firstSec: T.voidShards.firstSec,
+      everySec: T.voidShards.everySec,
+      slot: 'tempo',
+      busy: false,
+      start: (ctx, _i, _b, state, players) => (startVoidShards(ctx, state, players), true),
+    },
+  ],
+  storm: [
+    {
+      key: 'chain',
+      firstSec: T.chain.firstSec,
+      everySec: T.chain.everySec,
+      slot: 'a',
+      busy: true,
+      start: (ctx, _i, boss, state, players) => (startChain(ctx, boss, state, players), true),
+    },
+    {
+      key: 'tether',
+      firstSec: T.tether.firstSec,
+      everySec: T.tether.everySec,
+      slot: 'b',
+      busy: true,
+      start: (ctx, _i, boss, state, players) => (startTether(ctx, boss, state, players), true),
+    },
+  ],
+  tide: [
+    {
+      key: 'undertow',
+      firstSec: T.undertow.firstSec,
+      everySec: T.undertow.everySec,
+      slot: 'a',
+      busy: true,
+      start: (ctx, _i, boss, state) => (startUndertow(ctx, boss, state), true),
+    },
+    {
+      key: 'corruption',
+      firstSec: T.corruption.firstSec,
+      everySec: T.corruption.everySec,
+      slot: 'b',
+      busy: true,
+      start: (ctx, _i, boss, state, players) => (startCorruption(ctx, boss, state, players), true),
+    },
+  ],
+  brute: [
+    {
+      key: 'duel',
+      firstSec: T.duel.firstSec,
+      everySec: T.duel.everySec,
+      slot: 'a',
+      busy: true,
+      start: (ctx, inst, boss, state, players) => startDuel(ctx, inst, boss, state, players),
+    },
+    {
+      // Reserved for Durgan's undecided second mechanic: always declines.
+      key: 'bruteSecond',
+      firstSec: T.duel.firstSec,
+      everySec: T.duel.everySec,
+      slot: 'b',
+      busy: true,
+      start: (ctx, _i, boss, state) => startBruteSecond(ctx, boss, state),
+    },
+  ],
+};
+
+function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBossKitState {
+  const budget = boss.riftMechanicLimit ?? 0;
+  const timers: Record<string, number> = {};
+  for (const m of RIFT_KIT_MECHANICS[kit]) timers[m.key] = m.firstSec;
+  return {
+    boss: kit,
+    bossId: boss.id,
+    rank: riftRankForBaseLevel(inst.baseLevel),
+    budget,
+    combatSec: 0,
+    nextEffectId: 0,
+    timers,
+    spacing: 0,
+    busy: null,
+    effects: [],
+    furyStacks: 0,
+    mirrorHpAtStart: boss.hp,
+    mirrorCooldowns: new Map(),
+    duelForcedTargetId: null,
+    duelBossHeld: false,
+    dirty: true,
+    lastEmitTick: -1,
+  };
+}
+
+/** Is this rift boss running the new kit? Ranked rifts only (never a vault),
+ *  only the phase-1 kit bosses, and only with a rank budget stamped. */
+export function riftKitFor(inst: RiftInstance, boss: Entity): RiftKitBoss | null {
+  if (inst.vault) return null;
+  if (boss.riftMechanicLimit === undefined) return null;
+  return riftKitBossFor(boss.templateId);
+}
+
+function emitView(ctx: SimContext, inst: RiftInstance, view: RiftBossKitView | null): void {
+  for (const pid of [...inst.memberIds].sort((a, b) => a - b)) {
+    if (!ctx.players.has(pid)) continue;
+    ctx.emit({ type: 'riftBossKit', pid, view });
+  }
+}
+
+/** Tear the kit down: every aura, copy, duel and hold comes off. */
+export function clearRiftBossKit(ctx: SimContext, inst: RiftInstance): void {
+  const state = inst.riftBossKit;
+  if (!state) return;
+  const boss = ctx.entities.get(state.bossId);
+  clearArcane(ctx, boss, state);
+  clearStorm(ctx, boss, state);
+  clearTide(ctx, boss, state);
+  clearBrute(ctx, boss, state);
+  if (boss) {
+    boss.riftKitBoss = undefined;
+    boss.riftKitHold = undefined;
+    removeAuraById(ctx, boss, RIFT_KIT_AURA.softEnrage);
+  }
+  delete inst.riftBossKit;
+  emitView(ctx, inst, null);
+}
+
+function tickFury(ctx: SimContext, boss: Entity, state: RiftBossKitState): void {
+  if (!riftKitSlots(state.budget).enrage) return;
+  const stacks = softEnrageStacks(state.combatSec, T.softEnrage);
+  if (stacks === state.furyStacks) return;
+  state.furyStacks = stacks;
+  state.dirty = true;
+  removeAuraById(ctx, boss, RIFT_KIT_AURA.softEnrage);
+  ctx.applyAura(boss, {
+    id: RIFT_KIT_AURA.softEnrage,
+    name: RIFT_KIT_NAMES.softEnrage,
+    kind: 'internal_cd',
+    remaining: 3600,
+    duration: 3600,
+    permanent: true,
+    value: stacks,
+    stacks,
+    sourceId: boss.id,
+    school: 'arcane',
+  } as Parameters<SimContext['applyAura']>[1]);
+  if (stacks === 1) {
+    ctx.emit({
+      type: 'log',
+      text: 'The rift feeds its master. Rift Fury grows!',
+      color: '#ff5a5a',
+      entityId: boss.id,
+    });
+  }
+}
+
+function tickEffects(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+  players: readonly Entity[],
+): void {
+  if (state.boss === 'arcane') tickArcaneEffects(ctx, inst, boss, state, players);
+  else if (state.boss === 'storm') tickStormEffects(ctx, inst, boss, state, players);
+  else if (state.boss === 'tide') tickTideEffects(ctx, inst, boss, state, players);
+  else tickBruteEffects(ctx, inst, boss, state);
+}
+
+function tickClocks(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+  players: readonly Entity[],
+): void {
+  const slots = riftKitSlots(state.budget);
+  if (state.spacing > 0) state.spacing -= DT;
+  for (const m of RIFT_KIT_MECHANICS[state.boss]) {
+    if (!slots[m.slot]) continue;
+    if (state.timers[m.key] > 0) state.timers[m.key] -= DT;
+    if (state.timers[m.key] > 0) continue;
+    if (m.busy && (state.busy !== null || state.spacing > 0)) continue;
+    const every = riftKitCadence(m.everySec, state.budget);
+    // A mechanic that cannot run (too few players for a duel, the empty slot)
+    // waits out a full interval rather than retrying every tick.
+    m.start(ctx, inst, boss, state, players);
+    state.timers[m.key] = every;
+  }
+}
+
+export function tickRiftBossKits(ctx: SimContext): void {
+  for (const inst of ctx.riftInstances) {
+    if (inst.partyKey === null) continue;
+    const bossId = inst.bossId;
+    const boss = bossId !== null ? ctx.entities.get(bossId) : undefined;
+    const kit = boss ? riftKitFor(inst, boss) : null;
+    if (!boss || !kit || boss.dead || boss.hp <= 0) {
+      if (inst.riftBossKit) clearRiftBossKit(ctx, inst);
+      continue;
+    }
+    const engaged = boss.aiState === 'attack' || boss.aiState === 'chase' || !!boss.riftKitHold;
+    if (!engaged || !boss.inCombat) {
+      if (inst.riftBossKit) clearRiftBossKit(ctx, inst);
+      continue;
+    }
+    if (!inst.riftBossKit || inst.riftBossKit.bossId !== boss.id) {
+      inst.riftBossKit = createState(inst, boss, kit);
+      boss.riftKitBoss = true;
+    }
+    const state = inst.riftBossKit;
+    state.combatSec += DT;
+    const players = kitPlayers(ctx, inst);
+    tickEffects(ctx, inst, boss, state, players);
+    tickClocks(ctx, inst, boss, state, players);
+    tickFury(ctx, boss, state);
+    // Push the view when it changed: structure changes go out at once, the
+    // duel stamina ticks at most every other tick.
+    if (state.dirty && ctx.tickCount - state.lastEmitTick >= 2) {
+      state.dirty = false;
+      state.lastEmitTick = ctx.tickCount;
+      emitView(ctx, inst, riftBossKitView(inst, state));
+    }
+  }
+}
+
+/** The kit view for the floor a player stands on (offline IWorld read). */
+export function riftBossKitViewFor(inst: RiftInstance | null): RiftBossKitView | null {
+  if (!inst || !inst.riftBossKit) return null;
+  return riftBossKitView(inst, inst.riftBossKit);
+}

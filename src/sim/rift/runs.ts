@@ -12,6 +12,7 @@
 
 import { clearRiftRegion, resolveMovement, setRiftRegion } from '../colliders';
 import { delveChestItemsForTier } from '../content/delves/lockpick_tiers';
+import { riftBossAliasName } from '../content/rift/rift_boss_aliases';
 import { HOARD_MIN_LEVEL, HOARD_SUGGESTED_PLAYERS } from '../content/treasure_maps';
 import {
   DUNGEON_FLOOR_Y,
@@ -83,6 +84,7 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from './ranks';
+import { clearRiftBossKit, riftBossKitViewFor, tickRiftBossKits } from './rift_boss_kit';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
 import type { RiftInstance, RiftRoller } from './types';
@@ -356,6 +358,20 @@ export function detachFromRift(
   return { x: inst.returnPos.x, z: inst.returnPos.z, facing: inst.returnFacing ?? 0 };
 }
 
+/** The kit fight on the floor a player stands on (offline IWorld read). */
+export function riftBossKitViewForPlayer(ctx: SimContext, pid: number) {
+  const player = ctx.entities.get(pid);
+  const inst = player ? riftInstanceAtPos(ctx, player.pos) : null;
+  return riftBossKitViewFor(inst && inst.partyKey !== null ? inst : null);
+}
+
+/** The pending lethal death zones on the floor a player stands on. */
+export function riftBossDeathZonesForPlayer(ctx: SimContext, pid: number) {
+  const player = ctx.entities.get(pid);
+  const inst = player ? riftInstanceAtPos(ctx, player.pos) : null;
+  return inst && inst.partyKey !== null ? inst.bossDeathZones : [];
+}
+
 export function hoardBossCueViewsForPlayer(ctx: SimContext, pid: number) {
   const player = ctx.entities.get(pid);
   if (!player) return [];
@@ -402,6 +418,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   inst.orbId = null;
   inst.orbActive = false;
   delete inst.hoardBoss;
+  clearRiftBossKit(ctx, inst);
 
   // Every rank is stat-scaled: a spawn-time stat transform plus the per-entity
   // mechanic multipliers, mirroring instances/difficulty.ts. C takes the
@@ -423,6 +440,9 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
       ctx.groundPos(origin.x + spawn.x, origin.z + spawn.z),
     );
     if (spawn.name) mob.name = spawn.name;
+    // A ranked rift's boss wears his rift-only name; a vault keeps the old one
+    // (content/rift/rift_boss_aliases.ts). Display only: the id is unchanged.
+    if (spawn.boss && !inst.vault) mob.name = riftBossAliasName(mob.templateId) ?? mob.name;
     // Mechanic damage/heal numbers are read from the base MOBS table at fire
     // time, so the template transform cannot reach them; the per-entity
     // multipliers apply AFTER each rng draw (draw order identical across ranks).
@@ -610,6 +630,7 @@ function freeRiftFloorEntities(ctx: SimContext, inst: RiftInstance): void {
   inst.orbId = null;
   inst.orbActive = false;
   delete inst.hoardBoss;
+  clearRiftBossKit(ctx, inst);
   clearRiftBossDeathZones(ctx, inst);
 }
 
@@ -2091,6 +2112,7 @@ export function updateRiftInstances(ctx: SimContext): void {
   tickHoardLightningStrikes(ctx);
   tickHoardAddCasts(ctx);
   tickHoardGoblins(ctx);
+  tickRiftBossKits(ctx);
   if (ctx.tickCount % 20 !== 0) return; // once a second
   for (const inst of ctx.riftInstances) {
     if (inst.partyKey === null) continue;

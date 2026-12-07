@@ -5,6 +5,7 @@ import {
   RIFT_RARE_ITEM_IDS,
 } from '../src/sim/content/rift/items';
 import { RIFT_BOSS_IDS, RIFT_TRASH_IDS } from '../src/sim/content/rift/mobs';
+import { RIFT_KIT_RANK_KEYS, riftKitBossFor } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import { BUILTIN_WORLD, ITEMS, MOBS, riftInstanceOrigin } from '../src/sim/data';
 import { RIFT_MECHANIC_SPACING_SEC } from '../src/sim/mob/mechanic_spacing';
 import { RIFT_MECHANIC_WINDUP_SEC } from '../src/sim/mob/rift_escape_window';
@@ -164,6 +165,12 @@ describe('rift ranks: boss mechanic kits (content integrity)', () => {
       expect(kit, `${id} has a rankMechanics kit`).toBeDefined();
       expect(kit, id).toHaveLength(4);
       expect(new Set(kit).size, `${id} kit keys are distinct`).toBe(4);
+      // The ranked-rift kit bosses list the four kit slots instead
+      // (rift/rift_boss_kit/, pinned by tests/rift_boss_kit.test.ts).
+      if (riftKitBossFor(id)) {
+        expect([...(kit ?? [])], id).toEqual([...RIFT_KIT_RANK_KEYS]);
+        continue;
+      }
       for (const key of kit ?? []) {
         expect(DRIVER_KEYS.has(key), `${id} kit key ${key} has a gated driver`).toBe(true);
         expect(t[key], `${id} template carries ${key}`).toBeDefined();

@@ -333,6 +333,10 @@ export function updateMob(ctx: SimContext, mob: Entity): void {
 
   mob.combatTimer += DT;
 
+  // A ranked-rift kit holds this body still (a boss mid-mechanic, a Tholaris
+  // copy): the kit (rift/rift_boss_kit/) owns it until it lets go.
+  if (mob.riftKitHold) return;
+
   // The Coinsack Scurrier (rift/hoard_goblin.ts) never aggroes or swings: it
   // only runs, and its own tick owns the escape bar and the payout.
   if (isHoardGoblin(mob)) {

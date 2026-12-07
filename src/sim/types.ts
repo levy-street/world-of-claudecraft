@@ -8542,6 +8542,15 @@ export interface Entity extends ClientMirroredEntityFields {
   // list are live on THIS spawn (C=1, B=2, A=3, S=4; rift/ranks.ts). Undefined
   // (every non-rift mob, and rift trash) suppresses nothing.
   riftMechanicLimit?: number;
+  // Ranked-rift boss kits (rift/rift_boss_kit/). All server-local: never on a
+  // snapshot or in a save. riftKitBoss marks the boss while his kit runs;
+  // riftKitHold freezes a mob's AI (a boss mid-mechanic, a Tholaris copy);
+  // riftKitCopyOf marks a copy with the real boss's id; riftKitDuel marks a
+  // player locked in Durgan's ring with the instance id.
+  riftKitBoss?: boolean;
+  riftKitHold?: boolean;
+  riftKitCopyOf?: number;
+  riftKitDuel?: number;
   // Mechanic spacing: the minimum gap in seconds between two boss mechanic fires
   // on THIS spawn, so mechanics never land on top of each other
   // (mob/mechanic_spacing.ts), AND the switch that turns the instant AoEs into
@@ -11320,6 +11329,14 @@ export type SimEvent = { pid?: number } & (
       targetId?: number;
     }
   | { type: 'hoardBossCueClear'; pid: number }
+  // Ranked-rift boss kit (rift/rift_boss_kit/): the whole live view of the
+  // fight on the player's floor, or null when it ended. Personal (pid = each
+  // floor member) so delivery never depends on interest radius.
+  | {
+      type: 'riftBossKit';
+      pid: number;
+      view: import('./rift/rift_boss_kit/types').RiftBossKitView | null;
+    }
   // Trend nudge (Professions 2.0): a soft, at-most-once-per-window
   // reminder that an unattuned crafter's skills are leaning toward an adjacent
   // pair (professions/prof_nudges.ts). Personal (pid = the crafter) and
