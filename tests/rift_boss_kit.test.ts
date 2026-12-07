@@ -336,6 +336,25 @@ describe('rank S', () => {
   });
 });
 
+describe('/dev riftboss', () => {
+  it('drops the player on the boss floor of the named kit boss', () => {
+    const sim = new Sim({
+      seed: 7,
+      playerClass: 'warrior',
+      autoEquip: true,
+      devCommands: true,
+      world: WORLD,
+    });
+    sim.chat('/dev riftboss krellun A', sim.player.id);
+    const inst = active(sim);
+    expect(inst.floorIndex).toBe(inst.floorCount - 1);
+    expect(inst.baseLevel).toBe(RIFT_TIER_INFO.A.baseLevel);
+    const boss = sim.entities.get(inst.bossId as number) as Entity;
+    expect(boss.templateId).toBe('rift_boss_tide');
+    expect(boss.name).toBe('Krellun, the Depthmaw');
+  });
+});
+
 describe('determinism and the online mirror', () => {
   it('two sims on the same seed produce the same kit event stream', () => {
     const stream = () => {
