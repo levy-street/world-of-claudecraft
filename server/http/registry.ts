@@ -28,6 +28,7 @@ import { routes as appleAuthRoutes } from '../apple_auth';
 import { routes as authRoutes } from '../auth_routes';
 import { routes as battlegroundRoutes } from '../battleground';
 import { routes as characterRoutes } from '../characters';
+import { routes as chatTranslateRoutes } from '../chat_translate';
 import { routes as claudiumRoutes } from '../claudium';
 import { routes as dailyRewardRoutes } from '../daily_rewards';
 import { routes as deedsRoutes } from '../deeds';
@@ -51,7 +52,6 @@ import { routes as userAssetsRoutes } from '../user_assets_routes';
 import { routes as walletRoutes } from '../wallet';
 import { routes as wocMarketRoutes } from '../woc_market_routes';
 import { routes as worldQuestLeaderboardRoutes } from '../world_quest_leaderboard';
-import { routes as chatTranslateRoutes } from '../chat_translate';
 // new:endpoint imports appear above this line (npm run new:endpoint)
 import { type CompiledPattern, compilePattern } from './path_pattern';
 import { createRouter, type MatchResult } from './router';

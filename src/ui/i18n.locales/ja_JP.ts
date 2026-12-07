@@ -25678,7 +25678,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '日が昇った。柱に戻って、また見張りだ。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.chatTranslate.show': 'チャットに翻訳ボタンを表示',
-  'hudChrome.chatTranslate.note': '他のプレイヤーのメッセージに小さなボタンを追加します。押すとメッセージがインターフェースの言語に翻訳されます。翻訳はAIサービスによるもので、誤りがある場合があります。',
+  'hudChrome.chatTranslate.note':
+    '他のプレイヤーのメッセージに小さなボタンを追加します。押すとメッセージがインターフェースの言語に翻訳されます。翻訳はAIサービスによるもので、誤りがある場合があります。',
   'hudChrome.chatTranslate.buttonTitle': 'このメッセージを翻訳',
   'hudChrome.chatTranslate.from': '{language}から翻訳',
   'hudChrome.chatTranslate.translated': '翻訳済み',

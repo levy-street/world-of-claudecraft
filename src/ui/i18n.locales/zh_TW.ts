@@ -24370,7 +24370,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '太陽出來了。回到木樁上，繼續看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.chatTranslate.show': '在聊天中顯示翻譯按鈕',
-  'hudChrome.chatTranslate.note': '在其他玩家的訊息旁加入一個小按鈕。點擊即可將訊息翻譯成你的介面語言。翻譯由 AI 服務完成，可能有誤。',
+  'hudChrome.chatTranslate.note':
+    '在其他玩家的訊息旁加入一個小按鈕。點擊即可將訊息翻譯成你的介面語言。翻譯由 AI 服務完成，可能有誤。',
   'hudChrome.chatTranslate.buttonTitle': '翻譯這則訊息',
   'hudChrome.chatTranslate.from': '譯自{language}',
   'hudChrome.chatTranslate.translated': '已翻譯',

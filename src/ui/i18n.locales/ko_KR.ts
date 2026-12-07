@@ -25678,7 +25678,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
   'hudChrome.chatTranslate.show': '채팅에 번역 버튼 표시',
-  'hudChrome.chatTranslate.note': '다른 플레이어의 메시지에 작은 버튼을 추가합니다. 누르면 메시지가 인터페이스 언어로 번역됩니다. 번역은 AI 서비스가 하며 틀릴 수 있습니다.',
+  'hudChrome.chatTranslate.note':
+    '다른 플레이어의 메시지에 작은 버튼을 추가합니다. 누르면 메시지가 인터페이스 언어로 번역됩니다. 번역은 AI 서비스가 하며 틀릴 수 있습니다.',
   'hudChrome.chatTranslate.buttonTitle': '이 메시지 번역',
   'hudChrome.chatTranslate.from': '{language}에서 번역됨',
   'hudChrome.chatTranslate.translated': '번역됨',

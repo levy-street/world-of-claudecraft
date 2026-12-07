@@ -24351,7 +24351,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '太阳出来了。回到木桩上，继续看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.chatTranslate.show': '在聊天中显示翻译按钮',
-  'hudChrome.chatTranslate.note': '在其他玩家的消息旁添加一个小按钮。点击即可将消息翻译成你的界面语言。翻译由 AI 服务完成，可能有误。',
+  'hudChrome.chatTranslate.note':
+    '在其他玩家的消息旁添加一个小按钮。点击即可将消息翻译成你的界面语言。翻译由 AI 服务完成，可能有误。',
   'hudChrome.chatTranslate.buttonTitle': '翻译这条消息',
   'hudChrome.chatTranslate.from': '译自{language}',
   'hudChrome.chatTranslate.translated': '已翻译',
