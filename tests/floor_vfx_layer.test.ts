@@ -360,6 +360,14 @@ const FLOOR_VFX_LAYERED_MODULES: readonly FloorVfxModule[] = [
   { file: 'src/render/varkhul_encounter.ts', layer: 'encounter', strict: true },
   { file: 'src/render/varkhul_frontal_visual.ts', layer: 'encounter', strict: true },
   { file: 'src/render/rift_death_zone.ts', layer: 'encounter', strict: true },
+  // The ranked-rift boss kits (Tholaris, Ixavor, Krellun, Durgan): every
+  // telegraph, beam, ring and burst rides the encounter band.
+  { file: 'src/render/rift_boss_kit_fx.ts', layer: 'encounter', strict: true },
+  { file: 'src/render/rift_kit_fx_kit.ts', layer: 'encounter', strict: true },
+  { file: 'src/render/rift_kit_void_fx.ts', layer: 'encounter', strict: true },
+  { file: 'src/render/rift_kit_storm_fx.ts', layer: 'encounter', strict: true },
+  { file: 'src/render/rift_kit_tide_fx.ts', layer: 'encounter', strict: true },
+  { file: 'src/render/rift_kit_duel_fx.ts', layer: 'encounter', strict: true },
   // Buried Hoard boss mechanics (the 2026-09-28 release/v0.44.0 merge into
   // feature/buried-hoards): the floor telegraphs, their standing pieces and the
   // cosmetic dressing and spell effects drawn over them, all on the encounter

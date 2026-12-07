@@ -28,6 +28,7 @@
 import * as THREE from 'three';
 import { ABILITIES } from '../sim/data';
 import { NYTHRAXIS_GRAVE_ERUPTION_CAST_ID } from '../sim/nythraxis_grave_eruption';
+import type { RiftBossKitView } from '../sim/rift/rift_boss_kit/types';
 import type { SimEvent } from '../sim/types';
 import type { HoardBossCueView } from '../world_api/dungeons';
 import { type FloorVfxLayer, floorVfxRenderOrder } from './floor_vfx_layer';
@@ -48,6 +49,13 @@ import {
   nythraxisGraveEruptionPalette,
 } from './nythraxis_hazard_palette_core';
 import { isNythraxisBindingSigil, NYTHRAXIS_SIGIL_PALETTE } from './nythraxis_sigil_core';
+import {
+  createRiftKitShardRowPool,
+  isRiftVoidShard,
+  RIFT_VOID_SHARD_CAST_ID,
+  RIFT_VOID_SHARD_SCHOOL,
+  riftKitShardWarningsInto,
+} from './rift_boss_kit_fx_core';
 import { thatchgrinRuneColor } from './scarecrow_fx_core';
 import { SCHOOL_COLORS } from './vfx';
 
@@ -104,6 +112,35 @@ const METEOR_FIRE_TELEGRAPH_PALETTE: MeteorTelegraphPalette = {
   mote: 0xff3820,
   shard: 0xff2a12,
 };
+
+/** The ranked-rift void shard (Tholaris): the same raid meteor in void
+ *  purple, with no fire disc. */
+const METEOR_VOID_TELEGRAPH_PALETTE: MeteorTelegraphPalette = {
+  footprint: 0x14062a,
+  boundary: 0xa04dff,
+  countdown: 0xb463ff,
+  vein: 0x8a3cff,
+  mote: 0xd8a8ff,
+  shard: 0x9a4dff,
+};
+
+/** The falling body's glow colours per flavour (fire, void). */
+const METEOR_BODY_COLORS = {
+  fire: {
+    magma: 0xff5a0a,
+    corona: SCHOOL_COLORS.fire,
+    trailOuter: 0xd63708,
+    trailInner: 0xff7a12,
+    ember: 0xffb33c,
+  },
+  void: {
+    magma: 0xa64dff,
+    corona: 0x7a2cff,
+    trailOuter: 0x4a1a9a,
+    trailInner: 0xc58bff,
+    ember: 0xe2c2ff,
+  },
+} as const;
 
 const EMPTY_WARNINGS: readonly MeteorWarningState[] = [];
 const EMPTY_GRAVE_SHARD_GROUND_YS = new Float64Array(0);
@@ -259,6 +296,8 @@ interface MeteorFx {
   /** Pool-kind suffix of the telegraph materials (`''` fire, `:grave`), so
    *  acquire and release can never drift apart across the two palettes. */
   telegraphKindSuffix: string;
+  /** Pool-kind suffix of the falling body's glow materials (`''` fire, `:void`). */
+  bodyKindSuffix: string;
 }
 
 /** One authoritative warning-row source plus the cue identity its rows carry
@@ -347,7 +386,10 @@ export class MageGroundFx {
     { rows: [] },
     { rows: [], ability: NYTHRAXIS_GRAVE_ERUPTION_CAST_ID, school: 'shadow' },
     { rows: [], ability: 'Hoard Sweep', school: 'fire' },
+    { rows: [], ability: RIFT_VOID_SHARD_CAST_ID, school: RIFT_VOID_SHARD_SCHOOL },
   ];
+  /** Reused rows for the ranked-rift void shards (allocation-free per frame). */
+  private readonly riftShardRows = createRiftKitShardRowPool();
 
   constructor(
     scene: THREE.Scene,
@@ -402,8 +444,11 @@ export class MageGroundFx {
     // shared with every fire meteor) but never shows it: nothing falls from the
     // sky, the ground itself is the threat.
     const grave = isNythraxisGraveEruption(opts.ability);
-    const fire = new THREE.Color(SCHOOL_COLORS.fire);
-    const magma = new THREE.Color(0xff5a0a);
+    const voidShard = isRiftVoidShard(opts.ability);
+    const bodyColors = voidShard ? METEOR_BODY_COLORS.void : METEOR_BODY_COLORS.fire;
+    const bodyKindSuffix = voidShard ? ':void' : '';
+    const fire = new THREE.Color(bodyColors.corona);
+    const magma = new THREE.Color(bodyColors.magma);
     const root = new THREE.Group();
     root.name = 'mage-meteor-fx';
     root.userData.persistentMeteorId = opts.persistentId;
@@ -422,7 +467,7 @@ export class MageGroundFx {
     body.add(rock);
 
     const magmaMat = this.acquireMaterial(
-      'meteor-magma',
+      `meteor-magma${bodyKindSuffix}`,
       0.98,
       () =>
         new THREE.MeshBasicMaterial({
@@ -443,7 +488,7 @@ export class MageGroundFx {
     body.add(cracks);
 
     const coronaMat = this.acquireMaterial(
-      'meteor-corona',
+      `meteor-corona${bodyKindSuffix}`,
       0.16,
       () =>
         new THREE.MeshBasicMaterial({
@@ -465,11 +510,11 @@ export class MageGroundFx {
     trail.name = 'mage-meteor-trail';
     trail.visible = !grave && warningLead === 0;
     const trailOuterMat = this.acquireMaterial(
-      'meteor-trail-outer',
+      `meteor-trail-outer${bodyKindSuffix}`,
       0.48,
       () =>
         new THREE.MeshBasicMaterial({
-          color: 0xd63708,
+          color: bodyColors.trailOuter,
           transparent: true,
           opacity: 0.48,
           blending: THREE.NormalBlending,
@@ -478,11 +523,11 @@ export class MageGroundFx {
         }),
     );
     const trailInnerMat = this.acquireMaterial(
-      'meteor-trail-inner',
+      `meteor-trail-inner${bodyKindSuffix}`,
       0.3,
       () =>
         new THREE.MeshBasicMaterial({
-          color: 0xff7a12,
+          color: bodyColors.trailInner,
           transparent: true,
           opacity: 0.3,
           blending: THREE.AdditiveBlending,
@@ -514,11 +559,11 @@ export class MageGroundFx {
     const emberGeo = new THREE.BufferGeometry();
     emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
     const emberMat = this.acquireMaterial(
-      'meteor-ember',
+      `meteor-ember${bodyKindSuffix}`,
       0.9,
       () =>
         new THREE.PointsMaterial({
-          color: 0xffb33c,
+          color: bodyColors.ember,
           size: 0.18,
           transparent: true,
           opacity: 0.9,
@@ -539,21 +584,27 @@ export class MageGroundFx {
 
     const telegraphKindSuffix = grave
       ? `:grave${hazardPaletteMaterialSuffix(this.hazardPaletteMode)}`
-      : '';
+      : voidShard
+        ? ':void'
+        : '';
     const warning = this.buildMeteorTelegraph(
       opts,
       geometry.flame,
       initialElapsed / duration,
-      grave ? nythraxisGraveEruptionPalette(this.hazardPaletteMode) : METEOR_FIRE_TELEGRAPH_PALETTE,
+      grave
+        ? nythraxisGraveEruptionPalette(this.hazardPaletteMode)
+        : voidShard
+          ? METEOR_VOID_TELEGRAPH_PALETTE
+          : METEOR_FIRE_TELEGRAPH_PALETTE,
       telegraphKindSuffix,
-      grave,
+      grave || voidShard,
     );
     warning.group.visible = opts.showTelegraph !== false;
     // A fire boss's authored warning hands its ground detail to the contributor
     // fire disc below. The grave flavour keeps the module's own footprint,
     // cracks and rising motes (recoloured) and no fire disc at all; its rim
     // flames stay hidden through the warning and come back as the shard burst.
-    const contributorOwnsGroundDetail = opts.persistentId !== undefined && !grave;
+    const contributorOwnsGroundDetail = opts.persistentId !== undefined && !grave && !voidShard;
     if (contributorOwnsGroundDetail) {
       warning.group.getObjectByName('mage-meteor-telegraph-footprint')!.visible = false;
       warning.group.getObjectByName('mage-meteor-telegraph-veins')!.visible = false;
@@ -623,6 +674,7 @@ export class MageGroundFx {
         : EMPTY_GRAVE_SHARD_GROUND_YS,
       graveShardsFullyRisen: false,
       telegraphKindSuffix,
+      bodyKindSuffix,
     });
   }
 
@@ -653,6 +705,7 @@ export class MageGroundFx {
     activeVarkhulForgestormWarnings: readonly MeteorWarningState[];
     activeNythraxisGraveEruptions?: readonly MeteorWarningState[];
     hoardBossCues?: () => readonly HoardBossCueView[];
+    riftBossKit?: () => RiftBossKitView | null;
   }): void {
     const sources = this.worldWarningSources;
     sources[0].rows = world.activeIgnivarMeteors;
@@ -660,6 +713,7 @@ export class MageGroundFx {
     sources[2].rows = world.activeVarkhulForgestormWarnings;
     sources[3].rows = world.activeNythraxisGraveEruptions ?? EMPTY_WARNINGS;
     sources[4].rows = hoardSweepMeteorWarnings(world.hoardBossCues?.() ?? []);
+    sources[5].rows = riftKitShardWarningsInto(this.riftShardRows, world.riftBossKit?.() ?? null);
     this.syncMeteorWarningSources(sources);
   }
 
@@ -809,11 +863,11 @@ export class MageGroundFx {
     meteor.ignivarFireAoe?.dispose();
     this.scene.remove(meteor.root);
     this.releaseMaterial('meteor-rock', meteor.rockMat);
-    this.releaseMaterial('meteor-magma', meteor.magmaMat);
-    this.releaseMaterial('meteor-corona', meteor.coronaMat);
-    this.releaseMaterial('meteor-trail-outer', meteor.trailOuterMat);
-    this.releaseMaterial('meteor-trail-inner', meteor.trailInnerMat);
-    this.releaseMaterial('meteor-ember', meteor.emberMat);
+    this.releaseMaterial(`meteor-magma${meteor.bodyKindSuffix}`, meteor.magmaMat);
+    this.releaseMaterial(`meteor-corona${meteor.bodyKindSuffix}`, meteor.coronaMat);
+    this.releaseMaterial(`meteor-trail-outer${meteor.bodyKindSuffix}`, meteor.trailOuterMat);
+    this.releaseMaterial(`meteor-trail-inner${meteor.bodyKindSuffix}`, meteor.trailInnerMat);
+    this.releaseMaterial(`meteor-ember${meteor.bodyKindSuffix}`, meteor.emberMat);
     const suffix = meteor.telegraphKindSuffix;
     this.releaseMaterial(`meteor-footprint${suffix}`, meteor.footprintMat);
     this.releaseMaterial(`meteor-boundary${suffix}`, meteor.boundaryMat);
