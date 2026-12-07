@@ -239,6 +239,22 @@ describe('Krellun', () => {
     expect(eff === undefined || (eff.kind === 'corruption' && eff.phase === 'purified')).toBe(true);
   });
 
+  it('a corrupted player who leaves the floor is not ruptured', () => {
+    const { sim, inst } = bossFloor('rift_boss_tide', 'B', { gm: false });
+    const corrupted = () => sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption);
+    for (let i = 0; i < 60 * 20 && !corrupted(); i++) {
+      sim.player.hp = sim.player.maxHp;
+      sim.tick();
+    }
+    expect(corrupted()).toBe(true);
+    // Keep the boss engaged on a second member while the victim walks out.
+    sim.player.pos = { x: sim.player.pos.x + 5000, y: sim.player.pos.y, z: sim.player.pos.z };
+    for (let i = 0; i < 2 * 20; i++) sim.tick();
+    expect(corrupted()).toBe(false);
+    expect(sim.player.dead).toBe(false);
+    expect(inst.riftBossKit?.effects.some((e) => e.kind === 'corruption') ?? false).toBe(false);
+  });
+
   it('rank B: an unpurified corruption ruptures and kills', () => {
     const { sim } = bossFloor('rift_boss_tide', 'B', { gm: false });
     const corrupted = () => sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption);
@@ -312,6 +328,29 @@ describe('Durgan', () => {
     expect(after?.kind === 'duel' && after.winnerId).toBe(winner.id);
     expect(winner.auras.some((a) => a.id === RIFT_KIT_AURA.champion)).toBe(true);
     expect(loser.auras.some((a) => a.id === RIFT_KIT_AURA.champion)).toBe(false);
+  });
+
+  it('a duelist who leaves the floor ends the bout; the ring never pulls them back', () => {
+    const { sim, inst, partner } = bossFloor('rift_boss_brute', 'B', { partner: true });
+    const p = partner as Entity;
+    let duel = false;
+    for (let i = 0; i < 40 * 20 && !duel; i++) {
+      sim.tick();
+      duel = !!inst.riftBossKit?.effects.some((e) => e.kind === 'duel');
+    }
+    expect(duel).toBe(true);
+    run(sim, RIFT_KIT_TUNING.duel.countdownSec + 1);
+    // Teleport the partner far outside the rift region (a hearth, say).
+    p.pos = { x: p.pos.x + 5000, y: p.pos.y, z: p.pos.z + 5000 };
+    const away = { ...p.pos };
+    run(sim, 1);
+    expect(p.pos.x).toBe(away.x);
+    expect(p.pos.z).toBe(away.z);
+    expect(inst.riftBossKit?.effects.some((e) => e.kind === 'duel')).toBe(false);
+    expect(p.riftKitDuel).toBeUndefined();
+    expect(sim.player.riftKitDuel).toBeUndefined();
+    const left = sim.duels.get(sim.player.id);
+    expect(left === undefined || left.endedTick !== undefined).toBe(true);
   });
 
   it('solo: no duel is ever started (it needs two players)', () => {
