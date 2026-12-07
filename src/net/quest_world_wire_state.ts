@@ -12,10 +12,11 @@ import type {
 } from '../sim/types';
 import type { ActivityChoice } from '../sim/world_quest_activity';
 import type { NearbyWorldQuestTrace } from '../sim/world_quest_trace_public';
-import type { DungeonRunView, HoardBossCueView } from '../world_api/dungeons';
+import type { DungeonRunView, HoardBossCueView, RiftBossKitView } from '../world_api/dungeons';
 import { nextDungeonRun } from './dungeon_run_wire';
 import { HoardBossCueMirror } from './hoard_boss_cue_mirror';
 import { applyQuestSelfWire } from './quest_snapshot_wire';
+import { RiftBossKitMirror } from './rift_boss_kit_mirror';
 import { decodeVehicleSession } from './vehicle_session_wire';
 import { decodeActiveWorldBossIds } from './world_boss_snapshot_wire';
 import { fetchWorldQuestLeaderboard } from './world_quest_leaderboard_wire';
@@ -74,6 +75,8 @@ export class QuestWorldWireState {
   /** Client clock mirror of the authoritative Buried Hoard boss telegraphs;
    *  the host feeds it every routed event (ClientWorld's event loop). */
   protected readonly hoardBossCueMirror = new HoardBossCueMirror(() => performance.now());
+  /** Client clock mirror of the ranked-rift boss kit fight (riftBossKit events). */
+  protected readonly riftBossKitMirror = new RiftBossKitMirror(() => performance.now());
   private activeWorldBossIds = new Set<string>();
   private questWorldTransport: ((command: QuestWorldCommand) => void) | null = null;
   /** A release was already requested for the undecodable session on the wire. */
@@ -95,6 +98,10 @@ export class QuestWorldWireState {
 
   hoardBossCues(): HoardBossCueView[] {
     return this.hoardBossCueMirror?.views() ?? [];
+  }
+
+  riftBossKit(): RiftBossKitView | null {
+    return this.riftBossKitMirror?.current() ?? null;
   }
 
   worldQuestLeaderboard(board: string, page = 0, pageSize?: number, viewer?: string) {

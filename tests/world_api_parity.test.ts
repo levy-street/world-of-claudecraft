@@ -523,6 +523,7 @@ export const IWORLD_MEMBERS = [
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
   { name: 'riftBossDeathZones', kind: 'method' }, // live lethal zones on the boss floor
+  { name: 'riftBossKit', kind: 'method' }, // live ranked-rift boss kit fight
   { name: 'hoardBossCues', kind: 'method' }, // live Buried Hoard boss telegraphs
   { name: 'riftEventMsRemaining', kind: 'method' }, // ms until the rift event stops admitting parties
   { name: 'dungeonDifficulty', kind: 'method' }, // read-returning
@@ -1031,9 +1032,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // The ranked-rift boss kit view riftBossKit (method) adds one: 472/140/332.
+    expect(IWORLD_MEMBERS.length).toBe(472);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(332);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1402,6 +1404,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'ridingTrained',
       'ridingTrainingTier',
       'riftBossDeathZones',
+      'riftBossKit',
       'riftCollisionToken',
       'riftEventMsRemaining',
       'riftFloor',
@@ -1913,6 +1916,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'ridingTrained',
       'ridingTrainingTier',
       'riftBossDeathZones',
+      'riftBossKit',
       'riftEventMsRemaining',
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
@@ -2515,6 +2519,7 @@ const FACET_DUNGEONS = [
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',
+  'riftBossKit',
   'hoardBossCues',
   'riftEventMsRemaining',
   'dungeonDifficulty',
@@ -2887,8 +2892,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

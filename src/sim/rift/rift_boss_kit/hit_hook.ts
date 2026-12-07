@@ -1,0 +1,99 @@
+// The one damage-pipeline hook the ranked-rift kits need
+// (combat/damage.ts dealDamage, beside the other early ward/immunity rules).
+// Before any mitigation it can: swallow a hit on a Tholaris copy (and lash
+// the attacker), bounce a direct spell off his Void Mirror, move a duel hit
+// onto duel stamina, keep duelists off the boss, and scale hits by Rift Fury
+// (boss melee) or Champion's Fury (the duel winner on the boss).
+//
+// Returns the amount to continue with; null means "consumed, land nothing".
+// Cheap for every other hit: four field reads and out.
+
+import { RIFT_KIT_AURA, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
+import type { SimContext } from '../../sim_context';
+import type { Entity } from '../../types';
+import type { RiftInstance } from '../types';
+import { copyBacklash, reflectActive, reflectSpell } from './arcane';
+import { duelAbsorbHit } from './brute';
+import type { RiftBossKitState } from './types';
+
+function kitFor(
+  ctx: SimContext,
+  bossId: number,
+): { inst: RiftInstance; state: RiftBossKitState } | null {
+  for (const inst of ctx.riftInstances) {
+    const state = inst.riftBossKit;
+    if (state && state.bossId === bossId) return { inst, state };
+  }
+  return null;
+}
+
+function kitForInstance(ctx: SimContext, instanceId: number): RiftBossKitState | null {
+  for (const inst of ctx.riftInstances) {
+    if (inst.instanceId === instanceId) return inst.riftBossKit ?? null;
+  }
+  return null;
+}
+
+export function riftKitHitHook(
+  ctx: SimContext,
+  source: Entity | null,
+  target: Entity,
+  amount: number,
+  school: string,
+  direct: boolean,
+  ability: string | null,
+): number | null {
+  if (
+    target.riftKitCopyOf === undefined &&
+    !target.riftKitBoss &&
+    target.riftKitDuel === undefined &&
+    !source?.riftKitBoss &&
+    source?.riftKitDuel === undefined
+  )
+    return amount;
+  // A miss/dodge (amount 0) is only an event: let it through untouched.
+  if (amount <= 0) return amount;
+  const attacker = source ? (ctx.pvpController(source) ?? source) : null;
+
+  // A Tholaris copy takes nothing; the attacker pays.
+  if (target.riftKitCopyOf !== undefined) {
+    const kit = kitFor(ctx, target.riftKitCopyOf);
+    const boss = ctx.entities.get(target.riftKitCopyOf);
+    if (kit && boss && attacker && attacker.kind === 'player') {
+      copyBacklash(ctx, boss, kit.state, attacker);
+    }
+    return null;
+  }
+
+  // Duelists: hits between them land on stamina; nothing else they do lands
+  // on the boss while the bout runs.
+  if (attacker?.riftKitDuel !== undefined) {
+    const state = kitForInstance(ctx, attacker.riftKitDuel);
+    if (state && target.kind === 'player' && duelAbsorbHit(state, attacker.id, target.id, amount))
+      return null;
+    if (target.riftKitBoss) return null;
+  }
+
+  if (target.riftKitBoss && attacker) {
+    const kit = kitFor(ctx, target.id);
+    if (kit) {
+      // Void Mirror: a direct spell comes straight back.
+      if (direct && school !== 'physical' && reflectActive(kit.state)) {
+        reflectSpell(ctx, target, kit.state, source ?? attacker, amount, school);
+        return null;
+      }
+      if (attacker.auras.some((a) => a.id === RIFT_KIT_AURA.champion)) {
+        return amount * RIFT_KIT_TUNING.duel.championDamageMult;
+      }
+    }
+  }
+
+  // S rank Rift Fury: his own swings grow (kit hits already carry it).
+  if (source?.riftKitBoss && ability === null) {
+    const kit = kitFor(ctx, source.id);
+    if (kit && kit.state.furyStacks > 0 && target.kind === 'player') {
+      return amount * (1 + kit.state.furyStacks * RIFT_KIT_TUNING.softEnrage.dmgPerStack);
+    }
+  }
+  return amount;
+}
