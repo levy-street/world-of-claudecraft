@@ -382,7 +382,7 @@ CI-enforced:
   to be DRAWN streams on first sight.** A player is the entity a player reacts to
   most, so its body, nameplate and click target exist the frame it enters range
   (the fairness rule: enemy positions are actionable), on every device and link.
-  Three tiers, the file sets in the pure `characters/woc_entry_core.ts` and
+  The tiers, the file sets in the pure `characters/woc_entry_core.ts` and
   `characters/woc_crowd_prefetch_core.ts`:
   - **Entry-critical, awaited.** Both body fits' base and animation library and
     both head cores: the minimum to draw ANY player. One task in the deferred lane
@@ -390,6 +390,14 @@ CI-enforced:
     it starts at Play, never on the launcher, and `assetsReady()` waits for it
     before the Renderer exists. A file of it that cannot be fetched fails the
     entry, loudly, like any critical asset.
+  - **Asked for at Play, never awaited.** The default race's own two bodies
+    (`characters/assets.ts` `prefetchWocEntryRaceBodies`): every NPC and most
+    players stand on one. On every profile, a constrained one included: the
+    first frame's own characters ask for these files as demands, so nothing
+    here is speculative. Background work in the same lane, so they travel
+    while the entry holds for the boot set, and `woc_entry_prepare.ts` prepares
+    the ones in hand under the curtain. A body that is still on the wire at
+    first paint draws its stand-in (the shared body) like any on-demand file.
   - **Prefetched right after first paint, never awaited.** The rest of the crowd
     set: every hairstyle and facial hair file, every armor set of both fits at
     the tier OTHER characters draw, every under-armor atlas
@@ -919,9 +927,427 @@ GPU work signs. Each rule names its seam and its guard.
   inserts a material ink block into `opaque_fragment` instead: a rim on the geometric
   normal gated on curvature per yard and on distance, plus the saturation. It reads
   weakly on hard-edged low-poly models, which is why Low takes the grade instead. No flag means the stock chunks byte
-  for byte and no ink define. Guards: `tests/cel_shading_core.test.ts`,
+  for byte and no ink define. THE INK STAYS OFF WHAT IS NOT THERE (2026-11-24, from the
+  zone audit's lowest still: thin dark polygon lines hanging in the sky over the
+  Eldershine's square). A structure that ghosts between the lens and the player keeps
+  writing depth (`occluder_fade.ts`; a set piece's veil depends on it), and the ink reads
+  depth, so a wall a fifth visible was outlined along every edge at full strength. Three
+  rules, each on its own tests: (1) THE GHOST INK MARK: a faded structure writes ZERO into
+  the colour target's alpha (a custom blend on the blended arm, one line at the end of the
+  fragment stage on both dithered arms, `occluder_dither_fade.ts` `ghostInkMarkGlsl`), and
+  the ink multiplies by that alpha read from the same target its depth comes from
+  (`tCelMask`; `?inkmask=off` is the before arm). Turning the ghost's depth write off
+  instead was tried and reverted the same day: without depth a building's own floors and
+  walls stack into panes of stripes, which is the fault the veil exists to prevent.
+  (2) Nothing within `CEL_INK_LENS_CLEAR` to `_LENS_FULL` yards of the lens is inked at
+  all. (3) A building the LENS ITSELF is inside rests at `OCCLUDER_FADE_INSIDE_ALPHA`
+  (0.06), not a fifth (`occluderFadeFloor`; the town plan's `lensInside`,
+  `fenbridge_town_visibility_core.ts`, and `props.ts` for placed structures): every wall
+  and floor of it is in the way at once, and a fifth of each covered the picture. Guards:
+  `tests/cel_shading_core.test.ts`,
+  `tests/occluder_fade.test.ts`,
   `tests/post_output_grade.test.ts` and the real-WebGL
   `tests/browser/cel_shading.browser.test.ts`.
+- **Zone air and the layered haze: a zone row is the DETAIL range, and one fog lies over
+  everything past it.** Every preset above Low draws the far layer (the coarse far terrain
+  and the baked tree and building sprites) and hazes it: grass, props, people, real trees
+  and buildings stop at the zone row's `far` (`layeredDetailFar`, scaled per far-layer
+  rung by `DETAIL_RANGE_SCALE`, capped at `DETAIL_RANGE_CEILING`), and the scene fog runs
+  from the row's `near` to `HAZE_REACH` (2.1) times that detail range, so the land a zone
+  away stands as graded silhouettes instead of either vanishing at the detail line or
+  standing crisp to the rim. There is no un-hazed far view any more: the old vista parked
+  its fog a kilometre out, and far trees and buildings showed at full contrast (the
+  owner, 2026-11-23). Since 2026-11-24 every preset runs ONE rung of it, the
+  fog has a knee at the detail line and Low draws the far land too: see "One draw
+  distance" below, which supersedes the rung and dial details in this entry.
+  `Renderer.viewFar()` is the smaller of the far envelope and the fog far, the shadow box
+  follows the DETAIL range on the layered arm (`applyShadowShed`, which must not call
+  `vistaLive()`: the constructor runs it before the far terrain exists), and the dome's
+  neighbour-zone tint (`biome_haze_field`, the sky consumer in `sky.ts`) is scaled by
+  `1 - uAirClose` so a closed zone's sky is its own haze. `zone_air_core.ts`
+  owns it: `ZONE_AIR` is each main-map zone's detail range, haze tint and sky closure,
+  applied OVER whatever look the zone wears (`zoneAirFog`, called from the palette lab's
+  `writeRows`), and `blendedAtmosphere` cross-fades the rows over a border so the air
+  changes across the walk (`Renderer.outdoorFogPreset`). The sky closure (`sky`, 0 to 1)
+  rides the same rows to the dome's `uAirClose` (`SkyView.setAirClose`): it lifts the
+  horizon haze band (to about 37 degrees at 1) and grades the dome above it toward the
+  haze's HUE while keeping the dome's own light, so land, air and sky read as one
+  atmosphere (about 0.25 over the open realms, 0.7 and up over the murky ones). It is a
+  band and a tint, never a lid: the day blue, the sunset, the stars and the moon must
+  always show, because the sky is the clock. On top of the band the dome carries a haze
+  glow (`sky.ts`, both dome shaders): a wide warm lobe toward the sun that sinks to the
+  horizon with it, and a soft cool halo round the moon after dark
+  (`SkyView.setMoonGlow`), both stronger where the air is thicker, mixes toward capped
+  targets so they cannot clip. The ranges are the
+  owner's call against reference captures and the running game (open realms close at
+  210 to 270 yards, murky ones at 130 to 190, haze from about 40): a table sized to
+  keep still frames clear read as no draw distance at all. Any stored
+  Advanced View Distance moves to the layered default once (`game/view_defaults_core.ts`
+  `movedViewDistance`, marker `layeredHazeDefaultApplied`, read in `gfx.ts`). The detail
+  range drives terrain, prop and foliage culling, so a row is also a draw budget: do not
+  widen one without measuring. With the
+  lab off (`?palette=off`) the same job falls to the `BIOME_FOG` table. Guard:
+  `tests/zone_air_core.test.ts`.
+- **The height haze: the haze thins with height, so high land stands out of it.**
+  `height_haze_core.ts` owns the law and `height_haze.ts` the one live value. The zone's
+  fog is thickest on the player's ground and falls off exponentially above it (scale
+  height `HAZE_SCALE_HEIGHT`, sized to this world, whose hills stand 20 to 30 yards over
+  the lowland and whose one mountain 80): a vertex's fog depth is multiplied by the mean
+  density along the climb to it, never below `HAZE_THIN_FLOOR`, so a ridge or a peak
+  shows as a graded silhouette past the distance where the ground has gone solid. The
+  same law runs downward past `HAZE_FREE_DROP` (to `HAZE_THICK_CEILING`), so from a
+  height the valley floor and the sea sink into mist. Nothing between the free drop and
+  `HAZE_FREE_RISE` changes: the town, the treeline and the far shore keep the air their
+  zone row gives them. It is measured from the PLAYER's ground (eased), not the sea, so
+  a plateau has the same draw distance as a beach. Mechanics: a module-scope patch of
+  three's `fog_vertex` and `fog_pars_vertex` chunks (installed by the side-effect import
+  in `gfx.ts`, like the NaN guard) reads one shared `vec4`, `wocHazeLift`, whose value is
+  a `Float32Array` on purpose: three's uniform clone hands a typed array on by reference,
+  so every fogged program reads the same buffer and `advanceHeightHaze` writes it once a
+  frame. It is live ONLY on the layered arm outdoors (`Renderer.updateAmbience`); under
+  a fog wall (the Low preset, the dial's Low rung, a dungeon, a battleground, the hoard
+  valley) fog far is the cull line and must be solid at every height, so the strength
+  is 0 and the shader runs the stock fog. Because high land now shows past fog far, the
+  far TERRAIN is clipped at the second distance (`heightHazeFar`, fog far over the
+  floor, inside the far envelope) while the tree and building sprites still end at fog
+  far, shrinking into the ground over their last stretch (`foliage_impostor.ts`) so a
+  ridge's treeline does not pop. `?heighthaze=off` is the dev switch. Guard:
+  `tests/height_haze_core.test.ts`.
+- **Real ground and the far layer: nothing real stands where no real ground can.**
+  `real_ground_core.ts` holds one shared rectangle, the ground a real terrain chunk can
+  stand on in the current scope (the whole world, except on the Proving Shore, where
+  `island_isolation_core.ts` `realGroundRect` narrows it to the island because the
+  mainland is never built there and its cells are deliberately not pending, so the
+  residency clamp never pulls the detail range in). Four consumers read it: the far
+  terrain cuts its near field only INSIDE the rectangle (it used to cut by distance
+  alone, which left the hills across the strait with no ground at all inside the
+  detail range); a real tree, rock or bush outside it collapses (`foliage_collapse.ts`)
+  and its sprite draws it from the first yard, settled onto the far ground at once
+  (`foliage_impostor.ts`, `uImpGround`; buildings keep their own handoff through the
+  `uImpGroundKeep` uniform, never a compile-time branch, the sprite shader is one
+  program for every category); and `terrain.ts` hides a chunk outside it, so a mainland
+  zone left in memory is not drawn through the far ground. Related: a sprite's settle
+  onto the coarse far ground (`aImpostorSink`) completes within 30 yards of the handoff,
+  not 240, because the layered haze brings the handoff to 130 to 350 yards. Check a
+  suspected floater by measuring the gap between each far sprite's foot and the far
+  ground under it. Guard: `tests/real_ground_core.test.ts`.
+- **Small things end before big ones.** `size_range_core.ts`: on the sprite arm a rock
+  hands over to its sprite at `ROCK_RANGE_SHARE` of the detail range and a bush at
+  `DRESSING_RANGE_SHARE`, never nearer than `ROCK_RANGE_FLOOR` / `DRESSING_RANGE_FLOOR`
+  (a sprite 50 yards out reads as a flat picture) and never past the authored caps in
+  `foliage_lod.ts`; trees and buildings keep the whole range. The shares apply only
+  where a sprite is live behind the swap (`foliage_frame_windows_core.ts`), so the lean
+  arm and a failed bake keep the whole range, and `placed_assets.ts` ends a placed rock
+  at the same line. Ferns and mushrooms have no sprite and are untouched. Prop clutter
+  is NOT under this rule: the instanced bands and far-cell bakes mix small and large
+  pieces per cell and have no fade, so an early cut there would pop.
+  Guard: `tests/size_range_core.test.ts`.
+- **The meadow by graphics level.** `GFX.meadowDetail` (1 on High, 2 on Ultra and
+  Insane; the Foliage Density dial's two upper levels give 2): detail 1 keeps every
+  other fine blade of a tuft (`blade_grass.ts` `CARPET_TUFTS` / `BAND_TUFTS`, 39 and
+  17 triangles against 45 and 21) and ends the mid band at 96 yards instead of 120
+  (`meadow_tuning.ts` `meadowBandRadius`). A detail 1 tuft is the detail 2 tuft with
+  blades missing, the same main blades and flower, so the look scales without
+  changing character. `?gfxo=meadowDetail:2` (or `:1`) sets it alone for a same-build
+  comparison. Guards: `tests/blade_cluster_extras.test.ts`, `tests/meadow_detail.test.ts`.
+- **The world's own trees.** The built-in map's scatter draws families made for this
+  game, under the species keys it routes by (`woc_trees_core.ts` `TREE_SPECIES`):
+  fir for pine, elder for oak, spire for twisted, bare for dead, and the zone trees
+  below. `woc_trees_core.ts` owns the file list, the species table, the material policy
+  rows and the per-zone leaf colours. Three things a new variant must respect: (1) FILE NAMES avoid the kit's `oak_N` / `pine_N`, because
+  `foliage_tree_sculpt.ts` rebuilds anything so named (it throws the leaf mesh away); (2)
+  the MATERIAL NAMES (`Bark_Woc`, `Leaves_WocBroad`, `Leaves_WocNeedle`, and the zone
+  trees' `Bark_WocKapok`, `Bark_WocColossus`, `Leaves_WocStrand`) are shared by every
+  file that uses them on purpose, and `foliageMaterial` caches by name, so every file must carry
+  the SAME bark atlas and leaf sheet (the first one loaded is the one drawn); (3) the leaf
+  paint is near NEUTRAL, so the instance colour from `wocLeafColor` IS the leaf colour
+  (the kit's green sheets could only multiply to green or mud, which is why the
+  Nightbloom's orchid canopy was plum): tune a zone's trees in the tables, never by
+  lifting the material. The models are authored at true size, so their specs run at base
+  scale 1. Built by `scripts/assets/woc_trees/build_trees.py` (headless Blender; trunks
+  from two Tripo models; fir tiers sized from a painted silhouette), then
+  `scripts/assets/build_foliage.mjs scripts/assets/specs/woc_trees.json`,
+  `compress_glb_textures.mjs` and the manifest, in that order. 186 to 1,158 triangles a tree against the kit's 1,558 to 3,625. The
+  kit's files stay for what still draws them: the battlegrounds, the hoard cavern
+  and an editor-promoted map's giants (`twisted_1_lod.glb`).
+  Guard: `tests/woc_trees_core.test.ts`.
+- **A crown is LAYERS OF LEAF DOMES, never loose cards.** Flat leaf cards standing out of
+  a crown read as planes from every side and were rejected on sight, twice. Each lobe of a
+  broadleaf crown is an outer dome of leaves down to its waist with a ragged HEM hanging
+  from there (the limbs run up into hanging leaves, so no crown is a cap on a fork and no
+  limb stub shows), a darker dome inside it, and a small dome budding off its shoulder.
+  The leaf sheet (`Leaves_WocBroad`) is a TILING LACE: painted leaf clusters, with the
+  same painting slid under them twice over and a little darker, so a gap between clusters
+  shows more leaves in the leaf's own colour (one dark layer with open gaps read as black
+  between the leaves and was sent back). It is laid on the domes at one size in YARDS on
+  every tree (`LEAF_TILE`, so a bigger tree has more leaves, not bigger ones; keep it
+  small, a bigger tile was tried and lost). The inner dome is whole and leaf coloured, so
+  what shows through a thinned patch is leaves, never the dark inside of the crown.
+  Its ALPHA IS A RAMP and the domes carry VERTEX ALPHA (COLOR_0's fourth channel, which
+  three multiplies in because the geometry keeps four components): at `LEAF_ALPHA_TEST`
+  a vertex alpha of 1 cuts the painted gaps, and as a rim or a patch fades its alpha the
+  cut climbs through the paint (the under layer goes, then each cluster's skirts, its
+  heart last), so an edge is leaves and never the side of a triangle. Anything that
+  rebuilds these geometries must keep the colour attribute at four components, and
+  anything that draws them outside `foliage.ts` gets the file's own cutoff (written as
+  0.4 by the builder). A willow's curtain is painted strands (`Leaves_WocStrand`) hanging
+  from the dome's waist all the way round, each strip following the rim. A FIR is the
+  same thing in tiers: each skirt a low dome of needle lace (`Leaves_WocNeedle`) with a
+  hem flaring out and down as the bough tips. Its bough CARDS were retired because a
+  card's painted cell carried scraps of its neighbours, which hung beside the tree as
+  floating polygons.
+- **A trunk is one CLOSED skin.** The two Tripo trunks import with every UV seam as two
+  rows of vertices at one place; cut down to their triangle budget unwelded, the seams
+  pulled apart and daylight showed through the bark as slivers (253 and 344 open edges).
+  `import_trunk` welds before the cut, then fills, triangulates and faces the skin out,
+  and prints the open-edge count, which must be 0. Guard:
+  `tests/woc_tree_models.test.ts` reads the shipped files back and fails on any bark
+  edge above the foot that belongs to one triangle only (and on a crown that lost its
+  cutout or its four-component vertex colour).
+- **The tree textures are PAINTED OVER UV SHEETS (ChatGPT), like the rest of the game's
+  assets.** The builder lays each trunk out as a sheet a painter can read (the two Tripo
+  trunks are unwrapped round their axis by `cyl_uv`, because Tripo's own UVs are scattered
+  scraps; the modelled giants and the palm already are), writes it as a GUIDE, and uses
+  the painting in `source/paint/` in its place when one exists (`bark_elder`, `bark_spire`,
+  `bark_kapok`, `bark_colossus`, `bark_palm`, and `leaf_v1` for the canopy lace, painted
+  on flat magenta). A sheet inside the bark atlas cannot wrap, so an unwrap is 0.8 of a
+  turn wide and repeats its own first fifth past the seam (`SEAM`, `sheet_wrap`). The bark
+  tile is still laid over every sheet as fine grain, lightly.
+- **The fen's willows are the family's too, under the old prop's file name.**
+  `props/willow_tree.glb` (drawn by `fen_features.ts` at `fenWillowSpots` and by
+  `water_flora.ts` in the Veiled Hollow, both with the loader's own materials) was replaced
+  IN PLACE by a stout willow from the same builder. What a replacement must keep: about
+  one unit across and its trunk inside 0.14 of a unit (the sim's trunk circle is
+  `s * 0.14`), its LEAF COLOUR BAKED INTO ITS VERTEX COLOUR (that draw path has no zone
+  leaf colour to give a neutral leaf paint), and its trunk foot at the MIDDLE of its
+  bounding box, because `extractParts` stands a model by its box (the builder's
+  `centre_foot` pins the box). `scripts/assets/build_willowfen_props.mjs` no longer builds it.
+- **No tree on the side of a cliff.** The sim scatters trees wherever its noise says,
+  mountain faces included. `foliage.ts` skips a tree whose ground is steeper than
+  `TREE_MAX_GROUND_SLOPE` (`woc_trees_core.ts`, about 32 degrees). Display only: the
+  sim's list and the trunk circle it builds there are untouched, so a skipped tree
+  still has its collider on the slope.
+- **One draw distance: detail fades out at the zone's range and the far land stands behind
+  it as silhouettes.** Every preset and the Advanced mix resolve `vistaTier: 'medium'`, the
+  one far-land rung, and the View Distance dial is gone from the options and the guide
+  (`viewDistance` is still a stored key, read by nothing). How it got here, all on
+  2026-11-24 in the maintainer's words: the first layered haze ran one straight fog over
+  detail and far land, and whatever ended at the detail line ended in air that was not half
+  hazed ("the low draw distance should just be the option"); the fog wall that replaced it
+  drew nothing past the line ("the trees pop out of nowhere", "need to not see floating
+  trees in the distance", then "go back to our references ... match that draw distance",
+  "fade out in the background type shit, show silhouettes and that"). What ships is both
+  jobs in one fog, THE HAZE KNEE (`height_haze_core.ts`): from the zone row's `near` to the
+  detail line (`far` times `FOG_WALL_REACH`, 1.25) the fog climbs to `HAZE_KNEE_BLEND`
+  (0.84), so a tree, a house or a fence that ends there is nearly air when it goes; past
+  the line it climbs the rest slowly, solid at `HAZE_REACH` (2.1) times the line, and that
+  stretch is the far land. It is a remap of the fog DEPTH in three's own fog fragment
+  chunk (patched at module scope beside the height haze; a material without the uniform
+  runs the stock fog), fed one detail line a frame (`setHazeKneeDepth`, the REQUESTED
+  range, not the residency-clamped one, so the fog does not breathe while chunks stream)
+  and eased open from a wall at the line, so the far land fades up behind the detail.
+  Rules that keep it clean:
+  - **The far land needs no sprites.** `farFieldPolicy` gives a profile without them (the
+    Low preset, weak-iGPU medium) the same envelope on a 24 yard grid (`LEAN_FAR_LAND`);
+    only a phone-class memory profile keeps the fog wall. The maintainer plays Low: check
+    the draw distance there as well as on High.
+  - **Nothing is drawn where no ground is drawn.** Low's scenery bands
+    (`scenery_bands/session.ts`) end at the detail line (`detailLine()` in
+    `height_haze.ts`, never the fog's far plane, which now lies past it) and skip any
+    placement off the real-ground rectangle (`real_ground_core.ts`): from the Proving
+    Shore the mainland's ground is never built, and the Willowfen's willows hung over the
+    sea. A system that culls against `scene.fog.far` directly must use `detailLine()`.
+  - **The far land is a backdrop at every distance.** Its fog depth is floored just
+    inside the detail line (`farLandFogFragment`, and the same floor on a sprite that
+    stands off real ground, `foliage_impostor.ts`), so the unbuilt mainland a stone's
+    throw from the island is a hazed silhouette, not a bare green slab with crisp trees.
+  - Lean trees run to the detail line itself (`treeDetailDistance` floors at the fog cull
+    there), where the haze is at the knee. A starved frame budget still pulls the treeline
+    in to its own cull line (`foliageFogLimit`), no nearer.
+- **On Low the draw distance fades in; nothing switches on.** Low draws a tree, a rock or a
+  bush as the real model to 60 yards, then as cheaper and cheaper merged stand-ins (the
+  scenery bands: middle to 120, far to 240, outer to the detail line). Each of those lines
+  was a switch, and the nearest one sits in clear air: walking forward, a blocky stand-in
+  became the real tree in one frame (the maintainer on Low, 2026-11-24: "with the draw
+  distance we should have a fade in instead of a pop into place. That will be better on
+  the eye"). Every line is a dissolve now, on the 4x4 screen door the camera ghosts use,
+  so every material stays opaque and nothing sorts. The law and its numbers are in
+  `distance_fade_core.ts` (pure, tested by `tests/distance_fade.test.ts`); read its header
+  before moving one. In short:
+  - **The real model comes in OVER its stand-in, then the stand-in goes.** A foliage
+    material built on Low carries each instance's own fade to its fragments
+    (`applyInstanceCollapse(mat, role, true)`, `foliage_collapse.ts`; the fade is measured
+    at the instance's foot like the window itself, so a whole tree comes in together) and
+    dissolves in over the last `SOURCE_DISSOLVE_YARDS` (10) of its window. The middle band
+    is held under it until it is whole and dissolves out over the next 6. One after the
+    other on purpose: the two are different shapes on different measures, and a trade
+    would leave holes.
+  - **Two stand-in levels trade pixel for pixel.** Both measure each fragment's horizontal
+    distance from the lens, so over the 12 yards of a crossfade the nearer band drops
+    exactly the pixels the farther one keeps (`distanceDitherGlsl(keep, yield)`).
+  - **The last band dissolves out at the detail line** over the last sixth of the range
+    (`setDetailFade`, written by the band session each frame).
+  - **Membership runs a margin wide of every fade** (`lowSceneryBandMask`,
+    `scenery_bands/policy_core.ts`): an item is held by two bands while they trade, from 8
+    yards ahead of the fade, so no fragment a fade still draws belongs to an item already
+    dropped. A band that holds an item it has no geometry for cannot happen: each band is
+    built wider than it is ever selected (190, 310 and 630 yards round the build centre).
+  - **Every fade sits INSIDE the line it replaces.** No model is drawn anywhere it was not
+    drawn before; the cost is the cheap stand-ins drawn under the real models for a few
+    yards (measured on the day).
+  - Only what the foliage collapse hook reaches dissolves in: scattered trees, rocks,
+    bushes, ferns. A zone placement or a landmark (the garden, jungle, haunt and realm
+    features) still switches whole at 64 yards, so nothing is left standing under one.
+    `?distfade=off` is the before arm.
+- **A town building ARRIVES; it does not switch on** (`arrival_fade_core.ts`, pure;
+  `arrival_fade.ts`). A building is one object cut by its own painter at the structure
+  range (120 yards on Low, in clear air), so it fades by TIME, not distance: the first
+  frame its painter draws it again it starts at nothing and comes up to whole over
+  `ARRIVAL_FADE_SECONDS` (0.6), linearly. Nothing is compiled for it: the level is written
+  to the screen-door uniform the building's per-structure material clones already carry
+  for the camera ghost (`occluder_dither_fade.ts`), the lower of the arrival and the ghost,
+  after the painter's own `advanceOccluderFade`. That is why it is on only where that arm
+  is and the cut is in clear air (`arrivalFadeEnabled`: Low). A painter adds two calls,
+  `arrivalGoneFor(target)` on a frame the building is not drawn and
+  `applyArrivalFor(target, mats, alpha, dt, reducedMotion)` on a frame it is; the three
+  rebuilt-town painters have them (`eastbrook_town.ts`, `fenbridge_town.ts`,
+  `placed_town_buildings.ts`). What does NOT arrive yet, and why:
+  - The older kit buildings (`props.ts` far cells, `far-bake:*`) and the merged prop bands
+    draw SHARED kit materials whose instanced programs the prop prewarm compiles ahead of
+    need (`livePropInstancedMatKeys`). Fading one needs a material of its own with the
+    screen door, which is a new program the prewarm does not know: do it with the prewarm,
+    not round it.
+  - The editor's placements (`placed_assets.ts`: the hand-placed houses, the lamp posts)
+    have had their own 0.45 s dither since 2026-09 (`PLACED_FADE_SECONDS`).
+  - Creatures and other players (about 78 yards on Low) and gather nodes (64) still appear
+    whole.
+- **The Great Maze is drawn by distance, one hedge piece at a time, on Low.** Its 163
+  pieces of 4,214 triangles used to draw whole from anywhere in the Evergarden: two thirds
+  of that zone's triangles on Low (687k of about a million a frame, counted
+  2026-11-24), because a piece is 2.75 yards high, under the four yards a stand-in
+  needs, and the band session only packed the jungle's batches. Now
+  (`scenery_bands/near.ts` `PACKED_ROOTS`) the garden's instanced batches are packed like
+  the jungle's; a garden placement gets a stand-in from 2.5 yards (`minStandInHeight`);
+  the real pieces end at 46 yards and the margin (`lowSourceReach`, the garden's own
+  line); and past that a piece draws THE LIGHTER LEVEL ITS OWN FILE CARRIES (the `stored`
+  cut, `scenery_bands/geometry.ts`: 1,234 triangles with the texture mapping kept), in the
+  middle and far bands both. Measured on Low at four spots: 908k to 1,005k triangles a
+  frame before, 459k to 713k after, the same picture side by side. Three things tried and
+  dropped the same night, so nobody repeats them: the run-time cuts (`palm`, `coarse`)
+  get a piece to 200 triangles but go by position alone and scramble its paint into a
+  dull dark green you can see at fifty yards; folding edges all the way down stops at
+  about the stored level's count (the model's seams lock it); and a nearer line for the
+  real pieces (24, 36 yards) shows, because inside about fifty yards of the lens the
+  lighter level reads flatter than the hedge beside it. A hedge's stand-in also stays
+  whole right up to the switch (`STAND_IN_SWITCHES_WHOLE` on the maze material): a tree's
+  dissolves out under the real tree over 44 to 50 yards, where a hedge's real piece has
+  already stopped. `?gardenpack=off` is the before arm.
+- **The whole Mirefen tavern ends at its fog reach, not its shell alone**
+  (`mirefen_tavern.ts`): its body, dog and wall fire (eleven draws, 32 thousand
+  triangles) used to draw from Eastbrook, four hundred yards off.
+- **Trees stand INTO the ground, and a trunk's foot is its widest part.** `WOC_TREE_SINK`
+  (0.42 yards; `WOC_GIANT_TREE_SINK`, 0.65, for the wide-rooted oakheart, kapok and
+  colossus; a landmark giant 0.3 times its scale) is the scatter's `sink`. Check it on
+  LOW, where no grass hides the foot: at a quarter yard the trees still read as standing
+  on the ground there. The modelled giants also carry every ring below their widest one
+  out to at least the ring above (`build_trees.py trunk_mesh`), because the paintings
+  tuck the root flare in at the ground and modelled true that left a bulb sitting on the
+  ground like an onion. Display only: the sim's trunk circle does not move.
+- **A bush's body is not tinted like its blooms.** `dressingSpotTint` gives a flowering
+  bush's leafy part the plain bush's tint, and in zones whose meadow is not green
+  (`BUSH_BODY_TINT`: the violet woods, the snow, the haunted and burnt lands) pushes the
+  body down to a dark shrub. The kit leaf paint is green and a tint can only darken it, so
+  the body cannot be turned violet without a neutral leaf sheet: it reads dark olive there.
+- **Zone trees: which tree grows where.** A zone's wood is its own kind of tree, not the
+  same wood in another colour. The sim only says `tree` or `tree2`; `treeSpeciesFor`
+  (`woc_trees_core.ts`, pure, tested) turns that, the zone and the tree's own hash into a
+  species: great oaks (`oakheart`) in the vales and on the Evergarden lawns, `willow` in
+  the fens and the marsh, `kapok` giants over a broadleaf understorey in the jungle (and
+  no conifer there), `colossus` trunks among firs in the Nightbloom, the Wraithwood and the
+  Hollow, charred snags in the burnt gatewood, and SNOW-CAPPED firs and elders on the
+  Frostveil's snowfields (`pineSnow`, `oakSnow`: their own models under a white leaf
+  colour, see `WOC_SNOW_TREE_URLS`, because the scatter gives a tree one leaf colour and
+  snow cannot be a tint; they borrow the plain models' far sprite rows through
+  `rowUrls`). `foliage.ts` builds one species spec per key
+  from the table in a loop; to change what a zone grows, edit `treeSpeciesFor`, and to add
+  a species add a key, its traits and its models (each model takes one far sprite row:
+  `IMPOSTOR_ROW_BUDGET.tree` is exact at 23, which is also the most the 2048 atlas packs,
+  so a new model means retiring one). The kapok and colossus trunks are MODELLED from
+  their three painted views by `build_trees.py` (`build_giant`: rings of ridges inside
+  the painted silhouettes, then the views projected back as the bark, with the bark tile
+  laid over as fine grain because a painting is only a few dozen pixels a yard), each on
+  its own 2048 bark sheet. Their ridges reach past the sim's trunk circle at the roots
+  (`flare` in `trees.json` sets how far): keep it low on a scattered tree.
+- **The palms are the world's own too, under the kit's file names.** `beach_palm_{1,2,3}`
+  (and their `_lod` copies) were replaced IN PLACE, so every draw path follows with no
+  code change: the sim's strand lists, the Studio maps' placements, the hoard cavern.
+  What a replacement must keep: its FULL height equal to `PALM_NATIVE_H` in
+  `sim/world.ts` (the sim sizes and collides a palm by it) and larger than its width, its
+  trunk foot on the origin, and NO vertex colour (`bakePalmParts` keeps position, normal
+  and uv, and a material built for vertex colour then draws black). The fronds are folded
+  cutout strips (`Leaves_WocPalm`, green and dead brown on one sheet, shaded in the paint),
+  the trunk the painted palm's own curve (`Bark_WocPalm`). After a rebuild re-pin the three
+  hashes in `scripts/assets/scenery_lod_build.mjs` and rerun `build_scenery_lod.mjs`.
+  436 to 452 triangles a palm against 984 to 1,347.
+- **The landmark giants.** `woc_great_trees.ts` stands the family's own giants at each
+  zone's `greatTrees` records: the kapok at the Palmreach's (they were the kit's twisted
+  elder tinted green, 8,900 triangles a tree), the colossus at the Nightbloom's (which the
+  sim had always collided with and nothing drew) and, with its bark darkened, at the
+  Wraithwood's, and the great oak (`oakheart_great`) on the Evergarden's lawns. Sized by
+  `greatTreeScale` like the kit giants were; the models carry a root flare about a yard
+  and a half wide so it lands on the collider ring, and their leaf tile is authored
+  smaller so the leaves come out the same size as the scatter's once the tree is scaled.
+  `great_tree_prewarm.ts` links their landmark-bark programs at boot. THE ELDERSHINE'S
+  TOWN TREE is one of them since 2026-11-24 (`town`, `oakheart_town.glb`: the great oak's
+  trunk under a broad spreading crown with a low outer ring of lobes, built for a
+  square). The maintainer first kept the kit's twisted elder there ("that one was cool")
+  and then, on a still of the square, asked for it "into new tree and colour scheme":
+  `realm_flora.ts` stands it in the Hollow's lavender at its own hand-set scale
+  (`REALM_GREAT_OAK_SCALE`, the flare on the collider ring), with the bark multiplied
+  AND lifted toward violet (`REALM_GREAT_OAK_BARK`, `_BARK_LIFT`: an oak's bark paint is
+  orange brown and has no blue for a multiply to keep, so `standWocGreatTree` takes an
+  optional lift, added under the paint and shaped by it). The editor's promoted maps
+  still convert every giant to the kit elder (`world_prop_conversion.ts`), because a
+  placed asset has no zone leaf colour to give the family's neutral leaf paint.
+- **The bushes are the family's too.** `bush_woc.glb` and `bush_flowers_woc.glb`
+  (`woc_trees_core.ts` `WOC_BUSH_URLS`; `build_trees.py`'s `bush` kind): four low
+  leaf lobes on the trees' own leaf sheet, no trunk, 220 triangles against the kit bush's
+  495, and the flowering one adds only its blossoms (22 small cutout cards on a near-white
+  five-petalled flower, material `Flowers_Woc`, laid FLAT on the lobes: a blossom tilted
+  off the surface is a loose card from the side). They replaced the kit's `bush.glb` and
+  `bush_flowers.glb` on 2026-11-24 (the maintainer's yes to "rebuild the old kit bushes in
+  the new painted leaf style": beside the painted trees they stood as flat bright blobs,
+  the Evergarden's path shrubs most of all). Because the paint is neutral a bush's body
+  simply wears its zone's leaf (`wocBushColor`, the broad leaf a shade deeper, frosted in
+  the snowfields), so THE VIOLET WOODS AND THE SNOWFIELDS GROW BUSHES AGAIN: the kit's
+  green could only be darkened, and those zones had been left bushless. A flowering bush's
+  blossoms take the zone's bloom palette raw, or `WOC_BLOOM_TINTS` where it has none; its
+  FAR SPRITE takes the body's colour, not the bloom's (the sprite is mostly body). The
+  kit's FERN is still green paint: in `FERN_AS_LOW_BUSH` zones (night, dusk, frost, ember)
+  a fern's place grows a small bush instead. The kit files stay on disk for placed props
+  that name them. Guards: `tests/woc_tree_models.test.ts`, `tests/woc_trees_core.test.ts`.
+- **Giants in the scatter are MODELS, not a scale.** Some variants of each family are
+  authored about twice as tall (a long trunk under a high crown) with the bole kept near
+  the ordinary width, so a wood has trees standing through its canopy. A trunk's collision
+  circle is its SPECIES' width (`sim/tree_species.ts` `TREE_TRUNK_RADIUS`, the slimmest
+  model of the species at chest height, never under the old 0.55 yards per unit scale):
+  the species routing (`treeSpeciesFor`) lives in the sim now and this folder re-exports
+  it, because the vale's great oak is three and a half yards through and one width for
+  every tree let a player walk into it (the maintainer, 2026-11-24). Add a species or
+  widen a trunk and that table moves with it (`tests/tree_species.test.ts` measures the
+  shipped files); a sim change, so the parity goldens move too. A sim-side giant share was tried first (22 percent of trees at scale
+  1.7 to 2.0) and reverted the same day: bigger trunk circles walled off authored quest
+  spots and a muster camp and moved four parity goldens. Do not scale trees to make
+  giants, in the sim or the renderer: add or edit a variant in
+  `scripts/assets/woc_trees/trees.json`.
+- **Scattered tree size and the canopy fade.** `tree_scale_core.ts` owns how large the
+  scattered trees stand (`WORLD_TREE_SCALE`, shipped at 1: a larger value was tried and set
+  back, see its comment; display only, and the sim's trunk collider is not scaled,
+  so never raise it past what keeps the drawn trunk inside that circle) and the
+  dimensions the camera fade tests each tree by (`treeFadeDims`). The fade
+  (`tree_hide_fade.ts`) ghosts a tree whose TRUNK circle the eye-to-camera segment crosses,
+  and, for species that declare a `canopy`, one whose crown hangs between the lens and the
+  player. Guards: `tests/tree_scale_core.test.ts`, `tests/tree_hide_fade.test.ts`.
 - **Palette lab (`?palette=on`, dev tool).** `palette_lab/` swaps a zone's whole colour
   look live (ground palette, fog/light rows, sky gradient, water, bloom, display grade);
   its own `CLAUDE.md` has the model. Every shader arm it adds is compile-time behind the

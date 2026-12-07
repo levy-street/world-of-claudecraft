@@ -141,6 +141,8 @@ export async function wocFarFixture(opts: WocFarFixtureOptions = {}) {
       if (url.includes('/head_type_')) return Promise.reject(new Error('no head library'));
       if (url.includes('/armor/')) return Promise.resolve(armorSource());
       if (url.includes('models/weapons/')) return Promise.resolve(propSource());
+      // a race's own body never lands here: this fixture's bodies stand on the shared base
+      if (/\/base_[a-z]+_(male|female)\.glb$/.test(url)) return new Promise(() => undefined);
       return Promise.resolve(baseSource(segments));
     }),
     loadHdr: vi.fn(() => new Promise(() => undefined)),

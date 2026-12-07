@@ -370,8 +370,12 @@ def chapel():
         m.lantern(m.base_frame("front", along, 4.2), reach=0.8, size=1.2)
         m.banner(m.base_frame("front", along, 8.4), width=1.5, flat=True)
     m.swept_roof(*rect, ground, rise=8.6, ridge="y", prow=(2.5, 1.0), sweep=1.2, eave_out=1.1, eave_drop=0.6, horn=(1.9, 1.3), gable="stone", board=0.6, thick=0.28)
-    # the rose over the door, where the wall meets the gable
-    m.rose(Frame((0.0, -d / 2, ground + 0.1), (1, 0, 0)), radius=1.75)
+    # The rose over the door, on the gable's own face. It used to sit on the wall line where
+    # the wall meets the gable, but the gable stands on the storey rect, which lot() jetties
+    # half a yard out over the street: from its middle up the rose was BEHIND the gable, and
+    # only its lower half showed (the owner, 2026-11-23: "one of the walls is overlapping
+    # it"). On the gable's plane, and high enough that its ring clears the gable's foot.
+    m.rose(Frame((0.0, rect[2], ground + 2.5), (1, 0, 0)), radius=1.75)
     # the tower: a plain shaft with one light a side, then the open belfry and its bell
     stage = 12.7
     m.storey(tx0, tx1, ty0, ty1, -1.0, stage, "stone", collide=False)

@@ -13794,6 +13794,12 @@ export const cs_CZ: EnTranslations = {
     "genderFemale": "Žena",
     "bodyTypeA": "Typ A",
     "bodyTypeB": "Typ B",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Sčesané na stranu",
@@ -13876,6 +13882,7 @@ export const cs_CZ: EnTranslations = {
         "piercings": "Piercingy"
       },
       "section": {
+        "race": "Race",
         "hair": "Účes",
         "nose": "Nos",
         "mouth": "Rty",
@@ -13921,7 +13928,23 @@ export const cs_CZ: EnTranslations = {
         "chestnut": "Kaštanová",
         "umber": "Umbrová",
         "mahogany": "Mahagonová",
-        "ebony": "Ebenová"
+        "ebony": "Ebenová",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Hnědá",

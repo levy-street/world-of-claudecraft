@@ -11,8 +11,10 @@
 // (scripts/assets/woc_character/export_split.json, held to the served bytes by
 // tests/woc_export.test.ts); the head files come from the head catalog
 // (woc_head_catalog.ts wocHeadAllUrls, held to the directory by
-// tests/woc_head_split_files.test.ts). wocFilesOnDisk is the directory itself, so a suite can
-// hold the two against each other and a stray file can never sit outside every pin.
+// tests/woc_head_split_files.test.ts); a race's own body comes from the race table
+// (woc_race_core.ts, held to its own contract by tests/woc_race_files.test.ts).
+// wocFilesOnDisk is the directory itself, so a suite can hold the two against each other and
+// a stray file can never sit outside every pin.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import accepted from '../../scripts/assets/woc_character/export_split.json';
@@ -23,7 +25,12 @@ import {
   wocLodLevelNames,
 } from '../../src/render/assets/geometry_lod_core';
 import { WOC_SPLIT_DIR } from '../../src/render/characters/woc_armor_core';
-import { wocHeadAllUrls } from '../../src/render/characters/woc_head_catalog';
+import { type WocHeadType, wocHeadAllUrls } from '../../src/render/characters/woc_head_catalog';
+import {
+  parseWocRaceBodyUrl,
+  type WocRace,
+  wocRaceBodyUrls,
+} from '../../src/render/characters/woc_race_core';
 
 const PUBLIC = path.resolve(__dirname, '..', '..', 'public');
 
@@ -31,9 +38,13 @@ const PUBLIC = path.resolve(__dirname, '..', '..', 'public');
 export const WOC_SKIN_DIR = 'textures/skins/woc';
 
 /** What a shipped WOC file is. `beards` is a head type's shared facial-hair file (every beard
- *  cut from one texture), `beard` a beard that ships in a file of its own. */
+ *  cut from one texture), `beard` a beard that ships in a file of its own; `raceBody` is a
+ *  race's own body for a fit; `raceFace` a race head type's own sculpted face, its core (it
+ *  wears its fit's human hairstyle and beard files: woc_race_face_core.ts). */
 export type WocFileKind =
   | 'base'
+  | 'raceBody'
+  | 'raceFace'
   | 'anims'
   | 'armorLow'
   | 'armorMedium'
@@ -46,6 +57,8 @@ export type WocFileKind =
 
 export const WOC_FILE_KINDS: readonly WocFileKind[] = [
   'base',
+  'raceBody',
+  'raceFace',
   'anims',
   'armorLow',
   'armorMedium',
@@ -65,8 +78,10 @@ export interface WocShippedFile {
   readonly fit?: 'male' | 'female';
   /** The armor set of an armor file, the class of an under-armor atlas. */
   readonly set?: string;
-  /** The head type of a head file. */
-  readonly type?: 'a' | 'b';
+  /** The head type of a head file (a race face's own race head type). */
+  readonly type?: WocHeadType;
+  /** The race of a race body. */
+  readonly race?: WocRace;
   /** The hairstyle of a hair file, the beard of a beard's own file. */
   readonly id?: string;
 }
@@ -82,6 +97,8 @@ export function wocFileKind(url: string): Omit<WocShippedFile, 'url'> {
     const name = url.slice(dir.length);
     let m = /^(base|anims)_(male|female)\.glb$/.exec(name);
     if (m) return { kind: m[1] as 'base' | 'anims', fit: m[2] as 'male' | 'female' };
+    const body = parseWocRaceBodyUrl(url);
+    if (body) return { kind: 'raceBody', fit: body.fit, race: body.race };
     m = /^armor\/(male|female)_([a-z0-9_]+)_(low|medium|top)\.glb$/.exec(name);
     if (m) {
       const kind = ARMOR_KIND[m[3] as keyof typeof ARMOR_KIND];
@@ -89,6 +106,11 @@ export function wocFileKind(url: string): Omit<WocShippedFile, 'url'> {
     }
     m = /^head_type_([ab])_core\.glb$/.exec(name);
     if (m) return { kind: 'headCore', type: m[1] as 'a' | 'b' };
+    m = /^head_type_([ong][ab])_core\.glb$/.exec(name);
+    if (m) {
+      const type = m[1] as WocHeadType;
+      return { kind: 'raceFace', type, fit: type.endsWith('a') ? 'male' : 'female' };
+    }
     m = /^head_type_([ab])_hair_([a-z0-9_]+)\.glb$/.exec(name);
     if (m) return { kind: 'hair', type: m[1] as 'a' | 'b', id: m[2] };
     m = /^head_type_([ab])_beards\.glb$/.exec(name);
@@ -101,13 +123,15 @@ export function wocFileKind(url: string): Omit<WocShippedFile, 'url'> {
   throw new Error(`${url} is not a WOC character file of a known kind`);
 }
 
-/** Every shipped WOC character file, sorted by url: the accepted delivery pin's files and the
- *  head catalog's. */
+/** Every shipped WOC character file, sorted by url: the accepted delivery pin's files, the
+ *  head catalog's (the race faces' included), and every race's own body. */
 export function wocShippedFiles(): WocShippedFile[] {
   const urls = new Set([
     ...Object.keys(accepted.files),
     ...wocHeadAllUrls('a'),
     ...wocHeadAllUrls('b'),
+    ...(['oa', 'ob', 'ga', 'gb', 'na', 'nb'] as const).flatMap((type) => wocHeadAllUrls(type)),
+    ...wocRaceBodyUrls(),
   ]);
   return [...urls].sort().map((url) => ({ url, ...wocFileKind(url) }));
 }

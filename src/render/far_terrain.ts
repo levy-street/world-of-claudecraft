@@ -24,6 +24,12 @@ import {
   biomeHazeUniforms,
   hasBiomeHazeField,
 } from './biome_haze_field';
+import {
+  BLADE_COMB_UNIFORM,
+  CARPET_GROUND_FAR,
+  CARPET_GROUND_UNIFORM,
+  meadowStrokeGlsl,
+} from './blade_width_zone_core';
 import { NIGHT_AMBIENT_FLOOR } from './day_night_core';
 import { stoneDetailNormal } from './detail_normals';
 import {
@@ -42,8 +48,10 @@ import {
 } from './far_terrain_core';
 import { GFX } from './gfx';
 import { getGrassGroundBake } from './grass_ground_bake';
+import { farLandFogFragment } from './height_haze_core';
 import { type IdleSlotResult, idleSlot } from './idle_queue';
 import { GRASS_BAKE_PATCH_YARDS, GRASS_PAINT_GAIN } from './meadow_tuning';
+import { offRealGroundGlsl, realGroundUniform } from './real_ground_core';
 import { renderLayerDisabled } from './render_dev_flags';
 import { CHUNK_SIZE } from './terrain';
 import { activeTerrainGridBox, SHIPPED_GRID_BOX } from './terrain_grid_core';
@@ -140,6 +148,7 @@ export function farVistaGate(
 // margin keeps a covered overlap band so the handoff never opens a seam:
 // near chunks stay visible out to detailFar itself.
 const FAR_DISCARD_MARGIN = 60;
+const OFF_GROUND = offRealGroundGlsl('vFarXZ', 'uFarGround');
 // How far an authored map's vista reaches past its chunk grid: past the
 // editor's default 900-yard visibility from anywhere on the map, so the
 // outskirts never end in mid-air (the shipped world keeps FAR_WORLD_MARGIN).
@@ -365,6 +374,7 @@ export function buildFarTerrain(
     `${material.onBeforeCompile.toString()}|far-grid:${shippedGrid ? 0 : 1}`;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uFarCut = farCut;
+    shader.uniforms.uFarGround = realGroundUniform;
     if (!shippedGrid) shader.uniforms.uFarGrid = farGrid;
     shader.uniforms.uFarNightFloor = farNightFloor;
     shader.uniforms.uFarNightDim = farNightDim;
@@ -373,6 +383,9 @@ export function buildFarTerrain(
       shader.uniforms.uFarDetailAmt = farDetailAmt;
     }
     if (grassBake) shader.uniforms.uGrassBake = { value: grassBake.texture };
+    // the zone look's painted-meadow ground tint (blade_width_zone_core.ts)
+    if (grassBake) shader.uniforms.uCarpetGround = CARPET_GROUND_UNIFORM;
+    if (grassBake) shader.uniforms.uBladeComb = BLADE_COMB_UNIFORM;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
@@ -397,19 +410,21 @@ export function buildFarTerrain(
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        `#include <common>\nvarying vec2 vFarXZ;\nuniform vec3 uFarCut;${
+        `#include <common>\nvarying vec2 vFarXZ;\nuniform vec3 uFarCut;\nuniform vec4 uFarGround;${
           shippedGrid ? '' : '\nuniform vec4 uFarGrid;'
         }\nuniform vec3 uFarNightFloor;\nuniform float uFarNightDim;${
           detailArm ? '\nuniform sampler2D uFarDetail;\nuniform float uFarDetailAmt;' : ''
-        }${grassBake ? '\nvarying float vGrassW;\nuniform sampler2D uGrassBake;' : ''}`,
+        }${grassBake ? '\nvarying float vGrassW;\nuniform sampler2D uGrassBake;\nuniform float uCarpetGround;\nuniform vec4 uBladeComb;' : ''}`,
       )
       .replace(
         'void main() {',
-        // The shipped world compiles the discard it always had (its grid box
-        // is unbounded, so the grid test would be a no-op there anyway).
+        // The near field is cut only where a real chunk can stand
+        // (real_ground_core.ts): over ground the scope never builds, this
+        // mesh IS the ground at every distance. The shipped world needs no
+        // grid test on top (its grid box is unbounded).
         shippedGrid
-          ? 'void main() {\n\tif (distance(vFarXZ, uFarCut.xy) < uFarCut.z) discard;'
-          : 'void main() {\n\tif (distance(vFarXZ, uFarCut.xy) < uFarCut.z && all(greaterThanEqual(vFarXZ, uFarGrid.xy)) && all(lessThanEqual(vFarXZ, uFarGrid.zw))) discard;',
+          ? `void main() {\n\tif (distance(vFarXZ, uFarCut.xy) < uFarCut.z && !${OFF_GROUND}) discard;`
+          : `void main() {\n\tif (distance(vFarXZ, uFarCut.xy) < uFarCut.z && !${OFF_GROUND} && all(greaterThanEqual(vFarXZ, uFarGrid.xy)) && all(lessThanEqual(vFarXZ, uFarGrid.zw))) discard;`,
       )
       .replace(
         // Everything that shapes ALBEDO, in one patch and in this order: the
@@ -443,9 +458,12 @@ export function buildFarTerrain(
         // wave-uniform, but it is strongly wave-COHERENT: grass weight varies
         // over whole hillsides, not per fragment.
         if (vGrassW > 0.0) {
+          ${meadowStrokeGlsl('vFarXZ', 'wocFarStroke')}
           diffuseColor.rgb *= mix(vec3(1.0),
             texture2D(uGrassBake, vFarXZ * ${(1 / GRASS_BAKE_PATCH_YARDS).toFixed(6)}).rgb
-              * ${GRASS_PAINT_GAIN.toFixed(4)},
+              * ${GRASS_PAINT_GAIN.toFixed(4)}
+              * mix(vec3(1.0), vec3(${CARPET_GROUND_FAR.map((c) => c.toFixed(2)).join(', ')}), uCarpetGround)
+              * wocFarStroke,
             vGrassW);
         }`
             : ''
@@ -491,6 +509,15 @@ export function buildFarTerrain(
           `${biomeHazeFragmentGlsl('vFarXZ')}\n\t#include <fog_fragment>`,
         );
     }
+    // The far land is only ever a backdrop: it never reads clearer than the
+    // haze is at the detail line (height_haze_core.ts farLandFogFragment), so
+    // the mainland a stone's throw across the Proving Shore's strait, which is
+    // never built (real_ground_core.ts) and carries no trees on a profile
+    // without sprites, stands as a hazed silhouette and not a bare green slab.
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <fog_fragment>',
+      farLandFogFragment(THREE.ShaderChunk.fog_fragment),
+    );
   };
 
   const sharedIndex = sharedIndexFor(tiles[0].size, plan.spacing);

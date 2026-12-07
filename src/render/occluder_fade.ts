@@ -11,8 +11,10 @@
 // second program on `transparent`, so a record's first flip asks the gate for
 // its program's twin and keeps drawing opaque until that link settles.
 import type * as THREE from 'three';
+import { NormalBlending } from 'three';
 import { attachDitherFade, ditherFadeEnabled, ditherFadeUniform } from './occluder_dither_fade';
 import {
+  OCCLUDER_FADE_ALPHA,
   occluderFadeSettled,
   stepOccluderFade,
   withinOccluderFadePrefetch,
@@ -23,6 +25,7 @@ import {
   occluderFadeTwinReady,
 } from './occluder_fade_gate';
 import {
+  applyGhostInkMark,
   markOccluderGhostMaterial,
   type OccluderGhostTarget,
   occluderGhostMeshVariant,
@@ -47,6 +50,19 @@ export interface OccluderFadeMat {
   variant: string;
   /** The fade program's identity, computed on the first gate consult. */
   key: string | null;
+  /** The authored blend state, restored with the rest: a ghost blends its
+   *  colour as before but writes ZERO into the target's alpha (THE GHOST INK
+   *  MARK, occluder_ghost_variant_key.ts). Null on a material that is not on
+   *  plain normal blending, which keeps its own blend and goes unmarked. */
+  blend: {
+    blending: THREE.Blending;
+    blendSrc: THREE.BlendingSrcFactor;
+    blendDst: THREE.BlendingDstFactor;
+    blendEquation: THREE.BlendingEquation;
+    blendSrcAlpha: number | null;
+    blendDstAlpha: number | null;
+    blendEquationAlpha: number | null;
+  } | null;
   /** The alpha last written to the material (1 = the authored state). */
   applied: number;
   /** The structure's fade programs were asked for ahead of its first
@@ -74,6 +90,18 @@ export function occluderFadeMat(mat: THREE.Material, mesh: THREE.Mesh): Occluder
     transparent: mat.transparent,
     opacity: mat.opacity,
     depthWrite: mat.depthWrite,
+    blend:
+      mat.blending === NormalBlending
+        ? {
+            blending: mat.blending,
+            blendSrc: mat.blendSrc,
+            blendDst: mat.blendDst,
+            blendEquation: mat.blendEquation,
+            blendSrcAlpha: mat.blendSrcAlpha,
+            blendDstAlpha: mat.blendDstAlpha,
+            blendEquationAlpha: mat.blendEquationAlpha,
+          }
+        : null,
     geometry: target.geometry,
     instanced: target.instanced,
     instanceColor: target.instanceColor,
@@ -136,11 +164,14 @@ export function applyOccluderFade(mats: OccluderFadeMat[], alpha: number): void 
       f.mat.transparent = f.transparent;
       f.mat.opacity = f.opacity;
       f.mat.depthWrite = f.depthWrite;
+      if (f.blend) Object.assign(f.mat, f.blend);
       f.applied = 1;
     } else {
       if (!f.mat.transparent) f.mat.needsUpdate = true;
       f.mat.transparent = true;
       f.mat.depthWrite = true;
+      // the same colour blend, alpha written as zero (occluder_ghost_variant_key.ts)
+      if (f.blend) applyGhostInkMark(f.mat);
       f.mat.opacity = f.opacity * alpha;
       f.applied = alpha;
     }
@@ -248,13 +279,15 @@ export function advanceOccluderFade(
   occluded: boolean,
   dt: number,
   reducedMotion = false,
+  /** the occluded resting alpha: lower for a structure the lens is inside */
+  floor = OCCLUDER_FADE_ALPHA,
 ): number {
-  if (occluderFadeSettled(alpha, occluded) && occluderFadeApplied(mats, alpha)) return alpha;
+  if (occluderFadeSettled(alpha, occluded, floor) && occluderFadeApplied(mats, alpha)) return alpha;
   // The dithered prototype restores in one step, like the snap into the ghost:
   // an eased return walks the stipple through every density on its way back,
   // which reads as a pattern lingering on a wall that is no longer in the way
   // (Matthieu's play test), where the blend's eased return reads as calm.
-  const next = stepOccluderFade(alpha, occluded, dt, reducedMotion || ditherFadeEnabled());
+  const next = stepOccluderFade(alpha, occluded, dt, reducedMotion || ditherFadeEnabled(), floor);
   if (next < 1) {
     if (!occluded && occluderFadeApplied(mats, 1)) return next;
     // The edge frame is the actionable consult (the camera is inside this

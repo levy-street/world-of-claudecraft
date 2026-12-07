@@ -79,7 +79,22 @@ const TRIANGLES: Readonly<Record<string, readonly [lod0: number, mid: number, fa
   'armor/male_warrior_low.glb': [4497, 3679, 1506],
   'armor/male_warrior_medium.glb': [4497, 3679, 1506],
   'base_female.glb': [8456, 5072, 2283],
+  'base_gnome_female.glb': [8456, 5072, 2789],
+  'base_gnome_male.glb': [8388, 5032, 2767],
+  'base_goblin_female.glb': [8456, 4228, 2789],
+  'base_goblin_male.glb': [8388, 5870, 2767],
+  'base_human_female.glb': [8456, 5072, 2789],
+  'base_human_male.glb': [8388, 4194, 2767],
   'base_male.glb': [8388, 5032, 2263],
+  'base_orc_female.glb': [8456, 4228, 2789],
+  'base_orc_male.glb': [8388, 5032, 3355],
+  'head_type_ga_core.glb': [5997, 2397, 1319],
+  'head_type_gb_core.glb': [5998, 2398, 1318],
+  'head_type_na_core.glb': [6116, 2446, 1100],
+  'head_type_nb_core.glb': [6012, 2404, 1081],
+  'head_type_oa_core.glb': [6288, 2514, 942],
+  // re-simplified 2026-11-15 when the orc woman's head was drawn 6% smaller (her head build)
+  'head_type_ob_core.glb': [6164, 2464, 1108],
   'head_type_a_beard_handlebar.glb': [1470, 588, 224],
   'head_type_a_beards.glb': [8881, 6397, 5616],
   'head_type_a_core.glb': [22469, 9101, 2745],
@@ -137,6 +152,13 @@ const TRIANGLE_CEILINGS = {
   beards: { lod0: 9_320, mid: 6_800, far: 5_890 },
   // the handlebar: 1,470 / 588 / 224
   beard: { lod0: 1_540, mid: 615, far: 235 },
+  // a race's own body (2026-11-14): the shared body's mesh reshaped, so a fit's triangles.
+  // Level 0 every female body (8,456); MID base_goblin_male (5,870); FAR base_orc_male (3,355)
+  raceBody: { lod0: 8_870, mid: 6_160, far: 3_520 },
+  // a race head type's own sculpted face (2026-11-14): one piece simplified to about 6,000
+  // triangles, its eyeballs whole at every level (the eye colour draws on them). Level 0
+  // head_type_oa_core (6,288); MID head_type_oa_core (2,514); FAR head_type_ga_core (1,319)
+  raceFace: { lod0: 6_610, mid: 2_650, far: 1_390 },
 } as const satisfies Record<string, Ceiling>;
 
 /** The files that carry no geometry of their own, and exactly what their JSON holds instead:
@@ -155,6 +177,8 @@ function ceilingRow(file: WocShippedFile): Budgeted | null {
     case 'headCore':
       return file.type === 'b' ? 'headCoreB' : 'headCoreA';
     case 'base':
+    case 'raceBody':
+    case 'raceFace':
     case 'armorLow':
     case 'armorMedium':
     case 'hair':
@@ -176,8 +200,8 @@ const triangles = (file: WocShippedFile): WocTriangles => COUNTS.get(file.url) a
 const rowName = (file: WocShippedFile): string => file.url.slice(WOC_SPLIT_DIR.length + 1);
 
 describe('WOC character triangle ratchet', () => {
-  it('pins every mesh file: a row for each of the 84 GLBs that draws, none for one that is gone', () => {
-    expect(GLBS).toHaveLength(84);
+  it('pins every mesh file: a row for each of the 98 GLBs that draws, none for one that is gone', () => {
+    expect(GLBS).toHaveLength(98);
     const drawing = GLBS.filter((file) => ceilingRow(file) !== null);
     expect(drawing.map(rowName)).toEqual(Object.keys(TRIANGLES).sort());
     // the rest carry no geometry, each by its kind's pin below
@@ -241,7 +265,8 @@ describe('WOC character triangle ratchet', () => {
 
   it('counts the files that ship no mid list: two hairstyles, and nothing else', () => {
     // a file whose MID equals its level 0 hands every crowd character its full geometry, so
-    // which files do is a literal: one more name here is a mid list that went missing
+    // which files do is a literal: one more name here is a mid list that went missing. (Every
+    // race body is the shared body's mesh reshaped, and carries a mid list as it does.)
     const noMid = GLBS.filter((file) => ceilingRow(file) !== null)
       .filter((file) => triangles(file).mid === triangles(file).lod0)
       .map(rowName);

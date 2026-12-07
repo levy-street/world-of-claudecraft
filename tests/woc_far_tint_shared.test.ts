@@ -14,7 +14,10 @@ import {
   type WocFarHeadTint,
   WocFarTint,
 } from '../src/render/characters/woc_far_tint';
-import type { WocHeadTintRef } from '../src/render/characters/woc_head_look_core';
+import {
+  WOC_SKIN_TONE_BAND,
+  type WocHeadTintRef,
+} from '../src/render/characters/woc_head_look_core';
 import {
   WOC_HEAD_MERGE_LAYER,
   WOC_HEAD_MERGE_ROLE_CODE,
@@ -166,6 +169,22 @@ describe('the far body layer switched off', () => {
     expect(c).not.toBe(a);
     expect(wocHeadTintOf(c)?.ref.value.toArray()).toEqual([0.31, 0.18, 0.11]);
     expect(wocHeadTintOf(a)?.ref.value.toArray()).toEqual([...BODY.ref]);
+  });
+
+  it("draws a race face's own skin band far off as near, on a layer of its own", () => {
+    const { mats, tints } = farSet();
+    const face: WocHeadTintRef = { ...NOSE, band: [45, 65] };
+    const plain = new WocFarTint().wrap(mats, tints, PALE, 'suit')[3];
+    const banded = new WocFarTint().wrap(mats, [...tints.slice(0, 3), face], PALE, 'suit')[3];
+    expect(banded).not.toBe(plain);
+    // a head piece draws at full strength whatever the body wears: its own clone, not the
+    // shared switched-off one
+    expect(wocHeadTintOf(banded)?.mix.value).toBe(1);
+    expect(wocHeadTintOf(banded)?.band?.value.toArray()).toEqual([45, 65]);
+    expect(wocHeadTintOf(plain)?.band?.value.toArray()).toEqual([...WOC_SKIN_TONE_BAND]);
+    // ...and the body beside it keeps the human band
+    const body = new WocFarTint().wrap(mats, [...tints.slice(0, 3), face], PALE, 'suit')[0];
+    expect(wocHeadTintOf(body)?.band?.value.toArray()).toEqual([...WOC_SKIN_TONE_BAND]);
   });
 
   it('is freed with its source, never with a character', () => {

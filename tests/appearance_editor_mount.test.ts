@@ -64,6 +64,16 @@ describe('the face builder mount prefetches its head files', () => {
     ]);
   });
 
+  it("fetches a race's own face at once, and the hair it wears by slot", () => {
+    editor = mountAppearanceEditor(host, 'warrior', {
+      value: { gender: 'male', race: 'orc' },
+      onChange: () => {},
+    });
+    expect(heads.looks).toEqual([['oa']]);
+    tab('hairstyle').click();
+    expect(heads.slots).toEqual([['oa', 'hair']]);
+  });
+
   it("follows the builder's CURRENT body type", () => {
     editor = mountAppearanceEditor(host, 'mage', {
       value: { gender: 'female' },
@@ -146,6 +156,18 @@ describe('the face builder mount tells the stage when its character is chosen', 
     size.value = size.min;
     size.dispatchEvent(new Event('input'));
     expect(calls).toEqual(['change:male', 'change:male', 'chosen']);
+  });
+
+  it('does not mark the race pick either: that too puts another body on the stage', () => {
+    const calls = staged({ gender: 'male' });
+    option('race:orc').click();
+    expect(calls).toEqual(['change:male']);
+    // ...and the look worked on next is the orc's
+    calls.length = 0;
+    const size = bodySize();
+    size.value = size.max;
+    size.dispatchEvent(new Event('input'));
+    expect(calls).toEqual(['change:male', 'chosen']);
   });
 
   it('does not mark when the host shows the panel again, whatever body it hands in', () => {

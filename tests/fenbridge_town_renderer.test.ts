@@ -46,6 +46,7 @@ import { GFX, gfxInternalsForTest } from '../src/render/gfx';
 import { setGpuPrepClockForTest } from '../src/render/gpu_prep_events';
 import { interiorCameraInternalsForTest } from '../src/render/interior_camera';
 import { setDitherFadeEnabledForTest } from '../src/render/occluder_dither_fade';
+import { OCCLUDER_FADE_ALPHA, OCCLUDER_FADE_INSIDE_ALPHA } from '../src/render/occluder_fade_core';
 import { isOccluderGhostMaterial } from '../src/render/occluder_ghost_variant_key';
 import { placedTownCameraInterior } from '../src/render/placed_town_interior_core';
 import { questObjectPreloadInternalsForTest } from '../src/render/quest_objects';
@@ -1662,9 +1663,14 @@ describe('Fenbridge dedicated town renderer', () => {
       if (materials.every((material) => !material.transparent && material.opacity === 1)) {
         return 'solid';
       }
+      // a fifth, or nearly out when the lens itself is inside the building
+      // (occluder_fade_core.ts OCCLUDER_FADE_INSIDE_ALPHA)
       const ghosted = materials.every(
         (material) =>
-          material.transparent && material.depthWrite && Math.abs(material.opacity - 0.2) < 1e-9,
+          material.transparent &&
+          material.depthWrite &&
+          (Math.abs(material.opacity - OCCLUDER_FADE_ALPHA) < 1e-9 ||
+            Math.abs(material.opacity - OCCLUDER_FADE_INSIDE_ALPHA) < 1e-9),
       );
       return ghosted ? 'ghost' : 'mixed';
     };

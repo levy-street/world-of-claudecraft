@@ -10,6 +10,7 @@ import {
   hairColor,
   skinColor,
 } from '../src/render/characters/modular';
+import { wocItemRecord } from '../src/render/characters/woc_armor_catalog';
 import { WOC_WARRIOR_MANIFEST } from '../src/render/characters/woc_character_manifest';
 import {
   WOC_HEAD_BALD_CROWN_MORPH,
@@ -31,6 +32,7 @@ import {
   wocHeadPortraitSignature,
   wocHeadTintRef,
   wocWornHidesHair,
+  wocWornHidesHairDrawn,
 } from '../src/render/characters/woc_head_look_core';
 
 describe('wocHeadLookFromAppearance', () => {
@@ -193,6 +195,26 @@ describe('wocWornHidesHair', () => {
     expect(wocWornHidesHair(WOC_WARRIOR_MANIFEST, { chest: 'original_chest' })).toBe(false);
     // an item in the wrong slot never counts
     expect(wocWornHidesHair(WOC_WARRIOR_MANIFEST, { chest: 'original_helm' })).toBe(false);
+  });
+
+  it('counts a hair-hiding helm only once it draws: one still on the wire hides nothing', () => {
+    const helm = wocItemRecord(WOC_WARRIOR_MANIFEST, 'original_helm');
+    if (!helm) throw new Error('the warrior manifest has its helm');
+    expect(helm.nodes.length).toBeGreaterThan(0);
+    const worn = { head: 'original_helm' };
+    // its file not attached yet: the head stands as it is
+    expect(wocWornHidesHairDrawn(WOC_WARRIOR_MANIFEST, worn, () => false)).toBe(false);
+    // any one of its parts resolved: drawn
+    const one = new Set([helm.nodes[0]]);
+    expect(wocWornHidesHairDrawn(WOC_WARRIOR_MANIFEST, worn, (n) => one.has(n))).toBe(true);
+    // a part of another item drawn never counts, nor a helm in no slot of its own
+    const chest = wocItemRecord(WOC_WARRIOR_MANIFEST, 'original_chest');
+    const chestNodes = new Set(chest?.nodes ?? []);
+    expect(wocWornHidesHairDrawn(WOC_WARRIOR_MANIFEST, worn, (n) => chestNodes.has(n))).toBe(false);
+    expect(
+      wocWornHidesHairDrawn(WOC_WARRIOR_MANIFEST, { chest: 'original_helm' }, () => true),
+    ).toBe(false);
+    expect(wocWornHidesHairDrawn(WOC_WARRIOR_MANIFEST, { head: null }, () => true)).toBe(false);
   });
 });
 

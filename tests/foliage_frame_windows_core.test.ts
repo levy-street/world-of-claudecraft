@@ -13,6 +13,13 @@ import {
   LOD_LOW,
   treeDetailDistance,
 } from '../src/render/foliage_lod';
+import {
+  DRESSING_RANGE_FLOOR,
+  DRESSING_RANGE_SHARE,
+  ROCK_RANGE_FLOOR,
+  ROCK_RANGE_SHARE,
+  sizeClassReach,
+} from '../src/render/size_range_core';
 
 function collapseBlock(): CollapseWindowValues {
   return {
@@ -106,16 +113,136 @@ describe('foliage frame windows: the lean rock and dress shader windows ARE the 
     );
   });
 
-  it('the sprite arm is unchanged: swaps and fade as before', () => {
+  it('the sprite arm binds the swaps as the windows, with the fade', () => {
+    // At this 420 yard fog the rock share (315) is the nearer line for rocks
+    // and the authored cap (200) still is for dressing: see the size class
+    // suite below for the ranges the zones really ask for.
     const { out, collapse } = resolve({});
     const scale = foliageDistanceScale(1, false);
     const fogLimit = foliageFogLimit(420, 1);
-    expect(collapse.rockMax).toBe(Math.min(LOD_HIGH.rockFar * scale, fogLimit));
-    expect(collapse.dressMax).toBe(Math.min(LOD_HIGH.dressFar * scale, fogLimit));
+    expect(collapse.rockMax).toBe(fogLimit * ROCK_RANGE_SHARE);
+    expect(collapse.dressMax).toBe(LOD_HIGH.dressFar * scale);
+    expect(collapse.rockMax).toBe(out.rockSwap);
+    expect(collapse.dressMax).toBe(out.dressSwap);
     expect(collapse.buildingMax).toBe(out.buildingSwap);
     expect(out.buildingSwap).toBe(420 - 40);
     expect(collapse.fade).toBe(IMPOSTOR_SWAP_FADE);
     expect(collapse.spriteFar).toBe(900);
+  });
+});
+
+describe('foliage frame windows: small things end before big ones on the sprite arm', () => {
+  // The layered haze: a zone's detail range is 130 to 270 yards, well inside
+  // the authored rock and dressing caps, so without the shares both classes
+  // ran the whole range (size_range_core.ts).
+  const RANGES = [130, 180, 220, 270];
+  const QUALITIES = [0, 0.35, 0.72, 1];
+
+  for (const fogFar of RANGES) {
+    for (const q of QUALITIES) {
+      it(`range ${fogFar}, governor level ${q}: each class takes its share, floored`, () => {
+        const { out, collapse } = resolve({ fogFar, modelQuality: q });
+        const fogLimit = foliageFogLimit(fogFar, q);
+        expect(out.fogLimit).toBe(fogLimit);
+        expect(out.rockSwap).toBe(
+          sizeClassReach(fogLimit, ROCK_RANGE_SHARE, true, ROCK_RANGE_FLOOR),
+        );
+        expect(out.dressSwap).toBe(
+          sizeClassReach(fogLimit, DRESSING_RANGE_SHARE, true, DRESSING_RANGE_FLOOR),
+        );
+        // dressing ends first, then rocks, and neither outlives the range (in
+        // the shortest zones the floor hands a class the whole of it)
+        expect(out.dressSwap).toBeLessThan(out.rockSwap);
+        expect(out.rockSwap).toBeLessThanOrEqual(fogLimit);
+        // never a sprite nearer than the floor while the range reaches it
+        expect(out.rockSwap).toBeGreaterThanOrEqual(Math.min(fogLimit, ROCK_RANGE_FLOOR));
+        expect(out.dressSwap).toBeGreaterThanOrEqual(Math.min(fogLimit, DRESSING_RANGE_FLOOR));
+        // One number is the slab cap, the real instance's collapse line and
+        // (through the same uniform) the sprite's first yard: no gap, no
+        // double draw.
+        expect(collapse.rockMax).toBe(out.rockSwap);
+        expect(collapse.dressMax).toBe(out.dressSwap);
+        expect(collapse.fade).toBe(IMPOSTOR_SWAP_FADE);
+        // trees and buildings are the big things: neither reads a share
+        expect(out.detailFar).toBe(
+          spriteSwapDistance(
+            LOD_HIGH.treeDetailFar,
+            foliageDistanceScale(q, false),
+            180,
+            900,
+            fogLimit,
+          ),
+        );
+        expect(out.buildingSwap).toBe(fogFar - 40);
+      });
+    }
+  }
+
+  it('never carries a class past its authored cap, however long the range', () => {
+    for (const q of QUALITIES) {
+      for (const fogFar of [...RANGES, 420, 700, 1200]) {
+        const { out } = resolve({ fogFar, modelQuality: q });
+        const scale = foliageDistanceScale(q, false);
+        expect(out.rockSwap).toBeLessThanOrEqual(LOD_HIGH.rockFar * scale);
+        expect(out.dressSwap).toBeLessThanOrEqual(LOD_HIGH.dressFar * scale);
+      }
+    }
+    // far enough out that the authored caps are the nearer lines
+    const { out } = resolve({ fogFar: 1200 });
+    expect(out.rockSwap).toBe(LOD_HIGH.rockFar);
+    expect(out.dressSwap).toBe(LOD_HIGH.dressFar);
+  });
+
+  it('leaves the lean arm alone: nothing stands behind its rocks and bushes', () => {
+    for (const fogFar of RANGES) {
+      for (const q of QUALITIES) {
+        const { out, collapse } = resolve({ ...LEAN, fogFar, modelQuality: q });
+        const scale = foliageDistanceScale(q, true);
+        // The lean arm resolves its own cull line (a clear-air handoff keeps
+        // the fog untrimmed), so the old law is read against that line.
+        expect(out.rockSwap).toBe(Math.min(LOD_LOW.rockFar * scale, out.fogLimit));
+        expect(out.dressSwap).toBe(Math.min(LOD_LOW.dressFar * scale, out.fogLimit));
+        expect(collapse.rockMax).toBe(out.rockSwap);
+        expect(collapse.dressMax).toBe(out.dressSwap);
+      }
+    }
+    // At the shortest range the lean rows run the WHOLE range, where the
+    // sprite arm would have handed over at three quarters of it.
+    const short = resolve({ ...LEAN, fogFar: 130 });
+    expect(short.out.rockSwap).toBe(short.out.fogLimit);
+    expect(short.out.dressSwap).toBe(short.out.fogLimit);
+  });
+
+  it('leaves a full tier built without impostors alone', () => {
+    for (const fogFar of RANGES) {
+      const { out, collapse } = resolve({ fogFar, spritesOn: false, impostorsActive: false });
+      expect(out.rockSwap).toBe(out.fogLimit);
+      expect(out.dressSwap).toBe(Math.min(LOD_HIGH.dressFar, out.fogLimit));
+      expect(collapse.rockMax).toBe(out.rockSwap);
+      expect(collapse.dressMax).toBe(out.dressSwap);
+    }
+  });
+
+  it('leaves a failed bake alone: rows that expected a sprite keep the whole range', () => {
+    // The slab cull reads the swaps and the shader reads the windows, and
+    // with no sprite live neither may come in to a share of the range.
+    for (const fogFar of RANGES) {
+      for (const q of QUALITIES) {
+        const { out, collapse } = resolve({
+          fogFar,
+          modelQuality: q,
+          spritesOn: false,
+          impostorsActive: true,
+        });
+        const scale = foliageDistanceScale(q, false);
+        const fogLimit = foliageFogLimit(fogFar, q);
+        expect(out.rockSwap).toBe(Math.min(LOD_HIGH.rockFar * scale, fogLimit));
+        expect(out.dressSwap).toBe(Math.min(LOD_HIGH.dressFar * scale, fogLimit));
+        expect(out.rockSwap).toBe(fogLimit);
+        expect(collapse.rockMax).toBe(fogLimit);
+        expect(collapse.dressMax).toBe(fogLimit);
+      }
+    }
   });
 });
 

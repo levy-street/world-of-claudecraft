@@ -1932,7 +1932,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 1020,
-      "state": "61cd84de",
+      "state": "db9a9308",
       "events": "839c5c9b",
       "rng": {
         "draws": 10,
@@ -1943,7 +1943,7 @@
       "tick": 8,
       "time": 0.4,
       "nextId": 1020,
-      "state": "df8f2c24",
+      "state": "df778054",
       "events": "ca0ae41d",
       "rng": {
         "draws": 10,
@@ -2673,7 +2673,7 @@
           "critChance": 0.05,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.05,
-          "facing": -2.439336,
+          "facing": -2.416727,
           "fallStartY": -1.48336,
           "fiveSecondRule": 99,
           "hp": 96,
@@ -2689,8 +2689,12 @@
           "petMode": "defensive",
           "petPath": [
             {
-              "x": 43.5,
-              "z": -19.5
+              "x": 44.5,
+              "z": -17.5
+            },
+            {
+              "x": 37.5,
+              "z": -21.5
             },
             {
               "x": 30,
@@ -2699,9 +2703,9 @@
           ],
           "petPathCooldown": 0.15,
           "pos": {
-            "x": 57.932985,
-            "y": 3.634656,
-            "z": -2.442836
+            "x": 57.878287,
+            "y": 3.633343,
+            "z": -2.395482
           },
           "potionCooldownUntil": -1,
           "spawnPos": {

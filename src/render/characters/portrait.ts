@@ -38,6 +38,7 @@ import {
   measureWocPortraitHead,
   uncoverWocPortraitHead,
 } from './woc_portrait_bounds';
+import { wocHeadTypeOfLook, wocRaceOf } from './woc_race_core';
 
 export type { PortraitFraming } from './portrait_framing';
 
@@ -245,7 +246,7 @@ function portraitHeadSignature(visualKey: string, head: WocHeadAppearanceInput):
   if (!head) return '';
   const manifest = VISUALS[visualKey]?.wocCharacter;
   if (!manifest) return '';
-  return wocHeadPortraitSignature(head, wocHeadTypeForGender(manifest.fit));
+  return wocHeadPortraitSignature(head, wocHeadTypeOfLook(manifest.fit, head));
 }
 
 function headPortraitKey(
@@ -349,7 +350,9 @@ function trackWocFilesPending(
 ): boolean {
   const manifest = VISUALS[visualKey]?.wocCharacter;
   if (!manifest) return false;
-  const body = visualAssetsResident(visualKey);
+  // ...its race's own body among them (a failed one holds nothing back: the fit's shared
+  // base stands in, assets.ts visualAssetsResident)
+  const body = visualAssetsResident(visualKey, true, wocRaceOf(head));
   const kit = wocPortraitKit(manifest) !== null;
   // the modular head too, exactly the files this look draws (never the whole library)
   const headReady = ensureWocHeadForAppearance(manifest.fit, head);
@@ -382,18 +385,26 @@ function wocFilesResident(visualKey: string, head: WocHeadAppearanceInput): bool
   const manifest = VISUALS[visualKey]?.wocCharacter;
   if (!manifest) return true;
   return (
-    visualAssetsResident(visualKey, false) &&
+    visualAssetsResident(visualKey, false, wocRaceOf(head)) &&
     wocPortraitKit(manifest, false) !== null &&
     wocHeadAppearanceResident(manifest.fit, head)
   );
 }
 
 /** A WOC portrait draws exactly the kit it waited for (wocPortraitKit), never fetching the
- *  live tier's files for a throwaway rig. */
-function portraitBuildOptions(visualKey: string): AssembleOptions | undefined {
+ *  live tier's files for a throwaway rig, on the body and the head of the look's race (a
+ *  body is built as ONE race: its head type is fixed at build, woc_race_core.ts). */
+function portraitBuildOptions(
+  visualKey: string,
+  head: WocHeadAppearanceInput,
+): AssembleOptions | undefined {
   const manifest = VISUALS[visualKey]?.wocCharacter;
   if (!manifest) return undefined;
-  return { fetchStreamed: false, wocArmor: wocPortraitKit(manifest, false) ?? [] };
+  return {
+    fetchStreamed: false,
+    wocArmor: wocPortraitKit(manifest, false) ?? [],
+    wocRace: wocRaceOf(head),
+  };
 }
 
 /** Tight-memory iOS hosts defer the boot skin-atlas sweep (assets.ts), so a
@@ -466,7 +477,7 @@ function prewarmVisualPortrait(
         null,
         null,
         null,
-        portraitBuildOptions(visualKey),
+        portraitBuildOptions(visualKey, headSig ? head : null),
       );
       // The player's own head, drawn in place (visibility, morphs, tint) before
       // the upload, link and render steps ever see the rig.
@@ -751,7 +762,15 @@ function renderPortraitFrame(
   const woc = VISUALS[visualKey]?.wocCharacter;
   // A WOC portrait is the character's FACE: the kit's helm or hood comes off here,
   // after the pose settled (its dressing re-dresses the kit) and before any measure.
-  if (woc) uncoverWocPortraitHead(visual.root, woc, visual.wocHeadDrawnLook);
+  if (woc) {
+    uncoverWocPortraitHead(
+      visual.root,
+      woc,
+      visual.wocHeadDrawnLook,
+      visual.wocHeadType ?? undefined,
+      visual.wocHeadOwnMorphs,
+    );
+  }
   const measuredWoc = woc ? measureWocPortraitBounds(visual.root, woc, scratchBox) : false;
   // A WOC headshot frames the drawn head itself; the body box below is its fallback.
   if (woc && framing === 'headshot' && aimAtWocHead(rig, visual, woc)) {
@@ -811,7 +830,10 @@ function aimAtWocHead(
   visual: CharacterVisual,
   manifest: WocCharacterManifest,
 ): boolean {
-  const head = measureWocPortraitHead(visual.root, wocHeadTypeForGender(manifest.fit));
+  const head = measureWocPortraitHead(
+    visual.root,
+    visual.wocHeadType ?? wocHeadTypeForGender(manifest.fit),
+  );
   if (!head) return false;
   const aim = headshotAimForHead(head);
   if (!aim) return false;

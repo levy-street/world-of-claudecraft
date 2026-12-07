@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_drowsy_croaker.glb",
+      "out": "models/creatures/woc_drowsy_croaker.glb",
+      "type": "character",
+      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "maxTex": 512
+    }
+  ]
+}

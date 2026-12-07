@@ -16,10 +16,12 @@ import * as THREE from 'three';
 import {
   ditherFadeEnabled,
   GHOST_DITHER_ANCHOR,
+  GHOST_MARK_ANCHOR,
   ghostDitherDiscardGlsl,
+  ghostInkMarkGlsl,
 } from './occluder_dither_fade';
 
-const PROGRAM_CACHE_KEY = 'instanced-ghost-dither-v1';
+const PROGRAM_CACHE_KEY = 'instanced-ghost-dither-v2';
 const VERTEX_ANCHOR = '#include <begin_vertex>';
 
 export const GHOST_HIDE_ATTRIBUTE = 'aGhostHide';
@@ -62,10 +64,10 @@ export function attachInstancedDitherFade<T extends THREE.Material>(material: T)
       VERTEX_ANCHOR,
       VERTEX_WRITE,
     );
-    shader.fragmentShader = `${FRAGMENT_DECLARATION}${shader.fragmentShader}`.replace(
-      GHOST_DITHER_ANCHOR,
-      FRAGMENT_DISCARD,
-    );
+    shader.fragmentShader = `${FRAGMENT_DECLARATION}${shader.fragmentShader}`
+      .replace(GHOST_DITHER_ANCHOR, FRAGMENT_DISCARD)
+      // a ghosted tree's surviving fragments are marked for the ink (occluder_fade.ts)
+      .replace(GHOST_MARK_ANCHOR, ghostInkMarkGlsl('( 1.0 - vGhostHide )'));
   };
   material.customProgramCacheKey = () =>
     `${previousCacheKey ? previousCacheKey() : previousSource}|${PROGRAM_CACHE_KEY}`;

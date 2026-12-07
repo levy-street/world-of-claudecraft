@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   OCCLUDER_FADE_ALPHA,
+  OCCLUDER_FADE_INSIDE_ALPHA,
   OCCLUDER_FADE_PREFETCH_YD,
+  occluderFadeFloor,
   occluderFadeSettled,
   occluderKeepsInstances,
   occluderSegmentHitsBox,
@@ -204,5 +206,17 @@ describe('occluderKeepsInstances', () => {
     expect(log).toEqual([]);
     occluderKeepsInstances(true, false, ghosts, 'edge');
     expect(log).toEqual(['edge']);
+  });
+
+  it('rests a structure the lens is inside nearly out, and any other occluder at a fifth', () => {
+    expect(occluderFadeFloor(false)).toBe(OCCLUDER_FADE_ALPHA);
+    expect(occluderFadeFloor(true)).toBe(OCCLUDER_FADE_INSIDE_ALPHA);
+    expect(OCCLUDER_FADE_INSIDE_ALPHA).toBeGreaterThan(0);
+    expect(OCCLUDER_FADE_INSIDE_ALPHA).toBeLessThan(OCCLUDER_FADE_ALPHA / 2);
+    // the step lands on whichever floor it is given, and is settled there
+    const inside = stepOccluderFade(1, true, 1 / 60, false, occluderFadeFloor(true));
+    expect(inside).toBe(OCCLUDER_FADE_INSIDE_ALPHA);
+    expect(occluderFadeSettled(inside, true, occluderFadeFloor(true))).toBe(true);
+    expect(occluderFadeSettled(inside, true)).toBe(false);
   });
 });

@@ -319,7 +319,12 @@ describe('entity gate stand-ins actually stand in', () => {
       visual.indexOf('private wocArmorHost('),
       visual.indexOf('\n  }', visual.indexOf('private wocArmorHost(')),
     );
-    expect(host).toContain("this.revealOnCompile(container, 'armor set', live)");
+    // the set reveals through the node-level gate with the dressing's own live callback, and
+    // its settling dresses the head again (a helm drawn only now hides the hair and folds a
+    // race face's ears in the same frame)
+    expect(host).toContain("this.revealOnCompile(container, 'armor set', (prepared) => {");
+    expect(host).toContain('live?.(prepared);');
+    expect(host).toContain('if (!this.disposed) this.redressWoc();');
     const dressing = sourceOf('src/render/characters/woc_armor_dressing.ts');
     // the dressing never touches the body's own visibility: it shows and hides its files
     expect(dressing).not.toContain('host.model.visible');

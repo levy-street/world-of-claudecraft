@@ -589,29 +589,38 @@ describe('foliage field bark consumers', () => {
   const decimatedSources = EXPECTED.map(({ model }) => sourceUrl(model));
   const fieldCopies = EXPECTED.map(({ model }) => fieldUrl(model));
 
-  it('points the world foliage field at exactly the ten field copies', () => {
+  it('keeps the field copies out of the world scatter, which draws its own trees now', () => {
+    // The scatter's four tree species draw the world's own family
+    // (render/woc_trees_core.ts): no kit tree, decimated or not, is in its
+    // preload set any more. The field copies stay shipped for the consumers
+    // that read the field model table (the hoard cavern, below).
     const { allFoliageModelUrls, lowTierFoliageModelUrls, highTierFoliageModelUrls } =
       foliagePreloadInternalsForTest;
     const all = [...allFoliageModelUrls()];
-    expect(all.filter((url) => url.endsWith('_field.glb')).sort()).toEqual([...fieldCopies].sort());
+    expect(all.filter((url) => fieldCopies.includes(url))).toEqual([]);
     expect(all.filter((url) => decimatedSources.includes(url))).toEqual([]);
     expect([...highTierFoliageModelUrls()].sort()).toEqual(all.sort());
     expect([...lowTierFoliageModelUrls()].sort()).toEqual(
       [
-        'models/foliage/pine_1_field.glb',
-        'models/foliage/oak_1_field.glb',
-        'models/foliage/twisted_1_field.glb',
-        'models/foliage/dead_1.glb',
+        'models/foliage/fir_1.glb',
+        'models/foliage/elder_4.glb',
+        'models/foliage/spire_1.glb',
+        'models/foliage/bare_1.glb',
+        // one of each zone tree (woc_trees_core.ts TREE_SPECIES lean)
+        'models/foliage/oakheart_2.glb',
+        'models/foliage/willow_1.glb',
+        'models/foliage/kapok_1.glb',
+        'models/foliage/colossus_1.glb',
+        // and one of each snow-capped tree for the snowfields
+        'models/foliage/fir_snow_1.glb',
+        'models/foliage/elder_snow_1.glb',
         'models/foliage/rock_1.glb',
-        'models/foliage/bush.glb',
-        'models/foliage/bush_flowers.glb',
+        'models/foliage/bush_flowers_woc.glb',
+        'models/foliage/bush_woc.glb',
         'models/foliage/fern.glb',
         'models/foliage/mushroom.glb',
       ].sort(),
     );
-    for (const kept of ['pine_5', 'oak_3', 'dead_1', 'dead_2', 'dead_3']) {
-      expect(all).toContain(sourceUrl(kept));
-    }
     for (const url of all) {
       const sha256 = fileSha256(url);
       expect(MEDIA_ASSETS[url], url).toBe(
@@ -650,11 +659,13 @@ describe('foliage field bark consumers', () => {
     // into feature/buried-hoards) stand at the field's own scale and share the
     // field's loaded oak_1 and pine_1 sources, so they read the table too rather
     // than naming a copy.
+    // (render/foliage.ts no longer reads the table: its trees are the world's own.)
     expect(importing.sort()).toEqual(['render/foliage.ts', 'render/hoard_cavern_foliage.ts']);
   });
 
-  it('keeps the Thornhollow dressing and the oakTree prop on the originals', () => {
-    expect(PROP_ASSET_DEFS.oakTree.url).toBe('/models/foliage/oak_4.glb');
+  it('keeps the Thornhollow dressing on the originals and the oakTree prop off the field copies', () => {
+    // the placeable oak is the world's own elder now (woc_trees_core.ts), never a kit copy
+    expect(PROP_ASSET_DEFS.oakTree.url).toBe('/models/foliage/elder_2.glb');
     const battlegroundFoliage = bgAssetGroups()
       .map((group) => group.path)
       .filter((url) => url.includes('/foliage/'));

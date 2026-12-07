@@ -866,8 +866,8 @@ def guardhouse():
     rubble stone behind arrow loops and a studded door, a timbered gable leaning out over it
     under one steep slate roof, and a round watch turret on its front corner under a
     witch-hat. A shield hangs by the door, the watch's spears lean in their rack and its
-    lantern burns over them. (The same hall in the castle's pale ashlar looked no better on
-    Dawnhold's parade ground, so it keeps the houses' stone.)"""
+    lantern burns over them. (Dawnhold's own garrison halls are castle_hall below: inside the
+    pale keep this village house read as a cottage street.)"""
     import lots
 
     m = Model("guardhouse")
@@ -915,6 +915,89 @@ def guardhouse():
     m.barrel(x1 - 0.55, y0 - 0.75, size=1.0)
     m.barrel(x1 + 0.3, y0 - 0.45, size=0.85, turn=0.6)
     m.crate(x0 + 2.2, y0 - 0.7, size=0.85, turn=0.25)
+    return m
+
+
+
+def hip_roof(m, x0, x1, y0, y1, z0, z1, ridge, skin="slate", shade=1.0):
+    """A hipped roof over a rectangle: two long slopes meeting in a ridge along x, two short
+    hips at the ends. `ridge` is half the ridge's length."""
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    front = [(x0, y0, z0), (x1, y0, z0), (cx + ridge, cy, z1), (cx - ridge, cy, z1)]
+    back = [(x1, y1, z0), (x0, y1, z0), (cx - ridge, cy, z1), (cx + ridge, cy, z1)]
+    left = [(x0, y1, z0), (x0, y0, z0), (cx - ridge, cy, z1)]
+    right = [(x1, y0, z0), (x1, y1, z0), (cx + ridge, cy, z1)]
+    slope_y = math.hypot((y1 - y0) / 2, z1 - z0)
+    slope_x = math.hypot((x1 - x0) / 2 - ridge, z1 - z0)
+    m.face(front, [uv_tile(skin, 0.0, 0.0), uv_tile(skin, x1 - x0, 0.0), uv_tile(skin, (x1 - x0) / 2 + ridge, slope_y), uv_tile(skin, (x1 - x0) / 2 - ridge, slope_y)], skin, [0.86 * shade, 0.86 * shade, shade, shade], (0.0, -1.0, 0.7), smooth=True)
+    m.face(back, [uv_tile(skin, 0.0, 0.0), uv_tile(skin, x1 - x0, 0.0), uv_tile(skin, (x1 - x0) / 2 + ridge, slope_y), uv_tile(skin, (x1 - x0) / 2 - ridge, slope_y)], skin, [0.86 * shade, 0.86 * shade, shade, shade], (0.0, 1.0, 0.7), smooth=True)
+    m.face(left, [uv_tile(skin, 0.0, 0.0), uv_tile(skin, y1 - y0, 0.0), uv_tile(skin, (y1 - y0) / 2, slope_x)], skin, [0.86 * shade, 0.86 * shade, shade], (-1.0, 0.0, 0.7), smooth=True)
+    m.face(right, [uv_tile(skin, 0.0, 0.0), uv_tile(skin, y1 - y0, 0.0), uv_tile(skin, (y1 - y0) / 2, slope_x)], skin, [0.86 * shade, 0.86 * shade, shade], (1.0, 0.0, 0.7), smooth=True)
+
+
+def castle_hall():
+    """The castle's garrison hall, in the keep's own stone: an ashlar block on a rubble plinth
+    under a battlemented parapet and a steep hipped slate roof, tall arched windows over arrow
+    loops between flat buttresses, an iron-bound door under a shield and a stair turret at one
+    front corner. It stands where the two barracks stood in the bailey: those were village
+    houses (rubble, half timber, a gilded bargeboard), a cottage street inside a pale keep."""
+    m = Model("castle_hall")
+    x0, x1, y0, y1, wall = -4.2, 4.2, -3.7, 3.9, 5.9
+    block(m, x0 - 0.3, x1 + 0.3, y0 - 0.3, y1 + 0.3, -STANDING_FOOTING, 0.95, STONE, skip="b")
+    block(m, x0, x1, y0, y1, 0.95, wall, ASHLAR)
+    block(m, x0 - 0.09, x1 + 0.09, y0 - 0.09, y1 + 0.09, 3.0, 3.28, ("band", "plaster", "x", 0.4))
+    # the parapet: a coping on a corbel course, merlons on it
+    block(m, x0 - 0.22, x1 + 0.22, y0 - 0.22, y1 + 0.22, wall - 0.28, wall + 0.12, ASHLAR, shade=0.93)
+    block(m, x0 - 0.3, x1 + 0.3, y0 - 0.3, y1 + 0.3, wall + 0.12, wall + 0.46, ASHLAR, shade=0.97)
+    pw, pd, gap = 0.95, 0.5, 1.42
+    for i in range(6):
+        x = x0 + 0.55 + i * gap
+        for ya in (y0 - 0.3, y1 - 0.2):
+            block(m, x, x + pw, ya, ya + pd, wall + 0.46, wall + 1.45, ASHLAR)
+    for i in range(5):
+        y = y0 + 0.95 + i * gap
+        for xa in (x0 - 0.3, x1 - 0.2):
+            block(m, xa, xa + pd, y, y + pw, wall + 0.46, wall + 1.45, ASHLAR)
+    # the roof rises inside the parapet
+    hip_roof(m, x0 + 0.5, x1 - 0.5, y0 + 0.5, y1 - 0.5, wall + 0.3, wall + 4.2, 1.5)
+    m.sweep([Vector((-1.5, (y0 + y1) / 2, wall + 4.25)), Vector((1.5, (y0 + y1) / 2, wall + 4.25))], [(0.3, 0.24), (0.3, 0.24)], "gilded", depth=0.3)
+    for sx in (-1.5, 1.5):
+        m.gem(Vector((sx, (y0 + y1) / 2, wall + 4.62)), 0.2, stretch=1.8)
+    # the stair turret at the front left corner, its hat a shade over the parapet's merlons
+    turret(m, x0 + 0.5, y0 + 0.5, 1.2, 0.0, wall + 1.9, hat=3.4)
+    # flat buttresses along the flanks
+    for y in (-1.9, 1.9):
+        for sx in (-1.0, 1.0):
+            fr = Frame((sx * 4.2, y, 0.0), (0, sx, 0))
+            m.box(fr, -0.36, 0.36, 0.95, 4.9, 0.0, 0.3, ASHLAR, skip="k", shade=0.94)
+            m.box(fr, -0.42, 0.42, 4.9, 5.2, 0.0, 0.36, ("band", "plaster", "x", 0.4), skip="k")
+    for y in (-3.0, 0.0, 3.0):
+        for sx in (-1.0, 1.0):
+            m.arch_window(Frame((sx * 4.2, y, 3.45), (0, sx, 0)), width=1.25)
+            loop(m, Frame((sx * 4.2, y, 1.15), (0, sx, 0)))
+    for x in (-2.4, 2.4):
+        m.arch_window(Frame((x, y1, 3.45), (-1, 0, 0)), width=1.35)
+        loop(m, Frame((x, y1, 1.15), (-1, 0, 0)))
+    # the front: the door in a deep arch, windows over it, the sun banner between them
+    m.door(Frame((0.0, y0, 0.0), (1, 0, 0)), width=3.0)
+    for x in (-3.05, 3.05):
+        m.arch_window(Frame((x, y0, 3.45), (1, 0, 0)), width=1.3)
+        loop(m, Frame((x, y0, 1.15), (1, 0, 0)))
+    heater(m, 0.0, y0 - 0.03, 4.45, 1.0, 1.25, NAVY)
+    for x in (-1.5, 1.5):
+        m.banner(Frame((x * 1.35, y0 - 0.04, wall - 0.12), (1, 0, 0)), width=0.95, flat=True)
+        m.lantern(Frame((x * 1.15, y0 - 0.02, 3.0), (1, 0, 0)), reach=0.7)
+    # the rack, barrels and a crate by the wall
+    rail = Frame((-3.05, y0, 1.75), (1, 0, 0))
+    m.box(rail, -0.55, 0.55, 0.0, 0.1, 0.0, 0.16, ("band", "oak", "x", 0.2), skip="k", shade=0.8)
+    for i in range(4):
+        at = -3.4 + i * 0.28
+        bar(m, (at, y0 - 0.5, 0.0), Vector((at + 0.02, y0 - 0.1, 2.9)), 0.034, band="oak", sides=5)
+        with tinted(m, (0.62, 0.64, 0.68)):
+            m.gem(Vector((at + 0.02, y0 - 0.1, 3.05)), 0.06, band="plaster", stretch=2.6)
+    m.barrel(3.1, y0 - 0.75, size=0.95)
+    m.barrel(3.75, y0 - 0.5, size=0.8, turn=0.5)
+    m.crate(2.2, y0 - 0.7, size=0.8, turn=0.2)
     return m
 
 
@@ -1380,7 +1463,8 @@ CASTLE_PROPS = {
     # own small building made at the size the game draws it: a town lot squeezed into these
     # bounds came out at two fifths of its size, a doll's house with a door to a walker's
     # knee. Wyrmwatch's smithy wears the ember look, PROP_LOOKS above.
-    "biome/hex_barracks": dict(make=guardhouse, fit="inside"),
+    # Dawnhold's three garrison halls (the game draws them at 6.5 and 8 times the file)
+    "biome/hex_barracks": dict(make=castle_hall, fit=("stretch", 1.0 / 6.5)),
     "biome/hexr_barracks": dict(make=guardhouse, fit="inside"),
     "biome/hex_blacksmith": dict(make=open_forge, fit="inside"),
     "biome/hexr_blacksmith": dict(make=lambda: open_forge("ashlar"), fit="inside", look="ember"),

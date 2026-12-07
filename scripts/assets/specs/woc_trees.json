@@ -1,0 +1,222 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_trees/elder_1.glb",
+      "out": "models/foliage/elder_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/elder_2.glb",
+      "out": "models/foliage/elder_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/elder_3.glb",
+      "out": "models/foliage/elder_3.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/elder_4.glb",
+      "out": "models/foliage/elder_4.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/elder_5.glb",
+      "out": "models/foliage/elder_5.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/spire_1.glb",
+      "out": "models/foliage/spire_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/spire_2.glb",
+      "out": "models/foliage/spire_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/spire_3.glb",
+      "out": "models/foliage/spire_3.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/bare_1.glb",
+      "out": "models/foliage/bare_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/bare_2.glb",
+      "out": "models/foliage/bare_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/bare_3.glb",
+      "out": "models/foliage/bare_3.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_1.glb",
+      "out": "models/foliage/fir_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_2.glb",
+      "out": "models/foliage/fir_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_3.glb",
+      "out": "models/foliage/fir_3.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_4.glb",
+      "out": "models/foliage/fir_4.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/oakheart_1.glb",
+      "out": "models/foliage/oakheart_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/oakheart_2.glb",
+      "out": "models/foliage/oakheart_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/willow_1.glb",
+      "out": "models/foliage/willow_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/willow_2.glb",
+      "out": "models/foliage/willow_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/kapok_1.glb",
+      "out": "models/foliage/kapok_1.glb",
+      "type": "static",
+      "maxTex": 2048
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/kapok_2.glb",
+      "out": "models/foliage/kapok_2.glb",
+      "type": "static",
+      "maxTex": 2048
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/colossus_1.glb",
+      "out": "models/foliage/colossus_1.glb",
+      "type": "static",
+      "maxTex": 2048
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/colossus_2.glb",
+      "out": "models/foliage/colossus_2.glb",
+      "type": "static",
+      "maxTex": 2048
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/kapok_great.glb",
+      "out": "models/foliage/kapok_great.glb",
+      "type": "static",
+      "maxTex": 2048
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/colossus_great.glb",
+      "out": "models/foliage/colossus_great.glb",
+      "type": "static",
+      "maxTex": 2048
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/palm_1.glb",
+      "out": "models/biome/beach_palm_1.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/palm_2.glb",
+      "out": "models/biome/beach_palm_2.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/palm_3.glb",
+      "out": "models/biome/beach_palm_3.glb",
+      "type": "static",
+      "maxTex": 1024
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/oakheart_great.glb",
+      "out": "models/foliage/oakheart_great.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/oakheart_town.glb",
+      "out": "models/foliage/oakheart_town.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/willow_tree.glb",
+      "out": "models/props/willow_tree.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_snow_1.glb",
+      "out": "models/foliage/fir_snow_1.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_snow_2.glb",
+      "out": "models/foliage/fir_snow_2.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/fir_snow_3.glb",
+      "out": "models/foliage/fir_snow_3.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/elder_snow_1.glb",
+      "out": "models/foliage/elder_snow_1.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/elder_snow_2.glb",
+      "out": "models/foliage/elder_snow_2.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/bush_woc.glb",
+      "out": "models/foliage/bush_woc.glb",
+      "type": "static"
+    },
+    {
+      "src": "tmp/asset_src/woc_trees/bush_flowers_woc.glb",
+      "out": "models/foliage/bush_flowers_woc.glb",
+      "type": "static"
+    }
+  ]
+}

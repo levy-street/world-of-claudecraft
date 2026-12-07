@@ -74,6 +74,7 @@ import { type MoverHit, type MoverUpdate, PlacedMovers } from './placed_movers';
 import { placedTextureTierPath } from './placed_texture_tier_core';
 import { adoptDynamicBudgetLight } from './point_light_budget';
 import { buildRockChainModel, buildRockModel, rockSeed } from './rock_gen';
+import { ROCK_RANGE_FLOOR, ROCK_RANGE_SHARE, sizeClassReach } from './size_range_core';
 import { refreshFrozenWorldMatrix } from './static_matrix';
 import { townStyledPlacedTemplate } from './town_styled_placed_assets';
 import { type TreeBuild, treeSeed } from './tree_gen';
@@ -3045,7 +3046,12 @@ export class PlacedAssetsView {
         spriteKind === 'tree'
           ? lodDistsFor(GFX.leanFoliage, GFX.tier).treeFillFar
           : spriteKind === 'rock'
-            ? lodDistsFor(GFX.leanFoliage, GFX.tier).rockFar
+            ? Math.min(
+                lodDistsFor(GFX.leanFoliage, GFX.tier).rockFar,
+                // the scattered rocks' own handoff (size_range_core.ts): its
+                // far sprite starts there, so the placed model ends there too
+                sizeClassReach(fogFar, ROCK_RANGE_SHARE, true, ROCK_RANGE_FLOOR),
+              )
             : Number.POSITIVE_INFINITY;
       // `fogFar + 60` used to be the loose term here, a 60 yd grace so a
       // placement was never culled while still faintly visible through thin

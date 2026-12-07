@@ -12,7 +12,12 @@
 import * as THREE from 'three';
 import { expect, vi } from 'vitest';
 import type { WocCharacterManifest } from '../../src/render/characters/woc_character_manifest';
-import { wocHeadAllUrls } from '../../src/render/characters/woc_head_catalog';
+import {
+  wocHeadAllUrls,
+  wocHeadBaseNode,
+  wocHeadCoreUrl,
+} from '../../src/render/characters/woc_head_catalog';
+import { parseWocRaceBodyUrl } from '../../src/render/characters/woc_race_core';
 import type { Entity } from '../../src/sim/types';
 import { splitHeadScene, wocHeadNodesByFile } from './woc_head_split_fixture';
 
@@ -307,6 +312,57 @@ function baseSource() {
   return { scene, animations: [new THREE.AnimationClip('Idle', 1, [])] };
 }
 
+/** A race body as its file ships: the body node a group of two skinned meshes over ONE
+ *  map, the upper half of the fixture box on `skin_body` and the lower on `plain_body`
+ *  (the loader splits a two-material mesh this way, naming the halves for the node). */
+function twoSurfaceBodySource() {
+  const scene = new THREE.Group();
+  const { root, head } = rigBones(scene);
+  const map = texture('body');
+  const node = new THREE.Group();
+  node.name = 'Character_Body';
+  scene.add(node);
+  scene.updateMatrixWorld(true);
+  const skeleton = new THREE.Skeleton([root, head]);
+  const half = (name: string, material: string, y: number, v: number): void => {
+    const geometry = new THREE.BoxGeometry(1, 0.5, 1);
+    geometry.translate(0, y, 0);
+    // every vertex of a half at one place of the map: the skin's in its top half
+    const uv = geometry.getAttribute('uv');
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.25 + (i % 4) * 0.125, v + (i % 3) * 0.0625);
+    const mesh = new THREE.SkinnedMesh(
+      skinToRoot(geometry),
+      new THREE.MeshStandardMaterial({ name: material, map }),
+    );
+    mesh.name = name;
+    node.add(mesh);
+    mesh.bind(skeleton);
+  };
+  half('Character_Body_1', 'skin_body', 0.25, 0.125);
+  half('Character_Body_2', 'plain_body', -0.25, 0.625);
+  return { scene, animations: [new THREE.AnimationClip('Idle', 1, [])] };
+}
+
+/** A race's own body: the fixture base, and with `tuck` the shape a race body ships to fit
+ *  under armor (woc_race_conform.ts), as the loader hands a file's named morph target over. */
+function raceBodySource(tuck?: number, twoSurfaces = false) {
+  if (twoSurfaces) return twoSurfaceBodySource();
+  const source = baseSource();
+  if (tuck === undefined) return source;
+  const body = source.scene.getObjectByName('Character_Body') as THREE.SkinnedMesh;
+  const position = body.geometry.getAttribute('position');
+  const delta = new Float32Array(position.count * 3);
+  for (let i = 0; i < position.count; i++) {
+    delta[i * 3] = -position.getX(i) * tuck;
+    delta[i * 3 + 2] = -position.getZ(i) * tuck;
+  }
+  body.geometry.morphAttributes.position = [new THREE.Float32BufferAttribute(delta, 3)];
+  body.geometry.morphTargetsRelative = true;
+  body.morphTargetDictionary = { conform: 0 };
+  body.morphTargetInfluences = [0];
+  return source;
+}
+
 /** The armor file of `manifest`: a helm and a chest, rigid on the root bone, on one
  *  material. */
 function armorSource() {
@@ -477,7 +533,8 @@ function pieceMesh(name: string, kit: HeadKit): THREE.Object3D {
     node.add(flatMesh(`eyeliner_${shape}`, kit.liner, LINER_CHIN_DELTA));
     return node;
   }
-  const isBase = name === BASE;
+  // (a race face's base stands in for the human base: one sculpted piece)
+  const isBase = name === BASE || /^WocHead_[A-Z]{2}_base$/.test(name);
   const g = taggedBox(name, isBase ? 0.4 : 0.05, isBase && kit.bigBase);
   const targets = isBase ? Object.keys(BASE_DELTA) : [];
   g.morphAttributes.position = targets.map((t) => {
@@ -496,8 +553,15 @@ function pieceMesh(name: string, kit: HeadKit): THREE.Object3D {
   return m;
 }
 
-/** Type A's split head library: each file a `head` node carrying the pieces it ships. */
-const HEAD_FILES = wocHeadNodesByFile('a');
+/** Type A's split head library, and the race faces of this fit (each its own core file, one
+ *  base piece: woc_race_face_core.ts): each file a `head` node carrying the pieces it ships
+ *  (a race head wears Type A's hairstyle and beard files). */
+const HEAD_FILES = new Map([
+  ...wocHeadNodesByFile('a'),
+  ...wocHeadNodesByFile('oa'),
+  ...wocHeadNodesByFile('ga'),
+  ...wocHeadNodesByFile('na'),
+]);
 function headFile(
   url: string,
   unfoldable: Readonly<Record<string, Unfoldable>>,
@@ -566,6 +630,16 @@ export interface WocVisualHarnessOptions {
   /** No armor file is resident when the harness returns: each lands when the case says
    *  (`landArmor`), as a set does for a crowd that arrived before it. */
   armorHeld?: boolean;
+  /** A race's own body lands when a body asks for it (the stubbed loader answers with the
+   *  fixture base). Off: none ever lands, and every body stands on the fit's shared base. */
+  raceBodies?: boolean;
+  /** With `raceBodies`: every race body carries a tucked shape (its `conform` morph target),
+   *  each vertex drawn in toward the body's upright axis by this share of its distance. */
+  raceTuck?: number;
+  /** With `raceBodies`: every race body ships as its real files do, two surfaces over one
+   *  map (`skin_body` and `plain_body`, a skinned mesh each under the body node), where the
+   *  default fixture body is one mesh on one unnamed material. */
+  raceTwoSurfaces?: boolean;
 }
 
 /** The fixture's coarser levels of one geometry: mid every other triangle of its own index,
@@ -628,6 +702,12 @@ export async function wocVisualHarness(opts: WocVisualHarnessOptions = {}) {
         }
         return Promise.resolve(file(url));
       }
+      // a race's own body never lands here unless the case asks for it (`raceBodies`): the
+      // bodies of this fixture stand on the fit's shared base, the body every case reads
+      if (parseWocRaceBodyUrl(url)) {
+        if (!opts.raceBodies) return new Promise(() => undefined);
+        return Promise.resolve(withLods(raceBodySource(opts.raceTuck, opts.raceTwoSurfaces)));
+      }
       return Promise.resolve(withLods(baseSource()));
     }),
     loadHdr: vi.fn(() => new Promise(() => undefined)),
@@ -662,8 +742,9 @@ export async function wocVisualHarness(opts: WocVisualHarnessOptions = {}) {
   }
   const heads = await import('../../src/render/characters/woc_head_packs');
   if (headPack) {
-    // the whole library resident (but any held file), so every look is born with its head
-    const landed = wocHeadAllUrls('a').filter(
+    // the whole library resident (but any held file), the race faces of this fit too, so
+    // every look is born with its head
+    const landed = [...new Set([...HEAD_FILES.keys()])].filter(
       (url) => !opts.held?.includes(url) && !opts.failed?.includes(url),
     );
     for (const url of landed) heads.ensureWocHeadFile(url);
@@ -749,6 +830,10 @@ export async function wocVisualHarness(opts: WocVisualHarnessOptions = {}) {
     farSurface,
     claimed,
     normScale: assets.prepareVisual(KEY).normScale,
+    /** Whether a race's own body file for the fixture body's fit is resident, asking for
+     *  it when it is not (the stubbed loader answers with the fixture base). */
+    raceBodyResident: (race: 'human' | 'orc' | 'gnome' | 'goblin'): boolean =>
+      assets.visualAssetsResident(KEY, true, race),
     gates,
     farVisual,
     nextFrame: (elapsed = 40) => {

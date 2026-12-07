@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_boneclad_revenant.glb",
+      "out": "models/creatures/woc_boneclad_revenant.glb",
+      "type": "character",
+      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "maxTex": 512
+    }
+  ]
+}

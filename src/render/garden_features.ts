@@ -2,7 +2,7 @@
 // Fountain Court, the tiered fountain itself at the maze's heart, the Great
 // Maze's modeled hedge walls and arches (planned by garden_maze_core over
 // the wall grid world.ts owns, the same cells movement blocking reads), and
-// the specimen elders at the greatTrees spots (the same records the sim's
+// the specimen oaks at the greatTrees spots (the same records the sim's
 // trunk colliders use). Same contract as the sibling realm modules: build
 // once, update(time) animates.
 import * as THREE from 'three';
@@ -23,24 +23,15 @@ import { GFX } from './gfx';
 import { greatTreeScale } from './great_tree_look_core';
 import { cloneMaterialWithHooks } from './material_clone_hooks';
 import { activeWorldPromoted } from './promoted_scenery_gate';
+import { STAND_IN_SWITCHES_WHOLE } from './scenery_bands/material';
 import { prepareSceneryGeometryLod } from './scenery_geometry_lod';
-import { applySurfaceDetail, GREAT_TREE_BARK_DETAIL, isBarkMaterialName } from './worn_stone';
+import { standWocGreatTree } from './woc_great_trees';
+import { WOC_BROAD_LEAF } from './woc_trees_core';
 
 export interface GardenFeaturesView {
   group: THREE.Group;
   update(time: number): void;
 }
-
-// The specimen elders reuse the twisted-elder model the Hollow, the
-// Wraithwood, and the Palmreach already preload, regrown into clipped
-// evergreen giants.
-const GREAT_TREE_URL = '/models/foliage/twisted_1_lod.glb';
-let greatTreeScene: THREE.Group | null = null;
-registerDeferredPreload(() =>
-  loadGltf(GREAT_TREE_URL).then((gltf) => {
-    greatTreeScene = gltf.scene;
-  }),
-);
 
 // The Great Maze's modeled hedge walls and entry arches (user-authored
 // models). The wall grid, cell geometry, and the movement-blocking bands
@@ -99,6 +90,14 @@ function mat(color: number, rough = 0.85): THREE.MeshStandardMaterial | THREE.Me
 }
 
 function mazeMaterial(source: THREE.Material): THREE.Material {
+  const made = mazeMaterialOf(source);
+  // On Low a far piece hands over to its stand-in whole, at the garden's own
+  // line (scenery_bands/policy_core.ts lowSourceReach).
+  made.userData[STAND_IN_SWITCHES_WHOLE] = true;
+  return made;
+}
+
+function mazeMaterialOf(source: THREE.Material): THREE.Material {
   if (GFX.standardMaterials) return cloneMaterialWithHooks(source);
   const from = source as THREE.Material & {
     map?: THREE.Texture | null;
@@ -268,44 +267,26 @@ export function buildGardenFeatures(
   // lollipop tree beside the walks. The garden's greenery is now the hedge
   // lines, the oaks, and the specimen elders below.)
 
-  // --- the specimen elders: the twisted giant regrown clipped and green ---
-  {
-    const clipped = new Map<string, THREE.Material>();
-    const clip = (source: THREE.Material): THREE.Material => {
-      let m2 = clipped.get(source.uuid);
-      if (!m2) {
-        m2 = source.clone();
-        const c = (m2 as THREE.MeshStandardMaterial).color;
-        if (c) c.multiply(new THREE.Color(0.62, 0.98, 0.64));
-        // giant specimen trunks take the coarse landmark bark grain
-        if (isBarkMaterialName(source.name))
-          applySurfaceDetail(m2 as THREE.MeshStandardMaterial, 'bark', GREAT_TREE_BARK_DETAIL);
-        clipped.set(source.uuid, m2);
-      }
-      return m2;
-    };
-    const trees = renderGreatTrees ? (EVERGARDEN_PROPS.greatTrees ?? []) : [];
-    if (greatTreeScene) {
-      for (const t of trees) {
-        const y = terrainHeight(t.x, t.z, seed);
-        if (y < WATER_LEVEL) continue;
-        const tree = greatTreeScene.clone(true);
-        const scale = greatTreeScale(t.r, hash2(t.x, t.z, seed + 6301));
-        tree.position.set(t.x, y - 0.2, t.z);
-        tree.scale.setScalar(scale);
-        tree.rotation.y = hash2(t.z, t.x, seed + 6311) * Math.PI * 2;
-        tree.traverse((obj) => {
-          const mesh = obj as THREE.Mesh;
-          if (mesh.isMesh) {
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            mesh.material = Array.isArray(mesh.material)
-              ? mesh.material.map(clip)
-              : clip(mesh.material);
-          }
-        });
-        group.add(tree);
-      }
+  // --- the specimen trees: the family's great oak, one to a lawn ---
+  // One per greatTrees record (the same spots the sim's trunk colliders
+  // use), sized from the record's radius (great_tree_look_core).
+  if (renderGreatTrees) {
+    for (const t of EVERGARDEN_PROPS.greatTrees ?? []) {
+      const y = terrainHeight(t.x, t.z, seed);
+      if (y < WATER_LEVEL) continue;
+      const tree = standWocGreatTree(
+        'oak',
+        WOC_BROAD_LEAF.garden,
+        t.x,
+        y,
+        t.z,
+        greatTreeScale(t.r, hash2(t.x, t.z, seed + 6301)),
+        hash2(t.z, t.x, seed + 6311) * Math.PI * 2,
+        undefined,
+        undefined,
+        (x, z) => terrainHeight(x, z, seed),
+      );
+      if (tree) group.add(tree);
     }
   }
 

@@ -9,6 +9,7 @@ import {
   GPU_WORK_PRIORITY,
   isGpuQueueShutdown,
 } from './background_gpu_queue';
+import { distanceFadeEnabled } from './distance_fade';
 import { GFX, SCENERY_DETAIL_BANDS } from './gfx';
 import { GHOST_HIDE_ATTRIBUTE } from './instanced_dither_fade';
 import { LowSceneryBands, type SceneryBandsRenderer, sceneryBandsHost } from './scenery_bands';
@@ -783,6 +784,12 @@ export function sceneryFar(
   distance: number,
 ): number {
   return sceneryCullFar(horizon.sceneryCullFar(distance));
+}
+/** Whether real scenery models are built to dissolve in at the end of their
+ *  window (distance_fade_core.ts): the tier whose stand-ins stand behind them.
+ *  Read where a material is BUILT; the fade is in its program. */
+export function lowSceneryDissolves(): boolean {
+  return GFX.tier === 'low' && GFX.sceneryDetail && distanceFadeEnabled();
 }
 export function isLowSceneryCullActive(fogFar: number): boolean {
   return !!lowBands || fogFar <= LOW_SCENERY_BUDGET.full;

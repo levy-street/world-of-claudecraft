@@ -70,3 +70,17 @@ export function applyWocPartVisibility(
   }
   return resolved;
 }
+
+/** Whether a part draws now under `root`: resolved, and one of its nodes shown with every
+ *  ancestor up to `root` (an armor set's piece is hidden behind its compile gate until its
+ *  link settles, its parts already resolved and flagged on). */
+export function wocPartDrawn(parts: WocPartNodes, name: string, root: THREE.Object3D): boolean {
+  const nodes = parts.get(name);
+  if (!nodes) return false;
+  return nodes.some((node) => {
+    for (let at: THREE.Object3D | null = node; at && at !== root; at = at.parent) {
+      if (!at.visible) return false;
+    }
+    return true;
+  });
+}

@@ -12,15 +12,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { WEAPON_SKINS } from '../sim/content/weapon_skins';
-import { CharacterVisual } from './characters';
-import {
-  onCharacterAssetReady,
-  visualAssetsResident,
-  weaponSkinDisplayModel,
-} from './characters/assets';
+import { armoryCharacterFraming } from './armory_preview_framing_core';
+import type { CharacterVisual } from './characters';
+import { onCharacterAssetReady, weaponSkinDisplayModel } from './characters/assets';
 import { weaponSkinModelUrl } from './characters/manifest';
+import { createOwnLookBody, ownLookBodyResident } from './characters/own_look_body';
 import {
-  appearanceSignature,
+  ownLookSignature,
   type PreviewAppearance,
   previewAppearanceVisual,
   previewTryOnMainhand,
@@ -87,13 +85,13 @@ type CachedWeaponRig = {
 /**
  * Whether the try-on body for `appearance` is resident, so createArmoryPreview can build it
  * (a WOC base and clip library stream on first use, and a rig built before they land
- * throws). When not, kicks the fetch and calls `onReady` once, the moment they land.
+ * throws; the look's own race body is waited for too, so the body is never a stand-in).
+ * When not, kicks the fetch and calls `onReady` once, the moment they land.
  */
 export function armoryPreviewReady(appearance: PreviewAppearance, onReady: () => void): boolean {
-  const key = previewAppearanceVisual(appearance).visualKey;
-  if (visualAssetsResident(key)) return true;
+  if (ownLookBodyResident(appearance)) return true;
   const stop = onCharacterAssetReady(() => {
-    if (!visualAssetsResident(key, false)) return;
+    if (!ownLookBodyResident(appearance, false)) return;
     stop();
     onReady();
   });
@@ -154,20 +152,10 @@ export function createArmoryPreview(
   const characterGroup = new THREE.Group();
   scene.add(characterGroup);
   let currentAppearance = appearance;
-  const pv = previewAppearanceVisual(currentAppearance);
-  let appearanceSig = appearanceSignature(appearance);
-  // the player's real hands: a weapon slot with nothing equipped is an empty hand, as in
-  // the world
-  let visual = new CharacterVisual(
-    pv.visualKey,
-    0xffffff,
-    appearance.skin,
-    pv.weaponItemId,
-    pv.weaponOverride,
-    pv.offhandItemId,
-    null,
-    { bareWhenUnarmed: true },
-  );
+  let appearanceSig = ownLookSignature(appearance);
+  // the player's own character (their race's body, their head and size) with their real
+  // hands: a weapon slot with nothing equipped is an empty hand, as in the world
+  let visual = createOwnLookBody(appearance);
   characterGroup.add(visual.root);
   // This rig's camera matches the VFX sprite math's native 35 degree fov.
   visual.setWeaponVfxCameraFov(35);
@@ -184,15 +172,9 @@ export function createArmoryPreview(
     // The try-on holds the real hands, and the offhand rides along so a skin
     // whose type sits in the offhand previews on that hand (the same mirror the
     // world draws); a skin neither hand can show dresses a stand-in mainhand.
-    const rig = new CharacterVisual(
-      nextAppearance.visualKey,
-      0xffffff,
-      currentAppearance.skin,
+    const rig = createOwnLookBody(
+      currentAppearance,
       previewTryOnMainhand(nextSkinId, nextAppearance.weaponItemId, nextAppearance.offhandItemId),
-      nextAppearance.weaponOverride,
-      nextAppearance.offhandItemId,
-      null,
-      { bareWhenUnarmed: true },
     );
     rig.setWeaponVfxCameraFov(35);
     if (nextSkinId) rig.setWeaponSkin(nextSkinId);
@@ -237,8 +219,11 @@ export function createArmoryPreview(
 
   function frameCamera(): void {
     if (mode === 'character') {
-      camera.position.set(0, 1.5, 5.4);
-      camera.lookAt(0, 1.25, 0);
+      // framed by the drawn body: a race that stands taller than the plain body (an orc)
+      // pulls the camera back so its head stays in frame (armory_preview_framing_core.ts)
+      const framing = armoryCharacterFraming(visual.raceDrawnHeight);
+      camera.position.set(0, framing.y, framing.z);
+      camera.lookAt(0, framing.lookY, 0);
     } else {
       // Frame the grounded, normalized model (weaponTargetH tall, hovering by
       // the tier float lift), matching the offline inspector's showcase: the
@@ -340,7 +325,7 @@ export function createArmoryPreview(
 
   /** Rebuild the character rigs for a new appearance. */
   function applyAppearance(next: PreviewAppearance): void {
-    const nextSig = appearanceSignature(next);
+    const nextSig = ownLookSignature(next);
     if (nextSig === appearanceSig) return;
     appearanceSig = nextSig;
     currentAppearance = next;
@@ -350,6 +335,8 @@ export function createArmoryPreview(
     characterRigs.set(skinId ?? '', visual);
     characterGroup.add(visual.root);
     visual.setWeaponVfxPixelScale(pixelHeight());
+    // another look may stand taller or shorter
+    frameCamera();
   }
 
   function disposeWeaponRigs(): void {

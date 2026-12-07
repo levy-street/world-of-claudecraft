@@ -92,7 +92,9 @@ export const SETTING_RANGES = {
   antiAliasing: { min: 0, max: 1, def: 1 },
   bloomQuality: { min: 0, max: 1, def: 1 },
   ambientOcclusion: { min: 0, max: 1, def: 1 },
-  viewDistance: { min: 0, max: 2, def: 1 },
+  // def 0: zone fog (the classic arm) is the default view distance, the same
+  // arm every preset below insane runs (gfx.ts vistaTier).
+  viewDistance: { min: 0, max: 2, def: 0.5 },
   waterQuality: { min: 0, max: 2, def: 1 },
   characterDetail: { min: 0, max: 1, def: 1 },
   dynamicLights: { min: 0, max: 1, def: 1 },
@@ -103,20 +105,25 @@ export const SETTING_RANGES = {
   ghostFade: { min: 0, max: 1, def: 1 },
   // vertical camera field of view in degrees: a wider FOV shows more of the
   // world (good for situational awareness) while a narrower one zooms in. A
-  // comfort/visibility preference. The default was 60 until the painted-world
-  // pass: at 72 a view takes in the sky and the country beyond the nearest wall
-  // or tree (66 changed too little to notice, and 80 added little over 72). A
-  // saved setting is kept; only the default moved.
-  cameraFov: { min: 55, max: 100, def: 72 },
+  // comfort/visibility preference. The default is 60 again: the painted-world
+  // pass had widened it to 72 so a view took in the sky and the country beyond
+  // the nearest wall, but a wide lens also shrinks everything it looks at, and
+  // with the whole world in frame the world read as small. The sky and the far
+  // country now come from the lower camera rest and the longer boom instead
+  // (camera_pitch_range.ts CAM_PITCH_REST / CAM_DIST_REST), and at 60 a keep,
+  // a ridge or a tree line 200 yards off stands about a third taller on
+  // screen. A setting the player moved is kept (view_defaults_core.ts).
+  cameraFov: { min: 55, max: 100, def: 60 },
   // Action Cam shoulder offset (render/action_cam_core.ts): -1 = full left,
   // 0 = centered behind the avatar, 1 = full right. Only read while the
   // actionCam boolean is on; remembered across toggles.
   actionCamShoulder: { min: -1, max: 1, def: 1 },
   // Camera zoom distance (Input.camDist), remembered across sessions like the other
-  // camera settings. Range mirrors Input.zoomBy's clamp; def 12 is the shipped starting
-  // distance. Set by the wheel/pinch zoom (persisted debounced from main.ts), applied back
-  // to Input on boot via the startup apply-all loop and on Reset (issue 1657).
-  cameraZoom: { min: 3, max: 22, def: 12 },
+  // camera settings. Range mirrors Input.zoomBy's clamp; def 17 is the starting distance
+  // (CAM_DIST_REST, camera_pitch_range.ts; it was 12, which filled a sixth of the frame
+  // with the character). Set by the wheel/pinch zoom (persisted debounced from main.ts),
+  // applied back to Input on boot via the startup apply-all loop and on Reset (issue 1657).
+  cameraZoom: { min: 3, max: 22, def: 17 },
   // First person at the closest zoom (render/first_person_core.ts): 0 off (the
   // shipped chase camera), 1 first person showing the body below the head, 2
   // first person with the whole model hidden. Display-only framing; the closest
@@ -188,11 +195,14 @@ export const SETTING_RANGES = {
   gamepadCrossHotbarDisplay: { min: 0, max: 2, def: 0 },
 
   // --- Interface & Comfort pack: presentational HUD tuning, applied via CSS
-  // custom properties in main.ts. All default to 1.0 (unchanged look) and are
-  // purely client-side display choices — they never touch the sim. ---
+  // custom properties in main.ts. Purely client-side display choices: they
+  // never touch the sim. 1.0 is the stylesheet's own size; the unit frames and
+  // the text scales default a step larger (the stock sizes read small beside
+  // the world on a desktop window), and a returning player whose store still
+  // holds the old 1.0 is moved once (game/view_defaults_core.ts). ---
   // Scales the hover tooltip's text so small-screen / low-vision players can
   // read item & ability tooltips without squinting.
-  tooltipScale: { min: 0.85, max: 1.5, def: 1 },
+  tooltipScale: { min: 0.85, max: 1.5, def: 1.1 },
   // The World Map atlas rail's width in author px, set by dragging (or keying)
   // the divider between the rail and the map so long quest titles and the
   // world-quest board stop truncating. Mirrors the range in
@@ -203,13 +213,13 @@ export const SETTING_RANGES = {
   // 11px at stock: on a 4K display at 100% OS scaling, 1.4 still leaves it
   // unreadable, and 2.0 is what restores 1080p-equivalent size. 2.5 leaves
   // headroom for low-vision players and TV distances.
-  chatFontScale: { min: 0.85, max: 2.5, def: 1 },
+  chatFontScale: { min: 0.85, max: 2.5, def: 1.15 },
   // Dims the chat frame's backdrop so it obscures less of the world (1 = the
   // classic opaque frame, lower = more see-through).
   chatOpacity: { min: 0.3, max: 1, def: 1 },
   // Scales floating combat text (the damage/heal numbers over units). Bigger
   // for readability on a TV; smaller to declutter a busy fight.
-  fctScale: { min: 0.7, max: 1.8, def: 1 },
+  fctScale: { min: 0.7, max: 1.8, def: 1.15 },
   // How large the nameplate dot row draws, 100% to 300% of the plate-native
   // size. Plate space is small and the row's countdown is a number a player
   // reads mid-fight, so 100% is deliberately the FLOOR rather than the middle:
@@ -226,17 +236,20 @@ export const SETTING_RANGES = {
   hudOpacity: { min: 0.5, max: 1, def: 1 },
   // Scales the ENTIRE in-game HUD layer (#ui) up or down via CSS zoom, so every
   // fixed-px frame/label/button grows together — the global "fonts too small"
-  // remedy that the per-element tooltip/chat/fct scales can't cover. 1.0 = stock.
+  // remedy that the per-element tooltip/chat/fct scales can't cover. 1.0 = stock,
+  // and the stored default: on a desktop's first boot main.ts fits it to the window
+  // instead (fittedUiScale in game/view_defaults_core.ts), so the HUD fills a large
+  // display the way it fills a laptop one.
   uiScale: { min: 0.75, max: 2, def: 1 },
   // Scales just the player unit frame (portrait, name, hp/resource bars, combo
   // pips) via --player-frame-scale, so it can shrink toward the target frame's
   // compact read without touching the rest of the HUD. Pairs with the frame's
   // move/lock button (MovableFrame): moved, it also adopts the target frame's
   // narrow bar width. 1.0 = stock.
-  playerFrameScale: { min: 0.7, max: 1.15, def: 1 },
+  playerFrameScale: { min: 0.7, max: 1.15, def: 1.15 },
   // The target frame's twin of playerFrameScale, via --target-frame-scale.
   // Same children-zoom trick (the frame itself is drag-positioned). 1.0 = stock.
-  targetFrameScale: { min: 0.7, max: 1.15, def: 1 },
+  targetFrameScale: { min: 0.7, max: 1.15, def: 1.15 },
   // Real-dimension sizing for the player/target unit frames, the raid-frame
   // model: the interface editor's edge drags write these settings, so the
   // bars RE-LAY-OUT at their crisp text size instead of transform-stretching.
@@ -779,6 +792,18 @@ export const BOOL_SETTINGS = {
   // (loadedBoolDefault), so a returning player is never stopped to re-pick a preset they
   // already play on. reset() returns it to false, so Reset to Defaults asks again.
   graphicsPromptAnswered: { def: false },
+  // internal, never shown in the options UI: set true once main.ts has moved this browser's
+  // stored view settings onto the current defaults (game/view_defaults_core.ts): the camera
+  // lens and boom, and a HUD scale fitted to the window. def MUST be false for the same
+  // reason graphicsDefaultApplied's is (save() def-fills every key), and a store persisted
+  // before this key existed loads it false, which is exactly what runs the one-time move
+  // for a returning player. reset() clears it, so Reset to Defaults fits the HUD again.
+  viewDefaultsApplied: { def: false },
+  // internal, never shown in the options UI: set true once the stored View Distance has been
+  // moved onto the layered haze default (game/view_defaults_core.ts movedViewDistance). Its own
+  // marker because the renderer reads it at boot, before main.ts runs (gfx.ts
+  // storedViewDistance). def MUST be false, for graphicsDefaultApplied's reason.
+  layeredHazeDefaultApplied: { def: false },
 } as const;
 
 export type NumericSettingKey = keyof typeof SETTING_RANGES;

@@ -203,9 +203,14 @@ describe('foliage LOD: the lean-arm treeline never ends in clear air', () => {
     const starved = detailAt(vale, 0);
     const rested = detailAt(vale, 1);
 
+    // (Since the blend law went to nine tenths, 2026-11-24, the floor sits past
+    // the STARVED cull, 0.78 of the wall: a rested frame ends its trees on the
+    // floor, and a starved one retreats only as far as the cull itself, which
+    // is still deeper in the fog than the old seven-tenths floor ever was.)
     expect(starved.detailFar).toBeGreaterThan(LOD_HIGH.treeDetailFar * WORST_SCALE);
     expect(rested.detailFar).toBe(vale.near + IMPOSTOR_MIN_FOG_BLEND * (vale.far - vale.near));
-    expect(starved.detailFar).toBe(rested.detailFar); // fog floor dominates: no pop either way
+    expect(starved.detailFar).toBe(starved.fogLimit);
+    expect(starved.detailFar).toBeGreaterThan(vale.near + 0.7 * (vale.far - vale.near));
   });
 
   it('short-fog realms retreat the boundary to the fog floor', () => {
@@ -214,12 +219,16 @@ describe('foliage LOD: the lean-arm treeline never ends in clear air', () => {
     // trees were drawn right up to the line that culled them (measured live:
     // core 1.36M triangles past any use).
     const marsh = fogOf('marsh');
-    const floor = marsh.near + IMPOSTOR_MIN_FOG_BLEND * (marsh.far - marsh.near); // 138
+    const floor = marsh.near + IMPOSTOR_MIN_FOG_BLEND * (marsh.far - marsh.near);
 
+    // At full quality the trees end on the floor, inside the cull; as the
+    // budget trims the cull under the floor they end on the cull, never past it.
+    const rested = detailAt(marsh, 1);
+    expect(rested.detailFar).toBe(floor);
+    expect(rested.detailFar).toBeLessThan(rested.fogLimit);
     for (const q of [0.5, 0.72, 1]) {
       const { detailFar, fogLimit } = detailAt(marsh, q);
-      expect(detailFar, `quality ${q} must leave an impostor band`).toBeLessThan(fogLimit);
-      expect(detailFar).toBe(floor);
+      expect(detailFar, `quality ${q}`).toBe(Math.min(floor, fogLimit));
     }
     // At the starved floor the cull line sits under the fog floor: no band, and
     // real trees run to the cull rather than past it.
@@ -286,8 +295,10 @@ describe('foliage LOD: the governor formulas are pinned', () => {
 
   it('the blend law constant', () => {
     // Every impostor guarantee above is relative to this; a silent relaxation
-    // (0.7 -> 0.75 passed every relative test) must not slip through.
-    expect(IMPOSTOR_MIN_FOG_BLEND).toBe(0.7);
+    // (0.7 -> 0.75 passed every relative test) must not slip through. Raised
+    // to 0.9 on 2026-11-24 on the maintainer's word: with no sprites behind
+    // them, trees ending at seven tenths fog popped in and out in plain view.
+    expect(IMPOSTOR_MIN_FOG_BLEND).toBe(0.9);
   });
 });
 

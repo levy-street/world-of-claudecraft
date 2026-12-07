@@ -387,6 +387,11 @@ export const RETIRED_KEYS = [
   'guide.combat.unstuckBody',
   'guide.commandsPage.unstuck',
   'guide.glossary.unstuckDef',
+  // View Distance is no longer a dial: every preset and mix runs the low draw
+  // distance (render/gfx.ts vistaTier, 2026-11-24), so the options card and the
+  // guide's settings page dropped its row.
+  'guide.settingsPage.rowViewDistance',
+  'hudChrome.options.gfxViewDistance',
 ];
 
 export const RETIRED_KEY_SET = new Set(RETIRED_KEYS);

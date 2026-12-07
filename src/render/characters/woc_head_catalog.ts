@@ -23,8 +23,16 @@
 // role as a prefix (skin_, eye_, hair_, brow_, liner_, metal_): see
 // WocHeadTintRole.
 
-/** The head type a body fit wears. */
-export type WocHeadType = 'a' | 'b';
+/** The head type a body wears. `a` and `b` are the two human heads, one per body fit,
+ *  built from swappable pieces. The others are the race heads (woc_race_core.ts picks one
+ *  by race and body fit): each is a sculpted face of its own (WocHeadTypeDef.face) offering
+ *  the same face parts and sliders as the human head of its body fit (WocHeadTypeDef.source),
+ *  as shapes of its own sculpt, and wearing that human head's hairstyles, facial hair and
+ *  piercings moved onto it (woc_race_face_core.ts). */
+export type WocHeadType = 'a' | 'b' | 'oa' | 'ob' | 'ga' | 'gb' | 'na' | 'nb';
+
+/** The two human heads, the ones built from swappable pieces. */
+export type WocHumanHeadType = 'a' | 'b';
 
 /** The swappable feature slots, in creation-menu order. */
 export type WocHeadSlot = 'hair' | 'beard' | 'nose' | 'mouth' | 'brows' | 'ears' | 'eyes';
@@ -143,7 +151,55 @@ export interface WocHeadTypeDef {
   /** The i18n key of the type's name in the body-type picker. */
   readonly labelKey: string;
   readonly slots: Readonly<Record<WocHeadSlot, readonly WocHeadVariant[]>>;
+  /** The look a fresh character of the type opens on (a race face's own sculpt in every face
+   *  part, with the race's own hairstyle and facial hair: an orc's topknot, a gnome's big
+   *  moustache). */
   readonly defaults: WocHeadLook;
+  /** A race head: the human head it is made from (its files, its pieces' node names and
+   *  their tint rows). Absent on the two human heads. */
+  readonly source?: WocHumanHeadType;
+  /** A race head's own opening colours and face sliders (a gnome's copper hair). Absent on
+   *  the two human heads, which open on the default appearance's. */
+  readonly opens?: WocHeadOpening;
+  /** A race head: drawn as its own sculpted face (its own core file, one piece: its base,
+   *  with the race's own eyes, nose, mouth, brows and ears) wearing its human head's
+   *  hairstyles, facial hair and piercings moved onto it (woc_race_face_core.ts). Its nose,
+   *  mouth, brows, ears and eyes offer the human head's variants as shapes of the sculpt
+   *  itself (wocRaceFeatureMorph: `default` is the sculpt as it is), with no mesh of their
+   *  own. */
+  readonly face?: true;
+}
+
+/** A colour as an appearance stores it: hue in degrees, saturation and lightness 0 to 1. */
+export type WocHeadHsl = readonly [number, number, number];
+
+/** The colours and face slider values a race head opens on: every one still a choice the
+ *  player can change, as on the human heads. */
+export interface WocHeadOpening {
+  /** The hair's colour (the brows and the facial hair open on it too). */
+  readonly hair: WocHeadHsl;
+  /** The eyes' colour. */
+  readonly eye: WocHeadHsl;
+  /** Face slider values off the usual default (WOC_HEAD_MORPH_RANGE), each in its range. */
+  readonly shape: Readonly<Partial<Record<WocHeadMorph, number>>>;
+  /** Face slider values a drawn helm or hood holds the face to at the least, where the
+   *  sculpt's own shape stands proud of the headgear fitted round the human head (the
+   *  goblin man's wide jaw corners meet a hood's cowl: wocHeadDrawnMorphs). Absent: none. */
+  readonly underHelm?: Readonly<Partial<Record<WocHeadMorph, number>>>;
+  /** The bust's neck stays as sculpted under a collar worn with the hair out (a robe's back
+   *  collar with no hood), tucking only under a hood or a helm with a neck guard: tucked
+   *  there it pulled away from the hair and bared the body's painted shirt collar, where the
+   *  neck clears that collar untucked (wocHeadCollarMorphs). Absent: it tucks under every
+   *  collar (the goblin woman's neck stands through a robe's collar untucked). */
+  readonly untuckedUnderBareCollar?: boolean;
+  /** How far round the hue wheel from the face's measured skin a texel still takes the skin
+   *  tone (degrees: whole up to the first, none past the second), where the face's paint
+   *  shades its skin in another hue that should follow the tone as the human face's shading
+   *  does (the orc woman's tan mask across her nose and cheeks, the goblin woman's tan nose
+   *  and cheeks: on a grey or a clay skin they read as orange makeup). Absent: the human
+   *  head's band (woc_head_look_core.ts WOC_SKIN_TONE_BAND). War paint and a painted collar
+   *  stay as painted either way: the tone's saturation gate keeps them. */
+  readonly skinBand?: readonly [number, number];
 }
 
 const v = (slot: WocHeadSlot, id: string): WocHeadVariant => ({
@@ -164,107 +220,254 @@ const BEARDS: readonly WocHeadVariant[] = [
   v('beard', 'chinstrap'),
 ];
 
-export const WOC_HEAD_TYPES: Readonly<Record<WocHeadType, WocHeadTypeDef>> = {
-  a: {
-    type: 'a',
-    fit: 'male',
-    labelKey: 'auth.bodyTypeA',
-    slots: {
-      hair: [
-        v('hair', 'swept'),
-        v('hair', 'long'),
-        v('hair', 'mohawk'),
-        v('hair', 'quiff'),
-        v('hair', 'undercut'),
-        v('hair', 'topknot'),
-        v('hair', 'shoulder'),
-        // Type B's styles, fitted onto the Type A head (owner call 2026-10-01)
-        v('hair', 'ponytail'),
-        v('hair', 'braid'),
-        v('hair', 'waves'),
-        v('hair', 'bald'),
-      ],
-      beard: BEARDS,
-      nose: [v('nose', 'default'), v('nose', 'broad'), v('nose', 'aquiline')],
-      mouth: [v('mouth', 'default'), v('mouth', 'full'), v('mouth', 'smirk')],
-      brows: [
-        v('brows', 'default'),
-        v('brows', 'slim'),
-        v('brows', 'arched'),
-        v('brows', 'relaxed'),
-        v('brows', 'soft_arch'),
-        v('brows', 'rounded'),
-      ],
-      ears: [v('ears', 'default'), v('ears', 'large'), v('ears', 'pointed')],
-      eyes: [v('eyes', 'default'), v('eyes', 'almond'), v('eyes', 'hooded')],
-    },
-    // the authoring file's opening look (short boxed beard, relaxed brows), with the swept
-    // hairstyle as the default (owner call 2026-10-01; it was the topknot)
-    defaults: {
-      hair: 'swept',
-      beard: 'boxed',
-      nose: 'default',
-      mouth: 'default',
-      brows: 'relaxed',
-      ears: 'default',
-      eyes: 'default',
-      piercing: 'none',
-    },
+const TYPE_A: WocHeadTypeDef = {
+  type: 'a',
+  fit: 'male',
+  labelKey: 'auth.bodyTypeA',
+  slots: {
+    hair: [
+      v('hair', 'swept'),
+      v('hair', 'long'),
+      v('hair', 'mohawk'),
+      v('hair', 'quiff'),
+      v('hair', 'undercut'),
+      v('hair', 'topknot'),
+      v('hair', 'shoulder'),
+      // Type B's styles, fitted onto the Type A head (owner call 2026-10-01)
+      v('hair', 'ponytail'),
+      v('hair', 'braid'),
+      v('hair', 'waves'),
+      v('hair', 'bald'),
+    ],
+    beard: BEARDS,
+    nose: [v('nose', 'default'), v('nose', 'broad'), v('nose', 'aquiline')],
+    mouth: [v('mouth', 'default'), v('mouth', 'full'), v('mouth', 'smirk')],
+    brows: [
+      v('brows', 'default'),
+      v('brows', 'slim'),
+      v('brows', 'arched'),
+      v('brows', 'relaxed'),
+      v('brows', 'soft_arch'),
+      v('brows', 'rounded'),
+    ],
+    ears: [v('ears', 'default'), v('ears', 'large'), v('ears', 'pointed')],
+    eyes: [v('eyes', 'default'), v('eyes', 'almond'), v('eyes', 'hooded')],
   },
-  b: {
-    type: 'b',
-    fit: 'female',
-    labelKey: 'auth.bodyTypeB',
-    slots: {
-      hair: [
-        v('hair', 'waves'),
-        v('hair', 'ponytail'),
-        v('hair', 'braid'),
-        v('hair', 'bob'),
-        v('hair', 'crown'),
-        v('hair', 'twins'),
-        v('hair', 'curls'),
-        // Type A's styles, fitted onto the Type B head (owner call 2026-10-01)
-        v('hair', 'undercut'),
-        v('hair', 'topknot'),
-        v('hair', 'shoulder'),
-        v('hair', 'bald'),
-      ],
-      beard: BEARDS,
-      nose: [v('nose', 'default'), v('nose', 'button'), v('nose', 'soft')],
-      mouth: [
-        v('mouth', 'default'),
-        v('mouth', 'full'),
-        v('mouth', 'relaxed'),
-        v('mouth', 'cupids_bow'),
-        v('mouth', 'narrow'),
-        v('mouth', 'thin'),
-        v('mouth', 'rounded'),
-      ],
-      brows: [
-        v('brows', 'default'),
-        v('brows', 'soft'),
-        v('brows', 'straight'),
-        v('brows', 'relaxed'),
-        v('brows', 'soft_arch'),
-        v('brows', 'rounded'),
-      ],
-      ears: [v('ears', 'default'), v('ears', 'round'), v('ears', 'pointed')],
-      eyes: [v('eyes', 'default'), v('eyes', 'almond'), v('eyes', 'hooded')],
-    },
-    // the authoring file's own opening look (braid, relaxed brows), clean shaven
-    defaults: {
-      hair: 'braid',
-      beard: 'none',
-      nose: 'default',
-      mouth: 'default',
-      brows: 'relaxed',
-      ears: 'default',
-      eyes: 'default',
-      piercing: 'none',
-    },
+  // the authoring file's opening look (short boxed beard, relaxed brows), with the swept
+  // hairstyle as the default (owner call 2026-10-01; it was the topknot)
+  defaults: {
+    hair: 'swept',
+    beard: 'boxed',
+    nose: 'default',
+    mouth: 'default',
+    brows: 'relaxed',
+    ears: 'default',
+    eyes: 'default',
+    piercing: 'none',
   },
 };
+
+const TYPE_B: WocHeadTypeDef = {
+  type: 'b',
+  fit: 'female',
+  labelKey: 'auth.bodyTypeB',
+  slots: {
+    hair: [
+      v('hair', 'waves'),
+      v('hair', 'ponytail'),
+      v('hair', 'braid'),
+      v('hair', 'bob'),
+      v('hair', 'crown'),
+      v('hair', 'twins'),
+      v('hair', 'curls'),
+      // Type A's styles, fitted onto the Type B head (owner call 2026-10-01)
+      v('hair', 'undercut'),
+      v('hair', 'topknot'),
+      v('hair', 'shoulder'),
+      v('hair', 'bald'),
+    ],
+    beard: BEARDS,
+    nose: [v('nose', 'default'), v('nose', 'button'), v('nose', 'soft')],
+    mouth: [
+      v('mouth', 'default'),
+      v('mouth', 'full'),
+      v('mouth', 'relaxed'),
+      v('mouth', 'cupids_bow'),
+      v('mouth', 'narrow'),
+      v('mouth', 'thin'),
+      v('mouth', 'rounded'),
+    ],
+    brows: [
+      v('brows', 'default'),
+      v('brows', 'soft'),
+      v('brows', 'straight'),
+      v('brows', 'relaxed'),
+      v('brows', 'soft_arch'),
+      v('brows', 'rounded'),
+    ],
+    ears: [v('ears', 'default'), v('ears', 'round'), v('ears', 'pointed')],
+    eyes: [v('eyes', 'default'), v('eyes', 'almond'), v('eyes', 'hooded')],
+  },
+  // the authoring file's own opening look (braid, relaxed brows), clean shaven
+  defaults: {
+    hair: 'braid',
+    beard: 'none',
+    nose: 'default',
+    mouth: 'default',
+    brows: 'relaxed',
+    ears: 'default',
+    eyes: 'default',
+    piercing: 'none',
+  },
+};
+
+/** The slots a race head's sculpted face carries itself, as shapes of its own. */
+export const WOC_RACE_FACE_SLOTS: readonly WocHeadSlot[] = [
+  'nose',
+  'mouth',
+  'brows',
+  'ears',
+  'eyes',
+];
+
+/** The morph a race face carries for one variant of one of its own slots: the variant's lean
+ *  built onto the race's sculpt (scripts/assets/woc_character/race_face_features.mjs names
+ *  them the same). `default` is the sculpt as it is, with no morph. */
+export function wocRaceFeatureMorph(slot: WocHeadSlot, id: string): string {
+  return `WR_${slot[0].toUpperCase()}${slot.slice(1)}_${id}`;
+}
+
+/** A race face's ears folded under a worn helm or hood: drawn in toward their roots and in
+ *  against the head, the tips most. A race's sculpted ears stand out where the human head's
+ *  sit inside the headgear fitted round it, so a hair-hiding helm drives it (never a creator
+ *  pick; woc_head_look_core.ts wocHeadHelmMorphs). Every race face carries it
+ *  (race_face_features.mjs builds it). */
+export const WOC_RACE_EARS_FOLDED_MORPH = 'WR_Ears_folded';
+
+/** A race face's neck tucked under a collar (a hood's cowl, a robe's back collar, a helm's
+ *  neck guard): its bust's neck drawn in at the back and sides, the most at its cut and none
+ *  by the jaw. The neck rides the head rigidly while a collar hugs the body's, so the kit's
+ *  collar test drives it, the same all-or-nothing test the body's own neck tucks by
+ *  (woc_race_conform.ts WocRaceConform.collarFor; woc_head_look_core.ts
+ *  wocHeadCollarMorphs). Every race face carries it. */
+export const WOC_RACE_NECK_TUCKED_MORPH = 'WR_Neck_tucked';
+
+/** A human head's neck tucked under a collar: the same shape and trigger as a race face's
+ *  (WOC_RACE_NECK_TUCKED_MORPH). The human heads' shipped files carry none, so it is made
+ *  onto each one's base piece when its file is first prepared (woc_head_neck_tuck.ts); without
+ *  it the human woman's nape stood through the back of every hood. */
+export const WOC_HEAD_NECK_TUCKED_MORPH = 'FS_Neck_tucked';
+
+/** The metal a race face's piercings are drawn in (linear RGB, a plain iron): the pieces are
+ *  its human head's, polished gold there, and gold reads loud against an orc's, a goblin's or a
+ *  gnome's skin, where iron sits with it (a brighter silver and a darker iron read no better).
+ *  The human heads keep their gold. */
+export const WOC_RACE_PIERCING_METAL: readonly [number, number, number] = [0.5, 0.5, 0.53];
+
+/** A race head: its own sculpted face wearing its fit's human hairstyles, facial hair and
+ *  piercings, offering its human head's face part variants as shapes of its own sculpt and
+ *  opening on the sculpt as it is (every part `default`, the chin slider at the sculpt's
+ *  own width) and the race's own picks and colours. */
+const raceHead = (
+  type: WocHeadType,
+  source: WocHeadTypeDef,
+  defaults: Pick<WocHeadLook, 'hair' | 'beard'>,
+  opens: WocHeadOpening,
+): WocHeadTypeDef => {
+  const opening: WocHeadLook = { ...source.defaults, ...defaults, piercing: 'none' };
+  for (const slot of WOC_RACE_FACE_SLOTS) opening[slot] = 'default';
+  return {
+    type,
+    fit: source.fit,
+    source: source.type as WocHumanHeadType,
+    labelKey: source.labelKey,
+    slots: source.slots,
+    defaults: opening,
+    // the chin slider's 0 is the sculpt's own jaw (FS_Chin_Softness only ever narrows it)
+    opens: { ...opens, shape: { chinWidth: 0, ...opens.shape } },
+    face: true,
+  };
+};
+
+// The race heads' opening colours: swatches of the creator's own palettes (the hair's
+// WOC_HAIR_COLORS, the eyes' WOC_EYE_COLORS), so each opens on a named swatch.
+const BLACK_HAIR: WocHeadHsl = [220, 0.1, 0.07];
+const DARK_BROWN_HAIR: WocHeadHsl = [20, 0.35, 0.14];
+const COPPER_HAIR: WocHeadHsl = [20, 0.72, 0.42];
+const RED_HAIR: WocHeadHsl = [6, 0.7, 0.38];
+const AMBER_EYES: WocHeadHsl = [36, 0.85, 0.45];
+
+/** The skin tone's band on a face whose paint shades its skin in a warmer hue
+ *  (WocHeadOpening.skinBand): whole to 45 degrees off the skin's hue, none past 65. Both
+ *  women read better with it at their opening skin and on grey, clay and rust; the orc man
+ *  and the goblin man read better with the human band (his tan round the eyes lights his
+ *  face on a grey skin), and the gnomes look the same either way. */
+const WIDE_SKIN_BAND: readonly [number, number] = [45, 65];
+const BLUE_EYES: WocHeadHsl = [210, 0.6, 0.45];
+const GREEN_EYES: WocHeadHsl = [115, 0.4, 0.35];
+
+export const WOC_HEAD_TYPES: Readonly<Record<WocHeadType, WocHeadTypeDef>> = {
+  a: TYPE_A,
+  b: TYPE_B,
+  // an orc: black hair in a topknot and a short beard
+  oa: raceHead(
+    'oa',
+    TYPE_A,
+    { hair: 'topknot', beard: 'chin' },
+    { hair: BLACK_HAIR, eye: AMBER_EYES, shape: {} },
+  ),
+  // (an orc woman's neck clears a robe's collar as sculpted: tucked there with her braid out,
+  // it bared her shirt collar under the braid; her paint's tan mask takes the skin tone
+  // within the wider band)
+  ob: raceHead(
+    'ob',
+    TYPE_B,
+    { hair: 'braid', beard: 'none' },
+    {
+      hair: BLACK_HAIR,
+      eye: AMBER_EYES,
+      shape: {},
+      untuckedUnderBareCollar: true,
+      skinBand: WIDE_SKIN_BAND,
+    },
+  ),
+  // a goblin: a dark crest, clean shaven (a red tail on a goblin woman). His own jaw is wider
+  // at its corners than a hood's cowl fitted round the human head: under headgear it softens
+  // at the least to the human head's own default chin (0.65), which clears every hood
+  ga: raceHead(
+    'ga',
+    TYPE_A,
+    { hair: 'mohawk', beard: 'none' },
+    { hair: DARK_BROWN_HAIR, eye: AMBER_EYES, shape: {}, underHelm: { chinWidth: 0.65 } },
+  ),
+  // (her tan nose and cheeks take the skin tone within the wider band too; her orange war
+  // paint stays as painted)
+  gb: raceHead(
+    'gb',
+    TYPE_B,
+    { hair: 'ponytail', beard: 'none' },
+    { hair: RED_HAIR, eye: AMBER_EYES, shape: {}, skinBand: WIDE_SKIN_BAND },
+  ),
+  // a gnome: copper hair and a big moustache (twin tails on a gnome woman)
+  na: raceHead(
+    'na',
+    TYPE_A,
+    { hair: 'quiff', beard: 'handlebar' },
+    { hair: COPPER_HAIR, eye: BLUE_EYES, shape: {} },
+  ),
+  // (a gnome woman's neck, like the orc woman's, clears a robe's collar as sculpted)
+  nb: raceHead(
+    'nb',
+    TYPE_B,
+    { hair: 'twins', beard: 'none' },
+    { hair: COPPER_HAIR, eye: GREEN_EYES, shape: {}, untuckedUnderBareCollar: true },
+  ),
+};
+
+/** The human head a type is made from (a human head is its own). */
+export function wocHeadSourceType(type: WocHeadType): WocHumanHeadType {
+  return WOC_HEAD_TYPES[type].source ?? (type as WocHumanHeadType);
+}
 
 // --- the split head library -------------------------------------------------
 //
@@ -282,27 +485,40 @@ const PACK_DIR = 'models/chars/players/woc';
  *  beard shares the group file. */
 const BEARDS_WITH_OWN_FILE: ReadonlySet<string> = new Set(['handlebar']);
 
-/** A type's core file: the base head, eyes, brows, noses, lips, ears, piercings. */
+/** A type's core file: the base head, eyes, brows, noses, lips, ears, piercings (a race
+ *  head's is its own sculpted face; its piercings are its human head's, wocHeadPiercingUrl). */
 export function wocHeadCoreUrl(type: WocHeadType): string {
-  return `${PACK_DIR}/head_type_${type}_core.glb`;
+  // a race head's core is its own sculpted face; a human head's, its whole face library
+  return WOC_HEAD_TYPES[type].face
+    ? `${PACK_DIR}/head_type_${type}_core.glb`
+    : `${PACK_DIR}/head_type_${wocHeadSourceType(type)}_core.glb`;
+}
+
+/** The file a type's piercings ship in: its human head's core (a race face wears the human
+ *  head's piercings moved onto it). */
+export function wocHeadPiercingUrl(type: WocHeadType): string {
+  return `${PACK_DIR}/head_type_${wocHeadSourceType(type)}_core.glb`;
 }
 
 /** The file one hair or beard variant ships in, or null for a variant with no
  *  mesh (bald, clean shaven). Every other slot rides the core file. */
 export function wocHeadPieceUrl(type: WocHeadType, slot: WocHeadSlot, id: string): string | null {
-  if (slot === 'hair') return id === 'bald' ? null : `${PACK_DIR}/head_type_${type}_hair_${id}.glb`;
+  const own = wocHeadSourceType(type);
+  if (slot === 'hair') return id === 'bald' ? null : `${PACK_DIR}/head_type_${own}_hair_${id}.glb`;
   if (slot === 'beard') {
     if (id === 'none') return null;
     return BEARDS_WITH_OWN_FILE.has(id)
-      ? `${PACK_DIR}/head_type_${type}_beard_${id}.glb`
-      : `${PACK_DIR}/head_type_${type}_beards.glb`;
+      ? `${PACK_DIR}/head_type_${own}_beard_${id}.glb`
+      : `${PACK_DIR}/head_type_${own}_beards.glb`;
   }
   return wocHeadCoreUrl(type);
 }
 
-/** Every file of a type's split library (the export writes exactly these). */
+/** Every file a type's pieces ship in: its core, its hairstyles' and facial hair's files,
+ *  and (a race face) its human head's core, where the piercings it wears ship
+ *  (wocHeadPiercingUrl; a human head's are in its own core). */
 export function wocHeadAllUrls(type: WocHeadType): string[] {
-  const out = new Set<string>([wocHeadCoreUrl(type)]);
+  const out = new Set<string>([wocHeadCoreUrl(type), wocHeadPiercingUrl(type)]);
   for (const slot of ['hair', 'beard'] as const) {
     for (const x of WOC_HEAD_TYPES[type].slots[slot]) {
       const url = wocHeadPieceUrl(type, slot, x.id);
@@ -312,7 +528,8 @@ export function wocHeadAllUrls(type: WocHeadType): string[] {
   return [...out];
 }
 
-/** The files a look needs drawn: the core, plus its hair and beard files. */
+/** The files a look needs drawn: the core, plus its hair and beard files (and, for a race
+ *  face wearing piercings, its human head's core, where they ship). */
 export function wocHeadLookUrls(
   type: WocHeadType,
   look: Partial<WocHeadLook> | null | undefined,
@@ -323,11 +540,14 @@ export function wocHeadLookUrls(
     const url = wocHeadPieceUrl(type, slot, resolved[slot]);
     if (url) out.add(url);
   }
+  if (resolved.piercing !== 'none') out.add(wocHeadPiercingUrl(type));
   return [...out];
 }
 
-/** The head type a stored body pick wears (male body = Type A, female = Type B). */
-export function wocHeadTypeForGender(gender: string | undefined | null): WocHeadType {
+/** The HUMAN head type a stored body pick wears (male body = Type A, female = Type B):
+ *  the type every stored head pick is read against, whatever the race. The head a body
+ *  actually DRAWS also depends on its race: woc_race_core.ts wocRaceHeadType. */
+export function wocHeadTypeForGender(gender: string | undefined | null): WocHumanHeadType {
   return gender === 'female' ? 'b' : 'a';
 }
 
@@ -368,17 +588,24 @@ export function resolveWocHeadLook(
   };
 }
 
-const letter = (type: WocHeadType): string => type.toUpperCase();
+/** The letter a type's hairstyles and facial hair ship under: its human head's (a race head
+ *  hangs the human head's own). */
+const letter = (type: WocHeadType): string => wocHeadSourceType(type).toUpperCase();
 
 /** The base head node of a type. */
 export function wocHeadBaseNode(type: WocHeadType): string {
-  return `WocHead_${letter(type)}_base`;
+  // (a race head's base is its own sculpted face, named for it)
+  return WOC_HEAD_TYPES[type].face
+    ? `WocHead_${type.toUpperCase()}_base`
+    : `WocHead_${letter(type)}_base`;
 }
 
 /** The node names one slot variant draws ([] for a variant with no mesh: bald,
  *  clean shaven). */
 export function wocHeadVariantNodes(type: WocHeadType, slot: WocHeadSlot, id: string): string[] {
   if ((slot === 'hair' && id === 'bald') || (slot === 'beard' && id === 'none')) return [];
+  // a race face's own feature: a shape of its base (wocRaceFeatureMorph), no piece
+  if (WOC_HEAD_TYPES[type].face && WOC_RACE_FACE_SLOTS.includes(slot)) return [];
   const stem = `WocHead_${letter(type)}_${slot}_${id}`;
   return PAIRED_SLOTS.has(slot) ? [`${stem}_L`, `${stem}_R`] : [stem];
 }
@@ -399,8 +626,27 @@ export function wocHeadAllNodes(type: WocHeadType): string[] {
   return out;
 }
 
+/**
+ * Whether a head type can wear a helm or a hood. Every one was fitted round the modular
+ * human head, whose hairstyle hides under it, and every head type is that head (a race's is
+ * reshaped, and so is the helm it wears: woc_race_armor_fit.ts), so every type does.
+ */
+export function wocHeadWearsHelm(_type: WocHeadType): boolean {
+  return true;
+}
+
 /** Slots a worn helm hides (its shell covers them; the face and facial hair stay). */
 export const WOC_HEAD_HIDDEN_UNDER_HELM: readonly WocHeadSlot[] = ['hair'];
+
+/** Piercing sites a worn helm hides on a race face: its ears' (WOC_RACE_EARS_FOLDED_MORPH
+ *  folds them, a long sideways ear's lobe too, and a piercing does not fold with them); the
+ *  headgear covers the ears they hang from. A human head's ear piercings sit inside its helm. */
+export const WOC_RACE_PIERCINGS_HIDDEN_UNDER_HELM: readonly WocPiercingSite[] = [
+  'lobe_l',
+  'lobe_r',
+  'rim_l',
+  'rim_r',
+];
 
 /** The nodes a look draws. `helm` is true while a helm (or hood) is shown. */
 export function wocHeadVisibleNodes(
@@ -414,7 +660,9 @@ export function wocHeadVisibleNodes(
     if (opts.helm && WOC_HEAD_HIDDEN_UNDER_HELM.includes(slot)) continue;
     out.push(...wocHeadVariantNodes(type, slot, resolved[slot]));
   }
+  const folded = opts.helm && WOC_HEAD_TYPES[type].face === true;
   for (const site of WOC_PIERCING_PRESETS[resolved.piercing] ?? []) {
+    if (folded && WOC_RACE_PIERCINGS_HIDDEN_UNDER_HELM.includes(site)) continue;
     out.push(wocHeadPiercingNode(type, site));
   }
   return out;

@@ -4,6 +4,7 @@ import {
   type Camera,
   CineonToneMapping,
   ColorManagement,
+  DataTexture,
   GLSL3,
   LinearToneMapping,
   NeutralToneMapping,
@@ -24,6 +25,12 @@ import { PALETTE_GRADE_GLSL, paletteGradeUniforms } from './palette_lab';
 import { CEL_INK_GLSL } from './post_cel_ink_glsl';
 import { CLARITY_GLSL } from './post_clarity_glsl';
 import { FINITE_GUARD_GLSL } from './post_finite_guard_glsl';
+import { renderLayerDisabled } from './render_dev_flags';
+
+// `?inkmask=off` (render_dev_flags.ts): an all-ones mask, the ink as it was before
+// camera ghosts marked themselves, for an A/B in one build.
+const WHITE_MASK = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+WHITE_MASK.needsUpdate = true;
 
 interface TimeUniform {
   value: number;
@@ -404,6 +411,7 @@ export class OutputGradePass extends Pass {
     uInputTexelSize: { value: Vector2 };
     uSpirit: { value: number };
     tCelDepth: { value: Texture | null };
+    tCelMask: { value: Texture | null };
     uCelInk: { value: Vector4 };
     uCelTap: { value: Vector2 };
     uClarity: { value: Vector3 };
@@ -438,6 +446,7 @@ export class OutputGradePass extends Pass {
       uInputTexelSize: { value: new Vector2(0, 0) },
       uSpirit: { value: 0 },
       tCelDepth: { value: null },
+      tCelMask: { value: null },
       // x ink, y saturation, z camera near, w camera far
       uCelInk: { value: new Vector4(0, 1, 0.1, 1000) },
       uCelTap: { value: new Vector2(0, 0) },
@@ -544,6 +553,8 @@ export class OutputGradePass extends Pass {
   private updateCelInk(celInk: GradeCelInk, renderer: WebGLRenderer): void {
     const depth = celInk.depthTarget();
     this.uniforms.tCelDepth.value = depth.depthTexture;
+    // the colour that depth was drawn with carries the ghost ink mark in its alpha
+    this.uniforms.tCelMask.value = renderLayerDisabled('inkmask') ? WHITE_MASK : depth.texture;
     const tap = celInk.inkWidth * Math.max(1, renderer.getPixelRatio());
     this.uniforms.uCelTap.value.set(
       tap / Math.max(1, depth.width),

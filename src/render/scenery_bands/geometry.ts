@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { geometryLodVariant } from '../assets/geometry_lod';
 
 let simplifier: typeof import('meshoptimizer').MeshoptSimplifier | undefined;
 let loading: Promise<void> | undefined;
@@ -42,13 +43,29 @@ export function prepareSceneryBandGeometry(): Promise<void> {
   return loading;
 }
 
+/** How a stand-in's triangles are chosen. 'stored' takes the level the model
+ * file itself carries (assets/geometry_lod.ts: cut by the asset build with the
+ * texture mapping kept, where the run-time cuts here go by position alone and
+ * smear a painted surface), and is the careful cut for a model with none.
+ * (Folding edges all the way to a target was tried for the Great Maze's far
+ * hedges and stops at about the stored level's count: the model's many seams
+ * lock it. Only the grid clustering of 'coarse' goes lower, and it scrambles
+ * the paint.) */
+export type SceneryReductionMode = 'quality' | 'palm' | 'coarse' | 'stored';
+
 /** Matches the measured prototype, including its nonempty fallback. The
  * targets are per source part, not ratios of a possibly enormous original. */
 export function sceneryBandIndices(
   geometry: THREE.BufferGeometry,
   targetTriangles: number,
-  mode: 'quality' | 'palm' | 'coarse',
+  requested: SceneryReductionMode,
 ): Uint32Array {
+  let mode = requested;
+  if (mode === 'stored') {
+    const far = geometryLodVariant(geometry, 'far');
+    if (far !== geometry && far.index) return Uint32Array.from(far.index.array);
+    mode = 'quality';
+  }
   if (!simplifier) throw new Error('Scenery geometry has not been prepared');
   const MeshoptSimplifier = simplifier;
   const p = geometry.attributes.position;

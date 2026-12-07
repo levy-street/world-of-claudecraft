@@ -10,6 +10,7 @@ import {
 } from '../sim/pitched_segment';
 import type { BuildingDef, ZonePropsDef } from '../sim/types';
 import { terrainHeight } from '../sim/world';
+import { applyArrivalFor, arrivalGoneFor } from './arrival_fade';
 import { loadGltf, releaseGltf } from './assets/loader';
 import { mediaAssetExists } from './assets/media';
 import { registerDeferredPreload } from './assets/preload';
@@ -1515,6 +1516,8 @@ function buildFromTemplates(
         target.group.visible =
           roofVisibilityPlan.visible &&
           townRootVisible(reveal, staticPiecewise, buildingRootBase + index);
+        // a building that was out of range comes in as a fade (arrival_fade_core.ts)
+        if (!target.group.visible) arrivalGoneFor(target);
         if (!roofVisibilityPlan.visible) continue;
         if (target.interiors && target.interiors.length > 0) {
           const bDx = cullX - target.x;
@@ -1540,6 +1543,8 @@ function buildFromTemplates(
           dt,
           reducedMotion,
         );
+        if (target.group.visible)
+          applyArrivalFor(target, target.mats, target.alpha, dt, reducedMotion);
       }
     },
   };

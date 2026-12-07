@@ -182,13 +182,28 @@ const FERAL_LOADOUT = {
 // 2956/134/10804.75625/6. The tank probe at 42920 moved inside its bands (wolf
 // incoming 216 to 218, bear 139 both times, threat product 214.5 and
 // Marrowbreak snap 1012.44 unchanged), so its figures stand.
+// RE-MEASURED 2026-11-24 for the bruin arm only, when a tree's collision
+// circle became its species' real trunk width (src/sim/tree_species.ts: a
+// great oak or a colossus is several yards across, where every tree was one
+// narrow post) and six trees that then stood on authored content were cleared
+// by name (src/sim/decoration_exclusions.ts). No druid, combat or tuning code
+// moved: trunk colliders are world-gen inputs (world mobs are pushed out of
+// the wider trunks and wander round them, and every idle wander draws from
+// the shared stream), so this seed's trace re-rolls. With the old trunk width
+// and those six trees put back, the same tree measures the 2026-11-11 row and
+// this test passes on it. Bruin 2956/134/10804.75625/6 to
+// 3668/134/13716.59375/6 (the same six payoffs and the same incoming, so the
+// rotation did not change: more of its swings landed). Moongrove
+// (6169/256/6170/7) and wildfang (6522/197/7642.523/10) stayed inside their
+// bands and keep their anchors; the tank probe at 42920 is unchanged (wolf
+// incoming 218, bear 139, threat product 214.5, Marrowbreak snap 1012.44).
 const LIVE_MOB_MEASURED = {
   // Release merge: the caster picker excludes healer gear; Bruin gains its new
   // double-swing/rage cadence. Authored-world wander also changes shared RNG.
   // Re-measured at 42420 with the unchanged 8% bands and exact payoff counts.
   moongrove: { damage: 6145, incomingDamage: 265, threat: 6146, payoffs: 7 },
   wildfang: { damage: 6455, incomingDamage: 198, threat: 7564.0325, payoffs: 10 },
-  bruin: { damage: 2956, incomingDamage: 134, threat: 10804.75625, payoffs: 6 },
+  bruin: { damage: 3668, incomingDamage: 134, threat: 13716.59375, payoffs: 6 },
 } as const;
 const BRUIN_TANK_MEASURED = {
   wolfIncomingDamage: 216,

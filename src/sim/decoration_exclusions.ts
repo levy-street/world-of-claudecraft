@@ -156,6 +156,22 @@ const EXCLUSIONS = [
   { x: 113.21, z: 715.414 },
   { x: 127.18, z: 687.533 },
   { x: 129.304, z: 692.734 },
+  // TRUNKS COLLIDE AT THEIR SPECIES' WIDTH NOW (tree_species.ts: a vale's great
+  // oak is three and a half yards through where every tree used to be one slim
+  // circle), and these stood where that width closes something authored round
+  // the old one. Each is named by what it blocked:
+  // the willow beside the Willowfen's sixth wood node (the gatherer's stand spot)
+  { x: -408.581, z: 581.791 },
+  // the great oak over one of the Eastbrook freight yard's crates
+  { x: -58.156, z: -67.527 },
+  // the tree on a piece of the Farshore salvage quest's shipwreck debris
+  { x: 381.875, z: 124.76 },
+  // the great oak in the Eastbrook graveyard route's churchyard gap
+  { x: 27.131, z: -91.585 },
+  // the trees on two caravan ambush rings (a wave mob would spawn inside the
+  // trunk): the Willowfen caravan's last wave, and Bram's escort on Farshore
+  { x: -402.515, z: 319.494 },
+  { x: 261.987, z: 19.684 },
 ];
 
 /** Scatter keeps this far off the Mirefen tavern's walls (a trunk, a canopy or a rock

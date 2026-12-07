@@ -29,6 +29,7 @@ export type SpiritVeilPass = 'depth' | 'color' | 'decal';
 export type SpiritVeilWocLayer =
   | 'skin'
   | 'skin_suit'
+  | 'skin_body'
   | 'eye'
   | 'hair'
   | 'brow'
@@ -144,7 +145,7 @@ function canonicalShape(tuple: SpiritVeilTuple): SpiritVeilShape {
  *  stand-in reproduces (or is not a veil key at all). */
 export function spiritVeilTupleOfKey(key: string): SpiritVeilTuple | null {
   const match =
-    /^(depth|color|decal):([sr])(\+map)?:(\d+)(?:!woc-(skin|skin_suit|eye|hair|brow|merged-one|merged-both))?$/.exec(
+    /^(depth|color|decal):([sr])(\+map)?:(\d+)(?:!woc-(skin|skin_suit|skin_body|eye|hair|brow|merged-one|merged-both))?$/.exec(
       key,
     );
   if (!match) return null;
@@ -182,16 +183,20 @@ export const SPIRIT_VEIL_FAMILY: readonly SpiritVeilTuple[] = [
     (morphTargets): SpiritVeilTuple => ({ pass: 'depth', skinned: true, map: false, morphTargets }),
   ),
   { pass: 'depth', skinned: false, map: false, morphTargets: 0 },
-  // WOC bodies and their baked far surfaces carry the same live tint layer;
-  // rigid head pieces carry the four head roles, and merged far heads two sides.
-  ...(['skin', 'skin_suit', 'eye', 'hair', 'brow'] as const).flatMap((woc) =>
-    (woc === 'skin_suit' ? [false, true] : [false]).map(
+  // WOC bodies and their baked far surfaces carry the same live tint layer (the
+  // shared body's atlas, and a race body behind its skin mask: skinned near, rigid
+  // in the far bake); rigid head pieces carry the four head roles, and merged far
+  // heads two sides.
+  ...(['skin', 'skin_suit', 'skin_body', 'eye', 'hair', 'brow'] as const).flatMap((woc) =>
+    (woc === 'skin_suit' || woc === 'skin_body' ? [false, true] : [false]).map(
       (skinned): SpiritVeilTuple => ({ pass: 'color', skinned, map: true, morphTargets: 0, woc }),
     ),
   ),
   // Split WOC heads retain their authored rigid position morphs. These rows
-  // are derived independently from every shipped head file by the census.
-  ...[1, 3, 4, 5, 6, 9].map(
+  // are derived independently from every shipped head file by the census, the
+  // human heads' base pieces with the one shape the head store makes at load
+  // (their tucked neck, woc_head_neck_tuck.ts: 6 and 9 shipped, 7 and 10 drawn).
+  ...[1, 3, 4, 5, 7, 10].map(
     (morphTargets): SpiritVeilTuple => ({
       pass: 'depth',
       skinned: false,
@@ -207,7 +212,7 @@ export const SPIRIT_VEIL_FAMILY: readonly SpiritVeilTuple[] = [
       morphTargets,
     }),
   ),
-  ...[1, 3, 4, 5, 6, 9].map(
+  ...[1, 3, 4, 5, 7, 10].map(
     (morphTargets): SpiritVeilTuple => ({
       pass: 'color',
       skinned: false,
@@ -227,6 +232,16 @@ export const SPIRIT_VEIL_FAMILY: readonly SpiritVeilTuple[] = [
   ),
   { pass: 'color', skinned: false, map: true, morphTargets: 4, woc: 'eye' },
   { pass: 'color', skinned: false, map: true, morphTargets: 4, woc: 'brow' },
+  // A race's own sculpted face (woc_race_face_core.ts) carries the creator's face shapes and
+  // what armour tucks in (its ears under a helm, its neck under a collar): 20 morph targets
+  // on a male face, 24 on a female (race_face_features.mjs), on each of its surfaces: its
+  // skin, its eyeballs and the rest of its paint, plain.
+  ...[20, 24].flatMap((morphTargets): SpiritVeilTuple[] => [
+    { pass: 'color', skinned: false, map: true, morphTargets, woc: 'skin' },
+    { pass: 'color', skinned: false, map: true, morphTargets, woc: 'eye' },
+    { pass: 'color', skinned: false, map: true, morphTargets },
+    { pass: 'depth', skinned: false, map: false, morphTargets },
+  ]),
   ...(['merged-one', 'merged-both'] as const).map(
     (woc): SpiritVeilTuple => ({ pass: 'color', skinned: false, map: true, morphTargets: 0, woc }),
   ),

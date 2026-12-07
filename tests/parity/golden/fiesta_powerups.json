@@ -8,8 +8,8 @@
     "hazard ring burn (fiestaRingDamage) outside the closing ring",
     "down + respawn-timer revive (fiestaRevive)"
   ],
-  "draws": 4858,
-  "drawDigest": "13ddd07a",
+  "draws": 4862,
+  "drawDigest": "0c7260f4",
   "frames": [
     {
       "tick": 0,
@@ -406,8 +406,8 @@
       "state": "006f2a54",
       "events": "741638a5",
       "rng": {
-        "draws": 2940,
-        "digest": "938c05aa"
+        "draws": 2939,
+        "digest": "aa84c4e2"
       }
     },
     {
@@ -439,8 +439,8 @@
       "state": "50ec916e",
       "events": "741638a5",
       "rng": {
-        "draws": 3210,
-        "digest": "63d20a1b"
+        "draws": 3213,
+        "digest": "882480e1"
       }
     },
     {
@@ -450,8 +450,8 @@
       "state": "f9967146",
       "events": "741638a5",
       "rng": {
-        "draws": 3289,
-        "digest": "0a02b903"
+        "draws": 3294,
+        "digest": "004502f2"
       }
     },
     {
@@ -461,8 +461,8 @@
       "state": "0162f9c3",
       "events": "741638a5",
       "rng": {
-        "draws": 3401,
-        "digest": "dd48fb50"
+        "draws": 3402,
+        "digest": "297f1131"
       }
     },
     {
@@ -472,8 +472,8 @@
       "state": "57b76e0e",
       "events": "741638a5",
       "rng": {
-        "draws": 3484,
-        "digest": "5d4fa6dd"
+        "draws": 3479,
+        "digest": "a50f9f12"
       }
     },
     {
@@ -483,8 +483,8 @@
       "state": "2b6d9587",
       "events": "741638a5",
       "rng": {
-        "draws": 3568,
-        "digest": "e562a368"
+        "draws": 3555,
+        "digest": "d247bde8"
       }
     },
     {
@@ -494,8 +494,8 @@
       "state": "e8b935e3",
       "events": "e8af42fc",
       "rng": {
-        "draws": 3652,
-        "digest": "4021a526"
+        "draws": 3632,
+        "digest": "ad4c39b3"
       }
     },
     {
@@ -505,8 +505,8 @@
       "state": "4cc965cf",
       "events": "e8af42fc",
       "rng": {
-        "draws": 3738,
-        "digest": "4b2f0c20"
+        "draws": 3724,
+        "digest": "b87cf1ba"
       }
     },
     {
@@ -516,8 +516,8 @@
       "state": "bf53219d",
       "events": "2c2be050",
       "rng": {
-        "draws": 3812,
-        "digest": "1ffbf67a"
+        "draws": 3807,
+        "digest": "a65206de"
       }
     },
     {
@@ -527,8 +527,8 @@
       "state": "daaf3d50",
       "events": "e8af42fc",
       "rng": {
-        "draws": 3882,
-        "digest": "a45be7ff"
+        "draws": 3896,
+        "digest": "af92bd20"
       }
     },
     {
@@ -538,8 +538,8 @@
       "state": "2afd61ea",
       "events": "7790f359",
       "rng": {
-        "draws": 3961,
-        "digest": "7b9e8a1f"
+        "draws": 3970,
+        "digest": "8870c20b"
       }
     },
     {
@@ -549,8 +549,8 @@
       "state": "b8770409",
       "events": "ad091ff2",
       "rng": {
-        "draws": 4060,
-        "digest": "1d1d9ebd"
+        "draws": 4055,
+        "digest": "7604bf5f"
       }
     },
     {
@@ -560,8 +560,8 @@
       "state": "2fa66b2d",
       "events": "657b46d9",
       "rng": {
-        "draws": 4127,
-        "digest": "61e9077e"
+        "draws": 4130,
+        "digest": "9f6d8a2e"
       }
     },
     {
@@ -571,8 +571,8 @@
       "state": "f13e1186",
       "events": "eca61d6e",
       "rng": {
-        "draws": 4209,
-        "digest": "bdbaed59"
+        "draws": 4210,
+        "digest": "804120e2"
       }
     },
     {
@@ -582,8 +582,8 @@
       "state": "6cb4fc2b",
       "events": "eca61d6e",
       "rng": {
-        "draws": 4305,
-        "digest": "ed84509d"
+        "draws": 4321,
+        "digest": "eb697902"
       }
     },
     {
@@ -593,8 +593,8 @@
       "state": "84fbea0c",
       "events": "eca61d6e",
       "rng": {
-        "draws": 4402,
-        "digest": "e9e0b87e"
+        "draws": 4419,
+        "digest": "4e549895"
       }
     },
     {
@@ -604,8 +604,8 @@
       "state": "5df70af1",
       "events": "d104f495",
       "rng": {
-        "draws": 4490,
-        "digest": "b09c57ea"
+        "draws": 4500,
+        "digest": "8a65be2e"
       }
     },
     {
@@ -615,8 +615,8 @@
       "state": "b0d19edf",
       "events": "118b8c30",
       "rng": {
-        "draws": 4590,
-        "digest": "0665ccde"
+        "draws": 4588,
+        "digest": "ab9e7bbc"
       }
     },
     {
@@ -626,8 +626,8 @@
       "state": "66cf0f70",
       "events": "4631ff4f",
       "rng": {
-        "draws": 4672,
-        "digest": "fe9a96fa"
+        "draws": 4674,
+        "digest": "c5c1dbdf"
       }
     },
     {
@@ -637,8 +637,8 @@
       "state": "6c544e5f",
       "events": "0917a498",
       "rng": {
-        "draws": 4741,
-        "digest": "1fba0786"
+        "draws": 4743,
+        "digest": "8d3afdd2"
       }
     },
     {
@@ -648,8 +648,8 @@
       "state": "9d150357",
       "events": "e8af42fc",
       "rng": {
-        "draws": 4831,
-        "digest": "f61948ae"
+        "draws": 4835,
+        "digest": "7f59bcc9"
       }
     },
     {
@@ -659,8 +659,8 @@
       "state": "3ea4af07",
       "events": "741638a5",
       "rng": {
-        "draws": 4858,
-        "digest": "13ddd07a"
+        "draws": 4862,
+        "digest": "0c7260f4"
       },
       "label": "final",
       "players": [

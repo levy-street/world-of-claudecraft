@@ -74,6 +74,7 @@ import {
   WOC_ARMOR_CONTAINER,
   wocArmorContainers,
   wocArmorPackAwaitsPrepare,
+  wocArmorPackAwaitsRaceFit,
   wocArmorPackResident,
   wocArmorPieces,
 } from './woc_armor_packs';
@@ -312,7 +313,12 @@ export function attachWocArmorAtBuild(
     const tier = currentWocArmorTier(detail);
     for (const set of wocManifestSets(manifest)) {
       const url = wocSetFileNow(manifest.fit, set, tier, fetch);
-      if (!url || (patient && wocArmorPackAwaitsPrepare(url))) continue;
+      // (a race body's file is fitted to the race as a unit of its own too)
+      if (
+        !url ||
+        (patient && (wocArmorPackAwaitsPrepare(url) || wocArmorPackAwaitsRaceFit(url, model)))
+      )
+        continue;
       attachWocArmorPack(model, url, set, manifest, lod);
     }
   }
@@ -629,8 +635,10 @@ export class WocArmorDressing {
     if (current && this.refused.get(set)?.has(url)) return did;
     const schedule = this.host.schedule;
     if (schedule) {
-      // prepared first, as a unit of its own (the store's): an attach only binds
+      // prepared first, as a unit of its own (the store's), then fitted to the race body this
+      // character draws, another (woc_race_armor_fit.ts): an attach only binds
       if (wocArmorPackAwaitsPrepare(url)) return did | WAITING;
+      if (wocArmorPackAwaitsRaceFit(url, this.host.model)) return did | WAITING;
       if (!attach) {
         this.requestAttach(set, schedule);
         // (a host whose queue ran the unit inside the ask has the file on already)
@@ -638,7 +646,10 @@ export class WocArmorDressing {
           ? did
           : did | WAITING;
       }
-    } else if (leavesPrepareToQueue(this.detail) && wocArmorPackAwaitsPrepare(url)) {
+    } else if (
+      leavesPrepareToQueue(this.detail) &&
+      (wocArmorPackAwaitsPrepare(url) || wocArmorPackAwaitsRaceFit(url, this.host.model))
+    ) {
       // a crowd character with no queue of its own yet (between its build and its gate):
       // the prepare is the store's unit all the same, never paid where the body stands
       return did | WAITING;

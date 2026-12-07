@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import type { BuildingDef, PromotedScenery } from '../sim/types';
 import { terrainHeight } from '../sim/world';
+import { applyArrivalFor, arrivalGoneFor } from './arrival_fade';
 import { loadGltf, releaseGltf } from './assets/loader';
 import { mediaAssetExists } from './assets/media';
 import { registerDeferredPreload } from './assets/preload';
@@ -37,6 +38,7 @@ import {
   type OccluderFadeMat,
   prefetchOccluderFadeWithin,
 } from './occluder_fade';
+import { occluderFadeFloor } from './occluder_fade_core';
 import { type PlacedTextureTier, placedTextureTierPath } from './placed_texture_tier_core';
 import { createPlacedTownInteriors } from './placed_town_interiors';
 import { activeWorldPromoted } from './promoted_scenery_gate';
@@ -402,6 +404,8 @@ export function createPlacedTownKit(spec: PlacedTownSpec) {
           );
           target.group.visible =
             visibilityPlan.visible && townRootVisible(reveal, piecewise, index);
+          // a building that was out of range comes in as a fade (arrival_fade_core.ts)
+          if (!target.group.visible) arrivalGoneFor(target);
           if (!visibilityPlan.visible) continue;
           const bDx = cullX - target.x;
           const bDz = cullZ - target.z;
@@ -424,7 +428,10 @@ export function createPlacedTownKit(spec: PlacedTownSpec) {
             target.hidden,
             dt,
             reducedMotion,
+            occluderFadeFloor(visibilityPlan.lensInside),
           );
+          if (target.group.visible)
+            applyArrivalFor(target, target.materials, target.alpha, dt, reducedMotion);
         }
       },
     };

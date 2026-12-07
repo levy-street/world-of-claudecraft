@@ -91,7 +91,7 @@ describe('the painted ground sets and the files on disk', () => {
     ].map((m) => ({ before: m[1], after: m[2] }));
   }
 
-  it('reads the five files of a painted set off terrain.ts', () => {
+  it('reads the six files of a painted set off terrain.ts', () => {
     expect(
       paintedFileShapes()
         .map(({ before, after }) => `${before}Painted${after}`)
@@ -104,6 +104,8 @@ describe('the painted ground sets and the files on disk', () => {
       'Painted_Meadow_Color.jpg',
       'Painted_Meadow_NormalGL.png',
       'Painted_Rock_Color.jpg',
+      // (the snow of the built-in world; an authored map keeps its own Snow004)
+      'Painted_Snow_Color.jpg',
     ]);
   });
 

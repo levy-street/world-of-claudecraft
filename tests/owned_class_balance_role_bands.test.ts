@@ -53,7 +53,17 @@ describe('owned-class level 20 balance harness (sustained role bands)', () => {
       // collider and follow-up movement fixture merges: the hunted stream
       // shifted again. Full floor stays at 1.08; diet actual 1.1039, so keep a
       // tight 1.10 floor and the existing ceiling.
-      expect(warspiritArea.dps / warspiritSingle.dps).toBeGreaterThanOrEqual(band(1.08, 1.1));
+      // Re-measured 2026-11-24, when a tree's collision circle became its
+      // species' real trunk width (src/sim/tree_species.ts) and six trees were
+      // cleared by name for it: trunk colliders are world-gen inputs, so the
+      // hunted stream shifted once more (with the old trunks back, this test
+      // passes on the 1.10 floor). Full actual 1.1355 (5 seeds), inside its
+      // 1.08 to 1.18; diet actual 1.0937 (2 seeds), under the tight 1.10 only.
+      // Warspirit cleaves as it did on the wider sample; it is the two-seed
+      // window that drifted, so the diet floor drops to the full one (as the
+      // Vespers pair below did on 2026-08-30) instead of being carried above a
+      // value it no longer reaches.
+      expect(warspiritArea.dps / warspiritSingle.dps).toBeGreaterThanOrEqual(band(1.08, 1.08));
       expect(warspiritArea.dps / warspiritSingle.dps).toBeLessThanOrEqual(band(1.18, 1.22));
       // Vespers area/single: full actual 1.4041, diet actual 1.4475; the diet
       // floor rises to 1.29 with the same relative margin.

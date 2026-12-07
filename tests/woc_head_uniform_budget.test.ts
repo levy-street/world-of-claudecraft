@@ -185,6 +185,7 @@ const THREE_SIDE: Readonly<Record<Lib, readonly string[]>> = {
     'vec3 fogColor',
     'float fogNear',
     'float fogFar',
+    'vec2 wocHazeKnee',
     'bool receiveShadow',
     'vec3 ambientLightColor',
     'vec3 directionalLights.direction',
@@ -219,6 +220,7 @@ const THREE_SIDE: Readonly<Record<Lib, readonly string[]>> = {
     'vec3 fogColor',
     'float fogNear',
     'float fogFar',
+    'vec2 wocHazeKnee',
     'bool receiveShadow',
     'vec3 ambientLightColor',
     'vec3 directionalLights.direction',
@@ -318,7 +320,8 @@ describe('the merged head program under the guaranteed fragment uniform vectors'
       // literal: what three and the tier's own layers declare for this material in the world
       // scene (the lights are 46 of it on either shader: 4 a carrier, 2 the sun, 3 the
       // hemisphere, 1 the ambient; the dormant Gloamveil climb is 2 of it on both)
-      expect(three).toBe(lib === 'standard' ? 75 : 73);
+      // (the haze knee, height_haze_core.ts, is one of it: a vec2 every fogged program reads)
+      expect(three).toBe(lib === 'standard' ? 76 : 74);
       expect(uniformVectorRows(named(plain.uniforms, /Lights?\b|ambientLightColor/))).toBe(
         4 * carriers + 2 + 3 + 1,
       );
@@ -344,19 +347,20 @@ describe('the merged head program under the guaranteed fragment uniform vectors'
       // browser suite reads a few fewer off the linked standard program: a driver drops what
       // a layer declares and leaves unread, the roughness and the metalness here; the camera
       // position is read, by the Gloamveil climb every rig material carries)
-      expect(uniformVectorRows(struck.uniforms)).toBe(lib === 'standard' ? 160 : 158);
+      expect(uniformVectorRows(struck.uniforms)).toBe(lib === 'standard' ? 161 : 159);
     },
   );
 
   it('prices a slot and a carrier at four vectors each: what the room left would take', () => {
     // arithmetic on the count above (the slot count is a constant: no program is rebuilt
-    // at another): four tables a slot, so the 64 vectors left under the limit are sixteen
-    // more slots and no more, or sixteen more carriers
+    // at another): four tables a slot, so the 63 vectors left under the limit are fifteen
+    // more slots and no more, or fifteen more carriers (it was 64 and sixteen until the
+    // haze knee took a vector of every fogged program)
     const { uniforms } = mergedHeadUniforms('standard', carriers, true);
     const rows = uniformVectorRows(uniforms);
     const left = GUARANTEED_FRAGMENT_UNIFORM_VECTORS - rows;
-    expect(left).toBe(64);
-    expect(Math.floor(left / 4)).toBe(16);
+    expect(left).toBe(63);
+    expect(Math.floor(left / 4)).toBe(15);
     // ...and a carrier really costs four of it: the same program under four fewer
     const fewer = mergedHeadUniforms('standard', carriers - 4, true);
     expect(rows - uniformVectorRows(fewer.uniforms)).toBe(16);

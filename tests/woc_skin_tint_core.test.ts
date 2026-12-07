@@ -55,6 +55,12 @@ describe('wocMeshTint: which mesh takes which tint', () => {
       'Character_Body',
       'Character_Body_bodymerged',
     ]);
+    // a body never takes a face's own skin band, a race's included: its clothes are painted in
+    // warm hues the wider band would recolour
+    for (const type of ['a', 'b', 'oa', 'ob', 'ga', 'gb', 'na', 'nb'] as const) {
+      expect(WOC_BODY_SKIN_REF[type].band, type).toBeUndefined();
+      expect(wocMeshTint({ name: 'Character_Body' }, type)?.band, type).toBeUndefined();
+    }
   });
 
   it('never tints an armor part, whatever it is named, nor any other mesh', () => {
@@ -74,6 +80,14 @@ describe('wocMeshTint: which mesh takes which tint', () => {
       expect(tint).toEqual({ role, ref });
       expect(tint?.surface).toBeUndefined();
     }
+    // a race face's skin stamped with its own band keeps it; no band stamped, none carried
+    expect(
+      wocMeshTint({ name: 'WocHead_GB_base', role: 'skin', ref, band: [45, 65] }, 'gb'),
+    ).toEqual({ role: 'skin', ref, band: [45, 65] });
+    expect(wocMeshTint({ name: 'WocHead_GB_base', role: 'skin', ref, band: null }, 'gb')).toEqual({
+      role: 'skin',
+      ref,
+    });
     // a piece stamped with a role but no measured reference keeps its baked colour
     expect(wocMeshTint({ name: 'WocHead_A_base', role: 'skin', ref: null }, 'a')).toBeNull();
     expect(wocMeshTint({ name: 'WocHead_A_base', role: 'hair' }, 'a')).toBeNull();

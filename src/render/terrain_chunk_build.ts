@@ -42,13 +42,14 @@ import type { TerrainCut, TerrainKnockout } from '../sim/types';
 import { generateDecorationsInBounds, roadDistance, waterLevel, zoneBiomeAt } from '../sim/world';
 import { groundPaletteFor, groundPaletteVersion } from './ground_palette_override_core';
 import { type ImpactCraterTerrainBlend, impactCraterTerrainBlend } from './impact_terrain';
+import { lowGroundMask } from './low_ground_core';
 import { clamp01 } from './num_clamp';
 import { makeShoreProbe, type ShoreProbe, shoreWaterGate } from './shore_water_gate_core';
 import { buildCutClip, CUT_CELL_KEEP, type CutClipResult } from './terrain_cut_clip_core';
 import { buildCutRim, type CutRimArrays } from './terrain_cut_rim_core';
 import { meshTerrainHeight } from './terrain_mesh_height';
 import { paintTintAt } from './terrain_paint_tint';
-import { BIOME_PALETTE, ROCK_SLOPE_START, TERRAIN_TONES } from './terrain_palette';
+import { BIOME_PALETTE, RIM_LOW_TINT, ROCK_SLOPE_START, TERRAIN_TONES } from './terrain_palette';
 
 const SKIRT_DROP = 0.3;
 // Three-quad tiles keep a compact working set across both diagonal choices.
@@ -65,7 +66,7 @@ interface VertexSample {
   color: [number, number, number];
   splat: [number, number, number, number]; // grass, dirt, rock, sand
   extra: [number, number, number, number]; // mud, snow, impact scorch, impact ash
-  lowMask: [number, number]; // road/path weight, water-gated beach sand weight
+  lowMask: [number, number]; // road/path weight, then beach sand (+) or hard ground (-)
 }
 
 // Shared scratch colors for the palette blend (hot loop, avoid allocation).
@@ -593,14 +594,20 @@ function sampleVertex(state: ChunkGeometryBuildState, ci: number, cj: number): V
   );
   const rim = clamp01(edge / 64);
   if (rim > 0) {
-    cTmp.lerp(hazyPeakC, rim * 0.95);
+    // Only ground that RISES out there is a distant peak. The wall this was
+    // written for is gone from most of the rim (what stands in the band now is
+    // beach and low coast, towns included), and a flat headland washed to
+    // pale blue rock read as a frozen pond. Low ground takes the far vista's
+    // own faint wash (RIM_LOW_TINT), so the two tiers still agree.
+    const rimAlt = clamp01((h - 12) / 30);
+    cTmp.lerp(hazyPeakC, rim * (RIM_LOW_TINT + (0.95 - RIM_LOW_TINT) * rimAlt));
     // same wide, noise-broken ramp as the interior snow above: a pure
     // height threshold snowed every terrace tread above the line uniformly,
     // turning the rim's 2D terrace lattice into a white/grey checkerboard
     const rimSnow = clamp01((h - 21 + (snowPatch - 0.5) * 12) / 26) * rim * 0.8;
     cTmp.lerp(snowCapC, rimSnow);
     snow = Math.max(snow, rimSnow);
-    lerpSplat(w, 2, rim * 0.85);
+    lerpSplat(w, 2, rim * rimAlt * 0.85);
   }
   // Hill-scale tone drift: a very-low-frequency value swing so one region's
   // fields and faces sit a few percent lighter or darker than the next.
@@ -663,6 +670,13 @@ function sampleVertex(state: ChunkGeometryBuildState, ci: number, cj: number): V
       }
     }
   }
+  // What the Lambert tier's painted ground stands on (low_ground_core.ts): the
+  // ember realm's ash and the paint-only volcano and cave floors are bare
+  // ground whatever layer the splat tier draws them in, and a desert is sand
+  // with no beach about it.
+  const ashen = biome === 'ember' ? w[3] : biome === 'volcano' || biome === 'cave' ? 1 : 0;
+  const lowStoneW = Math.max(w[2], ashen);
+  const lowSandW = biome === 'desert' ? Math.max(beachSandW, 0.4) : beachSandW;
   return {
     height: h,
     slope,
@@ -670,7 +684,7 @@ function sampleVertex(state: ChunkGeometryBuildState, ci: number, cj: number): V
     color: [cTmp.r, cTmp.g, cTmp.b],
     splat: w,
     extra: [mud, snow, impact.scorch, impact.ash],
-    lowMask: [roadW, beachSandW],
+    lowMask: lowGroundMask(roadW, lowSandW, lowStoneW, snow),
   };
 }
 

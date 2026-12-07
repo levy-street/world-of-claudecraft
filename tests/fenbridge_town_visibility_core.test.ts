@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   type FenbridgeBuildingVisibilityTarget,
+  fenbridgeBuildingVisibilityPlanInto,
   fenbridgeCameraSegmentHitsBuilding,
+  newFenbridgeBuildingVisibilityPlan,
 } from '../src/render/fenbridge_town_visibility_core';
 
 // The camera fade on a Fenbridge building, for a sealed one and for a walk-in
@@ -156,5 +158,48 @@ describe('the Fenbridge building camera fade', () => {
       expect(fade(at(0, 1.6, 3.6), at(14, 3, 8)), `${rotation}`).toBe(true);
       expect(fade(at(0, 1.6, 3.6), at(0, 30, 6)), `${rotation}`).toBe(true);
     }
+  });
+});
+
+describe('the lens inside a building', () => {
+  // A building the camera is INSIDE fades nearly out, not to a fifth: every wall
+  // and floor of it is in the way at once (occluder_fade_core.ts
+  // OCCLUDER_FADE_INSIDE_ALPHA). The plan says which case it is.
+  const plan = (
+    walkIn: boolean,
+    eye: { x: number; y: number; z: number },
+    camera: { x: number; y: number; z: number },
+  ) =>
+    fenbridgeBuildingVisibilityPlanInto(
+      newFenbridgeBuildingVisibilityPlan(),
+      target(walkIn),
+      false,
+      camera.x,
+      camera.y,
+      camera.z,
+      eye.x,
+      eye.y,
+      eye.z,
+      500,
+    );
+
+  it('is told apart from a building that only stands between the lens and the player', () => {
+    // the player outside, the camera in the sealed building's walls
+    const within = plan(false, OUTSIDE, INSIDE);
+    expect(within.hidden).toBe(true);
+    expect(within.lensInside).toBe(true);
+    // the player behind the building, the camera in front of it
+    const between = plan(false, FAR_SIDE, OUTSIDE);
+    expect(between.hidden).toBe(true);
+    expect(between.lensInside).toBe(false);
+  });
+
+  it('is never set on a building that is not hidden', () => {
+    // a walk-in room with the player and the camera both in it stays solid
+    const room = plan(true, INSIDE, INSIDE_TOO);
+    expect(room.hidden).toBe(false);
+    expect(room.lensInside).toBe(false);
+    // a camera over the roof line is not inside the walls
+    expect(plan(false, OUTSIDE, OVER_THE_ROOF).lensInside).toBe(false);
   });
 });

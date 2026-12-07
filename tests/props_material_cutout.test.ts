@@ -1,6 +1,6 @@
 // Regression: the prop material rebuild used to drop the alpha cutout and the
 // sidedness the asset authored. Almost every prop is solid geometry, so nothing
-// noticed until the placeable oak (oak_4.glb, PROP_ASSET_DEFS.oakTree) was set
+// noticed until the placeable oak (then oak_4.glb, PROP_ASSET_DEFS.oakTree) was set
 // out at the Evergarden gate: its `Leaves_NormalTree` cards are glTF alphaMode
 // MASK + doubleSided, and rebuilt without either they drew as opaque dark quads
 // through the canopy.

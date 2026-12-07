@@ -8,7 +8,7 @@ import {
   insidePavedGrassExclusion,
 } from '../src/render/foliage_core';
 import { BUILTIN_WORLD, PROPS } from '../src/sim/data';
-import { DAWNHOLD, DAWNHOLD_COURT } from '../src/sim/dawnhold_layout';
+import { DAWNHOLD, DAWNHOLD_APRON, DAWNHOLD_COURT } from '../src/sim/dawnhold_layout';
 import { EASTBROOK_LAYOUT, localToWorld } from '../src/sim/eastbrook_layout';
 import { HIGHWATCH_LAYOUT } from '../src/sim/highwatch_layout';
 import { tavernGroundsRects } from '../src/sim/mirefen_tavern_grounds';
@@ -517,6 +517,12 @@ describe("Dawnhold's bailey is a castle green", () => {
     const courtX = (DAWNHOLD_COURT.x0 + DAWNHOLD_COURT.x1) / 2;
     const courtZ = (DAWNHOLD.wz1 + DAWNHOLD_COURT.z1) / 2;
     expect(insidePavedGrassExclusion(courtX, courtZ)).toBe(false);
+    // only the flagstone apron inside the main gate is
+    const apronX = (DAWNHOLD_APRON.x0 + DAWNHOLD_APRON.x1) / 2;
+    const apronZ = (DAWNHOLD_APRON.z0 + DAWNHOLD_APRON.z1) / 2;
+    expect(insidePavedGrassExclusion(apronX, apronZ)).toBe(true);
+    expect(insidePavedGrassExclusion(DAWNHOLD_APRON.x0 - 0.2, apronZ)).toBe(false);
+    expect(insidePavedGrassExclusion(apronX, DAWNHOLD_APRON.z1 + 0.2)).toBe(false);
   });
 
   it('lays no flagstone floor over the lawn, and both blade carpets still ask the rule', () => {
@@ -524,10 +530,9 @@ describe("Dawnhold's bailey is a castle green", () => {
       new URL('../src/render/dawnhold_features.ts', import.meta.url),
       'utf8',
     );
-    expect(features).not.toContain('castlePavingMat');
     expect(features).not.toContain('PlaneGeometry');
-    // the threshold apron inside the gate stays: paving where boots land
-    expect(features).toContain("put('kcasFloorLarge'");
+    // the threshold apron inside the gate stays: paving where boots land, and nowhere else
+    expect(features.split('castlePavingMat({').length - 1).toBe(1);
     for (const file of ['blade_grass.ts', 'blade_grass_band.ts']) {
       const source = readFileSync(new URL(`../src/render/${file}`, import.meta.url), 'utf8');
       expect(source, file).toContain('insidePavedGrassExclusion(x, z)');

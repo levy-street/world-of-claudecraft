@@ -18,6 +18,7 @@ import {
   type WocCrowdPrefetchProfile,
   wocCrowdPrefetchPlan,
   wocCrowdPrefetchSignature,
+  wocCrowdRaceBodyUrls,
 } from './woc_crowd_prefetch_core';
 import { ensureWocHeadFile, wocHeadFileResident } from './woc_head_packs';
 
@@ -58,11 +59,13 @@ let startedFor: string | null = null;
  * the call after first paint starts it and a later preset change that moves the crowd tier
  * fetches that tier's sets (what is already resident or in flight is asked for again at no
  * cost). `loadAtlas` loads one under-armor atlas into the skin atlas store as background
- * work (assets.ts owns that store). Returns how many files this call asked for.
+ * work, and `loadBody` one race body into the character store (assets.ts owns both
+ * stores). Returns how many files this call asked for.
  */
 export function startWocCrowdPrefetch(
   profile: WocCrowdPrefetchProfile,
   loadAtlas: (url: string) => void,
+  loadBody: (url: string) => void,
 ): number {
   if (renderLayerDisabled(WOC_CROWD_PREFETCH_FLAG)) return 0;
   const asked: WocCrowdPrefetchProfile = {
@@ -78,7 +81,35 @@ export function startWocCrowdPrefetch(
   for (const url of plan.headFiles) prefetchWocHeadFile(url);
   for (const url of plan.armorPacks) prefetchWocArmorPack(url);
   for (const url of plan.underArmorAtlases) loadAtlas(url);
-  return plan.headFiles.length + plan.armorPacks.length + plan.underArmorAtlases.length;
+  for (const url of plan.raceBodies) loadBody(url);
+  return (
+    plan.headFiles.length +
+    plan.armorPacks.length +
+    plan.underArmorAtlases.length +
+    plan.raceBodies.length
+  );
+}
+
+/**
+ * World entry's head start on the one part of the crowd set that nearly every scene draws:
+ * the default race's own bodies (every NPC and most players stand on them). Asked for as
+ * background work, behind every file entry is waiting on, so they are usually in before the
+ * first body is built and nobody is drawn on the shared body first. Never waited for and
+ * never counted as entry-critical: a link too slow for it simply leaves them to first sight.
+ *
+ * On EVERY profile, a constrained one included, unlike the prefetch below: nothing here is
+ * speculative. The world's first frame builds characters of this race, and each asks for its
+ * body as a demand the moment it is built, so a phone loads these same two files in the same
+ * entry window whether they set out here or there. Setting out here only decides whether its
+ * first characters are drawn on their own body or on the shared one standing in (and then
+ * rebuilt, one at a time, in front of the player). `?woccrowdprefetch=off` (dev) switches it
+ * off with the prefetch. Returns how many files it asked for.
+ */
+export function startWocEntryRaceBodies(loadBody: (url: string) => void): number {
+  if (renderLayerDisabled(WOC_CROWD_PREFETCH_FLAG)) return 0;
+  const urls = wocCrowdRaceBodyUrls();
+  for (const url of urls) loadBody(url);
+  return urls.length;
 }
 
 /** Whether the prefetch has started in this page: the world painted its first frame. A

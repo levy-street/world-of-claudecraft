@@ -113,12 +113,14 @@ describe('spiritVeilTupleKey', () => {
 });
 
 describe('the pinned family', () => {
-  it('is 34 colour programs (one decal variant) and 17 depth programs including WOC layers', () => {
+  it('is 42 colour programs (one decal variant) and 19 depth programs including WOC layers', () => {
+    // (a race's own face adds its skin, eye and plain colour programs and its depth one at
+    // each of its two morph counts: spirit_veil_family_core.ts)
     const count = (pass: SpiritVeilPass) =>
       SPIRIT_VEIL_FAMILY.filter((t) => t.pass === pass).length;
-    expect(count('color')).toBe(33);
+    expect(count('color')).toBe(41);
     expect(count('decal')).toBe(1);
-    expect(count('depth')).toBe(17);
+    expect(count('depth')).toBe(19);
     expect(SPIRIT_VEIL_FAMILY_KEYS.size).toBe(SPIRIT_VEIL_FAMILY.length);
   });
 

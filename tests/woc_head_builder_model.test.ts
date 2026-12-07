@@ -248,8 +248,9 @@ describe('readFace', () => {
 
 describe('categorySections', () => {
   it('offers Type A and Type B with a decorative letter tile, never a gender label', () => {
-    const [s] = categorySections('bodyType', readFace({ gender: 'female' }));
+    const [, s] = categorySections('bodyType', readFace({ gender: 'female' }));
     const opts = only(s, 'options');
+    expect(opts.target).toBe('bodyType');
     expect(opts.options.map((o) => o.labelKey)).toEqual(['auth.bodyTypeA', 'auth.bodyTypeB']);
     expect(opts.options.map((o) => o.selected)).toEqual([false, true]);
     expect(opts.options.map((o) => o.glyphKey)).toEqual([
@@ -260,8 +261,8 @@ describe('categorySections', () => {
 
   it('puts a Body Size slider under the body pick, -5 .. 0 .. +5 in whole percents', () => {
     const ss = categorySections('bodyType', readFace({ bodyScale: 0.97 }));
-    expect(ss.map((s) => s.kind)).toEqual(['options', 'slider']);
-    const size = only(ss[1], 'slider');
+    expect(ss.map((s) => s.kind)).toEqual(['options', 'options', 'slider']);
+    const size = only(ss[2], 'slider');
     expect(size).toMatchObject({
       target: 'bodyScale',
       labelKey: 'auth.wocBuilder.slider.bodyScale',
@@ -274,7 +275,7 @@ describe('categorySections', () => {
       ticks: [0.95, 1, 1.05],
     });
     // a fresh look starts on the normal height
-    expect(only(categorySections('bodyType', readFace({}))[1], 'slider').value).toBe(1);
+    expect(only(categorySections('bodyType', readFace({}))[2], 'slider').value).toBe(1);
   });
 
   it('lists each head type its own hairstyles, the new ones included', () => {
@@ -697,6 +698,7 @@ describe('the Share category (the face code)', () => {
     readFace({
       gender: 'female',
       bodyScale: 0.97,
+      race: 'goblin',
       skinHue: 21,
       skinSat: 0.42,
       skinLight: 0.38,

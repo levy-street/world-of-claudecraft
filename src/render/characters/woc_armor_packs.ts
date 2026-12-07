@@ -44,7 +44,7 @@ import { applyGeometryLod, type GeometryLodLevel } from '../assets/geometry_lod'
 import { classifyGltfKtx2Textures } from '../assets/ktx2_mip_release';
 import type { LoadedGltf } from '../assets/loader';
 import { loadGltf, releaseGltf } from '../assets/loader';
-import { GPU_WORK_PRIORITY } from '../background_gpu_queue';
+import { GPU_WORK_PRIORITY, isGpuQueueShutdown } from '../background_gpu_queue';
 import { recordBuildSpan, timeBuildSpan } from '../build_spans';
 import { GFX } from '../gfx';
 import { applyTextureAnisotropy } from '../texture_anisotropy';
@@ -76,6 +76,13 @@ import {
 } from './woc_armor_top_levels';
 import type { WocCharacterManifest } from './woc_character_manifest';
 import { wocMergePartition } from './woc_parts_core';
+import {
+  fitWocArmorToRace,
+  prefitWocArmorForRace,
+  wocArmorFittedFor,
+  wocRaceArmorFitReady,
+} from './woc_race_armor_fit';
+import { wocRaceBodyOf } from './woc_race_body';
 
 /** A failed fetch is retried no sooner than this after the failure. */
 const PACK_RETRY_MS = 8000;
@@ -121,6 +128,8 @@ interface PackEntry {
   /** Its prepare unit sitting in a work queue (which queue, at which priority); null with
    *  none asked for. */
   prepareQueued: PrepareTicket | null;
+  /** Each race fit unit sitting in a work queue (which queue), by `<race>:<fit>`. */
+  readonly fitQueued: Map<string, WocArmorWorkQueue>;
   /** Its prepare threw: this parse attaches nowhere (a refetch is another parse). */
   broken: boolean;
 }
@@ -159,6 +168,12 @@ export interface WocArmorWorkQueue {
  *  slow unit names the file it prepared. */
 export const WOC_ARMOR_PREPARE_LABEL = 'woc-armor-prepare';
 
+/** The work-queue label kind of fitting a prepared pack to a race's build
+ *  (woc_race_armor_fit.ts prefitWocArmorForRace); the race and the pack's fit, set and tier
+ *  follow it. Its own kind: the budget learns what a fit costs apart from an attach, which
+ *  then only binds. */
+export const WOC_ARMOR_FIT_LABEL = 'woc-armor-fit';
+
 let workQueue: WocArmorWorkQueue | null = null;
 
 /** What a pack is prepared against: its fit's base rig, and a manifest of that fit (the merge
@@ -181,6 +196,13 @@ export function setWocArmorWorkQueue(queue: WocArmorWorkQueue | null): void {
   if (queue === workQueue) return;
   workQueue = queue;
   if (queue) queueWaitingPrepares();
+}
+
+/** The work queue the store was last handed (null: none yet, or shut down). Shared with the
+ *  one other per-file prepare of a WOC character, a race's own body (assets.ts
+ *  queueRaceBodyPrepare): a page runs one world renderer and one queue. */
+export function wocCharacterWorkQueue(): WocArmorWorkQueue | null {
+  return workQueue;
 }
 
 /**
@@ -284,6 +306,70 @@ function preparePack(url: string, entry: PackEntry, fit: FitRig): PreparedWocArm
   return prepared;
 }
 
+/**
+ * A character with a work queue behind it is about to attach a prepared pack: whether the
+ * pack still waits on being fitted to the race body the character draws, which this asks for
+ * (one unit a pack and race, at the visible-prewarm priority: a character waits on it). False
+ * for a model of no race (a human), a pack not prepared yet (its prepare comes first), a race
+ * body with no fit, a pack fitted to the race already, and when nothing can fit it off the
+ * frame (no queue, no rig of its fit yet): the attach then fits it itself.
+ */
+export function wocArmorPackAwaitsRaceFit(url: string, model: THREE.Object3D): boolean {
+  const entry = packs.get(url);
+  const race = wocRaceBodyOf(model);
+  const prepared = entry?.prepared;
+  if (!entry || !prepared || !race || !entry.fit) return false;
+  const fit = entry.fit;
+  if (wocArmorFittedFor(prepared, race, fit) || !wocRaceArmorFitReady(race, fit)) return false;
+  const queue = workQueue;
+  const rig = rigs.get(fit);
+  if (!queue || !rig) return false;
+  const key = `${race}:${fit}`;
+  if (entry.fitQueued.get(key) === queue) return true;
+  entry.fitQueued.set(key, queue);
+  const settled = (): void => {
+    if (entry.fitQueued.get(key) === queue) entry.fitQueued.delete(key);
+  };
+  queue
+    .run(
+      () => {
+        // freed, refetched or prepared again while the unit waited: that parse is gone
+        if (packs.get(url) !== entry || entry.prepared !== prepared) return;
+        if (wocArmorFittedFor(prepared, race, fit)) return;
+        const started = performance.now();
+        prefitWocArmorForRace(
+          prepared,
+          race,
+          fit,
+          rig.rig,
+          entry.bindMatrix ?? new THREE.Matrix4(),
+        );
+        // its own view-lane kind: it runs from the queue, never inside a view build
+        recordBuildSpan('view:woc-armor-fit', performance.now() - started, started);
+      },
+      GPU_WORK_PRIORITY.VISIBLE_PREWARM,
+      `${WOC_ARMOR_FIT_LABEL}:${race}:${entry.label}`,
+    )
+    .then(settled, (err) => {
+      settled();
+      // refused: the queue was shut down under it (a renderer rebuild); until the next view
+      // hands its queue in, a body that needs the fit makes it on attach. Any other failure
+      // was the unit's own (named once): the fit is latched done, so nobody waits on it again
+      // and an attach draws what the fit could not move as it is
+      if (isGpuQueueShutdown(err)) {
+        if (workQueue === queue) workQueue = null;
+        return;
+      }
+      logAssetMissOnce(
+        `woc-armor-fit-unit:${url}:${race}`,
+        `WOC armor ${url} could not be fitted to ${race} ahead, its wearers fit it on attach:`,
+        err,
+      );
+    });
+  // (a queue that ran the unit inside the ask left nothing to wait for)
+  return !wocArmorFittedFor(prepared, race, fit);
+}
+
 /** Whether an armor pack is parsed (a high pack: assembled) and ready to attach. */
 export function wocArmorPackResident(url: string): boolean {
   return packs.get(url)?.scene != null;
@@ -376,6 +462,7 @@ function requestPack(url: string, wanted: boolean): void {
       assembled: null,
       wanted,
       prepareQueued: null,
+      fitQueued: new Map(),
       broken: false,
     };
     packs.set(url, entry);
@@ -613,6 +700,15 @@ export function attachWocArmorPack(
       for (const part of wrapper.children) part.visible = false;
       wrapper.traverse(noteFileMaterial);
     }
+    // a race's own body: every part moved to the race's build (woc_race_armor_fit.ts), at
+    // level 0, before the level the character draws is taken off it
+    fitWocArmorToRace(
+      model,
+      manifest.fit,
+      [container, ...rigid],
+      skeleton,
+      entry.bindMatrix ?? new THREE.Matrix4(),
+    );
     if (lod !== 'lod0') for (const piece of [container, ...rigid]) applyGeometryLod(piece, lod);
   } catch (err) {
     // all of it or none: a half-hung file would sit on the model with no reference behind it

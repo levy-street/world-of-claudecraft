@@ -59,9 +59,20 @@ describe('camera boom vs asset colliders', () => {
     const b = firstBuilding();
     const y = groundHeight(b.x, b.z, SEED) + 2;
     const reach = Math.hypot(b.hw, b.hd) + 3;
-    // from the building's centre outward: the only collider in the way is the
-    // one the eye is inside, which shortening cannot escape
-    const max = cameraBoomMaxDist(SEED, b.x, y, b.z, b.x - reach, y, b.z, 0.3);
-    expect(max === Infinity || max > Math.min(b.hw, b.hd)).toBe(true);
+    // from the building's centre outward: the collider the eye is inside never
+    // shortens the boom, since shortening cannot escape it. Tried along all four
+    // axes, because something ELSE may stand in one of them (a tree by the wall,
+    // whose trunk collides at its species' width now): the building is ignored
+    // if the boom gets past its own walls in at least one direction.
+    const clear = [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ].some(([dx, dz]) => {
+      const max = cameraBoomMaxDist(SEED, b.x, y, b.z, b.x + dx * reach, y, b.z + dz * reach, 0.3);
+      return max === Infinity || max > Math.max(b.hw, b.hd);
+    });
+    expect(clear).toBe(true);
   });
 });

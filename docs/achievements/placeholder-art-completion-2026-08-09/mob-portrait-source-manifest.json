@@ -6,17 +6,17 @@
     "bytes": 1510,
     "sha256": "bb0b6bacba9acb12568c3bbbe536e4442cb2964266cffef890f27ee4915dcf2a"
   },
-  "rendererFingerprint": "62769378878f05d6b44a916bdb3145f710872f92ef9e6ab6bfd2d72385fd01ef",
+  "rendererFingerprint": "906d077666c89ca536b1d204334430661946bd8dbff1d4e22d54daa08e6c2e42",
   "renderEnv": {
     "schemaVersion": 1,
     "platform": "darwin",
     "arch": "arm64",
     "gpuVendor": "Google Inc. (Google)",
     "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
-    "browserMajor": "156",
-    "browserVersion": "Chrome/156.0.8078.74",
+    "browserMajor": "158",
+    "browserVersion": "Chrome/158.0.8127.88",
     "requestedBackend": "swiftshader",
-    "fingerprint": "9d557a3eb124d4b56ba598134261e432742c42c2c3e6c918df522c59de3d290d"
+    "fingerprint": "e46389c2323c05d4efa152d489480dd2bb016814cd6e54b51d3ed2d973787cd9"
   },
   "renderer": {
     "trackedFiles": [
@@ -38,8 +38,8 @@
     ],
     "browserBundle": {
       "entry": "scripts/wiki/stills_render_entry.js",
-      "bytes": 6843349,
-      "sha256": "7622f08da9908015ba1a13363086c172379fbd1cccba48ad3ec51b64ea672518",
+      "bytes": 6964464,
+      "sha256": "95236c2ef9f9934236829b94275051236ecc50a495e434bb091d919c2b3d5714",
       "esbuildVersion": "0.28.1"
     },
     "output": {
@@ -138,39 +138,34 @@
       "id": "ancient_guardian",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "skel_golem",
+      "visualKey": "mob_woc_ancient_guardian",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_golem.glb",
-          "path": "public/models/chars/enemies/skeleton_golem.glb",
-          "bytes": 292776,
-          "sha256": "5ea6cd76ee8cfe1380ff056cd226c9403c49f17b5d280a504448efa82990c1f5"
+          "url": "models/creatures/woc_ancient_guardian.glb",
+          "path": "public/models/creatures/woc_ancient_guardian.glb",
+          "bytes": 270616,
+          "sha256": "47d035d8b3fb193e49a18b2e29d7a514613184ab7527ae3be0e2ba9e9c22f115"
         },
         "idle": "Idle",
-        "height": 3.4,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
-        "weaponFix": [
-          {
-            "node": "Skeleton_Golem_Axe",
-            "rotY": 3.141592653589793
-          }
-        ],
-        "tintStrength": 0.25
+        "weaponFix": null,
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#9a94a8",
-        "strength": 0.25
+        "strength": 0.1
       },
-      "sourceFingerprint": "61c63943abb8771f49939d04bd843473169daaee2ddf436062bba4c326bdff6f",
+      "sourceFingerprint": "423cf7038f1e229d59d180de507d464f94f061a58d94ec8d47dab52e4966bcdf",
       "output": {
         "path": "public/ui/mobs/ancient_guardian.webp",
-        "bytes": 2852,
-        "sha256": "e632bb8eea4a7c1dbf6151605d2ce6790049da81884f84071c58273283ce6466"
+        "bytes": 2884,
+        "sha256": "817432ab122b19c7892336ab1d6ba984eb63444f3cbd62f6b3aaaa4be4ec5d45"
       }
     },
     {
@@ -326,13 +321,13 @@
       "id": "aurelhorn",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_aurelhorn",
+      "visualKey": "mob_woc_aurelhorn",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/aurelhorn.glb",
-          "path": "public/models/creatures/aurelhorn.glb",
-          "bytes": 337636,
-          "sha256": "a72e8eeee246e7c434da52905cc72ca0f0cab001f786cf5454af5bb3f7bf4222"
+          "url": "models/creatures/woc_aurelhorn.glb",
+          "path": "public/models/creatures/woc_aurelhorn.glb",
+          "bytes": 211280,
+          "sha256": "e6feeb445b5e4662b8fe7d0c4bee75018cb2f86915e04acea70c6424882039c6"
         },
         "idle": "Idle",
         "height": 2.1,
@@ -341,19 +336,19 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": null
+        "tintStrength": 0.04
       },
       "tint": {
-        "source": "none",
-        "authored": null,
-        "resolved": null,
-        "strength": null
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#d8c49a",
+        "strength": 0.04
       },
-      "sourceFingerprint": "494e9eb9d309e6d39e62653293b1962588081fde0bf7cf9d3d45b034b771abe0",
+      "sourceFingerprint": "4b71b9eaff2ec0116bcb53fb29047657896806fd7e858b854c791467b08a16e4",
       "output": {
         "path": "public/ui/mobs/aurelhorn.webp",
-        "bytes": 2822,
-        "sha256": "89958e42949e1f42635776d28d883fb035f681fa1960ffd60008a9f24a94e3c5"
+        "bytes": 2662,
+        "sha256": "b727fb0d788e4650a03508775315fe9002ae2158489d675ef0faf6c37e0eaa15"
       }
     },
     {
@@ -428,34 +423,34 @@
       "id": "barrow_king",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_warrior",
+      "visualKey": "mob_woc_barrow_king",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_warrior.glb",
-          "path": "public/models/chars/enemies/skeleton_warrior.glb",
-          "bytes": 523236,
-          "sha256": "572feed3592cfd46b241d0bccc601673c1f652c0792da716f49dc83369e4c681"
+          "url": "models/creatures/woc_barrow_king.glb",
+          "path": "public/models/creatures/woc_barrow_king.glb",
+          "bytes": 268388,
+          "sha256": "b8c40f2fad208b9a136da31891f51ac31605c39acfa78e8f4b93d21a5720fdc0"
         },
-        "idle": "Idle_Combat",
-        "height": 2.5,
+        "idle": "Idle",
+        "height": 2.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#b8cce8",
-        "strength": 0.25
+        "strength": 0.08
       },
-      "sourceFingerprint": "594f44dfd5c475f6f0d80988683fc107d736a2462d75a57f7da67cbc23dee2cf",
+      "sourceFingerprint": "195a593d7452cffb63199c38ed6518b8e33f2eb61ee416bbb910a8318a70f100",
       "output": {
         "path": "public/ui/mobs/barrow_king.webp",
-        "bytes": 2328,
-        "sha256": "6e8437b8c41837bc0ec9ce17e4d05693e08f403828e72c307e923801cfd973de"
+        "bytes": 2386,
+        "sha256": "d7ed690ac87f7f456f71d5e43bd9785fa2d5958ff5c720e7eabbcf4c523a23bf"
       }
     },
     {
@@ -666,68 +661,68 @@
       "id": "bog_bloat",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_bogtoad",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_bogtoad.glb",
+          "path": "public/models/creatures/woc_bogtoad.glb",
+          "bytes": 196164,
+          "sha256": "aca329d67f31b891a211462ebb8b1ffa814e8370abc28b3c45d2cab38fd7fb3d"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#6b8e23",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "a7f20cf3c7cf6b81c469aa91c3e53b4722a3e71b6a9e06c72e420afcaf50af33",
+      "sourceFingerprint": "f88ed01c7d0922d91f745b50f196fa51ccaf2f6f80c7b65976ad8e8a7ca1b35e",
       "output": {
         "path": "public/ui/mobs/bog_bloat.webp",
-        "bytes": 1794,
-        "sha256": "675e5c8bfaa405792f643fc426b364eb7e59709c551e33162e26d66c4f7f6d2c"
+        "bytes": 2510,
+        "sha256": "46c0254c13f9d072f6cfc507cdd2ea786bf781859ebf661883d1395ee3db4576"
       }
     },
     {
       "id": "bogtoad",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_bogtoad",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_bogtoad.glb",
+          "path": "public/models/creatures/woc_bogtoad.glb",
+          "bytes": 196164,
+          "sha256": "aca329d67f31b891a211462ebb8b1ffa814e8370abc28b3c45d2cab38fd7fb3d"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#7aa848",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "c8d5ae4af7b2c8114504643dc26919b339ddb3eec39668f495732bc4bc0d4039",
+      "sourceFingerprint": "4f179e55cf5fa9c2ce77e4f83dd87d9bb3612837ca880a48193b572952a8bc3e",
       "output": {
         "path": "public/ui/mobs/bogtoad.webp",
-        "bytes": 1858,
-        "sha256": "b5ecbb01a36f1aa03094efd54b79962ba3985d8ec8b5bc70f42bc159b0c80f7d"
+        "bytes": 2530,
+        "sha256": "21096c0eb366bfb4d78f156cd74c761a0353ae93468c0f353fc6d3a1d0f79113"
       }
     },
     {
@@ -768,34 +763,34 @@
       "id": "boneclad_revenant",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_warrior",
+      "visualKey": "mob_woc_boneclad_revenant",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_warrior.glb",
-          "path": "public/models/chars/enemies/skeleton_warrior.glb",
-          "bytes": 523236,
-          "sha256": "572feed3592cfd46b241d0bccc601673c1f652c0792da716f49dc83369e4c681"
+          "url": "models/creatures/woc_boneclad_revenant.glb",
+          "path": "public/models/creatures/woc_boneclad_revenant.glb",
+          "bytes": 251440,
+          "sha256": "683df4f0c78cdb5fd26595a6e493af531bc24e2f12b595638923eae55fb5abaf"
         },
-        "idle": "Idle_Combat",
-        "height": 2.5,
+        "idle": "Idle",
+        "height": 2.3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#cacfd2",
-        "strength": 0.25
+        "strength": 0.08
       },
-      "sourceFingerprint": "f52bd345882351a8db3da547280175d1fa2e6dff56fa6c49294b3b517c1efaa8",
+      "sourceFingerprint": "6d2b1985cef743ba19d049604e584dfd7b93af62b4bb471996d9eabbe25c6f35",
       "output": {
         "path": "public/ui/mobs/boneclad_revenant.webp",
-        "bytes": 2284,
-        "sha256": "7048cc6c4731b76c20f67c9fd8f42aec78a44b69265388b22ef4f5c597ec47cc"
+        "bytes": 2204,
+        "sha256": "6db7b8a397bc37c0abd205489154d8c7f864d3b75f579e3794137e315d543f2f"
       }
     },
     {
@@ -870,68 +865,68 @@
       "id": "brakka_wallbreaker",
       "family": "ogre",
       "finderEncounter": false,
-      "visualKey": "mob_ogre",
+      "visualKey": "mob_woc_brakka",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ogre.glb",
-          "path": "public/models/creatures/ogre.glb",
-          "bytes": 494060,
-          "sha256": "8a65d06c205289e546ba98580c62bc1f90dbc48740dfb2625338c8b1584825fc"
+          "url": "models/creatures/woc_brakka.glb",
+          "path": "public/models/creatures/woc_brakka.glb",
+          "bytes": 263424,
+          "sha256": "28fda2d04b664ecfc4ad10de407e9443fe846a5e75209b37ff46fb7b33a73cbc"
         },
         "idle": "Idle",
-        "height": 2.8,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.12
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#7a5230",
-        "strength": 0.12
+        "strength": 0.08
       },
-      "sourceFingerprint": "17e6b188b1ac7d21245ff163efd5a4ca48590ebc561e22aae08db33388b9cda8",
+      "sourceFingerprint": "55f9ace6b2c33219c66a321975e5bed7d2c5df7c0b9bee51fac651d2bb1c89d5",
       "output": {
         "path": "public/ui/mobs/brakka_wallbreaker.webp",
-        "bytes": 2384,
-        "sha256": "399b71e1bedc4d96c81dcc9df695225e5f409e7068bf90bdaed0c59c2b31936f"
+        "bytes": 2844,
+        "sha256": "70612dd64324d0bf163796e0d6a1ff0848633a8d43ddc55f5edae4222f493874"
       }
     },
     {
       "id": "breach_wretch",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_goblin_cutthroat",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_goblin_cutthroat.glb",
+          "path": "public/models/creatures/woc_goblin_cutthroat.glb",
+          "bytes": 264304,
+          "sha256": "e14b776c1785a94a3a207461ab7b0859e6d1d049ceb25b86037ee266297fea54"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.7,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5a4a78",
-        "strength": 0.2
+        "strength": 0.1
       },
-      "sourceFingerprint": "cb035fbe4bf0b29df950547e32fe4a0d656236ba05ed42dda1b3535f93e009db",
+      "sourceFingerprint": "99f10d6f184f43e56fe8153c94adf470bd7cbda3296a03d5344b348e15e2b3ff",
       "output": {
         "path": "public/ui/mobs/breach_wretch.webp",
-        "bytes": 1666,
-        "sha256": "b6fdd777507a714fe00dd6635535f38dde194c3d7d4c1fead226b7e8d68e21e9"
+        "bytes": 2472,
+        "sha256": "7ef984495950f8c5a36770877af1e991887bd65d73eeb5c23de5317d8b23da0f"
       }
     },
     {
@@ -1040,34 +1035,47 @@
       "id": "brutok_skullsmasher",
       "family": "ogre",
       "finderEncounter": false,
-      "visualKey": "mob_ogre",
+      "visualKey": "mob_woc_brutok",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ogre.glb",
-          "path": "public/models/creatures/ogre.glb",
-          "bytes": 494060,
-          "sha256": "8a65d06c205289e546ba98580c62bc1f90dbc48740dfb2625338c8b1584825fc"
+          "url": "models/creatures/woc_brutok.glb",
+          "path": "public/models/creatures/woc_brutok.glb",
+          "bytes": 216296,
+          "sha256": "620d4014103dd1649627e43c7445ebd8ad88d890fd923ed1e188c8e21e4053d1"
         },
         "idle": "Idle",
-        "height": 2.8,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
-        "attach": [],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/hammer_field_bronze.glb",
+              "path": "public/models/weapons/hammer_field_bronze.glb",
+              "bytes": 76988,
+              "sha256": "9c81a0e05161105f2635f69ea6b7f6605751bd0aa6ad1bcb4c3c93c73b73063a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
         "weaponFix": null,
-        "tintStrength": 0.12
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#6e5235",
-        "strength": 0.12
+        "strength": 0.08
       },
-      "sourceFingerprint": "b4bbcc775cb6ab33bfa1a51c1f347856fe16236cfea4391833875dddab7d7be4",
+      "sourceFingerprint": "7d5dd8a07ab9b521733a6239bd98d5069391aa6a46441dcf73ab2b25d1d1a20b",
       "output": {
         "path": "public/ui/mobs/brutok_skullsmasher.webp",
-        "bytes": 2388,
-        "sha256": "5f9aff841ff73029306d6fde7e5e82b4ae843e205edb07591f19a97fd3e32660"
+        "bytes": 2494,
+        "sha256": "1a4a83da768d39191eaa26c2ea8f2011d0823e99ac00d215bf89658d2270f8e0"
       }
     },
     {
@@ -1108,34 +1116,34 @@
       "id": "canopy_weaver",
       "family": "spider",
       "finderEncounter": false,
-      "visualKey": "mob_spider",
+      "visualKey": "mob_woc_spider",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/spider.glb",
-          "path": "public/models/creatures/spider.glb",
-          "bytes": 130436,
-          "sha256": "5becf8b6510f0620ff473becc29c6567f7ae32fc1bd9f42e0b647599aa6ed6de"
+          "url": "models/creatures/woc_spider.glb",
+          "path": "public/models/creatures/woc_spider.glb",
+          "bytes": 214496,
+          "sha256": "8d6a313e1c0d23ea938ecb59849400a137605905a2c5313555c4bc211fb2fd2f"
         },
-        "idle": "Spider_Idle",
+        "idle": "Idle",
         "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#4e8a3c",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "bd0feb975f11519f7177e14935a8edc003e38bc5d0f2471f685cc9bc76ed8b27",
+      "sourceFingerprint": "d7b998a0c433a67f0d11725e5621947cc12cd2b4866f3a64ff8b5d4eb0c2a869",
       "output": {
         "path": "public/ui/mobs/canopy_weaver.webp",
-        "bytes": 1690,
-        "sha256": "0ef42ddb01857368a65577e173d66862d2b6dc4792f38e46672ac43c21b6930e"
+        "bytes": 2086,
+        "sha256": "cc43446c28d38031f498f18f78f3af8428f25325adba0460dfda4934284f13f3"
       }
     },
     {
@@ -1176,34 +1184,47 @@
       "id": "captain_verlan",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_minion",
+      "visualKey": "mob_woc_captain_verlan",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/woc_skeleton_minion.glb",
-          "path": "public/models/creatures/woc_skeleton_minion.glb",
-          "bytes": 2032664,
-          "sha256": "b8fe897b90eac51834b920eaa8ec37c64c98683111f4a2f800df88dd9e83f9c8"
+          "url": "models/creatures/woc_captain_verlan.glb",
+          "path": "public/models/creatures/woc_captain_verlan.glb",
+          "bytes": 266756,
+          "sha256": "b12277719584c27a1b3d8563654f3c369a0180fd631aca09a62dcbb7b2c67f7b"
         },
         "idle": "Idle",
-        "height": 2.5,
+        "height": 2.3,
         "yaw": null,
         "hover": null,
         "show": null,
-        "attach": [],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/sword_field_bronze.glb",
+              "path": "public/models/weapons/sword_field_bronze.glb",
+              "bytes": 66716,
+              "sha256": "917f6e30e5e97cd9364a45405a427d9d4aa66b14bdbe6fcd0ee1098b7988d263"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#3b4a5a",
-        "strength": 0.25
+        "strength": 0.06
       },
-      "sourceFingerprint": "dd7b7976f5cef8bc655370551ca34c1196a6b1f604714dcfe5b37f27b4edee8e",
+      "sourceFingerprint": "6c947c7fe814cb45b1c43aaa7b2468cc3cee4bc6446b67ff370a909039f16ae0",
       "output": {
         "path": "public/ui/mobs/captain_verlan.webp",
-        "bytes": 2164,
-        "sha256": "6c752e5c1482f08f0d77700b69d333a625c35947c328ea19706eeb849ff3159b"
+        "bytes": 2458,
+        "sha256": "248ba84ee123b3b66bcad7b60267ca9023af0a11e375843a31fa055b59a9bcaf"
       }
     },
     {
@@ -1359,13 +1380,13 @@
       "id": "cindraleth_maw_matriarch",
       "family": "dragonkin",
       "finderEncounter": false,
-      "visualKey": "mob_dragonkin_matriarch",
+      "visualKey": "mob_woc_cindraleth",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/dragonkin_elite.glb",
-          "path": "public/models/creatures/dragonkin_elite.glb",
-          "bytes": 455856,
-          "sha256": "891ec258859085f07dba354f538ad2cfcaeec777d3e01257c9041bb0fec0b9df"
+          "url": "models/creatures/woc_cindraleth.glb",
+          "path": "public/models/creatures/woc_cindraleth.glb",
+          "bytes": 304748,
+          "sha256": "5d7f5600a53cc70aa1445b2c1330d791e0d929f37dec67bd61f90aa3e2bf8a21"
         },
         "idle": "Idle",
         "height": 2.6,
@@ -1374,19 +1395,19 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.12
+        "tintStrength": 0.04
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#f0b040",
-        "strength": 0.12
+        "strength": 0.04
       },
-      "sourceFingerprint": "fbb90a118c02d617d1fd6009448f7423f2a4603d31e95cf4a079568b2823e10c",
+      "sourceFingerprint": "701b5d0db48eda977c74692e7dd1fde497819495e9e778603414d394ddb842ec",
       "output": {
         "path": "public/ui/mobs/cindraleth_maw_matriarch.webp",
-        "bytes": 2416,
-        "sha256": "d557b16d20c41285ecda9da867a183342f9f3f19d3622f451bebfbf35b4f74dd"
+        "bytes": 3364,
+        "sha256": "15d9d8fe359031a1a571372b823f573797691ec82a2ba602fbeff5adeee52128"
       }
     },
     {
@@ -1427,34 +1448,34 @@
       "id": "corrupted_sporeling",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_glub",
+      "visualKey": "mob_woc_sporeling",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/glubevolved.glb",
-          "path": "public/models/creatures/glubevolved.glb",
-          "bytes": 68412,
-          "sha256": "abc8396f38bf03d94e7c5c5e925aae3964b0d8d7011bb0f338158aa89309d17c"
+          "url": "models/creatures/woc_sporeling.glb",
+          "path": "public/models/creatures/woc_sporeling.glb",
+          "bytes": 253196,
+          "sha256": "f1af339352891261dd3c64181067a351637437bfccea83a4704264c5295ed387"
         },
-        "idle": "Flying_Idle",
-        "height": 1.4,
+        "idle": "Idle",
+        "height": 1.5,
         "yaw": null,
-        "hover": 0.15,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5e4a72",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "aa0c50d1706fd8cde5dcd82f3c3ebd6f6a278f5a48ff5a1e3291a2fe082f47cb",
+      "sourceFingerprint": "a713012ea241404bc4013e109b6a930424dfd00ccfe25e379a7e1d59e3f94d82",
       "output": {
         "path": "public/ui/mobs/corrupted_sporeling.webp",
-        "bytes": 1494,
-        "sha256": "5983311229b06f9fd6c528d7354d76b90de4af82827360e4f0bfa06c804c1849"
+        "bytes": 2486,
+        "sha256": "4641adacd2e1920273d7c114f7dda97e7cd164805136bef6fd10bc6662edb9fd"
       }
     },
     {
@@ -2210,34 +2231,34 @@
       "id": "deepfen_murloc",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_mudfin",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_mudfin.glb",
+          "path": "public/models/creatures/woc_mudfin.glb",
+          "bytes": 267220,
+          "sha256": "b74e8e2bc24edb365849b14c243ddc16623b0a27db78154016f6d2fb8ac0e65f"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.8,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#45b39d",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "e23f26420d9949881f7df35a07fb1e1f871233aa7af8335d2bfd39259ddf3d8f",
+      "sourceFingerprint": "d2859a2a0f9aa1fbbbb55036340a8652a3502eb99642375972ef7097db2a7b31",
       "output": {
         "path": "public/ui/mobs/deepfen_murloc.webp",
-        "bytes": 1758,
-        "sha256": "d770587186f5704b24c8f28383e25dc16f25cd23c8b234ab8ee7605cc8ed7cfa"
+        "bytes": 2516,
+        "sha256": "80a834d48c59050622ae6b7aea02237b4172869b02669a78ee77ff55c1832e1b"
       }
     },
     {
@@ -2278,34 +2299,34 @@
       "id": "deeprock_kobold",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_kobold_digger",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/kobold.glb",
+          "path": "public/models/creatures/kobold.glb",
+          "bytes": 324004,
+          "sha256": "1cb4fe6907ed7c03c17150a4af29cc2bc9bba68a30a73ea461f302732fe219c5"
         },
         "idle": "Idle",
         "height": 2.1,
         "yaw": null,
-        "hover": null,
+        "hover": -0.2,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#9c7a3c",
-        "strength": 0.2
+        "strength": 0.12
       },
-      "sourceFingerprint": "d4079f0e6e13d7c3e941c3752d46f4ac32d71d18fe28c639b7025ed2a22011e3",
+      "sourceFingerprint": "d14de1ffb5600ed1e6249129f16f6943278534a12a6f8a98890b32b9d89cccc4",
       "output": {
         "path": "public/ui/mobs/deeprock_kobold.webp",
-        "bytes": 1700,
-        "sha256": "92f6823474cfa6721fce9cbb16b74d684bcd0dc96d6ab3f9ef7ea71f06648d96"
+        "bytes": 2486,
+        "sha256": "f7df112752ad1275c4563344b1a09bdf76c7ea429f7170724066c16c520fe09e"
       }
     },
     {
@@ -2346,34 +2367,34 @@
       "id": "downs_bandit",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_goblin_cutthroat",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_goblin_cutthroat.glb",
+          "path": "public/models/creatures/woc_goblin_cutthroat.glb",
+          "bytes": 264304,
+          "sha256": "e14b776c1785a94a3a207461ab7b0859e6d1d049ceb25b86037ee266297fea54"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.7,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5a8a46",
-        "strength": 0.2
+        "strength": 0.1
       },
-      "sourceFingerprint": "9da432220776a23186325f6149bf94f38cce337b09cefc512424f50fcfd7d805",
+      "sourceFingerprint": "c2a3d9bd9e1f9bdd59988a660905812cf103833eaab63c9807b34991112753ba",
       "output": {
         "path": "public/ui/mobs/downs_bandit.webp",
-        "bytes": 1712,
-        "sha256": "8aae9d814e1047bf7c038d18483fb836b323ee445cc7b00eabe1b3d917a21e1c"
+        "bytes": 2496,
+        "sha256": "eb551ab0461526b361fa97a7630f59d6a318eb497295f8c442b6307fc3b132b8"
       }
     },
     {
@@ -2835,34 +2856,34 @@
       "id": "drowned_warlord",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_minion",
+      "visualKey": "mob_woc_drowned_warlord",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/woc_skeleton_minion.glb",
-          "path": "public/models/creatures/woc_skeleton_minion.glb",
-          "bytes": 2032664,
-          "sha256": "b8fe897b90eac51834b920eaa8ec37c64c98683111f4a2f800df88dd9e83f9c8"
+          "url": "models/creatures/woc_drowned_warlord.glb",
+          "path": "public/models/creatures/woc_drowned_warlord.glb",
+          "bytes": 263136,
+          "sha256": "a1ff9458619c479848841c26644d659dd0fa917c3e65fc9750b8b11d5273a7d8"
         },
         "idle": "Idle",
-        "height": 2.5,
+        "height": 2.3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#3a6ea5",
-        "strength": 0.25
+        "strength": 0.06
       },
-      "sourceFingerprint": "888917752830085ace2312ec8046d16fe823756381c7b9efdc4b86e1669b7f1e",
+      "sourceFingerprint": "4ae6daad66dd73f11ecffc18e69b3f01ef51ad58777671618f4dd391266e715f",
       "output": {
         "path": "public/ui/mobs/drowned_warlord.webp",
-        "bytes": 2132,
-        "sha256": "9f2dafeeac2d26632e15e91ea10b6d867acf631e4578dc19fc7fc2a6c9c3248f"
+        "bytes": 2838,
+        "sha256": "2f3d022847694696120261d8291e287ec4437c3c55419a33831c0cc0ef7ab9fe"
       }
     },
     {
@@ -2903,50 +2924,50 @@
       "id": "drowsy_croaker",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_drowsy_croaker",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_drowsy_croaker.glb",
+          "path": "public/models/creatures/woc_drowsy_croaker.glb",
+          "bytes": 255860,
+          "sha256": "95addb626da746a818669d71ee2dac3ea3ae6be91937ec1879ccaa62f7a58f00"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5a9858",
-        "strength": 0.45
+        "strength": 0.06
       },
-      "sourceFingerprint": "42ab304c431dcf9adf22cc4ba3ef2925b384aa8cd396c22393a8c9d67302ccec",
+      "sourceFingerprint": "e4c55386bdeb8e76da7ed177f8a36352423f4844330e2e0b0aad5910df79dec6",
       "output": {
         "path": "public/ui/mobs/drowsy_croaker.webp",
-        "bytes": 1840,
-        "sha256": "46570e1af656c3b9e9428ee39ebac2682ed063e52bef25513a918f0d8cda2baf"
+        "bytes": 2450,
+        "sha256": "55ba8ac8dfe7d8992cc0f97e34584b5979c437bf34064712bc1f7a61ec5f7c52"
       }
     },
     {
       "id": "dune_troll",
       "family": "troll",
       "finderEncounter": false,
-      "visualKey": "mob_troll",
+      "visualKey": "mob_woc_troll",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/orc.glb",
-          "path": "public/models/creatures/orc.glb",
-          "bytes": 176892,
-          "sha256": "6c59f0f4a163f493c7ef55a94f1f5bb619fd70b1a4c33edf248790ed873a0826"
+          "url": "models/creatures/woc_troll.glb",
+          "path": "public/models/creatures/woc_troll.glb",
+          "bytes": 255796,
+          "sha256": "0994f93fe82a723fb7df15a17ade8ee7826edd65966d2007ef7afdcd27c0b4d4"
         },
         "idle": "Idle",
-        "height": 2.4,
+        "height": 2.6,
         "yaw": null,
         "hover": null,
         "show": null,
@@ -2960,11 +2981,11 @@
         "resolved": "#b07040",
         "strength": 0.12
       },
-      "sourceFingerprint": "6309a82974d08c383504bf1c7707c0e994b652132243af69bf6620ea733a50b9",
+      "sourceFingerprint": "5e9f2cd5ba6d20dc3e059021d1e9a51d2db7b1eebfa7254d34ca6a3d52d4600d",
       "output": {
         "path": "public/ui/mobs/dune_troll.webp",
-        "bytes": 2088,
-        "sha256": "4c3ad4a04ac63857aabd3af88aaaffb7b215bb684b0171349d363fdbc2c2c67e"
+        "bytes": 2374,
+        "sha256": "17ed469ff593141729cc3543e370e495d61ce82328e7922bf1e697637b0a8a75"
       }
     },
     {
@@ -3303,50 +3324,50 @@
       "id": "fen_sprite",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_willow_sprite",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_willow_sprite.glb",
+          "path": "public/models/creatures/woc_willow_sprite.glb",
+          "bytes": 233692,
+          "sha256": "c5e10f9b5d7069922e23b5318a0a53bfbf3d21ef84d3b57c3999e8f5327b698a"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.25
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#cfe0ea",
-        "strength": 0.2
+        "strength": 0.25
       },
-      "sourceFingerprint": "b8befc38f702831232bf24ef301c528aa60b4d71858c4a9161a666e99ae2e881",
+      "sourceFingerprint": "cbd43218fe8f4897b0a64584c8db7c6aa59ee9dbd3edcdc99e26056dce155750",
       "output": {
         "path": "public/ui/mobs/fen_sprite.webp",
-        "bytes": 1688,
-        "sha256": "3f1c378547f3a490f673583a82981efdb22f066823e4f7936089b2e3d9a3ee07"
+        "bytes": 2866,
+        "sha256": "11c7a4a95e38f8a24cab71e979cc1992a82cb3e75b7ab99fe9d75383120e748a"
       }
     },
     {
       "id": "fen_troll",
       "family": "troll",
       "finderEncounter": false,
-      "visualKey": "mob_troll",
+      "visualKey": "mob_woc_troll",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/orc.glb",
-          "path": "public/models/creatures/orc.glb",
-          "bytes": 176892,
-          "sha256": "6c59f0f4a163f493c7ef55a94f1f5bb619fd70b1a4c33edf248790ed873a0826"
+          "url": "models/creatures/woc_troll.glb",
+          "path": "public/models/creatures/woc_troll.glb",
+          "bytes": 255796,
+          "sha256": "0994f93fe82a723fb7df15a17ade8ee7826edd65966d2007ef7afdcd27c0b4d4"
         },
         "idle": "Idle",
-        "height": 2.4,
+        "height": 2.6,
         "yaw": null,
         "hover": null,
         "show": null,
@@ -3360,11 +3381,11 @@
         "resolved": "#229954",
         "strength": 0.12
       },
-      "sourceFingerprint": "697c4ddb3ece6a698d1320b319781e69f0ddbd1a417ade264b2d2ab65960e8c3",
+      "sourceFingerprint": "16ef65a6f23e197d4b58bf2fa0ac784255fe46597afb5f90ca3d3c08ff6af675",
       "output": {
         "path": "public/ui/mobs/fen_troll.webp",
-        "bytes": 2046,
-        "sha256": "9929f94ecdf15e4f9ee3d2bf1cbd365a4de6734b3b002950d8721f6eba537399"
+        "bytes": 2348,
+        "sha256": "58fe03cace7c931adcb0b560d6f04adfca6d2ae503c09b9e57af0c1808f6da3e"
       }
     },
     {
@@ -3588,13 +3609,13 @@
       "id": "frostmane_yeti",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_yeti",
+      "visualKey": "mob_woc_yeti",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/yetialt.glb",
-          "path": "public/models/creatures/yetialt.glb",
-          "bytes": 149784,
-          "sha256": "6c14f370c2aff231186aee084902113e58823e1cd97f5dd9958417c4a9288767"
+          "url": "models/creatures/woc_yeti.glb",
+          "path": "public/models/creatures/woc_yeti.glb",
+          "bytes": 223200,
+          "sha256": "2e44518531ba7962a81778d033eb2c4e93c407af2ab434b18ceae7aabff61ab1"
         },
         "idle": "Idle",
         "height": 2.5,
@@ -3603,19 +3624,19 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.55
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#f2f6fa",
-        "strength": 0.55
+        "strength": 0.1
       },
-      "sourceFingerprint": "7bf76cb394cb8f09d60ec27d276b8e36314485f234b8ebe2454c49eae3fa4e75",
+      "sourceFingerprint": "c8f9cd219ef4de6b24b5e4da52e51e9d21603d1cec3689b4df34490efad57c79",
       "output": {
         "path": "public/ui/mobs/frostmane_yeti.webp",
-        "bytes": 2000,
-        "sha256": "968b2e8bbda45f294ec8a731e10979fdc9e771133c04501643d1c27eeffd6f2f"
+        "bytes": 2838,
+        "sha256": "a3b03282477df2a910982cf04b2e2b71d6fdb76a4301f5b6681dae84e9f0f9a7"
       }
     },
     {
@@ -3703,34 +3724,34 @@
       "id": "gale_wisp",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_elemental",
+      "visualKey": "mob_woc_gale_wisp",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/golelingevolved.glb",
-          "path": "public/models/creatures/golelingevolved.glb",
-          "bytes": 85588,
-          "sha256": "156f4c2dcf93c6e52a738d8a93e09d1988f933fe4f2d1f9d30411b5eae7f2b94"
+          "url": "models/creatures/woc_gale_wisp.glb",
+          "path": "public/models/creatures/woc_gale_wisp.glb",
+          "bytes": 228080,
+          "sha256": "130197359da667872d5814961ddc41c44108be9a2db08632169015ac12ddddca"
         },
-        "idle": "Flying_Idle",
-        "height": 2.2,
+        "idle": "Idle",
+        "height": 1.6,
         "yaw": null,
-        "hover": 0.3,
+        "hover": 0.4,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#bfe0e8",
-        "strength": 0.4
+        "strength": 0.1
       },
-      "sourceFingerprint": "abcdf0177008405a4cf5dc293bf584b1df23ea1882e8e9bfa36428f58dfe5c1b",
+      "sourceFingerprint": "6da367384b550e90a3f14d5b64cb9d7cfa9245c94f4de85902f8361f7fb6d8a3",
       "output": {
         "path": "public/ui/mobs/gale_wisp.webp",
-        "bytes": 2128,
-        "sha256": "e56deb44dfe3097dc0f74b4f740d4a174fb6711ecc119fe24062447cc34812c1"
+        "bytes": 3028,
+        "sha256": "5120c37430913d05c74af29af88e46c3e9e3bd9a02a38d7b7bcb359ac633f750"
       }
     },
     {
@@ -3805,13 +3826,13 @@
       "id": "gilded_stag",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_stag",
+      "visualKey": "mob_woc_stag",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/stag.glb",
-          "path": "public/models/creatures/stag.glb",
-          "bytes": 317028,
-          "sha256": "ec967c29bd353c5fbdccdeb5b1617002bcb00833078f01ee640a8aa60c62cbea"
+          "url": "models/creatures/woc_stag.glb",
+          "path": "public/models/creatures/woc_stag.glb",
+          "bytes": 191512,
+          "sha256": "6573d68b39ee093ef56a7d0be8ed6f1d970f0b28b13d96a93a69a26d87c53fc7"
         },
         "idle": "Idle",
         "height": 1.9,
@@ -3820,19 +3841,19 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#d8a848",
-        "strength": 0.35
+        "strength": 0.12
       },
-      "sourceFingerprint": "ecb6209bf00702cc418404e0d6853b2edda87a60c28cabe5d375c4cf689437f5",
+      "sourceFingerprint": "9e418278c9c91a726591b14bff4a34ce245dbe14f350c6fb1acd11b3afe9b766",
       "output": {
         "path": "public/ui/mobs/gilded_stag.webp",
-        "bytes": 2172,
-        "sha256": "2637ed3a6ae9f5fd1ea21b720c899c497c95b26293fe53f60e87ba30db7499e9"
+        "bytes": 2390,
+        "sha256": "7544236fd35691c04cccd2f35e0114bde975fcb38b7179989cec2445ab9b9f30"
       }
     },
     {
@@ -3873,13 +3894,13 @@
       "id": "gleamstag",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_gleamstag",
+      "visualKey": "mob_woc_gleamstag",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/gleamstag.glb",
-          "path": "public/models/creatures/gleamstag.glb",
-          "bytes": 337624,
-          "sha256": "2f322594a5ca7e9b12e49595b79ee882d41a12e70e177c8acc27e14b235224b0"
+          "url": "models/creatures/woc_gleamstag.glb",
+          "path": "public/models/creatures/woc_gleamstag.glb",
+          "bytes": 209000,
+          "sha256": "3f668f81868f66978c90bb1f9414956ae641504308569783caacef784e20eb6a"
         },
         "idle": "Idle",
         "height": 1.9,
@@ -3888,53 +3909,53 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": null
+        "tintStrength": 0.04
       },
       "tint": {
-        "source": "none",
-        "authored": null,
-        "resolved": null,
-        "strength": null
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#f2dcff",
+        "strength": 0.04
       },
-      "sourceFingerprint": "e7d2f39406fd839e0a5033b7f8b58a632e53cfe6e8f45967f6f1077885c048ff",
+      "sourceFingerprint": "849efb8c1515f92909435a2a6603489fd54b2aac4660143a79fd59bf92e7aee2",
       "output": {
         "path": "public/ui/mobs/gleamstag.webp",
-        "bytes": 2628,
-        "sha256": "b157c9162324669c743b26446b48ffc9d7571e92b8fccf1fffc26b204df08090"
+        "bytes": 2852,
+        "sha256": "6cd7765701b762403b30e9c20f67cdc02e0cfac1ef6b79cfacd90b7885703d33"
       }
     },
     {
       "id": "glimmermere_wader",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_mudfin",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_mudfin.glb",
+          "path": "public/models/creatures/woc_mudfin.glb",
+          "bytes": 267220,
+          "sha256": "b74e8e2bc24edb365849b14c243ddc16623b0a27db78154016f6d2fb8ac0e65f"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.8,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#8fb6c4",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "f98587ae49017dbbf19f5061ddd737f26f84fed1dcfabf33a4eb0bdf89856a37",
+      "sourceFingerprint": "12ef3f0a7136fc4b6f2f5a7f44247f80fc932da8786accbec807ca61e2f1b2a6",
       "output": {
         "path": "public/ui/mobs/glimmermere_wader.webp",
-        "bytes": 1738,
-        "sha256": "a3c64ca10c5f780e8359dff8a4e8d12b8e7745b61489f1f6a442b7f1c041cef9"
+        "bytes": 2538,
+        "sha256": "cf69a38110de65edf7518e4b37299071a5f4491a625cc49e93a14a091e7080ef"
       }
     },
     {
@@ -4009,68 +4030,68 @@
       "id": "gloam_fox",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_fox",
+      "visualKey": "mob_woc_gloam_fox",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/fox.glb",
-          "path": "public/models/creatures/fox.glb",
-          "bytes": 332748,
-          "sha256": "2694028b47e84bad3b9d985aa7743dae02a3bcfddd6becd73b46c747a1e067b3"
+          "url": "models/creatures/woc_gloam_fox.glb",
+          "path": "public/models/creatures/woc_gloam_fox.glb",
+          "bytes": 200576,
+          "sha256": "5244c15cfffa4eac9a401b5585ee76d702106ced2f6969972c5297c8f4a0dea0"
         },
         "idle": "Idle",
-        "height": 1,
+        "height": 1.1,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#d87838",
-        "strength": 0.35
+        "strength": 0.12
       },
-      "sourceFingerprint": "989c02070d03b9eeb8a41ed2db166e5b606254d5cdea8eb6e982d27d9cbe9917",
+      "sourceFingerprint": "ed2afc14e06591bdec9f8c44cd14c6caad0029415dbfa1414519bba056583747",
       "output": {
         "path": "public/ui/mobs/gloam_fox.webp",
-        "bytes": 1962,
-        "sha256": "adc2cec1cd38dda8bba6479d02f0c5fbc53d33cd153d9126b1340ea7cbb6f2bc"
+        "bytes": 2292,
+        "sha256": "10a3b7f8cb4f9a03ffe0aec494b92e28d395ab49a1471e3530cd733d1fcf7843"
       }
     },
     {
       "id": "gloam_strider",
       "family": "reptile",
       "finderEncounter": false,
-      "visualKey": "mob_raptor",
+      "visualKey": "mob_woc_gloam_strider",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/velociraptor.glb",
-          "path": "public/models/creatures/velociraptor.glb",
-          "bytes": 111044,
-          "sha256": "3385fbba757a7d923a981c997bfa340065837836ed069892c3600ff14bae9749"
+          "url": "models/creatures/woc_gloam_strider.glb",
+          "path": "public/models/creatures/woc_gloam_strider.glb",
+          "bytes": 233248,
+          "sha256": "6d7f4f2cff3ccd40d0f1d2353e7c3163c662406c73bc4f37fd179f871707e6af"
         },
-        "idle": "Velociraptor_Idle",
+        "idle": "Idle",
         "height": 1.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#4c4a72",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "075333c06c5848cc4a447485aeec96e6912e8519c17293e7b9c81cad732e3c16",
+      "sourceFingerprint": "10102f2d0154d9eab0ae6b4720c561dea30dc0fc70aeaa308d79f686d160dcde",
       "output": {
         "path": "public/ui/mobs/gloam_strider.webp",
-        "bytes": 1598,
-        "sha256": "3834841dafb520f4dd40eb42ec4a232500e39ae0152f2c41b6c6194c354c9af1"
+        "bytes": 2076,
+        "sha256": "f4fb442d3f24148672faa8acca55d735c9d6c266113e602e13122fbbb28b1c49"
       }
     },
     {
@@ -4754,34 +4775,34 @@
       "id": "gravenbark_shambler",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_treant",
+      "visualKey": "mob_woc_treant",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/yeti.glb",
-          "path": "public/models/creatures/yeti.glb",
-          "bytes": 41144,
-          "sha256": "acbf79f899d21a5e611e12306e47a34f54bb862ceed70c9389466130b29f4308"
+          "url": "models/creatures/woc_treant.glb",
+          "path": "public/models/creatures/woc_treant.glb",
+          "bytes": 273128,
+          "sha256": "e24085101a0b8ae83b5881bbd3870c4b62798c229efc462f0e48d32169195773"
         },
         "idle": "Idle",
-        "height": 2.6,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.72
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#4e4a3a",
-        "strength": 0.72
+        "strength": 0.1
       },
-      "sourceFingerprint": "1d739235c146fe4a5742e01c488756225ecd6687fcf665bcfa98c5ebaa35b0b7",
+      "sourceFingerprint": "1cf06144de4be3ad549dd382bd4dee34e3b470a1c13dc12096c15d1ecc3ee2b3",
       "output": {
         "path": "public/ui/mobs/gravenbark_shambler.webp",
-        "bytes": 1618,
-        "sha256": "d97820c40201e1107be1cd72db7a71b3e60a386dea63e98169e1be559e7b5b32"
+        "bytes": 2884,
+        "sha256": "dae93c6cfe2171741a911d28f9b7ee8fcd2152c18897c3f8d222375653253578"
       }
     },
     {
@@ -4890,34 +4911,34 @@
       "id": "harvest_sprite",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_willow_sprite",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_willow_sprite.glb",
+          "path": "public/models/creatures/woc_willow_sprite.glb",
+          "bytes": 233692,
+          "sha256": "c5e10f9b5d7069922e23b5318a0a53bfbf3d21ef84d3b57c3999e8f5327b698a"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.25
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#e8c878",
-        "strength": 0.2
+        "strength": 0.25
       },
-      "sourceFingerprint": "957b6ae15256764a970928e8a77a099a9636965bf22db56c6971564cdd19231e",
+      "sourceFingerprint": "97de4b21a3da67aceeb58f41b80332d36f6bef424d9e1391ab95c54edb859958",
       "output": {
         "path": "public/ui/mobs/harvest_sprite.webp",
-        "bytes": 1752,
-        "sha256": "5168f406c69e6470249d7bdbbd9c3742b603d497aac9719754d147df977937bd"
+        "bytes": 2874,
+        "sha256": "4c5d284348991feb0af4fe84da9b825514e55bd0549c4670871d7e1f71b8c175"
       }
     },
     {
@@ -5094,34 +5115,34 @@
       "id": "hedge_gnome",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_hedge_gnome",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_hedge_gnome.glb",
+          "path": "public/models/creatures/woc_hedge_gnome.glb",
+          "bytes": 216572,
+          "sha256": "c83e251024cfe53f41c167cf4a39c352b3c5a97d7627558bb7f9de8d7ceaf312"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5a8a46",
-        "strength": 0.2
+        "strength": 0.08
       },
-      "sourceFingerprint": "9da432220776a23186325f6149bf94f38cce337b09cefc512424f50fcfd7d805",
+      "sourceFingerprint": "a6dac478d67a38d6d59d960b49da943990b37a1011376508b819c3e6e72fe288",
       "output": {
         "path": "public/ui/mobs/hedge_gnome.webp",
-        "bytes": 1712,
-        "sha256": "8aae9d814e1047bf7c038d18483fb836b323ee445cc7b00eabe1b3d917a21e1c"
+        "bytes": 2786,
+        "sha256": "79523f2c8688d6c2517e6573858add630da2a347245ced93ee16c215b0c0e7da"
       }
     },
     {
@@ -5970,34 +5991,34 @@
       "id": "ice_wisp",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_ghost",
+      "visualKey": "mob_woc_ice_wisp",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ghost.glb",
-          "path": "public/models/creatures/ghost.glb",
-          "bytes": 78548,
-          "sha256": "553f37c4127b524bdf484e93acca4aeace00e100c7df0c7a7f4e5b5da4d54efc"
+          "url": "models/creatures/woc_ice_wisp.glb",
+          "path": "public/models/creatures/woc_ice_wisp.glb",
+          "bytes": 189100,
+          "sha256": "abc751d680c8b6961d48246790bc02e54620033c3d7b4ec98e820ac837efbecf"
         },
-        "idle": "Flying_Idle",
-        "height": 1.6,
+        "idle": "Idle",
+        "height": 1.2,
         "yaw": null,
-        "hover": 0.4,
+        "hover": 0.5,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.55
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#bfe4ff",
-        "strength": 0.55
+        "strength": 0.1
       },
-      "sourceFingerprint": "b7086ce51ffe94ee6c03f73bd9a93641c59015722f68116bc5d16d277ca1612c",
+      "sourceFingerprint": "474ebabe3dc6ffdcc5f7d07cb426b0d56cf1501f40949eac43e57cc38573cbe6",
       "output": {
         "path": "public/ui/mobs/ice_wisp.webp",
-        "bytes": 1672,
-        "sha256": "3cfe7d4bd1c0be2b5495aa366ccbf069b4faa5416cd5041359d5055789ac822c"
+        "bytes": 3202,
+        "sha256": "b2df69c373ee9afa0c7e4556e2de00e93eaa97721b9ca38404e9d5b04b594a9f"
       }
     },
     {
@@ -6038,39 +6059,34 @@
       "id": "idol_guardian",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "skel_golem",
+      "visualKey": "mob_woc_idol_guardian",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_golem.glb",
-          "path": "public/models/chars/enemies/skeleton_golem.glb",
-          "bytes": 292776,
-          "sha256": "5ea6cd76ee8cfe1380ff056cd226c9403c49f17b5d280a504448efa82990c1f5"
+          "url": "models/creatures/woc_idol_guardian.glb",
+          "path": "public/models/creatures/woc_idol_guardian.glb",
+          "bytes": 220584,
+          "sha256": "ee6110db845f8b0e1f7f5d19b6d84eee03d6d0ec5bc0dbdca96a8e2d7d1fcd81"
         },
         "idle": "Idle",
-        "height": 3.4,
+        "height": 2.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
-        "weaponFix": [
-          {
-            "node": "Skeleton_Golem_Axe",
-            "rotY": 3.141592653589793
-          }
-        ],
-        "tintStrength": 0.25
+        "weaponFix": null,
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#9aa87e",
-        "strength": 0.25
+        "strength": 0.06
       },
-      "sourceFingerprint": "a9f067ed819544d90b5bc5a4f463a464fb8edb6357611c80c779c3021d233ed7",
+      "sourceFingerprint": "195ecfc31a6c82ec095bd79f6f3957792b2f7f800ddbbffc4cfdcd57799021cd",
       "output": {
         "path": "public/ui/mobs/idol_guardian.webp",
-        "bytes": 2834,
-        "sha256": "6afb10a16bed499721f8e12c89d83cd2724a83ba99acddc2fa30fc1c7b1edcb5"
+        "bytes": 3024,
+        "sha256": "fe59f1796148664ef6a2d61ac1671d8c48399a4a9a34ca3503f0b4a002c97d54"
       }
     },
     {
@@ -6247,68 +6263,81 @@
       "id": "ironvein_foreman",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_ironvein_foreman",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_ironvein_foreman.glb",
+          "path": "public/models/creatures/woc_ironvein_foreman.glb",
+          "bytes": 269332,
+          "sha256": "94a9e7ab494671b3b219b25bab30a533c7f54fe93aab94a26e559fc04564b024"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 2,
         "yaw": null,
         "hover": null,
         "show": null,
-        "attach": [],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/dagger_field_iron.glb",
+              "path": "public/models/weapons/dagger_field_iron.glb",
+              "bytes": 61628,
+              "sha256": "5d05ab638fc75f19f0eb5c54bfe1bab05ff4d5b29e44e6f8617f83aee34e68e2"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#b0823a",
-        "strength": 0.2
+        "strength": 0.1
       },
-      "sourceFingerprint": "680b401700cf946d9690c5f74fb0ccd9fb74b42541a600d343bf8917d0829858",
+      "sourceFingerprint": "b23c4b813e47cc8b94538df95ab23aa7f5b2eb194c220929c5bf1ddd334d0d06",
       "output": {
         "path": "public/ui/mobs/ironvein_foreman.webp",
-        "bytes": 1692,
-        "sha256": "63a6ba20e36f3b8a05e445c7f5a686f333beea0651775862855facc61243e88c"
+        "bytes": 2718,
+        "sha256": "decd5ce298b9d89e8bdc48d63ce9e0b8dacff77c76cf136594b88d3152d9d786"
       }
     },
     {
       "id": "ironvein_sapper",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_kobold_digger",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/kobold.glb",
+          "path": "public/models/creatures/kobold.glb",
+          "bytes": 324004,
+          "sha256": "1cb4fe6907ed7c03c17150a4af29cc2bc9bba68a30a73ea461f302732fe219c5"
         },
         "idle": "Idle",
         "height": 2.1,
         "yaw": null,
-        "hover": null,
+        "hover": -0.2,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#8f6b34",
-        "strength": 0.2
+        "strength": 0.12
       },
-      "sourceFingerprint": "2693a4ba049f7f402c10e1a91aa6cec0f9ad6a6724066e22bfd587a29695c039",
+      "sourceFingerprint": "f1b69c9d472203040ac5358ad263028a1eaa5e55c559bb6715f7364fa485abfb",
       "output": {
         "path": "public/ui/mobs/ironvein_sapper.webp",
-        "bytes": 1716,
-        "sha256": "377d1c34130b6ab283611c6ef2e902624aa1234c1c9aa773e906abec281fdb09"
+        "bytes": 2460,
+        "sha256": "ccf28b074ad33921145ee90dd9de2bfe79adb0db0af8564c62f248caad7fdc9c"
       }
     },
     {
@@ -6451,34 +6480,34 @@
       "id": "lily_wisp",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_ghost",
+      "visualKey": "mob_woc_lily_wisp",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ghost.glb",
-          "path": "public/models/creatures/ghost.glb",
-          "bytes": 78548,
-          "sha256": "553f37c4127b524bdf484e93acca4aeace00e100c7df0c7a7f4e5b5da4d54efc"
+          "url": "models/creatures/woc_lily_wisp.glb",
+          "path": "public/models/creatures/woc_lily_wisp.glb",
+          "bytes": 184664,
+          "sha256": "4b7c04cd83a2427ee4fe1e01c7a756724938d07f121f184c819b3b4cf4e37f8d"
         },
-        "idle": "Flying_Idle",
-        "height": 1.6,
+        "idle": "Idle",
+        "height": 1.2,
         "yaw": null,
-        "hover": 0.4,
+        "hover": 0.5,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.55
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#d0f2c8",
-        "strength": 0.55
+        "strength": 0.15
       },
-      "sourceFingerprint": "48f6a19516a4afe9f269ab9a4a8e9d9e456c65bdbceb6a0cf35fd967f0bc075f",
+      "sourceFingerprint": "f5607feee740e720a52e831702fd70c25e0dab4e38048af59075f1c2c36d90fd",
       "output": {
         "path": "public/ui/mobs/lily_wisp.webp",
-        "bytes": 1730,
-        "sha256": "71b48c8e7257bb99e55681f11f914dd7863cd05153f85b7ec0ffd1767537b472"
+        "bytes": 2360,
+        "sha256": "68427380b10e8ae1eac4ad59cbd81f889b661ae4fdf1ecae636f361274bd4d5a"
       }
     },
     {
@@ -6519,34 +6548,34 @@
       "id": "marrowlord_varkas",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_warrior",
+      "visualKey": "mob_woc_varkas",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_warrior.glb",
-          "path": "public/models/chars/enemies/skeleton_warrior.glb",
-          "bytes": 523236,
-          "sha256": "572feed3592cfd46b241d0bccc601673c1f652c0792da716f49dc83369e4c681"
+          "url": "models/creatures/woc_varkas.glb",
+          "path": "public/models/creatures/woc_varkas.glb",
+          "bytes": 272824,
+          "sha256": "043570993bbff4ccf99419edc92e050b31e450ad6c483050b4eee0628b655683"
         },
-        "idle": "Idle_Combat",
-        "height": 2.5,
+        "idle": "Idle",
+        "height": 2.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#d8d0bd",
-        "strength": 0.25
+        "strength": 0.06
       },
-      "sourceFingerprint": "0eb028160ba1181f910e1254da5525112679fed19b6044b6aafb6179fd91b03f",
+      "sourceFingerprint": "135d0ea2c83a281e86f14284120e6747c4261b84b07af420e20157dbd50c1516",
       "output": {
         "path": "public/ui/mobs/marrowlord_varkas.webp",
-        "bytes": 2338,
-        "sha256": "73b1b1171aca5591e5728d34b0cbb1edb54d0a0595f9c82c3f7230d2452f0751"
+        "bytes": 2630,
+        "sha256": "e55621b8ded5ca407ed49833b16dbbf4bf5fbf5d0546f56480029ca14a956668"
       }
     },
     {
@@ -6655,34 +6684,34 @@
       "id": "mere_lurker",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_mudfin",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_mudfin.glb",
+          "path": "public/models/creatures/woc_mudfin.glb",
+          "bytes": 267220,
+          "sha256": "b74e8e2bc24edb365849b14c243ddc16623b0a27db78154016f6d2fb8ac0e65f"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.8,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#a8b048",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "9c5f884b7f04a298c7b5b4b99c8bbb3bd11ce37bf86e885ba7755d53b00e116d",
+      "sourceFingerprint": "89a29017a4c58f3f74b3ed842e318e0b89ccb8ccd87a6c470214956201fc7a8f",
       "output": {
         "path": "public/ui/mobs/mere_lurker.webp",
-        "bytes": 1916,
-        "sha256": "5ea2fe8f6953714463a3438cbf20299d1eeac480557c1c8311603eeea44eb567"
+        "bytes": 2550,
+        "sha256": "a08a9eee0ff7ced300c13d7ed68602e70d4a8e71d572c8f6bd74fb920e597004"
       }
     },
     {
@@ -6723,68 +6752,68 @@
       "id": "mire_widow",
       "family": "spider",
       "finderEncounter": false,
-      "visualKey": "mob_spider",
+      "visualKey": "mob_woc_spider",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/spider.glb",
-          "path": "public/models/creatures/spider.glb",
-          "bytes": 130436,
-          "sha256": "5becf8b6510f0620ff473becc29c6567f7ae32fc1bd9f42e0b647599aa6ed6de"
+          "url": "models/creatures/woc_spider.glb",
+          "path": "public/models/creatures/woc_spider.glb",
+          "bytes": 214496,
+          "sha256": "8d6a313e1c0d23ea938ecb59849400a137605905a2c5313555c4bc211fb2fd2f"
         },
-        "idle": "Spider_Idle",
+        "idle": "Idle",
         "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#283747",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "1565161d6df612ac3e6e6c17fbdb6299292d200aad7689e6baee1508de845fdc",
+      "sourceFingerprint": "9ca1fdff3561cf6c56e924abea8580dfed8030c3f433955587693c16ec6299bb",
       "output": {
         "path": "public/ui/mobs/mire_widow.webp",
-        "bytes": 1546,
-        "sha256": "ff44b5da890ca12e20f04b697fe82baa915bc3b357c54d9110cf62cd96606e4f"
+        "bytes": 2052,
+        "sha256": "608ced220f6ed9a405f8f10873aa9382b72f608c83ad6499a244845ff6c0f97f"
       }
     },
     {
       "id": "mirefen_broodmother",
       "family": "spider",
       "finderEncounter": false,
-      "visualKey": "mob_spider",
+      "visualKey": "mob_woc_broodmother",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/spider.glb",
-          "path": "public/models/creatures/spider.glb",
-          "bytes": 130436,
-          "sha256": "5becf8b6510f0620ff473becc29c6567f7ae32fc1bd9f42e0b647599aa6ed6de"
+          "url": "models/creatures/woc_broodmother.glb",
+          "path": "public/models/creatures/woc_broodmother.glb",
+          "bytes": 241596,
+          "sha256": "faa4c65542c1e7cb6dbc579396ec3b719420f039a37e277f76fdb169211e2264"
         },
-        "idle": "Spider_Idle",
+        "idle": "Idle",
         "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.04
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#641e16",
-        "strength": 0.35
+        "strength": 0.04
       },
-      "sourceFingerprint": "9d7bbbb78dea35e9b7b6ecb4831e8b1cea102583464051fe65d69892736d13dc",
+      "sourceFingerprint": "4782123f5ebc3fe0e8290dda403c438ed1497fde71ba3f76085240cd3822f7ad",
       "output": {
         "path": "public/ui/mobs/mirefen_broodmother.webp",
-        "bytes": 1652,
-        "sha256": "8ab2a2833f4b3698772344f0794d5d2dd2795ebebcae4a9bca139b1901324afa"
+        "bytes": 2632,
+        "sha256": "223ec3c1282129ade8195643a45afa425afb89a47ee073463304a84761177fae"
       }
     },
     {
@@ -6825,102 +6854,115 @@
       "id": "mirejaw_frenzy",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_mudfin",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_mudfin.glb",
+          "path": "public/models/creatures/woc_mudfin.glb",
+          "bytes": 267220,
+          "sha256": "b74e8e2bc24edb365849b14c243ddc16623b0a27db78154016f6d2fb8ac0e65f"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.8,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#1abc9c",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "6656adbd3ca8fe9b38da681d5c4364427839945c150c2f0b5b4e2ad4d15f5d88",
+      "sourceFingerprint": "790dc1cc72b080146350ee7462a56b84cf4e8f33e5f81251e80df3507f484b21",
       "output": {
         "path": "public/ui/mobs/mirejaw_frenzy.webp",
-        "bytes": 1840,
-        "sha256": "bd72a3d135075d15fa98ba6ab9a603233d39d8704b392e037ff2b16910e7fa18"
+        "bytes": 2530,
+        "sha256": "3fbd7d6c8ad4f290988151f94ddb3ae9ef312ce6bbff822d571b55e310b2e531"
       }
     },
     {
       "id": "mirejaw_the_ravenous",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_mirejaw",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_mirejaw.glb",
+          "path": "public/models/creatures/woc_mirejaw.glb",
+          "bytes": 263220,
+          "sha256": "91cf4774cc545e2ca5edb49ab0218240f18ac003ebeb7c6e8b2fad24264b94af"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 2.2,
         "yaw": null,
         "hover": null,
         "show": null,
-        "attach": [],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/dagger_field_bronze.glb",
+              "path": "public/models/weapons/dagger_field_bronze.glb",
+              "bytes": 52616,
+              "sha256": "b666e07bacb17f2cc5e97b501ff1eccd2c82765db898664f1f54a62300d822d9"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#1abc9c",
-        "strength": 0.45
+        "strength": 0.1
       },
-      "sourceFingerprint": "6656adbd3ca8fe9b38da681d5c4364427839945c150c2f0b5b4e2ad4d15f5d88",
+      "sourceFingerprint": "524033663ed592ffad031fe3e2d67cc9a2d31c16bf95412d249ac1399af0c9f6",
       "output": {
         "path": "public/ui/mobs/mirejaw_the_ravenous.webp",
-        "bytes": 1840,
-        "sha256": "bd72a3d135075d15fa98ba6ab9a603233d39d8704b392e037ff2b16910e7fa18"
+        "bytes": 2746,
+        "sha256": "3490fb1931a4a868bcba9d3347ea518085810026d3d2e1994632982fdad8bca0"
       }
     },
     {
       "id": "mister_crabs",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_crab",
+      "visualKey": "mob_woc_crab",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/crabenemy.glb",
-          "path": "public/models/creatures/crabenemy.glb",
-          "bytes": 62156,
-          "sha256": "8d3c9c7a231c9835a1ee618c18e27d4285c0d369bfac10a2ff9680400bd7b06b"
+          "url": "models/creatures/woc_crab.glb",
+          "path": "public/models/creatures/woc_crab.glb",
+          "bytes": 264124,
+          "sha256": "3c7ef7ac8b0fdb06ad394e0a146031c5bd8ddee9aaed80e274ee8853cd22f7bc"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.2,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#b0402a",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "d9b51b2795eccc1807d3ce2d9b9b8271f76204002d8ade7c3fca934916365625",
+      "sourceFingerprint": "dc36b702b6bd41a93eba091cd959f6483f3c285ea96814886c21b503f10ad0e7",
       "output": {
         "path": "public/ui/mobs/mister_crabs.webp",
-        "bytes": 2190,
-        "sha256": "800918d7db72d0401600a62681c479d784fecf69bcc6197e41f9fae4f6bdc59f"
+        "bytes": 2508,
+        "sha256": "b9a67620ec6a54d9d06eb585dcbc011c26331eaa30340276dc6248e2e307e959"
       }
     },
     {
@@ -7123,34 +7165,34 @@
       "id": "moonfleece_grazer",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_alpaca",
+      "visualKey": "mob_woc_ram",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/alpaca.glb",
-          "path": "public/models/creatures/alpaca.glb",
-          "bytes": 340456,
-          "sha256": "a0de882ed4876120a91dfca86e71f69ba413e2904d6b8a9f6049e9fca969445c"
+          "url": "models/creatures/woc_ram.glb",
+          "path": "public/models/creatures/woc_ram.glb",
+          "bytes": 187256,
+          "sha256": "d6b6ea2b5c17a4ff6ae75f8bffeff355163ddf17c989efd3edea737932083a8c"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.3
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#e6e9f4",
-        "strength": 0.3
+        "strength": 0.15
       },
-      "sourceFingerprint": "afae5a12eed56e08ecbed814b6f68645772320af608b65937892e9f3a0c43483",
+      "sourceFingerprint": "df4eea9f7681f76645eee40fde4d3979652d69b6f8a8596e5f9f6e2d6b927b6c",
       "output": {
         "path": "public/ui/mobs/moonfleece_grazer.webp",
-        "bytes": 1452,
-        "sha256": "0b5f107c06003cc26e97699ec217421c91d275c57ed2e3d1e337cc18cba1ae10"
+        "bytes": 2850,
+        "sha256": "5521e069e37dfc4d8a4f4a032fd417fbee954a21214c5ecff4deae191186046e"
       }
     },
     {
@@ -7225,34 +7267,34 @@
       "id": "moor_ram",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_alpaca",
+      "visualKey": "mob_woc_ram",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/alpaca.glb",
-          "path": "public/models/creatures/alpaca.glb",
-          "bytes": 340456,
-          "sha256": "a0de882ed4876120a91dfca86e71f69ba413e2904d6b8a9f6049e9fca969445c"
+          "url": "models/creatures/woc_ram.glb",
+          "path": "public/models/creatures/woc_ram.glb",
+          "bytes": 187256,
+          "sha256": "d6b6ea2b5c17a4ff6ae75f8bffeff355163ddf17c989efd3edea737932083a8c"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.6,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.3
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#d8d0c0",
-        "strength": 0.3
+        "strength": 0.15
       },
-      "sourceFingerprint": "8042f655ae218f964b46cba65aefa9262276caa26e6b853eeaec13823df1a610",
+      "sourceFingerprint": "60a1f5a373b7b495a2f1f20d459b37fc07fdfb07eb1c850682f2c226476ff8d1",
       "output": {
         "path": "public/ui/mobs/moor_ram.webp",
-        "bytes": 1470,
-        "sha256": "183f8d414c0d8780975e3d1a5ac52977c98a43a449233873456a6c19e8f748dd"
+        "bytes": 2894,
+        "sha256": "907c0e1ddfd70dcd16f05ac53a1a4856371d015a4f1da1d3d911f7bd31a76ccb"
       }
     },
     {
@@ -7293,34 +7335,34 @@
       "id": "mudfin_murloc",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_mudfin",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_mudfin.glb",
+          "path": "public/models/creatures/woc_mudfin.glb",
+          "bytes": 267220,
+          "sha256": "b74e8e2bc24edb365849b14c243ddc16623b0a27db78154016f6d2fb8ac0e65f"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.8,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#52be80",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "551fb5de52948e20da32c0b74593cb959b6ae815684a0e31cb2243354054683b",
+      "sourceFingerprint": "2e0215cd0f5123cd620570878dc84353711f53c33ad187f4ff3ace4a2b592e71",
       "output": {
         "path": "public/ui/mobs/mudfin_murloc.webp",
-        "bytes": 1882,
-        "sha256": "cf42681e3eac97cc30e2ebaddefca33f34842c46be567c8e6d4f6b5dfaa20c39"
+        "bytes": 2542,
+        "sha256": "6c048b7a8d5d87df43d2462c5cdfe70675a1f5a97d678ee1efda177f78de865c"
       }
     },
     {
@@ -7915,34 +7957,34 @@
       "id": "nightkin_stargazer",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_nightkin",
+      "visualKey": "mob_woc_gloamkin_stargazer",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/tribal.glb",
-          "path": "public/models/creatures/tribal.glb",
-          "bytes": 95396,
-          "sha256": "36f1f0f698db5b7d27077255692b6a82d24addf23722f1e2e5f139ccd808c21d"
+          "url": "models/creatures/woc_gloamkin_stargazer.glb",
+          "path": "public/models/creatures/woc_gloamkin_stargazer.glb",
+          "bytes": 202112,
+          "sha256": "52d04c28b9ad22e39480bdcbf734aa3a1275ff13d5ad8c81c75088bbe437e323"
         },
-        "idle": "Flying_Idle",
+        "idle": "Idle",
         "height": 1.9,
         "yaw": null,
         "hover": 0.3,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.3
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#8fa8e0",
-        "strength": 0.3
+        "strength": 0.1
       },
-      "sourceFingerprint": "5cab4fcf97eea1e185b7bea27a0d146329a344f05b0b29a7eaafea9ed9ccff70",
+      "sourceFingerprint": "fc83c3b28417802755cd36342d846658a68d369039e5f746f4f0c9171dc8b42c",
       "output": {
         "path": "public/ui/mobs/nightkin_stargazer.webp",
-        "bytes": 1630,
-        "sha256": "07c4aae666a439c0feb5b20eace07f9008a680a79eab0961e7c25fee051b7b6e"
+        "bytes": 2740,
+        "sha256": "ab96bcd62346b3274920d94bb68d7d1d5182f7d7f3c7f9a8a1f650136ded8c5d"
       }
     },
     {
@@ -8192,34 +8234,34 @@
       "id": "ogre_crusher",
       "family": "ogre",
       "finderEncounter": false,
-      "visualKey": "mob_ogre",
+      "visualKey": "mob_woc_ogre_crusher",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ogre.glb",
-          "path": "public/models/creatures/ogre.glb",
-          "bytes": 494060,
-          "sha256": "8a65d06c205289e546ba98580c62bc1f90dbc48740dfb2625338c8b1584825fc"
+          "url": "models/creatures/woc_ogre_crusher.glb",
+          "path": "public/models/creatures/woc_ogre_crusher.glb",
+          "bytes": 261824,
+          "sha256": "fb5097822824bc479c0d64b56bd0f492c722af4d97b0a5eefb08a10def5ca42e"
         },
         "idle": "Idle",
-        "height": 2.8,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.12
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#7e5c3e",
-        "strength": 0.12
+        "strength": 0.1
       },
-      "sourceFingerprint": "784b48f069f27d00cb74bef308cb2cb6ff0e59604c24018acdc8eb8233ab2cd8",
+      "sourceFingerprint": "1ee49d6a95b930fadf6f8b1d992145271be048500f3fa38e215d253e4b8a49ab",
       "output": {
         "path": "public/ui/mobs/ogre_crusher.webp",
-        "bytes": 2386,
-        "sha256": "ba0484398d5ac1e13d2c762e9a944c9f4bacd54f3c7d075637f0388396dd34fc"
+        "bytes": 3168,
+        "sha256": "a1e39d051b45141f3b248e8603a46f1ea5b4d53c885ffa0e6f8ce17c3073dbd7"
       }
     },
     {
@@ -8260,34 +8302,34 @@
       "id": "old_cragmaw",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_bear",
+      "visualKey": "mob_woc_old_cragmaw",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/yetialt.glb",
-          "path": "public/models/creatures/yetialt.glb",
-          "bytes": 149784,
-          "sha256": "6c14f370c2aff231186aee084902113e58823e1cd97f5dd9958417c4a9288767"
+          "url": "models/creatures/woc_old_cragmaw.glb",
+          "path": "public/models/creatures/woc_old_cragmaw.glb",
+          "bytes": 255608,
+          "sha256": "fd6f58d5db45d5e655f6a37340a55a683bd7fcf129119f7f5dbccfd371c8ffa3"
         },
         "idle": "Idle",
-        "height": 2.2,
+        "height": 1.8,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.5
+        "tintStrength": 0.1
       },
       "tint": {
-        "source": "fixed",
-        "authored": "#5a4030",
-        "resolved": "#5a4030",
-        "strength": 0.5
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#6e6453",
+        "strength": 0.1
       },
-      "sourceFingerprint": "9d9c62362e9d5d894cef31ff20e661aadb53eb987384a937bc29d47032e0e75e",
+      "sourceFingerprint": "74262275318dcd7dcbcacf3b214b7f3c8fb8d86f8d4446e29cd0b28c18a6f0e4",
       "output": {
         "path": "public/ui/mobs/old_cragmaw.webp",
-        "bytes": 1738,
-        "sha256": "97d3590c5150fb2c0c77ed51ffc2448d9d2d17a498c9d95fc1d90197f5f87de2"
+        "bytes": 1964,
+        "sha256": "b409fc5590d1ba61e0752e587a86fb067e474e390d6c306454ce6d538c75dca9"
       }
     },
     {
@@ -8328,68 +8370,68 @@
       "id": "old_marrowshell",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_crab",
+      "visualKey": "mob_woc_marrowshell",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/crabenemy.glb",
-          "path": "public/models/creatures/crabenemy.glb",
-          "bytes": 62156,
-          "sha256": "8d3c9c7a231c9835a1ee618c18e27d4285c0d369bfac10a2ff9680400bd7b06b"
+          "url": "models/creatures/woc_marrowshell.glb",
+          "path": "public/models/creatures/woc_marrowshell.glb",
+          "bytes": 269324,
+          "sha256": "ba9531f05b35624ff0c0bf58ec1f3eeb47463f76c44fb1e30c347494af2b5e11"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.2,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#8fb8d8",
-        "strength": 0.35
+        "strength": 0.06
       },
-      "sourceFingerprint": "56b55e0083ddb0c25aee478c4534e5b2884ed21d8bb5662a4093ce0b5be375d7",
+      "sourceFingerprint": "ea3e84544637c14a76a91f31ba1d6ccca5b965b3edf36eb6d4c1ffd8ca80c3c8",
       "output": {
         "path": "public/ui/mobs/old_marrowshell.webp",
-        "bytes": 2066,
-        "sha256": "39b5e33b2f137ea508cbfef3c67e3a5135b5a31310172670f4b64baab96cdf9d"
+        "bytes": 2976,
+        "sha256": "aeed1c448adec52ebff6091669e31f65a026dd58fe674f975285a7957eea239e"
       }
     },
     {
       "id": "orchard_treant",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_treant",
+      "visualKey": "mob_woc_orchard_treant",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/yeti.glb",
-          "path": "public/models/creatures/yeti.glb",
-          "bytes": 41144,
-          "sha256": "acbf79f899d21a5e611e12306e47a34f54bb862ceed70c9389466130b29f4308"
+          "url": "models/creatures/woc_orchard_treant.glb",
+          "path": "public/models/creatures/woc_orchard_treant.glb",
+          "bytes": 267036,
+          "sha256": "d39de26c096e5774ed8eb5f342c8bdea78428183114c5b127d226ab7ec51a086"
         },
         "idle": "Idle",
-        "height": 2.6,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.72
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#c89838",
-        "strength": 0.72
+        "strength": 0.06
       },
-      "sourceFingerprint": "cab66f4375f2d2a8b121a4e4723879a45694d3fb83b6fa782682c398311b7bd6",
+      "sourceFingerprint": "ede9155f02df83f9753c54b76b103db36cda928b600fa717a2b3935826fee2ee",
       "output": {
         "path": "public/ui/mobs/orchard_treant.webp",
-        "bytes": 2104,
-        "sha256": "9c2e442a2ad5e0859553a3a7e93edc9e78ae4f09d729da8a5c2fe06ffcf1896d"
+        "bytes": 3526,
+        "sha256": "6d642d75d470b4f77a71610bc7e7d1440636af5be2f46312bb53c8f826c76f83"
       }
     },
     {
@@ -8464,34 +8506,34 @@
       "id": "pale_huntsman",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_rogue",
+      "visualKey": "mob_woc_pale_huntsman",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_rogue.glb",
-          "path": "public/models/chars/enemies/skeleton_rogue.glb",
-          "bytes": 505020,
-          "sha256": "e6cc7ba50e84a3c2e9c800e22197c6e6621c1747dca9eb48e867c8b4529aef65"
+          "url": "models/creatures/woc_pale_huntsman.glb",
+          "path": "public/models/creatures/woc_pale_huntsman.glb",
+          "bytes": 268916,
+          "sha256": "5e9bbe9ce13c18ee2583cc3ea3ab616b46bf7d65644b7c0f8f394fe5fcaab672"
         },
-        "idle": "Idle_Combat",
-        "height": 2.5,
+        "idle": "Idle",
+        "height": 2.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#c8d8c0",
-        "strength": 0.25
+        "strength": 0.08
       },
-      "sourceFingerprint": "71f823ff7d64b9b72328ab456a3e915abe694d7577dc59ec643917df6422e27a",
+      "sourceFingerprint": "2464cd4c95a945e4cb00446786e8849cf88c315558120ad67ceb47fc33d6eae3",
       "output": {
         "path": "public/ui/mobs/pale_huntsman.webp",
-        "bytes": 2564,
-        "sha256": "91eae8e2a6bee93640bf327562d69af6d732271057f8040c71fa9202fe42573e"
+        "bytes": 2456,
+        "sha256": "4ae7b7e6d1db3f4602e22ff706ca84b3f3c787e00a8bb7fab7e2d41c0eebda14"
       }
     },
     {
@@ -9621,16 +9663,16 @@
       "id": "rift_marrow_troll",
       "family": "troll",
       "finderEncounter": false,
-      "visualKey": "mob_troll",
+      "visualKey": "mob_woc_troll",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/orc.glb",
-          "path": "public/models/creatures/orc.glb",
-          "bytes": 176892,
-          "sha256": "6c59f0f4a163f493c7ef55a94f1f5bb619fd70b1a4c33edf248790ed873a0826"
+          "url": "models/creatures/woc_troll.glb",
+          "path": "public/models/creatures/woc_troll.glb",
+          "bytes": 255796,
+          "sha256": "0994f93fe82a723fb7df15a17ade8ee7826edd65966d2007ef7afdcd27c0b4d4"
         },
         "idle": "Idle",
-        "height": 2.4,
+        "height": 2.6,
         "yaw": null,
         "hover": null,
         "show": null,
@@ -9644,11 +9686,11 @@
         "resolved": "#8a9a5b",
         "strength": 0.12
       },
-      "sourceFingerprint": "989d3588d6b2dff30cef12ed4894b75659a4d87bde986eb6f942b73c2fb3a04d",
+      "sourceFingerprint": "a522f6a37b9719fe02d685503a61a676dbda5dd8236787428f8266a900f94b2c",
       "output": {
         "path": "public/ui/mobs/rift_marrow_troll.webp",
-        "bytes": 2036,
-        "sha256": "ca3a3685bbef80a5ad9cf62c668f1602e8085fe7c7872e040ec3adfacb600e50"
+        "bytes": 2366,
+        "sha256": "5b35a18f6728efc10f3ae3f8e42a0f197c5b9bebf6f631a32d646c7a51e88a9b"
       }
     },
     {
@@ -10042,34 +10084,34 @@
       "id": "riftspawn",
       "family": "demon",
       "finderEncounter": false,
-      "visualKey": "mob_demonalt",
+      "visualKey": "mob_woc_riftspawn",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/demonalt.glb",
-          "path": "public/models/creatures/demonalt.glb",
-          "bytes": 160088,
-          "sha256": "2ade9fc07ae9d1af93747b736669d377264fdb9e695ffa0f6fe17c93aebc6db3"
+          "url": "models/creatures/woc_riftspawn.glb",
+          "path": "public/models/creatures/woc_riftspawn.glb",
+          "bytes": 195700,
+          "sha256": "08b0712b658559b1b16b54d180e7070570949dfb78d1403d2b3b79a3be03ecd2"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.9,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#7a3fb0",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "a7dae98779a9ddee9cdc3a75a704a242a37df367973476204ad6cb96869d46d2",
+      "sourceFingerprint": "dd781313d40460afc73e3f0ed55a04b22363017b362377769decff83edf86ad8",
       "output": {
         "path": "public/ui/mobs/riftspawn.webp",
-        "bytes": 1752,
-        "sha256": "ad4f55b959cb1735ae129301b500c146eb1c754233c5ab5b3768fcc59fe20381"
+        "bytes": 2276,
+        "sha256": "58684d8eb7fed20f7c3ef8439b83659ec1dbafb8399b50738b5689c490eebcb6"
       }
     },
     {
@@ -10110,34 +10152,34 @@
       "id": "rime_elemental",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_elemental",
+      "visualKey": "mob_woc_stormcrag_elemental",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/golelingevolved.glb",
-          "path": "public/models/creatures/golelingevolved.glb",
-          "bytes": 85588,
-          "sha256": "156f4c2dcf93c6e52a738d8a93e09d1988f933fe4f2d1f9d30411b5eae7f2b94"
+          "url": "models/creatures/woc_stormcrag_elemental.glb",
+          "path": "public/models/creatures/woc_stormcrag_elemental.glb",
+          "bytes": 216624,
+          "sha256": "8101f6641b710d31ccf8f346f317d305de6edcdabcad211604f3a0e94aebcb5b"
         },
-        "idle": "Flying_Idle",
-        "height": 2.2,
+        "idle": "Idle",
+        "height": 3.2,
         "yaw": null,
-        "hover": 0.3,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.2
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#9fd0f0",
-        "strength": 0.4
+        "strength": 0.2
       },
-      "sourceFingerprint": "54696fda48eadef33372f8b3ef039404481c9558987cc75ba2d8a3095cdeb4cd",
+      "sourceFingerprint": "e9e0f6ff8d0b8f61764ecec5e29a221881489743a853a62551d21b70618c3476",
       "output": {
         "path": "public/ui/mobs/rime_elemental.webp",
-        "bytes": 1970,
-        "sha256": "e1595d570816675754c59e492d56daf29755aa72c7d42c4040c61b4b19732a81"
+        "bytes": 2616,
+        "sha256": "e7e426b90d6a906ff0904c5b69fd38d20c8d828695b8dbec7f3470860f0417f0"
       }
     },
     {
@@ -10484,34 +10526,34 @@
       "id": "sethrael_palecoil",
       "family": "dragonkin",
       "finderEncounter": false,
-      "visualKey": "mob_dragonkin",
+      "visualKey": "mob_woc_sethrael",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/dragonevolved.glb",
-          "path": "public/models/creatures/dragonevolved.glb",
-          "bytes": 138560,
-          "sha256": "ade414f75155e43ac9de2ed3a3fd5685455d010d7161473acf016bcd18056066"
+          "url": "models/creatures/woc_sethrael.glb",
+          "path": "public/models/creatures/woc_sethrael.glb",
+          "bytes": 280912,
+          "sha256": "e65f8e24f30808b91d5fcf2cae0eff21f1e301934e9b7dfd4a842bd536a65f38"
         },
-        "idle": "Flying_Idle",
-        "height": 2.4,
+        "idle": "Idle",
+        "height": 1.6,
         "yaw": null,
-        "hover": 0.25,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.04
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#bcd2e6",
-        "strength": 0.2
+        "strength": 0.04
       },
-      "sourceFingerprint": "22eedc82ff2476286863035d3d214d1d219fc330afcadfdc78d49dbc2338be53",
+      "sourceFingerprint": "2681d358e2c42c32a248ba3a4cd525d9b2b43dc4b38d2cd8af25b65fbb181371",
       "output": {
         "path": "public/ui/mobs/sethrael_palecoil.webp",
-        "bytes": 2188,
-        "sha256": "a22f4b4216900a8e328da638705923c8d1f7f6967c81089b0679419582653586"
+        "bytes": 2632,
+        "sha256": "3e12475f3422abc9e018b51f36ae55d3c4add2e51d03e68e0a682d0c76f0aa10"
       }
     },
     {
@@ -10586,102 +10628,102 @@
       "id": "shardlord_kazzix",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_elemental",
+      "visualKey": "mob_woc_kazzix",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/golelingevolved.glb",
-          "path": "public/models/creatures/golelingevolved.glb",
-          "bytes": 85588,
-          "sha256": "156f4c2dcf93c6e52a738d8a93e09d1988f933fe4f2d1f9d30411b5eae7f2b94"
+          "url": "models/creatures/woc_kazzix.glb",
+          "path": "public/models/creatures/woc_kazzix.glb",
+          "bytes": 228480,
+          "sha256": "1b4ec2c1a1a4b8e06d8492b822afa8fb0983331b3c1fae2e6cfdbb9ac5e2b105"
         },
-        "idle": "Flying_Idle",
-        "height": 2.2,
+        "idle": "Idle",
+        "height": 3.2,
         "yaw": null,
-        "hover": 0.3,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#aed6f1",
-        "strength": 0.4
+        "strength": 0.06
       },
-      "sourceFingerprint": "642adec63d608a9ce149793272177044b433d330d161b6cf8d11786732e55c50",
+      "sourceFingerprint": "a560c0e5a78229ed95470570cddd9b9d0e567c13df226eade795d0a6a3d5d3ec",
       "output": {
         "path": "public/ui/mobs/shardlord_kazzix.webp",
-        "bytes": 1978,
-        "sha256": "d5c9dab5316a2e5b5fb05267c151b2485bb1a1fb5ae90933bb5576c92665cebd"
+        "bytes": 3802,
+        "sha256": "87a972287ee61a0822f6b779754371976b666940d3cbab43bb55ee20ce9375d0"
       }
     },
     {
       "id": "shoal_scuttler",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_crab",
+      "visualKey": "mob_woc_crab",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/crabenemy.glb",
-          "path": "public/models/creatures/crabenemy.glb",
-          "bytes": 62156,
-          "sha256": "8d3c9c7a231c9835a1ee618c18e27d4285c0d369bfac10a2ff9680400bd7b06b"
+          "url": "models/creatures/woc_crab.glb",
+          "path": "public/models/creatures/woc_crab.glb",
+          "bytes": 264124,
+          "sha256": "3c7ef7ac8b0fdb06ad394e0a146031c5bd8ddee9aaed80e274ee8853cd22f7bc"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.2,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#8898a8",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "66cd6a9301e330fc24b9dfeb7769b177fe8b4693f9674d8474ef8c40d2b5d5aa",
+      "sourceFingerprint": "39b7162c643ac0205667e383f26a40efbdb9e4a16ed56c665c8e259e89a85f14",
       "output": {
         "path": "public/ui/mobs/shoal_scuttler.webp",
-        "bytes": 2052,
-        "sha256": "cd3c82f3a09f2fcb5cde081955a33277097a0432823b300d867f4d2dcbaff685"
+        "bytes": 2570,
+        "sha256": "17d4758e858418934a0a697cde9c0ec5ca8dd3a49b8fd1fd8485e6fabb49938c"
       }
     },
     {
       "id": "shore_scuttler",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_crab",
+      "visualKey": "mob_woc_crab",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/crabenemy.glb",
-          "path": "public/models/creatures/crabenemy.glb",
-          "bytes": 62156,
-          "sha256": "8d3c9c7a231c9835a1ee618c18e27d4285c0d369bfac10a2ff9680400bd7b06b"
+          "url": "models/creatures/woc_crab.glb",
+          "path": "public/models/creatures/woc_crab.glb",
+          "bytes": 264124,
+          "sha256": "3c7ef7ac8b0fdb06ad394e0a146031c5bd8ddee9aaed80e274ee8853cd22f7bc"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.2,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#7a5a3a",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "5410bf927da41fef18efaec05fbd45e67553daa2cf80644d204ae2136d061cb4",
+      "sourceFingerprint": "8dd12f828017d787ecfdc1077134c01b3b04efa1eabe66b760185104c5d70acf",
       "output": {
         "path": "public/ui/mobs/shore_scuttler.webp",
-        "bytes": 2066,
-        "sha256": "b9375c333b12f7e8c5ca47df180dd156f5b80e79f6cd2e4f8d31828b1931baa1"
+        "bytes": 2568,
+        "sha256": "81bab1b9ee4f2b5074f9fc20dd700f8d164714e7ae53250eed5881ede562f17c"
       }
     },
     {
@@ -10884,34 +10926,47 @@
       "id": "sloomtooth_the_drowned",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_sloomtooth",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_sloomtooth.glb",
+          "path": "public/models/creatures/woc_sloomtooth.glb",
+          "bytes": 279800,
+          "sha256": "cd8d7bb0d75282a50321d08213b51eb7cd1e8bc79f965867b4a1eec30e5b940f"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 2.2,
         "yaw": null,
         "hover": null,
         "show": null,
-        "attach": [],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/spear_field_iron.glb",
+              "path": "public/models/weapons/spear_field_iron.glb",
+              "bytes": 66184,
+              "sha256": "5069dc3626be039b602b72dd40b14e5832524ee24a7327c1bce9b2e337daa62e"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.08
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#2e86c1",
-        "strength": 0.45
+        "strength": 0.08
       },
-      "sourceFingerprint": "675eddac7949be307bd4ac244c9a33c5b5c3f1a212385f9e9dc12b6c9ddb69d5",
+      "sourceFingerprint": "170e3c52f119055f2e2e68c9c969a9b470e6b217d77cf4da555fd04312ac4983",
       "output": {
         "path": "public/ui/mobs/sloomtooth_the_drowned.webp",
-        "bytes": 1738,
-        "sha256": "ccfbc539fc49a2afd9b67416e5bbbc115d36fd9534b5e8bfeee129c626749ac9"
+        "bytes": 3084,
+        "sha256": "7a1ad440e00d1342da6d9b4ee907831e23eb2f566dbb0da7263a4628b6c04b6a"
       }
     },
     {
@@ -11088,34 +11143,34 @@
       "id": "sporeling_gatherer",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_glub",
+      "visualKey": "mob_woc_sporeling",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/glubevolved.glb",
-          "path": "public/models/creatures/glubevolved.glb",
-          "bytes": 68412,
-          "sha256": "abc8396f38bf03d94e7c5c5e925aae3964b0d8d7011bb0f338158aa89309d17c"
+          "url": "models/creatures/woc_sporeling.glb",
+          "path": "public/models/creatures/woc_sporeling.glb",
+          "bytes": 253196,
+          "sha256": "f1af339352891261dd3c64181067a351637437bfccea83a4704264c5295ed387"
         },
-        "idle": "Flying_Idle",
-        "height": 1.4,
+        "idle": "Idle",
+        "height": 1.5,
         "yaw": null,
-        "hover": 0.15,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#d8b98a",
-        "strength": 0.45
+        "strength": 0.15
       },
-      "sourceFingerprint": "c72c8e80b251026fe30ff478863d4253ca252ed16e338f531df73f4a85ca143a",
+      "sourceFingerprint": "de16ab20c92fdc69a270d8cd868f67869f14f390b5e84788ad9eb41a0e84bd86",
       "output": {
         "path": "public/ui/mobs/sporeling_gatherer.webp",
-        "bytes": 1652,
-        "sha256": "8804dab7a14ae106c4c9386bc5a006fc499722934fdd2977fc39fe339847459b"
+        "bytes": 2524,
+        "sha256": "6c197625ab38e7a0c59016628079e18d0ea38769ab28255c0636da998b226b54"
       }
     },
     {
@@ -11156,34 +11211,34 @@
       "id": "stormcrag_elemental",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_elemental",
+      "visualKey": "mob_woc_stormcrag_elemental",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/golelingevolved.glb",
-          "path": "public/models/creatures/golelingevolved.glb",
-          "bytes": 85588,
-          "sha256": "156f4c2dcf93c6e52a738d8a93e09d1988f933fe4f2d1f9d30411b5eae7f2b94"
+          "url": "models/creatures/woc_stormcrag_elemental.glb",
+          "path": "public/models/creatures/woc_stormcrag_elemental.glb",
+          "bytes": 216624,
+          "sha256": "8101f6641b710d31ccf8f346f317d305de6edcdabcad211604f3a0e94aebcb5b"
         },
-        "idle": "Flying_Idle",
-        "height": 2.2,
+        "idle": "Idle",
+        "height": 3.2,
         "yaw": null,
-        "hover": 0.3,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.2
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5dade2",
-        "strength": 0.4
+        "strength": 0.2
       },
-      "sourceFingerprint": "da80b39fba2d6db10a966e201ad3b4a7b7bbd39634466554bdcfb20bdd631c0f",
+      "sourceFingerprint": "6d368a5d3eb4786ace849bb01f0b26328052c95148c8fecf8a77a24a72cc0e5c",
       "output": {
         "path": "public/ui/mobs/stormcrag_elemental.webp",
-        "bytes": 1962,
-        "sha256": "5cc072d36c8fac84c26e619b8dbe2f81c17eef7dbb350af09382c2671d00075f"
+        "bytes": 2598,
+        "sha256": "aa37d894fd538faefff49bff05f5ce4c0f4f73a6a88e94bcfe94ac34843ee813"
       }
     },
     {
@@ -11326,34 +11381,34 @@
       "id": "sundered_horror",
       "family": "ogre",
       "finderEncounter": false,
-      "visualKey": "mob_ogre",
+      "visualKey": "mob_woc_sundered_horror",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ogre.glb",
-          "path": "public/models/creatures/ogre.glb",
-          "bytes": 494060,
-          "sha256": "8a65d06c205289e546ba98580c62bc1f90dbc48740dfb2625338c8b1584825fc"
+          "url": "models/creatures/woc_sundered_horror.glb",
+          "path": "public/models/creatures/woc_sundered_horror.glb",
+          "bytes": 201776,
+          "sha256": "a2fd812a73d2730da06605873cae5abafb5eee2aff75e213a2f4c7a7850f8c67"
         },
         "idle": "Idle",
-        "height": 2.8,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.12
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#8a2f6a",
-        "strength": 0.12
+        "strength": 0.06
       },
-      "sourceFingerprint": "bfd6a45fe0213b7d1ab4c7cbab84b66bb56d1b033e3c1ea1742df9d08a12daf2",
+      "sourceFingerprint": "c5ea67daaefe7af6919694a9ece7a492ab862eaed776cb0ab8e3ced619bdd8e1",
       "output": {
         "path": "public/ui/mobs/sundered_horror.webp",
-        "bytes": 2404,
-        "sha256": "fec7eac3615c4f62745f92014284fbe6d08ec7847891ddf9ba2183d4ec1e95f2"
+        "bytes": 2662,
+        "sha256": "c3a7142164f6a9fbc5d364fa4731bb095ca0e1f9dc1f38472773678153747c8c"
       }
     },
     {
@@ -11428,68 +11483,68 @@
       "id": "the_meredark",
       "family": "mudfin",
       "finderEncounter": false,
-      "visualKey": "mob_murloc",
+      "visualKey": "mob_woc_meredark",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/frog.glb",
-          "path": "public/models/creatures/frog.glb",
-          "bytes": 140836,
-          "sha256": "0d77a9e6b9a741bca8fb231a85eab7c7f894ea38099048a4696bd6f2edf3afef"
+          "url": "models/creatures/woc_meredark.glb",
+          "path": "public/models/creatures/woc_meredark.glb",
+          "bytes": 267304,
+          "sha256": "1db8441737e6a5c1b8cfb8640e2c1bc63b388dc824a7678d1ba80c2cdf4afbb6"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 2.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.45
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5a7038",
-        "strength": 0.45
+        "strength": 0.06
       },
-      "sourceFingerprint": "d44ead74aae8c48612c3f9353768507bc1fa0c54ebb79adc2420e18070d86233",
+      "sourceFingerprint": "036c4a2ba2e83887caae56d3d796da65b0d8a7a6a5c6cd68351c9488df79629e",
       "output": {
         "path": "public/ui/mobs/the_meredark.webp",
-        "bytes": 1820,
-        "sha256": "b14db6ec964ea25c6de9b588ade5da44e702b93fa5a270751751322170e8a616"
+        "bytes": 2876,
+        "sha256": "f43be5a8f5f8beb6661f8ed644d8d99ad0a94e2fe9cd907b71229b28ce32c3ad"
       }
     },
     {
       "id": "the_topiary_bull",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_bull",
+      "visualKey": "mob_woc_topiary_bull",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/bull.glb",
-          "path": "public/models/creatures/bull.glb",
-          "bytes": 344844,
-          "sha256": "a00c2c292526fef383c689f4a8bd6d2003f278fa2cd005cbed80a8dbe51370d9"
+          "url": "models/creatures/woc_topiary_bull.glb",
+          "path": "public/models/creatures/woc_topiary_bull.glb",
+          "bytes": 279268,
+          "sha256": "3875bab9016bd37efe4bde242028ee027d9f523f1e6e257c9bd1dec9a8ffe070"
         },
-        "idle": "Eating",
+        "idle": "Idle",
         "height": 2.1,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.3
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#2e6a34",
-        "strength": 0.3
+        "strength": 0.1
       },
-      "sourceFingerprint": "7031e81fb88a32ce2d57c05c8bcf8a5cd945b8239973a07106376df0543e3c5a",
+      "sourceFingerprint": "a4c16abb951c289b53b994b396d4479de31d269e010e5ef7cf0670dea7a9ad65",
       "output": {
         "path": "public/ui/mobs/the_topiary_bull.webp",
-        "bytes": 1544,
-        "sha256": "eab512ca1429ba41daf054a30d1c06c3aaa847656dedf130ce8efeac86f93e8d"
+        "bytes": 2570,
+        "sha256": "46c55c3aa152eaf5ab704611e76245a61559b05b49dd02fd3a3b1abadc0258d6"
       }
     },
     {
@@ -11577,34 +11632,34 @@
       "id": "thicket_boar",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_boar",
+      "visualKey": "mob_woc_boar",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/wild_boar.glb",
-          "path": "public/models/creatures/wild_boar.glb",
-          "bytes": 318604,
-          "sha256": "de4e128ddd963b5804560b7c87de96f8963bb8beefd68f2d68961f946c4fa455"
+          "url": "models/creatures/woc_boar.glb",
+          "path": "public/models/creatures/woc_boar.glb",
+          "bytes": 254416,
+          "sha256": "dfd2650367ec272bdf4c1312af579059813622e2c97532a5f237c0d0ade9b9ca"
         },
-        "idle": "Idle1",
+        "idle": "Idle",
         "height": 1.45,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#6a4e38",
-        "strength": 0.4
+        "strength": 0.12
       },
-      "sourceFingerprint": "66f18f088572b2c9aba37e7a67ca0afb5db3351a29db17fdb0de09f0be5985da",
+      "sourceFingerprint": "a6b5ff16e9b9c0e2e05d0ed475f9ab220358e73dfa73fe91d7be3923f1f2f921",
       "output": {
         "path": "public/ui/mobs/thicket_boar.webp",
-        "bytes": 2770,
-        "sha256": "7ff23e9b55487595675d79e972c69026131cb0fa0a7bf8dcc986c047b4cb48fb"
+        "bytes": 1910,
+        "sha256": "48e8d12cdf198f081bc594c07ff8fd8dc5ea78aba3cb736babb19ad4298fc5d0"
       }
     },
     {
@@ -11794,68 +11849,68 @@
       "id": "thunzharr_waking_peak",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_elemental",
+      "visualKey": "mob_woc_thunzharr",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/golelingevolved.glb",
-          "path": "public/models/creatures/golelingevolved.glb",
-          "bytes": 85588,
-          "sha256": "156f4c2dcf93c6e52a738d8a93e09d1988f933fe4f2d1f9d30411b5eae7f2b94"
+          "url": "models/creatures/woc_thunzharr.glb",
+          "path": "public/models/creatures/woc_thunzharr.glb",
+          "bytes": 296168,
+          "sha256": "e7450d730784bffc8ae39591873483b9f62b85515169601be490943dcacba9d0"
         },
-        "idle": "Flying_Idle",
-        "height": 2.2,
+        "idle": "Idle",
+        "height": 3.2,
         "yaw": null,
-        "hover": 0.3,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.05
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#7d8a99",
-        "strength": 0.4
+        "strength": 0.05
       },
-      "sourceFingerprint": "35620a2ccdf09386916722951b8fc9ac8642ad66b585511b3335a154eac1b41d",
+      "sourceFingerprint": "9f1859b4c6de58efc3842642f7ccf1f098f3f19f8c9f00a23c934343d55cf593",
       "output": {
         "path": "public/ui/mobs/thunzharr_waking_peak.webp",
-        "bytes": 1972,
-        "sha256": "7ba9151944d5b8d7f9a22a0163d55e768f13ded634c14bf3c234f76dfb438de7"
+        "bytes": 2770,
+        "sha256": "bb11ec21806eb725c35df40abb663a3a9442b18ade11b2b55382cf6d87145155"
       }
     },
     {
       "id": "tide_scuttler",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_crab",
+      "visualKey": "mob_woc_crab",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/crabenemy.glb",
-          "path": "public/models/creatures/crabenemy.glb",
-          "bytes": 62156,
-          "sha256": "8d3c9c7a231c9835a1ee618c18e27d4285c0d369bfac10a2ff9680400bd7b06b"
+          "url": "models/creatures/woc_crab.glb",
+          "path": "public/models/creatures/woc_crab.glb",
+          "bytes": 264124,
+          "sha256": "3c7ef7ac8b0fdb06ad394e0a146031c5bd8ddee9aaed80e274ee8853cd22f7bc"
         },
         "idle": "Idle",
-        "height": 1.7,
+        "height": 1.2,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#e86848",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "f0efc1346c9252a3737430ff6a22cef3a2ff6565b94a29fc5a94970df09991f9",
+      "sourceFingerprint": "a34759254e8f4a74f2edeb4fa52b08161132e71f24e7a6c106d6fe517bf41b83",
       "output": {
         "path": "public/ui/mobs/tide_scuttler.webp",
-        "bytes": 2334,
-        "sha256": "5ee5968c03351c419c3fdce770e9979d95dda9018e43e470bd92ede71c1e7eb0"
+        "bytes": 2544,
+        "sha256": "81940cbfa616077ddd95fbcb2493ac7c5215f15ebef3eeb14fb4bc361576a0a5"
       }
     },
     {
@@ -12796,13 +12851,13 @@
       "id": "topiary_stag",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_stag",
+      "visualKey": "mob_woc_topiary_stag",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/stag.glb",
-          "path": "public/models/creatures/stag.glb",
-          "bytes": 317028,
-          "sha256": "ec967c29bd353c5fbdccdeb5b1617002bcb00833078f01ee640a8aa60c62cbea"
+          "url": "models/creatures/woc_stag.glb",
+          "path": "public/models/creatures/woc_stag.glb",
+          "bytes": 191512,
+          "sha256": "6573d68b39ee093ef56a7d0be8ed6f1d970f0b28b13d96a93a69a26d87c53fc7"
         },
         "idle": "Idle",
         "height": 1.9,
@@ -12811,32 +12866,32 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.6
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#3f7e3c",
-        "strength": 0.35
+        "strength": 0.6
       },
-      "sourceFingerprint": "39405ae6cd7aa314ae75a67530bbedf3524606107c1fb6fcd79d5570c86802d2",
+      "sourceFingerprint": "cb69a7eb1d7eaff22821efaa8070509405c51c51de46c108fa232a5a5910e1a6",
       "output": {
         "path": "public/ui/mobs/topiary_stag.webp",
-        "bytes": 1926,
-        "sha256": "9283fd9cab1a89a7e3277c23378c982a53716baf379071668652536c6e0ab261"
+        "bytes": 2088,
+        "sha256": "ea3cf454e48872add6ebb8032e3a9f70396b1443b1a9c7aa238303d20e8c14dd"
       }
     },
     {
       "id": "topiary_wolf",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_wolf",
+      "visualKey": "mob_woc_topiary_wolf",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/wolf_basic.glb",
-          "path": "public/models/creatures/wolf_basic.glb",
-          "bytes": 369180,
-          "sha256": "1d8c3c652467f2e4ba8b9746f926eda43254adf5ddaaca722dce582ec629d381"
+          "url": "models/creatures/woc_topiary_wolf.glb",
+          "path": "public/models/creatures/woc_topiary_wolf.glb",
+          "bytes": 276400,
+          "sha256": "3ecda72ad0f6b68ccb9676be132c58b9e1a112c429dc710832deb8f547e300b8"
         },
         "idle": "Idle",
         "height": 1.47,
@@ -12845,19 +12900,19 @@
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#4a8a4e",
-        "strength": 0.35
+        "strength": 0.1
       },
-      "sourceFingerprint": "4f3d2b67c0b63f8df68d3735934492f020e1874814e856d0444e8280aa323e5d",
+      "sourceFingerprint": "1570807cd281a09231033aced5288f06734f411a5d39091e865b8e1d216770c3",
       "output": {
         "path": "public/ui/mobs/topiary_wolf.webp",
-        "bytes": 1984,
-        "sha256": "aded6f63d14a1bf93159966351e656ae9a48b0898ce25df93c039d22a1e93515"
+        "bytes": 2464,
+        "sha256": "e2fa624a52003d49553a428e37e5e558a0fbafcb9ea9244233981522e857b324"
       }
     },
     {
@@ -12932,34 +12987,34 @@
       "id": "treant_elder",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_treant",
+      "visualKey": "mob_woc_treant_elder",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/yeti.glb",
-          "path": "public/models/creatures/yeti.glb",
-          "bytes": 41144,
-          "sha256": "acbf79f899d21a5e611e12306e47a34f54bb862ceed70c9389466130b29f4308"
+          "url": "models/creatures/woc_treant_elder.glb",
+          "path": "public/models/creatures/woc_treant_elder.glb",
+          "bytes": 273088,
+          "sha256": "1f18bc069269f03a368ad24783083802ab89bee5361bd4f0be5a2f85439cd43f"
         },
         "idle": "Idle",
-        "height": 2.6,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.72
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#4f7a38",
-        "strength": 0.72
+        "strength": 0.06
       },
-      "sourceFingerprint": "2cdaae6f3c5d040ba74821b47236599703a55515a54e2e9b674cc862446183f2",
+      "sourceFingerprint": "1f970513b8b5419adb330c4d52d8327b744fe1db250067f7858709e4e25c6c1f",
       "output": {
         "path": "public/ui/mobs/treant_elder.webp",
-        "bytes": 1820,
-        "sha256": "fa2e4fb1a2cbb7d2e02128e0ad1af8d1a744aaedc12c745bd9d9058c248747d5"
+        "bytes": 3386,
+        "sha256": "069d9df6f5a3a47747821260e404b4b517a599b2aafc3380c1e7c3d9cd73f5a3"
       }
     },
     {
@@ -13630,73 +13685,68 @@
       "id": "voskar_emberwing",
       "family": "dragonkin",
       "finderEncounter": false,
-      "visualKey": "mob_dragonkin",
+      "visualKey": "mob_woc_voskar",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/dragonevolved.glb",
-          "path": "public/models/creatures/dragonevolved.glb",
-          "bytes": 138560,
-          "sha256": "ade414f75155e43ac9de2ed3a3fd5685455d010d7161473acf016bcd18056066"
+          "url": "models/creatures/woc_voskar.glb",
+          "path": "public/models/creatures/woc_voskar.glb",
+          "bytes": 277704,
+          "sha256": "2a863bda061d68e82c80da206f292abba2b97c2d7517e661751a0ce1daf1642b"
         },
-        "idle": "Flying_Idle",
-        "height": 2.4,
+        "idle": "Idle",
+        "height": 1.8,
         "yaw": null,
-        "hover": 0.25,
+        "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.05
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#e8702a",
-        "strength": 0.2
+        "strength": 0.05
       },
-      "sourceFingerprint": "3540232320d8dbbab6f231493da3994db689cff8052cfed6e6e2150d59c653be",
+      "sourceFingerprint": "ebc7303329d8b059e885aed032f20af697a743c1555bdbe8e5ec192d8a229694",
       "output": {
         "path": "public/ui/mobs/voskar_emberwing.webp",
-        "bytes": 2276,
-        "sha256": "af386251d8dec833a6252a4d7fc190b6f9423209da813c9ffa4b617ff3b9bb9e"
+        "bytes": 2512,
+        "sha256": "f8ef2befde5fd88a73f4e054176277cc3ecef8af6e155d66521b77ad1fa97cfa"
       }
     },
     {
       "id": "waking_warden",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "skel_golem",
+      "visualKey": "mob_woc_waking_warden",
       "renderSpec": {
         "model": {
-          "url": "models/chars/enemies/skeleton_golem.glb",
-          "path": "public/models/chars/enemies/skeleton_golem.glb",
-          "bytes": 292776,
-          "sha256": "5ea6cd76ee8cfe1380ff056cd226c9403c49f17b5d280a504448efa82990c1f5"
+          "url": "models/creatures/woc_waking_warden.glb",
+          "path": "public/models/creatures/woc_waking_warden.glb",
+          "bytes": 273276,
+          "sha256": "699e638fe3177f839b03270b7b4883d7df2a293496915c9929d02fe0907a4f85"
         },
         "idle": "Idle",
-        "height": 3.4,
+        "height": 3,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
-        "weaponFix": [
-          {
-            "node": "Skeleton_Golem_Axe",
-            "rotY": 3.141592653589793
-          }
-        ],
-        "tintStrength": 0.25
+        "weaponFix": null,
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#b08fd8",
-        "strength": 0.25
+        "strength": 0.06
       },
-      "sourceFingerprint": "dca980f6ee4d0dc0bcde6bdb8d85a9d71c9e6ca27355a3955a8096c3c3ab3b11",
+      "sourceFingerprint": "8dbc8f0d7b88beb6430eee008d4eb8f84161b2a1e4a71872cf7612b2924e6304",
       "output": {
         "path": "public/ui/mobs/waking_warden.webp",
-        "bytes": 2822,
-        "sha256": "0e6bd28dda80c284c50d64743333b719e206b8179b3b84ff44f643e1c6bcc3c7"
+        "bytes": 3384,
+        "sha256": "0ab55898e223cac12e1b0256d68394cea723f79b60c75bbd58b42fa444305e7a"
       }
     },
     {
@@ -13839,136 +13889,136 @@
       "id": "webwood_spider",
       "family": "spider",
       "finderEncounter": false,
-      "visualKey": "mob_spider",
+      "visualKey": "mob_woc_spider",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/spider.glb",
-          "path": "public/models/creatures/spider.glb",
-          "bytes": 130436,
-          "sha256": "5becf8b6510f0620ff473becc29c6567f7ae32fc1bd9f42e0b647599aa6ed6de"
+          "url": "models/creatures/woc_spider.glb",
+          "path": "public/models/creatures/woc_spider.glb",
+          "bytes": 214496,
+          "sha256": "8d6a313e1c0d23ea938ecb59849400a137605905a2c5313555c4bc211fb2fd2f"
         },
-        "idle": "Spider_Idle",
+        "idle": "Idle",
         "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#4a235a",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "6b24737f485a350bec3ab6387b6355f7baceeceff75c46431fe8b2844d3458cc",
+      "sourceFingerprint": "f307fac023ac4638f94308f1578656a0cacb6c3ace4ffda352ab25e6e34d7013",
       "output": {
         "path": "public/ui/mobs/webwood_spider.webp",
-        "bytes": 1516,
-        "sha256": "ed3f8ad8970b410d3faa6f58819211a49bf9f44c562eace093eb2ea170d5f9f1"
+        "bytes": 2064,
+        "sha256": "c37125df00bc5ade96433a1246362977b95e075b87e711a442b4dfa319b3fbfb"
       }
     },
     {
       "id": "widow_hatchling",
       "family": "spider",
       "finderEncounter": false,
-      "visualKey": "mob_spider",
+      "visualKey": "mob_woc_spider",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/spider.glb",
-          "path": "public/models/creatures/spider.glb",
-          "bytes": 130436,
-          "sha256": "5becf8b6510f0620ff473becc29c6567f7ae32fc1bd9f42e0b647599aa6ed6de"
+          "url": "models/creatures/woc_spider.glb",
+          "path": "public/models/creatures/woc_spider.glb",
+          "bytes": 214496,
+          "sha256": "8d6a313e1c0d23ea938ecb59849400a137605905a2c5313555c4bc211fb2fd2f"
         },
-        "idle": "Spider_Idle",
+        "idle": "Idle",
         "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#3a2740",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "8b940d99c4c01769048fb2db1acbbbd095568e475507e16a2431899b3b663139",
+      "sourceFingerprint": "598862ec6d8553f2e663d8e8d04afa4bc0972a296e8d7920f454fe94841b9170",
       "output": {
         "path": "public/ui/mobs/widow_hatchling.webp",
-        "bytes": 1536,
-        "sha256": "226e2ec1fda1cab26bd3912bf2c15a1b9b74b56256a7bc1d4cc3c721a611d5e6"
+        "bytes": 2076,
+        "sha256": "8326cf8da0fa9f30916209f6e46d010188c71178e6767993e5601672ca080717"
       }
     },
     {
       "id": "widowsilk_spinner",
       "family": "spider",
       "finderEncounter": false,
-      "visualKey": "mob_spider",
+      "visualKey": "mob_woc_spider",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/spider.glb",
-          "path": "public/models/creatures/spider.glb",
-          "bytes": 130436,
-          "sha256": "5becf8b6510f0620ff473becc29c6567f7ae32fc1bd9f42e0b647599aa6ed6de"
+          "url": "models/creatures/woc_spider.glb",
+          "path": "public/models/creatures/woc_spider.glb",
+          "bytes": 214496,
+          "sha256": "8d6a313e1c0d23ea938ecb59849400a137605905a2c5313555c4bc211fb2fd2f"
         },
-        "idle": "Spider_Idle",
+        "idle": "Idle",
         "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.35
+        "tintStrength": 0.15
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#3a3440",
-        "strength": 0.35
+        "strength": 0.15
       },
-      "sourceFingerprint": "2de5548a06f6c8c5c1b9c36db8e92fbe945154c86f47399e6be84f51d55379f0",
+      "sourceFingerprint": "4226dfe4c16b7394a10afd763ba939e8c5b36fd5cafb86fc1f86e8067f8332fe",
       "output": {
         "path": "public/ui/mobs/widowsilk_spinner.webp",
-        "bytes": 1534,
-        "sha256": "1de9ee718a14c9fe77459e7fa728aaf1b94a579a335e54b88f195c779910e744"
+        "bytes": 2076,
+        "sha256": "9a4cd3edef9f87759a300cfabd91b75efb2bca772820d8413ffedd84404e9987"
       }
     },
     {
       "id": "wild_boar",
       "family": "beast",
       "finderEncounter": false,
-      "visualKey": "mob_boar",
+      "visualKey": "mob_woc_boar",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/wild_boar.glb",
-          "path": "public/models/creatures/wild_boar.glb",
-          "bytes": 318604,
-          "sha256": "de4e128ddd963b5804560b7c87de96f8963bb8beefd68f2d68961f946c4fa455"
+          "url": "models/creatures/woc_boar.glb",
+          "path": "public/models/creatures/woc_boar.glb",
+          "bytes": 254416,
+          "sha256": "dfd2650367ec272bdf4c1312af579059813622e2c97532a5f237c0d0ade9b9ca"
         },
-        "idle": "Idle1",
+        "idle": "Idle",
         "height": 1.45,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.4
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#935116",
-        "strength": 0.4
+        "strength": 0.12
       },
-      "sourceFingerprint": "951d84dc27cf080fa36f5f602f8728c9fe2da070b6beb5d4fb30a6da588bfc19",
+      "sourceFingerprint": "59413511731bfdfcc45c39a86cc9340e8e599b59b2231b362c4004546b4701d0",
       "output": {
         "path": "public/ui/mobs/wild_boar.webp",
-        "bytes": 2782,
-        "sha256": "f09a2ab1c150719a71fcf3d1ae5d4dfbb3fcc6aae564fa63d4323331e092badc"
+        "bytes": 1920,
+        "sha256": "13130011e581a2e551a75ded4d21b2e1a0cdb45ef6b5e6d73b12934b951ce8d4"
       }
     },
     {
@@ -14179,34 +14229,34 @@
       "id": "willow_sprite",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_willow_sprite",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_willow_sprite.glb",
+          "path": "public/models/creatures/woc_willow_sprite.glb",
+          "bytes": 233692,
+          "sha256": "c5e10f9b5d7069922e23b5318a0a53bfbf3d21ef84d3b57c3999e8f5327b698a"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.4,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.25
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#c8e0b8",
-        "strength": 0.2
+        "strength": 0.25
       },
-      "sourceFingerprint": "836bd08aac06acc5a9d1609a7b5fa13081b90ebe2e54e3dd2dbd1298881e9005",
+      "sourceFingerprint": "14e665a057e473356633b17c08de3e6323c5bf55ccc4ecf4030beac3edc71872",
       "output": {
         "path": "public/ui/mobs/willow_sprite.webp",
-        "bytes": 1724,
-        "sha256": "b766e56fd7817a91616c6832f76d565a30fbda2c879a76f5e55a4957ef773eb2"
+        "bytes": 2866,
+        "sha256": "35e1c54d8872cd67fee71a8c8bca55de45ade27b8a66da124fd6b5ffd0305231"
       }
     },
     {
@@ -14294,102 +14344,115 @@
       "id": "wood_wraith",
       "family": "elemental",
       "finderEncounter": false,
-      "visualKey": "mob_ghost",
+      "visualKey": "mob_woc_wood_wraith",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/ghost.glb",
-          "path": "public/models/creatures/ghost.glb",
-          "bytes": 78548,
-          "sha256": "553f37c4127b524bdf484e93acca4aeace00e100c7df0c7a7f4e5b5da4d54efc"
+          "url": "models/creatures/woc_wood_wraith.glb",
+          "path": "public/models/creatures/woc_wood_wraith.glb",
+          "bytes": 192928,
+          "sha256": "3b822f2d56c2bef515d4fb68b18ee67f3581a45f97cdf807ffcfcd913e4cc470"
         },
-        "idle": "Flying_Idle",
-        "height": 1.6,
+        "idle": "Idle",
+        "height": 2,
         "yaw": null,
-        "hover": 0.4,
+        "hover": 0.3,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.55
+        "tintStrength": 0.12
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#9ab4a0",
-        "strength": 0.55
+        "strength": 0.12
       },
-      "sourceFingerprint": "d9e1e5b72c8e8b97e9e8fda201523eec2533bec8d9eb237ee78866c11727ad52",
+      "sourceFingerprint": "6f1df27d43941f09058c4c3534ecf3a23d05b2c6e6d1a39570f3dd12cfcf0508",
       "output": {
         "path": "public/ui/mobs/wood_wraith.webp",
-        "bytes": 1538,
-        "sha256": "75273f3234d55b83178b1a9d6a73c045ea62364f354df283a12adf3aa2240f82"
+        "bytes": 2296,
+        "sha256": "5fcb96d5c3fec32927ea6c219f79d70cf2f2bef4b6c9fa2d74b2b9a78aa362cb"
       }
     },
     {
       "id": "wraithbinder_maldrec",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "skel_minion",
+      "visualKey": "mob_woc_maldrec",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/woc_skeleton_minion.glb",
-          "path": "public/models/creatures/woc_skeleton_minion.glb",
-          "bytes": 2032664,
-          "sha256": "b8fe897b90eac51834b920eaa8ec37c64c98683111f4a2f800df88dd9e83f9c8"
+          "url": "models/creatures/woc_maldrec.glb",
+          "path": "public/models/creatures/woc_maldrec.glb",
+          "bytes": 274960,
+          "sha256": "5624f8eee6b6e0e221b51bd834727a123fead5988e01a1e834cae414a0dc123c"
         },
         "idle": "Idle",
-        "height": 2.5,
+        "height": 2.3,
         "yaw": null,
         "hover": null,
         "show": null,
-        "attach": [],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/sword_field_iron.glb",
+              "path": "public/models/weapons/sword_field_iron.glb",
+              "bytes": 68232,
+              "sha256": "0c6dcdbb7a0b04713f911ef0783ed282d01c23e8b8f8844d34c7c6a2c279a1fe"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
         "weaponFix": null,
-        "tintStrength": 0.25
+        "tintStrength": 0.06
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#6f7f8f",
-        "strength": 0.25
+        "strength": 0.06
       },
-      "sourceFingerprint": "c21b6101397aee5696b4ec2a1b83540133368dc73da628c042c00a8aaf6743e5",
+      "sourceFingerprint": "4e2cc7239f2fb155e845ecf9973e195dbc635fb43635b944941a7987e5b322ba",
       "output": {
         "path": "public/ui/mobs/wraithbinder_maldrec.webp",
-        "bytes": 2160,
-        "sha256": "d70d147b4dc30532bf3538ed595a1bc8b86ebb5ef8256b294fd71d410b23b7c2"
+        "bytes": 2888,
+        "sha256": "c7d6c6e73f0cc9fcf911f54c64917663b1ab53d8dd06bcf39e48356512073744"
       }
     },
     {
       "id": "wreck_thief",
       "family": "burrower",
       "finderEncounter": false,
-      "visualKey": "mob_kobold",
+      "visualKey": "mob_woc_goblin_cutthroat",
       "renderSpec": {
         "model": {
-          "url": "models/creatures/goblin.glb",
-          "path": "public/models/creatures/goblin.glb",
-          "bytes": 48360,
-          "sha256": "a128051c0b5078e0f76f09ed0e15eafe102ae11ae62e984155ccfefa3b08fb92"
+          "url": "models/creatures/woc_goblin_cutthroat.glb",
+          "path": "public/models/creatures/woc_goblin_cutthroat.glb",
+          "bytes": 264304,
+          "sha256": "e14b776c1785a94a3a207461ab7b0859e6d1d049ceb25b86037ee266297fea54"
         },
         "idle": "Idle",
-        "height": 2.1,
+        "height": 1.7,
         "yaw": null,
         "hover": null,
         "show": null,
         "attach": [],
         "weaponFix": null,
-        "tintStrength": 0.2
+        "tintStrength": 0.1
       },
       "tint": {
         "source": "entity",
         "authored": "entity",
         "resolved": "#5a8a46",
-        "strength": 0.2
+        "strength": 0.1
       },
-      "sourceFingerprint": "9da432220776a23186325f6149bf94f38cce337b09cefc512424f50fcfd7d805",
+      "sourceFingerprint": "c2a3d9bd9e1f9bdd59988a660905812cf103833eaab63c9807b34991112753ba",
       "output": {
         "path": "public/ui/mobs/wreck_thief.webp",
-        "bytes": 1712,
-        "sha256": "8aae9d814e1047bf7c038d18483fb836b323ee445cc7b00eabe1b3d917a21e1c"
+        "bytes": 2496,
+        "sha256": "eb551ab0461526b361fa97a7630f59d6a318eb497295f8c442b6307fc3b132b8"
       }
     },
     {

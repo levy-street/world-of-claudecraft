@@ -8,6 +8,7 @@ import {
 } from '../src/render/shadow_cadence_core';
 import {
   createShadowExtent,
+  fogShadowExtentScale,
   resetShadowExtent,
   SHADOW_EXTENT_BASE_YARDS,
   SHADOW_EXTENT_CASTER_MARGIN_YARDS,
@@ -16,6 +17,9 @@ import {
   SHADOW_EXTENT_EXIT_PRESSURE,
   SHADOW_EXTENT_EXIT_SECONDS,
   SHADOW_EXTENT_FLOOR_YARDS,
+  SHADOW_EXTENT_FOG_FAR_STEPS,
+  SHADOW_EXTENT_FOG_HYSTERESIS,
+  SHADOW_EXTENT_FOG_SCALES,
   SHADOW_EXTENT_PROXY_RANGE_YARDS,
   SHADOW_EXTENT_RIG_RADIUS_YARDS,
   SHADOW_EXTENT_SCALES,
@@ -230,5 +234,45 @@ describe('shadow extent ladder shape', () => {
     // This core imports nothing (the wiring test scans it), so the margin is a
     // copy. The copy is only safe while this pin holds.
     expect(SHADOW_EXTENT_CASTER_MARGIN_YARDS).toBe(SHADOW_CASTER_MARGIN);
+  });
+});
+
+describe('fogShadowExtentScale: the shadow box follows the zone air in fixed steps', () => {
+  const [full, open, murky] = SHADOW_EXTENT_FOG_SCALES;
+
+  it('keeps the full box in clear air and with no fog at all', () => {
+    expect(fogShadowExtentScale(1344)).toBe(full);
+    expect(fogShadowExtentScale(SHADOW_EXTENT_FOG_FAR_STEPS[0] + 50)).toBe(full);
+    expect(fogShadowExtentScale(0)).toBe(1);
+    expect(fogShadowExtentScale(Number.NaN)).toBe(1);
+  });
+
+  it('steps in for an open realm and again for a murky one', () => {
+    expect(fogShadowExtentScale(240)).toBe(open); // Eastbrook
+    expect(fogShadowExtentScale(270)).toBe(open); // Farshore
+    expect(fogShadowExtentScale(190)).toBe(murky); // the Drakelands
+    expect(fogShadowExtentScale(130)).toBe(murky); // the Wraithwood
+  });
+
+  it('holds its step while the fog eases across a threshold, then flips once', () => {
+    const edge = SHADOW_EXTENT_FOG_FAR_STEPS[1];
+    const h = SHADOW_EXTENT_FOG_HYSTERESIS;
+    // walking out of a murky realm: the box stays tight until clearly past the line
+    expect(fogShadowExtentScale(edge + h - 1, murky)).toBe(murky);
+    expect(fogShadowExtentScale(edge + h + 1, murky)).toBe(open);
+    // and walking back in: it stays open until clearly under it
+    expect(fogShadowExtentScale(edge - h + 1, open)).toBe(open);
+    expect(fogShadowExtentScale(edge - h - 1, open)).toBe(murky);
+  });
+
+  it('multiplies into the same world-space floor the pressure ladder uses', () => {
+    // the tightest fog step on top of the deepest pressure step still floors
+    expect(shadowExtentHalf(SHADOW_EXTENT_BASE_YARDS, murky * 0.6)).toBe(SHADOW_EXTENT_FLOOR_YARDS);
+    expect(shadowExtentHalf(SHADOW_EXTENT_BASE_YARDS, open)).toBeCloseTo(89.25, 9);
+    for (const scale of SHADOW_EXTENT_FOG_SCALES) {
+      expect(shadowExtentHalf(SHADOW_EXTENT_BASE_YARDS, scale)).toBeGreaterThanOrEqual(
+        SHADOW_EXTENT_FLOOR_YARDS,
+      );
+    }
   });
 });

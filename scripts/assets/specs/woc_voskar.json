@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_voskar.glb",
+      "out": "models/creatures/woc_voskar.glb",
+      "type": "character",
+      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Hit","Death"],
+      "maxTex": 512
+    }
+  ]
+}

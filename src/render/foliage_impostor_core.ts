@@ -257,8 +257,8 @@ export const IMPOSTOR_CATEGORY_WIND: Record<ImpostorCategoryName, number> = {
  * inventory packs into IMPOSTOR_ATLAS_BUDGET. Tree and building share one
  * 80px height class on purpose: same-height rows share shelves in the
  * packer, which is what lets the REAL building inventory (44 rows of
- * houses, bell towers and skyline decor, measured live) fit beside the 15
- * tree rows inside 2048.
+ * houses, bell towers and skyline decor, measured live) fit beside the 23
+ * tree rows inside 2048 (23 is also the most that fit: a 24th tree row does not pack).
  */
 export const IMPOSTOR_CELL_PX: Record<ImpostorCategoryName, number> = {
   tree: 80,
@@ -280,7 +280,7 @@ export const IMPOSTOR_CELL_PX: Record<ImpostorCategoryName, number> = {
  * meshes standing.
  */
 export const IMPOSTOR_ROW_BUDGET: Record<ImpostorCategoryName, number> = {
-  tree: 15,
+  tree: 23,
   rock: 8,
   dress: 2,
   building: 48,

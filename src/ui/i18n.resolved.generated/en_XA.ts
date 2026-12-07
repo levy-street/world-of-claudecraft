@@ -13794,6 +13794,12 @@ export const en_XA: EnTranslations = {
     "genderFemale": "[Ƒéɱáļé]",
     "bodyTypeA": "[Ţýþé Á]",
     "bodyTypeB": "[Ţýþé Ɓ]",
+    "wocRace": {
+      "human": "[Ĥúɱáñ]",
+      "orc": "[Óŕç]",
+      "gnome": "[Ĝñóɱé]",
+      "goblin": "[Ĝóƀļíñ]"
+    },
     "wocHead": {
       "hair": {
         "swept": "[Šŵéþţ]",
@@ -13876,6 +13882,7 @@ export const en_XA: EnTranslations = {
         "piercings": "[Þíéŕçíñĝš]"
       },
       "section": {
+        "race": "[Ŕáçé]",
         "hair": "[Ĥáíŕšţýļé]",
         "nose": "[Ñóšé]",
         "mouth": "[Ļíþš]",
@@ -13921,7 +13928,23 @@ export const en_XA: EnTranslations = {
         "chestnut": "[Çĥéšţñúţ]",
         "umber": "[Úɱƀéŕ]",
         "mahogany": "[Ɱáĥóĝáñý]",
-        "ebony": "[Éƀóñý]"
+        "ebony": "[Éƀóñý]",
+        "lichen": "[Ļíçĥéñ]",
+        "sage": "[Šáĝé]",
+        "fern": "[Ƒéŕñ]",
+        "swamp": "[Šŵáɱþ]",
+        "moss": "[Ɱóšš]",
+        "jade": "[Ĵáðé]",
+        "khaki": "[Ķĥáķí]",
+        "pine": "[Þíñé]",
+        "marsh": "[Ɱáŕšĥ]",
+        "spruce": "[Šþŕúçé]",
+        "ash": "[Ášĥ]",
+        "slate": "[Šļáţé]",
+        "clay": "[Çļáý]",
+        "rust": "[Ŕúšţ]",
+        "peat": "[Þéáţ]",
+        "char": "[Çĥáŕ]"
       },
       "eye": {
         "brown": "[Ɓŕóŵñ]",

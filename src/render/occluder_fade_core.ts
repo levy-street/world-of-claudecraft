@@ -5,6 +5,18 @@
 
 /** Opacity an occluding structure settles at while it blocks the view. */
 export const OCCLUDER_FADE_ALPHA = 0.2;
+/** The ghost level of a structure the LENS ITSELF is inside. A fifth is right
+ *  for a house standing between the camera and the player: it stays readable
+ *  as a house. With the camera inside it, every wall, floor and beam of it is
+ *  in the way at once and a fifth of each is a pane of stripes over the whole
+ *  picture, so it fades nearly out (the zone audit's town stills, 2026-11-24). */
+export const OCCLUDER_FADE_INSIDE_ALPHA = 0.06;
+
+/** The resting alpha of an occluding structure: a fifth, or nearly out when the
+ *  lens is inside it. */
+export function occluderFadeFloor(lensInside: boolean): number {
+  return lensInside ? OCCLUDER_FADE_INSIDE_ALPHA : OCCLUDER_FADE_ALPHA;
+}
 
 // The editor viewport's free camera has no protagonist to keep readable, so
 // every eye-to-camera ghost fade stands down while it is set: a structure the

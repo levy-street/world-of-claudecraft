@@ -24,6 +24,7 @@ import {
   farVertexRenderY,
   farVistaPlan,
   horizonHazePlan,
+  LEAN_FAR_LAND,
   planFarTiles,
   srgbHexToLinear,
 } from '../src/render/far_terrain_core';
@@ -534,17 +535,26 @@ describe('farFieldPolicy: the ONE capability decision for sprites and the vista'
     expect(policy.vista.cameraFar).toBe(CLASSIC_CAMERA_FAR);
   });
 
-  it('weak-iGPU medium (leanFoliage on a standard-material tier): NEITHER arm', () => {
-    // The divergence this policy exists to kill: farVistaPlan(medium) alone
-    // would open the fog-free vista while the lean sprite arm bakes nothing,
-    // leaving a bare-ground horizon with no far foliage.
-    const policy = farFieldPolicy('medium', {
-      standardMaterials: true,
-      leanFoliage: true,
-      constrainedMemory: false,
-    });
-    expect(policy.sprites).toBe(false);
-    expect(policy.vista.enabled).toBe(false);
+  it('a lean profile on a far-land rung: no sprites, the far land on its coarse grid', () => {
+    // Two profiles land here. The LOW PRESET (no standard materials, lean
+    // foliage) now runs the same far-land rung as every other preset (gfx.ts
+    // vistaTier), and weak-iGPU medium is lean on a standard-material tier.
+    // Neither bakes the atlas; both draw the far land bare, as silhouettes past
+    // the haze knee (height_haze_core.ts), on LEAN_FAR_LAND's 24 yard grid.
+    for (const standardMaterials of [true, false]) {
+      const policy = farFieldPolicy('medium', {
+        standardMaterials,
+        leanFoliage: true,
+        constrainedMemory: false,
+      });
+      expect(policy.sprites).toBe(false);
+      expect(policy.vista).toEqual(LEAN_FAR_LAND);
+    }
+    expect(LEAN_FAR_LAND.enabled).toBe(true);
+    // a whole number of cells a tile, and never finer than the shipped rung's grid
+    expect(FAR_TILE_SIZE % LEAN_FAR_LAND.spacing).toBe(0);
+    expect(LEAN_FAR_LAND).toEqual(farVistaPlan('medium', false));
+    expect(LEAN_FAR_LAND.spacing).toBeGreaterThan(farVistaPlan('high', false).spacing);
   });
 
   it('constrained-memory medium/high (phone-class ceilings): NEITHER arm, no atlas', () => {
@@ -575,7 +585,7 @@ describe('farFieldPolicy: the ONE capability decision for sprites and the vista'
     expect(policy.vista.enabled).toBe(false);
   });
 
-  it('the vista NEVER enables without sprites, on any flag combination', () => {
+  it('the far land never stands on a phone-class profile or the low rung, and is the lean grid without sprites', () => {
     for (const tier of ['low', 'medium', 'high', 'ultra', 'insane'] as const) {
       for (const standardMaterials of [true, false]) {
         for (const leanFoliage of [true, false]) {
@@ -585,7 +595,15 @@ describe('farFieldPolicy: the ONE capability decision for sprites and the vista'
               leanFoliage,
               constrainedMemory,
             });
-            if (policy.vista.enabled) expect(policy.sprites).toBe(true);
+            if (constrainedMemory || tier === 'low') {
+              expect(policy.vista.enabled).toBe(false);
+              expect(policy.sprites && constrainedMemory).toBe(false);
+            } else {
+              expect(policy.vista.enabled).toBe(true);
+              expect(policy.vista).toEqual(
+                policy.sprites ? farVistaPlan(tier, false) : LEAN_FAR_LAND,
+              );
+            }
           }
         }
       }

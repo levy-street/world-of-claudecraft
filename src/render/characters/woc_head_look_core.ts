@@ -31,14 +31,20 @@ import {
   WOC_HEAD_MORPH_KEYS,
   WOC_HEAD_MORPH_RANGE,
   WOC_HEAD_MORPHS,
+  WOC_HEAD_NECK_TUCKED_MORPH,
   WOC_HEAD_TYPES,
+  WOC_RACE_EARS_FOLDED_MORPH,
+  WOC_RACE_FACE_SLOTS,
+  WOC_RACE_NECK_TUCKED_MORPH,
   type WocHeadLook,
   type WocHeadTintRole,
   type WocHeadType,
   wocHeadTuckMorph,
-  wocHeadTypeForGender,
+  wocRaceFeatureMorph,
 } from './woc_head_catalog';
 import type { WocWorn } from './woc_parts_core';
+import { wocRaceHeadType } from './woc_race_core';
+import { wocRaceFaceMapOf } from './woc_race_face_core';
 
 /** An RGB triple, each 0..1 (linear unless named otherwise). */
 export type WocLinearRgb = readonly [number, number, number];
@@ -52,10 +58,13 @@ export interface WocHeadLookState {
   readonly look: WocHeadLook;
   /** Morph target name -> influence: the face controls (each inside its
    *  WOC_HEAD_MORPH_RANGE row), the bald crown (1 while the look is bald, else
-   *  0) and every scalp tuck of the type (1 for the worn hairstyle, 0 for the
-   *  rest). Driven BY NAME on every hung piece that carries the target, so the
-   *  chin moves the head, lips, nose and worn beard together and a piece
-   *  without it is simply skipped. */
+   *  0), every scalp tuck of the type (1 for the worn hairstyle, 0 for the
+   *  rest) and the neck tucked under a collar, at rest (0: the dressing drives it,
+   *  wocHeadCollarMorphs); on a race face also its part shapes (`WR_<Slot>_<variant>`:
+   *  the pick's 1, every other 0) and its ears folded under a helm, at rest (0:
+   *  wocHeadHelmMorphs). Driven BY NAME on every hung piece that carries the
+   *  target, so the chin moves the head, lips, nose and worn beard together and a
+   *  piece without it is simply skipped. */
   readonly morphs: Readonly<Record<string, number>>;
   /** The scalp tuck the worn hairstyle drives (null for a hairstyle with none, bald). */
   readonly tuck: string | null;
@@ -104,7 +113,7 @@ export function wocHeadLookFromAppearance(
   typeOverride?: WocHeadType,
 ): WocHeadLookState {
   const norm = normalizeAppearance((app ?? null) as Partial<ModularAppearance> | null);
-  const type = typeOverride ?? wocHeadTypeForGender(norm.gender);
+  const type = typeOverride ?? wocRaceHeadType(norm.race, norm.gender);
   // a record with no head picks at all (null, a pre-builder look) wears the type's defaults
   const look = resolveWocHeadLook(type, app ? wocHeadLookOf(norm) : null);
   const morphs: Record<string, number> = {};
@@ -116,15 +125,30 @@ export function wocHeadLookFromAppearance(
     morphs[WOC_HEAD_MORPHS[k]] =
       typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : def;
   }
-  // the base's shorter bald scalp: full weight while no hairstyle is worn (a
-  // helm or hood hiding the hair raises it too: the dressing's call, it knows)
-  morphs[WOC_HEAD_BALD_CROWN_MORPH] = wocHeadBaldCrownWeight(look, false);
   const tuck = look.hair === 'bald' ? null : wocHeadTuckMorph(look.hair);
   for (const v of WOC_HEAD_TYPES[type].slots.hair) {
     if (v.id === 'bald') continue;
     const name = wocHeadTuckMorph(v.id);
     morphs[name] = name === tuck ? 1 : 0;
   }
+  // a race face's parts: the picked variant's shape of its own sculpt whole, every other off
+  // (`default` is the sculpt as it is)
+  if (WOC_HEAD_TYPES[type].face) {
+    for (const slot of WOC_RACE_FACE_SLOTS) {
+      for (const v of WOC_HEAD_TYPES[type].slots[slot]) {
+        if (v.id === 'default') continue;
+        morphs[wocRaceFeatureMorph(slot, v.id)] = look[slot] === v.id ? 1 : 0;
+      }
+    }
+  }
+  // what a worn helm or a collar changes, bare: the bald crown at the look's own weight and a
+  // race face standing as sculpted (the armour is the dressing's call, it knows; carried here
+  // so every name the head drives is in the set the far bake reads back)
+  Object.assign(
+    morphs,
+    wocHeadHelmMorphs(type, look, false),
+    wocHeadCollarMorphs(type, false, false),
+  );
   const colors = {
     skin: hexToLinear(skinColor(norm)),
     eye: hexToLinear(eyeColor(norm)),
@@ -154,6 +178,55 @@ export function wocHeadLookFromAppearance(
  *  a close hood (the female mage's). Off otherwise. */
 export function wocHeadBaldCrownWeight(look: WocHeadLook, hairHidden: boolean): number {
   return look.hair === 'bald' || hairHidden ? 1 : 0;
+}
+
+/**
+ * Every morph a worn helm or hood (one that hides the hair) changes on a `type` head drawing
+ * `look`: the bald crown (wocHeadBaldCrownWeight), and on a race face its ears folded
+ * (WOC_RACE_EARS_FOLDED_MORPH) with its picked ear shape resting while they are (the fold is
+ * built on the sculpt's own ears). With `helm` false, the head as the look stands bare. The
+ * one rule the dressing (woc_head_stream_core.ts wocHeadDrawnMorphs) and a portrait taking
+ * the helm off (woc_portrait_bounds.ts uncoverWocPortraitHead) both write.
+ */
+export function wocHeadHelmMorphs(
+  type: WocHeadType,
+  look: WocHeadLook,
+  helm: boolean,
+): Record<string, number> {
+  const out: Record<string, number> = {
+    [WOC_HEAD_BALD_CROWN_MORPH]: wocHeadBaldCrownWeight(look, helm),
+  };
+  if (!WOC_HEAD_TYPES[type].face) return out;
+  out[WOC_RACE_EARS_FOLDED_MORPH] = helm ? 1 : 0;
+  for (const v of WOC_HEAD_TYPES[type].slots.ears) {
+    if (v.id === 'default') continue;
+    out[wocRaceFeatureMorph('ears', v.id)] = !helm && look.ears === v.id ? 1 : 0;
+  }
+  return out;
+}
+
+/**
+ * Every morph a collar on the neck changes on a `type` head: its neck tucked, whole under a
+ * kit the race conform reads a collar off (woc_race_conform.ts WocRaceConform.collarFor: a
+ * hood's cowl, a robe's back collar, a helm's neck guard), the same all-or-nothing test the
+ * body's own neck tucks by. A race face ships the shape (WOC_RACE_NECK_TUCKED_MORPH); a human
+ * head's is made onto its base piece when its file is prepared (WOC_HEAD_NECK_TUCKED_MORPH,
+ * woc_head_neck_tuck.ts). A race face tucks under every collar, unless it states its neck
+ * stays as sculpted under one worn with the hair out (WocHeadOpening.untuckedUnderBareCollar);
+ * a human head always tucks only while a hair-hiding helm or hood is drawn too (`hairHidden`).
+ * A human neck is fitted to the body and stood through a hood's back alone; under a robe's
+ * collar with the hair out a tucked neck pulled away from the hair and bared the body's
+ * painted shirt collar.
+ */
+export function wocHeadCollarMorphs(
+  type: WocHeadType,
+  collar: boolean,
+  hairHidden: boolean,
+): Record<string, number> {
+  const def = WOC_HEAD_TYPES[type];
+  const name = def.face ? WOC_RACE_NECK_TUCKED_MORPH : WOC_HEAD_NECK_TUCKED_MORPH;
+  const bareStands = !def.face || def.opens?.untuckedUnderBareCollar === true;
+  return { [name]: collar && (hairHidden || !bareStands) ? 1 : 0 };
 }
 
 /** Face-control steps a portrait signature keeps across 0..1 (0.05 each, finer
@@ -216,14 +289,17 @@ export function wocHeadPortraitSignature(app: WocHeadAppearanceInput, type: WocH
     def = headSignatureOf(type, resolveWocHeadLook(type, null), normalizeAppearance(null));
     defaultHeadSignatures.set(type, def);
   }
-  return sig === def ? '' : sig;
+  // (a race's head is never "the default head": '' is the plain human's key)
+  return sig === def && !WOC_HEAD_TYPES[type].source ? '' : sig;
 }
 
-/** What a tinted material paints besides its role's own pieces: `suit` is the BODY's
- *  own atlas, a dark suit with skin painted only on the hands and the neck base. Its
- *  skin tint keys tighter than a head piece's and is off while the body draws a class
- *  under-armor atlas instead (woc_skin_tint_core.ts owns both rules). */
-export type WocTintSurface = 'suit';
+/** What a tinted material paints besides its role's own pieces. `suit` is the shared
+ *  BODY's own atlas, a dark suit with skin painted only on the hands and the neck base:
+ *  its skin tint keys tighter than a head piece's and is off while the body draws a class
+ *  under-armor atlas instead (woc_skin_tint_core.ts owns both rules). `body` is a race's
+ *  own body, skin and clothes on ONE material: its skin tint is weighed by the map's skin
+ *  mask (woc_skin_mask_core.ts), so its clothes never take the tone, and it is always on. */
+export type WocTintSurface = 'suit' | 'body';
 
 /** What one tinted material's texels are measured against: its tint role and its
  *  reference, LINEAR RGB (hair and brow read only the first channel, a luminance),
@@ -232,7 +308,17 @@ export interface WocHeadTintRef {
   readonly role: WocHeadTintedRole;
   readonly ref: WocLinearRgb;
   readonly surface?: WocTintSurface;
+  /** On a skin row: how far round the hue wheel from `ref` a texel still takes the tone
+   *  (degrees, whole to the first, none past the second), where it is not the human head's
+   *  WOC_SKIN_TONE_BAND (a race face that states its own: WocHeadOpening.skinBand). */
+  readonly band?: readonly [number, number];
 }
+
+/** The skin tone's hue band (woc_head_tint.ts SKIN_BAND_GLSL): a texel within the first
+ *  number of degrees of the measured skin's hue takes the tone whole, one past the second
+ *  keeps its paint (a brow, a lip, war paint), easing between. Every head and body but a race
+ *  face that states its own (WocHeadOpening.skinBand). */
+export const WOC_SKIN_TONE_BAND: readonly [number, number] = [14, 26];
 
 const lum = (l: number): WocLinearRgb => [l, l, l];
 
@@ -265,7 +351,7 @@ const lum = (l: number): WocLinearRgb => [l, l, l];
  * keep their authored colour (no entry).
  */
 export const WOC_HEAD_TINT_TABLE: Readonly<
-  Record<WocHeadType, Readonly<Record<string, WocHeadTintRef>>>
+  Record<'a' | 'b', Readonly<Record<string, WocHeadTintRef>>>
 > = {
   a: {
     hair_long: { role: 'hair', ref: lum(0.0406) },
@@ -344,6 +430,39 @@ export const WOC_HEAD_TINT_TABLE: Readonly<
   },
 };
 
+/** A race head's rows: its human head's (the hairstyles, facial hair and piercings it wears
+ *  are that head's files and paint), its own sculpted face's skin (`skin_head`, its measured
+ *  paint) and its eyeballs (`eye_head`, their measured reference: the eye colour takes what is
+ *  clearly more saturated than it, the iris), both woc_race_face_core.ts. The face's
+ *  `plain_head` (teeth, tusks, inner ears) has no row and never tints. */
+function raceRows(
+  type: WocHeadType,
+  human: Readonly<Record<string, WocHeadTintRef>>,
+): Readonly<Record<string, WocHeadTintRef>> {
+  const face = wocRaceFaceMapOf(type);
+  if (!face) throw new Error(`race head ${type} has no face fit`);
+  const [r, g, b] = face.skin;
+  const [er, eg, eb] = face.eye;
+  const band = WOC_HEAD_TYPES[type].opens?.skinBand;
+  return {
+    ...human,
+    skin_head: { role: 'skin', ref: [r, g, b], ...(band ? { band } : null) },
+    eye_head: { role: 'eye', ref: [er, eg, eb] },
+  };
+}
+
+/** Every head type's rows. */
+const TINT_ROWS: Readonly<Record<WocHeadType, Readonly<Record<string, WocHeadTintRef>>>> = {
+  a: WOC_HEAD_TINT_TABLE.a,
+  b: WOC_HEAD_TINT_TABLE.b,
+  oa: raceRows('oa', WOC_HEAD_TINT_TABLE.a),
+  ob: raceRows('ob', WOC_HEAD_TINT_TABLE.b),
+  ga: raceRows('ga', WOC_HEAD_TINT_TABLE.a),
+  gb: raceRows('gb', WOC_HEAD_TINT_TABLE.b),
+  na: raceRows('na', WOC_HEAD_TINT_TABLE.a),
+  nb: raceRows('nb', WOC_HEAD_TINT_TABLE.b),
+};
+
 /**
  * The skin reference each body fit's OWN skin texels map from, LINEAR: the median
  * of the skin band of the raw base export's body texture (the PNG/JPEG the base
@@ -358,9 +477,28 @@ export const WOC_HEAD_TINT_TABLE: Readonly<
  * Its surface is the `suit`: only that atlas's skin paint takes the tone, and
  * nothing of the body does under a class under-armor atlas (woc_skin_tint_core.ts).
  */
+const BODY_SKIN_REF_MALE: WocHeadTintRef = {
+  role: 'skin',
+  surface: 'suit',
+  ref: [0.3185, 0.1714, 0.0999],
+};
+const BODY_SKIN_REF_FEMALE: WocHeadTintRef = {
+  role: 'skin',
+  surface: 'suit',
+  ref: [0.4342, 0.2051, 0.1356],
+};
+// (the SHARED body's paint is the body fit's, whatever head a race puts on it: it stands in
+// while a race's own body is still on the wire; a race body carries its own measured skin,
+// woc_race_core.ts wocRaceBodySkinRef)
 export const WOC_BODY_SKIN_REF: Readonly<Record<WocHeadType, WocHeadTintRef>> = {
-  a: { role: 'skin', surface: 'suit', ref: [0.3185, 0.1714, 0.0999] },
-  b: { role: 'skin', surface: 'suit', ref: [0.4342, 0.2051, 0.1356] },
+  a: BODY_SKIN_REF_MALE,
+  b: BODY_SKIN_REF_FEMALE,
+  oa: BODY_SKIN_REF_MALE,
+  ob: BODY_SKIN_REF_FEMALE,
+  ga: BODY_SKIN_REF_MALE,
+  gb: BODY_SKIN_REF_FEMALE,
+  na: BODY_SKIN_REF_MALE,
+  nb: BODY_SKIN_REF_FEMALE,
 };
 
 /**
@@ -372,7 +510,7 @@ export const WOC_BODY_SKIN_REF: Readonly<Record<WocHeadType, WocHeadTintRef>> = 
  * recolours (re-measure it for an exact match).
  */
 export function wocHeadTintRef(type: WocHeadType, materialName: string): WocHeadTintRef | null {
-  const table = WOC_HEAD_TINT_TABLE[type];
+  const table = TINT_ROWS[type];
   const exact = table[materialName];
   if (exact) return exact;
   const lower = materialName.toLowerCase();
@@ -399,7 +537,7 @@ const hairFallbacks = new Map<WocHeadType, WocHeadTintRef | null>();
  */
 export function wocHeadHairFallbackRef(type: WocHeadType): WocHeadTintRef | null {
   if (hairFallbacks.has(type)) return hairFallbacks.get(type) ?? null;
-  const lums = Object.values(WOC_HEAD_TINT_TABLE[type])
+  const lums = Object.values(TINT_ROWS[type])
     .filter((r) => r.role === 'hair' && r.ref[0] > 0)
     .map((r) => r.ref[0])
     .sort((x, y) => x - y);
@@ -424,6 +562,24 @@ export function wocWornHidesHair(manifest: WocCharacterManifest, worn: WocWorn):
     if (id === null || id === undefined) continue;
     const item = wocItemRecord(manifest, id);
     if (item && item.slot === slot && (item.hidesAppearance ?? []).includes('hair')) return true;
+  }
+  return false;
+}
+
+/** Whether a worn item that hides the hair is DRAWN now: worn (wocWornHidesHair's rule) and
+ *  at least one of its parts resolved on the model (`drawn`: its file attached). A helm still
+ *  on the wire hides nothing yet, so the head stands as it is (its hair shown, a race face's
+ *  ears up) until the helm lands and draws in the same pass. */
+export function wocWornHidesHairDrawn(
+  manifest: WocCharacterManifest,
+  worn: WocWorn,
+  drawn: (node: string) => boolean,
+): boolean {
+  for (const [slot, id] of Object.entries(worn)) {
+    if (id === null || id === undefined) continue;
+    const item = wocItemRecord(manifest, id);
+    if (!item || item.slot !== slot || !(item.hidesAppearance ?? []).includes('hair')) continue;
+    if (item.nodes.some(drawn)) return true;
   }
   return false;
 }

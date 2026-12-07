@@ -1,7 +1,7 @@
 // The Wraithwood's dressing, render-only: the giant overgrown trees the
-// realm is named for (the Eldershine's twisted-elder model, cloned dark at
-// the same WRAITHWOOD_PROPS.greatTrees spots that give the sim its solid
-// trunk colliders), a low ground mist that never lifts, and ghost-lights
+// realm is named for (the family's colossus, stood dark at the same
+// WRAITHWOOD_PROPS.greatTrees spots that give the sim its solid trunk
+// colliders), a low ground mist that never lifts, and ghost-lights
 // drifting between the trunks. Same contract as the sibling
 // realm modules: build once, update(time) animates gently, glowLights join
 // the renderer's rank-culled fireLights budget.
@@ -9,11 +9,10 @@ import * as THREE from 'three';
 import { WRAITHWOOD_PROPS } from '../sim/content/wraithwood';
 import { hash2 } from '../sim/rng';
 import { terrainHeight, WATER_LEVEL } from '../sim/world';
-import { loadGltf } from './assets/loader';
-import { registerDeferredPreload } from './assets/preload';
 import { greatTreeScale } from './great_tree_look_core';
 import { activeWorldPromoted } from './promoted_scenery_gate';
-import { applySurfaceDetail, GREAT_TREE_BARK_DETAIL, isBarkMaterialName } from './worn_stone';
+import { standWocGreatTree } from './woc_great_trees';
+import { WOC_BROAD_LEAF } from './woc_trees_core';
 
 export interface HauntFeaturesView {
   group: THREE.Group;
@@ -25,16 +24,10 @@ export interface HauntFeaturesView {
 const WOOD_ZMIN = 1260;
 const WOOD_ZMAX = 1820;
 
-// The giant trees are the Eldershine's twisted-elder model (realm_flora
-// already preloads the same URL, so the loader cache makes this free),
-// cloned per greatTrees record and darkened into haunted silhouettes.
-const GREAT_TREE_URL = '/models/foliage/twisted_1_lod.glb';
-let greatTreeScene: THREE.Group | null = null;
-registerDeferredPreload(() =>
-  loadGltf(GREAT_TREE_URL).then((gltf) => {
-    greatTreeScene = gltf.scene;
-  }),
-);
+// The giant trees are the family's colossus (woc_great_trees.ts), stood per
+// greatTrees record under the Wraithwood's dead grey-green leaf, their bark
+// darkened into haunted silhouettes.
+const HAUNT_BARK = 0x6b7a6b;
 
 // Ground-mist banks: wide soft sheets pooled in the realm's low spots.
 const MISTS = [
@@ -94,49 +87,28 @@ export function buildHauntFeatures(
   group.name = 'haunt-features';
   const glowLights: THREE.PointLight[] = [];
 
-  // --- the giant trees: the Eldershine's twisted elder, grown grim ---
-  // One clone per greatTrees record (the same spots the sim's trunk
-  // colliders use), scaled from the record's radius (great_tree_look_core:
-  // a grand old tree whose root flare stands on its collider, no longer a
-  // hundred-yard trunk), turned and sized with a little hash jitter, and
-  // darkened toward dead grey-green. Materials are cloned
-  // once per source material (the loader cache is immutable) and shared
-  // across every tree here.
-  {
-    const darkened = new Map<string, THREE.Material>();
-    const darken = (source: THREE.Material): THREE.Material => {
-      let m = darkened.get(source.uuid);
-      if (!m) {
-        m = source.clone();
-        const c = (m as THREE.MeshStandardMaterial).color;
-        if (c) c.multiply(new THREE.Color(0.42, 0.48, 0.42));
-        // giant haunted trunks take the coarse landmark bark grain
-        if (isBarkMaterialName(source.name))
-          applySurfaceDetail(m as THREE.MeshStandardMaterial, 'bark', GREAT_TREE_BARK_DETAIL);
-        darkened.set(source.uuid, m);
-      }
-      return m;
-    };
-    if (greatTreeScene && renderGreatTrees) {
-      for (const t of WRAITHWOOD_PROPS.greatTrees ?? []) {
-        const y = terrainHeight(t.x, t.z, seed);
-        if (y < WATER_LEVEL) continue;
-        const tree = greatTreeScene.clone(true);
-        tree.position.set(t.x, y - 0.2, t.z);
-        tree.scale.setScalar(greatTreeScale(t.r, hash2(t.x, t.z, seed + 4101)));
-        tree.rotation.y = hash2(t.z, t.x, seed + 4111) * Math.PI * 2;
-        tree.traverse((obj) => {
-          const mesh = obj as THREE.Mesh;
-          if (mesh.isMesh) {
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            mesh.material = Array.isArray(mesh.material)
-              ? mesh.material.map(darken)
-              : darken(mesh.material);
-          }
-        });
-        group.add(tree);
-      }
+  // --- the giant trees: the colossus, grown grim ---
+  // One per greatTrees record (the same spots the sim's trunk colliders
+  // use), scaled from the record's radius (great_tree_look_core: a grand old
+  // tree whose root flare stands on its collider), turned and sized with a
+  // little hash jitter.
+  if (renderGreatTrees) {
+    for (const t of WRAITHWOOD_PROPS.greatTrees ?? []) {
+      const y = terrainHeight(t.x, t.z, seed);
+      if (y < WATER_LEVEL) continue;
+      const tree = standWocGreatTree(
+        'colossus',
+        WOC_BROAD_LEAF.haunt,
+        t.x,
+        y,
+        t.z,
+        greatTreeScale(t.r, hash2(t.x, t.z, seed + 4101)),
+        hash2(t.z, t.x, seed + 4111) * Math.PI * 2,
+        HAUNT_BARK,
+        undefined,
+        (x, z) => terrainHeight(x, z, seed),
+      );
+      if (tree) group.add(tree);
     }
   }
 

@@ -22,7 +22,7 @@ import {
 import { loadGltf } from './assets/loader';
 import { registerDeferredPreload } from './assets/preload';
 import { bannerClothMaterial, isBannerKey } from './castle_kit';
-import { castleStoneBox, castleStoneMat } from './castle_stone';
+import { castlePavingMat, castleStoneBox, castleStoneMat, STONE_TILE_YD } from './castle_stone';
 import { PROP_ASSET_DEFS } from './props';
 
 const DAWNHOLD_KEYS = [
@@ -30,7 +30,6 @@ const DAWNHOLD_KEYS = [
   'kcasWallHalf',
   'kcasWallDoorway',
   'kcasWallWindow',
-  'kcasWallPillar',
   'kcasBarrier',
   'kcasBarrierHalf',
   'kcasBannerGreenA',
@@ -38,7 +37,6 @@ const DAWNHOLD_KEYS = [
   'kcasBannerGreenTriple',
   'kcasTorch',
   'kcasTorchMounted',
-  'kcasFloorLarge',
   'kcasFoundation',
   'kcasBench',
 ] as const;
@@ -60,12 +58,26 @@ export const dawnholdFeaturesPreloadInternalsForTest = {
 /** wall module scale (the KayKit wall is 4 units long; module is 7) */
 const S = DAWNHOLD.module / 4;
 
+/** How far from the wall's centre line a skin's stone body reaches, and that body's half depth
+ *  in the kit's own units (props_castle.py FACE). */
+const SKIN_REACH = 0.71;
+const KIT_FACE = 0.44;
+
+/** The raw masses take the painted walls' own cool grey, a shade or two under it so a coping or
+ *  a tower core still reads against the skin. (They were the kit's warm tan, which stood against
+ *  the blue-grey ashlar as a different castle.) */
+const CAP_TONE = 0x98a5ad;
+const MASS_TONE = 0x84929b;
+const COURT_TONE = 0x8c9aa2;
+
 interface Placement {
   x: number;
   y: number;
   z: number;
   rot: number;
   s?: number;
+  /** extra scale on the module's own depth (its local z), for a wall skin */
+  sz?: number;
 }
 
 // the doorway module's door leaf stays out so gates render open (the
@@ -142,8 +154,8 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
   // Every raw mass below is coursed stone tiled to its own footprint (the
   // shared castle_stone surfacing), so a cap slab, a tower core, and the
   // stair wedge all read as the same masonry at the same course size.
-  const capMat = castleStoneMat({ color: 0x9a8f7c, roughness: 0.9 });
-  const coreMat = castleStoneMat({ color: 0x8d8272 });
+  const capMat = castleStoneMat({ color: CAP_TONE, roughness: 0.9 });
+  const coreMat = castleStoneMat({ color: MASS_TONE });
   const slab = (
     cx: number,
     cz: number,
@@ -206,18 +218,42 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
     },
   ];
   const M = DAWNHOLD.module;
-  const skinOff = DAWNHOLD.wallTh / 2 - 0.85;
+  // The two skins meet where the module's stone body ends (KIT_FACE of its depth either side of
+  // the middle), so an archway's soffit and jambs run through the wall without a slit of light
+  // and without the half yard overlap that made every face they shared fight itself. Plinth,
+  // coping and jamb blocks stand a little deeper than the body and so do cross by a hand's
+  // breadth: the inner skin sits a centimetre low and, at a doorway, a centimetre along the run.
+  const skinOff = SKIN_REACH;
+  const skinSz = SKIN_REACH / (KIT_FACE * S);
   const place = (run: WallRun, along: number, key: DawnholdKey, s = S): void => {
     for (const face of [-1, 1] as const) {
-      const x = run.axis === 'z' ? run.line + face * skinOff : along;
-      const z = run.axis === 'z' ? along : run.line + face * skinOff;
-      put(key, { x, y: padY, z, rot: run.axis === 'z' ? Math.PI / 2 : 0, s });
+      const inner = face === -1 ? 1 : 0;
+      const at = key === 'kcasWallDoorway' ? along + 0.01 * inner : along;
+      const x = run.axis === 'z' ? run.line + face * skinOff : at;
+      const z = run.axis === 'z' ? at : run.line + face * skinOff;
+      put(key, {
+        x,
+        y: padY - 0.012 * inner,
+        z,
+        rot: run.axis === 'z' ? Math.PI / 2 : 0,
+        s,
+        sz: skinSz,
+      });
     }
   };
   for (const run of runs) {
-    const count = Math.round((run.a1 - run.a0) / M);
+    // A gated run hangs its grid on the gate's own centre, so the doorway module's arch stands
+    // exactly over the opening the sim leaves. (Counted from the first tower, the east run drew
+    // its arch two and a half yards off the main gate: a solid wall stood in the opening and the
+    // walkable gap was behind it.) A plain run starts at its first tower.
+    const gateC = run.gate ? (run.gate.a0 + run.gate.a1) / 2 : null;
+    const first =
+      gateC === null ? run.a0 + M / 2 : gateC - Math.floor((gateC - M / 2 - run.a0) / M) * M;
+    const gridLo = first - M / 2;
+    const count =
+      gateC === null ? Math.round((run.a1 - run.a0) / M) : Math.floor((run.a1 - gridLo + 1e-6) / M);
     for (let k = 0; k < count; k++) {
-      const c = run.a0 + M / 2 + k * M;
+      const c = first + k * M;
       if (run.gate && c > run.gate.a0 - 1 && c < run.gate.a1 + 1) {
         place(run, c, 'kcasWallDoorway');
         continue;
@@ -225,24 +261,37 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
       const v = Math.abs(Math.round(c * 7 + run.line)) % 9;
       place(run, c, v === 2 ? 'kcasWallWindow' : 'kcasWall');
     }
-    // The module grid floors the run, and a run whose length is not a whole
-    // number of modules left an open breach beside the far corner tower (the
-    // west curtain's last three yards showed the courtyard straight through
-    // the wall). A half module closes the remainder flush to the tower shell,
-    // nudged a hair proud of the wall plane so its half-yard overlap with the
-    // neighbouring module never coplanar-fights it.
-    const rem = run.a1 - (run.a0 + count * M);
-    if (rem > 0.3) {
-      const c = run.a1 - S; // half module is 2 units at scale S
+    // The grid rarely divides the run, and the length left over at either end left an open
+    // breach beside the corner tower (the west curtain's last three yards showed the courtyard
+    // straight through the wall). A half module closes each end flush to the tower shell,
+    // nudged a hair proud of the wall plane and a hair into the ground, so the part that
+    // overlaps the neighbouring module never shares a face with it.
+    const gridHi = gridLo + count * M;
+    const fillers: { c: number; hair: number }[] = [];
+    const startGap = gridLo - run.a0;
+    const endGap = run.a1 - gridHi;
+    // a half module is 2 units at scale S; a gap longer than one takes a second, end to end
+    if (startGap > 0.3) fillers.push({ c: run.a0 + S, hair: 1 });
+    if (startGap > 2 * S) fillers.push({ c: gridLo - S, hair: 2 });
+    if (endGap > 0.3) fillers.push({ c: run.a1 - S, hair: 1 });
+    if (endGap > 2 * S) fillers.push({ c: gridHi + S, hair: 2 });
+    for (const { c, hair } of fillers) {
       for (const face of [-1, 1] as const) {
-        const off = face * (skinOff + 0.02);
+        const off = face * (skinOff + 0.02 * hair);
         const x = run.axis === 'z' ? run.line + off : c;
         const z = run.axis === 'z' ? c : run.line + off;
-        put('kcasWallHalf', { x, y: padY, z, rot: run.axis === 'z' ? Math.PI / 2 : 0, s: S });
+        put('kcasWallHalf', {
+          x,
+          y: padY - 0.02 * hair,
+          z,
+          rot: run.axis === 'z' ? Math.PI / 2 : 0,
+          s: S,
+          sz: skinSz,
+        });
       }
     }
     // battlements outside, guard rail inside, both parted over gates
-    const off = DAWNHOLD.wallTh / 2 - 0.2;
+    const off = DAWNHOLD.wallTh / 2 - 0.23; // a hair inside the coping's own face
     const bat = 0.4;
     for (let c = run.a0 + 0.8; c <= run.a1 - 0.8; c += 4 * bat) {
       if (run.gate && c > run.gate.a0 - 1 && c < run.gate.a1 + 1) continue;
@@ -344,11 +393,12 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
   group.add(gateLight);
 
   // ---- the stair flight: a solid wedge pier (lift terrain is invisible) ----
-  const wedgeMat = castleStoneMat({ color: 0x8d8272, side: THREE.DoubleSide });
+  const wedgeMat = castleStoneMat({ color: MASS_TONE, side: THREE.DoubleSide });
   for (const rmp of DAWNHOLD_RAMPS) {
     const baseY = padY - 0.4;
     const pxz = (a: number, b: number): [number, number] => (rmp.axis === 'x' ? [a, b] : [b, a]);
     const verts: number[] = [];
+    const uvs: number[] = [];
     const c = (a: number, b: number, y: number): [number, number, number] => {
       const [x, z] = pxz(a, b);
       return [x, y, z];
@@ -359,7 +409,20 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
       p2: [number, number, number],
       p3: [number, number, number],
     ): void => {
-      verts.push(...p0, ...p1, ...p2, ...p0, ...p2, ...p3);
+      const tri = [p0, p1, p2, p0, p2, p3];
+      verts.push(...tri.flat());
+      // planar courses at the castle's tile size, on whichever plane the face lies along (a
+      // face with no uvs samples the stone's one corner texel and comes out near black)
+      const e1 = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+      const e2 = [p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]];
+      const nx = Math.abs(e1[1] * e2[2] - e1[2] * e2[1]);
+      const ny = Math.abs(e1[2] * e2[0] - e1[0] * e2[2]);
+      const nz = Math.abs(e1[0] * e2[1] - e1[1] * e2[0]);
+      for (const q of tri) {
+        if (ny >= nx && ny >= nz) uvs.push(q[0] / STONE_TILE_YD, q[2] / STONE_TILE_YD);
+        else if (nx >= nz) uvs.push(q[2] / STONE_TILE_YD, q[1] / STONE_TILE_YD);
+        else uvs.push(q[0] / STONE_TILE_YD, q[1] / STONE_TILE_YD);
+      }
     };
     const { a0, a1, b0, b1, h0, h1 } = rmp;
     quad(c(a0, b0, h0), c(a1, b0, h1), c(a1, b1, h1), c(a0, b1, h0));
@@ -369,6 +432,7 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
     quad(c(a1, b0, baseY), c(a1, b1, baseY), c(a1, b1, h1), c(a1, b0, h1));
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts), 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), 2));
     geo.computeVertexNormals();
     const mesh = new THREE.Mesh(geo, wedgeMat);
     mesh.castShadow = true;
@@ -383,8 +447,9 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
   // with the lawn that lies under it showing instead.) ----
   {
     const fx1 = DAWNHOLD.wx1 - DAWNHOLD.wallTh / 2;
-    // a dressed threshold apron inside each gate, where boots land
-    put('kcasFloorLarge', { x: fx1 - M / 2, y: padY + 0.06, z: gm, rot: 0 });
+    // a dressed threshold apron inside the gate, where boots land: flagstones in the castle's
+    // own grey (the kit's floor tile is near white and lay on the grass like a sheet of paper)
+    slab(fx1 - M / 2, gm, M, M, padY + 0.07, 0.16, castlePavingMat({ color: 0x9aa3a6 }));
   }
 
   // ---- the walled flower court off the south wall: three low garden walls
@@ -396,7 +461,7 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
     const cz0 = DAWNHOLD.wz1; // the curtain closes the court's north side
     const wallTop = C.hAbs;
     const wallH = wallTop - padY + 0.4; // sunk a little so no seam shows
-    const stoneCourt = castleStoneMat({ color: 0x93917f });
+    const stoneCourt = castleStoneMat({ color: COURT_TONE });
     const runWall = (cx: number, cz: number, sx: number, sz: number): void => {
       const mesh = new THREE.Mesh(castleStoneBox(sx, wallH, sz), stoneCourt);
       mesh.position.set(cx, wallTop - wallH / 2, cz);
@@ -425,9 +490,32 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
     ] as const) {
       slab((a0 + a1) / 2, C.z1, a1 - a0, C.th + 0.3, wallTop + 0.16, 0.22);
     }
-    for (const gx of [DAWNHOLD_COURT_GATE.a0, DAWNHOLD_COURT_GATE.a1]) {
-      put('kcasWallPillar', { x: gx, y: padY, z: C.z1, rot: 0, s: 0.9 });
+    // A pier either side of the doorway and a lintel over it. (They were two wall modules: a
+    // "pillar" in the kit is a full four units of wall with a buttress, so the pair overlapped
+    // across the whole opening and bricked it up.)
+    const pier = { w: 0.9, d: C.th + 0.5, top: wallTop + 0.9 };
+    for (const [gx, side] of [
+      [DAWNHOLD_COURT_GATE.a0, -1],
+      [DAWNHOLD_COURT_GATE.a1, 1],
+    ] as const) {
+      const x = gx + side * (pier.w / 2 - 0.03); // the pier hides the wall's cut end
+      const h = pier.top - padY + 0.4;
+      const mesh = new THREE.Mesh(castleStoneBox(pier.w, h, pier.d), stoneCourt);
+      mesh.position.set(x, pier.top - h / 2, C.z1);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      slab(x, C.z1, pier.w + 0.24, pier.d + 0.24, pier.top + 0.2, 0.2);
     }
+    const spanX = DAWNHOLD_COURT_GATE.a1 - DAWNHOLD_COURT_GATE.a0 + pier.w * 2 + 0.1;
+    slab(
+      (DAWNHOLD_COURT_GATE.a0 + DAWNHOLD_COURT_GATE.a1) / 2,
+      C.z1,
+      spanX,
+      pier.d + 0.1,
+      pier.top + 0.5,
+      0.34,
+    );
     // The court's own dressing. Benches are AUTHORED rather than derived
     // from the field ring: with five fields of three different radii the old
     // "field centre plus radius" formula puts seats inside the curtain wall
@@ -501,7 +589,7 @@ export function buildDawnholdFeatures(): DawnholdFeaturesView {
         const s = p.s ?? S;
         q.setFromAxisAngle(up, p.rot);
         v.set(p.x, p.y, p.z);
-        sc.set(s, s, s);
+        sc.set(s, s, s * (p.sz ?? 1));
         mesh.setMatrixAt(i, m4.compose(v, q, sc));
       });
       mesh.instanceMatrix.needsUpdate = true;

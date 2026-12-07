@@ -36,12 +36,13 @@
 //     standing in bare wears the bald crown.
 import { type ModularAppearance, normalizeAppearance, wocHeadLookOf } from './modular';
 import {
-  WOC_HEAD_BALD_CROWN_MORPH,
+  WOC_HEAD_MORPHS,
   WOC_HEAD_SLOTS,
   WOC_HEAD_TYPES,
   WOC_PIERCING_PRESETS,
   WOC_PIERCING_SITES,
   type WocHeadLook,
+  type WocHeadMorph,
   type WocHeadSlot,
   type WocHeadType,
   wocHeadBaseNode,
@@ -49,6 +50,7 @@ import {
   wocHeadLookUrls,
   wocHeadPieceUrl,
   wocHeadPiercingNode,
+  wocHeadPiercingUrl,
   wocHeadTuckMorph,
   wocHeadVariantNodes,
   wocHeadVisibleNodes,
@@ -56,7 +58,8 @@ import {
 import {
   type WocHeadAppearanceInput,
   type WocHeadLookState,
-  wocHeadBaldCrownWeight,
+  wocHeadCollarMorphs,
+  wocHeadHelmMorphs,
 } from './woc_head_look_core';
 
 /** The slots whose variants ship in files of their own; every other slot rides the core. */
@@ -112,8 +115,9 @@ export function wocHeadLookPieces(type: WocHeadType, look: WocHeadLook): Map<str
       wocHeadVariantNodes(type, slot, look[slot]),
     );
   }
+  // (a race face's piercings are its human head's, in that head's core: wocHeadPiercingUrl)
   add(
-    core,
+    wocHeadPiercingUrl(type),
     (WOC_PIERCING_PRESETS[look.piercing] ?? []).map((site) => wocHeadPiercingNode(type, site)),
   );
   return out;
@@ -137,7 +141,9 @@ export function wocHeadPieceFiles(type: WocHeadType): ReadonlyMap<string, string
       for (const node of wocHeadVariantNodes(type, slot, v.id)) files.set(node, url);
     }
   }
-  for (const site of WOC_PIERCING_SITES) files.set(wocHeadPiercingNode(type, site), core);
+  for (const site of WOC_PIERCING_SITES) {
+    files.set(wocHeadPiercingNode(type, site), wocHeadPiercingUrl(type));
+  }
   out = files;
   pieceFiles.set(type, out);
   return out;
@@ -145,9 +151,10 @@ export function wocHeadPieceFiles(type: WocHeadType): ReadonlyMap<string, string
 
 /**
  * A look with nothing drawn in the slots whose variants ship in files of their own
- * (WOC_HEAD_STREAMED_SLOTS): bald and clean shaven, every core slot as picked. What a
- * head standing in bare draws for a hairstyle and a beard it does not have yet.
- * Returns `look` itself (the same object) when it already is bare.
+ * (WOC_HEAD_STREAMED_SLOTS): bald and clean shaven, every core slot as picked, and (a race
+ * face, whose piercings ship in its human head's core, another file) no piercing. What a
+ * head standing in bare draws for a hairstyle, a beard and a race's piercings it does not
+ * have yet. Returns `look` itself (the same object) when it already is bare.
  */
 export function wocHeadBareLook(type: WocHeadType, look: WocHeadLook): WocHeadLook {
   let out = look;
@@ -159,6 +166,10 @@ export function wocHeadBareLook(type: WocHeadType, look: WocHeadLook): WocHeadLo
     if (!none) continue;
     if (out === look) out = { ...look };
     out[slot] = none.id;
+  }
+  if (look.piercing !== 'none' && wocHeadPiercingUrl(type) !== wocHeadCoreUrl(type)) {
+    if (out === look) out = { ...look };
+    out.piercing = 'none';
   }
   return out;
 }
@@ -200,10 +211,11 @@ export function wocHeadDrawnLook(
  * builder): `want` itself, and only once EVERY piece of it is ready.
  *
  * Bare stand-in (the world view): as soon as the core's own pieces of the look are
- * ready (the head, its nose, lips, brows, ears, eyes and piercings), `want` with a
- * hairstyle or a beard that is not ready yet left off. Whatever is left off joins
- * later through wocHeadDrawnLook, exactly as a later pick does. Null only while the
- * core itself is missing: there is no head to draw at all.
+ * ready (the head, its nose, lips, brows, ears, eyes and, on a human head, piercings),
+ * `want` with a hairstyle, a beard or a race face's piercings (its human head's core,
+ * another file) that is not ready yet left off. Whatever is left off joins later
+ * through wocHeadDrawnLook, exactly as a later pick does. Null only while the core
+ * itself is missing: there is no head to draw at all.
  */
 export function wocHeadLiveLook(
   type: WocHeadType,
@@ -222,22 +234,37 @@ export function wocHeadLiveLook(
  * The morph influences a head draws for a look state: the state's own (the face
  * controls), with the bald crown and every scalp tuck of the type following the
  * DRAWN hairstyle (`drawn.hair`, a held one while the picked style streams), and
- * the crown raised under a hair-hiding helm (wocHeadBaldCrownWeight). Equal to
- * the state's own morphs whenever the drawn hair is the picked one and no helm is
- * worn.
+ * everything a hair-hiding helm changes (wocHeadHelmMorphs: the crown raised, and a
+ * race face's ears folded, its picked ear shape resting meanwhile) and everything a
+ * collar on the neck changes (wocHeadCollarMorphs: the neck tucked, on a human head only
+ * with the hair hidden too). Equal to
+ * the state's own morphs whenever the drawn hair is the picked one and no helm or
+ * collar is worn.
  */
 export function wocHeadDrawnMorphs(
   state: WocHeadLookState,
   drawn: WocHeadLook,
   hairHidden: boolean,
+  collar = false,
 ): Record<string, number> {
   const out: Record<string, number> = { ...state.morphs };
-  out[WOC_HEAD_BALD_CROWN_MORPH] = wocHeadBaldCrownWeight(drawn, hairHidden);
   const tuck = drawn.hair === 'bald' ? null : wocHeadTuckMorph(drawn.hair);
   for (const v of WOC_HEAD_TYPES[state.type].slots.hair) {
     if (v.id === 'bald') continue;
     const name = wocHeadTuckMorph(v.id);
     out[name] = name === tuck ? 1 : 0;
+  }
+  Object.assign(
+    out,
+    wocHeadHelmMorphs(state.type, drawn, hairHidden),
+    wocHeadCollarMorphs(state.type, collar, hairHidden),
+  );
+  // a face whose sculpt stands proud of the fitted headgear is held to its floors under it
+  // (WocHeadOpening.underHelm), the player's own slider kept wherever it goes further
+  const floors = hairHidden ? WOC_HEAD_TYPES[state.type].opens?.underHelm : undefined;
+  for (const [k, floor] of Object.entries(floors ?? {}) as [WocHeadMorph, number][]) {
+    const name = WOC_HEAD_MORPHS[k];
+    out[name] = Math.max(out[name] ?? 0, floor);
   }
   return out;
 }

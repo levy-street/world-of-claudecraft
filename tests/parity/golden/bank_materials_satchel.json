@@ -34,7 +34,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "5228e695",
+      "state": "b48c9771",
       "events": "c1fc6292",
       "rng": {
         "draws": 0,
@@ -145,7 +145,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -161,9 +161,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -194,7 +194,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "d71dde43",
+      "state": "02b4d587",
       "events": "ef6f29ef",
       "rng": {
         "draws": 0,
@@ -326,7 +326,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -342,9 +342,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -375,7 +375,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "312650e9",
+      "state": "4d77fe9d",
       "events": "b8448315",
       "rng": {
         "draws": 0,
@@ -567,7 +567,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -583,9 +583,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -616,7 +616,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "e91a1201",
+      "state": "910403f5",
       "events": "741638a5",
       "rng": {
         "draws": 0,
@@ -808,7 +808,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -824,9 +824,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -857,7 +857,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "e91a1201",
+      "state": "910403f5",
       "events": "e0527fbd",
       "rng": {
         "draws": 0,
@@ -1049,7 +1049,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -1065,9 +1065,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1098,7 +1098,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "2f2a834b",
+      "state": "83dc73df",
       "events": "1c2ffa73",
       "rng": {
         "draws": 0,
@@ -1358,7 +1358,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -1374,9 +1374,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1407,7 +1407,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1012,
-      "state": "d22c6083",
+      "state": "7c00cd5f",
       "events": "741638a5",
       "rng": {
         "draws": 0,
@@ -1665,7 +1665,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99,
           "healPower": 5,
           "hp": 100,
@@ -1681,9 +1681,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1714,7 +1714,7 @@
       "tick": 2,
       "time": 0.1,
       "nextId": 1012,
-      "state": "73ca14d0",
+      "state": "7035f104",
       "events": "277f77f4",
       "rng": {
         "draws": 0,
@@ -1979,7 +1979,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.61012,
+          "fallStartY": -0.7,
           "fiveSecondRule": 99.1,
           "healPower": 5,
           "hp": 100,
@@ -1995,9 +1995,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -55.215921,
-            "y": -0.61012,
-            "z": -105.19196
+            "x": -58.005343,
+            "y": -0.7,
+            "z": -104.947173
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",

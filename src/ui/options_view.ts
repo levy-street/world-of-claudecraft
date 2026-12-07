@@ -681,7 +681,6 @@ export function buildGraphicsSections(
     choice(s, 'terrainDetail', 'hud.options.terrainDetail', qualityLadderOptions, true),
     choice(s, 'foliageDensity', 'hud.options.foliageDensity', qualityLadderOptions, true),
     choice(s, 'surfaceDetail', 'hud.options.surfaceDetail', surfaceDetailOptions, true),
-    choice(s, 'viewDistance', 'hudChrome.options.gfxViewDistance', qualityLadderOptions, true),
     choice(s, 'waterQuality', 'hudChrome.options.gfxWaterQuality', qualityLadderOptions, true),
     choice(s, 'characterDetail', 'hudChrome.options.gfxCharacterDetail', lowHighOptions, true),
     choice(s, 'ghostFade', 'hudChrome.options.gfxGhostFade', ghostFadeOptions, true),

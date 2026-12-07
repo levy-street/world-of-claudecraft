@@ -24,6 +24,7 @@ import {
   wocHeadSlotIds,
   wocHeadTypeForGender,
 } from './woc_head_catalog';
+import { WOC_DEFAULT_RACE, type WocRace, wocRaceHeadType, wocRaceOf } from './woc_race_core';
 
 /** Visual key of the modular warrior (manifest.ts VISUALS), the fallback for
  *  a claimed look whose class has no modular def of its own. Every real class
@@ -565,6 +566,9 @@ export interface ModularAppearance {
   /** The WOC body's size, WOC_BODY_SCALE_RANGE (1 = as authored, 0.95 / 1.05 =
    *  5% shorter / taller). Visual only, see WOC_BODY_SCALE_RANGE. */
   bodyScale: number;
+  /** The race the WOC body is drawn as (woc_race_core.ts): its size, its
+   *  proportions and its tusks. Visual only, like the body size. */
+  race: WocRace;
 }
 
 export const DEFAULT_APPEARANCE: ModularAppearance = {
@@ -616,6 +620,7 @@ export const DEFAULT_APPEARANCE: ModularAppearance = {
   browLight: 0.24,
   headShape: NEUTRAL_HEAD_SHAPE,
   bodyScale: WOC_BODY_SCALE_RANGE.def,
+  race: WOC_DEFAULT_RACE,
 };
 
 /** The seven KayKit class kits, all carved into the same slots and all fitted
@@ -2188,7 +2193,7 @@ function rollWocBodyScale(rand: () => number): number {
  *  is rolled for the male fit only, so a Type A roll is bearded about two times
  *  in three and a Type B roll is always clean shaven (the builder still offers
  *  every beard to both). */
-const WOC_BEARD_ODDS: Readonly<Record<WocHeadType, number>> = { a: 2 / 3, b: 0 };
+const WOC_BEARD_ODDS: Readonly<Partial<Record<WocHeadType, number>>> = { a: 2 / 3, b: 0 };
 
 /** The WOC head builder's half of a roll (randomizeAppearance), its draws in
  *  a fixed order. The pieces come from the body's OWN head type: another
@@ -2247,7 +2252,7 @@ function rollWocHead(
   // draws happen on every roll so the stream never depends on the body type
   const beardRoll = rand();
   const beardPick = of(head.slots.beard.filter((x) => x.id !== 'none')).id;
-  const headBeard = beardRoll < WOC_BEARD_ODDS[type] ? beardPick : 'none';
+  const headBeard = beardRoll < (WOC_BEARD_ODDS[type] ?? 0) ? beardPick : 'none';
   return {
     headHair,
     headBeard,
@@ -2288,6 +2293,19 @@ export function browColor(app: ModularAppearance): number {
   );
 }
 
+/** Where a WOC face slider rests on the head a look draws (its race's for its body
+ *  type): a race face's own opening (its sculpt's jaw: the chin at 0), else the
+ *  range table's rest value (a human chin at 0.65). What a look with no value for
+ *  the slider draws, and what a design code leaves unwritten. */
+export function wocHeadShapeRest(
+  a: { readonly gender?: unknown; readonly race?: unknown } | null | undefined,
+  k: WocHeadMorph,
+): number {
+  const fit = a?.gender === 'female' ? 'female' : 'male';
+  const opens = WOC_HEAD_TYPES[wocRaceHeadType(wocRaceOf(a), fit)].opens;
+  return opens?.shape[k] ?? WOC_HEAD_MORPH_RANGE[k].def;
+}
+
 /** Clamp a stored/deserialized appearance into range, filling gaps with the
  *  default. Anything off the known style lists falls back rather than throwing,
  *  so an old save (or a hand-edited one) can never blank a character. */
@@ -2303,9 +2321,10 @@ export function normalizeAppearance(
   // The UNION of every head type's ids, never the worn type's alone: a pick
   // another type offers is kept, and resolveWocHeadLook settles it per type
   // at render time (see ModularAppearance.headHair). A MISSING pick falls back
-  // to the body's own type default, not Type A's: both types offer every
-  // beard, so an old Type B look would otherwise keep Type A's boxed beard.
-  const headDefaults = WOC_HEAD_TYPES[wocHeadTypeForGender(gender)].defaults;
+  // to the default of the head the look draws (its race's for its body type),
+  // not Type A's: both types offer every beard, so an old Type B look would
+  // otherwise keep Type A's boxed beard, and an orc would take a human's hair.
+  const headDefaults = WOC_HEAD_TYPES[wocRaceHeadType(wocRaceOf(a), gender)].defaults;
   const headPick = (v: unknown, slot: WocHeadSlot): string =>
     pick(v as string, WOC_HEAD_SLOT_IDS[slot], headDefaults[slot]);
   const hairHue = num(a?.hairHue, d.hairHue, 0, 360);
@@ -2363,15 +2382,18 @@ export function normalizeAppearance(
     browHue: num(a?.browHue, hairHue, 0, 360),
     browSat: num(a?.browSat, hairSat, 0, 1),
     browLight: num(a?.browLight, hairLight, 0.02, 0.95),
-    // each control clamps to its OWN range and defaults to its own rest value
-    // (the chin opens at 0.65), so the range table is the one authority
+    // each control clamps to its OWN range and defaults to where it rests on the
+    // head the look draws (wocHeadShapeRest: a human chin at 0.65, a race face's
+    // at its sculpt's own width), the one rule the design code's omitted
+    // sliders read too
     headShape: Object.fromEntries(
       WOC_HEAD_MORPH_KEYS.map((k) => {
         const r = WOC_HEAD_MORPH_RANGE[k];
-        return [k, num(a?.headShape?.[k], r.def, r.min, r.max)];
+        return [k, num(a?.headShape?.[k], wocHeadShapeRest(a, k), r.min, r.max)];
       }),
     ) as WocHeadShape,
     bodyScale: wocBodyScaleOf(a),
+    race: wocRaceOf(a),
   };
 }
 

@@ -43,14 +43,21 @@ function readNumber(
 }
 
 /**
- * The session's clarity from a `location.search` string, or null for none. On by default;
- * `clarity=off` (or `0`) turns it off, `clarity=<amount>` sets the strength, `clarityr=<px>`
+ * The session's clarity from a `location.search` string, or null for none. OFF by default;
+ * `clarity=on` asks for the tuned look, `clarity=<amount>` sets the strength, `clarityr=<px>`
  * the radius in pixels of a 720-high picture and `claritylimit` the clamp.
+ *
+ * It shipped ON, and the owner turned it down in the running game (2026-11-23): the
+ * sharpened picture read as over-saturated, and because the render budget sheds clarity with
+ * SMAA (clarityForGrade below) the whole look flipped between crisp and soft whenever the
+ * governor engaged or let go, which he saw as the picture changing by itself after a
+ * time-of-day switch. "It should always look like the last screenshot": the soft one. So
+ * the default is the look both chains share, and clarity is something a session asks for.
  */
 export function clarityFromQuery(search: string): ClaritySettings | null {
   const params = new URLSearchParams(search);
   const mode = params.get('clarity');
-  if (mode === 'off' || mode === '0') return null;
+  if (mode === null || mode.trim() === '' || mode === 'off' || mode === '0') return null;
   const d = CLARITY_DEFAULTS;
   const amount = readNumber(params, 'clarity', d.amount, 0, 3);
   if (amount <= 0) return null;

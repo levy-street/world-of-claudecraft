@@ -11,6 +11,7 @@ import {
 } from '../sim/pitched_segment';
 import type { BuildingDef, ZonePropsDef } from '../sim/types';
 import { terrainHeight } from '../sim/world';
+import { applyArrivalFor, arrivalGoneFor } from './arrival_fade';
 import { loadGltf, releaseGltf } from './assets/loader';
 import { mediaAssetExists } from './assets/media';
 import { registerDeferredPreload } from './assets/preload';
@@ -40,6 +41,7 @@ import {
   type OccluderFadeMat,
   prefetchOccluderFadeWithin,
 } from './occluder_fade';
+import { occluderFadeFloor } from './occluder_fade_core';
 import { type PlacedTextureTier, placedTextureTierPath } from './placed_texture_tier_core';
 import { placedTownCullRadius } from './placed_town_buildings';
 import { createPlacedTownInteriors } from './placed_town_interiors';
@@ -1266,6 +1268,8 @@ function buildFromTemplates(
         target.group.visible =
           visibilityPlan.visible &&
           townRootVisible(reveal, staticPiecewise, buildingRootBase + index);
+        // a building that was out of range comes in as a fade (arrival_fade_core.ts)
+        if (!target.group.visible) arrivalGoneFor(target);
         if (!visibilityPlan.visible) continue;
         const bDx = cullX - target.x;
         const bDz = cullZ - target.z;
@@ -1288,7 +1292,10 @@ function buildFromTemplates(
           target.hidden,
           dt,
           reducedMotion,
+          occluderFadeFloor(visibilityPlan.lensInside),
         );
+        if (target.group.visible)
+          applyArrivalFor(target, target.materials, target.alpha, dt, reducedMotion);
       }
     },
   };

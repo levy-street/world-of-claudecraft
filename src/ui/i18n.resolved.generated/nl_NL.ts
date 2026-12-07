@@ -13794,6 +13794,12 @@ export const nl_NL: EnTranslations = {
     "genderFemale": "Vrouw",
     "bodyTypeA": "Type A",
     "bodyTypeB": "Type B",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Opzij gekamd",
@@ -13876,6 +13882,7 @@ export const nl_NL: EnTranslations = {
         "piercings": "Piercings"
       },
       "section": {
+        "race": "Race",
         "hair": "Kapsel",
         "nose": "Neus",
         "mouth": "Lippen",
@@ -13921,7 +13928,23 @@ export const nl_NL: EnTranslations = {
         "chestnut": "Kastanjebruin",
         "umber": "Omber",
         "mahogany": "Mahonie",
-        "ebony": "Ebbenhout"
+        "ebony": "Ebbenhout",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Bruin",

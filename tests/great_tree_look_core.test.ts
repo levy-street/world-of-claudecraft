@@ -8,6 +8,7 @@ import {
   GREAT_TREE_SCALE_BASE,
   GREAT_TREE_SCALE_SPREAD,
   greatTreeScale,
+  REALM_GREAT_OAK_SCALE,
   REALM_GREAT_TREE_SCALE,
 } from '../src/render/great_tree_look_core';
 import { EVERGARDEN_PROPS } from '../src/sim/content/evergarden';
@@ -60,17 +61,19 @@ describe('great tree scale', () => {
     // a module that went back to its own formula would draw a giant this file no longer pins
     const read = (file: string) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8');
     expect(read('render/haunt_features.ts')).toContain(
-      'tree.scale.setScalar(greatTreeScale(t.r, hash2(t.x, t.z, seed + 4101)));',
+      'greatTreeScale(t.r, hash2(t.x, t.z, seed + 4101)),',
     );
     expect(read('render/garden_features.ts')).toContain(
-      'const scale = greatTreeScale(t.r, hash2(t.x, t.z, seed + 6301));',
+      'greatTreeScale(t.r, hash2(t.x, t.z, seed + 6301)),',
     );
     expect(read('render/jungle_features.ts')).toContain(
       'greatTreeScale(t.r, hash2(t.x, t.z, seed + 5201), BANYAN_SCALE_BASE)',
     );
-    expect(read('render/realm_flora.ts')).toContain(
-      'tree.scale.setScalar(REALM_GREAT_TREE_SCALE);',
-    );
+    // the Eldershine's tree is the world's own great oak now, at its own hand-set scale
+    const realm = read('render/realm_flora.ts');
+    expect(realm).toContain("standWocGreatTree(\n        'town',");
+    expect(realm).toContain('REALM_GREAT_OAK_SCALE,');
+    expect(realm).not.toContain('twisted_1_lod');
     const editor = read('editor/world_prop_conversion.ts');
     expect(editor).toContain('scale: REALM_GREAT_TREE_SCALE');
     expect(editor.match(/greatTreeScale\(tree\.r, hash2\(/g)).toHaveLength(3);
@@ -98,12 +101,23 @@ describe('great tree scale', () => {
     }
   });
 
-  it('keeps the Eldershine record on the foot of the tree the square draws', () => {
+  it('keeps the Eldershine record under the tree the square draws', () => {
     const tree = REALM_PROPS.greatTrees?.[0];
     if (!tree) throw new Error('expected the Eldershine great tree');
-    // the record is the trunk foot at the town scale (content/realm.ts)
+    // The kit elder an editor-promoted map still draws: the record is its trunk
+    // foot at the town scale (content/realm.ts), and the collider built from it
+    // reaches the root flare, not past it.
     expect(tree.r).toBeCloseTo(REALM_GREAT_TREE_SCALE * MODEL_FOOT, 1);
-    // and the collider built from it reaches the root flare, not past it
     expect(tree.r * COLLIDER_PER_RADIUS).toBeLessThan(REALM_GREAT_TREE_SCALE * MODEL_FLARE + 0.1);
+    // The town oak the built-in world stands there (public/models/foliage/
+    // oakheart_town.glb, the great oak's trunk: fifteen yards tall, a root flare
+    // about 1.6 yards out and a trunk 0.9 at chest height, per unit). The flare lands on the
+    // collider ring, the trunk itself stays inside it, and it is a grand tree
+    // with its crown in view from the square.
+    const collider = tree.r * COLLIDER_PER_RADIUS;
+    expect(Math.abs(REALM_GREAT_OAK_SCALE * 1.59 - collider)).toBeLessThan(0.4);
+    expect(REALM_GREAT_OAK_SCALE * 0.9).toBeLessThan(collider);
+    expect(REALM_GREAT_OAK_SCALE * 15).toBeGreaterThan(25);
+    expect(REALM_GREAT_OAK_SCALE * 15).toBeLessThan(40);
   });
 });

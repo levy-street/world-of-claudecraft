@@ -65,6 +65,8 @@ const KIND_EXTENSIONS: Readonly<Partial<Record<WocFileKind, readonly string[]>>>
   // every clip and the rig's nodes, no mesh: nothing to quantize, no texture, no level
   anims: ['EXT_meshopt_compression'],
   base: MESH_FILE,
+  raceBody: MESH_FILE,
+  raceFace: MESH_FILE,
   armorLow: MESH_FILE,
   armorMedium: MESH_FILE,
   // one degenerate triangle wearing the set's top mip levels
@@ -163,8 +165,8 @@ function materialExtensions(glb: WocGlb, extension: string): Readonly<Record<str
 }
 
 describe('WOC character files: the glTF extensions they use', () => {
-  it('covers every GLB that ships: the 84 files of the delivery pin and the head catalog', () => {
-    expect(GLBS).toHaveLength(84);
+  it('covers every GLB that ships: the 98 files of the delivery pin, the head catalog, the race bodies and faces', () => {
+    expect(GLBS).toHaveLength(98);
     // nothing ships outside the list this suite walks
     expect(FILES.map((file) => file.url)).toEqual(wocFilesOnDisk());
   });

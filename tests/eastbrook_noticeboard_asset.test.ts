@@ -21,8 +21,8 @@ import { isSharedGeometry, isSharedMaterial } from '../src/render/shared_resourc
 
 const REPO_ROOT = path.join(__dirname, '..');
 const ASSET_PATH = path.join(REPO_ROOT, 'public/models/props/eastbrook_noticeboard.glb');
-const ASSET_BYTES = 58_024;
-const ASSET_SHA256 = '9972881bd536754290f0541d2381928fae65643d53f54bc2cd60b43f193c6153';
+const ASSET_BYTES = 61_568;
+const ASSET_SHA256 = '86aa7cc0d82dcbe26e5cb3783849ad064711dba48635c63e813439c28641b57b';
 const SOURCE_FINGERPRINT = '4da7386767712ba3cfa7aa703d1ec55781f3dc93253d04a7d11cd4d8f945dcc3';
 let restoreGfx: (() => void) | null = null;
 
@@ -220,7 +220,9 @@ describe('Eastbrook noticeboard shipping asset', () => {
       if (!position) throw new Error('the notice board lost its positions');
       triangles += (primitive.getIndices()?.getCount() ?? position.getCount()) / 3;
     }
-    expect(triangles).toBe(566);
+    // 566 as built, the rest are the backs scripts/assets/seal/seal_backs.mjs gives the
+    // faces that can be seen from behind (a roof's underside, an open eave)
+    expect(triangles).toBe(661);
 
     const materials = new Map(
       root.listMaterials().map((material) => [material.getName(), material] as const),

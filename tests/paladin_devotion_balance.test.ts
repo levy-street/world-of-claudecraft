@@ -67,11 +67,17 @@ const PRIORITY: Readonly<Record<PaladinSpec, readonly string[]>> = {
 // round them cleared: annexes, prop colliders and cleared ground are world-gen
 // inputs, scripts/assets/eastbrook_houses/): holy 43 to 41.25, protection 41.7
 // to 38.65; retribution unmoved.
+// The trees' collision circles becoming each species' real trunk width
+// (sim/tree_species.ts: a great oak or a colossus is several yards across, where
+// every tree was one narrow post) and the six trees cleared by name for it
+// (sim/decoration_exclusions.ts) fork it once more: world mobs are pushed out of
+// wider trunks and wander round them. Retribution 52.45 to 49.9; holy and
+// protection unmoved.
 // The wide 35-65s design band still holds.
 const EXPECTED_SECONDS: Readonly<Record<PaladinSpec, number>> = {
   holy: 41.25,
   protection: 38.65,
-  retribution: 52.45,
+  retribution: 49.9,
 };
 
 function addDummy(sim: Sim): Entity {

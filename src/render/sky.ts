@@ -768,6 +768,12 @@ export interface SkyView {
   setCycle(sunDir: THREE.Vector3, duskWarm: number, nightDesat: number): void;
   /** current scene fog color: drives the dome's horizon fog band */
   setFog(color: THREE.Color): void;
+  /** how far the zone's air closes the sky, 0..1 (zone_air_core.ts
+   *  ZoneAir.sky): 0 is the open dome over the low horizon band, toward 1 the
+   *  band climbs the dome and the zenith takes the haze colour too */
+  setAirClose(close: number): void;
+  /** The moon for the haze glow: its direction and how far it is up (0..1). */
+  setMoonGlow(dir: THREE.Vector3, amount: number): void;
   /** set the star-field strength (0 day, 1 deep night) and the current time in
    *  seconds (for star twinkle). The sun/moon discs are sprites, not dome-drawn. */
   setStars(starAmt: number, time: number): void;
@@ -836,6 +842,8 @@ const skyFrag = (zoneHaze: boolean, paletteSky = false): string => /* glsl */ `$
   uniform float uDuskWarm;  // dawn/dusk horizon-glow strength (0 = none)
   uniform float uNightDesat; // how far the sky greys out toward night
   uniform vec3 uFog; // current scene fog color (biome + day/night graded)
+  uniform float uAirClose; // 0..1: how far the sky belongs to the zone's air
+  uniform vec4 uMoonGlow;  // xyz: moon direction, w: how far it is up (0..1)
   uniform float uLiftA; // 1 = mask the HDRI's photographed horizon hills
   uniform float uLiftB;
   varying vec3 vDir;
@@ -990,7 +998,48 @@ ${paletteSky ? PALETTE_SKY_GLSL : ''}    // Cycle sky grading, between the biome
     // shows them as flat cutouts against a brighter horizon. Solid to ~6
     // degrees, then fade to clear sky by ~21 degrees for the taller stuff
     // (a neighbor realm's coast trees seen across a strait).
-    c = mix(uFog, c, smoothstep(0.1, 0.36, dir.y));
+    //
+    // uAirClose (the zone's air, zone_air_core.ts ZoneAir.sky) is how far the
+    // sky belongs to that air, and it must never hide the day/night cycle: the
+    // day blue, the sunset, the stars and the moon are the clock. So the haze
+    // is a BAND, not a lid. Thick air lifts the band (to about 37 degrees at
+    // full strength: fully fogged trees and ridges stand that high in a realm
+    // that closes inside 200 yards), and above it the dome keeps its own light
+    // and takes only the haze's HUE (a multiply by the fog colour at unit
+    // luminance), so a grey-green wood sits under a grey-green sky that still
+    // shows every star. At 0 both lines are exactly the old band.
+    {
+      float airLum = max(dot(uFog, vec3(0.2126, 0.7152, 0.0722)), 0.04);
+      c = mix(c, c * min(uFog / airLum, vec3(1.3)), uAirClose * 0.6);
+    }
+    c = mix(uFog, c, smoothstep(mix(0.1, 0.16, uAirClose), mix(0.36, 0.6, uAirClose), dir.y));
+    // Haze glow, the cycle seen IN the air: the haze between the eye and the
+    // sun lights up, so the sunward sky is a warm bloom that trees and ridges
+    // stand against as silhouettes, it sinks to the horizon with the sun (a
+    // sunset burns through the band the dusk glow above is hidden behind),
+    // and after dark the moon wears a soft cool halo in the same air. A wide
+    // lobe lifts the whole sunward half and a tight one blooms round the
+    // disc, both stronger where the air is thicker. Mixes toward capped
+    // targets, not adds, for the dusk glow's reason: none can itself clip.
+    {
+      float night = clamp(uNightDesat / 0.75, 0.0, 1.0);
+      float air = 0.35 + 0.65 * uAirClose;
+      // (the tight lobes are multiplied out, power 24 and power 20: no pow(), so a
+      // dot product a hair past its range can never reach an undefined base)
+      float sunDot = max(dot(dir, normalize(uSunDirLive)), 0.0);
+      float sun8 = sunDot * sunDot;
+      sun8 *= sun8;
+      sun8 *= sun8;
+      float sunLobe = 0.45 * sunDot * sunDot * sunDot + 0.55 * sun8 * sun8 * sun8;
+      vec3 sunCol = min(mix(uFog, vec3(1.0, 0.93, 0.78), 0.6) * 1.12, vec3(0.96));
+      c = mix(c, sunCol, sunLobe * air * (1.0 - night));
+      float moon4 = max(dot(dir, uMoonGlow.xyz), 0.0);
+      moon4 *= moon4;
+      moon4 *= moon4;
+      float moon16 = moon4 * moon4;
+      float moonLobe = moon16 * moon16 * moon4 * uMoonGlow.w * night;
+      c = mix(c, mix(uFog, vec3(0.74, 0.82, 1.0), 0.35), moonLobe * air * 0.5);
+    }
 ${
   zoneHaze
     ? `    // Distant-zone air on the dome (biome_haze_field.ts): the sky just
@@ -1001,12 +1050,15 @@ ${
     // AFTER the fog band above (inside it the band's own ramp multiplied the
     // tint to nothing), with a window that is ZERO at the true rim: on the
     // vista tiers fog saturates only at the extreme rim, and geometry there
-    // lands at exactly the fog colour, so the dome must too.
+    // lands at exactly the fog colour, so the dome must too. And it shows
+    // only as far as the zone's own air is OPEN (1 - uAirClose): under the
+    // layered haze (zone_air_core.ts) a closed zone's sky is its haze, and a
+    // neighbour's lavender over Wraithwood's grey stood as an off-colour patch.
     {
       vec2 wocSkyXZ = uHazeCam + normalize(dir.xz + vec2(1e-5, 0.0)) * ${HAZE_SKY_SAMPLE_DIST.toFixed(1)};
       vec4 wocSkyHaze = texture2D(uHazeField, (wocSkyXZ - uHazeRect.xy) * uHazeRect.zw);
       float wocSkyBand = smoothstep(0.02, 0.1, dir.y) * (1.0 - smoothstep(0.16, 0.38, dir.y));
-      c = mix(c, wocSkyHaze.rgb * uHazeGrade, ${HAZE_SKY_TINT_MAX.toFixed(6)} * wocSkyHaze.a * wocSkyBand);
+      c = mix(c, wocSkyHaze.rgb * uHazeGrade, ${HAZE_SKY_TINT_MAX.toFixed(6)} * wocSkyHaze.a * wocSkyBand * (1.0 - uAirClose));
     }
 `
     : ''
@@ -1115,6 +1167,8 @@ interface BasicSkyUniforms {
   uStarAmt: { value: number };
   uTime: { value: number };
   uFog: { value: THREE.Color };
+  uAirClose: { value: number };
+  uMoonGlow: { value: THREE.Vector4 };
 }
 
 function deferBasicSkyFragments(
@@ -1151,6 +1205,8 @@ uniform float uNightDesat;
 uniform float uStarAmt;
 uniform float uTime;
 uniform vec3 uFog;
+uniform float uAirClose;
+uniform vec4 uMoonGlow;
 varying vec3 vWocSkyDir;
 vec3 wocSampleLowSky(sampler2D skyMap, vec3 dir, float uOff, vec3 tune) {
   vec2 uv = vec2(
@@ -1211,12 +1267,32 @@ if (uStarAmt > 0.001) {
     }
   }
 }
-wocC = mix(uFog, wocC, smoothstep(0.1, 0.36, wocDir.y));
+{
+  // the zone air band, hue grade and haze glow: the HDRI dome's lines
+  float airLum = max(dot(uFog, vec3(0.2126, 0.7152, 0.0722)), 0.04);
+  wocC = mix(wocC, wocC * min(uFog / airLum, vec3(1.3)), uAirClose * 0.6);
+  wocC = mix(uFog, wocC, smoothstep(mix(0.1, 0.16, uAirClose), mix(0.36, 0.6, uAirClose), wocDir.y));
+  float night = clamp(uNightDesat / 0.75, 0.0, 1.0);
+  float air = 0.35 + 0.65 * uAirClose;
+  float sunDot = max(dot(wocDir, normalize(uSunDirLive)), 0.0);
+  float sun8 = sunDot * sunDot;
+  sun8 *= sun8;
+  sun8 *= sun8;
+  float sunLobe = 0.45 * sunDot * sunDot * sunDot + 0.55 * sun8 * sun8 * sun8;
+  vec3 sunCol = min(mix(uFog, vec3(1.0, 0.93, 0.78), 0.6) * 1.12, vec3(0.96));
+  wocC = mix(wocC, sunCol, sunLobe * air * (1.0 - night));
+  float moon4 = max(dot(wocDir, uMoonGlow.xyz), 0.0);
+  moon4 *= moon4;
+  moon4 *= moon4;
+  float moon16 = moon4 * moon4;
+  float moonLobe = moon16 * moon16 * moon4 * uMoonGlow.w * night;
+  wocC = mix(wocC, mix(uFog, vec3(0.74, 0.82, 1.0), 0.35), moonLobe * air * 0.5);
+}
 gl_FragColor.rgb = wocC;
 #include <tonemapping_fragment>`,
       );
   };
-  material.customProgramCacheKey = () => 'woc-sky-far-depth-v3';
+  material.customProgramCacheKey = () => 'woc-sky-far-depth-v6';
 }
 
 export function buildSky(
@@ -1255,6 +1331,8 @@ export function buildSky(
       uStarAmt: { value: 0 },
       uTime: { value: 0 },
       uFog: { value: new THREE.Color(0x9ec8ea) },
+      uAirClose: { value: 0 },
+      uMoonGlow: { value: new THREE.Vector4(0, -1, 0, 0) },
     };
     const ensureLowSkyUrl = (url: string): void => {
       if (lowUrlTextures.has(url) || lowUrlPending.has(url) || disposed) return;
@@ -1368,6 +1446,12 @@ export function buildSky(
       setFog: (c) => {
         basicUniforms.uFog.value.copy(c);
       },
+      setAirClose: (close) => {
+        basicUniforms.uAirClose.value = close;
+      },
+      setMoonGlow: (dir, amount) => {
+        basicUniforms.uMoonGlow.value.set(dir.x, dir.y, dir.z, amount);
+      },
       setStars: (amt, time) => {
         basicUniforms.uStarAmt.value = amt;
         basicUniforms.uTime.value = time;
@@ -1422,6 +1506,8 @@ export function buildSky(
     uDuskWarm: { value: 0 },
     uNightDesat: { value: 0 },
     uFog: { value: new THREE.Color(0x7095bd) },
+    uAirClose: { value: 0 },
+    uMoonGlow: { value: new THREE.Vector4(0, -1, 0, 0) },
     uLiftA: { value: BIOME_HORIZON_LIFT[start.from] },
     uLiftB: { value: BIOME_HORIZON_LIFT[start.to] },
   };
@@ -1495,6 +1581,12 @@ export function buildSky(
     },
     setFog(color: THREE.Color): void {
       uniforms.uFog.value.copy(color);
+    },
+    setAirClose(close: number): void {
+      uniforms.uAirClose.value = close;
+    },
+    setMoonGlow(dir: THREE.Vector3, amount: number): void {
+      uniforms.uMoonGlow.value.set(dir.x, dir.y, dir.z, amount);
     },
     setStars(starAmt: number, time: number): void {
       uniforms.uStarAmt.value = starAmt;

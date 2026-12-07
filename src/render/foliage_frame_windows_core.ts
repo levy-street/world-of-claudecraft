@@ -19,6 +19,13 @@ import {
   type LodDists,
   treeDetailDistance,
 } from './foliage_lod';
+import {
+  DRESSING_RANGE_FLOOR,
+  DRESSING_RANGE_SHARE,
+  ROCK_RANGE_FLOOR,
+  ROCK_RANGE_SHARE,
+  sizeClassReach,
+} from './size_range_core';
 
 export interface FoliageFrameInput {
   /** the adaptive budget's foliage lever, [0, 1] */
@@ -92,8 +99,20 @@ export function resolveFoliageFrameWindows(
     : treeDetailDistance(dists.treeDetailFar, atmosFogNear, atmosFogFar, distanceScale, fogLimit);
   // Real geometry never outlives the foliage cull (the model-quality trim
   // exists to shed triangles); only the SPRITES run past it to the wall.
-  const rockSwap = Math.min(dists.rockFar * distanceScale, fogLimit);
-  const dressSwap = Math.min(dists.dressFar * distanceScale, fogLimit);
+  // Small things end before big ones (size_range_core.ts): while sprites are
+  // live a rock and a bush each spend only their share of the range and hand
+  // over to their sprite there. Keyed on spritesOn and not on the build
+  // policy, so the lean arm and a failed bake, which have nothing behind the
+  // real model, keep the whole range. The authored caps still bind first
+  // wherever they are the nearer line.
+  const rockSwap = Math.min(
+    dists.rockFar * distanceScale,
+    sizeClassReach(fogLimit, ROCK_RANGE_SHARE, spritesOn, ROCK_RANGE_FLOOR),
+  );
+  const dressSwap = Math.min(
+    dists.dressFar * distanceScale,
+    sizeClassReach(fogLimit, DRESSING_RANGE_SHARE, spritesOn, DRESSING_RANGE_FLOOR),
+  );
   // Real buildings die with the detail horizon (props band culls), so
   // their sprites step in a little inside it: the overlap band hides
   // behind the real building it pictures.

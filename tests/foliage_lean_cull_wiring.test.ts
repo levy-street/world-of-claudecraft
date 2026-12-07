@@ -27,7 +27,10 @@ describe('foliage lean near-edge cull renderer wiring', () => {
   });
 
   it('gives the rock material the rock collapse window on BOTH arms', () => {
-    expect(foliageSource).toContain("applyInstanceCollapse(rockMat, 'rock');");
+    // the third argument is the Low dissolve (distance_fade_core.ts), not a window
+    expect(foliageSource).toContain(
+      "applyInstanceCollapse(rockMat, 'rock', lowSceneryDissolves());",
+    );
     expect(foliageSource).not.toContain("impostorsActive() ? 'rock' : 'plain'");
   });
 

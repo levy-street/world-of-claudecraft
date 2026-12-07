@@ -21,7 +21,12 @@ import type { ArmorySkinRow } from './woc_store_view';
 /** The subset of IWorld the two previews read. */
 export type StoreInspectWorld = Pick<
   IWorld,
-  'player' | 'accountCosmetics' | 'ownedMounts' | 'changeMountSkin' | 'changeWeaponSkin'
+  | 'player'
+  | 'equipment'
+  | 'accountCosmetics'
+  | 'ownedMounts'
+  | 'changeMountSkin'
+  | 'changeWeaponSkin'
 >;
 
 export function storePreviewAppearance(world: StoreInspectWorld): PreviewAppearance {
@@ -39,6 +44,11 @@ export function storePreviewAppearance(world: StoreInspectWorld): PreviewAppeara
       player.skinCatalog ?? 'class',
       player.offhandItemId ?? null,
     ),
+    // the player's own character: the stages draw their race, body type, head and size, in
+    // the armor they wear, with their helm choice (the sheet's own reads)
+    appearance: player.modularAppearance ?? null,
+    wornEquipment: world.equipment,
+    helmHidden: player.helmHidden,
   };
 }
 

@@ -26,7 +26,9 @@ import { BANYAN_SCALE_BASE, greatTreeScale } from './great_tree_look_core';
 import { activeWorldPromoted } from './promoted_scenery_gate';
 import { prepareSceneryGeometryLod } from './scenery_geometry_lod';
 import { buildStaticInstanceCells } from './static_instance_cells';
-import { applySurfaceDetail, GREAT_TREE_BARK_DETAIL, isBarkMaterialName } from './worn_stone';
+import { groundSlopeAt, trunkDip } from './tree_root_slope_core';
+import { standWocGreatTree } from './woc_great_trees';
+import { WOC_BROAD_LEAF } from './woc_trees_core';
 
 export interface JungleFeaturesView {
   group: THREE.Group;
@@ -91,16 +93,18 @@ export function bakePalmParts(scene: THREE.Group): PalmPart[] {
   return parts;
 }
 
-// The banyans reuse the twisted-elder model the Hollow's centerpiece and the
-// Wraithwood's giants wear (already preloaded twice over, so free), regrown
-// lush and hung with vines.
-const GREAT_TREE_URL = '/models/foliage/twisted_1_lod.glb';
-let greatTreeScene: THREE.Group | null = null;
-registerDeferredPreload(() =>
-  loadGltf(GREAT_TREE_URL).then((gltf) => {
-    greatTreeScene = gltf.scene;
-  }),
-);
+/** How far under its record's height a palm is drawn on sloping sand, so its foot stays in
+ *  the ground on the downhill side instead of hanging over it (tree_root_slope_core.ts). */
+export function palmDip(palm: ReachPalm, seed: number): number {
+  const slope = groundSlopeAt(palm.x, palm.z, 0.9, (x, z) => terrainHeight(x, z, seed));
+  return trunkDip(slope, palm.r * 1.6);
+}
+
+// The banyans are the world's own jungle giant (woc_great_trees.ts: the kapok,
+// a tall column on buttress roots under a flat umbrella crown), hung with a
+// vine curtain. They were the twisted-elder model the Hollow's centerpiece and
+// the Wraithwood's giants still wear, tinted green: nine thousand triangles a
+// tree, and a temperate tree set down in a jungle.
 
 // The ground props: the maintainer's generated fallen-coconut clusters
 // (built by build_palmreach_props.mjs), plus the Willowfen's lily rafts and
@@ -274,7 +278,7 @@ export function buildJungleFeatures(seed: number): JungleFeaturesView {
         const mesh = new THREE.InstancedMesh(part.geometry, part.material, list.length);
         list.forEach((sp, i) => {
           q.setFromAxisAngle(up, sp.rot);
-          v.set(sp.x, sp.y, sp.z);
+          v.set(sp.x, sp.y - palmDip(sp, seed), sp.z);
           sc.set(sp.scale, sp.scale, sp.scale);
           mesh.setMatrixAt(i, m.compose(v, q, sc));
         });
@@ -354,20 +358,6 @@ export function buildJungleFeatures(seed: number): JungleFeaturesView {
 
   // --- the banyans: the twisted elder regrown lush, hung with vines ---
   {
-    const lushened = new Map<string, THREE.Material>();
-    const lushen = (source: THREE.Material): THREE.Material => {
-      let m2 = lushened.get(source.uuid);
-      if (!m2) {
-        m2 = source.clone();
-        const c = (m2 as THREE.MeshStandardMaterial).color;
-        if (c) c.multiply(new THREE.Color(0.75, 1.05, 0.7));
-        // giant banyan trunks take the coarse landmark bark grain
-        if (isBarkMaterialName(source.name))
-          applySurfaceDetail(m2 as THREE.MeshStandardMaterial, 'bark', GREAT_TREE_BARK_DETAIL);
-        lushened.set(source.uuid, m2);
-      }
-      return m2;
-    };
     const vineGeo = new THREE.CylinderGeometry(0.05, 0.028, 1, 3);
     vineGeo.translate(0, -0.5, 0); // hangs from its anchor
     const vineMats = [mat(0x4a8c46, 0.9), mat(0x6aa858, 0.9)]; // two-tone curtain
@@ -379,65 +369,66 @@ export function buildJungleFeatures(seed: number): JungleFeaturesView {
     // dressing with no placement of their own, and a banyan without them reads
     // as a plain elder set down on the sand.
     const trunksArePlacements = activeWorldPromoted('greatTrees');
-    if (greatTreeScene) {
-      for (const t of trees) {
-        const y = terrainHeight(t.x, t.z, seed);
-        if (y < WATER_LEVEL) continue;
-        const scale = greatTreeScale(t.r, hash2(t.x, t.z, seed + 5201), BANYAN_SCALE_BASE);
-        let banyan: THREE.Group | null = null;
-        if (!trunksArePlacements) {
+    for (const t of trees) {
+      const y = terrainHeight(t.x, t.z, seed);
+      if (y < WATER_LEVEL) continue;
+      const scale = greatTreeScale(t.r, hash2(t.x, t.z, seed + 5201), BANYAN_SCALE_BASE);
+      let banyan: THREE.Group | null = null;
+      if (!trunksArePlacements) {
+        const tree = standWocGreatTree(
+          'kapok',
+          WOC_BROAD_LEAF.jungle,
+          t.x,
+          y,
+          t.z,
+          scale,
+          hash2(t.z, t.x, seed + 5211) * Math.PI * 2,
+          undefined,
+          undefined,
+          (x, z) => terrainHeight(x, z, seed),
+        );
+        if (tree) {
           banyan = new THREE.Group();
-          const tree = greatTreeScene.clone(true);
-          tree.position.set(t.x, y - 0.2, t.z);
-          tree.scale.setScalar(scale);
-          tree.rotation.y = hash2(t.z, t.x, seed + 5211) * Math.PI * 2;
-          tree.traverse((obj) => {
-            const mesh = obj as THREE.Mesh;
-            if (mesh.isMesh) {
-              mesh.castShadow = true;
-              mesh.receiveShadow = true;
-              mesh.material = Array.isArray(mesh.material)
-                ? mesh.material.map(lushen)
-                : lushen(mesh.material);
-            }
-          });
+          banyan.name = 'banyan';
           banyan.add(tree);
           group.add(banyan);
         }
-        // the buttress roots: tapered flares leaning into the trunk base,
-        // so the giant reads rooted instead of set down
-        const treeRootParts: THREE.BufferGeometry[] = [];
-        const roots = 5 + Math.floor(hash2(t.z, t.x, seed + 5271) * 3);
-        for (let k = 0; k < roots; k++) {
-          const ang = (k / roots) * Math.PI * 2 + hash2(k, t.z, seed + 5281) * 0.8;
-          const len = t.r * (1.1 + hash2(t.x, k, seed + 5291) * 0.7);
-          const rh = scale * (0.32 + hash2(k, t.x + k, seed + 5292) * 0.2);
-          const g = new THREE.CylinderGeometry(0.14 * scale, 0.34 * scale, rh, 5);
-          g.translate(0, rh / 2, 0);
-          g.rotateX(0.5); // lean the flare outward, foot away from the trunk
-          g.rotateY(ang);
-          g.translate(t.x + Math.sin(ang) * len, y - 0.3, t.z + Math.cos(ang) * len);
-          treeRootParts.push(g.toNonIndexed());
-        }
-        if (treeRootParts.length > 0) (banyan ?? group).add(mergeBoxes(treeRootParts, barkMat));
-        // the vine curtain: strands hung in a ring under the crown, plus an
-        // inner ring so the canopy reads properly overgrown
-        const crownR = scale * 1.6;
-        const crownY = y + scale * 2.6;
-        const strands = 16 + Math.floor(hash2(t.x, t.z, seed + 5221) * 8);
-        for (let k = 0; k < strands; k++) {
-          const ang = (k / strands) * Math.PI * 2 + hash2(k, t.x, seed + 5231);
-          const inner = k % 3 === 2;
-          const rad = crownR * ((inner ? 0.25 : 0.5) + hash2(k, t.z, seed + 5241) * 0.5);
-          const len = 4 + hash2(t.x + k, t.z - k, seed + 5251) * 7;
-          vineSpots[k % 2].push({
-            x: t.x + Math.sin(ang) * rad,
-            z: t.z + Math.cos(ang) * rad,
-            y: crownY + hash2(k, k + 1, seed + 5261) * scale * 0.8,
-            s: len,
-            rot: 0,
-          });
-        }
+      }
+      // A placed giant is the kit's elder, which has no buttresses of its
+      // own: tapered flares lean into its base so it reads rooted. The kapok
+      // grows its own.
+      const treeRootParts: THREE.BufferGeometry[] = [];
+      const roots = trunksArePlacements ? 5 + Math.floor(hash2(t.z, t.x, seed + 5271) * 3) : 0;
+      for (let k = 0; k < roots; k++) {
+        const ang = (k / roots) * Math.PI * 2 + hash2(k, t.z, seed + 5281) * 0.8;
+        const len = t.r * (1.1 + hash2(t.x, k, seed + 5291) * 0.7);
+        const rh = scale * (0.32 + hash2(k, t.x + k, seed + 5292) * 0.2);
+        const g = new THREE.CylinderGeometry(0.14 * scale, 0.34 * scale, rh, 5);
+        g.translate(0, rh / 2, 0);
+        g.rotateX(0.5); // lean the flare outward, foot away from the trunk
+        g.rotateY(ang);
+        g.translate(t.x + Math.sin(ang) * len, y - 0.3, t.z + Math.cos(ang) * len);
+        treeRootParts.push(g.toNonIndexed());
+      }
+      if (treeRootParts.length > 0) (banyan ?? group).add(mergeBoxes(treeRootParts, barkMat));
+      // the vine curtain: strands hung in a ring under the crown, plus an
+      // inner ring so the canopy reads properly overgrown
+      // (the kapok's crown stands far higher and wider than the kit elder's)
+      const crownR = scale * (trunksArePlacements ? 1.6 : 3.6);
+      const crownY = y + scale * (trunksArePlacements ? 2.6 : 10.2);
+      const strands = 16 + Math.floor(hash2(t.x, t.z, seed + 5221) * 8);
+      for (let k = 0; k < strands; k++) {
+        const ang = (k / strands) * Math.PI * 2 + hash2(k, t.x, seed + 5231);
+        const inner = k % 3 === 2;
+        const rad = crownR * ((inner ? 0.25 : 0.5) + hash2(k, t.z, seed + 5241) * 0.5);
+        const len = 4 + hash2(t.x + k, t.z - k, seed + 5251) * 7;
+        vineSpots[k % 2].push({
+          x: t.x + Math.sin(ang) * rad,
+          z: t.z + Math.cos(ang) * rad,
+          y: crownY + hash2(k, k + 1, seed + 5261) * scale * 0.8,
+          s: len,
+          rot: 0,
+        });
       }
     }
     // vines scale on Y only: compose with a per-instance non-uniform scale

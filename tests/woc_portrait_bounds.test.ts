@@ -1,7 +1,11 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { WocCharacterManifest } from '../src/render/characters/woc_character_manifest';
-import { WOC_HEAD_TYPES } from '../src/render/characters/woc_head_catalog';
+import {
+  WOC_HEAD_TYPES,
+  WOC_RACE_EARS_FOLDED_MORPH,
+  WOC_RACE_NECK_TUCKED_MORPH,
+} from '../src/render/characters/woc_head_catalog';
 import { WOC_HEAD_WRAPPER } from '../src/render/characters/woc_head_packs';
 import {
   measureWocPortraitBounds,
@@ -206,5 +210,86 @@ describe('WOC portrait head uncover', () => {
     uncoverWocPortraitHead(root, manifest, null);
     expect(helm.visible).toBe(false);
     expect(hair.visible).toBe(false);
+  });
+
+  it('stands a race face back up: ears unfolded, neck as sculpted, its ear shape whole', () => {
+    // a gnome man's sculpted face under the kit's hood, as the dressing leaves it: its ears
+    // folded and its neck tucked, its picked ear shape resting, its picked nose kept
+    const root = new THREE.Group();
+    const bone = new THREE.Bone();
+    bone.name = 'head';
+    root.add(bone);
+    const wrapper = new THREE.Group();
+    wrapper.userData[WOC_HEAD_WRAPPER] = 'na';
+    bone.add(wrapper);
+    const face = piece('WocHead_NA_base', 0, 0, 0.6);
+    face.morphTargetDictionary = {
+      [WOC_RACE_EARS_FOLDED_MORPH]: 0,
+      [WOC_RACE_NECK_TUCKED_MORPH]: 1,
+      WR_Ears_large: 2,
+      WR_Ears_pointed: 3,
+      WR_Nose_broad: 4,
+    };
+    face.morphTargetInfluences = [1, 1, 0, 0, 1];
+    // its shapes as the build ships them (relative): the larger ear 2 cm across, the rest none
+    const count = face.geometry.getAttribute('position').count;
+    face.geometry.morphAttributes.position = [0, 1, 2, 3, 4].map((k) => {
+      const move = new Float32Array(count * 3);
+      if (k === 2) for (let i = 0; i < count; i++) move[i * 3] = 0.02;
+      return new THREE.Float32BufferAttribute(move, 3);
+    });
+    face.geometry.morphTargetsRelative = true;
+    wrapper.add(face);
+    // a lobe ring, stood by the sculpt's own ear while the hood rested the picked ear shape
+    const ring = piece('WocHead_A_piercing_lobe_l', 0.1, 0.05, 0.07);
+    ring.visible = false;
+    wrapper.add(ring);
+    const settled = ring.position.clone();
+    const helm = new THREE.Group();
+    helm.name = 'Helm';
+    root.add(helm);
+    const look = {
+      ...WOC_HEAD_TYPES.na.defaults,
+      ears: 'large',
+      nose: 'broad',
+      piercing: 'lobes',
+    };
+    uncoverWocPortraitHead(root, manifest, look, 'na');
+    expect(helm.visible).toBe(false);
+    expect(face.visible).toBe(true);
+    expect(face.morphTargetInfluences).toEqual([0, 0, 1, 0, 1]);
+    // the ring shows again, on the larger ear
+    expect(ring.visible).toBe(true);
+    expect(ring.position.x - settled.x).toBeCloseTo(0.02, 6);
+  });
+
+  it('gives the goblin man his own jaw back: the hood held it to the human chin', () => {
+    const root = new THREE.Group();
+    const bone = new THREE.Bone();
+    bone.name = 'head';
+    root.add(bone);
+    const wrapper = new THREE.Group();
+    wrapper.userData[WOC_HEAD_WRAPPER] = 'ga';
+    bone.add(wrapper);
+    const face = piece('WocHead_GA_base', 0, 0, 0.6);
+    face.morphTargetDictionary = { [WOC_RACE_EARS_FOLDED_MORPH]: 0, FS_Chin_Softness: 1 };
+    // as the dressing left it under the hood: ears folded, the jaw at the hood's floor
+    face.morphTargetInfluences = [1, 0.65];
+    wrapper.add(face);
+    const helm = new THREE.Group();
+    helm.name = 'Helm';
+    root.add(helm);
+    const look = WOC_HEAD_TYPES.ga.defaults;
+    // the player left his chin at the sculpt's own: it comes back
+    uncoverWocPortraitHead(root, manifest, look, 'ga', { FS_Chin_Softness: 0 });
+    expect(face.morphTargetInfluences).toEqual([0, 0]);
+    // a player's own narrower chin comes back as theirs
+    face.morphTargetInfluences = [1, 0.9];
+    uncoverWocPortraitHead(root, manifest, look, 'ga', { FS_Chin_Softness: 0.9 });
+    expect(face.morphTargetInfluences).toEqual([0, 0.9]);
+    // with no record of the player's own, the slider is left as drawn
+    face.morphTargetInfluences = [1, 0.65];
+    uncoverWocPortraitHead(root, manifest, look, 'ga');
+    expect(face.morphTargetInfluences).toEqual([0, 0.65]);
   });
 });

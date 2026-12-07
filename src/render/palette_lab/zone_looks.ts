@@ -17,6 +17,9 @@
 // yellow-green in the light and teal-green in the shade, and a grade that
 // lifts the blacks a touch toward the shadow tint instead of crushing them.
 
+import { ZONES } from '../../sim/data';
+import { BIOME_PALETTE } from '../terrain_palette';
+import { storybookGrassForBiome } from './storybook_grass_core';
 import type { LookPatch, LookRender } from './zone_look_core';
 
 // Recurring water sets.
@@ -120,6 +123,11 @@ const ISLAND_SKY = {
   cloudKeep: 1,
   intensity: 1.32,
 };
+// The same blue with the sky left almost as its own picture: only a light wash of the
+// gradient, so the realm's real clouds keep their white tops and grey bases and the blue
+// between them keeps its depth. Under the full wash the clouds flattened into the gradient
+// and a wide sky read as one pale sheet. The zones whose views are mostly sky wear this one.
+const OPEN_SKY = { ...ISLAND_SKY, amount: 0.15 };
 const PLAINS_DUSK_SKY = {
   zenith: 0x5aa2dc,
   horizon: 0xf6cf9e,
@@ -967,7 +975,7 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         hemiScale: 4.56,
         envScale: 1.8,
       },
-      sky: ISLAND_SKY,
+      sky: OPEN_SKY,
       water: LAGOON,
       grade: HIGH_KEY,
     },
@@ -1118,6 +1126,7 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         sand: 0xc8bea4,
       },
       ...PAINTED_DAY,
+      sky: OPEN_SKY,
       water: GLACIER,
       render: PAINTED_DAY_RENDER,
     },
@@ -1272,9 +1281,37 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         hemiScale: 4.56,
         envScale: 1.8,
       },
-      sky: ISLAND_SKY,
+      sky: OPEN_SKY,
       water: { deep: 0x165a86, shallow: 0x5ac0d0, sky: 0xd8eef8, scatter: 0x48aab8 },
       grade: HIGH_KEY,
+    },
+    {
+      // Chosen 2026-11-30 over Garden Noon, whose pale lime lawn was the palest ground on
+      // the map: this read clearly better on the same five views (and so did the deep
+      // lawn and its sky alone, Emerald Estate). It is Emerald Estate with the
+      // saturation, the contrast and the green push taken most of the way back out, and
+      // more sky fill so the shade stays readable.
+      id: 'emerald-lawn',
+      name: 'Emerald Lawn',
+      note: 'Deep garden green under a clear blue sky: rich, quiet colour, soft shade.',
+      ground: {
+        grass: 0x4a9a44,
+        grassDark: 0x24683a,
+        grassYellow: 0x86b450,
+        dirt: 0x8a7050,
+        sand: 0xd0c09a,
+      },
+      fog: { color: 0x9cc4dc, near: 175, far: 640 },
+      light: {
+        hemiSky: 0xbcd4ff,
+        hemiGround: 0x2e5e34,
+        sun: 0xfff0d0,
+        hemiScale: 3.2,
+        envScale: 1.4,
+      },
+      sky: { zenith: 0x2a6ccc, horizon: 0xc8def0, amount: 0.7, cloudKeep: 1 },
+      water: TEAL_LAKE,
+      grade: { ...STORYBOOK, greenHue: 6, greenSat: 1.06, contrast: 1.06, saturation: 1.08 },
     },
   ],
   palmreach: [
@@ -1618,7 +1655,8 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         envScale: 1.3,
       },
       godRays: 0.3,
-      sky: { zenith: 0x7a74c0, horizon: 0xe2dcf2, amount: 0.86, cloudKeep: 0.9 },
+      // (a light wash only: the violet holds overhead while the clouds stay clouds)
+      sky: { zenith: 0x7a74c0, horizon: 0xe2dcf2, amount: 0.15, cloudKeep: 1 },
       water: VIOLET_POOL,
       grade: {
         ...HIGH_KEY,
@@ -1842,6 +1880,14 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
   ],
   wraithwood: [
     {
+      // The stock look with the storybook meadow's blades, in this zone's own
+      // grass colours (the grass block is added to every look below; this one
+      // skips the render family, see STOCK_WITH_GRASS_ID).
+      id: 'storybook-grass',
+      name: 'Storybook Grass',
+      note: "The stock look, with the storybook meadow blades in this zone's own colours.",
+    },
+    {
       id: 'grave-mist',
       name: 'Grave Mist',
       note: 'Cold grey-teal fog through dead trunks; lifted, eerie, readable.',
@@ -2036,6 +2082,7 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         sand: 0x9a9482,
       },
       ...PAINTED_DAY,
+      sky: OPEN_SKY,
       render: PAINTED_DAY_RENDER,
     },
   ],
@@ -2179,7 +2226,8 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         envScale: 1.3,
       },
       godRays: 0.3,
-      sky: { zenith: 0x7a74c0, horizon: 0xe2dcf2, amount: 0.86, cloudKeep: 0.9 },
+      // (a light wash only: the violet holds overhead while the clouds stay clouds)
+      sky: { zenith: 0x7a74c0, horizon: 0xe2dcf2, amount: 0.15, cloudKeep: 1 },
       water: VIOLET_POOL,
       grade: {
         ...HIGH_KEY,
@@ -2516,7 +2564,7 @@ const CURATED: Readonly<Record<string, readonly LookPatch[]>> = {
         envScale: 1.8,
       },
       godRays: 0.9,
-      sky: ISLAND_SKY,
+      sky: OPEN_SKY,
       water: COBALT,
       grade: { ...HIGH_KEY, saturation: 1.12, greenHue: -30, greenSat: 1.25, greenVal: 1.1 },
     },
@@ -2586,6 +2634,22 @@ export function renderFamily(zoneId: string, lookId: string): 'day' | 'golden' |
   return 'day';
 }
 
+// Every zone grows the storybook meadow's blades in its own colours
+// (storybook_grass_core.ts), from the look's ground or the stock palette.
+function storybookGrassForLook(zoneId: string, look: LookPatch): Partial<LookRender> {
+  const biome = ZONES.find((z) => z.id === zoneId)?.biome;
+  if (!biome) return {};
+  const stock = BIOME_PALETTE[biome];
+  return storybookGrassForBiome(
+    biome,
+    look.ground?.grass ?? stock.grass,
+    look.ground?.grassDark ?? stock.grassDark,
+  );
+}
+
+/** A look that is the stock look plus the storybook grass, and nothing else. */
+export const STOCK_WITH_GRASS_ID = 'storybook-grass';
+
 const FAMILY_RENDER = { day: DAY_RENDER, golden: GOLDEN_RENDER, moody: MOODY_RENDER } as const;
 
 export const ZONE_LOOKS: Readonly<Record<string, readonly LookPatch[]>> = Object.fromEntries(
@@ -2593,7 +2657,12 @@ export const ZONE_LOOKS: Readonly<Record<string, readonly LookPatch[]>> = Object
     zoneId,
     looks.map((look) => ({
       ...look,
-      render: { ...FAMILY_RENDER[renderFamily(zoneId, look.id)], ...look.render },
+      render: {
+        // the stock-plus-grass look skips the family block: stock render, new blades
+        ...(look.id === STOCK_WITH_GRASS_ID ? {} : FAMILY_RENDER[renderFamily(zoneId, look.id)]),
+        ...storybookGrassForLook(zoneId, look),
+        ...look.render,
+      },
     })),
   ]),
 );

@@ -39,6 +39,19 @@ import { refreshBiomeHazeField } from '../biome_haze_field';
 import { type BiomeHazePreset, hazeLightLevel } from '../biome_haze_field_core';
 import { recolorLiveBladeGrassView } from '../blade_grass';
 import { recolorLiveBladeGrassBandView } from '../blade_grass_band';
+import {
+  hexToLinear,
+  setBladeBaseZoneShade,
+  setBladeCloudZone,
+  setBladeCombZone,
+  setBladeExtraZone,
+  setBladeNearZoneShade,
+  setBladePaintZone,
+  setBladeRampZone,
+  setBladeSizeZone,
+  setBladeWidthZoneScale,
+  setCarpetGroundZone,
+} from '../blade_width_zone_core';
 import { celShadingSettings } from '../cel_shading';
 import {
   currentDayNightPhase,
@@ -57,6 +70,7 @@ import { BIOME_FOG, BIOME_GOD_RAYS, BIOME_LIGHT } from '../outdoor_biome_presets
 import { BLOOM_STRENGTH, BLOOM_THRESHOLD } from '../post';
 import { setWaterPalette, stockWaterPalette } from '../water';
 import { precipForBiome } from '../weather_field_core';
+import { type AtmospherePreset, ZONE_AIR, type ZoneAir, zoneAirFog } from '../zone_air_core';
 import { livePaletteAoPass, setLabRim } from './lab_lighting';
 import { livePaletteBloomPass } from './palette_bloom';
 import { paletteGradeUniforms } from './palette_grade';
@@ -82,6 +96,7 @@ import {
   resolveZoneLookId,
   rimColorLinear,
   STOCK_LOOK_ID,
+  sceneHexForDisplay,
   skyUniformValues,
   stockLookFor,
   ZONE_SUN,
@@ -117,6 +132,23 @@ const LIVE = {
   aoScale: 39,
   shadowStrength: 40,
   canopyLift: 41,
+  // the storybook meadow blades (blade_width_zone_core.ts): width, root and
+  // near shade, the ground under the carpet, comb (4), paint (2), size (2),
+  // extra blades and flowers (2), clump and widen (2), the colour ramp
+  // (shadow rgb, light rgb, strength, side light, cloud shadow), far, round, band
+  bladeWidth: 42,
+  bladeBase: 43,
+  bladeNear: 44,
+  carpetGround: 45,
+  comb: 46,
+  paint: 50,
+  bladeSize: 52,
+  bladeExtra: 54,
+  bladeClump: 56,
+  ramp: 58,
+  bladeFar: 67,
+  bladeRound: 68,
+  bandFade: 69,
 } as const;
 // Leaf and bush materials the canopy lift brightens (GLB material names), and
 // the far sprites that stand in for them, which must move together or the
@@ -193,6 +225,9 @@ export interface PaletteLabApi {
   /** Live-edit the current zone's chosen look for this session (console use):
    *  `__paletteLab.tweak({ light: { hemiScale: 3 }, grade: { lift: 0.05 } })`. */
   tweak(patch: Omit<LookPatch, 'id' | 'name' | 'note'>): boolean;
+  /** Live-edit one zone's air (view distance and haze tint, ZONE_AIR) for this
+   *  session: `__paletteLab.air('wraithwood', { far: 220 })`. Returns the row. */
+  air(zoneId: string, patch?: Partial<ZoneAir>): ZoneAir | null;
 }
 
 class PaletteLabRuntime implements PaletteLabApi {
@@ -219,6 +254,7 @@ class PaletteLabRuntime implements PaletteLabApi {
   private liveNow: number[] = [];
   private readonly targetCache = new WeakMap<ZoneLook, number[]>();
   private readonly celSaturation = celShadingSettings()?.saturation ?? 1;
+  private readonly airScratch: AtmospherePreset = { color: 0, near: 0, far: 0, sky: 0 };
   private exposureBase = Number.NaN;
   private exposureWritten = Number.NaN;
   private appliedGround = new Map<string, string>();
@@ -393,6 +429,17 @@ class PaletteLabRuntime implements PaletteLabApi {
     return true;
   }
 
+  air(zoneId: string, patch?: Partial<ZoneAir>): ZoneAir | null {
+    const row = ZONE_AIR[zoneId];
+    if (!row) return null;
+    if (patch) {
+      Object.assign(row, patch);
+      this.rowsDirty = true;
+      this.snapNext = true;
+    }
+    return { ...row };
+  }
+
   private pick(index: number): void {
     if (!this.zone) return;
     const look = this.looksFor(this.zone)[index];
@@ -505,6 +552,10 @@ class PaletteLabRuntime implements PaletteLabApi {
    */
   private writeRows(current: ZoneDef): void {
     const hazePresets = {} as Record<BiomeId, BiomeHazePreset>;
+    // Zone air belongs to the fogged arm, where fog is the view distance. On
+    // the opt-in vista arm scene fog is parked at the horizon and these rows
+    // only colour its haze band and the distant-zone haze field, both tuned
+    // for that arm: there every look keeps its own fog untouched.
     for (const biome of Object.keys(BIOME_FOG) as BiomeId[]) {
       const owner =
         current.biome === biome
@@ -515,9 +566,18 @@ class PaletteLabRuntime implements PaletteLabApi {
         ? this.shownLook(owner)
         : stockLookFor(biome, stockWaterPalette(), this.stockBloomLook(), this.celSaturation);
       const fog = BIOME_FOG[biome];
-      fog.color = fogSceneHex(look, this.celSaturation);
-      fog.near = look.fog.near;
-      fog.far = look.fog.far;
+      // The zone's own air over the look's fog (zone_air_core.ts): the
+      // look keeps its haze unless the zone tints it, and never sees farther
+      // than the zone does. An untinted stock look keeps its scene hex verbatim.
+      const air = owner ? ZONE_AIR[owner.id] : undefined;
+      const aired = zoneAirFog(look.fog, air, this.airScratch);
+      fog.color =
+        aired.color === look.fog.color
+          ? fogSceneHex(look, this.celSaturation)
+          : sceneHexForDisplay(aired.color, lookDisplayModel(look, this.celSaturation));
+      fog.near = aired.near;
+      fog.far = aired.far;
+      fog.sky = aired.sky ?? 0;
       const light = BIOME_LIGHT[biome];
       light.hemiSky = look.light.hemiSky;
       light.hemiGround = look.light.hemiGround;
@@ -567,6 +627,31 @@ class PaletteLabRuntime implements PaletteLabApi {
     const su = paletteSkyUniforms();
     su.uPalSkyZenith.value.fromArray(v, LIVE.zenith);
     su.uPalSkyHorizon.value.fromArray(v, LIVE.horizon);
+    setBladeWidthZoneScale(v[LIVE.bladeWidth]);
+    setBladeBaseZoneShade(v[LIVE.bladeBase]);
+    setBladeNearZoneShade(v[LIVE.bladeNear]);
+    setCarpetGroundZone(v[LIVE.carpetGround]);
+    setBladeCombZone(v[LIVE.comb], v[LIVE.comb + 1], v[LIVE.comb + 2], v[LIVE.comb + 3]);
+    setBladePaintZone(v[LIVE.paint], v[LIVE.paint + 1], v[LIVE.bladeClump]);
+    setBladeSizeZone(
+      v[LIVE.bladeSize],
+      v[LIVE.bladeSize + 1],
+      v[LIVE.bladeClump + 1],
+      v[LIVE.bladeFar],
+    );
+    setBladeRampZone(
+      [v[LIVE.ramp], v[LIVE.ramp + 1], v[LIVE.ramp + 2]],
+      [v[LIVE.ramp + 3], v[LIVE.ramp + 4], v[LIVE.ramp + 5]],
+      v[LIVE.ramp + 6],
+      v[LIVE.ramp + 7],
+    );
+    setBladeCloudZone(v[LIVE.ramp + 8]);
+    setBladeExtraZone(
+      v[LIVE.bladeExtra],
+      v[LIVE.bladeExtra + 1],
+      v[LIVE.bladeRound],
+      v[LIVE.bandFade],
+    );
 
     // Water is one shared material for every sheet, so it wears the look of
     // the zone the player is in (the water in view is almost always local).
@@ -696,6 +781,30 @@ class PaletteLabRuntime implements PaletteLabApi {
       look.render.aoScale,
       look.render.shadowStrength,
       look.render.canopyLift,
+      look.render.bladeWidth,
+      look.render.bladeBase,
+      look.render.bladeNear,
+      look.render.carpetGround,
+      look.render.combX,
+      look.render.combZ,
+      look.render.combLean,
+      look.render.combDroop,
+      look.render.paintPatch,
+      look.render.paintTip,
+      look.render.bladeHeight,
+      look.render.bladeSpread,
+      look.render.bladeExtra,
+      look.render.flowerShare,
+      look.render.bladeClump,
+      look.render.bladeWiden,
+      ...hexToLinear(look.render.rampShadow),
+      ...hexToLinear(look.render.rampLight),
+      look.render.rampStrength,
+      look.render.bladeSide,
+      look.render.cloudShadow,
+      look.render.bladeFar,
+      look.render.bladeRound,
+      look.render.bandFade,
     ];
     this.targetCache.set(look, flat);
     return flat;

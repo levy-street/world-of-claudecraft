@@ -17,6 +17,10 @@ export const GFX_OVERRIDE_VALUE_KINDS = {
   normalAnisotropy: 'number',
   terrainRelief: 'number',
   bladeCarpetRadius: 'number',
+  // Beside the carpet it scales, so a capture can hold the carpet radius and
+  // switch the tufts and the band alone. A level, 1 or 2, not a free number
+  // (GFX_OVERRIDE_LEVELS below).
+  meadowDetail: 'number',
   cliffScree: 'boolean',
   cityClutter: 'boolean',
   // Paired with its flag for the same reason canopyDetailTaps is: city_clutter
@@ -56,6 +60,15 @@ export type GfxOverridePatch = Partial<{
   [K in GfxOverrideKey]: GfxOverrideSettings[K];
 }>;
 
+// Numeric keys whose setting is one of a short list of levels rather than a
+// free number. Their readers look a table up by the value (blade_grass.ts
+// picks a tuft shape by meadowDetail), so a value off the list would not
+// render differently, it would throw. It is ignored instead, the way a boolean
+// ignores anything but 0 or 1.
+const GFX_OVERRIDE_LEVELS: Partial<Record<GfxOverrideKey, readonly number[]>> = {
+  meadowDetail: [1, 2],
+};
+
 export function parseGfxOverride(raw: string | null | undefined): GfxOverridePatch {
   const patch: GfxOverridePatch = {};
   if (!raw) return patch;
@@ -80,7 +93,8 @@ export function parseGfxOverride(raw: string | null | undefined): GfxOverridePat
 
     if (rawValue === '') continue;
     const value = Number(rawValue);
-    if (Number.isFinite(value)) {
+    const levels = GFX_OVERRIDE_LEVELS[overrideKey];
+    if (Number.isFinite(value) && (!levels || levels.includes(value))) {
       (patch as Record<GfxOverrideKey, boolean | number>)[overrideKey] = value;
     }
   }

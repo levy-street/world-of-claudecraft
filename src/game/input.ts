@@ -8,7 +8,7 @@ import { sanitizeMoveFacing, sanitizeMoveInput } from '../sim/move_input';
 import type { MoveInput } from '../sim/types';
 import { focusTargetAction } from '../ui/focus_targets_core';
 import { detectBrowserEngine } from './browser_env';
-import { clampCamPitch } from './camera_pitch_range';
+import { CAM_DIST_REST, CAM_PITCH_REST, clampCamPitch } from './camera_pitch_range';
 import { BASE_ZOOM_MAX } from './camera_zoom_ceiling';
 import { clickClaimedModalFocus } from './click_claimed_focus';
 import { cursorForHover, type HoverCursorKind } from './cursors';
@@ -181,13 +181,13 @@ export interface InputDebugState {
 
 // The camera's pitch range and clamp live in camera_pitch_range.ts (the
 // renderer reads CAM_PITCH_UP from here).
-export { CAM_PITCH_DOWN, CAM_PITCH_UP } from './camera_pitch_range';
+export { CAM_DIST_REST, CAM_PITCH_DOWN, CAM_PITCH_REST, CAM_PITCH_UP } from './camera_pitch_range';
 
 // Camera-driven swimming. camPitch is POSITIVE looking DOWN (renderer.ts seats
 // the boom at eyeY + sin(pitch) * dist), clamped by clampCamPitch
-// (camera_pitch_range.ts), and RESTS at 0.32 - so the bands cannot be centred on zero: a neutral camera has to mean
+// (camera_pitch_range.ts), and RESTS at CAM_PITCH_REST - so the bands cannot be centred on zero: a neutral camera has to mean
 // "hold this depth", or every swimmer would sink on sight. Diving needs a
-// deliberate ~17 degrees past rest, surfacing about 15 degrees back the other
+// deliberate ~23 degrees past rest, surfacing about 10 degrees back the other
 // way, leaving a wide dead band in between.
 const SWIM_LOOK_DOWN = 0.62;
 const SWIM_LOOK_UP = 0.05;
@@ -216,8 +216,8 @@ export class Input {
   leftDown = false;
   rightDown = false;
   camYaw = Math.PI;
-  camPitch = 0.32;
-  camDist = 12;
+  camPitch = CAM_PITCH_REST;
+  camDist = CAM_DIST_REST;
   // The zoom-out ceiling (yards): 22, raised in a PvE boss context by
   // camera_zoom_wiring.ts so a towering boss fits the frame.
   zoomMax = BASE_ZOOM_MAX;
@@ -348,7 +348,7 @@ export class Input {
   // looks (right-drag mouselook, touch look, gamepad look, mouse-camera mode).
   // A left-drag orbit is camera-only sightseeing and must never steer the
   // body up or down through the water (the WoW rule).
-  private swimAimPitch = 0.32;
+  private swimAimPitch = CAM_PITCH_REST;
   private keyJumpUntil = 0;
   private touchLookActive = false;
   // True while the gamepad's right stick is deflected past its deadzone, set
@@ -871,8 +871,8 @@ export class Input {
   recenterCameraBehind(facing: number): void {
     if (this.cb.isCameraMotionLocked?.()) return;
     if (Number.isFinite(facing)) this.camYaw = facing;
-    this.camPitch = 0.32;
-    this.swimAimPitch = 0.32;
+    this.camPitch = CAM_PITCH_REST;
+    this.swimAimPitch = CAM_PITCH_REST;
   }
 
   isMouselookActive(): boolean {

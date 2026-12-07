@@ -21,8 +21,8 @@ import { isSharedGeometry, isSharedMaterial } from '../src/render/shared_resourc
 
 const REPO_ROOT = path.join(__dirname, '..');
 const ASSET_PATH = path.join(REPO_ROOT, 'public/models/props/mailbox_pillar.glb');
-const ASSET_BYTES = 94_276;
-const ASSET_SHA256 = '4316868bb3b5f060870049dccae68670d47c70f75c72d643c41a0d2eb17179ef';
+const ASSET_BYTES = 98_264;
+const ASSET_SHA256 = '0664c4c964662992d0acf534b0ff8954a5dc6af0ed6e6b00f4341cb7bc486d51';
 const SOURCE_FINGERPRINT = 'af805f54baf524db91b6f37559ee795eabef847f8cc9e05c6619f2f741502060';
 let restoreGfx: (() => void) | null = null;
 
@@ -166,7 +166,9 @@ describe('Eastbrook Ravenpost mailbox pipeline', () => {
       if (!position) throw new Error('the mailbox lost its positions');
       triangles += (primitive.getIndices()?.getCount() ?? position.getCount()) / 3;
     }
-    expect(triangles).toBe(564);
+    // 564 as built, the rest are the backs scripts/assets/seal/seal_backs.mjs gives the
+    // faces that can be seen from behind (a roof's underside, an open eave)
+    expect(triangles).toBe(664);
 
     const materials = new Map(
       root.listMaterials().map((material) => [material.getName(), material] as const),

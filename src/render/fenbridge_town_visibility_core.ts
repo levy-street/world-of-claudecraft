@@ -37,11 +37,16 @@ export interface FenbridgeBuildingVisibilityPlan {
   visible: boolean;
   hidden: boolean;
   hiddenChanged: boolean;
+  /** Hidden, and the LENS ITSELF is inside the building's walls under its
+   *  roof: every wall and floor of it is then in the way at once, and it fades
+   *  nearly out instead of to a fifth (occluder_fade_core.ts
+   *  OCCLUDER_FADE_INSIDE_ALPHA). */
+  lensInside: boolean;
 }
 
 /** A reusable plan for one painter instance. */
 export function newFenbridgeBuildingVisibilityPlan(): FenbridgeBuildingVisibilityPlan {
-  return { visible: false, hidden: false, hiddenChanged: false };
+  return { visible: false, hidden: false, hiddenChanged: false, lensInside: false };
 }
 
 /** The exact fog boundary is excluded, matching the static-town batches. */
@@ -212,10 +217,12 @@ export function fenbridgeBuildingVisibilityPlanInto(
   if (!out.visible) {
     out.hidden = wasHidden;
     out.hiddenChanged = false;
+    out.lensInside = false;
     return out;
   }
 
   out.hidden = fenbridgeCameraSegmentHitsBuilding(target, eyeX, eyeY, eyeZ, camX, camY, camZ);
   out.hiddenChanged = out.hidden !== wasHidden;
+  out.lensInside = out.hidden && camY < target.topY && pointInsideFootprint(target, camX, camZ);
   return out;
 }

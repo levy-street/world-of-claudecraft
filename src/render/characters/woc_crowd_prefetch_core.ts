@@ -9,7 +9,13 @@
 //     suit stands in); the top detail of a set is the local player's and the previews', and
 //     stays on demand;
 //   - every under-armor atlas a class body wears beneath its chest piece (the suit's own
-//     atlas stands in).
+//     atlas stands in);
+//   - the default race's own body for each fit, which most characters draw (the fit's shared
+//     body stands in, woc_race_core.ts). Every other race's body, and its sculpted face (its
+//     head type's own core file, woc_race_face_core.ts), are left to first sight, with the
+//     same stand-ins: the eight bodies and six faces together would take the prefetch over
+//     the size it was priced at (tests/woc_crowd_prefetch.test.ts holds the number). The
+//     hairstyles and facial hair a race face wears are its fit's human files, listed above.
 //
 // A constrained profile (every phone, every iOS host) prefetches NOTHING: its page already
 // runs near its memory ceiling, the head store never frees a file, and whether the whole
@@ -24,6 +30,7 @@ import { type WocTierProfile, wocArmorPackUrl, wocArmorTierFor } from './woc_arm
 import { wocEntryFits } from './woc_entry_core';
 import { wocHeadTypeForGender } from './woc_head_catalog';
 import { WOC_HEAD_STREAMED_SLOTS, wocHeadSlotUrls } from './woc_head_stream_core';
+import { WOC_DEFAULT_RACE, wocRaceBodyUrl } from './woc_race_core';
 
 /** What the plan reads of the graphics profile: the static preset and memory class, never the
  *  frame-rate governor. The iOS flag is read beside the memory class it already implies
@@ -49,12 +56,20 @@ export interface WocCrowdPrefetchPlan {
   readonly armorPacks: readonly string[];
   /** under-armor body atlases (the skin atlas store) */
   readonly underArmorAtlases: readonly string[];
+  /** the default race's own body for each fit (the character store) */
+  readonly raceBodies: readonly string[];
 }
 
-const NOTHING: WocCrowdPrefetchPlan = { headFiles: [], armorPacks: [], underArmorAtlases: [] };
+const NOTHING: WocCrowdPrefetchPlan = {
+  headFiles: [],
+  armorPacks: [],
+  underArmorAtlases: [],
+  raceBodies: [],
+};
 
 /** Every hairstyle and facial hair file of each body fit's head type (the files a head core
- *  does not carry). */
+ *  does not carry; a race face wears these same files). A race's own face is left to first
+ *  sight, as its body is. */
 export function wocCrowdHeadFileUrls(): string[] {
   const urls = new Set<string>();
   for (const fit of wocEntryFits()) {
@@ -64,6 +79,11 @@ export function wocCrowdHeadFileUrls(): string[] {
     }
   }
   return [...urls];
+}
+
+/** The default race's own body file for each body fit. */
+export function wocCrowdRaceBodyUrls(): string[] {
+  return wocEntryFits().map((fit) => wocRaceBodyUrl(WOC_DEFAULT_RACE, fit));
 }
 
 /** What `profile` fetches ahead of need: nothing on a constrained profile, else the rest of
@@ -80,7 +100,12 @@ export function wocCrowdPrefetchPlan(profile: WocCrowdPrefetchProfile): WocCrowd
       if (atlas) atlases.add(atlas);
     }
   }
-  return { headFiles: wocCrowdHeadFileUrls(), armorPacks, underArmorAtlases: [...atlases] };
+  return {
+    headFiles: wocCrowdHeadFileUrls(),
+    armorPacks,
+    underArmorAtlases: [...atlases],
+    raceBodies: wocCrowdRaceBodyUrls(),
+  };
 }
 
 /** What tells two plans apart without comparing their lists: the prefetch runs once per

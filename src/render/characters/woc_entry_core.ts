@@ -9,10 +9,11 @@
 //   player body is ever held back by a download: the body is on screen, with its nameplate
 //   and click target, the frame it enters range.
 //
-// Nothing else of a player is entry's: a hairstyle or facial hair file, an armor set and an
-// under-armor atlas each have a stand-in (the bare head, the body's own suit and its atlas),
-// stream the first time somebody wears them, and are prefetched after the first painted frame
-// on a profile with the memory for it (woc_crowd_prefetch_core.ts).
+// Nothing else of a player is entry's: a hairstyle or facial hair file, an armor set, an
+// under-armor atlas and a race's own body and head each have a stand-in (the bare head, the
+// body's own suit and its atlas, the fit's shared body), stream the first time somebody
+// wears them, and are prefetched after the first painted frame on a profile with the memory
+// for it (woc_crowd_prefetch_core.ts).
 import { VISUALS } from './manifest';
 import type { WocFit } from './woc_armor_core';
 import { wocHeadCoreUrl, wocHeadTypeForGender } from './woc_head_catalog';
@@ -37,7 +38,11 @@ export function wocEntryFits(): WocFit[] {
   return [...fits];
 }
 
-/** ENTRY-CRITICAL body files: the base and animation library of every body fit. */
+/** ENTRY-CRITICAL body files: the base and animation library of every body fit. A race's
+ *  own body is NOT one: the local player's is asked for and given a bounded wait at entry
+ *  (woc_entry_prepare.ts), every other is fetched after first paint or when a character of
+ *  that race is first met, and the fit's shared base stands in until it lands (assets.ts
+ *  wocBodyFile). */
 export function wocEntryBodyUrls(): string[] {
   const urls = new Set<string>();
   for (const key of wocVisualKeys()) {

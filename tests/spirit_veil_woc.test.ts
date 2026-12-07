@@ -7,10 +7,16 @@ import {
   spiritVeilPaletteOf,
 } from '../src/render/characters/ghost_veil';
 import {
+  attachSpiritVeilWocStandIn,
+  spiritVeilWocLayer,
+} from '../src/render/characters/spirit_veil_woc';
+import {
   attachWocHeadMergedTint,
   attachWocHeadTint,
+  registerWocSkinMask,
   setWocHeadTint,
 } from '../src/render/characters/woc_head_tint';
+import { cloneMaterialWithHooks } from '../src/render/material_clone_hooks';
 
 function compile(material: THREE.Material) {
   const shader = {
@@ -35,6 +41,61 @@ describe('WOC albedo in the spirit veil', () => {
     setWocHeadTint(tint, [0.1, 0.5, 0.9]);
     expect(shader.uniforms.uWocHtTint.value).toEqual(new THREE.Vector3(0.1, 0.5, 0.9));
     expect(veil.customProgramCacheKey()).toBe(key);
+  });
+
+  it("keeps a race face's own skin band through the veil and an effect clone, on the same program", () => {
+    const source = new THREE.MeshStandardMaterial({ color: 0xffffff });
+    const tint = attachWocHeadTint(source, 'skin', [0.1, 0.09, 0.02], undefined, [45, 65]);
+    // the veil draws the face's skin in its own band, through the very uniforms it shares
+    const veil = createSpiritVeilMaterial(source, 'march');
+    const shader = compile(veil);
+    expect(shader.uniforms.uWocHtBand).toBe(tint.band);
+    expect((shader.uniforms.uWocHtBand.value as THREE.Vector2).toArray()).toEqual([45, 65]);
+    // ...linking the program the default-band stand-in links (the band is a value, not a key)
+    const standIn = new THREE.MeshStandardMaterial({ color: 0xffffff });
+    attachSpiritVeilWocStandIn(standIn, 'skin');
+    expect(createSpiritVeilMaterial(standIn, 'march').customProgramCacheKey()).toBe(
+      veil.customProgramCacheKey(),
+    );
+    // an effect clone (a buff glow, a form tint) shares them too
+    const clone = cloneMaterialWithHooks(source);
+    expect(compile(clone).uniforms.uWocHtBand).toBe(tint.band);
+  });
+
+  it('links for every tint layer the very program the veil of that layer draws', () => {
+    // guards: the boot entry links one stand-in per family tuple and records the tuple as
+    // linked. A layer whose stand-in wears another program (a race body's masked skin
+    // prepared as a head piece's skin) leaves the real one to link on the frame a ghost
+    // appears
+    const layers = [
+      { role: 'skin', surface: undefined, layer: 'skin' },
+      { role: 'skin', surface: 'suit', layer: 'skin_suit' },
+      { role: 'skin', surface: 'body', layer: 'skin_body' },
+      { role: 'eye', surface: undefined, layer: 'eye' },
+      { role: 'hair', surface: undefined, layer: 'hair' },
+      { role: 'brow', surface: undefined, layer: 'brow' },
+    ] as const;
+    const keys = new Set<string>();
+    for (const { role, surface, layer } of layers) {
+      const map = new THREE.Texture();
+      // a race body's map has a skin mask registered; no other layer reads one
+      if (surface === 'body') {
+        registerWocSkinMask(map, new THREE.DataTexture(new Uint8Array([255]), 1, 1));
+      }
+      const source = new THREE.MeshStandardMaterial({ map });
+      attachWocHeadTint(source, role, [0.3, 0.2, 0.1], surface);
+      expect(spiritVeilWocLayer(source), layer).toBe(layer);
+      const drawn = createSpiritVeilMaterial(source, 'march');
+      const standIn = new THREE.MeshStandardMaterial({ map: new THREE.Texture() });
+      attachSpiritVeilWocStandIn(standIn, layer);
+      expect(spiritVeilWocLayer(standIn), layer).toBe(layer);
+      const prepared = createSpiritVeilMaterial(standIn, 'march');
+      expect(prepared.customProgramCacheKey(), layer).toBe(drawn.customProgramCacheKey());
+      expect(compile(prepared).fragmentShader, layer).toBe(compile(drawn).fragmentShader);
+      keys.add(drawn.customProgramCacheKey());
+    }
+    // six layers, six programs: none stands in for another
+    expect(keys.size).toBe(layers.length);
   });
 
   it('preserves grouped far-head discard, palette changes and owned-depth disposal', () => {

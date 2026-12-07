@@ -427,7 +427,12 @@ describe('generated chunk geometry is stable', () => {
     // Re-minted for the freight yard and ferry bell moving to the quay. The
     // dense height atlas changes at 74 of 167,188 samples, all within 5.93 yd
     // of an old or new object position (maximum height delta 2.84 yd).
-    expect(digestOf(inRect)).toBe('3d621f9335e944b43575c00e60652941');
+    // Re-minted for the rim tint: the hazy-peak wash near the world's edge is
+    // weighted by altitude now (RIM_LOW_TINT, terrain_palette.ts), because no
+    // wall stands there any more and the full wash painted flat coasts, the
+    // Vale's south strand among them, pale blue. Only colours move (it writes
+    // no height), and only inside the 70yd band. Looked at in game.
+    expect(digestOf(inRect)).toBe('6273cc2b2bdaface97ba4a035fe3a3ac');
     // The gap super-chunk digest pin is gone with the gap chunks themselves
     // (the island claims the old vale gap cells); gapFill.length above pins
     // their absence.

@@ -26,6 +26,7 @@ import {
   wocCrowdHeadFileUrls,
   wocCrowdPrefetchPlan,
   wocCrowdPrefetchSignature,
+  wocCrowdRaceBodyUrls,
 } from '../src/render/characters/woc_crowd_prefetch_core';
 import { wocEntryBodyUrls, wocEntryHeadCoreUrls } from '../src/render/characters/woc_entry_core';
 import {
@@ -34,6 +35,7 @@ import {
   wocHeadCoreUrl,
   wocHeadPieceUrl,
 } from '../src/render/characters/woc_head_catalog';
+import { wocRaceBodyUrl, wocRaceBodyUrls } from '../src/render/characters/woc_race_core';
 
 // The network, stubbed once for the file: the loader double keeps the real loader's contract
 // (ONE promise per url however often and however it is asked for, a failed one evicted) and
@@ -123,7 +125,9 @@ const ENTRY = new Set([...wocEntryBodyUrls(), ...wocEntryHeadCoreUrls()]);
 
 describe('the crowd prefetch plan (woc_crowd_prefetch_core.ts)', () => {
   it('fetches every hairstyle and facial hair file: the head library less its cores', () => {
-    const hair = wocCrowdHeadFileUrls();
+    const all = wocCrowdHeadFileUrls();
+    // (a race's own head is its own case, below)
+    const hair = all.filter((url) => /head_type_[ab]_/.test(url));
     for (const type of ['a', 'b'] as const) {
       // the whole split library of a type is its core plus what the prefetch names
       expect(
@@ -137,8 +141,37 @@ describe('the crowd prefetch plan (woc_crowd_prefetch_core.ts)', () => {
         }
       }
     }
-    expect(new Set(hair).size).toBe(hair.length);
-    expect(wocCrowdPrefetchPlan(DESKTOP_HIGH).headFiles).toEqual(hair);
+    expect(new Set(all).size).toBe(all.length);
+    expect(wocCrowdPrefetchPlan(DESKTOP_HIGH).headFiles).toEqual(all);
+  });
+
+  it("leaves a race's own face to first sight, as its body, and fetches the default race bodies", () => {
+    const plan = wocCrowdPrefetchPlan(DESKTOP_HIGH);
+    // a race's face is its head type's own core file (woc_race_face_core.ts): like a race's
+    // own body, it loads when a character of that race is first seen; the hairstyles and
+    // facial hair it wears are its fit's human files, fetched with the rest
+    const raceHeads = plan.headFiles.filter((url) => !/head_type_[ab]_/.test(url));
+    expect(raceHeads).toEqual([]);
+    for (const type of ['ga', 'gb', 'na', 'nb', 'oa', 'ob'] as const) {
+      expect(wocHeadCoreUrl(type)).toMatch(new RegExp(`head_type_${type}_core\\.glb$`));
+      expect(plan.headFiles).not.toContain(wocHeadCoreUrl(type));
+    }
+    // two bodies: the default race's own for each fit, which most characters draw (entry
+    // loads the shared base alone, which only stands in for it). Another race's body is
+    // left to first sight.
+    expect([...plan.raceBodies].sort()).toEqual([
+      'models/chars/players/woc/base_human_female.glb',
+      'models/chars/players/woc/base_human_male.glb',
+    ]);
+    expect(wocCrowdRaceBodyUrls()).toEqual(plan.raceBodies);
+    for (const url of plan.raceBodies) expect(wocRaceBodyUrls()).toContain(url);
+    for (const url of plan.raceBodies) {
+      expect(ENTRY.has(url), `${url} is entry-critical`).toBe(false);
+      expect(existsSync(publicPath(url)), `${url} is not on disk`).toBe(true);
+      expect(MEDIA_ASSETS[url], `${url} is not in the media manifest`).toBeTruthy();
+    }
+    // the same on every preset: a body and a head have one tier
+    expect(wocCrowdPrefetchPlan(DESKTOP_LOW).raceBodies).toEqual(plan.raceBodies);
   });
 
   it.each([
@@ -183,6 +216,7 @@ describe('the crowd prefetch plan (woc_crowd_prefetch_core.ts)', () => {
       expect(plan.headFiles).toEqual([]);
       expect(plan.armorPacks).toEqual([]);
       expect(plan.underArmorAtlases).toEqual([]);
+      expect(plan.raceBodies).toEqual([]);
     }
     expect(wocCrowdPrefetchSignature(PHONE)).toBe('none');
     // the iOS memory profile is a phone even where only that flag is set
@@ -224,7 +258,10 @@ describe('the crowd prefetch plan (woc_crowd_prefetch_core.ts)', () => {
     const size = (profile: { tier: string; constrainedMemory: boolean }): number => {
       const plan = wocCrowdPrefetchPlan(profile);
       return (
-        bytes(plan.headFiles) + bytes(plan.armorPacks) + bytes(plan.underArmorAtlases.map(ktx2Of))
+        bytes(plan.headFiles) +
+        bytes(plan.armorPacks) +
+        bytes(plan.underArmorAtlases.map(ktx2Of)) +
+        bytes(plan.raceBodies)
       );
     };
     const MB = 1024 * 1024;
@@ -245,15 +282,58 @@ async function runner() {
   const heads = await import('../src/render/characters/woc_head_packs');
   const armor = await import('../src/render/characters/woc_armor_packs');
   const atlases: string[] = [];
+  const bodies: string[] = [];
   const start = (profile: { tier: string; constrainedMemory: boolean }): number =>
-    prefetch.startWocCrowdPrefetch(profile, (url) => atlases.push(url));
+    prefetch.startWocCrowdPrefetch(
+      profile,
+      (url) => atlases.push(url),
+      (url) => bodies.push(url),
+    );
   const asksOf = (url: string): string[] =>
     wire.calls.filter((c) => c.url === url).map((c) => c.priority);
-  return { wire, prefetch, heads, armor, atlases, start, asksOf };
+  return { wire, prefetch, heads, armor, atlases, bodies, start, asksOf };
 }
 
 afterEach(() => {
   vi.resetModules();
+});
+
+describe('startWocEntryRaceBodies (the entry head start)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("asks for the default race's two bodies, and takes no profile to ask by", async () => {
+    // guards: it once read the prefetch's plan, which is empty on a constrained profile, so
+    // every phone drew its first characters on the shared body and rebuilt them in view.
+    // Nothing here is speculative (the first frame's own characters ask for these files),
+    // so there is no profile to exempt: the function is not handed one
+    vi.resetModules();
+    const prefetch = await import('../src/render/characters/woc_crowd_prefetch');
+    const asked: string[] = [];
+    expect(prefetch.startWocEntryRaceBodies((url) => asked.push(url))).toBe(2);
+    expect([...asked].sort()).toEqual(
+      [wocRaceBodyUrl('human', 'female'), wocRaceBodyUrl('human', 'male')].sort(),
+    );
+    expect(prefetch.startWocEntryRaceBodies.length).toBe(1);
+    // the very files the unconstrained prefetch plans, and none of another race
+    expect([...asked].sort()).toEqual([...wocCrowdPrefetchPlan(DESKTOP_HIGH).raceBodies].sort());
+    // it keeps no guard of its own: asked again (under the curtain) it asks again, and the
+    // store answers for what is in hand
+    expect(prefetch.startWocEntryRaceBodies((url) => asked.push(url))).toBe(2);
+    expect(asked).toHaveLength(4);
+    // ...and it is no part of the prefetch's once-per-plan state
+    expect(prefetch.wocCrowdPrefetchStarted()).toBe(false);
+  });
+
+  it('is switched off by the dev flag that switches the prefetch off', async () => {
+    vi.resetModules();
+    vi.stubGlobal('location', { search: '?woccrowdprefetch=off' });
+    const prefetch = await import('../src/render/characters/woc_crowd_prefetch');
+    const asked: string[] = [];
+    expect(prefetch.startWocEntryRaceBodies((url) => asked.push(url))).toBe(0);
+    expect(asked).toEqual([]);
+  });
 });
 
 describe('startWocCrowdPrefetch', () => {
@@ -271,7 +351,10 @@ describe('startWocCrowdPrefetch', () => {
     expect(r.prefetch.wocCrowdPrefetchStarted()).toBe(false);
     const asked = r.start(DESKTOP_HIGH);
     expect(asked).toBe(
-      plan.headFiles.length + plan.armorPacks.length + plan.underArmorAtlases.length,
+      plan.headFiles.length +
+        plan.armorPacks.length +
+        plan.underArmorAtlases.length +
+        plan.raceBodies.length,
     );
     expect(r.prefetch.wocCrowdPrefetchStarted()).toBe(true);
     // each hairstyle, beard and armor pack exactly once, and never as a demand: one stray
@@ -280,12 +363,13 @@ describe('startWocCrowdPrefetch', () => {
       expect(r.asksOf(url), url).toEqual(['background']);
       expect(r.wire.fetches(url), url).toBe(1);
     }
-    // nothing else on the wire: no top file, no base, no head core
+    // nothing else on the wire: no top file, no base, no core of a modular head
     expect([...new Set(r.wire.calls.map((c) => c.url))].sort()).toEqual(
       [...plan.headFiles, ...plan.armorPacks].sort(),
     );
-    // the atlases go to their own store's loader
+    // the atlases and the race bodies go to their own stores' loaders, each once
     expect([...r.atlases].sort()).toEqual([...plan.underArmorAtlases].sort());
+    expect([...r.bodies].sort()).toEqual([...plan.raceBodies].sort());
   });
 
   it('runs once per plan: a second ask on the same profile starts nothing', async () => {

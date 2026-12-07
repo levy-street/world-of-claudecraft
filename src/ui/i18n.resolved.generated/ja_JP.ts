@@ -13794,6 +13794,12 @@ export const ja_JP: EnTranslations = {
     "genderFemale": "女性",
     "bodyTypeA": "タイプA",
     "bodyTypeB": "タイプB",
+    "wocRace": {
+      "human": "人間",
+      "orc": "Orc",
+      "gnome": "ノーム",
+      "goblin": "ゴブリン"
+    },
     "wocHead": {
       "hair": {
         "swept": "流し髪",
@@ -13876,6 +13882,7 @@ export const ja_JP: EnTranslations = {
         "piercings": "ピアス"
       },
       "section": {
+        "race": "Race",
         "hair": "髪型",
         "nose": "鼻",
         "mouth": "唇",
@@ -13921,7 +13928,23 @@ export const ja_JP: EnTranslations = {
         "chestnut": "栗色",
         "umber": "褐色",
         "mahogany": "マホガニー",
-        "ebony": "エボニー"
+        "ebony": "エボニー",
+        "lichen": "地衣",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "沼",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "カーキ",
+        "pine": "Pine",
+        "marsh": "湿原",
+        "spruce": "トウヒ",
+        "ash": "Ash",
+        "slate": "スレート",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "ブラウン",

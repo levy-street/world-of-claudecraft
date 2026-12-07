@@ -148,6 +148,44 @@ export interface LookRender {
   meadowWidth: number;
   /** Tree and bush canopy brightness multiplier (1 is shipped). */
   canopyLift: number;
+  /** Meadow blade width multiplier (1 is shipped; lower is a finer carpet). */
+  bladeWidth: number;
+  /** Meadow blade-root shade multiplier (1 is shipped; lower deepens the roots). */
+  bladeBase: number;
+  /** Near-field meadow shade (1 is shipped; lower darkens grass toward the camera). */
+  bladeNear: number;
+  /** Ground under the near carpet: 0 the shipped pale floor, 1 a darker meadow floor. */
+  carpetGround: number;
+  /** Windswept comb: world direction (x, z), lean strength and droop; 0 lean is upright. */
+  combX: number;
+  combZ: number;
+  combLean: number;
+  combDroop: number;
+  /** Painted field: broad light and dark patch strength, and warm-tip strength. */
+  paintPatch: number;
+  paintTip: number;
+  /** Meadow blade height and cluster spread scales (1, 1 is the shipped cluster). */
+  bladeHeight: number;
+  bladeSpread: number;
+  /** Extra finer blades on (1) or off (0), and the share of tufts showing a flower. */
+  bladeExtra: number;
+  flowerShare: number;
+  /** Clumping 0..1 (tussocks sharing lean, height, shade) and view-space widening 0..2. */
+  bladeClump: number;
+  bladeWiden: number;
+  /** One-hue ramp: shadow and light ends (sRGB hex) and strength 0..1 (0 is stock). */
+  rampShadow: number;
+  rampLight: number;
+  rampStrength: number;
+  /** Blade side-light 0..1 and drifting cloud-shadow strength 0..0.6. */
+  bladeSide: number;
+  cloudShadow: number;
+  /** Distance thickening 0..3 (far tufts spread wider; 0 is stock). */
+  bladeFar: number;
+  /** Rounded-blade lighting 0..1 (lit spine, shaded edges; 0 is stock). */
+  bladeRound: number;
+  /** Mid band fade start as a fraction of its radius (0 keeps the shipped 0.5). */
+  bandFade: number;
 }
 
 export const STOCK_RENDER: LookRender = {
@@ -161,6 +199,30 @@ export const STOCK_RENDER: LookRender = {
   meadowHeight: 1,
   meadowWidth: 1,
   canopyLift: 1,
+  bladeWidth: 1,
+  bladeBase: 1,
+  bladeNear: 1,
+  carpetGround: 0,
+  combX: 0,
+  combZ: 0,
+  combLean: 0,
+  combDroop: 0,
+  paintPatch: 0,
+  paintTip: 0,
+  bladeHeight: 1,
+  bladeSpread: 1,
+  bladeExtra: 0,
+  flowerShare: 0,
+  bladeClump: 0,
+  bladeWiden: 0,
+  rampShadow: 0x000000,
+  rampLight: 0xffffff,
+  rampStrength: 0,
+  bladeSide: 0,
+  cloudShadow: 0,
+  bladeFar: 0,
+  bladeRound: 0,
+  bandFade: 0,
 };
 
 export interface ZoneLook {
@@ -536,7 +598,9 @@ export const DEFAULT_ZONE_SELECTIONS: Readonly<LookSelections> = {
   thornpeak_heights: 'highland-noon',
   farshore_isle: 'island-noon',
   galecrest: 'skyward-isles',
-  evergarden: 'garden-noon',
+  // (Emerald Lawn since 2026-11-30: the garden's lawn in a deep green in place of Garden
+  // Noon's pale lime, which is still in the list.)
+  evergarden: 'emerald-lawn',
   willowfen: 'painted-storybook',
   // (Deep Canopy since 2026-11-13, in place of Lagoon Turquoise. Coral Sunset is still in
   // the list; this one keeps Palmreach a daylight jungle beside Mirefen's dusk.)

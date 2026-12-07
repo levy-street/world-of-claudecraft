@@ -25,13 +25,10 @@ beforeAll(async () => {
 
 describe('scenery LOD assets', () => {
   it('keeps landmark consumers and prewarm on one parsed source asset', () => {
-    for (const file of [
-      'garden_features',
-      'jungle_features',
-      'haunt_features',
-      'realm_flora',
-      'great_tree_prewarm',
-    ]) {
+    // (the Palmreach's banyans, the Wraithwood's giants, the Evergarden's specimen trees and,
+    // since 2026-11-24, the Eldershine's town tree are the world's own now: woc_great_trees.ts.
+    // The kit elder is still what an editor-promoted map draws, so the prewarm keeps it.)
+    for (const file of ['great_tree_prewarm']) {
       const text = readFileSync(`src/render/${file}.ts`, 'utf8');
       expect(text.match(/const GREAT_TREE_URL = '([^']+)';/)?.[1]).toBe(
         '/models/foliage/twisted_1_lod.glb',

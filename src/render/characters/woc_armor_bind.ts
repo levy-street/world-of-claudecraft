@@ -96,7 +96,7 @@ export interface PreparedWocArmor {
 
 /** Renumber a geometry's joint indices through `remap` (pack bone index -> rig bone index),
  *  narrowed to the smallest exact integer array. */
-function remapJoints(geometry: THREE.BufferGeometry, remap: readonly number[]): void {
+export function remapJoints(geometry: THREE.BufferGeometry, remap: readonly number[]): void {
   const src = geometry.getAttribute('skinIndex') as THREE.BufferAttribute | undefined;
   if (!src) return;
   let max = 0;

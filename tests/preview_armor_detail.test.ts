@@ -265,9 +265,10 @@ async function world(
   const keys = EVERY_BODY.filter(([, body]) => !(opts.holdFemaleBodies && body === 'female')).map(
     ([cls, body]) => keyOf(cls, body),
   );
+  // ...and the default race's own body for each (the stage waits for it like any body file)
   await vi.waitFor(
     () => {
-      expect(keys.every((key) => assets.visualAssetsResident(key))).toBe(true);
+      expect(keys.every((key) => assets.visualAssetsResident(key, true, 'human'))).toBe(true);
     },
     { timeout: 10_000 },
   );

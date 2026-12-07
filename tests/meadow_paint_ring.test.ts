@@ -31,6 +31,18 @@ describe('meadow paint ring', () => {
     expect(terrain).toMatch(/Math\.min\(2\.5, Math\.max\(0\.4/);
   });
 
+  it('paints a meadow with no blades on it, in the plain arm only, by a CPU constant', () => {
+    expect(terrain).toContain('const PLAIN_MEADOW_GLSL');
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: this pins literal shader template source.
+    expect(terrain.split('${PLAIN_MEADOW_GLSL}').length - 1).toBe(1);
+    // a carpet on the ground switches it off, and so does an unknown layer mean
+    expect(terrain).toContain('if ( uCarpetRing.z <= 0.0 && uMeadowPaint.y > 0.0 )');
+    expect(terrain).toContain('if (!mean) return new THREE.Vector2(0, 0);');
+    expect(terrain).toContain(
+      'sh.uniforms.uMeadowPaint = { value: plainMeadowPaint(albedo.grassMean) };',
+    );
+  });
+
   it('the renderer publishes the ring beside the shared clock', () => {
     const renderer = readFileSync(new URL('../src/render/renderer.ts', import.meta.url), 'utf8');
     expect(renderer.split('sharedUniforms.uCarpetRing.value.set').length - 1).toBe(2);

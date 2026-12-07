@@ -127,6 +127,20 @@ export function collectSceneryPlacements(
   const size = new THREE.Vector3();
   return [...placements.values()].filter((item) => {
     item.box.getSize(size);
-    return size.y >= 4 && Math.max(size.x, size.z) >= 3 && Math.max(size.x, size.z) < 180;
+    return (
+      size.y >= minStandInHeight(item.owner.name) &&
+      Math.max(size.x, size.z) >= 3 &&
+      Math.max(size.x, size.z) < 180
+    );
   });
+}
+
+/** How tall a placement must stand to get a stand-in: four yards, the selected
+ * experiment's line, which keeps fences, stalls and ground dressing out. The
+ * garden's is lower for the Great Maze: its hedge walls are clipped to 2.75
+ * yards so a walker can be seen over them, they are ten yards long and there
+ * are 163 of them, and without a stand-in they could only be drawn whole from
+ * anywhere in the zone (near.ts PACKED_ROOTS). */
+export function minStandInHeight(rootName: string): number {
+  return rootName === 'garden-features' ? 2.5 : 4;
 }

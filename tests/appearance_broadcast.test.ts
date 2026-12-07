@@ -103,6 +103,32 @@ describe('authored look on the wire', () => {
     expect(snap.ents.some((e: any) => e.id === session.pid)).toBe(false);
   });
 
+  it("carries a look's race to a peer and to its owner, untouched and unread", () => {
+    // The race is one more key of the look (src/world_api/appearance.ts): the server keeps
+    // it and passes it on, and nothing here reads it (a race is drawn, never simulated).
+    const a = fakeWs();
+    const b = fakeWs();
+    joinServer(server, a, 1, 'Watcher', 'warrior', null);
+    const orc = joinServer(server, b, 2, 'Greenskin', 'warrior', { ...LOOK, race: 'orc' });
+    const plain = joinServer(server, fakeWs(), 3, 'Plain', 'warrior', LOOK);
+    a.sent.length = 0;
+    broadcast(server);
+
+    const peer = lastSnap(a.sent).ents.find((e: any) => e.id === orc.pid);
+    expect(peer.app).toEqual({ ...LOOK, race: 'orc' });
+    expect(lastSnap(b.sent).self.app).toEqual({ ...LOOK, race: 'orc' });
+    // a look with no race travels without one: nothing is defaulted in on the server
+    const other = lastSnap(a.sent).ents.find((e: any) => e.id === plain.pid);
+    expect(other.app).toEqual(LOOK);
+    expect('race' in other.app).toBe(false);
+    // ...and the two warriors are the same character to the sim, race or no race
+    const stats = (pid: number) => {
+      const e = (server as any).sim.entities.get(pid);
+      return [e.maxHp, e.level, e.scale, e.speed ?? null];
+    };
+    expect(stats(orc.pid)).toEqual(stats(plain.pid));
+  });
+
   it('ships the self look once, then omits it (the heavy-field delta channel)', () => {
     const fc = fakeWs();
     joinServer(server, fc, 1, 'Designed', 'mage', LOOK);

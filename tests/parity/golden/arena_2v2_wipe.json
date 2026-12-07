@@ -8,8 +8,8 @@
     "first kill does not end the match; team wipe (isArenaTeamWiped) does",
     "endArenaMatch ranked Elo on both teams (arena2v2 standings) + returnFromArena"
   ],
-  "draws": 2028,
-  "drawDigest": "d526e54a",
+  "draws": 2027,
+  "drawDigest": "64872129",
   "frames": [
     {
       "tick": 0,
@@ -2166,8 +2166,8 @@
       "state": "9433a640",
       "events": "741638a5",
       "rng": {
-        "draws": 2028,
-        "digest": "d526e54a"
+        "draws": 2027,
+        "digest": "64872129"
       },
       "label": "returned",
       "players": [
@@ -2922,8 +2922,8 @@
       "state": "9433a640",
       "events": "741638a5",
       "rng": {
-        "draws": 2028,
-        "digest": "d526e54a"
+        "draws": 2027,
+        "digest": "64872129"
       },
       "label": "final",
       "players": [

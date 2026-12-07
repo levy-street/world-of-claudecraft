@@ -89,7 +89,8 @@ describe('impostor atlas packing', () => {
     // the live session, which the fail-soft turned into a sprite-less far
     // field: a budget below the real count is a shipped regression, not a
     // tight bound.
-    expect(IMPOSTOR_ROW_BUDGET.tree).toBe(15);
+    // 15 trees of the first family and the 8 zone trees (woc_trees_core.ts)
+    expect(IMPOSTOR_ROW_BUDGET.tree).toBe(23);
     expect(IMPOSTOR_ROW_BUDGET.rock).toBe(8);
     expect(IMPOSTOR_ROW_BUDGET.dress).toBe(2);
     expect(IMPOSTOR_ROW_BUDGET.building).toBeGreaterThanOrEqual(44 + 2);

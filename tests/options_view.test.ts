@@ -236,7 +236,7 @@ describe('options_view: graphics dispatch matrix (cluster 3)', () => {
       'terrainDetail',
       'foliageDensity',
       'surfaceDetail',
-      'viewDistance',
+      // (no View Distance: the low draw distance is the only one, gfx.ts vistaTier)
       'waterQuality',
       'characterDetail',
       'ghostFade',
@@ -339,7 +339,12 @@ describe('options_view: graphics dispatch matrix (cluster 3)', () => {
       touch: false,
       nativeShell: false,
     });
-    const dialKeys = GRAPHICS_REBUILD_KEYS.filter((key) => key !== 'graphicsPreset');
+    // viewDistance is still a stored graphics key, but no longer a dial: every
+    // preset and mix runs the low draw distance (gfx.ts vistaTier, 2026-11-24).
+    const dialKeys = GRAPHICS_REBUILD_KEYS.filter(
+      (key) => key !== 'graphicsPreset' && key !== 'viewDistance',
+    );
+    expect(find(controls, 'viewDistance')).toBeUndefined();
     for (const key of dialKeys) {
       const dial = find(controls, key);
       expect(dial, key).toMatchObject({ control: 'choice', rerender: true });
@@ -353,7 +358,7 @@ describe('options_view: graphics dispatch matrix (cluster 3)', () => {
         ).toEqual([0, 0.5, 1, 2]);
     }
     // The whole-tier ladders reuse the same four-step scale.
-    for (const key of ['viewDistance', 'waterQuality']) {
+    for (const key of ['waterQuality']) {
       const dial = find(controls, key);
       if (dial?.control === 'choice')
         expect(

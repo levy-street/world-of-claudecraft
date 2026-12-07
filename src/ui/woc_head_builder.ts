@@ -35,6 +35,7 @@ import { t } from './i18n';
 import { rovingTarget } from './roving_index';
 import {
   browsMatchHair,
+  builderCategoriesFor,
   categoryLabelKey,
   categorySections,
   FACE_CODE_ERROR_KEYS,
@@ -259,7 +260,7 @@ export function mountWocHeadBuilder(
     btn.append(el('span', 'whb-cat-label', tk(categoryLabelKey(cat))));
     on(btn, 'click', () => open(cat));
     on(btn, 'keydown', (ev) => {
-      const next = plainKey(ev) ? stepCategory(cat, ev.key) : null;
+      const next = plainKey(ev) ? stepCategory(cat, ev.key, builderCategoriesFor(face())) : null;
       if (!next) return;
       ev.preventDefault();
       open(next, true);
@@ -271,7 +272,10 @@ export function mountWocHeadBuilder(
   const emit = () => opts.onChange(value);
   const apply = (next: WocFaceAppearance, repaint = true) => {
     if (destroyed) return;
+    const raceBefore = face().race;
     value = mergeFace(value, next);
+    // another race is another menu
+    if (face().race !== raceBefore) paintMenu();
     if (repaint) paintPanel(true);
     emit();
   };
@@ -291,8 +295,18 @@ export function mountWocHeadBuilder(
   }
 
   function paintMenu(): void {
+    // a race with a face of its own shows every page but the brow colour (its brows are
+    // painted on its sculpt): that tab is hidden, and a page left open on it goes back to
+    // the body
+    const shown = builderCategoriesFor(face());
+    if (menu.open !== 'share' && !shown.includes(menu.open)) {
+      menu = openCategory(menu, 'bodyType');
+      lastCategory = 'bodyType';
+    }
+    if (!shown.includes(lastCategory)) lastCategory = 'bodyType';
     const sharing = menu.open === 'share';
     for (const [cat, btn] of catButtons) {
+      btn.hidden = !shown.includes(cat);
       const sel = cat === menu.open;
       btn.classList.toggle('sel', sel);
       btn.setAttribute('aria-selected', sel ? 'true' : 'false');
@@ -358,7 +372,14 @@ export function mountWocHeadBuilder(
     if (s.kind === 'share') return paintShare(wrap, s);
     if (s.kind === 'options') {
       if (s.labelKey) wrap.appendChild(el('div', 'whb-section-label', tk(s.labelKey)));
-      const list = el('div', s.target === 'bodyType' ? 'whb-opts whb-opts-body' : 'whb-opts');
+      const list = el(
+        'div',
+        s.target === 'bodyType'
+          ? 'whb-opts whb-opts-body'
+          : s.target === 'race'
+            ? 'whb-opts whb-opts-race'
+            : 'whb-opts',
+      );
       list.setAttribute('role', 'radiogroup');
       list.setAttribute('aria-label', tk(s.labelKey ?? categoryLabelKey(menu.open)));
       const radios: Radio[] = s.options.map((o) => {

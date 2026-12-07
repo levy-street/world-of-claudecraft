@@ -77,15 +77,21 @@ import { attachPreviewTouchInput, type PreviewTouchInput } from './preview_touch
 import { CharacterVisual } from './visual';
 import type { WocArmorDetail } from './woc_armor_core';
 import { prefetchWocKitLowTier } from './woc_armor_dressing';
-import { wocHeadBaseNode } from './woc_head_catalog';
+import { WOC_HEAD_TYPES, type WocHeadType, wocHeadBaseNode } from './woc_head_catalog';
 import type { WocHeadHold } from './woc_head_dressing';
 import type { WocHeadAppearanceInput } from './woc_head_look_core';
 import { ensureWocHeadForAppearance } from './woc_head_packs';
 import { classBodyComposes } from './woc_parts_core';
+import { wocRaceOf } from './woc_race_core';
 
-/** The modular head packs' base heads (woc_head_catalog wocHeadBaseNode): what the
- *  face close-up measures once a pack hangs. */
-const FOCUS_PACK_HEADS: readonly string[] = [wocHeadBaseNode('a'), wocHeadBaseNode('b')];
+/** Every head type's base head (woc_head_catalog wocHeadBaseNode): what the face close-up
+ *  measures once a head hangs. A body hangs ONE type's (its race's on its fit), so the
+ *  one found is its own: the two modular human heads, and each race's sculpted one, whose
+ *  face would otherwise be framed off the head bone at a human's height. */
+const FOCUS_PACK_HEADS: readonly string[] = [
+  // (a race's head hangs its human head's own base node: one name a human head type)
+  ...new Set((Object.keys(WOC_HEAD_TYPES) as WocHeadType[]).map(wocHeadBaseNode)),
+];
 
 export type { PreviewAppearance } from './preview_appearance';
 
@@ -373,6 +379,7 @@ export class CharacterPreview {
     // 8. Retry a build whose body file was still streaming when it was asked for.
     this.unsubscribeAssetReady = onCharacterAssetReady((url) => {
       this.retryPendingBuild();
+      this.restageOnLandedRaceBody();
       this.refreshLateWeaponSkin(url);
     });
 
@@ -383,6 +390,14 @@ export class CharacterPreview {
   /** The appearance a WOC body's modular head draws (setModular / setAppearance; null
    *  = the body type's defaults): re-applied to every rebuilt visual. */
   private wocHeadApp: WocHeadAppearanceInput = null;
+  /** The drawn body's height against the plain one (the look's race), and the named
+   *  framing last applied, which a taller body re-applies pulled back. */
+  private bodyTall = 1;
+  /** What the stage was last asked to show (setVisualKey), to stage it again for a new race. */
+  private lastVisualArgs:
+    | [string, string | null, WeaponLayoutOverride | null, string | null, number]
+    | null = null;
+  private framing: { y: number; z: number; lookY: number } = PREVIEW_FRAMING.sheet;
 
   /** Draw the WOC look last handed in on the current body, IN PLACE: the head
    *  (CharacterVisual.setWocHeadLook) and the body size (setBodyScale), so a
@@ -396,9 +411,23 @@ export class CharacterPreview {
     const visual = this.currentVisual;
     if (!visual) return;
     visual.setWocHeadLook(this.wocHeadApp, hold);
-    if (visual.setBodyScale(wocBodyScaleOf(this.wocHeadApp))) {
+    const sized = visual.setBodyScale(wocBodyScaleOf(this.wocHeadApp));
+    // a race moves the head too (its size and its proportions), so it re-measures the same
+    if (visual.setRace(wocRaceOf(this.wocHeadApp)) || sized) {
       this.focusHeadFor = null;
       this.closeupCache.clear();
+    }
+    // ...and a taller race wants its framing pulled back: a named framing re-applies at
+    // once, a landed body view re-eases (a rig with no race answers 1, the plain framing)
+    const tall = visual.raceDrawnHeight;
+    if (tall !== this.bodyTall) {
+      this.bodyTall = tall;
+      if (this.focus === null) this.applyFraming(this.framing);
+      else if (this.focus === 'body' && !this.touchStage()) {
+        this.camFrom = { ...this.camPose };
+        this.camEase = 0;
+        this.wakeLoop();
+      }
     }
   }
 
@@ -414,6 +443,17 @@ export class CharacterPreview {
     if (dress && 'equipped' in dress)
       this.currentVisual.setWocEquipment(dress.equipped, dress.helmHidden);
     else if (dress) this.currentVisual.setWocDefaultEquipment(dress.helmHidden);
+  }
+
+  /** A body staged on its fit's shared base because its race's own body could not be fetched
+   *  (the stage never waits on a failed file), whose file has come through since: stage it
+   *  again on its own body, dressed as it was. */
+  private restageOnLandedRaceBody(): void {
+    if (this.destroyed || this.pendingBuild || !this.lastVisualArgs) return;
+    if (!this.currentVisual?.wocRaceBodyLanded()) return;
+    this.currentVisualSig = null;
+    this.pendingBuild = this.lastVisualArgs;
+    this.retryPendingBuild();
   }
 
   /** A worn skin whose GLB landed after the skin was set (a try-on of a skin never streamed
@@ -433,7 +473,13 @@ export class CharacterPreview {
    *  for every rebuilt body and applied in place to the current one. */
   setWocAppearance(app: WocHeadAppearanceInput): void {
     if (this.destroyed) return;
+    const raceBefore = wocRaceOf(this.wocHeadApp);
     this.wocHeadApp = app;
+    // another race is another build of the same body file (setVisualKey's signature carries
+    // it): stage the body again so its head is the new race's
+    if (wocRaceOf(app) !== raceBefore && this.lastVisualArgs) {
+      this.setVisualKey(...this.lastVisualArgs);
+    }
     this.applyWocLook('look');
   }
 
@@ -682,7 +728,11 @@ export class CharacterPreview {
   ): void {
     if (this.destroyed) return;
     this.stagedBody = visualKey;
+    this.lastVisualArgs = [visualKey, weaponItemId, weaponOverride, offhandItemId, tint];
     const look = VISUALS[visualKey]?.modular ? this.pendingLook : null;
+    // a WOC body hangs the head of ONE race (its dressing's type is fixed at build), so the
+    // race is part of what the body IS: another race is another build, like another fit
+    const race = VISUALS[visualKey]?.wocCharacter ? wocRaceOf(this.wocHeadApp) : null;
     const nextSig = JSON.stringify([
       visualKey,
       tint,
@@ -690,6 +740,7 @@ export class CharacterPreview {
       weaponOverride,
       offhandItemId,
       look ? modularBuildSignature(look.app, look.worn) : null,
+      race,
     ]);
     if (this.currentVisual && this.currentVisualSig === nextSig) {
       // the same body on a stage that shows it differently now (the player's own
@@ -716,7 +767,16 @@ export class CharacterPreview {
     // the moment it lands (retryPendingBuild). Only this body's files are waited on, as
     // demands; the rest of the character boot set downloads behind them.
     this.pendingBuild = null;
-    if (!directBuildAssetsResident(visualKey, weaponItemId, offhandItemId, weaponOverride, true)) {
+    if (
+      !directBuildAssetsResident(
+        visualKey,
+        weaponItemId,
+        offhandItemId,
+        weaponOverride,
+        true,
+        race ?? undefined,
+      )
+    ) {
       this.pendingBuild = [visualKey, weaponItemId, weaponOverride, offhandItemId, tint];
       this.syncLoadingLayer();
       return;
@@ -738,7 +798,11 @@ export class CharacterPreview {
         weaponOverride,
         offhandItemId,
         look,
-        { ...previewArmorBuildOptions(GFX, detail), bareWhenUnarmed: true },
+        {
+          ...previewArmorBuildOptions(GFX, detail),
+          bareWhenUnarmed: true,
+          ...(race ? { wocRace: race } : {}),
+        },
       );
       this.armorDetail = detail;
       this.currentVisualSig = nextSig;
@@ -869,6 +933,7 @@ export class CharacterPreview {
       head.y,
       head.h,
       this.stageSize(),
+      this.bodyTall,
     );
     this.applyPose(easeCamPose(this.camFrom, target, this.camEase));
   }
@@ -926,7 +991,11 @@ export class CharacterPreview {
     return this.focusHeadFinal || !visual.wocHeadLook;
   }
 
-  private applyFraming(f: { y: number; z: number; lookY: number }): void {
+  private applyFraming(named: { y: number; z: number; lookY: number }): void {
+    this.framing = named;
+    // a body taller than the plain one (an orc) pulls the framing back about the ground
+    const k = Math.max(1, this.bodyTall);
+    const f = { y: named.y * k, z: named.z * k, lookY: named.lookY * k };
     this.applyPose({ x: LIVE_PREVIEW_X, y: f.y, z: f.z, lookY: f.lookY });
   }
 
@@ -1032,7 +1101,14 @@ export class CharacterPreview {
       } else if (this.focus !== null && this.camEase >= 1) {
         const head = this.focusHeadOf();
         this.applyPose(
-          creationFocusPose(this.focus, this.camera.aspect, head.y, head.h, this.stageSize()),
+          creationFocusPose(
+            this.focus,
+            this.camera.aspect,
+            head.y,
+            head.h,
+            this.stageSize(),
+            this.bodyTall,
+          ),
         );
       }
       if (this.gateAllowsDraw()) this.renderer.render(this.scene, this.camera);

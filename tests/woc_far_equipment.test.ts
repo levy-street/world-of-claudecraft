@@ -122,11 +122,18 @@ async function harness() {
   vi.doMock('../src/render/assets/loader', () => ({
     // This fixture body has no head library: its head files fail to load, which ends the
     // body's wait for its head (woc_head_stream_core.ts wocHeadAwaited), so it draws.
-    loadGltf: vi.fn((url: string) =>
-      url.includes('/head_type_')
-        ? Promise.reject(new Error('the fixture ships no head file'))
-        : Promise.resolve(url.includes('/armor/') ? armorSource() : source()),
-    ),
+    loadGltf: vi.fn((url: string) => {
+      if (url.includes('/head_type_')) {
+        return Promise.reject(new Error('the fixture ships no head file'));
+      }
+      // A race's own body cannot be fetched here: this suite's bodies stand on the fit's
+      // shared base, the body that wears a class under-armor atlas (a race's own body never
+      // does), and a preview stages on it without waiting (a failed file holds nothing back).
+      if (/\/base_[a-z]+_(male|female)\.glb$/.test(url)) {
+        return Promise.reject(new Error('the fixture ships no race body'));
+      }
+      return Promise.resolve(url.includes('/armor/') ? armorSource() : source());
+    }),
     loadHdr: vi.fn(() => new Promise(() => undefined)),
     loadTexture: vi.fn((url: string) =>
       Promise.resolve(Object.assign(new THREE.Texture(), { name: url })),
@@ -194,6 +201,11 @@ function mapNames(target: THREE.Mesh): string[] {
 
 async function previewHarness() {
   await harness();
+  // A preview asks for its race's own body and stages once that file has landed or failed.
+  // This fixture ships none, so settle the failure first: the preview then stages on the
+  // fit's shared base in the same call that asks for it, as every case below expects.
+  const assets = await import('../src/render/characters/assets');
+  await vi.waitFor(() => expect(assets.visualAssetsResident(KEY, true, 'human')).toBe(true));
   const { CharacterPreview } = await import('../src/render/characters/preview');
   const { createPreviewOpenGate } = await import('../src/render/characters/preview_open_gate_core');
   const loader = await import('../src/render/assets/loader');

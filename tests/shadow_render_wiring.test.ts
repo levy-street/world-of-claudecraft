@@ -85,7 +85,12 @@ describe('shadow feature renderer wiring', () => {
     // The floor is a WORLD-SPACE clamp inside the core; a bare `base * scale`
     // here would reintroduce the lean arm's 51 yd floor inside the proxy band.
     expect(shed).toContain(
-      'const extent = shadowExtentHalf(this.shadowBaseExtent, this.shadowExtent.scale)',
+      'const extent = shadowExtentHalf(this.shadowBaseExtent, this.shadowScale())',
+    );
+    // shadowScale is the budget ladder's step times the zone air's step, both
+    // plain multipliers INTO the clamp (shadow_extent_core.ts fogShadowExtentScale).
+    expect(methodBody('private shadowScale')).toContain(
+      'return this.shadowExtent.scale * this.shadowFogScale;',
     );
     expect(shed).not.toMatch(/this\.shadowBaseExtent \* this\.shadowExtent\.scale/);
     // All four planes and the projection matrix, or the box three culls
@@ -118,7 +123,7 @@ describe('shadow feature renderer wiring', () => {
     expect(rendererSource).toContain('shadowExtentStep: this.shadowExtent.step');
     expect(rendererSource).toContain('shadowExtentScale: this.shadowExtent.scale');
     expect(rendererSource).toContain(
-      'shadowExtentHalf: shadowExtentHalf(this.shadowBaseExtent, this.shadowExtent.scale)',
+      'shadowExtentHalf: shadowExtentHalf(this.shadowBaseExtent, this.shadowScale())',
     );
     const stats = readFileSync(
       path.join(__dirname, '..', 'src', 'render', 'renderer_perf_stats.ts'),

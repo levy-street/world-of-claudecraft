@@ -6,14 +6,16 @@
 //
 // Why quantized. The far bake is geometry keyed by what it froze, and the face
 // controls are continuous: an exact key would mint a bake per slider value.
-// The largest face morph on either head moves a vertex 1.5 cm at full weight
+// The largest face control on a human head moves a vertex 1.5 cm at full weight
 // in the pack's own units (Type A's long beard under FS_Chin_Softness; the
-// bald crown, 2 cm, is discrete), so half a WOC_FAR_MORPH_STEP of error is
-// under 2 mm: well under a pixel from the far band's nearest edge (the
+// bald crown, 2 cm, is discrete), and on a race's own face about 2.3 cm (the
+// gnome man's jaw under the same slider), so half a WOC_FAR_MORPH_STEP of error
+// is under 3 mm: well under a pixel from the far band's nearest edge (the
 // crowd-pulled ~35 yd). Each side of a control's default is cut into equal
 // steps no wider than that, so the default (the look most players keep) and
 // both ends of the range bake exactly. The discrete morphs (the bald crown,
-// every scalp tuck) are 0 or 1 by construction, on-grid, and so carried exactly.
+// every scalp tuck, a race face's part shapes and what armour tucks in) are 0 or 1
+// by construction, on-grid, and so carried exactly.
 //
 // The bake's group partition lives here too: the tint key that keeps a tinted
 // and an untinted mesh out of one group, the one key every folded head piece
@@ -89,6 +91,8 @@ export interface WocFarTintFacts {
   readonly role: string;
   readonly ref: readonly number[];
   readonly surface?: string;
+  /** A skin's own hue band, where it states one (a race face: WocHeadTintRef.band). */
+  readonly band?: readonly number[];
 }
 
 /**
@@ -99,7 +103,8 @@ export interface WocFarTintFacts {
  */
 export function wocFarTintKey(tint: WocFarTintFacts | null): string {
   if (!tint) return '-';
-  return `${tint.role}${tint.surface ? `@${tint.surface}` : ''}:${tint.ref.join(',')}`;
+  const band = tint.band ? `~${tint.band.join(',')}` : '';
+  return `${tint.role}${tint.surface ? `@${tint.surface}` : ''}:${tint.ref.join(',')}${band}`;
 }
 
 /**

@@ -22,9 +22,24 @@ export const GREAT_TREE_SCALE_SPREAD = 0.1;
 /** The Palmreach banyans stand a touch broader under their vine curtains. */
 export const BANYAN_SCALE_BASE = 0.94;
 
-/** The Eldershine great tree is hand-set: the one giant in a town square. */
+/** The Eldershine great tree is hand-set: the one giant in a town square. This
+ *  is the KIT elder's scale, which only an editor-promoted map still draws
+ *  (editor/world_prop_conversion.ts); the built-in world stands the great oak
+ *  below. */
 export const REALM_GREAT_TREE_SCALE = 2.4;
 export const REALM_GREAT_TREE_ROT = 0.8;
+/** The great oak the built-in world stands on the Eldershine's record
+ *  (realm_flora.ts, the world's own tree family). Its root flare is about a
+ *  yard and a half wide per unit, so at this scale it lands on the collider
+ *  ring the sim builds from the record (1.45 times r), and the tree stands
+ *  about twenty nine yards tall. */
+export const REALM_GREAT_OAK_SCALE = 1.9;
+/** Multiplied over the great oak's painted bark: the Hollow's violet, so the
+ *  town's tree sits with the colossi round it and not in a vale's brown. */
+export const REALM_GREAT_OAK_BARK = 0xa493dc;
+/** ...and added under it: the oak's bark paint is orange brown, with no blue for
+ *  a multiply to keep, so the violet is lifted in (woc_great_trees.ts dress). */
+export const REALM_GREAT_OAK_BARK_LIFT = 0x2a1f52;
 
 /** Raw model scale for a great tree of record radius `r`; `jitter` is the tree's own
  *  hash in [0, 1). */

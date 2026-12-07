@@ -60,12 +60,23 @@ const SIZE = {
   scalp: { a: [256, 256], b: [128, 128] },
   /** The facial-hair texture of a head type (the shared file's and the handlebar's). */
   beard: { a: [384, 384], b: [320, 320] },
+  /** A race's own body: one map, the whole of its paint. Four times the shared body map's
+   *  texels, at fewer bytes (it ships ETC1S, see CODEC). */
+  raceBody: [1024, 1024],
+  /** A race head type's own sculpted face: one map, the whole of its paint (its skin and its
+   *  plain paint both sample it). */
+  raceFace: [1024, 1024],
 } as const satisfies Record<string, Size | Record<string, Size>>;
 
 /** The codec of every kind of file's maps. ETC1S only where a map survives it: the low tier's
- *  colour, an under-armor atlas, and the hair, scalp and beard maps, which ship grey. */
+ *  colour, an under-armor atlas, the hair, scalp and beard maps, which ship grey, and a
+ *  race's own body, whose flat painted colour keeps its stitching at quality 255
+ *  (scripts/assets/woc_character/build_woc_races.mjs has the measure). */
 const CODEC = {
   base: 'UASTC',
+  raceBody: 'ETC1S',
+  // a face is seen up close in the creator: the head library's colour settings
+  raceFace: 'UASTC',
   underArmor: 'ETC1S',
   armorLow: 'ETC1S',
   armorMedium: 'UASTC',
@@ -117,7 +128,8 @@ function actualLine(slots: readonly string[], ktx: Ktx2Facts): string {
 /** The textures a file of this identity must carry: decided by the file's NAME alone (its
  *  kind, set, head type and style) and the literals above, never by its content. */
 function pinnedTextures(file: WocShippedFile): Row[] {
-  const type = file.type ?? 'a';
+  // the two modular head types (a race's own head is one sculpt with one map: its own case)
+  const type = file.type === 'b' ? 'b' : 'a';
   const glow = GLOW_SETS.includes(file.set ?? '');
   const colour = (size: Size, codec: Ktx2Codec, slots = 'baseColor'): Row => ({
     slots,
@@ -131,6 +143,10 @@ function pinnedTextures(file: WocShippedFile): Row[] {
       return [];
     case 'base':
       return [colour(SIZE.body, CODEC.base)];
+    case 'raceBody':
+      return [colour(SIZE.raceBody, CODEC.raceBody)];
+    case 'raceFace':
+      return [colour(SIZE.raceFace, CODEC.raceFace)];
     case 'underArmor':
       return [colour(SIZE.underArmor, CODEC.underArmor, 'standalone')];
     case 'armorLow': {
@@ -218,7 +234,7 @@ describe('WOC character textures: size, mip levels and codec', () => {
   );
 
   it('read every texture that ships, and names no glow set or scalp style that does not', () => {
-    // the census, as literals: how many textures of each codec the 100 files carry between
+    // the census, as literals: how many textures of each codec the 114 files carry between
     // them. A reader that skipped a file, a slot or a kind would not land on these.
     const census: Record<string, number> = {};
     for (const file of FILES) {
@@ -236,6 +252,8 @@ describe('WOC character textures: size, mip levels and codec', () => {
       'beards ETC1S': 2,
       'headCore UASTC': 2,
       'hair ETC1S': 31,
+      'raceBody ETC1S': 8,
+      'raceFace UASTC': 6,
       'underArmor ETC1S': 16,
     });
     // no stale rule: a glowing set and a scalp cap style each name files that ship

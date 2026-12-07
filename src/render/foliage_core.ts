@@ -8,6 +8,7 @@ import {
   tavernToWorld,
 } from '../sim/content/mirefen_tavern';
 import { activeDungeonDoorPos, DUNGEONS, getActiveWorldContent } from '../sim/data';
+import { onDawnholdApron } from '../sim/dawnhold_layout';
 import { EASTBROOK_LAYOUT } from '../sim/eastbrook_layout';
 import { FENBRIDGE_LAYOUT } from '../sim/fenbridge_layout';
 import { activeFenbridgeLayout } from '../sim/fenbridge_touchup';
@@ -74,7 +75,9 @@ export function insidePavedGrassExclusion(x: number, z: number): boolean {
   }
   if (insideHighwatchGuildGround(x, z)) return true;
   // (Dawnhold's bailey is a castle green, lawn from wall to wall: dawnhold_features.ts
-  // no longer paves it, so it is not paving here either and the blade carpet runs through.)
+  // no longer paves it, so it is not paving here either and the blade carpet runs through.
+  // Only the flagstone apron inside the main gate is.)
+  if (onDawnholdApron(x, z)) return true;
   // the Drakelands fortress and the Last Keep keep the bare ground they were placed on
   if (insideFortressGrassKeepout(x, z)) return true;
   // the Smith's Seal Gate: the frozen flags of its tunnel and lane

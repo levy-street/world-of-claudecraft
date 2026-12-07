@@ -25,7 +25,20 @@ export const MATERIAL_TEXTURE_KEYS: readonly TextureMaterialKey[] = [
   'gradientMap',
 ];
 
-/** Every texture bound in one material's named slots (unset slots skipped). */
+/**
+ * A texture a material's compile hook binds as a uniform sits in none of three's
+ * slots, so a slot walk never uploads it and it lands inside the material's
+ * first drawn frame (the trap worn_stone.ts and canopy_detail.ts answer with a
+ * boot list of their own). A producer whose hook-bound texture is made at
+ * runtime keeps it on the material under this own property as well, one texture
+ * a material: this walk reads it beside the slots, and texture_prewarm.ts
+ * collectPrewarmTextures, which reads every own property, finds it too.
+ */
+export const MATERIAL_HOOK_TEXTURE_KEY = 'hookTexture';
+
+/** Every texture bound in one material's named slots (unset slots skipped),
+ *  then the one its compile hook binds, if it keeps one
+ *  (MATERIAL_HOOK_TEXTURE_KEY). */
 export function materialSlotTextures(material: THREE.Material): THREE.Texture[] {
   const textureMaterial = material as TextureBackedMaterial;
   const textures: THREE.Texture[] = [];
@@ -33,6 +46,8 @@ export function materialSlotTextures(material: THREE.Material): THREE.Texture[] 
     const texture = textureMaterial[key];
     if (texture) textures.push(texture);
   }
+  const hook = (material as unknown as Record<string, unknown>)[MATERIAL_HOOK_TEXTURE_KEY];
+  if (hook && (hook as THREE.Texture).isTexture === true) textures.push(hook as THREE.Texture);
   return textures;
 }
 

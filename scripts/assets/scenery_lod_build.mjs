@@ -29,17 +29,17 @@ export const SCENERY_LOD_ASSETS = [
   {
     source: 'models/biome/beach_palm_1.glb',
     output: 'models/biome/beach_palm_1_lod.glb',
-    sha256: '47f48bb69a12116444485a7de8303013fdfb90dfc3e8ee251f6bf6c3ee2c1a16',
+    sha256: '7e5c6a4d92d048f9e7a4fa961555afd524083eadc6ee9183fc3dd292b05ea588',
   },
   {
     source: 'models/biome/beach_palm_2.glb',
     output: 'models/biome/beach_palm_2_lod.glb',
-    sha256: '3f665fdb5044181607eea5427bbd8dfa881c85e2cf8ca1eae6ec45f58084446b',
+    sha256: 'cb7c20a1c0554e30a67950bcbbba0f5f5f496b74865d1fd12c8e0382d8081043',
   },
   {
     source: 'models/biome/beach_palm_3.glb',
     output: 'models/biome/beach_palm_3_lod.glb',
-    sha256: 'da3b3e49863ef0e8ecb3a04b0139ae33ae7c868e79319defbe2aa9abfadff977',
+    sha256: '6e3d576553dace24ef3f8849dad1421e0e6e84c4e090e4a503b3c142b14fc4dc',
   },
 ];
 

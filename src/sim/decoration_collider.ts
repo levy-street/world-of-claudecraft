@@ -10,13 +10,15 @@ import {
   rockHeight,
   rockRadius,
 } from './decoration_dims';
+import { MAX_TREE_TRUNK_RADIUS, treeTrunkRadius } from './tree_species';
 import { type Decoration, groundHeight } from './world';
 
-// Decoration scale is `0.7 + hash * 0.9` (world.ts), and rocks have the
-// largest collision multiplier (ROCK_RADIUS_PER_SCALE). This conservative
-// bound selects every candidate whose circle could be assigned to a queried
-// grid cell.
-export const MAX_DECORATION_COLLIDER_RADIUS = 1.6 * ROCK_RADIUS_PER_SCALE;
+// Decoration scale is `0.7 + hash * 0.9` (world.ts), and the widest trunk
+// (tree_species.ts) now has a larger collision multiplier than a rock
+// (ROCK_RADIUS_PER_SCALE). This conservative bound selects every candidate
+// whose circle could be assigned to a queried grid cell.
+export const MAX_DECORATION_COLLIDER_RADIUS =
+  1.6 * Math.max(ROCK_RADIUS_PER_SCALE, MAX_TREE_TRUNK_RADIUS);
 
 export function decorationCollider(seed: number, d: Decoration): Collider | null {
   if (d.kind === 'rock') {
@@ -37,12 +39,13 @@ export function decorationCollider(seed: number, d: Decoration): Collider | null
       standable: true,
     };
   }
-  // tree trunks only; canopies don't block
+  // tree trunks only; canopies don't block. The circle is the trunk of the
+  // species that stands here (tree_species.ts), not one width for every tree.
   return {
     type: 'circle',
     x: d.x,
     z: d.z,
-    r: 0.55 * d.scale,
+    r: treeTrunkRadius(d.kind, d.biome, d.x, d.z, d.scale),
     cameraTopY: groundHeight(d.x, d.z, seed) + 7.5 * d.scale,
   };
 }

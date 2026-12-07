@@ -27,6 +27,7 @@ const settings = {
   normalAnisotropy: 4,
   terrainRelief: 3,
   bladeCarpetRadius: 34,
+  meadowDetail: 2,
   cliffScree: true,
   cityClutter: true,
   cityClutterRadius: 45,
@@ -70,6 +71,7 @@ describe('gfx override parsing', () => {
           'normalAnisotropy:1',
           'terrainRelief:2',
           'bladeCarpetRadius:24',
+          'meadowDetail:1',
           'cliffScree:0',
           'cityClutter:0',
           'cityClutterRadius:30',
@@ -108,6 +110,7 @@ describe('gfx override parsing', () => {
       normalAnisotropy: 1,
       terrainRelief: 2,
       bladeCarpetRadius: 24,
+      meadowDetail: 1,
       cliffScree: false,
       cityClutter: false,
       cityClutterRadius: 30,
@@ -145,6 +148,22 @@ describe('gfx override parsing', () => {
     }
   });
 
+  it('takes the meadow detail as a level, 1 or 2, and ignores any other number', () => {
+    // blade_grass.ts picks a tuft shape by this value, so one off the list
+    // must never reach the settings: it is dropped like a boolean's stray 2.
+    expect(parseGfxOverride('meadowDetail:1')).toEqual({ meadowDetail: 1 });
+    expect(parseGfxOverride('meadowDetail:2')).toEqual({ meadowDetail: 2 });
+    for (const stray of ['0', '3', '1.5', '-1', '12', 'two', 'NaN', 'Infinity', '']) {
+      expect(parseGfxOverride(`meadowDetail:${stray}`), stray).toEqual({});
+    }
+    // a stray value leaves an earlier valid one standing, and the rest of the
+    // list still applies
+    expect(parseGfxOverride('meadowDetail:2,meadowDetail:7,bladeCarpetRadius:24')).toEqual({
+      meadowDetail: 2,
+      bladeCarpetRadius: 24,
+    });
+  });
+
   it('ignores malformed tokens and empty numeric values', () => {
     expect(parseGfxOverride('missing-colon,:1,ao:,shadowMap:,grassStep:')).toEqual({});
   });
@@ -176,7 +195,8 @@ describe('gfx override application', () => {
           lowReadabilityLighting,
           ...existing
         } = derived;
-        expect(coconutCellSize).toBe(preset === 'low' ? 128 : 0);
+        // cells on every tier: they all run the zone air
+        expect(coconutCellSize).toBe(128);
         expect(sceneryGeometryLodDistance).toBe(preset === 'low' ? 180 : 0);
         expect(sceneryDetail).toBe(true);
         expect(lowReadabilityLighting).toBe(preset === 'low');
@@ -268,13 +288,41 @@ describe('gfx override application', () => {
     // (none of these desktop cases is a constrained-memory profile, which is
     // the one that takes 'quarter'). Named pins:
     // tests/placed_texture_tier_core.test.ts.
+    // MEDIUM, HIGH, ULTRA and the Advanced default mix moved for the zone-fog
+    // view distance (gfx.ts vistaTier, 2026-11-22). One VALUE moves on each:
+    // vistaTier is 'low' (the classic fogged arm, where each zone's own air is
+    // the view distance) instead of the tier's own vista row. Low already ran
+    // that arm, so its row does NOT move, which is the check that the change
+    // is confined to vistaTier. All five moved again on 2026-11-23 for the
+    // same one value, the far-layer rung of the layered haze (gfx.ts
+    // vistaTier): medium and high run the first rung, ultra the second,
+    // insane the top one (its own original row, so its hash is back to the
+    // one it shipped with), and the Advanced default mix the first. Named
+    // pins: tests/graphics_rebuild_core.test.ts, tests/zone_air_core.test.ts.
+    // Regenerated across the board for `meadowDetail`, how rich a blade tuft
+    // is and how far the mid band runs (gfx.ts, meadow_tuning.ts
+    // meadowBandRadius). The key is new to every profile: its VALUE is 1 on
+    // low, medium and high and 2 on ultra, insane and the Advanced default mix
+    // (no dial hint reads Foliage Density level 2). Checked when it landed:
+    // with that one key dropped, all six rows hash to the pins they replace.
+    // Named pins: tests/meadow_detail.test.ts.
+    // MEDIUM, HIGH, ULTRA, INSANE and the Advanced default mix moved once more on
+    // 2026-11-24 for the same one value: vistaTier is 'low' on every profile now
+    // (the maintainer's word: the low draw distance is the only one), so those
+    // five rows changed and LOW, which already ran the fog wall, did not.
+    // ALL SIX moved later the same day, again for that one value: vistaTier is
+    // 'medium' on every profile (his words on the wall: "fade out in the
+    // background type shit, show silhouettes and that"), the one far-land rung
+    // behind the haze knee (height_haze_core.ts). Low moved with them this
+    // time: it draws the far land too, on its own coarse grid
+    // (far_terrain_core.ts LEAN_FAR_LAND).
     expect(hashes).toEqual({
-      low: '92f2725926f8d891875cbd97c9fd184b78848d2aaa062542fbda5ac599f259db',
-      medium: '89be3abe078ab01b9f66b77906f33c327011d6d03ec698ba666d9d1299628890',
-      high: '72b73c8b4551103c146cd3142a672e47f0ff0958d44125552ce26831bbd41799',
-      ultra: 'ec5adbfe8d406553307fe9a9b790bb260c73d1092d42e9200fa383833a6066ec',
-      insane: '6e4cda8517982d0159e1ebe49c0b82e14a42eec481c6f1224384e1165e7346da',
-      advanced: 'ea7e08b964e586c9084d0f8129e0fc5faf962e9e7028f5d1d235527dcd585f32',
+      low: '0ebeb8f2a4e171f5cd0665c1e3285ba5e08364bf63e2b1acd48a79158fa0bd29',
+      medium: '1a27dd9fe9fe684b4b76e7c82e0d164f529d8ccef84aa48678577c59c3b8639e',
+      high: '07ccf46cb62351bac81e54a0c89ffc95d893b16284a0716983b29a098cf0668d',
+      ultra: 'bff15b292aa87bfea05f0b37c41b55d2bf10257a58d39647d32103cbc8ec5b70',
+      insane: 'cf3b5f228331184148ffee8257cce1ec7d4852cdea8751ef6c6959be45e89471',
+      advanced: '7a6aa7fbbe111eae4a6d6523c669ef9fc05e84172c632e1277a496b25400c50a',
     });
   });
 
@@ -320,5 +368,21 @@ describe('gfx override application', () => {
     expect(derived.surfaceDetailTaps).toBe(1);
     expect(derived.surfaceDetail).toBe(true);
     expect(derived.tier).toBe('high');
+  });
+
+  it('switches the meadow detail alone, at the carpet radius the level already has', () => {
+    // The same-build before and after: one graphics level, one carpet radius,
+    // the lighter meadow against the full one.
+    const { settingsFor } = gfxInternalsForTest;
+    const high = settingsFor('high', { search: '?gfx=high' });
+    const highFull = settingsFor('high', { search: '?gfx=high&gfxo=meadowDetail:2' });
+    expect(high.meadowDetail).toBe(1);
+    expect(highFull).toEqual({ ...high, meadowDetail: 2 });
+    const ultra = settingsFor('ultra', { search: '?gfx=ultra' });
+    const ultraLight = settingsFor('ultra', { search: '?gfx=ultra&gfxo=meadowDetail:1' });
+    expect(ultra.meadowDetail).toBe(2);
+    expect(ultraLight).toEqual({ ...ultra, meadowDetail: 1 });
+    // a level off the list changes nothing at all
+    expect(settingsFor('high', { search: '?gfx=high&gfxo=meadowDetail:3' })).toEqual(high);
   });
 });

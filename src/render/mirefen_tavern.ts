@@ -186,6 +186,8 @@ interface ShellRecord {
 
 let shell: ShellRecord[] = [];
 let shellGroup: THREE.Group | null = null;
+// the whole built tavern (its body, shell, dog and wall fire): what the fog cull hides
+let modelGroup: THREE.Group | null = null;
 /** The dog's breathing group, the chimney smoke and the wall fire (null when not built). */
 let dogGroup: THREE.Group | null = null;
 let smoke: TavernSmokeView | null = null;
@@ -358,6 +360,7 @@ export function buildMirefenTavern(): THREE.Group {
   model.position.set(TAVERN_ORIGIN.x, TAVERN_FLOOR_Y, TAVERN_ORIGIN.z);
   model.rotation.y = TAVERN_YAW;
   model.userData.assetUrl = TAVERN_URL;
+  modelGroup = model;
   group.add(model);
   // the indoor camera keeps to the tavern's air while the player is inside it
   registerCameraInterior(TAVERN_CAMERA_INTERIOR);
@@ -503,7 +506,10 @@ function stepPart(
   }
 }
 
-/** Past the fog the shell stops drawing (and deciding): the tavern's reach from its anchor. */
+/** Past the fog the tavern stops drawing (and its shell deciding): its reach from its anchor.
+ *  The WHOLE tavern, not the shell alone: its body is eleven draws and 32 thousand triangles,
+ *  and until 2026-11-24 only the shell obeyed this line, so the rest drew from Eastbrook,
+ *  four hundred yards off and deep in the haze (a triangle census on Low found it). */
 export const MIREFEN_TAVERN_SHELL_CULL_SLACK = 40;
 
 /** Advance the shell one frame (props.ts update, with the frame's camera and eye). */
@@ -523,6 +529,7 @@ export function updateMirefenTavernShell(
   const reach = fogFar + MIREFEN_TAVERN_SHELL_CULL_SLACK;
   const far = (camX - ANCHOR.x) ** 2 + (camZ - ANCHOR.z) ** 2 > reach * reach;
   if (shellGroup && shellGroup.visible === far) shellGroup.visible = !far;
+  if (modelGroup && modelGroup.visible === far) modelGroup.visible = !far;
   if (far) return;
   // warm the fade twins once the camera comes within reach of the tavern
   prefetchOccluderFadeWithin(allMats, ANCHOR.x, ANCHOR.z, camX, camZ);
@@ -569,6 +576,7 @@ export function clearMirefenTavernShell(): void {
   shell = [];
   allMats = [];
   shellGroup = null;
+  modelGroup = null;
   dogGroup = null;
   smoke = null;
   wallFire?.dispose();

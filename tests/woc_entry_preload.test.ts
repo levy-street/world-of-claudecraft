@@ -32,6 +32,7 @@ import { loadWocEntryFiles } from '../src/render/characters/woc_entry_preload';
 import { wocHeadCoreUrl } from '../src/render/characters/woc_head_catalog';
 import * as headStore from '../src/render/characters/woc_head_packs';
 import { wocKeyedAnimsUrl } from '../src/render/characters/woc_keyed_animations';
+import { WOC_DEFAULT_RACE, wocRaceBodyUrl } from '../src/render/characters/woc_race_core';
 import { ALL_CLASSES } from '../src/sim/types';
 
 // The network, stubbed once for the file: the loader double keeps the real loader's contract
@@ -121,6 +122,11 @@ const CORES = wocEntryHeadCoreUrls();
 const CRITICAL = [...BODIES, ...CORES];
 /** The rest of the head library (every hairstyle and facial hair file): never entry's. */
 const NOT_ENTRY = wocCrowdHeadFileUrls();
+/** The default race's own body for each fit: what every NPC and most players stand on. */
+const DEFAULT_BODIES = [
+  wocRaceBodyUrl(WOC_DEFAULT_RACE, 'male'),
+  wocRaceBodyUrl(WOC_DEFAULT_RACE, 'female'),
+];
 
 const publicPath = (url: string): string => path.resolve(__dirname, '..', 'public', url);
 const bytes = (urls: readonly string[]): number =>
@@ -391,14 +397,21 @@ describe('the WOC entry files ride the deferred lane', () => {
       asked.set(call.url, (asked.get(call.url) ?? new Set()).add(call.priority));
     }
     for (const url of CRITICAL) expect(asked.get(url), url).toEqual(new Set(['demand']));
-    // nothing else of the split files: no hairstyle and no armor set is fetched at entry
-    expect([...asked.keys()].sort()).toEqual([...CRITICAL].sort());
+    // ...and the default race's own two bodies set out with the lane, as BACKGROUND work:
+    // every NPC and most players stand on one, and asked for only once the renderer existed
+    // they set out after this whole wait
+    for (const url of DEFAULT_BODIES) expect(asked.get(url), url).toEqual(new Set(['background']));
+    // nothing else of the split files: no hairstyle, no armor set and no other race's body
+    // is fetched at entry
+    expect([...asked.keys()].sort()).toEqual([...CRITICAL, ...DEFAULT_BODIES].sort());
 
     // all but one critical file landed: the Renderer must not be built yet
     for (const url of CRITICAL.slice(1)) wire.land(url);
     expect(await settled(ready)).toBe('pending');
     wire.land(CRITICAL[0]);
+    // the entry is held for the critical files alone: the two bodies are still on the wire
     expect(await settled(ready)).toBe('resolved');
+    for (const url of DEFAULT_BODIES) expect(assets.wocRaceBodyReady(url), url).toBe(false);
     // both fits build from resident files, with their head cores in the head store
     for (const key of wocVisualKeys()) {
       expect(assets.visualAssetsResident(key, false), key).toBe(true);

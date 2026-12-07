@@ -3,7 +3,7 @@ import {
   offhandMirrorsWeaponSkin,
 } from '../../sim/content/weapon_skin_rules';
 import { WEAPON_SKINS } from '../../sim/content/weapon_skins';
-import type { PlayerClass, WeaponSkinType } from '../../sim/types';
+import type { EquipSlot, PlayerClass, WeaponSkinType } from '../../sim/types';
 import type { WeaponLayoutOverride } from './manifest';
 import { type BodyPick, mechHeldWeaponOverride, playerVisualKey } from './manifest';
 
@@ -20,10 +20,17 @@ export interface PreviewAppearance {
   weaponSkinId?: string | null;
   /** Optional for older character-summary callers; absent renders no offhand. */
   offhandItemId?: string | null;
-  /** The creation pick, which selects a WOC class's body file (the female warrior). */
+  /** The character's look document (ModularAppearance). Its body type selects a WOC
+   *  class's body file (the female warrior); the turntable and the store stages also draw
+   *  its race, head and size (preview.ts, own_look_body.ts). */
   appearance?: BodyPick;
   /** Hide the default kit's helmet on a roster preview without equipment data. */
   helmHidden?: boolean;
+  /** The armor the character wears, by slot, for a stage that draws the player's own
+   *  character (own_look_body.ts): dressed exactly as the world dresses them, `helmHidden`
+   *  being their helm choice. Absent: the stage has no equipment data and the body keeps
+   *  its class kit. */
+  wornEquipment?: Readonly<Partial<Record<EquipSlot, string>>> | null;
 }
 
 /** The roster summary's preview fields, without transport or asset-loading state. */
@@ -124,6 +131,14 @@ export const TRY_ON_STAND_IN: Partial<Record<WeaponSkinType, string>> = {
   staff: 'gnarled_staff',
   wand: 'palecoil_rod',
 };
+
+/** Stable identity of an appearance for a stage that draws the character's OWN look (the
+ *  Armory try-on, the mount stage): the body's identity plus the look document and the worn
+ *  armor themselves, so another race, face, size or piece of armor is another body there.
+ *  Both are small flat documents written by one producer, so their JSON is stable. */
+export function ownLookSignature(a: PreviewAppearance): string {
+  return `${appearanceSignature(a)}|${JSON.stringify(a.appearance ?? null)}|${JSON.stringify(a.wornEquipment ?? null)}`;
+}
 
 /** Stable identity of an appearance, so an async mech re-apply can bail out if a
  *  newer selection superseded it. */

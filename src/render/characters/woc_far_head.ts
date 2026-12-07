@@ -32,12 +32,14 @@ import {
 } from './woc_head_merge';
 import { WOC_HEAD_MERGE_SLOT_ATTRIBUTE, type WocHeadMergeSlot } from './woc_head_merge_core';
 import {
+  WOC_HEAD_TINT_BAND_KEY,
   WOC_HEAD_TINT_REF_KEY,
   WOC_HEAD_TINT_ROLE_KEY,
   type WocHeadRig,
   wocHeadFileMaterial,
   wocHeadRigOf,
 } from './woc_head_packs';
+import { followWocRacePiercings } from './woc_race_piercings';
 
 /** A mesh whose whole chain up to the bake model is visible (it bakes). */
 function drawn(mesh: THREE.Object3D, root: THREE.Object3D): boolean {
@@ -101,6 +103,9 @@ export class WocHeadBakePose {
       const count = mesh.geometry.getAttribute('position').count;
       this.pieces.push({ mesh, baked: new Float32Array(count * 3), next: 0 });
     }
+    // a race face's piercings ride its part shapes at those weights (woc_race_piercings.ts),
+    // standing where the near body draws them before the bake reads their places
+    if (followWocRacePiercings(rig.type, rig.pieces)) model.updateMatrixWorld(true);
   }
 
   /** Vertices still to pose. */
@@ -226,6 +231,7 @@ export function foldWocHeadForBake(
       material,
       role: (mesh.userData[WOC_HEAD_TINT_ROLE_KEY] as WocHeadTintedRole | undefined) ?? null,
       ref: (mesh.userData[WOC_HEAD_TINT_REF_KEY] as WocLinearRgb | undefined) ?? null,
+      band: (mesh.userData[WOC_HEAD_TINT_BAND_KEY] as [number, number] | undefined) ?? null,
     });
   }
   // every piece is baked into the model's own space: nothing to place, none left out

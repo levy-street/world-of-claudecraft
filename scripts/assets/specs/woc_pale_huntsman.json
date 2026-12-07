@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_pale_huntsman.glb",
+      "out": "models/creatures/woc_pale_huntsman.glb",
+      "type": "character",
+      "keepClips": ["Idle","Walk","Run","Attack","Attack2","Cast","Hit","Death"],
+      "maxTex": 512
+    }
+  ]
+}

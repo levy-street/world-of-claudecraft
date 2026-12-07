@@ -22,15 +22,26 @@ import {
   createSurfaceResponseMaterial,
   surfaceResponseUniforms,
 } from '../src/render/characters/surface_response';
-import { hexToLinear, WOC_HEAD_TINT_TABLE } from '../src/render/characters/woc_head_look_core';
+import {
+  hexToLinear,
+  WOC_HEAD_TINT_TABLE,
+  WOC_SKIN_TONE_BAND,
+} from '../src/render/characters/woc_head_look_core';
 import {
   attachWocHeadTint,
+  registerWocSkinMask,
   setWocHeadTint,
   wocHeadTintOf,
+  wocSkinMaskOf,
 } from '../src/render/characters/woc_head_tint';
 import { WOC_SUIT_SKIN_GATE_GLSL } from '../src/render/characters/woc_skin_tint_core';
 import { wocTintSrgbHsv } from '../src/render/characters/woc_tint_hsv_core';
 import { cloneMaterialWithHooks } from '../src/render/material_clone_hooks';
+import {
+  MATERIAL_HOOK_TEXTURE_KEY,
+  materialSlotTextures,
+} from '../src/render/material_texture_slots';
+import { collectPrewarmTextures } from '../src/render/texture_prewarm';
 
 function compile(mat: THREE.Material): {
   fragmentShader: string;
@@ -144,9 +155,15 @@ describe('the body atlas skin layer (the suit surface)', () => {
   });
 
   it("keeps a head piece's skin band and transfer as they were", () => {
-    const shader = compile(pair().head).fragmentShader;
+    const { head } = pair();
+    const shader = compile(head).fragmentShader;
+    // the band's reach is the layer's own uniform, the human head's unless a face states one
+    expect(wocHeadTintOf(head)?.band?.value.toArray()).toEqual([...WOC_SKIN_TONE_BAND]);
+    expect(WOC_SKIN_TONE_BAND).toEqual([14, 26]);
     for (const line of [
-      'float w = 1.0 - smoothstep(14.0, 26.0, abs(dh));',
+      'uniform vec2 uWocHtBand;',
+      'vec2 bd = uWocHtBand;',
+      'float w = 1.0 - smoothstep(bd.x, bd.y, abs(dh));',
       'w *= smoothstep(0.08, 0.16, hs.y) * (1.0 - smoothstep(0.8, 0.92, hs.y));',
       'w *= smoothstep(0.08, 0.16, hs.z);',
       'float k = min(lc / lr, 1.8);',
@@ -184,6 +201,142 @@ describe('the body atlas skin layer (the suit surface)', () => {
     expect(wocHeadTintOf(glow)).toBe(ub);
     expect(compile(glow).fragmentShader).toContain(WOC_SUIT_SKIN_GATE_GLSL);
     expect(wocHeadTintOf(glow)?.mix.value).toBe(0);
+  });
+});
+
+describe("a race body's skin layer (the body surface)", () => {
+  // A race body draws skin and clothes on ONE material, and the skin layer is weighed by
+  // the map's skin mask (woc_skin_mask_core.ts), so the clothes keep their paint.
+  const REF = [0.1195, 0.0844, 0.0123] as const;
+  const withMap = () => {
+    const map = new THREE.Texture();
+    const mask = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat);
+    registerWocSkinMask(map, mask);
+    return { map, mask, mat: new THREE.MeshStandardMaterial({ map }) };
+  };
+
+  it('is its own program, and binds the mask registered for the map it draws', () => {
+    const { map, mask, mat } = withMap();
+    const u = attachWocHeadTint(mat, 'skin', REF, 'body');
+    expect(mat.customProgramCacheKey().startsWith('woc_head_tint|skin_body|')).toBe(true);
+    expect(u.role).toBe('skin');
+    expect(u.surface).toBe('body');
+    expect(wocSkinMaskOf(map)).toBe(mask);
+    expect(u.mask?.value).toBe(mask);
+    expect(compile(mat).uniforms.uWocHtMask).toBe(u.mask);
+    // every race body shares the one program, whatever its reference, colour or mask
+    const other = withMap();
+    setWocHeadTint(attachWocHeadTint(other.mat, 'skin', [0.5, 0.24, 0.1], 'body'), [0.2, 0.1, 0]);
+    expect(other.mat.customProgramCacheKey()).toBe(mat.customProgramCacheKey());
+    // ...and it is neither a head piece's skin program nor the shared body's
+    const head = new THREE.MeshStandardMaterial();
+    attachWocHeadTint(head, 'skin', REF);
+    const suit = new THREE.MeshStandardMaterial();
+    attachWocHeadTint(suit, 'skin', REF, 'suit');
+    expect(mat.customProgramCacheKey()).not.toBe(head.customProgramCacheKey());
+    expect(mat.customProgramCacheKey()).not.toBe(suit.customProgramCacheKey());
+  });
+
+  it('weighs the skin band by the mask before the transfer, and adds nothing else', () => {
+    const { mat } = withMap();
+    attachWocHeadTint(mat, 'skin', REF, 'body');
+    const body = compile(mat).fragmentShader;
+    const head = new THREE.MeshStandardMaterial();
+    attachWocHeadTint(head, 'skin', REF);
+    const piece = compile(head).fragmentShader;
+    const sample = '#ifdef USE_MAP\n  w *= texture2D(uWocHtMask, vMapUv).r;\n#endif\n';
+    expect(body).toContain('uniform sampler2D uWocHtMask;');
+    expect(body).toContain(sample);
+    // the sampler and the one line are the whole difference from a head piece's skin
+    expect(body.replace('uniform sampler2D uWocHtMask;\n', '').replace(sample, '')).toBe(piece);
+    // after the band is weighed, before the transfer mixes by it
+    expect(body.indexOf('uWocHtMask, vMapUv')).toBeGreaterThan(
+      body.indexOf('w *= smoothstep(0.08, 0.16, hs.z);'),
+    );
+    expect(body.indexOf('uWocHtMask, vMapUv')).toBeLessThan(body.indexOf('o = mix(c, t * k'));
+    // no other layer declares the sampler: their programs are what they were
+    expect(piece).not.toContain('uWocHtMask');
+    for (const role of ['hair', 'brow', 'eye'] as const) {
+      const m = new THREE.MeshStandardMaterial();
+      const u = attachWocHeadTint(m, role, [0.05, 0.05, 0.05], 'body');
+      expect(u.mask).toBeUndefined();
+      expect(compile(m).fragmentShader).not.toContain('uWocHtMask');
+    }
+  });
+
+  it('treats a map with no mask as skin all over, and never as no skin', () => {
+    // (a body drawn before its prepare, or a fixture's: the plain skin band, not a blank)
+    const mat = new THREE.MeshStandardMaterial({ map: new THREE.Texture() });
+    const u = attachWocHeadTint(mat, 'skin', REF, 'body');
+    const fallback = u.mask?.value as THREE.DataTexture;
+    expect(fallback.image.width).toBe(1);
+    expect(fallback.image.height).toBe(1);
+    expect(Array.from(fallback.image.data as Uint8Array)).toEqual([255]);
+    // one shared texture for every such material
+    const again = new THREE.MeshStandardMaterial();
+    expect(attachWocHeadTint(again, 'skin', REF, 'body').mask?.value).toBe(fallback);
+    expect(wocSkinMaskOf(null)).toBeNull();
+    expect(wocSkinMaskOf(undefined)).toBeNull();
+  });
+
+  it('keeps the mask through a clone: the map is what carries it', () => {
+    const { mask, mat } = withMap();
+    const u = attachWocHeadTint(mat, 'skin', REF, 'body');
+    const clone = cloneMaterialWithHooks(mat);
+    expect(wocHeadTintOf(clone)).toBe(u);
+    expect(clone.customProgramCacheKey()).toBe(mat.customProgramCacheKey());
+    expect(compile(clone).uniforms.uWocHtMask).toBe(u.mask);
+    // a material derived from a bare clone (a far group's, a tier's rebuild) finds it too
+    const derived = mat.clone();
+    expect(attachWocHeadTint(derived, 'skin', REF, 'body').mask?.value).toBe(mask);
+  });
+
+  it('frees the mask with the map it was registered for, and with no other texture', () => {
+    const { map, mask } = withMap();
+    let freed = 0;
+    mask.addEventListener('dispose', () => freed++);
+    // a tier's own copy of the texture (the far mesh's) shares the image, not the lifetime
+    const copy = map.clone();
+    expect(wocSkinMaskOf(copy)).toBe(mask);
+    copy.dispose();
+    expect(freed).toBe(0);
+    map.dispose();
+    expect(freed).toBe(1);
+    // still the map's mask: a body drawn again binds it, and three uploads it again
+    expect(wocSkinMaskOf(map)).toBe(mask);
+  });
+
+  it('holds the mask where the texture upload gates look, on the source and on a clone', () => {
+    // guards: the mask reaches the shader as a compile-hook uniform, which no walk of a
+    // material's texture slots sees, so without this it uploads inside the first drawn frame
+    const texturesOf = (m: THREE.Material): Set<THREE.Texture> => {
+      const out = new Set<THREE.Texture>();
+      collectPrewarmTextures({ traverse: (visit) => visit({ material: m }) }, out);
+      return out;
+    };
+    const { map, mask, mat } = withMap();
+    // before the layer is attached the walk sees the map alone
+    expect([...texturesOf(mat)]).toEqual([map]);
+    attachWocHeadTint(mat, 'skin', REF, 'body');
+    expect((mat as unknown as Record<string, unknown>)[MATERIAL_HOOK_TEXTURE_KEY]).toBe(mask);
+    expect(texturesOf(mat)).toEqual(new Set([map, mask]));
+    // the slot walk (the boot scene's, a zone's) reads it beside the map as well
+    expect(materialSlotTextures(mat)).toEqual([map, mask]);
+    // a hooked clone (an effect's, a tier's) carries it; a bare clone carries nothing
+    const hooked = cloneMaterialWithHooks(mat);
+    expect(texturesOf(hooked)).toEqual(new Set([map, mask]));
+    expect(materialSlotTextures(hooked)).toEqual([map, mask]);
+    expect(texturesOf(mat.clone())).toEqual(new Set([map]));
+    expect(materialSlotTextures(mat.clone())).toEqual([map]);
+    // the unmasked layers add no texture of their own
+    const head = new THREE.MeshStandardMaterial({ map });
+    attachWocHeadTint(head, 'skin', REF);
+    const suit = new THREE.MeshStandardMaterial({ map });
+    attachWocHeadTint(suit, 'skin', REF, 'suit');
+    expect(texturesOf(head)).toEqual(new Set([map]));
+    expect(texturesOf(suit)).toEqual(new Set([map]));
+    expect(materialSlotTextures(head)).toEqual([map]);
+    expect(materialSlotTextures(suit)).toEqual([map]);
   });
 });
 
@@ -354,9 +507,10 @@ describe('what the skin and eye transfers read off the CPU', () => {
     };
     const RK = 'vec2 rk = uWocHtRefHs;';
     const TK = 'vec3 tk = uWocHtTintHsv;';
-    // the skin band is centred on the reference's hue
+    // the skin band is centred on the reference's hue, and reaches the layer's own band
+    const BD = 'vec2 bd = uWocHtBand;';
     for (const text of [body('skin'), body('skin', 'suit')]) {
-      expect(text).toContain(`vec3 r = uWocHtRef;\n  ${RK}\n  vec3 o = c;`);
+      expect(text).toContain(`vec3 r = uWocHtRef;\n  ${RK}\n  ${BD}\n  vec3 o = c;`);
       expect(text).not.toContain(TK);
       expect(text).toContain('float dh = mod((hs.x - rk.x) * 360.0 + 540.0, 360.0) - 180.0;');
     }

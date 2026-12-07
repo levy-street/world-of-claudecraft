@@ -14,16 +14,24 @@ import {
 import { OUTPUT_GRADE_FRAGMENT_SHADER, OutputGradePass } from '../src/render/post_output_grade';
 
 describe('clarity settings from the query', () => {
-  it('is on by default at the tuned look', () => {
-    expect(CLARITY_DEFAULTS).toEqual({ amount: 1.4, radius: 5 / 720, limit: 0.16 });
-    expect(clarityFromQuery('')).toEqual(CLARITY_DEFAULTS);
-    expect(clarityFromQuery('?gfx=ultra&governor=0')).toEqual(CLARITY_DEFAULTS);
+  it('is off by default: the picture is the same whether or not the budget is shedding', () => {
+    // The owner's call (clarity_core.ts has the why): never sharpened by default.
+    expect(clarityFromQuery('')).toBeNull();
+    expect(clarityFromQuery('?gfx=ultra&governor=0')).toBeNull();
+    // its other knobs do not switch it on by themselves
+    expect(clarityFromQuery('?clarityr=7&claritylimit=0.3')).toBeNull();
   });
 
-  it('turns off with clarity=off, clarity=0, or a zero strength', () => {
+  it('comes back at the tuned look when a session asks for it', () => {
+    expect(CLARITY_DEFAULTS).toEqual({ amount: 1.4, radius: 5 / 720, limit: 0.16 });
+    expect(clarityFromQuery('?clarity=on')).toEqual(CLARITY_DEFAULTS);
+  });
+
+  it('stays off with clarity=off, clarity=0, or a zero strength', () => {
     expect(clarityFromQuery('?clarity=off')).toBeNull();
     expect(clarityFromQuery('?clarity=0')).toBeNull();
     expect(clarityFromQuery('?clarity=0.0')).toBeNull();
+    expect(clarityFromQuery('?clarity=')).toBeNull();
   });
 
   it('reads strength, radius (pixels of a 720-high picture) and limit, each clamped', () => {
@@ -34,10 +42,10 @@ describe('clarity settings from the query', () => {
       limit: 0.3,
     });
     expect(clarityFromQuery('?clarity=99')?.amount).toBe(3);
-    expect(clarityFromQuery('?clarityr=0.1')?.radius).toBeCloseTo(0.5 / 720, 12);
-    expect(clarityFromQuery('?clarityr=400')?.radius).toBeCloseTo(16 / 720, 12);
-    expect(clarityFromQuery('?claritylimit=7')?.limit).toBe(1);
-    // garbage falls back to the default rather than switching the look off
+    expect(clarityFromQuery('?clarity=on&clarityr=0.1')?.radius).toBeCloseTo(0.5 / 720, 12);
+    expect(clarityFromQuery('?clarity=on&clarityr=400')?.radius).toBeCloseTo(16 / 720, 12);
+    expect(clarityFromQuery('?clarity=on&claritylimit=7')?.limit).toBe(1);
+    // a strength that is not a number still asks for it, at the tuned amount
     expect(clarityFromQuery('?clarity=abc')).toEqual(CLARITY_DEFAULTS);
   });
 });

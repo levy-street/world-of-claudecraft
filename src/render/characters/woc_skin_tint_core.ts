@@ -24,6 +24,7 @@ import {
   type WocHeadTintedRole,
   type WocHeadTintRef,
   type WocLinearRgb,
+  type WocTintSurface,
   wocBodySkinRef,
 } from './woc_head_look_core';
 
@@ -52,6 +53,12 @@ export interface WocTintMeshFacts {
    *  both off its file material's name at hang time); absent on any other mesh. */
   readonly role?: WocHeadTintedRole | null;
   readonly ref?: WocLinearRgb | null;
+  /** The surface a stamped mesh tints as (a race's own body: `body`); absent on a head
+   *  piece, which tints as its role alone. */
+  readonly surface?: WocTintSurface | null;
+  /** A stamped skin piece's own hue band (a race face that states one: WocHeadOpening
+   *  .skinBand); absent everywhere else. */
+  readonly band?: readonly [number, number] | null;
   /** An armor part bound to the body (never skin, whatever it is named). */
   readonly armorPart?: boolean;
 }
@@ -63,7 +70,15 @@ export interface WocTintMeshFacts {
  * DRAWS is the body atlas's call: {@link wocTintStrength}.
  */
 export function wocMeshTint(facts: WocTintMeshFacts, type: WocHeadType): WocHeadTintRef | null {
-  if (facts.role) return facts.ref ? { role: facts.role, ref: facts.ref } : null;
+  if (facts.role) {
+    if (!facts.ref) return null;
+    return {
+      role: facts.role,
+      ref: facts.ref,
+      ...(facts.surface ? { surface: facts.surface } : null),
+      ...(facts.band ? { band: facts.band } : null),
+    };
+  }
   return WOC_SKIN_BODY_NODES.has(facts.name) && !facts.armorPart ? wocBodySkinRef(type) : null;
 }
 

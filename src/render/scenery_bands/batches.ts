@@ -1,5 +1,10 @@
 import * as THREE from 'three';
-import { prepareSceneryBandGeometry, SceneryIndexCache, sceneryBandIndices } from './geometry';
+import {
+  prepareSceneryBandGeometry,
+  SceneryIndexCache,
+  type SceneryReductionMode,
+  sceneryBandIndices,
+} from './geometry';
 import type { SceneryPart, SceneryPlacement } from './types';
 
 interface Range {
@@ -22,7 +27,7 @@ export interface BandBuildOptions {
     part: SceneryPart,
   ): {
     triangles: number;
-    mode: 'quality' | 'palm' | 'coarse';
+    mode: SceneryReductionMode;
   };
   material(source: THREE.Material): THREE.Material;
   /** Source shader hooks need authored coordinates; the selected Low

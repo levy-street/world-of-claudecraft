@@ -2656,10 +2656,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 2,
         "rare": false,
         "templateId": "shore_scuttler",
-        "model": "mob_crab",
+        "model": "mob_woc_crab",
         "tint": "#7a5a3a",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_crab__7a5a3a__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_crab__7a5a3a__s15.webp"
       },
       {
         "name": "Wild Boar",
@@ -2667,10 +2667,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 3,
         "rare": false,
         "templateId": "wild_boar",
-        "model": "mob_boar",
+        "model": "mob_woc_boar",
         "tint": "#935116",
-        "tintStrength": 0.4,
-        "still": "/guide-stills/mob_boar__935116.webp"
+        "tintStrength": 0.12,
+        "still": "/guide-stills/mob_woc_boar__935116__s12.webp"
       },
       {
         "name": "Old Greyjaw",
@@ -2709,10 +2709,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 11,
         "rare": false,
         "templateId": "bog_bloat",
-        "model": "mob_murloc",
+        "model": "mob_woc_bogtoad",
         "tint": "#6b8e23",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_murloc__6b8e23__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_bogtoad__6b8e23__s15.webp"
       },
       {
         "name": "Ridge Stalker",
@@ -2760,10 +2760,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 19,
         "rare": false,
         "templateId": "gilded_stag",
-        "model": "mob_stag",
+        "model": "mob_woc_stag",
         "tint": "#d8a848",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_stag__d8a848__s35.webp"
+        "tintStrength": 0.12,
+        "still": "/guide-stills/mob_woc_stag__d8a848__s12.webp"
       },
       {
         "name": "Gloam Fox",
@@ -2771,10 +2771,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 18,
         "rare": false,
         "templateId": "gloam_fox",
-        "model": "mob_fox",
+        "model": "mob_woc_gloam_fox",
         "tint": "#d87838",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_fox__d87838__s35.webp"
+        "tintStrength": 0.12,
+        "still": "/guide-stills/mob_woc_gloam_fox__d87838__s12.webp"
       },
       {
         "name": "Terrace Howler",
@@ -2793,10 +2793,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "moonfleece_grazer",
-        "model": "mob_alpaca",
+        "model": "mob_woc_ram",
         "tint": "#e6e9f4",
-        "tintStrength": 0.3,
-        "still": "/guide-stills/mob_alpaca__e6e9f4__s30.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_ram__e6e9f4__s15.webp"
       },
       {
         "name": "Moor Ram",
@@ -2804,10 +2804,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "moor_ram",
-        "model": "mob_alpaca",
+        "model": "mob_woc_ram",
         "tint": "#d8d0c0",
-        "tintStrength": 0.3,
-        "still": "/guide-stills/mob_alpaca__d8d0c0__s30.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_ram__d8d0c0__s15.webp"
       },
       {
         "name": "Shoal Scuttler",
@@ -2815,10 +2815,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "shoal_scuttler",
-        "model": "mob_crab",
+        "model": "mob_woc_crab",
         "tint": "#8898a8",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_crab__8898a8__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_crab__8898a8__s15.webp"
       },
       {
         "name": "Thicket Boar",
@@ -2826,10 +2826,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "thicket_boar",
-        "model": "mob_boar",
+        "model": "mob_woc_boar",
         "tint": "#6a4e38",
-        "tintStrength": 0.4,
-        "still": "/guide-stills/mob_boar__6a4e38.webp"
+        "tintStrength": 0.12,
+        "still": "/guide-stills/mob_woc_boar__6a4e38__s12.webp"
       },
       {
         "name": "Tide Scuttler",
@@ -2837,10 +2837,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "tide_scuttler",
-        "model": "mob_crab",
+        "model": "mob_woc_crab",
         "tint": "#e86848",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_crab__e86848__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_crab__e86848__s15.webp"
       },
       {
         "name": "Topiary Stag",
@@ -2848,10 +2848,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "topiary_stag",
-        "model": "mob_stag",
+        "model": "mob_woc_topiary_stag",
         "tint": "#3f7e3c",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_stag__3f7e3c__s35.webp"
+        "tintStrength": 0.6,
+        "still": "/guide-stills/mob_woc_topiary_stag__3f7e3c__s60.webp"
       },
       {
         "name": "Topiary Wolf",
@@ -2859,10 +2859,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "topiary_wolf",
-        "model": "mob_wolf",
+        "model": "mob_woc_topiary_wolf",
         "tint": "#4a8a4e",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_wolf__4a8a4e__s35.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_topiary_wolf__4a8a4e__s10.webp"
       }
     ]
   },
@@ -2875,10 +2875,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 4,
         "rare": false,
         "templateId": "webwood_spider",
-        "model": "mob_spider",
+        "model": "mob_woc_spider",
         "tint": "#4a235a",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_spider__4a235a__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_spider__4a235a__s15.webp"
       },
       {
         "name": "Mirefen Widow",
@@ -2886,10 +2886,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 10,
         "rare": false,
         "templateId": "mire_widow",
-        "model": "mob_spider",
+        "model": "mob_woc_spider",
         "tint": "#283747",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_spider__283747__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_spider__283747__s15.webp"
       },
       {
         "name": "Broodmother Egg",
@@ -2906,10 +2906,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "canopy_weaver",
-        "model": "mob_spider",
+        "model": "mob_woc_spider",
         "tint": "#4e8a3c",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_spider__4e8a3c__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_spider__4e8a3c__s15.webp"
       },
       {
         "name": "Widowsilk Spinner",
@@ -2917,10 +2917,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "widowsilk_spinner",
-        "model": "mob_spider",
+        "model": "mob_woc_spider",
         "tint": "#3a3440",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_spider__3a3440__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_spider__3a3440__s15.webp"
       }
     ]
   },
@@ -2933,10 +2933,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 5,
         "rare": false,
         "templateId": "mudfin_murloc",
-        "model": "mob_murloc",
+        "model": "mob_woc_mudfin",
         "tint": "#52be80",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_murloc__52be80__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_mudfin__52be80__s15.webp"
       },
       {
         "name": "Deepfen Snapper",
@@ -2944,10 +2944,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 9,
         "rare": false,
         "templateId": "deepfen_murloc",
-        "model": "mob_murloc",
+        "model": "mob_woc_mudfin",
         "tint": "#45b39d",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_murloc__45b39d__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_mudfin__45b39d__s15.webp"
       },
       {
         "name": "Glimmermere Wader",
@@ -2955,10 +2955,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 16,
         "rare": false,
         "templateId": "glimmermere_wader",
-        "model": "mob_murloc",
+        "model": "mob_woc_mudfin",
         "tint": "#8fb6c4",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_murloc__8fb6c4__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_mudfin__8fb6c4__s15.webp"
       },
       {
         "name": "Bogtoad",
@@ -2966,10 +2966,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "bogtoad",
-        "model": "mob_murloc",
+        "model": "mob_woc_bogtoad",
         "tint": "#7aa848",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_murloc__7aa848__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_bogtoad__7aa848__s15.webp"
       },
       {
         "name": "Mere Lurker",
@@ -2977,10 +2977,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "mere_lurker",
-        "model": "mob_murloc",
+        "model": "mob_woc_mudfin",
         "tint": "#a8b048",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_murloc__a8b048__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_mudfin__a8b048__s15.webp"
       }
     ]
   },
@@ -2993,10 +2993,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 5,
         "rare": false,
         "templateId": "breach_wretch",
-        "model": "mob_kobold",
+        "model": "mob_woc_goblin_cutthroat",
         "tint": "#5a4a78",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__5a4a78__s20.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_goblin_cutthroat__5a4a78__s10.webp"
       },
       {
         "name": "Deeprock Digger",
@@ -3015,10 +3015,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 15,
         "rare": false,
         "templateId": "deeprock_kobold",
-        "model": "mob_kobold",
+        "model": "mob_kobold_digger",
         "tint": "#9c7a3c",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__9c7a3c__s20.webp"
+        "tintStrength": 0.12,
+        "still": "/guide-stills/mob_kobold_digger__9c7a3c__s12.webp"
       },
       {
         "name": "Gleamfolk Pixie",
@@ -3037,10 +3037,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 15,
         "rare": false,
         "templateId": "sporeling_gatherer",
-        "model": "mob_glub",
+        "model": "mob_woc_sporeling",
         "tint": "#d8b98a",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_glub__d8b98a__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_sporeling__d8b98a__s15.webp"
       },
       {
         "name": "Corrupted Sporeling",
@@ -3048,10 +3048,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 17,
         "rare": false,
         "templateId": "corrupted_sporeling",
-        "model": "mob_glub",
+        "model": "mob_woc_sporeling",
         "tint": "#5e4a72",
-        "tintStrength": 0.45,
-        "still": "/guide-stills/mob_glub__5e4a72__s45.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_sporeling__5e4a72__s15.webp"
       },
       {
         "name": "Fen Sprite",
@@ -3059,10 +3059,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 18,
         "rare": false,
         "templateId": "fen_sprite",
-        "model": "mob_kobold",
+        "model": "mob_woc_willow_sprite",
         "tint": "#cfe0ea",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__cfe0ea__s20.webp"
+        "tintStrength": 0.25,
+        "still": "/guide-stills/mob_woc_willow_sprite__cfe0ea__s25.webp"
       },
       {
         "name": "Gleaning Sprite",
@@ -3070,10 +3070,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 19,
         "rare": false,
         "templateId": "harvest_sprite",
-        "model": "mob_kobold",
+        "model": "mob_woc_willow_sprite",
         "tint": "#e8c878",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__e8c878__s20.webp"
+        "tintStrength": 0.25,
+        "still": "/guide-stills/mob_woc_willow_sprite__e8c878__s25.webp"
       },
       {
         "name": "Willow Sprite",
@@ -3081,10 +3081,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "willow_sprite",
-        "model": "mob_kobold",
+        "model": "mob_woc_willow_sprite",
         "tint": "#c8e0b8",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__c8e0b8__s20.webp"
+        "tintStrength": 0.25,
+        "still": "/guide-stills/mob_woc_willow_sprite__c8e0b8__s25.webp"
       },
       {
         "name": "Downs Bandit",
@@ -3092,10 +3092,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "downs_bandit",
-        "model": "mob_kobold",
+        "model": "mob_woc_goblin_cutthroat",
         "tint": "#5a8a46",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__5a8a46__s20.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_goblin_cutthroat__5a8a46__s10.webp"
       },
       {
         "name": "Hedge Gnome",
@@ -3103,10 +3103,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "hedge_gnome",
-        "model": "mob_kobold",
+        "model": "mob_woc_hedge_gnome",
         "tint": "#5a8a46",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__5a8a46__s20.webp"
+        "tintStrength": 0.08,
+        "still": "/guide-stills/mob_woc_hedge_gnome__5a8a46__s8.webp"
       },
       {
         "name": "Wreckfield Thief",
@@ -3114,10 +3114,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "wreck_thief",
-        "model": "mob_kobold",
+        "model": "mob_woc_goblin_cutthroat",
         "tint": "#5a8a46",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_kobold__5a8a46__s20.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_goblin_cutthroat__5a8a46__s10.webp"
       }
     ]
   },
@@ -3198,10 +3198,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 12,
         "rare": false,
         "templateId": "fen_troll",
-        "model": "mob_troll",
+        "model": "mob_woc_troll",
         "tint": "#229954",
         "tintStrength": 0.12,
-        "still": "/guide-stills/mob_troll__229954__s12.webp"
+        "still": "/guide-stills/mob_woc_troll__229954__s12.webp"
       },
       {
         "name": "Grubjaw the Glutton",
@@ -3220,10 +3220,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 19,
         "rare": false,
         "templateId": "dune_troll",
-        "model": "mob_troll",
+        "model": "mob_woc_troll",
         "tint": "#b07040",
         "tintStrength": 0.12,
-        "still": "/guide-stills/mob_troll__b07040__s12.webp"
+        "still": "/guide-stills/mob_woc_troll__b07040__s12.webp"
       }
     ]
   },
@@ -3307,10 +3307,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 19,
         "rare": false,
         "templateId": "boneclad_revenant",
-        "model": "skel_warrior",
+        "model": "mob_woc_boneclad_revenant",
         "tint": "#cacfd2",
-        "tintStrength": 0.25,
-        "still": "/guide-stills/skel_warrior__cacfd2__s25.webp"
+        "tintStrength": 0.08,
+        "still": "/guide-stills/mob_woc_boneclad_revenant__cacfd2__s8.webp"
       },
       {
         "name": "Barrow Wight",
@@ -3363,10 +3363,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 18,
         "rare": false,
         "templateId": "ice_wisp",
-        "model": "mob_ghost",
+        "model": "mob_woc_ice_wisp",
         "tint": "#bfe4ff",
-        "tintStrength": 0.55,
-        "still": "/guide-stills/mob_ghost__bfe4ff__s55.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_ice_wisp__bfe4ff__s10.webp"
       },
       {
         "name": "Stormcrag Elemental",
@@ -3374,10 +3374,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 18,
         "rare": false,
         "templateId": "stormcrag_elemental",
-        "model": "mob_elemental",
+        "model": "mob_woc_stormcrag_elemental",
         "tint": "#5dade2",
-        "tintStrength": 0.4,
-        "still": "/guide-stills/mob_elemental__5dade2.webp"
+        "tintStrength": 0.2,
+        "still": "/guide-stills/mob_woc_stormcrag_elemental__5dade2__s20.webp"
       },
       {
         "name": "Rime Elemental",
@@ -3385,10 +3385,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 19,
         "rare": false,
         "templateId": "rime_elemental",
-        "model": "mob_elemental",
+        "model": "mob_woc_stormcrag_elemental",
         "tint": "#9fd0f0",
-        "tintStrength": 0.4,
-        "still": "/guide-stills/mob_elemental__9fd0f0.webp"
+        "tintStrength": 0.2,
+        "still": "/guide-stills/mob_woc_stormcrag_elemental__9fd0f0__s20.webp"
       },
       {
         "name": "Shardlord Kazzix",
@@ -3396,10 +3396,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 18,
         "rare": true,
         "templateId": "shardlord_kazzix",
-        "model": "mob_elemental",
+        "model": "mob_woc_kazzix",
         "tint": "#aed6f1",
-        "tintStrength": 0.4,
-        "still": "/guide-stills/mob_elemental__aed6f1.webp"
+        "tintStrength": 0.06,
+        "still": "/guide-stills/mob_woc_kazzix__aed6f1__s6.webp"
       },
       {
         "name": "Lily Wisp",
@@ -3407,10 +3407,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 19,
         "rare": false,
         "templateId": "lily_wisp",
-        "model": "mob_ghost",
+        "model": "mob_woc_lily_wisp",
         "tint": "#d0f2c8",
-        "tintStrength": 0.55,
-        "still": "/guide-stills/mob_ghost__d0f2c8__s55.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_lily_wisp__d0f2c8__s15.webp"
       },
       {
         "name": "Gale Wisp",
@@ -3418,10 +3418,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "gale_wisp",
-        "model": "mob_elemental",
+        "model": "mob_woc_gale_wisp",
         "tint": "#bfe0e8",
-        "tintStrength": 0.4,
-        "still": "/guide-stills/mob_elemental__bfe0e8.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_gale_wisp__bfe0e8__s10.webp"
       },
       {
         "name": "Gloamkin Stargazer",
@@ -3429,10 +3429,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "nightkin_stargazer",
-        "model": "mob_nightkin",
+        "model": "mob_woc_gloamkin_stargazer",
         "tint": "#8fa8e0",
-        "tintStrength": 0.3,
-        "still": "/guide-stills/mob_nightkin__8fa8e0__s30.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_gloamkin_stargazer__8fa8e0__s10.webp"
       },
       {
         "name": "Gravenbark Shambler",
@@ -3440,10 +3440,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "gravenbark_shambler",
-        "model": "mob_treant",
+        "model": "mob_woc_treant",
         "tint": "#4e4a3a",
-        "tintStrength": 0.72,
-        "still": "/guide-stills/mob_treant__4e4a3a__s72.webp"
+        "tintStrength": 0.1,
+        "still": "/guide-stills/mob_woc_treant__4e4a3a__s10.webp"
       },
       {
         "name": "Wood Wraith",
@@ -3451,10 +3451,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "wood_wraith",
-        "model": "mob_ghost",
+        "model": "mob_woc_wood_wraith",
         "tint": "#9ab4a0",
-        "tintStrength": 0.55,
-        "still": "/guide-stills/mob_ghost__9ab4a0__s55.webp"
+        "tintStrength": 0.12,
+        "still": "/guide-stills/mob_woc_wood_wraith__9ab4a0__s12.webp"
       }
     ]
   },
@@ -3467,10 +3467,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 16,
         "rare": true,
         "templateId": "sethrael_palecoil",
-        "model": "mob_dragonkin",
+        "model": "mob_woc_sethrael",
         "tint": "#bcd2e6",
-        "tintStrength": 0.2,
-        "still": "/guide-stills/mob_dragonkin__bcd2e6__s20.webp"
+        "tintStrength": 0.04,
+        "still": "/guide-stills/mob_woc_sethrael__bcd2e6__s4.webp"
       },
       {
         "name": "Dragonkin Broodguard",
@@ -3505,10 +3505,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 4,
         "rare": false,
         "templateId": "riftspawn",
-        "model": "mob_demonalt",
+        "model": "mob_woc_riftspawn",
         "tint": "#7a3fb0",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_demonalt__7a3fb0__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_riftspawn__7a3fb0__s15.webp"
       }
     ]
   },
@@ -3521,10 +3521,10 @@ export const GUIDE_FAMILIES: GuideFamily[] = [
         "max": 20,
         "rare": false,
         "templateId": "gloam_strider",
-        "model": "mob_raptor",
+        "model": "mob_woc_gloam_strider",
         "tint": "#4c4a72",
-        "tintStrength": 0.35,
-        "still": "/guide-stills/mob_raptor__4c4a72__s35.webp"
+        "tintStrength": 0.15,
+        "still": "/guide-stills/mob_woc_gloam_strider__4c4a72__s15.webp"
       }
     ]
   }
@@ -22470,23 +22470,23 @@ export const GUIDE_MODELS: Record<string, GuideModelSpec> = {
     "idle": "Idle",
     "height": 2.05
   },
-  "mob_boar": {
-    "url": "models/creatures/wild_boar.glb",
-    "idle": "Idle1",
-    "height": 1.45,
-    "tintStrength": 0.4
-  },
-  "mob_spider": {
-    "url": "models/creatures/spider.glb",
-    "idle": "Spider_Idle",
-    "height": 1.4,
-    "tintStrength": 0.35
-  },
-  "mob_murloc": {
-    "url": "models/creatures/frog.glb",
+  "mob_woc_boar": {
+    "url": "models/creatures/woc_boar.glb",
     "idle": "Idle",
-    "height": 1.7,
-    "tintStrength": 0.45
+    "height": 1.45,
+    "tintStrength": 0.12
+  },
+  "mob_woc_spider": {
+    "url": "models/creatures/woc_spider.glb",
+    "idle": "Idle",
+    "height": 1.4,
+    "tintStrength": 0.15
+  },
+  "mob_woc_mudfin": {
+    "url": "models/creatures/woc_mudfin.glb",
+    "idle": "Idle",
+    "height": 1.8,
+    "tintStrength": 0.15
   },
   "mob_kobold_digger": {
     "url": "models/creatures/kobold.glb",
@@ -22506,10 +22506,10 @@ export const GUIDE_MODELS: Record<string, GuideModelSpec> = {
     "idle": "Idle",
     "height": 1.8
   },
-  "mob_troll": {
-    "url": "models/creatures/orc.glb",
+  "mob_woc_troll": {
+    "url": "models/creatures/woc_troll.glb",
     "idle": "Idle",
-    "height": 2.4,
+    "height": 2.6,
     "tintStrength": 0.12
   },
   "mob_grubjaw": {
@@ -22541,11 +22541,11 @@ export const GUIDE_MODELS: Record<string, GuideModelSpec> = {
       "models/chars/players/woc/armor/female_warlock_medium.glb"
     ]
   },
-  "mob_kobold": {
-    "url": "models/creatures/goblin.glb",
+  "mob_woc_bogtoad": {
+    "url": "models/creatures/woc_bogtoad.glb",
     "idle": "Idle",
-    "height": 2.1,
-    "tintStrength": 0.2
+    "height": 1.3,
+    "tintStrength": 0.15
   },
   "mob_ogre": {
     "url": "models/creatures/ogre.glb",
@@ -22553,25 +22553,29 @@ export const GUIDE_MODELS: Record<string, GuideModelSpec> = {
     "height": 2.8,
     "tintStrength": 0.12
   },
-  "mob_elemental": {
-    "url": "models/creatures/golelingevolved.glb",
-    "idle": "Flying_Idle",
-    "height": 2.2,
-    "hover": 0.3,
-    "tintStrength": 0.4
-  },
-  "skel_warrior": {
-    "url": "models/chars/enemies/skeleton_warrior.glb",
-    "idle": "Idle_Combat",
-    "height": 2.5,
-    "tintStrength": 0.25
-  },
-  "mob_dragonkin": {
-    "url": "models/creatures/dragonevolved.glb",
-    "idle": "Flying_Idle",
-    "height": 2.4,
-    "hover": 0.25,
+  "mob_woc_stormcrag_elemental": {
+    "url": "models/creatures/woc_stormcrag_elemental.glb",
+    "idle": "Idle",
+    "height": 3.2,
     "tintStrength": 0.2
+  },
+  "mob_woc_kazzix": {
+    "url": "models/creatures/woc_kazzix.glb",
+    "idle": "Idle",
+    "height": 3.2,
+    "tintStrength": 0.06
+  },
+  "mob_woc_boneclad_revenant": {
+    "url": "models/creatures/woc_boneclad_revenant.glb",
+    "idle": "Idle",
+    "height": 2.3,
+    "tintStrength": 0.08
+  },
+  "mob_woc_sethrael": {
+    "url": "models/creatures/woc_sethrael.glb",
+    "idle": "Idle",
+    "height": 1.6,
+    "tintStrength": 0.04
   },
   "mob_glimmerwisp": {
     "url": "models/creatures/glimmerwisp.glb",
@@ -22604,12 +22608,11 @@ export const GUIDE_MODELS: Record<string, GuideModelSpec> = {
     "yaw": -1.5707963267948966,
     "tintStrength": 0.2
   },
-  "mob_glub": {
-    "url": "models/creatures/glubevolved.glb",
-    "idle": "Flying_Idle",
-    "height": 1.4,
-    "hover": 0.15,
-    "tintStrength": 0.45
+  "mob_woc_sporeling": {
+    "url": "models/creatures/woc_sporeling.glb",
+    "idle": "Idle",
+    "height": 1.5,
+    "tintStrength": 0.15
   },
   "mob_dragon_egg": {
     "url": "models/creatures/dragon_egg.glb",
@@ -22623,60 +22626,111 @@ export const GUIDE_MODELS: Record<string, GuideModelSpec> = {
     "height": 2.2,
     "tintStrength": 0.1
   },
-  "mob_ghost": {
-    "url": "models/creatures/ghost.glb",
-    "idle": "Flying_Idle",
-    "height": 1.6,
-    "hover": 0.4,
-    "tintStrength": 0.55
+  "mob_woc_ice_wisp": {
+    "url": "models/creatures/woc_ice_wisp.glb",
+    "idle": "Idle",
+    "height": 1.2,
+    "hover": 0.5,
+    "tintStrength": 0.1
   },
-  "mob_stag": {
-    "url": "models/creatures/stag.glb",
+  "mob_woc_willow_sprite": {
+    "url": "models/creatures/woc_willow_sprite.glb",
+    "idle": "Idle",
+    "height": 1.4,
+    "tintStrength": 0.25
+  },
+  "mob_woc_stag": {
+    "url": "models/creatures/woc_stag.glb",
     "idle": "Idle",
     "height": 1.9,
-    "tintStrength": 0.35
+    "tintStrength": 0.12
   },
-  "mob_fox": {
-    "url": "models/creatures/fox.glb",
+  "mob_woc_gloam_fox": {
+    "url": "models/creatures/woc_gloam_fox.glb",
     "idle": "Idle",
-    "height": 1,
-    "tintStrength": 0.35
+    "height": 1.1,
+    "tintStrength": 0.12
   },
-  "mob_alpaca": {
-    "url": "models/creatures/alpaca.glb",
+  "mob_woc_lily_wisp": {
+    "url": "models/creatures/woc_lily_wisp.glb",
     "idle": "Idle",
-    "height": 1.7,
-    "tintStrength": 0.3
+    "height": 1.2,
+    "hover": 0.5,
+    "tintStrength": 0.15
   },
-  "mob_raptor": {
-    "url": "models/creatures/velociraptor.glb",
-    "idle": "Velociraptor_Idle",
+  "mob_woc_ram": {
+    "url": "models/creatures/woc_ram.glb",
+    "idle": "Idle",
     "height": 1.6,
-    "tintStrength": 0.35
+    "tintStrength": 0.15
   },
-  "mob_nightkin": {
-    "url": "models/creatures/tribal.glb",
-    "idle": "Flying_Idle",
+  "mob_woc_gloam_strider": {
+    "url": "models/creatures/woc_gloam_strider.glb",
+    "idle": "Idle",
+    "height": 1.6,
+    "tintStrength": 0.15
+  },
+  "mob_woc_gloamkin_stargazer": {
+    "url": "models/creatures/woc_gloamkin_stargazer.glb",
+    "idle": "Idle",
     "height": 1.9,
     "hover": 0.3,
-    "tintStrength": 0.3
+    "tintStrength": 0.1
   },
-  "mob_treant": {
-    "url": "models/creatures/yeti.glb",
+  "mob_woc_wood_wraith": {
+    "url": "models/creatures/woc_wood_wraith.glb",
     "idle": "Idle",
-    "height": 2.6,
-    "tintStrength": 0.72
+    "height": 2,
+    "hover": 0.3,
+    "tintStrength": 0.12
   },
-  "mob_crab": {
-    "url": "models/creatures/crabenemy.glb",
+  "mob_woc_treant": {
+    "url": "models/creatures/woc_treant.glb",
+    "idle": "Idle",
+    "height": 3,
+    "tintStrength": 0.1
+  },
+  "mob_woc_crab": {
+    "url": "models/creatures/woc_crab.glb",
+    "idle": "Idle",
+    "height": 1.2,
+    "tintStrength": 0.15
+  },
+  "mob_woc_topiary_stag": {
+    "url": "models/creatures/woc_stag.glb",
+    "idle": "Idle",
+    "height": 1.9,
+    "tintStrength": 0.6
+  },
+  "mob_woc_topiary_wolf": {
+    "url": "models/creatures/woc_topiary_wolf.glb",
+    "idle": "Idle",
+    "height": 1.47,
+    "tintStrength": 0.1
+  },
+  "mob_woc_hedge_gnome": {
+    "url": "models/creatures/woc_hedge_gnome.glb",
+    "idle": "Idle",
+    "height": 1.6,
+    "tintStrength": 0.08
+  },
+  "mob_woc_gale_wisp": {
+    "url": "models/creatures/woc_gale_wisp.glb",
+    "idle": "Idle",
+    "height": 1.6,
+    "hover": 0.4,
+    "tintStrength": 0.1
+  },
+  "mob_woc_goblin_cutthroat": {
+    "url": "models/creatures/woc_goblin_cutthroat.glb",
     "idle": "Idle",
     "height": 1.7,
-    "tintStrength": 0.35
+    "tintStrength": 0.1
   },
-  "mob_demonalt": {
-    "url": "models/creatures/demonalt.glb",
+  "mob_woc_riftspawn": {
+    "url": "models/creatures/woc_riftspawn.glb",
     "idle": "Idle",
-    "height": 2.1,
-    "tintStrength": 0.35
+    "height": 1.9,
+    "tintStrength": 0.15
   }
 };

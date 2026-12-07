@@ -1,13 +1,18 @@
 // The Nightbloom's dressing, render-only: fields of softly glowing lumen blossoms
-// that carry the realm's name, and glow lights at the two stone rings and the
-// Moonspring. Same contract as the sibling realm modules: build once,
+// that carry the realm's name, the colossal night elders at the realm's great
+// tree records, and glow lights at the two stone rings and the Moonspring. Same contract as the sibling realm modules: build once,
 // update(time) animates gently, glowLights join the renderer's rank-culled
 // fireLights budget. (The dreambeam shafts were removed at the user's request.)
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { NIGHTBLOOM_PROPS } from '../sim/content/nightbloom';
 import { hash2 } from '../sim/rng';
 import { terrainHeight, WATER_LEVEL } from '../sim/world';
 import { GFX } from './gfx';
+import { greatTreeScale } from './great_tree_look_core';
+import { activeWorldPromoted } from './promoted_scenery_gate';
+import { standWocGreatTree } from './woc_great_trees';
+import { WOC_BROAD_LEAF } from './woc_trees_core';
 
 export interface NightFeaturesView {
   group: THREE.Group;
@@ -148,6 +153,31 @@ export function buildNightFeatures(seed: number): NightFeaturesView {
         phase: index * 1.7,
       });
     });
+  }
+
+  // --- the night elders: colossal trunks under violet crowns ---
+  // The sim has always kept ten giant trunk colliders on the moonlit floor
+  // (NIGHTBLOOM_PROPS.greatTrees) and nothing ever drew them: a player walked
+  // into an invisible tree. Each record now carries the colossus, sized by the
+  // same rule as every other realm's giants so its roots stand on its collider.
+  if (!activeWorldPromoted('greatTrees')) {
+    for (const t of NIGHTBLOOM_PROPS.greatTrees ?? []) {
+      const y = terrainHeight(t.x, t.z, seed);
+      if (y < WATER_LEVEL) continue;
+      const tree = standWocGreatTree(
+        'colossus',
+        WOC_BROAD_LEAF.night,
+        t.x,
+        y,
+        t.z,
+        greatTreeScale(t.r, hash2(t.x, t.z, seed + 7301)),
+        hash2(t.z, t.x, seed + 7311) * Math.PI * 2,
+        undefined,
+        undefined,
+        (x, z) => terrainHeight(x, z, seed),
+      );
+      if (tree) group.add(tree);
+    }
   }
 
   // --- glow at the stone rings and the tarn: soft dream-fire ---

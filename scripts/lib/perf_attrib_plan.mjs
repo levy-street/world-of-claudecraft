@@ -17,6 +17,10 @@ export const PERF_ATTRIB_KNOB_CASES = [
   { knob: 'normalAnisotropy', gfxo: 'normalAnisotropy:1' },
   { knob: 'terrainRelief', gfxo: 'terrainRelief:0' },
   { knob: 'bladeCarpetRadius', gfxo: 'bladeCarpetRadius:0' },
+  // The low-preset level: the lighter tufts and the 96 yard band. On a level
+  // that already runs it (High) this row measures nothing, like any row whose
+  // low value the level shares.
+  { knob: 'meadowDetail', gfxo: 'meadowDetail:1' },
   { knob: 'cliffScree', gfxo: 'cliffScree:0' },
   { knob: 'cityClutter', gfxo: 'cityClutter:0' },
   // The low-preset ring radius, paired with its flag the way canopyDetailTaps is:

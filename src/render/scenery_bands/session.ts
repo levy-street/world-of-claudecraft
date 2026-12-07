@@ -5,6 +5,11 @@ import {
   GPU_WORK_PRIORITY,
   isGpuQueueShutdown,
 } from '../background_gpu_queue';
+import { distanceFadeEnabled, setDetailFade } from '../distance_fade';
+import { type FadeBand, SOURCE_DISSOLVE_YARDS } from '../distance_fade_core';
+import { setCollapseDissolve } from '../foliage_collapse';
+import { detailLine } from '../height_haze';
+import { offRealGround } from '../real_ground_core';
 import { prepareSceneryAtlas } from './atlas_preparation';
 import { buildSceneryBand, type SceneryBand } from './batches';
 import {
@@ -18,8 +23,12 @@ import { buildGiantSprites, type GiantSprites } from './giants';
 import { lowSceneryBandMaterial } from './material';
 import { SceneryNearSources } from './near';
 import {
+  LOW_BAND_BIT,
   LOW_SCENERY_BUDGET,
+  lowSceneryBandBit,
+  lowSceneryBandMask,
   lowSceneryRepresentation,
+  lowSourceReach,
   palmBudgetTree,
   placementDistance,
 } from './policy_core';
@@ -153,6 +162,7 @@ export class LowSceneryBands {
     const host = this.getHost();
     if (host.outdoor?.() === false) {
       this.active = false;
+      setCollapseDissolve(0);
       this.near.update(x, z, 0);
       for (const band of this.current?.bands ?? []) band.root.visible = false;
       if (this.current) this.current.giants.root.visible = false;
@@ -175,6 +185,7 @@ export class LowSceneryBands {
       // pending replacement after this session has declined ownership.
       this.sourceFailed = true;
       this.active = false;
+      setCollapseDissolve(0);
       this.current?.dispose();
       this.current = undefined;
       this.near.dispose();
@@ -198,30 +209,44 @@ export class LowSceneryBands {
     // A streamed root stays native until covered; existing prepared roots
     // retain their cheap bands throughout that root's asynchronous gate.
     this.near.update(x, z, this.active ? 60 : 0, this.exemptRoots);
+    // A real model dissolves in over its stand-in only while one stands there
+    // (distance_fade_core.ts); with no bands up, its window ends as it always did.
+    const fades = distanceFadeEnabled();
+    setCollapseDissolve(this.active && fades ? SOURCE_DISSOLVE_YARDS : 0);
     if (current) {
       for (const selected of current.selected) selected.fill(0);
       current.giantSelected.fill(0);
       if (this.active) {
+        // The detail line, not the fog's far plane: under the layered haze the
+        // fog runs on past it for the far land alone (height_haze_core.ts).
         const maxDistance =
-          host.scene.fog instanceof THREE.Fog ? host.scene.fog.far : LOW_SCENERY_BUDGET.fadeEnd;
+          host.scene.fog instanceof THREE.Fog
+            ? detailLine(host.scene.fog.far)
+            : LOW_SCENERY_BUDGET.fadeEnd;
+        setDetailFade(fades ? maxDistance : 0);
         for (let i = 0; i < current.items.length; i++) {
           const item = current.items[i];
-          if (this.sourceOwns(item)) continue;
-          const representation = lowSceneryRepresentation(item, x, z, false, maxDistance);
-          const band =
-            representation === 'middle'
-              ? 0
-              : representation === 'far'
-                ? 1
-                : representation === 'outer'
-                  ? 2
-                  : -1;
-          if (band >= 0) current.selected[band][i] = 1;
+          // No real ground can stand under it in this scope (real_ground_core.ts):
+          // from the Proving Shore the mainland's ground is never built, and its
+          // band scenery hung over the sea with nothing under it.
+          if (this.sourceOwns(item) || offRealGround(item.x, item.z)) continue;
+          // More than one band while two levels trade (distance_fade_core.ts).
+          // (a root with its own reach is placed by the mask on either arm: the
+          // old switch knows one line only and would leave a ring undrawn)
+          const reach = lowSourceReach(item.owner.name);
+          const mask =
+            fades || reach !== LOW_SCENERY_BUDGET.full
+              ? lowSceneryBandMask(item, x, z, maxDistance, reach)
+              : lowSceneryBandBit(lowSceneryRepresentation(item, x, z, false, maxDistance));
+          if (!mask) continue;
+          for (let band = 0; band < LOW_BAND_BIT.length; band++)
+            if (mask & LOW_BAND_BIT[band]) current.selected[band][i] = 1;
         }
         for (let i = 0; i < current.giantItems.length; i++) {
           const item = current.giantItems[i];
           if (
             !this.sourceOwns(item) &&
+            !offRealGround(item.x, item.z) &&
             lowSceneryRepresentation(item, x, z, true, maxDistance) === 'sprite'
           )
             current.giantSelected[i] = 1;
@@ -292,8 +317,21 @@ export class LowSceneryBands {
               }
               if (index === 0) {
                 if (isBark) return { triangles: 48, mode: 'coarse' };
+                // A hedge wall of the Great Maze takes the lighter level its own file
+                // carries (1,234 triangles of its 4,214, texture mapping kept): the
+                // careful cut stops above that, and the loose ones smear its paint
+                // into dull green at fifty yards, where over a hundred can stand.
+                if (item.owner.name === 'garden-features')
+                  return { triangles: 512, mode: 'stored' };
                 return { triangles: regional ? 256 : 512, mode: regional ? 'palm' : 'quality' };
               }
+              // A garden piece is a painted hedge: the loose cut scrambled its paint
+              // into a dark band along the horizon, so the far band keeps the stored
+              // level too. Only the outer band, deep in the haze, takes the loose cut.
+              if (item.owner.name === 'garden-features')
+                return index === 1
+                  ? { triangles: 512, mode: 'stored' }
+                  : { triangles: 24, mode: 'coarse' };
               const isLeaf = /leaves|foliage|canopy|needle|palm|frond|bush|fern|vine/i.test(
                 matName,
               );
@@ -302,7 +340,7 @@ export class LowSceneryBands {
                 mode: 'coarse',
               };
             },
-            material: lowSceneryBandMaterial,
+            material: (source) => lowSceneryBandMaterial(source, name as FadeBand),
             localCoordinates: false,
             prepare,
             gate: async (root) => {
@@ -398,6 +436,7 @@ export class LowSceneryBands {
     };
   }
   dispose(): void {
+    setCollapseDissolve(0);
     if (this.disposed) return;
     this.disposed = true;
     this.active = false;

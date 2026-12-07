@@ -36,6 +36,21 @@
 //                 geometry across its cells, which is the A/B arm for pricing
 //                 the binding on a driver whose vertex-state changes cost
 //                 more than three's attribute re-setup
+//   inkmask     - the ink outline's ghost mask (post_output_grade.ts): off inks
+//                 a camera ghost's edges again, the before arm of that fix
+//   distfade    - the draw distance's fade-ins on Low (distance_fade_core.ts):
+//                 off puts every line back to a switch (a real tree replaces
+//                 its stand-in in one frame, the stand-in levels swap whole,
+//                 the last one ends at the detail line), the before arm for a
+//                 look or for pricing the screen door
+//   gardenpack  - the Great Maze's per-piece near cap on Low
+//                 (scenery_bands/near.ts PACKED_ROOTS): off draws all 163
+//                 hedge pieces whole from anywhere in the Evergarden, the
+//                 before arm for pricing it or checking the stand-ins
+//   farland     - the far land behind the haze knee, on every profile
+//                 (foliage_impostor.ts activeFarFieldPolicy): off is the fog
+//                 wall arm (no far mesh, fog solid at the detail line), the
+//                 before arm for a look or a side by side comparison in one build
 //   farvista    - the whole coarse far-vista terrain layer (far_terrain); off
 //                 is the A/B that says whether a suspect distant surface is
 //                 this layer or the real splat terrain underneath it

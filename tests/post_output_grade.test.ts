@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { CEL_INK_GLSL } from '../src/render/post_cel_ink_glsl';
+import {
+  CEL_INK_FADE_NEAR,
+  CEL_INK_GLSL,
+  CEL_INK_LENS_CLEAR,
+  CEL_INK_LENS_FULL,
+  CEL_INK_MARK_CLEAR,
+  CEL_INK_MARK_FULL,
+} from '../src/render/post_cel_ink_glsl';
 import { FINITE_GUARD_GLSL } from '../src/render/post_finite_guard_glsl';
 import { OUTPUT_GRADE_FRAGMENT_SHADER, OutputGradePass } from '../src/render/post_output_grade';
 
@@ -276,6 +283,32 @@ describe('cel ink arm on the output grade (`?cel=on`)', () => {
     expect(spiritAt).toBeGreaterThan(armAt);
     expect(shader.lastIndexOf('#ifdef CEL_INK', armAt)).toBeGreaterThan(grainAt);
     expect(shader).toContain(`#ifdef CEL_INK\n  ${CEL_INK_GLSL}\n  #endif`);
+  });
+
+  it('draws no ink on what stands at the lens, and brings it in over a short band', () => {
+    // Whatever is this close to the chase camera is something the camera is
+    // inside or pressed against (a ghosted wall, a blade of grass on the glass).
+    expect(CEL_INK_LENS_CLEAR).toBeGreaterThan(1);
+    expect(CEL_INK_LENS_FULL).toBeGreaterThan(CEL_INK_LENS_CLEAR);
+    // the player stands a boom away, well past the band, and inside the far fade
+    expect(CEL_INK_LENS_FULL).toBeLessThan(CEL_INK_FADE_NEAR);
+    expect(CEL_INK_GLSL).toContain(
+      `smoothstep(${CEL_INK_LENS_CLEAR.toFixed(1)}, ${CEL_INK_LENS_FULL.toFixed(1)}, celDist)`,
+    );
+  });
+
+  it('skips a pixel a camera ghost has marked in the scene alpha', () => {
+    // one tap, taken only where there is ink to keep
+    expect(CEL_INK_GLSL).toContain('uniform sampler2D tCelMask;');
+    expect(CEL_INK_GLSL).toContain(
+      `smoothstep(${CEL_INK_MARK_CLEAR.toFixed(1)}, ${CEL_INK_MARK_FULL.toFixed(1)}, texture(tCelMask, uv).a)`,
+    );
+    expect(CEL_INK_GLSL).toMatch(/if \(amount > 0\.0\) \{\s+amount \*= smoothstep/);
+    // a ghost writes zero; a blended surface over an opaque one (alpha a over 1)
+    // leaves a*a + 1 - a, never under three quarters: the band sits between
+    const blendedFloor = Math.min(...[0, 0.25, 0.5, 0.75, 1].map((a) => a * a + 1 - a));
+    expect(CEL_INK_MARK_CLEAR).toBeGreaterThan(0);
+    expect(CEL_INK_MARK_FULL).toBeLessThan(blendedFloor);
   });
 
   it('clamps every ink tap into the rendered sub-rect so the region cannot bleed', () => {

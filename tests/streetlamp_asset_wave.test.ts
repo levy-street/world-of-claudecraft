@@ -41,7 +41,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_amberfall_crystal',
     height: 5.5,
-    sha256: 'c501b2402d74408fb6d84abb6c5a6665b22cc3240a5ae37f0c8a3ecbcd309d89',
+    sha256: '4e747b195c3efd915ca01a3e4de07a04b7a3c79c4f1e446193f00eaa074f12d2',
     materials: 4,
     textures: 3,
     glass: true,
@@ -63,7 +63,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_eastbrook_civic',
     height: 5.5,
-    sha256: '892cc4a627f540bdfd88de2a57ab0016a0eaa46c3a66ef28b953cc8e15203ec4',
+    sha256: 'b6faaa4db22e54787c056e3edae27aabd5d3896e544bdd741b1ea102550ff282',
     materials: 4,
     textures: 3,
     glass: true,
@@ -74,7 +74,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_evergarden_flower',
     height: 5.5,
-    sha256: '463e9617c70fe98d1f236760dc2ce34d21bf87dbfac6d8c1d11b4e6bc1921950',
+    sha256: 'bae8db16a97f202e997b5e571e62c39bb208c2050f99f30a5565b4a5a2422784',
     materials: 5,
     textures: 4,
     glass: true,
@@ -96,7 +96,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_frostveil_icicle',
     height: 5.5,
-    sha256: '71648b51d8ba8d276ec9d37628570b7a5c6bc7c33dbc852955e5d3c2f39be9d6',
+    sha256: '12ae3864b9939d343dee82ab05d7bd8983101f3c669837fabda019433abbd132',
     materials: 5,
     textures: 4,
     glass: true,
@@ -107,7 +107,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_galecrest_mast',
     height: 5.5,
-    sha256: '13e199cf7ccd6a114faaf3b30ee6ec2d171485f300134619523b441cd29d1e5b',
+    sha256: 'fed97056ae7bbb511b346ff3d68176e559c23df7d0e237545b87656d59e08529',
     materials: 3,
     textures: 2,
     glass: true,
@@ -129,7 +129,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_nightbloom_moonflower',
     height: 5.5,
-    sha256: 'b29ab475d85234ba0ece99e15bd543139aab78452a6ab77def39891b05d5187a',
+    sha256: 'f3ac7d7cca0848ca06eca81f427cf4a3e53a2174d633a005bdd7b1046ed09f0f',
     materials: 4,
     textures: 3,
     glass: true,
@@ -140,7 +140,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_palmreach_totem',
     height: 5.5,
-    sha256: '0f387548729d1fee213fb7749723853709d9435b9ba32b72e75f791d6ee0afc0',
+    sha256: '73364a16983633aa028f97dcfae55ea107e65d946d55306cf4573c67ae07d230',
     materials: 3,
     textures: 2,
     glass: true,
@@ -162,7 +162,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_veiled_crystal',
     height: 5.5,
-    sha256: 'e75867d3820fb951ba0e9db2ec4c7ccb50a751844e3563fcb380a9d01ebf9e9b',
+    sha256: '7280e483295de1b8cd2e25d28a30987778afcb73ca11a66c6869992fa22cd59d',
     materials: 4,
     textures: 3,
     glass: true,
@@ -173,7 +173,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_willowfen_reed',
     height: 5.5,
-    sha256: 'fec11b43a0af526618bdbf0f5ea377e8ee2abec534152b03f29736dc11be3a78',
+    sha256: 'b1122ae95e9271834f8e3cf3a90d80c568551dab63406fe4679e280400949295',
     materials: 3,
     textures: 2,
     glass: true,
@@ -184,7 +184,7 @@ const ACCEPTED_ASSETS = [
   {
     name: 'streetlamp_wraithwood_ghost',
     height: 5.5,
-    sha256: '0fe1ffd69277032fb0040f4855b57b8e40f4a12246bdfe08bc25d002a447d09d',
+    sha256: '774197d629ba5cddf8337a843ecf978aa455d5228cf7f0187f9ab8b3bc9d0e91',
     materials: 4,
     textures: 3,
     glass: true,
@@ -425,7 +425,7 @@ describe('accepted streetlamp and Frostveil ice asset wave', () => {
       expect((bounds.min[2] + bounds.max[2]) * 0.5, `${accepted.name} Z center`).toBeCloseTo(0, 3);
     }
 
-    expect(totalBytes).toBe(1_525_052);
+    expect(totalBytes).toBe(1_562_836);
     expect(totalBytes).toBeLessThanOrEqual(1.5 * 1024 * 1024);
   });
 });

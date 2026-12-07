@@ -608,6 +608,82 @@ describe('a WOC character with the work queue behind it', () => {
     return { h, queue, body, resident, rideQueue };
   }
 
+  it("fits a prepared file to a race wearer's build as a unit of its own, before its attach unit", async () => {
+    const { h, queue, resident, rideQueue } = await world('medium');
+    // (the store knows the fit's rig from an earlier body's build)
+    h.packs.noteWocArmorRig(model(), manifest);
+    const url = await resident('medium');
+    // an orc's body: the fixture body with its `base` target (the base body 0.04 behind it in
+    // z), prepared and stamped as the orc's (in the harness's own module world)
+    const fit = await import('../src/render/characters/woc_race_armor_fit');
+    const race = await import('../src/render/characters/woc_race_body');
+    const orcModel = (): THREE.Group => {
+      const m = model();
+      const mesh = m.getObjectByName('Character_Body') as THREE.SkinnedMesh;
+      const count = mesh.geometry.getAttribute('position').count;
+      mesh.geometry.morphAttributes.position = [
+        new THREE.Float32BufferAttribute(
+          Array.from({ length: count * 3 }, (_, k) => (k % 3 === 2 ? -0.04 : 0)),
+          3,
+        ),
+      ];
+      mesh.geometry.morphTargetsRelative = true;
+      mesh.morphTargetDictionary = { base: 0 };
+      mesh.morphTargetInfluences = [0];
+      fit.prepareWocRaceArmorFit(m, 'orc', 'male');
+      race.stampWocRaceBody(m, 'orc', 'male');
+      return m;
+    };
+    const wearer = (body: THREE.Group) => {
+      const host = h.hostOf(body);
+      h.dressing.attachWocArmorAtBuild(host.model, manifest, undefined, true, 'crowd');
+      const d = new h.dressing.WocArmorDressing(host, manifest, 'crowd');
+      d.want(['test']);
+      host.schedule = rideQueue(queue);
+      return { host, d };
+    };
+    const helmZ = (body: THREE.Object3D): number => {
+      const helm = body.getObjectByName(partNames('test')[0]) as THREE.Mesh;
+      return helm.geometry.getAttribute('position').getZ(0);
+    };
+    // a human wearer of the prepared file waits on nothing: born wearing it
+    const human = wearer(model());
+    expect(h.packs.wocArmorContainers(human.host.model)).toHaveLength(1);
+    expect(queue.units).toEqual([]);
+    // an orc wearer is born in its suit: the file waits on its fit to the orc, ONE unit at
+    // the stand-ins' priority, asked for however often the frames poll
+    const orc = wearer(orcModel());
+    expect(h.packs.wocArmorContainers(orc.host.model)).toEqual([]);
+    expect(orc.d.poll()).toBe(false);
+    expect(orc.d.poll()).toBe(false);
+    expect(queue.kinds()).toEqual(['woc-armor-fit']);
+    expect(queue.labels()).toEqual(['woc-armor-fit:orc:male:test:medium']);
+    expect(queue.units[0].priority).toBe(GPU_WORK_PRIORITY.VISIBLE_PREWARM);
+    expect(orc.d.isWaiting).toBe(true);
+    // the unit fits the file, named in the CPU build ledger under its own kind
+    h.spans.length = 0;
+    queue.runOne('woc-armor-fit');
+    expect(h.spans).toContain('view:woc-armor-fit');
+    const fitted = h.spans.filter((k) => k === 'view-part:woc-armor-fit').length;
+    expect(fitted).toBeGreaterThan(0);
+    // the next frame asks for the attach unit, which only binds: nothing fitted again
+    orc.d.poll();
+    expect(queue.kinds()).toEqual(['woc-armor-attach']);
+    queue.drain();
+    orc.d.poll();
+    expect(h.packs.wocArmorContainers(orc.host.model)).toHaveLength(1);
+    expect(h.spans.filter((k) => k === 'view-part:woc-armor-fit').length).toBe(fitted);
+    // the orc draws the file moved to its build, the human the file as it is
+    expect(helmZ(orc.host.model)).toBeCloseTo(0.04, 5);
+    expect(helmZ(human.host.model)).toBeCloseTo(0, 5);
+    // a second orc finds the file fitted: born wearing it, no unit asked for
+    const second = wearer(orcModel());
+    expect(h.packs.wocArmorContainers(second.host.model)).toHaveLength(1);
+    expect(helmZ(second.host.model)).toBeCloseTo(0.04, 5);
+    expect(queue.units).toEqual([]);
+    expect(url).toBe(h.core.wocArmorPackUrl('male', 'test', 'medium'));
+  });
+
   it('prepares a landed file once, as a unit of its own, then attaches each waiting wearer as one unit, never inside a poll', async () => {
     const { h, queue, body } = await world('medium');
     const url = h.core.wocArmorPackUrl('male', 'test', 'medium');

@@ -177,6 +177,70 @@ describe('radio groups', () => {
   });
 });
 
+describe('Body Type: race', () => {
+  const groups = () => [
+    ...host.querySelectorAll<HTMLElement>('.whb-panel-body [role="radiogroup"]'),
+  ];
+
+  it('paints the four races as a labelled radio group of their own, above the body type', () => {
+    mount();
+    const [race, body] = groups();
+    expect(groups()).toHaveLength(2);
+    expect(race.classList.contains('whb-opts-race')).toBe(true);
+    expect(race.classList.contains('whb-opts-body')).toBe(false);
+    expect(body.classList.contains('whb-opts-body')).toBe(true);
+    expect(race.getAttribute('aria-label')).toBe('Race');
+    expect(body.getAttribute('aria-label')).toBe('Body Type');
+    // the visible label above each group is the same t() text
+    expect(race.previousElementSibling?.className).toBe('whb-section-label');
+    expect(race.previousElementSibling?.textContent).toBe('Race');
+    expect(body.previousElementSibling?.textContent).toBe('Body Type');
+    expect(radios(race).map((b) => b.querySelector('.whb-opt-label')?.textContent)).toEqual([
+      'Human',
+      'Orc',
+      'Gnome',
+      'Goblin',
+    ]);
+    expect(radios(race).map((b) => b.getAttribute('aria-checked'))).toEqual([
+      'true',
+      'false',
+      'false',
+      'false',
+    ]);
+    // one Tab stop per group, never one for the page
+    expect(radios(race).filter((b) => b.tabIndex === 0)).toHaveLength(1);
+    expect(radios(body).filter((b) => b.tabIndex === 0)).toHaveLength(1);
+  });
+
+  it('picks a race, keeps the focus on it through the repaint, and never leaves its group on the arrows', () => {
+    mount();
+    const orc = byLabel('Orc');
+    orc.focus();
+    orc.click();
+    expect(last().race).toBe('orc');
+    expect((document.activeElement as HTMLElement).dataset.focusKey).toBe('race:orc');
+    // the body type is still the one it was: a race is not a body pick
+    expect(last().gender).toBe('male');
+    // arrow on from the last race: wraps inside the race group, never into Type A / Type B
+    const goblin = byLabel('Goblin');
+    goblin.focus();
+    key(goblin, 'ArrowRight');
+    expect((document.activeElement as HTMLElement).dataset.focusKey).toBe('race:human');
+    expect(last().race).toBe('human');
+    expect(last().gender).toBe('male');
+  });
+
+  it('shows the picked race its own skin tones', () => {
+    mount();
+    byLabel('Goblin').click();
+    tab('skinTone').click();
+    const swatches = [...host.querySelectorAll<HTMLButtonElement>('.whb-swatches-skin .whb-sw')];
+    expect(swatches).toHaveLength(16);
+    // the goblin's own default tone is the checked swatch, not Custom
+    expect(swatches.filter((b) => b.classList.contains('sel'))).toHaveLength(1);
+  });
+});
+
 describe('Body Type', () => {
   it('labels Type A and Type B; the letter tile is t() text hidden from assistive tech', () => {
     mount();

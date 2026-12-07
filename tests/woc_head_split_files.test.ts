@@ -153,12 +153,31 @@ function sampledTextures(json: GlbJson): Set<number> {
 }
 
 describe('woc head split files', () => {
-  it('ships exactly the catalog split files for both head types', () => {
+  it('ships exactly the catalog split files for both head types, and one face file a race head', () => {
     const onDisk = readdirSync(path.join(PUBLIC, HEAD_DIR))
       .filter((f) => f.startsWith('head_'))
       .map((f) => `${HEAD_DIR}/${f}`)
       .sort();
-    const catalog = [...wocHeadAllUrls('a'), ...wocHeadAllUrls('b')];
+    // a race's head is its own sculpted face (its core) wearing its fit's human hairstyles,
+    // facial hair and piercings (woc_race_face_core.ts): its catalog is its face, its human
+    // head's core (where the piercings ship) and those files
+    const faces: string[] = [];
+    for (const [types, human] of [
+      [['oa', 'ga', 'na'], 'a'],
+      [['ob', 'gb', 'nb'], 'b'],
+    ] as const) {
+      const hairAndBeards = wocHeadAllUrls(human).filter((u) => u !== wocHeadCoreUrl(human));
+      for (const type of types) {
+        expect(wocHeadCoreUrl(type)).toBe(`${HEAD_DIR}/head_type_${type}_core.glb`);
+        expect(wocHeadAllUrls(type)).toEqual([
+          wocHeadCoreUrl(type),
+          wocHeadCoreUrl(human),
+          ...hairAndBeards,
+        ]);
+        faces.push(wocHeadCoreUrl(type));
+      }
+    }
+    const catalog = [...wocHeadAllUrls('a'), ...wocHeadAllUrls('b'), ...faces];
     expect(new Set(catalog).size).toBe(catalog.length);
     expect(onDisk).toEqual([...catalog].sort());
   });

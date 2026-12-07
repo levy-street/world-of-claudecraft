@@ -66,6 +66,7 @@
 // layer, its slot rows read off the pieces' own materials.
 import type * as THREE from 'three';
 import type { GeometryLodLevel } from '../assets/geometry_lod';
+import { recordBuildSpan } from '../build_spans';
 import { cloneMaterialWithHooks } from '../material_clone_hooks';
 import { logAssetMissOnce } from './asset_miss_log';
 import { SURFACE_RESPONSE_PROGRAM } from './surface_response';
@@ -82,6 +83,7 @@ import {
   type WocHeadTintedRole,
   type WocHeadTintRef,
   type WocLinearRgb,
+  type WocTintSurface,
   wocHeadLookFromAppearance,
 } from './woc_head_look_core';
 import {
@@ -101,13 +103,18 @@ import {
   hangWocHeadNamed,
   hangWocHeadPieces,
   unhangWocHeadPieces,
+  WOC_HEAD_TINT_BAND_KEY,
   WOC_HEAD_TINT_REF_KEY,
   WOC_HEAD_TINT_ROLE_KEY,
+  WOC_HEAD_TINT_SURFACE_KEY,
+  WOC_HEAD_WARP_LABEL,
   type WocHeadRig,
+  warpWocHeadPieces,
   wocHeadFileMaterial,
   wocHeadFilePieceNames,
   wocHeadFileResident,
   wocHeadFileState,
+  wocHeadPiecesAwaitWarp,
   wocHeadRigOf,
 } from './woc_head_packs';
 import {
@@ -132,6 +139,7 @@ import {
   wocHeadMergeOneSided,
   wocHeadTintOf,
 } from './woc_head_tint';
+import { followWocRacePiercings } from './woc_race_piercings';
 import { type WocBodyAtlas, wocMeshTint, wocTintStrength } from './woc_skin_tint_core';
 
 /** The character-visual side of a late attach (woc_armor_dressing.ts's host shape). */
@@ -176,6 +184,8 @@ export function wocHeadTintTarget(mesh: THREE.Object3D, type: WocHeadType): WocH
       name: mesh.name,
       role: mesh.userData[WOC_HEAD_TINT_ROLE_KEY] as WocHeadTintedRole | undefined,
       ref: mesh.userData[WOC_HEAD_TINT_REF_KEY] as WocLinearRgb | undefined,
+      surface: mesh.userData[WOC_HEAD_TINT_SURFACE_KEY] as WocTintSurface | undefined,
+      band: mesh.userData[WOC_HEAD_TINT_BAND_KEY] as [number, number] | undefined,
       armorPart: !!mesh.userData.wocArmorPart,
     },
     type,
@@ -281,6 +291,9 @@ export class WocHeadDressing {
   /** Live with every wanted piece shown: the per-frame poll has nothing to do. */
   private settled = false;
   private helm = false;
+  /** The worn kit has a collar on the neck (the race conform's test): the neck tucks under it
+   *  (woc_head_look_core.ts wocHeadCollarMorphs, which also reads `helm`). */
+  private collar = false;
   /** A worn piece that replaces the whole head (the seasonal pumpkin): nothing of the
    *  head draws while it stands, the pieces stay hung for the moment it comes off. */
   private headless = false;
@@ -324,6 +337,9 @@ export class WocHeadDressing {
   private mergeQueued: object | null = null;
   /** The late hang on the host's work queue (one unit per head at a time); null: none. */
   private hangQueued: object | null = null;
+  /** A race head's reshape of the pieces it is about to hang, on the host's work queue ahead
+   *  of the hang (one unit per head at a time); null: none. */
+  private warpQueued: object | null = null;
   /** The head drew through a translucent effect at the last look (effectsChanged). */
   private translucent = false;
   /** A mount was taken straight down again: the body is about to turn translucent (the
@@ -433,6 +449,13 @@ export class WocHeadDressing {
    *  it bald or clean shaven. Null until live. */
   get drawnLook(): WocHeadLook | null {
     return this.drawnHead;
+  }
+
+  /** The face shapes of the look drawn right now as the player set them (its sliders), before
+   *  anything a helm or a collar holds them to: a portrait taking the helm off stands them
+   *  back (woc_portrait_bounds.ts uncoverWocPortraitHead). */
+  get drawnOwnMorphs(): Readonly<Record<string, number>> {
+    return (this.held?.state ?? this.state).morphs;
   }
 
   /** The head nodes drawn right now (empty until live): the far bake keys on them. */
@@ -699,6 +722,15 @@ export class WocHeadDressing {
     return true;
   }
 
+  /** The worn kit has a collar on the neck (the neck tucks under it, a human head's only with
+   *  a helm or hood on as well: woc_head_look_core.ts wocHeadCollarMorphs). Drawn at the next
+   *  `apply` (the host's dressing pass ends with one); true when it changed. */
+  setCollar(collar: boolean): boolean {
+    if (collar === this.collar) return false;
+    this.collar = collar;
+    return true;
+  }
+
   /** Draw no part of the head (a worn piece stands in for all of it). False when
    *  nothing changed. */
   setHeadless(headless: boolean): boolean {
@@ -740,8 +772,9 @@ export class WocHeadDressing {
       if (on) this.drawn.add(name);
     }
     // the look's morphs by name, the crown and scalp tucks following the DRAWN hairstyle
-    // (and a hair-hiding helm raising the crown), on every hung piece carrying each
-    const morphs = wocHeadDrawnMorphs(draw, look ?? draw.look, this.helm);
+    // (and a hair-hiding helm raising the crown and folding a race face's ears, a collar
+    // tucking its neck), on every hung piece carrying each
+    const morphs = wocHeadDrawnMorphs(draw, look ?? draw.look, this.helm, this.collar);
     for (const mesh of rig.meshes) {
       const dict = mesh.morphTargetDictionary;
       const influences = mesh.morphTargetInfluences;
@@ -751,6 +784,8 @@ export class WocHeadDressing {
         if (at !== undefined) influences[at] = morphs[name];
       }
     }
+    // ...and a race face's piercings ride its part shapes at those weights
+    followWocRacePiercings(this.type, rig.pieces);
     // the stand-in first: one the drawn head no longer matches drops here and hands its
     // pieces their layers back, before any of them leaves
     this.syncMerged();
@@ -844,6 +879,7 @@ export class WocHeadDressing {
     // nothing would ask for its next band until the head asks again, if it ever does.
     this.mergeQueued = null;
     this.hangQueued = null;
+    this.warpQueued = null;
     for (const pending of [...this.revealing]) {
       if (this.revealing.has(pending)) this.askReveal(pending);
     }
@@ -887,6 +923,7 @@ export class WocHeadDressing {
             material,
             role: (mesh.userData[WOC_HEAD_TINT_ROLE_KEY] as WocHeadTintedRole | undefined) ?? null,
             ref: (mesh.userData[WOC_HEAD_TINT_REF_KEY] as WocLinearRgb | undefined) ?? null,
+            band: (mesh.userData[WOC_HEAD_TINT_BAND_KEY] as [number, number] | undefined) ?? null,
           });
         });
       }
@@ -1052,6 +1089,11 @@ export class WocHeadDressing {
     if (!ready) return false;
     const schedule = this.host.schedule;
     if (!schedule) return this.hangResident();
+    // a race head's pieces no body of its race has hung yet are reshaped first, as a unit of
+    // their own (woc_race_head_warp.ts): the hang after only clones them. One unit at a time,
+    // and nothing hangs while it waits
+    if (this.warpQueued) return false;
+    if (this.queueWarp(schedule)) return false;
     // one unit at a time: a frame that only waits on it hangs nothing
     if (this.hangQueued) return false;
     const unit = {};
@@ -1068,6 +1110,39 @@ export class WocHeadDressing {
     }, `${WOC_HEAD_HANG_LABEL}:${this.type}`);
     asked = true;
     return hung;
+  }
+
+  /** Ask for the reshape of the wanted pieces of a race head that are still to be made (a
+   *  unit of the host's work queue under WOC_HEAD_WARP_LABEL). True when one was asked for;
+   *  false when nothing waits on a reshape (a human head, pieces made already). The unit
+   *  reads the look again when it runs; the next poll then asks for the hang. */
+  private queueWarp(schedule: NonNullable<WocHeadDressingHost['schedule']>): boolean {
+    const waiting = (url: string): readonly string[] | null => {
+      const names = this.wantPieces.get(url);
+      if (!names || this.refused.has(url) || !wocHeadFileResident(url)) return null;
+      const lacking = names.filter(this.isLacking);
+      return lacking.length > 0 && wocHeadPiecesAwaitWarp(this.host.model, this.type, url, lacking)
+        ? lacking
+        : null;
+    };
+    if (!this.wantUrls.some((url) => waiting(url) !== null)) return false;
+    const unit = {};
+    this.warpQueued = unit;
+    schedule(() => {
+      // dropped with its queue, or the body disposed since: it reshapes nothing
+      if (this.warpQueued !== unit) return;
+      this.warpQueued = null;
+      const started = performance.now();
+      for (const url of this.wantUrls) {
+        const lacking = waiting(url);
+        if (lacking) warpWocHeadPieces(this.host.model, this.type, url, lacking);
+      }
+      // its own view-lane kind: it runs from the queue, never inside a view build
+      recordBuildSpan('view:woc-head-warp', performance.now() - started, started);
+      // run later by the queue, outside any poll: the next frame's poll asks for the hang
+      this.settled = false;
+    }, `${WOC_HEAD_WARP_LABEL}:${this.type}`);
+    return true;
   }
 
   /** Hang what the wanted look lacks out of the files resident now: the unit hangWanted
@@ -1164,11 +1239,11 @@ export class WocHeadDressing {
     // without the hook, and would read as wrapped while drawing untinted
     let out = source;
     if (!wocHeadTintOf(source)) {
-      const key = `${source.uuid}|${tint.role}|${tint.surface ?? ''}|${tint.ref.join(',')}`;
+      const key = `${source.uuid}|${tint.role}|${tint.surface ?? ''}|${tint.ref.join(',')}|${tint.band?.join(',') ?? ''}`;
       const hit = this.wrapped.get(key);
       out = hit ?? cloneMaterialWithHooks(source);
       if (!hit) {
-        attachWocHeadTint(out, tint.role, tint.ref, tint.surface);
+        attachWocHeadTint(out, tint.role, tint.ref, tint.surface, tint.band);
         this.wrapped.set(key, out);
       }
     }
@@ -1185,8 +1260,9 @@ export class WocHeadDressing {
 
   /** Free this visual's wrapped materials (their programs are shared and stay linked). */
   dispose(): void {
-    // a hang still on the queue belongs to a body that is gone
+    // a hang (or a reshape) still on the queue belongs to a body that is gone
     this.hangQueued = null;
+    this.warpQueued = null;
     this.merge?.dispose();
     this.merge = null;
     this.mergedUniforms = null;

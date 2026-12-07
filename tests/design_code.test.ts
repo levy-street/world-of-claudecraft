@@ -36,6 +36,7 @@ import {
   WOC_PIERCING_IDS,
   wocHeadSlotIds,
 } from '../src/render/characters/woc_head_catalog';
+import { WOC_RACES } from '../src/render/characters/woc_race_core';
 
 /** Deterministic LCG so the randomized round trip is reproducible. */
 function seededRand(seed: number): () => number {
@@ -87,6 +88,7 @@ describe('design code field registry', () => {
       'headshape',
       'headbeard',
       'size',
+      'race',
     ]);
   });
 
@@ -130,6 +132,7 @@ describe('face code (the WOC face builder Share page)', () => {
       'headeyes',
       'headpiercing',
       'headshape',
+      'race',
     ]);
     const known = new Set(DESIGN_FIELDS.map((f) => f.id));
     for (const id of WOC_FACE_CODE_FIELDS) expect(known.has(id), id).toBe(true);
@@ -213,6 +216,7 @@ describe('design code drift guard', () => {
     headEyes: wocHeadSlotIds('eyes'),
     headPiercing: WOC_PIERCING_IDS,
     headBeard: wocHeadSlotIds('beard'),
+    race: WOC_RACES,
   };
 
   it('round-trips a non-default value for EVERY appearance field except body', () => {

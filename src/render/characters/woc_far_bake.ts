@@ -50,12 +50,14 @@ import {
 } from './woc_far_head';
 import { WOC_FAR_HEAD_GROUP_KEY, type WocFarHeadPose, wocFarTintKey } from './woc_far_head_core';
 import type { WocFarGroupTint } from './woc_far_tint';
-import { wocHeadTypeForGender } from './woc_head_catalog';
 import { applyWocHeadBakeVisibility, wocHeadTintTarget } from './woc_head_dressing';
 import type { WocHeadTintRef } from './woc_head_look_core';
 import { wocIdleCacheCaps } from './woc_idle_cache_core';
 import { WOC_FAR_BAKE_LOD } from './woc_lod_core';
 import { applyWocPartVisibility, resolveWocPartNodes } from './woc_parts';
+import { wocRaceBodyOf } from './woc_race_body';
+import { WocRaceConform, wocConformKit } from './woc_race_conform';
+import { WOC_DEFAULT_RACE, type WocRace, wocRaceHeadType } from './woc_race_core';
 
 export interface WocFarBake {
   geo: THREE.BufferGeometry;
@@ -89,6 +91,18 @@ interface Entry {
 }
 const cache = new Map<string, Entry>();
 
+/** Which body a far bake is of: its race (whose head it wears), and whether it stands on that
+ *  race's OWN body file or on the fit's shared base (a body built while its race's file was
+ *  still on the wire, assets.ts wocBodyFile). The two are different meshes, so they are
+ *  different bakes: a bake of the stand-in must never be handed to a body on its own. */
+export interface WocFarBody {
+  readonly race: WocRace;
+  readonly own: boolean;
+}
+
+/** The body every far bake was of before races: a human on the fit's shared base. */
+export const WOC_FAR_SHARED_BODY: WocFarBody = { race: WOC_DEFAULT_RACE, own: false };
+
 /** Identity of what a far bake freezes: the drawn nodes, the armor files and the
  *  head's far pose (null: the head pack's own influences). A sort and a stringify:
  *  a caller that asks more than once (a visual, per dressing) keeps the answer and
@@ -97,8 +111,16 @@ export function wocFarPartsKey(
   parts: ReadonlySet<string>,
   files: readonly WocArmorFile[] = [],
   head: WocFarHeadPose | null = null,
+  body: WocFarBody = WOC_FAR_SHARED_BODY,
 ): string {
-  return JSON.stringify([[...parts].sort(), files.map((f) => f.url).sort(), head?.key ?? '']);
+  // a human on the shared body keeps the key a body had before races: it is the same bake
+  const plain = body.race === WOC_DEFAULT_RACE && !body.own;
+  return JSON.stringify([
+    [...parts].sort(),
+    files.map((f) => f.url).sort(),
+    head?.key ?? '',
+    ...(plain ? [] : [body.race, body.own ? 'own' : 'shared']),
+  ]);
 }
 
 /** The cache id of one bake. `partsKey`: the wocFarPartsKey of these very inputs, when
@@ -109,8 +131,9 @@ function cacheKey(
   files: readonly WocArmorFile[],
   head: WocFarHeadPose | null,
   partsKey?: string,
+  body: WocFarBody = WOC_FAR_SHARED_BODY,
 ): string {
-  return `${key}:${partsKey ?? wocFarPartsKey(parts, files, head)}`;
+  return `${key}:${partsKey ?? wocFarPartsKey(parts, files, head, body)}`;
 }
 
 /** Whether an entry's materials are still the resident parses of its files. */
@@ -169,8 +192,9 @@ export function retainWocFarBake(
   files: readonly WocArmorFile[] = [],
   head: WocFarHeadPose | null = null,
   partsKey?: string,
+  body: WocFarBody = WOC_FAR_SHARED_BODY,
 ): WocFarBakeLease | null {
-  const id = cacheKey(key, parts, files, head, partsKey);
+  const id = cacheKey(key, parts, files, head, partsKey, body);
   let entry = cache.get(id);
   // an idle entry whose files were freed (or refetched) since draws disposed materials
   if (entry && entry.refs === 0 && !current(entry)) {
@@ -178,7 +202,7 @@ export function retainWocFarBake(
     entry = undefined;
   }
   if (!entry) {
-    const bake = bakeWocParts(key, parts, files, head);
+    const bake = bakeWocParts(key, parts, files, head, body);
     if (!bake) return null;
     entry = store(id, bake, files);
   }
@@ -272,12 +296,18 @@ class WocFarBakeRun {
   private fold: WocFarHeadFold | null = null;
   private tintOf = new Map<THREE.Mesh, WocHeadTintRef | null>();
   private baker: StaticPoseBaker | null = null;
+  /** The throwaway body's fit under its armor (a race's own body), let go with it. */
+  private conform: WocRaceConform | null = null;
 
   constructor(
     private readonly key: string,
     private readonly parts: ReadonlySet<string>,
     private readonly files: readonly WocArmorFile[],
     private readonly head: WocFarHeadPose | null,
+    /** The body the bake is of (WocFarBody): the throwaway hangs its race's head, and is
+     *  built from that race's own body file or from the fit's shared base, whichever the
+     *  asking body draws. The overall size is the pose wrap's, never baked. */
+    private readonly body: WocFarBody = WOC_FAR_SHARED_BODY,
   ) {}
 
   /** The body fit the bake is of (its units' label instance). */
@@ -318,6 +348,8 @@ class WocFarBakeRun {
       skipDecals: true,
       wocArmor: this.files,
       wocLod: WOC_FAR_BAKE_LOD,
+      wocRace: this.body.race,
+      wocSharedBody: !this.body.own,
     });
     this.temp = temp;
     temp.traverse((o) => {
@@ -325,7 +357,24 @@ class WocFarBakeRun {
         this.skeletons.add((o as THREE.SkinnedMesh).skeleton);
       }
     });
-    applyWocPartVisibility(resolveWocPartNodes(temp, manifest), manifest, this.parts);
+    const partNodes = resolveWocPartNodes(temp, manifest);
+    applyWocPartVisibility(partNodes, manifest, this.parts);
+    // a race's own body tucks in under the armor this bake draws, exactly as the live body
+    // does (woc_race_conform.ts: the same kit key, the race body named in it as the live
+    // body names it, so the same tucked shape), held until the throwaway goes; a body with no
+    // tucked shape holds nothing
+    const conform = new WocRaceConform(temp);
+    if (conform.active) {
+      const kit = wocConformKit(
+        partNodes,
+        this.parts,
+        manifest.baseNodes,
+        this.files,
+        wocRaceBodyOf(temp) ?? '',
+      );
+      conform.sync(kit.key, kit.nodes);
+      this.conform = conform;
+    }
     // the modular head's drawn pieces ride the part set too (woc_head_dressing.ts),
     // posed with the character's frozen face a band at a time below (woc_far_head.ts)
     applyWocHeadBakeVisibility(temp, this.parts);
@@ -377,7 +426,7 @@ class WocFarBakeRun {
       // the head pieces one material can draw share ONE group (woc_far_head.ts)
       this.fold = foldWocHeadForBake(temp, meshes, this.foldScratch);
       // every other group's head tint, by the near dressing's rule, partitioning the groups
-      const type = wocHeadTypeForGender(manifest?.fit ?? 'male');
+      const type = wocRaceHeadType(this.body.race, manifest?.fit ?? 'male');
       this.tintOf = new Map(meshes.map((m) => [m, wocHeadTintTarget(m, type)]));
       this.meshes = meshes;
       this.baker = new StaticPoseBaker(this.norm, meshes);
@@ -442,6 +491,8 @@ class WocFarBakeRun {
     this.compacted.length = 0;
     this.baker = null;
     const temp = this.temp;
+    this.conform?.dispose();
+    this.conform = null;
     this.temp = null;
     try {
       for (const skeleton of this.skeletons) skeleton.dispose();
@@ -464,8 +515,9 @@ function bakeWocParts(
   parts: ReadonlySet<string>,
   files: readonly WocArmorFile[],
   head: WocFarHeadPose | null,
+  body: WocFarBody,
 ): WocFarBake | null {
-  const run = new WocFarBakeRun(key, parts, files, head);
+  const run = new WocFarBakeRun(key, parts, files, head, body);
   try {
     while (run.next) run.step(false);
     return run.bake;
@@ -641,8 +693,9 @@ export function queueWocFarBake(
   queue: WocFarBakeQueue,
   priority: number,
   partsKey?: string,
+  body: WocFarBody = WOC_FAR_SHARED_BODY,
 ): WocFarBakeRequest {
-  const id = cacheKey(key, parts, files, head, partsKey);
+  const id = cacheKey(key, parts, files, head, partsKey, body);
   const cached = cache.get(id);
   if (cached && (cached.refs > 0 || current(cached))) {
     const pin = leaseOf(id, cached);
@@ -671,7 +724,7 @@ export function queueWocFarBake(
       start: () =>
         driveWocFarBake(
           asked,
-          new WocFarBakeRun(key, parts, files, head),
+          new WocFarBakeRun(key, parts, files, head, body),
           files,
           all,
           queue,

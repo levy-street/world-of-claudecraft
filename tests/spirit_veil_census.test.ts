@@ -1,5 +1,14 @@
-import { WOC_HEAD_SLOTS, wocHeadTintRole } from '../src/render/characters/woc_head_catalog';
+import {
+  WOC_HEAD_NECK_TUCKED_MORPH,
+  WOC_HEAD_SLOTS,
+  WOC_HEAD_TYPES,
+  type WocHeadType,
+  wocHeadCoreUrl,
+  wocHeadTintRole,
+} from '../src/render/characters/woc_head_catalog';
+import { wocHumanHeadBaseOf } from '../src/render/characters/woc_head_neck_tuck_core';
 import { wocHeadSlotUrls } from '../src/render/characters/woc_head_stream_core';
+import { wocRaceBodyUrls } from '../src/render/characters/woc_race_core';
 // @vitest-environment happy-dom
 // The spirit veil family against the shipped catalogue: every shape a released
 // spirit can draw maps to a tuple of the pinned family, and the family holds
@@ -70,13 +79,12 @@ import {
   MODULAR_HEAD_NODES,
   modularMergePartition,
 } from '../src/render/characters/modular_name_facts_core';
-import { NPC_LOOKS, npcLookFor } from '../src/render/characters/npc_looks';
+import { npcLookFor } from '../src/render/characters/npc_looks';
 import { mergeSkinnedParts } from '../src/render/characters/rig_merge';
 import {
   SPIRIT_VEIL_FAMILY_KEYS,
   type SpiritVeilPass,
   type SpiritVeilShape,
-  type SpiritVeilWocLayer,
   spiritVeilTupleKey,
 } from '../src/render/characters/spirit_veil_family_core';
 import { MOBS } from '../src/sim/data';
@@ -131,16 +139,24 @@ function nodeParts(url: string, nodeIndex: number): Part[] {
   // a multi-primitive part after the mesh datablock.
   const name = mesh.primitives.length === 1 ? (node.name ?? '') : (mesh.name ?? '');
   const names = mesh.extras?.targetNames ?? [];
+  // a human head's base piece is drawn with one shape more than its file ships: the head store
+  // makes its tucked neck when the file is prepared (woc_head_neck_tuck.ts, by this same name
+  // test), a position target like the rest
+  const made = url.includes('/woc/head_type_') && wocHumanHeadBaseOf(name) !== null;
   return mesh.primitives.map((prim) => {
     const targets = prim.targets ?? [];
     const kinds = new Set<string>();
     for (const target of targets) for (const kind of Object.keys(target)) kinds.add(kind);
+    if (made) kinds.add('POSITION');
     return {
       where: `${url}#${name}`,
       skinned: node.skin !== undefined,
       material: prim.material,
       attributes: Object.keys(prim.attributes).sort().join(','),
-      targetNames: targets.map((_, i) => names[i] ?? `#${i}`),
+      targetNames: [
+        ...targets.map((_, i) => names[i] ?? `#${i}`),
+        ...(made ? [WOC_HEAD_NECK_TUCKED_MORPH] : []),
+      ],
       morphKinds: kinds,
     };
   });
@@ -365,6 +381,83 @@ function proceduralKeys(): Map<string, string> {
   return out;
 }
 
+/**
+ * What a player of each race draws beside the shared rig (woc_race_core.ts): the race's own
+ * body per fit, and the race's own face per fit (its head type's own core file).
+ *
+ * A body file ships two skinned surfaces over one map, each with the four morph targets
+ * `conform`, `conform_neck`, `conform_robe` and `base`. The once-per-file prepare leaves ONE
+ * drawn mesh: both
+ * surfaces on the skin's material behind the map's skin mask (woc_race_body.ts
+ * prepareWocRaceBodySurfaces, the tint layer's `skin_body` program), and the morph targets
+ * taken off and kept as data (woc_race_armor_fit.ts prepareWocRaceArmorFit reads `base`
+ * first, woc_race_conform.ts prepareWocRaceConform the rest). So a veiled race body is a
+ * skinned, mapped, morph-free draw on that layer; the facts this model leans on are
+ * asserted off each file. A race's face is one piece on the head bone, read like every head
+ * file (its skin on the head tint's skin layer, its eyeballs on the eye layer, the rest of
+ * its paint plain, every surface carrying the face's creator shapes as morph targets); the
+ * hair, beard and piercings it wears are the human head's own files, moved (the same
+ * surfaces and programs).
+ */
+function raceKeys(): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const url of wocRaceBodyUrls()) {
+    const parts = allParts(url);
+    expect(parts.map((part) => materialOf(url, part)?.name).sort(), url).toEqual([
+      'plain_body',
+      'skin_body',
+    ]);
+    for (const part of parts) {
+      expect(part.skinned, part.where).toBe(true);
+      expect(part.targetNames, part.where).toEqual([
+        'conform',
+        'conform_neck',
+        'conform_robe',
+        'base',
+      ]);
+      expect([...part.morphKinds], part.where).toEqual(['POSITION']);
+      const material = materialOf(url, part);
+      const texture = material?.pbrMetallicRoughness?.baseColorTexture;
+      // one map for both surfaces, on channel 0: what lets them share a material
+      expect(texture?.index, part.where).toBe(0);
+      expect(texture?.texCoord ?? 0, part.where).toBe(0);
+      expect(material?.alphaMode ?? 'OPAQUE', part.where).toBe('OPAQUE');
+      const attributes = new Set(part.attributes.split(','));
+      const shape: SpiritVeilShape = {
+        skinned: true,
+        morphTargets: 0,
+        morphPositions: false,
+        morphNormals: false,
+        morphColors: false,
+        normals: attributes.has('NORMAL'),
+        positions: attributes.has('POSITION'),
+        instanced: false,
+        batched: false,
+      };
+      out.set(spiritVeilTupleKey('color', shape, true, 0, 'skin_body'), `race body ${url}`);
+      out.set(spiritVeilTupleKey('depth', shape, false), `race body ${url}`);
+    }
+  }
+  const faces = (Object.keys(WOC_HEAD_TYPES) as WocHeadType[]).filter(
+    (type) => WOC_HEAD_TYPES[type].face,
+  );
+  expect(faces.length).toBeGreaterThanOrEqual(6);
+  for (const type of faces) {
+    const url = wocHeadCoreUrl(type);
+    const parts = allParts(url);
+    expect(parts.map((part) => materialOf(url, part)?.name).sort(), url).toEqual([
+      'eye_head',
+      'plain_head',
+      'skin_head',
+    ]);
+    for (const part of parts) {
+      for (const key of partKeys(url, part)) out.set(key, `race face ${part.where}`);
+    }
+  }
+
+  return out;
+}
+
 type Look = ReturnType<typeof looks>[number];
 
 /** The first look to reach each distinct composed key set, filled by census(). */
@@ -393,6 +486,7 @@ function census(): Map<string, string> {
     for (const part of allParts(url)) add(partKeys(url, part), part.where);
   }
   for (const { url, part } of keeperParts()) add(partKeys(url, part), `${KEEPER} ${part.where}`);
+  for (const [key, where] of raceKeys()) add([key], where);
   // The body atlas tint, retained on its far bake; every head tint role and
   // both merged sidedness modes can also be retained on rigid baked geometry.
   const far: SpiritVeilShape = {
@@ -412,6 +506,7 @@ function census(): Map<string, string> {
     'hair',
     'brow',
     'skin_suit',
+    'skin_body',
     'merged-one',
     'merged-both',
   ] as const)

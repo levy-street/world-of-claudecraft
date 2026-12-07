@@ -422,6 +422,33 @@ describe('lambert terrain fill under the standard-materials rig', () => {
     expect(built.boost).toBe(1);
   });
 
+  it('leaves the ground out of the ink outline, on both terrain materials', async () => {
+    const { shader } = await compileLambert({
+      standardMaterials: false,
+      composer: false,
+      gradePass: false,
+    });
+    // the ink pass skips a pixel whose colour alpha is zero (post_cel_ink_glsl.ts)
+    for (const source of [shader.fragmentShader, fragmentShader]) {
+      const end = source.indexOf('#include <dithering_fragment>');
+      expect(end).toBeGreaterThan(-1);
+      expect(source.indexOf('gl_FragColor.a = 0.0;', end)).toBeGreaterThan(end);
+    }
+  });
+
+  it('paints the ground from the shared tile array, and samples no map of its own', async () => {
+    const { shader } = await compileLambert({
+      standardMaterials: false,
+      composer: false,
+      gradePass: false,
+    });
+    const { lowGroundUniform } = await import('../src/render/low_ground');
+    expect(shader.uniforms.uWocGround).toBe(lowGroundUniform());
+    expect(shader.fragmentShader).toContain('uniform sampler2DArray uWocGround;');
+    expect(shader.fragmentShader.match(/texture\(uWocGround/g)).toHaveLength(2);
+    expect(shader.fragmentShader).not.toContain('wocDetailUv');
+  });
+
   it('routes low-tier road and beach masks via vWocLowMask and restricts seabed tint below the waterline', async () => {
     const { shader, sharedDayNight } = await compileLambert({
       standardMaterials: false,
@@ -430,7 +457,7 @@ describe('lambert terrain fill under the standard-materials rig', () => {
     });
     expect(shader.uniforms.uWocDayNight).toBe(sharedDayNight);
     expect(shader.vertexShader).toContain('varying vec2 vWocLowMask;');
-    expect(shader.fragmentShader).toContain('diffuseColor *= texture2D( map, wocDetailUv );');
+    expect(shader.vertexShader).toContain('vWocLowMask = uv;');
     expect(shader.fragmentShader).toContain('float wocRoadRaw = clamp(vWocLowMask.x, 0.0, 1.0);');
     expect(shader.fragmentShader).toContain('float wocSandRaw = clamp(vWocLowMask.y, 0.0, 1.0);');
     expect(shader.fragmentShader).toContain('float wocSubW = smoothstep(-0.06, -1.65, wocRelY);');

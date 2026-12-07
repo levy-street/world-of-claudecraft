@@ -81,6 +81,19 @@ describe('the constants the merged shader indexes', () => {
 });
 
 describe('wocHeadMergeSlots', () => {
+  it('folds no skin that states its own band: the merged layer keys the human band alone', () => {
+    const plain = [
+      facts('skin_head', { role: 'skin', ref: SKIN_REF }),
+      facts('eye_L', { role: 'eye', ref: EYE_REF }),
+    ];
+    expect(wocHeadMergeSlots(plain)).not.toBeNull();
+    expect(wocHeadMergeSlots([{ ...plain[0], band: [45, 65] as const }, plain[1]])).toBeNull();
+    // (a band on a piece that is not tinted at all changes nothing)
+    expect(
+      wocHeadMergeSlots([...plain, { ...facts('metal_gold'), band: [45, 65] as const }]),
+    ).not.toBeNull();
+  });
+
   it('gives each distinct material one slot in first-seen order, and maps every piece', () => {
     const pieces = [
       facts('skin_head', { role: 'skin', ref: SKIN_REF }),

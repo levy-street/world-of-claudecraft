@@ -48,6 +48,21 @@ export const DAWNHOLD_GATES = {
   postern: { a0: 280.2, a1: 282.8 },
 } as const;
 
+/** The flagstone apron inside the main gate, where boots land: one wall module square, run up
+ *  to the curtain's inner face. Nothing walks on it (it is drawn, and grass keeps off it). */
+export const DAWNHOLD_APRON = {
+  x0: DAWNHOLD.wx1 - DAWNHOLD.wallTh / 2 - DAWNHOLD.module,
+  x1: DAWNHOLD.wx1 - DAWNHOLD.wallTh / 2,
+  z0: (DAWNHOLD_GATES.main.a0 + DAWNHOLD_GATES.main.a1 - DAWNHOLD.module) / 2,
+  z1: (DAWNHOLD_GATES.main.a0 + DAWNHOLD_GATES.main.a1 + DAWNHOLD.module) / 2,
+} as const;
+
+/** True on the apron's flags (the meadow keeps off them). */
+export function onDawnholdApron(x: number, z: number): boolean {
+  const a = DAWNHOLD_APRON;
+  return x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1;
+}
+
 // The walled flower court off the castle's south wall: the curtain closes
 // its north side, three lower garden walls (sheer both faces, no walk)
 // close the rest, and a south doorway opens onto the parterre lawn. Inside:

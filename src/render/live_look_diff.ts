@@ -17,6 +17,31 @@ import { modularLookChanged } from './characters/player_look_core';
 import { drawsSeasonalHead, effectiveHelmHidden } from './characters/seasonal_head_core';
 import type { WocHeadAppearanceInput } from './characters/woc_head_look_core';
 import { classBodyComposes } from './characters/woc_parts_core';
+import { type WocRace, wocRaceOf } from './characters/woc_race_core';
+
+/**
+ * The least time between two bodies being rebuilt because their race's body file became
+ * ready. The file is ready for every body of that race in view in the same frame; rebuilt
+ * together they would all be built inside that one frame. One at a time, a crowd of thirty
+ * turns over in about a second and a half, and until its turn a body keeps drawing on the
+ * shared one, named and clickable as ever. The render clock, never the sim's: this paces
+ * drawing only.
+ */
+export const RACE_BODY_REBUILD_GAP_MS = 50;
+
+let nextRaceRebuildAt = Number.NEGATIVE_INFINITY;
+
+/** Whether a race body rebuild may be let through at `now`, taking the turn if so. */
+function raceRebuildDue(now: number): boolean {
+  if (now < nextRaceRebuildAt) return false;
+  nextRaceRebuildAt = now + RACE_BODY_REBUILD_GAP_MS;
+  return true;
+}
+
+/** Test seam: forget the last race body rebuild, so the next one is due at once. */
+export function resetRaceRebuildPacingForTest(): void {
+  nextRaceRebuildAt = Number.NEGATIVE_INFINITY;
+}
 
 /** The slice of the renderer's EntityView these diffs read and write. */
 export interface LiveLookView {
@@ -27,6 +52,10 @@ export interface LiveLookView {
    *  never normalized, so an unchanged reference short-circuits without a
    *  stringify next frame */
   modularAppearance: Record<string, unknown> | null | undefined;
+  /** The view's built body, as far as these diffs ask it anything: whether the race body
+   *  it was built without has landed (CharacterVisual.wocRaceBodyLanded; it stands on the
+   *  fit's shared body until then). Absent or null: nothing built yet. */
+  visual?: { wocRaceBodyLanded?(): boolean } | null;
 }
 
 /** The dressing half of a character visual (CharacterVisual.setWocEquipment,
@@ -38,6 +67,7 @@ export interface WocDressable {
   ): boolean;
   setWocHeadLook?(app: WocHeadAppearanceInput): boolean;
   setBodyScale?(scale: number): boolean;
+  setRace?(race: WocRace): boolean;
   setSeasonalHead?(on: boolean): boolean;
 }
 
@@ -62,7 +92,16 @@ export interface WocDressable {
  * copied every time this fires, changed or not, so the cheap check stays quiet
  * until the next real reassignment.
  */
-export function diffComposedLook(e: Entity, v: LiveLookView): void {
+export function diffComposedLook(e: Entity, v: LiveLookView, now?: number): void {
+  // A WOC body built before its race's own body file landed stands on the fit's shared
+  // body. Once the file is ready, the remembered key is nulled and the base-visual update
+  // below this diff rebuilds the body on its race's own (the path a body-type change
+  // takes). One read a frame, for a player's body and an NPC's alike. A file is ready for
+  // every body of its race at once (a town of NPCs, a raid of one race), and each rebuild is
+  // a whole body build, so they are let through one at a time (raceRebuildDue).
+  if (v.visual?.wocRaceBodyLanded?.() && raceRebuildDue(now ?? performance.now())) {
+    v.visualKey = null;
+  }
   // The helm bit is the paperdoll eye OR a worn seasonal head (seasonal_head_core.ts).
   const helmHidden = effectiveHelmHidden(e);
   if (helmHidden !== v.helmHidden) {
@@ -88,9 +127,10 @@ export function diffComposedLook(e: Entity, v: LiveLookView): void {
   }
 }
 
-/** The body type a stored appearance picks (the WOC female body, or the male one). */
-function bodyPickOf(app: Record<string, unknown> | null | undefined): 'female' | 'male' {
-  return app?.gender === 'female' ? 'female' : 'male';
+/** The body a stored appearance picks: the WOC body file (female or male) and the race,
+ *  whose head type the built body hangs. A change of either is another body. */
+function bodyPickOf(app: Record<string, unknown> | null | undefined): string {
+  return `${app?.gender === 'female' ? 'female' : 'male'}:${wocRaceOf(app)}`;
 }
 
 /** The dressing diff, run AFTER the base visual settled: a WOC modular body
@@ -110,5 +150,7 @@ export function diffWornArmor(e: Entity, visual: WocDressable): boolean {
   // the body size: one read and a compare per frame, a pose-wrap scale on change
   // (it runs before the renderer reads the frame's height for the nameplate)
   const size = visual.setBodyScale?.(wocBodyScaleOf(e.modularAppearance)) ?? false;
-  return dressed || head || size;
+  // the race: one read and a compare per frame, its size on the pose wrap on change
+  const race = visual.setRace?.(wocRaceOf(e.modularAppearance)) ?? false;
+  return dressed || head || size || race;
 }

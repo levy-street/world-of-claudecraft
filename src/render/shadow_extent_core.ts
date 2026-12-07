@@ -75,6 +75,44 @@ export function shadowExtentHalf(baseExtent: number, scale: number): number {
   return Math.max(baseExtent * scale, Math.min(baseExtent, SHADOW_EXTENT_FLOOR_YARDS));
 }
 
+// The zone air as a shadow extent. On the fogged arm fog IS the view distance
+// (zone_air_core.ts): a realm closes at 130 to 270 yards and is half hazed by
+// the middle of that, so the far edge of a 105 yd box is casting into air
+// that hides it. The box follows the fog in three fixed steps, never
+// continuously: a step is one projection change (a one-frame resample of the
+// shadow edges), a continuous scale would crawl every edge for as long as a
+// border crossing eases the fog. It multiplies the pressure ladder's scale
+// and passes through the same world-space floor (shadowExtentHalf), so it can
+// never shed a caster the ladder itself could not. A smaller box is also a
+// sharper one: the same map over fewer yards.
+/** Fog far at or past the first value keeps the full box; under the second
+ *  it takes the tightest step. */
+export const SHADOW_EXTENT_FOG_FAR_STEPS: readonly number[] = [285, 225];
+/** The box scale for each band: full, then the two fogged steps. */
+export const SHADOW_EXTENT_FOG_SCALES: readonly number[] = [1, 0.85, 0.7];
+/** Yards of fog-far travel a step holds through, so a fog easing across a
+ *  threshold flips the box once and not every frame. */
+export const SHADOW_EXTENT_FOG_HYSTERESIS = 8;
+
+function fogStepScale(fogFar: number): number {
+  if (fogFar >= SHADOW_EXTENT_FOG_FAR_STEPS[0]) return SHADOW_EXTENT_FOG_SCALES[0];
+  if (fogFar >= SHADOW_EXTENT_FOG_FAR_STEPS[1]) return SHADOW_EXTENT_FOG_SCALES[1];
+  return SHADOW_EXTENT_FOG_SCALES[2];
+}
+
+/**
+ * The shadow box scale for this fog far. `previous` is last frame's answer:
+ * it is kept while the fog sits within the hysteresis of a threshold.
+ * A non-finite or non-positive fog (no fog at all) keeps the full box.
+ */
+export function fogShadowExtentScale(fogFar: number, previous = 1): number {
+  if (!Number.isFinite(fogFar) || fogFar <= 0) return 1;
+  const low = fogStepScale(fogFar - SHADOW_EXTENT_FOG_HYSTERESIS);
+  const high = fogStepScale(fogFar + SHADOW_EXTENT_FOG_HYSTERESIS);
+  if (previous >= low && previous <= high) return previous;
+  return fogStepScale(fogFar);
+}
+
 /** Pressure at or above this accumulates toward the next step down (the
  *  governor's own over-budget line, the same one the cadence reads). */
 export const SHADOW_EXTENT_ENTER_PRESSURE = 1;

@@ -27,10 +27,13 @@ import { geometryLodVariant, setGeometryLod } from '../src/render/assets/geometr
 import { DEFAULT_APPEARANCE } from '../src/render/characters/modular';
 import {
   WOC_HEAD_TYPES,
+  WOC_PIERCING_SITES,
   wocHeadAllNodes,
   wocHeadAllUrls,
+  wocHeadBaseNode,
   wocHeadCoreUrl,
   wocHeadPieceUrl,
+  wocHeadPiercingNode,
   wocHeadVisibleNodes,
 } from '../src/render/characters/woc_head_catalog';
 import {
@@ -257,6 +260,70 @@ describe('hanging split files', () => {
     unhangWocHead(m);
     expect(wocHeadRigOf(m)).toBeNull();
     expect(m.getObjectByName('WocHead_A_base')).toBeUndefined();
+  });
+
+  it("hangs a race face's library, but only the piercings out of its human head's core", () => {
+    // a race face's piercings ship in its human head's core (wocHeadPiercingUrl), which its
+    // library lists; hung whole, that file would put the human head itself on the race body
+    for (const [url, gltf] of splitHeadScenes('na', piece)) setWocHeadFileForTest(url, gltf);
+    const humanCore = wocHeadCoreUrl('a');
+    expect(wocHeadAllUrls('na')).toContain(humanCore);
+    setWocHeadFileForTest(humanCore, splitHeadScenes('a', piece).get(humanCore) ?? null);
+    const m = model();
+    const rig = hangWocHead(m, 'na');
+    expect(rig?.pieces.has(wocHeadBaseNode('na'))).toBe(true);
+    const fromHuman = [...(rig?.files.get(humanCore)?.pieces.keys() ?? [])].sort();
+    expect(fromHuman).toEqual(WOC_PIERCING_SITES.map((s) => wocHeadPiercingNode('na', s)).sort());
+    // nothing else of the human head: its own base, eyes, ears, noses
+    expect(rig?.pieces.has(wocHeadBaseNode('a'))).toBe(false);
+    for (const p of rig?.pieces.values() ?? []) expect(p.visible).toBe(false);
+    unhangWocHead(m);
+    expect(wocHeadRigOf(m)).toBeNull();
+    // and never without the face they settle on: the race's own file not in hand, nothing
+    // of the human head's core hangs (whatever order the files are named in)
+    resetWocHeadFilesForTest();
+    setWocHeadFileForTest(humanCore, splitHeadScenes('a', piece).get(humanCore) ?? null);
+    const bare = model();
+    expect(hangWocHead(bare, 'na', [humanCore, wocHeadCoreUrl('na')])).toBeNull();
+  });
+
+  it("takes a head's tucked shape off the morph path once per file, and leaves other morphs be", () => {
+    // guards: a race's own head may ship the shape the back of its neck takes under a collar
+    // as a morph target named `conform` (woc_race_conform.ts syncHeads moves it on the CPU).
+    // Left on the morph path the head would link a program of its own and lose its coarser
+    // levels of detail (a piece with morph targets keeps level 0, hangWocHeadPieces)
+    const morphed = (name: string): THREE.Object3D => {
+      const m = piece(name) as THREE.Mesh;
+      const count = m.geometry.getAttribute('position').count;
+      if (name === 'WocHead_A_base' || name === 'WocHead_A_hair_long') {
+        const moves = new Float32Array(count * 3);
+        moves[2] = 0.01;
+        m.geometry.morphAttributes.position = [new THREE.Float32BufferAttribute(moves, 3)];
+        m.geometry.morphTargetsRelative = true;
+        // the base carries a tucked shape; the hair a morph of some other name
+        m.morphTargetDictionary = name === 'WocHead_A_base' ? { conform: 0 } : { sway: 0 };
+        m.morphTargetInfluences = [0];
+      }
+      return m;
+    };
+    const library = splitHeadScenes('a', morphed);
+    const core = wocHeadCoreUrl('a');
+    const long = wocHeadPieceUrl('a', 'hair', 'long') as string;
+    setWocHeadFileForTest(core, library.get(core) ?? null);
+    setWocHeadFileForTest(long, library.get(long) ?? null);
+    const m = model();
+    const rig = hangWocHead(m, 'a');
+    const base = rig?.pieces.get('WocHead_A_base') as THREE.Mesh;
+    expect(base.geometry.morphAttributes).toEqual({});
+    expect(base.morphTargetDictionary).toBeUndefined();
+    expect(base.morphTargetInfluences).toBeUndefined();
+    // a second body of the fit hangs the same prepared geometry
+    const other = hangWocHead(model(), 'a')?.pieces.get('WocHead_A_base') as THREE.Mesh;
+    expect(other.geometry).toBe(base.geometry);
+    // a morph that is no tucked shape still rides the morph path
+    const hair = rig?.pieces.get('WocHead_A_hair_long') as THREE.Mesh;
+    expect(hair.geometry.morphAttributes.position).toHaveLength(1);
+    expect(hair.morphTargetDictionary).toEqual({ sway: 0 });
   });
 
   it('by default hangs every resident file of the library, never a missing one', () => {

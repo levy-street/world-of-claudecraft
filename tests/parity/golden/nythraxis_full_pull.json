@@ -16,8 +16,8 @@
     "Grave Eruption hash-placed warning + impact damage + Grave Flame residue tick",
     "class:warrior"
   ],
-  "draws": 11389,
-  "drawDigest": "41c6115a",
+  "draws": 11412,
+  "drawDigest": "8b0b984e",
   "frames": [
     {
       "tick": 0,
@@ -11028,8 +11028,8 @@
       "state": "d1cef1a6",
       "events": "741638a5",
       "rng": {
-        "draws": 5884,
-        "digest": "b34e2617"
+        "draws": 5883,
+        "digest": "f1932fbf"
       }
     },
     {
@@ -11050,114 +11050,114 @@
       "state": "55161bd5",
       "events": "741638a5",
       "rng": {
-        "draws": 6058,
-        "digest": "9b2e13a7"
+        "draws": 6056,
+        "digest": "d9a50b7d"
       }
     },
     {
       "tick": 710,
       "time": 35.5,
       "nextId": 1024,
-      "state": "2466ec97",
-      "events": "9a85ef95",
+      "state": "dba5fad9",
+      "events": "ef8ccd1e",
       "rng": {
-        "draws": 6138,
-        "digest": "2141d3c3"
+        "draws": 6135,
+        "digest": "f9266161"
       }
     },
     {
       "tick": 720,
       "time": 36,
       "nextId": 1024,
-      "state": "456e0bb0",
+      "state": "224b2687",
       "events": "741638a5",
       "rng": {
-        "draws": 6241,
-        "digest": "b64a2167"
+        "draws": 6239,
+        "digest": "b140d488"
       }
     },
     {
       "tick": 730,
       "time": 36.5,
       "nextId": 1024,
-      "state": "41efed71",
+      "state": "c2bf4a95",
       "events": "741638a5",
       "rng": {
-        "draws": 6327,
-        "digest": "c873b8b1"
+        "draws": 6319,
+        "digest": "073bc6a2"
       }
     },
     {
       "tick": 740,
       "time": 37,
       "nextId": 1024,
-      "state": "75b93246",
+      "state": "32955067",
       "events": "741638a5",
       "rng": {
-        "draws": 6448,
-        "digest": "21162b17"
+        "draws": 6441,
+        "digest": "ebcb8147"
       }
     },
     {
       "tick": 750,
       "time": 37.5,
       "nextId": 1024,
-      "state": "4229338d",
+      "state": "1a67852b",
       "events": "741638a5",
       "rng": {
-        "draws": 6531,
-        "digest": "5e0d7471"
+        "draws": 6512,
+        "digest": "003b511f"
       }
     },
     {
       "tick": 760,
       "time": 38,
       "nextId": 1024,
-      "state": "97762fb9",
-      "events": "2f3062a3",
+      "state": "567392d9",
+      "events": "e4f40184",
       "rng": {
-        "draws": 6620,
-        "digest": "d9f82566"
+        "draws": 6600,
+        "digest": "8f0f2993"
       }
     },
     {
       "tick": 770,
       "time": 38.5,
       "nextId": 1024,
-      "state": "9f1a8759",
+      "state": "f917c589",
       "events": "741638a5",
       "rng": {
-        "draws": 6709,
-        "digest": "6a7a4717"
+        "draws": 6689,
+        "digest": "d4d02d06"
       }
     },
     {
       "tick": 780,
       "time": 39,
       "nextId": 1024,
-      "state": "aa48fe58",
+      "state": "6710294e",
       "events": "741638a5",
       "rng": {
-        "draws": 6787,
-        "digest": "7214dc38"
+        "draws": 6774,
+        "digest": "cdace791"
       }
     },
     {
       "tick": 790,
       "time": 39.5,
       "nextId": 1024,
-      "state": "0f36b0c0",
+      "state": "7c77c79c",
       "events": "741638a5",
       "rng": {
-        "draws": 6863,
-        "digest": "d551df20"
+        "draws": 6853,
+        "digest": "89d25320"
       }
     },
     {
       "tick": 800,
       "time": 40,
       "nextId": 1024,
-      "state": "98332f44",
+      "state": "e71c60e2",
       "events": "741638a5",
       "rng": {
         "draws": 6933,
@@ -11168,11 +11168,11 @@
       "tick": 802,
       "time": 40.1,
       "nextId": 1024,
-      "state": "bf5c57c8",
+      "state": "06a3a920",
       "events": "741638a5",
       "rng": {
-        "draws": 6951,
-        "digest": "f7066968"
+        "draws": 6952,
+        "digest": "9b80f9f2"
       },
       "label": "gravefire-retired",
       "players": [
@@ -11203,7 +11203,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 8,
-            "damageTaken": 14846,
+            "damageTaken": 14997,
             "kills": 2
           },
           "craftDaily": {},
@@ -12116,7 +12116,7 @@
             "boneSpikeTimer": 976.9,
             "boneStormTimer": 8,
             "deathlessTimer": 39.05,
-            "dialogueBusyUntil": 40.35,
+            "dialogueBusyUntil": 37.7,
             "dialogueToken": 6,
             "dreadCurseHolderId": 1011,
             "dreadCurseTimer": 966.75,
@@ -12374,99 +12374,99 @@
       "tick": 810,
       "time": 40.5,
       "nextId": 1024,
-      "state": "c4e557f9",
-      "events": "8bdfbe84",
+      "state": "bb5f5c23",
+      "events": "f6eba5e4",
       "rng": {
-        "draws": 7039,
-        "digest": "da66c130"
+        "draws": 7027,
+        "digest": "d9e4b5e0"
       }
     },
     {
       "tick": 820,
       "time": 41,
       "nextId": 1024,
-      "state": "d13d1403",
+      "state": "86ad8a17",
       "events": "741638a5",
       "rng": {
-        "draws": 7122,
-        "digest": "58aec1f7"
+        "draws": 7115,
+        "digest": "ba2be034"
       }
     },
     {
       "tick": 830,
       "time": 41.5,
       "nextId": 1024,
-      "state": "0639fd7a",
+      "state": "058cb9c2",
       "events": "741638a5",
       "rng": {
-        "draws": 7222,
-        "digest": "62ad122d"
+        "draws": 7218,
+        "digest": "24dd7618"
       }
     },
     {
       "tick": 840,
       "time": 42,
       "nextId": 1024,
-      "state": "ab1c43cc",
+      "state": "02dd7e00",
       "events": "741638a5",
       "rng": {
-        "draws": 7301,
-        "digest": "9d23524f"
+        "draws": 7305,
+        "digest": "57203e91"
       }
     },
     {
       "tick": 850,
       "time": 42.5,
       "nextId": 1024,
-      "state": "74be33c7",
+      "state": "b4b2413b",
       "events": "454f3c1d",
       "rng": {
-        "draws": 7393,
-        "digest": "c294d5a2"
+        "draws": 7385,
+        "digest": "10d795b5"
       }
     },
     {
       "tick": 860,
       "time": 43,
       "nextId": 1024,
-      "state": "86e8153b",
+      "state": "86d62307",
       "events": "741638a5",
       "rng": {
-        "draws": 7464,
-        "digest": "a92d40d5"
+        "draws": 7471,
+        "digest": "ee541487"
       }
     },
     {
       "tick": 870,
       "time": 43.5,
       "nextId": 1024,
-      "state": "8f280086",
-      "events": "b0a34afa",
+      "state": "83c945a7",
+      "events": "d1f17514",
       "rng": {
-        "draws": 7564,
-        "digest": "0e806a67"
+        "draws": 7563,
+        "digest": "096d69cf"
       }
     },
     {
       "tick": 880,
       "time": 44,
       "nextId": 1024,
-      "state": "d217ca6b",
+      "state": "fe4eb9c6",
       "events": "741638a5",
       "rng": {
-        "draws": 7663,
-        "digest": "844a3cda"
+        "draws": 7662,
+        "digest": "79e7b6de"
       }
     },
     {
       "tick": 884,
       "time": 44.2,
       "nextId": 1024,
-      "state": "2d8531ab",
+      "state": "248c6cfa",
       "events": "579400a5",
       "rng": {
-        "draws": 7689,
-        "digest": "bda5d4f8"
+        "draws": 7703,
+        "digest": "9490b08c"
       },
       "label": "sigil-bound",
       "players": [
@@ -12497,7 +12497,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 8,
-            "damageTaken": 14846,
+            "damageTaken": 15532,
             "kills": 2
           },
           "craftDaily": {},
@@ -13116,7 +13116,7 @@
           ],
           "blockChance": 0.05,
           "blockValue": 6,
-          "combatTimer": 6.45,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "critChance": 0.0695,
           "detonateTimer": "Infinity",
@@ -13396,7 +13396,7 @@
             }
           ],
           "autoAttack": true,
-          "combatTimer": 6.45,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -13695,121 +13695,121 @@
       "tick": 890,
       "time": 44.5,
       "nextId": 1024,
-      "state": "29560795",
+      "state": "784baa9c",
       "events": "741638a5",
       "rng": {
-        "draws": 7738,
-        "digest": "05a3ad87"
+        "draws": 7741,
+        "digest": "46fed09a"
       }
     },
     {
       "tick": 900,
       "time": 45,
       "nextId": 1024,
-      "state": "b8fea93b",
+      "state": "b342f5e4",
       "events": "741638a5",
       "rng": {
-        "draws": 7824,
-        "digest": "3bc66df5"
+        "draws": 7820,
+        "digest": "01c4e9a5"
       }
     },
     {
       "tick": 910,
       "time": 45.5,
       "nextId": 1024,
-      "state": "b6e52d1a",
+      "state": "d2c700c7",
       "events": "741638a5",
       "rng": {
-        "draws": 7891,
-        "digest": "4e819805"
+        "draws": 7890,
+        "digest": "a7314c8f"
       }
     },
     {
       "tick": 920,
       "time": 46,
       "nextId": 1024,
-      "state": "e17b2c26",
+      "state": "fdb37851",
       "events": "741638a5",
       "rng": {
-        "draws": 7976,
-        "digest": "0985b072"
+        "draws": 7975,
+        "digest": "f6a87d99"
       }
     },
     {
       "tick": 930,
       "time": 46.5,
       "nextId": 1024,
-      "state": "d237c62f",
+      "state": "ffa54f72",
       "events": "741638a5",
       "rng": {
-        "draws": 8080,
-        "digest": "a0f7850c"
+        "draws": 8074,
+        "digest": "9890414e"
       }
     },
     {
       "tick": 940,
       "time": 47,
       "nextId": 1024,
-      "state": "7e05fb05",
+      "state": "d3ea682e",
       "events": "741638a5",
       "rng": {
-        "draws": 8168,
-        "digest": "d1b1c5ae"
+        "draws": 8169,
+        "digest": "f507cf85"
       }
     },
     {
       "tick": 950,
       "time": 47.5,
       "nextId": 1024,
-      "state": "ddae9a08",
+      "state": "b17df13d",
       "events": "741638a5",
       "rng": {
-        "draws": 8256,
-        "digest": "afa9d76b"
+        "draws": 8257,
+        "digest": "9f6498ce"
       }
     },
     {
       "tick": 960,
       "time": 48,
       "nextId": 1024,
-      "state": "e7357ae0",
+      "state": "d93ac3bd",
       "events": "741638a5",
       "rng": {
-        "draws": 8367,
-        "digest": "8885533f"
+        "draws": 8345,
+        "digest": "b1f1d217"
       }
     },
     {
       "tick": 970,
       "time": 48.5,
       "nextId": 1024,
-      "state": "dd09c1de",
+      "state": "cfd73c9d",
       "events": "afe5ad8e",
       "rng": {
-        "draws": 8458,
-        "digest": "b1397f50"
+        "draws": 8426,
+        "digest": "0b40306e"
       }
     },
     {
       "tick": 980,
       "time": 49,
       "nextId": 1024,
-      "state": "2e682d45",
+      "state": "e208c6be",
       "events": "741638a5",
       "rng": {
-        "draws": 8543,
-        "digest": "a3fce131"
+        "draws": 8533,
+        "digest": "66effecc"
       }
     },
     {
       "tick": 985,
       "time": 49.25,
       "nextId": 1024,
-      "state": "002da009",
+      "state": "d54f198a",
       "events": "92809e3f",
       "rng": {
-        "draws": 8568,
-        "digest": "995e54d3"
+        "draws": 8566,
+        "digest": "9e2f83fb"
       },
       "label": "kings-wrath",
       "players": [
@@ -13840,7 +13840,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 8,
-            "damageTaken": 14846,
+            "damageTaken": 15532,
             "kills": 2
           },
           "craftDaily": {},
@@ -14459,7 +14459,7 @@
           ],
           "blockChance": 0.05,
           "blockValue": 6,
-          "combatTimer": 11.5,
+          "combatTimer": 6.2,
           "comboUntil": -1,
           "critChance": 0.0695,
           "detonateTimer": "Infinity",
@@ -14738,7 +14738,7 @@
               "value": 0.2
             }
           ],
-          "combatTimer": 11.5,
+          "combatTimer": 6.2,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -15038,187 +15038,187 @@
       "tick": 990,
       "time": 49.5,
       "nextId": 1024,
-      "state": "40d9e6d0",
+      "state": "4981a9e5",
       "events": "741638a5",
       "rng": {
-        "draws": 8615,
-        "digest": "1f077619"
+        "draws": 8612,
+        "digest": "ef8cd95c"
       }
     },
     {
       "tick": 1000,
       "time": 50,
       "nextId": 1024,
-      "state": "18568ebc",
+      "state": "64c48e53",
       "events": "4873602b",
       "rng": {
-        "draws": 8701,
-        "digest": "c421126a"
+        "draws": 8710,
+        "digest": "6c1ff614"
       }
     },
     {
       "tick": 1010,
       "time": 50.5,
       "nextId": 1024,
-      "state": "b9a56325",
+      "state": "7d75df7a",
       "events": "741638a5",
       "rng": {
-        "draws": 8807,
-        "digest": "98b268b2"
+        "draws": 8804,
+        "digest": "70e3df94"
       }
     },
     {
       "tick": 1020,
       "time": 51,
       "nextId": 1024,
-      "state": "e7239902",
+      "state": "a47ff761",
       "events": "741638a5",
       "rng": {
-        "draws": 8897,
-        "digest": "89cde210"
+        "draws": 8895,
+        "digest": "e7c4e5b5"
       }
     },
     {
       "tick": 1030,
       "time": 51.5,
       "nextId": 1024,
-      "state": "5503d0dd",
+      "state": "e567c962",
       "events": "741638a5",
       "rng": {
-        "draws": 8989,
-        "digest": "90b80a42"
+        "draws": 8990,
+        "digest": "6e4c0b6d"
       }
     },
     {
       "tick": 1040,
       "time": 52,
       "nextId": 1024,
-      "state": "6afcdcd0",
+      "state": "52324197",
       "events": "741638a5",
       "rng": {
-        "draws": 9055,
-        "digest": "518922d8"
+        "draws": 9069,
+        "digest": "7452a7cb"
       }
     },
     {
       "tick": 1050,
       "time": 52.5,
       "nextId": 1024,
-      "state": "2c41e373",
-      "events": "7a1f1c72",
+      "state": "84106daf",
+      "events": "27dbeab2",
       "rng": {
-        "draws": 9135,
-        "digest": "0e20151f"
+        "draws": 9150,
+        "digest": "0a8d734e"
       }
     },
     {
       "tick": 1060,
       "time": 53,
       "nextId": 1024,
-      "state": "19dcc67a",
+      "state": "83b0d43e",
       "events": "741638a5",
       "rng": {
-        "draws": 9222,
-        "digest": "7523fb90"
+        "draws": 9241,
+        "digest": "cd9922ae"
       }
     },
     {
       "tick": 1070,
       "time": 53.5,
       "nextId": 1024,
-      "state": "17b1261e",
+      "state": "fd67c62a",
       "events": "741638a5",
       "rng": {
-        "draws": 9325,
-        "digest": "84faf433"
+        "draws": 9328,
+        "digest": "65639dd1"
       }
     },
     {
       "tick": 1080,
       "time": 54,
       "nextId": 1024,
-      "state": "7be9a5e2",
+      "state": "77c86b16",
       "events": "741638a5",
       "rng": {
-        "draws": 9384,
-        "digest": "02ab9f42"
+        "draws": 9391,
+        "digest": "1caa7ddd"
       }
     },
     {
       "tick": 1090,
       "time": 54.5,
       "nextId": 1024,
-      "state": "b0847f09",
+      "state": "dc09b97d",
       "events": "afe5ad8e",
       "rng": {
-        "draws": 9472,
-        "digest": "99701ae3"
+        "draws": 9474,
+        "digest": "658a95aa"
       }
     },
     {
       "tick": 1100,
       "time": 55,
       "nextId": 1024,
-      "state": "43b31965",
-      "events": "e669a706",
+      "state": "0cb867da",
+      "events": "722426e5",
       "rng": {
-        "draws": 9556,
-        "digest": "d728134d"
+        "draws": 9540,
+        "digest": "7637ad82"
       }
     },
     {
       "tick": 1110,
       "time": 55.5,
       "nextId": 1024,
-      "state": "6ed01d50",
+      "state": "f59816f3",
       "events": "741638a5",
       "rng": {
-        "draws": 9649,
-        "digest": "9f804c92"
+        "draws": 9641,
+        "digest": "56b0dfd3"
       }
     },
     {
       "tick": 1120,
       "time": 56,
       "nextId": 1024,
-      "state": "6df65837",
+      "state": "ecac55de",
       "events": "741638a5",
       "rng": {
-        "draws": 9712,
-        "digest": "eff307bf"
+        "draws": 9737,
+        "digest": "2a9c1967"
       }
     },
     {
       "tick": 1130,
       "time": 56.5,
       "nextId": 1024,
-      "state": "35fe7d64",
+      "state": "6ad4fe6d",
       "events": "741638a5",
       "rng": {
-        "draws": 9802,
-        "digest": "8fc86fdd"
+        "draws": 9824,
+        "digest": "200e326e"
       }
     },
     {
       "tick": 1140,
       "time": 57,
       "nextId": 1024,
-      "state": "3218b21e",
+      "state": "44c0d937",
       "events": "741638a5",
       "rng": {
-        "draws": 9877,
-        "digest": "84476ab2"
+        "draws": 9908,
+        "digest": "4a40587c"
       }
     },
     {
       "tick": 1146,
       "time": 57.3,
       "nextId": 1024,
-      "state": "345c8e2e",
+      "state": "6a8f92fb",
       "events": "741638a5",
       "rng": {
-        "draws": 9942,
-        "digest": "ab5d0319"
+        "draws": 9952,
+        "digest": "754fd83b"
       },
       "label": "phase-three-no-storm",
       "players": [
@@ -15249,7 +15249,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 8,
-            "damageTaken": 15435,
+            "damageTaken": 16387,
             "kills": 2
           },
           "craftDaily": {},
@@ -15868,7 +15868,7 @@
           ],
           "blockChance": 0.05,
           "blockValue": 6,
-          "combatTimer": 5.05,
+          "combatTimer": 2.4,
           "comboUntil": -1,
           "critChance": 0.0695,
           "detonateTimer": "Infinity",
@@ -16136,7 +16136,7 @@
             }
           ],
           "autoAttack": true,
-          "combatTimer": 5.05,
+          "combatTimer": 2.4,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -16424,121 +16424,121 @@
       "tick": 1150,
       "time": 57.5,
       "nextId": 1024,
-      "state": "99d9ccf9",
+      "state": "30f367a8",
       "events": "741638a5",
       "rng": {
-        "draws": 9970,
-        "digest": "e8dd2249"
+        "draws": 10012,
+        "digest": "0c92ca60"
       }
     },
     {
       "tick": 1160,
       "time": 58,
       "nextId": 1024,
-      "state": "fd46c34d",
-      "events": "b0a34afa",
+      "state": "eb65a7d7",
+      "events": "d831bd2f",
       "rng": {
-        "draws": 10069,
-        "digest": "2df39dce"
+        "draws": 10095,
+        "digest": "fe04f372"
       }
     },
     {
       "tick": 1170,
       "time": 58.5,
       "nextId": 1024,
-      "state": "ef7ce83b",
+      "state": "93f15919",
       "events": "741638a5",
       "rng": {
-        "draws": 10167,
-        "digest": "e5f5c87a"
+        "draws": 10173,
+        "digest": "ab1a6c31"
       }
     },
     {
       "tick": 1180,
       "time": 59,
       "nextId": 1024,
-      "state": "447b262b",
+      "state": "9dd89db5",
       "events": "741638a5",
       "rng": {
-        "draws": 10271,
-        "digest": "08c3bf21"
+        "draws": 10284,
+        "digest": "a95abb31"
       }
     },
     {
       "tick": 1190,
       "time": 59.5,
       "nextId": 1024,
-      "state": "0571580a",
-      "events": "711385b6",
+      "state": "6486d5d4",
+      "events": "b4c51f7e",
       "rng": {
-        "draws": 10363,
-        "digest": "74c658ac"
+        "draws": 10361,
+        "digest": "91450bd7"
       }
     },
     {
       "tick": 1200,
       "time": 60,
       "nextId": 1024,
-      "state": "1f2a4e6e",
+      "state": "9139d9b2",
       "events": "741638a5",
       "rng": {
-        "draws": 10450,
-        "digest": "168fedba"
+        "draws": 10438,
+        "digest": "f954d77d"
       }
     },
     {
       "tick": 1210,
       "time": 60.5,
       "nextId": 1024,
-      "state": "0a9c63a4",
-      "events": "e669a706",
+      "state": "a635a608",
+      "events": "7b89a47b",
       "rng": {
-        "draws": 10548,
-        "digest": "60e3f0a3"
+        "draws": 10545,
+        "digest": "340a3823"
       }
     },
     {
       "tick": 1220,
       "time": 61,
       "nextId": 1024,
-      "state": "e7f3066f",
+      "state": "6c49982f",
       "events": "741638a5",
       "rng": {
-        "draws": 10640,
-        "digest": "ea8e1e18"
+        "draws": 10639,
+        "digest": "e19523f5"
       }
     },
     {
       "tick": 1230,
       "time": 61.5,
       "nextId": 1024,
-      "state": "33a4cd42",
+      "state": "5ea97ae4",
       "events": "741638a5",
       "rng": {
-        "draws": 10724,
-        "digest": "80ca1de7"
+        "draws": 10712,
+        "digest": "e799b9a0"
       }
     },
     {
       "tick": 1240,
       "time": 62,
       "nextId": 1024,
-      "state": "1e12e17f",
+      "state": "99226b53",
       "events": "741638a5",
       "rng": {
-        "draws": 10819,
-        "digest": "352497c5"
+        "draws": 10796,
+        "digest": "1a432748"
       }
     },
     {
       "tick": 1247,
       "time": 62.35,
       "nextId": 1024,
-      "state": "e8a8c362",
+      "state": "429889b0",
       "events": "6e713d33",
       "rng": {
-        "draws": 10879,
-        "digest": "ee02d307"
+        "draws": 10856,
+        "digest": "e09814bf"
       },
       "label": "crown-endures",
       "players": [
@@ -16569,7 +16569,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 8,
-            "damageTaken": 15435,
+            "damageTaken": 17154,
             "kills": 2
           },
           "craftDaily": {},
@@ -17188,7 +17188,7 @@
           ],
           "blockChance": 0.05,
           "blockValue": 6,
-          "combatTimer": 10.1,
+          "combatTimer": 2.15,
           "comboUntil": -1,
           "critChance": 0.0695,
           "detonateTimer": "Infinity",
@@ -17302,18 +17302,6 @@
         {
           "aiState": "idle",
           "attackPower": 10,
-          "auras": [
-            {
-              "duration": 8,
-              "encounterOwned": true,
-              "id": "nythraxis_soul_rend",
-              "kind": "vulnerability",
-              "name": "Soul Rend",
-              "remaining": 4.7,
-              "school": "shadow",
-              "sourceId": 1016
-            }
-          ],
           "channelTickTimer": -5.05,
           "combatTimer": 39.35,
           "comboUntil": -1,
@@ -17428,6 +17416,18 @@
         {
           "aiState": "idle",
           "attackPower": 10,
+          "auras": [
+            {
+              "duration": 8,
+              "encounterOwned": true,
+              "id": "nythraxis_soul_rend",
+              "kind": "vulnerability",
+              "name": "Soul Rend",
+              "remaining": 4.7,
+              "school": "shadow",
+              "sourceId": 1016
+            }
+          ],
           "combatTimer": 39.35,
           "comboUntil": -1,
           "critChance": 0.056,
@@ -17515,7 +17515,7 @@
             }
           ],
           "autoAttack": true,
-          "combatTimer": 10.1,
+          "combatTimer": 2.15,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -17564,15 +17564,15 @@
             "sigilTimer": 998.95,
             "soulRendMarks": [
               {
-                "playerId": 1014,
-                "remaining": 4.7
-              },
-              {
                 "playerId": 1012,
                 "remaining": 4.7
               },
               {
-                "playerId": 1013,
+                "playerId": 1015,
+                "remaining": 4.7
+              },
+              {
+                "playerId": 1014,
                 "remaining": 4.7
               }
             ],
@@ -17819,11 +17819,11 @@
       "tick": 1248,
       "time": 62.4,
       "nextId": 1024,
-      "state": "87e133f7",
-      "events": "82993080",
+      "state": "389d48eb",
+      "events": "72c7b789",
       "rng": {
-        "draws": 10900,
-        "digest": "be83d514"
+        "draws": 10876,
+        "digest": "0d231111"
       },
       "label": "death",
       "players": [
@@ -17854,7 +17854,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 34808,
-            "damageTaken": 15435,
+            "damageTaken": 17154,
             "kills": 3,
             "xpGained": 83
           },
@@ -17965,11 +17965,11 @@
               "itemId": "baked_bread"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -18171,11 +18171,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -18373,11 +18373,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -18575,11 +18575,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -18777,11 +18777,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -18976,18 +18976,6 @@
         {
           "aiState": "idle",
           "attackPower": 10,
-          "auras": [
-            {
-              "duration": 8,
-              "encounterOwned": true,
-              "id": "nythraxis_soul_rend",
-              "kind": "vulnerability",
-              "name": "Soul Rend",
-              "remaining": 4.65,
-              "school": "shadow",
-              "sourceId": 1016
-            }
-          ],
           "channelTickTimer": -5.05,
           "combatTimer": 39.4,
           "comboUntil": -1,
@@ -19100,6 +19088,18 @@
         {
           "aiState": "idle",
           "attackPower": 10,
+          "auras": [
+            {
+              "duration": 8,
+              "encounterOwned": true,
+              "id": "nythraxis_soul_rend",
+              "kind": "vulnerability",
+              "name": "Soul Rend",
+              "remaining": 4.65,
+              "school": "shadow",
+              "sourceId": 1016
+            }
+          ],
           "combatTimer": 39.4,
           "comboUntil": -1,
           "critChance": 0.056,
@@ -19178,19 +19178,19 @@
           },
           "level": 20,
           "loot": {
-            "copper": 178088,
+            "copper": 202011,
             "items": [
-              {
-                "count": 1,
-                "itemId": "nighttalon_shoulderguards"
-              },
               {
                 "count": 1,
                 "itemId": "soulflame_mantle"
               },
               {
                 "count": 1,
-                "itemId": "pattern_wyrmfall_pendant"
+                "itemId": "maul_of_the_scourged_wilds"
+              },
+              {
+                "count": 1,
+                "itemId": "gilded_sunmelon_seed"
               }
             ]
           },
@@ -19239,15 +19239,15 @@
             "sigilTimer": 998.95,
             "soulRendMarks": [
               {
-                "playerId": 1014,
-                "remaining": 4.7
-              },
-              {
                 "playerId": 1012,
                 "remaining": 4.7
               },
               {
-                "playerId": 1013,
+                "playerId": 1015,
+                "remaining": 4.7
+              },
+              {
+                "playerId": 1014,
                 "remaining": 4.7
               }
             ],
@@ -19490,77 +19490,77 @@
       "tick": 1250,
       "time": 62.5,
       "nextId": 1024,
-      "state": "fbdef062",
+      "state": "a58d8d84",
       "events": "741638a5",
       "rng": {
-        "draws": 10913,
-        "digest": "dfa399cb"
+        "draws": 10900,
+        "digest": "be83d514"
       }
     },
     {
       "tick": 1260,
       "time": 63,
       "nextId": 1024,
-      "state": "a2988c51",
+      "state": "bb78dd25",
       "events": "741638a5",
       "rng": {
-        "draws": 10999,
-        "digest": "cda0e35e"
+        "draws": 10981,
+        "digest": "aae0c67e"
       }
     },
     {
       "tick": 1270,
       "time": 63.5,
       "nextId": 1024,
-      "state": "de989740",
+      "state": "4d6182fa",
       "events": "741638a5",
       "rng": {
-        "draws": 11089,
-        "digest": "a4bee0cc"
+        "draws": 11066,
+        "digest": "a0f33c17"
       }
     },
     {
       "tick": 1280,
       "time": 64,
       "nextId": 1024,
-      "state": "26596a74",
+      "state": "f0fbfc72",
       "events": "741638a5",
       "rng": {
-        "draws": 11173,
-        "digest": "53516933"
+        "draws": 11169,
+        "digest": "9550b781"
       }
     },
     {
       "tick": 1290,
       "time": 64.5,
       "nextId": 1024,
-      "state": "fc3dc955",
+      "state": "5a1d3581",
       "events": "741638a5",
       "rng": {
-        "draws": 11236,
-        "digest": "9467065b"
+        "draws": 11245,
+        "digest": "6aed2924"
       }
     },
     {
       "tick": 1300,
       "time": 65,
       "nextId": 1024,
-      "state": "2eecbabb",
+      "state": "972ca76b",
       "events": "741638a5",
       "rng": {
-        "draws": 11312,
-        "digest": "7f5349a1"
+        "draws": 11342,
+        "digest": "33f1261b"
       }
     },
     {
       "tick": 1308,
       "time": 65.4,
       "nextId": 1024,
-      "state": "0c38b78b",
+      "state": "c0ff8d5f",
       "events": "acfb94ce",
       "rng": {
-        "draws": 11389,
-        "digest": "41c6115a"
+        "draws": 11412,
+        "digest": "8b0b984e"
       },
       "label": "final",
       "players": [
@@ -19591,7 +19591,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 34808,
-            "damageTaken": 15435,
+            "damageTaken": 17154,
             "kills": 3,
             "xpGained": 83
           },
@@ -19702,11 +19702,11 @@
               "itemId": "baked_bread"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -19908,11 +19908,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -20110,11 +20110,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -20312,11 +20312,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -20514,11 +20514,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 3,
+              "count": 1,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 3,
+                  "count": 1,
                   "source": {}
                 }
               ]
@@ -20713,18 +20713,6 @@
         {
           "aiState": "idle",
           "attackPower": 10,
-          "auras": [
-            {
-              "duration": 8,
-              "encounterOwned": true,
-              "id": "nythraxis_soul_rend",
-              "kind": "vulnerability",
-              "name": "Soul Rend",
-              "remaining": 1.65,
-              "school": "shadow",
-              "sourceId": 1016
-            }
-          ],
           "channelTickTimer": -5.05,
           "combatTimer": 42.4,
           "comboUntil": -1,
@@ -20837,6 +20825,18 @@
         {
           "aiState": "idle",
           "attackPower": 10,
+          "auras": [
+            {
+              "duration": 8,
+              "encounterOwned": true,
+              "id": "nythraxis_soul_rend",
+              "kind": "vulnerability",
+              "name": "Soul Rend",
+              "remaining": 1.65,
+              "school": "shadow",
+              "sourceId": 1016
+            }
+          ],
           "combatTimer": 42.4,
           "comboUntil": -1,
           "critChance": 0.056,
@@ -20915,19 +20915,19 @@
           },
           "level": 20,
           "loot": {
-            "copper": 178088,
+            "copper": 202011,
             "items": [
-              {
-                "count": 1,
-                "itemId": "nighttalon_shoulderguards"
-              },
               {
                 "count": 1,
                 "itemId": "soulflame_mantle"
               },
               {
                 "count": 1,
-                "itemId": "pattern_wyrmfall_pendant"
+                "itemId": "maul_of_the_scourged_wilds"
+              },
+              {
+                "count": 1,
+                "itemId": "gilded_sunmelon_seed"
               }
             ]
           },
@@ -20976,15 +20976,15 @@
             "sigilTimer": 998.95,
             "soulRendMarks": [
               {
-                "playerId": 1014,
-                "remaining": 4.7
-              },
-              {
                 "playerId": 1012,
                 "remaining": 4.7
               },
               {
-                "playerId": 1013,
+                "playerId": 1015,
+                "remaining": 4.7
+              },
+              {
+                "playerId": 1014,
                 "remaining": 4.7
               }
             ],

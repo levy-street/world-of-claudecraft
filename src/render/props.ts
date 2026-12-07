@@ -35,6 +35,8 @@ import {
   buildLegacyCampfireFlame,
   legacyCampfireFlameGeometry,
 } from './campfire_flame';
+import { buildDecorFooting } from './decor_footing';
+import { CAMP_SEAT, decorFooting, decorSeat, FOOTED_DECOR, poseOnGround } from './decor_seat_core';
 import { buildEastbrookGrandArmouryView } from './eastbrook_grand_armoury';
 import {
   isEastbrookRebuildBuilding,
@@ -75,7 +77,7 @@ import {
   occluderFadeRecordFor,
   prefetchOccluderFadeWithin,
 } from './occluder_fade';
-import { occluderFadesDisabled } from './occluder_fade_core';
+import { occluderFadeFloor, occluderFadesDisabled } from './occluder_fade_core';
 import { isPaintedTownRebuildBuilding } from './painted_towns';
 import { type PropCellBounds, propCellKey, updatePropCell } from './prop_cell_core';
 import {
@@ -102,6 +104,7 @@ import {
   type TransportShipView,
   transportShipPrewarmParts,
 } from './transport_ship';
+import { groundSlopeAt, TRUNK_SAMPLE_RADIUS, trunkShear } from './tree_root_slope_core';
 import { buildWickharborHarbor, wickharborHarborPrewarmParts } from './wickharbor_harbor';
 import { buildWickharborWharf, wickharborWharfPrewarmParts } from './wickharbor_wharf';
 import { applySurfaceDetail, type WornFamilyPick, wornFamilyFor } from './worn_stone';
@@ -319,13 +322,18 @@ export const PROP_ASSET_DEFS: Record<string, PropAssetDef> = {
   hexShipBlue: { url: '/models/biome/hex_ship_blue.glb', kit: 'khex' },
   hexShipRed: { url: '/models/biome/hex_ship_red.glb', kit: 'khex' },
   hexShipGreen: { url: '/models/biome/hex_ship_green.glb', kit: 'khex' },
-  hexBoat: { url: '/models/biome/hex_boat.glb', kit: 'khex' },
+  // The flat-tinted KayKit dressing (one eh_trim sheet tinted per vertex) replaced by
+  // painted Tripo models on 2026-11-28, written over the same files so every placement,
+  // scale and collider stands (scripts/assets/kaykit_swap/bake_painted_prop.mjs). The
+  // 'painted' kit keeps the khex kit-wide stone detail off their brushwork; their
+  // eh_prop_* material names skip the name routes the same way.
+  hexBoat: { url: '/models/biome/hex_boat.glb', kit: 'painted' },
   hexBoatrack: { url: '/models/biome/hex_boatrack.glb', kit: 'khex' },
   hexAnchor: { url: '/models/biome/hex_anchor.glb', kit: 'khex' },
-  hexSack: { url: '/models/biome/hex_sack.glb', kit: 'khex' },
-  hexCrateBig: { url: '/models/biome/hex_crate_big.glb', kit: 'khex' },
-  hexCrateOpen: { url: '/models/biome/hex_crate_open.glb', kit: 'khex' },
-  hexHaybale: { url: '/models/biome/hex_haybale.glb', kit: 'khex' },
+  hexSack: { url: '/models/biome/hex_sack.glb', kit: 'painted' },
+  hexCrateBig: { url: '/models/biome/hex_crate_big.glb', kit: 'painted' },
+  hexCrateOpen: { url: '/models/biome/hex_crate_open.glb', kit: 'painted' },
+  hexHaybale: { url: '/models/biome/hex_haybale.glb', kit: 'painted' },
   hexTrough: { url: '/models/biome/hex_trough.glb', kit: 'khex' },
   // the low scalloped stone wall (fences with kind 'stone'; length runs
   // along local +z in the authored piece)
@@ -333,11 +341,11 @@ export const PROP_ASSET_DEFS: Record<string, PropAssetDef> = {
   // the raider encampment set: spiked log wall (fences with kind
   // 'palisade'; length along local +x), red hide tents, and camp dressing
   hexnPalisade: { url: '/models/biome/hexn_palisade.glb', kit: 'khex' },
-  hexrTent: { url: '/models/biome/hexr_tent.glb', kit: 'khex' },
+  hexrTent: { url: '/models/biome/hexr_tent.glb', kit: 'painted' },
   hexrWatchtower: { url: '/models/biome/hexr_watchtower.glb', kit: 'khex' },
-  hexBarrel: { url: '/models/biome/hex_barrel.glb', kit: 'khex' },
-  hexTarget: { url: '/models/biome/hex_target.glb', kit: 'khex' },
-  hexFlagRed: { url: '/models/biome/hex_flag_red.glb', kit: 'khex' },
+  hexBarrel: { url: '/models/biome/hex_barrel.glb', kit: 'painted' },
+  hexTarget: { url: '/models/biome/hex_target.glb', kit: 'painted' },
+  hexFlagRed: { url: '/models/biome/hex_flag_red.glb', kit: 'painted' },
   hexCannon: { url: '/models/biome/hex_cannon.glb', kit: 'khex' },
   hexbWindmill: { url: '/models/biome/hexb_windmill.glb', kit: 'khex' },
   // the Galecrest monuments (maintainer-authored generated models): the
@@ -357,9 +365,10 @@ export const PROP_ASSET_DEFS: Record<string, PropAssetDef> = {
   seaBuoy: { url: '/models/biome/sea_buoy.glb', kit: 'pirateSea' },
   seaBuoyFlag: { url: '/models/biome/sea_buoy_flag.glb', kit: 'pirateSea' },
   goldenHorseStatue: { url: '/models/props/golden_horse_statue.glb', kit: 'kgale' },
-  // a placeable oak (the foliage kit's biggest crown) for authored shade
-  // spots like the Garden Gate lawns; decor entries set scale, r is trunk
-  oakTree: { url: '/models/foliage/oak_4.glb', kit: 'kfol' },
+  // a placeable oak (the world's own elder, woc_trees_core.ts) for authored
+  // shade spots like the Garden Gate lawns; decor entries set scale, r is
+  // trunk. Its leaf paint is near neutral, so MAT_OVERRIDES gives it its green.
+  oakTree: { url: '/models/foliage/elder_2.glb', kit: 'kwoc' },
   gardenIronFence: { url: '/models/props/garden_iron_fence.glb', kit: 'kiron' },
   gardenIronPillar: { url: '/models/props/garden_iron_pillar.glb', kit: 'kiron' },
   gardenIronGate: { url: '/models/props/garden_iron_gate.glb', kit: 'kiron' },
@@ -408,6 +417,8 @@ export const PROP_ASSET_DEFS: Record<string, PropAssetDef> = {
   kcasBannerGreenShield: { url: '/models/biome/kcas_banner_green_shield.glb', kit: 'kcas' },
   kcasBannerGreenTriple: { url: '/models/biome/kcas_banner_green_triple.glb', kit: 'kcas' },
   kcasTorch: { url: '/models/biome/kcas_torch.glb', kit: 'kcas' },
+  // the Proving Shore's painted torch post (2026-11-28; the castles keep kcasTorch)
+  campTorch: { url: '/models/biome/camp_torch.glb', kit: 'painted' },
   kcasTorchMounted: { url: '/models/biome/kcas_torch_mounted.glb', kit: 'kcas' },
   kcasRubbleLarge: { url: '/models/biome/kcas_rubble_large.glb', kit: 'kcas' },
   kcasRubbleHalf: { url: '/models/biome/kcas_rubble_half.glb', kit: 'kcas' },
@@ -478,6 +489,21 @@ export const PROP_ASSET_DEFS: Record<string, PropAssetDef> = {
 };
 
 export type PropKey = keyof typeof PROP_ASSET_DEFS;
+
+/** Content decor keys the renderer draws with another model. The Proving Shore's
+ *  lantern posts are authored as kcasTorch decor and keep that key in the zone
+ *  table (the live-world patch's baseline hashes the content, and the torch-glow
+ *  pass and its tests read the key), but they draw the painted camp torch since
+ *  2026-11-28. The castles' own dressing places the kit torch by key directly, so
+ *  it keeps the kit model. */
+const DECOR_DRAW_KEY: Readonly<Record<string, PropKey>> = Object.freeze({
+  kcasTorch: 'campTorch',
+});
+
+/** The PROP_ASSET_DEFS key a decorProps entry draws with. */
+export function decorDrawKey(key: string): string {
+  return DECOR_DRAW_KEY[key] ?? key;
+}
 
 /** The prop each mudfin hut model draws (sim/mudfin_huts.ts); the editor's
  *  world prop conversion mirrors the placement. */
@@ -659,6 +685,9 @@ const MAT_OVERRIDES: Record<
   }
 > = {
   'village:Windows': { emissive: 0x2a3c55, emissiveIntensity: 1.1, roughness: 0.4 },
+  // the placeable oak: the lawn green of the vale and the Evergarden
+  'kwoc:Leaves_WocBroad': { color: 0x68b044, roughness: 0.9 },
+  'kwoc:Bark_Woc': { roughness: 0.95 },
   'village:Bell': { metalness: 0.6, roughness: 0.35 },
   'ore:Stone_Dark': { color: 0xb87333, metalness: 0.45, roughness: 0.5 },
   // bandit/cult tents: weathered canvas instead of Kenney's toy red
@@ -672,6 +701,9 @@ const MAT_OVERRIDES: Record<
   'minerock:dirt': { color: 0x82868a },
   'minerock:grass': { color: 0x77846a },
   'minerock:_defaultMat': { color: 0x6f7376 },
+  // the painted mine rocks (scripts/assets/rock_swap): the cliffs' own painting, a shade down so
+  // the mound sits in the ground instead of shining out of it
+  'minerock:eh_rock': { color: 0xaaa49e },
   // graveyard colormap is near-white; knock it toward weathered stone
   'grave:colormap': { color: 0xd2d2c8 },
   // the hand-built painted kit (scripts/assets/eastbrook_houses/): its lanterns and its
@@ -1722,12 +1754,24 @@ export function buildProps(
       }
       continue;
     }
-    if (!(d.key in PROP_ASSET_DEFS)) {
+    const drawKey = decorDrawKey(d.key);
+    if (!(drawKey in PROP_ASSET_DEFS)) {
       console.warn(`decorProps: unknown prop key "${d.key}" skipped`);
       continue;
     }
     const g = new THREE.Group();
-    const holder = addParts(g, d.key as PropKey, { scale: d.scale ?? 1 });
+    const holder = addParts(g, drawKey as PropKey, { scale: d.scale ?? 1 });
+    // a tree's trunk follows its hillside (tree_root_slope_core.ts); the crown stays plumb
+    if (drawKey === 'oakTree') {
+      const [a, b] = trunkShear(groundSlopeAt(d.x, d.z, TRUNK_SAMPLE_RADIUS, ground), d.rot ?? 0);
+      for (const part of holder.children as THREE.Mesh[]) {
+        if (!(part.material as THREE.Material).name.includes('Bark')) continue;
+        part.updateMatrix();
+        part.matrixAutoUpdate = false;
+        part.matrix.elements[1] += a;
+        part.matrix.elements[9] += b;
+      }
+    }
     // the windmill's sail cross is a distinct authored mesh: reparent it onto
     // a pivot at its axle so the renderer can spin it (kept out of the static
     // merge, the campfire-flame idiom)
@@ -1758,6 +1802,28 @@ export function buildProps(
     g.rotation.y = d.rot ?? 0;
     // a muster piece leans with the hillside under it (src/sim/muster_camp_layout.ts)
     if (d.pitch || d.roll) g.rotation.set(d.pitch ?? 0, d.rot ?? 0, d.roll ?? 0, 'YXZ');
+    // and the lying or canvas dressing lies on its bank (decor_seat_core.ts)
+    const size = propAsset(drawKey as PropKey).size;
+    const seat = decorSeat(
+      d.key,
+      d,
+      (size.x * (d.scale ?? 1)) / 2,
+      (size.z * (d.scale ?? 1)) / 2,
+      Boolean(d.r) || d.hw !== undefined,
+      ground,
+      WATER_LEVEL,
+    );
+    if (seat) {
+      g.position.set(seat.x, seat.y - 0.05, seat.z);
+      g.rotation.set(seat.pitch, d.rot ?? 0, seat.roll, 'YXZ');
+    }
+    // and a building the ground falls away from stands on masonry (decor_footing.ts)
+    if (Object.hasOwn(FOOTED_DECOR, d.key) && d.float === undefined) {
+      const w = size.x * (d.scale ?? 1);
+      const depth = size.z * (d.scale ?? 1);
+      const footing = decorFooting(d, w / 2, depth / 2, baseY, ground);
+      if (footing) group.add(shadowed(buildDecorFooting(d.key, d, w, depth, footing)));
+    }
     group.add(shadowed(g));
     if (d.r) {
       registerHideable(g, circleFootprint(d.x, d.z, d.r, baseY + (d.h ?? 4)));
@@ -1987,7 +2053,13 @@ export function buildProps(
   for (const [x, z] of getActiveWorldContent().props.campfires) {
     const y = ground(x, z);
     const g = new THREE.Group();
-    addParts(g, 'bonfire', { y: -0.05, rot: propRand(x, z, 1) * Math.PI * 2, scale: 4.3 });
+    // the ring of stones and logs lies along its bank; the flame stands plumb on it
+    const ring = new THREE.Group();
+    const seat = poseOnGround(CAMP_SEAT.fire, { x, z }, 0.95, 0.95, true, ground);
+    ring.rotation.set(seat.pitch, 0, seat.roll, 'YXZ');
+    ring.position.y = seat.y - y;
+    addParts(ring, 'bonfire', { y: -0.05, rot: propRand(x, z, 1) * Math.PI * 2, scale: 4.3 });
+    g.add(ring);
     // Body + hot core (campfire_flame.ts). The lane below tracks the BODY, as
     // it tracked the single lathe this replaced; the core rides its transform.
     const emissiveIntensity = usePbr ? EMISSIVE_LIGHT : 1.4;
@@ -2049,17 +2121,29 @@ export function buildProps(
     const kind: PropKey = propRand(t.x, t.z, 2) < 0.55 ? 'tentOpen' : 'tentSmall';
     const a = propAsset(kind);
     const s = (3.0 * t.scale) / Math.max(a.size.x, a.size.z);
-    const y = ground(t.x, t.z);
     const g = new THREE.Group();
     addParts(g, kind, { scale: [s, s * 1.32, s] });
-    g.position.set(t.x, y - 0.06, t.z);
+    // pitched on a hillside, not into it (decor_seat_core.ts)
+    const seat = poseOnGround(
+      CAMP_SEAT.tent,
+      t,
+      (a.size.x * s) / 2,
+      (a.size.z * s) / 2,
+      true,
+      ground,
+    );
+    g.position.set(seat.x, seat.y - 0.06, seat.z);
     g.rotation.set(
-      (propRand(t.x, t.z, 3) - 0.5) * 0.06,
+      seat.pitch + (propRand(t.x, t.z, 3) - 0.5) * 0.06,
       t.rot,
-      (propRand(t.x, t.z, 4) - 0.5) * 0.06,
+      seat.roll + (propRand(t.x, t.z, 4) - 0.5) * 0.06,
+      'YXZ',
     );
     group.add(shadowed(g));
-    registerHideable(g, circleFootprint(t.x, t.z, 1.5 * t.scale, y + 3.4 * t.scale, 3.0 * t.scale));
+    registerHideable(
+      g,
+      circleFootprint(seat.x, seat.z, 1.5 * t.scale, seat.y + 3.4 * t.scale, 3.0 * t.scale),
+    );
   }
 
   // ---- reeds: marsh vegetation along the shallow water edge, hideable -------
@@ -2112,7 +2196,9 @@ export function buildProps(
       holder.position.y = level * unitH;
       g.add(holder);
     }
-    g.position.set(x, y - 0.04, z);
+    const seat = poseOnGround(CAMP_SEAT.crate, { x, z }, 0.6, 0.6, true, ground);
+    g.position.set(seat.x, seat.y - 0.04, seat.z);
+    g.rotation.set(seat.pitch, 0, seat.roll, 'YXZ');
     group.add(shadowed(g));
     registerHideable(g, circleFootprint(x, z, 0.65, y + 1.35 + (levels - 1) * unitH));
   });
@@ -2867,7 +2953,16 @@ export function buildProps(
         prefetchOccluderFadeWithin(h.mats, h.x, h.z, camX, camZ);
         const hide = cameraSegmentHitsFootprint(h, eyeX, eyeY, eyeZ, camX, camY, camZ);
         h.hidden = hide;
-        h.alpha = advanceOccluderFade(h.mats, h.alpha, hide, dt, reducedMotion);
+        // the lens inside the structure itself: nearly out, not a fifth (occluder_fade_core.ts)
+        const lensInside = hide && camY < h.topY && pointInsideFootprint(h, camX, camZ);
+        h.alpha = advanceOccluderFade(
+          h.mats,
+          h.alpha,
+          hide,
+          dt,
+          reducedMotion,
+          occluderFadeFloor(lensInside),
+        );
       }
     },
   };
@@ -3338,19 +3433,20 @@ export function collectBuildingImpostors(seed: number): {
     });
   }
   for (const d of renderDecorProps(activeContent, seed, !GFX.standardMaterials)) {
-    if (!(d.key in PROP_ASSET_DEFS)) continue;
-    const a = propAsset(d.key as PropKey);
+    const drawKey = decorDrawKey(d.key);
+    if (!(drawKey in PROP_ASSET_DEFS)) continue;
+    const a = propAsset(drawKey as PropKey);
     const scale = typeof d.scale === 'number' ? d.scale : 1;
     // only skyline-scale decor earns a sprite; small dressing is sub-pixel
     // out where the sprites live
     if (a.size.y * scale < 7) continue;
-    used.set(d.key, a);
+    used.set(drawKey, a);
     const y =
       d.float !== undefined
         ? Math.max(terrainHeight(d.x, d.z, seed), WATER_LEVEL - d.float)
         : terrainHeight(d.x, d.z, seed) - 0.05 - (d.sink ?? 0);
     instances.push({
-      asset: d.key,
+      asset: drawKey,
       x: d.x,
       y,
       z: d.z,
