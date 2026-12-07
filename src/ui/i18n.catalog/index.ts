@@ -1325,6 +1325,50 @@ export const en = {
           rift: 'Rift',
         },
       },
+      // The ranked-rift boss kits (src/sim/rift/rift_boss_kit/). The sim emits the
+      // English; src/ui/rift_boss_kit_i18n.ts maps it back here by exact text, and
+      // tests/rift_boss_kit_i18n.test.ts pins every English value below to the sim
+      // literal it localizes. `name` is keyed by RIFT_KIT_NAMES
+      // (content/rift/rift_boss_kit_tuning.ts) and carries every kit name except
+      // Chain Lightning and Undertow, which the shared rift mechanic rows in
+      // sim_i18n.ts already translate.
+      kit: {
+        name: {
+          mirror: 'Mirror of the Void',
+          mirrorBacklash: 'Mirror Backlash',
+          mirrorShatter: 'Shattered Reflection',
+          reflect: 'Void Mirror',
+          reflected: 'Reflected Spell',
+          voidShards: 'Void Shards',
+          tether: 'Lightning Tether',
+          tetherOverload: 'Tether Overload',
+          undertowWave: 'Breaking Wave',
+          corruption: 'Abyssal Corruption',
+          corruptionDetonate: 'Abyssal Rupture',
+          purify: 'Purify',
+          duel: "Riftsunder's Challenge",
+          champion: "Champion's Fury",
+          softEnrage: 'Rift Fury',
+        },
+        // Boss yells (yell-channel chat from kitYell in src/sim/rift/rift_boss_kit/).
+        yell: {
+          tideUndertow: 'The deep pulls you home!',
+          tideCorruption: 'The abyss festers in you.',
+          stormTether: 'Bound by the storm!',
+          arcaneMirror: 'Which of us is real?',
+          arcaneReflect: 'Your magic is mine.',
+          bruteDuel: 'You two! Fight for my amusement!',
+          bruteChampion: 'Ha! A worthy champion. Come, then!',
+        },
+        // The personal log lines the kits emit.
+        log: {
+          corruptionMarked: 'Abyssal Corruption seeps into you. Purify it before it ruptures!',
+          reflectWarning: 'Tholaris raises a Void Mirror. Stop casting!',
+          duelDraw: 'The challenge ends in a draw.',
+          duelWon: "You win the challenge! Champion's Fury burns in you.",
+          softEnrage: 'The rift feeds its master. Rift Fury grows!',
+        },
+      },
     },
     delve: {
       cannotEnterNow: 'You cannot enter a delve right now.',

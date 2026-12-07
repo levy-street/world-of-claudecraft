@@ -41,6 +41,8 @@ import {
   type TranslationKey,
   t,
 } from './i18n';
+import { riftBossAliasNameFor, riftBossAliasNameFromSource } from './rift_boss_alias_name';
+import { localizeRiftKitName, localizeRiftKitText } from './rift_boss_kit_i18n';
 import { localizeRiftBossYell, localizeRiftPlaceName } from './rift_text_i18n';
 import { ARENA_NEW, BASE_NEW, ITEM_NEW, PET_NEW, QUEST_NEW, RAID_NEW } from './sim_i18n.newlocales';
 import { localizeTalentTitle } from './talent_i18n';
@@ -26556,7 +26558,9 @@ function locItem(name: string): string {
 }
 function locMob(name: string): string {
   const id = mobNameToId.get(name);
-  return id ? tEntity({ kind: 'mob', id, field: 'name' }) : name;
+  if (id) return tEntity({ kind: 'mob', id, field: 'name' });
+  // A ranked-rift boss's rift-only alias is no template name (rift_boss_alias_name.ts).
+  return riftBossAliasNameFromSource(name) ?? name;
 }
 function locAbility(name: string): string {
   const id = abilityNameToId.get(name);
@@ -27444,7 +27448,8 @@ export function localizeSimAuraName(name: string): string | null {
   const abilityId = WARLOCK_ABILITY_AURA_IDS[name];
   if (abilityId) return tEntity({ kind: 'ability', id: abilityId, field: 'name' });
   if (WARLOCK_TALENT_AURA_NAMES.has(name)) return localizeTalentTitle(name);
-  return null;
+  // The ranked-rift boss kits' bar, aura and combat-log names (rift_boss_kit_i18n.ts).
+  return localizeRiftKitName(name);
 }
 
 // A boss/mob "mechanic" name spliced into "{mob} unleashes {mechanic}!". Reuses the shared
@@ -31276,6 +31281,9 @@ const RULES: Rule[] = [
 export function localizeSimText(text: string): string | null {
   const hearthstone = localizeHearthstoneText(text);
   if (hearthstone !== null) return hearthstone;
+  // The ranked-rift boss kits' yells and log lines (rift_boss_kit_i18n.ts).
+  const riftKit = localizeRiftKitText(text);
+  if (riftKit !== null) return riftKit;
   if (text === 'That material selection is no longer available.')
     return t('hudChrome.materialStackSelectionUnavailable');
   const traceReaction = localizeWorldQuestTraceReaction(text);
@@ -31322,11 +31330,18 @@ export function localizeAuthoredYellSpeakerName(
   const freightSpeaker = worldQuestFreightSpeakerName(name, speakerKind, templateId);
   if (freightSpeaker !== null) return freightSpeaker;
   if (templateId && (speakerKind === 'mob' || speakerKind === 'npc')) {
+    // A ranked-rift boss yells under its rift-only alias, not its template name.
+    if (speakerKind === 'mob') {
+      const alias = riftBossAliasNameFor(templateId, name);
+      if (alias !== null) return alias;
+    }
     return tEntity({ kind: speakerKind, id: templateId, field: 'name' });
   }
   // Through the shared reverse map, not a fresh `find`: a bare find is FIRST-write
   // wins where the map is last-write wins, so on a colliding mob name the yell
   // speaker and the combat log used to disagree with each other.
   const id = mobNameToId.get(name);
-  return id ? tEntity({ kind: 'mob', id, field: 'name' }) : name;
+  if (id) return tEntity({ kind: 'mob', id, field: 'name' });
+  // A ranked-rift boss's alias is no template's name, so the reverse map cannot know it.
+  return riftBossAliasNameFromSource(name) ?? name;
 }

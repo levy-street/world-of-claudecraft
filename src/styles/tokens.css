@@ -1264,6 +1264,51 @@
     --color-pike-cd-text: #fff3d0;
     --color-pike-cd-scrim: #000000a8;
 
+    /* the Extra Action button (src/ui/hud/extra_action/) */
+    /* The one big encounter button, floating over the live 3D world on a FIXED dark
+       plate like the Shardpike bar, so no preset re-emits these. Gold frame (the
+       classic "big button" chrome), a clean-water rim that drains with the granting
+       aura, and a hot red only in the urgent last seconds. */
+    --color-xa-frame-hi: #f6dc8a;
+    --color-xa-frame-lo: #6e4b16;
+    --color-xa-plate: #0a0d12;
+    --color-xa-glow: #ffd66b77;
+    --color-xa-shadow: #000000cc;
+    /* The draining rim (seconds left on the granting aura) and the channel fill. */
+    --color-xa-rim: #8fe6ff;
+    --color-xa-rim-off: #8fe6ff00;
+    --color-xa-channel: #c8f6ffb0;
+    /* The urgent last seconds: the rim, the frame glow and the digits turn hot. */
+    --color-xa-urgent: #ff6a45;
+    --color-xa-urgent-glow: #ff4a2acc;
+    --color-xa-count-text: #fff6dc;
+    --color-xa-count-urgent: #ffd0c2;
+    --color-xa-count-halo: #000000e6;
+    /* The action name under the button and the keycap in its corner. */
+    --color-xa-name-text: #ffe8a8;
+    --color-xa-key-text: #efe6cc;
+    --color-xa-key-plate: #000000b3;
+
+    /* the rift duel frame (src/ui/hud/rift/rift_duel_painter.ts) */
+    /* Durgan Riftsunder's forced duel: a top-centre versus plate. The viewer's side
+       reads cool blue and the rival's hot red; a spectator sees the same two colours.
+       Fixed over the world like the other encounter overlays. */
+    --color-rd-plate-hi: #1c1510ee;
+    --color-rd-plate-lo: #0a0706ee;
+    --color-rd-rim: #8a6a2a;
+    --color-rd-shadow: #000000cc;
+    --color-rd-title: #ffd77a;
+    --color-rd-text: #f2e6cf;
+    --color-rd-hint: #c9b98f;
+    --color-rd-track: #140d0a;
+    --color-rd-left-hi: #7fd8ff;
+    --color-rd-left-lo: #1d5c88;
+    --color-rd-right-hi: #ff8a66;
+    --color-rd-right-lo: #8a2a18;
+    --color-rd-emblem: #d3aa52;
+    --color-rd-win: #ffd24a;
+    --color-rd-draw: #d8cfc0;
+
     /* unit and party frames */
     /* Shared authored geometry for the plateless unit-frame family. */
     --unit-frame-w: 278px;

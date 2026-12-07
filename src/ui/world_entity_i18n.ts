@@ -1,4 +1,5 @@
 import { authoredLettersById } from '../sim/content/letters';
+import { RIFT_BOSS_ALIASES, type RiftBossAliasId } from '../sim/content/rift/rift_boss_aliases';
 import { DELVES, DUNGEONS, MOBS, NPCS, QUESTS, ZONES } from '../sim/data';
 import { STUDIO_CONTENT } from '../sim/studio_content';
 
@@ -1019,6 +1020,8 @@ type WorldEntityTranslations = {
     farmPatchName: string;
     realmBuilderMonumentName: string;
     musterRackName: string;
+    /** Ranked-rift-only boss names, keyed by template id (rift_boss_alias_name.ts). */
+    riftBossAliases: Record<RiftBossAliasId, string>;
   };
   entities: {
     mobs: MobTranslations;
@@ -1157,6 +1160,10 @@ function makeEnglishWorldEntities(): WorldEntityTranslations {
       farmPatchName: 'Garden Beds',
       realmBuilderMonumentName: 'Realm Builder Monument',
       musterRackName: 'Muster Weapon Rack',
+      // The rift-only boss names (src/sim/content/rift/rift_boss_aliases.ts is the ONE
+      // English source; a ranked rift stamps them onto the boss's wire name, and
+      // src/ui/rift_boss_alias_name.ts re-localizes them through these keys).
+      riftBossAliases: { ...RIFT_BOSS_ALIASES },
     },
     entities: { mobs, npcs, quests, zones, dungeons, delves, letters },
   };
