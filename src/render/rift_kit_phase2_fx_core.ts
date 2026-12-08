@@ -298,15 +298,47 @@ export interface RiftKitThreadLook {
   length: number;
   /** Core line opacity (the fair read: never below RIFT_KIT_THREAD_MIN_CORE once set). */
   core: number;
-  /** Soft glow halo opacity. */
+  /** Soft sheen opacity round the strand. */
   halo: number;
+  /** The specular highlight sliding along the silk: opacity, and where it is
+   *  (0..1 from the first anchor). */
+  glint: number;
+  glintAt: number;
+  /** Strand width multiplier (1 at range, thicker when the player is close). */
+  width: number;
 }
 
 /** The faintest a set thread's core may draw: subtle, but always findable. */
 export const RIFT_KIT_THREAD_MIN_CORE = 0.42;
+/** Within this many yards of a strand the local player sees it at full
+ *  shimmer; past RIFT_KIT_THREAD_FAR it rests at its subtle floor. */
+export const RIFT_KIT_THREAD_NEAR = 1.5;
+export const RIFT_KIT_THREAD_FAR = 6;
 
-/** One silk thread's look: it spins out while the web weaves, then rests at a
- *  faint glow with a slow shimmer travelling along the room's threads. */
+/** 0..1 how close (px, pz) stands to the strand a-b: 1 within
+ *  RIFT_KIT_THREAD_NEAR yards, 0 past RIFT_KIT_THREAD_FAR, smooth between. */
+export function riftKitThreadNearness(
+  px: number,
+  pz: number,
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+): number {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const len2 = dx * dx + dz * dz;
+  const t = len2 > 0 ? clamp01(((px - ax) * dx + (pz - az) * dz) / len2) : 0;
+  const d = Math.hypot(px - (ax + dx * t), pz - (az + dz * t));
+  return (
+    1 - riftKitSmooth((d - RIFT_KIT_THREAD_NEAR) / (RIFT_KIT_THREAD_FAR - RIFT_KIT_THREAD_NEAR))
+  );
+}
+
+/** One silk thread's look: it spins out while the web weaves, then rests as a
+ *  thin strand with a slow glint sliding along it. `near` (0..1, the local
+ *  player's riftKitThreadNearness) brings the shimmer up: a hidden hazard at
+ *  range, plain within a few yards. */
 export function riftKitThreadLookInto(
   out: RiftKitThreadLook,
   phase: 'weave' | 'set',
@@ -315,18 +347,140 @@ export function riftKitThreadLookInto(
   index: number,
   time: number,
   calm: boolean,
+  near = 0,
 ): RiftKitThreadLook {
+  const n = clamp01(near);
+  const slide = calm ? 0.5 : (time * 0.38 + index * 0.37) % 1;
+  out.glintAt = slide;
   if (phase === 'weave') {
     const p = riftKitSmooth(riftKitProgress(remaining, total));
     out.length = 0.08 + 0.92 * p;
     out.core = 0.25 + 0.35 * p;
-    out.halo = 0.08 + 0.1 * p;
+    out.halo = 0.04 + 0.06 * p;
+    out.glint = 0.5 * p;
+    out.glintAt = out.length;
+    out.width = 1;
     return out;
   }
   const shimmer = calm ? 0.5 : 0.5 + 0.5 * Math.sin(time * 2.3 + index * 1.7);
   out.length = 1;
-  out.core = RIFT_KIT_THREAD_MIN_CORE + 0.2 * shimmer;
-  out.halo = 0.1 + 0.08 * shimmer;
+  out.core = Math.min(1, RIFT_KIT_THREAD_MIN_CORE + 0.12 * shimmer + 0.45 * n);
+  out.halo = 0.03 + 0.04 * shimmer + 0.22 * n;
+  // The glint swells in the middle of its run, brighter close up.
+  out.glint = (0.35 + 0.55 * n) * Math.sin(slide * Math.PI);
+  out.width = 1 + 0.8 * n;
+  return out;
+}
+
+export interface RiftKitThreadRecoil {
+  /** How far each half still reaches from its anchor (share of the strand). */
+  reach: number;
+  /** Sideways curl of the recoiling end (yards). */
+  curl: number;
+  /** Opacity (fades out). */
+  alpha: number;
+}
+
+/** Seconds a snapped strand takes to whip back to its anchors and fade. */
+export const RIFT_KIT_THREAD_RECOIL_SEC = 0.7;
+
+/** A snapped strand `age` seconds after it broke: both halves whip back
+ *  toward their anchors (fast, then easing), curling, and fade out. */
+export function riftKitThreadRecoilInto(
+  out: RiftKitThreadRecoil,
+  age: number,
+): RiftKitThreadRecoil {
+  const p = clamp01(age / RIFT_KIT_THREAD_RECOIL_SEC);
+  const e = 1 - (1 - p) * (1 - p) * (1 - p);
+  out.reach = 0.5 - 0.44 * e;
+  out.curl = Math.sin(p * Math.PI) * 0.6;
+  out.alpha = age >= RIFT_KIT_THREAD_RECOIL_SEC ? 0 : (1 - p) ** 1.4;
+  return out;
+}
+
+/** Floats one web tuft (an anchor's tiny radial web) needs. */
+export const RIFT_KIT_WEB_TUFT_FLOATS = (7 + 7 * 2) * 18;
+
+/** A small radial web at a strand's anchor, unit radius in the XZ plane: seven
+ *  spokes and two rings of thin strips (the rings as chords between spokes),
+ *  as non-indexed triangles. Built once. */
+export function riftKitWebTuftInto(out: Float32Array): Float32Array {
+  let o = 0;
+  const strip = (ax: number, az: number, bx: number, bz: number, w: number): void => {
+    const dx = bx - ax;
+    const dz = bz - az;
+    const d = Math.hypot(dx, dz) || 1;
+    const nx = (-dz / d) * w * 0.5;
+    const nz = (dx / d) * w * 0.5;
+    const v = [
+      ax + nx,
+      az + nz,
+      bx + nx,
+      bz + nz,
+      ax - nx,
+      az - nz,
+      bx + nx,
+      bz + nz,
+      bx - nx,
+      bz - nz,
+      ax - nx,
+      az - nz,
+    ];
+    for (let i = 0; i < 12; i += 2) {
+      out[o++] = v[i];
+      out[o++] = 0;
+      out[o++] = v[i + 1];
+    }
+  };
+  const spokes = 7;
+  const angle = (i: number): number => (i / spokes) * Math.PI * 2 + Math.sin(i * 2.7) * 0.18;
+  for (let i = 0; i < spokes; i++) {
+    const a = angle(i);
+    const len = 0.75 + 0.25 * (0.5 + 0.5 * Math.sin(i * 5.1));
+    strip(0, 0, Math.sin(a) * len, Math.cos(a) * len, 0.06);
+  }
+  for (const r of [0.38, 0.68]) {
+    for (let i = 0; i < spokes; i++) {
+      const a0 = angle(i);
+      const a1 = angle((i + 1) % spokes);
+      strip(Math.sin(a0) * r, Math.cos(a0) * r, Math.sin(a1) * r, Math.cos(a1) * r, 0.04);
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- skeleton
+
+/** The tallest any soul-fire accent on a skeleton player may stand (yards).
+ *  Playtest: a body-height flame column sat over the swapped skeleton rig and
+ *  hid it; the BODY is the read now, the fire only an accent. */
+export const RIFT_KIT_SKELETON_ACCENT_MAX = 0.45;
+
+export interface RiftKitSkeletonAccent {
+  /** Eye-socket flame size (yards). */
+  eye: number;
+  /** Hand flame height (yards) and its opacity. */
+  hand: number;
+  handAlpha: number;
+  /** The faint ground ring's opacity. */
+  ring: number;
+}
+
+/** The soul-fire accents on a skeleton player: two flickering flames in the
+ *  eye sockets, a small flame cupped in each hand, a faint turning ring at the
+ *  feet. Every size stays under RIFT_KIT_SKELETON_ACCENT_MAX. */
+export function riftKitSkeletonAccentInto(
+  out: RiftKitSkeletonAccent,
+  time: number,
+  seed: number,
+  calm: boolean,
+): RiftKitSkeletonAccent {
+  const f = calm ? 0.5 : 0.5 + 0.5 * Math.sin(time * 13.7 + seed);
+  const g = calm ? 0.5 : 0.5 + 0.5 * Math.sin(time * 9.1 + seed * 1.7);
+  out.eye = 0.05 + 0.025 * f;
+  out.hand = Math.min(RIFT_KIT_SKELETON_ACCENT_MAX, 0.26 + 0.1 * g);
+  out.handAlpha = 0.75 + 0.2 * g;
+  out.ring = 0.32 + 0.08 * f;
   return out;
 }
 

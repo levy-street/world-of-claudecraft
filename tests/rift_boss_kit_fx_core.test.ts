@@ -3,19 +3,22 @@ import type { GfxTier } from '../src/render/gfx';
 import {
   createRiftKitShardRowPool,
   isRiftVoidShard,
-  RIFT_KIT_MIRROR_TELL_MAX,
+  RIFT_KIT_MIRROR_RUNE_MIN,
+  RIFT_KIT_MIRROR_SHAFT_REACH,
+  RIFT_KIT_MIRROR_VEIL_CYCLE,
   RIFT_KIT_PALETTES,
   RIFT_VOID_SHARD_CAST_ID,
   riftKitBarFillCenterX,
   riftKitBoltPointsInto,
   riftKitChainHopAlpha,
-  riftKitCorruptionPlanInto,
   riftKitDomePlanInto,
   riftKitDuelRingPlanInto,
   riftKitEffectLayers,
   riftKitFuryStrength,
   riftKitLayerRequired,
   riftKitLayerVisible,
+  riftKitMirrorCopyStatic,
+  riftKitMirrorCopyVeil,
   riftKitMirrorTellInto,
   riftKitMirrorTellTargets,
   riftKitParticleScale,
@@ -72,16 +75,57 @@ const ALL_EFFECTS: RiftKitEffectView[] = [
       knockRadius: 18,
     }),
   ),
-  ...(['marked', 'purified', 'rupture'] as const).flatMap((phase) =>
-    [false, true].map(
-      (purifying): RiftKitEffectView => ({
-        ...base,
-        kind: 'corruption',
-        phase,
-        targetId: 2,
-        purifying,
-      }),
-    ),
+  ...[false, true].map(
+    (purifying): RiftKitEffectView => ({
+      ...base,
+      kind: 'corruption',
+      max: 100,
+      entries: [
+        { id: 2, value: 70, purifying },
+        { id: 3, value: 20, purifying: false },
+      ],
+    }),
+  ),
+  { ...base, kind: 'rupture', targetId: 2 },
+  { ...base, kind: 'pool', ownerId: 2, x: 1, z: 2, radius: 3 },
+  ...(['warn', 'slam'] as const).map(
+    (phase): RiftKitEffectView => ({ ...base, kind: 'tentacle', phase, x: 1, z: 2, radius: 2.6 }),
+  ),
+  ...(['warn', 'bolt'] as const).map(
+    (phase): RiftKitEffectView => ({ ...base, kind: 'skyStrike', phase, x: 1, z: 2, radius: 3 }),
+  ),
+  ...(['rise', 'stand', 'rubble'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'pillars',
+      phase,
+      pillars: [{ id: 1, x: 6, z: 0, radius: 1.4, broken: phase === 'rubble' }],
+    }),
+  ),
+  ...(['mark', 'rush', 'dazed', 'recover'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'charge',
+      phase,
+      bossId: 10,
+      targetId: 2,
+      fromX: 0,
+      fromZ: 0,
+      toX: 8,
+      toZ: 0,
+      width: 1.6,
+      pillarId: null,
+    }),
+  ),
+  ...(['crack', 'erupt'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'fissure',
+      phase,
+      bossId: 10,
+      lines: [{ ax: -8, az: 0, bx: 8, bz: 0 }],
+      halfWidth: 1.4,
+    }),
   ),
   ...(['countdown', 'fight', 'result'] as const).map(
     (phase): RiftKitEffectView => ({
@@ -99,19 +143,23 @@ const ALL_EFFECTS: RiftKitEffectView[] = [
       winnerId: phase === 'result' ? 2 : null,
     }),
   ),
-  ...(['held', 'shatter', 'thawed'] as const).map(
+  ...(['held', 'shatter', 'thawed', 'lodged'] as const).map(
     (phase): RiftKitEffectView => ({
       ...base,
       kind: 'heart',
       phase,
-      carrierId: 2,
+      carrierId: phase === 'lodged' ? 10 : 2,
+      throwerId: phase === 'lodged' ? 2 : null,
       passes: 1,
       held: 3,
       holdLimit: 8,
       power: 1.5,
     }),
   ),
-  { ...base, kind: 'heartPass', fromId: 2, toId: 3 },
+  ...(['ally', 'echo', 'boss'] as const).map(
+    (target): RiftKitEffectView => ({ ...base, kind: 'heartPass', fromId: 2, toId: 3, target }),
+  ),
+  { ...base, kind: 'blink', bossId: 10, fromX: 0, fromZ: 0, toX: 9, toZ: 0 },
   ...(['cast', 'hit'] as const).flatMap((phase) =>
     (['cone', 'nova'] as const).map(
       (shape): RiftKitEffectView => ({
@@ -246,10 +294,10 @@ describe('rift boss kit fx: layers and presets', () => {
 
   it('maps the purify channel and the phases to their looks', () => {
     const marked = ALL_EFFECTS.find(
-      (e) => e.kind === 'corruption' && e.phase === 'marked' && !e.purifying,
+      (e) => e.kind === 'corruption' && !e.entries.some((x) => x.purifying),
     )!;
     const purifying = ALL_EFFECTS.find(
-      (e) => e.kind === 'corruption' && e.phase === 'marked' && e.purifying,
+      (e) => e.kind === 'corruption' && e.entries.some((x) => x.purifying),
     )!;
     expect(riftKitEffectLayers(marked)).not.toContain('corruption-purify');
     expect(riftKitEffectLayers(purifying)).toContain('corruption-purify');
@@ -276,16 +324,35 @@ describe('rift boss kit fx: palettes', () => {
 });
 
 describe('rift boss kit fx: Tholaris', () => {
-  it('the mirror tell is subtle and only on the real boss', () => {
-    const tell = { glint: 0, glintSize: 0, stream: 0 };
-    let peak = 0;
-    for (let t = 0; t < 12; t += 0.01) {
+  it('the mirror tell is a readable rune circle, and only on the real boss', () => {
+    const tell = {
+      rune: 0,
+      runeScale: 0,
+      runeSpin: 0,
+      glint: 0,
+      glintSize: 0,
+      stream: 0,
+      shaft: 0,
+    };
+    expect(riftKitMirrorTellInto(tell, 0).rune).toBe(0);
+    // Once drawn in (0.6 s), the rune never drops below its readable floor.
+    for (let t = 0.6; t < 12; t += 0.01) {
       riftKitMirrorTellInto(tell, t);
-      peak = Math.max(peak, tell.glint, tell.stream);
+      expect(tell.rune).toBeGreaterThanOrEqual(RIFT_KIT_MIRROR_RUNE_MIN - 1e-9);
+      expect(tell.rune).toBeLessThanOrEqual(1);
     }
-    expect(peak).toBeGreaterThan(0.15);
-    expect(peak).toBeLessThanOrEqual(RIFT_KIT_MIRROR_TELL_MAX);
-    expect(riftKitMirrorTellInto(tell, 0).glint).toBe(0);
+    // The shaft tying the circle to his floating robe is always lit once in,
+    // and reaches into the robe (his model hovers well above the floor).
+    for (let t = 0.6; t < 12; t += 0.05) {
+      expect(riftKitMirrorTellInto(tell, t).shaft).toBeGreaterThan(0.3);
+    }
+    expect(riftKitMirrorTellInto(tell, 0).shaft).toBe(0);
+    expect(RIFT_KIT_MIRROR_SHAFT_REACH).toBeGreaterThan(0.4);
+    expect(RIFT_KIT_MIRROR_SHAFT_REACH).toBeLessThan(0.8);
+    // It turns (a living rune, not a static decal).
+    expect(riftKitMirrorTellInto(tell, 4).runeSpin).not.toBe(
+      riftKitMirrorTellInto(tell, 2).runeSpin,
+    );
     const active: RiftKitEffectView = {
       ...base,
       kind: 'mirror',
@@ -293,11 +360,43 @@ describe('rift boss kit fx: Tholaris', () => {
       realId: 10,
       copyIds: [11, 12, 13],
     };
-    expect(riftKitMirrorTellTargets(active as Extract<RiftKitEffectView, { kind: 'mirror' }>)).toBe(
-      10,
+    const target = riftKitMirrorTellTargets(
+      active as Extract<RiftKitEffectView, { kind: 'mirror' }>,
     );
+    expect(target).toBe(10);
+    for (const copy of [11, 12, 13]) expect(target).not.toBe(copy);
     const gather = { ...active, phase: 'gather' } as Extract<RiftKitEffectView, { kind: 'mirror' }>;
     expect(riftKitMirrorTellTargets(gather)).toBeNull();
+  });
+
+  it('the copies glitch see-through in staggered bursts, solid most of the time', () => {
+    // Nothing glitches while the split lands.
+    for (let i = 0; i < 3; i++) expect(riftKitMirrorCopyVeil(i, 0.3)).toBe(0);
+    const step = 0.01;
+    const span = RIFT_KIT_MIRROR_VEIL_CYCLE * 5;
+    for (let i = 0; i < 3; i++) {
+      let veiled = 0;
+      let edges = 0;
+      let last = 0;
+      for (let t = 3; t < 3 + span; t += step) {
+        const v = riftKitMirrorCopyVeil(i, t);
+        if (v !== last) edges++;
+        last = v;
+        veiled += v * step;
+        if (v) expect(riftKitMirrorCopyStatic(i, t)).toBeGreaterThan(0);
+        else expect(riftKitMirrorCopyStatic(i, t)).toBe(0);
+      }
+      // Each copy glitches every cycle (a stutter of several edges), and is
+      // solid for well over half of the time: it takes a look, not a glance.
+      expect(edges).toBeGreaterThanOrEqual(5 * 4);
+      expect(veiled / span).toBeGreaterThan(0.25);
+      expect(veiled / span).toBeLessThan(0.45);
+    }
+    // Staggered: the three copies never all glitch at the same moment.
+    for (let t = 1; t < 20; t += step) {
+      const sum = [0, 1, 2].reduce((n, i) => n + riftKitMirrorCopyVeil(i, t), 0);
+      expect(sum).toBeLessThan(3);
+    }
   });
 
   it('the reflect dome grows through the windup and holds bright when active', () => {
@@ -421,17 +520,6 @@ describe('rift boss kit fx: Krellun', () => {
     expect(w.alpha).toBe(0);
     riftKitUndertowWavePlanInto(w, 0.45, 0.9, 8, 18);
     expect(w.height).toBeGreaterThan(0.5);
-  });
-
-  it('the corruption ring shrinks and turns urgent in the last three seconds', () => {
-    const plan = { ringRadius: 0, urgency: 0, pulseHz: 0 };
-    riftKitCorruptionPlanInto(plan, 9, 9);
-    const start = plan.ringRadius;
-    expect(plan.urgency).toBe(0);
-    riftKitCorruptionPlanInto(plan, 1, 9);
-    expect(plan.ringRadius).toBeLessThan(start);
-    expect(plan.urgency).toBeGreaterThan(0.6);
-    expect(plan.pulseHz).toBeGreaterThan(3);
   });
 });
 

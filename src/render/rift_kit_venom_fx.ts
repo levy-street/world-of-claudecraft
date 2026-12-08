@@ -5,9 +5,12 @@
 // reads on any floor, creeping after its prey with a plumb line of silk down
 // to it; on lock a ring closes in on the danger radius; on the drop the silk
 // whips back up and she lands in a shockwave, a ring of dust, stone chips and
-// a venom splash), the Silken Snare threads (faint glowing silk lines on the
-// floor, a slow shimmer, a recoil when one snaps), and her pounce (a web
-// strand from where she leapt to the player who touched a thread).
+// a venom splash), the Silken Snare threads (thin silk strands a hand above
+// the floor catching the light, a glint sliding along each, small radial web
+// tufts at both anchors; subtle at range, the shimmer swelling as the local
+// player closes in; a snapped strand whips back to its anchors and fades),
+// and her pounce (a web strand from where she leapt to the player who
+// touched a thread).
 //
 // The shadow, its rim and lock flare, the impact and the threads are REQUIRED
 // layers and draw on every preset: a thread is subtle by design but never
@@ -36,11 +39,16 @@ import { type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
 import { GlowSlots, type KitGlow } from './rift_kit_fx_slots';
 import {
   RIFT_KIT_SPIDER_FLOATS,
+  RIFT_KIT_WEB_TUFT_FLOATS,
   type RiftKitShadowPlan,
   type RiftKitThreadLook,
+  type RiftKitThreadRecoil,
   riftKitShadowPlanInto,
   riftKitSpiderShadowInto,
   riftKitThreadLookInto,
+  riftKitThreadNearness,
+  riftKitThreadRecoilInto,
+  riftKitWebTuftInto,
 } from './rift_kit_phase2_fx_core';
 
 const P: RiftKitPalette = riftKitPalette('venom');
@@ -53,6 +61,12 @@ const STONE = 0x3b362f;
 /** How far above her back her silk line runs up into the dark (yards). */
 const CEILING_LINE = 9;
 const THREAD_SLOTS = 10;
+/** Silk height over the floor at its anchors and its sag at the middle. */
+const SILK_LIFT = 0.16;
+/** The silk core's width (yards) at range; riftKitThreadLookInto widens it close up. */
+const SILK_WIDTH = 0.045;
+/** Threads tracked per web for the snap recoil (the tempo slot strings six). */
+const WEB_MAX = 16;
 
 export class RiftKitVenomFx {
   private readonly edges = new PhaseEdges();
@@ -70,10 +84,20 @@ export class RiftKitVenomFx {
   private readonly threadCore: GlowSlots;
   private readonly threadGlow: GlowSlots;
   private readonly threadAnchors: GlowSlots;
+  private readonly threadGlints: GlowSlots;
   private readonly plan: RiftKitShadowPlan = { size: 1, dark: 0, rim: 0, flare: 0, sway: 0 };
-  private readonly look: RiftKitThreadLook = { length: 1, core: 0, halo: 0 };
-  /** Threads already snapped per web (bit per thread), for the one-shot recoil. */
-  private readonly snapped = new Map<number, number>();
+  private readonly look: RiftKitThreadLook = {
+    length: 1,
+    core: 0,
+    halo: 0,
+    glint: 0,
+    glintAt: 0,
+    width: 1,
+  };
+  private readonly recoil: RiftKitThreadRecoil = { reach: 0.5, curl: 0, alpha: 1 };
+  /** When each thread of a web snapped (render clock, -1 = whole), keyed by
+   *  web: built once per web on its first frame, never per frame. */
+  private readonly snapAt = new Map<number, Float32Array>();
   private moteClock = 0;
 
   constructor(
@@ -148,14 +172,30 @@ export class RiftKitVenomFx {
       'rift-kit-thread-glow',
       12,
     );
+    const tuft = res.geo(new THREE.BufferGeometry());
+    tuft.setAttribute(
+      'position',
+      new THREE.BufferAttribute(riftKitWebTuftInto(new Float32Array(RIFT_KIT_WEB_TUFT_FLOATS)), 3),
+    );
+    tuft.computeBoundingSphere();
     this.threadAnchors = new GlowSlots(
       root,
       res,
-      geo.sphere,
+      tuft,
       SILK,
       THREAD_SLOTS * 2,
       'rift-kit-thread-anchor',
       14,
+    );
+    this.threadGlints = new GlowSlots(
+      root,
+      res,
+      geo.sphere,
+      0xffffff,
+      THREAD_SLOTS,
+      'rift-kit-thread-glint',
+      15,
+      'soft',
     );
   }
 
@@ -170,18 +210,19 @@ export class RiftKitVenomFx {
     this.threadCore.reset();
     this.threadGlow.reset();
     this.threadAnchors.reset();
+    this.threadGlints.reset();
   }
 
   end(dt: number): void {
     this.edges.end();
     this.moteClock += dt;
     if (this.moteClock > 0.15) this.moteClock = 0;
-    if (this.snapped.size > 8) this.snapped.clear();
+    if (this.snapAt.size > 8) this.snapAt.clear();
   }
 
   clear(): void {
     this.edges.clear();
-    this.snapped.clear();
+    this.snapAt.clear();
   }
 
   // ------------------------------------------------------------ ambush
@@ -392,26 +433,59 @@ export class RiftKitVenomFx {
   threads(e: RiftKitThreadsView, instanceId: number): void {
     const fx = this.fx;
     const key = riftKitEffectKey(instanceId, e.id);
-    if (this.edges.enter(key, 'web')) this.snapped.set(key, 0);
-    let mask = this.snapped.get(key) ?? 0;
-    const width = Math.max(0.06, e.width);
-    for (let i = 0; i < e.threads.length; i++) {
+    let snaps = this.snapAt.get(key);
+    if (this.edges.enter(key, 'web') || !snaps) {
+      snaps = snaps ?? new Float32Array(WEB_MAX);
+      snaps.fill(-1);
+      this.snapAt.set(key, snaps);
+    }
+    const self = fx.anchors.self();
+    const n = Math.min(WEB_MAX, e.threads.length);
+    for (let i = 0; i < n; i++) {
       const t = e.threads[i];
-      const bit = 1 << i;
       const ay = fx.groundY(t.ax, t.az);
       const by = fx.groundY(t.bx, t.bz);
+      const yaw = Math.atan2(t.bx - t.ax, t.bz - t.az);
+      const full = Math.hypot(t.bx - t.ax, t.bz - t.az);
       if (t.snapped) {
-        if ((mask & bit) === 0) {
-          mask |= bit;
+        if (snaps[i] < 0) {
+          snaps[i] = fx.time;
           const mx = (t.ax + t.bx) / 2;
           const mz = (t.az + t.bz) / 2;
-          const my = (ay + by) / 2;
-          fx.flashes.spawn(mx, my + 0.3, mz, 0.2, 1.2, 0.3, SILK, 0.8);
-          fx.sparks.emit(t.ax, ay + 0.2, t.az, kitCount(fx, 10), 4, 3, SILK, 0.6, 0.08, 6);
-          fx.sparks.emit(t.bx, by + 0.2, t.bz, kitCount(fx, 10), 4, 3, SILK, 0.6, 0.08, 6);
+          const my = (ay + by) / 2 + SILK_LIFT;
+          fx.flashes.spawn(mx, my + 0.2, mz, 0.2, 1.2, 0.3, SILK, 0.8);
+          fx.sparks.emit(mx, my, mz, kitCount(fx, 12), 4, 3, SILK, 0.6, 0.06, 6, 0.3);
+        }
+        const r = riftKitThreadRecoilInto(this.recoil, fx.time - snaps[i]);
+        if (r.alpha <= 0 || full < 0.05) continue;
+        // Both halves whip back toward their anchors, curling, and fade.
+        for (let k = 0; k < 2; k++) {
+          const sx = k === 0 ? t.ax : t.bx;
+          const sz = k === 0 ? t.az : t.bz;
+          const sy = k === 0 ? ay : by;
+          const dir = k === 0 ? 1 : -1;
+          const len = full * r.reach;
+          const ex = sx + Math.sin(yaw) * len * dir + Math.cos(yaw) * r.curl * dir;
+          const ez = sz + Math.cos(yaw) * len * dir - Math.sin(yaw) * r.curl * dir;
+          const core = this.threadCore.take();
+          if (core) {
+            const segLen = Math.hypot(ex - sx, ez - sz);
+            core.position.set((sx + ex) / 2, sy + SILK_LIFT, (sz + ez) / 2);
+            core.rotation.set(0, Math.atan2(ex - sx, ez - sz), 0);
+            core.scale.set(SILK_WIDTH, 1, segLen);
+            core.material.opacity = 0.8 * r.alpha;
+          }
+          const peg = this.threadAnchors.take();
+          if (peg) {
+            peg.position.set(sx, sy + 0.06, sz);
+            peg.scale.set(0.32, 1, 0.32);
+            peg.rotation.set(0, yaw + k * 1.3, 0);
+            peg.material.opacity = 0.7 * r.alpha;
+          }
         }
         continue;
       }
+      const near = self ? riftKitThreadNearness(self.x, self.z, t.ax, t.az, t.bx, t.bz) : 0;
       const look = riftKitThreadLookInto(
         this.look,
         e.phase,
@@ -420,41 +494,56 @@ export class RiftKitVenomFx {
         i,
         fx.time,
         fx.calm,
+        near,
       );
       const ex = t.ax + (t.bx - t.ax) * look.length;
       const ez = t.az + (t.bz - t.az) * look.length;
       const len = Math.hypot(ex - t.ax, ez - t.az);
       if (len < 0.05) continue;
-      const yaw = Math.atan2(t.bx - t.ax, t.bz - t.az);
       const mx = (t.ax + ex) / 2;
       const mz = (t.az + ez) / 2;
+      const ey = ay + (by - ay) * look.length;
       // Silk stretched a hand above the floor (it catches the light).
-      const my = (ay + by) / 2 + 0.18;
+      const my = (ay + ey) / 2 + SILK_LIFT;
       const core = this.threadCore.take();
       if (core) {
         core.position.set(mx, my, mz);
         core.rotation.set(0, yaw, 0);
-        core.scale.set(width * 0.35, 1, len);
+        core.scale.set(SILK_WIDTH * look.width, 1, len);
         core.material.opacity = look.core;
       }
+      // A faint sheen on the floor under it: close up it widens to the real
+      // touch width, so the player sees exactly how near is too near.
       const glow = this.threadGlow.take();
       if (glow) {
-        glow.position.set(mx, my - 0.02, mz);
+        glow.position.set(mx, my - 0.08, mz);
         glow.rotation.set(0, yaw, 0);
-        glow.scale.set(width * 2.4, 1, len);
+        glow.scale.set(Math.max(0.22, e.width * 2 * near), 1, len);
         glow.material.opacity = look.halo;
       }
+      // The specular highlight sliding along the silk.
+      const glint = this.threadGlints.take();
+      if (glint) {
+        const g = look.glintAt * look.length;
+        glint.position.set(t.ax + (t.bx - t.ax) * g, my + 0.01, t.az + (t.bz - t.az) * g);
+        glint.rotation.set(0, yaw, 0);
+        glint.scale.set(0.05 * look.width, 0.05 * look.width, 0.45 + 0.35 * near);
+        glint.material.opacity = look.glint;
+      }
+      // Tiny radial web tufts where the strand is pinned to the floor.
       for (let k = 0; k < 2; k++) {
         const px = k === 0 ? t.ax : ex;
         const pz = k === 0 ? t.az : ez;
-        const py = k === 0 ? ay : by;
+        const py = k === 0 ? ay : ey;
         const peg = this.threadAnchors.take();
         if (!peg) break;
-        peg.position.set(px, py + 0.18, pz);
-        peg.scale.setScalar(0.09);
-        peg.material.opacity = look.core;
+        const size = 0.3 + 0.12 * near;
+        peg.position.set(px, py + 0.06, pz);
+        peg.scale.set(size, 1, size);
+        peg.rotation.set(0, yaw + i * 0.9 + k * 1.3, 0);
+        peg.material.opacity = look.core * 0.85;
       }
-      if (!fx.low && this.moteClock === 0 && e.phase === 'set') {
+      if (!fx.low && this.moteClock === 0 && e.phase === 'set' && near > 0.3) {
         const s = (fx.time * 0.37 + i * 0.29) % 1;
         fx.sparks.emit(
           t.ax + (t.bx - t.ax) * s,
@@ -465,12 +554,11 @@ export class RiftKitVenomFx {
           0.4,
           SILK,
           0.6,
-          0.05,
+          0.04,
           0,
         );
       }
     }
-    this.snapped.set(key, mask);
   }
 
   // ------------------------------------------------------------ pounce

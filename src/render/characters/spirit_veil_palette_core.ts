@@ -15,7 +15,8 @@ export type SpiritVeilPalette =
   | 'stealth-rogue'
   | 'stealth-other'
   | 'moonkin'
-  | 'soul-rend';
+  | 'soul-rend'
+  | 'void-echo';
 
 export interface SpiritVeilPaletteValues {
   tint: number;
@@ -125,6 +126,20 @@ export const SPIRIT_VEIL_PALETTES: Readonly<
     keepColor: 0,
     band: 1,
   },
+  // Tholaris's mirror copies glitching see-through in void static (the
+  // ranked-rift tell, rift_kit_body_veil.ts): the boss's own colours under a
+  // violet rim, a strong ripple for the static, no shadow while it holds.
+  'void-echo': {
+    tint: 0x8a5cff,
+    deep: 0x1c0638,
+    rim: 0xc89bff,
+    rimStrength: 2.4,
+    opacity: 0.3,
+    rise: 0.9,
+    shimmer: 0.035,
+    keepColor: 0.7,
+    band: 0.7,
+  },
 };
 
 /** What a veiled rig keeps. The class halo is hidden under every palette. */
@@ -143,4 +158,5 @@ export const SPIRIT_VEIL_POLICY: Readonly<Record<SpiritVeilPalette, Readonly<Spi
   'stealth-other': { castsShadow: false, weaponVfx: false },
   moonkin: { castsShadow: true, weaponVfx: true },
   'soul-rend': { castsShadow: false, weaponVfx: true },
+  'void-echo': { castsShadow: false, weaponVfx: false },
 };

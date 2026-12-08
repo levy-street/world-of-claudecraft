@@ -16,6 +16,7 @@
 
 import type { Aura, Entity } from '../sim/types';
 import type { SpiritVeilPalette } from './characters/spirit_veil_palette_core';
+import { riftKitBodyVeiled } from './rift_kit_body_veil';
 import { shouldRenderStealthGhost } from './stealth';
 import { bastionShadeGhosted } from './sunken_bastion/bastion_shade_ghost_core';
 
@@ -39,6 +40,8 @@ export function characterGhostLook(
   veilbound: 'march' | 'mark' | 'none',
 ): CharacterGhostLook | null {
   if (e.ghost || bastionShadeGhosted(e)) return 'spirit';
+  // Tholaris's mirror copies glitching see-through (the ranked-rift tell).
+  if (riftKitBodyVeiled(e.id)) return 'void-echo';
   if (shouldRenderStealthGhost(viewerId, e) && !ghostWolf) return stealthVeilPalette(e.auras);
   if (ghostWolf) return 'wolf';
   if (veilbound === 'march') return 'march';

@@ -17,7 +17,9 @@
 import * as THREE from 'three';
 import type { IWorld } from '../world_api';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
+import { remoteEntityAlpha } from './net_interp_core';
 import { riftKitBoltPointsInto } from './rift_boss_kit_fx_core';
+import type { RiftKitBodyFootprints } from './rift_kit_body_footprint';
 import {
   RIFT_KIT_FLAME_TONGUES,
   riftKitFlameCrownFloats,
@@ -646,28 +648,72 @@ export interface KitAnchor {
   height: number;
   /** False when the entity is gone or dead this frame. */
   live: boolean;
+  /** The entity's facing (radians, atan2(dx, dz)), unsmoothed. */
+  facing: number;
 }
 
 const ANCHOR_POOL = 24;
 const BODY_HEIGHT = 2.1;
 
+/** Where the renderer DRAWS a body this frame, on the x/z plane plus y: the
+ *  entity loop's own pose (renderer.ts entityRenderPose: prevPos to pos by
+ *  the per-entity net clock, remoteEntityAlpha). Online, a body that jumped
+ *  (Tholaris's split puts him on a ring slot) glides there and can rest up
+ *  to the extrapolation cap past its wire position until its next record;
+ *  an effect pinned to the raw `pos` then sat on empty floor beside him.
+ *  Offline (no net clock) it is the sim position. */
+export function riftKitDrawnPosInto(
+  out: { x: number; y: number; z: number },
+  e: {
+    pos: { x: number; y: number; z: number };
+    prevPos: { x: number; y: number; z: number };
+    netUpdatedAt?: number;
+    netInterval?: number;
+  },
+  nowMs: number,
+): { x: number; y: number; z: number } {
+  if (e.netUpdatedAt === undefined || !e.prevPos) {
+    out.x = e.pos.x;
+    out.y = e.pos.y;
+    out.z = e.pos.z;
+    return out;
+  }
+  const a = remoteEntityAlpha(nowMs, e.netUpdatedAt, e.netInterval, 1);
+  out.x = e.prevPos.x + (e.pos.x - e.prevPos.x) * a;
+  out.y = e.prevPos.y + (e.pos.y - e.prevPos.y) * a;
+  out.z = e.prevPos.z + (e.pos.z - e.prevPos.z) * a;
+  return out;
+}
+
 /** Reads entity positions off IWorld once per frame and smooths them, so an
  *  effect pinned to a body glides instead of stepping at the 20 Hz sim rate
- *  (a jump of over 6 yd is a teleport and snaps). Fixed record pool. */
+ *  (a jump of over 6 yd is a teleport and snaps). It follows where the body is
+ *  DRAWN (riftKitDrawnPosInto), never just the wire position. Fixed record
+ *  pool. */
 export class KitAnchors {
   private readonly byId = new Map<number, KitAnchor>();
   private readonly free: KitAnchor[] = [];
   private readonly touched = new Set<number>();
+  private readonly drawn = { x: 0, y: 0, z: 0 };
   private dt = 0;
+  private nowMs = 0;
 
-  constructor(private readonly world: IWorld | undefined) {
+  constructor(
+    private readonly world: IWorld | undefined,
+    private readonly clock: () => number = () => performance.now(),
+    /** The renderer's floor sampler. A body's wire y can sit under the floor it
+     *  is drawn on (a raised tier the sim's y does not carry, or a y left stale
+     *  while a charge moves only x and z), so an anchor never sits below it. */
+    private readonly ground?: (x: number, z: number) => number,
+  ) {
     for (let i = 0; i < ANCHOR_POOL; i++) {
-      this.free.push({ x: 0, y: 0, z: 0, height: BODY_HEIGHT, live: false });
+      this.free.push({ x: 0, y: 0, z: 0, height: BODY_HEIGHT, live: false, facing: 0 });
     }
   }
 
   beginFrame(dt: number): void {
     this.dt = dt;
+    this.nowMs = this.clock();
     this.touched.clear();
   }
 
@@ -686,24 +732,41 @@ export class KitAnchors {
     if (!anchor) {
       anchor = this.free.pop();
       if (!anchor) return null;
-      anchor.x = entity.pos.x;
-      anchor.y = entity.pos.y;
-      anchor.z = entity.pos.z;
+      const p = riftKitDrawnPosInto(this.drawn, entity, this.nowMs);
+      anchor.x = p.x;
+      anchor.y = p.y;
+      anchor.z = p.z;
+      this.floorClamp(anchor);
       this.byId.set(id, anchor);
       this.touched.add(id);
     }
     if (!this.touched.has(id)) {
       this.touched.add(id);
-      const dx = entity.pos.x - anchor.x;
-      const dz = entity.pos.z - anchor.z;
+      const p = riftKitDrawnPosInto(this.drawn, entity, this.nowMs);
+      const dx = p.x - anchor.x;
+      const dz = p.z - anchor.z;
       const blend = dx * dx + dz * dz > 36 || this.dt <= 0 ? 1 : 1 - Math.exp(-18 * this.dt);
       anchor.x += dx * blend;
-      anchor.y += (entity.pos.y - anchor.y) * blend;
+      anchor.y += (p.y - anchor.y) * blend;
       anchor.z += dz * blend;
+      this.floorClamp(anchor);
     }
     anchor.height = BODY_HEIGHT * (entity.scale > 0 ? entity.scale : 1);
     anchor.live = !entity.dead;
+    anchor.facing = Number.isFinite(entity.facing) ? entity.facing : 0;
     return anchor;
+  }
+
+  private floorClamp(anchor: KitAnchor): void {
+    if (!this.ground) return;
+    const floor = this.ground(anchor.x, anchor.z);
+    if (Number.isFinite(floor) && floor > anchor.y) anchor.y = floor;
+  }
+
+  /** The local player's anchor (null without a world or a player). */
+  self(): KitAnchor | null {
+    const id = this.world?.playerId;
+    return id === undefined ? null : this.get(id);
   }
 
   /** Release anchors not read this frame (call after every painter ran). */
@@ -735,6 +798,9 @@ export interface KitFx {
   readonly flashes: FlashPool;
   readonly columns: ColumnPool;
   readonly anchors: KitAnchors;
+  /** Where bodies are DRAWN on the floor (a model can stand off its entity
+   *  point): for rings that must sit under a body. */
+  readonly bodies: RiftKitBodyFootprints;
   readonly groundY: (x: number, z: number) => number;
   /** True on the low preset: garnish is thinned (never a required read). */
   readonly low: boolean;

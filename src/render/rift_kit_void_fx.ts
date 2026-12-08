@@ -8,10 +8,15 @@
 // impact point while it falls (the actionable 'shard-fall' read), then the
 // void shockwave, crystal spikes and flash at the landing.
 //
-// Fairness: the copies get NO illusion look (that would give the mechanic
-// away); the split burst is identical on all four bodies. The only tell is on
-// the real one and stays faint by design (RIFT_KIT_MIRROR_TELL_MAX). The
-// reflect dome is the actionable "stop casting" read and draws on every preset.
+// The mirror tell (playtest: the old faint glint could not be found): a
+// crisp rotating violet rune circle under the REAL boss only (never below
+// RIFT_KIT_MIRROR_RUNE_MIN), and the copies glitching see-through in void
+// static at staggered intervals (riftKitMirrorCopyVeil; the body veil itself
+// is the renderer's spirit-veil swap, asked for through rift_kit_body_veil.ts,
+// and a veiled copy drops its shadow). Both are the REQUIRED 'mirror-tell'
+// read on every preset; the static crackle over a glitching copy is garnish.
+// The split burst stays identical on all four bodies. The reflect dome is the
+// actionable "stop casting" read and draws on every preset.
 
 import * as THREE from 'three';
 import type {
@@ -22,6 +27,7 @@ import type {
 } from '../sim/rift/rift_boss_kit/types';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import {
+  RIFT_KIT_MIRROR_SHAFT_REACH,
   RIFT_VOID_SHARD_DROP_HEIGHT,
   type RiftKitDomePlan,
   type RiftKitMirrorTell,
@@ -29,13 +35,22 @@ import {
   type RiftVoidShardFall,
   riftKitDomePlanInto,
   riftKitEffectKey,
+  riftKitMirrorCopyStatic,
+  riftKitMirrorCopyVeil,
   riftKitMirrorTellInto,
   riftKitPalette,
   riftKitProgress,
   riftVoidShardFallInto,
 } from './rift_boss_kit_fx_core';
+import { riftKitBodyVeilBegin, riftKitBodyVeilMark } from './rift_kit_body_veil';
 import { type KitAnchor, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
 import { GlowSlots } from './rift_kit_fx_slots';
+import {
+  RIFT_KIT_MIRROR_RUNE_INNER_FLOATS,
+  RIFT_KIT_MIRROR_RUNE_OUTER_FLOATS,
+  riftKitMirrorRuneInnerInto,
+  riftKitMirrorRuneOuterInto,
+} from './rift_kit_mirror_rune_core';
 
 const P: RiftKitPalette = riftKitPalette('arcane');
 const STREAM_MOTES = 9;
@@ -52,6 +67,15 @@ export class RiftKitVoidFx {
   private readonly glintHalo: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private readonly stream: THREE.InstancedMesh;
   private readonly streamMat: THREE.MeshBasicMaterial;
+  /** The rune circle under the real boss: written outer ring, counter-turning
+   *  inner hexagram, and a soft violet pool under both. */
+  private readonly rune: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private readonly runeInner: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private readonly runePool: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  /** The void shaft from the rune up into his floating robe (outer, core). */
+  private readonly runeShaft: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private readonly runeShaftCore: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private staticClock = 0;
   // The identical foot sigils under all four bodies while the mirror stands.
   private readonly sigils: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
   // The reflect shield.
@@ -64,7 +88,17 @@ export class RiftKitVoidFx {
   private readonly sparkles: THREE.InstancedMesh;
   /** The dome's three posed shells (built once; never a per-frame literal). */
   private readonly domeShells: readonly THREE.Object3D[];
-  private readonly tell: RiftKitMirrorTell = { glint: 0, glintSize: 0, stream: 0 };
+  private readonly tell: RiftKitMirrorTell = {
+    rune: 0,
+    runeScale: 1,
+    runeSpin: 0,
+    glint: 0,
+    glintSize: 0,
+    stream: 0,
+    shaft: 0,
+  };
+  /** Scratch for a body's drawn footprint (rift_kit_body_footprint.ts). */
+  private readonly foot = { x: 0, z: 0 };
   private readonly dome_: RiftKitDomePlan = { scale: 0, edges: 0, fill: 0, ring: 0, spin: 0 };
   private readonly dummy = new THREE.Object3D();
   private domeSpin = 0;
@@ -100,6 +134,50 @@ export class RiftKitVoidFx {
       root.add(m);
     }
     this.stream.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    const flat = (floats: number, fill: (out: Float32Array) => Float32Array) => {
+      const g = res.geo(new THREE.BufferGeometry());
+      g.setAttribute('position', new THREE.BufferAttribute(fill(new Float32Array(floats)), 3));
+      g.computeBoundingSphere();
+      return g;
+    };
+    this.rune = new THREE.Mesh(
+      flat(RIFT_KIT_MIRROR_RUNE_OUTER_FLOATS, riftKitMirrorRuneOuterInto),
+      res.glow(P.accent, 0),
+    );
+    this.rune.name = 'rift-kit-mirror-tell-rune';
+    this.runeInner = new THREE.Mesh(
+      flat(RIFT_KIT_MIRROR_RUNE_INNER_FLOATS, riftKitMirrorRuneInnerInto),
+      res.glow(P.core, 0),
+    );
+    this.runeInner.name = 'rift-kit-mirror-tell-rune-inner';
+    const poolMat = res.gradient(0);
+    poolMat.color.setHex(P.primary);
+    this.runePool = new THREE.Mesh(geo.shockRing, poolMat);
+    this.runePool.name = 'rift-kit-mirror-tell-pool';
+    this.rune.renderOrder = floorVfxRenderOrder('encounter', 14);
+    this.runeInner.renderOrder = floorVfxRenderOrder('encounter', 14);
+    this.runePool.renderOrder = floorVfxRenderOrder('encounter', 11);
+    const shaftMat = res.gradient(0);
+    shaftMat.color.setHex(P.primary);
+    this.runeShaft = new THREE.Mesh(geo.column, shaftMat);
+    this.runeShaft.name = 'rift-kit-mirror-tell-shaft';
+    const shaftCoreMat = res.gradient(0);
+    shaftCoreMat.color.setHex(P.core);
+    this.runeShaftCore = new THREE.Mesh(geo.column, shaftCoreMat);
+    this.runeShaftCore.name = 'rift-kit-mirror-tell-shaft-core';
+    this.runeShaft.renderOrder = floorVfxRenderOrder('encounter', 18);
+    this.runeShaftCore.renderOrder = floorVfxRenderOrder('encounter', 19);
+    for (const m of [
+      this.rune,
+      this.runeInner,
+      this.runePool,
+      this.runeShaft,
+      this.runeShaftCore,
+    ]) {
+      m.visible = false;
+      m.frustumCulled = false;
+      root.add(m);
+    }
     for (let i = 0; i < SIGIL_SLOTS; i++) {
       const sigil = new THREE.Mesh(geo.thinRing, res.glow(P.primary, 0));
       sigil.name = `rift-kit-mirror-sigil-${i}`;
@@ -182,7 +260,10 @@ export class RiftKitVoidFx {
    *  the effect calls below show what is live. */
   reset(): void {
     this.glint.visible = this.glintHalo.visible = this.stream.visible = false;
+    this.rune.visible = this.runeInner.visible = this.runePool.visible = false;
+    this.runeShaft.visible = this.runeShaftCore.visible = false;
     for (const s of this.sigils) s.visible = false;
+    riftKitBodyVeilBegin();
     this.dome.visible = false;
     this.shardCrystals.reset();
     this.shardHalos.reset();
@@ -194,10 +275,13 @@ export class RiftKitVoidFx {
     this.edges.end();
     this.trailClock += dt;
     if (this.trailClock > 0.05) this.trailClock = 0;
+    this.staticClock += dt;
+    if (this.staticClock > 0.07) this.staticClock = 0;
   }
 
   clear(): void {
     this.edges.clear();
+    riftKitBodyVeilBegin();
   }
 
   // ------------------------------------------------------------ mirror
@@ -242,8 +326,10 @@ export class RiftKitVoidFx {
     }
     if (e.phase === 'active') {
       if (entered) this.mirrorActiveAt = fx.time;
+      const elapsed = fx.time - this.mirrorActiveAt;
       this.footSigils(e, 1);
-      if (real?.live) this.drawTell(real, fx.time - this.mirrorActiveAt, dt);
+      if (real?.live) this.drawTell(e.realId, real, elapsed, dt);
+      for (let i = 0; i < e.copyIds.length; i++) this.copyGlitch(e.copyIds[i], i, elapsed);
       return;
     }
     if (!entered) return;
@@ -314,13 +400,16 @@ export class RiftKitVoidFx {
   private footSigils(e: RiftKitMirrorView, p: number): void {
     const ids = e.copyIds;
     const count = Math.min(SIGIL_SLOTS, ids.length + 1);
-    const breath = 0.3 + 0.08 * Math.sin(this.fx.time * 2.4);
+    // Kept faint once the mirror stands, so the real one's rune owns the floor.
+    const breath = (p < 1 ? 0.3 : 0.16) + 0.06 * Math.sin(this.fx.time * 2.4);
     for (let i = 0; i < count; i++) {
-      const a = this.fx.anchors.get(i === 0 ? e.realId : ids[i - 1]);
+      const id = i === 0 ? e.realId : ids[i - 1];
+      const a = this.fx.anchors.get(id);
       const sigil = this.sigils[i];
       if (!a) continue;
       sigil.visible = true;
-      sigil.position.set(a.x, a.y + 0.1, a.z);
+      const foot = this.fx.bodies.into(id, a.x, a.z, a.height, this.foot);
+      sigil.position.set(foot.x, a.y + 0.1, foot.z);
       const r = 1.25 + 0.15 * Math.sin(this.fx.time * 1.7);
       sigil.scale.set(r, 1, r);
       sigil.rotation.y = this.fx.time * 0.6;
@@ -328,15 +417,47 @@ export class RiftKitVoidFx {
     }
   }
 
-  private drawTell(real: KitAnchor, elapsed: number, dt: number): void {
+  private drawTell(id: number, real: KitAnchor, elapsed: number, dt: number): void {
     const t = riftKitMirrorTellInto(this.tell, elapsed);
     const fx = this.fx;
+    // Centred on where his robed body is DRAWN, not his entity point (the
+    // model stands off it at rift scale: rift_kit_body_footprint_core.ts).
+    const foot = fx.bodies.into(id, real.x, real.z, real.height, this.foot);
+    const fx0 = foot.x;
+    const fz0 = foot.z;
+    // The rune circle: written outer ring, counter-turning hexagram, a soft
+    // violet pool under them. Sized to the boss so it reads past his feet.
+    const r = Math.max(1.9, real.height * 0.62) * t.runeScale;
+    const spin = fx.calm ? 0.2 * t.runeSpin : t.runeSpin;
+    this.rune.visible = this.runeInner.visible = this.runePool.visible = true;
+    this.rune.position.set(fx0, real.y + 0.13, fz0);
+    this.rune.scale.set(r, 1, r);
+    this.rune.rotation.y = spin;
+    this.rune.material.opacity = t.rune;
+    this.runeInner.position.set(fx0, real.y + 0.14, fz0);
+    this.runeInner.scale.set(r, 1, r);
+    this.runeInner.rotation.y = -spin * 1.6;
+    this.runeInner.material.opacity = t.rune * 0.85;
+    this.runePool.position.set(fx0, real.y + 0.11, fz0);
+    this.runePool.scale.set(r * 1.08, 1, r * 1.08);
+    this.runePool.material.opacity = t.rune * 0.55;
+    // The shaft: a soft violet light rising off the rune into the robe that
+    // floats above it, so circle and body read as one.
+    const reach = real.height * RIFT_KIT_MIRROR_SHAFT_REACH;
+    this.runeShaft.visible = this.runeShaftCore.visible = true;
+    this.runeShaft.position.set(fx0, real.y + 0.05, fz0);
+    this.runeShaft.scale.set(r * 0.62, reach, r * 0.62);
+    this.runeShaft.rotation.y = spin * 0.5;
+    this.runeShaft.material.opacity = t.shaft;
+    this.runeShaftCore.position.set(fx0, real.y + 0.05, fz0);
+    this.runeShaftCore.scale.set(r * 0.3, reach * 0.9, r * 0.3);
+    this.runeShaftCore.material.opacity = t.shaft * 0.8;
     const browY = real.y + real.height * 0.9;
     // The glint sits a touch off the crown and drifts on a slow loop, so it
     // reads as a living spark, not a marker.
     const drift = fx.calm ? 0 : elapsed * 0.8;
-    const gx = real.x + Math.cos(drift) * 0.18;
-    const gz = real.z + Math.sin(drift) * 0.18;
+    const gx = fx0 + Math.cos(drift) * 0.18;
+    const gz = fz0 + Math.sin(drift) * 0.18;
     this.glint.visible = this.glintHalo.visible = true;
     this.glint.position.set(gx, browY, gz);
     this.glint.scale.setScalar(t.glintSize * 0.45);
@@ -355,9 +476,9 @@ export class RiftKitVoidFx {
       const angle = i * 2.39996 + elapsed * (fx.calm ? 0.2 : 1.1);
       const r = 0.35 + 0.25 * phase;
       this.dummy.position.set(
-        real.x + Math.cos(angle) * r,
+        fx0 + Math.cos(angle) * r,
         real.y + real.height * (0.45 + 0.75 * phase),
-        real.z + Math.sin(angle) * r,
+        fz0 + Math.sin(angle) * r,
       );
       this.dummy.rotation.set(0, angle, 0);
       this.dummy.scale.setScalar(0.05 * (1 - phase) + 0.015);
@@ -366,6 +487,61 @@ export class RiftKitVoidFx {
     }
     this.stream.instanceMatrix.needsUpdate = true;
     void dt;
+  }
+
+  /** A copy's glitch: while riftKitMirrorCopyVeil holds it veiled, ask the
+   *  renderer for the void-echo body veil (REQUIRED, every preset) and crackle
+   *  void static over it (garnish, thinned on low). */
+  private copyGlitch(id: number, index: number, elapsed: number): void {
+    if (riftKitMirrorCopyVeil(index, elapsed) === 0) return;
+    riftKitBodyVeilMark(id);
+    const fx = this.fx;
+    if (fx.low || fx.calm) return;
+    const a = fx.anchors.get(id);
+    if (!a?.live) return;
+    // Over the drawn body, not the entity point (the model stands off it).
+    const foot = fx.bodies.into(id, a.x, a.z, a.height, this.foot);
+    const cx = foot.x;
+    const cz = foot.z;
+    const k = riftKitMirrorCopyStatic(index, elapsed);
+    const bucket = Math.floor(fx.time * 24);
+    // Two short arcs skittering over the body, re-rolled at 24 Hz.
+    for (let n = 0; n < 2; n++) {
+      const s0 = Math.sin(bucket * 1.7 + n * 3.1 + id) * 0.5 + 0.5;
+      const s1 = Math.sin(bucket * 2.3 + n * 5.7 + id * 0.7) * 0.5 + 0.5;
+      const ang = s0 * Math.PI * 2;
+      const rr = a.height * 0.2;
+      fx.bolts.bolt(
+        cx + Math.cos(ang) * rr,
+        a.y + a.height * (0.2 + 0.6 * s1),
+        cz + Math.sin(ang) * rr,
+        cx - Math.cos(ang) * rr,
+        a.y + a.height * (0.25 + 0.6 * (1 - s1)),
+        cz - Math.sin(ang) * rr,
+        id * 3 + n,
+        bucket,
+        P.accent,
+        0.03,
+        0.75 * k,
+        0.25,
+        false,
+      );
+    }
+    if (this.staticClock === 0) {
+      fx.sparks.emit(
+        cx,
+        a.y + a.height * 0.5,
+        cz,
+        2,
+        1.5,
+        1,
+        P.accent,
+        0.35,
+        0.07,
+        0,
+        a.height * 0.25,
+      );
+    }
   }
 
   // ------------------------------------------------------------ reflect

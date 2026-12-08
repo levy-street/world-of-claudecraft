@@ -3,13 +3,18 @@
 // that grows as it heats, a roaring white-hot inner crown and a burning ground
 // ring at max, the "discharge now" read) and the discharge itself (a molten
 // lance from the player into him scaled by the heat they dumped, a blast where
-// it lands).
+// it lands). Forge Eruption's fissures are rift_kit_fissure_fx.ts, driven from
+// here.
 //
 // The heat aura, the max-heat burn ring and the discharge lance are REQUIRED
 // layers on every preset; rising embers are garnish.
 
 import type * as THREE from 'three';
-import type { RiftKitDischargeView, RiftKitHeatView } from '../sim/rift/rift_boss_kit/types';
+import type {
+  RiftKitDischargeView,
+  RiftKitFissureView,
+  RiftKitHeatView,
+} from '../sim/rift/rift_boss_kit/types';
 import {
   type RiftKitPalette,
   riftKitEffectKey,
@@ -17,6 +22,7 @@ import {
   riftKitPalette,
   riftKitProgress,
 } from './rift_boss_kit_fx_core';
+import { RiftKitFissureFx } from './rift_kit_fissure_fx';
 import { type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
 import { GlowSlots } from './rift_kit_fx_slots';
 import { type RiftKitHeatPlan, riftKitHeatPlanInto } from './rift_kit_phase2_fx_core';
@@ -29,6 +35,8 @@ export class RiftKitEmberFx {
   private readonly columns: GlowSlots;
   private readonly cores: GlowSlots;
   private readonly burnRings: GlowSlots;
+  /** Forge Eruption (rift_kit_fissure_fx.ts). */
+  private readonly fissures: RiftKitFissureFx;
   private readonly plan: RiftKitHeatPlan = {
     frac: 0,
     burning: false,
@@ -76,27 +84,36 @@ export class RiftKitEmberFx {
       'rift-kit-heat-burn',
       13,
     );
+    this.fissures = new RiftKitFissureFx(root, fx);
   }
 
   begin(): void {
     this.edges.begin();
+    this.fissures.begin();
   }
 
   reset(): void {
     this.columns.reset();
     this.cores.reset();
     this.burnRings.reset();
+    this.fissures.reset();
   }
 
   end(dt: number): void {
     this.edges.end();
     this.dt = dt;
+    this.fissures.end(dt);
   }
 
   clear(): void {
     this.edges.clear();
     this.debt.fill(0);
     this.burningMask = 0;
+    this.fissures.clear();
+  }
+
+  fissure(e: RiftKitFissureView, instanceId: number): void {
+    this.fissures.fissure(e, instanceId);
   }
 
   heat(e: RiftKitHeatView, _instanceId: number): void {
