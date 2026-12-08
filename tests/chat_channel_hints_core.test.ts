@@ -14,7 +14,7 @@ import {
   previewSendTarget,
   serializeShownHints,
   socialHintsFor,
-} from '../src/ui/hud/chat/chat_channel_hints';
+} from '../src/ui/hud/chat/chat_channel_hints_core';
 import {
   CHAT_TAB_CHANNELS,
   channelNeedsJoin,

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { ChatMembership } from '../src/ui/hud/chat/chat_channel_hints';
+import type { ChatMembership } from '../src/ui/hud/chat/chat_channel_hints_core';
 import {
   type ChatContextMenuPort,
   ChatWindowController,

@@ -4393,7 +4393,7 @@ export const hudChromeStrings = {
   tips: {
     joinChannels: 'Tip: type /join world or /join lfg to chat with players across the world.',
   },
-  // New-player chat channel teaching (src/ui/hud/chat/chat_channel_hints.ts).
+  // New-player chat channel teaching (src/ui/hud/chat/chat_channel_hints_core.ts).
   // The slash commands (/p, /1, /gu, /s, /channels) stay literal in every
   // locale: they are what the player types. joinedParty, joinedGuild and firstSay
   // show at most once per device; switched/switchedSay answer a bare channel

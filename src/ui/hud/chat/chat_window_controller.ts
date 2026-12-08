@@ -23,7 +23,7 @@ import {
   previewSendTarget,
   serializeShownHints,
   socialHintsFor,
-} from './chat_channel_hints';
+} from './chat_channel_hints_core';
 import {
   CHANNEL_LABEL_KEYS,
   CHAT_TAB_CHANNELS,

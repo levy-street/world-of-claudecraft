@@ -222,7 +222,7 @@ export const DEFAULT_CHAT_TABS: readonly ChatTabChannel[] = ['general'];
  * placeholder teaches; "/1" also works), never "/g": bare "/g" is guild online
  * (the classic meaning) but general offline, so teaching it for General would
  * send new players' messages to their guild.
- * tests/chat_channel_hints.test.ts pins every row to the real router rule.
+ * tests/chat_channel_hints_core.test.ts pins every row to the real router rule.
  */
 export const CHANNEL_SHORTCUTS: Record<ChatTabChannel, string> = {
   say: '/s',
