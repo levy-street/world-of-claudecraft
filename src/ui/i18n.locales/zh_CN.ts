@@ -24408,4 +24408,55 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_tide': '克雷伦，深渊巨口',
   'guide.interfacePage.framesGovernedExtraAction':
     '“编辑框体”也会解锁额外动作按钮：这是首领战为某项特定任务（例如洗去致命的诅咒）交给你的那个大按钮；它只在战斗赋予它时出现在施法条上方，处于解锁状态时会显示自己的名称标签，因此你可以在开怪前就把它放在顺手的位置。',
+  'sim.rift.kit.name.heart': '冰封之心',
+  'sim.rift.kit.name.heartShatter': '心脏碎裂',
+  'sim.rift.kit.name.heartPass': '传递心脏',
+  'sim.rift.kit.name.rimeBreath': '霜凇吐息',
+  'sim.rift.kit.name.rimeNova': '霜凇新星',
+  'sim.rift.kit.name.echo': '冰封回响',
+  'sim.rift.kit.name.ambush': '天顶伏击',
+  'sim.rift.kit.name.ambushSplash': '毒液飞溅',
+  'sim.rift.kit.name.threads': '丝之陷阱',
+  'sim.rift.kit.name.pounce': '丝线扑击',
+  'sim.rift.kit.name.skeleton': '骸骨诅咒',
+  'sim.rift.kit.name.boneClaw': '利爪',
+  'sim.rift.kit.name.boneWall': '骨墙',
+  'sim.rift.kit.name.boneBurst': '爆裂',
+  'sim.rift.kit.name.divide': '墓穴分隔',
+  'sim.rift.kit.name.divideSkeleton': '不安之骨',
+  'sim.rift.kit.name.heat': '熔炉热能',
+  'sim.rift.kit.name.discharge': '热能释放',
+  'sim.rift.kit.name.overheat': '过热',
+  'sim.rift.kit.yell.frostHeart': '背负我的心脏吧，如果你能承受这份寒冷。',
+  'sim.rift.kit.yell.venomAmbush': '抬头看看，小飞虫们。',
+  'sim.rift.kit.yell.venomThreads': '小心丝线。',
+  'sim.rift.kit.yell.necroSkeleton': '褪去那层烦人的血肉吧。',
+  'sim.rift.kit.yell.necroDivide': '你们有一半已经属于我了。',
+  'sim.rift.kit.log.heartCarried': '冰封之心在你胸中跳动。在它碎裂之前传出去！',
+  'sim.rift.kit.log.skeletonCursed':
+    '你的血肉剥落了。使用你的骨之动作条：用利爪撕裂爪牙，为盟友筑起骨墙，或对他爆裂。',
+  'sim.rift.kit.log.shadesMend': '墓穴之影沉入奥森斯体内，修补了他的骨骼。',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    '将冰封之心扔给{passRange}码内你选中的盟友；如果你的目标不是盟友，则扔给最近的盟友。心脏到达你身上后的前{passLock}秒内无法扔出。每次传递都会让它永久变得更冷，握得太久的心脏会在所有人身上碎裂。',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '撕裂{clawRange}码内的一个复生爪牙（你的目标，否则为最近的那个），造成其最大生命值{clawPct}%的伤害。冷却时间{cooldown}秒。骸骨的其他攻击不造成伤害。',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    '为{wallRange}码内你选中的盟友（或伤势最重的盟友）筑起骨墙：在{wallSec}秒内吸收相当于该盟友最大生命值{wallPct}%的伤害。冷却时间{cooldown}秒。',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    '将自己的骸骨在最远{burstRange}码处砸向唤墓者，造成其最大生命值{burstPct}%的伤害，并立刻恢复活人形态。',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    '将你所有的熔炉热能作为一次火焰爆发倾泻到监工身上：满热能时造成约{heatSec}秒你自身的伤害，热能越低伤害越少。至少需要{heatMin}点热能。热能在你战斗时上升，最多使你的伤害提高{heatPct}%；达到{heatMax}时，每秒灼烧你最大生命值的{burnPct}%。',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    '冰封之心每秒冻伤你。用额外动作按钮将它传给{range}码内的盟友（心脏到达后的前{lock}秒内不可传递）。握住超过{hold}秒，它会在所有人身上碎裂。',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    '你在{seconds}秒内化为骸骨：法术和攻击都无法使用，只有骨之动作条可用。用利爪撕裂复生的爪牙，为盟友筑起骨墙，或对唤墓者爆裂以提前结束。',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    '你所在的半边房间在{seconds}秒内化为骸骨：只有你们能伤害墓穴之影，而你们无法伤害唤墓者。在两边交换之前用利爪撕裂墓穴之影，否则每个残存的影子都会治疗他。',
+  'hudChrome.auraEffect.riftKit.boneWall': '骨墙吸收你受到的伤害。',
+  'hudChrome.auraEffect.riftKit.heat':
+    '熔炉热能 {heat}/{max}：你造成的伤害提高{pct}%。用额外动作按钮将其释放。热能达到{max}时，每秒灼烧你最大生命值的{burn}%。',
+  'hudChrome.keybinds.extraAction2': '额外动作按钮2',
+  'hudChrome.keybinds.extraAction3': '额外动作按钮3',
+  'hudChrome.riftDuel.fight': '开战！',
+  'entities.mobs.rift_grave_shade.name': '墓穴之影',
 };

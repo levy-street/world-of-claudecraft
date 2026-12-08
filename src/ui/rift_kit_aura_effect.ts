@@ -46,6 +46,30 @@ export function riftKitAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
         },
       };
     }
+    case RIFT_KIT_AURA.frozenHeart:
+      return {
+        key: `${KEY}.frozenHeart`,
+        nums: { hold: T.heart.holdLimitSec, lock: T.heart.passLockSec, range: T.heart.passRange },
+      };
+    case RIFT_KIT_AURA.skeleton:
+      return { key: `${KEY}.skeleton`, nums: { seconds: T.skeleton.durationSec } };
+    case RIFT_KIT_AURA.skeletonDivide:
+      return { key: `${KEY}.skeletonDivide`, nums: { seconds: T.divide.windowSec } };
+    case RIFT_KIT_AURA.boneWall:
+      return { key: `${KEY}.boneWall`, nums: {} };
+    case RIFT_KIT_AURA.heat: {
+      const H = T.heat;
+      const heat = Math.max(0, Math.min(H.max, Math.round(a.stacks ?? a.value ?? 0)));
+      return {
+        key: `${KEY}.heat`,
+        nums: {
+          heat,
+          max: H.max,
+          pct: Math.round((heat / H.max) * H.damageBonus * 1000) / 10,
+          burn: pct(H.burnShare),
+        },
+      };
+    }
     default:
       return null;
   }

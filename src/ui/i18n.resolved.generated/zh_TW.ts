@@ -994,11 +994,17 @@ export const zh_TW: EnTranslations = {
     "extraAction": {
       "label": "額外動作",
       "tooltip": {
-        "rift_purify": "引導{seconds}秒，洗去你身上的深淵腐化。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導；受到傷害不會使其減慢。如果腐化在你淨化之前結束，它會破裂並殺死你。"
+        "rift_purify": "引導{seconds}秒，洗去你身上的深淵腐化。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導；受到傷害不會使其減慢。如果腐化在你淨化之前結束，它會破裂並殺死你。",
+        "rift_heart_pass": "將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。",
+        "rift_bone_claw": "撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。",
+        "rift_bone_wall": "為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。",
+        "rift_bone_burst": "將自己的骸骨在最遠{burstRange}碼處砸向喚墓者，造成其最大生命值{burstPct}%的傷害，並立刻恢復活人形態。",
+        "rift_heat_discharge": "將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。"
       }
     },
     "riftDuel": {
       "countdown": "{seconds}秒後開戰",
+      "fight": "開戰！",
       "timer": "{seconds}秒",
       "winner": "{name}獲勝！",
       "winnerYou": "你贏了！",
@@ -2535,6 +2541,8 @@ export const zh_TW: EnTranslations = {
       "discord": "Discord",
       "bgFlag": "戰場奪旗動作",
       "extraAction": "額外動作按鈕",
+      "extraAction2": "額外動作按鈕2",
+      "extraAction3": "額外動作按鈕3",
       "friendlyNameplates": "切換友方姓名板",
       "sheathe": "收起/拔出武器",
       "hideInterface": "隱藏介面",
@@ -4721,7 +4729,12 @@ export const zh_TW: EnTranslations = {
         "tether": "閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。",
         "champion": "你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。",
         "riftFury": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%。每{every}秒再提高{per}%。",
-        "riftFuryMax": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%，已達到最大強度。"
+        "riftFuryMax": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%，已達到最大強度。",
+        "frozenHeart": "冰封之心每秒凍傷你。用額外動作按鈕將它傳給{range}碼內的盟友（心臟到達後的前{lock}秒內不可傳遞）。握住超過{hold}秒，它會在所有人身上碎裂。",
+        "skeleton": "你在{seconds}秒內化為骸骨：法術和攻擊都無法使用，只有骨之快捷列可用。用利爪撕裂復生的爪牙，為盟友築起骨牆，或對喚墓者爆裂以提前結束。",
+        "skeletonDivide": "你所在的半邊房間在{seconds}秒內化為骸骨：只有你們能傷害墓穴之影，而你們無法傷害喚墓者。在兩邊交換之前用利爪撕裂墓穴之影，否則每個殘存的影子都會治療他。",
+        "boneWall": "骨牆吸收你受到的傷害。",
+        "heat": "熔爐熱能 {heat}/{max}：你造成的傷害提高{pct}%。用額外動作按鈕將其釋放。熱能達到{max}時，每秒灼燒你最大生命值的{burn}%。"
       },
       "bastion": {
         "brineColumn": "你被困在海水之柱中：每{tick}秒受到{min}到{max}點自然傷害，最多持續{seconds}秒。打斷或擊暈潮縛侍僧即可掙脫。",
@@ -14659,7 +14672,26 @@ export const zh_TW: EnTranslations = {
           "purify": "淨化",
           "duel": "碎隙者的挑戰",
           "champion": "勇士之怒",
-          "softEnrage": "裂隙之怒"
+          "softEnrage": "裂隙之怒",
+          "heart": "冰封之心",
+          "heartShatter": "心臟碎裂",
+          "heartPass": "傳遞心臟",
+          "rimeBreath": "霜凇吐息",
+          "rimeNova": "霜凇新星",
+          "echo": "冰封迴響",
+          "ambush": "天頂伏擊",
+          "ambushSplash": "毒液飛濺",
+          "threads": "絲之陷阱",
+          "pounce": "絲線撲擊",
+          "skeleton": "骸骨詛咒",
+          "boneClaw": "利爪",
+          "boneWall": "骨牆",
+          "boneBurst": "爆裂",
+          "divide": "墓穴分隔",
+          "divideSkeleton": "不安之骨",
+          "heat": "熔爐熱能",
+          "discharge": "熱能釋放",
+          "overheat": "過熱"
         },
         "yell": {
           "tideUndertow": "深淵要把你拉回故鄉！",
@@ -14668,14 +14700,22 @@ export const zh_TW: EnTranslations = {
           "arcaneMirror": "我們之中，誰才是真的？",
           "arcaneReflect": "你的魔法歸我了。",
           "bruteDuel": "你們兩個！打一場給我取樂！",
-          "bruteChampion": "哈！真正的勇士。那就來吧！"
+          "bruteChampion": "哈！真正的勇士。那就來吧！",
+          "frostHeart": "背負我的心臟吧，如果你能承受這份寒冷。",
+          "venomAmbush": "抬頭看看，小飛蟲們。",
+          "venomThreads": "小心絲線。",
+          "necroSkeleton": "褪去那層煩人的血肉吧。",
+          "necroDivide": "你們有一半已經屬於我了。"
         },
         "log": {
           "corruptionMarked": "深淵腐化滲入了你的身體。在它破裂之前淨化它！",
           "reflectWarning": "托拉里斯升起了虛空鏡面。停止施法！",
           "duelDraw": "挑戰以平手告終。",
           "duelWon": "你贏得了挑戰！勇士之怒在你體內燃燒。",
-          "softEnrage": "裂隙在滋養它的主人。裂隙之怒正在增長！"
+          "softEnrage": "裂隙在滋養它的主人。裂隙之怒正在增長！",
+          "heartCarried": "冰封之心在你胸中跳動。在它碎裂之前傳出去！",
+          "skeletonCursed": "你的血肉剝落了。使用你的骨之快捷列：用利爪撕裂爪牙，為盟友築起骨牆，或對他爆裂。",
+          "shadesMend": "墓穴之影沉入奧森斯體內，修補了他的骨骼。"
         }
       }
     },
@@ -26196,6 +26236,9 @@ export const zh_TW: EnTranslations = {
       },
       "rift_bonewalker": {
         "name": "復生骨行者"
+      },
+      "rift_grave_shade": {
+        "name": "墓穴之影"
       },
       "rift_frost_revenant": {
         "name": "霜縛亡魂"

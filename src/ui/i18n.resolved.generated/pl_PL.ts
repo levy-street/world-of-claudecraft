@@ -994,11 +994,17 @@ export const pl_PL: EnTranslations = {
     "extraAction": {
       "label": "Extra Action",
       "tooltip": {
-        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you."
+        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you.",
+        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
+        "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+        "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+        "rift_bone_burst": "Shatter your own bones into the Gravecaller from up to {burstRange} yd, dealing {burstPct}% of his maximum health, and return to your living form at once.",
+        "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
       }
     },
     "riftDuel": {
       "countdown": "Fight in {seconds}",
+      "fight": "Fight!",
       "timer": "{seconds} sec",
       "winner": "{name} wins!",
       "winnerYou": "You win!",
@@ -2535,6 +2541,8 @@ export const pl_PL: EnTranslations = {
       "discord": "Discord",
       "bgFlag": "Akcja flagi pola bitwy",
       "extraAction": "Extra Action Button",
+      "extraAction2": "Extra Action Button 2",
+      "extraAction3": "Extra Action Button 3",
       "friendlyNameplates": "Przełącz plakietki sojuszników",
       "sheathe": "Schowaj/Wyciągnij Broń",
       "hideInterface": "Ukryj interfejs",
@@ -4721,7 +4729,12 @@ export const pl_PL: EnTranslations = {
         "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
         "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
         "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
-        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength."
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
+        "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst the Gravecaller to end it early.",
+        "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
+        "boneWall": "A wall of bone absorbs the damage you take.",
+        "heat": "Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second."
       },
       "bastion": {
         "brineColumn": "Unieruchomiony w kolumnie morskiej wody: otrzymujesz {min} do {max} obrażeń natury co {tick} s przez maksymalnie {seconds} s. Przerwij lub ogłusz Akolitę Przypływu, aby zakończyć efekt.",
@@ -14659,7 +14672,26 @@ export const pl_PL: EnTranslations = {
           "purify": "Purify",
           "duel": "Riftsunder's Challenge",
           "champion": "Champion's Fury",
-          "softEnrage": "Rift Fury"
+          "softEnrage": "Rift Fury",
+          "heart": "Frozen Heart",
+          "heartShatter": "Heart Shatter",
+          "heartPass": "Pass the Heart",
+          "rimeBreath": "Rime Breath",
+          "rimeNova": "Rime Nova",
+          "echo": "Frozen Echo",
+          "ambush": "Ceiling Ambush",
+          "ambushSplash": "Venom Splash",
+          "threads": "Silken Snare",
+          "pounce": "Silk Pounce",
+          "skeleton": "Skeletal Curse",
+          "boneClaw": "Claw",
+          "boneWall": "Bone Wall",
+          "boneBurst": "Burst",
+          "divide": "Grave Divide",
+          "divideSkeleton": "Restless Bones",
+          "heat": "Forge Heat",
+          "discharge": "Heat Discharge",
+          "overheat": "Overheated"
         },
         "yell": {
           "tideUndertow": "The deep pulls you home!",
@@ -14668,14 +14700,22 @@ export const pl_PL: EnTranslations = {
           "arcaneMirror": "Which of us is real?",
           "arcaneReflect": "Your magic is mine.",
           "bruteDuel": "You two! Fight for my amusement!",
-          "bruteChampion": "Ha! A worthy champion. Come, then!"
+          "bruteChampion": "Ha! A worthy champion. Come, then!",
+          "frostHeart": "Carry my heart, if you can bear the cold.",
+          "venomAmbush": "Look up, little flies.",
+          "venomThreads": "Mind the silk.",
+          "necroSkeleton": "Shed that tiresome flesh.",
+          "necroDivide": "Half of you belong to me already."
         },
         "log": {
           "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
           "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
           "duelDraw": "The challenge ends in a draw.",
           "duelWon": "You win the challenge! Champion's Fury burns in you.",
-          "softEnrage": "The rift feeds its master. Rift Fury grows!"
+          "softEnrage": "The rift feeds its master. Rift Fury grows!",
+          "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
+          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
+          "shadesMend": "The Grave Shades sink into Ossenth and mend his bones."
         }
       }
     },
@@ -26196,6 +26236,9 @@ export const pl_PL: EnTranslations = {
       },
       "rift_bonewalker": {
         "name": "Powstały Kościsty Wędrowiec"
+      },
+      "rift_grave_shade": {
+        "name": "Grave Shade"
       },
       "rift_frost_revenant": {
         "name": "Zjawa Skuta Mrozem"

@@ -1,29 +1,37 @@
-// The EXTRA ACTION button's pure core: world state in, the button's render model out.
+// The EXTRA ACTION buttons' pure core: world state in, one button's render model out.
 //
-// The button exists only while the local player wears an aura some EXTRA_ACTIONS row
-// grants (src/sim/extra_action.ts extraActionFor, the same lookup the sim's press uses),
-// so the HUD can never offer a button the server would refuse. Everything it shows is
-// derived here: which action, how long the granting aura has left (the fight's clock on
-// this job: Abyssal Corruption kills when it runs out), whether that clock is in its last
-// seconds, and how far the action's own channel has run on the player's cast bar.
+// A slot's button exists only while the local player wears an aura some EXTRA_ACTIONS row
+// grants for that slot (src/sim/extra_action.ts extraActionForSlot, the same lookup the
+// sim's press uses), so the HUD can never offer a button the server would refuse.
+// Everything it shows is derived here: which action, how long the granting aura has left
+// (the fight's clock on this job: Abyssal Corruption kills when it runs out) or, for a
+// METER aura (def.meterMax: Mavrok's heat), how full it is, whether that reading is in its
+// danger band, the action's own cooldown, and how far its channel has run on the cast bar.
 //
 // DOM-free and allocation-light: one state object is mutated in place per call
 // (tests/util/alloc_probe.ts), and the same input from a Sim-shaped or a ClientWorld-shaped
 // player yields the same output (tests/extra_action_view.test.ts).
 
 import {
-  EXTRA_ACTION_CAST_ID,
   type ExtraActionDef,
-  extraActionFor,
+  extraActionCastId,
+  extraActionCooldownKey,
+  extraActionForSlot,
 } from '../../../sim/extra_action';
 
 /** Below this many seconds on the granting aura the button turns urgent. */
 export const EXTRA_ACTION_URGENT_SEC = 3;
+/** A meter at or above this share of its max turns the button urgent (heat about to burn). */
+export const EXTRA_ACTION_METER_URGENT = 0.85;
 
 /** The slice of the local player the button reads (both worlds carry it). */
 export interface ExtraActionInput {
+  /** Which button (0 = the big one). */
+  slot: number;
   dead: boolean;
-  auras: readonly { id: string; remaining: number; duration: number }[];
+  auras: readonly { id: string; remaining: number; duration: number; stacks?: number }[];
+  /** The player's cooldown map (seconds left by key); extra actions ride it too. */
+  cooldowns: ReadonlyMap<string, number>;
   castingAbility: string | null;
   castRemaining: number;
   castTotal: number;
@@ -48,6 +56,10 @@ export interface ExtraActionState {
   channeling: boolean;
   /** Channel progress 0..1 (0 while not channelling). */
   channelFrac: number;
+  /** The granting aura is a meter: `countdown` is its value, not seconds. */
+  meter: boolean;
+  /** The action's own cooldown is running (`countdown` then shows it). */
+  cooling: boolean;
   keyLabel: string;
 }
 
@@ -62,6 +74,8 @@ export function createExtraActionState(): ExtraActionState {
     urgent: false,
     channeling: false,
     channelFrac: 0,
+    meter: false,
+    cooling: false,
     keyLabel: '',
   };
 }
@@ -73,7 +87,7 @@ export function extraActionState(
   input: ExtraActionInput,
   out: ExtraActionState = createExtraActionState(),
 ): ExtraActionState {
-  const def = input.dead ? null : extraActionFor(input);
+  const def = input.dead ? null : extraActionForSlot(input, input.slot);
   if (!def) {
     out.visible = false;
     out.def = null;
@@ -84,30 +98,52 @@ export function extraActionState(
     out.urgent = false;
     out.channeling = false;
     out.channelFrac = 0;
+    out.meter = false;
+    out.cooling = false;
     out.keyLabel = input.keyLabel;
     return out;
   }
   let remaining = 0;
   let duration = 0;
+  let stacks = 0;
   for (const a of input.auras) {
-    if (a.id === def.auraId) {
+    if (def.auraIds.includes(a.id)) {
       remaining = Math.max(0, a.remaining);
       duration = a.duration;
+      stacks = a.stacks ?? 0;
       break;
     }
   }
-  const urgent = remaining < EXTRA_ACTION_URGENT_SEC;
   out.visible = true;
   out.def = def;
   out.iconId = def.id;
-  out.urgent = urgent;
-  out.countdownDigits = urgent ? 1 : 0;
-  // Calm: whole seconds rounded up, so the digit never reads 0 while time remains.
-  // Urgent: tenths rounded up for the same reason, the last seconds being the ones a
-  // player is weighing a press against.
-  out.countdown = urgent ? Math.ceil(remaining * 10) / 10 : Math.ceil(remaining);
-  out.remainingFrac = duration > 0 ? clamp01(remaining / duration) : 0;
-  const channeling = input.castingAbility === EXTRA_ACTION_CAST_ID && input.castTotal > 0;
+  const cooldown = Math.max(0, input.cooldowns.get(extraActionCooldownKey(def)) ?? 0);
+  out.cooling = cooldown > 0;
+  const meterMax = def.meterMax ?? 0;
+  out.meter = meterMax > 0;
+  if (out.meter) {
+    // A meter (heat): the reading and the fill are the stacks; urgent near the top.
+    const frac = clamp01(stacks / meterMax);
+    out.urgent = frac >= EXTRA_ACTION_METER_URGENT;
+    out.countdownDigits = 0;
+    out.countdown = Math.floor(stacks);
+    out.remainingFrac = frac;
+  } else {
+    const urgent = remaining < EXTRA_ACTION_URGENT_SEC;
+    out.urgent = urgent;
+    out.countdownDigits = urgent ? 1 : 0;
+    // Calm: whole seconds rounded up, so the digit never reads 0 while time remains.
+    // Urgent: tenths rounded up for the same reason, the last seconds being the ones a
+    // player is weighing a press against.
+    out.countdown = urgent ? Math.ceil(remaining * 10) / 10 : Math.ceil(remaining);
+    out.remainingFrac = duration > 0 ? clamp01(remaining / duration) : 0;
+  }
+  if (out.cooling) {
+    // The action's own cooldown reads in place of the clock until it is ready again.
+    out.countdownDigits = cooldown < 1 ? 1 : 0;
+    out.countdown = cooldown < 1 ? Math.ceil(cooldown * 10) / 10 : Math.ceil(cooldown);
+  }
+  const channeling = input.castingAbility === extraActionCastId(def) && input.castTotal > 0;
   out.channeling = channeling;
   out.channelFrac = channeling ? clamp01(1 - input.castRemaining / input.castTotal) : 0;
   out.keyLabel = input.keyLabel;

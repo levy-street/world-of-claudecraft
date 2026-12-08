@@ -44,6 +44,8 @@ const writers: PainterHostWriters = {
 
 const granted = (remaining: number, cast: string | null = null) =>
   extraActionState({
+    slot: 0,
+    cooldowns: new Map(),
     dead: false,
     auras: [{ id: RIFT_KIT_AURA.corruption, remaining, duration: 9 }],
     castingAbility: cast,
@@ -58,6 +60,8 @@ describe('ExtraActionPainter', () => {
     const p = new ExtraActionPainter(writers, root, () => {});
     p.paint(
       extraActionState({
+        slot: 0,
+        cooldowns: new Map(),
         dead: false,
         auras: [],
         castingAbility: null,
@@ -88,7 +92,7 @@ describe('ExtraActionPainter', () => {
     expect(root.querySelector('.xa-count')?.textContent).toBe('7');
     expect(root.querySelector('img.xa-icon')?.getAttribute('src')).toBe('icon:ability:rift_purify');
     expect(root.classList.contains('urgent')).toBe(false);
-    p.paint(granted(1.24, 'extra_action_channel'));
+    p.paint(granted(1.24, 'extra_action_channel:rift_purify'));
     expect(root.querySelector('.xa-count')?.textContent).toBe('1.3');
     expect(root.classList.contains('urgent')).toBe(true);
     expect(root.classList.contains('channeling')).toBe(true);

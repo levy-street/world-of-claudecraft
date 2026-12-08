@@ -994,11 +994,17 @@ export const ko_KR: EnTranslations = {
     "extraAction": {
       "label": "추가 행동",
       "tooltip": {
-        "rift_purify": "{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다."
+        "rift_purify": "{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다.",
+        "rift_heart_pass": "얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.",
+        "rift_bone_claw": "{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.",
+        "rift_bone_wall": "{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.",
+        "rift_bone_burst": "최대 {burstRange}미터 떨어진 무덤부름이에게 자신의 뼈를 터뜨려 그의 최대 생명력의 {burstPct}%만큼 피해를 주고, 즉시 살아 있는 모습으로 돌아옵니다.",
+        "rift_heat_discharge": "모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다."
       }
     },
     "riftDuel": {
       "countdown": "{seconds}초 후 결투 시작",
+      "fight": "싸워라!",
       "timer": "{seconds}초",
       "winner": "{name} 승리!",
       "winnerYou": "승리했습니다!",
@@ -2535,6 +2541,8 @@ export const ko_KR: EnTranslations = {
       "discord": "Discord",
       "bgFlag": "전장 깃발 행동",
       "extraAction": "추가 행동 버튼",
+      "extraAction2": "추가 행동 버튼 2",
+      "extraAction3": "추가 행동 버튼 3",
       "friendlyNameplates": "우호 이름표 전환",
       "sheathe": "무기 넣기/빼기",
       "hideInterface": "인터페이스 숨기기",
@@ -4721,7 +4729,12 @@ export const ko_KR: EnTranslations = {
         "tether": "번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.",
         "champion": "도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.",
         "riftFury": "균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. {every}초마다 {per}%씩 더 증가합니다.",
-        "riftFuryMax": "균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. 최대 위력입니다."
+        "riftFuryMax": "균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. 최대 위력입니다.",
+        "frozenHeart": "얼어붙은 심장이 매초 당신을 얼립니다. 추가 행동 버튼으로 {range}미터 이내의 아군에게 넘기십시오(도착한 뒤 처음 {lock}초 동안은 불가). {hold}초보다 오래 쥐고 있으면 모두에게 산산조각 납니다.",
+        "skeleton": "{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 작동합니다. 되살아난 하수인을 할퀴고, 아군에게 장벽을 세우거나, 무덤부름이에게 폭발을 날려 일찍 끝내십시오.",
+        "skeletonDivide": "{seconds}초 동안 방의 당신 쪽 절반이 뼈가 됩니다: 무덤 그림자를 해칠 수 있는 것은 당신들뿐이며, 무덤부름이는 해칠 수 없습니다. 양쪽이 바뀌기 전에 그림자를 할퀴십시오. 남은 그림자는 모두 그를 치유합니다.",
+        "boneWall": "뼈 장벽이 받는 피해를 흡수합니다.",
+        "heat": "용광로의 열기 {heat}/{max}: 주는 피해가 {pct}% 증가합니다. 추가 행동 버튼으로 방출하십시오. 열기가 {max}에 이르면 매초 최대 생명력의 {burn}%만큼 자신을 태웁니다."
       },
       "bastion": {
         "brineColumn": "바닷물 기둥에 갇혔습니다: {tick}초마다 {min}~{max}의 자연 피해를 최대 {seconds}초 동안 받습니다. 조수결속 수행사제를 차단하거나 기절시키면 풀려납니다.",
@@ -14659,7 +14672,26 @@ export const ko_KR: EnTranslations = {
           "purify": "정화",
           "duel": "균열파괴자의 도전",
           "champion": "투사의 격노",
-          "softEnrage": "균열의 격노"
+          "softEnrage": "균열의 격노",
+          "heart": "얼어붙은 심장",
+          "heartShatter": "심장 파열",
+          "heartPass": "심장 넘기기",
+          "rimeBreath": "서리 숨결",
+          "rimeNova": "서리 회오리",
+          "echo": "얼어붙은 메아리",
+          "ambush": "천장 기습",
+          "ambushSplash": "독 튀김",
+          "threads": "비단 올가미",
+          "pounce": "비단 덮치기",
+          "skeleton": "해골의 저주",
+          "boneClaw": "할퀴기",
+          "boneWall": "뼈 장벽",
+          "boneBurst": "폭발",
+          "divide": "무덤 분할",
+          "divideSkeleton": "안식 없는 뼈",
+          "heat": "용광로의 열기",
+          "discharge": "열기 방출",
+          "overheat": "과열"
         },
         "yell": {
           "tideUndertow": "심연이 너를 고향으로 끌어당긴다!",
@@ -14668,14 +14700,22 @@ export const ko_KR: EnTranslations = {
           "arcaneMirror": "우리 중 누가 진짜지?",
           "arcaneReflect": "네 마법은 내 것이다.",
           "bruteDuel": "너희 둘! 나를 즐겁게 하도록 싸워라!",
-          "bruteChampion": "하! 쓸 만한 투사로군. 그럼 와라!"
+          "bruteChampion": "하! 쓸 만한 투사로군. 그럼 와라!",
+          "frostHeart": "내 심장을 옮겨 봐라, 그 냉기를 견딜 수 있다면.",
+          "venomAmbush": "위를 봐라, 작은 날벌레들아.",
+          "venomThreads": "비단을 조심해라.",
+          "necroSkeleton": "그 성가신 살덩이를 벗어 던져라.",
+          "necroDivide": "너희 중 절반은 이미 내 것이다."
         },
         "log": {
           "corruptionMarked": "심연의 부패가 몸에 스며듭니다. 파열하기 전에 정화하세요!",
           "reflectWarning": "톨라리스가 공허 거울을 들어 올립니다. 시전을 멈추세요!",
           "duelDraw": "도전이 무승부로 끝났습니다.",
           "duelWon": "도전에서 승리했습니다! 투사의 격노가 몸속에서 타오릅니다.",
-          "softEnrage": "균열이 주인에게 힘을 불어넣습니다. 균열의 격노가 커집니다!"
+          "softEnrage": "균열이 주인에게 힘을 불어넣습니다. 균열의 격노가 커집니다!",
+          "heartCarried": "얼어붙은 심장이 가슴속에서 뛴다. 산산조각 나기 전에 넘겨라!",
+          "skeletonCursed": "살이 떨어져 나간다. 뼈 바를 사용하라: 할퀴기로 하수인을 찢고, 아군에게 장벽을 세우거나, 그에게 폭발을 날려라.",
+          "shadesMend": "무덤 그림자들이 오센스에게 스며들어 그의 뼈를 고친다."
         }
       }
     },
@@ -26196,6 +26236,9 @@ export const ko_KR: EnTranslations = {
       },
       "rift_bonewalker": {
         "name": "되살아난 뼈걷는자"
+      },
+      "rift_grave_shade": {
+        "name": "무덤 그림자"
       },
       "rift_frost_revenant": {
         "name": "서리에 묶인 망령"

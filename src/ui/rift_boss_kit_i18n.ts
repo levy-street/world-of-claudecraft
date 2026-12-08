@@ -34,6 +34,11 @@ export const RIFT_KIT_YELLS = {
   arcaneReflect: 'Your magic is mine.',
   bruteDuel: 'You two! Fight for my amusement!',
   bruteChampion: 'Ha! A worthy champion. Come, then!',
+  frostHeart: 'Carry my heart, if you can bear the cold.',
+  venomAmbush: 'Look up, little flies.',
+  venomThreads: 'Mind the silk.',
+  necroSkeleton: 'Shed that tiresome flesh.',
+  necroDivide: 'Half of you belong to me already.',
 } as const;
 
 /** Personal log lines: catalog leaf (sim.rift.kit.log.*) -> the exact English. */
@@ -43,6 +48,10 @@ export const RIFT_KIT_LOGS = {
   duelDraw: 'The challenge ends in a draw.',
   duelWon: "You win the challenge! Champion's Fury burns in you.",
   softEnrage: 'The rift feeds its master. Rift Fury grows!',
+  heartCarried: 'A Frozen Heart beats in your chest. Pass it on before it shatters!',
+  skeletonCursed:
+    'Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.',
+  shadesMend: 'The Grave Shades sink into Ossenth and mend his bones.',
 } as const;
 
 /** The catalog key a kit name localizes through (null for the two owned elsewhere). */

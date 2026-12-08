@@ -25737,4 +25737,55 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_tide': '심연아귀 크렐룬',
   'guide.interfacePage.framesGovernedExtraAction':
     '프레임 편집은 추가 행동 버튼도 해제합니다. 추가 행동 버튼은 우두머리 전투가 한 가지 임무(치명적인 저주를 씻어내는 일 등)를 위해 건네주는 커다란 버튼으로, 전투가 부여하는 동안에만 시전 바 위에 나타나며 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투를 시작하기 전에 손이 닿기 쉬운 곳에 자리를 잡아 둘 수 있습니다.',
+  'sim.rift.kit.name.heart': '얼어붙은 심장',
+  'sim.rift.kit.name.heartShatter': '심장 파열',
+  'sim.rift.kit.name.heartPass': '심장 넘기기',
+  'sim.rift.kit.name.rimeBreath': '서리 숨결',
+  'sim.rift.kit.name.rimeNova': '서리 회오리',
+  'sim.rift.kit.name.echo': '얼어붙은 메아리',
+  'sim.rift.kit.name.ambush': '천장 기습',
+  'sim.rift.kit.name.ambushSplash': '독 튀김',
+  'sim.rift.kit.name.threads': '비단 올가미',
+  'sim.rift.kit.name.pounce': '비단 덮치기',
+  'sim.rift.kit.name.skeleton': '해골의 저주',
+  'sim.rift.kit.name.boneClaw': '할퀴기',
+  'sim.rift.kit.name.boneWall': '뼈 장벽',
+  'sim.rift.kit.name.boneBurst': '폭발',
+  'sim.rift.kit.name.divide': '무덤 분할',
+  'sim.rift.kit.name.divideSkeleton': '안식 없는 뼈',
+  'sim.rift.kit.name.heat': '용광로의 열기',
+  'sim.rift.kit.name.discharge': '열기 방출',
+  'sim.rift.kit.name.overheat': '과열',
+  'sim.rift.kit.yell.frostHeart': '내 심장을 옮겨 봐라, 그 냉기를 견딜 수 있다면.',
+  'sim.rift.kit.yell.venomAmbush': '위를 봐라, 작은 날벌레들아.',
+  'sim.rift.kit.yell.venomThreads': '비단을 조심해라.',
+  'sim.rift.kit.yell.necroSkeleton': '그 성가신 살덩이를 벗어 던져라.',
+  'sim.rift.kit.yell.necroDivide': '너희 중 절반은 이미 내 것이다.',
+  'sim.rift.kit.log.heartCarried': '얼어붙은 심장이 가슴속에서 뛴다. 산산조각 나기 전에 넘겨라!',
+  'sim.rift.kit.log.skeletonCursed':
+    '살이 떨어져 나간다. 뼈 바를 사용하라: 할퀴기로 하수인을 찢고, 아군에게 장벽을 세우거나, 그에게 폭발을 날려라.',
+  'sim.rift.kit.log.shadesMend': '무덤 그림자들이 오센스에게 스며들어 그의 뼈를 고친다.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    '얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    '{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    '최대 {burstRange}미터 떨어진 무덤부름이에게 자신의 뼈를 터뜨려 그의 최대 생명력의 {burstPct}%만큼 피해를 주고, 즉시 살아 있는 모습으로 돌아옵니다.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    '모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    '얼어붙은 심장이 매초 당신을 얼립니다. 추가 행동 버튼으로 {range}미터 이내의 아군에게 넘기십시오(도착한 뒤 처음 {lock}초 동안은 불가). {hold}초보다 오래 쥐고 있으면 모두에게 산산조각 납니다.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    '{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 작동합니다. 되살아난 하수인을 할퀴고, 아군에게 장벽을 세우거나, 무덤부름이에게 폭발을 날려 일찍 끝내십시오.',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    '{seconds}초 동안 방의 당신 쪽 절반이 뼈가 됩니다: 무덤 그림자를 해칠 수 있는 것은 당신들뿐이며, 무덤부름이는 해칠 수 없습니다. 양쪽이 바뀌기 전에 그림자를 할퀴십시오. 남은 그림자는 모두 그를 치유합니다.',
+  'hudChrome.auraEffect.riftKit.boneWall': '뼈 장벽이 받는 피해를 흡수합니다.',
+  'hudChrome.auraEffect.riftKit.heat':
+    '용광로의 열기 {heat}/{max}: 주는 피해가 {pct}% 증가합니다. 추가 행동 버튼으로 방출하십시오. 열기가 {max}에 이르면 매초 최대 생명력의 {burn}%만큼 자신을 태웁니다.',
+  'hudChrome.keybinds.extraAction2': '추가 행동 버튼 2',
+  'hudChrome.keybinds.extraAction3': '추가 행동 버튼 3',
+  'hudChrome.riftDuel.fight': '싸워라!',
+  'entities.mobs.rift_grave_shade.name': '무덤 그림자',
 };

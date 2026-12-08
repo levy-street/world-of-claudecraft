@@ -5892,11 +5892,30 @@
        frame's name row. */
     bottom: 150px;
     transform: translateX(-50%);
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 14px;
+    z-index: 7;
+    pointer-events: none;
+  }
+  /* One column per slot (src/sim/extra_action.ts EXTRA_ACTION_SLOTS): the big button
+     (slot 0) in the middle of the row, a form's extra buttons (Ossenth's bone bar) to
+     its right, smaller, so the one the fight is about still reads first. */
+  .xa-slot {
+    display: none;
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    z-index: 7;
-    pointer-events: none;
+  }
+  .xa-side .xa-btn {
+    width: 50px;
+    height: 50px;
+  }
+  .xa-side .xa-count {
+    font-size: 17px;
+  }
+  .xa-side .xa-name {
+    font-size: 12px;
   }
   .xa-btn {
     position: relative;
@@ -5942,7 +5961,7 @@
     opacity: 0;
     pointer-events: none;
   }
-  #extra-action.channeling .xa-channel {
+  .xa-slot.channeling .xa-channel {
     opacity: 1;
   }
   /* The granting aura's clock as a draining rim (a conic arc masked to the border, the
@@ -6019,7 +6038,7 @@
     white-space: nowrap;
   }
   /* The last seconds before the mark kills: the frame burns and the rim turns hot. */
-  #extra-action.urgent .xa-btn {
+  .xa-slot.urgent .xa-btn {
     box-shadow:
       0 0 0 2px var(--color-xa-urgent),
       0 0 0 4px var(--color-xa-frame-lo),
@@ -6027,7 +6046,7 @@
       0 4px 10px var(--color-xa-shadow);
     animation: xa-urgent 0.6s ease-in-out infinite;
   }
-  #extra-action.urgent .xa-rim {
+  .xa-slot.urgent .xa-rim {
     background: conic-gradient(
       from -90deg,
       var(--color-xa-urgent) 0turn,
@@ -6036,11 +6055,29 @@
       var(--color-xa-rim-off) 1turn
     );
   }
-  #extra-action.urgent .xa-count {
+  .xa-slot.urgent .xa-count {
     color: var(--color-xa-count-urgent);
   }
   /* While Purify channels the clock no longer matters: the fill is the readout. */
-  #extra-action.channeling .xa-btn {
+  .xa-slot.channeling .xa-btn {
+    animation: none;
+  }
+  /* A meter (Mavrok's heat): the rim is the fill, in forge colours, and the number is
+     the heat; near the top it turns urgent like a clock in its last seconds. */
+  .xa-slot.meter .xa-rim {
+    background: conic-gradient(
+      from -90deg,
+      var(--color-xa-urgent) 0turn,
+      var(--color-xa-urgent) calc(var(--xa-remaining, 0) * 1turn),
+      var(--color-xa-rim-off) calc(var(--xa-remaining, 0) * 1turn),
+      var(--color-xa-rim-off) 1turn
+    );
+  }
+  /* The action's own cooldown: the art dims and the number is the time to ready. */
+  .xa-slot.cooling .xa-icon {
+    filter: grayscale(0.7) brightness(0.55);
+  }
+  .xa-slot.cooling .xa-btn {
     animation: none;
   }
   /* The extra hotbar lifts the bottom cluster; the button rides up with the cast bar. */
@@ -6071,7 +6108,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .xa-btn,
-    #extra-action.urgent .xa-btn {
+    .xa-slot.urgent .xa-btn {
       animation: none;
     }
   }
@@ -6177,6 +6214,10 @@
   #rift-duel-frame[data-phase="countdown"] .rd-phase {
     font-size: 22px;
     color: var(--color-rd-title);
+  }
+  /* The fight itself: the bars are the whole story, so they grow. */
+  #rift-duel-frame[data-phase="fight"] .rd-bar {
+    height: 18px;
   }
   #rift-duel-frame[data-verdict="you"] .rd-phase,
   #rift-duel-frame[data-verdict="other"] .rd-phase {

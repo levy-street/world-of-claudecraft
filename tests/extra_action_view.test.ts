@@ -9,7 +9,11 @@ import { RIFT_KIT_AURA } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import {
   EXTRA_ACTION_ABILITY_ID,
   EXTRA_ACTION_CAST_ID,
+  EXTRA_ACTION_SLOT_ABILITY_IDS,
   EXTRA_ACTIONS,
+  extraActionById,
+  extraActionCastId,
+  extraActionCooldownKey,
 } from '../src/sim/extra_action';
 import { castDisplayName, targetCastDisplayName } from '../src/ui/cast_display_name';
 import {
@@ -32,6 +36,8 @@ const PURIFY = EXTRA_ACTIONS.find((d) => d.id === 'rift_purify');
 
 function input(over: Partial<ExtraActionInput> = {}): ExtraActionInput {
   return {
+    slot: 0,
+    cooldowns: new Map(),
     dead: false,
     auras: [{ id: RIFT_KIT_AURA.corruption, remaining: 7.2, duration: 9 }],
     castingAbility: null,
@@ -45,7 +51,7 @@ function input(over: Partial<ExtraActionInput> = {}): ExtraActionInput {
 describe('extra action view', () => {
   it('Purify is granted by Abyssal Corruption', () => {
     expect(PURIFY).toBeDefined();
-    expect(PURIFY?.auraId).toBe(RIFT_KIT_AURA.corruption);
+    expect(PURIFY?.auraIds).toEqual([RIFT_KIT_AURA.corruption]);
   });
 
   it('is hidden without a granting aura, and while dead', () => {
@@ -90,7 +96,11 @@ describe('extra action view', () => {
 
   it('fills while its own channel runs, and only its own', () => {
     const s = extraActionState(
-      input({ castingAbility: EXTRA_ACTION_CAST_ID, castRemaining: 0.5, castTotal: 1.5 }),
+      input({
+        castingAbility: extraActionCastId({ id: 'rift_purify' }),
+        castRemaining: 0.5,
+        castTotal: 1.5,
+      }),
     );
     expect(s.channeling).toBe(true);
     expect(s.channelFrac).toBeCloseTo(2 / 3, 5);
@@ -99,6 +109,48 @@ describe('extra action view', () => {
     );
     expect(other.channeling).toBe(false);
     expect(other.channelFrac).toBe(0);
+  });
+
+  it('fills each slot from its own rows: a skeleton gets Claw, Bone Wall and Burst', () => {
+    const auras = [{ id: RIFT_KIT_AURA.skeleton, remaining: 10, duration: 12 }];
+    expect(extraActionState(input({ auras, slot: 0 })).def?.id).toBe('rift_bone_claw');
+    expect(extraActionState(input({ auras, slot: 1 })).def?.id).toBe('rift_bone_wall');
+    expect(extraActionState(input({ auras, slot: 2 })).def?.id).toBe('rift_bone_burst');
+    // A Grave Divide skeleton has no Burst.
+    const divide = [{ id: RIFT_KIT_AURA.skeletonDivide, remaining: 10, duration: 20 }];
+    expect(extraActionState(input({ auras: divide, slot: 2 })).visible).toBe(false);
+    // Purify never fills a side slot.
+    expect(extraActionState(input({ slot: 1 })).visible).toBe(false);
+  });
+
+  it('shows the action cooldown in place of the clock while it runs', () => {
+    const wall = extraActionById('rift_bone_wall');
+    if (!wall) throw new Error('missing Bone Wall');
+    const auras = [{ id: RIFT_KIT_AURA.skeleton, remaining: 10, duration: 12 }];
+    const s = extraActionState(
+      input({ auras, slot: 1, cooldowns: new Map([[extraActionCooldownKey(wall), 4.2]]) }),
+    );
+    expect(s.cooling).toBe(true);
+    expect(s.countdown).toBe(5);
+    const ready = extraActionState(input({ auras, slot: 1 }));
+    expect(ready.cooling).toBe(false);
+    expect(ready.countdown).toBe(10);
+  });
+
+  it('a meter aura (heat) reads its stacks, fills by them and turns urgent near the top', () => {
+    const def = extraActionById('rift_heat_discharge');
+    const max = def?.meterMax ?? 0;
+    expect(max).toBeGreaterThan(0);
+    const heat = (stacks: number) =>
+      extraActionState(
+        input({ auras: [{ id: RIFT_KIT_AURA.heat, remaining: 3600, duration: 3600, stacks }] }),
+      );
+    const mid = heat(max / 2);
+    expect(mid.meter).toBe(true);
+    expect(mid.countdown).toBe(Math.floor(max / 2));
+    expect(mid.remainingFrac).toBeCloseTo(0.5, 5);
+    expect(mid.urgent).toBe(false);
+    expect(heat(max).urgent).toBe(true);
   });
 
   it('reuses one state object (no per-frame allocation of its own)', () => {
@@ -117,21 +169,32 @@ describe('extra action names, card and cast bars', () => {
       expect(tOptional(extraActionTooltipKey(def)), def.id).toBeTruthy();
       expect(isUnknownIconRecipe(abilityIconRecipe(def.id)), def.id).toBe(false);
       // The granting aura draws its own icon on the debuff frame too.
-      expect(hasAuraRecipe(def.auraId), def.auraId).toBe(true);
+      for (const auraId of def.auraIds) expect(hasAuraRecipe(auraId), auraId).toBe(true);
       // The English name the sim carries matches the catalog row it localizes through.
       expect(extraActionDisplayName(def)).toBe(def.name);
     }
   });
 
-  it('the cast bars name the channel, on the own bar and on a target or party bar', () => {
-    const want =
-      EXTRA_ACTIONS.length === 1
-        ? extraActionDisplayName(EXTRA_ACTIONS[0])
-        : t('hudChrome.extraAction.label');
-    expect(extraActionChannelName()).toBe(want);
-    expect(castDisplayName(EXTRA_ACTION_CAST_ID)).toBe(want);
-    expect(targetCastDisplayName(EXTRA_ACTION_CAST_ID)).toBe(want);
-    expect(castDisplayName(EXTRA_ACTION_CAST_ID)).not.toBe(EXTRA_ACTION_CAST_ID);
+  it('the cast bars name the channel by the action that was pressed', () => {
+    for (const def of EXTRA_ACTIONS) {
+      const id = extraActionCastId(def);
+      const want = extraActionDisplayName(def);
+      expect(extraActionChannelName(id)).toBe(want);
+      expect(castDisplayName(id)).toBe(want);
+      expect(targetCastDisplayName(id)).toBe(want);
+      expect(castDisplayName(id)).not.toBe(id);
+    }
+    // The bare legacy sentinel reads the generic label, never the raw id.
+    const generic = t('hudChrome.extraAction.label');
+    expect(castDisplayName(EXTRA_ACTION_CAST_ID)).toBe(generic);
+    expect(targetCastDisplayName(EXTRA_ACTION_CAST_ID)).toBe(generic);
+  });
+
+  it('every hover card resolves all its numbers', () => {
+    for (const def of EXTRA_ACTIONS) {
+      const html = extraActionTooltipHtml(def);
+      expect(html, def.id).not.toMatch(/\{[a-zA-Z]+\}/);
+    }
   });
 
   it('the hover card states the live channel length from the def', () => {
@@ -153,6 +216,15 @@ describe('pressExtraAction', () => {
     const { w, castAbility } = world([{ id: RIFT_KIT_AURA.corruption }]);
     expect(pressExtraAction(w)).toBe(true);
     expect(castAbility).toHaveBeenCalledWith(EXTRA_ACTION_ABILITY_ID);
+  });
+
+  it('presses a side slot with its own sentinel, only while that slot is filled', () => {
+    const { w, castAbility } = world([{ id: RIFT_KIT_AURA.skeleton }]);
+    expect(pressExtraAction(w, 2)).toBe(true);
+    expect(castAbility).toHaveBeenCalledWith(EXTRA_ACTION_SLOT_ABILITY_IDS[2]);
+    const purify = world([{ id: RIFT_KIT_AURA.corruption }]);
+    expect(pressExtraAction(purify.w, 1)).toBe(false);
+    expect(purify.castAbility).not.toHaveBeenCalled();
   });
 
   it('does nothing without the granting aura or while dead', () => {

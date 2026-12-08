@@ -30,8 +30,8 @@ export type TargetingWorld = Pick<
   Partial<Pick<IWorld, 'castAbility'>>;
 
 /** The Extra Action press, when the host world can cast at all. */
-function extraActionPress(world: TargetingWorld): void {
-  if (world.castAbility) pressExtraAction(world as ExtraActionWorld);
+function extraActionPress(world: TargetingWorld, slot = 0): void {
+  if (world.castAbility) pressExtraAction(world as ExtraActionWorld, slot);
 }
 
 /** The one Hud call targeting needs: Pet: Mark selects the pet the frame shows. */
@@ -96,7 +96,13 @@ export function dispatchTargetingAction(
       hud.targetOwnPet();
       return true;
     case 'extraAction':
-      extraActionPress(world);
+      extraActionPress(world, 0);
+      return true;
+    case 'extraAction2':
+      extraActionPress(world, 1);
+      return true;
+    case 'extraAction3':
+      extraActionPress(world, 2);
       return true;
   }
   const slot = partyTargetActionSlot(id);
@@ -129,7 +135,7 @@ export function targetingInputCallbacks(
     onTargetFriendly: () => world.targetNearestFriendly(),
     onCycleFriendly: () => world.friendlyTabTarget(),
     onTargetPet: () => hud.targetOwnPet(),
-    onExtraAction: () => extraActionPress(world),
+    onExtraAction: (slot) => extraActionPress(world, slot ?? 0),
     onTargetParty: (slot) => {
       targetPartyHotkey(world, settings, slot);
     },

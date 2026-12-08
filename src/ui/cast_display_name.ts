@@ -4,7 +4,7 @@
 // fourteenth absorb (the monolith ratchet heal); behavior unchanged.
 
 import { ABILITIES } from '../sim/data';
-import { EXTRA_ACTION_CAST_ID } from '../sim/extra_action';
+import { isExtraActionCast } from '../sim/extra_action';
 import {
   ALLIED_HEARTHSTONE_CAST_ID,
   CORPSE_HARVEST_CAST_ID,
@@ -270,8 +270,8 @@ export const castDisplayName = (id: string): string => {
   if (id === ALLIED_HEARTHSTONE_CAST_ID) return t('entities.items.allied_hearthstone.name');
   if (id === 'demon_heal') return t('abilityUi.cast.demonHeal');
   if (id === 'thunzharr_stormcall') return t('abilityUi.cast.thunzharrStormcall');
-  // The EXTRA ACTION channel (src/sim/extra_action.ts): one sentinel for every action.
-  if (id === EXTRA_ACTION_CAST_ID) return extraActionChannelName();
+  // An EXTRA ACTION channel (src/sim/extra_action.ts): a per-action cast id.
+  if (isExtraActionCast(id)) return extraActionChannelName(id);
   const riftKey = `abilityUi.cast.${id}` as TranslationKey;
   if (riftKey in RIFT_CAST_DISPLAY_KEYS) return t(riftKey);
   const ability = ABILITIES[id];
@@ -283,8 +283,8 @@ export const castDisplayName = (id: string): string => {
  *  Hoard and rift boss wind-ups carry a cast ID (hoard_cast_mole_rake), which
  *  must read as its localized name there too, never the raw id. */
 export const targetCastDisplayName = (label: string): string => {
-  // A party member or target channelling their Extra Action (the same sentinel).
-  if (label === EXTRA_ACTION_CAST_ID) return extraActionChannelName();
+  // A party member or target channelling their Extra Action (the same per-action id).
+  if (isExtraActionCast(label)) return extraActionChannelName(label);
   const riftKey = `abilityUi.cast.${label}` as TranslationKey;
   if (riftKey in RIFT_CAST_DISPLAY_KEYS) return t(riftKey);
   return abilityDisplayNameFromSource(label);

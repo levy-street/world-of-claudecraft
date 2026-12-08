@@ -25737,4 +25737,55 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_tide': 'クレラン、深淵の顎',
   'guide.interfacePage.framesGovernedExtraAction':
     '「フレームを編集」ではエクストラアクションボタンも動かせるようになります。これはボス戦がひとつの役目（命取りの呪いを洗い流すなど）のために手渡してくる大きなボタンで、戦闘がそれを与えているあいだだけ詠唱バーの上に現れ、ロック解除中は名前チップを表示します。戦闘開始前に、手の届きやすい位置へ置いておけます。',
+  'sim.rift.kit.name.heart': '凍てつく心臓',
+  'sim.rift.kit.name.heartShatter': '心臓の砕裂',
+  'sim.rift.kit.name.heartPass': '心臓を渡す',
+  'sim.rift.kit.name.rimeBreath': '霧氷の吐息',
+  'sim.rift.kit.name.rimeNova': '霧氷の新星',
+  'sim.rift.kit.name.echo': '凍てつく残響',
+  'sim.rift.kit.name.ambush': '天井からの奇襲',
+  'sim.rift.kit.name.ambushSplash': '毒のしぶき',
+  'sim.rift.kit.name.threads': '絹の罠',
+  'sim.rift.kit.name.pounce': '絹の跳びかかり',
+  'sim.rift.kit.name.skeleton': '骸骨の呪い',
+  'sim.rift.kit.name.boneClaw': '爪',
+  'sim.rift.kit.name.boneWall': '骨の壁',
+  'sim.rift.kit.name.boneBurst': '炸裂',
+  'sim.rift.kit.name.divide': '墓の分断',
+  'sim.rift.kit.name.divideSkeleton': '安らがぬ骨',
+  'sim.rift.kit.name.heat': '鍛冶場の熱',
+  'sim.rift.kit.name.discharge': '熱の放出',
+  'sim.rift.kit.name.overheat': '過熱',
+  'sim.rift.kit.yell.frostHeart': '我が心臓を運べ、その冷たさに耐えられるならな。',
+  'sim.rift.kit.yell.venomAmbush': '上を見よ、小さな羽虫ども。',
+  'sim.rift.kit.yell.venomThreads': '絹に気をつけよ。',
+  'sim.rift.kit.yell.necroSkeleton': 'その退屈な肉を脱ぎ捨てよ。',
+  'sim.rift.kit.yell.necroDivide': 'お前たちの半分はもう我がものだ。',
+  'sim.rift.kit.log.heartCarried': '凍てつく心臓があなたの胸で脈打つ。砕ける前に次へ渡せ！',
+  'sim.rift.kit.log.skeletonCursed':
+    '肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。',
+  'sim.rift.kit.log.shadesMend': '墓の影がオセンスに沈み込み、その骨を繕う。',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    '凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    '{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    '自らの骨を最大{burstRange}ヤード先の墓を呼ぶ者へ砕き込み、その最大体力の{burstPct}%を与え、すぐに生身の姿に戻る。',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    '鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    '凍てつく心臓が毎秒あなたを凍えさせる。エクストラアクションボタンで{range}ヤード以内の味方に渡せ（届いてから最初の{lock}秒は不可）。{hold}秒より長く持つと全員の上で砕ける。',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    '{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂き、味方に壁を築くか、墓を呼ぶ者に炸裂を放って早めに終わらせよ。',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    '{seconds}秒間、部屋のあなたの側は骨になる：墓の影を傷つけられるのはあなたたちだけで、墓を呼ぶ者は傷つけられない。両側が入れ替わる前に影を爪で裂け。残った影はすべて彼を癒す。',
+  'hudChrome.auraEffect.riftKit.boneWall': '骨の壁があなたの受けるダメージを吸収する。',
+  'hudChrome.auraEffect.riftKit.heat':
+    '鍛冶場の熱 {heat}/{max}：与えるダメージが{pct}%増加している。エクストラアクションボタンで放出せよ。熱が{max}になると毎秒最大体力の{burn}%の炎で自身を焼く。',
+  'hudChrome.keybinds.extraAction2': 'エクストラアクションボタン2',
+  'hudChrome.keybinds.extraAction3': 'エクストラアクションボタン3',
+  'hudChrome.riftDuel.fight': '戦え！',
+  'entities.mobs.rift_grave_shade.name': '墓の影',
 };

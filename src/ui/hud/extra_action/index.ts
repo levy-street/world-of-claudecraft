@@ -1,6 +1,7 @@
 export {
   createExtraActionButton,
   EXTRA_ACTION_BIND_ID,
+  EXTRA_ACTION_BIND_IDS,
   type ExtraActionButton,
   type ExtraActionButtonDeps,
 } from './extra_action_button';
@@ -12,6 +13,7 @@ export {
 export { extraActionTooltipHtml } from './extra_action_tooltip';
 export {
   createExtraActionState,
+  EXTRA_ACTION_METER_URGENT,
   EXTRA_ACTION_URGENT_SEC,
   type ExtraActionInput,
   type ExtraActionState,

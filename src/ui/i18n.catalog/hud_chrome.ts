@@ -340,6 +340,19 @@ export const hudChromeStrings = {
     tooltip: {
       rift_purify:
         'Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you.',
+      // rift_boss_kit/frost.ts passHeart: the chosen ally in range, else the nearest.
+      rift_heart_pass:
+        'Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.',
+      // rift_boss_kit/necro.ts boneClaw / boneWall / boneBurst.
+      rift_bone_claw:
+        "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+      rift_bone_wall:
+        "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+      rift_bone_burst:
+        'Shatter your own bones into the Gravecaller from up to {burstRange} yd, dealing {burstPct}% of his maximum health, and return to your living form at once.',
+      // rift_boss_kit/ember.ts dischargeHeat; the meter is the Forge Heat aura.
+      rift_heat_discharge:
+        'Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second.',
     },
   },
   // Durgan Riftsunder's forced duel (src/ui/hud/rift/rift_duel_view.ts): the frame both
@@ -347,6 +360,8 @@ export const hudChromeStrings = {
   // the challenge's own name (sim.rift.kit.name.duel).
   riftDuel: {
     countdown: 'Fight in {seconds}',
+    // The call that opens the fight, shown for a moment after the countdown.
+    fight: 'Fight!',
     timer: '{seconds} sec',
     winner: '{name} wins!',
     winnerYou: 'You win!',
@@ -2527,6 +2542,9 @@ export const hudChromeStrings = {
     // The encounter-granted Extra Action Button (src/ui/hud/extra_action/). Wordy
     // (M16): the five non-Latin fills land in the same change.
     extraAction: 'Extra Action Button',
+    // The second and third buttons of an encounter-granted bar (a skeleton form).
+    extraAction2: 'Extra Action Button 2',
+    extraAction3: 'Extra Action Button 3',
     // The friendly half of the `hud` catalog's existing `nameplates` row: that
     // key (V) hides every mob nameplate, this one (Ctrl+V) hides only the
     // friendly ones and leaves the enemies you are fighting alone.
@@ -5891,6 +5909,14 @@ export const hudChromeStrings = {
         'The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.',
       riftFuryMax:
         'The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.',
+      frozenHeart:
+        'A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.',
+      skeleton:
+        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst the Gravecaller to end it early.',
+      skeletonDivide:
+        'Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.',
+      boneWall: 'A wall of bone absorbs the damage you take.',
+      heat: 'Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second.',
     },
     // The Sunken Bastion's boss marks (src/ui/bastion_aura_effect.ts).
     // Wordy (M16): non-Latin fills in the overlays.

@@ -5,7 +5,10 @@
 // shape from the offline Sim and from the ClientWorld's mirror. This decides everything
 // the frame says: whether it shows at all, whether the viewer is IN the bout (the full
 // frame, themselves on the left) or watching it (the compact frame), both names, both
-// stamina fractions, and the one phase line (the countdown, the fight clock, the verdict).
+// stamina fractions, and the one phase line (the countdown, the call to fight, the fight
+// clock, the verdict). The frame is the ONLY clock a kit bout shows: the sim keeps the
+// generic duel banners silent for it (social/duel.ts markQuietDuel), so the two can never
+// disagree on screen.
 //
 // DOM-free and allocation-light: one state object is mutated in place per call. Names are
 // resolved by an injected lookup (the painter's host passes entityDisplayName over the
@@ -61,6 +64,8 @@ export function createRiftDuelState(): RiftDuelState {
 export const RIFT_DUEL_TITLE_KEY: TranslationKey = 'sim.rift.kit.name.duel';
 
 const WHOLE = { maximumFractionDigits: 0, useGrouping: false } as const;
+/** How long the frame shouts the start once the fight phase opens. */
+export const RIFT_DUEL_FIGHT_CALL_SEC = 1.2;
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 function findDuel(kit: RiftBossKitView | null): RiftKitDuelView | null {
@@ -108,7 +113,11 @@ export function riftDuelState(
     out.phaseText = t('hudChrome.riftDuel.countdown', { seconds });
   } else if (duel.phase === 'fight') {
     out.verdict = 'none';
-    out.phaseText = t('hudChrome.riftDuel.timer', { seconds });
+    // The opening beat calls the start (the countdown's payoff), then the fight clock.
+    out.phaseText =
+      duel.total - duel.remaining < RIFT_DUEL_FIGHT_CALL_SEC
+        ? t('hudChrome.riftDuel.fight')
+        : t('hudChrome.riftDuel.timer', { seconds });
   } else if (duel.winnerId === null) {
     out.verdict = 'draw';
     out.phaseText = t('hudChrome.riftDuel.draw');

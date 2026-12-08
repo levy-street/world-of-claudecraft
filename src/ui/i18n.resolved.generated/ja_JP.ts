@@ -994,11 +994,17 @@ export const ja_JP: EnTranslations = {
     "extraAction": {
       "label": "エクストラアクション",
       "tooltip": {
-        "rift_purify": "{seconds}秒間詠唱し、自身の深淵の腐敗を洗い流す。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ダメージを受けても遅れない。浄化する前に腐敗が切れると、破裂して死亡する。"
+        "rift_purify": "{seconds}秒間詠唱し、自身の深淵の腐敗を洗い流す。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ダメージを受けても遅れない。浄化する前に腐敗が切れると、破裂して死亡する。",
+        "rift_heart_pass": "凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。",
+        "rift_bone_claw": "{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。",
+        "rift_bone_wall": "{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。",
+        "rift_bone_burst": "自らの骨を最大{burstRange}ヤード先の墓を呼ぶ者へ砕き込み、その最大体力の{burstPct}%を与え、すぐに生身の姿に戻る。",
+        "rift_heat_discharge": "鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。"
       }
     },
     "riftDuel": {
       "countdown": "{seconds}秒後に開始",
+      "fight": "戦え！",
       "timer": "{seconds}秒",
       "winner": "{name}の勝利！",
       "winnerYou": "あなたの勝利！",
@@ -2535,6 +2541,8 @@ export const ja_JP: EnTranslations = {
       "discord": "Discord",
       "bgFlag": "戦場フラッグアクション",
       "extraAction": "エクストラアクションボタン",
+      "extraAction2": "エクストラアクションボタン2",
+      "extraAction3": "エクストラアクションボタン3",
       "friendlyNameplates": "友好ネームプレート切り替え",
       "sheathe": "武器を納刀/抜刀",
       "hideInterface": "インターフェースを隠す",
@@ -4721,7 +4729,12 @@ export const ja_JP: EnTranslations = {
         "tether": "稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。",
         "champion": "挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。",
         "riftFury": "リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。{every}秒ごとにさらに{per}%増加する。",
-        "riftFuryMax": "リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。これが最大の強さだ。"
+        "riftFuryMax": "リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。これが最大の強さだ。",
+        "frozenHeart": "凍てつく心臓が毎秒あなたを凍えさせる。エクストラアクションボタンで{range}ヤード以内の味方に渡せ（届いてから最初の{lock}秒は不可）。{hold}秒より長く持つと全員の上で砕ける。",
+        "skeleton": "{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂き、味方に壁を築くか、墓を呼ぶ者に炸裂を放って早めに終わらせよ。",
+        "skeletonDivide": "{seconds}秒間、部屋のあなたの側は骨になる：墓の影を傷つけられるのはあなたたちだけで、墓を呼ぶ者は傷つけられない。両側が入れ替わる前に影を爪で裂け。残った影はすべて彼を癒す。",
+        "boneWall": "骨の壁があなたの受けるダメージを吸収する。",
+        "heat": "鍛冶場の熱 {heat}/{max}：与えるダメージが{pct}%増加している。エクストラアクションボタンで放出せよ。熱が{max}になると毎秒最大体力の{burn}%の炎で自身を焼く。"
       },
       "bastion": {
         "brineColumn": "海水の柱に捕らわれ、{tick}秒ごとに{min}～{max}の自然ダメージを最大{seconds}秒間受ける。潮縛りの侍祭を妨害するかスタンさせれば抜け出せる。",
@@ -14659,7 +14672,26 @@ export const ja_JP: EnTranslations = {
           "purify": "浄化",
           "duel": "リフトサンダーの挑戦",
           "champion": "チャンピオンの憤怒",
-          "softEnrage": "リフトの憤怒"
+          "softEnrage": "リフトの憤怒",
+          "heart": "凍てつく心臓",
+          "heartShatter": "心臓の砕裂",
+          "heartPass": "心臓を渡す",
+          "rimeBreath": "霧氷の吐息",
+          "rimeNova": "霧氷の新星",
+          "echo": "凍てつく残響",
+          "ambush": "天井からの奇襲",
+          "ambushSplash": "毒のしぶき",
+          "threads": "絹の罠",
+          "pounce": "絹の跳びかかり",
+          "skeleton": "骸骨の呪い",
+          "boneClaw": "爪",
+          "boneWall": "骨の壁",
+          "boneBurst": "炸裂",
+          "divide": "墓の分断",
+          "divideSkeleton": "安らがぬ骨",
+          "heat": "鍛冶場の熱",
+          "discharge": "熱の放出",
+          "overheat": "過熱"
         },
         "yell": {
           "tideUndertow": "深淵がお前を故郷へ引き戻す！",
@@ -14668,14 +14700,22 @@ export const ja_JP: EnTranslations = {
           "arcaneMirror": "どちらが本物だ？",
           "arcaneReflect": "お前の魔法は我がものだ。",
           "bruteDuel": "そこの二人！我を楽しませるために戦え！",
-          "bruteChampion": "ハッ！見事な勇者だ。ならば来い！"
+          "bruteChampion": "ハッ！見事な勇者だ。ならば来い！",
+          "frostHeart": "我が心臓を運べ、その冷たさに耐えられるならな。",
+          "venomAmbush": "上を見よ、小さな羽虫ども。",
+          "venomThreads": "絹に気をつけよ。",
+          "necroSkeleton": "その退屈な肉を脱ぎ捨てよ。",
+          "necroDivide": "お前たちの半分はもう我がものだ。"
         },
         "log": {
           "corruptionMarked": "深淵の腐敗があなたに染み込む。破裂する前に浄化せよ！",
           "reflectWarning": "トラリスがヴォイドミラーを掲げた。詠唱を止めろ！",
           "duelDraw": "挑戦は引き分けに終わった。",
           "duelWon": "挑戦に勝利した！チャンピオンの憤怒があなたの内で燃え上がる。",
-          "softEnrage": "リフトが主に力を注ぐ。リフトの憤怒が高まっていく！"
+          "softEnrage": "リフトが主に力を注ぐ。リフトの憤怒が高まっていく！",
+          "heartCarried": "凍てつく心臓があなたの胸で脈打つ。砕ける前に次へ渡せ！",
+          "skeletonCursed": "肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。",
+          "shadesMend": "墓の影がオセンスに沈み込み、その骨を繕う。"
         }
       }
     },
@@ -26196,6 +26236,9 @@ export const ja_JP: EnTranslations = {
       },
       "rift_bonewalker": {
         "name": "蘇りし骨歩き"
+      },
+      "rift_grave_shade": {
+        "name": "墓の影"
       },
       "rift_frost_revenant": {
         "name": "氷縛の亡霊"

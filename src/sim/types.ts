@@ -8551,6 +8551,11 @@ export interface Entity extends ClientMirroredEntityFields {
   riftKitHold?: boolean;
   riftKitCopyOf?: number;
   riftKitDuel?: number;
+  // Phase 2 (same rules: server-local). riftKitShade marks an Ossenth Grave
+  // Shade with its boss entity id; riftKitForm marks a player in skeleton form
+  // ('curse' = the Skeletal Curse, 'divide' = a Grave Divide skeleton).
+  riftKitShade?: number;
+  riftKitForm?: 'curse' | 'divide';
   // Mechanic spacing: the minimum gap in seconds between two boss mechanic fires
   // on THIS spawn, so mechanics never land on top of each other
   // (mob/mechanic_spacing.ts), AND the switch that turns the instant AoEs into

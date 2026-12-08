@@ -5,10 +5,13 @@ and /dev rifts). The same eight templates also run the Buried Hoard vaults
 (`inst.vault`), where `hoard_boss.ts` owns them; this kit NEVER runs in a vault
 (`riftKitFor` returns null there), and a vault boss keeps its old name.
 
-Phase 1 bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`), Ixavor
+Bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`), Ixavor
 (`rift_boss_storm`, `storm.ts`), Krellun (`rift_boss_tide`, `tide.ts`), Durgan
-(`rift_boss_brute`, `brute.ts`; slot (b) reserved and empty). The other four keep
-the old template kit until phase 2.
+(`rift_boss_brute`, `brute.ts`; slot (b) reserved and empty), Kaelvyr
+(`rift_boss_frost`, `frost.ts`: Frozen Heart pass + Frozen Echoes), Zhyra
+(`rift_boss_venom`, `venom.ts`: Ceiling Ambush + Silken Snare), Ossenth
+(`rift_boss_necro`, `necro.ts`: Skeletal Curse bone bar + Grave Divide) and Mavrok
+(`rift_boss_ember`, `ember.ts`: personal Forge Heat; slot (b) empty on purpose).
 
 ## Map
 - `kit.ts`: the per-tick driver (`tickRiftBossKits`, called from `rift/runs.ts`
@@ -37,8 +40,15 @@ the old template kit until phase 2.
   `riftKitCopyOf`, `riftKitDuel`) are server-local: never on a snapshot or save.
 - Durgan's duel rides `social/duel.ts` (hostility, countdown, lethal clamp,
   aura cleanup); hits between duelists land on duel stamina in `hit_hook.ts`.
-- Krellun's Purify is the reusable EXTRA ACTION button (`src/sim/extra_action.ts`
-  + `extra_action_run.ts`): a new consumer adds an `EXTRA_ACTIONS` row and a
-  handler, nothing else.
+- The EXTRA ACTION buttons (`src/sim/extra_action.ts` + `extra_action_run.ts`)
+  are reusable: a new consumer adds an `EXTRA_ACTIONS` row (granting auras, slot
+  0 to 2, channel, cooldown, optional meter) and a handler, nothing else. A
+  channel rides a per-action cast id; cooldowns ride `p.cooldowns`.
+- Durgan's bout is a QUIET duel (`social/duel.ts markQuietDuel`): the kit frame
+  owns its countdown and verdict, the generic banners stay silent, and once one
+  stamina pool empties no further hit scores (no same-tick draw).
+- Entity flags `riftKitShade` (a Grave Shade, value = boss id) and
+  `riftKitForm` (a skeleton player) are server-local like the others; the hit
+  hook reads them before anything else.
 - Every English string here (bar names, yells, log lines) has a client matcher
   row (`src/ui/sim_i18n.ts`) in the same change (S3 guard).
