@@ -1,6 +1,6 @@
 // Captures of the schools of fish: in the water (lake and coast, each prized
-// catch), the hover tooltip, the minimap and zone map marks and a live cast.
-// Offline dev client, driven through window.__game.
+// catch), the hover tooltip, the minimap and zone map marks, a live cast and the
+// lure. Offline dev client, driven through window.__game.
 //   npx vite --port 5199
 //   GAME_URL=http://localhost:5199 SHOTS_DIR=tmp/fish GPU=1 node scripts/fishing_school_shots.mjs
 // GRAPHICS_PRESET picks the preset, ONLY a comma list of shot names, MOBILE=1 a
@@ -246,5 +246,33 @@ if (want('map')) {
   await run(`const h = window.__game.hud; (h.toggleMap ?? h.openMap).call(h);`);
   await sleep(4000);
   await shot('map');
+}
+if (want('lure')) {
+  await run(`
+    const g = window.__game, sim = g.sim;
+    sim.addItem('silverstream_fishing_rod', 1);
+    sim.addItem('sunglint_lure', 1);
+    sim.players.get(sim.playerId).gatheringProficiency.fishing = 160;
+    sim.players.get(sim.playerId).craftSkills.enchanting = 30;
+    g.hud.toggleBags?.();
+  `);
+  await sleep(1500);
+  const r = await run(`
+    const el = document.querySelector('#bags [data-focus-key^="bag:sunglint_lure"]');
+    if (!el) return null; const b = el.getBoundingClientRect();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  `);
+  if (r) await page.mouse.move(r.x, r.y);
+  await sleep(900);
+  await shot('lure-item');
+  await run(`
+    const g = window.__game;
+    g.sim.slotToolEffect('fishing', 'sunglint_lure');
+    g.hud.toggleBags?.(); g.hud.toggleProfessions?.();
+    await new Promise((r) => setTimeout(r, 1500));
+    for (const el of document.querySelectorAll('*')) if (el.closest('#professions-window, [id*=profession]') && el.scrollHeight > el.clientHeight + 40) el.scrollTop = el.scrollHeight;
+  `);
+  await sleep(1500);
+  await shot('lure-slotted');
 }
 await browser.close();

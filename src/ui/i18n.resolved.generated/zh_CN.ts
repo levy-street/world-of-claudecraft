@@ -6406,7 +6406,8 @@ export const zh_CN: EnTranslations = {
         "gatherersCache": "采集者储囊",
         "artisansEye": "匠人之眼",
         "quickeningCharm": "回春符",
-        "makersCharm": "匠人护符"
+        "makersCharm": "匠人护符",
+        "sunglintLure": "日辉鱼饵"
       },
       "toolEffectTooltip": {
         "kind": "工具符咒",
@@ -6414,11 +6415,15 @@ export const zh_CN: EnTranslations = {
           "gatherersCache": "充能期间每次采集产出+1。",
           "artisansEye": "充能期间将收获品级提升1个工具等级。",
           "quickeningCharm": "缩短其触发的资源节点重生计时。",
-          "makersCharm": "充能期间每次采集产出+2，在农具上为+1。"
+          "makersCharm": "充能期间每次采集产出+2，在农具上为+1。",
+          "sunglintLure": "有充能时，每条上钩的普通鱼有{chance}%的几率变为珍贵鱼，且不计入鱼群原有的珍贵鱼数量。"
         },
         "howToSlot": "在专业窗口中将其镶嵌到采矿、伐木、草药学或耕作工具上。镶嵌后即消耗。",
         "charges": "普通品质工具初始有{base}次充能（稀有度每升一级+{bonus}次）。",
         "landOnly": "无法镶嵌到鱼竿上。",
+        "lureKind": "钓鱼鱼饵",
+        "lureHowToSlot": "在专业窗口中装到鱼竿上。装上后消耗。",
+        "lureOnly": "仅限鱼竿。每条上钩的普通鱼都会消耗1次充能，无论是否成功。珍贵鱼、日辉锦鲤和杂物不消耗。",
         "openProfessions": "打开专业窗口，将其镶嵌到采集工具上。"
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const zh_CN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "采集者储囊"
+      },
+      "sunglint_lure": {
+        "name": "日辉鱼饵"
       },
       "artisans_eye": {
         "name": "匠人之眼"

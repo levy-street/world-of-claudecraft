@@ -5781,6 +5781,7 @@ export const ITEM_IMAGE_IDS = new Set<string>([
   // tool-effect charms (the acquisition craft; original painted inventory art)
   'artisans_eye',
   'gatherers_cache',
+  'sunglint_lure',
   // junk
   'bandit_bandana',
   'briny_idol',

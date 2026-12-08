@@ -6406,7 +6406,8 @@ export const vi_VN: EnTranslations = {
         "gatherersCache": "Kho Của Thợ Thu Thập",
         "artisansEye": "Mắt Nghệ Nhân",
         "quickeningCharm": "Bùa Hồi Nhanh",
-        "makersCharm": "Bùa của Thợ Chế Tác"
+        "makersCharm": "Bùa của Thợ Chế Tác",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Bùa Công Cụ",
@@ -6414,11 +6415,15 @@ export const vi_VN: EnTranslations = {
           "gatherersCache": "+1 sản lượng mỗi lần thu hoạch trong khi còn nạp.",
           "artisansEye": "Nâng bậc thu hoạch thêm 1 bậc công cụ trong khi còn nạp.",
           "quickeningCharm": "Rút ngắn thời gian hồi sinh của điểm tài nguyên mà nó kích hoạt.",
-          "makersCharm": "+2 sản lượng mỗi lần thu hoạch khi còn lượt, hoặc +1 trên dụng cụ trồng trọt."
+          "makersCharm": "+2 sản lượng mỗi lần thu hoạch khi còn lượt, hoặc +1 trên dụng cụ trồng trọt.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Gắn vào công cụ khai khoáng, đốn gỗ, thảo dược, hoặc nông nghiệp từ cửa sổ Nghề Nghiệp. Bị tiêu hao khi gắn.",
         "charges": "Bắt đầu với {base} lượt nạp trên một công cụ phổ thông (+{bonus} mỗi bậc hiếm).",
         "landOnly": "Không thể gắn vào cần câu.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Mở Nghề Nghiệp để gắn cái này vào một công cụ thu thập."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const vi_VN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Túi Trữ Của Thợ Thu Thập"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Con Mắt Nghệ Nhân"

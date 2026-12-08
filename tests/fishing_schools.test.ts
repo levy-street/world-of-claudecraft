@@ -24,6 +24,7 @@ import {
   schoolShareFor,
   schoolSkillRequired,
 } from '../src/sim/professions/fishing_schools';
+import { fishingLureChance } from '../src/sim/professions/lures';
 import { slotEffect, slotToolEffectRefused } from '../src/sim/professions/tools';
 import { Rng } from '../src/sim/rng';
 import { Sim } from '../src/sim/sim';
@@ -453,5 +454,97 @@ describe('the share', () => {
     } as unknown as SimContext);
     expect(a.sim.fishedOutSchools).toBe(NO_FISHED_OUT_SCHOOLS);
     expect(a.sim.fishingSchoolState.fishedBy.size).toBe(0);
+  });
+});
+
+describe('the lure', () => {
+  it('slots on a rod and nothing else, and a rod takes nothing else', () => {
+    expect(slotToolEffectRefused('fishing', 'sunglint_lure')).toBe(false);
+    for (const id of ['mining', 'logging', 'herbalism', 'farming'])
+      expect(slotToolEffectRefused(id, 'sunglint_lure'), id).toBe(true);
+    for (const id of ['gatherers_cache', 'artisans_eye', 'makers_charm'])
+      expect(slotToolEffectRefused('fishing', id), id).toBe(true);
+  });
+
+  const open = { kit: 'eastbrook_vale' as const, prizedItemId: 'raw_stillmere_salmon' };
+
+  // The live tuning, so a balance change does not have to touch these tests.
+  const lure = fishingLureChance({ toolEffectSlots: { fishing: slotEffect('sunglint_lure') } });
+
+  it('turns its chance of the regular fish into the prized one, and nothing else', () => {
+    expect(lure).toBeGreaterThan(0);
+    expect(lure).toBeLessThan(1);
+    const tally = (chance: number) => {
+      const N = 20_000;
+      const out = { prized: 0, lured: 0, plain: 0 };
+      for (let i = 0; i < N; i++) {
+        const c = schoolCatchFor(open, { regular: 20, prized: 5 }, (i + 0.5) / N, chance)!;
+        if (c.prized) out.prized++;
+        else if (c.lured) {
+          out.lured++;
+          expect(c.itemId).toBe('raw_stillmere_salmon');
+        } else out.plain++;
+      }
+      return out;
+    };
+    expect(tally(0)).toEqual({ prized: 4000, lured: 0, plain: 16000 });
+    const lured = Math.round(16000 * lure);
+    expect(tally(lure)).toEqual({ prized: 4000, lured, plain: 16000 - lured });
+  });
+
+  it('lands prized fish beyond the stock, still one fish a hook, paid by the regular share', () => {
+    const a = anglerAt('eastbrook_vale_lake_1');
+    a.meta.toolEffectSlots = { fishing: slotEffect('sunglint_lure') };
+    a.school.shares.set(feastOwnerKey(a.meta), { regular: 4, prized: 0 });
+    const [r] = results(catchOnce(a, 0)); // the low end of a fish: inside the lure's chance
+    expect(r).toMatchObject({ itemId: 'raw_mirror_trout' });
+    expect(a.sim.countItem('raw_mirror_trout')).toBe(1);
+    expect(schoolShareFor(a.school, a.meta)).toEqual({ regular: 3, prized: 0 });
+    expect(a.meta.toolEffectSlots.fishing?.durability).toBe(19);
+  });
+
+  it('cannot pass the stock without a lure', () => {
+    const a = anglerAt('eastbrook_vale_lake_1');
+    a.school.shares.set(feastOwnerKey(a.meta), { regular: 4, prized: 0 });
+    expect(results(catchOnce(a, 0))[0].itemId).toBe('raw_river_perch');
+  });
+
+  it('spends a charge on an unlucky regular fish, and none on a prized one', () => {
+    const a = anglerAt('eastbrook_vale_lake_1');
+    a.meta.toolEffectSlots = { fishing: slotEffect('sunglint_lure') };
+    expect(results(catchOnce(a, 0))[0].itemId).toBe('raw_mirror_trout');
+    expect(schoolShareFor(a.school, a.meta)).toEqual({ regular: 20, prized: 4 });
+    expect(a.meta.toolEffectSlots.fishing?.durability).toBe(20);
+    const b = anglerAt('eastbrook_vale_lake_1');
+    b.meta.toolEffectSlots = { fishing: slotEffect('sunglint_lure') };
+    b.school.shares.set(feastOwnerKey(b.meta), { regular: 1, prized: 0 });
+    // One fish left: the top of the fish slice is the far end of it.
+    const table = FISHING_TABLES_BY_BAND[0].eastbrook_vale;
+    const total = table.reduce((sum, e) => sum + e.weight, 0);
+    let u = -1;
+    let at = 0;
+    for (const e of table) {
+      if (e.itemId === 'raw_mirror_trout') u = (at + e.weight * 0.999) / total;
+      at += e.weight;
+    }
+    expect(results(catchOnce(b, u))[0].itemId).toBe('raw_river_perch');
+    expect(b.meta.toolEffectSlots.fishing?.durability).toBe(19);
+  });
+
+  it('spends no charge on a koi', () => {
+    const a = anglerAt('eastbrook_vale_lake_1');
+    a.meta.toolEffectSlots = { fishing: slotEffect('sunglint_lure') };
+    expect(results(catchOnce(a, 0.895))[0].itemId).toBe(FISHING_RARE_ID);
+    expect(a.meta.toolEffectSlots.fishing?.durability).toBe(20);
+  });
+
+  it('announces the last charge', () => {
+    const a = anglerAt('eastbrook_vale_lake_1');
+    a.meta.toolEffectSlots = { fishing: { ...slotEffect('sunglint_lure'), durability: 1 } };
+    a.school.shares.set(feastOwnerKey(a.meta), { regular: 4, prized: 0 });
+    expect(results(catchOnce(a, 0))[0].effectDepleted).toBe(true);
+    const after = results(catchOnce(a, 0))[0];
+    expect(after.itemId).toBe('raw_river_perch');
+    expect(after.effectDepleted).toBeUndefined();
   });
 });

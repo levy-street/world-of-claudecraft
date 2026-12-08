@@ -6406,7 +6406,8 @@ export const tr_TR: EnTranslations = {
         "gatherersCache": "Toplayıcının Zulası",
         "artisansEye": "Ustanın Gözü",
         "quickeningCharm": "Yaylanma Tılsımı",
-        "makersCharm": "Ustanın Tılsımı"
+        "makersCharm": "Ustanın Tılsımı",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Alet tılsımı",
@@ -6414,11 +6415,15 @@ export const tr_TR: EnTranslations = {
           "gatherersCache": "Şarjlıyken hasat başına +1 verim.",
           "artisansEye": "Şarjlıyken hasat derecesini 1 alet kademesi yükseltir.",
           "quickeningCharm": "Tetiklediği düğüm yeniden oluşma süresini kısaltır.",
-          "makersCharm": "Yüklüyken hasat başına +2 verim veya çiftçilik aletinde +1."
+          "makersCharm": "Yüklüyken hasat başına +2 verim veya çiftçilik aletinde +1.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Meslekler penceresinden bir madencilik, ağaç kesme, bitkicilik ya da çiftçilik aletine yuvala. Yuvalandığında tüketilir.",
         "charges": "Sıradan bir alette {base} şarjla başlar (her nadirlik kademesinde +{bonus}).",
         "landOnly": "Olta kamışlarına yuvalanmaz.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Bunu bir toplama aletine yuvalamak için Meslekler'i aç."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const tr_TR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Toplayıcının Zulası"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Zanaatkârın Gözü"

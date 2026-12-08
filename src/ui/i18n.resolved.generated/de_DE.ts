@@ -6406,7 +6406,8 @@ export const de_DE: EnTranslations = {
         "gatherersCache": "Vorrat des Sammlers",
         "artisansEye": "Auge des Handwerkers",
         "quickeningCharm": "Federkraft-Talisman",
-        "makersCharm": "Talisman des Handwerkers"
+        "makersCharm": "Talisman des Handwerkers",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Werkzeug-Talisman",
@@ -6414,11 +6415,15 @@ export const de_DE: EnTranslations = {
           "gatherersCache": "+1 Ertrag pro Ernte, solange aufgeladen.",
           "artisansEye": "Erhöht die Erntegüte um eine Werkzeugstufe, solange aufgeladen.",
           "quickeningCharm": "Verkürzt die Zeit, bis der ausgelöste Knoten nachwächst.",
-          "makersCharm": "+2 Ertrag pro Ernte bei Ladung oder +1 an einem Landwirtschaftswerkzeug."
+          "makersCharm": "+2 Ertrag pro Ernte bei Ladung oder +1 an einem Landwirtschaftswerkzeug.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Auf ein Bergbau-, Holzfäller-, Kräuterkunde- oder Landwirtschafts-Werkzeug im Berufe-Fenster einsetzen. Wird beim Einsetzen verbraucht.",
         "charges": "Startet mit {base} Ladungen auf einem gewöhnlichen Werkzeug (+{bonus} pro Seltenheitsstufe).",
         "landOnly": "Lässt sich nicht auf Angelruten einsetzen.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Öffne die Berufe, um dies auf ein Sammelwerkzeug einzusetzen."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const de_DE: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Hort des Sammlers"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Auge des Handwerkers"

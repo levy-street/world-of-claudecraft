@@ -57,6 +57,7 @@ import {
 } from './fishing_schools';
 import { rodTierRequiredForZone } from './fishing_zones';
 import { queueGatheringGrant } from './gathering';
+import { fishingLureChance, spendFishingLure } from './lures';
 import {
   bestOwnedGatherToolTier,
   canGatherTier,
@@ -736,7 +737,7 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
   let landed: ReturnType<typeof schoolCatchFor> = null;
   if (school && caught !== null && isSchoolFish(caught)) {
     const frac = fishSliceFraction(table, u * total);
-    landed = schoolCatchFor(school, schoolShareFor(school, meta), frac);
+    landed = schoolCatchFor(school, schoolShareFor(school, meta), frac, fishingLureChance(meta));
     caught = landed?.itemId ?? null;
   }
   if (caught === null) {
@@ -786,7 +787,11 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     callerLogs: true,
     materialSources: gatheredMaterialSources(meta, 1),
   });
-  if (school && landed) spendSchoolShare(ctx.fishingSchools, school, meta, landed.prized);
+  let lureSpent = false;
+  if (school && landed) {
+    spendSchoolShare(ctx.fishingSchools, school, meta, landed.prized);
+    if (!landed.prized) lureSpent = spendFishingLure(meta);
+  }
   // Catch feedback event (Professions 2.0): personal (pid = the
   // angler), text-free on purpose (the gatherResult idiom): the client logs
   // its own localized reel-in line colored by the caught item's quality.
@@ -800,6 +805,7 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     quality: ITEMS[caught]?.quality ?? 'common',
     zoneId,
     band,
+    ...(lureSpent ? { effectDepleted: true as const } : {}),
   });
   // Book of Deeds: a real fish (never weeds or boots) from this zone's
   // waters feeds the per-zone first-cast mark.

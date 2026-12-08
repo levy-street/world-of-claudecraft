@@ -10,6 +10,7 @@
 
 export const pending: Record<string, readonly string[]> = {
   "es": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -26,9 +27,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "es_ES": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -45,9 +52,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "fr_FR": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -64,9 +77,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "fr_CA": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -83,10 +102,16 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "en_CA": [],
   "it_IT": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -103,9 +128,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "de_DE": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -122,13 +153,19 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
   "pt_BR": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -145,10 +182,16 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "ru_RU": [],
   "cs_CZ": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -165,9 +208,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "nl_NL": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -184,9 +233,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "pl_PL": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -203,9 +258,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "id_ID": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -222,9 +283,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "tr_TR": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -241,9 +308,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "sv_SE": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -260,9 +333,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "vi_VN": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -279,9 +358,15 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ],
   "da_DK": [
+    "entities.items.sunglint_lure.name",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -298,6 +383,11 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.professions.toolEffectName.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.bonus.sunglintLure",
+    "hudChrome.professions.toolEffectTooltip.lureHowToSlot",
+    "hudChrome.professions.toolEffectTooltip.lureKind",
+    "hudChrome.professions.toolEffectTooltip.lureOnly"
   ]
 };

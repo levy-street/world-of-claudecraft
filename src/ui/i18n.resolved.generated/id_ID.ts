@@ -6406,7 +6406,8 @@ export const id_ID: EnTranslations = {
         "gatherersCache": "Simpanan Pengumpul",
         "artisansEye": "Mata Perajin",
         "quickeningCharm": "Jimat Pegas Balik",
-        "makersCharm": "Jimat Pembuat"
+        "makersCharm": "Jimat Pembuat",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Jimat Alat",
@@ -6414,11 +6415,15 @@ export const id_ID: EnTranslations = {
           "gatherersCache": "+1 hasil per panen selama masih memiliki muatan.",
           "artisansEye": "Meningkatkan mutu panen sebesar 1 tingkat alat selama masih memiliki muatan.",
           "quickeningCharm": "Mempersingkat penghitung waktu munculnya kembali simpul yang dipicunya.",
-          "makersCharm": "+2 hasil per panen saat terisi, atau +1 pada alat tani."
+          "makersCharm": "+2 hasil per panen saat terisi, atau +1 pada alat tani.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Pasangkan pada alat Penambangan, Penebangan, Herbalisme, atau Pertanian dari jendela Profesi. Habis terpakai saat dipasang.",
         "charges": "Dimulai dengan {base} muatan pada alat umum (+{bonus} per anak tangga kelangkaan).",
         "landOnly": "Tidak dapat dipasang pada joran pancing.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Buka Profesi untuk memasangnya pada alat pengumpulan."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const id_ID: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Simpanan Sang Pengumpul"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Mata Sang Perajin"

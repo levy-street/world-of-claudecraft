@@ -6406,7 +6406,8 @@ export const da_DK: EnTranslations = {
         "gatherersCache": "Indsamlerens Depot",
         "artisansEye": "Håndværkerens Øje",
         "quickeningCharm": "Fjedrende Amulet",
-        "makersCharm": "Magerens charme"
+        "makersCharm": "Magerens charme",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Værktøjsamulet",
@@ -6414,11 +6415,15 @@ export const da_DK: EnTranslations = {
           "gatherersCache": "+1 udbytte pr. høst, mens den er opladet.",
           "artisansEye": "Hæver høstkvaliteten med 1 værktøjsniveau, mens den er opladet.",
           "quickeningCharm": "Forkorter genskabelsestiden for den ressourcekilde, effekten udløses på.",
-          "makersCharm": "+2 udbytte pr. høst når den er ladet, eller +1 på et landbrugsredskab."
+          "makersCharm": "+2 udbytte pr. høst når den er ladet, eller +1 på et landbrugsredskab.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Sæt den i et minedrifts-, skovhugst-, urtekundskabs- eller landbrugsværktøj fra Erhverv-vinduet. Forbruges, når den sættes i.",
         "charges": "Starter med {base} ladninger på et almindeligt værktøj (+{bonus} pr. sjældenhedstrin).",
         "landOnly": "Kan ikke sættes i fiskestænger.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Åbn Erhverv for at sætte denne i et indsamlingsværktøj."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const da_DK: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Indsamlerens Gemme"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Håndværkerens Øje"

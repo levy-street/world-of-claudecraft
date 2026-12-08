@@ -6406,7 +6406,8 @@ export const en_CA: EnTranslations = {
         "gatherersCache": "Gatherer's Cache",
         "artisansEye": "Artisan's Eye",
         "quickeningCharm": "Springback Charm",
-        "makersCharm": "Maker's Charm"
+        "makersCharm": "Maker's Charm",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Tool charm",
@@ -6414,11 +6415,15 @@ export const en_CA: EnTranslations = {
           "gatherersCache": "+1 yield per harvest while charged.",
           "artisansEye": "Raises the harvest grade by 1 tool tier while charged.",
           "quickeningCharm": "Shortens the node respawn timer it triggers.",
-          "makersCharm": "+2 yield per harvest while charged, or +1 on a farming tool."
+          "makersCharm": "+2 yield per harvest while charged, or +1 on a farming tool.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Slot onto a mining, logging, herbalism, or farming tool from the Professions window. Consumed when slotted.",
         "charges": "Starts with {base} charges on a common tool (+{bonus} per rarity rung).",
         "landOnly": "Does not slot on fishing rods.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Open Professions to slot this onto a gathering tool."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const en_CA: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Gatherer's Cache"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Artisan's Eye"

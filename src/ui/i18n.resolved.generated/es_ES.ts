@@ -6406,7 +6406,8 @@ export const es_ES: EnTranslations = {
         "gatherersCache": "Alijo del Recolector",
         "artisansEye": "Ojo del Artesano",
         "quickeningCharm": "Amuleto de Rebrote",
-        "makersCharm": "Amuleto del artesano"
+        "makersCharm": "Amuleto del artesano",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Amuleto de herramienta",
@@ -6414,11 +6415,15 @@ export const es_ES: EnTranslations = {
           "gatherersCache": "+1 de rendimiento por recolección mientras está cargado.",
           "artisansEye": "Aumenta la calidad de recolección en 1 nivel de herramienta mientras está cargado.",
           "quickeningCharm": "Acorta el tiempo de reaparición del nodo que provoca.",
-          "makersCharm": "+2 de producción por cosecha mientras esté cargado, o +1 con una herramienta de agricultura."
+          "makersCharm": "+2 de producción por cosecha mientras esté cargado, o +1 con una herramienta de agricultura.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Colócalo en una herramienta de minería, tala, herboristería o agricultura desde la ventana de Profesiones. Se consume al colocarlo.",
         "charges": "Empieza con {base} cargas en una herramienta común (+{bonus} por nivel de rareza).",
         "landOnly": "No se coloca en cañas de pescar.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Abre Profesiones para colocar esto en una herramienta de recolección."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const es_ES: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Alijo del Recolector"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Ojo del Artesano"

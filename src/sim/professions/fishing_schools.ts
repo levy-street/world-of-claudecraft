@@ -314,8 +314,10 @@ export function schoolShareFor(school: FishingSchool, owner: LedgerOwner): Schoo
 
 export interface SchoolCatch {
   itemId: string;
-  /** Spends the angler's prized share rather than a regular one. */
+  /** Spends the angler's prized share; a lured catch spends a regular one. */
   prized: boolean;
+  /** A regular catch the lure turned into the prized fish. */
+  lured: boolean;
 }
 
 /** Which fish a landed line brings up. `frac` is where in the catch table's fish
@@ -325,13 +327,18 @@ export function schoolCatchFor(
   school: Pick<FishingSchool, 'kit' | 'prizedItemId'>,
   share: SchoolShare,
   frac: number,
+  lureChance = 0,
 ): SchoolCatch | null {
   const left = share.regular + share.prized;
   if (left <= 0) return null;
   const n = Math.min(left - 1, Math.max(0, Math.floor(frac * left)));
-  if (n < share.prized) return { itemId: school.prizedItemId, prized: true };
+  if (n < share.prized) return { itemId: school.prizedItemId, prized: true, lured: false };
+  // Where the draw fell INSIDE the chosen fish is a fresh uniform, so the lure
+  // rolls on it without a second draw.
+  if (frac * left - n < lureChance)
+    return { itemId: school.prizedItemId, prized: false, lured: true };
   const regular = schoolRegularFish(school.kit, school.prizedItemId);
-  return { itemId: regular[(n - share.prized) % regular.length], prized: false };
+  return { itemId: regular[(n - share.prized) % regular.length], prized: false, lured: false };
 }
 
 /** Take one fish out of the angler's share. */

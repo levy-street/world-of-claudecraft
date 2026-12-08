@@ -6406,7 +6406,8 @@ export const nl_NL: EnTranslations = {
         "gatherersCache": "Verzamelaarsvoorraad",
         "artisansEye": "Ambachtsoog",
         "quickeningCharm": "Veerkrachtamulet",
-        "makersCharm": "Amulett van de Maker"
+        "makersCharm": "Amulett van de Maker",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Gereedschapsbedel",
@@ -6414,11 +6415,15 @@ export const nl_NL: EnTranslations = {
           "gatherersCache": "+1 opbrengst per oogst zolang het geladen is.",
           "artisansEye": "Verhoogt de oogstgraad met 1 gereedschapsrang zolang het geladen is.",
           "quickeningCharm": "Verkort de hergroeitijd van het grondstoffenpunt dat het activeert.",
-          "makersCharm": "+2 opbrengst per oogst zolang opgeladen, of +1 met een landbouwwerktuig."
+          "makersCharm": "+2 opbrengst per oogst zolang opgeladen, of +1 met een landbouwwerktuig.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Plaats op een mijnbouw-, houtkap-, kruidenkunde- of landbouwgereedschap vanuit het venster Beroepen. Wordt verbruikt bij plaatsing.",
         "charges": "Begint met {base} ladingen op een gewoon gereedschap (+{bonus} per zeldzaamheidsrang).",
         "landOnly": "Kan niet op hengels worden geplaatst.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Open Beroepen om dit op een verzamelgereedschap te plaatsen."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const nl_NL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Buidel van de Verzamelaar"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Oog van de Ambachtsman"

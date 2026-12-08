@@ -6406,7 +6406,8 @@ export const ja_JP: EnTranslations = {
         "gatherersCache": "採集者の貯蔵袋",
         "artisansEye": "職人の眼",
         "quickeningCharm": "早戻りの護符",
-        "makersCharm": "匠のお守り"
+        "makersCharm": "匠のお守り",
+        "sunglintLure": "日映えのルアー"
       },
       "toolEffectTooltip": {
         "kind": "道具用の護符",
@@ -6414,11 +6415,15 @@ export const ja_JP: EnTranslations = {
           "gatherersCache": "充填中は採集ごとに産出+1。",
           "artisansEye": "充填中は収穫の品質がツール1段階ぶん上がる。",
           "quickeningCharm": "発動した資源ノードの再生タイマーを短縮する。",
-          "makersCharm": "充填中は採集ごとに産出+2、農具では+1。"
+          "makersCharm": "充填中は採集ごとに産出+2、農具では+1。",
+          "sunglintLure": "チャージがある間、かかった普通の魚は{chance}%の確率で珍魚になります。群れにいる珍魚の数には含まれません。"
         },
         "howToSlot": "専門技能ウィンドウから採掘・伐採・薬草学・農耕のツールに装着する。装着すると消費される。",
         "charges": "コモン品質のツールでは{base}回の充填から始まる（レア度が1段階上がるごとに+{bonus}回）。",
         "landOnly": "釣り竿には装着できない。",
+        "lureKind": "釣り用ルアー",
+        "lureHowToSlot": "専門技能ウィンドウで釣り竿に取り付けます。取り付けると消費されます。",
+        "lureOnly": "釣り竿専用。普通の魚がかかるたび、成否にかかわらずチャージを1消費します。珍魚、日映えの錦鯉、がらくたでは消費しません。",
         "openProfessions": "専門技能ウィンドウを開き、採集ツールに装着しよう。"
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const ja_JP: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者の貯蔵袋"
+      },
+      "sunglint_lure": {
+        "name": "日映えのルアー"
       },
       "artisans_eye": {
         "name": "職人の眼"

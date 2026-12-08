@@ -6406,7 +6406,8 @@ export const pt_BR: EnTranslations = {
         "gatherersCache": "Estoque do Coletor",
         "artisansEye": "Olho do Artesão",
         "quickeningCharm": "Amuleto do Rebrote",
-        "makersCharm": "Amuleto do Artesão"
+        "makersCharm": "Amuleto do Artesão",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Amuleto de ferramenta",
@@ -6414,11 +6415,15 @@ export const pt_BR: EnTranslations = {
           "gatherersCache": "+1 de rendimento por coleta enquanto estiver carregado.",
           "artisansEye": "Aumenta o grau da coleta em 1 nível de ferramenta enquanto estiver carregado.",
           "quickeningCharm": "Encurta o temporizador de regeneração do nó que ele ativa.",
-          "makersCharm": "+2 de rendimento por coleta enquanto carregado, ou +1 numa ferramenta de agricultura."
+          "makersCharm": "+2 de rendimento por coleta enquanto carregado, ou +1 numa ferramenta de agricultura.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Encaixe em uma ferramenta de mineração, lenharia, herborismo ou agricultura pela janela de Profissões. Consumido ao ser encaixado.",
         "charges": "Começa com {base} cargas em uma ferramenta comum (+{bonus} por degrau de raridade).",
         "landOnly": "Não se encaixa em varas de pesca.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Abra Profissões para encaixar isto em uma ferramenta de coleta."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const pt_BR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Alforje do Coletor"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Olhar do Artesão"

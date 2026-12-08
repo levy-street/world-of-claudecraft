@@ -8764,6 +8764,7 @@ export const hudChromeStrings = {
       artisansEye: "Artisan's Eye",
       quickeningCharm: 'Springback Charm',
       makersCharm: "Maker's Charm",
+      sunglintLure: 'Sunglint Lure',
     },
     // Tool-effect charm tooltip copy (src/ui/tool_effect_tooltip.ts): what each
     // charm does, how to slot it, and the charge ladder. Shared by item tooltips
@@ -8785,11 +8786,17 @@ export const hudChromeStrings = {
         // at +1 (FARM_EFFECT_BONUS_PICK_CAP, masterwrought DECISION C);
         // mining, logging and herbalism pay the catalog's full 2.
         makersCharm: '+2 yield per harvest while charged, or +1 on a farming tool.',
+        sunglintLure:
+          'While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds.',
       },
       howToSlot:
         'Slot onto a mining, logging, herbalism, or farming tool from the Professions window. Consumed when slotted.',
       charges: 'Starts with {base} charges on a common tool (+{bonus} per rarity rung).',
       landOnly: 'Does not slot on fishing rods.',
+      lureKind: 'Fishing lure',
+      lureHowToSlot: 'Slot onto a fishing rod from the Professions window. Consumed when slotted.',
+      lureOnly:
+        'Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.',
       openProfessions: 'Open Professions to slot this onto a gathering tool.',
     },
     // Mobile-station tool tooltip copy (src/ui/hud/professions/mobile_station_tooltip.ts):

@@ -6406,7 +6406,8 @@ export const pl_PL: EnTranslations = {
         "gatherersCache": "Skrytka Zbieracza",
         "artisansEye": "Oko Rzemieślnika",
         "quickeningCharm": "Talizman Sprężystości",
-        "makersCharm": "Urok wytwórcy"
+        "makersCharm": "Urok wytwórcy",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Talizman narzędzia",
@@ -6414,11 +6415,15 @@ export const pl_PL: EnTranslations = {
           "gatherersCache": "+1 do uzysku za zbiór, gdy naładowane.",
           "artisansEye": "Podnosi gatunek zbioru o 1 poziom narzędzia, gdy naładowane.",
           "quickeningCharm": "Skraca czas odnowienia węzła, który uruchamia.",
-          "makersCharm": "+2 plony przy każdym zbiorze po naładowaniu albo +1 dla narzędzia do uprawy."
+          "makersCharm": "+2 plony przy każdym zbiorze po naładowaniu albo +1 dla narzędzia do uprawy.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Osadź na narzędziu górniczym, drwalskim, zielarskim lub rolniczym w oknie Profesji. Zużywa się przy osadzeniu.",
         "charges": "Zaczyna z {base} ładunkami na pospolitym narzędziu (+{bonus} za każdy stopień rzadkości).",
         "landOnly": "Nie osadza się na wędkach.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Otwórz Profesje, aby osadzić to na narzędziu zbierackim."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const pl_PL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Skrytka Zbieracza"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Oko Rzemieślnika"

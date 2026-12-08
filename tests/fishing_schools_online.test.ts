@@ -173,6 +173,19 @@ describe('shoals and schools online', () => {
     expect(w.b.p.castingAbility).toBe(FISHING_CAST_ID);
   }, 60_000);
 
+  it('rolls the lure on the server: the prized fish, beyond the stock, one charge', () => {
+    const w = setup();
+    w.a.meta.toolEffectSlots = { fishing: slotEffect('sunglint_lure') };
+    w.school.shares.set(feastOwnerKey(w.a.meta), { regular: 3, prized: 0 });
+    const events = fish(w, w.a, 0);
+    expect(events.find((e) => e.type === 'fishingResult')).toMatchObject({
+      itemId: 'raw_mirror_trout',
+    });
+    expect(left(w.school, w.a)).toEqual({ regular: 2, prized: 0 });
+    sync(w);
+    expect(w.a.client.toolEffectSlots.find((s) => s.professionId === 'fishing')?.charges).toBe(19);
+  }, 60_000);
+
   it('refuses a high pool to a novice, by the server, whatever the client asks', () => {
     const w = setup();
     w.server.sim.fishingSchoolState.schools.clear();

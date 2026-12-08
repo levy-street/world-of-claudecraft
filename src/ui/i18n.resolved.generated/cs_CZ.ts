@@ -6406,7 +6406,8 @@ export const cs_CZ: EnTranslations = {
         "gatherersCache": "Sběračova skrýš",
         "artisansEye": "Řemeslníkovo oko",
         "quickeningCharm": "Odpružení",
-        "makersCharm": "Kouzlo výrobce"
+        "makersCharm": "Kouzlo výrobce",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Amulet nástroje",
@@ -6414,11 +6415,15 @@ export const cs_CZ: EnTranslations = {
           "gatherersCache": "+1 výnos za sklizeň, dokud je nabito.",
           "artisansEye": "Dokud je nabito, zvyšuje jakost sklizně o 1 stupeň nástroje.",
           "quickeningCharm": "Zkracuje časovač obnovy naleziště, který spustí.",
-          "makersCharm": "+2 výnos za sklizeň při nabití, nebo +1 u farmářského nástroje."
+          "makersCharm": "+2 výnos za sklizeň při nabití, nebo +1 u farmářského nástroje.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Vlož do hornického, dřevorubeckého, bylinkářského nebo zemědělského nástroje z okna Profese. Při vložení se spotřebuje.",
         "charges": "Na běžném nástroji začíná s {base} nabitími (+{bonus} za každý stupeň vzácnosti).",
         "landOnly": "Nelze vložit do rybářských prutů.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Otevři Profese a vlož ho do sběračského nástroje."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const cs_CZ: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Sběračova skrýš"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Řemeslníkovo oko"

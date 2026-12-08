@@ -191,6 +191,7 @@ describe('toolEffectStandaloneTooltip: professions window card', () => {
       gatherers_cache: 'rare',
       artisans_eye: 'rare',
       makers_charm: 'epic',
+      sunglint_lure: 'rare',
     };
     const charms = Object.values(ITEMS).filter((def) => def.use?.type === 'toolEffect');
     expect(charms.map((def) => def.id).sort()).toEqual(Object.keys(expected).sort());
@@ -223,10 +224,11 @@ describe('toolEffectStandaloneTooltip: professions window card', () => {
       // test green while the copy lied.
       makers_charm: `+${TOOL_EFFECTS.makers_charm.bonus} yield per harvest while charged, or +${FARM_EFFECT_BONUS_PICK_CAP} on a farming tool.`,
     };
+    expectedBonusSnippet.sunglint_lure = `a ${TOOL_EFFECTS.sunglint_lure.bonus * 100}% chance to be the prized fish`;
     for (const id of Object.keys(TOOL_EFFECTS)) {
       const html = toolEffectStandaloneTooltip(id);
       expect(html.length, id).toBeGreaterThan(0);
-      expect(html, id).toContain('Tool charm');
+      expect(html, id).toContain(id === 'sunglint_lure' ? 'Fishing lure' : 'Tool charm');
       expect(html, id).toContain(expectedBonusSnippet[id]);
     }
   });

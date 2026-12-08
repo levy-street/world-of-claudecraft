@@ -6406,7 +6406,8 @@ export const ko_KR: EnTranslations = {
         "gatherersCache": "채집가의 주머니",
         "artisansEye": "장인의 눈",
         "quickeningCharm": "회복의 부적",
-        "makersCharm": "장인의 부적"
+        "makersCharm": "장인의 부적",
+        "sunglintLure": "햇빛 미끼"
       },
       "toolEffectTooltip": {
         "kind": "도구 부적",
@@ -6414,11 +6415,15 @@ export const ko_KR: EnTranslations = {
           "gatherersCache": "충전된 동안 채집당 획득량 +1.",
           "artisansEye": "충전된 동안 수확 등급이 도구 1단계만큼 올라갑니다.",
           "quickeningCharm": "발동한 자원 채집지의 재생성 시간을 단축합니다.",
-          "makersCharm": "충전된 동안 채집당 획득량 +2, 농기구에서는 +1."
+          "makersCharm": "충전된 동안 채집당 획득량 +2, 농기구에서는 +1.",
+          "sunglintLure": "충전이 남아 있으면 걸린 일반 물고기가 {chance}% 확률로 진귀한 물고기가 됩니다. 떼에 있는 진귀한 물고기 수에는 포함되지 않습니다."
         },
         "howToSlot": "전문 기술 창에서 채광, 벌목, 약초학, 농사 도구에 장착합니다. 장착 시 소모됩니다.",
         "charges": "일반 등급 도구에서는 {base}회 충전으로 시작합니다(희귀도 한 단계마다 +{bonus}회).",
         "landOnly": "낚싯대에는 장착할 수 없습니다.",
+        "lureKind": "낚시 미끼",
+        "lureHowToSlot": "전문 기술 창에서 낚싯대에 장착합니다. 장착하면 소모됩니다.",
+        "lureOnly": "낚싯대 전용. 일반 물고기가 걸릴 때마다 성공 여부와 관계없이 충전을 1회 소모합니다. 진귀한 물고기, 햇빛 비단잉어, 잡동사니는 소모하지 않습니다.",
         "openProfessions": "전문 기술 창을 열어 채집 도구에 장착하세요."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const ko_KR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "채집가의 주머니"
+      },
+      "sunglint_lure": {
+        "name": "햇빛 미끼"
       },
       "artisans_eye": {
         "name": "장인의 눈"

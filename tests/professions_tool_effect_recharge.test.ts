@@ -600,10 +600,12 @@ describe('the R39 economics inequality: a fresh mint always out-costs a generic 
 
   it('pins the shipped constants so a one-sided retune cannot drift silently', () => {
     for (const recipe of TOOL_EFFECT_RECIPES) {
+      // The lure asks the same arcane bill plus two Sunglint Koi (75 each).
+      const koi = recipe.id === 'recipe_sunglint_lure' ? 150 : 0;
       // 1 shard (55) + 14 essence (18) + 10 dust (6) = 367 copper listed,
       // 1 + 11 + 8 = 301 for a specialized enchanter.
-      expect(mintValue(recipe, {})).toBe(367);
-      expect(mintValue(recipe, { enchanting: 125 })).toBe(301);
+      expect(mintValue(recipe, {})).toBe(367 + koi);
+      expect(mintValue(recipe, { enchanting: 125 })).toBe(301 + koi / 2);
       // The scarce-material cap: a charm asks for at most ONE shard (one
       // epic disenchant), never the five-shard bill the original mint
       // carried, which priced a charm far above what its recharges cost.

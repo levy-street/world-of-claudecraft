@@ -6406,7 +6406,8 @@ export const sv_SE: EnTranslations = {
         "gatherersCache": "Samlarens gömma",
         "artisansEye": "Hantverkarens öga",
         "quickeningCharm": "Spänstamulett",
-        "makersCharm": "Tillverkarens charm"
+        "makersCharm": "Tillverkarens charm",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Verktygsamulett",
@@ -6414,11 +6415,15 @@ export const sv_SE: EnTranslations = {
           "gatherersCache": "+1 utbyte per skörd medan den är laddad.",
           "artisansEye": "Höjer skördegraden med en verktygsnivå medan den är laddad.",
           "quickeningCharm": "Förkortar återspawningstiden för noden den utlöses på.",
-          "makersCharm": "+2 utbyte per skörd när den är laddad, eller +1 på ett odlingsverktyg."
+          "makersCharm": "+2 utbyte per skörd när den är laddad, eller +1 på ett odlingsverktyg.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Montera på ett gruv-, skogsavverknings-, örtinsamlings- eller jordbruksverktyg från Yrkesfönstret. Förbrukas när den monteras.",
         "charges": "Börjar med {base} laddningar på ett vanligt verktyg (+{bonus} per sällsynthetssteg).",
         "landOnly": "Kan inte monteras på fiskespön.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Öppna Yrken för att montera detta på ett insamlingsverktyg."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const sv_SE: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Samlarens gömma"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Hantverkarens öga"

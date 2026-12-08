@@ -10036,8 +10036,16 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.fishSchool.skill': '需要釣魚{skill}',
   'hudChrome.gathering.fishSchool.empty': '你已釣完這裡的所有魚',
   'hudChrome.gathering.wieldUnmet.fishing': '你需要釣魚{skill}才能在此垂釣。',
+  'hudChrome.professions.toolEffectName.sunglintLure': '日輝魚餌',
+  'hudChrome.professions.toolEffectTooltip.bonus.sunglintLure':
+    '有充能時，每條上鉤的普通魚有{chance}%的機率變為珍貴魚，且不計入魚群原有的珍貴魚數量。',
+  'hudChrome.professions.toolEffectTooltip.lureKind': '釣魚魚餌',
+  'hudChrome.professions.toolEffectTooltip.lureHowToSlot': '在專業視窗中裝到釣竿上。裝上後消耗。',
+  'hudChrome.professions.toolEffectTooltip.lureOnly':
+    '僅限釣竿。每條上鉤的普通魚都會消耗1次充能，無論是否成功。珍貴魚、日輝錦鯉和雜物不消耗。',
   'hud.core.mapMarkerLabels.fishSchool': '魚群',
   'hud.core.mapMarkerLabels.closedFishSchool': '魚群，你無法垂釣',
+  'entities.items.sunglint_lure.name': '日輝魚餌',
   'entities.items.raw_stillmere_salmon.name': '生靜湖鮭魚',
   'entities.items.clockreel_fishing_rod.name': '齒輪輪釣竿',
   'entities.items.peppered_deepbarb_catfish.name': '胡椒深棘鯰魚',

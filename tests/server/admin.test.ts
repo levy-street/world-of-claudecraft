@@ -3994,6 +3994,7 @@ describe('R35 professions inspector (GET /admin/api/characters/:id/professions)'
       'artisans_eye',
       'quickening_charm',
       'makers_charm',
+      'sunglint_lure',
     ]);
   });
 

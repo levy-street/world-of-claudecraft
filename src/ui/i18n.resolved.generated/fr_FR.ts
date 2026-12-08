@@ -6406,7 +6406,8 @@ export const fr_FR: EnTranslations = {
         "gatherersCache": "Cache du collecteur",
         "artisansEye": "Œil de l'artisan",
         "quickeningCharm": "Breloque à ressort",
-        "makersCharm": "Charme du fabricant"
+        "makersCharm": "Charme du fabricant",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Breloque d'outil",
@@ -6414,11 +6415,15 @@ export const fr_FR: EnTranslations = {
           "gatherersCache": "+1 rendement par récolte tant que l'effet est chargé.",
           "artisansEye": "Augmente la qualité de récolte d'un palier d'outil tant que l'effet est chargé.",
           "quickeningCharm": "Raccourcit le délai de réapparition du nœud qu'il déclenche.",
-          "makersCharm": "+2 de rendement par récolte quand la charge est active, ou +1 avec un outil de culture."
+          "makersCharm": "+2 de rendement par récolte quand la charge est active, ou +1 avec un outil de culture.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Sertissez-le sur un outil de Minage, de Bûcheronnage, d'Herboristerie ou d'Agriculture depuis la fenêtre Métiers. Consommé une fois serti.",
         "charges": "Commence avec {base} charges sur un outil commun (+{bonus} par échelon de rareté).",
         "landOnly": "Ne se sertit pas sur les cannes à pêche.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Ouvrez Métiers pour le sertir sur un outil de récolte."
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const fr_FR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Cache du collecteur"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Œil de l'artisan"

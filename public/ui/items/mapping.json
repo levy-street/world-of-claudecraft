@@ -8602,6 +8602,18 @@
         "gurglegreen_cauldron"
       ],
       "commonPrompt": "Not a text-to-image prompt: a 512px Eevee render of the modelled subject, then scripts/convert_item_icons_webp.mjs to the 128px WebP."
+    },
+    {
+      "batchId": "fishing-sunglint-lure-icon-2026-12-01",
+      "source": "An original SVG composition of a fishing lure, rasterised with sharp. PLACEHOLDER pending a painted icon. No text-to-image generation, no reference art.",
+      "owner": "World of ClaudeCraft",
+      "license": "World of ClaudeCraft project-generated art, project asset, rights reserved",
+      "styleReference": "woc-item-icon-v1: centred subject on an opaque dark painted ground, top-left key light",
+      "provenanceRecord": "docs/design/fishing-schools-art.md",
+      "itemIds": [
+        "sunglint_lure"
+      ],
+      "commonPrompt": "Not a text-to-image prompt: a hand-written SVG rendered to the 128px WebP."
     }
   ]
 }

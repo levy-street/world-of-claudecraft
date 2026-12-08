@@ -6406,7 +6406,8 @@ export const zh_TW: EnTranslations = {
         "gatherersCache": "採集者儲囊",
         "artisansEye": "匠人之眼",
         "quickeningCharm": "回春符",
-        "makersCharm": "匠人護符"
+        "makersCharm": "匠人護符",
+        "sunglintLure": "日輝魚餌"
       },
       "toolEffectTooltip": {
         "kind": "工具符咒",
@@ -6414,11 +6415,15 @@ export const zh_TW: EnTranslations = {
           "gatherersCache": "充能期間每次採集產出+1。",
           "artisansEye": "充能期間將收穫品級提升1個工具等級。",
           "quickeningCharm": "縮短其觸發的資源節點重生計時。",
-          "makersCharm": "充能期間每次採集產出+2，在農具上為+1。"
+          "makersCharm": "充能期間每次採集產出+2，在農具上為+1。",
+          "sunglintLure": "有充能時，每條上鉤的普通魚有{chance}%的機率變為珍貴魚，且不計入魚群原有的珍貴魚數量。"
         },
         "howToSlot": "在專業視窗中將其鑲嵌到採礦、伐木、藥草學或耕作工具上。鑲嵌後即消耗。",
         "charges": "普通品質工具初始有{base}次充能（稀有度每升一級+{bonus}次）。",
         "landOnly": "無法鑲嵌到釣竿上。",
+        "lureKind": "釣魚魚餌",
+        "lureHowToSlot": "在專業視窗中裝到釣竿上。裝上後消耗。",
+        "lureOnly": "僅限釣竿。每條上鉤的普通魚都會消耗1次充能，無論是否成功。珍貴魚、日輝錦鯉和雜物不消耗。",
         "openProfessions": "打開專業視窗，將其鑲嵌到採集工具上。"
       },
       "mobileStationTooltip": {
@@ -20800,6 +20805,9 @@ export const zh_TW: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者儲囊"
+      },
+      "sunglint_lure": {
+        "name": "日輝魚餌"
       },
       "artisans_eye": {
         "name": "匠人之眼"

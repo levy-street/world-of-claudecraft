@@ -8722,8 +8722,17 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.fishSchool.skill': '釣り{skill}が必要',
   'hudChrome.gathering.fishSchool.empty': 'ここの魚はすべて釣り尽くしました',
   'hudChrome.gathering.wieldUnmet.fishing': 'ここで釣るには釣り{skill}が必要です。',
+  'hudChrome.professions.toolEffectName.sunglintLure': '日映えのルアー',
+  'hudChrome.professions.toolEffectTooltip.bonus.sunglintLure':
+    'チャージがある間、かかった普通の魚は{chance}%の確率で珍魚になります。群れにいる珍魚の数には含まれません。',
+  'hudChrome.professions.toolEffectTooltip.lureKind': '釣り用ルアー',
+  'hudChrome.professions.toolEffectTooltip.lureHowToSlot':
+    '専門技能ウィンドウで釣り竿に取り付けます。取り付けると消費されます。',
+  'hudChrome.professions.toolEffectTooltip.lureOnly':
+    '釣り竿専用。普通の魚がかかるたび、成否にかかわらずチャージを1消費します。珍魚、日映えの錦鯉、がらくたでは消費しません。',
   'hud.core.mapMarkerLabels.fishSchool': '魚の群れ',
   'hud.core.mapMarkerLabels.closedFishSchool': '魚の群れ（釣れません）',
+  'entities.items.sunglint_lure.name': '日映えのルアー',
   'entities.items.raw_stillmere_salmon.name': '生の静湖サケ',
   'entities.items.clockreel_fishing_rod.name': '歯車リールの釣り竿',
   'entities.items.peppered_deepbarb_catfish.name': '深棘ナマズの胡椒焼き',

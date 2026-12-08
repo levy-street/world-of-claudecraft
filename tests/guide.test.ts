@@ -3883,7 +3883,7 @@ describe('Guide professions pages and routes', () => {
     // 33 Crucible crafts and the one-time Forgebreaker quest recipe. 209 with
     // the five recipes the faction quartermasters sell
     // (src/sim/content/faction_vendors.ts).
-    expect(rows.length, 'published recipe rows').toBe(209);
+    expect(rows.length, 'published recipe rows').toBe(210);
     expect(
       rows.filter((r) => r.gain.zeroAt > r.cap).length,
       'rows carrying at least one unreachable boundary',

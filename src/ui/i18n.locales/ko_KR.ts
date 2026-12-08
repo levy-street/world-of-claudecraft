@@ -8676,8 +8676,17 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.fishSchool.skill': '낚시 {skill} 필요',
   'hudChrome.gathering.fishSchool.empty': '이곳의 물고기를 모두 낚았습니다',
   'hudChrome.gathering.wieldUnmet.fishing': '이곳에서 낚시하려면 낚시 {skill}이(가) 필요합니다.',
+  'hudChrome.professions.toolEffectName.sunglintLure': '햇빛 미끼',
+  'hudChrome.professions.toolEffectTooltip.bonus.sunglintLure':
+    '충전이 남아 있으면 걸린 일반 물고기가 {chance}% 확률로 진귀한 물고기가 됩니다. 떼에 있는 진귀한 물고기 수에는 포함되지 않습니다.',
+  'hudChrome.professions.toolEffectTooltip.lureKind': '낚시 미끼',
+  'hudChrome.professions.toolEffectTooltip.lureHowToSlot':
+    '전문 기술 창에서 낚싯대에 장착합니다. 장착하면 소모됩니다.',
+  'hudChrome.professions.toolEffectTooltip.lureOnly':
+    '낚싯대 전용. 일반 물고기가 걸릴 때마다 성공 여부와 관계없이 충전을 1회 소모합니다. 진귀한 물고기, 햇빛 비단잉어, 잡동사니는 소모하지 않습니다.',
   'hud.core.mapMarkerLabels.fishSchool': '물고기 떼',
   'hud.core.mapMarkerLabels.closedFishSchool': '물고기 떼, 낚시할 수 없음',
+  'entities.items.sunglint_lure.name': '햇빛 미끼',
   'entities.items.raw_stillmere_salmon.name': '날 고요호 연어',
   'entities.items.clockreel_fishing_rod.name': '톱니릴 낚싯대',
   'entities.items.peppered_deepbarb_catfish.name': '후추 심가시 메기',
