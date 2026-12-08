@@ -289,6 +289,8 @@ export class ChatWindowController {
       return true;
     }
     if (isChannelsCommand(raw)) {
+      // A channel tab filters out system lines; the player just asked for this list.
+      if (this.filterTab() !== null) this.selectTab('all');
       this.deps.logHint(t('hudChrome.chatHints.channelsTitle'));
       for (const row of channelListing()) {
         this.deps.logHint(
@@ -355,13 +357,13 @@ export class ChatWindowController {
       : t('hud.core.chatPlaceholder');
   }
 
-  // A bare channel command ("/p", "/1") makes that channel the target for plain
-  // lines. A tab already open for it is selected; otherwise a channel-bound tab
-  // (which would override the sticky target) yields to the All view.
+  // A bare channel command ("/p", "/general") makes that channel the target for
+  // plain lines. The view lands on All (or stays there): a channel-bound tab would
+  // override the sticky target, and selecting the channel's own tab would filter
+  // out the confirmation line printed below, leaving the player an empty pane.
   private switchSendChannel(channel: ChatTabChannel): void {
     this.stickyTarget = channel;
-    if (this.chatTabs.includes(channel)) this.selectTab(channel);
-    else if (this.filterTab() !== null) this.selectTab('all');
+    if (this.filterTab() !== null) this.selectTab('all');
     else this.applyInputPresentation();
     const label = t(CHANNEL_LABEL_KEYS[channel]);
     this.deps.logHint(
