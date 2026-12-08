@@ -6074,6 +6074,24 @@ export const sv_SE: EnTranslations = {
       "harvestLineQty": "Du skördar: {name} x{qty}.",
       "harvestSpecimenLine": "Du får också {name}.",
       "catchLine": "Du drar in: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Något nappar på betet!",
       "gotAwayLine": "Det kom undan.",
       "earlyReelLine": "Du drar in för tidigt. Inget hade tagit betet.",
@@ -6117,7 +6135,8 @@ export const sv_SE: EnTranslations = {
         "mining": "Du behöver Gruvdrift {skill} för att svinga hackan du redan har i väskorna.",
         "logging": "Du behöver Skogsavverkning {skill} för att svinga yxan du redan har i väskorna.",
         "herbalism": "Du behöver Örtkunskap {skill} för att använda skäran du redan har i väskorna.",
-        "farming": "Du behöver odlingsfärdighet {skill} för att använda hackan som redan finns i dina väskor."
+        "farming": "Du behöver odlingsfärdighet {skill} för att använda hackan som redan finns i dina väskor.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Du behöver insamlingsskicklighet {skill} för att sätta ditt finaste verktyg i arbete.",
       "toolTierUnmetCorpse": "Du behöver ett tier {tier} insamlingsverktyg för att återvinna de bästa materialen.",
@@ -15652,6 +15671,8 @@ export const sv_SE: EnTranslations = {
         "readyOre": "Tillgänglig malmåder",
         "readyWood": "Tillgängligt timmerbestånd",
         "readyHerb": "Tillgänglig örtfläck",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Tillgänglig malmåder, verktyg låst",
         "readyLockedWood": "Tillgängligt timmerbestånd, verktyg låst",
         "readyLockedHerb": "Tillgänglig örtfläck, verktyg låst",

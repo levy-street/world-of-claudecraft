@@ -6074,6 +6074,24 @@ export const ko_KR: EnTranslations = {
       "harvestLineQty": "{name}을(를) {qty}개 채취했습니다.",
       "harvestSpecimenLine": "추가로 {name}을(를) 얻었습니다.",
       "catchLine": "{name}을(를) 낚아 올렸습니다",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "거울송어",
+          "raw_bog_eel": "늪지 뱀장어",
+          "raw_stonescale_carp": "석판지느러미 잉어",
+          "raw_deepbarb_catfish": "심가시 메기",
+          "raw_hollowgill_sturgeon": "빈아가미 철갑상어",
+          "raw_stillmere_salmon": "고요호 연어"
+        },
+        "shoal": "{fish} 작은 떼",
+        "school": "{fish} 큰 떼",
+        "rich": "작은 떼보다 물고기가 두 배 많음",
+        "regular": "일반: {fish}",
+        "prized": "진귀: {fish}",
+        "rod": "{tier}단계 낚싯대 필요",
+        "skill": "낚시 {skill} 필요",
+        "empty": "이곳의 물고기를 모두 낚았습니다"
+      },
       "biteLine": "무언가 미끼를 물었습니다!",
       "gotAwayLine": "놓쳐 버렸습니다.",
       "earlyReelLine": "너무 일찍 줄을 감았습니다. 아직 아무것도 미끼를 물지 않았습니다.",
@@ -6117,7 +6135,8 @@ export const ko_KR: EnTranslations = {
         "mining": "가방에 있는 곡괭이를 휘두르려면 채광 {skill}이(가) 필요합니다.",
         "logging": "가방에 있는 도끼를 휘두르려면 벌목 {skill}이(가) 필요합니다.",
         "herbalism": "가방에 있는 낫을 다루려면 약초학 {skill}이(가) 필요합니다.",
-        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다."
+        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다.",
+        "fishing": "이곳에서 낚시하려면 낚시 {skill}이(가) 필요합니다."
       },
       "wieldUnmetCorpse": "최상급 도구를 제대로 다루려면 채집 기술 {skill}이(가) 필요합니다.",
       "toolTierUnmetCorpse": "최상급 재료를 회수하려면 {tier}티어 채집 도구가 필요합니다.",
@@ -15652,6 +15671,8 @@ export const ko_KR: EnTranslations = {
         "readyOre": "채광 가능한 광맥",
         "readyWood": "채집 가능한 목재",
         "readyHerb": "채집 가능한 약초",
+        "fishSchool": "물고기 떼",
+        "closedFishSchool": "물고기 떼, 낚시할 수 없음",
         "readyLockedOre": "채광 가능한 광맥, 도구 잠김",
         "readyLockedWood": "채집 가능한 목재, 도구 잠김",
         "readyLockedHerb": "채집 가능한 약초, 도구 잠김",

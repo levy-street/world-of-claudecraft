@@ -6074,6 +6074,24 @@ export const id_ID: EnTranslations = {
       "harvestLineQty": "Anda memanen: {name} x{qty}.",
       "harvestSpecimenLine": "Anda juga mendapatkan {name}.",
       "catchLine": "Kamu menarik: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Sesuatu menggigit umpannya!",
       "gotAwayLine": "Ikannya kabur.",
       "earlyReelLine": "Kamu menarik terlalu cepat. Belum ada yang memakan umpan.",
@@ -6117,7 +6135,8 @@ export const id_ID: EnTranslations = {
         "mining": "Kamu membutuhkan Penambangan {skill} untuk mengayunkan beliung yang sudah ada di tasmu.",
         "logging": "Kamu membutuhkan Penebangan {skill} untuk mengayunkan kapak yang sudah ada di tasmu.",
         "herbalism": "Kamu membutuhkan Herbalisme {skill} untuk memakai sabit yang sudah ada di tasmu.",
-        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu."
+        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Kamu membutuhkan keahlian pengumpulan {skill} untuk memakai alat terbaikmu.",
       "toolTierUnmetCorpse": "Kamu membutuhkan alat pengumpul tingkat {tier} untuk mendapatkan bahan terbaik.",
@@ -15652,6 +15671,8 @@ export const id_ID: EnTranslations = {
         "readyOre": "Urat bijih siap ditambang",
         "readyWood": "Tegakan pohon siap ditebang",
         "readyHerb": "Petak herba siap dipanen",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Urat bijih siap ditambang, alat belum dapat digunakan",
         "readyLockedWood": "Tegakan pohon siap ditebang, alat belum dapat digunakan",
         "readyLockedHerb": "Petak herba siap dipanen, alat belum dapat digunakan",

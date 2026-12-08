@@ -20,6 +20,7 @@ import {
 } from '../src/sim/entity_roster';
 import { freshMusterArmy } from '../src/sim/mirefen_muster';
 import { createMobScanCounters } from '../src/sim/mob/scan_counters';
+import { FishingSchoolState } from '../src/sim/professions/fishing_schools';
 import type { PendingProjectile } from '../src/sim/projectile_travel';
 import { Rng } from '../src/sim/rng';
 import { freshSeasonalWorldState } from '../src/sim/seasonal';
@@ -96,6 +97,7 @@ function makeCtx() {
     tradeInvites: new Map(),
     duelInvites: new Map(),
     feasts: new Map(),
+    fishingSchools: new FishingSchoolState(1, 0),
     nextId: 1,
     get grid() {
       return grid;

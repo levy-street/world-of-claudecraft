@@ -6074,6 +6074,24 @@ export const fr_CA: EnTranslations = {
       "harvestLineQty": "Vous dépècez : {name} x{qty}.",
       "harvestSpecimenLine": "Vous récupérez aussi {name}.",
       "catchLine": "Vous remontez : {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Quelque chose mord à l'hameçon !",
       "gotAwayLine": "Il s'est échappé.",
       "earlyReelLine": "Vous remontez trop tôt. Rien n'avait mordu.",
@@ -6117,7 +6135,8 @@ export const fr_CA: EnTranslations = {
         "mining": "Vous avez besoin de Minage {skill} pour manier le pic déjà dans vos sacs.",
         "logging": "Vous avez besoin de Bûcheronnage {skill} pour manier la hache déjà dans vos sacs.",
         "herbalism": "Vous avez besoin d'Herboristerie {skill} pour manier la serpe déjà dans vos sacs.",
-        "farming": "Vous avez besoin de {skill} en culture pour manier la houe déjà dans vos sacs."
+        "farming": "Vous avez besoin de {skill} en culture pour manier la houe déjà dans vos sacs.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Vous avez besoin de {skill} en compétence de collecte pour mettre votre meilleur outil au travail.",
       "toolTierUnmetCorpse": "Vous avez besoin d'un outil de collecte de palier {tier} pour récupérer les meilleurs matériaux.",
@@ -15652,6 +15671,8 @@ export const fr_CA: EnTranslations = {
         "readyOre": "Filon de minerai disponible",
         "readyWood": "Bosquet de bois disponible",
         "readyHerb": "Parcelle de plantes disponible",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Filon de minerai disponible, outil indisponible",
         "readyLockedWood": "Bosquet de bois disponible, outil indisponible",
         "readyLockedHerb": "Parcelle de plantes disponible, outil indisponible",

@@ -127,7 +127,7 @@ describe('the renderer is the one producer of noted anglers', () => {
     expect(loop).toBeGreaterThan(-1);
     expect(note).toBeLessThan(cull);
     const update = renderer.indexOf(
-      'this.fishingBobbers.update(dt, this.sim.entities, this.sim.cfg.seed);',
+      'this.fishingBobbers.update(dt, this.sim.entities, this.sim.cfg.seed, this.sim.fishingSchools);',
     );
     expect(update).toBeGreaterThan(note);
     expect(renderer.split('.noteAngler(')).toHaveLength(2);

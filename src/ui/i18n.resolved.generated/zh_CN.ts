@@ -6074,6 +6074,24 @@ export const zh_CN: EnTranslations = {
       "harvestLineQty": "你剥取了：{name} x{qty}。",
       "harvestSpecimenLine": "你还获得了{name}。",
       "catchLine": "你钓上了：{name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "镜鳟鱼",
+          "raw_bog_eel": "沼泽鳗鱼",
+          "raw_stonescale_carp": "板鳍鲤鱼",
+          "raw_deepbarb_catfish": "深棘鲶鱼",
+          "raw_hollowgill_sturgeon": "空鳃鲟鱼",
+          "raw_stillmere_salmon": "静湖鲑鱼"
+        },
+        "shoal": "{fish}小鱼群",
+        "school": "{fish}大鱼群",
+        "rich": "鱼量是小鱼群的两倍",
+        "regular": "普通：{fish}",
+        "prized": "珍贵：{fish}",
+        "rod": "需要{tier}级鱼竿",
+        "skill": "需要钓鱼{skill}",
+        "empty": "你已钓完这里的所有鱼"
+      },
       "biteLine": "有东西上钩了！",
       "gotAwayLine": "它跑掉了。",
       "earlyReelLine": "收线太早了，还没有鱼上钩。",
@@ -6117,7 +6135,8 @@ export const zh_CN: EnTranslations = {
         "mining": "你需要采矿{skill}才能挥动背包里已有的采矿镐。",
         "logging": "你需要伐木{skill}才能挥动背包里已有的伐木斧。",
         "herbalism": "你需要草药学{skill}才能使用背包里已有的草药镰。",
-        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。"
+        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。",
+        "fishing": "你需要钓鱼{skill}才能在此垂钓。"
       },
       "wieldUnmetCorpse": "你需要采集技能{skill}才能让最上等的工具派上用场。",
       "toolTierUnmetCorpse": "你需要{tier}阶采集工具才能取得最上等的材料。",
@@ -15652,6 +15671,8 @@ export const zh_CN: EnTranslations = {
         "readyOre": "可采集矿点",
         "readyWood": "可采伐木材点",
         "readyHerb": "可采集草药点",
+        "fishSchool": "鱼群",
+        "closedFishSchool": "鱼群，你无法垂钓",
         "readyLockedOre": "可采集矿点，工具未解锁",
         "readyLockedWood": "可采伐木材点，工具未解锁",
         "readyLockedHerb": "可采集草药点，工具未解锁",

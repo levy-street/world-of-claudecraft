@@ -24,6 +24,7 @@ import { FISHING_CAST_ID, type SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 import { completeCorpseHarvest } from './helpers/complete_corpse_harvest';
 import { runCraft } from './helpers/enchant_family_cast';
+import { floodWater } from './helpers/stock_water';
 
 // Re-hunted sequentially at the v0.45 release merge: authored world and wander
 // changes compose with permanent craft-quality RNG draws. All grants remain live.
@@ -227,6 +228,7 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // no table draw, nothing granted).
     teleportTo(LAKE.x, LAKE.z - LAKE.radius - 2);
     player.facing = 0; // due north, into the lake
+    floodWater(sim);
     // #2343: casting a line needs tackle in bags. The simple pole satisfies
     // the implement gate and is mechanically identical to bare hands after it
     // (effective tier 1), so the hunted session literals below are untouched

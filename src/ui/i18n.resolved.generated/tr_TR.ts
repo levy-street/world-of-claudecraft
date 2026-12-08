@@ -6074,6 +6074,24 @@ export const tr_TR: EnTranslations = {
       "harvestLineQty": "Yüzersiniz: {name} x{qty}.",
       "harvestSpecimenLine": "Ayrıca {name} elde edersiniz.",
       "catchLine": "Çekiyorsunuz: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Bir şey yemi aldı!",
       "gotAwayLine": "Kaçtı gitti.",
       "earlyReelLine": "Çok erken çektin. Henüz hiçbir şey yemi almamıştı.",
@@ -6117,7 +6135,8 @@ export const tr_TR: EnTranslations = {
         "mining": "Çantanızdaki kazmayı sallamak için Madencilik {skill} becerisine ihtiyacınız var.",
         "logging": "Çantanızdaki baltayı sallamak için Ağaç kesme {skill} becerisine ihtiyacınız var.",
         "herbalism": "Çantanızdaki orağı kullanmak için Bitkicilik {skill} becerisine ihtiyacınız var.",
-        "farming": "Çantandaki çapayı savurmak için Çiftçilik {skill} gerekir."
+        "farming": "Çantandaki çapayı savurmak için Çiftçilik {skill} gerekir.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "En iyi aletinizi iş başına koymak için {skill} toplama becerisine ihtiyacınız var.",
       "toolTierUnmetCorpse": "En iyi malzemeleri kurtarmak için {tier}. kademe toplama aracına ihtiyacınız var.",
@@ -15652,6 +15671,8 @@ export const tr_TR: EnTranslations = {
         "readyOre": "Toplanmaya hazır cevher damarı",
         "readyWood": "Kesilmeye hazır ağaç kümesi",
         "readyHerb": "Toplanmaya hazır ot öbeği",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Toplanmaya hazır cevher damarı, alet kullanılamıyor",
         "readyLockedWood": "Kesilmeye hazır ağaç kümesi, alet kullanılamıyor",
         "readyLockedHerb": "Toplanmaya hazır ot öbeği, alet kullanılamıyor",

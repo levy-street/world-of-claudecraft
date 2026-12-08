@@ -6074,6 +6074,24 @@ export const ja_JP: EnTranslations = {
       "harvestLineQty": "{name}を{qty}個剥ぎ取った。",
       "harvestSpecimenLine": "さらに{name}を得た。",
       "catchLine": "{name}を釣り上げた",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "鏡マス",
+          "raw_bog_eel": "沼ウナギ",
+          "raw_stonescale_carp": "石鰭コイ",
+          "raw_deepbarb_catfish": "深棘ナマズ",
+          "raw_hollowgill_sturgeon": "空エラチョウザメ",
+          "raw_stillmere_salmon": "静湖サケ"
+        },
+        "shoal": "{fish}の小さな群れ",
+        "school": "{fish}の大群",
+        "rich": "小さな群れの2倍の魚がいる",
+        "regular": "普通：{fish}",
+        "prized": "珍魚：{fish}",
+        "rod": "ティア{tier}の釣り竿が必要",
+        "skill": "釣り{skill}が必要",
+        "empty": "ここの魚はすべて釣り尽くしました"
+      },
       "biteLine": "何かが食いついた！",
       "gotAwayLine": "逃げられてしまった。",
       "earlyReelLine": "巻き上げるのが早すぎた。まだ何も食いついていなかった。",
@@ -6117,7 +6135,8 @@ export const ja_JP: EnTranslations = {
         "mining": "バッグにある採掘ピッケルを振るうには採掘{skill}が必要です。",
         "logging": "バッグにある伐採斧を振るうには伐採{skill}が必要です。",
         "herbalism": "バッグにある薬草鎌を扱うには薬草学{skill}が必要です。",
-        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。"
+        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。",
+        "fishing": "ここで釣るには釣り{skill}が必要です。"
       },
       "wieldUnmetCorpse": "最高の道具を使いこなすには採集スキル{skill}が必要です。",
       "toolTierUnmetCorpse": "最高の素材を回収するにはティア{tier}の採集道具が必要です。",
@@ -15652,6 +15671,8 @@ export const ja_JP: EnTranslations = {
         "readyOre": "採掘可能な鉱脈",
         "readyWood": "採集可能な木材",
         "readyHerb": "採集可能な薬草",
+        "fishSchool": "魚の群れ",
+        "closedFishSchool": "魚の群れ（釣れません）",
         "readyLockedOre": "採掘可能な鉱脈、道具未解放",
         "readyLockedWood": "採集可能な木材、道具未解放",
         "readyLockedHerb": "採集可能な薬草、道具未解放",

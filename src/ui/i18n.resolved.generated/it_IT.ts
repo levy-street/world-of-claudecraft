@@ -6074,6 +6074,24 @@ export const it_IT: EnTranslations = {
       "harvestLineQty": "Scuoi: {name} x {qty}.",
       "harvestSpecimenLine": "Recuperi anche {name}.",
       "catchLine": "Riporti in superficie: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Qualcosa abbocca alla lenza!",
       "gotAwayLine": "E' fuggito.",
       "earlyReelLine": "Recuperi la lenza troppo presto. Niente aveva abboccato.",
@@ -6117,7 +6135,8 @@ export const it_IT: EnTranslations = {
         "mining": "Ti serve Estrazione mineraria {skill} per impugnare il piccone che hai già nelle borse.",
         "logging": "Ti serve Taglio del legname {skill} per impugnare l'ascia che hai già nelle borse.",
         "herbalism": "Ti serve Erbalismo {skill} per usare la falce che hai già nelle borse.",
-        "farming": "Ti serve Agricoltura {skill} per impugnare la zappa che hai in borsa."
+        "farming": "Ti serve Agricoltura {skill} per impugnare la zappa che hai in borsa.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Ti serve abilità di raccolta {skill} per mettere all'opera il tuo strumento migliore.",
       "toolTierUnmetCorpse": "Hai bisogno di uno strumento da raccolta di livello {tier} per recuperare i materiali migliori.",
@@ -15652,6 +15671,8 @@ export const it_IT: EnTranslations = {
         "readyOre": "Filone di minerale pronto",
         "readyWood": "Boschetto di alberi pronto",
         "readyHerb": "Aiuola d'erbe pronta",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Filone di minerale pronto, strumento non disponibile",
         "readyLockedWood": "Boschetto di alberi pronto, strumento non disponibile",
         "readyLockedHerb": "Aiuola d'erbe pronta, strumento non disponibile",

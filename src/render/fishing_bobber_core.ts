@@ -6,7 +6,7 @@
 // FISHING_SAMPLE_DISTANCES ring with the sim's depth rule, so the bobber lands
 // exactly where startFishing validated the cast.
 import { PLAYER_SWIM_DEPTH } from '../sim/pathfind';
-import { FISHING_SAMPLE_DISTANCES } from '../sim/professions/fishing';
+import { FISHING_SAMPLE_DISTANCES, firstSchoolSampleAhead } from '../sim/professions/fishing';
 import { groundHeight, isInWaterBody, waterLevel } from '../sim/world';
 
 export interface BobberAnchor {
@@ -28,7 +28,16 @@ export function bobberAnchorInto(
   z: number,
   facing: number,
   seed: number,
+  schools: readonly { x: number; z: number }[] = [],
 ): boolean {
+  const cast = firstSchoolSampleAhead(schools, x, z, facing, seed);
+  if (cast) {
+    out.x = cast.x;
+    out.y = cast.water;
+    out.z = cast.z;
+    return true;
+  }
+  // The Codfather's open-water line (professions/fishing.ts startFishing).
   const sin = Math.sin(facing);
   const cos = Math.cos(facing);
   for (const d of FISHING_SAMPLE_DISTANCES) {

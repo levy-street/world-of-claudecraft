@@ -6834,7 +6834,7 @@ describe('Guide wiki completeness corrections (Phase 20, 2026-09-03)', () => {
     // The two per-player facets of a node marker are the two states the prose
     // describes; there is no discovery facet to describe.
     const facetPhrase: Record<
-      Exclude<keyof MapGatherNodeMarker, 'mx' | 'my' | 'nodeId' | 'type'>,
+      Exclude<keyof MapGatherNodeMarker, 'mx' | 'my' | 'nodeId' | 'type' | 'prizedItemId' | 'rich'>,
       string
     > = {
       ready: 'grayed out while it regrows',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FARM_CROPS } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
+import { FISHING_SCHOOL_ZONES } from '../src/sim/content/fishing_schools';
 import {
   HARVEST_COMPONENT_ITEMS,
   HARVEST_COMPONENT_SPECIMENS,
@@ -276,12 +277,12 @@ describe('gathering source locations: fishing materials', () => {
     expect(info.kind).toBe('fishing');
     // eastbrook_vale carries its own table; mirefen_marsh/thornpeak_heights
     // carry their OWN distinct tables (no raw_mirror_trout row), so only the
-    // fallback zones plus eastbrook_vale itself should list it: 1 + 11.
+    // temperate waters list it: eight zones.
     const zoneIds = info.zones.map((z) => z.zoneId).sort();
     expect(zoneIds).toContain('eastbrook_vale');
     expect(zoneIds).not.toContain('mirefen_marsh');
     expect(zoneIds).not.toContain('thornpeak_heights');
-    expect(zoneIds.length).toBe(12);
+    expect(zoneIds.length).toBe(8);
     const eastbrook = info.zones.find((z) => z.zoneId === 'eastbrook_vale')!;
     expect(eastbrook.band).toBe(0);
     expect(eastbrook.minimumProficiency).toBe(FISHING_CATCH_BAND_THRESHOLDS[0]);
@@ -298,7 +299,8 @@ describe('gathering source locations: fishing materials', () => {
     // (band + 1), the stricter of that and any zone's own access tier.
     const stillmere = materialSourceInfo('raw_stillmere_salmon') as FishingMaterialSource;
     expect(stillmere.kind).toBe('fishing');
-    expect(stillmere.zones.length).toBe(14);
+    // Every water but the starters, whose pools stop at the Slatefin Carp.
+    expect(stillmere.zones.length).toBe(11);
     for (const zone of stillmere.zones) {
       expect(zone.band, zone.zoneId).toBe(5);
       expect(zone.minimumProficiency, zone.zoneId).toBe(200);
@@ -307,7 +309,7 @@ describe('gathering source locations: fishing materials', () => {
     }
 
     const deepbarb = materialSourceInfo('raw_deepbarb_catfish') as FishingMaterialSource;
-    expect(deepbarb.zones.length).toBe(14);
+    expect(deepbarb.zones.length).toBe(11);
     for (const zone of deepbarb.zones) {
       expect(zone.band, zone.zoneId).toBe(3);
       expect(zone.minimumProficiency, zone.zoneId).toBe(200);
@@ -315,7 +317,7 @@ describe('gathering source locations: fishing materials', () => {
     }
 
     const hollowgill = materialSourceInfo('raw_hollowgill_sturgeon') as FishingMaterialSource;
-    expect(hollowgill.zones.length).toBe(14);
+    expect(hollowgill.zones.length).toBe(11);
     for (const zone of hollowgill.zones) {
       expect(zone.band, zone.zoneId).toBe(4);
       expect(zone.minimumProficiency, zone.zoneId).toBe(200);
@@ -324,14 +326,14 @@ describe('gathering source locations: fishing materials', () => {
   });
 
   it('the minimum rod tier is the STRICTER of the zone access gate and the band requirement', () => {
-    // thornpeak_heights asks rod tier 3 to cast at all; band 0 there would
-    // only need tier 1 by the band formula alone, so the zone's own gate
-    // must win for any item appearing at band 0 in thornpeak's own table.
-    expect(rodTierRequiredForZone('thornpeak_heights')).toBe(3);
+    // The mountain fish swim in the Frostveil and the Amberfall, and a pool there
+    // asks for at least its plain catch's tier-3 rod and skill 150.
     const info = materialSourceInfo('raw_frostgill_trout') as FishingMaterialSource;
-    const thornpeak = info.zones.find((z) => z.zoneId === 'thornpeak_heights')!;
-    expect(thornpeak.band).toBe(0);
-    expect(thornpeak.minimumRodTier).toBe(3);
+    expect(info.zones.map((z) => z.zoneId)).toEqual(['amberfall', 'frostveil']);
+    for (const zone of info.zones) {
+      expect(zone.minimumRodTier).toBe(3);
+      expect(zone.minimumProficiency).toBe(150);
+    }
   });
 
   it('every fishing-eligible zone has a real, cast-accepting declared location', () => {
@@ -340,7 +342,7 @@ describe('gathering source locations: fishing materials', () => {
     // probe over declared lakes, never a Sim.
     const proven = fishingLocationProvenZoneIds();
     expect(proven.size).toBe(14);
-    expect([...proven].sort()).toEqual(Object.keys(FISHING_ZONE_ROD_TIERS).sort());
+    expect([...proven].sort()).toEqual(Object.keys(FISHING_SCHOOL_ZONES).sort());
   });
 
   it('reflects provenLocation from the real probe, not a bare lake count', () => {

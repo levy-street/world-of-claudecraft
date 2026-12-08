@@ -16,6 +16,7 @@ import { DELVE_SHOPS } from '../src/sim/content/delves/shop';
 import { HEROIC_DUNGEON_TUNING } from '../src/sim/content/dungeon_difficulty';
 import { FARM_CROP_IDS, FARM_CROPS } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
+import { FISHING_SCHOOL_ZONES, KIT_FISH } from '../src/sim/content/fishing_schools';
 import { HEROIC_BOSS_LOOT } from '../src/sim/content/heroic_loot';
 import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import {
@@ -92,6 +93,19 @@ const PREFIX_CATEGORY: Record<string, DeedCategory> = {
   feat_: 'feat',
   hid_: 'hidden',
 };
+
+/** Everything a zone's pools can land: its water's fish, every prized catch, the koi. */
+function catchesOf(zoneId: string): Set<string> {
+  const zone = FISHING_SCHOOL_ZONES[zoneId];
+  if (!zone) return new Set();
+  return new Set([...KIT_FISH[zone.kit], ...zone.prized.map((row) => row.itemId), FISHING_RARE_ID]);
+}
+/** A fish each water never holds. */
+const WRONG_FISH = {
+  eastbrook_vale: 'raw_marsh_pike',
+  mirefen_marsh: 'raw_frostgill_trout',
+  thornpeak_heights: 'raw_river_perch',
+} as const;
 
 describe('audited launch totals (literals: update deliberately with the catalog)', () => {
   it('ships exactly 302 deeds worth 3330 total Renown', () => {
@@ -1973,12 +1987,12 @@ describe('trigger references resolve against the real content tables', () => {
         expect(rows.length, `${deedId}: ${mark} needs ZONE_FISH rows to ever fire`).toBeGreaterThan(
           0,
         );
-        const drawn = new Set<string>();
-        for (const band of FISHING_TABLES_BY_BAND) {
-          for (const entry of band[zoneId] ?? band.eastbrook_vale) {
-            if (entry.itemId !== null) drawn.add(entry.itemId);
-          }
-        }
+        // Thornpeak holds no pools: its mark follows the mountain fish to colder
+        // water (onFishCaughtForDeeds), so its rows need only be drawn SOMEWHERE.
+        const drawn =
+          zoneId === 'thornpeak_heights'
+            ? new Set(Object.keys(FISHING_SCHOOL_ZONES).flatMap((id) => [...catchesOf(id)]))
+            : catchesOf(zoneId);
         for (const itemId of rows) {
           expect(
             drawn.has(itemId),
@@ -2069,10 +2083,11 @@ describe('trigger references resolve against the real content tables', () => {
       const meta = sim.meta(sim.playerId) as PlayerMeta;
       // markVisited only dirties the evaluation key; the deed evaluator runs
       // in the tick phase, so each probe ticks before reading the grant.
-      onFishCaughtForDeeds(sim.ctx, meta, zoneId, 'raw_marsh_pike'); // a Mirefen fish
+      const kit = FISHING_SCHOOL_ZONES[zoneId].kit;
+      onFishCaughtForDeeds(sim.ctx, meta, zoneId, WRONG_FISH[kit]);
       sim.tick();
       expect(meta.deedsEarned.has(deedId), `${deedId} on a wrong-zone fish`).toBe(false);
-      onFishCaughtForDeeds(sim.ctx, meta, zoneId, 'raw_mirror_trout');
+      onFishCaughtForDeeds(sim.ctx, meta, zoneId, KIT_FISH[kit][0]);
       sim.tick();
       expect(meta.deedsEarned.has(deedId), deedId).toBe(true);
       // Zone-keyed: this zone's catch earned nothing for the sibling zones.
@@ -2161,12 +2176,10 @@ describe('trigger references resolve against the real content tables', () => {
     expect(catchIds.has(FISHING_RARE_ID)).toBe(true);
     let zonesChecked = 0;
     for (const [zoneId, rows] of Object.entries(ZONE_FISH)) {
-      const drawn = new Set<string>();
-      for (const band of FISHING_TABLES_BY_BAND) {
-        for (const entry of band[zoneId] ?? band.eastbrook_vale) {
-          if (entry.itemId && catchIds.has(entry.itemId)) drawn.add(entry.itemId);
-        }
-      }
+      const drawn =
+        zoneId === 'thornpeak_heights'
+          ? new Set<string>(KIT_FISH.thornpeak_heights)
+          : new Set([...catchesOf(zoneId)].filter((id) => catchIds.has(id)));
       expect([...rows].sort(), `ZONE_FISH.${zoneId} vs the cells that zone draws`).toEqual(
         [...drawn].sort(),
       );
