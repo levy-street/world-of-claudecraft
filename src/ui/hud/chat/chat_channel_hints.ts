@@ -91,7 +91,9 @@ export function chatMembershipOf(
   return {
     inParty: world.partyInfo !== null,
     guild: world.socialInfo?.guild ?? null,
-    inBattleground: world.bgInfo?.match != null,
+    // Only an ACTIVE match routes /bg (bgActiveMatchForFighter): the form-up
+    // countdown and the ended hold refuse it.
+    inBattleground: world.bgInfo?.match?.state === 'active',
   };
 }
 

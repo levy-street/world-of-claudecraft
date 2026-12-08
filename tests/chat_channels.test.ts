@@ -487,6 +487,17 @@ describe('chat channel tabs: raid warning channel', () => {
 });
 
 describe('parseChannelCommand: the one channel-command token table', () => {
+  it('keeps the sticky rules: case, leading space, bare and /r handled as before', () => {
+    expect(sentLineChannel('  /P hello')).toBe('party');
+    expect(sentLineChannel('/GENERAL hi')).toBe('general');
+    expect(sentLineChannel('/p')).toBeNull();
+    expect(sentLineChannel('/p   ')).toBeNull();
+    expect(sentLineChannel('/r hi')).toBeNull();
+    expect(sentLineTarget('/R hi')).toBe('whisper');
+    expect(sentLineTarget('/r')).toBeNull();
+    expect(sentLineChannel('/g hi')).toBeNull();
+  });
+
   it('reads the leading command, its completeness and whether it is bare', () => {
     expect(parseChannelCommand('/p')).toEqual({ target: 'party', complete: false, bare: true });
     expect(parseChannelCommand('/p ')).toEqual({ target: 'party', complete: true, bare: true });
