@@ -268,6 +268,23 @@ describe('Durgan Riftsunder: pillars and Riftsunder Charge', () => {
     expect(hp0 - boss.hp).toBeCloseTo(1000 * RIFT_KIT_TUNING.charge.dazedDamageTakenMult, -1);
   });
 
+  it('the prey dying during the mark ends the charge and frees him', () => {
+    const { sim, inst, boss, partner } = bossFloor('rift_boss_brute', 'B', { partner: true });
+    if (!partner) throw new Error('no partner');
+    hold(sim, 2, [sim.player, partner]);
+    partner.pos = { ...partner.pos, x: boss.pos.x, z: boss.pos.z + 8 };
+    force(inst, 'charge');
+    until(sim, () => effect(inst, 'charge') !== undefined, 2, [sim.player, partner]);
+    expect(effect(inst, 'charge')?.targetId).toBe(partner.id);
+    partner.hp = 0;
+    partner.dead = true;
+    hold(sim, 4, [sim.player]);
+    const c = effect(inst, 'charge');
+    expect(c === undefined || c.phase === 'recover' || c.phase === 'dazed').toBe(true);
+    hold(sim, 6, [sim.player]);
+    expect(boss.riftKitHold).toBeFalsy();
+  });
+
   it('a charge on open floor tramples whoever stands in the lane', () => {
     const { sim, inst, boss, partner } = bossFloor('rift_boss_brute', 'B', {
       partner: true,
@@ -360,6 +377,42 @@ describe('Kaelvyr: solo heart and the echo blink', () => {
     );
     expect(effect(inst, 'heart')?.carrierId).toBe(sim.player.id);
     expect(sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.frozenHeart)).toBe(true);
+  });
+
+  it('the heart is hurled at him once per heart; while stunned he neither blinks nor strikes', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_frost', 'B', { gm: false });
+    engage(sim);
+    force(inst, 'heart');
+    until(sim, () => effect(inst, 'heart') !== undefined, 2, [sim.player]);
+    sim.player.cooldowns.clear();
+    sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[0], sim.player.id);
+    expect(effect(inst, 'heart')?.phase).toBe('lodged');
+    // Stunned: an echo (blink) and a frost strike both wait.
+    const at = { x: boss.pos.x, z: boss.pos.z };
+    force(inst, 'echo');
+    hold(sim, 0.5, [sim.player]);
+    expect(effect(inst, 'blink')).toBeUndefined();
+    expect(effect(inst, 'frostStrike')).toBeUndefined();
+    expect(Math.hypot(boss.pos.x - at.x, boss.pos.z - at.z)).toBeLessThan(0.5);
+    // It comes back; a second hurl at him is refused, and he takes no second stun.
+    until(
+      sim,
+      () => effect(inst, 'heart')?.phase === 'held',
+      RIFT_KIT_TUNING.heart.hurl.lodgeSec + 1,
+      [sim.player],
+    );
+    // No echo to throw into: the only target left is him.
+    const kit = inst.riftBossKit;
+    if (!kit) throw new Error('no kit');
+    kit.effects = kit.effects.filter((x) => x.kind !== 'echo');
+    sim.player.cooldowns.clear();
+    const hp1 = boss.hp;
+    sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[0], sim.player.id);
+    hold(sim, 0.1, [sim.player]);
+    // Refused: the heart stays on the player, and he takes no second hurl.
+    expect(effect(inst, 'heart')?.carrierId).toBe(sim.player.id);
+    expect(effect(inst, 'heart')?.phase).toBe('held');
+    expect(boss.hp).toBeGreaterThanOrEqual(hp1 - 1);
   });
 
   it('with an ally in range it still goes to the ally', () => {
@@ -473,6 +526,18 @@ describe('Krellun: tentacles', () => {
     sim.player.pos = { ...sim.player.pos, x: t.x, z: t.z };
     const events = until(sim, () => effect(inst, 'tentacle')?.phase === 'slam', 3, [sim.player]);
     expect(hits(events, RIFT_KIT_NAMES.tentacle, sim.player.id)).toBeGreaterThanOrEqual(1);
+  });
+
+  it('a death drops the bar: the revived player starts clean', () => {
+    const { sim, inst } = bossFloor('rift_boss_tide', 'B');
+    hold(sim, 2, [sim.player]);
+    const st = inst.riftBossKit;
+    if (!st) throw new Error('no kit');
+    st.corruption.set(sim.player.id, 70);
+    sim.player.dead = true;
+    hold(sim, 0.5);
+    expect(st.corruption.has(sim.player.id)).toBe(false);
+    expect(sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption)).toBe(false);
   });
 
   it('standing in a corruption pool fills the bar faster', () => {
