@@ -38,6 +38,7 @@ import { deedTitleText } from './deed_i18n';
 import { markDialogRoot } from './dialog_root';
 import { classDisplayName } from './entity_i18n';
 import { esc } from './esc';
+import { captureFocusKey, findFocusKey, focusKeyAttr, restoreFirstEnabled } from './focus_restore';
 import { captureFormDraft, restoreFormDraft } from './form_draft';
 import { loadGuildHideOffline, saveGuildHideOffline } from './guild_hide_offline';
 import {
@@ -88,10 +89,13 @@ import {
   DEFAULT_WHO_TAB_STATE,
   toggleWhoSort,
   WHO_SORT_KEYS,
+  type WhoAutoRefreshClock,
   type WhoSortKey,
   type WhoTabState,
+  whoAutoRefreshStep,
   whoClassOptions,
   whoCountView,
+  whoRosterDigest,
   whoTabRows,
   whoTabSig,
 } from './who_tab_view';
@@ -481,12 +485,17 @@ export class SocialWindow {
   // (who_tab_view.ts owns the decisions). Window-local like the tab itself.
   private who: WhoTabState = { ...DEFAULT_WHO_TAB_STATE };
   private whoRetryTicks = 0;
-  // Answer identity for the content signature: ClientWorld builds a fresh
-  // whoInfo object per `who` frame, so a reference change is exactly "a new
-  // answer landed", even when the filter, row count, and total all match the
-  // previous one (a re-submitted search after someone logged off and someone
-  // else logged on, or the same names with new levels or zones).
+  // The 10 s auto-refresh period (who_tab_view.ts whoAutoRefreshStep decides):
+  // null while it is not running, else when the current period started. Driven
+  // from the existing slow-HUD tick (refreshIfChanged), never a timer of its own.
+  private whoAutoClock: WhoAutoRefreshClock = null;
+  // Answer content for the content signature: ClientWorld builds a fresh
+  // whoInfo object per `who` frame, so a reference change means "an answer
+  // landed"; its row digest then decides whether anything the tab paints moved
+  // (someone logged off and someone else on, new levels or zones), so an
+  // unchanged 10 s auto-refresh answer rebuilds nothing.
   private whoSeen: WhoRosterInfo | null = null;
+  private whoSeenDigest = '';
   private whoAnswerSeq = 0;
 
   constructor(private readonly deps: SocialWindowDeps) {}
@@ -540,7 +549,23 @@ export class SocialWindow {
     const w = this.deps.world();
     if (w.socialInfo === null || w.spectating !== null) return;
     this.whoRetryTicks = 0;
+    // Any ask restarts the auto-refresh period, so a search or the open itself
+    // is followed by a full period before the next automatic re-ask.
+    this.whoAutoClock = null;
     w.whoRequest(this.who.search);
+  }
+
+  // The Who tab's auto-refresh: while the window is open on the tab and online
+  // (not spectating), re-ask under the CURRENT filter once per period. The
+  // slow tick only runs while the HUD's frame loop does, so a hidden page asks
+  // nothing; closing the window or switching tabs stops the period here (the
+  // tick sees it inactive) and in close() (refreshIfChanged early-outs closed).
+  private autoRefreshWho(now: number): void {
+    const w = this.deps.world();
+    const active = this.tab === 'who' && w.socialInfo !== null && w.spectating === null;
+    const step = whoAutoRefreshStep(this.whoAutoClock, now, active);
+    if (step.due) this.requestWho();
+    this.whoAutoClock = step.next;
   }
 
   // While the tab shows the pending state (no answer yet: the viewer's block
@@ -593,10 +618,12 @@ export class SocialWindow {
   }
 
   // Called each slow-HUD frame by the update loop: full rebuild on a structural
-  // change, else an in-place list refresh on a content change.
-  refreshIfChanged(): void {
+  // change, else an in-place list refresh on a content change. `now` is the
+  // HUD frame clock (ms), which paces the Who tab's auto-refresh.
+  refreshIfChanged(now: number = performance.now()): void {
     if (!this.isOpen) return;
     this.retryWhoIfPending();
+    this.autoRefreshWho(now);
     const struct = this.structSig();
     if (struct !== this.lastStruct) {
       this.lastStruct = struct;
@@ -659,7 +686,11 @@ export class SocialWindow {
   private whoAnswerId(info: WhoRosterInfo | null): number {
     if (info !== this.whoSeen) {
       this.whoSeen = info;
-      this.whoAnswerSeq++;
+      const digest = whoRosterDigest(info);
+      if (digest !== this.whoSeenDigest) {
+        this.whoSeenDigest = digest;
+        this.whoAnswerSeq++;
+      }
     }
     return this.whoAnswerSeq;
   }
@@ -870,6 +901,14 @@ export class SocialWindow {
             ? 'select[data-field="who-cls"]'
             : null
         : null;
+    // A row's whisper name button (the Who tab's only per-row control) carries a
+    // focus key, so a refreshed answer hands focus back to the same player's
+    // button; if that player left the answer, to the Name header instead of
+    // dropping it out of the window's Tab trap.
+    const whisperFocus = this.tab === 'who' ? captureFocusKey(body) : null;
+    // The body is the scroller and survives the swap; carry its offset across
+    // explicitly so a refreshed list never jumps under the reader.
+    const scrollTop = body.scrollTop;
     const online = this.deps.world().socialInfo !== null;
     body.innerHTML =
       this.tab === 'raid'
@@ -907,6 +946,12 @@ export class SocialWindow {
       }
     }
     if (whoFocus) (body.querySelector(whoFocus) as HTMLElement | null)?.focus();
+    if (whisperFocus !== null)
+      restoreFirstEnabled([
+        findFocusKey(body, whisperFocus),
+        body.querySelector<HTMLElement>('[data-act="who-sort"][data-key="name"]'),
+      ]);
+    body.scrollTop = scrollTop;
   }
 
   // The single delegated row handler (click + whisper). Resolves the nearest
@@ -1454,7 +1499,7 @@ export class SocialWindow {
         const tip = esc(dotTitle(true, r.status, r.zone));
         const name = r.self
           ? `<span class="soc-name" style="--class-color:${classColorCss(r.cls)}">${esc(r.name)}</span>`
-          : `<button type="button" class="soc-name soc-link" style="--class-color:${classColorCss(r.cls)}" data-whisper="${esc(r.name)}" title="${esc(t('hud.social.whisperTitle', { name: r.name }))}">${esc(r.name)}</button>`;
+          : `<button type="button" class="soc-name soc-link" style="--class-color:${classColorCss(r.cls)}" data-whisper="${esc(r.name)}"${focusKeyAttr(`who-whisper:${r.name}`)} title="${esc(t('hud.social.whisperTitle', { name: r.name }))}">${esc(r.name)}</button>`;
         return (
           `<div class="soc-row soc-who-row" role="row" data-player="${esc(r.name)}">` +
           `<span class="soc-who-cell who-dot" role="cell"><span class="soc-dot ${r.dot}" title="${tip}"></span></span>` +

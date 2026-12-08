@@ -1058,10 +1058,14 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
   // The Social window's row right-click: ONE row rect, read lazily and only when a
   // contextmenu arrives at 0,0 (a keyboard or synthetic open), to seat the player
   // menu under the row. A pointer right-click uses its own coords and reads nothing;
-  // no repaint or clock ever reaches it.
+  // no repaint or clock ever reaches it. Plus the list body's scroll offset: ONE
+  // read before a list rebuild swaps the rows and ONE write after (any tab), so a
+  // Who tab refresh (and any presence repaint) never jumps the list. It runs per
+  // rebuild behind the window's signature, never per slow tick: an unchanged Who
+  // auto-refresh answer is digested away and rebuilds nothing.
   {
     file: 'social_window.ts',
-    reflowAllow: { '.getBoundingClientRect': 1 },
+    reflowAllow: { '.getBoundingClientRect': 1, '.scrollTop': 2 },
     driverAllow: {},
   },
   // The two touch gesture layers of the mobile action ring, one entry each because they

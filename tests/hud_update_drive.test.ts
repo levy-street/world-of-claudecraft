@@ -1345,7 +1345,7 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
       module: 'social_window.ts',
       proof: 'if (struct !== this.lastStruct) {',
     },
-    why: 'the social window; a struct change rebuilds, a content change refreshes the list only',
+    why: 'the social window; a struct change rebuilds, a content change refreshes the list only, and an open Who tab re-asks the server every 10 s (whoAutoRefreshStep)',
   },
   {
     call: 'this.referralCards.update',

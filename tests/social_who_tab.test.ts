@@ -214,14 +214,20 @@ describe('Who tab: request on select, paint on answer', () => {
     expect((document.activeElement as HTMLElement | null)?.dataset.key).toBe('level');
     expect(root.querySelector('.soc-who-list')).toBe(list);
     // a repaint the tab DOES need (a fresh answer) hands focus back to the same header
-    world.whoInfo = { ...ROSTER, rows: [...ROSTER.rows] };
+    world.whoInfo = {
+      ...ROSTER,
+      rows: [{ ...ROSTER.rows[0], level: 31 }, ...ROSTER.rows.slice(1)],
+    };
     win.refreshIfChanged();
     expect(root.querySelector('.soc-who-list')).not.toBe(list);
     expect((document.activeElement as HTMLElement | null)?.dataset.key).toBe('level');
     // and the class chip survives a repaint the same way
     const select = root.querySelector('select[data-field="who-cls"]') as HTMLSelectElement;
     select.focus();
-    world.whoInfo = { ...ROSTER, rows: [...ROSTER.rows] };
+    world.whoInfo = {
+      ...ROSTER,
+      rows: [{ ...ROSTER.rows[0], level: 32 }, ...ROSTER.rows.slice(1)],
+    };
     win.refreshIfChanged();
     expect(document.activeElement).toBe(root.querySelector('select[data-field="who-cls"]'));
   });
@@ -474,6 +480,155 @@ describe('Who tab: request on select, paint on answer', () => {
     world.whoInfo = { ...ROSTER, total: 500 };
     win.refreshIfChanged();
     expect(root.querySelector('.soc-who-capped')?.textContent).toContain('first 3');
+  });
+});
+
+describe('Who tab: 10 s auto-refresh on the slow tick', () => {
+  const PERIOD = 10_000;
+
+  // Open on the Who tab at t0 with an answer in hand, and clear the open's ask.
+  function openWithAnswer(filter = ''): SocialWindow {
+    const win = makeWindow();
+    win.openWhoTab(filter);
+    world.whoInfo = { ...ROSTER, filter };
+    win.refreshIfChanged(0);
+    world.whoRequest.mockClear();
+    return win;
+  }
+
+  it('starts on open and re-asks every 10 s with the same filter', () => {
+    const win = openWithAnswer('Moon');
+    win.refreshIfChanged(PERIOD - 500);
+    expect(world.whoRequest).not.toHaveBeenCalled();
+    win.refreshIfChanged(PERIOD);
+    expect(world.whoRequest).toHaveBeenCalledTimes(1);
+    expect(world.whoRequest).toHaveBeenLastCalledWith('Moon');
+    win.refreshIfChanged(PERIOD + 500);
+    win.refreshIfChanged(2 * PERIOD - 500);
+    expect(world.whoRequest).toHaveBeenCalledTimes(1);
+    win.refreshIfChanged(2 * PERIOD);
+    expect(world.whoRequest).toHaveBeenCalledTimes(2);
+    expect(world.whoRequest).toHaveBeenLastCalledWith('Moon');
+  });
+
+  it('a manual search restarts the period under the new filter', () => {
+    const win = openWithAnswer();
+    win.refreshIfChanged(6000);
+    const input = root.querySelector('input[data-field="who"]') as HTMLInputElement;
+    input.value = 'Pact';
+    (root.querySelector('[data-act="who-search"]') as HTMLElement).click();
+    expect(world.whoRequest).toHaveBeenCalledTimes(1);
+    world.whoInfo = { ...ROSTER, filter: 'Pact' };
+    win.refreshIfChanged(6500);
+    win.refreshIfChanged(PERIOD);
+    expect(world.whoRequest).toHaveBeenCalledTimes(1);
+    win.refreshIfChanged(6500 + PERIOD);
+    expect(world.whoRequest).toHaveBeenCalledTimes(2);
+    expect(world.whoRequest).toHaveBeenLastCalledWith('Pact');
+  });
+
+  it('stops on a tab switch and never asks from another tab', () => {
+    const win = openWithAnswer();
+    win.refreshIfChanged(5000);
+    clickTab('friends');
+    for (let now = 5500; now <= 4 * PERIOD; now += 500) win.refreshIfChanged(now);
+    expect(world.whoRequest).not.toHaveBeenCalled();
+  });
+
+  it('stops when the window closes (the slow tick keeps running)', () => {
+    const win = openWithAnswer();
+    win.refreshIfChanged(5000);
+    win.close();
+    for (let now = 5500; now <= 4 * PERIOD; now += 500) win.refreshIfChanged(now);
+    expect(world.whoRequest).not.toHaveBeenCalled();
+    // reopening starts a fresh period from the reopen, not the stale one
+    win.toggle();
+    expect(world.whoRequest).toHaveBeenCalledTimes(1);
+    win.refreshIfChanged(4 * PERIOD + 500);
+    win.refreshIfChanged(5 * PERIOD);
+    expect(world.whoRequest).toHaveBeenCalledTimes(1);
+    win.refreshIfChanged(5 * PERIOD + 500);
+    expect(world.whoRequest).toHaveBeenCalledTimes(2);
+  });
+
+  it('never asks offline or while spectating', () => {
+    const win = openWithAnswer();
+    world.spectating = 'Arena';
+    for (let now = 500; now <= 3 * PERIOD; now += 500) win.refreshIfChanged(now);
+    world.spectating = null;
+    world.socialInfo = null;
+    for (let now = 3 * PERIOD; now <= 6 * PERIOD; now += 500) win.refreshIfChanged(now);
+    expect(world.whoRequest).not.toHaveBeenCalled();
+  });
+
+  it('a refreshed answer keeps the scroll offset and a focused whisper button', () => {
+    const win = openWithAnswer();
+    const body = root.querySelector('.soc-body') as HTMLElement;
+    // happy-dom has no layout, so model what a real browser may do when the
+    // rows are swapped out from under the scroller: the offset clamps to 0.
+    const proto = Object.getPrototypeOf(body) as object;
+    const inner = (Object.getOwnPropertyDescriptor(proto, 'innerHTML') ??
+      Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML')) as PropertyDescriptor;
+    Object.defineProperty(body, 'innerHTML', {
+      configurable: true,
+      get() {
+        return inner.get?.call(this);
+      },
+      set(html: string) {
+        inner.set?.call(this, html);
+        (this as HTMLElement).scrollTop = 0;
+      },
+    });
+    body.scrollTop = 120;
+    (root.querySelector('[data-whisper="Mira"]') as HTMLElement).focus();
+    world.whoInfo = {
+      ...ROSTER,
+      rows: [{ ...ROSTER.rows[0], zone: 'Thornpeak' }, ...ROSTER.rows.slice(1)],
+    };
+    win.refreshIfChanged(PERIOD);
+    expect(body.scrollTop).toBe(120);
+    const focused = document.activeElement as HTMLElement | null;
+    expect(focused?.dataset.whisper).toBe('Mira');
+    expect(body.contains(focused)).toBe(true);
+  });
+  it('an unchanged re-answer rebuilds nothing (focus and the list node stay put)', () => {
+    const win = openWithAnswer();
+    const list = root.querySelector('.soc-who-list');
+    (root.querySelector('[data-whisper="Bryn"]') as HTMLElement).focus();
+    const focused = document.activeElement;
+    // ClientWorld mints a fresh object per frame; same rows means same paint
+    world.whoInfo = { ...ROSTER, rows: ROSTER.rows.map((r) => ({ ...r })) };
+    win.refreshIfChanged(PERIOD);
+    expect(root.querySelector('.soc-who-list')).toBe(list);
+    expect(document.activeElement).toBe(focused);
+  });
+
+  it('a focused player who left the answer hands focus to the Name header, not the page', () => {
+    const win = openWithAnswer();
+    (root.querySelector('[data-whisper="Mira"]') as HTMLElement).focus();
+    world.whoInfo = { ...ROSTER, total: 2, rows: ROSTER.rows.filter((r) => r.name !== 'Mira') };
+    win.refreshIfChanged(PERIOD);
+    const focused = document.activeElement as HTMLElement | null;
+    expect(focused?.dataset.act).toBe('who-sort');
+    expect(focused?.dataset.key).toBe('name');
+  });
+
+  it('stops when the raid context menu switches the open window to the raid tab', () => {
+    const win = openWithAnswer();
+    win.selectRaidTab();
+    for (let now = 500; now <= 4 * PERIOD; now += 500) win.refreshIfChanged(now);
+    expect(world.whoRequest).not.toHaveBeenCalled();
+  });
+
+  it('stops on a keyboard tab switch (ArrowRight off the Who tab)', () => {
+    const win = openWithAnswer();
+    const whoTab = root.querySelector('[data-tab="who"]') as HTMLElement;
+    whoTab.focus();
+    whoTab.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(root.querySelector('.soc-tab.on')?.getAttribute('data-tab')).not.toBe('who');
+    world.whoRequest.mockClear();
+    for (let now = 500; now <= 4 * PERIOD; now += 500) win.refreshIfChanged(now);
+    expect(world.whoRequest).not.toHaveBeenCalled();
   });
 });
 
