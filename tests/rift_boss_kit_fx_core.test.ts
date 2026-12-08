@@ -99,6 +99,95 @@ const ALL_EFFECTS: RiftKitEffectView[] = [
       winnerId: phase === 'result' ? 2 : null,
     }),
   ),
+  ...(['held', 'shatter', 'thawed'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'heart',
+      phase,
+      carrierId: 2,
+      passes: 1,
+      held: 3,
+      holdLimit: 8,
+      power: 1.5,
+    }),
+  ),
+  { ...base, kind: 'heartPass', fromId: 2, toId: 3 },
+  ...(['cast', 'hit'] as const).flatMap((phase) =>
+    (['cone', 'nova'] as const).map(
+      (shape): RiftKitEffectView => ({
+        ...base,
+        kind: 'frostStrike',
+        phase,
+        shape,
+        sourceId: 10,
+        x: 0,
+        z: 0,
+        angle: 0,
+        arc: 1.2,
+        radius: 13,
+        echo: false,
+      }),
+    ),
+  ),
+  ...(['frozen', 'repeat', 'shatter'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'echo',
+      phase,
+      echoId: 11,
+      x: 0,
+      z: 0,
+      facing: 0,
+    }),
+  ),
+  ...(['climb', 'stalk', 'lock', 'drop'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'ambush',
+      phase,
+      bossId: 10,
+      preyId: 2,
+      x: 0,
+      z: 0,
+      radius: 3.5,
+      splashRadius: 8,
+    }),
+  ),
+  ...(['weave', 'set'] as const).map(
+    (phase): RiftKitEffectView => ({ ...base, kind: 'threads', phase, width: 0.6, threads: [] }),
+  ),
+  {
+    ...base,
+    kind: 'pounce',
+    bossId: 10,
+    targetId: 2,
+    fromX: 0,
+    fromZ: 0,
+    toX: 3,
+    toZ: 3,
+  },
+  ...(['risen', 'ended'] as const).flatMap((phase) =>
+    (['curse', 'divide'] as const).map(
+      (mode): RiftKitEffectView => ({ ...base, kind: 'skeleton', phase, mode, targetId: 2 }),
+    ),
+  ),
+  ...(['split', 'swap'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'divide',
+      phase,
+      window: 1,
+      windows: 3,
+      skeletonIds: [2],
+      livingIds: [3],
+      shadeIds: [20],
+    }),
+  ),
+  ...(['claw', 'wall', 'burst'] as const).map(
+    (action): RiftKitEffectView => ({ ...base, kind: 'boneAct', action, sourceId: 2, targetId: 3 }),
+  ),
+  { ...base, kind: 'heat', max: 100, entries: [{ id: 2, heat: 50 }] },
+  { ...base, kind: 'discharge', sourceId: 2, targetId: 10, power: 0.7 },
 ];
 
 const TIERS: GfxTier[] = ['low', 'medium', 'high', 'ultra', 'insane'];
@@ -127,6 +216,20 @@ describe('rift boss kit fx: layers and presets', () => {
       'duel-ring',
       'duel-bars',
       'shard-impact',
+      'shard-fall',
+      'tether-shackle',
+      'brute-accent',
+      'heart-ring',
+      'frost-telegraph',
+      'echo-shell',
+      'ambush-shadow',
+      'ambush-lock',
+      'thread-silk',
+      'divide-marker',
+      'divide-shade',
+      'skeleton-aura',
+      'heat-aura',
+      'heat-burn',
     ] as const) {
       expect(riftKitLayerRequired(layer)).toBe(true);
       expect(riftKitLayerVisible(layer, 'low')).toBe(true);
@@ -163,8 +266,12 @@ describe('rift boss kit fx: palettes', () => {
     expect(RIFT_KIT_PALETTES.storm.primary).toBe(0x3fb2ff);
     expect(RIFT_KIT_PALETTES.tide.primary).toBe(0x22d3c5);
     expect(RIFT_KIT_PALETTES.brute.primary).toBe(0xffa531);
+    expect(RIFT_KIT_PALETTES.frost.primary).toBe(0x6fd8ff);
+    expect(RIFT_KIT_PALETTES.venom.primary).toBe(0x8cff3a);
+    expect(RIFT_KIT_PALETTES.necro.primary).toBe(0x4dff9a);
+    expect(RIFT_KIT_PALETTES.ember.primary).toBe(0xff6a1a);
     const primaries = new Set(Object.values(RIFT_KIT_PALETTES).map((p) => p.primary));
-    expect(primaries.size).toBe(4);
+    expect(primaries.size).toBe(8);
   });
 });
 
