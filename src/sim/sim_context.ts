@@ -32,6 +32,7 @@ import type { MobScanCounters } from './mob/scan_counters';
 import type { ObjectMoves } from './moved_objects';
 import type { CommissionOrder } from './professions/commission_order';
 import type { FeastState } from './professions/feast';
+import type { FishingSchoolState } from './professions/fishing_schools';
 import type { PendingProjectile } from './projectile_travel';
 import type { HillState } from './pvp/hill';
 import type { HillSpotProbe } from './pvp/hill_rules';
@@ -193,6 +194,8 @@ export interface SimContextPrimitives {
   // mutated in place. TRANSIENT by design: never serialized anywhere (the
   // feast module's header owns the rationale).
   readonly feasts: Map<number, FeastState>;
+  // Live schools of fish (professions/fishing_schools.ts). Backing state on Sim.
+  readonly fishingSchools: FishingSchoolState;
   // The monotonically increasing entity-id counter (I1). Read-write so spawners (I1's
   // claimInstance) allocate ids exactly as `this.nextId++` did on Sim.
   nextId: number;
@@ -1371,6 +1374,9 @@ export function createSimContext(host: SimContextHost): SimContext {
     },
     get feasts() {
       return host.feasts;
+    },
+    get fishingSchools() {
+      return host.fishingSchools;
     },
     get nextId() {
       return host.nextId;

@@ -273,6 +273,7 @@ import { assembleEventsFrame, filterRoutableEvents, serializeEventFragments } fr
 import { buildEventPidIndex, forEachSelectedEventIndex } from './event_pid_index';
 import { appendFarmPlotsWire, dispatchFarmingCommand } from './farming_commands';
 import { fishingBandLabel, isKoi, isRodFeeRecipe } from './fishing_telemetry';
+import { fishingTournamentJoin } from './fishing_tournament';
 import { type FlairCommandHost, handleFlairChatCommand } from './flair_command';
 import { dispatchGatheringGoalCommand } from './gathering_goal_commands';
 import { appendGatheringGoalSelfWire } from './gathering_goal_wire';
@@ -3374,6 +3375,7 @@ export class GameServer {
     this.mountItems.join(session, meta.accountMountItems);
     this.sessionsByCharacterId.set(characterId, session);
     this.membership.onJoin(session);
+    fishingTournamentJoin(session.accountId, pid); // worn rod skin (fishing_rod_skins.ts)
     this.referral.attach(session);
     this.accountSocial.add(session);
     this.vault.onJoin(pid, characterId);

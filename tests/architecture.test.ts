@@ -210,6 +210,7 @@ describe('live graphics profile architecture', () => {
 const UI_PURE_CORES = [
   'src/ui/hud/referral_cards/referral_reward_core.ts',
   'src/ui/hud/courier/courier_core.ts',
+  'src/ui/hud/professions/fishing_school_view.ts',
   'src/ui/hud/referral_cards/referral_cards_view.ts',
   // Whether the "restoring graphics" note shows over the held 3D view.
   'src/ui/graphics_restore_note_view.ts',
@@ -287,6 +288,8 @@ const UI_PURE_CORES = [
   'src/ui/hud/reputation/reputation_view.ts',
   // The Currencies tab's balances (src/ui/hud/currencies/).
   'src/ui/hud/currencies/currencies_view.ts',
+  // The Tournament Master's shop shelves (src/ui/hud/fishing_tournament/).
+  'src/ui/hud/fishing_tournament/tournament_shop_view.ts',
   // The map rail's world-quest section: the character's board, the shared
   // selection and the daily replacement's availability (src/ui/hud/map/).
   'src/ui/hud/map/world_quest_rail_view.ts',
@@ -907,9 +910,13 @@ const DOM_GLOBAL_VALUE_ALLOWLIST = new Set([join(repoRoot, 'src/ui/safe_local_st
 // post_bloom_shader_core is the host-agnostic GLSL source patch for the
 // identity tint terms in UnrealBloom's composite shader.
 const RENDER_PURE_CORES = [
+  // the fishing line's sag from the rod tip to the float (fishing_bobber.ts)
+  'src/render/fishing_line_core.ts',
   'src/render/courier_visual_core.ts',
   // the lantern horse's ember rates and hoof-strike weight (mount_embers.ts)
   'src/render/mount_embers_core.ts',
+  // the per-species color a school of fish and its map mark share
+  'src/render/fish_tint_core.ts',
   // the destrier's standing rear-up trigger and hop cancel (mount_presentation.ts)
   'src/render/mount_rear_core.ts',
   // the per-skin swing trail lookup (renderer.ts triggerAttack)

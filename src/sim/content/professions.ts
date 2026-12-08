@@ -246,14 +246,21 @@ export const HARVEST_COMPONENT_SPECIMENS: Readonly<Record<string, string>> = {
 // only when the bonus changed the granted outcome (R42); tool rarity buys
 // extra STARTING charges rather than cheaper spends. `kind` selects which
 // harvest/craft outcome field the bonus adjusts.
-export type ToolEffectId = 'gatherers_cache' | 'artisans_eye' | 'quickening_charm' | 'makers_charm';
+export type ToolEffectId =
+  | 'gatherers_cache'
+  | 'artisans_eye'
+  | 'quickening_charm'
+  | 'makers_charm'
+  | 'sunglint_lure';
 
 export interface ToolEffectDef {
   id: ToolEffectId;
   name: string;
   description: string;
   icon: string;
-  kind: 'quantity' | 'quality' | 'respawnSpeed';
+  kind: 'quantity' | 'quality' | 'respawnSpeed' | 'prizedCatch';
+  /** Set when the effect fits one profession's tool only (a fishing lure). */
+  professionId?: GatheringProfessionId;
   /** Magnitude applied to the outcome field while durability remains. */
   bonus: number;
   /** Charges the effect starts with when freshly slotted onto a tool. */
@@ -320,6 +327,18 @@ export const TOOL_EFFECTS: Record<ToolEffectId, ToolEffectDef> = {
     startingDurability: 20,
     craftId: 'engineering',
   },
+  // The rod's charm (professions/lures.ts). Its bonus is a chance, not a count.
+  sunglint_lure: {
+    id: 'sunglint_lure',
+    name: 'Sunglint Lure',
+    icon: 'sunglint_lure',
+    description: 'Slotted onto a fishing rod: may turn a regular catch into the prized fish.',
+    kind: 'prizedCatch',
+    professionId: 'fishing',
+    bonus: 0.15,
+    startingDurability: 20,
+    craftId: 'enchanting',
+  },
 };
 
 // Stable iteration order, used the same way GATHERING_PROFESSION_IDS is.
@@ -328,6 +347,7 @@ export const TOOL_EFFECT_IDS: ToolEffectId[] = [
   'artisans_eye',
   'quickening_charm',
   'makers_charm',
+  'sunglint_lure',
 ];
 // Ten-craft ring content: pure data plus pure helper functions. No engine logic,
 // no mechanic wiring: this file only defines the ring geometry (order, pole tags)

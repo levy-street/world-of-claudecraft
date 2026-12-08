@@ -6,6 +6,12 @@ import type { ClipMap } from './manifest';
 import type { WocFit } from './woc_armor_core';
 import { WOC_AUTO_ATTACK_NAMES } from './woc_autoattack_core';
 
+/** The fishing cast out and wait (fishing_pose.ts), a library of their own: loaded
+ *  with the body, never before world entry (tests/woc_entry_preload.test.ts). */
+export function wocFishingAnimsUrl(fit: WocFit): string {
+  return `models/chars/players/woc_keyed/woc_fishing_${fit}.glb`;
+}
+
 export function wocKeyedAnimsUrl(fit: WocFit): string {
   // Beside, not inside, the artist's delivery directory (players/woc/).
   return `models/chars/players/woc_keyed/woc_${fit}.glb`;

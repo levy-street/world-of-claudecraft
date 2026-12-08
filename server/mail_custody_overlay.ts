@@ -36,6 +36,7 @@ import {
   type LetterDef,
   MEMBERSHIP_ANNUAL_LETTER,
   MEMBERSHIP_TOKEN_LETTER,
+  TOURNAMENT_REWARD_LETTER,
   WOC_MARKET_DELIVERY_LETTER,
   WOC_MARKET_RETURN_LETTER,
   WOC_MARKET_SOLD_LETTER,
@@ -74,7 +75,8 @@ export type CustodyParcelLetter =
   | 'sold_notice'
   | 'vault_reward'
   | 'membership_token'
-  | 'membership_annual';
+  | 'membership_annual'
+  | 'tournament_reward';
 
 /** The letter templates by overlay kind. A replayed parcel uses the same
  *  static letter and its own stored coin and item payload. */
@@ -85,6 +87,7 @@ export const CUSTODY_PARCEL_LETTERS: Record<CustodyParcelLetter, LetterDef> = {
   vault_reward: HOARD_REWARD_LETTER,
   membership_token: MEMBERSHIP_TOKEN_LETTER,
   membership_annual: MEMBERSHIP_ANNUAL_LETTER,
+  tournament_reward: TOURNAMENT_REWARD_LETTER,
 };
 
 export interface CustodyParcelRow {

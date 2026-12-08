@@ -680,7 +680,7 @@ describe('REFERENTIAL INTEGRITY', () => {
     expect(INSCRIPTION_RECIPES).toHaveLength(7);
     expect(INTERMEDIATE_RECIPES).toHaveLength(10);
     expect(ROD_RECIPES).toHaveLength(3);
-    expect(TOOL_EFFECT_RECIPES).toHaveLength(2);
+    expect(TOOL_EFFECT_RECIPES).toHaveLength(3); // the Sunglint Lure is the third
     // FOUR since masterwrought Phase 11j added the apex rung. All four stay
     // trainer-taught, so unlike the rod and farm sets the hoe term needs no
     // channel split: the whole list still feeds the sum above.

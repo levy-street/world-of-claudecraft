@@ -3541,6 +3541,72 @@ export const zh_CN: EnTranslations = {
       "takeAllAria": "全部取出：{item}",
       "tooltip": "可不占背包空间地保存任意数量的战利品颅骨。它在背包中时，你拾取的颅骨会直接放入其中。点击背包中的它可存入或取出颅骨。"
     },
+    "fishingTournament": {
+      "eventName": "钓鱼大赛",
+      "catchLine": "你钓到一条{name}，重{weight}磅，已将它放生。本轮总重：{total}磅。",
+      "heatStart": "钓鱼大赛第{heat}轮（共3轮）开始了！带上渔获篮，接下来一小时在任意鱼群垂钓。",
+      "heatEnd": "钓鱼大赛第{heat}轮（共3轮）结束了。",
+      "heatEndScored": "钓鱼大赛第{heat}轮（共3轮）结束了。你钓到{total}磅，名列第{place}。",
+      "heatOver": "本轮在你钓上那条鱼之前就结束了。",
+      "species": {
+        "spritefin_darter": "灵鳍镖鱼",
+        "ribbonback_bream": "彩带鳊鱼",
+        "crowned_kingjaw": "王冠巨颚鱼"
+      },
+      "poolName": "比赛鱼群",
+      "poolHint": "任何鱼竿、任何技能均可。带上渔获篮即可在此垂钓。",
+      "tab": "钓鱼大赛",
+      "rowCurrent": "当前成绩",
+      "rowWinners": "最近获胜者",
+      "rowOverall": "总排行榜",
+      "liveHeat": "第{heat}轮（共3轮）进行中：剩余{time}。",
+      "weekendSoFar": "{date}周末：目前每位钓手的最佳一轮。下一轮：{time}。",
+      "nextHeat": "下一轮：{time}。",
+      "schedule": "每月第一个和第三个星期六举行三轮、每轮一小时的比赛。以你的最佳一轮计分；周末结束后发放代币。",
+      "winnersOf": "{date}周末，{count}名钓手。",
+      "noWinners": "尚未决出任何一届比赛。",
+      "noScores": "还没有人钓到鱼。",
+      "noOverall": "还没有人获得代币。",
+      "colPlace": "名次",
+      "colAngler": "钓手",
+      "colWeight": "重量",
+      "colTokens": "代币",
+      "colWins": "冠军",
+      "pounds": "{weight}磅",
+      "yourPlace": "你：第{place}名",
+      "yourTokens": "你的比赛代币：{count}",
+      "basketTooltip": "放在背包中即可参加钓鱼大赛。每条鱼都会称重后放生，篮子里不会装任何东西。",
+      "shopPrice": "{count}枚代币",
+      "shopOwned": "已拥有",
+      "shopBuy": "Buy",
+      "shopBuyAria": "用{count}枚代币购买{item}",
+      "shopMail": "奖励会寄到任意邮箱。",
+      "shopVisit": "前往任意渡口找霍利斯·芦水使用你的代币。",
+      "shopRealmOnly": "比赛代币保存在服务器上。登录后才能使用。",
+      "shopBought": "购买成功！奖励已通过邮件寄出。",
+      "shopBoughtSkin": "购买成功！可在这里或外观窗口中装备。",
+      "shopTitle": "比赛奖励",
+      "shopConfirm": "确认：{count}枚代币",
+      "shelfRods": "鱼竿",
+      "shelfGoods": "鱼饵与头衔",
+      "shelfSkins": "鱼竿皮肤",
+      "skinsNote": "鱼竿皮肤会改变你账号下所有角色钓鱼时手持鱼竿的外观。",
+      "rodSkins": {
+        "gilded_reel": "镀金渔轮",
+        "osmium_glowreel": "锇光渔轮",
+        "emberdrake_rod": "余烬龙竿",
+        "cogwound_rod": "齿轮绕竿",
+        "sweetheart_rod": "甜心鱼竿"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "配金色线杯渔轮的金色鱼竿，不时有一道闪光沿竿身而上。",
+        "osmium_glowreel": "浅色竿身上装着环纹锇线杯，笼罩在淡淡的紫光中。",
+        "emberdrake_rod": "渔轮上是一圈利爪环绕的龙眼，红色网纹握把里流淌着熔岩纹。",
+        "cogwound_rod": "钢壳中三枚齿轮来回摆动，配铆钉箍带与黄铜套环。",
+        "sweetheart_rod": "轻轻跳动的心形渔轮，配粉色缠绕握把。"
+      },
+      "gossipRewards": "比赛奖励"
+    },
     "warfareShop": {
       "gossipOption": "浏览战争套装",
       "gossipOptionAria": "浏览 {name} 提供的战争套装商店",
@@ -3616,6 +3682,8 @@ export const zh_CN: EnTranslations = {
       "honorNote": "战场、竞技场与世界任务",
       "delveMarkNote": "已完成的探险",
       "wocTokenNote": "已关联钱包的余额",
+      "tournamentToken": "比赛代币",
+      "tournamentTokenNote": "钓鱼大赛，可在霍利斯·芦水处使用",
       "walletNotLinked": "未关联钱包",
       "wocPreview": "预览余额，尚未验证",
       "lifetime": "累计 {amount}",
@@ -6074,6 +6142,24 @@ export const zh_CN: EnTranslations = {
       "harvestLineQty": "你剥取了：{name} x{qty}。",
       "harvestSpecimenLine": "你还获得了{name}。",
       "catchLine": "你钓上了：{name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "镜鳟鱼",
+          "raw_bog_eel": "沼泽鳗鱼",
+          "raw_stonescale_carp": "板鳍鲤鱼",
+          "raw_deepbarb_catfish": "深棘鲶鱼",
+          "raw_hollowgill_sturgeon": "空鳃鲟鱼",
+          "raw_stillmere_salmon": "静湖鲑鱼"
+        },
+        "shoal": "{fish}小鱼群",
+        "school": "{fish}大鱼群",
+        "rich": "鱼量是小鱼群的两倍",
+        "regular": "普通：{fish}",
+        "prized": "珍贵：{fish}",
+        "rod": "需要{tier}级鱼竿",
+        "skill": "需要钓鱼{skill}",
+        "empty": "你已钓完这里的所有鱼"
+      },
       "biteLine": "有东西上钩了！",
       "gotAwayLine": "它跑掉了。",
       "earlyReelLine": "收线太早了，还没有鱼上钩。",
@@ -6117,7 +6203,8 @@ export const zh_CN: EnTranslations = {
         "mining": "你需要采矿{skill}才能挥动背包里已有的采矿镐。",
         "logging": "你需要伐木{skill}才能挥动背包里已有的伐木斧。",
         "herbalism": "你需要草药学{skill}才能使用背包里已有的草药镰。",
-        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。"
+        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。",
+        "fishing": "你需要钓鱼{skill}才能在此垂钓。"
       },
       "wieldUnmetCorpse": "你需要采集技能{skill}才能让最上等的工具派上用场。",
       "toolTierUnmetCorpse": "你需要{tier}阶采集工具才能取得最上等的材料。",
@@ -6387,7 +6474,8 @@ export const zh_CN: EnTranslations = {
         "gatherersCache": "采集者储囊",
         "artisansEye": "匠人之眼",
         "quickeningCharm": "回春符",
-        "makersCharm": "匠人护符"
+        "makersCharm": "匠人护符",
+        "sunglintLure": "日辉鱼饵"
       },
       "toolEffectTooltip": {
         "kind": "工具符咒",
@@ -6395,11 +6483,15 @@ export const zh_CN: EnTranslations = {
           "gatherersCache": "充能期间每次采集产出+1。",
           "artisansEye": "充能期间将收获品级提升1个工具等级。",
           "quickeningCharm": "缩短其触发的资源节点重生计时。",
-          "makersCharm": "充能期间每次采集产出+2，在农具上为+1。"
+          "makersCharm": "充能期间每次采集产出+2，在农具上为+1。",
+          "sunglintLure": "有充能时，每条上钩的普通鱼有{chance}%的几率变为珍贵鱼，且不计入鱼群原有的珍贵鱼数量。"
         },
         "howToSlot": "在专业窗口中将其镶嵌到采矿、伐木、草药学或耕作工具上。镶嵌后即消耗。",
         "charges": "普通品质工具初始有{base}次充能（稀有度每升一级+{bonus}次）。",
         "landOnly": "无法镶嵌到鱼竿上。",
+        "lureKind": "钓鱼鱼饵",
+        "lureHowToSlot": "在专业窗口中装到鱼竿上。装上后消耗。",
+        "lureOnly": "仅限鱼竿。每条上钩的普通鱼都会消耗1次充能，无论是否成功。珍贵鱼、日辉锦鲤和杂物不消耗。",
         "openProfessions": "打开专业窗口，将其镶嵌到采集工具上。"
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const zh_CN: EnTranslations = {
       "tabMounts": "坐骑",
       "tabSkins": "皮肤",
       "tabMech": "机甲",
+      "tabRods": "鱼竿皮肤",
       "buddyActive": "已召唤",
       "buddyDrag": "拖到动作条上",
       "legend": "账号：所有角色共享。角色：仅此角色。",
@@ -7330,7 +7423,9 @@ export const zh_CN: EnTranslations = {
       "skinsEmpty": "尚未拥有武器皮肤。请访问 WOC 商店。",
       "skinsApplyHint": "装备一件{type}后即可应用此皮肤。",
       "mechIntro": "战斗机甲会替换此角色的身体。一次只能穿戴一种配色。",
-      "mechEmpty": "尚未拥有战斗机甲配色。"
+      "mechEmpty": "尚未拥有战斗机甲配色。",
+      "rodsIntro": "钓鱼时手持鱼竿的外观。仅改变外观，渔获仍由背包里的鱼竿决定。鱼竿皮肤可用钓鱼大赛的代币获得。",
+      "rodSkinShop": "由霍利斯·芦水出售"
     },
     "reliquary": {
       "title": "圣物库",
@@ -8067,6 +8162,16 @@ export const zh_CN: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "输入无效。"
+    },
+    "fishing_tournament": {
+      "unknown_reward": "这里不出售该奖励。",
+      "not_in_world": "请进入本服务器的世界后再使用比赛代币。",
+      "not_at_master": "请站在渡口的霍利斯·芦水身旁使用比赛代币。",
+      "insufficient_tokens": "你的比赛代币不足。",
+      "already_owned": "你的账号已经拥有这个奖励。",
+      "busy": "已有一笔购买正在进行，请稍后再试。",
+      "failed": "购买未能完成，请稍后再试。",
+      "not_owned": "请先向霍利斯·芦水购买这款鱼竿皮肤。"
     },
     "guilds": {
       "invalid_roster_name": "公会名称无效。",
@@ -15652,6 +15757,8 @@ export const zh_CN: EnTranslations = {
         "readyOre": "可采集矿点",
         "readyWood": "可采伐木材点",
         "readyHerb": "可采集草药点",
+        "fishSchool": "鱼群",
+        "closedFishSchool": "鱼群，你无法垂钓",
         "readyLockedOre": "可采集矿点，工具未解锁",
         "readyLockedWood": "可采伐木材点，工具未解锁",
         "readyLockedHerb": "可采集草药点，工具未解锁",
@@ -20779,6 +20886,15 @@ export const zh_CN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "采集者储囊"
+      },
+      "sunglint_lure": {
+        "name": "日辉鱼饵"
+      },
+      "grand_angling_catch_basket": {
+        "name": "渔获篮"
+      },
+      "grand_angler_writ": {
+        "name": "大垂钓者委任状"
       },
       "artisans_eye": {
         "name": "匠人之眼"
@@ -27165,6 +27281,11 @@ export const zh_CN: EnTranslations = {
         "title": "南瓜灯守护者",
         "greeting": "南瓜点亮了，灯笼也挂起来了，那一定是南瓜灯之夜到了。去敲东溪、芬桥和高望城镇民的门，说出那句话：不给糖就捣蛋。大多数人会给你一颗糖，少数人会对你恶作剧。把糖带给我，我会跟你换些可以穿戴的东西。"
       },
+      "tournament_master": {
+        "name": "霍利斯·芦水",
+        "title": "大赛主持人",
+        "greeting": "钓鱼大赛，每月第一个和第三个星期六！带上渔获篮，你钓上的每条鱼都算数。"
+      },
       "reeve_ottoline": {
         "name": "镇务官奥托琳",
         "title": "灯湖镇镇务官",
@@ -30697,6 +30818,11 @@ export const zh_CN: EnTranslations = {
         "sender": "渡鸦邮驿",
         "subject": "您的会员代币",
         "body": "您购买的代币已随信附上。兑换可为账号增加30天会员时长，也可与其他冒险者交易。"
+      },
+      "tournament_reward_delivery": {
+        "sender": "霍利斯·芦水",
+        "subject": "你的比赛奖励",
+        "body": "钓得好！这是你用比赛代币购买的奖励。下一轮比赛见。"
       },
       "membership_annual_reward": {
         "sender": "鸦羽邮局",

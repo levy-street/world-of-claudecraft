@@ -47,6 +47,7 @@ import {
   CLAUDIUM_SPEND_PRE_AUTH_POLICY,
   DISCORD_POLICY,
   EPIC_LINK_POLICY,
+  FISHING_TOURNAMENT_WRITE_POLICY,
   MAP_MUTATION_POLICY,
   PUBLIC_READ_POLICY,
   type RateLimitPolicy,
@@ -93,6 +94,7 @@ import {
   CLAUDIUM_SPEND_MAX_PER_MINUTE,
   DISCORD_MAX_PER_MINUTE,
   EPIC_LINK_MAX_PER_MINUTE,
+  FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE,
   MAP_MUTATION_MAX_PER_MINUTE,
   PUBLIC_READ_MAX_PER_MINUTE,
   REPORTS_CREATE_MAX_PER_MINUTE,
@@ -285,6 +287,12 @@ describe('rate-limit POLICIES derive from the limiter constants and hold their v
       name: 'reports_create',
       source: REPORTS_CREATE_MAX_PER_MINUTE,
       limit: 10,
+    },
+    {
+      policy: FISHING_TOURNAMENT_WRITE_POLICY,
+      name: 'fishing_tournament_write',
+      source: FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE,
+      limit: 20,
     },
     { policy: DISCORD_POLICY, name: 'discord', source: DISCORD_MAX_PER_MINUTE, limit: 15 },
     // v0.20.0 release merge: the map editor buckets (shared with the legacy arms).

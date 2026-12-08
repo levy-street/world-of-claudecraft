@@ -101,6 +101,7 @@ const EXCLUDED: Record<string, string> = {
  *  auditing, and pinned equal to the sources' own `module` fields: a row added
  *  here to silence a hit, with no factory behind it, fails that pin. */
 const REGISTERED_MODULES = [
+  'fishing_rod_prop.ts',
   'world_quest_trace_materials.ts',
   'frost_nova_root_visual.ts',
   'ice_block_visual.ts',
@@ -279,7 +280,7 @@ describe('the lazy-material sweep', () => {
     // now mints no lazy module cache: gloam_field.ts builds its three
     // materials in its constructor): 23, 22.
     expect(hits.length).toBeGreaterThanOrEqual(23);
-    expect(hits.filter((hit) => hit.idiom === 'bundle')).toHaveLength(22);
+    expect(hits.filter((hit) => hit.idiom === 'bundle')).toHaveLength(23);
   });
 
   it('leaves no hit unregistered and unexcluded', () => {

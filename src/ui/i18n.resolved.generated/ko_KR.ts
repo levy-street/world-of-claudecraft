@@ -3541,6 +3541,72 @@ export const ko_KR: EnTranslations = {
       "takeAllAria": "모두 꺼내기: {item}",
       "tooltip": "가방 공간을 쓰지 않고 전리품 해골을 원하는 만큼 보관합니다. 가방에 있으면 주운 해골이 바로 들어갑니다. 가방에서 클릭하면 해골을 보관하거나 꺼낼 수 있습니다."
     },
+    "fishingTournament": {
+      "eventName": "대낚시 대회",
+      "catchLine": "{name}({weight}파운드)을(를) 낚아 풀어 주었습니다. 이번 회차 합계: {total}파운드.",
+      "heatStart": "대낚시 대회 {heat}회차(총 3회차)가 시작되었습니다! 낚시 바구니를 들고 앞으로 한 시간 동안 아무 물고기 떼에서나 낚시하세요.",
+      "heatEnd": "대낚시 대회 {heat}회차(총 3회차)가 끝났습니다.",
+      "heatEndScored": "대낚시 대회 {heat}회차(총 3회차)가 끝났습니다. {total}파운드를 낚아 {place}위를 차지했습니다.",
+      "heatOver": "물고기를 낚기 전에 회차가 끝났습니다.",
+      "species": {
+        "spritefin_darter": "요정지느러미 다터",
+        "ribbonback_bream": "리본등 도미",
+        "crowned_kingjaw": "왕관 큰턱고기"
+      },
+      "poolName": "대회 물고기 떼",
+      "poolHint": "낚싯대와 숙련도에 상관없습니다. 낚시 바구니만 있으면 여기서 낚시할 수 있습니다.",
+      "tab": "낚시 대회",
+      "rowCurrent": "현재 점수",
+      "rowWinners": "최근 우승자",
+      "rowOverall": "종합 순위",
+      "liveHeat": "{heat}회차(총 3회차) 진행 중: {time} 남음.",
+      "weekendSoFar": "{date} 주말: 지금까지 낚시꾼별 최고 회차. 다음 회차: {time}.",
+      "nextHeat": "다음 회차: {time}.",
+      "schedule": "매달 첫째와 셋째 토요일에 한 시간짜리 회차를 세 번 엽니다. 최고 회차가 기록되며, 토큰은 주말이 끝나면 지급됩니다.",
+      "winnersOf": "{date} 주말, 낚시꾼 {count}명.",
+      "noWinners": "아직 결정된 대회가 없습니다.",
+      "noScores": "아직 아무도 물고기를 낚지 못했습니다.",
+      "noOverall": "아직 아무도 토큰을 얻지 못했습니다.",
+      "colPlace": "순위",
+      "colAngler": "낚시꾼",
+      "colWeight": "무게",
+      "colTokens": "토큰",
+      "colWins": "우승",
+      "pounds": "{weight}파운드",
+      "yourPlace": "나: {place}위",
+      "yourTokens": "내 대회 토큰: {count}",
+      "basketTooltip": "가방에 넣어 두면 대낚시 대회에 참가할 수 있습니다. 모든 물고기는 무게를 잰 뒤 풀어 주며, 바구니에는 아무것도 들어가지 않습니다.",
+      "shopPrice": "토큰 {count}개",
+      "shopOwned": "보유 중",
+      "shopBuy": "Buy",
+      "shopBuyAria": "토큰 {count}개로 {item} 구매",
+      "shopMail": "보상은 아무 우편함에서나 받을 수 있습니다.",
+      "shopVisit": "토큰을 쓰려면 나루터에서 홀리스 리드워터를 찾아가세요.",
+      "shopRealmOnly": "대회 토큰은 렐름에 보관됩니다. 쓰려면 로그인하세요.",
+      "shopBought": "구매했습니다! 보상이 우편으로 발송되었습니다.",
+      "shopBoughtSkin": "구매했습니다! 여기나 꾸미기 창에서 착용하세요.",
+      "shopTitle": "대회 보상",
+      "shopConfirm": "확인: 토큰 {count}개",
+      "shelfRods": "낚싯대",
+      "shelfGoods": "미끼와 칭호",
+      "shelfSkins": "낚싯대 스킨",
+      "skinsNote": "낚싯대 스킨은 계정의 모든 캐릭터가 낚시할 때 드는 낚싯대의 외형을 바꿉니다.",
+      "rodSkins": {
+        "gilded_reel": "금박 릴",
+        "osmium_glowreel": "오스뮴 빛 릴",
+        "emberdrake_rod": "잿불용 낚싯대",
+        "cogwound_rod": "톱니감개 낚싯대",
+        "sweetheart_rod": "연인의 낚싯대"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "금 스풀 릴을 단 금빛 낚싯대. 이따금 반짝임이 대를 타고 올라갑니다.",
+        "osmium_glowreel": "옅은 대에 고리 무늬 오스뮴 스풀, 희미한 보랏빛에 감싸여 있습니다.",
+        "emberdrake_rod": "릴에는 발톱에 둘러싸인 용의 눈, 붉은 격자 손잡이에는 용암 줄기.",
+        "cogwound_rod": "강철 틀 안에서 흔들리는 톱니 세 개, 리벳 박힌 띠와 황동 고리.",
+        "sweetheart_rod": "부드럽게 고동치는 하트 모양 릴, 분홍 감개 손잡이."
+      },
+      "gossipRewards": "대회 보상"
+    },
     "warfareShop": {
       "gossipOption": "워페어 세트 둘러보기",
       "gossipOptionAria": "{name}이(가) 운영하는 워페어 세트 상점 둘러보기",
@@ -3616,6 +3682,8 @@ export const ko_KR: EnTranslations = {
       "honorNote": "전장, 투기장, 전역 퀘스트",
       "delveMarkNote": "완료한 델브",
       "wocTokenNote": "연동된 지갑 잔액",
+      "tournamentToken": "대회 토큰",
+      "tournamentTokenNote": "대낚시 대회. 홀리스 리드워터에게서 사용",
       "walletNotLinked": "연동된 지갑 없음",
       "wocPreview": "미검증 미리보기 잔액",
       "lifetime": "누적 {amount}",
@@ -6074,6 +6142,24 @@ export const ko_KR: EnTranslations = {
       "harvestLineQty": "{name}을(를) {qty}개 채취했습니다.",
       "harvestSpecimenLine": "추가로 {name}을(를) 얻었습니다.",
       "catchLine": "{name}을(를) 낚아 올렸습니다",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "거울송어",
+          "raw_bog_eel": "늪지 뱀장어",
+          "raw_stonescale_carp": "석판지느러미 잉어",
+          "raw_deepbarb_catfish": "심가시 메기",
+          "raw_hollowgill_sturgeon": "빈아가미 철갑상어",
+          "raw_stillmere_salmon": "고요호 연어"
+        },
+        "shoal": "{fish} 작은 떼",
+        "school": "{fish} 큰 떼",
+        "rich": "작은 떼보다 물고기가 두 배 많음",
+        "regular": "일반: {fish}",
+        "prized": "진귀: {fish}",
+        "rod": "{tier}단계 낚싯대 필요",
+        "skill": "낚시 {skill} 필요",
+        "empty": "이곳의 물고기를 모두 낚았습니다"
+      },
       "biteLine": "무언가 미끼를 물었습니다!",
       "gotAwayLine": "놓쳐 버렸습니다.",
       "earlyReelLine": "너무 일찍 줄을 감았습니다. 아직 아무것도 미끼를 물지 않았습니다.",
@@ -6117,7 +6203,8 @@ export const ko_KR: EnTranslations = {
         "mining": "가방에 있는 곡괭이를 휘두르려면 채광 {skill}이(가) 필요합니다.",
         "logging": "가방에 있는 도끼를 휘두르려면 벌목 {skill}이(가) 필요합니다.",
         "herbalism": "가방에 있는 낫을 다루려면 약초학 {skill}이(가) 필요합니다.",
-        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다."
+        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다.",
+        "fishing": "이곳에서 낚시하려면 낚시 {skill}이(가) 필요합니다."
       },
       "wieldUnmetCorpse": "최상급 도구를 제대로 다루려면 채집 기술 {skill}이(가) 필요합니다.",
       "toolTierUnmetCorpse": "최상급 재료를 회수하려면 {tier}티어 채집 도구가 필요합니다.",
@@ -6387,7 +6474,8 @@ export const ko_KR: EnTranslations = {
         "gatherersCache": "채집가의 주머니",
         "artisansEye": "장인의 눈",
         "quickeningCharm": "회복의 부적",
-        "makersCharm": "장인의 부적"
+        "makersCharm": "장인의 부적",
+        "sunglintLure": "햇빛 미끼"
       },
       "toolEffectTooltip": {
         "kind": "도구 부적",
@@ -6395,11 +6483,15 @@ export const ko_KR: EnTranslations = {
           "gatherersCache": "충전된 동안 채집당 획득량 +1.",
           "artisansEye": "충전된 동안 수확 등급이 도구 1단계만큼 올라갑니다.",
           "quickeningCharm": "발동한 자원 채집지의 재생성 시간을 단축합니다.",
-          "makersCharm": "충전된 동안 채집당 획득량 +2, 농기구에서는 +1."
+          "makersCharm": "충전된 동안 채집당 획득량 +2, 농기구에서는 +1.",
+          "sunglintLure": "충전이 남아 있으면 걸린 일반 물고기가 {chance}% 확률로 진귀한 물고기가 됩니다. 떼에 있는 진귀한 물고기 수에는 포함되지 않습니다."
         },
         "howToSlot": "전문 기술 창에서 채광, 벌목, 약초학, 농사 도구에 장착합니다. 장착 시 소모됩니다.",
         "charges": "일반 등급 도구에서는 {base}회 충전으로 시작합니다(희귀도 한 단계마다 +{bonus}회).",
         "landOnly": "낚싯대에는 장착할 수 없습니다.",
+        "lureKind": "낚시 미끼",
+        "lureHowToSlot": "전문 기술 창에서 낚싯대에 장착합니다. 장착하면 소모됩니다.",
+        "lureOnly": "낚싯대 전용. 일반 물고기가 걸릴 때마다 성공 여부와 관계없이 충전을 1회 소모합니다. 진귀한 물고기, 햇빛 비단잉어, 잡동사니는 소모하지 않습니다.",
         "openProfessions": "전문 기술 창을 열어 채집 도구에 장착하세요."
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const ko_KR: EnTranslations = {
       "tabMounts": "탈것",
       "tabSkins": "스킨",
       "tabMech": "메카",
+      "tabRods": "낚싯대 스킨",
       "buddyActive": "소환됨",
       "buddyDrag": "행동 단축바로 끌어다 놓기",
       "legend": "계정: 모든 캐릭터가 공유. 캐릭터: 이 캐릭터만.",
@@ -7330,7 +7423,9 @@ export const ko_KR: EnTranslations = {
       "skinsEmpty": "아직 보유한 무기 스킨이 없습니다. WOC 상점을 방문하세요.",
       "skinsApplyHint": "{type}을(를) 장착하면 이 스킨을 적용할 수 있습니다.",
       "mechIntro": "전투 메카는 이 캐릭터의 몸을 대체합니다. 한 번에 하나의 크로마만 착용합니다.",
-      "mechEmpty": "아직 보유한 전투 메카 크로마가 없습니다."
+      "mechEmpty": "아직 보유한 전투 메카 크로마가 없습니다.",
+      "rodsIntro": "낚시하는 동안 드는 낚싯대의 외형입니다. 외형일 뿐이며, 어획은 가방 속 낚싯대가 결정합니다. 낚싯대 스킨은 대낚시 대회 토큰으로 얻습니다.",
+      "rodSkinShop": "홀리스 리드워터 판매"
     },
     "reliquary": {
       "title": "성물고",
@@ -8067,6 +8162,16 @@ export const ko_KR: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "입력이 올바르지 않습니다."
+    },
+    "fishing_tournament": {
+      "unknown_reward": "여기서는 그 보상을 팔지 않습니다.",
+      "not_in_world": "대회 토큰을 쓰려면 이 렐름의 월드에 접속하세요.",
+      "not_at_master": "대회 토큰을 쓰려면 나루터의 홀리스 리드워터 곁에 서세요.",
+      "insufficient_tokens": "대회 토큰이 부족합니다.",
+      "already_owned": "계정이 이미 이 보상을 가지고 있습니다.",
+      "busy": "다른 구매가 진행 중입니다. 잠시 후 다시 시도하세요.",
+      "failed": "구매를 완료하지 못했습니다. 나중에 다시 시도하세요.",
+      "not_owned": "먼저 홀리스 리드워터에게서 그 낚싯대 스킨을 구매하세요."
     },
     "guilds": {
       "invalid_roster_name": "길드 이름이 유효하지 않습니다.",
@@ -15652,6 +15757,8 @@ export const ko_KR: EnTranslations = {
         "readyOre": "채광 가능한 광맥",
         "readyWood": "채집 가능한 목재",
         "readyHerb": "채집 가능한 약초",
+        "fishSchool": "물고기 떼",
+        "closedFishSchool": "물고기 떼, 낚시할 수 없음",
         "readyLockedOre": "채광 가능한 광맥, 도구 잠김",
         "readyLockedWood": "채집 가능한 목재, 도구 잠김",
         "readyLockedHerb": "채집 가능한 약초, 도구 잠김",
@@ -20779,6 +20886,15 @@ export const ko_KR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "채집가의 주머니"
+      },
+      "sunglint_lure": {
+        "name": "햇빛 미끼"
+      },
+      "grand_angling_catch_basket": {
+        "name": "낚시 바구니"
+      },
+      "grand_angler_writ": {
+        "name": "대낚시꾼의 증서"
       },
       "artisans_eye": {
         "name": "장인의 눈"
@@ -27165,6 +27281,11 @@ export const ko_KR: EnTranslations = {
         "title": "고드라이트 관리인",
         "greeting": "호박에 불이 켜지고 등불이 걸렸으니 고드라이트 축제의 밤이 온 게 틀림없어요. 이스트브룩, 펜브리지, 하이워치 마을 사람들의 문을 두드리고 그 말을 해 보세요. 과자 안 주면 장난칠 거야. 대부분은 사탕을 주겠지만, 몇몇은 장난을 칠 거예요. 사탕을 가져오면 몸에 걸칠 것과 바꿔 드릴게요."
       },
+      "tournament_master": {
+        "name": "홀리스 리드워터",
+        "title": "대회 진행자",
+        "greeting": "대낚시 대회는 매달 첫째와 셋째 토요일이오! 낚시 바구니를 들고 오면 낚은 물고기는 모두 점수가 되지."
+      },
       "reeve_ottoline": {
         "name": "촌장 오톨린",
         "title": "랜턴미어의 촌장",
@@ -30697,6 +30818,11 @@ export const ko_KR: EnTranslations = {
         "sender": "레이븐포스트",
         "subject": "멤버십 토큰 배송",
         "body": "구매하신 토큰을 동봉했습니다. 사용하면 계정의 멤버십 기간에 30일이 추가되며, 다른 모험가와 거래할 수도 있습니다."
+      },
+      "tournament_reward_delivery": {
+        "sender": "홀리스 리드워터",
+        "subject": "대회 보상",
+        "body": "잘 낚았소! 대회 토큰으로 산 물건을 동봉하네. 다음 회차에서 보세."
       },
       "membership_annual_reward": {
         "sender": "까마귀 우편",

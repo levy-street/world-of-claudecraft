@@ -1226,6 +1226,16 @@ Grimfire, Cinderfall, Galeheart, Gladesong, Gorebite, Frostveil (ability),
 Smokestep... (renamed), Mindfracture, Mudfin Hex, The Wildheart Basin, The
 Amberfall Harvest, Wrathwing... (renamed), Hellfire... (renamed).
 
+### Grand Angling Tournament names (checked 2026-12-07, before ship)
+
+Exact-phrase web searches, no collision found for: Grand Angling Tournament,
+Grand Angler, Hollis Reedwater, Spritefin Darter, Ribbonback Bream, Crowned
+Kingjaw, Gilded Reel, Osmium Glowreel, Emberdrake Rod, Cogwound Rod, Sweetheart
+Rod. Nearest hits, all kept as generic English: MCC Island's cosmetic Gilded Rod
+and Fisch's Gilded Staff skin (Gilded Reel differs and gilded is stock), Fishing
+Clash's Grand Tournament feature (a generic event label), and Fisch's Sweetheart
+Shores and Sweetheart Sam (no Sweetheart Rod).
+
 ## Locale-layer findings (same audit, second surface)
 
 - The v0.29.0-era locale fills had partially regressed the c55bf057c2

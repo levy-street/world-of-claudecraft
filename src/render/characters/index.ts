@@ -214,7 +214,10 @@ export function createCharacterVisual(
     if (npcLook) {
       visual.setWocHeadLook(npcLook.app);
       visual.setBodyScale(wocBodyScaleOf(npcLook.app));
-      visual.setWocDefaultEquipment(true);
+      // An authored outfit replaces the class kit (npc_outfit.ts), by the body's fit.
+      const outfit = wocFit ? npcLook.outfit?.[wocFit] : undefined;
+      if (outfit) visual.setNpcOutfit(outfit);
+      else visual.setWocDefaultEquipment(true);
     }
     return visual;
   } catch (err) {

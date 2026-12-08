@@ -568,6 +568,24 @@ export const TOOL_EFFECT_RECIPES: ProfessionRecipeRecord[] = [
     stationType: 'toolworks',
     acquisition: ['trainer'],
   },
+  // The rod's lure: the same arcane bill, plus the koi whose shimmer it borrows.
+  {
+    id: 'recipe_sunglint_lure',
+    professionId: 'enchanting',
+    resultItemId: 'sunglint_lure',
+    resultCount: 1,
+    reagents: [
+      { itemId: 'arcane_shard', count: 1 },
+      { itemId: 'arcane_essence', count: 14 },
+      { itemId: 'arcane_dust', count: 10 },
+      { itemId: 'glimmerfin_koi', count: 2 },
+    ],
+    skillReq: 25,
+    itemLevelBudget: 15,
+    level: 20,
+    stationType: 'toolworks',
+    acquisition: ['trainer'],
+  },
 ];
 
 // Station-tier caster-stat (int/spi) recipes (crafting content follow-up to

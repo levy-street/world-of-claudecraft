@@ -8,11 +8,13 @@
 // one delegated listener. Every card carries its scope badges so a player can
 // always see whether a look is shared by the account or worn by this character.
 
+import { isRodSkinId, type RodSkinId } from '../../../sim/content/fishing_tournament';
 import { isStoreMountSkinId } from '../../../sim/content/mount_skins';
 import { WEAPON_SKINS } from '../../../sim/content/weapon_skins';
 import type { WeaponSkinType } from '../../../sim/types';
 import { localizeWeaponSkin, rarityLabel, weaponTypeLabel } from '../../armory_labels';
 import { esc } from '../../esc';
+import { rodSkinArt, rodSkinName } from '../../fishing_tournament_rod_skins';
 import { focusKeyAttr } from '../../focus_restore';
 import { t } from '../../i18n';
 import { mountSkinDescription, mountSkinDisplayName } from '../../mount_labels';
@@ -26,6 +28,8 @@ import {
   type MountSkinCard,
   mechChromaCards,
   mountSkinCards,
+  type RodSkinCard,
+  rodSkinCards,
   type WeaponSkinGroup,
   weaponSkinGroups,
 } from './cosmetics_view';
@@ -179,6 +183,31 @@ function mechCardHtml(card: MechChromaCard): string {
   );
 }
 
+function rodCardHtml(card: RodSkinCard): string {
+  const name = rodSkinName(card.id);
+  const state = card.worn
+    ? `<span class="cos-state worn">${esc(t('hudChrome.cosmetics.worn'))}</span>`
+    : card.owned
+      ? `<span class="cos-state owned">${esc(t('hudChrome.cosmetics.owned'))}</span>`
+      : `<span class="cos-state store">${esc(t('hudChrome.cosmetics.rodSkinShop'))}</span>`;
+  const action =
+    card.action === 'wear'
+      ? actionButton('wear-rod', card.id, t('hudChrome.cosmetics.wear'))
+      : card.action === 'takeOff'
+        ? actionButton('takeoff-rod', card.id, t('hudChrome.cosmetics.takeOff'))
+        : '';
+  const rarity = t('itemUi.quality.epic');
+  return (
+    `<article class="cos-card ui-card cos-rod rarity-epic${card.owned ? ' owned' : ''}${card.worn ? ' worn' : ''}" ` +
+    `data-card="${esc(card.id)}" aria-label="${esc(t('hudChrome.cosmetics.cardAria', { name, rarity }))}">` +
+    cardArtHtml(rodSkinArt(card.id), 'weapon') +
+    `<div class="cos-card-head">${scopeBadge(card.ownershipScope, false)}${card.worn ? scopeBadge(card.wornScope, true) : ''}` +
+    `<span class="cos-rarity q-epic">${esc(rarity)}</span></div>` +
+    `<h3 class="cos-card-name">${esc(name)}</h3>` +
+    `<div class="cos-card-actions">${state}${action}</div></article>`
+  );
+}
+
 function emptyHtml(text: string): string {
   return `<div class="cos-empty ui-card"><span class="cos-empty-icon" aria-hidden="true">${svgIcon('character')}</span><p class="cos-empty-title">${esc(text)}</p></div>`;
 }
@@ -202,6 +231,11 @@ export function cosmeticsPanelHtml(s: CosmeticsSnapshot): string {
       if (groups.length === 0) return emptyHtml(t('hudChrome.cosmetics.skinsEmpty'));
       return groups.map(weaponGroupHtml).join('');
     }
+    case 'rods':
+      return (
+        `<p class="cos-intro">${esc(t('hudChrome.cosmetics.rodsIntro'))}</p>` +
+        `<div class="cos-grid">${rodSkinCards(s).map(rodCardHtml).join('')}</div>`
+      );
     case 'mech': {
       const cards = mechChromaCards(s);
       if (cards.length === 0) return emptyHtml(t('hudChrome.cosmetics.mechEmpty'));
@@ -222,6 +256,8 @@ export type CosmeticsAction =
   | { kind: 'takeoff-mount' }
   | { kind: 'apply-skin'; id: string }
   | { kind: 'detach-skin'; weaponType: WeaponSkinType }
+  | { kind: 'wear-rod'; id: RodSkinId }
+  | { kind: 'takeoff-rod' }
   | { kind: 'wear-mech'; index: number }
   | { kind: 'takeoff-mech'; id: string };
 
@@ -249,6 +285,10 @@ export function cosmeticsActionFrom(dataset: {
       return dataset.type
         ? { kind: 'detach-skin', weaponType: dataset.type as WeaponSkinType }
         : null;
+    case 'wear-rod':
+      return isRodSkinId(id) ? { kind: 'wear-rod', id } : null;
+    case 'takeoff-rod':
+      return { kind: 'takeoff-rod' };
     case 'wear-mech': {
       const index = Number(dataset.index);
       return Number.isInteger(index) && index >= 0 ? { kind: 'wear-mech', index } : null;

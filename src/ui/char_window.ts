@@ -36,6 +36,7 @@ import { markDialogRoot } from './dialog_root';
 import { classDisplayName, itemDisplayName } from './entity_i18n';
 import { draggedCopySlotIndex, dropRequiredLevel, paperdollDropAction } from './equip_drop_core';
 import { esc } from './esc';
+import { tournamentPurse } from './fishing_tournament_purse';
 import { focusedWithin, restoreFirstEnabled } from './focus_restore';
 import { gearScore } from './gear_score_view';
 import { writeHotbarDragData } from './hud/action_bar/hotbar';
@@ -462,7 +463,14 @@ export class CharWindow {
       return this.deps.progressionHtml(world.player.level) + this.playtimeHtml(world);
     if (selected === 'skills') return this.skillsHtml(world);
     if (selected === 'reputation') return reputationTabHtml(world, Date.now());
-    if (selected === 'currencies') return currenciesTabHtml(world);
+    if (selected === 'currencies') {
+      // The tournament purse is account state read over REST: ask for a fresh
+      // read (throttled, single-flight) and repaint only if the balance moved.
+      tournamentPurse.refresh(world, Date.now(), () => {
+        if (this.isOpen && this.sidebarTab === 'currencies') this.render();
+      });
+      return currenciesTabHtml(world);
+    }
     return this.statsRailHtml(world);
   }
 

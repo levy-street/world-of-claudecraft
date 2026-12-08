@@ -4,8 +4,9 @@
 // touches), and every icon is the committed currency art.
 import { FACTION_CURRENCY_IDS, type FactionId } from '../../../sim/factions';
 import type { IWorld } from '../../../world_api';
-import { currencyIconHtml, heroicMarkIconHtml } from '../../currency_art';
+import { currencyIconHtml, heroicMarkIconHtml, tournamentTokenIconHtml } from '../../currency_art';
 import { esc } from '../../esc';
+import { tournamentPurse } from '../../fishing_tournament_purse';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { walletUiEnabled, wocBalance, wocBalanceVerified } from '../../wallet_balance';
 import {
@@ -21,12 +22,14 @@ const NAME_KEY: Record<ActivityCurrencyId, TranslationKey> = {
   heroic_mark: 'entities.items.heroic_mark.name' as TranslationKey,
   honor: 'hudChrome.currencies.honor',
   delve_mark: 'hudChrome.currencies.delveMark',
+  tournament_token: 'hudChrome.currencies.tournamentToken',
   woc_token: 'hudChrome.currencies.wocToken',
 };
 const NOTE_KEY: Record<ActivityCurrencyId, TranslationKey> = {
   heroic_mark: 'hudChrome.currencies.heroicMarkNote',
   honor: 'hudChrome.currencies.honorNote',
   delve_mark: 'hudChrome.currencies.delveMarkNote',
+  tournament_token: 'hudChrome.currencies.tournamentTokenNote',
   woc_token: 'hudChrome.currencies.wocTokenNote',
 };
 
@@ -42,7 +45,9 @@ const FACTION_CURRENCY_NOTE_KEY: Record<FactionId, TranslationKey> = {
 };
 
 function icon(id: ActivityCurrencyId): string {
-  return id === 'heroic_mark' ? heroicMarkIconHtml() : currencyIconHtml(id);
+  if (id === 'heroic_mark') return heroicMarkIconHtml();
+  if (id === 'tournament_token') return tournamentTokenIconHtml();
+  return currencyIconHtml(id);
 }
 
 function activityRow(row: ActivityCurrencyRow): string {
@@ -78,6 +83,7 @@ export function currenciesTabHtml(world: IWorld): string {
     lifetimeHonor: world.lifetimeHonor,
     delveMarks: world.delveMarks,
     factionCurrencies: world.factionCurrencies,
+    tournamentTokens: tournamentPurse.balance,
     woc: { enabled: walletUiEnabled(), balance: wocBalance(), verified: wocBalanceVerified() },
   });
   const group = (titleKey: TranslationKey, rows: string): string =>

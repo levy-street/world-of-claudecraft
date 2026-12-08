@@ -122,17 +122,18 @@ describe('the slot is absent until a player actually slots something', () => {
     // effect stays mintable.
     for (const effectId of TOOL_EFFECT_IDS) {
       if (parked.includes(effectId)) continue;
-      expect(slotToolEffectRefused('mining', effectId), effectId).toBe(false);
+      const rodOnly = TOOL_EFFECTS[effectId].professionId === 'fishing';
+      expect(slotToolEffectRefused('mining', effectId), effectId).toBe(rodOnly);
     }
   });
 
-  it('the R9 policy refuses every effect on fishing, rod carried or not', () => {
-    // completeFishing never consults the effect system, so a fishing slot
-    // would be mintable, HUD-rendered, and fully inert: it never fires and
-    // never spends. The rod in the bag proves this is the policy refusing,
-    // not the no-tool gate.
+  it('the R9 policy refuses every LAND effect on fishing, rod carried or not', () => {
+    // A land charm on a rod would be mintable, HUD-rendered, and fully inert. Only
+    // an effect bound to fishing (the lure) has behavior there. The rod in the bag
+    // proves this is the policy refusing, not the no-tool gate.
     const sim = simHolding('ironreel_fishing_rod');
     for (const effectId of TOOL_EFFECT_IDS) {
+      if (TOOL_EFFECTS[effectId].professionId === 'fishing') continue;
       sim.slotToolEffect('fishing', effectId);
     }
     expect(metaOf(sim).toolEffectSlots).toBeUndefined();
