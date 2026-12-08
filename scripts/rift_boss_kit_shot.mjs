@@ -5,7 +5,7 @@
 //
 // Needs the dev client running (any port; GAME_URL, default
 // http://localhost:5173). Writes PNGs to SHOTS_DIR (default
-// docs/screenshots/rift-boss-mechanics). One headed-GPU browser, no
+// the rift-boss-mechanics folder under the screenshots docs). One headed-GPU browser, no
 // swiftshader. SCENES=mirror,reflect,... limits the run.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,7 @@ import { BROWSER_PATH } from './browser_path.mjs';
 import { enterOfflineGame } from './enter_offline_game.mjs';
 
 const URL = process.env.GAME_URL ?? 'http://localhost:5173';
-const OUT = process.env.SHOTS_DIR ?? 'docs/screenshots/rift-boss-mechanics';
+const OUT = process.env.SHOTS_DIR ?? path.join('docs', 'screenshots', 'rift-boss-mechanics');
 const PRESET = Number(process.env.PRESET ?? 4);
 const ONLY = process.env.SCENES ? new Set(process.env.SCENES.split(',')) : null;
 fs.mkdirSync(OUT, { recursive: true });
