@@ -12,8 +12,12 @@
 //       player outside the ring for the bout, and comes back to the tank by
 //       threat afterwards. With only the two duelists in the room he stands and
 //       watches.
-//   (b) Not decided yet: the 'riftKitB' slot is reserved and empty on purpose
-//       (startBruteSecond is the hook to fill).
+//   (b) Riftsunder Charge: two or three stone pillars rise round him; he
+//       marks a player, tracks them for a moment, then rushes the locked lane
+//       and tramples anyone in it. A standing pillar in the lane stops him
+//       cold: it shatters and he is Dazed (stunned, taking extra damage).
+//       Baiting him into a pillar is the play; once every pillar is broken, a
+//       fresh set rises a few seconds later.
 
 import {
   RIFT_KIT_AURA,
@@ -25,6 +29,7 @@ import { markQuietDuel } from '../../social/duel';
 import { settleTeleportArrival } from '../../teleport_arrival';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
+import { chargeLane, farFromAll, flatWalk } from './placement';
 import {
   clampIntoRing,
   duelDecided,
@@ -33,20 +38,255 @@ import {
   duelWinner,
   pickPair,
 } from './rules';
-import { addEffect, kitYell, nextEffectId, removeEffect } from './shared';
-import type { RiftBossKitState, RiftKitDuelView } from './types';
+import {
+  addEffect,
+  clearBossBar,
+  kitFloorProbe,
+  kitHit,
+  kitYell,
+  nextEffectId,
+  removeAuraById,
+  removeEffect,
+  setBossBar,
+} from './shared';
+import type {
+  RiftBossKitState,
+  RiftKitChargeView,
+  RiftKitDuelView,
+  RiftKitPillar,
+  RiftKitPillarsView,
+} from './types';
 
 type DuelState = SimContext['duels'] extends Map<number, infer D> ? D : never;
 
 const D = RIFT_KIT_TUNING.duel;
+const PL = RIFT_KIT_TUNING.pillars;
+const CG = RIFT_KIT_TUNING.charge;
+/** His body's reach for a pillar touch (yards). */
+const BODY = 1.2;
 
-/** Durgan's second mechanic: intentionally empty until it is designed. */
-export function startBruteSecond(
-  _ctx: SimContext,
-  _boss: Entity,
-  _state: RiftBossKitState,
+function pillarsView(state: RiftBossKitState): RiftKitPillarsView | null {
+  for (const e of state.effects) if (e.kind === 'pillars') return e;
+  return null;
+}
+
+/** Raise a set of pillars when none stand (the B+ 'pillars' row, every few
+ *  seconds; a set that is rubble rises again once its clock runs out). */
+export function startPillars(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
 ): boolean {
-  return false;
+  if (pillarsView(state)) return false;
+  const probe = kitFloorProbe(ctx, inst);
+  const refLift = probe.lift(boss.pos.x, boss.pos.z);
+  const pillars: RiftKitPillar[] = [];
+  const base = ctx.rng.range(0, Math.PI * 2);
+  for (let i = 0; i < PL.count; i++) {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const a = base + (i * Math.PI * 2) / PL.count + ctx.rng.range(-0.6, 0.6);
+      const d = ctx.rng.range(PL.minDist, PL.maxDist);
+      const p = { x: boss.pos.x + Math.sin(a) * d, z: boss.pos.z + Math.cos(a) * d };
+      if (!farFromAll(p, pillars, PL.minSpacing)) continue;
+      if (!probe.open(p.x, p.z, PL.radius + 0.5)) continue;
+      if (Math.abs(probe.lift(p.x, p.z) - refLift) > 0.08) continue;
+      if (!flatWalk(probe, boss.pos, p, 0.6, refLift, 0.08, 1)) continue;
+      state.nextPillarId += 1;
+      pillars.push({ id: state.nextPillarId, x: p.x, z: p.z, radius: PL.radius, broken: false });
+      break;
+    }
+  }
+  if (pillars.length === 0) return false;
+  addEffect(state, {
+    kind: 'pillars',
+    id: nextEffectId(state),
+    phase: 'rise',
+    pillars,
+    remaining: PL.riseSec,
+    total: PL.riseSec,
+  });
+  return true;
+}
+
+function tickPillars(state: RiftBossKitState, e: RiftKitPillarsView): void {
+  e.remaining -= DT;
+  if (e.phase === 'rise') {
+    if (e.remaining > 1e-6) return;
+    e.phase = 'stand';
+    e.remaining = 3600;
+    e.total = 3600;
+    state.dirty = true;
+    return;
+  }
+  if (e.phase === 'stand') {
+    if (!e.pillars.every((p) => p.broken)) return;
+    // The rubble lies a moment; the 'pillars' row raises a new set after it.
+    e.phase = 'rubble';
+    e.remaining = PL.respawnSec;
+    e.total = PL.respawnSec;
+    state.dirty = true;
+    return;
+  }
+  if (e.remaining <= 1e-6) removeEffect(state, e.id);
+}
+
+/** The lane toward the prey right now (the mark tracks them). */
+function aimLane(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitChargeView,
+  prey: Entity,
+): void {
+  const probe = kitFloorProbe(ctx, inst);
+  const pillars = pillarsView(state);
+  const standing = pillars && pillars.phase === 'stand' ? pillars.pillars : [];
+  const lane = chargeLane(
+    boss.pos,
+    prey.pos,
+    CG.overshoot,
+    CG.maxLength,
+    standing,
+    BODY,
+    probe,
+    probe.lift(boss.pos.x, boss.pos.z),
+  );
+  e.fromX = boss.pos.x;
+  e.fromZ = boss.pos.z;
+  e.toX = lane.x;
+  e.toZ = lane.z;
+  e.pillarId = lane.pillarId;
+  boss.facing = Math.atan2(prey.pos.x - boss.pos.x, prey.pos.z - boss.pos.z);
+}
+
+/** Riftsunder Charge (B+, busy): mark a player. */
+export function startCharge(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+  players: readonly Entity[],
+): boolean {
+  if (players.length === 0) return false;
+  const others = players.filter((p) => p.id !== boss.aggroTargetId);
+  const pool = others.length > 0 ? others : players;
+  const prey = pool[ctx.rng.int(0, pool.length - 1)];
+  boss.riftKitHold = true;
+  const e: RiftKitChargeView = {
+    kind: 'charge',
+    id: nextEffectId(state),
+    phase: 'mark',
+    bossId: boss.id,
+    targetId: prey.id,
+    fromX: boss.pos.x,
+    fromZ: boss.pos.z,
+    toX: prey.pos.x,
+    toZ: prey.pos.z,
+    width: CG.width,
+    pillarId: null,
+    remaining: CG.markSec,
+    total: CG.markSec,
+  };
+  aimLane(ctx, inst, boss, state, e, prey);
+  addEffect(state, e);
+  setBossBar(boss, RIFT_KIT_NAMES.charge, CG.markSec, CG.markSec);
+  state.busy = 'charge';
+  state.chargeHitIds = [];
+  kitYell(ctx, boss, 'Nowhere to run!');
+  return true;
+}
+
+function endCharge(boss: Entity, state: RiftBossKitState): void {
+  boss.riftKitHold = false;
+  clearBossBar(boss, RIFT_KIT_NAMES.charge);
+  finishMechanic(state);
+}
+
+function tickCharge(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitChargeView,
+  players: readonly Entity[],
+): void {
+  e.remaining -= DT;
+  if (e.phase === 'mark') {
+    setBossBar(boss, RIFT_KIT_NAMES.charge, e.total, e.remaining);
+    const prey = players.find((p) => p.id === e.targetId);
+    // The lane tracks the prey until the mark ends, then locks.
+    if (prey) {
+      aimLane(ctx, inst, boss, state, e, prey);
+      if (ctx.tickCount % 2 === 0) state.dirty = true;
+    }
+    if (e.remaining > 1e-6) return;
+    clearBossBar(boss, RIFT_KIT_NAMES.charge);
+    const len = Math.hypot(e.toX - e.fromX, e.toZ - e.fromZ);
+    e.phase = 'rush';
+    e.remaining = Math.max(DT, len / CG.speed);
+    e.total = e.remaining;
+    state.dirty = true;
+    return;
+  }
+  if (e.phase === 'rush') {
+    const k = Math.min(1, 1 - Math.max(0, e.remaining) / e.total);
+    const x0 = boss.pos.x;
+    const z0 = boss.pos.z;
+    const g = ctx.groundPos(e.fromX + (e.toX - e.fromX) * k, e.fromZ + (e.toZ - e.fromZ) * k);
+    boss.pos.x = g.x;
+    boss.pos.z = g.z;
+    // Trample whoever the stretch he just covered passes over (once each).
+    for (const p of players) {
+      if (state.chargeHitIds.includes(p.id)) continue;
+      const vx = boss.pos.x - x0;
+      const vz = boss.pos.z - z0;
+      const l2 = vx * vx + vz * vz;
+      let t = l2 > 1e-9 ? ((p.pos.x - x0) * vx + (p.pos.z - z0) * vz) / l2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      const cx = x0 + vx * t - p.pos.x;
+      const cz = z0 + vz * t - p.pos.z;
+      if (cx * cx + cz * cz > e.width * e.width) continue;
+      state.chargeHitIds.push(p.id);
+      kitHit(ctx, boss, state, p, CG, 'physical', RIFT_KIT_NAMES.charge, false);
+    }
+    if (e.remaining > 1e-6) return;
+    const pillars = pillarsView(state);
+    const pillar = pillars?.pillars.find((p) => p.id === e.pillarId && !p.broken);
+    if (pillar && pillars) {
+      pillar.broken = true;
+      ctx.applyAura(boss, {
+        id: RIFT_KIT_AURA.dazed,
+        name: RIFT_KIT_NAMES.dazed,
+        kind: 'stun',
+        remaining: CG.dazeSec,
+        duration: CG.dazeSec,
+        value: CG.dazedDamageTakenMult,
+        sourceId: boss.id,
+        school: 'physical',
+      } as Parameters<SimContext['applyAura']>[1]);
+      e.phase = 'dazed';
+      e.remaining = CG.dazeSec;
+      e.total = CG.dazeSec;
+      kitYell(ctx, boss, 'Graah! My head!');
+    } else {
+      e.pillarId = null;
+      e.phase = 'recover';
+      e.remaining = CG.recoverSec;
+      e.total = CG.recoverSec;
+    }
+    state.dirty = true;
+    return;
+  }
+  if (e.remaining > 1e-6) return;
+  removeEffect(state, e.id);
+  endCharge(boss, state);
+}
+
+/** Dazed Durgan takes extra damage (hit_hook.ts). */
+export function bruteDazedMult(boss: Entity): number {
+  return boss.auras.some((a) => a.id === RIFT_KIT_AURA.dazed) ? CG.dazedDamageTakenMult : 1;
 }
 
 function finishMechanic(state: RiftBossKitState): void {
@@ -222,7 +462,7 @@ function liveDuel(ctx: SimContext, e: RiftKitDuelView): DuelState | null {
 
 export function tickBruteEffects(
   ctx: SimContext,
-  _inst: RiftInstance,
+  inst: RiftInstance,
   boss: Entity,
   state: RiftBossKitState,
   players: readonly Entity[],
@@ -239,6 +479,8 @@ export function tickBruteEffects(
     }
   }
   for (const e of [...state.effects]) {
+    if (e.kind === 'pillars') tickPillars(state, e);
+    else if (e.kind === 'charge') tickCharge(ctx, inst, boss, state, e, players);
     if (e.kind !== 'duel') continue;
     e.remaining -= DT;
     const a = ctx.entities.get(e.aId);
@@ -318,4 +560,9 @@ export function duelAbsorbHit(
 
 export function clearBrute(ctx: SimContext, boss: Entity | undefined, state: RiftBossKitState) {
   for (const e of state.effects) if (e.kind === 'duel') releaseBout(ctx, boss, state, e);
+  if (boss && state.boss === 'brute') {
+    boss.riftKitHold = false;
+    clearBossBar(boss, RIFT_KIT_NAMES.charge);
+    removeAuraById(ctx, boss, RIFT_KIT_AURA.dazed);
+  }
 }

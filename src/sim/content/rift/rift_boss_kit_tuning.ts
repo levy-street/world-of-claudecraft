@@ -105,6 +105,11 @@ export const RIFT_KIT_TUNING = {
     fallSec: 2.2,
     /** Scatter radius round the targeted players. */
     scatter: 2.5,
+    /** No two shards land closer than this (centre to centre): two radii plus
+     *  a real safe gap a player can stand in between them. */
+    minSpacing: 10,
+    /** Shards not aimed at a player spread over this radius round the boss. */
+    fieldRadius: 15,
     min: 30,
     max: 44,
   },
@@ -136,6 +141,25 @@ export const RIFT_KIT_TUNING = {
     min: 40,
     max: 56,
   },
+  /** Ixavor (B+): lightning falls from the sky on telegraphed circles, one on
+   *  each of up to `count` players and the rest spread across the room. Not a
+   *  busy mechanic: it lands on top of the chain and the tether. */
+  skyStrike: {
+    firstSec: 9,
+    everySec: 12,
+    count: 3,
+    maxCount: 5,
+    radius: 3,
+    /** The circle fills for this long before the bolt lands. */
+    warnSec: 2,
+    /** No two circles closer than this (centre to centre). */
+    minSpacing: 7.5,
+    fieldRadius: 14,
+    /** Whiteout's band: a dodgeable telegraph, never capped. */
+    min: 26,
+    max: 36,
+    boltSec: 0.7,
+  },
 
   // ---- Krellun, the Depthmaw (tide) ----
   undertow: {
@@ -156,13 +180,48 @@ export const RIFT_KIT_TUNING = {
     waveSec: 0.9,
   },
   corruption: {
-    firstSec: 16,
-    everySec: 30,
-    durationSec: 9,
-    /** Extra action channel (the Purify button). */
+    /** The bars light a moment after the pull and run for the whole fight. */
+    firstSec: 1,
+    everySec: 3600,
+    /** Every player's personal bar runs 0..max... */
+    max: 100,
+    /** ...filling this many points per second (a full bar in 40 s; the tempo
+     *  slot divides it by tempoCadenceMult like every other cadence). */
+    perSec: 2.5,
+    /** Standing in a corruption pool fills it this much faster per second. */
+    poolPerSec: 8,
+    /** Extra action channel (the Purify button), whenever the player chooses. */
     purifySec: 1.5,
-    /** Marked players at A and S when three or more are alive. */
-    tempoTargets: 2,
+    /** Below this much corruption the Purify refuses (no free pool spam). */
+    minPurify: 10,
+    /** Crossing this share of the bar sends the owner one warning line. */
+    warnShare: 0.75,
+  },
+  /** Krellun: a Purify leaves a pool of the washed-out corruption under the
+   *  player. It lingers, stings and corrupts whoever stands in it. */
+  corruptionPool: {
+    radius: 3,
+    durationSec: 24,
+    tickSec: 1,
+    /** Capped: a pool is a nuisance, never a one-shot. */
+    min: 5,
+    max: 8,
+  },
+  /** Krellun (B+): tentacles burst up from the floor at telegraphed spots, on
+   *  players and across the room. Not a busy mechanic. */
+  tentacles: {
+    firstSec: 7,
+    everySec: 11,
+    count: 2,
+    maxCount: 4,
+    radius: 2.6,
+    warnSec: 1.8,
+    minSpacing: 6.5,
+    fieldRadius: 13,
+    /** The slam (dodgeable, never capped) and how long the tentacle stands. */
+    min: 28,
+    max: 40,
+    slamSec: 1.4,
   },
 
   // ---- Durgan Riftsunder (brute) ----
@@ -181,6 +240,40 @@ export const RIFT_KIT_TUNING = {
     /** The winner's reward against the boss. */
     championDurationSec: 20,
     championDamageMult: 1.5,
+  },
+  /** Durgan (B+): stone pillars rise round him at the pull; once every one is
+   *  broken, a fresh set rises `respawnSec` later. */
+  pillars: {
+    count: 3,
+    radius: 1.4,
+    /** They stand at this distance band from him, at least `minSpacing` apart. */
+    minDist: 7,
+    maxDist: 12,
+    minSpacing: 7,
+    riseSec: 1.2,
+    respawnSec: 6,
+  },
+  /** Durgan (B+): Riftsunder Charge. He marks a player, then rushes in a
+   *  straight line; a pillar in the way stops him cold. */
+  charge: {
+    firstSec: 10,
+    everySec: 22,
+    /** The mark: he turns to track the prey, the lane locks at the end. */
+    markSec: 2.5,
+    /** The rush runs past the prey by this much, up to `maxLength`. */
+    overshoot: 4,
+    maxLength: 22,
+    speed: 26,
+    /** Anyone within this of the lane while he passes is trampled
+     *  (Thunderhead's band, raised: dodgeable, never capped). */
+    width: 1.6,
+    min: 34,
+    max: 48,
+    /** A pillar in the lane: he slams into it, dazed and exposed. */
+    dazeSec: 4,
+    dazedDamageTakenMult: 1.25,
+    /** The short recovery when the rush ends on open floor. */
+    recoverSec: 0.6,
   },
 
   // ---- Kaelvyr, the Rimebound (frost) ----
@@ -207,6 +300,10 @@ export const RIFT_KIT_TUNING = {
     perPass: 0.25,
     /** Held past the limit: it bursts on everyone (Whiteout's band, raised). */
     shatter: { min: 40, max: 56 },
+    /** No ally in reach and no echo either: the carrier hurls it at Kaelvyr.
+     *  He is stunned, takes this share of his max health as frost, and the
+     *  heart lodges in him for `lodgeSec` before it returns to the thrower. */
+    hurl: { stunSec: 2, bossMaxHpShare: 0.015, lodgeSec: 6 },
   },
   frostStrike: {
     firstSec: 5,
@@ -229,6 +326,11 @@ export const RIFT_KIT_TUNING = {
     /** The echo stands frozen this long, then repeats his last strike once. */
     holdSec: 3,
     shatterSec: 0.8,
+    /** When an echo forms he blinks away from it in an ice burst, this far
+     *  (fewer yards when the room is tight), so the two never overlap. */
+    blinkDist: 9,
+    minBlinkDist: 5,
+    blinkSec: 0.5,
   },
 
   // ---- Zhyra, the Silkmother (venom) ----
@@ -270,6 +372,13 @@ export const RIFT_KIT_TUNING = {
     clearance: 2.5,
     /** Touching = standing within this of the thread's line. */
     width: 0.6,
+    /** A strand is sampled at this many points: every one must stand on open,
+     *  flat floor on the boss's tier (never across stairs, steps or props). */
+    floorSamples: 9,
+    /** Max floor height change along a strand (yards). */
+    maxRise: 0.08,
+    /** Tries per strand before it is skipped. */
+    attempts: 10,
     /** The pounce on whoever touched one (Venom Spray's band, raised). */
     pounceSec: 0.6,
     min: 22,
@@ -327,6 +436,30 @@ export const RIFT_KIT_TUNING = {
     burnShare: 0.04,
     burnTickSec: 1,
   },
+  /** Mavrok (B+): Forge Eruption. He slams the floor and parallel magma
+   *  fissures crack across the room; after the telegraph they erupt. Stand
+   *  between the lines. */
+  eruption: {
+    firstSec: 12,
+    everySec: 24,
+    /** The slam plus the glowing cracks: the whole telegraph. */
+    crackSec: 3,
+    eruptSec: 1,
+    /** Parallel lines; the tempo slot (A, S) cracks one more. */
+    lines: 3,
+    tempoLines: 4,
+    /** Centre-to-centre gap between lines; minus two half widths it is the
+     *  safe strip a player stands in. */
+    spacing: 7,
+    halfWidth: 1.4,
+    /** Each line runs up to this long, trimmed to the open floor. */
+    length: 28,
+    /** Dodgeable (Thunderhead's band), never capped... */
+    min: 26,
+    max: 36,
+    /** ...and it spikes the victim's Forge Heat by this much. */
+    heatSpike: 30,
+  },
 } as const;
 
 /** Names the kits put on bars, auras, combat log lines and the extra action.
@@ -369,6 +502,14 @@ export const RIFT_KIT_NAMES = {
   heat: 'Forge Heat',
   discharge: 'Heat Discharge',
   overheat: 'Overheated',
+  // playtest round: a second mechanic for every boss
+  eruption: 'Forge Eruption',
+  charge: 'Riftsunder Charge',
+  dazed: 'Dazed',
+  skyStrike: 'Skyfall',
+  corruptionPool: 'Corrupted Pool',
+  tentacle: 'Abyssal Tentacle',
+  heartHurl: 'Hurled Heart',
 } as const;
 
 /** Aura ids the kits stamp (stable, never localized). */
@@ -385,4 +526,7 @@ export const RIFT_KIT_AURA = {
   skeletonDivide: 'rift_kit_skeleton_divide',
   boneWall: 'rift_kit_bone_wall',
   heat: 'rift_kit_forge_heat',
+  // playtest round
+  dazed: 'rift_kit_dazed',
+  heartStun: 'rift_kit_heart_stun',
 } as const;

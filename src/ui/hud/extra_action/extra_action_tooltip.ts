@@ -25,11 +25,17 @@ export function extraActionTooltipParams(def: ExtraActionDef): Record<string, st
   const H = RIFT_KIT_TUNING.heart;
   const SK = RIFT_KIT_TUNING.skeleton;
   const HT = RIFT_KIT_TUNING.heat;
+  const CO = RIFT_KIT_TUNING.corruption;
   return {
     seconds: formatNumber(def.channelSec, N1),
     cooldown: formatNumber(def.cooldownSec, N1),
     passRange: formatNumber(H.passRange, N1),
     passLock: formatNumber(H.passLockSec, N1),
+    hurlStun: formatNumber(H.hurl.stunSec, N1),
+    hurlPct: pct(H.hurl.bossMaxHpShare),
+    lodgeSec: formatNumber(H.hurl.lodgeSec, N1),
+    purifyMin: formatNumber(CO.minPurify, N1),
+    poolSec: formatNumber(RIFT_KIT_TUNING.corruptionPool.durationSec, N1),
     clawRange: formatNumber(SK.claw.range, N1),
     clawPct: pct(SK.claw.addMaxHpShare),
     wallRange: formatNumber(SK.wall.range, N1),

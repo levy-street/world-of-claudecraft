@@ -4,7 +4,11 @@
 //       little apart is the counterplay.
 //   (b) Lightning Tether: two players are linked and slowed; they must get the
 //       break distance apart before the link overloads on both. Solo, the link
-//       runs from the player to Ixavor himself.
+//       runs from the player to Ixavor himself. With (b), Skyfall: lightning
+//       drops from the sky on telegraphed circles (one on each of a few
+//       players, the rest spread across the room, always with gaps between).
+// His melee swings never knock anyone back while the kit runs
+// (mob/mob_swing.ts reads riftKitBoss).
 
 import {
   RIFT_KIT_AURA,
@@ -14,10 +18,12 @@ import {
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
+import { spacedSpots } from './placement';
 import { chainLightningHops, pickPair, tetherBroken } from './rules';
 import {
   addEffect,
   clearBossBar,
+  kitFloorProbe,
   kitHit,
   kitYell,
   nextEffectId,
@@ -25,10 +31,87 @@ import {
   removeEffect,
   setBossBar,
 } from './shared';
-import type { RiftBossKitState, RiftKitChainCastView, RiftKitTetherView } from './types';
+import type {
+  RiftBossKitState,
+  RiftKitChainCastView,
+  RiftKitSkyStrikeView,
+  RiftKitTetherView,
+} from './types';
 
 const CH = RIFT_KIT_TUNING.chain;
 const T = RIFT_KIT_TUNING.tether;
+const SKY = RIFT_KIT_TUNING.skyStrike;
+
+/** Skyfall (B+, not busy): a volley of telegraphed lightning circles. */
+export function startSkyStrike(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+  players: readonly Entity[],
+): boolean {
+  if (players.length === 0) return false;
+  const count = Math.min(SKY.maxCount, SKY.count + Math.max(0, players.length - 1));
+  const probe = kitFloorProbe(ctx, inst);
+  const pool = [...players];
+  const anchors: { x: number; z: number }[] = [];
+  // One circle under each of up to `count` players, picked in rng order.
+  while (anchors.length < count && pool.length > 0) {
+    const p = pool.splice(ctx.rng.int(0, pool.length - 1), 1)[0];
+    anchors.push({ x: p.pos.x, z: p.pos.z });
+  }
+  const spots = spacedSpots((lo, hi) => ctx.rng.range(lo, hi), probe, {
+    center: { x: boss.pos.x, z: boss.pos.z },
+    anchors,
+    count,
+    scatter: 1.5,
+    fieldRadius: SKY.fieldRadius,
+    minSpacing: SKY.minSpacing,
+    radius: SKY.radius,
+    refLift: probe.lift(boss.pos.x, boss.pos.z),
+    attempts: 8,
+  });
+  for (const at of spots) {
+    addEffect(state, {
+      kind: 'skyStrike',
+      id: nextEffectId(state),
+      phase: 'warn',
+      x: at.x,
+      z: at.z,
+      radius: SKY.radius,
+      remaining: SKY.warnSec,
+      total: SKY.warnSec,
+    });
+  }
+  return spots.length > 0;
+}
+
+function tickSkyStrike(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitSkyStrikeView,
+  players: readonly Entity[],
+): void {
+  e.remaining -= DT;
+  if (e.remaining > 1e-6) return;
+  if (e.phase === 'bolt') {
+    removeEffect(state, e.id);
+    return;
+  }
+  const r2 = e.radius * e.radius;
+  for (const p of players) {
+    const dx = p.pos.x - e.x;
+    const dz = p.pos.z - e.z;
+    // Dodgeable (a telegraphed circle), so not capped.
+    if (dx * dx + dz * dz <= r2)
+      kitHit(ctx, boss, state, p, SKY, 'nature', RIFT_KIT_NAMES.skyStrike, false);
+  }
+  e.phase = 'bolt';
+  e.remaining = SKY.boltSec;
+  e.total = SKY.boltSec;
+  state.dirty = true;
+}
 
 function finishMechanic(state: RiftBossKitState): void {
   state.busy = null;
@@ -197,6 +280,7 @@ export function tickStormEffects(
   for (const e of [...state.effects]) {
     if (e.kind === 'chainCast') tickChainCast(ctx, boss, state, e, players);
     else if (e.kind === 'tether') tickTether(ctx, boss, state, e);
+    else if (e.kind === 'skyStrike') tickSkyStrike(ctx, boss, state, e, players);
     else if (e.kind === 'chainBolt') {
       e.remaining -= DT;
       if (e.remaining <= 1e-6) removeEffect(state, e.id);

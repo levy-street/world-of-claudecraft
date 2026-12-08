@@ -1,0 +1,257 @@
+// PURE placement rules for the ranked-rift kits: where a telegraph, a pillar, a
+// strand or a fissure may go in a real boss room. Nothing here draws rng or
+// reads a SimContext: the sim hands in a draw function and a FloorProbe (the
+// room's collision + floor lift, built in shared.ts kitFloorProbe), so tests
+// can pin every rule with a fake room. Pinned by tests/rift_boss_kit_feedback.test.ts.
+
+/** A floor point. */
+export interface Pt {
+  x: number;
+  z: number;
+}
+
+/** What a placement rule may ask of the room. */
+export interface FloorProbe {
+  /** Open floor here: inside the floor region and not inside a wall or prop
+   *  (a body of radius `r` fits). */
+  open(x: number, z: number, r: number): boolean;
+  /** The floor's height lift here (0 in the nave, the raised tier's height on
+   *  the sanctum, in between on the stairs). */
+  lift(x: number, z: number): number;
+}
+
+/** A floor segment. */
+export interface KitSegment {
+  ax: number;
+  az: number;
+  bx: number;
+  bz: number;
+}
+
+/** Is `p` at least `minSpacing` from every point already placed? */
+export function farFromAll(p: Pt, placed: readonly Pt[], minSpacing: number): boolean {
+  const m2 = minSpacing * minSpacing;
+  for (const q of placed) {
+    const dx = p.x - q.x;
+    const dz = p.z - q.z;
+    if (dx * dx + dz * dz < m2) return false;
+  }
+  return true;
+}
+
+/** Can a body of radius `r` walk the straight line from `a` to `b` on one flat
+ *  tier (the tier `refLift` names)? Sampled every `step` yards. */
+export function flatWalk(
+  probe: FloorProbe,
+  a: Pt,
+  b: Pt,
+  r: number,
+  refLift: number,
+  maxRise: number,
+  step = 1,
+): boolean {
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  const len = Math.sqrt(dx * dx + dz * dz);
+  const n = Math.max(1, Math.ceil(len / step));
+  for (let i = 0; i <= n; i++) {
+    const x = a.x + (dx * i) / n;
+    const z = a.z + (dz * i) / n;
+    if (!probe.open(x, z, r)) return false;
+    if (Math.abs(probe.lift(x, z) - refLift) > maxRise) return false;
+  }
+  return true;
+}
+
+/** Zhyra's silk: a strand lies only across open, FLAT floor on the boss's
+ *  tier. Every one of `samples` points along it must be open (no wall, no
+ *  prop) and within `maxRise` of `refLift` (never across stairs or a step). */
+export function strandOnFlatFloor(
+  t: KitSegment,
+  probe: FloorProbe,
+  samples: number,
+  refLift: number,
+  maxRise: number,
+): boolean {
+  const n = Math.max(2, samples);
+  for (let i = 0; i < n; i++) {
+    const k = i / (n - 1);
+    const x = t.ax + (t.bx - t.ax) * k;
+    const z = t.az + (t.bz - t.az) * k;
+    if (!probe.open(x, z, 0.3)) return false;
+    if (Math.abs(probe.lift(x, z) - refLift) > maxRise) return false;
+  }
+  return true;
+}
+
+/**
+ * Spread `count` telegraph centres over a room: the first `anchors.length`
+ * land near their anchor (a player, within `scatter`), the rest anywhere in
+ * `fieldRadius` of `center`. Every centre is open, on the `refLift` tier,
+ * reachable in a straight line from `center`, and at least `minSpacing` from
+ * every other, so real safe gaps always exist between circles. A centre with
+ * no legal spot after `attempts` tries is dropped (a tight room gets fewer).
+ * `draw(lo, hi)` is the caller's rng range: draw order is fixed (three draws
+ * per try, slots in order).
+ */
+export function spacedSpots(
+  draw: (lo: number, hi: number) => number,
+  probe: FloorProbe,
+  opts: {
+    center: Pt;
+    anchors: readonly Pt[];
+    count: number;
+    scatter: number;
+    fieldRadius: number;
+    minSpacing: number;
+    radius: number;
+    refLift: number;
+    attempts: number;
+  },
+): Pt[] {
+  const out: Pt[] = [];
+  for (let i = 0; i < opts.count; i++) {
+    const anchor = i < opts.anchors.length ? opts.anchors[i] : null;
+    for (let attempt = 0; attempt < opts.attempts; attempt++) {
+      const a = draw(0, Math.PI * 2);
+      // A later try widens the scatter, so a crowded anchor still finds a gap.
+      const spread = anchor ? opts.scatter * (1 + attempt * 0.5) : opts.fieldRadius;
+      const d = draw(anchor ? 0 : 2, Math.max(anchor ? 0.01 : 2.01, spread));
+      draw(0, 1); // reserved third draw: keeps the per-try draw count fixed
+      const base = anchor ?? opts.center;
+      const p = { x: base.x + Math.sin(a) * d, z: base.z + Math.cos(a) * d };
+      if (!farFromAll(p, out, opts.minSpacing)) continue;
+      if (!probe.open(p.x, p.z, Math.min(1, opts.radius))) continue;
+      if (Math.abs(probe.lift(p.x, p.z) - opts.refLift) > 0.08) continue;
+      if (!flatWalk(probe, opts.center, p, 0.3, opts.refLift, 0.08, 1.5)) continue;
+      out.push(p);
+      break;
+    }
+  }
+  return out;
+}
+
+/**
+ * Trim a line through (cx, cz) along unit (dx, dz) to the open floor of the
+ * `refLift` tier: it grows out from the centre in both directions up to
+ * `halfLen` and stops at the first wall, prop or change of floor height.
+ * Null when the centre itself is not open floor or the line ends up shorter
+ * than `minLen`.
+ */
+export function trimLineToFloor(
+  probe: FloorProbe,
+  cx: number,
+  cz: number,
+  dx: number,
+  dz: number,
+  halfLen: number,
+  refLift: number,
+  minLen: number,
+  step = 0.75,
+): KitSegment | null {
+  const ok = (x: number, z: number) =>
+    probe.open(x, z, 0.3) && Math.abs(probe.lift(x, z) - refLift) <= 0.08;
+  if (!ok(cx, cz)) return null;
+  let back = 0;
+  while (back + step <= halfLen && ok(cx - dx * (back + step), cz - dz * (back + step)))
+    back += step;
+  let fwd = 0;
+  while (fwd + step <= halfLen && ok(cx + dx * (fwd + step), cz + dz * (fwd + step))) fwd += step;
+  if (back + fwd < minLen) return null;
+  return { ax: cx - dx * back, az: cz - dz * back, bx: cx + dx * fwd, bz: cz + dz * fwd };
+}
+
+/** Mavrok's fissures: the centres of `count` parallel lines along `angle`
+ *  (atan2(dx, dz) like Entity.facing), `spacing` apart across it, the whole
+ *  set slid sideways by `offset` (so where he stands is not always safe). */
+export function fissureCentres(
+  center: Pt,
+  angle: number,
+  count: number,
+  spacing: number,
+  offset: number,
+): Pt[] {
+  // Perpendicular to the lines.
+  const px = Math.cos(angle);
+  const pz = -Math.sin(angle);
+  const out: Pt[] = [];
+  for (let i = 0; i < count; i++) {
+    const s = (i - (count - 1) / 2) * spacing + offset;
+    out.push({ x: center.x + px * s, z: center.z + pz * s });
+  }
+  return out;
+}
+
+/** Is `p` within `halfWidth` of any of the lines? */
+export function onAnyLine(p: Pt, lines: readonly KitSegment[], halfWidth: number): boolean {
+  for (const l of lines) {
+    const vx = l.bx - l.ax;
+    const vz = l.bz - l.az;
+    const len2 = vx * vx + vz * vz;
+    let t = len2 > 1e-9 ? ((p.x - l.ax) * vx + (p.z - l.az) * vz) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    const cx = l.ax + vx * t - p.x;
+    const cz = l.az + vz * t - p.z;
+    if (cx * cx + cz * cz <= halfWidth * halfWidth) return true;
+  }
+  return false;
+}
+
+/**
+ * Durgan's charge lane: from `from` toward `toward`, running `overshoot` past
+ * it (at most `maxLen`). The FIRST standing pillar the lane crosses (its body
+ * plus `bodyRadius`) stops him just short of it; otherwise the first wall or
+ * floor-height change does (`probe`). Returns the stop point and the pillar.
+ */
+export function chargeLane(
+  from: Pt,
+  toward: Pt,
+  overshoot: number,
+  maxLen: number,
+  pillars: readonly { id: number; x: number; z: number; radius: number; broken: boolean }[],
+  bodyRadius: number,
+  probe: FloorProbe,
+  refLift: number,
+): { x: number; z: number; pillarId: number | null } {
+  let dx = toward.x - from.x;
+  let dz = toward.z - from.z;
+  const d = Math.sqrt(dx * dx + dz * dz);
+  if (d < 1e-6) {
+    dx = 0;
+    dz = 1;
+  } else {
+    dx /= d;
+    dz /= d;
+  }
+  let len = Math.min(maxLen, d + overshoot);
+  let pillarId: number | null = null;
+  let best = Number.POSITIVE_INFINITY;
+  for (const p of pillars) {
+    if (p.broken) continue;
+    const t = (p.x - from.x) * dx + (p.z - from.z) * dz;
+    if (t <= 0) continue;
+    const ox = from.x + dx * t - p.x;
+    const oz = from.z + dz * t - p.z;
+    const reach = p.radius + bodyRadius;
+    const off2 = ox * ox + oz * oz;
+    if (off2 > reach * reach) continue;
+    // Where his body first touches the pillar along the lane.
+    const stop = Math.max(0, t - Math.sqrt(reach * reach - off2));
+    if (stop <= len && stop < best) {
+      best = stop;
+      pillarId = p.id;
+    }
+  }
+  if (pillarId !== null) len = best;
+  // Walls and stairs stop him too (sampled each half yard).
+  let walked = 0;
+  while (walked + 0.5 <= len) {
+    const x = from.x + dx * (walked + 0.5);
+    const z = from.z + dz * (walked + 0.5);
+    if (!probe.open(x, z, bodyRadius * 0.5) || Math.abs(probe.lift(x, z) - refLift) > 0.08) {
+      return { x: from.x + dx * walked, z: from.z + dz * walked, pillarId: null };
+    }
+    walked += 0.5;
+  }
+  return { x: from.x + dx * len, z: from.z + dz * len, pillarId };
+}

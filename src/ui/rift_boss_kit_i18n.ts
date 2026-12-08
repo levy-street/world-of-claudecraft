@@ -39,6 +39,9 @@ export const RIFT_KIT_YELLS = {
   venomThreads: 'Mind the silk.',
   necroSkeleton: 'Shed that tiresome flesh.',
   necroDivide: 'Half of you belong to me already.',
+  emberEruption: 'The forge floor breaks!',
+  bruteCharge: 'Nowhere to run!',
+  bruteDazed: 'Graah! My head!',
 } as const;
 
 /** Personal log lines: catalog leaf (sim.rift.kit.log.*) -> the exact English. */

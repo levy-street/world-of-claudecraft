@@ -3,8 +3,10 @@
 // fight grants a button by putting an aura on the player, and the button is
 // whatever EXTRA_ACTIONS row names that aura. Up to EXTRA_ACTION_SLOTS buttons
 // show at once (slot 0 is the big one; a form such as Ossenth's skeleton fills
-// slots 1 and 2 too). Consumers: Krellun's Purify, Kaelvyr's Frozen Heart
-// pass, Ossenth's skeleton bar and Mavrok's heat discharge
+// slots 1 and 2 too, and the HUD swaps the action bar for them,
+// src/ui/hud/vehicle/bone_form_action_bar_controller.ts). Consumers: Krellun's
+// Purify (a meter action pressed at will, refused below meterMin), Kaelvyr's
+// Frozen Heart pass, Ossenth's skeleton bar and Mavrok's heat discharge
 // (rift/rift_boss_kit/).
 //
 // Wire: a press is the ordinary `cast` command with a slot's sentinel id
@@ -56,6 +58,9 @@ export interface ExtraActionDef {
    * what the button shows and fills (Mavrok's heat). Absent: the aura's time left.
    */
   meterMax?: number;
+  /** With a meter: below this many stacks the press refuses up front (a
+   *  channel never starts just to be refused at its end). */
+  meterMin?: number;
 }
 
 const SK = RIFT_KIT_TUNING.skeleton;
@@ -63,12 +68,15 @@ const SKELETON_AURAS = [RIFT_KIT_AURA.skeleton, RIFT_KIT_AURA.skeletonDivide] as
 
 export const EXTRA_ACTIONS: readonly ExtraActionDef[] = [
   {
+    // Krellun's corruption bar: a meter the player empties whenever they choose.
     id: 'rift_purify',
     auraIds: [RIFT_KIT_AURA.corruption],
     name: 'Purify',
     channelSec: RIFT_KIT_TUNING.corruption.purifySec,
     slot: 0,
     cooldownSec: 0,
+    meterMax: RIFT_KIT_TUNING.corruption.max,
+    meterMin: RIFT_KIT_TUNING.corruption.minPurify,
   },
   {
     id: 'rift_heart_pass',
@@ -172,6 +180,15 @@ export function isExtraActionCast(castId: string | null | undefined): boolean {
 export function extraActionOfCast(castId: string | null | undefined): ExtraActionDef | null {
   if (!isExtraActionCast(castId) || castId === EXTRA_ACTION_CAST_ID) return null;
   return extraActionById((castId as string).slice(EXTRA_ACTION_CAST_ID.length + 1));
+}
+
+/** The meter reading (the granting aura's stacks) for a meter action, else null. */
+export function extraActionMeter(e: AuraBearer, def: ExtraActionDef): number | null {
+  if (!def.meterMax) return null;
+  for (const a of e.auras as readonly { id: string; stacks?: number }[]) {
+    if (def.auraIds.includes(a.id)) return a.stacks ?? 0;
+  }
+  return 0;
 }
 
 /** The key an action's cooldown rides in the player's cooldown map. */

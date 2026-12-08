@@ -4,8 +4,9 @@
 //       him; the EXTRA ACTION button discharges all of it as one fire burst on
 //       him; a bar left at the top burns its owner every second. Discharge
 //       before the cap and the heat is pure profit.
-//   (b) Not decided yet: the 'riftKitB' slot is left empty on purpose (like
-//       Durgan's), so B adds nothing and A/S only speed the heat up.
+//   (b) Forge Eruption: he slams the floor and parallel magma fissures crack
+//       across the room (the telegraph), then erupt. Anyone on a line is hit
+//       and their heat spikes; the strips between the lines are safe.
 //
 // The discharge is SELF-scaling (heat/max x a few seconds of the player's own
 // average damage per second against him this fight), so what it adds to a
@@ -20,11 +21,29 @@ import {
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { dischargeAmount, heatDamageMult, heatRate } from './rules';
-import { addEffect, kitPlayers, nextEffectId, removeAuraById, removeEffect } from './shared';
-import type { RiftBossKitState, RiftKitHeatBook, RiftKitHeatView } from './types';
+import { fissureCentres, type KitSegment, onAnyLine, trimLineToFloor } from './placement';
+import { dischargeAmount, heatDamageMult, heatRate, riftKitSlots } from './rules';
+import {
+  addEffect,
+  clearBossBar,
+  kitFloorProbe,
+  kitHit,
+  kitPlayers,
+  kitYell,
+  nextEffectId,
+  removeAuraById,
+  removeEffect,
+  setBossBar,
+} from './shared';
+import type {
+  RiftBossKitState,
+  RiftKitFissureView,
+  RiftKitHeatBook,
+  RiftKitHeatView,
+} from './types';
 
 const HT = RIFT_KIT_TUNING.heat;
+const ER = RIFT_KIT_TUNING.eruption;
 /** The view publishes heat in steps of this many points (wire churn). */
 const HEAT_STEP = 2;
 
@@ -74,6 +93,75 @@ function wearHeat(ctx: SimContext, boss: Entity, p: Entity, heat: number): void 
   } as Parameters<SimContext['applyAura']>[1]);
 }
 
+/** Forge Eruption (B+, busy): the slam and the cracks. False when no line
+ *  fits the room (it retries a moment later). */
+export function startEruption(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+): boolean {
+  const probe = kitFloorProbe(ctx, inst);
+  const refLift = probe.lift(boss.pos.x, boss.pos.z);
+  const angle = ctx.rng.range(0, Math.PI);
+  const offset = ctx.rng.range(-ER.spacing / 2, ER.spacing / 2);
+  const count = riftKitSlots(state.budget).tempo ? ER.tempoLines : ER.lines;
+  const dx = Math.sin(angle);
+  const dz = Math.cos(angle);
+  const lines: KitSegment[] = [];
+  for (const c of fissureCentres(boss.pos, angle, count, ER.spacing, offset)) {
+    const line = trimLineToFloor(probe, c.x, c.z, dx, dz, ER.length / 2, refLift, 6);
+    if (line) lines.push(line);
+  }
+  if (lines.length === 0) return false;
+  boss.riftKitHold = true;
+  addEffect(state, {
+    kind: 'fissure',
+    id: nextEffectId(state),
+    phase: 'crack',
+    bossId: boss.id,
+    lines,
+    halfWidth: ER.halfWidth,
+    remaining: ER.crackSec,
+    total: ER.crackSec,
+  });
+  setBossBar(boss, RIFT_KIT_NAMES.eruption, ER.crackSec, ER.crackSec);
+  state.busy = 'eruption';
+  kitYell(ctx, boss, 'The forge floor breaks!');
+  return true;
+}
+
+function tickFissure(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitFissureView,
+  players: readonly Entity[],
+): void {
+  e.remaining -= DT;
+  if (e.phase === 'crack') {
+    setBossBar(boss, RIFT_KIT_NAMES.eruption, e.total, e.remaining);
+    if (e.remaining > 1e-6) return;
+    clearBossBar(boss, RIFT_KIT_NAMES.eruption);
+    boss.riftKitHold = false;
+    for (const p of players) {
+      if (!onAnyLine(p.pos, e.lines, e.halfWidth)) continue;
+      // Dodgeable (a telegraphed line), so not capped.
+      kitHit(ctx, boss, state, p, ER, 'fire', RIFT_KIT_NAMES.eruption, false);
+      const book = state.heat.get(p.id);
+      if (book) book.heat = Math.min(HT.max, book.heat + ER.heatSpike);
+    }
+    e.phase = 'erupt';
+    e.remaining = ER.eruptSec;
+    e.total = ER.eruptSec;
+    state.dirty = true;
+    state.busy = null;
+    state.spacing = RIFT_KIT_TUNING.spacingSec;
+    return;
+  }
+  if (e.remaining <= 1e-6) removeEffect(state, e.id);
+}
+
 export function tickEmberEffects(
   ctx: SimContext,
   _inst: RiftInstance,
@@ -85,7 +173,7 @@ export function tickEmberEffects(
     if (e.kind === 'discharge') {
       e.remaining -= DT;
       if (e.remaining <= 1e-6) removeEffect(state, e.id);
-    }
+    } else if (e.kind === 'fissure') tickFissure(ctx, boss, state, e, players);
   }
   const view = heatView(state);
   if (!view) return;
@@ -183,8 +271,16 @@ export function emberHitScale(
 }
 
 /** Teardown: every heat bar comes off. */
-export function clearEmber(ctx: SimContext, state: RiftBossKitState): void {
+export function clearEmber(
+  ctx: SimContext,
+  boss: Entity | undefined,
+  state: RiftBossKitState,
+): void {
   if (state.boss !== 'ember') return;
+  if (boss) {
+    boss.riftKitHold = false;
+    clearBossBar(boss, RIFT_KIT_NAMES.eruption);
+  }
   for (const id of state.heat.keys()) {
     const p = ctx.entities.get(id);
     if (p) removeAuraById(ctx, p, RIFT_KIT_AURA.heat);

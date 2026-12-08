@@ -2,13 +2,16 @@
 // hit lands, the effect list and the boss cast bar. Every kit module imports
 // from here; nothing here decides a mechanic.
 
+import { isBlocked } from '../../colliders';
 import { RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
 import { RIFT_REGION_HALF_X, RIFT_REGION_HALF_Z, riftInstanceOrigin } from '../../data';
 import { emitMobYell } from '../../mob/yells';
 import type { SimContext } from '../../sim_context';
 import type { Aura, Entity } from '../../types';
 import { capRiftNonLethalMechanicDamage } from '../ranks';
+import { generateRiftFloor, riftLiftAt } from '../rift_gen';
 import type { RiftInstance } from '../types';
+import type { FloorProbe } from './placement';
 import type { RiftBossKitState, RiftKitEffectView } from './types';
 
 /** Living players standing on this instance's floor, sorted by id (the
@@ -103,4 +106,19 @@ export function removeAuraById(ctx: SimContext, e: Entity, auraId: string): bool
   if (!removed) return false;
   if (e.kind === 'player') ctx.recalcPlayer(e);
   return true;
+}
+
+/** The live room as a placement probe (placement.ts): the floor region, the
+ *  rift's own colliders (walls, pillars, props) and the floor lift (the raised
+ *  sanctum and its stairs). Read-only; draws no rng. */
+export function kitFloorProbe(ctx: SimContext, inst: RiftInstance): FloorProbe {
+  const floor = generateRiftFloor(inst.seed, inst.baseLevel, inst.floorIndex, inst.upgrade);
+  const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
+  return {
+    open: (x, z, r) =>
+      Math.abs(x - origin.x) <= RIFT_REGION_HALF_X - r &&
+      Math.abs(z - origin.z) <= RIFT_REGION_HALF_Z - r &&
+      !isBlocked(ctx.cfg.seed, x, z, r, false, undefined, ctx.riftCollisionToken),
+    lift: (x, z) => riftLiftAt(floor, x - origin.x, z - origin.z),
+  };
 }

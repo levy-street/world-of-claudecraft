@@ -443,11 +443,14 @@ describe('Mavrok, Cinder Overseer', () => {
     expect(effect(inst, 'discharge')?.sourceId).toBe(sim.player.id);
   });
 
-  it('rank B adds nothing (slot b is empty); rank A heats faster', () => {
+  it('rank C has no eruption; rank A heats faster', () => {
+    const c = bossFloor('rift_boss_ember', 'C', { gm: false });
+    c.sim.player.inCombat = true;
+    const eventsC = hold(c.sim, RIFT_KIT_TUNING.eruption.firstSec + 4, [c.sim.player]);
+    expect([...seenKinds(eventsC)].sort()).toEqual(['heat']);
     const b = bossFloor('rift_boss_ember', 'B', { gm: false });
     b.sim.player.inCombat = true;
-    const eventsB = hold(b.sim, 10, [b.sim.player]);
-    expect([...seenKinds(eventsB)].sort()).toEqual(['heat']);
+    hold(b.sim, 10, [b.sim.player]);
     const a = bossFloor('rift_boss_ember', 'A', { gm: false });
     a.sim.player.inCombat = true;
     hold(a.sim, 10, [a.sim.player]);
@@ -547,10 +550,12 @@ describe('extra action buttons', () => {
     engage(sim);
     force(inst, 'corruption');
     until(sim, () => wears(sim.player, RIFT_KIT_AURA.corruption), 2);
+    inst.riftBossKit?.corruption.set(sim.player.id, 50);
+    hold(sim, 0.1);
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[0], sim.player.id);
     expect(sim.player.castingAbility).toBe('extra_action_channel:rift_purify');
-    hold(sim, RIFT_KIT_TUNING.corruption.purifySec + 0.2);
-    expect(wears(sim.player, RIFT_KIT_AURA.corruption)).toBe(false);
+    hold(sim, RIFT_KIT_TUNING.corruption.purifySec + 0.1);
+    expect(inst.riftBossKit?.corruption.get(sim.player.id) ?? 99).toBeLessThan(5);
   });
 
   it('a slot with no granted action refuses without casting', () => {

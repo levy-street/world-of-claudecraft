@@ -27,14 +27,14 @@ import {
   startVoidShards,
   tickArcaneEffects,
 } from './arcane';
-import { clearBrute, startBruteSecond, startDuel, tickBruteEffects } from './brute';
-import { clearEmber, startHeat, tickEmberEffects } from './ember';
+import { clearBrute, startCharge, startDuel, startPillars, tickBruteEffects } from './brute';
+import { clearEmber, startEruption, startHeat, tickEmberEffects } from './ember';
 import { clearFrost, startEcho, startFrostStrike, startHeart, tickFrostEffects } from './frost';
 import { clearNecro, startDivide, startSkeleton, tickNecroEffects } from './necro';
 import { riftKitCadence, riftKitSlots, softEnrageStacks } from './rules';
 import { kitPlayers, removeAuraById } from './shared';
-import { clearStorm, startChain, startTether, tickStormEffects } from './storm';
-import { clearTide, startCorruption, startUndertow, tickTideEffects } from './tide';
+import { clearStorm, startChain, startSkyStrike, startTether, tickStormEffects } from './storm';
+import { clearTide, startCorruption, startTentacles, startUndertow, tickTideEffects } from './tide';
 import type { RiftBossKitState, RiftBossKitView } from './types';
 import { clearVenom, startAmbush, startThreads, tickVenomEffects } from './venom';
 import { riftBossKitView } from './view';
@@ -85,7 +85,9 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       everySec: T.voidShards.everySec,
       slot: 'tempo',
       busy: false,
-      start: (ctx, _i, _b, state, players) => (startVoidShards(ctx, state, players), true),
+      start: (ctx, inst, boss, state, players) => (
+        startVoidShards(ctx, inst, boss, state, players), true
+      ),
     },
   ],
   storm: [
@@ -105,6 +107,16 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       busy: true,
       start: (ctx, _i, boss, state, players) => (startTether(ctx, boss, state, players), true),
     },
+    {
+      // Skyfall rides (b) with the tether and lands on top of anything.
+      key: 'skyStrike',
+      firstSec: T.skyStrike.firstSec,
+      everySec: T.skyStrike.everySec,
+      slot: 'b',
+      busy: false,
+      retrySec: 1,
+      start: (ctx, inst, boss, state, players) => startSkyStrike(ctx, inst, boss, state, players),
+    },
   ],
   tide: [
     {
@@ -116,12 +128,22 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       start: (ctx, _i, boss, state) => (startUndertow(ctx, boss, state), true),
     },
     {
+      // Every player's bar lights once and fills for the whole fight.
       key: 'corruption',
       firstSec: T.corruption.firstSec,
       everySec: T.corruption.everySec,
       slot: 'b',
-      busy: true,
-      start: (ctx, _i, boss, state, players) => (startCorruption(ctx, boss, state, players), true),
+      busy: false,
+      start: (ctx, _i, boss, state) => startCorruption(ctx, boss, state),
+    },
+    {
+      key: 'tentacles',
+      firstSec: T.tentacles.firstSec,
+      everySec: T.tentacles.everySec,
+      slot: 'b',
+      busy: false,
+      retrySec: 1,
+      start: (ctx, inst, boss, state, players) => startTentacles(ctx, inst, boss, state, players),
     },
   ],
   brute: [
@@ -134,13 +156,22 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       start: (ctx, inst, boss, state, players) => startDuel(ctx, inst, boss, state, players),
     },
     {
-      // Reserved for Durgan's undecided second mechanic: always declines.
-      key: 'bruteSecond',
-      firstSec: T.duel.firstSec,
-      everySec: T.duel.everySec,
+      // The pillars rise at the pull, and again once every one is rubble.
+      key: 'pillars',
+      firstSec: 0,
+      everySec: 2,
+      slot: 'b',
+      busy: false,
+      start: (ctx, inst, boss, state) => startPillars(ctx, inst, boss, state),
+    },
+    {
+      key: 'charge',
+      firstSec: T.charge.firstSec,
+      everySec: T.charge.everySec,
       slot: 'b',
       busy: true,
-      start: (ctx, _i, boss, state) => startBruteSecond(ctx, boss, state),
+      retrySec: 1,
+      start: (ctx, inst, boss, state, players) => startCharge(ctx, inst, boss, state, players),
     },
   ],
   frost: [
@@ -167,7 +198,8 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       everySec: T.echo.everySec,
       slot: 'b',
       busy: false,
-      start: (ctx, _i, boss, state) => startEcho(ctx, boss, state),
+      retrySec: 1,
+      start: (ctx, inst, boss, state) => startEcho(ctx, inst, boss, state),
     },
   ],
   venom: [
@@ -186,7 +218,7 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       everySec: T.threads.everySec,
       slot: 'b',
       busy: false,
-      start: (ctx, _i, boss, state, players) => startThreads(ctx, boss, state, players),
+      start: (ctx, inst, boss, state, players) => startThreads(ctx, inst, boss, state, players),
     },
   ],
   necro: [
@@ -210,14 +242,22 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
   ember: [
     {
       // The furnace lights once at engage and burns for the whole fight; the
-      // tempo slot speeds the heat itself (rules.ts heatRate). Slot (b) is
-      // left empty on purpose.
+      // tempo slot speeds the heat itself (rules.ts heatRate).
       key: 'heat',
       firstSec: 0,
       everySec: 3600,
       slot: 'a',
       busy: false,
       start: (_c, _i, _b, state) => startHeat(state),
+    },
+    {
+      key: 'eruption',
+      firstSec: T.eruption.firstSec,
+      everySec: T.eruption.everySec,
+      slot: 'b',
+      busy: true,
+      retrySec: 1,
+      start: (ctx, inst, boss, state) => startEruption(ctx, inst, boss, state),
     },
   ],
 };
@@ -246,6 +286,10 @@ function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBo
     heartTick: 0,
     raisedIds: [],
     heat: new Map(),
+    corruption: new Map(),
+    poolTick: 1,
+    chargeHitIds: [],
+    nextPillarId: 0,
     dirty: true,
     lastEmitTick: -1,
   };
@@ -278,7 +322,7 @@ export function clearRiftBossKit(ctx: SimContext, inst: RiftInstance): void {
   clearFrost(ctx, boss, state);
   clearVenom(ctx, boss, state);
   clearNecro(ctx, state);
-  clearEmber(ctx, state);
+  clearEmber(ctx, boss, state);
   if (boss) {
     boss.riftKitBoss = undefined;
     boss.riftKitHold = undefined;

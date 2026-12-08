@@ -6,12 +6,15 @@ and /dev rifts). The same eight templates also run the Buried Hoard vaults
 (`riftKitFor` returns null there), and a vault boss keeps its old name.
 
 Bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`), Ixavor
-(`rift_boss_storm`, `storm.ts`), Krellun (`rift_boss_tide`, `tide.ts`), Durgan
-(`rift_boss_brute`, `brute.ts`; slot (b) reserved and empty), Kaelvyr
-(`rift_boss_frost`, `frost.ts`: Frozen Heart pass + Frozen Echoes), Zhyra
+(`rift_boss_storm`, `storm.ts`: chain + Skyfall sky strikes), Krellun
+(`rift_boss_tide`, `tide.ts`: undertow + a per-player Abyssal Corruption bar the
+player purifies at will, leaving a pool, + Abyssal Tentacles), Durgan
+(`rift_boss_brute`, `brute.ts`: duel + stone pillars and Riftsunder Charge; a charge
+into a pillar dazes him), Kaelvyr (`rift_boss_frost`, `frost.ts`: Frozen Heart pass,
+solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
 (`rift_boss_venom`, `venom.ts`: Ceiling Ambush + Silken Snare), Ossenth
 (`rift_boss_necro`, `necro.ts`: Skeletal Curse bone bar + Grave Divide) and Mavrok
-(`rift_boss_ember`, `ember.ts`: personal Forge Heat; slot (b) empty on purpose).
+(`rift_boss_ember`, `ember.ts`: personal Forge Heat + Forge Eruption fissures).
 
 ## Map
 - `kit.ts`: the per-tick driver (`tickRiftBossKits`, called from `rift/runs.ts`
@@ -27,7 +30,11 @@ Bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`), Ixavor
 - `view.ts` + `types.ts`: the wire-safe view both worlds hand render/ui
   (`IWorld.riftBossKit`, online mirror `src/net/rift_boss_kit_mirror.ts`).
 - `shared.ts`: room roster, the kit hit (rank `mechanicDamageMult` x fury,
-  non-lethal cap for unavoidable hits), effect list, boss cast bar.
+  non-lethal cap for unavoidable hits), effect list, boss cast bar, and
+  `kitFloorProbe` (the room's collision + floor lift for placement).
+- `placement.ts`: PURE placement rules (spaced telegraph spots, strands on flat
+  floor only, fissure lines trimmed to the floor, the charge lane and the pillar it
+  hits). Pinned by `tests/rift_boss_kit_feedback.test.ts`.
 
 ## Rules
 - Tunables live in `content/rift/rift_boss_kit_tuning.ts` ONLY. Damage bands are
@@ -35,6 +42,9 @@ Bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`), Ixavor
 - Rank gating rides `RIFT_RANK_MECHANIC_BUDGET` through the template's
   `rankMechanics` = `RIFT_KIT_RANK_KEYS` (a, b, tempo, enrage). Listing only those
   keys suppresses the template's old gated drivers at every rank.
+- Anything placed on the floor (circles, strands, fissures, pillars, a blink)
+  goes through `placement.ts` with `kitFloorProbe`: open floor on the boss's own
+  tier, reachable in a straight line, never across stairs, walls or props.
 - All randomness through `ctx.rng`, drawn only when a mechanic starts or lands,
   in roster (sorted id) order. Entity flags (`riftKitBoss`, `riftKitHold`,
   `riftKitCopyOf`, `riftKitDuel`) are server-local: never on a snapshot or save.

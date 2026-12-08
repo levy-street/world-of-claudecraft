@@ -13,7 +13,7 @@ import type { SimContext } from '../../sim_context';
 import type { Entity } from '../../types';
 import type { RiftInstance } from '../types';
 import { copyBacklash, reflectActive, reflectSpell } from './arcane';
-import { duelAbsorbHit } from './brute';
+import { bruteDazedMult, duelAbsorbHit } from './brute';
 import { emberHitScale } from './ember';
 import { necroHitRule } from './necro';
 import type { RiftBossKitState } from './types';
@@ -95,9 +95,12 @@ export function riftKitHitHook(
       if (kit.state.boss === 'ember' && attacker.kind === 'player') {
         return emberHitScale(kit.state, attacker, amount, ability);
       }
+      // Durgan dazed against a pillar takes more from everyone.
+      const dazed = kit.state.boss === 'brute' ? bruteDazedMult(target) : 1;
       if (attacker.auras.some((a) => a.id === RIFT_KIT_AURA.champion)) {
-        return amount * RIFT_KIT_TUNING.duel.championDamageMult;
+        return amount * RIFT_KIT_TUNING.duel.championDamageMult * dazed;
       }
+      if (dazed !== 1) return amount * dazed;
     }
   }
 

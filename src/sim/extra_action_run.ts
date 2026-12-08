@@ -11,6 +11,7 @@ import {
   extraActionCooldownKey,
   extraActionForSlot,
   extraActionGranted,
+  extraActionMeter,
   extraActionOfCast,
   isExtraActionCast,
 } from './extra_action';
@@ -24,7 +25,7 @@ import type { Entity } from './types';
 /** What landing each action does; true when it landed (its cooldown starts).
  *  A refusal emits its own error line. A new extra action adds its row here. */
 const HANDLERS: Record<string, (ctx: SimContext, p: Entity) => boolean> = {
-  rift_purify: (ctx, p) => (purifyCorruption(ctx, p), true),
+  rift_purify: (ctx, p) => purifyCorruption(ctx, p),
   rift_heart_pass: (ctx, p) => passHeart(ctx, p),
   rift_bone_claw: (ctx, p) => boneClaw(ctx, p),
   rift_bone_wall: (ctx, p) => boneWall(ctx, p),
@@ -51,6 +52,11 @@ export function useExtraAction(ctx: SimContext, p: Entity, slot = 0): void {
     return;
   }
   if ((p.cooldowns.get(extraActionCooldownKey(def)) ?? 0) > 0) {
+    ctx.error(p.id, 'That ability is not ready yet.');
+    return;
+  }
+  const meter = extraActionMeter(p, def);
+  if (meter !== null && def.meterMin !== undefined && meter < def.meterMin) {
     ctx.error(p.id, 'That ability is not ready yet.');
     return;
   }
