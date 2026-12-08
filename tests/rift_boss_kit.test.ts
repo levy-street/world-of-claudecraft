@@ -287,9 +287,15 @@ describe('Tholaris', () => {
       copies = [...sim.entities.values()].filter((e) => e.riftKitCopyOf === boss.id && !e.dead);
     }
     expect(copies).toHaveLength(RIFT_KIT_TUNING.mirror.copies);
+    sim.tick();
     for (const c of copies) {
       expect(c.templateId).toBe(boss.templateId);
       expect(c.name).toBe(boss.name);
+      // No unit-frame tell: the copies wear his health and cast bar.
+      expect(c.hp).toBe(boss.hp);
+      expect(c.castingAbility).toBe(boss.castingAbility);
+      expect(c.castingAbility).not.toBeNull();
+      expect(c.castRemaining).toBeCloseTo(boss.castRemaining, 5);
     }
     const copy = copies[0];
     const copyHp = copy.hp;

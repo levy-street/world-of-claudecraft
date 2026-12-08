@@ -138,6 +138,22 @@ export function startVoidShards(
   }
 }
 
+/** The copies wear his health bar AND his cast bar exactly, so neither the
+ *  unit frames nor the nameplates are a tell (only the subtle VFX glint is). */
+function wearBossFrame(ctx: SimContext, boss: Entity, e: RiftKitMirrorView): void {
+  for (const id of e.copyIds) {
+    const copy = ctx.entities.get(id);
+    if (!copy) continue;
+    copy.maxHp = boss.maxHp;
+    copy.hp = Math.max(1, boss.hp);
+    copy.castingAbility = boss.castingAbility;
+    copy.castTotal = boss.castTotal;
+    copy.castRemaining = boss.castRemaining;
+    copy.castTargetId = null;
+    copy.channeling = false;
+  }
+}
+
 function tickMirror(
   ctx: SimContext,
   boss: Entity,
@@ -146,15 +162,9 @@ function tickMirror(
   players: readonly Entity[],
 ): void {
   e.remaining -= DT;
-  // The copies wear his health bar exactly, so the bars are no tell.
-  for (const id of e.copyIds) {
-    const copy = ctx.entities.get(id);
-    if (!copy) continue;
-    copy.maxHp = boss.maxHp;
-    copy.hp = Math.max(1, boss.hp);
-  }
   if (e.phase === 'gather') {
     setBossBar(boss, RIFT_KIT_NAMES.mirror, M.gatherSec + M.activeSec, e.remaining + M.activeSec);
+    wearBossFrame(ctx, boss, e);
     if (e.remaining > 1e-6) return;
     e.phase = 'active';
     e.remaining = M.activeSec;
@@ -164,6 +174,7 @@ function tickMirror(
   }
   if (e.phase === 'active') {
     setBossBar(boss, RIFT_KIT_NAMES.mirror, M.gatherSec + M.activeSec, e.remaining);
+    wearBossFrame(ctx, boss, e);
     const found = mirrorFound(state.mirrorHpAtStart, boss.hp, boss.maxHp, M.breakFraction);
     if (!found && e.remaining > 1e-6) return;
     if (!found) {
