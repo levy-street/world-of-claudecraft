@@ -205,6 +205,8 @@ const UI_ROOT_TOUCHERS: Record<string, string> = {
     'the wisp maze trial HUD, shown only while the player is inside the maze (transient, activity-scoped)',
   'src/ui/hud/vehicle/forge_action_bar_controller.ts':
     'the forge minigame action bar, shown only while a forging attempt runs (transient, activity-scoped)',
+  'src/ui/hud/vehicle/bone_form_action_bar_controller.ts':
+    'the skeleton form action bar, shown only while an Ossenth skeleton form locks the spellbook (transient, encounter-scoped)',
   'src/ui/hud/vehicle/shadow_action_bar_controller.ts':
     'the shadow infiltration action bar, shown only while the cloak is active (transient, activity-scoped)',
   'src/ui/world_quest_puzzle_window.ts':

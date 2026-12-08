@@ -42,12 +42,13 @@ const writers: PainterHostWriters = {
   },
 };
 
+// A clock action (the Frozen Heart's pass); Purify is a meter action.
 const granted = (remaining: number, cast: string | null = null) =>
   extraActionState({
     slot: 0,
     cooldowns: new Map(),
     dead: false,
-    auras: [{ id: RIFT_KIT_AURA.corruption, remaining, duration: 9 }],
+    auras: [{ id: RIFT_KIT_AURA.frozenHeart, remaining, duration: 9 }],
     castingAbility: cast,
     castRemaining: 0.75,
     castTotal: 1.5,
@@ -86,15 +87,39 @@ describe('ExtraActionPainter', () => {
     const p = new ExtraActionPainter(writers, root, () => {});
     p.paint(granted(7));
     const btn = root.querySelector('button') as HTMLButtonElement;
-    expect(btn.getAttribute('aria-label')).toBe('Purify');
+    expect(btn.getAttribute('aria-label')).toBe('Pass the Heart');
     expect(btn.getAttribute('aria-keyshortcuts')).toBe('Y');
-    expect(root.querySelector('.xa-name')?.textContent).toBe('Purify');
+    expect(root.querySelector('.xa-name')?.textContent).toBe('Pass the Heart');
     expect(root.querySelector('.xa-count')?.textContent).toBe('7');
-    expect(root.querySelector('img.xa-icon')?.getAttribute('src')).toBe('icon:ability:rift_purify');
+    expect(root.querySelector('img.xa-icon')?.getAttribute('src')).toBe(
+      'icon:ability:rift_heart_pass',
+    );
     expect(root.classList.contains('urgent')).toBe(false);
-    p.paint(granted(1.24, 'extra_action_channel:rift_purify'));
+    p.paint(granted(1.24));
     expect(root.querySelector('.xa-count')?.textContent).toBe('1.3');
     expect(root.classList.contains('urgent')).toBe(true);
+  });
+
+  it('a meter action shows its bar and fills while its channel runs', () => {
+    const root = document.createElement('div');
+    const p = new ExtraActionPainter(writers, root, () => {});
+    p.paint(
+      extraActionState({
+        slot: 0,
+        cooldowns: new Map(),
+        dead: false,
+        auras: [{ id: RIFT_KIT_AURA.corruption, remaining: 999, duration: 999, stacks: 40 }],
+        castingAbility: 'extra_action_channel:rift_purify',
+        castRemaining: 0.75,
+        castTotal: 1.5,
+        keyLabel: 'Y',
+      }),
+    );
+    expect(root.querySelector('.xa-name')?.textContent).toBe('Purify');
+    expect(root.classList.contains('meter')).toBe(true);
+    expect(root.querySelector('.xa-meter .xa-meter-fill')).not.toBeNull();
+    expect(root.getAttribute('data-xa-action')).toBe('rift_purify');
+    expect(root.style.getPropertyValue('--xa-remaining')).toBe('0.400');
     expect(root.classList.contains('channeling')).toBe(true);
     expect(root.style.getPropertyValue('--xa-channel')).toBe('0.500');
   });

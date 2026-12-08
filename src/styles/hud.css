@@ -103,6 +103,23 @@
       background: Highlight;
     }
   }
+  body.wearing-bone-form
+    :is(
+      #actionbar,
+      #actionbar2,
+      #actionbar3,
+      #cross-hotbar,
+      #stancebar,
+      #petbar,
+      #mobile-action-ring,
+      #mobile-action-radial,
+      #mobile-consumable-strip,
+      #mobile-stance-radial,
+      #mobile-combat-controls,
+      #extra-action
+    ) {
+    display: none !important;
+  }
   body.wearing-shadow-cloak
     :is(
       #actionbar,
@@ -139,6 +156,18 @@
     grid-column: 1 / -1;
   }
   .shadow-action-bar .vehicle-action-slots {
+    justify-content: center;
+  }
+  /* Ossenth's skeleton form: the form's three buttons stand in for the action bars
+     (bone_form_action_bar_controller.ts), on the same single-column vehicle chrome. */
+  .vehicle-bar.bone-form-bar {
+    grid-template-columns: 1fr;
+    width: min(360px, calc(100% - 24px));
+  }
+  .vehicle-bar.bone-form-bar > * {
+    grid-column: 1 / -1;
+  }
+  .bone-form-bar .vehicle-action-slots {
     justify-content: center;
   }
 
@@ -6036,6 +6065,37 @@
     color: var(--color-xa-name-text);
     text-shadow: 1px 1px 3px var(--color-keyline);
     white-space: nowrap;
+  }
+  /* A METER action (corruption, heat) also draws its reading as a small bar. */
+  .xa-meter {
+    display: none;
+    position: relative;
+    width: 132px;
+    height: 9px;
+    margin-top: 3px;
+    border: 1px solid var(--color-xa-frame-lo);
+    border-radius: 5px;
+    background: var(--color-xa-meter-back);
+    box-shadow: 0 1px 4px var(--color-xa-shadow);
+    overflow: hidden;
+  }
+  .xa-slot.meter .xa-meter {
+    display: block;
+  }
+  .xa-meter-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: scaleX(var(--xa-remaining, 0));
+    background: linear-gradient(90deg, var(--color-xa-meter-lo), var(--color-xa-meter-hi));
+    transition: transform 120ms linear;
+  }
+  .xa-slot[data-xa-action="rift_purify"] .xa-meter-fill {
+    background: linear-gradient(90deg, var(--color-xa-abyss-lo), var(--color-xa-abyss-hi));
+  }
+  .xa-slot.urgent .xa-meter-fill {
+    background: linear-gradient(90deg, var(--color-xa-meter-hi), var(--color-xa-urgent));
+    animation: xa-urgent 0.6s ease-in-out infinite;
   }
   /* The last seconds before the mark kills: the frame burns and the rim turns hot. */
   .xa-slot.urgent .xa-btn {

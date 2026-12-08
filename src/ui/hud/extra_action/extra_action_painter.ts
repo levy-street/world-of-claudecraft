@@ -40,6 +40,9 @@ interface Parts {
   count: HTMLElement;
   key: HTMLElement;
   name: HTMLElement;
+  /** The small horizontal meter under a METER action (Krellun's corruption, Mavrok's
+   *  heat): the same reading as the rim, as a bar the eye finds at a glance. */
+  meter: HTMLElement;
 }
 
 const COUNT_FORMAT_0 = { maximumFractionDigits: 0, useGrouping: false } as const;
@@ -81,6 +84,8 @@ export class ExtraActionPainter {
     if (state.iconId !== this.lastIconId) {
       this.lastIconId = state.iconId;
       this.writers.setAttr(parts.icon, 'src', iconDataUrl('ability', state.iconId));
+      // The meter's colour family follows the action (abyss teal, forge orange).
+      this.writers.setAttr(this.root, 'data-xa-action', def.id);
     }
 
     this.writers.setText(
@@ -136,8 +141,14 @@ export class ExtraActionPainter {
     });
     // A long press on touch opens the context menu otherwise, which steals the press.
     button.addEventListener('contextmenu', (ev) => ev.preventDefault());
-    this.root.append(button, name);
-    this.parts = { button, icon, count, key, name };
+    const meter = doc.createElement('span');
+    meter.className = 'xa-meter';
+    meter.setAttribute('aria-hidden', 'true');
+    const fill = doc.createElement('span');
+    fill.className = 'xa-meter-fill';
+    meter.append(fill);
+    this.root.append(button, name, meter);
+    this.parts = { button, icon, count, key, name, meter };
     return this.parts;
   }
 }
