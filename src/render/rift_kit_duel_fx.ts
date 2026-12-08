@@ -207,7 +207,7 @@ export class RiftKitDuelFx {
     this.rim.material.opacity = plan.rim * flicker;
     this.floor.material.opacity = 0.28 * plan.wall + 0.08;
     this.wall.material.color.copy(rimColor);
-    this.wall.material.opacity = 0.55 * plan.wall * flicker;
+    this.wall.material.opacity = 0.42 * plan.wall * flicker;
     this.wall.position.set(e.x, y, e.z);
     this.wall.scale.set(e.radius, WALL_HEIGHT * Math.max(0.02, plan.wall), e.radius);
     this.innerWall.material.color.copy(rimColor);
@@ -290,8 +290,10 @@ export class RiftKitDuelFx {
       const wx = w ? w.x : e.x;
       const wz = w ? w.z : e.z;
       const wy = w ? w.y : y;
-      fx.columns.spawn(wx, wy, wz, 0.9, 1.6, 1.3, P.primary, 0.9, 12);
-      fx.flashes.spawn(wx, wy + 1.3, wz, 0.5, 3, 0.6, P.core, 1);
+      // A slim, faint shaft on the winner only (a draw gets no column): a
+      // wide opaque pillar here hid both duellists.
+      if (w) fx.columns.spawn(wx, wy, wz, 0.3, 0.6, 1.1, P.primary, 0.4, 9);
+      fx.flashes.spawn(wx, wy + 1.3, wz, 0.4, 2.2, 0.5, P.core, 0.6);
       fx.rings.spawn(wx, wy + 0.13, wz, 0.4, 6.5, 0.9, P.primary, 1);
       fx.sparks.emit(wx, wy + 0.5, wz, kitCount(fx, 36), 4, 9, P.primary, 1.4, 0.14, 2, 0.8);
       fx.shake(0.3);
