@@ -1004,8 +1004,7 @@ export const ko_KR: EnTranslations = {
     },
     "boneForm": {
       "title": "해골 형상",
-      "remaining": "{seconds}초 후 육신 회복",
-      "hint": "주문을 쓸 수 없습니다. 할퀴기로 하수인을 찢고, 아군에게 뼈 장벽을 세우고, 우두머리에게 폭발하세요."
+      "remaining": "{seconds}초 후 육신 회복"
     },
     "riftDuel": {
       "countdown": "{seconds}초 후 결투 시작",

@@ -1004,8 +1004,7 @@ export const zh_TW: EnTranslations = {
     },
     "boneForm": {
       "title": "骷髏形態",
-      "remaining": "血肉將在{seconds}秒後恢復",
-      "hint": "你的法術已失效：用利爪撕碎爪牙，為盟友豎起骨牆，或對首領爆裂。"
+      "remaining": "血肉將在{seconds}秒後恢復"
     },
     "riftDuel": {
       "countdown": "{seconds}秒後開戰",

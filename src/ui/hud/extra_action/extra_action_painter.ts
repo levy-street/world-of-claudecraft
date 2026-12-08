@@ -84,9 +84,9 @@ export class ExtraActionPainter {
     if (state.iconId !== this.lastIconId) {
       this.lastIconId = state.iconId;
       this.writers.setAttr(parts.icon, 'src', iconDataUrl('ability', state.iconId));
-      // The meter's colour family follows the action (abyss teal, forge orange).
-      this.writers.setAttr(this.root, 'data-xa-action', def.id);
     }
+    // The meter's colour family follows the action (abyss teal, forge orange).
+    this.writers.setAttr(this.root, 'data-xa-action', def.id);
 
     this.writers.setText(
       parts.count,

@@ -1004,8 +1004,7 @@ export const en_XA: EnTranslations = {
     },
     "boneForm": {
       "title": "[Šķéļéţóñ Ƒóŕɱ]",
-      "remaining": "[Ƒļéšĥ ŕéţúŕñš íñ {seconds} šéç]",
-      "hint": "[Ýóúŕ šþéļļš áŕé ĝóñé: Çļáŵ ţĥé áððš, ŕáíšé á Ɓóñé Ŵáļļ óñ áñ áļļý, óŕ Ɓúŕšţ íñţó ţĥé Ĝŕáʋéçáļļéŕ.]"
+      "remaining": "[Ƒļéšĥ ŕéţúŕñš íñ {seconds} šéç]"
     },
     "riftDuel": {
       "countdown": "[Ƒíĝĥţ íñ {seconds}]",

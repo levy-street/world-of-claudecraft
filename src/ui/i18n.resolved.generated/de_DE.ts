@@ -1004,8 +1004,7 @@ export const de_DE: EnTranslations = {
     },
     "boneForm": {
       "title": "Skeleton Form",
-      "remaining": "Flesh returns in {seconds} sec",
-      "hint": "Your spells are gone: Claw the adds, raise a Bone Wall on an ally, or Burst into the Gravecaller."
+      "remaining": "Flesh returns in {seconds} sec"
     },
     "riftDuel": {
       "countdown": "Fight in {seconds}",

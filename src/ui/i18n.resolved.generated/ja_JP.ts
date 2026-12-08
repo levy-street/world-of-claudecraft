@@ -1004,8 +1004,7 @@ export const ja_JP: EnTranslations = {
     },
     "boneForm": {
       "title": "骸骨の姿",
-      "remaining": "肉体が戻るまで{seconds}秒",
-      "hint": "呪文は使えない。爪で僕を裂き、味方に骨の壁を立て、ボスに炸裂せよ。"
+      "remaining": "肉体が戻るまで{seconds}秒"
     },
     "riftDuel": {
       "countdown": "{seconds}秒後に開始",

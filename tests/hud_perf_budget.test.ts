@@ -680,7 +680,8 @@ const HOT_PAINTERS: ReadonlyArray<ScannedPainter> = [
   // and icon are re-resolved only when the action or the language changes.
   {
     file: 'hud/extra_action/extra_action_painter.ts',
-    allow: { '.className': 7, '.setAttribute': 5 },
+    // +2 className and +1 aria-hidden for the meter bar and its fill (built once).
+    allow: { '.className': 9, '.setAttribute': 6 },
     reflowAllow: {},
   },
   // Durgan Riftsunder's duel frame (hud/rift/), built once on the first visible paint:
