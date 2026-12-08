@@ -206,6 +206,24 @@ describe('Zhyra, the Silkmother', () => {
     expect(boss.pos.y).toBeLessThan(groundY + 1);
   });
 
+  it('a raised boss floor: she still hangs from the ceiling over the tier, then lands on it', () => {
+    // liftRiftEntities re-stands every rift mob on the raised tier each tick
+    // with an absolute Y; before riftKitLift it flattened her back onto the
+    // floor and she stalked in plain sight (playtest capture zhyra-ambush-stalk).
+    const { sim, inst, boss } = bossFloor('rift_boss_venom', 'C', { gm: false, raised: true });
+    engage(sim);
+    const tierY = boss.pos.y;
+    force(inst, 'ambush');
+    until(sim, () => effect(inst, 'ambush')?.phase === 'stalk', 4, [sim.player]);
+    hold(sim, 0.5, [sim.player]);
+    expect(boss.riftKitLift).toBe(RIFT_KIT_TUNING.ambush.ceilingHeight);
+    expect(boss.pos.y).toBeGreaterThan(tierY + RIFT_KIT_TUNING.ambush.ceilingHeight - 1);
+    until(sim, () => effect(inst, 'ambush')?.phase === 'drop', 10, [sim.player]);
+    sim.tick();
+    expect(boss.riftKitLift).toBeUndefined();
+    expect(Math.abs(boss.pos.y - tierY)).toBeLessThan(1);
+  });
+
   it('rank C: walking out from under the shadow dodges the drop', () => {
     const { sim, inst } = bossFloor('rift_boss_venom', 'C', { gm: false });
     engage(sim);

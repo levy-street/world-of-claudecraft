@@ -33,15 +33,19 @@ export function killTrash(sim: Sim): void {
 }
 
 const seedCache = new Map<string, number>();
-export function seedWithFinalBoss(templateId: string, baseLevel: number): number {
-  const key = `${templateId}:${baseLevel}`;
+/** A seed whose final floor rolls `templateId`; `raised` asks for a boss floor
+ *  with a raised sanctum tier (a platform: runs.ts liftRiftEntities re-stands
+ *  every mob on it each tick). */
+export function seedWithFinalBoss(templateId: string, baseLevel: number, raised = false): number {
+  const key = `${templateId}:${baseLevel}:${raised}`;
   const hit = seedCache.get(key);
   if (hit !== undefined) return hit;
   for (let s = 1; s < 1500; s++) {
     if (isSetPieceSeed(s)) continue;
     const fc = riftFloorCount(s);
-    const boss = generateRiftFloor(s, baseLevel, fc - 1).spawns.find((sp) => sp.boss);
-    if (boss?.templateId === templateId) {
+    const floor = generateRiftFloor(s, baseLevel, fc - 1);
+    const boss = floor.spawns.find((sp) => sp.boss);
+    if (boss?.templateId === templateId && (!raised || floor.platform)) {
       seedCache.set(key, s);
       return s;
     }
@@ -54,10 +58,15 @@ export function seedWithFinalBoss(templateId: string, baseLevel: number): number
 export function bossFloor(
   templateId: string,
   tier: RiftTier,
-  opts: { partner?: boolean; gm?: boolean; partnerClass?: 'mage' | 'warrior' | 'priest' } = {},
+  opts: {
+    partner?: boolean;
+    gm?: boolean;
+    partnerClass?: 'mage' | 'warrior' | 'priest';
+    raised?: boolean;
+  } = {},
 ): { sim: Sim; inst: RiftInstance; boss: Entity; partner: Entity | null } {
   const baseLevel = RIFT_TIER_INFO[tier].baseLevel;
-  const seed = seedWithFinalBoss(templateId, baseLevel);
+  const seed = seedWithFinalBoss(templateId, baseLevel, opts.raised ?? false);
   const sim = new Sim({
     seed,
     playerClass: 'warrior',
