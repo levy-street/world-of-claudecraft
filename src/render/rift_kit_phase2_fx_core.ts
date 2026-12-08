@@ -203,14 +203,14 @@ export function riftKitShadowPlanInto(
   if (phase === 'climb') {
     const s = riftKitSmooth(p);
     out.size = base * (0.45 + 0.55 * s);
-    out.dark = 0.25 + 0.4 * s;
+    out.dark = 0.3 + 0.5 * s;
     out.rim = 0.35 + 0.35 * s;
     out.flare = 0;
     return out;
   }
   if (phase === 'stalk') {
     out.size = base;
-    out.dark = 0.68;
+    out.dark = 0.84;
     out.rim = 0.62 + 0.18 * Math.sin(time * 4);
     out.flare = 0;
     return out;
@@ -218,7 +218,7 @@ export function riftKitShadowPlanInto(
   if (phase === 'lock') {
     const pulse = calm ? 1 : 0.75 + 0.25 * Math.sin(time * 22);
     out.size = base * (1 - 0.1 * p);
-    out.dark = 0.78;
+    out.dark = 0.93;
     out.rim = 1;
     out.flare = (0.55 + 0.45 * p) * pulse;
     out.sway = 0;
@@ -386,28 +386,39 @@ export function riftKitHeatPlanInto(
 // ---------------------------------------------------------------- tether (phase-1 fix)
 
 export interface RiftKitTetherLook {
-  /** Core bolt width (yards). Thick enough to read across a room. */
+  /** Parallel forked arcs between the two bodies (3 fresh .. 5 about to
+   *  blow; a strained link sheds them down to 2). */
+  strands: number;
+  /** The lead arc's core width (yards): thin, a real filament, never hairline. */
   core: number;
-  /** Glow tube radius (yards) round the whole link. */
-  tube: number;
-  /** Glow tube opacity. */
-  tubeAlpha: number;
-  /** Branching arcs drawn beside the trunk (2, 3 once it is hot). */
+  /** Sideways throw of an arc as a fraction of the link length (wild when
+   *  hot, pulled taut as the pair nears the break distance). */
+  jag: number;
+  /** Forked branches off each arc. */
   branches: number;
-  /** Branch arc amplitude (yards of sideways throw). */
-  branchAmp: number;
-  /** 0 storm blue .. 1 white-hot (lerp toward white). */
-  whiteHot: number;
+  /** 0 storm blue .. 1 white-hot violet: the colour climbs with the timer. */
+  heat: number;
+  /** 0 slack .. 1 at the break distance: the link strains, flickers, frays. */
+  strain: number;
+  /** Soft glow sheath radius (yards) and opacity round the whole link. */
+  glow: number;
+  glowAlpha: number;
+  /** Small arcs crawling over each linked body. */
+  crackles: number;
   /** Seconds between end spark bursts (shorter as it heats). */
   burstEvery: number;
   /** Shackle ring spin (rad/s) on both slowed bodies. */
   shackleSpin: number;
 }
 
+/** Below this core width the lead arc would vanish at range (the readable floor). */
+export const RIFT_KIT_TETHER_MIN_CORE = 0.026;
+
 /** The Lightning Tether's look from its intensity (riftKitTetherIntensity,
  *  0 fresh .. 1 about to overload) and stretch (0 slack .. 1 at the break
- *  distance). Hotter = thicker, more arcs, whiter; a strained link thins a
- *  little but never below a readable floor. */
+ *  distance). Hotter = more arcs, wilder, more forks, hotter colour; a link
+ *  near its break distance pulls taut, thins and sheds arcs (the "almost
+ *  there" read) but never drops below two arcs or the readable core floor. */
 export function riftKitTetherLookInto(
   out: RiftKitTetherLook,
   intensity: number,
@@ -416,14 +427,108 @@ export function riftKitTetherLookInto(
 ): RiftKitTetherLook {
   const k = clamp01(intensity);
   const s = clamp01(stretch);
-  const thin = 1 - 0.3 * s;
-  out.core = Math.max(0.09, (0.14 + 0.16 * k) * thin);
-  out.tube = Math.max(0.3, (0.38 + 0.32 * k) * thin);
-  out.tubeAlpha = 0.16 + 0.22 * k;
-  out.branches = k > 0.55 ? 3 : 2;
-  out.branchAmp = 0.45 + 0.75 * k;
-  out.whiteHot = clamp01((k - 0.35) / 0.65) * 0.85 + (s > 0.85 ? 0.15 : 0);
+  const strain = clamp01((s - 0.6) / 0.4);
+  out.strain = strain;
+  out.heat = k;
+  out.strands = Math.max(2, 3 + Math.round(2 * k) - Math.round(2 * strain));
+  out.core = Math.max(RIFT_KIT_TETHER_MIN_CORE, (0.04 + 0.025 * k) * (1 - 0.45 * s));
+  out.jag = (0.16 + 0.1 * k) * (1 - 0.6 * s);
+  out.branches = Math.max(0, 1 + Math.round(2 * k) - Math.round(strain));
+  out.glow = 0.16 + 0.14 * k;
+  out.glowAlpha = (0.1 + 0.14 * k) * (1 - 0.5 * strain);
+  out.crackles = 2 + Math.round(3 * k);
   out.burstEvery = calm ? 1.2 : 0.65 - 0.4 * k;
   out.shackleSpin = calm ? 0.4 : 1.6 + 3.4 * k;
   return out;
+}
+
+/** The tether's colour at `heat` as 0xRRGGBB: storm blue, through electric
+ *  violet at 0.6, to white-hot at 1 (the overload warning in colour). */
+export function riftKitTetherColor(heat: number): number {
+  const h = clamp01(heat);
+  const lerp = (a: number, b: number, t: number): number => {
+    const r = ((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t;
+    const g = ((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t;
+    const bl = (a & 255) + ((b & 255) - (a & 255)) * t;
+    return (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(bl);
+  };
+  return h < 0.6
+    ? lerp(RIFT_KIT_TETHER_COLD, RIFT_KIT_TETHER_VIOLET, h / 0.6)
+    : lerp(RIFT_KIT_TETHER_VIOLET, RIFT_KIT_TETHER_WHITE, (h - 0.6) / 0.4);
+}
+
+export const RIFT_KIT_TETHER_COLD = 0x3fb2ff;
+export const RIFT_KIT_TETHER_VIOLET = 0x9d7bff;
+export const RIFT_KIT_TETHER_WHITE = 0xf6f0ff;
+
+// ---------------------------------------------------------------- soul fire
+
+/** Flame tongues in one soul-fire crown (Ossenth's skeletons, Mavrok's heat). */
+export const RIFT_KIT_FLAME_TONGUES = 9;
+const FLAME_ROWS = 6;
+const FLAME_COLS = 3;
+const FLAME_QUADS = (FLAME_ROWS - 1) * (FLAME_COLS - 1);
+
+/** Floats one crown's position (and colour) buffer needs: two crossed blades
+ *  per tongue, non-indexed triangles. */
+export function riftKitFlameCrownFloats(tongues: number): number {
+  return tongues * 2 * FLAME_QUADS * 6 * 3;
+}
+
+/** A ring of flame tongues round a body (radius 1 at the base, height ~1):
+ *  each tongue two crossed tapering blades that lean inward and curl, with a
+ *  greyscale vertex colour bright down the blade's spine at its root and black
+ *  at its edges and tip. Drawn additive with the vertex colour tinted by the
+ *  material colour, it reads as licking flame, never as a cylinder. */
+export function riftKitFlameCrownInto(pos: Float32Array, col: Float32Array, tongues: number): void {
+  let o = 0;
+  const px = new Float32Array(FLAME_ROWS * FLAME_COLS);
+  const py = new Float32Array(FLAME_ROWS * FLAME_COLS);
+  const pz = new Float32Array(FLAME_ROWS * FLAME_COLS);
+  const pc = new Float32Array(FLAME_ROWS * FLAME_COLS);
+  for (let i = 0; i < tongues; i++) {
+    const jitter = Math.sin(i * 2.3 + 0.7) * 0.3;
+    const a = (i / tongues) * Math.PI * 2 + jitter;
+    const tall = 0.72 + 0.28 * (0.5 + 0.5 * Math.sin(i * 7.1 + 1.3));
+    const curl = i % 2 === 0 ? 1 : -1;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    for (let blade = 0; blade < 2; blade++) {
+      // across the blade: tangent for one, radial for the other
+      const dx = blade === 0 ? -sa : ca;
+      const dz = blade === 0 ? ca : sa;
+      for (let j = 0; j < FLAME_ROWS; j++) {
+        const t = j / (FLAME_ROWS - 1);
+        const r = 1 - 0.45 * t;
+        const bend = 0.14 * Math.sin(t * Math.PI) * curl;
+        const cx = ca * r - sa * bend;
+        const cz = sa * r + ca * bend;
+        const w = 0.3 * (1 - t) ** 0.7 + 0.015;
+        const glow = (1 - t) ** 1.2;
+        for (let k = 0; k < FLAME_COLS; k++) {
+          const u = k - 1;
+          const v = j * FLAME_COLS + k;
+          px[v] = cx + dx * w * u;
+          py[v] = tall * t;
+          pz[v] = cz + dz * w * u;
+          pc[v] = u === 0 ? glow : 0;
+        }
+      }
+      for (let j = 0; j < FLAME_ROWS - 1; j++) {
+        for (let k = 0; k < FLAME_COLS - 1; k++) {
+          const a0 = j * FLAME_COLS + k;
+          const a1 = a0 + 1;
+          const b0 = a0 + FLAME_COLS;
+          const b1 = b0 + 1;
+          for (const v of [a0, a1, b0, a1, b1, b0]) {
+            pos[o] = px[v];
+            pos[o + 1] = py[v];
+            pos[o + 2] = pz[v];
+            col[o] = col[o + 1] = col[o + 2] = pc[v];
+            o += 3;
+          }
+        }
+      }
+    }
+  }
 }

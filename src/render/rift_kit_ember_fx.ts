@@ -1,8 +1,9 @@
 // Mavrok, the Forgeheart (ranked-rift ember kit boss): every player's forge
-// heat (invisible near zero, a warm heat-haze column through the middle, a
-// roaring flame column and a burning ground ring at max, the "discharge now"
-// read) and the discharge itself (a molten lance from the player into him
-// scaled by the heat they dumped, a blast where it lands).
+// heat (invisible near zero, a low crown of forge flame licking up the body
+// that grows as it heats, a roaring white-hot inner crown and a burning ground
+// ring at max, the "discharge now" read) and the discharge itself (a molten
+// lance from the player into him scaled by the heat they dumped, a blast where
+// it lands).
 //
 // The heat aura, the max-heat burn ring and the discharge lance are REQUIRED
 // layers on every preset; rising embers are garnish.
@@ -49,20 +50,22 @@ export class RiftKitEmberFx {
     this.columns = new GlowSlots(
       root,
       res,
-      geo.column,
+      geo.flameCrown,
       P.primary,
       HEAT_SLOTS,
       'rift-kit-heat-aura',
       19,
+      'gradient',
     );
     this.cores = new GlowSlots(
       root,
       res,
-      geo.column,
+      geo.flameCrown,
       P.accent,
       HEAT_SLOTS,
       'rift-kit-heat-core',
       20,
+      'gradient',
     );
     this.burnRings = new GlowSlots(
       root,
@@ -110,19 +113,23 @@ export class RiftKitEmberFx {
       }
       const col = this.columns.take();
       if (col) {
-        col.position.set(a.x, a.y, a.z);
-        const w = 0.45 + 0.25 * plan.frac;
-        col.scale.set(w, a.height * plan.height, w);
+        // A crown of forge flame licking up the body (taller as it heats).
+        col.position.set(a.x, a.y + 0.02, a.z);
+        const w = 0.5 + 0.25 * plan.frac;
+        const lick = fx.calm ? 1 : 0.88 + 0.12 * Math.sin(fx.time * 8.3 + i * 1.7);
+        col.scale.set(w, a.height * plan.height * lick, w);
+        col.rotation.y = fx.calm ? i : fx.time * 1.2 + i;
         col.material.color.setHex(plan.burning ? P.accent : P.primary);
-        col.material.opacity = plan.aura * 0.55;
+        col.material.opacity = Math.min(1, plan.aura * 1.6);
       }
       if (plan.frac > 0.5) {
         const core = this.cores.take();
         if (core) {
-          core.position.set(a.x, a.y, a.z);
-          core.scale.set(0.22, a.height * plan.height * 0.85, 0.22);
+          core.position.set(a.x, a.y + 0.02, a.z);
+          core.scale.set(0.32, a.height * plan.height * 0.8, 0.32);
+          core.rotation.y = fx.calm ? -i : -fx.time * 2.1 - i;
           core.material.color.setHex(plan.burning ? P.core : P.accent);
-          core.material.opacity = plan.aura * 0.6;
+          core.material.opacity = Math.min(1, plan.aura * 1.5);
         }
       }
       if (plan.burning) {

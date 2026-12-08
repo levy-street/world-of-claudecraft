@@ -8,6 +8,10 @@ import {
 import {
   RIFT_KIT_FAN_SEGMENTS,
   RIFT_KIT_SPIDER_FLOATS,
+  RIFT_KIT_TETHER_COLD,
+  RIFT_KIT_TETHER_MIN_CORE,
+  RIFT_KIT_TETHER_VIOLET,
+  RIFT_KIT_TETHER_WHITE,
   RIFT_KIT_THREAD_MIN_CORE,
   type RiftKitHeartPlan,
   type RiftKitHeatPlan,
@@ -25,6 +29,7 @@ import {
   riftKitShadowPlanInto,
   riftKitSpiderShadowInto,
   riftKitStrikeSweep,
+  riftKitTetherColor,
   riftKitTetherLookInto,
   riftKitThreadLookInto,
 } from '../src/render/rift_kit_phase2_fx_core';
@@ -203,28 +208,60 @@ describe('rift kit phase 1 fixes', () => {
     expect(riftVoidShardFallInto(f(), 0, total).falling).toBe(false);
   });
 
-  it('the tether grows thicker, wilder and whiter as it heats, never hairline', () => {
+  it('the tether is a bundle of thin arcs: more, wilder and hotter as it heats', () => {
     const look = (): RiftKitTetherLook => ({
+      strands: 0,
       core: 0,
-      tube: 0,
-      tubeAlpha: 0,
+      jag: 0,
       branches: 0,
-      branchAmp: 0,
-      whiteHot: 0,
+      heat: 0,
+      strain: 0,
+      glow: 0,
+      glowAlpha: 0,
+      crackles: 0,
       burstEvery: 0,
       shackleSpin: 0,
     });
     const fresh = riftKitTetherLookInto(look(), 0, 0, false);
     const hot = riftKitTetherLookInto(look(), 1, 0, false);
-    expect(hot.core).toBeGreaterThan(fresh.core);
-    expect(hot.tube).toBeGreaterThan(fresh.tube);
-    expect(hot.branches).toBe(3);
-    expect(fresh.branches).toBe(2);
-    expect(fresh.whiteHot).toBe(0);
-    expect(hot.whiteHot).toBeGreaterThan(0.8);
+    expect(fresh.strands).toBe(3);
+    expect(hot.strands).toBe(5);
+    expect(hot.branches).toBeGreaterThan(fresh.branches);
+    expect(hot.jag).toBeGreaterThan(fresh.jag);
+    expect(hot.crackles).toBeGreaterThan(fresh.crackles);
     expect(hot.burstEvery).toBeLessThan(fresh.burstEvery);
-    const strained = riftKitTetherLookInto(look(), 0, 1, false);
-    expect(strained.core).toBeGreaterThanOrEqual(0.09);
-    expect(strained.tube).toBeGreaterThanOrEqual(0.3);
+    // Thin filaments, never the old fat glowing ribbon.
+    expect(hot.core).toBeLessThan(0.08);
+    expect(fresh.core).toBeGreaterThanOrEqual(RIFT_KIT_TETHER_MIN_CORE);
+    // The colour climbs: storm blue, violet, white-hot.
+    expect(riftKitTetherColor(0)).toBe(RIFT_KIT_TETHER_COLD);
+    expect(riftKitTetherColor(0.6)).toBe(RIFT_KIT_TETHER_VIOLET);
+    expect(riftKitTetherColor(1)).toBe(RIFT_KIT_TETHER_WHITE);
+  });
+
+  it('near the break distance the link pulls taut, thins and sheds arcs, never below the floor', () => {
+    const look = (): RiftKitTetherLook => ({
+      strands: 0,
+      core: 0,
+      jag: 0,
+      branches: 0,
+      heat: 0,
+      strain: 0,
+      glow: 0,
+      glowAlpha: 0,
+      crackles: 0,
+      burstEvery: 0,
+      shackleSpin: 0,
+    });
+    const slack = riftKitTetherLookInto(look(), 1, 0.3, false);
+    const taut = riftKitTetherLookInto(look(), 1, 1, false);
+    expect(slack.strain).toBe(0);
+    expect(taut.strain).toBe(1);
+    expect(taut.jag).toBeLessThan(slack.jag);
+    expect(taut.core).toBeLessThan(slack.core);
+    expect(taut.strands).toBeLessThan(slack.strands);
+    expect(taut.strands).toBeGreaterThanOrEqual(2);
+    expect(taut.core).toBeGreaterThanOrEqual(RIFT_KIT_TETHER_MIN_CORE);
+    expect(riftKitTetherLookInto(look(), 0, 1, false).strands).toBeGreaterThanOrEqual(2);
   });
 });
