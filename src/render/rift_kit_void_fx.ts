@@ -339,7 +339,8 @@ export class RiftKitVoidFx {
     this.domeInner.visible = !fx.low;
     this.domeFrame.material.opacity = plan.edges;
     this.domeOuter.material.opacity = plan.fill;
-    this.domeInner.material.opacity = plan.fill * 1.4;
+    // Kept under the outer glass so the caster stays readable inside the dome.
+    this.domeInner.material.opacity = plan.fill * 0.8;
     this.domeRing.position.set(boss.x, boss.y + 0.12, boss.z);
     this.domeRing.scale.set(r * 1.05, 1, r * 1.05);
     this.domeRing.material.opacity = plan.ring;
