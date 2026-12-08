@@ -799,14 +799,16 @@ describe('ChatWindowController new-player channel teaching', () => {
     expect(harness.controller.maybeHandleLocalChatCommand('/p hello')).toBe(false);
   });
 
-  it('a bare switch selects that channel tab when open, else leaves a bound tab for All', () => {
+  it('a bare switch moves a filtered view to All, so its confirmation is visible', () => {
     const harness = makeHarness({ woc_chat_tabs: '["general","party"]' });
     harness.controller.init();
     tabButton(harness, 'general').dispatchEvent(click(1));
     expect(harness.controller.composeSend('hi')).toBe('/general hi');
 
+    // Even with the Party tab open, the view goes to All: the Party tab's filter
+    // would hide the "Now talking in Party" line the switch prints.
     harness.controller.maybeHandleLocalChatCommand('/p');
-    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('party');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
     expect(harness.controller.composeSend('hi')).toBe('/p hi');
 
     harness.controller.maybeHandleLocalChatCommand('/y');
@@ -826,6 +828,15 @@ describe('ChatWindowController new-player channel teaching', () => {
       }),
     );
     expect(harness.hints).toHaveLength(10);
+  });
+
+  it('/channels from a channel tab moves to All, where its lines are visible', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["general"]' });
+    harness.controller.init();
+    tabButton(harness, 'general').dispatchEvent(click(1));
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('general');
+    harness.controller.maybeHandleLocalChatCommand('/channels');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
   });
 
   it('joining a party prints the hint once per device and opens a Party tab', () => {
