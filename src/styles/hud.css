@@ -5876,16 +5876,21 @@
   }
 
   /* The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button an encounter
-     hands a player for one job (Krellun's Purify). Seated on #ui centred just above the
-     cast bar (bottom: 260px), where the eyes already are when a channel matters, and big
-     on purpose: it is the one press the fight is asking for. The frame system can move it
-     (HUD_FRAME_SPECS 'extraAction'). The root is pointer-inert; only the button takes
-     input, so the name line never eats a click aimed at the world. */
+     hands a player for one job (Krellun's Purify). Seated on #ui, centred in the band
+     BETWEEN the cast bar (bottom: 260px) and the bottom stack's player-frame row, so it
+     sits in the HUD cluster just above the action bars instead of over the character the
+     default third-person camera centres on, and the cast bar above it stays readable.
+     Big on purpose: it is the one press the fight is asking for. The frame system can
+     move it (HUD_FRAME_SPECS 'extraAction'). The root is pointer-inert; only the button
+     takes input, so the name line never eats a click aimed at the world. */
   #extra-action {
     display: none;
     position: absolute;
     left: 50%;
-    bottom: 300px;
+    /* 64px button + name line (about 87px) plus the keycap tab above it: at 150px the
+       stack clears the cast bar's bottom edge by about 12px and ends above the player
+       frame's name row. */
+    bottom: 150px;
     transform: translateX(-50%);
     flex-direction: column;
     align-items: center;
@@ -5978,20 +5983,29 @@
       0 1px 3px var(--color-xa-count-halo);
     pointer-events: none;
   }
+  /* The keycap rides the frame's top edge as a small tab, centred, so a long combo
+     ("Shift+E") never covers the icon art or the countdown. */
   .xa-key {
     position: absolute;
-    top: 3px;
-    right: 4px;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
     min-width: 14px;
-    padding: 0 3px;
+    max-width: 90px;
+    padding: 0 4px;
+    border: 1px solid var(--color-xa-frame-lo);
     border-radius: 3px;
     background: var(--color-xa-key-plate);
     color: var(--color-xa-key-text);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    line-height: 15px;
+    line-height: 13px;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     pointer-events: none;
+    z-index: 1;
   }
   .xa-key.unbound {
     display: none;
@@ -6028,6 +6042,10 @@
   /* While Purify channels the clock no longer matters: the fill is the readout. */
   #extra-action.channeling .xa-btn {
     animation: none;
+  }
+  /* The extra hotbar lifts the bottom cluster; the button rides up with the cast bar. */
+  body.xhb-mode #extra-action {
+    transform: translateX(-50%) translateY(calc(-1 * var(--xhb-lift, 56px)));
   }
   @keyframes xa-appear {
     0% {
