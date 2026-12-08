@@ -26223,7 +26223,6 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.necroDivide': 'Половина из вас уже принадлежит мне.',
   'hudChrome.boneForm.title': 'Облик скелета',
   'hudChrome.boneForm.remaining': 'Плоть вернётся через {seconds} сек.',
-  'hudChrome.boneForm.hint': 'Заклинания недоступны: рвите прислужников Когтем, ставьте Костяную стену на союзника или Взрывом бейте босса.',
   'sim.rift.kit.name.eruption': 'Извержение горнила',
   'sim.rift.kit.name.charge': 'Разрывающий рывок',
   'sim.rift.kit.name.dazed': 'Головокружение',

@@ -114,6 +114,7 @@ export class VehicleActionBarController {
             deps.cancelOnEnter,
             deps.attachTooltip,
             deps.consumePeek,
+            deps.padKind,
           )
         : null;
     this.aim = new VehicleAimCore(deps.world, () => {

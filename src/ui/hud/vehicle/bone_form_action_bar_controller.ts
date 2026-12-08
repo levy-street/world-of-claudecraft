@@ -7,6 +7,8 @@
 // validates it). Nothing here touches the saved bars or their bindings.
 
 import { type ExtraActionWorld, pressExtraAction } from '../../../game/extra_action_press';
+import { type GamepadKind, GP, gamepadButtonLabel } from '../../../game/gamepad_map';
+import { currentInputHintMode } from '../../../game/input_hint_mode';
 import { extraActionForSlot } from '../../../sim/extra_action';
 import { formatNumber, t } from '../../i18n';
 import { iconDataUrl } from '../../icons';
@@ -28,7 +30,6 @@ export class BoneFormActionBarController {
   private readonly root = document.createElement('section');
   private readonly title = document.createElement('div');
   private readonly status = document.createElement('div');
-  private readonly hint = document.createElement('div');
   private readonly view = createBoneFormBarView();
   private readonly painter: ActionBarPainter;
   private active = false;
@@ -41,13 +42,12 @@ export class BoneFormActionBarController {
     private readonly cancelOnEnter: readonly { cancel(): void }[],
     attachTooltip: (element: HTMLElement, html: () => string) => void,
     consumePeek: () => boolean,
+    private readonly padKind: () => GamepadKind = () => 'generic',
   ) {
     this.root.id = 'bone-form-action-bar';
     this.root.className = 'vehicle-bar bone-form-bar';
     this.title.className = 'vehicle-bar-title';
     this.status.className = 'vehicle-bar-status';
-    this.hint.className = 'vehicle-bar-hint';
-    writers.setAttr(this.status, 'role', 'status');
     const bar = document.createElement('div');
     bar.className = 'vehicle-action-slots';
     const slots: ActionBarSlotElements[] = [0, 1, 2].map((index) => {
@@ -80,7 +80,7 @@ export class BoneFormActionBarController {
     this.painter = new ActionBarPainter(writers, { container: bar, slots }, (key) =>
       key ? `url(${iconDataUrl('ability', key, 56)})` : 'none',
     );
-    this.root.append(this.title, this.status, bar, this.hint);
+    this.root.append(this.title, this.status, bar);
     writers.setDisplay(this.root, 'none');
     document.getElementById('ui')?.append(this.root);
   }
@@ -103,10 +103,7 @@ export class BoneFormActionBarController {
       this.writers.toggleClass(document.body, 'wearing-bone-form', active);
       this.writers.setDisplay(this.root, active ? 'grid' : 'none');
       this.lastSec = -1;
-      if (active) {
-        this.writers.setText(this.title, t('hudChrome.boneForm.title'));
-        this.writers.setText(this.hint, t('hudChrome.boneForm.hint'));
-      }
+      if (active) this.writers.setText(this.title, t('hudChrome.boneForm.title'));
     }
     if (!active) return;
     const sec = Math.ceil(boneFormRemaining(p));
@@ -117,6 +114,16 @@ export class BoneFormActionBarController {
         t('hudChrome.boneForm.remaining', { seconds: formatNumber(sec) }),
       );
     }
-    this.painter.paint(this.view.tick(p, this.keyLabel));
+    this.painter.paint(this.view.tick(p, this.slotLabel));
   }
+
+  /** The keycap per input mode: pad X / Y / B (gamepad.ts temporary bar), none on touch. */
+  private readonly slotLabel = (slot: number): string => {
+    const mode = currentInputHintMode();
+    if (mode === 'touch') return '';
+    if (mode === 'pad') {
+      return gamepadButtonLabel(slot === 0 ? GP.X : slot === 1 ? GP.Y : GP.B, this.padKind());
+    }
+    return this.keyLabel(slot);
+  };
 }

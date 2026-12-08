@@ -83,6 +83,14 @@
     gap: 4px;
     padding: 8px;
   }
+  /* Ossenth's skeleton form: lifted clear of the player frame like the cloak bar. */
+  body.mobile-touch .vehicle-bar.bone-form-bar {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+    grid-template-columns: 1fr;
+    width: min(300px, calc(100% - 24px));
+    gap: 4px;
+    padding: 8px;
+  }
   body.mobile-touch .shadow-action-bar .vehicle-integrity {
     min-height: 20px;
     height: 20px;

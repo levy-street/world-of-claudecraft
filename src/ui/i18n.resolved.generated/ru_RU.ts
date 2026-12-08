@@ -1004,8 +1004,7 @@ export const ru_RU: EnTranslations = {
     },
     "boneForm": {
       "title": "Облик скелета",
-      "remaining": "Плоть вернётся через {seconds} сек.",
-      "hint": "Заклинания недоступны: рвите прислужников Когтем, ставьте Костяную стену на союзника или Взрывом бейте босса."
+      "remaining": "Плоть вернётся через {seconds} сек."
     },
     "riftDuel": {
       "countdown": "Бой через {seconds}",

@@ -360,7 +360,6 @@ export const hudChromeStrings = {
   boneForm: {
     title: 'Skeleton Form',
     remaining: 'Flesh returns in {seconds} sec',
-    hint: 'Your spells are gone: Claw the adds, raise a Bone Wall on an ally, or Burst into the Gravecaller.',
   },
   // Durgan Riftsunder's forced duel (src/ui/hud/rift/rift_duel_view.ts): the frame both
   // duelists (and, compact, the rest of the room) read while the bout runs. Its title is

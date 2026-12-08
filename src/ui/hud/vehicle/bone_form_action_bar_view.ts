@@ -17,7 +17,7 @@ import {
   extraActionLocksSpellbook,
 } from '../../../sim/extra_action';
 import { extraActionDisplayName, extraActionTooltipKey } from '../../extra_action_name';
-import { formatNumber, t } from '../../i18n';
+import { formatNumber, getLanguage, t } from '../../i18n';
 import { type ActionBarState, makeSlotState } from '../action_bar/action_bar_view';
 import { extraActionTooltipParams } from '../extra_action/extra_action_tooltip';
 
@@ -46,6 +46,8 @@ export function createBoneFormBarView() {
     slots: Array.from({ length: EXTRA_ACTION_SLOTS }, makeSlotState),
     manySpells: false,
   };
+  // The accessible name and rule text, re-resolved only when the action or language changes.
+  const ariaKeys: string[] = state.slots.map(() => '');
   return {
     tick(p: BoneFormPlayer, keyLabel: (slot: number) => string): ActionBarState {
       for (let i = 0; i < state.slots.length; i++) {
@@ -63,6 +65,7 @@ export function createBoneFormBarView() {
           slot.usable = false;
           slot.ariaLabel = '';
           slot.ariaDescription = '';
+          ariaKeys[i] = '';
           continue;
         }
         const cd = Math.max(0, p.cooldowns.get(extraActionCooldownKey(def)) ?? 0);
@@ -74,8 +77,12 @@ export function createBoneFormBarView() {
         slot.cooldownPercent = cd > 0 ? Math.min(100, (cd / slot.cooldownTotal) * 100) : 0;
         slot.cdText = cd > 0 ? formatNumber(Math.ceil(cd)) : '';
         slot.usable = cd <= 0;
-        slot.ariaLabel = extraActionDisplayName(def);
-        slot.ariaDescription = t(extraActionTooltipKey(def), extraActionTooltipParams(def));
+        const ariaKey = `${def.id}|${getLanguage()}`;
+        if (ariaKeys[i] !== ariaKey) {
+          ariaKeys[i] = ariaKey;
+          slot.ariaLabel = extraActionDisplayName(def);
+          slot.ariaDescription = t(extraActionTooltipKey(def), extraActionTooltipParams(def));
+        }
       }
       return state;
     },

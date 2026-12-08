@@ -25763,7 +25763,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.necroDivide': 'お前たちの半分はもう我がものだ。',
   'hudChrome.boneForm.title': '骸骨の姿',
   'hudChrome.boneForm.remaining': '肉体が戻るまで{seconds}秒',
-  'hudChrome.boneForm.hint': '呪文は使えない。爪で僕を裂き、味方に骨の壁を立て、ボスに炸裂せよ。',
   'sim.rift.kit.name.eruption': '鍛冶場の噴火',
   'sim.rift.kit.name.charge': '裂界の突進',
   'sim.rift.kit.name.dazed': '朦朧',

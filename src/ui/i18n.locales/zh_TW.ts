@@ -24453,7 +24453,6 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.necroDivide': '你們有一半已經屬於我了。',
   'hudChrome.boneForm.title': '骷髏形態',
   'hudChrome.boneForm.remaining': '血肉將在{seconds}秒後恢復',
-  'hudChrome.boneForm.hint': '你的法術已失效：用利爪撕碎爪牙，為盟友豎起骨牆，或對首領爆裂。',
   'sim.rift.kit.name.eruption': '熔爐噴發',
   'sim.rift.kit.name.charge': '裂隙衝鋒',
   'sim.rift.kit.name.dazed': '暈眩',

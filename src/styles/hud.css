@@ -115,7 +115,6 @@
       #mobile-action-radial,
       #mobile-consumable-strip,
       #mobile-stance-radial,
-      #mobile-combat-controls,
       #extra-action
     ) {
     display: none !important;
@@ -160,12 +159,20 @@
   }
   /* Ossenth's skeleton form: the form's three buttons stand in for the action bars
      (bone_form_action_bar_controller.ts), on the same single-column vehicle chrome. */
+  /* A compact strip lifted clear of the player frame (which drops into the hidden
+     bars' row): the player's own health stays readable while the form lasts. */
   .vehicle-bar.bone-form-bar {
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 92px);
     grid-template-columns: 1fr;
-    width: min(360px, calc(100% - 24px));
+    gap: 4px;
+    width: min(300px, calc(100% - 24px));
+    padding: 8px 14px 10px;
   }
   .vehicle-bar.bone-form-bar > * {
     grid-column: 1 / -1;
+  }
+  .bone-form-bar .vehicle-bar-status {
+    font-size: 12px;
   }
   .bone-form-bar .vehicle-action-slots {
     justify-content: center;
@@ -6168,8 +6175,20 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .xa-btn,
-    .xa-slot.urgent .xa-btn {
+    .xa-slot.urgent .xa-btn,
+    .xa-slot.urgent .xa-meter-fill {
       animation: none;
+    }
+    .xa-meter-fill {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .xa-meter {
+      border-color: CanvasText;
+    }
+    .xa-meter-fill {
+      background: Highlight;
     }
   }
 

@@ -25763,8 +25763,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.necroDivide': '너희 중 절반은 이미 내 것이다.',
   'hudChrome.boneForm.title': '해골 형상',
   'hudChrome.boneForm.remaining': '{seconds}초 후 육신 회복',
-  'hudChrome.boneForm.hint':
-    '주문을 쓸 수 없습니다. 할퀴기로 하수인을 찢고, 아군에게 뼈 장벽을 세우고, 우두머리에게 폭발하세요.',
   'sim.rift.kit.name.eruption': '용광로 분출',
   'sim.rift.kit.name.charge': '균열 돌진',
   'sim.rift.kit.name.dazed': '멍해짐',

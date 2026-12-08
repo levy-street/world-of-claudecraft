@@ -13449,7 +13449,6 @@ export type TranslationKeyFlat =
   | 'hudChrome.bgOffer.decline'
   | 'hudChrome.bgOffer.remaining'
   | 'hudChrome.bgOffer.title'
-  | 'hudChrome.boneForm.hint'
   | 'hudChrome.boneForm.remaining'
   | 'hudChrome.boneForm.title'
   | 'hudChrome.bootcamp.bellBody'
