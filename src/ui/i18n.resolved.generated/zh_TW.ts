@@ -3792,6 +3792,7 @@ export const zh_TW: EnTranslations = {
       "switchedSay": "現在在「說」頻道發言（僅附近玩家可見）。",
       "channelsTitle": "聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。",
       "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}：先輸入 {join}，再用 {command}",
       "cannotSwitch": "你現在無法在{channel}頻道發言。"
     },
     "itemHeroicTag": "[英雄]",

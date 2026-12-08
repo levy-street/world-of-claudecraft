@@ -6060,6 +6060,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay': 'Теперь вы пишете в канал «Сказать» (только игроки рядом).',
   'hudChrome.chatHints.channelsTitle': 'Каналы чата: начните сообщение с команды или выберите вкладку чата.',
   'hudChrome.chatHints.cannotSwitch': 'Сейчас вы не можете писать в канал «{channel}».',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, затем {command}',
   'hudChrome.tutorial.nextTipChat': 'Нажмите {key}, чтобы открыть чат. Начните сообщение с /p для группы или с /general для канала «Общий».',
   'loading.tips.chat': 'Совет: начните сообщение с /p для группы, с /general для канала «Общий» или с /gu для гильдии. Введите /channels, чтобы увидеть все каналы.',
   'meta.builtOn': 'Сборка от {date}',

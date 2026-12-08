@@ -4362,7 +4362,8 @@ export const hudChromeStrings = {
   // locale: they are what the player types. joinedParty, joinedGuild and firstSay
   // show at most once per device; switched/switchedSay answer a bare channel
   // command ("/p" with no message); channelsTitle/channelsRow are the /channels
-  // listing, one row per channel ({channel} is the localized channel name).
+  // listing, one row per channel ({channel} is the localized channel name);
+  // channelsRowJoin is the row for an opt-in channel ({join} is "/join world").
   chatHints: {
     joinedParty:
       'You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.',
@@ -4373,6 +4374,7 @@ export const hudChromeStrings = {
     switchedSay: 'Now talking in Say (nearby players only).',
     channelsTitle: 'Chat channels: start a message with the command, or pick a chat tab.',
     channelsRow: '{channel}: {command}',
+    channelsRowJoin: '{channel}: {join}, then {command}',
     cannotSwitch: "You can't talk in {channel} chat right now.",
   },
   // Item-set (tier set) tooltip block. The set name and per-tier bonus text come

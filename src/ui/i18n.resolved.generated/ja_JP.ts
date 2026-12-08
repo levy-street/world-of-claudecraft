@@ -3792,6 +3792,7 @@ export const ja_JP: EnTranslations = {
       "switchedSay": "発言で会話中です（近くのプレイヤーのみ）。",
       "channelsTitle": "チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。",
       "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}：{join} の後に {command}",
       "cannotSwitch": "現在、{channel}チャンネルでは発言できません。"
     },
     "itemHeroicTag": "[ヒロイック]",

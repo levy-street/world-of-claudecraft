@@ -4231,6 +4231,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.channelsTitle':
     '채팅 채널: 메시지 앞에 명령어를 붙이거나 채팅 탭을 선택하세요.',
   'hudChrome.chatHints.cannotSwitch': '지금은 {channel} 채널에서 대화할 수 없습니다.',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join} 입력 후 {command}',
   'hudChrome.tutorial.nextTipChat':
     '{key} 키로 채팅합니다. 메시지 앞에 /p를 붙이면 파티, /general을 붙이면 일반 채널로 보냅니다.',
   'loading.tips.chat':

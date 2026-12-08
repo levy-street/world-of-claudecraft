@@ -171,6 +171,15 @@ describe('channel shortcuts and the /channels listing', () => {
     expect(channelListing().map((row) => row.channel)).toEqual([...CHAT_TAB_CHANNELS]);
   });
 
+  it('names the /join step exactly for the opt-in channels', () => {
+    const joins = Object.fromEntries(channelListing().map((row) => [row.channel, row.join]));
+    expect(joins.world).toBe('/join world');
+    expect(joins.lfg).toBe('/join lfg');
+    for (const row of channelListing()) {
+      expect(row.join !== null, row.channel).toBe(channelNeedsJoin(row.channel));
+    }
+  });
+
   it('recognizes /channels with no arguments only', () => {
     expect(isChannelsCommand('/channels')).toBe(true);
     expect(isChannelsCommand(' /CHANNELS ')).toBe(true);

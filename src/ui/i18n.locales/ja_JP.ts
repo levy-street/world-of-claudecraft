@@ -4256,6 +4256,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.channelsTitle':
     'チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。',
   'hudChrome.chatHints.cannotSwitch': '現在、{channel}チャンネルでは発言できません。',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}：{join} の後に {command}',
   'hudChrome.tutorial.nextTipChat':
     '{key} でチャット。メッセージの先頭に /p でパーティ、/general で一般チャンネルに送れます。',
   'loading.tips.chat':

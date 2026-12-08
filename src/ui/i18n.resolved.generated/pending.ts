@@ -12,6 +12,7 @@ export const pending: Record<string, readonly string[]> = {
   "es": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -24,6 +25,7 @@ export const pending: Record<string, readonly string[]> = {
   "es_ES": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -36,6 +38,7 @@ export const pending: Record<string, readonly string[]> = {
   "fr_FR": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -48,6 +51,7 @@ export const pending: Record<string, readonly string[]> = {
   "fr_CA": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -61,6 +65,7 @@ export const pending: Record<string, readonly string[]> = {
   "it_IT": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -73,6 +78,7 @@ export const pending: Record<string, readonly string[]> = {
   "de_DE": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -97,6 +103,7 @@ export const pending: Record<string, readonly string[]> = {
   "pt_BR": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -112,6 +119,7 @@ export const pending: Record<string, readonly string[]> = {
   "cs_CZ": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -124,6 +132,7 @@ export const pending: Record<string, readonly string[]> = {
   "nl_NL": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -136,6 +145,7 @@ export const pending: Record<string, readonly string[]> = {
   "pl_PL": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -148,6 +158,7 @@ export const pending: Record<string, readonly string[]> = {
   "id_ID": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -160,6 +171,7 @@ export const pending: Record<string, readonly string[]> = {
   "tr_TR": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -172,6 +184,7 @@ export const pending: Record<string, readonly string[]> = {
   "sv_SE": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -184,6 +197,7 @@ export const pending: Record<string, readonly string[]> = {
   "vi_VN": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",
@@ -196,6 +210,7 @@ export const pending: Record<string, readonly string[]> = {
   "da_DK": [
     "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
     "hudChrome.chatHints.joinedGuild",

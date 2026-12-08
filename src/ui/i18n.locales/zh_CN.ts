@@ -5721,6 +5721,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay': '现在在“说”频道发言（仅附近玩家可见）。',
   'hudChrome.chatHints.channelsTitle': '聊天频道：在消息开头输入对应命令，或选择一个聊天标签。',
   'hudChrome.chatHints.cannotSwitch': '你现在无法在{channel}频道发言。',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}：先输入 {join}，再用 {command}',
   'hudChrome.tutorial.nextTipChat':
     '按 {key} 聊天。消息以 /p 开头发给小队，以 /general 开头发到综合频道。',
   'loading.tips.chat':
