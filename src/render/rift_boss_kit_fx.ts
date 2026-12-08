@@ -367,6 +367,8 @@ export class RiftBossKitFx {
     step(() => this.res.dispose());
     // No mirror copy stays veiled once the kit is gone.
     step(() => riftKitBodyVeilBegin());
+    // Drop the measured body references (they may outlive their entities).
+    step(() => this.fx.bodies.clear());
     if (errors.length > 0) throw new AggregateError(errors, 'RiftBossKitFx disposal failed');
   }
 }
