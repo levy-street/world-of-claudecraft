@@ -295,7 +295,8 @@ export const HUD_FRAME_SPECS: readonly HudFrameSpec[] = [
   // The encounter-granted EXTRA ACTION button (src/ui/hud/extra_action/). A registered row
   // for the Shardpike bar's reason: it is pressed under boss pressure, so a player who has
   // rearranged the bottom of the HUD must be able to seat it where their hands already
-  // are. It sits on #ui itself (centred above the cast bar), so it needs no detach.
+  // are. It sits on #ui itself (centred between the cast bar and the player-frame row,
+  // just above the action bars), so it needs no detach.
   // Content-scoped like the Shardpike bar: isHudFrameActive's default (true) shows it as
   // a dimmed placeholder while editing, so it can be placed before the fight.
   {
