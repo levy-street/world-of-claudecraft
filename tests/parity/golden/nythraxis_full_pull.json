@@ -16,8 +16,8 @@
     "Grave Eruption hash-placed warning + impact damage + Grave Flame residue tick",
     "class:warrior"
   ],
-  "draws": 11412,
-  "drawDigest": "8b0b984e",
+  "draws": 11400,
+  "drawDigest": "c6213231",
   "frames": [
     {
       "tick": 0,
@@ -17819,11 +17819,11 @@
       "tick": 1248,
       "time": 62.4,
       "nextId": 1024,
-      "state": "389d48eb",
-      "events": "72c7b789",
+      "state": "298e830d",
+      "events": "b9f819b3",
       "rng": {
-        "draws": 10876,
-        "digest": "0d231111"
+        "draws": 10871,
+        "digest": "6de396df"
       },
       "label": "death",
       "players": [
@@ -17965,11 +17965,11 @@
               "itemId": "baked_bread"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -18171,11 +18171,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -18373,11 +18373,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -18575,11 +18575,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -18777,11 +18777,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -19490,77 +19490,77 @@
       "tick": 1250,
       "time": 62.5,
       "nextId": 1024,
-      "state": "a58d8d84",
+      "state": "b68de026",
       "events": "741638a5",
       "rng": {
-        "draws": 10900,
-        "digest": "be83d514"
+        "draws": 10895,
+        "digest": "f1869675"
       }
     },
     {
       "tick": 1260,
       "time": 63,
       "nextId": 1024,
-      "state": "bb78dd25",
+      "state": "eed80737",
       "events": "741638a5",
       "rng": {
-        "draws": 10981,
-        "digest": "aae0c67e"
+        "draws": 10977,
+        "digest": "8819f912"
       }
     },
     {
       "tick": 1270,
       "time": 63.5,
       "nextId": 1024,
-      "state": "4d6182fa",
+      "state": "de8b3bb4",
       "events": "741638a5",
       "rng": {
-        "draws": 11066,
-        "digest": "a0f33c17"
+        "draws": 11065,
+        "digest": "8518b3ae"
       }
     },
     {
       "tick": 1280,
       "time": 64,
       "nextId": 1024,
-      "state": "f0fbfc72",
+      "state": "0648818c",
       "events": "741638a5",
       "rng": {
-        "draws": 11169,
-        "digest": "9550b781"
+        "draws": 11164,
+        "digest": "ef21ba79"
       }
     },
     {
       "tick": 1290,
       "time": 64.5,
       "nextId": 1024,
-      "state": "5a1d3581",
+      "state": "06b3e983",
       "events": "741638a5",
       "rng": {
-        "draws": 11245,
-        "digest": "6aed2924"
+        "draws": 11235,
+        "digest": "42d9220b"
       }
     },
     {
       "tick": 1300,
       "time": 65,
       "nextId": 1024,
-      "state": "972ca76b",
+      "state": "881de18d",
       "events": "741638a5",
       "rng": {
-        "draws": 11342,
-        "digest": "33f1261b"
+        "draws": 11334,
+        "digest": "aad35602"
       }
     },
     {
       "tick": 1308,
       "time": 65.4,
       "nextId": 1024,
-      "state": "c0ff8d5f",
+      "state": "fa3e6371",
       "events": "acfb94ce",
       "rng": {
-        "draws": 11412,
-        "digest": "8b0b984e"
+        "draws": 11400,
+        "digest": "c6213231"
       },
       "label": "final",
       "players": [
@@ -19702,11 +19702,11 @@
               "itemId": "baked_bread"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -19908,11 +19908,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -20110,11 +20110,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -20312,11 +20312,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]
@@ -20514,11 +20514,11 @@
               "itemId": "spring_water"
             },
             {
-              "count": 1,
+              "count": 2,
               "itemId": "wyrmfall_core",
               "materialSources": [
                 {
-                  "count": 1,
+                  "count": 2,
                   "source": {}
                 }
               ]

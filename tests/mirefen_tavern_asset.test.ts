@@ -61,19 +61,21 @@ import { WORLD_SEED } from '../src/sim/world_seed';
 
 const ROOT = path.join(__dirname, '..');
 const GLB = path.join(ROOT, MIREFEN_TAVERN_ASSET.target);
-/** Each texture tier's file: its bytes and sha256 (the model first). */
+/** Each texture tier's file: its bytes and sha256 (the model first). Re-pinned 2026-12 with no
+ *  re-export: a reworded note in textures.json moved the source fingerprint, so only the
+ *  fingerprint stamped in each file's extras changed (same length, same bytes otherwise). */
 const SHIPPED: Record<MirefenTavernTier, { bytes: number; sha256: string }> = {
   full: {
     bytes: 4828792,
-    sha256: '5b5e53044ef8f6bd4bc69c3665ce54eab0897a2cefabae73ec28da830f8d9d79',
+    sha256: '0a9fe045e3a7370c8573b3b8086d90108a887de0821e377109f53de482370c24',
   },
   half: {
     bytes: 2723228,
-    sha256: '220258525a36433d16c7f92faa8b960761011d832a4acac85f3a80a61da8cbaa',
+    sha256: '1213e1bb21ebcbfe377cea67110e0c34b6340d836f5671d1a4f38670c437bf29',
   },
   quarter: {
     bytes: 2121572,
-    sha256: '2589c02e50e0f28f9fde7255c56ffdea35dc78fc727990de58df81d03466bc1c',
+    sha256: 'a762ae389bebb819f99dd5363bc7aca712e8d92bbb2ea324ce8f5a01a20822df',
   },
 };
 const TIERS = Object.keys(SHIPPED) as MirefenTavernTier[];

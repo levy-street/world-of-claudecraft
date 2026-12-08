@@ -46,7 +46,10 @@ no procedural-rig path here anymore. Reads the world; never mutates the sim.
   dungeon-only actors wait for `prepareDungeonCharacterBodies`, awaited by
   `prepareZoneAt` under the arrival cover and before static interior construction.
   Its content-derived inventory includes encounter summons. Cosmetic buddies
-  load on demand through the existing visual build/retry path;
+  load on demand through the existing visual build/retry path, and on the iOS memory
+  profile so do the main-map mob pass bodies (`VisualDef.iosOnSight`, `iosOnSightBodyUrls`,
+  the plan's `onSight` lane), which in the post-entry stream took it past its 42 MB
+  on-disk budget (never flag a body a fallback, NPC, player or Rift template draws);
   every other profile gates them all. The client loop polls it through
   `pollRiftCharacterStream`. `tests/ios_rift_body_stream.test.ts` pins the class,
   the lanes, the pacing, and the on-disk budget of the iOS post-entry creature

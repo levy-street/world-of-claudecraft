@@ -1841,13 +1841,17 @@ describe('Eastbrook repeated placement triangle budget', () => {
     // then got its lancets, rose window and open belfry (+365): 56,460 and
     // 59,032. The vault's round door then moved into the strong-house's own model, so
     // the town draws nothing procedural: the share moves 2,572 to 0 and the total to 56,460.
-    expect(budget.assetTriangles).toBe(56_460);
+    // Re-pinned 2026-12 for the sealed backs: the yard fence's one-sided rails showed the
+    // sky through from behind, so each got its turned-over twin in the shipped file (92
+    // triangles to 128, on its three instances, +108): 56,568, still well under the
+    // unchanged 64,000 ceiling.
+    expect(budget.assetTriangles).toBe(56_568);
     expect(budget.maximumFoundationTriangles).toBe(0);
     expect(budget.proceduralTriangles).toBe(0);
     expect(budget.maximumRuntimeTriangles).toBe(
       budget.assetTriangles + budget.maximumFoundationTriangles + budget.proceduralTriangles,
     );
-    expect(budget.maximumRuntimeTriangles).toBe(56_460);
+    expect(budget.maximumRuntimeTriangles).toBe(56_568);
     expect(budget.hardCeiling).toBe(64_000);
     expect(
       budget.maximumRuntimeTriangles,

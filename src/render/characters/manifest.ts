@@ -681,6 +681,14 @@ export interface VisualDef {
    *  instead — e.g. the cosmetic-only Combat Mech, loaded via preloadMechAssets()
    *  when the skin-select preview opens, so it never bloats every client's boot. */
   lazyPreload?: boolean;
+  /** On the iOS memory profile, fetch this body the first time a view needs it, through
+   *  the build-miss path cosmetic buddies take, instead of in the post-entry stream
+   *  (rift_body_stream_core.ts characterStreamPlan). Set on the main-map mob pass bodies,
+   *  which in that stream would take it past its on-disk budget
+   *  (tests/ios_rift_body_stream.test.ts). Only on a body no fallback, NPC, player or Rift
+   *  template draws: those must be resident when they appear. Every other profile still
+   *  preloads at boot. */
+  iosOnSight?: boolean;
   /** Clips looped for the visual's whole life BESIDE the state clips (idle,
    *  walk, jump, ...), on their own clock, so they never restart when the
    *  state changes: Wobbles the Slime's drifting bubbles. Each must animate
@@ -7552,6 +7560,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // plays at 1.0x and the 8.5 chase at 1.2x.
   mob_woc_hedge_gnome: {
     url: `${CREATURES}/woc_hedge_gnome.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.6,
     clips: {
@@ -7575,6 +7584,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // turns the willow green into the fen and harvest sprites' colours.
   mob_woc_willow_sprite: {
     url: `${CREATURES}/woc_willow_sprite.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.4,
     clips: {
@@ -7596,6 +7606,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // heights/s; at scale 0.95 the wander plays at 1.0x, the chase at 1.2x.
   mob_woc_goblin_cutthroat: {
     url: `${CREATURES}/woc_goblin_cutthroat.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.7,
     clips: {
@@ -7620,6 +7631,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // scale 1.05 the wander (6.5 x 0.35) plays at 1.0x, the chase at 1.2x.
   mob_woc_boneclad_revenant: {
     url: `${CREATURES}/woc_boneclad_revenant.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.3,
     clips: {
@@ -7644,6 +7656,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // chase at 1.0x. The rime and the lords keep their own template colours.
   mob_woc_stormcrag_elemental: {
     url: `${CREATURES}/woc_stormcrag_elemental.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3.2,
     clips: {
@@ -7669,6 +7682,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at 0.94x and the 7 yd/s chase at 1.13x.
   mob_woc_ogre_crusher: {
     url: `${CREATURES}/woc_ogre_crusher.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3.0,
     clips: {
@@ -7692,6 +7706,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the chase at 1.19x.
   mob_woc_treant: {
     url: `${CREATURES}/woc_treant.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3.0,
     clips: {
@@ -7715,6 +7730,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the chase at 1.13x.
   mob_woc_ancient_guardian: {
     url: `${CREATURES}/woc_ancient_guardian.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3.0,
     clips: {
@@ -7737,6 +7753,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // 0.83 scale the wander (7.5 x 0.35) plays at 0.96x and the chase at 1.16x.
   mob_woc_sporeling: {
     url: `${CREATURES}/woc_sporeling.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.5,
     clips: {
@@ -7757,6 +7774,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // scale 0.85 the wander (8.5 x 0.35) plays at 1.0x and the chase at 1.2x.
   mob_woc_riftspawn: {
     url: `${CREATURES}/woc_riftspawn.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.9,
     clips: {
@@ -7780,6 +7798,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // scale the wander plays at about 1.0x and the chase at about 1.2x.
   mob_woc_boar: {
     url: `${CREATURES}/woc_boar.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.45,
     clips: {
@@ -7802,6 +7821,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // fleece). Authored at 1.6 and 3.8 heights/s at scale 1.1.
   mob_woc_ram: {
     url: `${CREATURES}/woc_ram.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.6,
     clips: {
@@ -7824,6 +7844,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // plays at 1.0x and the chase at 1.0x.
   mob_woc_stag: {
     url: `${CREATURES}/woc_stag.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.9,
     clips: {
@@ -7843,6 +7864,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // body washed deep green by its template colour.
   mob_woc_topiary_stag: {
     url: `${CREATURES}/woc_stag.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.9,
     clips: {
@@ -7866,6 +7888,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the chase at 1.0x.
   mob_woc_gloam_strider: {
     url: `${CREATURES}/woc_gloam_strider.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.6,
     clips: {
@@ -7888,6 +7911,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at scale 1.0.
   mob_woc_bogtoad: {
     url: `${CREATURES}/woc_bogtoad.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.3,
     clips: {
@@ -7911,6 +7935,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // legs curled. Authored at 1.82 and 4.33 heights/s at scale 1.1.
   mob_woc_spider: {
     url: `${CREATURES}/woc_spider.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.4,
     clips: {
@@ -7932,6 +7957,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // settles in death. Authored at 1.78 and 4.2 heights/s at scale 1.15.
   mob_woc_crab: {
     url: `${CREATURES}/woc_crab.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.2,
     clips: {
@@ -7953,6 +7979,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the chase at 1.2x.
   mob_woc_gloam_fox: {
     url: `${CREATURES}/woc_gloam_fox.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.1,
     clips: {
@@ -7975,6 +8002,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // raised-arms Cast.
   mob_woc_wood_wraith: {
     url: `${CREATURES}/woc_wood_wraith.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.0,
     hover: 0.3,
@@ -7997,6 +8025,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // trails like a wraith's robe; two leaf slaps and a Cast.
   mob_woc_lily_wisp: {
     url: `${CREATURES}/woc_lily_wisp.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.2,
     hover: 0.5,
@@ -8021,6 +8050,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // plays at 1.0x and the chase at 1.2x.
   mob_woc_yeti: {
     url: `${CREATURES}/woc_yeti.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.5,
     clips: {
@@ -8044,6 +8074,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // chase at 1.2x.
   mob_woc_barrow_king: {
     url: `${CREATURES}/woc_barrow_king.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.6,
     clips: {
@@ -8067,6 +8098,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // swing and a lunging bite. Authored at 1.3 and 3.1 heights/s at scale 1.08.
   mob_woc_mirejaw: {
     url: `${CREATURES}/woc_mirejaw.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.2,
     clips: {
@@ -8089,6 +8121,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // scale 1.3: the wander (8.6 x 0.35) plays at 1.0x, the chase at 1.0x.
   mob_woc_old_cragmaw: {
     url: `${CREATURES}/woc_old_cragmaw.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.8,
     clips: {
@@ -8110,6 +8143,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // while idle. Authored at 0.98 and 2.32 heights/s at scale 1.45.
   mob_woc_topiary_bull: {
     url: `${CREATURES}/woc_topiary_bull.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.1,
     clips: {
@@ -8131,6 +8165,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // heights/s at scale 1.15.
   mob_woc_topiary_wolf: {
     url: `${CREATURES}/woc_topiary_wolf.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.47,
     clips: {
@@ -8153,6 +8188,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // two-fisted smash. Authored at 1.17 and 2.78 heights/s at scale 1.05.
   mob_woc_ironvein_foreman: {
     url: `${CREATURES}/woc_ironvein_foreman.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.0,
     clips: {
@@ -8175,6 +8211,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // ride the head whole. Authored at 0.89 and 2.1 heights/s at scale 1.4.
   mob_woc_pale_huntsman: {
     url: `${CREATURES}/woc_pale_huntsman.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.4,
     clips: {
@@ -8196,6 +8233,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // trails like a robe. Two claw swipes and a Cast.
   mob_woc_ice_wisp: {
     url: `${CREATURES}/woc_ice_wisp.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.2,
     hover: 0.5,
@@ -8218,6 +8256,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // twisting down into a whirlwind tail. Two slaps and a Cast.
   mob_woc_gale_wisp: {
     url: `${CREATURES}/woc_gale_wisp.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.6,
     hover: 0.4,
@@ -8240,6 +8279,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // tapers to a tattered tail. Two swipes and a raised-arms Cast.
   mob_woc_gloamkin_stargazer: {
     url: `${CREATURES}/woc_gloamkin_stargazer.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.9,
     hover: 0.3,
@@ -8265,6 +8305,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the 8 yd/s chase at 1.07x.
   mob_woc_broodmother: {
     url: `${CREATURES}/woc_broodmother.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.4,
     clips: {
@@ -8288,6 +8329,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at scale 2.85 the wander (9 x 0.35) plays at 0.85x and the 9 yd/s chase at 0.97x.
   mob_woc_cindraleth: {
     url: `${CREATURES}/woc_cindraleth.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.6,
     clips: {
@@ -8312,6 +8354,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the 6.5 yd/s chase at 0.91x.
   mob_woc_brakka: {
     url: `${CREATURES}/woc_brakka.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3,
     clips: {
@@ -8335,6 +8378,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // (7 x 0.35) plays at 0.97x and the 7 yd/s chase at 1.15x.
   mob_woc_brutok: {
     url: `${CREATURES}/woc_brutok.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3,
     clips: {
@@ -8358,6 +8402,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // plays at 1.03x and the 7 yd/s chase at 1.19x.
   mob_woc_sundered_horror: {
     url: `${CREATURES}/woc_sundered_horror.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3,
     clips: {
@@ -8381,6 +8426,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // 7.4 yd/s chase at 1.28x.
   mob_woc_captain_verlan: {
     url: `${CREATURES}/woc_captain_verlan.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.3,
     clips: {
@@ -8404,6 +8450,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at 1.06x.
   mob_woc_drowned_warlord: {
     url: `${CREATURES}/woc_drowned_warlord.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.3,
     clips: {
@@ -8427,6 +8474,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // 1.06x and the 6.8 yd/s chase at 1.28x.
   mob_woc_maldrec: {
     url: `${CREATURES}/woc_maldrec.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.3,
     clips: {
@@ -8451,6 +8499,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the 6.5 yd/s chase at 1.21x.
   mob_woc_varkas: {
     url: `${CREATURES}/woc_varkas.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.6,
     clips: {
@@ -8475,6 +8524,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // plays at 0.97x and the 8.4 yd/s chase at 1.16x.
   mob_woc_sloomtooth: {
     url: `${CREATURES}/woc_sloomtooth.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.2,
     clips: {
@@ -8498,6 +8548,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // plays at 0.77x and the 8 yd/s chase at 0.91x.
   mob_woc_meredark: {
     url: `${CREATURES}/woc_meredark.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.4,
     clips: {
@@ -8520,6 +8571,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // chase at 1.07x.
   mob_woc_kazzix: {
     url: `${CREATURES}/woc_kazzix.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3.2,
     clips: {
@@ -8544,6 +8596,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at 0.38x.
   mob_woc_thunzharr: {
     url: `${CREATURES}/woc_thunzharr.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3.2,
     clips: {
@@ -8567,6 +8620,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at 1.1x.
   mob_woc_treant_elder: {
     url: `${CREATURES}/woc_treant_elder.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3,
     clips: {
@@ -8589,6 +8643,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at scale 1.4 the wander (6.5 x 0.35) plays at 1.04x and the 6.5 yd/s chase at 1.21x.
   mob_woc_orchard_treant: {
     url: `${CREATURES}/woc_orchard_treant.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3,
     clips: {
@@ -8610,6 +8665,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // scale 1.5 the wander (7 x 0.35) plays at 0.97x and the 7 yd/s chase at 1.15x.
   mob_woc_waking_warden: {
     url: `${CREATURES}/woc_waking_warden.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 3,
     clips: {
@@ -8632,6 +8688,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // yd/s chase at 1.36x.
   mob_woc_idol_guardian: {
     url: `${CREATURES}/woc_idol_guardian.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.6,
     clips: {
@@ -8654,6 +8711,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the 7.5 yd/s chase at 0.9x.
   mob_woc_drowsy_croaker: {
     url: `${CREATURES}/woc_drowsy_croaker.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.3,
     clips: {
@@ -8675,6 +8733,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // wander (9.5 x 0.35) plays at 0.9x and the 9.5 yd/s chase at 1.07x.
   mob_woc_gleamstag: {
     url: `${CREATURES}/woc_gleamstag.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.9,
     clips: {
@@ -8697,6 +8756,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // at 0.9x.
   mob_woc_aurelhorn: {
     url: `${CREATURES}/woc_aurelhorn.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 2.1,
     clips: {
@@ -8719,6 +8779,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the 6.5 yd/s chase at 1.06x.
   mob_woc_marrowshell: {
     url: `${CREATURES}/woc_marrowshell.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.2,
     clips: {
@@ -8741,6 +8802,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // 0.35) plays at 0.7x and the 7 yd/s chase at 0.83x.
   mob_woc_voskar: {
     url: `${CREATURES}/woc_voskar.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.8,
     clips: {
@@ -8763,6 +8825,7 @@ export const VISUALS: Record<string, VisualDef> = {
   // and the 7.5 yd/s chase at 1.3x.
   mob_woc_sethrael: {
     url: `${CREATURES}/woc_sethrael.glb`,
+    iosOnSight: true,
     authoredAtlas: true,
     height: 1.6,
     clips: {
