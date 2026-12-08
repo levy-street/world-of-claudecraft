@@ -9,10 +9,20 @@ import {
   chainLightningHops,
   clampIntoRing,
   corruptionRuptures,
+  dischargeAmount,
+  divideShadeCount,
+  divideSkeletonCount,
   duelDecided,
   duelRingCenter,
   duelStaminaPool,
   duelWinner,
+  heartHoldLimit,
+  heartPower,
+  heartRecipient,
+  heatDamageMult,
+  heatRate,
+  heatShareEstimate,
+  inFrostStrike,
   mirrorAnchors,
   mirrorFound,
   pickPair,
@@ -20,7 +30,9 @@ import {
   reflectedAmount,
   riftKitCadence,
   riftKitSlots,
+  segmentDistance,
   softEnrageStacks,
+  stalkStep,
   tetherBroken,
   undertowStep,
   voidShardCount,
@@ -64,14 +76,20 @@ describe('rank gating', () => {
     expect(riftKitCadence(40, RIFT_RANK_MECHANIC_BUDGET.S)).toBeLessThan(40);
   });
 
-  it('the four kit keys are distinct and only the phase-1 bosses run the kit', () => {
+  it('the four kit keys are distinct and all eight rift bosses run the kit', () => {
     expect(new Set(RIFT_KIT_RANK_KEYS).size).toBe(4);
     expect(riftKitBossFor('rift_boss_arcane')).toBe('arcane');
     expect(riftKitBossFor('rift_boss_storm')).toBe('storm');
     expect(riftKitBossFor('rift_boss_tide')).toBe('tide');
     expect(riftKitBossFor('rift_boss_brute')).toBe('brute');
-    expect(riftKitBossFor('rift_boss_frost')).toBeNull();
-    expect(riftKitBossFor('rift_boss_ember')).toBeNull();
+    expect(riftKitBossFor('rift_boss_frost')).toBe('frost');
+    expect(riftKitBossFor('rift_boss_venom')).toBe('venom');
+    expect(riftKitBossFor('rift_boss_necro')).toBe('necro');
+    expect(riftKitBossFor('rift_boss_ember')).toBe('ember');
+    // The Infernal Citadel set pieces keep their own kit.
+    expect(riftKitBossFor('rift_boss_ritualist')).toBeNull();
+    expect(riftKitBossFor('rift_boss_pitlord')).toBeNull();
+    expect(riftKitBossFor('rift_bonewalker')).toBeNull();
   });
 
   it('soft enrage stacks start after the threshold and cap', () => {
@@ -206,5 +224,108 @@ describe('Tholaris: copies, reflect and shards', () => {
     expect(voidShardCount(1, 3, 5)).toBe(3);
     expect(voidShardCount(3, 3, 5)).toBe(4);
     expect(voidShardCount(20, 3, 5)).toBe(5);
+  });
+});
+
+describe('phase 2 rules', () => {
+  const H = RIFT_KIT_TUNING.heart;
+
+  it('the Frozen Heart grows while held and every pass makes it colder for good', () => {
+    expect(heartPower(0, 0, H)).toBe(1);
+    expect(heartPower(5, 0, H)).toBeCloseTo(1 + 5 * H.growPerSec, 10);
+    expect(heartPower(0, 2, H)).toBeCloseTo(1 + 2 * H.perPass, 10);
+    // A pass resets the hold growth but keeps the per-pass climb.
+    expect(heartPower(0, 1, H)).toBeLessThan(heartPower(6, 0, H));
+    expect(heartPower(3, 2, H)).toBeGreaterThan(heartPower(3, 1, H));
+  });
+
+  it('the hold limit needs an ally; solo the heart only chills', () => {
+    expect(heartHoldLimit(1, H)).toBe(H.durationSec);
+    expect(heartHoldLimit(2, H)).toBe(H.holdLimitSec);
+    expect(heartHoldLimit(5, H)).toBe(H.holdLimitSec);
+    // With an ally it must change hands at least twice before it thaws.
+    expect(Math.ceil(H.durationSec / H.holdLimitSec) - 1).toBeGreaterThanOrEqual(2);
+  });
+
+  it('a pass goes to the chosen ally in range, else the nearest, never the carrier', () => {
+    const me = { id: 1, x: 0, z: 0 };
+    const allies = [me, { id: 2, x: 10, z: 0 }, { id: 3, x: 4, z: 0 }, { id: 4, x: 50, z: 0 }];
+    expect(heartRecipient(me, 2, allies, 30)).toBe(2);
+    expect(heartRecipient(me, null, allies, 30)).toBe(3);
+    // A chosen ally out of range falls back to the nearest one in range.
+    expect(heartRecipient(me, 4, allies, 30)).toBe(3);
+    expect(heartRecipient(me, 1, allies, 30)).toBe(3);
+    expect(heartRecipient(me, null, [me], 30)).toBeNull();
+    expect(heartRecipient(me, null, [me, { id: 9, x: 40, z: 0 }], 30)).toBeNull();
+  });
+
+  it('frost strikes: the cone is a wedge along the angle, the nova a disc', () => {
+    const cone = { shape: 'cone' as const, x: 0, z: 0, angle: 0, arc: Math.PI / 3, radius: 10 };
+    expect(inFrostStrike({ x: 0, z: 5 }, cone)).toBe(true);
+    expect(inFrostStrike({ x: 2, z: 5 }, cone)).toBe(true);
+    expect(inFrostStrike({ x: 5, z: 1 }, cone)).toBe(false);
+    expect(inFrostStrike({ x: 0, z: -5 }, cone)).toBe(false);
+    expect(inFrostStrike({ x: 0, z: 11 }, cone)).toBe(false);
+    const nova = { ...cone, shape: 'nova' as const, radius: 8 };
+    expect(inFrostStrike({ x: 0, z: -7 }, nova)).toBe(true);
+    expect(inFrostStrike({ x: 6, z: 6 }, nova)).toBe(false);
+  });
+
+  it("Zhyra's shadow steps toward its prey at its speed and never overshoots", () => {
+    const a = stalkStep({ x: 0, z: 0 }, { x: 10, z: 0 }, 4, 0.5);
+    expect(a.x).toBeCloseTo(2, 10);
+    const b = stalkStep({ x: 0, z: 0 }, { x: 0.5, z: 0 }, 4, 0.5);
+    expect(b.x).toBeCloseTo(0.5, 10);
+    // Slower than a run: a running player gains distance.
+    expect(RIFT_KIT_TUNING.ambush.stalkSpeed).toBeLessThan(7);
+  });
+
+  it('thread touch is the distance to the segment, endpoints clamped', () => {
+    expect(segmentDistance({ x: 5, z: 1 }, 0, 0, 10, 0)).toBeCloseTo(1, 10);
+    expect(segmentDistance({ x: -3, z: 4 }, 0, 0, 10, 0)).toBeCloseTo(5, 10);
+    expect(segmentDistance({ x: 12, z: 0 }, 0, 0, 10, 0)).toBeCloseTo(2, 10);
+  });
+
+  it('Grave Divide: half the room to bones (never none), shades only with bones', () => {
+    expect(divideSkeletonCount(0)).toBe(0);
+    expect(divideSkeletonCount(1)).toBe(1);
+    expect(divideSkeletonCount(2)).toBe(1);
+    expect(divideSkeletonCount(5)).toBe(2);
+    expect(divideShadeCount(0, 1, 1)).toBe(0);
+    expect(divideShadeCount(2, 1, 1)).toBe(3);
+  });
+
+  it('heat: the tempo slot speeds it, heat lends damage, the discharge self-scales', () => {
+    const HT = RIFT_KIT_TUNING.heat;
+    expect(heatRate(HT.perSec, RIFT_RANK_MECHANIC_BUDGET.C)).toBe(HT.perSec);
+    expect(heatRate(HT.perSec, RIFT_RANK_MECHANIC_BUDGET.B)).toBe(HT.perSec);
+    expect(heatRate(HT.perSec, RIFT_RANK_MECHANIC_BUDGET.A)).toBeCloseTo(
+      HT.perSec / RIFT_KIT_TUNING.tempoCadenceMult,
+      10,
+    );
+    expect(heatDamageMult(0, HT.max, HT.damageBonus)).toBe(1);
+    expect(heatDamageMult(HT.max, HT.max, HT.damageBonus)).toBeCloseTo(1 + HT.damageBonus, 10);
+    expect(heatDamageMult(HT.max * 9, HT.max, HT.damageBonus)).toBeCloseTo(1 + HT.damageBonus, 10);
+    // 1000 dps over 60 s, full heat: dischargeSec seconds of it.
+    expect(dischargeAmount(HT.max, HT.max, 60000, 60, HT)).toBe(1000 * HT.dischargeSec);
+    expect(dischargeAmount(HT.max / 2, HT.max, 60000, 60, HT)).toBe(500 * HT.dischargeSec);
+    // The opening floor: 3 s of damage reads as dpsFloorSec seconds of it.
+    expect(dischargeAmount(HT.max, HT.max, 3000, 3, HT)).toBe(
+      Math.round((3000 / HT.dpsFloorSec) * HT.dischargeSec),
+    );
+    expect(dischargeAmount(HT.max, HT.max, 0, 60, HT)).toBe(0);
+  });
+
+  it('heat share estimate: discharge share is rate-bound, the tempo ranks add more', () => {
+    const HT = RIFT_KIT_TUNING.heat;
+    const c = heatShareEstimate(RIFT_RANK_MECHANIC_BUDGET.C, HT);
+    const a = heatShareEstimate(RIFT_RANK_MECHANIC_BUDGET.A, HT);
+    expect(c.discharge).toBeCloseTo((HT.dischargeSec * HT.perSec) / HT.max, 10);
+    expect(c.passive).toBeCloseTo(HT.damageBonus / 2, 10);
+    expect(a.total).toBeGreaterThan(c.total);
+    // Discharging at half heat keeps the same discharge share, less passive.
+    const half = heatShareEstimate(RIFT_RANK_MECHANIC_BUDGET.C, HT, HT.max / 2);
+    expect(half.discharge).toBeCloseTo(c.discharge, 10);
+    expect(half.passive).toBeLessThan(c.passive);
   });
 });

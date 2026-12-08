@@ -19,6 +19,17 @@ import { duelZoneIdAt } from './duel_zone';
 const DUEL_COUNTDOWN = 3;
 const DUEL_FORFEIT_DISTANCE = 60;
 
+// Encounter-run bouts (Durgan's ranked-rift challenge, rift/rift_boss_kit/
+// brute.ts) draw their own countdown, fight and verdict on the encounter's
+// frame, so the generic countdown banners and begin/end lines stay silent for
+// them: two clocks on screen at once read as a contradiction. Transient and
+// server-local like the duel itself.
+const QUIET_DUELS = new WeakSet<DuelState>();
+
+export function markQuietDuel(duel: DuelState): void {
+  QUIET_DUELS.add(duel);
+}
+
 export function duelRequest(ctx: SimContext, targetPid: number, pid?: number): void {
   const r = ctx.resolve(pid);
   const target = ctx.players.get(targetPid);
@@ -134,14 +145,15 @@ export function updateDuels(ctx: SimContext): void {
       const before = Math.ceil(duel.timer);
       duel.timer -= DT;
       const after = Math.ceil(duel.timer);
-      if (after < before && after > 0) {
+      if (after < before && after > 0 && !QUIET_DUELS.has(duel)) {
         for (const dPid of [duel.a, duel.b])
           ctx.emit({ type: 'duelCountdown', seconds: after, pid: dPid });
       }
       if (duel.timer <= 0) {
         duel.state = 'active';
         for (const dPid of [duel.a, duel.b]) {
-          ctx.emit({ type: 'log', text: 'The duel has begun!', color: '#fa6', pid: dPid });
+          if (!QUIET_DUELS.has(duel))
+            ctx.emit({ type: 'log', text: 'The duel has begun!', color: '#fa6', pid: dPid });
           ctx.emit({ type: 'duelStart', pid: dPid });
         }
       }
@@ -268,7 +280,7 @@ export function endDuel(ctx: SimContext, duel: DuelState, winnerPid: number | nu
     // null winner and count nothing.
     ctx.bumpDeedStat(winner, 'duelsWon', 1);
     ctx.bumpDeedStat(loser, 'duelsLost', 1);
-  } else if (aMeta && bMeta) {
+  } else if (aMeta && bMeta && !QUIET_DUELS.has(duel)) {
     for (const dPid of [duel.a, duel.b]) {
       ctx.emit({ type: 'log', text: 'The duel has ended.', color: '#fa6', pid: dPid });
     }

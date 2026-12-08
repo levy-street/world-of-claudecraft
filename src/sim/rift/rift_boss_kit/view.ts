@@ -27,6 +27,16 @@ export function riftBossKitView(inst: RiftInstance, state: RiftBossKitState): Ri
           ...('aStamina' in e
             ? { aStamina: Math.round(e.aStamina), bStamina: Math.round(e.bStamina) }
             : {}),
+          ...('threads' in e ? { threads: e.threads.map((t) => ({ ...t })) } : {}),
+          ...('skeletonIds' in e
+            ? {
+                skeletonIds: [...e.skeletonIds],
+                livingIds: [...e.livingIds],
+                shadeIds: [...e.shadeIds],
+              }
+            : {}),
+          ...('entries' in e ? { entries: e.entries.map((h) => ({ ...h })) } : {}),
+          ...('held' in e ? { held: round2(e.held), power: round2(e.power) } : {}),
         }) as RiftKitEffectView,
     ),
   };

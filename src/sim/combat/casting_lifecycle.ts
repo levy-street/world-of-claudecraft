@@ -1,6 +1,6 @@
 import { BENISON_4PC_WHISPER_HEAL_BONUS } from '../content/ignivar_set_bonuses';
 import { courierSummon } from '../courier';
-import { EXTRA_ACTION_ABILITY_ID, isExtraActionCast } from '../extra_action';
+import { extraActionLocksSpellbook, extraActionSlotOf, isExtraActionCast } from '../extra_action';
 import { completeExtraActionCast, useExtraAction } from '../extra_action_run';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
@@ -721,7 +721,7 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
     }
     // An encounter extra action (extra_action_run.ts): same shape.
     if (isExtraActionCast(castId)) {
-      completeExtraActionCast(ctx, p);
+      completeExtraActionCast(ctx, p, castId);
       return;
     }
     // A trash-engine use (G3): same route-then-return shape.
@@ -1087,9 +1087,15 @@ export function castAbility(
     gliderActionsLocked(meta.worldQuestLog)
   )
     return;
-  // The encounter EXTRA ACTION button (extra_action.ts) is not a spellbook id.
-  if (abilityId === EXTRA_ACTION_ABILITY_ID) {
-    useExtraAction(ctx, p);
+  // The encounter EXTRA ACTION buttons (extra_action.ts) are not spellbook ids.
+  const extraSlot = extraActionSlotOf(abilityId);
+  if (extraSlot !== null) {
+    useExtraAction(ctx, p, extraSlot);
+    return;
+  }
+  // A transformed body (Ossenth's skeletons) has only its extra action bar.
+  if (extraActionLocksSpellbook(p)) {
+    ctx.error(p.id, 'You are busy.');
     return;
   }
   let res = ctx.resolvedAbility(abilityId, p.id);

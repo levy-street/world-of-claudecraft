@@ -1,4 +1,4 @@
-// The EXTRA ACTION button's DOM half: one big button, built once, then only re-stated.
+// The EXTRA ACTION button's DOM half: one button per slot, built once, then only re-stated.
 //
 // Decisions live in extra_action_view.ts; this only writes, every per-frame write through
 // the shared PainterHost writers. The nodes are minted on the first VISIBLE paint (most
@@ -91,6 +91,8 @@ export class ExtraActionPainter {
     this.writers.setStyleProp(this.root, '--xa-channel', state.channelFrac.toFixed(3));
     this.writers.toggleClass(this.root, 'urgent', state.urgent);
     this.writers.toggleClass(this.root, 'channeling', state.channeling);
+    this.writers.toggleClass(this.root, 'meter', state.meter);
+    this.writers.toggleClass(this.root, 'cooling', state.cooling);
     this.writers.setText(parts.key, state.keyLabel);
     this.writers.toggleClass(parts.key, 'unbound', state.keyLabel === '');
     this.writers.setAttr(parts.button, 'aria-keyshortcuts', state.keyLabel || null);

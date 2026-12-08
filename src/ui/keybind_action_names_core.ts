@@ -64,6 +64,8 @@ export const BIND_ACTION_LABEL_KEYS: Partial<Record<string, TranslationKey>> = {
   discord: 'hudChrome.keybinds.discord',
   bgFlag: 'hudChrome.keybinds.bgFlag',
   extraAction: 'hudChrome.keybinds.extraAction',
+  extraAction2: 'hudChrome.keybinds.extraAction2',
+  extraAction3: 'hudChrome.keybinds.extraAction3',
   sheathe: 'hudChrome.keybinds.sheathe',
   hideInterface: 'hudChrome.keybinds.hideInterface',
   petAttack: 'hudChrome.keybinds.petAttack',

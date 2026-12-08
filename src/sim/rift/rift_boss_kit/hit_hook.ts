@@ -6,7 +6,7 @@
 // (boss melee) or Champion's Fury (the duel winner on the boss).
 //
 // Returns the amount to continue with; null means "consumed, land nothing".
-// Cheap for every other hit: four field reads and out.
+// Cheap for every other hit: a handful of field reads and out.
 
 import { RIFT_KIT_AURA, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
 import type { SimContext } from '../../sim_context';
@@ -14,6 +14,8 @@ import type { Entity } from '../../types';
 import type { RiftInstance } from '../types';
 import { copyBacklash, reflectActive, reflectSpell } from './arcane';
 import { duelAbsorbHit } from './brute';
+import { emberHitScale } from './ember';
+import { necroHitRule } from './necro';
 import type { RiftBossKitState } from './types';
 
 function kitFor(
@@ -48,12 +50,19 @@ export function riftKitHitHook(
     !target.riftKitBoss &&
     target.riftKitDuel === undefined &&
     !source?.riftKitBoss &&
-    source?.riftKitDuel === undefined
+    source?.riftKitDuel === undefined &&
+    target.riftKitShade === undefined &&
+    source?.riftKitShade === undefined &&
+    source?.riftKitForm === undefined
   )
     return amount;
   // A miss/dodge (amount 0) is only an event: let it through untouched.
   if (amount <= 0) return amount;
   const attacker = source ? (ctx.pvpController(source) ?? source) : null;
+
+  // Ossenth's bones: skeletons land only their own bar, the living cannot
+  // harm a shade, the shades never touch the bones.
+  if (necroHitRule(attacker, target, ability) === 'consume') return null;
 
   // A Tholaris copy takes nothing; the attacker pays.
   if (target.riftKitCopyOf !== undefined) {
@@ -81,6 +90,10 @@ export function riftKitHitHook(
       if (direct && school !== 'physical' && reflectActive(kit.state)) {
         reflectSpell(ctx, target, kit.state, source ?? attacker, amount, school);
         return null;
+      }
+      // Mavrok: the attacker's heat grows the hit (and banks their average).
+      if (kit.state.boss === 'ember' && attacker.kind === 'player') {
+        return emberHitScale(kit.state, attacker, amount, ability);
       }
       if (attacker.auras.some((a) => a.id === RIFT_KIT_AURA.champion)) {
         return amount * RIFT_KIT_TUNING.duel.championDamageMult;

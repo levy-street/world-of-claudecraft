@@ -86,7 +86,7 @@ export interface InputCallbacks {
   // pet rather than commanding it, so it belongs with the targeting callbacks above.
   onTargetPet(): void;
   /** The Extra Action Button bind (src/game/extra_action_press.ts). */
-  onExtraAction?(): void;
+  onExtraAction?(slot?: number): void;
   // A party target hotkey (F1..F10 by default): slot 0 is yourself, 1..9 the
   // party frame rows top to bottom (src/ui/party_target_hotkeys_core.ts).
   onTargetParty(slot: number): void;
@@ -1320,7 +1320,13 @@ export class Input {
         this.cb.onTargetPet();
         return;
       case 'extraAction':
-        this.cb.onExtraAction?.();
+        this.cb.onExtraAction?.(0);
+        return;
+      case 'extraAction2':
+        this.cb.onExtraAction?.(1);
+        return;
+      case 'extraAction3':
+        this.cb.onExtraAction?.(2);
         return;
       case 'interact':
         this.cb.onUiKey('interact');

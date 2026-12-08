@@ -48,6 +48,11 @@ import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
 import type { Entity, RiftTier, WorldContent } from '../src/sim/types';
 import { isInWaterBody } from '../src/sim/world';
+import { useLegacyRiftRankMechanics } from './util/rift_legacy_kit';
+
+// These suites pin the shared rank-gating engine, not the ranked kit
+// (tests/rift_boss_kit*.test.ts): run the four templates on their legacy lists.
+useLegacyRiftRankMechanics();
 
 // Rank-driven rift difficulty (rift/ranks.ts): the C/B/A/S level bands, the A/S
 // heroic stat transform, the rank-gated boss mechanic kits (C=1 .. S=4), the

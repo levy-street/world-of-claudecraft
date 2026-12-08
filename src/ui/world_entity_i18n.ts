@@ -270,6 +270,7 @@ const MOB_IDS = [
   'hoard_bat_swarmling',
   'rift_spawnling',
   'rift_bonewalker',
+  'rift_grave_shade',
   'rift_frost_revenant',
   'rift_rime_elemental',
   'rift_ember_fiend',

@@ -57,6 +57,11 @@ import {
   type SimEvent,
 } from '../src/sim/types';
 import { EMPTY_TEST_WORLD } from './sim_shared';
+import { LEGACY_RANK_MECHANICS, useLegacyRiftRankMechanics } from './util/rift_legacy_kit';
+
+// These suites pin the shared rank-gating engine, not the ranked kit
+// (tests/rift_boss_kit*.test.ts): run the four templates on their legacy lists.
+useLegacyRiftRankMechanics();
 
 const SPACING = RIFT_MECHANIC_SPACING_SEC;
 const WINDUP = RIFT_MECHANIC_WINDUP_SEC;
@@ -657,8 +662,10 @@ describe('every lethal death zone leaves real time to react', () => {
 
   /** Ranks a gated mechanic actually fires at: a boss runs the head of its
    * rankMechanics list (C=1 .. S=4), and an unlisted gated key never fires. */
+  // Collected before any beforeAll runs, so the legacy lists are read directly.
   const liveRanks = (tmpl: MobTemplate, key: string): RiftTier[] => {
-    const index = tmpl.rankMechanics?.indexOf(key) ?? -1;
+    const list = LEGACY_RANK_MECHANICS[tmpl.id] ?? tmpl.rankMechanics;
+    const index = list?.indexOf(key) ?? -1;
     if (index < 0) return [];
     return RANKS.filter((rank) => index < RIFT_RANK_MECHANIC_BUDGET[rank]);
   };
@@ -675,9 +682,10 @@ describe('every lethal death zone leaves real time to react', () => {
   it('covers the whole roster (the list is not silently empty)', () => {
     // A budget guard that enumerates nothing passes vacuously. Every rift boss
     // authors both zones, and both sit at rankMechanics indices 2 and 3 across
-    // the procedural roster, so the live set is substantial at A and S. The four
-    // ranked-rift kit bosses (rift/rift_boss_kit/) list no death zones, so the
-    // remaining roster carries the floor.
+    // the procedural roster, so the live set is substantial at A and S. The
+    // ranked-rift kit bosses (rift/rift_boss_kit/) list no death zones; the four
+    // that carried them until phase 2 are read from their legacy lists
+    // (tests/util/rift_legacy_kit.ts), so the authored zones stay guarded.
     expect(zones.length).toBeGreaterThan(10);
     expect(new Set(zones.map((z) => z.id)).size).toBeGreaterThanOrEqual(4);
   });

@@ -28,11 +28,15 @@ import {
   tickArcaneEffects,
 } from './arcane';
 import { clearBrute, startBruteSecond, startDuel, tickBruteEffects } from './brute';
+import { clearEmber, startHeat, tickEmberEffects } from './ember';
+import { clearFrost, startEcho, startFrostStrike, startHeart, tickFrostEffects } from './frost';
+import { clearNecro, startDivide, startSkeleton, tickNecroEffects } from './necro';
 import { riftKitCadence, riftKitSlots, softEnrageStacks } from './rules';
 import { kitPlayers, removeAuraById } from './shared';
 import { clearStorm, startChain, startTether, tickStormEffects } from './storm';
 import { clearTide, startCorruption, startUndertow, tickTideEffects } from './tide';
 import type { RiftBossKitState, RiftBossKitView } from './types';
+import { clearVenom, startAmbush, startThreads, tickVenomEffects } from './venom';
 import { riftBossKitView } from './view';
 
 /** One mechanic a kit can start: its clock key, first/interval seconds, the
@@ -43,6 +47,9 @@ interface KitMechanic {
   everySec: number;
   slot: 'a' | 'b' | 'tempo';
   busy: boolean;
+  /** When set, a refused start retries after this many seconds instead of
+   *  waiting out a whole interval (a start blocked by a brief clash). */
+  retrySec?: number;
   start: (
     ctx: SimContext,
     inst: RiftInstance,
@@ -136,6 +143,83 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       start: (ctx, _i, boss, state) => startBruteSecond(ctx, boss, state),
     },
   ],
+  frost: [
+    {
+      key: 'heart',
+      firstSec: T.heart.firstSec,
+      everySec: T.heart.everySec,
+      slot: 'a',
+      busy: true,
+      start: (ctx, _i, boss, state, players) => (startHeart(ctx, boss, state, players), true),
+    },
+    {
+      // His telegraphed strikes are what the echoes repeat: they open with (b).
+      key: 'frostStrike',
+      firstSec: T.frostStrike.firstSec,
+      everySec: T.frostStrike.everySec,
+      slot: 'b',
+      busy: false,
+      start: (ctx, _i, boss, state, players) => startFrostStrike(ctx, boss, state, players),
+    },
+    {
+      key: 'echo',
+      firstSec: T.echo.firstSec,
+      everySec: T.echo.everySec,
+      slot: 'b',
+      busy: false,
+      start: (ctx, _i, boss, state) => startEcho(ctx, boss, state),
+    },
+  ],
+  venom: [
+    {
+      key: 'ambush',
+      firstSec: T.ambush.firstSec,
+      everySec: T.ambush.everySec,
+      slot: 'a',
+      busy: true,
+      retrySec: 1,
+      start: (ctx, _i, boss, state, players) => startAmbush(ctx, boss, state, players),
+    },
+    {
+      key: 'threads',
+      firstSec: T.threads.firstSec,
+      everySec: T.threads.everySec,
+      slot: 'b',
+      busy: false,
+      start: (ctx, _i, boss, state, players) => startThreads(ctx, boss, state, players),
+    },
+  ],
+  necro: [
+    {
+      key: 'skeleton',
+      firstSec: T.skeleton.firstSec,
+      everySec: T.skeleton.everySec,
+      slot: 'a',
+      busy: true,
+      start: (ctx, _i, boss, state, players) => (startSkeleton(ctx, boss, state, players), true),
+    },
+    {
+      key: 'divide',
+      firstSec: T.divide.firstSec,
+      everySec: T.divide.everySec,
+      slot: 'b',
+      busy: true,
+      start: (ctx, _i, boss, state, players) => startDivide(ctx, boss, state, players),
+    },
+  ],
+  ember: [
+    {
+      // The furnace lights once at engage and burns for the whole fight; the
+      // tempo slot speeds the heat itself (rules.ts heatRate). Slot (b) is
+      // left empty on purpose.
+      key: 'heat',
+      firstSec: 0,
+      everySec: 3600,
+      slot: 'a',
+      busy: false,
+      start: (_c, _i, _b, state) => startHeat(state),
+    },
+  ],
 };
 
 function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBossKitState {
@@ -158,13 +242,17 @@ function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBo
     mirrorCooldowns: new Map(),
     duelForcedTargetId: null,
     duelBossHeld: false,
+    lastStrike: null,
+    heartTick: 0,
+    raisedIds: [],
+    heat: new Map(),
     dirty: true,
     lastEmitTick: -1,
   };
 }
 
 /** Is this rift boss running the new kit? Ranked rifts only (never a vault),
- *  only the phase-1 kit bosses, and only with a rank budget stamped. */
+ *  only the eight kit bosses, and only with a rank budget stamped. */
 export function riftKitFor(inst: RiftInstance, boss: Entity): RiftKitBoss | null {
   if (inst.vault) return null;
   if (boss.riftMechanicLimit === undefined) return null;
@@ -187,6 +275,10 @@ export function clearRiftBossKit(ctx: SimContext, inst: RiftInstance): void {
   clearStorm(ctx, boss, state);
   clearTide(ctx, boss, state);
   clearBrute(ctx, boss, state);
+  clearFrost(ctx, boss, state);
+  clearVenom(ctx, boss, state);
+  clearNecro(ctx, state);
+  clearEmber(ctx, state);
   if (boss) {
     boss.riftKitBoss = undefined;
     boss.riftKitHold = undefined;
@@ -235,7 +327,11 @@ function tickEffects(
   if (state.boss === 'arcane') tickArcaneEffects(ctx, inst, boss, state, players);
   else if (state.boss === 'storm') tickStormEffects(ctx, inst, boss, state, players);
   else if (state.boss === 'tide') tickTideEffects(ctx, inst, boss, state, players);
-  else tickBruteEffects(ctx, inst, boss, state, players);
+  else if (state.boss === 'brute') tickBruteEffects(ctx, inst, boss, state, players);
+  else if (state.boss === 'frost') tickFrostEffects(ctx, inst, boss, state, players);
+  else if (state.boss === 'venom') tickVenomEffects(ctx, inst, boss, state, players);
+  else if (state.boss === 'necro') tickNecroEffects(ctx, inst, boss, state, players);
+  else tickEmberEffects(ctx, inst, boss, state, players);
 }
 
 function tickClocks(
@@ -255,8 +351,8 @@ function tickClocks(
     const every = riftKitCadence(m.everySec, state.budget);
     // A mechanic that cannot run (too few players for a duel, the empty slot)
     // waits out a full interval rather than retrying every tick.
-    m.start(ctx, inst, boss, state, players);
-    state.timers[m.key] = every;
+    const started = m.start(ctx, inst, boss, state, players);
+    state.timers[m.key] = !started && m.retrySec !== undefined ? m.retrySec : every;
   }
 }
 

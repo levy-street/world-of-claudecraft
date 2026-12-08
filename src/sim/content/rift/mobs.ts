@@ -478,6 +478,28 @@ const ADDS: Record<string, MobTemplate> = {
     color: 0xc8cfc8,
     xpMult: 0.25,
   },
+  // Ossenth's Grave Divide shades (rift/rift_boss_kit/necro.ts): only the bones
+  // half can harm them and they hunt the living. Raised through the shared
+  // rift add spawn, so they take the rank's add tuning like the bonewalkers.
+  rift_grave_shade: {
+    id: 'rift_grave_shade',
+    name: 'Grave Shade',
+    minLevel: 18,
+    maxLevel: 23,
+    family: 'undead',
+    hpBase: 30,
+    hpPerLevel: 11,
+    dmgBase: 6,
+    dmgPerLevel: 1.9,
+    attackSpeed: 2.0,
+    armorPerLevel: 6,
+    moveSpeed: 6,
+    aggroRadius: 12,
+    loot: [],
+    scale: 1.0,
+    color: 0x9fe8c8,
+    xpMult: 0.25,
+  },
 };
 
 // ---- Trash: two per environment family, spanning distinct render models ----
@@ -933,7 +955,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'Nothing survives the deep cold.',
       detonateText: 'Absolute Zero erupts!',
     },
-    rankMechanics: ['aoePulse', 'aoeSlow', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.4, hasteMult: 1.25 },
     yells: { engage: 'The cold takes all things in the end.', enrage: 'FREEZE!' },
   },
@@ -1010,7 +1035,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'THE FORGE CONSUMES ALL.',
       detonateText: 'Core Meltdown detonates!',
     },
-    rankMechanics: ['bigCast', 'aoePulse', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.5, hasteMult: 1.3 },
     yells: {
       engage: 'The forge hungers.',
@@ -1091,7 +1119,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'YOU CANNOT FLEE MY CHILDREN.',
       detonateText: "Broodmother's Mark detonates!",
     },
-    rankMechanics: ['summonAdds', 'aoeSlow', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.4, hasteMult: 1.25 },
     yells: { engage: 'My children are always hungry.', summon: 'Feast, little ones!' },
   },
@@ -1168,7 +1199,10 @@ const BOSSES: Record<string, MobTemplate> = {
       yell: 'DEATH CLAIMS ALL.',
       detonateText: 'Death Sentence falls!',
     },
-    rankMechanics: ['summonAdds', 'bigCast', 'deathZoneCast', 'deathZoneStrike'],
+    // Ranked rifts run the new kit (rift/rift_boss_kit/); listing only its four
+    // slots switches the old gated drivers above off at every rank. Vaults
+    // never read this list (their boss budget is 0 and the hoard kit runs).
+    rankMechanics: RIFT_KIT_RANK_KEYS,
     enrage: { belowHpPct: 0.3, dmgMult: 1.4, hasteMult: 1.25 },
     yells: { engage: 'Death is only the beginning.', summon: 'Rise!' },
   },

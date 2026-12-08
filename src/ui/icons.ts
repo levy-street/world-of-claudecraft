@@ -2561,6 +2561,13 @@ const ABILITY_RECIPES: Record<string, IconRecipe> = {
     ],
     ['glow', 'sparkle'],
   ),
+  // Kaelvyr's pass: the frozen heart thrown on. Ossenth's bone bar: a raking claw, a
+  // bone shield, a skull breaking apart. Mavrok's discharge: the heat let go as a meteor.
+  rift_heart_pass: r('frost', 'ice', ['heart', { p: 'snowflake', ...BR }], ['motion']),
+  rift_bone_claw: r('shadow', 'bone', ['claw_slash'], ['motion']),
+  rift_bone_wall: r('shadow', 'bone', ['shield', { p: 'bone', ...BR }], ['glow']),
+  rift_bone_burst: r('shadow', 'bone', [{ p: 'sunburst', ...BIG }, 'skull'], ['sparkle']),
+  rift_heat_discharge: r('fire', 'ember', ['meteor', { p: 'sunburst', ...BR }], ['glow']),
   // Talents 2.0 ground-targeted spells (each aimed AoE gets a distinct recipe;
   // grouped here so the family reads together, order within the map is cosmetic).
   flamestrike: r('fire', 'ember', ['meteor', { p: 'sunburst', ...BIG }], ['glow']),
@@ -4012,6 +4019,11 @@ const AURA_RECIPES: Record<string, IconRecipe> = {
   rift_kit_tether_slow: r('storm', 'sky', ['lightning', { p: 'tendrils', ...BR }], ['arcs']),
   rift_kit_champion: r('fury', 'gold', ['fist', { p: 'sunburst', ...BIG }], ['glow']),
   rift_kit_rift_fury: r('fury', 'ember', ['roar', { p: 'flame', ...BR }], ['glow']),
+  rift_kit_frozen_heart: r('frost', 'ice', ['heart'], ['sparkle']),
+  rift_kit_skeleton: r('shadow', 'bone', ['skull', { p: 'bone', ...BR }], ['drips']),
+  rift_kit_skeleton_divide: r('shadow', 'bone', ['skull', { p: 'eye', ...BR }], ['glow']),
+  rift_kit_bone_wall: r('earth', 'bone', ['shield'], ['glow']),
+  rift_kit_forge_heat: r('fire', 'ember', ['flame', { p: 'heart', ...BR }], ['glow']),
   aura_dot: r('shadow', 'shadowPurple', ['skull'], ['drips']),
   aura_hot: r('nature', 'leafGreen', ['heart'], ['sparkle']),
   aura_slow: r('frost', 'ice', ['boot', { p: 'snowflake', ...TR }]),

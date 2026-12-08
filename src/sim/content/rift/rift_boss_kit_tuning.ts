@@ -1,4 +1,4 @@
-// Ranked-rift boss kits (phase 1): every tunable in ONE table so the numbers
+// Ranked-rift boss kits (phases 1 and 2): every tunable in ONE table so the numbers
 // can move after playtest without touching the mechanic code
 // (src/sim/rift/rift_boss_kit/).
 //
@@ -33,12 +33,17 @@ export const RIFT_KIT_RANK_KEYS = [
 ] as const;
 export type RiftKitRankKey = (typeof RIFT_KIT_RANK_KEYS)[number];
 
-/** The four phase-1 kit bosses (template id -> kit). */
+/** The eight kit bosses (template id -> kit): phase 1 (arcane, storm, tide,
+ *  brute) and phase 2 (frost, venom, necro, ember). */
 export const RIFT_KIT_BOSSES = {
   rift_boss_arcane: 'arcane',
   rift_boss_storm: 'storm',
   rift_boss_tide: 'tide',
   rift_boss_brute: 'brute',
+  rift_boss_frost: 'frost',
+  rift_boss_venom: 'venom',
+  rift_boss_necro: 'necro',
+  rift_boss_ember: 'ember',
 } as const;
 export type RiftKitBoss = (typeof RIFT_KIT_BOSSES)[keyof typeof RIFT_KIT_BOSSES];
 
@@ -177,6 +182,151 @@ export const RIFT_KIT_TUNING = {
     championDurationSec: 20,
     championDamageMult: 1.5,
   },
+
+  // ---- Kaelvyr, the Rimebound (frost) ----
+  heart: {
+    firstSec: 10,
+    everySec: 36,
+    /** The whole heart: it thaws harmlessly once this runs out. */
+    durationSec: 20,
+    /** One carrier may hold it this long before it shatters on the room, so it
+     *  must change hands at least twice before it thaws. Solo, nobody can take
+     *  it, so the limit is the whole duration (it only chills). */
+    holdLimitSec: 8,
+    /** A fresh carrier cannot pass it on for this long (no instant bounce). */
+    passLockSec: 1.5,
+    /** Passing reaches an ally within this many yards. */
+    passRange: 30,
+    /** The chill on the carrier, every `tickSec`: band x (1 + growPerSec x the
+     *  seconds this carrier has held it) x (1 + perPass x passes so far). The
+     *  band is a fifth of Glacial Burst's (18-28) per second. */
+    tickSec: 1,
+    min: 4,
+    max: 6,
+    growPerSec: 0.12,
+    perPass: 0.25,
+    /** Held past the limit: it bursts on everyone (Whiteout's band, raised). */
+    shatter: { min: 40, max: 56 },
+  },
+  frostStrike: {
+    firstSec: 5,
+    everySec: 9,
+    castSec: 1.8,
+    /** Rime Breath: a frontal cone toward his target. */
+    coneRadius: 13,
+    coneArcDeg: 70,
+    /** Rime Nova: a ring round the caster. */
+    novaRadius: 8,
+    /** Whiteout's band: a dodgeable telegraph, never capped. */
+    min: 30,
+    max: 44,
+    /** How long the landed strike lingers for the renderer. */
+    hitSec: 0.6,
+  },
+  echo: {
+    firstSec: 14,
+    everySec: 20,
+    /** The echo stands frozen this long, then repeats his last strike once. */
+    holdSec: 3,
+    shatterSec: 0.8,
+  },
+
+  // ---- Zhyra, the Silkmother (venom) ----
+  ambush: {
+    firstSec: 10,
+    everySec: 32,
+    climbSec: 1.5,
+    /** How high above the floor she hangs while she stalks. */
+    ceilingHeight: 11,
+    stalkSec: 6,
+    /** Her shadow drifts toward its prey this fast (players run at 7). */
+    stalkSpeed: 4.5,
+    /** The shadow stops and flares: the last chance to step out. */
+    lockSec: 1.2,
+    dropSec: 0.8,
+    /** The drop: whoever stands under the shadow (Thunderhead's band, raised:
+     *  a dodgeable hit, never capped)... */
+    radius: 3.5,
+    min: 40,
+    max: 56,
+    /** ...and a small venom splash round it (capped). */
+    splashRadius: 8,
+    splash: { min: 10, max: 14 },
+  },
+  threads: {
+    firstSec: 6,
+    everySec: 26,
+    /** The silk settles (harmless) before it bites. */
+    weaveSec: 1.2,
+    durationSec: 18,
+    /** Threads per weave; the tempo slot (A, S) strings more. */
+    count: 4,
+    tempoCount: 6,
+    /** Each thread is this long, inside this radius of the boss. */
+    minLength: 9,
+    maxLength: 15,
+    fieldRadius: 15,
+    /** A new thread never runs within this of a player (no instant pounce). */
+    clearance: 2.5,
+    /** Touching = standing within this of the thread's line. */
+    width: 0.6,
+    /** The pounce on whoever touched one (Venom Spray's band, raised). */
+    pounceSec: 0.6,
+    min: 22,
+    max: 32,
+  },
+
+  // ---- Ossenth, the Gravecaller (necro) ----
+  skeleton: {
+    firstSec: 12,
+    everySec: 34,
+    durationSec: 12,
+    /** Bonewalkers raised with each curse: the skeleton's Claw is for them. */
+    adds: 2,
+    /** Claw: an add within range loses this share of its max health. */
+    claw: { cooldownSec: 1, range: 6, addMaxHpShare: 0.35 },
+    /** Bone Wall: an ally within range gains a shield of this share of THEIR max health. */
+    wall: { cooldownSec: 8, range: 30, maxHpShare: 0.25, durationSec: 8 },
+    /** Burst: the boss within range loses this share of his max health, and the form ends. */
+    burst: { range: 30, bossMaxHpShare: 0.03 },
+  },
+  divide: {
+    firstSec: 24,
+    everySec: 60,
+    /** Each window lasts this long; then the two halves swap. */
+    windowSec: 20,
+    windows: 2,
+    /** Grave Shades raised for each skeleton window: this many per skeleton,
+     *  plus one. Only skeletons can harm them; they hunt the living. */
+    shadesPerSkeleton: 1,
+    shadesBase: 1,
+    /** A shade still standing at a swap or at the end sinks into the boss and
+     *  heals him this share of his max health. */
+    shadeHealShare: 0.02,
+  },
+
+  // ---- Mavrok, Cinder Overseer (ember) ----
+  heat: {
+    /** The personal heat bar runs 0..max. */
+    max: 100,
+    /** Heat gained per second in combat on his floor; the tempo slot (A, S)
+     *  divides this by tempoCadenceMult like every other cadence. */
+    perSec: 4,
+    /** Damage dealt to Mavrok is multiplied by 1 + heat/max x damageBonus. */
+    damageBonus: 0.15,
+    /** The Extra Action discharge: heat/max x dischargeSec seconds of the
+     *  player's OWN average damage per second against him this fight, as fire.
+     *  Self-scaling on purpose, so its share of a player's output is the same
+     *  for every class and gear level (see the estimate in rules.ts). */
+    dischargeSec: 4,
+    /** The average counts at least this many seconds (no opening spike). */
+    dpsFloorSec: 10,
+    /** Below this much heat the discharge refuses. */
+    minHeat: 20,
+    /** At max heat the player burns: this share of their max health per tick. */
+    burnShare: 0.04,
+    burnTickSec: 1,
+  },
 } as const;
 
 /** Names the kits put on bars, auras, combat log lines and the extra action.
@@ -199,6 +349,26 @@ export const RIFT_KIT_NAMES = {
   duel: "Riftsunder's Challenge",
   champion: "Champion's Fury",
   softEnrage: 'Rift Fury',
+  // phase 2
+  heart: 'Frozen Heart',
+  heartShatter: 'Heart Shatter',
+  heartPass: 'Pass the Heart',
+  rimeBreath: 'Rime Breath',
+  rimeNova: 'Rime Nova',
+  echo: 'Frozen Echo',
+  ambush: 'Ceiling Ambush',
+  ambushSplash: 'Venom Splash',
+  threads: 'Silken Snare',
+  pounce: 'Silk Pounce',
+  skeleton: 'Skeletal Curse',
+  boneClaw: 'Claw',
+  boneWall: 'Bone Wall',
+  boneBurst: 'Burst',
+  divide: 'Grave Divide',
+  divideSkeleton: 'Restless Bones',
+  heat: 'Forge Heat',
+  discharge: 'Heat Discharge',
+  overheat: 'Overheated',
 } as const;
 
 /** Aura ids the kits stamp (stable, never localized). */
@@ -209,4 +379,10 @@ export const RIFT_KIT_AURA = {
   champion: 'rift_kit_champion',
   softEnrage: 'rift_kit_rift_fury',
   duelHold: 'rift_kit_duel_watch',
+  // phase 2
+  frozenHeart: 'rift_kit_frozen_heart',
+  skeleton: 'rift_kit_skeleton',
+  skeletonDivide: 'rift_kit_skeleton_divide',
+  boneWall: 'rift_kit_bone_wall',
+  heat: 'rift_kit_forge_heat',
 } as const;

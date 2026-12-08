@@ -21,6 +21,7 @@ import {
   RIFT_KIT_TUNING,
 } from '../../content/rift/rift_boss_kit_tuning';
 import type { SimContext } from '../../sim_context';
+import { markQuietDuel } from '../../social/duel';
 import { settleTeleportArrival } from '../../teleport_arrival';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
@@ -110,9 +111,9 @@ export function startDuel(
   } as DuelState;
   ctx.duels.set(aId, duel);
   ctx.duels.set(bId, duel);
-  // The opening count (social/duel.ts duelAccept emits the same one).
-  for (const id of [aId, bId])
-    ctx.emit({ type: 'duelCountdown', seconds: D.countdownSec, pid: id });
+  // The kit frame draws the countdown, the fight and the verdict; the social
+  // duel's own banners stay silent so the two never contradict each other.
+  markQuietDuel(duel);
   // Threat: someone outside the ring holds him for the bout.
   const bout = D.countdownSec + D.fightSec + D.resultSec;
   if (outsiders.length > 0) {
@@ -302,8 +303,10 @@ export function duelAbsorbHit(
     const bHitsA = attackerId === e.bId && targetId === e.aId;
     if (!aHitsB && !bHitsA) continue;
     // Every duelist-on-duelist hit is consumed while the bout runs, so health
-    // never moves; it only scores once the fight phase is live.
-    if (e.phase === 'fight') {
+    // never moves; it only scores once the fight phase is live, and only until
+    // one pool is empty (the first to empty the other wins: a hit landing in
+    // the same tick after that cannot turn a win into a draw).
+    if (e.phase === 'fight' && !duelDecided(e.aStamina, e.bStamina)) {
       if (aHitsB) e.bStamina = Math.max(0, e.bStamina - amount);
       else e.aStamina = Math.max(0, e.aStamina - amount);
       state.dirty = true;

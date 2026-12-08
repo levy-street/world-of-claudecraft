@@ -2,10 +2,10 @@
 // the kit bosses (rift/rift_boss_kit/), for playtests and screenshots
 // (ALLOW_DEV_COMMANDS only: reached through handleDevChat's devCommands gate).
 //
-//   /dev riftboss <tholaris|ixavor|krellun|durgan> [C|B|A|S]
+//   /dev riftboss <tholaris|ixavor|krellun|durgan|kaelvyr|zhyra|ossenth|mavrok> [C|B|A|S]
 //
 // The boss may also be named by its template kind (arcane, storm, tide,
-// brute). Rank defaults to B (both mechanics, normal tempo). It searches the
+// brute, frost, venom, necro, ember). Rank defaults to B (both mechanics, normal tempo). It searches the
 // procedural seeds for one whose FINAL floor rolls that boss at the rank's
 // level, enters it, and descends floor by floor (the party comes along, like
 // a normal descent). Everything after that is the real run.
@@ -26,6 +26,14 @@ const NAMES: Record<string, RiftKitBoss> = {
   tide: 'tide',
   durgan: 'brute',
   brute: 'brute',
+  kaelvyr: 'frost',
+  frost: 'frost',
+  zhyra: 'venom',
+  venom: 'venom',
+  ossenth: 'necro',
+  necro: 'necro',
+  mavrok: 'ember',
+  ember: 'ember',
 };
 
 /** The template id behind a kit boss kind. */
@@ -52,7 +60,10 @@ export function handleRiftBossKitDevChat(ctx: SimContext, raw: string, pid: numb
   if (!m) return false;
   const kind = NAMES[m[1].toLowerCase()];
   if (!kind) {
-    ctx.error(pid, '[dev] Usage: /dev riftboss <tholaris|ixavor|krellun|durgan> [C|B|A|S]');
+    ctx.error(
+      pid,
+      '[dev] Usage: /dev riftboss <tholaris|ixavor|krellun|durgan|kaelvyr|zhyra|ossenth|mavrok> [C|B|A|S]',
+    );
     return true;
   }
   const tier = (m[2]?.toUpperCase() ?? 'B') as RiftTier;

@@ -94,6 +94,129 @@ export interface RiftKitDuelView extends EffectBase {
   winnerId: number | null;
 }
 
+/** Kaelvyr: the Frozen Heart on its carrier. `held` counts up on the current
+ *  carrier toward `holdLimit` (the shatter); `power` is the live chill
+ *  multiplier (growth x passes) the renderer scales the glow with. */
+export interface RiftKitHeartView extends EffectBase {
+  kind: 'heart';
+  phase: 'held' | 'shatter' | 'thawed';
+  carrierId: number;
+  passes: number;
+  held: number;
+  holdLimit: number;
+  power: number;
+}
+/** Kaelvyr: the heart flying from one carrier to the next (short arc). */
+export interface RiftKitHeartPassView extends EffectBase {
+  kind: 'heartPass';
+  fromId: number;
+  toId: number;
+}
+/** Kaelvyr (or one of his echoes, `echo`): a telegraphed frost strike.
+ *  'cone' is Rime Breath from (x, z) along `angle` (radians, atan2(dx, dz)
+ *  like Entity.facing) with total width `arc`; 'nova' is Rime Nova round
+ *  (x, z). 'cast' = telegraph, 'hit' = it landed. */
+export interface RiftKitFrostStrikeView extends EffectBase {
+  kind: 'frostStrike';
+  phase: 'cast' | 'hit';
+  shape: 'cone' | 'nova';
+  sourceId: number;
+  x: number;
+  z: number;
+  angle: number;
+  arc: number;
+  radius: number;
+  echo: boolean;
+}
+/** Kaelvyr: a frozen copy of him (entity `echoId`) left where he stood. It
+ *  holds ('frozen'), repeats his last strike once ('repeat'), then shatters. */
+export interface RiftKitEchoView extends EffectBase {
+  kind: 'echo';
+  phase: 'frozen' | 'repeat' | 'shatter';
+  echoId: number;
+  x: number;
+  z: number;
+  facing: number;
+}
+/** Zhyra: the ceiling ambush. She climbs, her SHADOW (x, z) stalks `preyId`
+ *  across the floor, locks, then she drops on it: `radius` is the big hit,
+ *  `splashRadius` the venom splash. */
+export interface RiftKitAmbushView extends EffectBase {
+  kind: 'ambush';
+  phase: 'climb' | 'stalk' | 'lock' | 'drop';
+  bossId: number;
+  preyId: number;
+  x: number;
+  z: number;
+  radius: number;
+  splashRadius: number;
+}
+/** One silk thread: a floor segment; `snapped` once someone touched it. */
+export interface RiftKitThread {
+  ax: number;
+  az: number;
+  bx: number;
+  bz: number;
+  snapped: boolean;
+}
+/** Zhyra: the room's silk threads ('weave' = settling and harmless). */
+export interface RiftKitThreadsView extends EffectBase {
+  kind: 'threads';
+  phase: 'weave' | 'set';
+  width: number;
+  threads: RiftKitThread[];
+}
+/** Zhyra: her pounce from (fromX, fromZ) onto the player who touched a thread. */
+export interface RiftKitPounceView extends EffectBase {
+  kind: 'pounce';
+  bossId: number;
+  targetId: number;
+  fromX: number;
+  fromZ: number;
+  toX: number;
+  toZ: number;
+}
+/** Ossenth: a player in skeleton form. 'curse' = the Skeletal Curse (Claw,
+ *  Bone Wall, Burst), 'divide' = a Grave Divide skeleton (Claw, Bone Wall). */
+export interface RiftKitSkeletonView extends EffectBase {
+  kind: 'skeleton';
+  phase: 'risen' | 'ended';
+  mode: 'curse' | 'divide';
+  targetId: number;
+}
+/** Ossenth: Grave Divide. `skeletonIds` are the bones half this window (they
+ *  can only harm the shades), `livingIds` the half that can only harm him. */
+export interface RiftKitDivideView extends EffectBase {
+  kind: 'divide';
+  phase: 'split' | 'swap';
+  window: number;
+  windows: number;
+  skeletonIds: number[];
+  livingIds: number[];
+  shadeIds: number[];
+}
+/** Ossenth: a skeleton's button landing (Claw on an add, Bone Wall on an
+ *  ally, Burst on the boss), a short flash for the renderer. */
+export interface RiftKitBoneActView extends EffectBase {
+  kind: 'boneAct';
+  action: 'claw' | 'wall' | 'burst';
+  sourceId: number;
+  targetId: number;
+}
+/** Mavrok: every player's personal heat (0..max), in roster order. */
+export interface RiftKitHeatView extends EffectBase {
+  kind: 'heat';
+  max: number;
+  entries: { id: number; heat: number }[];
+}
+/** Mavrok: a player discharging their heat into him (`power` = heat/max). */
+export interface RiftKitDischargeView extends EffectBase {
+  kind: 'discharge';
+  sourceId: number;
+  targetId: number;
+  power: number;
+}
+
 export type RiftKitEffectView =
   | RiftKitMirrorView
   | RiftKitReflectView
@@ -104,7 +227,29 @@ export type RiftKitEffectView =
   | RiftKitTetherView
   | RiftKitUndertowView
   | RiftKitCorruptionView
-  | RiftKitDuelView;
+  | RiftKitDuelView
+  | RiftKitHeartView
+  | RiftKitHeartPassView
+  | RiftKitFrostStrikeView
+  | RiftKitEchoView
+  | RiftKitAmbushView
+  | RiftKitThreadsView
+  | RiftKitPounceView
+  | RiftKitSkeletonView
+  | RiftKitDivideView
+  | RiftKitBoneActView
+  | RiftKitHeatView
+  | RiftKitDischargeView;
+
+/** Per-player heat bookkeeping (Mavrok), server-local. */
+export interface RiftKitHeatBook {
+  heat: number;
+  /** Damage this player has dealt Mavrok this fight (pre-mitigation, the
+   *  discharge excluded) and the seconds it was earned over. */
+  dealt: number;
+  sec: number;
+  burnTimer: number;
+}
 
 /** The live kit fight on the viewer's rift floor. */
 export interface RiftBossKitView {
@@ -141,6 +286,14 @@ export interface RiftBossKitState {
   /** Duel bookkeeping. */
   duelForcedTargetId: number | null;
   duelBossHeld: boolean;
+  /** Kaelvyr: his last strike (the echo repeats it), or null before one. */
+  lastStrike: { shape: 'cone' | 'nova'; angle: number } | null;
+  /** Kaelvyr: seconds to the heart's next chill tick. */
+  heartTick: number;
+  /** Ossenth: the adds and shades the kit raised (despawned at teardown). */
+  raisedIds: number[];
+  /** Mavrok: heat per player id. */
+  heat: Map<number, RiftKitHeatBook>;
   /** Set when the view changed; the tick emits and clears it. */
   dirty: boolean;
   /** Tick of the last emit (stamina updates are throttled). */
