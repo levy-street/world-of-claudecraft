@@ -29,6 +29,8 @@ import {
   riftKitParticleScale,
 } from './rift_boss_kit_fx_core';
 import { RiftKitDuelFx } from './rift_kit_duel_fx';
+import { RiftKitEmberFx } from './rift_kit_ember_fx';
+import { RiftKitFrostFx } from './rift_kit_frost_fx';
 import {
   BoltBatch,
   BurstPool,
@@ -40,8 +42,10 @@ import {
   KitResources,
   RingPool,
 } from './rift_kit_fx_kit';
+import { RiftKitNecroFx } from './rift_kit_necro_fx';
 import { RiftKitStormFx } from './rift_kit_storm_fx';
 import { RiftKitTideFx } from './rift_kit_tide_fx';
+import { RiftKitVenomFx } from './rift_kit_venom_fx';
 import { RiftKitVoidFx } from './rift_kit_void_fx';
 import { buildRiftVoidMeteorStandIn } from './rift_void_meteor_stand_in';
 
@@ -56,6 +60,10 @@ export class RiftBossKitFx {
   private readonly stormFx: RiftKitStormFx;
   private readonly tideFx: RiftKitTideFx;
   private readonly duelFx: RiftKitDuelFx;
+  private readonly frostFx: RiftKitFrostFx;
+  private readonly venomFx: RiftKitVenomFx;
+  private readonly necroFx: RiftKitNecroFx;
+  private readonly emberFx: RiftKitEmberFx;
   private readonly furyShell: Glow;
   private readonly furyRing: Glow;
   private readonly bursts: readonly BurstPool[];
@@ -118,6 +126,10 @@ export class RiftBossKitFx {
     this.stormFx = new RiftKitStormFx(this.root, this.fx);
     this.tideFx = new RiftKitTideFx(this.root, this.fx);
     this.duelFx = new RiftKitDuelFx(this.root, this.fx);
+    this.frostFx = new RiftKitFrostFx(this.root, this.fx);
+    this.venomFx = new RiftKitVenomFx(this.root, this.fx);
+    this.necroFx = new RiftKitNecroFx(this.root, this.fx);
+    this.emberFx = new RiftKitEmberFx(this.root, this.fx);
     this.furyShell = new THREE.Mesh(geo.sphere, res.glow(RIFT_KIT_FURY_COLOR, 0, THREE.BackSide));
     this.furyShell.name = 'rift-kit-fury-aura';
     this.furyRing = new THREE.Mesh(geo.ring, res.glow(RIFT_KIT_FURY_COLOR, 0));
@@ -161,6 +173,10 @@ export class RiftBossKitFx {
       this.stormFx.clear();
       this.tideFx.clear();
       this.duelFx.clear();
+      this.frostFx.clear();
+      this.venomFx.clear();
+      this.necroFx.clear();
+      this.emberFx.clear();
     }
     fx.anchors.beginFrame(step);
     fx.bolts.begin();
@@ -168,10 +184,18 @@ export class RiftBossKitFx {
     this.stormFx.begin();
     this.tideFx.begin();
     this.duelFx.begin();
+    this.frostFx.begin();
+    this.venomFx.begin();
+    this.necroFx.begin();
+    this.emberFx.begin();
     this.voidFx.reset();
     this.stormFx.reset();
     this.tideFx.reset();
     this.duelFx.reset();
+    this.frostFx.reset();
+    this.venomFx.reset();
+    this.necroFx.reset();
+    this.emberFx.reset();
     this.furyShell.visible = this.furyRing.visible = false;
     if (view) {
       const id = view.instanceId;
@@ -207,14 +231,55 @@ export class RiftBossKitFx {
           case 'duel':
             this.duelFx.duel(e, id);
             break;
+          case 'heart':
+            this.frostFx.heart(e, id);
+            break;
+          case 'heartPass':
+            this.frostFx.heartPass(e, id);
+            break;
+          case 'frostStrike':
+            this.frostFx.strike(e, id);
+            break;
+          case 'echo':
+            this.frostFx.echo(e, id);
+            break;
+          case 'ambush':
+            this.venomFx.ambush(e, id);
+            break;
+          case 'threads':
+            this.venomFx.threads(e, id);
+            break;
+          case 'pounce':
+            this.venomFx.pounce(e, id);
+            break;
+          case 'skeleton':
+            this.necroFx.skeleton(e, id);
+            break;
+          case 'divide':
+            this.necroFx.divide(e, id);
+            break;
+          case 'boneAct':
+            this.necroFx.boneAct(e, id);
+            break;
+          case 'heat':
+            this.emberFx.heat(e, id);
+            break;
+          case 'discharge':
+            this.emberFx.discharge(e, id);
+            break;
         }
       }
+      if (view.boss === 'brute') this.duelFx.accent(view.bossId);
       this.fury(view);
     }
-    this.voidFx.end();
+    this.voidFx.end(step);
     this.stormFx.end(step);
     this.tideFx.end(step);
     this.duelFx.end(step);
+    this.frostFx.end(step);
+    this.venomFx.end(step);
+    this.necroFx.end(step);
+    this.emberFx.end(step);
     fx.bolts.end();
     for (const b of this.bursts) b.update(step);
     for (const o of this.oneShots) o.update(step);

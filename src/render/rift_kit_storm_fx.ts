@@ -29,6 +29,7 @@ import {
   riftKitTetherStretch,
 } from './rift_boss_kit_fx_core';
 import { type KitAnchor, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
+import { type RiftKitTetherLook, riftKitTetherLookInto } from './rift_kit_phase2_fx_core';
 
 const P: RiftKitPalette = riftKitPalette('storm');
 const CHARGE_ARCS = 6;
@@ -41,7 +42,14 @@ interface TetherEnds {
   ringB: Glow;
   orbA: Glow;
   orbB: Glow;
+  /** The glow tube round the whole link (an oriented open cylinder). */
+  tube: Glow;
+  /** Two shackle bands per slowed body (ankle + waist), spinning. */
+  shackleA: [Glow, Glow];
+  shackleB: [Glow, Glow];
 }
+
+const UP = new THREE.Vector3(0, 1, 0);
 
 export class RiftKitStormFx {
   private readonly edges = new PhaseEdges();
@@ -58,6 +66,22 @@ export class RiftKitStormFx {
   /** Hops already flashed per chain bolt (bit per hop). */
   private readonly hopFlashed = new Map<number, number>();
   private sparkClock = 0;
+  private readonly look: RiftKitTetherLook = {
+    core: 0,
+    tube: 0,
+    tubeAlpha: 0,
+    branches: 2,
+    branchAmp: 0,
+    whiteHot: 0,
+    burstEvery: 1,
+    shackleSpin: 0,
+  };
+  private readonly hot = new THREE.Color();
+  private readonly white = new THREE.Color(0xffffff);
+  private readonly dir = new THREE.Vector3();
+  /** Per-tether seconds until the next end spark burst. */
+  private readonly burstDue = new Map<number, number>();
+  private dt = 0;
 
   constructor(
     root: THREE.Group,
@@ -87,12 +111,22 @@ export class RiftKitStormFx {
       this.markInner,
       this.jumpRing,
     ];
+    const tubeGeo = res.geo(new THREE.CylinderGeometry(1, 1, 1, 10, 1, true));
     for (let i = 0; i < TETHER_SLOTS; i++) {
       this.tethers.push({
         ringA: glow(geo.ring, P.primary, `rift-kit-tether-ring-a-${i}`, 15),
         ringB: glow(geo.ring, P.primary, `rift-kit-tether-ring-b-${i}`, 15),
         orbA: glow(geo.sphere, P.core, `rift-kit-tether-orb-a-${i}`, 22),
         orbB: glow(geo.sphere, P.core, `rift-kit-tether-orb-b-${i}`, 22),
+        tube: glow(tubeGeo, P.primary, `rift-kit-tether-tube-${i}`, 20),
+        shackleA: [
+          glow(geo.thinRing, P.core, `rift-kit-tether-shackle-a0-${i}`, 21),
+          glow(geo.thinRing, P.core, `rift-kit-tether-shackle-a1-${i}`, 21),
+        ],
+        shackleB: [
+          glow(geo.thinRing, P.core, `rift-kit-tether-shackle-b0-${i}`, 21),
+          glow(geo.thinRing, P.core, `rift-kit-tether-shackle-b1-${i}`, 21),
+        ],
       });
     }
   }
@@ -104,12 +138,18 @@ export class RiftKitStormFx {
 
   reset(): void {
     for (const m of this.castPieces) m.visible = false;
-    for (const t of this.tethers)
+    for (const t of this.tethers) {
       t.ringA.visible = t.ringB.visible = t.orbA.visible = t.orbB.visible = false;
+      t.tube.visible = false;
+      t.shackleA[0].visible = t.shackleA[1].visible = false;
+      t.shackleB[0].visible = t.shackleB[1].visible = false;
+    }
   }
 
   end(dt: number): void {
     this.edges.end();
+    this.dt = dt;
+    if (this.burstDue.size > 8) this.burstDue.clear();
     this.sparkClock += dt;
     if (this.sparkClock > 0.09) this.sparkClock = 0;
     if (this.hopFlashed.size > 8) this.hopFlashed.clear();
@@ -118,6 +158,7 @@ export class RiftKitStormFx {
   clear(): void {
     this.edges.clear();
     this.hopFlashed.clear();
+    this.burstDue.clear();
   }
 
   // ------------------------------------------------------------ chain cast
@@ -304,82 +345,7 @@ export class RiftKitStormFx {
     const ay = a.y + a.height * 0.6;
     const by = b.y + b.height * 0.6;
     if (e.phase === 'linked') {
-      const slot = this.tethers[this.tetherSlot++ % TETHER_SLOTS];
-      const k = riftKitTetherIntensity(e.remaining, e.total);
-      const stretch = riftKitTetherStretch(Math.hypot(b.x - a.x, b.z - a.z), e.breakDistance);
-      const bucket = riftKitJitterBucket(fx.time, riftKitTetherJitterHz(k, fx.calm));
-      // A strained link (nearly far enough) thins and whitens; a slack one is
-      // a fat angry blue rope.
-      const width = (0.06 + 0.07 * k) * (1 - 0.45 * stretch);
-      const color = stretch > 0.85 ? P.core : P.primary;
-      fx.bolts.bolt(
-        a.x,
-        ay,
-        a.z,
-        b.x,
-        by,
-        b.z,
-        e.id * 5,
-        bucket,
-        color,
-        width,
-        0.8 + 0.2 * k,
-        0.35 + 0.55 * k,
-        !fx.low,
-      );
-      fx.bolts.bolt(
-        a.x,
-        ay,
-        a.z,
-        b.x,
-        by,
-        b.z,
-        e.id * 5 + 2,
-        bucket + 1,
-        P.core,
-        width * 0.45,
-        0.7,
-        0.2 + 0.3 * k,
-        false,
-      );
-      if (k > 0.5) {
-        fx.bolts.bolt(
-          a.x,
-          ay,
-          a.z,
-          b.x,
-          by,
-          b.z,
-          e.id * 5 + 4,
-          bucket + 2,
-          P.accent,
-          width * 0.6,
-          (k - 0.5) * 2,
-          0.7 + 0.6 * k,
-          false,
-        );
-      }
-      this.drawEnd(slot.ringA, slot.orbA, a, ay, k);
-      this.drawEnd(slot.ringB, slot.orbB, b, by, k);
-      if (!fx.low && this.sparkClock === 0) {
-        const t = (fx.time * 0.73) % 1;
-        fx.sparks.emit(
-          a.x + (b.x - a.x) * t,
-          ay + (by - ay) * t,
-          a.z + (b.z - a.z) * t,
-          2 + Math.round(4 * k),
-          3,
-          2,
-          P.accent,
-          0.4,
-          0.08,
-          6,
-        );
-      }
-      if (entered) {
-        fx.flashes.spawn(a.x, ay, a.z, 0.2, 1.2, 0.3, P.core, 0.9);
-        fx.flashes.spawn(b.x, by, b.z, 0.2, 1.2, 0.3, P.core, 0.9);
-      }
+      this.tetherLinked(e, a, ay, b, by, entered);
       return;
     }
     const p = riftKitProgress(e.remaining, e.total);
@@ -432,6 +398,160 @@ export class RiftKitStormFx {
     this.overloadEnd(e.id, a, ay, 1, bucket, p, entered);
     this.overloadEnd(e.id, b, by, 2, bucket, p, entered);
     if (entered) fx.shake(0.45);
+  }
+
+  /** The live link: a glow tube, a thick white-hot-shifting trunk, two or
+   *  three branching arcs, end orbs + rings with periodic spark bursts, and
+   *  the slowed state on BOTH bodies (spinning shackle bands, crawling
+   *  sparks; the REQUIRED 'tether-shackle' read). */
+  private tetherLinked(
+    e: RiftKitTetherView,
+    a: KitAnchor,
+    ay: number,
+    b: KitAnchor,
+    by: number,
+    entered: boolean,
+  ): void {
+    const fx = this.fx;
+    const slot = this.tethers[this.tetherSlot++ % TETHER_SLOTS];
+    const k = riftKitTetherIntensity(e.remaining, e.total);
+    const dist = Math.hypot(b.x - a.x, b.z - a.z);
+    const stretch = riftKitTetherStretch(dist, e.breakDistance);
+    const look = riftKitTetherLookInto(this.look, k, stretch, fx.calm);
+    const bucket = riftKitJitterBucket(fx.time, riftKitTetherJitterHz(k, fx.calm));
+    const trunk = this.hot.setHex(P.primary).lerp(this.white, look.whiteHot).getHex();
+    // The glow tube: one oriented cylinder from chest to chest.
+    this.dir.set(b.x - a.x, by - ay, b.z - a.z);
+    const len = this.dir.length();
+    if (len > 0.05) {
+      const tube = slot.tube;
+      tube.visible = true;
+      tube.position.set((a.x + b.x) / 2, (ay + by) / 2, (a.z + b.z) / 2);
+      tube.quaternion.setFromUnitVectors(UP, this.dir.multiplyScalar(1 / len));
+      const flick = fx.calm ? 1 : 0.85 + 0.15 * Math.sin(fx.time * 31);
+      tube.scale.set(look.tube * flick, len, look.tube * flick);
+      tube.material.color.setHex(trunk);
+      tube.material.opacity = look.tubeAlpha * flick;
+    }
+    // The trunk: a fat hot bolt plus a white filament down its middle.
+    fx.bolts.bolt(
+      a.x,
+      ay,
+      a.z,
+      b.x,
+      by,
+      b.z,
+      e.id * 7,
+      bucket,
+      trunk,
+      look.core,
+      1,
+      0.22 + 0.25 * k,
+      !fx.low,
+    );
+    fx.bolts.bolt(
+      a.x,
+      ay,
+      a.z,
+      b.x,
+      by,
+      b.z,
+      e.id * 7 + 1,
+      bucket,
+      0xffffff,
+      look.core * 0.4,
+      0.95,
+      0.12,
+      false,
+    );
+    // Branching arcs: wilder, thinner, each on its own seed, their own colour.
+    for (let i = 0; i < look.branches; i++) {
+      fx.bolts.bolt(
+        a.x,
+        ay + 0.1 * (i - 1),
+        a.z,
+        b.x,
+        by + 0.1 * (i - 1),
+        b.z,
+        e.id * 7 + 2 + i,
+        bucket + i + 1,
+        i === 2 ? P.accent : P.core,
+        look.core * (0.42 - 0.08 * i),
+        0.55 + 0.35 * k,
+        look.branchAmp * (1 + 0.35 * i),
+        !fx.low && i === 0,
+      );
+    }
+    this.drawEnd(slot.ringA, slot.orbA, a, ay, k);
+    this.drawEnd(slot.ringB, slot.orbB, b, by, k);
+    this.drawShackles(slot.shackleA, a, look.shackleSpin, k, 0);
+    this.drawShackles(slot.shackleB, b, look.shackleSpin, k, 1.3);
+    // End spark bursts on a clock that quickens as it heats.
+    const key = e.id;
+    const due = (this.burstDue.get(key) ?? 0) - this.dt;
+    if (due <= 0 || entered) {
+      this.burstDue.set(key, look.burstEvery);
+      const n = kitCount(fx, 6 + Math.round(10 * k));
+      fx.sparks.emit(a.x, ay, a.z, n, 4 + 4 * k, 2, P.core, 0.45, 0.1, 6, 0.25);
+      fx.sparks.emit(b.x, by, b.z, n, 4 + 4 * k, 2, P.core, 0.45, 0.1, 6, 0.25);
+      fx.flashes.spawn(a.x, ay, a.z, 0.15, 0.9 + 0.8 * k, 0.2, trunk, 0.8);
+      fx.flashes.spawn(b.x, by, b.z, 0.15, 0.9 + 0.8 * k, 0.2, trunk, 0.8);
+    } else {
+      this.burstDue.set(key, due);
+    }
+    // Crawling sparks along both slowed bodies and the link (garnish).
+    if (!fx.low && this.sparkClock === 0) {
+      const t = (fx.time * 0.73) % 1;
+      fx.sparks.emit(
+        a.x + (b.x - a.x) * t,
+        ay + (by - ay) * t,
+        a.z + (b.z - a.z) * t,
+        2 + Math.round(4 * k),
+        3,
+        2,
+        P.accent,
+        0.4,
+        0.08,
+        6,
+      );
+      for (let k2 = 0; k2 < 2; k2++) {
+        const end = k2 === 0 ? a : b;
+        const h = end.y + end.height * (0.15 + 0.6 * ((fx.time * 1.7) % 1));
+        fx.sparks.emit(end.x, h, end.z, 2, 1.2, 0.6, P.core, 0.3, 0.07, 0, 0.45);
+      }
+    }
+    if (entered) {
+      fx.flashes.spawn(a.x, ay, a.z, 0.3, 1.8, 0.35, P.core, 1);
+      fx.flashes.spawn(b.x, by, b.z, 0.3, 1.8, 0.35, P.core, 1);
+      fx.rings.spawn(a.x, a.y + 0.12, a.z, 0.3, 1.8, 0.4, P.primary, 0.9);
+      fx.rings.spawn(b.x, b.y + 0.12, b.z, 0.3, 1.8, 0.4, P.primary, 0.9);
+    }
+  }
+
+  /** The slowed read: two tilted electric bands spinning round the body. */
+  private drawShackles(
+    bands: [Glow, Glow],
+    at: KitAnchor,
+    spin: number,
+    k: number,
+    phase: number,
+  ): void {
+    const fx = this.fx;
+    const pulse = fx.calm ? 1 : 0.8 + 0.2 * Math.sin(fx.time * (8 + 12 * k) + phase);
+    for (let i = 0; i < 2; i++) {
+      const band = bands[i];
+      band.visible = true;
+      const h = at.y + at.height * (i === 0 ? 0.12 : 0.5);
+      band.position.set(at.x, h, at.z);
+      const r = (i === 0 ? 0.55 : 0.62) + 0.06 * k;
+      band.scale.set(r, 1, r);
+      band.rotation.set(
+        0.28 * (i === 0 ? 1 : -1),
+        fx.time * spin * (i === 0 ? 1 : -1) + phase,
+        0.12,
+      );
+      band.material.opacity = (0.75 + 0.25 * k) * pulse;
+    }
   }
 
   private overloadEnd(

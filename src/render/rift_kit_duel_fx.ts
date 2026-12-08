@@ -64,6 +64,11 @@ export class RiftKitDuelFx {
   private ringY = 0;
   private readonly postY = new Float32Array(POSTS);
   private emberClock = 0;
+  // Durgan's ranked-room readability accent ('brute-accent'): the Warcamp's
+  // dark fog swallowed his brown hide, so a warm rim shell and a gold ground
+  // ring trace him whenever his kit is live. Additive glow only, no light.
+  private readonly accentShell: Glow;
+  private readonly accentRing: Glow;
 
   constructor(
     root: THREE.Group,
@@ -159,7 +164,18 @@ export class RiftKitDuelFx {
       root.add(back, fill);
       this.bars.push({ back, fill, fillMat });
     }
-    void geo;
+    this.accentShell = new THREE.Mesh(geo.sphere, res.glow(P.core, 0, THREE.BackSide));
+    this.accentRing = new THREE.Mesh(geo.ring, res.glow(P.primary, 0));
+    for (const [m, name, step] of [
+      [this.accentShell, 'rift-kit-brute-accent', 19],
+      [this.accentRing, 'rift-kit-brute-accent-ring', 12],
+    ] as const) {
+      m.name = name;
+      m.visible = false;
+      m.frustumCulled = false;
+      m.renderOrder = floorVfxRenderOrder('encounter', step);
+      root.add(m);
+    }
   }
 
   private add(mesh: Glow, name: string, step: number): Glow {
@@ -176,6 +192,7 @@ export class RiftKitDuelFx {
 
   reset(): void {
     this.group.visible = false;
+    this.accentShell.visible = this.accentRing.visible = false;
     for (const b of this.bars) b.back.visible = b.fill.visible = false;
   }
 
@@ -188,6 +205,24 @@ export class RiftKitDuelFx {
   clear(): void {
     this.edges.clear();
     this.ringKey = -1;
+  }
+
+  /** Durgan's readability rim in a ranked rift (the vault never runs a kit
+   *  view, so it is unchanged there). */
+  accent(bossId: number): void {
+    const fx = this.fx;
+    const boss = fx.anchors.get(bossId);
+    if (!boss?.live) return;
+    const breathe = fx.calm ? 1 : 0.88 + 0.12 * Math.sin(fx.time * 1.6);
+    const r = boss.height * 0.42;
+    this.accentShell.visible = this.accentRing.visible = true;
+    this.accentShell.position.set(boss.x, boss.y + boss.height * 0.5, boss.z);
+    this.accentShell.scale.set(r, boss.height * 0.56, r);
+    this.accentShell.material.opacity = 0.16 * breathe;
+    this.accentRing.position.set(boss.x, boss.y + 0.1, boss.z);
+    const rr = r * 1.25;
+    this.accentRing.scale.set(rr, 1, rr);
+    this.accentRing.material.opacity = 0.42 * breathe;
   }
 
   duel(e: RiftKitDuelView, instanceId: number): void {

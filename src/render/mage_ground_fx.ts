@@ -53,6 +53,7 @@ import {
   createRiftKitShardRowPool,
   isRiftVoidShard,
   RIFT_VOID_SHARD_CAST_ID,
+  RIFT_VOID_SHARD_DROP_HEIGHT,
   RIFT_VOID_SHARD_SCHOOL,
   riftKitShardWarningsInto,
 } from './rift_boss_kit_fx_core';
@@ -298,6 +299,9 @@ interface MeteorFx {
   telegraphKindSuffix: string;
   /** Pool-kind suffix of the falling body's glow materials (`''` fire, `:void`). */
   bodyKindSuffix: string;
+  /** Yards above the impact point the body appears (the void shard drops from
+   *  inside the camera frame; the raid meteor from the sky). */
+  dropHeight: number;
 }
 
 /** One authoritative warning-row source plus the cue identity its rows carry
@@ -578,7 +582,8 @@ export class MageGroundFx {
     root.add(trail);
 
     const gy = this.groundY(opts.x, opts.z);
-    const startY = gy + METEOR_DROP_HEIGHT + METEOR_RADIUS;
+    const startY =
+      gy + (voidShard ? RIFT_VOID_SHARD_DROP_HEIGHT : METEOR_DROP_HEIGHT) + METEOR_RADIUS;
     body.position.set(opts.x, startY, opts.z);
     trail.position.copy(body.position);
 
@@ -675,6 +680,7 @@ export class MageGroundFx {
       graveShardsFullyRisen: false,
       telegraphKindSuffix,
       bodyKindSuffix,
+      dropHeight: voidShard ? RIFT_VOID_SHARD_DROP_HEIGHT : METEOR_DROP_HEIGHT,
     });
   }
 
@@ -1958,7 +1964,7 @@ export class MageGroundFx {
         m.trail.visible = falling;
         // Ease-in fall: slow release, violent finish, like a real drop.
         const eased = fallT * fallT;
-        const meteorY = m.groundY + METEOR_DROP_HEIGHT * (1 - eased) + METEOR_RADIUS;
+        const meteorY = m.groundY + m.dropHeight * (1 - eased) + METEOR_RADIUS;
         m.body.position.y = meteorY;
         m.trail.position.y = meteorY;
         m.body.rotation.y += 2.6 * dt;

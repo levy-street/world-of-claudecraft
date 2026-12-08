@@ -30,12 +30,281 @@ function fakeWorld(): IWorld {
   put(13, 0, 7, 2.2);
   put(2, 5, 5);
   put(3, -4, 6);
+  put(4, 3, -5);
+  put(5, -6, -3);
+  put(20, 9, 9, 1.4);
+  put(21, -9, 9, 1.4);
   return { entities } as unknown as IWorld;
 }
 
-function view(effects: RiftKitEffectView[], furyStacks = 0): RiftBossKitView {
-  return { instanceId: 1, bossId: 10, boss: 'arcane', rank: 'S', furyStacks, effects };
+function view(
+  effects: RiftKitEffectView[],
+  furyStacks = 0,
+  boss: RiftBossKitView['boss'] = 'arcane',
+): RiftBossKitView {
+  return { instanceId: 1, bossId: 10, boss, rank: 'S', furyStacks, effects };
 }
+
+/** Phase 2 (Kaelvyr, Zhyra, Ossenth, Mavrok): one frame per kind and phase,
+ *  appended after the phase-1 frames so their SCRIPT indices stay put. */
+const PHASE2: Record<string, RiftKitEffectView[]> = {
+  heartHeld: [
+    {
+      id: 30,
+      kind: 'heart',
+      phase: 'held',
+      carrierId: 2,
+      passes: 1,
+      held: 6,
+      holdLimit: 8,
+      power: 2,
+      remaining: 14,
+      total: 20,
+    },
+  ],
+  heartShatter: [
+    {
+      id: 30,
+      kind: 'heart',
+      phase: 'shatter',
+      carrierId: 2,
+      passes: 1,
+      held: 8,
+      holdLimit: 8,
+      power: 2,
+      remaining: 0.5,
+      total: 1,
+    },
+  ],
+  heartThawed: [
+    {
+      id: 31,
+      kind: 'heart',
+      phase: 'thawed',
+      carrierId: 3,
+      passes: 4,
+      held: 1,
+      holdLimit: 8,
+      power: 1,
+      remaining: 0.5,
+      total: 1,
+    },
+  ],
+  heartPass: [{ id: 32, kind: 'heartPass', fromId: 2, toId: 3, remaining: 0.2, total: 0.4 }],
+  coneCast: [
+    {
+      id: 33,
+      kind: 'frostStrike',
+      phase: 'cast',
+      shape: 'cone',
+      sourceId: 10,
+      x: 0,
+      z: 0,
+      angle: 0.6,
+      arc: (70 * Math.PI) / 180,
+      radius: 13,
+      echo: false,
+      remaining: 1,
+      total: 1.8,
+    },
+  ],
+  coneHit: [
+    {
+      id: 33,
+      kind: 'frostStrike',
+      phase: 'hit',
+      shape: 'cone',
+      sourceId: 10,
+      x: 0,
+      z: 0,
+      angle: 0.6,
+      arc: (70 * Math.PI) / 180,
+      radius: 13,
+      echo: false,
+      remaining: 0.3,
+      total: 0.6,
+    },
+  ],
+  novaCast: [
+    {
+      id: 34,
+      kind: 'frostStrike',
+      phase: 'cast',
+      shape: 'nova',
+      sourceId: 11,
+      x: 7,
+      z: 0,
+      angle: 0,
+      arc: 0,
+      radius: 8,
+      echo: true,
+      remaining: 1,
+      total: 1.8,
+    },
+  ],
+  novaHit: [
+    {
+      id: 34,
+      kind: 'frostStrike',
+      phase: 'hit',
+      shape: 'nova',
+      sourceId: 11,
+      x: 7,
+      z: 0,
+      angle: 0,
+      arc: 0,
+      radius: 8,
+      echo: true,
+      remaining: 0.3,
+      total: 0.6,
+    },
+  ],
+  ...Object.fromEntries(
+    (['frozen', 'repeat', 'shatter'] as const).map((phase) => [
+      `echo-${phase}`,
+      [
+        {
+          id: 35,
+          kind: 'echo',
+          phase,
+          echoId: 11,
+          x: 7,
+          z: 0,
+          facing: 1,
+          remaining: 0.5,
+          total: 3,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['climb', 'stalk', 'lock', 'drop'] as const).map((phase) => [
+      `ambush-${phase}`,
+      [
+        {
+          id: 36,
+          kind: 'ambush',
+          phase,
+          bossId: 10,
+          preyId: 2,
+          x: 4,
+          z: 4,
+          radius: 3.5,
+          splashRadius: 8,
+          remaining: 0.4,
+          total: 1.2,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['weave', 'set'] as const).map((phase) => [
+      `threads-${phase}`,
+      [
+        {
+          id: 37,
+          kind: 'threads',
+          phase,
+          width: 0.6,
+          threads: [
+            { ax: -8, az: -2, bx: 8, bz: -2, snapped: false },
+            { ax: -4, az: 6, bx: 6, bz: -6, snapped: phase === 'set' },
+          ],
+          remaining: 0.6,
+          total: 1.2,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  pounce: [
+    {
+      id: 38,
+      kind: 'pounce',
+      bossId: 10,
+      targetId: 3,
+      fromX: 0,
+      fromZ: 0,
+      toX: -4,
+      toZ: 6,
+      remaining: 0.3,
+      total: 0.6,
+    },
+  ],
+  skeletonRisen: [
+    {
+      id: 39,
+      kind: 'skeleton',
+      phase: 'risen',
+      mode: 'curse',
+      targetId: 2,
+      remaining: 8,
+      total: 12,
+    },
+  ],
+  skeletonEnded: [
+    {
+      id: 39,
+      kind: 'skeleton',
+      phase: 'ended',
+      mode: 'curse',
+      targetId: 2,
+      remaining: 0.5,
+      total: 1,
+    },
+  ],
+  ...Object.fromEntries(
+    (['split', 'swap'] as const).map((phase) => [
+      `divide-${phase}`,
+      [
+        {
+          id: 40,
+          kind: 'divide',
+          phase,
+          window: phase === 'swap' ? 2 : 1,
+          windows: 3,
+          skeletonIds: [2, 4],
+          livingIds: [3, 5],
+          shadeIds: [20, 21],
+          remaining: 0.5,
+          total: phase === 'swap' ? 1 : 20,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['claw', 'wall', 'burst'] as const).map((action, i) => [
+      `bone-${action}`,
+      [
+        {
+          id: 41 + i,
+          kind: 'boneAct',
+          action,
+          sourceId: 2,
+          targetId: action === 'wall' ? 3 : action === 'claw' ? 20 : 10,
+          remaining: 0.3,
+          total: 0.5,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  heat: [
+    {
+      id: 44,
+      kind: 'heat',
+      max: 100,
+      entries: [
+        { id: 2, heat: 100 },
+        { id: 3, heat: 60 },
+        { id: 4, heat: 0 },
+      ],
+      remaining: 1,
+      total: 1,
+    },
+  ],
+  discharge: [
+    { id: 45, kind: 'discharge', sourceId: 2, targetId: 10, power: 1, remaining: 0.3, total: 0.5 },
+  ],
+};
 
 const SCRIPT: RiftKitEffectView[][] = [
   [
@@ -202,6 +471,7 @@ const SCRIPT: RiftKitEffectView[][] = [
       total: 3,
     },
   ]),
+  ...Object.values(PHASE2),
 ];
 
 function census(scene: THREE.Scene): {
@@ -304,6 +574,7 @@ describe('RiftBossKitFx', () => {
 interface LayerProbe {
   effects: RiftKitEffectView[];
   fury?: number;
+  boss?: RiftBossKitView['boss'];
   names: string[];
 }
 const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
@@ -319,6 +590,7 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
     names: ['rift-kit-reflect-frame', 'rift-kit-reflect-glass', 'rift-kit-reflect-ring'],
   },
   'reflect-bolt': { effects: SCRIPT[5], names: ['rift-kit-bolt-core'] },
+  'shard-fall': { effects: SCRIPT[6], names: ['rift-kit-shard-fall', 'rift-kit-shard-beam'] },
   'shard-impact': { effects: SCRIPT[7], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
   'chain-charge': {
     effects: SCRIPT[8],
@@ -333,6 +605,10 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
   'tether-ends': {
     effects: SCRIPT[10],
     names: ['rift-kit-tether-ring-a', 'rift-kit-tether-ring-b'],
+  },
+  'tether-shackle': {
+    effects: SCRIPT[10],
+    names: ['rift-kit-tether-shackle-a0', 'rift-kit-tether-shackle-b0', 'rift-kit-tether-tube'],
   },
   'undertow-danger': {
     effects: SCRIPT[13],
@@ -361,6 +637,86 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
   'duel-bars': { effects: SCRIPT[21], names: ['rift-kit-duel-bar-back', 'rift-kit-duel-bar-fill'] },
   'duel-result': { effects: SCRIPT[22], names: ['rift-kit-column', 'rift-kit-flash'] },
   'fury-aura': { effects: [], fury: 12, names: ['rift-kit-fury-aura', 'rift-kit-fury-ring'] },
+  'brute-accent': {
+    effects: [],
+    boss: 'brute',
+    names: ['rift-kit-brute-accent', 'rift-kit-brute-accent-ring'],
+  },
+  'heart-crystal': {
+    effects: PHASE2.heartHeld,
+    names: ['rift-kit-heart-crystal', 'rift-kit-heart-halo'],
+  },
+  'heart-ring': {
+    effects: PHASE2.heartHeld,
+    names: ['rift-kit-heart-ring', 'rift-kit-heart-countdown'],
+  },
+  'heart-pass': { effects: PHASE2.heartPass, names: ['rift-kit-heart-pass', 'rift-kit-bolt-core'] },
+  'heart-burst': {
+    effects: PHASE2.heartShatter,
+    names: ['rift-kit-shock-ring', 'rift-kit-flash', 'rift-kit-column'],
+  },
+  'frost-telegraph': {
+    effects: [...PHASE2.coneCast, ...PHASE2.novaCast],
+    names: [
+      'rift-kit-frost-cone-fill',
+      'rift-kit-frost-cone-sweep',
+      'rift-kit-frost-cone-rim',
+      'rift-kit-frost-nova-fill',
+      'rift-kit-frost-nova-sweep',
+      'rift-kit-frost-nova-rim',
+    ],
+  },
+  'frost-blast': {
+    effects: [...PHASE2.coneHit, ...PHASE2.novaHit],
+    names: ['rift-kit-frost-cone-fill', 'rift-kit-frost-nova-fill', 'rift-kit-flash'],
+  },
+  'echo-shell': {
+    effects: PHASE2['echo-frozen'],
+    names: ['rift-kit-echo-shell', 'rift-kit-echo-glaze'],
+  },
+  'echo-sigil': {
+    effects: PHASE2['echo-repeat'],
+    names: ['rift-kit-echo-sigil', 'rift-kit-echo-sigil-rune'],
+  },
+  'echo-shatter': {
+    effects: PHASE2['echo-shatter'],
+    names: ['rift-kit-shock-ring', 'rift-kit-flash'],
+  },
+  'ambush-shadow': {
+    effects: PHASE2['ambush-stalk'],
+    names: ['rift-kit-ambush-shadow', 'rift-kit-ambush-rim', 'rift-kit-ambush-splash-reach'],
+  },
+  'ambush-lock': { effects: PHASE2['ambush-lock'], names: ['rift-kit-ambush-lock'] },
+  'ambush-impact': {
+    effects: PHASE2['ambush-drop'],
+    names: ['rift-kit-shock-ring', 'rift-kit-flash', 'rift-kit-ambush-shadow-umbra'],
+  },
+  'thread-silk': {
+    effects: PHASE2['threads-set'],
+    names: ['rift-kit-thread-core', 'rift-kit-thread-glow', 'rift-kit-thread-anchor'],
+  },
+  'pounce-strand': { effects: PHASE2.pounce, names: ['rift-kit-bolt-core', 'rift-kit-flash'] },
+  'skeleton-aura': {
+    effects: PHASE2.skeletonRisen,
+    names: ['rift-kit-skeleton-aura', 'rift-kit-skeleton-sigil'],
+  },
+  'skeleton-end': {
+    effects: PHASE2.skeletonEnded,
+    names: ['rift-kit-flash', 'rift-kit-shock-ring'],
+  },
+  'divide-marker': {
+    effects: PHASE2['divide-split'],
+    names: ['rift-kit-divide-marker', 'rift-kit-divide-ring'],
+  },
+  'divide-shade': { effects: PHASE2['divide-split'], names: ['rift-kit-divide-shade'] },
+  'divide-swap': {
+    effects: PHASE2['divide-swap'],
+    names: ['rift-kit-flash', 'rift-kit-shock-ring'],
+  },
+  'bone-act': { effects: PHASE2['bone-burst'], names: ['rift-kit-flash', 'rift-kit-shock-ring'] },
+  'heat-aura': { effects: PHASE2.heat, names: ['rift-kit-heat-aura', 'rift-kit-heat-core'] },
+  'heat-burn': { effects: PHASE2.heat, names: ['rift-kit-heat-burn'] },
+  'discharge-lance': { effects: PHASE2.discharge, names: ['rift-kit-bolt-core', 'rift-kit-flash'] },
 };
 
 describe('RiftBossKitFx: every required layer draws on the LOW preset', () => {
@@ -379,7 +735,7 @@ describe('RiftBossKitFx: every required layer draws on the LOW preset', () => {
         () => {},
         'low',
       );
-      fx.sync(view(probe.effects, probe.fury ?? 0));
+      fx.sync(view(probe.effects, probe.fury ?? 0, probe.boss));
       fx.update(1 / 60);
       const visible = new Set<string>();
       scene.traverseVisible((o) => visible.add(o.name));

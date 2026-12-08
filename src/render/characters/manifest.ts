@@ -8573,6 +8573,9 @@ const MOB_KEYS: Record<string, string> = {
   rift_stormscale: 'mob_hoard_stormscale_drake',
   rift_boneclad: 'mob_hoard_boneclad_warrior',
   rift_marrow_golem: 'skel_golem',
+  // Ossenth's Grave Divide shades (ranked rift necro kit): the Veiled Hollow's
+  // spirit rig, a soul the bones half must cut down.
+  rift_grave_shade: 'mob_ghost',
 };
 
 const FAMILY_KEYS: Record<string, string> = {

@@ -40,6 +40,14 @@ export const RIFT_KIT_PALETTES: Readonly<Record<RiftKitBoss, RiftKitPalette>> = 
   tide: { primary: 0x22d3c5, core: 0xd8fffb, deep: 0x062a4a, accent: 0x8ff7ff },
   // Durgan: earth, gold and blood.
   brute: { primary: 0xffa531, core: 0xfff0c8, deep: 0x3a1c0c, accent: 0xff3b1f },
+  // Kaelvyr: glacial ice.
+  frost: { primary: 0x6fd8ff, core: 0xeefcff, deep: 0x0b2a48, accent: 0xa8f0ff },
+  // Zhyra: venom and silk.
+  venom: { primary: 0x8cff3a, core: 0xf2ffd8, deep: 0x0e1f06, accent: 0xd5ff6a },
+  // Ossenth: necrotic soul-fire and bone.
+  necro: { primary: 0x4dff9a, core: 0xe6fff0, deep: 0x06140c, accent: 0xd8e6c8 },
+  // Mavrok: forge fire.
+  ember: { primary: 0xff6a1a, core: 0xfff1c2, deep: 0x2a0a02, accent: 0xffb02e },
 };
 
 /** The holy cleanse colour (Purify), shared by the column and the burst. */
@@ -70,6 +78,7 @@ export type RiftKitLayer =
   | 'reflect-dome'
   | 'reflect-sparkle'
   | 'reflect-bolt'
+  | 'shard-fall'
   | 'shard-impact'
   | 'shard-debris'
   // Ixavor
@@ -79,6 +88,7 @@ export type RiftKitLayer =
   | 'chain-sparks'
   | 'tether-beam'
   | 'tether-ends'
+  | 'tether-shackle'
   | 'tether-sparks'
   // Krellun
   | 'undertow-danger'
@@ -96,6 +106,45 @@ export type RiftKitLayer =
   | 'duel-bars'
   | 'duel-embers'
   | 'duel-result'
+  // Durgan's ranked-room readability accent
+  | 'brute-accent'
+  // Kaelvyr
+  | 'heart-crystal'
+  | 'heart-ring'
+  | 'heart-mist'
+  | 'heart-pass'
+  | 'heart-burst'
+  | 'frost-telegraph'
+  | 'frost-blast'
+  | 'frost-debris'
+  | 'echo-shell'
+  | 'echo-sigil'
+  | 'echo-mist'
+  | 'echo-shatter'
+  // Zhyra
+  | 'ambush-shadow'
+  | 'ambush-silk'
+  | 'ambush-lock'
+  | 'ambush-impact'
+  | 'thread-silk'
+  | 'thread-shimmer'
+  | 'thread-snap'
+  | 'pounce-strand'
+  | 'pounce-impact'
+  // Ossenth
+  | 'skeleton-aura'
+  | 'skeleton-embers'
+  | 'skeleton-end'
+  | 'divide-marker'
+  | 'divide-shade'
+  | 'divide-swap'
+  | 'bone-act'
+  // Mavrok
+  | 'heat-aura'
+  | 'heat-burn'
+  | 'heat-embers'
+  | 'discharge-lance'
+  | 'discharge-blast'
   // S rank
   | 'fury-aura';
 
@@ -108,12 +157,14 @@ export const RIFT_KIT_REQUIRED_LAYERS: readonly RiftKitLayer[] = [
   'mirror-glass',
   'reflect-dome',
   'reflect-bolt',
+  'shard-fall',
   'shard-impact',
   'chain-charge',
   'chain-target-mark',
   'chain-bolt',
   'tether-beam',
   'tether-ends',
+  'tether-shackle',
   'undertow-danger',
   'undertow-vortex',
   'undertow-flow',
@@ -124,6 +175,30 @@ export const RIFT_KIT_REQUIRED_LAYERS: readonly RiftKitLayer[] = [
   'duel-ring',
   'duel-bars',
   'duel-result',
+  'brute-accent',
+  'heart-crystal',
+  'heart-ring',
+  'heart-pass',
+  'heart-burst',
+  'frost-telegraph',
+  'frost-blast',
+  'echo-shell',
+  'echo-sigil',
+  'echo-shatter',
+  'ambush-shadow',
+  'ambush-lock',
+  'ambush-impact',
+  'thread-silk',
+  'pounce-strand',
+  'skeleton-aura',
+  'skeleton-end',
+  'divide-marker',
+  'divide-shade',
+  'divide-swap',
+  'bone-act',
+  'heat-aura',
+  'heat-burn',
+  'discharge-lance',
   'fury-aura',
 ];
 
@@ -177,8 +252,53 @@ export function riftKitEffectLayers(effect: RiftKitEffectView): readonly RiftKit
       return CORRUPTION_END;
     case 'duel':
       return effect.phase === 'result' ? DUEL_RESULT : DUEL_LIVE;
+    case 'heart':
+      return effect.phase === 'held' ? HEART_HELD : HEART_END;
+    case 'heartPass':
+      return HEART_PASS;
+    case 'frostStrike':
+      return effect.phase === 'cast' ? FROST_CAST : FROST_HIT;
+    case 'echo':
+      return effect.phase === 'shatter' ? ECHO_SHATTER : ECHO_STANDING;
+    case 'ambush':
+      if (effect.phase === 'drop') return AMBUSH_DROP;
+      return effect.phase === 'lock' ? AMBUSH_LOCK : AMBUSH_STALK;
+    case 'threads':
+      return THREADS;
+    case 'pounce':
+      return POUNCE;
+    case 'skeleton':
+      return effect.phase === 'risen' ? SKELETON_RISEN : SKELETON_END;
+    case 'divide':
+      return effect.phase === 'swap' ? DIVIDE_SWAP : DIVIDE_SPLIT;
+    case 'boneAct':
+      return BONE_ACT;
+    case 'heat':
+      return HEAT;
+    case 'discharge':
+      return DISCHARGE;
   }
 }
+
+const HEART_HELD: readonly RiftKitLayer[] = ['heart-crystal', 'heart-ring', 'heart-mist'];
+const HEART_END: readonly RiftKitLayer[] = ['heart-burst'];
+const HEART_PASS: readonly RiftKitLayer[] = ['heart-pass'];
+const FROST_CAST: readonly RiftKitLayer[] = ['frost-telegraph'];
+const FROST_HIT: readonly RiftKitLayer[] = ['frost-blast', 'frost-debris'];
+const ECHO_STANDING: readonly RiftKitLayer[] = ['echo-shell', 'echo-sigil', 'echo-mist'];
+const ECHO_SHATTER: readonly RiftKitLayer[] = ['echo-shatter', 'frost-debris'];
+const AMBUSH_STALK: readonly RiftKitLayer[] = ['ambush-shadow', 'ambush-silk'];
+const AMBUSH_LOCK: readonly RiftKitLayer[] = ['ambush-shadow', 'ambush-lock', 'ambush-silk'];
+const AMBUSH_DROP: readonly RiftKitLayer[] = ['ambush-impact'];
+const THREADS: readonly RiftKitLayer[] = ['thread-silk', 'thread-shimmer', 'thread-snap'];
+const POUNCE: readonly RiftKitLayer[] = ['pounce-strand', 'pounce-impact'];
+const SKELETON_RISEN: readonly RiftKitLayer[] = ['skeleton-aura', 'skeleton-embers'];
+const SKELETON_END: readonly RiftKitLayer[] = ['skeleton-end'];
+const DIVIDE_SPLIT: readonly RiftKitLayer[] = ['divide-marker', 'divide-shade'];
+const DIVIDE_SWAP: readonly RiftKitLayer[] = ['divide-marker', 'divide-shade', 'divide-swap'];
+const BONE_ACT: readonly RiftKitLayer[] = ['bone-act'];
+const HEAT: readonly RiftKitLayer[] = ['heat-aura', 'heat-burn', 'heat-embers'];
+const DISCHARGE: readonly RiftKitLayer[] = ['discharge-lance', 'discharge-blast'];
 
 const MIRROR_GATHER: readonly RiftKitLayer[] = ['mirror-split'];
 const MIRROR_ACTIVE: readonly RiftKitLayer[] = ['mirror-tell'];
@@ -188,11 +308,16 @@ const REFLECT: readonly RiftKitLayer[] = ['reflect-dome', 'reflect-sparkle'];
 const REFLECT_HIT: readonly RiftKitLayer[] = ['reflect-bolt'];
 // The falling read itself is the reused raid meteor (MageGroundFx's void
 // flavour, fed by riftKitShardWarningsInto); the kit adds the impact.
-const SHARD_FALLING: readonly RiftKitLayer[] = ['shard-impact'];
+const SHARD_FALLING: readonly RiftKitLayer[] = ['shard-fall', 'shard-impact'];
 const SHARD_IMPACT: readonly RiftKitLayer[] = ['shard-impact', 'shard-debris'];
 const CHAIN_CAST: readonly RiftKitLayer[] = ['chain-charge', 'chain-target-mark'];
 const CHAIN_BOLT: readonly RiftKitLayer[] = ['chain-bolt', 'chain-sparks'];
-const TETHER_LINKED: readonly RiftKitLayer[] = ['tether-beam', 'tether-ends', 'tether-sparks'];
+const TETHER_LINKED: readonly RiftKitLayer[] = [
+  'tether-beam',
+  'tether-ends',
+  'tether-shackle',
+  'tether-sparks',
+];
 const TETHER_END: readonly RiftKitLayer[] = ['tether-beam', 'tether-sparks'];
 const UNDERTOW_CAST: readonly RiftKitLayer[] = ['undertow-danger', 'undertow-vortex'];
 const UNDERTOW_PULL: readonly RiftKitLayer[] = [
@@ -494,6 +619,39 @@ export const RIFT_VOID_SHARD_CAST_ID = 'rift-kit-void-shard';
 export const RIFT_VOID_SHARD_SCHOOL = 'shadow';
 /** Warning-only lead before the shard appears in the sky. */
 export const RIFT_VOID_SHARD_REVEAL_SEC = 0.5;
+/** Yards above the impact the void shard appears: low enough that the whole
+ *  fall reads inside the default third-person frame (the raid meteor's 45 yd
+ *  starts far above the camera, so only its ground rings were ever seen). */
+export const RIFT_VOID_SHARD_DROP_HEIGHT = 16;
+
+export interface RiftVoidShardFall {
+  /** The crystal is in the air (past the reveal lead, before the landing). */
+  falling: boolean;
+  /** Yards above the ground the crystal's centre sits. */
+  height: number;
+  /** 0 at release .. 1 at the landing (the eased drop's linear clock). */
+  t: number;
+}
+
+/** The void shard's fall at this moment of its 'falling' phase: the same
+ *  ease-in drop MageGroundFx gives its body (eased = t squared), from
+ *  RIFT_VOID_SHARD_DROP_HEIGHT, after the same reveal lead
+ *  riftKitShardWarningsInto hands it, so the kit's crystal glow rides the
+ *  meteor body exactly. */
+export function riftVoidShardFallInto(
+  out: RiftVoidShardFall,
+  remaining: number,
+  total: number,
+): RiftVoidShardFall {
+  const duration = Math.max(0.3, total);
+  const lead = Math.min(RIFT_VOID_SHARD_REVEAL_SEC, duration * 0.3);
+  const elapsed = duration - Math.min(duration, Math.max(0, remaining));
+  const t = clamp01((elapsed - lead) / Math.max(0.05, duration - lead));
+  out.falling = elapsed >= lead && t < 1;
+  out.t = t;
+  out.height = RIFT_VOID_SHARD_DROP_HEIGHT * (1 - t * t) + 1.12;
+  return out;
+}
 
 /** Structural twin of mage_ground_fx's MeteorWarningState (no Three import). */
 export interface RiftKitShardWarning {

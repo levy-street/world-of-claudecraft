@@ -403,3 +403,24 @@ describe('the Gurglegreen Cauldron goblin (round 11)', () => {
     expect(def?.height).toBeLessThan(VISUALS.form_trick_skeleton?.height ?? 0);
   });
 });
+
+describe("Ossenth's rift kit skeletons", () => {
+  const curse = { kind: 'internal_cd', id: 'rift_kit_skeleton' };
+  const divide = { kind: 'internal_cd', id: 'rift_kit_skeleton_divide' };
+  it('both skeleton auras wear the shipped skeleton rig on the polymorph slot', () => {
+    expect(requestedCharacterForm(maskFor([curse]))).toBe('sheep');
+    expect(requestedCharacterForm(maskFor([divide]))).toBe('sheep');
+    expect(characterFormAssetKey('form_sheep', [curse])).toBe('form_trick_skeleton');
+    expect(characterFormAssetKey('form_sheep', [divide])).toBe('form_trick_skeleton');
+    expect(VISUALS.form_trick_skeleton).toBeDefined();
+  });
+  it('the id alone picks it: another internal_cd aura, or the id on another kind, wears nothing', () => {
+    expect(maskFor([{ kind: 'internal_cd', id: 'rift_kit_bone_wall' }])).toBe(0);
+    expect(maskFor([{ kind: 'buff', id: 'rift_kit_skeleton' }])).toBe(0);
+  });
+  it('a real polymorph still outranks the skeleton', () => {
+    expect(
+      characterFormAssetKey('form_sheep', [curse, { kind: 'polymorph', id: 'polymorph' }]),
+    ).toBe('form_sheep');
+  });
+});
