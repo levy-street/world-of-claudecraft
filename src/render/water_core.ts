@@ -278,6 +278,9 @@ export const WATER_TILE_KEEP_ABOVE = -0.75;
  * winding match THREE.PlaneGeometry exactly (a,b,d / b,c,d), so a culled
  * geometry renders identically to the full sheet minus the buried tiles.
  * Returns null when nothing was dropped (keep the geometry's own index).
+ * The sheets build their kept set per block now (buildWaterSheetBlocks, the
+ * apron through buildWaterSurfaceTileIndex); this whole-sheet form is the
+ * reference both are tested against.
  */
 export function buildWaterSurfaceIndex(
   depth: ArrayLike<number>,
@@ -335,8 +338,10 @@ export interface WaterGridRegion {
  * The cost is one draw call per surviving block, which is the trade the frame
  * wants: the apron's vertex stage carries the whole analytic wave field.
  *
- * Zone sheets are NOT tiled: a zone rect is ~360 yards across, it already
- * frustum-culls as one unit, and splitting it would only add draw calls.
+ * Zone sheets are not split into meshes: a zone rect is ~360 yards across and
+ * the extra draws would cost more than they save. They take the same plan for
+ * their per-frame block selection instead (WATER_SHEET_BLOCKS_PER_SIDE), which
+ * keeps each sheet one draw.
  */
 export function waterSheetTilePlan(
   columns: number,
@@ -406,6 +411,186 @@ export function buildWaterSurfaceTileIndex(
   // region's. Caller passes rows via the region; columns bounds the rest.
   const maxVertex = region.row1 * columns + region.col1;
   return maxVertex > 65535 ? new Uint32Array(quads) : new Uint16Array(quads);
+}
+
+/**
+ * Blocks per side a fine water sheet (a zone plane or a gap sheet) is split into
+ * for its per-frame block selection (water.ts). A sheet stays ONE mesh and one
+ * draw: each frame it submits only the blocks that are on screen and nearer
+ * than the fog's far plane (see WATER_FOG_CULL_MARGIN_YARDS), copied to the
+ * front of its index in the sheet's own row order. The sheets frustum-culled only as whole 360 yard rects,
+ * so a sheet around the camera always drew in full, and the camera's 950 yard
+ * far plane reached sheets two zones away under solid fog.
+ *
+ * Measured at eight stops across the map, four headings each (Medium,
+ * 2026-12-08), the kept triangles a pass submits across the zone sheets:
+ *
+ *   blocks per side | on screen | on screen and short of fog far
+ *     whole sheet   |  144,129  |  122,230
+ *           6       |   83,522  |   42,822
+ *           9       |   78,791  |   37,907
+ *          12       |   76,397  |   36,407
+ *          18       |   74,233  |   34,243
+ *
+ * Nine (20 quad, 40 yard blocks) is the knee: past it a finer split buys a few
+ * thousand triangles for more per-frame tests. Unlike the apron's blocks this
+ * costs no draws (the depth twin and the underside share the one index).
+ */
+export const WATER_SHEET_BLOCKS_PER_SIDE = 9;
+
+/**
+ * Yards beyond the fog's far plane a block's nearest point must lie before the
+ * block is left out. Past fog far every water fragment is the fog colour: the
+ * linear fog is solid there, the haze knee maps fog far onto itself, and the
+ * height haze only ever thickens water's fog (water lies below the player's
+ * ground plus its free rise, the seabed being at most WATER_SEABED_CLAMP_YARDS
+ * deep), so whatever draws there instead is fog-coloured too. The margin
+ * covers the per-vertex interpolation of the fog depth.
+ */
+export const WATER_FOG_CULL_MARGIN_YARDS = 4;
+
+/** A fine sheet's kept triangles, cut into runs by block so a frame can draw
+ *  only the blocks it can see (water.ts). */
+export interface WaterSheetBlocks {
+  /** Every kept triangle in the sheet's own row order: exactly the index
+   *  buildWaterSurfaceIndex builds. The surface blends, so where waves overlap
+   *  on screen the draw order is part of the look, and a frame that keeps every
+   *  block draws what the whole-sheet index drew, in the same order. */
+  readonly index: Uint16Array | Uint32Array;
+  /** `index` cut into runs, in index order: one per stretch of a quad row that
+   *  lies in one block. Where each starts and how many indices it holds. */
+  readonly runStarts: Uint32Array;
+  readonly runCounts: Uint32Array;
+  /** The block each run belongs to. */
+  readonly runBlocks: Uint16Array;
+  /** Each block's kept indices in all; a block with no wet quad counts 0. */
+  readonly counts: Uint32Array;
+  /** Each block's extent in the sheet's local x and z: minX, minZ, maxX, maxZ. */
+  readonly bounds: Float32Array;
+}
+
+/**
+ * Cut a sheet's kept quads into runs by the blocks of `plan`
+ * (waterSheetTilePlan, which covers every quad), with each block's lattice
+ * extent read off the sheet's own vertices (`positions`: x, y, z per vertex).
+ * Same keep rule, triangle order and winding as buildWaterSurfaceIndex.
+ */
+export function buildWaterSheetBlocks(
+  depth: ArrayLike<number>,
+  positions: ArrayLike<number>,
+  columns: number,
+  plan: readonly WaterGridRegion[],
+): WaterSheetBlocks {
+  let quadColumns = 0;
+  let quadRows = 0;
+  for (const region of plan) {
+    quadColumns = Math.max(quadColumns, region.col1);
+    quadRows = Math.max(quadRows, region.row1);
+  }
+  const blockOf = new Int32Array(quadColumns * quadRows).fill(-1);
+  for (let b = 0; b < plan.length; b++) {
+    const region = plan[b];
+    for (let r = region.row0; r < region.row1; r++) {
+      blockOf.fill(b, r * quadColumns + region.col0, r * quadColumns + region.col1);
+    }
+  }
+  const quads: number[] = [];
+  const runStarts: number[] = [];
+  const runCounts: number[] = [];
+  const runBlocks: number[] = [];
+  const counts = new Uint32Array(plan.length);
+  let runBlock = -1;
+  for (let r = 0; r < quadRows; r++) {
+    for (let c = 0; c < quadColumns; c++) {
+      const block = blockOf[r * quadColumns + c];
+      if (block < 0) continue;
+      const a = r * columns + c;
+      const b = (r + 1) * columns + c;
+      const cc = (r + 1) * columns + c + 1;
+      const d = r * columns + c + 1;
+      if (
+        depth[a] > WATER_TILE_KEEP_ABOVE ||
+        depth[b] > WATER_TILE_KEEP_ABOVE ||
+        depth[cc] > WATER_TILE_KEEP_ABOVE ||
+        depth[d] > WATER_TILE_KEEP_ABOVE
+      ) {
+        if (block !== runBlock) {
+          runStarts.push(quads.length);
+          runCounts.push(0);
+          runBlocks.push(block);
+          runBlock = block;
+        }
+        quads.push(a, b, d, b, cc, d);
+        runCounts[runCounts.length - 1] += 6;
+        counts[block] += 6;
+      }
+    }
+  }
+  const bounds = new Float32Array(plan.length * 4);
+  for (let b = 0; b < plan.length; b++) {
+    const region = plan[b];
+    const first = (region.row0 * columns + region.col0) * 3;
+    const last = (region.row1 * columns + region.col1) * 3;
+    bounds[b * 4] = Math.min(positions[first], positions[last]);
+    bounds[b * 4 + 1] = Math.min(positions[first + 2], positions[last + 2]);
+    bounds[b * 4 + 2] = Math.max(positions[first], positions[last]);
+    bounds[b * 4 + 3] = Math.max(positions[first + 2], positions[last + 2]);
+  }
+  return {
+    index: positions.length / 3 > 65535 ? new Uint32Array(quads) : new Uint16Array(quads),
+    runStarts: new Uint32Array(runStarts),
+    runCounts: new Uint32Array(runCounts),
+    runBlocks: new Uint16Array(runBlocks),
+    counts,
+    bounds,
+  };
+}
+
+/** Copy the runs of the blocks `visible` marks (non-zero) into `out`, in index
+ *  order, so the triangles a frame keeps draw in the order they always did;
+ *  returns the number of indices written. */
+export function compactWaterSheetBlocks(
+  blocks: WaterSheetBlocks,
+  visible: ArrayLike<number>,
+  out: Uint16Array | Uint32Array,
+): number {
+  const { index, runStarts, runCounts, runBlocks } = blocks;
+  let at = 0;
+  for (let i = 0; i < runBlocks.length; i++) {
+    if (!visible[runBlocks[i]]) continue;
+    const end = runStarts[i] + runCounts[i];
+    for (let k = runStarts[i]; k < end; k++) out[at++] = index[k];
+  }
+  return at;
+}
+
+/**
+ * The nearest view depth any point of an axis-aligned box can have: the
+ * camera's unit forward axis (fx, fy, fz) dotted with the box's nearest
+ * corner, measured from the eye (ex, ey, ez). This is the depth three's fog
+ * reads (-mvPosition.z), so a box whose nearest point is past fog far holds
+ * nothing the fog leaves visible.
+ */
+export function boxNearestViewDepth(
+  fx: number,
+  fy: number,
+  fz: number,
+  ex: number,
+  ey: number,
+  ez: number,
+  minX: number,
+  minY: number,
+  minZ: number,
+  maxX: number,
+  maxY: number,
+  maxZ: number,
+): number {
+  const centre =
+    fx * ((minX + maxX) / 2 - ex) + fy * ((minY + maxY) / 2 - ey) + fz * ((minZ + maxZ) / 2 - ez);
+  const reach =
+    (Math.abs(fx) * (maxX - minX) + Math.abs(fy) * (maxY - minY) + Math.abs(fz) * (maxZ - minZ)) /
+    2;
+  return centre - reach;
 }
 
 /**

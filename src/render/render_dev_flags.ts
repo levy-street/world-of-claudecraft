@@ -85,6 +85,11 @@
 //                 of need, so hair, armor and under-armor stream on first
 //                 sight as on a phone: the A/B arm that prices the prefetch
 //                 (the frames after first paint, and what it keeps resident)
+//   waterblocks - the fine water sheets' per-frame block selection (water.ts
+//                 buildSheet, water_core.ts buildWaterSheetBlocks); off draws
+//                 every kept waterline tile of every zone and gap sheet each
+//                 frame, as before the cut: the before arm for pricing it, or
+//                 for checking a far shore or a frame edge in one build
 
 // Beside the ?<name>=off layer switches, knobs and modes with their own accessors:
 //   ?bladesectors=<n> - how many ways each blade-grass pool's slot grid is split
