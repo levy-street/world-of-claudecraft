@@ -8980,6 +8980,10 @@ export class Renderer {
           if (Math.abs(px - o.x) < 200 && Math.abs(pz - o.z) < 250) {
             this.builtInteriors.add(key);
             const floor = generateRiftFloor(rf.seed, rf.baseLevel, rf.floorIndex, rf.upgrade);
+            encounterPrewarm.startRiftEncounterPrewarm(
+              floor.spawns.find((s) => s.boss)?.templateId,
+              this,
+            );
             const build = floor.outdoor
               ? hoardValley.buildInterior(floor, o, valley, {
                   scene: this.scene,
