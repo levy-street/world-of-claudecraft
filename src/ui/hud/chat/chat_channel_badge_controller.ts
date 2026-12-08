@@ -1,7 +1,7 @@
 // The live channel badge on the chat input: a small coloured label ("Party",
 // "General", "Whisper") that shows where the line being typed will go BEFORE the
 // player presses Enter. The decision (which channel, which colour) is the pure
-// previewSendTarget in ./chat_channel_hints; this module only owns the one
+// previewSendTarget in ./chat_channel_hints_core; this module only owns the one
 // element, its text, its colour and its position.
 //
 // The badge is mounted as the input's previous sibling, in whatever parent the
