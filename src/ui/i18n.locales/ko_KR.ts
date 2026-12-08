@@ -25679,7 +25679,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
   'hudChrome.extraAction.label': '추가 행동',
   'hudChrome.extraAction.tooltip.rift_purify':
-    '{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다.',
+    '원할 때 {seconds}초 동안 정신을 집중하여 심연의 부패 게이지를 비웁니다(최소 {purifyMin} 필요). 씻겨 나간 부패는 {poolSec}초 동안 발밑에 고여 그 안에 있는 모두에게 피해를 주고 부패시키니 자리를 잘 고르세요. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 게이지는 전투 내내 저절로 차오르고 웅덩이 안에서는 더 빨리 찹니다. 가득 차면 파열하여 사망합니다.',
   'hudChrome.riftDuel.countdown': '{seconds}초 후 결투 시작',
   'hudChrome.riftDuel.timer': '{seconds}초',
   'hudChrome.riftDuel.winner': '{name} 승리!',
@@ -25761,12 +25761,26 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.venomThreads': '비단을 조심해라.',
   'sim.rift.kit.yell.necroSkeleton': '그 성가신 살덩이를 벗어 던져라.',
   'sim.rift.kit.yell.necroDivide': '너희 중 절반은 이미 내 것이다.',
+  'hudChrome.boneForm.title': '해골 형상',
+  'hudChrome.boneForm.remaining': '{seconds}초 후 육신 회복',
+  'hudChrome.boneForm.hint':
+    '주문을 쓸 수 없습니다. 할퀴기로 하수인을 찢고, 아군에게 뼈 장벽을 세우고, 우두머리에게 폭발하세요.',
+  'sim.rift.kit.name.eruption': '용광로 분출',
+  'sim.rift.kit.name.charge': '균열 돌진',
+  'sim.rift.kit.name.dazed': '멍해짐',
+  'sim.rift.kit.name.skyStrike': '하늘의 낙뢰',
+  'sim.rift.kit.name.corruptionPool': '부패의 웅덩이',
+  'sim.rift.kit.name.tentacle': '심연의 촉수',
+  'sim.rift.kit.name.heartHurl': '던져진 심장',
+  'sim.rift.kit.yell.emberEruption': '용광로 바닥이 갈라진다!',
+  'sim.rift.kit.yell.bruteCharge': '도망칠 곳은 없다!',
+  'sim.rift.kit.yell.bruteDazed': '크아악! 내 머리!',
   'sim.rift.kit.log.heartCarried': '얼어붙은 심장이 가슴속에서 뛴다. 산산조각 나기 전에 넘겨라!',
   'sim.rift.kit.log.skeletonCursed':
     '살이 떨어져 나간다. 뼈 바를 사용하라: 할퀴기로 하수인을 찢고, 아군에게 장벽을 세우거나, 그에게 폭발을 날려라.',
   'sim.rift.kit.log.shadesMend': '무덤 그림자들이 오센스에게 스며들어 그의 뼈를 고친다.',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
-    '얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.',
+    '얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 닿는 거리에 아군이 없으면 가장 가까운 얼어붙은 메아리를 부수고(둘 다 부서집니다), 메아리도 없으면 우두머리에게 던집니다. 우두머리는 {hurlStun}초 동안 기절하고 최대 생명력의 {hurlPct}%만큼 피해를 입으며, 심장은 {lodgeSec}초 뒤에 돌아옵니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     '{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':

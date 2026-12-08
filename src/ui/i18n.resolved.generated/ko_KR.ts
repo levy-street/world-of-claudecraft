@@ -994,13 +994,18 @@ export const ko_KR: EnTranslations = {
     "extraAction": {
       "label": "추가 행동",
       "tooltip": {
-        "rift_purify": "{seconds}초 동안 정신을 집중하여 자신에게 걸린 심연의 부패를 씻어냅니다. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 피해를 입어도 느려지지 않습니다. 정화하기 전에 부패가 끝나면 파열하여 사망합니다.",
-        "rift_heart_pass": "얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.",
+        "rift_purify": "원할 때 {seconds}초 동안 정신을 집중하여 심연의 부패 게이지를 비웁니다(최소 {purifyMin} 필요). 씻겨 나간 부패는 {poolSec}초 동안 발밑에 고여 그 안에 있는 모두에게 피해를 주고 부패시키니 자리를 잘 고르세요. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 게이지는 전투 내내 저절로 차오르고 웅덩이 안에서는 더 빨리 찹니다. 가득 차면 파열하여 사망합니다.",
+        "rift_heart_pass": "얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 닿는 거리에 아군이 없으면 가장 가까운 얼어붙은 메아리를 부수고(둘 다 부서집니다), 메아리도 없으면 우두머리에게 던집니다. 우두머리는 {hurlStun}초 동안 기절하고 최대 생명력의 {hurlPct}%만큼 피해를 입으며, 심장은 {lodgeSec}초 뒤에 돌아옵니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.",
         "rift_bone_claw": "{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.",
         "rift_bone_wall": "{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.",
         "rift_bone_burst": "최대 {burstRange}미터 떨어진 무덤부름이에게 자신의 뼈를 터뜨려 그의 최대 생명력의 {burstPct}%만큼 피해를 주고, 즉시 살아 있는 모습으로 돌아옵니다.",
         "rift_heat_discharge": "모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다."
       }
+    },
+    "boneForm": {
+      "title": "해골 형상",
+      "remaining": "{seconds}초 후 육신 회복",
+      "hint": "주문을 쓸 수 없습니다. 할퀴기로 하수인을 찢고, 아군에게 뼈 장벽을 세우고, 우두머리에게 폭발하세요."
     },
     "riftDuel": {
       "countdown": "{seconds}초 후 결투 시작",
@@ -14691,7 +14696,14 @@ export const ko_KR: EnTranslations = {
           "divideSkeleton": "안식 없는 뼈",
           "heat": "용광로의 열기",
           "discharge": "열기 방출",
-          "overheat": "과열"
+          "overheat": "과열",
+          "eruption": "용광로 분출",
+          "charge": "균열 돌진",
+          "dazed": "멍해짐",
+          "skyStrike": "하늘의 낙뢰",
+          "corruptionPool": "부패의 웅덩이",
+          "tentacle": "심연의 촉수",
+          "heartHurl": "던져진 심장"
         },
         "yell": {
           "tideUndertow": "심연이 너를 고향으로 끌어당긴다!",
@@ -14705,7 +14717,10 @@ export const ko_KR: EnTranslations = {
           "venomAmbush": "위를 봐라, 작은 날벌레들아.",
           "venomThreads": "비단을 조심해라.",
           "necroSkeleton": "그 성가신 살덩이를 벗어 던져라.",
-          "necroDivide": "너희 중 절반은 이미 내 것이다."
+          "necroDivide": "너희 중 절반은 이미 내 것이다.",
+          "emberEruption": "용광로 바닥이 갈라진다!",
+          "bruteCharge": "도망칠 곳은 없다!",
+          "bruteDazed": "크아악! 내 머리!"
         },
         "log": {
           "corruptionMarked": "심연의 부패가 몸에 스며듭니다. 파열하기 전에 정화하세요!",

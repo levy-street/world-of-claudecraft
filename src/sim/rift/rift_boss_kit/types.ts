@@ -55,6 +55,14 @@ export interface RiftKitChainBoltView extends EffectBase {
   bossId: number;
   hops: number[];
 }
+/** Ixavor: one sky strike ('warn' = the circle fills, 'bolt' = it landed). */
+export interface RiftKitSkyStrikeView extends EffectBase {
+  kind: 'skyStrike';
+  phase: 'warn' | 'bolt';
+  x: number;
+  z: number;
+  radius: number;
+}
 /** Ixavor: two players (or a player and the boss when solo) linked. */
 export interface RiftKitTetherView extends EffectBase {
   kind: 'tether';
@@ -72,12 +80,34 @@ export interface RiftKitUndertowView extends EffectBase {
   waveRadius: number;
   knockRadius: number;
 }
-/** Krellun: a corrupted player; `purifying` while their Purify channel runs. */
+/** Krellun: every player's personal corruption (0..max), in roster order.
+ *  `purifying` while that player's Purify channel runs. A full bar ruptures. */
 export interface RiftKitCorruptionView extends EffectBase {
   kind: 'corruption';
-  phase: 'marked' | 'purified' | 'rupture';
+  max: number;
+  entries: { id: number; value: number; purifying: boolean }[];
+}
+/** Krellun: the corruption a Purify washed out, pooled where it was cleansed. */
+export interface RiftKitPoolView extends EffectBase {
+  kind: 'pool';
+  ownerId: number;
+  x: number;
+  z: number;
+  radius: number;
+}
+/** Krellun: a tentacle bursting up from the floor ('warn' = the telegraph,
+ *  'slam' = it is up and has hit). */
+export interface RiftKitTentacleView extends EffectBase {
+  kind: 'tentacle';
+  phase: 'warn' | 'slam';
+  x: number;
+  z: number;
+  radius: number;
+}
+/** A player who ruptured (a full corruption bar): the short burst on them. */
+export interface RiftKitRuptureView extends EffectBase {
+  kind: 'rupture';
   targetId: number;
-  purifying: boolean;
 }
 /** Durgan: the duel ring. Stamina is shared-size: both start at maxStamina. */
 export interface RiftKitDuelView extends EffectBase {
@@ -94,13 +124,48 @@ export interface RiftKitDuelView extends EffectBase {
   winnerId: number | null;
 }
 
+/** Durgan: one stone pillar (`broken` once he slammed into it). */
+export interface RiftKitPillar {
+  id: number;
+  x: number;
+  z: number;
+  radius: number;
+  broken: boolean;
+}
+/** Durgan: the room's stone pillars ('rise' = coming up, 'stand' = up,
+ *  'rubble' = all broken, a new set rises when this runs out). */
+export interface RiftKitPillarsView extends EffectBase {
+  kind: 'pillars';
+  phase: 'rise' | 'stand' | 'rubble';
+  pillars: RiftKitPillar[];
+}
+/** Durgan: Riftsunder Charge. 'mark' = he tracks `targetId` (the lane from
+ *  (fromX, fromZ) to (toX, toZ) follows them), 'rush' = the lane is locked and
+ *  he runs it, 'dazed' = he hit pillar `pillarId`, 'recover' = open floor. */
+export interface RiftKitChargeView extends EffectBase {
+  kind: 'charge';
+  phase: 'mark' | 'rush' | 'dazed' | 'recover';
+  bossId: number;
+  targetId: number;
+  fromX: number;
+  fromZ: number;
+  toX: number;
+  toZ: number;
+  width: number;
+  pillarId: number | null;
+}
+
 /** Kaelvyr: the Frozen Heart on its carrier. `held` counts up on the current
  *  carrier toward `holdLimit` (the shatter); `power` is the live chill
  *  multiplier (growth x passes) the renderer scales the glow with. */
 export interface RiftKitHeartView extends EffectBase {
   kind: 'heart';
-  phase: 'held' | 'shatter' | 'thawed';
+  /** 'lodged' = hurled into Kaelvyr (`carrierId` is then the boss, `held`
+   *  counts toward `holdLimit` = the lodge time) before it returns. */
+  phase: 'held' | 'shatter' | 'thawed' | 'lodged';
   carrierId: number;
+  /** Who hurled it into him (it returns to them), else null. */
+  throwerId: number | null;
   passes: number;
   held: number;
   holdLimit: number;
@@ -111,6 +176,17 @@ export interface RiftKitHeartPassView extends EffectBase {
   kind: 'heartPass';
   fromId: number;
   toId: number;
+  /** What caught it: an ally, a Frozen Echo (both shatter) or Kaelvyr. */
+  target: 'ally' | 'echo' | 'boss';
+}
+/** Kaelvyr: his ice-burst blink away from a fresh echo. */
+export interface RiftKitBlinkView extends EffectBase {
+  kind: 'blink';
+  bossId: number;
+  fromX: number;
+  fromZ: number;
+  toX: number;
+  toZ: number;
 }
 /** Kaelvyr (or one of his echoes, `echo`): a telegraphed frost strike.
  *  'cone' is Rime Breath from (x, z) along `angle` (radians, atan2(dx, dz)
@@ -209,6 +285,22 @@ export interface RiftKitHeatView extends EffectBase {
   max: number;
   entries: { id: number; heat: number }[];
 }
+/** A floor segment (Mavrok's fissures). */
+export interface RiftKitLine {
+  ax: number;
+  az: number;
+  bx: number;
+  bz: number;
+}
+/** Mavrok: Forge Eruption. 'crack' = the glowing fissures (the telegraph),
+ *  'erupt' = the magma burst; anyone within `halfWidth` of a line is hit. */
+export interface RiftKitFissureView extends EffectBase {
+  kind: 'fissure';
+  phase: 'crack' | 'erupt';
+  bossId: number;
+  lines: RiftKitLine[];
+  halfWidth: number;
+}
 /** Mavrok: a player discharging their heat into him (`power` = heat/max). */
 export interface RiftKitDischargeView extends EffectBase {
   kind: 'discharge';
@@ -227,7 +319,15 @@ export type RiftKitEffectView =
   | RiftKitTetherView
   | RiftKitUndertowView
   | RiftKitCorruptionView
+  | RiftKitPoolView
+  | RiftKitTentacleView
+  | RiftKitRuptureView
+  | RiftKitSkyStrikeView
   | RiftKitDuelView
+  | RiftKitPillarsView
+  | RiftKitChargeView
+  | RiftKitBlinkView
+  | RiftKitFissureView
   | RiftKitHeartView
   | RiftKitHeartPassView
   | RiftKitFrostStrikeView
@@ -294,6 +394,14 @@ export interface RiftBossKitState {
   raisedIds: number[];
   /** Mavrok: heat per player id. */
   heat: Map<number, RiftKitHeatBook>;
+  /** Krellun: corruption per player id (0..max). */
+  corruption: Map<number, number>;
+  /** Krellun: seconds to the corruption pools' next sting. */
+  poolTick: number;
+  /** Durgan: who the current rush already trampled (one hit each). */
+  chargeHitIds: number[];
+  /** Durgan: the next stone pillar id. */
+  nextPillarId: number;
   /** Set when the view changed; the tick emits and clears it. */
   dirty: boolean;
   /** Tick of the last emit (stamina updates are throttled). */

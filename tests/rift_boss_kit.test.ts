@@ -102,53 +102,63 @@ describe('Krellun', () => {
     expect(sim.player.pos.z).toBeLessThan(startZ);
   });
 
-  it('rank B: Purify through the extra action button clears the corruption', () => {
+  it('rank B: Purify through the extra action button empties the bar and pools it underfoot', () => {
     const { sim, inst } = bossFloor('rift_boss_tide', 'B');
     const corrupted = () => sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption);
-    for (let i = 0; i < 60 * 20 && !corrupted(); i++) {
+    for (let i = 0; i < 10 * 20 && !corrupted(); i++) {
       sim.tick();
       sim.drainEvents();
     }
     expect(corrupted()).toBe(true);
+    // The bar fills on its own.
+    run(sim, 4);
+    const before = inst.riftBossKit?.corruption.get(sim.player.id) ?? 0;
+    expect(before).toBeGreaterThan(RIFT_KIT_TUNING.corruption.minPurify);
     sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
     expect(sim.player.castingAbility).toBe('extra_action_channel:rift_purify');
-    run(sim, RIFT_KIT_TUNING.corruption.purifySec + 0.2);
-    expect(corrupted()).toBe(false);
+    const at = { x: sim.player.pos.x, z: sim.player.pos.z };
+    run(sim, RIFT_KIT_TUNING.corruption.purifySec + 0.1);
+    expect(inst.riftBossKit?.corruption.get(sim.player.id) ?? 99).toBeLessThan(5);
     expect(sim.player.dead).toBe(false);
-    const eff = inst.riftBossKit?.effects.find((e) => e.kind === 'corruption');
-    expect(eff === undefined || (eff.kind === 'corruption' && eff.phase === 'purified')).toBe(true);
+    const pool = inst.riftBossKit?.effects.find((e) => e.kind === 'pool');
+    expect(pool?.kind === 'pool' && Math.hypot(pool.x - at.x, pool.z - at.z) < 0.5).toBe(true);
   });
 
-  it('a corrupted player who leaves the floor is not ruptured', () => {
+  it('Purify refuses below the minimum (no channel starts)', () => {
+    const { sim, inst } = bossFloor('rift_boss_tide', 'B');
+    for (let i = 0; i < 2 * 20; i++) sim.tick();
+    inst.riftBossKit?.corruption.set(sim.player.id, 2);
+    sim.tick();
+    sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
+    expect(sim.player.castingAbility).toBeNull();
+  });
+
+  it('a corrupted player who leaves the floor loses the bar and is not ruptured', () => {
     const { sim, inst } = bossFloor('rift_boss_tide', 'B', { gm: false });
     const corrupted = () => sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption);
-    for (let i = 0; i < 60 * 20 && !corrupted(); i++) {
+    for (let i = 0; i < 10 * 20 && !corrupted(); i++) {
       sim.player.hp = sim.player.maxHp;
       sim.tick();
     }
     expect(corrupted()).toBe(true);
-    // Keep the boss engaged on a second member while the victim walks out.
+    inst.riftBossKit?.corruption.set(sim.player.id, 99);
     sim.player.pos = { x: sim.player.pos.x + 5000, y: sim.player.pos.y, z: sim.player.pos.z };
     for (let i = 0; i < 2 * 20; i++) sim.tick();
     expect(corrupted()).toBe(false);
     expect(sim.player.dead).toBe(false);
-    expect(inst.riftBossKit?.effects.some((e) => e.kind === 'corruption') ?? false).toBe(false);
   });
 
-  it('rank B: an unpurified corruption ruptures and kills', () => {
-    const { sim } = bossFloor('rift_boss_tide', 'B', { gm: false });
+  it('rank B: a full corruption bar ruptures and kills', () => {
+    const { sim, inst } = bossFloor('rift_boss_tide', 'B', { gm: false });
     const corrupted = () => sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption);
-    for (let i = 0; i < 60 * 20 && !corrupted(); i++) {
+    for (let i = 0; i < 10 * 20 && !corrupted(); i++) {
       sim.player.hp = sim.player.maxHp;
       sim.tick();
       sim.drainEvents();
     }
     expect(corrupted()).toBe(true);
-    for (
-      let i = 0;
-      i < (RIFT_KIT_TUNING.corruption.durationSec + 1) * 20 && !sim.player.dead;
-      i++
-    ) {
+    const fill = RIFT_KIT_TUNING.corruption.max / RIFT_KIT_TUNING.corruption.perSec;
+    for (let i = 0; i < (fill + 2) * 20 && !sim.player.dead; i++) {
       sim.player.hp = sim.player.maxHp;
       sim.tick();
       sim.drainEvents();

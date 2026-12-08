@@ -24371,7 +24371,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.extraAction.label': '額外動作',
   'hudChrome.extraAction.tooltip.rift_purify':
-    '引導{seconds}秒，洗去你身上的深淵腐化。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導；受到傷害不會使其減慢。如果腐化在你淨化之前結束，它會破裂並殺死你。',
+    '隨時引導{seconds}秒，清空你的深淵腐化條(至少需要{purifyMin})。洗出的腐化會在你腳下匯成一灘，持續{poolSec}秒，傷害並腐化站在其中的人，所以要選好位置。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導。腐化條在整場戰鬥中會自行增長，站在腐化之池中增長更快；滿了就會破裂並殺死你。',
   'hudChrome.riftDuel.countdown': '{seconds}秒後開戰',
   'hudChrome.riftDuel.timer': '{seconds}秒',
   'hudChrome.riftDuel.winner': '{name}獲勝！',
@@ -24451,12 +24451,25 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.venomThreads': '小心絲線。',
   'sim.rift.kit.yell.necroSkeleton': '褪去那層煩人的血肉吧。',
   'sim.rift.kit.yell.necroDivide': '你們有一半已經屬於我了。',
+  'hudChrome.boneForm.title': '骷髏形態',
+  'hudChrome.boneForm.remaining': '血肉將在{seconds}秒後恢復',
+  'hudChrome.boneForm.hint': '你的法術已失效：用利爪撕碎爪牙，為盟友豎起骨牆，或對首領爆裂。',
+  'sim.rift.kit.name.eruption': '熔爐噴發',
+  'sim.rift.kit.name.charge': '裂隙衝鋒',
+  'sim.rift.kit.name.dazed': '暈眩',
+  'sim.rift.kit.name.skyStrike': '天降雷擊',
+  'sim.rift.kit.name.corruptionPool': '腐化之池',
+  'sim.rift.kit.name.tentacle': '深淵觸手',
+  'sim.rift.kit.name.heartHurl': '擲出之心',
+  'sim.rift.kit.yell.emberEruption': '熔爐的地面裂開了！',
+  'sim.rift.kit.yell.bruteCharge': '無處可逃！',
+  'sim.rift.kit.yell.bruteDazed': '呃啊！我的頭！',
   'sim.rift.kit.log.heartCarried': '冰封之心在你胸中跳動。在它碎裂之前傳出去！',
   'sim.rift.kit.log.skeletonCursed':
     '你的血肉剝落了。使用你的骨之快捷列：用利爪撕裂爪牙，為盟友築起骨牆，或對他爆裂。',
   'sim.rift.kit.log.shadesMend': '墓穴之影沉入奧森斯體內，修補了他的骨骼。',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
-    '將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。',
+    '將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。附近沒有盟友時，它會擊碎最近的冰封迴響(兩者一起碎裂)；連迴響也沒有時，你會把它砸向首領：首領被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的傷害，心臟在{lodgeSec}秒後回到你手中。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     '撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。',
   'hudChrome.extraAction.tooltip.rift_bone_wall':

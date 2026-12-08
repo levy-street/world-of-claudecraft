@@ -1368,6 +1368,13 @@ export const en = {
           heat: 'Forge Heat',
           discharge: 'Heat Discharge',
           overheat: 'Overheated',
+          eruption: 'Forge Eruption',
+          charge: 'Riftsunder Charge',
+          dazed: 'Dazed',
+          skyStrike: 'Skyfall',
+          corruptionPool: 'Corrupted Pool',
+          tentacle: 'Abyssal Tentacle',
+          heartHurl: 'Hurled Heart',
         },
         // Boss yells (yell-channel chat from kitYell in src/sim/rift/rift_boss_kit/).
         yell: {
@@ -1383,6 +1390,9 @@ export const en = {
           venomThreads: 'Mind the silk.',
           necroSkeleton: 'Shed that tiresome flesh.',
           necroDivide: 'Half of you belong to me already.',
+          emberEruption: 'The forge floor breaks!',
+          bruteCharge: 'Nowhere to run!',
+          bruteDazed: 'Graah! My head!',
         },
         // The personal log lines the kits emit.
         log: {

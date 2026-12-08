@@ -994,13 +994,18 @@ export const ja_JP: EnTranslations = {
     "extraAction": {
       "label": "エクストラアクション",
       "tooltip": {
-        "rift_purify": "{seconds}秒間詠唱し、自身の深淵の腐敗を洗い流す。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ダメージを受けても遅れない。浄化する前に腐敗が切れると、破裂して死亡する。",
-        "rift_heart_pass": "凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。",
+        "rift_purify": "好きなときに{seconds}秒間詠唱し、深淵の腐敗ゲージを空にする(最低{purifyMin}必要)。洗い流された腐敗は{poolSec}秒間足元に溜まり、中にいる者を傷つけ腐敗させるので、場所を選ぶこと。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ゲージは戦闘中ずっと自然に溜まり、溜まりの中ではさらに速く溜まる。満タンになると破裂して死亡する。",
+        "rift_heart_pass": "凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届く範囲に味方がいなければ最も近い凍てつく残響を砕き(両方とも砕ける)、残響もいなければボスに投げつける。ボスは{hurlStun}秒間スタンし、最大体力の{hurlPct}%のダメージを受け、心臓は{lodgeSec}秒後に戻ってくる。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。",
         "rift_bone_claw": "{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。",
         "rift_bone_wall": "{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。",
         "rift_bone_burst": "自らの骨を最大{burstRange}ヤード先の墓を呼ぶ者へ砕き込み、その最大体力の{burstPct}%を与え、すぐに生身の姿に戻る。",
         "rift_heat_discharge": "鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。"
       }
+    },
+    "boneForm": {
+      "title": "骸骨の姿",
+      "remaining": "肉体が戻るまで{seconds}秒",
+      "hint": "呪文は使えない。爪で僕を裂き、味方に骨の壁を立て、ボスに炸裂せよ。"
     },
     "riftDuel": {
       "countdown": "{seconds}秒後に開始",
@@ -14691,7 +14696,14 @@ export const ja_JP: EnTranslations = {
           "divideSkeleton": "安らがぬ骨",
           "heat": "鍛冶場の熱",
           "discharge": "熱の放出",
-          "overheat": "過熱"
+          "overheat": "過熱",
+          "eruption": "鍛冶場の噴火",
+          "charge": "裂界の突進",
+          "dazed": "朦朧",
+          "skyStrike": "天墜の雷",
+          "corruptionPool": "腐敗の溜まり",
+          "tentacle": "深淵の触手",
+          "heartHurl": "投げつけた心臓"
         },
         "yell": {
           "tideUndertow": "深淵がお前を故郷へ引き戻す！",
@@ -14705,7 +14717,10 @@ export const ja_JP: EnTranslations = {
           "venomAmbush": "上を見よ、小さな羽虫ども。",
           "venomThreads": "絹に気をつけよ。",
           "necroSkeleton": "その退屈な肉を脱ぎ捨てよ。",
-          "necroDivide": "お前たちの半分はもう我がものだ。"
+          "necroDivide": "お前たちの半分はもう我がものだ。",
+          "emberEruption": "鍛冶場の床が裂けるぞ!",
+          "bruteCharge": "逃げ場はないぞ!",
+          "bruteDazed": "ぐあっ!頭が!"
         },
         "log": {
           "corruptionMarked": "深淵の腐敗があなたに染み込む。破裂する前に浄化せよ！",

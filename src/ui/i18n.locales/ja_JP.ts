@@ -25679,7 +25679,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.extraAction.label': 'エクストラアクション',
   'hudChrome.extraAction.tooltip.rift_purify':
-    '{seconds}秒間詠唱し、自身の深淵の腐敗を洗い流す。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ダメージを受けても遅れない。浄化する前に腐敗が切れると、破裂して死亡する。',
+    '好きなときに{seconds}秒間詠唱し、深淵の腐敗ゲージを空にする(最低{purifyMin}必要)。洗い流された腐敗は{poolSec}秒間足元に溜まり、中にいる者を傷つけ腐敗させるので、場所を選ぶこと。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ゲージは戦闘中ずっと自然に溜まり、溜まりの中ではさらに速く溜まる。満タンになると破裂して死亡する。',
   'hudChrome.riftDuel.countdown': '{seconds}秒後に開始',
   'hudChrome.riftDuel.timer': '{seconds}秒',
   'hudChrome.riftDuel.winner': '{name}の勝利！',
@@ -25761,12 +25761,25 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.venomThreads': '絹に気をつけよ。',
   'sim.rift.kit.yell.necroSkeleton': 'その退屈な肉を脱ぎ捨てよ。',
   'sim.rift.kit.yell.necroDivide': 'お前たちの半分はもう我がものだ。',
+  'hudChrome.boneForm.title': '骸骨の姿',
+  'hudChrome.boneForm.remaining': '肉体が戻るまで{seconds}秒',
+  'hudChrome.boneForm.hint': '呪文は使えない。爪で僕を裂き、味方に骨の壁を立て、ボスに炸裂せよ。',
+  'sim.rift.kit.name.eruption': '鍛冶場の噴火',
+  'sim.rift.kit.name.charge': '裂界の突進',
+  'sim.rift.kit.name.dazed': '朦朧',
+  'sim.rift.kit.name.skyStrike': '天墜の雷',
+  'sim.rift.kit.name.corruptionPool': '腐敗の溜まり',
+  'sim.rift.kit.name.tentacle': '深淵の触手',
+  'sim.rift.kit.name.heartHurl': '投げつけた心臓',
+  'sim.rift.kit.yell.emberEruption': '鍛冶場の床が裂けるぞ!',
+  'sim.rift.kit.yell.bruteCharge': '逃げ場はないぞ!',
+  'sim.rift.kit.yell.bruteDazed': 'ぐあっ!頭が!',
   'sim.rift.kit.log.heartCarried': '凍てつく心臓があなたの胸で脈打つ。砕ける前に次へ渡せ！',
   'sim.rift.kit.log.skeletonCursed':
     '肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。',
   'sim.rift.kit.log.shadesMend': '墓の影がオセンスに沈み込み、その骨を繕う。',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
-    '凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。',
+    '凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届く範囲に味方がいなければ最も近い凍てつく残響を砕き(両方とも砕ける)、残響もいなければボスに投げつける。ボスは{hurlStun}秒間スタンし、最大体力の{hurlPct}%のダメージを受け、心臓は{lodgeSec}秒後に戻ってくる。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     '{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。',
   'hudChrome.extraAction.tooltip.rift_bone_wall':

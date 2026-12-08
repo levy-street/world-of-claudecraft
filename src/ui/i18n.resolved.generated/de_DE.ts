@@ -994,13 +994,18 @@ export const de_DE: EnTranslations = {
     "extraAction": {
       "label": "Extra Action",
       "tooltip": {
-        "rift_purify": "Channel for {seconds} sec to wash Abyssal Corruption off yourself. While you channel you cannot attack or cast, and moving or being stunned breaks the channel; taking damage does not slow it. If the corruption runs out before you purify it, it ruptures and kills you.",
-        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
+        "rift_purify": "Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; when it is full it ruptures and kills you.",
+        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
         "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
         "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
         "rift_bone_burst": "Shatter your own bones into the Gravecaller from up to {burstRange} yd, dealing {burstPct}% of his maximum health, and return to your living form at once.",
         "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
       }
+    },
+    "boneForm": {
+      "title": "Skeleton Form",
+      "remaining": "Flesh returns in {seconds} sec",
+      "hint": "Your spells are gone: Claw the adds, raise a Bone Wall on an ally, or Burst into the Gravecaller."
     },
     "riftDuel": {
       "countdown": "Fight in {seconds}",
@@ -14691,7 +14696,14 @@ export const de_DE: EnTranslations = {
           "divideSkeleton": "Restless Bones",
           "heat": "Forge Heat",
           "discharge": "Heat Discharge",
-          "overheat": "Overheated"
+          "overheat": "Overheated",
+          "eruption": "Forge Eruption",
+          "charge": "Riftsunder Charge",
+          "dazed": "Dazed",
+          "skyStrike": "Skyfall",
+          "corruptionPool": "Corrupted Pool",
+          "tentacle": "Abyssal Tentacle",
+          "heartHurl": "Hurled Heart"
         },
         "yell": {
           "tideUndertow": "The deep pulls you home!",
@@ -14705,7 +14717,10 @@ export const de_DE: EnTranslations = {
           "venomAmbush": "Look up, little flies.",
           "venomThreads": "Mind the silk.",
           "necroSkeleton": "Shed that tiresome flesh.",
-          "necroDivide": "Half of you belong to me already."
+          "necroDivide": "Half of you belong to me already.",
+          "emberEruption": "The forge floor breaks!",
+          "bruteCharge": "Nowhere to run!",
+          "bruteDazed": "Graah! My head!"
         },
         "log": {
           "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",

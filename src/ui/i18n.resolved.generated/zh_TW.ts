@@ -994,13 +994,18 @@ export const zh_TW: EnTranslations = {
     "extraAction": {
       "label": "額外動作",
       "tooltip": {
-        "rift_purify": "引導{seconds}秒，洗去你身上的深淵腐化。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導；受到傷害不會使其減慢。如果腐化在你淨化之前結束，它會破裂並殺死你。",
-        "rift_heart_pass": "將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。",
+        "rift_purify": "隨時引導{seconds}秒，清空你的深淵腐化條(至少需要{purifyMin})。洗出的腐化會在你腳下匯成一灘，持續{poolSec}秒，傷害並腐化站在其中的人，所以要選好位置。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導。腐化條在整場戰鬥中會自行增長，站在腐化之池中增長更快；滿了就會破裂並殺死你。",
+        "rift_heart_pass": "將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。附近沒有盟友時，它會擊碎最近的冰封迴響(兩者一起碎裂)；連迴響也沒有時，你會把它砸向首領：首領被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的傷害，心臟在{lodgeSec}秒後回到你手中。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。",
         "rift_bone_claw": "撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。",
         "rift_bone_wall": "為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。",
         "rift_bone_burst": "將自己的骸骨在最遠{burstRange}碼處砸向喚墓者，造成其最大生命值{burstPct}%的傷害，並立刻恢復活人形態。",
         "rift_heat_discharge": "將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。"
       }
+    },
+    "boneForm": {
+      "title": "骷髏形態",
+      "remaining": "血肉將在{seconds}秒後恢復",
+      "hint": "你的法術已失效：用利爪撕碎爪牙，為盟友豎起骨牆，或對首領爆裂。"
     },
     "riftDuel": {
       "countdown": "{seconds}秒後開戰",
@@ -14691,7 +14696,14 @@ export const zh_TW: EnTranslations = {
           "divideSkeleton": "不安之骨",
           "heat": "熔爐熱能",
           "discharge": "熱能釋放",
-          "overheat": "過熱"
+          "overheat": "過熱",
+          "eruption": "熔爐噴發",
+          "charge": "裂隙衝鋒",
+          "dazed": "暈眩",
+          "skyStrike": "天降雷擊",
+          "corruptionPool": "腐化之池",
+          "tentacle": "深淵觸手",
+          "heartHurl": "擲出之心"
         },
         "yell": {
           "tideUndertow": "深淵要把你拉回故鄉！",
@@ -14705,7 +14717,10 @@ export const zh_TW: EnTranslations = {
           "venomAmbush": "抬頭看看，小飛蟲們。",
           "venomThreads": "小心絲線。",
           "necroSkeleton": "褪去那層煩人的血肉吧。",
-          "necroDivide": "你們有一半已經屬於我了。"
+          "necroDivide": "你們有一半已經屬於我了。",
+          "emberEruption": "熔爐的地面裂開了！",
+          "bruteCharge": "無處可逃！",
+          "bruteDazed": "呃啊！我的頭！"
         },
         "log": {
           "corruptionMarked": "深淵腐化滲入了你的身體。在它破裂之前淨化它！",

@@ -2,9 +2,14 @@
 //   (a) Undertow: a cast at his feet, then the current drags everyone toward
 //       him, then a breaking wave hits whoever is still close and throws
 //       everyone in the room back. Running out against the pull is the dodge.
-//   (b) Abyssal Corruption: marked players must press the EXTRA ACTION button
-//       (Purify, a short channel: no casting or swinging while it runs) before
-//       the mark ruptures, which kills.
+//   (b) Abyssal Corruption: from the pull, every player carries a personal
+//       corruption bar that fills steadily. The EXTRA ACTION button (Purify, a
+//       short channel: no casting or swinging while it runs) empties it
+//       WHENEVER the player chooses, and leaves a pool of the washed-out
+//       corruption under them that stings and corrupts whoever stands in it,
+//       so where to cleanse matters. A full bar ruptures and kills.
+//       With (b), tentacles burst from the floor at telegraphed spots, on the
+//       players and across the room.
 
 import {
   RIFT_KIT_AURA,
@@ -15,21 +20,42 @@ import { isExtraActionCast } from '../../extra_action';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { corruptionRuptures, riftKitSlots, undertowStep } from './rules';
+import { spacedSpots } from './placement';
+import { heatRate, undertowStep } from './rules';
 import {
   addEffect,
   clearBossBar,
+  kitFloorProbe,
   kitHit,
+  kitPlayers,
   kitYell,
   nextEffectId,
   removeAuraById,
   removeEffect,
   setBossBar,
 } from './shared';
-import type { RiftBossKitState, RiftKitCorruptionView, RiftKitUndertowView } from './types';
+import type {
+  RiftBossKitState,
+  RiftKitCorruptionView,
+  RiftKitTentacleView,
+  RiftKitUndertowView,
+} from './types';
 
 const U = RIFT_KIT_TUNING.undertow;
 const C = RIFT_KIT_TUNING.corruption;
+const POOL = RIFT_KIT_TUNING.corruptionPool;
+const TN = RIFT_KIT_TUNING.tentacles;
+/** The view publishes corruption in steps of this many points (wire churn). */
+const STEP = 2;
+
+function quantize(v: number): number {
+  return Math.floor(v / STEP) * STEP;
+}
+
+function corruptionView(state: RiftBossKitState): RiftKitCorruptionView | null {
+  for (const e of state.effects) if (e.kind === 'corruption') return e;
+  return null;
+}
 
 export function startUndertow(ctx: SimContext, boss: Entity, state: RiftBossKitState): void {
   const total = U.castSec;
@@ -50,63 +76,122 @@ export function startUndertow(ctx: SimContext, boss: Entity, state: RiftBossKitS
   kitYell(ctx, boss, 'The deep pulls you home!');
 }
 
-export function startCorruption(
+/** Light every player's corruption bar (the mechanic's one start). */
+export function startCorruption(ctx: SimContext, boss: Entity, state: RiftBossKitState): boolean {
+  if (corruptionView(state)) return false;
+  addEffect(state, {
+    kind: 'corruption',
+    id: nextEffectId(state),
+    max: C.max,
+    entries: [],
+    remaining: 3600,
+    total: 3600,
+  });
+  state.poolTick = POOL.tickSec;
+  kitYell(ctx, boss, 'The abyss festers in you.');
+  return true;
+}
+
+/** The corruption meter worn as an aura: its stacks are what the Purify
+ *  button shows and fills (extra_action.ts meterMax). */
+function wearCorruption(ctx: SimContext, boss: Entity, p: Entity, value: number): void {
+  const shown = Math.floor(value);
+  const aura = p.auras.find((a) => a.id === RIFT_KIT_AURA.corruption);
+  if (aura) {
+    aura.value = shown;
+    aura.stacks = shown;
+    return;
+  }
+  ctx.applyAura(p, {
+    id: RIFT_KIT_AURA.corruption,
+    name: RIFT_KIT_NAMES.corruption,
+    kind: 'internal_cd',
+    remaining: 3600,
+    duration: 3600,
+    permanent: true,
+    value: shown,
+    stacks: shown,
+    sourceId: boss.id,
+    school: 'shadow',
+    encounterOwned: true,
+  } as Parameters<SimContext['applyAura']>[1]);
+}
+
+/** The extra action landed: the bar empties and the corruption pools at the
+ *  player's feet. False (with an error line) when there is too little to
+ *  wash out. */
+export function purifyCorruption(ctx: SimContext, p: Entity): boolean {
+  for (const inst of ctx.riftInstances) {
+    const state = inst.riftBossKit;
+    if (!state || state.boss !== 'tide') continue;
+    const value = state.corruption.get(p.id);
+    if (value === undefined) continue;
+    const boss = ctx.entities.get(state.bossId);
+    if (!boss || !kitPlayers(ctx, inst).some((q) => q.id === p.id)) break;
+    if (value < C.minPurify) break;
+    state.corruption.set(p.id, 0);
+    wearCorruption(ctx, boss, p, 0);
+    const view = corruptionView(state);
+    if (view) for (const entry of view.entries) if (entry.id === p.id) entry.value = 0;
+    addEffect(state, {
+      kind: 'pool',
+      id: nextEffectId(state),
+      ownerId: p.id,
+      x: p.pos.x,
+      z: p.pos.z,
+      radius: POOL.radius,
+      remaining: POOL.durationSec,
+      total: POOL.durationSec,
+    });
+    return true;
+  }
+  ctx.error(p.id, 'That ability is not ready yet.');
+  return false;
+}
+
+/** Tentacles (B+, not busy): telegraphed spots on players and across the room. */
+export function startTentacles(
   ctx: SimContext,
+  inst: RiftInstance,
   boss: Entity,
   state: RiftBossKitState,
   players: readonly Entity[],
-): void {
-  if (players.length === 0) return;
-  const count = riftKitSlots(state.budget).tempo && players.length >= 3 ? C.tempoTargets : 1;
+): boolean {
+  if (players.length === 0) return false;
+  const count = Math.min(TN.maxCount, TN.count + Math.floor(players.length / 2));
+  const probe = kitFloorProbe(ctx, inst);
+  const refLift = probe.lift(boss.pos.x, boss.pos.z);
+  // One tentacle under each of up to `count` players (rng-shuffled), the rest anywhere.
   const pool = [...players];
-  for (let i = 0; i < count && pool.length > 0; i++) {
-    const victim = pool.splice(ctx.rng.int(0, pool.length - 1), 1)[0];
-    ctx.applyAura(victim, {
-      id: RIFT_KIT_AURA.corruption,
-      name: RIFT_KIT_NAMES.corruption,
-      kind: 'internal_cd',
-      remaining: C.durationSec,
-      duration: C.durationSec,
-      value: 0,
-      sourceId: boss.id,
-      school: 'shadow',
-      encounterOwned: true,
-    });
+  const anchors: { x: number; z: number }[] = [];
+  while (anchors.length < count && pool.length > 0) {
+    const p = pool.splice(ctx.rng.int(0, pool.length - 1), 1)[0];
+    anchors.push({ x: p.pos.x, z: p.pos.z });
+  }
+  const spots = spacedSpots((lo, hi) => ctx.rng.range(lo, hi), probe, {
+    center: { x: boss.pos.x, z: boss.pos.z },
+    anchors,
+    count,
+    scatter: 1.5,
+    fieldRadius: TN.fieldRadius,
+    minSpacing: TN.minSpacing,
+    radius: TN.radius,
+    refLift,
+    attempts: 8,
+  });
+  for (const at of spots) {
     addEffect(state, {
-      kind: 'corruption',
+      kind: 'tentacle',
       id: nextEffectId(state),
-      phase: 'marked',
-      targetId: victim.id,
-      purifying: false,
-      remaining: C.durationSec,
-      total: C.durationSec,
-    });
-    ctx.emit({
-      type: 'log',
-      text: 'Abyssal Corruption seeps into you. Purify it before it ruptures!',
-      color: '#7fd6c8',
-      pid: victim.id,
+      phase: 'warn',
+      x: at.x,
+      z: at.z,
+      radius: TN.radius,
+      remaining: TN.warnSec,
+      total: TN.warnSec,
     });
   }
-  state.busy = 'corruption';
-  kitYell(ctx, boss, 'The abyss festers in you.');
-}
-
-/** The extra action landed: the mark is washed away. */
-export function purifyCorruption(ctx: SimContext, p: Entity): void {
-  removeAuraById(ctx, p, RIFT_KIT_AURA.corruption);
-  for (const inst of ctx.riftInstances) {
-    const state = inst.riftBossKit;
-    if (!state) continue;
-    for (const e of state.effects) {
-      if (e.kind !== 'corruption' || e.targetId !== p.id || e.phase !== 'marked') continue;
-      e.phase = 'purified';
-      e.purifying = false;
-      e.remaining = 1;
-      e.total = 1;
-      state.dirty = true;
-    }
-  }
+  return spots.length > 0;
 }
 
 function tickUndertow(
@@ -165,50 +250,136 @@ function tickCorruption(
   ctx: SimContext,
   boss: Entity,
   state: RiftBossKitState,
-  e: RiftKitCorruptionView,
+  view: RiftKitCorruptionView,
   players: readonly Entity[],
 ): void {
-  const victim = ctx.entities.get(e.targetId);
-  e.remaining -= DT;
-  if (e.phase === 'marked') {
-    // Dead, gone, or off the floor (hearth, leave): the mark simply lifts; it
-    // never ruptures on someone outside the rift.
-    if (!victim || victim.dead || !players.some((p) => p.id === victim.id)) {
-      if (victim) removeAuraById(ctx, victim, RIFT_KIT_AURA.corruption);
-      removeEffect(state, e.id);
-    } else {
-      const purifying = isExtraActionCast(victim.castingAbility);
-      if (purifying !== e.purifying) {
-        e.purifying = purifying;
-        state.dirty = true;
-      }
-      if (corruptionRuptures(e.remaining, false)) {
-        removeAuraById(ctx, victim, RIFT_KIT_AURA.corruption);
-        if (isExtraActionCast(victim.castingAbility)) ctx.cancelCast(victim);
-        // The one-shot: the boulder/death-zone pattern, flat hp + max hp.
-        ctx.dealDamage(
-          boss,
-          victim,
-          victim.hp + victim.maxHp,
-          false,
-          'shadow',
-          RIFT_KIT_NAMES.corruptionDetonate,
-          'hit',
-          true,
-        );
-        e.phase = 'rupture';
-        e.remaining = 1;
-        e.total = 1;
-        state.dirty = true;
+  // Players who left the floor (or died) drop their bar.
+  for (const id of [...state.corruption.keys()]) {
+    if (players.some((p) => p.id === id)) continue;
+    const gone = ctx.entities.get(id);
+    if (gone) removeAuraById(ctx, gone, RIFT_KIT_AURA.corruption);
+    state.corruption.delete(id);
+  }
+  const rate = heatRate(C.perSec, state.budget);
+  const pools = state.effects.filter((e) => e.kind === 'pool');
+  let changed = false;
+  const entries: RiftKitCorruptionView['entries'] = [];
+  for (const p of players) {
+    let value = state.corruption.get(p.id);
+    if (value === undefined) {
+      value = 0;
+      changed = true;
+    }
+    const before = quantize(value);
+    let gain = rate;
+    for (const pool of pools) {
+      const dx = p.pos.x - pool.x;
+      const dz = p.pos.z - pool.z;
+      if (dx * dx + dz * dz <= pool.radius * pool.radius) {
+        gain += C.poolPerSec;
+        break;
       }
     }
-  } else if (e.remaining <= 1e-6) {
+    const prev = value;
+    value = Math.min(C.max, value + gain * DT);
+    // One personal warning as the bar crosses into its last quarter.
+    if (prev < C.max * C.warnShare && value >= C.max * C.warnShare) {
+      ctx.emit({
+        type: 'log',
+        text: 'Abyssal Corruption seeps into you. Purify it before it ruptures!',
+        color: '#7fd6c8',
+        pid: p.id,
+      });
+    }
+    if (value >= C.max - 1e-6) {
+      // The rupture: the boulder/death-zone pattern, flat hp + max hp.
+      removeAuraById(ctx, p, RIFT_KIT_AURA.corruption);
+      if (isExtraActionCast(p.castingAbility)) ctx.cancelCast(p);
+      ctx.dealDamage(
+        boss,
+        p,
+        p.hp + p.maxHp,
+        false,
+        'shadow',
+        RIFT_KIT_NAMES.corruptionDetonate,
+        'hit',
+        true,
+      );
+      addEffect(state, {
+        kind: 'rupture',
+        id: nextEffectId(state),
+        targetId: p.id,
+        remaining: 1,
+        total: 1,
+      });
+      value = 0;
+      changed = true;
+    }
+    state.corruption.set(p.id, value);
+    if (!p.dead) wearCorruption(ctx, boss, p, value);
+    const purifying = isExtraActionCast(p.castingAbility);
+    const old = view.entries.find((x) => x.id === p.id);
+    if (quantize(value) !== before || old?.purifying !== purifying) changed = true;
+    entries.push({ id: p.id, value: quantize(value), purifying });
+  }
+  if (changed || entries.length !== view.entries.length) {
+    view.entries = entries;
+    state.dirty = true;
+  }
+}
+
+/** The pools sting whoever stands in them, once a second, all together. */
+function tickPools(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  players: readonly Entity[],
+): void {
+  state.poolTick -= DT;
+  const sting = state.poolTick <= 1e-6;
+  if (sting) state.poolTick += POOL.tickSec;
+  for (const e of [...state.effects]) {
+    if (e.kind !== 'pool') continue;
+    e.remaining -= DT;
+    if (e.remaining <= 1e-6) {
+      removeEffect(state, e.id);
+      continue;
+    }
+    if (!sting) continue;
+    for (const p of players) {
+      const dx = p.pos.x - e.x;
+      const dz = p.pos.z - e.z;
+      if (dx * dx + dz * dz <= e.radius * e.radius)
+        kitHit(ctx, boss, state, p, POOL, 'shadow', RIFT_KIT_NAMES.corruptionPool, true);
+    }
+  }
+}
+
+function tickTentacle(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitTentacleView,
+  players: readonly Entity[],
+): void {
+  e.remaining -= DT;
+  if (e.remaining > 1e-6) return;
+  if (e.phase === 'slam') {
     removeEffect(state, e.id);
+    return;
   }
-  if (state.busy === 'corruption' && !state.effects.some((x) => x.kind === 'corruption')) {
-    state.busy = null;
-    state.spacing = RIFT_KIT_TUNING.spacingSec;
+  const r2 = e.radius * e.radius;
+  for (const p of players) {
+    const dx = p.pos.x - e.x;
+    const dz = p.pos.z - e.z;
+    // Dodgeable (a telegraphed circle), so not capped.
+    if (dx * dx + dz * dz <= r2)
+      kitHit(ctx, boss, state, p, TN, 'shadow', RIFT_KIT_NAMES.tentacle, false);
   }
+  e.phase = 'slam';
+  e.remaining = TN.slamSec;
+  e.total = TN.slamSec;
+  state.dirty = true;
 }
 
 export function tickTideEffects(
@@ -220,22 +391,29 @@ export function tickTideEffects(
 ): void {
   for (const e of [...state.effects]) {
     if (e.kind === 'undertow') tickUndertow(ctx, boss, state, e, players);
-    else if (e.kind === 'corruption') tickCorruption(ctx, boss, state, e, players);
+    else if (e.kind === 'tentacle') tickTentacle(ctx, boss, state, e, players);
+    else if (e.kind === 'rupture') {
+      e.remaining -= DT;
+      if (e.remaining <= 1e-6) removeEffect(state, e.id);
+    }
   }
+  tickPools(ctx, boss, state, players);
+  const view = corruptionView(state);
+  if (view) tickCorruption(ctx, boss, state, view, players);
 }
 
-/** Teardown (evade, death, floor reset): every mark comes off. */
+/** Teardown (evade, death, floor reset): every bar comes off. */
 export function clearTide(
   ctx: SimContext,
   boss: Entity | undefined,
   state: RiftBossKitState,
 ): void {
-  for (const e of state.effects) {
-    if (e.kind !== 'corruption') continue;
-    const victim = ctx.entities.get(e.targetId);
-    if (victim) removeAuraById(ctx, victim, RIFT_KIT_AURA.corruption);
+  for (const id of state.corruption.keys()) {
+    const p = ctx.entities.get(id);
+    if (p) removeAuraById(ctx, p, RIFT_KIT_AURA.corruption);
   }
-  if (boss) {
+  state.corruption.clear();
+  if (boss && state.boss === 'tide') {
     boss.riftKitHold = false;
     clearBossBar(boss, RIFT_KIT_NAMES.undertow);
   }

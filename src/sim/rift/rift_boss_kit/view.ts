@@ -37,6 +37,8 @@ export function riftBossKitView(inst: RiftInstance, state: RiftBossKitState): Ri
             : {}),
           ...('entries' in e ? { entries: e.entries.map((h) => ({ ...h })) } : {}),
           ...('held' in e ? { held: round2(e.held), power: round2(e.power) } : {}),
+          ...('lines' in e ? { lines: e.lines.map((l) => ({ ...l })) } : {}),
+          ...('pillars' in e ? { pillars: e.pillars.map((p) => ({ ...p })) } : {}),
         }) as RiftKitEffectView,
     ),
   };

@@ -4,7 +4,9 @@
 //       stops and flares, then she drops onto whoever stands under it: a big
 //       hit there and a small venom splash round it. Walking out from under
 //       the shadow is the dodge.
-//   (b) Silken Snare: faint threads of silk are strung across the floor.
+//   (b) Silken Snare: faint threads of silk are strung across the floor, only
+//       ever across open, flat floor on her tier (never over stairs, steps or
+//       props: placement.ts strandOnFlatFloor samples the floor along each).
 //       Touching one snaps it and she pounces on whoever touched it (while she
 //       is on the ceiling, her shadow turns on them instead).
 
@@ -12,10 +14,12 @@ import { RIFT_KIT_NAMES, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_ki
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
+import { strandOnFlatFloor } from './placement';
 import { riftKitSlots, segmentDistance, stalkStep } from './rules';
 import {
   addEffect,
   clearBossBar,
+  kitFloorProbe,
   kitHit,
   kitYell,
   nextEffectId,
@@ -154,17 +158,22 @@ function tickAmbush(
 
 export function startThreads(
   ctx: SimContext,
+  inst: RiftInstance,
   boss: Entity,
   state: RiftBossKitState,
   players: readonly Entity[],
 ): boolean {
   if (state.effects.some((e) => e.kind === 'threads')) return false;
   const count = riftKitSlots(state.budget).tempo ? TH.tempoCount : TH.count;
+  const probe = kitFloorProbe(ctx, inst);
+  // Her tier: the floor she fights on (the boss is on the ground here; the
+  // ambush lifts her, but the threads never start mid-climb: busy gate).
+  const refLift = probe.lift(boss.pos.x, boss.pos.z);
   const threads: RiftKitThread[] = [];
   for (let i = 0; i < count; i++) {
-    // A few tries per thread to keep it off every player (no instant pounce);
-    // a thread with no clean spot is skipped.
-    for (let attempt = 0; attempt < 6; attempt++) {
+    // A few tries per thread to keep it on flat open floor and off every
+    // player (no instant pounce); a thread with no clean spot is skipped.
+    for (let attempt = 0; attempt < TH.attempts; attempt++) {
       const a = ctx.rng.range(0, Math.PI * 2);
       const r = ctx.rng.range(2, TH.fieldRadius * 0.8);
       const dir = ctx.rng.range(0, Math.PI);
@@ -178,6 +187,7 @@ export function startThreads(
         bz: cz + Math.cos(dir) * half,
         snapped: false,
       };
+      if (!strandOnFlatFloor(t, probe, TH.floorSamples, refLift, TH.maxRise)) continue;
       if (players.every((p) => segmentDistance(p.pos, t.ax, t.az, t.bx, t.bz) > TH.clearance)) {
         threads.push(t);
         break;

@@ -5,9 +5,14 @@
 //       one; every pass makes it colder for good. A carrier who holds it past
 //       the hold limit lets it shatter on the whole room. It thaws when its
 //       own clock runs out, so the group trades it a few times and is done.
+//       With no ally in reach (solo, or the group spread out) the button
+//       throws it into the nearest Frozen Echo instead (both shatter), and
+//       with no echo either the carrier hurls it at Kaelvyr: he is stunned
+//       and hurt, and the heart lodges in him before it returns.
 //   (b) Frozen Echoes: he strikes with a telegraphed frost attack (Rime Breath,
 //       a cone, or Rime Nova, a ring) every few seconds, and every 20 seconds
-//       he leaves a frozen copy of himself where he stands. The echo holds,
+//       he leaves a frozen copy of himself where he stands and blinks away
+//       from it in an ice burst, so the two never overlap. The echo holds,
 //       repeats his LAST strike once from where it stands, then shatters, so
 //       the room watches him and his echoes at once.
 
@@ -22,10 +27,12 @@ import { extraActionById, extraActionCooldownKey } from '../../extra_action';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
+import { flatWalk } from './placement';
 import { heartHoldLimit, heartPower, heartRecipient, inFrostStrike } from './rules';
 import {
   addEffect,
   clearBossBar,
+  kitFloorProbe,
   kitHit,
   kitPlayers,
   kitYell,
@@ -83,6 +90,7 @@ export function startHeart(
     id: nextEffectId(state),
     phase: 'held',
     carrierId: carrier.id,
+    throwerId: null,
     passes: 0,
     held: 0,
     holdLimit: heartHoldLimit(players.length, H),
@@ -122,10 +130,7 @@ export function passHeart(ctx: SimContext, p: Entity): boolean {
       H.passRange,
     );
     const to = toId !== null ? ctx.entities.get(toId) : undefined;
-    if (!to) {
-      ctx.error(p.id, 'Out of range.');
-      return false;
-    }
+    if (!to) return throwHeartAlone(ctx, boss, state, e, p);
     removeAuraById(ctx, p, RIFT_KIT_AURA.frozenHeart);
     giveHeart(ctx, boss, to, e.remaining);
     e.carrierId = to.id;
@@ -137,6 +142,7 @@ export function passHeart(ctx: SimContext, p: Entity): boolean {
       id: nextEffectId(state),
       fromId: p.id,
       toId: to.id,
+      target: 'ally',
       remaining: 0.5,
       total: 0.5,
     });
@@ -150,6 +156,85 @@ export function passHeart(ctx: SimContext, p: Entity): boolean {
   }
   ctx.error(p.id, 'That ability is not ready yet.');
   return false;
+}
+
+/** No ally in reach: the nearest Frozen Echo in range catches the heart and
+ *  both shatter; with no echo either, the heart is hurled at Kaelvyr. */
+function throwHeartAlone(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitHeartView,
+  p: Entity,
+): boolean {
+  const r2 = H.passRange * H.passRange;
+  let echo: RiftKitEchoView | null = null;
+  let bestD = Number.POSITIVE_INFINITY;
+  for (const x of state.effects) {
+    if (x.kind !== 'echo' || x.phase === 'shatter' || !ctx.entities.has(x.echoId)) continue;
+    const d = (x.x - p.pos.x) ** 2 + (x.z - p.pos.z) ** 2;
+    if (d <= r2 && d < bestD) {
+      bestD = d;
+      echo = x;
+    }
+  }
+  if (echo) {
+    addEffect(state, {
+      kind: 'heartPass',
+      id: nextEffectId(state),
+      fromId: p.id,
+      toId: echo.echoId,
+      target: 'echo',
+      remaining: 0.5,
+      total: 0.5,
+    });
+    // The echo shatters before it can repeat anything.
+    for (const x of [...state.effects]) {
+      if (x.kind === 'frostStrike' && x.sourceId === echo.echoId && x.phase === 'cast')
+        removeEffect(state, x.id);
+    }
+    dropEcho(ctx, state, echo.echoId);
+    echo.phase = 'shatter';
+    echo.remaining = E.shatterSec;
+    echo.total = E.shatterSec;
+    endHeart(ctx, state, e, 'thawed');
+    return true;
+  }
+  if ((boss.pos.x - p.pos.x) ** 2 + (boss.pos.z - p.pos.z) ** 2 > r2 || boss.dead) {
+    ctx.error(p.id, 'Out of range.');
+    return false;
+  }
+  removeAuraById(ctx, p, RIFT_KIT_AURA.frozenHeart);
+  addEffect(state, {
+    kind: 'heartPass',
+    id: nextEffectId(state),
+    fromId: p.id,
+    toId: boss.id,
+    target: 'boss',
+    remaining: 0.5,
+    total: 0.5,
+  });
+  ctx.applyAura(boss, {
+    id: RIFT_KIT_AURA.heartStun,
+    name: RIFT_KIT_NAMES.heartHurl,
+    kind: 'stun',
+    remaining: H.hurl.stunSec,
+    duration: H.hurl.stunSec,
+    value: 0,
+    // The kit's own stun (a player-sourced one would ride player CC rules).
+    sourceId: boss.id,
+    school: 'frost',
+  } as Parameters<SimContext['applyAura']>[1]);
+  const amount = Math.max(1, Math.round(boss.maxHp * H.hurl.bossMaxHpShare));
+  ctx.dealDamage(p, boss, amount, false, 'frost', RIFT_KIT_NAMES.heartHurl, 'hit', true);
+  e.phase = 'lodged';
+  e.carrierId = boss.id;
+  e.throwerId = p.id;
+  e.held = 0;
+  e.holdLimit = H.hurl.lodgeSec;
+  e.power = heartPower(0, e.passes, H);
+  state.dirty = true;
+  return true;
 }
 
 function endHeart(
@@ -175,6 +260,10 @@ function tickHeart(
   players: readonly Entity[],
 ): void {
   e.remaining -= DT;
+  if (e.phase === 'lodged') {
+    tickLodged(ctx, boss, state, e, players);
+    return;
+  }
   if (e.phase !== 'held') {
     if (e.remaining <= 1e-6) removeEffect(state, e.id);
     return;
@@ -214,6 +303,62 @@ function tickHeart(
     }
     endHeart(ctx, state, e, 'shatter');
   }
+}
+
+/** The heart sits in Kaelvyr, then comes back to whoever hurled it (else
+ *  the first player on the floor). It still thaws on its own clock. */
+function tickLodged(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitHeartView,
+  players: readonly Entity[],
+): void {
+  if (e.remaining <= 1e-6) {
+    e.phase = 'thawed';
+    e.remaining = 0.8;
+    e.total = 0.8;
+    state.dirty = true;
+    finishMechanic(state);
+    return;
+  }
+  e.held += DT;
+  if (ctx.tickCount % 5 === 0) state.dirty = true;
+  if (e.held < e.holdLimit - 1e-6) return;
+  const back = players.find((p) => p.id === e.throwerId) ?? players[0];
+  if (!back) {
+    e.phase = 'thawed';
+    e.remaining = 0.8;
+    e.total = 0.8;
+    state.dirty = true;
+    finishMechanic(state);
+    return;
+  }
+  giveHeart(ctx, boss, back, e.remaining);
+  addEffect(state, {
+    kind: 'heartPass',
+    id: nextEffectId(state),
+    fromId: boss.id,
+    toId: back.id,
+    target: 'ally',
+    remaining: 0.5,
+    total: 0.5,
+  });
+  e.phase = 'held';
+  e.carrierId = back.id;
+  e.throwerId = null;
+  e.passes += 1;
+  e.held = 0;
+  e.holdLimit = heartHoldLimit(players.length, H);
+  e.power = heartPower(0, e.passes, H);
+  state.heartTick = H.tickSec;
+  state.dirty = true;
+  ctx.emit({
+    type: 'log',
+    text: 'A Frozen Heart beats in your chest. Pass it on before it shatters!',
+    color: '#9fe3ff',
+    pid: back.id,
+  });
 }
 
 function strikeShape(
@@ -287,10 +432,32 @@ function tickFrostStrike(
   state.dirty = true;
 }
 
-export function startEcho(ctx: SimContext, boss: Entity, state: RiftBossKitState): boolean {
+export function startEcho(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+): boolean {
   const template = MOBS[boss.templateId];
   if (!template) return false;
+  // Never mid-strike: the strike owns where he stands (the row retries).
+  if (boss.riftKitHold) return false;
   const at = ctx.groundPos(boss.pos.x, boss.pos.z);
+  // Where he blinks to: the first clear, flat spot round him (rng start angle,
+  // eight bearings, then a shorter hop), so the echo always stands apart.
+  const probe = kitFloorProbe(ctx, inst);
+  const refLift = probe.lift(at.x, at.z);
+  const start = ctx.rng.range(0, Math.PI * 2);
+  let to: { x: number; z: number } | null = null;
+  for (const dist of [E.blinkDist, (E.blinkDist + E.minBlinkDist) / 2, E.minBlinkDist]) {
+    for (let i = 0; i < 8 && !to; i++) {
+      const a = start + (i * Math.PI) / 4;
+      const q = { x: at.x + Math.sin(a) * dist, z: at.z + Math.cos(a) * dist };
+      if (flatWalk(probe, at, q, 0.8, refLift, 0.08, 0.75)) to = q;
+    }
+    if (to) break;
+  }
+  if (!to) return false;
   const echo = createMob(ctx.nextId++, template, boss.level, at);
   echo.name = boss.name;
   echo.color = boss.color;
@@ -314,6 +481,22 @@ export function startEcho(ctx: SimContext, boss: Entity, state: RiftBossKitState
     facing: boss.facing,
     remaining: E.holdSec,
     total: E.holdSec,
+  });
+  const g = ctx.groundPos(to.x, to.z);
+  boss.pos.x = g.x;
+  boss.pos.y = g.y;
+  boss.pos.z = g.z;
+  boss.prevPos = { ...boss.pos };
+  addEffect(state, {
+    kind: 'blink',
+    id: nextEffectId(state),
+    bossId: boss.id,
+    fromX: at.x,
+    fromZ: at.z,
+    toX: g.x,
+    toZ: g.z,
+    remaining: E.blinkSec,
+    total: E.blinkSec,
   });
   return true;
 }
@@ -370,7 +553,7 @@ export function tickFrostEffects(
     if (e.kind === 'heart') tickHeart(ctx, boss, state, e, players);
     else if (e.kind === 'frostStrike') tickFrostStrike(ctx, boss, state, e, players);
     else if (e.kind === 'echo') tickEcho(ctx, state, e);
-    else if (e.kind === 'heartPass') {
+    else if (e.kind === 'heartPass' || e.kind === 'blink') {
       e.remaining -= DT;
       if (e.remaining <= 1e-6) removeEffect(state, e.id);
     }
@@ -384,6 +567,7 @@ export function clearFrost(ctx: SimContext, boss: Entity | undefined, state: Rif
     const carrier = ctx.entities.get(e.carrierId);
     if (carrier) removeAuraById(ctx, carrier, RIFT_KIT_AURA.frozenHeart);
   }
+  if (boss && state.boss === 'frost') removeAuraById(ctx, boss, RIFT_KIT_AURA.heartStun);
   if (state.boss === 'frost') {
     for (const id of state.raisedIds) if (ctx.entities.has(id)) ctx.dropEntity(id);
     state.raisedIds = [];
