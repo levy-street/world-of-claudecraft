@@ -402,6 +402,8 @@ export interface RiftBossKitState {
   chargeHitIds: number[];
   /** Durgan: the next stone pillar id. */
   nextPillarId: number;
+  /** Kaelvyr: the live heart was already hurled at him (once per heart). */
+  heartHurled: boolean;
   /** Set when the view changed; the tick emits and clears it. */
   dirty: boolean;
   /** Tick of the last emit (stamina updates are throttled). */

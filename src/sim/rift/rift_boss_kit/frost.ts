@@ -81,6 +81,7 @@ export function startHeart(
   players: readonly Entity[],
 ): void {
   if (players.length === 0) return;
+  state.heartHurled = false;
   const others = players.filter((p) => p.id !== boss.aggroTargetId);
   const pool = others.length > 0 ? others : players;
   const carrier = pool[ctx.rng.int(0, pool.length - 1)];
@@ -160,6 +161,11 @@ export function passHeart(ctx: SimContext, p: Entity): boolean {
 
 /** No ally in reach: the nearest Frozen Echo in range catches the heart and
  *  both shatter; with no echo either, the heart is hurled at Kaelvyr. */
+/** Is Kaelvyr reeling from a hurled heart? (His strikes and blinks wait.) */
+function heartStunned(boss: Entity): boolean {
+  return boss.auras.some((a) => a.id === RIFT_KIT_AURA.heartStun);
+}
+
 function throwHeartAlone(
   ctx: SimContext,
   boss: Entity,
@@ -204,6 +210,12 @@ function throwHeartAlone(
     ctx.error(p.id, 'Out of range.');
     return false;
   }
+  // Once per heart: a group that spreads out on purpose cannot stun-lock him.
+  if (state.heartHurled) {
+    ctx.error(p.id, 'That ability is not ready yet.');
+    return false;
+  }
+  state.heartHurled = true;
   removeAuraById(ctx, p, RIFT_KIT_AURA.frozenHeart);
   addEffect(state, {
     kind: 'heartPass',
@@ -383,7 +395,7 @@ export function startFrostStrike(
   state: RiftBossKitState,
   players: readonly Entity[],
 ): boolean {
-  if (players.length === 0 || boss.riftKitHold) return false;
+  if (players.length === 0 || boss.riftKitHold || heartStunned(boss)) return false;
   const target = players.find((p) => p.id === boss.aggroTargetId) ?? players[0];
   const shape = ctx.rng.int(0, 1) === 0 ? 'cone' : 'nova';
   const angle = Math.atan2(target.pos.x - boss.pos.x, target.pos.z - boss.pos.z);
@@ -440,8 +452,9 @@ export function startEcho(
 ): boolean {
   const template = MOBS[boss.templateId];
   if (!template) return false;
-  // Never mid-strike: the strike owns where he stands (the row retries).
-  if (boss.riftKitHold) return false;
+  // Never mid-strike: the strike owns where he stands (the row retries); never
+  // while a hurled heart stuns him (a stunned boss does not blink).
+  if (boss.riftKitHold || heartStunned(boss)) return false;
   const at = ctx.groundPos(boss.pos.x, boss.pos.z);
   // Where he blinks to: the first clear, flat spot round him (rng start angle,
   // eight bearings, then a shorter hop), so the echo always stands apart.

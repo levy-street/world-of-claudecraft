@@ -166,8 +166,8 @@ export function startThreads(
   if (state.effects.some((e) => e.kind === 'threads')) return false;
   const count = riftKitSlots(state.budget).tempo ? TH.tempoCount : TH.count;
   const probe = kitFloorProbe(ctx, inst);
-  // Her tier: the floor she fights on (the boss is on the ground here; the
-  // ambush lifts her, but the threads never start mid-climb: busy gate).
+  // Her tier: the floor under her x,z (the lift is read by position, never by
+  // her height, so a start while the ambush has her on the ceiling is fine).
   const refLift = probe.lift(boss.pos.x, boss.pos.z);
   const threads: RiftKitThread[] = [];
   for (let i = 0; i < count; i++) {

@@ -236,6 +236,7 @@ function tickCharge(
     const z0 = boss.pos.z;
     const g = ctx.groundPos(e.fromX + (e.toX - e.fromX) * k, e.fromZ + (e.toZ - e.fromZ) * k);
     boss.pos.x = g.x;
+    boss.pos.y = g.y;
     boss.pos.z = g.z;
     // Trample whoever the stretch he just covered passes over (once each).
     for (const p of players) {

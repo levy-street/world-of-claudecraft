@@ -253,7 +253,8 @@ function tickCorruption(
   view: RiftKitCorruptionView,
   players: readonly Entity[],
 ): void {
-  // Players who left the floor (or died) drop their bar.
+  // Players who left the floor (or died) drop their bar: a death is already the
+  // price, so a revived player starts clean at 0 (pinned in the feedback test).
   for (const id of [...state.corruption.keys()]) {
     if (players.some((p) => p.id === id)) continue;
     const gone = ctx.entities.get(id);

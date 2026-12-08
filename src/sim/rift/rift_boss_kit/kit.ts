@@ -290,6 +290,7 @@ function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBo
     poolTick: 1,
     chargeHitIds: [],
     nextPillarId: 0,
+    heartHurled: false,
     dirty: true,
     lastEmitTick: -1,
   };
