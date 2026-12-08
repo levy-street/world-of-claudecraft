@@ -244,17 +244,13 @@ export function parseChannelCommand(
 ): ChannelCommand | null {
   const match = /^\/(\S+)(\s*)/.exec(line.trimStart());
   if (!match) return null;
-  const token = match[1].toLowerCase();
-  const target =
-    token === 'g'
-      ? opts
-        ? opts.online
-          ? 'guild'
-          : 'general'
-        : undefined
-      : Object.hasOwn(CHANNEL_COMMAND_TOKENS, token)
-        ? CHANNEL_COMMAND_TOKENS[token]
-        : undefined;
+  const command = match[1].toLowerCase();
+  let target: ChatInputTintTarget | undefined;
+  if (command === 'g') {
+    if (opts) target = opts.online ? 'guild' : 'general';
+  } else if (Object.hasOwn(CHANNEL_COMMAND_TOKENS, command)) {
+    target = CHANNEL_COMMAND_TOKENS[command];
+  }
   if (target === undefined) return null;
   const complete = match[2] !== '';
   const bare = match[0].length === line.trimStart().length;
