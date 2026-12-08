@@ -1,29 +1,36 @@
 // Krellun, the Depthmaw (ranked-rift tide kit boss): the Undertow (a water
 // vortex forming at the centre, the inward current dragging everyone in, then
-// a breaking ring wave thrown outward with spray) and Abyssal Corruption (ink
-// and tendrils on the marked player with a countdown ring, a holy column while
-// they Purify, a cleansing burst or a violent dark rupture at the end).
+// a breaking ring wave thrown outward with spray) and Abyssal Corruption:
+// every player's personal bar drawn on their body (a faint ink stain and a
+// couple of short tendrils that grow with the bar; past ~60 % a dark shroud,
+// taller tendrils and a tightening pressure ring that shifts red near full),
+// a holy column while they Purify, and the violent dark rupture of a full
+// bar. The pools a Purify leaves and the tentacles are rift_kit_abyss_fx.ts.
 //
 // The breaking wave reuses the Buried Hoard tide wave's look: its curled crest
 // cross-section (HOARD_TIDE_CREST_PROFILE) swept round a ring, drawn with the
 // tide wave's own undulating vertex-colour water materials and droplet
 // (HoardTideWaveResources). The wave-radius danger zone, the knock reach, the
-// flow rings, the mark, its aura and its countdown are actionable and draw on
-// every preset; spray, streaks, tendrils and motes are garnish. Soft edges are
+// flow rings, the corruption stain, its shroud and pressure ring are
+// actionable and draw on every preset; spray, streaks, tendrils and motes are garnish. Soft edges are
 // baked into vertex colour (rift_kit_tide_geometry.ts) so the water and the
 // light read as translucent, never as opaque bands that hide players.
 
 import * as THREE from 'three';
-import type { RiftKitCorruptionView, RiftKitUndertowView } from '../sim/rift/rift_boss_kit/types';
+import type {
+  RiftKitCorruptionView,
+  RiftKitPoolView,
+  RiftKitRuptureView,
+  RiftKitTentacleView,
+  RiftKitUndertowView,
+} from '../sim/rift/rift_boss_kit/types';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import { createHoardTideWaveResources, type HoardTideWaveResources } from './hoard_tide_wave_fx';
 import {
   RIFT_KIT_CORRUPTION_INK,
   RIFT_KIT_PURIFY_COLOR,
-  type RiftKitCorruptionPlan,
   type RiftKitPalette,
   type RiftKitWavePlan,
-  riftKitCorruptionPlanInto,
   riftKitEffectKey,
   riftKitPalette,
   riftKitProgress,
@@ -31,7 +38,13 @@ import {
   riftKitUndertowFlowFraction,
   riftKitUndertowWavePlanInto,
 } from './rift_boss_kit_fx_core';
-import { BurstPool, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
+import { RiftKitAbyssFx } from './rift_kit_abyss_fx';
+import { BurstPool, type KitAnchor, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
+import {
+  RIFT_KIT_CORRUPTION_TENDRILS,
+  type RiftKitCorruptionLook,
+  riftKitCorruptionLookInto,
+} from './rift_kit_mechanics_fx_core';
 import {
   funnelGeometry,
   inkVeinGeometry,
@@ -46,8 +59,8 @@ const P: RiftKitPalette = riftKitPalette('tide');
 const DRAPE_SEGMENTS = 72;
 const FLOW_RINGS = 5;
 const STREAKS = 18;
-const CORRUPTION_SLOTS = 3;
-const TENDRILS = 5;
+const CORRUPTION_SLOTS = 5;
+const TENDRILS = RIFT_KIT_CORRUPTION_TENDRILS;
 const RUPTURE_RED = 0xff2a3a;
 
 type Glow = THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
@@ -94,8 +107,24 @@ export class RiftKitTideFx {
   private readonly hideEachFrame: THREE.Object3D[] = [];
   private readonly waveMeshes: readonly THREE.Mesh[];
   private readonly drapeMeshes: readonly Glow[];
-  private slotCursor = 0;
-  private readonly corruption: RiftKitCorruptionPlan = { ringRadius: 0, urgency: 0, pulseHz: 0 };
+  private readonly corruption: RiftKitCorruptionLook = {
+    k: 0,
+    shown: false,
+    ink: 0,
+    inkRadius: 0,
+    veins: 0,
+    heavy: 0,
+    urgency: 0,
+    tendrils: 0,
+    tendrilHeight: 0,
+    shroud: 0,
+    ringRadius: 0,
+    pulseHz: 0,
+  };
+  /** Roster slots purifying last frame (a fresh channel flashes once). */
+  private purifyMask = 0;
+  /** The corruption pools and the tentacles (rift_kit_abyss_fx.ts). */
+  private readonly abyss: RiftKitAbyssFx;
   private readonly wave: RiftKitWavePlan = { radius: 0, height: 0, alpha: 0 };
   private readonly dummy = new THREE.Object3D();
   private readonly red = new THREE.Color(RUPTURE_RED);
@@ -106,6 +135,7 @@ export class RiftKitTideFx {
     private readonly fx: KitFx,
   ) {
     const { res, geo } = fx;
+    this.abyss = new RiftKitAbyssFx(root, fx);
     this.water = createHoardTideWaveResources();
     this.spray = new BurstPool(
       root,
@@ -279,11 +309,12 @@ export class RiftKitTideFx {
 
   begin(): void {
     this.edges.begin();
-    this.slotCursor = 0;
+    this.abyss.begin();
   }
 
   reset(): void {
     for (const m of this.hideEachFrame) m.visible = false;
+    this.abyss.reset();
   }
 
   end(dt: number): void {
@@ -291,11 +322,22 @@ export class RiftKitTideFx {
     this.spray.update(dt);
     this.moteClock += dt;
     if (this.moteClock > 0.1) this.moteClock = 0;
+    this.abyss.end(dt);
   }
 
   clear(): void {
     this.edges.clear();
     this.undertowKey = -1;
+    this.purifyMask = 0;
+    this.abyss.clear();
+  }
+
+  pool(e: RiftKitPoolView, instanceId: number): void {
+    this.abyss.pool(e, instanceId);
+  }
+
+  tentacle(e: RiftKitTentacleView, instanceId: number): void {
+    this.abyss.tentacle(e, instanceId);
   }
 
   dispose(): void {
@@ -531,140 +573,150 @@ export class RiftKitTideFx {
 
   // ------------------------------------------------------------ corruption
 
-  corruptionMark(e: RiftKitCorruptionView, instanceId: number): void {
+  /** Every player's corruption bar on their body, and the Purify channel. */
+  corruptionMark(e: RiftKitCorruptionView, _instanceId: number): void {
     const fx = this.fx;
-    const entered = this.edges.enter(
-      riftKitEffectKey(instanceId, e.id),
-      e.phase === 'marked' && e.purifying ? 'purifying' : e.phase,
-    );
+    let used = 0;
+    let mask = 0;
+    for (let i = 0; i < e.entries.length && used < CORRUPTION_SLOTS; i++) {
+      const entry = e.entries[i];
+      const look = riftKitCorruptionLookInto(this.corruption, entry.value, e.max);
+      if (!look.shown && !entry.purifying) continue;
+      const a = fx.anchors.get(entry.id);
+      if (!a?.live) continue;
+      const slot = this.slots[used++];
+      if (look.shown) this.drawCorruption(slot, a, look, i);
+      if (!entry.purifying) continue;
+      const bit = i < 30 ? 1 << i : 0;
+      mask |= bit;
+      this.drawPurify(slot, a, bit !== 0 && (this.purifyMask & bit) === 0);
+    }
+    this.purifyMask = mask;
+  }
+
+  /** A full bar ruptured: a violent burst of ink and abyssal light. */
+  rupture(e: RiftKitRuptureView, instanceId: number): void {
+    const fx = this.fx;
+    if (!this.edges.enter(riftKitEffectKey(instanceId, e.id), 'rupture')) return;
     const a = fx.anchors.get(e.targetId);
     if (!a) return;
+    const cy = a.y + a.height * 0.45;
+    fx.ink.emit(
+      a.x,
+      a.y + 0.4,
+      a.z,
+      kitCount(fx, 26),
+      8,
+      10,
+      RIFT_KIT_CORRUPTION_INK,
+      1.1,
+      0.5,
+      18,
+      0.6,
+    );
+    fx.flashes.spawn(a.x, cy, a.z, 0.5, 3.5, 0.5, P.primary, 0.85);
+    fx.rings.spawn(a.x, a.y + 0.13, a.z, 0.4, 7, 0.8, P.primary, 1);
+    fx.rings.spawn(a.x, a.y + 0.11, a.z, 0.3, 4.5, 0.6, RUPTURE_RED, 0.8);
+    fx.columns.spawn(a.x, a.y, a.z, 0.9, 2.4, 0.6, P.deep, 0.9, 8);
+    fx.sparks.emit(a.x, cy, a.z, kitCount(fx, 24), 9, 6, P.accent, 0.8, 0.14, 9);
+    fx.shake(0.4);
+  }
+
+  /** One player's stain: ink and veins grow with the bar; past ~60 % the
+   *  shroud, aura and the pressure ring join; tendrils are garnish. */
+  private drawCorruption(
+    slot: CorruptionSlot,
+    a: KitAnchor,
+    look: RiftKitCorruptionLook,
+    index: number,
+  ): void {
+    const fx = this.fx;
     const t = fx.time;
-    if (e.phase === 'purified') {
-      if (entered) {
-        const cy = a.y + a.height * 0.5;
-        fx.flashes.spawn(a.x, cy, a.z, 0.5, 3.2, 0.55, RIFT_KIT_PURIFY_COLOR, 1);
-        fx.rings.spawn(a.x, a.y + 0.12, a.z, 0.4, 5.5, 0.8, RIFT_KIT_PURIFY_COLOR, 1);
-        fx.columns.spawn(a.x, a.y, a.z, 0.25, 0.7, 0.6, RIFT_KIT_PURIFY_COLOR, 0.35, 8);
-        fx.sparks.emit(
-          a.x,
-          a.y + 0.5,
-          a.z,
-          kitCount(fx, 30),
-          3.5,
-          8,
-          RIFT_KIT_PURIFY_COLOR,
-          1.3,
-          0.13,
-          -2,
-          0.8,
-        );
-        fx.shards.emit(a.x, cy, a.z, kitCount(fx, 12), 5, 4, P.primary, 0.8, 0.2, 8);
-      }
-      return;
-    }
-    if (e.phase === 'rupture') {
-      if (entered) {
-        const cy = a.y + a.height * 0.45;
-        fx.ink.emit(
-          a.x,
-          a.y + 0.4,
-          a.z,
-          kitCount(fx, 26),
-          8,
-          10,
-          RIFT_KIT_CORRUPTION_INK,
-          1.1,
-          0.5,
-          18,
-          0.6,
-        );
-        fx.flashes.spawn(a.x, cy, a.z, 0.5, 3.5, 0.5, P.primary, 0.85);
-        fx.rings.spawn(a.x, a.y + 0.13, a.z, 0.4, 7, 0.8, P.primary, 1);
-        fx.rings.spawn(a.x, a.y + 0.11, a.z, 0.3, 4.5, 0.6, RUPTURE_RED, 0.8);
-        fx.columns.spawn(a.x, a.y, a.z, 0.9, 2.4, 0.6, P.deep, 0.9, 8);
-        fx.sparks.emit(a.x, cy, a.z, kitCount(fx, 24), 9, 6, P.accent, 0.8, 0.14, 9);
-        fx.shake(0.4);
-      }
-      return;
-    }
-    const slot = this.slots[this.slotCursor++ % CORRUPTION_SLOTS];
-    const plan = riftKitCorruptionPlanInto(this.corruption, e.remaining, e.total);
-    const pulse = 0.75 + 0.25 * Math.sin(t * Math.PI * 2 * plan.pulseHz);
-    const appear = Math.min(1, (e.total - e.remaining) / 0.4);
-    // Ink pool cracked by glowing veins, and the countdown ring (teal shifting
-    // to red near the rupture).
-    slot.ink.visible = slot.inkVeins.visible = slot.countdown.visible = true;
-    slot.rim.visible = slot.shell.visible = slot.aura.visible = true;
+    const pulse = fx.calm ? 1 : 0.75 + 0.25 * Math.sin(t * Math.PI * 2 * look.pulseHz + index);
+    slot.ink.visible = slot.inkVeins.visible = true;
     slot.ink.position.set(a.x, a.y + 0.08, a.z);
-    const ir = 1.45 + 0.1 * Math.sin(t * 1.3);
+    const ir = look.inkRadius * (fx.calm ? 1 : 1 + 0.05 * Math.sin(t * 1.3 + index));
     slot.ink.scale.set(ir, 1, ir);
-    slot.ink.material.opacity = 0.82 * appear;
+    slot.ink.material.opacity = look.ink;
     slot.inkVeins.position.set(a.x, a.y + 0.1, a.z);
     const vr = ir * 1.08;
     slot.inkVeins.scale.set(vr, 1, vr);
-    slot.inkVeins.rotation.y = t * 0.12;
-    slot.inkVeins.material.color.setHex(P.primary).lerp(this.red, plan.urgency * 0.7);
-    slot.inkVeins.material.opacity = (0.55 + 0.35 * pulse) * appear;
-    slot.countdown.position.set(a.x, a.y + 0.14, a.z);
-    slot.countdown.scale.set(plan.ringRadius, 1, plan.ringRadius);
-    slot.countdown.material.color.setHex(P.primary).lerp(this.red, plan.urgency);
-    slot.countdown.material.opacity = Math.min(1, (0.9 + 0.3 * plan.urgency) * pulse) * appear;
-    slot.rim.position.set(a.x, a.y + 0.12, a.z);
-    slot.rim.scale.set(2.15, 1, 2.15);
-    slot.rim.rotation.y = -t * 0.8;
-    slot.rim.material.opacity = 0.65 * appear;
-    // A dark shroud hugging the body, edged by a teal abyssal glow that still
-    // reads at distance on another player.
-    slot.shell.position.set(a.x, a.y + a.height * 0.5, a.z);
-    slot.shell.scale.set(a.height * 0.3, a.height * 0.56, a.height * 0.3);
-    slot.shell.material.opacity = (0.42 + 0.16 * plan.urgency) * appear;
-    slot.aura.position.set(a.x, a.y, a.z);
-    const aw = a.height * (0.42 + 0.04 * pulse);
-    slot.aura.scale.set(aw, a.height * 1.35, aw);
-    slot.aura.rotation.y = t * 0.4;
-    slot.aura.material.color.setHex(P.primary).lerp(this.red, plan.urgency * 0.6);
-    slot.aura.material.opacity = (0.32 + 0.18 * pulse) * appear;
-    if (!fx.low) {
-      slot.tendrils.visible = slot.veins.visible = true;
-      for (let i = 0; i < TENDRILS; i++) {
-        const ang = (i / TENDRILS) * Math.PI * 2 + t * (fx.calm ? 0.1 : 0.45);
-        const wave = fx.calm ? 1 : 0.85 + 0.2 * Math.sin(t * 3 + i * 1.9);
-        this.dummy.position.set(a.x + Math.cos(ang) * 0.5, a.y + 0.05, a.z + Math.sin(ang) * 0.5);
-        const writhe = fx.calm ? 0 : Math.sin(t * 2.3 + i * 1.3) * 0.35;
-        this.dummy.rotation.set(writhe * 0.5, -ang + Math.PI / 2, Math.sin(t * 1.7 + i) * 0.3);
-        const h = a.height * (0.6 + 0.3 * ((i * 0.618) % 1)) * wave * appear;
-        this.dummy.scale.set(1.5, h, 1.5);
-        this.dummy.updateMatrix();
-        slot.tendrils.setMatrixAt(i, this.dummy.matrix);
-        this.dummy.scale.set(0.8, h * 1.01, 0.8);
-        this.dummy.updateMatrix();
-        slot.veins.setMatrixAt(i, this.dummy.matrix);
-      }
-      slot.tendrils.instanceMatrix.needsUpdate = true;
-      slot.veins.instanceMatrix.needsUpdate = true;
-    }
-    if (entered && e.phase === 'marked' && !e.purifying) {
-      fx.ink.emit(
-        a.x,
-        a.y + 0.2,
-        a.z,
-        kitCount(fx, 12),
-        3,
-        5,
-        RIFT_KIT_CORRUPTION_INK,
-        0.7,
-        0.3,
-        12,
-        0.4,
+    slot.inkVeins.rotation.y = t * 0.12 + index;
+    slot.inkVeins.material.color.setHex(P.primary).lerp(this.red, look.urgency * 0.7);
+    slot.inkVeins.material.opacity = look.veins * (0.7 + 0.3 * pulse);
+    if (look.heavy > 0.01) {
+      slot.countdown.visible = slot.rim.visible = slot.shell.visible = slot.aura.visible = true;
+      slot.countdown.position.set(a.x, a.y + 0.14, a.z);
+      slot.countdown.scale.set(look.ringRadius, 1, look.ringRadius);
+      slot.countdown.material.color.setHex(P.primary).lerp(this.red, look.urgency);
+      slot.countdown.material.opacity =
+        Math.min(1, (0.8 + 0.3 * look.urgency) * pulse) * look.heavy;
+      slot.rim.position.set(a.x, a.y + 0.12, a.z);
+      slot.rim.scale.set(2.15, 1, 2.15);
+      slot.rim.rotation.y = -t * 0.8;
+      slot.rim.material.opacity = 0.55 * look.heavy;
+      // A dark shroud hugging the body, edged by a teal abyssal glow that
+      // still reads at distance on another player.
+      slot.shell.position.set(a.x, a.y + a.height * 0.5, a.z);
+      slot.shell.scale.set(a.height * 0.34, a.height * 0.6, a.height * 0.34);
+      slot.shell.material.opacity = Math.min(0.8, look.shroud);
+      slot.aura.position.set(a.x, a.y, a.z);
+      const aw = a.height * (0.5 + 0.06 * pulse + 0.08 * look.urgency);
+      slot.aura.scale.set(aw, a.height * (1.45 + 0.25 * look.urgency), aw);
+      slot.aura.rotation.y = t * 0.4;
+      slot.aura.material.color.setHex(P.primary).lerp(this.red, look.urgency * 0.6);
+      slot.aura.material.opacity = Math.min(
+        1,
+        (0.5 + 0.3 * pulse + 0.2 * look.urgency) * look.heavy,
       );
-      fx.rings.spawn(a.x, a.y + 0.12, a.z, 2.6, 1, 0.5, P.primary, 0.8);
+      // Dark ink smoke boiling up off them (garnish; the shroud already reads).
+      if (!fx.low && this.moteClock === 0) {
+        fx.dust.emit(
+          a.x,
+          a.y + 0.25,
+          a.z,
+          1 + Math.round(2 * look.heavy + 2 * look.urgency),
+          0.35,
+          1.5 + look.urgency,
+          RIFT_KIT_CORRUPTION_INK,
+          1.1,
+          0.5 + 0.2 * look.urgency,
+          -0.4,
+          0.45,
+        );
+      }
     }
-    if (!e.purifying) return;
-    // The Purify channel: a slim, soft additive shaft of light (radial falloff,
-    // bright at the foot, fading to nothing at the top) that lights the
-    // player instead of covering them, with motes rising through it.
-    const k = 0.85 + 0.15 * Math.sin(t * 7);
+    if (fx.low || look.tendrils <= 0) return;
+    slot.tendrils.visible = slot.veins.visible = true;
+    const n = Math.min(TENDRILS, look.tendrils);
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2 + index + t * (fx.calm ? 0.1 : 0.45);
+      const wave = fx.calm ? 1 : 0.85 + 0.2 * Math.sin(t * 3 + i * 1.9);
+      const d = 0.32 + 0.2 * look.k + 0.12 * look.heavy;
+      this.dummy.position.set(a.x + Math.cos(ang) * d, a.y + 0.05, a.z + Math.sin(ang) * d);
+      const writhe = fx.calm ? 0 : Math.sin(t * 2.3 + i * 1.3) * 0.35;
+      this.dummy.rotation.set(writhe * 0.5, -ang + Math.PI / 2, Math.sin(t * 1.7 + i) * 0.3);
+      const h = a.height * look.tendrilHeight * (0.75 + 0.3 * ((i * 0.618) % 1)) * wave;
+      const w = 1 + 0.6 * look.k + 0.7 * look.heavy;
+      this.dummy.scale.set(w, h, w);
+      this.dummy.updateMatrix();
+      slot.tendrils.setMatrixAt(i, this.dummy.matrix);
+      this.dummy.scale.set(w * 0.55, h * 1.01, w * 0.55);
+      this.dummy.updateMatrix();
+      slot.veins.setMatrixAt(i, this.dummy.matrix);
+    }
+    slot.tendrils.count = slot.veins.count = n;
+    slot.tendrils.instanceMatrix.needsUpdate = true;
+    slot.veins.instanceMatrix.needsUpdate = true;
+  }
+
+  /** The Purify channel: a slim, soft additive shaft of light (bright at the
+   *  foot, fading to nothing at the top) that lights the player instead of
+   *  covering them, a holy ring, and motes rising through it. */
+  private drawPurify(slot: CorruptionSlot, a: KitAnchor, fresh: boolean): void {
+    const fx = this.fx;
+    const t = fx.time;
+    const k = fx.calm ? 1 : 0.85 + 0.15 * Math.sin(t * 7);
     slot.column.visible = slot.columnCore.visible = slot.holyRing.visible = true;
     slot.column.position.set(a.x, a.y, a.z);
     slot.column.scale.set(0.36, 10, 0.36);
@@ -678,8 +730,9 @@ export class RiftKitTideFx {
     slot.holyRing.scale.set(1.1, 1, 1.1);
     slot.holyRing.rotation.y = t;
     slot.holyRing.material.opacity = 0.7 * k;
-    if (entered)
+    if (fresh) {
       fx.flashes.spawn(a.x, a.y + a.height * 0.6, a.z, 0.3, 1.4, 0.3, RIFT_KIT_PURIFY_COLOR, 0.5);
+    }
     if (!fx.low && this.moteClock === 0) {
       fx.sparks.emit(
         a.x,

@@ -73,6 +73,7 @@ export type RiftKitLayer =
   // Tholaris
   | 'mirror-split'
   | 'mirror-tell'
+  | 'mirror-static'
   | 'mirror-nova'
   | 'mirror-glass'
   | 'reflect-dome'
@@ -145,6 +146,30 @@ export type RiftKitLayer =
   | 'heat-embers'
   | 'discharge-lance'
   | 'discharge-blast'
+  // playtest round: a second mechanic for every boss
+  | 'pool-surface'
+  | 'pool-wisps'
+  | 'tentacle-telegraph'
+  | 'tentacle-body'
+  | 'tentacle-impact'
+  | 'sky-telegraph'
+  | 'sky-charge'
+  | 'sky-bolt'
+  | 'sky-impact'
+  | 'pillar-stone'
+  | 'pillar-dust'
+  | 'pillar-rubble'
+  | 'charge-lane'
+  | 'charge-mark'
+  | 'charge-trail'
+  | 'charge-daze'
+  | 'pillar-shatter'
+  | 'blink-burst'
+  | 'fissure-crack'
+  | 'fissure-glow'
+  | 'fissure-shimmer'
+  | 'fissure-erupt'
+  | 'fissure-embers'
   // S rank
   | 'fury-aura';
 
@@ -199,6 +224,19 @@ export const RIFT_KIT_REQUIRED_LAYERS: readonly RiftKitLayer[] = [
   'heat-aura',
   'heat-burn',
   'discharge-lance',
+  'pool-surface',
+  'tentacle-telegraph',
+  'tentacle-body',
+  'sky-telegraph',
+  'sky-bolt',
+  'pillar-stone',
+  'pillar-rubble',
+  'charge-lane',
+  'charge-mark',
+  'charge-daze',
+  'blink-burst',
+  'fissure-crack',
+  'fissure-erupt',
   'fury-aura',
 ];
 
@@ -246,14 +284,29 @@ export function riftKitEffectLayers(effect: RiftKitEffectView): readonly RiftKit
       if (effect.phase === 'wave') return UNDERTOW_WAVE;
       return effect.phase === 'pull' ? UNDERTOW_PULL : UNDERTOW_CAST;
     case 'corruption':
-      if (effect.phase === 'marked') {
-        return effect.purifying ? CORRUPTION_PURIFYING : CORRUPTION_MARKED;
-      }
+      return effect.entries.some((x) => x.purifying) ? CORRUPTION_PURIFYING : CORRUPTION_MARKED;
+    case 'rupture':
       return CORRUPTION_END;
+    case 'pool':
+      return POOL;
+    case 'tentacle':
+      return effect.phase === 'warn' ? TENTACLE_WARN : TENTACLE_SLAM;
+    case 'skyStrike':
+      return effect.phase === 'warn' ? SKY_WARN : SKY_BOLT;
+    case 'pillars':
+      return effect.phase === 'rubble' ? PILLARS_RUBBLE : PILLARS;
+    case 'charge':
+      if (effect.phase === 'mark') return CHARGE_MARK;
+      if (effect.phase === 'rush') return CHARGE_RUSH;
+      return effect.phase === 'dazed' ? CHARGE_DAZED : CHARGE_RECOVER;
+    case 'blink':
+      return BLINK;
+    case 'fissure':
+      return effect.phase === 'crack' ? FISSURE_CRACK : FISSURE_ERUPT;
     case 'duel':
       return effect.phase === 'result' ? DUEL_RESULT : DUEL_LIVE;
     case 'heart':
-      return effect.phase === 'held' ? HEART_HELD : HEART_END;
+      return effect.phase === 'held' || effect.phase === 'lodged' ? HEART_HELD : HEART_END;
     case 'heartPass':
       return HEART_PASS;
     case 'frostStrike':
@@ -301,7 +354,7 @@ const HEAT: readonly RiftKitLayer[] = ['heat-aura', 'heat-burn', 'heat-embers'];
 const DISCHARGE: readonly RiftKitLayer[] = ['discharge-lance', 'discharge-blast'];
 
 const MIRROR_GATHER: readonly RiftKitLayer[] = ['mirror-split'];
-const MIRROR_ACTIVE: readonly RiftKitLayer[] = ['mirror-tell'];
+const MIRROR_ACTIVE: readonly RiftKitLayer[] = ['mirror-tell', 'mirror-static'];
 const MIRROR_SHATTER: readonly RiftKitLayer[] = ['mirror-nova'];
 const MIRROR_BROKEN: readonly RiftKitLayer[] = ['mirror-glass'];
 const REFLECT: readonly RiftKitLayer[] = ['reflect-dome', 'reflect-sparkle'];
@@ -334,6 +387,20 @@ const CORRUPTION_PURIFYING: readonly RiftKitLayer[] = [
   'corruption-tendrils',
 ];
 const CORRUPTION_END: readonly RiftKitLayer[] = ['corruption-burst'];
+const POOL: readonly RiftKitLayer[] = ['pool-surface', 'pool-wisps'];
+const TENTACLE_WARN: readonly RiftKitLayer[] = ['tentacle-telegraph'];
+const TENTACLE_SLAM: readonly RiftKitLayer[] = ['tentacle-body', 'tentacle-impact'];
+const SKY_WARN: readonly RiftKitLayer[] = ['sky-telegraph', 'sky-charge'];
+const SKY_BOLT: readonly RiftKitLayer[] = ['sky-bolt', 'sky-impact'];
+const PILLARS: readonly RiftKitLayer[] = ['pillar-stone', 'pillar-dust'];
+const PILLARS_RUBBLE: readonly RiftKitLayer[] = ['pillar-rubble', 'pillar-dust'];
+const CHARGE_MARK: readonly RiftKitLayer[] = ['charge-lane', 'charge-mark'];
+const CHARGE_RUSH: readonly RiftKitLayer[] = ['charge-lane', 'charge-trail'];
+const CHARGE_DAZED: readonly RiftKitLayer[] = ['charge-daze', 'pillar-shatter'];
+const CHARGE_RECOVER: readonly RiftKitLayer[] = ['charge-lane', 'charge-trail'];
+const BLINK: readonly RiftKitLayer[] = ['blink-burst'];
+const FISSURE_CRACK: readonly RiftKitLayer[] = ['fissure-crack', 'fissure-glow', 'fissure-shimmer'];
+const FISSURE_ERUPT: readonly RiftKitLayer[] = ['fissure-erupt', 'fissure-embers'];
 const DUEL_LIVE: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-posts', 'duel-embers'];
 const DUEL_RESULT: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-result'];
 
@@ -355,32 +422,85 @@ export function riftKitSmooth(t: number): number {
 
 // ---------------------------------------------------------------- Tholaris
 
-/** The real Tholaris's tell while the copies stand: a faint glint and a thin
- *  sparkle stream. Deliberately SUBTLE (an attentive player can find it, a
- *  glance cannot): the peak opacity stays under RIFT_KIT_MIRROR_TELL_MAX. */
-export const RIFT_KIT_MIRROR_TELL_MAX = 0.42;
+/** The real Tholaris's tell while the copies stand (playtest: the old faint
+ *  glint could not be found). Two reads that need a look, not a hunt:
+ *  - a crisp rotating violet rune circle under the REAL boss only, never
+ *    fading below RIFT_KIT_MIRROR_RUNE_MIN once it is in;
+ *  - the copies glitch (riftKitMirrorCopyVeil): every few seconds each one
+ *    flickers translucent in void static, staggered, and is solid the rest of
+ *    the time, so a glance at one body can still be wrong. */
+export const RIFT_KIT_MIRROR_RUNE_MIN = 0.62;
 
 export interface RiftKitMirrorTell {
-  /** Glint opacity (the small violet star at the boss's brow). */
+  /** Rune circle opacity (the readable floor once faded in). */
+  rune: number;
+  /** Rune circle radius in boss heights (a breath round its base size). */
+  runeScale: number;
+  /** Rune spin (radians, the outer ring; the inner counter-turns). */
+  runeSpin: number;
+  /** The brow glint and the rising mote stream (accents on the real one). */
   glint: number;
-  /** Glint scale in yards. */
   glintSize: number;
-  /** Sparkle stream opacity. */
   stream: number;
+  /** The void shaft rising off the rune into his robe (opacity). Playtest:
+   *  his model floats high at rift scale (hover, robe hem well above the
+   *  floor), so a floor circle alone read as empty floor in front of him;
+   *  the shaft ties the circle to the body above it. */
+  shaft: number;
 }
 
-/** The tell at `elapsed` seconds into the active phase: fades in over the
- *  first second, then a slow breath with a brief brighter twinkle. */
+/** How far up the boss (in body heights) the shaft reaches: into the robe. */
+export const RIFT_KIT_MIRROR_SHAFT_REACH = 0.55;
+
+/** The tell at `elapsed` seconds into the active phase: the rune draws in
+ *  over the first 0.6 s, then holds bright with a slow breath and a brighter
+ *  pulse every ~2.6 s. */
 export function riftKitMirrorTellInto(out: RiftKitMirrorTell, elapsed: number): RiftKitMirrorTell {
-  const fadeIn = clamp01(elapsed / 1);
-  const breath = 0.72 + 0.28 * Math.sin(elapsed * 2.1);
-  // A short twinkle every ~2.6 s: the moment an attentive eye catches it.
+  const fadeIn = clamp01(elapsed / 0.6);
+  const breath = 0.5 + 0.5 * Math.sin(elapsed * 2.1);
   const cycle = (elapsed % 2.6) / 2.6;
-  const twinkle = cycle < 0.08 ? Math.sin((cycle / 0.08) * Math.PI) : 0;
-  out.glint = Math.min(RIFT_KIT_MIRROR_TELL_MAX, fadeIn * (0.22 * breath + 0.2 * twinkle));
-  out.glintSize = 0.16 + 0.1 * twinkle;
-  out.stream = Math.min(RIFT_KIT_MIRROR_TELL_MAX, fadeIn * 0.18 * breath);
+  const twinkle = cycle < 0.1 ? Math.sin((cycle / 0.1) * Math.PI) : 0;
+  out.rune = fadeIn * Math.min(1, RIFT_KIT_MIRROR_RUNE_MIN + 0.18 * breath + 0.2 * twinkle);
+  out.runeScale = 1 + 0.04 * breath + 0.06 * twinkle;
+  out.runeSpin = elapsed * 0.55;
+  out.glint = fadeIn * (0.45 + 0.35 * breath + 0.2 * twinkle);
+  out.glintSize = 0.2 + 0.12 * twinkle;
+  out.stream = fadeIn * (0.35 + 0.2 * breath);
+  out.shaft = fadeIn * (0.32 + 0.12 * breath + 0.2 * twinkle);
   return out;
+}
+
+/** Seconds in one copy glitch cycle, and the stagger between copies. */
+export const RIFT_KIT_MIRROR_VEIL_CYCLE = 2.4;
+const VEIL_STAGGER = 0.83;
+/** No copy glitches before this far into the active phase (the split lands). */
+const VEIL_LEAD = 0.6;
+
+/** Whether copy `index` (0-based in copyIds) wears the translucent void veil
+ *  `elapsed` seconds into the active phase: a stutter (on, off, on, off) then
+ *  a held glitch, about 0.9 s of each 2.4 s cycle, staggered per copy, so at
+ *  any moment at most two of three copies are veiled and every copy is solid
+ *  most of the time. 0 = solid, 1 = veiled; `static` (0..1) is the crackle
+ *  strength while veiled (the stutter frames crackle hardest). */
+export function riftKitMirrorCopyVeil(index: number, elapsed: number): number {
+  const t = elapsed - VEIL_LEAD - index * VEIL_STAGGER;
+  if (t < 0) return 0;
+  const c = t % RIFT_KIT_MIRROR_VEIL_CYCLE;
+  if (c < 0.08) return 1;
+  if (c < 0.16) return 0;
+  if (c < 0.22) return 1;
+  if (c < 0.3) return 0;
+  if (c < 0.9) return 1;
+  return 0;
+}
+
+/** The void static crackle on a veiled copy (0..1): sharp in the stutter,
+ *  easing off through the held glitch. */
+export function riftKitMirrorCopyStatic(index: number, elapsed: number): number {
+  if (riftKitMirrorCopyVeil(index, elapsed) === 0) return 0;
+  const t = elapsed - VEIL_LEAD - index * VEIL_STAGGER;
+  const c = t % RIFT_KIT_MIRROR_VEIL_CYCLE;
+  return c < 0.3 ? 1 : 1 - 0.6 * clamp01((c - 0.3) / 0.6);
 }
 
 /** Which bodies get the tell: ONLY the real boss, never a copy. */
@@ -532,28 +652,6 @@ export function riftKitUndertowWavePlanInto(
   out.radius = waveRadius * 0.35 + (knockRadius - waveRadius * 0.35) * travel;
   out.height = Math.sin(Math.min(1, p * 1.15) * Math.PI) ** 0.6;
   out.alpha = clamp01((1 - p) / 0.35);
-  return out;
-}
-
-export interface RiftKitCorruptionPlan {
-  /** Countdown ring radius in yards (shrinks toward the rupture). */
-  ringRadius: number;
-  /** 0 calm .. 1 about to rupture (drives the red shift and the pulse). */
-  urgency: number;
-  /** Pulse rate (Hz). */
-  pulseHz: number;
-}
-
-/** The corruption countdown ring at the marked player's feet. */
-export function riftKitCorruptionPlanInto(
-  out: RiftKitCorruptionPlan,
-  remaining: number,
-  total: number,
-): RiftKitCorruptionPlan {
-  const p = riftKitProgress(remaining, total);
-  out.ringRadius = 2.1 - 1.4 * p;
-  out.urgency = remaining <= 3 ? clamp01(1 - remaining / 3) : 0;
-  out.pulseHz = 1.2 + out.urgency * 4.8;
   return out;
 }
 

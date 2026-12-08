@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import type {
   RiftKitChainBoltView,
   RiftKitChainCastView,
+  RiftKitSkyStrikeView,
   RiftKitTetherView,
 } from '../sim/rift/rift_boss_kit/types';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
@@ -45,6 +46,7 @@ import {
   riftKitTetherColor,
   riftKitTetherLookInto,
 } from './rift_kit_phase2_fx_core';
+import { RiftKitSkyStrikeFx } from './rift_kit_sky_strike_fx';
 
 const P: RiftKitPalette = riftKitPalette('storm');
 const CHARGE_ARCS = 6;
@@ -102,12 +104,15 @@ export class RiftKitStormFx {
   /** Per-tether seconds until the next end spark burst. */
   private readonly burstDue = new Map<number, number>();
   private dt = 0;
+  /** Skyfall (rift_kit_sky_strike_fx.ts). */
+  private readonly sky: RiftKitSkyStrikeFx;
 
   constructor(
     root: THREE.Group,
     private readonly fx: KitFx,
   ) {
     const { res, geo } = fx;
+    this.sky = new RiftKitSkyStrikeFx(root, fx);
     const glow = (
       g: THREE.BufferGeometry,
       color: number,
@@ -160,9 +165,11 @@ export class RiftKitStormFx {
   begin(): void {
     this.edges.begin();
     this.tetherSlot = 0;
+    this.sky.begin();
   }
 
   reset(): void {
+    this.sky.reset();
     for (const m of this.castPieces) m.visible = false;
     for (const t of this.tethers) {
       t.ringA.visible = t.ringB.visible = t.orbA.visible = t.orbB.visible = false;
@@ -179,12 +186,18 @@ export class RiftKitStormFx {
     this.sparkClock += dt;
     if (this.sparkClock > 0.09) this.sparkClock = 0;
     if (this.hopFlashed.size > 8) this.hopFlashed.clear();
+    this.sky.end(dt);
   }
 
   clear(): void {
     this.edges.clear();
     this.hopFlashed.clear();
     this.burstDue.clear();
+    this.sky.clear();
+  }
+
+  skyStrike(e: RiftKitSkyStrikeView, instanceId: number): void {
+    this.sky.skyStrike(e, instanceId);
   }
 
   // ------------------------------------------------------------ chain cast

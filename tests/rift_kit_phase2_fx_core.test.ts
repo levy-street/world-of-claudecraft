@@ -7,12 +7,17 @@ import {
 } from '../src/render/rift_boss_kit_fx_core';
 import {
   RIFT_KIT_FAN_SEGMENTS,
+  RIFT_KIT_SKELETON_ACCENT_MAX,
   RIFT_KIT_SPIDER_FLOATS,
   RIFT_KIT_TETHER_COLD,
   RIFT_KIT_TETHER_MIN_CORE,
   RIFT_KIT_TETHER_VIOLET,
   RIFT_KIT_TETHER_WHITE,
+  RIFT_KIT_THREAD_FAR,
   RIFT_KIT_THREAD_MIN_CORE,
+  RIFT_KIT_THREAD_NEAR,
+  RIFT_KIT_THREAD_RECOIL_SEC,
+  RIFT_KIT_WEB_TUFT_FLOATS,
   type RiftKitHeartPlan,
   type RiftKitHeatPlan,
   type RiftKitShadowPlan,
@@ -27,11 +32,15 @@ import {
   riftKitHeartPlanInto,
   riftKitHeatPlanInto,
   riftKitShadowPlanInto,
+  riftKitSkeletonAccentInto,
   riftKitSpiderShadowInto,
   riftKitStrikeSweep,
   riftKitTetherColor,
   riftKitTetherLookInto,
   riftKitThreadLookInto,
+  riftKitThreadNearness,
+  riftKitThreadRecoilInto,
+  riftKitWebTuftInto,
 } from '../src/render/rift_kit_phase2_fx_core';
 
 describe('rift kit phase 2 fx core: frost cone', () => {
@@ -147,7 +156,14 @@ describe('rift kit phase 2 fx core: Zhyra', () => {
   });
 
   it('a set thread never fades below the readable floor; weaving spins it out', () => {
-    const look = (): RiftKitThreadLook => ({ length: 0, core: 0, halo: 0 });
+    const look = (): RiftKitThreadLook => ({
+      length: 0,
+      core: 0,
+      halo: 0,
+      glint: 0,
+      glintAt: 0,
+      width: 0,
+    });
     for (let t = 0; t < 6; t += 0.13) {
       for (let i = 0; i < 6; i++) {
         expect(
@@ -159,6 +175,79 @@ describe('rift kit phase 2 fx core: Zhyra', () => {
     const done = riftKitThreadLookInto(look(), 'weave', 0, 1.2, 0, 0, false);
     expect(start.length).toBeLessThan(0.2);
     expect(done.length).toBeCloseTo(1, 5);
+  });
+
+  it('a thread is subtle at range and plain up close; its glint slides along it', () => {
+    const look = (): RiftKitThreadLook => ({
+      length: 0,
+      core: 0,
+      halo: 0,
+      glint: 0,
+      glintAt: 0,
+      width: 0,
+    });
+    const far = riftKitThreadLookInto(look(), 'set', 5, 18, 0, 1.1, false, 0);
+    const close = riftKitThreadLookInto(look(), 'set', 5, 18, 0, 1.1, false, 1);
+    expect(close.core).toBeGreaterThan(far.core + 0.3);
+    expect(close.halo).toBeGreaterThan(far.halo * 3);
+    expect(close.glint).toBeGreaterThan(far.glint);
+    expect(close.width).toBeGreaterThan(far.width);
+    expect(far.halo).toBeLessThan(0.1);
+    const a = riftKitThreadLookInto(look(), 'set', 5, 18, 0, 0.2, false).glintAt;
+    const b = riftKitThreadLookInto(look(), 'set', 5, 18, 0, 0.9, false).glintAt;
+    expect(b).not.toBeCloseTo(a, 3);
+    for (const v of [a, b]) {
+      expect(v).toBeGreaterThanOrEqual(0);
+      expect(v).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('nearness is 1 on the strand, 0 past the far range, measured to the segment', () => {
+    expect(riftKitThreadNearness(5, 0, 0, 0, 10, 0)).toBe(1);
+    expect(riftKitThreadNearness(5, RIFT_KIT_THREAD_NEAR, 0, 0, 10, 0)).toBe(1);
+    expect(riftKitThreadNearness(5, RIFT_KIT_THREAD_FAR + 0.1, 0, 0, 10, 0)).toBe(0);
+    // Past the end, distance is to the anchor, not the infinite line.
+    expect(riftKitThreadNearness(20, 0, 0, 0, 10, 0)).toBe(0);
+    const mid = riftKitThreadNearness(5, 3.5, 0, 0, 10, 0);
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+  });
+
+  it('a snapped strand whips back toward its anchors and is gone after the recoil', () => {
+    const r = { reach: 0, curl: 0, alpha: 0 };
+    riftKitThreadRecoilInto(r, 0);
+    expect(r.reach).toBeCloseTo(0.5, 5);
+    expect(r.alpha).toBe(1);
+    const mid = riftKitThreadRecoilInto({ ...r }, RIFT_KIT_THREAD_RECOIL_SEC * 0.5);
+    expect(mid.reach).toBeLessThan(0.5);
+    expect(mid.alpha).toBeLessThan(1);
+    expect(mid.curl).toBeGreaterThan(0);
+    expect(riftKitThreadRecoilInto(r, RIFT_KIT_THREAD_RECOIL_SEC).alpha).toBe(0);
+  });
+
+  it('the web tuft stays inside its unit radius, flat on the floor', () => {
+    const out = riftKitWebTuftInto(new Float32Array(RIFT_KIT_WEB_TUFT_FLOATS).fill(Number.NaN));
+    for (let i = 0; i < out.length; i += 3) {
+      expect(Number.isFinite(out[i])).toBe(true);
+      expect(out[i + 1]).toBe(0);
+      expect(Math.hypot(out[i], out[i + 2])).toBeLessThanOrEqual(1.05);
+    }
+  });
+});
+
+describe('rift kit phase 2 fx core: the skeleton accent never hides the body', () => {
+  it('every soul-fire accent stays small (the swapped skeleton rig is the read)', () => {
+    const a = { eye: 0, hand: 0, handAlpha: 0, ring: 0 };
+    for (let t = 0; t < 8; t += 0.05) {
+      for (const calm of [false, true]) {
+        riftKitSkeletonAccentInto(a, t, 7, calm);
+        expect(a.hand).toBeLessThanOrEqual(RIFT_KIT_SKELETON_ACCENT_MAX);
+        expect(a.eye * 2.4).toBeLessThanOrEqual(RIFT_KIT_SKELETON_ACCENT_MAX);
+        expect(a.hand).toBeGreaterThan(0.1);
+        expect(a.ring).toBeGreaterThan(0.2);
+        expect(a.ring).toBeLessThan(0.5);
+      }
+    }
   });
 });
 

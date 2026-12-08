@@ -10,7 +10,11 @@
 // preset; the stones, flames, banners and embers are garnish.
 
 import * as THREE from 'three';
-import type { RiftKitDuelView } from '../sim/rift/rift_boss_kit/types';
+import type {
+  RiftKitChargeView,
+  RiftKitDuelView,
+  RiftKitPillarsView,
+} from '../sim/rift/rift_boss_kit/types';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import { surfaceMat } from './gfx';
 import {
@@ -25,6 +29,7 @@ import {
   riftKitPalette,
   riftKitStaminaFraction,
 } from './rift_boss_kit_fx_core';
+import { RiftKitBruteChargeFx } from './rift_kit_brute_charge_fx';
 import { type KitAnchor, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
 
 const P: RiftKitPalette = riftKitPalette('brute');
@@ -69,12 +74,15 @@ export class RiftKitDuelFx {
   // ring trace him whenever his kit is live. Additive glow only, no light.
   private readonly accentShell: Glow;
   private readonly accentRing: Glow;
+  /** The stone pillars and Riftsunder Charge (rift_kit_brute_charge_fx.ts). */
+  private readonly brute: RiftKitBruteChargeFx;
 
   constructor(
     root: THREE.Group,
     private readonly fx: KitFx,
   ) {
     const { res, geo } = fx;
+    this.brute = new RiftKitBruteChargeFx(root, fx);
     this.group.name = 'rift-kit-duel-ring';
     this.group.visible = false;
     root.add(this.group);
@@ -188,23 +196,35 @@ export class RiftKitDuelFx {
 
   begin(): void {
     this.edges.begin();
+    this.brute.begin();
   }
 
   reset(): void {
     this.group.visible = false;
     this.accentShell.visible = this.accentRing.visible = false;
     for (const b of this.bars) b.back.visible = b.fill.visible = false;
+    this.brute.reset();
   }
 
   end(dt: number): void {
     this.edges.end();
     this.emberClock += dt;
     if (this.emberClock > 0.08) this.emberClock = 0;
+    this.brute.end(dt);
   }
 
   clear(): void {
     this.edges.clear();
     this.ringKey = -1;
+    this.brute.clear();
+  }
+
+  pillars(e: RiftKitPillarsView, instanceId: number): void {
+    this.brute.pillars(e, instanceId);
+  }
+
+  charge(e: RiftKitChargeView, instanceId: number): void {
+    this.brute.charge(e, instanceId);
   }
 
   /** Durgan's readability rim in a ranked rift (the vault never runs a kit
@@ -215,7 +235,11 @@ export class RiftKitDuelFx {
     if (!boss?.live) return;
     const breathe = fx.calm ? 1 : 0.88 + 0.12 * Math.sin(fx.time * 1.6);
     const r = boss.height * 0.42;
-    this.accentShell.visible = this.accentRing.visible = true;
+    // Through a charge (any phase) and rising pillars the shell would hide the
+    // lane and the daze (and by the camera it reads as a screen-sized disc):
+    // keep only the ground ring then.
+    this.accentShell.visible = !this.brute.charging;
+    this.accentRing.visible = true;
     this.accentShell.position.set(boss.x, boss.y + boss.height * 0.5, boss.z);
     this.accentShell.scale.set(r, boss.height * 0.56, r);
     this.accentShell.material.opacity = 0.16 * breathe;

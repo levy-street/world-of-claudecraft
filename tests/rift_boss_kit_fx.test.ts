@@ -54,6 +54,7 @@ const PHASE2: Record<string, RiftKitEffectView[]> = {
       kind: 'heart',
       phase: 'held',
       carrierId: 2,
+      throwerId: null,
       passes: 1,
       held: 6,
       holdLimit: 8,
@@ -68,6 +69,7 @@ const PHASE2: Record<string, RiftKitEffectView[]> = {
       kind: 'heart',
       phase: 'shatter',
       carrierId: 2,
+      throwerId: null,
       passes: 1,
       held: 8,
       holdLimit: 8,
@@ -82,6 +84,7 @@ const PHASE2: Record<string, RiftKitEffectView[]> = {
       kind: 'heart',
       phase: 'thawed',
       carrierId: 3,
+      throwerId: null,
       passes: 4,
       held: 1,
       holdLimit: 8,
@@ -90,7 +93,43 @@ const PHASE2: Record<string, RiftKitEffectView[]> = {
       total: 1,
     },
   ],
-  heartPass: [{ id: 32, kind: 'heartPass', fromId: 2, toId: 3, remaining: 0.2, total: 0.4 }],
+  heartPass: [
+    { id: 32, kind: 'heartPass', fromId: 2, toId: 3, target: 'ally', remaining: 0.2, total: 0.4 },
+  ],
+  heartPassEcho: [
+    { id: 35, kind: 'heartPass', fromId: 2, toId: 20, target: 'echo', remaining: 0.02, total: 0.4 },
+  ],
+  heartPassBoss: [
+    { id: 36, kind: 'heartPass', fromId: 2, toId: 10, target: 'boss', remaining: 0.02, total: 0.4 },
+  ],
+  heartLodged: [
+    {
+      id: 37,
+      kind: 'heart',
+      phase: 'lodged',
+      carrierId: 10,
+      throwerId: 2,
+      passes: 2,
+      held: 0.5,
+      holdLimit: 6,
+      power: 1.5,
+      remaining: 10,
+      total: 20,
+    },
+  ],
+  blink: [
+    {
+      id: 38,
+      kind: 'blink',
+      bossId: 10,
+      fromX: 0,
+      fromZ: 0,
+      toX: 9,
+      toZ: 0,
+      remaining: 0.4,
+      total: 0.5,
+    },
+  ],
   coneCast: [
     {
       id: 33,
@@ -306,6 +345,107 @@ const PHASE2: Record<string, RiftKitEffectView[]> = {
   ],
 };
 
+/** The playtest round's second mechanics (Mavrok, Durgan, Ixavor, Krellun):
+ *  one frame per kind and phase. */
+const PILLAR_SET = (broken: boolean) => [
+  { id: 1, x: 6, z: 0, radius: 1.4, broken },
+  { id: 2, x: -6, z: 2, radius: 1.4, broken },
+];
+const ROUND2: Record<string, RiftKitEffectView[]> = {
+  ...Object.fromEntries(
+    (['crack', 'erupt'] as const).map((phase) => [
+      `fissure-${phase}`,
+      [
+        {
+          id: 50,
+          kind: 'fissure',
+          phase,
+          bossId: 10,
+          lines: [
+            { ax: -10, az: -7, bx: 10, bz: -7 },
+            { ax: -10, az: 0, bx: 10, bz: 0 },
+            { ax: -10, az: 7, bx: 10, bz: 7 },
+          ],
+          halfWidth: 1.4,
+          remaining: phase === 'crack' ? 1.5 : 0.6,
+          total: phase === 'crack' ? 3 : 1,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['rise', 'stand', 'rubble'] as const).map((phase) => [
+      `pillars-${phase}`,
+      [
+        {
+          id: 51,
+          kind: 'pillars',
+          phase,
+          pillars: PILLAR_SET(phase === 'rubble'),
+          remaining: 0.6,
+          total: 1.2,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['mark', 'rush', 'dazed', 'recover'] as const).map((phase) => [
+      `charge-${phase}`,
+      [
+        {
+          id: 52,
+          kind: 'charge',
+          phase,
+          bossId: 10,
+          targetId: 2,
+          fromX: 0,
+          fromZ: 0,
+          toX: 6,
+          toZ: 6,
+          width: 1.6,
+          pillarId: phase === 'recover' ? null : 1,
+          remaining: 1,
+          total: 2.5,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['warn', 'bolt'] as const).map((phase) => [
+      `sky-${phase}`,
+      [
+        {
+          id: 53,
+          kind: 'skyStrike',
+          phase,
+          x: 4,
+          z: -4,
+          radius: 3,
+          remaining: phase === 'warn' ? 1 : 0.6,
+          total: phase === 'warn' ? 2 : 0.7,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  ...Object.fromEntries(
+    (['warn', 'slam'] as const).map((phase) => [
+      `tentacle-${phase}`,
+      [
+        {
+          id: 54,
+          kind: 'tentacle',
+          phase,
+          x: -4,
+          z: -4,
+          radius: 2.6,
+          remaining: phase === 'warn' ? 1 : 0.8,
+          total: phase === 'warn' ? 1.8 : 1.4,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+};
+
 const SCRIPT: RiftKitEffectView[][] = [
   [
     {
@@ -413,46 +553,31 @@ const SCRIPT: RiftKitEffectView[][] = [
     {
       id: 11,
       kind: 'corruption',
-      phase: 'marked',
-      targetId: 2,
-      purifying: false,
-      remaining: 5,
-      total: 9,
+      max: 100,
+      entries: [
+        { id: 2, value: 82, purifying: false },
+        { id: 3, value: 35, purifying: false },
+        { id: 4, value: 0, purifying: false },
+      ],
+      remaining: 3600,
+      total: 3600,
     },
   ],
   [
     {
       id: 11,
       kind: 'corruption',
-      phase: 'marked',
-      targetId: 2,
-      purifying: true,
-      remaining: 4,
-      total: 9,
+      max: 100,
+      entries: [
+        { id: 2, value: 64, purifying: true },
+        { id: 3, value: 35, purifying: false },
+      ],
+      remaining: 3600,
+      total: 3600,
     },
   ],
-  [
-    {
-      id: 11,
-      kind: 'corruption',
-      phase: 'purified',
-      targetId: 2,
-      purifying: false,
-      remaining: 0.5,
-      total: 1,
-    },
-  ],
-  [
-    {
-      id: 12,
-      kind: 'corruption',
-      phase: 'rupture',
-      targetId: 3,
-      purifying: false,
-      remaining: 0.5,
-      total: 1,
-    },
-  ],
+  [{ id: 14, kind: 'pool', ownerId: 2, x: 5, z: 5, radius: 3, remaining: 20, total: 24 }],
+  [{ id: 12, kind: 'rupture', targetId: 3, remaining: 0.5, total: 1 }],
   ...(['countdown', 'fight', 'result'] as const).map((phase): RiftKitEffectView[] => [
     {
       id: 13,
@@ -472,6 +597,7 @@ const SCRIPT: RiftKitEffectView[][] = [
     },
   ]),
   ...Object.values(PHASE2),
+  ...Object.values(ROUND2),
 ];
 
 function census(scene: THREE.Scene): {
@@ -581,7 +707,11 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
   'mirror-split': { effects: SCRIPT[0], names: ['rift-kit-bolt-core', 'rift-kit-column'] },
   'mirror-tell': {
     effects: SCRIPT[1],
-    names: ['rift-kit-mirror-tell-glint', 'rift-kit-mirror-tell-stream'],
+    names: [
+      'rift-kit-mirror-tell-rune',
+      'rift-kit-mirror-tell-rune-inner',
+      'rift-kit-mirror-tell-glint',
+    ],
   },
   'mirror-nova': { effects: SCRIPT[2], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
   'mirror-glass': { effects: SCRIPT[3], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
@@ -629,10 +759,56 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
   },
   'corruption-mark': {
     effects: SCRIPT[16],
-    names: ['rift-kit-corruption-countdown', 'rift-kit-corruption-ink'],
+    names: [
+      'rift-kit-corruption-countdown',
+      'rift-kit-corruption-ink',
+      'rift-kit-corruption-shell',
+    ],
   },
   'corruption-purify': { effects: SCRIPT[17], names: ['rift-kit-purify-column'] },
   'corruption-burst': { effects: SCRIPT[19], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
+  'pool-surface': { effects: SCRIPT[18], names: ['rift-kit-pool-surface', 'rift-kit-pool-rim'] },
+  'tentacle-telegraph': {
+    effects: ROUND2['tentacle-warn'],
+    names: ['rift-kit-tentacle-rim', 'rift-kit-tentacle-well', 'rift-kit-tentacle-front'],
+  },
+  'tentacle-body': {
+    effects: ROUND2['tentacle-slam'],
+    names: ['rift-kit-tentacle-body', 'rift-kit-tentacle-glow'],
+  },
+  'sky-telegraph': {
+    effects: ROUND2['sky-warn'],
+    names: ['rift-kit-sky-fill', 'rift-kit-sky-rim', 'rift-kit-sky-front'],
+  },
+  'sky-bolt': { effects: ROUND2['sky-bolt'], names: ['rift-kit-bolt-core', 'rift-kit-sky-rim'] },
+  'pillar-stone': {
+    effects: ROUND2['pillars-stand'],
+    names: ['rift-kit-pillar-stone', 'rift-kit-pillar-runes'],
+  },
+  'pillar-rubble': {
+    effects: ROUND2['pillars-rubble'],
+    names: ['rift-kit-pillar-stone', 'rift-kit-pillar-rubble'],
+  },
+  'charge-lane': {
+    effects: ROUND2['charge-mark'],
+    names: ['rift-kit-charge-lane', 'rift-kit-charge-fill', 'rift-kit-charge-chevrons'],
+  },
+  'charge-mark': {
+    effects: ROUND2['charge-mark'],
+    names: ['rift-kit-charge-mark', 'rift-kit-charge-mark-arrow'],
+  },
+  'charge-daze': {
+    effects: ROUND2['charge-dazed'],
+    names: ['rift-kit-charge-daze-star', 'rift-kit-charge-daze-swirl'],
+  },
+  'fissure-crack': {
+    effects: ROUND2['fissure-crack'],
+    names: ['rift-kit-fissure-bed', 'rift-kit-fissure-rim', 'rift-kit-fissure-core'],
+  },
+  'fissure-erupt': {
+    effects: ROUND2['fissure-erupt'],
+    names: ['rift-kit-fissure-curtain', 'rift-kit-fissure-curtain-core'],
+  },
   'duel-ring': { effects: SCRIPT[21], names: ['rift-kit-duel-rim', 'rift-kit-duel-wall'] },
   'duel-bars': { effects: SCRIPT[21], names: ['rift-kit-duel-bar-back', 'rift-kit-duel-bar-fill'] },
   'duel-result': { effects: SCRIPT[22], names: ['rift-kit-column', 'rift-kit-flash'] },
@@ -664,11 +840,22 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
       'rift-kit-frost-nova-fill',
       'rift-kit-frost-nova-sweep',
       'rift-kit-frost-nova-rim',
+      'rift-kit-frost-floor',
     ],
+  },
+  'blink-burst': {
+    effects: PHASE2.blink,
+    names: ['rift-kit-bolt-core', 'rift-kit-flash', 'rift-kit-shock-ring'],
   },
   'frost-blast': {
     effects: [...PHASE2.coneHit, ...PHASE2.novaHit],
-    names: ['rift-kit-frost-cone-fill', 'rift-kit-frost-nova-fill', 'rift-kit-flash'],
+    names: [
+      'rift-kit-frost-cone-fill',
+      'rift-kit-frost-nova-fill',
+      'rift-kit-flash',
+      'rift-kit-frost-floor',
+      'rift-kit-ice-spikes',
+    ],
   },
   'echo-shell': {
     effects: PHASE2['echo-frozen'],
@@ -693,12 +880,17 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
   },
   'thread-silk': {
     effects: PHASE2['threads-set'],
-    names: ['rift-kit-thread-core', 'rift-kit-thread-glow', 'rift-kit-thread-anchor'],
+    names: [
+      'rift-kit-thread-core',
+      'rift-kit-thread-glow',
+      'rift-kit-thread-anchor',
+      'rift-kit-thread-glint',
+    ],
   },
   'pounce-strand': { effects: PHASE2.pounce, names: ['rift-kit-bolt-core', 'rift-kit-flash'] },
   'skeleton-aura': {
     effects: PHASE2.skeletonRisen,
-    names: ['rift-kit-skeleton-aura', 'rift-kit-skeleton-sigil'],
+    names: ['rift-kit-skeleton-aura', 'rift-kit-skeleton-eye', 'rift-kit-skeleton-sigil'],
   },
   'skeleton-end': {
     effects: PHASE2.skeletonEnded,

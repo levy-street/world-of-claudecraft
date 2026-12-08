@@ -23,11 +23,10 @@ function view(effects: RiftKitEffectView[]): RiftBossKitView {
 const corruption = (purifying: boolean): RiftKitEffectView => ({
   id: 7,
   kind: 'corruption',
-  phase: 'marked',
-  targetId: 2,
-  purifying,
-  remaining: 6,
-  total: 9,
+  max: 100,
+  entries: [{ id: 2, value: 90, purifying }],
+  remaining: 3600,
+  total: 3600,
 });
 
 const undertowPull: RiftKitEffectView = {

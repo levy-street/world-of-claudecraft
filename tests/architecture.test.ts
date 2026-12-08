@@ -1483,6 +1483,7 @@ const RENDER_PURE_CORES = [
   'src/render/rift_kit_mechanics_fx_core.ts',
   'src/render/rift_kit_mirror_rune_core.ts',
   'src/render/rift_kit_frost_floor_core.ts',
+  'src/render/rift_kit_body_footprint_core.ts',
   'src/render/hill_ring_core.ts',
   'src/render/scene_census_core.ts',
   'src/render/sea_mist_core.ts',

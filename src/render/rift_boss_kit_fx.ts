@@ -28,6 +28,8 @@ import {
   riftKitLayerVisible,
   riftKitParticleScale,
 } from './rift_boss_kit_fx_core';
+import { RiftKitBodyFootprints } from './rift_kit_body_footprint';
+import { riftKitBodyVeilBegin } from './rift_kit_body_veil';
 import { RiftKitDuelFx } from './rift_kit_duel_fx';
 import { RiftKitEmberFx } from './rift_kit_ember_fx';
 import { RiftKitFrostFx } from './rift_kit_frost_fx';
@@ -120,7 +122,8 @@ export class RiftBossKitFx {
       rings,
       flashes,
       columns,
-      anchors: new KitAnchors(world),
+      anchors: new KitAnchors(world, undefined, groundY),
+      bodies: new RiftKitBodyFootprints(scene),
       groundY,
       low,
       particleScale: riftKitParticleScale(tier),
@@ -180,6 +183,7 @@ export class RiftBossKitFx {
     if (view && view.instanceId !== this.lastInstance) {
       this.lastInstance = view.instanceId;
       this.voidFx.clear();
+      this.fx.bodies.clear();
       this.stormFx.clear();
       this.tideFx.clear();
       this.duelFx.clear();
@@ -189,6 +193,7 @@ export class RiftBossKitFx {
       this.emberFx.clear();
     }
     fx.anchors.beginFrame(step);
+    fx.bodies.tick(step);
     fx.bolts.begin();
     this.voidFx.begin();
     this.stormFx.begin();
@@ -238,6 +243,27 @@ export class RiftBossKitFx {
           case 'corruption':
             this.tideFx.corruptionMark(e, id);
             break;
+          case 'rupture':
+            this.tideFx.rupture(e, id);
+            break;
+          case 'pool':
+            this.tideFx.pool(e, id);
+            break;
+          case 'tentacle':
+            this.tideFx.tentacle(e, id);
+            break;
+          case 'skyStrike':
+            this.stormFx.skyStrike(e, id);
+            break;
+          case 'pillars':
+            this.duelFx.pillars(e, id);
+            break;
+          case 'charge':
+            this.duelFx.charge(e, id);
+            break;
+          case 'fissure':
+            this.emberFx.fissure(e, id);
+            break;
           case 'duel':
             this.duelFx.duel(e, id);
             break;
@@ -246,6 +272,9 @@ export class RiftBossKitFx {
             break;
           case 'heartPass':
             this.frostFx.heartPass(e, id);
+            break;
+          case 'blink':
+            this.frostFx.blink(e, id);
             break;
           case 'frostStrike':
             this.frostFx.strike(e, id);
@@ -336,6 +365,8 @@ export class RiftBossKitFx {
     );
     step(() => this.tideFx.dispose());
     step(() => this.res.dispose());
+    // No mirror copy stays veiled once the kit is gone.
+    step(() => riftKitBodyVeilBegin());
     if (errors.length > 0) throw new AggregateError(errors, 'RiftBossKitFx disposal failed');
   }
 }
