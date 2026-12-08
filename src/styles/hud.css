@@ -12120,12 +12120,15 @@
   }
   /* The live channel badge (src/ui/hud/chat/chat_channel_badge_controller.ts): a small
      label pinned to the chat input's top-left corner naming where the line being typed
-     will go ("Party" while typing "/p "). Positioned in viewport px by its controller;
-     sits above the input, or below it via .chat-channel-badge-below when there is no
-     room. The channel colour arrives as --chat-badge-color from the shared channel
-     colour table. Pointer-inert so it never covers a click. */
+     will go ("Party" while typing "/p "). Mounted as the input's previous sibling and
+     positioned from the input's offset box, so it shares the input's layer and UI zoom
+     on both layouts. Sits above the input's left edge, or below its right edge via
+     .chat-channel-badge-below when there is no room above (away from the left-aligned
+     chat tabs; a very long tab strip can still run under it, harmless as it is inert). The
+     channel colour arrives as --chat-badge-color from the shared channel colour table.
+     Pointer-inert so it never covers a click. */
   .chat-channel-badge {
-    position: fixed;
+    position: absolute;
     z-index: 26;
     transform: translateY(-100%);
     padding: 0 var(--spacing-xs);
@@ -12143,7 +12146,7 @@
     display: none;
   }
   .chat-channel-badge.chat-channel-badge-below {
-    transform: none;
+    transform: translateX(-100%);
     border-top: 0;
     border-bottom: 1px solid var(--chat-badge-color, var(--color-border-default));
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);

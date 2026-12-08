@@ -465,8 +465,7 @@ import {
 } from './hud/battleground';
 import { BgProposalPopup } from './hud/battleground/battleground_proposal_popup';
 import { openBuddyMenu as openBuddyMenuPopup } from './hud/buddy_menu';
-import { ChatAnnouncer, ChatScrollFollow } from './hud/chat';
-import { chatMembershipOf } from './hud/chat/chat_channel_hints';
+import { ChatAnnouncer, ChatScrollFollow, chatMembershipOf } from './hud/chat';
 import { chatChannelColor } from './hud/chat/chat_channels';
 import { ChatGeometryController } from './hud/chat/chat_geometry_controller';
 import {
@@ -8462,7 +8461,7 @@ export class Hud {
     if (fastHud) {
       this.lastHudFastAt = now;
       this.reconcileSfx();
-      this.chatWindow.observeSocial(sim.partyInfo !== null, sim.socialInfo?.guild != null);
+      this.chatWindow.observeSocial(sim);
     }
     if (now - this.lastIdleSweepAt >= MOB_IDLE_CHECK_INTERVAL_MS) {
       this.lastIdleSweepAt = now;

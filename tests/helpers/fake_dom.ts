@@ -78,6 +78,10 @@ export class FakeElement extends EventTarget {
   scrollWidth = 0;
   clientWidth = 0;
   clientHeight = 0;
+  offsetLeft = 0;
+  offsetTop = 0;
+  offsetWidth = 0;
+  offsetHeight = 0;
   focused = false;
   private html = '';
   private classes = '';
@@ -117,6 +121,15 @@ export class FakeElement extends EventTarget {
     node.parentElement?.removeChild(node);
     node.parentElement = this;
     this.children.push(node);
+    return node;
+  }
+
+  insertBefore<T extends FakeElement>(node: T, ref: FakeElement | null): T {
+    node.parentElement?.removeChild(node);
+    node.parentElement = this;
+    const index = ref ? this.children.indexOf(ref) : -1;
+    if (index >= 0) this.children.splice(index, 0, node);
+    else this.children.push(node);
     return node;
   }
 

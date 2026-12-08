@@ -13648,6 +13648,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.character.modelPreview'
   | 'hudChrome.chatHints.cannotSwitch'
   | 'hudChrome.chatHints.channelsRow'
+  | 'hudChrome.chatHints.channelsRowJoin'
   | 'hudChrome.chatHints.channelsTitle'
   | 'hudChrome.chatHints.firstSay'
   | 'hudChrome.chatHints.joinedGuild'

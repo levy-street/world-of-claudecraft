@@ -84,13 +84,25 @@ export interface ChatMembership {
   inBattleground: boolean;
 }
 
+// The two membership reads the join hints and the bare-switch check share, so
+// the per-tick hint observer and the switch refusal can never disagree.
+/** Whether the player is in a party (either host). */
+export function inPartyOf(world: Pick<IWorld, 'partyInfo'>): boolean {
+  return world.partyInfo !== null;
+}
+
+/** The player's guild, or null when guildless (either host; always null offline). */
+export function guildOf(world: Pick<IWorld, 'socialInfo'>): ChatMembership['guild'] {
+  return world.socialInfo?.guild ?? null;
+}
+
 /** The membership snapshot of a world (either host). */
 export function chatMembershipOf(
   world: Pick<IWorld, 'partyInfo' | 'socialInfo' | 'bgInfo'>,
 ): ChatMembership {
   return {
-    inParty: world.partyInfo !== null,
-    guild: world.socialInfo?.guild ?? null,
+    inParty: inPartyOf(world),
+    guild: guildOf(world),
     // Only an ACTIVE match routes /bg (bgActiveMatchForFighter): the form-up
     // countdown and the ended hold refuse it.
     inBattleground: world.bgInfo?.match?.state === 'active',
@@ -229,7 +241,19 @@ export function isChannelsCommand(raw: string): boolean {
   return /^\/channels\s*$/i.test(raw.trim());
 }
 
+/** One "/channels" row: the channel, its talk command, and the /join it needs first. */
+export interface ChannelListingRow {
+  channel: ChatTabChannel;
+  command: string;
+  /** "/join world" for an opt-in channel (the server drops lines until joined), else null. */
+  join: string | null;
+}
+
 /** The listing rows in the "+" menu's channel order. */
-export function channelListing(): readonly { channel: ChatTabChannel; command: string }[] {
-  return CHAT_TAB_CHANNELS.map((channel) => ({ channel, command: CHANNEL_SHORTCUTS[channel] }));
+export function channelListing(): readonly ChannelListingRow[] {
+  return CHAT_TAB_CHANNELS.map((channel) => ({
+    channel,
+    command: CHANNEL_SHORTCUTS[channel],
+    join: channelNeedsJoin(channel) ? `/join ${channel}` : null,
+  }));
 }

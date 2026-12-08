@@ -3816,6 +3816,7 @@ export const zh_CN: EnTranslations = {
       "switchedSay": "现在在“说”频道发言（仅附近玩家可见）。",
       "channelsTitle": "聊天频道：在消息开头输入对应命令，或选择一个聊天标签。",
       "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}：先输入 {join}，再用 {command}",
       "cannotSwitch": "你现在无法在{channel}频道发言。"
     },
     "itemHeroicTag": "[英雄]",

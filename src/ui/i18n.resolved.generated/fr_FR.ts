@@ -3816,6 +3816,7 @@ export const fr_FR: EnTranslations = {
       "switchedSay": "Now talking in Say (nearby players only).",
       "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
       "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, then {command}",
       "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HÉROÏQUE]",

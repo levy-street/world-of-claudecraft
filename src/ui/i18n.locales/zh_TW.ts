@@ -5748,6 +5748,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay': '現在在「說」頻道發言（僅附近玩家可見）。',
   'hudChrome.chatHints.channelsTitle': '聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。',
   'hudChrome.chatHints.cannotSwitch': '你現在無法在{channel}頻道發言。',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}：先輸入 {join}，再用 {command}',
   'hudChrome.tutorial.nextTipChat':
     '按 {key} 聊天。訊息以 /p 開頭傳給隊伍，以 /general 開頭傳到綜合頻道。',
   'loading.tips.chat':

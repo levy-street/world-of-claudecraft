@@ -3816,6 +3816,7 @@ export const ru_RU: EnTranslations = {
       "switchedSay": "Теперь вы пишете в канал «Сказать» (только игроки рядом).",
       "channelsTitle": "Каналы чата: начните сообщение с команды или выберите вкладку чата.",
       "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, затем {command}",
       "cannotSwitch": "Сейчас вы не можете писать в канал «{channel}»."
     },
     "itemHeroicTag": "[ГЕРОИЧЕСКИЙ]",

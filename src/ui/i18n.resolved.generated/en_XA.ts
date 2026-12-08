@@ -3816,6 +3816,7 @@ export const en_XA: EnTranslations = {
       "switchedSay": "[Ñóŵ ţáļķíñĝ íñ Šáý (ñéáŕƀý þļáýéŕš óñļý).]",
       "channelsTitle": "[Çĥáţ çĥáññéļš: šţáŕţ á ɱéššáĝé ŵíţĥ ţĥé çóɱɱáñð, óŕ þíçķ á çĥáţ ţáƀ.]",
       "channelsRow": "[{channel}: {command}]",
+      "channelsRowJoin": "[{channel}: {join}, ţĥéñ {command}]",
       "cannotSwitch": "[Ýóú çáñ'ţ ţáļķ íñ {channel} çĥáţ ŕíĝĥţ ñóŵ.]"
     },
     "itemHeroicTag": "[[ĤÉŔÓÍÇ]]",

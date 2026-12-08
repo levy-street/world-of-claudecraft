@@ -6,7 +6,7 @@ import {
   ChatWindowController,
 } from '../src/ui/hud/chat/chat_window_controller';
 import { t } from '../src/ui/i18n';
-import { FakeDocument, type FakeElement } from './helpers/fake_dom';
+import { FakeDocument, type FakeElement, FakeWindow } from './helpers/fake_dom';
 
 class MemoryStorage {
   readonly values = new Map<string, string>();
@@ -79,6 +79,8 @@ function makeHarness(
   const tabs = document.element('chatlog-tabs');
   tabs.clientWidth = 400;
   const input = document.element('chat-input', 'input');
+  // Mounted, as in the real page: the channel badge is inserted beside it.
+  document.body.appendChild(input);
   const chatLog = document.element('chatlog');
   const combatLog = document.element('combatlog');
   const menu = document.element('ctx-menu');
@@ -719,6 +721,14 @@ function fireInputEvent(harness: Harness, type: 'input' | 'focusin' | 'focusout'
   harness.document.dispatchEvent(event);
 }
 
+// A world whose party and guild state is the given pair, for the join-hint observer.
+function socialWorld(inParty: boolean, inGuild: boolean) {
+  return {
+    partyInfo: inParty ? ({} as never) : null,
+    socialInfo: inGuild ? ({ guild: { rank: 'member' } } as never) : null,
+  };
+}
+
 function click(detail: number): Event {
   const event = new Event('click', { cancelable: true });
   Object.defineProperty(event, 'detail', { value: detail });
@@ -727,6 +737,18 @@ function click(detail: number): Event {
 
 function badge(harness: Harness): FakeElement | undefined {
   return harness.document.body.children.find((child) => child.className === 'chat-channel-badge');
+}
+
+// Set the input's offset box and its viewport rect together, as a browser reports them.
+function placeInput(
+  harness: Harness,
+  box: { left: number; top: number; width: number; height: number },
+): void {
+  harness.input.offsetLeft = box.left;
+  harness.input.offsetTop = box.top;
+  harness.input.offsetWidth = box.width;
+  harness.input.offsetHeight = box.height;
+  harness.input.setRect(box);
 }
 
 describe('ChatWindowController new-player channel teaching', () => {
@@ -744,7 +766,7 @@ describe('ChatWindowController new-player channel teaching', () => {
   it('previews the channel a typed prefix will reach before Enter', () => {
     const harness = makeHarness();
     harness.controller.init();
-    harness.input.setRect({ left: 12, top: 400, width: 300, height: 24 });
+    placeInput(harness, { left: 12, top: 400, width: 300, height: 24 });
 
     harness.input.value = '/p hi';
     fireInputEvent(harness, 'input');
@@ -769,6 +791,38 @@ describe('ChatWindowController new-player channel teaching', () => {
     expect(el?.textContent).toBe(t('hud.core.chatChannels.names.general'));
     fireInputEvent(harness, 'focusout');
     expect((el as unknown as { hidden: boolean }).hidden).toBe(true);
+  });
+
+  it('re-places a visible badge when the viewport resizes (the mobile keyboard opening)', () => {
+    const harness = makeHarness();
+    const view = new FakeWindow(800, 600) as FakeWindow & { visualViewport?: EventTarget };
+    view.visualViewport = new EventTarget();
+    (harness.document as unknown as { defaultView: unknown }).defaultView = view;
+    harness.controller.init();
+    placeInput(harness, { left: 12, top: 400, width: 300, height: 24 });
+    harness.input.value = '/p hi';
+    fireInputEvent(harness, 'input');
+    const el = badge(harness);
+    expect(el?.style.top).toBe('400px');
+
+    // The keyboard pins the composer to the top: no room above, so it flips below.
+    placeInput(harness, { left: 6, top: 6, width: 500, height: 40 });
+    view.visualViewport.dispatchEvent(new Event('resize'));
+    expect(el?.classList.contains('chat-channel-badge-below')).toBe(true);
+    expect(el?.style.left).toBe('506px');
+    expect(el?.style.top).toBe('46px');
+
+    // A window resize re-places it too.
+    placeInput(harness, { left: 20, top: 300, width: 300, height: 24 });
+    view.dispatchEvent(new Event('resize'));
+    expect(el?.style.top).toBe('300px');
+
+    // A hidden badge stays hidden: a resize never shows it on its own.
+    fireInputEvent(harness, 'focusout');
+    placeInput(harness, { left: 30, top: 200, width: 300, height: 24 });
+    view.dispatchEvent(new Event('resize'));
+    expect((el as unknown as { hidden: boolean }).hidden).toBe(true);
+    expect(el?.style.top).toBe('300px');
   });
 
   it('previews bare "/g" as Guild online', () => {
@@ -828,6 +882,28 @@ describe('ChatWindowController new-player channel teaching', () => {
       }),
     );
     expect(harness.hints).toHaveLength(10);
+    // Opt-in channels name the /join they need first.
+    expect(harness.hints).toContain(
+      t('hudChrome.chatHints.channelsRowJoin', {
+        channel: t('hud.core.chatChannels.names.world'),
+        join: '/join world',
+        command: '/world',
+      }),
+    );
+  });
+
+  it('/channels and a bare switch from the Combat Log move to All, where their lines show', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    tabButton(harness, 'combat').dispatchEvent(click(1));
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('combat');
+    harness.controller.maybeHandleLocalChatCommand('/channels');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+
+    tabButton(harness, 'combat').dispatchEvent(click(1));
+    harness.controller.maybeHandleLocalChatCommand('/general');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+    expect(harness.controller.composeSend('hi')).toBe('/general hi');
   });
 
   it('/channels from a channel tab moves to All, where its lines are visible', () => {
@@ -842,17 +918,17 @@ describe('ChatWindowController new-player channel teaching', () => {
   it('joining a party prints the hint once per device and opens a Party tab', () => {
     const harness = makeHarness({ woc_chat_tabs: '[]' });
     harness.controller.init();
-    harness.controller.observeSocial(false, false);
+    harness.controller.observeSocial(socialWorld(false, false));
     expect(harness.hints).toEqual([]);
 
-    harness.controller.observeSocial(true, false);
+    harness.controller.observeSocial(socialWorld(true, false));
     expect(harness.hints).toEqual([t('hudChrome.chatHints.joinedParty')]);
     expect(tabButton(harness, 'party')).toBeTruthy();
     // The new tab does not steal the view.
     expect(harness.controller.composeSend('hi')).toBe('/say hi');
 
-    harness.controller.observeSocial(false, false);
-    harness.controller.observeSocial(true, true);
+    harness.controller.observeSocial(socialWorld(false, false));
+    harness.controller.observeSocial(socialWorld(true, true));
     expect(harness.hints).toEqual([
       t('hudChrome.chatHints.joinedParty'),
       t('hudChrome.chatHints.joinedGuild'),
@@ -862,8 +938,8 @@ describe('ChatWindowController new-player channel teaching', () => {
     // A later session on the same device never repeats them.
     const later = makeHarness({ woc_chat_hints: '["party","guild"]' });
     later.controller.init();
-    later.controller.observeSocial(false, false);
-    later.controller.observeSocial(true, true);
+    later.controller.observeSocial(socialWorld(false, false));
+    later.controller.observeSocial(socialWorld(true, true));
     expect(later.hints).toEqual([]);
   });
 
@@ -872,21 +948,21 @@ describe('ChatWindowController new-player channel teaching', () => {
     harness.controller.init();
     // Before the async social frame: membership unknown, nothing latches.
     harness.social.known = false;
-    harness.controller.observeSocial(false, false);
+    harness.controller.observeSocial(socialWorld(false, false));
     harness.social.known = true;
-    harness.controller.observeSocial(true, true);
+    harness.controller.observeSocial(socialWorld(true, true));
     expect(harness.hints).toEqual([]);
     // A real join after the baseline still teaches.
-    harness.controller.observeSocial(false, true);
-    harness.controller.observeSocial(true, true);
+    harness.controller.observeSocial(socialWorld(false, true));
+    harness.controller.observeSocial(socialWorld(true, true));
     expect(harness.hints).toEqual([t('hudChrome.chatHints.joinedParty')]);
   });
 
   it('logging in already grouped prints nothing', () => {
     const harness = makeHarness();
     harness.controller.init();
-    harness.controller.observeSocial(true, true);
-    harness.controller.observeSocial(true, true);
+    harness.controller.observeSocial(socialWorld(true, true));
+    harness.controller.observeSocial(socialWorld(true, true));
     expect(harness.hints).toEqual([]);
   });
 
@@ -909,15 +985,21 @@ describe('ChatWindowController new-player channel teaching', () => {
     expect(harness.hints).toHaveLength(1);
   });
 
-  it('a Say line that never comes back keeps the tip for the next one, unspent', () => {
+  it('a Say line that never comes back leaves the tip unspent for the next plain Say', () => {
     const harness = makeHarness();
     harness.controller.init();
     harness.controller.composeSend('hello');
     expect(harness.storage.getItem('woc_chat_hints')).toBeNull();
-    // A later line to the party does not arm it; the next plain Say does.
+    // Any later send that does not earn it disarms it: an explicit "/s" shows the
+    // player already knows Say, so its echo must not print the tip.
+    harness.controller.composeSend('/s hi');
+    harness.controller.noteLineAppended('say', true);
     harness.controller.composeSend('/p hi');
     harness.controller.noteLineAppended('party', true);
     expect(harness.hints).toEqual([]);
+    expect(harness.storage.getItem('woc_chat_hints')).toBeNull();
+    // The next plain Say line re-arms it, and its echo prints the tip.
+    harness.controller.composeSend('hello again');
     harness.controller.noteLineAppended('say', true);
     expect(harness.hints).toEqual([t('hudChrome.chatHints.firstSay')]);
   });
