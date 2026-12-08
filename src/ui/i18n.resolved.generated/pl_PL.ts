@@ -1948,7 +1948,7 @@ export const pl_PL: EnTranslations = {
       "nextTipQuestLog": "Otwórz dziennik zadań ({key}), aby znaleźć następne zadanie w pobliżu.",
       "nextTipMap": "Sprawdź mapę świata ({key}), aby zobaczyć, gdzie czekają zadania.",
       "nextTipSocial": "Otwórz Społeczność ({key}), aby znaleźć grupę do trudniejszych walk.",
-      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /1 for General."
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "Pierwsze kroki",
@@ -3811,11 +3811,12 @@ export const pl_PL: EnTranslations = {
     "chatHints": {
       "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
       "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
-      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
       "switched": "Now talking in {channel}. Type /s to go back to Say.",
       "switchedSay": "Now talking in Say (nearby players only).",
       "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
-      "channelsRow": "{channel}: {command}"
+      "channelsRow": "{channel}: {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HEROICZNY]",
     "itemHeroicLabel": "Heroiczny",
@@ -15307,7 +15308,7 @@ export const pl_PL: EnTranslations = {
       "dungeons": "Wskazówka: gdy twój ekwipunek stanie się zbyt dobry na zwykły poziom lochu, spróbuj poziomu heroicznego, aby stoczyć trudniejszą i bardziej opłacalną walkę.",
       "market": "Wskazówka: na Rynku Świata możesz kupować i sprzedawać z graczami z całego królestwa.",
       "guilds": "Wskazówka: dołączenie do gildii daje ci prywatny kanał czatu i wspólną listę członków gildii.",
-      "chat": "Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Wskazówka: profesje zbierackie i rzemieślnicze można szkolić równolegle z klasą bojową.",
       "loadouts": "Wskazówka: zapisz więcej niż jeden zestaw talentów, aby przełączać się między konfiguracjami bez ponownego wydawania punktów.",
       "pvp": "Wskazówka: wyzwij innego gracza na przyjazny pojedynek lub dołącz do kolejki na arenę Popielnego Koloseum, aby przetestować swoją konfigurację.",

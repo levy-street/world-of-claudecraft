@@ -466,6 +466,7 @@ import {
 import { BgProposalPopup } from './hud/battleground/battleground_proposal_popup';
 import { openBuddyMenu as openBuddyMenuPopup } from './hud/buddy_menu';
 import { ChatAnnouncer, ChatScrollFollow } from './hud/chat';
+import { chatMembershipOf } from './hud/chat/chat_channel_hints';
 import { chatChannelColor } from './hud/chat/chat_channels';
 import { ChatGeometryController } from './hud/chat/chat_geometry_controller';
 import {
@@ -2636,6 +2637,7 @@ export class Hud {
       isOnline: () => this.features.online === true,
       socialKnown: () => this.features.online !== true || this.sim.socialInfo !== null,
       logHint: (text) => this.log(text, HUD_LOG.TIP),
+      chatMembership: () => chatMembershipOf(this.sim),
       afterTabShown: (pane) => {
         window.requestAnimationFrame(() => this.chatFollow.scrollToBottomIfPinned(pane));
       },
@@ -13767,6 +13769,7 @@ export class Hud {
       this.chatLogEl.removeChild(first);
     }
     if (wasNearBottom) this.chatFollow.scrollToBottom(this.chatLogEl);
+    this.chatWindow.noteLineAppended(chan, fromPid === this.sim.playerId);
   }
 
   // Append a chat message body, rendering [[q:id]] links and masking only text.

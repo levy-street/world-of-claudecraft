@@ -4256,16 +4256,17 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.joinedGuild':
     '길드에 가입했습니다. 메시지 앞에 /gu를 붙이면 길드원과 대화할 수 있습니다.',
   'hudChrome.chatHints.firstSay':
-    '팁: 그냥 입력한 메시지는 일반 대화로 전송되어 근처 플레이어만 볼 수 있습니다. /1로 시작하면 일반 채널에, /p로 시작하면 파티에 말합니다. 전체 목록은 /channels를 입력하세요.',
+    '팁: 그냥 입력한 메시지는 일반 대화로 전송되어 근처 플레이어만 볼 수 있습니다. /general로 시작하면 일반 채널에, /p로 시작하면 파티에 말합니다. 전체 목록은 /channels를 입력하세요.',
   'hudChrome.chatHints.switched':
     '이제 {channel} 채널로 대화합니다. 일반 대화로 돌아가려면 /s를 입력하세요.',
   'hudChrome.chatHints.switchedSay': '이제 일반 대화로 말합니다(근처 플레이어만).',
   'hudChrome.chatHints.channelsTitle':
     '채팅 채널: 메시지 앞에 명령어를 붙이거나 채팅 탭을 선택하세요.',
+  'hudChrome.chatHints.cannotSwitch': '지금은 {channel} 채널에서 대화할 수 없습니다.',
   'hudChrome.tutorial.nextTipChat':
-    '{key} 키로 채팅합니다. 메시지 앞에 /p를 붙이면 파티, /1을 붙이면 일반 채널로 보냅니다.',
+    '{key} 키로 채팅합니다. 메시지 앞에 /p를 붙이면 파티, /general을 붙이면 일반 채널로 보냅니다.',
   'loading.tips.chat':
-    '팁: 채팅 메시지 앞에 /p는 파티, /1은 일반 채널, /gu는 길드입니다. 전체 목록은 /channels를 입력하세요.',
+    '팁: 채팅 메시지 앞에 /p는 파티, /general은 일반 채널, /gu는 길드입니다. 전체 목록은 /channels를 입력하세요.',
   'meta.builtOn': '{date} 빌드',
   'realmTypes.normal': '일반',
   'realmTypes.pvp': 'PvP',

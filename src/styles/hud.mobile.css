@@ -3168,6 +3168,13 @@
        last 40px lands on the button. box-sizing: border-box keeps the outer width fixed. */
     padding-right: 46px;
   }
+  /* The live channel label (.chat-channel-badge, hud.css) next to the 16px touch
+     composer: the desktop 11px label read as a speck beside it, so it steps up to
+     stay legible at arm's length. Text only; it stays pointer-inert. */
+  body.mobile-touch .chat-channel-badge {
+    font-size: 13px;
+    line-height: 20px;
+  }
   /* The in-app keyboard-dismiss chevron (#chat-dismiss) is hidden in the current model:
      the OS keyboard's own hide key drops the keyboard and returns to the read view, and
      the Chat icon closes the panel. The button stays in the template (harmless), it is

@@ -1948,7 +1948,7 @@ export const zh_CN: EnTranslations = {
       "nextTipQuestLog": "打开任务日志（{key}）查找附近的下一个任务。",
       "nextTipMap": "查看世界地图（{key}）了解任务所在位置。",
       "nextTipSocial": "打开社交面板（{key}）寻找队伍应对更强的战斗。",
-      "nextTipChat": "按 {key} 聊天。消息以 /p 开头发给小队，以 /1 开头发到综合频道。"
+      "nextTipChat": "按 {key} 聊天。消息以 /p 开头发给小队，以 /general 开头发到综合频道。"
     },
     "bootcamp": {
       "title": "最初的脚步",
@@ -3811,11 +3811,12 @@ export const zh_CN: EnTranslations = {
     "chatHints": {
       "joinedParty": "你加入了队伍。在消息开头输入 /p，或使用“小队”聊天标签，即可与队友交谈。",
       "joinedGuild": "你加入了公会。在消息开头输入 /gu 即可与公会成员交谈。",
-      "firstSay": "提示：直接输入的消息会发送到“说”频道，只有附近的玩家能看到。以 /1 开头可在综合频道发言，以 /p 开头可与小队交谈。输入 /channels 查看全部频道。",
+      "firstSay": "提示：直接输入的消息会发送到“说”频道，只有附近的玩家能看到。以 /general 开头可在综合频道发言，以 /p 开头可与小队交谈。输入 /channels 查看全部频道。",
       "switched": "现在在{channel}频道发言。输入 /s 可切回“说”。",
       "switchedSay": "现在在“说”频道发言（仅附近玩家可见）。",
       "channelsTitle": "聊天频道：在消息开头输入对应命令，或选择一个聊天标签。",
-      "channelsRow": "{channel}: {command}"
+      "channelsRow": "{channel}: {command}",
+      "cannotSwitch": "你现在无法在{channel}频道发言。"
     },
     "itemHeroicTag": "[英雄]",
     "itemHeroicLabel": "英雄",
@@ -15307,7 +15308,7 @@ export const zh_CN: EnTranslations = {
       "dungeons": "提示：装备超出普通难度要求后，试试地下城的英雄难度，享受更艰难也更有回报的战斗。",
       "market": "提示：世界市场可以让你与全服玩家进行买卖交易。",
       "guilds": "提示：加入公会可获得专属聊天频道和公会成员名单。",
-      "chat": "提示：聊天消息以 /p 开头发给小队，以 /1 开头发到综合频道，以 /gu 开头发给公会。输入 /channels 查看全部频道。",
+      "chat": "提示：聊天消息以 /p 开头发给小队，以 /general 开头发到综合频道，以 /gu 开头发给公会。输入 /channels 查看全部频道。",
       "professions": "提示：采集与制造类生活技能可以与你的战斗职业同时培养。",
       "loadouts": "提示：保存多套天赋配置，即可在不同 build 间切换而无需重新分配天赋点。",
       "pvp": "提示：向其他玩家发起友谊决斗，或报名灰烬竞技场，来检验你的 build。",

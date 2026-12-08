@@ -1948,7 +1948,7 @@ export const en_CA: EnTranslations = {
       "nextTipQuestLog": "Open your Quest Log ({key}) to find your next task nearby.",
       "nextTipMap": "Check the World Map ({key}) to see where quests are waiting.",
       "nextTipSocial": "Open Social ({key}) to find a group for tougher fights.",
-      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /1 for General."
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "First Steps",
@@ -3811,11 +3811,12 @@ export const en_CA: EnTranslations = {
     "chatHints": {
       "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
       "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
-      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
       "switched": "Now talking in {channel}. Type /s to go back to Say.",
       "switchedSay": "Now talking in Say (nearby players only).",
       "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
-      "channelsRow": "{channel}: {command}"
+      "channelsRow": "{channel}: {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HEROIC]",
     "itemHeroicLabel": "Heroic",
@@ -15307,7 +15308,7 @@ export const en_CA: EnTranslations = {
       "dungeons": "Tip: try a dungeon on heroic difficulty once you outgear normal for a tougher, more rewarding fight.",
       "market": "Tip: the World Market lets you buy and sell with players across the whole realm.",
       "guilds": "Tip: joining a guild gives you a private chat channel and a shared roster of your guildmates.",
-      "chat": "Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Tip: gathering and crafting professions can be trained alongside your combat class.",
       "loadouts": "Tip: save more than one talent loadout to swap between builds without spending points twice.",
       "pvp": "Tip: challenge another player to a friendly duel, or queue for the Ashen Coliseum arena, to test your build.",

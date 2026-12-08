@@ -47,6 +47,7 @@ describe('item links in a chat draft', () => {
       openGroupFinder: () => {},
       isOnline: () => false,
       socialKnown: () => true,
+      chatMembership: () => ({ inParty: false, guild: null, inBattleground: false }),
       logHint: () => {},
     });
     controller.init();

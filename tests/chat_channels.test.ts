@@ -11,6 +11,7 @@ import {
   composeWhisperReply,
   isChatOpenTab,
   isChatTabChannel,
+  parseChannelCommand,
   parseChatTabs,
   reorderChatTabs,
   sentLineChannel,
@@ -482,5 +483,57 @@ describe('chat channel tabs: raid warning channel', () => {
     expect(sentLineChannel('/rw Focus adds')).toBeNull();
     expect(sentLineChannel('/ab Cuidado')).toBeNull();
     expect(sentLineChannel('/raidwarning Phase 2')).toBeNull();
+  });
+});
+
+describe('parseChannelCommand: the one channel-command token table', () => {
+  it('reads the leading command, its completeness and whether it is bare', () => {
+    expect(parseChannelCommand('/p')).toEqual({ target: 'party', complete: false, bare: true });
+    expect(parseChannelCommand('/p ')).toEqual({ target: 'party', complete: true, bare: true });
+    expect(parseChannelCommand('/P hi')).toEqual({ target: 'party', complete: true, bare: false });
+    expect(parseChannelCommand('  /general x')?.target).toBe('general');
+    expect(parseChannelCommand('/1 x')?.target).toBe('general');
+    expect(parseChannelCommand('/r x')?.target).toBe('whisper');
+  });
+
+  it('knows no non-channel command, partial token, or prototype key', () => {
+    for (const line of [
+      '/pa',
+      '/dance',
+      '/join world',
+      '/w Bob hi',
+      '/constructor x',
+      'p hi',
+      '',
+    ]) {
+      expect(parseChannelCommand(line), line).toBeNull();
+    }
+  });
+
+  it('resolves bare /g only when told the host', () => {
+    expect(parseChannelCommand('/g hi')).toBeNull();
+    expect(parseChannelCommand('/g hi', { online: true })?.target).toBe('guild');
+    expect(parseChannelCommand('/g hi', { online: false })?.target).toBe('general');
+  });
+
+  it('agrees with sentLineChannel for every sticky channel command', () => {
+    for (const [cmd, channel] of [
+      ['/p', 'party'],
+      ['/party', 'party'],
+      ['/bg', 'battleground'],
+      ['/y', 'yell'],
+      ['/s', 'say'],
+      ['/gu', 'guild'],
+      ['/guild', 'guild'],
+      ['/o', 'officer'],
+      ['/officer', 'officer'],
+      ['/general', 'general'],
+      ['/1', 'general'],
+      ['/world', 'world'],
+      ['/lfg', 'lfg'],
+    ] as const) {
+      expect(sentLineChannel(`${cmd} hi`), cmd).toBe(channel);
+      expect(parseChannelCommand(`${cmd} hi`)?.target, cmd).toBe(channel);
+    }
   });
 });
