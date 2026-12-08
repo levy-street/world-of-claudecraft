@@ -1478,6 +1478,7 @@ const RENDER_PURE_CORES = [
   'src/render/rift_death_zone_core.ts',
   'src/render/rift_boss_kit_fx_core.ts',
   'src/render/rift_kit_phase2_fx_core.ts',
+  'src/render/rift_kit_lightning_core.ts',
   'src/render/hill_ring_core.ts',
   'src/render/scene_census_core.ts',
   'src/render/sea_mist_core.ts',

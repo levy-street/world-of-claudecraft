@@ -1,15 +1,22 @@
-// Zhyra, the Silkmother (ranked-rift venom kit boss): the Ceiling Ambush (a
-// silk line hauling her up, then ONLY her spider shadow creeping across the
-// floor after its prey with a venom danger rim, a hot flare while it locks,
-// and a heavy impact with a venom splash when she drops), the Silken Snare
-// threads (faint glowing silk lines on the floor, a slow shimmer, a recoil
-// when one snaps), and her pounce (a web strand from where she leapt to the
-// player who touched a thread).
+// Zhyra, the Silkmother (ranked-rift venom kit boss): the Ceiling Ambush
+// (she leaps for the ceiling in a kick of dust and is hauled up on a silk
+// line; while she hangs up there in the dark, the only floor cue is her
+// spider shadow, crisp silhouette over a soft penumbra and a venom halo so it
+// reads on any floor, creeping after its prey with a plumb line of silk down
+// to it; on lock a ring closes in on the danger radius; on the drop the silk
+// whips back up and she lands in a shockwave, a ring of dust, stone chips and
+// a venom splash), the Silken Snare threads (faint glowing silk lines on the
+// floor, a slow shimmer, a recoil when one snaps), and her pounce (a web
+// strand from where she leapt to the player who touched a thread).
 //
 // The shadow, its rim and lock flare, the impact and the threads are REQUIRED
 // layers and draw on every preset: a thread is subtle by design but never
-// fades below RIFT_KIT_THREAD_MIN_CORE once set. The silk line and the
-// shimmer motes are garnish.
+// fades below RIFT_KIT_THREAD_MIN_CORE once set. Her silk lines also draw on
+// every preset (thin and cheap); the trailing strands and motes are garnish.
+//
+// Her height is the sim's (venom.ts lifts her riftKitLift yards over the
+// floor, kept over a raised tier by runs.ts liftRiftEntities): render never
+// moves her.
 
 import * as THREE from 'three';
 import type {
@@ -40,15 +47,26 @@ const P: RiftKitPalette = riftKitPalette('venom');
 /** The silk's pale green-white (threads and strands). */
 const SILK = 0xe6ffd0;
 const SHADOW = 0x050803;
+/** Landing dust and floor stone (normal-blended puffs and chips). */
+const DUST = 0x6a6256;
+const STONE = 0x3b362f;
+/** How far above her back her silk line runs up into the dark (yards). */
+const CEILING_LINE = 9;
 const THREAD_SLOTS = 10;
 
 export class RiftKitVenomFx {
   private readonly edges = new PhaseEdges();
   private readonly shadow: KitGlow;
+  /** The same silhouette, wider and fainter: the soft edge of the shadow. */
+  private readonly penumbra: KitGlow;
+  /** A soft venom halo under the shadow so it reads on any floor colour. */
+  private readonly underglow: KitGlow;
   private readonly shadowCore: KitGlow;
   private readonly rim: KitGlow;
   private readonly splashReach: KitGlow;
   private readonly lock: KitGlow;
+  /** The ring that closes in on the danger radius while it locks. */
+  private readonly lockRing: KitGlow;
   private readonly threadCore: GlowSlots;
   private readonly threadGlow: GlowSlots;
   private readonly threadAnchors: GlowSlots;
@@ -89,10 +107,28 @@ export class RiftKitVenomFx {
     // The silhouette is normal-blended dark (a shadow subtracts light); the
     // soft disc under it is the umbra that reads on any floor colour.
     this.shadowCore = mk(geo.disc, res.wash(SHADOW, 0), 'rift-kit-ambush-shadow-umbra', 10);
+    this.penumbra = mk(spider, res.wash(SHADOW, 0), 'rift-kit-ambush-shadow-penumbra', 10);
     this.shadow = mk(spider, res.wash(SHADOW, 0), 'rift-kit-ambush-shadow', 11);
-    this.rim = mk(geo.ring, res.glow(P.primary, 0), 'rift-kit-ambush-rim', 13);
+    // The halo: a band from inside the silhouette out past it, bright in the
+    // middle of the band and fading to nothing on both edges (additive, so
+    // the dark spider drawn over it pops out of a black floor).
+    const halo = res.geo(new THREE.RingGeometry(0.5, 1.2, 64, 4).rotateX(-Math.PI / 2));
+    const hp = halo.getAttribute('position');
+    const hc = new Float32Array(hp.count * 3);
+    for (let i = 0; i < hp.count; i++) {
+      const r = Math.hypot(hp.getX(i), hp.getZ(i));
+      const k = r < 0.85 ? (r - 0.5) / 0.35 : 1 - (r - 0.85) / 0.35;
+      const c = Math.max(0, Math.min(1, k)) ** 1.6;
+      hc[i * 3] = hc[i * 3 + 1] = hc[i * 3 + 2] = c;
+    }
+    halo.setAttribute('color', new THREE.BufferAttribute(hc, 3));
+    const haloMat = res.gradient(0);
+    haloMat.color.setHex(P.primary);
+    this.underglow = mk(halo, haloMat, 'rift-kit-ambush-underglow', 9);
+    this.rim = mk(geo.thinRing, res.glow(P.primary, 0), 'rift-kit-ambush-rim', 13);
     this.splashReach = mk(geo.thinRing, res.glow(P.accent, 0), 'rift-kit-ambush-splash-reach', 12);
     this.lock = mk(geo.disc, res.glow(P.primary, 0), 'rift-kit-ambush-lock', 12);
+    this.lockRing = mk(geo.ring, res.glow(P.core, 0), 'rift-kit-ambush-lock-ring', 14);
     const strip = res.geo(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
     this.threadCore = new GlowSlots(
       root,
@@ -129,6 +165,7 @@ export class RiftKitVenomFx {
 
   reset(): void {
     this.shadow.visible = this.shadowCore.visible = false;
+    this.penumbra.visible = this.underglow.visible = this.lockRing.visible = false;
     this.rim.visible = this.splashReach.visible = this.lock.visible = false;
     this.threadCore.reset();
     this.threadGlow.reset();
@@ -154,37 +191,36 @@ export class RiftKitVenomFx {
     const entered = this.edges.enter(riftKitEffectKey(instanceId, e.id), e.phase);
     const y = fx.groundY(e.x, e.z);
     const boss = fx.anchors.get(e.bossId);
+    const bucket = riftKitJitterBucket(fx.time, fx.calm ? 1 : 3);
     if (e.phase === 'drop') {
-      if (entered) {
-        fx.flashes.spawn(e.x, y + 0.8, e.z, 0.5, e.radius * 1.1, 0.45, P.core, 1);
-        fx.rings.spawn(e.x, y + 0.13, e.z, 0.4, e.radius * 1.4, 0.5, P.core, 1);
-        fx.rings.spawn(e.x, y + 0.11, e.z, 0.6, e.splashRadius * 1.05, 0.75, P.primary, 0.95);
-        fx.columns.spawn(e.x, y, e.z, e.radius * 0.4, e.radius * 0.7, 0.4, P.primary, 0.75, 5);
-        fx.ink.emit(
-          e.x,
-          y + 0.3,
-          e.z,
-          kitCount(fx, 26),
-          9,
-          6,
-          P.primary,
-          1.1,
-          0.4,
-          14,
-          e.radius * 0.4,
-        );
-        fx.shards.emit(e.x, y + 0.3, e.z, kitCount(fx, 18), 7, 7, P.accent, 1, 0.3, 14, 0.8);
-        fx.sparks.emit(e.x, y + 0.4, e.z, kitCount(fx, 24), 10, 3, P.accent, 0.7, 0.12, 6, 1);
-        fx.shake(0.5);
-      }
       const p = riftKitProgress(e.remaining, e.total);
+      if (entered) this.landing(e, y);
+      // The cut silk whips back up into the dark for a moment.
+      if (p < 0.35) {
+        const k = 1 - p / 0.35;
+        fx.bolts.bolt(
+          e.x,
+          y + 1.5,
+          e.z,
+          e.x,
+          y + CEILING_LINE,
+          e.z,
+          e.id * 7 + 3,
+          bucket,
+          SILK,
+          0.03,
+          k,
+          0.08,
+          false,
+        );
+      }
       // The splash stain lingers as the shadow lifts.
       this.shadowCore.visible = true;
       this.shadowCore.position.set(e.x, y + 0.07, e.z);
       const s = e.splashRadius * (0.6 + 0.4 * p);
       this.shadowCore.scale.set(s, 1, s);
       this.shadowCore.material.color.setHex(P.deep);
-      this.shadowCore.material.opacity = 0.5 * (1 - p);
+      this.shadowCore.material.opacity = 0.55 * (1 - p);
       return;
     }
     const plan = riftKitShadowPlanInto(
@@ -199,15 +235,26 @@ export class RiftKitVenomFx {
     // Track the prey so the shadow's head points where it is creeping.
     const prey = fx.anchors.get(e.preyId);
     const facing = prey ? Math.atan2(prey.x - e.x, prey.z - e.z) : 0;
-    this.shadow.visible = this.shadowCore.visible = this.rim.visible = true;
+    // Her shadow: a soft venom halo under it (so it reads on a black floor),
+    // a wide faint penumbra, the umbra, and the crisp spider silhouette.
+    this.underglow.visible = true;
+    this.underglow.position.set(e.x, y + 0.06, e.z);
+    const g = plan.size * (1.05 + 0.25 * plan.flare);
+    this.underglow.scale.set(g, 1, g);
+    this.underglow.material.opacity = 0.2 + 0.3 * plan.flare;
+    this.shadow.visible = this.penumbra.visible = this.shadowCore.visible = this.rim.visible = true;
+    this.penumbra.position.set(e.x, y + 0.085, e.z);
+    this.penumbra.rotation.set(0, facing + plan.sway * 0.6, 0);
+    this.penumbra.scale.set(plan.size * 1.14, 1, plan.size * 1.14);
+    this.penumbra.material.opacity = plan.dark * 0.35;
     this.shadow.position.set(e.x, y + 0.09, e.z);
     this.shadow.rotation.set(0, facing + plan.sway, 0);
     this.shadow.scale.set(plan.size, 1, plan.size);
     this.shadow.material.opacity = plan.dark;
     this.shadowCore.position.set(e.x, y + 0.08, e.z);
-    this.shadowCore.scale.set(plan.size * 0.75, 1, plan.size * 0.75);
+    this.shadowCore.scale.set(plan.size * 0.7, 1, plan.size * 0.7);
     this.shadowCore.material.color.setHex(SHADOW);
-    this.shadowCore.material.opacity = plan.dark * 0.55;
+    this.shadowCore.material.opacity = plan.dark * 0.6;
     this.rim.position.set(e.x, y + 0.12, e.z);
     this.rim.scale.set(e.radius, 1, e.radius);
     this.rim.material.color.setHex(plan.flare > 0 ? P.core : P.primary);
@@ -215,56 +262,129 @@ export class RiftKitVenomFx {
     this.splashReach.visible = true;
     this.splashReach.position.set(e.x, y + 0.1, e.z);
     this.splashReach.scale.set(e.splashRadius, 1, e.splashRadius);
-    this.splashReach.material.opacity = 0.25 + 0.35 * plan.flare;
+    this.splashReach.material.opacity = 0.14 + 0.4 * plan.flare;
     if (e.phase === 'lock') {
-      this.lock.visible = true;
+      // The last chance: a ring closing in on the danger radius, over and
+      // over, and a faint venom wash inside it.
+      this.lock.visible = this.lockRing.visible = true;
       this.lock.position.set(e.x, y + 0.1, e.z);
       this.lock.scale.set(e.radius, 1, e.radius);
-      this.lock.material.opacity = 0.45 * plan.flare;
+      this.lock.material.opacity = 0.16 * plan.flare;
+      const cycle = fx.calm ? 0.5 : (fx.time * 2.6) % 1;
+      const lr = e.radius * (1.7 - 0.7 * cycle);
+      this.lockRing.position.set(e.x, y + 0.13, e.z);
+      this.lockRing.scale.set(lr, 1, lr);
+      this.lockRing.material.opacity = 0.35 + 0.6 * cycle;
       if (entered) {
-        fx.flashes.spawn(e.x, y + 0.5, e.z, 0.3, e.radius, 0.3, P.primary, 0.8);
+        fx.flashes.spawn(e.x, y + 0.5, e.z, 0.3, e.radius, 0.3, P.primary, 0.6);
         fx.rings.spawn(e.x, y + 0.12, e.z, e.radius * 1.6, e.radius, 0.35, P.core, 0.9);
       }
     }
-    // Her silk: from the ceiling down to her body (and while she climbs, the
-    // haul line itself). Garnish: the shadow is the read.
-    if (boss && !fx.low) {
-      const bucket = riftKitJitterBucket(fx.time, 2);
+    // Her silk: up from her back into the dark (she hangs from it), and a
+    // faint plumb line from her down to her shadow (she is over THAT). Drawn
+    // on every preset: thin, cheap, and it is where to look.
+    if (boss) {
+      const top = boss.y + boss.height;
+      const sway = fx.calm ? 0 : Math.sin(fx.time * 1.3) * 0.25;
       fx.bolts.bolt(
-        boss.x,
-        boss.y + boss.height + 9,
+        boss.x + sway,
+        top + CEILING_LINE,
         boss.z,
         boss.x,
-        boss.y + boss.height * 0.6,
+        boss.y + boss.height * 0.7,
         boss.z,
         e.id * 7,
         bucket,
         SILK,
-        0.025,
-        0.55,
-        0.02,
+        e.phase === 'climb' ? 0.05 : 0.035,
+        0.9,
+        0.03,
         false,
       );
-      // A faint plumb line down to her shadow: she is up there, over THAT.
       fx.bolts.bolt(
         boss.x,
-        boss.y + boss.height * 0.3,
+        boss.y + boss.height * 0.2,
         boss.z,
         e.x,
-        y + 0.2,
+        y + 0.25,
         e.z,
         e.id * 7 + 1,
         bucket,
         SILK,
-        0.012,
-        0.22,
-        0.03,
+        0.014,
+        e.phase === 'climb' ? 0.2 : 0.32 + 0.4 * plan.flare,
+        0.02,
         false,
       );
+      // Strands trailing off her as she is hauled up.
+      if (e.phase === 'climb' && !fx.low) {
+        for (let i = 0; i < 3; i++) {
+          const a = i * 2.1 + e.id;
+          fx.bolts.bolt(
+            boss.x + Math.cos(a) * 0.9,
+            boss.y + boss.height * 0.4,
+            boss.z + Math.sin(a) * 0.9,
+            boss.x + Math.cos(a) * 1.6,
+            top + CEILING_LINE * 0.6,
+            boss.z + Math.sin(a) * 1.6,
+            e.id * 7 + 4 + i,
+            bucket,
+            SILK,
+            0.012,
+            0.5,
+            0.1,
+            false,
+          );
+        }
+      }
     }
-    if (entered && e.phase === 'climb' && boss) {
-      fx.sparks.emit(boss.x, boss.y + 0.4, boss.z, kitCount(fx, 16), 3, 6, SILK, 0.8, 0.09, 2, 1);
+    if (entered && e.phase === 'climb') {
+      // She leaps for the ceiling: a kick of dust and silk off the floor.
+      fx.dust.emit(e.x, y + 0.3, e.z, kitCount(fx, 18), 3.5, 0.6, DUST, 1.4, 0.55, -0.3, 1.2);
+      fx.rings.spawn(e.x, y + 0.12, e.z, 0.6, e.radius * 1.3, 0.55, SILK, 0.7);
+      fx.sparks.emit(e.x, y + 0.6, e.z, kitCount(fx, 16), 2.5, 7, SILK, 0.9, 0.08, 2, 1);
     }
+  }
+
+  /** She lands: the silk snaps, a shockwave and a ring of dust roll out, the
+   *  floor spits stone chips, venom splashes, the camera kicks. */
+  private landing(e: RiftKitAmbushView, y: number): void {
+    const fx = this.fx;
+    fx.flashes.spawn(e.x, y + 0.8, e.z, 0.5, e.radius * 1.2, 0.45, P.core, 1);
+    fx.rings.spawn(e.x, y + 0.13, e.z, 0.4, e.radius * 1.6, 0.4, 0xffffff, 0.9);
+    fx.rings.spawn(e.x, y + 0.11, e.z, 0.6, e.splashRadius * 1.1, 0.8, P.primary, 0.95);
+    fx.columns.spawn(e.x, y, e.z, e.radius * 0.4, e.radius * 0.7, 0.4, P.primary, 0.7, 5);
+    fx.dust.emit(
+      e.x,
+      y + 0.35,
+      e.z,
+      kitCount(fx, 34),
+      7.5,
+      1.2,
+      DUST,
+      1.6,
+      0.75,
+      -0.4,
+      e.radius * 0.6,
+    );
+    fx.dust.emit(e.x, y + 0.2, e.z, kitCount(fx, 12), 2, 2.4, DUST, 1.9, 1.05, -0.6, 0.6);
+    fx.ink.emit(e.x, y + 0.3, e.z, kitCount(fx, 18), 8, 6, STONE, 1, 0.22, 16, e.radius * 0.4);
+    fx.ink.emit(
+      e.x,
+      y + 0.3,
+      e.z,
+      kitCount(fx, 18),
+      9,
+      6,
+      P.primary,
+      1.1,
+      0.34,
+      14,
+      e.radius * 0.4,
+    );
+    fx.shards.emit(e.x, y + 0.3, e.z, kitCount(fx, 14), 7, 7, P.accent, 1, 0.26, 14, 0.8);
+    fx.sparks.emit(e.x, y + 0.4, e.z, kitCount(fx, 24), 10, 3, P.accent, 0.7, 0.1, 6, 1);
+    fx.shake(0.6);
   }
 
   // ------------------------------------------------------------ threads

@@ -97,16 +97,26 @@ export class RiftBossKitFx {
       11,
       res.wash(0xffffff, 0.92),
     );
+    const dust = new BurstPool(
+      this.root,
+      res,
+      geo.sphere,
+      120,
+      'rift-kit-dust',
+      13,
+      res.wash(0xffffff, 0.5),
+    );
     const rings = new RingPool(this.root, res, geo, 16);
-    const flashes = new FlashPool(this.root, res, geo, 12);
+    const flashes = new FlashPool(this.root, res, geo, 16);
     const columns = new ColumnPool(this.root, res, geo, 8);
     this.fx = {
       res,
       geo,
-      bolts: new BoltBatch(this.root, res, geo, 320),
+      bolts: new BoltBatch(this.root, res, geo, 900),
       sparks,
       shards,
       ink,
+      dust,
       rings,
       flashes,
       columns,
@@ -120,7 +130,7 @@ export class RiftBossKitFx {
       time: 0,
       calm: false,
     };
-    this.bursts = [sparks, shards, ink];
+    this.bursts = [sparks, shards, ink, dust];
     this.oneShots = [rings, flashes, columns];
     this.voidFx = new RiftKitVoidFx(this.root, this.fx);
     this.stormFx = new RiftKitStormFx(this.root, this.fx);

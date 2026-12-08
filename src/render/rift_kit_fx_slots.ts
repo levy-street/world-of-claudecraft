@@ -23,11 +23,19 @@ export class GlowSlots {
     count: number,
     name: string,
     step: number,
-    blend: 'glow' | 'wash' = 'glow',
+    blend: 'glow' | 'wash' | 'gradient' | 'soft' = 'glow',
     side: THREE.Side = THREE.DoubleSide,
   ) {
     for (let i = 0; i < count; i++) {
-      const material = blend === 'glow' ? res.glow(color, 0, side) : res.wash(color, 0, side);
+      const material =
+        blend === 'glow'
+          ? res.glow(color, 0, side)
+          : blend === 'wash'
+            ? res.wash(color, 0, side)
+            : blend === 'soft'
+              ? res.softGlow(color, 0)
+              : res.gradient(0);
+      if (blend === 'gradient') material.color.setHex(color);
       const mesh = new THREE.Mesh(geometry, material);
       mesh.name = `${name}-${i}`;
       mesh.visible = false;

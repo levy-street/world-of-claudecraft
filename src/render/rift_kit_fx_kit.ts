@@ -18,8 +18,19 @@ import * as THREE from 'three';
 import type { IWorld } from '../world_api';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import { riftKitBoltPointsInto } from './rift_boss_kit_fx_core';
+import {
+  RIFT_KIT_FLAME_TONGUES,
+  riftKitFlameCrownFloats,
+  riftKitFlameCrownInto,
+} from './rift_kit_phase2_fx_core';
 
 export const KIT_UP = new THREE.Vector3(0, 1, 0);
+
+/** softGlow's facing term: 1 where the surface faces the camera, 0 at its rim. */
+const SOFT_GLOW_VERTEX =
+  'vKitSoft = abs(dot(normalize(normalMatrix * normal), normalize(-mvPosition.xyz)));';
+const SOFT_GLOW_FRAGMENT =
+  'diffuseColor.a *= vKitSoft * vKitSoft;\noutgoingLight *= 0.75 + 0.5 * vKitSoft;';
 
 /** Owns every material and geometry the kit builds, for one dispose. */
 export class KitResources {
@@ -78,6 +89,24 @@ export class KitResources {
     );
   }
 
+  /** An additive glow that fades toward its silhouette (bright where it faces
+   *  the camera, soft at the rim): a flash sphere reads as a ball of light,
+   *  a beam tube as a soft beam, never a flat disc or a hard-edged cylinder.
+   *  `.color` and `.opacity` drive it like glow(). One program for the kit. */
+  softGlow(color: number, opacity: number): THREE.MeshBasicMaterial {
+    const material = this.glow(color, opacity, THREE.FrontSide);
+    material.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>\nvarying float vKitSoft;`)
+        .replace('#include <project_vertex>', `#include <project_vertex>\n${SOFT_GLOW_VERTEX}`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>\nvarying float vKitSoft;`)
+        .replace('#include <opaque_fragment>', `${SOFT_GLOW_FRAGMENT}\n#include <opaque_fragment>`);
+    };
+    material.customProgramCacheKey = () => 'rift-kit-soft-glow';
+    return material;
+  }
+
   lines(color: number, opacity: number): THREE.LineBasicMaterial {
     return this.mat(
       new THREE.LineBasicMaterial({
@@ -127,6 +156,15 @@ export class KitGeometry {
   readonly shard: THREE.BufferGeometry;
   /** Unit plane facing +Z (sprite-like quads, banners). */
   readonly plane: THREE.BufferGeometry;
+  /** A crown of flame tongues (base radius 1, height ~1) with a greyscale
+   *  vertex colour: draw it with a gradient() material tinted by `.color`. */
+  readonly flameCrown: THREE.BufferGeometry;
+  /** A shockwave band (inner 0.74 to 1) whose greyscale vertex colour is
+   *  brightest at the leading edge and fades to nothing inward. */
+  readonly shockRing: THREE.BufferGeometry;
+  /** The column (base y 0, top y 1) with a greyscale vertex colour bright at
+   *  the base and fading to nothing at the top: a light pillar, not a tube. */
+  readonly beam: THREE.BufferGeometry;
 
   constructor(res: KitResources) {
     this.ring = res.geo(new THREE.RingGeometry(0.86, 1, 96).rotateX(-Math.PI / 2));
@@ -137,6 +175,31 @@ export class KitGeometry {
     this.sphere = res.geo(new THREE.SphereGeometry(1, 20, 14));
     this.shard = res.geo(new THREE.OctahedronGeometry(1, 0).scale(0.45, 1.3, 0.45));
     this.plane = res.geo(new THREE.PlaneGeometry(1, 1));
+    const n = riftKitFlameCrownFloats(RIFT_KIT_FLAME_TONGUES);
+    const pos = new Float32Array(n);
+    const col = new Float32Array(n);
+    riftKitFlameCrownInto(pos, col, RIFT_KIT_FLAME_TONGUES);
+    this.flameCrown = res.geo(new THREE.BufferGeometry());
+    this.flameCrown.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    this.flameCrown.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    this.flameCrown.computeBoundingSphere();
+    this.shockRing = res.geo(new THREE.RingGeometry(0.74, 1, 96, 3).rotateX(-Math.PI / 2));
+    const sp = this.shockRing.getAttribute('position');
+    const sc = new Float32Array(sp.count * 3);
+    for (let i = 0; i < sp.count; i++) {
+      const r = Math.hypot(sp.getX(i), sp.getZ(i));
+      const c = Math.max(0, Math.min(1, (r - 0.74) / 0.26)) ** 2;
+      sc[i * 3] = sc[i * 3 + 1] = sc[i * 3 + 2] = c;
+    }
+    this.shockRing.setAttribute('color', new THREE.BufferAttribute(sc, 3));
+    this.beam = res.geo(new THREE.CylinderGeometry(1, 1, 1, 24, 6, true).translate(0, 0.5, 0));
+    const bp = this.beam.getAttribute('position');
+    const bc = new Float32Array(bp.count * 3);
+    for (let i = 0; i < bp.count; i++) {
+      const c = (1 - Math.max(0, Math.min(1, bp.getY(i)))) ** 1.6;
+      bc[i * 3] = bc[i * 3 + 1] = bc[i * 3 + 2] = c;
+    }
+    this.beam.setAttribute('color', new THREE.BufferAttribute(bc, 3));
   }
 }
 
@@ -244,6 +307,31 @@ export class BoltBatch {
     this.halo.setMatrixAt(this.count, this.dummy.matrix);
     this.halo.setColorAt(this.count, this.haloColor);
     this.count++;
+  }
+
+  /** A pre-planned polyline (`count` xyz points in `p`, e.g. a
+   *  riftKitArcInto arc) drawn as core + halo segments; `taper` narrows it
+   *  toward its far end (0 none, 1 to a point), so a branch fades to a tip. */
+  strand(
+    p: Float32Array,
+    count: number,
+    color: number,
+    width: number,
+    alpha: number,
+    taper = 0,
+  ): void {
+    if (alpha <= 0.001 || count < 2) return;
+    this.haloColor.setHex(color).multiplyScalar(alpha);
+    this.color
+      .setHex(color)
+      .lerp(WHITE, 0.65)
+      .multiplyScalar(alpha * 1.3);
+    for (let i = 1; i < count; i++) {
+      const a = (i - 1) * 3;
+      const b = i * 3;
+      const w = width * (1 - taper * ((i - 0.5) / count));
+      this.segment(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], w);
+    }
   }
 
   end(): void {
@@ -431,7 +519,11 @@ class OneShotPool {
     private readonly kind: 'ring' | 'flash' | 'column',
   ) {
     for (let i = 0; i < count; i++) {
-      const mesh = new THREE.Mesh(geometry, res.glow(0xffffff, 0));
+      // A flash is a ball of light (soft to its rim); a shock ring a wave with
+      // a bright leading edge and a column a pillar bright at its foot (both
+      // vertex gradients): never a flat bubble, band or tube.
+      const material = kind === 'flash' ? res.softGlow(0xffffff, 0) : res.gradient(0);
+      const mesh = new THREE.Mesh(geometry, material);
       mesh.name = `${name}-${i}`;
       mesh.visible = false;
       mesh.frustumCulled = false;
@@ -492,7 +584,7 @@ class OneShotPool {
 
 export class RingPool extends OneShotPool {
   constructor(root: THREE.Group, res: KitResources, geo: KitGeometry, count: number) {
-    super(root, res, geo.ring, count, 'rift-kit-shock-ring', 14, 'ring');
+    super(root, res, geo.shockRing, count, 'rift-kit-shock-ring', 14, 'ring');
   }
 }
 
@@ -504,7 +596,7 @@ export class FlashPool extends OneShotPool {
 
 export class ColumnPool extends OneShotPool {
   constructor(root: THREE.Group, res: KitResources, geo: KitGeometry, count: number) {
-    super(root, res, geo.column, count, 'rift-kit-column', 20, 'column');
+    super(root, res, geo.beam, count, 'rift-kit-column', 20, 'column');
   }
 }
 
@@ -637,6 +729,8 @@ export interface KitFx {
   readonly shards: BurstPool;
   /** Dark normal-blended spikes (abyssal ink). */
   readonly ink: BurstPool;
+  /** Soft normal-blended puffs (landing dust, bone dust, smoke). */
+  readonly dust: BurstPool;
   readonly rings: RingPool;
   readonly flashes: FlashPool;
   readonly columns: ColumnPool;

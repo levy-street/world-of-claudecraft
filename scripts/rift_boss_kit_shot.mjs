@@ -16,6 +16,9 @@ import { enterOfflineGame } from './enter_offline_game.mjs';
 const URL = process.env.GAME_URL ?? 'http://localhost:5173';
 const OUT = process.env.SHOTS_DIR ?? path.join('docs', 'screenshots', 'rift-boss-mechanics');
 const PRESET = Number(process.env.PRESET ?? 4);
+// Appended to every file name (e.g. NAME_SUFFIX=-low with PRESET=0 for the
+// lowest-preset fairness shots next to the preset 4 set).
+const NAME_SUFFIX = process.env.NAME_SUFFIX ?? '';
 const ONLY = process.env.SCENES ? new Set(process.env.SCENES.split(',')) : null;
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -161,7 +164,7 @@ async function kitKinds() {
 }
 
 async function shot(name) {
-  const file = path.join(OUT, `${name}.png`);
+  const file = path.join(OUT, `${name}${NAME_SUFFIX}.png`);
   await page.screenshot({ path: file });
   console.log(`[shot] ${file} effects=${JSON.stringify(await kitKinds())}`);
 }
@@ -217,10 +220,18 @@ const scenes = {
   },
   async tether() {
     await setup('ixavor', 'B', { partner: true, dist: 9 });
+    // Spread the pair a little (still well inside the 13 yd break distance)
+    // so the link reads across the frame.
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const q = sim.entities.get(window.__kit.partnerId);
+      q.pos = { ...sim.player.pos, x: sim.player.pos.x + 6.5, z: sim.player.pos.z + 2 };
+      q.prevPos = { ...q.pos };
+    });
     await force('tether');
     await hold(1500);
     await shot('ixavor-tether-linked');
-    await hold(3800);
+    await hold(2900);
     await shot('ixavor-tether-late');
     await leave();
   },

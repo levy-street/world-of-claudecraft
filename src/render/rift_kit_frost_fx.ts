@@ -111,6 +111,7 @@ export class RiftKitFrostFx {
       HEART_SLOTS,
       'rift-kit-heart-halo',
       21,
+      'soft',
     );
     this.heartRings = new GlowSlots(
       root,
