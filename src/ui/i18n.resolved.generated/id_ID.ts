@@ -1924,7 +1924,7 @@ export const id_ID: EnTranslations = {
       "nextTipQuestLog": "Buka Log Quest Anda ({key}) untuk menemukan tugas berikutnya di sekitar.",
       "nextTipMap": "Periksa Peta Dunia ({key}) untuk melihat di mana misi menunggu.",
       "nextTipSocial": "Buka Sosial ({key}) untuk menemukan grup untuk pertarungan yang lebih sulit.",
-      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /1 for General."
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "Langkah Pertama",
@@ -3787,11 +3787,12 @@ export const id_ID: EnTranslations = {
     "chatHints": {
       "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
       "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
-      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
       "switched": "Now talking in {channel}. Type /s to go back to Say.",
       "switchedSay": "Now talking in Say (nearby players only).",
       "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
-      "channelsRow": "{channel}: {command}"
+      "channelsRow": "{channel}: {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HEROIK]",
     "itemHeroicLabel": "Heroik",
@@ -15283,7 +15284,7 @@ export const id_ID: EnTranslations = {
       "dungeons": "Kiat: cobalah ruang bawah tanah pada tingkat kesulitan heroik setelah perlengkapanmu melampaui tingkat normal, untuk pertarungan yang lebih sulit dan lebih menguntungkan.",
       "market": "Kiat: Pasar Dunia memungkinkanmu membeli dan menjual dengan pemain di seluruh dunia.",
       "guilds": "Kiat: bergabung dengan guild memberimu saluran obrolan pribadi dan daftar bersama anggota guildmu.",
-      "chat": "Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Kiat: profesi pengumpulan dan kerajinan dapat dilatih bersamaan dengan kelas tempurmu.",
       "loadouts": "Kiat: simpan lebih dari satu set talenta agar dapat bertukar build tanpa menggunakan poin dua kali.",
       "pvp": "Kiat: tantang pemain lain untuk berduel persahabatan, atau masuk antrean arena Koloseum Abu, untuk menguji build-mu.",

@@ -3,6 +3,8 @@ import {
   bareChannelSwitch,
   CHANNEL_SHORTCUTS,
   channelListing,
+  channelUsable,
+  chatMembershipOf,
   DEFAULT_CHAT_TABS,
   earnsFirstSayHint,
   isChannelsCommand,
@@ -159,8 +161,8 @@ describe('channel shortcuts and the /channels listing', () => {
     }
   });
 
-  it('teaches /1 for General, never the host-ambiguous /g', () => {
-    expect(CHANNEL_SHORTCUTS.general).toBe('/1');
+  it('teaches /general for General (as the input placeholder does), never /g', () => {
+    expect(CHANNEL_SHORTCUTS.general).toBe('/general');
   });
 
   it('lists every channel in the tab-menu order', () => {
@@ -179,5 +181,52 @@ describe('fresh-install default tabs', () => {
   it('starts with General, which needs no /join', () => {
     expect(DEFAULT_CHAT_TABS).toEqual(['general']);
     for (const channel of DEFAULT_CHAT_TABS) expect(channelNeedsJoin(channel)).toBe(false);
+  });
+});
+
+describe('channelUsable (a bare switch only to a channel the player can use)', () => {
+  const none = { inParty: false, guild: null, inBattleground: false };
+
+  it('channels with no membership are always usable', () => {
+    for (const channel of ['say', 'yell', 'general', 'world', 'lfg'] as const) {
+      expect(channelUsable(channel, none), channel).toBe(true);
+    }
+  });
+
+  it('party, guild and battleground each need their own membership', () => {
+    expect(channelUsable('party', none)).toBe(false);
+    expect(channelUsable('party', { ...none, inParty: true })).toBe(true);
+    expect(channelUsable('guild', none)).toBe(false);
+    expect(channelUsable('guild', { ...none, guild: { rank: 'member' } })).toBe(true);
+    expect(channelUsable('battleground', none)).toBe(false);
+    expect(channelUsable('battleground', { ...none, inBattleground: true })).toBe(true);
+    // Each one needs ITS membership, not any membership.
+    expect(
+      channelUsable('party', { inParty: false, guild: { rank: 'leader' }, inBattleground: true }),
+    ).toBe(false);
+  });
+
+  it('officer chat follows the rank ladder: officer and leader yes, member no', () => {
+    expect(channelUsable('officer', none)).toBe(false);
+    expect(channelUsable('officer', { ...none, guild: { rank: 'member' } })).toBe(false);
+    expect(channelUsable('officer', { ...none, guild: { rank: 'officer' } })).toBe(true);
+    expect(channelUsable('officer', { ...none, guild: { rank: 'leader' } })).toBe(true);
+  });
+
+  it('reads membership the same way from either world shape', () => {
+    expect(chatMembershipOf({ partyInfo: null, socialInfo: null, bgInfo: null })).toEqual(none);
+    const world = {
+      partyInfo: {} as never,
+      socialInfo: { guild: { rank: 'officer' } } as never,
+      bgInfo: { match: {} } as never,
+    };
+    expect(chatMembershipOf(world)).toEqual({
+      inParty: true,
+      guild: { rank: 'officer' },
+      inBattleground: true,
+    });
+    expect(chatMembershipOf({ ...world, bgInfo: { match: null } as never }).inBattleground).toBe(
+      false,
+    );
   });
 });

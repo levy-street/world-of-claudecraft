@@ -10,7 +10,9 @@ import {
   bareChannelSwitch,
   CHAT_HINT_KEYS,
   type ChatHintId,
+  type ChatMembership,
   channelListing,
+  channelUsable,
   DEFAULT_CHAT_TABS,
   earnsFirstSayHint,
   isChannelsCommand,
@@ -47,13 +49,6 @@ const CHAT_TABS_KEY = 'woc_chat_tabs';
 const CHAT_ACTIVE_TAB_KEY = 'woc_chat_active_tab';
 // Per-device record of which one-shot chat hints were already shown.
 const CHAT_HINTS_KEY = 'woc_chat_hints';
-// The first-Say hint prints on the first observeSocial after the player's own
-// Say line lands in the log (hideIfFiltered sees it before the HUD appends it, so
-// printing there would put the tip above the line). If no Say line ever comes
-// back (throttled, muted), this many observations is the fallback. Counted in
-// observations, not time, so a slow frame rate only delays it.
-const FIRST_SAY_HINT_FALLBACK_TICKS = 50;
-
 export interface ChatContextMenuPort {
   readonly element: HTMLElement;
   opener(): HTMLElement | null;
@@ -99,6 +94,8 @@ export interface ChatWindowControllerDeps {
   socialKnown(): boolean;
   /** Print a client-local teaching line into the chat log. */
   logHint(text: string): void;
+  /** The parties, guild and match the player belongs to, for a bare channel switch. */
+  chatMembership(): ChatMembership;
 }
 
 /** Owns chat tabs, send-channel state, draft links, persistence, and their DOM wiring. */
@@ -133,7 +130,9 @@ export class ChatWindowController {
   // first observation latches a baseline), and the first-Say hint countdown.
   private lastInParty: boolean | null = null;
   private lastInGuild = false;
-  private firstSayHintIn = 0;
+  // Set when a plain line goes to Say; the tip prints once the player's own
+  // Say line is in the log (noteLineAppended), so it lands under that line.
+  private firstSayPending = false;
 
   constructor(private readonly deps: ChatWindowControllerDeps) {
     this.badge = new ChatChannelBadge(deps.document);
@@ -173,15 +172,11 @@ export class ChatWindowController {
   }
 
   /**
-   * Feed the one-shot social hints (joined a party, joined a guild) and run the
-   * first-Say hint countdown. Called on the HUD's fast band; a cheap compare when
-   * nothing changed. The first call only latches the baseline, so logging in
+   * Feed the one-shot social hints (joined a party, joined a guild). Called on
+   * the HUD's fast band; a cheap compare when nothing changed. The first call only latches the baseline, so logging in
    * already grouped or guilded never prints a hint.
    */
   observeSocial(inParty: boolean, inGuild: boolean): void {
-    if (this.firstSayHintIn > 0 && --this.firstSayHintIn === 0) {
-      this.deps.logHint(t(CHAT_HINT_KEYS.firstSay));
-    }
     if (!this.deps.socialKnown()) return;
     if (inParty === this.lastInParty && inGuild === this.lastInGuild) return;
     const prev =
@@ -207,9 +202,6 @@ export class ChatWindowController {
   }
 
   hideIfFiltered(element: HTMLElement, channel: string): void {
-    // The player's Say line is arriving: print the pending first-Say tip on the
-    // next observation, after this line is in the log.
-    if (channel === 'say' && this.firstSayHintIn > 1) this.firstSayHintIn = 1;
     const filter = this.filterTab();
     if (filter !== null && channel !== filter) element.classList.add('chat-hidden');
     if (!isChatOpenTab(channel) || !this.chatTabs.includes(channel)) return;
@@ -223,7 +215,24 @@ export class ChatWindowController {
       | HTMLTextAreaElement
       | HTMLInputElement
       | null;
-    if (input) this.presentInput(input);
+    if (!input) return;
+    this.presentInput(input);
+    // A tab switch mid-message must not drop the typed command's preview tint.
+    if (input.value) this.paintLivePreview(input);
+  }
+
+  /**
+   * A chat line was just appended to the log. The pending first-Say tip prints
+   * right after the player's OWN Say line (not a nearby stranger's), so it reads
+   * as the answer to what they just did. If their line never comes back (muted,
+   * throttled) the tip stays pending for their next one.
+   */
+  noteLineAppended(channel: string, fromSelf: boolean): void {
+    if (!this.firstSayPending || !fromSelf || channel !== 'say') return;
+    this.firstSayPending = false;
+    if (this.shownHints.has('firstSay')) return;
+    this.markHintShown('firstSay');
+    this.deps.logHint(t(CHAT_HINT_KEYS.firstSay));
   }
 
   // Remember the target a just-sent line reached as the sticky default for the next
@@ -240,10 +249,7 @@ export class ChatWindowController {
   composeSend(typed: string): string {
     const withLinks = this.applyPendingLinks(typed);
     const target = this.effectiveSendTarget();
-    if (earnsFirstSayHint(typed, target, this.shownHints)) {
-      this.markHintShown('firstSay');
-      this.firstSayHintIn = FIRST_SAY_HINT_FALLBACK_TICKS;
-    }
+    if (earnsFirstSayHint(typed, target, this.shownHints)) this.firstSayPending = true;
     if (target === WHISPER_TAB) return composeWhisperReply(withLinks);
     return composeChatLine(target, withLinks);
   }
@@ -296,7 +302,12 @@ export class ChatWindowController {
     }
     const switched = bareChannelSwitch(raw, { online: this.deps.isOnline() });
     if (switched !== null) {
-      this.switchSendChannel(switched);
+      if (channelUsable(switched, this.deps.chatMembership())) this.switchSendChannel(switched);
+      else {
+        this.deps.showError(
+          t('hudChrome.chatHints.cannotSwitch', { channel: t(CHANNEL_LABEL_KEYS[switched]) }),
+        );
+      }
       return true;
     }
     return this.maybeHandleQuestShareCommand(raw);

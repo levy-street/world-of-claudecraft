@@ -10,10 +10,13 @@
 //  - the one-shot hint policy: which teaching line to print on which social
 //    transition, remembered per device so each one shows at most once.
 //
-// Host-sensitive routing (bare "/g" is guild online, general offline) is
-// resolved through sentLineTargetForHost, the same rule the sticky channel uses,
-// so the preview can never disagree with where the line really lands.
+// Every command is read through parseChannelCommand (chat_channels.ts), the one
+// token table the sticky channel uses too, so the preview can never disagree
+// with where the line really lands. Host-sensitive bare "/g" (guild online,
+// general offline) is resolved there from the host flag.
 
+import type { GuildInfo, IWorld } from '../../../world_api';
+import { viewerGuildCan } from '../../guild_ranks_view';
 import type { TranslationKey } from '../../i18n';
 import {
   CHAT_TAB_CHANNELS,
@@ -21,7 +24,7 @@ import {
   type ChatTabChannel,
   channelNeedsJoin,
   isChatTabChannel,
-  sentLineTargetForHost,
+  parseChannelCommand,
   WHISPER_TAB,
 } from './chat_channels';
 
@@ -54,11 +57,8 @@ export function previewSendTarget(
   if (text.startsWith('!')) return null;
   if (!text.startsWith('/')) return fallback;
   if (WHISPER_TO_RE.test(text)) return WHISPER_TAB;
-  // sentLineTargetForHost trims, so a trailing space alone ("/p ") would read as
-  // a bare "/p". Probe with a stand-in message character after whatever was
-  // typed: "/p " + "x" routes like "/p x" (Party), while "/p" + "x" is "/px"
-  // (no channel), keeping the "token complete plus a space" rule.
-  return sentLineTargetForHost(`${text}x`, opts);
+  const cmd = parseChannelCommand(text, opts);
+  return cmd?.complete ? cmd.target : null;
 }
 
 /**
@@ -71,11 +71,51 @@ export function previewSendTarget(
  * keep reaching the router rather than silently retargeting an unjoined channel.
  */
 export function bareChannelSwitch(raw: string, opts: ChatHostOpts): ChatTabChannel | null {
-  const text = raw.trim();
-  if (!text.startsWith('/') || /\s/.test(text)) return null;
-  const target = sentLineTargetForHost(`${text} x`, opts);
-  if (target === null || !isChatTabChannel(target)) return null;
-  return channelNeedsJoin(target) ? null : target;
+  const cmd = parseChannelCommand(raw.trim(), opts);
+  if (cmd === null || !cmd.bare || !isChatTabChannel(cmd.target)) return null;
+  return channelNeedsJoin(cmd.target) ? null : cmd.target;
+}
+
+/** What the player belongs to right now, for the channels that need membership. */
+export interface ChatMembership {
+  inParty: boolean;
+  /** The player's guild, or null when guildless (always null offline). */
+  guild: Pick<GuildInfo, 'rank' | 'ranks'> | null;
+  inBattleground: boolean;
+}
+
+/** The membership snapshot of a world (either host). */
+export function chatMembershipOf(
+  world: Pick<IWorld, 'partyInfo' | 'socialInfo' | 'bgInfo'>,
+): ChatMembership {
+  return {
+    inParty: world.partyInfo !== null,
+    guild: world.socialInfo?.guild ?? null,
+    inBattleground: world.bgInfo?.match != null,
+  };
+}
+
+/**
+ * Whether the player can talk in `channel` right now. A bare channel switch to a
+ * channel that fails this would announce "Now talking in Guild" and then bounce
+ * every plain line with an error, so the switch is refused up front instead.
+ * Officer chat follows the guild's own rank ladder (the 'officerChat'
+ * permission), the same rule the server applies. UX only: the routers still
+ * decide every send.
+ */
+export function channelUsable(channel: ChatTabChannel, membership: ChatMembership): boolean {
+  switch (channel) {
+    case 'party':
+      return membership.inParty;
+    case 'guild':
+      return membership.guild !== null;
+    case 'officer':
+      return viewerGuildCan(membership.guild, 'officerChat');
+    case 'battleground':
+      return membership.inBattleground;
+    default:
+      return true;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -163,10 +203,11 @@ export const DEFAULT_CHAT_TABS: readonly ChatTabChannel[] = ['general'];
 // The "/channels" listing
 
 /**
- * The shortest command that reaches each channel on EVERY host, shown by the
- * "/channels" listing and the hints. General is "/1", never "/g": bare "/g" is
- * guild online (the classic meaning) but general offline, so teaching it for
- * General would send new players' messages to their guild.
+ * The command that reaches each channel on EVERY host, shown by the "/channels"
+ * listing and the hints. General is "/general" (the same word the input's
+ * placeholder teaches; "/1" also works), never "/g": bare "/g" is guild online
+ * (the classic meaning) but general offline, so teaching it for General would
+ * send new players' messages to their guild.
  * tests/chat_channel_hints.test.ts pins every row to the real router rule.
  */
 export const CHANNEL_SHORTCUTS: Record<ChatTabChannel, string> = {
@@ -174,7 +215,7 @@ export const CHANNEL_SHORTCUTS: Record<ChatTabChannel, string> = {
   yell: '/y',
   party: '/p',
   battleground: '/bg',
-  general: '/1',
+  general: '/general',
   world: '/world',
   lfg: '/lfg',
   guild: '/gu',

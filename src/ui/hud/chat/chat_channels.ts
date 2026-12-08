@@ -193,18 +193,72 @@ export function sentLineChannel(line: string): ChatTabChannel | null {
   if (!text) return null;
   if (text.startsWith('!')) return null;
   if (!text.startsWith('/')) return 'say';
-  if (/^\/p(arty)?\s/i.test(text)) return 'party';
-  if (/^\/bg\s/i.test(text)) return 'battleground';
-  if (/^\/y(ell)?\s/i.test(text)) return 'yell';
-  if (/^\/s(ay)?\s/i.test(text)) return 'say';
-  if (/^\/gu(ild)?\s/i.test(text)) return 'guild';
-  if (/^\/o(fficer)?\s/i.test(text)) return 'officer';
-  // "/1" is the numbered-channel shortcut for General (see sentLineTarget below and
-  // the sim router); "/g" is intentionally NOT here because it routes to guild online.
-  if (/^\/(?:general|1)\s/i.test(text)) return 'general';
-  if (/^\/world\s/i.test(text)) return 'world';
-  if (/^\/lfg\s/i.test(text)) return 'lfg';
-  return null;
+  const cmd = parseChannelCommand(text);
+  return cmd?.complete && isChatTabChannel(cmd.target) ? cmd.target : null;
+}
+
+// The leading command token of every line that routes to a standing channel or a
+// whisper reply, lower-case, without the slash. One table for every reader (the
+// sticky channel, the live preview, the bare-command switch), so they cannot
+// drift apart. "/1" is the numbered-channel shortcut for General (the sim
+// router); bare "/g" is deliberately absent because it is host-dependent (see
+// sentLineTargetForHost).
+const CHANNEL_COMMAND_TOKENS: Readonly<Record<string, ChatInputTintTarget>> = {
+  p: 'party',
+  party: 'party',
+  bg: 'battleground',
+  y: 'yell',
+  yell: 'yell',
+  s: 'say',
+  say: 'say',
+  gu: 'guild',
+  guild: 'guild',
+  o: 'officer',
+  officer: 'officer',
+  general: 'general',
+  '1': 'general',
+  world: 'world',
+  lfg: 'lfg',
+  r: WHISPER_TAB,
+  reply: WHISPER_TAB,
+};
+
+export interface ChannelCommand {
+  /** Where a line starting with this command goes. */
+  target: ChatInputTintTarget;
+  /** True once whitespace follows the token ("/p " or "/p hi"), the shape the
+   *  routers need before they treat the rest of the line as the message. */
+  complete: boolean;
+  /** True when nothing but the token was typed ("/p"), a bare command. */
+  bare: boolean;
+}
+
+/**
+ * The channel command a line starts with, or null when it starts with none.
+ * Leading whitespace is ignored. With `opts` the host-dependent bare "/g" is
+ * resolved too (guild online, general offline); without it "/g" is no command.
+ */
+export function parseChannelCommand(
+  line: string,
+  opts?: { online: boolean },
+): ChannelCommand | null {
+  const match = /^\/(\S+)(\s*)/.exec(line.trimStart());
+  if (!match) return null;
+  const token = match[1].toLowerCase();
+  const target =
+    token === 'g'
+      ? opts
+        ? opts.online
+          ? 'guild'
+          : 'general'
+        : undefined
+      : Object.hasOwn(CHANNEL_COMMAND_TOKENS, token)
+        ? CHANNEL_COMMAND_TOKENS[token]
+        : undefined;
+  if (target === undefined) return null;
+  const complete = match[2] !== '';
+  const bare = match[0].length === line.trimStart().length;
+  return { target, complete, bare };
 }
 
 // Like sentLineChannel, but ALSO recognizes a whisper REPLY (`/r`, `/reply`) as
@@ -218,7 +272,10 @@ export function sentLineChannel(line: string): ChatTabChannel | null {
 // unknown commands still return null (sticky unchanged).
 export function sentLineTarget(line: string): ChatInputTintTarget | null {
   const text = line.trim();
-  if (/^\/r(eply)?\s/i.test(text)) return WHISPER_TAB;
+  if (text.startsWith('/')) {
+    const cmd = parseChannelCommand(text);
+    if (cmd?.complete && cmd.target === WHISPER_TAB) return WHISPER_TAB;
+  }
   return sentLineChannel(line);
 }
 

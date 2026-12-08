@@ -10,6 +10,7 @@
 
 export const pending: Record<string, readonly string[]> = {
   "es": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -21,6 +22,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "es_ES": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -32,6 +34,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "fr_FR": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -43,6 +46,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "fr_CA": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -55,6 +59,7 @@ export const pending: Record<string, readonly string[]> = {
   ],
   "en_CA": [],
   "it_IT": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -66,6 +71,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "de_DE": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -89,6 +95,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.chatHints.channelsRow"
   ],
   "pt_BR": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -103,6 +110,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.chatHints.channelsRow"
   ],
   "cs_CZ": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -114,6 +122,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "nl_NL": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -125,6 +134,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "pl_PL": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -136,6 +146,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "id_ID": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -147,6 +158,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "tr_TR": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -158,6 +170,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "sv_SE": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -169,6 +182,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "vi_VN": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",
@@ -180,6 +194,7 @@ export const pending: Record<string, readonly string[]> = {
     "loading.tips.chat"
   ],
   "da_DK": [
+    "hudChrome.chatHints.cannotSwitch",
     "hudChrome.chatHints.channelsRow",
     "hudChrome.chatHints.channelsTitle",
     "hudChrome.chatHints.firstSay",

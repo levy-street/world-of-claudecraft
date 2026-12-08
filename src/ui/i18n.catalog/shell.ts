@@ -78,7 +78,7 @@ export const shellStrings = {
         market: 'Tip: the World Market lets you buy and sell with players across the whole realm.',
         guilds:
           'Tip: joining a guild gives you a private chat channel and a shared roster of your guildmates.',
-        chat: 'Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.',
+        chat: 'Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.',
         professions:
           'Tip: gathering and crafting professions can be trained alongside your combat class.',
         loadouts:

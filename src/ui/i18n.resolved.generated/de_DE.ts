@@ -1924,7 +1924,7 @@ export const de_DE: EnTranslations = {
       "nextTipQuestLog": "Öffne dein Questlog ({key}), um deine nächste Aufgabe in der Nähe zu finden.",
       "nextTipMap": "Sieh auf der Weltkarte ({key}) nach, wo Quests auf dich warten.",
       "nextTipSocial": "Öffne Soziales ({key}), um eine Gruppe für schwierigere Kämpfe zu finden.",
-      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /1 for General."
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "Erste Schritte",
@@ -3787,11 +3787,12 @@ export const de_DE: EnTranslations = {
     "chatHints": {
       "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
       "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
-      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /1 to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
       "switched": "Now talking in {channel}. Type /s to go back to Say.",
       "switchedSay": "Now talking in Say (nearby players only).",
       "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
-      "channelsRow": "{channel}: {command}"
+      "channelsRow": "{channel}: {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HEROISCH]",
     "itemHeroicLabel": "Heroisch",
@@ -15283,7 +15284,7 @@ export const de_DE: EnTranslations = {
       "dungeons": "Tipp: Versuche einen Dungeon auf heroischer Schwierigkeit, sobald du für den normalen Schwierigkeitsgrad zu gut ausgerüstet bist. Dich erwartet ein härterer und lohnenderer Kampf.",
       "market": "Tipp: Auf dem Weltmarkt kannst du mit Spielern aus dem gesamten Reich kaufen und verkaufen.",
       "guilds": "Tipp: Der Beitritt zu einer Gilde gibt dir einen privaten Chatkanal und eine gemeinsame Liste deiner Gildenmitglieder.",
-      "chat": "Tip: start a chat message with /p for your party, /1 for General or /gu for your guild. Type /channels for the full list.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Tipp: Sammel- und Handwerksberufe können parallel zu deiner Kampfklasse erlernt werden.",
       "loadouts": "Tipp: Speichere mehr als eine Talentausrüstung, um zwischen Builds zu wechseln, ohne Punkte doppelt auszugeben.",
       "pvp": "Tipp: Fordere einen anderen Spieler zu einem freundschaftlichen Duell heraus oder reihe dich für die Arena des Aschenen Kolosseums ein, um deinen Build zu testen.",
