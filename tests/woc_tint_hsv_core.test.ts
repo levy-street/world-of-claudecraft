@@ -22,6 +22,7 @@ import {
   hexToLinear,
   WOC_BODY_SKIN_REF,
   WOC_HEAD_TINT_TABLE,
+  WOC_SKIN_TONE_BAND,
   type WocLinearRgb,
 } from '../src/render/characters/woc_head_look_core';
 import { attachWocHeadMergedTint, attachWocHeadTint } from '../src/render/characters/woc_head_tint';
@@ -463,6 +464,8 @@ function drawn(
     const [hue, saturation] = wocTintSrgbHsv(r as WocLinearRgb);
     env.set('rk', [round(hue), round(saturation)]);
     env.set('tk', wocTintSrgbHsv(t as WocLinearRgb).map(round));
+    // the skin band's reach as every layer but a banded race face uploads it
+    env.set('bd', [...WOC_SKIN_TONE_BAND]);
     if (how === 'uploaded') {
       env.set('t', [...t].map(single));
       env.set('r', [...r].map(single));
@@ -531,6 +534,38 @@ describe('the transfers with their constants off the CPU', () => {
       expect(moved).toBeGreaterThan(cases / 20);
     },
   );
+
+  it("takes a warmer texel a face's own band reaches, which the human band leaves", () => {
+    // an olive skin (hue 60) shaded with a tan patch (hue 24), drawn at a grey-blue tone
+    const r = hexToLinear(0x7a7a30);
+    const c = hexToLinear(0xb06a3a);
+    const t = hexToLinear(0x6a7a8a);
+    const text = transferOf(SKIN_SHADER);
+    const at = (band: readonly number[]): number[] => {
+      const env = new Map<string, Val>([
+        ['c', [...c]],
+        ['t', [...t]],
+        ['r', [...r]],
+        ['o', [...c]],
+      ]);
+      env.set('rk', [...wocTintSrgbHsv(r as WocLinearRgb)].slice(0, 2));
+      env.set('bd', [...band]);
+      run(text, env, FNS);
+      return comps(env.get('o') as Val);
+    };
+    // 36 degrees off: past the human band, the patch keeps its paint on any tone
+    expect(worst(at(WOC_SKIN_TONE_BAND), c)).toBeLessThan(1e-9);
+    // inside the wider band it takes the tone whole: the transfer at full weight
+    const lw = [0.2126, 0.7152, 0.0722];
+    const lum = (x: readonly number[]): number => x[0] * lw[0] + x[1] * lw[1] + x[2] * lw[2];
+    const k = Math.min(lum(c) / lum(r), 1.8);
+    const want = c.map((ci, i) => {
+      const f = Math.min(2, Math.max(0.5, ci / lum(c) / Math.max(r[i] / lum(r), 1e-4)));
+      return t[i] * k * f ** 0.55;
+    });
+    expect(worst(at([45, 65]), want)).toBeLessThan(1e-6);
+    expect(worst(at([45, 65]), c)).toBeGreaterThan(0.05);
+  });
 
   it('refuses a name its scope does not hold, as the compiler would', () => {
     // what the eye transfer rests on above: run with no `t` in scope, a text that read the

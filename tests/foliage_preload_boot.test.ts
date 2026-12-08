@@ -49,7 +49,7 @@ afterEach(() => {
 });
 
 describe('foliage boot preload fetches every model regardless of the import-time tier guess', () => {
-  it('fetches HIGH-only pine variants (pine_2/4/5) even when GFX resolves LOW at import', async () => {
+  it('fetches HIGH-only pine variants (fir_2/3/4) even when GFX resolves LOW at import', async () => {
     vi.stubGlobal('window', { location: { search: '?gfx=low' } });
     vi.stubGlobal('location', { search: '?gfx=low' });
     // Never resolve: this test only needs to observe which urls loadGltf was CALLED
@@ -65,15 +65,15 @@ describe('foliage boot preload fetches every model regardless of the import-time
     // skipping pine_2/4/5 entirely, so a live tier that later wanted them threw
     // "foliage model not preloaded" instead of finding them already resident.
     for (const highOnlyPine of [
-      'models/foliage/pine_2_field.glb',
-      'models/foliage/pine_4_field.glb',
-      'models/foliage/pine_5.glb',
+      'models/foliage/fir_2.glb',
+      'models/foliage/fir_3.glb',
+      'models/foliage/fir_4.glb',
     ]) {
       expect(fetchedUrls.has(highOnlyPine), highOnlyPine).toBe(true);
     }
     // And the LOW variant every tier needs is still fetched too, so the low-tier
     // player themselves is never left short.
-    expect(fetchedUrls.has('models/foliage/pine_1_field.glb')).toBe(true);
+    expect(fetchedUrls.has('models/foliage/fir_1.glb')).toBe(true);
     // The unused-but-shipped pine_3 stays correctly excluded on every tier (see
     // foliage.ts: "pine_3 is shipped but unused").
     expect(fetchedUrls.has('models/foliage/pine_3.glb')).toBe(false);

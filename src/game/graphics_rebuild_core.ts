@@ -10,6 +10,8 @@ export const GRAPHICS_REBUILD_KEYS = Object.freeze([
   'antiAliasing',
   'bloomQuality',
   'ambientOcclusion',
+  // stored still, and carried in every snapshot, but read by nothing: every
+  // preset and mix runs the low draw distance (render/gfx.ts vistaTier)
   'viewDistance',
   'waterQuality',
   'characterDetail',
@@ -153,7 +155,7 @@ const ADVANCED_DIAL_SEEDS: Readonly<Record<number, Readonly<Record<GraphicsDialK
     antiAliasing: 1,
     bloomQuality: 1,
     ambientOcclusion: 0.5,
-    viewDistance: 1,
+    viewDistance: 0.5,
     waterQuality: 1,
     characterDetail: 1,
     dynamicLights: 1,

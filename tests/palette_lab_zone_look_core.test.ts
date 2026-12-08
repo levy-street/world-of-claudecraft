@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import {
+  FLOWERLESS_BIOMES as FOLIAGE_FLOWERLESS,
+  GRASS_BIOME_DENSITY,
+} from '../src/render/foliage';
 import { BIOME_FOG, BIOME_LIGHT } from '../src/render/outdoor_biome_presets';
+import {
+  BLADELESS_BIOMES,
+  FLOWERLESS_BIOMES,
+  STORYBOOK_GRASS_RENDER,
+  storybookGrassForBiome,
+  storybookRampFor,
+} from '../src/render/palette_lab/storybook_grass_core';
 import {
   applyLookPatch,
   cycleLookId,
@@ -22,7 +33,7 @@ import {
   stockLookFor,
   whiteBalanceGains,
 } from '../src/render/palette_lab/zone_look_core';
-import { ZONE_LOOKS } from '../src/render/palette_lab/zone_looks';
+import { STOCK_WITH_GRASS_ID, ZONE_LOOKS } from '../src/render/palette_lab/zone_looks';
 import { BIOME_PALETTE } from '../src/render/terrain_palette';
 import { ZONES } from '../src/sim/data';
 
@@ -158,7 +169,7 @@ describe('selections', () => {
     expect(text).toContain('BIOME_LIGHT.vale');
   });
 
-  it('resolves every default zone selection and switches Thornpeak between Alpine Clear (day) and Sky Island Gold (night)', () => {
+  it('resolves every default zone selection and switches Thornpeak between Highland Noon (day) and Sky Island Gold (night)', () => {
     for (const [zoneId, lookId] of Object.entries(DEFAULT_ZONE_SELECTIONS)) {
       const looks = ZONE_LOOKS[zoneId] ?? [];
       expect(
@@ -183,7 +194,7 @@ describe('selections', () => {
         DEFAULT_ZONE_NIGHT_SELECTIONS,
         false,
       ),
-    ).toBe('alpine-clear');
+    ).toBe('highland-noon');
     expect(
       resolveZoneLookId(
         'thornpeak_heights',
@@ -199,13 +210,13 @@ describe('selections', () => {
         DEFAULT_ZONE_NIGHT_SELECTIONS,
         false,
       ),
-    ).toBe('ashfall');
+    ).toBe('ember-noon');
     expect(
       resolveZoneLookId('drakelands', DEFAULT_ZONE_SELECTIONS, DEFAULT_ZONE_NIGHT_SELECTIONS, true),
     ).toBe('obsidian-teal');
     expect(
       resolveZoneLookId('frostveil', DEFAULT_ZONE_SELECTIONS, DEFAULT_ZONE_NIGHT_SELECTIONS, false),
-    ).toBe('glacier-teal');
+    ).toBe('violet-whiteout');
     expect(
       resolveZoneLookId('frostveil', DEFAULT_ZONE_SELECTIONS, DEFAULT_ZONE_NIGHT_SELECTIONS, true),
     ).toBe('violet-whiteout');
@@ -271,5 +282,92 @@ describe('curated look data', () => {
         expect(look.note, where).not.toMatch(/[\u2013\u2014]/);
       }
     }
+  });
+});
+
+describe('the storybook meadow grass in every zone', () => {
+  const stock = stockLookFor('vale', WATER, BLOOM);
+
+  // This build takes the GRASS of PR 4795 alone: the blades and their colour
+  // ramp in every zone. Its Eastbrook look (regrade, painted sky, no ink), the
+  // cel ramp softness and the ink scale are not here, so Eastbrook grows the
+  // blades in its own look's colours like every other zone.
+  it('stock is the shipped blade and ramp', () => {
+    expect(stock.render.bladeWidth).toBe(1);
+    expect(stock.render.bladeBase).toBe(1);
+    expect(stock.render.rampStrength).toBe(0);
+    expect(stock.render.bladeExtra).toBe(0);
+  });
+
+  it('every grass zone default grows the storybook blades in its own colours', () => {
+    for (const [zoneId, lookId] of Object.entries(DEFAULT_ZONE_SELECTIONS)) {
+      const biome = ZONES.find((z) => z.id === zoneId)?.biome;
+      if (!biome || BLADELESS_BIOMES.has(biome)) continue;
+      const patch = (ZONE_LOOKS[zoneId] ?? []).find((l) => l.id === lookId);
+      const look = applyLookPatch(stock, patch!);
+      const tag = `${zoneId}/${lookId}`;
+      expect(look.render.bladeWidth, tag).toBe(STORYBOOK_GRASS_RENDER.bladeWidth);
+      expect(look.render.bladeExtra, tag).toBe(1);
+      expect(look.render.rampStrength, tag).toBe(STORYBOOK_GRASS_RENDER.rampStrength);
+      expect(look.render.flowerShare, tag).toBe(
+        FLOWERLESS_BIOMES.has(biome) ? 0 : STORYBOOK_GRASS_RENDER.flowerShare,
+      );
+      // the ramp is the zone's own grass, not Eastbrook's greens
+      const ramp = storybookRampFor(
+        patch?.ground?.grass ?? BIOME_PALETTE[biome].grass,
+        patch?.ground?.grassDark ?? BIOME_PALETTE[biome].grassDark,
+      );
+      expect(look.render.rampShadow, tag).toBe(ramp.rampShadow);
+      expect(look.render.rampLight, tag).toBe(ramp.rampLight);
+    }
+  });
+
+  it('bladeless zones keep the shipped blade and ramp', () => {
+    let seen = 0;
+    for (const zone of ZONES) {
+      if (!BLADELESS_BIOMES.has(zone.biome)) continue;
+      for (const patch of ZONE_LOOKS[zone.id] ?? []) {
+        const look = applyLookPatch(stock, patch);
+        const tag = `${zone.id}/${patch.id}`;
+        expect(look.render.bladeExtra, tag).toBe(0);
+        expect(look.render.rampStrength, tag).toBe(0);
+        expect(look.render.paintTip, tag).toBe(0);
+        expect(look.render.bladeFar, tag).toBe(0);
+        seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('night defaults grow the storybook blades too', () => {
+    let seen = 0;
+    for (const [zoneId, lookId] of Object.entries(DEFAULT_ZONE_NIGHT_SELECTIONS)) {
+      const biome = ZONES.find((z) => z.id === zoneId)?.biome;
+      if (!biome || BLADELESS_BIOMES.has(biome)) continue;
+      const patch = (ZONE_LOOKS[zoneId] ?? []).find((l) => l.id === lookId);
+      const look = applyLookPatch(stock, patch!);
+      expect(look.render.bladeExtra, `${zoneId}/${lookId}`).toBe(1);
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('Wraithwood offers the stock look with the storybook grass and nothing else', () => {
+    // (an option in its list; the zone's default stays the look this build chose)
+    const patch = (ZONE_LOOKS.wraithwood ?? []).find((l) => l.id === STOCK_WITH_GRASS_ID);
+    expect(patch?.grade).toBeUndefined();
+    expect(patch?.ground).toBeUndefined();
+    expect(patch?.sky).toBeUndefined();
+    const p = BIOME_PALETTE.haunt;
+    expect(patch?.render).toEqual(storybookGrassForBiome('haunt', p.grass, p.grassDark));
+  });
+
+  it('the no-blade and no-flower biome lists match the foliage tables', () => {
+    const bladeless = Object.entries(GRASS_BIOME_DENSITY)
+      .filter(([, d]) => d === 0)
+      .map(([b]) => b)
+      .sort();
+    expect([...BLADELESS_BIOMES].sort()).toEqual(bladeless);
+    expect([...FLOWERLESS_BIOMES].sort()).toEqual([...FOLIAGE_FLOWERLESS].sort());
   });
 });

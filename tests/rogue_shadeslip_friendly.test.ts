@@ -15,6 +15,9 @@ import { classAbilityNamesEn } from '../src/ui/i18n.catalog/abilities';
 
 type SimInternals = { rebucket(e: Entity): void; addEntity(e: Entity): void };
 
+/** The open lane the rig stands on (see makePair). */
+const LANE_Z = 4;
+
 function teleport(sim: Sim, e: Entity, x: number, z: number): void {
   e.pos.x = x;
   e.pos.z = z;
@@ -42,8 +45,11 @@ function makePair(): { sim: Sim; rogue: Entity; ally: Entity; rogueId: number } 
   // (d19aa33f76, docs/design/eastbrook-revamp/site-plan.md) put the forest_wolf
   // camp at (-10, 6) r28.5 and harbor structures over the old open ground, so
   // origin-anchored rigs pick up wild aggro and line-of-sight refusals.
-  teleport(sim, rogue, 200, 0);
-  teleport(sim, ally, 212, 0);
+  // The lane runs along z = LANE_Z, not z = 0: a great oak stands at
+  // (200.09, -1.10) and its collision circle is its real trunk now (2.36 yd at
+  // its scale, sim/tree_species.ts), which swallowed (200, 0) itself.
+  teleport(sim, rogue, 200, LANE_Z);
+  teleport(sim, ally, 212, LANE_Z);
   rogue.resource = rogue.maxResource;
   return { sim, rogue, ally, rogueId };
 }
@@ -69,13 +75,13 @@ describe('Shadeslip steps to friend or foe', () => {
     const { sim, rogue, ally, rogueId } = makePair();
     sim.targetEntity(ally.id, rogueId);
     for (let use = 0; use < 2; use++) {
-      teleport(sim, rogue, 200, 0);
+      teleport(sim, rogue, 200, LANE_Z);
       sim.castAbility('shadowstep', rogueId);
       expect(errors(sim.tick())).toEqual([]);
       expect(dist2d(rogue.pos, ally.pos)).toBeCloseTo(1.5, 1);
       for (let tick = 0; tick < 40; tick++) sim.tick();
     }
-    teleport(sim, rogue, 200, 0);
+    teleport(sim, rogue, 200, LANE_Z);
     sim.castAbility('shadowstep', rogueId);
     expect(errors(sim.tick()).length).toBeGreaterThan(0);
     expect(dist2d(rogue.pos, ally.pos)).toBeCloseTo(12, 1);
@@ -91,7 +97,7 @@ describe('Shadeslip steps to friend or foe', () => {
     const mob = createMob(31_000, MOBS.forest_wolf, 10, { x: 200, y: 0, z: 0 });
     mob.hostile = true;
     (sim as unknown as SimInternals).addEntity(mob);
-    teleport(sim, mob, 210, 0);
+    teleport(sim, mob, 210, LANE_Z);
 
     sim.targetEntity(mob.id, rogueId);
     sim.castAbility('shadowstep', rogueId);

@@ -33,7 +33,11 @@ const SKIN: WocHeadMergeSlot = {
 
 // render_dev_flags reads location ONCE at module load, so every case imports the tint
 // set (and the flags with it) fresh behind a stubbed location.
-async function load(search: string | null, bodyAtlas: 'suit' | 'underArmor' = 'suit') {
+async function load(
+  search: string | null,
+  bodyAtlas: 'suit' | 'underArmor' = 'suit',
+  body: WocHeadTintRef = BODY,
+) {
   vi.resetModules();
   if (search === null) vi.stubGlobal('location', undefined);
   else vi.stubGlobal('location', { search });
@@ -57,7 +61,7 @@ async function load(search: string | null, bodyAtlas: 'suit' | 'underArmor' = 's
     beardMap: null,
     scalpMap: null,
   };
-  const tints: WocFarGroupTint[] = [BODY, head, null, NOSE];
+  const tints: WocFarGroupTint[] = [body, head, null, NOSE];
   const out = new tint.WocFarTint().wrap(mats, tints, COLORS, bodyAtlas);
   /** A second character's set over the same far materials. */
   const peer = new tint.WocFarTint().wrap(mats, tints, COLORS, bodyAtlas);
@@ -151,6 +155,28 @@ describe('the far tint A/B arms', () => {
     expect(out[3]).not.toBe(mats[3]);
     expect(out[2]).toBe(mats[2]);
   });
+
+  it("?wocfarbodytint=off takes a race body's own group off the same way", async () => {
+    // (a race body tints on the `body` surface, behind its skin mask: it is the body's
+    // group all the same, and most far bodies are one)
+    const RACE_BODY: WocHeadTintRef = { role: 'skin', surface: 'body', ref: [0.3, 0.17, 0.1] };
+    const on = await load('', 'suit', RACE_BODY);
+    expect(on.role(on.out[0])?.surface).toBe('body');
+    expect(on.out[0]).not.toBe(on.mats[0]);
+    expect(on.out[0].customProgramCacheKey()).toContain('woc_head_tint|skin_body|');
+    const off = await load('?wocfarbodytint=off', 'suit', RACE_BODY);
+    expect(off.out[0]).toBe(off.mats[0]);
+    expect(off.role(off.out[0])).toBeNull();
+    expect(off.out[0].customProgramCacheKey()).not.toContain('woc_head_tint');
+    // the head and the head piece beside it keep their layers
+    expect(off.merged(off.out[1])).not.toBeNull();
+    expect(off.role(off.out[3])?.role).toBe('skin');
+    expect(off.out[3]).not.toBe(off.mats[3]);
+    // under another body atlas a race body still tints at full strength: its own paint
+    const under = await load('', 'underArmor', RACE_BODY);
+    expect(under.role(under.out[0])?.mix.value).toBe(1);
+    expect(under.peer[0]).not.toBe(under.out[0]);
+  }, 60_000);
 
   it('takes both arms at once, and neither on any other value', async () => {
     const both = await load('?wocfarheadtint=off&wocfarbodytint=off');

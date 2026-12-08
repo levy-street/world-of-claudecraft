@@ -53,6 +53,10 @@ import {
   packImpostorAtlas,
 } from './foliage_impostor_core';
 import { GFX, sharedUniforms } from './gfx';
+import { FAR_LAND_MIN_DEPTH_SHARE, HAZE_KNEE_UNIFORM } from './height_haze_core';
+import { offRealGroundGlsl, realGroundUniform } from './real_ground_core';
+import { renderLayerDisabled } from './render_dev_flags';
+import { WOC_CANOPY_FLOOR } from './woc_trees_core';
 
 export type ImpostorCategory = 'tree' | 'rock' | 'dress' | 'building';
 
@@ -141,7 +145,8 @@ export interface ImpostorSession {
  * profile tests).
  */
 export function activeFarFieldPolicy(): FarFieldPolicy {
-  return farFieldPolicy(GFX.vistaTier, GFX);
+  // `?farland=off` (render_dev_flags.ts) is the fog wall arm in the same build.
+  return farFieldPolicy(renderLayerDisabled('farland') ? 'low' : GFX.vistaTier, GFX);
 }
 
 /** Sprites ship per the shared far-field policy (never on lean or
@@ -499,7 +504,8 @@ function impostorMaterial(category: ImpostorCategory, atlas: THREE.Texture): THR
   // silhouette at night. Foliage categories only: rocks and buildings do not
   // carry the floor in their real form either.
   if (category === 'tree' || category === 'dress') {
-    mat.emissive.setRGB(...CANOPY_EMISSIVE_FLOOR);
+    // every scattered tree is one of the world's own now: their neutral floor
+    mat.emissive.setRGB(...(category === 'tree' ? WOC_CANOPY_FLOOR : CANOPY_EMISSIVE_FLOOR));
   }
   // Amplitude policy per category (CATEGORY_WIND): sway parity for the
   // things that sway, hard zero for the rigid kit (rocks, buildings). The
@@ -513,6 +519,8 @@ function impostorMaterial(category: ImpostorCategory, atlas: THREE.Texture): THR
     shader.uniforms.uImpFade = u.uFade;
     shader.uniforms.uImpSpriteFar = u.uSpriteFar;
     shader.uniforms.uImpSinkStart = u.uFogCull;
+    shader.uniforms.uImpGround = realGroundUniform;
+    shader.uniforms.uImpGroundKeep = { value: category === 'building' ? 0 : 1 };
     shader.uniforms.uImpViews = { value: CATEGORY_VIEWS[category] };
     shader.uniforms.uImpWind = { value: windStrength };
     shader.vertexShader = shader.vertexShader
@@ -526,6 +534,9 @@ function impostorMaterial(category: ImpostorCategory, atlas: THREE.Texture): THR
         uniform float uImpViews;
         uniform float uImpWind;
         uniform float uImpSinkStart;
+        uniform vec4 uImpGround;
+        uniform float uImpGroundKeep;
+        uniform vec2 ${HAZE_KNEE_UNIFORM};
         attribute vec4 aImpostorCell;
         attribute float aImpostorWind;
         attribute float aImpostorSink;
@@ -573,7 +584,15 @@ function impostorMaterial(category: ImpostorCategory, atlas: THREE.Texture): THR
         '#include <begin_vertex>',
         `float impJitter = ${IMPOSTOR_JITTER_GLSL};
         float impBegin = uImpSwap - uImpFade * impJitter;
-        float impKeep = step(impBegin, impDist) * (1.0 - step(uImpSpriteFar, impDist));
+        // Where no real ground can stand (real_ground_core.ts) the far
+        // ground is under this instance at EVERY distance: it settles onto it
+        // at once, and (for scenery, whose real model collapses there) the
+        // sprite draws from the first yard. A building keeps its own handoff
+        // (uImpGroundKeep 0): its real model is a prop, which this rule does
+        // not touch.
+        float impNoGround = float(${offRealGroundGlsl('collapseOrigin', 'uImpGround')});
+        float impKeep = max(step(impBegin, impDist), impNoGround * uImpGroundKeep)
+          * (1.0 - step(uImpSpriteFar, impDist));
         if (impKeep == 0.0) {
           gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
           return;
@@ -597,8 +616,18 @@ function impostorMaterial(category: ImpostorCategory, atlas: THREE.Texture): THR
         // universal settle (a distant tree buried 2u reads planted; a tree
         // floating 2u reads broken, so the bias runs downhill). Zero
         // anywhere real geometry could stand next to them, so the handoff
-        // stays exact.
-        impOff.y -= (aImpostorSink + 2.0) * clamp((impDist - uImpSinkStart) / 240.0, 0.0, 1.0);
+        // stays exact. The settle completes within 30 yards of the handoff:
+        // it used to take 240, which nobody could see while the handoff sat
+        // 700 yards out, but the layered haze (zone_air_core.ts) brings it to
+        // 130 to 350, where a sprite a quarter settled is a tree floating
+        // over a hill in plain view (the owner's capture, 2026-11-23).
+        impOff.y -= (aImpostorSink + 2.0)
+          * max(clamp((impDist - uImpSinkStart) / 30.0, 0.0, 1.0), impNoGround);
+        // A sprite shrinks into the ground over the last stretch before its
+        // limit. On the flat the fog is solid there and nothing shows; on high
+        // land the height haze (height_haze_core.ts) keeps it part visible,
+        // and a treeline cut off at full size popped.
+        impOff *= 1.0 - smoothstep(uImpSpriteFar * 0.82, uImpSpriteFar, impDist);
         ${IMPOSTOR_WIND_GLSL}
         impOff.x += windAmt;
         impOff.z += windAmt * 0.6;
@@ -608,6 +637,18 @@ function impostorMaterial(category: ImpostorCategory, atlas: THREE.Texture): THR
         vec3 transformed = vec3(impC * impOff.x - impS * impOff.z, impOff.y, impS * impOff.x + impC * impOff.z)
           / vec3(impSx, impSy, impSz);`,
       );
+    // A sprite standing where no real ground can (the mainland seen from the
+    // Proving Shore) stands on the far land, and is hazed as the far land is
+    // (height_haze_core.ts farLandFogFragment): never clearer than the haze at
+    // the detail line. Without this the nearest shore's trees stood crisp on
+    // ground that was already a silhouette.
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <fog_vertex>',
+      `#include <fog_vertex>
+      #ifdef USE_FOG
+        vFogDepth = max(vFogDepth, ${HAZE_KNEE_UNIFORM}.x * ${FAR_LAND_MIN_DEPTH_SHARE.toFixed(2)} * impNoGround);
+      #endif`,
+    );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',

@@ -343,6 +343,8 @@ export interface WocHeadMergeCandidate {
   readonly material: THREE.Material;
   readonly role: WocHeadTintedRole | null;
   readonly ref: WocLinearRgb | null;
+  /** Its own skin band, stamped at hang time where the face states one. */
+  readonly band?: readonly [number, number] | null;
 }
 
 const mapOf = (m: THREE.Material): THREE.Texture | null =>
@@ -456,6 +458,7 @@ export function wocHeadMergeFold<P>(
       oneSided: c.material.side !== THREE.DoubleSide,
       role: c.role,
       ref: c.ref,
+      band: c.band ?? null,
     };
   });
   const base = drawn.find((c) => /^WocHead_[A-Za-z]_base$/.test(c.piece))?.material;

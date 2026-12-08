@@ -681,6 +681,14 @@ export interface VisualDef {
    *  instead — e.g. the cosmetic-only Combat Mech, loaded via preloadMechAssets()
    *  when the skin-select preview opens, so it never bloats every client's boot. */
   lazyPreload?: boolean;
+  /** On the iOS memory profile, fetch this body the first time a view needs it, through
+   *  the build-miss path cosmetic buddies take, instead of in the post-entry stream
+   *  (rift_body_stream_core.ts characterStreamPlan). Set on the main-map mob pass bodies,
+   *  which in that stream would take it past its on-disk budget
+   *  (tests/ios_rift_body_stream.test.ts). Only on a body no fallback, NPC, player or Rift
+   *  template draws: those must be resident when they appear. Every other profile still
+   *  preloads at boot. */
+  iosOnSight?: boolean;
   /** Clips looped for the visual's whole life BESIDE the state clips (idle,
    *  walk, jump, ...), on their own clock, so they never restart when the
    *  state changes: Wobbles the Slime's drifting bubbles. Each must animate
@@ -7492,6 +7500,1347 @@ export const VISUALS: Record<string, VisualDef> = {
     selfIllumination: NYTHRAXIS_BONE_SPIKE_SELF_ILLUMINATION,
     clickRadius: NYTHRAXIS_BONE_SPIKE_CLICK_RADIUS,
   },
+  // ---------------------------------------------------------------------------
+  // The main-map mob pass (2026-11-27): the old June-pack and placeholder bodies
+  // of the main map's mobs remade on the art guide's road, a three-view ChatGPT
+  // concept, Tripo Smart Mesh P2, then a skeleton and every clip made for each
+  // mesh in Blender (one biped rig and the quadruped rigs, one motion spec per
+  // mob). Gait refs are each rig's authored natural speeds at its family's
+  // dominant template scale.
+  //
+  // The Mirefen's fishfolk, off the June-pack cartoon frog. Hunched and quick:
+  // a scurrying walk, a flat-out run with the arms trailing, two raking claw
+  // swipes. Authored at 1.75 and 4.1 heights/s; at the family's dominant scale
+  // of about 0.93 the wander (8 x 0.35 = 2.8) plays at 0.96x and the 8 yd/s
+  // chase at 1.17x.
+  mob_woc_mudfin: {
+    url: `${CREATURES}/woc_mudfin.glb`,
+    authoredAtlas: true,
+    height: 1.8,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.93,
+    runRef: 6.86,
+    // A light wash: the Snappers, Waders and Skulkers are one painted body told
+    // apart by their template colours.
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The Mirefen and dune trolls, off the June-pack cartoon orc: a lanky,
+  // long-armed swamp troll that lopes hunched, knuckles swinging, and fights
+  // with a two-fisted overhead smash and a raking backhand. Authored at 0.88
+  // and 2.08 heights/s; at the dominant 1.15 scale the wander (7.5 x 0.35)
+  // plays at 1.0x and the 7.5 chase at 1.2x.
+  mob_woc_troll: {
+    url: `${CREATURES}/woc_troll.glb`,
+    authoredAtlas: true,
+    height: 2.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.63,
+    runRef: 6.22,
+    tint: 'entity',
+    tintStrength: 0.12,
+  },
+  // The Evergarden's hedge gnomes, off the stone placeholder: a stout, grumpy
+  // gnome that waddles on quick short steps, stamps and throws a hook.
+  // Authored at 1.96 and 4.67 heights/s; at scale 0.95 the wander (8.5 x 0.35)
+  // plays at 1.0x and the 8.5 chase at 1.2x.
+  mob_woc_hedge_gnome: {
+    url: `${CREATURES}/woc_hedge_gnome.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.98,
+    runRef: 7.1,
+    tint: 'entity',
+    tintStrength: 0.08,
+  },
+  // The willow, fen and gleaning sprites, off the stone placeholder: a twig
+  // fey with a seed-pod head and a mane of willow leaves. Light on its feet (a
+  // skipping walk, a flitting run with the arms streaming back), it darts in
+  // with both twig hands and rakes. Authored at 2.3 and 5.6 heights/s; at
+  // scale 0.9 the wander plays at 1.0x and the 8.5 chase at 1.2x. Entity tint
+  // turns the willow green into the fen and harvest sprites' colours.
+  mob_woc_willow_sprite: {
+    url: `${CREATURES}/woc_willow_sprite.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.4,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.9,
+    runRef: 7.06,
+    tint: 'entity',
+    tintStrength: 0.25,
+  },
+  // The Wreckfield Thieves and Downs Bandits, off the stone placeholder: a
+  // scrawny goblin cutthroat in a patched jerkin who creeps, sprints low and
+  // fights dirty (a quick jab, a two-handed lunge). Authored at 1.86 and 4.4
+  // heights/s; at scale 0.95 the wander plays at 1.0x, the chase at 1.2x.
+  mob_woc_goblin_cutthroat: {
+    url: `${CREATURES}/woc_goblin_cutthroat.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.7,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.98,
+    runRef: 7.04,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Boneclad Revenants of the barrows, off the KayKit chibi skeleton, in
+  // the woc_skeleton_minion's own family (aged ivory bones) clad in battered
+  // iron: a stiff, deliberate march, an overhead two-fisted smash and a
+  // backhand. It also stands for the skeleton captains who lead the minions
+  // (Captain Verlan, the Drowned Warlord, Wraithbinder Maldrec), so an elite no
+  // longer wears its own pack's body. Authored at 0.95 and 2.25 heights/s; at
+  // scale 1.05 the wander (6.5 x 0.35) plays at 1.0x, the chase at 1.2x.
+  mob_woc_boneclad_revenant: {
+    url: `${CREATURES}/woc_boneclad_revenant.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.3,
+    runRef: 5.44,
+    tint: 'entity',
+    tintStrength: 0.08,
+  },
+  // The Stormcrag and Rime elementals (and their lords, Shardlord Kazzix and
+  // Thunzharr), off the June-pack cartoon bat-head: a hulk of slate-blue storm
+  // granite with lightning in its seams and storm crystals on its shoulders.
+  // Lumbering, top-heavy: a slow pounding walk, a two-fisted smash, a hammer
+  // punch, and a raised-arms Cast for its storm spells. Authored at 0.65 and
+  // 1.55 heights/s; at scale 1.1 the wander (6.5 x 0.35) plays at 1.0x, the
+  // chase at 1.0x. The rime and the lords keep their own template colours.
+  mob_woc_stormcrag_elemental: {
+    url: `${CREATURES}/woc_stormcrag_elemental.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.29,
+    runRef: 5.46,
+    tint: 'entity',
+    tintStrength: 0.2,
+  },
+  // The ogre elites (the Crusher, Brakka Wallbreaker, Brutok Skullsmasher, the
+  // Sundered Horror), who all wore the plain Thornpeak ogre's body: a war-painted
+  // ogre brute with a topknot, spiked iron pauldrons and a skull belt, so an
+  // elite reads apart from the ogres around it. A heavy, rolling brawler's walk,
+  // a straight right and a two-fisted overhead smash. Authored at 0.6 and 1.43
+  // heights/s; at the elites' dominant 1.45 scale the wander (7 x 0.35) plays
+  // at 0.94x and the 7 yd/s chase at 1.13x.
+  mob_woc_ogre_crusher: {
+    url: `${CREATURES}/woc_ogre_crusher.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3.0,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.61,
+    runRef: 6.22,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Treant Elder, the orchard treants and the Gravenbark Shambler, off the
+  // white yeti washed green: a gnarled oak with a bearded bark face and a leafy
+  // crown. A slow creaking stride, a sweeping branch backhand and a two-limbed
+  // smash; it topples forward like a felled trunk. Authored at 0.54 and 1.3
+  // heights/s; at the dominant 1.4 scale the wander (6.5 x 0.35) plays at 1.0x
+  // and the chase at 1.19x.
+  mob_woc_treant: {
+    url: `${CREATURES}/woc_treant.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3.0,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.27,
+    runRef: 5.46,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Ancient Guardian, the Waking Warden and the idol guardians, off the
+  // KayKit skeleton golem: a carved sandstone temple guardian with moss in its
+  // joints and teal rune light in its seams. A grinding, weighty march, an
+  // overhead smash and a left hammer punch. Authored at 0.58 and 1.38
+  // heights/s; at the dominant 1.5 scale the wander (7 x 0.35) plays at 0.94x
+  // and the chase at 1.13x.
+  mob_woc_ancient_guardian: {
+    url: `${CREATURES}/woc_ancient_guardian.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3.0,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.61,
+    runRef: 6.21,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The sporelings (gatherers and the corrupted), off the floating glub: a
+  // little mushroom-folk with a red spotted cap and a satchel, on its own two
+  // feet now. A bouncy waddle, a scampering run, a stamp and a slap; the cap
+  // rides the head whole. Authored at 2.2 and 5.2 heights/s; at the dominant
+  // 0.83 scale the wander (7.5 x 0.35) plays at 0.96x and the chase at 1.16x.
+  mob_woc_sporeling: {
+    url: `${CREATURES}/woc_sporeling.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.5,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.72,
+    runRef: 6.45,
+    tint: 'entity',
+    tintStrength: 0.15,
+  }, // The Riftspawn, off the June-pack cartoon demon: a pot-bellied violet imp
+  // with horns, bat ears, stub wings, a barbed tail and fel-pink rune veins. It
+  // skitters hunched, rakes and lunges. Authored at 1.84 and 4.37 heights/s; at
+  // scale 0.85 the wander (8.5 x 0.35) plays at 1.0x and the chase at 1.2x.
+  mob_woc_riftspawn: {
+    url: `${CREATURES}/woc_riftspawn.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.9,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.97,
+    runRef: 7.06,
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The wild and thicket boars, off the June-pack boar: a bristle-backed tusker.
+  // Its own four-legged rig with every hoof planted by IK: a quick trot for the
+  // wander, a transverse gallop for the chase, a head-low gore with a hooking
+  // toss and a snapping lunge; it roots at the ground while idle and dies rolled
+  // onto its side. Authored at 1.93 and 4.6 heights/s; at the boars' 1.0 middle
+  // scale the wander plays at about 1.0x and the chase at about 1.2x.
+  mob_woc_boar: {
+    url: `${CREATURES}/woc_boar.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.45,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.8,
+    runRef: 6.67,
+    tint: 'entity',
+    tintStrength: 0.12,
+  },
+  // The moor rams and moonfleece grazers, off the alpaca: a curl-horned ram in
+  // a thick fleece. A trot, a gallop, a rearing head-butt and a double back
+  // kick; it grazes while idle. The horns ride the head whole (the rig floods
+  // them from the nose through the dark horn paint, so they never smear into the
+  // fleece). Authored at 1.6 and 3.8 heights/s at scale 1.1.
+  mob_woc_ram: {
+    url: `${CREATURES}/woc_ram.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.82,
+    runRef: 6.69,
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The gilded stag, off the June-pack stag: a red stag with a dark mane and a
+  // great spread of antlers. A true four-beat walk, a bounding gallop, an
+  // antler sweep and thrust, and a rear-up hoof strike; it grazes while idle.
+  // Authored at 1.44 and 3.43 heights/s; at scale 1.15 the wander (9 x 0.35)
+  // plays at 1.0x and the chase at 1.0x.
+  mob_woc_stag: {
+    url: `${CREATURES}/woc_stag.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.9,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.15,
+    runRef: 7.51,
+    tint: 'entity',
+    tintStrength: 0.12,
+  },
+  // The Evergarden's topiary stags: the same stag clipped from the hedges, the
+  // body washed deep green by its template colour.
+  mob_woc_topiary_stag: {
+    url: `${CREATURES}/woc_stag.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.9,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.15,
+    runRef: 7.51,
+    tint: 'entity',
+    tintStrength: 0.6,
+  },
+  // The Gloam Strider of the Nightbloom, off the stock velociraptor: a
+  // slate-blue raptor with pale tiger stripes and a violet crest. Its own
+  // two-legged rig (feet planted by IK, a long tail chain that counter-swings): a
+  // prowling walk, a sprint, a snapping bite and a sickle-claw rake. Authored at
+  // 1.88 and 4.5 heights/s; at scale 1.1 the wander (9.5 x 0.35) plays at 1.0x
+  // and the chase at 1.0x.
+  mob_woc_gloam_strider: {
+    url: `${CREATURES}/woc_gloam_strider.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.31,
+    runRef: 7.92,
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The Mirefen bogtoads and their great elders (the Drowsy Croaker, the
+  // Meredark), off the fishfolk murloc they used to borrow: a fat warty bog
+  // toad. It travels in hops (small ones to wander, long bounds to chase),
+  // body-slams and snaps, and dies belly-up. Authored at 2.15 and 5.1 heights/s
+  // at scale 1.0.
+  mob_woc_bogtoad: {
+    url: `${CREATURES}/woc_bogtoad.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.8,
+    runRef: 6.63,
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The main map's spiders (Webwood spiders, Mire widows, the Widowsilk
+  // spinners and canopy weavers, their hatchlings and the Mirefen
+  // Broodmother), off the June-pack spider: a black widow with a red hourglass
+  // and banded legs. Eight legs each planted by IK on an alternating tetrapod
+  // gait, a rear-up fang strike, a low abdomen jab; it dies flipped with its
+  // legs curled. Authored at 1.82 and 4.33 heights/s at scale 1.1.
+  mob_woc_spider: {
+    url: `${CREATURES}/woc_spider.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.4,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.8,
+    runRef: 6.67,
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The shore, tide and shoal scuttlers and Old Marrowshell, off the June-pack
+  // crab: a barnacled red shore crab. Six legs on a tripod gait, its claws
+  // carried up; a claw snap and a two-claw hammer; it folds its legs under and
+  // settles in death. Authored at 1.78 and 4.2 heights/s at scale 1.15.
+  mob_woc_crab: {
+    url: `${CREATURES}/woc_crab.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.46,
+    runRef: 5.8,
+    tint: 'entity',
+    tintStrength: 0.15,
+  }, // The Gloam Fox, off the June-pack fox: a wolf-sized russet fox fading to
+  // dusk purple on the legs, with a great bushy tail on its own bone chain. A
+  // quick trot, a flat-out gallop, a snapping lunge and a pounce. Authored at
+  // 3.0 and 7.2 heights/s at scale 1.0: the wander (9.5 x 0.35) plays at 1.0x
+  // and the chase at 1.2x.
+  mob_woc_gloam_fox: {
+    url: `${CREATURES}/woc_gloam_fox.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.1,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.3,
+    runRef: 7.92,
+    tint: 'entity',
+    tintStrength: 0.12,
+  },
+  // The Wraithwood's wood wraiths, off the June-pack ghost: a hooded spirit of
+  // mossy rags with a bark-skull face, clawed twig hands and dead leaves in its
+  // tatters. No legs: the robe below the waist is a hanging chain that sways a
+  // beat behind the body and streams back as it drifts. Two raking claws and a
+  // raised-arms Cast.
+  mob_woc_wood_wraith: {
+    url: `${CREATURES}/woc_wood_wraith.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.0,
+    hover: 0.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.8,
+    runRef: 6.67,
+    tint: 'entity',
+    tintStrength: 0.12,
+  },
+  // The lily wisps of the Veiled Hollow, off the June-pack ghost: a glowing
+  // lotus bud with leaf hands, bobbing on its curling stem. The stem sways and
+  // trails like a wraith's robe; two leaf slaps and a Cast.
+  mob_woc_lily_wisp: {
+    url: `${CREATURES}/woc_lily_wisp.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.2,
+    hover: 0.5,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.6,
+    runRef: 6.25,
+    tint: 'entity',
+    tintStrength: 0.15,
+  },
+  // The Rimemane Yeti (an elite), off the stock alt yeti: a hulking snow yeti
+  // in frost-crusted white and pale-blue fur with icicled forearms. A heavy
+  // rolling walk, a knuckle-swinging charge, a two-fisted smash and a backhand.
+  // Authored at 0.75 and 1.78 heights/s; at scale 1.5 the wander (8 x 0.35)
+  // plays at 1.0x and the chase at 1.2x.
+  mob_woc_yeti: {
+    url: `${CREATURES}/woc_yeti.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.5,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.81,
+    runRef: 6.68,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Barrow King and Marrowlord Varkas, who wore the same Boneclad body as
+  // the revenants they rule: a crowned skeletal king in tarnished bronze plate
+  // with skull pauldrons, a royal purple half-cape and a cobweb beard. A slow
+  // regal march, an overhead smash, a backhand and a Cast. Authored at 0.67 and
+  // 1.6 heights/s; at scale 1.5 the wander (7.5 x 0.35) plays at 1.0x and the
+  // chase at 1.2x.
+  mob_woc_barrow_king: {
+    url: `${CREATURES}/woc_barrow_king.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.61,
+    runRef: 6.24,
+    tint: 'entity',
+    tintStrength: 0.08,
+  }, // The Mirefen's rare mudfin warlords (Mirejaw the Ravenous, Sloomtooth the
+  // Drowned), who wore the same fishfolk body as the pack around them: a
+  // bigger, older mudfin with a jagged underbite, a torn dorsal fin, a crown of
+  // fish bones and teeth and a rusted spiked pauldron, the Mirejaw Biteblade (his
+  // own drop, its own model) in the right fist. A heavy hunched stalk, a blade
+  // swing and a lunging bite. Authored at 1.3 and 3.1 heights/s at scale 1.08.
+  mob_woc_mirejaw: {
+    url: `${CREATURES}/woc_mirejaw.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.07,
+    runRef: 7.33,
+    tint: 'entity',
+    tintStrength: 0.1,
+    attach: [{ url: `${WEAPONS}/dagger_field_bronze.glb`, bone: 'handslot.r', size: 0.4 }],
+  }, // Old Cragmaw (a rare elite), who wore the stock alt yeti: an ancient cave bear
+  // with a greying muzzle, old scars and moss and stones grown into the fur of
+  // his back. A heavy four-beat walk, a bounding charge, a rear-up paw slam and a
+  // bite; he dies rolled onto his side. Authored at 1.29 and 3.06 heights/s at
+  // scale 1.3: the wander (8.6 x 0.35) plays at 1.0x, the chase at 1.0x.
+  mob_woc_old_cragmaw: {
+    url: `${CREATURES}/woc_old_cragmaw.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.8,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.02,
+    runRef: 7.16,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Topiary Bull (an elite of the Evergarden), off the stock bull: a bull
+  // clipped from living boxwood with carved-wood horns and a vine nose ring. A
+  // ponderous walk, a gallop, a head-low gore and a double back kick; it grazes
+  // while idle. Authored at 0.98 and 2.32 heights/s at scale 1.45.
+  mob_woc_topiary_bull: {
+    url: `${CREATURES}/woc_topiary_bull.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.1,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.99,
+    runRef: 7.08,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Evergarden's topiary wolves, who fell back to the plain forest wolf: the
+  // same clipped boxwood as the bull, a lean hedge wolf with a leafy tail chain.
+  // A trot, a gallop, a snapping lunge and a pounce. Authored at 1.76 and 4.19
+  // heights/s at scale 1.15.
+  mob_woc_topiary_wolf: {
+    url: `${CREATURES}/woc_topiary_wolf.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.47,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.97,
+    runRef: 7.08,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Ironvein Foreman (a rare elite), who fell back to his own Diggers'
+  // body: a stocky kobold mine boss in a candle-topped iron helmet, a leather
+  // apron and ore-veined gauntlets, the Ironvein Pickblade (his own drop, its own
+  // model) in the right fist. A bow-legged trudge, a straight stab and a
+  // two-fisted smash. Authored at 1.17 and 2.78 heights/s at scale 1.05.
+  mob_woc_ironvein_foreman: {
+    url: `${CREATURES}/woc_ironvein_foreman.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.0,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.46,
+    runRef: 5.84,
+    tint: 'entity',
+    tintStrength: 0.1,
+    attach: [{ url: `${WEAPONS}/dagger_field_iron.glb`, bone: 'handslot.r', size: 0.36 }],
+  },
+  // The Pale Huntsman (a Wraithwood elite), off the crypt rogue skeleton: a
+  // gaunt undead hunter in an antlered green hood and a ragged cloak, quiver on
+  // his back. A stalking walk, a raking claw, a lunge and a Cast; the antlers
+  // ride the head whole. Authored at 0.89 and 2.1 heights/s at scale 1.4.
+  mob_woc_pale_huntsman: {
+    url: `${CREATURES}/woc_pale_huntsman.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.4,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.99,
+    runRef: 7.06,
+    tint: 'entity',
+    tintStrength: 0.08,
+  },
+  // The ice wisps, off the June-pack ghost: a little frost spirit with an ice
+  // shard crown and icicle claws, floating on a tail of snow that sways and
+  // trails like a robe. Two claw swipes and a Cast.
+  mob_woc_ice_wisp: {
+    url: `${CREATURES}/woc_ice_wisp.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.2,
+    hover: 0.5,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.6,
+    runRef: 6.25,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The gale wisps of the high cliffs, who fell back to the June-pack elemental:
+  // a hooded spirit of teal wind ribbons with dry leaves caught in it, its body
+  // twisting down into a whirlwind tail. Two slaps and a Cast.
+  mob_woc_gale_wisp: {
+    url: `${CREATURES}/woc_gale_wisp.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.6,
+    hover: 0.4,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 3.15,
+    runRef: 7.5,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Gloamkin Stargazers of the Nightbloom, off the stock tribal figure: a
+  // hovering star-folk mystic in a violet star-speckled hood and robe that
+  // tapers to a tattered tail. Two swipes and a raised-arms Cast.
+  mob_woc_gloamkin_stargazer: {
+    url: `${CREATURES}/woc_gloamkin_stargazer.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.9,
+    hover: 0.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.6,
+    runRef: 6.25,
+    tint: 'entity',
+    tintStrength: 0.1,
+  },
+  // The Broodmother, the old widow who spins the Mirefen cables: a blood-red and black
+  // spider with a glowing crimson hourglass, a clutch of pale egg sacs bound in silk on her
+  // abdomen, many red eyes, ivory fangs and cobweb-hung legs. A scuttling walk with the
+  // abdomen swaying, a rear-up strike and a venom sting; she flips and curls when she dies.
+  // Authored at 1.6 and 3.8 heights/s; at scale 1.4 the wander (8 x 0.35) plays at 0.89x
+  // and the 8 yd/s chase at 1.07x.
+  mob_woc_broodmother: {
+    url: `${CREATURES}/woc_broodmother.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.4,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.14,
+    runRef: 7.45,
+    tint: 'entity',
+    tintStrength: 0.04,
+  },
+  // Cindraleth the Maw Matriarch, gold as a coal about to catch: a towering upright mother
+  // dragon in overlapping gold scale plates with orange heat glowing between them, a crown
+  // of black horns, folded wings, gold chains and a spiked club tail that sways on its own
+  // bones. A heavy rolling stride, a claw rake, a two-handed smash with the club tail
+  // lifting behind it, and a cast for her fire breath. Authored at 0.5 and 1.25 heights/s;
+  // at scale 2.85 the wander (9 x 0.35) plays at 0.85x and the 9 yd/s chase at 0.97x.
+  mob_woc_cindraleth: {
+    url: `${CREATURES}/woc_cindraleth.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 3.71,
+    runRef: 9.26,
+    tint: 'entity',
+    tintStrength: 0.04,
+  },
+  // Brakka the Wallbreaker, the ogre warlord mustering the Thornpeak clans: the biggest
+  // ogre on the mountain, a braided topknot, a riveted iron siege gauntlet over his right
+  // fist, spiked pauldrons lashed on with dragon scale and a sash of clan skulls. A
+  // rolling, heavy brawler's walk, the gauntlet punch and a two-fisted wall-breaking smash.
+  // Authored at 0.58 and 1.4 heights/s; at scale 1.7 the wander (6.5 x 0.35) plays at 0.77x
+  // and the 6.5 yd/s chase at 0.91x.
+  mob_woc_brakka: {
+    url: `${CREATURES}/woc_brakka.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.96,
+    runRef: 7.14,
+    tint: 'entity',
+    tintStrength: 0.08,
+  },
+  // Brutok Skullsmasher, the two-fisted mauler of the high crags: a dented round helm over
+  // the eyes, one cracked tusk, a slab of riveted iron plate over the belly, spiked
+  // knuckle-dusters on both fists and a grey goat-fur mantle, Brutok's Maul (his own drop,
+  // its own model) in the right fist. A hunched, lumbering stride, a maul swing and a
+  // ground-shaking slam. Authored at 0.58 and 1.4 heights/s; at scale 1.45 the wander
+  // (7 x 0.35) plays at 0.97x and the 7 yd/s chase at 1.15x.
+  mob_woc_brutok: {
+    url: `${CREATURES}/woc_brutok.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.52,
+    runRef: 6.09,
+    tint: 'entity',
+    tintStrength: 0.08,
+    attach: [{ url: `${WEAPONS}/hammer_field_bronze.glb`, bone: 'handslot.r', size: 0.5 }],
+  },
+  // The Sundered Horror, the ogre-thing the Farshore cliffs let through: plum skin split by
+  // glowing magenta rift seams, crystal shards growing from its back, three eyes, one
+  // bloated arm and a broken shackle. A lurching, swaying gait, a sweep of the swollen arm
+  // and a stomp. Authored at 0.55 and 1.35 heights/s; at scale 1.45 the wander (7 x 0.35)
+  // plays at 1.03x and the 7 yd/s chase at 1.19x.
+  mob_woc_sundered_horror: {
+    url: `${CREATURES}/woc_sundered_horror.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.39,
+    runRef: 5.87,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // Captain Verlan, the risen knight-captain of the ruined chapel: an ivory skeleton in
+  // dented slate-blue full plate, a great-helm with a cold blue eye slit and a torn oath
+  // tabard, Verlan's Oathblade (his own drop, its own model) in the right fist. An upright,
+  // armoured march, a sword-arm swipe and an overhead smash; he falls on his back. Authored
+  // at 0.85 and 2 heights/s; at scale 1.26 the wander (7.4 x 0.35) plays at 1.05x and the
+  // 7.4 yd/s chase at 1.28x.
+  mob_woc_captain_verlan: {
+    url: `${CREATURES}/woc_captain_verlan.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.46,
+    runRef: 5.8,
+    tint: 'entity',
+    tintStrength: 0.06,
+    attach: [{ url: `${WEAPONS}/sword_field_bronze.glb`, bone: 'handslot.r', size: 0.22 }],
+  },
+  // The Drowned Warlord of the Drowned Chapel: a waterlogged skeletal commander in rusted,
+  // barnacled armour and a horned helm, hung with pond weed, chained censers at the belt. A
+  // heavy wading walk, a grasping lunge and an overhead smash. Authored at 0.88 and 2.05
+  // heights/s; at scale 1.3 the wander (6.5 x 0.35) plays at 0.87x and the 6.5 yd/s chase
+  // at 1.06x.
+  mob_woc_drowned_warlord: {
+    url: `${CREATURES}/woc_drowned_warlord.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.63,
+    runRef: 6.13,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // Wraithbinder Maldrec, the fallen Gravecaller bound to the chapel dead: a hooded skull
+  // in layered grave robes, a mantle of bones and chains, soul-binding chains on both arms
+  // and blue soul lanterns at the belt, Maldrec's Soulbinder (his own drop, its own model)
+  // in the right fist. A gliding robed walk, two swipes and a both-arms-raised cast.
+  // Authored at 0.8 and 1.9 heights/s; at scale 1.22 the wander (6.8 x 0.35) plays at
+  // 1.06x and the 6.8 yd/s chase at 1.28x.
+  mob_woc_maldrec: {
+    url: `${CREATURES}/woc_maldrec.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.24,
+    runRef: 5.33,
+    tint: 'entity',
+    tintStrength: 0.06,
+    attach: [{ url: `${WEAPONS}/sword_field_iron.glb`, bone: 'handslot.r', size: 0.22 }],
+  },
+  // Marrowlord Varkas, armoured in fused bone instead of the Barrow King's bronze: a rib
+  // breastplate, jawbone pauldrons, a crown of finger bones and a dusty purple cloak. A
+  // measured stride, a raking swipe, an overhead smash and a cast for his marrow rot.
+  // Authored at 0.7 and 1.65 heights/s; at scale 1.25 the wander (6.5 x 0.35) plays at 1x
+  // and the 6.5 yd/s chase at 1.21x.
+  mob_woc_varkas: {
+    url: `${CREATURES}/woc_varkas.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.28,
+    runRef: 5.36,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // Sloomtooth the Drowned, the brine tyrant: a deep-blue anglerfish-jawed fishfolk with a
+  // glowing lure, a drowned sea captain's coat, a fish-skull pauldron and a belt of nets
+  // and hooks, the Tidereaver Gaff (his own drop, its own model) in the right fist: his
+  // Tidal Sweep is a gaff swing (zone2.ts). A waddling stride, a wide sweeping swipe and a
+  // lunging bite. Authored at 1.25 and 3 heights/s; at scale 1.1 the wander (8.4 x 0.35)
+  // plays at 0.97x and the 8.4 yd/s chase at 1.16x.
+  mob_woc_sloomtooth: {
+    url: `${CREATURES}/woc_sloomtooth.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.03,
+    runRef: 7.26,
+    tint: 'entity',
+    tintStrength: 0.08,
+    attach: [{ url: `${WEAPONS}/spear_field_iron.glb`, bone: 'handslot.r', size: 0.32 }],
+  },
+  // The Meredark, the first lake lurker: a huge, hunched catfish-headed fishfolk with
+  // drooping barbels, dark olive hide crusted with algae and mussels, jetty planks and a
+  // rusted mooring ring tangled on one arm. A heavy hunched walk, a raking claw and a
+  // two-armed smash. Authored at 0.95 and 2.3 heights/s; at scale 1.6 the wander (8 x 0.35)
+  // plays at 0.77x and the 8 yd/s chase at 0.91x.
+  mob_woc_meredark: {
+    url: `${CREATURES}/woc_meredark.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.4,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.65,
+    runRef: 8.83,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // Shardlord Kazzix, a storm given shoulders: a hulk of pale ice crystal and frosted stone
+  // with a glowing cyan heartshard in the chest, lightning veins and a crown of ice shards.
+  // A grinding stride, a crystal left hook, an overhead smash and a cast. Authored at 0.66
+  // and 1.58 heights/s; at scale 1.3 the wander (7 x 0.35) plays at 0.89x and the 7 yd/s
+  // chase at 1.07x.
+  mob_woc_kazzix: {
+    url: `${CREATURES}/woc_kazzix.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.75,
+    runRef: 6.57,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // Thunzharr, the Waking Peak: the mountain over Stormcrag risen as a storm titan, a snowy
+  // summit for a head and back, pines on the shoulder ledges, blue-white lightning in the
+  // rock. A slow, earth-shaking stride, a smash, a seismic stomp and a storm cast. At its
+  // scale 8 the clips play slowly on purpose: the feet plant. Authored at 0.5 and 1.2
+  // heights/s; at scale 8 the wander (11.6 x 0.35) plays at 0.32x and the 11.6 yd/s chase
+  // at 0.38x.
+  mob_woc_thunzharr: {
+    url: `${CREATURES}/woc_thunzharr.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 12.8,
+    runRef: 30.72,
+    tint: 'entity',
+    tintStrength: 0.05,
+  },
+  // The Treant Elders of the Grove: a tall stooped oak with a long moss beard, peeling bark
+  // over pale wood and purple rot creeping up from the roots. A patient creaking stride, a
+  // branch backhand, a two-limbed smash and a cast for its bark ward. Authored at 0.5 and
+  // 1.25 heights/s; at scale 1.45 the wander (6 x 0.35) plays at 0.97x and the 6 yd/s chase
+  // at 1.1x.
+  mob_woc_treant_elder: {
+    url: `${CREATURES}/woc_treant_elder.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+      cast: 'Cast',
+    },
+    walkRef: 2.17,
+    runRef: 5.44,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // The Orchard Treants of the Gilded Orchard: a stout apple tree with golden amber bark,
+  // honey sap, a round autumn crown hung with apples and a ladder rung nailed to the trunk.
+  // A calm rocking walk, a branch swipe and a smash. Authored at 0.52 and 1.28 heights/s;
+  // at scale 1.4 the wander (6.5 x 0.35) plays at 1.04x and the 6.5 yd/s chase at 1.21x.
+  mob_woc_orchard_treant: {
+    url: `${CREATURES}/woc_orchard_treant.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.18,
+    runRef: 5.38,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // The Waking Warden of the Sunken Court: a lavender stone construct with violet rune
+  // light, a bronze bell hanging in its open chest and a temple-roof head. A grinding
+  // march, a stone punch and an overhead smash. Authored at 0.56 and 1.35 heights/s; at
+  // scale 1.5 the wander (7 x 0.35) plays at 0.97x and the 7 yd/s chase at 1.15x.
+  mob_woc_waking_warden: {
+    url: `${CREATURES}/woc_waking_warden.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.52,
+    runRef: 6.08,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // The Idol Guardian of Palmreach's drowned ring: a squat mossy island idol whose carved
+  // tiki face is its whole head and chest, vines over the shoulders and barnacles on the
+  // legs. A waddling stone gait, an overhead smash and a left hammer punch. Authored at
+  // 0.55 and 1.32 heights/s; at scale 1.5 the wander (7 x 0.35) plays at 1.14x and the 7
+  // yd/s chase at 1.36x.
+  mob_woc_idol_guardian: {
+    url: `${CREATURES}/woc_idol_guardian.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.15,
+    runRef: 5.15,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // The Drowsy Croaker, the old toad-king of the Drowsy Flats: an enormous heavy-lidded
+  // toad with a crown of reeds and lilies, lily pads on its back and old hooks in its lip.
+  // Slow, heavy hops, a rearing body slam and a bite; it dies rolling onto its back.
+  // Authored at 1.6 and 3.9 heights/s; at scale 1.65 the wander (7.5 x 0.35) plays at 0.77x
+  // and the 7.5 yd/s chase at 0.9x.
+  mob_woc_drowsy_croaker: {
+    url: `${CREATURES}/woc_drowsy_croaker.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.3,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.43,
+    runRef: 8.37,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // The Gleamstag, the legend of the veiled herd: a slender lilac-white stag with glowing
+  // violet crystal antlers and lilac rune marks. A light four-beat walk, a gallop, an
+  // antler lunge and a rear-up strike. Authored at 1.5 and 3.6 heights/s; at scale 1.3 the
+  // wander (9.5 x 0.35) plays at 0.9x and the 9.5 yd/s chase at 1.07x.
+  mob_woc_gleamstag: {
+    url: `${CREATURES}/woc_gleamstag.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.9,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.7,
+    runRef: 8.89,
+    tint: 'entity',
+    tintStrength: 0.04,
+  },
+  // Aurelhorn, First of the Herd, woken wrong: a massive shaggy bronze stag with huge
+  // gilded antlers, one tine snapped, violet corruption cracks and amber eyes. A heavy
+  // four-beat walk, a gallop, an antler charge and a rearing trample. Authored at 1.35 and
+  // 3.3 heights/s; at scale 1.45 the wander (9 x 0.35) plays at 0.77x and the 9 yd/s chase
+  // at 0.9x.
+  mob_woc_aurelhorn: {
+    url: `${CREATURES}/woc_aurelhorn.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 2.1,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 4.11,
+    runRef: 10.05,
+    tint: 'entity',
+    tintStrength: 0.04,
+  },
+  // Old Marrowshell, the cart-sized crab of the eastern shallows: a high pale-blue shell
+  // crusted with barnacles, coral, weed and old bones, one claw far bigger than the other.
+  // A slow sideways scuttle, a pinch and a claw smash; it folds and settles when it dies.
+  // Authored at 1.4 and 3.4 heights/s; at scale 1.5 the wander (6.5 x 0.35) plays at 0.9x
+  // and the 6.5 yd/s chase at 1.06x.
+  mob_woc_marrowshell: {
+    url: `${CREATURES}/woc_marrowshell.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.2,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.52,
+    runRef: 6.12,
+    tint: 'entity',
+    tintStrength: 0.06,
+  },
+  // Voskar the Emberwing, the young drake the Broodsworn starved into a weapon: lean
+  // ember-orange scales with charcoal stripes, molten cracks at the throat, folded wings
+  // and a black iron collar with a broken chain. A prowling walk, a gallop, a snapping bite
+  // and a rearing lunge. Authored at 1.5 and 3.6 heights/s; at scale 1.3 the wander (7 x
+  // 0.35) plays at 0.7x and the 7 yd/s chase at 0.83x.
+  mob_woc_voskar: {
+    url: `${CREATURES}/woc_voskar.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.8,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 3.51,
+    runRef: 8.42,
+    tint: 'entity',
+    tintStrength: 0.05,
+  },
+  // Sethrael the Palecoil, the moon's watch-beast of the deep shelf: a bone-white and
+  // moon-blue serpent dragon on four short legs, pearly swept-back horns, fin frills and a
+  // fan-finned tail. A low gliding walk with a swaying tail, a darting bite and a pounce.
+  // Authored at 1.25 and 3 heights/s; at scale 1.2 the wander (7.5 x 0.35) plays at 1.09x
+  // and the 7.5 yd/s chase at 1.3x.
+  mob_woc_sethrael: {
+    url: `${CREATURES}/woc_sethrael.glb`,
+    iosOnSight: true,
+    authoredAtlas: true,
+    height: 1.6,
+    clips: {
+      idle: 'Idle',
+      walk: 'Walk',
+      run: 'Run',
+      attack: ['Attack', 'Attack2'],
+      hit: ['Hit'],
+      death: 'Death',
+    },
+    walkRef: 2.4,
+    runRef: 5.76,
+    tint: 'entity',
+    tintStrength: 0.04,
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -8274,6 +9623,8 @@ export function npcHeldProps(propSet: NpcPropSet): WeaponLayoutOverride {
 // ---------------------------------------------------------------------------
 
 const MOB_KEYS: Record<string, string> = {
+  sethrael_palecoil: 'mob_woc_sethrael',
+  voskar_emberwing: 'mob_woc_voskar',
   // WIP forge mech enemy (crawl/standup/die placeholder rig).
   derelict_mech: 'mob_mech',
   [IGNIVAR_BOSS_ID]: 'mob_ignivar',
@@ -8302,7 +9653,7 @@ const MOB_KEYS: Record<string, string> = {
   gourdlight_crow: 'mob_crypt_crow',
   gourdlight_swelling_gourd: 'mob_gourdlight_swelling_gourd',
   drakemaw_broodlord: 'mob_dragonkin_broodlord',
-  cindraleth_maw_matriarch: 'mob_dragonkin_matriarch',
+  cindraleth_maw_matriarch: 'mob_woc_cindraleth',
   dragonkin_broodguard: 'mob_dragonkin_broodguard',
   dragonkin_whelp: 'mob_dragonkin_whelp',
   dragonkin_egg: 'mob_dragon_egg',
@@ -8312,9 +9663,54 @@ const MOB_KEYS: Record<string, string> = {
   // the `burrower` family still falls back to. Scoped to the two zone-1
   // templates on purpose (see mob_kobold_digger): the family also carries the
   // hedge gnome and the willow/fen/harvest sprites, and repointing the family
-  // would turn all of them into rats. Zone 3's deeprock_kobold and the Ironvein
-  // pair are the natural next adopters, but they are a separate call.
+  // would turn all of them into rats. Zone 3's Deeprock Tunnelers adopted it
+  // in the main-map mob pass (2026-11-27): the goblin.glb they drew was a
+  // blocky stone placeholder. Their rare elite, the Ironvein Foreman, does not
+  // share it: an elite must not be a twin of the pack he leads (he has his own
+  // body, keyed with the pass's rows below).
   tunnel_rat: 'mob_kobold_digger',
+  deeprock_kobold: 'mob_kobold_digger',
+  // The main-map mob pass (2026-11-27): each family off its June-pack or
+  // placeholder body (the new VISUALS rows at the end of the table).
+  deepfen_murloc: 'mob_woc_mudfin',
+  glimmermere_wader: 'mob_woc_mudfin',
+  mudfin_murloc: 'mob_woc_mudfin',
+  mere_lurker: 'mob_woc_mudfin',
+  fen_troll: 'mob_woc_troll',
+  dune_troll: 'mob_woc_troll',
+  hedge_gnome: 'mob_woc_hedge_gnome',
+  willow_sprite: 'mob_woc_willow_sprite',
+  fen_sprite: 'mob_woc_willow_sprite',
+  harvest_sprite: 'mob_woc_willow_sprite',
+  wreck_thief: 'mob_woc_goblin_cutthroat',
+  downs_bandit: 'mob_woc_goblin_cutthroat',
+  breach_wretch: 'mob_woc_goblin_cutthroat',
+  captain_verlan: 'mob_woc_captain_verlan',
+  drowned_warlord: 'mob_woc_drowned_warlord',
+  wraithbinder_maldrec: 'mob_woc_maldrec',
+  stormcrag_elemental: 'mob_woc_stormcrag_elemental',
+  rime_elemental: 'mob_woc_stormcrag_elemental',
+  shardlord_kazzix: 'mob_woc_kazzix',
+  thunzharr_waking_peak: 'mob_woc_thunzharr',
+  // the ogre elites wore the plain Thornpeak ogre's body (the family default)
+  ogre_crusher: 'mob_woc_ogre_crusher',
+  brakka_wallbreaker: 'mob_woc_brakka',
+  brutok_skullsmasher: 'mob_woc_brutok',
+  sundered_horror: 'mob_woc_sundered_horror',
+  riftspawn: 'mob_woc_riftspawn',
+  mirejaw_the_ravenous: 'mob_woc_mirejaw',
+  sloomtooth_the_drowned: 'mob_woc_sloomtooth',
+  ironvein_foreman: 'mob_woc_ironvein_foreman',
+  topiary_wolf: 'mob_woc_topiary_wolf',
+  gale_wisp: 'mob_woc_gale_wisp',
+  bogtoad: 'mob_woc_bogtoad',
+  drowsy_croaker: 'mob_woc_drowsy_croaker',
+  the_meredark: 'mob_woc_meredark',
+  webwood_spider: 'mob_woc_spider',
+  mire_widow: 'mob_woc_spider',
+  mirefen_broodmother: 'mob_woc_broodmother',
+  widowsilk_spinner: 'mob_woc_spider',
+  canopy_weaver: 'mob_woc_spider',
   // Grix has his own body now (mob_grix), so he no longer shares the Diggers'.
   grix_the_tunnelking: 'mob_grix',
   // Ambient Highwatch stable horse: the Valorsteed mount model (mob_stable_horse
@@ -8365,10 +9761,10 @@ const MOB_KEYS: Record<string, string> = {
   // The Fanglord's Whistle's spirit jaguar (a transient trinket guardian):
   // the jade spirit cat of wildheart_creature_looks.ts.
   guardian_fanglords_spirit_jaguar: 'wildheart_spirit_jaguar',
-  wild_boar: 'mob_boar',
+  wild_boar: 'mob_woc_boar',
   // beasts that would otherwise fall back to the wolf model (FAMILY_KEYS.beast)
-  old_cragmaw: 'mob_bear',
-  bog_bloat: 'mob_murloc',
+  old_cragmaw: 'mob_woc_old_cragmaw',
+  bog_bloat: 'mob_woc_bogtoad',
   // Old Greyjaw: the named rare wolf gets his own custom model (the pack
   // wolves keep the light mob_wolf)
   old_greyjaw: 'greyjaw',
@@ -8394,7 +9790,7 @@ const MOB_KEYS: Record<string, string> = {
   // Broodmother clutch (q_broodmother): the destructible eggs reuse the egg-sac
   // model (not a live spider), and the hatchling is a small spider.
   spider_egg: 'mob_spider_egg_sac',
-  widow_hatchling: 'mob_spider',
+  widow_hatchling: 'mob_woc_spider',
   sump_troll_devourer: 'mob_troll',
   grave_silt_bulwark: 'mob_ogre',
   // The ogre family's quest boss gets his own body instead of the family's
@@ -8408,8 +9804,8 @@ const MOB_KEYS: Record<string, string> = {
   vael_fog_shade: 'bastion_vael',
   grand_necromancer_velkhar: 'mob_dark_caster',
   // undead variants by role
-  boneclad_revenant: 'skel_warrior',
-  marrowlord_varkas: 'skel_warrior',
+  boneclad_revenant: 'mob_woc_boneclad_revenant',
+  marrowlord_varkas: 'mob_woc_varkas',
   bastion_revenant: 'bastion_drowned_revenant',
   tidebound_acolyte: 'bastion_acolyte',
   knight_commander_olen: 'bastion_olen',
@@ -8501,55 +9897,56 @@ const MOB_KEYS: Record<string, string> = {
   vision_malric_mage: 'player_mage',
   vision_deathstalker_voss: 'player_rogue',
   // the Veiled Hollow: stags use the real stag rig instead of the beast-family
-  // wolf; the court guardians borrow the golem rig as stone constructs; the
-  // spirits, mushroom folk, and treants get realm-only rigs (ghost, glub,
-  // yeti) that appear nowhere in the outer three zones
+  // wolf; the spirits get the ghost rig; the court guardians, the mushroom folk
+  // and the treants have their own bodies from the main-map mob pass
+  // (2026-11-27), off the golem, the glub and the green-washed yeti
   veiled_stag: 'mob_veiled_stag',
   veiled_doe: 'mob_veiled_doe',
-  gleamstag: 'mob_gleamstag',
-  gilded_stag: 'mob_stag',
-  gloam_fox: 'mob_fox',
-  orchard_treant: 'mob_treant',
-  lily_wisp: 'mob_ghost',
-  ancient_guardian: 'skel_golem',
-  waking_warden: 'skel_golem',
+  gleamstag: 'mob_woc_gleamstag',
+  gilded_stag: 'mob_woc_stag',
+  gloam_fox: 'mob_woc_gloam_fox',
+  orchard_treant: 'mob_woc_orchard_treant',
+  lily_wisp: 'mob_woc_lily_wisp',
+  ancient_guardian: 'mob_woc_ancient_guardian',
+  waking_warden: 'mob_woc_waking_warden',
   glimmerwisp: 'mob_glimmerwisp',
   duskwisp: 'mob_duskwisp',
-  ice_wisp: 'mob_ghost',
-  frostmane_yeti: 'mob_yeti',
-  sporeling_gatherer: 'mob_glub',
-  corrupted_sporeling: 'mob_glub',
+  ice_wisp: 'mob_woc_ice_wisp',
+  frostmane_yeti: 'mob_woc_yeti',
+  sporeling_gatherer: 'mob_woc_sporeling',
+  corrupted_sporeling: 'mob_woc_sporeling',
   mushroom_pixie: 'mob_mushroom_pixie',
-  treant_elder: 'mob_treant',
-  old_marrowshell: 'mob_crab',
-  aurelhorn: 'mob_aurelhorn',
+  treant_elder: 'mob_woc_treant_elder',
+  old_marrowshell: 'mob_woc_marrowshell',
+  aurelhorn: 'mob_woc_aurelhorn',
   // the Nightbloom: silver herds, night-running raptors, hovering star folk;
-  // the Barrow King borrows the armored skeleton the other revenants wear
-  moonfleece_grazer: 'mob_alpaca',
-  gloam_strider: 'mob_raptor',
-  nightkin_stargazer: 'mob_nightkin',
-  barrow_king: 'skel_warrior',
-  // the Wraithwood: drifting wraiths on the ghost rig, walking haunted
-  // trees on the treant's, and the hooded Huntsman on the crypt rogue's
-  // (the widowsilk spinners take the spider family default)
-  wood_wraith: 'mob_ghost',
-  gravenbark_shambler: 'mob_treant',
-  pale_huntsman: 'skel_rogue',
+  // the Barrow King wears his own crowned body (the main-map mob pass), not the
+  // Boneclad revenants' he rules
+  moonfleece_grazer: 'mob_woc_ram',
+  gloam_strider: 'mob_woc_gloam_strider',
+  nightkin_stargazer: 'mob_woc_gloamkin_stargazer',
+  barrow_king: 'mob_woc_barrow_king',
+  // the Wraithwood: drifting wraiths and walking haunted trees on the
+  // main-map mob pass bodies, and so is the antlered Huntsman
+  // (the widowsilk spinners wear the main-map mob pass spider, keyed above)
+  wood_wraith: 'mob_woc_wood_wraith',
+  gravenbark_shambler: 'mob_woc_treant',
+  pale_huntsman: 'mob_woc_pale_huntsman',
   // the Palmreach: coral crabs, jungle boars, and the carved-stone guardian
-  // (the canopy weavers take the spider family default)
-  tide_scuttler: 'mob_crab',
+  // (the canopy weavers wear the main-map mob pass spider, keyed above)
+  tide_scuttler: 'mob_woc_crab',
   // the Proving Shore (tutorial island): the strand crab and the straw
   // practice target reuse the shipped crab and training-dummy rigs, and the
   // tide-pool king is the same crab rig grown into his template scale
-  shore_scuttler: 'mob_crab',
-  mister_crabs: 'mob_crab',
+  shore_scuttler: 'mob_woc_crab',
+  mister_crabs: 'mob_woc_crab',
   training_effigy: 'mob_training_dummy',
-  thicket_boar: 'mob_boar',
-  idol_guardian: 'skel_golem',
-  topiary_stag: 'mob_stag',
-  the_topiary_bull: 'mob_bull',
-  moor_ram: 'mob_alpaca',
-  shoal_scuttler: 'mob_crab',
+  thicket_boar: 'mob_woc_boar',
+  idol_guardian: 'mob_woc_idol_guardian',
+  topiary_stag: 'mob_woc_topiary_stag',
+  the_topiary_bull: 'mob_woc_topiary_bull',
+  moor_ram: 'mob_woc_ram',
+  shoal_scuttler: 'mob_woc_crab',
   // The Infernal Citadel: the pact cult's acolytes wear WOC looks (npc_looks.ts
   // MOB_LOOK_IDS); its demons keep the family fallback (mob_demonalt), re-tinted
   // deep red by the templates.
@@ -8580,11 +9977,14 @@ const FAMILY_KEYS: Record<string, string> = {
   // a humanoid with no look of its own (npc_looks.ts MOB_LOOK_IDS) draws as a
   // person too: the rogue's WOC body, never the KayKit outlaw
   humanoid: 'player_rogue',
-  mudfin: 'mob_murloc',
+  // the main-map mob pass's fishfolk (mob_woc_mudfin); the frog stays for the
+  // templates that still name mob_murloc themselves
+  mudfin: 'mob_woc_mudfin',
   spider: 'mob_spider',
-  burrower: 'mob_kobold',
+  // the authored rat (the stone goblin placeholder retired in the main-map mob pass)
+  burrower: 'mob_kobold_digger',
   undead: 'skel_minion',
-  troll: 'mob_troll',
+  troll: 'mob_woc_troll',
   ogre: 'mob_ogre',
   elemental: 'mob_elemental',
   dragonkin: 'mob_dragonkin',

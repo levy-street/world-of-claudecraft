@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CAM_PITCH_UP } from '../game/input';
+import { CAM_DIST_REST, CAM_PITCH_REST, CAM_PITCH_UP } from '../game/input';
 import { NumberSampleRing } from '../game/sample_ring';
 import { coerceFxTier, nameplateIntervalSec, nameplatePixelRatio } from '../game/ui_tier_knobs';
 import { supportHeightAt } from '../sim/colliders';
@@ -309,7 +309,6 @@ import {
   effectiveDayness,
   fullDayGrade,
   globalDayness,
-  moonDirection,
   moonTerminator,
   NEUTRAL_DAY_GRADE,
   nightIblScale,
@@ -318,7 +317,6 @@ import {
   REALM_DAYNIGHT_AMPLITUDE,
   REALM_MOON_TINT,
   realmLightTint,
-  sunDirection,
   sunsetWarmGate,
   usesLiveDayNightLighting,
   warmDuskGrade,
@@ -388,12 +386,7 @@ import {
   farVistaGate,
   setFarTerrainNightGrade,
 } from './far_terrain';
-import {
-  detailCullFar,
-  type FarVistaPlan,
-  FOGLESS_DETAIL_FAR,
-  horizonHazePlan,
-} from './far_terrain_core';
+import { detailCullFar, type FarVistaPlan, FOGLESS_DETAIL_FAR } from './far_terrain_core';
 import { buildFarmPatchProps, type FarmBedSeat, FarmPatchVisuals } from './farm_patches';
 import { groundQuestObjectYaw } from './farshore_salvage_assets';
 import { buildFenFeatures, type FenFeaturesView } from './fen_features';
@@ -482,6 +475,7 @@ import { createGroundTilt, type GroundTiltState, stepGroundTilt } from './ground
 import { buildHauntFeatures, type HauntFeaturesView } from './haunt_features';
 import { buildHauntedPumpkin, syncHauntedPumpkin } from './haunted_pumpkin';
 import { usedJsHeapMb } from './heap_sample';
+import { advanceHeightHaze, heightHazeFar, setHazeKneeDepth } from './height_haze';
 import { HillRingVisuals } from './hill_ring';
 import { createHitchFrameAligner } from './hitch_frame_align_core';
 import { HOARD_BODY_IDS, hoardEntrance } from './hoard_entrance';
@@ -823,6 +817,7 @@ import {
 } from './shadow_cadence_core';
 import {
   createShadowExtent,
+  fogShadowExtentScale,
   resetShadowExtent,
   shadowExtentHalf,
   updateShadowExtent,
@@ -955,6 +950,15 @@ import { syncWorldQuestCarryView, type WorldQuestCarryViewState } from './world_
 import { surfaceDetailPrewarmTextures } from './worn_stone';
 import { buildYumiMaze, type YumiMazeView } from './yumi_maze';
 import { YumiTeamMarkers } from './yumi_team_markers';
+import {
+  type AtmospherePreset,
+  blendedAtmosphere,
+  duskHaze,
+  FOG_WALL_REACH,
+  HAZE_REACH,
+  layeredDetailFar,
+  lowTierAtmosphere,
+} from './zone_air_core';
 import { zonesEligibleForEviction } from './zone_eviction_core';
 import {
   sweepZoneFeatures,
@@ -988,6 +992,7 @@ import {
   zoneEntryPoint,
   zonesWithinStreamingHorizon,
 } from './zone_streaming';
+import { resetZoneSun, zoneCelestial } from './zone_sun';
 
 // Festival gold/white celebration palette, shared by the Vale Cup full-time
 // draw show and the Book of Deeds unlock burst (one palette, two sites).
@@ -1460,8 +1465,8 @@ export class Renderer {
   gatherNodeMeshes: THREE.Object3D[] = [];
   private gatherNodes: GatherNodesView;
   camYaw = Math.PI;
-  camPitch = 0.32;
-  camDist = 12;
+  camPitch = CAM_PITCH_REST;
+  camDist = CAM_DIST_REST;
   // Map-editor 3D mode: when set, the camera uses this free-cam pose instead of
   // chasing the player (updateCamera honors it and returns early). Editor-only;
   // always null in the shipped game.
@@ -1704,6 +1709,7 @@ export class Renderer {
   private readonly shadowCadence = createShadowCadenceState();
   private readonly shadowExtent = createShadowExtent();
   private shadowBaseExtent = 105;
+  private shadowFogScale = 1; // the zone air's share of the shadow box
   private shadowMapTexels = 0;
   private sunUp = 1;
   private moonUp = 0;
@@ -1939,6 +1945,11 @@ export class Renderer {
   // clamped live fog would only start preparing a zone once its boundary is
   // already close enough to clamp the fog, i.e. too late.
   private lastRequestedFogFar = MAX_OUTDOOR_FOG_FAR;
+  // Scratch for outdoorFogPreset's border blend (one object, reused per frame).
+  private readonly zoneAtmosphere: AtmospherePreset = { color: 0, near: 0, far: 0, sky: 0 };
+  // How far the zone's air closes the sky (ZoneAir.sky), eased with the fog
+  // colour so an overcast rolls in over the same walk the murk does.
+  private airClose = 0;
   // The authored preset near that pairs with it: together they are the
   // ATMOSPHERIC fog the foliage swap follows (never the residency clamp).
   private lastRequestedFogNear = 55;
@@ -2479,6 +2490,7 @@ export class Renderer {
     // ?charcull=off restores the pre-cull behaviour for an A/B bench run
     this.cullCharacters = !renderLayerDisabled('charcull');
     this.sunDir.copy(SUN_DIR);
+    resetZoneSun(); // this renderer opens on its own zone's sun
     // The boot rig, captured for the editor lighting override to restore.
     this.lightRig = { sun: this.sun, hemi: this.hemi, sunDir: this.sunDir };
     this.authoredLighting.capture(this.lightRig, this.envOutdoorIntensity);
@@ -4446,7 +4458,7 @@ export class Renderer {
       // The live extent shed: a capture must state its step to be comparable.
       shadowExtentStep: this.shadowExtent.step,
       shadowExtentScale: this.shadowExtent.scale,
-      shadowExtentHalf: shadowExtentHalf(this.shadowBaseExtent, this.shadowExtent.scale),
+      shadowExtentHalf: shadowExtentHalf(this.shadowBaseExtent, this.shadowScale()),
       terrainDetailLevel: renderBudget.levels.detail,
       postShedRung: this.post?.shedRung() ?? 'full',
       pixelRatio: this.webgl.getPixelRatio(),
@@ -4708,10 +4720,20 @@ export class Renderer {
   /** Apply both budget-governed shadow sheds, from the top of sync() so the
    *  prewarm's and census probe's save/restore of the shadowMap flags heals
    *  itself (shadow_cadence_core.ts / shadow_extent_core.ts own the rules). */
+  /** The shadow box's live scale: the budget ladder's step times the zone air's. */
+  private shadowScale(): number {
+    return this.shadowExtent.scale * this.shadowFogScale;
+  }
+
   private applyShadowShed(): void {
     // The live ortho box: consumers read it back off the camera (the whole wiring).
     const cam = this.sun.shadow.camera;
-    const extent = shadowExtentHalf(this.shadowBaseExtent, this.shadowExtent.scale);
+    // The fogged arm's box follows the zone fog (shadow_extent_core.ts). NOT
+    // vistaLive(): the constructor calls this before farTerrainView exists.
+    const fogFar = this.farVista.enabled ? this.detailFogFar : (this.scene.fog as THREE.Fog).far;
+    const fogged = this.fogState === 'outdoor';
+    this.shadowFogScale = fogged ? fogShadowExtentScale(fogFar, this.shadowFogScale) : 1;
+    const extent = shadowExtentHalf(this.shadowBaseExtent, this.shadowScale());
     if (cam.top !== extent) {
       cam.left = -extent;
       cam.right = extent;
@@ -4993,7 +5015,7 @@ export class Renderer {
       this.camera.position.x,
       this.camera.position.z,
       fogFar,
-      this.viewFar(),
+      heightHazeFar(this.viewFar(), this.farVista.envelopeFar),
       this.fogState === 'outdoor',
     );
     this.updateZoneFeatureVisibility(fogFar);
@@ -5033,11 +5055,9 @@ export class Renderer {
       fogNear,
       sceneryDetail.sceneryFar(this.entryDetailHorizon, fogFar),
       this.vistaLive() && this.fogState === 'outdoor'
-        ? this.farVista.envelopeFar * 0.9
+        ? (this.scene.fog as THREE.Fog).near
         : this.lastRequestedFogNear,
-      this.vistaLive() && this.fogState === 'outdoor'
-        ? this.farVista.envelopeFar
-        : this.lastRequestedFogFar,
+      this.vistaLive() && this.fogState === 'outdoor' ? this.viewFar() : this.lastRequestedFogFar,
       projectionPixels,
       dt,
       this.reducedMotion(),
@@ -5109,6 +5129,8 @@ export class Renderer {
         nightSkyDesat(this.dnGrade.nightAmt),
       );
       this.skyView.setFog((this.scene.fog as THREE.Fog).color);
+      this.skyView.setAirClose(this.airClose);
+      this.skyView.setMoonGlow(this.moonDir, this.moonUp);
       this.skyView.setStars(this.starAmt, this.time);
     }
     this.updateCelestialSprites();
@@ -8726,9 +8748,25 @@ export class Renderer {
     (error) => console.error('Failed to build dungeon interior:', error),
   );
 
-  private outdoorFogPreset(): { color: number; near: number; far: number } {
-    if (this.lowGfx) return LOW_FOG;
-    return BIOME_FOG[zoneBiomeAt(this.sim.player.pos.x, this.sim.player.pos.z)];
+  private outdoorFogPreset(): AtmospherePreset {
+    const air = this.zoneAirPreset();
+    air.far *= FOG_WALL_REACH; // zone_air_core.ts: the wall stands a little farther out
+    return air;
+  }
+
+  private zoneAirPreset(): AtmospherePreset {
+    // The zone's own air, cross-faded across a border (zone_air_core.ts)
+    // so the walk between two zones is a change of weather, not a swap. The
+    // low tier keeps its one cheap envelope as a CAP, in the zone's colour.
+    const zone = blendedAtmosphere(
+      this.sim.player.pos.x,
+      this.sim.player.pos.z,
+      zoneBiomeAt,
+      BIOME_FOG,
+      this.zoneAtmosphere,
+    );
+    if (this.lowGfx) return lowTierAtmosphere(zone, LOW_FOG, this.zoneAtmosphere);
+    return zone;
   }
 
   /** Settle the light rig for a fog state (interior_light_rig.ts owns the
@@ -8805,9 +8843,9 @@ export class Renderer {
   /** Where the whole-world view ends on vista tiers (far tiles and foliage
    *  sprites reach it); scene fog verbatim elsewhere. */
   private viewFar(): number {
-    return this.vistaLive() && this.fogState === 'outdoor'
-      ? this.farVista.envelopeFar
-      : (this.scene.fog as THREE.Fog).far;
+    const fogFar = (this.scene.fog as THREE.Fog).far;
+    const vista = this.vistaLive() && this.fogState === 'outdoor';
+    return vista ? Math.min(this.farVista.envelopeFar, fogFar) : fogFar;
   }
 
   /** Build every module in a delve run at its stacked z offset (parallel async). */
@@ -8855,6 +8893,9 @@ export class Renderer {
     this.vistaEntrySettlePending = false;
     const riftFloor = inside && isRiftPos(px) ? this.sim.riftFloor : null;
     const valley = hoardValley.resolveHoardValleyEnvironment(riftFloor);
+    const lifted = this.fogState === 'outdoor' && !valley && this.vistaLive();
+    setHazeKneeDepth(lifted ? this.lastRequestedFogFar : 0); // height_haze_core.ts
+    advanceHeightHaze(lifted, groundHeight(this.sim.player.pos.x, pz, this.sim.cfg.seed), dt);
     const biome = valley?.profile.biome ?? zoneBiomeAt(this.sim.player.pos.x, pz);
     // Per-biome god-ray strength, eased over about half a second so a border
     // crossing fades the shafts with the rest of the ambience.
@@ -8889,8 +8930,7 @@ export class Renderer {
         this.moonUp = 0;
         this.starAmt = 0;
       } else {
-        const sd = sunDirection(phase);
-        const md = moonDirection(phase);
+        const { sun: sd, moon: md } = zoneCelestial(BIOME_LIGHT[biome], dt, phase);
         this.sunDir.set(sd[0], sd[1], sd[2]);
         this.moonDir.set(md[0], md[1], md[2]);
         this.sunUp = aboveHorizon(sd[1]) * amp;
@@ -9081,7 +9121,7 @@ export class Renderer {
         preset,
         this.lowGfx ? 1 : g.farScale,
         vista,
-        FOGLESS_DETAIL_FAR,
+        layeredDetailFar(preset.far * g.farScale, GFX.vistaTier),
         editorView ? this.editor.visibility : null,
         fogBand,
         this.fogRequest,
@@ -9137,10 +9177,12 @@ export class Renderer {
         // easing it out over the first seconds on screen. The detail horizon
         // remains separately admission-governed below; coarse terrain stands
         // beneath it, so no fog wall or hole is visible while it expands.
+        // The layered haze (zone_air_core.ts): one fog over detail and far layer
+        // alike, solid at HAZE_REACH times the detail range.
+        const hazeFar = requestedFar * HAZE_REACH;
         if (settleVistaEntry) {
-          const entryHaze = horizonHazePlan(this.farVista.envelopeFar, this.camera.position);
-          fog.far = entryHaze.far;
-          fog.near = entryHaze.near;
+          fog.far = hazeFar;
+          fog.near = requestedNear;
         }
         this.detailFogFar = easedFogFar(
           this.detailFogFar,
@@ -9152,9 +9194,8 @@ export class Renderer {
         // every gameplay distance, a gentle realm-tinted aerial blend where
         // the open sea meets the sky, so the horizon melts instead of
         // cutting a razor line (and interiors still hand off smoothly).
-        const haze = horizonHazePlan(this.farVista.envelopeFar, this.camera.position);
-        fog.far = dampedValue(fog.far, haze.far, dt, ZONE_ENVIRONMENT_RESPONSE);
-        fog.near = dampedValue(fog.near, haze.near, dt, ZONE_ENVIRONMENT_RESPONSE);
+        fog.far = dampedValue(fog.far, hazeFar, dt, ZONE_ENVIRONMENT_RESPONSE);
+        fog.near = dampedValue(fog.near, requestedNear, dt, ZONE_ENVIRONMENT_RESPONSE);
       } else {
         fog.far = easedFogFar(fog.far, requestedFar, residencyFar, dt);
         fog.near = easedFogNear(fog.near, requestedNear, fog.far, dt);
@@ -9184,13 +9225,20 @@ export class Renderer {
       const k = transitionAlpha(dt, ZONE_ENVIRONMENT_RESPONSE);
       // fog color: the biome hue multiplied by the day/night color (a dark
       // dusk-blue by night)
-      this.fogScratch.setHex(
-        this.lowGfx && desired === 'outdoor' ? BIOME_FOG[biome].color : preset.color,
-      );
+      this.fogScratch.setHex(preset.color);
       this.fogScratch.r *= g.fog[0];
       this.fogScratch.g *= g.fog[1];
       this.fogScratch.b *= g.fog[2];
+      // outdoors the haze turns toward the dusk hue at the horizon crossing
+      if (desired === 'outdoor' && !valley) {
+        duskHaze(this.fogScratch, duskWarmAmount(this.sunDir.y));
+      }
       fog.color.lerp(this.fogScratch, k);
+      // ...and the sky closes with it (outdoors only: a battleground and the
+      // hoard valley keep their own open domes).
+      const skyTarget =
+        desired === 'outdoor' && !valley ? ((preset as AtmospherePreset).sky ?? 0) : 0;
+      this.airClose += (skyTarget - this.airClose) * k;
       // ...and the light grade with it (the dusk realm's warm sun and rose sky
       // bounce, a no-op elsewhere by day since the presets match the ctor hues):
       // the sun and sky hues cool toward moonlight at night, and the sun + sky
@@ -11405,7 +11453,7 @@ export class Renderer {
       this.camera.position.x,
       this.camera.position.z,
       fogFar,
-      this.viewFar(),
+      heightHazeFar(this.viewFar(), this.farVista.envelopeFar),
       this.fogState === 'outdoor',
     );
     worldStart = this.markRendererWorldPhase(worldPhaseMs, 'terrain', worldStart);
@@ -11440,11 +11488,9 @@ export class Renderer {
       fogNear,
       sceneryFar,
       this.vistaLive() && this.fogState === 'outdoor'
-        ? this.farVista.envelopeFar * 0.9
+        ? (this.scene.fog as THREE.Fog).near
         : this.lastRequestedFogNear,
-      this.vistaLive() && this.fogState === 'outdoor'
-        ? this.farVista.envelopeFar
-        : this.lastRequestedFogFar,
+      this.vistaLive() && this.fogState === 'outdoor' ? this.viewFar() : this.lastRequestedFogFar,
       projectionPixels,
       dt,
       this.reducedMotion(),
@@ -11534,6 +11580,8 @@ export class Renderer {
         nightSkyDesat(this.dnGrade.nightAmt),
       );
       this.skyView.setFog((this.scene.fog as THREE.Fog).color);
+      this.skyView.setAirClose(this.airClose);
+      this.skyView.setMoonGlow(this.moonDir, this.moonUp);
       this.skyView.setStars(this.starAmt, this.time);
     }
     // precipitation only falls outdoors and in the open (precip_shelter.ts); indoors pass null.

@@ -114,6 +114,19 @@ export function dungeonAndBuddyBodyUrls(): ReadonlySet<string> {
   return demandBodies;
 }
 
+let onSightBodies: ReadonlySet<string> | null = null;
+/**
+ * Bodies the iOS memory profile fetches the first time a view needs one instead of in
+ * the post-entry stream (`VisualDef.iosOnSight`: the main-map mob pass). Every other
+ * profile still preloads them at boot.
+ */
+export function iosOnSightBodyUrls(): ReadonlySet<string> {
+  onSightBodies ??= new Set(
+    Object.values(VISUALS).flatMap((def) => (def.iosOnSight ? [def.url] : [])),
+  );
+  return onSightBodies;
+}
+
 /** The destination's static actors and encounter summons, loaded behind arrival cover. */
 const dungeonMobsByInterior = new Map<string, readonly string[]>();
 export function dungeonMobTemplateIds(interior: string): readonly string[] {
@@ -206,6 +219,9 @@ export interface CharacterStreamPlan {
   postEntry: string[];
   /** Dungeon-only actors await that interior; cosmetic buddies load when seen. */
   onDemand: string[];
+  /** iOS memory profile only: the main-map mob pass bodies, fetched the first time a
+   *  view needs one (`iosOnSightBodyUrls`). Empty on every other profile. */
+  onSight: string[];
   /** Streamed bodies some Rift template draws (natural Rifts and Buried Hoards). */
   rift: string[];
   /** Streamed bodies only Buried Hoard templates draw. */
@@ -217,7 +233,8 @@ export interface CharacterStreamPlan {
  * Rift-only and Buried Hoard-only bodies, dungeon-only actors, and cosmetic
  * buddies leave the world-entry gate on every host and load on demand or on
  * destination arrival. The iOS memory profile additionally moves overworld
- * streamed bodies into the post-entry stream.
+ * streamed bodies into the post-entry stream, except the main-map mob pass
+ * bodies (`iosOnSightBodyUrls`), which it fetches the first time a view needs one.
  */
 export function characterStreamPlan(
   preloadUrls: readonly string[],
@@ -226,17 +243,25 @@ export function characterStreamPlan(
 ): CharacterStreamPlan {
   const lanes = riftOnlyBodyLanes();
   const demandBodies = dungeonAndBuddyBodyUrls();
+  const onSight = iosMemoryProfile ? iosOnSightBodyUrls() : null;
   const plan: CharacterStreamPlan = {
     streamed: [],
     postEntry: [],
     onDemand: [],
+    onSight: [],
     rift: [],
     hoard: [],
   };
   for (const url of preloadUrls) {
     const lane = isStreamedBodyUrl(url)
       ? (lanes.get(url) ??
-        (demandBodies.has(url) ? 'onDemand' : iosMemoryProfile ? 'postEntry' : null))
+        (demandBodies.has(url)
+          ? 'onDemand'
+          : onSight?.has(url)
+            ? 'onSight'
+            : iosMemoryProfile
+              ? 'postEntry'
+              : null))
       : null;
     if (!lane && !onDemandUrls.has(url)) continue;
     plan.streamed.push(url);

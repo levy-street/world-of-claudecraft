@@ -50,7 +50,7 @@ import {
 } from './shore_water_gate_core';
 import { meshTerrainHeight } from './terrain_mesh_height';
 import { paintTintAt } from './terrain_paint_tint';
-import { BIOME_PALETTE, ROCK_SLOPE_START, TERRAIN_TONES } from './terrain_palette';
+import { BIOME_PALETTE, RIM_LOW_TINT, ROCK_SLOPE_START, TERRAIN_TONES } from './terrain_palette';
 
 /** Square far-mesh tile edge, world units. Divisible by every tier spacing.
  *  Sized so the whole world is about a dozen draws: each tile carries only a
@@ -77,7 +77,7 @@ export const FAR_MESH_DROP = 1.8;
  * hint. Was 0.18 plus 0.30, which double-painted the recession and left the rim
  * range reading as flat pale cones whatever the light was doing.
  */
-export const FAR_RIM_TINT_BASE = 0.09;
+export const FAR_RIM_TINT_BASE = RIM_LOW_TINT;
 export const FAR_RIM_TINT_ALT = 0.15;
 
 /**
@@ -190,7 +190,12 @@ export function farVistaPlan(
     return { enabled: false, spacing: 0, envelopeFar: 0, cameraFar: CLASSIC_CAMERA_FAR };
   }
   if (tier === 'medium') {
-    return { enabled: true, spacing: 16, envelopeFar: 2200, cameraFar: 2600 };
+    // The one rung every preset ships on (gfx.ts vistaTier). 24 yards, not the
+    // 16 it had as a clear vista: this land is only ever seen past the haze
+    // knee (height_haze_core.ts), four fifths hazed or more, where a coarser
+    // crest cannot be told from a finer one, and the same-build census on High
+    // put the far land at 100 to 180 thousand triangles a frame at 16.
+    return { enabled: true, spacing: 24, envelopeFar: 2200, cameraFar: 2600 };
   }
   if (tier === 'high') {
     return { enabled: true, spacing: 12, envelopeFar: 3200, cameraFar: 3600 };
@@ -235,7 +240,7 @@ export interface FarFieldCapabilities {
 export interface FarFieldPolicy {
   /** bake the atlas and draw sprite impostors (the fogged stage-1 arm too) */
   sprites: boolean;
-  /** the whole-world fog-free vista; never enabled without sprites */
+  /** the far land past the detail range (a coarser grid without sprites) */
   vista: FarVistaPlan;
 }
 
@@ -248,11 +253,15 @@ export interface FarFieldPolicy {
  * Laws, in force together:
  * - Sprites require the standard-material pipeline, the full foliage kit,
  *   and an unconstrained memory ceiling: the lean arm (low tier, weak-iGPU
- *   medium) and every phone-class memory profile keep the classic fogged
- *   renderer byte-for-byte and never allocate the atlas.
- * - The vista requires sprites: a fog-free horizon with no far foliage
- *   would read as a bare-ground world, so any profile that sheds the atlas
- *   keeps its fog wall too.
+ *   medium) and every phone-class memory profile never allocate the atlas.
+ * - The far LAND does not require sprites any more. It did while the vista was
+ *   fog free (a clear horizon of bare ground read as an empty world); under
+ *   the layered haze the far land only ever shows past the haze knee
+ *   (height_haze_core.ts), as silhouettes, so a profile without sprites draws
+ *   it bare on the shipped rung's grid (LEAN_FAR_LAND). The owner plays the Low preset,
+ *   and the draw distance has to be the same picture there.
+ * - A phone-class memory profile, and the 'low' rung itself, keep the classic
+ *   fog wall: no far mesh, no sprites.
  */
 export function farFieldPolicy(
   tier: 'low' | 'medium' | 'high' | 'ultra' | 'insane',
@@ -260,13 +269,21 @@ export function farFieldPolicy(
 ): FarFieldPolicy {
   const sprites = caps.standardMaterials && !caps.leanFoliage && !caps.constrainedMemory;
   if (!sprites) {
-    return {
-      sprites: false,
-      vista: { enabled: false, spacing: 0, envelopeFar: 0, cameraFar: CLASSIC_CAMERA_FAR },
-    };
+    const vista = farVistaPlan(tier, caps.constrainedMemory);
+    return { sprites: false, vista: vista.enabled ? LEAN_FAR_LAND : vista };
   }
   return { sprites: true, vista: farVistaPlan(tier, caps.constrainedMemory) };
 }
+
+/** The far land a profile without sprites draws, whatever rung it asks for:
+ *  the shipped rung's envelope and 24 yard grid. It is only ever seen past the
+ *  haze knee, where a coarser crest cannot be told from a finer one. */
+export const LEAN_FAR_LAND: FarVistaPlan = {
+  enabled: true,
+  spacing: 24,
+  envelopeFar: 2200,
+  cameraFar: 2600,
+};
 
 export interface FarTile {
   x0: number;
@@ -803,7 +820,8 @@ export function farGroundColor(
   if (rim > 0) {
     const alt = softRamp(h, 12, 42, cellRise);
     lerp3(out, TONE.hazyPeak, rim * (FAR_RIM_TINT_BASE + alt * FAR_RIM_TINT_ALT));
-    grassW *= 1 - rim * 0.85;
+    // the near chunks turn to rock out there only where the ground rises
+    grassW *= 1 - rim * alt * 0.85;
   }
 
   // The map's PAINT layer: the same authored ground the near chunks draw

@@ -7,6 +7,7 @@ import {
 } from '../game/graphics_rebuild_core';
 import { safeStartupGraphicsPreset } from '../game/startup_graphics_safety';
 import { EFFECTS_QUALITY_LOW_CUTOFF } from '../game/ui_effects_profile';
+import { movedViewDistance } from '../game/view_defaults_core';
 import { attachBiomeHaze } from './biome_haze_field';
 import { FAR_ANIM_RANGE_SCALE_MAX } from './crowd_lod';
 import type { SceneryDetailBands } from './scenery_detail_core';
@@ -16,6 +17,10 @@ import type { SceneryDetailBands } from './scenery_detail_core';
 // gives characters/preview.ts, characters/portrait.ts and armory_preview.ts
 // the guard, transitively: they reach it via gfx.ts, never call it directly.
 import './final_color_nan_guard';
+// The height haze (height_haze_core.ts): the same kind of module-scope chunk
+// patch, here on the fog VERTEX chunks, inert until the renderer raises its
+// strength on the layered arm outdoors.
+import './height_haze';
 // The palette lab's rim-light arm: a module-scope chunk patch like the two
 // above, inert unless the dev-only `?palette=on` flag is set.
 import './palette_lab/lab_lighting';
@@ -28,6 +33,7 @@ import { celNeedsGradePass } from './cel_shading_core';
 import { gfxAaPolicy } from './gfx_aa_policy_core';
 import { applyGfxOverridesFromSearch } from './gfx_override_core';
 import { GRASS_CARDS_FULL, GRASS_CARDS_LEAN, GRASS_CARDS_MID } from './grass_tuft_cards_core';
+import type { MeadowDetail } from './meadow_tuning';
 import {
   installPbrPointLightShaderPruning,
   patchPbrRimGlowFragmentShader,
@@ -261,6 +267,15 @@ export interface GfxSettings {
   readonly surfaceDetailClampK: number;
   /** blade-grass carpet radius in world units; 0 disables the carpet */
   readonly bladeCarpetRadius: number;
+  /**
+   * How rich a meadow tuft is and how far the mid band of blades runs: 2 is
+   * the full meadow (every fine blade, the 120 yard band), 1 the lighter one
+   * the High level runs (half the fine blades, a 96 yard band). The tuft
+   * shapes are blade_grass.ts CARPET_TUFTS and BAND_TUFTS, the radius
+   * meadow_tuning.ts meadowBandRadius. It only matters where
+   * `bladeCarpetRadius` is above 0: without the carpet there is no band either.
+   */
+  readonly meadowDetail: MeadowDetail;
   /** cliff-scree rubble scatter (visual dressing; the sim dome is tier-free) */
   readonly cliffScree: boolean;
   /** painted ground clutter (Studio Paint Clutter stamps): High and up */
@@ -1283,7 +1298,10 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     standardMaterials: !iosMemoryProfile && gfxTierAtLeast(tier, 'medium'),
     sceneryDetail: true,
     sceneryGeometryLodDistance: gfxTierAtLeast(tier, 'medium') ? 0 : 180,
-    coconutCellSize: gfxTierAtLeast(tier, 'medium') ? 0 : 128,
+    // Cells on every tier: with fog as the view distance a whole-zone batch
+    // is mostly out of sight, and a cell is what lets the frustum and the
+    // shadow box drop the rest.
+    coconutCellSize: 128,
     lowReadabilityLighting: !gfxTierAtLeast(tier, 'medium'),
     // Round-10 detail-knob defaults (see the interface comment): High takes the
     // existing Advanced-Medium profile to bound its steady cost (basic worn
@@ -1303,6 +1321,10 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
         : tier === 'high'
           ? 24
           : 0,
+    // The full meadow is what Ultra and Insane buy. High, the first level
+    // with blades at all, takes the lighter one: grass is the largest share
+    // of its triangles.
+    meadowDetail: gfxTierAtLeast(tier, 'ultra') ? 2 : 1,
     cliffScree: !iosMemoryProfile && gfxTierAtLeast(tier, 'ultra'),
     // Painted clutter (Studio Paint Clutter stamps). Originally High-and-up
     // (SPACEY: "only renders when the graphics are set high enough, even if
@@ -1448,7 +1470,22 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     // keep the straight-to-frozen far LOD.
     farCharacterAnimScale:
       tier === 'low' || constrainedMemory || iosMemoryProfile ? 1 : FAR_ANIM_RANGE_SCALE_MAX,
-    vistaTier: tier,
+    // The far-layer rung (zone_air_core.ts, the layered haze). ONE rung for every
+    // preset: detail runs to the zone's own range and the far land stands past
+    // it as hazed silhouettes (height_haze_core.ts, "THE HAZE KNEE").
+    // How it got here, in the maintainer's words. 2026-11-24, after playing the
+    // rungs of the first layered haze: "the low setting of the draw distance is
+    // what we want ... low draw distance should just be the option" (far trees
+    // and buildings showed through a haze that was not half solid where they
+    // ended). Then, the same day, on that fog wall: "the trees pop out of
+    // nowhere", "need to not see floating trees in the distance", "go back to
+    // our references ... match that draw distance", "fade out in the background
+    // type shit, show silhouettes and that". So the wall's own job is kept (the
+    // haze is most of the way to solid where detail ends) and the far land is
+    // back behind it. The View Distance dial stays gone (ui/options_view.ts);
+    // which profiles can afford the far land at all is farFieldPolicy's call
+    // (far_terrain_core.ts), not this field's.
+    vistaTier: 'medium',
     waterTier: tier,
   };
   if (hints?.graphicsPreset === PRESET_ADVANCED) {
@@ -1469,6 +1506,9 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     // overhaul layers); Medium buys a reduced blade carpet; High the full
     // carpet plus cliff scree and canopy clump detail;
     // Insane extends the carpet ring past the tier ladder's 34u.
+    // The meadow detail follows the carpet it rides: the lighter meadow with
+    // the reduced carpet (the High preset's own pairing), the full one from
+    // the full carpet up. Every level writes it, so no mix inherits the base.
     const foliageLevel = levelOf(hints.foliageDensity ?? 1);
     if (foliageLevel === 0)
       settings = {
@@ -1477,6 +1517,7 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
         grassStep: 3.8,
         farGrassDensityFloor: 0.5,
         bladeCarpetRadius: 0,
+        meadowDetail: 1,
         cliffScree: false,
         canopyDetail: false,
         canopyDetailTaps: CANOPY_TAPS_OFF,
@@ -1487,6 +1528,7 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
         ...settings,
         farGrassDensityFloor: 0.62,
         bladeCarpetRadius: 24,
+        meadowDetail: 1,
         cliffScree: false,
         canopyDetail: false,
         canopyDetailTaps: CANOPY_TAPS_OFF,
@@ -1496,6 +1538,7 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
       settings = {
         ...settings,
         bladeCarpetRadius: 34,
+        meadowDetail: 2,
         cliffScree: true,
         canopyDetail: true,
         canopyDetailTaps: CANOPY_TAPS_AO_ONLY,
@@ -1506,6 +1549,7 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
         ...settings,
         farGrassDensityFloor: 0.85,
         bladeCarpetRadius: 40,
+        meadowDetail: 2,
         cliffScree: true,
         canopyDetail: true,
         canopyDetailTaps: CANOPY_TAPS_FULL,
@@ -1612,18 +1656,9 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     // capability laws on top). Level 0/1/2/3 climbs low / medium / high, then
     // the top rung each ladder actually distinguishes: the vista's insane 8yd
     // grid (high and ultra share one plan), the water field's ultra 128 cells.
-    const vistaLevel = levelOf(hints.viewDistance ?? 1);
-    settings = {
-      ...settings,
-      vistaTier:
-        vistaLevel === 0
-          ? 'low'
-          : vistaLevel === 1
-            ? 'medium'
-            : vistaLevel === 2
-              ? 'high'
-              : 'insane',
-    };
+    // View Distance is no longer a dial: every mix runs the one layered rung
+    // (see the preset's vistaTier above). A stored viewDistance is read by nothing.
+    settings = { ...settings, vistaTier: 'medium' };
     const waterLevel = levelOf(hints.waterQuality ?? 1);
     settings = {
       ...settings,
@@ -1695,6 +1730,24 @@ function storedNumericSetting(key: string): number | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** The stored View Distance dial, read through the one-time move
+ *  (view_defaults_core.ts): until the store is marked moved it reads as the
+ *  current default, so a returning Advanced player gets the zone air on the
+ *  first frame instead of the old far vista. */
+function storedViewDistance(): number | undefined {
+  let applied = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem('woc_settings') ?? 'null') as Record<
+      string,
+      unknown
+    > | null;
+    applied = raw?.layeredHazeDefaultApplied === true;
+  } catch {
+    // no store, or an unreadable one: nothing has been moved yet
+  }
+  return movedViewDistance(storedNumericSetting('viewDistance'), applied);
 }
 
 // The session's GPU renderer string never changes, so probe it at most once and
@@ -1817,7 +1870,7 @@ function runtimeHints(): GfxRuntimeHints {
     antiAliasing: storedNumericSetting('antiAliasing'),
     bloomQuality: storedNumericSetting('bloomQuality'),
     ambientOcclusion: storedNumericSetting('ambientOcclusion'),
-    viewDistance: storedNumericSetting('viewDistance'),
+    viewDistance: storedViewDistance(),
     waterQuality: storedNumericSetting('waterQuality'),
     characterDetail: storedNumericSetting('characterDetail'),
     dynamicLights: storedNumericSetting('dynamicLights'),

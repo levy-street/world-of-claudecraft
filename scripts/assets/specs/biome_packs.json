@@ -4,21 +4,6 @@
   },
   "items": [
     {
-      "src": "tmp/asset_src/poly_pirate/palm_tree_1.glb",
-      "out": "models/biome/beach_palm_1.glb",
-      "maxTex": 256
-    },
-    {
-      "src": "tmp/asset_src/poly_pirate/palm_tree_2.glb",
-      "out": "models/biome/beach_palm_2.glb",
-      "maxTex": 256
-    },
-    {
-      "src": "tmp/asset_src/poly_pirate/palm_tree_3.glb",
-      "out": "models/biome/beach_palm_3.glb",
-      "maxTex": 256
-    },
-    {
       "src": "tmp/asset_src/poly_pirate/dock.glb",
       "out": "models/biome/beach_dock.glb",
       "maxTex": 256

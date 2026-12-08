@@ -679,6 +679,7 @@ interface AttributionTargetFixture {
 // CPU-hygiene renderer leaf and the druid Cat Form renderer leaf compose in
 // one tree. No capture was retaken.
 const PINNED_POLISH_COMPOSITE_FINGERPRINT =
+  // Re-minted for the painted town buildings and stood-down square dressing (eastbrook_layout.ts records, eastbrook_town.ts dressing gate). No capture was retaken.
   // Re-minted for Gourdlight Eve (feature/halloween-event): the seasonal decor's renderer wiring moved the renderer leaf, and again for its candle-light registry, for its field boss's effects layer, for its phase 3 rain and broom, and for the polish pass's scarecrow audio sink. No capture was retaken.
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
   // down under promotedScenery.authoredTownDressing. No capture was retaken.
@@ -740,7 +741,10 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'ffd2da58022d92efb024cd844eb81a07df56bb5756dc63c0e9ac90ca1cab83f5';
+  // Re-minted for the per-zone sun: renderer.ts asks zone_sun.ts for the sun and moon of the zone it stands in. No capture was retaken.
+  // Re-minted for the graphics upgrade rebased onto main: renderer.ts, the town, and the
+  // mailbox and noticeboard with their backs sealed. No capture was retaken.
+  '2042dc9090b47bf6894a80eb795678e12762760b218aa12eff9f33b0c6339c6f';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

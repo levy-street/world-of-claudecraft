@@ -15,7 +15,7 @@ import {
 import { loadGltf } from './assets/loader';
 import { registerDeferredPreload } from './assets/preload';
 import { buildFarshoreShipwreck } from './farshore_shipwreck';
-import { bakedPalmVariant } from './jungle_features';
+import { bakedPalmVariant, palmDip } from './jungle_features';
 import { activeWorldPromoted } from './promoted_scenery_gate';
 
 export interface FarshoreFeaturesView {
@@ -83,7 +83,7 @@ export function buildFarshoreFeatures(seed: number): FarshoreFeaturesView {
       const mesh = new THREE.InstancedMesh(part.geometry, part.material, list.length);
       list.forEach((sp, i) => {
         q.setFromAxisAngle(up, sp.rot);
-        v.set(sp.x, sp.y, sp.z);
+        v.set(sp.x, sp.y - palmDip(sp, seed), sp.z);
         sc.set(sp.scale, sp.scale, sp.scale);
         mesh.setMatrixAt(i, m.compose(v, q, sc));
       });

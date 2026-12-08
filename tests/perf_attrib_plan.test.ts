@@ -30,6 +30,7 @@ const EXPECTED_LOW_OVERRIDES = {
   normalAnisotropy: 'normalAnisotropy:1',
   terrainRelief: 'terrainRelief:0',
   bladeCarpetRadius: 'bladeCarpetRadius:0',
+  meadowDetail: 'meadowDetail:1',
   cliffScree: 'cliffScree:0',
   cityClutter: 'cityClutter:0',
   cityClutterRadius: 'cityClutterRadius:30',

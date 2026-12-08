@@ -26,6 +26,7 @@ import {
 } from '../scripts/assets/woc_character/woc_lod_extension.mjs';
 import { WOC_SPLIT_DIR } from '../src/render/characters/woc_armor_core';
 import { gridPrimitive, hang, waves } from './helpers/woc_lod_fixtures';
+import { wocFileKind } from './helpers/woc_shipped_files';
 
 beforeAll(async () => {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
@@ -265,7 +266,8 @@ describe('WOC_lod in the shipped WOC character files', () => {
   const midBound = LOD_LEVELS[0].limit * 1.2 + 1e-6;
 
   it('covers every base, armor and head file', () => {
-    expect(files.filter((f) => f.startsWith('base_'))).toHaveLength(2);
+    // each fit's shared base and every race's own body for it (woc_race_core.ts)
+    expect(files.filter((f) => f.startsWith('base_'))).toHaveLength(2 + 4 * 2);
     expect(files.filter((f) => f.startsWith('armor/'))).toHaveLength(54);
     expect(files.filter((f) => f.startsWith('head_type_')).length).toBeGreaterThanOrEqual(26);
   });
@@ -273,6 +275,29 @@ describe('WOC_lod in the shipped WOC character files', () => {
   it.each(files)('%s carries the contract', (file) => {
     const json = glbJson(new Uint8Array(readFileSync(path.join(dir, file))));
     expect(json.extensionsRequired ?? []).not.toContain(WOC_LOD);
+    // A race's own body or head (scripts/assets/woc_character/build_woc_races.mjs) is ONE
+    // surface drawn with two materials, simplified whole so the two cannot part at the cut:
+    // its primitives carry the same levels, and a level's saving is the surface's.
+    const oneSurface = wocFileKind(`${WOC_SPLIT_DIR}/${file}`).kind.startsWith('race');
+    if (oneSurface) {
+      const prims = (json.meshes ?? []).flatMap((mesh) => mesh.primitives);
+      expect(prims.length, file).toBeGreaterThan(1);
+      const levelCounts = prims.map((prim) => prim.extensions?.[WOC_LOD]?.levels.length ?? 0);
+      expect(new Set(levelCounts).size, `${file}: every primitive carries every level`).toBe(1);
+      const base = prims.reduce((sum, prim) => sum + json.accessors[prim.indices ?? -1].count, 0);
+      for (let level = 0; level < levelCounts[0]; level++) {
+        const drawn = prims.reduce(
+          (sum, prim) =>
+            sum + json.accessors[prim.extensions?.[WOC_LOD]?.levels[level].indices ?? -1].count,
+          0,
+        );
+        expect(drawn, `${file}: level ${level} of the surface`).toBeLessThanOrEqual(0.9 * base);
+        const recorded = prims.map(
+          (prim) => prim.extensions?.[WOC_LOD]?.levels[level].maxDeviation,
+        );
+        expect(new Set(recorded).size, `${file}: one deviation for the surface`).toBe(1);
+      }
+    }
     let levels = 0;
     for (const mesh of json.meshes ?? []) {
       for (const prim of mesh.primitives) {
@@ -290,8 +315,9 @@ describe('WOC_lod in the shipped WOC character files', () => {
               : Accessor.ComponentType.UNSIGNED_SHORT,
           );
           expect(accessor.count % 3, file).toBe(0);
-          // a kept level saves at least a tenth of its primitive's triangles
-          expect(accessor.count / 3, file).toBeLessThanOrEqual(0.9 * triangles);
+          // a kept level saves at least a tenth of its primitive's triangles (a race's own
+          // body or head is one surface cut by material: measured whole, below)
+          if (!oneSurface) expect(accessor.count / 3, file).toBeLessThanOrEqual(0.9 * triangles);
           const view = json.bufferViews[accessor.bufferView ?? -1];
           expect(view.target, file).toBe(34963);
           expect(view.extensions?.EXT_meshopt_compression?.mode, file).toBe('TRIANGLES');

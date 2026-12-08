@@ -28,7 +28,9 @@ import {
   slotCovered,
 } from './modular';
 import { effectiveHelmHidden } from './seasonal_head_core';
+import { wocHeadWearsHelm } from './woc_head_catalog';
 import { classBodyComposes } from './woc_parts_core';
+import { wocHeadTypeOfLook } from './woc_race_core';
 
 /** The roster-row fields a look is composed from. Structural on purpose: the
  *  char-select `CharacterSummary` satisfies it without this render module
@@ -185,8 +187,12 @@ export function helmSlotAvailableForEntity(
   if (!e || isMechWearer(e)) return false;
   // A WOC body wears its helm from the equipped helmet item, so the eye is
   // offered exactly while one is worn (woc_parts_core.ts empties the head slot
-  // on helmHidden).
+  // on helmHidden)...
   if (e.kind === 'player' && !classBodyComposes(e.templateId as PlayerClass)) {
+    // ...and its head can wear one at all (woc_head_catalog.ts wocHeadWearsHelm: every
+    // head does today, a race's helm moved onto its face by the face fit).
+    const fit = e.modularAppearance?.gender === 'female' ? 'female' : 'male';
+    if (!wocHeadWearsHelm(wocHeadTypeOfLook(fit, e.modularAppearance))) return false;
     return !!e.equippedItems?.helmet;
   }
   return helmSlotAvailableForLook(

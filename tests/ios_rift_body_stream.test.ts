@@ -26,6 +26,7 @@ import {
 import {
   characterStreamPlan,
   dungeonCharacterBodyUrls,
+  iosOnSightBodyUrls,
   isStreamedBodyUrl,
   type RiftBodyDemand,
   type RiftBodyLaneHost,
@@ -266,6 +267,7 @@ describe('the two lanes follow what each kind of content spawns', () => {
 describe('the stream plan per profile', () => {
   it('keeps overworld bodies gated on non-iOS while deferring dungeon, Rift, Hoard, and skin assets', () => {
     expect(other.postEntry).toEqual([]);
+    expect(other.onSight).toEqual([]);
     expect(other.onDemand).toEqual(ios.onDemand);
     expect(other.rift).toEqual(ios.rift);
     expect(other.hoard).toEqual(ios.hoard);
@@ -275,7 +277,7 @@ describe('the stream plan per profile', () => {
 
   it('assigns every iOS body exactly once to a stream or demand lane', () => {
     expect(ios.streamed).toEqual(preload.filter((url) => skins.has(url) || isStreamedBodyUrl(url)));
-    const all = [...ios.postEntry, ...ios.rift, ...ios.hoard, ...ios.onDemand];
+    const all = [...ios.postEntry, ...ios.rift, ...ios.hoard, ...ios.onDemand, ...ios.onSight];
     expect(all.sort()).toEqual([...bodies].sort());
     expect(new Set(all).size).toBe(all.length);
   });
@@ -300,6 +302,43 @@ describe('the stream plan per profile', () => {
     // Keep them ready in core until their owners supply a preload destination.
     expect(ios.postEntry.some((url) => url.endsWith('/ignivar_ashcaller.glb'))).toBe(true);
     expect(ios.postEntry.some((url) => url.endsWith('/cinder_artificer.glb'))).toBe(true);
+  });
+
+  it('fetches the main-map mob pass bodies on first sight on iOS, and preloads them elsewhere', () => {
+    // The mob pass (2026-11-27) gave 56 overworld mobs bodies of their own, which in the
+    // post-entry stream took the iOS creature stream from 40.3 to 53.4 MB on disk, past the
+    // budget below. The iOS memory profile fetches 54 of them the first time a view needs
+    // one instead (about a quarter of a megabyte apiece, and a creature first shows at the
+    // edge of its view range; the build miss asks the loader ahead of the bulk stream).
+    // The other two stay in the stream: a family fallback draws the mudfin and the troll,
+    // and a Rift template the troll too. Every other profile still preloads them at boot.
+    const onSight = iosOnSightBodyUrls();
+    expect(onSight.size).toBe(54);
+    expect(new Set(ios.onSight)).toEqual(onSight);
+    const iosPostEntry = new Set(ios.postEntry);
+    const riftDrawn = new Set([...rift].flatMap((id) => defUrls(VISUALS[mobKey(id)])));
+    const otherStreamed = new Set(other.streamed);
+    const overworld = new Set(nonRiftTemplates.flatMap((id) => defUrls(VISUALS[mobKey(id)])));
+    const entryRoutes = new Set<string>();
+    for (const key of fallbackVisualKeys())
+      for (const url of defUrls(VISUALS[key])) entryRoutes.add(url);
+    for (const id of Object.keys(NPCS)) {
+      const key = visualKeyFor({ kind: 'npc', templateId: id } as Entity);
+      for (const url of defUrls(VISUALS[key])) entryRoutes.add(url);
+    }
+    for (const cls of ALL_CLASSES) {
+      const key = visualKeyFor({ kind: 'player', templateId: cls } as Entity);
+      for (const url of defUrls(VISUALS[key])) entryRoutes.add(url);
+    }
+    for (const url of onSight) {
+      expect(isStreamedBodyUrl(url), url).toBe(true);
+      expect(overworld.has(url), `${url} is drawn by no overworld mob`).toBe(true);
+      expect(entryRoutes.has(url), `${url} is drawn by an NPC, fallback or player`).toBe(false);
+      expect(riftDrawn.has(url), `${url} is drawn by a Rift or Buried Hoard template`).toBe(false);
+      expect(iosPostEntry.has(url), `${url} rides the iOS entry stream`).toBe(false);
+      expect(ios.onDemand, `${url} waits for a dungeon`).not.toContain(url);
+      expect(otherStreamed.has(url), `${url} left the boot preload off iOS`).toBe(false);
+    }
   });
 
   it('keeps the iOS post-entry creature stream under its on-disk budget', () => {

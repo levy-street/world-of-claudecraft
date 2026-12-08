@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_cindraleth.glb",
+      "out": "models/creatures/woc_cindraleth.glb",
+      "type": "character",
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Cast", "Hit", "Death"],
+      "maxTex": 512
+    }
+  ]
+}

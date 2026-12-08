@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_drowned_warlord.glb",
+      "out": "models/creatures/woc_drowned_warlord.glb",
+      "type": "character",
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
+      "maxTex": 512
+    }
+  ]
+}

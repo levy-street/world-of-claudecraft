@@ -19,6 +19,16 @@ const rig = vi.hoisted(() => ({
   encodes: [] as Array<{ tag: string; cb: (blob: Blob | null) => void }>,
   /** Every default-kit dressing a capture asked of its visual: [visual key, helm hidden]. */
   dressings: [] as Array<[string, boolean]>,
+  /** The race each built body was built as (its build options' wocRace), in build order. */
+  races: [] as Array<string | undefined>,
+}));
+// A race's own body file: resident unless a case HOLDS that race, every check recorded as
+// [visual key, whether it may fetch, race], and the listeners a case fires when a held body
+// lands.
+const bodies = vi.hoisted(() => ({
+  held: new Set<string>(),
+  asked: [] as Array<[string, boolean, string | undefined]>,
+  ready: new Set<() => void>(),
 }));
 
 /** What jsdom's FileReader makes of the fake toBlob payload below. */
@@ -64,9 +74,16 @@ vi.mock('../src/render/assets/preload', () => ({
 }));
 vi.mock('../src/render/characters/assets', () => ({
   ensureSkinTexture: () => null,
-  // every body resident: the streamed-WOC wait (trackWocFilesPending) never holds a capture here
-  visualAssetsResident: () => true,
-  onCharacterAssetReady: () => () => undefined,
+  // every body resident, so the streamed-WOC wait (trackWocFilesPending) holds a capture only
+  // for a race whose own body a case holds back
+  visualAssetsResident: (key: string, fetch = true, race?: string) => {
+    bodies.asked.push([key, fetch, race]);
+    return !(race !== undefined && bodies.held.has(race));
+  },
+  onCharacterAssetReady: (listener: () => void) => {
+    bodies.ready.add(listener);
+    return () => bodies.ready.delete(listener);
+  },
 }));
 vi.mock('../src/render/characters/woc_armor_dressing', () => ({ wocPortraitKit: () => [] }));
 // the split head files: every one resident unless a case HOLDS it, each fetch kicked for a
@@ -123,9 +140,11 @@ vi.mock('../src/render/characters/visual', async () => {
         _offhand?: unknown,
         _form?: unknown,
         look?: { app?: { sig?: string } },
+        opts?: { wocRace?: string },
       ) {
         this.visualKey = visualKey;
         rig.builds.push(visualKey);
+        rig.races.push(opts?.wocRace);
         this.root.userData.tag = look
           ? `${visualKey}:mod:${look.app?.sig}`
           : `${visualKey}:${skin}`;
@@ -202,6 +221,8 @@ describe('live portrait capture', () => {
     rig.builds.length = 0;
     rig.renders = 0;
     rig.dressings.length = 0;
+    rig.races.length = 0;
+    bodies.asked.length = 0;
   });
 
   it('answers null on a miss and kicks ONE async capture for a crowd of the same class', async () => {
@@ -557,6 +578,61 @@ describe('live portrait capture', () => {
     // both chips hydrate by their own (body, skin), so both are told to re-ask
     expect(updated).toHaveBeenCalledWith('player_warrior', 15);
     expect(updated).toHaveBeenCalledWith('player_warrior', 16);
+  });
+
+  // A WOC body is built as ONE race (its own body file and its own head type), so a
+  // portrait builds the race its look names and waits for that race's own body.
+  const GOBLIN = { ...DEFAULT_APPEARANCE, race: 'goblin', headHair: 'long' };
+
+  it("builds a portrait as its look's race, a human for no look", async () => {
+    expect(visualPortraitDataUrl('player_warrior', 21, 'headshot', GOBLIN)).toBeNull();
+    await settleCapture('player_warrior:21:head:long');
+    expect(visualPortraitDataUrl('player_warrior', 22, 'headshot', LONG_HAIR)).toBeNull();
+    await settleCapture('player_warrior:22:head:long');
+    expect(visualPortraitDataUrl('player_warrior', 23)).toBeNull();
+    await settleCapture('player_warrior:23');
+    await vi.waitFor(() => expect(cachedPortraitDataUrl('player_warrior', 23)).toBe(ASYNC_URL));
+    expect(rig.races).toEqual(['goblin', 'human', 'human']);
+    // a body with no WOC character has no race to build
+    expect(visualPortraitDataUrl('player_mech', 21)).toBeNull();
+    await settleCapture('player_mech:21');
+    await vi.waitFor(() => expect(cachedPortraitDataUrl('player_mech', 21)).toBe(ASYNC_URL));
+    expect(rig.races).toEqual(['goblin', 'human', 'human', undefined]);
+    // ...and a race is never the default face: its portrait is its own entry
+    expect(visualPortraitKey('player_warrior', 0, 'headshot', GOBLIN)).not.toBe(
+      visualPortraitKey('player_warrior', 0, 'headshot', LONG_HAIR),
+    );
+    expect(
+      visualPortraitKey('player_warrior', 0, 'headshot', {
+        ...DEFAULT_APPEARANCE,
+        race: 'goblin',
+      }),
+    ).not.toBe('player_warrior:0:headshot');
+  });
+
+  it("asks for the race's own body and captures only once it has landed", async () => {
+    bodies.held.add('goblin');
+    const updated = vi.fn();
+    onPortraitUpdate(updated);
+    expect(visualPortraitDataUrl('player_warrior', 24, 'headshot', GOBLIN)).toBeNull();
+    await flush();
+    // nothing is built on a stand-in body, and the goblin's own was asked for as a demand
+    expect(rig.builds).toEqual([]);
+    expect(bodies.asked).toContainEqual(['player_warrior', true, 'goblin']);
+    // another race on the same class body is not held by it
+    expect(visualPortraitDataUrl('player_warrior', 25, 'headshot', LONG_HAIR)).toBeNull();
+    await settleCapture('player_warrior:25:head:long');
+    expect(rig.races).toEqual(['human']);
+    // the body lands: the consumers are told to re-ask, and the re-ask captures the goblin
+    bodies.held.delete('goblin');
+    for (const listener of bodies.ready) listener();
+    expect(updated).toHaveBeenCalledWith('player_warrior', 24);
+    expect(visualPortraitDataUrl('player_warrior', 24, 'headshot', GOBLIN)).toBeNull();
+    await settleCapture('player_warrior:24:head:long');
+    await vi.waitFor(() =>
+      expect(visualPortraitDataUrl('player_warrior', 24, 'headshot', GOBLIN)).toBe(ASYNC_URL),
+    );
+    expect(rig.races).toEqual(['human', 'goblin']);
   });
 
   it('never dresses a capture through the visual dressing API, which streams armor', async () => {

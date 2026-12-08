@@ -32,8 +32,19 @@
 // the triangle-submission lever. The shadow depth pass is untouched too: Three
 // renders shadows with its own depth material, so shadow reach is bounded at
 // bucket level (the shadow registers in foliage.ts), not per instance.
+//
+// THE END OF A WINDOW CAN DISSOLVE (distance_fade_core.ts, THE DRAW DISTANCE
+// FADES IN). A material built with `dissolve` carries the instance's own fade
+// to the fragment stage and drops fragments on the shared screen door over the
+// last uCollapseDissolve yards of its window, so on Low a real tree comes in
+// over its stand-in instead of replacing it in one frame. The fade is the
+// INSTANCE's, measured at its foot like the window itself, so a whole tree
+// comes in together. Zero yards (the seed, and every frame nobody stands a
+// stand-in behind the model) is the hard edge above.
 
+import { DISTANCE_FADE_ANCHOR, distanceDitherGlsl } from './distance_fade_core';
 import { IMPOSTOR_JITTER_GLSL } from './foliage_impostor_core';
+import { offRealGroundGlsl, realGroundUniform } from './real_ground_core';
 
 /**
  * Which window a material's instances collapse against:
@@ -51,8 +62,11 @@ interface UniformValue {
 }
 
 interface CollapsibleShader {
-  uniforms: Record<string, UniformValue>;
+  // the windows are floats; the real-ground rectangle is a shared vec4 buffer
+  uniforms: Record<string, UniformValue | { value: Float32Array }>;
   vertexShader: string;
+  /** read only by a dissolving material; a fake without one stays a hard edge */
+  fragmentShader?: string;
 }
 
 /**
@@ -77,6 +91,19 @@ const uBuildingMax: UniformValue = { value: FAR_SEED };
 const uFogCull: UniformValue = { value: FAR_SEED };
 const uFade: UniformValue = { value: 0 };
 const uSpriteFar: UniformValue = { value: FAR_SEED };
+const uDissolve: UniformValue = { value: 0 };
+
+/** Per frame: how many yards of the end of each window dissolve (0 = none).
+ *  Owned by whoever stands something behind the real models (the Low scenery
+ *  bands, scenery_bands/session.ts). */
+export function setCollapseDissolve(yards: number): void {
+  uDissolve.value = yards > 0 ? yards : 0;
+}
+
+/** The dissolve as it stands, for a probe or a test. */
+export function collapseDissolveNow(): number {
+  return uDissolve.value;
+}
 
 export interface CollapseWindowValues {
   treeMax: number;
@@ -122,7 +149,11 @@ export function collapseWindowUniforms(): {
 const COLLAPSE_PARS = `
 uniform float uCollapseMin;
 uniform float uCollapseMax;
-uniform float uCollapseFade;`;
+uniform float uCollapseFade;
+uniform vec4 uCollapseGround;`;
+const DISSOLVE_PARS = `
+uniform float uCollapseDissolve;
+varying float vCollapseDissolve;`;
 
 // Injected at the first stable vertex-main anchor. The decision depends only
 // on the instance translation and camera uniform, so rejected instances can
@@ -139,12 +170,29 @@ const COLLAPSE_VERTEX = `
   float collapseJitter = ${IMPOSTOR_JITTER_GLSL};
   float collapseEnd = uCollapseMax - uCollapseFade * collapseJitter;
   float collapseKeep = step(uCollapseMin, collapseDist) * (1.0 - step(collapseEnd, collapseDist));
+  // No real ground can stand under this instance (real_ground_core.ts): its
+  // sprite draws it instead, settled onto the far ground.
+  if (${offRealGroundGlsl('collapseOrigin', 'uCollapseGround')}) collapseKeep = 0.0;
   if (collapseKeep == 0.0) {
     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
     return;
   }
+/*dissolve-instanced*/
 #endif
 #include <uv_vertex>`;
+// The dissolving variant: the same decision, then how much of the instance is
+// drawn. smoothstep with equal edges is undefined, hence the guard.
+const DISSOLVE_VERTEX = COLLAPSE_VERTEX.replace(
+  '/*dissolve-instanced*/\n#endif',
+  `  vCollapseDissolve = uCollapseDissolve > 0.0
+    ? 1.0 - smoothstep(collapseEnd - uCollapseDissolve, collapseEnd, collapseDist)
+    : 1.0;
+#else
+  vCollapseDissolve = 1.0;
+#endif`,
+);
+const HARD_VERTEX = COLLAPSE_VERTEX.replace('/*dissolve-instanced*/\n', '');
+const DISSOLVE_FRAGMENT = `${DISTANCE_FADE_ANCHOR}${distanceDitherGlsl('vCollapseDissolve')}`;
 
 const ROLE_MAX: Record<CollapseRole, UniformValue> = {
   tree: uTreeMax,
@@ -164,7 +212,11 @@ const ROLE_MAX: Record<CollapseRole, UniformValue> = {
  * shares one injected source (only uniform BINDINGS differ), so the roles keep
  * sharing programs exactly as the single-window version did.
  */
-export function applyInstanceCollapse(mat: CollapsibleMaterial, role: CollapseRole): void {
+export function applyInstanceCollapse(
+  mat: CollapsibleMaterial,
+  role: CollapseRole,
+  dissolve = false,
+): void {
   const max = ROLE_MAX[role];
   const fade = role === 'plain' ? ZERO : uFade;
   const prev = mat.onBeforeCompile;
@@ -174,9 +226,22 @@ export function applyInstanceCollapse(mat: CollapsibleMaterial, role: CollapseRo
     shader.uniforms.uCollapseMin = ZERO;
     shader.uniforms.uCollapseMax = max;
     shader.uniforms.uCollapseFade = fade;
+    shader.uniforms.uCollapseGround = realGroundUniform;
+    // The fade needs both stages: a shader with no fragment anchor to drop
+    // fragments at keeps the hard edge whole.
+    const fades = dissolve && !!shader.fragmentShader?.includes(DISTANCE_FADE_ANCHOR);
+    if (fades) shader.uniforms.uCollapseDissolve = uDissolve;
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>${COLLAPSE_PARS}`)
-      .replace('#include <uv_vertex>', COLLAPSE_VERTEX);
+      .replace(
+        '#include <common>',
+        `#include <common>${COLLAPSE_PARS}${fades ? DISSOLVE_PARS : ''}`,
+      )
+      .replace('#include <uv_vertex>', fades ? DISSOLVE_VERTEX : HARD_VERTEX);
+    if (fades)
+      shader.fragmentShader = `varying float vCollapseDissolve;\n${shader.fragmentShader}`.replace(
+        DISTANCE_FADE_ANCHOR,
+        DISSOLVE_FRAGMENT,
+      );
   };
-  mat.customProgramCacheKey = () => `foliage-collapse|${prevSrc}`;
+  mat.customProgramCacheKey = () => `foliage-collapse${dissolve ? '-dissolve-v1' : ''}|${prevSrc}`;
 }

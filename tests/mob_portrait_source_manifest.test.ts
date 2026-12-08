@@ -151,15 +151,19 @@ describe('mob portrait source manifest', () => {
       manifest.portraits.map((portrait) => [portrait.id, portrait]),
     );
 
-    expect(portraits.bogtoad.visualKey).toBe('mob_murloc');
-    expect(portraits.bogtoad.renderSpec.model.url).toBe('models/creatures/frog.glb');
+    // the bogtoad drew the fishfolk murloc until the main-map mob pass (2026-11-27)
+    // gave it a toad of its own
+    expect(portraits.bogtoad.visualKey).toBe('mob_woc_bogtoad');
+    expect(portraits.bogtoad.renderSpec.model.url).toBe('models/creatures/woc_bogtoad.glb');
 
-    expect(portraits.cindraleth_maw_matriarch.visualKey).toBe('mob_dragonkin_matriarch');
+    // Cindraleth shared her broodlords' body until the elite pass (2026-11-28) gave
+    // the matriarch her own gold dragon; her template colour now only warms it
+    expect(portraits.cindraleth_maw_matriarch.visualKey).toBe('mob_woc_cindraleth');
     expect(portraits.cindraleth_maw_matriarch.tint).toEqual({
       source: 'entity',
       authored: 'entity',
       resolved: '#f0b040',
-      strength: 0.12,
+      strength: 0.04,
     });
 
     expect(portraits.grubjaw.renderSpec.model.url).toBe('models/creatures/grubjaw.glb');

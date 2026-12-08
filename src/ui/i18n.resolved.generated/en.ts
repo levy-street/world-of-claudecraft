@@ -13794,6 +13794,12 @@ export const en: EnTranslations = {
     "genderFemale": "Female",
     "bodyTypeA": "Type A",
     "bodyTypeB": "Type B",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Swept",
@@ -13876,6 +13882,7 @@ export const en: EnTranslations = {
         "piercings": "Piercings"
       },
       "section": {
+        "race": "Race",
         "hair": "Hairstyle",
         "nose": "Nose",
         "mouth": "Lips",
@@ -13921,7 +13928,23 @@ export const en: EnTranslations = {
         "chestnut": "Chestnut",
         "umber": "Umber",
         "mahogany": "Mahogany",
-        "ebony": "Ebony"
+        "ebony": "Ebony",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Brown",

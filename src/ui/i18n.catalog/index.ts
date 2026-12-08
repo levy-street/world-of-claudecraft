@@ -438,6 +438,14 @@ export const en = {
     // The body pick as players see it: a body type, never a gender label.
     bodyTypeA: 'Type A',
     bodyTypeB: 'Type B',
+    // The playable races (src/render/characters/woc_race_core.ts builds these
+    // keys as auth.wocRace.<id>): a look only, the same body and stats for all.
+    wocRace: {
+      human: 'Human',
+      orc: 'Orc',
+      gnome: 'Gnome',
+      goblin: 'Goblin',
+    },
     // WOC modular-head variants (src/render/characters/woc_head_catalog.ts
     // builds these keys as auth.wocHead.<slot>.<id>).
     wocHead: {
@@ -524,6 +532,7 @@ export const en = {
         piercings: 'Piercings',
       },
       section: {
+        race: 'Race',
         hair: 'Hairstyle',
         nose: 'Nose',
         mouth: 'Lips',
@@ -572,6 +581,23 @@ export const en = {
         umber: 'Umber',
         mahogany: 'Mahogany',
         ebony: 'Ebony',
+        // the greenskin tones an orc or a goblin opens on (WOC_GREENSKIN_TONES)
+        lichen: 'Lichen',
+        sage: 'Sage',
+        fern: 'Fern',
+        swamp: 'Swamp',
+        moss: 'Moss',
+        jade: 'Jade',
+        khaki: 'Khaki',
+        pine: 'Pine',
+        marsh: 'Marsh',
+        spruce: 'Spruce',
+        ash: 'Ash',
+        slate: 'Slate',
+        clay: 'Clay',
+        rust: 'Rust',
+        peat: 'Peat',
+        char: 'Char',
       },
       eye: {
         brown: 'Brown',

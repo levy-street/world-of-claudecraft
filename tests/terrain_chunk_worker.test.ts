@@ -78,9 +78,12 @@ describe('off-thread chunk generation matches the main thread', () => {
     const shaded = buildChunkArrays({ ...JOB, lowShade: true, withSplat: false });
     expect(Array.from(shaded.colors)).not.toEqual(Array.from(lit.colors));
     expect(Array.from(shaded.uvs)).not.toEqual(Array.from(lit.uvs));
-    for (let i = 0; i < shaded.uvs.length; i++) {
+    // the low tier's ground mask (low_ground_core.ts): road weight from 0 to 1,
+    // then beach sand above zero and hard ground below it
+    for (let i = 0; i < shaded.uvs.length; i += 2) {
       expect(shaded.uvs[i]).toBeGreaterThanOrEqual(0);
       expect(shaded.uvs[i]).toBeLessThanOrEqual(1);
+      expect(Math.abs(shaded.uvs[i + 1])).toBeLessThanOrEqual(1);
     }
     // ...and only the colours and low-tier mask UVs: the surface itself is the same shape either way.
     expect(Array.from(shaded.positions)).toEqual(Array.from(lit.positions));

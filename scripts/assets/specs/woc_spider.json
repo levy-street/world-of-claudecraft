@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_spider.glb",
+      "out": "models/creatures/woc_spider.glb",
+      "type": "character",
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
+      "maxTex": 1024
+    }
+  ]
+}

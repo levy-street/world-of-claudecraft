@@ -13794,6 +13794,12 @@ export const sv_SE: EnTranslations = {
     "genderFemale": "Kvinna",
     "bodyTypeA": "Typ A",
     "bodyTypeB": "Typ B",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Sidokammat",
@@ -13876,6 +13882,7 @@ export const sv_SE: EnTranslations = {
         "piercings": "Piercingar"
       },
       "section": {
+        "race": "Race",
         "hair": "Frisyr",
         "nose": "Näsa",
         "mouth": "Läppar",
@@ -13921,7 +13928,23 @@ export const sv_SE: EnTranslations = {
         "chestnut": "Kastanj",
         "umber": "Umbra",
         "mahogany": "Mahogny",
-        "ebony": "Ebenholts"
+        "ebony": "Ebenholts",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Brun",

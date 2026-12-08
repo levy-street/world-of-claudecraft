@@ -60,6 +60,11 @@ function harness(woc = true): Harness {
     baseHeight: HEIGHT,
     bodyScale: 1,
     presentationScale: 1,
+    // a human: the race leaves the size and the drawn height alone (woc_race.test.ts
+    // covers the other races on this same wrap)
+    race: 'human',
+    raceScale: 1,
+    raceHeight: 1,
     root,
     poseWrap,
     clickProxy,

@@ -1377,6 +1377,7 @@ const ACCEPTED_POLISH_V2_METADATA_PATH = path.join(REPO_ROOT, POLISH_SEAL_PATH);
 // CPU-hygiene renderer leaf and the druid Cat Form renderer leaf compose in
 // one tree. No capture was retaken.
 const ACCEPTED_POLISH_V2_METADATA_SHA256 =
+  // Re-minted for the painted town buildings and stood-down square dressing (eastbrook_layout.ts records, eastbrook_town.ts dressing gate). No capture was retaken.
   // Re-minted for Gourdlight Eve (feature/halloween-event): the seasonal decor's renderer wiring moved the renderer leaf, and again for its candle-light registry, for its field boss's effects layer, for its phase 3 rain and broom, for the Haunted Pumpkin hunt's renderer hooks, and for the polish pass's scarecrow audio sink. No capture was retaken.
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
   // down under promotedScenery.authoredTownDressing. No capture was retaken.
@@ -1438,8 +1439,12 @@ const ACCEPTED_POLISH_V2_METADATA_SHA256 =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  '880c0b511d74b6bfc180c2c11297cdbf4932c92d87528bc9a8d8e20a4e9db632';
+  // Re-minted for the per-zone sun: renderer.ts asks zone_sun.ts for the sun and moon of the zone it stands in. No capture was retaken.
+  // Re-minted for the graphics upgrade rebased onto main: renderer.ts, the town, and the
+  // mailbox and noticeboard with their backs sealed. No capture was retaken.
+  '43e774c7c3168f8ac63748e6cf1958328fe421c6b62fa1cba4ff8b2d6084d6cc';
 const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
+  // Re-minted for the painted town buildings and stood-down square dressing (eastbrook_layout.ts records, eastbrook_town.ts dressing gate). No capture was retaken.
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
   // down under promotedScenery.authoredTownDressing. No capture was retaken.
   // Re-minted for the release/v0.44.0 base merges into PR 4193 (Buried Hoards), the second after PR 3847 landed. No capture was retaken.
@@ -1496,7 +1501,10 @@ const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'ffd2da58022d92efb024cd844eb81a07df56bb5756dc63c0e9ac90ca1cab83f5';
+  // Re-minted for the per-zone sun: renderer.ts asks zone_sun.ts for the sun and moon of the zone it stands in. No capture was retaken.
+  // Re-minted for the graphics upgrade rebased onto main: renderer.ts, the town, and the
+  // mailbox and noticeboard with their backs sealed. No capture was retaken.
+  '2042dc9090b47bf6894a80eb795678e12762760b218aa12eff9f33b0c6339c6f';
 const ACCEPTED_POLISH_V2_METADATA = readJsonFile<CaptureMetadata>(ACCEPTED_POLISH_V2_METADATA_PATH);
 const ACCEPTED_POLISH_V2_PROVENANCE = ACCEPTED_POLISH_V2_METADATA.polishProvenance;
 const ACCEPTED_POLISH_V2_TOWN_CONTRACT = ACCEPTED_POLISH_V2_METADATA.records[0]?.townContract;
@@ -2360,11 +2368,29 @@ describe('Eastbrook polish img2threejs provenance', () => {
           4,
         );
       }
+      // Both models were these img2threejs exports until 2026-11-11, when the hand-built
+      // painted kit's mailbox and notice board took their paths
+      // (scripts/assets/eastbrook_houses/props.py; their own byte and hash pins are
+      // tests/eastbrook_mailbox_asset.test.ts and tests/eastbrook_noticeboard_asset.test.ts).
+      // The records above stay the evidence of the exports they describe, and stay sealed
+      // against the exporters' own sources (the fingerprint below). The file on disk is no
+      // longer that export, so it is held to what it is now: the kit's model, every
+      // material one of the kit's own (`eh_` plus its sheet), and never the sealed export
+      // standing under the kit's pins.
       const glbPath = resolveRepoPath(asset.glb);
-      expect(statSync(glbPath).size, `${label} GLB bytes`).toBe(
-        record.shippingOutput.compressedBytes,
+      const shipped = readFileSync(glbPath);
+      const shippedJson = JSON.parse(
+        shipped.subarray(20, 20 + shipped.readUInt32LE(12)).toString('utf8'),
+      ) as { materials?: Array<{ name?: string }> };
+      const shippedMaterials = (shippedJson.materials ?? []).map((material) => material.name ?? '');
+      expect(shippedMaterials.length, `${label} shipped materials`).toBeGreaterThan(0);
+      expect(
+        shippedMaterials.filter((name) => !name.startsWith('eh_')),
+        `${label} ships the painted kit's model`,
+      ).toEqual([]);
+      expect(sha256File(glbPath), `${label} is not the superseded export`).not.toBe(
+        record.shippingOutput.sha256,
       );
-      expect(sha256File(glbPath), `${label} GLB hash`).toBe(record.shippingOutput.sha256);
       expect(record.shippingOutput.sourceFingerprint, `${label} live source fingerprint`).toBe(
         asset.liveSourceFingerprint,
       );
@@ -2905,7 +2931,14 @@ describe('Eastbrook polish performance and contact evidence', () => {
       // release/v0.45.3: recomputed from the swept evidence. No capture was retaken.
       // v0.45.4 graphics and dungeon loading optimizations in renderer.ts:
       // recomputed from the swept evidence. No capture was retaken.
-    ).toBe('c6bf8b2f56c698b97b1f6e737f8a866321fdb439c9e4dc4bd7a2b212a48eaa7e');
+      // The painted town buildings and stood-down square dressing: recomputed LAST
+      // again over the re-swept evidence. No capture was retaken.
+      // The per-zone sun (renderer.ts): recomputed LAST over the re-swept evidence. No
+      // capture was retaken.
+      // The graphics upgrade rebased onto main (renderer.ts, the town, the sealed
+      // mailbox and noticeboard): recomputed LAST over the re-swept evidence. No
+      // capture was retaken.
+    ).toBe('bf23fd2ef531cf68581087d47de54544c1d3eb2a8f4afe8f02571336432e0d4f');
   });
 
   it('binds every historical after record to its accepted source and asset provenance', () => {

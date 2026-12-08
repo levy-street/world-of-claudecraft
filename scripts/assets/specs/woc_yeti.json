@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_yeti.glb",
+      "out": "models/creatures/woc_yeti.glb",
+      "type": "character",
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
+      "maxTex": 512
+    }
+  ]
+}

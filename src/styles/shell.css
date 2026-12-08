@@ -10768,6 +10768,13 @@
   .whb-opts {
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   }
+  /* the four races: one even row, never three and a stray */
+  .whb-opts-race {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .whb-opts-race .whb-opt {
+    padding-inline: 4px;
+  }
   /* the sheet's own cap above leaves a short landscape phone little room: the
      code box scrolls inside itself so Copy and Import stay in view */
   .whb-share-code {

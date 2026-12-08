@@ -13794,6 +13794,12 @@ export const vi_VN: EnTranslations = {
     "genderFemale": "Nữ",
     "bodyTypeA": "Kiểu A",
     "bodyTypeB": "Kiểu B",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Tóc Vuốt",
@@ -13876,6 +13882,7 @@ export const vi_VN: EnTranslations = {
         "piercings": "Khuyên"
       },
       "section": {
+        "race": "Race",
         "hair": "Kiểu Tóc",
         "nose": "Mũi",
         "mouth": "Môi",
@@ -13921,7 +13928,23 @@ export const vi_VN: EnTranslations = {
         "chestnut": "Nâu Hạt Dẻ",
         "umber": "Nâu Đất",
         "mahogany": "Nâu Gụ",
-        "ebony": "Đen Mun"
+        "ebony": "Đen Mun",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Nâu",

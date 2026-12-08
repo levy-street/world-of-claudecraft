@@ -30,11 +30,13 @@ function coconuts(group: THREE.Group): THREE.InstancedMesh[] {
 }
 
 describe('jungle coconut integration', () => {
-  it('enables cells on desktop and constrained Low, leaving other tiers unsplit', () => {
+  it('enables cells on every tier: they all run the zone air', () => {
+    // Cells were a Low-only shed while Medium and up drew the whole world
+    // fog-free. Every tier runs the zone air now (fog is the view distance),
+    // so a whole-zone batch is mostly out of sight everywhere.
     for (const hints of [{}, { maxTouchPoints: 5, coarsePointer: true, narrowViewport: true }]) {
-      expect(gfxInternalsForTest.settingsFor('low', hints).coconutCellSize).toBe(128);
-      for (const tier of ['medium', 'high', 'ultra', 'insane'] as const)
-        expect(gfxInternalsForTest.settingsFor(tier, hints).coconutCellSize).toBe(0);
+      for (const tier of ['low', 'medium', 'high', 'ultra', 'insane'] as const)
+        expect(gfxInternalsForTest.settingsFor(tier, hints).coconutCellSize).toBe(128);
     }
   });
 
@@ -80,9 +82,8 @@ describe('jungle coconut integration', () => {
       const view = buildJungleFeatures(42);
       expect(coconuts(view.group)).toHaveLength(1);
       expect(coconuts(view.group)[0].count).toBe(reachCoconutSpots(42).length);
-      const banyans = view.group.children.filter(
-        (child) => !(child as THREE.Mesh).isMesh && child.children.length === 2,
-      );
+      // a banyan is the kapok alone now: it grows its own buttress roots
+      const banyans = view.group.children.filter((child) => child.name === 'banyan');
       expect(banyans.length).toBeGreaterThan(0);
       view.dispose();
     } finally {

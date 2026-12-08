@@ -112,9 +112,9 @@ describe('terrain and far terrain compile the release shader in the built-in wor
   it('resolves one authored flag per material and per terrain view', () => {
     expect(terrain).toContain('const authoredLook = !isBuiltinWorldActive();');
     expect(terrain).toContain('const cameraLod = !isBuiltinWorldActive();');
-    expect(terrain).toContain(
-      "isBuiltinWorldActive() ? 'Snow010A_Color.jpg' : 'Snow004_Color.jpg'",
-    );
+    // an authored map keeps its own snow whatever set the built-in world wears
+    expect(terrain).toMatch(/!isBuiltinWorldActive\(\)\s*\? 'Snow004_Color\.jpg'/);
+    expect(terrain).toMatch(/\? `\$\{PAINTED_GROUND\}_Snow_Color\.jpg`\s*: 'Snow010A_Color\.jpg'/);
   });
 
   it('gates every Studio ground-look change on that flag', () => {
@@ -132,9 +132,14 @@ describe('terrain and far terrain compile the release shader in the built-in wor
 
   it('far terrain keeps the release discard on the shipped grid', () => {
     const far = src('far_terrain.ts');
+    // The shipped grid takes no grid test (its box is unbounded). Its one
+    // extra term is the real-ground rectangle (real_ground_core.ts), unbounded
+    // itself everywhere but the Proving Shore, where the mainland is never
+    // built and the far mesh must stay as its ground inside the cut.
     expect(far).toContain(
-      "? 'void main() {\\n\\tif (distance(vFarXZ, uFarCut.xy) < uFarCut.z) discard;'",
+      '? `void main() {\\n\\tif (distance(vFarXZ, uFarCut.xy) < uFarCut.z && !${OFF_GROUND}) discard;`',
     );
+    expect(far).toContain("const OFF_GROUND = offRealGroundGlsl('vFarXZ', 'uFarGround');");
     expect(far).toContain('|far-grid:${shippedGrid ? 0 : 1}');
   });
 });

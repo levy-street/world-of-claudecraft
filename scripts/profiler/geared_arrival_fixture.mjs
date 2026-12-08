@@ -301,6 +301,9 @@ export function gearedArrivalAppearance(index) {
     },
     // 5% either way of the authored size, in the size slider's whole percents
     bodyScale: (95 + ((index * 7) % 11)) / 100,
+    // every bot is a human: the fixture's authored heads are the human's modular ones, and
+    // its measured workload stays the one it has always been
+    race: 'human',
   };
 }
 

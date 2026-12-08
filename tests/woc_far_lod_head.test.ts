@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WocFarBake } from '../src/render/characters/woc_far_bake';
 import type { WocFarHeadTint } from '../src/render/characters/woc_far_tint';
+import { wocHeadCoreUrl } from '../src/render/characters/woc_head_catalog';
 import { wocHeadTintRef } from '../src/render/characters/woc_head_look_core';
 import {
   WOC_HEAD_MERGE_LAYER,
@@ -21,6 +22,7 @@ import {
   WOC_HEAD_MERGE_ROLE_CODE,
   WOC_HEAD_MERGE_ROLES,
 } from '../src/render/characters/woc_head_merge_core';
+import { WOC_RACE_DEFS } from '../src/render/characters/woc_race_core';
 import type { Entity } from '../src/sim/types';
 // The fixture body, its armor and head files, the stubbed loader and the real visual
 // built on them are shared with the merged-draw suite (tests/woc_merge_visual.test.ts).
@@ -369,6 +371,236 @@ describe('the WOC far LOD wears the near head', () => {
     if (proxy)
       expect(new THREE.Vector3().setFromMatrixScale(proxy.matrixWorld).y).toBeCloseTo(0.95, 6);
     v.dispose();
+  });
+
+  it('carries the race into the far band: its size on the wrap, and a bake of the body it stands on', async () => {
+    const h = await harness({ raceBodies: true });
+    const app = { ...h.DEFAULT_APPEARANCE };
+    const goblinApp = { ...app, race: 'goblin' };
+    const human = h.farVisual(app);
+    /** A goblin raced BEFORE its far set bakes (the way a body is born, characters/index.ts). */
+    const goblinFar = () => {
+      const v = new h.CharacterVisual(KEY, 0xffffff, 0, null, null, null, null, {
+        wocHead: goblinApp,
+      });
+      v.setWocHeadLook(goblinApp);
+      expect(v.setRace('goblin')).toBe(true);
+      v.setFarBakeGate((target, settle) => h.gates.push({ target, settle }));
+      v.setWocEquipment({}, false);
+      h.nextFrame();
+      v.setFar(true);
+      for (const gate of h.gates.splice(0)) gate.settle();
+      v.setFar(true);
+      return v;
+    };
+    const farKey = (v: WocHarnessVisual): string =>
+      (v as unknown as { wocFarKey: string }).wocFarKey;
+    // its head is in (one file), its body is not
+    const headUrl = wocHeadCoreUrl('ga');
+    h.heads.ensureWocHeadFile(headUrl);
+    await vi.waitFor(() => expect(h.heads.wocHeadFileResident(headUrl)).toBe(true));
+    // Met before its own body file is in, a goblin stands on the shared base: it bakes THAT
+    // mesh, under a key of its own (never the human's bake, whose head is another)
+    const early = goblinFar();
+    expect(early.wocRaceBodyLanded()).toBe(false);
+    expect(far(early.root).geometry).not.toBe(far(human.root).geometry);
+    expect(farKey(early)).not.toBe(farKey(human));
+    // the overall size rides the pose wrap, exactly like the body size
+    early.root.updateMatrixWorld(true);
+    const scale = new THREE.Vector3().setFromMatrixScale(far(early.root).matrixWorld);
+    expect(scale.y).toBeCloseTo(WOC_RACE_DEFS.goblin.bodyScale, 6);
+    const standIn = far(early.root).geometry;
+    const standInKey = farKey(early);
+    // the file lands: the body reports it (the host rebuilds, live_look_diff.ts)
+    await vi.waitFor(() => expect(h.raceBodyResident('goblin')).toBe(true));
+    expect(early.wocRaceBodyLanded()).toBe(true);
+    early.dispose();
+    // built again on its own body, it asks for another bake: the stand-in's is never the
+    // mesh a goblin on its own body is handed
+    const goblin = goblinFar();
+    expect(goblin.wocRaceBodyLanded()).toBe(false);
+    expect(farKey(goblin)).not.toBe(standInKey);
+    expect(far(goblin.root).geometry).not.toBe(standIn);
+    human.dispose();
+    goblin.dispose();
+  });
+
+  it("draws the helm on a race's head as on the human's, near and far", async () => {
+    // a race's head is its fit's human head reshaped (woc_race_head_warp_core.ts) and every
+    // helm a race wears is reshaped with it (woc_race_armor_fit.ts): the goblin wears the kit
+    // whole, and a helm changes its far bake as it changes the human's
+    const h = await harness();
+    const app = { ...h.DEFAULT_APPEARANCE };
+    const goblinApp = { ...app, race: 'goblin' };
+    const shown = (v: WocHarnessVisual, name: string): boolean =>
+      v.root.getObjectByName(name)?.visible === true;
+    const helmed = { helmet: 'some-helm', chest: 'some-chest' };
+    const bare = { chest: 'some-chest' };
+    const human = h.farVisual(app, helmed);
+    const humanBare = h.farVisual(app, bare);
+    const goblin = h.farVisual(goblinApp, helmed);
+    const goblinBare = h.farVisual(goblinApp, bare);
+    expect(human.wocHeadType).toBe('a');
+    expect(goblin.wocHeadType).toBe('ga');
+    for (const v of [human, goblin]) {
+      expect(shown(v, 'Helm')).toBe(true);
+      expect(shown(v, 'Chest')).toBe(true);
+    }
+    expect(far(human.root).geometry).not.toBe(far(humanBare.root).geometry);
+    expect(far(goblin.root).geometry).not.toBe(far(goblinBare.root).geometry);
+    // the default kit (a roster preview, an NPC) follows the same rule
+    const kitted = new h.CharacterVisual(KEY, 0xffffff, 0, null, null, null, null, {
+      wocHead: goblinApp,
+    });
+    kitted.setWocHeadLook(goblinApp);
+    kitted.setWocDefaultEquipment(false);
+    expect(shown(kitted, 'Helm')).toBe(true);
+    expect(shown(kitted, 'Chest')).toBe(true);
+    for (const v of [human, humanBare, goblin, goblinBare, kitted]) v.dispose();
+  });
+
+  it("fits a race's own body and head under the kit before the head's own pass", async () => {
+    // guards: the head's one-draw stand-in is planned from its pieces' geometry as they are
+    // when the head's pass runs (woc_head_merge.ts planKey). A piece handed its tucked shape
+    // AFTER that pass was planned as sculpted, the plan went stale, and the head never
+    // folded (or kept drawing the neck a collar should have tucked).
+    const order: string[] = [];
+    vi.doMock('../src/render/characters/woc_race_conform', async (importOriginal) => {
+      const real =
+        await importOriginal<typeof import('../src/render/characters/woc_race_conform')>();
+      class Recorded extends real.WocRaceConform {
+        override sync(key: string, parts: () => Iterable<THREE.Object3D>): void {
+          order.push('body');
+          super.sync(key, parts);
+        }
+        override syncHeads(model: THREE.Object3D, parts: () => Iterable<THREE.Object3D>): void {
+          order.push('head shape');
+          super.syncHeads(model, parts);
+        }
+      }
+      return { ...real, WocRaceConform: Recorded };
+    });
+    vi.doMock('../src/render/characters/woc_head_dressing', async (importOriginal) => {
+      const real =
+        await importOriginal<typeof import('../src/render/characters/woc_head_dressing')>();
+      const apply = real.WocHeadDressing.prototype.apply;
+      real.WocHeadDressing.prototype.apply = function (this: unknown): void {
+        order.push('head pass');
+        apply.call(this);
+      };
+      return real;
+    });
+    try {
+      const h = await harness({ raceBodies: true, raceTuck: 0.5 });
+      const goblinApp = { ...h.DEFAULT_APPEARANCE, race: 'goblin' };
+      const headUrl = wocHeadCoreUrl('ga');
+      h.heads.ensureWocHeadFile(headUrl);
+      await vi.waitFor(() => expect(h.heads.wocHeadFileResident(headUrl)).toBe(true));
+      h.farVisual(goblinApp).dispose();
+      await vi.waitFor(() => expect(h.raceBodyResident('goblin')).toBe(true));
+      const v = h.farVisual(goblinApp, { chest: 'some-chest' });
+      // one more dressing pass, on its own: the armor comes off
+      order.length = 0;
+      v.setWocEquipment({}, false);
+      const body = order.indexOf('body');
+      const shape = order.indexOf('head shape');
+      const pass = order.indexOf('head pass');
+      expect(body).toBeGreaterThanOrEqual(0);
+      expect(shape).toBeGreaterThan(body);
+      expect(pass).toBeGreaterThan(shape);
+      v.dispose();
+    } finally {
+      vi.doUnmock('../src/render/characters/woc_race_conform');
+      vi.doUnmock('../src/render/characters/woc_head_dressing');
+    }
+  });
+
+  it("names the race body in the far bake's kit key, as the near body does", async () => {
+    // guards: the far bake keyed its kit without the race body, so two races' far bakes of
+    // one kit shared one weight field (the first race's cells) and took a pool slot apart
+    // from the near body's
+    const keys: string[] = [];
+    vi.doMock('../src/render/characters/woc_race_conform', async (importOriginal) => {
+      const real =
+        await importOriginal<typeof import('../src/render/characters/woc_race_conform')>();
+      class Recorded extends real.WocRaceConform {
+        override sync(key: string, parts: () => Iterable<THREE.Object3D>): void {
+          if (key !== '') keys.push(key);
+          super.sync(key, parts);
+        }
+      }
+      return { ...real, WocRaceConform: Recorded };
+    });
+    try {
+      const h = await harness({ raceBodies: true, raceTuck: 0.5 });
+      const goblinApp = { ...h.DEFAULT_APPEARANCE, race: 'goblin' };
+      const headUrl = wocHeadCoreUrl('ga');
+      h.heads.ensureWocHeadFile(headUrl);
+      await vi.waitFor(() => expect(h.heads.wocHeadFileResident(headUrl)).toBe(true));
+      h.farVisual(goblinApp).dispose();
+      await vi.waitFor(() => expect(h.raceBodyResident('goblin')).toBe(true));
+      keys.length = 0;
+      const v = h.farVisual(goblinApp, { chest: 'some-chest' });
+      // the near body and the far bake each tucked under the chest, under ONE key naming
+      // the goblin's own body
+      expect(keys.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(keys).size).toBe(1);
+      expect(keys[0].endsWith('|goblin')).toBe(true);
+      v.dispose();
+    } finally {
+      vi.doUnmock('../src/render/characters/woc_race_conform');
+    }
+  });
+
+  it("tucks a race's own body under its armor in the far bake, as the near body does", async () => {
+    // guards: the far bake dressed its throwaway body and never tucked it, so a broad race
+    // body stood through its breastplate from the far band out
+    const h = await harness({ raceBodies: true, raceTuck: 0.5 });
+    const goblinApp = { ...h.DEFAULT_APPEARANCE, race: 'goblin' };
+    const headUrl = wocHeadCoreUrl('ga');
+    h.heads.ensureWocHeadFile(headUrl);
+    await vi.waitFor(() => expect(h.heads.wocHeadFileResident(headUrl)).toBe(true));
+    // the first body asks for the goblin's own; every body after it is built on that file
+    h.farVisual(goblinApp).dispose();
+    await vi.waitFor(() => expect(h.raceBodyResident('goblin')).toBe(true));
+    const bare = h.farVisual(goblinApp);
+    const armored = h.farVisual(goblinApp, { chest: 'some-chest' });
+    /** How far the upper half of a body reaches from its upright axis, and the lower half. */
+    const reach = (positions: THREE.BufferAttribute, vertices: readonly number[]) => {
+      const ys = vertices.map((i) => positions.getY(i));
+      const mid = (Math.min(...ys) + Math.max(...ys)) / 2;
+      let upper = 0;
+      let lower = 0;
+      for (const i of vertices) {
+        const r = Math.hypot(positions.getX(i), positions.getZ(i));
+        if (positions.getY(i) > mid) upper = Math.max(upper, r);
+        else lower = Math.max(lower, r);
+      }
+      return { upper, lower };
+    };
+    const farBody = (v: Visual) => {
+      const geo = far(v.root).geometry;
+      const at = farMaterials(v.root).findIndex((m) => mapName(m) === 'body');
+      return reach(geo.getAttribute('position') as THREE.BufferAttribute, groupVertices(geo, at));
+    };
+    const nearBody = (v: Visual) => {
+      const geo = (v.root.getObjectByName('Character_Body') as THREE.Mesh).geometry;
+      const position = geo.getAttribute('position') as THREE.BufferAttribute;
+      return reach(
+        position,
+        Array.from({ length: position.count }, (_, i) => i),
+      );
+    };
+    // the chest plate hangs over the body's upper half: those vertices take the tucked
+    // shape (half as far from the axis), the lower half keeps the body's own build
+    expect(nearBody(armored).upper).toBeCloseTo(nearBody(bare).upper * 0.5, 5);
+    expect(nearBody(armored).lower).toBeCloseTo(nearBody(bare).lower, 5);
+    // ...and the far mesh freezes that same shape, not the body it was cloned from
+    expect(farBody(bare).upper).toBeGreaterThan(0);
+    expect(farBody(armored).upper).toBeCloseTo(farBody(bare).upper * 0.5, 5);
+    expect(farBody(armored).lower).toBeCloseTo(farBody(bare).lower, 5);
+    bare.dispose();
+    armored.dispose();
   });
 });
 

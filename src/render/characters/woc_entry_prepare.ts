@@ -14,6 +14,13 @@
 //      not coming never holds the entry, and neither does a link too slow to be worth the
 //      wait.
 //
+//      The default race's own bodies set out earlier, the moment Play opened the deferred
+//      lane (assets.ts), as background work nobody waits on (woc_crowd_prefetch.ts
+//      startWocEntryRaceBodies): every NPC stands on one. They are asked for again here,
+//      which queues the prepare of each one already in hand, and those prepares are given
+//      a bounded moment to run (settleWocEntryRaceBodies), so the first bodies of the world
+//      are built on their race's own body. A file still on the wire is never waited for.
+//
 //   2. Both body fits' class keys. prepareVisual measures a key's body once (assets.ts), and
 //      on a tier with dynamic shadows bakes its shadow stand-in (woc_shadow_stand_in.ts),
 //      synchronously, on the first build of that key. The zone prewarm builds one rig per
@@ -32,12 +39,20 @@
 // announced like a manifest entry (`onStart`), so the entry crash probe names it.
 import type { Entity } from '../../sim/types';
 import { logAssetMissOnce } from './asset_miss_log';
-import { prepareVisual, visualAssetsResident } from './assets';
+import {
+  ensureWocRaceBody,
+  prefetchWocEntryRaceBodies,
+  prepareVisual,
+  visualAssetsResident,
+  wocRaceBodyPreparesPending,
+  wocRaceBodyResident,
+  wocRaceBodyState,
+} from './assets';
 import { VISUALS, visualKeyFor } from './manifest';
 import { wocVisualKeys } from './woc_entry_core';
-import { wocHeadTypeForGender } from './woc_head_catalog';
 import { ensureWocHeadForAppearance, wocHeadFileState } from './woc_head_packs';
 import { wocHeadAppearanceUrls, wocHeadAwaited } from './woc_head_stream_core';
+import { wocHeadTypeOfLook, wocRaceOf } from './woc_race_core';
 
 /** The longest world entry waits for the local player's own hairstyle and facial hair. A
  *  backstop for a link too slow to hold the curtain for, never the normal end of the wait:
@@ -47,6 +62,15 @@ export const WOC_ENTRY_LOOK_WAIT_MS = 4000;
 
 /** How often the wait re-reads the head store (it has no settle signal for a failure). */
 const LOOK_POLL_MS = 50;
+
+/** The longest world entry waits for race bodies ALREADY in hand to be prepared. A prepare
+ *  is one unit of the renderer's work queue, a few milliseconds of work with no network in
+ *  it, so the normal end of this wait is the unit having run; the bound is for a queue that
+ *  is not draining, which must never hold the curtain. */
+export const WOC_ENTRY_BODY_PREPARE_WAIT_MS = 1500;
+
+/** How often that wait looks again (short: the thing waited for takes a frame or two). */
+const BODY_PREPARE_POLL_MS = 16;
 
 /** The main-thread time one slice of prepares may take before the next key yields first. */
 const PREPARE_SLICE_MS = 8;
@@ -64,10 +88,11 @@ const liveClock: WocEntryPrepareClock = {
 };
 
 /**
- * Ask for the head files the local player's look draws and wait until they have settled
- * (every one resident, or any one failed) or WOC_ENTRY_LOOK_WAIT_MS has passed. Returns
- * whether the look is resident. Never rejects; a body with no WOC head (the Combat Mech)
- * has nothing to wait for.
+ * Ask for the head files the local player's look draws, and their race's own body, and wait
+ * until they have settled (every one resident, or failed: a file that is not coming never
+ * holds the entry) or WOC_ENTRY_LOOK_WAIT_MS has passed. Returns whether the look is
+ * resident. Never rejects; a body with no WOC head (the Combat Mech) has nothing to wait
+ * for.
  */
 export async function settleWocEntryLook(
   player: Entity | null | undefined,
@@ -77,13 +102,43 @@ export async function settleWocEntryLook(
   const fit = VISUALS[visualKeyFor(player)]?.wocCharacter?.fit;
   if (!fit) return true;
   const app = player.modularAppearance ?? null;
-  if (ensureWocHeadForAppearance(fit, app)) return true;
-  const urls = wocHeadAppearanceUrls(app, wocHeadTypeForGender(fit));
+  // ...and their own race's body, whatever their race: the local player is never the one
+  // drawn on the shared body standing in. (No race body is in the entry-critical set,
+  // woc_entry_core.ts: this is a demand with a bounded wait, like the hairstyle.)
+  const race = wocRaceOf(app);
+  const headReady = ensureWocHeadForAppearance(fit, app);
+  const bodyReady = ensureWocRaceBody(race, fit);
+  if (headReady && bodyReady) return true;
+  const urls = wocHeadAppearanceUrls(app, wocHeadTypeOfLook(fit, app));
   const deadline = clock.now() + WOC_ENTRY_LOOK_WAIT_MS;
-  while (wocHeadAwaited(urls.map(wocHeadFileState)) && clock.now() < deadline) {
+  // the body is awaited while its fetch is in flight, or while it has landed and its
+  // prepare has not run; a failed or unfit file is settled, and the shared body draws
+  const bodyAwaited = (): boolean => {
+    const state = wocRaceBodyState(race, fit);
+    return state === 'pending' || (state === 'resident' && !wocRaceBodyResident(race, fit));
+  };
+  while ((wocHeadAwaited(urls.map(wocHeadFileState)) || bodyAwaited()) && clock.now() < deadline) {
     await clock.wait(LOOK_POLL_MS);
   }
-  return urls.every((url) => wocHeadFileState(url) === 'resident');
+  return (
+    urls.every((url) => wocHeadFileState(url) === 'resident') && wocRaceBodyResident(race, fit)
+  );
+}
+
+/**
+ * Wait until no race body's prepare is left in the work queue, or
+ * WOC_ENTRY_BODY_PREPARE_WAIT_MS has passed. The prepares are the ones the head start just
+ * queued for bodies already in hand (assets.ts prefetchWocEntryRaceBodies): nothing here
+ * waits on the network. Returns whether the queue is clear of them. Never rejects.
+ */
+export async function settleWocEntryRaceBodies(
+  clock: WocEntryPrepareClock = liveClock,
+): Promise<boolean> {
+  const deadline = clock.now() + WOC_ENTRY_BODY_PREPARE_WAIT_MS;
+  while (wocRaceBodyPreparesPending() && clock.now() < deadline) {
+    await clock.wait(BODY_PREPARE_POLL_MS);
+  }
+  return !wocRaceBodyPreparesPending();
 }
 
 /**
@@ -116,7 +171,7 @@ export async function prepareWocEntryVisuals(
   return prepared;
 }
 
-/** Both steps, in order: the bodies are prepared once nothing of the look is left to wait
+/** The steps, in order: the bodies are prepared once nothing of the look is left to wait
  *  for. `onStart` announces the step to the host's diagnostics (the entry crash probe).
  *  Never rejects: this is a head start, and whatever it could not do is done by the first
  *  build that needs it. */
@@ -131,7 +186,11 @@ export async function prepareWocEntry(
     // Diagnostics must never change whether the step runs.
   }
   try {
+    // (first: a default body still on the wire travels while the player's own look
+    // settles, and one already in hand has its prepare queued)
+    prefetchWocEntryRaceBodies();
     await settleWocEntryLook(player, clock);
+    await settleWocEntryRaceBodies(clock);
     await prepareWocEntryVisuals(clock);
   } catch (err) {
     logAssetMissOnce('woc-entry-prepare', 'WOC world-entry preparation failed:', err);

@@ -71,11 +71,11 @@ describe('Settings', () => {
   });
 
   it('remembers the camera zoom distance across sessions, clamped to the zoom range (issue 1657)', () => {
-    // Range mirrors Input.zoomBy's clamp so a persisted value is always applicable; def 12 is the
-    // shipped starting distance.
-    expect(SETTING_RANGES.cameraZoom).toEqual({ min: 3, max: 22, def: 12 });
+    // Range mirrors Input.zoomBy's clamp so a persisted value is always applicable; def 17 is the
+    // starting distance (CAM_DIST_REST: the longer boom that lets the world stand over the player).
+    expect(SETTING_RANGES.cameraZoom).toEqual({ min: 3, max: 22, def: 17 });
     const s = new Settings();
-    expect(s.get('cameraZoom')).toBe(12);
+    expect(s.get('cameraZoom')).toBe(17);
     expect(s.set('cameraZoom', 100)).toBe(22); // clamped to max
     expect(s.set('cameraZoom', 1)).toBe(3); // clamped to min
     expect(s.set('cameraZoom', 8)).toBe(8);
@@ -212,13 +212,17 @@ describe('Settings', () => {
     expect(s.get('clickToMove')).toBe(0);
     expect(s.get('clickToMoveButton')).toBe(0);
     expect(s.get('cameraFov')).toBe(SETTING_RANGES.cameraFov.def);
-    expect(s.get('cameraFov')).toBe(60); // unchanged from the shipped look by default
+    // 60 again (72 during the painted-world pass): the sky and the far country come from
+    // the lower, longer chase camera now, and the narrower lens stops shrinking the world,
+    // see SETTING_RANGES.cameraFov
+    expect(s.get('cameraFov')).toBe(60);
     expect(s.get('mouseCamera')).toBe(false);
     // walk-by autoloot is opt-in: auto-grabbing loot by walking past can feel jarring.
     expect(s.get('walkByAutoloot')).toBe(false);
-    // both unit frames ship at their stock size; the scale sliders are opt-in tuning.
-    expect(s.get('playerFrameScale')).toBe(1);
-    expect(s.get('targetFrameScale')).toBe(1);
+    // both unit frames ship a step over the stylesheet's stock size (the top of their
+    // sliders), so the character frames read at a glance on a desktop window.
+    expect(s.get('playerFrameScale')).toBe(1.15);
+    expect(s.get('targetFrameScale')).toBe(1.15);
     // the classic top-right aura corner stays the default; frame-anchoring is opt-in.
     expect(s.get('aurasOnPlayerFrame')).toBe(false);
     // the anchored buff row sits above the frame by default; below is opt-in.
@@ -605,12 +609,15 @@ describe('Settings', () => {
 });
 
 describe('Interface & Comfort settings pack', () => {
-  it('defaults to the unchanged classic look (all scales 1.0, toggles off)', () => {
+  it('defaults to the classic look with the text a step larger (toggles off)', () => {
     const s = new Settings();
     expect(s.get('hudOpacity')).toBe(1);
-    expect(s.get('tooltipScale')).toBe(1);
-    expect(s.get('fctScale')).toBe(1);
-    expect(s.get('chatFontScale')).toBe(1);
+    // The text scales default a step over stock: 11px chat and stock tooltips read
+    // small beside the world on a desktop window (game/view_defaults_core.ts moves a
+    // store still on the old 1.0 once).
+    expect(s.get('tooltipScale')).toBe(1.1);
+    expect(s.get('fctScale')).toBe(1.15);
+    expect(s.get('chatFontScale')).toBe(1.15);
     expect(s.get('chatOpacity')).toBe(1);
     expect(s.get('reduceMotion')).toBe(false);
     expect(s.get('highContrastText')).toBe(false);

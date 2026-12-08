@@ -89,6 +89,7 @@ import {
   takeFarBakeBudget,
   tintedFarMaterials,
   wocBuildLod,
+  wocRaceBodyReady,
 } from './assets';
 import {
   contactDelaySec,
@@ -210,16 +211,22 @@ import {
   type WocFarBake,
   type WocFarBakeLease,
   type WocFarBakeRequest,
+  type WocFarBody,
   warnWocFarStopped,
   wocFarPartsKey,
 } from './woc_far_bake';
 import { wocDrawnHeadMorphs } from './woc_far_head';
 import { type WocFarHeadPose, wocFarHeadPose } from './woc_far_head_core';
 import { WocFarTint } from './woc_far_tint';
-import { wocHeadTypeForGender } from './woc_head_catalog';
+import { type WocHeadType, wocHeadWearsHelm } from './woc_head_catalog';
 import { WocHeadDressing, type WocHeadHold } from './woc_head_dressing';
-import { type WocHeadAppearanceInput, wocWornHidesHair } from './woc_head_look_core';
-import { applyWocPartVisibility, resolveWocPartNodes, type WocPartNodes } from './woc_parts';
+import { type WocHeadAppearanceInput, wocWornHidesHairDrawn } from './woc_head_look_core';
+import {
+  applyWocPartVisibility,
+  resolveWocPartNodes,
+  type WocPartNodes,
+  wocPartDrawn,
+} from './woc_parts';
 import {
   WOC_DRESSABLE_EQUIP_SLOTS,
   type WocWorn,
@@ -231,6 +238,17 @@ import {
   wocWornFromEquipment,
   wocWornSets,
 } from './woc_parts_core';
+import { wocRaceBodyOf } from './woc_race_body';
+import { WocRaceConform, wocConformKit } from './woc_race_conform';
+import {
+  WOC_DEFAULT_RACE,
+  WOC_RACE_DEFS,
+  type WocRace,
+  wocRaceBodyUrl,
+  wocRaceDrawnHeight,
+  wocRaceHeadType,
+  wocRaceOf,
+} from './woc_race_core';
 import { type WocBodyAtlas, wocBodyAtlasOf } from './woc_skin_tint_core';
 
 export type { AnimState, BaseState } from './anim_state';
@@ -593,13 +611,36 @@ export class CharacterVisual {
   private readonly baseHeight: number;
   /** A WOC player's chosen body size (setBodyScale), 1 on every other rig. */
   private bodyScale = 1;
+  /** A WOC player's race (setRace): human on every other rig. `raceScale` is its
+   *  overall size on the pose wrap and `raceHeight` its drawn height against the
+   *  plain body (woc_race_core.ts wocRaceDrawnHeight). */
+  private race: WocRace = WOC_DEFAULT_RACE;
+  private raceScale = 1;
+  private raceHeight = 1;
+  /** The race body file this body was built WITHOUT (it stands on the fit's shared body
+   *  while that file is on the wire), or null for a body drawing its race's own: what
+   *  wocRaceBodyLanded watches, so the host rebuilds the body once the file is ready. Kept
+   *  as the url, so the per-frame ask builds no string. */
+  private raceBodyAwaitedUrl: string | null = null;
+  /** A race body's fit under the armor it wears (woc_race_conform.ts); null on a body
+   *  with no tucked shape (the shared body, every other rig). */
+  private raceConform: WocRaceConform | null = null;
   /** The DRAWN body's world-unit height before e.scale (the renderer applies
    *  that on the group): the def height times the body size, so the nameplate
    *  (height * e.scale + 0.5), the VFX anchors, the cull sphere and the blob
    *  shadow all read the body actually drawn. The renderer re-reads it every
    *  frame, so a live size change needs no view rebuild. */
   get height(): number {
-    return this.baseHeight * this.bodyScale;
+    return this.baseHeight * this.bodyScale * this.raceHeight;
+  }
+  /** The drawn body's height against the plain one from its race alone (1 on a
+   *  rig with none): what a stage frames a taller body by (preview.ts). */
+  get raceDrawnHeight(): number {
+    return this.raceHeight;
+  }
+  /** The head type this body hangs (its race's on its fit), or null with no modular head. */
+  get wocHeadType(): WocHeadType | null {
+    return this.wocHead?.type ?? null;
   }
   /** invisible capsule for picking (userData.entityId set by the renderer) */
   readonly clickProxy: THREE.Mesh;
@@ -723,7 +764,8 @@ export class CharacterVisual {
     // first: without a gate the reveal calls back on this very stack.
     this.seasonalHead = piece;
     this.revealOnCompile(piece, 'seasonal head', () => {
-      if (this.seasonalHead === piece) this.wocHead?.setHeadless(true);
+      if (this.seasonalHead !== piece) return;
+      this.wocHead?.setHeadless(true);
     });
     return true;
   }
@@ -774,7 +816,7 @@ export class CharacterVisual {
     this.wocFarTint?.setColors(this.wocHead.look.colors);
     const manifest = this.def.wocCharacter;
     if (manifest && this.wocParts) {
-      this.dressWoc(manifest, this.wocWorn ?? wocDefaultWorn(manifest));
+      this.dressWoc(manifest, this.wocWorn ?? this.wocWornDrawn(wocDefaultWorn(manifest)));
     }
     return true;
   }
@@ -805,10 +847,25 @@ export class CharacterVisual {
   get wocHeadDrawnLook(): WocHeadDressing['drawnLook'] {
     return this.wocHead?.drawnLook ?? null;
   }
+  /** The drawn head's face shapes as the player set them (WocHeadDressing.drawnOwnMorphs). */
+  get wocHeadOwnMorphs(): Readonly<Record<string, number>> | null {
+    return this.wocHead?.drawnOwnMorphs ?? null;
+  }
 
-  private applyWocWorn(worn: WocWorn): void {
+  /** A worn set as this body draws it: the one place every worn set passes (the class kit
+   *  of a body nobody dressed too), so the live body, its far bake and its files all agree.
+   *  A head type that wore no helm would have its head slot emptied here
+   *  (woc_head_catalog.ts wocHeadWearsHelm: every type wears one today, a race's helm
+   *  reshaped with its head). */
+  private wocWornDrawn(asked: WocWorn): WocWorn {
+    const type = this.wocHeadType;
+    return asked.head && type && !wocHeadWearsHelm(type) ? { ...asked, head: null } : asked;
+  }
+
+  private applyWocWorn(asked: WocWorn): void {
     const manifest = this.def.wocCharacter;
     if (!manifest) return;
+    const worn = this.wocWornDrawn(asked);
     this.wocWorn = worn;
     // The files this worn set draws from: the class's own set (always: it is the
     // kit a bare slot falls back to) plus any set a display row points one of
@@ -827,22 +884,48 @@ export class CharacterVisual {
     if (!this.wocParts) this.wocParts = resolveWocPartNodes(this.model, manifest);
     const wanted = wocVisibleParts(manifest, wocDefaultAppearance(manifest), worn);
     applyWocPartVisibility(this.wocParts, manifest, wanted);
-    // The modular head after the part pass: the worn helm hides its hair.
-    if (this.wocHead && !this.wocHead.setHelm(wocWornHidesHair(manifest, worn))) {
-      this.wocHead.apply();
+    const files = this.wocArmor?.attachedFiles ?? [];
+    // A race's own body tucks in under the armor now drawn (woc_race_conform.ts), and so
+    // does the back of its own head's neck under a collar. BEFORE the head's own pass
+    // below: the head's one-draw stand-in is planned from its pieces' geometry as they are
+    // then (woc_head_merge.ts planKey), so a piece swapped after it would never fold.
+    let collar = false;
+    if (this.raceConform) {
+      const kit = wocConformKit(
+        this.wocParts,
+        wanted,
+        manifest.baseNodes,
+        files,
+        wocRaceBodyOf(this.model) ?? '',
+      );
+      this.raceConform.sync(kit.key, kit.nodes);
+      this.raceConform.syncHeads(this.model, kit.nodes);
+      collar = this.raceConform.collarFor(kit.nodes);
+    }
+    // The modular head after the part pass: a helm DRAWN hides its hair (and folds a race
+    // face's ears): one still on the wire, or attached and still behind its compile gate,
+    // leaves the head as it stands until it draws (the armor's poll re-dresses when its file
+    // lands, the reveal when its link settles: wocArmorHost). A collar on the neck tucks the
+    // neck in (its morph path, wocHeadCollarMorphs; the collar is read off drawn parts alone).
+    if (this.wocHead) {
+      const drawnParts = this.wocParts;
+      this.wocHead.setCollar(collar);
+      const helm = wocWornHidesHairDrawn(manifest, worn, (node) =>
+        wocPartDrawn(drawnParts, node, this.model),
+      );
+      if (!this.wocHead.setHelm(helm)) this.wocHead.apply();
     }
     // The far LOD bakes what is drawn: never a part still streaming, and the
     // file (tier) each set is drawn from, whose materials the bake shares.
     const parts = new Set<string>();
     for (const name of wanted) if (this.wocParts.has(name)) parts.add(name);
     for (const name of this.wocHead?.drawnNames ?? []) parts.add(name);
-    const files = this.wocArmor?.attachedFiles ?? [];
     // ...and the face the drawn head shows, frozen on the far grid (woc_far_head.ts)
     const head = this.wocHead?.isLive
       ? wocFarHeadPose(wocDrawnHeadMorphs(this.model, this.wocHead.look.morphs))
       : null;
     // the key is built here, once per dressing, and kept: nothing asks for it per frame
-    const farKey = wocFarPartsKey(parts, files, head);
+    const farKey = wocFarPartsKey(parts, files, head, this.wocFarBody());
     if (farKey !== this.wocFarKey) {
       this.wocFarParts = parts;
       this.wocFarFiles = files;
@@ -850,7 +933,8 @@ export class CharacterVisual {
       this.wocFarKey = farKey;
       this.invalidateWocFar();
     }
-    this.setWocBodyAtlas(wocUnderArmorAtlas(manifest, worn));
+    // a race's own body is no suit: it keeps its own paint under every set
+    this.setWocBodyAtlas(wocRaceBodyOf(this.model) ? null : wocUnderArmorAtlas(manifest, worn));
     // the merged armor follows the parts this pass just showed and hid
     this.wocArmor?.redressed();
   }
@@ -861,7 +945,7 @@ export class CharacterVisual {
     const manifest = this.def.wocCharacter;
     if (!manifest) return;
     this.wocParts = null;
-    this.dressWoc(manifest, this.wocWorn ?? wocDefaultWorn(manifest));
+    this.dressWoc(manifest, this.wocWorn ?? this.wocWornDrawn(wocDefaultWorn(manifest)));
   }
 
   /** The dressing's view of this visual (woc_armor_dressing.ts). */
@@ -876,7 +960,13 @@ export class CharacterVisual {
       model: this.model,
       adopt: (container) => this.adoptWocArmor(container),
       forget: (container) => this.forgetWocArmor(container),
-      reveal: (container, live) => this.revealOnCompile(container, 'armor set', live),
+      // a set's link settling shows its parts: the head re-dresses for them (a helm drawn
+      // only now hides its hair and folds a race face's ears in the same frame)
+      reveal: (container, live) =>
+        this.revealOnCompile(container, 'armor set', (prepared) => {
+          live?.(prepared);
+          if (!this.disposed) this.redressWoc();
+        }),
       rigDrawn: this.wocRigDrawn,
       get schedule() {
         return queued();
@@ -1569,6 +1659,17 @@ export class CharacterVisual {
     this.model = timeBuildSpan('view-part:assemble', () =>
       assembleModel(this.def, weaponItemId, offhandItemId, look, { ...opts, wocLod, wocHead }),
     );
+    // a WOC body built before its race's own body file landed stands on the shared one
+    if (prep.def.wocCharacter && !wocRaceBodyOf(this.model)) {
+      this.raceBodyAwaitedUrl = wocRaceBodyUrl(
+        opts?.wocRace ?? wocRaceOf(wocHead),
+        prep.def.wocCharacter.fit,
+      );
+    }
+    if (prep.def.wocCharacter) {
+      const conform = new WocRaceConform(this.model);
+      if (conform.active) this.raceConform = conform;
+    }
     // Release-on-throw for everything below: the retry gate re-runs this whole
     // constructor when a streamed asset lands late (a designed path, not an
     // edge case), and assembleModel above RETAINED the composed part set.
@@ -1595,7 +1696,7 @@ export class CharacterVisual {
       if (prep.def.wocCharacter) {
         this.wocHead = new WocHeadDressing(
           this.wocHeadHost(),
-          wocHeadTypeForGender(prep.def.wocCharacter.fit),
+          wocRaceHeadType(opts?.wocRace ?? wocRaceOf(wocHead), prep.def.wocCharacter.fit),
           wocLod,
           wocHead,
         );
@@ -1837,6 +1938,7 @@ export class CharacterVisual {
     } catch (err) {
       releaseModularVariant(this.model);
       this.wocHead?.dispose();
+      this.raceConform?.dispose();
       // ...and the streamed armor files assembleModel (or the dressing) attached.
       this.wocArmor?.dispose();
       releaseWocArmorOf(this.model);
@@ -3609,6 +3711,7 @@ export class CharacterVisual {
       queue,
       priority,
       this.wocFarKey ?? undefined,
+      this.wocFarBody(),
     );
     this.wocFarJob = job;
     void job.ready
@@ -3767,6 +3870,7 @@ export class CharacterVisual {
         this.wocFarFiles,
         this.wocFarHead,
         this.wocFarKey ?? undefined,
+        this.wocFarBody(),
       );
     }
     const woc = this.wocFarLease?.bake;
@@ -3923,7 +4027,7 @@ export class CharacterVisual {
     const next = Number.isFinite(scale) ? Math.min(1.2, Math.max(1, scale)) : 1;
     if (next === this.presentationScale) return;
     this.presentationScale = next;
-    this.poseWrap.scale.setScalar(next * this.bodyScale);
+    this.poseWrap.scale.setScalar(next * this.bodyScale * this.raceScale);
   }
 
   /** A WOC player's chosen body size (ModularAppearance.bodyScale, clamped to
@@ -3940,7 +4044,7 @@ export class CharacterVisual {
     const next = clampWocBodyScale(scale);
     if (next === this.bodyScale) return false;
     this.bodyScale = next;
-    this.poseWrap.scale.setScalar(this.presentationScale * next);
+    this.poseWrap.scale.setScalar(this.presentationScale * next * this.raceScale);
     // each cull sphere lives in its mesh's own space: re-derive it for the body
     // now drawn, so its padding stays the cull core's rather than scaling too
     for (const mesh of this.casters) {
@@ -3948,6 +4052,59 @@ export class CharacterVisual {
       if (skinned.isSkinnedMesh) applySkinnedCullBounds(skinned, this.root, this.height);
     }
     return true;
+  }
+
+  /** A WOC player's race (ModularAppearance.race, woc_race_core.ts): its overall
+   *  size joins the body size on the pose wrap, and its drawn height follows the
+   *  head its race wears. The race's own body and head are what the model was
+   *  BUILT from (assets.ts wocBodyFile, the head dressing's type), so a body of
+   *  another race is another build (live_look_diff.ts bodyPickOf); this only sizes
+   *  the one it has. Presentation only, exactly like setBodyScale: the pick
+   *  capsule and the sim keep the authored size for every race. A no-op on every
+   *  other rig and on a repeat, so the renderer calls it every frame. True when
+   *  the drawn body changed. */
+  setRace(race: WocRace): boolean {
+    if (!this.def.wocCharacter || this.disposed || !this.model) return false;
+    if (race === this.race) return false;
+    this.race = race;
+    this.raceScale = WOC_RACE_DEFS[race].bodyScale;
+    this.raceHeight = wocRaceDrawnHeight(race, this.def.wocCharacter.fit);
+    this.poseWrap.scale.setScalar(this.presentationScale * this.bodyScale * this.raceScale);
+    for (const mesh of this.casters) {
+      const skinned = mesh as THREE.SkinnedMesh;
+      if (skinned.isSkinnedMesh) applySkinnedCullBounds(skinned, this.root, this.height);
+    }
+    // the far LOD is keyed by race: a body already dressed asks for its race's
+    if (this.wocFarParts) {
+      const farKey = wocFarPartsKey(
+        this.wocFarParts,
+        this.wocFarFiles,
+        this.wocFarHead,
+        this.wocFarBody(),
+      );
+      if (farKey !== this.wocFarKey) {
+        this.wocFarKey = farKey;
+        this.invalidateWocFar();
+      }
+    }
+    return true;
+  }
+
+  /** The body a far bake of this visual is of (woc_far_bake.ts WocFarBody): its race, and
+   *  whether its model stands on that race's own body file or on the shared base. The race
+   *  is the one the MODEL was built as when it draws a race body (the stamp on its root):
+   *  the bake must assemble that same body, whatever the host has told setRace so far. */
+  private wocFarBody(): WocFarBody {
+    const built = wocRaceBodyOf(this.model);
+    return { race: built ?? this.race, own: built !== null };
+  }
+
+  /** Whether the race body this body was built without is ready to build on (landed, and
+   *  its once-per-file prepare done: assets.ts wocRaceBodyReady): the host then rebuilds it
+   *  (live_look_diff.ts), exactly as it would for another body pick. False for a body that
+   *  draws its race's own, and on every other rig. One read per frame. */
+  wocRaceBodyLanded(): boolean {
+    return this.raceBodyAwaitedUrl !== null && wocRaceBodyReady(this.raceBodyAwaitedUrl);
   }
 
   setFerocityStage(stage: number): void {
@@ -5277,6 +5434,8 @@ export class CharacterVisual {
     this.wocArmor = null;
     this.wocHead?.dispose();
     this.wocHead = null;
+    this.raceConform?.dispose();
+    this.raceConform = null;
     this.wocFarTint?.dispose();
     this.wocFarTint = null;
     releaseWocArmorOf(this.model);
@@ -5400,7 +5559,11 @@ export class CharacterVisual {
 
   /** The posed head height used by the renderer's surface/submerged latch. */
   get swimHeadHeight(): number {
-    return (this.def.swimHeadHeight ?? this.baseHeight * SUBMERGED_HEAD_FRACTION) * this.bodyScale;
+    return (
+      (this.def.swimHeadHeight ?? this.baseHeight * SUBMERGED_HEAD_FRACTION) *
+      this.bodyScale *
+      this.raceHeight
+    );
   }
 
   get gait(): VisualDef['gait'] {
@@ -5433,6 +5596,7 @@ export class CharacterVisual {
     const head = this.firstPersonHeadBone;
     this.headHidden = hidden;
     if (!head) return;
+    // back at its race's own size (a gnome's head is bigger than the plain 1)
     head.scale.setScalar(hidden ? HEAD_HIDDEN_SCALE : 1);
     this.skeletonUpdates.markPoseChanged();
   }

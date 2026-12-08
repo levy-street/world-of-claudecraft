@@ -127,7 +127,9 @@ describe('per-system dial staging (round 12)', () => {
     // profile plus the full high post stack (SMAA + bloom + half-res AO),
     // ultra adds full-res AO and the 128-cell water field, insane the 4-tap
     // worn walk and the 8yd vista grid; shadows top out at the dial's 4096
-    // rung everywhere (it is capped at level 1).
+    // rung everywhere (it is capped at level 1). View Distance seeds Low on
+    // every preset below insane: zone fog (the classic arm) is the default
+    // view distance, and the fog-free vista is the dial's own opt-in.
     expect(advancedDialSeed(1)).toEqual({
       terrainDetail: 0,
       foliageDensity: 0,
@@ -169,7 +171,7 @@ describe('per-system dial staging (round 12)', () => {
       antiAliasing: 1,
       bloomQuality: 1,
       ambientOcclusion: 0.5,
-      viewDistance: 1,
+      viewDistance: 0.5,
       waterQuality: 1,
       characterDetail: 1,
       dynamicLights: 1,
@@ -395,6 +397,7 @@ describe('dial seeds versus the real gfx.ts tier ladder', () => {
       'terrainRelief',
       'terrainSplat',
       'bladeCarpetRadius',
+      'meadowDetail',
       'cliffScree',
       'canopyDetail',
       'surfaceDetail',
@@ -421,6 +424,7 @@ describe('dial seeds versus the real gfx.ts tier ladder', () => {
     const ultraKnobs = [
       'terrainRelief',
       'bladeCarpetRadius',
+      'meadowDetail',
       'cliffScree',
       'canopyDetail',
       'surfaceDetailTaps',
@@ -441,6 +445,7 @@ describe('dial seeds versus the real gfx.ts tier ladder', () => {
     expect(advancedFor(6).surfaceDetailClampK).toBe(insane.surfaceDetailClampK);
     expect(advancedFor(6).terrainRelief).toBe(insane.terrainRelief);
     expect(advancedFor(6).bladeCarpetRadius).toBe(insane.bladeCarpetRadius);
+    expect(advancedFor(6).meadowDetail).toBe(insane.meadowDetail);
 
     // The two whole-tier remaps compare by the PLAN each tier resolves to,
     // not the tier string (high and ultra share one vista plan; insane and
@@ -454,8 +459,10 @@ describe('dial seeds versus the real gfx.ts tier ladder', () => {
       [4, 'ultra'],
       [6, 'insane'],
     ] as const) {
+      // Against the PRESET's own vista arm, not the tier's row: every preset
+      // below insane runs zone fog (gfx.ts vistaTier), so the seed must too.
       expect(farVistaPlan(advancedFor(preset).vistaTier, false), `vista ${tier}`).toEqual(
-        farVistaPlan(tier, false),
+        farVistaPlan(settingsFor(tier, desktopHints).vistaTier, false),
       );
       expect(waterFieldPlan(advancedFor(preset).waterTier), `water ${tier}`).toEqual(
         waterFieldPlan(tier),

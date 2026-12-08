@@ -1,6 +1,14 @@
 import * as THREE from 'three';
-import { footprintDistance } from './policy_core';
+import { renderLayerDisabled } from '../render_dev_flags';
+import { footprintDistance, LOW_SCENERY_BUDGET, lowSourceReach } from './policy_core';
 import type { Bounds } from './types';
+
+/** Zone roots whose instanced children end at the near cap ONE INSTANCE AT A
+ * TIME, each handing over to its stand-in in the bands. The Evergarden's Great
+ * Maze is why the garden is here: 163 hedge pieces of 4,214 triangles drew
+ * whole from anywhere in the zone, two thirds of that zone's triangles on Low
+ * (counted 2026-11-24), because nothing ended them by distance. */
+const PACKED_ROOTS: readonly string[] = ['jungle-features', 'garden-features'];
 
 interface InstanceSource {
   root: THREE.Object3D;
@@ -18,7 +26,8 @@ interface ObjectSource {
   bounds: Bounds;
 }
 
-/** Owns only the prototype's static jungle packing and whole landmark color
+/** Owns the static instanced packing of the zone features (the prototype's
+ * jungle, and the Evergarden's Great Maze) and whole landmark color
  * visibility. Native props/towns/foliage consume the same cap through their
  * existing distance APIs. Shadow-enabled callers require a separate owner. */
 export class SceneryNearSources {
@@ -37,7 +46,15 @@ export class SceneryNearSources {
     )
       return;
     root.updateWorldMatrix(true, true);
-    if (root.name === 'jungle-features') {
+    if (
+      PACKED_ROOTS.includes(root.name) &&
+      // `?gardenpack=off`: the garden draws whole again, the before arm
+      !(root.name === 'garden-features' && renderLayerDisabled('gardenpack'))
+    ) {
+      // The jungle is the measured prototype: a batch it cannot pack is a bug
+      // and declines the whole session. A later root is packed where it can
+      // be and keeps its native draw where it cannot.
+      const strict = root.name === 'jungle-features';
       for (const child of root.children) {
         const mesh = child as THREE.InstancedMesh;
         if (!mesh.isInstancedMesh || this.entries.has(mesh)) continue;
@@ -46,10 +63,14 @@ export class SceneryNearSources {
           Object.values(mesh.geometry.attributes).some(
             (attribute) => (attribute as THREE.InstancedBufferAttribute).isInstancedBufferAttribute,
           )
-        )
-          throw new Error('Unsupported packed scenery attributes');
-        if (mesh.count !== mesh.instanceMatrix.count)
-          throw new Error('Scenery source already packed');
+        ) {
+          if (strict) throw new Error('Unsupported packed scenery attributes');
+          continue;
+        }
+        if (mesh.count !== mesh.instanceMatrix.count) {
+          if (strict) throw new Error('Scenery source already packed');
+          continue;
+        }
         if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
         const matrix = new THREE.Matrix4();
         const bounds: InstanceSource['bounds'] = [];
@@ -153,11 +174,14 @@ export class SceneryNearSources {
       this.lastZ = z;
       this.serial++;
       for (const entry of this.entries.values()) {
+        // a root may end its real models nearer than the tier's line (the garden)
+        const reach =
+          Math.min(cap, lowSourceReach(entry.root.name)) + LOW_SCENERY_BUDGET.placementMargin;
         for (let i = 0; i < entry.count; i++)
           entry.retained[i] =
             !cap ||
             exemptRoots?.has(entry.root) ||
-            footprintDistance(entry.bounds[i], x, z) <= cap + 4
+            footprintDistance(entry.bounds[i], x, z) <= reach
               ? 1
               : 0;
         this.pack(entry);

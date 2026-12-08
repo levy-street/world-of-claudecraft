@@ -165,11 +165,14 @@ describe('the shipped file list', () => {
   it('is the directory itself: the pin and the catalog name every file that ships', () => {
     const files = wocShippedFiles();
     expect(files.map((file) => file.url)).toEqual(wocFilesOnDisk());
-    // literal: 2 bases, 2 libraries, 54 armor files, 2 head cores, 20 hairstyles, 2 shared
-    // beard files, 2 handlebars, 16 under-armor atlases
+    // literal: 2 bases, 8 race bodies, 6 race faces (a race's own sculpted head per body
+    // type), 2 libraries, 54 armor files, 2 human head cores, 20 hairstyles, 2 shared beard
+    // files, 2 handlebars, 16 under-armor atlases
     const count = (kind: string) => files.filter((file) => file.kind === kind).length;
     expect(WOC_FILE_KINDS.map((kind) => [kind, count(kind)])).toEqual([
       ['base', 2],
+      ['raceBody', 8],
+      ['raceFace', 6],
       ['anims', 2],
       ['armorLow', 18],
       ['armorMedium', 18],

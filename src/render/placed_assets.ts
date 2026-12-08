@@ -49,7 +49,12 @@ import {
   grassPatchRadius,
   grassPatchSeed,
 } from './grass_patch';
-import { type InteriorSpec, interiorSpecFor, revealState } from './interior_reveal';
+import {
+  type InteriorSpec,
+  interiorSpecFor,
+  isRevealShellName,
+  revealState,
+} from './interior_reveal';
 import { cloneMaterialWithHooks } from './material_clone_hooks';
 import { applyMaterialFinishes, type MaterialSlot, materialSlots } from './material_finishes';
 import { mergeStaticMeshes } from './mesh_merge';
@@ -69,6 +74,7 @@ import { type MoverHit, type MoverUpdate, PlacedMovers } from './placed_movers';
 import { placedTextureTierPath } from './placed_texture_tier_core';
 import { adoptDynamicBudgetLight } from './point_light_budget';
 import { buildRockChainModel, buildRockModel, rockSeed } from './rock_gen';
+import { ROCK_RANGE_FLOOR, ROCK_RANGE_SHARE, sizeClassReach } from './size_range_core';
 import { refreshFrozenWorldMatrix } from './static_matrix';
 import { townStyledPlacedTemplate } from './town_styled_placed_assets';
 import { type TreeBuild, treeSeed } from './tree_gen';
@@ -511,6 +517,15 @@ const STOREY_GROUP_NAMES: readonly string[] = ['G_H1', 'G_H2', 'G_H3', 'G_INT*',
 /** Furniture stays undrawn until someone is this close to the building's edge
  *  (or inside it). The market is never split: it is open to the street. */
 const INTERIOR_DRAW_RANGE = 50;
+
+/** The one-piece outer shell of a hand-built lot's clone (interior_reveal.ts). */
+function revealShellOf(model: THREE.Object3D): THREE.Object3D | null {
+  let shell: THREE.Object3D | null = null;
+  model.traverse((o) => {
+    if (!shell && isRevealShellName(o.name)) shell = o;
+  });
+  return shell;
+}
 
 /** The furniture groups of an interior building clone (G_INT_L0, G_INT_H1...). */
 function interiorGroups(model: THREE.Object3D): THREE.Object3D[] {
@@ -1437,7 +1452,8 @@ export class PlacedAssetsView {
           model,
           spec: revealSpec,
           h1: model.getObjectByName('G_H1') ?? null,
-          h2: model.getObjectByName('G_H2') ?? null,
+          // a harbour lot has no roof group: its one-piece shell hides instead
+          h2: model.getObjectByName('G_H2') ?? (revealSpec.shell ? revealShellOf(model) : null),
           h3: model.getObjectByName('G_H3') ?? null,
           state: 0,
           ints: interiorGroups(model),
@@ -3030,7 +3046,12 @@ export class PlacedAssetsView {
         spriteKind === 'tree'
           ? lodDistsFor(GFX.leanFoliage, GFX.tier).treeFillFar
           : spriteKind === 'rock'
-            ? lodDistsFor(GFX.leanFoliage, GFX.tier).rockFar
+            ? Math.min(
+                lodDistsFor(GFX.leanFoliage, GFX.tier).rockFar,
+                // the scattered rocks' own handoff (size_range_core.ts): its
+                // far sprite starts there, so the placed model ends there too
+                sizeClassReach(fogFar, ROCK_RANGE_SHARE, true, ROCK_RANGE_FLOOR),
+              )
             : Number.POSITIVE_INFINITY;
       // `fogFar + 60` used to be the loose term here, a 60 yd grace so a
       // placement was never culled while still faintly visible through thin

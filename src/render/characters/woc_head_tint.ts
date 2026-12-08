@@ -68,7 +68,13 @@
 // after the emissive map chunk and its sheen after the roughness chunk, and found
 // nothing to hold on to while the includes were replaced outright.
 import * as THREE from 'three';
-import type { WocHeadTintedRole, WocLinearRgb, WocTintSurface } from './woc_head_look_core';
+import { MATERIAL_HOOK_TEXTURE_KEY } from '../material_texture_slots';
+import {
+  WOC_SKIN_TONE_BAND,
+  type WocHeadTintedRole,
+  type WocLinearRgb,
+  type WocTintSurface,
+} from './woc_head_look_core';
 import {
   WOC_HEAD_MERGE_MAX_SLOTS,
   WOC_HEAD_MERGE_ROLES,
@@ -93,13 +99,53 @@ export interface WocHeadTintUniforms {
   /** The target's sRGB hue, saturation and value, which is all the eye transfer reads of
    *  it: written with the colour, for the eye role alone. */
   readonly tintHsv: { value: THREE.Vector3 };
+  /** The skin mask of the map this material draws, on the `body` surface alone. */
+  readonly mask?: { value: THREE.Texture };
+  /** The skin band's reach in degrees (SKIN_BAND_GLSL `bd`), on the skin role alone. */
+  readonly band?: { value: THREE.Vector2 };
 }
 
-/** One shader variant of the patch: a role's own, or the body atlas's skin key. */
-type WocTintLayer = WocHeadTintedRole | 'skin_suit';
+/** One shader variant of the patch: a role's own, the shared body atlas's skin key, or a
+ *  race body's skin behind its map's skin mask. */
+type WocTintLayer = WocHeadTintedRole | 'skin_suit' | 'skin_body';
 
 function layerOf(role: WocHeadTintedRole, surface: WocTintSurface | undefined): WocTintLayer {
-  return role === 'skin' && surface === 'suit' ? 'skin_suit' : role;
+  if (role !== 'skin') return role;
+  return surface === 'suit' ? 'skin_suit' : surface === 'body' ? 'skin_body' : role;
+}
+
+// A race body's skin mask (woc_skin_mask_core.ts): which texels of its ONE map are skin.
+// Kept by the map's SOURCE (its image), the one object every material that draws the body
+// still shares on every tier, near and far: a material's own userData does not survive
+// clone() (which copies it through JSON), and a tier's derivation may draw a clone of the
+// texture itself (the far mesh's does), which shares its source. woc_race_body.ts registers
+// a mask once per body file.
+const skinMasks = new WeakMap<object, THREE.Texture>();
+let wholeSkin: THREE.DataTexture | null = null;
+
+/** Register the skin mask of the body that draws `map` (or any clone of it). The mask is
+ *  the map's to free: its GPU copy goes when the map itself is disposed (a body file's map
+ *  lives as long as the file is loaded; a mask drawn again after that uploads again). */
+export function registerWocSkinMask(map: THREE.Texture, mask: THREE.Texture): void {
+  skinMasks.set(map.source, mask);
+  map.addEventListener('dispose', () => mask.dispose());
+}
+
+/** The skin mask registered for a map (or for the texture it was cloned from), or null. */
+export function wocSkinMaskOf(map: THREE.Texture | null | undefined): THREE.Texture | null {
+  return (map && skinMasks.get(map.source)) ?? null;
+}
+
+/** The mask of a body with none registered: every texel skin, so the layer is the plain
+ *  skin band (never reached by a shipped body; a fixture's, and a body whose prepare has
+ *  not run). */
+function wholeSkinMask(): THREE.DataTexture {
+  if (!wholeSkin) {
+    wholeSkin = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat);
+    wholeSkin.name = 'woc skin mask: all skin';
+    wholeSkin.needsUpdate = true;
+  }
+  return wholeSkin;
 }
 
 /** The merged head material's uniforms: the role colours, then one row per slot. */
@@ -162,10 +208,12 @@ vec3 wocHtSrgb2Lin(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }
 
 /** The skin band: the weight `w` of a texel `c` against the reference `r`, with both
  *  luminances (`lc`, `lr`) left in scope for the transfer and the suit gate. The band is
- *  centred on the reference's hue, `rk.x` (off the CPU: woc_tint_hsv_core.ts). */
+ *  centred on the reference's hue, `rk.x` (off the CPU: woc_tint_hsv_core.ts), and reaches
+ *  `bd` degrees round it (whole to the first, none past the second): the human head's
+ *  WOC_SKIN_TONE_BAND everywhere but a race face that states its own (WocHeadTintRef.band). */
 const SKIN_BAND_GLSL = `vec3 hs = wocHtRgb2Hsv(wocHtLin2Srgb(c));
   float dh = mod((hs.x - rk.x) * 360.0 + 540.0, 360.0) - 180.0;
-  float w = 1.0 - smoothstep(14.0, 26.0, abs(dh));
+  float w = 1.0 - smoothstep(bd.x, bd.y, abs(dh));
   w *= smoothstep(0.08, 0.16, hs.y) * (1.0 - smoothstep(0.8, 0.92, hs.y));
   w *= smoothstep(0.08, 0.16, hs.z);
   vec3 lw = vec3(0.2126, 0.7152, 0.0722);
@@ -252,6 +300,24 @@ const LAYER_GLSL: Readonly<Record<WocTintLayer, string>> = {
   skin_suit: `${SKIN_BAND_GLSL}
   ${WOC_SUIT_SKIN_GATE_GLSL}
   ${SKIN_TRANSFER_GLSL}`,
+  // a race body: the band as a head piece keys it, behind the map's skin mask (a material
+  // drawn with no map has no clothes to keep the tone off)
+  skin_body: `${SKIN_BAND_GLSL}
+#ifdef USE_MAP
+  w *= texture2D(uWocHtMask, vMapUv).r;
+#endif
+  ${SKIN_TRANSFER_GLSL}`,
+};
+
+/** What a layer declares beside the shared uniforms (nothing, for all but one: the other
+ *  layers' programs stay byte for byte what they were). */
+const LAYER_UNIFORMS_GLSL: Readonly<Record<WocTintLayer, string>> = {
+  hair: '',
+  brow: '',
+  eye: '',
+  skin: 'uniform vec2 uWocHtBand;\n',
+  skin_suit: 'uniform vec2 uWocHtBand;\n',
+  skin_body: 'uniform sampler2D uWocHtMask;\nuniform vec2 uWocHtBand;\n',
 };
 
 /** What a per-role layer's body reads off the CPU, declared beside `t` and `r`. */
@@ -259,8 +325,9 @@ const LAYER_CONSTANTS_GLSL: Readonly<Record<WocTintLayer, string>> = {
   hair: '',
   brow: '',
   eye: '\n  vec2 rk = uWocHtRefHs;\n  vec3 tk = uWocHtTintHsv;',
-  skin: '\n  vec2 rk = uWocHtRefHs;',
-  skin_suit: '\n  vec2 rk = uWocHtRefHs;',
+  skin: '\n  vec2 rk = uWocHtRefHs;\n  vec2 bd = uWocHtBand;',
+  skin_suit: '\n  vec2 rk = uWocHtRefHs;\n  vec2 bd = uWocHtBand;',
+  skin_body: '\n  vec2 rk = uWocHtRefHs;\n  vec2 bd = uWocHtBand;',
 };
 
 /** The role a material was wrapped for, or null. */
@@ -279,6 +346,7 @@ export function attachWocHeadTint(
   role: WocHeadTintedRole,
   ref: WocLinearRgb,
   surface?: WocTintSurface,
+  band: readonly [number, number] = WOC_SKIN_TONE_BAND,
 ): WocHeadTintUniforms {
   const existing = uniformsOf.get(mat);
   if (existing) return existing;
@@ -292,6 +360,14 @@ export function attachWocHeadTint(
     refHs: { value: new THREE.Vector2(hue, saturation) },
     // the white the layer is born pointed at
     tintHsv: { value: new THREE.Vector3(0, 0, 1) },
+    ...(role === 'skin' && surface === 'body'
+      ? {
+          mask: {
+            value: wocSkinMaskOf((mat as THREE.MeshStandardMaterial).map) ?? wholeSkinMask(),
+          },
+        }
+      : null),
+    ...(role === 'skin' ? { band: { value: new THREE.Vector2(band[0], band[1]) } } : null),
   };
   hookWocHeadTint(mat, u);
   return u;
@@ -320,6 +396,15 @@ function hookWocHeadTint(mat: THREE.Material, u: WocHeadTintUniforms): void {
   const layer = layerOf(u.role, u.surface);
   uniformsOf.set(mat, u);
   mat.userData.wocHeadTint = layer;
+  // The mask reaches the shader as a compile-hook uniform, which no walk of a material's
+  // texture slots sees: kept on the material as its hook texture too, both texture walks
+  // find it (material_texture_slots.ts, texture_prewarm.ts), so it uploads with the body's
+  // other textures and never inside the body's first drawn frame. Set here, the one place
+  // a source and every clone of it pass: clone() copies neither the hook nor a property
+  // three does not know.
+  if (u.mask) {
+    (mat as unknown as Record<string, THREE.Texture>)[MATERIAL_HOOK_TEXTURE_KEY] = u.mask.value;
+  }
   const prev = mat.onBeforeCompile;
   const prevKey = mat.customProgramCacheKey();
   mat.onBeforeCompile = (shader, renderer) => {
@@ -329,8 +414,19 @@ function hookWocHeadTint(mat: THREE.Material, u: WocHeadTintUniforms): void {
     shader.uniforms.uWocHtMix = u.mix;
     shader.uniforms.uWocHtRefHs = u.refHs;
     shader.uniforms.uWocHtTintHsv = u.tintHsv;
+    if (u.mask) shader.uniforms.uWocHtMask = u.mask;
+    // (every skin layer declares the band: one with none of its own reads the human head's,
+    // never an unset zero width)
+    if (u.role === 'skin') {
+      shader.uniforms.uWocHtBand = u.band ?? {
+        value: new THREE.Vector2(WOC_SKIN_TONE_BAND[0], WOC_SKIN_TONE_BAND[1]),
+      };
+    }
     const fragment = shader.fragmentShader
-      .replace('void main() {', `${HELPERS}${HELPER_FUNCTIONS}void main() {`)
+      .replace(
+        'void main() {',
+        `${HELPERS}${LAYER_UNIFORMS_GLSL[layer]}${HELPER_FUNCTIONS}void main() {`,
+      )
       .replace(
         '#include <map_fragment>',
         `#include <map_fragment>
@@ -441,6 +537,8 @@ if (uWocHmMix > 0.0 && wocRef.a > 0.5) {
   vec3 o = c;
   if (wocRef.a < 1.5) {
     vec3 t = uWocHmTint[0];
+    // (a skin with its own band never folds: woc_head_merge_core.ts wocHeadMergeSlots)
+    vec2 bd = vec2(${WOC_SKIN_TONE_BAND[0].toFixed(1)}, ${WOC_SKIN_TONE_BAND[1].toFixed(1)});
     ${LAYER_GLSL.skin}
   } else if (wocRef.a < 2.5) {
     vec3 tk = uWocHmEyeHsv;

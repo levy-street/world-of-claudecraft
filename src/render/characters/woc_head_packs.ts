@@ -43,12 +43,16 @@ import { loadGltf } from '../assets/loader';
 import { logAssetMissOnce } from './asset_miss_log';
 import { prepareWocArmor, type WocRigidTemplate, wocRigBindOf } from './woc_armor_bind';
 import {
+  WOC_PIERCING_SITES,
+  WOC_RACE_PIERCING_METAL,
   type WocHeadLook,
   type WocHeadSlot,
   type WocHeadType,
   wocHeadAllUrls,
   wocHeadCoreUrl,
   wocHeadLookUrls,
+  wocHeadPiercingNode,
+  wocHeadPiercingUrl,
   wocHeadTypeForGender,
 } from './woc_head_catalog';
 import {
@@ -56,6 +60,7 @@ import {
   wocHeadLookFromAppearance,
   wocHeadTintRef,
 } from './woc_head_look_core';
+import { addWocHeadNeckTuck } from './woc_head_neck_tuck';
 import {
   type WocHeadFileState,
   wocHeadAppearanceUrls,
@@ -63,12 +68,21 @@ import {
   wocHeadPieceFiles,
   wocHeadSlotUrls,
 } from './woc_head_stream_core';
+import { prepareWocRaceConform } from './woc_race_conform';
+import { type WocRace, wocHeadTypeOfLook, wocRaceHeadType } from './woc_race_core';
+import { warpWocHeadTemplates, wocHeadTemplateAwaitsWarp } from './woc_race_head_warp';
+import { wocHeadWarpOf } from './woc_race_head_warp_core';
 
 /** userData keys a hung piece's meshes carry: their tint role and measured reference,
  *  read from the FILE material's name at hang time (a host's material pass may rebuild
  *  the material without its name: the low tier's Lambert). */
 export const WOC_HEAD_TINT_ROLE_KEY = 'wocHeadTintRole';
 export const WOC_HEAD_TINT_REF_KEY = 'wocHeadTintRef';
+/** ...and, on a race's own body alone, the surface it tints as (woc_race_body.ts stamps
+ *  it: a body is skin and clothes on one material, told apart by the map's skin mask). */
+export const WOC_HEAD_TINT_SURFACE_KEY = 'wocHeadTintSurface';
+/** ...and, on a race face's skin that states one, its own hue band (WocHeadTintRef.band). */
+export const WOC_HEAD_TINT_BAND_KEY = 'wocHeadTintBand';
 
 /** A failed fetch is retried no sooner than this after the failure. */
 const FILE_RETRY_MS = 8000;
@@ -79,6 +93,8 @@ interface FileEntry {
   failedAt: number;
   /** The file's pieces prepared against its fit's rig (on the first hang). */
   rigid: readonly WocRigidTemplate[] | null;
+  /** Each race head type's own copy of them (woc_race_head_warp.ts), on its first hang. */
+  raced?: Map<WocHeadType, readonly WocRigidTemplate[]>;
   /** The names of those pieces (wocHeadFilePieceNames), minted on the first ask. */
   names?: ReadonlySet<string>;
 }
@@ -208,7 +224,7 @@ const appearanceUrls = new WeakMap<object, { type: WocHeadType; urls: readonly s
 const defaultUrls = new Map<WocHeadType, readonly string[]>();
 
 function appearanceUrlsOf(fit: 'male' | 'female', app: WocHeadAppearanceInput): readonly string[] {
-  const type = wocHeadTypeForGender(fit);
+  const type = wocHeadTypeOfLook(fit, app);
   if (!app || typeof app !== 'object') {
     let urls = defaultUrls.get(type);
     if (!urls) {
@@ -319,31 +335,142 @@ const hungOn = new WeakMap<THREE.Object3D, MutableHeadRig>();
  *  keys its slots on the file material, whose name is the tint row. */
 const fileMaterials = new WeakMap<THREE.Object3D, THREE.Material>();
 
+/** A head file's piercing metal (its `metal_` materials: every piercing, nothing else). */
+const isMetal = (mat: THREE.Material): boolean => mat.name.startsWith('metal_');
+
+/** Each file metal's copy in the race piercing metal, one for every race body that wears it. */
+const raceMetals = new WeakMap<THREE.Material, THREE.Material>();
+
+/** `mat` as a race face draws it: a copy in WOC_RACE_PIERCING_METAL, its name and every other
+ *  setting kept (a colour is a uniform: the same program as the gold). */
+function raceMetalOf(mat: THREE.Material): THREE.Material {
+  let out = raceMetals.get(mat);
+  if (!out) {
+    const made = mat.clone() as THREE.MeshStandardMaterial;
+    const [r, g, b] = WOC_RACE_PIERCING_METAL;
+    made.color.setRGB(r, g, b);
+    raceMetals.set(mat, made);
+    out = made;
+  }
+  return out;
+}
+
 /** The pack material a hung piece mesh draws (null for a mesh this store did not hang). */
 export function wocHeadFileMaterial(mesh: THREE.Object3D): THREE.Material | null {
   return fileMaterials.get(mesh) ?? null;
 }
 
 /** A file's pieces prepared against a model's rig (once per file: every model of a fit
- *  shares the rig's bind), or null when the model has no rig. */
+ *  shares the rig's bind), or null when the model has no rig. A race head type wearing this
+ *  human head's pieces (a hairstyle, the beards) gets its own copy of them, moved onto its
+ *  face, once per file; its own core file (the face itself) is drawn as it is. */
 function rigidOf(
   entry: FileEntry,
   url: string,
   model: THREE.Object3D,
+  type: WocHeadType | null = null,
 ): readonly WocRigidTemplate[] | null {
-  if (entry.rigid) return entry.rigid;
-  const gltf = entry.gltf;
-  const rig = gltf ? wocRigBindOf(model) : null;
-  if (!gltf || !rig) return null;
-  const prepared = prepareWocArmor(cloneSkinned(gltf.scene), rig);
-  entry.rigid = prepared.rigid;
-  if (prepared.templates.length > 0 || prepared.refused.length > 0) {
-    logAssetMissOnce(
-      `woc-head-skinned:${url}`,
-      `WOC head file ${url}: skinned pieces are not drawn (the contract is rigid pieces on the head bone)`,
-    );
+  if (!entry.rigid) {
+    const gltf = entry.gltf;
+    const rig = gltf ? wocRigBindOf(model) : null;
+    if (!gltf || !rig) return null;
+    const prepared = prepareWocArmor(cloneSkinned(gltf.scene), rig);
+    entry.rigid = prepared.rigid;
+    // a head may ship the shape the back of its neck takes under a collar: it comes off the
+    // morph path here, once per file, so the head draws as a plain mesh (woc_race_conform.ts
+    // syncHeads moves it). A head with no such shape is left as it is. A human head's base
+    // piece gets its neck tucked under a collar as a face shape of its own, as a race face
+    // ships it (woc_head_neck_tuck.ts), before anything is cloned from it. That shape lands on
+    // the loaded file's own geometry (the clone above shares it), so the cached scene's base
+    // mesh carries one target more than its own influences: nothing draws the cached scene;
+    // anything that ever does must draw these prepared pieces instead.
+    for (const part of prepared.rigid) {
+      prepareWocRaceConform(part.node);
+      addWocHeadNeckTuck(part.node);
+    }
+    if (prepared.templates.length > 0 || prepared.refused.length > 0) {
+      logAssetMissOnce(
+        `woc-head-skinned:${url}`,
+        `WOC head file ${url}: skinned pieces are not drawn (the contract is rigid pieces on the head bone)`,
+      );
+    }
   }
-  return entry.rigid;
+  // (a race's own core file is its sculpted face: the race's already, never moved)
+  if (!type || !wocHeadWarpOf(type) || url === wocHeadCoreUrl(type)) return entry.rigid;
+  entry.raced ??= new Map();
+  let raced = entry.raced.get(type);
+  if (!raced) {
+    raced = warpWocHeadTemplates(type, entry.rigid);
+    entry.raced.set(type, raced);
+  }
+  return raced;
+}
+
+/** The work-queue label kind of reshaping a head file's pieces for a race head type
+ *  (woc_race_head_warp.ts): its own kind, so the budget learns what a reshape costs apart
+ *  from a hang, which then only clones. The head type follows it. */
+export const WOC_HEAD_WARP_LABEL = 'woc-head-warp';
+
+/** The race head templates `names` picks out of a resident file (every piece when null) that
+ *  are still to be reshaped for `type` and are not hung on `model` already. */
+function awaitingWarp(
+  model: THREE.Object3D,
+  type: WocHeadType,
+  url: string,
+  names: readonly string[] | null,
+): WocRigidTemplate[] {
+  const entry = files.get(url);
+  // (a file not prepared yet is prepared by the hang unit, never by a frame's ask)
+  if (!entry?.gltf || !entry.rigid || !wocHeadWarpOf(type)) return [];
+  const rigid = rigidOf(entry, url, model, type);
+  const named = entry.rigid;
+  if (!rigid || !named) return [];
+  const existing = hungOn.get(model);
+  const out: WocRigidTemplate[] = [];
+  for (let at = 0; at < rigid.length; at++) {
+    // (a piece's name is read off the human template: reading the race's would make it)
+    const name = named[at].node.name;
+    if (names && !names.includes(name)) continue;
+    if (existing?.pieces.has(name)) continue;
+    if (wocHeadTemplateAwaitsWarp(rigid[at])) out.push(rigid[at]);
+  }
+  return out;
+}
+
+/**
+ * Whether hanging these pieces of a resident head file on a model of a race head type would
+ * first reshape any of them (a piece no body of the race has hung yet): the head dressing
+ * then reshapes them in a work-queue unit of their own (warpWocHeadPieces, under
+ * WOC_HEAD_WARP_LABEL) before it asks for the hang. False for a human head type, a file not
+ * resident, and pieces made already.
+ */
+export function wocHeadPiecesAwaitWarp(
+  model: THREE.Object3D,
+  type: WocHeadType,
+  url: string,
+  names: readonly string[] | null,
+): boolean {
+  const entry = files.get(url);
+  if (!entry?.gltf || !wocHeadWarpOf(type) || url === wocHeadCoreUrl(type)) return false;
+  // a file no body has hung yet: its prepare and the race's reshape both wait for the unit
+  // (never paid by a frame's ask)
+  if (!entry.rigid) return true;
+  return awaitingWarp(model, type, url, names).length > 0;
+}
+
+/** Prepare the file if no body has, and reshape now the pieces wocHeadPiecesAwaitWarp found
+ *  waiting (the warp unit's work): each made on its node's first read, so the hang after
+ *  finds it made and only clones. */
+export function warpWocHeadPieces(
+  model: THREE.Object3D,
+  type: WocHeadType,
+  url: string,
+  names: readonly string[] | null,
+): void {
+  const entry = files.get(url);
+  if (!entry?.gltf) return;
+  rigidOf(entry, url, model, type);
+  for (const part of awaitingWarp(model, type, url, names)) void part.node;
 }
 
 /** Whether a geometry carries morph targets (a face piece the sliders move). */
@@ -382,15 +509,19 @@ export function hangWocHeadPieces(
 ): WocHeadHang | null {
   const entry = files.get(url);
   if (!entry?.gltf) return null;
-  const rigid = rigidOf(entry, url, model);
-  if (!rigid) return null;
+  const rigid = rigidOf(entry, url, model, type);
+  // the human templates, index for index: a piece's name is read off these, so a race's
+  // copy is made only for the pieces that hang (woc_race_head_warp.ts)
+  const named = entry.rigid;
+  if (!rigid || !named) return null;
   const existing = hungOn.get(model);
   const stem = url.slice(url.lastIndexOf('/') + 1).replace(/\.glb$/, '');
   const byBone = new Map<string, THREE.Group>();
   const pieces = new Map<string, THREE.Object3D>();
   const meshes: THREE.Mesh[] = [];
-  for (const part of rigid) {
-    const name = part.node.name;
+  for (let at = 0; at < rigid.length; at++) {
+    const part = rigid[at];
+    const name = named[at].node.name;
     if (names && !names.includes(name)) continue;
     if (existing?.pieces.has(name)) continue;
     let wrapper = byBone.get(part.bone);
@@ -415,12 +546,19 @@ export function hangWocHeadPieces(
         mesh.geometry = geometryLodVariant(mesh.geometry, lod);
       }
       meshes.push(mesh);
-      const mat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+      let mat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+      // a race face wears its human head's piercings in its own metal (the material it draws
+      // from here on, near and far: race heads never fold into the merged head)
+      if (mat && !Array.isArray(mesh.material) && wocHeadWarpOf(type) && isMetal(mat)) {
+        mat = raceMetalOf(mat);
+        mesh.material = mat;
+      }
       if (mat) fileMaterials.set(mesh, mat);
       const tint = mat ? wocHeadTintRef(type, mat.name) : null;
       if (tint) {
         mesh.userData[WOC_HEAD_TINT_ROLE_KEY] = tint.role;
         mesh.userData[WOC_HEAD_TINT_REF_KEY] = [...tint.ref];
+        if (tint.band) mesh.userData[WOC_HEAD_TINT_BAND_KEY] = [...tint.band];
       }
     });
     wrapper.add(clone);
@@ -485,7 +623,9 @@ export function hangWocHeadFile(
  * file of the type's library that is resident) not hung on it yet. Returns the model's
  * head (every piece hung on it so far), or null when none is. A character in the game
  * never hangs a file whole (hangWocHeadAtBuild hangs its look's pieces): this is for a
- * host that dresses once and prunes itself.
+ * host that dresses once and prunes itself. A race face's piercings ship in its human
+ * head's core: out of that file only the piercings hang, never the human head itself, and
+ * only beside the race's own face (they settle on it).
  */
 export function hangWocHead(
   model: THREE.Object3D,
@@ -493,7 +633,18 @@ export function hangWocHead(
   urls: readonly string[] = wocHeadAllUrls(type),
   lod: GeometryLodLevel = 'lod0',
 ): WocHeadRig | null {
-  for (const url of urls) hangWocHeadFile(model, type, url, lod);
+  const piercings = wocHeadPiercingUrl(type);
+  const borrowed = piercings !== wocHeadCoreUrl(type);
+  for (const url of urls)
+    if (!borrowed || url !== piercings) hangWocHeadFile(model, type, url, lod);
+  if (
+    borrowed &&
+    urls.includes(piercings) &&
+    wocHeadRigOf(model)?.files.has(wocHeadCoreUrl(type))
+  ) {
+    const names = WOC_PIERCING_SITES.map((site) => wocHeadPiercingNode(type, site));
+    hangWocHeadPieces(model, type, piercings, names, lod);
+  }
   return wocHeadRigOf(model);
 }
 
@@ -576,8 +727,11 @@ export function hangWocHeadAtBuild(
   fit: 'male' | 'female',
   lod: GeometryLodLevel = 'lod0',
   born?: WocHeadBorn,
+  /** The race whose head this body wears, for a body built with no look to read it off
+   *  (a preview, the far bake's throwaway). */
+  race?: WocRace,
 ): void {
-  const type = wocHeadTypeForGender(fit);
+  const type = race ? wocRaceHeadType(race, fit) : wocHeadTypeOfLook(fit, born);
   builtAs.set(model, { type, lod });
   ensureWocHeadFile(wocHeadCoreUrl(type));
   if (born === undefined) return;

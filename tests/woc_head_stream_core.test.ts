@@ -18,6 +18,7 @@ import {
   wocHeadAllUrls,
   wocHeadCoreUrl,
   wocHeadLookUrls,
+  wocHeadPiercingUrl,
   wocHeadTuckMorph,
   wocHeadVisibleNodes,
 } from '../src/render/characters/woc_head_catalog';
@@ -159,6 +160,14 @@ describe('wocHeadPieceFiles', () => {
       expect([...files.keys()].sort()).toEqual([...wocHeadAllNodes(type)].sort());
       expect([...new Set(files.values())].sort()).toEqual(wocHeadAllUrls(type).sort());
     }
+    // a race face's own core, the human hair and beard files it wears, and its human head's
+    // core, where the piercings it wears ship
+    for (const type of ['oa', 'ob', 'ga', 'gb', 'na', 'nb'] as const) {
+      const files = wocHeadPieceFiles(type);
+      expect([...new Set(files.values())].sort(), type).toEqual(wocHeadAllUrls(type).sort());
+      expect(wocHeadAllUrls(type), type).toContain(wocHeadPiercingUrl(type));
+      expect(wocHeadPiercingUrl(type), type).not.toBe(wocHeadCoreUrl(type));
+    }
     expect(wocHeadPieceFiles('a').get('WocHead_A_beard_handlebar')).toBe(HANDLEBAR);
     expect(wocHeadPieceFiles('a').get('WocHead_A_beard_goatee')).toBe(BEARDS);
     expect(wocHeadPieceFiles('a').get('WocHead_A_piercing_lip')).toBe(wocHeadCoreUrl('a'));
@@ -180,6 +189,20 @@ describe('wocHeadBareLook', () => {
   it('a look that is already bare is itself', () => {
     const bare: WocHeadLook = { ...A, hair: 'bald', beard: 'none' };
     expect(wocHeadBareLook('a', bare)).toBe(bare);
+  });
+
+  it("takes a race face's piercings off too: they ship in another file, and join later", () => {
+    const gnome: WocHeadLook = { ...WOC_HEAD_TYPES.na.defaults, piercing: 'full' };
+    const bare = wocHeadBareLook('na', gnome);
+    expect(bare.piercing).toBe('none');
+    // in the world it goes live on its own face, the piercings left off until their file is in
+    const faceOnly = (node: string) => !node.includes('_piercing_') && !node.includes('_hair_');
+    const live = wocHeadLiveLook('na', gnome, faceOnly, true);
+    expect(live?.piercing).toBe('none');
+    // ...and once they are, they draw
+    expect(wocHeadDrawnLook('na', gnome, live ?? bare, () => true).piercing).toBe('full');
+    // a human head's piercings ride its own core: they stay as picked
+    expect(wocHeadBareLook('a', { ...A, piercing: 'full' }).piercing).toBe('full');
   });
 });
 
@@ -368,6 +391,36 @@ describe('wocHeadDrawnMorphs', () => {
     const helmed = wocHeadDrawnMorphs(state, state.look, true);
     expect(helmed[WOC_HEAD_BALD_CROWN_MORPH]).toBe(1);
     expect(helmed[wocHeadTuckMorph('long')]).toBe(1);
+  });
+
+  it("holds the goblin man's jaw to the human chin under headgear, a player's narrower kept", () => {
+    // his sculpted jaw is wider at its corners than a hood's cowl fitted round the human head
+    // (WocHeadOpening.underHelm): under headgear it softens to the human head's own default
+    const goblin = (chinWidth: number) =>
+      wocHeadLookFromAppearance(
+        { ...DEFAULT_APPEARANCE, gender: 'male', race: 'goblin', headShape: { chinWidth } },
+        'ga',
+      );
+    const own = goblin(0);
+    expect(own.morphs.FS_Chin_Softness).toBe(0);
+    expect(WOC_HEAD_TYPES.ga.opens?.underHelm).toEqual({ chinWidth: 0.65 });
+    expect(wocHeadDrawnMorphs(own, own.look, true).FS_Chin_Softness).toBe(0.65);
+    // bare, his own jaw
+    expect(wocHeadDrawnMorphs(own, own.look, false).FS_Chin_Softness).toBe(0);
+    // a collar alone is no headgear on his face
+    expect(wocHeadDrawnMorphs(own, own.look, false, true).FS_Chin_Softness).toBe(0);
+    // a player's own narrower chin goes further than the floor, and stays
+    const narrow = goblin(0.9);
+    expect(wocHeadDrawnMorphs(narrow, narrow.look, true).FS_Chin_Softness).toBe(0.9);
+    // no other face is held: an orc's heavy jaw stays his own under a helm
+    const orc = wocHeadLookFromAppearance(
+      { ...DEFAULT_APPEARANCE, gender: 'male', race: 'orc', headShape: { chinWidth: 0 } },
+      'oa',
+    );
+    expect(wocHeadDrawnMorphs(orc, orc.look, true).FS_Chin_Softness).toBe(0);
+    for (const type of Object.keys(WOC_HEAD_TYPES) as WocHeadType[]) {
+      if (type !== 'ga') expect(WOC_HEAD_TYPES[type].opens?.underHelm, type).toBeUndefined();
+    }
   });
 });
 

@@ -25,14 +25,23 @@ import {
   biomeHazeUniforms,
   hasBiomeHazeField,
 } from './biome_haze_field';
+import {
+  BLADE_COMB_UNIFORM,
+  CARPET_GROUND_DARK,
+  CARPET_GROUND_FAR,
+  CARPET_GROUND_UNIFORM,
+  meadowStrokeGlsl,
+} from './blade_width_zone_core';
 import { runBoundedLane } from './build_lane_core';
 import { isCanvasDrawableImage } from './canvas_drawable';
 import { type ChunkGrid, type GroundPendingAt, orderCellsForEntry } from './chunk_residency_core';
 import { GFX, type GfxSettings, SUN_DIR, sharedUniforms } from './gfx';
+import { groundSetFromQuery, PHOTO_GROUND_SET } from './ground_set_core';
 import {
   cellCountsAsPending,
   islandIsolationActive,
   islandScopeStreamsZone,
+  realGroundRect,
 } from './island_isolation_core';
 import {
   hasNightLightField,
@@ -40,6 +49,7 @@ import {
   nightLightFragmentGlsl,
   nightLightUniforms,
 } from './night_light_field';
+import { offRealGround, setRealGroundRect } from './real_ground_core';
 import { renderLayerDisabled } from './render_dev_flags';
 import { activeTerrainGridBox } from './terrain_grid_core';
 
@@ -63,6 +73,13 @@ const richTerrainSplat = (): boolean =>
 import { getGrassGroundBake } from './grass_ground_bake';
 import { groundPaletteVersion } from './ground_palette_override_core';
 import { idleSlot } from './idle_queue';
+import { lowGroundUniform, prepareLowGround } from './low_ground';
+import {
+  LOW_GROUND_BROAD_YD,
+  LOW_GROUND_PARS_GLSL,
+  LOW_GROUND_TILE_YD,
+  lowGroundColorGlsl,
+} from './low_ground_core';
 import {
   GRASS_BAKE_PATCH_YARDS,
   GRASS_PAINT_GAIN,
@@ -70,6 +87,7 @@ import {
   SAND_PAINT_GAIN,
   SAND_PAINT_GRAIN,
 } from './meadow_tuning';
+import { GHOST_MARK_ANCHOR, NO_INK_GLSL } from './occluder_dither_fade';
 import {
   beginChunkGeometry,
   buildChunkCutFine,
@@ -129,7 +147,10 @@ export const CHUNK_SIZE = 60;
 const IDLE_BUILD_TIMEOUT_MS = 200;
 
 // ---------------------------------------------------------------------------
-// Real PBR splat layers (ambientCG 1K, shipped under public/textures/terrain).
+// The splat layers, shipped under public/textures/terrain. Meadow, earth and
+// rock wear the painted set by default (scripts/assets/eastbrook_ground); the
+// ambientCG 1K photo layers they replaced are the `?ground=photo` fallback,
+// and sand, mud and snow are photo layers on either set.
 // Kicked off at module import and registered with the preload gate, so by the
 // time buildTerrain runs the resolved textures are available synchronously.
 // ---------------------------------------------------------------------------
@@ -142,19 +163,22 @@ function prepareTerrainTex(key: string, file: string, srgb: boolean): Promise<vo
   const existing = terrainTexTasks.get(key);
   if (existing) return existing;
   const url = `/textures/terrain/${file}`;
-  // The ambientCG NORMAL maps ship a KTX2 sibling and are requested
+  // The ambientCG NORMAL maps (sand on either ground set; grass, dirt and rock
+  // on the `?ground=photo` fallback) ship a KTX2 sibling and are requested
   // compressed: they stay GPU-compressed instead of decoding to a full
   // 1024x1024 RGBA bitmap each, and they bind directly as samplers. The
   // vertical flip is baked into the container at compress time, so `srgb`
-  // here only still selects the anisotropy budget.
+  // here only still selects the anisotropy budget. The painted set's normal
+  // maps are PNG with no sibling, so they take the plain image path.
   // The six COLOUR layers deliberately stay raw JPG: buildSplatAlbedoArray
   // drawImages them into the packed DataArrayTexture (a CompressedTexture's
   // image is not a CanvasImageSource, and binding one here took the renderer
   // down at world build), and on every tier that loads them the packed array
   // is the resident form anyway, so compressing the pack SOURCE bought
-  // nothing. GroundAO_Packed.png is also NOT converted: it is a packed DATA
-  // texture whose measured per-channel statistics are baked into shader
-  // constants (see the "Measured sds" comment below), and a lossy block
+  // nothing. The packed relief texture (GroundAO_Packed.png on the photo
+  // layers, the painted set's own beside it) is also NOT converted: it is a
+  // packed DATA texture whose measured per-channel statistics are baked into
+  // shader constants (see the "Measured sds" comment below), and a lossy block
   // encode would shift them.
   const task = (
     url.toLowerCase().endsWith('.jpg') && !srgb
@@ -173,26 +197,61 @@ function prepareTerrainTex(key: string, file: string, srgb: boolean): Promise<vo
   return task;
 }
 
+// Which ground set the overworld wears (ground_set_core.ts owns the switch and
+// its allowlist): the painted set by default, and the photo layers it replaced
+// under `?ground=photo`, so the two grounds can be looked at side by side from
+// the same spot. Read once at module load, because the layers are resolved once
+// per page; a headless host without a location wears the default. Comments
+// further down still call a splat layer's image its "photo layer", whichever
+// set it comes from: the name predates the painted set.
+const GROUND_SET = groundSetFromQuery(typeof location === 'undefined' ? '' : location.search);
+/** File prefix of the painted set in use, or null on the photo layers. */
+const PAINTED_GROUND = GROUND_SET === PHOTO_GROUND_SET ? null : GROUND_SET;
+
 /** Prepare the terrain texture channel selected by an explicit target profile. */
 export function prepareTerrainProfileAssets(target: Readonly<GfxSettings>): Promise<void> {
-  if (!target.terrainSplat) return Promise.resolve();
+  // The Lambert terrain paints from one small tile array of its own.
+  if (!target.terrainSplat) return prepareLowGround();
   const tasks = [
-    prepareTerrainTex('grassC', 'Grass001_Color.jpg', true),
-    prepareTerrainTex('grassN', 'Grass001_NormalGL.jpg', false),
-    // Ground023 (leaf-littered packed earth), not Ground048: at the splat tile
-    // scale 048 is one uniform high-frequency crumble (measured large/fine
-    // luminance-std ratio 0.21, saturation 0.39, R/G 1.35) and paths read as
-    // pink carpet. 023 carries real medium-scale features (ratio 0.47), an
-    // earthier desaturated hue (R/G 1.15, saturation 0.26), a clean row/col
-    // variance ratio (1.34, no corduroy) and a usable AO map (sd 0.117).
-    prepareTerrainTex('dirtC', 'Ground023_Color.jpg', true),
-    prepareTerrainTex('dirtN', 'Ground023_NormalGL.jpg', false),
-    // Rock026 (fractured cliff plates), not Rock051: Rock051's striations are
-    // directional (anisotropy 2.57), and wall-projecting them at one scale is
-    // what gave mountainsides the vertical corduroy. Rock051 stays on disk for
-    // voxel_terrain.
-    prepareTerrainTex('rockC', 'Rock026_Color.jpg', true),
-    prepareTerrainTex('rockN', 'Rock026_NormalGL.jpg', false),
+    // Meadow, earth and rock: the painted layer by default, and under
+    // `?ground=photo` the photo layer it replaced (the notes on the earth and
+    // the rock below are about those two photo layers).
+    prepareTerrainTex(
+      'grassC',
+      PAINTED_GROUND ? `${PAINTED_GROUND}_Meadow_Color.jpg` : 'Grass001_Color.jpg',
+      true,
+    ),
+    prepareTerrainTex(
+      'grassN',
+      PAINTED_GROUND ? `${PAINTED_GROUND}_Meadow_NormalGL.png` : 'Grass001_NormalGL.jpg',
+      false,
+    ),
+    // The photo earth is Ground023 (leaf-littered packed earth), not Ground048:
+    // at the splat tile scale 048 is one uniform high-frequency crumble
+    // (measured large/fine luminance-std ratio 0.21, saturation 0.39, R/G 1.35)
+    // and paths read as pink carpet. 023 carries real medium-scale features
+    // (ratio 0.47), an earthier desaturated hue (R/G 1.15, saturation 0.26), a
+    // clean row/col variance ratio (1.34, no corduroy) and a usable AO map
+    // (sd 0.117).
+    prepareTerrainTex(
+      'dirtC',
+      PAINTED_GROUND ? `${PAINTED_GROUND}_Earth_Color.jpg` : 'Ground023_Color.jpg',
+      true,
+    ),
+    // (The painted set has no earth or rock normal map to load: it draws flat detail
+    // normals by design, buildSplatNormalArray below. Its meadow keeps one, which the
+    // Wildheart Basin floor reads through terrainSplatTexture.)
+    ...(PAINTED_GROUND ? [] : [prepareTerrainTex('dirtN', 'Ground023_NormalGL.jpg', false)]),
+    // The photo rock is Rock026 (fractured cliff plates), not Rock051: Rock051's
+    // striations are directional (anisotropy 2.57), and wall-projecting them at
+    // one scale is what gave mountainsides the vertical corduroy. Rock051 stays
+    // on disk for voxel_terrain.
+    prepareTerrainTex(
+      'rockC',
+      PAINTED_GROUND ? `${PAINTED_GROUND}_Rock_Color.jpg` : 'Rock026_Color.jpg',
+      true,
+    ),
+    ...(PAINTED_GROUND ? [] : [prepareTerrainTex('rockN', 'Rock026_NormalGL.jpg', false)]),
     prepareTerrainTex('sandC', 'Ground080_Color.jpg', true),
     prepareTerrainTex('sandN', 'Ground080_NormalGL.jpg', false),
     prepareTerrainTex('mudC', 'Ground071_Color.jpg', true),
@@ -202,22 +261,36 @@ export function prepareTerrainProfileAssets(target: Readonly<GfxSettings>): Prom
     // missing"). On a frost-biome map with the auto-texture rules off, snow
     // owns everything unpainted, so the whole map went blank. Snow004 is the
     // same palette with 6x the contrast (mean 209, sd 13.4); Snow002 (sd 21.8)
-    // is available if more relief is wanted. Authored maps only: the built-in
-    // world keeps the snow it shipped with (the key is resolved once per page,
-    // and a page never swaps between the built-in world and an authored one).
+    // is available if more relief is wanted. Authored maps take Snow004; the
+    // built-in world wears the painted snow with the painted set (drifts in the
+    // same hand as the meadow, at a fifth of Snow010A's download) and keeps the
+    // blank photo only under `?ground=photo`. The key is resolved once per page,
+    // and a page never swaps between the built-in world and an authored one.
     prepareTerrainTex(
       'snowC',
-      isBuiltinWorldActive() ? 'Snow010A_Color.jpg' : 'Snow004_Color.jpg',
+      !isBuiltinWorldActive()
+        ? 'Snow004_Color.jpg'
+        : PAINTED_GROUND
+          ? `${PAINTED_GROUND}_Snow_Color.jpg`
+          : 'Snow010A_Color.jpg',
       true,
     ),
-    // The packs' relief channels, packed offline into one RGBA texture by
+    // The photo packs' relief channels, packed offline into one RGBA texture by
     // scripts/assets/pack_ground_ao.mjs (R grass AO, G dirt AO, B rock height,
     // A sand AO): one sampler instead of four keeps the splat material under
     // the 16-sampler fragment limit. B is a Rock026+Rock060 displacement blend,
     // not an AO map: Rock026's authored AO is near-white, and displacement is
     // the honest cavity signal for the new rocks. Linear data: cavity = dark,
-    // open surface = bright.
-    prepareTerrainTex('groundAO', 'GroundAO_Packed.png', false),
+    // open surface = bright. The painted set binds its own pack in the same
+    // layout (scripts/assets/eastbrook_ground/build.py): each painting's own
+    // shade in R, G and B, aimed at the mean and spread of the photo channel it
+    // stands in for because the shader's relief constants are measured from
+    // that pack, with the photo pack's sand channel kept in A.
+    prepareTerrainTex(
+      'groundAO',
+      PAINTED_GROUND ? `GroundAO_Packed_${PAINTED_GROUND}.png` : 'GroundAO_Packed.png',
+      false,
+    ),
   ];
   return Promise.all(tasks).then(() => undefined);
 }
@@ -229,9 +302,9 @@ export function hasTerrainSplatAssets(): boolean {
     TERRAIN_TEX.grassC &&
       TERRAIN_TEX.grassN &&
       TERRAIN_TEX.dirtC &&
-      TERRAIN_TEX.dirtN &&
+      (PAINTED_GROUND !== null || TERRAIN_TEX.dirtN) &&
       TERRAIN_TEX.rockC &&
-      TERRAIN_TEX.rockN &&
+      (PAINTED_GROUND !== null || TERRAIN_TEX.rockN) &&
       TERRAIN_TEX.sandC &&
       TERRAIN_TEX.sandN &&
       TERRAIN_TEX.mudC &&
@@ -954,8 +1027,59 @@ const GRASS_PAINT_RING_GLSL = `
               uCarpetRing.z, distance(vWPos.xz, uCarpetRing.xy));
             vec3 wocPlainSample = WOC_ALB(tuv, WOC_L_GRASS) * uPlainLift;
             float wocPlainGrain = clamp(dot(wocPlainSample, vec3(0.299, 0.587, 0.114)) * 0.4 + 0.88, 0.92, 1.06);
-            grassAlb = mix(mix(vec3(0.92), grassAlb, 0.35) * wocPlainGrain, grassAlb, wocPaintT);
+            // uCarpetGround (blade_width_zone_core.ts): a zone look may swap the
+            // pale floor for a darker meadow tone; 0 is the shipped floor exactly
+            vec3 wocCarpetFloor = mix(mix(vec3(0.92), grassAlb, 0.35) * wocPlainGrain,
+              grassAlb * vec3(${CARPET_GROUND_DARK.map((c) => c.toFixed(2)).join(', ')}), uCarpetGround);
+            ${meadowStrokeGlsl('vWPos.xz', 'wocNearStroke')}
+            vec3 wocFarPaint = grassAlb * wocNearStroke * mix(vec3(1.0),
+              vec3(${CARPET_GROUND_FAR.map((c) => c.toFixed(2)).join(', ')}), uCarpetGround);
+            grassAlb = mix(wocCarpetFloor, wocFarPaint, wocPaintT);
           }`;
+
+// The same meadow where NO blades stand on it (Medium): there the baked artwork
+// is the whole of the grass, and from a chase camera that is a few pale strokes
+// on one flat tone, with the painted meadow the tier already loads nowhere to
+// be seen. So the painting's own light and shade goes over the bake, as a ratio
+// round one (a luma, never a colour: the palette stays the vertex tint's), in
+// the two sizes and with the bent grain the Low ground uses (low_ground_core.ts,
+// whose notes say why). Two reads of the array that is bound anyway.
+const PLAIN_MEADOW_GLSL = `
+          if ( uCarpetRing.z <= 0.0 && uMeadowPaint.y > 0.0 ) {
+            vec2 wocMBend = abs(fract(wocTPlane.yx * vec2(0.0413, 0.0347)) - 0.5) * 2.0;
+            wocMBend = wocMBend * wocMBend * (3.0 - 2.0 * wocMBend);
+            float wocMDist = length(vViewPosition);
+            float wocMNear = dot(WOC_ALB((wocTPlane + (wocMBend - 0.5) * 4.0)
+              * ${(1 / LOW_GROUND_TILE_YD.meadow).toFixed(5)}, WOC_L_GRASS), vec3(0.2126, 0.7152, 0.0722)) * uMeadowPaint.x;
+            float wocMBroad = dot(WOC_ALB(vec2(
+              dot(wocTPlane, vec2(${(0.8141 / LOW_GROUND_BROAD_YD).toFixed(5)}, ${(0.5807 / LOW_GROUND_BROAD_YD).toFixed(5)})),
+              dot(wocTPlane, vec2(-${(0.5807 / LOW_GROUND_BROAD_YD).toFixed(5)}, ${(0.8141 / LOW_GROUND_BROAD_YD).toFixed(5)}))),
+              WOC_L_GRASS), vec3(0.2126, 0.7152, 0.0722)) * uMeadowPaint.x;
+            // a soft shoulder: the painting's brightest blades are three times
+            // its mean, which over a sunlit tint is only white
+            wocMNear /= 0.485 + 0.485 * wocMNear;
+            wocMBroad /= 0.485 + 0.485 * wocMBroad;
+            float wocMFar = smoothstep(14.0, 48.0, wocMDist);
+            grassAlb *= mix(1.0, wocMNear, uMeadowPaint.y * mix(1.0, 0.5, wocMFar))
+              * mix(1.0, wocMBroad, uMeadowPaint.y * 0.7 * smoothstep(9.0, 16.0, wocMDist));
+            // lights lean warm and shade cool, as painted
+            grassAlb *= mix(vec3(0.965, 1.0, 1.03), vec3(1.045, 1.0, 0.92),
+              clamp((wocMNear - 0.5) * 1.1, 0.0, 1.0) * uMeadowPaint.y + 0.5 * (1.0 - uMeadowPaint.y));
+          }`;
+/** How strongly the painting reads on a meadow with no blades on it. */
+const PLAIN_MEADOW_STRENGTH = 0.85;
+
+/** The painting's normaliser and strength for PLAIN_MEADOW_GLSL: off when the
+ *  layer's mean is unknown. The packer's mean is the sRGB mean raised to 2.2,
+ *  which sits a little under the true linear one; 0.94 is what it is short by
+ *  on the painted meadow. */
+function plainMeadowPaint(mean: readonly [number, number, number] | null): THREE.Vector2 {
+  if (!mean) return new THREE.Vector2(0, 0);
+  const luma = mean[0] * 0.2126 + mean[1] * 0.7152 + mean[2] * 0.0722;
+  return luma > 1e-4
+    ? new THREE.Vector2(0.94 / luma, PLAIN_MEADOW_STRENGTH)
+    : new THREE.Vector2(0, 0);
+}
 
 // The meadow-continuum grass layer: when the ground bake exists, the grass
 // albedo is the BAKED blade artwork (grass_ground_bake.ts) sampled ONCE at
@@ -992,7 +1116,7 @@ function grassBakeAlbedoGlsl(rich: boolean): string {
         vec2 combPerp = vec2(0.0, 1.0);
         vec3 grassAlb = vec3(0.0);
         if ( wocHasGrass ) {
-          grassAlb = texture2D(uGrassBake, wocTPlane * ${uvScale}).rgb;${GRASS_PAINT_RING_GLSL}
+          grassAlb = texture2D(uGrassBake, wocTPlane * ${uvScale}).rgb;${GRASS_PAINT_RING_GLSL}${PLAIN_MEADOW_GLSL}
         }`;
   return comb;
 }
@@ -1188,11 +1312,20 @@ function compressedMips(tex: THREE.Texture | undefined): MipLevel[] | null {
  */
 function buildSplatNormalArray(t: Record<string, THREE.Texture>): SplatNormalArray {
   if (splatNormalCache?.complete) return splatNormalCache;
+  // The painted set wears FLAT detail normals, on purpose: its relief is painted
+  // into the colour, and it was signed off looking that way. So it ships no earth
+  // or rock normal map at all (prepareTerrainProfileAssets loads none), and the
+  // flat array is the finished answer here, built once instead of retried on
+  // every material. Giving the painted ground real detail normals would change
+  // how every yard of it takes the light: a look review, not a clean-up
+  // (scripts/assets/eastbrook_ground/build.py can write the maps for one).
+  const flatByDesign = PAINTED_GROUND !== null;
   const sources = SPLAT_NORMAL_LAYERS.map((k) => t[k] as THREE.CompressedTexture | undefined);
   const chains = sources.map(compressedMips);
   const first = sources[0];
   const firstChain = chains[0];
   const compatible =
+    !flatByDesign &&
     first !== undefined &&
     firstChain !== null &&
     chains.every(
@@ -1253,7 +1386,7 @@ function buildSplatNormalArray(t: Record<string, THREE.Texture>): SplatNormalArr
   applyTextureAnisotropy(texture, 'normal');
   texture.needsUpdate = true;
   splatNormalCache?.texture.dispose();
-  splatNormalCache = { texture, complete: compatible };
+  splatNormalCache = { texture, complete: compatible || flatByDesign };
   return splatNormalCache;
 }
 
@@ -1451,7 +1584,10 @@ function buildSplatMaterial(
       // case is then a slight tone step under the dense carpet, never a
       // blown-out ground.
       sh.uniforms.uCarpetRing = sharedUniforms.uCarpetRing;
+      sh.uniforms.uCarpetGround = CARPET_GROUND_UNIFORM;
+      sh.uniforms.uBladeComb = BLADE_COMB_UNIFORM;
       sh.uniforms.uPlainLift = { value: plainGrassLift(albedo.grassMean, grassBake.mean) };
+      sh.uniforms.uMeadowPaint = { value: plainMeadowPaint(albedo.grassMean) };
     }
     // The live terrain-detail shed level (terrain_detail_shed_core.ts), by shared reference.
     if (terrainReliefLevel() >= 2) sh.uniforms.uReliefSteps = sharedUniforms.uReliefSteps;
@@ -1512,7 +1648,7 @@ function buildSplatMaterial(
         uniform sampler2DArray uAlb;
         uniform sampler2DArray uNrm;
         uniform sampler2D uMacro, uGroundAO;
-        ${grassBake ? 'uniform sampler2D uGrassBake;\n        uniform vec3 uCarpetRing;\n        uniform vec3 uPlainLift;' : ''}
+        ${grassBake ? 'uniform sampler2D uGrassBake;\n        uniform vec3 uCarpetRing;\n        uniform vec3 uPlainLift;\n        uniform vec2 uMeadowPaint;\n        uniform float uCarpetGround;\n        uniform vec4 uBladeComb;' : ''}
         ${hasPaint ? PAINT_LAYER_UNIFORMS_GLSL : ''}
         ${terrainReliefLevel() >= 2 ? 'uniform float uReliefSteps;' : ''}
         ${SPLAT_ALBEDO_GLSL}
@@ -1520,6 +1656,7 @@ function buildSplatMaterial(
         ${GROUND_RELIEF_GLSL}
         ${BRUSH_RING_GLSL}`,
       )
+      .replace(GHOST_MARK_ANCHOR, NO_INK_GLSL)
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
@@ -2145,8 +2282,22 @@ function buildSplatMaterial(
                  + sandAlb * wocHW.w;`
         }
         // snow cover on the peaks/rim, by baked per-vertex weight
-        if ( wocHasSnow )
-          alb = mix(alb, WOC_ALB(tuv * 0.7, WOC_L_SNOW)${grassBake ? ' * vtint35' : ''}, vExtra.y);
+        if ( wocHasSnow ) {
+          vec3 snowAlb = WOC_ALB(tuv * 0.7, WOC_L_SNOW);
+          ${
+            authoredLook
+              ? ''
+              : `// The top-down UV smears down a steep snowfield, which the painted
+          // drifts show and the blank photo before them never could: steep
+          // faces blend to the two wall planes the way the rock does.
+          float snowWallW = clamp((0.78 - an.y) * 4.0, 0.0, 1.0);
+          if ( snowWallW > 0.0 )
+            snowAlb = mix(snowAlb, mix(
+              WOC_ALB(vWPos.xy * 0.154, WOC_L_SNOW),
+              WOC_ALB(vWPos.zy * 0.154, WOC_L_SNOW), axisW), snowWallW);`
+          }
+          alb = mix(alb, snowAlb${grassBake ? ' * vtint35' : ''}, vExtra.y);
+        }
         // Wet shoreline: within ~1.85u above the waterline (WATER_LEVEL is
         // inlined from src/sim/world.ts at material build), sand and dirt
         // warm into a wave-washed golden damp sheen instead of dark grey mud,
@@ -2425,15 +2576,23 @@ export const terrainInternalsForTest = {
     return buildSplatMaterial(normal, makeBrushUniforms());
   },
   finishChunkGeometry,
+  /** The packed detail-normal array for a set of loaded layers, and whether
+   *  the packer counts it finished (never rebuilt). */
+  splatNormalArray(layers: Record<string, THREE.Texture>): {
+    texture: THREE.Texture;
+    complete: boolean;
+  } {
+    return buildSplatNormalArray(layers);
+  },
 };
 
 function buildLambertMaterial(brush: BrushUniforms): THREE.MeshLambertMaterial {
-  const detail = groundDetailTexture();
-  // strip-planar uv: keep the legacy ~2.25u texture period in both axes
-  detail.repeat.set(160, 480);
+  // The generated detail map is no longer sampled (the painted tile array of
+  // low_ground_core.ts replaced it), but the generators in textures.ts share one
+  // random stream: not drawing it would re-deal every texture generated after it.
+  groundDetailTexture();
   const mat = new THREE.MeshLambertMaterial({
     vertexColors: true,
-    map: detail,
     emissive: GFX.lowPlus ? 0x182014 : 0x000000,
     emissiveIntensity: GFX.lowPlus ? 0.08 : 1,
   });
@@ -2452,13 +2611,13 @@ function buildLambertMaterial(brush: BrushUniforms): THREE.MeshLambertMaterial {
     sh.uniforms.uWocTime = sharedUniforms.uTime;
     sh.uniforms.uWocDayNight = sharedUniforms.uDayNight;
     sh.uniforms.uWocWaterLevel = { value: WATER_LEVEL };
+    sh.uniforms.uWocGround = lowGroundUniform();
     sh.vertexShader = sh.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
         varying vec3 vWocWPos;
         varying vec3 vWocWNorm;
-        varying float vWocCamDist;
         varying vec2 vWocLowMask;`,
       )
       .replace(
@@ -2466,128 +2625,16 @@ function buildLambertMaterial(brush: BrushUniforms): THREE.MeshLambertMaterial {
         `#include <begin_vertex>
         vWocWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vWocWNorm = normalize(mat3(modelMatrix) * objectNormal);
-        vWocCamDist = length((modelViewMatrix * vec4(transformed, 1.0)).xyz);
-        #if defined( USE_UV ) || defined( USE_MAP )
-        vWocLowMask = uv;
-        #else
-        vWocLowMask = vec2(0.0);
-        #endif`,
+        // the chunk builder packs the ground mask into the uv channel here
+        vWocLowMask = uv;`,
       );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
-        `#include <common>
-        varying vec3 vWocWPos;
-        varying vec3 vWocWNorm;
-        varying float vWocCamDist;
-        varying vec2 vWocLowMask;
-        uniform float uWocFillBoost;
-        uniform float uWocTime;
-        uniform vec3 uWocDayNight;
-        uniform float uWocWaterLevel;
+        `#include <common>${LOW_GROUND_PARS_GLSL}
         ${BRUSH_RING_GLSL}`,
       )
-      .replace(
-        '#include <map_fragment>',
-        `#ifdef USE_MAP
-        vec2 wocDetailUv = vec2(
-          (vWocWPos.x + ${WORLD_MAX_X.toFixed(1)}) / ${(WORLD_MAX_X * 2).toFixed(1)},
-          (vWocWPos.z - ${WORLD_MIN_Z.toFixed(1)}) / ${(WORLD_MAX_Z - WORLD_MIN_Z).toFixed(1)}
-        ) * vec2(160.0, 480.0);
-        diffuseColor *= texture2D( map, wocDetailUv );
-        #endif`,
-      )
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        vec3 wocLowN = normalize(vWocWNorm);
-        float wocSlopeUp = clamp(wocLowN.y, 0.0, 1.0);
-        float wocRelY = vWocWPos.y - uWocWaterLevel;
-        float wocDayLuma = clamp(dot(uWocDayNight, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
-        float wocNightLift = 1.0 - smoothstep(0.22, 0.75, wocDayLuma);
-        float wocLowBase = mix(0.66, 0.94, wocNightLift);
-        float wocLowRigCalib = mix(wocLowBase, 1.0, clamp((uWocFillBoost - 1.0) * 0.5, 0.0, 1.0));
-        diffuseColor.rgb *= wocLowRigCalib;
-        float wocDetailFade = 1.0 - smoothstep(32.0, 135.0, vWocCamDist);
-        float wocRoadRaw = clamp(vWocLowMask.x, 0.0, 1.0);
-        float wocSandRaw = clamp(vWocLowMask.y, 0.0, 1.0);
-        float wocGrassW = smoothstep(0.005, 0.07, diffuseColor.g - diffuseColor.r * 1.01)
-          * smoothstep(0.015, 0.10, diffuseColor.g - diffuseColor.b * 1.20)
-          * (1.0 - smoothstep(0.15, 0.45, wocRoadRaw))
-          * (1.0 - smoothstep(0.15, 0.45, wocSandRaw))
-          * smoothstep(0.55, 0.80, wocSlopeUp)
-          * smoothstep(-0.2, 0.9, wocRelY);
-        float wocMWave = sin(vWocWPos.x * 0.14 + vWocWPos.z * 0.11)
-          * cos(vWocWPos.x * 0.09 - vWocWPos.z * 0.15) * 0.5 + 0.5;
-        float wocMMacro = sin(vWocWPos.x * 0.032 - vWocWPos.z * 0.027) * 0.5 + 0.5;
-        float wocClump = sin(vWocWPos.x * 1.65 + vWocWPos.z * 1.25)
-          * cos(vWocWPos.x * 1.15 - vWocWPos.z * 1.85) * 0.5 + 0.5;
-        float wocBlade = sin(vWocWPos.x * 4.8 - vWocWPos.z * 3.9 + wocClump * 2.1)
-          * cos(vWocWPos.x * 3.4 + vWocWPos.z * 5.2) * 0.5 + 0.5;
-        float wocMeadowSweep = clamp(wocMWave * 0.62 + wocMMacro * 0.38, 0.0, 1.0);
-        vec3 wocGrassMod = mix(vec3(0.88, 0.94, 0.89), vec3(1.01, 1.03, 0.90), wocMeadowSweep);
-        wocGrassMod *= mix(
-          1.0,
-          0.90 + 0.16 * (wocClump * 0.62 + wocBlade * 0.38),
-          wocDetailFade * 0.80
-        );
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * wocGrassMod, wocGrassW);
-        float wocSandW = wocSandRaw * smoothstep(0.55, 0.80, wocSlopeUp);
-        float wocSandRip = sin(vWocWPos.x * 0.85 + vWocWPos.z * 0.65) * 0.018;
-        vec3 wocBeachTone = mix(
-          diffuseColor.rgb,
-          vec3(0.50 + wocSandRip, 0.43 + wocSandRip * 0.8, 0.28 + wocSandRip * 0.5),
-          0.42
-        );
-        diffuseColor.rgb = mix(diffuseColor.rgb, wocBeachTone, wocSandW * 0.72);
-        float wocWetShoreW = smoothstep(0.55, -0.05, wocRelY) * smoothstep(-0.45, 0.02, wocRelY);
-        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.80, 0.75, 0.68), wocWetShoreW * 0.40);
-        float wocPebble = sin(vWocWPos.x * 3.2 + vWocWPos.z * 2.7)
-          * cos(vWocWPos.x * 2.4 - vWocWPos.z * 3.6) * 0.5 + 0.5;
-        float wocRut = sin(vWocWPos.x * 0.95 - vWocWPos.z * 0.85 + wocMWave * 1.8) * 0.5 + 0.5;
-        float wocEdgeN = (sin(vWocWPos.x * 0.58 + vWocWPos.z * 0.49)
-          * cos(vWocWPos.x * 0.41 - vWocWPos.z * 0.63)) * 0.11
-          + (wocPebble - 0.5) * 0.06;
-        float wocDirtW = smoothstep(0.24, 0.58, wocRoadRaw + wocEdgeN * smoothstep(0.04, 0.22, wocRoadRaw))
-          * (1.0 - wocSandW * 0.85)
-          * smoothstep(0.52, 0.76, wocSlopeUp);
-        float wocPathCore = smoothstep(0.56, 0.84, wocRoadRaw + wocEdgeN * 0.5) * wocDirtW;
-        float wocPathEdge = clamp(wocDirtW - wocPathCore, 0.0, 1.0);
-        vec3 wocRoadTone = mix(
-          diffuseColor.rgb * 1.16,
-          vec3(0.35, 0.29, 0.21),
-          0.38
-        );
-        wocRoadTone *= 1.0 + wocPathCore * 0.10 - wocPathEdge * 0.08;
-        wocRoadTone *= mix(
-          1.0,
-          0.88 + 0.20 * (wocPebble * 0.65 + wocRut * 0.35),
-          wocDetailFade * 0.85
-        );
-        diffuseColor.rgb = mix(diffuseColor.rgb, wocRoadTone, wocDirtW * 0.88);
-        diffuseColor.rgb *= 1.0 - wocPathEdge * 0.09;
-        float wocCliffW = 1.0 - smoothstep(0.55, 0.80, wocSlopeUp);
-        float wocRockPatch = sin(vWocWPos.x * 0.11 + vWocWPos.z * 0.09 + sin(vWocWPos.z * 0.05 - vWocWPos.x * 0.06) * 1.6) * 0.5 + 0.5;
-        float wocRockGrain = sin(vWocWPos.x * 0.42 + vWocWPos.z * 0.37) * cos(vWocWPos.x * 0.31 - vWocWPos.z * 0.46) * 0.5 + 0.5;
-        vec3 wocCliffTone = mix(
-          vec3(0.28, 0.32, 0.36),
-          vec3(0.40, 0.41, 0.39),
-          wocRockPatch * 0.65 + wocRockGrain * 0.35 * wocDetailFade
-        );
-        diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, wocCliffTone, 0.42), wocCliffW);
-        float wocSunFace = dot(wocLowN, normalize(vec3(0.45, 0.78, 0.42)));
-        float wocSlopeRelief = clamp((1.0 - wocSlopeUp) * 2.2, 0.0, 1.0);
-        diffuseColor.rgb *= mix(1.0, clamp(0.76 + 0.34 * wocSunFace, 0.68, 1.12), wocSlopeRelief);
-        float wocSubDepth = max(0.0, -wocRelY);
-        float wocSubW = smoothstep(-0.06, -1.65, wocRelY);
-        float wocCaust = max(0.0, sin(vWocWPos.x * 0.9 + uWocTime * 1.4) * cos(vWocWPos.z * 0.85 - uWocTime * 1.1));
-        vec3 wocSeaBedCol = mix(
-          diffuseColor.rgb * vec3(0.76, 0.82, 0.84) + vec3(0.025, 0.05, 0.05) * wocCaust * wocDayLuma,
-          vec3(0.03, 0.14, 0.24),
-          smoothstep(0.25, 4.0, wocSubDepth)
-        );
-        diffuseColor.rgb = mix(diffuseColor.rgb, wocSeaBedCol, wocSubW * 0.82);`,
-      )
+      .replace('#include <color_fragment>', lowGroundColorGlsl())
       .replace(
         '#include <lights_fragment_begin>',
         `#include <lights_fragment_begin>
@@ -2600,7 +2647,8 @@ function buildLambertMaterial(brush: BrushUniforms): THREE.MeshLambertMaterial {
         `#include <emissivemap_fragment>
         totalEmissiveRadiance += vec3(0.02, 0.10, 0.12) * wocSubW * wocDayLuma * (1.0 - smoothstep(0.0, 3.2, wocSubDepth));
         totalEmissiveRadiance += wocBrushRing(vWocWPos.xz);`,
-      );
+      )
+      .replace(GHOST_MARK_ANCHOR, NO_INK_GLSL);
   };
   return mat;
 }
@@ -2825,6 +2873,7 @@ export function buildTerrain(seed: number, priorityPoint?: { x: number; z: numbe
   let lastVisibilityX = Number.NaN;
   let lastVisibilityZ = Number.NaN;
   let lastVisibilityFar = Number.NaN;
+  let lastVisibilityScoped = false;
   let lastVisibilityChunkCount = -1;
   // Camera position the LOD rings were last evaluated (and claimCell clamps
   // against). Seeded from the entry point so the very first zone builds -
@@ -3527,6 +3576,7 @@ export function buildTerrain(seed: number, priorityPoint?: { x: number; z: numbe
     },
     groundResidency: (view: { x: number; z: number }) => {
       islandScoped = islandIsolationActive(view.x, view.z);
+      setRealGroundRect(realGroundRect(view.x, view.z));
       return residency;
     },
     cancelStreaming(): void {
@@ -3588,10 +3638,12 @@ export function buildTerrain(seed: number, priorityPoint?: { x: number; z: numbe
         camX === lastVisibilityX &&
         camZ === lastVisibilityZ &&
         fogFar === lastVisibilityFar &&
+        islandScoped === lastVisibilityScoped &&
         chunks.length === lastVisibilityChunkCount
       ) {
         return;
       }
+      lastVisibilityScoped = islandScoped;
       lastVisibilityX = camX;
       lastVisibilityZ = camZ;
       lastVisibilityFar = fogFar;
@@ -3601,7 +3653,12 @@ export function buildTerrain(seed: number, priorityPoint?: { x: number; z: numbe
       for (const chunk of chunks) {
         const dx = Math.max(Math.abs(camX - chunk.x) - chunk.half, 0);
         const dz = Math.max(Math.abs(camZ - chunk.z) - chunk.half, 0);
-        chunk.mesh.visible = fogFar > 0 && dx * dx + dz * dz < fogFarSq;
+        // A chunk where the scope has no real ground (a mainland zone still
+        // in memory while the player stands on the island) is hidden: the far
+        // ground draws there now (real_ground_core.ts) and must not show
+        // through a real one.
+        chunk.mesh.visible =
+          fogFar > 0 && dx * dx + dz * dz < fogFarSq && !offRealGround(chunk.x, chunk.z);
       }
       // Camera-distance LOD: re-evaluate the rings every LOD_EVAL_STEP yards
       // of travel (or whenever chunks attached/detached) and queue re-meshes.

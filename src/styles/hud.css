@@ -5688,6 +5688,31 @@
        the horizontal strip packs its buttons flush (owner request). */
     gap: 0;
   }
+  /* Compact launcher (body.hud-compact, set by main.ts from
+     hudNeedsCompactLayout in game/view_defaults_core.ts): the HUD is scaled
+     past what this window's height fits, so the two 11-button columns, which
+     meet the minimap cluster with no gap at scale 1 in an 830px window, fold
+     into one four-wide grid about half as tall. That is what lets a laptop
+     window run a larger HUD without the launcher climbing into the minimap.
+     The horizontal rail is the player's own choice and is left alone. */
+  body.hud-compact:not(.menu-rail-horizontal) #side-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 34px);
+    gap: 4px 2px;
+    justify-items: end;
+  }
+  body.hud-compact:not(.menu-rail-horizontal) .side-buttons-col {
+    display: contents;
+  }
+  /* In the grid every launcher shares ONE stacking context (the columns that
+     separated them are display: contents), so a flyout tucked under its own
+     button at z-index -1 would also slide under every neighbour to its left.
+     The hovered (or focused) button lifts itself into its own context: its
+     flyout still sits behind its own face and now paints over the row. */
+  body.hud-compact:not(.menu-rail-horizontal) .micro-btn:hover,
+  body.hud-compact:not(.menu-rail-horizontal) .micro-btn:focus-visible {
+    z-index: 3;
+  }
   .micro-btn {
     cursor: var(--cursor-point);
     font-weight: bold;
@@ -5877,12 +5902,16 @@
 
   /* ---------- chat frame ---------- */
   /* width shrinks on narrower screens so the chat never overlaps the centred
-     bottom bar (≈612px wide); caps at 370px when there's room. */
+     bottom bar (≈612px wide); caps at 370px when there's room. The half
+     viewport is divided by --ui-scale: #ui is zoomed, so a bare 50vw is the
+     UNSCALED half width, and at any UI Scale above 1 the frame kept its full
+     width while the bar it must clear grew toward it (they overlapped from
+     about 108% in a 1470px window). */
   #chatlog-wrap {
     position: absolute;
     left: 12px;
     bottom: 8px;
-    width: min(var(--chat-w), calc(50vw - 330px));
+    width: min(var(--chat-w), calc(50vw / var(--ui-scale, 1) - 330px));
   }
   #chatlog-tabs {
     /* Stay a single clean row as tabs are added: never wrap the "+" to its own

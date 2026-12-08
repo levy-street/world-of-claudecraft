@@ -269,6 +269,14 @@ describe('attachWocHeadMergedTint: the fragment stage on the standard shader', (
   const { fragmentShader } = compile(merged().mat);
   const main = fragmentShader.indexOf('void main() {');
 
+  it("draws every skin slot in the human head's band, stated in its own text", () => {
+    // literal: a skin with a band of its own never folds (wocHeadMergeSlots), so the merged
+    // skin branch declares the human band itself rather than reading a uniform
+    expect(fragmentShader).toContain('vec2 bd = vec2(14.0, 26.0);');
+    expect(fragmentShader).not.toContain('uWocHtBand');
+    expect(fragmentShader).toContain('float w = 1.0 - smoothstep(bd.x, bd.y, abs(dh));');
+  });
+
   it("samples one of four textures, picked by the layer, with three's own lookup switched off", () => {
     // beside the core atlas on `map`: the hairstyle's, the beard's and the scalp cap's
     for (const sampler of ['uWocHmHair', 'uWocHmBeard', 'uWocHmScalp']) {

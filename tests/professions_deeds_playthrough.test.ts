@@ -353,7 +353,19 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // the wander fix around those huts (an idle pick inside a hut wall is
     // skipped for one more pause, mob/locomotion.ts): the murlocs' wander draws
     // move, so the shared stream forks again; the koi now lands on session index 3.
-    expect(koiSession).toBe(30);
+    // Re-hunted for the hand-built town lots and props (every town building on
+    // the main map rebuilt on the same walls with a room of its own, and the
+    // props, lamps and castle pieces remade: scripts/assets/eastbrook_houses/):
+    // building annexes, prop colliders and the trees and rocks the live-world
+    // document clears round the placed houses are world-gen inputs, so the
+    // shared stream forks again; the koi now lands on session index 3.
+    // Re-hunted for trunks that collide at their species' width
+    // (src/sim/tree_species.ts: a great oak or a colossus is three times the
+    // one slim circle every tree had) and the six trees cleared where that
+    // width closed something authored (src/sim/decoration_exclusions.ts): tree
+    // colliders are world-gen inputs every wandering mob walks round, so the
+    // shared stream forks again; the koi now lands on session index 16.
+    expect(koiSession).toBe(16);
     expect(sawBiteOnKoiSession).toBe(true); // the celebration follows the bite moment
     expect(meta.deedsEarned.has('col_glimmerfin')).toBe(false); // grant sweeps at the tick tail
     const evs = sim.tick();
@@ -418,19 +430,23 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // Re-recorded in order after composing the permanent loot-quality craft
     // draws with the current release world/combat stream. The real gather
     // events land at 114, 169 and 20, after the merged koi session at 9.
+    // Re-recorded in order, one at a time, for the hand-built town lots and
+    // props named at the koi hunt above (69, 157, 21 to 19, 125, 105).
+    // Re-recorded in order, one at a time, for the species-wide trunk colliders
+    // named at the koi hunt above (19, 125, 105 to 282, 5, 47).
     const hunts: { nodeId: string; deedId: string; itemId: string; hitAt: number }[] = [
-      { nodeId: 'ore_eastbrook_1', deedId: 'col_pristine_vein', itemId: 'copper_ore', hitAt: 69 },
+      { nodeId: 'ore_eastbrook_1', deedId: 'col_pristine_vein', itemId: 'copper_ore', hitAt: 282 },
       {
         nodeId: 'wood_eastbrook_1',
         deedId: 'col_ancient_heartwood',
         itemId: 'ironbark_log',
-        hitAt: 157,
+        hitAt: 5,
       },
       {
         nodeId: 'herb_eastbrook_1',
         deedId: 'col_moonlit_bloom',
         itemId: 'silverleaf_herb',
-        hitAt: 21,
+        hitAt: 47,
       },
     ];
     for (const hunt of hunts) {
@@ -509,8 +525,10 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // painted towns and the Mirefen tavern (#4525) yield 5; the solid Mirefen
     // mudfin huts (named at the koi hunt above) yield 7; the wander fix around
     // those huts (named at the koi hunt above) yields 0, a real first-harvest
-    // hit (hitAt starts at -1), not a skipped hunt.
-    expect(hitAt).toBe(1);
+    // hit (hitAt starts at -1), not a skipped hunt; the hand-built town lots
+    // and props (named at the koi hunt above) yield 1; the species-wide trunk
+    // colliders (named at the koi hunt above) yield 4.
+    expect(hitAt).toBe(4);
     const specimen = meta.inventory.find((s) => s.itemId === 'pristine_hide');
     // The signature rides materialSources, not instance.signer (the two are
     // mutually exclusive; corpse_harvest_grant.test.ts / corpse_harvest_sim.test.ts

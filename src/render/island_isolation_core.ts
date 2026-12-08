@@ -64,6 +64,16 @@ export function islandIsolationActive(x: number, z: number): boolean {
 }
 
 /**
+ * The ground a real terrain chunk can stand on from this viewpoint: the
+ * island's own rectangle under the isolated scope, the whole world (null)
+ * anywhere else. real_ground_core.ts hands it to the far ground, the foliage
+ * and the terrain so none of them treats the never-built mainland as real.
+ */
+export function realGroundRect(x: number, z: number): typeof ISLAND_RECT | null {
+  return islandIsolationActive(x, z) ? ISLAND_RECT : null;
+}
+
+/**
  * Is this zone worth streaming under the isolated scope? Only the island's
  * own zone: every other rectangle is across the water, hidden behind the
  * panorama, and unreachable without the ferry.

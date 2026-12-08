@@ -1235,6 +1235,31 @@ describe('create handler appearance', () => {
     expect(stored).toEqual({ gender: 'female', hair: 'fantasybraid', skinLight: 0.8 });
   });
 
+  it('stores the race a look names, and drops one that is not a plain id', async () => {
+    // The race is one more allowlisted key of the look (src/world_api/appearance.ts). The
+    // server never reads what it means: an id it has never heard of is stored as posted
+    // and drawn as a human by every client (woc_race_core.ts wocRaceOf).
+    const createCharacterCapped = vi.fn(async (..._args: unknown[]) => charRow({ id: 12 }));
+    setCharactersDbForTests({ createCharacterCapped });
+    const post = (appearance: Record<string, unknown>) =>
+      callHandler('POST', '/api/characters', {
+        account: { accountId: 7, scope: 'full' },
+        body: { name: 'Valid', class: 'warrior', appearance },
+      });
+    expect((await post({ gender: 'male', race: 'orc' })).status).toBe(200);
+    expect(createCharacterCapped.mock.calls[0][5]).toEqual({ gender: 'male', race: 'orc' });
+    expect((await post({ gender: 'male', race: 'future_race' })).status).toBe(200);
+    expect(createCharacterCapped.mock.calls[1][5]).toEqual({
+      gender: 'male',
+      race: 'future_race',
+    });
+    // free text, or anything but a string, never reaches the row
+    expect((await post({ gender: 'male', race: 'Orc Warlord!' })).status).toBe(200);
+    expect(createCharacterCapped.mock.calls[2][5]).toEqual({ gender: 'male' });
+    expect((await post({ gender: 'male', race: { id: 'orc' } })).status).toBe(200);
+    expect(createCharacterCapped.mock.calls[3][5]).toEqual({ gender: 'male' });
+  });
+
   it('hides the helm by default so the authored face is what enters the world', async () => {
     const createCharacterCapped = vi.fn(async (..._args: unknown[]) => charRow({ id: 12 }));
     setCharactersDbForTests({ createCharacterCapped });
@@ -1383,7 +1408,7 @@ describe('roster appearance echoes', () => {
     // charselectLook reads exactly these two fields off the roster row; a
     // handler that hardcoded null/false would silently draw every row as a
     // bare class rig with the helm on, and nothing else would fail.
-    const look = { gender: 'female', hair: 'highbun' };
+    const look = { gender: 'female', hair: 'highbun', race: 'goblin' };
     authedDb({
       listCharacters: async () => [
         charRow({ id: 1, name: 'Designed', appearance: look, state: st({ helmHidden: true }) }),

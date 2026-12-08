@@ -18,6 +18,8 @@ export interface TreeHideIndexEntry {
   x: number;
   z: number;
   r: number;
+  /** The canopy radius, where the fade also tests the crown (tree_hide_fade.ts). */
+  canopyR?: number;
   prefetched: boolean;
 }
 
@@ -55,7 +57,8 @@ interface Cell {
 export class TreeHideIndex {
   /** Number of trees the index was built over: a grown registry rebuilds. */
   readonly count: number;
-  /** The largest trunk radius, the segment box's margin. */
+  /** The largest radius the fade tests on any tree (trunk circle or canopy
+   *  drum), the segment box's margin. */
   readonly maxR: number;
   /** Trees whose fade is in flight (ghosted or fading back), by tree index. */
   readonly active = new Set<number>();
@@ -83,6 +86,7 @@ export class TreeHideIndex {
     for (let i = 0; i < trees.length; i++) {
       const t = trees[i];
       if (t.r > maxR) maxR = t.r;
+      if (t.canopyR !== undefined && t.canopyR > maxR) maxR = t.canopyR;
       const rawCx = Math.floor(t.x / cellSize);
       const rawCz = Math.floor(t.z / cellSize);
       const cx = clampCell(rawCx);

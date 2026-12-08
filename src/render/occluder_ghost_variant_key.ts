@@ -4,6 +4,60 @@
 // Kept apart from all of them so the fade side and the prewarm side import one
 // neutral module instead of each other.
 import type * as THREE from 'three';
+import {
+  AddEquation,
+  CustomBlending,
+  NormalBlending,
+  OneMinusSrcAlphaFactor,
+  SrcAlphaFactor,
+  ZeroFactor,
+} from 'three';
+
+// THE GHOST INK MARK. A camera ghost keeps writing depth (occluder_fade.ts
+// applyOccluderFade says why; a set piece's veil depends on it), and the ink
+// outline reads scene depth (post_cel_ink_glsl.ts), so a wall a fifth visible
+// was outlined along every edge and crease at full strength: thin dark polygon
+// lines hanging in the air (the Veiled Hollow's shrine, 2026-11-24, the lowest
+// still on the zone audit). So the ghost says where it is: while faded it
+// blends its COLOUR exactly as normal blending does and writes ZERO into the
+// colour target's alpha, which every opaque surface leaves at one, and the ink
+// skips a pixel so marked. The dithered arms write the same zero from their
+// own hooks (occluder_dither_fade.ts ghostInkMarkGlsl).
+//
+// It lives here because the live fade AND every pre-linked twin of it must
+// wear it alike: a twin that differed from the fade it stands in for would be
+// a different material to anything that compares the two, which is the one
+// thing the twin exists not to be. three keys a program on `blending` only
+// through its `opaque` bit, and a ghost is never opaque, so the mark links no
+// new program.
+
+/** Whether a material can wear the mark: only one on plain normal blending (a
+ *  flame or a glow keeps the blend it was authored with and goes unmarked). */
+export function takesGhostInkMark(material: THREE.Material): boolean {
+  return material.blending === NormalBlending || wearsGhostInkMark(material);
+}
+
+/** True while a material blends with the mark. */
+export function wearsGhostInkMark(material: THREE.Material): boolean {
+  return (
+    material.blending === CustomBlending &&
+    material.blendSrc === SrcAlphaFactor &&
+    material.blendDst === OneMinusSrcAlphaFactor &&
+    material.blendSrcAlpha === ZeroFactor &&
+    material.blendDstAlpha === ZeroFactor
+  );
+}
+
+/** Put a faded (transparent) material on the mark's blend. */
+export function applyGhostInkMark(material: THREE.Material): void {
+  material.blending = CustomBlending;
+  material.blendSrc = SrcAlphaFactor;
+  material.blendDst = OneMinusSrcAlphaFactor;
+  material.blendEquation = AddEquation;
+  material.blendSrcAlpha = ZeroFactor;
+  material.blendDstAlpha = ZeroFactor;
+  material.blendEquationAlpha = AddEquation;
+}
 
 /**
  * userData marker every ghost material carries. It is what makes the boot
@@ -123,7 +177,8 @@ export function occluderGhostVariantKey(
     customProgramCacheKey,
     JSON.stringify(material.defines ?? null),
     material.side,
-    material.blending,
+    // the ghost ink mark is a ghost's own blend, not a second variant of it
+    wearsGhostInkMark(target.material) ? NormalBlending : material.blending,
     material.premultipliedAlpha,
     material.forceSinglePass,
     material.alphaTest,

@@ -14,11 +14,12 @@ export function spiritVeilWocLayer(source: THREE.Material): SpiritVeilWocLayer |
   const merged = wocHeadMergedTintOf(source);
   if (merged) return merged.oneSided ? 'merged-one' : 'merged-both';
   const tint = wocHeadTintOf(source);
-  return tint
-    ? tint.role === 'skin' && tint.surface === 'suit'
-      ? 'skin_suit'
-      : tint.role
-    : undefined;
+  if (!tint) return undefined;
+  // the skin role is three programs, one per surface (woc_head_tint.ts layerOf): the shared
+  // body's atlas, a race body behind its skin mask, and a head piece
+  if (tint.role === 'skin' && tint.surface === 'suit') return 'skin_suit';
+  if (tint.role === 'skin' && tint.surface === 'body') return 'skin_body';
+  return tint.role;
 }
 
 export function carrySpiritVeilWoc(source: THREE.Material, veil: THREE.MeshBasicMaterial): void {
@@ -40,9 +41,9 @@ export function attachSpiritVeilWocStandIn(
   } else {
     attachWocHeadTint(
       source,
-      layer === 'skin_suit' ? 'skin' : layer,
+      layer === 'skin_suit' || layer === 'skin_body' ? 'skin' : layer,
       [1, 1, 1],
-      layer === 'skin_suit' ? 'suit' : undefined,
+      layer === 'skin_suit' ? 'suit' : layer === 'skin_body' ? 'body' : undefined,
     );
   }
 }

@@ -15,7 +15,7 @@
 import type * as THREE from 'three';
 import { GFX } from './gfx';
 
-const PROGRAM_CACHE_KEY = 'ghost-dither-fade-v1';
+const PROGRAM_CACHE_KEY = 'ghost-dither-fade-v2';
 const ANCHOR = '#include <clipping_planes_fragment>';
 
 let forcedForTest: boolean | null = null;
@@ -66,6 +66,28 @@ export function ghostDitherDiscardGlsl(fade: string): string {
 
 export const GHOST_DITHER_ANCHOR = ANCHOR;
 
+/**
+ * The ghost ink mark for the dithered arm (occluder_fade.ts, GHOST INK MARK): a
+ * fragment that survives the screen door still writes depth, so it writes zero
+ * into the colour target's alpha as well and the ink outline skips it. Spliced
+ * at the end of the fragment stage; a shader without the anchor goes unmarked.
+ */
+export const GHOST_MARK_ANCHOR = '#include <dithering_fragment>';
+export function ghostInkMarkGlsl(fade: string): string {
+  return `${GHOST_MARK_ANCHOR}
+  if ( ${fade} < 1.0 ) gl_FragColor.a = 0.0;`;
+}
+
+/**
+ * The same mark for a surface that is never outlined at all: the ground
+ * (terrain.ts, both materials). A hillside near the camera ends against the
+ * one behind it in a line of ink exactly one pixel wide, and on a smooth field
+ * of grass or snow that reads as a crack in the mesh, not as drawing. What
+ * stands ON the ground keeps its outline: the ink belongs to the nearer pixel.
+ */
+export const NO_INK_GLSL = `${GHOST_MARK_ANCHOR}
+  gl_FragColor.a = 0.0;`;
+
 const DITHER_GLSL = `${ANCHOR}${ghostDitherDiscardGlsl('uGhostFade')}`;
 
 interface FadeUniform {
@@ -96,10 +118,9 @@ export function attachDitherFade(material: THREE.Material): void {
   material.onBeforeCompile = (shader, renderer) => {
     previousCompile(shader, renderer);
     shader.uniforms.uGhostFade = uniform;
-    shader.fragmentShader = `uniform float uGhostFade;\n${shader.fragmentShader}`.replace(
-      ANCHOR,
-      DITHER_GLSL,
-    );
+    shader.fragmentShader = `uniform float uGhostFade;\n${shader.fragmentShader}`
+      .replace(ANCHOR, DITHER_GLSL)
+      .replace(GHOST_MARK_ANCHOR, ghostInkMarkGlsl('uGhostFade'));
   };
   material.customProgramCacheKey = () =>
     `${previousCacheKey ? previousCacheKey() : previousSource}|${PROGRAM_CACHE_KEY}`;

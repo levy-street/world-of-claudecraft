@@ -366,8 +366,8 @@
   "sourceManifests": [
     {
       "path": "docs/achievements/placeholder-art-completion-2026-08-09/mob-portrait-source-manifest.json",
-      "acceptedSha256": "d145c876a52202b2a1ccbd91fa58f53938d585dbaf15abc3a52bec3a32fccddf",
-      "acceptedBytes": 468817
+      "acceptedSha256": "5f5a91b6a00273831777ffd82d0a5994915ec2ca0f01db772ba780962a7c8581",
+      "acceptedBytes": 472394
     }
   ],
   "assets": [
@@ -2115,16 +2115,16 @@
       "kind": "mobPortrait",
       "id": "bogtoad",
       "runtimeUrl": "/ui/mobs/bogtoad.webp",
-      "acceptedSha256": "b5ecbb01a36f1aa03094efd54b79962ba3985d8ec8b5bc70f42bc159b0c80f7d",
-      "acceptedBytes": 1858,
+      "acceptedSha256": "21096c0eb366bfb4d78f156cd74c761a0353ae93468c0f353fc6d3a1d0f79113",
+      "acceptedBytes": 2530,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "breach_wretch",
       "runtimeUrl": "/ui/mobs/breach_wretch.webp",
-      "acceptedSha256": "b6fdd777507a714fe00dd6635535f38dde194c3d7d4c1fead226b7e8d68e21e9",
-      "acceptedBytes": 1666,
+      "acceptedSha256": "7ef984495950f8c5a36770877af1e991887bd65d73eeb5c23de5317d8b23da0f",
+      "acceptedBytes": 2472,
       "origin": "deterministic-rerender"
     },
     {
@@ -2139,32 +2139,32 @@
       "kind": "mobPortrait",
       "id": "cindraleth_maw_matriarch",
       "runtimeUrl": "/ui/mobs/cindraleth_maw_matriarch.webp",
-      "acceptedSha256": "d557b16d20c41285ecda9da867a183342f9f3f19d3622f451bebfbf35b4f74dd",
-      "acceptedBytes": 2416,
+      "acceptedSha256": "15d9d8fe359031a1a571372b823f573797691ec82a2ba602fbeff5adeee52128",
+      "acceptedBytes": 3364,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "downs_bandit",
       "runtimeUrl": "/ui/mobs/downs_bandit.webp",
-      "acceptedSha256": "8aae9d814e1047bf7c038d18483fb836b323ee445cc7b00eabe1b3d917a21e1c",
-      "acceptedBytes": 1712,
+      "acceptedSha256": "eb551ab0461526b361fa97a7630f59d6a318eb497295f8c442b6307fc3b132b8",
+      "acceptedBytes": 2496,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "drowsy_croaker",
       "runtimeUrl": "/ui/mobs/drowsy_croaker.webp",
-      "acceptedSha256": "46570e1af656c3b9e9428ee39ebac2682ed063e52bef25513a918f0d8cda2baf",
-      "acceptedBytes": 1840,
+      "acceptedSha256": "55ba8ac8dfe7d8992cc0f97e34584b5979c437bf34064712bc1f7a61ec5f7c52",
+      "acceptedBytes": 2450,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "fen_sprite",
       "runtimeUrl": "/ui/mobs/fen_sprite.webp",
-      "acceptedSha256": "3f1c378547f3a490f673583a82981efdb22f066823e4f7936089b2e3d9a3ee07",
-      "acceptedBytes": 1688,
+      "acceptedSha256": "11c7a4a95e38f8a24cab71e979cc1992a82cb3e75b7ab99fe9d75383120e748a",
+      "acceptedBytes": 2866,
       "origin": "deterministic-rerender"
     },
     {
@@ -2195,32 +2195,32 @@
       "kind": "mobPortrait",
       "id": "harvest_sprite",
       "runtimeUrl": "/ui/mobs/harvest_sprite.webp",
-      "acceptedSha256": "5168f406c69e6470249d7bdbbd9c3742b603d497aac9719754d147df977937bd",
-      "acceptedBytes": 1752,
+      "acceptedSha256": "4c5d284348991feb0af4fe84da9b825514e55bd0549c4670871d7e1f71b8c175",
+      "acceptedBytes": 2874,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "hedge_gnome",
       "runtimeUrl": "/ui/mobs/hedge_gnome.webp",
-      "acceptedSha256": "8aae9d814e1047bf7c038d18483fb836b323ee445cc7b00eabe1b3d917a21e1c",
-      "acceptedBytes": 1712,
+      "acceptedSha256": "79523f2c8688d6c2517e6573858add630da2a347245ced93ee16c215b0c0e7da",
+      "acceptedBytes": 2786,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "mere_lurker",
       "runtimeUrl": "/ui/mobs/mere_lurker.webp",
-      "acceptedSha256": "5ea2fe8f6953714463a3438cbf20299d1eeac480557c1c8311603eeea44eb567",
-      "acceptedBytes": 1916,
+      "acceptedSha256": "a08a9eee0ff7ced300c13d7ed68602e70d4a8e71d572c8f6bd74fb920e597004",
+      "acceptedBytes": 2550,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "the_meredark",
       "runtimeUrl": "/ui/mobs/the_meredark.webp",
-      "acceptedSha256": "b14db6ec964ea25c6de9b588ade5da44e702b93fa5a270751751322170e8a616",
-      "acceptedBytes": 1820,
+      "acceptedSha256": "f43be5a8f5f8beb6661f8ed644d8d99ad0a94e2fe9cd907b71229b28ce32c3ad",
+      "acceptedBytes": 2876,
       "origin": "deterministic-rerender"
     },
     {
@@ -2243,16 +2243,16 @@
       "kind": "mobPortrait",
       "id": "willow_sprite",
       "runtimeUrl": "/ui/mobs/willow_sprite.webp",
-      "acceptedSha256": "b766e56fd7817a91616c6832f76d565a30fbda2c879a76f5e55a4957ef773eb2",
-      "acceptedBytes": 1724,
+      "acceptedSha256": "35e1c54d8872cd67fee71a8c8bca55de45ade27b8a66da124fd6b5ffd0305231",
+      "acceptedBytes": 2866,
       "origin": "deterministic-rerender"
     },
     {
       "kind": "mobPortrait",
       "id": "wreck_thief",
       "runtimeUrl": "/ui/mobs/wreck_thief.webp",
-      "acceptedSha256": "8aae9d814e1047bf7c038d18483fb836b323ee445cc7b00eabe1b3d917a21e1c",
-      "acceptedBytes": 1712,
+      "acceptedSha256": "eb551ab0461526b361fa97a7630f59d6a318eb497295f8c442b6307fc3b132b8",
+      "acceptedBytes": 2496,
       "origin": "deterministic-rerender"
     }
   ]

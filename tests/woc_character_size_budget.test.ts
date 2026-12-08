@@ -96,6 +96,21 @@ const WOC_SIZE_BUDGETS = {
   /** One class under-armor atlas (512 x 512 since the 2026-10-05 rebuild, PR 4360 review
    *  N3). female_paladin_underarmor: 44,299. */
   underArmor: 46_500,
+  /** A race's own body for a fit (woc_race_core.ts wocRaceBodyUrl): the rig, the shared
+   *  body's mesh reshaped to the race, its four shapes (where it sits on the shared body, for
+   *  the armor it wears, and its tucks under armor, a collar and a robe: about 65 KB of the
+   *  file, every vertex moving in two of them) and its one 1024 px map, ETC1S. About the
+   *  shared base it stands beside, which is where it has to stay: a body is fetched for every
+   *  race a player meets. base_goblin_male: 410,068. */
+  raceBody: 430_000,
+  /** A race head type's own sculpted face (woc_head_catalog.ts wocHeadCoreUrl): one piece on
+   *  three materials (its skin, its eyeballs, the rest) over one 1024 px map, UASTC (a face is
+   *  seen up close in the creator), its levels of detail as one surface, carrying the
+   *  creator's face shapes (the human head's five sliders and a shape for every face part
+   *  variant) and what armour tucks in (its ears under a helm, its neck under a collar): 20
+   *  morph targets on a male face, 24 on a female, about 80 KB of the file; it wears its fit's human hairstyle, facial hair and
+   *  piercing files. Fetched with its race's body, on first sight. head_type_ga_core: 830,756. */
+  raceFace: 860_000,
 } as const;
 
 /** The high tier, which has no file of its own: a set's medium and top files together, what
@@ -207,6 +222,37 @@ const CEILINGS: Readonly<Record<string, number>> = {
   // the male from 1323632 to 327276; nothing else in the delivery moved.
   'base_female.glb': 363520,
   'base_male.glb': 343040,
+  // A race's own body for each fit (2026-11-14: new, scripts/assets/woc_character/
+  // build_woc_races.mjs): the same rig as the base above with the shared body's mesh
+  // reshaped to the race in place of the shared one, and four shapes as morph targets: where
+  // each vertex sits on the shared body (`base`, which the armor a race wears is fitted by),
+  // the shared body's tuck under armor with its neck as drawn, what more the neck moves under
+  // a collar (2.7 to 3 KB a body) and what more the body moves under a robe (about 6 KB).
+  // Every move is rounded to a millimetre's grid. tests/woc_race_files.test.ts holds all four.
+  'base_gnome_female.glb': 370688,
+  'base_gnome_male.glb': 385024,
+  'base_goblin_female.glb': 381952,
+  'base_goblin_male.glb': 410624,
+  'base_human_female.glb': 348160,
+  'base_human_male.glb': 368640,
+  'base_orc_female.glb': 351232,
+  'base_orc_male.glb': 389120,
+  // A race head type's own sculpted face (2026-11-14: new, scripts/assets/woc_character/
+  // build_woc_race_faces.mjs): one piece of about 6,000 triangles on three materials over one
+  // 1024 px map, UASTC, with mid and far levels as one surface, and the creator's face shapes
+  // as morph targets. It wears its fit's human hairstyle, facial hair and piercing files, so
+  // it carries nothing else. Raised 2026-11-15 by two shapes each, what armour tucks in (its
+  // ears under a helm, its neck under a collar; inside the raceFace budget): each takes the
+  // next KiB. Rebuilt the same day with every face's mouth line stated (and the orc man's nose
+  // tip: his jaw had drawn his nose and mouth shapes onto it, and the women's brow lines: the
+  // carried brows sat on their eyelids), the shapes' moves landing on other vertices: each
+  // takes the next KiB above its file again.
+  'head_type_ga_core.glb': 828416,
+  'head_type_gb_core.glb': 794624,
+  'head_type_na_core.glb': 799744,
+  'head_type_nb_core.glb': 800768,
+  'head_type_oa_core.glb': 703488,
+  'head_type_ob_core.glb': 752640,
   // The modular head library (Type A on the male rig, Type B on the female): built by
   // scripts/assets/woc_character/woc_head_pack.py, compressed, then split 2026-09-30 by
   // woc_head_pack_split.mjs into the catalog's streamed files. They replace the 3.0 and 3.4 MB

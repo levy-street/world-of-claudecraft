@@ -20,6 +20,24 @@ export const CAM_PITCH_UP = -1.05;
 /** The look-DOWN end, unchanged. */
 export const CAM_PITCH_DOWN = 1.35;
 
+/** Where the chase camera RESTS (radians, positive looking down): about 7
+ *  degrees. (0.22, about 12.6 degrees, until the zone air went in: with the
+ *  haze, the sky and the sun glow now carrying each zone, a flatter rest puts
+ *  the horizon near two fifths of the way down the frame, where the owner's
+ *  references hold it, and side by side it read better than 0.22 at most
+ *  stops of a tour of the zones.)
+ *  Originally 0.32 (18 degrees) with a 12 yard boom, which looked down on the
+ *  character and cropped the horizon out of most frames: the world read as a
+ *  patch of ground around the player. The lower rest, with the longer boom
+ *  and the narrower default lens (settings.ts cameraZoom / cameraFov), lets a
+ *  wall, a tree line or a ridge stand over the character, which is most of
+ *  what makes the world feel large. Still inside the swim dead band (input.ts SWIM_LOOK_UP .. SWIM_LOOK_DOWN), so a
+ *  resting camera keeps meaning "hold this depth". */
+export const CAM_PITCH_REST = 0.12;
+/** The boom the chase camera starts on (yards); settings.ts cameraZoom mirrors
+ *  it as the stored default. */
+export const CAM_DIST_REST = 17;
+
 /** The camera pitch clamp. On an authored map: [CAM_PITCH_UP, CAM_PITCH_DOWN]
  *  on the ground and in water. Flying, and everywhere on the built-in world:
  *  the classic glider-aware clamp, so leaving flight eases back into ground

@@ -10,6 +10,12 @@ import { distancePointToObb, type Obb2 } from './placed_town_kit';
 export const PAINTED_TOWN_SCATTER_PAD = 3;
 /** ...and a road lamp this far off it, so no post stands against a wall. */
 export const PAINTED_TOWN_LAMP_PAD = 1;
+/** ...and DRAWN ground dressing (a bush, a fern, a mushroom) this far off it: nothing roots
+ *  in a building's floor or leans through its wall. Asked by the renderer's dressing scatter
+ *  (render/foliage_dressing_spots.ts). The editor's copy of the field
+ *  (sim/ground_dressing.ts) does not ask it yet: the shipped default world bundle is baked
+ *  from that copy (tests/default_world_bundle.test.ts), so it changes with a bundle rebuild. */
+export const PAINTED_TOWN_DRESSING_PAD = 0.6;
 
 /** Each painted town that stands buildings, with one circle round every reach, so
  *  a point far from every town costs one distance test per town. Derived once from
@@ -150,6 +156,22 @@ const EXCLUSIONS = [
   { x: 113.21, z: 715.414 },
   { x: 127.18, z: 687.533 },
   { x: 129.304, z: 692.734 },
+  // TRUNKS COLLIDE AT THEIR SPECIES' WIDTH NOW (tree_species.ts: a vale's great
+  // oak is three and a half yards through where every tree used to be one slim
+  // circle), and these stood where that width closes something authored round
+  // the old one. Each is named by what it blocked:
+  // the willow beside the Willowfen's sixth wood node (the gatherer's stand spot)
+  { x: -408.581, z: 581.791 },
+  // the great oak over one of the Eastbrook freight yard's crates
+  { x: -58.156, z: -67.527 },
+  // the tree on a piece of the Farshore salvage quest's shipwreck debris
+  { x: 381.875, z: 124.76 },
+  // the great oak in the Eastbrook graveyard route's churchyard gap
+  { x: 27.131, z: -91.585 },
+  // the trees on two caravan ambush rings (a wave mob would spawn inside the
+  // trunk): the Willowfen caravan's last wave, and Bram's escort on Farshore
+  { x: -402.515, z: 319.494 },
+  { x: 261.987, z: 19.684 },
 ];
 
 /** Scatter keeps this far off the Mirefen tavern's walls (a trunk, a canopy or a rock

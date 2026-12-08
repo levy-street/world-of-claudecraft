@@ -70,7 +70,12 @@ export function bakeCategoryFor(assetId: string): BakeCategory {
   }
   const name = assetId.split('/').pop() ?? '';
   // Trees (the foliage families the renderer scales as trees) + palms.
-  if (/^(oak|pine|twisted|dead)/i.test(name) && assetId.startsWith('foliage/')) return 'trunk';
+  // (the kit's four and the world's own: render/woc_trees_core.ts)
+  if (
+    /^(oak|pine|twisted|dead|elder|spire|bare|fir|willow|kapok|colossus)/i.test(name) &&
+    assetId.startsWith('foliage/')
+  )
+    return 'trunk';
   if (/palm/i.test(name)) return 'trunk';
   // Ground-cover foliage never needs a hugging shape; the circle is truer to
   // how a bush blocks (soft blob) and cheaper.

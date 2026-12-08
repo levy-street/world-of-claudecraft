@@ -34,10 +34,14 @@ export function wocHeadNodesByFile(type: WocHeadType): Map<string, string[]> {
       add(url, wocHeadVariantNodes(type, slot, v.id));
     }
   }
-  add(
-    core,
-    WOC_PIERCING_SITES.map((site) => wocHeadPiercingNode(type, site)),
-  );
+  // (a race's own sculpted face wears its human head's piercings, out of that head's core
+  // file: woc_head_catalog.ts wocHeadPiercingUrl; a race type's own files carry none)
+  if (!WOC_HEAD_TYPES[type].face) {
+    add(
+      core,
+      WOC_PIERCING_SITES.map((site) => wocHeadPiercingNode(type, site)),
+    );
+  }
   return out;
 }
 

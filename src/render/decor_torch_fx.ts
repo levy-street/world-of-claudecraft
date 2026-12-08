@@ -36,11 +36,14 @@ export interface DecorTorchFxView {
 }
 
 /** decorProps keys this pass treats as burning torch posts (the Mirefen muster
- *  camps' torches join through the same decor walk, src/render/muster_camps.ts). */
+ *  camps' torches join through the same decor walk, src/render/muster_camps.ts;
+ *  campTorch is the Proving Shore's painted post, its rag bundle at the
+ *  default flame height). */
 export const LIT_DECOR_KEYS: ReadonlySet<string> = new Set([
   'kcasTorch',
   'kcasTorchMounted',
   'musterTorch',
+  'campTorch',
 ]);
 
 /** Where the torch head's flame sits above the seated base at decor scale 1

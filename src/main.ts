@@ -272,6 +272,7 @@ import {
 } from './game/turnstile_gate';
 import { loadingCurtainFadeMs, resolveUiEffectsProfile } from './game/ui_effects_profile';
 import { feedSimCalendar } from './game/utc_day';
+import { initViewDefaults, syncHudCompact } from './game/view_defaults_wiring';
 import { voice } from './game/voice';
 import { openHeaderWiki } from './game/website_navigation';
 import { createWebsiteViewNavigation } from './game/website_view_navigation';
@@ -1209,6 +1210,9 @@ async function startGame(
     settings.set('graphicsPreset', autoPreset);
     settings.set('graphicsDefaultApplied', true);
   }
+  // First-run view defaults (camera, HUD sizes, HUD fitted to the window): the same
+  // once-only shape, owned by game/view_defaults_wiring.ts.
+  initViewDefaults(settings);
   // iOS WebKit can terminate the tab's WebContent process during Ultra world
   // startup on recent phones (native app shell AND iOS Safari alike, same
   // engine/process limits), reloading back to the start screen before the
@@ -2596,6 +2600,7 @@ async function startGame(
       case 'uiScale':
         document.documentElement.style.setProperty('--ui-scale', String(v));
         hud.reapplySavedGeometry();
+        syncHudCompact(Number(v));
         break;
       case 'partyFrameScale':
         document.documentElement.style.setProperty('--party-frame-scale', String(v));

@@ -1278,6 +1278,7 @@ const RENDER_PURE_CORES = [
   'src/render/view_vfx_pose_core.ts',
   'src/render/live_program_watch_core.ts',
   'src/render/mount_preview_framing_core.ts',
+  'src/render/armory_preview_framing_core.ts',
   'src/render/gpu_timer_probe_core.ts',
   'src/render/post_reveal_links_core.ts',
   'src/render/program_key_ledger_core.ts',
@@ -1308,12 +1309,20 @@ const RENDER_PURE_CORES = [
   'src/render/characters/woc_entry_core.ts',
   'src/render/characters/woc_crowd_prefetch_core.ts',
   'src/render/characters/woc_idle_cache_core.ts',
+  'src/render/characters/woc_race_core.ts',
+  'src/render/characters/woc_race_conform_core.ts',
+  'src/render/characters/woc_race_armor_fit_core.ts',
+  'src/render/characters/woc_race_head_warp_core.ts',
+  'src/render/characters/woc_race_face_core.ts',
   'src/render/characters/woc_head_look_core.ts',
+  // a human head's neck tucked under a collar, the race faces' rule (woc_head_neck_tuck.ts)
+  'src/render/characters/woc_head_neck_tuck_core.ts',
   'src/render/characters/woc_head_stream_core.ts',
   'src/render/characters/woc_head_merge_core.ts',
   'src/render/characters/woc_head_merge_proof_core.ts',
   'src/render/characters/woc_far_head_core.ts',
   'src/render/characters/woc_shadow_stand_in_core.ts',
+  'src/render/characters/woc_skin_mask_core.ts',
   'src/render/characters/woc_skin_tint_core.ts',
   'src/render/characters/woc_tint_hsv_core.ts',
   'src/render/characters/woc_lod_core.ts',
@@ -1327,6 +1336,8 @@ const RENDER_PURE_CORES = [
   'src/render/ground_palette_override_core.ts',
   'src/render/meadow_fullness_core.ts',
   'src/render/palette_lab/zone_look_core.ts',
+  // the storybook meadow grass every zone's looks share, ramp from its own tones
+  'src/render/palette_lab/storybook_grass_core.ts',
   'src/render/spell_lab/spell_lab_catalog_core.ts',
   'src/render/ocean/ocean_spectrum_core.ts',
   'src/render/ocean/ocean_foam_core.ts',
@@ -1369,7 +1380,18 @@ const RENDER_PURE_CORES = [
   'src/render/farm_patches_core.ts',
   'src/render/fishing_bobber_core.ts',
   'src/render/flower_meadows_core.ts',
+  // the clarity pass's session settings (the grade's unsharp arm)
+  'src/render/clarity_core.ts',
   'src/render/foliage_core.ts',
+  // a zone's own sun: the turn and noon height arithmetic
+  'src/render/zone_sun_core.ts',
+  // how big the realms' great trees stand (shared with the editor's conversion)
+  'src/render/great_tree_look_core.ts',
+  // the grass card tuft's tint from the ground under it
+  'src/render/grass_card_follow_core.ts',
+  'src/render/grass_card_tint_core.ts',
+  // the Drakelands fortress and Last Keep keep their bare ground: no blade grass inside them
+  'src/render/fortress_grass_keepout_core.ts',
   'src/render/foliage_decimation_core.ts',
   'src/render/foliage_shore_gate_core.ts',
   'src/render/gpu_queue_window_core.ts',
@@ -1430,6 +1452,16 @@ const RENDER_PURE_CORES = [
   // The opt-in cel-shading R&D look (`?cel=on`): URL parse + the toon ramp
   // patch over three's directional light loop.
   'src/render/cel_shading_core.ts',
+  // The per-zone meadow blade width a zone look writes (blade_grass*.ts read it).
+  'src/render/blade_width_zone_core.ts',
+  // Per-zone meadow coverage floor (the storybook meadow carpet).
+  'src/render/meadow_zone_density_core.ts',
+  // The `?ground=` switch: which ground set the terrain wears, parsed from the
+  // URL against an allowlist (terrain.ts reads it once at module load).
+  'src/render/ground_set_core.ts',
+  // The Low tier's painted ground: the vertex mask and the two-read GLSL
+  // (terrain.ts splices it, the chunk builder packs the mask).
+  'src/render/low_ground_core.ts',
   'src/render/post_bloom_shader_core.ts',
   'src/render/dynamic_resolution_core.ts',
   'src/render/post_plan_core.ts',
@@ -1524,6 +1556,26 @@ const RENDER_PURE_CORES = [
   'src/render/zone_dressing_lod_core.ts',
   'src/render/zone_feature_visibility_core.ts',
   'src/render/zone_eviction_core.ts',
+  // each zone's view distance and haze, the border cross-fade (renderer outdoorFogPreset)
+  'src/render/zone_air_core.ts',
+  // the haze thinning with height: the law, the uniform packing and the fog chunk patch
+  'src/render/height_haze_core.ts',
+  // a town building comes back from its cull as a fade over time: the one structure's state
+  'src/render/arrival_fade_core.ts',
+  // the draw distance's fade-ins on Low: the lines, the margins and the shared screen door
+  'src/render/distance_fade_core.ts',
+  // the rectangle a real terrain chunk can stand in, shared by far ground, foliage and terrain
+  'src/render/real_ground_core.ts',
+  // how a hand-placed prop sits on the ground under it (props.ts decorProps)
+  'src/render/decor_seat_core.ts',
+  // the foot of a scattered tree follows its hillside (foliage.ts, tree_root_slope.ts)
+  'src/render/tree_root_slope_core.ts',
+  // the world's own tree family: model list, material policy and per-zone leaf colours
+  'src/render/woc_trees_core.ts',
+  // small things end before big ones: each size class's share of the detail range
+  'src/render/size_range_core.ts',
+  // how large the scattered trees stand, and the crown the camera fade tests (foliage.ts)
+  'src/render/tree_scale_core.ts',
   'src/render/drakelands_kit_lane_core.ts',
   'src/render/zone_prewarm_templates_core.ts',
   'src/render/cast_vfx_readiness_core.ts',

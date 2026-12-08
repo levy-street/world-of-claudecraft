@@ -6,6 +6,7 @@ import { gfxInternalsForTest } from '../src/render/gfx';
 import {
   anisotropyFor,
   applyTextureAnisotropy,
+  GROUND_TAPS_MIN,
   refreshTextureAnisotropy,
   textureAnisotropyInternalsForTest,
 } from '../src/render/texture_anisotropy';
@@ -36,6 +37,15 @@ describe('texture anisotropy budget', () => {
     refreshTextureAnisotropy(capsHost(0));
     expect(anisotropyFor('colour', insane)).toBe(1);
     expect(anisotropyFor('normal', gfxInternalsForTest.settingsFor('low'))).toBe(1);
+  });
+
+  it('keeps the Lambert ground array above one tap on Low, still under the device ceiling', () => {
+    const low = gfxInternalsForTest.settingsFor('low');
+    expect(anisotropyFor('colour', low)).toBeLessThan(GROUND_TAPS_MIN);
+    expect(anisotropyFor('ground', low)).toBe(GROUND_TAPS_MIN);
+    expect(anisotropyFor('ground', gfxInternalsForTest.settingsFor('insane'))).toBe(8);
+    refreshTextureAnisotropy(capsHost(2));
+    expect(anisotropyFor('ground', low)).toBe(2);
   });
 
   it('stamps the live budget onto a texture', () => {
@@ -130,6 +140,7 @@ const CONSUMERS: ReadonlyArray<readonly [string, number]> = [
   ['src/render/worn_stone.ts', 1],
   ['src/render/characters/stubble.ts', 1],
   ['src/render/characters/makeup.ts', 1],
+  ['src/render/low_ground.ts', 1],
 ];
 
 describe('texture anisotropy consumers', () => {

@@ -38,8 +38,16 @@
 import type { GfxSettings } from './gfx';
 import { GFX } from './gfx';
 
-/** Colour maps carry the full budget; normals and data maps take half of it. */
-export type AnisotropyMapClass = 'colour' | 'normal';
+/** Colour maps carry the full budget; normals and data maps take half of it.
+ *  `ground` is the Lambert terrain's one tile array (low_ground.ts), the single
+ *  surface always seen edge-on: at Low's budget of one tap its painting smears
+ *  into streaks a few yards from the player, so it keeps GROUND_TAPS_MIN. That
+ *  is two compressed reads, which is why it can: measured at 4K with the ground
+ *  filling the frame, it still draws faster than the sine patterns it replaced. */
+export type AnisotropyMapClass = 'colour' | 'normal' | 'ground';
+
+/** The fewest taps the Lambert ground array is drawn with. */
+export const GROUND_TAPS_MIN = 4;
 
 /** The slice of a three Texture this owns. Structural so the module stays
  *  three-free and a Vitest can drive it with a plain object. */
@@ -65,7 +73,12 @@ export function anisotropyFor(
   map: AnisotropyMapClass,
   settings: Readonly<GfxSettings> = GFX,
 ): number {
-  const taps = map === 'normal' ? settings.normalAnisotropy : settings.anisotropy;
+  const taps =
+    map === 'normal'
+      ? settings.normalAnisotropy
+      : map === 'ground'
+        ? Math.max(GROUND_TAPS_MIN, settings.anisotropy)
+        : settings.anisotropy;
   return Math.max(1, Math.min(taps, deviceMax));
 }
 

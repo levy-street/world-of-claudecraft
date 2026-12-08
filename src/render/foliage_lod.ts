@@ -143,7 +143,11 @@ export function foliageFogLimit(fogFar: number, modelQuality: number): number {
  * sprite arm retired this law: a baked sprite is legible anywhere, so its
  * handoff follows the budget (foliage_impostor_core.ts spriteSwapDistance).
  */
-export const IMPOSTOR_MIN_FOG_BLEND = 0.7;
+// 0.7 until 2026-11-24: with every preset on the fog wall and no sprites
+// behind the trees, a forest that ended at seven tenths fog was a line of
+// silhouettes switching on and off as the player walked ("the trees pop out of
+// nowhere"). At nine tenths a tree is all but air when it goes.
+export const IMPOSTOR_MIN_FOG_BLEND = 0.9;
 
 /** THREE.Fog is linear: 0 at `near`, fully fogged at `far`. */
 export function fogBlendAt(dist: number, fogNear: number, fogFar: number): number {

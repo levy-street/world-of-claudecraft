@@ -40,9 +40,15 @@ import {
   createSurfaceResponseMaterial,
   surfaceResponseUniforms,
 } from '../src/render/characters/surface_response';
+import { WocHeadBakePose } from '../src/render/characters/woc_far_head';
+import { wocFarHeadPose } from '../src/render/characters/woc_far_head_core';
 import {
   WOC_HEAD_TYPES,
+  WOC_RACE_EARS_FOLDED_MORPH,
+  WOC_RACE_NECK_TUCKED_MORPH,
+  WOC_RACE_PIERCING_METAL,
   wocHeadAllNodes,
+  wocHeadBaseNode,
   wocHeadCoreUrl,
   wocHeadPieceUrl,
   wocHeadVisibleNodes,
@@ -55,7 +61,7 @@ import {
   WocHeadDressing,
   type WocHeadDressingHost,
 } from '../src/render/characters/woc_head_dressing';
-import { hexToLinear } from '../src/render/characters/woc_head_look_core';
+import { hexToLinear, WOC_SKIN_TONE_BAND } from '../src/render/characters/woc_head_look_core';
 import { wocHeadMergeInternalsForTest } from '../src/render/characters/woc_head_merge';
 import { WOC_HEAD_MERGE_MAX_SLOTS } from '../src/render/characters/woc_head_merge_core';
 import {
@@ -64,10 +70,13 @@ import {
   hangWocHeadAtBuild,
   resetWocHeadFilesForTest,
   setWocHeadFileForTest,
+  WOC_HEAD_TINT_BAND_KEY,
+  WOC_HEAD_WARP_LABEL,
   wocHeadFileMaterial,
   wocHeadRigOf,
 } from '../src/render/characters/woc_head_packs';
 import { wocHeadMergedTintOf, wocHeadTintOf } from '../src/render/characters/woc_head_tint';
+import { WOC_RACE_FACE_FITS } from '../src/render/characters/woc_race_face_fit.generated';
 import { cloneMaterialWithHooks } from '../src/render/material_clone_hooks';
 import { splitHeadScene, splitHeadScenes } from './helpers/woc_head_split_fixture';
 
@@ -732,6 +741,77 @@ describe('WocHeadDressing: the bare head stands in (a body in the world)', () =>
     link();
     expect(drawnHair(model)).toEqual([HAIR_NODE]);
     expect(dressing.joining).toBe(false);
+  });
+
+  it("a race head's pieces are reshaped as a unit of their own ahead of the hang, once a race", () => {
+    expect(WOC_HEAD_WARP_LABEL).toBe('woc-head-warp');
+    const mohawk = WOC_HEAD_TYPES.ga.defaults.hair;
+    const MOHAWK_NODE = `WocHead_A_hair_${mohawk}`;
+    const look = { race: 'goblin', headHair: mohawk, headBeard: 'none' };
+    install(CORE);
+    // a goblin's body, built in a world with its core resident (its core pieces reshaped
+    // inside the build, as a born body hangs its look whole)
+    const goblin = (): THREE.Object3D => {
+      const model = baseModel();
+      hangWocHeadAtBuild(model, 'male', 'lod0', look, 'goblin');
+      return model;
+    };
+    const model = goblin();
+    const hh = worldHost(model, { gated: true, queue: true });
+    const dressing = new WocHeadDressing(hh.h, 'ga', 'lod0', null);
+    dressing.retint();
+    dressing.setBareStandIn(true);
+    dressing.setAppearance(look);
+    // (whatever of the core the look still lacks is hung first)
+    dressing.poll();
+    for (let i = 0; i < 4 && hh.queued.length > 0; i++) {
+      hh.runQueued();
+      dressing.poll();
+    }
+    expect(hh.queued).toEqual([]);
+    // the goblin's crest lands: the poll asks for its reshape alone, hangs nothing
+    install(hairUrl(mohawk));
+    expect(dressing.poll()).toBe(false);
+    expect(hh.queued.map((unit) => unit.label)).toEqual(['woc-head-warp:ga']);
+    expect(model.getObjectByName(MOHAWK_NODE)).toBeUndefined();
+    // later frames, the unit still queued: never a second one, and no hang
+    dressing.poll();
+    expect(hh.queued).toHaveLength(1);
+    // its turn: reshaped, still not hung; the next frame asks for the hang, which only clones
+    hh.runQueued();
+    expect(model.getObjectByName(MOHAWK_NODE)).toBeUndefined();
+    dressing.poll();
+    expect(hh.queued.map((unit) => unit.label)).toEqual(['woc-head-hang:ga']);
+    hh.runQueued();
+    const hung = model.getObjectByName(MOHAWK_NODE);
+    expect(hung).toBeDefined();
+    // the crest drawn is the goblin's, not the human file's own
+    const own = LIBRARY.get(hairUrl(mohawk))?.scene.getObjectByName(MOHAWK_NODE) as THREE.Mesh;
+    let drawn: THREE.Mesh | null = null;
+    hung?.traverse((o) => {
+      if (!drawn && (o as THREE.Mesh).isMesh) drawn = o as THREE.Mesh;
+    });
+    expect((drawn as THREE.Mesh | null)?.geometry).not.toBe(own.geometry);
+    // a second goblin finds the crest made: born wearing it, nothing asked of the queue
+    const second = goblin();
+    expect(second.getObjectByName(MOHAWK_NODE)).toBeDefined();
+    const hh2 = worldHost(second, { gated: true, queue: true });
+    const d2 = new WocHeadDressing(hh2.h, 'ga', 'lod0', null);
+    d2.retint();
+    d2.setBareStandIn(true);
+    d2.setAppearance(look);
+    d2.poll();
+    expect(hh2.queued.map((unit) => unit.label)).not.toContain('woc-head-warp:ga');
+    // a human head never asks for a reshape
+    const human = bornModel(null);
+    const hh3 = worldHost(human, { gated: true, queue: true });
+    const d3 = new WocHeadDressing(hh3.h, 'a', 'lod0', null);
+    d3.retint();
+    d3.setBareStandIn(true);
+    d3.setAppearance(null);
+    install(hairUrl(DEFAULT_HAIR));
+    d3.poll();
+    expect(hh3.queued.map((unit) => unit.label)).toEqual(['woc-head-hang:a']);
   });
 
   it('one queued unit hangs everything that landed by its turn', () => {
@@ -1575,6 +1655,194 @@ describe('WocHeadDressing: the drawn head', () => {
     expect(visible(model, 'WocHead_A_hair_long')).toBe(true);
     expect(visible(model, 'WocHead_A_nose_default')).toBe(false);
     expect(visible(model, `WocHead_A_hair_${DEFAULT_HAIR}`)).toBe(false);
+  });
+});
+
+describe('WocHeadDressing: a race face under armour', () => {
+  /** A gnome man's library: his own face (one piece carrying the shapes its build ships,
+   *  race_face_features.mjs) and the human pieces he wears, which carry theirs. */
+  const FACE = wocHeadBaseNode('na');
+  const FACE_TARGETS = [
+    'FS_Chin_Softness',
+    'WR_Ears_large',
+    'WR_Ears_pointed',
+    WOC_RACE_EARS_FOLDED_MORPH,
+    WOC_RACE_NECK_TUCKED_MORPH,
+  ];
+  /** The fixture's larger ear: a move of its own at every vertex of the face (so only the
+   *  vertex nearest a piercing's site carries it right), in the piece's own space. */
+  const largeEarMove = (i: number): [number, number, number] => [
+    0.01 + 0.002 * i,
+    0.003 * (i % 3),
+    0,
+  ];
+  /** The face piece's own transform, a dequantization's kind (a place and a scale). */
+  const FACE_PLACE = new THREE.Vector3(0.1, 0.06, -0.02);
+  const FACE_SCALE = 0.5;
+  function racePiece(name: string): THREE.Mesh {
+    const m = piece(name);
+    if (name !== FACE) return m;
+    const count = m.geometry.getAttribute('position').count;
+    // relative moves, as the build ships them: the larger ear's, every other none
+    m.geometry.morphAttributes.position = FACE_TARGETS.map((target) => {
+      const move = new Float32Array(count * 3);
+      if (target === 'WR_Ears_large') {
+        for (let i = 0; i < count; i++) move.set(largeEarMove(i), i * 3);
+      }
+      return new THREE.Float32BufferAttribute(move, 3);
+    });
+    m.geometry.morphTargetsRelative = true;
+    m.morphTargetDictionary = Object.fromEntries(FACE_TARGETS.map((t, i) => [t, i]));
+    m.morphTargetInfluences = FACE_TARGETS.map(() => 0);
+    m.position.copy(FACE_PLACE);
+    m.scale.setScalar(FACE_SCALE);
+    return m;
+  }
+  /** What the larger ear moves a piercing at `site` by, in the head bone's space: its move at
+   *  the face's vertex nearest the site, through the face piece's own transform. */
+  function expectedMove(face: THREE.Mesh, site: readonly number[]): THREE.Vector3 {
+    const position = face.geometry.getAttribute('position');
+    let best = 0;
+    let bestD = Number.POSITIVE_INFINITY;
+    const p = new THREE.Vector3();
+    for (let i = 0; i < position.count; i++) {
+      p.fromBufferAttribute(position, i).multiplyScalar(FACE_SCALE).add(FACE_PLACE);
+      const d = p.distanceToSquared(new THREE.Vector3(site[0], site[1], site[2]));
+      if (d < bestD) {
+        bestD = d;
+        best = i;
+      }
+    }
+    return new THREE.Vector3(...largeEarMove(best)).multiplyScalar(FACE_SCALE);
+  }
+
+  it("tints a face's skin in the band it states, every other face's in the human head's", () => {
+    const cases = [
+      { type: 'gb', gender: 'female', race: 'goblin', band: [45, 65] },
+      { type: 'na', gender: 'male', race: 'gnome', band: [...WOC_SKIN_TONE_BAND] },
+    ] as const;
+    for (const { type, gender, race, band } of cases) {
+      resetWocHeadFilesForTest();
+      for (const [url, gltf] of splitHeadScenes(type, piece)) setWocHeadFileForTest(url, gltf);
+      const app = { ...DEFAULT_APPEARANCE, gender, race };
+      const model = baseModel();
+      hangWocHeadAtBuild(model, gender, 'lod0', app);
+      const dressing = new WocHeadDressing(host(model, false).h, type);
+      dressing.setAppearance(app);
+      dressing.retint();
+      dressing.poll();
+      expect(dressing.isLive, type).toBe(true);
+      const face = model.getObjectByName(wocHeadBaseNode(type)) as THREE.Mesh | undefined;
+      if (!face) throw new Error(`${type}: no face hung`);
+      // stamped at hang time, then the skin layer born with it
+      expect(face.userData[WOC_HEAD_TINT_BAND_KEY] ?? 'none', type).toEqual(
+        type === 'gb' ? [45, 65] : 'none',
+      );
+      const u = wocHeadTintOf(face.material as THREE.Material);
+      expect(u?.role, type).toBe('skin');
+      expect(u?.band?.value.toArray(), type).toEqual(band);
+    }
+  });
+
+  it("draws a race face's piercings in iron, one copy for every body; a human's keep the gold", () => {
+    for (const [url, gltf] of splitHeadScenes('na', racePiece)) setWocHeadFileForTest(url, gltf);
+    const humanCore = wocHeadCoreUrl('a');
+    setWocHeadFileForTest(humanCore, splitHeadScenes('a', piece).get(humanCore) ?? null);
+    const raced = { ...DEFAULT_APPEARANCE, gender: 'male', race: 'gnome', headPiercing: 'lobes' };
+    const human = { ...DEFAULT_APPEARANCE, gender: 'male', race: 'human', headPiercing: 'lobes' };
+    const ringOf = (app: typeof raced): THREE.Mesh => {
+      const model = baseModel();
+      hangWocHeadAtBuild(model, 'male', 'lod0', app);
+      const ring = model.getObjectByName('WocHead_A_piercing_lobe_l') as THREE.Mesh | undefined;
+      if (!ring) throw new Error('the lobe ring hangs');
+      return ring;
+    };
+    const a = ringOf(raced);
+    const b = ringOf(raced);
+    const metal = a.material as THREE.MeshStandardMaterial;
+    expect(metal.color.toArray()).toEqual([...WOC_RACE_PIERCING_METAL]);
+    expect(metal.name).toBe('metal_gold');
+    // one copy, shared: no material (and no draw state) per body
+    expect(b.material).toBe(metal);
+    // the human head's own piece draws the file's metal as it is
+    const own = ringOf(human).material as THREE.MeshStandardMaterial;
+    expect(own).not.toBe(metal);
+    expect(own.color.toArray()).not.toEqual([...WOC_RACE_PIERCING_METAL]);
+    expect(wocHeadFileMaterial(a)).toBe(metal);
+  });
+
+  it('carries its piercings with its part shapes: an ear ring rides a larger ear', () => {
+    for (const [url, gltf] of splitHeadScenes('na', racePiece)) setWocHeadFileForTest(url, gltf);
+    // a race face wears its human head's piercings, out of that head's core
+    const humanCore = wocHeadCoreUrl('a');
+    setWocHeadFileForTest(humanCore, splitHeadScenes('a', piece).get(humanCore) ?? null);
+    const app = { ...DEFAULT_APPEARANCE, gender: 'male', race: 'gnome', headPiercing: 'lobes' };
+    const model = baseModel();
+    hangWocHeadAtBuild(model, 'male', 'lod0', app);
+    const dressing = new WocHeadDressing(host(model, false).h, 'na');
+    dressing.setAppearance(app);
+    dressing.retint();
+    dressing.poll();
+    expect(dressing.isLive).toBe(true);
+    const ring = model.getObjectByName('WocHead_A_piercing_lobe_l');
+    const face = model.getObjectByName(FACE) as THREE.Mesh | undefined;
+    if (!ring || !face) throw new Error('the face and the lobe ring hang');
+    expect(ring.visible).toBe(true);
+    const settled = ring.position.clone();
+    // the larger ear moves the face's ear, and the ring with it, by the shape's move at the
+    // vertex nearest its site, through the face's own transform
+    const want = expectedMove(face, WOC_RACE_FACE_FITS.na.piercings.lobe_l);
+    dressing.setAppearance({ ...app, headEars: 'large' });
+    expect(ring.position.x - settled.x).toBeCloseTo(want.x, 6);
+    expect(ring.position.y - settled.y).toBeCloseTo(want.y, 6);
+    expect(ring.position.z - settled.z).toBeCloseTo(want.z, 6);
+    // a hood folds the ears: their piercings come off with them, and back after
+    dressing.setHelm(true);
+    expect(ring.visible).toBe(false);
+    dressing.setHelm(false);
+    expect(ring.visible).toBe(true);
+    expect(ring.position.x - settled.x).toBeCloseTo(want.x, 6);
+    // the far bake stands it the same way off its own frozen face (woc_far_head.ts)
+    ring.position.copy(settled);
+    new WocHeadBakePose(model, wocFarHeadPose({ WR_Ears_large: 1 }));
+    expect(ring.position.x - settled.x).toBeCloseTo(want.x, 6);
+    // the sculpt's own ear again: back where it settled
+    dressing.setAppearance(app);
+    expect(ring.position.x).toBeCloseTo(settled.x, 6);
+  });
+
+  it('folds its ears under a helm and tucks its neck under a collar, each on its own flag', () => {
+    for (const [url, gltf] of splitHeadScenes('na', racePiece)) setWocHeadFileForTest(url, gltf);
+    const app = { ...DEFAULT_APPEARANCE, gender: 'male', race: 'gnome', headEars: 'large' };
+    const model = baseModel();
+    hangWocHeadAtBuild(model, 'male', 'lod0', app);
+    const dressing = new WocHeadDressing(host(model, false).h, 'na');
+    dressing.setAppearance(app);
+    dressing.retint();
+    dressing.poll();
+    expect(dressing.isLive).toBe(true);
+    const drawn = () =>
+      ['WR_Ears_large', WOC_RACE_EARS_FOLDED_MORPH, WOC_RACE_NECK_TUCKED_MORPH].map((target) =>
+        influence(model, FACE, target),
+      );
+    // bare: the picked ear shape, nothing tucked
+    expect(drawn()).toEqual([1, 0, 0]);
+    // a robe's back collar on a bare head: the neck tucks at the pass's apply, the ears stand
+    expect(dressing.setCollar(true)).toBe(true);
+    expect(drawn()).toEqual([1, 0, 0]);
+    dressing.apply();
+    expect(drawn()).toEqual([1, 0, 1]);
+    // a hood (a helm and a collar at once): the ears fold too, the picked shape resting
+    dressing.setHelm(true);
+    expect(drawn()).toEqual([0, 1, 1]);
+    // a helm with no neck guard: the ears folded, the neck as sculpted
+    dressing.setCollar(false);
+    dressing.apply();
+    expect(drawn()).toEqual([0, 1, 0]);
+    // and bare again
+    dressing.setHelm(false);
+    expect(drawn()).toEqual([1, 0, 0]);
+    expect(dressing.setCollar(false)).toBe(false);
   });
 });
 

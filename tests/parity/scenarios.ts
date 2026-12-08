@@ -4382,7 +4382,10 @@ function c5AutoAttack(): Scenario {
         [eRogue, -30],
         [eHunterM, 0],
         [eHunterR, 30],
-        [eMage, 60],
+        // 67, not 60: a vale great oak stands 0.9 yards off the 60 lane, and its
+        // trunk collides at its real width now (sim/tree_species.ts), which
+        // blocked the wand's line of sight
+        [eMage, 67],
       ];
       for (const [e, x] of lanes) {
         teleport(sim, e, x, -45);

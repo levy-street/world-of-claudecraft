@@ -11,6 +11,7 @@ import {
 } from '../sim/pitched_segment';
 import type { BuildingDef, ZonePropsDef } from '../sim/types';
 import { terrainHeight } from '../sim/world';
+import { applyArrivalFor, arrivalGoneFor } from './arrival_fade';
 import { loadGltf, releaseGltf } from './assets/loader';
 import { mediaAssetExists } from './assets/media';
 import { registerDeferredPreload } from './assets/preload';
@@ -40,10 +41,11 @@ import {
   type OccluderFadeMat,
   prefetchOccluderFadeWithin,
 } from './occluder_fade';
+import { occluderFadeFloor } from './occluder_fade_core';
 import { type PlacedTextureTier, placedTextureTierPath } from './placed_texture_tier_core';
 import { placedTownCullRadius } from './placed_town_buildings';
 import { createPlacedTownInteriors } from './placed_town_interiors';
-import { activeWorldPromoted } from './promoted_scenery_gate';
+import { activeWorldPromoted, activeWorldStandsLiveTouchup } from './promoted_scenery_gate';
 import type { RevealGateCore } from './reveal_gate_core';
 import {
   isLowSceneryCullActive,
@@ -534,7 +536,11 @@ function microPlacements() {
   // A document that owns the square's dressing as placements
   // (promotedScenery.authoredTownDressing) draws the cistern, the stall and
   // the muster board itself.
-  if (activeWorldPromoted('authoredTownDressing')) return [];
+  // So does the built-in world: its live touch-up document stands hand-painted ones on
+  // the same spots (scripts/assets/eastbrook_houses/sites.json), which the batch could
+  // only draw in flat colour through the town atlas. Their records and colliders are
+  // unchanged either way, and the boardwalks stay batch-drawn.
+  if (activeWorldStandsLiveTouchup() || activeWorldPromoted('authoredTownDressing')) return [];
   const layout = activeFenbridgeLayout();
   const cistern = layout.civic.cistern;
   const stall = layout.civic.provisionStall;
@@ -1262,6 +1268,8 @@ function buildFromTemplates(
         target.group.visible =
           visibilityPlan.visible &&
           townRootVisible(reveal, staticPiecewise, buildingRootBase + index);
+        // a building that was out of range comes in as a fade (arrival_fade_core.ts)
+        if (!target.group.visible) arrivalGoneFor(target);
         if (!visibilityPlan.visible) continue;
         const bDx = cullX - target.x;
         const bDz = cullZ - target.z;
@@ -1284,7 +1292,10 @@ function buildFromTemplates(
           target.hidden,
           dt,
           reducedMotion,
+          occluderFadeFloor(visibilityPlan.lensInside),
         );
+        if (target.group.visible)
+          applyArrivalFor(target, target.materials, target.alpha, dt, reducedMotion);
       }
     },
   };

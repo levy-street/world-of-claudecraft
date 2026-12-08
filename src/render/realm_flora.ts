@@ -35,15 +35,17 @@ import { loadGltf } from './assets/loader';
 import { registerDeferredPreload } from './assets/preload';
 import { cloneGeometryForBake } from './geometry_bake_clone';
 import { GFX, surfaceMat } from './gfx';
+import {
+  REALM_GREAT_OAK_BARK,
+  REALM_GREAT_OAK_BARK_LIFT,
+  REALM_GREAT_OAK_SCALE,
+  REALM_GREAT_TREE_ROT,
+} from './great_tree_look_core';
 import { activeWorldPromoted } from './promoted_scenery_gate';
 import { MIST_DRIFT_AMPLITUDE, SEA_LIGHT_RAYS, SEA_MIST_BANKS } from './sea_mist_core';
-import {
-  applySurfaceDetail,
-  applyWornStone,
-  detailedSurfaceMat,
-  GREAT_TREE_BARK_DETAIL,
-  isBarkMaterialName,
-} from './worn_stone';
+import { standWocGreatTree } from './woc_great_trees';
+import { WOC_BROAD_LEAF } from './woc_trees_core';
+import { detailedSurfaceMat } from './worn_stone';
 
 const MUSHROOM_URLS = ['/models/props/mushroom_red.glb', '/models/props/mushroom_tan.glb'];
 const BOULDER_URL = '/models/props/rock_large_d.glb';
@@ -55,17 +57,6 @@ const SEA_ROCK_URLS = [
   '/models/props/rock_tall_a.glb',
   '/models/props/rock_tall_h.glb',
 ];
-// The great tree of Eldershine: one hand-placed giant of the twisted elder
-// model the realm's forests already use, kept with its own materials (the
-// loader cache is immutable, so the scene is cloned before use).
-const GREAT_TREE_URL = '/models/foliage/twisted_1_lod.glb';
-let greatTreeScene: THREE.Group | null = null;
-registerDeferredPreload(() =>
-  loadGltf(GREAT_TREE_URL).then((gltf) => {
-    greatTreeScene = gltf.scene;
-  }),
-);
-
 // Per-material parts of a GLB, world-baked, with the SOURCE material kept so
 // painted detail (cap spots) survives. Cache entries are immutable; clone
 // materials before mutating.
@@ -874,15 +865,9 @@ export function buildRealmFlora(
   if (boulderParts) {
     for (const part of boulderParts) {
       const mat = part.material.clone() as THREE.MeshStandardMaterial;
-      // the kit rock ships beige-dirt sides and a teal grass cap; regrade to
-      // granite + dull moss so it reads as real stone (the minerock treatment)
-      if ('color' in mat) {
-        const nm = (part.material.name || '').toLowerCase();
-        mat.color.set(nm.includes('grass') ? 0x6f7a76 : 0x8a8e93);
-      }
-      // untextured kit rock: the worn triplanar layer can run a touch
-      // stronger here without fighting a palette map (the minerock strength)
-      applyWornStone(mat, { strength: 0.6 });
+      // the cliffs' own painting (scripts/assets/rock_swap): it carries its grain and its
+      // light, so it takes a near-white tone and no worn layer over the brushwork
+      mat.color.set(0xd6d2d0);
       // Stands down when the document owns the boulders as placements (the
       // promoted-scenery contract; the promoted copies are the plain kit
       // rock without the granite regrade, the same rock the catalog places).
@@ -902,11 +887,8 @@ export function buildRealmFlora(
       const stacks = spots.seaStacks.filter((sp) => sp.variant === variant);
       for (const part of parts) {
         const mat = part.material.clone() as THREE.MeshStandardMaterial;
-        if ('color' in mat) mat.color.multiply(new THREE.Color(SEA_STONE));
+        if ('color' in mat) mat.color.set(SEA_STONE).lerp(new THREE.Color(0xffffff), 0.35);
         if ('roughness' in mat) mat.roughness = 0.95;
-        // sea-worn stone: default subtle strength, mortar grime reads as salt
-        // staining at the waterline
-        applyWornStone(mat);
         instance(part.geometry, mat, rocks, {
           sink: 0.18,
           castShadow: true,
@@ -1087,40 +1069,32 @@ export function buildRealmFlora(
     }
   }
 
-  // The great tree of Eldershine, rising over the town square. Position and
-  // trunk radius come from REALM_PROPS.greatTrees: the same record the sim's
-  // collision grid consumes, so the visual and the collider never drift.
+  // The great tree of Eldershine, rising over the town square: the world's own
+  // town oak (woc_great_trees.ts, the great oak's trunk under a broad spreading
+  // crown) in the Hollow's colours, lavender crown and violet bark. It was the kit's twisted elder under its own grey-green leaves
+  // until 2026-11-24, the one tree in the zone outside its colour scheme (the
+  // maintainer, on a still of the square: "update this main tree into new tree
+  // and colour scheme"). Position and trunk radius come from
+  // REALM_PROPS.greatTrees, the same record the sim's collision grid consumes,
+  // and the size is great_tree_look_core's, so the root flare stands on the
+  // collider ring.
   const treeSpot = renderGreatTrees ? REALM_PROPS.greatTrees?.[0] : undefined;
-  if (greatTreeScene && treeSpot) {
-    const tree = greatTreeScene.clone(true);
+  const tree = treeSpot
+    ? standWocGreatTree(
+        'town',
+        WOC_BROAD_LEAF.dusk,
+        treeSpot.x,
+        terrainHeight(treeSpot.x, treeSpot.z, seed),
+        treeSpot.z,
+        REALM_GREAT_OAK_SCALE,
+        REALM_GREAT_TREE_ROT,
+        REALM_GREAT_OAK_BARK,
+        REALM_GREAT_OAK_BARK_LIFT,
+      )
+    : null;
+  if (tree && treeSpot) {
     const tx = treeSpot.x,
       tz = treeSpot.z;
-    tree.position.set(tx, terrainHeight(tx, tz, seed) - 0.2, tz);
-    tree.scale.setScalar(6.5);
-    tree.rotation.y = 0.8;
-    // The loader cache is immutable: clone the trunk material before giving
-    // the giant its coarse landmark bark grain (leaves keep the clean sheet).
-    const barked = new Map<string, THREE.Material>();
-    const barkify = (source: THREE.Material): THREE.Material => {
-      if (!isBarkMaterialName(source.name)) return source;
-      let m = barked.get(source.uuid);
-      if (!m) {
-        m = source.clone();
-        applySurfaceDetail(m as THREE.MeshStandardMaterial, 'bark', GREAT_TREE_BARK_DETAIL);
-        barked.set(source.uuid, m);
-      }
-      return m;
-    };
-    tree.traverse((obj) => {
-      const mesh = obj as THREE.Mesh;
-      if (mesh.isMesh) {
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        mesh.material = Array.isArray(mesh.material)
-          ? mesh.material.map(barkify)
-          : barkify(mesh.material);
-      }
-    });
     group.add(tree);
     const canopyLight = new THREE.PointLight(GLOW_LIGHT_COLOR, 9, 20, 2);
     canopyLight.position.set(tx, terrainHeight(tx, tz, seed) + 7, tz);

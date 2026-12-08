@@ -23,6 +23,7 @@ import {
   buildMirefenTavern,
   MIREFEN_TAVERN_FLAMES,
   MIREFEN_TAVERN_LIGHTS,
+  MIREFEN_TAVERN_SHELL_CULL_SLACK,
   mirefenTavernFile,
   mirefenTavernInternalsForTest,
   mirefenTavernLights,
@@ -262,10 +263,16 @@ describe('mirefen tavern painter', () => {
           return;
         }
         // the painted town's map (the loader names it after its image), a normal map on the
-        // standard tier only (the cloth and the props' atlas wear none), and the UVs it is laid on
+        // standard tier only (the cloth, the props' atlas and the kit's own rubble and slates
+        // wear none), and the UVs it is laid on
         expect(mat.map.name, mesh.name).toMatch(/^Tavern[A-Za-z]+_color$/);
         painted.add(mat.map.name);
-        const unbumped = ['TavernCloth_color', 'TavernProps_color'].includes(mat.map.name);
+        const unbumped = [
+          'TavernCloth_color',
+          'TavernProps_color',
+          'TavernStone_color',
+          'TavernRoof_color',
+        ].includes(mat.map.name);
         expect(!!mat.normalMap, mesh.name).toBe(standard && !unbumped);
         if (mat.normalMap) {
           expect(mat.normalMap.name).toBe(mat.map.name.replace('_color', '_normal'));
@@ -481,6 +488,27 @@ describe('mirefen tavern painter', () => {
     const near = tavernToWorld(0, 60);
     updateMirefenTavernShell(near.x, 20, near.z, 0, 20, 0, 1 / 60, false, 120);
     expect(shell.visible).toBe(true);
+  });
+
+  it('stops drawing the whole tavern past the fog, not the shell alone', () => {
+    // The body, the dog and the wall fire are eleven more draws and most of the
+    // model's triangles: with only the shell culled they drew from Eastbrook,
+    // four hundred yards off (a triangle count on Low, 2026-11-24).
+    withTier('high');
+    const tavern = buildMirefenTavern();
+    const model = tavern.getObjectByName('mirefenTavernModel');
+    if (!model) throw new Error('model');
+    expect(model.children.length).toBeGreaterThan(1);
+    const far = tavernToWorld(0, 400);
+    updateMirefenTavernShell(far.x, 20, far.z, 0, 20, 0, 1 / 60, false, 120);
+    expect(model.visible).toBe(false);
+    // inside the reach (the fog plus the slack) it is all back
+    const edge = tavernToWorld(0, 120 + MIREFEN_TAVERN_SHELL_CULL_SLACK - 10);
+    updateMirefenTavernShell(edge.x, 20, edge.z, 0, 20, 0, 1 / 60, false, 120);
+    expect(model.visible).toBe(true);
+    // and with no fog given it never hides (the editor, a test)
+    updateMirefenTavernShell(far.x, 20, far.z, 0, 20, 0, 1 / 60);
+    expect(model.visible).toBe(true);
   });
 
   it('lights the hearth, the wall fire, the chandelier, the lanterns, the stage, bar and nook', () => {

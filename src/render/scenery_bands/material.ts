@@ -1,20 +1,38 @@
 import * as THREE from 'three';
+import { attachBandFade } from '../distance_fade';
+import type { FadeBand } from '../distance_fade_core';
 import { cloneMaterialWithHooks } from '../material_clone_hooks';
+import { LOW_BAND_FADE_BUDGET } from './policy_core';
 
 /** The measured Low prototype's distant material. It shares the source map,
  * colour and alpha cutout, with live Lambert lighting and the global cel
  * ramp. Near scenery keeps its source material. Higher tiers keep their
  * authored shader hooks through sceneryBandMaterial instead. */
-export function lowSceneryBandMaterial(source: THREE.Material): THREE.Material {
+export function lowSceneryBandMaterial(source: THREE.Material, band: FadeBand): THREE.Material {
   const original = source as THREE.MeshLambertMaterial;
-  return new THREE.MeshLambertMaterial({
+  const material = new THREE.MeshLambertMaterial({
     map: original.map ?? null,
     color: original.color ?? 0xffffff,
     alphaTest: source.alphaTest,
     side: source.side,
     vertexColors: true,
   });
+  // Each band dissolves in and out at its own lines instead of switching
+  // (distance_fade_core.ts, THE DRAW DISTANCE FADES IN). A source that switches
+  // whole has nothing dissolving in over its stand-in, which then stays whole
+  // right up to the switch (the Great Maze's hedges switch well inside the line
+  // a tree's stand-in fades out at: policy_core.ts lowSourceReach).
+  return attachBandFade(
+    material,
+    band,
+    LOW_BAND_FADE_BUDGET,
+    source.userData[STAND_IN_SWITCHES_WHOLE] !== true,
+  );
 }
+
+/** userData key a source material sets when its real model switches to its
+ *  stand-in whole, at a line of its own (garden_features.ts). */
+export const STAND_IN_SWITCHES_WHOLE = 'wocStandInSwitchesWhole';
 
 const DECLARATIONS = `
 attribute vec3 sceneryLocalPosition;

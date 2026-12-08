@@ -71,6 +71,10 @@ golden, moody), overridable per look:
 - Fog and light rows are per BIOME: zones that share a biome (the vale zones)
   share them, so the runtime writes the row from the zone the player
   stands in. Ground looks are per zone.
+- A look's fog is not the last word on distance: the zone's air (`ZONE_AIR` in
+  `../zone_air_core.ts`) caps how far any look of that zone can see and tints its
+  haze, so two zones under the same daylight look still read as two places.
+  `__paletteLab.air(zoneId, patch)` edits a row live for a capture rig.
 - The stock look is the A/B reference and is never edited (`tweak` refuses it).
 - Panel text is dev-channel English (the perf overlay precedent); it never
   ships in a normal session.

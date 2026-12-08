@@ -52,8 +52,10 @@ const readSource = (rel: string): string => fs.readFileSync(path.join(ROOT, rel)
  *  with the srgb flag: the srgb=true COLOUR layers are pack sources for
  *  buildSplatAlbedoArray's drawImage and must stay raw (see below). One row
  *  per FILE: a call whose file argument is a conditional (the snow layer picks
- *  Snow010A for the built-in world and Snow004 for an authored map) yields a
- *  row for every file literal it can resolve to, so neither arm escapes. */
+ *  Snow010A for the built-in world's photo ground and Snow004 for an authored
+ *  map) yields a row for every file literal it can resolve to, so neither arm
+ *  escapes. (A painted layer is a template, not a literal: those are drawImage
+ *  pack sources too, and ground_set_core.test.ts holds them to the disk.) */
 function terrainReferencesWithFlags(): { key: string; logical: string; srgb: boolean }[] {
   const src = readSource('src/render/terrain.ts');
   const calls = [

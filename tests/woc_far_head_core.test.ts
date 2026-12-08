@@ -142,6 +142,10 @@ describe('wocFarTintKey', () => {
     expect(wocFarTintKey(suit)).toBe('skin@suit:0.2,0.1,0.05');
     expect(wocFarTintKey(skin)).toBe('skin:0.2,0.1,0.05');
     expect(wocFarTintKey({ ...skin, surface: undefined })).toBe(wocFarTintKey(skin));
+    // a skin with its own band (a race face that states one) draws another band: its own group
+    const banded = { ...skin, band: [45, 65] };
+    expect(wocFarTintKey(banded)).not.toBe(wocFarTintKey(skin));
+    expect(wocFarTintKey(banded)).toBe('skin:0.2,0.1,0.05~45,65');
   });
 });
 

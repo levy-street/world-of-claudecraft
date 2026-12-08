@@ -188,3 +188,9 @@ export const TERRAIN_TONES = {
   cobble: 0x9c988e, // the Amberfall's laid stone
   snowCap: 0xf2f7fc,
 } as const;
+
+/** How far LOW ground in the world-rim band is washed toward `hazyPeak`: a
+ *  hint, shared by the near chunks and the far vista so a headland does not
+ *  change colour where one hands over to the other. Ground that rises takes
+ *  each tier's own altitude-weighted part on top. */
+export const RIM_LOW_TINT = 0.09;

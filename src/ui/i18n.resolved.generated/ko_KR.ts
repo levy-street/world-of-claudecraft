@@ -13794,6 +13794,12 @@ export const ko_KR: EnTranslations = {
     "genderFemale": "여성",
     "bodyTypeA": "A형",
     "bodyTypeB": "B형",
+    "wocRace": {
+      "human": "인간",
+      "orc": "Orc",
+      "gnome": "노움",
+      "goblin": "고블린"
+    },
     "wocHead": {
       "hair": {
         "swept": "넘긴 머리",
@@ -13876,6 +13882,7 @@ export const ko_KR: EnTranslations = {
         "piercings": "피어싱"
       },
       "section": {
+        "race": "Race",
         "hair": "헤어스타일",
         "nose": "코",
         "mouth": "입술",
@@ -13921,7 +13928,23 @@ export const ko_KR: EnTranslations = {
         "chestnut": "체스트넛",
         "umber": "엄버",
         "mahogany": "마호가니",
-        "ebony": "에보니"
+        "ebony": "에보니",
+        "lichen": "지의류",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "늪",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "카키",
+        "pine": "Pine",
+        "marsh": "습지",
+        "spruce": "가문비",
+        "ash": "Ash",
+        "slate": "슬레이트",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "갈색",

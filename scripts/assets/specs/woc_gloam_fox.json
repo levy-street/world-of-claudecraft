@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_gloam_fox.glb",
+      "out": "models/creatures/woc_gloam_fox.glb",
+      "type": "character",
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
+      "maxTex": 1024
+    }
+  ]
+}

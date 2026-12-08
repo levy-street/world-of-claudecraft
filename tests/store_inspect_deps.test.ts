@@ -23,7 +23,10 @@ interface FakeWorld {
     mainhandItemId: string | null;
     offhandItemId: string | null;
     mountSkinId: string | null;
+    modularAppearance?: Record<string, unknown> | null;
+    helmHidden: boolean;
   };
+  equipment: Record<string, string>;
   accountCosmetics: {
     weaponSkinIds: string[];
     weaponSkinLoadout: Record<string, string>;
@@ -50,7 +53,9 @@ function fakeWorld(
       mainhandItemId: 'worn_sword',
       offhandItemId: null,
       mountSkinId: over.mountSkinId ?? null,
+      helmHidden: false,
     },
+    equipment: {},
     accountCosmetics: {
       weaponSkinIds: ['ice_fang_sword'],
       weaponSkinLoadout: over.loadout ?? {},
@@ -93,7 +98,31 @@ describe('storePreviewAppearance', () => {
       mainhandItemId: 'worn_sword',
       offhandItemId: 'worn_shield',
       weaponSkinId: 'ice_fang_sword',
+      appearance: null,
+      wornEquipment: {},
+      helmHidden: false,
     });
+  });
+
+  it('carries the armor the player wears and their helm choice, as the sheet reads them', () => {
+    // guards: a stage handed no equipment drew the class starter kit on every character
+    const world = fakeWorld();
+    world.equipment = { chest: 'iron_breastplate', head: 'iron_helm' };
+    world.player.helmHidden = true;
+    const appearance = storePreviewAppearance(world as never);
+    expect(appearance.wornEquipment).toBe(world.equipment);
+    expect(appearance.helmHidden).toBe(true);
+  });
+
+  it("carries the player's own look, so a stage draws their race, body type and head", () => {
+    // guards: with no look handed over, the Armory try-on and the mount stage built the
+    // class's default human man for every character
+    const world = fakeWorld();
+    const look = { gender: 'female', race: 'orc', bodyScale: 1.03 };
+    world.player.modularAppearance = look;
+    expect(storePreviewAppearance(world as never).appearance).toBe(look);
+    world.player.modularAppearance = undefined;
+    expect(storePreviewAppearance(world as never).appearance).toBeNull();
   });
 
   it('resolves no weapon skin from an empty loadout and a null offhand', () => {

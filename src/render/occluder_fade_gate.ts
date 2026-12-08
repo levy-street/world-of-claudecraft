@@ -61,9 +61,11 @@ import { registerContextRestoreReset } from './context_restore_registry';
 import { cloneMaterialWithHooks } from './material_clone_hooks';
 import { OCCLUDER_FADE_ALPHA } from './occluder_fade_core';
 import {
+  applyGhostInkMark,
   clearOccluderGhostMarker,
   markOccluderGhostTwin,
   type OccluderGhostTarget,
+  takesGhostInkMark,
 } from './occluder_ghost_variant_key';
 import { createRevealGate, type RevealCompileHost, type RevealGate } from './reveal_gate';
 
@@ -80,6 +82,8 @@ export function buildOccluderFadeTwin(target: OccluderGhostTarget, suffix: strin
   material.name = `${target.material.name || target.material.type}:${suffix}`;
   material.transparent = true;
   material.depthWrite = true;
+  // the twin IS the faded material, the ghost ink mark included
+  if (takesGhostInkMark(material)) applyGhostInkMark(material);
   material.opacity = target.material.opacity * OCCLUDER_FADE_ALPHA;
   clearOccluderGhostMarker(material);
   markOccluderGhostTwin(material);

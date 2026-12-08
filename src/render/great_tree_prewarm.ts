@@ -1,6 +1,6 @@
 // Boot-prewarm coverage for the GREAT-TREE landmark material variants. The
-// four zone-feature modules (realm_flora, garden_features, haunt_features,
-// jungle_features) each clone the shared twisted-elder GLB and give its bark
+// Eldershine's town tree (realm_flora) clones the twisted-elder GLB and the
+// other zones stand the family's own giants (woc_great_trees.ts); each gives its bark
 // materials the coarse landmark surface-detail layer (worn_stone.ts
 // GREAT_TREE_BARK_DETAIL) with NO prior onBeforeCompile hook, so their
 // program cache key differs from the foliage bucket bark (which chains the
@@ -24,6 +24,7 @@ import * as THREE from 'three';
 import { loadGltf } from './assets/loader';
 import { registerDeferredPreload } from './assets/preload';
 import { GFX, type GfxSettings } from './gfx';
+import { wocGreatTreePrewarmTrees } from './woc_great_trees';
 import { applySurfaceDetail, GREAT_TREE_BARK_DETAIL, isBarkMaterialName } from './worn_stone';
 
 /** Same asset the four zone-feature modules clone their giants from. */
@@ -85,5 +86,14 @@ export function buildGreatTreePrewarmGroup(): THREE.Group {
       : barkify(mesh.material);
   });
   group.add(tree);
+  // the family's own landmark giants (woc_great_trees.ts): their bark takes
+  // the same landmark layer over different sheets, so each links its own
+  // program
+  for (const giant of wocGreatTreePrewarmTrees()) {
+    giant.traverse((obj) => {
+      obj.frustumCulled = false;
+    });
+    group.add(giant);
+  }
   return group;
 }

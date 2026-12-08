@@ -155,12 +155,6 @@ const SETTING_ROWS: SettingRow[] = [
     impact: 'moderate',
   },
   {
-    setting: 'hudChrome.options.gfxViewDistance',
-    where: [GFX, 'hudChrome.options.gfxSectionWorld'],
-    body: 'guide.settingsPage.rowViewDistance',
-    impact: 'moderate',
-  },
-  {
     setting: 'hudChrome.options.gfxWaterQuality',
     where: [GFX, 'hudChrome.options.gfxSectionWorld'],
     body: 'guide.settingsPage.rowWaterQuality',

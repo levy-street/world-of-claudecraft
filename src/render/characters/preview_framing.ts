@@ -69,7 +69,8 @@ const FOV_DEG = 45;
 /**
  * The camera pose for a creation focus at a canvas aspect (width / height).
  *
- * 'body' is the sheet framing, unchanged. 'face' is a head-and-shoulders
+ * 'body' is the sheet framing (pulled back for a body taller than the plain
+ * one, see `bodyTall`). 'face' is a head-and-shoulders
  * close-up: the frame is ~1.15 units tall with the head centre in the upper
  * third, shoulders and upper chest below it, and the character slid a little
  * right of centre so the left-docked editor does not cover the face. On a
@@ -97,9 +98,17 @@ export function creationFocusPose(
   /** The stage's CSS size, when known: a small (phone) stage frames the face
    *  tighter, and only a docked desktop stage slides the face sideways. */
   stage?: { readonly w: number; readonly h: number },
+  /** The drawn body's height against the plain one (a race's, woc_race_core.ts
+   *  wocRaceDrawnHeight). A taller body pulls the sheet framing back about the
+   *  ground so its head stays in frame; a shorter one keeps the plain framing
+   *  and simply stands smaller in it. */
+  bodyTall = 1,
 ): PreviewCamPose {
   const sheet = PREVIEW_FRAMING.sheet;
-  if (focus === 'body') return { x: 0, y: sheet.y, z: sheet.z, lookY: sheet.lookY };
+  if (focus === 'body') {
+    const k = Number.isFinite(bodyTall) ? Math.max(1, bodyTall) : 1;
+    return { x: 0, y: sheet.y * k, z: sheet.z * k, lookY: sheet.lookY * k };
+  }
   const a = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
   const tanV = Math.tan(((FOV_DEG / 2) * Math.PI) / 180);
   const portrait = a < 0.9;

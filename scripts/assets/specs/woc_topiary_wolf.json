@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/woc_mobs/woc_topiary_wolf.glb",
+      "out": "models/creatures/woc_topiary_wolf.glb",
+      "type": "character",
+      "keepClips": ["Idle", "Walk", "Run", "Attack", "Attack2", "Hit", "Death"],
+      "maxTex": 1024
+    }
+  ]
+}

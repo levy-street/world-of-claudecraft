@@ -49,7 +49,7 @@ describe('dithered camera ghost', () => {
     const material = new THREE.MeshStandardMaterial();
     material.customProgramCacheKey = () => 'base';
     attachDitherFade(material);
-    expect(material.customProgramCacheKey()).toBe('base|ghost-dither-fade-v1');
+    expect(material.customProgramCacheKey()).toBe('base|ghost-dither-fade-v2');
     const shader = {
       uniforms: {} as Record<string, { value: unknown }>,
       vertexShader: '',
@@ -61,7 +61,7 @@ describe('dithered camera ghost', () => {
     expect(shader.fragmentShader).toContain('discard;');
     // Idempotent: a second attach must not chain a second copy of the layer.
     attachDitherFade(material);
-    expect(material.customProgramCacheKey()).toBe('base|ghost-dither-fade-v1');
+    expect(material.customProgramCacheKey()).toBe('base|ghost-dither-fade-v2');
   });
 
   it('keeps the hooks a material already carried', () => {
@@ -77,7 +77,7 @@ describe('dithered camera ghost', () => {
       null as never,
     );
     expect(ran).toBe(1);
-    expect(material.customProgramCacheKey()).toBe('earlier-layer|ghost-dither-fade-v1');
+    expect(material.customProgramCacheKey()).toBe('earlier-layer|ghost-dither-fade-v2');
   });
 
   it('keeps two hooked materials with no own cache key on two programs', () => {

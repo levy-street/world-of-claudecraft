@@ -13794,6 +13794,12 @@ export const id_ID: EnTranslations = {
     "genderFemale": "Wanita",
     "bodyTypeA": "Tipe A",
     "bodyTypeB": "Tipe B",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Tersisir ke Samping",
@@ -13876,6 +13882,7 @@ export const id_ID: EnTranslations = {
         "piercings": "Tindik"
       },
       "section": {
+        "race": "Race",
         "hair": "Gaya Rambut",
         "nose": "Hidung",
         "mouth": "Bibir",
@@ -13921,7 +13928,23 @@ export const id_ID: EnTranslations = {
         "chestnut": "Cokelat Kastanya",
         "umber": "Cokelat Umber",
         "mahogany": "Mahoni",
-        "ebony": "Hitam Eboni"
+        "ebony": "Hitam Eboni",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Cokelat",

@@ -15,6 +15,7 @@ import { ROCK_SINK_UNITS, rockHeightOf } from '../sim/decoration_dims';
 import { onFerryPier } from '../sim/ferry_piers';
 import { galeDeckSurface } from '../sim/gale_harbor';
 import { grassClearedAt } from '../sim/grass_clear';
+import { treeSpeciesRoll } from '../sim/tree_species';
 import type { BiomeId } from '../sim/types';
 import type { Decoration } from '../sim/world';
 import {
@@ -61,7 +62,7 @@ import {
   tooSteep,
 } from './foliage_dressing_spots';
 import { appendFarPlacementDecos, outsideFoliageBounds } from './foliage_editor_scope';
-import { FOLIAGE_MODEL_DIR as MODEL_DIR, treeUrl } from './foliage_field_models';
+import { FOLIAGE_MODEL_DIR as MODEL_DIR } from './foliage_field_models';
 import {
   createFoliageFrameWindows,
   type FoliageFrameInput,
@@ -110,7 +111,6 @@ import {
   foliageMeshBoundsOr,
   foliageSpotsBounds,
   recordFoliageMeshBounds,
-  resolveTreeLeafColor,
   sculptFoliageTreeGeometry,
 } from './foliage_tree_sculpt';
 import {
@@ -132,6 +132,8 @@ import {
   grassCardProgramCacheKey,
   grassCollapseBandFor,
 } from './grass_cap_collapse_core';
+import { cardFollowAt } from './grass_card_follow_core';
+import { grassCardTintRgb } from './grass_card_tint_core';
 import { createWorldGrassEdgeTaperContext, taperTuftScales } from './grass_edge_taper_core';
 import {
   attachGrassInteractionUniforms,
@@ -153,12 +155,28 @@ import {
   reorderInstanceDataByStableRank,
 } from './perceptual_lod_core';
 import { collectBuildingImpostors } from './props';
-import { prepareSceneryDetailMesh } from './scenery_detail';
+import { lowSceneryDissolves, prepareSceneryDetailMesh } from './scenery_detail';
 import { makeShadowOnlyMaterial } from './shadow_only_material';
 import { freezeStaticMatrices } from './static_matrix';
 import { groundGrassColorAt, groundLushnessAt } from './terrain_chunk_build';
 import { type FlowerKind, flowerTuftTexture, grassTuftTexture } from './textures';
 import { hideableGhostSources, type TreeHideable, updateTreeHides } from './tree_hide_fade';
+import { groundSlopeAt, seatTrunk, stoneUp, trunkGround } from './tree_root_slope_core';
+import { type TreeCanopy, treeFadeDims, WORLD_TREE_SCALE } from './tree_scale_core';
+import {
+  groundTooSteepForTree,
+  TREE_SPECIES,
+  TREE_SPECIES_KEYS,
+  treeSpeciesFor,
+  treeSpeciesUrls,
+  WOC_BLOOM_TINTS,
+  WOC_BUSH_URLS,
+  WOC_CANOPY_FLOOR,
+  WOC_TREE_MAT_POLICY,
+  WOC_TREE_SINK,
+  wocBushColor,
+  wocLeafColor,
+} from './woc_trees_core';
 import { applySurfaceDetail, foliageWornFamilyFor } from './worn_stone';
 
 // The renderer seeds the far-placement mirrors through this module's surface.
@@ -208,16 +226,20 @@ const GRASS_DENSITY_HIGH = 0.5;
 // per-biome bare/lush rules as the card tufts.
 export const GRASS_BIOME_DENSITY: Partial<Record<BiomeId, number>> = {
   frost: 0,
-  ember: 0, // the Drakelands are scorched waste: no blades in the cinders
+  // The Drakelands grow a thin, dry sward where their ground is grass (round Wyrmwatch and the
+  // gatewood); the cinder dunes and glass fields stay bare, since blades only root in soil
+  // the ground bake calls lush. Bare flat turf read as empty ground there.
+  ember: 0.85,
   haunt: 1.55,
-  // the Evergarden is mown lawn: no wild tufts, its flowers grow in the
-  // authored parterre beds instead (garden_parterre_core.ts)
-  garden: 0,
+  // The Evergarden's lawns are a full, even carpet of blades (its flowers grow in the
+  // authored parterre beds, garden_parterre_core.ts): a bare flat lawn read as empty ground,
+  // the barest stretch of the whole map, so the garden grows grass like every meadow.
+  garden: 1,
 };
 const GRASS_DENSITY_MULT_MAX = Math.max(1, ...Object.values(GRASS_BIOME_DENSITY));
 // Ground flowers never grow in these biomes (the Reach loses them with its
 // grass anchors; the Wraithwood keeps grass but blooms nothing).
-const FLOWERLESS_BIOMES: ReadonlySet<BiomeId> = new Set(['frost', 'haunt']);
+export const FLOWERLESS_BIOMES: ReadonlySet<BiomeId> = new Set(['frost', 'haunt']);
 // Field biomes bloom in coarse drifts (the dusk realm's original treatment,
 // extended to the flower-field realms): dense hash-cell fields instead of the
 // sparse one-in-nine anchor blooms.
@@ -244,25 +266,20 @@ const LEAF_UP_NORMAL_BLEND = 0.04;
 const BUCKET_DEPTH = 240;
 
 const FOLIAGE_MODEL_URLS_HIGH = {
-  // pine_3 is shipped but unused: its 462-tri canopy reads as a dead pole
-  pine: [1, 2, 4, 5].map((i) => treeUrl('pine', i)),
-  oak: [1, 2, 3, 4, 5].map((i) => treeUrl('oak', i)),
-  twisted: [1, 2, 3].map((i) => treeUrl('twisted', i)),
-  dead: [1, 2, 3].map((i) => `${MODEL_DIR}dead_${i}.glb`),
+  // The world's own trees, by the species keys the scatter routes by
+  // (woc_trees_core.ts TREE_SPECIES: which models, which zone grows which).
+  ...treeSpeciesUrls(false),
   rock: [1, 2, 3].map((i) => `${MODEL_DIR}rock_${i}.glb`),
-  bush: [`${MODEL_DIR}bush.glb`],
-  bushFlowers: [`${MODEL_DIR}bush_flowers.glb`],
+  bush: [WOC_BUSH_URLS.bush],
+  bushFlowers: [WOC_BUSH_URLS.bushFlowers],
   fern: [`${MODEL_DIR}fern.glb`],
   mushroom: [`${MODEL_DIR}mushroom.glb`],
 };
 const FOLIAGE_MODEL_URLS_LOW = {
-  pine: [1].map((i) => treeUrl('pine', i)),
-  oak: [1].map((i) => treeUrl('oak', i)),
-  twisted: [1].map((i) => treeUrl('twisted', i)),
-  dead: [1].map((i) => `${MODEL_DIR}dead_${i}.glb`),
+  ...treeSpeciesUrls(true),
   rock: [1].map((i) => `${MODEL_DIR}rock_${i}.glb`),
-  bush: [`${MODEL_DIR}bush.glb`],
-  bushFlowers: [`${MODEL_DIR}bush_flowers.glb`],
+  bush: [WOC_BUSH_URLS.bush],
+  bushFlowers: [WOC_BUSH_URLS.bushFlowers],
   fern: [`${MODEL_DIR}fern.glb`],
   mushroom: [`${MODEL_DIR}mushroom.glb`],
 };
@@ -397,44 +414,6 @@ export const foliagePreloadInternalsForTest = {
 // Desaturated biome tints riding instanceColor. The textured models carry
 // their own hue, so tints are lerped most of the way to white before use
 // (raw tints multiply into the albedo and read as grime).
-const PINE_TINT: Record<BiomeId, number> = {
-  vale: 0x5c9e44,
-  marsh: 0x5c9e44,
-  peaks: 0x629e74,
-  beach: 0x92d462,
-  desert: 0xa8a468,
-  volcano: 0x6a5f52,
-  cave: 0x77837a,
-  dusk: 0x7f93ab,
-  ember: 0x93a06b,
-  frost: 0x7e99a2, // frosted but dark: pines hold their shape at distance
-  amber: 0xb89a52, // autumn-burnished pines
-  fen: 0x72ba64,
-  night: 0x8040e0, // dream-violet boughs (saturated: soften + green albedo wash it out)
-  haunt: 0x36443a, // dead dark needles
-  jungle: 0x3f9450, // deep tropical green
-  garden: 0x58a852, // clipped evergreen
-  gale: 0x68a862, // wind-hardened scrub
-};
-const OAK_TINT: Record<BiomeId, number> = {
-  vale: 0x64be4a,
-  marsh: 0x64be4a,
-  peaks: 0x7eb46e,
-  beach: 0x98d25e,
-  desert: 0xb0a468,
-  volcano: 0x74624f,
-  cave: 0x84907f,
-  dusk: 0x9c92b4,
-  ember: 0xa8a060,
-  frost: 0x84989e,
-  amber: 0xd8852f, // fire-orange canopy
-  fen: 0x86ca64, // lush wetland green
-  night: 0xb03cf0, // vivid orchid canopy (soften + green albedo wash it out)
-  haunt: 0x424c38, // gnarled grey-green canopy
-  jungle: 0x46b04e, // lush broadleaf canopy
-  garden: 0x68bc58, // specimen-tree green
-  gale: 0x78b464, // stunted wind-bent crowns
-};
 const ROCK_TINT: Record<BiomeId, number> = {
   vale: 0x989a94,
   marsh: 0x989a94,
@@ -468,7 +447,7 @@ const TRUNK_TINT: Record<BiomeId, number> = {
   amber: 0xd8c0a0,
   fen: 0xc8cfae,
   night: 0xe0d4ec,
-  haunt: 0x9a948a, // grey weathered bark
+  haunt: 0x6f6a66, // grey weathered bark, taken nearly raw (BARK_TINT_RAW)
   jungle: 0xd8c4a0,
   garden: 0xcfc4b0,
   gale: 0x9a8a74,
@@ -495,11 +474,7 @@ const GRASS_TINT: Record<BiomeId, number> = {
   garden: 0xd0eeb0, // mown lawn
   gale: 0xc0dc9e, // wind-silvered grass
 };
-// The cards are lit with up normals (see applyGrassShader), so no N.L
-// compensation is needed; match the 1.18 lift of the 3D blade carpet.
-const GRASS_TINT_GAIN: readonly [number, number, number] = [1.08, 1.0, 0.7];
-const tuftTintChannel = (ground: number, gain: number): number =>
-  Math.min(1, gain * (0.65 + 0.7 * ground));
+// (The lift itself, and the card's own colour on painted ground: grass_card_tint_core.ts.)
 const GRASS_ACCENT: Partial<Record<BiomeId, [number, number, number]>> = (() => {
   const vale = new THREE.Color(GRASS_TINT.vale);
   const out: Partial<Record<BiomeId, [number, number, number]>> = {};
@@ -520,7 +495,6 @@ const GRASS_ACCENT: Partial<Record<BiomeId, [number, number, number]>> = (() => 
 // GRASS_TINT_GAIN); above 1 because the kit albedo is much darker than the
 // meadow it stands in.
 const DRESS_GROUND_GAIN: readonly [number, number, number] = [1.82, 1.72, 1.18];
-const SWAMP_CANOPY_TINT = 0x64be4a;
 // Flowering-bush bloom colorways for the dusk realm (picked per instance).
 const DUSK_BLOOM_TINTS = [0x9e94ba, 0xd88fb0, 0xe8d8a0, 0x8fb8d8, 0xc88fd8];
 // the fen blooms brighter: rose, butter, white, sky, coral
@@ -571,14 +545,14 @@ const DRESS_ACCENT: Partial<Record<BiomeId, [number, number, number]>> = (() => 
   return out;
 })();
 // how far tints collapse toward white (1 = no tint at all)
-const LEAF_TINT_SOFTEN = 0.38;
-// The night realm's exception: soften(violet) x green albedo can only land
-// on green, so its canopies take the orchid tint nearly raw and multiply
-// down to dark dream-plum instead
-const LEAF_TINT_SOFTEN_NIGHT = 0.15;
-const leafSoften = (biome: BiomeId): number =>
-  biome === 'night' ? LEAF_TINT_SOFTEN_NIGHT : LEAF_TINT_SOFTEN;
 const BARK_TINT_SOFTEN = 0.85;
+// The Wraithwood takes its trunk tint nearly raw: the family's bark is painted
+// warm (ochre, sienna, rose) and a softened grey tint left bright red and
+// orange trunks standing in a grey wood. Raw, the tint takes them down to dark
+// weathered wood, which is what the zone's row always asked for.
+const BARK_TINT_RAW: ReadonlySet<BiomeId> = new Set(['haunt']);
+const barkTintSoften = (biome: BiomeId): number =>
+  BARK_TINT_RAW.has(biome) ? 0.1 : BARK_TINT_SOFTEN;
 const ROCK_TINT_SOFTEN = 0.45;
 
 // rocks only pick up the snow-dust colorway above the terrain snowline —
@@ -924,6 +898,7 @@ const MAT_POLICY: Record<string, MatPolicy> = {
   Bark_DeadTree: { leaf: false, windMul: 0, roughness: 0.95 },
   Rocks: { leaf: false, windMul: 0, roughness: 1.0 },
   Mushrooms: { leaf: false, windMul: 0, roughness: 0.9 },
+  ...WOC_TREE_MAT_POLICY,
 };
 const DEFAULT_POLICY: MatPolicy = { leaf: false, windMul: 0, roughness: 0.95 };
 const LEAF_ALPHA_TEST = 0.4;
@@ -992,9 +967,10 @@ function foliageMaterial(
     // the sky term through the up-bent leaf normals (LEAF_UP_NORMAL_BLEND),
     // which falls off with light instead of glowing on its own.
     mat.emissiveMap = std.map;
-    mat.emissive.setRGB(...CANOPY_EMISSIVE_FLOOR);
+    const ours = src.name in WOC_TREE_MAT_POLICY;
+    mat.emissive.setRGB(...(ours ? WOC_CANOPY_FLOOR : CANOPY_EMISSIVE_FLOOR));
   }
-  applyInstanceCollapse(mat, role);
+  applyInstanceCollapse(mat, role, lowSceneryDissolves());
   // Trunks take the bark family, the shared boulder fields a stronger stone;
   // leaf/flower/mushroom names return null so canopies stay clean. Applied
   // LAST so the worn hook chains the collapse (and any wind) hook.
@@ -1177,6 +1153,8 @@ interface SpeciesSpec {
   cullBarkFar?: boolean;
   /** beyond BARK_FAR swap the bark for a cheap cylinder (straight trunks) */
   farTrunkProxy?: boolean;
+  /** the crown the camera fade tests (tree_scale_core.ts); unset on bare trees */
+  canopy?: TreeCanopy;
 }
 
 // Compile every foliage shader program up front. The renderer streams its tree /
@@ -1233,10 +1211,7 @@ export function buildFoliageMaterialPrewarmGroup(): THREE.Group {
   // geometry attributes (uv / normal / tangent / color) match the live buckets.
   const modelUrls = foliageModelUrls();
   const speciesUrls = [
-    ...modelUrls.pine,
-    ...modelUrls.oak,
-    ...modelUrls.twisted,
-    ...modelUrls.dead,
+    ...TREE_SPECIES_KEYS.flatMap((key) => modelUrls[key]),
     ...modelUrls.rock,
     modelUrls.bush[0],
     modelUrls.bushFlowers[0],
@@ -1333,9 +1308,12 @@ const m = new THREE.Matrix4();
 const q = new THREE.Quaternion();
 const e = new THREE.Euler();
 const up = new THREE.Vector3(0, 1, 0);
+const rockLean = new THREE.Quaternion();
 const v = new THREE.Vector3();
 const sv = new THREE.Vector3();
 const c = new THREE.Color();
+const cardTint: [number, number, number] = [1, 1, 1];
+const cardGain: [number, number, number] = [1, 1, 1];
 
 type MutableShadowVolume = {
   -readonly [K in keyof ShadowVolumeInput]: ShadowVolumeInput[K];
@@ -1473,6 +1451,7 @@ function buildShadowCasters(
   const source = new Float32Array(count * 16);
   const boxes = new Float32Array(count * SHADOW_BOX_STRIDE);
   const local = casterLocalBounds(part.geometry);
+  const ground = trunkGround((x, z) => terrainHeight(x, z, seed), spec.baseScale);
   let minX = Number.POSITIVE_INFINITY;
   let maxX = Number.NEGATIVE_INFINITY;
   let minY = Number.POSITIVE_INFINITY;
@@ -1482,6 +1461,7 @@ function buildShadowCasters(
   for (let i = 0; i < count; i++) {
     const d = items[i];
     treeInstanceMatrix(d, spec, seed, m);
+    if (!part.isLeaf) seatTrunk(m.elements, ground(d.x, d.z));
     m.toArray(source, i * 16);
     mesh.setMatrixAt(i, m);
     const s = instanceScale.s;
@@ -1553,6 +1533,8 @@ function placeSpecies(
   impostorBucket: ImpostorBucketHandle | null,
 ): void {
   if (items.length === 0) return;
+  // the slope under each tree, for its root flare (tree_root_slope_core.ts)
+  const rootsOn = trunkGround((x, z) => terrainHeight(x, z, seed), spec.baseScale);
   const subset = variantSubset(
     spec.perBucket,
     spec.sets.length,
@@ -1590,7 +1572,7 @@ function placeSpecies(
         x: d.x,
         z: d.z,
         r: 0.55 * d.scale,
-        topY: terrainHeight(d.x, d.z, seed) + 7.5 * d.scale,
+        ...treeFadeDims(terrainHeight(d.x, d.z, seed), d.scale, spec.canopy),
         hidden: false,
         alpha: 1,
         ghosts: [],
@@ -1622,8 +1604,8 @@ function placeSpecies(
           s,
           heightJitter,
           spec.spriteTint === 'trunk'
-            ? softTint(d.x, d.z, TRUNK_TINT[d.biome], c, BARK_TINT_SOFTEN, 0.5)
-            : resolveTreeLeafColor(d.biome, d.x, d.z, baseHex, c, leafSoften(d.biome)),
+            ? softTint(d.x, d.z, TRUNK_TINT[d.biome], c, barkTintSoften(d.biome), 0.5)
+            : wocLeafColor(d.x, d.z, baseHex, c),
         );
       };
       for (const group of handlesByLod) for (const d of group.items) addSprite(d);
@@ -1636,17 +1618,18 @@ function placeSpecies(
         const im = new THREE.InstancedMesh(ghostHideGeometry(part.geometry, n), part.material, n);
         group.items.forEach((d, i) => {
           treeInstanceMatrix(d, spec, seed, m);
+          if (!part.isLeaf) seatTrunk(m.elements, rootsOn(d.x, d.z));
           im.setMatrixAt(i, m);
           group.handles[i].parts.push({ mesh: im, index: i, visibleMatrix: m.clone() });
           if (part.isLeaf) {
             const baseHex =
               typeof spec.leafTint === 'number' ? spec.leafTint : spec.leafTint[d.biome];
+            im.setColorAt(i, wocLeafColor(d.x, d.z, baseHex, c));
+          } else {
             im.setColorAt(
               i,
-              resolveTreeLeafColor(d.biome, d.x, d.z, baseHex, c, leafSoften(d.biome)),
+              softTint(d.x, d.z, TRUNK_TINT[d.biome], c, barkTintSoften(d.biome), 0.5),
             );
-          } else {
-            im.setColorAt(i, softTint(d.x, d.z, TRUNK_TINT[d.biome], c, BARK_TINT_SOFTEN, 0.5));
           }
         });
         im.castShadow = false;
@@ -1736,83 +1719,42 @@ function buildTrees(
     bucket.items.push(d);
   }
 
-  // low tier: one variant per species per bucket — it ran one procedural
-  // shape per species before, and software GL pays per triangle
-  const treeVariants = GFX.leanFoliage ? 1 : 2;
-  const pineSpec: SpeciesSpec = {
-    sets: modelUrls.pine.map(extractParts),
-    perBucket: treeVariants,
-    salt: 51,
-    baseScale: 1.1,
-    sink: 0.05,
-    leafTint: PINE_TINT,
-    castBarkShadow: false,
-    spriteTint: 'leaf',
-    cullBarkFar: true, // pine canopies start ~2u up: no proxy needed in fog
-  };
-  // Mild oak leaf lift. The old 6.5x here was calibrated on a whole-atlas
-  // average (~0.012) that was both diluted ~3.4x by fully-transparent texels
-  // and attributed to the wrong atlas, measured over the texels alphaTest
-  // keeps, oak is (0.099, 0.197, 0.000) linear, already 2-3x BRIGHTER than
-  // pine. At 6.5x the visible green albedo passed 1.0 (brighter than white)
-  // and canopies read as neon lime with no shading left. 1.35x keeps oaks a
-  // touch brighter than pine without erasing their lit/shade gradation.
-  const oakSets = modelUrls.oak.map(extractParts);
-  for (const parts of oakSets) {
-    for (const part of parts) {
-      if (part.isLeaf) (part.material as THREE.MeshStandardMaterial).color.setRGB(1.45, 1.14, 1.15);
-    }
-  }
-  const oakSpec: SpeciesSpec = {
-    sets: oakSets,
-    perBucket: GFX.leanFoliage ? 1 : 3,
-    salt: 54,
-    baseScale: 1.15,
-    sink: 0.05,
-    leafTint: OAK_TINT,
-    castBarkShadow: false,
-    spriteTint: 'leaf',
-    farTrunkProxy: true, // oak crowns float without a trunk stand-in
-  };
-  const twistedSpec: SpeciesSpec = {
-    sets: modelUrls.twisted.map(extractParts),
-    perBucket: treeVariants,
-    salt: 57,
-    baseScale: 0.5,
-    sink: 0.05,
-    leafTint: SWAMP_CANOPY_TINT,
-    castBarkShadow: false,
-    spriteTint: 'leaf',
-  };
-  const deadSpec: SpeciesSpec = {
-    sets: modelUrls.dead.map(extractParts),
-    perBucket: 1,
-    salt: 60,
-    baseScale: 0.7,
-    sink: 0.05,
-    // dead trees have no canopy, so the bark must cast or they go shadowless
-    leafTint: TRUNK_TINT.marsh,
-    castBarkShadow: true,
-    spriteTint: 'trunk',
-  };
-  if (session) {
-    // one atlas row per model variant, keyed by source URL so a species list
-    // change re-keys its rows with it
-    pineSpec.impostorRows = pineSpec.sets.map((parts, i) =>
-      session.registerArchetype('tree', modelUrls.pine[i], parts),
-    );
-    oakSpec.impostorRows = oakSpec.sets.map((parts, i) =>
-      session.registerArchetype('tree', modelUrls.oak[i], parts),
-    );
-    twistedSpec.impostorRows = twistedSpec.sets.map((parts, i) =>
-      session.registerArchetype('tree', modelUrls.twisted[i], parts),
-    );
-    // windMul 0: the dead species is bare rigid wood; the leafy 0.08 sway
-    // that sells a canopy reads as the whole trunk bending on a snag
-    deadSpec.impostorRows = deadSpec.sets.map((parts, i) =>
-      session.registerArchetype('tree', modelUrls.dead[i], parts, 0),
-    );
-  }
+  // One spec per species, from the table in woc_trees_core.ts. A lean (Low)
+  // world draws one variant a bucket: software GL pays per triangle.
+  const treeSpecs = TREE_SPECIES_KEYS.map((key): SpeciesSpec => {
+    const traits = TREE_SPECIES[key];
+    const sets = modelUrls[key].map(extractParts);
+    return {
+      sets,
+      perBucket: GFX.leanFoliage ? 1 : traits.perBucket,
+      salt: traits.salt,
+      baseScale: WORLD_TREE_SCALE,
+      sink: traits.sink ?? WOC_TREE_SINK,
+      // a bare tree has no canopy: it takes the trunk family, and its bark
+      // must cast or it goes shadowless
+      leafTint: traits.leaf ?? TRUNK_TINT.marsh,
+      castBarkShadow: !traits.leaf,
+      spriteTint: traits.leaf ? 'leaf' : 'trunk',
+      cullBarkFar: traits.cullBarkFar,
+      farTrunkProxy: traits.farTrunkProxy,
+      canopy: traits.canopy,
+      // one atlas row per model variant, keyed by source URL so a species
+      // list change re-keys its rows with it. windMul 0 on a bare tree: the
+      // leafy sway that sells a canopy reads as the whole trunk bending.
+      impostorRows: session
+        ? sets.map((parts, i) =>
+            session.registerArchetype(
+              'tree',
+              // a snow-capped variant borrows the row of the plain model it was
+              // built from (registered first: its species comes earlier)
+              traits.rowUrls?.[i] ?? modelUrls[key][i],
+              parts,
+              traits.leaf ? undefined : 0,
+            ),
+          )
+        : undefined,
+    };
+  });
 
   // rocks: 3 single variants + a merged 3-boulder cluster, each in a mossy-top
   // and a snow-dusted colorway (baked vertex colors over the rock texture)
@@ -1825,7 +1767,7 @@ function buildTrees(
   rockMat.vertexColors = true;
   // clone() drops shader hooks, so the clone re-takes its collapse window.
   // The rock window on both arms: the lean slab culls from its near edge.
-  applyInstanceCollapse(rockMat, 'rock');
+  applyInstanceCollapse(rockMat, 'rock', lowSceneryDissolves());
   const colorway = (tint: THREE.Color): THREE.BufferGeometry[] => {
     const singles = rockParts.map((parts) => bakeTopTint(parts[0].geometry.clone(), tint));
     const member = (
@@ -1864,31 +1806,27 @@ function buildTrees(
 
   for (const bucket of buckets.values()) {
     const { items } = bucket;
-    // A farOnly record names its model outright (farSpecies): the biome/hash
-    // routing below is for procedural records that never chose one.
-    const broadleafMeadow = (d: Decoration) =>
-      d.biome === 'vale' || d.biome === 'fen' || d.biome === 'amber';
-    const pines = items.filter((d) =>
-      d.farSpecies ? d.farSpecies === 'pine' : d.kind === 'tree' && !broadleafMeadow(d),
-    );
-    const gnarled = (d: Decoration) => d.biome === 'marsh' || d.biome === 'dusk';
-    const oaks = items.filter((d) =>
-      d.farSpecies
-        ? d.farSpecies === 'oak'
-        : (d.kind === 'tree2' && !gnarled(d)) || (d.kind === 'tree' && broadleafMeadow(d)),
-    );
-    const swamps = items.filter((d) => !d.farSpecies && d.kind === 'tree2' && gnarled(d));
-    // marsh swamp trees split between twisted (mossy) and dead (bare) models;
-    // the dusk realm's tree2 elders are all twisted, never dead: the Hollow
-    // is ancient, not rotting
-    const twisteds = [
-      ...swamps.filter((d) => d.biome === 'dusk' || hashAt(d.x, d.z, 19) >= 0.35),
-      ...items.filter((d) => d.farSpecies === 'twisted'),
-    ];
-    const deads = [
-      ...swamps.filter((d) => d.biome !== 'dusk' && hashAt(d.x, d.z, 19) < 0.35),
-      ...items.filter((d) => d.farSpecies === 'dead'),
-    ];
+    // A farOnly record names its model outright (farSpecies); every other
+    // tree's zone decides its species (woc_trees_core.ts treeSpeciesFor).
+    const trees = TREE_SPECIES_KEYS.map((): Decoration[] => []);
+    let treeCount = 0;
+    for (const d of items) {
+      const key =
+        d.farSpecies ??
+        (d.kind === 'rock' ? 'rock' : treeSpeciesFor(d.kind, d.biome, treeSpeciesRoll(d.x, d.z)));
+      if (key === 'rock') continue;
+      // no tree on the side of a cliff (woc_trees_core.ts TREE_MAX_GROUND_SLOPE)
+      if (
+        groundTooSteepForTree(
+          terrainHeight(d.x + 1.5, d.z, seed) - terrainHeight(d.x - 1.5, d.z, seed),
+          terrainHeight(d.x, d.z + 1.5, seed) - terrainHeight(d.x, d.z - 1.5, seed),
+          1.5,
+        )
+      )
+        continue;
+      trees[TREE_SPECIES_KEYS.indexOf(key)].push(d);
+      treeCount++;
+    }
     const rocks = items.filter((d) => d.kind === 'rock');
 
     const { x: bx, z: bz, radius: bRadius } = foliageSpotsBounds(items, 18); // canopy margin
@@ -1917,19 +1855,19 @@ function buildTrees(
       });
     };
 
-    const treeSprites =
-      session && pines.length + oaks.length + twisteds.length + deads.length > 0
-        ? session.bucket('tree', bx, bz, bRadius)
-        : null;
-    placeSpecies(parent, seed, bucket, pines, pineSpec, register, hideRegistry, treeSprites);
-    placeSpecies(parent, seed, bucket, oaks, oakSpec, register, hideRegistry, treeSprites);
-    placeSpecies(parent, seed, bucket, twisteds, twistedSpec, register, hideRegistry, treeSprites);
-    placeSpecies(parent, seed, bucket, deads, deadSpec, register, hideRegistry, treeSprites);
+    const treeSprites = session && treeCount > 0 ? session.bucket('tree', bx, bz, bRadius) : null;
+    trees.forEach((list, i) => {
+      placeSpecies(parent, seed, bucket, list, treeSpecs[i], register, hideRegistry, treeSprites);
+    });
 
     if (rocks.length > 0) {
       const isCluster = (r: Decoration): boolean => hashAt(r.x, r.z, 7) > 0.72;
+      // the pale-topped colourway: snow on the Reach's stones and over the peaks' snowline,
+      // ash on the Drakelands' (moss has no business in either)
       const isSnowy = (r: Decoration): boolean =>
-        r.biome === 'peaks' && terrainHeight(r.x, r.z, seed) > ROCK_SNOWLINE_Y;
+        r.biome === 'frost' ||
+        r.biome === 'ember' ||
+        (r.biome === 'peaks' && terrainHeight(r.x, r.z, seed) > ROCK_SNOWLINE_Y);
       // 1 of the 3 single variants per bucket + the cluster archetype
       const singleSubset = variantSubset(1, 3, bucket.band, bucket.col, 71);
       // Index against the set's ACTUAL length: the colorway is
@@ -2010,6 +1948,9 @@ function buildTrees(
           q.setFromEuler(
             e.set((h1 - 0.5) * tiltAmp, r.variant * 1.7 + h3 * 2.0, (h2 - 0.5) * tiltAmp),
           );
+          // and leans with its bank (tree_root_slope_core.ts)
+          const bank = groundSlopeAt(r.x, r.z, 1.1, (x, z) => terrainHeight(x, z, seed));
+          q.premultiply(rockLean.setFromUnitVectors(up, v.set(...stoneUp(bank))));
           // sink so undersides bury on slopes (geometry base is near y=0)
           m.compose(v.set(r.x, y - ROCK_SINK_UNITS * sy, r.z), q, sv.set(sxz1, sy, sxz2));
           rockMesh.setMatrixAt(i, m);
@@ -2059,6 +2000,12 @@ function buildTrees(
 // Ground dressing: bushes, ferns, mushrooms on a deterministic hash grid
 // ---------------------------------------------------------------------------
 
+// The bushes are the world's own (woc_trees_core.ts WOC_BUSH_URLS): neutral
+// leaf paint, so every zone grows them in its own leaf colour, the violet
+// woods and the snowfields included.
+const FERN_AS_LOW_BUSH: ReadonlySet<BiomeId> = new Set(['night', 'dusk', 'frost', 'ember']);
+const LOW_BUSH_SCALE = 0.55;
+
 // Per-spot dressing tint, shared by the real instanced meshes and the sprite
 // impostors so the handoff never shifts a bush's color. Extracted verbatim
 // from the placement loop; every arm writes into `out` and returns it.
@@ -2107,6 +2054,12 @@ function dressingSpotTint(
       GFX.leanFoliage ? DRESS_TINT_SOFTEN_LOW : DRESS_TINT_SOFTEN,
     );
   }
+  // A bush's body wears its zone's leaf, as the trees do; a zone with no bloom
+  // palette of its own flowers white, blush and butter.
+  if (kind === 'bush') return wocBushColor(s.x, s.z, biome, out);
+  if (kind === 'bushFlowers') {
+    return out.set(WOC_BLOOM_TINTS[Math.floor(hashAt(s.x, s.z, 48) * WOC_BLOOM_TINTS.length)]);
+  }
   // Bushes and ferns grow out of the same meadow as the grass tufts: key
   // their tint to the ground colour, then ride the biome accent so authored
   // casts survive. The kit albedo is dark, hence the lift gain; a flat biome
@@ -2139,19 +2092,10 @@ function buildDressing(
     fern: extractParts(modelUrls.fern[0]),
     mushroom: extractParts(modelUrls.mushroom[0]),
   };
-  // Mild dressing lift. Leaves get a warm Genshin lift; Flowers get none.
-  const albedoLift: Partial<Record<DressKind, [number, number, number]>> = {
-    bush: [1.06, 0.98, 0.78],
-    bushFlowers: [1.06, 0.98, 0.78],
-    fern: [1.06, 1.02, 0.88],
-  };
-  for (const kind of ['bush', 'bushFlowers', 'fern'] as const) {
-    const lift = albedoLift[kind];
-    if (!lift) continue;
-    for (const part of kindParts[kind]) {
-      if (part.material.name === 'Flowers') continue;
-      (part.material as THREE.MeshStandardMaterial).color.setRGB(lift[0], lift[1], lift[2]);
-    }
+  // Mild dressing lift on the kit's fern (the bushes are the family's neutral
+  // paint and take their colour per plant).
+  for (const part of kindParts.fern) {
+    (part.material as THREE.MeshStandardMaterial).color.setRGB(1.06, 1.02, 0.88);
   }
   const dressRows = session
     ? {
@@ -2164,8 +2108,14 @@ function buildDressing(
       }
     : null;
   const buckets = new Map<string, DressingSpot[]>();
-  for (const spot of generateDressing(seed)) {
-    if (outsideFoliageBounds(spot.x, spot.z)) continue;
+  for (const grown of generateDressing(seed)) {
+    if (outsideFoliageBounds(grown.x, grown.z)) continue;
+    // The kit's fern is green paint, which no tint turns violet, white or rust:
+    // where the meadow is not green a fern's place grows a low bush instead.
+    const spot: DressingSpot =
+      grown.kind === 'fern' && FERN_AS_LOW_BUSH.has(zoneBiomeAt(grown.x, grown.z))
+        ? { ...grown, kind: 'bush', scale: grown.scale * LOW_BUSH_SCALE }
+        : grown;
     const col = GFX.leanFoliage ? Math.floor(spot.x / BUCKET_DEPTH) : spot.x < 0 ? 0 : 1;
     const key = `${Math.floor((spot.z - WORLD_MIN_Z) / BUCKET_DEPTH)}:${col}`;
     const list = buckets.get(key);
@@ -2214,18 +2164,28 @@ function buildDressing(
             hashAt(spot.x, spot.z, 46) * Math.PI * 2,
             spot.scale,
             1,
-            dressingSpotTint(kind, spot, seed, c),
+            // (a flowering bush's sprite is mostly its body: the leaf colour,
+            // not the bloom's, or the whole bush turns the flower's colour)
+            dressingSpotTint(kind === 'bushFlowers' ? 'bush' : kind, spot, seed, c),
           );
         }
       }
       for (const part of kindParts[kind]) {
         const im = new THREE.InstancedMesh(part.geometry, part.material, list.length);
+        // A flowering bush is two parts. Its BLOOMS take the zone's bloom tint;
+        // its leafy body takes the meadow's, like a plain bush. One raw bloom
+        // tint over both left the body its kit green, a lime bush in a violet
+        // wood.
+        const tintKind: DressKind =
+          kind === 'bushFlowers' && /^Leaves/.test((part.material as THREE.Material).name)
+            ? 'bush'
+            : kind;
         list.forEach((s, i) => {
           const y = terrainHeight(s.x, s.z, seed);
           q.setFromAxisAngle(up, hashAt(s.x, s.z, 46) * Math.PI * 2);
           m.compose(v.set(s.x, y - 0.04 * s.scale, s.z), q, sv.set(s.scale, s.scale, s.scale));
           im.setMatrixAt(i, m);
-          im.setColorAt(i, dressingSpotTint(kind, s, seed, c));
+          im.setColorAt(i, dressingSpotTint(tintKind, s, seed, c));
         });
         im.receiveShadow = true; // dressing casts nothing: too small to matter
         parent.add(im);
@@ -2895,7 +2855,7 @@ function buildGrassRing(
         if (insideAnyBuildingFootprint(activeContent.props.buildings, x, z, 0.85)) continue;
         // the stable yard is worked dirt; deck planks grow nothing through
         if (tuftBiome === 'gale' && (inStableYard(x, z) || onHarborDeck(x, z, seed))) continue;
-        // Dawnhold's bailey is paved wall to wall: no tuft, and so no flower
+        // Dawnhold's bailey is a mown castle green: no tuft card, and so no flower
         // anchor either (the anchors above are what bloom the garden pass)
         if (tuftBiome === 'garden' && inDawnholdBailey(x, z, 0.5)) continue;
         // the Willowfen grows no grass blades: each would-be tuft stays an
@@ -2910,11 +2870,8 @@ function buildGrassRing(
           im.setMatrixAt(n, m);
           const accent = GRASS_ACCENT[tuftBiome] ?? [1, 1, 1];
           groundGrassColorAt(x, z, seed, c);
-          c.setRGB(
-            tuftTintChannel(c.r, GRASS_TINT_GAIN[0] * accent[0]),
-            tuftTintChannel(c.g, GRASS_TINT_GAIN[1] * accent[1]),
-            tuftTintChannel(c.b, GRASS_TINT_GAIN[2] * accent[2]),
-          );
+          grassCardTintRgb(c.r, c.g, c.b, accent, cardTint, cardGain, cardFollowAt(x, z));
+          c.setRGB(cardTint[0], cardTint[1], cardTint[2]);
           // small enough to read as patches (the ground noise already
           // carries those) rather than per-tuft confetti
           c.offsetHSL(
@@ -2922,7 +2879,7 @@ function buildGrassRing(
             (hashAt(i, j, 4) - 0.5) * 0.04,
             (hashAt(i, j, 5) - 0.5) * 0.03,
           );
-          im.setColorAt(n, c);
+          im.setColorAt(n, c.setRGB(c.r * cardGain[0], c.g * cardGain[1], c.b * cardGain[2]));
           n++;
         }
         if (FLOWERLESS_BIOMES.has(tuftBiome)) continue;
@@ -3029,7 +2986,7 @@ function buildGrassRing(
             const fx = i * step + (hashAt(i + rep * 37, j, 15) - 0.5) * step * 1.5;
             const fz = j * step + (hashAt(i, j + rep * 37, 16) - 0.5) * step * 1.5;
             if (fx < minX || fx >= maxX || fz < minZ || fz >= maxZ) continue;
-            if (inDawnholdBailey(fx, fz, 0.5)) continue; // the paved parade ground
+            if (inDawnholdBailey(fx, fz, 0.5)) continue; // the mown castle green
             // beds and walk ribbons first, then the open-lawn meadow drifts
             let tint = parterreFlowerTintAt(fx, fz);
             if (tint < 0 && rep < 2) tint = gardenMeadowTintAt(fx, fz);

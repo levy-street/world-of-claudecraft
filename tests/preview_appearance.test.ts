@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { preloadMechAssets } from '../src/render/characters/assets';
 import { mechHeldWeaponOverride } from '../src/render/characters/manifest';
@@ -6,12 +7,15 @@ import { CharacterPreview } from '../src/render/characters/preview';
 import {
   appearanceSignature,
   charselectPreviewAppearance,
+  ownLookSignature,
   type PreviewAppearance,
   previewAppearanceVisual,
   previewTryOnMainhand,
   TRY_ON_STAND_IN,
 } from '../src/render/characters/preview_appearance';
+import { CREATION_HEAD_AIM } from '../src/render/characters/preview_framing';
 import { createPreviewOpenGate } from '../src/render/characters/preview_open_gate_core';
+import { wocHeadBaseNode } from '../src/render/characters/woc_head_catalog';
 import { WEAPON_TYPE_BY_ITEM } from '../src/sim/content/weapon_skin_rules';
 
 const mechAssets = vi.hoisted(() => ({
@@ -53,6 +57,8 @@ vi.mock('../src/render/characters/visual', () => ({
     setWocDefaultEquipment = vi.fn();
     setWocHeadLook = vi.fn();
     setBodyScale = vi.fn(() => false);
+    setRace = vi.fn(() => false);
+    raceDrawnHeight = 1;
     setFarBakeGate = vi.fn();
     dispose = vi.fn();
     constructor() {
@@ -169,6 +175,53 @@ describe('appearanceSignature', () => {
   });
 });
 
+describe('ownLookSignature', () => {
+  // A stage that draws the character's own look (the Armory try-on, the mount stage) must
+  // rebuild its body when the look changes: appearanceSignature alone only reads the body
+  // type off it, so an orc made human again would keep the orc on the stage.
+  const look = { gender: 'male', race: 'orc', bodyScale: 1.02, hair: 'swept' };
+  const base = appearance({ cls: 'warrior', skin: 1, mainhandItemId: 'a', appearance: look });
+
+  it('is the same for the same body and the same look', () => {
+    expect(ownLookSignature(base)).toBe(ownLookSignature({ ...base, appearance: { ...look } }));
+    // no look and a null look are one identity
+    const bare = appearance({ cls: 'warrior' });
+    expect(ownLookSignature(bare)).toBe(ownLookSignature({ ...bare, appearance: null }));
+  });
+
+  it('changes with the race, the size and the head, which the body identity does not see', () => {
+    const sig = ownLookSignature(base);
+    for (const next of [
+      { ...look, race: 'human' },
+      { ...look, bodyScale: 1.05 },
+      { ...look, hair: 'quiff' },
+    ]) {
+      const changed = { ...base, appearance: next };
+      expect(ownLookSignature(changed), JSON.stringify(next)).not.toBe(sig);
+      expect(appearanceSignature(changed), JSON.stringify(next)).toBe(appearanceSignature(base));
+    }
+  });
+
+  it('changes with the armor worn, and reads none and an absent set as one', () => {
+    const sig = ownLookSignature(base);
+    expect(ownLookSignature({ ...base, wornEquipment: null })).toBe(sig);
+    const dressed = ownLookSignature({ ...base, wornEquipment: { chest: 'iron_breastplate' } });
+    expect(dressed).not.toBe(sig);
+    expect(ownLookSignature({ ...base, wornEquipment: { chest: 'steel_breastplate' } })).not.toBe(
+      dressed,
+    );
+    // the helm choice is part of the body identity already
+    expect(ownLookSignature({ ...base, helmHidden: true })).not.toBe(sig);
+  });
+
+  it('still changes with everything the body identity changes with', () => {
+    const sig = ownLookSignature(base);
+    expect(ownLookSignature({ ...base, skin: 2 })).not.toBe(sig);
+    expect(ownLookSignature({ ...base, weaponSkinId: 'frostbite_dagger' })).not.toBe(sig);
+    expect(ownLookSignature({ ...base, appearance: { ...look, gender: 'female' } })).not.toBe(sig);
+  });
+});
+
 describe('CharacterPreview.setAppearance', () => {
   it('forwards the roster helmet choice without dropping the default armor kit', () => {
     const { preview } = barePreview();
@@ -179,6 +232,8 @@ describe('CharacterPreview.setAppearance', () => {
         setWocDefaultEquipment,
         setWocHeadLook: vi.fn(),
         setBodyScale: vi.fn(() => false),
+        setRace: vi.fn(() => false),
+        raceDrawnHeight: 1,
       },
     });
     preview.setAppearance(charselectPreviewAppearance({ class: 'warrior', helmHidden: true }));
@@ -425,6 +480,9 @@ describe('CharacterPreview: the WOC body size lands in place', () => {
         rig.size = s;
         return true;
       }),
+      // a human throughout: the race neither moves the head nor the framing here
+      setRace: vi.fn(() => false),
+      raceDrawnHeight: 1,
     };
     state.currentVisual = rig;
     state.closeupCache = new Map([['hero', {}]]);
@@ -478,6 +536,41 @@ describe('CharacterPreview: the WOC body size lands in place', () => {
     const edit = { ...normalizeAppearance(null), headHair: 'long' };
     preview.setModular(edit, {}, 'warrior');
     expect(rig.setWocHeadLook).toHaveBeenLastCalledWith(edit, 'slot');
+  });
+
+  it("measures the face close-up off the hung head of any type, a race's included", () => {
+    // guards: only the two human heads were measured, so an orc's or a goblin's face page
+    // was framed off the head bone at a human's height and cut the face at the eyes. A
+    // race's head is its own sculpted face: it hangs a base node of its own
+    expect(wocHeadBaseNode('oa')).toBe('WocHead_OA_base');
+    expect(wocHeadBaseNode('gb')).toBe('WocHead_GB_base');
+    const { preview, state } = sizedPreview();
+    const stage = (headNode: string | null) => {
+      const root = new THREE.Group();
+      const bone = new THREE.Bone();
+      bone.name = 'head';
+      bone.position.set(0, 0.9, 0);
+      root.add(bone);
+      if (headNode) {
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.4, 0.2));
+        head.name = headNode;
+        // a head 0.4 tall whose chin is at 1.0
+        head.position.set(0, 1.2, 0);
+        root.add(head);
+      }
+      state.currentVisual = { root, wocHeadLook: {} };
+      state.focusHeadFor = null;
+      return (preview as unknown as { focusHeadOf(): { y: number; h?: number } }).focusHeadOf();
+    };
+    for (const node of ['WocHead_A_base', 'WocHead_B_base', 'WocHead_OA_base', 'WocHead_GB_base']) {
+      const head = stage(node);
+      expect(head.h, node).toBeCloseTo(0.4, 6);
+      expect(head.y, node).toBeCloseTo(1.0 + 0.4 * CREATION_HEAD_AIM, 6);
+    }
+    // no head hung yet: the bone stands in, with no height to size the frame by
+    const none = stage(null);
+    expect(none.y).toBeCloseTo(0.9, 6);
+    expect(none.h).toBeUndefined();
   });
 
   it('re-measures the face close-up and drops the card shots only when the size moved', () => {

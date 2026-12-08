@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Input } from '../src/game/input';
+import { CAM_PITCH_REST, Input } from '../src/game/input';
 import { stopAutorunForInteraction } from '../src/game/interaction_autorun';
 import { Keybinds } from '../src/game/keybinds';
 import { LookDeltaGuard } from '../src/game/pointer_look_delta';
@@ -249,7 +249,7 @@ describe('Input camera zoom', () => {
     canvasListeners.get('wheel')?.({ deltaY: 100, preventDefault });
 
     expect(preventDefault).toHaveBeenCalled();
-    expect(input.camDist).toBeCloseTo(13.4);
+    expect(input.camDist).toBeCloseTo(18.4);
   });
 
   it('ignores canvas wheel zoom while the mobile touch HUD is active', () => {
@@ -260,7 +260,7 @@ describe('Input camera zoom', () => {
     canvasListeners.get('wheel')?.({ deltaY: 100, preventDefault });
 
     expect(preventDefault).toHaveBeenCalled();
-    expect(input.camDist).toBe(12);
+    expect(input.camDist).toBe(17);
   });
 
   it('zooms one step per notch from a key bound to the zoom actions too', () => {
@@ -270,10 +270,10 @@ describe('Input camera zoom', () => {
     const { windowListeners, input } = makeInput(undefined, kb);
 
     windowListeners.get('keydown')?.({ code: 'KeyO', preventDefault: vi.fn() });
-    expect(input.camDist).toBeCloseTo(13.4);
+    expect(input.camDist).toBeCloseTo(18.4);
     windowListeners.get('keydown')?.({ code: 'KeyI', preventDefault: vi.fn() });
     windowListeners.get('keydown')?.({ code: 'KeyI', preventDefault: vi.fn() });
-    expect(input.camDist).toBeCloseTo(10.6);
+    expect(input.camDist).toBeCloseTo(15.6);
   });
 });
 
@@ -290,7 +290,7 @@ describe('Input wheel bindings', () => {
 
     expect(cb.onAbility).toHaveBeenCalledWith(3);
     expect(cb.onAbilityDown).not.toHaveBeenCalled(); // a notch never charges
-    expect(input.camDist).toBe(12); // the notch no longer zooms
+    expect(input.camDist).toBe(17); // the notch no longer zooms
     expect(kb.codeAt('zoomOut', 0)).toBeNull();
   });
 
@@ -302,24 +302,24 @@ describe('Input wheel bindings', () => {
     const { canvasListeners, cb, input } = makeInput(undefined, kb);
 
     canvasListeners.get('wheel')?.({ deltaY: 100, ctrlKey: true, preventDefault: vi.fn() });
-    expect(input.camDist).toBeCloseTo(13.4);
+    expect(input.camDist).toBeCloseTo(18.4);
     canvasListeners.get('wheel')?.({ deltaY: -100, ctrlKey: true, preventDefault: vi.fn() });
-    expect(input.camDist).toBeCloseTo(12);
+    expect(input.camDist).toBeCloseTo(17);
 
     canvasListeners.get('wheel')?.({ deltaY: -100, preventDefault: vi.fn() });
     expect(cb.onAbility).toHaveBeenCalledWith(4);
-    expect(input.camDist).toBeCloseTo(12);
+    expect(input.camDist).toBeCloseTo(17);
     // The bare down notch is now unbound: nothing fires and nothing zooms.
     cb.onAbility.mockClear();
     canvasListeners.get('wheel')?.({ deltaY: 100, preventDefault: vi.fn() });
     expect(cb.onAbility).not.toHaveBeenCalled();
-    expect(input.camDist).toBeCloseTo(12);
+    expect(input.camDist).toBeCloseTo(17);
   });
 
   it('does nothing for a notch with no vertical travel', () => {
     const { canvasListeners, cb, input } = makeInput();
     canvasListeners.get('wheel')?.({ deltaY: 0, preventDefault: vi.fn() });
-    expect(input.camDist).toBe(12);
+    expect(input.camDist).toBe(17);
     expect(cb.onAbility).not.toHaveBeenCalled();
   });
 
@@ -359,7 +359,7 @@ describe('Input wheel bindings', () => {
     // The capture is one-shot: the next notch over the canvas is gameplay again.
     canvasListeners.get('wheel')?.({ deltaY: -100, preventDefault: vi.fn() });
     expect(captured).toHaveLength(1);
-    expect(input.camDist).toBeCloseTo(10.6);
+    expect(input.camDist).toBeCloseTo(15.6);
     expect(cb.onAbility).not.toHaveBeenCalled();
   });
 
@@ -2191,12 +2191,12 @@ describe('Input camera zoom (issue 1657)', () => {
     const { input } = makeInput();
     const changes: number[] = [];
     input.onCameraDistChange = (d) => changes.push(d);
-    expect(input.camDist).toBe(12);
-    input.zoomBy(4); // 12 -> 16
+    expect(input.camDist).toBe(17);
+    input.zoomBy(4); // 17 -> 21
     input.zoomBy(-100); // clamps to the 3 min
     input.zoomBy(100); // clamps to the 22 max
     expect(input.camDist).toBe(22);
-    expect(changes).toEqual([16, 3, 22]);
+    expect(changes).toEqual([21, 3, 22]);
   });
 
   it('zooms past 22 only while a boss context raises the ceiling (camera_zoom_wiring)', () => {
@@ -2253,7 +2253,7 @@ describe('Input swim steer from the camera', () => {
 
   it('holds depth at the resting camera pitch', () => {
     const { input } = makeInput();
-    expect(input.camPitch).toBe(0.32);
+    expect(input.camPitch).toBe(CAM_PITCH_REST);
     const mi = input.readMoveInput();
     expect(mi.dive).toBe(false);
     expect(mi.surface).toBe(false);
@@ -2675,7 +2675,7 @@ describe('Input camera lock (interface unlock arrange mode)', () => {
     const { canvasListeners, input, setCameraLocked } = makeInput();
     setCameraLocked(true);
     canvasListeners.get('wheel')?.({ deltaY: 100, preventDefault: vi.fn() });
-    expect(input.camDist).toBeCloseTo(13.4);
+    expect(input.camDist).toBeCloseTo(18.4);
   });
 });
 

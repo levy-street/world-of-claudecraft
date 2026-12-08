@@ -25,7 +25,7 @@ describe('geared arrival fixture', () => {
     const right = gearedArrivalFixtureManifest(20);
     expect(left).toEqual(right);
     expect(gearedArrivalFixtureSha256(20)).toBe(
-      'ade3d342785b24aa6ef91ed06d26747c60af15ab9998118361519b43bc87b880',
+      '3da0b91804320e9000fb396bf35c463533e930912abde64586bcc273ee1c300d',
     );
     for (const bot of left) {
       expect(sanitizeAppearance(bot.appearance)).toEqual(bot.appearance);

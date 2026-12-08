@@ -13794,6 +13794,12 @@ export const zh_TW: EnTranslations = {
     "genderFemale": "女性",
     "bodyTypeA": "體型 A",
     "bodyTypeB": "體型 B",
+    "wocRace": {
+      "human": "人類",
+      "orc": "Orc",
+      "gnome": "地精",
+      "goblin": "哥布林"
+    },
     "wocHead": {
       "hair": {
         "swept": "側梳",
@@ -13876,6 +13882,7 @@ export const zh_TW: EnTranslations = {
         "piercings": "穿孔飾品"
       },
       "section": {
+        "race": "Race",
         "hair": "髮型",
         "nose": "鼻子",
         "mouth": "嘴唇",
@@ -13921,7 +13928,23 @@ export const zh_TW: EnTranslations = {
         "chestnut": "栗褐",
         "umber": "棕褐",
         "mahogany": "紅木",
-        "ebony": "烏木"
+        "ebony": "烏木",
+        "lichen": "地衣綠",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "沼澤綠",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "卡其",
+        "pine": "Pine",
+        "marsh": "濕地綠",
+        "spruce": "雲杉綠",
+        "ash": "Ash",
+        "slate": "石板灰",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "棕色",

@@ -21,8 +21,10 @@ import sharp from 'sharp';
 // the second-pass recipe above (sources live on the maintainer's machine);
 // verified indistinguishable in-game at 3x magnification before landing. A
 // source rebuild should use these targets, not the old 30-80k ones.
+// (The willow is not built here any more: `willow_tree.glb` is the world's own
+// stout willow, built with the rest of the trees by scripts/assets/woc_trees
+// and scripts/assets/specs/woc_trees.json, under the same file name.)
 const ITEMS = [
-  { src: 'willow-tree.glb', out: 'willow_tree.glb', target: 11000 },
   { src: 'water-lilies.glb', out: 'fen_lilies.glb', target: 6000 },
   { src: 'river-reeds.glb', out: 'fen_reeds.glb', target: 6000 },
   { src: 'musroom-clusters.glb', out: 'fen_mushrooms.glb', target: 7000 },

@@ -63,6 +63,9 @@ export interface WocHeadMergePieceFacts {
    *  time); null for an untinted piece (eyeliner, a piercing). */
   readonly role: WocHeadTintedRole | null;
   readonly ref: WocLinearRgb | null;
+  /** A skin piece's own hue band (a race face that states one), absent for the human
+   *  head's: the merged layer keys the human band alone, so such a piece never folds. */
+  readonly band?: readonly [number, number] | null;
   readonly layer: WocHeadMergeLayer;
   /** Whether its material draws its front faces only (the merged head is drawn two
    *  sided, and the shader drops the backs of a one sided slot). */
@@ -87,9 +90,10 @@ export interface WocHeadMergeSlotTable {
 
 /**
  * The slot table for a head's drawn pieces, or null when they need more slots than the
- * shader carries (the head then keeps drawing piece by piece: correct, just not cheap).
- * A tinted piece with no measured reference draws untinted, exactly as its own material
- * would (woc_skin_tint_core.ts wocMeshTint).
+ * shader carries, or a tinted piece states a skin band of its own (the merged layer draws
+ * every skin in the human head's band): the head then keeps drawing piece by piece,
+ * correct, just not cheap. A tinted piece with no measured reference draws untinted,
+ * exactly as its own material would (woc_skin_tint_core.ts wocMeshTint).
  */
 export function wocHeadMergeSlots(
   pieces: readonly WocHeadMergePieceFacts[],
@@ -99,6 +103,9 @@ export function wocHeadMergeSlots(
   const slotOf: number[] = [];
   for (const piece of pieces) {
     const tinted = piece.role !== null && piece.ref !== null;
+    // the merged layer draws every skin slot in the human head's band: a skin with a band of
+    // its own keeps drawing piece by piece, as it is tinted there
+    if (tinted && piece.band) return null;
     const key = `${piece.material}|${piece.layer}`;
     let at = index.get(key);
     if (at === undefined) {
@@ -200,6 +207,8 @@ export interface WocHeadMergeFoldFacts {
   readonly oneSided: boolean;
   readonly role: WocHeadTintedRole | null;
   readonly ref: WocLinearRgb | null;
+  /** Its own skin band, where it states one (WocHeadMergePieceFacts.band). */
+  readonly band?: readonly [number, number] | null;
 }
 
 /** One piece the fold takes. */
@@ -234,8 +243,9 @@ const BASE_PIECE = /^WocHead_[A-Za-z]_base$/;
  * carries one), a hair piece the first hair texture met or the second (the scalp cap:
  * its own layer; a third has no sampler), a beard piece the first beard texture met.
  * Null when there is nothing to fold: no mergeable base head among the folded pieces,
- * fewer than two of them, or more slots than the shader carries. Every piece left out
- * keeps drawing with its own material.
+ * fewer than two of them, more slots than the shader carries, or a tinted piece with a
+ * skin band of its own (wocHeadMergeSlots). Every piece left out keeps drawing with its
+ * own material.
  */
 export function wocHeadMergeFoldPlan(
   pieces: readonly WocHeadMergeFoldFacts[],
@@ -285,6 +295,7 @@ export function wocHeadMergeFoldPlan(
       material: pieces[at].material,
       role: pieces[at].role,
       ref: pieces[at].ref,
+      band: pieces[at].band ?? null,
       layer,
       oneSided: pieces[at].oneSided,
     })),

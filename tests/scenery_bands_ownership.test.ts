@@ -464,7 +464,7 @@ describe('scenery replacement ownership', () => {
       name: 'selected-low',
       items,
       reduction: () => ({ triangles: 12, mode: 'coarse' }),
-      material: lowSceneryBandMaterial,
+      material: (material) => lowSceneryBandMaterial(material, 'middle'),
       localCoordinates: false,
       prepare: async (work) => work(),
       gate: async () => undefined,

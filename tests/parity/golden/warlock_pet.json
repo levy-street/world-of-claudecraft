@@ -9,8 +9,8 @@
     "applyTaunt pet auto-taunt arm (~8110)",
     "applyTaunt pet manual-taunt arm (petTaunt, ~4885)"
   ],
-  "draws": 1893,
-  "drawDigest": "754190bf",
+  "draws": 1895,
+  "drawDigest": "53fcca80",
   "frames": [
     {
       "tick": 0,
@@ -268,30 +268,30 @@
       "state": "bc68a784",
       "events": "2e1ad3cc",
       "rng": {
-        "draws": 1695,
-        "digest": "e1941942"
+        "draws": 1694,
+        "digest": "47bba3dd"
       }
     },
     {
       "tick": 220,
       "time": 11,
       "nextId": 1014,
-      "state": "d807c5ea",
-      "events": "0c97c5c2",
+      "state": "7cf13be8",
+      "events": "014ba72f",
       "rng": {
-        "draws": 1854,
-        "digest": "dc262af1"
+        "draws": 1855,
+        "digest": "191b0149"
       }
     },
     {
       "tick": 220,
       "time": 11,
       "nextId": 1014,
-      "state": "1c27099b",
+      "state": "47f553b9",
       "events": "741638a5",
       "rng": {
-        "draws": 1854,
-        "digest": "dc262af1"
+        "draws": 1855,
+        "digest": "191b0149"
       },
       "label": "pet-taunt",
       "players": [
@@ -322,13 +322,14 @@
           "cls": "warlock",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 11
+            "damageDealt": 17
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 11
+              "crits": 1,
+              "damageDealt": 17
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -521,7 +522,7 @@
           "forcedTargetId": 1012,
           "forcedTargetTimer": 3,
           "hostile": true,
-          "hp": 49967,
+          "hp": 49961,
           "id": 1013,
           "inCombat": true,
           "kind": "mob",
@@ -558,7 +559,7 @@
           "threat": [
             [
               1004,
-              11
+              17
             ],
             [
               1012,
@@ -577,11 +578,11 @@
       "tick": 224,
       "time": 11.2,
       "nextId": 1014,
-      "state": "f8d43f7d",
-      "events": "47b3696c",
+      "state": "2d326fe7",
+      "events": "57d3858c",
       "rng": {
-        "draws": 1893,
-        "digest": "754190bf"
+        "draws": 1895,
+        "digest": "53fcca80"
       },
       "label": "final",
       "players": [
@@ -612,13 +613,14 @@
           "cls": "warlock",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 11
+            "damageDealt": 17
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 11
+              "crits": 1,
+              "damageDealt": 17
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -761,7 +763,7 @@
           "facing": 1.570796,
           "fallStartY": -2,
           "fiveSecondRule": 99,
-          "hp": 341,
+          "hp": 342,
           "id": 1012,
           "inCombat": true,
           "kind": "mob",
@@ -813,7 +815,7 @@
           "forcedTargetId": 1012,
           "forcedTargetTimer": 2.8,
           "hostile": true,
-          "hp": 49967,
+          "hp": 49947,
           "id": 1013,
           "inCombat": true,
           "kind": "mob",
@@ -850,11 +852,11 @@
           "threat": [
             [
               1004,
-              11
+              17
             ],
             [
               1012,
-              24
+              38
             ]
           ],
           "weapon": {

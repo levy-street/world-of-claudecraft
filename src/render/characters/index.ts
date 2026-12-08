@@ -21,6 +21,7 @@ import { MODULAR_WARRIOR_KEY, type ModularLook, wocBodyScaleOf } from './modular
 import { npcLookFor } from './npc_looks';
 import { CharacterVisual } from './visual';
 import { ensureWocHeadForAppearance } from './woc_head_packs';
+import { wocRaceOf } from './woc_race_core';
 
 export {
   type AnimOverrideFacts,
@@ -207,6 +208,7 @@ export function createCharacterVisual(
     if (!formKey && e.kind === 'player') {
       visual.setWocHeadLook(e.modularAppearance);
       visual.setBodyScale(wocBodyScaleOf(e.modularAppearance));
+      visual.setRace(wocRaceOf(e.modularAppearance));
     }
     // ...and an NPC its authored one, in its class kit with the head bare, so no
     // helm or hood ever covers the face. Nothing diffs an NPC per frame
@@ -214,6 +216,7 @@ export function createCharacterVisual(
     if (npcLook) {
       visual.setWocHeadLook(npcLook.app);
       visual.setBodyScale(wocBodyScaleOf(npcLook.app));
+      visual.setRace(wocRaceOf(npcLook.app));
       visual.setWocDefaultEquipment(true);
     }
     return visual;

@@ -26,6 +26,14 @@ export interface TreeHideable {
   z: number;
   r: number;
   topY: number;
+  /** The canopy as a drum over the trunk: its radius and the height its
+   *  foliage starts at (the drum's top is topY). Unset on a bare tree, which
+   *  then fades on its trunk circle alone. The trunk test catches a tree the
+   *  player walks behind; this one catches a crown hanging between the lens
+   *  and the player, which the chase camera's long boom meets far more often
+   *  (the camera rides about six yards up, at canopy height). */
+  canopyR?: number;
+  canopyBaseY?: number;
   /** Ghosted (the fade applied), NOT "occluding": a tree that occludes the
    *  camera while its fade program is still gate-held reads false. */
   hidden: boolean;
@@ -85,8 +93,50 @@ export function cameraSegmentHitsTree(
     return true;
   }
   const hitT = segmentCircleEntry(eyeX, eyeZ, camX, camZ, t.x, t.z, t.r);
-  if (hitT < 0 || hitT > 1) return false;
-  return eyeY + (camY - eyeY) * hitT < t.topY;
+  if (hitT >= 0 && hitT <= 1 && eyeY + (camY - eyeY) * hitT < t.topY) return true;
+  return segmentCrossesCanopy(t, eyeX, eyeY, eyeZ, camX, camY, camZ);
+}
+
+/**
+ * Whether the eye-to-camera segment passes through the tree's canopy drum:
+ * the stretch of the segment inside the canopy circle (in plan) must overlap
+ * the canopy's height band. A boom that passes under the crown, or over the
+ * top, does not fade the tree.
+ */
+function segmentCrossesCanopy(
+  t: TreeHideable,
+  eyeX: number,
+  eyeY: number,
+  eyeZ: number,
+  camX: number,
+  camY: number,
+  camZ: number,
+): boolean {
+  const r = t.canopyR;
+  const baseY = t.canopyBaseY;
+  if (r === undefined || baseY === undefined || !(r > 0)) return false;
+  const dx = camX - eyeX;
+  const dz = camZ - eyeZ;
+  const fx = eyeX - t.x;
+  const fz = eyeZ - t.z;
+  const a = dx * dx + dz * dz;
+  let t0 = 0;
+  let t1 = 1;
+  if (a < 1e-12) {
+    // A boom straight up or down: inside the circle or not at all.
+    if (fx * fx + fz * fz >= r * r) return false;
+  } else {
+    const b = 2 * (fx * dx + fz * dz);
+    const disc = b * b - 4 * a * (fx * fx + fz * fz - r * r);
+    if (disc < 0) return false;
+    const root = Math.sqrt(disc);
+    t0 = Math.max(0, (-b - root) / (2 * a));
+    t1 = Math.min(1, (-b + root) / (2 * a));
+    if (t0 > t1) return false;
+  }
+  const y0 = eyeY + (camY - eyeY) * t0;
+  const y1 = eyeY + (camY - eyeY) * t1;
+  return Math.max(y0, y1) > baseY && Math.min(y0, y1) < t.topY;
 }
 
 /** Every InstancedMesh a hideable tree can ghost, repeats included: the ghost

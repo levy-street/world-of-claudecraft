@@ -34,20 +34,26 @@ import {
   SkyReflectionProbe,
   supportsSkyProbe,
 } from './ocean';
+import { renderLayerDisabled } from './render_dev_flags';
 import { bindSceneSamples } from './scene_sampling';
 import { waterNormalish, waterNormalMaps } from './textures';
 import {
   bakeSwellGate,
-  buildWaterSurfaceIndex,
+  boxNearestViewDepth,
+  buildWaterSheetBlocks,
   buildWaterSurfaceTileIndex,
   clampsDryShoreDepth,
+  compactWaterSheetBlocks,
   drawnWaterLevelAt,
   SHORE_SLOPE_SAMPLE_HALF_WIDTH,
   shoreDepthAt,
   shoreDepthAttribute,
   shoreSlopeAt,
+  WATER_FOG_CULL_MARGIN_YARDS,
   WATER_SEABED_CLAMP_YARDS,
+  WATER_SHEET_BLOCKS_PER_SIDE,
   type WaterGridRegion,
+  type WaterSheetBlocks,
   waterSheetTilePlan,
 } from './water_core';
 import {
@@ -65,7 +71,8 @@ import { zoneBuildPool } from './zone_build_pool';
 // Water for the whole zone strip.
 //
 // Shader tiers (medium and up): one shared ShaderMaterial over a fine sheet per
-// zone (so off-screen zones frustum cull away) plus the horizon apron, each
+// zone (each frame it draws only the blocks of itself that are on screen and
+// short of fog far, buildSheet) plus the horizon apron, each
 // carrying a CPU-baked per-vertex shore depth, seabed slope and displacement
 // gate. The surface itself is the FFT ocean in ocean/: a Tessendorf simulation
 // over a few cascades (ocean_simulation.ts) displaces the sheets and drives a
@@ -408,6 +415,30 @@ function sameIndexArray(current: THREE.BufferAttribute | null, next: ArrayLike<n
   return true;
 }
 
+/** True when two sheets' block groupings keep the same triangles in the same blocks. */
+function sameSheetBlocks(a: WaterSheetBlocks, b: WaterSheetBlocks): boolean {
+  if (a.index.length !== b.index.length || a.counts.length !== b.counts.length) return false;
+  for (let i = 0; i < a.counts.length; i++) if (a.counts[i] !== b.counts[i]) return false;
+  for (let i = 0; i < a.index.length; i++) if (a.index[i] !== b.index[i]) return false;
+  return true;
+}
+
+// Scratch for the per-frame block selection of the fine sheets (buildSheet).
+const blockClip = new THREE.Matrix4();
+const blockInverse = new THREE.Matrix4();
+const blockFrustum = new THREE.Frustum();
+const blockBox = new THREE.Box3();
+const blockEye = new THREE.Vector3();
+const blockForward = new THREE.Vector3();
+/**
+ * Yards a block's bounds grow by against the surface's displacement, on every
+ * axis: the swell lifts and the choppy sea moves points sideways toward the
+ * crests. The apron's blocks take the same generous ceiling (chop plus
+ * groundswell plus wobble plus the height field's 0.65 clamp): a bound too
+ * tight leaves a hole in the sea, one too loose only keeps a block.
+ */
+const SHEET_BLOCK_MARGIN = 4;
+
 function disposeOwned(meshes: THREE.Mesh[]): void {
   const materials = new Set<THREE.Material>();
   for (const mesh of meshes) {
@@ -649,7 +680,13 @@ function buildShaderWater(seed: number, renderer?: THREE.WebGLRenderer): WaterVi
   // under the waterline, so above water it costs nothing at all.
   const underPairs: { front: THREE.Mesh; under: THREE.Mesh }[] = [];
   let undersideHeld = false;
-  const addUnderside = (front: THREE.Mesh): void => {
+  // The fine sheets' fog cull (buildSheet) holds while the camera is under the
+  // surface: the wash below water is its own fog, so every block draws there.
+  let sheetFogCull = true;
+  // ?waterblocks=off (render_dev_flags.ts) skips the fine sheets' block
+  // selection, so every kept waterline tile draws every frame: the before arm.
+  const sheetBlockSelection = !renderLayerDisabled('waterblocks');
+  const addUnderside = (front: THREE.Mesh): THREE.Mesh => {
     const under = new THREE.Mesh(front.geometry, undersideMaterial);
     under.name = 'water-underside';
     under.renderOrder = front.renderOrder;
@@ -659,6 +696,7 @@ function buildShaderWater(seed: number, renderer?: THREE.WebGLRenderer): WaterVi
     group.add(under);
     meshes.push(under);
     underPairs.push({ front, under });
+    return under;
   };
   const loadedZones = new Set<string>();
   const pendingZones = new Map<string, Promise<THREE.Mesh[]>>();
@@ -1113,17 +1151,120 @@ function buildShaderWater(seed: number, renderer?: THREE.WebGLRenderer): WaterVi
     // Dry-tile culling: most of a zone rect is land, and every quad buried
     // under it still cost full vertex shading. Keeping only waterline-adjacent
     // tiles is the single biggest water frame-cost win in this module.
-    const fullIndex = geo.getIndex();
+    //
+    // The kept quads are grouped in blocks (WATER_SHEET_BLOCKS_PER_SIDE, its
+    // measurements in water_core.ts), and each frame the sheet draws only the
+    // blocks that are on screen and short of fog far, copied to the front of
+    // a live index in the sheet's own row order (selectBlocks below), so the
+    // triangles that draw keep the order they always drew in. Still one mesh
+    // and one draw: the depth twin and the underside share the geometry, so
+    // they draw the same blocks. Until a frame selects, the live index holds
+    // every kept triangle.
+    const blockPlan = waterSheetTilePlan(
+      columns,
+      SEGMENTS_PER_ZONE + 1,
+      WATER_SHEET_BLOCKS_PER_SIDE,
+    );
+    const blockVisible = new Uint8Array(blockPlan.length);
+    let blocks: WaterSheetBlocks | null = null;
+    let liveIndex: THREE.BufferAttribute | null = null;
+    // The last selection: the render call it was made for, and what it kept.
+    let selectedFrame = -1;
+    let selectedCamera: THREE.Camera | null = null;
+    let selectedCount = 0;
     const cullZone = (): void => {
-      const culled = buildWaterSurfaceIndex(shoreDepth, columns, SEGMENTS_PER_ZONE + 1);
-      const next = culled ?? fullIndex?.array;
+      const next = buildWaterSheetBlocks(shoreDepth, pos.array, columns, blockPlan);
       // A stroke far from the waterline leaves the kept set as it was: keep
       // the live buffer rather than churning a fresh upload per stroke.
-      if (next && sameIndexArray(geo.getIndex(), next)) return;
-      geo.setIndex(culled ? new THREE.BufferAttribute(culled, 1) : fullIndex);
+      if (blocks && sameSheetBlocks(blocks, next)) return;
+      blocks = next;
+      blockVisible.fill(1);
+      liveIndex = new THREE.BufferAttribute(next.index.slice(), 1).setUsage(THREE.DynamicDrawUsage);
+      geo.setIndex(liveIndex);
+      geo.setDrawRange(0, Number.POSITIVE_INFINITY);
+      selectedCount = next.index.length;
+      selectedFrame = -1;
     };
     cullZone();
     const mesh = new THREE.Mesh(geo, material);
+    /**
+     * Choose this render call's blocks (once per call: the front, its depth twin
+     * and the underside share the geometry) and report whether any drew. A
+     * block draws while its bounds (grown by SHEET_BLOCK_MARGIN) meet the view
+     * frustum and its nearest point is short of fog far plus
+     * WATER_FOG_CULL_MARGIN_YARDS (see there for why the fog's side is exact).
+     * The index uploads only when the selection changes: never while the camera
+     * holds still, and only the span the selection fills when it does.
+     */
+    const selectBlocks = (
+      renderer: THREE.WebGLRenderer,
+      scene: THREE.Scene,
+      camera: THREE.Camera,
+    ): boolean => {
+      const frame = renderer.info.render.frame;
+      if (frame === selectedFrame && camera === selectedCamera) return selectedCount > 0;
+      selectedFrame = frame;
+      selectedCamera = camera;
+      const current = blocks;
+      const index = liveIndex;
+      if (!current || !index) return true;
+      // The frustum in the sheet's own space, so the block bounds test as built.
+      blockClip
+        .multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+        .multiply(mesh.matrixWorld);
+      blockFrustum.setFromProjectionMatrix(
+        blockClip,
+        THREE.WebGLCoordinateSystem,
+        camera.reversedDepth,
+      );
+      blockInverse.copy(mesh.matrixWorld).invert();
+      blockEye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(blockInverse);
+      camera.getWorldDirection(blockForward).transformDirection(blockInverse);
+      const fog = scene.fog;
+      const fogFar =
+        sheetFogCull && fog instanceof THREE.Fog
+          ? fog.far + WATER_FOG_CULL_MARGIN_YARDS
+          : Number.POSITIVE_INFINITY;
+      const m = SHEET_BLOCK_MARGIN;
+      let changed = false;
+      for (let b = 0; b < blockVisible.length; b++) {
+        if (current.counts[b] === 0) continue;
+        const bounds = current.bounds;
+        blockBox.min.set(bounds[b * 4] - m, -m, bounds[b * 4 + 1] - m);
+        blockBox.max.set(bounds[b * 4 + 2] + m, m, bounds[b * 4 + 3] + m);
+        const show =
+          blockFrustum.intersectsBox(blockBox) &&
+          boxNearestViewDepth(
+            blockForward.x,
+            blockForward.y,
+            blockForward.z,
+            blockEye.x,
+            blockEye.y,
+            blockEye.z,
+            blockBox.min.x,
+            blockBox.min.y,
+            blockBox.min.z,
+            blockBox.max.x,
+            blockBox.max.y,
+            blockBox.max.z,
+          ) < fogFar
+            ? 1
+            : 0;
+        if (show !== blockVisible[b]) {
+          blockVisible[b] = show;
+          changed = true;
+        }
+      }
+      if (changed) {
+        const array = index.array as Uint16Array | Uint32Array;
+        selectedCount = compactWaterSheetBlocks(current, blockVisible, array);
+        index.clearUpdateRanges();
+        index.addUpdateRange(0, selectedCount);
+        index.needsUpdate = true;
+        geo.setDrawRange(0, selectedCount);
+      }
+      return selectedCount > 0;
+    };
     mesh.position.y = waterLevel();
     mesh.renderOrder = WATER_SURFACE_RENDER_ORDER;
     // The renderer compiles a background zone's material while this mesh is
@@ -1138,7 +1279,18 @@ function buildShaderWater(seed: number, renderer?: THREE.WebGLRenderer): WaterVi
     group.add(mesh);
     addFront(mesh, depthMaterial);
     sheetFronts.add(mesh);
-    addUnderside(mesh);
+    const under = addUnderside(mesh);
+    // Whichever draw of the shared geometry comes first in a render call picks
+    // its blocks, and only a sheet that drew something marks the water live.
+    const drawSheet = (
+      renderer: THREE.WebGLRenderer,
+      scene: THREE.Scene,
+      camera: THREE.Camera,
+    ): void => {
+      if (!sheetBlockSelection || selectBlocks(renderer, scene, camera)) markDrawn();
+    };
+    mesh.onBeforeRender = drawSheet;
+    under.onBeforeRender = drawSheet;
     refits.push({
       mesh,
       refit: () => {
@@ -1253,6 +1405,7 @@ function buildShaderWater(seed: number, renderer?: THREE.WebGLRenderer): WaterVi
       // and it must exceed the worst-case chop + groundswell + wobble lift.
       const surfaceY = drawnWaterLevelAt(cameraX, cameraY, cameraZ, seed);
       const under = cameraY < surfaceY + 1.1;
+      sheetFogCull = !under;
       for (const pair of underPairs) {
         pair.under.position.y = pair.front.position.y;
         pair.under.visible = !undersideHeld && under && pair.front.visible;

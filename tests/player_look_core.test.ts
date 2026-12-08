@@ -209,6 +209,39 @@ describe('helmSlotAvailableForEntity', () => {
     expect(helmSlotAvailableForEntity(bare, (e) => inWorldLookFor(e, CLASS_KIT))).toBe(false);
   });
 
+  it('offers the eye on every race with a helmet equipped (a race head wears its helm)', () => {
+    // a race's head is its fit's human head reshaped, and the helm with it
+    // (woc_race_armor_fit.ts), so an orc, a gnome or a goblin wears the helm a human does
+    for (const race of ['orc', 'gnome', 'goblin']) {
+      for (const gender of ['male', 'female']) {
+        const helmed = playerEntity({
+          modularAppearance: { gender, race },
+          equippedItems: { helmet: 'wardweave_cowl' },
+        });
+        expect(
+          helmSlotAvailableForEntity(helmed, (e) => inWorldLookFor(e, CLASS_KIT)),
+          `${race} ${gender}`,
+        ).toBe(true);
+      }
+    }
+    // a human keeps it, on either body, and so does a look with no race or a junk one
+    for (const app of [
+      { gender: 'male', race: 'human' },
+      { gender: 'female', race: 'human' },
+      { gender: 'female' },
+      { gender: 'male', race: 'dragon' },
+    ]) {
+      const helmed = playerEntity({
+        modularAppearance: app,
+        equippedItems: { helmet: 'wardweave_cowl' },
+      });
+      expect(
+        helmSlotAvailableForEntity(helmed, (e) => inWorldLookFor(e, CLASS_KIT)),
+        JSON.stringify(app),
+      ).toBe(true);
+    }
+  });
+
   it('returns false for fixed rigs and replacement bodies', () => {
     expect(
       helmSlotAvailableForEntity(playerEntity({ modularAppearance: null }), (e) =>

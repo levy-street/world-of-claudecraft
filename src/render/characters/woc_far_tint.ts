@@ -107,13 +107,13 @@ function sharedOffLayer(source: THREE.Material, tint: WocHeadTintRef): THREE.Mat
     });
     layers = made;
   }
-  const key = `${tint.role}|${tint.surface ?? ''}|${tint.ref.join(',')}`;
+  const key = `${tint.role}|${tint.surface ?? ''}|${tint.ref.join(',')}|${tint.band?.join(',') ?? ''}`;
   let out = layers.get(key);
   if (!out) {
     out = cloneMaterialWithHooks(source);
     // born switched off (the strength uniform starts at 0) and never written again: no
     // character's colours reach it
-    attachWocHeadTint(out, tint.role, tint.ref, tint.surface);
+    attachWocHeadTint(out, tint.role, tint.ref, tint.surface, tint.band);
     layers.set(key, out);
   }
   return out;
@@ -161,8 +161,11 @@ export class WocFarTint {
           ? source
           : this.wrapHead(source, tint, mats);
       }
-      // the body's own group is the one tinted on the suit surface
-      if (tint.surface === 'suit' && renderLayerDisabled(WOC_FAR_BODY_TINT_FLAG)) return source;
+      // the body's own group is the one tinted on a body surface (the shared body's
+      // atlas, or a race body behind its skin mask); a head piece names none
+      if (tint.surface !== undefined && renderLayerDisabled(WOC_FAR_BODY_TINT_FLAG)) {
+        return source;
+      }
       return this.wrapOne(source, tint, wocTintStrength(tint, bodyAtlas));
     });
     this.setColors(colors);
@@ -190,11 +193,11 @@ export class WocFarTint {
     if (strength === 0 && !renderLayerDisabled(WOC_FAR_SHARE_FLAG)) {
       return sharedOffLayer(source, tint);
     }
-    const key = `${source.uuid}|${tint.role}|${tint.surface ?? ''}|${tint.ref.join(',')}`;
+    const key = `${source.uuid}|${tint.role}|${tint.surface ?? ''}|${tint.ref.join(',')}|${tint.band?.join(',') ?? ''}`;
     let out = this.wrapped.get(key);
     if (!out) {
       out = cloneMaterialWithHooks(source);
-      attachWocHeadTint(out, tint.role, tint.ref, tint.surface);
+      attachWocHeadTint(out, tint.role, tint.ref, tint.surface, tint.band);
       this.wrapped.set(key, out);
     }
     const u = wocHeadTintOf(out);

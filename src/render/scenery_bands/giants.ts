@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { attachBiomeHaze, biomeHazeFragmentGlsl } from '../biome_haze_field';
+import { attachBandFade } from '../distance_fade';
 import { cloneMaterialWithHooks } from '../material_clone_hooks';
+import { LOW_BAND_FADE_BUDGET } from './policy_core';
 import type { SceneryPlacement } from './types';
 
 interface GiantFrame {
@@ -110,6 +112,8 @@ export async function buildGiantSprites(options: GiantBuildOptions): Promise<Gia
       });
       material.name = 'scenery-band:giant-atlas';
       attachBiomeHaze(material);
+      // a giant's sprite ends at the detail line as a dissolve too
+      attachBandFade(material, 'sprite', LOW_BAND_FADE_BUDGET);
       const mesh = new THREE.Mesh(geometry, material);
       mesh.frustumCulled = false;
       root.add(mesh);

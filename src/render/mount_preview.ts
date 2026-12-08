@@ -27,13 +27,10 @@
 // rig is pinned by tests/armory_preview_lifecycle.test.ts. A third preview
 // surface earns the extraction.
 import * as THREE from 'three';
-import { CharacterVisual } from './characters';
+import type { CharacterVisual } from './characters';
 import type { AnimState } from './characters/anim_state';
-import {
-  appearanceSignature,
-  type PreviewAppearance,
-  previewAppearanceVisual,
-} from './characters/preview_appearance';
+import { createOwnLookBody } from './characters/own_look_body';
+import { ownLookSignature, type PreviewAppearance } from './characters/preview_appearance';
 import { trackWebGLContext } from './context_release';
 import { seatRiderOnBone } from './mount_lifecycle';
 import { MOUNT_PREVIEW_FOV, mountPreviewFraming } from './mount_preview_framing_core';
@@ -165,7 +162,7 @@ function buildMountPreview(
   const pixelHeight = () => Math.max(1, Math.round(canvas.clientHeight * renderer.getPixelRatio()));
 
   let currentAppearance = appearance;
-  let appearanceSig = appearanceSignature(appearance);
+  let appearanceSig = ownLookSignature(appearance);
   let rider: CharacterVisual = createRider();
   stage.add(rider.root);
 
@@ -192,19 +189,9 @@ function buildMountPreview(
   let renderHeight = Math.max(1, container.clientHeight);
 
   function createRider(): CharacterVisual {
-    const pv = previewAppearanceVisual(currentAppearance);
-    // the rider's real hands: a weapon slot with nothing equipped is an empty hand, as in
-    // the world
-    const visual = new CharacterVisual(
-      pv.visualKey,
-      0xffffff,
-      currentAppearance.skin,
-      pv.weaponItemId,
-      pv.weaponOverride,
-      pv.offhandItemId,
-      null,
-      { bareWhenUnarmed: true },
-    );
+    // the player's own character (their race's body, their head and size) with their real
+    // hands: a weapon slot with nothing equipped is an empty hand, as in the world
+    const visual = createOwnLookBody(currentAppearance);
     const skin = currentAppearance.weaponSkinId;
     if (skin) visual.setWeaponSkin(skin);
     // This rig's camera matches the VFX sprite math's native fov.
@@ -348,7 +335,7 @@ function buildMountPreview(
   }
 
   function applyAppearance(next: PreviewAppearance): void {
-    const nextSig = appearanceSignature(next);
+    const nextSig = ownLookSignature(next);
     if (nextSig === appearanceSig) return;
     appearanceSig = nextSig;
     currentAppearance = next;

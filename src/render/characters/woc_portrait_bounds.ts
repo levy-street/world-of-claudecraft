@@ -11,16 +11,19 @@ import * as THREE from 'three';
 import type { PortraitHeadBounds } from './portrait_framing';
 import type { WocCharacterManifest } from './woc_character_manifest';
 import {
-  WOC_HEAD_BALD_CROWN_MORPH,
+  WOC_HEAD_MORPHS,
+  WOC_HEAD_TYPES,
   type WocHeadLook,
+  type WocHeadMorph,
   type WocHeadType,
   wocHeadBaseNode,
   wocHeadTypeForGender,
   wocHeadVisibleNodes,
 } from './woc_head_catalog';
-import { wocHeadBaldCrownWeight } from './woc_head_look_core';
+import { wocHeadCollarMorphs, wocHeadHelmMorphs } from './woc_head_look_core';
 import { WOC_HEAD_WRAPPER } from './woc_head_packs';
 import { resolveWocPartNodes } from './woc_parts';
+import { followWocRacePiercings } from './woc_race_piercings';
 
 /** Whether `node` draws: it and every ancestor up to `root` are visible. */
 function drawnUnder(node: THREE.Object3D, root: THREE.Object3D): boolean {
@@ -119,9 +122,11 @@ export function measureWocPortraitHead(
  * Draw a WOC portrait rig's head UNCOVERED, right before its capture draws: every
  * part of an item worn in the head slot (the kit's helm or hood) hidden, and the
  * hung head showing exactly the pieces `look` draws with no helm (its hairstyle),
- * the bald crown back to the look's own weight (a hair-hiding helm raises it).
+ * every morph armour changes back to the look's own bare weight (wocHeadHelmMorphs:
+ * the bald crown, and a race face's folded ears and picked ear shape;
+ * wocHeadCollarMorphs: a race face's tucked neck, seen from the front as it was sculpted).
  * A portrait is the character's FACE, and the class kit's helm hides the hair the
- * player picked. Visibility flags and one morph influence on a throwaway rig,
+ * player picked. Visibility flags and morph influences on a throwaway rig,
  * never the visual's dressing API: every dressing setter streams the live tier's
  * armor (WocArmorDressing.want), which a portrait's no-fetch kit must not do, and
  * the pieces it shows were prepared with the rest (compile and the texture sweep
@@ -131,6 +136,11 @@ export function uncoverWocPortraitHead(
   root: THREE.Object3D,
   manifest: WocCharacterManifest,
   look: WocHeadLook | null,
+  /** The head type the rig hangs (its race's): the fit's human head when not named. */
+  headType?: WocHeadType,
+  /** The drawn look's face shapes as the player set them: whatever the helm held a slider to
+   *  (WocHeadOpening.underHelm) goes back to them. */
+  own?: Readonly<Record<string, number>> | null,
 ): void {
   const headSlot = new Set<string>();
   for (const item of Object.values(manifest.items)) {
@@ -141,16 +151,35 @@ export function uncoverWocPortraitHead(
     for (const node of nodes) node.visible = false;
   }
   if (!look) return;
-  const type = wocHeadTypeForGender(manifest.fit);
+  const type = headType ?? wocHeadTypeForGender(manifest.fit);
   const drawn = new Set(wocHeadVisibleNodes(type, look, { helm: false }));
-  const crown = wocHeadBaldCrownWeight(look, false);
+  const held: Record<string, number> = {};
+  for (const k of Object.keys(WOC_HEAD_TYPES[type].opens?.underHelm ?? {}) as WocHeadMorph[]) {
+    const name = WOC_HEAD_MORPHS[k];
+    if (own && typeof own[name] === 'number') held[name] = own[name];
+  }
+  const bare = Object.entries({
+    ...wocHeadHelmMorphs(type, look, false),
+    ...wocHeadCollarMorphs(type, false, false),
+    ...held,
+  });
+  const pieces = new Map<string, THREE.Object3D>();
   root.traverse((node) => {
     if (node.parent?.userData[WOC_HEAD_WRAPPER] !== type) return;
+    pieces.set(node.name, node);
     node.visible = drawn.has(node.name);
     node.traverse((part) => {
       const mesh = part as THREE.Mesh;
-      const at = mesh.morphTargetDictionary?.[WOC_HEAD_BALD_CROWN_MORPH];
-      if (at !== undefined && mesh.morphTargetInfluences) mesh.morphTargetInfluences[at] = crown;
+      const dict = mesh.morphTargetDictionary;
+      const influences = mesh.morphTargetInfluences;
+      if (!dict || !influences) return;
+      for (const [name, weight] of bare) {
+        const at = dict[name];
+        if (at !== undefined) influences[at] = weight;
+      }
     });
   });
+  // a race face's piercings stand where its bare ears and parts now carry them
+  // (woc_race_piercings.ts): under the kit's helm they stood by the sculpt's own ear
+  if (followWocRacePiercings(type, pieces)) root.updateMatrixWorld(true);
 }

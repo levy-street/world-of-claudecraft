@@ -23,11 +23,13 @@ import type { LoadPriority } from '../assets/load_queue_core';
 import { retryDelayMs as gltfRetryDelayMs } from '../assets/load_retry';
 import { type LoadedGltf, loadGltf, loadKtx2Texture, loadTexture } from '../assets/loader';
 import { registerDeferredPreload, registerPreload } from '../assets/preload';
+import { GPU_WORK_PRIORITY } from '../background_gpu_queue';
 import { recordBuildSpan, timeBuildSpan } from '../build_spans';
 import { addRimGlow, EMISSIVE_GLOW, GFX, type GfxSettings } from '../gfx';
 import { renderLayerDisabled } from '../render_dev_flags';
 import { applyRiggedWornDetail, applySurfaceDetail } from '../worn_stone';
 import { type ArmorDyeSpec, attachArmorDye } from './armor_dye';
+import { logAssetMissOnce } from './asset_miss_log';
 import { backGripFor, slotToChestScale } from './back_grips';
 import { applyClipPositionDrops, applyClipTrackDrops } from './clip_track_drops';
 import { composedVariantBounds, composedVariantEvictions } from './composed_variant_residency_core';
@@ -127,11 +129,26 @@ import { prepareWarriorActionFallbacks } from './warrior_action_fallbacks';
 import { variantGripTransform, WEAPON_GRIP_OVERRIDES } from './weapon_grip';
 import { fixedHandPropsShown } from './weapon_loadout_core';
 import { markOwnedWeaponSkinMaterials } from './weapon_skin_materials';
-import { WOC_ANATOMY_TOP, type WocArmorDetail, wocArmorTierFor } from './woc_armor_core';
+import { wocRigBindOf } from './woc_armor_bind';
+import {
+  WOC_ANATOMY_TOP,
+  type WocArmorDetail,
+  type WocFit,
+  wocArmorTierFor,
+  wocBaseUrl,
+} from './woc_armor_core';
 import { attachWocArmorAtBuild, type WocArmorFile } from './woc_armor_dressing';
 import { clearIdleWocArmorMerges } from './woc_armor_merge';
-import { prepareWocArmorTier, wocArmorResidentScenes } from './woc_armor_packs';
-import { startWocCrowdPrefetch, wocCrowdPrefetchStarted } from './woc_crowd_prefetch';
+import {
+  prepareWocArmorTier,
+  wocArmorResidentScenes,
+  wocCharacterWorkQueue,
+} from './woc_armor_packs';
+import {
+  startWocCrowdPrefetch,
+  startWocEntryRaceBodies,
+  wocCrowdPrefetchStarted,
+} from './woc_crowd_prefetch';
 import { loadWocEntryFiles } from './woc_entry_preload';
 import { clearIdleWocHeadMerges } from './woc_head_merge';
 import { ensureWocHeadCoreForFit, hangWocHeadAtBuild, type WocHeadBorn } from './woc_head_packs';
@@ -144,6 +161,14 @@ import {
   wocMergePartition,
   wocVisibleParts,
 } from './woc_parts_core';
+import { prepareWocRaceArmorFit } from './woc_race_armor_fit';
+import {
+  bindWocRaceBodyToRig,
+  prepareWocRaceBodySurfaces,
+  stampWocRaceBody,
+} from './woc_race_body';
+import { prepareWocRaceConform, releaseWocRaceConform } from './woc_race_conform';
+import { parseWocRaceBodyUrl, type WocRace, wocRaceBodyUrl, wocRaceOf } from './woc_race_core';
 import { bakeWocShadowStandIn } from './woc_shadow_stand_in';
 import { prepareWocSitClips } from './woc_sit_pose';
 
@@ -845,11 +870,22 @@ function prepareCharacterUrl(url: string, priority?: LoadPriority): Promise<void
     .then((gltf) => {
       gltfByUrl.set(url, gltf);
       hostAwaitedUrls.delete(url);
+      failedRaceBodies.delete(url);
+      // a race body's once-per-file prepare rides the work queue from here (before the
+      // ready signal: a host that builds on hearing it finds the unit already asked for)
+      queueRaceBodyPrepare(url);
       notifyCharacterAssetReady(url);
     })
     .catch((err) => {
       characterLoadTasks.delete(url);
-      if (hostAwaitedUrls.has(url)) armCharacterRetry(url);
+      if (parseWocRaceBodyUrl(url)) {
+        // A race's own body has a stand-in (the fit's shared base): a host waiting to build
+        // stops waiting for it and is told to look again, where any other body file is
+        // asked for again until it comes.
+        hostAwaitedUrls.delete(url);
+        failedRaceBodies.add(url);
+        notifyCharacterAssetReady(url);
+      } else if (hostAwaitedUrls.has(url)) armCharacterRetry(url);
       throw err;
     })
     .finally(() => streamQueuedUrls.delete(url));
@@ -906,12 +942,28 @@ export async function prepareDungeonCharacterBodies(interior: string): Promise<v
  *  not end the wait: the file is asked for again after its cooldown, by itself
  *  (armCharacterRetry), and its landing fires the ready signal like any other,
  *  so a host may ask once or every frame. */
-export function visualAssetsResident(key: string, fetch = true): boolean {
+export function visualAssetsResident(key: string, fetch = true, race?: WocRace): boolean {
   const def = VISUALS[key];
   if (!def) return false;
   // a WOC body's head core streams beside its base (never gating the build)
   if (fetch && def.wocCharacter) ensureWocHeadCoreForFit(def.wocCharacter.fit);
   let resident = true;
+  // ...and a host that names the race waits for that race's own body too, so the body it
+  // builds is never the shared one standing in (a preview shows a character whole)
+  if (race && def.wocCharacter) {
+    const url = wocRaceBodyUrl(race, def.wocCharacter.fit);
+    // (one whose fetch failed holds nothing back: the shared base stands in for it)
+    if (!characterAssetResident(url) && !failedRaceBodies.has(url)) {
+      resident = false;
+      if (fetch) {
+        hostAwaitedUrls.add(url);
+        if (!characterRetryArmed.has(url)) ensureCharacterUrl(url);
+      }
+    } else if (raceBodyPrepares.has(url)) {
+      // landed, its prepare still in the work queue: the ready signal fires again after it
+      resident = false;
+    }
+  }
   for (const url of [def.url, ...(def.animUrls ?? [])]) {
     if (characterAssetResident(url)) continue;
     resident = false;
@@ -932,7 +984,8 @@ export function visualAssetsResident(key: string, fetch = true): boolean {
  * failed fetch is asked for again after its cooldown (armCharacterRetry), as for a body file.
  * A prop that streams on demand (an Armory skin model) never holds the build: the build
  * leaves it off while it is cold (residentOrEnsure). `weaponOverride` is the layout the
- * build adopts (CharacterVisual's def clone); `bareWhenUnarmed` the build's own option.
+ * build adopts (CharacterVisual's def clone); `bareWhenUnarmed` the build's own option;
+ * `race` the race a WOC body is built as, whose own body file the build then waits for.
  */
 export function directBuildAssetsResident(
   key: string,
@@ -940,10 +993,11 @@ export function directBuildAssetsResident(
   offhandItemId: string | null,
   weaponOverride: WeaponLayoutOverride | null = null,
   bareWhenUnarmed = false,
+  race?: WocRace,
 ): boolean {
   const base = VISUALS[key];
   if (!base) return false;
-  let resident = visualAssetsResident(key);
+  let resident = visualAssetsResident(key, true, race);
   const def = weaponOverride
     ? {
         ...base,
@@ -993,6 +1047,16 @@ registerDeferredPreload(() => Promise.all(preloadUrls.map((url) => prepareCharac
 // the loading model is in src/render/CLAUDE.md "Asset loading"). Nothing of it starts on the
 // launcher, whose previews fetch only what they show (visualAssetsResident).
 registerDeferredPreload(() => loadWocEntryFiles((url) => prepareCharacterUrl(url)));
+// ...and the same moment asks for the default race's own two bodies, as BACKGROUND work this
+// lane never waits for (woc_crowd_prefetch.ts startWocEntryRaceBodies): every NPC and most
+// players stand on one. The lane holds the entry for the whole boot set above, so on any
+// ordinary link they are in hand before the renderer exists, and world entry prepares them
+// under the curtain (woc_entry_prepare.ts). Asked for only once the renderer existed, they
+// set out after that whole wait and a first visit drew its first bodies on the shared one.
+registerDeferredPreload(() => {
+  prefetchWocEntryRaceBodies();
+  return Promise.resolve();
+});
 
 let streamedStarted = false;
 /**
@@ -1013,7 +1077,7 @@ export function startStreamedCharacterPreloads(): number {
   // constrained one. It keeps its own once-per-plan guard, and is not part of the count
   // below, which reports the deferred creature stream.
   try {
-    startWocCrowdPrefetch(GFX, prefetchUnderArmorAtlas);
+    startWocCrowdPrefetch(GFX, prefetchUnderArmorAtlas, prefetchRaceBody);
   } catch (err) {
     // fetched ahead of need only: whatever goes wrong here must never cost the creature
     // stream below (every file it would have fetched still streams on first sight)
@@ -1127,7 +1191,9 @@ export async function prepareCharacterProfileAssets(target: Readonly<GfxSettings
   riftLanes.setUrls(nextPlan.rift, nextPlan.hoard);
   // A preset change can move the tier the crowd draws: once the world is up the prefetch
   // plans again for the new profile (never on the launcher, where it has not started).
-  if (wocCrowdPrefetchStarted()) startWocCrowdPrefetch(target, prefetchUnderArmorAtlas);
+  if (wocCrowdPrefetchStarted()) {
+    startWocCrowdPrefetch(target, prefetchUnderArmorAtlas, prefetchRaceBody);
+  }
 }
 
 /** Resolve once every boot-time character GLB + skin atlas is cached, retrying
@@ -1219,6 +1285,31 @@ export function ensureAtlasByUrl(url: string, priority?: LoadPriority): Promise<
  *  wearer's own ask fetches the atlas again). */
 function prefetchUnderArmorAtlas(url: string): void {
   void ensureAtlasByUrl(url, 'background')?.catch(() => undefined);
+}
+
+/** The crowd prefetch's race body loader: background work whose failure nobody hears (a
+ *  body of that race asks for the file again, as a demand). */
+function prefetchRaceBody(url: string): void {
+  void prepareCharacterUrl(url, 'background').catch(() => undefined);
+}
+
+/** World entry's head start on the default race's bodies (woc_crowd_prefetch.ts
+ *  startWocEntryRaceBodies): asked for as background work, never waited for. Called twice:
+ *  when Play opens the deferred lane (the fetch sets out), and again under the curtain once
+ *  the renderer and its work queue exist (woc_entry_prepare.ts), where a body that landed
+ *  in between has its prepare queued. No queue was behind the store when it landed, so
+ *  without this the first body built on it would pay the prepare inside its own build. */
+export function prefetchWocEntryRaceBodies(): number {
+  return startWocEntryRaceBodies((url) => {
+    if (characterAssetResident(url)) queueRaceBodyPrepare(url);
+    else prefetchRaceBody(url);
+  });
+}
+
+/** Whether any race body's prepare is waiting in the work queue: world entry gives the ones
+ *  it queued a bounded moment to run (woc_entry_prepare.ts settleWocEntryRaceBodies). */
+export function wocRaceBodyPreparesPending(): boolean {
+  return raceBodyPrepares.size > 0;
 }
 
 /** Resolved emissive (glow) map for a visual key + skin index, or null when the
@@ -1339,6 +1430,139 @@ export function characterResidencySources(): { parsedScenes: THREE.Object3D[] } 
   };
 }
 
+/** Whether a body can be built from a race's own body file now (woc_race_core.ts
+ *  wocRaceBodyUrl): the file is resident, and was not found unfit for its rig (a body
+ *  standing in for such a file is never rebuilt for it). */
+export function wocRaceBodyResident(race: WocRace, fit: WocFit): boolean {
+  return wocRaceBodyReady(wocRaceBodyUrl(race, fit));
+}
+
+/** Where a race's own body file stands: `resident` (and fit for its rig), `unusable` (it
+ *  landed and is no body of its rig: the shared base draws for good), `failed` (its last
+ *  fetch failed: the shared base stands in, and the next body that wants it asks again) or
+ *  `pending`. Anything but `pending` is settled: nobody waits on it any longer. */
+export type WocRaceBodyState = 'resident' | 'unusable' | 'failed' | 'pending';
+
+export function wocRaceBodyState(race: WocRace, fit: WocFit): WocRaceBodyState {
+  const url = wocRaceBodyUrl(race, fit);
+  if (characterAssetResident(url)) return unusableRaceBodies.has(url) ? 'unusable' : 'resident';
+  return failedRaceBodies.has(url) ? 'failed' : 'pending';
+}
+
+/** Whether a body can be built on a race body file (`url`, woc_race_core.ts wocRaceBodyUrl)
+ *  now: the file is resident and fit, and its once-per-file prepare is not still waiting in
+ *  the work queue (queueRaceBodyPrepare: until that unit has run the file is nobody's to
+ *  build on, so no build pays the prepare on a live frame). By url, so a body that asks
+ *  every frame builds no string to ask with. */
+export function wocRaceBodyReady(url: string): boolean {
+  return characterAssetResident(url) && !unusableRaceBodies.has(url) && !raceBodyPrepares.has(url);
+}
+
+/** Ask for a race's own body file as a demand. Returns whether a body can be built on it
+ *  already (wocRaceBodyReady). */
+export function ensureWocRaceBody(race: WocRace, fit: WocFit): boolean {
+  const url = wocRaceBodyUrl(race, fit);
+  if (characterAssetResident(url)) return wocRaceBodyReady(url);
+  ensureCharacterUrl(url);
+  return false;
+}
+
+/** Prepare a resident race body file (once per file: optimizedScene rebakes it into the
+ *  fit's bind space, lays its skin out and takes its tucked shape off the morph path), so a
+ *  file that does not fit its rig is found out before anything is cloned from it. False
+ *  for such a file, which is then never used: the shared body draws. */
+function prepareRaceBody(url: string): boolean {
+  if (unusableRaceBodies.has(url)) return false;
+  try {
+    optimizedScene(url);
+    return true;
+  } catch (err) {
+    unusableRaceBodies.add(url);
+    logAssetMissOnce(
+      `woc-race-body:${url}`,
+      `race body unusable, drawing the shared body (${url}):`,
+      err,
+    );
+    return false;
+  }
+}
+
+/** Race body files whose prepare is waiting in the renderer's work queue. */
+const raceBodyPrepares = new Set<string>();
+
+/** The work-queue label kind of a race body's prepare (gpu_prep_budget_core.ts
+ *  gpuPrepKindOfLabel learns a cost per kind); the race and fit follow it. */
+export const WOC_RACE_BODY_PREPARE_LABEL = 'woc-race-body-prepare';
+
+/**
+ * A race body file just landed: prepare it as ONE unit of the renderer's work queue, the way
+ * an armor pack is (woc_armor_packs.ts), so the bodies waiting on it are rebuilt on a file
+ * already prepared and none of them pays the prepare inside its own build on a live frame
+ * (wocRaceBodyReady holds them until the unit has run). With no queue (a launcher preview,
+ * before any world view) or no rig of its fit resident yet, nothing is queued: the first
+ * body built on the file prepares it, as a direct build always has.
+ */
+function queueRaceBodyPrepare(url: string): void {
+  const body = parseWocRaceBodyUrl(url);
+  const queue = wocCharacterWorkQueue();
+  if (!body || !queue || !characterAssetResident(wocBaseUrl(body.fit))) return;
+  if (raceBodyPrepares.has(url) || optimizedSceneCache.has(url)) return;
+  if (unusableRaceBodies.has(url)) return;
+  raceBodyPrepares.add(url);
+  const settled = (): void => {
+    raceBodyPrepares.delete(url);
+    // the hosts that heard the file land looked and found it not ready: tell them again
+    notifyCharacterAssetReady(url);
+  };
+  queue
+    .run(
+      () => {
+        // freed, or prepared by a direct build, while the unit waited
+        if (!characterAssetResident(url) || optimizedSceneCache.has(url)) return;
+        const started = performance.now();
+        prepareRaceBody(url);
+        recordBuildSpan('view:woc-race-body-prepare', performance.now() - started, started);
+      },
+      GPU_WORK_PRIORITY.VISIBLE_PREWARM,
+      `${WOC_RACE_BODY_PREPARE_LABEL}:${body.race}:${body.fit}`,
+    )
+    // (refused: the queue was shut down under it; the next body built prepares the file)
+    .then(settled, settled);
+}
+
+/**
+ * The file a WOC body is built from: its race's own body once that file is resident (the
+ * race is the option's, else the born look's, else a human's), else the def's shared base
+ * with no race, which stands in while the race's own is fetched (and for good when the
+ * race's file turns out not to fit the rig). `fetchStreamed: false` (a measuring build)
+ * only asks.
+ */
+function wocBodyFile(
+  def: VisualDef,
+  fit: WocFit,
+  opts: AssembleOptions | undefined,
+): { url: string; race: WocRace | null } {
+  if (opts?.wocSharedBody) return { url: def.url, race: null };
+  const race = opts?.wocRace ?? wocRaceOf(opts?.wocHead);
+  const url = wocRaceBodyUrl(race, fit);
+  if (characterAssetResident(url)) {
+    // its prepare is waiting in the work queue: the shared body stands in a little longer
+    if (raceBodyPrepares.has(url)) return { url: def.url, race: null };
+    // (prepared here when nothing queued it: a build with no world renderer behind it)
+    return prepareRaceBody(url) ? { url, race } : { url: def.url, race: null };
+  }
+  if (opts?.fetchStreamed !== false) ensureCharacterUrl(url);
+  return { url: def.url, race: null };
+}
+
+/** Race body files that turned out to be no body of their rig: never asked of again. */
+const unusableRaceBodies = new Set<string>();
+
+/** Race body files whose last fetch failed. A body is then built on the shared base without
+ *  waiting (visualAssetsResident), and its build asks for the file once more; it leaves the
+ *  set the moment it lands. */
+const failedRaceBodies = new Set<string>();
+
 function resolvedGltf(url: string): LoadedGltf {
   const resolvedUrl = assetUrl(url);
   const g = gltfByUrl.get(resolvedUrl);
@@ -1368,19 +1592,37 @@ function optimizedScene(url: string): THREE.Object3D {
   const hit = optimizedSceneCache.get(url);
   if (hit) return hit;
   const source = resolvedGltf(url);
+  // A race's own body is no def's url: it rides the rig, the clips and the manifest of its
+  // fit's shared base, and is optimized exactly as that base is (the merge reads which
+  // nodes the clips move; with none it would treat the whole rig as still).
+  const raceBody = parseWocRaceBodyUrl(url);
+  const ownerUrl = raceBody ? wocBaseUrl(raceBody.fit) : url;
   const clips = [...source.animations];
   for (const def of Object.values(VISUALS)) {
-    if (def.url !== url) continue;
+    if (def.url !== ownerUrl) continue;
     for (const animationUrl of def.animUrls ?? []) {
       const animationSource = gltfByUrl.get(assetUrl(animationUrl));
       if (animationSource) clips.push(...animationSource.animations);
     }
   }
   const root = cloneSkinned(source.scene);
+  // a race body is rebaked into its fit's rig bind space first, so everything below (and
+  // every armor set bound beside it later) meets the fit's own skeleton data
+  if (raceBody) {
+    const rig = wocRigBindOf(optimizedScene(ownerUrl));
+    if (!rig || !bindWocRaceBodyToRig(root, rig)) {
+      throw new Error(`race body does not fit its rig: ${url}`);
+    }
+    // ...and its skin and its clothes go on one material, so the merge below makes one
+    // draw of the body (woc_race_body.ts)
+    prepareWocRaceBodySurfaces(root);
+  }
   // A WOC body merges by material WITHIN a manifest part only: the female
   // pack's boots and gauntlets share one leather material, and a merge across
   // them would weld two independently toggleable slots into one draw.
-  const woc = Object.values(VISUALS).find((d) => d.url === url && d.wocCharacter)?.wocCharacter;
+  const woc = Object.values(VISUALS).find(
+    (d) => d.url === ownerUrl && d.wocCharacter,
+  )?.wocCharacter;
   mergeSkinnedParts(
     root,
     animatedNodeNames(clips),
@@ -1393,6 +1635,13 @@ function optimizedScene(url: string): THREE.Object3D {
   shareRigSkeleton(root);
   optimizeSkinGpuLayout(root, { keepPalette: woc !== undefined });
   primeSkinnedSortSpheres(root);
+  // a race body's place on the base body (what its armor is fitted by, woc_race_armor_fit.ts)
+  // is read first; then its shapes come off the morph path, once, on the root every
+  // character of that body is cloned from (woc_race_conform.ts)
+  if (raceBody) {
+    prepareWocRaceArmorFit(root, raceBody.race, raceBody.fit);
+    prepareWocRaceConform(root);
+  }
   optimizedSceneCache.set(url, root);
   return root;
 }
@@ -1914,6 +2163,16 @@ export interface AssembleOptions {
    *  dresses (the key's measure; a far bake hangs its own part set). CharacterVisual always
    *  names one: the look its host handed it (the world view's entity), else null. */
   wocHead?: WocHeadBorn;
+  /** The race a WOC body is built as (woc_race_core.ts), for a body built with no look to
+   *  read it off: a preview stage hands its head look in afterwards, and the far bake's
+   *  throwaway is dressed by part name. It picks the body file the model is built from
+   *  (the race's own once resident, wocBodyFile) and the head type it hangs pieces of.
+   *  Omitted: the race of `wocHead`, a human's when there is none. */
+  wocRace?: WocRace;
+  /** Build a WOC body on its fit's SHARED base whatever is resident: the far bake of a body
+   *  that itself stands on the shared base (woc_far_bake.ts WocFarBody), which must be a
+   *  bake of the very mesh that body draws. */
+  wocSharedBody?: boolean;
   /** The body's weapon slot (VisualDef.weaponSlots) follows REAL equipment: with no
    *  weapon equipped the hand is empty. The world view names it for a player
    *  (createCharacterVisual), and a character preview for the hands it is handed.
@@ -2166,8 +2425,12 @@ export function assembleModel(
   if (def.modular) {
     return assembleModular(def, look ?? DEFAULT_LOOK, weaponItemId, offhandItemId, opts);
   }
-  const root = cloneSkinned(optimizedScene(def.url));
+  // a WOC body is built from its race's own body file (the shared base stands in while
+  // that file is still on the wire)
+  const wocBody = def.wocCharacter ? wocBodyFile(def, def.wocCharacter.fit, opts) : null;
+  const root = cloneSkinned(optimizedScene(wocBody?.url ?? def.url));
   shareRigSkeleton(root);
+  if (wocBody?.race && def.wocCharacter) stampWocRaceBody(root, wocBody.race, def.wocCharacter.fit);
   // A WOC body's armor is its own streamed file per set, bound to this clone's
   // skeleton by bone name (woc_armor_bind.ts); attached before the passes below
   // so its pieces are tagged and dressed with the rest of the body.
@@ -2185,7 +2448,7 @@ export function assembleModel(
     );
     // the pieces of the modular head it is born with (woc_head_packs.ts: its look's, never
     // the library's), hidden until the visual dresses it
-    hangWocHeadAtBuild(root, def.wocCharacter.fit, lod, opts?.wocHead);
+    hangWocHeadAtBuild(root, def.wocCharacter.fit, lod, opts?.wocHead, opts?.wocRace);
   }
   // tag the character's own meshes (body + accessories share one texture atlas)
   // so a skin override hits them but not the separate weapons attached below.
@@ -3049,6 +3312,10 @@ const prepared = new Map<string, PreparedVisual>();
  *  is already disposed before this runs, so normally everything disposes
  *  here. */
 export function resetCharacterProfileCaches(): void {
+  // a race body's tucked kits belong to the prepared scene being dropped
+  for (const [url, root] of optimizedSceneCache) {
+    if (parseWocRaceBodyUrl(url)) releaseWocRaceConform(root);
+  }
   optimizedSceneCache.clear();
   matCache.reset();
   clearSharedDepthMaterials();

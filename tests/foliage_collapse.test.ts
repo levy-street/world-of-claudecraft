@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { DISTANCE_FADE_ANCHOR, distanceDitherGlsl } from '../src/render/distance_fade_core';
 import {
   applyInstanceCollapse,
   type CollapsibleMaterial,
+  collapseDissolveNow,
   collapseWindowUniforms,
+  setCollapseDissolve,
   updateCollapseUniforms,
 } from '../src/render/foliage_collapse';
 import { IMPOSTOR_JITTER_GLSL, IMPOSTOR_SWAP_FADE } from '../src/render/foliage_impostor_core';
@@ -212,6 +215,117 @@ describe('foliage collapse: shader injection', () => {
     // from one source of truth. Type-only imports erase at build.
     const src = readFileSync(new URL('../src/render/foliage_collapse.ts', import.meta.url), 'utf8');
     const runtimeImports = [...src.matchAll(/^import (?!type ).*from '(.*)';$/gm)].map((m) => m[1]);
-    expect(runtimeImports).toEqual(['./foliage_impostor_core']);
+    // all pure cores (no three): the screen door of the dissolve, the jitter
+    // law and the real-ground rectangle
+    expect(runtimeImports).toEqual([
+      './distance_fade_core',
+      './foliage_impostor_core',
+      './real_ground_core',
+    ]);
+  });
+});
+
+// THE END OF A WINDOW CAN DISSOLVE (distance_fade_core.ts): on Low a real model
+// comes in over its stand-in across the last yards of its window instead of
+// replacing it in one frame.
+describe('foliage collapse: the dissolving end of a window', () => {
+  const BASE_FRAGMENT = [
+    'void main() {',
+    DISTANCE_FADE_ANCHOR,
+    '#include <map_fragment>',
+    '}',
+  ].join('\n');
+  interface FadingShader extends FakeShader {
+    fragmentShader?: string;
+  }
+  const compileBoth = (mat: CollapsibleMaterial, fragmentShader?: string): FadingShader => {
+    const shader: FadingShader = { uniforms: {}, vertexShader: BASE_VERTEX, fragmentShader };
+    mat.onBeforeCompile?.(shader as never, null);
+    return shader;
+  };
+
+  it('is off unless the material is built for it: the hard edge, byte for byte', () => {
+    const hard: CollapsibleMaterial = {};
+    applyInstanceCollapse(hard, 'tree');
+    const asBefore = compileBoth(hard, BASE_FRAGMENT);
+    expect(asBefore.fragmentShader).toBe(BASE_FRAGMENT);
+    expect(asBefore.vertexShader).not.toContain('Dissolve');
+    expect(asBefore.vertexShader).not.toContain('dissolve');
+    expect(asBefore.uniforms.uCollapseDissolve).toBeUndefined();
+    // and the vertex stage is the same text a plain two-argument call writes
+    expect(asBefore.vertexShader).toBe(compile(hard).vertexShader);
+  });
+
+  it("carries the instance's own fade to the fragments and drops them on the door", () => {
+    const mat: CollapsibleMaterial = {};
+    applyInstanceCollapse(mat, 'tree', true);
+    const sh = compileBoth(mat, BASE_FRAGMENT);
+    expect(sh.vertexShader).toContain('uniform float uCollapseDissolve;');
+    expect(sh.vertexShader).toContain('varying float vCollapseDissolve;');
+    // the fade is measured where the window is: the instance's foot, the same
+    // distance and the same (jittered) end, so a whole tree comes in together
+    expect(sh.vertexShader).toContain(
+      '1.0 - smoothstep(collapseEnd - uCollapseDissolve, collapseEnd, collapseDist)',
+    );
+    // equal smoothstep edges are undefined in GLSL: zero yards is guarded
+    expect(sh.vertexShader).toContain('vCollapseDissolve = uCollapseDissolve > 0.0');
+    // a mesh that is not instanced draws whole
+    expect(sh.vertexShader).toMatch(/#else\s+vCollapseDissolve = 1\.0;\s+#endif/);
+    // decided after the reject, so a collapsed instance still pays nothing
+    expect(sh.vertexShader.indexOf('return;')).toBeLessThan(
+      sh.vertexShader.indexOf('vCollapseDissolve = uCollapseDissolve'),
+    );
+    expect(sh.fragmentShader).toContain('varying float vCollapseDissolve;');
+    expect(sh.fragmentShader).toContain(
+      `${DISTANCE_FADE_ANCHOR}${distanceDitherGlsl('vCollapseDissolve')}`,
+    );
+    expect(sh.fragmentShader?.indexOf('discard')).toBeLessThan(
+      sh.fragmentShader?.indexOf('#include <map_fragment>') ?? -1,
+    );
+  });
+
+  it('reads one shared width, parked at zero until somebody stands a stand-in behind', () => {
+    const tree: CollapsibleMaterial = {};
+    const rock: CollapsibleMaterial = {};
+    applyInstanceCollapse(tree, 'tree', true);
+    applyInstanceCollapse(rock, 'rock', true);
+    const a = compileBoth(tree, BASE_FRAGMENT);
+    const b = compileBoth(rock, BASE_FRAGMENT);
+    expect(a.uniforms.uCollapseDissolve).toBe(b.uniforms.uCollapseDissolve);
+    setCollapseDissolve(0);
+    expect(collapseDissolveNow()).toBe(0);
+    expect(a.uniforms.uCollapseDissolve.value).toBe(0);
+    setCollapseDissolve(10);
+    expect(a.uniforms.uCollapseDissolve.value).toBe(10);
+    setCollapseDissolve(-3);
+    expect(collapseDissolveNow()).toBe(0);
+    setCollapseDissolve(Number.NaN);
+    expect(collapseDissolveNow()).toBe(0);
+  });
+
+  it('keeps the hard edge whole on a shader with no fragment anchor to drop at', () => {
+    const mat: CollapsibleMaterial = {};
+    applyInstanceCollapse(mat, 'tree', true);
+    const hard: CollapsibleMaterial = {};
+    applyInstanceCollapse(hard, 'tree');
+    const noFragment = compileBoth(mat);
+    expect(noFragment.vertexShader).toBe(compile(hard).vertexShader);
+    expect(noFragment.uniforms.uCollapseDissolve).toBeUndefined();
+    const noAnchor = compileBoth(mat, 'void main() {}');
+    expect(noAnchor.fragmentShader).toBe('void main() {}');
+    expect(noAnchor.vertexShader).toBe(compile(hard).vertexShader);
+  });
+
+  it('never shares a program between a dissolving material and a hard one', () => {
+    const hard: CollapsibleMaterial = {};
+    const fading: CollapsibleMaterial = {};
+    const fadingRock: CollapsibleMaterial = {};
+    applyInstanceCollapse(hard, 'tree');
+    applyInstanceCollapse(fading, 'tree', true);
+    applyInstanceCollapse(fadingRock, 'rock', true);
+    const keyOf = (m: CollapsibleMaterial): string => m.customProgramCacheKey?.() ?? '';
+    expect(keyOf(hard)).not.toBe(keyOf(fading));
+    // roles still share one source, dissolving or not
+    expect(keyOf(fading)).toBe(keyOf(fadingRock));
   });
 });

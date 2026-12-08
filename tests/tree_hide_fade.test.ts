@@ -320,3 +320,90 @@ describe('updateTreeHides over a grown registry', () => {
     expect(added.hidden).toBe(true);
   });
 });
+
+// The canopy drum: the trunk circle catches a tree the player walks BEHIND; a
+// crown hanging between the lens and the player (the chase camera rides at
+// canopy height on its long boom) needs its own test.
+describe('cameraSegmentHitsTree over a canopy', () => {
+  const tree = (over: Partial<TreeHideable> = {}): TreeHideable => ({
+    x: 0,
+    z: 0,
+    r: 0.5,
+    topY: 10,
+    canopyR: 3,
+    canopyBaseY: 3,
+    hidden: false,
+    alpha: 1,
+    ghosts: [],
+    parts: [],
+    prefetched: false,
+    ...over,
+  });
+
+  it('fades a crown hanging between the lens and the player', () => {
+    // 2 yards off the trunk: clear of its circle, inside the crown, rising through it
+    expect(cameraSegmentHitsTree(tree(), -8, 2, 2, 8, 6, 2)).toBe(true);
+  });
+
+  it('lets a boom pass under the crown, or over the top', () => {
+    expect(cameraSegmentHitsTree(tree(), -8, 1.7, 2, 8, 2.5, 2)).toBe(false);
+    expect(cameraSegmentHitsTree(tree(), -8, 11, 2, 8, 12, 2)).toBe(false);
+  });
+
+  it('ignores a crown the boom misses in plan', () => {
+    expect(cameraSegmentHitsTree(tree(), -8, 2, 4, 8, 6, 4)).toBe(false);
+  });
+
+  it('fades the tree whose crown the camera sits inside', () => {
+    expect(cameraSegmentHitsTree(tree(), -10, 2, 2.5, 0.5, 6, 2.5)).toBe(true);
+  });
+
+  it('weighs only the stretch of the boom inside the crown, not its ends', () => {
+    // The eye is low and the camera high, both outside the crown; the boom
+    // crosses the circle between 3.4 and 4.6 yards up, inside the foliage.
+    expect(cameraSegmentHitsTree(tree({ canopyBaseY: 4.7 }), -8, 2, 2, 8, 6, 2)).toBe(false);
+    expect(cameraSegmentHitsTree(tree({ canopyBaseY: 4.5 }), -8, 2, 2, 8, 6, 2)).toBe(true);
+  });
+
+  it('a bare tree still fades on its trunk circle alone', () => {
+    const bare = tree({ canopyR: undefined, canopyBaseY: undefined });
+    expect(cameraSegmentHitsTree(bare, -8, 2, 2, 8, 6, 2)).toBe(false);
+    expect(cameraSegmentHitsTree(bare, -8, 2, 0, 8, 6, 0)).toBe(true);
+  });
+
+  it('the index reaches as far as the widest crown, so no fade is missed', () => {
+    const indexed = field(900, 6).map((t) => ({ ...t, canopyR: 2.5 + t.r, canopyBaseY: 3 }));
+    const reference = field(900, 6).map((t) => ({ ...t, canopyR: 2.5 + t.r, canopyBaseY: 3 }));
+    const ghostsA = fakeGhosts();
+    const ghostsB = fakeGhosts();
+    for (let frame = 0; frame < 240; frame++) {
+      const ex = -40 + frame * 0.45;
+      const ez = 3 + Math.sin(frame * 0.05) * 12;
+      const yaw = frame * 0.11;
+      const eye: [number, number, number] = [ex, 1.7, ez];
+      // the shipped boom: 17 yards, the camera about six yards up
+      const cam: [number, number, number] = [
+        ex - Math.sin(yaw) * 17,
+        5.7 + Math.sin(frame * 0.2),
+        ez - Math.cos(yaw) * 17,
+      ];
+      updateTreeHides(
+        indexed,
+        ghostsA,
+        eye[0],
+        eye[1],
+        eye[2],
+        cam[0],
+        cam[1],
+        cam[2],
+        1 / 60,
+        false,
+      );
+      referenceUpdate(reference, ghostsB, eye, cam, 1 / 60);
+      expect(snapshot(indexed), `frame ${frame}`).toEqual(snapshot(reference));
+    }
+    expect(ghostsA.acquired).toBeGreaterThan(20);
+    expect(ghostsA.acquired).toBe(ghostsB.acquired);
+    expect(ghostsA.released).toBe(ghostsB.released);
+  });
+});

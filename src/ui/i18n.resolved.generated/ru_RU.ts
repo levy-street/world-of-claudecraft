@@ -13794,6 +13794,12 @@ export const ru_RU: EnTranslations = {
     "genderFemale": "Женщина",
     "bodyTypeA": "Тип A",
     "bodyTypeB": "Тип B",
+    "wocRace": {
+      "human": "Человек",
+      "orc": "Orc",
+      "gnome": "Гном",
+      "goblin": "Гоблин"
+    },
     "wocHead": {
       "hair": {
         "swept": "Зачёсанные",
@@ -13876,6 +13882,7 @@ export const ru_RU: EnTranslations = {
         "piercings": "Пирсинг"
       },
       "section": {
+        "race": "Race",
         "hair": "Причёска",
         "nose": "Нос",
         "mouth": "Губы",
@@ -13921,7 +13928,23 @@ export const ru_RU: EnTranslations = {
         "chestnut": "Каштановый",
         "umber": "Умбра",
         "mahogany": "Махагоновый",
-        "ebony": "Эбеновый"
+        "ebony": "Эбеновый",
+        "lichen": "Лишайник",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Болото",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Хаки",
+        "pine": "Pine",
+        "marsh": "Топь",
+        "spruce": "Ель",
+        "ash": "Ash",
+        "slate": "Сланец",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Карие",

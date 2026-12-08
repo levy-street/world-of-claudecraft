@@ -13794,6 +13794,12 @@ export const tr_TR: EnTranslations = {
     "genderFemale": "Kadın",
     "bodyTypeA": "A Tipi",
     "bodyTypeB": "B Tipi",
+    "wocRace": {
+      "human": "Human",
+      "orc": "Orc",
+      "gnome": "Gnome",
+      "goblin": "Goblin"
+    },
     "wocHead": {
       "hair": {
         "swept": "Yana Taranmış",
@@ -13876,6 +13882,7 @@ export const tr_TR: EnTranslations = {
         "piercings": "Piercingler"
       },
       "section": {
+        "race": "Race",
         "hair": "Saç Modeli",
         "nose": "Burun",
         "mouth": "Dudaklar",
@@ -13921,7 +13928,23 @@ export const tr_TR: EnTranslations = {
         "chestnut": "Kestane",
         "umber": "Toprak Kahvesi",
         "mahogany": "Maun",
-        "ebony": "Abanoz"
+        "ebony": "Abanoz",
+        "lichen": "Lichen",
+        "sage": "Sage",
+        "fern": "Fern",
+        "swamp": "Swamp",
+        "moss": "Moss",
+        "jade": "Jade",
+        "khaki": "Khaki",
+        "pine": "Pine",
+        "marsh": "Marsh",
+        "spruce": "Spruce",
+        "ash": "Ash",
+        "slate": "Slate",
+        "clay": "Clay",
+        "rust": "Rust",
+        "peat": "Peat",
+        "char": "Char"
       },
       "eye": {
         "brown": "Kahverengi",

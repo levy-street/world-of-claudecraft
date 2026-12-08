@@ -32,13 +32,15 @@ import {
   normalizeAppearance,
   OUTFIT_COLORWAY_IDS,
   SHADOW_SHADES,
+  wocHeadShapeRest,
 } from './modular';
 import {
   WOC_HEAD_MORPH_KEYS,
-  WOC_HEAD_MORPH_RANGE,
   WOC_PIERCING_IDS,
+  type WocHeadMorph,
   wocHeadSlotIds,
 } from './woc_head_catalog';
+import { WOC_RACES } from './woc_race_core';
 
 /** The versioned header every code starts with. Bump the digit only for a
  *  change old importers cannot survive; additive fields do not need one. */
@@ -81,7 +83,8 @@ type StylePick =
   | 'headBrows'
   | 'headEars'
   | 'headEyes'
-  | 'headPiercing';
+  | 'headPiercing'
+  | 'race';
 
 type ColorTriple = readonly [
   hue: keyof ModularAppearance,
@@ -182,16 +185,16 @@ function sliderMapField(
   id: string,
   key: 'face' | 'headShape',
   sliders: readonly string[],
-  rest: (slider: string) => number = () => 0,
+  rest: (slider: string, a: Partial<ModularAppearance>) => number = () => 0,
 ): DesignField {
   const byLower = new Map(sliders.map((k) => [k.toLowerCase(), k]));
   const read = (a: Partial<ModularAppearance>, k: string): number =>
-    (a[key] as Record<string, number> | undefined)?.[k] ?? rest(k);
+    (a[key] as Record<string, number> | undefined)?.[k] ?? rest(k, a);
   return {
     id,
     encode: (a) =>
       sliders
-        .filter((k) => Math.round(read(a, k) * 100) !== Math.round(rest(k) * 100))
+        .filter((k) => Math.round(read(a, k) * 100) !== Math.round(rest(k, a) * 100))
         .map((k) => `${k}:${Math.round(read(a, k) * 100)}`)
         .join(','),
     apply: (draft, raw, warn) => {
@@ -275,20 +278,20 @@ export const DESIGN_FIELDS: readonly DesignField[] = [
   pickField('headeyes', 'headEyes', wocHeadSlotIds('eyes')),
   pickField('headpiercing', 'headPiercing', WOC_PIERCING_IDS),
   colorField('browcol', ['browHue', 'browSat', 'browLight']),
-  // each control's rest value is its range default, so the chin (resting at
-  // 0.65) is written only once it moves, and a code minted before the chin
-  // existed imports on the authored chin
-  sliderMapField(
-    'headshape',
-    'headShape',
-    WOC_HEAD_MORPH_KEYS,
-    (k) => WOC_HEAD_MORPH_RANGE[k as keyof typeof WOC_HEAD_MORPH_RANGE]?.def ?? 0,
+  // each control's rest value is where it rests on the head the look draws
+  // (modular.ts wocHeadShapeRest: a human chin at 0.65, a race face's at its
+  // sculpt's own width), so a chin is written only once it moves, and a code
+  // minted before the chin existed imports on the authored chin
+  sliderMapField('headshape', 'headShape', WOC_HEAD_MORPH_KEYS, (k, a) =>
+    wocHeadShapeRest(a, k as WocHeadMorph),
   ),
   // Additive, like the head builder's: a code minted before the beard or the
   // body size imports on the body type's own beard default and the authored
   // size (normalizeAppearance), and an older build imports these around.
   pickField('headbeard', 'headBeard', wocHeadSlotIds('beard')),
   sizeField,
+  // Additive again: a code minted before races imports as a human.
+  pickField('race', 'race', WOC_RACES),
 ];
 
 const FIELD_BY_ID: ReadonlyMap<string, DesignField> = new Map(DESIGN_FIELDS.map((f) => [f.id, f]));
@@ -315,6 +318,7 @@ export const WOC_FACE_CODE_FIELDS: readonly string[] = [
   'headeyes',
   'headpiercing',
   'headshape',
+  'race',
 ];
 
 /** The face code's fields, resolved once: an id that is not a design code

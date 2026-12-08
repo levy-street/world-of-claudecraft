@@ -49,6 +49,13 @@ export function meadowClusterHeight(s: number, lush: number, hJit: number): numb
   return s * (1.2 + lush * 0.4) * (0.85 + hJit * 0.3);
 }
 
+/** How rich a meadow the graphics level buys (GFX.meadowDetail): 2 is the full
+ *  meadow, 1 the lighter one the High level runs. It picks the tuft shapes
+ *  (blade_grass.ts CARPET_TUFTS, BAND_TUFTS) and the band's radius
+ *  (meadowBandRadius below). The type lives here, in the one meadow file with
+ *  no imports, so gfx.ts and the grass layers can both name it without a cycle. */
+export type MeadowDetail = 1 | 2;
+
 /** Camera-near collapse window (yards from the eye to a cluster's root):
  *  full collapse inside NEAR, full size past FAR. Shared by the carpet and the
  *  band so a low camera sees the same clearing whichever layer is nearest. */
@@ -63,6 +70,22 @@ export const MEADOW_CAMERA_CLEAR_FAR = 4.0;
  *  window is roughly 90 to 150; the band fades by scale collapse from
  *  MEADOW_BAND_FADE_START of this radius outward. */
 export const MEADOW_BAND_RADIUS = 120;
+
+/** The band's outer radius on the lighter meadow (detail 1), in yards. Still
+ *  inside the 90 to 150 acceptance window above. */
+export const MEADOW_BAND_RADIUS_LIGHT = 96;
+
+/** Outer radius of the band for a graphics level's meadow detail: the full 120
+ *  yards at detail 2, 96 at detail 1. The band is the largest single share of a
+ *  frame's triangles (about 420 thousand of 2.7 million at heavy stops on
+ *  High), and its area, so its tuft count, goes with the square of the radius:
+ *  96 yards carries 64 percent of the tufts 120 does. The outer half of the
+ *  band is already the scale-collapse fade (MEADOW_BAND_FADE_START), and at the
+ *  full radius a blade 96 yards out has by default collapsed to about a third
+ *  of its size, so the ring given up is the faintest part of the band. */
+export function meadowBandRadius(detail: MeadowDetail): number {
+  return detail === 2 ? MEADOW_BAND_RADIUS : MEADOW_BAND_RADIUS_LIGHT;
+}
 
 /** Yards between band cluster cells. ONE constant density across the whole
  *  band (density falloff with distance is explicitly rejected); this is the

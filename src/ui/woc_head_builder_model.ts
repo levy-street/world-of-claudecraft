@@ -35,12 +35,19 @@ import {
   WOC_HEAD_SLOTS,
   WOC_HEAD_TYPES,
   WOC_PIERCING_IDS,
+  type WocHeadHsl,
   type WocHeadLook,
   type WocHeadMorph,
   type WocHeadSlot,
   type WocHeadType,
-  wocHeadTypeForGender,
 } from '../render/characters/woc_head_catalog';
+import {
+  WOC_RACE_DEFS,
+  WOC_RACES,
+  type WocRace,
+  wocRaceHeadType,
+  wocRaceOf,
+} from '../render/characters/woc_race_core';
 import { formatNumber, type TranslationKey } from './i18n';
 import { rovingTarget } from './roving_index';
 
@@ -53,6 +60,8 @@ export interface WocFaceAppearance {
   gender: 'male' | 'female';
   /** Uniform body size, WOC_BODY_SCALE_RANGE (1 = as authored). */
   bodyScale: number;
+  /** The race the body is drawn as (woc_race_core.ts). */
+  race: WocRace;
   skinHue: number;
   skinSat: number;
   skinLight: number;
@@ -101,6 +110,32 @@ export const WOC_BUILDER_CATEGORIES: readonly WocBuilderCategory[] = [
   'browColor',
   'piercings',
 ];
+
+/** What a race's own sculpted face offers: every category a human face does (its nose,
+ *  mouth, ears, eyes and brows are the human head's variants as shapes of its own sculpt,
+ *  with the same sliders: woc_head_catalog.ts WocHeadTypeDef.face) but the brow colour: a
+ *  race face's brows are painted on its sculpt, so they keep the paint's colour. */
+export const WOC_FACE_RACE_CATEGORIES: readonly WocBuilderCategory[] = [
+  'bodyType',
+  'skinTone',
+  'face',
+  'eyesBrows',
+  'eyeColor',
+  'hairstyle',
+  'facialHair',
+  'hairColor',
+  'piercings',
+];
+
+/** The menu a look shows, in order: every category for a human, a race face's own few for
+ *  any other race. */
+export function builderCategoriesFor(
+  a: Pick<WocFaceAppearance, 'race' | 'gender'>,
+): readonly WocBuilderCategory[] {
+  return WOC_HEAD_TYPES[wocRaceHeadType(a.race, a.gender)].face
+    ? WOC_FACE_RACE_CATEGORIES
+    : WOC_BUILDER_CATEGORIES;
+}
 
 /** What the panel beside the menu shows: a menu category, or the Share page.
  *  Share is not a menu tab: the footer's Share button opens it, the one way in
@@ -164,6 +199,37 @@ export const WOC_SKIN_TONES: readonly WocSwatch[] = [
   sw('skin', 'mahogany', 14, 0.38, 0.22),
   sw('skin', 'ebony', 20, 0.33, 0.16),
 ];
+
+/** The greenskin tones an orc or a goblin opens on: mossy and olive greens light
+ *  to deep, then the greys and the earth tones the same folk come in. Custom
+ *  still reaches everything, human tones included. */
+export const WOC_GREENSKIN_TONES: readonly WocSwatch[] = [
+  sw('skin', 'lichen', 86, 0.3, 0.62),
+  sw('skin', 'sage', 100, 0.26, 0.55),
+  // the goblin's own default: a fresher green than the one it was painted in
+  sw('skin', 'fern', 104, 0.36, 0.48),
+  sw('skin', 'jade', 138, 0.3, 0.42),
+  sw('skin', 'khaki', 66, 0.34, 0.42),
+  // the yellow green the goblin's body and head were painted in
+  sw('skin', 'swamp', 56, 0.6, 0.34),
+  // the orc's own default: a deep cool green
+  sw('skin', 'pine', 126, 0.32, 0.32),
+  sw('skin', 'marsh', 78, 0.36, 0.32),
+  sw('skin', 'spruce', 156, 0.24, 0.3),
+  // the deep olive the orc's body and head were painted in
+  sw('skin', 'moss', 49, 0.54, 0.27),
+  sw('skin', 'ash', 110, 0.07, 0.5),
+  sw('skin', 'slate', 190, 0.1, 0.38),
+  sw('skin', 'clay', 16, 0.4, 0.42),
+  sw('skin', 'rust', 8, 0.48, 0.34),
+  sw('skin', 'peat', 34, 0.3, 0.26),
+  sw('skin', 'char', 120, 0.14, 0.2),
+];
+
+/** The skin tones the creator offers a race. */
+export function skinTonesFor(race: WocRace): readonly WocSwatch[] {
+  return WOC_RACE_DEFS[race].skin === 'greenskin' ? WOC_GREENSKIN_TONES : WOC_SKIN_TONES;
+}
 
 export const WOC_EYE_COLORS: readonly WocSwatch[] = [
   // the default eye colour
@@ -231,6 +297,52 @@ export function browsMatchHair(a: WocFaceAppearance): boolean {
   return sameColor(a.browHue, a.browSat, a.browLight, a.hairHue, a.hairSat, a.hairLight);
 }
 
+/** The colours and face sliders a fresh character of one race and body type opens on. */
+export interface WocFaceOpening {
+  readonly hair: WocHeadHsl;
+  readonly eye: WocHeadHsl;
+  readonly shape: Readonly<WocHeadShape>;
+}
+
+/** The opening colours and face sliders of a race's head for a body type: a race head's own
+ *  (a gnome's copper hair and big eyes), a human head's the default appearance's. */
+export function faceOpeningOf(race: WocRace, gender: 'male' | 'female'): WocFaceOpening {
+  const d = DEFAULT_APPEARANCE;
+  const opens = WOC_HEAD_TYPES[wocRaceHeadType(race, gender)].opens;
+  const shape = {} as WocHeadShape;
+  for (const k of WOC_HEAD_MORPH_KEYS) shape[k] = opens?.shape[k] ?? WOC_HEAD_MORPH_RANGE[k].def;
+  return {
+    hair: opens?.hair ?? [d.hairHue, d.hairSat, d.hairLight],
+    eye: opens?.eye ?? [d.eyeHue, d.eyeSat, d.eyeLight],
+    shape,
+  };
+}
+
+/** The colours and face sliders still on one opening look were never chosen: they move to
+ *  another's. A chosen one stays (the brows follow while they still wear the opening hair). */
+function followOpening(
+  a: WocFaceAppearance,
+  was: WocFaceOpening,
+  now: WocFaceOpening,
+): Partial<WocFaceAppearance> {
+  const out: Partial<WocFaceAppearance> = {};
+  if (sameColor(a.hairHue, a.hairSat, a.hairLight, ...was.hair)) {
+    [out.hairHue, out.hairSat, out.hairLight] = now.hair;
+  }
+  if (sameColor(a.browHue, a.browSat, a.browLight, ...was.hair)) {
+    [out.browHue, out.browSat, out.browLight] = now.hair;
+  }
+  if (sameColor(a.eyeHue, a.eyeSat, a.eyeLight, ...was.eye)) {
+    [out.eyeHue, out.eyeSat, out.eyeLight] = now.eye;
+  }
+  const shape = { ...a.headShape };
+  for (const k of WOC_HEAD_MORPH_KEYS) {
+    if (Math.abs(a.headShape[k] - was.shape[k]) < 1e-6) shape[k] = now.shape[k];
+  }
+  out.headShape = shape;
+  return out;
+}
+
 /** What a colour section edits. */
 export type WocColorTarget = 'skin' | 'eye' | 'hair' | 'brow';
 
@@ -267,19 +379,23 @@ type AnyLook = Partial<WocFaceAppearance> & { gender?: string };
 const num = (v: unknown, fallback: number, lo: number, hi: number): number =>
   typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
 
-/** The head type an appearance's body pick wears. */
-export function headTypeOf(a: { gender?: string }): WocHeadType {
-  return wocHeadTypeForGender(a.gender);
+/** The head type an appearance draws: its race's head for its body pick (the human's Type A
+ *  or Type B with no race), so the creator prefetches the face it opens on and a race
+ *  switch, which puts another body on the stage, reads as browsing like a body pick. */
+export function headTypeOf(a: { gender?: string; race?: unknown }): WocHeadType {
+  return wocRaceHeadType(wocRaceOf(a), a.gender);
 }
 
 /** The builder's full view of an appearance: every field present, head ids
- *  valid for the body's head type, shape values and body size clamped to
- *  their ranges, a missing brow colour following the hair. Never throws on
- *  junk. */
+ *  valid for the head it draws (its race's for its body type; a missing pick that
+ *  head's own default), shape values and body size clamped to their ranges (a missing
+ *  slider resting where that head opens), a missing brow colour following the hair.
+ *  Never throws on junk. */
 export function readFace(a: AnyLook | null | undefined): WocFaceAppearance {
   const d = DEFAULT_APPEARANCE;
   const gender = a?.gender === 'female' ? 'female' : 'male';
-  const type = wocHeadTypeForGender(gender);
+  const race = wocRaceOf(a);
+  const type = wocRaceHeadType(race, gender);
   const look = resolveWocHeadLook(type, {
     hair: a?.headHair,
     beard: a?.headBeard,
@@ -293,15 +409,17 @@ export function readFace(a: AnyLook | null | undefined): WocFaceAppearance {
   const hairHue = num(a?.hairHue, d.hairHue, 0, 360);
   const hairSat = num(a?.hairSat, d.hairSat, 0, 1);
   const hairLight = num(a?.hairLight, d.hairLight, 0, 1);
+  const rest = faceOpeningOf(race, gender).shape;
   const shape = {} as WocHeadShape;
   for (const k of WOC_HEAD_MORPH_KEYS) {
     const r = WOC_HEAD_MORPH_RANGE[k];
-    shape[k] = num(a?.headShape?.[k], r.def, r.min, r.max);
+    shape[k] = num(a?.headShape?.[k], rest[k], r.min, r.max);
   }
   return {
     gender,
     // the normalizer's own clamp, so the builder and the stored look agree
     bodyScale: clampWocBodyScale(a?.bodyScale),
+    race,
     skinHue: num(a?.skinHue, d.skinHue, 0, 360),
     skinSat: num(a?.skinSat, d.skinSat, 0, 1),
     skinLight: num(a?.skinLight, d.skinLight, 0, 1),
@@ -386,9 +504,9 @@ export type WocSliderTarget = WocHeadMorph | 'bodyScale';
  *  authored size (the body: -5 .. 0 .. +5, 0 = normal height). */
 export type WocSliderReadout = 'signed' | 'percent' | 'offset';
 
-/** What an options section writes: a head slot, the body pick, or the
+/** What an options section writes: a head slot, the race, the body pick, or the
  *  piercing preset. */
-export type WocOptionTarget = WocHeadSlot | 'bodyType' | 'piercing';
+export type WocOptionTarget = WocHeadSlot | 'race' | 'bodyType' | 'piercing';
 
 /** One block inside a category's panel. */
 export type WocBuilderSection =
@@ -511,7 +629,8 @@ function morphSlider(a: WocFaceAppearance, k: WocHeadMorph): WocSliderSection {
     min: r.min,
     max: r.max,
     step: SLIDER_STEP,
-    def: morphShown(k, r.def),
+    // a reset goes back where the head opens: a race face's own jaw, a human's authored chin
+    def: morphShown(k, faceOpeningOf(a.race, a.gender).shape[k]),
     readout: r.min < 0 ? 'signed' : 'percent',
   };
 }
@@ -558,8 +677,18 @@ export function categorySections(page: WocBuilderPage, a: WocFaceAppearance): Wo
       return [
         {
           kind: 'options',
+          target: 'race',
+          labelKey: 'auth.wocBuilder.section.race',
+          options: WOC_RACES.map((race) => ({
+            id: race,
+            labelKey: WOC_RACE_DEFS[race].labelKey,
+            selected: a.race === race,
+          })),
+        },
+        {
+          kind: 'options',
           target: 'bodyType',
-          labelKey: null,
+          labelKey: 'auth.wocBuilder.cat.bodyType',
           options: (['a', 'b'] as const).map((type) => {
             const def = WOC_HEAD_TYPES[type];
             return {
@@ -573,7 +702,7 @@ export function categorySections(page: WocBuilderPage, a: WocFaceAppearance): Wo
         bodyScaleSlider(a),
       ];
     case 'skinTone':
-      return [swatchSection('skin', WOC_SKIN_TONES, a)];
+      return [swatchSection('skin', skinTonesFor(a.race), a)];
     case 'face':
       return [
         slotSection(a, 'nose', true),
@@ -687,18 +816,59 @@ export function sliderFill(s: Pick<WocSliderSection, 'min' | 'max'>, value: numb
  *  pick carries over where the new head offers it; one it does not offer falls
  *  back to its default (a Type A hairstyle is not on the Type B head), and one
  *  still on the OLD type's default was never made, so it follows the body to
- *  the new type's default too. The body size carries over. */
+ *  the new type's default too. The body size and the race carry over. */
 export function setBodyType(a: WocFaceAppearance, gender: 'male' | 'female'): WocFaceAppearance {
   if (a.gender === gender) return a;
-  const from = WOC_HEAD_TYPES[headTypeOf(a)].defaults;
-  const to = WOC_HEAD_TYPES[wocHeadTypeForGender(gender)].defaults;
+  // the race's own head of each body: its own opening look
+  const from = WOC_HEAD_TYPES[wocRaceHeadType(a.race, a.gender)].defaults;
+  const to = WOC_HEAD_TYPES[wocRaceHeadType(a.race, gender)].defaults;
   const untouched: Partial<Pick<WocFaceAppearance, WocHeadIdField | 'headPiercing'>> = {};
   for (const slot of WOC_HEAD_SLOTS) {
     const field = SLOT_FIELD[slot];
     if (a[field] === from[slot]) untouched[field] = to[slot];
   }
   if (a.headPiercing === from.piercing) untouched.headPiercing = to.piercing;
-  return readFace({ ...a, gender, ...untouched, headBeard: to.beard });
+  // colours and face sliders still on the race's opening for the old body follow too
+  const opening = followOpening(a, faceOpeningOf(a.race, a.gender), faceOpeningOf(a.race, gender));
+  return readFace({ ...a, ...opening, gender, ...untouched, headBeard: to.beard });
+}
+
+/** Switch the race. Everything the player chose carries over (every race wears its
+ *  fit's human hairstyles and facial hair, so every hair pick draws on it; a race's own
+ *  face has its own nose, mouth, brows, ears and eyes); a pick or colour still on the
+ *  old race's opening look was never made and follows the race to the new race's own
+ *  (an orc's black hair). The skin follows the race while it is still untouched:
+ *  a tone still on the old race's own default moves to the new race's, and so does
+ *  one of the old palette's swatches when the two races draw from different
+ *  palettes (a custom tone is a choice, and stays). */
+export function setRace(a: WocFaceAppearance, race: WocRace): WocFaceAppearance {
+  if (a.race === race) return a;
+  const next: Partial<WocFaceAppearance> = { ...a, race };
+  const from = WOC_RACE_DEFS[a.race];
+  const to = WOC_RACE_DEFS[race];
+  const onPalette =
+    from.skin !== to.skin &&
+    matchSwatch(skinTonesFor(a.race), a.skinHue, a.skinSat, a.skinLight) !== null;
+  if (onPalette || sameColor(a.skinHue, a.skinSat, a.skinLight, ...from.defaultSkin)) {
+    const [hue, sat, light] = to.defaultSkin;
+    Object.assign(next, { skinHue: hue, skinSat: sat, skinLight: light });
+  }
+  // a face pick still on the old race's opening look was never made: it follows the race to
+  // the new race's own (an orc opens on its topknot and chin beard); a chosen one stays
+  const was = WOC_HEAD_TYPES[wocRaceHeadType(a.race, a.gender)].defaults;
+  const now = WOC_HEAD_TYPES[wocRaceHeadType(race, a.gender)].defaults;
+  for (const slot of WOC_HEAD_SLOTS) {
+    const field = SLOT_FIELD[slot];
+    if (a[field] === was[slot]) next[field] = now[slot];
+  }
+  if (a.headPiercing === was.piercing) next.headPiercing = now.piercing;
+  // and so do the colours and face sliders still on the old race's opening (a gnome's
+  // copper hair and big eyes, a goblin's sly tilt)
+  Object.assign(
+    next,
+    followOpening(a, faceOpeningOf(a.race, a.gender), faceOpeningOf(race, a.gender)),
+  );
+  return readFace(next);
 }
 
 /** Pick an option in an options section. */
@@ -708,6 +878,7 @@ export function pickOption(
   id: string,
 ): WocFaceAppearance {
   if (target === 'bodyType') return setBodyType(a, id === 'female' ? 'female' : 'male');
+  if (target === 'race') return setRace(a, wocRaceOf({ race: id }));
   if (target === 'piercing') return readFace({ ...a, headPiercing: id });
   return readFace({ ...a, [SLOT_FIELD[target]]: id });
 }
@@ -769,11 +940,36 @@ export function setSlider(
     : setShape(a, target, morphShown(target, value));
 }
 
-/** Reset to the default look, keeping the body: its type AND its size (both
- *  live in the Body Type category, a pick about the character's frame rather
- *  than its face). */
+/** Reset to the default look, keeping the body: its race, its type AND its size
+ *  (all three live in the Body Type category, a pick about the character's
+ *  frame rather than its face). The skin, the colours and the face sliders it resets to
+ *  are the race's own opening ones. */
 export function resetFace(a: WocFaceAppearance): WocFaceAppearance {
-  return readFace({ gender: a.gender, bodyScale: a.bodyScale });
+  const [skinHue, skinSat, skinLight] = WOC_RACE_DEFS[a.race].defaultSkin;
+  // the race's own opening look (a human's is the plain default)
+  const opens = WOC_HEAD_TYPES[wocRaceHeadType(a.race, a.gender)].defaults;
+  const picks: Partial<WocFaceAppearance> = { headPiercing: opens.piercing };
+  for (const slot of WOC_HEAD_SLOTS) picks[SLOT_FIELD[slot]] = opens[slot];
+  const { hair, eye, shape } = faceOpeningOf(a.race, a.gender);
+  return readFace({
+    gender: a.gender,
+    bodyScale: a.bodyScale,
+    race: a.race,
+    skinHue,
+    skinSat,
+    skinLight,
+    hairHue: hair[0],
+    hairSat: hair[1],
+    hairLight: hair[2],
+    browHue: hair[0],
+    browSat: hair[1],
+    browLight: hair[2],
+    eyeHue: eye[0],
+    eyeSat: eye[1],
+    eyeLight: eye[2],
+    headShape: { ...shape },
+    ...picks,
+  });
 }
 
 /** A random look for the same body (type and size kept, as Reset keeps them).
@@ -789,7 +985,7 @@ export function randomizeFace(a: WocFaceAppearance, rand: () => number): WocFace
   const of = <T>(xs: readonly T[]): T =>
     xs[Math.min(xs.length - 1, Math.floor(rand() * xs.length))];
   const def = WOC_HEAD_TYPES[headTypeOf(a)];
-  const skin = of(WOC_SKIN_TONES);
+  const skin = of(skinTonesFor(a.race));
   const eye = of(WOC_EYE_COLORS);
   const hair = of(WOC_HAIR_COLORS);
   const browPick = of(WOC_HAIR_COLORS);
@@ -800,17 +996,20 @@ export function randomizeFace(a: WocFaceAppearance, rand: () => number): WocFace
   const beardPick = of(def.slots.beard.filter((x) => x.id !== 'none'));
   const bearded = def.fit === 'male' && beardRoll >= 0.34;
   // off the rails like the KayKit face: up to 60% of the way to either end of
-  // each control's range, measured from its default, rounded to the hundredth
+  // each control's range, measured from where the head opens (a race face's own jaw, a
+  // human's authored chin), rounded to the hundredth
+  const rest = faceOpeningOf(a.race, a.gender).shape;
   const shape = {} as WocHeadShape;
   for (const k of WOC_HEAD_MORPH_KEYS) {
     const r = WOC_HEAD_MORPH_RANGE[k];
     const push = rand() * 1.2 - 0.6;
-    const v = push < 0 ? r.def + push * (r.def - r.min) : r.def + push * (r.max - r.def);
+    const v = push < 0 ? rest[k] + push * (rest[k] - r.min) : rest[k] + push * (r.max - rest[k]);
     shape[k] = Math.round(v * 100) / 100;
   }
   return readFace({
     gender: a.gender,
     bodyScale: a.bodyScale,
+    race: a.race,
     skinHue: skin.hue,
     skinSat: skin.sat,
     skinLight: skin.light,
@@ -851,8 +1050,11 @@ export function openCategory(_s: WocBuilderMenuState, page: WocBuilderPage): Woc
 
 /** Roving-focus movement through the menu (arrow keys, Home/End), through the
  *  shared roving helper every tablist and radio group in src/ui uses. */
-export function stepCategory(cat: WocBuilderCategory, key: string): WocBuilderCategory | null {
-  const list = WOC_BUILDER_CATEGORIES;
+export function stepCategory(
+  cat: WocBuilderCategory,
+  key: string,
+  list: readonly WocBuilderCategory[] = WOC_BUILDER_CATEGORIES,
+): WocBuilderCategory | null {
   const next = rovingTarget(key, list.indexOf(cat), list.length, 'both');
   return next === null ? null : list[next];
 }
