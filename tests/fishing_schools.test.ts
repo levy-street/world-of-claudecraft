@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEEDS } from '../src/sim/content/deeds';
 import { FISHING_SCHOOL_WATER } from '../src/sim/content/fishing_school_water';
 import {
   FISHING_SCHOOL_ZONES,
@@ -7,6 +8,8 @@ import {
   PRIZED_CATCH_ROD_TIER,
 } from '../src/sim/content/fishing_schools';
 import { FISHING_RARE_ID, FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
+import { RELIQUARY_ITEM_TO_PAGES, RELIQUARY_PAGES_BY_ID } from '../src/sim/content/reliquary';
+import { TROPHY_FISH } from '../src/sim/content/trophy_fish';
 import { ITEMS, zoneAt } from '../src/sim/data';
 import { PLAYER_SWIM_DEPTH } from '../src/sim/pathfind';
 import { feastOwnerKey } from '../src/sim/professions/feast';
@@ -453,5 +456,85 @@ describe('the share', () => {
     } as unknown as SimContext);
     expect(a.sim.fishedOutSchools).toBe(NO_FISHED_OUT_SCHOOLS);
     expect(a.sim.fishingSchoolState.fishedBy.size).toBe(0);
+  });
+});
+
+describe('trophy fish', () => {
+  it('holds nine, three to a water, from 1 in 500 to 1 in 15,000, worth 1 to 40 gold', () => {
+    expect(TROPHY_FISH.map((f) => f.oneIn).sort((a, b) => a - b)).toEqual([
+      500, 750, 1000, 1500, 2500, 4000, 6000, 10000, 15000,
+    ]);
+    for (const kit of Object.keys(KIT_FISH))
+      expect(TROPHY_FISH.filter((f) => f.kit === kit).length, kit).toBe(3);
+    const byOdds = [...TROPHY_FISH].sort((a, b) => a.oneIn - b.oneIn);
+    expect(byOdds.map((f) => ITEMS[f.itemId].sellValue / 10000)).toEqual([
+      1, 2, 3, 5, 8, 12, 18, 28, 40,
+    ]);
+    for (const f of TROPHY_FISH) expect(ITEMS[f.itemId].quality, f.itemId).not.toBe('poor');
+  });
+
+  it('rolls every fish at its own odds, in its own water only', () => {
+    for (const kit of ['eastbrook_vale', 'mirefen_marsh', 'thornpeak_heights'] as const) {
+      const state = new FishingSchoolState(1, 42);
+      const N = 3_000_000;
+      const seen: Record<string, number> = {};
+      for (let i = 0; i < N; i++) {
+        const id = state.rollTrophy(kit);
+        if (id) seen[id] = (seen[id] ?? 0) + 1;
+      }
+      const rows = TROPHY_FISH.filter((f) => f.kit === kit);
+      expect(Object.keys(seen).sort()).toEqual(rows.map((f) => f.itemId).sort());
+      for (const f of rows) {
+        const want = N / f.oneIn;
+        expect(Math.abs(seen[f.itemId] - want), f.itemId).toBeLessThan(4 * Math.sqrt(want));
+      }
+    }
+  }, 60_000);
+
+  it('lands in place of the fish: no share, full bags or not, relic and deed', () => {
+    const a = anglerAt('eastbrook_vale_lake_1');
+    a.sim.fishingSchoolState.rollTrophy = () => 'opal_mirror_trout';
+    while (a.sim.ctx.canAddItem('opal_mirror_trout', 1, a.meta.entityId))
+      a.sim.addItem('wolf_fang', 1);
+    const events = catchOnce(a, 0);
+    expect(results(events)[0]).toMatchObject({ itemId: 'opal_mirror_trout', quality: 'epic' });
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: 'log', text: 'A jewel-bright fish breaks the surface!' }),
+    );
+    expect(a.sim.countItem('opal_mirror_trout')).toBe(1);
+    expect(schoolShareFor(a.school, a.meta)).toEqual({ regular: 20, prized: 5 });
+    expect(RELIQUARY_ITEM_TO_PAGES.get('opal_mirror_trout')).toEqual(['professions_trophy_fish']);
+    a.sim.tick();
+    expect(a.meta.deedsEarned.has('col_opal_cast')).toBe(true);
+  });
+
+  it('is catalogued on one page outside completion, with three title deeds that pay no Renown', () => {
+    const page = RELIQUARY_PAGES_BY_ID.professions_trophy_fish;
+    expect(page.excludeFromCompletion).toBe('luck');
+    expect(page.relics.length).toBe(9);
+    const ids = ['col_opal_cast', 'col_violet_line', 'col_fifteen_thousand_casts'];
+    expect(ids.map((id) => DEEDS[id].renown)).toEqual([0, 0, 0]);
+    expect(ids.map((id) => DEEDS[id].reward)).toEqual(
+      ['the Opalcaster', 'the Gemfisher', 'the Fortune-Hooked'].map((text) => ({
+        kind: 'title',
+        text,
+      })),
+    );
+    const meta = DEEDS.feat_book_complete.trigger;
+    if (meta.kind !== 'meta') throw new Error('meta');
+    for (const id of ids) expect(meta.deedIds).not.toContain(id);
+  });
+
+  it('is never rolled for an empty hook, junk or the koi', () => {
+    for (const u of [0.895, 0.999]) {
+      const a = anglerAt('eastbrook_vale_lake_1');
+      let rolled = 0;
+      a.sim.fishingSchoolState.rollTrophy = () => {
+        rolled++;
+        return null;
+      };
+      catchOnce(a, u);
+      expect(rolled).toBe(0);
+    }
   });
 });

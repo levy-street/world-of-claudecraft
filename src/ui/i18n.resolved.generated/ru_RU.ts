@@ -7383,6 +7383,7 @@ export const ru_RU: EnTranslations = {
       "srankClearsLabel": "Прохождений ранга S: {count}",
       "retiredLabel": "Выведено",
       "personalLabel": "Личное",
+      "luckLabel": "Luck",
       "backToShelf": "Назад к полке",
       "gridAria": "Реликвии на странице {name}",
       "pageProgressAria": "Прогресс страницы: {owned} из {total} реликвий",
@@ -10687,6 +10688,8 @@ export const ru_RU: EnTranslations = {
       "retiredTag": "Выведено",
       "personalTag": "Личное",
       "retiredNote": "Эти реликвии больше нельзя добыть. Страница чтит ветеранов, которые их хранят, и не считается в завершении и ранге хранителя.",
+      "luckTag": "Luck",
+      "luckNote": "Этот улов зависит от удачи. Страница не учитывается в завершении и ранге хранителя.",
       "personalNote": "Каждый персонаж может держать только свою. Страница не считается в завершении и ранге хранителя.",
       "catalogHeading": "Каталог страниц",
       "catalogBody": "Каждая страница Реликвария и имена реликвий на ней. Только безопасные для спойлеров имена: свой прогресс, счётчики зачисток и силуэты смотрите в игровом Реликварии.",
@@ -20800,6 +20803,33 @@ export const ru_RU: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Сумка собирателя"
+      },
+      "topaz_river_perch": {
+        "name": "Топазовый речной окунь"
+      },
+      "opal_mirror_trout": {
+        "name": "Опаловая зеркальная форель"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Аметистовый глубокоусый сом"
+      },
+      "jade_marsh_pike": {
+        "name": "Нефритовая болотная щука"
+      },
+      "emerald_bog_eel": {
+        "name": "Изумрудный болотный угорь"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Рубиновый полужаберный осётр"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Сапфировая морозожаберная форель"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Гранатовый сланцеплавниковый карп"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Алмазный тихоозёрный лосось"
       },
       "artisans_eye": {
         "name": "Глаз ремесленника"

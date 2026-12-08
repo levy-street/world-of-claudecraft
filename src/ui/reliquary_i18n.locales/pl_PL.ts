@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Galeria Awangardy',
     desc: 'Zestawy specjalizacji i bronie Wojny z 2. sezonu, kupowane za honor.',
   },
+  professions_trophy_fish: {
+    name: 'Klejnoty wędkarza',
+    desc: 'Dziewięć klejnotowych ryb z ławic, od jednej na 500 do jednej na 15 000 złowionych.',
+  },
   horizons_vault_of_ages: {
     name: 'Skarbiec Wieków',
     desc: 'Wycofane skarby minionej epoki. Tych relikwii nie da się już zdobyć; skarbiec czci weteranów, którzy je zachowali.',

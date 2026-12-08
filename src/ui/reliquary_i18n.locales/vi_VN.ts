@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Phòng Trưng Bày Tiên Phong',
     desc: 'Các bộ trang bị chuyên môn và vũ khí Chiến Tranh mùa 2, mua bằng danh dự.',
   },
+  professions_trophy_fish: {
+    name: 'Châu báu của người câu cá',
+    desc: 'Chín loài cá ngọc trong các đàn cá, từ một trên 500 đến một trên 15.000 lần câu.',
+  },
   horizons_vault_of_ages: {
     name: 'Kho Báu Ngàn Năm',
     desc: 'Những báu vật đã ngừng lưu hành của một thời đã qua. Các kỳ trân này không còn giành được nữa; kho báu tôn vinh các kỳ cựu còn giữ chúng.',

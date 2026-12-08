@@ -7383,6 +7383,7 @@ export const en: EnTranslations = {
       "srankClearsLabel": "{count} S-rank clears",
       "retiredLabel": "Retired",
       "personalLabel": "Personal",
+      "luckLabel": "Luck",
       "backToShelf": "Back to shelf",
       "gridAria": "Relics on {name}",
       "pageProgressAria": "Page progress: {owned} of {total} relics filled",
@@ -10687,6 +10688,8 @@ export const en: EnTranslations = {
       "retiredTag": "Retired",
       "personalTag": "Personal",
       "retiredNote": "These relics can no longer be won. The page honors the veterans who keep them and does not count toward completion or Curator rank.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Each character can only ever hold their own. The page does not count toward completion or Curator rank.",
       "catalogHeading": "Catalog of pages",
       "catalogBody": "Every authored Reliquary page and the relic names it holds. This list is spoiler-safe names only: open The Reliquary in game to see your own progress, clear counts, and silhouettes.",
@@ -20800,6 +20803,33 @@ export const en: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Gatherer's Cache"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Artisan's Eye"

@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Galerie Předvoje',
     desc: 'Sady specializací a zbraně Války z 2. sezóny, koupené za čest.',
   },
+  professions_trophy_fish: {
+    name: 'Rybářovy klenoty',
+    desc: 'Devět drahokamových ryb z hejn, od jednoho úlovku z 500 po jeden z 15 000.',
+  },
   horizons_vault_of_ages: {
     name: 'Klenotnice věků',
     desc: 'Vyřazené poklady dávné doby. Tyto relikvie už nelze získat; klenotnice ctí veterány, kteří si je uchovali.',

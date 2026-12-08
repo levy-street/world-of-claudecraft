@@ -33,6 +33,7 @@ import {
   RIFT_RARE_ITEM_IDS,
 } from './rift/items';
 import { VAULT_MATERIAL_POOL } from './treasure_maps';
+import { TROPHY_FISH_IDS } from './trophy_fish';
 
 /** Top-level shelf ids (Overview is virtual UI, not a catalog shelf row). */
 export type ReliquaryShelfId = 'conquerors' | 'professions' | 'horizons';
@@ -179,13 +180,14 @@ export interface ReliquaryPageDef {
    *  - 'personal': per-character class-personal grants no one can complete.
    *    The Riftbound bands are minted one per character, bound and personal, so
    *    a single character can never hold more than one of the three.
+   *  - 'luck': catches so rare that nobody can be expected to finish the page.
    *  Either way completion math must not count the page: both sides of every
    *  completion pair skip it together (owned AND total, the account-skin
    *  precedent: weapon skins already sit outside the character pair the same
    *  way), and the page-local pair still renders the page's own owned/total.
    *  Absence is the live-content default; every runtime check is truthiness on
    *  the flag, so the reason narrows presentation only. */
-  excludeFromCompletion?: 'retired' | 'personal';
+  excludeFromCompletion?: 'retired' | 'personal' | 'luck';
   /** Source every un-hinted relic on this page inherits. Authored only where
    *  EVERY relic on the page really shares ONE source, which is why it stays a
    *  single hint rather than a list: a page whose relics need several routes
@@ -2267,6 +2269,16 @@ export const RELIQUARY_PAGES: readonly ReliquaryPageDef[] = freezePageTable([
     // needs a character of every class.
     excludeFromCompletion: 'personal',
     relics: items(...VANGUARD_GALLERY_ITEM_IDS.map((id) => [id, VANGUARD_SOURCE_HINTS] as const)),
+  },
+  {
+    id: 'professions_trophy_fish',
+    shelf: 'professions',
+    name: "The Angler's Jewels",
+    desc: 'Nine jeweled fish of the shoals and schools, from one catch in 500 to one in 15,000.',
+    clearSource: { kind: 'none' },
+    excludeFromCompletion: 'luck',
+    sourceDefault: fromProfession('fishing'),
+    relics: items(...TROPHY_FISH_IDS),
   },
 ]);
 

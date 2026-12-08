@@ -7383,6 +7383,7 @@ export const nl_NL: EnTranslations = {
       "srankClearsLabel": "{count} voltooiingen met rang S",
       "retiredLabel": "Vervallen",
       "personalLabel": "Persoonlijk",
+      "luckLabel": "Luck",
       "backToShelf": "Terug naar de plank",
       "gridAria": "Relieken op {name}",
       "pageProgressAria": "Voortgang van de bladzijde: {owned} van {total} relieken gevuld",
@@ -10687,6 +10688,8 @@ export const nl_NL: EnTranslations = {
       "retiredTag": "Vervallen",
       "personalTag": "Persoonlijk",
       "retiredNote": "Deze relieken zijn niet langer te winnen. De bladzijde eert de veteranen die ze bewaren en telt niet mee voor de voltooiing of de Curator-rang.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Elk personage kan alleen het zijne bezitten. De bladzijde telt niet mee voor de voltooiing of de Curator-rang.",
       "catalogHeading": "Catalogus van bladzijden",
       "catalogBody": "Elke geschreven Reliquarium-bladzijde en de namen van de relieken die erop staan. Deze lijst geeft uitsluitend namen zonder spoilers: open Het Reliquarium in het spel om je eigen voortgang, je voltooiingen en de silhouetten te zien.",
@@ -20800,6 +20803,33 @@ export const nl_NL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Buidel van de Verzamelaar"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Oog van de Ambachtsman"

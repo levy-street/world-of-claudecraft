@@ -236,6 +236,51 @@ if (want('cast')) {
   await shot('cast-log');
   console.log('shares', await run('return JSON.stringify(window.__game.sim.fishedOutSchools)'));
 }
+if (want('trophy')) {
+  await go('eastbrook_vale_lake_1', 'raw_mirror_trout');
+  await run(`
+    const sim = window.__game.sim, p = sim.player, rod = 'silverstream_fishing_rod';
+    sim.addItem(rod, 1);
+    sim.fishingSchoolState.rollTrophy = () => 'diamond_stillmere_salmon';
+    for (let i = 0; i < 400 && sim.countItem('diamond_stillmere_salmon') === 0; i++) {
+      if (!p.castingAbility || p.fishReelDeadlineTick > 0) sim.useItem(rod);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    await new Promise((r) => setTimeout(r, 1200));
+  `);
+  await shot('trophy-catch');
+  console.log(
+    'trophy',
+    await run(`
+    const sim = window.__game.sim, m = sim.players.get(sim.playerId);
+    return JSON.stringify([sim.countItem('diamond_stillmere_salmon'), m.deedsEarned.has('col_fifteen_thousand_casts'), m.renown]);
+  `),
+  );
+  await run(`
+    const g = window.__game;
+    for (const id of ['topaz_river_perch', 'opal_mirror_trout', 'amethyst_deepbarb_catfish', 'jade_marsh_pike', 'emerald_bog_eel', 'ruby_hollowgill_sturgeon', 'sapphire_frostgill_trout', 'garnet_slatefin_carp']) g.sim.addItem(id, 1);
+    const open = g.hud.toggleReliquary ?? g.hud.openReliquary;
+    open?.call(g.hud);
+  `);
+  await sleep(2500);
+  for (const label of ['Professions', "The Angler's Jewels"]) {
+    const ok = await page.evaluate((text) => {
+      const els = [
+        ...document.querySelectorAll(
+          'button, [role=button], [role=tab], [data-page], [data-page-id]',
+        ),
+      ].filter(
+        (e) => e.offsetParent && e.textContent.includes(text) && e.closest('[id*=reliquary]'),
+      );
+      els.sort((a, b) => a.textContent.length - b.textContent.length);
+      els[0]?.click();
+      return els.length;
+    }, label);
+    console.log('click', label, ok);
+    await sleep(1500);
+  }
+  await shot('trophy-reliquary');
+}
 if (want('map')) {
   await go('eastbrook_vale_lake_1', 'raw_mirror_trout');
   const mm = await run(`

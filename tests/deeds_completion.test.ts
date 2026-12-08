@@ -120,6 +120,7 @@ describe('the real catalog', () => {
       // Reliquary Curator rank bridges (col_reliquary_rank_*) are also zero
       // Renown: catalog prestige never scores the board.
       'col_ancient_heartwood',
+      'col_fifteen_thousand_casts',
       'col_first_epic',
       'col_first_legendary',
       'col_first_rare',
@@ -128,6 +129,7 @@ describe('the real catalog', () => {
       // rare find joins its gather_event siblings per the same rule 2.
       'col_golden_harvest',
       'col_moonlit_bloom',
+      'col_opal_cast',
       'col_perfect_specimen',
       'col_pristine_vein',
       // Phase 18 completion ladder: all five zero Renown for the same rule 2
@@ -156,6 +158,7 @@ describe('the real catalog', () => {
       'col_set_wyrmshadow',
       'col_seven_regalia',
       'col_true_colors',
+      'col_violet_line',
       'hid_bountiful_coffer',
       'hid_forgebreaker',
       'hid_roll_hundred',

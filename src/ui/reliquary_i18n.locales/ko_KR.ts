@@ -181,6 +181,10 @@ export const table: ReliquaryLocaleTable = {
   },
   // Vault of Ages (Phase 21): composed from the shipped vault noun (the
   // col_reliquary_complete title reads 보물고의 큐레이터).
+  professions_trophy_fish: {
+    name: '낚시꾼의 보석',
+    desc: '물고기 떼에 숨은 아홉 가지 보석 물고기. 500마리 중 하나부터 15,000마리 중 하나까지.',
+  },
   horizons_vault_of_ages: {
     name: '옛 시대의 보물고',
     desc: '지나간 시대의 단종된 보물. 이 성물들은 더 이상 얻을 수 없으며, 이 보고는 그것을 간직한 고참들을 기립니다.',

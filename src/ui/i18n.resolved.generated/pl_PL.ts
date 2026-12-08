@@ -7383,6 +7383,7 @@ export const pl_PL: EnTranslations = {
       "srankClearsLabel": "{count} przejść rangi S",
       "retiredLabel": "Wycofana",
       "personalLabel": "Osobista",
+      "luckLabel": "Luck",
       "backToShelf": "Powrót na półkę",
       "gridAria": "Relikwie na karcie {name}",
       "pageProgressAria": "Postęp karty: wypełniono {owned} z {total} relikwii",
@@ -10687,6 +10688,8 @@ export const pl_PL: EnTranslations = {
       "retiredTag": "Wycofana",
       "personalTag": "Osobista",
       "retiredNote": "Tych relikwii nie da się już zdobyć. Karta czci weteranów, którzy je zachowali, i nie liczy się do ukończenia ani do rangi Kustosza.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Każda postać może mieć tylko własną. Karta nie liczy się do ukończenia ani do rangi Kustosza.",
       "catalogHeading": "Katalog kart",
       "catalogBody": "Wszystkie spisane karty Relikwiarza i nazwy relikwii, które na nich stoją. Ta lista podaje wyłącznie nazwy bez spoilerów: otwórz Relikwiarz w grze, aby zobaczyć własne postępy, liczby przejść i sylwetki.",
@@ -20800,6 +20803,33 @@ export const pl_PL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Skrytka Zbieracza"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Oko Rzemieślnika"

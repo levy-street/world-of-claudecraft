@@ -7383,6 +7383,7 @@ export const sv_SE: EnTranslations = {
       "srankClearsLabel": "{count} klarningar med rang S",
       "retiredLabel": "Utgången",
       "personalLabel": "Personlig",
+      "luckLabel": "Luck",
       "backToShelf": "Tillbaka till hyllan",
       "gridAria": "Reliker på {name}",
       "pageProgressAria": "Sidans framsteg: {owned} av {total} reliker fyllda",
@@ -10687,6 +10688,8 @@ export const sv_SE: EnTranslations = {
       "retiredTag": "Utgången",
       "personalTag": "Personlig",
       "retiredNote": "Dessa reliker går inte längre att vinna. Sidan hedrar de veteraner som behållit dem och räknas varken mot fullbordandet eller mot Intendent-graden.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Varje rollperson kan bara äga sin egen. Sidan räknas varken mot fullbordandet eller mot Intendent-graden.",
       "catalogHeading": "Katalog över sidor",
       "catalogBody": "Varje skriven sida i Relikvariet och namnen på relikerna den rymmer. Listan innehåller bara namn utan spoilers: öppna Relikvariet i spelet för att se dina egna framsteg, dina klarningar och silhuetterna.",
@@ -20800,6 +20803,33 @@ export const sv_SE: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Samlarens gömma"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Hantverkarens öga"

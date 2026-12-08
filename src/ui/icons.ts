@@ -5781,6 +5781,16 @@ export const ITEM_IMAGE_IDS = new Set<string>([
   // tool-effect charms (the acquisition craft; original painted inventory art)
   'artisans_eye',
   'gatherers_cache',
+  // trophy fish
+  'topaz_river_perch',
+  'opal_mirror_trout',
+  'amethyst_deepbarb_catfish',
+  'jade_marsh_pike',
+  'emerald_bog_eel',
+  'ruby_hollowgill_sturgeon',
+  'sapphire_frostgill_trout',
+  'garnet_slatefin_carp',
+  'diamond_stillmere_salmon',
   // junk
   'bandit_bandana',
   'briny_idol',
@@ -5905,6 +5915,10 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
+  // The trophy fish deeds: collection crest until commissioned.
+  'col_opal_cast',
+  'col_violet_line',
+  'col_fifteen_thousand_casts',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {

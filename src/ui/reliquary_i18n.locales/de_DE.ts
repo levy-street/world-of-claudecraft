@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Vorhutgalerie',
     desc: 'Die Spezialisierungssets und Waffen der Kriegsführung, Saison 2, mit Ehre erworben.',
   },
+  professions_trophy_fish: {
+    name: 'Die Juwelen des Anglers',
+    desc: 'Neun Juwelenfische der Schwärme, von einem Fang unter 500 bis zu einem unter 15.000.',
+  },
   horizons_vault_of_ages: {
     name: 'Gewölbe der Zeitalter',
     desc: 'Ausgemusterte Schätze einer vergangenen Zeit. Diese Reliquien lassen sich nicht mehr erringen; das Gewölbe ehrt die Veteranen, die sie bewahren.',

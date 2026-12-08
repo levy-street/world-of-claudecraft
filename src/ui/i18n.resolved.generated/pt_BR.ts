@@ -7383,6 +7383,7 @@ export const pt_BR: EnTranslations = {
       "srankClearsLabel": "{count} conquistas de grau S",
       "retiredLabel": "Retirada",
       "personalLabel": "Pessoal",
+      "luckLabel": "Luck",
       "backToShelf": "Voltar à estante",
       "gridAria": "Relíquias de {name}",
       "pageProgressAria": "Progresso da página: {owned} de {total} relíquias preenchidas",
@@ -10687,6 +10688,8 @@ export const pt_BR: EnTranslations = {
       "retiredTag": "Retirada",
       "personalTag": "Pessoal",
       "retiredNote": "Estas relíquias não podem mais ser conquistadas. A página honra os veteranos que as guardam e não conta para a conclusão nem para o grau de Curador.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Cada personagem só pode ter a sua. A página não conta para a conclusão nem para o grau de Curador.",
       "catalogHeading": "Catálogo de páginas",
       "catalogBody": "Todas as páginas escritas do Relicário e os nomes das relíquias que elas guardam. Esta lista traz apenas nomes livres de spoiler: abra O Relicário no jogo para ver seu próprio progresso, suas conquistas e as silhuetas.",
@@ -20800,6 +20803,33 @@ export const pt_BR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Alforje do Coletor"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Olhar do Artesão"

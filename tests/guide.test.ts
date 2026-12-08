@@ -1066,13 +1066,15 @@ describe('Guide Reliquary spoiler-safe catalog', () => {
       ['professions_forgebreaker', 'personal'],
       // Class-locked Warfare Season 2 stock.
       ['conquerors_vanguard_gallery', 'personal'],
+      ['professions_trophy_fish', 'luck'],
     ]);
     // ...and the rendered catalog SHOWS the label: the tag beside the page
     // heading and the explanatory note, one pair per flagged page, resolved
     // through t() (never hardcoded English), with none on ordinary pages.
     const html = reliquaryCatalogSections(GUIDE_RELIQUARY);
-    expect(html.match(/guide-reliquary-flag/g)?.length).toBe(4);
-    expect(html.match(/guide-reliquary-note/g)?.length).toBe(4);
+    expect(html.match(/guide-reliquary-flag/g)?.length).toBe(5);
+    expect(html.match(/guide-reliquary-note/g)?.length).toBe(5);
+    expect(html).toContain(t('guide.reliquaryPage.luckNote'));
     expect(html).toContain(`(${t('guide.reliquaryPage.retiredTag')})`);
     expect(html).toContain(`(${t('guide.reliquaryPage.personalTag')})`);
     expect(html).toContain(t('guide.reliquaryPage.retiredNote'));

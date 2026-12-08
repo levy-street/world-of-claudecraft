@@ -10320,6 +10320,8 @@ export const hudChromeStrings = {
     // Phase 21: the same chip on the OTHER outside-completion reason, a
     // class-personal page no one character can fill (the Riftbound bands).
     personalLabel: 'Personal',
+    // A page of catches so rare nobody is expected to finish it.
+    luckLabel: 'Luck',
     backToShelf: 'Back to shelf',
     // Phase 5: page grid, live unlock toast, Illumination celebration.
     gridAria: 'Relics on {name}',

@@ -57,16 +57,19 @@ class FloodedSchools extends Map<number, FishingSchool> {
 }
 
 /** The whole world's declared water holds pools from here on, every one of them open
- *  to any rod and skill unless `prizedFor` names a harder fish for a zone. */
+ *  to any rod and skill unless `prizedFor` names a harder fish for a zone. The
+ *  trophy roll is off: a drive that counts catches must not lose one to luck. */
 export function floodWater(
   sim: Sim,
   prizedFor: (zoneId: string) => string | undefined = () => undefined,
 ): void {
   const state = sim.fishingSchoolState as unknown as {
     schools: Map<number, FishingSchool>;
+    rollTrophy: () => string | null;
     sweep: () => void;
   };
   state.schools = new FloodedSchools(sim, prizedFor);
+  state.rollTrophy = () => null;
   state.sweep = () => {};
 }
 

@@ -179,6 +179,10 @@ export const table: ReliquaryLocaleTable = {
   },
   // Vault of Ages (Phase 21): composed from the shipped vault noun (the
   // col_reliquary_complete title reads Хранитель Сокровищницы).
+  professions_trophy_fish: {
+    name: 'Сокровища рыболова',
+    desc: 'Девять самоцветных рыб из стай и косяков: от одной на 500 до одной на 15 000 пойманных.',
+  },
   horizons_vault_of_ages: {
     name: 'Сокровищница минувших эпох',
     desc: 'Выведенные сокровища ушедшей эпохи. Эти реликвии больше нельзя добыть; сокровищница чтит ветеранов, что их сохранили.',

@@ -1534,7 +1534,7 @@ export interface GuideReliquaryPage {
   shelf: 'conquerors' | 'professions' | 'horizons';
   name: string;
   /** Outside-completion reason (rule 7): present only on labeled pages. */
-  excludeFromCompletion?: 'retired' | 'personal';
+  excludeFromCompletion?: 'retired' | 'personal' | 'luck';
   relics: GuideReliquaryRelic[];
 }
 

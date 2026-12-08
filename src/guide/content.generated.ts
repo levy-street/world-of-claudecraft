@@ -122,7 +122,7 @@ export interface GuideReliquaryPage {
   shelf: 'conquerors' | 'professions' | 'horizons';
   name: string;
   /** Outside-completion reason (rule 7): present only on labeled pages. */
-  excludeFromCompletion?: 'retired' | 'personal';
+  excludeFromCompletion?: 'retired' | 'personal' | 'luck';
   relics: GuideReliquaryRelic[];
 }
 
@@ -6471,6 +6471,30 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "col_opal_cast",
+    "name": "The Opal Cast",
+    "category": "collection",
+    "renown": 0,
+    "feat": false,
+    "rewardTitle": "the Opalcaster"
+  },
+  {
+    "id": "col_violet_line",
+    "name": "Violet on the Line",
+    "category": "collection",
+    "renown": 0,
+    "feat": false,
+    "rewardTitle": "the Gemfisher"
+  },
+  {
+    "id": "col_fifteen_thousand_casts",
+    "name": "Fifteen Thousand Casts",
+    "category": "collection",
+    "renown": 0,
+    "feat": false,
+    "rewardTitle": "the Fortune-Hooked"
   }
 ];
 
@@ -9659,6 +9683,50 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "item",
         "name": "Vanguard's Pendant of Mending"
+      }
+    ]
+  },
+  {
+    "id": "professions_trophy_fish",
+    "shelf": "professions",
+    "name": "The Angler's Jewels",
+    "excludeFromCompletion": "luck",
+    "relics": [
+      {
+        "kind": "item",
+        "name": "Topaz-Scaled River Perch"
+      },
+      {
+        "kind": "item",
+        "name": "Opal-Finned Mirror Trout"
+      },
+      {
+        "kind": "item",
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      {
+        "kind": "item",
+        "name": "Jade-Striped Marsh Pike"
+      },
+      {
+        "kind": "item",
+        "name": "Emerald-Banded Bog Eel"
+      },
+      {
+        "kind": "item",
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      {
+        "kind": "item",
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      {
+        "kind": "item",
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      {
+        "kind": "item",
+        "name": "Diamond-Backed Stillmere Salmon"
       }
     ]
   }

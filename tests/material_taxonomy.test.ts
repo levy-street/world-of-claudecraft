@@ -224,6 +224,7 @@ const HONEST_MATERIALS = [
 // derives IN, or add it here as a deliberate non-material with the
 // maintainer's sign-off.
 const ALLOWED_UNCLASSIFIED_JUNK = [
+  'amethyst_deepbarb_catfish', // the nine trophy fish: collectors' catches, no recipe takes one
   'dawnhold_posy',
   // Masterwrought Phase 13 (2026-08-27): the promotion writ. Rare kind-junk
   // by decision (it is a consumed capstone, not gear, and rare protects it
@@ -231,6 +232,9 @@ const ALLOWED_UNCLASSIFIED_JUNK = [
   // consumes it directly through LEGENDARY_PROMOTION_COST), so it is a
   // deliberate non-material on the harvest_feast footing.
   'deed_of_making',
+  'diamond_stillmere_salmon',
+  'emerald_bog_eel',
+  'garnet_slatefin_carp',
   // Masterwrought phase 11l's second review round removed
   // emberwing_cinderscale and old_cragmaws_pelt: the two leather trophy
   // recipes (recipe_cragprowl_belt, recipe_wildgrove_cinch) are their
@@ -240,8 +244,10 @@ const ALLOWED_UNCLASSIFIED_JUNK = [
   'gleamstag_charm',
   'guardian_core',
   'harvest_feast',
+  'jade_marsh_pike',
   'last_keep_signet',
   'membership_token',
+  'opal_mirror_trout',
   // The World PvP Skull Bag is a carried sub-inventory, kind-junk by the bag
   // taxonomy, not a crafting material.
   'pvp_skull_bag',
@@ -251,6 +257,7 @@ const ALLOWED_UNCLASSIFIED_JUNK = [
   'reins_mech_bird',
   'reins_rallycart_rxt',
   'reins_rickshaw_mount',
+  'ruby_hollowgill_sturgeon',
   // masterwrought Phase 11k's three apex role feasts: kind 'junk' by the same
   // tonic precedent harvest_feast set, and nothing crafts FROM any of them, so
   // all three are deliberate non-materials on the harvest_feast footing above.
@@ -258,7 +265,9 @@ const ALLOWED_UNCLASSIFIED_JUNK = [
   // unplaceable), each of these IS reachable: professions/feast.ts takes the
   // item id it is placing since 11k, so a use really does set the table out.
   'sageleaf_feast',
+  'sapphire_frostgill_trout',
   'stonepot_feast',
+  'topaz_river_perch',
   'warspice_feast',
   // Phase 08 removed forgefold_plating, wyrmhide_cording, sunspun_bolt, and
   // wyrmfall_core: the apex armor rows are their consumers, so all four now

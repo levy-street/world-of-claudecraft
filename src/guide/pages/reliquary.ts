@@ -21,7 +21,7 @@ const SHELF_LABEL_KEYS: Record<(typeof SHELF_ORDER)[number], TranslationKey> = {
  *  flag's reason so the two kinds never wear each other's word (the in-game
  *  chip's exhaustive-record rule, mirrored here for the wiki reader). */
 const OUTSIDE_COMPLETION_KEYS: Record<
-  'retired' | 'personal',
+  'retired' | 'personal' | 'luck',
   { tag: TranslationKey; note: TranslationKey }
 > = {
   retired: {
@@ -31,6 +31,10 @@ const OUTSIDE_COMPLETION_KEYS: Record<
   personal: {
     tag: 'guide.reliquaryPage.personalTag',
     note: 'guide.reliquaryPage.personalNote',
+  },
+  luck: {
+    tag: 'guide.reliquaryPage.luckTag',
+    note: 'guide.reliquaryPage.luckNote',
   },
 };
 

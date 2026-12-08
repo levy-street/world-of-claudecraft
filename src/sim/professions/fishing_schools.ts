@@ -28,6 +28,7 @@ import {
   KIT_FISH,
   PRIZED_CATCH_ROD_TIER,
 } from '../content/fishing_schools';
+import { TROPHY_FISH } from '../content/trophy_fish';
 import { getActiveWorldContent } from '../data';
 import { usesOverworldSiteDressing } from '../map_presentation';
 import { Rng } from '../rng';
@@ -182,6 +183,18 @@ export class FishingSchoolState {
     const roll = ([lo, hi]: readonly [number, number]): number =>
       factor * (lo + Math.floor(this.rng.next() * (hi - lo + 1)));
     return { rich, regular: roll(SHOAL_REGULAR_FISH), prized: roll(SHOAL_PRIZED_FISH) };
+  }
+
+  /** The trophy fish this catch turned out to be, or null: one private draw, walked
+   *  over the water's rows, so every row keeps exactly its own one-in-N. */
+  rollTrophy(kit: FishingWaterKit): string | null {
+    let roll = this.rng.next();
+    for (const fish of TROPHY_FISH) {
+      if (fish.kit !== kit) continue;
+      roll -= 1 / fish.oneIn;
+      if (roll < 0) return fish.itemId;
+    }
+    return null;
   }
 
   private pickPrized(zoneId: string): string {

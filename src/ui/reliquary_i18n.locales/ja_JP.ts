@@ -181,6 +181,10 @@ export const table: ReliquaryLocaleTable = {
   },
   // Vault of Ages (Phase 21): composed from the shipped vault noun (the
   // col_reliquary_complete title reads 宝物庫のキュレーター).
+  professions_trophy_fish: {
+    name: '釣り人の宝石',
+    desc: '群れに潜む九種の宝石の魚。五百匹に一匹から、一万五千匹に一匹まで。',
+  },
   horizons_vault_of_ages: {
     name: '古き時代の宝物庫',
     desc: '過ぎ去った時代の絶版の宝。これらの聖遺物はもう手に入りません。この宝物庫は、今も持ち続けるベテランを称えます。',

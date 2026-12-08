@@ -843,7 +843,7 @@ describe('Masterwrought art completion evidence', () => {
     // + the sprite buddy's whistle render: 2,184.
     // Restored feral staff and eight Season 2 jewelry paintings add nine owners.
     // Halloween adds 27 item-art owners outside the sealed historical set.
-    expect(currentOwnerIds).toHaveLength(2191);
+    expect(currentOwnerIds).toHaveLength(2200);
     for (const id of datedIds) {
       expect(currentOwnerIds.includes(id), `${id} still has a current mapping owner`).toBe(true);
     }
@@ -1218,6 +1218,13 @@ describe('Masterwrought art completion evidence', () => {
       'gourdlight-eve-daily-icons-2026-10-18',
       'gourdlight-eve-toy-icons-2026-10-18',
     ];
+    // So do the nine trophy fish.
+    const fishingIds = new Set(
+      mapping.generatedBatches
+        .filter(({ batchId }) => batchId === 'fishing-trophy-fish-icons-2026-12-01')
+        .flatMap(({ itemIds }) => itemIds),
+    );
+    expect(fishingIds.size).toBe(9);
     const halloweenIds = new Set<string>();
     for (const batchId of halloweenBatchIds) {
       const batches = mapping.generatedBatches.filter((batch) => batch.batchId === batchId);
@@ -1290,7 +1297,8 @@ describe('Masterwrought art completion evidence', () => {
         !buddyIds.has(id) &&
         !backlogAdditiveIds.has(id) &&
         !lanternHallIds.has(id) &&
-        !halloweenIds.has(id),
+        !halloweenIds.has(id) &&
+        !fishingIds.has(id),
     );
     expect(completionOwnerIds).toHaveLength(1209);
     expect(sorted(completionOwnerIds)).toEqual(completionDatedIds);

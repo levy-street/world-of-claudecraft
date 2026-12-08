@@ -180,6 +180,10 @@ export const table: ReliquaryLocaleTable = {
   },
   // Vault of Ages (Phase 21): composed from the shipped vault noun (the
   // col_reliquary_complete title reads 寶庫策展人).
+  professions_trophy_fish: {
+    name: '垂釣者的珍寶',
+    desc: '魚群中的九種寶石魚，機率從五百分之一到一萬五千分之一。',
+  },
   horizons_vault_of_ages: {
     name: '歲月寶庫',
     desc: '屬於過往年代的絕版珍寶。這些聖物已無法再獲得；寶庫以此致敬仍保有它們的老玩家。',

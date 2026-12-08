@@ -7383,6 +7383,7 @@ export const zh_CN: EnTranslations = {
       "srankClearsLabel": "{count} 次S级通关",
       "retiredLabel": "绝版",
       "personalLabel": "专属",
+      "luckLabel": "Luck",
       "backToShelf": "返回书架",
       "gridAria": "{name} 的圣物",
       "pageProgressAria": "页面进度：已填入 {owned}/{total} 件圣物",
@@ -10687,6 +10688,8 @@ export const zh_CN: EnTranslations = {
       "retiredTag": "绝版",
       "personalTag": "专属",
       "retiredNote": "这些圣物已无法再获得。此页致敬仍持有它们的老兵，不计入达成或策展人等级。",
+      "luckTag": "Luck",
+      "luckNote": "这些渔获全凭运气。此页不计入完成度或馆长等级。",
       "personalNote": "每个角色只能持有自己的一件。此页不计入达成或策展人等级。",
       "catalogHeading": "页面目录",
       "catalogBody": "每一页已编写的圣物库页面及其圣物名称。此列表仅含防剧透名称：请在游戏中打开圣物库查看你的进度、通关次数与剪影。",
@@ -20800,6 +20803,33 @@ export const zh_CN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "采集者储囊"
+      },
+      "topaz_river_perch": {
+        "name": "黄玉鳞河鲈鱼"
+      },
+      "opal_mirror_trout": {
+        "name": "蛋白石鳍镜鳟鱼"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "紫晶背深棘鲶鱼"
+      },
+      "jade_marsh_pike": {
+        "name": "翡翠纹沼泽狗鱼"
+      },
+      "emerald_bog_eel": {
+        "name": "祖母绿环沼泽鳗鱼"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "红宝石冠空鳃鲟鱼"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "蓝宝石背霜鳃鳟鱼"
+      },
+      "garnet_slatefin_carp": {
+        "name": "石榴石鳞板鳍鲤鱼"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "钻石背静湖鲑鱼"
       },
       "artisans_eye": {
         "name": "匠人之眼"

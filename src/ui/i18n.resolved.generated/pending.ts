@@ -10,6 +10,17 @@
 
 export const pending: Record<string, readonly string[]> = {
   "es": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -26,9 +37,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "es_ES": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -45,9 +68,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "fr_FR": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -64,9 +99,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "fr_CA": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -83,10 +130,22 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "en_CA": [],
   "it_IT": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -103,9 +162,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "de_DE": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -122,13 +193,37 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
+  "zh_CN": [
+    "guide.reliquaryPage.luckTag",
+    "hudChrome.reliquary.luckLabel"
+  ],
+  "zh_TW": [
+    "guide.reliquaryPage.luckTag",
+    "hudChrome.reliquary.luckLabel"
+  ],
+  "ko_KR": [
+    "guide.reliquaryPage.luckTag",
+    "hudChrome.reliquary.luckLabel"
+  ],
+  "ja_JP": [
+    "guide.reliquaryPage.luckTag",
+    "hudChrome.reliquary.luckLabel"
+  ],
   "pt_BR": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -145,10 +240,25 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
-  "ru_RU": [],
+  "ru_RU": [
+    "guide.reliquaryPage.luckTag",
+    "hudChrome.reliquary.luckLabel"
+  ],
   "cs_CZ": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -165,9 +275,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "nl_NL": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -184,9 +306,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "pl_PL": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -203,9 +337,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "id_ID": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -222,9 +368,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "tr_TR": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -241,9 +399,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "sv_SE": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -260,9 +430,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "vi_VN": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -279,9 +461,21 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ],
   "da_DK": [
+    "entities.items.amethyst_deepbarb_catfish.name",
+    "entities.items.diamond_stillmere_salmon.name",
+    "entities.items.emerald_bog_eel.name",
+    "entities.items.garnet_slatefin_carp.name",
+    "entities.items.jade_marsh_pike.name",
+    "entities.items.opal_mirror_trout.name",
+    "entities.items.ruby_hollowgill_sturgeon.name",
+    "entities.items.sapphire_frostgill_trout.name",
+    "entities.items.topaz_river_perch.name",
+    "guide.reliquaryPage.luckNote",
+    "guide.reliquaryPage.luckTag",
     "hud.core.mapMarkerLabels.closedFishSchool",
     "hud.core.mapMarkerLabels.fishSchool",
     "hudChrome.gathering.fishSchool.empty",
@@ -298,6 +492,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.fishSchool.school",
     "hudChrome.gathering.fishSchool.shoal",
     "hudChrome.gathering.fishSchool.skill",
-    "hudChrome.gathering.wieldUnmet.fishing"
+    "hudChrome.gathering.wieldUnmet.fishing",
+    "hudChrome.reliquary.luckLabel"
   ]
 };

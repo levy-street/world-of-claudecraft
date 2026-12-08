@@ -7383,6 +7383,7 @@ export const it_IT: EnTranslations = {
       "srankClearsLabel": "{count} conquiste di rango S",
       "retiredLabel": "Ritirata",
       "personalLabel": "Personale",
+      "luckLabel": "Luck",
       "backToShelf": "Torna allo scaffale",
       "gridAria": "Reliquie di {name}",
       "pageProgressAria": "Progressi della pagina: {owned} reliquie riempite su {total}",
@@ -10687,6 +10688,8 @@ export const it_IT: EnTranslations = {
       "retiredTag": "Ritirata",
       "personalTag": "Personale",
       "retiredNote": "Queste reliquie non si possono più conquistare. La pagina rende onore ai veterani che le conservano e non conta ai fini del completamento né del grado di Curatore.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Ogni personaggio può possedere solo la propria. La pagina non conta ai fini del completamento né del grado di Curatore.",
       "catalogHeading": "Catalogo delle pagine",
       "catalogBody": "Tutte le pagine scritte del Reliquiario e i nomi delle reliquie che contengono. Questo elenco riporta solo nomi privi di spoiler: apri Il Reliquiario in gioco per vedere i tuoi progressi, le tue conquiste e le sagome.",
@@ -20800,6 +20803,33 @@ export const it_IT: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Riserva del Raccoglitore"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Occhio dell’Artigiano"

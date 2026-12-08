@@ -4121,10 +4121,48 @@ export const DEEDS: Record<string, DeedDef> = {
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
   },
+  // Three of the trophy fish (content/trophy_fish.ts). Luck pays zero Renown (rule 2),
+  // so each pays a title instead (rule 1). Kept off the Book-complete meta below, and
+  // off the Reliquary's titles page, so that nothing waits on a 1 in 15,000 catch.
+  col_opal_cast: {
+    id: 'col_opal_cast',
+    name: 'The Opal Cast',
+    desc: 'Catch an Opal-Finned Mirror Trout.',
+    category: 'collection',
+    renown: 0,
+    trigger: { kind: 'collectItems', itemIds: ['opal_mirror_trout'] },
+    reward: { kind: 'title', text: 'the Opalcaster' },
+  },
+  col_violet_line: {
+    id: 'col_violet_line',
+    name: 'Violet on the Line',
+    desc: 'Catch an Amethyst-Backed Deepbarb Catfish.',
+    category: 'collection',
+    renown: 0,
+    trigger: { kind: 'collectItems', itemIds: ['amethyst_deepbarb_catfish'] },
+    reward: { kind: 'title', text: 'the Gemfisher' },
+  },
+  col_fifteen_thousand_casts: {
+    id: 'col_fifteen_thousand_casts',
+    name: 'Fifteen Thousand Casts',
+    desc: 'Catch a Diamond-Backed Stillmere Salmon.',
+    category: 'collection',
+    renown: 0,
+    trigger: { kind: 'collectItems', itemIds: ['diamond_stillmere_salmon'] },
+    reward: { kind: 'title', text: 'the Fortune-Hooked' },
+  },
 };
 
+/** Deeds that hang on a trophy catch: never required by the Book-complete Feat. */
+export const TROPHY_FISH_DEEDS: readonly string[] = [
+  'col_opal_cast',
+  'col_violet_line',
+  'col_fifteen_thousand_casts',
+];
+
 for (const def of Object.values(DEEDS)) {
-  if (!def.feat && !def.hidden) BOOK_COMPLETE_REQUIREMENTS.push(def.id);
+  if (!def.feat && !def.hidden && !TROPHY_FISH_DEEDS.includes(def.id))
+    BOOK_COMPLETE_REQUIREMENTS.push(def.id);
 }
 
 // Append-only (see the header contract); derived from the table so the two

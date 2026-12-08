@@ -7383,6 +7383,7 @@ export const ja_JP: EnTranslations = {
       "srankClearsLabel": "Sランク・クリア {count} 回",
       "retiredLabel": "絶版",
       "personalLabel": "専用",
+      "luckLabel": "Luck",
       "backToShelf": "棚に戻る",
       "gridAria": "{name} の聖遺物",
       "pageProgressAria": "ページ進捗：聖遺物 {owned}/{total} 埋め済み",
@@ -10687,6 +10688,8 @@ export const ja_JP: EnTranslations = {
       "retiredTag": "絶版",
       "personalTag": "専用",
       "retiredNote": "これらの聖遺物はもう入手できません。このページは持ち続ける古参を称えるもので、達成やキュレーターランクには数えません。",
+      "luckTag": "Luck",
+      "luckNote": "これらの獲物は運次第です。このページは達成率やキュレーターランクに含まれません。",
       "personalNote": "各キャラクターは自分のものしか持てません。このページは達成やキュレーターランクには数えません。",
       "catalogHeading": "ページ一覧",
       "catalogBody": "著された聖遺物庫の全ページと、そこに載る聖遺物の名前。防ネタバレの名前だけです。自分の進捗、クリア数、シルエットはゲーム内の聖遺物庫で確認してください。",
@@ -20800,6 +20803,33 @@ export const ja_JP: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者の貯蔵袋"
+      },
+      "topaz_river_perch": {
+        "name": "黄玉鱗の川スズキ"
+      },
+      "opal_mirror_trout": {
+        "name": "蛋白石鰭の鏡マス"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "紫水晶背の深棘ナマズ"
+      },
+      "jade_marsh_pike": {
+        "name": "翡翠縞の沼カワカマス"
+      },
+      "emerald_bog_eel": {
+        "name": "翠玉帯の沼ウナギ"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "紅玉冠の空エラチョウザメ"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "青玉背の霜エラマス"
+      },
+      "garnet_slatefin_carp": {
+        "name": "柘榴石鱗の石鰭コイ"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "金剛石背の静湖サケ"
       },
       "artisans_eye": {
         "name": "職人の眼"

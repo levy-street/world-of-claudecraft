@@ -7383,6 +7383,7 @@ export const tr_TR: EnTranslations = {
       "srankClearsLabel": "{count} adet S derecesi tamamlama",
       "retiredLabel": "Kaldırıldı",
       "personalLabel": "Kişisel",
+      "luckLabel": "Luck",
       "backToShelf": "Rafa dön",
       "gridAria": "{name} sayfasındaki yadigârlar",
       "pageProgressAria": "Sayfa ilerlemesi: {total} yadigârdan {owned} tanesi doldu",
@@ -10687,6 +10688,8 @@ export const tr_TR: EnTranslations = {
       "retiredTag": "Kaldırıldı",
       "personalTag": "Kişisel",
       "retiredNote": "Bu yadigârlar artık kazanılamaz. Sayfa, onları saklayan kıdemlileri onurlandırır ve ne tamamlamaya ne de Küratör derecesine sayılır.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Her karakter yalnızca kendisininkini taşıyabilir. Bu sayfa ne tamamlamaya ne de Küratör derecesine sayılır.",
       "catalogHeading": "Sayfa kataloğu",
       "catalogBody": "Yazılmış her Yadigârlık sayfası ve barındırdığı yadigâr adları. Bu liste yalnızca sürprizi bozmayan adlardan oluşur: kendi ilerlemeni, tamamlama sayılarını ve siluetleri görmek için Yadigârlık'ı oyun içinde aç.",
@@ -20800,6 +20803,33 @@ export const tr_TR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Toplayıcının Zulası"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Zanaatkârın Gözü"

@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Voorhoedegalerij',
     desc: 'De specialisatiesets en wapens van Oorlogsvoering seizoen 2, gekocht met eer.',
   },
+  professions_trophy_fish: {
+    name: 'De juwelen van de hengelaar',
+    desc: 'Negen juwelenvissen uit de scholen, van één vangst op 500 tot één op 15.000.',
+  },
   horizons_vault_of_ages: {
     name: 'Schatkamer der Eeuwen',
     desc: 'Vervallen schatten uit een vervlogen tijd. Deze relieken zijn niet langer te winnen; de schatkamer eert de veteranen die ze bewaren.',

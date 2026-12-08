@@ -173,6 +173,23 @@ describe('shoals and schools online', () => {
     expect(w.b.p.castingAbility).toBe(FISHING_CAST_ID);
   }, 60_000);
 
+  it('lands a trophy: announced to the angler alone, in the bags, title deed earned', () => {
+    const w = setup();
+    w.server.sim.fishingSchoolState.rollTrophy = () => 'diamond_stillmere_salmon';
+    w.b.ws.sent.length = 0;
+    const events = fish(w, w.a, 0);
+    expect(events.find((e) => e.type === 'fishingResult')).toMatchObject({
+      itemId: 'diamond_stillmere_salmon',
+      quality: 'legendary',
+    });
+    expect(eventsOf(w.b.ws).some((e) => e.type === 'fishingResult')).toBe(false);
+    (w.server as any).routeEvents(w.server.sim.tick());
+    sync(w);
+    expect(w.a.client.inventory.some((s) => s.itemId === 'diamond_stillmere_salmon')).toBe(true);
+    expect(w.a.meta.deedsEarned.has('col_fifteen_thousand_casts')).toBe(true);
+    expect(w.a.client.deedsEarned.has('col_fifteen_thousand_casts')).toBe(true);
+  }, 60_000);
+
   it('refuses a high pool to a novice, by the server, whatever the client asks', () => {
     const w = setup();
     w.server.sim.fishingSchoolState.schools.clear();

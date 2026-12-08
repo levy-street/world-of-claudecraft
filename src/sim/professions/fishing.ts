@@ -28,6 +28,7 @@ import {
   type FishingEntry,
   isRawCookingCatch,
 } from '../content/items';
+import { isTrophyFish } from '../content/trophy_fish';
 import { DEEPFEN_SHALLOWS_LAKE } from '../content/zone2';
 import { ITEMS, zoneAt } from '../data';
 import { onFishCaughtForDeeds } from '../deeds';
@@ -738,6 +739,13 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     const frac = fishSliceFraction(table, u * total);
     landed = schoolCatchFor(school, schoolShareFor(school, meta), frac);
     caught = landed?.itemId ?? null;
+    // The trophy roll, on the schools' private rng. A trophy takes the hook in
+    // place of the fish, which stays in the angler's share; no lure touches it.
+    const trophy = landed ? ctx.fishingSchools.rollTrophy(school.kit) : null;
+    if (trophy) {
+      landed = null;
+      caught = trophy;
+    }
   }
   if (caught === null) {
     ctx.emit({ type: 'log', text: 'No fish are biting.', color: '#999', pid: p.id });
@@ -749,7 +757,8 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
   // Capacity gate AFTER the table roll so the rng draw order never depends
   // on bag state; a catch with no room to land simply gets away, and the
   // got-away event carries that truth (the table draw was spent).
-  if (!ctx.canAddItem(caught, 1, meta.entityId)) {
+  // A trophy is never lost to full bags: it force-lands like the Codfather does.
+  if (!isTrophyFish(caught) && !ctx.canAddItem(caught, 1, meta.entityId)) {
     ctx.error(meta.entityId, 'Your bags are full.');
     ctx.emit({ type: 'fishingGotAway', pid: p.id, zoneId, band });
     return;
@@ -767,6 +776,14 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
       type: 'log',
       text: 'Something golden flashes beneath the surface!',
       color: '#1eff00',
+      pid: p.id,
+    });
+  }
+  if (isTrophyFish(caught)) {
+    ctx.emit({
+      type: 'log',
+      text: 'A jewel-bright fish breaks the surface!',
+      color: '#ff8000',
       pid: p.id,
     });
   }
@@ -828,7 +845,8 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
   // codfather quest branch (which returns above) never accrue.
   // Grey vendor trash on the tables (weed/boot) is junk and not a cooking
   // catch; raw cooking catches are also kind junk but still teach.
-  const isGreyFishingJunk = ITEMS[caught]?.kind === 'junk' && !isRawCookingCatch(caught);
+  const isGreyFishingJunk =
+    ITEMS[caught]?.kind === 'junk' && !isRawCookingCatch(caught) && !isTrophyFish(caught);
   queueGatheringGrant(
     meta,
     'fishing',

@@ -7383,6 +7383,7 @@ export const ko_KR: EnTranslations = {
       "srankClearsLabel": "S 등급 클리어 {count}회",
       "retiredLabel": "단종",
       "personalLabel": "전용",
+      "luckLabel": "Luck",
       "backToShelf": "선반으로 돌아가기",
       "gridAria": "{name}의 성물",
       "pageProgressAria": "페이지 진행도: 성물 {owned}/{total} 채움",
@@ -10687,6 +10688,8 @@ export const ko_KR: EnTranslations = {
       "retiredTag": "단종",
       "personalTag": "전용",
       "retiredNote": "이 성유물들은 더 이상 얻을 수 없습니다. 이 페이지는 간직한 베테랑을 기리며 달성이나 큐레이터 등급에 들어가지 않습니다.",
+      "luckTag": "Luck",
+      "luckNote": "이 물고기들은 운에 달려 있습니다. 이 페이지는 완성도나 큐레이터 등급에 포함되지 않습니다.",
       "personalNote": "각 캐릭터는 자신의 것만 가질 수 있습니다. 이 페이지는 달성이나 큐레이터 등급에 들어가지 않습니다.",
       "catalogHeading": "페이지 목록",
       "catalogBody": "작성된 모든 성물고 페이지와 그 성유물 이름입니다. 스포일러 안전 이름만 있으며, 진행도·클리어 수·실루엣은 게임 속 성물고에서 확인하세요.",
@@ -20800,6 +20803,33 @@ export const ko_KR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "채집가의 주머니"
+      },
+      "topaz_river_perch": {
+        "name": "황옥비늘 강농어"
+      },
+      "opal_mirror_trout": {
+        "name": "단백석지느러미 거울송어"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "자수정등 심가시 메기"
+      },
+      "jade_marsh_pike": {
+        "name": "비취줄무늬 늪지 강꼬치고기"
+      },
+      "emerald_bog_eel": {
+        "name": "에메랄드띠 늪지 뱀장어"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "루비볏 빈아가미 철갑상어"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "사파이어등 서리아가미 송어"
+      },
+      "garnet_slatefin_carp": {
+        "name": "석류석비늘 석판지느러미 잉어"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "다이아몬드등 고요호 연어"
       },
       "artisans_eye": {
         "name": "장인의 눈"

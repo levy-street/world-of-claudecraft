@@ -7383,6 +7383,7 @@ export const cs_CZ: EnTranslations = {
       "srankClearsLabel": "{count} průchodů hodnosti S",
       "retiredLabel": "Vyřazená",
       "personalLabel": "Osobní",
+      "luckLabel": "Luck",
       "backToShelf": "Zpět na polici",
       "gridAria": "Relikvie na stránce {name}",
       "pageProgressAria": "Postup stránky: vyplněno {owned} z {total} relikvií",
@@ -10687,6 +10688,8 @@ export const cs_CZ: EnTranslations = {
       "retiredTag": "Vyřazená",
       "personalTag": "Osobní",
       "retiredNote": "Tyto relikvie už nelze získat. Stránka ctí veterány, kteří si je uchovali, a nepočítá se do dokončení ani do hodnosti Kurátora.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Každá postava může vlastnit jen tu svou. Stránka se nepočítá do dokončení ani do hodnosti Kurátora.",
       "catalogHeading": "Katalog stránek",
       "catalogBody": "Všechny sepsané stránky Relikviáře a jména relikvií, které nesou. Tento seznam uvádí jen jména bez spoilerů: otevři Relikviář ve hře, ať vidíš vlastní postup, počty průchodů a siluety.",
@@ -20800,6 +20803,33 @@ export const cs_CZ: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Sběračova skrýš"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Řemeslníkovo oko"

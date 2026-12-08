@@ -8602,6 +8602,26 @@
         "gurglegreen_cauldron"
       ],
       "commonPrompt": "Not a text-to-image prompt: a 512px Eevee render of the modelled subject, then scripts/convert_item_icons_webp.mjs to the 128px WebP."
+    },
+    {
+      "batchId": "fishing-trophy-fish-icons-2026-12-01",
+      "source": "Deterministic recolors of the nine shipped raw catch paintings (raw_river_perch, raw_mirror_trout, raw_deepbarb_catfish, raw_marsh_pike, raw_bog_eel, raw_hollowgill_sturgeon, raw_frostgill_trout, raw_stonescale_carp, raw_stillmere_salmon): the fish body recast in its gem color with facets and sparkles. PLACEHOLDER pending painted icons. No text-to-image generation.",
+      "owner": "World of ClaudeCraft",
+      "license": "World of ClaudeCraft project-generated art, project asset, rights reserved",
+      "styleReference": "woc-item-icon-v1: centred subject on an opaque dark painted ground, top-left key light",
+      "provenanceRecord": "docs/design/fishing-schools-art.md",
+      "itemIds": [
+        "amethyst_deepbarb_catfish",
+        "diamond_stillmere_salmon",
+        "emerald_bog_eel",
+        "garnet_slatefin_carp",
+        "jade_marsh_pike",
+        "opal_mirror_trout",
+        "ruby_hollowgill_sturgeon",
+        "sapphire_frostgill_trout",
+        "topaz_river_perch"
+      ],
+      "commonPrompt": "Not a text-to-image prompt: a pixel recolor of the named source icon to the 128px WebP."
     }
   ]
 }

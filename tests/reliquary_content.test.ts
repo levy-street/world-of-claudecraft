@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { stackSizeOf } from '../src/sim/bags';
 import { CLASSES } from '../src/sim/content/classes';
-import { DEED_ORDER, DEEDS } from '../src/sim/content/deeds';
+import { DEED_ORDER, DEEDS, TROPHY_FISH_DEEDS } from '../src/sim/content/deeds';
 import { drownedLitanyChestItemsForTier } from '../src/sim/content/delves/drowned_litany_loot';
 import { delveChestItemsForTier } from '../src/sim/content/delves/lockpick_tiers';
 import { DELVE_SHOPS } from '../src/sim/content/delves/shop';
@@ -76,6 +76,7 @@ import {
   RIFT_RARE_ITEM_IDS,
 } from '../src/sim/content/rift/items';
 import { VAULT_MATERIAL_POOL } from '../src/sim/content/treasure_maps';
+import { TROPHY_FISH_IDS } from '../src/sim/content/trophy_fish';
 import {
   RESERVED_WEAPON_SKIN_IDS,
   WEAPON_SKIN_LIST,
@@ -400,10 +401,11 @@ describe('Reliquary Conqueror catalog structure', () => {
     // +1: the Buried Hoards page.
     // +1: conquerors_balgath (the Mirefen world boss).
     expect(CONQUEROR_PAGES.length).toBe(35);
-    expect(PROFESSION_PAGES.length).toBe(5);
+    // +1: professions_trophy_fish (The Angler's Jewels).
+    expect(PROFESSION_PAGES.length).toBe(6);
     expect(HORIZON_PAGES.length).toBe(5);
     // Literal: update when product adds a page (45 with the Mirefen world boss page).
-    expect(RELIQUARY_PAGES.length).toBe(45);
+    expect(RELIQUARY_PAGES.length).toBe(46);
     expect(
       RELIQUARY_PAGES.every(
         (p) => p.shelf === 'conquerors' || p.shelf === 'professions' || p.shelf === 'horizons',
@@ -596,7 +598,7 @@ describe('Reliquary Conqueror catalog structure', () => {
       // +32 at the 2026-09-28 merge into feature/buried-hoards: the Buried Hoards page: 682.
       // +13 the Mirefen world boss page (seven relics, his staff and five trinkets): 695.
       // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 745.
-    ).toBe(777); // plus two referral reward mounts, nightwing_chimera and wobbles_slime
+    ).toBe(786); // +9 the trophy fish; // plus two referral reward mounts, nightwing_chimera and wobbles_slime
     // Distinct mark ids: the 10 shipped before Phase 21, the 19 rare-slain
     // proofs of conquerors_rares_of_the_realm, the two craft masterwork
     // marks (masterwork:jewelcrafting, masterwork:inscription), and the
@@ -852,7 +854,8 @@ describe('Reliquary relic item ids resolve in ITEMS', () => {
     // +139: the Warfare Season 2 page (second release/v0.44.0 base merge): 489.
     // Plus the Mirefen world boss page's 13 items (seven relics, staff, five trinkets): 534.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 583.
-    expect(RELIQUARY_ITEM_TO_PAGES.size).toBe(594);
+    // + the nine trophy fish: 603.
+    expect(RELIQUARY_ITEM_TO_PAGES.size).toBe(603);
     for (const [id, pages] of RELIQUARY_ITEM_TO_PAGES) {
       expect(pages.length, `catalogued id ${id} maps to an empty page list`).toBeGreaterThan(0);
     }
@@ -887,22 +890,31 @@ describe('Reliquary relic item ids resolve in ITEMS', () => {
     // specimens. glimmerfin_koi joined the specimen page in the same phase
     // (the fishing jackpot, stackable junk like the raw catches around it).
     expect([...new Set(stackable)].sort()).toEqual([
+      'amethyst_deepbarb_catfish',
+      'diamond_stillmere_salmon',
+      'emerald_bog_eel',
       'fine_elderwood_log',
       'fine_sunpetal_herb',
       'fine_thorium_ore',
+      'garnet_slatefin_carp',
       'gleamstag_charm',
       'glimmerfin_koi',
+      'jade_marsh_pike',
+      'opal_mirror_trout',
       'prime_cut',
       'pristine_claw',
       'pristine_hide',
       'pristine_silk',
       'pristine_venom_gland',
+      'ruby_hollowgill_sturgeon',
+      'sapphire_frostgill_trout',
+      'topaz_river_perch',
     ]);
     // Every stackable one is a Professions-shelf specimen or the one Spoils
     // trophy above, never instance gear: that is what makes the bucket a
     // knowable list rather than a drift.
     for (const id of stackable) {
-      if (id === 'gleamstag_charm') continue;
+      if (id === 'gleamstag_charm' || TROPHY_FISH_IDS.includes(id)) continue;
       expect(
         (RELIQUARY_PROFESSION_SPECIMEN_ITEMS as readonly string[]).includes(id),
         `${id} is not a specimen`,
@@ -1491,12 +1503,14 @@ describe('Reliquary outside-completion pages (the flagged set)', () => {
       ['professions_forgebreaker', 'personal'],
       // Class-locked Warfare Season 2 stock: no single character can fill it.
       ['conquerors_vanguard_gallery', 'personal'],
+      // Catches so rare nobody is expected to finish the page.
+      ['professions_trophy_fish', 'luck'],
     ]);
     // Both reasons are live, so neither arm of the reason-driven chrome
     // (window chip, styles) is pinned against an empty set. Sorting keeps
     // undefined last by spec, so the unflagged majority is asserted too.
     const reasons = new Set(RELIQUARY_PAGES.map((p) => p.excludeFromCompletion));
-    expect([...reasons].sort()).toEqual(['personal', 'retired', undefined]);
+    expect([...reasons].sort()).toEqual(['luck', 'personal', 'retired', undefined]);
   });
 });
 
@@ -2400,6 +2414,7 @@ describe('Reliquary Professions shelf (Phase 7)', () => {
         'professions_forgebreaker',
         'professions_masterwork',
         'professions_specimens',
+        'professions_trophy_fish',
       ].sort(),
     );
     for (const page of PROFESSION_PAGES) {
@@ -2749,7 +2764,11 @@ describe('Reliquary Horizons shelf (Phase 8)', () => {
     // exclusion so a future hand-add reds a test, not just review.
     const liveTitles = DEED_ORDER.filter(
       (id) =>
-        DEEDS[id].reward?.kind === 'title' && !DEEDS[id].hidden && id !== 'col_reliquary_complete',
+        DEEDS[id].reward?.kind === 'title' &&
+        !DEEDS[id].hidden &&
+        id !== 'col_reliquary_complete' &&
+        // Luck titles stay off the page, so it never waits on a 1 in 15,000 catch.
+        !TROPHY_FISH_DEEDS.includes(id),
     );
     expect([...ids].sort()).toEqual([...liveTitles].sort());
     // The exclusion arm, both premise halves: the deed really rewards a title
@@ -3416,6 +3435,7 @@ const EXPECTED_DISTINCT_SOURCES: Record<string, number> = {
   conquerors_warfare_armory: 2,
   // Warfare Season 2: both quartermasters plus the Weekly Vault's PvP row.
   conquerors_vanguard_gallery: 3,
+  professions_trophy_fish: 1,
   // The retired vault is deliberately sourceless (excludeFromCompletion:
   // retired relics have no door to name), so it resolves to zero sources.
   horizons_vault_of_ages: 0,
@@ -3754,6 +3774,7 @@ describe('Reliquary source hints resolve against live content', () => {
     );
     expect(nodelessProfessions).toEqual(['farming']);
     remember(`gather_event:${gatherRareEventFlavor('crop')}`, nodelessProfessions[0]);
+    for (const id of TROPHY_FISH_IDS) remember(id, 'fishing');
     // A slot deriving two professions would make the comparison below
     // meaningless, so it fails here rather than silently picking the last one.
     expect(conflicts).toEqual([]);
@@ -4971,7 +4992,8 @@ describe('Reliquary source hint coverage', () => {
     // The Mirefen world boss page adds one default (16); the five-dungeon rework's
     // heroic pages and the Hollow Crypt normal page drop six (PR 4352): 10. The skins page
     // dropped its storefront default when Lantern Hall's blade gave it a second door: 9.
-    expect(defaults).toBe(9);
+    // The trophy fish page defaults to fishing: 10.
+    expect(defaults).toBe(10);
   });
 });
 

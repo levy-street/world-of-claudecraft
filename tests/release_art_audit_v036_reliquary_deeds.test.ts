@@ -211,8 +211,11 @@ describe('v0.36 release-audit Reliquary deed art', () => {
       'feat_guild_writ_runner',
       'feat_guild_hallsworn',
       'feat_guild_of_lantern_hall',
+      'col_opal_cast',
+      'col_violet_line',
+      'col_fifteen_thousand_casts',
     ]);
-    expect(DEED_ORDER).toHaveLength(369);
+    expect(DEED_ORDER).toHaveLength(372);
     expect(DEED_IMAGE_IDS.size).toBe(356);
     expect(sorted(DEED_IMAGE_IDS)).toEqual(
       sorted(DEED_ORDER.filter((id) => !DEED_ART_PENDING.has(id))),

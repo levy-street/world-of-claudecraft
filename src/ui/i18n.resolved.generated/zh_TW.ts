@@ -7383,6 +7383,7 @@ export const zh_TW: EnTranslations = {
       "srankClearsLabel": "{count} 次S級通關",
       "retiredLabel": "絕版",
       "personalLabel": "專屬",
+      "luckLabel": "Luck",
       "backToShelf": "返回書架",
       "gridAria": "{name} 的聖物",
       "pageProgressAria": "頁面進度：已填入 {owned}/{total} 件聖物",
@@ -10687,6 +10688,8 @@ export const zh_TW: EnTranslations = {
       "retiredTag": "絕版",
       "personalTag": "專屬",
       "retiredNote": "這些聖物已無法再取得。此頁致敬仍持有它們的老兵，不計入達成或策展人等級。",
+      "luckTag": "Luck",
+      "luckNote": "這些漁獲全憑運氣。此頁不計入完成度或館長等級。",
       "personalNote": "每個角色只能持有自己的一件。此頁不計入達成或策展人等級。",
       "catalogHeading": "頁面目錄",
       "catalogBody": "每一頁已編寫的聖物庫頁面及其聖物名稱。此列表僅含防劇透名稱：請在遊戲中開啟聖物庫查看你的進度、通關次數與剪影。",
@@ -20800,6 +20803,33 @@ export const zh_TW: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者儲囊"
+      },
+      "topaz_river_perch": {
+        "name": "黃玉鱗河鱸魚"
+      },
+      "opal_mirror_trout": {
+        "name": "蛋白石鰭鏡鱒魚"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "紫晶背深棘鯰魚"
+      },
+      "jade_marsh_pike": {
+        "name": "翡翠紋沼澤狗魚"
+      },
+      "emerald_bog_eel": {
+        "name": "祖母綠環沼澤鰻魚"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "紅寶石冠空鰓鱘魚"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "藍寶石背霜鰓鱒魚"
+      },
+      "garnet_slatefin_carp": {
+        "name": "石榴石鱗板鰭鯉魚"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "鑽石背靜湖鮭魚"
       },
       "artisans_eye": {
         "name": "匠人之眼"

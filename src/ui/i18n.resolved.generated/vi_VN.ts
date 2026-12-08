@@ -7383,6 +7383,7 @@ export const vi_VN: EnTranslations = {
       "srankClearsLabel": "{count} lượt hoàn thành hạng S",
       "retiredLabel": "Đã ngừng",
       "personalLabel": "Riêng",
+      "luckLabel": "Luck",
       "backToShelf": "Về lại kệ",
       "gridAria": "Kỳ trân trên trang {name}",
       "pageProgressAria": "Tiến trình của trang: đã lấp đầy {owned} trên {total} kỳ trân",
@@ -10687,6 +10688,8 @@ export const vi_VN: EnTranslations = {
       "retiredTag": "Đã ngừng",
       "personalTag": "Riêng",
       "retiredNote": "Những kỳ trân này không còn giành được nữa. Trang này tôn vinh các kỳ cựu còn giữ chúng và không tính vào phần hoàn tất lẫn cấp Quản Thủ.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Mỗi nhân vật chỉ có thể giữ của riêng mình. Trang này không tính vào phần hoàn tất lẫn cấp Quản Thủ.",
       "catalogHeading": "Mục lục các trang",
       "catalogBody": "Mọi trang Kỳ Trân Các đã được soạn cùng tên các kỳ trân mà trang đó lưu giữ. Danh sách này chỉ gồm những cái tên không tiết lộ nội dung: hãy mở Kỳ Trân Các trong trò chơi để xem tiến trình của chính bạn, số lượt hoàn thành và các bóng hình.",
@@ -20800,6 +20803,33 @@ export const vi_VN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Túi Trữ Của Thợ Thu Thập"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Con Mắt Nghệ Nhân"
