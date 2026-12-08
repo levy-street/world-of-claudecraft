@@ -1,5 +1,6 @@
 // Playtest captures for the ranked-rift boss kits (src/sim/rift/rift_boss_kit/):
-// Tholaris, Ixavor, Krellun and Durgan, each mechanic on a real ranked-rift
+// Tholaris, Ixavor, Krellun, Durgan, Kaelvyr, Zhyra, Ossenth and Mavrok, each
+// mechanic on a real ranked-rift
 // boss floor reached with /dev riftboss, in the OFFLINE client (dev build).
 //
 // Needs the dev client running (any port; GAME_URL, default
@@ -140,6 +141,18 @@ async function hold(ms) {
   }
 }
 
+/** Make the partner the boss's tank (kits pick their marks off the tank). */
+async function aggroPartner() {
+  await page.evaluate(() => {
+    const sim = window.__game.sim;
+    const b = sim.entities.get(window.__kit.bossId);
+    const pid = window.__kit.partnerId;
+    b.aggroTargetId = pid;
+    b.targetId = pid;
+    b.threat.set(pid, 5000);
+  });
+}
+
 async function kitKinds() {
   return page.evaluate(() => {
     const v = window.__game.world.riftBossKit?.();
@@ -239,15 +252,146 @@ const scenes = {
     await force('duel');
     await hold(1200);
     await shot('durgan-duel-countdown');
-    await hold(3000);
+    await hold(2600);
+    await shot('durgan-duel-start');
+    await hold(1200);
+    // Trade blows sized to the live pool, so the shot shows a bout in progress.
     await page.evaluate(() => {
       const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const d = inst?.riftBossKit?.effects.find((e) => e.kind === 'duel');
+      const pool = d ? d.maxStamina : 1000;
       const q = sim.entities.get(window.__kit.partnerId);
-      sim.dealDamage(sim.player, q, 900, false, 'fire', 'Fireball', 'hit');
-      sim.dealDamage(q, sim.player, 400, false, 'physical', null, 'hit');
+      sim.dealDamage(sim.player, q, pool * 0.45, false, 'fire', 'Fireball', 'hit');
+      sim.dealDamage(q, sim.player, pool * 0.2, false, 'physical', null, 'hit');
     });
     await hold(600);
     await shot('durgan-duel-fight');
+    await leave();
+  },
+  async heart() {
+    await setup('kaelvyr', 'B', { partner: true, dist: 9 });
+    // The heart goes to someone other than the tank: make the partner the tank so
+    // the camera's player carries it and shows the button.
+    await aggroPartner();
+    await force('heart');
+    await hold(1500);
+    await shot('kaelvyr-heart-held');
+    await hold(400);
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      sim.player.targetId = window.__kit.partnerId;
+      sim.castAbility('extra_action', sim.player.id);
+    });
+    await hold(250);
+    await shot('kaelvyr-heart-pass');
+    await hold(8200);
+    await shot('kaelvyr-heart-shatter');
+    await leave();
+  },
+  async frostStrike() {
+    await setup('kaelvyr', 'B', { dist: 9 });
+    await force('frostStrike');
+    await hold(1100);
+    await shot('kaelvyr-frost-strike-cast');
+    await hold(900);
+    await shot('kaelvyr-frost-strike-hit');
+    await hold(2500);
+    await force('echo');
+    await hold(1200);
+    await shot('kaelvyr-echo-frozen');
+    await hold(2400);
+    await shot('kaelvyr-echo-repeat');
+    await leave();
+  },
+  async ambush() {
+    await setup('zhyra', 'C', { dist: 10 });
+    await force('ambush');
+    await hold(2600);
+    await shot('zhyra-ambush-stalk');
+    await hold(5200);
+    await shot('zhyra-ambush-lock');
+    await hold(1300);
+    await shot('zhyra-ambush-drop');
+    await leave();
+  },
+  async threads() {
+    await setup('zhyra', 'B', { partner: true, dist: 10 });
+    await force('threads');
+    await hold(1800);
+    await shot('zhyra-threads-set');
+    // Walk the partner onto the first thread: it snaps and she pounces.
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const th = inst?.riftBossKit?.effects.find((e) => e.kind === 'threads');
+      const t = th?.threads[0];
+      const q = sim.entities.get(window.__kit.partnerId);
+      if (t && q) {
+        q.pos = { ...q.pos, x: (t.ax + t.bx) / 2, z: (t.az + t.bz) / 2 };
+        q.prevPos = { ...q.pos };
+      }
+    });
+    await hold(300);
+    await shot('zhyra-threads-pounce');
+    await leave();
+  },
+  async skeleton() {
+    await setup('ossenth', 'C', { partner: true, dist: 9 });
+    await aggroPartner();
+    await force('skeleton');
+    await hold(2200);
+    await shot('ossenth-skeleton-bar');
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      sim.player.targetId = window.__kit.partnerId;
+      sim.castAbility('extra_action_2', sim.player.id);
+    });
+    await hold(400);
+    await shot('ossenth-skeleton-bone-wall');
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      sim.castAbility('extra_action_3', sim.player.id);
+    });
+    await hold(400);
+    await shot('ossenth-skeleton-burst');
+    await leave();
+  },
+  async divide() {
+    await setup('ossenth', 'B', { partner: true, dist: 9 });
+    await force('divide');
+    await hold(2500);
+    await shot('ossenth-divide-split');
+    await hold(19000);
+    await shot('ossenth-divide-swap');
+    await leave();
+  },
+  async heat() {
+    await setup('mavrok', 'C', { dist: 8 });
+    await page.evaluate(() => {
+      window.__game.sim.player.inCombat = true;
+    });
+    await hold(9000);
+    await shot('mavrok-heat-rising');
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const book = inst?.riftBossKit?.heat.get(sim.player.id);
+      if (book) {
+        book.heat = 100;
+        // A modest own average (300 dps) so the burst reads without killing him.
+        book.sec = Math.max(book.sec, 20);
+        book.dealt = book.sec * 300;
+      }
+    });
+    await hold(1500);
+    await shot('mavrok-heat-overheated');
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      sim.castAbility('extra_action', sim.player.id);
+    });
+    await hold(250);
+    await shot('mavrok-heat-discharge');
     await leave();
   },
 };
