@@ -65,10 +65,13 @@ describe('extra action view', () => {
   });
 
   it('shows the action, its icon and the aura clock rounded up while calm', () => {
-    const s = extraActionState(input());
+    // A clock action (the Frozen Heart); Purify is a METER action (pinned below).
+    const s = extraActionState(
+      input({ auras: [{ id: RIFT_KIT_AURA.frozenHeart, remaining: 7.2, duration: 9 }] }),
+    );
     expect(s.visible).toBe(true);
-    expect(s.def?.id).toBe('rift_purify');
-    expect(s.iconId).toBe('rift_purify');
+    expect(s.def?.id).toBe('rift_heart_pass');
+    expect(s.iconId).toBe('rift_heart_pass');
     expect(s.urgent).toBe(false);
     expect(s.countdownDigits).toBe(0);
     expect(s.countdown).toBe(8);
@@ -78,18 +81,18 @@ describe('extra action view', () => {
 
   it('turns urgent under the threshold, with tenths that never read zero early', () => {
     const s = extraActionState(
-      input({ auras: [{ id: RIFT_KIT_AURA.corruption, remaining: 2.41, duration: 9 }] }),
+      input({ auras: [{ id: RIFT_KIT_AURA.frozenHeart, remaining: 2.41, duration: 9 }] }),
     );
     expect(EXTRA_ACTION_URGENT_SEC).toBe(3);
     expect(s.urgent).toBe(true);
     expect(s.countdownDigits).toBe(1);
     expect(s.countdown).toBe(2.5);
     const edge = extraActionState(
-      input({ auras: [{ id: RIFT_KIT_AURA.corruption, remaining: 0.01, duration: 9 }] }),
+      input({ auras: [{ id: RIFT_KIT_AURA.frozenHeart, remaining: 0.01, duration: 9 }] }),
     );
     expect(edge.countdown).toBe(0.1);
     const calm = extraActionState(
-      input({ auras: [{ id: RIFT_KIT_AURA.corruption, remaining: 3, duration: 9 }] }),
+      input({ auras: [{ id: RIFT_KIT_AURA.frozenHeart, remaining: 3, duration: 9 }] }),
     );
     expect(calm.urgent).toBe(false);
   });

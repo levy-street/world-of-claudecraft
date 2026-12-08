@@ -1288,6 +1288,13 @@
     --color-xa-name-text: #ffe8a8;
     --color-xa-key-text: #efe6cc;
     --color-xa-key-plate: #000000b3;
+    /* The small meter bar under a meter action: forge orange by default (heat), the
+       abyss teal for Krellun's corruption. */
+    --color-xa-meter-back: #05080ccc;
+    --color-xa-meter-lo: #b4380e;
+    --color-xa-meter-hi: #ffb23e;
+    --color-xa-abyss-lo: #0b3a45;
+    --color-xa-abyss-hi: #4fe0cf;
 
     /* the rift duel frame (src/ui/hud/rift/rift_duel_painter.ts) */
     /* Durgan Riftsunder's forced duel: a top-centre versus plate. The viewer's side
