@@ -9687,7 +9687,7 @@ export class Renderer {
           this.entityViewDestroyRangeSq,
         );
       v.inDrawRange = inDrawRange;
-      if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id);
+      if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id, v.visual);
       if (!inDrawRange) {
         v.group.visible = false;
         continue;

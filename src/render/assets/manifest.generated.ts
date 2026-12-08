@@ -454,6 +454,8 @@ export const MEDIA_ASSETS: Record<string, string> =
   "models/chars/players/woc/head_type_b_hair_undercut.glb": "/media/models/chars/players/woc/head_type_b_hair_undercut.fca045eff2a4.glb",
   "models/chars/players/woc/head_type_b_hair_waves.glb": "/media/models/chars/players/woc/head_type_b_hair_waves.a260537234a0.glb",
   "models/chars/players/woc_keyed/woc_female.glb": "/media/models/chars/players/woc_keyed/woc_female.2583bc4ac2f7.glb",
+  "models/chars/players/woc_keyed/woc_fishing_female.glb": "/media/models/chars/players/woc_keyed/woc_fishing_female.ccf6f5d9e687.glb",
+  "models/chars/players/woc_keyed/woc_fishing_male.glb": "/media/models/chars/players/woc_keyed/woc_fishing_male.f938efb14f6f.glb",
   "models/chars/players/woc_keyed/woc_male.glb": "/media/models/chars/players/woc_keyed/woc_male.a68b1dfee53c.glb",
   "models/city/wall_tower.glb": "/media/models/city/wall_tower.f492b537c35f.glb",
   "models/clutter/leaves.glb": "/media/models/clutter/leaves.539bf157fcbe.glb",
