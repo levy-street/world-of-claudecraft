@@ -43,6 +43,9 @@ function placeBoss(ctx: SimContext, boss: Entity, x: number, z: number, lift: nu
   boss.pos.x = g.x;
   boss.pos.z = g.z;
   boss.pos.y = g.y + lift;
+  // A raised boss floor re-stands its mobs on the tier each tick
+  // (runs.ts liftRiftEntities); the lift rides on top of it there.
+  boss.riftKitLift = lift > 0 ? lift : undefined;
 }
 
 export function startAmbush(

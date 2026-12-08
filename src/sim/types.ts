@@ -8556,6 +8556,11 @@ export interface Entity extends ClientMirroredEntityFields {
   // ('curse' = the Skeletal Curse, 'divide' = a Grave Divide skeleton).
   riftKitShade?: number;
   riftKitForm?: 'curse' | 'divide';
+  // riftKitLift: yards a kit holds this body ABOVE its floor (Zhyra on the
+  // ceiling). liftRiftEntities stands rift mobs on the raised tier each tick
+  // with an absolute Y, so the lift rides on top of that tier instead of being
+  // flattened back onto it.
+  riftKitLift?: number;
   // Mechanic spacing: the minimum gap in seconds between two boss mechanic fires
   // on THIS spawn, so mechanics never land on top of each other
   // (mob/mechanic_spacing.ts), AND the switch that turns the instant AoEs into

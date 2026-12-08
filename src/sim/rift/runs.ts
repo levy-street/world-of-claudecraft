@@ -2008,7 +2008,10 @@ export function liftRiftEntities(ctx: SimContext): void {
     const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
     const lift = (id: number): void => {
       const e = ctx.entities.get(id);
-      if (e) e.pos.y = DUNGEON_FLOOR_Y + riftLiftAt(floor, e.pos.x - origin.x, e.pos.z - origin.z);
+      if (!e) return;
+      // A kit-lifted body (Zhyra on the ceiling) keeps its height over the tier.
+      const tier = DUNGEON_FLOOR_Y + riftLiftAt(floor, e.pos.x - origin.x, e.pos.z - origin.z);
+      e.pos.y = tier + (e.riftKitLift ?? 0);
     };
     for (const id of inst.mobIds) lift(id);
     for (const id of inst.objectIds) lift(id);
