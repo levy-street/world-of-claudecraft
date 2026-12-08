@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   bareChannelSwitch,
@@ -218,15 +220,34 @@ describe('channelUsable (a bare switch only to a channel the player can use)', (
     const world = {
       partyInfo: {} as never,
       socialInfo: { guild: { rank: 'officer' } } as never,
-      bgInfo: { match: {} } as never,
+      bgInfo: { match: { state: 'active' } } as never,
     };
     expect(chatMembershipOf(world)).toEqual({
       inParty: true,
       guild: { rank: 'officer' },
       inBattleground: true,
     });
-    expect(chatMembershipOf({ ...world, bgInfo: { match: null } as never }).inBattleground).toBe(
-      false,
+    // Only an active match routes /bg: not before it, nor in the ended hold.
+    for (const match of [null, { state: 'countdown' }, { state: 'ended' }]) {
+      const membership = chatMembershipOf({ ...world, bgInfo: { match } as never });
+      expect(membership.inBattleground, JSON.stringify(match)).toBe(false);
+    }
+  });
+});
+
+describe('Hud wiring of the first-Say tip', () => {
+  it("Hud.chatLogFrom reports each appended line, flagging the player's own", () => {
+    // The controller tests drive noteLineAppended directly; this pins the one
+    // call site that feeds it, so deleting it or breaking its self check fails.
+    const hud = readFileSync(fileURLToPath(new URL('../src/ui/hud.ts', import.meta.url)), 'utf8');
+    const start = hud.indexOf('  private chatLogFrom(');
+    expect(start).toBeGreaterThan(-1);
+    const body = hud.slice(start, hud.indexOf('\n  }\n', start));
+    expect(body).toContain(
+      'this.chatWindow.noteLineAppended(chan, fromPid === this.sim.playerId);',
+    );
+    expect(body.indexOf('noteLineAppended')).toBeGreaterThan(
+      body.indexOf('this.chatLogEl.appendChild(div)'),
     );
   });
 });
