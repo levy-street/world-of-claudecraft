@@ -25678,7 +25678,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
   'hudChrome.extraAction.label': '추가 행동',
-  'hudChrome.extraAction.tooltip.rift_purify': '원할 때 {seconds}초 동안 정신을 집중하여 심연의 부패 게이지를 비웁니다(최소 {purifyMin} 필요). 씻겨 나간 부패는 {poolSec}초 동안 발밑에 고여 그 안에 있는 모두에게 피해를 주고 부패시키니 자리를 잘 고르세요. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 게이지는 전투 내내 저절로 차오르고 웅덩이 안에서는 더 빨리 찹니다. 가득 차면 그대로 유지되며, 정화할 때까지 {rupturePulse}초마다 몸 안에서 파열합니다.',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '원할 때 {seconds}초 동안 정신을 집중하여 심연의 부패 게이지를 비웁니다(최소 {purifyMin} 필요). 씻겨 나간 부패는 {poolSec}초 동안 발밑에 고여 그 안에 있는 모두에게 피해를 주고 부패시키니 자리를 잘 고르세요. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 게이지는 전투 내내 저절로 차오르고 웅덩이 안에서는 더 빨리 찹니다. 가득 차면 그대로 유지되며, 정화할 때까지 {rupturePulse}초마다 몸 안에서 파열합니다.',
   'hudChrome.riftDuel.countdown': '{seconds}초 후 결투 시작',
   'hudChrome.riftDuel.timer': '{seconds}초',
   'hudChrome.riftDuel.winner': '{name} 승리!',
@@ -25689,7 +25690,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.staminaAria': '{name}: 기력 {value}/{max}',
   'hudChrome.keybinds.extraAction': '추가 행동 버튼',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '추가 행동 버튼',
-  'hudChrome.auraEffect.riftKit.corruption': '게이지가 가득 차면 몸 안에서 파열하고 가득 찬 채로 남아, 정화될 때까지 {pulse}초마다 몸을 찢습니다. 추가 행동 버튼의 정화를 누르고 {channel}초 동안 가만히 있으면 씻어낼 수 있습니다.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    '게이지가 가득 차면 몸 안에서 파열하고 가득 찬 채로 남아, 정화될 때까지 {pulse}초마다 몸을 찢습니다. 추가 행동 버튼의 정화를 누르고 {channel}초 동안 가만히 있으면 씻어낼 수 있습니다.',
   'hudChrome.auraEffect.riftKit.tether':
     '번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.',
   'hudChrome.auraEffect.riftKit.champion':
@@ -25779,12 +25781,16 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.forgeBlast': '용광로 폭발',
   'sim.rift.kit.yell.emberRain': '피난처로 들어가라, 아니면 불타라!',
   'sim.rift.kit.yell.bruteSolo': '혼자뿐이냐? 맞붙일 상대도 없군. 아쉽구나.',
-  'sim.rift.kit.log.corruptionRupture': '심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.',
-  'sim.rift.kit.log.duelSolo': '균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.',
-  'hudChrome.auraEffect.riftKit.silkSnare': '비단이 달라붙습니다: {seconds}초 동안 이동 속도가 {pct}% 느려집니다. 지라는 실을 건드린 자에게 덮쳐들니 조심해서 넘어가세요.',
+  'sim.rift.kit.log.corruptionRupture':
+    '심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.',
+  'sim.rift.kit.log.duelSolo':
+    '균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    '비단이 달라붙습니다: {seconds}초 동안 이동 속도가 {pct}% 느려집니다. 지라는 실을 건드린 자에게 덮쳐들니 조심해서 넘어가세요.',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
     '얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 닿는 거리에 아군이 없으면 가장 가까운 얼어붙은 메아리를 부수고(둘 다 부서집니다), 메아리도 없으면 우두머리에게 던집니다. 우두머리는 {hurlStun}초 동안 기절하고 최대 생명력의 {hurlPct}%만큼 피해를 입으며, 심장은 {lodgeSec}초 뒤에 돌아옵니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.',
-  'hudChrome.extraAction.tooltip.rift_bone_claw': '{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 오센스를 대상으로 잡았거나 닿는 하수인이 없으면 대신 그를 할퀴어 최대 생명력의 {clawBossPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 오센스를 대상으로 잡았거나 닿는 하수인이 없으면 대신 그를 할퀴어 최대 생명력의 {clawBossPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.',
   'hudChrome.extraAction.tooltip.rift_bone_burst':

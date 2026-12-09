@@ -24370,7 +24370,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '太陽出來了。回到木樁上，繼續看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.extraAction.label': '額外動作',
-  'hudChrome.extraAction.tooltip.rift_purify': '隨時引導{seconds}秒，清空你的深淵腐化條(至少需要{purifyMin})。洗出的腐化會在你腳下匯成一灘，持續{poolSec}秒，傷害並腐化站在其中的人，所以要選好位置。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導。腐化條在整場戰鬥中會自行增長，站在腐化之池中增長更快；滿了之後會保持滿值，每{rupturePulse}秒在你體內破裂一次，直到你淨化。',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '隨時引導{seconds}秒，清空你的深淵腐化條(至少需要{purifyMin})。洗出的腐化會在你腳下匯成一灘，持續{poolSec}秒，傷害並腐化站在其中的人，所以要選好位置。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導。腐化條在整場戰鬥中會自行增長，站在腐化之池中增長更快；滿了之後會保持滿值，每{rupturePulse}秒在你體內破裂一次，直到你淨化。',
   'hudChrome.riftDuel.countdown': '{seconds}秒後開戰',
   'hudChrome.riftDuel.timer': '{seconds}秒',
   'hudChrome.riftDuel.winner': '{name}獲勝！',
@@ -24380,7 +24381,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.staminaAria': '{name}：耐力{value}/{max}',
   'hudChrome.keybinds.extraAction': '額外動作按鈕',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '額外動作按鈕',
-  'hudChrome.auraEffect.riftKit.corruption': '腐化條滿時會在你體內破裂並保持滿值，每{pulse}秒撕扯你一次，直到你被淨化。按下額外動作按鈕上的淨化，並原地不動{channel}秒即可將其洗去。',
+  'hudChrome.auraEffect.riftKit.corruption':
+    '腐化條滿時會在你體內破裂並保持滿值，每{pulse}秒撕扯你一次，直到你被淨化。按下額外動作按鈕上的淨化，並原地不動{channel}秒即可將其洗去。',
   'hudChrome.auraEffect.riftKit.tether':
     '閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。',
   'hudChrome.auraEffect.riftKit.champion': '你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。',
@@ -24471,10 +24473,12 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.bruteSolo': '只有你一個？連個對手都湊不出來。可惜。',
   'sim.rift.kit.log.corruptionRupture': '深淵在你體內破裂！立刻淨化，否則它會不斷撕扯你。',
   'sim.rift.kit.log.duelSolo': '碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。',
-  'hudChrome.auraEffect.riftKit.silkSnare': '蛛絲纏住了你：移動速度降低{pct}%，持續{seconds}秒。吉拉會撲向觸碰她絲線的人，跨過時要小心。',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    '蛛絲纏住了你：移動速度降低{pct}%，持續{seconds}秒。吉拉會撲向觸碰她絲線的人，跨過時要小心。',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
     '將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。附近沒有盟友時，它會擊碎最近的冰封迴響(兩者一起碎裂)；連迴響也沒有時，你會把它砸向首領：首領被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的傷害，心臟在{lodgeSec}秒後回到你手中。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。',
-  'hudChrome.extraAction.tooltip.rift_bone_claw': '撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。若你以奧森斯為目標，或範圍內沒有爪牙，則改為撕裂他，造成其最大生命值{clawBossPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。若你以奧森斯為目標，或範圍內沒有爪牙，則改為撕裂他，造成其最大生命值{clawBossPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':

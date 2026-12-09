@@ -25678,7 +25678,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': '日が昇った。柱に戻って、また見張りだ。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'hudChrome.extraAction.label': 'エクストラアクション',
-  'hudChrome.extraAction.tooltip.rift_purify': '好きなときに{seconds}秒間詠唱し、深淵の腐敗ゲージを空にする(最低{purifyMin}必要)。洗い流された腐敗は{poolSec}秒間足元に溜まり、中にいる者を傷つけ腐敗させるので、場所を選ぶこと。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ゲージは戦闘中ずっと自然に溜まり、溜まりの中ではさらに速く溜まる。満タンになるとそのまま残り、浄化するまで{rupturePulse}秒ごとに体内で破裂する。',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '好きなときに{seconds}秒間詠唱し、深淵の腐敗ゲージを空にする(最低{purifyMin}必要)。洗い流された腐敗は{poolSec}秒間足元に溜まり、中にいる者を傷つけ腐敗させるので、場所を選ぶこと。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ゲージは戦闘中ずっと自然に溜まり、溜まりの中ではさらに速く溜まる。満タンになるとそのまま残り、浄化するまで{rupturePulse}秒ごとに体内で破裂する。',
   'hudChrome.riftDuel.countdown': '{seconds}秒後に開始',
   'hudChrome.riftDuel.timer': '{seconds}秒',
   'hudChrome.riftDuel.winner': '{name}の勝利！',
@@ -25689,7 +25690,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.staminaAria': '{name}：スタミナ {value}/{max}',
   'hudChrome.keybinds.extraAction': 'エクストラアクションボタン',
   'hudChrome.interfaceUnlock.frameNames.extraAction': 'エクストラアクションボタン',
-  'hudChrome.auraEffect.riftKit.corruption': 'ゲージが満タンになると体内で破裂し、満タンのまま浄化されるまで{pulse}秒ごとに引き裂かれる。エクストラアクションボタンの浄化を押し、{channel}秒間動かずにいれば洗い流せる。',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'ゲージが満タンになると体内で破裂し、満タンのまま浄化されるまで{pulse}秒ごとに引き裂かれる。エクストラアクションボタンの浄化を押し、{channel}秒間動かずにいれば洗い流せる。',
   'hudChrome.auraEffect.riftKit.tether':
     '稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。',
   'hudChrome.auraEffect.riftKit.champion':
@@ -25779,12 +25781,16 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.forgeBlast': '炉の爆風',
   'sim.rift.kit.yell.emberRain': '避難所へ入れ、さもなくば燃え尽きろ!',
   'sim.rift.kit.yell.bruteSolo': '一人きりか? 戦わせる相手もおらんとは。残念だ。',
-  'sim.rift.kit.log.corruptionRupture': '深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。',
-  'sim.rift.kit.log.duelSolo': 'リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。',
-  'hudChrome.auraEffect.riftKit.silkSnare': '絹がまとわりつく:{seconds}秒間、移動速度が{pct}%低下する。ジーラは糸に触れた者に跳びかかるので、慎重にまたぐこと。',
+  'sim.rift.kit.log.corruptionRupture':
+    '深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。',
+  'sim.rift.kit.log.duelSolo':
+    'リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    '絹がまとわりつく:{seconds}秒間、移動速度が{pct}%低下する。ジーラは糸に触れた者に跳びかかるので、慎重にまたぐこと。',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
     '凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届く範囲に味方がいなければ最も近い凍てつく残響を砕き(両方とも砕ける)、残響もいなければボスに投げつける。ボスは{hurlStun}秒間スタンし、最大体力の{hurlPct}%のダメージを受け、心臓は{lodgeSec}秒後に戻ってくる。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。',
-  'hudChrome.extraAction.tooltip.rift_bone_claw': '{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。オセンスをターゲットしているか、届く手下がいなければ、代わりに彼を引き裂き最大体力の{clawBossPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。オセンスをターゲットしているか、届く手下がいなければ、代わりに彼を引き裂き最大体力の{clawBossPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
