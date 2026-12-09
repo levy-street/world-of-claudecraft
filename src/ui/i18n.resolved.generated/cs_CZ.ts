@@ -6020,6 +6020,7 @@ export const cs_CZ: EnTranslations = {
       "blockSearchPlaceholder": "Jméno hráče",
       "blockAction": "Zablokovat",
       "nowBlocking": "{name} zablokován.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "Odblokovat hráče {name}",
       "onlineHeader": "Online ({n})",
       "offlineHeader": "Offline ({n})",

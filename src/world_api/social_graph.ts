@@ -246,7 +246,10 @@ export interface IWorldSocialGraph {
   // the delivered rows (src/ui/who_tab_view.ts).
   whoInfo: WhoRosterInfo | null;
   whoRequest(filter: string): void;
-  // realm-scoped username typeahead for friend/ignore/guild search
+  // realm-scoped username typeahead for friend/ignore/guild search. Resolves []
+  // only when no character matches; a search that could not run (rate limit,
+  // network, auth) REJECTS, so callers never report a failure as "no such player".
+  // Offline there is no realm to search, so the Sim always resolves [].
   searchCharacters(query: string): Promise<CharacterSearchResult[]>;
   // public profile for any character on the realm, by name. Lets the player menu
   // show info for someone you have only seen in chat and who is nowhere near

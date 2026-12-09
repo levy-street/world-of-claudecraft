@@ -6020,6 +6020,7 @@ export const nl_NL: EnTranslations = {
       "blockSearchPlaceholder": "Spelersnaam",
       "blockAction": "Blokkeren",
       "nowBlocking": "{name} geblokkeerd.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "{name} deblokkeren",
       "onlineHeader": "Online ({n})",
       "offlineHeader": "Offline ({n})",

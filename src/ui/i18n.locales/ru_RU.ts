@@ -5301,6 +5301,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.blockSearchPlaceholder': 'Имя персонажа',
   'hudChrome.social.blockAction': 'Заблокировать',
   'hudChrome.social.nowBlocking': '{name} заблокирован.',
+  'hudChrome.social.searchUnavailable': 'Поиск игроков сейчас недоступен. Повторите попытку чуть позже.',
   'hudChrome.social.blockedTab': 'Заблокированные',
   'hudChrome.social.who.searchPlaceholder': 'Имя, зона или гильдия',
   'hudChrome.social.who.search': 'Искать',

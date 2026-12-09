@@ -6020,6 +6020,7 @@ export const id_ID: EnTranslations = {
       "blockSearchPlaceholder": "Nama pemain",
       "blockAction": "Blokir",
       "nowBlocking": "{name} diblokir.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "Buka blokir {name}",
       "onlineHeader": "Daring ({n})",
       "offlineHeader": "Luring ({n})",

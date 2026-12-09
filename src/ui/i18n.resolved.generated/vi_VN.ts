@@ -6020,6 +6020,7 @@ export const vi_VN: EnTranslations = {
       "blockSearchPlaceholder": "Tên người chơi",
       "blockAction": "Chặn",
       "nowBlocking": "Đã chặn {name}.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "Bỏ chặn {name}",
       "onlineHeader": "Trực Tuyến ({n})",
       "offlineHeader": "Ngoại Tuyến ({n})",

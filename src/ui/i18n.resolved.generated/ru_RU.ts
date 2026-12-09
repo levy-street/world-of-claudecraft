@@ -6020,6 +6020,7 @@ export const ru_RU: EnTranslations = {
       "blockSearchPlaceholder": "Имя персонажа",
       "blockAction": "Заблокировать",
       "nowBlocking": "{name} заблокирован.",
+      "searchUnavailable": "Поиск игроков сейчас недоступен. Повторите попытку чуть позже.",
       "stopBlockingTitle": "Разблокировать {name}",
       "onlineHeader": "В сети ({n})",
       "offlineHeader": "Не в сети ({n})",

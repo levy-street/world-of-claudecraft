@@ -9,25 +9,55 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "es_ES": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "fr_FR": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "fr_CA": [
+    "hudChrome.social.searchUnavailable"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "de_DE": [
+    "hudChrome.social.searchUnavailable"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.social.searchUnavailable"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "nl_NL": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "pl_PL": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "id_ID": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "tr_TR": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "sv_SE": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "vi_VN": [
+    "hudChrome.social.searchUnavailable"
+  ],
+  "da_DK": [
+    "hudChrome.social.searchUnavailable"
+  ]
 };

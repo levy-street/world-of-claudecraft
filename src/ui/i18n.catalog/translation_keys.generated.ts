@@ -17795,6 +17795,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.social.roster.result.notLeader'
   | 'hudChrome.social.roster.result.retry'
   | 'hudChrome.social.roster.seats'
+  | 'hudChrome.social.searchUnavailable'
   | 'hudChrome.social.stopBlockingTitle'
   | 'hudChrome.social.who.allClasses'
   | 'hudChrome.social.who.capped'

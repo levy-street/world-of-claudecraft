@@ -718,7 +718,11 @@ export class MailboxWindow {
         return;
       }
       this.recipientSuggestTimer = window.setTimeout(async () => {
-        const results = await this.deps.world().searchCharacters(q);
+        // A failed search just shows no suggestions; sending validates the name.
+        const results = await this.deps
+          .world()
+          .searchCharacters(q)
+          .catch(() => []);
         const filtered = recipientSuggestions(
           results,
           this.deps.world().player.name,

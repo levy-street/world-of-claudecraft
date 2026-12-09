@@ -4430,15 +4430,13 @@ export class ClientWorld extends ReconWireState implements IWorld {
   async searchCharacters(query: string): Promise<CharacterSearchResult[]> {
     const q = query.trim();
     if (!q) return [];
-    try {
-      const res = await fetch(apiUrl(`/api/search?q=${encodeURIComponent(q)}`, this.base), {
-        headers: { Authorization: `Bearer ${this.token}` },
-      });
-      if (!res.ok) return [];
-      return (await res.json()).results ?? [];
-    } catch {
-      return [];
-    }
+    // A failed search REJECTS rather than resolving empty: an empty list means
+    // "no such player", and a rate-limited or offline search must not say that.
+    const res = await fetch(apiUrl(`/api/search?q=${encodeURIComponent(q)}`, this.base), {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+    if (!res.ok) throw new Error(`character search failed: HTTP ${res.status}`);
+    return (await res.json()).results ?? [];
   }
   // Reads the EXISTING public character sheet, the same one behind the
   // unauthenticated /c/:name page, so a chat-name lookup exposes nothing that

@@ -3507,6 +3507,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.blockSearchPlaceholder': 'プレイヤー名',
   'hudChrome.social.blockAction': 'ブロック',
   'hudChrome.social.nowBlocking': '{name} をブロックしました。',
+  'hudChrome.social.searchUnavailable':
+    '現在プレイヤー検索を利用できません。しばらくしてからもう一度お試しください。',
   'hudChrome.social.blockedTab': 'ブロック',
   'hudChrome.social.who.searchPlaceholder': '名前、ゾーン、またはギルド',
   'hudChrome.social.who.search': '検索',

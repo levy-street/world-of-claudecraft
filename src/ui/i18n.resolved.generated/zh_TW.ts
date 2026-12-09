@@ -6020,6 +6020,7 @@ export const zh_TW: EnTranslations = {
       "blockSearchPlaceholder": "玩家名稱",
       "blockAction": "封鎖",
       "nowBlocking": "已封鎖 {name}。",
+      "searchUnavailable": "玩家搜尋暫時無法使用，請稍後再試。",
       "stopBlockingTitle": "取消對 {name} 的封鎖",
       "onlineHeader": "在線 ({n})",
       "offlineHeader": "離線 ({n})",
