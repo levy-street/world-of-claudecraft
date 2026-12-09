@@ -4,7 +4,6 @@ import {
   createRiftKitShardRowPool,
   isRiftVoidShard,
   RIFT_KIT_MIRROR_RUNE_MIN,
-  RIFT_KIT_MIRROR_SHAFT_REACH,
   RIFT_KIT_MIRROR_VEIL_CYCLE,
   RIFT_KIT_PALETTES,
   RIFT_VOID_SHARD_CAST_ID,
@@ -347,8 +346,6 @@ describe('rift boss kit fx: Tholaris', () => {
       expect(riftKitMirrorTellInto(tell, t).shaft).toBeGreaterThan(0.3);
     }
     expect(riftKitMirrorTellInto(tell, 0).shaft).toBe(0);
-    expect(RIFT_KIT_MIRROR_SHAFT_REACH).toBeGreaterThan(0.4);
-    expect(RIFT_KIT_MIRROR_SHAFT_REACH).toBeLessThan(0.8);
     // It turns (a living rune, not a static decal).
     expect(riftKitMirrorTellInto(tell, 4).runeSpin).not.toBe(
       riftKitMirrorTellInto(tell, 2).runeSpin,

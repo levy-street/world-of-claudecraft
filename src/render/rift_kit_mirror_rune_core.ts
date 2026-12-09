@@ -8,6 +8,7 @@
 // - the INNER rune: a band at 0.5 to 0.53 and a hexagram of thin strips
 //   inscribed in it, counter-rotated by the painter.
 // Three-free and deterministic: tests pin the float counts and the extent.
+// riftKitMirrorTellPlaceInto places the whole tell on the real body.
 
 const GLYPHS = 12;
 const BAND_SEGMENTS = 72;
@@ -128,6 +129,67 @@ export function riftKitMirrorRuneOuterInto(out: Float32Array): Float32Array {
       );
     }
   }
+  return out;
+}
+
+// ------------------------------------------------------------ placement
+
+/** Where the tell draws around the real body this frame. */
+export interface RiftKitMirrorTellPlace {
+  /** The drawn body's footprint on the floor (the circle's centre). */
+  x: number;
+  z: number;
+  /** The floor rune's height and radius. */
+  floorY: number;
+  radius: number;
+  /** The hem halo: a written circle wrapped round the robe at its hover
+   *  height, so it reads ON the body from any camera. */
+  hemY: number;
+  hemRadius: number;
+  /** How tall the shaft from the floor rune into the robe stands. */
+  shaftReach: number;
+}
+
+/** The floor rune's radius in body heights (inside the robe's own span, so
+ *  the hem overhangs it from a chase camera). */
+export const RIFT_KIT_MIRROR_RUNE_RADIUS = 0.46;
+/** Hover assumed when the body could not be measured (body heights), and the
+ *  most a measured hover is trusted to (a stray vertex must not float it). */
+export const RIFT_KIT_MIRROR_HOVER_DEFAULT = 0.22;
+export const RIFT_KIT_MIRROR_HOVER_MAX = 0.45;
+/** How far above the lowest hem tip the halo rides (body heights). */
+export const RIFT_KIT_MIRROR_HEM_RISE = 0.16;
+
+/** Place the mirror tell on the REAL body. Playtest: his model floats about
+ *  a fifth of his height off the floor at rift scale, and a wide floor circle
+ *  centred under him projects entirely in front of the hovering robe from a
+ *  chase camera, so it read as a circle on empty floor. The circle now stays
+ *  inside the robe's span, and a halo rides the hem itself.
+ *  - `body`: the real boss's anchor (floor y and body height);
+ *  - `foot`: where his body is DRAWN on the floor (the footprint);
+ *  - `lift`: the measured hover (lowest drawn vertex above his floor), or
+ *    null before the body is measured;
+ *  - `scale`: the tell's breathing scale. */
+export function riftKitMirrorTellPlaceInto(
+  out: RiftKitMirrorTellPlace,
+  body: { y: number; height: number },
+  foot: { x: number; z: number },
+  lift: number | null,
+  scale: number,
+): RiftKitMirrorTellPlace {
+  const h = body.height > 0 ? body.height : 2.1;
+  out.x = foot.x;
+  out.z = foot.z;
+  out.floorY = body.y;
+  out.radius = Math.max(1.4, h * RIFT_KIT_MIRROR_RUNE_RADIUS) * scale;
+  const hover =
+    lift !== null && Number.isFinite(lift)
+      ? Math.min(Math.max(lift, 0), h * RIFT_KIT_MIRROR_HOVER_MAX)
+      : h * RIFT_KIT_MIRROR_HOVER_DEFAULT;
+  // Up into the skirt (not at the lowest tip), so the robe wraps the halo.
+  out.hemY = body.y + hover + h * RIFT_KIT_MIRROR_HEM_RISE;
+  out.hemRadius = out.radius * 0.86;
+  out.shaftReach = hover + h * 0.3;
   return out;
 }
 

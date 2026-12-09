@@ -27,7 +27,6 @@ import type {
 } from '../sim/rift/rift_boss_kit/types';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import {
-  RIFT_KIT_MIRROR_SHAFT_REACH,
   RIFT_VOID_SHARD_DROP_HEIGHT,
   type RiftKitDomePlan,
   type RiftKitMirrorTell,
@@ -48,13 +47,15 @@ import { GlowSlots } from './rift_kit_fx_slots';
 import {
   RIFT_KIT_MIRROR_RUNE_INNER_FLOATS,
   RIFT_KIT_MIRROR_RUNE_OUTER_FLOATS,
+  type RiftKitMirrorTellPlace,
   riftKitMirrorRuneInnerInto,
   riftKitMirrorRuneOuterInto,
+  riftKitMirrorTellPlaceInto,
 } from './rift_kit_mirror_rune_core';
 
 const P: RiftKitPalette = riftKitPalette('arcane');
-const STREAM_MOTES = 9;
-const STREAM_MOTES_LOW = 4;
+const STREAM_MOTES = 14;
+const STREAM_MOTES_LOW = 6;
 const SIGIL_SLOTS = 4;
 const DOME_SPARKLES = 14;
 /** Void shards falling at once (Tholaris drops a few per volley). */
@@ -75,6 +76,20 @@ export class RiftKitVoidFx {
   /** The void shaft from the rune up into his floating robe (outer, core). */
   private readonly runeShaft: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private readonly runeShaftCore: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  /** The written halo round his robe at its hover height (the read that sits
+   *  ON the body from a chase camera; the floor circle alone projected in
+   *  front of the hovering robe). Outer band and counter-turning glyph ring. */
+  private readonly hemRune: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private readonly hemGlow: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  private readonly place: RiftKitMirrorTellPlace = {
+    x: 0,
+    z: 0,
+    floorY: 0,
+    radius: 0,
+    hemY: 0,
+    hemRadius: 0,
+    shaftReach: 0,
+  };
   private staticClock = 0;
   // The identical foot sigils under all four bodies while the mirror stands.
   private readonly sigils: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
@@ -167,12 +182,20 @@ export class RiftKitVoidFx {
     this.runeShaftCore.name = 'rift-kit-mirror-tell-shaft-core';
     this.runeShaft.renderOrder = floorVfxRenderOrder('encounter', 18);
     this.runeShaftCore.renderOrder = floorVfxRenderOrder('encounter', 19);
+    this.hemRune = new THREE.Mesh(this.rune.geometry, res.glow(P.core, 0));
+    this.hemRune.name = 'rift-kit-mirror-tell-hem';
+    this.hemRune.renderOrder = floorVfxRenderOrder('encounter', 20);
+    this.hemGlow = new THREE.Mesh(geo.ring, res.glow(P.accent, 0));
+    this.hemGlow.name = 'rift-kit-mirror-tell-hem-glow';
+    this.hemGlow.renderOrder = floorVfxRenderOrder('encounter', 20);
     for (const m of [
       this.rune,
       this.runeInner,
       this.runePool,
       this.runeShaft,
       this.runeShaftCore,
+      this.hemRune,
+      this.hemGlow,
     ]) {
       m.visible = false;
       m.frustumCulled = false;
@@ -262,6 +285,7 @@ export class RiftKitVoidFx {
     this.glint.visible = this.glintHalo.visible = this.stream.visible = false;
     this.rune.visible = this.runeInner.visible = this.runePool.visible = false;
     this.runeShaft.visible = this.runeShaftCore.visible = false;
+    this.hemRune.visible = this.hemGlow.visible = false;
     for (const s of this.sigils) s.visible = false;
     riftKitBodyVeilBegin();
     this.dome.visible = false;
@@ -423,35 +447,46 @@ export class RiftKitVoidFx {
     // Centred on where his robed body is DRAWN, not his entity point (the
     // model stands off it at rift scale: rift_kit_body_footprint_core.ts).
     const foot = fx.bodies.into(id, real.x, real.z, real.height, this.foot);
-    const fx0 = foot.x;
-    const fz0 = foot.z;
-    // The rune circle: written outer ring, counter-turning hexagram, a soft
-    // violet pool under them. Sized to the boss so it reads past his feet.
-    const r = Math.max(1.9, real.height * 0.62) * t.runeScale;
+    // The whole tell rides the REAL body (riftKitMirrorTellPlaceInto): the
+    // floor circle inside the robe's span, the halo at its measured hover.
+    const at = riftKitMirrorTellPlaceInto(this.place, real, foot, fx.bodies.lift(id), t.runeScale);
+    const fx0 = at.x;
+    const fz0 = at.z;
+    const r = at.radius;
     const spin = fx.calm ? 0.2 * t.runeSpin : t.runeSpin;
     this.rune.visible = this.runeInner.visible = this.runePool.visible = true;
-    this.rune.position.set(fx0, real.y + 0.13, fz0);
+    this.rune.position.set(fx0, at.floorY + 0.13, fz0);
     this.rune.scale.set(r, 1, r);
     this.rune.rotation.y = spin;
     this.rune.material.opacity = t.rune;
-    this.runeInner.position.set(fx0, real.y + 0.14, fz0);
+    this.runeInner.position.set(fx0, at.floorY + 0.14, fz0);
     this.runeInner.scale.set(r, 1, r);
     this.runeInner.rotation.y = -spin * 1.6;
     this.runeInner.material.opacity = t.rune * 0.85;
-    this.runePool.position.set(fx0, real.y + 0.11, fz0);
-    this.runePool.scale.set(r * 1.08, 1, r * 1.08);
-    this.runePool.material.opacity = t.rune * 0.55;
-    // The shaft: a soft violet light rising off the rune into the robe that
-    // floats above it, so circle and body read as one.
-    const reach = real.height * RIFT_KIT_MIRROR_SHAFT_REACH;
+    this.runePool.position.set(fx0, at.floorY + 0.11, fz0);
+    this.runePool.scale.set(r * 1.15, 1, r * 1.15);
+    this.runePool.material.opacity = t.rune * 0.6;
+    // The hem halo: the same written circle wrapped round the robe where it
+    // floats, counter-turning, with a soft band under it.
+    this.hemRune.visible = this.hemGlow.visible = true;
+    this.hemRune.position.set(fx0, at.hemY, fz0);
+    this.hemRune.scale.set(at.hemRadius, 1, at.hemRadius);
+    this.hemRune.rotation.y = -spin * 1.3;
+    this.hemRune.material.opacity = t.rune * 0.95;
+    this.hemGlow.position.set(fx0, at.hemY - 0.04, fz0);
+    this.hemGlow.scale.set(at.hemRadius * 1.02, 1, at.hemRadius * 1.02);
+    this.hemGlow.material.opacity = t.rune * 0.45;
+    // The shaft: violet light rising off the floor rune past the hem into the
+    // robe, so floor circle, halo and body read as one.
+    const reach = at.shaftReach;
     this.runeShaft.visible = this.runeShaftCore.visible = true;
-    this.runeShaft.position.set(fx0, real.y + 0.05, fz0);
-    this.runeShaft.scale.set(r * 0.62, reach, r * 0.62);
+    this.runeShaft.position.set(fx0, at.floorY + 0.05, fz0);
+    this.runeShaft.scale.set(r * 0.5, reach, r * 0.5);
     this.runeShaft.rotation.y = spin * 0.5;
     this.runeShaft.material.opacity = t.shaft;
-    this.runeShaftCore.position.set(fx0, real.y + 0.05, fz0);
-    this.runeShaftCore.scale.set(r * 0.3, reach * 0.9, r * 0.3);
-    this.runeShaftCore.material.opacity = t.shaft * 0.8;
+    this.runeShaftCore.position.set(fx0, at.floorY + 0.05, fz0);
+    this.runeShaftCore.scale.set(r * 0.24, reach * 0.95, r * 0.24);
+    this.runeShaftCore.material.opacity = t.shaft * 0.9;
     const browY = real.y + real.height * 0.9;
     // The glint sits a touch off the crown and drifts on a slow loop, so it
     // reads as a living spark, not a marker.
@@ -465,23 +500,25 @@ export class RiftKitVoidFx {
     this.glintHalo.position.copy(this.glint.position);
     this.glintHalo.scale.setScalar(t.glintSize * 1.5);
     this.glintHalo.material.opacity = t.glint * 0.35;
-    // The thin sparkle stream: motes peeling off the shoulders and rising. It
+    // The rising stream: motes lifting off the floor rune's rim and spiralling
+    // up into the hem halo, so floor circle and body read as one thing. It
     // is part of the tell, so it draws on every preset; low only thins it.
     const motes = fx.low ? STREAM_MOTES_LOW : STREAM_MOTES;
     this.stream.visible = true;
     this.stream.count = motes;
     this.streamMat.opacity = t.stream;
+    const rise = at.hemY + real.height * 0.12 - at.floorY;
     for (let i = 0; i < motes; i++) {
-      const phase = (elapsed * 0.35 + i / motes) % 1;
-      const angle = i * 2.39996 + elapsed * (fx.calm ? 0.2 : 1.1);
-      const r = 0.35 + 0.25 * phase;
+      const phase = (elapsed * 0.45 + i / motes) % 1;
+      const angle = i * 2.39996 + elapsed * (fx.calm ? 0.2 : 0.9);
+      const rr = r * (0.82 - 0.22 * phase);
       this.dummy.position.set(
-        fx0 + Math.cos(angle) * r,
-        real.y + real.height * (0.45 + 0.75 * phase),
-        fz0 + Math.sin(angle) * r,
+        fx0 + Math.cos(angle) * rr,
+        at.floorY + 0.15 + rise * phase,
+        fz0 + Math.sin(angle) * rr,
       );
       this.dummy.rotation.set(0, angle, 0);
-      this.dummy.scale.setScalar(0.05 * (1 - phase) + 0.015);
+      this.dummy.scale.setScalar(0.17 * (1 - phase * 0.6));
       this.dummy.updateMatrix();
       this.stream.setMatrixAt(i, this.dummy.matrix);
     }
