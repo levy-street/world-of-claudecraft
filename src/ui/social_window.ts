@@ -906,9 +906,6 @@ export class SocialWindow {
     // button; if that player left the answer, to the Name header instead of
     // dropping it out of the window's Tab trap.
     const whisperFocus = this.tab === 'who' ? captureFocusKey(body) : null;
-    // The body is the scroller and survives the swap; carry its offset across
-    // explicitly so a refreshed list never jumps under the reader.
-    const scrollTop = body.scrollTop;
     const online = this.deps.world().socialInfo !== null;
     body.innerHTML =
       this.tab === 'raid'
@@ -951,7 +948,6 @@ export class SocialWindow {
         findFocusKey(body, whisperFocus),
         body.querySelector<HTMLElement>('[data-act="who-sort"][data-key="name"]'),
       ]);
-    body.scrollTop = scrollTop;
   }
 
   // The single delegated row handler (click + whisper). Resolves the nearest

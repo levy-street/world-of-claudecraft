@@ -561,24 +561,12 @@ describe('Who tab: 10 s auto-refresh on the slow tick', () => {
     expect(world.whoRequest).not.toHaveBeenCalled();
   });
 
-  it('a refreshed answer keeps the scroll offset and a focused whisper button', () => {
+  it('a refreshed answer keeps the scroller and a focused whisper button', () => {
     const win = openWithAnswer();
+    // The scroll offset lives on .soc-body, which a list refresh keeps (it swaps
+    // only the rows inside), so a browser preserves the offset across the swap.
     const body = root.querySelector('.soc-body') as HTMLElement;
-    // happy-dom has no layout, so model what a real browser may do when the
-    // rows are swapped out from under the scroller: the offset clamps to 0.
-    const proto = Object.getPrototypeOf(body) as object;
-    const inner = (Object.getOwnPropertyDescriptor(proto, 'innerHTML') ??
-      Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML')) as PropertyDescriptor;
-    Object.defineProperty(body, 'innerHTML', {
-      configurable: true,
-      get() {
-        return inner.get?.call(this);
-      },
-      set(html: string) {
-        inner.set?.call(this, html);
-        (this as HTMLElement).scrollTop = 0;
-      },
-    });
+    const list = root.querySelector('.soc-who-list');
     body.scrollTop = 120;
     (root.querySelector('[data-whisper="Mira"]') as HTMLElement).focus();
     world.whoInfo = {
@@ -586,6 +574,8 @@ describe('Who tab: 10 s auto-refresh on the slow tick', () => {
       rows: [{ ...ROSTER.rows[0], zone: 'Thornpeak' }, ...ROSTER.rows.slice(1)],
     };
     win.refreshIfChanged(PERIOD);
+    expect(root.querySelector('.soc-who-list')).not.toBe(list);
+    expect(root.querySelector('.soc-body')).toBe(body);
     expect(body.scrollTop).toBe(120);
     const focused = document.activeElement as HTMLElement | null;
     expect(focused?.dataset.whisper).toBe('Mira');
