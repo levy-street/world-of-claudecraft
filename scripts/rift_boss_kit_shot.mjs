@@ -409,7 +409,24 @@ const scenes = {
     await shot('durgan-charge-mark');
     await hold(1150);
     await shot('durgan-charge-rush');
-    await hold(700);
+    await hold(500);
+    // The daze reads on his head: face him square from a few strides off,
+    // the camera low enough that the whole of him (crown and stars) frames.
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const b = sim.entities.get(window.__kit.bossId);
+      const p = sim.player;
+      const away = b.facing + Math.PI * 0.25;
+      p.pos = { ...p.pos, x: b.pos.x + Math.sin(away) * 11, z: b.pos.z + Math.cos(away) * 11 };
+      p.prevPos = { ...p.pos };
+      p.facing = Math.atan2(b.pos.x - p.pos.x, b.pos.z - p.pos.z);
+      p.prevFacing = p.facing;
+      const input = window.__game.input;
+      input.camYaw = p.facing;
+      input.camPitch = 0.12;
+      input.camDist = 13;
+    });
+    await hold(500);
     await shot('durgan-charge-dazed');
     await leave();
   },
@@ -427,7 +444,39 @@ const scenes = {
     await force('heart');
     await hold(1200);
     await force('echo');
-    await hold(200);
+    // Frame the blink side-on: the frozen echo where he stood, the frost
+    // streak, and him reforming at the far end, all in one shot.
+    // The timer fires a tick or two later: wait for the blink to land.
+    for (let i = 0; i < 20; i++) {
+      const seen = await page.evaluate(() => {
+        const sim = window.__game.sim;
+        const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+        return !!inst?.riftBossKit?.effects.some((e) => e.kind === 'blink');
+      });
+      if (seen) break;
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const bv = inst?.riftBossKit?.effects.find((e) => e.kind === 'blink');
+      if (!bv) return;
+      const mx = (bv.fromX + bv.toX) / 2;
+      const mz = (bv.fromZ + bv.toZ) / 2;
+      const dx = bv.toX - bv.fromX;
+      const dz = bv.toZ - bv.fromZ;
+      const d = Math.hypot(dx, dz) || 1;
+      const p = sim.player;
+      p.pos = { ...p.pos, x: mx + (-dz / d) * 9, z: mz + (dx / d) * 9 };
+      p.prevPos = { ...p.pos };
+      p.facing = Math.atan2(mx - p.pos.x, mz - p.pos.z);
+      p.prevFacing = p.facing;
+      const input = window.__game.input;
+      input.camYaw = p.facing;
+      input.camPitch = 0.3;
+      input.camDist = 9;
+    });
+    await hold(180);
     await shot('kaelvyr-blink');
     await hold(1400);
     await page.evaluate(() => {
