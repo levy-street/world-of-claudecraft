@@ -103,12 +103,13 @@ export class BoneFormActionBarController {
       this.writers.toggleClass(document.body, 'wearing-bone-form', active);
       this.writers.setDisplay(this.root, active ? 'grid' : 'none');
       this.lastSec = -1;
-      if (active) this.writers.setText(this.title, t('hudChrome.boneForm.title'));
     }
     if (!active) return;
     const sec = Math.ceil(boneFormRemaining(p));
     if (sec !== this.lastSec) {
       this.lastSec = sec;
+      // The title rides the once-a-second repaint too, so a locale switch lands within a second.
+      this.writers.setText(this.title, t('hudChrome.boneForm.title'));
       this.writers.setText(
         this.status,
         t('hudChrome.boneForm.remaining', { seconds: formatNumber(sec) }),
