@@ -297,6 +297,7 @@ describe('rift boss kit fx: layers and presets', () => {
       'corruption-mark',
       'duel-ring',
       'duel-bars',
+      'duel-repel',
       'shard-impact',
       'shard-fall',
       'tether-shackle',

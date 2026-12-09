@@ -107,6 +107,8 @@ export type RiftKitLayer =
   | 'duel-bars'
   | 'duel-embers'
   | 'duel-result'
+  // the closed ring throwing an outsider back (wall flare + impact burst)
+  | 'duel-repel'
   // Durgan's ranked-room readability accent
   | 'brute-accent'
   // Kaelvyr
@@ -202,6 +204,7 @@ export const RIFT_KIT_REQUIRED_LAYERS: readonly RiftKitLayer[] = [
   'duel-ring',
   'duel-bars',
   'duel-result',
+  'duel-repel',
   'brute-accent',
   'heart-crystal',
   'heart-ring',
@@ -418,7 +421,7 @@ const FISSURE_ERUPT: readonly RiftKitLayer[] = ['fissure-erupt', 'fissure-embers
 // riftKitCinderWarningsInto); the kit draws the shelter and the blast.
 const CINDER_FALLING: readonly RiftKitLayer[] = ['cinder-shelter'];
 const CINDER_BLAST: readonly RiftKitLayer[] = ['cinder-blast'];
-const DUEL_REPEL: readonly RiftKitLayer[] = ['duel-ring'];
+const DUEL_REPEL: readonly RiftKitLayer[] = ['duel-ring', 'duel-repel'];
 const DUEL_LIVE: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-posts', 'duel-embers'];
 const DUEL_RESULT: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-result'];
 
