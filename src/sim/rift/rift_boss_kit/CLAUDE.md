@@ -34,7 +34,7 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   `kitFloorProbe` (the room's collision + floor lift for placement).
 - `placement.ts`: PURE placement rules (spaced telegraph spots, strands on flat
   floor only, fissure lines trimmed to the floor, the charge lane and the pillar it
-  hits). Pinned by `tests/rift_boss_kit_feedback.test.ts`.
+  hits, the room's four corners for Tholaris's mirrors). Pinned by `tests/rift_boss_kit_feedback.test.ts`.
 
 ## Rules
 - Tunables live in `content/rift/rift_boss_kit_tuning.ts` ONLY. Damage bands are

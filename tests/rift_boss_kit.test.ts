@@ -266,7 +266,7 @@ describe('rank S', () => {
     // fire on a kit boss: the rank list names only the kit slots.
     expect(events.some((e) => e.type === 'riftDeathZoneSpawn')).toBe(false);
     expect(boss.auras.some((a) => a.id === 'stoneskin')).toBe(false);
-    // The A/S tempo: void shards fall too.
+    // Void shards fall at every rank from B (playtest round 4).
     expect(seenKinds(events).has('shard')).toBe(true);
   });
 });

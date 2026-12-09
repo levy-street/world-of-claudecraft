@@ -6,7 +6,7 @@
 //       shatter harmlessly; fail and they burst on everyone.
 //   (b) Void Mirror: a short cast, then a few seconds of reflected spells.
 //       Direct spell hits bounce back into their casters; stop casting.
-//   (c) Void Shards (A and S, the tempo slot): telegraphed shards fall from the
+//   (c) Void Shards (B and up, with the reflect): telegraphed shards fall from the
 //       ceiling, one near each of a few players and the rest spread across the
 //       room, never closer than `minSpacing` to each other, so there are
 //       always real gaps to stand in.
@@ -17,8 +17,8 @@ import { createMob } from '../../entity';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { spacedSpots } from './placement';
-import { mirrorAnchors, mirrorFound, reflectedAmount, voidShardCount } from './rules';
+import { roomCornerAnchors, spacedSpots } from './placement';
+import { mirrorFound, reflectedAmount, voidShardCount } from './rules';
 import {
   addEffect,
   clearBossBar,
@@ -50,17 +50,28 @@ function dropCopies(ctx: SimContext, ids: readonly number[]): void {
   for (const id of ids) if (ctx.entities.has(id)) ctx.dropEntity(id);
 }
 
-export function startMirror(ctx: SimContext, boss: Entity, state: RiftBossKitState): void {
+export function startMirror(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  state: RiftBossKitState,
+): void {
   const template = MOBS[boss.templateId];
   if (!template) return;
-  const anchors = mirrorAnchors(
-    boss.pos,
-    M.ringRadius,
-    M.copies + 1,
-    ctx.rng.range(0, Math.PI * 2),
-  );
+  // One standing point per corner of the room (the copies spread right out:
+  // finding him means looking round the whole room, not one tight ring).
+  const probe = kitFloorProbe(ctx, inst);
+  const anchors = roomCornerAnchors(probe, boss.pos, probe.lift(boss.pos.x, boss.pos.z), {
+    bodyRadius: 1,
+    inset: M.cornerInset,
+    maxReach: M.cornerMaxReach,
+    minReach: M.cornerMinReach,
+  }).slice(0, M.copies + 1);
   const realSlot = ctx.rng.int(0, anchors.length - 1);
-  const center = { x: boss.pos.x, z: boss.pos.z };
+  const center = {
+    x: anchors.reduce((s, a) => s + a.x, 0) / anchors.length,
+    z: anchors.reduce((s, a) => s + a.z, 0) / anchors.length,
+  };
   const copyIds: number[] = [];
   anchors.forEach((at, slot) => {
     if (slot === realSlot) return;
