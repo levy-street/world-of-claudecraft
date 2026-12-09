@@ -11,6 +11,10 @@ import {
   resolvedCharacterForm,
 } from '../src/render/characters/form_visual_selection_core';
 import { VISUALS } from '../src/render/characters/manifest';
+import {
+  RIFT_SKELETON_BONE,
+  RIFT_SKELETON_FORM_HEIGHT,
+} from '../src/render/characters/rift_kit_form_looks';
 
 function maskFor(auras: ReadonlyArray<{ kind: string; id?: string }>): number {
   return auras.reduce((mask, aura) => mask | characterFormMaskForAura(aura), 0);
@@ -410,9 +414,26 @@ describe("Ossenth's rift kit skeletons", () => {
   it('both skeleton auras wear the shipped skeleton rig on the polymorph slot', () => {
     expect(requestedCharacterForm(maskFor([curse]))).toBe('sheep');
     expect(requestedCharacterForm(maskFor([divide]))).toBe('sheep');
-    expect(characterFormAssetKey('form_sheep', [curse])).toBe('form_trick_skeleton');
-    expect(characterFormAssetKey('form_sheep', [divide])).toBe('form_trick_skeleton');
-    expect(VISUALS.form_trick_skeleton).toBeDefined();
+    expect(characterFormAssetKey('form_sheep', [curse])).toBe('form_rift_skeleton');
+    expect(characterFormAssetKey('form_sheep', [divide])).toBe('form_rift_skeleton');
+    expect(VISUALS.form_rift_skeleton).toBeDefined();
+  });
+  it('the cursed body reads as the player: player-sized or taller, in lit bone', () => {
+    // Playtest: the costume skeleton (2.05) stood a head and a half under the
+    // player it replaced, in the atlas's dark grey, lost on the Boneyard floor.
+    const def = VISUALS.form_rift_skeleton;
+    const minion = VISUALS.skel_minion;
+    expect(def?.url).toBe(minion?.url);
+    expect(def?.clips).toBe(minion?.clips);
+    expect(def?.height).toBe(RIFT_SKELETON_FORM_HEIGHT);
+    expect(def?.height ?? 0).toBeGreaterThanOrEqual(VISUALS.player_warrior?.height ?? 99);
+    expect(def?.height ?? 0).toBeLessThanOrEqual((VISUALS.player_warrior?.height ?? 0) * 1.2);
+    expect(def?.tint).toBe(RIFT_SKELETON_BONE);
+    expect(def?.tintStrength ?? 0).toBeGreaterThan(0.3);
+    expect(def?.selfIllumination ?? 0).toBeGreaterThan(0.2);
+    // The seasonal costume keeps its own size and look.
+    expect(VISUALS.form_trick_skeleton?.height).toBe(2.05);
+    expect(VISUALS.form_trick_skeleton?.tint).toBeUndefined();
   });
   it('the id alone picks it: another internal_cd aura, or the id on another kind, wears nothing', () => {
     expect(maskFor([{ kind: 'internal_cd', id: 'rift_kit_bone_wall' }])).toBe(0);

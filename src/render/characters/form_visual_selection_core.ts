@@ -83,6 +83,7 @@ export type CharacterFormAssetKey =
   | 'form_foreman'
   | 'form_trick_bat'
   | 'form_trick_skeleton'
+  | 'form_rift_skeleton'
   | 'form_costume_ghost'
   | 'form_costume_goblin'
   | 'form_puppet_strawling'
@@ -117,11 +118,11 @@ function puppetFormAsset(aura: AuraIdentity): CharacterFormAssetKey | null {
 
 /** Ossenth's skeletons (ranked rift necro kit, sim/rift/rift_boss_kit/necro.ts):
  *  the Skeletal Curse and a Grave Divide skeleton wear the shipped skeleton
- *  rig on the polymorph slot. The aura is kind 'internal_cd' (the kit owns the
+ *  rig on the polymorph slot, at a player's size in bone (rift_kit_form_looks.ts). The aura is kind 'internal_cd' (the kit owns the
  *  rules: the spellbook lock rides extra_action.ts), so the id alone picks it. */
 const RIFT_KIT_FORM_ASSETS: Readonly<Record<string, CharacterFormAssetKey>> = {
-  [RIFT_KIT_AURA.skeleton]: 'form_trick_skeleton',
-  [RIFT_KIT_AURA.skeletonDivide]: 'form_trick_skeleton',
+  [RIFT_KIT_AURA.skeleton]: 'form_rift_skeleton',
+  [RIFT_KIT_AURA.skeletonDivide]: 'form_rift_skeleton',
 };
 
 function riftKitFormAsset(aura: AuraIdentity): CharacterFormAssetKey | null {

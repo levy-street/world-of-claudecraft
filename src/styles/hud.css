@@ -177,6 +177,14 @@
   .bone-form-bar .vehicle-action-slots {
     justify-content: center;
   }
+  /* The docked player frame drops into the hidden bars' row, so the stock target
+     seat (level with it over the action bar) drops by the same socket row: the
+     pair stays level and the target frame no longer paints over the bone bar.
+     A transform, like the pad bar's lift, so a dragged seat keeps its position;
+     touch pins its own seat and the pad bar has its own lift. */
+  body.wearing-bone-form:not(.mobile-touch):not(.xhb-mode) #target-frame {
+    transform: translateY(calc(var(--socket-size) + var(--socket-row-gap)));
+  }
 
   /* The forge workshop panel: timing meter over a heat gauge over Strike / Stoke.
      A `.panel` overlay centred in the upper third above the HUD bars (the
