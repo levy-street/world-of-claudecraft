@@ -29,6 +29,7 @@ import {
 } from './arcane';
 import { clearBrute, startCharge, startDuel, startPillars, tickBruteEffects } from './brute';
 import { clearEmber, startEruption, startHeat, tickEmberEffects } from './ember';
+import { startEmberRain } from './ember_rain';
 import { clearFrost, startEcho, startFrostStrike, startHeart, tickFrostEffects } from './frost';
 import { clearNecro, startDivide, startSkeleton, tickNecroEffects } from './necro';
 import { riftKitCadence, riftKitSlots, softEnrageStacks } from './rules';
@@ -261,6 +262,16 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       busy: true,
       retrySec: 1,
       start: (ctx, inst, boss, state) => startEruption(ctx, inst, boss, state),
+    },
+    {
+      // Playtest round 4: meteors and a safe spot, like the raid fire boss.
+      key: 'emberRain',
+      firstSec: T.emberRain.firstSec,
+      everySec: T.emberRain.everySec,
+      slot: 'b',
+      busy: true,
+      retrySec: 1,
+      start: (ctx, inst, boss, state, players) => startEmberRain(ctx, inst, boss, state, players),
     },
   ],
 };

@@ -14698,6 +14698,8 @@ export const ko_KR: EnTranslations = {
           "discharge": "열기 방출",
           "overheat": "과열",
           "eruption": "용광로 분출",
+          "emberRain": "잿불 우박",
+          "forgeBlast": "용광로 폭발",
           "charge": "균열 돌진",
           "dazed": "멍해짐",
           "skyStrike": "하늘의 낙뢰",
@@ -14721,7 +14723,8 @@ export const ko_KR: EnTranslations = {
           "emberEruption": "용광로 바닥이 갈라진다!",
           "bruteCharge": "도망칠 곳은 없다!",
           "bruteDazed": "크아악! 내 머리!",
-          "bruteSolo": "혼자뿐이냐? 맞붙일 상대도 없군. 아쉽구나."
+          "bruteSolo": "혼자뿐이냐? 맞붙일 상대도 없군. 아쉽구나.",
+          "emberRain": "피난처로 들어가라, 아니면 불타라!"
         },
         "log": {
           "corruptionMarked": "심연의 부패가 몸에 스며듭니다. 파열하기 전에 정화하세요!",

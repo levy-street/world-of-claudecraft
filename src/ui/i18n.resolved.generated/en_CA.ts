@@ -14698,6 +14698,8 @@ export const en_CA: EnTranslations = {
           "discharge": "Heat Discharge",
           "overheat": "Overheated",
           "eruption": "Forge Eruption",
+          "emberRain": "Cinder Hail",
+          "forgeBlast": "Forge Blast",
           "charge": "Riftsunder Charge",
           "dazed": "Dazed",
           "skyStrike": "Skyfall",
@@ -14721,7 +14723,8 @@ export const en_CA: EnTranslations = {
           "emberEruption": "The forge floor breaks!",
           "bruteCharge": "Nowhere to run!",
           "bruteDazed": "Graah! My head!",
-          "bruteSolo": "Only one of you? No one to pit you against. Shame."
+          "bruteSolo": "Only one of you? No one to pit you against. Shame.",
+          "emberRain": "Into the shelter, or burn!"
         },
         "log": {
           "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",

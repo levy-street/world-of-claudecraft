@@ -21,6 +21,7 @@ import {
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
+import { clearEmberRain, tickEmberRain } from './ember_rain';
 import { fissureCentres, type KitSegment, onAnyLine, trimLineToFloor } from './placement';
 import { dischargeAmount, heatDamageMult, heatRate, riftKitSlots } from './rules';
 import {
@@ -174,6 +175,7 @@ export function tickEmberEffects(
       e.remaining -= DT;
       if (e.remaining <= 1e-6) removeEffect(state, e.id);
     } else if (e.kind === 'fissure') tickFissure(ctx, boss, state, e, players);
+    else if (e.kind === 'emberRain') tickEmberRain(ctx, boss, state, e, players);
   }
   const view = heatView(state);
   if (!view) return;
@@ -285,6 +287,7 @@ export function clearEmber(
     boss.riftKitHold = false;
     clearBossBar(boss, RIFT_KIT_NAMES.eruption);
   }
+  clearEmberRain(boss, state);
   for (const id of state.heat.keys()) {
     const p = ctx.entities.get(id);
     if (p) removeAuraById(ctx, p, RIFT_KIT_AURA.heat);

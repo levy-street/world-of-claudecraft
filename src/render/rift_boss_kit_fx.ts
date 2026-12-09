@@ -267,6 +267,9 @@ export class RiftBossKitFx {
           case 'fissure':
             this.emberFx.fissure(e, id);
             break;
+          case 'emberRain':
+            this.emberFx.emberRain(e, id);
+            break;
           case 'duel':
             this.duelFx.duel(e, id);
             break;

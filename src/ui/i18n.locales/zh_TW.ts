@@ -24465,6 +24465,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.skeletonCursed':
     '你的血肉剝落了。使用你的骨之快捷列：用利爪撕裂爪牙，為盟友築起骨牆，或對他爆裂。',
   'sim.rift.kit.log.shadesMend': '墓穴之影沉入奧森斯體內，修補了他的骨骼。',
+  'sim.rift.kit.name.emberRain': '餘燼之雹',
+  'sim.rift.kit.name.forgeBlast': '熔爐爆裂',
+  'sim.rift.kit.yell.emberRain': '躲進庇護所，否則就燒成灰吧！',
   'sim.rift.kit.yell.bruteSolo': '只有你一個？連個對手都湊不出來。可惜。',
   'sim.rift.kit.log.corruptionRupture': '深淵在你體內破裂！立刻淨化，否則它會不斷撕扯你。',
   'sim.rift.kit.log.duelSolo': '碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。',

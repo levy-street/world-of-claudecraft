@@ -325,6 +325,27 @@ export interface RiftKitFissureView extends EffectBase {
   lines: RiftKitLine[];
   halfWidth: number;
 }
+/** Mavrok's Cinder Hail: the shelter (the one safe circle) and the meteors
+ *  falling across the room. A meteor's telegraph runs from `at - fall` to
+ *  `at` seconds into the call (elapsed = total - remaining); `landed` flips
+ *  when it hits. 'blast': the Forge Blast went off outside the shelter. */
+export interface RiftKitEmberRainView extends EffectBase {
+  kind: 'emberRain';
+  phase: 'falling' | 'blast';
+  bossId: number;
+  shelterX: number;
+  shelterZ: number;
+  shelterRadius: number;
+  meteors: {
+    id: number;
+    x: number;
+    z: number;
+    radius: number;
+    at: number;
+    fall: number;
+    landed: boolean;
+  }[];
+}
 /** Mavrok: a player discharging their heat into him (`power` = heat/max). */
 export interface RiftKitDischargeView extends EffectBase {
   kind: 'discharge';
@@ -354,6 +375,7 @@ export type RiftKitEffectView =
   | RiftKitChargeView
   | RiftKitBlinkView
   | RiftKitFissureView
+  | RiftKitEmberRainView
   | RiftKitHeartView
   | RiftKitHeartPassView
   | RiftKitFrostStrikeView

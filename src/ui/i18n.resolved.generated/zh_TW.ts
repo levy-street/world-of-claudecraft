@@ -14698,6 +14698,8 @@ export const zh_TW: EnTranslations = {
           "discharge": "熱能釋放",
           "overheat": "過熱",
           "eruption": "熔爐噴發",
+          "emberRain": "餘燼之雹",
+          "forgeBlast": "熔爐爆裂",
           "charge": "裂隙衝鋒",
           "dazed": "暈眩",
           "skyStrike": "天降雷擊",
@@ -14721,7 +14723,8 @@ export const zh_TW: EnTranslations = {
           "emberEruption": "熔爐的地面裂開了！",
           "bruteCharge": "無處可逃！",
           "bruteDazed": "呃啊！我的頭！",
-          "bruteSolo": "只有你一個？連個對手都湊不出來。可惜。"
+          "bruteSolo": "只有你一個？連個對手都湊不出來。可惜。",
+          "emberRain": "躲進庇護所，否則就燒成灰吧！"
         },
         "log": {
           "corruptionMarked": "深淵腐化滲入了你的身體。在它破裂之前淨化它！",

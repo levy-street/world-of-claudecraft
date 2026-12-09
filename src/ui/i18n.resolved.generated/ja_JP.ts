@@ -14698,6 +14698,8 @@ export const ja_JP: EnTranslations = {
           "discharge": "熱の放出",
           "overheat": "過熱",
           "eruption": "鍛冶場の噴火",
+          "emberRain": "燃え殻の雹",
+          "forgeBlast": "炉の爆風",
           "charge": "裂界の突進",
           "dazed": "朦朧",
           "skyStrike": "天墜の雷",
@@ -14721,7 +14723,8 @@ export const ja_JP: EnTranslations = {
           "emberEruption": "鍛冶場の床が裂けるぞ!",
           "bruteCharge": "逃げ場はないぞ!",
           "bruteDazed": "ぐあっ!頭が!",
-          "bruteSolo": "一人きりか? 戦わせる相手もおらんとは。残念だ。"
+          "bruteSolo": "一人きりか? 戦わせる相手もおらんとは。残念だ。",
+          "emberRain": "避難所へ入れ、さもなくば燃え尽きろ!"
         },
         "log": {
           "corruptionMarked": "深淵の腐敗があなたに染み込む。破裂する前に浄化せよ！",

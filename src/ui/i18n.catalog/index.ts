@@ -1369,6 +1369,8 @@ export const en = {
           discharge: 'Heat Discharge',
           overheat: 'Overheated',
           eruption: 'Forge Eruption',
+          emberRain: 'Cinder Hail',
+          forgeBlast: 'Forge Blast',
           charge: 'Riftsunder Charge',
           dazed: 'Dazed',
           skyStrike: 'Skyfall',
@@ -1394,6 +1396,7 @@ export const en = {
           bruteCharge: 'Nowhere to run!',
           bruteDazed: 'Graah! My head!',
           bruteSolo: 'Only one of you? No one to pit you against. Shame.',
+          emberRain: 'Into the shelter, or burn!',
         },
         // The personal log lines the kits emit.
         log: {

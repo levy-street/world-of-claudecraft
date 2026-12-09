@@ -315,3 +315,63 @@ export function roomCornerAnchors(
   }
   return out;
 }
+
+/**
+ * Mavrok's Cinder Hail shelter: one safe circle of `radius` on the open floor of
+ * the `refLift` tier, at least `minBossDist` from the boss, and within
+ * `maxReach` of every player along a straight walkable line (so all of them can
+ * reach it before the blast). Tries spots round the players' centroid
+ * (two draws per try, always), then sweeps bearings round the boss (no draws).
+ * Null when nothing fits.
+ */
+export function shelterSpot(
+  draw: (lo: number, hi: number) => number,
+  probe: FloorProbe,
+  opts: {
+    players: readonly Pt[];
+    boss: Pt;
+    radius: number;
+    minBossDist: number;
+    maxReach: number;
+    refLift: number;
+    attempts: number;
+  },
+): Pt | null {
+  if (opts.players.length === 0) return null;
+  let cx = 0;
+  let cz = 0;
+  for (const p of opts.players) {
+    cx += p.x;
+    cz += p.z;
+  }
+  cx /= opts.players.length;
+  cz /= opts.players.length;
+  const fits = (p: Pt): boolean => {
+    if (!probe.open(p.x, p.z, opts.radius)) return false;
+    if (Math.abs(probe.lift(p.x, p.z) - opts.refLift) > 0.08) return false;
+    if (Math.hypot(p.x - opts.boss.x, p.z - opts.boss.z) < opts.minBossDist) return false;
+    for (const q of opts.players) {
+      if (Math.hypot(p.x - q.x, p.z - q.z) > opts.maxReach) return false;
+      if (!flatWalk(probe, q, p, 0.3, opts.refLift, 0.08, 1.5)) return false;
+    }
+    return true;
+  };
+  for (let attempt = 0; attempt < opts.attempts; attempt++) {
+    const a = draw(0, Math.PI * 2);
+    const d = draw(opts.radius, Math.max(opts.radius + 0.01, opts.maxReach * 0.6));
+    const p = { x: cx + Math.sin(a) * d, z: cz + Math.cos(a) * d };
+    if (fits(p)) return p;
+  }
+  // Fallback (no draws): sweep sixteen bearings round the boss at growing
+  // distances, the bearing through the group first.
+  const base = Math.atan2(cx - opts.boss.x, cz - opts.boss.z);
+  for (let reach = opts.minBossDist; reach <= opts.minBossDist + opts.maxReach; reach += 1.5) {
+    for (let k = 0; k < 16; k++) {
+      const turn = ((k + 1) >> 1) * (k % 2 === 1 ? 1 : -1);
+      const a = base + (turn * Math.PI) / 8;
+      const p = { x: opts.boss.x + Math.sin(a) * reach, z: opts.boss.z + Math.cos(a) * reach };
+      if (fits(p)) return p;
+    }
+  }
+  return null;
+}

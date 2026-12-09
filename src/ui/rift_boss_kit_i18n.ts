@@ -43,6 +43,7 @@ export const RIFT_KIT_YELLS = {
   bruteCharge: 'Nowhere to run!',
   bruteDazed: 'Graah! My head!',
   bruteSolo: 'Only one of you? No one to pit you against. Shame.',
+  emberRain: 'Into the shelter, or burn!',
 } as const;
 
 /** Personal log lines: catalog leaf (sim.rift.kit.log.*) -> the exact English. */

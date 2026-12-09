@@ -25775,6 +25775,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.skeletonCursed':
     '肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。',
   'sim.rift.kit.log.shadesMend': '墓の影がオセンスに沈み込み、その骨を繕う。',
+  'sim.rift.kit.name.emberRain': '燃え殻の雹',
+  'sim.rift.kit.name.forgeBlast': '炉の爆風',
+  'sim.rift.kit.yell.emberRain': '避難所へ入れ、さもなくば燃え尽きろ!',
   'sim.rift.kit.yell.bruteSolo': '一人きりか? 戦わせる相手もおらんとは。残念だ。',
   'sim.rift.kit.log.corruptionRupture': '深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。',
   'sim.rift.kit.log.duelSolo': 'リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。',

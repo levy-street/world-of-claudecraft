@@ -14698,6 +14698,8 @@ export const ru_RU: EnTranslations = {
           "discharge": "Выброс жара",
           "overheat": "Перегрев",
           "eruption": "Извержение горнила",
+          "emberRain": "Пепельный град",
+          "forgeBlast": "Взрыв горна",
           "charge": "Разрывающий рывок",
           "dazed": "Головокружение",
           "skyStrike": "Небесный удар",
@@ -14721,7 +14723,8 @@ export const ru_RU: EnTranslations = {
           "emberEruption": "Пол кузни трескается!",
           "bruteCharge": "Бежать некуда!",
           "bruteDazed": "Гра-а! Моя голова!",
-          "bruteSolo": "Только один? Даже стравить не с кем. Жаль."
+          "bruteSolo": "Только один? Даже стравить не с кем. Жаль.",
+          "emberRain": "В укрытие, или сгорите!"
         },
         "log": {
           "corruptionMarked": "Порча бездны проникает в вас. Очиститесь, пока она не прорвалась!",

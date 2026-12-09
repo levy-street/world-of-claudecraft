@@ -25775,6 +25775,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.skeletonCursed':
     '살이 떨어져 나간다. 뼈 바를 사용하라: 할퀴기로 하수인을 찢고, 아군에게 장벽을 세우거나, 그에게 폭발을 날려라.',
   'sim.rift.kit.log.shadesMend': '무덤 그림자들이 오센스에게 스며들어 그의 뼈를 고친다.',
+  'sim.rift.kit.name.emberRain': '잿불 우박',
+  'sim.rift.kit.name.forgeBlast': '용광로 폭발',
+  'sim.rift.kit.yell.emberRain': '피난처로 들어가라, 아니면 불타라!',
   'sim.rift.kit.yell.bruteSolo': '혼자뿐이냐? 맞붙일 상대도 없군. 아쉽구나.',
   'sim.rift.kit.log.corruptionRupture': '심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.',
   'sim.rift.kit.log.duelSolo': '균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.',
