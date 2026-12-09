@@ -83,8 +83,9 @@ describe('character typeahead search', () => {
     expect(params).toEqual([expect.any(String), 'Bo%', 8, 'Bo']);
   });
 
-  it('runs no query for a blank search', async () => {
+  it('runs no query for a blank or one-character search', async () => {
     await expect(searchCharacters('   ')).resolves.toEqual([]);
+    await expect(searchCharacters(' B ')).resolves.toEqual([]);
     expect(dbMock.query).not.toHaveBeenCalled();
   });
 

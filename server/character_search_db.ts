@@ -14,6 +14,8 @@
 // exact-match key is explicit and collation-independent. The rest keep the
 // historical `name` order.
 
+import { MIN_CHARACTER_NAME_LENGTH } from '../src/sim/character_name';
+
 /** Hard ceiling on rows one search may return, whatever the caller asks. */
 export const CHARACTER_SEARCH_MAX_LIMIT = 20;
 
@@ -22,7 +24,9 @@ export const CHARACTER_SEARCH_SQL = `SELECT name, class AS cls, level FROM chara
      ORDER BY (lower(name) = lower($4)) DESC, name LIMIT $3`;
 
 /**
- * Parameters for {@link CHARACTER_SEARCH_SQL}, or null for a blank query.
+ * Parameters for {@link CHARACTER_SEARCH_SQL}, or null when the trimmed query
+ * is shorter than the shortest legal character name (no exact match is
+ * possible, and a one-letter prefix is the widest scan, so it never runs).
  * `$2` is the LIKE prefix pattern with the input's own wildcards escaped so
  * they cannot widen the match; `$4` is the raw trimmed term for the exact-match
  * rank (compared with `=`, so it needs no escaping).
@@ -33,7 +37,7 @@ export function characterSearchParams(
   limit: number,
 ): [string, string, number, string] | null {
   const term = query.trim();
-  if (!term) return null;
+  if (term.length < MIN_CHARACTER_NAME_LENGTH) return null;
   const escaped = term.replace(/[\\%_]/g, (m) => `\\${m}`);
   const capped = Math.min(CHARACTER_SEARCH_MAX_LIMIT, Math.max(1, limit));
   return [realm, `${escaped}%`, capped, term];
