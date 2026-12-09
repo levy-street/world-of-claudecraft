@@ -3,8 +3,11 @@ import {
   DEFAULT_WHO_TAB_STATE,
   parseWhoCommand,
   toggleWhoSort,
+  WHO_AUTO_REFRESH_MS,
+  whoAutoRefreshStep,
   whoClassOptions,
   whoCountView,
+  whoRosterDigest,
   whoTabRows,
   whoTabSig,
 } from '../src/ui/who_tab_view';
@@ -117,5 +120,69 @@ describe('whoTabSig', () => {
     expect(whoTabSig({ ...DEFAULT_WHO_TAB_STATE, cls: 'mage' })).not.toBe(base);
     expect(whoTabSig({ ...DEFAULT_WHO_TAB_STATE, desc: true })).not.toBe(base);
     expect(whoTabSig({ ...DEFAULT_WHO_TAB_STATE, search: 'x' })).not.toBe(base);
+  });
+});
+
+describe('whoAutoRefreshStep: the Who tab 10 s auto-refresh decision', () => {
+  it('pins the period at 10 seconds', () => {
+    expect(WHO_AUTO_REFRESH_MS).toBe(10_000);
+  });
+
+  it('starts the period on the first active tick without asking (the open already asked)', () => {
+    expect(whoAutoRefreshStep(null, 1234, true)).toEqual({ due: false, next: 1234 });
+  });
+
+  it('is not due before the period elapses and keeps the period start', () => {
+    expect(whoAutoRefreshStep(1000, 1000 + WHO_AUTO_REFRESH_MS - 1, true)).toEqual({
+      due: false,
+      next: 1000,
+    });
+  });
+
+  it('is due once the period elapses and restarts it from now', () => {
+    expect(whoAutoRefreshStep(1000, 1000 + WHO_AUTO_REFRESH_MS, true)).toEqual({
+      due: true,
+      next: 1000 + WHO_AUTO_REFRESH_MS,
+    });
+    // a long stall (a hidden page) asks once, not once per missed period
+    expect(whoAutoRefreshStep(1000, 1000 + 5 * WHO_AUTO_REFRESH_MS, true)).toEqual({
+      due: true,
+      next: 1000 + 5 * WHO_AUTO_REFRESH_MS,
+    });
+  });
+
+  it('an inactive tick stops the period, even when it would have been due', () => {
+    expect(whoAutoRefreshStep(1000, 1000 + WHO_AUTO_REFRESH_MS, false)).toEqual({
+      due: false,
+      next: null,
+    });
+    expect(whoAutoRefreshStep(null, 5000, false)).toEqual({ due: false, next: null });
+  });
+});
+
+describe('whoRosterDigest: what an answer paints', () => {
+  it('is equal for two answer objects with the same rows', () => {
+    const copy: WhoRosterInfo = { ...INFO, rows: INFO.rows.map((r) => ({ ...r })) };
+    expect(whoRosterDigest(copy)).toBe(whoRosterDigest(INFO));
+    expect(whoRosterDigest(null)).toBe('');
+  });
+
+  it.each(['name', 'level', 'cls', 'zone', 'status', 'guild'] as const)(
+    'moves when a row %s changes',
+    (field) => {
+      const row = { ...INFO.rows[0] };
+      (row as Record<string, unknown>)[field] =
+        field === 'level' ? row.level + 1 : `${row[field]}x`;
+      const moved: WhoRosterInfo = { ...INFO, rows: [row, ...INFO.rows.slice(1)] };
+      expect(whoRosterDigest(moved)).not.toBe(whoRosterDigest(INFO));
+    },
+  );
+
+  it('moves on the filter, the total, and the row order', () => {
+    expect(whoRosterDigest({ ...INFO, filter: 'x' })).not.toBe(whoRosterDigest(INFO));
+    expect(whoRosterDigest({ ...INFO, total: INFO.total + 1 })).not.toBe(whoRosterDigest(INFO));
+    expect(whoRosterDigest({ ...INFO, rows: [...INFO.rows].reverse() })).not.toBe(
+      whoRosterDigest(INFO),
+    );
   });
 });

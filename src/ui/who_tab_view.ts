@@ -142,3 +142,46 @@ export function parseWhoCommand(raw: string): string | null {
 export function whoTabSig(state: WhoTabState): string {
   return `${state.search}|${state.cls}|${state.sort}|${state.desc ? 'd' : 'a'}`;
 }
+
+/** How often an open, visible Who tab re-asks the server for its roster. */
+export const WHO_AUTO_REFRESH_MS = 10_000;
+
+/** When the tab last (re)started its auto-refresh period, or null while it is
+ *  not running (window closed, another tab, offline, spectating). */
+export type WhoAutoRefreshClock = number | null;
+
+export interface WhoAutoRefreshStep {
+  /** Re-ask the server now, under the tab's current filter. */
+  due: boolean;
+  /** The clock to carry into the next slow tick. */
+  next: WhoAutoRefreshClock;
+}
+
+/** One slow-HUD tick of the Who tab's auto-refresh. `active` is "the window is
+ *  open on the Who tab and a request could reach the server". An inactive tick
+ *  stops the period (so a tab switch or close leaves nothing armed); the first
+ *  active tick only starts it, because opening the tab, a search, or a pending
+ *  retry has just asked (those reset the clock to null); after that it is due
+ *  once every WHO_AUTO_REFRESH_MS. */
+export function whoAutoRefreshStep(
+  clock: WhoAutoRefreshClock,
+  now: number,
+  active: boolean,
+): WhoAutoRefreshStep {
+  if (!active) return { due: false, next: null };
+  if (clock === null) return { due: false, next: now };
+  if (now - clock >= WHO_AUTO_REFRESH_MS) return { due: true, next: now };
+  return { due: false, next: clock };
+}
+
+/** A cheap content digest of one roster answer: what the tab paints from it.
+ *  ClientWorld mints a fresh whoInfo per `who` frame, so identity alone would
+ *  rebuild the list on every 10 s auto-refresh even when nobody moved; the
+ *  window compares this instead, once per new answer object (never per tick). */
+export function whoRosterDigest(info: WhoRosterInfo | null): string {
+  if (!info) return '';
+  let out = `${info.filter}\u0001${info.total}`;
+  for (const r of info.rows)
+    out += `\u0001${r.name}\u0002${r.level}\u0002${r.cls}\u0002${r.zone}\u0002${r.status}\u0002${r.guild}`;
+  return out;
+}

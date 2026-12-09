@@ -545,7 +545,7 @@ describe('social_window: guild roster expansion (source pins)', () => {
     // only on a structural change; the roster cap and price are part of that
     // signature (tests/social_view.test.ts), and the rebuild keeps the
     // half-typed invite or billboard draft the relocalize() way.
-    const start = painter.indexOf('refreshIfChanged(): void {');
+    const start = painter.indexOf('refreshIfChanged(now: number = performance.now()): void {');
     const body = painter.slice(start, painter.indexOf('relocalize(): void {', start));
     expect(body).toContain('const draft = captureFormDraft(el);');
     expect(body).toContain('this.render();');

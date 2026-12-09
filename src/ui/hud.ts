@@ -9300,7 +9300,7 @@ export class Hud {
     }
     // Social repaints only on the slow divider, behind the painter's struct/content
     // diff-gate; a content tick swaps the body innerHTML without re-wiring rows.
-    if (slowHud) this.socialWindow.refreshIfChanged();
+    if (slowHud) this.socialWindow.refreshIfChanged(now);
     if (slowHud) this.referralCards.update();
     if (slowHud) this.updateGuildBillboardEcho();
     if (slowHud && this.marketWindow.isOpen) {
