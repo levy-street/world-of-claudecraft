@@ -29,11 +29,15 @@ interface Tracked {
   /** The footprint centre in the group's own space (null until measured). */
   ox: number;
   oz: number;
+  /** The lowest drawn vertex above the group's origin, in world yards (a
+   *  hovering robe's hem). */
+  lift: number;
   measured: boolean;
   retryAt: number;
 }
 
 const _v = new THREE.Vector3();
+const _w = new THREE.Vector3();
 const _m = new THREE.Matrix4();
 const _inv = new THREE.Matrix4();
 
@@ -80,6 +84,13 @@ export class RiftKitBodyFootprints {
     return riftKitFootprintShiftInto(out, ax, az, _v.x, _v.z, maxShift);
   }
 
+  /** How high the body `id` is drawn off its own floor point (world yards),
+   *  null until measured. */
+  lift(id: number): number | null {
+    const t = this.resolve(id);
+    return t?.group && t.measured ? t.lift : null;
+  }
+
   private resolve(id: number): Tracked | null {
     let t = this.tracked.get(id);
     if (t?.group && t.group.parent === this.scene && t.mesh && this.inGroup(t.mesh, t.group)) {
@@ -89,7 +100,7 @@ export class RiftKitBodyFootprints {
     if (t && this.time < t.retryAt) return null;
     if (!t) {
       if (this.tracked.size >= MAX_TRACKED) this.tracked.clear();
-      t = { group: null, mesh: null, ox: 0, oz: 0, measured: false, retryAt: 0 };
+      t = { group: null, mesh: null, ox: 0, oz: 0, lift: 0, measured: false, retryAt: 0 };
       this.tracked.set(id, t);
     }
     t.group = null;
@@ -146,11 +157,16 @@ export class RiftKitBodyFootprints {
     _m.multiplyMatrices(_inv, mesh.matrixWorld);
     const b = riftKitFootprintBoundsReset(this.bounds);
     const stride = riftKitFootprintStride(pos.count);
+    const groupY = group.matrixWorld.elements[13];
+    let lowY = Number.POSITIVE_INFINITY;
     for (let i = 0; i < pos.count; i += stride) {
       mesh.getVertexPosition(i, _v);
+      _w.copy(_v).applyMatrix4(mesh.matrixWorld);
+      if (Number.isFinite(_w.y) && _w.y < lowY) lowY = _w.y;
       _v.applyMatrix4(_m);
       riftKitFootprintBoundsAdd(b, _v.x, _v.z);
     }
+    t.lift = Number.isFinite(lowY) ? lowY - groupY : 0;
     const c = riftKitFootprintCentreInto(this.centre, b);
     if (!c) return;
     t.ox = c.x;

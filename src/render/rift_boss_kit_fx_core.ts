@@ -445,12 +445,10 @@ export interface RiftKitMirrorTell {
   /** The void shaft rising off the rune into his robe (opacity). Playtest:
    *  his model floats high at rift scale (hover, robe hem well above the
    *  floor), so a floor circle alone read as empty floor in front of him;
-   *  the shaft ties the circle to the body above it. */
+   *  the shaft ties the circle to the body above it (its reach and the hem
+   *  halo: riftKitMirrorTellPlaceInto in rift_kit_mirror_rune_core.ts). */
   shaft: number;
 }
-
-/** How far up the boss (in body heights) the shaft reaches: into the robe. */
-export const RIFT_KIT_MIRROR_SHAFT_REACH = 0.55;
 
 /** The tell at `elapsed` seconds into the active phase: the rune draws in
  *  over the first 0.6 s, then holds bright with a slow breath and a brighter
