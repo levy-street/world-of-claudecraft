@@ -20,6 +20,7 @@ import type {
   RiftKitDivideView,
   RiftKitSkeletonView,
 } from '../sim/rift/rift_boss_kit/types';
+import { RIFT_SKELETON_FORM_HEIGHT } from './characters/rift_kit_form_looks';
 import {
   type RiftKitPalette,
   riftKitEffectKey,
@@ -38,6 +39,13 @@ const SMOKE = 0x08130b;
 const BONE_DUST = 0xb8b09a;
 const MARKER_SLOTS = 10;
 const SKELETON_SLOTS = 6;
+/** The cursed body's height over a kit anchor's (anchors are 2.1 x scale; the
+ *  form is drawn RIFT_SKELETON_FORM_HEIGHT x scale), so the soul fire sits in
+ *  its sockets and hands and the side marker clears its skull. */
+const FORM_OVER_ANCHOR = RIFT_SKELETON_FORM_HEIGHT / 2.1;
+/** The accents below were placed on the first 2.05-tall skeleton: lateral
+ *  offsets scale with the body. */
+const FORM_WIDTH = RIFT_SKELETON_FORM_HEIGHT / 2.05;
 const SHADE_SLOTS = 6;
 
 export class RiftKitNecroFx {
@@ -175,37 +183,38 @@ export class RiftKitNecroFx {
     const fwdZ = Math.cos(t.facing);
     const rightX = Math.cos(t.facing);
     const rightZ = -Math.sin(t.facing);
-    const h = t.height;
+    const h = t.height * FORM_OVER_ANCHOR;
+    const w = FORM_WIDTH * (t.height / 2.1);
     // Soul fire burning in the eye sockets: a soft green glow and a hot point.
-    const eyeY = t.y + h * 0.865;
+    const eyeY = t.y + h * 0.886;
     for (let k = -1; k <= 1; k += 2) {
-      const ex = t.x + fwdX * 0.11 + rightX * 0.055 * k;
-      const ez = t.z + fwdZ * 0.11 + rightZ * 0.055 * k;
+      const ex = t.x + (fwdX * 0.11 + rightX * 0.055 * k) * w;
+      const ez = t.z + (fwdZ * 0.11 + rightZ * 0.055 * k) * w;
       const glow = this.souls.take();
       if (glow) {
         glow.position.set(ex, eyeY, ez);
-        glow.scale.setScalar(a.eye * 2.4);
+        glow.scale.setScalar(a.eye * 1.7);
         glow.material.color.setHex(color);
-        glow.material.opacity = 0.9;
+        glow.material.opacity = 0.75;
       }
       const hot = this.eyeCores.take();
       if (hot) {
-        hot.position.set(ex + fwdX * 0.02, eyeY, ez + fwdZ * 0.02);
-        hot.scale.setScalar(a.eye * 0.7);
+        hot.position.set(ex + fwdX * 0.02 * w, eyeY, ez + fwdZ * 0.02 * w);
+        hot.scale.setScalar(a.eye * 0.7 * w);
         hot.material.opacity = 1;
       }
     }
     // A small flame cupped in each hand (licking up, never past the wrist).
-    const handY = t.y + h * 0.43;
+    const handY = t.y + h * 0.44;
     for (let k = -1; k <= 1; k += 2) {
       const crown = this.flames.take();
       if (!crown) break;
       crown.position.set(
-        t.x + rightX * 0.38 * k + fwdX * 0.12,
+        t.x + (rightX * 0.38 * k + fwdX * 0.12) * w,
         handY,
-        t.z + rightZ * 0.38 * k + fwdZ * 0.12,
+        t.z + (rightZ * 0.38 * k + fwdZ * 0.12) * w,
       );
-      crown.scale.set(0.085, a.hand, 0.085);
+      crown.scale.set(0.085 * w, a.hand * w, 0.085 * w);
       crown.rotation.y = fx.calm ? k : fx.time * 2.3 * k + e.targetId;
       crown.material.color.setHex(color);
       crown.material.opacity = a.handAlpha;
@@ -214,7 +223,7 @@ export class RiftKitNecroFx {
     const sigil = this.sigils.take();
     if (sigil) {
       sigil.position.set(t.x, t.y + 0.11, t.z);
-      sigil.scale.set(0.95, 1, 0.95);
+      sigil.scale.set(0.95 * w, 1, 0.95 * w);
       sigil.rotation.y = fx.time * 0.9;
       sigil.material.color.setHex(color);
       sigil.material.opacity = a.ring;
@@ -233,9 +242,9 @@ export class RiftKitNecroFx {
     if (this.emberClock === 0 && !fx.low) {
       // Soul motes guttering off the hand flames (garnish).
       fx.sparks.emit(
-        t.x + rightX * 0.38,
+        t.x + rightX * 0.38 * w,
         handY + a.hand,
-        t.z + rightZ * 0.38,
+        t.z + rightZ * 0.38 * w,
         1,
         0.3,
         1.4,
@@ -246,9 +255,9 @@ export class RiftKitNecroFx {
         0.05,
       );
       fx.sparks.emit(
-        t.x - rightX * 0.38,
+        t.x - rightX * 0.38 * w,
         handY + a.hand,
-        t.z - rightZ * 0.38,
+        t.z - rightZ * 0.38 * w,
         1,
         0.3,
         1.4,
@@ -275,7 +284,8 @@ export class RiftKitNecroFx {
       const color = side === 'bones' ? BONE : P.primary;
       const head = this.markerHeads.take();
       if (head) {
-        head.position.set(a.x, a.y + a.height + 0.75 + bob, a.z);
+        const top = side === 'bones' ? a.height * FORM_OVER_ANCHOR : a.height;
+        head.position.set(a.x, a.y + top + 0.75 + bob, a.z);
         head.rotation.set(Math.PI, fx.time * 1.4, 0);
         head.scale.setScalar(0.28);
         head.material.color.setHex(color);
