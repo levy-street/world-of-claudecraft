@@ -5,11 +5,13 @@
 // slowing silk, and the rank damage line every new hit rides.
 import { describe, expect, it } from 'vitest';
 import { RIFT_KIT_TUNING } from '../src/sim/content/rift/rift_boss_kit_tuning';
+import { EXTRA_ACTION_ABILITY_ID } from '../src/sim/extra_action';
 import { type FloorProbe, roomCornerAnchors } from '../src/sim/rift/rift_boss_kit/placement';
 import type { RiftKitEffectView } from '../src/sim/rift/rift_boss_kit/types';
 import type { RiftInstance } from '../src/sim/rift/types';
 import type { Sim } from '../src/sim/sim';
 import type { Entity, SimEvent } from '../src/sim/types';
+import { extraActionState } from '../src/ui/hud/extra_action/extra_action_view';
 import { bossFloor, run, seenKinds } from './util/rift_kit_floor';
 
 function sturdy(e: Entity): void {
@@ -346,5 +348,74 @@ describe('Zhyra: the silk slows', () => {
     expect(snare?.duration).toBe(RIFT_KIT_TUNING.threads.slowSec);
     expect(t.snapped).toBe(true);
     expect(effects(inst, 'pounce').length + effects(inst, 'ambush').length).toBeGreaterThan(0);
+  });
+});
+
+describe('Mavrok: the heat discharge button (regression)', () => {
+  const HT = RIFT_KIT_TUNING.heat;
+  const heatBook = (inst: RiftInstance, id: number) => inst.riftBossKit?.heat.get(id);
+
+  it('after a real fight the press vents the bar and bursts him', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_ember', 'B');
+    // Fight him for real: face him and auto attack until the bar is past the minimum.
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z - 2.5 };
+    sim.player.facing = Math.atan2(boss.pos.x - sim.player.pos.x, boss.pos.z - sim.player.pos.z);
+    sim.player.targetId = boss.id;
+    sim.player.autoAttack = true;
+    for (let i = 0; i < 20 * 20 && (heatBook(inst, sim.player.id)?.heat ?? 0) < 40; i++)
+      hold(sim, 0.05, [sim.player, boss]);
+    const book = heatBook(inst, sim.player.id);
+    if (!book) throw new Error('no heat');
+    expect(book.dealt).toBeGreaterThan(0);
+    const before = boss.hp;
+    sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
+    const events = hold(sim, 0.1, [sim.player]);
+    expect(book.heat).toBeLessThan(HT.minHeat);
+    expect(
+      events.some(
+        (e) => e.type === 'damage' && e.targetId === boss.id && e.ability === 'Heat Discharge',
+      ),
+    ).toBe(true);
+    expect(boss.hp).toBeLessThan(before);
+  });
+
+  it('a bar past the minimum always vents, even before any hit landed', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_ember', 'B');
+    hold(sim, 0.2, [sim.player, boss]);
+    const book = heatBook(inst, sim.player.id);
+    if (!book) throw new Error('no heat');
+    book.dealt = 0;
+    book.heat = 60;
+    // One tick so the worn heat (what the button reads) catches up.
+    hold(sim, 0.05, [sim.player, boss]);
+    sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
+    const events = hold(sim, 0.05, [sim.player, boss]);
+    expect(book.heat).toBeLessThan(HT.minHeat);
+    expect(events.some((e) => e.type === 'error' && e.pid === sim.player.id)).toBe(false);
+  });
+
+  it('below the minimum it is refused and the button reads not ready', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_ember', 'B');
+    hold(sim, 0.2, [sim.player, boss]);
+    const book = heatBook(inst, sim.player.id);
+    if (!book) throw new Error('no heat');
+    book.heat = HT.minHeat - 5;
+    hold(sim, 0.05, [sim.player, boss]);
+    const state = extraActionState({
+      dead: false,
+      auras: sim.player.auras,
+      slot: 0,
+      cooldowns: sim.player.cooldowns,
+      castingAbility: null,
+      castTotal: 0,
+      castRemaining: 0,
+      keyLabel: '',
+    });
+    expect(state.meter).toBe(true);
+    expect(state.short).toBe(true);
+    const heat = book.heat;
+    sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
+    hold(sim, 0.05, [sim.player, boss]);
+    expect(book.heat).toBeGreaterThanOrEqual(heat);
   });
 });

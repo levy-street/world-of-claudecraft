@@ -6148,9 +6148,12 @@
     );
   }
   /* The action's own cooldown: the art dims and the number is the time to ready. */
-  .xa-slot.cooling .xa-icon {
+  .xa-slot.cooling .xa-icon,
+  .xa-slot.short .xa-icon {
     filter: grayscale(0.7) brightness(0.55);
   }
+  /* A meter below its minimum (src/sim/extra_action.ts meterMin): the press would be
+     refused, so the art dims like a cooldown while the reading keeps climbing. */
   .xa-slot.cooling .xa-btn {
     animation: none;
   }
