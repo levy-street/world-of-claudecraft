@@ -4,6 +4,8 @@
 // notice and closed duel ring, Mavrok's discharge and Cinderfall, Zhyra's
 // slowing silk, and the rank damage line every new hit rides.
 import { describe, expect, it } from 'vitest';
+import { identityFields } from '../server/entity_identity_wire';
+import { RIFT_BOSS_ALIASES } from '../src/sim/content/rift/rift_boss_aliases';
 import { RIFT_KIT_TUNING } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import { EXTRA_ACTION_ABILITY_ID } from '../src/sim/extra_action';
 import { emberRainLandTimes } from '../src/sim/rift/rift_boss_kit/ember_rain';
@@ -16,7 +18,9 @@ import type { RiftKitEffectView } from '../src/sim/rift/rift_boss_kit/types';
 import type { RiftInstance } from '../src/sim/rift/types';
 import type { Sim } from '../src/sim/sim';
 import type { Entity, SimEvent } from '../src/sim/types';
+import { entityDisplayName, mobHoverIdentity } from '../src/ui/entity_display_core';
 import { extraActionState } from '../src/ui/hud/extra_action/extra_action_view';
+import { riftBossAliasNameFor, riftBossAliasNameFromSource } from '../src/ui/rift_boss_alias_name';
 import { bossFloor, run, seenKinds } from './util/rift_kit_floor';
 
 function sturdy(e: Entity): void {
@@ -204,6 +208,17 @@ describe('Krellun: the tentacles stay and keep lashing', () => {
     expect(t.phase).toBe('stand');
     const mob = t.entityId !== null ? sim.entities.get(t.entityId) : undefined;
     expect(mob?.templateId).toBe('hoard_abyssal_tentacle');
+    // It wears the rift's name everywhere a client reads it (nameplate, target
+    // frame, tooltip, combat log), never the vault's "Tentacle of the Maw".
+    if (!mob) throw new Error('no tentacle mob');
+    expect(mob.name).toBe(RIFT_BOSS_ALIASES.hoard_abyssal_tentacle);
+    expect(mob.name).toBe('Depthmaw Tentacle');
+    expect(identityFields(mob).nm).toBe('Depthmaw Tentacle');
+    expect(entityDisplayName(mob)).toBe('Depthmaw Tentacle');
+    expect(mobHoverIdentity(mob).name).toBe('Depthmaw Tentacle');
+    // A log line naming it by its English source reverses to the same rift name.
+    expect(riftBossAliasNameFromSource(mob.name)).toBe('Depthmaw Tentacle');
+    expect(riftBossAliasNameFor(mob.templateId, mob.name)).toBe('Depthmaw Tentacle');
     expect(mob?.maxHp).toBe(Math.round(boss.maxHp * T.healthShare));
     // A player standing within reach is lashed: telegraph first, then the hit.
     const events: SimEvent[] = [];

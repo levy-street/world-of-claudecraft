@@ -20784,6 +20784,7 @@ export type TranslationKeyFlat =
   | 'worldContent.musterRackName'
   | 'worldContent.noticeboardName'
   | 'worldContent.realmBuilderMonumentName'
+  | 'worldContent.riftBossAliases.hoard_abyssal_tentacle'
   | 'worldContent.riftBossAliases.rift_boss_arcane'
   | 'worldContent.riftBossAliases.rift_boss_brute'
   | 'worldContent.riftBossAliases.rift_boss_ember'

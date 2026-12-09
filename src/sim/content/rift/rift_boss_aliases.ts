@@ -1,4 +1,5 @@
-// Rift-only display names for the eight procedural rift bosses.
+// Rift-only display names for the eight procedural rift bosses, and for the
+// adds their ranked-rift kits raise from a shared Buried Hoard template.
 //
 // The same eight templates (src/sim/content/rift/mobs.ts) also run the Buried
 // Hoard vaults (treasure maps), where they keep their original names and kits.
@@ -23,11 +24,15 @@ export const RIFT_BOSS_ALIASES = {
   rift_boss_arcane: 'Tholaris, the Voidseer',
   rift_boss_storm: 'Ixavor, Stormcaller',
   rift_boss_tide: 'Krellun, the Depthmaw',
+  // Krellun's standing tentacles (rift_boss_kit/tide_tentacles.ts) reuse the
+  // hoard's tentacle template, which keeps "Tentacle of the Maw" in a vault.
+  // IP-checked 2026-12-09: "Depthmaw Tentacle" has no hit on any game wiki.
+  hoard_abyssal_tentacle: 'Depthmaw Tentacle',
 } as const;
 
 export type RiftBossAliasId = keyof typeof RIFT_BOSS_ALIASES;
 
-/** The ranked-rift display name for a boss template, or null (not one of the eight). */
+/** The ranked-rift display name for a boss (or kit add) template, or null. */
 export function riftBossAliasName(templateId: string): string | null {
   return Object.hasOwn(RIFT_BOSS_ALIASES, templateId)
     ? RIFT_BOSS_ALIASES[templateId as RiftBossAliasId]
