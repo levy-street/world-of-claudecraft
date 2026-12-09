@@ -85,3 +85,31 @@ export function riftKitFootprintShiftInto(
   out.z = az + dz;
   return out;
 }
+
+/** Fraction of the drawn height, down from the top, that counts as the crown
+ *  band (the head of a standing rig). */
+export const RIFT_KIT_CROWN_BAND = 0.1;
+
+/** The lowest height (same space as the inputs) still in the crown band of a
+ *  body drawn from `low` to `top`; +Infinity for a body with no extent. */
+export function riftKitCrownBandFloor(low: number, top: number): number {
+  if (!Number.isFinite(low) || !Number.isFinite(top) || top <= low) {
+    return Number.POSITIVE_INFINITY;
+  }
+  return top - (top - low) * RIFT_KIT_CROWN_BAND;
+}
+
+/** How high the daze ring rides above a crown (yards). */
+export const RIFT_KIT_DAZE_OVER_CROWN = 0.35;
+
+/** The daze ring's height over a body anchored at `y` with nominal `height`:
+ *  just over the DRAWN crown when one was measured (clamped so a stray vertex
+ *  can neither sink it into the chest nor float it off), else the nominal
+ *  head height. */
+export function riftKitDazeCrownY(y: number, height: number, crownY: number | null): number {
+  const nominal = y + height * 1.02;
+  if (crownY === null || !Number.isFinite(crownY)) return nominal;
+  const lo = y + height * 0.6;
+  const hi = y + height * 3;
+  return Math.min(Math.max(crownY, lo), hi) + RIFT_KIT_DAZE_OVER_CROWN;
+}

@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import {
   type RiftKitFootprint,
   type RiftKitFootprintBounds,
+  riftKitCrownBandFloor,
   riftKitFootprintBoundsAdd,
   riftKitFootprintBoundsReset,
   riftKitFootprintCentreInto,
@@ -32,6 +33,11 @@ interface Tracked {
   /** The lowest drawn vertex above the group's origin, in world yards (a
    *  hovering robe's hem). */
   lift: number;
+  /** The crown (the centre of the top band of drawn vertices), in the
+   *  group's own space; `hasCrown` false until measured. */
+  cx: number;
+  cy: number;
+  cz: number;
   measured: boolean;
   retryAt: number;
 }
@@ -91,6 +97,19 @@ export class RiftKitBodyFootprints {
     return t?.group && t.measured ? t.lift : null;
   }
 
+  /** Where the body `id` is DRAWN at its crown (the top of the head), in
+   *  world space, into `out`; false (out untouched) until measured. Carried
+   *  through the group, so it follows the body as it moves and turns. */
+  crownInto(id: number, out: { x: number; y: number; z: number }): boolean {
+    const t = this.resolve(id);
+    if (!t?.group || !t.measured) return false;
+    _v.set(t.cx, t.cy, t.cz).applyMatrix4(t.group.matrixWorld);
+    out.x = _v.x;
+    out.y = _v.y;
+    out.z = _v.z;
+    return true;
+  }
+
   private resolve(id: number): Tracked | null {
     let t = this.tracked.get(id);
     if (t?.group && t.group.parent === this.scene && t.mesh && this.inGroup(t.mesh, t.group)) {
@@ -100,7 +119,18 @@ export class RiftKitBodyFootprints {
     if (t && this.time < t.retryAt) return null;
     if (!t) {
       if (this.tracked.size >= MAX_TRACKED) this.tracked.clear();
-      t = { group: null, mesh: null, ox: 0, oz: 0, lift: 0, measured: false, retryAt: 0 };
+      t = {
+        group: null,
+        mesh: null,
+        ox: 0,
+        oz: 0,
+        lift: 0,
+        cx: 0,
+        cy: 0,
+        cz: 0,
+        measured: false,
+        retryAt: 0,
+      };
       this.tracked.set(id, t);
     }
     t.group = null;
@@ -159,14 +189,37 @@ export class RiftKitBodyFootprints {
     const stride = riftKitFootprintStride(pos.count);
     const groupY = group.matrixWorld.elements[13];
     let lowY = Number.POSITIVE_INFINITY;
+    let lowLocal = Number.POSITIVE_INFINITY;
+    let topLocal = Number.NEGATIVE_INFINITY;
     for (let i = 0; i < pos.count; i += stride) {
       mesh.getVertexPosition(i, _v);
       _w.copy(_v).applyMatrix4(mesh.matrixWorld);
       if (Number.isFinite(_w.y) && _w.y < lowY) lowY = _w.y;
       _v.applyMatrix4(_m);
       riftKitFootprintBoundsAdd(b, _v.x, _v.z);
+      if (Number.isFinite(_v.y)) {
+        if (_v.y < lowLocal) lowLocal = _v.y;
+        if (_v.y > topLocal) topLocal = _v.y;
+      }
     }
     t.lift = Number.isFinite(lowY) ? lowY - groupY : 0;
+    // The crown: the centre of the top band of vertices (the head, not the
+    // whole body's middle, which a hunched or leaning rig carries off it).
+    const band = riftKitCrownBandFloor(lowLocal, topLocal);
+    let n = 0;
+    let sx = 0;
+    let sz = 0;
+    for (let i = 0; i < pos.count; i += stride) {
+      mesh.getVertexPosition(i, _v);
+      _v.applyMatrix4(_m);
+      if (!(_v.y >= band)) continue;
+      sx += _v.x;
+      sz += _v.z;
+      n++;
+    }
+    t.cx = n > 0 ? sx / n : 0;
+    t.cz = n > 0 ? sz / n : 0;
+    t.cy = Number.isFinite(topLocal) ? topLocal : 0;
     const c = riftKitFootprintCentreInto(this.centre, b);
     if (!c) return;
     t.ox = c.x;
