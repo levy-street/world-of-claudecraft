@@ -56,6 +56,10 @@ import {
 } from './rift_kit_tide_geometry';
 
 const P: RiftKitPalette = riftKitPalette('tide');
+/** The corruption's own glow: a deep abyssal teal, dimmer than the kit's
+ *  primary (playtest: the full-strength teal veins and aura read as neon, not
+ *  as ink welling up). The pressure ring keeps the bright primary. */
+const ABYSS_GLOW = 0x148a80;
 const DRAPE_SEGMENTS = 72;
 const FLOW_RINGS = 5;
 const STREAKS = 18;
@@ -232,7 +236,7 @@ export class RiftKitTideFx {
         res.wash(RIFT_KIT_CORRUPTION_INK, 0.88),
         TENDRILS,
       );
-      const veins = new THREE.InstancedMesh(tendrilGeo, res.glow(P.primary, 0.75), TENDRILS);
+      const veins = new THREE.InstancedMesh(tendrilGeo, res.glow(ABYSS_GLOW, 0.5), TENDRILS);
       for (const [m, name, step] of [
         [tendrils, `rift-kit-corruption-tendrils-${s}`, 20],
         // After the ink so the teal glow shows through the dark tendrils.
@@ -253,7 +257,7 @@ export class RiftKitTideFx {
           11,
         ),
         inkVeins: mesh(veinGeo, tinted(P.primary), `rift-kit-corruption-ink-veins-${s}`, 12),
-        aura: mesh(auraGeo, tinted(P.primary), `rift-kit-corruption-aura-${s}`, 22),
+        aura: mesh(auraGeo, tinted(ABYSS_GLOW), `rift-kit-corruption-aura-${s}`, 22),
         countdown: mesh(geo.ring, res.glow(P.primary, 0), `rift-kit-corruption-countdown-${s}`, 16),
         rim: mesh(geo.thinRing, res.glow(P.accent, 0), `rift-kit-corruption-rim-${s}`, 15),
         shell: mesh(
@@ -654,7 +658,7 @@ export class RiftKitTideFx {
       slot.rim.position.set(a.x, a.y + 0.12, a.z);
       slot.rim.scale.set(2.15, 1, 2.15);
       slot.rim.rotation.y = -t * 0.8;
-      slot.rim.material.opacity = 0.55 * look.heavy;
+      slot.rim.material.opacity = 0.38 * look.heavy;
       // A dark shroud hugging the body, edged by a teal abyssal glow that
       // still reads at distance on another player.
       slot.shell.position.set(a.x, a.y + a.height * 0.5, a.z);
@@ -664,10 +668,10 @@ export class RiftKitTideFx {
       const aw = a.height * (0.5 + 0.06 * pulse + 0.08 * look.urgency);
       slot.aura.scale.set(aw, a.height * (1.45 + 0.25 * look.urgency), aw);
       slot.aura.rotation.y = t * 0.4;
-      slot.aura.material.color.setHex(P.primary).lerp(this.red, look.urgency * 0.6);
+      slot.aura.material.color.setHex(ABYSS_GLOW).lerp(this.red, look.urgency * 0.6);
       slot.aura.material.opacity = Math.min(
-        1,
-        (0.5 + 0.3 * pulse + 0.2 * look.urgency) * look.heavy,
+        0.75,
+        (0.32 + 0.2 * pulse + 0.25 * look.urgency) * look.heavy,
       );
       // Dark ink smoke boiling up off them (garnish; the shroud already reads).
       if (!fx.low && this.moteClock === 0) {
