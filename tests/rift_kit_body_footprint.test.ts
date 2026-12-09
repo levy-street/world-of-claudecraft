@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { RiftKitBodyFootprints } from '../src/render/rift_kit_body_footprint';
 import {
   RIFT_KIT_FOOTPRINT_SAMPLES,
+  riftKitCrownBandFloor,
+  riftKitDazeCrownY,
   riftKitFootprintBoundsAdd,
   riftKitFootprintBoundsReset,
   riftKitFootprintCentreInto,
@@ -68,5 +70,54 @@ describe('rift kit body footprint (scene)', () => {
     expect(out.z).toBeCloseTo(20, 4);
     // No view: the entity point itself.
     expect(feet.into(99, 3, 4, 10, { x: 0, z: 0 })).toEqual({ x: 3, z: 4 });
+  });
+
+  it('measures the drawn crown and carries it with the body', () => {
+    // Playtest: Durgan's dazed stars spun inside his chest, at the anchor's
+    // nominal head height, far below his real crown at rift scale.
+    const scene = new THREE.Scene();
+    const group = new THREE.Group();
+    group.userData.entityId = 7;
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1).translate(0, 1, -1)));
+    group.scale.setScalar(2.82);
+    group.position.set(50, 0, 20);
+    group.rotation.y = Math.PI / 2;
+    scene.add(group);
+    scene.updateMatrixWorld(true);
+    const feet = new RiftKitBodyFootprints(scene);
+    const crown = { x: 0, y: 0, z: 0 };
+    expect(feet.crownInto(7, crown)).toBe(true);
+    expect(crown.x).toBeCloseTo(50 - 2.82, 4);
+    expect(crown.y).toBeCloseTo(2 * 2.82, 4);
+    expect(crown.z).toBeCloseTo(20, 4);
+    // He moves: the crown goes with him, no re-measure needed.
+    group.position.set(60, 1, 20);
+    scene.updateMatrixWorld(true);
+    feet.crownInto(7, crown);
+    expect(crown.x).toBeCloseTo(60 - 2.82, 4);
+    expect(crown.y).toBeCloseTo(1 + 2 * 2.82, 4);
+    // No view: untouched, false.
+    const none = { x: 9, y: 9, z: 9 };
+    expect(feet.crownInto(99, none)).toBe(false);
+    expect(none).toEqual({ x: 9, y: 9, z: 9 });
+  });
+});
+
+describe('rift kit daze height (pure)', () => {
+  it('the crown band is the top tenth of the drawn height', () => {
+    expect(riftKitCrownBandFloor(0, 10)).toBeCloseTo(9, 6);
+    expect(riftKitCrownBandFloor(2, 2)).toBe(Number.POSITIVE_INFINITY);
+    expect(riftKitCrownBandFloor(Number.NaN, 2)).toBe(Number.POSITIVE_INFINITY);
+  });
+
+  it('rides just over the drawn crown, clamped against stray vertices', () => {
+    // Nominal head height without a measure.
+    expect(riftKitDazeCrownY(1, 2.1, null)).toBeCloseTo(1 + 2.1 * 1.02, 6);
+    // A measured crown well over the nominal height wins.
+    expect(riftKitDazeCrownY(0, 2.1, 5)).toBeGreaterThan(5);
+    expect(riftKitDazeCrownY(0, 2.1, 5)).toBeLessThan(5.6);
+    // Never sunk into the chest, never floated off by a stray vertex.
+    expect(riftKitDazeCrownY(0, 2.1, 0.2)).toBeGreaterThanOrEqual(2.1 * 0.6);
+    expect(riftKitDazeCrownY(0, 2.1, 100)).toBeLessThanOrEqual(2.1 * 3 + 0.5);
   });
 });

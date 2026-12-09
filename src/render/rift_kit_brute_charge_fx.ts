@@ -23,6 +23,7 @@ import type { RiftKitChargeView, RiftKitPillarsView } from '../sim/rift/rift_bos
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import { surfaceMat } from './gfx';
 import { type RiftKitPalette, riftKitEffectKey, riftKitPalette } from './rift_boss_kit_fx_core';
+import { riftKitDazeCrownY } from './rift_kit_body_footprint_core';
 import { BurstPool, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_kit';
 import {
   RIFT_KIT_PILLAR_HEIGHT,
@@ -96,6 +97,8 @@ export class RiftKitBruteChargeFx {
   /** Floor height per pillar id (sampled once) and the last broken state. */
   private readonly pillarY = new Map<number, number>();
   private readonly pillarBroken = new Map<number, boolean>();
+  /** Scratch for the drawn crown. */
+  private readonly crown = { x: 0, y: 0, z: 0 };
   /** Last known pillar spots (the daze burst lands on the one he hit). */
   private readonly pillarAt = new Map<number, { x: number; z: number; y: number }>();
   /** The pillar the marked lane ends on (set by charge, read next frame). */
@@ -447,7 +450,13 @@ export class RiftKitBruteChargeFx {
         this.shatter(at.x, at.y, at.z, 1.4);
       }
     }
-    this.drawDaze(boss.x, boss.y + boss.height * 1.02, boss.z, boss.height);
+    // Round the head he is DRAWN with: the anchor's nominal height sits well
+    // below a brute's real crown at rift scale, so the ring hid in his chest.
+    const crown = this.crown;
+    const drawn = fx.bodies.crownInto(e.bossId, crown);
+    const top = riftKitDazeCrownY(boss.y, boss.height, drawn ? crown.y : null);
+    const near = drawn && Math.hypot(crown.x - boss.x, crown.z - boss.z) < boss.height;
+    this.drawDaze(near ? crown.x : boss.x, top, near ? crown.z : boss.z, boss.height);
   }
 
   private drawMark(e: RiftKitChargeView, heat: number): void {
@@ -489,7 +498,8 @@ export class RiftKitBruteChargeFx {
       star.visible = true;
       star.position.set(x + Math.cos(a) * r, y + 0.12 * Math.sin(a * 2 + i), z + Math.sin(a) * r);
       star.rotation.set(0, -a * 1.5, fx.calm ? 0 : fx.time * 4 + i);
-      star.scale.setScalar(0.15 + 0.03 * Math.sin(fx.time * 6 + i));
+      // Sized to the head they circle: a brute's stars read from the chase camera.
+      star.scale.setScalar(r * (0.32 + 0.06 * Math.sin(fx.time * 6 + i)));
       star.material.opacity = 0.95;
     }
     this.swirl.visible = true;
