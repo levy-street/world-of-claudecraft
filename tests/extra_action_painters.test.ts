@@ -6,6 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { RIFT_KIT_AURA } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import type { RiftBossKitView } from '../src/sim/rift/rift_boss_kit/types';
+import { extraActionChatSeat } from '../src/ui/hud/extra_action/extra_action_button';
 import { ExtraActionPainter } from '../src/ui/hud/extra_action/extra_action_painter';
 import { extraActionState } from '../src/ui/hud/extra_action/extra_action_view';
 import { RiftDuelPainter } from '../src/ui/hud/rift/rift_duel_painter';
@@ -179,5 +180,26 @@ describe('RiftDuelPainter', () => {
     expect(root.classList.contains('spectator')).toBe(true);
     p.paint(riftDuelState(null, 2, names));
     expect(root.style.display).toBe('none');
+  });
+});
+
+describe('extraActionChatSeat (the buttons sit above the chat box)', () => {
+  it('measures the chat box: its left edge and its top as px off the floor', () => {
+    expect(extraActionChatSeat({ left: 12, top: 680, width: 370, height: 212 }, 900)).toEqual({
+      left: 12,
+      top: 220,
+    });
+  });
+
+  it('follows a chat the player moved or resized', () => {
+    expect(extraActionChatSeat({ left: 300.4, top: 400.6, width: 500, height: 300 }, 900)).toEqual({
+      left: 300,
+      top: 499,
+    });
+  });
+
+  it('no visible chat leaves the stylesheet fallback in charge', () => {
+    expect(extraActionChatSeat(null, 900)).toBeNull();
+    expect(extraActionChatSeat({ left: 0, top: 0, width: 0, height: 0 }, 900)).toBeNull();
   });
 });
