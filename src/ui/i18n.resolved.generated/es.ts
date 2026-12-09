@@ -17754,7 +17754,7 @@ export const es: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Aguja de escarcha",
-        "description": "Conjura una enorme espiga de hielo, consumiendo 5 Carámbanos para causar {damage} de daño de Escarcha e inmovilizar al objetivo durante 4 s. (Escarcha)"
+        "description": "Conjura una espiga de hielo, consumiendo 5 Carámbanos para infligir {damage} de daño de Escarcha, inmovilizar al objetivo durante 4 s y colocarle Winter's Chill durante 5 s: sus siguientes 2 hechizos compatibles entrantes lo tratan como congelado, aunque la congelación no surta efecto. (Escarcha)"
       },
       "glacial_front": {
         "name": "Frente Glacial",

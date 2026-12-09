@@ -17754,7 +17754,7 @@ export const cs_CZ: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Ledovcová jehla",
-        "description": "Přivoláš mohutný ledový hrot, spotřebuješ 5 Rampouchů a způsobíš {damage} mrazivého poškození a zmrazíš cíl na místě na 4 s. (Mráz)"
+        "description": "Přivoláš ledový hrot, spotřebuješ 5 Rampouchů, způsobíš {damage} mrazivého poškození, zmrazíš cíl na místě na 4 s a uvalíš na něj Zimní chlad na 5 s: další 2 kompatibilní kouzla jej považují za zmrazený, i když se zmrazení neuchytí. (Mráz)"
       },
       "glacial_front": {
         "name": "Ledová fronta",

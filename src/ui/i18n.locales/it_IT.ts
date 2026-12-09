@@ -5946,7 +5946,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Tieni premuto per raccogliere un fronte di gelo sempre più ampio, poi rilascialo a cono. Cariche più lunghe raggiungono più lontano e infliggono più danni. Tutti i nemici colpiti vengono rallentati del 50% per 4 secondi; la carica massima li radica anche per 1 secondo. (Gelo)',
   'entities.abilities.glacial_front.name': 'Fronte Glaciale',
   'entities.abilities.glacial_spike.description':
-    "Evoca un'enorme stalattite di ghiaccio, consumando 5 Stalattiti per infliggere {damage} danni da Gelo e congelare il bersaglio sul posto per 4 secondi. (Gelo)",
+    'Evoca una stalattite di ghiaccio, consumando 5 Stalattiti per infliggere {damage} danni da Gelo, congelare il bersaglio sul posto per 4 secondi e piantare Gelo invernale su di esso per 5 secondi: i suoi prossimi 2 incantesimi compatibili in arrivo lo considerano congelato, anche se il congelamento non va a segno. (Gelo)',
   'entities.abilities.ice_lance.description':
     'Scaglia un frammento di ghiaccio infliggendo {damage} danni da Gelo, triplicati contro un bersaglio congelato. Spende Fingers of Frost oppure una carica di Gelo Invernale per trattare il bersaglio come congelato. (Gelo)',
   'entities.abilities.ice_lance.name': 'Lancia di Ghiaccio',
