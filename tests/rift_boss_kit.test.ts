@@ -6,7 +6,11 @@ import { describe, expect, it } from 'vitest';
 import { identityFields } from '../server/entity_identity_wire';
 import { RiftBossKitMirror } from '../src/net/rift_boss_kit_mirror';
 import { RIFT_BOSS_ALIASES } from '../src/sim/content/rift/rift_boss_aliases';
-import { RIFT_KIT_AURA, RIFT_KIT_TUNING } from '../src/sim/content/rift/rift_boss_kit_tuning';
+import {
+  RIFT_KIT_AURA,
+  RIFT_KIT_NAMES,
+  RIFT_KIT_TUNING,
+} from '../src/sim/content/rift/rift_boss_kit_tuning';
 import { MOBS } from '../src/sim/data';
 import { EXTRA_ACTION_ABILITY_ID } from '../src/sim/extra_action';
 import { RIFT_TIER_INFO } from '../src/sim/rift/portals';
@@ -148,22 +152,40 @@ describe('Krellun', () => {
     expect(sim.player.dead).toBe(false);
   });
 
-  it('rank B: a full corruption bar ruptures and kills', () => {
-    const { sim, inst } = bossFloor('rift_boss_tide', 'B', { gm: false });
-    const corrupted = () => sim.player.auras.some((a) => a.id === RIFT_KIT_AURA.corruption);
-    for (let i = 0; i < 10 * 20 && !corrupted(); i++) {
+  it('rank B: a full corruption bar stays full and ruptures until purified', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_tide', 'B', { gm: false });
+    const kit = () => inst.riftBossKit;
+    for (let i = 0; i < 10 * 20 && !kit()?.corruption.has(sim.player.id); i++) {
       sim.player.hp = sim.player.maxHp;
       sim.tick();
       sim.drainEvents();
     }
-    expect(corrupted()).toBe(true);
-    const fill = RIFT_KIT_TUNING.corruption.max / RIFT_KIT_TUNING.corruption.perSec;
-    for (let i = 0; i < (fill + 2) * 20 && !sim.player.dead; i++) {
+    // Hold the boss still so his melee never muddies the rupture count.
+    boss.riftKitHold = true;
+    kit()?.corruption.set(sim.player.id, RIFT_KIT_TUNING.corruption.max - 0.5);
+    const pulse = RIFT_KIT_TUNING.corruption.rupture.pulseSec;
+    const events: SimEvent[] = [];
+    for (let i = 0; i < Math.round((pulse * 3 + 0.5) * 20); i++) {
+      sim.player.hp = sim.player.maxHp;
+      events.push(...sim.tick(), ...sim.drainEvents());
+    }
+    // It never emptied on its own, and it tore at its owner every pulse.
+    expect(kit()?.corruption.get(sim.player.id)).toBe(RIFT_KIT_TUNING.corruption.max);
+    const ruptures = events.filter(
+      (e) =>
+        e.type === 'damage' &&
+        e.targetId === sim.player.id &&
+        e.ability === RIFT_KIT_NAMES.corruptionDetonate,
+    );
+    expect(ruptures.length).toBe(3);
+    // The Purify still works at a full bar: the pulses never break its channel.
+    sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
+    for (let i = 0; i < Math.round((RIFT_KIT_TUNING.corruption.purifySec + 0.2) * 20); i++) {
       sim.player.hp = sim.player.maxHp;
       sim.tick();
       sim.drainEvents();
     }
-    expect(sim.player.dead).toBe(true);
+    expect(kit()?.corruption.get(sim.player.id) ?? 0).toBeLessThan(5);
   });
 });
 

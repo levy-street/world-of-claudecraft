@@ -19,7 +19,11 @@
 // stands: a small fixed buffer, no allocation, no new GPU resource.
 
 import * as THREE from 'three';
-import type { RiftKitPoolView, RiftKitTentacleView } from '../sim/rift/rift_boss_kit/types';
+import type {
+  RiftKitPoolView,
+  RiftKitTentacleLashView,
+  RiftKitTentacleView,
+} from '../sim/rift/rift_boss_kit/types';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
 import { surfaceMat } from './gfx';
 import {
@@ -53,6 +57,9 @@ import { inkVeinGeometry, softRingGeometry } from './rift_kit_tide_geometry';
 const P: RiftKitPalette = riftKitPalette('tide');
 const POOLS = 8;
 const TENTACLES = 4;
+const LASHES = 6;
+/** The standing arm's spine clock: past the burst, never into the slam's sink. */
+const STAND_SPINE_TOTAL = 1e6;
 const POOL_BODY = 0x02070c;
 const N = RIFT_KIT_TENTACLE_POINTS;
 const M = TENTACLE_SIDES;
@@ -68,6 +75,21 @@ interface PoolSlot {
   veins: Glow;
   rim: Glow;
   bubbles: number;
+}
+
+interface LashSlot {
+  key: number;
+  seen: number;
+  y: number;
+  fill: Glow;
+  rim: Glow;
+  front: Glow;
+}
+
+/** Where a standing tentacle is striking (its lash's spot), one per frame. */
+interface LashAim {
+  frame: number;
+  yaw: number;
 }
 
 interface TentacleSlot {
@@ -91,6 +113,8 @@ export class RiftKitAbyssFx {
   private readonly edges = new PhaseEdges();
   private readonly pools: PoolSlot[] = [];
   private readonly tentacles: TentacleSlot[] = [];
+  private readonly lashes: LashSlot[] = [];
+  private readonly aims = new Map<number, LashAim>();
   private readonly hideEachFrame: THREE.Object3D[] = [];
   private readonly poolLook: RiftKitPoolLook = { scale: 0, alpha: 0, rim: 0 };
   private readonly warn: RiftKitTentacleWarn = { fill: 0, rim: 0, crack: 0, well: 0 };
@@ -184,6 +208,16 @@ export class RiftKitAbyssFx {
         nrm,
       });
     }
+    for (let i = 0; i < LASHES; i++) {
+      this.lashes.push({
+        key: -1,
+        seen: -1,
+        y: 0,
+        fill: mesh(geo.disc, res.wash(0x03121c, 0), `rift-kit-tentacle-lash-fill-${i}`, 8),
+        rim: mesh(geo.ring, res.glow(P.primary, 0), `rift-kit-tentacle-lash-rim-${i}`, 12),
+        front: mesh(geo.thinRing, res.glow(P.accent, 0), `rift-kit-tentacle-lash-front-${i}`, 11),
+      });
+    }
   }
 
   begin(): void {
@@ -204,6 +238,8 @@ export class RiftKitAbyssFx {
     this.edges.clear();
     for (const p of this.pools) p.key = -1;
     for (const t of this.tentacles) t.key = -1;
+    for (const l of this.lashes) l.key = -1;
+    this.aims.clear();
   }
 
   // ------------------------------------------------------------ pools
@@ -336,14 +372,26 @@ export class RiftKitAbyssFx {
       if (entered) fx.rings.spawn(e.x, y + 0.12, e.z, r * 1.6, r, 0.4, P.primary, 0.8);
       return;
     }
-    // Slam: the tentacle is up.
-    const elapsed = Math.max(0, e.total - e.remaining);
-    const yaw = riftKitHash01(e.id * 3.7) * Math.PI * 2;
-    this.writeTube(slot, e.x, y, e.z, elapsed, e.total, yaw, e.id * 1.3);
+    // Up: the arm stands over the mob's root collar (the hoard tentacle's
+    // trunk) until it is cut down, curling toward whoever it lashes; killed,
+    // it sinks back into the floor.
+    const aim = this.aims.get(key);
+    const yaw =
+      aim && aim.frame >= this.frame - 1 ? aim.yaw : riftKitHash01(e.id * 3.7) * Math.PI * 2;
+    const sinking = e.phase === 'sink';
+    const sinkT = sinking ? Math.max(0, 1 - e.remaining / Math.max(1e-3, e.total)) : 0;
+    const elapsed =
+      e.phase === 'slam'
+        ? Math.max(0, e.total - e.remaining)
+        : e.phase === 'stand'
+          ? 0.8 + (fx.calm ? 0 : fx.time % 600)
+          : 1 + 0.4 * sinkT;
+    // The slam and the stand never run the spine's own sink; the sink phase does.
+    this.writeTube(slot, e.x, y, e.z, elapsed, sinking ? 1.4 : STAND_SPINE_TOTAL, yaw, e.id * 1.3);
     slot.body.visible = slot.glow.visible = slot.burrow.visible = true;
     const pulse = fx.calm ? 1 : 0.7 + 0.3 * Math.sin(fx.time * 6 + e.id);
-    slot.glow.material.opacity = 0.75 * pulse;
-    const fade = Math.min(1, e.remaining / 0.4);
+    slot.glow.material.opacity = 0.75 * pulse * (1 - sinkT);
+    const fade = e.phase === 'slam' || e.phase === 'stand' ? 1 : 1 - sinkT;
     slot.burrow.position.set(e.x, y + 0.07, e.z);
     slot.burrow.scale.set(r * 0.55, 1, r * 0.55);
     slot.burrow.material.opacity = 0.9 * fade;
@@ -351,7 +399,7 @@ export class RiftKitAbyssFx {
     slot.cracks.position.set(e.x, y + 0.09, e.z);
     slot.cracks.scale.set(r * 0.95, 1, r * 0.95);
     slot.cracks.material.opacity = 0.7 * fade;
-    if (entered) {
+    if (entered && e.phase === 'slam') {
       const cy = y + 0.4;
       fx.ink.emit(
         e.x,
@@ -372,6 +420,61 @@ export class RiftKitAbyssFx {
       if (!fx.low) fx.dust.emit(e.x, y + 0.2, e.z, 6, 3, 1, 0x0a1a22, 1, 0.6, 0.3, r * 0.5);
       fx.shake(0.25);
     }
+  }
+
+  // ------------------------------------------------------------ lashes
+
+  /** A standing tentacle's lash: the circle it is about to strike fills like the
+   *  burst's own telegraph (REQUIRED: it is the dodge), then the hit splashes ink
+   *  there. The tentacle curls toward it meanwhile. */
+  tentacleLash(e: RiftKitTentacleLashView, instanceId: number): void {
+    const fx = this.fx;
+    this.aims.set(riftKitEffectKey(instanceId, e.tentacleId), {
+      frame: this.frame,
+      yaw: Math.atan2(e.x - e.fromX, e.z - e.fromZ),
+    });
+    const key = riftKitEffectKey(instanceId, e.id);
+    const entered = this.edges.enter(key, e.phase);
+    const slot = this.slot(this.lashes, key);
+    if (!slot) return;
+    if (slot.key !== key) {
+      slot.key = key;
+      slot.y = fx.groundY(e.x, e.z);
+    }
+    slot.seen = this.frame;
+    const y = slot.y;
+    const r = e.radius;
+    if (e.phase === 'warn') {
+      const w = riftKitTentacleWarnInto(this.warn, e.remaining, e.total, fx.time, fx.calm);
+      slot.fill.visible = slot.rim.visible = slot.front.visible = true;
+      slot.fill.position.set(e.x, y + 0.066, e.z);
+      slot.fill.scale.set(r, 1, r);
+      slot.fill.material.opacity = w.well;
+      slot.rim.position.set(e.x, y + 0.112, e.z);
+      slot.rim.scale.set(r, 1, r);
+      slot.rim.material.opacity = w.rim;
+      const fr = Math.max(0.05, r * w.fill);
+      slot.front.position.set(e.x, y + 0.116, e.z);
+      slot.front.scale.set(fr, 1, fr);
+      slot.front.material.opacity = 0.85;
+      return;
+    }
+    if (!entered) return;
+    fx.ink.emit(
+      e.x,
+      y + 0.3,
+      e.z,
+      kitCount(fx, 10),
+      5,
+      6,
+      RIFT_KIT_CORRUPTION_INK,
+      0.7,
+      0.36,
+      14,
+      0.4,
+    );
+    fx.rings.spawn(e.x, y + 0.13, e.z, 0.3, r * 1.4, 0.45, P.primary, 1);
+    fx.sparks.emit(e.x, y + 0.3, e.z, kitCount(fx, 8), 4, 5, P.accent, 0.6, 0.08, 8, 0.4);
   }
 
   /** The tube round the pure spine: rings of M around each point, radial

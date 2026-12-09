@@ -11,11 +11,23 @@ import { riftKitAuraEffectDescriptor } from '../src/ui/rift_kit_aura_effect';
 const T = RIFT_KIT_TUNING;
 
 describe('rift kit aura effects', () => {
-  it('Abyssal Corruption names the Purify channel length', () => {
+  it('Abyssal Corruption names the Purify channel length and the rupture pulse', () => {
     const d = riftKitAuraEffectDescriptor({ id: RIFT_KIT_AURA.corruption, kind: 'dot', value: 0 });
     expect(d).toEqual({
       key: 'hudChrome.auraEffect.riftKit.corruption',
-      nums: { channel: T.corruption.purifySec },
+      nums: { channel: T.corruption.purifySec, pulse: T.corruption.rupture.pulseSec },
+    });
+  });
+
+  it('the silk snare states the live slow and its length', () => {
+    const d = riftKitAuraEffectDescriptor({
+      id: RIFT_KIT_AURA.silkSnare,
+      kind: 'slow',
+      value: T.threads.slowMult,
+    });
+    expect(d).toEqual({
+      key: 'hudChrome.auraEffect.riftKit.silkSnare',
+      nums: { pct: Math.round((1 - T.threads.slowMult) * 100), seconds: T.threads.slowSec },
     });
   });
 

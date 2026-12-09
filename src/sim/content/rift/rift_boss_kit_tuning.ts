@@ -202,6 +202,12 @@ export const RIFT_KIT_TUNING = {
     minPurify: 10,
     /** Crossing this share of the bar sends the owner one warning line. */
     warnShare: 0.75,
+    /** A FULL bar no longer empties itself (playtest round 4): it stays full
+     *  and ruptures its owner every `pulseSec` until they Purify. Each rupture
+     *  is the Breaking Wave's band, capped (never a one-shot from full), and
+     *  the first one waits a whole pulse, so a Purify started the moment the
+     *  bar fills (purifySec) lands before it. */
+    rupture: { pulseSec: 2, min: 24, max: 34 },
   },
   /** Krellun: a Purify leaves a pool of the washed-out corruption under the
    *  player. It lingers, stings and corrupts whoever stands in it. */
@@ -213,21 +219,42 @@ export const RIFT_KIT_TUNING = {
     min: 5,
     max: 8,
   },
-  /** Krellun (B+): tentacles burst up from the floor at telegraphed spots, on
-   *  players and across the room. Not a busy mechanic. */
+  /** Krellun (B+): tentacles burst up from the floor at telegraphed spots (one
+   *  under a player, the rest across the room) and then STAND until they are
+   *  killed, lashing the nearest player in reach again and again: the Buried
+   *  Hoard tentacles' rhythm (hoard_tentacles_core.ts TENTACLES), sized for a
+   *  rift room. Not a busy mechanic. */
   tentacles: {
     firstSec: 7,
+    /** How often he checks for room to raise more (a set never exceeds the cap). */
     everySec: 11,
+    /** Standing cap: `count`, +1 per two players, at most `maxCount`. */
     count: 2,
     maxCount: 4,
     radius: 2.6,
     warnSec: 1.8,
     minSpacing: 6.5,
     fieldRadius: 13,
-    /** The slam (dodgeable, never capped) and how long the tentacle stands. */
+    /** The burst and every lash (dodgeable, never capped). */
     min: 28,
     max: 40,
     slamSec: 1.4,
+    /** Each tentacle is a real mob with this share of his max health (the
+     *  hoard tentacle's healthFraction). */
+    healthShare: 0.03,
+    /** A standing tentacle lashes the nearest player within `lashReach` of its
+     *  root every `lashEverySec` (the hoard attackIntervalSec; the tempo slot
+     *  shortens it), its first lash `firstLashSec` after it rises. The lash is
+     *  a circle on where they stood (`lashRadius`), landing after `lashWarnSec`
+     *  (the hoard whip telegraph). */
+    lashEverySec: 5.4,
+    firstLashSec: 1.5,
+    lashReach: 12,
+    lashRadius: 2.4,
+    lashWarnSec: 1.4,
+    lashHitSec: 0.6,
+    /** Killed: it sinks back under the floor this long. */
+    sinkSec: 0.8,
   },
 
   // ---- Durgan Riftsunder (brute) ----
@@ -243,6 +270,10 @@ export const RIFT_KIT_TUNING = {
     /** Both duelists get the SAME stamina pool: this share of the mean of
      *  their two max-health pools. No class or role compensation of any kind. */
     staminaOfMeanMaxHp: 0.5,
+    /** The ring is closed both ways: anyone else is thrown back out past the
+     *  wall (a body this wide), with a flash at most every `repelFlashSec`. */
+    outsiderBody: 0.6,
+    repelFlashSec: 0.5,
     /** The winner's reward against the boss. */
     championDurationSec: 20,
     championDamageMult: 1.5,
@@ -385,6 +416,10 @@ export const RIFT_KIT_TUNING = {
     maxRise: 0.08,
     /** Tries per strand before it is skipped. */
     attempts: 10,
+    /** Touching a strand also snares the toucher: movement x `slowMult` for
+     *  `slowSec` (the Lightning Tether's slow family, playtest round 4). */
+    slowMult: 0.5,
+    slowSec: 4,
     /** The pounce on whoever touched one (Venom Spray's band, raised). */
     pounceSec: 0.6,
     min: 22,
@@ -398,8 +433,12 @@ export const RIFT_KIT_TUNING = {
     durationSec: 12,
     /** Bonewalkers raised with each curse: the skeleton's Claw is for them. */
     adds: 2,
-    /** Claw: an add within range loses this share of its max health. */
-    claw: { cooldownSec: 1, range: 6, addMaxHpShare: 0.35 },
+    /** Claw: an add within range loses this share of its max health. In the
+     *  Skeletal Curse it also rakes Ossenth himself (his target, or him when
+     *  no add is in reach) for `bossMaxHpShare`: a fifteenth of Burst, so a
+     *  whole form of claws (12 presses) stays under one Burst. Reach is
+     *  `range` or the player's own melee reach on that body, the larger. */
+    claw: { cooldownSec: 1, range: 6, addMaxHpShare: 0.35, bossMaxHpShare: 0.002 },
     /** Bone Wall: an ally within range gains a shield of this share of THEIR max health. */
     wall: { cooldownSec: 8, range: 30, maxHpShare: 0.25, durationSec: 8 },
     /** Burst: the boss within range loses this share of his max health, and the form ends. */
@@ -514,7 +553,9 @@ export const RIFT_KIT_NAMES = {
   dazed: 'Dazed',
   skyStrike: 'Skyfall',
   corruptionPool: 'Corrupted Pool',
-  tentacle: 'Abyssal Tentacle',
+  // Display only (the key stays `tentacle`): 'Abyssal Tentacle' is a well known
+  // RuneScape item (docs/design/naming-audit.md); the hoard's lash name is reused.
+  tentacle: 'Abyssal Lash',
   heartHurl: 'Hurled Heart',
 } as const;
 
@@ -535,4 +576,6 @@ export const RIFT_KIT_AURA = {
   // playtest round
   dazed: 'rift_kit_dazed',
   heartStun: 'rift_kit_heart_stun',
+  // playtest round 4
+  silkSnare: 'rift_kit_silk_snare',
 } as const;

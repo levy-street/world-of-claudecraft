@@ -10,7 +10,11 @@
 //       Touching one snaps it and she pounces on whoever touched it (while she
 //       is on the ceiling, her shadow turns on them instead).
 
-import { RIFT_KIT_NAMES, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
+import {
+  RIFT_KIT_AURA,
+  RIFT_KIT_NAMES,
+  RIFT_KIT_TUNING,
+} from '../../content/rift/rift_boss_kit_tuning';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
@@ -23,6 +27,7 @@ import {
   kitHit,
   kitYell,
   nextEffectId,
+  removeAuraById,
   removeEffect,
   setBossBar,
 } from './shared';
@@ -208,6 +213,23 @@ export function startThreads(
   return true;
 }
 
+/** The silk clings: the toucher is slowed for a few seconds (a fresh touch
+ *  refreshes it). A visible debuff with its own hover card. */
+function snare(ctx: SimContext, boss: Entity, victim: Entity): void {
+  removeAuraById(ctx, victim, RIFT_KIT_AURA.silkSnare);
+  ctx.applyAura(victim, {
+    id: RIFT_KIT_AURA.silkSnare,
+    name: RIFT_KIT_NAMES.threads,
+    kind: 'slow',
+    remaining: TH.slowSec,
+    duration: TH.slowSec,
+    value: TH.slowMult,
+    sourceId: boss.id,
+    school: 'nature',
+    encounterOwned: true,
+  });
+}
+
 function pounce(ctx: SimContext, boss: Entity, state: RiftBossKitState, victim: Entity): void {
   const ambush = state.effects.find((x): x is RiftKitAmbushView => x.kind === 'ambush');
   if (ambush) {
@@ -280,6 +302,7 @@ function tickThreads(
       if (segmentDistance(p.pos, t.ax, t.az, t.bx, t.bz) > e.width) continue;
       t.snapped = true;
       state.dirty = true;
+      snare(ctx, boss, p);
       pounce(ctx, boss, state, p);
       break;
     }

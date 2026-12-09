@@ -7,9 +7,11 @@
 //       short channel: no casting or swinging while it runs) empties it
 //       WHENEVER the player chooses, and leaves a pool of the washed-out
 //       corruption under them that stings and corrupts whoever stands in it,
-//       so where to cleanse matters. A full bar ruptures and kills.
-//       With (b), tentacles burst from the floor at telegraphed spots, on the
-//       players and across the room.
+//       so where to cleanse matters. A full bar STAYS full (it never empties
+//       on its own) and ruptures its owner every couple of seconds until they
+//       Purify.
+//       With (b), tentacles burst from the floor at telegraphed spots and
+//       stand, lashing, until they are killed (tide_tentacles.ts).
 
 import {
   RIFT_KIT_AURA,
@@ -20,12 +22,10 @@ import { isExtraActionCast } from '../../extra_action';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { spacedSpots } from './placement';
 import { heatRate, undertowStep } from './rules';
 import {
   addEffect,
   clearBossBar,
-  kitFloorProbe,
   kitHit,
   kitPlayers,
   kitYell,
@@ -34,17 +34,12 @@ import {
   removeEffect,
   setBossBar,
 } from './shared';
-import type {
-  RiftBossKitState,
-  RiftKitCorruptionView,
-  RiftKitTentacleView,
-  RiftKitUndertowView,
-} from './types';
+import { clearTentacles, tickTentacles } from './tide_tentacles';
+import type { RiftBossKitState, RiftKitCorruptionView, RiftKitUndertowView } from './types';
 
 const U = RIFT_KIT_TUNING.undertow;
 const C = RIFT_KIT_TUNING.corruption;
 const POOL = RIFT_KIT_TUNING.corruptionPool;
-const TN = RIFT_KIT_TUNING.tentacles;
 /** The view publishes corruption in steps of this many points (wire churn). */
 const STEP = 2;
 
@@ -149,51 +144,6 @@ export function purifyCorruption(ctx: SimContext, p: Entity): boolean {
   return false;
 }
 
-/** Tentacles (B+, not busy): telegraphed spots on players and across the room. */
-export function startTentacles(
-  ctx: SimContext,
-  inst: RiftInstance,
-  boss: Entity,
-  state: RiftBossKitState,
-  players: readonly Entity[],
-): boolean {
-  if (players.length === 0) return false;
-  const count = Math.min(TN.maxCount, TN.count + Math.floor(players.length / 2));
-  const probe = kitFloorProbe(ctx, inst);
-  const refLift = probe.lift(boss.pos.x, boss.pos.z);
-  // One tentacle under each of up to `count` players (rng-shuffled), the rest anywhere.
-  const pool = [...players];
-  const anchors: { x: number; z: number }[] = [];
-  while (anchors.length < count && pool.length > 0) {
-    const p = pool.splice(ctx.rng.int(0, pool.length - 1), 1)[0];
-    anchors.push({ x: p.pos.x, z: p.pos.z });
-  }
-  const spots = spacedSpots((lo, hi) => ctx.rng.range(lo, hi), probe, {
-    center: { x: boss.pos.x, z: boss.pos.z },
-    anchors,
-    count,
-    scatter: 1.5,
-    fieldRadius: TN.fieldRadius,
-    minSpacing: TN.minSpacing,
-    radius: TN.radius,
-    refLift,
-    attempts: 8,
-  });
-  for (const at of spots) {
-    addEffect(state, {
-      kind: 'tentacle',
-      id: nextEffectId(state),
-      phase: 'warn',
-      x: at.x,
-      z: at.z,
-      radius: TN.radius,
-      remaining: TN.warnSec,
-      total: TN.warnSec,
-    });
-  }
-  return spots.length > 0;
-}
-
 function tickUndertow(
   ctx: SimContext,
   boss: Entity,
@@ -293,29 +243,34 @@ function tickCorruption(
       });
     }
     if (value >= C.max - 1e-6) {
-      // The rupture: the boulder/death-zone pattern, flat hp + max hp.
-      removeAuraById(ctx, p, RIFT_KIT_AURA.corruption);
-      if (isExtraActionCast(p.castingAbility)) ctx.cancelCast(p);
-      ctx.dealDamage(
-        boss,
-        p,
-        p.hp + p.maxHp,
-        false,
-        'shadow',
-        RIFT_KIT_NAMES.corruptionDetonate,
-        'hit',
-        true,
-      );
-      addEffect(state, {
-        kind: 'rupture',
-        id: nextEffectId(state),
-        targetId: p.id,
-        remaining: 1,
-        total: 1,
-      });
-      value = 0;
-      changed = true;
-    }
+      // Full: it stays full and ruptures its owner every pulse until they
+      // Purify (the channel is never broken by it: damage does not push it).
+      value = C.max;
+      let pulse = state.rupturePulse.get(p.id);
+      if (pulse === undefined) {
+        pulse = C.rupture.pulseSec;
+        ctx.emit({
+          type: 'log',
+          text: 'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
+          color: '#ff6a8a',
+          pid: p.id,
+        });
+        changed = true;
+      }
+      pulse -= DT;
+      if (pulse <= 1e-6) {
+        pulse += C.rupture.pulseSec;
+        kitHit(ctx, boss, state, p, C.rupture, 'shadow', RIFT_KIT_NAMES.corruptionDetonate, true);
+        addEffect(state, {
+          kind: 'rupture',
+          id: nextEffectId(state),
+          targetId: p.id,
+          remaining: 1,
+          total: 1,
+        });
+      }
+      state.rupturePulse.set(p.id, pulse);
+    } else state.rupturePulse.delete(p.id);
     state.corruption.set(p.id, value);
     if (!p.dead) wearCorruption(ctx, boss, p, value);
     const purifying = isExtraActionCast(p.castingAbility);
@@ -356,43 +311,16 @@ function tickPools(
   }
 }
 
-function tickTentacle(
-  ctx: SimContext,
-  boss: Entity,
-  state: RiftBossKitState,
-  e: RiftKitTentacleView,
-  players: readonly Entity[],
-): void {
-  e.remaining -= DT;
-  if (e.remaining > 1e-6) return;
-  if (e.phase === 'slam') {
-    removeEffect(state, e.id);
-    return;
-  }
-  const r2 = e.radius * e.radius;
-  for (const p of players) {
-    const dx = p.pos.x - e.x;
-    const dz = p.pos.z - e.z;
-    // Dodgeable (a telegraphed circle), so not capped.
-    if (dx * dx + dz * dz <= r2)
-      kitHit(ctx, boss, state, p, TN, 'shadow', RIFT_KIT_NAMES.tentacle, false);
-  }
-  e.phase = 'slam';
-  e.remaining = TN.slamSec;
-  e.total = TN.slamSec;
-  state.dirty = true;
-}
-
 export function tickTideEffects(
   ctx: SimContext,
-  _inst: RiftInstance,
+  inst: RiftInstance,
   boss: Entity,
   state: RiftBossKitState,
   players: readonly Entity[],
 ): void {
+  tickTentacles(ctx, inst, boss, state, players);
   for (const e of [...state.effects]) {
     if (e.kind === 'undertow') tickUndertow(ctx, boss, state, e, players);
-    else if (e.kind === 'tentacle') tickTentacle(ctx, boss, state, e, players);
     else if (e.kind === 'rupture') {
       e.remaining -= DT;
       if (e.remaining <= 1e-6) removeEffect(state, e.id);
@@ -406,6 +334,7 @@ export function tickTideEffects(
 /** Teardown (evade, death, floor reset): every bar comes off. */
 export function clearTide(
   ctx: SimContext,
+  inst: RiftInstance,
   boss: Entity | undefined,
   state: RiftBossKitState,
 ): void {
@@ -414,6 +343,8 @@ export function clearTide(
     if (p) removeAuraById(ctx, p, RIFT_KIT_AURA.corruption);
   }
   state.corruption.clear();
+  state.rupturePulse.clear();
+  clearTentacles(ctx, inst, boss, state);
   if (boss && state.boss === 'tide') {
     boss.riftKitHold = false;
     clearBossBar(boss, RIFT_KIT_NAMES.undertow);

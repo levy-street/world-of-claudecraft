@@ -38,6 +38,8 @@ export function extraActionTooltipParams(def: ExtraActionDef): Record<string, st
     poolSec: formatNumber(RIFT_KIT_TUNING.corruptionPool.durationSec, N1),
     clawRange: formatNumber(SK.claw.range, N1),
     clawPct: pct(SK.claw.addMaxHpShare),
+    clawBossPct: pct(SK.claw.bossMaxHpShare),
+    rupturePulse: formatNumber(CO.rupture.pulseSec, N1),
     wallRange: formatNumber(SK.wall.range, N1),
     wallPct: pct(SK.wall.maxHpShare),
     wallSec: formatNumber(SK.wall.durationSec, N1),

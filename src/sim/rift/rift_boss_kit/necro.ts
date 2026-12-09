@@ -17,13 +17,14 @@
 // bones half fights with the curse's own bar, and its failure feeds the boss
 // rather than spilling adds across a line.
 
+import { effectivePlayerAttackRange } from '../../combat/player_attack_reach';
 import {
   RIFT_KIT_AURA,
   RIFT_KIT_NAMES,
   RIFT_KIT_TUNING,
 } from '../../content/rift/rift_boss_kit_tuning';
 import type { SimContext } from '../../sim_context';
-import { DT, type Entity } from '../../types';
+import { DT, type Entity, MELEE_RANGE } from '../../types';
 import type { RiftInstance } from '../types';
 import { divideShadeCount, divideSkeletonCount } from './rules';
 import {
@@ -365,18 +366,21 @@ export function boneClaw(ctx: SimContext, p: Entity): boolean {
     ctx.error(p.id, 'That ability is not ready yet.');
     return false;
   }
-  const { state } = fight;
+  const { boss, state } = fight;
   const shadesOnly = p.riftKitForm === 'divide';
-  const r2 = SK.claw.range * SK.claw.range;
   const fits = (e: Entity | undefined): e is Entity =>
     e !== undefined &&
     !e.dead &&
     state.raisedIds.includes(e.id) &&
     (!shadesOnly || e.riftKitShade !== undefined) &&
-    dist2(p, e) <= r2;
+    clawReaches(p, e);
+  // The Skeletal Curse may rake Ossenth himself (a Grave Divide skeleton cannot
+  // harm him): when he is the target, or when no add is in reach.
+  const bossFits = !shadesOnly && !boss.dead && clawReaches(p, boss);
   let target: Entity | null = null;
   const chosen = p.targetId !== null ? ctx.entities.get(p.targetId) : undefined;
   if (fits(chosen)) target = chosen;
+  else if (p.targetId === boss.id && bossFits) target = boss;
   else {
     let bestD = Infinity;
     for (const id of state.raisedIds) {
@@ -388,15 +392,24 @@ export function boneClaw(ctx: SimContext, p: Entity): boolean {
         target = e;
       }
     }
+    if (!target && bossFits) target = boss;
   }
   if (!target) {
     ctx.error(p.id, 'Out of range.');
     return false;
   }
-  const amount = Math.max(1, Math.round(target.maxHp * SK.claw.addMaxHpShare));
+  const share = target.id === boss.id ? SK.claw.bossMaxHpShare : SK.claw.addMaxHpShare;
+  const amount = Math.max(1, Math.round(target.maxHp * share));
   ctx.dealDamage(p, target, amount, false, 'shadow', RIFT_KIT_NAMES.boneClaw, 'hit', true);
   boneAct(state, 'claw', p.id, target.id);
   return true;
+}
+
+/** Claw reach: its own range, or the player's melee reach on that body (a big
+ *  boss is struck at the edge of his body, not his pivot), the larger. */
+function clawReaches(p: Entity, e: Entity): boolean {
+  const reach = Math.max(SK.claw.range, effectivePlayerAttackRange(e, MELEE_RANGE));
+  return dist2(p, e) <= reach * reach;
 }
 
 /** Bone Wall: the targeted ally (else the most hurt one in range, the caster
@@ -464,7 +477,8 @@ export function necroHitRule(
   // The shades never touch the bones half.
   if (attacker?.riftKitShade !== undefined) return target.riftKitForm ? 'consume' : null;
   if (attacker?.riftKitForm) {
-    // A skeleton lands only its own bar: Claw on the raised, Burst on the boss.
+    // A skeleton lands only its own bar: Claw (boneClaw picks a legal target:
+    // the raised, or Ossenth for the curse), Burst on the boss.
     if (ability === RIFT_KIT_NAMES.boneClaw) return 'land';
     if (ability === RIFT_KIT_NAMES.boneBurst && attacker.riftKitForm === 'curse') return 'land';
     return 'consume';

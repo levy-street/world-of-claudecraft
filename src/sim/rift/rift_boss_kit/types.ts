@@ -96,10 +96,26 @@ export interface RiftKitPoolView extends EffectBase {
   radius: number;
 }
 /** Krellun: a tentacle bursting up from the floor ('warn' = the telegraph,
- *  'slam' = it is up and has hit). */
+ *  'slam' = it is up and has hit, 'stand' = it stays up, lashing, until the
+ *  party kills its mob `entityId`, 'sink' = cut down, going under). */
 export interface RiftKitTentacleView extends EffectBase {
   kind: 'tentacle';
-  phase: 'warn' | 'slam';
+  phase: 'warn' | 'slam' | 'stand' | 'sink';
+  x: number;
+  z: number;
+  radius: number;
+  /** The killable mob standing at its root (null until it bursts up). */
+  entityId: number | null;
+}
+/** Krellun: a standing tentacle (effect `tentacleId`, rooted at fromX/fromZ)
+ *  lashing the spot (x, z) a player stood on ('warn' = the telegraph, 'hit' =
+ *  it landed). */
+export interface RiftKitTentacleLashView extends EffectBase {
+  kind: 'tentacleLash';
+  phase: 'warn' | 'hit';
+  tentacleId: number;
+  fromX: number;
+  fromZ: number;
   x: number;
   z: number;
   radius: number;
@@ -122,6 +138,14 @@ export interface RiftKitDuelView extends EffectBase {
   bStamina: number;
   maxStamina: number;
   winnerId: number | null;
+}
+/** Durgan: the closed ring threw an outsider back out at (x, z), the point
+ *  on the wall they touched (a short flash). */
+export interface RiftKitDuelRepelView extends EffectBase {
+  kind: 'duelRepel';
+  targetId: number;
+  x: number;
+  z: number;
 }
 
 /** Durgan: one stone pillar (`broken` once he slammed into it). */
@@ -321,9 +345,11 @@ export type RiftKitEffectView =
   | RiftKitCorruptionView
   | RiftKitPoolView
   | RiftKitTentacleView
+  | RiftKitTentacleLashView
   | RiftKitRuptureView
   | RiftKitSkyStrikeView
   | RiftKitDuelView
+  | RiftKitDuelRepelView
   | RiftKitPillarsView
   | RiftKitChargeView
   | RiftKitBlinkView
@@ -396,12 +422,18 @@ export interface RiftBossKitState {
   heat: Map<number, RiftKitHeatBook>;
   /** Krellun: corruption per player id (0..max). */
   corruption: Map<number, number>;
+  /** Krellun: seconds to each full bar's next rupture, per player id. */
+  rupturePulse: Map<number, number>;
+  /** Krellun: seconds to each standing tentacle's next lash (by effect id). */
+  tentacleLash: Map<number, number>;
   /** Krellun: seconds to the corruption pools' next sting. */
   poolTick: number;
   /** Durgan: who the current rush already trampled (one hit each). */
   chargeHitIds: number[];
   /** Durgan: the next stone pillar id. */
   nextPillarId: number;
+  /** Durgan: the solo notice (the challenge needs two players) went out. */
+  duelSoloNoted: boolean;
   /** Kaelvyr: the live heart was already hurled at him (once per heart). */
   heartHurled: boolean;
   /** Set when the view changed; the tick emits and clears it. */

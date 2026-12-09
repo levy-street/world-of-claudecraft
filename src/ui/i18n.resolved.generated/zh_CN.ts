@@ -994,9 +994,9 @@ export const zh_CN: EnTranslations = {
     "extraAction": {
       "label": "额外动作",
       "tooltip": {
-        "rift_purify": "随时引导{seconds}秒，清空你的深渊腐化条(至少需要{purifyMin})。洗出的腐化会在你脚下汇成一滩，持续{poolSec}秒，伤害并腐化站在其中的人，所以要选好位置。引导期间你无法攻击或施法，移动或被昏迷会打断引导。腐化条在整场战斗中会自行增长，站在腐化之池中增长更快；满了就会破裂并杀死你。",
+        "rift_purify": "随时引导{seconds}秒，清空你的深渊腐化条(至少需要{purifyMin})。洗出的腐化会在你脚下汇成一滩，持续{poolSec}秒，伤害并腐化站在其中的人，所以要选好位置。引导期间你无法攻击或施法，移动或被昏迷会打断引导。腐化条在整场战斗中会自行增长，站在腐化之池中增长更快；满了之后会保持满值，每{rupturePulse}秒在你体内破裂一次，直到你净化。",
         "rift_heart_pass": "将冰封之心扔给{passRange}码内你选中的盟友；如果你的目标不是盟友，则扔给最近的盟友。附近没有盟友时，它会击碎最近的冰封回响(两者一起碎裂)；连回响也没有时，你会把它砸向首领：首领被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的伤害，心脏在{lodgeSec}秒后回到你手中。心脏到达你身上后的前{passLock}秒内无法扔出。每次传递都会让它永久变得更冷，握得太久的心脏会在所有人身上碎裂。",
-        "rift_bone_claw": "撕裂{clawRange}码内的一个复生爪牙（你的目标，否则为最近的那个），造成其最大生命值{clawPct}%的伤害。冷却时间{cooldown}秒。骸骨的其他攻击不造成伤害。",
+        "rift_bone_claw": "撕裂{clawRange}码内的一个复生爪牙（你的目标，否则为最近的那个），造成其最大生命值{clawPct}%的伤害。若你以奥森斯为目标，或范围内没有爪牙，则改为撕裂他，造成其最大生命值{clawBossPct}%的伤害。冷却时间{cooldown}秒。骸骨的其他攻击不造成伤害。",
         "rift_bone_wall": "为{wallRange}码内你选中的盟友（或伤势最重的盟友）筑起骨墙：在{wallSec}秒内吸收相当于该盟友最大生命值{wallPct}%的伤害。冷却时间{cooldown}秒。",
         "rift_bone_burst": "将自己的骸骨在最远{burstRange}码处砸向唤墓者，造成其最大生命值{burstPct}%的伤害，并立刻恢复活人形态。",
         "rift_heat_discharge": "将你所有的熔炉热能作为一次火焰爆发倾泻到监工身上：满热能时造成约{heatSec}秒你自身的伤害，热能越低伤害越少。至少需要{heatMin}点热能。热能在你战斗时上升，最多使你的伤害提高{heatPct}%；达到{heatMax}时，每秒灼烧你最大生命值的{burnPct}%。"
@@ -4729,7 +4729,7 @@ export const zh_CN: EnTranslations = {
         "spentVoice": "另一名玩家奏响下一个正确音符前，你无法奏响月亮地砖。在此期间踩上地砖不会重置应答，也不会对你造成伤害。无法驱散。当你成为同一副本内唯一存活的玩家或乐谱结束时移除。"
       },
       "riftKit": {
-        "corruption": "此效果结束时会破裂并杀死你。按下额外动作按钮上的净化，并原地不动{channel}秒即可将其洗去。",
+        "corruption": "腐化条满时会在你体内破裂并保持满值，每{pulse}秒撕扯你一次，直到你被净化。按下额外动作按钮上的净化，并原地不动{channel}秒即可将其洗去。",
         "tether": "闪电将你与另一个目标相连：你的移动速度降低{pct}%。拉开至少{yards}码的距离即可扯断连接，否则连接结束时会过载，同时打击你们两人。",
         "champion": "你赢得了挑战：你对裂隙首领造成的伤害提高{pct}%。",
         "riftFury": "裂隙在滋养它的主人：其造成的所有伤害提高{pct}%。每{every}秒再提高{per}%。",
@@ -4738,6 +4738,7 @@ export const zh_CN: EnTranslations = {
         "skeleton": "你在{seconds}秒内化为骸骨：法术和攻击都无法使用，只有骨之动作条可用。用利爪撕裂复生的爪牙，为盟友筑起骨墙，或对唤墓者爆裂以提前结束。",
         "skeletonDivide": "你所在的半边房间在{seconds}秒内化为骸骨：只有你们能伤害墓穴之影，而你们无法伤害唤墓者。在两边交换之前用利爪撕裂墓穴之影，否则每个残存的影子都会治疗他。",
         "boneWall": "骨墙吸收你受到的伤害。",
+        "silkSnare": "蛛丝缠住了你：移动速度降低{pct}%，持续{seconds}秒。吉拉会扑向触碰她丝线的人，跨过时要小心。",
         "heat": "熔炉热能 {heat}/{max}：你造成的伤害提高{pct}%。用额外动作按钮将其释放。热能达到{max}时，每秒灼烧你最大生命值的{burn}%。"
       },
       "bastion": {
@@ -14701,7 +14702,7 @@ export const zh_CN: EnTranslations = {
           "dazed": "眩晕",
           "skyStrike": "天降雷击",
           "corruptionPool": "腐化之池",
-          "tentacle": "深渊触手",
+          "tentacle": "深渊鞭笞",
           "heartHurl": "掷出之心"
         },
         "yell": {
@@ -14719,7 +14720,8 @@ export const zh_CN: EnTranslations = {
           "necroDivide": "你们有一半已经属于我了。",
           "emberEruption": "熔炉的地面裂开了！",
           "bruteCharge": "无处可逃！",
-          "bruteDazed": "呃啊！我的头！"
+          "bruteDazed": "呃啊！我的头！",
+          "bruteSolo": "只有你一个？连个对手都凑不出来。可惜。"
         },
         "log": {
           "corruptionMarked": "深渊腐化渗入了你的身体。在它破裂之前净化它！",
@@ -14729,7 +14731,9 @@ export const zh_CN: EnTranslations = {
           "softEnrage": "裂隙在滋养它的主人。裂隙之怒正在增长！",
           "heartCarried": "冰封之心在你胸中跳动。在它碎裂之前传出去！",
           "skeletonCursed": "你的血肉剥落了。使用你的骨之动作条：用利爪撕裂爪牙，为盟友筑起骨墙，或对他爆裂。",
-          "shadesMend": "墓穴之影沉入奥森斯体内，修补了他的骨骼。"
+          "shadesMend": "墓穴之影沉入奥森斯体内，修补了他的骨骼。",
+          "corruptionRupture": "深渊在你体内破裂！立刻净化，否则它会不断撕扯你。",
+          "duelSolo": "碎隙者的挑战需要房间里有两名玩家。独自一人时，你免于决斗。"
         }
       }
     },

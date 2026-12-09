@@ -42,6 +42,7 @@ export const RIFT_KIT_YELLS = {
   emberEruption: 'The forge floor breaks!',
   bruteCharge: 'Nowhere to run!',
   bruteDazed: 'Graah! My head!',
+  bruteSolo: 'Only one of you? No one to pit you against. Shame.',
 } as const;
 
 /** Personal log lines: catalog leaf (sim.rift.kit.log.*) -> the exact English. */
@@ -55,6 +56,8 @@ export const RIFT_KIT_LOGS = {
   skeletonCursed:
     'Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.',
   shadesMend: 'The Grave Shades sink into Ossenth and mend his bones.',
+  corruptionRupture: 'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
+  duelSolo: "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
 } as const;
 
 /** The catalog key a kit name localizes through (null for the two owned elsewhere). */
