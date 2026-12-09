@@ -21,6 +21,7 @@ import type {
   RiftKitCorruptionView,
   RiftKitPoolView,
   RiftKitRuptureView,
+  RiftKitTentacleLashView,
   RiftKitTentacleView,
   RiftKitUndertowView,
 } from '../sim/rift/rift_boss_kit/types';
@@ -342,6 +343,10 @@ export class RiftKitTideFx {
 
   tentacle(e: RiftKitTentacleView, instanceId: number): void {
     this.abyss.tentacle(e, instanceId);
+  }
+
+  tentacleLash(e: RiftKitTentacleLashView, instanceId: number): void {
+    this.abyss.tentacleLash(e, instanceId);
   }
 
   dispose(): void {

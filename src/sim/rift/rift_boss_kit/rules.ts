@@ -135,6 +135,25 @@ export function clampIntoRing(
   return { x: center.x + (dx / d) * inner, z: center.z + (dz / d) * inner };
 }
 
+/** The ring is closed from outside too: a body of `bodyRadius` that is not a
+ *  duelist and stands inside the wall goes back out, just past it, along the
+ *  line from the centre (straight out along +x from the dead centre). Null
+ *  when it is already outside. */
+export function pushOutOfRing(
+  pos: { x: number; z: number },
+  center: { x: number; z: number },
+  radius: number,
+  bodyRadius: number,
+): { x: number; z: number } | null {
+  const outer = radius + bodyRadius;
+  const dx = pos.x - center.x;
+  const dz = pos.z - center.z;
+  const d = Math.sqrt(dx * dx + dz * dz);
+  if (d >= outer) return null;
+  if (d < 1e-6) return { x: center.x + outer, z: center.z };
+  return { x: center.x + (dx / d) * outer, z: center.z + (dz / d) * outer };
+}
+
 /** Where the duel ring goes: `offset` yards from the boss toward where the
  *  group stands (the open floor), so it is always inside the room. */
 export function duelRingCenter(

@@ -128,3 +128,223 @@ describe('Tholaris: the void shards fall at B (regression)', () => {
     expect(seenKinds(events).has('shard')).toBe(false);
   });
 });
+
+describe('Ossenth: the skeleton Claw on the boss', () => {
+  it('Claw rakes Ossenth from melee when he is the target (no "Out of range")', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_necro', 'C');
+    force(sim, inst, 'skeleton');
+    hold(sim, 0.2, [sim.player]);
+    expect(sim.player.riftKitForm).toBe('curse');
+    // Kill the raised adds: only the boss is left to claw.
+    for (const id of inst.riftBossKit?.raisedIds ?? []) {
+      const add = sim.entities.get(id);
+      if (add) {
+        add.hp = 0;
+        add.dead = true;
+      }
+    }
+    // Melee on his body's edge: further than the Claw's own 6 yd from his pivot.
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z + 6.5 };
+    sim.targetEntity(boss.id);
+    const hp0 = boss.hp;
+    sim.drainEvents();
+    sim.castAbility('extra_action', sim.player.id);
+    const events = sim.drainEvents();
+    expect(events.some((e) => e.type === 'error')).toBe(false);
+    const expected = Math.round(boss.maxHp * RIFT_KIT_TUNING.skeleton.claw.bossMaxHpShare);
+    expect(hp0 - boss.hp).toBeGreaterThan(0);
+    expect(hp0 - boss.hp).toBeLessThanOrEqual(expected * 1.5);
+  });
+
+  it('a Grave Divide skeleton still cannot claw him', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_necro', 'C');
+    force(sim, inst, 'skeleton');
+    hold(sim, 0.2, [sim.player]);
+    sim.player.riftKitForm = 'divide';
+    for (const id of inst.riftBossKit?.raisedIds ?? []) {
+      const add = sim.entities.get(id);
+      if (add) {
+        add.hp = 0;
+        add.dead = true;
+      }
+    }
+    sim.player.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z + 2 };
+    sim.targetEntity(boss.id);
+    const hp0 = boss.hp;
+    sim.castAbility('extra_action', sim.player.id);
+    expect(boss.hp).toBe(hp0);
+  });
+});
+
+describe('Krellun: the tentacles stay and keep lashing', () => {
+  it('a risen tentacle stands as a killable mob and lashes the nearest player again and again', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_tide', 'B', { gm: false });
+    force(sim, inst, 'tentacles');
+    let tentacle: Extract<RiftKitEffectView, { kind: 'tentacle' }> | undefined;
+    for (let i = 0; i < 60 && !tentacle; i++) {
+      hold(sim, 0.05, [sim.player]);
+      tentacle = effects(inst, 'tentacle')[0];
+    }
+    if (!tentacle) throw new Error('no tentacle');
+    const T = RIFT_KIT_TUNING.tentacles;
+    const t = tentacle;
+    // Keep his other clocks quiet and his body out of the way.
+    const st = inst.riftBossKit;
+    if (!st) throw new Error('no kit');
+    for (const k of Object.keys(st.timers)) st.timers[k] = 999;
+    boss.riftKitHold = true;
+    hold(sim, T.warnSec + T.slamSec + 0.2, [sim.player]);
+    expect(t.phase).toBe('stand');
+    const mob = t.entityId !== null ? sim.entities.get(t.entityId) : undefined;
+    expect(mob?.templateId).toBe('hoard_abyssal_tentacle');
+    expect(mob?.maxHp).toBe(Math.round(boss.maxHp * T.healthShare));
+    // A player standing within reach is lashed: telegraph first, then the hit.
+    const events: SimEvent[] = [];
+    let lashes = 0;
+    for (
+      let i = 0;
+      i < Math.round((T.firstLashSec + T.lashEverySec * 2 + T.lashWarnSec) * 20);
+      i++
+    ) {
+      sim.player.pos = { x: t.x + 4, y: sim.player.pos.y, z: t.z };
+      sturdy(sim.player);
+      events.push(...sim.tick(), ...sim.drainEvents());
+      lashes = Math.max(lashes, effects(inst, 'tentacleLash').length);
+    }
+    const hitsOnPlayer = events.filter(
+      (e) => e.type === 'damage' && e.targetId === sim.player.id && e.ability === 'Abyssal Lash',
+    ).length;
+    expect(hitsOnPlayer).toBeGreaterThanOrEqual(2);
+    expect(t.phase).toBe('stand');
+    // Cut down: it sinks and its mob leaves the floor.
+    if (mob) {
+      mob.hp = 0;
+      mob.dead = true;
+    }
+    hold(sim, 0.1, [sim.player]);
+    expect(t.phase).toBe('sink');
+    expect(mob ? sim.entities.has(mob.id) : false).toBe(false);
+    hold(sim, T.sinkSec + 0.1, [sim.player]);
+    expect(effects(inst, 'tentacle').some((e) => e.id === t.id)).toBe(false);
+  });
+
+  it('never stands more than the cap, and the boss dying takes every tentacle with him', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_tide', 'A');
+    const T = RIFT_KIT_TUNING.tentacles;
+    for (let round = 0; round < 3; round++) {
+      force(sim, inst, 'tentacles');
+      hold(sim, T.warnSec + T.slamSec + 0.5, [sim.player, boss]);
+    }
+    const live = effects(inst, 'tentacle').filter((e) => e.phase !== 'sink');
+    expect(live.length).toBeGreaterThan(0);
+    expect(live.length).toBeLessThanOrEqual(T.count);
+    const ids = live.map((e) => e.entityId).filter((id): id is number => id !== null);
+    expect(ids.length).toBe(live.length);
+    boss.hp = 0;
+    boss.dead = true;
+    hold(sim, 0.1);
+    for (const id of ids) expect(sim.entities.has(id)).toBe(false);
+  });
+});
+
+describe('Krellun: a full corruption bar holds', () => {
+  it('the bar never resets itself; the ruptures are capped below a one-shot', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_tide', 'S', { gm: false });
+    hold(sim, 1.5, [sim.player]);
+    const st = inst.riftBossKit;
+    if (!st) throw new Error('no kit');
+    boss.riftKitHold = true;
+    st.corruption.set(sim.player.id, RIFT_KIT_TUNING.corruption.max);
+    const events: SimEvent[] = [];
+    for (let i = 0; i < 5 * 20; i++) {
+      // A real (small) health pool: each rupture must stay under a one-shot.
+      sim.player.maxHp = 800;
+      sim.player.hp = 800;
+      events.push(...sim.tick(), ...sim.drainEvents());
+    }
+    expect(st.corruption.get(sim.player.id)).toBe(RIFT_KIT_TUNING.corruption.max);
+    expect(sim.player.dead).toBe(false);
+    const ruptures = events.filter(
+      (e) => e.type === 'damage' && e.targetId === sim.player.id && e.ability === 'Abyssal Rupture',
+    );
+    expect(ruptures.length).toBeGreaterThanOrEqual(2);
+    for (const r of ruptures) if (r.type === 'damage') expect(r.amount).toBeLessThan(800);
+    expect(
+      events.some((e) => e.type === 'log' && e.text.startsWith('The abyss ruptures inside you!')),
+    ).toBe(true);
+  });
+});
+
+describe('Durgan: the duel', () => {
+  it('solo: the challenge never starts and says once why', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_brute', 'C');
+    const events: SimEvent[] = [];
+    for (let i = 0; i < 2; i++) {
+      force(sim, inst, 'duel');
+      events.push(...hold(sim, 1, [sim.player, boss]));
+    }
+    expect(seenKinds(events).has('duel')).toBe(false);
+    const notes = events.filter(
+      (e) =>
+        e.type === 'log' &&
+        e.text.startsWith("Riftsunder's Challenge needs two players") &&
+        e.pid === sim.player.id,
+    );
+    expect(notes).toHaveLength(1);
+  });
+
+  it('only the two duelists stand in the ring: anyone else is thrown back out', () => {
+    const { sim, inst, boss, partner } = bossFloor('rift_boss_brute', 'C', { partner: true });
+    if (!partner) throw new Error('no partner');
+    const thirdId = sim.addPlayer('priest', 'Third', { autoEquip: true });
+    const third = sim.entities.get(thirdId) as Entity;
+    third.gm = true;
+    third.pos = { x: boss.pos.x - 2, y: boss.pos.y, z: boss.pos.z + 3 };
+    inst.memberIds.add(thirdId);
+    force(sim, inst, 'duel');
+    let duel: Extract<RiftKitEffectView, { kind: 'duel' }> | undefined;
+    for (let i = 0; i < 40 && !duel; i++) {
+      hold(sim, 0.05, [sim.player, partner, third, boss]);
+      duel = effects(inst, 'duel')[0];
+    }
+    if (!duel) throw new Error('no duel');
+    const ring = duel;
+    const outsider = [sim.player, partner, third].find(
+      (p) => p.id !== ring.aId && p.id !== ring.bId,
+    ) as Entity;
+    // Walk the outsider into the middle of the ring: next tick they are out.
+    outsider.pos = { x: ring.x + 0.3, y: outsider.pos.y, z: ring.z };
+    hold(sim, 0.05, [sim.player, partner, third, boss]);
+    const d = Math.hypot(outsider.pos.x - ring.x, outsider.pos.z - ring.z);
+    expect(d).toBeGreaterThanOrEqual(ring.radius + RIFT_KIT_TUNING.duel.outsiderBody - 1e-6);
+    expect(effects(inst, 'duelRepel').some((e) => e.targetId === outsider.id)).toBe(true);
+    // The duelists themselves are untouched by it (still inside).
+    for (const id of [ring.aId, ring.bId]) {
+      const p = sim.entities.get(id) as Entity;
+      expect(Math.hypot(p.pos.x - ring.x, p.pos.z - ring.z)).toBeLessThan(ring.radius);
+    }
+  });
+});
+
+describe('Zhyra: the silk slows', () => {
+  it('touching a strand snares the toucher with a visible slow, besides her pounce', () => {
+    const { sim, inst, boss } = bossFloor('rift_boss_venom', 'B');
+    force(sim, inst, 'threads');
+    let threads: Extract<RiftKitEffectView, { kind: 'threads' }> | undefined;
+    for (let i = 0; i < 40 && !threads; i++) {
+      hold(sim, 0.05, [sim.player, boss]);
+      threads = effects(inst, 'threads')[0];
+    }
+    if (!threads) throw new Error('no threads');
+    hold(sim, RIFT_KIT_TUNING.threads.weaveSec + 0.1, [sim.player, boss]);
+    const t = threads.threads[0];
+    sim.player.pos = { x: (t.ax + t.bx) / 2, y: sim.player.pos.y, z: (t.az + t.bz) / 2 };
+    hold(sim, 0.1, [sim.player, boss]);
+    const snare = sim.player.auras.find((a) => a.id === 'rift_kit_silk_snare');
+    expect(snare?.kind).toBe('slow');
+    expect(snare?.value).toBe(RIFT_KIT_TUNING.threads.slowMult);
+    expect(snare?.duration).toBe(RIFT_KIT_TUNING.threads.slowSec);
+    expect(t.snapped).toBe(true);
+    expect(effects(inst, 'pounce').length + effects(inst, 'ambush').length).toBeGreaterThan(0);
+  });
+});

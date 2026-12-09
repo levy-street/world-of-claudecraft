@@ -34,7 +34,8 @@ import { clearNecro, startDivide, startSkeleton, tickNecroEffects } from './necr
 import { riftKitCadence, riftKitSlots, softEnrageStacks } from './rules';
 import { kitPlayers, removeAuraById } from './shared';
 import { clearStorm, startChain, startSkyStrike, startTether, tickStormEffects } from './storm';
-import { clearTide, startCorruption, startTentacles, startUndertow, tickTideEffects } from './tide';
+import { clearTide, startCorruption, startUndertow, tickTideEffects } from './tide';
+import { startTentacles } from './tide_tentacles';
 import type { RiftBossKitState, RiftBossKitView } from './types';
 import { clearVenom, startAmbush, startThreads, tickVenomEffects } from './venom';
 import { riftBossKitView } from './view';
@@ -289,9 +290,12 @@ function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBo
     raisedIds: [],
     heat: new Map(),
     corruption: new Map(),
+    rupturePulse: new Map(),
+    tentacleLash: new Map(),
     poolTick: 1,
     chargeHitIds: [],
     nextPillarId: 0,
+    duelSoloNoted: false,
     heartHurled: false,
     dirty: true,
     lastEmitTick: -1,
@@ -320,7 +324,7 @@ export function clearRiftBossKit(ctx: SimContext, inst: RiftInstance): void {
   const boss = ctx.entities.get(state.bossId);
   clearArcane(ctx, boss, state);
   clearStorm(ctx, boss, state);
-  clearTide(ctx, boss, state);
+  clearTide(ctx, inst, boss, state);
   clearBrute(ctx, boss, state);
   clearFrost(ctx, boss, state);
   clearVenom(ctx, boss, state);

@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import type {
   RiftKitChargeView,
+  RiftKitDuelRepelView,
   RiftKitDuelView,
   RiftKitPillarsView,
 } from '../sim/rift/rift_boss_kit/types';
@@ -247,6 +248,17 @@ export class RiftKitDuelFx {
     const rr = r * 1.25;
     this.accentRing.scale.set(rr, 1, rr);
     this.accentRing.material.opacity = 0.42 * breathe;
+  }
+
+  /** The closed ring threw an outsider back: the wall flares where they
+   *  touched it (pooled sparks, a flash and a ring; nothing new to compile). */
+  repel(e: RiftKitDuelRepelView, instanceId: number): void {
+    const fx = this.fx;
+    if (!this.edges.enter(riftKitEffectKey(instanceId, e.id), 'flash')) return;
+    const y = fx.groundY(e.x, e.z);
+    fx.flashes.spawn(e.x, y + 1.1, e.z, 0.3, 1.6, 0.3, P.accent, 0.85);
+    fx.rings.spawn(e.x, y + 0.12, e.z, 0.2, 1.8, 0.4, P.primary, 1);
+    fx.sparks.emit(e.x, y + 0.9, e.z, kitCount(fx, 14), 1.2, 5, P.accent, 0.6, 0.09, 4, 0.5);
   }
 
   duel(e: RiftKitDuelView, instanceId: number): void {

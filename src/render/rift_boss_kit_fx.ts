@@ -252,6 +252,9 @@ export class RiftBossKitFx {
           case 'tentacle':
             this.tideFx.tentacle(e, id);
             break;
+          case 'tentacleLash':
+            this.tideFx.tentacleLash(e, id);
+            break;
           case 'skyStrike':
             this.stormFx.skyStrike(e, id);
             break;
@@ -266,6 +269,9 @@ export class RiftBossKitFx {
             break;
           case 'duel':
             this.duelFx.duel(e, id);
+            break;
+          case 'duelRepel':
+            this.duelFx.repel(e, id);
             break;
           case 'heart':
             this.frostFx.heart(e, id);

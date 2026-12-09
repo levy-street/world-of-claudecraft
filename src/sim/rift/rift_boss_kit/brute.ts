@@ -37,6 +37,7 @@ import {
   duelStaminaPool,
   duelWinner,
   pickPair,
+  pushOutOfRing,
 } from './rules';
 import {
   addEffect,
@@ -302,7 +303,21 @@ export function startDuel(
   state: RiftBossKitState,
   players: readonly Entity[],
 ): boolean {
-  if (players.length < 2) return false;
+  if (players.length < 2) {
+    // The challenge needs a pair: say so once, so a solo fight is never left
+    // wondering where the duel went.
+    if (!state.duelSoloNoted && players.length === 1) {
+      state.duelSoloNoted = true;
+      kitYell(ctx, boss, 'Only one of you? No one to pit you against. Shame.');
+      ctx.emit({
+        type: 'log',
+        text: "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+        color: '#e8b04a',
+        pid: players[0].id,
+      });
+    }
+    return false;
+  }
   const ids = players.map((p) => p.id);
   const pair = pickPair(ids, ctx.rng.int(0, ids.length - 1), ctx.rng.int(0, ids.length - 2));
   if (!pair) return false;
@@ -482,6 +497,10 @@ export function tickBruteEffects(
   for (const e of [...state.effects]) {
     if (e.kind === 'pillars') tickPillars(state, e);
     else if (e.kind === 'charge') tickCharge(ctx, inst, boss, state, e, players);
+    else if (e.kind === 'duelRepel') {
+      e.remaining -= DT;
+      if (e.remaining <= 1e-6) removeEffect(state, e.id);
+    }
     if (e.kind !== 'duel') continue;
     e.remaining -= DT;
     const a = ctx.entities.get(e.aId);
@@ -504,6 +523,15 @@ export function tickBruteEffects(
           p.pos.x = back.x;
           p.pos.z = back.z;
         }
+      }
+      // ...and it is closed from outside: only the two duelists stand in it.
+      for (const p of players) {
+        if (p.id === e.aId || p.id === e.bId) continue;
+        const out = pushOutOfRing(p.pos, e, e.radius, D.outsiderBody);
+        if (!out) continue;
+        p.pos.x = out.x;
+        p.pos.z = out.z;
+        repelFlash(state, e, p);
       }
     }
     if (e.phase === 'countdown') {
@@ -530,6 +558,24 @@ export function tickBruteEffects(
     }
     if (e.remaining <= 1e-6) removeEffect(state, e.id);
   }
+}
+
+/** The wall flashes where an outsider touched it (once per `repelFlashSec`
+ *  per player, so standing against it does not flood the view). */
+function repelFlash(state: RiftBossKitState, ring: RiftKitDuelView, p: Entity): void {
+  for (const x of state.effects) if (x.kind === 'duelRepel' && x.targetId === p.id) return;
+  const dx = p.pos.x - ring.x;
+  const dz = p.pos.z - ring.z;
+  const d = Math.max(1e-6, Math.sqrt(dx * dx + dz * dz));
+  addEffect(state, {
+    kind: 'duelRepel',
+    id: nextEffectId(state),
+    targetId: p.id,
+    x: ring.x + (dx / d) * ring.radius,
+    z: ring.z + (dz / d) * ring.radius,
+    remaining: D.repelFlashSec,
+    total: D.repelFlashSec,
+  });
 }
 
 /** A duelist's hit on the other duelist: it lands on stamina, never health.

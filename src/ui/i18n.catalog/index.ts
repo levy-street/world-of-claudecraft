@@ -1373,7 +1373,7 @@ export const en = {
           dazed: 'Dazed',
           skyStrike: 'Skyfall',
           corruptionPool: 'Corrupted Pool',
-          tentacle: 'Abyssal Tentacle',
+          tentacle: 'Abyssal Lash',
           heartHurl: 'Hurled Heart',
         },
         // Boss yells (yell-channel chat from kitYell in src/sim/rift/rift_boss_kit/).
@@ -1393,6 +1393,7 @@ export const en = {
           emberEruption: 'The forge floor breaks!',
           bruteCharge: 'Nowhere to run!',
           bruteDazed: 'Graah! My head!',
+          bruteSolo: 'Only one of you? No one to pit you against. Shame.',
         },
         // The personal log lines the kits emit.
         log: {
@@ -1405,6 +1406,10 @@ export const en = {
           skeletonCursed:
             'Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.',
           shadesMend: 'The Grave Shades sink into Ossenth and mend his bones.',
+          corruptionRupture:
+            'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
+          duelSolo:
+            "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
         },
       },
     },

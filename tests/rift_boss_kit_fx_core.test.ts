@@ -87,9 +87,31 @@ const ALL_EFFECTS: RiftKitEffectView[] = [
   ),
   { ...base, kind: 'rupture', targetId: 2 },
   { ...base, kind: 'pool', ownerId: 2, x: 1, z: 2, radius: 3 },
-  ...(['warn', 'slam'] as const).map(
-    (phase): RiftKitEffectView => ({ ...base, kind: 'tentacle', phase, x: 1, z: 2, radius: 2.6 }),
+  ...(['warn', 'slam', 'stand', 'sink'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'tentacle',
+      phase,
+      x: 1,
+      z: 2,
+      radius: 2.6,
+      entityId: phase === 'stand' ? 40 : null,
+    }),
   ),
+  ...(['warn', 'hit'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'tentacleLash',
+      phase,
+      tentacleId: 1,
+      fromX: 1,
+      fromZ: 2,
+      x: 5,
+      z: 2,
+      radius: 2.4,
+    }),
+  ),
+  { ...base, kind: 'duelRepel', targetId: 4, x: 3.6, z: 0 },
   ...(['warn', 'bolt'] as const).map(
     (phase): RiftKitEffectView => ({ ...base, kind: 'skyStrike', phase, x: 1, z: 2, radius: 3 }),
   ),

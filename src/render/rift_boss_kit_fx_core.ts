@@ -290,7 +290,10 @@ export function riftKitEffectLayers(effect: RiftKitEffectView): readonly RiftKit
     case 'pool':
       return POOL;
     case 'tentacle':
-      return effect.phase === 'warn' ? TENTACLE_WARN : TENTACLE_SLAM;
+      if (effect.phase === 'warn') return TENTACLE_WARN;
+      return effect.phase === 'slam' ? TENTACLE_SLAM : TENTACLE_STAND;
+    case 'tentacleLash':
+      return effect.phase === 'warn' ? TENTACLE_LASH_WARN : TENTACLE_SLAM;
     case 'skyStrike':
       return effect.phase === 'warn' ? SKY_WARN : SKY_BOLT;
     case 'pillars':
@@ -305,6 +308,8 @@ export function riftKitEffectLayers(effect: RiftKitEffectView): readonly RiftKit
       return effect.phase === 'crack' ? FISSURE_CRACK : FISSURE_ERUPT;
     case 'duel':
       return effect.phase === 'result' ? DUEL_RESULT : DUEL_LIVE;
+    case 'duelRepel':
+      return DUEL_REPEL;
     case 'heart':
       return effect.phase === 'held' || effect.phase === 'lodged' ? HEART_HELD : HEART_END;
     case 'heartPass':
@@ -390,6 +395,8 @@ const CORRUPTION_END: readonly RiftKitLayer[] = ['corruption-burst'];
 const POOL: readonly RiftKitLayer[] = ['pool-surface', 'pool-wisps'];
 const TENTACLE_WARN: readonly RiftKitLayer[] = ['tentacle-telegraph'];
 const TENTACLE_SLAM: readonly RiftKitLayer[] = ['tentacle-body', 'tentacle-impact'];
+const TENTACLE_STAND: readonly RiftKitLayer[] = ['tentacle-body'];
+const TENTACLE_LASH_WARN: readonly RiftKitLayer[] = ['tentacle-telegraph', 'tentacle-body'];
 const SKY_WARN: readonly RiftKitLayer[] = ['sky-telegraph', 'sky-charge'];
 const SKY_BOLT: readonly RiftKitLayer[] = ['sky-bolt', 'sky-impact'];
 const PILLARS: readonly RiftKitLayer[] = ['pillar-stone', 'pillar-dust'];
@@ -401,6 +408,7 @@ const CHARGE_RECOVER: readonly RiftKitLayer[] = ['charge-lane', 'charge-trail'];
 const BLINK: readonly RiftKitLayer[] = ['blink-burst'];
 const FISSURE_CRACK: readonly RiftKitLayer[] = ['fissure-crack', 'fissure-glow', 'fissure-shimmer'];
 const FISSURE_ERUPT: readonly RiftKitLayer[] = ['fissure-erupt', 'fissure-embers'];
+const DUEL_REPEL: readonly RiftKitLayer[] = ['duel-ring'];
 const DUEL_LIVE: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-posts', 'duel-embers'];
 const DUEL_RESULT: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-result'];
 

@@ -4024,6 +4024,7 @@ const AURA_RECIPES: Record<string, IconRecipe> = {
   rift_kit_skeleton_divide: r('shadow', 'bone', ['skull', { p: 'eye', ...BR }], ['glow']),
   rift_kit_bone_wall: r('earth', 'bone', ['shield'], ['glow']),
   rift_kit_forge_heat: r('fire', 'ember', ['flame', { p: 'heart', ...BR }], ['glow']),
+  rift_kit_silk_snare: r('nature', 'venom', ['tendrils', { p: 'boot', ...BR }], ['drips']),
   aura_dot: r('shadow', 'shadowPurple', ['skull'], ['drips']),
   aura_hot: r('nature', 'leafGreen', ['heart'], ['sparkle']),
   aura_slow: r('frost', 'ice', ['boot', { p: 'snowflake', ...TR }]),

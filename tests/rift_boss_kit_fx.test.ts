@@ -428,7 +428,7 @@ const ROUND2: Record<string, RiftKitEffectView[]> = {
     ]),
   ),
   ...Object.fromEntries(
-    (['warn', 'slam'] as const).map((phase) => [
+    (['warn', 'slam', 'stand', 'sink'] as const).map((phase) => [
       `tentacle-${phase}`,
       [
         {
@@ -438,12 +438,36 @@ const ROUND2: Record<string, RiftKitEffectView[]> = {
           x: -4,
           z: -4,
           radius: 2.6,
-          remaining: phase === 'warn' ? 1 : 0.8,
-          total: phase === 'warn' ? 1.8 : 1.4,
+          entityId: phase === 'stand' ? 40 : null,
+          remaining: phase === 'warn' ? 1 : phase === 'stand' ? 3600 : 0.6,
+          total: phase === 'warn' ? 1.8 : phase === 'stand' ? 3600 : phase === 'sink' ? 0.8 : 1.4,
         } satisfies RiftKitEffectView,
       ],
     ]),
   ),
+  ...Object.fromEntries(
+    (['warn', 'hit'] as const).map((phase) => [
+      `lash-${phase}`,
+      [
+        {
+          id: 55,
+          kind: 'tentacleLash',
+          phase,
+          tentacleId: 54,
+          fromX: -4,
+          fromZ: -4,
+          x: 2,
+          z: -4,
+          radius: 2.4,
+          remaining: phase === 'warn' ? 0.7 : 0.3,
+          total: phase === 'warn' ? 1.4 : 0.6,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
+  'duel-repel': [
+    { id: 56, kind: 'duelRepel', targetId: 3, x: 3, z: 0, remaining: 0.4, total: 0.5 },
+  ],
 };
 
 const SCRIPT: RiftKitEffectView[][] = [
@@ -773,7 +797,7 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
     names: ['rift-kit-tentacle-rim', 'rift-kit-tentacle-well', 'rift-kit-tentacle-front'],
   },
   'tentacle-body': {
-    effects: ROUND2['tentacle-slam'],
+    effects: ROUND2['tentacle-stand'],
     names: ['rift-kit-tentacle-body', 'rift-kit-tentacle-glow'],
   },
   'sky-telegraph': {
