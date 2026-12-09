@@ -5,7 +5,12 @@
 // first (see main.ts startOffline). Pure: reads the item tables, returns ids.
 
 import { ITEMS } from './data';
-import { canEquipItem, MASTERWROUGHT_EQUIP_CAP, weaponHand } from './equipment_rules';
+import {
+  canEquipItem,
+  MASTERWROUGHT_EQUIP_CAP,
+  MASTERWROUGHT_LEGENDARY_CAP,
+  weaponHand,
+} from './equipment_rules';
 import { itemScore } from './item_level';
 import type { PlayerClass } from './types';
 
@@ -30,7 +35,8 @@ const byScore = (a: Candidate, b: Candidate): number =>
  *  Ties break on id so the selection is deterministic regardless of table
  *  iteration order. Rings are collected separately (two slots). The picks
  *  honour the same wear rules the equip path enforces: at most
- *  MASTERWROUGHT_EQUIP_CAP Masterwrought pieces (one legendary), each demoted
+ *  MASTERWROUGHT_EQUIP_CAP Masterwrought pieces (at most
+ *  MASTERWROUGHT_LEGENDARY_CAP of them legendary), each demoted
  *  slot refilled with its best plain piece, and no off-hand beside a
  *  two-handed main hand. */
 export function bestGodLoadout(cls: PlayerClass): GodLoadout {
@@ -61,7 +67,10 @@ export function bestGodLoadout(cls: PlayerClass): GodLoadout {
   let keptLegendary = 0;
   const flagged = picks.filter((p) => p.pick.masterwrought).sort((a, b) => byScore(a.pick, b.pick));
   for (const entry of flagged) {
-    if (kept < MASTERWROUGHT_EQUIP_CAP && (!entry.pick.legendary || keptLegendary < 1)) {
+    if (
+      kept < MASTERWROUGHT_EQUIP_CAP &&
+      (!entry.pick.legendary || keptLegendary < MASTERWROUGHT_LEGENDARY_CAP)
+    ) {
       kept++;
       if (entry.pick.legendary) keptLegendary++;
       continue;
