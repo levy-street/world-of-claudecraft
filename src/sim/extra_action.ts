@@ -120,6 +120,8 @@ export const EXTRA_ACTIONS: readonly ExtraActionDef[] = [
     slot: 0,
     cooldownSec: 0,
     meterMax: RIFT_KIT_TUNING.heat.max,
+    // Below this the vent is refused up front, and the button reads not ready.
+    meterMin: RIFT_KIT_TUNING.heat.minHeat,
   },
 ];
 

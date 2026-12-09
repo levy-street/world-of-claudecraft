@@ -60,6 +60,8 @@ export interface ExtraActionState {
   meter: boolean;
   /** The action's own cooldown is running (`countdown` then shows it). */
   cooling: boolean;
+  /** A meter below the press's minimum (def.meterMin): shown, but not ready yet. */
+  short: boolean;
   keyLabel: string;
 }
 
@@ -76,6 +78,7 @@ export function createExtraActionState(): ExtraActionState {
     channelFrac: 0,
     meter: false,
     cooling: false,
+    short: false,
     keyLabel: '',
   };
 }
@@ -100,6 +103,7 @@ export function extraActionState(
     out.channelFrac = 0;
     out.meter = false;
     out.cooling = false;
+    out.short = false;
     out.keyLabel = input.keyLabel;
     return out;
   }
@@ -128,7 +132,9 @@ export function extraActionState(
     out.countdownDigits = 0;
     out.countdown = Math.floor(stacks);
     out.remainingFrac = frac;
+    out.short = def.meterMin !== undefined && stacks < def.meterMin;
   } else {
+    out.short = false;
     const urgent = remaining < EXTRA_ACTION_URGENT_SEC;
     out.urgent = urgent;
     out.countdownDigits = urgent ? 1 : 0;

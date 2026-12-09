@@ -425,10 +425,14 @@ describe('Mavrok, Cinder Overseer', () => {
     book.heat = RIFT_KIT_TUNING.heat.minHeat - 1;
     book.dealt = 20000;
     book.sec = 20;
+    // One tick: the worn heat (what the button and its minimum read) catches up.
+    sim.tick();
     const hp0 = boss.hp;
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[0], sim.player.id);
     expect(boss.hp).toBe(hp0);
     book.heat = RIFT_KIT_TUNING.heat.max;
+    sim.tick();
+    sim.drainEvents();
     const events: SimEvent[] = [];
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[0], sim.player.id);
     events.push(...sim.drainEvents());
@@ -538,6 +542,7 @@ describe('teardown never strands a player or the boss', () => {
     book.sec = 20;
     sim.player.targetId = boss.id;
     sim.player.autoAttack = true;
+    sim.tick();
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[0], sim.player.id);
     expect(book.heat).toBe(0);
     expect(sim.player.autoAttack).toBe(true);

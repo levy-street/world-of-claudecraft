@@ -229,8 +229,11 @@ export function dischargeHeat(ctx: SimContext, p: Entity): boolean {
     if (!book) continue;
     const boss = ctx.entities.get(state.bossId);
     if (!boss || boss.dead || !kitPlayers(ctx, inst).some((q) => q.id === p.id)) break;
+    if (book.heat < HT.minHeat) break;
+    // The vent always empties the bar (playtest: a press that landed nothing
+    // kept the heat, so the burn could not be escaped); the burst it carries is
+    // the player's own damage share, nothing before they have landed a hit.
     const amount = dischargeAmount(book.heat, HT.max, book.dealt, book.sec, HT);
-    if (book.heat < HT.minHeat || amount <= 0) break;
     const power = book.heat / HT.max;
     book.heat = 0;
     book.burnTimer = HT.burnTickSec;
@@ -248,7 +251,8 @@ export function dischargeHeat(ctx: SimContext, p: Entity): boolean {
       remaining: 0.7,
       total: 0.7,
     });
-    ctx.dealDamage(p, boss, amount, false, 'fire', RIFT_KIT_NAMES.discharge, 'hit', true);
+    if (amount > 0)
+      ctx.dealDamage(p, boss, amount, false, 'fire', RIFT_KIT_NAMES.discharge, 'hit', true);
     return true;
   }
   ctx.error(p.id, 'That ability is not ready yet.');

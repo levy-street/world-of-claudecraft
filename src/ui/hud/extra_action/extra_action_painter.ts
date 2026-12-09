@@ -98,6 +98,7 @@ export class ExtraActionPainter {
     this.writers.toggleClass(this.root, 'channeling', state.channeling);
     this.writers.toggleClass(this.root, 'meter', state.meter);
     this.writers.toggleClass(this.root, 'cooling', state.cooling);
+    this.writers.toggleClass(this.root, 'short', state.short);
     this.writers.setText(parts.key, state.keyLabel);
     this.writers.toggleClass(parts.key, 'unbound', state.keyLabel === '');
     this.writers.setAttr(parts.button, 'aria-keyshortcuts', state.keyLabel || null);
