@@ -69,7 +69,7 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       everySec: T.mirror.everySec,
       slot: 'a',
       busy: true,
-      start: (ctx, _i, boss, state) => (startMirror(ctx, boss, state), true),
+      start: (ctx, inst, boss, state) => (startMirror(ctx, inst, boss, state), true),
     },
     {
       key: 'reflect',
@@ -80,10 +80,12 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       start: (ctx, _i, boss, state) => (startReflect(ctx, boss, state), true),
     },
     {
+      // B and up, beside the reflect (playtest round 4: it rode the A-only tempo
+      // slot, so the default B fight never dropped a single shard).
       key: 'voidShards',
       firstSec: T.voidShards.firstSec,
       everySec: T.voidShards.everySec,
-      slot: 'tempo',
+      slot: 'b',
       busy: false,
       start: (ctx, inst, boss, state, players) => (
         startVoidShards(ctx, inst, boss, state, players), true

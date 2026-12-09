@@ -18,7 +18,6 @@
 //   slot 0 'riftKitA'      C+  mechanic (a)
 //   slot 1 'riftKitB'      B+  mechanic (b)
 //   slot 2 'riftKitTempo'  A+  every cadence runs at `tempoCadenceMult`
-//                              (and Tholaris's falling void shards join)
 //   slot 3 'riftKitEnrage' S   the soft enrage below
 // Listing only these keys also switches the template's OLD gated drivers
 // (aoePulse, bigCast, the death zones, ...) off at every rank, through the
@@ -67,10 +66,15 @@ export const RIFT_KIT_TUNING = {
   mirror: {
     firstSec: 12,
     everySec: 40,
-    /** Boss + copies stand at these many points round the boss (3 copies). */
+    /** Boss + copies stand at these many points, one per corner of the room
+     *  (3 copies; placement.ts roomCornerAnchors). */
     copies: 3,
-    /** Distance of the four standing points from the boss's position. */
-    ringRadius: 7,
+    /** A standing point sits this far short of the wall its diagonal meets... */
+    cornerInset: 2.5,
+    /** ...looking at most this far for it (the rift room is far smaller)... */
+    cornerMaxReach: 30,
+    /** ...and never closer than this to the room's centre. */
+    cornerMinReach: 5,
     /** The short shuffle before the copies settle (players see them split). */
     gatherSec: 1.2,
     /** How long the copies stand. */
@@ -95,6 +99,8 @@ export const RIFT_KIT_TUNING = {
     /** ...capped per hit at this share of the CASTER's max health. */
     capOfCasterMaxHp: 0.6,
   },
+  /** Tholaris (B+, playtest round 4: rode the A-only tempo slot before, so a
+   *  default B fight never saw one fall): telegraphed shards from the ceiling. */
   voidShards: {
     firstSec: 8,
     everySec: 14,

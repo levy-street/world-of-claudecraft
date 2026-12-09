@@ -255,3 +255,63 @@ export function chargeLane(
   }
   return { x: from.x + dx * len, z: from.z + dz * len, pillarId };
 }
+
+/** How far open, flat floor runs from `from` along (dx, dz) before a wall, a
+ *  prop or a step stops a body of radius `r` (sampled every half yard, up to
+ *  `maxLen`). */
+export function openRun(
+  probe: FloorProbe,
+  from: Pt,
+  dx: number,
+  dz: number,
+  r: number,
+  refLift: number,
+  maxLen: number,
+): number {
+  let walked = 0;
+  while (walked + 0.5 <= maxLen) {
+    const x = from.x + dx * (walked + 0.5);
+    const z = from.z + dz * (walked + 0.5);
+    if (!probe.open(x, z, r) || Math.abs(probe.lift(x, z) - refLift) > 0.08) return walked;
+    walked += 0.5;
+  }
+  return walked;
+}
+
+/**
+ * Tholaris's mirror stands: one point per CORNER of the room he stands in.
+ * The room's centre is the midpoint of the open floor through `from` on both
+ * axes; from there each of the four diagonals runs out until a wall, a prop or
+ * a step stops it, and the point sits `inset` short of that. A diagonal with
+ * less than `minReach` of floor (a pillar right beside the centre) falls back
+ * to a point `minReach` out, so four points always come back, in a fixed
+ * order (NE, SE, SW, NW).
+ */
+export function roomCornerAnchors(
+  probe: FloorProbe,
+  from: Pt,
+  refLift: number,
+  opts: { bodyRadius: number; inset: number; maxReach: number; minReach: number },
+): Pt[] {
+  const r = opts.bodyRadius;
+  const east = openRun(probe, from, 1, 0, r, refLift, opts.maxReach);
+  const west = openRun(probe, from, -1, 0, r, refLift, opts.maxReach);
+  const north = openRun(probe, from, 0, 1, r, refLift, opts.maxReach);
+  const south = openRun(probe, from, 0, -1, r, refLift, opts.maxReach);
+  const centre = { x: from.x + (east - west) / 2, z: from.z + (north - south) / 2 };
+  const out: Pt[] = [];
+  const diag = Math.SQRT1_2;
+  for (const [sx, sz] of [
+    [1, 1],
+    [1, -1],
+    [-1, -1],
+    [-1, 1],
+  ] as const) {
+    const dx = sx * diag;
+    const dz = sz * diag;
+    const run = openRun(probe, centre, dx, dz, r, refLift, opts.maxReach * 1.5);
+    const d = Math.max(opts.minReach, run - opts.inset);
+    out.push({ x: centre.x + dx * d, z: centre.z + dz * d });
+  }
+  return out;
+}
