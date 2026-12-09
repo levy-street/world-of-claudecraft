@@ -512,6 +512,8 @@ import {
   type FogSceneState,
   interiorKeyLightDirection,
   isOpenAirFogState,
+  RIFT_LIGHT_RIG_PLAIN,
+  riftLightRigFor,
 } from './interior_light_rig';
 import type { QuestGuidanceOptions } from './island_guidance';
 import { buildJailScene, type JailSceneView } from './jail_scene';
@@ -8661,9 +8663,9 @@ export class Renderer {
   // Re-applied rift fog is keyed by the floor descriptor (seed:floorIndex) so a
   // descent (same 'rift' fogState, different palette) still refreshes the fog.
   private riftFogKey: string | null = null;
-  // Cached with riftFogKey: whether the current rift floor is an authored set
-  // piece, so the per-frame lighting read avoids regenerating the floor.
-  private riftFogAuthored = false;
+  // Cached with riftFogKey: the floor's rig (authored set piece, kit boss lift),
+  // so the per-frame lighting read avoids regenerating the floor.
+  private riftRig = RIFT_LIGHT_RIG_PLAIN;
   /** Read by scenery eligibility; atmosphere updates remain owned here. */
   fogState: FogSceneState = 'outdoor';
 
@@ -8743,7 +8745,7 @@ export class Renderer {
       rimColor: sharedUniforms.uRimColor,
     };
     if (state === 'rift') {
-      applyRiftLightRig(this.riftFogAuthored, targets);
+      applyRiftLightRig(this.riftRig, targets);
       return;
     }
     const baseSun = this.lowGfx ? lowSunIntensity(GFX) : SUN_INTENSITY;
@@ -9047,7 +9049,7 @@ export class Renderer {
           riftFloor.floorIndex,
           riftFloor.upgrade,
         );
-        this.riftFogAuthored = floor.authored === true;
+        this.riftRig = riftLightRigFor(floor, riftFloor.seed);
         const style = floor.style;
         fog.color.setHex(style.fog.color);
         fog.near = style.fog.near;

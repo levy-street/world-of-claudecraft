@@ -55,6 +55,8 @@ import {
 import { inkVeinGeometry, softRingGeometry } from './rift_kit_tide_geometry';
 
 const P: RiftKitPalette = riftKitPalette('tide');
+/** The tentacle skin's emissive floor (a deep abyssal teal). */
+const TENTACLE_SELF_GLOW = 0x0e4a50;
 const POOLS = 8;
 const TENTACLES = 4;
 const LASHES = 6;
@@ -167,7 +169,16 @@ export class RiftKitAbyssFx {
         bubbles: 0,
       });
     }
-    const skinMat = surfaceMat({ vertexColors: true, roughness: 0.32, metalness: 0.05 });
+    // A faint abyssal self-glow (round 5): on the dark Sunken floor the
+    // unlit back of the arm went black, so the whole tube keeps a deep-teal
+    // floor of light and its silhouette always reads against the stone.
+    const skinMat = surfaceMat({
+      vertexColors: true,
+      roughness: 0.32,
+      metalness: 0.05,
+      emissive: TENTACLE_SELF_GLOW,
+      emissiveIntensity: 0.55,
+    });
     const index = tentacleIndices();
     const skin = tentacleSkinColors();
     const glowCol = tentacleGlowColors();
@@ -390,7 +401,7 @@ export class RiftKitAbyssFx {
     this.writeTube(slot, e.x, y, e.z, elapsed, sinking ? 1.4 : STAND_SPINE_TOTAL, yaw, e.id * 1.3);
     slot.body.visible = slot.glow.visible = slot.burrow.visible = true;
     const pulse = fx.calm ? 1 : 0.7 + 0.3 * Math.sin(fx.time * 6 + e.id);
-    slot.glow.material.opacity = 0.75 * pulse * (1 - sinkT);
+    slot.glow.material.opacity = 0.95 * pulse * (1 - sinkT);
     const fade = e.phase === 'slam' || e.phase === 'stand' ? 1 : 1 - sinkT;
     slot.burrow.position.set(e.x, y + 0.07, e.z);
     slot.burrow.scale.set(r * 0.55, 1, r * 0.55);
