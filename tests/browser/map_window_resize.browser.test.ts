@@ -212,10 +212,15 @@ describe('resizable world map', () => {
     document.body.classList.add('mobile-touch');
     const win = openMap();
     await settle();
+    const before = win.getBoundingClientRect();
     dragCorner(win, 300, 200);
     await settle();
     expect(win.classList.contains('window-sized')).toBe(false);
-    expect(win.style.width).toBe('');
+    // On touch the press is a window MOVE (window_drag.ts), which locks the
+    // sheet's current size inline before pinning so the move never resizes it.
+    const after = win.getBoundingClientRect();
+    expect(after.width).toBe(before.width);
+    expect(after.height).toBe(before.height);
     expect(canvasOf(win).width).toBe(560);
   });
 
