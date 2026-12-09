@@ -55,6 +55,7 @@ import {
   RIFT_VOID_SHARD_CAST_ID,
   RIFT_VOID_SHARD_DROP_HEIGHT,
   RIFT_VOID_SHARD_SCHOOL,
+  riftKitCinderWarningsInto,
   riftKitShardWarningsInto,
 } from './rift_boss_kit_fx_core';
 import { thatchgrinRuneColor } from './scarecrow_fx_core';
@@ -391,9 +392,13 @@ export class MageGroundFx {
     { rows: [], ability: NYTHRAXIS_GRAVE_ERUPTION_CAST_ID, school: 'shadow' },
     { rows: [], ability: 'Hoard Sweep', school: 'fire' },
     { rows: [], ability: RIFT_VOID_SHARD_CAST_ID, school: RIFT_VOID_SHARD_SCHOOL },
+    // Mavrok's Cinder Hail: the raid fire meteor itself (Ignivar's look).
+    { rows: [] },
   ];
   /** Reused rows for the ranked-rift void shards (allocation-free per frame). */
   private readonly riftShardRows = createRiftKitShardRowPool();
+  /** Reused rows for Mavrok's Cinder Hail meteors. */
+  private readonly riftCinderRows = createRiftKitShardRowPool();
 
   constructor(
     scene: THREE.Scene,
@@ -719,7 +724,9 @@ export class MageGroundFx {
     sources[2].rows = world.activeVarkhulForgestormWarnings;
     sources[3].rows = world.activeNythraxisGraveEruptions ?? EMPTY_WARNINGS;
     sources[4].rows = hoardSweepMeteorWarnings(world.hoardBossCues?.() ?? []);
-    sources[5].rows = riftKitShardWarningsInto(this.riftShardRows, world.riftBossKit?.() ?? null);
+    const kitView = world.riftBossKit?.() ?? null;
+    sources[5].rows = riftKitShardWarningsInto(this.riftShardRows, kitView);
+    sources[6].rows = riftKitCinderWarningsInto(this.riftCinderRows, kitView);
     this.syncMeteorWarningSources(sources);
   }
 

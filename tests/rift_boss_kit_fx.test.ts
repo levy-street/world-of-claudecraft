@@ -465,6 +465,25 @@ const ROUND2: Record<string, RiftKitEffectView[]> = {
       ],
     ]),
   ),
+  ...Object.fromEntries(
+    (['falling', 'blast'] as const).map((phase) => [
+      `cinder-${phase}`,
+      [
+        {
+          id: 57,
+          kind: 'emberRain',
+          phase,
+          bossId: 10,
+          shelterX: 6,
+          shelterZ: 2,
+          shelterRadius: 4.5,
+          meteors: [{ id: 0, x: -5, z: -3, radius: 3, at: 2.4, fall: 1.8, landed: false }],
+          remaining: phase === 'falling' ? 4 : 0.8,
+          total: phase === 'falling' ? 7 : 0.9,
+        } satisfies RiftKitEffectView,
+      ],
+    ]),
+  ),
   'duel-repel': [
     { id: 56, kind: 'duelRepel', targetId: 3, x: 3, z: 0, remaining: 0.4, total: 0.5 },
   ],
@@ -829,6 +848,11 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
     effects: ROUND2['fissure-crack'],
     names: ['rift-kit-fissure-bed', 'rift-kit-fissure-rim', 'rift-kit-fissure-core'],
   },
+  'cinder-shelter': {
+    effects: ROUND2['cinder-falling'],
+    names: ['rift-kit-cinder-shelter', 'ignivarForgeJudgmentShelterRim'],
+  },
+  'cinder-blast': { effects: ROUND2['cinder-blast'], names: ['rift-kit-shock-ring'] },
   'fissure-erupt': {
     effects: ROUND2['fissure-erupt'],
     names: ['rift-kit-fissure-curtain', 'rift-kit-fissure-curtain-core'],

@@ -10,6 +10,7 @@ import {
   riftKitBarFillCenterX,
   riftKitBoltPointsInto,
   riftKitChainHopAlpha,
+  riftKitCinderWarningsInto,
   riftKitDomePlanInto,
   riftKitDuelRingPlanInto,
   riftKitEffectLayers,
@@ -112,6 +113,18 @@ const ALL_EFFECTS: RiftKitEffectView[] = [
     }),
   ),
   { ...base, kind: 'duelRepel', targetId: 4, x: 3.6, z: 0 },
+  ...(['falling', 'blast'] as const).map(
+    (phase): RiftKitEffectView => ({
+      ...base,
+      kind: 'emberRain',
+      phase,
+      bossId: 10,
+      shelterX: 8,
+      shelterZ: 0,
+      shelterRadius: 4.5,
+      meteors: [{ id: 0, x: -4, z: 2, radius: 3, at: 2.4, fall: 1.8, landed: false }],
+    }),
+  ),
   ...(['warn', 'bolt'] as const).map(
     (phase): RiftKitEffectView => ({ ...base, kind: 'skyStrike', phase, x: 1, z: 2, radius: 3 }),
   ),
@@ -487,6 +500,46 @@ describe('rift boss kit fx: Tholaris', () => {
     expect(riftKitShardWarningsInto(pool, view)[0]).toBe(first);
     expect(isRiftVoidShard(RIFT_VOID_SHARD_CAST_ID)).toBe(true);
     expect(isRiftVoidShard('Hoard Sweep')).toBe(false);
+  });
+});
+
+describe('rift boss kit fx: Cinder Hail meteor rows', () => {
+  it('a meteor has a row only from its telegraph to just after it lands', () => {
+    const rain = (remaining: number): RiftBossKitView => ({
+      instanceId: 7,
+      bossId: 10,
+      boss: 'ember',
+      rank: 'B',
+      furyStacks: 0,
+      effects: [
+        {
+          id: 3,
+          kind: 'emberRain',
+          phase: 'falling',
+          bossId: 10,
+          shelterX: 8,
+          shelterZ: 0,
+          shelterRadius: 4.5,
+          meteors: [
+            { id: 0, x: -4, z: 2, radius: 3, at: 2.4, fall: 1.8, landed: false },
+            { id: 1, x: 4, z: -6, radius: 3, at: 5, fall: 1.8, landed: false },
+          ],
+          remaining,
+          total: 7,
+        },
+      ],
+    });
+    const pool = createRiftKitShardRowPool();
+    // 1 s in: the first telegraph has begun (it lands at 2.4), the second not yet.
+    const rows = riftKitCinderWarningsInto(pool, rain(6));
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: 'rift-cinder-hail:7:3:0', x: -4, z: 2, radius: 3 });
+    expect(rows[0].duration).toBeCloseTo(1.8);
+    expect(rows[0].remaining).toBeCloseTo(1.4);
+    // 4 s in: the first has landed and dropped, the second is falling.
+    const later = riftKitCinderWarningsInto(pool, rain(3));
+    expect(later.map((r) => r.id)).toEqual(['rift-cinder-hail:7:3:1']);
+    expect(riftKitCinderWarningsInto(pool, null)).toHaveLength(0);
   });
 });
 

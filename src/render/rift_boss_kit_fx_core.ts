@@ -170,6 +170,8 @@ export type RiftKitLayer =
   | 'fissure-shimmer'
   | 'fissure-erupt'
   | 'fissure-embers'
+  | 'cinder-shelter'
+  | 'cinder-blast'
   // S rank
   | 'fury-aura';
 
@@ -236,6 +238,8 @@ export const RIFT_KIT_REQUIRED_LAYERS: readonly RiftKitLayer[] = [
   'charge-daze',
   'blink-burst',
   'fissure-crack',
+  'cinder-shelter',
+  'cinder-blast',
   'fissure-erupt',
   'fury-aura',
 ];
@@ -306,6 +310,8 @@ export function riftKitEffectLayers(effect: RiftKitEffectView): readonly RiftKit
       return BLINK;
     case 'fissure':
       return effect.phase === 'crack' ? FISSURE_CRACK : FISSURE_ERUPT;
+    case 'emberRain':
+      return effect.phase === 'falling' ? CINDER_FALLING : CINDER_BLAST;
     case 'duel':
       return effect.phase === 'result' ? DUEL_RESULT : DUEL_LIVE;
     case 'duelRepel':
@@ -408,6 +414,10 @@ const CHARGE_RECOVER: readonly RiftKitLayer[] = ['charge-lane', 'charge-trail'];
 const BLINK: readonly RiftKitLayer[] = ['blink-burst'];
 const FISSURE_CRACK: readonly RiftKitLayer[] = ['fissure-crack', 'fissure-glow', 'fissure-shimmer'];
 const FISSURE_ERUPT: readonly RiftKitLayer[] = ['fissure-erupt', 'fissure-embers'];
+// The falling meteors themselves are the raid fire meteor (MageGroundFx, fed by
+// riftKitCinderWarningsInto); the kit draws the shelter and the blast.
+const CINDER_FALLING: readonly RiftKitLayer[] = ['cinder-shelter'];
+const CINDER_BLAST: readonly RiftKitLayer[] = ['cinder-blast'];
 const DUEL_REPEL: readonly RiftKitLayer[] = ['duel-ring'];
 const DUEL_LIVE: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-posts', 'duel-embers'];
 const DUEL_RESULT: readonly RiftKitLayer[] = ['duel-ring', 'duel-bars', 'duel-result'];
@@ -829,4 +839,60 @@ export function riftKitShardWarningsInto(
 /** A stable key for one effect of one kit fight (ids restart per fight). */
 export function riftKitEffectKey(instanceId: number, effectId: number): number {
   return instanceId * 100_000 + effectId;
+}
+
+/** How long a landed Cinder Hail meteor keeps its row (at zero remaining) so
+ *  the meteor lands even when the landing frame was read a tick late. */
+export const RIFT_CINDER_LANDED_HOLD_SEC = 0.6;
+
+/** One meteor warning row per Cinder Hail meteor whose telegraph has begun
+ *  (Mavrok, rift_boss_kit/ember_rain.ts): the raid fire meteor, the Ignivar
+ *  look (no cast id, so MageGroundFx draws its own fire flavour and ground
+ *  fire). Elapsed is the call's own (total - remaining), so the online
+ *  mirror's countdown drives it too. Pooled like the shard rows. */
+export function riftKitCinderWarningsInto(
+  rows: RiftKitShardRowPool,
+  view: RiftBossKitView | null,
+): readonly RiftKitShardWarning[] {
+  const { pool, live } = rows;
+  let n = 0;
+  if (view) {
+    for (const effect of view.effects) {
+      if (effect.kind !== 'emberRain' || effect.phase !== 'falling') continue;
+      const elapsed = Math.max(0, effect.total - effect.remaining);
+      for (const m of effect.meteors) {
+        const start = m.at - m.fall;
+        if (elapsed < start || elapsed > m.at + RIFT_CINDER_LANDED_HOLD_SEC) continue;
+        let row = pool[n];
+        if (!row) {
+          row = {
+            id: '',
+            key: -1,
+            x: 0,
+            z: 0,
+            radius: 0,
+            duration: 0,
+            remaining: 0,
+            warningLead: 0,
+          };
+          pool.push(row);
+        }
+        const key = riftKitEffectKey(view.instanceId, effect.id) * 32 + m.id;
+        if (row.key !== key) {
+          row.key = key;
+          row.id = `rift-cinder-hail:${view.instanceId}:${effect.id}:${m.id}`;
+        }
+        row.x = m.x;
+        row.z = m.z;
+        row.radius = m.radius;
+        row.duration = Math.max(0.3, m.fall);
+        row.remaining = m.landed ? 0 : Math.max(0, Math.min(row.duration, m.at - elapsed));
+        row.warningLead = Math.min(0.5, row.duration * 0.3);
+        live[n] = row;
+        n++;
+      }
+    }
+  }
+  if (live.length !== n) live.length = n;
+  return live;
 }

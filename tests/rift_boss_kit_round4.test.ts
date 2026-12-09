@@ -6,7 +6,12 @@
 import { describe, expect, it } from 'vitest';
 import { RIFT_KIT_TUNING } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import { EXTRA_ACTION_ABILITY_ID } from '../src/sim/extra_action';
-import { type FloorProbe, roomCornerAnchors } from '../src/sim/rift/rift_boss_kit/placement';
+import { emberRainLandTimes } from '../src/sim/rift/rift_boss_kit/ember_rain';
+import {
+  type FloorProbe,
+  roomCornerAnchors,
+  shelterSpot,
+} from '../src/sim/rift/rift_boss_kit/placement';
 import type { RiftKitEffectView } from '../src/sim/rift/rift_boss_kit/types';
 import type { RiftInstance } from '../src/sim/rift/types';
 import type { Sim } from '../src/sim/sim';
@@ -417,5 +422,103 @@ describe('Mavrok: the heat discharge button (regression)', () => {
     sim.castAbility(EXTRA_ACTION_ABILITY_ID, sim.player.id);
     hold(sim, 0.05, [sim.player, boss]);
     expect(book.heat).toBeGreaterThanOrEqual(heat);
+  });
+});
+
+describe('Mavrok: Cinder Hail (meteors and a safe spot)', () => {
+  const CH = RIFT_KIT_TUNING.emberRain;
+
+  it('shelterSpot: open floor, away from the boss, within a walk of every player', () => {
+    let seed = 7;
+    const draw = (lo: number, hi: number) => {
+      seed = (seed * 16807) % 2147483647;
+      return lo + ((seed - 1) / 2147483646) * (hi - lo);
+    };
+    const players = [
+      { x: 95, z: 48 },
+      { x: 104, z: 53 },
+    ];
+    const boss = { x: 100, z: 50 };
+    const at = shelterSpot(draw, box(), {
+      players,
+      boss,
+      radius: CH.shelterRadius,
+      minBossDist: CH.shelterMinBossDist,
+      maxReach: CH.shelterReach,
+      refLift: 0,
+      attempts: 10,
+    });
+    if (!at) throw new Error('no shelter');
+    expect(box().open(at.x, at.z, CH.shelterRadius)).toBe(true);
+    expect(Math.hypot(at.x - boss.x, at.z - boss.z)).toBeGreaterThanOrEqual(CH.shelterMinBossDist);
+    for (const p of players)
+      expect(Math.hypot(at.x - p.x, at.z - p.z)).toBeLessThanOrEqual(CH.shelterReach);
+    // A room too small for it: no shelter (the call retries later).
+    const tiny: FloorProbe = {
+      open: (x, z, r) => Math.hypot(x - 100, z - 50) <= 3 - r,
+      lift: () => 0,
+    };
+    expect(
+      shelterSpot(draw, tiny, {
+        players,
+        boss,
+        radius: CH.shelterRadius,
+        minBossDist: CH.shelterMinBossDist,
+        maxReach: CH.shelterReach,
+        refLift: 0,
+        attempts: 4,
+      }),
+    ).toBeNull();
+  });
+
+  it('the meteors land one after another, all before the blast', () => {
+    const times = emberRainLandTimes(5);
+    for (let i = 1; i < times.length; i++) expect(times[i]).toBeGreaterThan(times[i - 1]);
+    expect(times[0]).toBeGreaterThanOrEqual(CH.fallSec);
+    expect(times[times.length - 1]).toBeLessThan(CH.castSec);
+  });
+
+  it('rank B: meteors fall outside the shelter, and the blast spares only who stands in it', () => {
+    const { sim, inst, boss, partner } = bossFloor('rift_boss_ember', 'B', {
+      gm: false,
+      partner: true,
+    });
+    if (!partner) throw new Error('no partner');
+    partner.gm = false;
+    force(sim, inst, 'emberRain');
+    let rain: Extract<RiftKitEffectView, { kind: 'emberRain' }> | undefined;
+    for (let i = 0; i < 40 && !rain; i++) {
+      hold(sim, 0.05, [sim.player, partner, boss]);
+      rain = effects(inst, 'emberRain')[0];
+    }
+    if (!rain) throw new Error('no cinder hail');
+    const r = rain;
+    expect(r.meteors.length).toBeGreaterThan(0);
+    for (const m of r.meteors)
+      expect(Math.hypot(m.x - r.shelterX, m.z - r.shelterZ)).toBeGreaterThan(r.shelterRadius);
+    expect(Math.hypot(r.shelterX - boss.pos.x, r.shelterZ - boss.pos.z)).toBeGreaterThanOrEqual(
+      CH.shelterMinBossDist - 1e-6,
+    );
+    // The player shelters; the partner stays out by the boss.
+    const events: SimEvent[] = [];
+    for (let i = 0; i < Math.round((CH.castSec + 0.3) * 20); i++) {
+      sim.player.pos = { x: r.shelterX, y: sim.player.pos.y, z: r.shelterZ };
+      partner.pos = { x: boss.pos.x + 2, y: partner.pos.y, z: boss.pos.z };
+      sturdy(sim.player);
+      sturdy(partner);
+      events.push(...sim.tick(), ...sim.drainEvents());
+    }
+    expect(r.meteors.every((m) => m.landed)).toBe(true);
+    const blasts = (id: number) =>
+      events.filter((e) => e.type === 'damage' && e.targetId === id && e.ability === 'Forge Blast');
+    expect(blasts(sim.player.id)).toHaveLength(0);
+    expect(blasts(partner.id)).toHaveLength(1);
+    expect(boss.riftKitHold).toBeFalsy();
+  });
+
+  it('rank C has no Cinder Hail', () => {
+    const { sim, boss } = bossFloor('rift_boss_ember', 'C');
+    const events = run(sim, 45, [sim.player, boss]);
+    expect(seenKinds(events).has('emberRain')).toBe(false);
   });
 });

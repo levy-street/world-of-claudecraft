@@ -204,10 +204,11 @@ export const RIFT_KIT_TUNING = {
     warnShare: 0.75,
     /** A FULL bar no longer empties itself (playtest round 4): it stays full
      *  and ruptures its owner every `pulseSec` until they Purify. Each rupture
-     *  is the Breaking Wave's band, capped (never a one-shot from full), and
-     *  the first one waits a whole pulse, so a Purify started the moment the
-     *  bar fills (purifySec) lands before it. */
-    rupture: { pulseSec: 2, min: 24, max: 34 },
+     *  is two thirds of the Breaking Wave's band and capped (a pulse is a
+     *  warning that keeps biting, never a one-shot), and the first one waits
+     *  a whole pulse, so a Purify started the moment the bar fills (purifySec)
+     *  lands before it. */
+    rupture: { pulseSec: 2, min: 16, max: 24 },
   },
   /** Krellun: a Purify leaves a pool of the washed-out corruption under the
    *  player. It lingers, stings and corrupts whoever stands in it. */
@@ -505,6 +506,39 @@ export const RIFT_KIT_TUNING = {
     /** ...and it spikes the victim's Forge Heat by this much. */
     heatSpike: 30,
   },
+  /** Cinder Hail (B+, busy): Ignivar's Forge Judgment scaled to a rift room. He
+   *  stops to call it; one safe circle (the shelter) opens within reach of
+   *  every player, away from him, while fire meteors fall one after another
+   *  across the room (each a telegraphed circle). When the bar ends a Forge
+   *  Blast scorches everyone outside the shelter. */
+  emberRain: {
+    firstSec: 20,
+    everySec: 34,
+    /** The whole call: the bar the players have to reach the shelter in. */
+    castSec: 7,
+    /** The safe circle, its distance from him and its reach from every player
+     *  (a run of about 2.5 s at normal speed). */
+    shelterRadius: 4.5,
+    shelterMinBossDist: 9,
+    shelterReach: 18,
+    /** Meteors per call; the tempo slot (A, S) drops two more. Each one is a
+     *  telegraph `fallSec` long, the first `firstFallSec` in, the rest
+     *  staggered up to the end of the bar. */
+    meteors: 5,
+    tempoMeteors: 7,
+    meteorRadius: 3,
+    meteorSpacing: 5.5,
+    fieldRadius: 14,
+    fallSec: 1.8,
+    firstFallSec: 0.6,
+    /** A meteor is dodgeable (Void Shards' band), never capped. */
+    min: 24,
+    max: 34,
+    /** The blast is the whole room: capped below a one-shot (90% max HP),
+     *  but heavy enough that standing outside is never worth it. */
+    blast: { min: 40, max: 52 },
+    blastSec: 0.9,
+  },
 } as const;
 
 /** Names the kits put on bars, auras, combat log lines and the extra action.
@@ -549,6 +583,8 @@ export const RIFT_KIT_NAMES = {
   overheat: 'Overheated',
   // playtest round: a second mechanic for every boss
   eruption: 'Forge Eruption',
+  emberRain: 'Cinder Hail',
+  forgeBlast: 'Forge Blast',
   charge: 'Riftsunder Charge',
   dazed: 'Dazed',
   skyStrike: 'Skyfall',

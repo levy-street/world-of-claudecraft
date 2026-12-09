@@ -14722,6 +14722,8 @@ export const en_XA: EnTranslations = {
           "discharge": "[Ĥéáţ Ðíšçĥáŕĝé]",
           "overheat": "[Óʋéŕĥéáţéð]",
           "eruption": "[Ƒóŕĝé Éŕúþţíóñ]",
+          "emberRain": "[Çíñðéŕ Ĥáíļ]",
+          "forgeBlast": "[Ƒóŕĝé Ɓļášţ]",
           "charge": "[Ŕíƒţšúñðéŕ Çĥáŕĝé]",
           "dazed": "[Ðážéð]",
           "skyStrike": "[Šķýƒáļļ]",
@@ -14745,7 +14747,8 @@ export const en_XA: EnTranslations = {
           "emberEruption": "[Ţĥé ƒóŕĝé ƒļóóŕ ƀŕéáķš!]",
           "bruteCharge": "[Ñóŵĥéŕé ţó ŕúñ!]",
           "bruteDazed": "[Ĝŕááĥ! Ɱý ĥéáð!]",
-          "bruteSolo": "[Óñļý óñé óƒ ýóú? Ñó óñé ţó þíţ ýóú áĝáíñšţ. Šĥáɱé.]"
+          "bruteSolo": "[Óñļý óñé óƒ ýóú? Ñó óñé ţó þíţ ýóú áĝáíñšţ. Šĥáɱé.]",
+          "emberRain": "[Íñţó ţĥé šĥéļţéŕ, óŕ ƀúŕñ!]"
         },
         "log": {
           "corruptionMarked": "[Áƀýššáļ Çóŕŕúþţíóñ šééþš íñţó ýóú. Þúŕíƒý íţ ƀéƒóŕé íţ ŕúþţúŕéš!]",

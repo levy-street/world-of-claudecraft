@@ -10,11 +10,14 @@
 // layers on every preset; rising embers are garnish.
 
 import type * as THREE from 'three';
+import { IGNIVAR_JUDGMENT_SHELTER_RADIUS } from '../sim/ignivar_forge_judgment';
 import type {
   RiftKitDischargeView,
+  RiftKitEmberRainView,
   RiftKitFissureView,
   RiftKitHeatView,
 } from '../sim/rift/rift_boss_kit/types';
+import { buildIgnivarForgeShelterVisual } from './ignivar_forge_judgment';
 import {
   type RiftKitPalette,
   riftKitEffectKey,
@@ -37,6 +40,11 @@ export class RiftKitEmberFx {
   private readonly burnRings: GlowSlots;
   /** Forge Eruption (rift_kit_fissure_fx.ts). */
   private readonly fissures: RiftKitFissureFx;
+  /** Cinder Hail's safe circle: the raid fire boss's own Forge Judgment
+   *  shelter, scaled to the rift's radius (REQUIRED: it is where to stand). */
+  private readonly shelter: THREE.Group;
+  private shelterKey = -1;
+  private shelterY = 0;
   private readonly plan: RiftKitHeatPlan = {
     frac: 0,
     burning: false,
@@ -85,6 +93,20 @@ export class RiftKitEmberFx {
       13,
     );
     this.fissures = new RiftKitFissureFx(root, fx);
+    // Built and present (hidden) when the kit's gate compiles the root, its
+    // geometries and materials owned by the kit's resources.
+    this.shelter = buildIgnivarForgeShelterVisual(0);
+    this.shelter.name = 'rift-kit-cinder-shelter';
+    this.shelter.visible = false;
+    this.shelter.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.geometry) res.geo(m.geometry);
+      const mat = m.material as THREE.Material | THREE.Material[] | undefined;
+      if (Array.isArray(mat)) for (const x of mat) res.mat(x);
+      else if (mat) res.mat(mat);
+      o.frustumCulled = false;
+    });
+    root.add(this.shelter);
   }
 
   begin(): void {
@@ -97,6 +119,7 @@ export class RiftKitEmberFx {
     this.cores.reset();
     this.burnRings.reset();
     this.fissures.reset();
+    this.shelter.visible = false;
   }
 
   end(dt: number): void {
@@ -110,6 +133,49 @@ export class RiftKitEmberFx {
     this.debt.fill(0);
     this.burningMask = 0;
     this.fissures.clear();
+    this.shelterKey = -1;
+  }
+
+  /** Cinder Hail: the shelter stands through the fall (breathing faster as the
+   *  bar runs out); the blast is a fire wave rolling out from him with the
+   *  shelter holding a last beat. The meteors are MageGroundFx's. */
+  emberRain(e: RiftKitEmberRainView, instanceId: number): void {
+    const fx = this.fx;
+    const key = riftKitEffectKey(instanceId, e.id);
+    const entered = this.edges.enter(key, e.phase);
+    if (key !== this.shelterKey) {
+      this.shelterKey = key;
+      this.shelterY = fx.groundY(e.shelterX, e.shelterZ);
+    }
+    const s = e.shelterRadius / IGNIVAR_JUDGMENT_SHELTER_RADIUS;
+    const urgency = e.phase === 'falling' ? riftKitProgress(e.remaining, e.total) : 1;
+    const breathe = fx.calm ? 1 : 1 + 0.025 * Math.sin(fx.time * (4 + 8 * urgency));
+    this.shelter.visible = e.phase === 'falling' || e.remaining > e.total * 0.4;
+    this.shelter.position.set(e.shelterX, this.shelterY, e.shelterZ);
+    this.shelter.scale.set(s * breathe, 1, s * breathe);
+    if (entered && e.phase === 'falling') {
+      fx.rings.spawn(
+        e.shelterX,
+        this.shelterY + 0.15,
+        e.shelterZ,
+        e.shelterRadius * 2.2,
+        e.shelterRadius,
+        0.5,
+        P.accent,
+        0.9,
+      );
+    }
+    if (entered && e.phase === 'blast') {
+      const boss = fx.anchors.get(e.bossId);
+      const bx = boss ? boss.x : e.shelterX;
+      const bz = boss ? boss.z : e.shelterZ;
+      const by = fx.groundY(bx, bz);
+      fx.rings.spawn(bx, by + 0.2, bz, 1, 22, 0.8, P.primary, 1);
+      fx.rings.spawn(bx, by + 0.3, bz, 0.5, 16, 0.6, P.accent, 0.9);
+      fx.flashes.spawn(bx, by + 1.5, bz, 1, 8, 0.45, P.accent, 0.7);
+      fx.sparks.emit(bx, by + 0.6, bz, kitCount(fx, 30), 6, 9, P.primary, 0.9, 0.12, 6, 3);
+      fx.shake(0.35);
+    }
   }
 
   fissure(e: RiftKitFissureView, instanceId: number): void {
