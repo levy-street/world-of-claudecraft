@@ -24,6 +24,7 @@ import {
 } from '../sim/account_flair';
 import { type AccountEarner, type AccountLedger, freshAccountLedger } from '../sim/account_ledger';
 import { bagCapacity } from '../sim/bags';
+import { MIN_CHARACTER_NAME_LENGTH } from '../sim/character_name';
 import { signChallenge } from '../sim/client_challenge';
 import { allocRiftCollisionToken } from '../sim/colliders';
 import { applyAbilityCostTail, resolveAbilityChain } from '../sim/combat/ability_resolution';
@@ -4429,7 +4430,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   }
   async searchCharacters(query: string): Promise<CharacterSearchResult[]> {
     const q = query.trim();
-    if (!q) return [];
+    // Below the shortest legal name nothing can match exactly, so skip the request.
+    if (q.length < MIN_CHARACTER_NAME_LENGTH) return [];
     try {
       const res = await fetch(apiUrl(`/api/search?q=${encodeURIComponent(q)}`, this.base), {
         headers: { Authorization: `Bearer ${this.token}` },

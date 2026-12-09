@@ -65,6 +65,7 @@ import {
   CHARACTER_SAVE_TRANSACTION_TIMEOUT_MS,
   prepareCharacterSaveEffects,
 } from './character_save_transaction';
+import { CHARACTER_SEARCH_SQL, characterSearchParams } from './character_search_db';
 import { seedChatFilterDefaults } from './chat_filter_db';
 import type { ChatLogRow } from './chat_log';
 import { cleanMetadataText } from './clean_metadata_text';
@@ -3155,17 +3156,12 @@ export interface CharacterSearchRow {
   level: number;
 }
 
-// Realm-scoped username typeahead: case-insensitive prefix match, capped.
-// Wildcards in the input are escaped so they can't widen the match.
+// Realm-scoped username typeahead: case-insensitive prefix match, capped, with
+// an exact name match always ranked first (server/character_search_db.ts).
 export async function searchCharacters(prefix: string, limit = 8): Promise<CharacterSearchRow[]> {
-  const term = prefix.trim();
-  if (!term) return [];
-  const escaped = term.replace(/[\\%_]/g, (m) => `\\${m}`);
-  const res = await pool.query(
-    `SELECT name, class AS cls, level FROM characters
-     WHERE realm = $1 AND lower(name) LIKE lower($2) ESCAPE '\\' ORDER BY name LIMIT $3`,
-    [REALM, `${escaped}%`, Math.min(20, Math.max(1, limit))],
-  );
+  const params = characterSearchParams(REALM, prefix, limit);
+  if (!params) return [];
+  const res = await pool.query(CHARACTER_SEARCH_SQL, params);
   return res.rows;
 }
 
