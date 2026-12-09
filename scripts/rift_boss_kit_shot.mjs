@@ -357,6 +357,115 @@ const scenes = {
     await shot('krellun-tentacles-warn');
     await hold(1000);
     await shot('krellun-tentacles-slam');
+    // Round 4: they stay up (a killable mob under each arm) and lash whoever is
+    // in reach; the lash telegraphs on the spot first.
+    await hold(2200);
+    await shot('krellun-tentacles-stand');
+    for (let i = 0; i < 40; i++) {
+      const lashing = await page.evaluate(() => {
+        const sim = window.__game.sim;
+        const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+        return !!inst?.riftBossKit?.effects.some(
+          (e) => e.kind === 'tentacleLash' && e.phase === 'warn',
+        );
+      });
+      if (lashing) break;
+      await hold(150);
+    }
+    await hold(500);
+    await shot('krellun-tentacles-lash');
+    await leave();
+  },
+  async cinder() {
+    await setup('mavrok', 'B', { dist: 10 });
+    await force('emberRain');
+    await hold(2200);
+    await shot('mavrok-cinder-hail-falling');
+    // Walk into the shelter for the end of the bar.
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const r = inst?.riftBossKit?.effects.find((e) => e.kind === 'emberRain');
+      if (r) {
+        sim.player.pos = { ...sim.player.pos, x: r.shelterX, z: r.shelterZ - 1 };
+        sim.player.prevPos = { ...sim.player.pos };
+      }
+    });
+    await hold(2900);
+    await shot('mavrok-cinder-hail-late');
+    // The blast: wait for the bar to end (the effect turns 'blast').
+    for (let i = 0; i < 40; i++) {
+      const blast = await page.evaluate(() => {
+        const sim = window.__game.sim;
+        const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+        return !!inst?.riftBossKit?.effects.some(
+          (e) => e.kind === 'emberRain' && e.phase === 'blast',
+        );
+      });
+      if (blast) break;
+      await sleep(50);
+    }
+    await sleep(120);
+    await shot('mavrok-cinder-hail-blast');
+    await leave();
+  },
+  async repel() {
+    await setup('durgan', 'B', { partner: true, dist: 8 });
+    const third = await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const id = sim.addPlayer('priest', 'Selwen', { autoEquip: true });
+      const q = sim.entities.get(id);
+      q.level = 60;
+      q.gm = true;
+      q.pos = { ...sim.player.pos, x: sim.player.pos.x - 3 };
+      q.prevPos = { ...q.pos };
+      inst.memberIds.add(id);
+      window.__kit.thirdId = id;
+      return id;
+    });
+    await force('duel');
+    await hold(1500);
+    // The outsider keeps walking into the ring: the wall throws them back.
+    for (let i = 0; i < 6; i++) {
+      await page.evaluate((id) => {
+        const sim = window.__game.sim;
+        const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+        const d = inst?.riftBossKit?.effects.find((e) => e.kind === 'duel');
+        const q = sim.entities.get(id);
+        if (d && q && q.id !== d.aId && q.id !== d.bId) {
+          q.pos = { ...q.pos, x: d.x + 0.5, z: d.z };
+        }
+      }, third);
+      await hold(120);
+    }
+    await shot('durgan-duel-repel');
+    await page.evaluate((id) => window.__game.sim.removePlayer?.(id), third);
+    await leave();
+  },
+  async solo() {
+    await setup('durgan', 'B', { dist: 8 });
+    await force('duel');
+    await hold(1500);
+    await shot('durgan-duel-solo');
+    await leave();
+  },
+  async silk() {
+    await setup('zhyra', 'B', { dist: 10 });
+    await force('threads');
+    await hold(1800);
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
+      const th = inst?.riftBossKit?.effects.find((e) => e.kind === 'threads');
+      const t = th?.threads[0];
+      if (t) {
+        sim.player.pos = { ...sim.player.pos, x: (t.ax + t.bx) / 2, z: (t.az + t.bz) / 2 };
+        sim.player.prevPos = { ...sim.player.pos };
+      }
+    });
+    await hold(500);
+    await shot('zhyra-silk-snare');
     await leave();
   },
   async skyfall() {
