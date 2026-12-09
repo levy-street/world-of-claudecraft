@@ -1485,6 +1485,8 @@ const RENDER_PURE_CORES = [
   'src/render/temple_water_palette_core.ts',
   'src/render/rift_kit_frost_floor_core.ts',
   'src/render/rift_kit_body_footprint_core.ts',
+  // the ranked kit boss floor's light grade (interior_light_rig.ts applyRiftLightRig)
+  'src/render/rift_boss_room_light_core.ts',
   'src/render/hill_ring_core.ts',
   'src/render/scene_census_core.ts',
   'src/render/sea_mist_core.ts',
