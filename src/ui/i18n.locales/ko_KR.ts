@@ -25735,6 +25735,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': '공허예언자 톨라리스',
   'worldContent.riftBossAliases.rift_boss_storm': '폭풍부름이 익사보르',
   'worldContent.riftBossAliases.rift_boss_tide': '심연아귀 크렐룬',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': '심연아귀 촉수',
   'guide.interfacePage.framesGovernedExtraAction':
     '프레임 편집은 추가 행동 버튼도 해제합니다. 추가 행동 버튼은 우두머리 전투가 한 가지 임무(치명적인 저주를 씻어내는 일 등)를 위해 건네주는 커다란 버튼으로, 전투가 부여하는 동안에만 시전 바 위에 나타나며 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투를 시작하기 전에 손이 닿기 쉬운 곳에 자리를 잡아 둘 수 있습니다.',
   'sim.rift.kit.name.heart': '얼어붙은 심장',

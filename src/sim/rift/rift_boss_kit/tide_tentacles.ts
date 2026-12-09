@@ -11,6 +11,7 @@
 // draws). A lash is its own 'tentacleLash' effect: a telegraphed circle on
 // where the target stood, then the hit. Rng: drawn only where the set rises.
 
+import { riftBossAliasName } from '../../content/rift/rift_boss_aliases';
 import { RIFT_KIT_NAMES, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
 import { MOBS } from '../../data';
 import { createMob } from '../../entity';
@@ -103,6 +104,8 @@ function erupt(
   const template = MOBS[HOARD_TENTACLE_TEMPLATE];
   if (!template) return;
   const mob = createMob(ctx.nextId++, template, boss.level, ctx.groundPos(e.x, e.z));
+  // The rift wears its own name (the vault keeps the template's): display only.
+  mob.name = riftBossAliasName(HOARD_TENTACLE_TEMPLATE) ?? mob.name;
   mob.maxHp = Math.max(1, Math.round(boss.maxHp * TN.healthShare));
   mob.hp = mob.maxHp;
   mob.summonedAdd = true;

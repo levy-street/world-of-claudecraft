@@ -31291,7 +31291,8 @@ export const ja_JP: EnTranslations = {
       "rift_boss_brute": "ダーガン・リフトサンダー",
       "rift_boss_arcane": "トラリス、虚空の見者",
       "rift_boss_storm": "イクサヴォル、嵐を呼ぶ者",
-      "rift_boss_tide": "クレラン、深淵の顎"
+      "rift_boss_tide": "クレラン、深淵の顎",
+      "hoard_abyssal_tentacle": "深淵の顎の触手"
     }
   }
 };

@@ -24406,6 +24406,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': '托拉里斯，虚空先知',
   'worldContent.riftBossAliases.rift_boss_storm': '伊克萨沃，唤暴者',
   'worldContent.riftBossAliases.rift_boss_tide': '克雷伦，深渊巨口',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': '深渊巨口触手',
   'guide.interfacePage.framesGovernedExtraAction':
     '“编辑框体”也会解锁额外动作按钮：这是首领战为某项特定任务（例如洗去致命的诅咒）交给你的那个大按钮；它只在战斗赋予它时出现在施法条上方，处于解锁状态时会显示自己的名称标签，因此你可以在开怪前就把它放在顺手的位置。',
   'sim.rift.kit.name.heart': '冰封之心',

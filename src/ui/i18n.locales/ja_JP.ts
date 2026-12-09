@@ -25735,6 +25735,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': 'トラリス、虚空の見者',
   'worldContent.riftBossAliases.rift_boss_storm': 'イクサヴォル、嵐を呼ぶ者',
   'worldContent.riftBossAliases.rift_boss_tide': 'クレラン、深淵の顎',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': '深淵の顎の触手',
   'guide.interfacePage.framesGovernedExtraAction':
     '「フレームを編集」ではエクストラアクションボタンも動かせるようになります。これはボス戦がひとつの役目（命取りの呪いを洗い流すなど）のために手渡してくる大きなボタンで、戦闘がそれを与えているあいだだけ詠唱バーの上に現れ、ロック解除中は名前チップを表示します。戦闘開始前に、手の届きやすい位置へ置いておけます。',
   'sim.rift.kit.name.heart': '凍てつく心臓',

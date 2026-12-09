@@ -31291,7 +31291,8 @@ export const vi_VN: EnTranslations = {
       "rift_boss_brute": "Durgan Riftsunder",
       "rift_boss_arcane": "Tholaris, the Voidseer",
       "rift_boss_storm": "Ixavor, Stormcaller",
-      "rift_boss_tide": "Krellun, the Depthmaw"
+      "rift_boss_tide": "Krellun, the Depthmaw",
+      "hoard_abyssal_tentacle": "Depthmaw Tentacle"
     }
   }
 };

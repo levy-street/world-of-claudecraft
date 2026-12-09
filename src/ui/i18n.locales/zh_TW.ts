@@ -24425,6 +24425,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': '托拉里斯，虛空先知',
   'worldContent.riftBossAliases.rift_boss_storm': '伊克薩沃，喚暴者',
   'worldContent.riftBossAliases.rift_boss_tide': '克雷倫，深淵巨口',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': '深淵巨口觸手',
   'guide.interfacePage.framesGovernedExtraAction':
     '「編輯框體」也會解鎖額外動作按鈕：這是首領戰為某項特定任務（例如洗去致命的詛咒）交給你的那個大按鈕；它只在戰鬥賦予它時出現在施法條上方，處於解鎖狀態時會顯示自己的名稱標籤，因此你可以在開怪前就把它放在順手的位置。',
   'sim.rift.kit.name.heart': '冰封之心',

@@ -31291,7 +31291,8 @@ export const zh_TW: EnTranslations = {
       "rift_boss_brute": "杜爾根·碎隙者",
       "rift_boss_arcane": "托拉里斯，虛空先知",
       "rift_boss_storm": "伊克薩沃，喚暴者",
-      "rift_boss_tide": "克雷倫，深淵巨口"
+      "rift_boss_tide": "克雷倫，深淵巨口",
+      "hoard_abyssal_tentacle": "深淵巨口觸手"
     }
   }
 };

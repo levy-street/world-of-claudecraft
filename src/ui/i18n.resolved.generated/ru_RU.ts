@@ -31291,7 +31291,8 @@ export const ru_RU: EnTranslations = {
       "rift_boss_brute": "Дурган Раскалыватель Разломов",
       "rift_boss_arcane": "Толарис, Провидец Пустоты",
       "rift_boss_storm": "Иксавор Призыватель Бурь",
-      "rift_boss_tide": "Креллун, Пасть Глубин"
+      "rift_boss_tide": "Креллун, Пасть Глубин",
+      "hoard_abyssal_tentacle": "Щупальце Пасти Глубин"
     }
   }
 };

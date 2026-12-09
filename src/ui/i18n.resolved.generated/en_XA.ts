@@ -31291,7 +31291,8 @@ export const en_XA: EnTranslations = {
       "rift_boss_brute": "[Ðúŕĝáñ Ŕíƒţšúñðéŕ]",
       "rift_boss_arcane": "[Ţĥóļáŕíš, ţĥé Ʋóíðšééŕ]",
       "rift_boss_storm": "[Íẋáʋóŕ, Šţóŕɱçáļļéŕ]",
-      "rift_boss_tide": "[Ķŕéļļúñ, ţĥé Ðéþţĥɱáŵ]"
+      "rift_boss_tide": "[Ķŕéļļúñ, ţĥé Ðéþţĥɱáŵ]",
+      "hoard_abyssal_tentacle": "[Ðéþţĥɱáŵ Ţéñţáçļé]"
     }
   }
 };

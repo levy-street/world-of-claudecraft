@@ -31291,7 +31291,8 @@ export const ko_KR: EnTranslations = {
       "rift_boss_brute": "두르간 균열파괴자",
       "rift_boss_arcane": "공허예언자 톨라리스",
       "rift_boss_storm": "폭풍부름이 익사보르",
-      "rift_boss_tide": "심연아귀 크렐룬"
+      "rift_boss_tide": "심연아귀 크렐룬",
+      "hoard_abyssal_tentacle": "심연아귀 촉수"
     }
   }
 };

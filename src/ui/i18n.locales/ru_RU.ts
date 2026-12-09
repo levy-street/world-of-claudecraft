@@ -26195,6 +26195,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'worldContent.riftBossAliases.rift_boss_arcane': 'Толарис, Провидец Пустоты',
   'worldContent.riftBossAliases.rift_boss_storm': 'Иксавор Призыватель Бурь',
   'worldContent.riftBossAliases.rift_boss_tide': 'Креллун, Пасть Глубин',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Щупальце Пасти Глубин',
   'guide.interfacePage.framesGovernedExtraAction': '«Редактировать фреймы» также освобождает кнопку особого действия: большую кнопку, которую бой с боссом выдаёт вам для одной задачи (например, чтобы смыть смертельное проклятие). Она появляется над полосой заклинаний, только пока бой её даёт, и носит свою табличку с именем, пока откреплена, так что её можно поставить под руку ещё до начала боя.',
   'sim.rift.kit.name.heart': 'Ледяное сердце',
   'sim.rift.kit.name.heartShatter': 'Раскол сердца',
