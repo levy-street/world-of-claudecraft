@@ -425,20 +425,31 @@ const scenes = {
       return id;
     });
     await force('duel');
-    await hold(1500);
-    // The outsider keeps walking into the ring: the wall throws them back.
-    for (let i = 0; i < 6; i++) {
-      await page.evaluate((id) => {
+    // Into the fight: the wall stands closed (round 5: the energy wall shot).
+    await hold(3800);
+    await shot('durgan-duel-wall');
+    // The outsider walks into the ring: the wall throws them back and flares.
+    let flashed = false;
+    for (let i = 0; i < 20 && !flashed; i++) {
+      flashed = await page.evaluate((id) => {
         const sim = window.__game.sim;
         const inst = sim.riftInstances.find((i) => i.bossId === window.__kit.bossId);
-        const d = inst?.riftBossKit?.effects.find((e) => e.kind === 'duel');
-        const q = sim.entities.get(id);
-        if (d && q && q.id !== d.aId && q.id !== d.bId) {
-          q.pos = { ...q.pos, x: d.x + 0.5, z: d.z };
+        const effects = inst?.riftBossKit?.effects ?? [];
+        if (effects.some((e) => e.kind === 'duelRepel')) return true;
+        const d = effects.find((e) => e.kind === 'duel');
+        // Whoever was left out of the bout (the duel picks its own pair).
+        for (const pid of [id, window.__kit.partnerId]) {
+          const q = sim.entities.get(pid);
+          if (d && q && q.id !== d.aId && q.id !== d.bId) {
+            q.pos = { ...q.pos, x: d.x + 0.5, z: d.z };
+            q.prevPos = { ...q.pos };
+          }
         }
+        return false;
       }, third);
-      await hold(120);
+      if (!flashed) await sleep(50);
     }
+    await sleep(90);
     await shot('durgan-duel-repel');
     await page.evaluate((id) => window.__game.sim.removePlayer?.(id), third);
     await leave();

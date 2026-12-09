@@ -6,8 +6,11 @@
 // winner's flare. The HUD draws its own screen frame; these bars are the
 // in-world twin.
 //
-// The ring boundary, the wall and the bars are actionable and draw on every
-// preset; the stones, flames, banners and embers are garnish.
+// The ring boundary, the wall (its haze, the runic lattice of light bars
+// circling it and the bright crown on top), the repel flare and the bars are
+// actionable and draw on every preset; the stones, flames, banners, the inner
+// haze and the embers are garnish. When the closed ring throws an outsider
+// back, the whole wall flares and an impact burst marks where they hit it.
 
 import * as THREE from 'three';
 import type {
@@ -36,7 +39,12 @@ import { type KitAnchor, type KitFx, kitCount, PhaseEdges } from './rift_kit_fx_
 const P: RiftKitPalette = riftKitPalette('brute');
 const SEGMENTS = 72;
 const POSTS = 8;
-const WALL_HEIGHT = 2.6;
+const WALL_HEIGHT = 3;
+/** Light bars in the runic lattice (every one a soft vertical stripe). */
+const LATTICE_BARS = 24;
+const LATTICE_SEGMENTS = LATTICE_BARS * 4;
+/** How long the wall-wide flare of a repel lasts (seconds). */
+const REPEL_FLARE_SEC = 0.55;
 const BAR_WIDTH = 1.7;
 const BAR_HEIGHT = 0.17;
 
@@ -57,6 +65,10 @@ export class RiftKitDuelFx {
   private readonly floorPositions: Float32Array;
   private readonly wall: Glow;
   private readonly innerWall: Glow;
+  private readonly lattice: Glow;
+  private readonly crown: Glow;
+  /** 1 on a repel, decaying to 0 over REPEL_FLARE_SEC: the wall flares. */
+  private repelFlare = 0;
   private readonly posts: THREE.InstancedMesh;
   private readonly flames: THREE.InstancedMesh;
   private readonly flameMat: THREE.MeshBasicMaterial;
@@ -65,6 +77,8 @@ export class RiftKitDuelFx {
   private readonly plan: RiftKitDuelRingPlan = { wall: 0, rim: 0, heat: 0 };
   private readonly gold = new THREE.Color(P.primary);
   private readonly blood = new THREE.Color(P.accent);
+  /** The white-hot flare a repel throws over the wall. */
+  private readonly hot = new THREE.Color(P.core);
   private readonly dummy = new THREE.Object3D();
   private ringKey = -1;
   private ringY = 0;
@@ -122,6 +136,35 @@ export class RiftKitDuelFx {
       new THREE.Mesh(wallGeo, res.gradient(0)),
       'rift-kit-duel-wall-inner',
       20,
+    );
+
+    // The runic lattice: soft vertical light bars (a vertex-colour pattern
+    // round the cylinder, brightest at the foot) turning slowly, so the wall
+    // reads as a standing energy barrier and not only as a glow on the floor.
+    const latticeGeo = res.geo(
+      new THREE.CylinderGeometry(1, 1, 1, LATTICE_SEGMENTS, 3, true).translate(0, 0.5, 0),
+    );
+    const lpos = latticeGeo.getAttribute('position');
+    const lcol = new Float32Array(lpos.count * 3);
+    const cols = LATTICE_SEGMENTS + 1;
+    for (let i = 0; i < lpos.count; i++) {
+      const c = (i % cols) % 4;
+      const bar = c === 0 ? 1 : c === 2 ? 0.18 : 0.06;
+      const h = lpos.getY(i);
+      const k = bar * (0.3 + 0.7 * (1 - h) ** 1.3);
+      lcol[i * 3] = lcol[i * 3 + 1] = lcol[i * 3 + 2] = k;
+    }
+    latticeGeo.setAttribute('color', new THREE.BufferAttribute(lcol, 3));
+    this.lattice = this.add(
+      new THREE.Mesh(latticeGeo, res.gradient(0)),
+      'rift-kit-duel-lattice',
+      21,
+    );
+    // The crown: a bright band riding the top edge of the wall.
+    this.crown = this.add(
+      new THREE.Mesh(geo.thinRing, res.glow(P.core, 0)),
+      'rift-kit-duel-crown',
+      22,
     );
 
     // Standing stones with brazier flames, banners on every other stone.
@@ -211,12 +254,14 @@ export class RiftKitDuelFx {
     this.edges.end();
     this.emberClock += dt;
     if (this.emberClock > 0.08) this.emberClock = 0;
+    this.repelFlare = Math.max(0, this.repelFlare - dt / REPEL_FLARE_SEC);
     this.brute.end(dt);
   }
 
   clear(): void {
     this.edges.clear();
     this.ringKey = -1;
+    this.repelFlare = 0;
     this.brute.clear();
   }
 
@@ -250,15 +295,22 @@ export class RiftKitDuelFx {
     this.accentRing.material.opacity = 0.42 * breathe;
   }
 
-  /** The closed ring threw an outsider back: the wall flares where they
-   *  touched it (pooled sparks, a flash and a ring; nothing new to compile). */
+  /** The closed ring threw an outsider back: the whole wall flares (its
+   *  haze, lattice and crown jump white-hot for a beat) and the spot
+   *  they hit bursts: a tall shaft of light up the wall, a hot flash, a shock
+   *  ring and sparks thrown back outward. Pooled one-shots plus the wall's own
+   *  meshes: nothing new to compile, and all of it on every preset. */
   repel(e: RiftKitDuelRepelView, instanceId: number): void {
     const fx = this.fx;
     if (!this.edges.enter(riftKitEffectKey(instanceId, e.id), 'flash')) return;
+    this.repelFlare = 1;
     const y = fx.groundY(e.x, e.z);
-    fx.flashes.spawn(e.x, y + 1.1, e.z, 0.3, 1.6, 0.3, P.accent, 0.85);
-    fx.rings.spawn(e.x, y + 0.12, e.z, 0.2, 1.8, 0.4, P.primary, 1);
-    fx.sparks.emit(e.x, y + 0.9, e.z, kitCount(fx, 14), 1.2, 5, P.accent, 0.6, 0.09, 4, 0.5);
+    fx.columns.spawn(e.x, y, e.z, 0.55, 0.9, 0.5, P.core, 0.95, WALL_HEIGHT * 1.15);
+    fx.flashes.spawn(e.x, y + 1.2, e.z, 0.5, 2.4, 0.35, P.accent, 1);
+    fx.flashes.spawn(e.x, y + 1.2, e.z, 0.2, 1.1, 0.22, P.core, 0.9);
+    fx.rings.spawn(e.x, y + 0.12, e.z, 0.3, 2.6, 0.45, P.primary, 1);
+    fx.sparks.emit(e.x, y + 1, e.z, kitCount(fx, 26), 2, 7, P.accent, 0.7, 0.11, 4, 0.6);
+    fx.shake(0.12);
   }
 
   duel(e: RiftKitDuelView, instanceId: number): void {
@@ -275,10 +327,13 @@ export class RiftKitDuelFx {
     const flicker = fx.calm ? 1 : 0.85 + 0.15 * Math.sin(t * 13);
     this.group.visible = true;
     const rimColor = this.rim.material.color.copy(this.gold).lerp(this.blood, plan.heat);
-    this.rim.material.opacity = plan.rim * flicker;
     this.floor.material.opacity = 0.28 * plan.wall + 0.08;
+    // A repel flares the whole wall hot and bright for a beat.
+    const flare = this.repelFlare * this.repelFlare;
+    if (flare > 0) rimColor.lerp(this.hot, 0.75 * flare);
+    this.rim.material.opacity = Math.min(1, plan.rim * flicker + 0.4 * flare);
     this.wall.material.color.copy(rimColor);
-    this.wall.material.opacity = 0.42 * plan.wall * flicker;
+    this.wall.material.opacity = Math.min(1, (0.48 * flicker + 0.52 * flare) * plan.wall);
     this.wall.position.set(e.x, y, e.z);
     this.wall.scale.set(e.radius, WALL_HEIGHT * Math.max(0.02, plan.wall), e.radius);
     this.innerWall.material.color.copy(rimColor);
@@ -287,6 +342,16 @@ export class RiftKitDuelFx {
     const ir = e.radius * 0.97;
     this.innerWall.scale.set(ir, WALL_HEIGHT * 0.55 * Math.max(0.02, plan.wall), ir);
     this.innerWall.rotation.y = t * 0.3;
+    const wallH = WALL_HEIGHT * Math.max(0.02, plan.wall);
+    this.lattice.material.color.copy(rimColor);
+    this.lattice.material.opacity = Math.min(1, (0.5 + 0.5 * flare) * plan.wall);
+    this.lattice.position.set(e.x, y, e.z);
+    const lr = e.radius * 1.005;
+    this.lattice.scale.set(lr, wallH, lr);
+    this.lattice.rotation.y = fx.calm ? 0 : -t * 0.45;
+    this.crown.material.opacity = Math.min(1, (0.55 * flicker + 0.45 * flare) * plan.wall);
+    this.crown.position.set(e.x, y + wallH, e.z);
+    this.crown.scale.set(e.radius, 1, e.radius);
     // The inner haze is garnish: dropped on low to cut overdraw (the outer
     // wall and the rim are the read).
     this.innerWall.visible = !fx.low;

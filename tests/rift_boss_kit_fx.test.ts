@@ -857,7 +857,19 @@ const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
     effects: ROUND2['fissure-erupt'],
     names: ['rift-kit-fissure-curtain', 'rift-kit-fissure-curtain-core'],
   },
-  'duel-ring': { effects: SCRIPT[21], names: ['rift-kit-duel-rim', 'rift-kit-duel-wall'] },
+  'duel-ring': {
+    effects: SCRIPT[21],
+    names: [
+      'rift-kit-duel-rim',
+      'rift-kit-duel-wall',
+      'rift-kit-duel-lattice',
+      'rift-kit-duel-crown',
+    ],
+  },
+  'duel-repel': {
+    effects: [...SCRIPT[21], ...ROUND2['duel-repel']],
+    names: ['rift-kit-duel-wall', 'rift-kit-column', 'rift-kit-flash', 'rift-kit-shock-ring'],
+  },
   'duel-bars': { effects: SCRIPT[21], names: ['rift-kit-duel-bar-back', 'rift-kit-duel-bar-fill'] },
   'duel-result': { effects: SCRIPT[22], names: ['rift-kit-column', 'rift-kit-flash'] },
   'fury-aura': { effects: [], fury: 12, names: ['rift-kit-fury-aura', 'rift-kit-fury-ring'] },
