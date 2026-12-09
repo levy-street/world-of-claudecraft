@@ -5739,6 +5739,20 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.gearRestored': '已從此配置恢復 {n} 件裝備。',
   'hudChrome.talents.defaultBuildName': '配置 {n}',
   'hudChrome.tips.joinChannels': '提示：輸入 /join world 或 /join lfg 可與全世界的玩家聊天。',
+  'hudChrome.chatHints.joinedParty':
+    '你加入了隊伍。在訊息開頭輸入 /p，或使用「隊伍」聊天分頁，即可與隊友交談。',
+  'hudChrome.chatHints.joinedGuild': '你加入了公會。在訊息開頭輸入 /gu 即可與公會成員交談。',
+  'hudChrome.chatHints.firstSay':
+    '提示：直接輸入的訊息會送到「說」頻道，只有附近的玩家看得到。以 /general 開頭可在綜合頻道發言，以 /p 開頭可與隊伍交談。輸入 /channels 查看所有頻道。',
+  'hudChrome.chatHints.switched': '現在在{channel}頻道發言。輸入 /s 可切回「說」。',
+  'hudChrome.chatHints.switchedSay': '現在在「說」頻道發言（僅附近玩家可見）。',
+  'hudChrome.chatHints.channelsTitle': '聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。',
+  'hudChrome.chatHints.cannotSwitch': '你現在無法在{channel}頻道發言。',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}：先輸入 {join}，再用 {command}',
+  'hudChrome.tutorial.nextTipChat':
+    '按 {key} 聊天。訊息以 /p 開頭傳給隊伍，以 /general 開頭傳到綜合頻道。',
+  'loading.tips.chat':
+    '提示：聊天訊息以 /p 開頭傳給隊伍，以 /general 開頭傳到綜合頻道，以 /gu 開頭傳給公會。輸入 /channels 查看所有頻道。',
   'meta.builtOn': '建置於 {date}',
   'realmTypes.normal': '一般',
   'realmTypes.pvp': 'PvP',

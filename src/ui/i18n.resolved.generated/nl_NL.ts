@@ -1947,7 +1947,8 @@ export const nl_NL: EnTranslations = {
       "nextTipsTitle": "Waar nu heen?",
       "nextTipQuestLog": "Open je questlogboek ({key}) om je volgende taak in de buurt te vinden.",
       "nextTipMap": "Bekijk de wereldkaart ({key}) om te zien waar speurtochten wachten.",
-      "nextTipSocial": "Open Sociaal ({key}) om een groep te vinden voor zwaardere gevechten."
+      "nextTipSocial": "Open Sociaal ({key}) om een groep te vinden voor zwaardere gevechten.",
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "Eerste Stappen",
@@ -3806,6 +3807,17 @@ export const nl_NL: EnTranslations = {
     },
     "tips": {
       "joinChannels": "Tip: typ /join world of /join lfg om te chatten met spelers over de hele wereld."
+    },
+    "chatHints": {
+      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
+      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "switched": "Now talking in {channel}. Type /s to go back to Say.",
+      "switchedSay": "Now talking in Say (nearby players only).",
+      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, then {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HELDHAFTIG]",
     "itemHeroicLabel": "Heroïsch",
@@ -15297,6 +15309,7 @@ export const nl_NL: EnTranslations = {
       "dungeons": "Tip: probeer een kerker op heldhaftige moeilijkheid wanneer je uitrusting te goed is geworden voor normaal, voor een zwaarder en lonender gevecht.",
       "market": "Tip: op de Wereldmarkt kun je kopen en verkopen met spelers uit het hele rijk.",
       "guilds": "Tip: als je lid wordt van een gilde, krijg je een eigen chatkanaal en een gedeelde lijst met je gildeleden.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Tip: verzamel- en ambachtsberoepen kunnen naast je gevechtsklasse worden geleerd.",
       "loadouts": "Tip: sla meer dan één talentuitrusting op om tussen builds te wisselen zonder punten dubbel uit te geven.",
       "pvp": "Tip: daag een andere speler uit voor een vriendschappelijk duel, of sluit je aan bij de wachtrij voor de arena van het Asgrauwe Colosseum om je build te testen.",

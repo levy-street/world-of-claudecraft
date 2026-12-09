@@ -1947,7 +1947,8 @@ export const cs_CZ: EnTranslations = {
       "nextTipsTitle": "Kam dál",
       "nextTipQuestLog": "Otevři deník úkolů ({key}) a najdi další úkol v okolí.",
       "nextTipMap": "Podívej se na mapu světa ({key}) a zjisti, kde čekají úkoly.",
-      "nextTipSocial": "Otevři okno Společnost ({key}) a najdi skupinu pro těžší boje."
+      "nextTipSocial": "Otevři okno Společnost ({key}) a najdi skupinu pro těžší boje.",
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "První kroky",
@@ -3806,6 +3807,17 @@ export const cs_CZ: EnTranslations = {
     },
     "tips": {
       "joinChannels": "Tip: napiš /join world nebo /join lfg a chatuj s hráči napříč světem."
+    },
+    "chatHints": {
+      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
+      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "switched": "Now talking in {channel}. Type /s to go back to Say.",
+      "switchedSay": "Now talking in Say (nearby players only).",
+      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, then {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
     },
     "itemHeroicTag": "[HRDINSKÉ]",
     "itemHeroicLabel": "Hrdinský",
@@ -15297,6 +15309,7 @@ export const cs_CZ: EnTranslations = {
       "dungeons": "Tip: až svou výbavou přerosteš normální obtížnost dungeonu, vyzkoušej hrdinskou obtížnost. Čeká tě těžší boj a lepší odměna.",
       "market": "Tip: na Světovém trhu můžeš nakupovat a prodávat s hráči z celého světa.",
       "guilds": "Tip: vstupem do cechu získáš soukromý chatovací kanál a sdílený seznam členů cechu.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Tip: sběračská a řemeslná povolání můžeš trénovat souběžně s bojovou třídou.",
       "loadouts": "Tip: ulož si více než jednu sestavu talentů, abys mohl(a) přepínat mezi sestavami bez dvojího utrácení bodů.",
       "pvp": "Tip: vyzvi jiného hráče na přátelský souboj, nebo se zařaď do fronty arény Popelavého kolosea a vyzkoušej svou sestavu.",

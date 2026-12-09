@@ -732,6 +732,12 @@ const NOT_A_LANGUAGE_GATE: ReadonlyArray<{
   readonly reason: string;
 }> = [
   {
+    file: 'hud/chat/chat_window_controller.ts',
+    memos: ['lastInGuild', 'lastInParty'],
+    reason:
+      'lastInParty and lastInGuild are booleans latching whether the player is grouped or guilded, so the one-shot new-player chat hints fire only on a join transition. They gate no repaint: a hint is a chat-log line resolved through t() at the moment it is printed, and nothing already printed is re-rendered, so a locale switch has nothing to refresh here.',
+  },
+  {
     file: 'hud/expeditions/expedition_controller.ts',
     memos: ['compatibilitySig', 'lastWorld', 'liveListingSig', 'soundedRequestSig'],
     reason:
@@ -1747,7 +1753,9 @@ describe('language fan-out: half 2, every signature-gated src/ui surface is clas
       // 38 at the release/v0.43.0 merge into feature/world-quests: the forge
       // action bar's numeric world-quest clock memo.
       // 40: the extracted membership controller compares resolved localized markup.
-    ).toBe(40);
+      // 41: the chat window controller's party/guild join latches for the
+      // one-shot new-player chat hints (booleans; printed lines are not re-rendered).
+    ).toBe(41);
   });
 
   it('gives every relocalize() in src/ui a caller in the fan-out', () => {

@@ -9,25 +9,215 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "es_ES": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "fr_FR": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "fr_CA": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
-  "pt_BR": [],
-  "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "it_IT": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "de_DE": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "zh_CN": [
+    "hudChrome.chatHints.channelsRow"
+  ],
+  "zh_TW": [
+    "hudChrome.chatHints.channelsRow"
+  ],
+  "ko_KR": [
+    "hudChrome.chatHints.channelsRow"
+  ],
+  "ja_JP": [
+    "hudChrome.chatHints.channelsRow"
+  ],
+  "pt_BR": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "ru_RU": [
+    "hudChrome.chatHints.channelsRow"
+  ],
+  "cs_CZ": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "nl_NL": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "pl_PL": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "id_ID": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "tr_TR": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "sv_SE": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "vi_VN": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ],
+  "da_DK": [
+    "hudChrome.chatHints.cannotSwitch",
+    "hudChrome.chatHints.channelsRow",
+    "hudChrome.chatHints.channelsRowJoin",
+    "hudChrome.chatHints.channelsTitle",
+    "hudChrome.chatHints.firstSay",
+    "hudChrome.chatHints.joinedGuild",
+    "hudChrome.chatHints.joinedParty",
+    "hudChrome.chatHints.switched",
+    "hudChrome.chatHints.switchedSay",
+    "hudChrome.tutorial.nextTipChat",
+    "loading.tips.chat"
+  ]
 };
