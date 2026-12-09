@@ -6020,6 +6020,7 @@ export const sv_SE: EnTranslations = {
       "blockSearchPlaceholder": "Spelarnamn",
       "blockAction": "Blockera",
       "nowBlocking": "{name} blockerad.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "Avblockera {name}",
       "onlineHeader": "Anslutna ({n})",
       "offlineHeader": "Frånkopplade ({n})",

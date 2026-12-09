@@ -6020,6 +6020,7 @@ export const en_XA: EnTranslations = {
       "blockSearchPlaceholder": "[Þļáýéŕ ñáɱé]",
       "blockAction": "[Ɓļóçķ]",
       "nowBlocking": "[Ɓļóçķéð {name}.]",
+      "searchUnavailable": "[Þļáýéŕ šéáŕçĥ íš úñáʋáíļáƀļé ŕíĝĥţ ñóŵ. Ţŕý áĝáíñ šĥóŕţļý.]",
       "stopBlockingTitle": "[Šţóþ ƀļóçķíñĝ {name}]",
       "onlineHeader": "[Óñļíñé ({n})]",
       "offlineHeader": "[Óƒƒļíñé ({n})]",

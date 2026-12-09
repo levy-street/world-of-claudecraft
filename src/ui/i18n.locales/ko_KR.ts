@@ -3483,6 +3483,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.blockSearchPlaceholder': '플레이어 이름',
   'hudChrome.social.blockAction': '차단',
   'hudChrome.social.nowBlocking': '{name} 님을 차단했습니다.',
+  'hudChrome.social.searchUnavailable':
+    '지금은 플레이어 검색을 사용할 수 없습니다. 잠시 후 다시 시도하세요.',
   'hudChrome.social.blockedTab': '차단',
   'hudChrome.social.who.searchPlaceholder': '이름, 지역 또는 길드',
   'hudChrome.social.who.search': '검색',

@@ -6020,6 +6020,7 @@ export const pt_BR: EnTranslations = {
       "blockSearchPlaceholder": "Nome do jogador",
       "blockAction": "Bloquear",
       "nowBlocking": "{name} bloqueado.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "Parar de bloquear {name}",
       "onlineHeader": "Online ({n})",
       "offlineHeader": "Offline ({n})",

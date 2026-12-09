@@ -6020,6 +6020,7 @@ export const da_DK: EnTranslations = {
       "blockSearchPlaceholder": "Spillernavn",
       "blockAction": "Blokér",
       "nowBlocking": "{name} blokeret.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "Fjern blokering af {name}",
       "onlineHeader": "Online ({n})",
       "offlineHeader": "Offline ({n})",

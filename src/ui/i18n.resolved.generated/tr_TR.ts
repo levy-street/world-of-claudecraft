@@ -6020,6 +6020,7 @@ export const tr_TR: EnTranslations = {
       "blockSearchPlaceholder": "Oyuncu adı",
       "blockAction": "Engelle",
       "nowBlocking": "{name} engellendi.",
+      "searchUnavailable": "Player search is unavailable right now. Try again shortly.",
       "stopBlockingTitle": "{name} engelini kaldır",
       "onlineHeader": "Çevrimiçi ({n})",
       "offlineHeader": "Çevrimdışı ({n})",

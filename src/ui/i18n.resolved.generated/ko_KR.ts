@@ -6020,6 +6020,7 @@ export const ko_KR: EnTranslations = {
       "blockSearchPlaceholder": "플레이어 이름",
       "blockAction": "차단",
       "nowBlocking": "{name} 님을 차단했습니다.",
+      "searchUnavailable": "지금은 플레이어 검색을 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
       "stopBlockingTitle": "{name} 님 차단 해제",
       "onlineHeader": "온라인 ({n})",
       "offlineHeader": "오프라인 ({n})",

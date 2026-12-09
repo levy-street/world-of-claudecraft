@@ -7983,6 +7983,9 @@ export const hudChromeStrings = {
     blockSearchPlaceholder: 'Player name',
     blockAction: 'Block',
     nowBlocking: 'Blocked {name}.',
+    // Add-by-name when the character search itself failed (rate limit, network,
+    // expired session), as opposed to hud.social.noPlayerNamed (no such player).
+    searchUnavailable: 'Player search is unavailable right now. Try again shortly.',
     stopBlockingTitle: 'Stop blocking {name}',
     // Guild roster grouping: members are split into an online group over an offline
     // group, each header carrying its member count ({n}, formatted). The hide-offline

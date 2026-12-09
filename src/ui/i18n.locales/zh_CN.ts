@@ -5012,6 +5012,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.blockSearchPlaceholder': '玩家名称',
   'hudChrome.social.blockAction': '屏蔽',
   'hudChrome.social.nowBlocking': '已屏蔽 {name}。',
+  'hudChrome.social.searchUnavailable': '玩家搜索暂时不可用，请稍后再试。',
   'hudChrome.social.blockedTab': '屏蔽',
   'hudChrome.social.who.searchPlaceholder': '名字、区域或公会',
   'hudChrome.social.who.search': '搜索',

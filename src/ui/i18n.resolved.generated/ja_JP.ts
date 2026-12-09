@@ -6020,6 +6020,7 @@ export const ja_JP: EnTranslations = {
       "blockSearchPlaceholder": "プレイヤー名",
       "blockAction": "ブロック",
       "nowBlocking": "{name} をブロックしました。",
+      "searchUnavailable": "現在プレイヤー検索を利用できません。しばらくしてからもう一度お試しください。",
       "stopBlockingTitle": "{name} のブロックを解除",
       "onlineHeader": "オンライン ({n})",
       "offlineHeader": "オフライン ({n})",

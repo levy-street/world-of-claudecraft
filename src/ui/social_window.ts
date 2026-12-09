@@ -1691,7 +1691,11 @@ export class SocialWindow {
           return;
         }
         this.suggestTimer = window.setTimeout(async () => {
-          const results = await this.deps.world().searchCharacters(q);
+          // A failed search just shows no suggestions; the add itself reports it.
+          const results = await this.deps
+            .world()
+            .searchCharacters(q)
+            .catch(() => []);
           this.renderSuggest(
             field,
             results.filter((r) => r.name !== this.deps.world().player.name).slice(0, 8),
@@ -1809,7 +1813,13 @@ export class SocialWindow {
     const name = rawName.trim();
     if (!name) return;
     const w = this.deps.world();
-    const results = await w.searchCharacters(name);
+    let results: Awaited<ReturnType<typeof w.searchCharacters>>;
+    try {
+      results = await w.searchCharacters(name);
+    } catch {
+      this.setNotice(t('hudChrome.social.searchUnavailable'), true);
+      return;
+    }
     const exact = results.find((r) => r.name.toLowerCase() === name.toLowerCase());
     if (!exact) {
       this.setNotice(
