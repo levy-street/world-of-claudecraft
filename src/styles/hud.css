@@ -5920,22 +5920,21 @@
   }
 
   /* The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button an encounter
-     hands a player for one job (Krellun's Purify). Seated on #ui, centred in the band
-     BETWEEN the cast bar (bottom: 260px) and the bottom stack's player-frame row, so it
-     sits in the HUD cluster just above the action bars instead of over the character the
-     default third-person camera centres on, and the cast bar above it stays readable.
+     hands a player for one job (Krellun's Purify). Seated on #ui at the bottom LEFT,
+     just above the chat window (playtest: centre screen covered the fight and sat in the
+     band the cast bar and the player frame share), its left edge on the chat's. The
+     button module measures the chat box once each time the button appears and writes
+     --xa-chat-left / --xa-chat-top (px from the left / bottom of the viewport), so a
+     chat the player resized or moved still never sits under it; the fallbacks are the
+     default chat box (left 12px, its 184px log plus the tab strip, 8px off the floor).
      Big on purpose: it is the one press the fight is asking for. The frame system can
      move it (HUD_FRAME_SPECS 'extraAction'). The root is pointer-inert; only the button
      takes input, so the name line never eats a click aimed at the world. */
   #extra-action {
     display: none;
     position: absolute;
-    left: 50%;
-    /* 64px button + name line (about 87px) plus the keycap tab above it: at 150px the
-       stack clears the cast bar's bottom edge by about 12px and ends above the player
-       frame's name row. */
-    bottom: 150px;
-    transform: translateX(-50%);
+    left: calc(var(--xa-chat-left, 12px) + 6px);
+    bottom: calc(var(--xa-chat-top, 220px) + 14px);
     flex-direction: row;
     align-items: flex-end;
     gap: 14px;
@@ -5943,8 +5942,8 @@
     pointer-events: none;
   }
   /* One column per slot (src/sim/extra_action.ts EXTRA_ACTION_SLOTS): the big button
-     (slot 0) in the middle of the row, a form's extra buttons (Ossenth's bone bar) to
-     its right, smaller, so the one the fight is about still reads first. */
+     (slot 0) first in the row, a form's extra buttons (Ossenth's bone bar) to its right,
+     smaller, so the one the fight is about still reads first. */
   .xa-slot {
     display: none;
     flex-direction: column;
@@ -6155,10 +6154,8 @@
   .xa-slot.cooling .xa-btn {
     animation: none;
   }
-  /* The extra hotbar lifts the bottom cluster; the button rides up with the cast bar. */
-  body.xhb-mode #extra-action {
-    transform: translateX(-50%) translateY(calc(-1 * var(--xhb-lift, 56px)));
-  }
+  /* The extra hotbar lifts only the bottom-centre cluster: the chat (and the button
+     above it) stay where they are, so no lift here. */
   @keyframes xa-appear {
     0% {
       opacity: 0;

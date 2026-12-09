@@ -1,5 +1,7 @@
 // The EXTRA ACTION buttons' composition seam: one factory, held and painted by the rift
 // kit chrome (src/ui/hud/rift/rift_kit_chrome.ts) and reusable by any future encounter.
+// The buttons sit above the chat box (bottom left); each time they appear the box is
+// measured once and its edges handed to the stylesheet (extraActionChatSeat).
 //
 // Mirrors createShardpikeBar: the coordinator knows that a button exists and when to paint
 // it, nothing else. Element lookup, the press, and turning the local player into the
@@ -80,6 +82,7 @@ export function createExtraActionButton(
       },
     });
   }
+  let shown = false;
   return {
     paint(): void {
       const p = world().player;
@@ -98,13 +101,48 @@ export function createExtraActionButton(
         painter.paint(extraActionState(input, state));
         if (state.visible) any = true;
       }
+      // Seat it above the chat box each time it appears (one layout read per
+      // appearance, never per frame): the player may have moved or resized the chat.
+      if (any && !shown) seatAboveChat(doc, root, writers);
+      shown = any;
       writers.setDisplay(root, any ? 'flex' : 'none');
     },
     hide(): void {
       for (const s of slots) s.painter.hide();
       writers.setDisplay(root, 'none');
+      shown = false;
     },
   };
 }
 
 const EMPTY_COOLDOWNS: ReadonlyMap<string, number> = new Map();
+
+/** The chat box the buttons sit above (index.html). */
+export const EXTRA_ACTION_CHAT_ID = 'chatlog-wrap';
+
+/**
+ * Where the buttons sit: the chat box's left edge and its top, as px from the left and
+ * the bottom of the viewport, or null when there is no visible chat to sit above (the
+ * stylesheet's fallbacks then place it over the default chat). Pure so the placement is
+ * pinned without a layout engine.
+ */
+export function extraActionChatSeat(
+  chat: { left: number; top: number; width: number; height: number } | null,
+  viewportHeight: number,
+): { left: number; top: number } | null {
+  if (!chat || chat.width <= 0 || chat.height <= 0 || viewportHeight <= 0) return null;
+  return {
+    left: Math.max(0, Math.round(chat.left)),
+    top: Math.max(0, Math.round(viewportHeight - chat.top)),
+  };
+}
+
+function seatAboveChat(doc: Document, root: HTMLElement, writers: PainterHostWriters): void {
+  const chat = doc.getElementById(EXTRA_ACTION_CHAT_ID);
+  const seat = extraActionChatSeat(
+    chat ? chat.getBoundingClientRect() : null,
+    doc.defaultView?.innerHeight ?? 0,
+  );
+  writers.setStyleProp(root, '--xa-chat-left', seat ? `${seat.left}px` : '');
+  writers.setStyleProp(root, '--xa-chat-top', seat ? `${seat.top}px` : '');
+}
