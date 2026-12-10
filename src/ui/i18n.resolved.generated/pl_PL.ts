@@ -991,6 +991,32 @@ export const pl_PL: EnTranslations = {
       "promptLanternOut": "Latarnia zgasła, {seconds} s: uderzaj własną bronią",
       "promptCloserEffigy": "Podejdź w zasięg Słomianego Nadzorcy, odległość {yards} jardów"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.",
+        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
+        "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+        "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.",
+        "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
+      }
+    },
+    "boneForm": {
+      "title": "Skeleton Form",
+      "remaining": "Flesh returns in {seconds} sec"
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "fight": "Fight!",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "thrown": "Thrown duel! Both Humbled",
+      "hint": "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Armata Północnego Posterunku",
       "objective": "Broń północnego posterunku",
@@ -2519,6 +2545,9 @@ export const pl_PL: EnTranslations = {
       "targetPrev": "Przełączaj cel wstecz",
       "discord": "Discord",
       "bgFlag": "Akcja flagi pola bitwy",
+      "extraAction": "Extra Action Button",
+      "extraAction2": "Extra Action Button 2",
+      "extraAction3": "Extra Action Button 3",
       "friendlyNameplates": "Przełącz plakietki sojuszników",
       "sheathe": "Schowaj/Wyciągnij Broń",
       "hideInterface": "Ukryj interfejs",
@@ -4700,6 +4729,21 @@ export const pl_PL: EnTranslations = {
         "brokenVoice": "Jej głos jest złamany: otrzymuje o {pct}% więcej obrażeń do końca efektu.",
         "spentVoice": "Nie możesz odegrać kolejnej księżycowej płytki, dopóki inny gracz nie zagra następnej poprawnej nuty. Wejście na płytkę podczas efektu nie zeruje odpowiedzi ani cię nie rani. Nie można rozproszyć. Usuwane, gdy jesteś jedynym żywym graczem w instancji lub partytura się kończy."
       },
+      "riftKit": {
+        "corruption": "When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "humbled": "The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
+        "scorn": "A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
+        "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).",
+        "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
+        "boneWall": "A wall of bone absorbs the damage you take.",
+        "silkSnare": "Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.",
+        "heat": "Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second."
+      },
       "bastion": {
         "brineColumn": "Unieruchomiony w kolumnie morskiej wody: otrzymujesz {min} do {max} obrażeń natury co {tick} s przez maksymalnie {seconds} s. Przerwij lub ogłusz Akolitę Przypływu, aby zakończyć efekt.",
         "halberdWall": "Otrzymuje o {pct}% mniej obrażeń, gdy inny Utopiony Wartownik stoi w promieniu {radius} jardów. Rozdziel ich.",
@@ -5158,6 +5202,7 @@ export const pl_PL: EnTranslations = {
         "minimap": "Minimapa",
         "stanceBar": "Pasek postaw",
         "shardpikeBar": "Pasek Odłamkowej Piki",
+        "extraAction": "Extra Action Button",
         "xpBar": "Pasek doświadczenia",
         "chat": "Czat",
         "actionBarGroup": "Paski akcji",
@@ -9666,6 +9711,7 @@ export const pl_PL: EnTranslations = {
       "frameGroups": "{trackers} mogą łączyć zadania, czyny, rozdarcia, nurkowania, cele zbierania i śledzenie Relikwarii. {auras} mogą łączyć znaki celu i sześć ścieżek aury. Włącz każdą grupę w Ustawieniach Ramek lub pozostaw ją wyłączoną, aby przenosić każdą ramkę osobno. {tot} zawiera pasek zasobów. {focus} ma trzy niezależnie ruchome cele: Shift+F1 do Shift+F3 je przypisuje; Ctrl+F1 do Ctrl+F3 je wybiera. Przeciągnij miernik obrażeń lub zagrożenia gdzieś poza jego przyciski, aby go przenieść, i przeciągnij jego krawędzie, aby zmienić jego rozmiar, nawet gdy ramki są zablokowane. Gdy ramki są odblokowane, Pokaż lub Ukryj Ramki ma własne zgrupowane menu. Kliknij prawym przyciskiem myszy na odblokowaną ramkę, aby wybrać Resetuj rozmiar lub Opcje Ramki. Interfejs > Ramki zawiera również Ustawienia Ramek i zwijalne Opcje Ramki Drużyny. Zablokuj Cel Celu do Celu, aby utrzymać te ramki razem. Wyłącz, aby przenieść Cel Celu osobno; włączenie ponownie zachowuje osobne stanowisko na później. Przypisane ramki ostrości ukrywają ich kontrolki konfiguracji; kliknij prawym przyciskiem myszy i wybierz Ustaw Focus, aby je przywrócić. Rzucanie na myszkę również działa na ramkach ostrości.",
       "framesGovernedTalkingHead": "Edytuj ramki rozluźnia także panel Dialogu, który zawiera wypowiedź NPC, gdy ten NPC jest poza twoim polem widzenia; nosi chip z nazwą, gdy jest luzem.",
       "framesGovernedShardpike": "Edytuj ramki odblokowuje także pasek Odłamkowej Piki: krótki rząd działań narzędzia zadania, pojawiający się obok pasków akcji tylko podczas noszenia samej piki. W odblokowanym stanie ma etykietę nazwy, dzięki czemu możesz ustawić go przed walką, zamiast w jej trakcie.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Edycja ramek pozwala też przenieść medalion kapłana Cienia z Mroczną dziesięciną i Bombą dziesięciny.",
       "framesGovernedResourceAndHill": "Włącz Odłącz pasek zasobów na karcie Ramki. Opcja Edytuj ramki odblokuje wtedy także pasek zasobów, dzięki czemu możesz umieścić manę, energię lub gniew osobno w dowolnym miejscu. Szerokość paska zasobów i Wysokość paska zasobów na tej samej karcie zmieniają jego rozmiar. Edytuj ramki odblokowuje także pasek Władcy wzgórza. Krycie tła Władcy wzgórza na tej karcie wygasza jego panel, zachowując czytelność tekstu.",
@@ -14616,6 +14662,88 @@ export const pl_PL: EnTranslations = {
           "warren": "Legowisko",
           "sanctum": "Sanktuarium",
           "rift": "Szczelina"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "Mirror of the Void",
+          "mirrorBacklash": "Mirror Backlash",
+          "mirrorShatter": "Shattered Reflection",
+          "reflect": "Void Mirror",
+          "reflected": "Reflected Spell",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "humbled": "Humbled",
+          "scorn": "Durgan's Scorn",
+          "softEnrage": "Rift Fury",
+          "heart": "Frozen Heart",
+          "heartShatter": "Heart Shatter",
+          "heartPass": "Pass the Heart",
+          "rimeBreath": "Rime Breath",
+          "rimeNova": "Rime Nova",
+          "echo": "Frozen Echo",
+          "ambush": "Ceiling Ambush",
+          "ambushSplash": "Venom Splash",
+          "threads": "Silken Snare",
+          "pounce": "Silk Pounce",
+          "skeleton": "Skeletal Curse",
+          "boneClaw": "Claw",
+          "boneWall": "Bone Wall",
+          "boneBurst": "Burst",
+          "divide": "Grave Divide",
+          "divideSkeleton": "Restless Bones",
+          "heat": "Forge Heat",
+          "discharge": "Heat Discharge",
+          "overheat": "Overheated",
+          "eruption": "Forge Eruption",
+          "emberRain": "Cinder Hail",
+          "forgeBlast": "Forge Blast",
+          "charge": "Riftsunder Charge",
+          "dazed": "Dazed",
+          "skyStrike": "Skyfall",
+          "corruptionPool": "Corrupted Pool",
+          "tentacle": "Abyssal Lash",
+          "heartHurl": "Hurled Heart"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneMirror": "Which of us is real?",
+          "arcaneReflect": "Your magic is mine.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!",
+          "frostHeart": "Carry my heart, if you can bear the cold.",
+          "venomAmbush": "Look up, little flies.",
+          "venomThreads": "Mind the silk.",
+          "necroSkeleton": "Shed that tiresome flesh.",
+          "necroDivide": "Half of you belong to me already.",
+          "emberEruption": "The forge floor breaks!",
+          "bruteCharge": "Nowhere to run!",
+          "bruteDazed": "Graah! My head!",
+          "bruteSolo": "Only one of you? No one to pit you against. Shame.",
+          "emberRain": "Into the shelter, or burn!",
+          "bruteScorn": "Cowards! You waste my time."
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!",
+          "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
+          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
+          "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
+          "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
+          "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+          "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
         }
       }
     },
@@ -26137,6 +26265,9 @@ export const pl_PL: EnTranslations = {
       "rift_bonewalker": {
         "name": "Powstały Kościsty Wędrowiec"
       },
+      "rift_grave_shade": {
+        "name": "Grave Shade"
+      },
       "rift_frost_revenant": {
         "name": "Zjawa Skuta Mrozem"
       },
@@ -31158,6 +31289,17 @@ export const pl_PL: EnTranslations = {
     "noticeboardName": "Tablica ogłoszeń",
     "farmPatchName": "Grządki ogrodowe",
     "realmBuilderMonumentName": "Pomnik Budowniczego Królestw",
-    "musterRackName": "Stojak na broń dla rekrutów"
+    "musterRackName": "Stojak na broń dla rekrutów",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw",
+      "hoard_abyssal_tentacle": "Depthmaw Tentacle"
+    }
   }
 };

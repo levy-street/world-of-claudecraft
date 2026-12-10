@@ -326,6 +326,60 @@ export const hudChromeStrings = {
     promptLanternOut: 'The lantern is out, {seconds}s: hit it with your own weapon',
     promptCloserEffigy: 'Get within reach of the Straw Foreman, {yards} yards out',
   },
+  // The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button a fight hands a
+  // player for one job. The action NAMES ride the encounter's own catalog (the Purify row
+  // is sim.rift.kit.name.purify), so only the chrome and the per-action rule live here.
+  // Every wordy value carries its five non-Latin fills in the same change (M16).
+  extraAction: {
+    // The button's group name, and the cast bar's fallback when an extra action channel
+    // cannot tell which action it is (only reachable once a second action exists).
+    label: 'Extra Action',
+    // Per-action hover card, keyed by EXTRA_ACTIONS id. Written from the live rule:
+    // extra_action_run.ts (the channel, its refusals) and rift_boss_kit/tide.ts (what a
+    // purify removes and what the rupture does). {seconds} is the def's channelSec.
+    tooltip: {
+      rift_purify:
+        'Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.',
+      // rift_boss_kit/frost.ts passHeart / throwHeartAlone: an ally, else an echo, else him.
+      rift_heart_pass:
+        'Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.',
+      // rift_boss_kit/necro.ts boneClaw / boneWall / boneBurst.
+      rift_bone_claw:
+        "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+      rift_bone_wall:
+        "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+      rift_bone_burst:
+        'Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.',
+      // rift_boss_kit/ember.ts dischargeHeat; the meter is the Forge Heat aura.
+      rift_heat_discharge:
+        'Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second.',
+    },
+  },
+  // Ossenth's skeleton form (src/ui/hud/vehicle/bone_form_action_bar_controller.ts): the
+  // bar that replaces the action bars while the player is a skeleton.
+  boneForm: {
+    title: 'Skeleton Form',
+    remaining: 'Flesh returns in {seconds} sec',
+  },
+  // Durgan Riftsunder's forced duel (src/ui/hud/rift/rift_duel_view.ts): the frame both
+  // duelists (and, compact, the rest of the room) read while the bout runs. Its title is
+  // the challenge's own name (sim.rift.kit.name.duel).
+  riftDuel: {
+    countdown: 'Fight in {seconds}',
+    // The call that opens the fight, shown for a moment after the countdown.
+    fight: 'Fight!',
+    timer: '{seconds} sec',
+    winner: '{name} wins!',
+    winnerYou: 'You win!',
+    draw: 'A draw!',
+    // Either duelist did not fight (rules.ts duelFought): the view's 'collusion' verdict.
+    thrown: 'Thrown duel! Both Humbled',
+    // Under the bars for the two duelists only, while the bout is undecided.
+    // {seconds} is the fight clock, {heal} the share of health both get back.
+    hint: "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
+    // Each stamina bar's accessible name (the bar is a meter; the numbers are not drawn).
+    staminaAria: '{name}: {value} of {max} stamina',
+  },
   vehicle: {
     title: 'North Watch Cannon',
     objective: 'Defend the north watch',
@@ -2494,6 +2548,12 @@ export const hudChromeStrings = {
     // Discord is a brand name; it stays identical across locales.
     discord: 'Discord',
     bgFlag: 'Battleground Flag Action',
+    // The encounter-granted Extra Action Button (src/ui/hud/extra_action/). Wordy
+    // (M16): the five non-Latin fills land in the same change.
+    extraAction: 'Extra Action Button',
+    // The second and third buttons of an encounter-granted bar (a skeleton form).
+    extraAction2: 'Extra Action Button 2',
+    extraAction3: 'Extra Action Button 3',
     // The friendly half of the `hud` catalog's existing `nameplates` row: that
     // key (V) hides every mob nameplate, this one (Ctrl+V) hides only the
     // friendly ones and leaves the enemies you are fighting alone.
@@ -5846,6 +5906,33 @@ export const hudChromeStrings = {
       spentVoice:
         'You cannot sound another moon tile until another player sounds the next correct note. Stepping onto a tile while this lasts does not reset the answer or hurt you. Cannot be dispelled. Removed when you are the only living player in your instance or the Score ends.',
     },
+    // The ranked-rift boss kit auras (src/ui/rift_kit_aura_effect.ts). Every number is the
+    // kit tuning the sim reads (content/rift/rift_boss_kit_tuning.ts RIFT_KIT_TUNING).
+    riftKit: {
+      corruption:
+        'When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.',
+      tether:
+        'Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.',
+      champion: 'You won the challenge: your damage against the rift boss is increased by {pct}%.',
+      humbled:
+        'The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.',
+      scorn:
+        'A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.',
+      riftFury:
+        'The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.',
+      riftFuryMax:
+        'The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.',
+      frozenHeart:
+        'A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.',
+      skeleton:
+        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).',
+      skeletonDivide:
+        'Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.',
+      boneWall: 'A wall of bone absorbs the damage you take.',
+      silkSnare:
+        'Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.',
+      heat: 'Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second.',
+    },
     // The Sunken Bastion's boss marks (src/ui/bastion_aura_effect.ts).
     // Wordy (M16): non-Latin fills in the overlays.
     bastion: {
@@ -6602,6 +6689,8 @@ export const hudChromeStrings = {
       // The Balgath quest tool's bar, named for the item so a player who has never
       // taken the quest can still tell what the placeholder in the editor belongs to.
       shardpikeBar: 'Shardpike Bar',
+      // The encounter-granted Extra Action Button (src/ui/hud/extra_action/).
+      extraAction: 'Extra Action Button',
       xpBar: 'XP Bar',
       chat: 'Chat',
       actionBarGroup: 'Action Bars',

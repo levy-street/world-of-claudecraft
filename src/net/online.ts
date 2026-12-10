@@ -2377,6 +2377,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
         this.applyRiftDeathZoneSpawnEvent(ev as SimEvent);
         this.applyRiftDeathZoneClearEvent(ev as SimEvent);
         this.hoardBossCueMirror?.apply(ev as SimEvent);
+        this.riftBossKitMirror?.apply(ev as SimEvent);
         this.applyMasterworkEvent(ev as SimEvent);
         this.applyDisenchantResultEvent(ev as SimEvent);
         this.applyEnchantResultEvent(ev as SimEvent);
@@ -4932,6 +4933,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     // riftState active, so this arm never sees them.
     if (!ev?.active) this.activeBossDeathZones = [];
     if (!ev) this.hoardBossCueMirror?.clear();
+    if (!ev?.active) this.riftBossKitMirror?.clear();
   }
 
   // Mirror a spawned lethal boss death zone so riftBossDeathZones() returns

@@ -782,6 +782,11 @@ export const guideStrings = {
     // Wordy (M16): the five non-Latin fills land in this same change.
     framesGovernedShardpike:
       'Edit Frames also loosens the Shardpike bar, the short row of quest-tool verbs that appears beside your action bars only while you are carrying the Shardpike itself; it wears its name chip while it is loose, so you can place it before the fight rather than during it.',
+    // The encounter EXTRA ACTION button (src/ui/hud/extra_action/) joined
+    // HUD_FRAME_SPECS with the ranked-rift boss kits. Own key for the same reason as
+    // the Shardpike bar. Wordy (M16): the five non-Latin fills land in this change.
+    framesGovernedExtraAction:
+      'Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.',
     // The mouseover tooltip's movable seat (interface_unlock_core.ts
     // 'unitTooltip', unit_tooltip_seat.ts) joined HUD_FRAME_SPECS with the
     // player card's title, guild, and spec lines (player_tooltip_view.ts).

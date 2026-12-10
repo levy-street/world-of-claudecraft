@@ -991,6 +991,32 @@ export const zh_CN: EnTranslations = {
       "promptLanternOut": "灯笼灭了，还有 {seconds} 秒：用你自己的武器打它",
       "promptCloserEffigy": "靠近稻草工头，还差 {yards} 码"
     },
+    "extraAction": {
+      "label": "额外动作",
+      "tooltip": {
+        "rift_purify": "随时引导{seconds}秒，清空你的深渊腐化条(至少需要{purifyMin})。洗出的腐化会在你脚下汇成一滩，持续{poolSec}秒，伤害并腐化站在其中的人，所以要选好位置。引导期间你无法攻击或施法，移动或被昏迷会打断引导。腐化条在整场战斗中会自行增长，站在腐化之池中增长更快；满了之后会保持满值，每{rupturePulse}秒在你体内破裂一次，直到你净化。",
+        "rift_heart_pass": "将冰封之心扔给{passRange}码内你选中的盟友；如果你的目标不是盟友，则扔给最近的盟友。附近没有盟友时，它会击碎最近的冰封回响(两者一起碎裂)；连回响也没有时，你会把它砸向首领：首领被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的伤害，心脏在{lodgeSec}秒后回到你手中。心脏到达你身上后的前{passLock}秒内无法扔出。每次传递都会让它永久变得更冷，握得太久的心脏会在所有人身上碎裂。",
+        "rift_bone_claw": "撕裂{clawRange}码内的一个复生爪牙（你的目标，否则为最近的那个），造成其最大生命值{clawPct}%的伤害。若你以奥森斯为目标，或范围内没有爪牙，则改为撕裂他，造成其最大生命值{clawBossPct}%的伤害。冷却时间{cooldown}秒。骸骨的其他攻击不造成伤害。",
+        "rift_bone_wall": "为{wallRange}码内你选中的盟友（或伤势最重的盟友）筑起骨墙：在{wallSec}秒内吸收相当于该盟友最大生命值{wallPct}%的伤害。冷却时间{cooldown}秒。",
+        "rift_bone_burst": "在任何位置粉碎自己的骸骨，立刻恢复活人形态。若唤墓者在{burstRange}码内，爆裂还会造成其最大生命值{burstPct}%的伤害；距离更远时只会解除诅咒。",
+        "rift_heat_discharge": "将你所有的熔炉热能作为一次火焰爆发倾泻到监工身上：满热能时造成约{heatSec}秒你自身的伤害，热能越低伤害越少。至少需要{heatMin}点热能。热能在你战斗时上升，最多使你的伤害提高{heatPct}%；达到{heatMax}时，每秒灼烧你最大生命值的{burnPct}%。"
+      }
+    },
+    "boneForm": {
+      "title": "骷髅形态",
+      "remaining": "血肉将在{seconds}秒后恢复"
+    },
+    "riftDuel": {
+      "countdown": "{seconds}秒后开战",
+      "fight": "开战！",
+      "timer": "{seconds}秒",
+      "winner": "{name}获胜！",
+      "winnerYou": "你赢了！",
+      "draw": "平局！",
+      "thrown": "故意放水！双方受辱",
+      "hint": "在{seconds}秒内赢下决斗或对对手造成更多伤害，并持续使用技能：只要你们有一方站着不动，双方都会受辱，杜尔根也会变强。胜者获得勇士之怒。结束时双方都恢复{heal}%的生命值。",
+      "staminaAria": "{name}：耐力{value}/{max}"
+    },
     "vehicle": {
       "title": "北望哨火炮",
       "objective": "守卫北望哨",
@@ -2519,6 +2545,9 @@ export const zh_CN: EnTranslations = {
       "targetPrev": "反向切换目标",
       "discord": "Discord",
       "bgFlag": "战场夺旗动作",
+      "extraAction": "额外动作按钮",
+      "extraAction2": "额外动作按钮2",
+      "extraAction3": "额外动作按钮3",
       "friendlyNameplates": "切换友方姓名板",
       "sheathe": "收起/拔出武器",
       "hideInterface": "隐藏界面",
@@ -4700,6 +4729,21 @@ export const zh_CN: EnTranslations = {
         "brokenVoice": "她的嗓音已破碎：在此效果结束前，她受到的伤害提高{pct}%。",
         "spentVoice": "另一名玩家奏响下一个正确音符前，你无法奏响月亮地砖。在此期间踩上地砖不会重置应答，也不会对你造成伤害。无法驱散。当你成为同一副本内唯一存活的玩家或乐谱结束时移除。"
       },
+      "riftKit": {
+        "corruption": "腐化条满时会在你体内破裂并保持满值，每{pulse}秒撕扯你一次，直到你被净化。按下额外动作按钮上的净化，并原地不动{channel}秒即可将其洗去。",
+        "tether": "闪电将你与另一个目标相连：你的移动速度降低{pct}%。拉开至少{yards}码的距离即可扯断连接，否则连接结束时会过载，同时打击你们两人。",
+        "champion": "你赢得了挑战：你对裂隙首领造成的伤害提高{pct}%。",
+        "humbled": "这场挑战被放水了：杜尔根对你造成的伤害提高{pct}%，持续{seconds}秒。",
+        "scorn": "故意放水的决斗激起了他的轻蔑：杜尔根造成的所有伤害提高{pct}%，直到战斗结束。每次放水的决斗再提高{per}%，最多{max}%。",
+        "riftFury": "裂隙在滋养它的主人：其造成的所有伤害提高{pct}%。每{every}秒再提高{per}%。",
+        "riftFuryMax": "裂隙在滋养它的主人：其造成的所有伤害提高{pct}%，已达到最大强度。",
+        "frozenHeart": "冰封之心每秒冻伤你。用额外动作按钮将它传给{range}码内的盟友（心脏到达后的前{lock}秒内不可传递）。握住超过{hold}秒，它会在所有人身上碎裂。",
+        "skeleton": "你化为骸骨{seconds}秒：法术和攻击全部失效，只能使用骸骨动作条。撕裂复活的爪牙、为盟友筑起骨墙，或随时随地用爆裂立刻结束此形态（若唤墓者在范围内也会命中他）。",
+        "skeletonDivide": "你所在的半边房间在{seconds}秒内化为骸骨：只有你们能伤害墓穴之影，而你们无法伤害唤墓者。在两边交换之前用利爪撕裂墓穴之影，否则每个残存的影子都会治疗他。",
+        "boneWall": "骨墙吸收你受到的伤害。",
+        "silkSnare": "蛛丝缠住了你：移动速度降低{pct}%，持续{seconds}秒。吉拉会扑向触碰她丝线的人，跨过时要小心。",
+        "heat": "熔炉热能 {heat}/{max}：你造成的伤害提高{pct}%。用额外动作按钮将其释放。热能达到{max}时，每秒灼烧你最大生命值的{burn}%。"
+      },
       "bastion": {
         "brineColumn": "你被困在海水之柱中：每{tick}秒受到{min}到{max}点自然伤害，最多持续{seconds}秒。打断或击晕潮缚侍僧即可挣脱。",
         "halberdWall": "另一名溺亡守望者在{radius}码内时，受到的伤害降低{pct}%。把它们分开。",
@@ -5158,6 +5202,7 @@ export const zh_CN: EnTranslations = {
         "minimap": "小地图",
         "stanceBar": "姿态栏",
         "shardpikeBar": "碎晶长矛栏",
+        "extraAction": "额外动作按钮",
         "xpBar": "经验条",
         "chat": "聊天",
         "actionBarGroup": "动作条组",
@@ -9666,6 +9711,7 @@ export const zh_CN: EnTranslations = {
       "frameGroups": "{trackers}可合并任务、功绩、裂隙、地下探索、采集目标和圣物匣追踪。{auras}可合并目标持续伤害和六种光环追踪。在框体设置中分别开启合并，关闭则可单独移动。{tot}有资源条。{focus}的三个目标可以独立移动：Shift+F1至F3设置，Ctrl+F1至F3选中。伤害和威胁统计即使在框体锁定时，也可拖动按钮以外的区域移动，拖动边缘调整大小。解锁后，独立的框体显示菜单按组控制显示。右键框体可重置大小或打开相关设置。界面中的框体页也包含通用设置和可折叠的队伍设置。关闭“将目标的目标锁定到目标”可独立移动它，重新开启仍保留独立位置。设置焦点后，设置按钮和说明会隐藏。右键选择“清除焦点”可恢复默认状态。鼠标悬停施法同样适用于焦点框体。",
       "framesGovernedTalkingHead": "“编辑框体”也会解锁对话面板：当某个 NPC 不在你的视野内时，它承载该 NPC 说出的台词；处于解锁状态时它会显示自己的名称标签。",
       "framesGovernedShardpike": "“编辑框体”也会解锁碎晶长矛栏：这一小排任务道具动作只在你携带碎晶长矛时才会出现在动作条旁；处于解锁状态时它会显示自己的名称标签，因此你可以在战斗开始前就把它摆好，而不必临阵调整。",
+      "framesGovernedExtraAction": "“编辑框体”也会解锁额外动作按钮：这是首领战为某项特定任务（例如洗去致命的诅咒）交给你的那个大按钮；它只在战斗赋予它时出现在施法条上方，处于解锁状态时会显示自己的名称标签，因此你可以在开怪前就把它放在顺手的位置。",
       "framesGovernedUnitTooltip": "“编辑框体”也会解锁提示框框体，也就是鼠标所停留对象的信息卡出现的位置：生物的等级与种类，或其他玩家的头衔、公会、等级与职业，以及专精和对应定位。把它拖到任意位置，信息卡就会从那里朝远离屏幕最近边缘的方向展开。在“框体设置”的“显示或隐藏框体”中取消勾选“提示框”，即可完全隐藏这张信息卡。",
       "framesGovernedPriest": "编辑框架还可移动暗影牧师显示幽暗什一和献纳灵魂炸弹的徽章。",
       "framesGovernedResourceAndHill": "在“头像框”标签页中开启“分离资源条”后，“编辑框体”也会解锁你的资源条，让你的法力、能量或怒气可以单独放在任意位置；同一标签页中的“资源条宽度”和“资源条高度”可调整它的大小。“编辑框体”也会解锁山丘之王条，同一标签页中的“山丘之王背景不透明度”可淡化它的面板，而文字保持清晰。",
@@ -14616,6 +14662,88 @@ export const zh_CN: EnTranslations = {
           "warren": "巢穴",
           "sanctum": "圣所",
           "rift": "裂隙"
+        }
+      },
+      "kit": {
+        "name": {
+          "mirror": "虚空之镜",
+          "mirrorBacklash": "镜像反噬",
+          "mirrorShatter": "破碎倒影",
+          "reflect": "虚空镜面",
+          "reflected": "被反射的法术",
+          "voidShards": "虚空碎片",
+          "tether": "闪电系链",
+          "tetherOverload": "系链过载",
+          "undertowWave": "碎浪",
+          "corruption": "深渊腐化",
+          "corruptionDetonate": "深渊破裂",
+          "purify": "净化",
+          "duel": "碎隙者的挑战",
+          "champion": "勇士之怒",
+          "humbled": "受辱",
+          "scorn": "杜尔根的轻蔑",
+          "softEnrage": "裂隙之怒",
+          "heart": "冰封之心",
+          "heartShatter": "心脏碎裂",
+          "heartPass": "传递心脏",
+          "rimeBreath": "霜凇吐息",
+          "rimeNova": "霜凇新星",
+          "echo": "冰封回响",
+          "ambush": "天顶伏击",
+          "ambushSplash": "毒液飞溅",
+          "threads": "丝之陷阱",
+          "pounce": "丝线扑击",
+          "skeleton": "骸骨诅咒",
+          "boneClaw": "利爪",
+          "boneWall": "骨墙",
+          "boneBurst": "爆裂",
+          "divide": "墓穴分隔",
+          "divideSkeleton": "不安之骨",
+          "heat": "熔炉热能",
+          "discharge": "热能释放",
+          "overheat": "过热",
+          "eruption": "熔炉喷发",
+          "emberRain": "余烬之雹",
+          "forgeBlast": "熔炉爆裂",
+          "charge": "裂隙冲锋",
+          "dazed": "眩晕",
+          "skyStrike": "天降雷击",
+          "corruptionPool": "腐化之池",
+          "tentacle": "深渊鞭笞",
+          "heartHurl": "掷出之心"
+        },
+        "yell": {
+          "tideUndertow": "深渊要把你拉回故乡！",
+          "tideCorruption": "深渊在你体内溃烂。",
+          "stormTether": "被风暴束缚吧！",
+          "arcaneMirror": "我们之中，谁才是真的？",
+          "arcaneReflect": "你的魔法归我了。",
+          "bruteDuel": "你们两个！打一场给我取乐！",
+          "bruteChampion": "哈！真正的勇士。那就来吧！",
+          "frostHeart": "背负我的心脏吧，如果你能承受这份寒冷。",
+          "venomAmbush": "抬头看看，小飞虫们。",
+          "venomThreads": "小心丝线。",
+          "necroSkeleton": "褪去那层烦人的血肉吧。",
+          "necroDivide": "你们有一半已经属于我了。",
+          "emberEruption": "熔炉的地面裂开了！",
+          "bruteCharge": "无处可逃！",
+          "bruteDazed": "呃啊！我的头！",
+          "bruteSolo": "只有你一个？连个对手都凑不出来。可惜。",
+          "emberRain": "躲进庇护所，否则就烧成灰吧！",
+          "bruteScorn": "懦夫！你们在浪费我的时间。"
+        },
+        "log": {
+          "corruptionMarked": "深渊腐化渗入了你的身体。在它破裂之前净化它！",
+          "reflectWarning": "托拉里斯升起了虚空镜面。停止施法！",
+          "duelDraw": "挑战以平局告终。",
+          "duelWon": "你赢得了挑战！勇士之怒在你体内燃烧。",
+          "softEnrage": "裂隙在滋养它的主人。裂隙之怒正在增长！",
+          "heartCarried": "冰封之心在你胸中跳动。在它碎裂之前传出去！",
+          "skeletonCursed": "你的血肉剥落了。使用你的骨之动作条：用利爪撕裂爪牙，为盟友筑起骨墙，或对他爆裂。",
+          "shadesMend": "墓穴之影沉入奥森斯体内，修补了他的骨骼。",
+          "corruptionRupture": "深渊在你体内破裂！立刻净化，否则它会不断撕扯你。",
+          "duelSolo": "碎隙者的挑战需要房间里有两名玩家。独自一人时，你免于决斗。",
+          "duelThrown": "故意放水的决斗！你们双方都受辱，杜尔根愈发轻蔑。"
         }
       }
     },
@@ -26137,6 +26265,9 @@ export const zh_CN: EnTranslations = {
       "rift_bonewalker": {
         "name": "复生骨行者"
       },
+      "rift_grave_shade": {
+        "name": "墓穴之影"
+      },
       "rift_frost_revenant": {
         "name": "霜缚亡魂"
       },
@@ -31158,6 +31289,17 @@ export const zh_CN: EnTranslations = {
     "noticeboardName": "告示板",
     "farmPatchName": "菜畦",
     "realmBuilderMonumentName": "王国建造者纪念碑",
-    "musterRackName": "征召兵器架"
+    "musterRackName": "征召兵器架",
+    "riftBossAliases": {
+      "rift_boss_frost": "凯尔维尔，霜缚者",
+      "rift_boss_ember": "马夫罗克，余烬监工",
+      "rift_boss_venom": "兹希拉，丝母",
+      "rift_boss_necro": "奥森斯，唤墓者",
+      "rift_boss_brute": "杜尔根·碎隙者",
+      "rift_boss_arcane": "托拉里斯，虚空先知",
+      "rift_boss_storm": "伊克萨沃，唤暴者",
+      "rift_boss_tide": "克雷伦，深渊巨口",
+      "hoard_abyssal_tentacle": "深渊巨口触手"
+    }
   }
 };

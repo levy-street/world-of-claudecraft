@@ -76,6 +76,7 @@ import { referralArmourXpActive } from '../referral_armour';
 import { emitReferralBossEvidence } from '../referral_evidence';
 import { resolveRespawnSeconds } from '../respawn_policy';
 import { aurasSurvivingDeath } from '../resurrection';
+import { riftKitHitHook } from '../rift/rift_boss_kit/hit_hook';
 import { computeCharacterModifiers } from '../set_bonus_mods';
 import type { PlayerMeta } from '../sim';
 import type { DamageResolution, SimContext } from '../sim_context';
@@ -260,6 +261,11 @@ export function dealDamage(
   if (target.damageImmune) return 0;
   // A Tideglass Reflection never takes damage from the player it mirrors.
   if (reflectionIgnoresHit(source, target)) return 0;
+  // Ranked-rift boss kits (rift/rift_boss_kit/hit_hook.ts): a Tholaris copy, the
+  // Void Mirror, Durgan's duel stamina, and the Rift/Champion's Fury scales.
+  const kitAmount = riftKitHitHook(ctx, source, target, amount, school, direct, ability);
+  if (kitAmount === null) return 0;
+  amount = kitAmount;
   // A Nythraxis Bone Spike is a ward (nythraxis_bone_spike.ts): any player or
   // pet hit lands exactly one point, whatever it would have dealt, and the
   // spike's pool is its hit count. Resolved like an exact copy so no source

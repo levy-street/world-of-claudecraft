@@ -772,6 +772,13 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     why: "the world-boss trial's whole input surface: the three pike verbs, the balance beam, and the loud centre-screen instruction. Ungated and per-frame on purpose, because the beam moves every sim tick and the thrust window drains in real time; BOTH halves build once on the first visible paint and then only re-state, and the prompt additionally holds a signature latch so its text and classes are written only when the line actually changes rather than sixty times a second for a once-a-second countdown'",
   },
   {
+    call: 'this.riftKit.paint',
+    band: 'frame',
+    gate: '',
+    surface: 'chrome',
+    why: "the ranked-rift boss kit's two player surfaces (hud/rift/rift_kit_chrome.ts): the EXTRA ACTION button and Durgan Riftsunder's duel frame. Per-frame and ungated because the granting aura's countdown drains in real time, the channel fill moves every sim tick and both duel stamina bars move with every hit; outside an encounter it is two elided display writes, each half builds once on its first visible frame, and every write is facet-routed",
+  },
+  {
     call: 'this.renderStanceBar',
     band: 'frame',
     gate: '',
@@ -1974,7 +1981,7 @@ describe('Hud.update() drives exactly the registered set, on the registered band
       // chrome 99 -> 100: the dungeon objectives tracker's medium-band paint
       // (hud/dungeon/dungeon_tracker_painter.ts), facet-routed like the deed strip.
       // window 53 -> 54: Lantern Hall's guild window (hud/guild_hall/guild_hall_window.ts).
-    ).toEqual({ window: 55, chrome: 101, none: 21 });
+    ).toEqual({ window: 55, chrome: 102, none: 21 });
     const windows = HUD_UPDATE_DRIVES.filter((r) => r.surface === 'window');
     expect(windows.map((r) => r.call)).toContain('this.spellbookWindow.tickOpen');
     expect(windows.map((r) => r.call)).toContain('this.refreshOpenTownFocusIfChanged');

@@ -94,12 +94,12 @@ describe('isOpenAirFogState', () => {
     expect(hemi.color.getHex()).toBe(0x8a8298);
     expect(hemi.groundColor.getHex()).toBe(0x2a2420);
 
-    applyRiftLightRig(true, targets);
+    applyRiftLightRig({ authored: true, bossRoom: null }, targets);
     expect(sun.color.getHex()).toBe(0xffc49a);
     expect(hemi.color.getHex()).toBe(0xa86448);
     expect(hemi.groundColor.getHex()).toBe(0x381c14);
 
-    applyRiftLightRig(false, targets);
+    applyRiftLightRig({ authored: false, bossRoom: null }, targets);
     expect(sun.color.getHex()).toBe(0xe8dec8);
     expect(hemi.color.getHex()).toBe(0x8a8298);
     expect(hemi.groundColor.getHex()).toBe(0x2a2420);

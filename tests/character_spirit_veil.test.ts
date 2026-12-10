@@ -778,7 +778,16 @@ describe('veil states never reach a lit transparent twin; only gated Gloam does'
   type Toggle = { name: string; on(v: CharacterVisual): void };
   const TOGGLES: Toggle[] = [
     ...(
-      ['spirit', 'wolf', 'march', 'stealth-rogue', 'stealth-other', 'moonkin', 'soul-rend'] as const
+      [
+        'spirit',
+        'wolf',
+        'march',
+        'stealth-rogue',
+        'stealth-other',
+        'moonkin',
+        'soul-rend',
+        'void-echo',
+      ] as const
     ).map((palette) => ({
       name: `ghost:${palette}`,
       on: (v: CharacterVisual) => v.setGhost(true, palette),

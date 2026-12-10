@@ -83,6 +83,14 @@
     gap: 4px;
     padding: 8px;
   }
+  /* Ossenth's skeleton form: lifted clear of the player frame like the cloak bar. */
+  body.mobile-touch .vehicle-bar.bone-form-bar {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+    grid-template-columns: 1fr;
+    width: min(300px, calc(100% - 24px));
+    gap: 4px;
+    padding: 8px;
+  }
   body.mobile-touch .shadow-action-bar .vehicle-integrity {
     min-height: 20px;
     height: 20px;
@@ -2539,6 +2547,40 @@
   body.mobile-touch.xhb-mode #castbar {
     transform: translateX(-50%)
       translateY(calc(-1 * var(--xhb-lift, var(--mobile-xhb-lift-fallback))));
+  }
+  /* The EXTRA ACTION button (src/ui/hud/extra_action/) on touch: centred in the free band
+     just above the cast bar, measured off the same button-row line, so it never lands on
+     the joystick (left), the action ring (right) or the player frame (below the line).
+     Fixed like the cast bar, a thumb-sized target, and lifted with it in xhb mode. */
+  body.mobile-touch #extra-action {
+    position: fixed;
+    /* Desktop seats it above the chat; on touch the joystick owns that corner, so it
+       keeps the centre band above the cast bar. */
+    left: 50%;
+    bottom: calc(var(--mobile-button-row-lift) + 20px);
+    transform: translateX(-50%) scale(var(--mobile-chrome-scale, 1));
+    transform-origin: bottom center;
+    gap: 3px;
+  }
+  body.mobile-touch.xhb-mode #extra-action {
+    transform: translateX(-50%)
+      translateY(calc(-1 * var(--xhb-lift, var(--mobile-xhb-lift-fallback))))
+      scale(var(--mobile-chrome-scale, 1));
+  }
+  body.mobile-touch .xa-btn {
+    width: 58px;
+    height: 58px;
+  }
+  body.mobile-touch .xa-key {
+    display: none;
+  }
+  body.mobile-touch .xa-name {
+    font-size: 12px;
+  }
+  /* The duel frame on touch: narrower, and below the top-left trio's band. */
+  body.mobile-touch #rift-duel-frame {
+    top: calc(env(safe-area-inset-top, 0px) + 56px);
+    max-width: min(360px, 70vw);
   }
   /* The swing timer had no mobile seat at all (unlike #castbar above): it fell
      back to the desktop `bottom: 234px` fixed value, which on a short mobile

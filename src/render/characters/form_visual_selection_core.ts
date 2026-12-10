@@ -3,6 +3,7 @@ import {
   THATCHBOUND_CROW_AURA_ID,
   THATCHBOUND_STRAWLING_AURA_ID,
 } from '../../sim/content/gourdlight_eve_scarecrow';
+import { RIFT_KIT_AURA } from '../../sim/content/rift/rift_boss_kit_tuning';
 import { WILDHEART_TOADED } from '../../sim/mob/trash_kit/wildheart_cast_ids';
 
 export const CHARACTER_FORM_FLAG = {
@@ -82,6 +83,7 @@ export type CharacterFormAssetKey =
   | 'form_foreman'
   | 'form_trick_bat'
   | 'form_trick_skeleton'
+  | 'form_rift_skeleton'
   | 'form_costume_ghost'
   | 'form_costume_goblin'
   | 'form_puppet_strawling'
@@ -114,6 +116,20 @@ function puppetFormAsset(aura: AuraIdentity): CharacterFormAssetKey | null {
   return PUPPET_FORM_ASSETS[aura.id] ?? null;
 }
 
+/** Ossenth's skeletons (ranked rift necro kit, sim/rift/rift_boss_kit/necro.ts):
+ *  the Skeletal Curse and a Grave Divide skeleton wear the shipped skeleton
+ *  rig on the polymorph slot, at a player's size in bone (rift_kit_form_looks.ts). The aura is kind 'internal_cd' (the kit owns the
+ *  rules: the spellbook lock rides extra_action.ts), so the id alone picks it. */
+const RIFT_KIT_FORM_ASSETS: Readonly<Record<string, CharacterFormAssetKey>> = {
+  [RIFT_KIT_AURA.skeleton]: 'form_rift_skeleton',
+  [RIFT_KIT_AURA.skeletonDivide]: 'form_rift_skeleton',
+};
+
+function riftKitFormAsset(aura: AuraIdentity): CharacterFormAssetKey | null {
+  if (aura.kind !== 'internal_cd' || aura.id === undefined) return null;
+  return RIFT_KIT_FORM_ASSETS[aura.id] ?? null;
+}
+
 function trickFormAsset(aura: AuraIdentity): CharacterFormAssetKey | null {
   if (aura.kind !== 'seasonal_cosmetic' || aura.id === undefined) return null;
   return TRICK_FORM_ASSETS[aura.id] ?? null;
@@ -139,6 +155,11 @@ export function characterFormAssetKey(
       for (const aura of auras) {
         const puppet = puppetFormAsset(aura);
         if (puppet) return puppet;
+      }
+      // so does a rift kit skeleton (the player's whole bar is the skeleton's)
+      for (const aura of auras) {
+        const bones = riftKitFormAsset(aura);
+        if (bones) return bones;
       }
       for (const aura of auras) {
         const trick = trickFormAsset(aura);
@@ -168,6 +189,8 @@ export function characterFormMaskForAura(aura: AuraIdentity): number {
   if (trickFormAsset(aura)) return CHARACTER_FORM_FLAG.sheep;
   // Thatchbound's puppet bodies ride the same slot (a real control, like a polymorph).
   if (puppetFormAsset(aura)) return CHARACTER_FORM_FLAG.sheep;
+  // Ossenth's skeletons ride it too (ranked rift necro kit).
+  if (riftKitFormAsset(aura)) return CHARACTER_FORM_FLAG.sheep;
   if (aura.kind === 'form_bear') return CHARACTER_FORM_FLAG.bear;
   if (aura.kind === 'form_cat' || aura.id === 'ghost_wolf') {
     return CHARACTER_FORM_FLAG.cat;

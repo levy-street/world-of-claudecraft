@@ -29,6 +29,11 @@ export interface InteriorEncounterPrewarmSpec {
    *  (characters/form_rig_sync.ts). Linked here at the basin's attach, so the
    *  first hex does not hold the player on the base body behind the gate. */
   wildheartToadForm?: boolean;
+  /** Ossenth's ranked-rift necro kit: the Skeletal Curse / Grave Divide
+   *  skeleton (the `form_trick_skeleton` rig on the polymorph slot, built on
+   *  the first curse) and his Grave Shades (a mob only that kit raises).
+   *  Linked when his boss floor is built, before the pull. */
+  riftNecroForms?: boolean;
 }
 
 /** The staged sets a spec can build: every flag. Each is claimed once per
@@ -44,6 +49,7 @@ const ENCOUNTER_PREWARM_SET_FLAGS: Record<EncounterPrewarmSet, true> = {
   nythraxisGraveVisuals: true,
   vaelShadeGhost: true,
   wildheartToadForm: true,
+  riftNecroForms: true,
 };
 
 export const ENCOUNTER_PREWARM_SETS = Object.keys(
@@ -111,7 +117,27 @@ export const INTERIOR_ENCOUNTER_PREWARM: Record<string, InteriorEncounterPrewarm
   },
 };
 
+/** Procedural rift boss floors have no authored interior: their rows are
+ *  keyed by the floor's boss template and reached as `rift:<templateId>`. */
+export const RIFT_ENCOUNTER_PREWARM: Record<string, InteriorEncounterPrewarmSpec> = {
+  rift_boss_necro: {
+    riftNecroForms: true,
+  },
+};
+
+const RIFT_PREFIX = 'rift:';
+
+/** The prewarm key for a rift floor whose boss is `bossTemplateId` (null
+ *  when that boss stages nothing). */
+export function riftEncounterPrewarmKey(bossTemplateId: string | null | undefined): string | null {
+  if (!bossTemplateId || !RIFT_ENCOUNTER_PREWARM[bossTemplateId]) return null;
+  return `${RIFT_PREFIX}${bossTemplateId}`;
+}
+
 export function encounterPrewarmForInterior(interior: string): InteriorEncounterPrewarmSpec | null {
+  if (interior.startsWith(RIFT_PREFIX)) {
+    return RIFT_ENCOUNTER_PREWARM[interior.slice(RIFT_PREFIX.length)] ?? null;
+  }
   return INTERIOR_ENCOUNTER_PREWARM[interior] ?? null;
 }
 

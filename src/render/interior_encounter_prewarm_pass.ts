@@ -2,10 +2,12 @@
 // links programs on idle GPU slots; the built visuals are kept alive without
 // dispose because three drops a program when its last material is disposed.
 import * as THREE from 'three';
+import { RIFT_KIT_AURA } from '../sim/content/rift/rift_boss_kit_tuning';
 import { CLASSES, MOBS } from '../sim/data';
 import { FOG_SHADE_ID } from '../sim/encounters/sunken_bastion/ids';
 import { VARKHUL_BOSS_ID } from '../sim/ignivar_raid_ids';
 import { WILDHEART_TOADED } from '../sim/mob/trash_kit/wildheart_cast_ids';
+import { RIFT_GRAVE_SHADE_ID } from '../sim/rift/rift_boss_kit/necro';
 import type { Aura } from '../sim/types';
 import { GPU_WORK_PRIORITY } from './background_gpu_queue';
 import { type CharacterVisual, createCharacterVisual } from './characters';
@@ -21,6 +23,7 @@ import {
   encounterPrewarmForInterior,
   encounterPrewarmSpecForSets,
   type InteriorEncounterPrewarmSpec,
+  riftEncounterPrewarmKey,
   unclaimedEncounterPrewarmSets,
 } from './interior_encounter_prewarm';
 import type { InteriorEncounterPrewarmHost } from './interior_encounter_prewarm_host';
@@ -60,6 +63,13 @@ const TOAD_FORM_HOST_CLASS = 'warrior';
 export function setEncounterPrewarmInterior(host: object, interior: string | null): void {
   if (interior) activeInteriorByHost.set(host, interior);
   else activeInteriorByHost.delete(host);
+}
+
+/** A procedural rift floor was built: stage its boss's set, if it has one
+ *  (interior_encounter_prewarm.ts RIFT_ENCOUNTER_PREWARM). */
+export function startRiftEncounterPrewarm(bossTemplateId: string | undefined, host: object): void {
+  const key = riftEncounterPrewarmKey(bossTemplateId);
+  if (key) startInteriorEncounterPrewarm(key, host);
 }
 
 export function startInteriorEncounterPrewarm(interior: string, host: object): void {
@@ -191,13 +201,14 @@ async function runInteriorEncounterPrewarm(
     place(visual);
   };
 
-  // A hexed player's toad: the polymorph slot's own factory call
+  // A body on the polymorph slot: the slot's own factory call
   // (buildFormVisual asks createCharacterVisual for 'form_sheep'), on an entity
-  // wearing the Toad Hex, so characterFormAssetKey resolves the same tinted
-  // `form_toad` rig and program keys the live hex builds. Constrained devices
-  // skip it like Varkhul's rig: a creature body held for the session, and the
-  // live polymorph gate keeps the base body standing in there.
-  const buildToadForm = (): void => {
+  // wearing `aura`, so characterFormAssetKey resolves the same tinted rig and
+  // program keys the live aura builds (the Toad Hex's `form_toad`, Ossenth's
+  // skeleton). Constrained devices skip it like Varkhul's rig: a creature body
+  // held for the session, and the live polymorph gate keeps the base body
+  // standing in there.
+  const buildSlotForm = (aura: Aura): void => {
     if (GFX.constrainedMemory) return;
     const entity = host.prewarmEntity(
       'player',
@@ -205,19 +216,42 @@ async function runInteriorEncounterPrewarm(
       CLASSES[TOAD_FORM_HOST_CLASS]?.color ?? 0xffffff,
       1,
     );
-    entity.auras = [
-      {
-        id: WILDHEART_TOADED,
-        name: WILDHEART_TOADED,
-        kind: 'polymorph',
-        remaining: 1,
-        duration: 1,
-        value: 0,
-        sourceId: -1,
-        school: 'nature',
-      } satisfies Aura,
-    ];
+    entity.auras = [aura];
     const visual = createCharacterVisual(entity, 'form_sheep');
+    if (!visual) return;
+    keepAlive.push(visual);
+    place(visual);
+  };
+  const buildToadForm = (): void =>
+    buildSlotForm({
+      id: WILDHEART_TOADED,
+      name: WILDHEART_TOADED,
+      kind: 'polymorph',
+      remaining: 1,
+      duration: 1,
+      value: 0,
+      sourceId: -1,
+      school: 'nature',
+    } satisfies Aura);
+  // Ossenth's Skeletal Curse: the kit aura (kind internal_cd) that puts the
+  // shipped skeleton rig on the polymorph slot.
+  const buildSkeletonForm = (): void =>
+    buildSlotForm({
+      id: RIFT_KIT_AURA.skeleton,
+      name: RIFT_KIT_AURA.skeleton,
+      kind: 'internal_cd',
+      remaining: 1,
+      duration: 1,
+      value: 0,
+      sourceId: -1,
+      school: 'shadow',
+    } satisfies Aura);
+  // A Grave Shade: only Ossenth's Grave Divide raises one, mid-pull.
+  const buildRiftMob = (templateId: string): void => {
+    const template = MOBS[templateId];
+    if (!template) return;
+    const entity = host.prewarmEntity('mob', template.id, template.color, template.scale);
+    const visual = createCharacterVisual(entity);
     if (!visual) return;
     keepAlive.push(visual);
     place(visual);
@@ -244,6 +278,7 @@ async function runInteriorEncounterPrewarm(
       : []),
     ...(spec.vaelShadeGhost ? [buildVaelShadeGhost] : []),
     ...(spec.wildheartToadForm ? [buildToadForm] : []),
+    ...(spec.riftNecroForms ? [buildSkeletonForm, () => buildRiftMob(RIFT_GRAVE_SHADE_ID)] : []),
     ...(spec.varkhulVisuals
       ? [
           buildVarkhulRig,
