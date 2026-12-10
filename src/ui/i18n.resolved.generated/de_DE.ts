@@ -17646,7 +17646,8 @@ export const de_DE: EnTranslations = {
       },
       "execute": {
         "name": "Frühes Grab",
-        "description": "Versucht, einen verwundeten Gegner zu erledigen, und verursacht {damage} Schaden. Nur bei Gegnern unter 20% Gesundheit einsetzbar."
+        "description": "Versucht, einen verwundeten Gegner zu erledigen, und verursacht {damage} Schaden. Nur bei Gegnern unter 20% Gesundheit einsetzbar.",
+        "specNote_arms": "Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses."
       },
       "slam": {
         "name": "Roher Schwung",

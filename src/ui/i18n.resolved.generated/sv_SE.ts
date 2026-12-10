@@ -17646,7 +17646,8 @@ export const sv_SE: EnTranslations = {
       },
       "execute": {
         "name": "Tidig grav",
-        "description": "Försöker göra slut på en sårad fiende och vållar {damage} skada. Endast användbar på fiender under 20 % hälsa."
+        "description": "Försöker göra slut på en sårad fiende och vållar {damage} skada. Endast användbar på fiender under 20 % hälsa.",
+        "specNote_arms": "Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses."
       },
       "slam": {
         "name": "Brutalt sving",

@@ -6029,6 +6029,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.execute.name': '早すぎる墓',
   'entities.abilities.execute.description':
     '傷ついた敵をとどめようとして {damage} のダメージを与えます。体力が20%未満の敵にのみ使用できます。',
+  'entities.abilities.execute.specNote_arms':
+    '武器：代わりに武器ダメージにその値を加えたダメージを与える。対象のHPが20%未満なら、さらに最大30の怒りを消費し、1ポイントごとに15ダメージを追加する（外れても消費される）。',
   'entities.abilities.slam.name': '力任せの一振り',
   'entities.abilities.slam.description':
     '相手を叩きつけ、武器ダメージに {damage} を加えたダメージを与えます。',

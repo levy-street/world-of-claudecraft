@@ -17646,7 +17646,8 @@ export const vi_VN: EnTranslations = {
       },
       "execute": {
         "name": "Nấm Mồ Sớm",
-        "description": "Cố gắng kết liễu kẻ thù đang trọng thương, gây {damage} sát thương. Chỉ dùng được trên kẻ địch còn dưới 20% máu."
+        "description": "Cố gắng kết liễu kẻ thù đang trọng thương, gây {damage} sát thương. Chỉ dùng được trên kẻ địch còn dưới 20% máu.",
+        "specNote_arms": "Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses."
       },
       "slam": {
         "name": "Cú Vung Thô Bạo",

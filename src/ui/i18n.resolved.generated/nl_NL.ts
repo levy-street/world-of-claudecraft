@@ -17646,7 +17646,8 @@ export const nl_NL: EnTranslations = {
       },
       "execute": {
         "name": "Vroeg Graf",
-        "description": "Poging om een gewonde vijand af te maken voor {damage} schade. Alleen bruikbaar op vijanden met minder dan 20% levenskracht."
+        "description": "Poging om een gewonde vijand af te maken voor {damage} schade. Alleen bruikbaar op vijanden met minder dan 20% levenskracht.",
+        "specNote_arms": "Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses."
       },
       "slam": {
         "name": "Botte Zwaai",

@@ -6067,7 +6067,8 @@ export const hudChromeStrings = {
     maxHpPct: 'Increases maximum health by {pct}%',
     enrage:
       'Damage dealt increased by {damagePct}%, attack speed by {hastePct}%, and movement speed by {movePct}%',
-    suddenDeath: 'Your next Execute costs no Rage and ignores its health requirement',
+    suddenDeath:
+      'Your next Early Grave costs no rage and ignores its health requirement. Against a target above 20% health it spends no extra rage.',
     aoeEcho:
       '{charges} echoes remain: single-target abilities deal {pct}% damage to up to {targets} nearby enemies',
     sureCrit: '{charges} damaging ability casts are guaranteed critical strikes',

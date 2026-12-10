@@ -17646,7 +17646,8 @@ export const cs_CZ: EnTranslations = {
       },
       "execute": {
         "name": "Předčasný hrob",
-        "description": "Pokusí se dorazit zraněného nepřítele a způsobí {damage} poškození. Použitelné jen na nepřátele pod 20 % zdraví."
+        "description": "Pokusí se dorazit zraněného nepřítele a způsobí {damage} poškození. Použitelné jen na nepřátele pod 20 % zdraví.",
+        "specNote_arms": "Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses."
       },
       "slam": {
         "name": "Hrubý švih",

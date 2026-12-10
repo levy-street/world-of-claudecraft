@@ -7402,6 +7402,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.execute.name': '提早入土',
   'entities.abilities.execute.description':
     '嘗試終結受傷的敵人，造成 {damage} 點傷害。只能對生命值低於 20% 的敵人使用。',
+  'entities.abilities.execute.specNote_arms':
+    '武器：改為造成你的武器傷害加上該數值；若目標生命值低於 20%，還會額外消耗最多 30 點怒氣，每點增加 15 點傷害，即使未命中也會消耗。',
   'entities.abilities.slam.name': '蠻力揮擊',
   'entities.abilities.slam.description': '猛擊對手，造成武器傷害加 {damage}。',
   'entities.abilities.cleave.name': '收割弧斬',

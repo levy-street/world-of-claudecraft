@@ -89,6 +89,7 @@ import { onCastCompleted, onMeleeSwing } from './talent_procs';
 import { applyThornsReaction } from './thorns_charge';
 import { onTrinketAvoidance } from './trinkets';
 import { warriorMeleeDefense } from './warrior_hit_table';
+import { maybeProcSuddenDeath } from './warrior_sudden_death';
 
 // Fraction of the mainhand weapon's damage a hunter's Auto Shot deals. There is no
 // dedicated ranged-weapon slot, so the mainhand doubles as the "bow"; a full melee
@@ -98,8 +99,6 @@ import { warriorMeleeDefense } from './warrior_hit_table';
 // sidearm, fixed class damage) are exempt.
 const RANGED_WEAPON_COEFF = 0.6;
 const DUAL_WIELD_WHITE_MISS_PENALTY = 0.1;
-const SUDDEN_DEATH_CHANCE = 0.1;
-const SUDDEN_DEATH_DURATION = 10;
 const OFFHAND_AUTO_ATTACK_DMG_MULT = 0.5;
 
 // WEAPON DAMAGE CONTRACT: `weapon.min/max` is RAW per-swing damage at the weapon's
@@ -414,28 +413,6 @@ function maybeProcBattleTrance(
     duration: BATTLE_TRANCE_DURATION,
     value: 0,
     sourceId: player.id,
-    school: 'physical',
-  });
-}
-
-function maybeProcSuddenDeath(
-  ctx: SimContext,
-  p: Entity,
-  meta: PlayerMeta,
-  connected: boolean,
-): void {
-  if (!connected || meta.cls !== 'warrior') return;
-  if (ctx.playerMods(meta).spec !== 'arms') return;
-  if (!meta.known.some((known) => known.def.id === 'sudden_death' && known.def.passive)) return;
-  if (!ctx.rng.chance(SUDDEN_DEATH_CHANCE)) return;
-  ctx.applyAura(p, {
-    id: 'sudden_death',
-    name: 'Sudden Death',
-    kind: 'sudden_death',
-    remaining: SUDDEN_DEATH_DURATION,
-    duration: SUDDEN_DEATH_DURATION,
-    value: 0,
-    sourceId: p.id,
     school: 'physical',
   });
 }

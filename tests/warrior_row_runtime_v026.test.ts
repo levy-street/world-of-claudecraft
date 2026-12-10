@@ -85,8 +85,8 @@ describe('v0.26 winning Warrior authored row and mastery runtime', () => {
     };
 
     meta.equipment.mainhand = 'highwatch_greatsword';
-    expect(hit('physical')).toBe(110);
-    expect(hit('fire')).toBe(110);
+    expect(hit('physical')).toBe(125);
+    expect(hit('fire')).toBe(125);
 
     meta.equipment.mainhand = 'worn_sword';
     expect(hit('physical')).toBe(100);

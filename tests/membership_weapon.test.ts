@@ -129,8 +129,8 @@ describe('Staff of Changing', () => {
       return before - target.hp;
     };
     expect(meta.equipment.mainhand).toBe(MEMBERSHIP_WEAPON_ID);
-    expect(hit('physical')).toBe(110);
-    expect(hit('fire')).toBe(110);
+    expect(hit('physical')).toBe(125);
+    expect(hit('fire')).toBe(125);
     sim.addItem('worn_sword', 1);
     sim.equipItem('worn_sword');
     expect(hit('physical')).toBe(100);

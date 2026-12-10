@@ -17646,7 +17646,8 @@ export const zh_TW: EnTranslations = {
       },
       "execute": {
         "name": "提早入土",
-        "description": "嘗試終結受傷的敵人，造成 {damage} 點傷害。只能對生命值低於 20% 的敵人使用。"
+        "description": "嘗試終結受傷的敵人，造成 {damage} 點傷害。只能對生命值低於 20% 的敵人使用。",
+        "specNote_arms": "武器：改為造成你的武器傷害加上該數值；若目標生命值低於 20%，還會額外消耗最多 30 點怒氣，每點增加 15 點傷害，即使未命中也會消耗。"
       },
       "slam": {
         "name": "蠻力揮擊",

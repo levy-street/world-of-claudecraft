@@ -5985,6 +5985,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.execute.name': '이른 무덤',
   'entities.abilities.execute.description':
     '상처 입은 적을 끝내려 시도해 {damage}의 피해를 입힙니다. 생명력이 20% 미만인 적에게만 사용할 수 있습니다.',
+  'entities.abilities.execute.specNote_arms':
+    '무기: 대신 무기 피해에 해당 수치를 더한 피해를 입힙니다. 대상의 생명력이 20% 미만이면 분노를 최대 30 추가로 소모하여 1당 15의 피해를 더하며, 빗나가도 소모됩니다.',
   'entities.abilities.slam.name': '우악스러운 휘두르기',
   'entities.abilities.slam.description': '상대에게 무기 피해에 {damage}를 더한 피해를 입힙니다.',
   'entities.abilities.cleave.name': '수확의 호',

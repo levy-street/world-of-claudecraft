@@ -17646,7 +17646,8 @@ export const zh_CN: EnTranslations = {
       },
       "execute": {
         "name": "早赴黄泉",
-        "description": "尝试终结受伤的敌人，造成 {damage} 点伤害。只能对生命值低于 20% 的敌人使用。"
+        "description": "尝试终结受伤的敌人，造成 {damage} 点伤害。只能对生命值低于 20% 的敌人使用。",
+        "specNote_arms": "武器：改为造成你的武器伤害加上该数值；若目标生命值低于 20%，还会额外消耗最多 30 点怒气，每点增加 15 点伤害，即使未命中也会消耗。"
       },
       "slam": {
         "name": "蛮力挥击",

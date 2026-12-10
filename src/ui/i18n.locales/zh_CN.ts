@@ -7401,6 +7401,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.execute.name': '早赴黄泉',
   'entities.abilities.execute.description':
     '尝试终结受伤的敌人，造成 {damage} 点伤害。只能对生命值低于 20% 的敌人使用。',
+  'entities.abilities.execute.specNote_arms':
+    '武器：改为造成你的武器伤害加上该数值；若目标生命值低于 20%，还会额外消耗最多 30 点怒气，每点增加 15 点伤害，即使未命中也会消耗。',
   'entities.abilities.slam.name': '蛮力挥击',
   'entities.abilities.slam.description': '猛击对手，造成武器伤害加 {damage}。',
   'entities.abilities.cleave.name': '收割弧斩',

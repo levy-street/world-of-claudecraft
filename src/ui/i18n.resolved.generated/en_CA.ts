@@ -4837,7 +4837,7 @@ export const en_CA: EnTranslations = {
       "victoryRush": "Victor's Surge is ready",
       "maxHpPct": "Increases maximum health by {pct}%",
       "enrage": "Damage dealt increased by {damagePct}%, attack speed by {hastePct}%, and movement speed by {movePct}%",
-      "suddenDeath": "Your next Execute costs no Rage and ignores its health requirement",
+      "suddenDeath": "Your next Early Grave costs no rage and ignores its health requirement. Against a target above 20% health it spends no extra rage.",
       "aoeEcho": "{charges} echoes remain: single-target abilities deal {pct}% damage to up to {targets} nearby enemies",
       "sureCrit": "{charges} damaging ability casts are guaranteed critical strikes",
       "temporalEcho": "The caster's Arcane damage heals you for {singlePct}% of single-target or {areaPct}% of area damage. Aether Surge and Aether Darts use a 4x bonus on an individual Temporal Echo. Group Echoes create an equal healing reserve, shared among marked allies below 60% health according to missing health",
@@ -17646,7 +17646,8 @@ export const en_CA: EnTranslations = {
       },
       "execute": {
         "name": "Early Grave",
-        "description": "Attempt to finish off a wounded foe, causing {damage} damage. Only usable on enemies below 20% health."
+        "description": "Attempt to finish off a wounded foe, causing {damage} damage. Only usable on enemies below 20% health.",
+        "specNote_arms": "Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses."
       },
       "slam": {
         "name": "Brute Swing",
@@ -18880,7 +18881,7 @@ export const en_CA: EnTranslations = {
       },
       "sudden_death": {
         "name": "Sudden Death",
-        "description": "Your auto-attacks have a chance to let you cast Early Grave on a target at any health, costing no rage. (Arms)"
+        "description": "When your auto-attacks or weapon-damage abilities other than Early Grave hit, you have a 15% chance to make your next Early Grave within 10 sec usable at any health and free of its rage cost. Against a target above 20% health it spends no extra rage. (Arms)"
       },
       "storm_bolt": {
         "name": "Thunderhurl",

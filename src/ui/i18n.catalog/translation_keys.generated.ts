@@ -4273,6 +4273,7 @@ export type TranslationKeyFlat =
   | 'entities.abilities.evocation.name'
   | 'entities.abilities.execute.description'
   | 'entities.abilities.execute.name'
+  | 'entities.abilities.execute.specNote_arms'
   | 'entities.abilities.exorcism.description'
   | 'entities.abilities.exorcism.name'
   | 'entities.abilities.expose_armor.description'

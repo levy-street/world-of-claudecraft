@@ -7843,6 +7843,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.execute.name': 'Ранняя могила',
   'entities.abilities.execute.description':
     'Попытка добить раненого врага, нанося {damage} ед. урона. Можно использовать только против врагов с менее чем 20% здоровья.',
+  'entities.abilities.execute.specNote_arms':
+    'Оружие: вместо этого наносит урон оружием плюс это значение, а если у цели меньше 20% здоровья, дополнительно тратит до 30 ед. ярости, добавляя 15 урона за каждую, даже при промахе.',
   'entities.abilities.slam.name': 'Грубый замах',
   'entities.abilities.slam.description': 'Бьет противника, нанося урон оружием плюс {damage}.',
   'entities.abilities.cleave.name': 'Жатвенная дуга',
