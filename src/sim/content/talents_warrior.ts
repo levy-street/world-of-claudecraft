@@ -10,7 +10,10 @@ const SPECS: SpecDef[] = [
     id: 'arms', class: 'warrior', name: 'Battlecraft', role: 'dps', icon: 'x',
     description: 'A master of arms who turns discipline and technique into his greatest strength. Every blow is calculated to break the enemy defense, exploit their weak points, and set up a devastating finisher. His combat is precise, methodical, and lethal, rewarding those who master the rhythm of battle.',
     signature: 'mortal_strike',
-    mastery: { name: 'Master Armorer', description: 'While wielding a two-handed weapon, all damage you deal is increased by 10%.', effect: { global: { masteryTwoHandDmgPct: 0.1 } } },
+    // Battlecraft parity pass: 10% to 25%. The two-hander gives up the second
+    // weapon's swings, rage and on-hit procs that Bloodrush keeps; the mastery is
+    // the spec's compensation for that. Sized by raid DPS simulation.
+    mastery: { name: 'Master Armorer', description: 'While wielding a two-handed weapon, all damage you deal is increased by 25%.', effect: { global: { masteryTwoHandDmgPct: 0.25 } } },
   },
   {
     id: 'fury', class: 'warrior', name: 'Bloodrush', role: 'dps', icon: 'x',

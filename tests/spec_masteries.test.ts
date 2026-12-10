@@ -484,7 +484,7 @@ describe('spec masteries', () => {
       | { abilities: string[]; dmgPct?: number; costPct?: number; critPct?: number };
     const AXES: Record<string, Record<string, Axis>> = {
       warrior: {
-        arms: { global: 'masteryTwoHandDmgPct', value: 0.1 },
+        arms: { global: 'masteryTwoHandDmgPct', value: 0.25 },
         fury: { stat: 'crit', value: 0.05 },
         prot: { global: 'threatPct', value: 1.1 },
       },

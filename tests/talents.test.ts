@@ -299,7 +299,7 @@ describe('modifier bake and known-ability resolution', () => {
     // values are the mastery contribution alone.
     const arms = computeTalentModifiers('warrior', allocation('arms'));
     expect(arms.grants).toContainEqual({ ability: 'mortal_strike', rank: 1 });
-    expect(arms.global.masteryTwoHandDmgPct).toBeCloseTo(0.1);
+    expect(arms.global.masteryTwoHandDmgPct).toBeCloseTo(0.25);
     expect(arms.global.meleeDmgPct).toBe(0);
 
     const fury = computeTalentModifiers('warrior', allocation('fury'));

@@ -284,6 +284,103 @@ function soloWarrior(): Scenario {
   };
 }
 
+// Battlecraft parity pass: a SPECCED Arms
+// warrior with a two-hander, so Master Armorer, the Sudden Death roll on landed
+// weapon strikes (one shared-rng draw after meleeSwing's own draws) and Early
+// Grave's weapon-strike path with its execute-window rage conversion are all on
+// the draw log. A Fury warrior casts Early Grave too, pinning that the rework
+// is Arms-only (Fury's resolves to the shared flat strike plus 20 rage).
+function armsExecuteSuddenDeath(): Scenario {
+  return {
+    name: 'arms_execute_sudden_death',
+    coverage: [
+      'Sudden Death roll on landed Arms weapon strikes (combat/warrior_sudden_death.ts)',
+      'Early Grave weaponStrike + execute-window extra rage (combat/warrior_extra_rage.ts)',
+      'free Early Grave above 20% keeps its rage',
+      'Fury Early Grave stays the shared rage builder',
+    ],
+    sampleEvery: 4,
+    build: () => new Sim({ seed: 1031, playerClass: 'warrior', autoEquip: true }),
+    drive(rec: Recorder) {
+      const sim = rec.sim;
+      sim.setPlayerLevel(20);
+      if (!sim.setSpec('arms')) throw new Error('arms spec refused');
+      sim.addItem('varkhul_forgebreaker', 1);
+      sim.equipItemToSlot('varkhul_forgebreaker', 'mainhand');
+      const p = sim.player as AnyEntity;
+      beef(p);
+      const mob = spawnMob(sim, 'forest_wolf', 20, p.pos.x + 2, p.pos.y, p.pos.z);
+      beef(mob, 200000);
+      rec.track(mob.id);
+      teleport(sim, p, mob.pos.x - 1.5, mob.pos.z);
+      face(p, mob);
+      sim.targetEntity(mob.id);
+      aggroOnto(mob, p);
+      sim.startAutoAttack();
+      let procs = 0;
+      // One instant weapon strike per round with the GCD and cooldowns
+      // cleared, so every round is a landed strike that rolls Sudden Death.
+      const strikes = ['mortal_strike', 'overpower', 'breachmaker'];
+      for (let round = 0; round < 18; round++) {
+        p.resource = p.maxResource;
+        p.gcdRemaining = 0;
+        p.cooldowns.clear();
+        const had = p.auras.some((a) => a.kind === 'sudden_death');
+        sim.castAbility(strikes[round % strikes.length]);
+        rec.tick(10);
+        if (!had && p.auras.some((a) => a.kind === 'sudden_death')) procs++;
+        p.auras = p.auras.filter((a) => a.kind !== 'sudden_death');
+        face(p, mob);
+      }
+      rec.notes.suddenDeathProcs = procs;
+      rec.snapshot('weapon-strikes');
+      // Execute window: cost plus up to 30 more rage.
+      mob.hp = Math.floor(mob.maxHp * 0.15);
+      p.gcdRemaining = 0;
+      p.resource = 60;
+      const cost = sim.resolvedAbility('execute')?.cost ?? 0;
+      sim.castAbility('execute');
+      rec.notes.executeRageSpent = 60 - p.resource;
+      rec.notes.executeCost = cost;
+      rec.tick(4);
+      // Free Early Grave on a healthy target: no cost, no conversion.
+      mob.hp = Math.floor(mob.maxHp * 0.9);
+      p.gcdRemaining = 0;
+      p.resource = 60;
+      (sim as unknown as { applyAura(e: AnyEntity, a: object): void }).applyAura(p, {
+        id: 'sudden_death',
+        name: 'Sudden Death',
+        kind: 'sudden_death',
+        remaining: 10,
+        duration: 10,
+        value: 0,
+        sourceId: p.id,
+        school: 'physical',
+      });
+      sim.castAbility('execute');
+      rec.notes.freeGraveRageLeft = p.resource;
+      rec.tick(4);
+      rec.snapshot('arms-early-grave');
+      // Fury keeps the shared Early Grave (a free rage builder): no weapon
+      // strike, no conversion, so the Battlecraft rework leaves it untouched.
+      const furyPid = sim.addPlayer('warrior', 'Ravager', { autoEquip: true });
+      sim.setPlayerLevel(20, furyPid);
+      if (!sim.setSpec('fury', furyPid)) throw new Error('fury spec refused');
+      const fury = sim.entities.get(furyPid) as AnyEntity;
+      beef(fury);
+      teleport(sim, fury, mob.pos.x, mob.pos.z - 1.5);
+      face(fury, mob);
+      sim.targetEntity(mob.id, furyPid);
+      mob.hp = Math.floor(mob.maxHp * 0.15);
+      fury.gcdRemaining = 0;
+      fury.resource = 60;
+      sim.castAbility('execute', furyPid);
+      rec.notes.furyRageAfter = fury.resource;
+      rec.tick(8);
+    },
+  };
+}
+
 // Mage: the casting lifecycle (cast time -> effect dispatch -> spell damage)
 // driven by repeated fireball/frostbolt at a ranged target.
 function soloMage(): Scenario {
@@ -8125,4 +8222,6 @@ export const SCENARIOS: Scenario[] = [
   bopPartyTradeEligibility(),
   // Appended on the same tiling rule: it lands in the final shard.
   mobCastSightRoute(),
+  // Battlecraft parity pass, appended on the same tiling rule.
+  armsExecuteSuddenDeath(),
 ];

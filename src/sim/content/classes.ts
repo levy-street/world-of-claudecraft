@@ -951,6 +951,11 @@ export const ABILITIES: Record<string, AbilityDef> = {
     effects: [{ type: 'directDamage', min: 60, max: 75 }],
     description:
       'Attempt to finish off a wounded foe, causing $d damage. Only usable on enemies below 20% health.',
+    // Arms resolves its own Early Grave (ARMS_EARLY_GRAVE_EFFECTS, swapped in by
+    // abilitiesKnownAt); this note teaches the difference on the Arms tooltip.
+    specNotes: {
+      arms: 'Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses.',
+    },
   },
   slam: {
     id: 'slam',
@@ -1287,10 +1292,13 @@ export const ABILITIES: Record<string, AbilityDef> = {
     effects: [],
     description: 'Red Harvest always refunds a charge of Twinstrike. (Fury)',
   },
-  // Sudden Death (Arms passive, owner 2026-07-09): a connected auto swing has a
+  // Sudden Death (Arms passive, owner 2026-07-09): a landed melee hit has a
   // chance to let you cast Early Grave on a target at ANY health, for no rage.
-  // Proc in auto_attack.ts; the free cost + HP-gate bypass ride the 'sudden_death'
-  // aura (empower_next.ts + casting_lifecycle).
+  // Battlecraft parity pass: weapon strikes roll it too, at 15% (was autos only
+  // at 10%), so a free Early Grave lands all fight long; above 20% target health
+  // it is a plain weapon strike that keeps the caster's rage. Proc in
+  // combat/warrior_sudden_death.ts; the free cost + HP-gate bypass ride the
+  // 'sudden_death' aura (empower_next.ts + casting_lifecycle).
   sudden_death: {
     id: 'sudden_death',
     name: 'Sudden Death',
@@ -1306,7 +1314,7 @@ export const ABILITIES: Record<string, AbilityDef> = {
     requiresTarget: false,
     effects: [],
     description:
-      'Your auto-attacks have a chance to let you cast Early Grave on a target at any health, costing no rage. (Arms)',
+      'When your auto-attacks or weapon-damage abilities other than Early Grave hit, you have a 15% chance to make your next Early Grave within 10 sec usable at any health and free of its rage cost. Against a target above 20% health it spends no extra rage. (Arms)',
   },
   // Arms restructure 2026-07-08. Sweeping Strikes: a 12s window where your
   // single-target strikes also clip one nearby enemy at full damage. Deep Wounds: a
@@ -9546,6 +9554,23 @@ export function applyTalentMods(entry: KnownAbility, mods: TalentModifiers): voi
   }
 }
 
+// Battlecraft's Early Grave (the parity pass).
+// The shared base is a flat 60-75 that ignores weapon and Attack Power, weaker
+// than a Brute Swing, which left the execute window and Sudden Death as dead
+// value for Arms. Arms gets a finisher instead: a weapon strike that converts
+// the rage left after its cost into damage (15 per point, capped at 30 rage),
+// only while the target is truly in execute range, so a Sudden Death cast on a healthy player cannot dump a
+// full rage bar (the PvP check). Fury (a rage builder, below), Protection and
+// no-spec keep the shared base untouched. combat/warrior_extra_rage.ts owns the
+// conversion. Exported so tests can pin it; the sim never writes it.
+export const ARMS_EARLY_GRAVE_EFFECTS: AbilityEffect[] = [
+  {
+    type: 'weaponStrike',
+    bonus: 40,
+    extraRage: { max: 30, perRage: 15, executeWindowOnly: true },
+  },
+];
+
 // Abilities a class knows at a given level, with rank values resolved and any
 // talent modifiers (granted abilities + per-ability/global tweaks) applied.
 export function abilitiesKnownAt(
@@ -9619,6 +9644,7 @@ export function abilitiesKnownAt(
     let cooldown = def.cooldown;
     if (id === 'execute' && mods?.spec === 'arms') {
       cost = 10;
+      effects = ARMS_EARLY_GRAVE_EFFECTS.map((e) => ({ ...e }));
     }
     // Fury's execute is a rage BUILDER, not a spender (owner 2026-07-08):
     // for a committed Fury warrior it costs nothing and MINTS 20 rage instead of

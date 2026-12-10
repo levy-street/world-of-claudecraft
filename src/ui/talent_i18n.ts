@@ -349,7 +349,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         'Conflagrar otorga Desolación, que acelera considerablemente el lanzamiento de tu próxima Descarga de caos o hace caer de inmediato la primera oleada de Lluvia de Fuego.',
-      arms: 'Mientras empuñas un arma a dos manos, infliges un 10% más de daño.',
+      arms: 'Mientras empuñas un arma a dos manos, infliges un 25% más de daño.',
       fire: 'Tus hechizos de Fuego que asestan golpes críticos aplican Ignición, que inflige un 40% del daño durante 6 s y se acumula. Aumenta además tu probabilidad de crítico un 2%.',
       arcane:
         'Aumenta toda la sanación que realizas un 15%, tu maná máximo un 5% y tu regeneración de maná un 20%.',
@@ -362,7 +362,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         "Conflagration confère Désolation, qui raccourcit considérablement l'incantation de votre prochain Trait de ruine ou fait tomber immédiatement la première vague de Pluie de feu.",
-      arms: 'Lorsque vous maniez une arme à deux mains, tous les dégâts que vous infligez sont augmentés de 10 %.',
+      arms: 'Lorsque vous maniez une arme à deux mains, tous les dégâts que vous infligez sont augmentés de 25 %.',
     },
     statLabels: {
       str: 'Force',
@@ -417,7 +417,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         'Conflagrazione conferisce Desolazione, che riduce notevolmente il lancio del tuo prossimo Dardo della Rovina o fa cadere immediatamente la prima ondata di Pioggia di Fuoco.',
-      arms: "Con un'arma a due mani in mano, tutti i danni che infliggi aumentano del 10%.",
+      arms: "Con un'arma a due mani in mano, tutti i danni che infliggi aumentano del 25%.",
     },
     statLabels: {
       str: 'Forza',
@@ -472,7 +472,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         'Feuersbrunst gewährt Verwüstung: Euer nächster Verderbensblitz wirkt deutlich schneller oder die erste Welle des Feuerregens fällt sofort.',
-      arms: 'Solange du eine Zweihandwaffe führst, erhöht sich dein verursachter Schaden um 10 %.',
+      arms: 'Solange du eine Zweihandwaffe führst, erhöht sich dein verursachter Schaden um 25 %.',
     },
     statLabels: {
       str: 'Stärke',
@@ -525,7 +525,7 @@ const localeTextByBase = {
   },
   zh_CN: {
     masteryDescriptions: {
-      arms: '装备双手武器时，你造成的所有伤害提高 10%。',
+      arms: '装备双手武器时，你造成的所有伤害提高 25%。',
       destruction:
         '燃尽会赋予荒芜效果：大幅缩短你下一次混乱箭的施法时间，或使烈火之雨的第一波立即落下。',
     },
@@ -580,7 +580,7 @@ const localeTextByBase = {
   },
   zh_TW: {
     masteryDescriptions: {
-      arms: '揮舞雙手武器時，你造成的所有傷害提高10%。',
+      arms: '揮舞雙手武器時，你造成的所有傷害提高25%。',
       destruction:
         '燃盡會賦予荒蕪效果：大幅縮短你下一次混沌箭的施法時間，或使烈火之雨的第一波立即落下。',
     },
@@ -635,7 +635,7 @@ const localeTextByBase = {
   },
   ko_KR: {
     masteryDescriptions: {
-      arms: '양손 무기를 장착하면 주는 피해가 10% 증가합니다.',
+      arms: '양손 무기를 장착하면 주는 피해가 25% 증가합니다.',
       destruction:
         '점화 시 황폐 효과를 얻습니다. 다음 혼돈의 화살 시전이 크게 빨라지거나 불의 비의 첫 파도가 즉시 떨어집니다.',
     },
@@ -692,7 +692,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         'コンフラグレートがデソレーションを付与する。次のカオス・ボルトの詠唱が大幅に短縮されるか、レイン・オブ・ファイアの最初の一波が即座に降り注ぐ。',
-      arms: '両手武器を装備している間、与えるダメージがすべて10%増加します。',
+      arms: '両手武器を装備している間、与えるダメージがすべて25%増加します。',
     },
     statLabels: {
       str: '筋力',
@@ -747,7 +747,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         'Conflagrar concede Desolação, que encurta consideravelmente a conjuração da sua próxima Seta da Ruína ou faz a primeira onda da Chuva de Fogo cair imediatamente.',
-      arms: 'Enquanto empunha uma arma de duas mãos, o dano que você causa é aumentado em 10%.',
+      arms: 'Enquanto empunha uma arma de duas mãos, o dano que você causa é aumentado em 25%.',
     },
     statLabels: {
       str: 'Força',
@@ -802,7 +802,7 @@ const localeTextByBase = {
     masteryDescriptions: {
       destruction:
         'Поджигание дает Опустошение: следующая Стрела хаоса применяется значительно быстрее, либо первая волна Огненного дождя обрушивается немедленно.',
-      arms: 'При использовании двуручного оружия весь наносимый вами урон увеличивается на 10%.',
+      arms: 'При использовании двуручного оружия весь наносимый вами урон увеличивается на 25%.',
     },
     statLabels: {
       str: 'Сила',

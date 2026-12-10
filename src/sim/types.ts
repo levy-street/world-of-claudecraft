@@ -3747,6 +3747,11 @@ export type AbilityEffect =
       // within this many yards of the caster instead of one target, each hit
       // rolling its own swing and awarding the ability's combo points.
       sweepRadius?: number;
+      // Extra-rage conversion (combat/warrior_extra_rage.ts): after the
+      // cost is paid, up to `max` more of the caster's rage is consumed and each
+      // point adds `perRage` flat damage to this strike; `executeWindowOnly`
+      // limits that to a target inside the ability's execute window. Rage casters only.
+      extraRage?: { max: number; perRage: number; executeWindowOnly?: boolean };
     } // instant special attack (sinister strike, overpower, backstab)
   | {
       type: 'directDamage';

@@ -2038,4 +2038,15 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     expect(bar.timer).not.toBeNull();
     expect(bar.timer as number).toBeLessThanOrEqual(1);
   });
+
+  it('arms_execute_sudden_death: weapon strikes proc, Early Grave converts only in the window', () => {
+    const rec = run('arms_execute_sudden_death');
+    expect(rec.notes.suddenDeathProcs as number).toBeGreaterThan(0);
+    // Cost plus the full 30 extra inside the execute window.
+    expect(rec.notes.executeRageSpent).toBe((rec.notes.executeCost as number) + 30);
+    // The free cast above 20% spends neither the cost nor any extra rage.
+    expect(rec.notes.freeGraveRageLeft).toBe(60);
+    // Fury's Early Grave is untouched: free, converts nothing, mints 20.
+    expect(rec.notes.furyRageAfter).toBe(80);
+  });
 });
