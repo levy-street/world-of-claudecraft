@@ -126,18 +126,25 @@ export function duelWinner(
   return aStamina > bStamina ? aId : bId;
 }
 
+/** Did a duelist FIGHT? Busy for at least `share` of the elapsed fight time
+ *  (Durgan's duel, feedback round 6). Activity, never damage, so a healer
+ *  facing a damage dealer is judged the same way. */
+export function duelFought(activeSec: number, elapsedSec: number, share: number): boolean {
+  if (elapsedSec <= 1e-6) return true;
+  return activeSec + 1e-6 >= elapsedSec * share;
+}
+
 /** How a settled bout reads (Durgan's duel, feedback round 6).
- *  - 'clean': one stamina pool emptied; the other duelist wins at once.
- *  - 'timeout': the clock ran out; whoever dealt MORE stamina damage wins
- *    (both pools start equal, so that is whoever has more left). A dead-even
- *    bout has no winner and no loser.
- *  - 'collusion': the clock ran out with less than `collusionShare` of one
- *    pool dealt between the two of them: a thrown duel. No winner, and BOTH
- *    count as losers. */
+ *  - The winner: whoever emptied the other's stamina ('clean', at once), or
+ *    at the timeout whoever dealt MORE stamina damage (both pools start
+ *    equal, so whoever has more left). A dead-even timeout has no winner.
+ *  - `thrown`: either duelist did not fight (duelFought). Then BOTH are
+ *    penalized. A loser who fought is never penalized. */
 export interface DuelVerdict {
-  kind: 'clean' | 'timeout' | 'collusion';
+  kind: 'clean' | 'timeout';
   winnerId: number | null;
-  loserIds: number[];
+  thrown: boolean;
+  penalizedIds: number[];
 }
 
 export function duelVerdict(
@@ -145,24 +152,13 @@ export function duelVerdict(
   bId: number,
   aStamina: number,
   bStamina: number,
-  maxStamina: number,
-  collusionShare: number,
+  aFought: boolean,
+  bFought: boolean,
 ): DuelVerdict {
-  if (duelDecided(aStamina, bStamina)) {
-    const winnerId = duelWinner(aId, bId, aStamina, bStamina);
-    const loserIds = winnerId === null ? [aId, bId] : [winnerId === aId ? bId : aId];
-    return { kind: 'clean', winnerId, loserIds };
-  }
-  const dealt = Math.max(0, maxStamina - aStamina) + Math.max(0, maxStamina - bStamina);
-  if (dealt < maxStamina * collusionShare) {
-    return { kind: 'collusion', winnerId: null, loserIds: [aId, bId] };
-  }
+  const kind = duelDecided(aStamina, bStamina) ? 'clean' : 'timeout';
   const winnerId = duelWinner(aId, bId, aStamina, bStamina);
-  return {
-    kind: 'timeout',
-    winnerId,
-    loserIds: winnerId === null ? [] : [winnerId === aId ? bId : aId],
-  };
+  const thrown = !aFought || !bFought;
+  return { kind, winnerId, thrown, penalizedIds: thrown ? [aId, bId] : [] };
 }
 
 /** The duel ends early the moment either stamina is empty. */

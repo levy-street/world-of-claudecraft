@@ -3,7 +3,7 @@
 // Before any mitigation it can: swallow a hit on a Tholaris copy (and lash
 // the attacker), bounce a direct spell off his Void Mirror, move a duel hit
 // onto duel stamina, keep duelists off the boss, and scale hits by Rift Fury
-// and Durgan's Scorn (boss melee), Humbled (a duel loser under Durgan), or
+// and Durgan's Scorn (boss melee), Humbled (a thrown duel's duelists under Durgan), or
 // Champion's Fury (the duel winner on the boss).
 //
 // Returns the amount to continue with; null means "consumed, land nothing".
@@ -107,7 +107,7 @@ export function riftKitHitHook(
   }
 
   // S rank Rift Fury and Durgan's Scorn: his own swings grow (kit hits already
-  // carry both). A Humbled duel loser takes more from everything he deals.
+  // carry both). A Humbled duelist takes more from everything he deals.
   if (source?.riftKitBoss && target.kind === 'player') {
     const kit = kitFor(ctx, source.id);
     if (kit) {

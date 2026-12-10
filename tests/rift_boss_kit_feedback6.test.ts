@@ -21,6 +21,7 @@ import {
   divideMaxBones,
   divideShadeCount,
   divideSkeletonCount,
+  duelFought,
   duelVerdict,
   kitGroupSize,
   skyStrikeCount,
@@ -69,9 +70,10 @@ function wears(e: Entity, auraId: string): boolean {
   return e.auras.some((a) => a.id === auraId);
 }
 
-/** Durgan's floor with two duelists, the bout forced and already in its fight phase. */
+/** Durgan's floor with two duelists (a warrior and a priest, the healer), the
+ *  bout forced and already in its fight phase. */
 function duelInFight() {
-  const floor = bossFloor('rift_boss_brute', 'C', { partner: true });
+  const floor = bossFloor('rift_boss_brute', 'C', { partner: true, partnerClass: 'priest' });
   const { sim, inst } = floor;
   tick(sim);
   force(inst, 'duel');
@@ -82,7 +84,33 @@ function duelInFight() {
   if (!duel || duel.phase !== 'fight') throw new Error('no duel fight');
   const a = sim.entities.get(duel.aId) as Entity;
   const b = sim.entities.get(duel.bId) as Entity;
-  return { ...floor, duel, a, b };
+  const healer = floor.partner as Entity;
+  const dps = healer.id === a.id ? b : a;
+  return { ...floor, duel, a, b, healer, dps };
+}
+
+/** One fight tick where each of `busy` is using an ability (on the global
+ *  cooldown, as after a cast or a self heal); the rest stand idle. */
+function act(sim: Sim, busy: Entity[]): SimEvent[] {
+  for (const p of busy) p.gcdRemaining = 1;
+  return tick(sim);
+}
+
+/** Run the bout to its verdict, `busy` using abilities every tick and the
+ *  `hitter` landing `perHit` stamina on `target` every second. */
+function fightOut(
+  sim: Sim,
+  inst: RiftInstance,
+  busy: Entity[],
+  hit?: { hitter: Entity; target: Entity; perHit: number },
+): SimEvent[] {
+  const out: SimEvent[] = [];
+  for (let i = 0; i < (D.fightSec + 2) * 20 && effect(inst, 'duel')?.phase === 'fight'; i++) {
+    if (hit && i % 20 === 0)
+      sim.dealDamage(hit.hitter, hit.target, hit.perHit, false, 'physical', null, 'hit');
+    out.push(...act(sim, busy));
+  }
+  return out;
 }
 
 /** Add players to the room until it holds `n` (all on the boss floor). */
@@ -104,60 +132,123 @@ function fillRoom(sim: Sim, inst: RiftInstance, boss: Entity, n: number): Entity
 }
 
 describe('duel verdict rules', () => {
-  it('the bout is 15 seconds and both duelists get 20% of their health back', () => {
+  it('the bout is 15 seconds, both heal 20%, and fighting means busy half the time', () => {
     expect(D.fightSec).toBe(15);
     expect(D.endHealShare).toBe(0.2);
-    expect(D.collusionShare).toBe(0.2);
-    // The loser's penalty reuses the Dazed multiplier Durgan himself takes.
+    expect(D.fightActiveShare).toBe(0.5);
+    // The penalty reuses the Dazed multiplier Durgan himself takes.
     expect(D.humbledDamageTakenMult).toBe(RIFT_KIT_TUNING.charge.dazedDamageTakenMult);
   });
 
-  it('a clean win: the emptied duelist loses, the other wins', () => {
-    expect(duelVerdict(1, 2, 400, 0, 1000, 0.2)).toEqual({
-      kind: 'clean',
-      winnerId: 1,
-      loserIds: [2],
-    });
-    expect(duelVerdict(1, 2, 0, 1000, 1000, 0.2)).toEqual({
-      kind: 'clean',
-      winnerId: 2,
-      loserIds: [1],
-    });
+  it('duelFought: busy for at least half the elapsed fight', () => {
+    expect(duelFought(7.5, 15, 0.5)).toBe(true);
+    expect(duelFought(7.4, 15, 0.5)).toBe(false);
+    expect(duelFought(0, 15, 0.5)).toBe(false);
+    expect(duelFought(1, 2, 0.5)).toBe(true);
+    expect(duelFought(0, 0, 0.5)).toBe(true);
   });
 
-  it('the timeout goes to whoever dealt more stamina damage', () => {
-    // 1 dealt 700 to 2, 2 dealt 400 to 1: 1 wins.
-    expect(duelVerdict(1, 2, 600, 300, 1000, 0.2)).toEqual({
+  it('a clean win or the bigger stamina damage at the timeout picks the winner', () => {
+    expect(duelVerdict(1, 2, 400, 0, true, true)).toEqual({
+      kind: 'clean',
+      winnerId: 1,
+      thrown: false,
+      penalizedIds: [],
+    });
+    // Timeout: 1 dealt 700 to 2, 2 dealt 400 to 1, so 1 wins.
+    expect(duelVerdict(1, 2, 600, 300, true, true)).toEqual({
       kind: 'timeout',
       winnerId: 1,
-      loserIds: [2],
+      thrown: false,
+      penalizedIds: [],
     });
-    expect(duelVerdict(1, 2, 300, 600, 1000, 0.2).winnerId).toBe(2);
-    // Dead even with a real fight: no winner and no loser.
-    expect(duelVerdict(1, 2, 500, 500, 1000, 0.2)).toEqual({
-      kind: 'timeout',
-      winnerId: null,
-      loserIds: [],
-    });
+    expect(duelVerdict(1, 2, 300, 600, true, true).winnerId).toBe(2);
+    expect(duelVerdict(1, 2, 500, 500, true, true).winnerId).toBeNull();
   });
 
-  it('a thrown duel (under a fifth of one pool dealt in total) makes both losers', () => {
-    expect(duelVerdict(1, 2, 950, 900, 1000, 0.2)).toEqual({
-      kind: 'collusion',
-      winnerId: null,
-      loserIds: [1, 2],
-    });
-    expect(duelVerdict(1, 2, 1000, 1000, 1000, 0.2).kind).toBe('collusion');
-    // Exactly the threshold is a real fight, and its leader wins.
-    const edge = duelVerdict(1, 2, 950, 850, 1000, 0.2);
-    expect(edge.kind).toBe('timeout');
-    expect(edge.winnerId).toBe(1);
+  it('a loser who fought pays nothing; if either did not fight, both pay', () => {
+    expect(duelVerdict(1, 2, 900, 0, true, true).penalizedIds).toEqual([]);
+    for (const [af, bf] of [
+      [true, false],
+      [false, true],
+      [false, false],
+    ] as const) {
+      const v = duelVerdict(1, 2, 900, 0, af, bf);
+      expect(v.thrown).toBe(true);
+      expect(v.penalizedIds).toEqual([1, 2]);
+      // The winner is still the winner.
+      expect(v.winnerId).toBe(1);
+    }
   });
 });
 
 describe("Durgan's duel end to end", () => {
-  it('a clean win opens the ring at once: both heal, the winner is Champion, the loser Humbled', () => {
+  it('healer against dps: the healer loses honestly at the timeout and pays nothing', () => {
+    const { sim, inst, boss, duel, healer, dps } = duelInFight();
+    // The dps hits the healer, who keeps casting (heals on themself) but never
+    // out-damages them: the healer loses on stamina, yet fought the whole bout.
+    const events = fightOut(sim, inst, [healer, dps], {
+      hitter: dps,
+      target: healer,
+      perHit: Math.round(duel.maxStamina * 0.05),
+    });
+    const after = effect(inst, 'duel');
+    expect(after?.phase).toBe('result');
+    expect(after?.verdict).toBe('timeout');
+    expect(after?.winnerId).toBe(dps.id);
+    expect(wears(dps, RIFT_KIT_AURA.champion)).toBe(true);
+    expect(wears(healer, RIFT_KIT_AURA.humbled)).toBe(false);
+    expect(wears(dps, RIFT_KIT_AURA.humbled)).toBe(false);
+    expect(inst.riftBossKit?.scornStacks).toBe(0);
+    expect(wears(boss, RIFT_KIT_AURA.scorn)).toBe(false);
+    expect(
+      events.some(
+        (e) => e.type === 'log' && e.text.startsWith('A thrown duel') && e.pid === healer.id,
+      ),
+    ).toBe(false);
+  });
+
+  it('an idle thrower Humbles both duelists and Durgan gains Scorn', () => {
+    const { sim, inst, boss, duel, a, b } = duelInFight();
+    const before = kitDamageMult(boss, inst.riftBossKit as never);
+    // A fights (abilities every tick, a hit a second); B stands idle to lose.
+    const events = fightOut(sim, inst, [a], {
+      hitter: a,
+      target: b,
+      perHit: Math.round(duel.maxStamina * 0.05),
+    });
+    const after = effect(inst, 'duel');
+    expect(after?.verdict).toBe('collusion');
+    expect(after?.winnerId).toBe(a.id);
+    for (const p of [a, b]) {
+      expect(wears(p, RIFT_KIT_AURA.humbled)).toBe(true);
+      expect(
+        events.some(
+          (e) => e.type === 'log' && e.pid === p.id && e.text.startsWith('A thrown duel'),
+        ),
+      ).toBe(true);
+    }
+    // The winner keeps the buff on the boss, but pays the penalty with the thrower.
+    expect(wears(a, RIFT_KIT_AURA.champion)).toBe(true);
+    expect(inst.riftBossKit?.scornStacks).toBe(1);
+    expect(wears(boss, RIFT_KIT_AURA.scorn)).toBe(true);
+    expect(kitDamageMult(boss, inst.riftBossKit as never)).toBeCloseTo(
+      before * (1 + D.scornDmgPerStack),
+      6,
+    );
+    // His melee and kit hits on a Humbled duelist: Scorn (melee) and Humbled.
+    expect(riftKitHitHook(sim.ctx, boss, b, 1000, 'physical', true, null)).toBeCloseTo(
+      1000 * (1 + D.scornDmgPerStack) * D.humbledDamageTakenMult,
+      6,
+    );
+    expect(
+      riftKitHitHook(sim.ctx, boss, b, 1000, 'physical', true, 'Riftsunder Charge'),
+    ).toBeCloseTo(1000 * D.humbledDamageTakenMult, 6);
+  });
+
+  it('a clean early win between two fighters opens the ring at once, both heal, nobody pays', () => {
     const { sim, inst, duel, a, b } = duelInFight();
+    for (let i = 0; i < 40; i++) act(sim, [a, b]);
     const maxHp = new Map([a, b].map((p) => [p.id, p.maxHp] as const));
     a.hp = Math.round(a.maxHp * 0.3);
     b.hp = Math.round(b.maxHp * 0.3);
@@ -165,59 +256,49 @@ describe("Durgan's duel end to end", () => {
     // A lands a full pool in one blow: health never moves, the bout ends this tick.
     sim.dealDamage(a, b, duel.maxStamina + 10, false, 'physical', null, 'hit');
     expect(b.hp).toBe(loserHp);
-    const elapsed = D.fightSec - (effect(inst, 'duel')?.remaining ?? 0);
-    expect(elapsed).toBeLessThan(2);
-    const events = tick(sim);
+    const events = act(sim, [a, b]);
     const after = effect(inst, 'duel');
     expect(after?.phase).toBe('result');
     expect(after?.verdict).toBe('clean');
     expect(after?.winnerId).toBe(a.id);
+    // Long before the 15 s clock.
+    expect(D.fightSec - (after?.total ?? 0)).toBeGreaterThan(0);
     // The ring is open: neither is a duelist any more.
     expect(a.riftKitDuel).toBeUndefined();
     expect(b.riftKitDuel).toBeUndefined();
     expect(inst.riftBossKit?.busy).toBeNull();
-    // Both heal 20% of their max health.
     for (const p of [a, b]) {
       const heal = events.find((e) => e.type === 'heal' && e.targetId === p.id);
       expect(heal && heal.type === 'heal' ? heal.amount : 0).toBe(
         Math.round((maxHp.get(p.id) ?? 0) * D.endHealShare),
       );
+      expect(wears(p, RIFT_KIT_AURA.humbled)).toBe(false);
     }
     expect(wears(a, RIFT_KIT_AURA.champion)).toBe(true);
-    expect(wears(a, RIFT_KIT_AURA.humbled)).toBe(false);
-    expect(wears(b, RIFT_KIT_AURA.humbled)).toBe(true);
     expect(wears(b, RIFT_KIT_AURA.champion)).toBe(false);
     expect(inst.riftBossKit?.scornStacks).toBe(0);
   });
 
-  it('losing on purpose never pays: the Humbled loser takes more from Durgan, melee and kit hits', () => {
-    const { sim, inst, boss, duel, a, b } = duelInFight();
+  it('throwing fast never pays: an idle loser emptied at once still Humbles both', () => {
+    const { sim, inst, duel, a, b } = duelInFight();
+    act(sim, [a]);
     sim.dealDamage(a, b, duel.maxStamina, false, 'physical', null, 'hit');
-    tick(sim);
+    act(sim, [a]);
+    expect(effect(inst, 'duel')?.verdict).toBe('collusion');
+    expect(wears(a, RIFT_KIT_AURA.humbled)).toBe(true);
     expect(wears(b, RIFT_KIT_AURA.humbled)).toBe(true);
-    const melee = (t: Entity) => riftKitHitHook(sim.ctx, boss, t, 1000, 'physical', true, null);
-    const kit = (t: Entity) =>
-      riftKitHitHook(sim.ctx, boss, t, 1000, 'physical', true, 'Riftsunder Charge');
-    expect(melee(a)).toBe(1000);
-    expect(melee(b)).toBeCloseTo(1000 * D.humbledDamageTakenMult, 6);
-    expect(kit(a)).toBe(1000);
-    expect(kit(b)).toBeCloseTo(1000 * D.humbledDamageTakenMult, 6);
-    // The winner's Champion's Fury lands on Durgan; the loser's hits do not grow.
-    expect(riftKitHitHook(sim.ctx, a, boss, 1000, 'physical', true, null)).toBeCloseTo(
-      1000 * D.championDamageMult,
-      6,
-    );
-    expect(riftKitHitHook(sim.ctx, b, boss, 1000, 'physical', true, null)).toBe(1000);
-    void inst;
+    expect(inst.riftBossKit?.scornStacks).toBe(1);
   });
 
-  it('nobody wins in 15 s: the bigger stamina damage wins at the timeout', () => {
+  it('the timeout goes to the bigger stamina damage even when both fought', () => {
     const { sim, inst, duel, a, b } = duelInFight();
-    sim.dealDamage(a, b, Math.round(duel.maxStamina * 0.3), false, 'physical', null, 'hit');
     sim.dealDamage(b, a, Math.round(duel.maxStamina * 0.1), false, 'physical', null, 'hit');
     let ticks = 0;
+    const events: SimEvent[] = [];
     while (effect(inst, 'duel')?.phase === 'fight' && ticks < (D.fightSec + 2) * 20) {
-      tick(sim);
+      if (ticks === 20)
+        sim.dealDamage(a, b, Math.round(duel.maxStamina * 0.3), false, 'physical', null, 'hit');
+      events.push(...act(sim, [a, b]));
       ticks++;
     }
     // It ran the whole clock (no clean win), then settled.
@@ -226,36 +307,16 @@ describe("Durgan's duel end to end", () => {
     expect(after?.verdict).toBe('timeout');
     expect(after?.winnerId).toBe(a.id);
     expect(wears(a, RIFT_KIT_AURA.champion)).toBe(true);
-    expect(wears(b, RIFT_KIT_AURA.humbled)).toBe(true);
-    expect(inst.riftBossKit?.scornStacks).toBe(0);
-  });
-
-  it('a thrown duel Humbles both duelists and gives Durgan a stack of Scorn', () => {
-    const { sim, inst, boss, a, b } = duelInFight();
-    const before = kitDamageMult(boss, inst.riftBossKit as never);
-    let events: SimEvent[] = [];
-    for (let i = 0; i < (D.fightSec + 2) * 20 && effect(inst, 'duel')?.phase === 'fight'; i++)
-      events = events.concat(tick(sim));
-    const after = effect(inst, 'duel');
-    expect(after?.verdict).toBe('collusion');
-    expect(after?.winnerId).toBeNull();
-    for (const p of [a, b]) {
-      expect(wears(p, RIFT_KIT_AURA.humbled)).toBe(true);
-      expect(wears(p, RIFT_KIT_AURA.champion)).toBe(false);
-      expect(events.some((e) => e.type === 'heal' && e.targetId === p.id)).toBe(false);
-    }
-    // Full health: the heal had nothing to restore, but it never hurt either.
-    expect(inst.riftBossKit?.scornStacks).toBe(1);
-    expect(wears(boss, RIFT_KIT_AURA.scorn)).toBe(true);
-    expect(kitDamageMult(boss, inst.riftBossKit as never)).toBeCloseTo(
-      before * (1 + D.scornDmgPerStack),
-      6,
-    );
-    // His melee on a Humbled thrower: Scorn and Humbled both apply.
-    expect(riftKitHitHook(sim.ctx, boss, a, 1000, 'physical', true, null)).toBeCloseTo(
-      1000 * (1 + D.scornDmgPerStack) * D.humbledDamageTakenMult,
-      6,
-    );
+    expect(wears(b, RIFT_KIT_AURA.humbled)).toBe(false);
+    // Nobody ever lost health to the duel itself.
+    expect(
+      events.some(
+        (e) =>
+          e.type === 'damage' &&
+          (e.targetId === a.id || e.targetId === b.id) &&
+          e.sourceId === b.id,
+      ),
+    ).toBe(false);
   });
 });
 
