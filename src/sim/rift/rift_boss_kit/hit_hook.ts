@@ -3,7 +3,8 @@
 // Before any mitigation it can: swallow a hit on a Tholaris copy (and lash
 // the attacker), bounce a direct spell off his Void Mirror, move a duel hit
 // onto duel stamina, keep duelists off the boss, and scale hits by Rift Fury
-// (boss melee) or Champion's Fury (the duel winner on the boss).
+// and Durgan's Scorn (boss melee), Humbled (a duel loser under Durgan), or
+// Champion's Fury (the duel winner on the boss).
 //
 // Returns the amount to continue with; null means "consumed, land nothing".
 // Cheap for every other hit: a handful of field reads and out.
@@ -13,9 +14,10 @@ import type { SimContext } from '../../sim_context';
 import type { Entity } from '../../types';
 import type { RiftInstance } from '../types';
 import { copyBacklash, reflectActive, reflectSpell } from './arcane';
-import { bruteDazedMult, duelAbsorbHit } from './brute';
+import { bruteDazedMult, bruteHumbledMult, duelAbsorbHit } from './brute';
 import { emberHitScale } from './ember';
 import { necroHitRule } from './necro';
+import { kitFuryMult } from './shared';
 import type { RiftBossKitState } from './types';
 
 function kitFor(
@@ -104,11 +106,14 @@ export function riftKitHitHook(
     }
   }
 
-  // S rank Rift Fury: his own swings grow (kit hits already carry it).
-  if (source?.riftKitBoss && ability === null) {
+  // S rank Rift Fury and Durgan's Scorn: his own swings grow (kit hits already
+  // carry both). A Humbled duel loser takes more from everything he deals.
+  if (source?.riftKitBoss && target.kind === 'player') {
     const kit = kitFor(ctx, source.id);
-    if (kit && kit.state.furyStacks > 0 && target.kind === 'player') {
-      return amount * (1 + kit.state.furyStacks * RIFT_KIT_TUNING.softEnrage.dmgPerStack);
+    if (kit) {
+      const fury = ability === null ? kitFuryMult(kit.state) : 1;
+      const humbled = kit.state.boss === 'brute' ? bruteHumbledMult(target) : 1;
+      if (fury !== 1 || humbled !== 1) return amount * fury * humbled;
     }
   }
   return amount;

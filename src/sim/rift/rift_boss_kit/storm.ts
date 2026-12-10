@@ -19,7 +19,7 @@ import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
 import { spacedSpots } from './placement';
-import { chainLightningHops, pickPair, tetherBroken } from './rules';
+import { chainLightningHops, pickPair, skyStrikeCount, tetherBroken } from './rules';
 import {
   addEffect,
   clearBossBar,
@@ -51,7 +51,7 @@ export function startSkyStrike(
   players: readonly Entity[],
 ): boolean {
   if (players.length === 0) return false;
-  const count = Math.min(SKY.maxCount, SKY.count + Math.max(0, players.length - 1));
+  const count = skyStrikeCount(players.length, SKY.count, SKY.maxCount);
   const probe = kitFloorProbe(ctx, inst);
   const pool = [...players];
   const anchors: { x: number; z: number }[] = [];

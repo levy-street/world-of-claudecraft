@@ -8,7 +8,8 @@
 // Abyssal Corruption kills when it runs out and the Extra Action washes it off;
 // the Lightning Tether slows both ends and snaps past its distance; Zhyra's silk
 // slows whoever touches a strand; Champion's Fury
-// is the duel winner's damage against the boss; Rift Fury is the boss's growing
+// is the duel winner's damage against the boss; Humbled is the duel loser's
+// extra damage taken from Durgan and Durgan's Scorn his thrown-duel stacks; Rift Fury is the boss's growing
 // soft enrage, read from the live stack count. Pinned by
 // tests/rift_kit_aura_effect.test.ts.
 
@@ -40,6 +41,23 @@ export function riftKitAuraEffectDescriptor(a: AuraEffectInput): AuraEffectDescr
       };
     case RIFT_KIT_AURA.champion:
       return { key: `${KEY}.champion`, nums: { pct: pct(T.duel.championDamageMult - 1) } };
+    case RIFT_KIT_AURA.humbled:
+      return {
+        key: `${KEY}.humbled`,
+        nums: { pct: pct(T.duel.humbledDamageTakenMult - 1), seconds: T.duel.humbledDurationSec },
+      };
+    case RIFT_KIT_AURA.scorn: {
+      const D = T.duel;
+      const stacks = Math.min(D.scornMaxStacks, Math.max(1, Math.round(a.stacks ?? a.value ?? 1)));
+      return {
+        key: `${KEY}.scorn`,
+        nums: {
+          pct: pct(stacks * D.scornDmgPerStack),
+          per: pct(D.scornDmgPerStack),
+          max: pct(D.scornMaxStacks * D.scornDmgPerStack),
+        },
+      };
+    }
     case RIFT_KIT_AURA.softEnrage: {
       const E = T.softEnrage;
       const stacks = Math.min(E.maxStacks, Math.max(1, Math.round(a.stacks ?? a.value ?? 1)));

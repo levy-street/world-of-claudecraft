@@ -4,7 +4,11 @@
 
 import { describe, expect, it } from 'vitest';
 import type { RiftBossKitView, RiftKitDuelView } from '../src/sim/rift/rift_boss_kit/types';
-import { createRiftDuelState, riftDuelState } from '../src/ui/hud/rift/rift_duel_view';
+import {
+  createRiftDuelState,
+  riftDuelHint,
+  riftDuelState,
+} from '../src/ui/hud/rift/rift_duel_view';
 import { t } from '../src/ui/i18n';
 
 const NAMES: Record<number, string> = { 1: 'Ayla', 2: 'Borin', 9: 'Cedric' };
@@ -26,6 +30,7 @@ function duel(over: Partial<RiftKitDuelView> = {}): RiftKitDuelView {
     bStamina: 300,
     maxStamina: 1200,
     winnerId: null,
+    verdict: null,
     ...over,
   };
 }
@@ -54,7 +59,11 @@ describe('rift duel view', () => {
     expect([s.leftName, s.rightName]).toEqual(['Ayla', 'Borin']);
     expect(s.leftFrac).toBeCloseTo(0.5, 5);
     expect(s.rightFrac).toBeCloseTo(0.25, 5);
-    expect(s.hint).toBe(t('hudChrome.riftDuel.hint'));
+    expect(s.hint).toBe(riftDuelHint());
+    // The hint names the 15 sec clock and the 20% heal, read from the kit tuning.
+    expect(s.hint).toBe(t('hudChrome.riftDuel.hint', { seconds: '15', heal: '20' }));
+    expect(s.hint).toContain('15 sec');
+    expect(s.hint).toContain('20%');
   });
 
   it('duelist B is flipped onto the left, stamina with them', () => {
@@ -93,6 +102,26 @@ describe('rift duel view', () => {
     const draw = riftDuelState(kit(duel({ phase: 'result', winnerId: null })), 1, nameOf);
     expect(draw.verdict).toBe('draw');
     expect(draw.phaseText).toBe(t('hudChrome.riftDuel.draw'));
+  });
+
+  it('a thrown duel is called out as such, for duelists and spectators alike', () => {
+    for (const viewer of [1, 9]) {
+      const s = riftDuelState(
+        kit(duel({ phase: 'result', winnerId: null, verdict: 'collusion' })),
+        viewer,
+        nameOf,
+      );
+      expect(s.verdict).toBe('thrown');
+      expect(s.phaseText).toBe(t('hudChrome.riftDuel.thrown'));
+      expect(s.hint).toBe('');
+    }
+    // A timeout draw (no collusion) still reads as a draw.
+    const draw = riftDuelState(
+      kit(duel({ phase: 'result', winnerId: null, verdict: 'timeout' })),
+      1,
+      nameOf,
+    );
+    expect(draw.verdict).toBe('draw');
   });
 
   it('clamps stamina and survives an empty pool', () => {

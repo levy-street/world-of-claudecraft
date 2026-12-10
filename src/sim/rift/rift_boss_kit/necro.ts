@@ -26,7 +26,7 @@ import {
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity, MELEE_RANGE } from '../../types';
 import type { RiftInstance } from '../types';
-import { divideShadeCount, divideSkeletonCount } from './rules';
+import { divideMaxBones, divideShadeCount, divideSkeletonCount } from './rules';
 import {
   addEffect,
   kitPlayers,
@@ -270,9 +270,14 @@ function tickDivide(
     finishMechanic(state);
     return;
   }
-  // Swap: the living become the bones and the bones live again.
+  // Swap: the living become the bones and the bones live again. A room past
+  // five players still never walks more bones than a five-player group's
+  // larger half (divideMaxBones); the rest stay living (rng, roster order).
   const nextBones = [...e.livingIds];
-  e.livingIds = [...e.skeletonIds];
+  const keep = divideMaxBones();
+  while (nextBones.length > keep) nextBones.splice(ctx.rng.int(0, nextBones.length - 1), 1);
+  const stayLiving = e.livingIds.filter((id) => !nextBones.includes(id));
+  e.livingIds = [...e.skeletonIds, ...stayLiving].sort((a, b) => a - b);
   e.skeletonIds = nextBones;
   e.window += 1;
   e.phase = 'swap';
@@ -449,7 +454,9 @@ export function boneWall(ctx: SimContext, p: Entity): boolean {
   return true;
 }
 
-/** Burst: a big hit on Ossenth from a cursed skeleton, ending the form. */
+/** Burst: ends a cursed skeleton's form from anywhere. With Ossenth within
+ *  range the shattering bones also hit him hard; out of range it only breaks
+ *  the curse (feedback round 6: a cursed healer is never stuck in the form). */
 export function boneBurst(ctx: SimContext, p: Entity): boolean {
   const fight = necroFight(ctx, p);
   if (!fight || p.riftKitForm !== 'curse') {
@@ -457,13 +464,13 @@ export function boneBurst(ctx: SimContext, p: Entity): boolean {
     return false;
   }
   const { boss, state } = fight;
-  if (dist2(p, boss) > SK.burst.range * SK.burst.range) {
-    ctx.error(p.id, 'Out of range.');
-    return false;
+  if (dist2(p, boss) <= SK.burst.range * SK.burst.range) {
+    const amount = Math.max(1, Math.round(boss.maxHp * SK.burst.bossMaxHpShare));
+    ctx.dealDamage(p, boss, amount, false, 'shadow', RIFT_KIT_NAMES.boneBurst, 'hit', true);
+    boneAct(state, 'burst', p.id, boss.id);
+  } else {
+    boneAct(state, 'burst', p.id, p.id);
   }
-  const amount = Math.max(1, Math.round(boss.maxHp * SK.burst.bossMaxHpShare));
-  ctx.dealDamage(p, boss, amount, false, 'shadow', RIFT_KIT_NAMES.boneBurst, 'hit', true);
-  boneAct(state, 'burst', p.id, boss.id);
   boneDown(ctx, p, 'curse');
   return true;
 }

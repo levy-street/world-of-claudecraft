@@ -175,6 +175,7 @@ const ALL_EFFECTS: RiftKitEffectView[] = [
       bStamina: 80,
       maxStamina: 100,
       winnerId: phase === 'result' ? 2 : null,
+      verdict: null,
     }),
   ),
   ...(['held', 'shatter', 'thawed', 'lodged'] as const).map(

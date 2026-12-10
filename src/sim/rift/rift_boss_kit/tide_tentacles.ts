@@ -20,7 +20,7 @@ import { DT, type Entity } from '../../types';
 import { HOARD_TENTACLE_TEMPLATE } from '../hoard_tentacles_core';
 import type { RiftInstance } from '../types';
 import { farFromAll, spacedSpots } from './placement';
-import { riftKitCadence } from './rules';
+import { kitGroupSize, riftKitCadence } from './rules';
 import { addEffect, kitFloorProbe, kitHit, nextEffectId, removeEffect } from './shared';
 import type { RiftBossKitState, RiftKitTentacleLashView, RiftKitTentacleView } from './types';
 
@@ -35,7 +35,7 @@ function liveTentacles(state: RiftBossKitState): RiftKitTentacleView[] {
 
 /** How many may stand at once for this many players. */
 export function tentacleCap(players: number): number {
-  return Math.min(TN.maxCount, TN.count + Math.floor(players / 2));
+  return Math.min(TN.maxCount, TN.count + Math.floor(kitGroupSize(players) / 2));
 }
 
 /** Raise tentacles up to the standing cap (B+, not busy). True when the

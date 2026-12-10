@@ -60,5 +60,21 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
 - Entity flags `riftKitShade` (a Grave Shade, value = boss id) and
   `riftKitForm` (a skeleton player) are server-local like the others; the hit
   hook reads them before anything else.
+- FIVE-PLAYER CAP. Every kit is tuned for a five-player group. A ranked rift can
+  still hold more (a raid-size party gets in), so any count that scales with the
+  room reads `rules.ts kitGroupSize(players.length)` (never `players.length`
+  directly), which stops at `RIFT_KIT_MAX_PLAYERS` (5, in the tuning file). That
+  covers the void shards, Skyfall circles, tentacle cap and the Grave Divide
+  split (its swap never walks more than `divideMaxBones()` bones, so the shades
+  stop growing too); Krellun keeps at most five corruption pools standing (the
+  oldest dries first). Fixed-size picks stay fixed (one duel pair, one tether
+  pair, one curse, one charge, three mirror copies, chain at most five hits).
+  Boss health and kit damage never read the group size (flat per rank,
+  `rift/ranks.ts`). Pinned for 5 and 10 players by
+  `tests/rift_boss_kit_feedback6.test.ts`.
+- Durgan's duel settles through `rules.ts duelVerdict`: a clean win ends it at
+  once; at the timeout the bigger stamina damage wins; under `collusionShare`
+  dealt in total it is a thrown duel (both Humbled, Durgan gains Scorn). Both
+  duelists always heal `endHealShare` of max health when it settles.
 - Every English string here (bar names, yells, log lines) has a client matcher
   row (`src/ui/sim_i18n.ts`) in the same change (S3 guard).

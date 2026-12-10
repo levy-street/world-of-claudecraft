@@ -31,11 +31,19 @@ export function kitPlayers(ctx: SimContext, inst: RiftInstance): Entity[] {
     );
 }
 
-/** The boss's damage line for kit hits: his rank multiplier times Rift Fury. */
-export function kitDamageMult(boss: Entity, state: RiftBossKitState): number {
+/** Rift Fury plus Durgan's Scorn: the share his own damage grows by (kit hits
+ *  here, his melee in hit_hook.ts). */
+export function kitFuryMult(state: RiftBossKitState): number {
+  const T = RIFT_KIT_TUNING;
   return (
-    (boss.mechanicDamageMult ?? 1) * (1 + state.furyStacks * RIFT_KIT_TUNING.softEnrage.dmgPerStack)
+    1 + state.furyStacks * T.softEnrage.dmgPerStack + state.scornStacks * T.duel.scornDmgPerStack
   );
+}
+
+/** The boss's damage line for kit hits: his rank multiplier times Rift Fury
+ *  (and Scorn). */
+export function kitDamageMult(boss: Entity, state: RiftBossKitState): number {
+  return (boss.mechanicDamageMult ?? 1) * kitFuryMult(state);
 }
 
 /** Roll and land one kit hit. `capped` hits (nothing to step out of) can

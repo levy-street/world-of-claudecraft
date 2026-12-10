@@ -44,6 +44,7 @@ export const RIFT_KIT_YELLS = {
   bruteDazed: 'Graah! My head!',
   bruteSolo: 'Only one of you? No one to pit you against. Shame.',
   emberRain: 'Into the shelter, or burn!',
+  bruteScorn: 'Cowards! You waste my time.',
 } as const;
 
 /** Personal log lines: catalog leaf (sim.rift.kit.log.*) -> the exact English. */
@@ -59,6 +60,8 @@ export const RIFT_KIT_LOGS = {
   shadesMend: 'The Grave Shades sink into Ossenth and mend his bones.',
   corruptionRupture: 'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
   duelSolo: "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+  duelLost: 'You lose the challenge and are Humbled: Durgan hits you harder for a while.',
+  duelThrown: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
 } as const;
 
 /** The catalog key a kit name localizes through (null for the two owned elsewhere). */

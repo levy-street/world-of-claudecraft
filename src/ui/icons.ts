@@ -4018,6 +4018,8 @@ const AURA_RECIPES: Record<string, IconRecipe> = {
   rift_kit_corruption: r('shadow', 'venom', ['droplet', { p: 'skull', ...BR }], ['drips']),
   rift_kit_tether_slow: r('storm', 'sky', ['lightning', { p: 'tendrils', ...BR }], ['arcs']),
   rift_kit_champion: r('fury', 'gold', ['fist', { p: 'sunburst', ...BIG }], ['glow']),
+  rift_kit_humbled: r('steel', 'steel', ['fist', { p: 'skull', ...BR }], ['drips']),
+  rift_kit_scorn: r('fury', 'blood', ['roar', { p: 'fist', ...BR }], ['glow']),
   rift_kit_rift_fury: r('fury', 'ember', ['roar', { p: 'flame', ...BR }], ['glow']),
   rift_kit_frozen_heart: r('frost', 'ice', ['heart'], ['sparkle']),
   rift_kit_skeleton: r('shadow', 'bone', ['skull', { p: 'bone', ...BR }], ['drips']),

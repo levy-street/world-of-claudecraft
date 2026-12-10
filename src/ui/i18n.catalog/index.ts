@@ -1348,6 +1348,8 @@ export const en = {
           purify: 'Purify',
           duel: "Riftsunder's Challenge",
           champion: "Champion's Fury",
+          humbled: 'Humbled',
+          scorn: "Durgan's Scorn",
           softEnrage: 'Rift Fury',
           heart: 'Frozen Heart',
           heartShatter: 'Heart Shatter',
@@ -1397,6 +1399,7 @@ export const en = {
           bruteDazed: 'Graah! My head!',
           bruteSolo: 'Only one of you? No one to pit you against. Shame.',
           emberRain: 'Into the shelter, or burn!',
+          bruteScorn: 'Cowards! You waste my time.',
         },
         // The personal log lines the kits emit.
         log: {
@@ -1413,6 +1416,8 @@ export const en = {
             'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
           duelSolo:
             "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+          duelLost: 'You lose the challenge and are Humbled: Durgan hits you harder for a while.',
+          duelThrown: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
         },
       },
     },
