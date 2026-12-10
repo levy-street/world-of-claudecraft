@@ -5,9 +5,14 @@
 //       the never-a-real-death clamp, the end-of-bout aura cleanup), but every
 //       hit lands on a separate DUEL STAMINA pool instead of health, so nobody
 //       dies. Both pools are the same size; there is NO class or role
-//       compensation of any kind. First to empty the other wins, or whoever
-//       leads when the timer ends; the winner earns Champion's Fury against
-//       him, the loser nothing. Everyone else keeps fighting him outside.
+//       compensation of any kind. First to empty the other wins at once (the
+//       ring opens that tick); if nobody does in 15 s, whoever dealt more
+//       stamina damage wins. Both duelists get a fifth of their health back
+//       when it is settled. The winner earns Champion's Fury against him; the
+//       loser is Humbled (his hits land harder on them for a while), so
+//       throwing the bout is never the fast way out. A bout run down with
+//       almost no stamina dealt is a thrown duel: BOTH are Humbled and he
+//       gains a stack of Scorn. Everyone else keeps fighting him outside.
 //       A picked tank hands the boss over: he is forced onto the highest-threat
 //       player outside the ring for the bout, and comes back to the tank by
 //       threat afterwards. With only the two duelists in the room he stands and
@@ -32,10 +37,11 @@ import type { RiftInstance } from '../types';
 import { chargeLane, farFromAll, flatWalk } from './placement';
 import {
   clampIntoRing,
+  type DuelVerdict,
   duelDecided,
   duelRingCenter,
   duelStaminaPool,
-  duelWinner,
+  duelVerdict,
   pickPair,
   pushOutOfRing,
 } from './rules';
@@ -404,6 +410,7 @@ export function startDuel(
     bStamina: stamina,
     maxStamina: stamina,
     winnerId: null,
+    verdict: null,
     remaining: D.countdownSec,
     total: D.countdownSec,
   });
@@ -437,15 +444,68 @@ function releaseBout(
   state.duelForcedTargetId = null;
 }
 
-function crown(ctx: SimContext, boss: Entity, winnerId: number | null, e: RiftKitDuelView) {
-  e.winnerId = winnerId;
-  if (winnerId === null) {
+/** Settle a bout: both duelists heal, the winner earns Champion's Fury, every
+ *  loser is Humbled, and a thrown duel also feeds Durgan a stack of Scorn. */
+function settle(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  e: RiftKitDuelView,
+  verdict: DuelVerdict,
+): void {
+  e.winnerId = verdict.winnerId;
+  e.verdict = verdict.kind;
+  for (const id of [e.aId, e.bId]) {
+    const p = ctx.entities.get(id);
+    if (!p || p.dead) continue;
+    const heal = Math.min(p.maxHp - p.hp, Math.round(p.maxHp * D.endHealShare));
+    if (heal <= 0) continue;
+    p.hp += heal;
+    ctx.emit({ type: 'heal', targetId: p.id, amount: heal });
+  }
+  for (const id of verdict.loserIds) {
+    const p = ctx.entities.get(id);
+    if (!p || p.dead) continue;
+    removeAuraById(ctx, p, RIFT_KIT_AURA.humbled);
+    ctx.applyAura(p, {
+      id: RIFT_KIT_AURA.humbled,
+      name: RIFT_KIT_NAMES.humbled,
+      kind: 'internal_cd',
+      remaining: D.humbledDurationSec,
+      duration: D.humbledDurationSec,
+      value: D.humbledDamageTakenMult,
+      sourceId: boss.id,
+      school: 'physical',
+      encounterOwned: true,
+    } as Parameters<SimContext['applyAura']>[1]);
+    if (verdict.kind === 'collusion') {
+      ctx.emit({
+        type: 'log',
+        text: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
+        color: '#ff7a5a',
+        pid: id,
+      });
+    } else {
+      ctx.emit({
+        type: 'log',
+        text: 'You lose the challenge and are Humbled: Durgan hits you harder for a while.',
+        color: '#ff7a5a',
+        pid: id,
+      });
+    }
+  }
+  if (verdict.kind === 'collusion') {
+    addScorn(ctx, boss, state);
+    kitYell(ctx, boss, 'Cowards! You waste my time.');
+    return;
+  }
+  if (verdict.winnerId === null) {
     for (const id of [e.aId, e.bId]) {
       ctx.emit({ type: 'log', text: 'The challenge ends in a draw.', color: '#e8b04a', pid: id });
     }
     return;
   }
-  const winner = ctx.entities.get(winnerId);
+  const winner = ctx.entities.get(verdict.winnerId);
   if (!winner || winner.dead) return;
   ctx.applyAura(winner, {
     id: RIFT_KIT_AURA.champion,
@@ -461,9 +521,36 @@ function crown(ctx: SimContext, boss: Entity, winnerId: number | null, e: RiftKi
     type: 'log',
     text: "You win the challenge! Champion's Fury burns in you.",
     color: '#ffd24a',
-    pid: winnerId,
+    pid: verdict.winnerId,
   });
   kitYell(ctx, boss, 'Ha! A worthy champion. Come, then!');
+}
+
+/** Durgan's Scorn: one more stack (up to the cap) for the rest of the fight;
+ *  each adds to everything he deals (shared.ts kitDamageMult, hit_hook.ts). */
+function addScorn(ctx: SimContext, boss: Entity, state: RiftBossKitState): void {
+  const stacks = Math.min(D.scornMaxStacks, state.scornStacks + 1);
+  if (stacks === state.scornStacks) return;
+  state.scornStacks = stacks;
+  state.dirty = true;
+  removeAuraById(ctx, boss, RIFT_KIT_AURA.scorn);
+  ctx.applyAura(boss, {
+    id: RIFT_KIT_AURA.scorn,
+    name: RIFT_KIT_NAMES.scorn,
+    kind: 'internal_cd',
+    remaining: 3600,
+    duration: 3600,
+    permanent: true,
+    value: stacks,
+    stacks,
+    sourceId: boss.id,
+    school: 'physical',
+  } as Parameters<SimContext['applyAura']>[1]);
+}
+
+/** Humbled: Durgan's hits on a duel loser land harder (hit_hook.ts). */
+export function bruteHumbledMult(target: Entity): number {
+  return target.auras.some((a) => a.id === RIFT_KIT_AURA.humbled) ? D.humbledDamageTakenMult : 1;
 }
 
 /** The live social duel behind a kit bout, or null once it ended (a forfeit,
@@ -545,10 +632,18 @@ export function tickBruteEffects(
       continue;
     }
     if (e.phase === 'fight') {
+      // A clean win opens the ring the same tick; otherwise the clock decides.
       if (!duelDecided(e.aStamina, e.bStamina) && e.remaining > 1e-6) continue;
-      const winnerId = duelWinner(e.aId, e.bId, e.aStamina, e.bStamina);
+      const verdict = duelVerdict(
+        e.aId,
+        e.bId,
+        e.aStamina,
+        e.bStamina,
+        e.maxStamina,
+        D.collusionShare,
+      );
       releaseBout(ctx, boss, state, e);
-      crown(ctx, boss, winnerId, e);
+      settle(ctx, boss, state, e, verdict);
       e.phase = 'result';
       e.remaining = D.resultSec;
       e.total = D.resultSec;
@@ -611,5 +706,6 @@ export function clearBrute(ctx: SimContext, boss: Entity | undefined, state: Rif
     boss.riftKitHold = false;
     clearBossBar(boss, RIFT_KIT_NAMES.charge);
     removeAuraById(ctx, boss, RIFT_KIT_AURA.dazed);
+    removeAuraById(ctx, boss, RIFT_KIT_AURA.scorn);
   }
 }

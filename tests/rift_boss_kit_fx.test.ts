@@ -635,6 +635,7 @@ const SCRIPT: RiftKitEffectView[][] = [
       bStamina: 90,
       maxStamina: 100,
       winnerId: phase === 'result' ? 2 : null,
+      verdict: null,
       remaining: 1,
       total: 3,
     },

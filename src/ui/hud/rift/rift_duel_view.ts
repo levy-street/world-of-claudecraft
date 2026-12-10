@@ -14,6 +14,7 @@
 // resolved by an injected lookup (the painter's host passes entityDisplayName over the
 // live roster), so the core never touches a world.
 
+import { RIFT_KIT_TUNING } from '../../../sim/content/rift/rift_boss_kit_tuning';
 import type { RiftBossKitView, RiftKitDuelView } from '../../../sim/rift/rift_boss_kit/types';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 
@@ -34,8 +35,9 @@ export interface RiftDuelState {
   rightFrac: number;
   /** The one line under the bars: countdown, fight clock or verdict. */
   phaseText: string;
-  /** The verdict names the viewer (gold), a rival (neutral), or no one (a draw). */
-  verdict: 'none' | 'you' | 'other' | 'draw';
+  /** The verdict names the viewer (gold), a rival (neutral), no one (a draw), or
+   *  calls the bout thrown (both duelists Humbled, Durgan's Scorn grows). */
+  verdict: 'none' | 'you' | 'other' | 'draw' | 'thrown';
   /** The duelist's how-to-win line ('' for spectators and once the bout is decided). */
   hint: string;
 }
@@ -67,6 +69,16 @@ const WHOLE = { maximumFractionDigits: 0, useGrouping: false } as const;
 /** How long the frame shouts the start once the fight phase opens. */
 export const RIFT_DUEL_FIGHT_CALL_SEC = 1.2;
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+const D = RIFT_KIT_TUNING.duel;
+
+/** The duelist's how-to-win line, every number from the kit tuning the sim reads. */
+export function riftDuelHint(): string {
+  return t('hudChrome.riftDuel.hint', {
+    seconds: formatNumber(D.fightSec, WHOLE),
+    heal: formatNumber(Math.round(D.endHealShare * 100), WHOLE),
+  });
+}
 
 function findDuel(kit: RiftBossKitView | null): RiftKitDuelView | null {
   if (!kit) return null;
@@ -118,6 +130,9 @@ export function riftDuelState(
       duel.total - duel.remaining < RIFT_DUEL_FIGHT_CALL_SEC
         ? t('hudChrome.riftDuel.fight')
         : t('hudChrome.riftDuel.timer', { seconds });
+  } else if (duel.verdict === 'collusion') {
+    out.verdict = 'thrown';
+    out.phaseText = t('hudChrome.riftDuel.thrown');
   } else if (duel.winnerId === null) {
     out.verdict = 'draw';
     out.phaseText = t('hudChrome.riftDuel.draw');
@@ -128,6 +143,6 @@ export function riftDuelState(
     out.verdict = 'other';
     out.phaseText = t('hudChrome.riftDuel.winner', { name: nameOf(duel.winnerId) });
   }
-  out.hint = duelist && duel.phase !== 'result' ? t('hudChrome.riftDuel.hint') : '';
+  out.hint = duelist && duel.phase !== 'result' ? riftDuelHint() : '';
   return out;
 }

@@ -2,12 +2,23 @@
 // and resolution. No SimContext, no rng (callers draw and pass indices), so a
 // Vitest imports every rule directly (tests/rift_boss_kit_rules.test.ts).
 
-import { RIFT_KIT_RANK_KEYS, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
+import {
+  RIFT_KIT_MAX_PLAYERS,
+  RIFT_KIT_RANK_KEYS,
+  RIFT_KIT_TUNING,
+} from '../../content/rift/rift_boss_kit_tuning';
 
 export interface KitPoint {
   id: number;
   x: number;
   z: number;
+}
+
+/** The group size every kit mechanic scales from: the living players in the
+ *  room, never past RIFT_KIT_MAX_PLAYERS (five). A raid-size party that gets
+ *  into a ranked rift meets the five-player kit, not a bigger one. */
+export function kitGroupSize(livingPlayers: number): number {
+  return Math.max(0, Math.min(RIFT_KIT_MAX_PLAYERS, Math.floor(livingPlayers)));
 }
 
 /** Which kit slots a rank budget (RIFT_RANK_MECHANIC_BUDGET) opens: C opens
@@ -115,6 +126,45 @@ export function duelWinner(
   return aStamina > bStamina ? aId : bId;
 }
 
+/** How a settled bout reads (Durgan's duel, feedback round 6).
+ *  - 'clean': one stamina pool emptied; the other duelist wins at once.
+ *  - 'timeout': the clock ran out; whoever dealt MORE stamina damage wins
+ *    (both pools start equal, so that is whoever has more left). A dead-even
+ *    bout has no winner and no loser.
+ *  - 'collusion': the clock ran out with less than `collusionShare` of one
+ *    pool dealt between the two of them: a thrown duel. No winner, and BOTH
+ *    count as losers. */
+export interface DuelVerdict {
+  kind: 'clean' | 'timeout' | 'collusion';
+  winnerId: number | null;
+  loserIds: number[];
+}
+
+export function duelVerdict(
+  aId: number,
+  bId: number,
+  aStamina: number,
+  bStamina: number,
+  maxStamina: number,
+  collusionShare: number,
+): DuelVerdict {
+  if (duelDecided(aStamina, bStamina)) {
+    const winnerId = duelWinner(aId, bId, aStamina, bStamina);
+    const loserIds = winnerId === null ? [aId, bId] : [winnerId === aId ? bId : aId];
+    return { kind: 'clean', winnerId, loserIds };
+  }
+  const dealt = Math.max(0, maxStamina - aStamina) + Math.max(0, maxStamina - bStamina);
+  if (dealt < maxStamina * collusionShare) {
+    return { kind: 'collusion', winnerId: null, loserIds: [aId, bId] };
+  }
+  const winnerId = duelWinner(aId, bId, aStamina, bStamina);
+  return {
+    kind: 'timeout',
+    winnerId,
+    loserIds: winnerId === null ? [] : [winnerId === aId ? bId : aId],
+  };
+}
+
 /** The duel ends early the moment either stamina is empty. */
 export function duelDecided(aStamina: number, bStamina: number): boolean {
   return aStamina <= 0 || bStamina <= 0;
@@ -212,7 +262,13 @@ export function mirrorFound(
 
 /** How many void shards one volley drops for this many living players. */
 export function voidShardCount(livingPlayers: number, base: number, max: number): number {
-  return Math.min(max, base + Math.floor(Math.max(0, livingPlayers - 1) / 2));
+  return Math.min(max, base + Math.floor(Math.max(0, kitGroupSize(livingPlayers) - 1) / 2));
+}
+
+/** How many Skyfall circles one volley drops: one more per extra player,
+ *  capped, and never counting past a five-player group (kitGroupSize). */
+export function skyStrikeCount(livingPlayers: number, base: number, max: number): number {
+  return Math.min(max, base + Math.max(0, kitGroupSize(livingPlayers) - 1));
 }
 
 /** One undertow tick: the point slides `speed * dt` toward the centre, never
@@ -359,8 +415,16 @@ export function segmentDistance(
 /** Ossenth's Grave Divide: how many of `living` players turn to bones (half,
  *  rounded down, but never none: a lone player is the bones half first). */
 export function divideSkeletonCount(living: number): number {
-  if (living <= 0) return 0;
-  return Math.max(1, Math.floor(living / 2));
+  const n = kitGroupSize(living);
+  if (n <= 0) return 0;
+  return Math.max(1, Math.floor(n / 2));
+}
+
+/** The most bones one Grave Divide window ever holds: the larger half of a
+ *  five-player group (the second window turns the first window's living). A
+ *  bigger room still swaps, but never more than this many walk as bones. */
+export function divideMaxBones(): number {
+  return RIFT_KIT_MAX_PLAYERS - divideSkeletonCount(RIFT_KIT_MAX_PLAYERS);
 }
 
 /** Grave Shades raised for a window with `skeletons` bones (none without bones). */

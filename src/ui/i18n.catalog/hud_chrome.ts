@@ -349,7 +349,7 @@ export const hudChromeStrings = {
       rift_bone_wall:
         "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
       rift_bone_burst:
-        'Shatter your own bones into the Gravecaller from up to {burstRange} yd, dealing {burstPct}% of his maximum health, and return to your living form at once.',
+        'Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.',
       // rift_boss_kit/ember.ts dischargeHeat; the meter is the Forge Heat aura.
       rift_heat_discharge:
         'Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second.',
@@ -372,8 +372,11 @@ export const hudChromeStrings = {
     winner: '{name} wins!',
     winnerYou: 'You win!',
     draw: 'A draw!',
+    // The bout ran out with almost no stamina dealt (rules.ts duelVerdict 'collusion').
+    thrown: 'Thrown duel! Both Humbled',
     // Under the bars for the two duelists only, while the bout is undecided.
-    hint: "Empty your rival's stamina, or hold more when time runs out. The winner gains Champion's Fury.",
+    // {seconds} is the fight clock, {heal} the share of health both get back.
+    hint: "Win the duel or outdamage your rival in {seconds} sec. The winner gains Champion's Fury, the loser is Humbled, and a thrown duel Humbles you both. Both heal {heal}% when it ends.",
     // Each stamina bar's accessible name (the bar is a meter; the numbers are not drawn).
     staminaAria: '{name}: {value} of {max} stamina',
   },
@@ -5911,6 +5914,10 @@ export const hudChromeStrings = {
       tether:
         'Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.',
       champion: 'You won the challenge: your damage against the rift boss is increased by {pct}%.',
+      humbled:
+        'You lost the challenge: damage Durgan deals to you is increased by {pct}% for {seconds} sec.',
+      scorn:
+        'A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.',
       riftFury:
         'The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.',
       riftFuryMax:
@@ -5918,7 +5925,7 @@ export const hudChromeStrings = {
       frozenHeart:
         'A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.',
       skeleton:
-        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst the Gravecaller to end it early.',
+        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).',
       skeletonDivide:
         'Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.',
       boneWall: 'A wall of bone absorbs the damage you take.',

@@ -6310,7 +6310,8 @@
   #rift-duel-frame[data-verdict="other"] .rd-phase {
     color: var(--color-rd-win);
   }
-  #rift-duel-frame[data-verdict="draw"] .rd-phase {
+  #rift-duel-frame[data-verdict="draw"] .rd-phase,
+  #rift-duel-frame[data-verdict="thrown"] .rd-phase {
     color: var(--color-rd-draw);
   }
   .rd-hint {

@@ -15,6 +15,7 @@
 
 import {
   RIFT_KIT_AURA,
+  RIFT_KIT_MAX_PLAYERS,
   RIFT_KIT_NAMES,
   RIFT_KIT_TUNING,
 } from '../../content/rift/rift_boss_kit_tuning';
@@ -128,6 +129,12 @@ export function purifyCorruption(ctx: SimContext, p: Entity): boolean {
     wearCorruption(ctx, boss, p, 0);
     const view = corruptionView(state);
     if (view) for (const entry of view.entries) if (entry.id === p.id) entry.value = 0;
+    // The room never holds more pools than a five-player group can make
+    // (RIFT_KIT_MAX_PLAYERS): in a bigger room the oldest dries up first.
+    const pools = state.effects.filter((x) => x.kind === 'pool');
+    for (let i = 0; i <= pools.length - RIFT_KIT_MAX_PLAYERS; i++) {
+      removeEffect(state, pools[i].id);
+    }
     addEffect(state, {
       kind: 'pool',
       id: nextEffectId(state),

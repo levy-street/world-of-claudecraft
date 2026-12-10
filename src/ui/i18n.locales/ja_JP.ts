@@ -25685,8 +25685,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.winner': '{name}の勝利！',
   'hudChrome.riftDuel.winnerYou': 'あなたの勝利！',
   'hudChrome.riftDuel.draw': '引き分け！',
+  'hudChrome.riftDuel.thrown': '八百長の決闘！両者とも屈辱',
   'hudChrome.riftDuel.hint':
-    '相手のスタミナを削り切るか、時間切れの時点でより多く残せば勝ち。勝者はチャンピオンの憤怒を得る。',
+    '{seconds}秒以内に決闘に勝つか、相手より多くのダメージを与えよ。勝者はチャンピオンの憤怒を得て、敗者は屈辱を受ける。わざと負けた決闘では両者とも屈辱を受ける。終了時、両者とも体力が{heal}%回復する。',
   'hudChrome.riftDuel.staminaAria': '{name}：スタミナ {value}/{max}',
   'hudChrome.keybinds.extraAction': 'エクストラアクションボタン',
   'hudChrome.interfaceUnlock.frameNames.extraAction': 'エクストラアクションボタン',
@@ -25696,6 +25697,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。',
   'hudChrome.auraEffect.riftKit.champion':
     '挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。',
+  'hudChrome.auraEffect.riftKit.humbled':
+    '挑戦に敗れた：ダーガンから受けるダメージが{seconds}秒間{pct}%増加する。',
+  'hudChrome.auraEffect.riftKit.scorn':
+    '八百長の決闘が彼の軽蔑を煽った：ダーガンの与えるすべてのダメージが戦闘終了まで{pct}%増加する。八百長の決闘ごとに{per}%ずつ増え、最大{max}%。',
   'hudChrome.auraEffect.riftKit.riftFury':
     'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。{every}秒ごとにさらに{per}%増加する。',
   'hudChrome.auraEffect.riftKit.riftFuryMax':
@@ -25714,6 +25719,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.purify': '浄化',
   'sim.rift.kit.name.duel': 'リフトサンダーの挑戦',
   'sim.rift.kit.name.champion': 'チャンピオンの憤怒',
+  'sim.rift.kit.name.humbled': '屈辱',
+  'sim.rift.kit.name.scorn': 'ダーガンの軽蔑',
   'sim.rift.kit.name.softEnrage': 'リフトの憤怒',
   'sim.rift.kit.yell.tideUndertow': '深淵がお前を故郷へ引き戻す！',
   'sim.rift.kit.yell.tideCorruption': '深淵がお前の内で膿んでいく。',
@@ -25781,11 +25788,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.emberRain': '燃え殻の雹',
   'sim.rift.kit.name.forgeBlast': '炉の爆風',
   'sim.rift.kit.yell.emberRain': '避難所へ入れ、さもなくば燃え尽きろ!',
+  'sim.rift.kit.yell.bruteScorn': '臆病者どもめ！時間の無駄だ。',
   'sim.rift.kit.yell.bruteSolo': '一人きりか? 戦わせる相手もおらんとは。残念だ。',
   'sim.rift.kit.log.corruptionRupture':
     '深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。',
   'sim.rift.kit.log.duelSolo':
     'リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。',
+  'sim.rift.kit.log.duelLost': '挑戦に敗れ、屈辱を受けた：しばらくの間、ダーガンの攻撃が重くなる。',
+  'sim.rift.kit.log.duelThrown': '八百長の決闘だ！両者とも屈辱を受け、ダーガンの軽蔑が募る。',
   'hudChrome.auraEffect.riftKit.silkSnare':
     '絹がまとわりつく:{seconds}秒間、移動速度が{pct}%低下する。ジーラは糸に触れた者に跳びかかるので、慎重にまたぐこと。',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
@@ -25795,13 +25805,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '自らの骨を最大{burstRange}ヤード先の墓を呼ぶ者へ砕き込み、その最大体力の{burstPct}%を与え、すぐに生身の姿に戻る。',
+    'どこからでも自らの骨を砕き、すぐに生身の姿に戻る。墓を呼ぶ者が{burstRange}ヤード以内にいれば、その最大体力の{burstPct}%も与える。それより遠ければ呪いが解けるだけ。',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     '凍てつく心臓が毎秒あなたを凍えさせる。エクストラアクションボタンで{range}ヤード以内の味方に渡せ（届いてから最初の{lock}秒は不可）。{hold}秒より長く持つと全員の上で砕ける。',
   'hudChrome.auraEffect.riftKit.skeleton':
-    '{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂き、味方に壁を築くか、墓を呼ぶ者に炸裂を放って早めに終わらせよ。',
+    '{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂くか、味方に壁を築くか、炸裂でどこからでもすぐに終わらせよ（墓を呼ぶ者が範囲内にいれば彼にも当たる）。',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     '{seconds}秒間、部屋のあなたの側は骨になる：墓の影を傷つけられるのはあなたたちだけで、墓を呼ぶ者は傷つけられない。両側が入れ替わる前に影を爪で裂け。残った影はすべて彼を癒す。',
   'hudChrome.auraEffect.riftKit.boneWall': '骨の壁があなたの受けるダメージを吸収する。',

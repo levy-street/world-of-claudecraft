@@ -25685,8 +25685,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.winner': '{name} 승리!',
   'hudChrome.riftDuel.winnerYou': '승리했습니다!',
   'hudChrome.riftDuel.draw': '무승부!',
+  'hudChrome.riftDuel.thrown': '승부 조작! 둘 다 굴욕',
   'hudChrome.riftDuel.hint':
-    '상대의 기력을 모두 소진시키거나, 시간이 끝났을 때 더 많이 남기세요. 승자는 투사의 격노를 얻습니다.',
+    '{seconds}초 안에 결투에서 이기거나 상대보다 더 많은 피해를 주십시오. 승자는 투사의 격노를 얻고, 패자는 굴욕을 받습니다. 일부러 진 결투는 둘 다 굴욕을 받습니다. 끝나면 둘 다 생명력을 {heal}% 회복합니다.',
   'hudChrome.riftDuel.staminaAria': '{name}: 기력 {value}/{max}',
   'hudChrome.keybinds.extraAction': '추가 행동 버튼',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '추가 행동 버튼',
@@ -25696,6 +25697,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.',
   'hudChrome.auraEffect.riftKit.champion':
     '도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    '도전에서 패배했습니다: {seconds}초 동안 두르간에게 받는 피해가 {pct}% 증가합니다.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    '조작된 결투가 그의 경멸을 키웠습니다: 전투가 끝날 때까지 두르간이 주는 모든 피해가 {pct}% 증가합니다. 조작된 결투마다 {per}%씩 늘어나며, 최대 {max}%입니다.',
   'hudChrome.auraEffect.riftKit.riftFury':
     '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. {every}초마다 {per}%씩 더 증가합니다.',
   'hudChrome.auraEffect.riftKit.riftFuryMax':
@@ -25714,6 +25719,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.purify': '정화',
   'sim.rift.kit.name.duel': '균열파괴자의 도전',
   'sim.rift.kit.name.champion': '투사의 격노',
+  'sim.rift.kit.name.humbled': '굴욕',
+  'sim.rift.kit.name.scorn': '두르간의 경멸',
   'sim.rift.kit.name.softEnrage': '균열의 격노',
   'sim.rift.kit.yell.tideUndertow': '심연이 너를 고향으로 끌어당긴다!',
   'sim.rift.kit.yell.tideCorruption': '심연이 네 안에서 곪아간다.',
@@ -25781,11 +25788,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.emberRain': '잿불 우박',
   'sim.rift.kit.name.forgeBlast': '용광로 폭발',
   'sim.rift.kit.yell.emberRain': '피난처로 들어가라, 아니면 불타라!',
+  'sim.rift.kit.yell.bruteScorn': '겁쟁이들! 내 시간을 낭비하는군.',
   'sim.rift.kit.yell.bruteSolo': '혼자뿐이냐? 맞붙일 상대도 없군. 아쉽구나.',
   'sim.rift.kit.log.corruptionRupture':
     '심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.',
   'sim.rift.kit.log.duelSolo':
     '균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.',
+  'sim.rift.kit.log.duelLost':
+    '도전에서 패배해 굴욕을 받았습니다: 한동안 두르간의 공격이 더 아프게 들어옵니다.',
+  'sim.rift.kit.log.duelThrown': '조작된 결투다! 둘 다 굴욕을 받고, 두르간의 경멸이 커집니다.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     '비단이 달라붙습니다: {seconds}초 동안 이동 속도가 {pct}% 느려집니다. 지라는 실을 건드린 자에게 덮쳐들니 조심해서 넘어가세요.',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
@@ -25795,13 +25806,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '최대 {burstRange}미터 떨어진 무덤부름이에게 자신의 뼈를 터뜨려 그의 최대 생명력의 {burstPct}%만큼 피해를 주고, 즉시 살아 있는 모습으로 돌아옵니다.',
+    '어디서든 자신의 뼈를 터뜨려 즉시 살아 있는 모습으로 돌아옵니다. 무덤부름이가 {burstRange}미터 이내에 있으면 그의 최대 생명력의 {burstPct}%만큼 피해도 줍니다. 더 멀리 있으면 저주만 풀립니다.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     '얼어붙은 심장이 매초 당신을 얼립니다. 추가 행동 버튼으로 {range}미터 이내의 아군에게 넘기십시오(도착한 뒤 처음 {lock}초 동안은 불가). {hold}초보다 오래 쥐고 있으면 모두에게 산산조각 납니다.',
   'hudChrome.auraEffect.riftKit.skeleton':
-    '{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 작동합니다. 되살아난 하수인을 할퀴고, 아군에게 장벽을 세우거나, 무덤부름이에게 폭발을 날려 일찍 끝내십시오.',
+    '{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 사용할 수 있습니다. 되살아난 하수인을 할퀴거나, 아군에게 벽을 세우거나, 폭발로 어디서든 즉시 끝내십시오(무덤부름이가 사거리 안에 있으면 그에게도 적중합니다).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     '{seconds}초 동안 방의 당신 쪽 절반이 뼈가 됩니다: 무덤 그림자를 해칠 수 있는 것은 당신들뿐이며, 무덤부름이는 해칠 수 없습니다. 양쪽이 바뀌기 전에 그림자를 할퀴십시오. 남은 그림자는 모두 그를 치유합니다.',
   'hudChrome.auraEffect.riftKit.boneWall': '뼈 장벽이 받는 피해를 흡수합니다.',

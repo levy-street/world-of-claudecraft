@@ -138,6 +138,8 @@ export interface RiftKitDuelView extends EffectBase {
   bStamina: number;
   maxStamina: number;
   winnerId: number | null;
+  /** How the bout was settled (rules.ts duelVerdict), null until it is. */
+  verdict: 'clean' | 'timeout' | 'collusion' | null;
 }
 /** Durgan: the closed ring threw an outsider back out at (x, z), the point
  *  on the wall they touched (a short flash). */
@@ -428,6 +430,8 @@ export interface RiftBossKitState {
   busy: string | null;
   effects: RiftKitEffectView[];
   furyStacks: number;
+  /** Durgan: stacks of Scorn from thrown duels (each adds to his damage). */
+  scornStacks: number;
   /** Mirror bookkeeping: copy entities, boss hp at the start, backlash ICDs. */
   mirrorHpAtStart: number;
   mirrorCooldowns: Map<number, number>;

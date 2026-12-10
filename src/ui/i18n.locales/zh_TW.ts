@@ -24377,7 +24377,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.winner': '{name}獲勝！',
   'hudChrome.riftDuel.winnerYou': '你贏了！',
   'hudChrome.riftDuel.draw': '平手！',
-  'hudChrome.riftDuel.hint': '耗盡對手的耐力，或在時間結束時保有更多耐力。勝者將獲得勇士之怒。',
+  'hudChrome.riftDuel.thrown': '故意放水！雙方受辱',
+  'hudChrome.riftDuel.hint':
+    '在{seconds}秒內贏下決鬥，或對對手造成更多傷害。勝者獲得勇士之怒，敗者陷入受辱；故意放水則雙方都會受辱。結束時雙方都恢復{heal}%的生命值。',
   'hudChrome.riftDuel.staminaAria': '{name}：耐力{value}/{max}',
   'hudChrome.keybinds.extraAction': '額外動作按鈕',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '額外動作按鈕',
@@ -24386,6 +24388,10 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.riftKit.tether':
     '閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。',
   'hudChrome.auraEffect.riftKit.champion': '你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。',
+  'hudChrome.auraEffect.riftKit.humbled':
+    '你輸掉了挑戰：杜爾根對你造成的傷害提高{pct}%，持續{seconds}秒。',
+  'hudChrome.auraEffect.riftKit.scorn':
+    '故意放水的決鬥激起了他的輕蔑：杜爾根造成的所有傷害提高{pct}%，直到戰鬥結束。每次放水的決鬥再提高{per}%，最多{max}%。',
   'hudChrome.auraEffect.riftKit.riftFury':
     '裂隙在滋養它的主人：其造成的所有傷害提高{pct}%。每{every}秒再提高{per}%。',
   'hudChrome.auraEffect.riftKit.riftFuryMax':
@@ -24404,6 +24410,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.purify': '淨化',
   'sim.rift.kit.name.duel': '碎隙者的挑戰',
   'sim.rift.kit.name.champion': '勇士之怒',
+  'sim.rift.kit.name.humbled': '受辱',
+  'sim.rift.kit.name.scorn': '杜爾根的輕蔑',
   'sim.rift.kit.name.softEnrage': '裂隙之怒',
   'sim.rift.kit.yell.tideUndertow': '深淵要把你拉回故鄉！',
   'sim.rift.kit.yell.tideCorruption': '深淵在你體內潰爛。',
@@ -24471,9 +24479,12 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.name.emberRain': '餘燼之雹',
   'sim.rift.kit.name.forgeBlast': '熔爐爆裂',
   'sim.rift.kit.yell.emberRain': '躲進庇護所，否則就燒成灰吧！',
+  'sim.rift.kit.yell.bruteScorn': '懦夫！你們在浪費我的時間。',
   'sim.rift.kit.yell.bruteSolo': '只有你一個？連個對手都湊不出來。可惜。',
   'sim.rift.kit.log.corruptionRupture': '深淵在你體內破裂！立刻淨化，否則它會不斷撕扯你。',
   'sim.rift.kit.log.duelSolo': '碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。',
+  'sim.rift.kit.log.duelLost': '你輸掉了挑戰，陷入受辱：一段時間內杜爾根對你的攻擊更重。',
+  'sim.rift.kit.log.duelThrown': '故意放水的決鬥！你們雙方都受辱，杜爾根愈發輕蔑。',
   'hudChrome.auraEffect.riftKit.silkSnare':
     '蛛絲纏住了你：移動速度降低{pct}%，持續{seconds}秒。吉拉會撲向觸碰她絲線的人，跨過時要小心。',
   'hudChrome.extraAction.tooltip.rift_heart_pass':
@@ -24483,13 +24494,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '將自己的骸骨在最遠{burstRange}碼處砸向喚墓者，造成其最大生命值{burstPct}%的傷害，並立刻恢復活人形態。',
+    '在任何位置粉碎自己的骸骨，立刻恢復活人形態。若喚墓者在{burstRange}碼內，爆裂還會造成其最大生命值{burstPct}%的傷害；距離更遠時只會解除詛咒。',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     '冰封之心每秒凍傷你。用額外動作按鈕將它傳給{range}碼內的盟友（心臟到達後的前{lock}秒內不可傳遞）。握住超過{hold}秒，它會在所有人身上碎裂。',
   'hudChrome.auraEffect.riftKit.skeleton':
-    '你在{seconds}秒內化為骸骨：法術和攻擊都無法使用，只有骨之快捷列可用。用利爪撕裂復生的爪牙，為盟友築起骨牆，或對喚墓者爆裂以提前結束。',
+    '你化為骸骨{seconds}秒：法術和攻擊全部失效，只能使用骸骨動作條。撕裂復活的爪牙、為盟友築起骨牆，或隨時隨地用爆裂立刻結束此形態（若喚墓者在範圍內也會命中他）。',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     '你所在的半邊房間在{seconds}秒內化為骸骨：只有你們能傷害墓穴之影，而你們無法傷害喚墓者。在兩邊交換之前用利爪撕裂墓穴之影，否則每個殘存的影子都會治療他。',
   'hudChrome.auraEffect.riftKit.boneWall': '骨牆吸收你受到的傷害。',

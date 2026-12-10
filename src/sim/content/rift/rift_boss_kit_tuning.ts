@@ -52,6 +52,14 @@ export function riftKitBossFor(templateId: string): RiftKitBoss | null {
     : null;
 }
 
+/** Every kit mechanic is tuned for a FIVE-player group (PARTY_MAX). A ranked
+ *  rift can still hold more (a raid-size party gets in), so each kit reads
+ *  its group size through rules.ts kitGroupSize, which never counts past this:
+ *  target counts, splits, shards, pools and adds stop growing at five. Boss
+ *  health and damage are flat per rank (rift/ranks.ts) and never read the
+ *  group size at all. */
+export const RIFT_KIT_MAX_PLAYERS = 5;
+
 export const RIFT_KIT_TUNING = {
   /** Cadence multiplier once the tempo slot is live (A and S). */
   tempoCadenceMult: 0.75,
@@ -263,7 +271,9 @@ export const RIFT_KIT_TUNING = {
     firstSec: 14,
     everySec: 45,
     countdownSec: 3,
-    fightSec: 10,
+    /** The bout ends the moment one stamina pool empties; if neither does in
+     *  this long, whoever dealt MORE stamina damage wins (feedback round 6). */
+    fightSec: 15,
     resultSec: 2,
     /** The ring: radius, and how far beside the boss it is drawn. */
     ringRadius: 3.6,
@@ -278,6 +288,24 @@ export const RIFT_KIT_TUNING = {
     /** The winner's reward against the boss. */
     championDurationSec: 20,
     championDamageMult: 1.5,
+    /** Whenever a bout is settled (a clean win, the timeout, or the collusion
+     *  verdict), BOTH duelists get this share of their max health back, so
+     *  stepping out of the ring never leaves a hole to heal. */
+    endHealShare: 0.2,
+    /** The loser is Humbled: Durgan's hits (melee and kit) on them land for
+     *  this much more, for this long. The multiplier is the Dazed one he
+     *  takes himself against a pillar (charge.dazedDamageTakenMult), so a
+     *  thrown duel costs exactly what a good pillar bait earns. */
+    humbledDamageTakenMult: 1.25,
+    humbledDurationSec: 20,
+    /** Anti-collusion: a bout that runs out the clock with less than this
+     *  share of ONE stamina pool dealt between the two of them is a thrown
+     *  duel. Both are Humbled and Durgan gains a stack of Scorn. */
+    collusionShare: 0.2,
+    /** Scorn: each stack adds this to everything Durgan deals, for the rest
+     *  of the fight (Rift Fury's per-stack step), up to `scornMaxStacks`. */
+    scornDmgPerStack: 0.1,
+    scornMaxStacks: 5,
   },
   /** Durgan (B+): stone pillars rise round him at the pull; once every one is
    *  broken, a fresh set rises `respawnSec` later. */
@@ -560,6 +588,8 @@ export const RIFT_KIT_NAMES = {
   purify: 'Purify',
   duel: "Riftsunder's Challenge",
   champion: "Champion's Fury",
+  humbled: 'Humbled',
+  scorn: "Durgan's Scorn",
   softEnrage: 'Rift Fury',
   // phase 2
   heart: 'Frozen Heart',
@@ -601,6 +631,8 @@ export const RIFT_KIT_AURA = {
   tetherSlow: 'rift_kit_tether_slow',
   corruption: 'rift_kit_corruption',
   champion: 'rift_kit_champion',
+  humbled: 'rift_kit_humbled',
+  scorn: 'rift_kit_scorn',
   softEnrage: 'rift_kit_rift_fury',
   duelHold: 'rift_kit_duel_watch',
   // phase 2

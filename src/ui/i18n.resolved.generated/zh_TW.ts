@@ -998,7 +998,7 @@ export const zh_TW: EnTranslations = {
         "rift_heart_pass": "將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。附近沒有盟友時，它會擊碎最近的冰封迴響(兩者一起碎裂)；連迴響也沒有時，你會把它砸向首領：首領被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的傷害，心臟在{lodgeSec}秒後回到你手中。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。",
         "rift_bone_claw": "撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。若你以奧森斯為目標，或範圍內沒有爪牙，則改為撕裂他，造成其最大生命值{clawBossPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。",
         "rift_bone_wall": "為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。",
-        "rift_bone_burst": "將自己的骸骨在最遠{burstRange}碼處砸向喚墓者，造成其最大生命值{burstPct}%的傷害，並立刻恢復活人形態。",
+        "rift_bone_burst": "在任何位置粉碎自己的骸骨，立刻恢復活人形態。若喚墓者在{burstRange}碼內，爆裂還會造成其最大生命值{burstPct}%的傷害；距離更遠時只會解除詛咒。",
         "rift_heat_discharge": "將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。"
       }
     },
@@ -1013,7 +1013,8 @@ export const zh_TW: EnTranslations = {
       "winner": "{name}獲勝！",
       "winnerYou": "你贏了！",
       "draw": "平手！",
-      "hint": "耗盡對手的耐力，或在時間結束時保有更多耐力。勝者將獲得勇士之怒。",
+      "thrown": "故意放水！雙方受辱",
+      "hint": "在{seconds}秒內贏下決鬥，或對對手造成更多傷害。勝者獲得勇士之怒，敗者陷入受辱；故意放水則雙方都會受辱。結束時雙方都恢復{heal}%的生命值。",
       "staminaAria": "{name}：耐力{value}/{max}"
     },
     "vehicle": {
@@ -4732,10 +4733,12 @@ export const zh_TW: EnTranslations = {
         "corruption": "腐化條滿時會在你體內破裂並保持滿值，每{pulse}秒撕扯你一次，直到你被淨化。按下額外動作按鈕上的淨化，並原地不動{channel}秒即可將其洗去。",
         "tether": "閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。",
         "champion": "你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。",
+        "humbled": "你輸掉了挑戰：杜爾根對你造成的傷害提高{pct}%，持續{seconds}秒。",
+        "scorn": "故意放水的決鬥激起了他的輕蔑：杜爾根造成的所有傷害提高{pct}%，直到戰鬥結束。每次放水的決鬥再提高{per}%，最多{max}%。",
         "riftFury": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%。每{every}秒再提高{per}%。",
         "riftFuryMax": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%，已達到最大強度。",
         "frozenHeart": "冰封之心每秒凍傷你。用額外動作按鈕將它傳給{range}碼內的盟友（心臟到達後的前{lock}秒內不可傳遞）。握住超過{hold}秒，它會在所有人身上碎裂。",
-        "skeleton": "你在{seconds}秒內化為骸骨：法術和攻擊都無法使用，只有骨之快捷列可用。用利爪撕裂復生的爪牙，為盟友築起骨牆，或對喚墓者爆裂以提前結束。",
+        "skeleton": "你化為骸骨{seconds}秒：法術和攻擊全部失效，只能使用骸骨動作條。撕裂復活的爪牙、為盟友築起骨牆，或隨時隨地用爆裂立刻結束此形態（若喚墓者在範圍內也會命中他）。",
         "skeletonDivide": "你所在的半邊房間在{seconds}秒內化為骸骨：只有你們能傷害墓穴之影，而你們無法傷害喚墓者。在兩邊交換之前用利爪撕裂墓穴之影，否則每個殘存的影子都會治療他。",
         "boneWall": "骨牆吸收你受到的傷害。",
         "silkSnare": "蛛絲纏住了你：移動速度降低{pct}%，持續{seconds}秒。吉拉會撲向觸碰她絲線的人，跨過時要小心。",
@@ -14677,6 +14680,8 @@ export const zh_TW: EnTranslations = {
           "purify": "淨化",
           "duel": "碎隙者的挑戰",
           "champion": "勇士之怒",
+          "humbled": "受辱",
+          "scorn": "杜爾根的輕蔑",
           "softEnrage": "裂隙之怒",
           "heart": "冰封之心",
           "heartShatter": "心臟碎裂",
@@ -14724,7 +14729,8 @@ export const zh_TW: EnTranslations = {
           "bruteCharge": "無處可逃！",
           "bruteDazed": "呃啊！我的頭！",
           "bruteSolo": "只有你一個？連個對手都湊不出來。可惜。",
-          "emberRain": "躲進庇護所，否則就燒成灰吧！"
+          "emberRain": "躲進庇護所，否則就燒成灰吧！",
+          "bruteScorn": "懦夫！你們在浪費我的時間。"
         },
         "log": {
           "corruptionMarked": "深淵腐化滲入了你的身體。在它破裂之前淨化它！",
@@ -14736,7 +14742,9 @@ export const zh_TW: EnTranslations = {
           "skeletonCursed": "你的血肉剝落了。使用你的骨之快捷列：用利爪撕裂爪牙，為盟友築起骨牆，或對他爆裂。",
           "shadesMend": "墓穴之影沉入奧森斯體內，修補了他的骨骼。",
           "corruptionRupture": "深淵在你體內破裂！立刻淨化，否則它會不斷撕扯你。",
-          "duelSolo": "碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。"
+          "duelSolo": "碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。",
+          "duelLost": "你輸掉了挑戰，陷入受辱：一段時間內杜爾根對你的攻擊更重。",
+          "duelThrown": "故意放水的決鬥！你們雙方都受辱，杜爾根愈發輕蔑。"
         }
       }
     },
