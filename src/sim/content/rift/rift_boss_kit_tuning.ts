@@ -288,20 +288,24 @@ export const RIFT_KIT_TUNING = {
     /** The winner's reward against the boss. */
     championDurationSec: 20,
     championDamageMult: 1.5,
-    /** Whenever a bout is settled (a clean win, the timeout, or the collusion
-     *  verdict), BOTH duelists get this share of their max health back, so
-     *  stepping out of the ring never leaves a hole to heal. */
+    /** Whenever a bout is settled (a clean win or the timeout), BOTH duelists
+     *  get this share of their max health back, so stepping out of the ring
+     *  never leaves a hole to heal. */
     endHealShare: 0.2,
-    /** The loser is Humbled: Durgan's hits (melee and kit) on them land for
-     *  this much more, for this long. The multiplier is the Dazed one he
-     *  takes himself against a pillar (charge.dazedDamageTakenMult), so a
-     *  thrown duel costs exactly what a good pillar bait earns. */
+    /** Throwing is judged by ACTIVITY, never by damage dealt, so a healer
+     *  against a damage dealer stays fair: a duelist FIGHTS when they were
+     *  busy (casting, on the global cooldown, or within `hitCreditSec` of
+     *  landing a hit on their rival) for at least `fightActiveShare` of the
+     *  bout's elapsed fight time. Heals and shields on themself count. */
+    fightActiveShare: 0.5,
+    hitCreditSec: 1.5,
+    /** A thrown duel (either duelist did not fight): BOTH are Humbled, so
+     *  Durgan's hits (melee and kit) on them land for this much more, for
+     *  this long, and he gains a stack of Scorn. The multiplier is the Dazed
+     *  one he takes himself against a pillar (charge.dazedDamageTakenMult).
+     *  A loser who fought pays nothing. */
     humbledDamageTakenMult: 1.25,
     humbledDurationSec: 20,
-    /** Anti-collusion: a bout that runs out the clock with less than this
-     *  share of ONE stamina pool dealt between the two of them is a thrown
-     *  duel. Both are Humbled and Durgan gains a stack of Scorn. */
-    collusionShare: 0.2,
     /** Scorn: each stack adds this to everything Durgan deals, for the rest
      *  of the fight (Rift Fury's per-stack step), up to `scornMaxStacks`. */
     scornDmgPerStack: 0.1,

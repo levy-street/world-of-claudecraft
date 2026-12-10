@@ -1014,7 +1014,7 @@ export const pl_PL: EnTranslations = {
       "winnerYou": "You win!",
       "draw": "A draw!",
       "thrown": "Thrown duel! Both Humbled",
-      "hint": "Win the duel or outdamage your rival in {seconds} sec. The winner gains Champion's Fury, the loser is Humbled, and a thrown duel Humbles you both. Both heal {heal}% when it ends.",
+      "hint": "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
       "staminaAria": "{name}: {value} of {max} stamina"
     },
     "vehicle": {
@@ -4733,7 +4733,7 @@ export const pl_PL: EnTranslations = {
         "corruption": "When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
         "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
         "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
-        "humbled": "You lost the challenge: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
+        "humbled": "The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
         "scorn": "A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.",
         "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
         "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
@@ -14743,7 +14743,6 @@ export const pl_PL: EnTranslations = {
           "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
           "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
           "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
-          "duelLost": "You lose the challenge and are Humbled: Durgan hits you harder for a while.",
           "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
         }
       }

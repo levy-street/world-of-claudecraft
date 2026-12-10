@@ -8,8 +8,9 @@
 // Abyssal Corruption kills when it runs out and the Extra Action washes it off;
 // the Lightning Tether slows both ends and snaps past its distance; Zhyra's silk
 // slows whoever touches a strand; Champion's Fury
-// is the duel winner's damage against the boss; Humbled is the duel loser's
-// extra damage taken from Durgan and Durgan's Scorn his thrown-duel stacks; Rift Fury is the boss's growing
+// is the duel winner's damage against the boss; Humbled is a thrown duel's
+// extra damage taken from Durgan and Durgan's Scorn his thrown-duel stacks;
+// Rift Fury is the boss's growing
 // soft enrage, read from the live stack count. Pinned by
 // tests/rift_kit_aura_effect.test.ts.
 

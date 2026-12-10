@@ -20363,7 +20363,6 @@ export type TranslationKeyFlat =
   | 'sim.rift.kit.log.corruptionMarked'
   | 'sim.rift.kit.log.corruptionRupture'
   | 'sim.rift.kit.log.duelDraw'
-  | 'sim.rift.kit.log.duelLost'
   | 'sim.rift.kit.log.duelSolo'
   | 'sim.rift.kit.log.duelThrown'
   | 'sim.rift.kit.log.duelWon'

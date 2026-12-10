@@ -25687,7 +25687,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.draw': '引き分け！',
   'hudChrome.riftDuel.thrown': '八百長の決闘！両者とも屈辱',
   'hudChrome.riftDuel.hint':
-    '{seconds}秒以内に決闘に勝つか、相手より多くのダメージを与えよ。勝者はチャンピオンの憤怒を得て、敗者は屈辱を受ける。わざと負けた決闘では両者とも屈辱を受ける。終了時、両者とも体力が{heal}%回復する。',
+    '{seconds}秒以内に決闘に勝つか相手より多くのダメージを与え、アビリティを使い続けよ。どちらかが何もせずにいれば両者とも屈辱を受け、ダーガンが強くなる。勝者はチャンピオンの憤怒を得る。終了時、両者とも体力が{heal}%回復する。',
   'hudChrome.riftDuel.staminaAria': '{name}：スタミナ {value}/{max}',
   'hudChrome.keybinds.extraAction': 'エクストラアクションボタン',
   'hudChrome.interfaceUnlock.frameNames.extraAction': 'エクストラアクションボタン',
@@ -25698,7 +25698,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.riftKit.champion':
     '挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。',
   'hudChrome.auraEffect.riftKit.humbled':
-    '挑戦に敗れた：ダーガンから受けるダメージが{seconds}秒間{pct}%増加する。',
+    '挑戦が放棄された：ダーガンから受けるダメージが{seconds}秒間{pct}%増加する。',
   'hudChrome.auraEffect.riftKit.scorn':
     '八百長の決闘が彼の軽蔑を煽った：ダーガンの与えるすべてのダメージが戦闘終了まで{pct}%増加する。八百長の決闘ごとに{per}%ずつ増え、最大{max}%。',
   'hudChrome.auraEffect.riftKit.riftFury':
@@ -25794,7 +25794,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。',
   'sim.rift.kit.log.duelSolo':
     'リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。',
-  'sim.rift.kit.log.duelLost': '挑戦に敗れ、屈辱を受けた：しばらくの間、ダーガンの攻撃が重くなる。',
   'sim.rift.kit.log.duelThrown': '八百長の決闘だ！両者とも屈辱を受け、ダーガンの軽蔑が募る。',
   'hudChrome.auraEffect.riftKit.silkSnare':
     '絹がまとわりつく:{seconds}秒間、移動速度が{pct}%低下する。ジーラは糸に触れた者に跳びかかるので、慎重にまたぐこと。',

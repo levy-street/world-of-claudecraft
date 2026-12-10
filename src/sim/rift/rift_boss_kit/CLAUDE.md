@@ -73,8 +73,11 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   `rift/ranks.ts`). Pinned for 5 and 10 players by
   `tests/rift_boss_kit_feedback6.test.ts`.
 - Durgan's duel settles through `rules.ts duelVerdict`: a clean win ends it at
-  once; at the timeout the bigger stamina damage wins; under `collusionShare`
-  dealt in total it is a thrown duel (both Humbled, Durgan gains Scorn). Both
-  duelists always heal `endHealShare` of max health when it settles.
+  once; at the timeout the bigger stamina damage wins. Throwing is judged by
+  ACTIVITY, never damage (healer against damage dealer stays fair): a duelist
+  busy (casting, on the GCD, or within `hitCreditSec` of a landed hit) for
+  under `fightActiveShare` of the elapsed fight did not fight (`duelFought`),
+  and then BOTH are Humbled and Durgan gains Scorn. A loser who fought pays
+  nothing. Both duelists always heal `endHealShare` of max health.
 - Every English string here (bar names, yells, log lines) has a client matcher
   row (`src/ui/sim_i18n.ts`) in the same change (S3 guard).

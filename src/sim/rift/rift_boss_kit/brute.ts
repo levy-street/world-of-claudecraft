@@ -8,11 +8,13 @@
 //       compensation of any kind. First to empty the other wins at once (the
 //       ring opens that tick); if nobody does in 15 s, whoever dealt more
 //       stamina damage wins. Both duelists get a fifth of their health back
-//       when it is settled. The winner earns Champion's Fury against him; the
-//       loser is Humbled (his hits land harder on them for a while), so
-//       throwing the bout is never the fast way out. A bout run down with
-//       almost no stamina dealt is a thrown duel: BOTH are Humbled and he
-//       gains a stack of Scorn. Everyone else keeps fighting him outside.
+//       when it is settled. The winner earns Champion's Fury against him; a
+//       loser who fought pays nothing. Throwing is judged by ACTIVITY, never
+//       by damage (a healer against a damage dealer stays fair): a duelist
+//       who was not casting, on the global cooldown or landing hits for at
+//       least half the bout did not fight, and then BOTH are Humbled (his
+//       hits land harder on them for a while) and he gains a stack of Scorn.
+//       Everyone else keeps fighting him outside.
 //       A picked tank hands the boss over: he is forced onto the highest-threat
 //       player outside the ring for the bout, and comes back to the tank by
 //       threat afterwards. With only the two duelists in the room he stands and
@@ -39,6 +41,7 @@ import {
   clampIntoRing,
   type DuelVerdict,
   duelDecided,
+  duelFought,
   duelRingCenter,
   duelStaminaPool,
   duelVerdict,
@@ -415,6 +418,7 @@ export function startDuel(
     total: D.countdownSec,
   });
   state.busy = 'duel';
+  state.duelActivity.clear();
   kitYell(ctx, boss, 'You two! Fight for my amusement!');
   return true;
 }
@@ -444,8 +448,8 @@ function releaseBout(
   state.duelForcedTargetId = null;
 }
 
-/** Settle a bout: both duelists heal, the winner earns Champion's Fury, every
- *  loser is Humbled, and a thrown duel also feeds Durgan a stack of Scorn. */
+/** Settle a bout: both duelists heal, the winner earns Champion's Fury, and a
+ *  thrown duel Humbles both and feeds Durgan a stack of Scorn. */
 function settle(
   ctx: SimContext,
   boss: Entity,
@@ -454,7 +458,7 @@ function settle(
   verdict: DuelVerdict,
 ): void {
   e.winnerId = verdict.winnerId;
-  e.verdict = verdict.kind;
+  e.verdict = verdict.thrown ? 'collusion' : verdict.kind;
   for (const id of [e.aId, e.bId]) {
     const p = ctx.entities.get(id);
     if (!p || p.dead) continue;
@@ -463,7 +467,7 @@ function settle(
     p.hp += heal;
     ctx.emit({ type: 'heal', targetId: p.id, amount: heal });
   }
-  for (const id of verdict.loserIds) {
+  for (const id of verdict.penalizedIds) {
     const p = ctx.entities.get(id);
     if (!p || p.dead) continue;
     removeAuraById(ctx, p, RIFT_KIT_AURA.humbled);
@@ -478,26 +482,16 @@ function settle(
       school: 'physical',
       encounterOwned: true,
     } as Parameters<SimContext['applyAura']>[1]);
-    if (verdict.kind === 'collusion') {
-      ctx.emit({
-        type: 'log',
-        text: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
-        color: '#ff7a5a',
-        pid: id,
-      });
-    } else {
-      ctx.emit({
-        type: 'log',
-        text: 'You lose the challenge and are Humbled: Durgan hits you harder for a while.',
-        color: '#ff7a5a',
-        pid: id,
-      });
-    }
+    ctx.emit({
+      type: 'log',
+      text: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
+      color: '#ff7a5a',
+      pid: id,
+    });
   }
-  if (verdict.kind === 'collusion') {
+  if (verdict.thrown) {
     addScorn(ctx, boss, state);
     kitYell(ctx, boss, 'Cowards! You waste my time.');
-    return;
   }
   if (verdict.winnerId === null) {
     for (const id of [e.aId, e.bId]) {
@@ -548,7 +542,7 @@ function addScorn(ctx: SimContext, boss: Entity, state: RiftBossKitState): void 
   } as Parameters<SimContext['applyAura']>[1]);
 }
 
-/** Humbled: Durgan's hits on a duel loser land harder (hit_hook.ts). */
+/** Humbled: Durgan's hits on a thrown duel's duelists land harder (hit_hook.ts). */
 export function bruteHumbledMult(target: Entity): number {
   return target.auras.some((a) => a.id === RIFT_KIT_AURA.humbled) ? D.humbledDamageTakenMult : 1;
 }
@@ -632,15 +626,22 @@ export function tickBruteEffects(
       continue;
     }
     if (e.phase === 'fight') {
+      if (a && b) {
+        trackActivity(state, a);
+        trackActivity(state, b);
+      }
       // A clean win opens the ring the same tick; otherwise the clock decides.
       if (!duelDecided(e.aStamina, e.bStamina) && e.remaining > 1e-6) continue;
+      const elapsed = Math.max(0, e.total - Math.max(0, e.remaining));
+      const fought = (id: number) =>
+        duelFought(state.duelActivity.get(id)?.activeSec ?? 0, elapsed, D.fightActiveShare);
       const verdict = duelVerdict(
         e.aId,
         e.bId,
         e.aStamina,
         e.bStamina,
-        e.maxStamina,
-        D.collusionShare,
+        fought(e.aId),
+        fought(e.bId),
       );
       releaseBout(ctx, boss, state, e);
       settle(ctx, boss, state, e, verdict);
@@ -653,6 +654,18 @@ export function tickBruteEffects(
     }
     if (e.remaining <= 1e-6) removeEffect(state, e.id);
   }
+}
+
+/** One fight tick of a duelist's activity: busy while casting, on the global
+ *  cooldown, or within `hitCreditSec` of landing a hit on their rival. */
+function trackActivity(state: RiftBossKitState, p: Entity): void {
+  let book = state.duelActivity.get(p.id);
+  if (!book) {
+    book = { activeSec: 0, hitSec: 0 };
+    state.duelActivity.set(p.id, book);
+  }
+  if (p.castingAbility !== null || p.gcdRemaining > 0 || book.hitSec > 0) book.activeSec += DT;
+  book.hitSec = Math.max(0, book.hitSec - DT);
 }
 
 /** The wall flashes where an outsider touched it (once per `repelFlashSec`
@@ -694,6 +707,10 @@ export function duelAbsorbHit(
       if (aHitsB) e.bStamina = Math.max(0, e.bStamina - amount);
       else e.aStamina = Math.max(0, e.aStamina - amount);
       state.dirty = true;
+      // A landed hit on the rival is activity (auto attacks included).
+      const book = state.duelActivity.get(attackerId) ?? { activeSec: 0, hitSec: 0 };
+      book.hitSec = D.hitCreditSec;
+      state.duelActivity.set(attackerId, book);
     }
     return true;
   }

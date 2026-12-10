@@ -1416,7 +1416,6 @@ export const en = {
             'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
           duelSolo:
             "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
-          duelLost: 'You lose the challenge and are Humbled: Durgan hits you harder for a while.',
           duelThrown: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
         },
       },

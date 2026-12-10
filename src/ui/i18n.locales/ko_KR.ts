@@ -25687,7 +25687,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.draw': '무승부!',
   'hudChrome.riftDuel.thrown': '승부 조작! 둘 다 굴욕',
   'hudChrome.riftDuel.hint':
-    '{seconds}초 안에 결투에서 이기거나 상대보다 더 많은 피해를 주십시오. 승자는 투사의 격노를 얻고, 패자는 굴욕을 받습니다. 일부러 진 결투는 둘 다 굴욕을 받습니다. 끝나면 둘 다 생명력을 {heal}% 회복합니다.',
+    '{seconds}초 안에 결투에서 이기거나 상대보다 더 많은 피해를 주고, 능력을 계속 사용하십시오. 둘 중 하나라도 가만히 있으면 둘 다 굴욕을 받고 두르간이 강해집니다. 승자는 투사의 격노를 얻습니다. 끝나면 둘 다 생명력을 {heal}% 회복합니다.',
   'hudChrome.riftDuel.staminaAria': '{name}: 기력 {value}/{max}',
   'hudChrome.keybinds.extraAction': '추가 행동 버튼',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '추가 행동 버튼',
@@ -25698,7 +25698,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.riftKit.champion':
     '도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.',
   'hudChrome.auraEffect.riftKit.humbled':
-    '도전에서 패배했습니다: {seconds}초 동안 두르간에게 받는 피해가 {pct}% 증가합니다.',
+    '도전이 조작되었습니다: {seconds}초 동안 두르간에게 받는 피해가 {pct}% 증가합니다.',
   'hudChrome.auraEffect.riftKit.scorn':
     '조작된 결투가 그의 경멸을 키웠습니다: 전투가 끝날 때까지 두르간이 주는 모든 피해가 {pct}% 증가합니다. 조작된 결투마다 {per}%씩 늘어나며, 최대 {max}%입니다.',
   'hudChrome.auraEffect.riftKit.riftFury':
@@ -25794,8 +25794,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.',
   'sim.rift.kit.log.duelSolo':
     '균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.',
-  'sim.rift.kit.log.duelLost':
-    '도전에서 패배해 굴욕을 받았습니다: 한동안 두르간의 공격이 더 아프게 들어옵니다.',
   'sim.rift.kit.log.duelThrown': '조작된 결투다! 둘 다 굴욕을 받고, 두르간의 경멸이 커집니다.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     '비단이 달라붙습니다: {seconds}초 동안 이동 속도가 {pct}% 느려집니다. 지라는 실을 건드린 자에게 덮쳐들니 조심해서 넘어가세요.',

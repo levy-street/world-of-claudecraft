@@ -372,11 +372,11 @@ export const hudChromeStrings = {
     winner: '{name} wins!',
     winnerYou: 'You win!',
     draw: 'A draw!',
-    // The bout ran out with almost no stamina dealt (rules.ts duelVerdict 'collusion').
+    // Either duelist did not fight (rules.ts duelFought): the view's 'collusion' verdict.
     thrown: 'Thrown duel! Both Humbled',
     // Under the bars for the two duelists only, while the bout is undecided.
     // {seconds} is the fight clock, {heal} the share of health both get back.
-    hint: "Win the duel or outdamage your rival in {seconds} sec. The winner gains Champion's Fury, the loser is Humbled, and a thrown duel Humbles you both. Both heal {heal}% when it ends.",
+    hint: "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
     // Each stamina bar's accessible name (the bar is a meter; the numbers are not drawn).
     staminaAria: '{name}: {value} of {max} stamina',
   },
@@ -5915,7 +5915,7 @@ export const hudChromeStrings = {
         'Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.',
       champion: 'You won the challenge: your damage against the rift boss is increased by {pct}%.',
       humbled:
-        'You lost the challenge: damage Durgan deals to you is increased by {pct}% for {seconds} sec.',
+        'The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.',
       scorn:
         'A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.',
       riftFury:

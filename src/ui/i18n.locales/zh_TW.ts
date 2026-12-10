@@ -24379,7 +24379,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftDuel.draw': '平手！',
   'hudChrome.riftDuel.thrown': '故意放水！雙方受辱',
   'hudChrome.riftDuel.hint':
-    '在{seconds}秒內贏下決鬥，或對對手造成更多傷害。勝者獲得勇士之怒，敗者陷入受辱；故意放水則雙方都會受辱。結束時雙方都恢復{heal}%的生命值。',
+    '在{seconds}秒內贏下決鬥或對對手造成更多傷害，並持續使用技能：只要你們有一方站著不動，雙方都會受辱，杜爾根也會變強。勝者獲得勇士之怒。結束時雙方都恢復{heal}%的生命值。',
   'hudChrome.riftDuel.staminaAria': '{name}：耐力{value}/{max}',
   'hudChrome.keybinds.extraAction': '額外動作按鈕',
   'hudChrome.interfaceUnlock.frameNames.extraAction': '額外動作按鈕',
@@ -24389,7 +24389,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。',
   'hudChrome.auraEffect.riftKit.champion': '你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。',
   'hudChrome.auraEffect.riftKit.humbled':
-    '你輸掉了挑戰：杜爾根對你造成的傷害提高{pct}%，持續{seconds}秒。',
+    '這場挑戰被放水了：杜爾根對你造成的傷害提高{pct}%，持續{seconds}秒。',
   'hudChrome.auraEffect.riftKit.scorn':
     '故意放水的決鬥激起了他的輕蔑：杜爾根造成的所有傷害提高{pct}%，直到戰鬥結束。每次放水的決鬥再提高{per}%，最多{max}%。',
   'hudChrome.auraEffect.riftKit.riftFury':
@@ -24483,7 +24483,6 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.bruteSolo': '只有你一個？連個對手都湊不出來。可惜。',
   'sim.rift.kit.log.corruptionRupture': '深淵在你體內破裂！立刻淨化，否則它會不斷撕扯你。',
   'sim.rift.kit.log.duelSolo': '碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。',
-  'sim.rift.kit.log.duelLost': '你輸掉了挑戰，陷入受辱：一段時間內杜爾根對你的攻擊更重。',
   'sim.rift.kit.log.duelThrown': '故意放水的決鬥！你們雙方都受辱，杜爾根愈發輕蔑。',
   'hudChrome.auraEffect.riftKit.silkSnare':
     '蛛絲纏住了你：移動速度降低{pct}%，持續{seconds}秒。吉拉會撲向觸碰她絲線的人，跨過時要小心。',

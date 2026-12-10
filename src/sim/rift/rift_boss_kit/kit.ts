@@ -293,6 +293,7 @@ function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBo
     effects: [],
     furyStacks: 0,
     scornStacks: 0,
+    duelActivity: new Map(),
     mirrorHpAtStart: boss.hp,
     mirrorCooldowns: new Map(),
     duelForcedTargetId: null,

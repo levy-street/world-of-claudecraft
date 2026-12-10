@@ -432,6 +432,9 @@ export interface RiftBossKitState {
   furyStacks: number;
   /** Durgan: stacks of Scorn from thrown duels (each adds to his damage). */
   scornStacks: number;
+  /** Durgan: each duelist's busy seconds in the current bout, and the credit
+   *  left from their last landed hit (brute.ts trackActivity). */
+  duelActivity: Map<number, { activeSec: number; hitSec: number }>;
   /** Mirror bookkeeping: copy entities, boss hp at the start, backlash ICDs. */
   mirrorHpAtStart: number;
   mirrorCooldowns: Map<number, number>;
