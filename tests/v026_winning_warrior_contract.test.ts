@@ -103,8 +103,8 @@ describe('v0.26 winning Warrior release contracts', () => {
         mastery: {
           name: 'Master Armorer',
           description:
-            'While wielding a two-handed weapon, all damage you deal is increased by 10%.',
-          effect: { global: { masteryTwoHandDmgPct: 0.1 } },
+            'While wielding a two-handed weapon, all damage you deal is increased by 25%.',
+          effect: { global: { masteryTwoHandDmgPct: 0.25 } },
         },
       },
       {

@@ -291,6 +291,8 @@ import { applyTemporalHourglass } from './temporal_hourglass';
 import { warlockFearBreakThreshold } from './warlock_fear';
 import { applyBlacktideReturnSpeed } from './warlock_talents';
 import { placeOrRecallUmbralAnchor } from './warlock_utility';
+import { consumeExtraRage, extraRageApplies } from './warrior_extra_rage';
+import { maybeProcSuddenDeath, weaponStrikeRollsSuddenDeath } from './warrior_sudden_death';
 
 export { SWEEP_MULT } from './area_echo';
 
@@ -753,6 +755,9 @@ export function runEffects(
           weaponMult *= edictMult;
           bonus = Math.round(bonus * edictMult);
         }
+        if (eff.extraRage && extraRageApplies(ability, eff.extraRage, target)) {
+          bonus += consumeExtraRage(ctx, p, meta, eff.extraRage);
+        }
         const hunterStrike =
           meta.cls === 'hunter' &&
           (ability.id === 'raptor_strike' || ability.id === 'mongoose_bite');
@@ -835,6 +840,10 @@ export function runEffects(
             }
           },
         });
+        // Sudden Death (Arms): a landed weapon strike rolls the same proc as a
+        // landed auto. Early Grave itself never re-arms its own window.
+        if (hit && weaponStrikeRollsSuddenDeath(ability.id))
+          maybeProcSuddenDeath(ctx, p, meta, true);
         if (hit && hunterStrike) {
           onFieldcraftWeaponStrike(ctx, p, target, ability.id, landedDamage);
           onHunterPrimaryDamage(ctx, p, target, res, landedDamage);

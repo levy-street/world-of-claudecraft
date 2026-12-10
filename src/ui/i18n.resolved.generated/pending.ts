@@ -9,25 +9,55 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "es_ES": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "fr_FR": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "fr_CA": [
+    "entities.abilities.execute.specNote_arms"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "de_DE": [
+    "entities.abilities.execute.specNote_arms"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "entities.abilities.execute.specNote_arms"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "nl_NL": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "pl_PL": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "id_ID": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "tr_TR": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "sv_SE": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "vi_VN": [
+    "entities.abilities.execute.specNote_arms"
+  ],
+  "da_DK": [
+    "entities.abilities.execute.specNote_arms"
+  ]
 };

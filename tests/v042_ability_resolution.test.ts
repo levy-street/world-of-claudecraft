@@ -433,7 +433,6 @@ describe('Cost tail: draining curse tax, Measured Fury discount, Aether Surge ch
     sim.player.resource = 100;
     const known = knownEntry(sim, 'mortal_strike');
     sim.castAbility('mortal_strike');
-    sim.tick();
     expect(sim.player.resource).toBe(100 - Math.round(known.cost * 0.9));
   });
 });

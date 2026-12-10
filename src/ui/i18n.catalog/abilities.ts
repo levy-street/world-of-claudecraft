@@ -317,6 +317,9 @@ const classAbilityNamesEn = {
         'execute',
         'Early Grave',
         'Attempt to finish off a wounded foe, causing {damage} damage. Only usable on enemies below 20% health.',
+        {
+          arms: 'Battlecraft: deals your weapon damage plus that amount instead, and if the target is below 20% health it also spends up to 30 more of your rage, adding 15 damage per point, even if it misses.',
+        },
       ],
       ['slam', 'Brute Swing', 'Slams the opponent for weapon damage plus {damage}.'],
       [
@@ -1848,7 +1851,7 @@ const classAbilityNamesEn = {
       [
         'sudden_death',
         'Sudden Death',
-        'Your auto-attacks have a chance to let you cast Early Grave on a target at any health, costing no rage. (Arms)',
+        'When your auto-attacks or weapon-damage abilities other than Early Grave hit, you have a 15% chance to make your next Early Grave within 10 sec usable at any health and free of its rage cost. Against a target above 20% health it spends no extra rage. (Arms)',
       ],
       [
         'storm_bolt',

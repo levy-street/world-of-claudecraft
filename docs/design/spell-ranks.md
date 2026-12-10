@@ -40,7 +40,7 @@
 
 | Ability | Learn | Cost | Cast/CD | Effects |
 |---|---|---|---|---|
-| `execute` | 14 | 15 | inst | `requiresTargetHpBelow: 0.2`, directDamage 60–75 |
+| `execute` | 14 | 15 | inst | `requiresTargetHpBelow: 0.2`, directDamage 60 to 75; Arms resolves `ARMS_EARLY_GRAVE_EFFECTS` instead: weaponStrike +40, below 20% health converts up to 30 extra rage at 15 per point |
 | `slam` | 16 | 15 | 1.5s cast | weaponStrike +25 |
 | `cleave` | 18 | 20 | inst | aoeDamage 20–26, radius 5 (caster-centered) |
 

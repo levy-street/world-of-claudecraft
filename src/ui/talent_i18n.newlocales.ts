@@ -7,7 +7,7 @@ export const TALENT_NEW: Record<
 > = {
   cs_CZ: {
     masteryDescriptions: {
-      arms: 'Pokud máš v rukou obouruční zbraň, způsobuješ o 10 % vyšší poškození.',
+      arms: 'Pokud máš v rukou obouruční zbraň, způsobuješ o 25 % vyšší poškození.',
     },
     statLabels: {
       str: 'Síla',
@@ -66,7 +66,7 @@ export const TALENT_NEW: Record<
   },
   da_DK: {
     masteryDescriptions: {
-      arms: 'Mens du fører et tohåndsvåben, forøges al skade du gør med 10%.',
+      arms: 'Mens du fører et tohåndsvåben, forøges al skade du gør med 25%.',
     },
     statLabels: {
       str: 'Styrke',
@@ -119,7 +119,7 @@ export const TALENT_NEW: Record<
   },
   id_ID: {
     masteryDescriptions: {
-      arms: 'Saat menggunakan senjata dua tangan, semua kerusakan yang kamu berikan meningkat sebesar 10%.',
+      arms: 'Saat menggunakan senjata dua tangan, semua kerusakan yang kamu berikan meningkat sebesar 25%.',
     },
     statLabels: {
       str: 'Kekuatan',
@@ -180,7 +180,7 @@ export const TALENT_NEW: Record<
   },
   nl_NL: {
     masteryDescriptions: {
-      arms: 'Terwijl je een tweehandswapen draagt, richt je 10% meer schade aan.',
+      arms: 'Terwijl je een tweehandswapen draagt, richt je 25% meer schade aan.',
     },
     statLabels: {
       str: 'Kracht',
@@ -237,7 +237,7 @@ export const TALENT_NEW: Record<
     reduce: (target, amount, perRank) => 'Verlaagt ' + target + ' met ' + amount + perRank + '.',
   },
   pl_PL: {
-    masteryDescriptions: { arms: 'Dzierżąc broń dwuręczną, zadajesz o 10% większe obrażenia.' },
+    masteryDescriptions: { arms: 'Dzierżąc broń dwuręczną, zadajesz o 25% większe obrażenia.' },
     statLabels: {
       str: 'Siła',
       agi: 'Zręczność',
@@ -294,7 +294,7 @@ export const TALENT_NEW: Record<
     reduce: (target, amount, perRank) => 'Zmniejsza ' + target + ' o ' + amount + perRank + '.',
   },
   sv_SE: {
-    masteryDescriptions: { arms: 'När du bär ett tvåhandsvapen ökar all skada du gör med 10 %.' },
+    masteryDescriptions: { arms: 'När du bär ett tvåhandsvapen ökar all skada du gör med 25 %.' },
     statLabels: {
       str: 'Styrka',
       agi: 'Smidighet',
@@ -345,7 +345,7 @@ export const TALENT_NEW: Record<
     reduce: (target, amount, perRank) => 'Minskar ' + target + ' med ' + amount + perRank + '.',
   },
   tr_TR: {
-    masteryDescriptions: { arms: 'İki elli silah kuşanırken verdiğin tüm hasar %10 artar.' },
+    masteryDescriptions: { arms: 'İki elli silah kuşanırken verdiğin tüm hasar %25 artar.' },
     statLabels: {
       str: 'Güç',
       agi: 'Çeviklik',
@@ -397,7 +397,7 @@ export const TALENT_NEW: Record<
   },
   vi_VN: {
     masteryDescriptions: {
-      arms: 'Khi trang bị vũ khí hai tay, toàn bộ sát thương bạn gây ra tăng 10%.',
+      arms: 'Khi trang bị vũ khí hai tay, toàn bộ sát thương bạn gây ra tăng 25%.',
     },
     statLabels: {
       str: 'Sức Mạnh',

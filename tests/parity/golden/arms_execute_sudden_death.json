@@ -1,0 +1,1993 @@
+{
+  "scenario": "arms_execute_sudden_death",
+  "seed": 1031,
+  "sampleEvery": 4,
+  "ticks": 196,
+  "coverage": [
+    "Sudden Death roll on landed Arms weapon strikes (combat/warrior_sudden_death.ts)",
+    "Early Grave weaponStrike + execute-window extra rage (combat/warrior_extra_rage.ts)",
+    "free Early Grave above 20% keeps its rage",
+    "Fury Early Grave stays the shared rage builder"
+  ],
+  "draws": 1739,
+  "drawDigest": "d7809ad4",
+  "frames": [
+    {
+      "tick": 0,
+      "time": 0,
+      "nextId": 1012,
+      "state": "caf53a89",
+      "events": "741638a5",
+      "rng": {
+        "draws": 0,
+        "digest": "811c9dc5"
+      },
+      "label": "init",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {},
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {},
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 46,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3600,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 99,
+          "comboUntil": -1,
+          "critChance": 0.06,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.06,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "healPower": 5,
+          "hp": 100,
+          "id": 1004,
+          "kind": "player",
+          "level": 1,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 100,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 20,
+            "armor": 144,
+            "int": 10,
+            "spi": 11,
+            "sta": 23,
+            "str": 23
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 4,
+      "time": 0.2,
+      "nextId": 1013,
+      "state": "654a6be8",
+      "events": "0ac41f8c",
+      "rng": {
+        "draws": 12,
+        "digest": "25744211"
+      }
+    },
+    {
+      "tick": 8,
+      "time": 0.4,
+      "nextId": 1013,
+      "state": "b5dc152e",
+      "events": "741638a5",
+      "rng": {
+        "draws": 12,
+        "digest": "25744211"
+      }
+    },
+    {
+      "tick": 12,
+      "time": 0.6,
+      "nextId": 1013,
+      "state": "ec1286fa",
+      "events": "bb79e56b",
+      "rng": {
+        "draws": 16,
+        "digest": "455cfb6f"
+      }
+    },
+    {
+      "tick": 16,
+      "time": 0.8,
+      "nextId": 1013,
+      "state": "17e6db5d",
+      "events": "741638a5",
+      "rng": {
+        "draws": 16,
+        "digest": "455cfb6f"
+      }
+    },
+    {
+      "tick": 20,
+      "time": 1,
+      "nextId": 1013,
+      "state": "e826b50c",
+      "events": "def3f5b8",
+      "rng": {
+        "draws": 16,
+        "digest": "455cfb6f"
+      }
+    },
+    {
+      "tick": 24,
+      "time": 1.2,
+      "nextId": 1013,
+      "state": "5b8c6588",
+      "events": "3e9fb7d8",
+      "rng": {
+        "draws": 20,
+        "digest": "23006482"
+      }
+    },
+    {
+      "tick": 28,
+      "time": 1.4,
+      "nextId": 1013,
+      "state": "346ede4a",
+      "events": "741638a5",
+      "rng": {
+        "draws": 20,
+        "digest": "23006482"
+      }
+    },
+    {
+      "tick": 32,
+      "time": 1.6,
+      "nextId": 1013,
+      "state": "fb4c3e7d",
+      "events": "6e36d141",
+      "rng": {
+        "draws": 24,
+        "digest": "67e56c35"
+      }
+    },
+    {
+      "tick": 36,
+      "time": 1.8,
+      "nextId": 1013,
+      "state": "e299e104",
+      "events": "741638a5",
+      "rng": {
+        "draws": 24,
+        "digest": "67e56c35"
+      }
+    },
+    {
+      "tick": 40,
+      "time": 2,
+      "nextId": 1013,
+      "state": "f838fb69",
+      "events": "741638a5",
+      "rng": {
+        "draws": 24,
+        "digest": "67e56c35"
+      }
+    },
+    {
+      "tick": 44,
+      "time": 2.2,
+      "nextId": 1013,
+      "state": "f3cdc185",
+      "events": "4371c5a5",
+      "rng": {
+        "draws": 57,
+        "digest": "84d1636a"
+      }
+    },
+    {
+      "tick": 48,
+      "time": 2.4,
+      "nextId": 1013,
+      "state": "2850b501",
+      "events": "741638a5",
+      "rng": {
+        "draws": 77,
+        "digest": "6b8100d2"
+      }
+    },
+    {
+      "tick": 52,
+      "time": 2.6,
+      "nextId": 1013,
+      "state": "dfc13555",
+      "events": "4de00ce5",
+      "rng": {
+        "draws": 118,
+        "digest": "f40121e0"
+      }
+    },
+    {
+      "tick": 56,
+      "time": 2.8,
+      "nextId": 1013,
+      "state": "e82d6b98",
+      "events": "741638a5",
+      "rng": {
+        "draws": 140,
+        "digest": "a385090e"
+      }
+    },
+    {
+      "tick": 60,
+      "time": 3,
+      "nextId": 1013,
+      "state": "eb3de087",
+      "events": "741638a5",
+      "rng": {
+        "draws": 162,
+        "digest": "af1020de"
+      }
+    },
+    {
+      "tick": 64,
+      "time": 3.2,
+      "nextId": 1013,
+      "state": "85c09a04",
+      "events": "d18a57a5",
+      "rng": {
+        "draws": 208,
+        "digest": "2d63cd1b"
+      }
+    },
+    {
+      "tick": 68,
+      "time": 3.4,
+      "nextId": 1013,
+      "state": "2f1ef024",
+      "events": "741638a5",
+      "rng": {
+        "draws": 241,
+        "digest": "a8e95602"
+      }
+    },
+    {
+      "tick": 72,
+      "time": 3.6,
+      "nextId": 1013,
+      "state": "dfae9cf6",
+      "events": "8aa6b2a9",
+      "rng": {
+        "draws": 288,
+        "digest": "e652c6e1"
+      }
+    },
+    {
+      "tick": 76,
+      "time": 3.8,
+      "nextId": 1013,
+      "state": "ddab143c",
+      "events": "ff0171fd",
+      "rng": {
+        "draws": 327,
+        "digest": "d4aabe9c"
+      }
+    },
+    {
+      "tick": 80,
+      "time": 4,
+      "nextId": 1013,
+      "state": "d6ed6d95",
+      "events": "741638a5",
+      "rng": {
+        "draws": 361,
+        "digest": "984b7a17"
+      }
+    },
+    {
+      "tick": 84,
+      "time": 4.2,
+      "nextId": 1013,
+      "state": "757cc977",
+      "events": "aaee9609",
+      "rng": {
+        "draws": 411,
+        "digest": "4a1a15b7"
+      }
+    },
+    {
+      "tick": 88,
+      "time": 4.4,
+      "nextId": 1013,
+      "state": "8b09a4b2",
+      "events": "741638a5",
+      "rng": {
+        "draws": 428,
+        "digest": "a3715a1d"
+      }
+    },
+    {
+      "tick": 92,
+      "time": 4.6,
+      "nextId": 1013,
+      "state": "6aa5ba7b",
+      "events": "9dfb080a",
+      "rng": {
+        "draws": 470,
+        "digest": "79f937ce"
+      }
+    },
+    {
+      "tick": 96,
+      "time": 4.8,
+      "nextId": 1013,
+      "state": "27e48279",
+      "events": "741638a5",
+      "rng": {
+        "draws": 525,
+        "digest": "15222f15"
+      }
+    },
+    {
+      "tick": 100,
+      "time": 5,
+      "nextId": 1013,
+      "state": "c91877dc",
+      "events": "741638a5",
+      "rng": {
+        "draws": 577,
+        "digest": "5929ffb2"
+      }
+    },
+    {
+      "tick": 104,
+      "time": 5.2,
+      "nextId": 1013,
+      "state": "24ba8ebf",
+      "events": "77d10ffa",
+      "rng": {
+        "draws": 620,
+        "digest": "9df7e3d5"
+      }
+    },
+    {
+      "tick": 108,
+      "time": 5.4,
+      "nextId": 1013,
+      "state": "a26d89a0",
+      "events": "741638a5",
+      "rng": {
+        "draws": 657,
+        "digest": "58843e15"
+      }
+    },
+    {
+      "tick": 112,
+      "time": 5.6,
+      "nextId": 1013,
+      "state": "63133142",
+      "events": "3d6178c1",
+      "rng": {
+        "draws": 707,
+        "digest": "793508ec"
+      }
+    },
+    {
+      "tick": 116,
+      "time": 5.8,
+      "nextId": 1013,
+      "state": "e8e89f2c",
+      "events": "741638a5",
+      "rng": {
+        "draws": 758,
+        "digest": "b447487e"
+      }
+    },
+    {
+      "tick": 120,
+      "time": 6,
+      "nextId": 1013,
+      "state": "3b7cca53",
+      "events": "741638a5",
+      "rng": {
+        "draws": 803,
+        "digest": "94433ce3"
+      }
+    },
+    {
+      "tick": 124,
+      "time": 6.2,
+      "nextId": 1013,
+      "state": "3fa92ae8",
+      "events": "f837e389",
+      "rng": {
+        "draws": 882,
+        "digest": "9c2cb988"
+      }
+    },
+    {
+      "tick": 128,
+      "time": 6.4,
+      "nextId": 1013,
+      "state": "88a20f11",
+      "events": "741638a5",
+      "rng": {
+        "draws": 919,
+        "digest": "aff6975f"
+      }
+    },
+    {
+      "tick": 132,
+      "time": 6.6,
+      "nextId": 1013,
+      "state": "d6198578",
+      "events": "15fe75b5",
+      "rng": {
+        "draws": 961,
+        "digest": "b68950e4"
+      }
+    },
+    {
+      "tick": 136,
+      "time": 6.8,
+      "nextId": 1013,
+      "state": "04e4853c",
+      "events": "741638a5",
+      "rng": {
+        "draws": 989,
+        "digest": "6e376b81"
+      }
+    },
+    {
+      "tick": 140,
+      "time": 7,
+      "nextId": 1013,
+      "state": "96996540",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1026,
+        "digest": "519aa6bd"
+      }
+    },
+    {
+      "tick": 144,
+      "time": 7.2,
+      "nextId": 1013,
+      "state": "cb839d15",
+      "events": "768dfa97",
+      "rng": {
+        "draws": 1070,
+        "digest": "320d2a16"
+      }
+    },
+    {
+      "tick": 148,
+      "time": 7.4,
+      "nextId": 1013,
+      "state": "cb9d6263",
+      "events": "47c929d8",
+      "rng": {
+        "draws": 1112,
+        "digest": "b189c58b"
+      }
+    },
+    {
+      "tick": 152,
+      "time": 7.6,
+      "nextId": 1013,
+      "state": "58cbe057",
+      "events": "8b0c8ebe",
+      "rng": {
+        "draws": 1158,
+        "digest": "de5debba"
+      }
+    },
+    {
+      "tick": 156,
+      "time": 7.8,
+      "nextId": 1013,
+      "state": "31da0fe7",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1202,
+        "digest": "b5d2b83e"
+      }
+    },
+    {
+      "tick": 160,
+      "time": 8,
+      "nextId": 1013,
+      "state": "a3e8d24f",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1253,
+        "digest": "125c64ec"
+      }
+    },
+    {
+      "tick": 164,
+      "time": 8.2,
+      "nextId": 1013,
+      "state": "cde845ed",
+      "events": "226aea9c",
+      "rng": {
+        "draws": 1307,
+        "digest": "1989ce9c"
+      }
+    },
+    {
+      "tick": 168,
+      "time": 8.4,
+      "nextId": 1013,
+      "state": "8f54f411",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1353,
+        "digest": "2b2004a6"
+      }
+    },
+    {
+      "tick": 172,
+      "time": 8.6,
+      "nextId": 1013,
+      "state": "1689c049",
+      "events": "3ab184bb",
+      "rng": {
+        "draws": 1404,
+        "digest": "d0831367"
+      }
+    },
+    {
+      "tick": 176,
+      "time": 8.8,
+      "nextId": 1013,
+      "state": "5ed14b9f",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1474,
+        "digest": "e1d42cdb"
+      }
+    },
+    {
+      "tick": 180,
+      "time": 9,
+      "nextId": 1013,
+      "state": "8aedacc1",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1533,
+        "digest": "ec40e0bb"
+      }
+    },
+    {
+      "tick": 180,
+      "time": 9,
+      "nextId": 1013,
+      "state": "8aedacc1",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1533,
+        "digest": "ec40e0bb"
+      },
+      "label": "weapon-strikes",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 4469,
+            "damageTaken": 145
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 4469
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "varkhul_forgebreaker",
+              "worn_sword"
+            ],
+            "visited": [
+              "poi:eastbrook_vale:eastbrook_docks",
+              "quality:legendary"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "col_first_legendary",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_specialized",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "varkhul_forgebreaker"
+          },
+          "equipmentInstance": {
+            "mainhand": {
+              "guid": "da71c30c-395b-8b32-8344-3bb87ac73ba6",
+              "provenance": {
+                "at": 0,
+                "by": "Adventurer",
+                "source": "world",
+                "zone": "eastbrook_vale"
+              }
+            }
+          },
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            },
+            {
+              "count": 1,
+              "itemId": "worn_sword"
+            },
+            {
+              "count": 1,
+              "itemId": "eastbrook_buckler"
+            }
+          ],
+          "lifetimeXp": 167200,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {
+              "varkhul_forgebreaker": 1
+            },
+            "firstFind": {
+              "varkhul_forgebreaker": {}
+            },
+            "illuminatedPages": [
+              "professions_forgebreaker"
+            ],
+            "recent": [
+              "varkhul_forgebreaker"
+            ]
+          },
+          "renown": 65,
+          "talents": {
+            "rows": {},
+            "spec": "arms"
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "abilityCharges": {
+            "overpower": {
+              "charges": 1,
+              "maxCharges": 2,
+              "recharge": 1,
+              "rechargeLength": 5,
+              "recharges": [
+                1,
+                2.5,
+                4
+              ]
+            }
+          },
+          "aiState": "idle",
+          "attackPower": 210,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3591,
+              "school": "physical",
+              "sourceId": 1004
+            },
+            {
+              "duration": 15,
+              "id": "overpower",
+              "kind": "overpower_charge",
+              "name": "Redhand",
+              "remaining": 14,
+              "school": "physical",
+              "sourceId": 1004,
+              "stacks": 1,
+              "value": 0.2
+            }
+          ],
+          "autoAttack": true,
+          "combatTimer": 0.5,
+          "comboUntil": -1,
+          "cooldowns": [
+            [
+              "breachmaker",
+              44.5
+            ]
+          ],
+          "critChance": 0.079,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.079,
+          "facing": 1.570796,
+          "fallStartY": -2,
+          "fiveSecondRule": 108,
+          "gcdRemaining": 1,
+          "healPower": 5,
+          "hp": 1014,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 1132,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -93.5,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "resource": 91,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 58,
+            "armor": 414,
+            "int": 10,
+            "spi": 11,
+            "sta": 92,
+            "str": 105
+          },
+          "swingTimer": 1.95,
+          "targetId": 1012,
+          "templateId": "warrior",
+          "weapon": {
+            "max": 115,
+            "min": 77,
+            "speed": 3.6
+          }
+        },
+        {
+          "aggroTargetId": 1004,
+          "aiState": "attack",
+          "auras": [
+            {
+              "duration": 10,
+              "id": "mortal_strike",
+              "kind": "mortal_wound",
+              "name": "Maiming Strike",
+              "remaining": 8.5,
+              "school": "physical",
+              "sourceId": 1004,
+              "value": 0.5
+            },
+            {
+              "duration": 6,
+              "id": "deep_wounds",
+              "kind": "dot",
+              "name": "Gaping Wounds",
+              "remaining": 4.5,
+              "school": "physical",
+              "sourceId": 1004,
+              "tickInterval": 3,
+              "tickTimer": 1.5,
+              "value": 21
+            },
+            {
+              "duration": 8,
+              "id": "breachmaker_vuln",
+              "kind": "vuln_source",
+              "name": "Breachmaker",
+              "remaining": 7.5,
+              "school": "physical",
+              "sourceId": 1004,
+              "value": 0.2
+            }
+          ],
+          "autoAttack": true,
+          "combatTimer": 0.5,
+          "comboUntil": -1,
+          "critChance": 0.05,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.570796,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "hp": 195531,
+          "id": 1012,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 200000,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "spawnPos": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "stats": {
+            "armor": 190
+          },
+          "swingTimer": 1.05,
+          "tappedById": 1004,
+          "targetId": 1004,
+          "templateId": "forest_wolf",
+          "threat": [
+            [
+              1004,
+              4759.8
+            ]
+          ],
+          "weapon": {
+            "max": 42,
+            "min": 27,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 184,
+      "time": 9.2,
+      "nextId": 1013,
+      "state": "f165d4c7",
+      "events": "780b972f",
+      "rng": {
+        "draws": 1583,
+        "digest": "e75bdf4c"
+      }
+    },
+    {
+      "tick": 188,
+      "time": 9.4,
+      "nextId": 1013,
+      "state": "619b8159",
+      "events": "2c65504a",
+      "rng": {
+        "draws": 1628,
+        "digest": "469e8dfa"
+      }
+    },
+    {
+      "tick": 188,
+      "time": 9.4,
+      "nextId": 1013,
+      "state": "619b8159",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1628,
+        "digest": "469e8dfa"
+      },
+      "label": "arms-early-grave",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 5593,
+            "damageTaken": 145
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 5593
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "varkhul_forgebreaker",
+              "worn_sword"
+            ],
+            "visited": [
+              "poi:eastbrook_vale:eastbrook_docks",
+              "quality:legendary"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "col_first_legendary",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_specialized",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "varkhul_forgebreaker"
+          },
+          "equipmentInstance": {
+            "mainhand": {
+              "guid": "da71c30c-395b-8b32-8344-3bb87ac73ba6",
+              "provenance": {
+                "at": 0,
+                "by": "Adventurer",
+                "source": "world",
+                "zone": "eastbrook_vale"
+              }
+            }
+          },
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            },
+            {
+              "count": 1,
+              "itemId": "worn_sword"
+            },
+            {
+              "count": 1,
+              "itemId": "eastbrook_buckler"
+            }
+          ],
+          "lifetimeXp": 167200,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {
+              "varkhul_forgebreaker": 1
+            },
+            "firstFind": {
+              "varkhul_forgebreaker": {}
+            },
+            "illuminatedPages": [
+              "professions_forgebreaker"
+            ],
+            "recent": [
+              "varkhul_forgebreaker"
+            ]
+          },
+          "renown": 65,
+          "talents": {
+            "rows": {},
+            "spec": "arms"
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "abilityCharges": {
+            "overpower": {
+              "charges": 1,
+              "maxCharges": 2,
+              "recharge": 0.6,
+              "rechargeLength": 5,
+              "recharges": [
+                0.6,
+                2.1,
+                3.6
+              ]
+            }
+          },
+          "aiState": "idle",
+          "attackPower": 210,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3590.6,
+              "school": "physical",
+              "sourceId": 1004
+            },
+            {
+              "duration": 15,
+              "id": "overpower",
+              "kind": "overpower_charge",
+              "name": "Redhand",
+              "remaining": 13.6,
+              "school": "physical",
+              "sourceId": 1004,
+              "stacks": 1,
+              "value": 0.2
+            }
+          ],
+          "autoAttack": true,
+          "combatTimer": 0.2,
+          "comboUntil": -1,
+          "cooldowns": [
+            [
+              "breachmaker",
+              44.1
+            ]
+          ],
+          "critChance": 0.079,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.079,
+          "facing": 1.570796,
+          "fallStartY": -2,
+          "fiveSecondRule": 108.4,
+          "gcdRemaining": 1.3,
+          "healPower": 5,
+          "hp": 1014,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 1132,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -93.5,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "resource": 60,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 58,
+            "armor": 414,
+            "int": 10,
+            "spi": 11,
+            "sta": 92,
+            "str": 105
+          },
+          "swingTimer": 1.55,
+          "targetId": 1012,
+          "templateId": "warrior",
+          "weapon": {
+            "max": 115,
+            "min": 77,
+            "speed": 3.6
+          }
+        },
+        {
+          "aggroTargetId": 1004,
+          "aiState": "attack",
+          "auras": [
+            {
+              "duration": 10,
+              "id": "mortal_strike",
+              "kind": "mortal_wound",
+              "name": "Maiming Strike",
+              "remaining": 8.1,
+              "school": "physical",
+              "sourceId": 1004,
+              "value": 0.5
+            },
+            {
+              "duration": 6,
+              "id": "deep_wounds",
+              "kind": "dot",
+              "name": "Gaping Wounds",
+              "remaining": 4.1,
+              "school": "physical",
+              "sourceId": 1004,
+              "tickInterval": 3,
+              "tickTimer": 1.1,
+              "value": 21
+            },
+            {
+              "duration": 8,
+              "id": "breachmaker_vuln",
+              "kind": "vuln_source",
+              "name": "Breachmaker",
+              "remaining": 7.1,
+              "school": "physical",
+              "sourceId": 1004,
+              "value": 0.2
+            }
+          ],
+          "autoAttack": true,
+          "combatTimer": 0.2,
+          "comboUntil": -1,
+          "critChance": 0.05,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.570796,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "hp": 179735,
+          "id": 1012,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 200000,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "spawnPos": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "stats": {
+            "armor": 190
+          },
+          "swingTimer": 0.65,
+          "tappedById": 1004,
+          "targetId": 1004,
+          "templateId": "forest_wolf",
+          "threat": [
+            [
+              1004,
+              5883.8
+            ]
+          ],
+          "weapon": {
+            "max": 42,
+            "min": 27,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 192,
+      "time": 9.6,
+      "nextId": 1014,
+      "state": "8d5b7497",
+      "events": "39470ef3",
+      "rng": {
+        "draws": 1686,
+        "digest": "15cfc8b2"
+      }
+    },
+    {
+      "tick": 196,
+      "time": 9.8,
+      "nextId": 1014,
+      "state": "28eb4272",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1739,
+        "digest": "d7809ad4"
+      }
+    },
+    {
+      "tick": 196,
+      "time": 9.8,
+      "nextId": 1014,
+      "state": "28eb4272",
+      "events": "741638a5",
+      "rng": {
+        "draws": 1739,
+        "digest": "d7809ad4"
+      },
+      "label": "final",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 5593,
+            "damageTaken": 145
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 5593
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "varkhul_forgebreaker",
+              "worn_sword"
+            ],
+            "visited": [
+              "poi:eastbrook_vale:eastbrook_docks",
+              "quality:legendary"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "col_first_legendary",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_specialized",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "varkhul_forgebreaker"
+          },
+          "equipmentInstance": {
+            "mainhand": {
+              "guid": "da71c30c-395b-8b32-8344-3bb87ac73ba6",
+              "provenance": {
+                "at": 0,
+                "by": "Adventurer",
+                "source": "world",
+                "zone": "eastbrook_vale"
+              }
+            }
+          },
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            },
+            {
+              "count": 1,
+              "itemId": "worn_sword"
+            },
+            {
+              "count": 1,
+              "itemId": "eastbrook_buckler"
+            }
+          ],
+          "lifetimeXp": 167200,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {
+              "varkhul_forgebreaker": 1
+            },
+            "firstFind": {
+              "varkhul_forgebreaker": {}
+            },
+            "illuminatedPages": [
+              "professions_forgebreaker"
+            ],
+            "recent": [
+              "varkhul_forgebreaker"
+            ]
+          },
+          "renown": 65,
+          "talents": {
+            "rows": {},
+            "spec": "arms"
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        },
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 76
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 76
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_specialized",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1013,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 167200,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 65,
+          "talents": {
+            "rows": {},
+            "spec": "fury"
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "abilityCharges": {
+            "overpower": {
+              "charges": 1,
+              "maxCharges": 2,
+              "recharge": 0.2,
+              "rechargeLength": 5,
+              "recharges": [
+                0.2,
+                1.7,
+                3.2
+              ]
+            }
+          },
+          "aiState": "idle",
+          "attackPower": 210,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3590.2,
+              "school": "physical",
+              "sourceId": 1004
+            },
+            {
+              "duration": 15,
+              "id": "overpower",
+              "kind": "overpower_charge",
+              "name": "Redhand",
+              "remaining": 13.2,
+              "school": "physical",
+              "sourceId": 1004,
+              "stacks": 1,
+              "value": 0.2
+            }
+          ],
+          "autoAttack": true,
+          "combatTimer": 0.6,
+          "comboUntil": -1,
+          "cooldowns": [
+            [
+              "breachmaker",
+              43.7
+            ]
+          ],
+          "critChance": 0.079,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.079,
+          "facing": 1.570796,
+          "fallStartY": -2,
+          "fiveSecondRule": 108.8,
+          "gcdRemaining": 0.9,
+          "healPower": 5,
+          "hp": 1014,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 1132,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -93.5,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "resource": 60,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 58,
+            "armor": 414,
+            "int": 10,
+            "spi": 11,
+            "sta": 92,
+            "str": 105
+          },
+          "swingTimer": 1.15,
+          "targetId": 1012,
+          "templateId": "warrior",
+          "weapon": {
+            "max": 115,
+            "min": 77,
+            "speed": 3.6
+          }
+        },
+        {
+          "aggroTargetId": 1004,
+          "aiState": "attack",
+          "auras": [
+            {
+              "duration": 10,
+              "id": "mortal_strike",
+              "kind": "mortal_wound",
+              "name": "Maiming Strike",
+              "remaining": 7.7,
+              "school": "physical",
+              "sourceId": 1004,
+              "value": 0.5
+            },
+            {
+              "duration": 6,
+              "id": "deep_wounds",
+              "kind": "dot",
+              "name": "Gaping Wounds",
+              "remaining": 3.7,
+              "school": "physical",
+              "sourceId": 1004,
+              "tickInterval": 3,
+              "tickTimer": 0.7,
+              "value": 21
+            },
+            {
+              "duration": 8,
+              "id": "breachmaker_vuln",
+              "kind": "vuln_source",
+              "name": "Breachmaker",
+              "remaining": 6.7,
+              "school": "physical",
+              "sourceId": 1004,
+              "value": 0.2
+            }
+          ],
+          "autoAttack": true,
+          "combatTimer": 0.4,
+          "comboUntil": -1,
+          "critChance": 0.05,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.570796,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "hp": 29924,
+          "id": 1012,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 200000,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "spawnPos": {
+            "x": -92,
+            "y": -2,
+            "z": -58
+          },
+          "stats": {
+            "armor": 190
+          },
+          "swingTimer": 0.25,
+          "tappedById": 1004,
+          "targetId": 1004,
+          "templateId": "forest_wolf",
+          "threat": [
+            [
+              1004,
+              5883.8
+            ],
+            [
+              1013,
+              76
+            ]
+          ],
+          "weapon": {
+            "max": 42,
+            "min": 27,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "idle",
+          "attackPower": 132,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "berserker_stance",
+              "kind": "berserker_stance",
+              "name": "Berserker Stance",
+              "remaining": 3599.6,
+              "school": "physical",
+              "sourceId": 1013
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 0.4,
+          "comboUntil": -1,
+          "cooldowns": [
+            [
+              "execute",
+              5.6
+            ]
+          ],
+          "critChance": 0.1495,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": -2,
+          "fiveSecondRule": 99.4,
+          "gcdRemaining": 1.1,
+          "healPower": 5,
+          "hp": 822,
+          "id": 1013,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 822,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -92,
+            "y": -2,
+            "z": -59.5
+          },
+          "potionCooldownUntil": -1,
+          "resource": 80,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "targetId": 1012,
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    }
+  ]
+}
