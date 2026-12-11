@@ -43,7 +43,7 @@ describe('treasure map status lines', () => {
     expect(line({ switchMs: 7 * MIN })).toContain('another treasure map in 7 minutes');
     expect(line({ switchMs: 7 * MIN }, null)).toBe('');
     expect(line({ switchMs: 7 * MIN, restMs: 12 * MIN })).toContain('rest for 12 minutes');
-    expect(line({ openHoardMs: 90 * MIN })).toContain('closes in 2 hours');
+    expect(line({ openHoardMs: 90 * MIN })).toContain('closes within 2 hours');
   });
 
   it('tells the followed map from the one set aside in the tooltip', () => {
@@ -95,14 +95,19 @@ describe('the parchment window', () => {
     const wait = () => el().querySelector('.tmap-wait');
     const first = wait();
     expect(first?.textContent).toContain('2 minutes');
+    const close = el().querySelector<HTMLButtonElement>('[data-close]')!;
+    close.focus();
     vi.advanceTimersByTime(3000);
     expect(wait()).toBe(first);
     state.status = { ...state.status, switchMs: MIN };
     vi.advanceTimersByTime(1000);
     expect(wait()?.textContent).toContain('1 minute.');
+    // The same nodes: a focused Close button is not torn out mid-countdown.
+    expect(wait()).toBe(first);
+    expect(document.activeElement).toBe(close);
     state.status = { ...state.status, switchMs: 0 };
     vi.advanceTimersByTime(1000);
-    expect(wait()).toBeNull();
+    expect(wait()?.textContent).toBe('');
   });
 
   it('stops polling once something else hides it', () => {

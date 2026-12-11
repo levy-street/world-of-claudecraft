@@ -24401,7 +24401,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.restWait': '你需要休息{time}，才能再次踏上尋寶之旅。',
   'hudChrome.treasureMap.hoardOpenRefusal':
     '你上一個埋藏的寶藏仍然開啟。請先清理它，或等待{time}待其關閉，然後才能追蹤另一張地圖。',
-  'hudChrome.treasureMap.openHoardWait': '你上一個埋藏的寶藏仍然開啟。它將在{time}後關閉。',
+  'hudChrome.treasureMap.openHoardWait': '你上一個埋藏的寶藏仍然開啟。它將在{time}內關閉。',
   'questUi.logs.treasureMapSwitched':
     '你將另一張地圖擱置，開始追蹤{map}。X 標記位於{zone}的某處。{time}後可以再次切換地圖。',
+  'hudChrome.treasureMap.inkPickerSetAside': '已擱置（持有{count}張）。重繪後的地圖不會保留這個X。',
 };

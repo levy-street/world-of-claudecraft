@@ -29610,12 +29610,12 @@ function tRaidExtra(key: RaidExtraKey, params?: InterpolationValues): string {
   return interpolate(table[key] ?? RAID_EXTRA.en[key], params);
 }
 
-// factionCurrencyName's English (src/sim/factions.ts) -> the currency labels the
-// Currencies tab already renders, for the faction quartermaster refusal.
 /** A whole "7 minutes" / "2 hours" wait from the treasure map refusals. */
 const simWaitText = (count: string, unit: string): string =>
   durationText(Number(count) * (unit === 'hour' ? 3600 : 60));
 
+// factionCurrencyName's English (src/sim/factions.ts) -> the currency labels the
+// Currencies tab already renders, for the faction quartermaster refusal.
 const FACTION_CURRENCY_LABEL_KEYS: Record<string, TranslationKey> = {
   'Rift Watch Mark': 'hudChrome.currencies.riftWatchMark',
   'Order Crest': 'hudChrome.currencies.churchOrderCrest',

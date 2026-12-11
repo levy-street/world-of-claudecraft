@@ -3621,11 +3621,12 @@ export const nl_NL: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Op welke kaart wil je Cartografeninkt gebruiken?",
       "inkPickerHeld": "Je hebt {held} Cartografeninkt.",
       "inkPickerRead": "Wordt gevolgd: de X ligt in {zone}. De X blijft op zijn plaats.",
       "inkPickerUnread": "Ongelezen ({count} in bezit)",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Opnieuw tekenen als {rarity}: {inks} inkt",
       "inkPickerCancel": "Annuleren",
       "rarity": {

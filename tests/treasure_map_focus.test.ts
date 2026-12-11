@@ -18,6 +18,7 @@ import {
 } from '../src/sim/treasure_map_focus';
 import type { SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { ensureLocaleLoaded, setLanguage } from '../src/ui/i18n';
 import { localizeSimText } from '../src/ui/sim_i18n';
 
 const MIN = 60_000;
@@ -140,6 +141,26 @@ describe('switching treasure maps', () => {
   });
 });
 
+describe('ink on a map that was set aside', () => {
+  it('swaps the copy only: its rarity keeps the mark and the timer keeps running', () => {
+    const { sim, clock, meta, use } = world();
+    use('common');
+    const first = { ...meta.treasureMap! };
+    use('epic');
+    const followed = { ...meta.treasureMap! };
+    const focus = structuredClone(meta.treasureMapFocus);
+    sim.addItem(CARTOGRAPHERS_INK_ITEM_ID, 10);
+    sim.useItem(CARTOGRAPHERS_INK_ITEM_ID, { inkMap: { rarity: 'common', read: false } });
+    expect(sim.countItem(TREASURE_MAP_ITEM_IDS.common)).toBe(1);
+    expect(sim.countItem(TREASURE_MAP_ITEM_IDS.rare)).toBe(3);
+    expect(meta.treasureMap).toEqual(followed);
+    expect(meta.treasureMapFocus).toEqual(focus);
+    clock.now += 10 * MIN;
+    use('common');
+    expect(meta.treasureMap).toEqual(first);
+  });
+});
+
 describe('saving the switch timer and the set-aside maps', () => {
   it('runs through a relog and keeps every mark', () => {
     const { sim, clock, meta, use } = world();
@@ -201,6 +222,11 @@ describe('saving the switch timer and the set-aside maps', () => {
     clock.now = 5;
     expect(sim.treasureMapStatus().switchMs).toBe(10 * MIN);
     expect(errors(use('epic'))).toEqual(['You can switch to another treasure map in 10 minutes.']);
+    clock.now += 10 * MIN - 1;
+    expect(errors(use('epic'))).toEqual(['You can switch to another treasure map in 1 minute.']);
+    clock.now += 1;
+    expect(errors(use('epic'))).toEqual([]);
+    expect(sim.treasureMap?.rarity).toBe('epic');
   });
 });
 
@@ -255,5 +281,20 @@ describe('the refusals on the client', () => {
     ],
   ])('recognises and re-renders "%s"', (text) => {
     expect(localizeSimText(text)).toBe(text);
+  });
+
+  it('renders them in the player language', async () => {
+    await ensureLocaleLoaded('zh_CN');
+    setLanguage('zh_CN');
+    try {
+      expect(localizeSimText('You can switch to another treasure map in 7 minutes.')).toMatch(
+        /^7.*藏宝图。$/,
+      );
+      expect(
+        localizeSimText('You need to rest for 12 minutes before going on another treasure hunt.'),
+      ).toMatch(/12.*寻宝/);
+    } finally {
+      setLanguage('en');
+    }
   });
 });

@@ -3621,11 +3621,12 @@ export const cs_CZ: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Na kterou mapu chceš použít kartografův inkoust?",
       "inkPickerHeld": "Máš {held} kartografova inkoustu.",
       "inkPickerRead": "Sledovaná mapa: její X leží v oblasti {zone}. X zůstane na svém místě.",
       "inkPickerUnread": "Nepřečteno (v držení: {count})",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Překreslit na {rarity}: {inks} inkoustu",
       "inkPickerCancel": "Zrušit",
       "rarity": {

@@ -26168,6 +26168,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.switchWait': 'Сменить карту сокровищ можно будет через: {time}.',
   'hudChrome.treasureMap.restWait': 'Перед следующей охотой за сокровищами нужно отдохнуть. Осталось: {time}.',
   'hudChrome.treasureMap.hoardOpenRefusal': 'Ваш прошлый зарытый клад ещё открыт. Чтобы следовать другой карте, зачистите его или дождитесь закрытия. Осталось: {time}.',
-  'hudChrome.treasureMap.openHoardWait': 'Ваш прошлый зарытый клад ещё открыт. До закрытия: {time}.',
+  'hudChrome.treasureMap.openHoardWait': 'Ваш прошлый зарытый клад ещё открыт. До закрытия не более: {time}.',
   'questUi.logs.treasureMapSwitched': 'Вы откладываете другую карту и следуете предмету «{map}». Крестик где-то в зоне «{zone}». Снова сменить карту можно будет через: {time}.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Отложена ({count}). Перерисованная карта не сохранит этот крестик.',
 };

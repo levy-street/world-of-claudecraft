@@ -12,6 +12,7 @@ export const pending: Record<string, readonly string[]> = {
   "es": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -21,6 +22,7 @@ export const pending: Record<string, readonly string[]> = {
   "es_ES": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -30,6 +32,7 @@ export const pending: Record<string, readonly string[]> = {
   "fr_FR": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -39,6 +42,7 @@ export const pending: Record<string, readonly string[]> = {
   "fr_CA": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -49,6 +53,7 @@ export const pending: Record<string, readonly string[]> = {
   "it_IT": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -58,6 +63,7 @@ export const pending: Record<string, readonly string[]> = {
   "de_DE": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -71,6 +77,7 @@ export const pending: Record<string, readonly string[]> = {
   "pt_BR": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -81,6 +88,7 @@ export const pending: Record<string, readonly string[]> = {
   "cs_CZ": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -90,6 +98,7 @@ export const pending: Record<string, readonly string[]> = {
   "nl_NL": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -99,6 +108,7 @@ export const pending: Record<string, readonly string[]> = {
   "pl_PL": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -108,6 +118,7 @@ export const pending: Record<string, readonly string[]> = {
   "id_ID": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -117,6 +128,7 @@ export const pending: Record<string, readonly string[]> = {
   "tr_TR": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -126,6 +138,7 @@ export const pending: Record<string, readonly string[]> = {
   "sv_SE": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -135,6 +148,7 @@ export const pending: Record<string, readonly string[]> = {
   "vi_VN": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",
@@ -144,6 +158,7 @@ export const pending: Record<string, readonly string[]> = {
   "da_DK": [
     "hudChrome.treasureMap.followed",
     "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.inkPickerSetAside",
     "hudChrome.treasureMap.openHoardWait",
     "hudChrome.treasureMap.restWait",
     "hudChrome.treasureMap.setAside",

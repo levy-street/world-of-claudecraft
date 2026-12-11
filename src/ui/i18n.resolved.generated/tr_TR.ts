@@ -3621,11 +3621,12 @@ export const tr_TR: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Haritacının Mürekkebini hangi haritada kullanacaksın?",
       "inkPickerHeld": "{held} Haritacının Mürekkebi taşıyorsun.",
       "inkPickerRead": "Takip ediliyor: X işareti {zone} bölgesinde. X işareti yer değiştirmez.",
       "inkPickerUnread": "Okunmamış ({count} adet taşınıyor)",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "{rarity} olarak yeniden çiz: {inks} mürekkep",
       "inkPickerCancel": "İptal",
       "rarity": {

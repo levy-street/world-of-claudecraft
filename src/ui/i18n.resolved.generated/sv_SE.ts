@@ -3621,11 +3621,12 @@ export const sv_SE: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Vilken karta vill du använda Kartografens bläck på?",
       "inkPickerHeld": "Du har {held} Kartografens bläck.",
       "inkPickerRead": "Följs just nu: dess kryss finns i {zone}. Krysset stannar på samma plats.",
       "inkPickerUnread": "Oläst ({count} i din ägo)",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Rita om till {rarity}: {inks} bläck",
       "inkPickerCancel": "Avbryt",
       "rarity": {

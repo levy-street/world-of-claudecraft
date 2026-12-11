@@ -3621,11 +3621,12 @@ export const id_ID: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Gunakan Tinta Kartografer pada peta yang mana?",
       "inkPickerHeld": "Kamu memiliki {held} Tinta Kartografer.",
       "inkPickerRead": "Sedang diikuti: tanda X-nya berada di {zone}. Tanda X tetap di tempatnya.",
       "inkPickerUnread": "Belum dibaca ({count} dimiliki)",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Gambar ulang menjadi {rarity}: {inks} tinta",
       "inkPickerCancel": "Batal",
       "rarity": {

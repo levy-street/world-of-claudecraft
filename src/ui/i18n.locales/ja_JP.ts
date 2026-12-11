@@ -25715,7 +25715,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.hoardOpenRefusal':
     '前回の埋もれた財宝がまだ開いています。別の地図を追うには、制覇するか、閉じるまで{time}待ってください。',
   'hudChrome.treasureMap.openHoardWait':
-    '前回の埋もれた財宝がまだ開いています。あと{time}で閉じます。',
+    '前回の埋もれた財宝がまだ開いています。{time}以内に閉じます。',
   'questUi.logs.treasureMapSwitched':
     '別の地図を脇に置き、{map}の追跡を始めた。X印は{zone}のどこかにある。{time}後にまた地図を切り替えられる。',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    '脇に置いた地図（{count}枚所持）。描き直した地図はこのXを引き継ぎません。',
 };

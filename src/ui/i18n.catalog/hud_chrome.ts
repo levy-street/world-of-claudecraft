@@ -4158,11 +4158,12 @@ export const hudChromeStrings = {
     restWait: 'You need to rest for {time} before going on another treasure hunt.',
     hoardOpenRefusal:
       'Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.',
-    openHoardWait: 'Your last buried hoard is still open. It closes in {time}.',
+    openHoardWait: 'Your last buried hoard is still open. It closes within {time}.',
     inkPickerTitle: "Use Cartographer's Ink on which map?",
     inkPickerHeld: "You hold {held} Cartographer's Ink.",
     inkPickerRead: 'Being followed: its X lies in {zone}. The X stays put.',
     inkPickerUnread: 'Unread ({count} held)',
+    inkPickerSetAside: 'Set aside ({count} held). The redrawn map does not keep this X.',
     inkPickerCost: 'Redraw to {rarity}: {inks} ink',
     inkPickerCancel: 'Cancel',
     rarity: {

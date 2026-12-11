@@ -3621,11 +3621,12 @@ export const vi_VN: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Dùng Mực Người Vẽ Bản Đồ lên bản đồ nào?",
       "inkPickerHeld": "Bạn có {held} Mực Người Vẽ Bản Đồ.",
       "inkPickerRead": "Đang lần theo: dấu X nằm tại {zone}. Dấu X giữ nguyên vị trí.",
       "inkPickerUnread": "Chưa đọc (đang có {count})",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Vẽ lại thành {rarity}: {inks} mực",
       "inkPickerCancel": "Hủy",
       "rarity": {

@@ -39,6 +39,8 @@ export class TreasureMapWindow {
   /** The map just read, shown until the world's own copy catches up. */
   private ahead: { map: ReadMap; polls: number } | null = null;
   private painted = '';
+  private wait = '';
+  private waitEl: Element | null = null;
 
   constructor(private readonly deps: TreasureMapWindowDeps) {}
 
@@ -113,9 +115,16 @@ export class TreasureMapWindow {
       treasureMap: map,
       treasureMapStatus: () => world.treasureMapStatus(),
     });
-    const shown = [model.rarity, map?.siteId, inks, wait].join('|');
-    if (this.isOpen && shown === this.painted) return;
+    // Only the wait moved: rewrite its line, so a focused Close button and the
+    // phone window's scroll position survive the countdown.
+    const shown = [model.rarity, map?.siteId, inks].join('|');
+    if (this.isOpen && shown === this.painted) {
+      if (wait !== this.wait && this.waitEl) this.waitEl.textContent = wait;
+      this.wait = wait;
+      return;
+    }
     this.painted = shown;
+    this.wait = wait;
     const mapDef = ownEntry(ITEMS, TREASURE_MAP_ITEM_IDS[model.rarity]);
     const title = mapDef ? itemDisplayName(mapDef) : '';
     // The plate is laid out larger than the parchment and shifted so only the
@@ -149,7 +158,8 @@ export class TreasureMapWindow {
       )}</div>` +
       `<div class="tmap-hint">${esc(t('hudChrome.treasureMap.hint'))}</div>` +
       upgrade +
-      (wait ? `<div class="tmap-wait">${esc(wait)}</div>` : '');
+      `<div class="tmap-wait">${esc(wait)}</div>`;
+    this.waitEl = el.querySelector('.tmap-wait');
     el.style.display = 'block';
     el.querySelector('[data-close]')?.addEventListener('click', () => this.close());
   }

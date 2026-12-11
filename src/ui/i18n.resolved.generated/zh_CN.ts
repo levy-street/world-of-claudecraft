@@ -3621,11 +3621,12 @@ export const zh_CN: EnTranslations = {
       "switchWait": "{time}后可以切换到另一张藏宝图。",
       "restWait": "你需要休息{time}，才能再次踏上寻宝之旅。",
       "hoardOpenRefusal": "你上一个埋藏的宝藏仍然开启。请先清理它，或等待{time}待其关闭，然后才能追踪另一张地图。",
-      "openHoardWait": "你上一个埋藏的宝藏仍然开启。它将在{time}后关闭。",
+      "openHoardWait": "你上一个埋藏的宝藏仍然开启。它将在{time}内关闭。",
       "inkPickerTitle": "要在哪张地图上使用制图师墨水？",
       "inkPickerHeld": "你持有{held}份制图师墨水。",
       "inkPickerRead": "正在追踪：它的X位于{zone}。X不会移动。",
       "inkPickerUnread": "未读（持有{count}张）",
+      "inkPickerSetAside": "已搁置（持有{count}张）。重绘后的地图不会保留这个X。",
       "inkPickerCost": "重绘为{rarity}：{inks}份墨水",
       "inkPickerCancel": "取消",
       "rarity": {

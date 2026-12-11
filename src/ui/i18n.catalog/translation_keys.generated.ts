@@ -18110,6 +18110,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.treasureMap.inkPickerCost'
   | 'hudChrome.treasureMap.inkPickerHeld'
   | 'hudChrome.treasureMap.inkPickerRead'
+  | 'hudChrome.treasureMap.inkPickerSetAside'
   | 'hudChrome.treasureMap.inkPickerTitle'
   | 'hudChrome.treasureMap.inkPickerUnread'
   | 'hudChrome.treasureMap.openHoardWait'

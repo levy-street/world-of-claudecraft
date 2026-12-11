@@ -25716,7 +25716,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.hoardOpenRefusal':
     '지난번에 연 묻힌 보물이 아직 열려 있습니다. 다른 지도를 추적하려면 그곳을 정리하거나 닫힐 때까지 {time} 기다려야 합니다.',
   'hudChrome.treasureMap.openHoardWait':
-    '지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 후에 닫힙니다.',
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 이내에 닫힙니다.',
   'questUi.logs.treasureMapSwitched':
     '다른 지도를 접어 두고 {map}을(를) 추적합니다. X 표시는 {zone} 어딘가에 있습니다. {time} 후에 다시 지도를 바꿀 수 있습니다.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    '접어 둔 지도({count}개 보유). 다시 그린 지도는 이 X를 유지하지 않습니다.',
 };

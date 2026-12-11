@@ -177,8 +177,15 @@ export function refuseTreasureMap(
     return true;
   }
   const followed = meta.treasureMap;
-  const switchMs = switchMsLeft(meta.treasureMapFocus?.switchReadyAtMs, now);
-  if (!followed || followed.rarity === rarity || switchMs <= 0) return false;
+  const focus = meta.treasureMapFocus;
+  const switchMs = switchMsLeft(focus?.switchReadyAtMs, now);
+  if (!focus || !followed || followed.rarity === rarity || switchMs <= 0) return false;
+  // A deadline past the cooldown (the clock was set back, a damaged save) is
+  // pulled in here, so the wait just told really is the longest one.
+  if (focus.switchReadyAtMs !== now + switchMs) {
+    focus.switchReadyAtMs = now + switchMs;
+    meta.wireRev++;
+  }
   ctx.error(meta.entityId, `You can switch to another treasure map in ${waitPhrase(switchMs)}.`);
   return true;
 }

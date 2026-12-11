@@ -3621,11 +3621,12 @@ export const it_IT: EnTranslations = {
       "switchWait": "You can switch to another treasure map in {time}.",
       "restWait": "You need to rest for {time} before going on another treasure hunt.",
       "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes in {time}.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Su quale mappa vuoi usare l'Inchiostro del Cartografo?",
       "inkPickerHeld": "Possiedi {held} di Inchiostro del Cartografo.",
       "inkPickerRead": "In corso: la sua X è in {zone}. La X resta ferma.",
       "inkPickerUnread": "Non letta ({count} possedute)",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Ridisegna in {rarity}: {inks} inchiostro",
       "inkPickerCancel": "Annulla",
       "rarity": {

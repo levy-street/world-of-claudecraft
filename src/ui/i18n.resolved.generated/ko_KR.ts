@@ -3621,11 +3621,12 @@ export const ko_KR: EnTranslations = {
       "switchWait": "{time} 후에 다른 보물 지도로 바꿀 수 있습니다.",
       "restWait": "다음 보물찾기를 떠나려면 {time} 동안 휴식해야 합니다.",
       "hoardOpenRefusal": "지난번에 연 묻힌 보물이 아직 열려 있습니다. 다른 지도를 추적하려면 그곳을 정리하거나 닫힐 때까지 {time} 기다려야 합니다.",
-      "openHoardWait": "지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 후에 닫힙니다.",
+      "openHoardWait": "지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 이내에 닫힙니다.",
       "inkPickerTitle": "어느 지도에 지도 제작자의 잉크를 사용할까요?",
       "inkPickerHeld": "지도 제작자의 잉크 {held}개를 보유 중입니다.",
       "inkPickerRead": "추적 중: X는 {zone}에 있습니다. X는 움직이지 않습니다.",
       "inkPickerUnread": "읽지 않음 ({count}개 보유)",
+      "inkPickerSetAside": "접어 둔 지도({count}개 보유). 다시 그린 지도는 이 X를 유지하지 않습니다.",
       "inkPickerCost": "{rarity}로 다시 그리기: 잉크 {inks}",
       "inkPickerCancel": "취소",
       "rarity": {

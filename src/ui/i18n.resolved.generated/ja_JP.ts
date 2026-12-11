@@ -3621,11 +3621,12 @@ export const ja_JP: EnTranslations = {
       "switchWait": "あと{time}で別の宝の地図に切り替えられます。",
       "restWait": "次の宝探しに出るには、あと{time}の休息が必要です。",
       "hoardOpenRefusal": "前回の埋もれた財宝がまだ開いています。別の地図を追うには、制覇するか、閉じるまで{time}待ってください。",
-      "openHoardWait": "前回の埋もれた財宝がまだ開いています。あと{time}で閉じます。",
+      "openHoardWait": "前回の埋もれた財宝がまだ開いています。{time}以内に閉じます。",
       "inkPickerTitle": "どの地図に製図師のインクを使いますか？",
       "inkPickerHeld": "製図師のインクを{held}個持っています。",
       "inkPickerRead": "追跡中：Xは{zone}にあります。Xは動きません。",
       "inkPickerUnread": "未読（{count}枚所持）",
+      "inkPickerSetAside": "脇に置いた地図（{count}枚所持）。描き直した地図はこのXを引き継ぎません。",
       "inkPickerCost": "{rarity}へ描き直し：インク{inks}",
       "inkPickerCancel": "キャンセル",
       "rarity": {

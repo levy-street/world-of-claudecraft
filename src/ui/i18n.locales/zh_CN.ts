@@ -24382,7 +24382,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.restWait': '你需要休息{time}，才能再次踏上寻宝之旅。',
   'hudChrome.treasureMap.hoardOpenRefusal':
     '你上一个埋藏的宝藏仍然开启。请先清理它，或等待{time}待其关闭，然后才能追踪另一张地图。',
-  'hudChrome.treasureMap.openHoardWait': '你上一个埋藏的宝藏仍然开启。它将在{time}后关闭。',
+  'hudChrome.treasureMap.openHoardWait': '你上一个埋藏的宝藏仍然开启。它将在{time}内关闭。',
   'questUi.logs.treasureMapSwitched':
     '你将另一张地图搁置，开始追踪{map}。X 标记位于{zone}的某处。{time}后可以再次切换地图。',
+  'hudChrome.treasureMap.inkPickerSetAside': '已搁置（持有{count}张）。重绘后的地图不会保留这个X。',
 };
