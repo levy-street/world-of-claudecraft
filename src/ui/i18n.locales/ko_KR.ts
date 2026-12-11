@@ -14071,6 +14071,32 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '균열의 화로에서 {rank} 등급 이상의 균열 단조 반지에 장착',
   'hudChrome.itemTooltip.riftforgedGemBandOnlyS': '균열의 화로에서 S 등급 균열 단조 반지에 장착',
   'hudChrome.itemTooltip.riftforgedGemLegacyBand': '균열결속 반지에도 같은 보너스로 장착 가능',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': '캐릭터당 하나만 보유 가능',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    '균열의 화로에서 반지 틀과 함께 단조하여 {rank} 등급 균열 단조 반지를 만듭니다',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    '균열 단조 반지와 균열의 핵을 모두 가지고 있지 않을 때 균열 첫 완파에서 승리하면 얻습니다',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    '균열의 화로에서 균열의 핵과 함께 단조하여 {rank} 등급 균열 단조 반지를 만듭니다',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    '반지는 이 틀의 걸작 표식과 품질을 이어받습니다. 걸작 표식은 체력을 {value} 올립니다.',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    '균열의 화로에서 균열 단조 반지를 {from} 등급에서 {to} 등급으로 올립니다',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    '반지의 체력이 {value} 오르고, {cap} 등급까지의 보석을 박을 수 있으며, 박힌 보석은 그대로 남습니다',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    '균열의 화로에서 균열 단조 반지에 보석을 박을 때 소모됩니다',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    '균열의 화로에서 균열 단조 반지의 보석을 뺄 때 소모됩니다. 보석은 가방으로 돌아갑니다.',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    '사용할 때마다 보석 등급에 따라 균열 정수 {min}개에서 {max}개가 추가로 듭니다',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    '사용 효과: 균열의 화로에서 균열 보석을 같은 등급의 {colour} 보석으로 변환하는 법을 배웁니다',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': '배우고 변환하려면 보석세공이 필요합니다',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'D 등급과 C 등급 보석은 {colour} 보석이 될 수 없습니다',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    '변환할 때마다 보석 등급에 따라 균열 정수 {min}개에서 {max}개가 듭니다',
   'sim.rift.alreadyCleared': '이 균열은 이미 {names} 님이 정복했습니다.',
   'sim.rift.raceLost': '이 균열은 이미 {names} 님이 정복했습니다. 도전이 종료됩니다.',
   'sim.rift.raceWorldWin': '{names} 님이 {seconds}초 만에 {tier} 등급 균열 경주에서 승리했습니다!',

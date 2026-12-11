@@ -14120,6 +14120,32 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
     'リフトの炉でSランクのリフト鍛造の指輪にはめ込める',
   'hudChrome.itemTooltip.riftforgedGemLegacyBand': 'リフトバウンドリングにも同じ効果ではめ込める',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': '1キャラクターにつき1つまで',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'リフトの炉で指輪の枠と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'リフト鍛造の指輪とリフトの核をどちらも持っていない状態でリフトの初回踏破を勝ち取ると手に入る',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'リフトの炉でリフトの核と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    '指輪はこの枠の傑作の印と品質を引き継ぐ。傑作の印はスタミナを{value}上昇させる。',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'リフトの炉でリフト鍛造の指輪を{from}ランクから{to}ランクに上げる',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    '指輪のスタミナが{value}上昇し、{cap}ランクまでの宝石をはめ込めるようになる。はめ込んだ宝石はそのまま残る',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'リフトの炉でリフト鍛造の指輪に宝石をはめ込むときに消費する',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'リフトの炉でリフト鍛造の指輪から宝石を取り外すときに消費する。宝石はカバンに戻る。',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    '使用するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    '使用: リフトの炉でリフト宝石を同じランクの{colour}の宝石に変成する方法を習得する',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': '習得と変成には宝石細工が必要',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'DランクとCランクの宝石は{colour}に変成できない',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    '変成するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する',
   'sim.rift.alreadyCleared': 'このリフトはすでに {names} が攻略しました。',
   'sim.rift.raceLost': 'このリフトはすでに {names} が攻略しました。挑戦は終了します。',
   'sim.rift.raceWorldWin': '{names} が {seconds}秒で{tier}ランク・リフトレースに勝利！',

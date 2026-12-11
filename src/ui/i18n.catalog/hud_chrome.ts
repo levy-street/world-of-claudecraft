@@ -7025,6 +7025,35 @@ export const hudChromeStrings = {
     riftforgedGemBandMin: 'Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge',
     riftforgedGemBandOnlyS: 'Socket in an S-rank Riftforged Band at the Rift Forge',
     riftforgedGemLegacyBand: 'Also fits a Riftbound band for the same bonus',
+    // A band copy's ownership limit, under its Soulbound line: a character
+    // holding a band anywhere cannot forge or be granted the parts for another.
+    riftforgedOnePerCharacter: 'One per character',
+    // The other band items' use lines (riftforged_band_tooltip.ts
+    // riftforgedItemTooltipLines). {rank}, {from}, {to} and {cap} are rank
+    // letters; {value}, {min} and {max} run through formatNumber; {colour} is
+    // the localized hudChrome.riftForge.band.colour.* name.
+    riftforgedCoreUse:
+      'Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band',
+    riftforgedCoreSource:
+      'Granted when you win a rift first clear while you hold no Riftforged Band and no Rift Core',
+    riftforgedFrameUse:
+      'Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band',
+    riftforgedFrameCarry:
+      'The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.',
+    riftforgedSettingUse:
+      'Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge',
+    riftforgedSettingResult:
+      'The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems',
+    riftforgedClaspUse: 'Spent to insert a gem into your Riftforged Band at the Rift Forge',
+    riftforgedSigilUse:
+      'Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.',
+    riftforgedEssenceFee: 'Each use also costs {min} to {max} Rift Essence, by the rank of the gem',
+    riftforgedPatternUse:
+      'Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge',
+    riftforgedPatternRequires: 'Requires Jewelcrafting to learn and to transmute',
+    riftforgedPatternNoLowRank: 'D-rank and C-rank gems cannot become {colour}',
+    riftforgedTransmuteFee:
+      'Each transmute costs {min} to {max} Rift Essence, by the rank of the gem',
     // The enchant-attributed sibling of itemUi.tooltip.stat, rendered on the
     // share of a per-copy bonus stat that an applied enchant granted
     // (item_instance_tooltip.ts instanceBonusStatLines). It replaced the old

@@ -6,25 +6,46 @@
 // order (an empty main or secondary socket, or the socketed gem's name and
 // the stat it grants). A gem states its rank, its socket kind, the lowest
 // band rank that holds it and the stat it grants, so a bag gem is legible
-// before the player walks it to the Rift Forge.
+// before the player walks it to the Rift Forge. Every other band item (the
+// Rift Core, the Band Frame, the rank-up Settings, the two Forge consumables
+// and the transmute patterns) states what it is spent on, read off the same
+// live tables the Forge (rift/riftforged_forge.ts) charges.
 import { ITEMS } from '../sim/data';
 import {
+  BEZEL_CLASP_ITEM_ID,
+  nextRiftBandRank,
+  RELEASING_SIGIL_ITEM_ID,
   RIFT_BAND_RANKS,
+  RIFT_CORE_ITEM_ID,
+  RIFT_GEM_SOCKET_FEE,
+  RIFT_GEM_TRANSMUTE_FEE,
+  RIFT_SETTING_ITEM_IDS,
+  RIFTFORGED_BAND_FRAME_ITEM_ID,
   RIFTFORGED_BAND_GEM_CAP,
+  RIFTFORGED_BAND_MASTERWORK_STAMINA,
   RIFTFORGED_BAND_SOCKETS,
+  RIFTFORGED_BAND_STAMINA,
+  type RiftGemColour,
   type RiftGemDef,
   type RiftGemRank,
   riftBandAcceptsGemRank,
   riftGemDef,
+  riftGemExists,
+  riftGemKindOf,
+  riftTransmutePatternColour,
 } from '../sim/rift/riftforged_band';
 import type { ItemDef, ItemInstancePayload, RiftTier } from '../sim/types';
 import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
-import { t } from './i18n';
+import { type TranslationKey, t } from './i18n';
 import { itemNumber, itemStatName } from './item_instance_tooltip';
 
 function subLine(text: string): string {
   return `<div class="tt-sub">${esc(text)}</div>`;
+}
+
+function descLine(text: string): string {
+  return `<div class="tt-desc">${esc(text)}</div>`;
 }
 
 function gemStatText(gem: RiftGemDef): string {
@@ -45,6 +66,9 @@ export function riftforgedBandTooltipLines(instance?: ItemInstancePayload): stri
   if (!band) return '';
   let html =
     `<div class="tt-sub" style="color:var(--gold)">${esc(t('hudChrome.itemSoulbound'))}</div>` +
+    `<div class="tt-sub" style="color:var(--gold)">${esc(
+      t('hudChrome.itemTooltip.riftforgedOnePerCharacter'),
+    )}</div>` +
     subLine(t('hudChrome.itemTooltip.riftforgedRank', { rank: band.rank })) +
     subLine(
       t('hudChrome.itemTooltip.riftforgedGemCap', { rank: RIFTFORGED_BAND_GEM_CAP[band.rank] }),
@@ -98,4 +122,100 @@ export function riftforgedGemTooltipLines(item: ItemDef, legacyBandGem: boolean)
     `<div class="tt-green">${esc(gemStatText(gem))}</div>` +
     (legacyBandGem ? subLine(t('hudChrome.itemTooltip.riftforgedGemLegacyBand')) : '')
   );
+}
+
+/** The band rank a band is made at (the Forge mints rank C). */
+const FORGED_BAND_RANK = RIFT_BAND_RANKS[0];
+
+const COLOUR_KEY: Readonly<Record<RiftGemColour, TranslationKey>> = {
+  amber: 'hudChrome.riftForge.band.colour.amber',
+  ivory: 'hudChrome.riftForge.band.colour.ivory',
+  violet: 'hudChrome.riftForge.band.colour.violet',
+  golden: 'hudChrome.riftForge.band.colour.golden',
+  onyx: 'hudChrome.riftForge.band.colour.onyx',
+  crimson: 'hudChrome.riftForge.band.colour.crimson',
+  azure: 'hudChrome.riftForge.band.colour.azure',
+  verdant: 'hudChrome.riftForge.band.colour.verdant',
+};
+
+/** The essence fee line: the cheapest and dearest gem rank of a fee table. */
+function essenceFeeLine(key: TranslationKey, fees: Readonly<Record<RiftGemRank, number>>): string {
+  const values = Object.values(fees);
+  return subLine(
+    t(key, {
+      min: itemNumber(Math.min(...values)),
+      max: itemNumber(Math.max(...values)),
+    }),
+  );
+}
+
+/** The rank a Setting raises a band FROM and TO, or null for any other item. */
+function settingStep(itemId: string): { from: RiftTier; to: RiftTier } | null {
+  for (const from of RIFT_BAND_RANKS) {
+    const to = nextRiftBandRank(from);
+    if (to && to !== 'C' && RIFT_SETTING_ITEM_IDS[to] === itemId) return { from, to };
+  }
+  return null;
+}
+
+/** The use lines of every Riftforged Band item that is not the band or a gem:
+ *  the Rift Core, the Band Frame, the rank-up Settings, the Bezel Clasp, the
+ *  Releasing Sigil and the transmute patterns ('' for any other item). */
+export function riftforgedItemTooltipLines(item: ItemDef): string {
+  const id = item.id;
+  if (id === RIFT_CORE_ITEM_ID)
+    return (
+      descLine(t('hudChrome.itemTooltip.riftforgedCoreUse', { rank: FORGED_BAND_RANK })) +
+      subLine(t('hudChrome.itemTooltip.riftforgedCoreSource'))
+    );
+  if (id === RIFTFORGED_BAND_FRAME_ITEM_ID)
+    return (
+      descLine(t('hudChrome.itemTooltip.riftforgedFrameUse', { rank: FORGED_BAND_RANK })) +
+      subLine(
+        t('hudChrome.itemTooltip.riftforgedFrameCarry', {
+          value: itemNumber(RIFTFORGED_BAND_MASTERWORK_STAMINA),
+        }),
+      )
+    );
+  if (id === BEZEL_CLASP_ITEM_ID)
+    return (
+      descLine(t('hudChrome.itemTooltip.riftforgedClaspUse')) +
+      essenceFeeLine('hudChrome.itemTooltip.riftforgedEssenceFee', RIFT_GEM_SOCKET_FEE)
+    );
+  if (id === RELEASING_SIGIL_ITEM_ID)
+    return (
+      descLine(t('hudChrome.itemTooltip.riftforgedSigilUse')) +
+      essenceFeeLine('hudChrome.itemTooltip.riftforgedEssenceFee', RIFT_GEM_SOCKET_FEE)
+    );
+  const step = settingStep(id);
+  if (step) {
+    const { from, to } = step;
+    return (
+      descLine(t('hudChrome.itemTooltip.riftforgedSettingUse', { from, to })) +
+      subLine(
+        t('hudChrome.itemTooltip.riftforgedSettingResult', {
+          value: itemNumber(RIFTFORGED_BAND_STAMINA[to] - RIFTFORGED_BAND_STAMINA[from]),
+          cap: RIFTFORGED_BAND_GEM_CAP[to],
+        }),
+      )
+    );
+  }
+  const colour = riftTransmutePatternColour(id);
+  if (colour) {
+    const name = t(COLOUR_KEY[colour]);
+    // A D or C gem has no secondary colour to become (riftTransmuteResult).
+    const lowRankBarred =
+      riftGemKindOf(colour) === 'secondary' &&
+      !riftGemExists(colour, 'D') &&
+      !riftGemExists(colour, 'C');
+    return (
+      descLine(t('hudChrome.itemTooltip.riftforgedPatternUse', { colour: name })) +
+      subLine(t('hudChrome.itemTooltip.riftforgedPatternRequires')) +
+      (lowRankBarred
+        ? subLine(t('hudChrome.itemTooltip.riftforgedPatternNoLowRank', { colour: name }))
+        : '') +
+      essenceFeeLine('hudChrome.itemTooltip.riftforgedTransmuteFee', RIFT_GEM_TRANSMUTE_FEE)
+    );
+  }
+  return '';
 }

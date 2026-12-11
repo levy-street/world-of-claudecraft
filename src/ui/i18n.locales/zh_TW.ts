@@ -15065,6 +15065,30 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemTooltip.riftforgedGemBandMin': '在裂隙熔爐中鑲嵌到{rank}級或更高的裂隙鍛造之戒',
   'hudChrome.itemTooltip.riftforgedGemBandOnlyS': '在裂隙熔爐中鑲嵌到S級裂隙鍛造之戒',
   'hudChrome.itemTooltip.riftforgedGemLegacyBand': '也可鑲嵌到裂隙之戒，加成相同',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': '每個角色限一枚',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    '在裂隙熔爐中與戒環框架一起鍛造，製成一枚{rank}級裂隙鍛造之戒',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    '在你未持有裂隙鍛造之戒和裂隙核心時，贏得一次裂隙首次通關即可獲得',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    '在裂隙熔爐中與裂隙核心一起鍛造，製成一枚{rank}級裂隙鍛造之戒',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    '戒指會保留此框架的傑作標記和品質。傑作標記使耐力提高{value}點。',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    '在裂隙熔爐中將你的裂隙鍛造之戒從{from}級提升到{to}級',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    '戒指獲得{value}點耐力，可鑲嵌最高{cap}級的寶石，並保留已鑲嵌的寶石',
+  'hudChrome.itemTooltip.riftforgedClaspUse': '在裂隙熔爐中將寶石鑲嵌到你的裂隙鍛造之戒時消耗',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    '在裂隙熔爐中從你的裂隙鍛造之戒取下寶石時消耗。寶石會回到你的背包。',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    '每次使用還需花費{min}到{max}個裂隙精華，取決於寶石等級',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    '使用：學會在裂隙熔爐中將裂隙寶石轉化為同等級的{colour}寶石',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': '學習和轉化均需要珠寶設計',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank': 'D級和C級寶石無法轉化為{colour}寶石',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    '每次轉化花費{min}到{max}個裂隙精華，取決於寶石等級',
   'sim.rift.alreadyCleared': '此裂隙已由 {names} 清除。',
   'sim.rift.raceLost': '此裂隙已由 {names} 清除。你的挑戰結束了。',
   'sim.rift.raceWorldWin': '{names} 以 {seconds} 秒贏得了 {tier} 級裂隙競速！',
