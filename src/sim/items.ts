@@ -109,9 +109,8 @@ import { placeMobileStationFromItem } from './professions/mobile_station';
 import { useRecipePatternItem } from './professions/pattern_items';
 import { refreshModsForEquipmentChange } from './progression/talents';
 import { useForgebreakerEmber } from './quests/forgebreaker_ember';
-import { playerHoldsQuestItem } from './quests/quest_item_presence';
-import { RIFT_CORE_ITEM_ID, RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
-import { returnRiftforgedBandGems, withoutRiftforgedBandGems } from './rift/riftforged_disposal';
+import { RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
+import { returnRiftforgedBandGems } from './rift/riftforged_disposal';
 import { learnRiftTransmutePattern } from './rift/riftforged_forge';
 import { isRiftforgedBandInstance } from './rift/riftforged_instance';
 import { openGourdlightPouch, openThatchgrinSack, useSeasonalItem } from './seasonal';
@@ -1907,14 +1906,16 @@ export function sellItem(
     );
   }
   for (const unit of consumedUnits) {
+    // A Riftforged Band sale is final (docs/design/riftforged-band.md): its
+    // gems return to the seller just below, and a buyback row would turn a
+    // sell-and-buy-back into a free gem removal that skips the Forge.
+    if (itemId === RIFTFORGED_BAND_ITEM_ID) continue;
     recordVendorBuyback(
       ctx,
       meta,
       itemId,
       1,
-      // A Riftforged Band's row holds the band WITHOUT its gems: they return
-      // to the seller just below, so a buyback cannot duplicate them.
-      withoutRiftforgedBandGems(itemId, unit.instance),
+      unit.instance,
       unit.craftedRecipeId,
       unit.materialSources,
     );
@@ -2100,15 +2101,9 @@ export function buyBackItem(
     (expectedInstance === undefined && expectedCraftedRecipeId === undefined
       ? meta.vendorBuyback.find((s) => s.itemId === itemId)
       : undefined);
-  // One Riftforged Band per character: a sold band cannot be bought back
-  // while another band OR an unspent Rift Core is held (a player could
-  // otherwise sell one, earn a Core, and buy the first back, holding a band
-  // and a Core that forges a second).
-  const secondBand =
-    itemId === RIFTFORGED_BAND_ITEM_ID &&
-    (playerHoldsQuestItem(ctx, meta, RIFTFORGED_BAND_ITEM_ID) ||
-      playerHoldsQuestItem(ctx, meta, RIFT_CORE_ITEM_ID));
-  if (!def || !slot || slot.count <= 0 || secondBand) {
+  // A band sale records no buyback row (sellItem), so a band row can only be
+  // hand-made: refuse it.
+  if (!def || !slot || slot.count <= 0 || itemId === RIFTFORGED_BAND_ITEM_ID) {
     ctx.error(meta.entityId, 'That item is not available for buyback.');
     return;
   }

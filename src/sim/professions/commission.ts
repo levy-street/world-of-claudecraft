@@ -35,6 +35,7 @@
 import { bagPools, countFit } from '../bags';
 import { ITEMS } from '../data';
 import { recordTrackedChange } from '../item_tracking';
+import { RIFTFORGED_BAND_ITEM_ID } from '../rift/riftforged_band';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
@@ -203,7 +204,9 @@ export function resolveUnbind(
   const def = ITEMS[itemId];
   if (!def) return { ok: false, itemId, fee: 0 };
   const fee = unbindFeeFor(def);
-  if (!isCommissionEligible(def)) {
+  // The Riftforged Band is bound by design (one per character), and a load
+  // re-binds it anyway: unbinding it would only waste the fee.
+  if (!isCommissionEligible(def) || itemId === RIFTFORGED_BAND_ITEM_ID) {
     return { ok: false, itemId, reason: 'unbind_not_eligible', fee };
   }
   const boundIdx = meta ? firstBoundSlotIndex(meta, itemId) : -1;

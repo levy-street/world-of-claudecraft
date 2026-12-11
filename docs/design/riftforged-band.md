@@ -58,6 +58,8 @@ All gems trade. No class restriction on any gem.
 - Gems can be inserted or removed ONLY at the Rift Forge; no other path touches them.
 - Discard, vendor sale and salvage are allowed; every socketed gem returns to the owner's
   bags first (mail if the bags are full). Salvaging a Riftforged Band pays nothing extra.
+- A vendor sale is final: it records no buyback row (a sell-and-buy-back would otherwise
+  remove every gem without the Forge). The Maker's Bond cannot unbind the band.
 - One band per character. A player holding a band (bags, bank, worn) cannot forge another.
 
 ## Building the band
@@ -81,7 +83,7 @@ All gems trade. No class restriction on any gem.
 |---|---|---|
 | Insert gem | 1 Bezel Clasp + the gem | 1 / 2 / 3 / 5 / 8 / 12 / 20 |
 | Remove gem (gem returns to bags) | 1 Releasing Sigil | 1 / 2 / 3 / 5 / 8 / 12 / 20 |
-| Transmute gem | the gem; requires the target colour's transmute pattern learned | 2 / 3 / 5 / 8 / 15 / 35 / 60 |
+| Transmute gem | the gem; requires the target colour's transmute pattern learned and Jewelcrafting held | 2 / 3 / 5 / 8 / 15 / 35 / 60 |
 
 Insert rules: main gems go in main sockets, secondary gems in secondary sockets, rank at or
 below the band's cap, socket must be empty. Transmute rules: the output colour must differ
@@ -115,8 +117,13 @@ First clear, on the boss corpse (ordinary need/greed loot):
 - One vault-boss gear roll: 20%, one piece from the boss theme's hoard table at the rank's tier
   (C Tarnished, B and A plain, S Sovereign).
 
+Winners are the participants online at the kill; a winner who disconnected before it gets
+no first-clear reward.
+
 Removed: the first-clear legacy band mint, its first-clear essence slots and the A/S gem.
-The Dungeon Upgrader's loot multiplier no longer touches essence or gems.
+The Dungeon Upgrader's loot multiplier no longer touches essence or gems, and its
+`craftingMaterialBias` reward is dormant (its only reader was the legacy band mint); it is
+still validated and saved so a later patch can give it a new use.
 
 ## Riftwright vendor
 Sells each transmute pattern for 40 Rift Essence.

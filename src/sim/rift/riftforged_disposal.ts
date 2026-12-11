@@ -19,9 +19,8 @@ import { RIFT_GEMS_RETURNED_LETTER } from '../content/letters';
 import { MAIL_MAX_ATTACHMENTS } from '../mail/post_office';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import { cloneItemInstancePayload, type InvSlot, type ItemInstancePayload } from '../types';
+import type { InvSlot, ItemInstancePayload } from '../types';
 import { isRiftGemItem, RIFTFORGED_BAND_ITEM_ID, riftforgedBandGemIds } from './riftforged_band';
-import { rebuildRiftforgedBandStats } from './riftforged_instance';
 
 /** Every gem socketed in one band copy, in socket order. Empty for any other
  *  item, a band copy with no record, or an unknown gem id (never minted). */
@@ -73,17 +72,4 @@ export function returnRiftforgedBandGems(
     });
   }
   return mailed;
-}
-
-/** A copy of a band payload with every socket emptied and its stats rebuilt
- *  (the vendor buyback row). Any other payload is returned unchanged. */
-export function withoutRiftforgedBandGems(
-  itemId: string,
-  instance: ItemInstancePayload | undefined,
-): ItemInstancePayload | undefined {
-  if (riftforgedSocketedGems(itemId, instance).length === 0 || !instance?.riftBand) return instance;
-  const copy = cloneItemInstancePayload(instance);
-  if (copy.riftBand) copy.riftBand = { ...copy.riftBand, gems: copy.riftBand.gems.map(() => null) };
-  rebuildRiftforgedBandStats(copy);
-  return copy;
 }

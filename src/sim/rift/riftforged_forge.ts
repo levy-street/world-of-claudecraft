@@ -315,7 +315,12 @@ function transmuteGem(
   const out = riftTransmuteResult(gemId, colour);
   const gem = riftGemDef(gemId);
   if (!out || !gem) return refused(ctx, pid, 'transmute', 'bad_transmute');
-  if (!meta.knownRecipes.has(riftTransmuteKnownKey(colour)))
+  // A Jewelcrafting pattern: it is usable only while the craft is held (a
+  // reset keeps the knownRecipes key, the skill gate retires it).
+  if (
+    !meta.knownRecipes.has(riftTransmuteKnownKey(colour)) ||
+    (meta.craftSkills.jewelcrafting ?? 0) <= 0
+  )
     return refused(ctx, pid, 'transmute', 'pattern_unknown');
   if (ctx.countItem(gem.id, pid) < 1) return refused(ctx, pid, 'transmute', 'no_gem');
   const fee = RIFT_GEM_TRANSMUTE_FEE[gem.rank];

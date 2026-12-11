@@ -7,11 +7,10 @@ import { bagPools, fitsAll } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
 import { evaluateDisenchantAdmission, resolveDisenchant } from '../src/sim/professions/enchanting';
 import { evaluateSalvageAdmission, resolveSalvage } from '../src/sim/professions/salvage';
-import { RIFT_CORE_ITEM_ID, RIFTFORGED_BAND_ITEM_ID } from '../src/sim/rift/riftforged_band';
+import { RIFTFORGED_BAND_ITEM_ID } from '../src/sim/rift/riftforged_band';
 import {
   returnRiftforgedBandGems,
   riftforgedGemReturnStacks,
-  withoutRiftforgedBandGems,
 } from '../src/sim/rift/riftforged_disposal';
 import {
   createRiftforgedBandInstance,
@@ -83,15 +82,6 @@ describe('riftforged_disposal helpers', () => {
     expect(riftforgedGemReturnStacks(RIFTFORGED_BAND_ITEM_ID, [undefined])).toEqual([]);
   });
 
-  it('strips the gems from a copy and rebuilds its stats, leaving the source intact', () => {
-    const band = bandWithGems(1);
-    const stripped = withoutRiftforgedBandGems(RIFTFORGED_BAND_ITEM_ID, band);
-    expect(stripped?.riftBand?.gems).toEqual([null, null, null, null]);
-    expect(stripped?.rolled?.stats).toEqual({ sta: 4 });
-    expect(stripped?.boundTo).toBe(1);
-    expect(band.riftBand?.gems).toEqual(GEMS);
-  });
-
   it('mails what the bags cannot fit', () => {
     const { sim, pid, meta } = setup();
     meta.inventory.splice(bandSlot(meta), 1);
@@ -132,50 +122,25 @@ describe('band disposal returns socketed gems', () => {
     expect(mailedAmber || mailedCrimson).toBe(true);
   });
 
-  it('a vendor sale is allowed, returns the gems, and buyback brings the band back empty', () => {
+  it('a vendor sale is allowed, returns the gems, and is final (no buyback row)', () => {
     const { sim, pid, meta } = setup();
     standAtVendor(sim, pid);
     const copper = meta.copper;
     sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
     expectGemsInBags(sim, pid);
     expect(meta.copper).toBe(copper + ITEMS[RIFTFORGED_BAND_ITEM_ID].sellValue);
-    const row = meta.vendorBuyback.find((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
-    expect(row?.instance?.riftBand?.gems).toEqual([null, null, null, null]);
-    expect(row?.instance?.boundTo, 'the buyback row keeps the bind').toBe(pid);
-    meta.copper += 100000;
-    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, row?.instance, pid);
-    const back = meta.inventory.find((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
-    expect(back?.instance?.riftBand?.gems).toEqual([null, null, null, null]);
-    expect(back?.instance?.boundTo).toBe(pid);
-    // No duplication: the gems are exactly the three the sale returned.
-    expect(sim.ctx.countItem('rift_gem_amber_c', pid)).toBe(2);
-    expect(sim.ctx.countItem('rift_gem_crimson_b', pid)).toBe(1);
+    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(false);
   });
 
-  it('a sold band cannot be bought back while another band is held', () => {
+  it('refuses a hand-made band buyback row, so sell and buy back never strips gems', () => {
     const { sim, pid, meta } = setup();
     standAtVendor(sim, pid);
     sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
-    const row = meta.vendorBuyback.find((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
-    // A second band forged in the meantime.
-    sim.addItemInstance(RIFTFORGED_BAND_ITEM_ID, createRiftforgedBandInstance(pid), pid);
+    const empty = createRiftforgedBandInstance(pid);
+    meta.vendorBuyback.push({ itemId: RIFTFORGED_BAND_ITEM_ID, count: 1, instance: empty });
     meta.copper += 100000;
-    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, row?.instance, pid);
-    expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(1);
-    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(true);
-  });
-
-  it('a sold band cannot be bought back while an unspent Rift Core is held', () => {
-    const { sim, pid, meta } = setup();
-    standAtVendor(sim, pid);
-    sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
-    const row = meta.vendorBuyback.find((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
-    // A race win granted a fresh Core while no band was held.
-    sim.addItem(RIFT_CORE_ITEM_ID, 1, pid);
-    meta.copper += 100000;
-    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, row?.instance, pid);
+    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, empty, pid);
     expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(0);
-    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(true);
   });
 
   it('a vendor sale by id returns the gems too, while other bound copies stay unsellable', () => {
