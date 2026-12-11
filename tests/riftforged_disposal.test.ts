@@ -7,7 +7,7 @@ import { bagPools, fitsAll } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
 import { evaluateDisenchantAdmission, resolveDisenchant } from '../src/sim/professions/enchanting';
 import { evaluateSalvageAdmission, resolveSalvage } from '../src/sim/professions/salvage';
-import { RIFTFORGED_BAND_ITEM_ID } from '../src/sim/rift/riftforged_band';
+import { RIFT_CORE_ITEM_ID, RIFTFORGED_BAND_ITEM_ID } from '../src/sim/rift/riftforged_band';
 import {
   returnRiftforgedBandGems,
   riftforgedGemReturnStacks,
@@ -162,6 +162,19 @@ describe('band disposal returns socketed gems', () => {
     meta.copper += 100000;
     sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, row?.instance, pid);
     expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(1);
+    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(true);
+  });
+
+  it('a sold band cannot be bought back while an unspent Rift Core is held', () => {
+    const { sim, pid, meta } = setup();
+    standAtVendor(sim, pid);
+    sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
+    const row = meta.vendorBuyback.find((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
+    // A race win granted a fresh Core while no band was held.
+    sim.addItem(RIFT_CORE_ITEM_ID, 1, pid);
+    meta.copper += 100000;
+    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, row?.instance, pid);
+    expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(0);
     expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(true);
   });
 

@@ -15,7 +15,7 @@ drop (`docs/design/rift-mode.md`, "Rift gear") for NEW bands; the three legacy
 |---|---|---|---|
 | `riftforged_band` | Riftforged Band | armor, ring, epic | the new band; bound, per-copy state in `instance.riftBand` |
 | `rift_core` | Rift Core | quest item | drops on a race first clear (see Core) |
-| `riftforged_band_frame` | Band Frame | reagent, epic, tradeable | Jewelcrafting craft; carries the masterwork mark and quality tier |
+| `riftforged_band_frame` | Band Frame | reagent, rare, tradeable | Jewelcrafting craft; carries the masterwork mark and quality tier |
 | `rift_setting_b` / `_a` / `_s` | Rift Setting: Rank B / A / S | tradeable consumable | Inscription craft; consumed by a rank-up |
 | `bezel_clasp` | Bezel Clasp | tradeable consumable | Jewelcrafting craft; consumed by a gem insert |
 | `releasing_sigil` | Releasing Sigil | tradeable consumable | Enchanting craft; consumed by a gem removal |

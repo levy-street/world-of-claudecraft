@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Riftringe',
-    desc: 'De personlige riftringe, præget til hver mester i gruppen, der vinder den første gennemførsel af en rangeret Rift. En figur kan kun eje sin egen.',
+    desc: 'Riftringene fra de første Rift-kapløb. Disse ringe præges ikke længere; siden hædrer de mestre, der har beholdt dem.',
   },
   conquerors_ignivar: {
     name: 'Den Sidste Kildes Digel',

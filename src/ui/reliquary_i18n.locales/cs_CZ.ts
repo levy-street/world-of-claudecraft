@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Prsteny trhliny',
-    desc: 'Osobní prsteny trhliny, ražené pro každého šampiona v družině, která zvládne první průchod hodnocenou trhlinou. Každá postava může vlastnit jen ten svůj.',
+    desc: 'Prsteny trhliny z prvních závodů v trhlinách. Tyto prsteny se už nerazí; stránka ctí šampiony, kteří si je uchovali.',
   },
   conquerors_ignivar: {
     name: 'Tavicí kelímek Posledního pramene',

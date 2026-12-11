@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Pierścienie Szczeliny',
-    desc: 'Osobiste pierścienie Szczeliny, bite dla każdego czempiona w drużynie, która zdobędzie pierwsze przejście rankingowej Szczeliny. Każda postać może mieć tylko własny.',
+    desc: 'Pierścienie Szczeliny z pierwszych wyścigów Szczelin. Tych pierścieni już się nie bije; strona czci czempionów, którzy je zachowali.',
   },
   conquerors_ignivar: {
     name: 'Tygiel Ostatniego Źródła',

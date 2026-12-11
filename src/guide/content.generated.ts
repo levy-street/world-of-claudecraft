@@ -8860,7 +8860,7 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
     "id": "horizons_riftbound",
     "shelf": "horizons",
     "name": "Riftbound",
-    "excludeFromCompletion": "personal",
+    "excludeFromCompletion": "retired",
     "relics": [
       {
         "kind": "item",

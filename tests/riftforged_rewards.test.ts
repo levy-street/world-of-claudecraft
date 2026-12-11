@@ -33,6 +33,8 @@ import {
 import type { RiftInstance } from '../src/sim/rift/types';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
 import type { Entity, RiftTier } from '../src/sim/types';
+import { ensureLocaleLoaded, setLanguage, t } from '../src/ui/i18n';
+import { localizeSimText } from '../src/ui/sim_i18n';
 import { expectDefined } from './helpers/defined';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
@@ -359,5 +361,19 @@ describe('rank-scaled corpse essence', () => {
       (s) => s.itemId === RIFT_ESSENCE_ITEM_ID,
     );
     expect(cEssence.reduce((n, s) => n + s.count, 0)).toBe(RIFT_BOSS_ESSENCE.C);
+  });
+});
+
+describe('rift spoils mailed line', () => {
+  afterEach(() => setLanguage('en'));
+
+  it('re-localizes through the sim.rift.spoilsMailed matcher', async () => {
+    setLanguage('en');
+    expect(localizeSimText(RIFT_SPOILS_MAILED_TEXT)).toBe(RIFT_SPOILS_MAILED_TEXT);
+    await ensureLocaleLoaded('ja_JP');
+    setLanguage('ja_JP');
+    const ja = localizeSimText(RIFT_SPOILS_MAILED_TEXT);
+    expect(ja).toBe(t('sim.rift.spoilsMailed'));
+    expect(ja).not.toContain('ravens');
   });
 });

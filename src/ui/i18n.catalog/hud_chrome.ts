@@ -10543,13 +10543,11 @@ export const hudChromeStrings = {
     // vendor, or quest in between.
     sourceActivityCorpseHarvest: 'Recovered while harvesting creature corpses',
     sourceActivityMasterworkCraft: 'Earned by crafting a masterwork',
-    // The Riftbound bands: minted per participant for the party that wins a
-    // ranked rift's first-clear race (addRiftProgressionLoot), any rank. The
-    // English names the RACE, not a personal milestone: a party that clears a
-    // ranked event after its first clear mints nothing (claimRiftFirstClear
-    // returns won: false). The five non-Latin fills were sharpened WITH this
-    // English at Phase 21 QA (both gained the ranked and party qualifiers;
-    // the old fills carried the race reading but not those qualifiers).
+    // DORMANT: the retired rift_first_clear activity's line. The Riftforged
+    // Band rework retired the first-clear Riftbound band drop, so no activity
+    // id maps here any more (the Riftbound page is retired and sourceless).
+    // The key stays only until its locale overlay rows can be dropped in the
+    // same change that removes it.
     sourceActivityRiftFirstClear:
       "Awarded to every member of the party that wins a ranked Rift's first clear",
     // The Buried Hoard pieces (content/hoard_loot.ts): rolled from the reward

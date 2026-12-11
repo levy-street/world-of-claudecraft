@@ -190,7 +190,7 @@ export const table: ReliquaryLocaleTable = {
   // bare as the family name.
   horizons_riftbound: {
     name: '균열결속',
-    desc: '개인 전용 균열의 고리. 등급 균열의 첫 클리어를 따낸 파티의 용사 한 명 한 명을 위해 벼려집니다. 캐릭터는 자기 것만 가질 수 있습니다.',
+    desc: '초기 균열 경쟁에서 벼려진 균열결속 반지. 이 반지는 더 이상 벼려지지 않으며, 이 페이지는 그것을 간직한 용사들을 기립니다.',
   },
   conquerors_ignivar: {
     name: '마지막 샘의 도가니',

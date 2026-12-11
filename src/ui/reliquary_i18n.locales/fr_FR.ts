@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Anneaux de Faille',
-    desc: "Les anneaux de Faille personnels, frappés pour chaque champion du groupe qui remporte la première conquête d'une Faille classée. Un personnage ne peut jamais détenir que le sien.",
+    desc: 'Les anneaux de Faille des premières courses de Faille. Ces anneaux ne sont plus frappés ; la page rend hommage aux champions qui les conservent.',
   },
   conquerors_ignivar: {
     name: 'Creuset de la Dernière Source',

@@ -1063,7 +1063,7 @@ describe('Guide Reliquary spoiler-safe catalog', () => {
       ]),
     ).toEqual([
       ['horizons_vault_of_ages', 'retired'],
-      ['horizons_riftbound', 'personal'],
+      ['horizons_riftbound', 'retired'],
       ['professions_forgebreaker', 'personal'],
       // Class-locked Warfare Season 2 stock.
       ['conquerors_vanguard_gallery', 'personal'],

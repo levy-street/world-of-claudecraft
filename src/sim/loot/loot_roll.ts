@@ -32,7 +32,9 @@
 //    A `normalOnly` entry draws NOTHING on a heroic claim (loot_difficulty_gate.ts):
 //    the normal trace is unchanged, the heroic trace simply omits those draws.
 //    A Rift Essence entry inside a ranked rift run draws its one chance at the
-//    rank's price (rift/rift_essence_drop.ts); the draw count never changes.
+//    rank's price (rift/rift_essence_drop.ts); the roll-site draw count never
+//    changes, though a changed hit changes the corpse's item count and so the
+//    downstream need/greed draws.
 //  - quality: one tier draw per eligible copy, then enhanced allocation draws.
 //  - consumer: tryAwardCopperByFairSplit's Fisher-Yates ctx.rng.int(i, len-1) on the
 //    remainder, and submitLootRoll's ctx.rng.int(1, 100) for need/greed (null for pass).

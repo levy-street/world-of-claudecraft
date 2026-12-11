@@ -190,7 +190,7 @@ export const table: ReliquaryLocaleTable = {
   // used bare as the family name.
   horizons_riftbound: {
     name: 'リフトバウンド',
-    desc: '個人専用のリフトバウンドの指輪。ランク付きリフトの初回クリアを勝ち取ったパーティの勇者一人ひとりのために打たれます。キャラクターは自分の分しか持てません。',
+    desc: '最初期のリフト競争で打たれたリフトバウンドの指輪。もう打たれることはありません。このページは、今も持ち続ける勇者たちを称えます。',
   },
   conquerors_ignivar: {
     name: '最後の泉のるつぼ',

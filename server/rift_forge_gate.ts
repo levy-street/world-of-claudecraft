@@ -21,6 +21,12 @@
 // must stand at the Riftwright) lives in the sim (src/sim/rift/forge_gate.ts)
 // so the offline world, the headless env, and the server all enforce it; this
 // gate only decides whether the wire reaches the sim at all.
+//
+// The switch pauses the FORGE only (legacy upgrade/socket and every
+// Riftforged Band op: forge, insert, remove, rank up, transmute, pattern
+// purchase). It does not stop the rest of the band economy: first-clear
+// essence, gem and Core grants, gem disenchant, pattern learning, and band
+// sell/salvage/disenchant keep running, since none of them rides a forge token.
 
 import type { CommandName } from '../src/world_api';
 

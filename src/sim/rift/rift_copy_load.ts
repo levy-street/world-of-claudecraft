@@ -16,9 +16,9 @@ import { sanitizeRiftforgedBandInstance } from './riftforged_instance';
  *
  *  - `undefined`: not a rift copy; the caller clones it through the shared
  *    rules untouched.
- *  - `null`: a rift copy whose payload is refused (a corrupt band record, a
- *    `riftBand` on any item but the band, a legacy `rift` on the wrong
- *    shell). The caller drops the payload, the legacy anti-tamper contract.
+ *  - `null`: a rift copy whose payload is refused (a `riftBand` on any item
+ *    but the band, a legacy `rift` on the wrong shell). A band copy is never
+ *    refused: a corrupt record rebuilds as an empty rank C band. The caller drops the payload, the legacy anti-tamper contract.
  *  - a payload: the fresh rebuild the caller now owns.
  *
  * The Riftforged Band arm runs FIRST: a band copy is always the band rebuild
@@ -42,7 +42,13 @@ export function rebuildRiftSlotOnLoad(
   slot: { itemId: string; instance?: ItemInstancePayload },
   ownerId: number,
 ): boolean {
-  if (!slot.instance) return true;
+  if (!slot.instance) {
+    // A bare band (no payload at all) is rebuilt as an empty rank C band so
+    // it is bound and usable at the Forge, the same rule as a corrupt record.
+    if (slot.itemId === RIFTFORGED_BAND_ITEM_ID)
+      slot.instance = sanitizeRiftforgedBandInstance({}, ownerId);
+    return true;
+  }
   const rebuilt = sanitizeRiftCopyOnLoad(slot.itemId, slot.instance, ownerId);
   if (rebuilt) slot.instance = rebuilt;
   else if (rebuilt === null) delete slot.instance;

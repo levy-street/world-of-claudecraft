@@ -14,7 +14,7 @@ import { itemInstanceLevel } from '../src/sim/item_level';
 import type { LootQualityDescriptor } from '../src/sim/loot_quality/types';
 import { RIFT_GEM_RATING, RIFT_GEM_RATING_STAT } from '../src/sim/rift/band_ladder';
 import { createRiftGearInstance } from '../src/sim/rift/progression';
-import { sanitizeRiftCopyOnLoad } from '../src/sim/rift/rift_copy_load';
+import { rebuildRiftSlotOnLoad, sanitizeRiftCopyOnLoad } from '../src/sim/rift/rift_copy_load';
 import {
   RIFT_BAND_RANKS,
   RIFT_GEM_DEFS,
@@ -169,11 +169,20 @@ describe('riftforged band: the load dispatch', () => {
   it('routes band, legacy and plain copies to the right rebuild', () => {
     const band = rankABand(1);
     expect(sanitizeRiftCopyOnLoad(BAND, band, 4)?.boundTo).toBe(4);
-    // A band shell with no record, or a corrupt one, is refused.
-    expect(sanitizeRiftCopyOnLoad(BAND, { enchant: 'x' }, 4)).toBeNull();
-    expect(sanitizeRiftCopyOnLoad(BAND, { riftBand: { rank: 'Z', gems: [] } as never }, 4)).toBe(
-      null,
-    );
+    // A band shell with no record, or a corrupt one, rebuilds as an empty,
+    // bound rank C band (never a statless shell that blocks a new Core).
+    const empty = { rank: 'C', gems: [null, null, null, null] };
+    const shell = sanitizeRiftCopyOnLoad(BAND, { enchant: 'x' }, 4);
+    expect(shell?.boundTo).toBe(4);
+    expect(shell?.riftBand).toEqual(empty);
+    expect(shell?.rolled?.stats?.sta).toBe(4);
+    expect(
+      sanitizeRiftCopyOnLoad(BAND, { riftBand: { rank: 'Z', gems: [] } as never }, 4)?.riftBand,
+    ).toEqual(empty);
+    const bare: { itemId: string; instance?: ItemInstancePayload } = { itemId: BAND };
+    expect(rebuildRiftSlotOnLoad(bare, 4)).toBe(true);
+    expect(bare.instance?.riftBand).toEqual(empty);
+    expect(bare.instance?.boundTo).toBe(4);
     // A band record on any other item is refused.
     expect(sanitizeRiftCopyOnLoad('seal_of_the_forgewall', band, 4)).toBeNull();
     // Legacy bands keep the legacy rebuild.
@@ -203,7 +212,7 @@ function restore(sim: Sim, mutate?: (state: Record<string, unknown>) => void) {
 }
 
 describe('riftforged band: character load round trips', () => {
-  it('restores a worn band with identical stats and drops a corrupt one', () => {
+  it('restores a worn band with identical stats and rebuilds a corrupt one empty', () => {
     const sim = freshSim();
     const band = rankABand(sim.player.id, { lootQuality: QUALITY_TIER_2 });
     sim.addItemInstance(BAND, band);
@@ -217,7 +226,7 @@ describe('riftforged band: character load round trips', () => {
     expect(meta.equipmentInstance.ring1?.boundTo).toBe(pid);
     expect(restored.entities.get(pid)?.critRating).toBe(critWorn);
 
-    // Tampered stats are re-derived; a bad rank drops the payload.
+    // Tampered stats are re-derived; a bad rank rebuilds an empty rank C band.
     const tampered = restore(sim, (s) => {
       const eq = s.equipmentInstance as Record<string, ItemInstancePayload>;
       eq.ring1.rolled = { stats: { str: 999 } };
@@ -227,10 +236,14 @@ describe('riftforged band: character load round trips', () => {
       const eq = s.equipmentInstance as Record<string, ItemInstancePayload>;
       (eq.ring1.riftBand as { rank: string }).rank = 'Q';
     });
-    expect(corrupt.meta.equipmentInstance.ring1).toBeUndefined();
+    expect(corrupt.meta.equipmentInstance.ring1?.riftBand).toEqual({
+      rank: 'C',
+      gems: [null, null, null, null],
+    });
+    expect(corrupt.meta.equipmentInstance.ring1?.boundTo).toBe(corrupt.pid);
   });
 
-  it('restores a bagged band and a buyback band, dropping corrupt payloads', () => {
+  it('restores a bagged band and a buyback band, rebuilding corrupt records empty', () => {
     const sim = freshSim();
     const band = rankABand(sim.player.id);
     sim.addItemInstance(BAND, band);
@@ -251,8 +264,14 @@ describe('riftforged band: character load round trips', () => {
       if (row?.instance) row.instance.riftBand = 'junk' as never;
       s.vendorBuyback = [{ itemId: BAND, count: 1, instance: { riftBand: { rank: 7 } } }];
     });
-    expect(corrupt.meta.inventory.find((s) => s.itemId === BAND)?.instance).toBeUndefined();
-    expect(corrupt.meta.vendorBuyback[0]?.instance).toBeUndefined();
+    expect(corrupt.meta.inventory.find((s) => s.itemId === BAND)?.instance?.riftBand).toEqual({
+      rank: 'C',
+      gems: [null, null, null, null],
+    });
+    expect(corrupt.meta.vendorBuyback[0]?.instance?.riftBand).toEqual({
+      rank: 'C',
+      gems: [null, null, null, null],
+    });
 
     // A riftBand smuggled onto another item drops that payload.
     const smuggled = restore(sim, (s) => {
@@ -283,7 +302,10 @@ describe('riftforged band: character load round trips', () => {
     expect(bank.inventory[0].instance?.riftBand).toEqual(band.riftBand);
     expect(bank.inventory[0].instance?.boundTo).toBe(9);
     expect(bank.inventory[0].instance?.rolled).toEqual(rankABand(9).rolled);
-    expect(bank.inventory[1].instance).toBeUndefined();
+    expect(bank.inventory[1].instance?.riftBand).toEqual({
+      rank: 'C',
+      gems: [null, null, null, null],
+    });
 
     const row = loadVaultSpecialRow({ itemId: BAND, count: 1, instance: band }, [], 9);
     expect(row?.instance?.riftBand).toEqual(band.riftBand);

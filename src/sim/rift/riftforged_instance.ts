@@ -63,15 +63,18 @@ export function createRiftforgedBandInstance(
   return instance;
 }
 
-/** Rebuild a persisted band copy from bounded inputs. Null when the payload
- *  carries no valid band record (the caller drops the copy, as the legacy
- *  sanitizeRiftGearInstance contract does). */
+/** Rebuild a persisted band copy from bounded inputs. A missing or corrupt
+ *  band record rebuilds as an empty rank C band (never a statless shell: the
+ *  bare id would still count as "holding a band" and block a fresh Core and
+ *  forge while every Forge op refused it). Its gems are not recoverable. */
 export function sanitizeRiftforgedBandInstance(
   input: ItemInstancePayload,
   ownerId: number,
-): ItemInstancePayload | null {
-  const state = sanitizeRiftforgedBandState(input.riftBand);
-  if (!state) return null;
+): ItemInstancePayload {
+  const state: RiftforgedBandState = sanitizeRiftforgedBandState(input.riftBand) ?? {
+    rank: 'C',
+    gems: [null, null, null, null],
+  };
   const clean: ItemInstancePayload = {
     boundTo: ownerId,
     ...(input.locked === true && { locked: true }),

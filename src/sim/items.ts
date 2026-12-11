@@ -110,7 +110,7 @@ import { useRecipePatternItem } from './professions/pattern_items';
 import { refreshModsForEquipmentChange } from './progression/talents';
 import { useForgebreakerEmber } from './quests/forgebreaker_ember';
 import { playerHoldsQuestItem } from './quests/quest_item_presence';
-import { RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
+import { RIFT_CORE_ITEM_ID, RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
 import { returnRiftforgedBandGems, withoutRiftforgedBandGems } from './rift/riftforged_disposal';
 import { learnRiftTransmutePattern } from './rift/riftforged_forge';
 import { isRiftforgedBandInstance } from './rift/riftforged_instance';
@@ -2101,10 +2101,13 @@ export function buyBackItem(
       ? meta.vendorBuyback.find((s) => s.itemId === itemId)
       : undefined);
   // One Riftforged Band per character: a sold band cannot be bought back
-  // while another band is held (a player could otherwise sell one, earn a
-  // Core, forge a second and buy the first back).
+  // while another band OR an unspent Rift Core is held (a player could
+  // otherwise sell one, earn a Core, and buy the first back, holding a band
+  // and a Core that forges a second).
   const secondBand =
-    itemId === RIFTFORGED_BAND_ITEM_ID && playerHoldsQuestItem(ctx, meta, RIFTFORGED_BAND_ITEM_ID);
+    itemId === RIFTFORGED_BAND_ITEM_ID &&
+    (playerHoldsQuestItem(ctx, meta, RIFTFORGED_BAND_ITEM_ID) ||
+      playerHoldsQuestItem(ctx, meta, RIFT_CORE_ITEM_ID));
   if (!def || !slot || slot.count <= 0 || secondBand) {
     ctx.error(meta.entityId, 'That item is not available for buyback.');
     return;
