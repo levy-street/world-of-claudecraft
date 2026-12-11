@@ -152,6 +152,19 @@ describe('band disposal returns socketed gems', () => {
     expect(sim.ctx.countItem('rift_gem_crimson_b', pid)).toBe(1);
   });
 
+  it('a sold band cannot be bought back while another band is held', () => {
+    const { sim, pid, meta } = setup();
+    standAtVendor(sim, pid);
+    sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
+    const row = meta.vendorBuyback.find((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
+    // A second band forged in the meantime.
+    sim.addItemInstance(RIFTFORGED_BAND_ITEM_ID, createRiftforgedBandInstance(pid), pid);
+    meta.copper += 100000;
+    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, row?.instance, pid);
+    expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(1);
+    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(true);
+  });
+
   it('a vendor sale by id returns the gems too, while other bound copies stay unsellable', () => {
     const { sim, pid, meta } = setup();
     standAtVendor(sim, pid);

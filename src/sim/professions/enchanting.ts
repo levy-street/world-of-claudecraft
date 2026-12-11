@@ -178,7 +178,9 @@ export function isEnchantedInstance(instance: ItemInstancePayload): boolean {
   // them, the way rolled.masterwork explains a masterwork bake. A band is
   // enchanted exactly when it carries the marker (rift/progression.ts carries
   // the marker through every rebuild and re-adds its bonus).
-  if (instance.rift) return instance.enchant !== undefined;
+  // The Riftforged Band's rolled stats are the same kind of derived line
+  // (rift/riftforged_instance.ts), so the marker alone decides it too.
+  if (instance.rift || instance.riftBand) return instance.enchant !== undefined;
   return (
     instance.enchant !== undefined ||
     (!!instance.rolled?.stats &&
