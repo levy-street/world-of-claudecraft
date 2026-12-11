@@ -5566,7 +5566,8 @@ export const TARGETS = [
     // window, `rest` uses a map three minutes after a cleared hoard.
     variants: ['price', 'tooltip', 'parchment', 'rest'].flatMap((shot) => [
       { key: `${shot}-desktop`, shot },
-      { key: `${shot}-mobile`, shot, mobile: true },
+      // A touch tap opens the action menu, not the tooltip.
+      ...(shot === 'tooltip' ? [] : [{ key: `${shot}-mobile`, shot, mobile: true }]),
     ]),
     async capture(page, variant) {
       for (let i = 0; i < 60; i++) {
@@ -5641,9 +5642,7 @@ export const TARGETS = [
         window.__game.hud.toggleBags();
       });
       await wait(700);
-      // A touch tap opens the item's card and its action menu.
-      const cell = '#bags [data-coach-item="treasure_map_rare"]';
-      await (variant.mobile ? page.click(cell) : page.hover(cell));
+      await page.hover('#bags [data-coach-item="treasure_map_rare"]');
       await wait(600);
       return {};
     },
