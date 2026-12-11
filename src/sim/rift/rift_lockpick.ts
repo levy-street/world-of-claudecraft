@@ -250,8 +250,8 @@ export function riftLockpickAbort(
 }
 
 /** Copper an opened rift cache pays its picker. Spoils scale with the rift's
- * ROLLED depth, not the floors it runs: an S-rank rift is capped to
- * RIFT_S_FLOOR_CAP floors but its cache still pays for the full descent its
+ * ROLLED depth, not the floors it runs: every rift is capped to
+ * RIFT_FLOOR_CAP floors but its cache still pays for the full descent its
  * seed rolled. Pure over the descriptor. */
 export function riftCacheCopper(
   inst: Pick<RiftInstance, 'seed' | 'baseLevel'>,

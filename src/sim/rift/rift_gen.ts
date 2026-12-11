@@ -29,13 +29,7 @@ import { Rng } from '../rng';
 import { authoredLiftAt } from './authored';
 import { riftMinSpawnZ } from './entry_clearance';
 import { buildHoardValleyLayout } from './hoard_valley';
-import {
-  RIFT_RANK_BASE_LEVEL,
-  RIFT_S_FLOOR_CAP,
-  riftFloorLevel,
-  riftHeroicTuningFor,
-  riftRankForBaseLevel,
-} from './ranks';
+import { RIFT_FLOOR_CAP, RIFT_RANK_BASE_LEVEL, riftFloorLevel, riftHeroicTuningFor } from './ranks';
 import { buildStyle, mixSeed } from './style';
 import type {
   RiftFloorPlan,
@@ -105,17 +99,17 @@ export function isSetPieceSeed(seed: number): boolean {
 }
 
 /** Whether this seed+rank opens the citadel. The 2-floor authored set-piece is
- * C content only: B, A and S rank dungeons are heroic scaled and guaranteed
- * 3+ floors, so a heroic-rank portal always runs the procedural descent, even
+ * C content only: B, A and S rank dungeons are heroic scaled and always run
+ * the full 3-floor descent, so a heroic-rank portal always runs the procedural descent, even
  * on a set-piece seed. Pure over the descriptor, so every host agrees. */
 export function isSetPieceRift(seed: number, baseLevel: number): boolean {
   return isSetPieceSeed(seed) && riftHeroicTuningFor(baseLevel) === null;
 }
 
-/** The descent length this descriptor ROLLS, before any rank cap: the citadel's
+/** The descent length this descriptor ROLLS, before the floor cap: the citadel's
  * 2, a treasure vault's 1, else 3 to 6 from the seed's own stream. It is the
  * rift's reward depth: the lockpick cache pays on it (rift_lockpick.ts
- * riftCacheCopper), so capping how long S runs does not cut what S pays.
+ * riftCacheCopper), so capping how long a rift runs does not cut what it pays.
  * `baseLevel` defaults to the C-rank baseline for legacy seed-only callers. */
 export function riftRolledFloorCount(
   seed: number,
@@ -128,14 +122,11 @@ export function riftRolledFloorCount(
 }
 
 /** How many floors this rift runs (deterministic from the descriptor): the
- * rolled length, with an S-rank rift held to RIFT_S_FLOOR_CAP. The cap clamps
- * the roll instead of narrowing its range, so the draw and every C/B/A count
- * stay exactly as they were. */
+ * rolled length, held to RIFT_FLOOR_CAP at every rank. The cap clamps the roll
+ * instead of narrowing its range, so the draw stays where it was and the
+ * 2-floor citadel and 1-room hoard keep their own lengths. */
 export function riftFloorCount(seed: number, baseLevel: number = RIFT_RANK_BASE_LEVEL.C): number {
-  const rolled = riftRolledFloorCount(seed, baseLevel);
-  return riftRankForBaseLevel(Math.round(baseLevel)) === 'S'
-    ? Math.min(rolled, RIFT_S_FLOOR_CAP)
-    : rolled;
+  return Math.min(riftRolledFloorCount(seed, baseLevel), RIFT_FLOOR_CAP);
 }
 
 function themeForFloor(seed: number, floorIndex: number): RiftTheme {
