@@ -266,6 +266,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/cosmetics/cosmetics_view.ts',
   'src/ui/hud/faction_reward_tooltip_view.ts',
   'src/ui/hud/treasure/treasure_map_view.ts',
+  'src/ui/hud/treasure/treasure_map_status_view.ts',
   'src/ui/hud/treasure/ink_map_picker_view.ts',
   'src/ui/hud/vehicle/vehicle_aim_core.ts',
   'src/ui/hud/vehicle/vehicle_action_bar_view.ts',

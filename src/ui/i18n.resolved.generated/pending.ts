@@ -9,25 +9,145 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "es_ES": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "fr_FR": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "fr_CA": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "de_DE": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "nl_NL": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "pl_PL": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "id_ID": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "tr_TR": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "sv_SE": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "vi_VN": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ],
+  "da_DK": [
+    "hudChrome.treasureMap.followed",
+    "hudChrome.treasureMap.hoardOpenRefusal",
+    "hudChrome.treasureMap.openHoardWait",
+    "hudChrome.treasureMap.restWait",
+    "hudChrome.treasureMap.setAside",
+    "hudChrome.treasureMap.switchWait",
+    "questUi.logs.treasureMapSwitched"
+  ]
 };

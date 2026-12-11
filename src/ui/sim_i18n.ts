@@ -29612,6 +29612,10 @@ function tRaidExtra(key: RaidExtraKey, params?: InterpolationValues): string {
 
 // factionCurrencyName's English (src/sim/factions.ts) -> the currency labels the
 // Currencies tab already renders, for the faction quartermaster refusal.
+/** A whole "7 minutes" / "2 hours" wait from the treasure map refusals. */
+const simWaitText = (count: string, unit: string): string =>
+  durationText(Number(count) * (unit === 'hour' ? 3600 : 60));
+
 const FACTION_CURRENCY_LABEL_KEYS: Record<string, TranslationKey> = {
   'Rift Watch Mark': 'hudChrome.currencies.riftWatchMark',
   'Order Crest': 'hudChrome.currencies.churchOrderCrest',
@@ -30775,6 +30779,19 @@ const RULES: Rule[] = [
         currency: currencyKey ? t(currencyKey) : m[2],
       });
     },
+  },
+  // The treasure map refusals (src/sim/treasure_map_focus.ts).
+  {
+    re: /^You can switch to another treasure map in (\d+) (minute|hour)s?\.$/,
+    build: (m) => t('hudChrome.treasureMap.switchWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^You need to rest for (\d+) (minute|hour)s? before going on another treasure hunt\.$/,
+    build: (m) => t('hudChrome.treasureMap.restWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^Your last buried hoard is still open\. Clear it, or wait (\d+) (minute|hour)s? for it to close, before following another map\.$/,
+    build: (m) => t('hudChrome.treasureMap.hoardOpenRefusal', { time: simWaitText(m[1], m[2]) }),
   },
   {
     // Anchored on the sigil naming vocabulary so a future unrelated

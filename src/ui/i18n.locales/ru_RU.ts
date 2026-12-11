@@ -26163,5 +26163,11 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': 'НОЧЬ опускается на поле! Кто бродит по МОЕМУ полю?',
   'seasonal.thatchgrin.sleepYell': 'Солнце встало. Обратно на шест, снова сторожить.',
   'seasonal.pumpkins.progress': "{label}: {current}/{total}",
-
+  'hudChrome.treasureMap.followed': 'Вы следуете этой карте. Крестик находится в зоне «{zone}».',
+  'hudChrome.treasureMap.setAside': 'Вы отложили эту карту. Крестик по-прежнему в зоне «{zone}».',
+  'hudChrome.treasureMap.switchWait': 'Сменить карту сокровищ можно будет через: {time}.',
+  'hudChrome.treasureMap.restWait': 'Перед следующей охотой за сокровищами нужно отдохнуть. Осталось: {time}.',
+  'hudChrome.treasureMap.hoardOpenRefusal': 'Ваш прошлый зарытый клад ещё открыт. Чтобы следовать другой карте, зачистите его или дождитесь закрытия. Осталось: {time}.',
+  'hudChrome.treasureMap.openHoardWait': 'Ваш прошлый зарытый клад ещё открыт. До закрытия: {time}.',
+  'questUi.logs.treasureMapSwitched': 'Вы откладываете другую карту и следуете предмету «{map}». Крестик где-то в зоне «{zone}». Снова сменить карту можно будет через: {time}.',
 };

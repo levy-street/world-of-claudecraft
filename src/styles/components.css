@@ -306,6 +306,13 @@
     text-align: center;
     opacity: 0.8;
   }
+  #treasure-map-window .tmap-wait {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    text-align: center;
+  }
   /* The Cartographer's Ink map picker (ink_map_picker_controller.ts), a
      #prompt-stack tenant: one row per map the ink could redraw. */
   #prompt-stack .tmap-ink-prompt {

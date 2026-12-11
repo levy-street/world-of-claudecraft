@@ -24395,4 +24395,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '夜幕降臨南瓜田！誰敢踏進我的田地？',
   'seasonal.thatchgrin.sleepYell': '太陽出來了。回到木樁上，繼續看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
+  'hudChrome.treasureMap.followed': '你正在追蹤這張地圖。它的X位於{zone}。',
+  'hudChrome.treasureMap.setAside': '你已將這張地圖擱置。它的X仍位於{zone}。',
+  'hudChrome.treasureMap.switchWait': '{time}後可以切換到另一張藏寶圖。',
+  'hudChrome.treasureMap.restWait': '你需要休息{time}，才能再次踏上尋寶之旅。',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    '你上一個埋藏的寶藏仍然開啟。請先清理它，或等待{time}待其關閉，然後才能追蹤另一張地圖。',
+  'hudChrome.treasureMap.openHoardWait': '你上一個埋藏的寶藏仍然開啟。它將在{time}後關閉。',
+  'questUi.logs.treasureMapSwitched':
+    '你將另一張地圖擱置，開始追蹤{map}。X 標記位於{zone}的某處。{time}後可以再次切換地圖。',
 };

@@ -4686,14 +4686,14 @@ export class Sim {
   get treasureMap(): Readonly<TreasureMapProgress> | null {
     return this.primary.treasureMap;
   }
+  treasureMapStatus() {
+    return worldQuestState.treasureMapStatusOf(this.ctx, this.primary);
+  }
   canRerollWorldQuest(questId: string, pid?: number): { canReroll: boolean; reason?: string } {
-    const meta = pid !== undefined ? this.players.get(pid) : this.primary;
-    return worldQuestState.canRerollWorldQuestForPlayer(this.ctx, meta, questId);
+    return worldQuestState.canRerollWorldQuestForPlayer(this.ctx, pid, questId);
   }
   rerollWorldQuest(questId: string, pid?: number): boolean {
-    const meta = pid !== undefined ? this.players.get(pid) : this.primary;
-    if (!meta) return false;
-    return worldQuestMod.rerollWorldQuest(this.ctx, meta, questId);
+    return worldQuestState.rerollWorldQuestForPlayer(this.ctx, pid, questId);
   }
   // --- IWorldDeeds: the Book of Deeds read surface + title/border selection.
   // The reads expose the live per-player state (the questLog precedent above);

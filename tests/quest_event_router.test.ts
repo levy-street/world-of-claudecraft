@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { TREASURE_SITES } from '../src/sim/content/treasure_maps';
 import type { SimEvent } from '../src/sim/types';
 import { applyQuestEventPresentation } from '../src/ui/hud/quest/quest_event_router';
 import { WORLD_QUEST_BANNER_MS } from '../src/ui/hud/quest/world_quest_banner_view';
@@ -32,6 +33,24 @@ describe('quest event router', () => {
     expect(hud.worldQuestPuzzleWindow.applyEventPresentation).toHaveBeenCalledOnce();
     expect(hud.log).not.toHaveBeenCalled();
     expect(hud.showBanner).not.toHaveBeenCalled();
+  });
+
+  it('opens the parchment on the map the event names and says when a map was set aside', () => {
+    const hud = fakeHud();
+    const ev = {
+      type: 'treasureMapRead',
+      rarity: 'rare',
+      siteId: TREASURE_SITES[0].id,
+      fresh: true,
+      switched: true,
+    } as SimEvent;
+    expect(applyQuestEventPresentation(hud, ev)).toBe(true);
+    expect(hud.treasureMapWindow.open).toHaveBeenCalledWith(ev);
+    const line = hud.log.mock.calls[0]?.[0] as string;
+    expect(line).toContain('You set your other map aside');
+    expect(line).toContain('You can switch maps again in 10 minutes.');
+    applyQuestEventPresentation(hud, { ...ev, switched: undefined } as SimEvent);
+    expect(hud.log.mock.calls[1]?.[0]).toMatch(/^You study the /);
   });
 
   it('leaves a non-quest event to the HUD switch untouched', () => {

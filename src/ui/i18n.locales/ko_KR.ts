@@ -25709,4 +25709,14 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '밭에 밤이 내린다! 누가 내 밭을 걷느냐?',
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
+  'hudChrome.treasureMap.followed': '이 지도를 추적 중입니다. X는 {zone}에 있습니다.',
+  'hudChrome.treasureMap.setAside': '이 지도는 잠시 접어 두었습니다. X는 여전히 {zone}에 있습니다.',
+  'hudChrome.treasureMap.switchWait': '{time} 후에 다른 보물 지도로 바꿀 수 있습니다.',
+  'hudChrome.treasureMap.restWait': '다음 보물찾기를 떠나려면 {time} 동안 휴식해야 합니다.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. 다른 지도를 추적하려면 그곳을 정리하거나 닫힐 때까지 {time} 기다려야 합니다.',
+  'hudChrome.treasureMap.openHoardWait':
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 후에 닫힙니다.',
+  'questUi.logs.treasureMapSwitched':
+    '다른 지도를 접어 두고 {map}을(를) 추적합니다. X 표시는 {zone} 어딘가에 있습니다. {time} 후에 다시 지도를 바꿀 수 있습니다.',
 };
