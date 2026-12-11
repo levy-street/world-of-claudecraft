@@ -1367,6 +1367,14 @@ interface BaseItemDef {
   // worn, at most one of them with effective legendary quality
   // (src/sim/equipment_rules.ts masterwroughtConflictSlot).
   masterwrought?: boolean;
+  /** A Riftforged Band transmute pattern (content/rift/band_items.ts): using
+   *  the item teaches the transmute into this gem colour
+   *  (rift/riftforged_band.ts riftTransmuteKnownKey). */
+  teachesRiftTransmute?: string;
+  /** A slotless item that still takes the permanent loot-quality roll when it
+   *  first enters the world (the Band Frame, whose tier passes to the band it
+   *  forges; loot_quality/core.ts isEligibleLootQualityItem). */
+  lootQualityCarrier?: true;
 }
 
 // Item-set bonuses (classic "tier set" style). Flat effects fold into
@@ -1942,6 +1950,15 @@ export interface ItemInstancePayload {
    * the clear's rank sets the base item level, every essence upgrade raises it
    * by one, and each socketed gem adds one rating line. `power` is the rank's
    * essence weight (salvage yield and first-clear essence count). */
+  /** The Riftforged Band's per-copy state (rift/riftforged_band.ts): its rank,
+   *  four sockets (two main, two secondary; a gem item id or null) and the
+   *  Frame's masterwork mark. `rolled.stats` is rebuilt from this record and
+   *  the copy's lootQuality tier, never trusted from JSONB or the wire. */
+  riftBand?: {
+    rank: RiftTier;
+    gems: (string | null)[];
+    masterwork?: true;
+  };
   rift?: {
     sourceEventId: string;
     tier: RiftTier;
@@ -11089,6 +11106,20 @@ export type SimEvent = { pid?: number } & (
       essenceSpent?: number;
       /** The gem a socket destroyed to make room (sockets are replaceable). */
       replacedGem?: string;
+    }
+  // The Riftforged Band Forge outcome (rift/riftforged_forge.ts), personal.
+  // The field set is RiftBandForgeResult (rift/riftforged_forge_types.ts),
+  // inlined here as plain types so this union stays import-free.
+  | {
+      type: 'riftBandForgeResult';
+      pid: number;
+      ok: boolean;
+      op: 'forge' | 'insert' | 'remove' | 'rankUp' | 'transmute' | 'buyPattern';
+      reason?: string;
+      essenceSpent?: number;
+      gemId?: string;
+      resultItemId?: string;
+      rank?: string;
     }
   // Gather-node harvest outcome (#1729): a successful resource harvest emits
   // this so the client can play a gathering audio cue for the acting player.

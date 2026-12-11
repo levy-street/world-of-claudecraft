@@ -1,5 +1,7 @@
 import type { ItemDef } from '../../types';
 
+import { RIFTFORGED_BAND_ITEMS } from './band_items';
+
 export const RIFT_ESSENCE_ITEM_ID = 'rift_essence';
 export const RIFT_GEM_IDS = ['rift_gem_crimson', 'rift_gem_azure', 'rift_gem_verdant'] as const;
 export type RiftGemId = (typeof RIFT_GEM_IDS)[number];
@@ -129,7 +131,7 @@ export const RIFT_ITEMS: Record<string, ItemDef> = {
     name: 'Rift Essence',
     kind: 'tool',
     quality: 'rare',
-    stackSize: 20,
+    stackSize: 99,
     sellValue: 0,
   },
   // Rift gems: one combat rating line each when socketed into a Riftbound
@@ -479,4 +481,6 @@ export const RIFT_ITEMS: Record<string, ItemDef> = {
       },
     ],
   },
+  // The Riftforged Band family (band_items.ts, docs/design/riftforged-band.md).
+  ...RIFTFORGED_BAND_ITEMS,
 };
