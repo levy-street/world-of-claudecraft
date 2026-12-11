@@ -99,9 +99,8 @@ export function isSetPieceSeed(seed: number): boolean {
 }
 
 /** Whether this seed+rank opens the citadel. The 2-floor authored set-piece is
- * C content only: B, A and S rank dungeons are heroic scaled and always run
- * the full 3-floor descent, so a heroic-rank portal always runs the procedural descent, even
- * on a set-piece seed. Pure over the descriptor, so every host agrees. */
+ * C content only: B, A and S rank dungeons are heroic scaled, so a heroic-rank
+ * portal always runs the procedural descent, even on a set-piece seed. Pure over the descriptor, so every host agrees. */
 export function isSetPieceRift(seed: number, baseLevel: number): boolean {
   return isSetPieceSeed(seed) && riftHeroicTuningFor(baseLevel) === null;
 }
