@@ -3629,6 +3629,10 @@ export const zh_CN: EnTranslations = {
       "inkPickerSetAside": "已搁置（持有{count}张）。重绘后的地图不会保留这个X。",
       "inkPickerCost": "重绘为{rarity}：{inks}份墨水",
       "inkPickerCancel": "取消",
+      "inkMapGone": "你已不再持有那张藏宝图。",
+      "inkNoMapRead": "请先阅读你想重绘的藏宝图。",
+      "inkMapMaxed": "这张地图无法再提升了。",
+      "inkShort": "重绘这张地图需要{inks}份{item}。",
       "rarity": {
         "common": "普通",
         "rare": "稀有",

@@ -3629,6 +3629,10 @@ export const de_DE: EnTranslations = {
       "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Auf {rarity} neu zeichnen: {inks} Tinte",
       "inkPickerCancel": "Abbrechen",
+      "inkMapGone": "You no longer hold that treasure map.",
+      "inkNoMapRead": "Read the treasure map you want to redraw first.",
+      "inkMapMaxed": "This map cannot be improved any further.",
+      "inkShort": "Redrawing this map takes {inks} {item}.",
       "rarity": {
         "common": "Verbreitet",
         "rare": "Selten",

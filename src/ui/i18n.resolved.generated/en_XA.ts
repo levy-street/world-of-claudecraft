@@ -3629,6 +3629,10 @@ export const en_XA: EnTranslations = {
       "inkPickerSetAside": "[Šéţ ášíðé ({count} ĥéļð). Ţĥé ŕéðŕáŵñ ɱáþ ðóéš ñóţ ķééþ ţĥíš Ẋ.]",
       "inkPickerCost": "[Ŕéðŕáŵ ţó {rarity}: {inks} íñķ]",
       "inkPickerCancel": "[Çáñçéļ]",
+      "inkMapGone": "[Ýóú ñó ļóñĝéŕ ĥóļð ţĥáţ ţŕéášúŕé ɱáþ.]",
+      "inkNoMapRead": "[Ŕéáð ţĥé ţŕéášúŕé ɱáþ ýóú ŵáñţ ţó ŕéðŕáŵ ƒíŕšţ.]",
+      "inkMapMaxed": "[Ţĥíš ɱáþ çáññóţ ƀé íɱþŕóʋéð áñý ƒúŕţĥéŕ.]",
+      "inkShort": "[Ŕéðŕáŵíñĝ ţĥíš ɱáþ ţáķéš {inks} {item}.]",
       "rarity": {
         "common": "[Çóɱɱóñ]",
         "rare": "[Ŕáŕé]",

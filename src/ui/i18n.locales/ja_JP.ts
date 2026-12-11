@@ -21490,6 +21490,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': '未読（{count}枚所持）',
   'hudChrome.treasureMap.inkPickerCost': '{rarity}へ描き直し：インク{inks}',
   'hudChrome.treasureMap.inkPickerCancel': 'キャンセル',
+  'hudChrome.treasureMap.inkMapGone': 'その宝の地図はもう持っていません。',
+  'hudChrome.treasureMap.inkNoMapRead': '先に、描き直したい宝の地図を読んでください。',
+  'hudChrome.treasureMap.inkMapMaxed': 'この地図はこれ以上良くできません。',
+  'hudChrome.treasureMap.inkShort': 'この地図を描き直すには{item}が{inks}個必要です。',
   'hudChrome.bags.reorderLocked':
     'ロックされたアイテムはバッグ枠に残ります。移動するにはロックを解除してください。',
   'hudChrome.nameplate.bountyTag': '賞金首',
