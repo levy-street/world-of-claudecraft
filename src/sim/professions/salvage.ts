@@ -14,6 +14,7 @@
 // Math.random/Date.now, host-agnostic so it runs offline, on the server, and
 // in the headless RL env unchanged.
 
+import type { PoolCapacity } from '../bag_pools';
 import { bagPools, canAddItem, consumeOneScratch, fitsAll } from '../bags';
 import { ENCHANT_FAMILY_CAST_DURATION_SEC } from '../content/professions';
 import { RIFT_ESSENCE_ITEM_ID } from '../content/rift/items';
@@ -161,7 +162,7 @@ export function resolveSalvage(
     if (isItemLocked(victim)) return { ok: false, itemId, reason: 'locked' };
     const fitItemId = victim?.rift ? RIFT_ESSENCE_ITEM_ID : materialItemId;
     const fitCount = victim?.rift ? riftSalvageYield(victim) : maxSalvageYield(def);
-    if (!salvagePayoutFits(scratch, meta, itemId, victim, fitItemId, fitCount)) {
+    if (!salvagePayoutFits(scratch, bagPools(meta.bags), itemId, victim, fitItemId, fitCount)) {
       return { ok: false, itemId, reason: 'no_bag_space' };
     }
   }
@@ -235,16 +236,17 @@ export function resolveSalvage(
 /** The capacity model both salvage gates share: the payout must fit after the
  *  victim leaves. A Riftforged Band victim also pre-fits its returned gems
  *  (riftforged_disposal.ts), so they land in the bags; every other victim
- *  keeps the single-item check unchanged. */
+ *  keeps the single-item check unchanged. Each gate passes its own two-pool
+ *  split in (bagPools at the call site), so the wiring stays visible at both
+ *  grant boundaries (tests/pool_wiring_pins.test.ts). */
 function salvagePayoutFits(
   scratch: InvSlot[],
-  meta: PlayerMeta,
+  pools: PoolCapacity,
   itemId: string,
   victim: ItemInstancePayload | undefined,
   fitItemId: string,
   fitCount: number,
 ): boolean {
-  const pools = bagPools(meta.bags);
   const gems = riftforgedGemReturnStacks(itemId, [victim]);
   if (gems.length === 0) return canAddItem(scratch, pools, fitItemId, fitCount);
   return fitsAll(scratch, pools, [{ itemId: fitItemId, count: fitCount }, ...gems]);
@@ -274,7 +276,7 @@ export function evaluateSalvageAdmission(
   if (isItemLocked(victim)) return { ok: false, itemId, reason: 'locked' };
   const fitItemId = victim?.rift ? RIFT_ESSENCE_ITEM_ID : materialItemId;
   const fitCount = victim?.rift ? riftSalvageYield(victim) : maxSalvageYield(def);
-  if (!salvagePayoutFits(scratch, meta, itemId, victim, fitItemId, fitCount)) {
+  if (!salvagePayoutFits(scratch, bagPools(meta.bags), itemId, victim, fitItemId, fitCount)) {
     return { ok: false, itemId, reason: 'no_bag_space' };
   }
   return null;
