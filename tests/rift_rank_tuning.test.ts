@@ -28,6 +28,7 @@ import {
 } from '../src/sim/rift/progression';
 import {
   capRiftNonLethalMechanicDamage,
+  RIFT_FLOOR_CAP,
   RIFT_HEROIC_MIN_MOVE_SPEED,
   RIFT_HEROIC_TUNING,
   RIFT_NONLETHAL_MECHANIC_CAP_PCT,
@@ -41,7 +42,15 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from '../src/sim/rift/ranks';
-import { generateRiftFloor, isSetPieceSeed, riftFloorCount } from '../src/sim/rift/rift_gen';
+import {
+  generateRiftFloor,
+  generateRiftPlan,
+  isSetPieceSeed,
+  riftFloorCount,
+  riftRolledFloorCount,
+} from '../src/sim/rift/rift_gen';
+import { riftCacheCopper } from '../src/sim/rift/rift_lockpick';
+import { makeVaultSeed } from '../src/sim/rift/vault_seed';
 import { Rng } from '../src/sim/rng';
 import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
@@ -938,6 +947,121 @@ describe('rift ranks: B/A/S rifts are never shorter than 3 floors', () => {
     const floor = generateRiftFloor(seed, 28, 0);
     // S-rank is flat 23 on every floor.
     for (const sp of floor.spawns) expect(sp.level).toBe(23);
+  });
+});
+
+describe('rift ranks: every rift is capped at 3 floors', () => {
+  // C, B, A, S, and a /dev portal banded into S.
+  const RANK_LEVELS = [20, 22, 25, 28, 30] as const;
+
+  /** The first procedural seed whose own roll runs past the cap. */
+  function longRollSeed(): number {
+    for (let s = 1; s < 400; s++) {
+      if (!isSetPieceSeed(s) && riftRolledFloorCount(s, 25) === 6) return s;
+    }
+    return -1;
+  }
+
+  it('pins the cap literal', () => {
+    expect(RIFT_FLOOR_CAP).toBe(3);
+  });
+
+  it('every procedural seed runs exactly 3 floors at every rank, even when it rolls longer', () => {
+    let rolledLonger = 0;
+    for (let s = 1; s <= 300; s++) {
+      for (const baseLevel of RANK_LEVELS) {
+        // C on a citadel seed opens the 2-floor set-piece instead.
+        if (baseLevel === 20 && isSetPieceSeed(s)) continue;
+        expect(riftFloorCount(s, baseLevel), `seed ${s} base ${baseLevel}`).toBe(3);
+        expect(generateRiftPlan(s, baseLevel).floorCount).toBe(3);
+      }
+      if (riftRolledFloorCount(s, 25) > 3) rolledLonger++;
+    }
+    // The cap is doing real work: most seeds roll past 3.
+    expect(rolledLonger).toBeGreaterThan(150);
+  });
+
+  it('the third floor is the boss floor at every rank, and a deeper index clamps onto it', () => {
+    const seed = longRollSeed();
+    expect(seed, 'a seed that rolls 6 floors').toBeGreaterThan(0);
+    for (const baseLevel of RANK_LEVELS) {
+      for (const index of [0, 1]) {
+        const floor = generateRiftFloor(seed, baseLevel, index);
+        expect(floor.floorCount).toBe(3);
+        expect(floor.isBoss, `base ${baseLevel} floor ${index}`).toBe(false);
+      }
+      const last = generateRiftFloor(seed, baseLevel, 2);
+      expect(last.floorCount).toBe(3);
+      expect(last.isBoss, `base ${baseLevel}`).toBe(true);
+      expect(last.spawns.some((sp) => sp.boss)).toBe(true);
+      expect(generateRiftFloor(seed, baseLevel, 5).floorIndex).toBe(2);
+    }
+  });
+
+  it("the cap clamps each seed's own roll and leaves the roll stream alone", () => {
+    for (let s = 1; s <= 300; s++) {
+      const rolled = riftRolledFloorCount(s, 25);
+      for (const baseLevel of RANK_LEVELS) {
+        if (baseLevel === 20 && isSetPieceSeed(s)) continue;
+        expect(riftRolledFloorCount(s, baseLevel), `seed ${s} base ${baseLevel}`).toBe(rolled);
+        expect(riftFloorCount(s, baseLevel)).toBe(Math.min(rolled, RIFT_FLOOR_CAP));
+      }
+    }
+    // Literal anchors read off the generator before the cap existed, so a
+    // reshuffled stream cannot pass by agreeing with itself.
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map((s) => riftRolledFloorCount(s, 25))).toEqual([
+      4, 5, 3, 6, 4, 5, 6, 6,
+    ]);
+  });
+
+  it('the lockpick cache pays on the uncapped roll, so every rank pays what it did before', () => {
+    const MULT = { low: 1, medium: 1.5, premium: 2.2 } as const;
+    let longer = 0;
+    for (let s = 1; s <= 120; s++) {
+      if (isSetPieceSeed(s)) continue;
+      const rolled = riftRolledFloorCount(s, 25);
+      if (rolled > RIFT_FLOOR_CAP) longer++;
+      for (const baseLevel of RANK_LEVELS) {
+        for (const tier of ['low', 'medium', 'premium'] as const) {
+          expect(riftCacheCopper({ seed: s, baseLevel }, tier), `${s} ${baseLevel} ${tier}`).toBe(
+            Math.round((baseLevel + rolled) * 90 * MULT[tier]),
+          );
+        }
+      }
+    }
+    expect(longer).toBeGreaterThan(50);
+    // Literal anchors: seed 4 rolls 6 floors, so its caches pay on depth 6.
+    expect(riftCacheCopper({ seed: 4, baseLevel: 28 }, 'low')).toBe(3060);
+    expect(riftCacheCopper({ seed: 4, baseLevel: 20 }, 'low')).toBe(2340);
+    // The citadel and a Buried Hoard keep their own depths.
+    let citadel = -1;
+    for (let s = 1; s < 400 && citadel < 0; s++) if (isSetPieceSeed(s)) citadel = s;
+    expect(riftCacheCopper({ seed: citadel, baseLevel: 20 }, 'low')).toBe((20 + 2) * 90);
+    expect(riftCacheCopper({ seed: makeVaultSeed(3, 7919), baseLevel: 28 }, 'low')).toBe(
+      (28 + 1) * 90,
+    );
+  });
+
+  it('the citadel keeps its 2 floors and a Buried Hoard keeps its one room', () => {
+    let citadel = -1;
+    for (let s = 1; s < 400 && citadel < 0; s++) if (isSetPieceSeed(s)) citadel = s;
+    expect(riftFloorCount(citadel, 20)).toBe(2);
+    for (const tier of [0, 1, 2, 3] as const) {
+      const seed = makeVaultSeed(tier, 7919 * (tier + 1));
+      for (const baseLevel of RANK_LEVELS) {
+        expect(riftFloorCount(seed, baseLevel), `tier ${tier} base ${baseLevel}`).toBe(1);
+      }
+    }
+  });
+
+  it('a live run reports 3 floors on the instance at C and at S', () => {
+    const seed = longRollSeed();
+    for (const baseLevel of [20, 28]) {
+      const sim = new Sim({ seed: 7, playerClass: 'warrior', autoEquip: true });
+      sim.setPlayerLevel(20);
+      sim.enterRift(seed, baseLevel, sim.player.id);
+      expect(active(sim).floorCount, `base ${baseLevel}`).toBe(3);
+    }
   });
 });
 

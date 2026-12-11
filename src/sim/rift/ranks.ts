@@ -51,6 +51,11 @@ export function riftFloorLevel(baseLevel: number, floorIndex: number): number {
   return Math.max(1, Math.min(RIFT_LEVEL_CAP, rounded + floorIndex));
 }
 
+/** The most floors any rift runs, at every rank. The generator still rolls
+ * its 3 to 6 floor length from the seed (rift_gen.ts riftRolledFloorCount);
+ * riftFloorCount clamps that roll to this cap. */
+export const RIFT_FLOOR_CAP = 3;
+
 /** How many of a boss template's `rankMechanics` are live per rank. */
 export const RIFT_RANK_MECHANIC_BUDGET: Record<RiftTier, number> = { C: 1, B: 2, A: 3, S: 4 };
 
