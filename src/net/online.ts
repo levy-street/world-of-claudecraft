@@ -2,6 +2,7 @@ import type { CourierDispatchRequest, CourierInfo } from '../sim/courier';
 import type { MaterialComposition } from '../sim/material_sources';
 import type { MaterialStackSelection } from '../sim/material_stack_selection';
 import type { ReferralCardsAction, ReferralCardsSnapshot } from '../sim/referral_contract';
+import type { RiftBandForgeRequest } from '../sim/rift/riftforged_forge_types';
 import type { AccountBankInfo } from '../world_api/bank';
 import { AccountBankRequests, accountBankTransferPayload } from './account_bank_wire';
 import { resolveInitialActionBarLayout } from './action_bar_restore';
@@ -3594,6 +3595,17 @@ export class ClientWorld extends ReconWireState implements IWorld {
       item: itemId,
       gem: gemId,
       slot: target?.slotIndex,
+    });
+  }
+  // The Riftforged Band Forge: one token for every op; the sim re-validates it all.
+  riftBandForge(req: RiftBandForgeRequest): Promise<boolean> {
+    return this.cmdWithOutcome({
+      cmd: 'rift_band_forge',
+      op: req.op,
+      socket: 'socket' in req ? req.socket : undefined,
+      gem: 'gemId' in req ? req.gemId : undefined,
+      colour: 'colour' in req ? req.colour : undefined,
+      frameSlot: req.op === 'forge' ? req.frameSlot : undefined,
     });
   }
   // IWorldInventory: server-stamped untilMs vs Date.now(), riftEventMsRemaining's clock.

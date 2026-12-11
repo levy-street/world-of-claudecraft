@@ -5337,6 +5337,82 @@ export const zh_CN: EnTranslations = {
         "upgrade": "已强化{name}。",
         "socket": "已为{name}镶嵌一颗宝石。",
         "socketReplaced": "已将宝石镶入{name}；{gem}已被摧毁。"
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5430,17 @@ export const zh_CN: EnTranslations = {
       "riftUpgrade": "裂隙强化 {level}/{max}",
       "riftSockets": "裂隙宝石 {used}/{total}",
       "riftGemSocket": "裂隙之戒的镶嵌加成",
+      "riftforgedRank": "{rank}级裂隙锻造之戒",
+      "riftforgedGemCap": "可镶嵌最高{rank}级的宝石",
+      "riftforgedSocketEmptyMain": "空的主属性插槽",
+      "riftforgedSocketEmptySecondary": "空的副属性插槽",
+      "riftforgedSocketGem": "{gem}：{bonus}",
+      "riftforgedGemRank": "{rank}级裂隙宝石",
+      "riftforgedGemMainSocket": "适用于主属性插槽",
+      "riftforgedGemSecondarySocket": "适用于副属性插槽",
+      "riftforgedGemBandMin": "在裂隙熔炉中镶嵌到{rank}级或更高的裂隙锻造之戒",
+      "riftforgedGemBandOnlyS": "在裂隙熔炉中镶嵌到S级裂隙锻造之戒",
+      "riftforgedGemLegacyBand": "也可镶嵌到裂隙之戒，加成相同",
       "statEnchanted": "+{value} {stat}（附魔）",
       "enchantedFallback": "已附魔",
       "partyTradeWindow": "在接下来的{time}内，你可以将此物品交易给共同获得该掉落的玩家。装备后交易期限即告结束。",
@@ -14481,6 +14568,14 @@ export const zh_CN: EnTranslations = {
       "forgeEnchanted": "{name} 的裂隙附魔已完成。",
       "forgeSocketed": "已为 {name} 镶嵌裂隙宝石。",
       "forgeGemReplaced": "已为 {name} 更换裂隙宝石：{gem} 已被摧毁。",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "冰川之墓引爆！",
       "detonateAbsoluteZero": "绝对零度爆发！",
       "detonateMagmaWell": "岩浆泉喷涌！",
@@ -24539,6 +24634,195 @@ export const zh_CN: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "南瓜灯乌鸦羽毛"
       },
+      "riftforged_band": {
+        "name": "裂隙锻造之戒"
+      },
+      "rift_core": {
+        "name": "裂隙核心"
+      },
+      "riftforged_band_frame": {
+        "name": "戒环框架"
+      },
+      "rift_setting_b": {
+        "name": "裂隙镶座：B级"
+      },
+      "rift_setting_a": {
+        "name": "裂隙镶座：A级"
+      },
+      "rift_setting_s": {
+        "name": "裂隙镶座：S级"
+      },
+      "bezel_clasp": {
+        "name": "宝石托扣"
+      },
+      "releasing_sigil": {
+        "name": "释放符印"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "设计：转化为琥珀宝石"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "设计：转化为象牙宝石"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "设计：转化为紫罗兰宝石"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "设计：转化为金黄宝石"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "设计：转化为黑玛瑙宝石"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "设计：转化为猩红宝石"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "设计：转化为蔚蓝宝石"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "设计：转化为翠绿宝石"
+      },
+      "rift_gem_amber_d": {
+        "name": "碎裂的琥珀裂隙宝石"
+      },
+      "rift_gem_ivory_d": {
+        "name": "碎裂的象牙裂隙宝石"
+      },
+      "rift_gem_violet_d": {
+        "name": "碎裂的紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden_d": {
+        "name": "碎裂的金黄裂隙宝石"
+      },
+      "rift_gem_onyx_d": {
+        "name": "碎裂的黑玛瑙裂隙宝石"
+      },
+      "rift_gem_amber_c": {
+        "name": "浑浊的琥珀裂隙宝石"
+      },
+      "rift_gem_ivory_c": {
+        "name": "浑浊的象牙裂隙宝石"
+      },
+      "rift_gem_violet_c": {
+        "name": "浑浊的紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden_c": {
+        "name": "浑浊的金黄裂隙宝石"
+      },
+      "rift_gem_onyx_c": {
+        "name": "浑浊的黑玛瑙裂隙宝石"
+      },
+      "rift_gem_amber_b": {
+        "name": "未切割的琥珀裂隙宝石"
+      },
+      "rift_gem_ivory_b": {
+        "name": "未切割的象牙裂隙宝石"
+      },
+      "rift_gem_violet_b": {
+        "name": "未切割的紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden_b": {
+        "name": "未切割的金黄裂隙宝石"
+      },
+      "rift_gem_onyx_b": {
+        "name": "未切割的黑玛瑙裂隙宝石"
+      },
+      "rift_gem_crimson_b": {
+        "name": "未切割的猩红裂隙宝石"
+      },
+      "rift_gem_azure_b": {
+        "name": "未切割的蔚蓝裂隙宝石"
+      },
+      "rift_gem_verdant_b": {
+        "name": "未切割的翠绿裂隙宝石"
+      },
+      "rift_gem_amber": {
+        "name": "琥珀裂隙宝石"
+      },
+      "rift_gem_ivory": {
+        "name": "象牙裂隙宝石"
+      },
+      "rift_gem_violet": {
+        "name": "紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden": {
+        "name": "金黄裂隙宝石"
+      },
+      "rift_gem_onyx": {
+        "name": "黑玛瑙裂隙宝石"
+      },
+      "rift_gem_amber_s": {
+        "name": "非凡的琥珀裂隙宝石"
+      },
+      "rift_gem_ivory_s": {
+        "name": "非凡的象牙裂隙宝石"
+      },
+      "rift_gem_violet_s": {
+        "name": "非凡的紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden_s": {
+        "name": "非凡的金黄裂隙宝石"
+      },
+      "rift_gem_onyx_s": {
+        "name": "非凡的黑玛瑙裂隙宝石"
+      },
+      "rift_gem_crimson_s": {
+        "name": "非凡的猩红裂隙宝石"
+      },
+      "rift_gem_azure_s": {
+        "name": "非凡的蔚蓝裂隙宝石"
+      },
+      "rift_gem_verdant_s": {
+        "name": "非凡的翠绿裂隙宝石"
+      },
+      "rift_gem_amber_ss": {
+        "name": "华美的琥珀裂隙宝石"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "华美的象牙裂隙宝石"
+      },
+      "rift_gem_violet_ss": {
+        "name": "华美的紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden_ss": {
+        "name": "华美的金黄裂隙宝石"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "华美的黑玛瑙裂隙宝石"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "华美的猩红裂隙宝石"
+      },
+      "rift_gem_azure_ss": {
+        "name": "华美的蔚蓝裂隙宝石"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "华美的翠绿裂隙宝石"
+      },
+      "rift_gem_amber_sss": {
+        "name": "超凡的琥珀裂隙宝石"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "超凡的象牙裂隙宝石"
+      },
+      "rift_gem_violet_sss": {
+        "name": "超凡的紫罗兰裂隙宝石"
+      },
+      "rift_gem_golden_sss": {
+        "name": "超凡的金黄裂隙宝石"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "超凡的黑玛瑙裂隙宝石"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "超凡的猩红裂隙宝石"
+      },
+      "rift_gem_azure_sss": {
+        "name": "超凡的蔚蓝裂隙宝石"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "超凡的翠绿裂隙宝石"
+      },
       "membership_staff": {
         "name": "万变法杖"
       },
@@ -30746,6 +31030,16 @@ export const zh_CN: EnTranslations = {
         "sender": "渡鸦邮局",
         "subject": "你的世界任务奖励",
         "body": "你获得这份世界任务奖励时背包已满，所以渡鸦把它送到了这里。腾出空间后，可在任意渡鸦石柱领取。\n\n- 渡鸦邮局"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {

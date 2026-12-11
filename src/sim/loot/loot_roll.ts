@@ -31,6 +31,8 @@
 //    locked drops are the non-equipment Crucible sigils).
 //    A `normalOnly` entry draws NOTHING on a heroic claim (loot_difficulty_gate.ts):
 //    the normal trace is unchanged, the heroic trace simply omits those draws.
+//    A Rift Essence entry inside a ranked rift run draws its one chance at the
+//    rank's price (rift/rift_essence_drop.ts); the draw count never changes.
 //  - quality: one tier draw per eligible copy, then enhanced allocation draws.
 //  - consumer: tryAwardCopperByFairSplit's Fisher-Yates ctx.rng.int(i, len-1) on the
 //    remainder, and submitLootRoll's ctx.rng.int(1, 100) for need/greed (null for pass).
@@ -46,6 +48,7 @@ import { publicInstanceView } from '../item_instance_transfer';
 import { effectiveMasterLooter, meetsMasterThreshold } from '../loot_master';
 import { corpseKeepsBody } from '../mob/boss_corpse_sink';
 import { isHarvestableCorpse } from '../professions/gathering';
+import { isRiftEssenceEntry, riftRankedEssenceChances } from '../rift/rift_essence_drop';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type {
@@ -286,6 +289,11 @@ export function rollLoot(
   // sit outside it (out of range), so their class must not unlock a drop.
   const eligibleClasses = new Set((eligible.length > 0 ? eligible : [meta]).map((m) => m.cls));
   const usable = (id: string): boolean => lootItemUsableByClasses(id, eligibleClasses);
+  // Rank-scaled Rift Essence (rift/rift_essence_drop.ts): inside a ranked rift
+  // run the template's essence entries roll at the rank's chances instead.
+  // Draw-free lookup; each essence entry still draws its one chance below.
+  const essenceChances = riftRankedEssenceChances(ctx, mob);
+  let essenceIndex = 0;
   for (const entry of template.loot) {
     // A Normal-only row is not part of a heroic kill at all: skipped BEFORE the
     // group bookkeeping, so a normalOnly group never draws its partition and the
@@ -340,7 +348,11 @@ export function rollLoot(
       questSlots.add(slot);
       continue;
     }
-    if (!ctx.rng.chance(entry.chance)) continue;
+    const chance =
+      essenceChances && isRiftEssenceEntry(entry.itemId)
+        ? (essenceChances[essenceIndex++] ?? entry.chance)
+        : entry.chance;
+    if (!ctx.rng.chance(chance)) continue;
     if (entry.copper) {
       // A heroic claim substitutes the raised finale money base (see
       // LootEntry.heroicCopper): a VALUE swap on the same single int draw at

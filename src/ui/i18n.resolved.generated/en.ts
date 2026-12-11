@@ -5337,6 +5337,82 @@ export const en: EnTranslations = {
         "upgrade": "Upgraded {name}.",
         "socket": "Socketed a gem into {name}.",
         "socketReplaced": "Socketed a gem into {name}; {gem} was destroyed."
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5430,17 @@ export const en: EnTranslations = {
       "riftUpgrade": "Rift upgrade {level}/{max}",
       "riftSockets": "Rift gems {used}/{total}",
       "riftGemSocket": "Socket bonus for a Riftbound band",
+      "riftforgedRank": "{rank}-rank Riftforged Band",
+      "riftforgedGemCap": "Holds gems up to {rank} rank",
+      "riftforgedSocketEmptyMain": "Empty main socket",
+      "riftforgedSocketEmptySecondary": "Empty secondary socket",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank}-rank Rift gem",
+      "riftforgedGemMainSocket": "Fits a main socket",
+      "riftforgedGemSecondarySocket": "Fits a secondary socket",
+      "riftforgedGemBandMin": "Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge",
+      "riftforgedGemBandOnlyS": "Socket in an S-rank Riftforged Band at the Rift Forge",
+      "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
       "statEnchanted": "+{value} {stat} (Enchanted)",
       "enchantedFallback": "Enchanted",
       "partyTradeWindow": "You may trade this item to players who shared its drop for the next {time}. Equipping it ends the trade window.",
@@ -10496,9 +10583,9 @@ export const en: EnTranslations = {
       "raceHeading": "The race for the first clear",
       "raceBody": "Every group in the realm can attack the same rift at once, each in its own copy, and only the first to bring down the thing at the bottom seals it. When a group wins, the realm hears their names and their time, and the way in closes behind them. Losing the race does not end your run: your copy stays open, the thing at the bottom still falls to you, and you still walk out under your own power. What it costs you is everything that clearing it would have paid. The boss leaves nothing behind for the group that came second, so what you carry home is what dropped off the mobs on the way down, and nothing more. The Book of Deeds still counts the clear, because you did put the thing down. It is the only race in the game you can lose without ever laying eyes on the people who beat you.",
       "rewardsHeading": "What you carry out",
-      "rewardsBody": "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Sealing also puts a Riftbound band in the hands of everyone who was there, cut to your class's role and personal to you, and leaves Rift Essence in your bags besides, with rift gems on top of it at the harder ranks. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
+      "rewardsBody": "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Sealing also leaves Rift Essence and rift gems in the bags of everyone who was there, hands a Rift Core to any winner who has neither a Riftforged Band nor a Core yet, and now and then leaves a transmute pattern or a piece of the boss's hoard on the corpse. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
       "forgeHeading": "The Rift Forge",
-      "forgeBody": "The band a ranked first clear mints is not finished when you receive it. Riftwright Maelis, who keeps a forge in the Watch Meadow on the Farshore, up the shore from Gullhaven beside the Breach Scholar, will raise its item level one step at a time and set the coloured gems the rifts drop into its sockets, each colour one combat rating. A full band takes a new gem in place of its oldest, so you can retune it later. All of that is paid in Rift Essence and Rift gems, the forge currency that falls from rift bosses and trades freely, so a friend can hand you the essence you are short. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
+      "forgeBody": "Riftwright Maelis keeps a forge in the Watch Meadow on the Farshore, up the shore from Gullhaven beside the Breach Scholar, and it is where a Riftforged Band is made and grown. Win the race for a rift's first clear while you hold no band and no Core, and you walk out with a Rift Core. Bring her that Core and a Band Frame, which jewelcrafters make and anyone can trade you, and she forges the two into a band of the lowest rank. A Rift Setting, which scribes craft, raises the band one rank at a time, and every rank lets it hold stronger gems. Every band has four sockets, two for gems of the main attributes and two for gems of the combat ratings. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, each with a little Rift Essence, and once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
       "trackerHeading": "The tracker on your screen",
       "trackerBody": "While you are inside, a small strip on your screen keeps you oriented: which floor you are on out of how many, and a live countdown. Read that countdown carefully, because it is not your run running out. It is the entrance back in the world closing. Once you are through, your group plays the rift out at its own pace, however long that takes, but when that clock reaches zero the way in is gone for everybody, so think twice about stepping outside near the end of it."
     },
@@ -14481,6 +14568,14 @@ export const en: EnTranslations = {
       "forgeEnchanted": "Rift enchant completed for {name}.",
       "forgeSocketed": "Rift gem socketed for {name}.",
       "forgeGemReplaced": "Rift gem replaced for {name}: {gem} destroyed.",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "Glacial Grave detonates!",
       "detonateAbsoluteZero": "Absolute Zero erupts!",
       "detonateMagmaWell": "Magma Well erupts!",
@@ -24539,6 +24634,195 @@ export const en: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Gourdlight Crow Feather"
       },
+      "riftforged_band": {
+        "name": "Riftforged Band"
+      },
+      "rift_core": {
+        "name": "Rift Core"
+      },
+      "riftforged_band_frame": {
+        "name": "Band Frame"
+      },
+      "rift_setting_b": {
+        "name": "Rift Setting: Rank B"
+      },
+      "rift_setting_a": {
+        "name": "Rift Setting: Rank A"
+      },
+      "rift_setting_s": {
+        "name": "Rift Setting: Rank S"
+      },
+      "bezel_clasp": {
+        "name": "Bezel Clasp"
+      },
+      "releasing_sigil": {
+        "name": "Releasing Sigil"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Pattern: Transmute to Amber"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Pattern: Transmute to Ivory"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Pattern: Transmute to Violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Pattern: Transmute to Golden"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Pattern: Transmute to Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Pattern: Transmute to Crimson"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Pattern: Transmute to Azure"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Pattern: Transmute to Verdant"
+      },
+      "rift_gem_amber_d": {
+        "name": "Cracked Amber Rift Gem"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Cracked Ivory Rift Gem"
+      },
+      "rift_gem_violet_d": {
+        "name": "Cracked Violet Rift Gem"
+      },
+      "rift_gem_golden_d": {
+        "name": "Cracked Golden Rift Gem"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Cracked Onyx Rift Gem"
+      },
+      "rift_gem_amber_c": {
+        "name": "Clouded Amber Rift Gem"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Clouded Ivory Rift Gem"
+      },
+      "rift_gem_violet_c": {
+        "name": "Clouded Violet Rift Gem"
+      },
+      "rift_gem_golden_c": {
+        "name": "Clouded Golden Rift Gem"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Clouded Onyx Rift Gem"
+      },
+      "rift_gem_amber_b": {
+        "name": "Uncut Amber Rift Gem"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Uncut Ivory Rift Gem"
+      },
+      "rift_gem_violet_b": {
+        "name": "Uncut Violet Rift Gem"
+      },
+      "rift_gem_golden_b": {
+        "name": "Uncut Golden Rift Gem"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Uncut Onyx Rift Gem"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Uncut Crimson Rift Gem"
+      },
+      "rift_gem_azure_b": {
+        "name": "Uncut Azure Rift Gem"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Uncut Verdant Rift Gem"
+      },
+      "rift_gem_amber": {
+        "name": "Amber Rift Gem"
+      },
+      "rift_gem_ivory": {
+        "name": "Ivory Rift Gem"
+      },
+      "rift_gem_violet": {
+        "name": "Violet Rift Gem"
+      },
+      "rift_gem_golden": {
+        "name": "Golden Rift Gem"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyx Rift Gem"
+      },
+      "rift_gem_amber_s": {
+        "name": "Exceptional Amber Rift Gem"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Exceptional Ivory Rift Gem"
+      },
+      "rift_gem_violet_s": {
+        "name": "Exceptional Violet Rift Gem"
+      },
+      "rift_gem_golden_s": {
+        "name": "Exceptional Golden Rift Gem"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Exceptional Onyx Rift Gem"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Exceptional Crimson Rift Gem"
+      },
+      "rift_gem_azure_s": {
+        "name": "Exceptional Azure Rift Gem"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Exceptional Verdant Rift Gem"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Magnificent Amber Rift Gem"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Magnificent Ivory Rift Gem"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Magnificent Violet Rift Gem"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Magnificent Golden Rift Gem"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Magnificent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Magnificent Crimson Rift Gem"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Magnificent Azure Rift Gem"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Magnificent Verdant Rift Gem"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendent Amber Rift Gem"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendent Ivory Rift Gem"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendent Violet Rift Gem"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendent Golden Rift Gem"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendent Crimson Rift Gem"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendent Azure Rift Gem"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendent Verdant Rift Gem"
+      },
       "membership_staff": {
         "name": "Staff of Changing"
       },
@@ -30746,6 +31030,16 @@ export const en: EnTranslations = {
         "sender": "The Ravenpost",
         "subject": "Your world quest reward",
         "body": "Your bags were full when you earned this world quest reward, so the ravens have brought it to you here instead. Make some room and collect it from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {

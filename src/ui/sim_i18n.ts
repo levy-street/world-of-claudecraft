@@ -30507,6 +30507,41 @@ const RULES: Rule[] = [
     re: /^Rift gem replaced for (.+): (.+) destroyed\.$/,
     build: (m) => t('sim.rift.forgeGemReplaced', { name: locItem(m[1]), gem: locItem(m[2]) }),
   },
+  // The Riftforged Band Forge success lines (src/sim/rift/riftforged_forge.ts).
+  {
+    re: /^Rift band forged: (.+)\.$/,
+    build: (m) => t('sim.rift.bandForged', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift gem inserted into (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemInserted', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift gem removed from (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemRemoved', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    // The guard substitutes "Aki" for the rank, so it is not narrowed to C/B/A/S.
+    re: /^Rift band ranked up: (.+) is now rank (.+)\.$/,
+    build: (m) => t('sim.rift.bandRankUp', { name: locItem(m[1]), rank: m[2] }),
+  },
+  {
+    re: /^Rift gem transmuted: (.+) into (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemTransmuted', { gem: locItem(m[1]), result: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift pattern purchased: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternBought', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift transmute pattern learned: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternLearned', { name: locItem(m[1]) }),
+  },
+  {
+    // The full-bags first-clear spoils delivery (src/sim/rift/rift_reward_delivery.ts).
+    re: /^Your bags were full, so the ravens carried your rift spoils to your mailbox\.$/,
+    build: () => t('sim.rift.spoilsMailed'),
+  },
   // Boss lethal death-zone detonation lines (src/sim/mob/locomotion.ts). The sim
   // emits def.detonateText verbatim at zone expiry; match each exact string here and
   // re-render via its sim.rift.detonate* catalog key. One rule per mechanic so each

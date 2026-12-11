@@ -6,6 +6,7 @@ import { CRUCIBLE_COLLECTION_RECIPES } from '../src/sim/content/crucible_collect
 import { FORGEBREAKER_RECIPES } from '../src/sim/content/forgebreaker_recipe';
 import { GATHER_NODE_TYPES, GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { ALL_RECIPES, TOOL_RECIPES } from '../src/sim/content/recipes';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import { ITEMS, QUESTS } from '../src/sim/data';
 import { NODE_MATERIAL_TABLE } from '../src/sim/professions/gathering';
 import {
@@ -418,7 +419,7 @@ describe('the tool ladder the grades exist to build', () => {
     ]);
   });
 
-  it('Fine grades stay confined to tools, Crucible mail collections, and the quest hammer', () => {
+  it('Fine grades stay confined to tools, Crucible mail collections, the quest hammer, and the Band Frame', () => {
     const fineIds = new Set(Object.values(MATERIAL_GRADES).map((row) => row.fineItemId));
     const toolRecipeIds = new Set(TOOL_RECIPES.map((r) => r.id));
     const collectionFineRecipes = CRUCIBLE_COLLECTION_RECIPES.filter(
@@ -449,11 +450,18 @@ describe('the tool ladder the grades exist to build', () => {
       { itemId: 'fine_thorium_ore', count: 10 },
       { itemId: 'fine_elderwood_log', count: 6 },
     ]);
+    // The Riftforged Band Frame (docs/design/riftforged-band.md): the spec
+    // prices it in Fine Osmium Ore, the one other approved fine consumer.
+    const frame = RIFTFORGED_BAND_RECIPES.find((r) => r.id === 'recipe_riftforged_band_frame');
+    expect(frame?.reagents.filter((reagent) => fineIds.has(reagent.itemId))).toEqual([
+      { itemId: 'fine_thorium_ore', count: 6 },
+    ]);
     for (const recipe of ALL_RECIPES) {
       if (
         toolRecipeIds.has(recipe.id) ||
         collectionRecipeIds.has(recipe.id) ||
-        recipe.id === hammer.id
+        recipe.id === hammer.id ||
+        recipe.id === frame?.id
       )
         continue;
       for (const reagent of recipe.reagents) {

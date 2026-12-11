@@ -5337,6 +5337,82 @@ export const ru_RU: EnTranslations = {
         "upgrade": "{name}: улучшено.",
         "socket": "{name}: самоцвет вставлен.",
         "socketReplaced": "Самоцвет вставлен в {name}; {gem} уничтожен."
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5430,17 @@ export const ru_RU: EnTranslations = {
       "riftUpgrade": "Улучшение разлома {level}/{max}",
       "riftSockets": "Самоцветы разлома {used}/{total}",
       "riftGemSocket": "Бонус гнезда для кольца разлома",
+      "riftforgedRank": "Кованое кольцо разлома ранга {rank}",
+      "riftforgedGemCap": "Вмещает самоцветы до ранга {rank}",
+      "riftforgedSocketEmptyMain": "Пустое основное гнездо",
+      "riftforgedSocketEmptySecondary": "Пустое дополнительное гнездо",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "Самоцвет разлома ранга {rank}",
+      "riftforgedGemMainSocket": "Для основного гнезда",
+      "riftforgedGemSecondarySocket": "Для дополнительного гнезда",
+      "riftforgedGemBandMin": "Вставляется в Горне разлома в кованое кольцо разлома ранга {rank} или выше",
+      "riftforgedGemBandOnlyS": "Вставляется в Горне разлома только в кованое кольцо разлома ранга S",
+      "riftforgedGemLegacyBand": "Подходит и для кольца разлома с тем же бонусом",
       "statEnchanted": "+{value} {stat} (зачаровано)",
       "enchantedFallback": "Зачаровано",
       "partyTradeWindow": "Вы можете передать этот предмет игрокам, разделившим эту добычу, ещё в течение {time}. Надев предмет, вы завершите период обмена.",
@@ -14481,6 +14568,14 @@ export const ru_RU: EnTranslations = {
       "forgeEnchanted": "Зачарование разлома завершено для {name}.",
       "forgeSocketed": "Самоцвет разлома вставлен в {name}.",
       "forgeGemReplaced": "Самоцвет разлома в {name} заменён: {gem} уничтожен.",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "Ледяная могила взрывается!",
       "detonateAbsoluteZero": "Абсолютный ноль вырывается!",
       "detonateMagmaWell": "Магматический колодец вырывается!",
@@ -24539,6 +24634,195 @@ export const ru_RU: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Перо вороны Тыквенных Огней"
       },
+      "riftforged_band": {
+        "name": "Кованое кольцо разлома"
+      },
+      "rift_core": {
+        "name": "Ядро разлома"
+      },
+      "riftforged_band_frame": {
+        "name": "Каркас кольца"
+      },
+      "rift_setting_b": {
+        "name": "Оправа разлома: ранг B"
+      },
+      "rift_setting_a": {
+        "name": "Оправа разлома: ранг A"
+      },
+      "rift_setting_s": {
+        "name": "Оправа разлома: ранг S"
+      },
+      "bezel_clasp": {
+        "name": "Застёжка оправы"
+      },
+      "releasing_sigil": {
+        "name": "Печать высвобождения"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Эскиз: Превращение в янтарный самоцвет"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Эскиз: Превращение в молочный самоцвет"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Эскиз: Превращение в фиолетовый самоцвет"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Эскиз: Превращение в золотой самоцвет"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Эскиз: Превращение в ониксовый самоцвет"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Эскиз: Превращение в багровый самоцвет"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Эскиз: Превращение в лазурный самоцвет"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Эскиз: Превращение в зелёный самоцвет"
+      },
+      "rift_gem_amber_d": {
+        "name": "Треснувший янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Треснувший молочный самоцвет разлома"
+      },
+      "rift_gem_violet_d": {
+        "name": "Треснувший фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden_d": {
+        "name": "Треснувший золотой самоцвет разлома"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Треснувший ониксовый самоцвет разлома"
+      },
+      "rift_gem_amber_c": {
+        "name": "Мутный янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Мутный молочный самоцвет разлома"
+      },
+      "rift_gem_violet_c": {
+        "name": "Мутный фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden_c": {
+        "name": "Мутный золотой самоцвет разлома"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Мутный ониксовый самоцвет разлома"
+      },
+      "rift_gem_amber_b": {
+        "name": "Неогранённый янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Неогранённый молочный самоцвет разлома"
+      },
+      "rift_gem_violet_b": {
+        "name": "Неогранённый фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden_b": {
+        "name": "Неогранённый золотой самоцвет разлома"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Неогранённый ониксовый самоцвет разлома"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Неогранённый багровый самоцвет разлома"
+      },
+      "rift_gem_azure_b": {
+        "name": "Неогранённый лазурный самоцвет разлома"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Неогранённый зелёный самоцвет разлома"
+      },
+      "rift_gem_amber": {
+        "name": "Янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory": {
+        "name": "Молочный самоцвет разлома"
+      },
+      "rift_gem_violet": {
+        "name": "Фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden": {
+        "name": "Золотой самоцвет разлома"
+      },
+      "rift_gem_onyx": {
+        "name": "Ониксовый самоцвет разлома"
+      },
+      "rift_gem_amber_s": {
+        "name": "Исключительный янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Исключительный молочный самоцвет разлома"
+      },
+      "rift_gem_violet_s": {
+        "name": "Исключительный фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden_s": {
+        "name": "Исключительный золотой самоцвет разлома"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Исключительный ониксовый самоцвет разлома"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Исключительный багровый самоцвет разлома"
+      },
+      "rift_gem_azure_s": {
+        "name": "Исключительный лазурный самоцвет разлома"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Исключительный зелёный самоцвет разлома"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Великолепный янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Великолепный молочный самоцвет разлома"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Великолепный фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Великолепный золотой самоцвет разлома"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Великолепный ониксовый самоцвет разлома"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Великолепный багровый самоцвет разлома"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Великолепный лазурный самоцвет разлома"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Великолепный зелёный самоцвет разлома"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Трансцендентный янтарный самоцвет разлома"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Трансцендентный молочный самоцвет разлома"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Трансцендентный фиолетовый самоцвет разлома"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Трансцендентный золотой самоцвет разлома"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Трансцендентный ониксовый самоцвет разлома"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Трансцендентный багровый самоцвет разлома"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Трансцендентный лазурный самоцвет разлома"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Трансцендентный зелёный самоцвет разлома"
+      },
       "membership_staff": {
         "name": "Посох перемен"
       },
@@ -30746,6 +31030,16 @@ export const ru_RU: EnTranslations = {
         "sender": "Воронья почта",
         "subject": "Ваша награда за локальное задание",
         "body": "Когда вы получили эту награду за локальное задание, ваши сумки были полны, поэтому вороны доставили её сюда. Освободите место и заберите её у любого вороньего столба.\n\n- Воронья почта"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {

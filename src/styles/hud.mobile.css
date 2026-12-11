@@ -5712,6 +5712,12 @@
   body.mobile-touch #rift-forge-window .rf-btn {
     min-height: 40px;
   }
+  /* The Riftforged Band pickers (insert, frame, transmute) take a full row on a
+     phone so a long gem label never squeezes its button off the sheet. */
+  body.mobile-touch #rift-forge-window .rf-band .rf-select {
+    flex: 1 1 100%;
+    max-width: none;
+  }
   /* Loot Settings is a small dialog; JS docks it beside the party frames on desktop
      but on touch it joins the sheet. Its select is the one interactive control, so
      the sheet pin plus the touch floor below is all it needs (no reflow hazard). */

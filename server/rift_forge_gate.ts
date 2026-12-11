@@ -28,6 +28,7 @@ import type { CommandName } from '../src/world_api';
 export const RIFT_FORGE_WIRE_COMMANDS = [
   'rift_upgrade_item',
   'rift_socket_gem',
+  'rift_band_forge',
 ] as const satisfies readonly CommandName[];
 
 const RIFT_FORGE_CMD_SET: ReadonlySet<string> = new Set(RIFT_FORGE_WIRE_COMMANDS);

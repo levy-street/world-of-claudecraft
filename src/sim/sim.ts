@@ -792,10 +792,10 @@ import { createRiftInstance } from './rift/instance_state';
 import { type NaturalRiftPortal, updateRiftPortals as updateRiftPortalsImpl } from './rift/portals';
 import {
   type RiftForgeResult,
-  sanitizeRiftGearInstance,
   socketRiftGem as socketRiftGemImpl,
   upgradeRiftItem as upgradeRiftItemImpl,
 } from './rift/progression';
+import { rebuildRiftSlotOnLoad, sanitizeRiftCopyOnLoad } from './rift/rift_copy_load';
 import { buildRiftFloorView, riftEventMsRemainingFor } from './rift/rift_floor_view';
 import {
   riftLockpickAbort as riftLockpickAbortImpl,
@@ -803,6 +803,8 @@ import {
   riftLockpickEngage as riftLockpickEngageImpl,
   riftLockpickViewFor as riftLockpickViewForImpl,
 } from './rift/rift_lockpick';
+import { riftBandForge as riftBandForgeImpl } from './rift/riftforged_forge';
+import type { RiftBandForgeRequest, RiftBandForgeResult } from './rift/riftforged_forge_types';
 import {
   advanceRiftRollers as advanceRiftRollersImpl,
   emitRiftDeparture as emitRiftDepartureImpl,
@@ -3003,9 +3005,8 @@ export class Sim {
         if (!itemId) continue;
         // A rift payload is validated against the worn item (anti-tamper); any
         // other instance (an enchant) deep-clones through the shared rules.
-        const owned = instance.rift
-          ? sanitizeRiftGearInstance(itemId, instance, player.id)
-          : cloneItemInstancePayload(instance);
+        const rebuilt = sanitizeRiftCopyOnLoad(itemId, instance, player.id);
+        const owned = rebuilt === undefined ? cloneItemInstancePayload(instance) : rebuilt;
         // A rift rebuild that REFUSES (item/payload mismatch, the anti-tamper
         // arm) drops silently exactly as it did before the payload bound
         // existed: routing the null through the bound would log "dropped
@@ -3065,14 +3066,7 @@ export class Sim {
         // skip while the diagnostic line silently named every drop but this
         // one. Hoisting is the durable shape against the continue.
         boundCraftedRecipeIdOnLoad(slot, droppedInstanceJunk, 'bag');
-        if (slot.instance?.rift) {
-          const rebuilt = sanitizeRiftGearInstance(slot.itemId, slot.instance, player.id);
-          if (rebuilt) slot.instance = rebuilt;
-          else {
-            delete slot.instance;
-            continue;
-          }
-        }
+        if (!rebuildRiftSlotOnLoad(slot, player.id)) continue;
         // The payload bound covers BAGS too (the review round: the mint sites
         // put signed instances into bags in the common case, so an
         // equipment-only clamp missed the container that carries most of
@@ -3119,11 +3113,7 @@ export class Sim {
         // Rift rebuild FIRST, the same order as the bags arm above (the
         // whole-branch review: this arm skipped the rebuild, so the bound's
         // deliberate rift skip left buyback rift rows unvalidated).
-        if (slot.instance?.rift) {
-          const rebuilt = sanitizeRiftGearInstance(slot.itemId, slot.instance, player.id);
-          if (rebuilt) slot.instance = rebuilt;
-          else delete slot.instance;
-        }
+        rebuildRiftSlotOnLoad(slot, player.id);
         boundCraftedRecipeIdOnLoad(slot, droppedInstanceJunk, 'buyback');
         // Buyback rows carry real signed instances (anything sold to a vendor
         // lands here for five minutes), so they take the same payload bound
@@ -8533,6 +8523,10 @@ export class Sim {
   ): RiftForgeResult {
     const { pid, named } = foldNamedSlotTarget(pidOrTarget, slotIndex);
     return socketRiftGemImpl(this.ctx, itemId, gemId, pid, named);
+  }
+
+  riftBandForge(req: RiftBandForgeRequest, pid?: number): RiftBandForgeResult {
+    return riftBandForgeImpl(this.ctx, req, pid);
   }
 
   // The Sundered Essence extraction (IWorldProfessions, Masterwrought phase

@@ -36,6 +36,7 @@ import {
   TOOL_EFFECT_RECIPES,
   TROPHY_RECIPES,
 } from '../src/sim/content/recipes';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import { ITEMS, NPCS, STATIONS } from '../src/sim/data';
 
 // The top rod tier a TRAINER teaches. The apex rung above it is drop-taught by
@@ -652,7 +653,9 @@ describe('REFERENTIAL INTEGRITY', () => {
         BAG_RECIPES.length +
         farmTrainerRows +
         // The buddy charm look (content/recipes.ts), trainer-taught at the tannery.
-        BUDDY_CHARM_RECIPES.length,
+        BUDDY_CHARM_RECIPES.length +
+        // The six Riftforged Band rows (content/rift/band_recipes.ts), all trainer-taught.
+        RIFTFORGED_BAND_RECIPES.length,
     );
     // The sibling literal for the 11o term: two rows, both trainer-taught.
     expect(ENGINEERING_ONRAMP_RECIPES, 'the engineering on-ramp is two rows').toHaveLength(2);

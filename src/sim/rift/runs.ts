@@ -71,7 +71,7 @@ import {
   RIFT_MIN_LEVEL,
   sealNaturalRiftPortalForRecovery,
 } from './portals';
-import { addRiftClearGearLoot, addRiftProgressionLoot } from './progression';
+import { addRiftClearGearLoot } from './progression';
 import { claimRiftFirstClear, markRiftEventActive } from './race';
 import {
   RIFT_RANK_MECHANIC_BUDGET,
@@ -85,6 +85,7 @@ import {
 } from './ranks';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
+import { awardRiftFirstClearRewards } from './riftforged_rewards';
 import type { RiftInstance, RiftRoller } from './types';
 import { isRiftEntranceTemplate } from './vault_seed';
 
@@ -1746,14 +1747,15 @@ function completeRiftClear(ctx: SimContext, inst: RiftInstance, boss: Entity | n
 
   if (claim.event) {
     if (boss) {
-      addRiftProgressionLoot(
+      // The Riftforged Band first-clear reward (riftforged_rewards.ts): essence,
+      // gem rolls and a Rift Core per winner, then a pattern and a vault gear
+      // roll on the corpse. The Upgrader multiplier scales the coin only.
+      awardRiftFirstClearRewards(
         ctx,
         boss,
-        claim.event.eventId,
         claim.event.tier,
         participants,
         inst.upgrade?.rewards.lootMultiplier,
-        inst.upgrade?.rewards.craftingMaterialBias,
       );
     }
     // Masterwrought (phase 04): A/S first-clear cores (daily-gated per

@@ -98,7 +98,15 @@ rule that no untrusted remote URL enters entity wire data.
 
 ## Progression
 
-First-clear loot includes a class-appropriate non-fungible Riftbound band, Rift
+**New bands are the Riftforged Band** (`docs/design/riftforged-band.md`): a race
+win grants a Rift Core, the Riftwright forges it with a crafted Band Frame into a
+ranked four-socket band, and Settings rank it up. The first-clear Riftbound band
+drop described below is retired; what follows is the LEGACY band, kept because the
+three `riftbound_band_of_*` shells still load, work and take the three A-rank
+secondary gems. The first-clear rewards now follow the Riftforged spec's "Rift
+rewards" table, not the essence and gem slots named here.
+
+Legacy: first-clear loot included a class-appropriate non-fungible Riftbound band, Rift
 Essence, and (on A and S clears) one Rift gem per winner. The band's static
 ItemDef is a stat-free shell; the copy's `rift` payload records the clear's
 rank, its essence upgrades, and its socketed gems, and `src/sim/rift/band_ladder.ts`

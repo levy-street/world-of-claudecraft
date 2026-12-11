@@ -12941,6 +12941,7 @@ export class Hud {
         case 'riftRaceWorld':
           break; // its localized log line carries the non-modal detail
         case 'riftForgeResult':
+        case 'riftBandForgeResult': // the window routes it to onBandResult
           this.riftForgeWindow.onResult(ev); // the window owns the reason line
           break;
         case 'companionBark': {

@@ -5337,6 +5337,82 @@ export const ko_KR: EnTranslations = {
         "upgrade": "{name}을(를) 강화했습니다.",
         "socket": "{name}에 보석을 박았습니다.",
         "socketReplaced": "{name}에 보석을 박았습니다. {gem}은(는) 파괴되었습니다."
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5430,17 @@ export const ko_KR: EnTranslations = {
       "riftUpgrade": "균열 강화 {level}/{max}",
       "riftSockets": "균열 보석 {used}/{total}",
       "riftGemSocket": "균열결속 반지 소켓 보너스",
+      "riftforgedRank": "{rank} 등급 균열 단조 반지",
+      "riftforgedGemCap": "{rank} 등급까지의 보석 장착 가능",
+      "riftforgedSocketEmptyMain": "빈 주 능력치 소켓",
+      "riftforgedSocketEmptySecondary": "빈 보조 능력치 소켓",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank} 등급 균열 보석",
+      "riftforgedGemMainSocket": "주 능력치 소켓에 장착",
+      "riftforgedGemSecondarySocket": "보조 능력치 소켓에 장착",
+      "riftforgedGemBandMin": "균열의 화로에서 {rank} 등급 이상의 균열 단조 반지에 장착",
+      "riftforgedGemBandOnlyS": "균열의 화로에서 S 등급 균열 단조 반지에 장착",
+      "riftforgedGemLegacyBand": "균열결속 반지에도 같은 보너스로 장착 가능",
       "statEnchanted": "+{value} {stat} (마법부여)",
       "enchantedFallback": "마법부여됨",
       "partyTradeWindow": "앞으로 {time} 동안 이 아이템을 같은 전리품을 함께 획득한 플레이어와 거래할 수 있습니다. 착용하면 거래 기간이 끝납니다.",
@@ -14481,6 +14568,14 @@ export const ko_KR: EnTranslations = {
       "forgeEnchanted": "{name}의 균열 마법부여가 완료되었습니다.",
       "forgeSocketed": "{name}에 균열 보석을 장착했습니다.",
       "forgeGemReplaced": "{name}의 균열 보석을 교체했습니다. {gem}은(는) 파괴되었습니다.",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "빙하의 무덤이 폭발합니다!",
       "detonateAbsoluteZero": "절대 영도가 폭발합니다!",
       "detonateMagmaWell": "마그마 우물이 분출합니다!",
@@ -24539,6 +24634,195 @@ export const ko_KR: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "고드라이트 까마귀 깃털"
       },
+      "riftforged_band": {
+        "name": "균열 단조 반지"
+      },
+      "rift_core": {
+        "name": "균열의 핵"
+      },
+      "riftforged_band_frame": {
+        "name": "반지 틀"
+      },
+      "rift_setting_b": {
+        "name": "균열 받침: B등급"
+      },
+      "rift_setting_a": {
+        "name": "균열 받침: A등급"
+      },
+      "rift_setting_s": {
+        "name": "균열 받침: S등급"
+      },
+      "bezel_clasp": {
+        "name": "베젤 걸쇠"
+      },
+      "releasing_sigil": {
+        "name": "해방의 인장"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "도안: 호박빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "도안: 상아빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "도안: 보랏빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "도안: 황금빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "도안: 칠흑빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "도안: 진홍빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "도안: 푸른빛 보석으로 변환"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "도안: 초록빛 보석으로 변환"
+      },
+      "rift_gem_amber_d": {
+        "name": "금 간 호박빛 균열 보석"
+      },
+      "rift_gem_ivory_d": {
+        "name": "금 간 상아빛 균열 보석"
+      },
+      "rift_gem_violet_d": {
+        "name": "금 간 보랏빛 균열 보석"
+      },
+      "rift_gem_golden_d": {
+        "name": "금 간 황금빛 균열 보석"
+      },
+      "rift_gem_onyx_d": {
+        "name": "금 간 칠흑빛 균열 보석"
+      },
+      "rift_gem_amber_c": {
+        "name": "흐린 호박빛 균열 보석"
+      },
+      "rift_gem_ivory_c": {
+        "name": "흐린 상아빛 균열 보석"
+      },
+      "rift_gem_violet_c": {
+        "name": "흐린 보랏빛 균열 보석"
+      },
+      "rift_gem_golden_c": {
+        "name": "흐린 황금빛 균열 보석"
+      },
+      "rift_gem_onyx_c": {
+        "name": "흐린 칠흑빛 균열 보석"
+      },
+      "rift_gem_amber_b": {
+        "name": "가공되지 않은 호박빛 균열 보석"
+      },
+      "rift_gem_ivory_b": {
+        "name": "가공되지 않은 상아빛 균열 보석"
+      },
+      "rift_gem_violet_b": {
+        "name": "가공되지 않은 보랏빛 균열 보석"
+      },
+      "rift_gem_golden_b": {
+        "name": "가공되지 않은 황금빛 균열 보석"
+      },
+      "rift_gem_onyx_b": {
+        "name": "가공되지 않은 칠흑빛 균열 보석"
+      },
+      "rift_gem_crimson_b": {
+        "name": "가공되지 않은 진홍빛 균열 보석"
+      },
+      "rift_gem_azure_b": {
+        "name": "가공되지 않은 푸른빛 균열 보석"
+      },
+      "rift_gem_verdant_b": {
+        "name": "가공되지 않은 초록빛 균열 보석"
+      },
+      "rift_gem_amber": {
+        "name": "호박빛 균열 보석"
+      },
+      "rift_gem_ivory": {
+        "name": "상아빛 균열 보석"
+      },
+      "rift_gem_violet": {
+        "name": "보랏빛 균열 보석"
+      },
+      "rift_gem_golden": {
+        "name": "황금빛 균열 보석"
+      },
+      "rift_gem_onyx": {
+        "name": "칠흑빛 균열 보석"
+      },
+      "rift_gem_amber_s": {
+        "name": "비범한 호박빛 균열 보석"
+      },
+      "rift_gem_ivory_s": {
+        "name": "비범한 상아빛 균열 보석"
+      },
+      "rift_gem_violet_s": {
+        "name": "비범한 보랏빛 균열 보석"
+      },
+      "rift_gem_golden_s": {
+        "name": "비범한 황금빛 균열 보석"
+      },
+      "rift_gem_onyx_s": {
+        "name": "비범한 칠흑빛 균열 보석"
+      },
+      "rift_gem_crimson_s": {
+        "name": "비범한 진홍빛 균열 보석"
+      },
+      "rift_gem_azure_s": {
+        "name": "비범한 푸른빛 균열 보석"
+      },
+      "rift_gem_verdant_s": {
+        "name": "비범한 초록빛 균열 보석"
+      },
+      "rift_gem_amber_ss": {
+        "name": "장엄한 호박빛 균열 보석"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "장엄한 상아빛 균열 보석"
+      },
+      "rift_gem_violet_ss": {
+        "name": "장엄한 보랏빛 균열 보석"
+      },
+      "rift_gem_golden_ss": {
+        "name": "장엄한 황금빛 균열 보석"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "장엄한 칠흑빛 균열 보석"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "장엄한 진홍빛 균열 보석"
+      },
+      "rift_gem_azure_ss": {
+        "name": "장엄한 푸른빛 균열 보석"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "장엄한 초록빛 균열 보석"
+      },
+      "rift_gem_amber_sss": {
+        "name": "초월한 호박빛 균열 보석"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "초월한 상아빛 균열 보석"
+      },
+      "rift_gem_violet_sss": {
+        "name": "초월한 보랏빛 균열 보석"
+      },
+      "rift_gem_golden_sss": {
+        "name": "초월한 황금빛 균열 보석"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "초월한 칠흑빛 균열 보석"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "초월한 진홍빛 균열 보석"
+      },
+      "rift_gem_azure_sss": {
+        "name": "초월한 푸른빛 균열 보석"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "초월한 초록빛 균열 보석"
+      },
       "membership_staff": {
         "name": "변화의 지팡이"
       },
@@ -30746,6 +31030,16 @@ export const ko_KR: EnTranslations = {
         "sender": "까마귀 우편국",
         "subject": "전역 퀘스트 보상",
         "body": "이 전역 퀘스트 보상을 획득했을 때 가방이 가득 차 있어서 까마귀가 이곳으로 배달했습니다. 공간을 비운 뒤 아무 까마귀 석주에서나 받으세요.\n\n- 까마귀 우편국"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {

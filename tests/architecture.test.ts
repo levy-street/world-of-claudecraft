@@ -755,6 +755,8 @@ const UI_PURE_CORES = [
   'src/ui/hud/guild_board/guild_roster_view.ts',
   // The Rift Forge window's row/affordance core (the Riftwright's service).
   'src/ui/hud/rift_forge/rift_forge_view.ts',
+  // Its Riftforged Band section core (band card, sockets, forge, transmute, shop).
+  'src/ui/hud/rift_forge/riftforged_forge_view.ts',
   'src/ui/dev_leaderboard_view.ts',
   'src/ui/dev_command_view.ts',
   'src/ui/dev_item_picker_view.ts',

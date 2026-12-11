@@ -2019,6 +2019,12 @@ export function cloneItemInstancePayload(src: ItemInstancePayload): ItemInstance
       ...(Array.isArray(src.rift.gems) ? { gems: [...src.rift.gems] } : {}),
     };
   }
+  if (src.riftBand && typeof src.riftBand === 'object') {
+    instance.riftBand = {
+      ...src.riftBand,
+      ...(Array.isArray(src.riftBand.gems) ? { gems: [...src.riftBand.gems] } : {}),
+    };
+  }
   if (src.partyTrade) {
     const { eligible, eligibleIds } = src.partyTrade;
     instance.partyTrade = {

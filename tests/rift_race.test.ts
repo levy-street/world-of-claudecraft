@@ -3,6 +3,7 @@ import { HEROIC_MARK_CURRENCY_ID } from '../src/sim/content/dungeon_difficulty';
 import { RIFT_ESSENCE_ITEM_ID, RIFT_GEM_IDS } from '../src/sim/content/rift/items';
 import { BUILTIN_WORLD, isRiftPos } from '../src/sim/data';
 import { spawnNaturalRiftPortal } from '../src/sim/rift/portals';
+import { RIFT_CORE_ITEM_ID, RIFT_FIRST_CLEAR_ESSENCE } from '../src/sim/rift/riftforged_band';
 import { descendRift, updateRiftInstances } from '../src/sim/rift/runs';
 import type { RiftInstance } from '../src/sim/rift/types';
 import { installRiftUpgrade } from '../src/sim/rift/upgrader_draft';
@@ -122,9 +123,13 @@ describe('shared Rift race with group-isolated dungeon instances', () => {
       false,
     );
     expect((boss.loot?.items ?? []).length).toBeGreaterThan(0);
-    // The winner corpse DOES carry the first-clear payload, so the loser-side
-    // absence assertions below cannot pass vacuously.
-    expect((boss.loot?.items ?? []).some((item) => item.instance?.rift !== undefined)).toBe(true);
+    // The winner DOES receive the first-clear payload straight into the bags
+    // (riftforged_rewards.ts: essence by rank plus a Rift Core), so the
+    // loser-side absence assertions below cannot pass vacuously. No legacy
+    // band is minted onto the corpse any more.
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, winner)).toBe(RIFT_FIRST_CLEAR_ESSENCE[event.tier]);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, winner)).toBe(1);
+    expect((boss.loot?.items ?? []).some((item) => item.instance?.rift !== undefined)).toBe(false);
 
     // The loser finishes their own run: lost outcome, egress spawned, but NO
     // completion loot of any kind (no gear ladder, no sealed cache, no
@@ -158,6 +163,8 @@ describe('shared Rift race with group-isolated dungeon instances', () => {
     expect(loserItems.some((item) => item.itemId === HEROIC_MARK_CURRENCY_ID)).toBe(false);
     expect(loserItems.some((item) => item.instance?.rift !== undefined)).toBe(false);
     expect(loserItems.some((item) => item.itemId === RIFT_ESSENCE_ITEM_ID)).toBe(false);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, loser)).toBe(0);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, loser)).toBe(0);
     expect(
       loserItems.some((item) => (RIFT_GEM_IDS as readonly string[]).includes(item.itemId)),
     ).toBe(false);

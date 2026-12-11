@@ -10,7 +10,9 @@
 //   - the typed secondary is disenchant_reagents.ts typedSecondaryFor: absent
 //     below rare and on a piece with no typed material (jewelry or a held
 //     offhand), exactly 1 on a rare piece, 1 to 2 (one rng draw) on an
-//     epic/legendary piece.
+//     epic/legendary piece,
+//   - a rift gem grants its fixed Rift Essence count (enchanting.ts
+//     riftGemDisenchantYield) and nothing else.
 // It is a PREVIEW, never a promise the client enforces: the server stays
 // authoritative and the confirm's own OK path still just sends the command.
 //
@@ -23,6 +25,7 @@ import {
   DISENCHANT_MATERIAL_BY_QUALITY,
   isDisenchantable,
   maxDisenchantYield,
+  riftGemDisenchantYield,
 } from '../../../sim/professions/enchanting';
 import type { ItemDef } from '../../../sim/types';
 import { itemDisplayName } from '../../entity_i18n';
@@ -47,6 +50,8 @@ export interface DisenchantYieldPreview {
  *  piece is not disenchantable at all (the confirm never opens for those, but
  *  the null keeps the core total). Pure: no rng draw, no side effects. */
 export function disenchantYieldPreview(def: ItemDef | undefined): DisenchantYieldPreview | null {
+  const gem = riftGemDisenchantYield(def);
+  if (gem) return { primary: { itemId: gem.materialItemId, min: gem.count, max: gem.count } };
   if (!isDisenchantable(def) || !def) return null;
   const quality = def.quality ?? 'common';
   const isRarePlus = quality === 'rare' || quality === 'epic' || quality === 'legendary';

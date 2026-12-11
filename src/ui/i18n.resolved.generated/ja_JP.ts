@@ -5337,6 +5337,82 @@ export const ja_JP: EnTranslations = {
         "upgrade": "{name}を強化しました。",
         "socket": "{name}に宝石をはめ込みました。",
         "socketReplaced": "{name}に宝石をはめ込みました。{gem}は破壊されました。"
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5430,17 @@ export const ja_JP: EnTranslations = {
       "riftUpgrade": "リフト強化 {level}/{max}",
       "riftSockets": "リフト宝石 {used}/{total}",
       "riftGemSocket": "リフトバウンドリングのソケット効果",
+      "riftforgedRank": "{rank}ランクのリフト鍛造の指輪",
+      "riftforgedGemCap": "{rank}ランクまでの宝石をはめ込める",
+      "riftforgedSocketEmptyMain": "空のメインソケット",
+      "riftforgedSocketEmptySecondary": "空のサブソケット",
+      "riftforgedSocketGem": "{gem}：{bonus}",
+      "riftforgedGemRank": "{rank}ランクのリフト宝石",
+      "riftforgedGemMainSocket": "メインソケット用",
+      "riftforgedGemSecondarySocket": "サブソケット用",
+      "riftforgedGemBandMin": "リフトの炉で{rank}ランク以上のリフト鍛造の指輪にはめ込める",
+      "riftforgedGemBandOnlyS": "リフトの炉でSランクのリフト鍛造の指輪にはめ込める",
+      "riftforgedGemLegacyBand": "リフトバウンドリングにも同じ効果ではめ込める",
       "statEnchanted": "+{value} {stat}（エンチャント）",
       "enchantedFallback": "エンチャント済み",
       "partyTradeWindow": "このアイテムはあと{time}の間、同じドロップを分かち合ったプレイヤーと取引できます。装備すると取引期間は終了します。",
@@ -14481,6 +14568,14 @@ export const ja_JP: EnTranslations = {
       "forgeEnchanted": "{name} のリフト付与が完了しました。",
       "forgeSocketed": "{name} にリフトの宝石をはめ込みました。",
       "forgeGemReplaced": "{name} のリフトの宝石を交換しました。{gem} は破壊されました。",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "氷河の墓が炸裂する！",
       "detonateAbsoluteZero": "絶対零度が爆発する！",
       "detonateMagmaWell": "マグマの泉が噴出する！",
@@ -24539,6 +24634,195 @@ export const ja_JP: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "ゴードライトのカラスの羽根"
       },
+      "riftforged_band": {
+        "name": "リフト鍛造の指輪"
+      },
+      "rift_core": {
+        "name": "リフトの核"
+      },
+      "riftforged_band_frame": {
+        "name": "指輪の枠"
+      },
+      "rift_setting_b": {
+        "name": "リフトの石座：ランクB"
+      },
+      "rift_setting_a": {
+        "name": "リフトの石座：ランクA"
+      },
+      "rift_setting_s": {
+        "name": "リフトの石座：ランクS"
+      },
+      "bezel_clasp": {
+        "name": "覆輪の留め金"
+      },
+      "releasing_sigil": {
+        "name": "解放の印章"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "意匠図：琥珀色の宝石への変成"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "意匠図：象牙色の宝石への変成"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "意匠図：菫色の宝石への変成"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "意匠図：黄金の宝石への変成"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "意匠図：漆黒の宝石への変成"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "意匠図：深紅の宝石への変成"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "意匠図：紺碧の宝石への変成"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "意匠図：翠緑の宝石への変成"
+      },
+      "rift_gem_amber_d": {
+        "name": "ひび割れた琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_d": {
+        "name": "ひび割れた象牙色のリフト宝石"
+      },
+      "rift_gem_violet_d": {
+        "name": "ひび割れた菫色のリフト宝石"
+      },
+      "rift_gem_golden_d": {
+        "name": "ひび割れた黄金のリフト宝石"
+      },
+      "rift_gem_onyx_d": {
+        "name": "ひび割れた漆黒のリフト宝石"
+      },
+      "rift_gem_amber_c": {
+        "name": "曇った琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_c": {
+        "name": "曇った象牙色のリフト宝石"
+      },
+      "rift_gem_violet_c": {
+        "name": "曇った菫色のリフト宝石"
+      },
+      "rift_gem_golden_c": {
+        "name": "曇った黄金のリフト宝石"
+      },
+      "rift_gem_onyx_c": {
+        "name": "曇った漆黒のリフト宝石"
+      },
+      "rift_gem_amber_b": {
+        "name": "未研磨の琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_b": {
+        "name": "未研磨の象牙色のリフト宝石"
+      },
+      "rift_gem_violet_b": {
+        "name": "未研磨の菫色のリフト宝石"
+      },
+      "rift_gem_golden_b": {
+        "name": "未研磨の黄金のリフト宝石"
+      },
+      "rift_gem_onyx_b": {
+        "name": "未研磨の漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_b": {
+        "name": "未研磨の深紅のリフト宝石"
+      },
+      "rift_gem_azure_b": {
+        "name": "未研磨の紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_b": {
+        "name": "未研磨の翠緑のリフト宝石"
+      },
+      "rift_gem_amber": {
+        "name": "琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory": {
+        "name": "象牙色のリフト宝石"
+      },
+      "rift_gem_violet": {
+        "name": "菫色のリフト宝石"
+      },
+      "rift_gem_golden": {
+        "name": "黄金のリフト宝石"
+      },
+      "rift_gem_onyx": {
+        "name": "漆黒のリフト宝石"
+      },
+      "rift_gem_amber_s": {
+        "name": "卓越した琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_s": {
+        "name": "卓越した象牙色のリフト宝石"
+      },
+      "rift_gem_violet_s": {
+        "name": "卓越した菫色のリフト宝石"
+      },
+      "rift_gem_golden_s": {
+        "name": "卓越した黄金のリフト宝石"
+      },
+      "rift_gem_onyx_s": {
+        "name": "卓越した漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_s": {
+        "name": "卓越した深紅のリフト宝石"
+      },
+      "rift_gem_azure_s": {
+        "name": "卓越した紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_s": {
+        "name": "卓越した翠緑のリフト宝石"
+      },
+      "rift_gem_amber_ss": {
+        "name": "壮麗な琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "壮麗な象牙色のリフト宝石"
+      },
+      "rift_gem_violet_ss": {
+        "name": "壮麗な菫色のリフト宝石"
+      },
+      "rift_gem_golden_ss": {
+        "name": "壮麗な黄金のリフト宝石"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "壮麗な漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "壮麗な深紅のリフト宝石"
+      },
+      "rift_gem_azure_ss": {
+        "name": "壮麗な紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "壮麗な翠緑のリフト宝石"
+      },
+      "rift_gem_amber_sss": {
+        "name": "超越せし琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "超越せし象牙色のリフト宝石"
+      },
+      "rift_gem_violet_sss": {
+        "name": "超越せし菫色のリフト宝石"
+      },
+      "rift_gem_golden_sss": {
+        "name": "超越せし黄金のリフト宝石"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "超越せし漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "超越せし深紅のリフト宝石"
+      },
+      "rift_gem_azure_sss": {
+        "name": "超越せし紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "超越せし翠緑のリフト宝石"
+      },
       "membership_staff": {
         "name": "変化の杖"
       },
@@ -30746,6 +31030,16 @@ export const ja_JP: EnTranslations = {
         "sender": "カラス便",
         "subject": "ワールドクエストの報酬",
         "body": "このワールドクエストの報酬を獲得したとき、バッグがいっぱいでした。そのため、カラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {

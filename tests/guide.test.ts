@@ -95,6 +95,7 @@ import {
   ROD_RECIPES,
 } from '../src/sim/content/recipes';
 import { RELIQUARY_PAGES } from '../src/sim/content/reliquary';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import {
   TIER2_TOOL_GATE_PROFICIENCY,
   TIER3_TOOL_GATE_PROFICIENCY,
@@ -3882,12 +3883,14 @@ describe('Guide professions pages and routes', () => {
     );
     // 33 Crucible crafts and the one-time Forgebreaker quest recipe. 209 with
     // the five recipes the faction quartermasters sell
-    // (src/sim/content/faction_vendors.ts).
-    expect(rows.length, 'published recipe rows').toBe(209);
+    // (src/sim/content/faction_vendors.ts). 215 with the six Riftforged Band
+    // rows (src/sim/content/rift/band_recipes.ts).
+    expect(rows.length, 'published recipe rows').toBe(215);
     expect(
       rows.filter((r) => r.gain.zeroAt > r.cap).length,
       'rows carrying at least one unreachable boundary',
-    ).toBe(97);
+      // +3: the Rift Settings at inscription 75 / 100 / 125.
+    ).toBe(100);
 
     const never = t('guide.profPages.gainNever');
     const cell = (reduced: string, minimal: string, zero: string): string =>
@@ -5959,7 +5962,10 @@ describe('the craft ladder prose keeps its counts derived or count-free (Masterw
           r.professionId === craft &&
           (r.acquisition ?? []).includes('trainer') &&
           r.skillReq <= 50 &&
-          !COMBO_RECIPES.some((c) => c.id === r.id),
+          !COMBO_RECIPES.some((c) => c.id === r.id) &&
+          // The Riftforged Band rows (Band Frame, Bezel Clasp) are rift
+          // components the ladder prose does not cover, not ladder rungs.
+          !RIFTFORGED_BAND_RECIPES.some((c) => c.id === r.id),
       );
     const armor = t('guide.profPages.craftProse.armorcrafting.ladderBody');
     expect(armor).toContain('nine recipes in three rungs');

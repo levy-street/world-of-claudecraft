@@ -6,9 +6,11 @@ import { t } from './i18n';
 import { itemAffixTooltipLines, itemRatingTooltipLines } from './item_affix_tooltip';
 import { instanceBonusStatLines, itemNumber, itemStatName } from './item_instance_tooltip';
 import { riftBandTooltipLines, riftGemTooltipLines } from './rift_band_tooltip';
+import { riftforgedBandTooltipLines } from './riftforged_band_tooltip';
 
 export function itemCombatTooltipLines(item: ItemDef, instance?: ItemInstancePayload): string {
-  const bonuses = instance?.rift ? {} : lootQualityBonuses(item, instance);
+  // A band copy's quality Stamina already rides its rebuilt rolled line.
+  const bonuses = instance?.rift || instance?.riftBand ? {} : lootQualityBonuses(item, instance);
   const stats = { ...item.stats };
   for (const key of ['armor', 'str', 'agi', 'sta', 'int', 'spi'] as const) {
     if (bonuses[key]) stats[key] = (stats[key] ?? 0) + bonuses[key];
@@ -55,6 +57,7 @@ export function itemCombatTooltipLines(item: ItemDef, instance?: ItemInstancePay
     html +
     instanceBonusStatLines(instance, instance?.rift ? item : undefined) +
     riftBandTooltipLines(instance) +
+    riftforgedBandTooltipLines(instance) +
     itemAffixTooltipLines(resolved) +
     riftGemTooltipLines(item) +
     itemRatingTooltipLines(resolved)

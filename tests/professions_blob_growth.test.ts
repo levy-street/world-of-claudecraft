@@ -923,12 +923,14 @@ describe('the professions blob growth bound (phase 16)', () => {
     expect(new Set(s2.knownRecipes)).toEqual(RETAINABLE_KNOWN_IDS);
     expect(MAX_KNOWN_RECIPE_IDS).toBe(512);
     // 204 -> 209 recipes and +8 retainable ids at the faction quartermasters
+    // (then 209 -> 215 with the six Riftforged Band rows, content/rift/band_recipes.ts)
     // (src/sim/content/faction_vendors.ts, the Buried Hoards merge): five recipes
     // and three formula-taught etchings sold for faction marks.
-    expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(209);
+    expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(215);
     // 209 with the four learned faction formulas (content/enchants.ts), each
-    // a retained `acquisition: 'drop'` enchant id like Zeal.
-    expect(RETAINABLE_KNOWN_IDS.size).toBe(217);
+    // a retained `acquisition: 'drop'` enchant id like Zeal; 223 with the six
+    // trainer-taught Riftforged Band recipes.
+    expect(RETAINABLE_KNOWN_IDS.size).toBe(223);
     expect(RETAINABLE_KNOWN_IDS.size).toBeLessThan(MAX_KNOWN_RECIPE_IDS);
     expect(s2.knownRecipes).toContain('enchant_weapon_lastflame_zeal');
     // Derived from the refusal policy so a profession becoming slottable
@@ -1218,8 +1220,9 @@ describe('the professions blob growth bound (phase 16)', () => {
     // One quest recipe adds exactly 30 UTF-8 bytes to retained knowledge.
     // +247 at the faction quartermasters (Buried Hoards merge, measured exactly):
     // the five vendor recipe ids and three vendor enchant ids in knownRecipes.
+    // +149 with the six Riftforged Band recipe ids (19,371 measured).
     expect(bytes).toBeGreaterThan(18842);
-    expect(bytes).toBeLessThan(19223);
+    expect(bytes).toBeLessThan(19372);
     // Strictly dominated by the band's upper edge while the band holds:
     // kept as documentation that the structural ceiling also bounds this
     // state, never the live guard.
@@ -2048,10 +2051,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // The Riftforged Band rework: 261,480 -> 262,949 (+1,469): six recipe ids
+    // in knownRecipes (+149) plus the new band items' discovery ids.
+    expect(baselineBytes).toBe(262949);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    expect(bytes).toBe(269764 + 1469);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2091,7 +2096,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // different fixtures.
     const professions = professionsBytes(s2);
     expect(professions).toBeGreaterThan(18842);
-    expect(professions).toBeLessThan(19223);
+    // Upper edge +149 for the six Riftforged Band recipe ids (19,371 measured).
+    expect(professions).toBeLessThan(19372);
 
     // Every container really reached its ceiling through the load (the
     // `field in state` and non-empty pins above are the pattern): a load clamp

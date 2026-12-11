@@ -109,6 +109,9 @@ import { placeMobileStationFromItem } from './professions/mobile_station';
 import { useRecipePatternItem } from './professions/pattern_items';
 import { refreshModsForEquipmentChange } from './progression/talents';
 import { useForgebreakerEmber } from './quests/forgebreaker_ember';
+import { returnRiftforgedBandGems, withoutRiftforgedBandGems } from './rift/riftforged_disposal';
+import { learnRiftTransmutePattern } from './rift/riftforged_forge';
+import { isRiftforgedBandInstance } from './rift/riftforged_instance';
 import { openGourdlightPouch, openThatchgrinSack, useSeasonalItem } from './seasonal';
 import type { ItemUseResult, PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
@@ -539,6 +542,8 @@ export function discardItem(
     ctx.onInventoryChangedForQuests?.(meta);
     // Destroying a tracked copy ends it: its final ledger row.
     recordTrackedChange(ctx, meta, itemId, taken?.instance, 'consume', 'discard');
+    // A Riftforged Band never takes its gems with it (riftforged_disposal.ts).
+    returnRiftforgedBandGems(ctx, meta, itemId, [taken?.instance]);
   } else {
     // The copy-choice rule on the discard arm (the phase 18 whole-branch
     // review): with a plain and a self-signed charm copy in the bags, the
@@ -552,6 +557,7 @@ export function discardItem(
       sellerSignedCharmDeprioritize(meta.name, itemId),
     );
     recordTrackedConsumed(ctx, meta, itemId, destroyed, 'discard');
+    returnRiftforgedBandGems(ctx, meta, itemId, destroyed);
   }
   ctx.emit({
     type: 'log',
@@ -1092,6 +1098,12 @@ export function useItem(
     return;
   }
   if (p.dead) return;
+  // A Riftforged Band transmute pattern: the module owns every gate and spends
+  // exactly the used copy through consumeOneUnit (rift/riftforged_forge.ts).
+  if (def.teachesRiftTransmute !== undefined) {
+    learnRiftTransmutePattern(ctx, meta, itemId, def.teachesRiftTransmute, consumeOneUnit);
+    return;
+  }
   if (def.use?.type === 'container') {
     if (def.use.container === 'gourdlight_pouch') openGourdlightPouch(ctx, meta, consumeOneUnit);
     else if (def.use.container === 'thatchgrin_sack') openThatchgrinSack(ctx, meta, consumeOneUnit);
@@ -1757,6 +1769,15 @@ function recordVendorBuyback(
   }
 }
 
+// Whether a copy's bind blocks a vendor sale. A Riftforged Band is bound to
+// its owner yet vendor-sellable by design (docs/design/riftforged-band.md:
+// its gems return on the sale, and the buyback row keeps the bind, so the
+// sale launders nothing); every other bound copy is the Maker's Bond trade
+// lock the sell clamp below exists for.
+function vendorSaleBound(itemId: string, instance: ItemInstancePayload | undefined): boolean {
+  return instance?.boundTo !== undefined && !isRiftforgedBandInstance(itemId, instance);
+}
+
 export function sellItem(
   ctx: SimContext,
   itemId: string,
@@ -1811,7 +1832,7 @@ export function sellItem(
   let lockedHeld = 0;
   for (const s of meta.inventory ?? []) {
     if (s.itemId !== itemId) continue;
-    if (s.instance?.boundTo !== undefined) boundHeld += s.count;
+    if (vendorSaleBound(itemId, s.instance)) boundHeld += s.count;
     else if (isItemLocked(s.instance)) lockedHeld += s.count;
   }
   const sellableCount = Math.min(sellCount, available - boundHeld - lockedHeld);
@@ -1850,7 +1871,7 @@ export function sellItem(
     // a slot that holds a different, bound item reported "bound" rather than
     // "don't have that item", which is a misleading refusal.
     const named = meta.inventory[slotIndex];
-    if (named?.itemId === itemId && named.instance?.boundTo !== undefined) {
+    if (named?.itemId === itemId && vendorSaleBound(itemId, named.instance)) {
       ctx.error(meta.entityId, 'That item is bound and cannot be sold.');
       return;
     }
@@ -1876,7 +1897,7 @@ export function sellItem(
       itemId,
       sellableCount,
       meta.entityId,
-      (instance) => instance.boundTo !== undefined || isItemLocked(instance),
+      (instance) => vendorSaleBound(itemId, instance) || isItemLocked(instance),
       // The copy-choice rule on the vendor arm too (the phase 18 whole-branch
       // review): the seller's own self-signed charm copies go last, so selling
       // one of two charms never silently retires the recharge discount.
@@ -1889,11 +1910,19 @@ export function sellItem(
       meta,
       itemId,
       1,
-      unit.instance,
+      // A Riftforged Band's row holds the band WITHOUT its gems: they return
+      // to the seller just below, so a buyback cannot duplicate them.
+      withoutRiftforgedBandGems(itemId, unit.instance),
       unit.craftedRecipeId,
       unit.materialSources,
     );
   }
+  returnRiftforgedBandGems(
+    ctx,
+    meta,
+    itemId,
+    consumedUnits.map((unit) => unit.instance),
+  );
   const payout = def.sellValue * sellableCount;
   meta.copper += payout;
   ctx.emit({ type: 'vendor', action: 'sell', itemId, pid: meta.entityId });

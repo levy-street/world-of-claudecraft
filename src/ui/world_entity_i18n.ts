@@ -965,6 +965,12 @@ const LETTER_IDS = [
   // The full-bags world quest reward delivery (WORLD_QUEST_REWARD_LETTER in
   // src/sim/content/letters.ts).
   'world_quest_reward',
+  // The full-bags Rift first-clear spoils delivery (RIFT_SPOILS_LETTER in
+  // src/sim/content/letters.ts).
+  'rift_spoils',
+  // The full-bags Riftforged Band gem return (RIFT_GEMS_RETURNED_LETTER in
+  // src/sim/content/letters.ts).
+  'rift_gems_returned',
 ] as const;
 
 type MobId = (typeof MOB_IDS)[number];

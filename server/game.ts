@@ -6495,7 +6495,8 @@ export class GameServer {
         // silence as any other no-op.
         break;
       case 'rift_upgrade_item':
-      case 'rift_socket_gem': {
+      case 'rift_socket_gem':
+      case 'rift_band_forge': {
         // The forge pair answers the commandOutcome ack with the sim verdict
         // (server/rift_forge_dispatch.ts): the forge window awaits it.
         const forged = dispatchRiftCommand(sim, msg, pid);
