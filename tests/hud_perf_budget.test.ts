@@ -1144,9 +1144,12 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
         everyMs: 1000,
         why: 'the open parchment re-reads its map and wait once per second. Armed on open, cleared on close and by its own first tick after anything else hides the panel.',
         stopsAt: {
-          tick: 'the open guard, then the shared render, which returns before any write unless the rarity, the dig site, the ink held or the whole-minute wait changed.',
+          render:
+            'the shared paint, which returns before any write unless the rarity, the dig site, the ink held or the whole-minute wait changed.',
+          close: 'runs once: it clears this interval.',
         },
-        writeAllow: {},
+        // The open guard's one read of style.display.
+        writeAllow: { '.style': 1 },
         queryAllow: {},
         idlAllow: {},
         reflowAllow: {},
@@ -2089,6 +2092,10 @@ describe('hud_perf_budget ARM 1: every src/ui painter holds its bucket contract 
       // in the entry's why/stopsAt above): the tick body itself is the
       // shown guard plus one pure model rebuild.
       'gather_node_tooltip_controller.ts: paintAt',
+      // The parchment's shared paint (skipped whole when nothing shown changed) and its
+      // close, which ends the interval.
+      'hud/treasure/treasure_map_window.ts: render',
+      'hud/treasure/treasure_map_window.ts: close',
       'daily_rewards_window.ts: renderCurrent',
       // The journal's countdown tick cuts at the SAME full paint an open takes,
       // and only reaches it when the model's value signature actually moved

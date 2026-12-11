@@ -5624,7 +5624,15 @@ export const TARGETS = [
         return { clip: '#vendor-window' };
       }
       await wait(700);
-      if (variant.shot === 'parchment') return { clip: '#treasure-map-window' };
+      if (variant.shot === 'parchment') {
+        // The phone window is taller than the screen: show its text, not its art.
+        await page.evaluate(() => {
+          const el = document.querySelector('#treasure-map-window');
+          for (const box of [el, ...el.querySelectorAll('*')]) box.scrollTop = box.scrollHeight;
+        });
+        await wait(300);
+        return { clip: '#treasure-map-window' };
+      }
       if (variant.shot === 'rest') return {};
       await page.evaluate(() => {
         document.querySelector('#treasure-map-window [data-close]')?.click();
@@ -5633,7 +5641,9 @@ export const TARGETS = [
         window.__game.hud.toggleBags();
       });
       await wait(700);
-      await page.hover('#bags [data-coach-item="treasure_map_rare"]');
+      // A touch tap opens the item's card and its action menu.
+      const cell = '#bags [data-coach-item="treasure_map_rare"]';
+      await (variant.mobile ? page.click(cell) : page.hover(cell));
       await wait(600);
       return {};
     },
