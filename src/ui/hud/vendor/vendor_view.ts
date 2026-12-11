@@ -194,10 +194,10 @@ export function buildVendorView(
     const factionGate = resolveFactionVendorRowGate(itemId, balances.factions);
     const rowFactionId = factionGate.requirement?.factionId ?? balances.vendorFactionId;
     const factionMarks =
-      rowFactionId && factionGate.requirement?.currencyCost
+      rowFactionId && factionGate.currencyCost
         ? {
             factionId: rowFactionId,
-            amount: factionGate.requirement.currencyCost,
+            amount: factionGate.currencyCost,
           }
         : undefined;
     const token = vendorTokenPrice(item);

@@ -1482,7 +1482,7 @@ export function buyItem(
     def?.priceHonor !== undefined && Number.isFinite(def.priceHonor) && def.priceHonor > 0
       ? Math.floor(def.priceHonor)
       : 0;
-  const factionCurrencyCost = factionGate.requirement?.currencyCost ?? 0;
+  const factionCurrencyCost = factionGate.currencyCost ?? 0;
   const hasCopperPrice = copperUnitPrice > 0;
   const hasHonorPrice = honorPrice > 0;
   const hasFactionPrice = factionCurrencyCost > 0;

@@ -236,6 +236,21 @@ describe('Faction Vendors & Reroll NPC content', () => {
     expect(nonFaction.locked).toBe(false);
     expect(nonFaction.requirement).toBeUndefined();
   });
+
+  it("discounts Cartographer's Ink by the best standing with any faction, and nothing else", () => {
+    const priceAt = (standing: number, itemId = 'cartographers_ink') =>
+      resolveFactionVendorRowGate(itemId, {
+        ...freshFactionReputation(),
+        automatons: standing,
+      }).currencyCost;
+    const { proven, vanguard, champion } = STANDING_THRESHOLDS;
+    expect(priceAt(STANDING_THRESHOLDS.recognized)).toBe(60);
+    expect([priceAt(proven - 1), priceAt(proven)]).toEqual([60, 50]);
+    expect([priceAt(vanguard - 1), priceAt(vanguard)]).toEqual([50, 40]);
+    expect([priceAt(champion - 1), priceAt(champion)]).toEqual([40, 30]);
+    expect(priceAt(champion, 'allied_hearthstone')).toBe(100);
+    expect(priceAt(champion, 'allied_vanguard_duffel')).toBe(120);
+  });
 });
 
 // Every budget is a copy of a live row. The right-hand side of each pin is the
@@ -535,6 +550,44 @@ describe('Faction vendor purchase authoritative simulation & UI', () => {
     expect(sim.countItem('reins_avian_strider', pid)).toBe(1);
     expect(meta.factionCurrencies.rift_watch).toBe(50);
     expect(meta.copper).toBe(2_500_000);
+  });
+
+  it('charges the discounted ink price it shows, in the selling vendor marks', () => {
+    const sim = new Sim({ seed: 781, playerClass: 'warrior', autoEquip: false });
+    const meta = sim.meta(sim.playerId);
+    if (!meta) throw new Error('fixture player missing');
+    const qm = [...sim.entities.values()].find(
+      (e) => e.templateId === 'npc_church_order_quartermaster',
+    );
+    if (!qm) throw new Error('fixture vendor missing');
+    sim.player.pos.x = qm.pos.x;
+    sim.player.pos.z = qm.pos.z;
+    // Champion with another faction than the one selling.
+    meta.factions.rift_watch = STANDING_THRESHOLDS.champion;
+    meta.factionCurrencies.rift_watch = 500;
+    meta.factionCurrencies.church_order = 29;
+    const shown = () =>
+      buildVendorView(['cartographers_ink'], [], ITEMS, {
+        copper: 0,
+        honor: 0,
+        gatheringProficiency: { mining: 0, logging: 0, herbalism: 0 },
+        factions: meta.factions,
+        factionCurrencies: meta.factionCurrencies,
+        vendorFactionId: 'church_order',
+      }).goods[0];
+    expect(shown().price.factionMarks).toEqual({ factionId: 'church_order', amount: 30 });
+    expect(shown().affordable).toBe(false);
+    sim.drainEvents();
+    sim.buyItem(qm.id, 'cartographers_ink');
+    expect(sim.countItem('cartographers_ink')).toBe(0);
+    expect(sim.drainEvents().flatMap((e) => (e.type === 'error' ? [e.text] : []))[0]).toContain(
+      'You need 30 ',
+    );
+    meta.factionCurrencies.church_order = 30;
+    expect(shown().affordable).toBe(true);
+    sim.buyItem(qm.id, 'cartographers_ink');
+    expect(sim.countItem('cartographers_ink')).toBe(1);
+    expect(meta.factionCurrencies).toMatchObject({ church_order: 0, rift_watch: 500 });
   });
 
   it('a bought formula teaches its enchant once the buyer holds Enchanting 100', () => {
