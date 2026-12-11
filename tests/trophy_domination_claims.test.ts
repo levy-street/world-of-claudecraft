@@ -238,14 +238,15 @@ describe('the jewelcrafting exclusion, recomputed: the amended census', () => {
     // 65 and 55 with the Mirefen world-boss branch's three jewels, all selling above
     // 600 and none inside the band.
     // The eight restored Season 2 jewels have zero sell value: 73 total, 17 honor pieces.
-    // RE-MEASURED for the Riftforged Band rows: riftforged_band (ring, epic,
-    // 5,000; src/sim/content/rift/band_items.ts) is a new uncrafted ring (no
-    // recipe row outputs it; the jewelcrafting rows make its Band Frame and
-    // Bezel Clasp, not the ring). It sells above 600 and sits outside the band, so 73 to 74 and 55 to 56 while the
-    // honor count holds and the one-row amendment holds.
+    // RE-MEASURED for the Riftforged Band rows: riftforged_band (ring, epic;
+    // src/sim/content/rift/band_items.ts) is a new uncrafted ring (no recipe
+    // row outputs it; the jewelcrafting rows make its Band Frame and Bezel
+    // Clasp, not the ring). It is never vendor-sold (sell value 0), so 73 to 74
+    // and 17 to 18 at zero, while the above-600 count and the one-row
+    // amendment hold.
     expect(jewelry.length, 'uncrafted neck and ring pool').toBe(74);
-    expect(jewelry.filter((d) => d.sellValue === 0).length, 'honor pieces at 0').toBe(17);
-    expect(jewelry.filter((d) => d.sellValue > 600).length, 'pieces above 600').toBe(56);
+    expect(jewelry.filter((d) => d.sellValue === 0).length, 'honor pieces at 0').toBe(18);
+    expect(jewelry.filter((d) => d.sellValue > 600).length, 'pieces above 600').toBe(55);
     // Exactly one row sits here, and the amended record names it.
     expect(
       jewelry.filter((d) => inBand(d, 25, 460)).map((d) => d.id),

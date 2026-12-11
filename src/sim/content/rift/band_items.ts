@@ -95,7 +95,10 @@ export const RIFTFORGED_BAND_ITEMS: Record<string, ItemDef> = {
     slot: 'ring',
     quality: 'epic',
     requiredLevel: 20,
-    sellValue: 5000,
+    // Never vendor-sold (docs/design/riftforged-band.md): disenchant, salvage
+    // or destroy it instead, each of which returns its gems.
+    sellValue: 0,
+    noVendorSell: true,
     noMarketList: true,
   },
   // Dropped to a race winner who holds no band and no Core; spent at the

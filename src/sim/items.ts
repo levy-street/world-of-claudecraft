@@ -109,10 +109,8 @@ import { placeMobileStationFromItem } from './professions/mobile_station';
 import { useRecipePatternItem } from './professions/pattern_items';
 import { refreshModsForEquipmentChange } from './progression/talents';
 import { useForgebreakerEmber } from './quests/forgebreaker_ember';
-import { RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
 import { returnRiftforgedBandGems } from './rift/riftforged_disposal';
 import { learnRiftTransmutePattern } from './rift/riftforged_forge';
-import { isRiftforgedBandInstance } from './rift/riftforged_instance';
 import { openGourdlightPouch, openThatchgrinSack, useSeasonalItem } from './seasonal';
 import type { ItemUseResult, PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
@@ -1770,15 +1768,6 @@ function recordVendorBuyback(
   }
 }
 
-// Whether a copy's bind blocks a vendor sale. A Riftforged Band is bound to
-// its owner yet vendor-sellable by design (docs/design/riftforged-band.md:
-// its gems return on the sale, and the buyback row keeps the bind, so the
-// sale launders nothing); every other bound copy is the Maker's Bond trade
-// lock the sell clamp below exists for.
-function vendorSaleBound(itemId: string, instance: ItemInstancePayload | undefined): boolean {
-  return instance?.boundTo !== undefined && !isRiftforgedBandInstance(itemId, instance);
-}
-
 export function sellItem(
   ctx: SimContext,
   itemId: string,
@@ -1833,7 +1822,7 @@ export function sellItem(
   let lockedHeld = 0;
   for (const s of meta.inventory ?? []) {
     if (s.itemId !== itemId) continue;
-    if (vendorSaleBound(itemId, s.instance)) boundHeld += s.count;
+    if (s.instance?.boundTo !== undefined) boundHeld += s.count;
     else if (isItemLocked(s.instance)) lockedHeld += s.count;
   }
   const sellableCount = Math.min(sellCount, available - boundHeld - lockedHeld);
@@ -1872,7 +1861,7 @@ export function sellItem(
     // a slot that holds a different, bound item reported "bound" rather than
     // "don't have that item", which is a misleading refusal.
     const named = meta.inventory[slotIndex];
-    if (named?.itemId === itemId && vendorSaleBound(itemId, named.instance)) {
+    if (named?.itemId === itemId && named.instance?.boundTo !== undefined) {
       ctx.error(meta.entityId, 'That item is bound and cannot be sold.');
       return;
     }
@@ -1898,7 +1887,7 @@ export function sellItem(
       itemId,
       sellableCount,
       meta.entityId,
-      (instance) => vendorSaleBound(itemId, instance) || isItemLocked(instance),
+      (instance) => instance.boundTo !== undefined || isItemLocked(instance),
       // The copy-choice rule on the vendor arm too (the phase 18 whole-branch
       // review): the seller's own self-signed charm copies go last, so selling
       // one of two charms never silently retires the recharge discount.
@@ -1906,10 +1895,6 @@ export function sellItem(
     );
   }
   for (const unit of consumedUnits) {
-    // A Riftforged Band sale is final (docs/design/riftforged-band.md): its
-    // gems return to the seller just below, and a buyback row would turn a
-    // sell-and-buy-back into a free gem removal that skips the Forge.
-    if (itemId === RIFTFORGED_BAND_ITEM_ID) continue;
     recordVendorBuyback(
       ctx,
       meta,
@@ -1920,12 +1905,6 @@ export function sellItem(
       unit.materialSources,
     );
   }
-  returnRiftforgedBandGems(
-    ctx,
-    meta,
-    itemId,
-    consumedUnits.map((unit) => unit.instance),
-  );
   const payout = def.sellValue * sellableCount;
   meta.copper += payout;
   ctx.emit({ type: 'vendor', action: 'sell', itemId, pid: meta.entityId });
@@ -2101,9 +2080,7 @@ export function buyBackItem(
     (expectedInstance === undefined && expectedCraftedRecipeId === undefined
       ? meta.vendorBuyback.find((s) => s.itemId === itemId)
       : undefined);
-  // A band sale records no buyback row (sellItem), so a band row can only be
-  // hand-made: refuse it.
-  if (!def || !slot || slot.count <= 0 || itemId === RIFTFORGED_BAND_ITEM_ID) {
+  if (!def || !slot || slot.count <= 0) {
     ctx.error(meta.entityId, 'That item is not available for buyback.');
     return;
   }

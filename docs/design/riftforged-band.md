@@ -56,10 +56,9 @@ All gems trade. No class restriction on any gem.
   loot-quality bonus (+2 per tier). A tier number, colour-blind, not derived from stats.
 - Never Perfected. Bound to its owner; cannot be traded, mailed or listed.
 - Gems can be inserted or removed ONLY at the Rift Forge; no other path touches them.
-- Discard, vendor sale and salvage are allowed; every socketed gem returns to the owner's
-  bags first (mail if the bags are full). Salvaging a Riftforged Band pays nothing extra.
-- A vendor sale is final: it records no buyback row (a sell-and-buy-back would otherwise
-  remove every gem without the Forge). The Maker's Bond cannot unbind the band.
+- Never vendor-sold (`noVendorSell`). Destroy, disenchant and salvage are allowed; every
+  socketed gem returns to the owner's bags first (mail if the bags are full). Salvaging a
+  Riftforged Band pays nothing extra. The Maker's Bond cannot unbind the band.
 - One band per character. A player holding a band (bags, bank, worn) cannot forge another.
 
 ## Building the band

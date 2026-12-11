@@ -122,45 +122,18 @@ describe('band disposal returns socketed gems', () => {
     expect(mailedAmber || mailedCrimson).toBe(true);
   });
 
-  it('a vendor sale is allowed, returns the gems, and is final (no buyback row)', () => {
+  it('the band is never vendor-sold: the sale is refused and the gems stay socketed', () => {
     const { sim, pid, meta } = setup();
     standAtVendor(sim, pid);
     const copper = meta.copper;
     sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
-    expectGemsInBags(sim, pid);
-    expect(meta.copper).toBe(copper + ITEMS[RIFTFORGED_BAND_ITEM_ID].sellValue);
-    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(false);
-  });
-
-  it('refuses a hand-made band buyback row, so sell and buy back never strips gems', () => {
-    const { sim, pid, meta } = setup();
-    standAtVendor(sim, pid);
-    sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid, bandSlot(meta));
-    const empty = createRiftforgedBandInstance(pid);
-    meta.vendorBuyback.push({ itemId: RIFTFORGED_BAND_ITEM_ID, count: 1, instance: empty });
-    meta.copper += 100000;
-    sim.buyBackItem(RIFTFORGED_BAND_ITEM_ID, 0, empty, pid);
-    expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(0);
-  });
-
-  it('a vendor sale by id returns the gems too, while other bound copies stay unsellable', () => {
-    const { sim, pid, meta } = setup();
-    standAtVendor(sim, pid);
     sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid);
-    expectGemsInBags(sim, pid);
-    sim.addItemInstance(FILLER, { boundTo: pid }, pid);
-    sim.sellItem(FILLER, 1, pid);
-    expect(sim.ctx.countItem(FILLER, pid)).toBe(1);
-  });
-
-  it('a locked band is still refused at the vendor', () => {
-    const { sim, pid, meta } = setup();
-    standAtVendor(sim, pid);
-    const slot = meta.inventory[bandSlot(meta)];
-    if (slot.instance) slot.instance.locked = true;
-    sim.sellItem(RIFTFORGED_BAND_ITEM_ID, 1, pid);
+    expect(ITEMS[RIFTFORGED_BAND_ITEM_ID].noVendorSell).toBe(true);
     expect(sim.ctx.countItem(RIFTFORGED_BAND_ITEM_ID, pid)).toBe(1);
+    expect(meta.inventory[bandSlot(meta)].instance?.riftBand?.gems).toEqual(GEMS);
     expect(sim.ctx.countItem('rift_gem_amber_c', pid)).toBe(0);
+    expect(meta.copper).toBe(copper);
+    expect(meta.vendorBuyback.some((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID)).toBe(false);
   });
 
   it('salvage pays the ordinary epic yield and returns every gem', () => {
