@@ -14457,6 +14457,7 @@ export const ja_JP: EnTranslations = {
       "hoardStepBack": "財宝庫の入口から地上へ戻った。",
       "hoardNotYours": "この財宝は別のパーティーが掘り当てたものです。",
       "hoardEntrantsFull": "この秘宝の間には、すでに5人の冒険者が入っています。",
+      "riftOccupancyFull": "この裂け目に一度に入れる冒険者は5人までだ。",
       "portalOpens": "{zone}に{tier}ランクの裂け目が裂け開いた！",
       "portalSealed": "{zone}の{tier}ランクの裂け目が封印された。",
       "portalCollapses": "{zone}の{tier}ランクの裂け目が崩れ落ちた。",

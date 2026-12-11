@@ -14457,6 +14457,7 @@ export const it_IT: EnTranslations = {
       "hoardStepBack": "Risali dall'ingresso del tesoro.",
       "hoardNotYours": "Questo tesoro è stato scavato da un altro gruppo.",
       "hoardEntrantsFull": "Questo tesoro ha già ammesso cinque avventurieri.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Uno squarcio di rango {tier} si apre in {zone}!",
       "portalSealed": "Lo squarcio di rango {tier} in {zone} è stato sigillato.",
       "portalCollapses": "Lo squarcio di rango {tier} in {zone} collassa.",

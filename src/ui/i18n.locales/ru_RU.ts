@@ -2655,6 +2655,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'clues.hunt_evergarden_beacon_road.reply.2':
     'Значит, мельница отправила вас по прибрежной дороге. У маяка осталась последняя тайна: к северо-западу от него, у самой тропы, дёрн срезали и уложили обратно. Копайте там.',
   'sim.rift.hoardEntrantsFull': 'В это хранилище уже вошли пять искателей приключений.',
+  'sim.rift.riftOccupancyFull': 'В этом разломе одновременно могут находиться не более пяти искателей приключений.',
   'entities.letters.hoard_vault_reward.sender': 'Воронья почта',
   'entities.letters.hoard_vault_reward.subject': 'Ваша награда из хранилища',
   'entities.letters.hoard_vault_reward.body':

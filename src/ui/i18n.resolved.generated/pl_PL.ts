@@ -14457,6 +14457,7 @@ export const pl_PL: EnTranslations = {
       "hoardStepBack": "Wchodzisz z powrotem przez wejście do skarbnicy.",
       "hoardNotYours": "Ten skarbiec został odkopany przez inną grupę.",
       "hoardEntrantsFull": "Ten skarbiec już przyjął pięciu przygodowców.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Szczelina rangi {tier} rozdziera się w {zone}!",
       "portalSealed": "Szczelina rangi {tier} w {zone} została zapieczętowana.",
       "portalCollapses": "Szczelina rangi {tier} w {zone} zapada się.",

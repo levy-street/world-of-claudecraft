@@ -14457,6 +14457,7 @@ export const cs_CZ: EnTranslations = {
       "hoardStepBack": "Vylezeš zpět vchodem do pokladu.",
       "hoardNotYours": "Tento poklad vykopala jiná skupina.",
       "hoardEntrantsFull": "Tento poklad již přijal pět dobrodružů.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Trhlina stupně {tier} se protrhává v {zone}!",
       "portalSealed": "Trhlina stupně {tier} v {zone} byla zapečetěna.",
       "portalCollapses": "Trhlina stupně {tier} v {zone} se hroutí.",

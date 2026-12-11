@@ -14457,6 +14457,7 @@ export const id_ID: EnTranslations = {
       "hoardStepBack": "Anda naik kembali melalui pintu masuk harta karun.",
       "hoardNotYours": "Harta karun ini digali oleh pihak lain.",
       "hoardEntrantsFull": "Harta karun ini telah mengakui lima petualang.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Sebuah rift peringkat {tier} terkoyak terbuka di {zone}!",
       "portalSealed": "Rift peringkat {tier} di {zone} telah tersegel.",
       "portalCollapses": "Rift peringkat {tier} di {zone} runtuh.",

@@ -14457,6 +14457,7 @@ export const da_DK: EnTranslations = {
       "hoardStepBack": "Du klatrer tilbage ud gennem hoardets indgang.",
       "hoardNotYours": "Denne hoard blev gravet ud af et andet parti.",
       "hoardEntrantsFull": "Denne hoard har allerede optaget fem eventyrere.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "En {tier}-rangs rift river sig åben i {zone}!",
       "portalSealed": "{tier}-rangs riften i {zone} er blevet forseglet.",
       "portalCollapses": "{tier}-rangs riften i {zone} kollapser.",

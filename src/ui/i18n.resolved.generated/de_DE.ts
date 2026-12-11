@@ -14457,6 +14457,7 @@ export const de_DE: EnTranslations = {
       "hoardStepBack": "Du klimmst durch den Horteingang wieder hinauf.",
       "hoardNotYours": "Dieser Hort wurde von einer anderen Gruppe ausgehoben.",
       "hoardEntrantsFull": "Dieser Hort hat bereits fünf Abenteurer aufgenommen.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Ein Riss vom Rang {tier} reißt in {zone} auf!",
       "portalSealed": "Der Riss vom Rang {tier} in {zone} wurde versiegelt.",
       "portalCollapses": "Der Riss vom Rang {tier} in {zone} bricht zusammen.",

@@ -14457,6 +14457,7 @@ export const ru_RU: EnTranslations = {
       "hoardStepBack": "Вы выбираетесь наружу через вход в сокровищницу.",
       "hoardNotYours": "Этот клад откопала другая группа.",
       "hoardEntrantsFull": "В это хранилище уже вошли пять искателей приключений.",
+      "riftOccupancyFull": "В этом разломе одновременно могут находиться не более пяти искателей приключений.",
       "portalOpens": "В {zone} разверзся разлом ранга {tier}!",
       "portalSealed": "Разлом ранга {tier} в {zone} запечатан.",
       "portalCollapses": "Разлом ранга {tier} в {zone} обрушился.",

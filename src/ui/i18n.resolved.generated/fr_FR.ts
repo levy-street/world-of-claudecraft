@@ -14457,6 +14457,7 @@ export const fr_FR: EnTranslations = {
       "hoardStepBack": "Vous remontez par l'entrée du trésor.",
       "hoardNotYours": "Ce trésor a été déterré par un autre groupe.",
       "hoardEntrantsFull": "Ce trésor a déjà admis cinq aventuriers.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Une faille de rang {tier} se déchire dans {zone} !",
       "portalSealed": "La faille de rang {tier} dans {zone} a été scellée.",
       "portalCollapses": "La faille de rang {tier} dans {zone} s'effondre.",

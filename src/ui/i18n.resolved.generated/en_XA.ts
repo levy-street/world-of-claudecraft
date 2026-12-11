@@ -14457,6 +14457,7 @@ export const en_XA: EnTranslations = {
       "hoardStepBack": "[Ýóú çļíɱƀ ƀáçķ óúţ ţĥŕóúĝĥ ţĥé ĥóáŕð éñţŕáñçé.]",
       "hoardNotYours": "[Ţĥíš ĥóáŕð ŵáš ðúĝ úþ ƀý áñóţĥéŕ þáŕţý.]",
       "hoardEntrantsFull": "[Ţĥíš ĥóáŕð ĥáš áļŕéáðý áðɱíţţéð ƒíʋé áðʋéñţúŕéŕš.]",
+      "riftOccupancyFull": "[Ţĥíš ŕíƒţ çáñ ĥóļð óñļý ƒíʋé áðʋéñţúŕéŕš áţ á ţíɱé.]",
       "portalOpens": "[Á {tier}-ŕáñķ ŕíƒţ ţéáŕš óþéñ íñ {zone}!]",
       "portalSealed": "[Ţĥé {tier}-ŕáñķ ŕíƒţ íñ {zone} ĥáš ƀééñ šéáļéð.]",
       "portalCollapses": "[Ţĥé {tier}-ŕáñķ ŕíƒţ íñ {zone} çóļļáþšéš.]",
