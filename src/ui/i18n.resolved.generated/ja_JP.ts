@@ -3622,6 +3622,10 @@ export const ja_JP: EnTranslations = {
       "inkPickerUnread": "未読（{count}枚所持）",
       "inkPickerCost": "{rarity}へ描き直し：インク{inks}",
       "inkPickerCancel": "キャンセル",
+      "inkMapGone": "その宝の地図はもう持っていません。",
+      "inkNoMapRead": "先に、描き直したい宝の地図を読んでください。",
+      "inkMapMaxed": "この地図はこれ以上良くできません。",
+      "inkShort": "この地図を描き直すには{item}が{inks}個必要です。",
       "rarity": {
         "common": "コモン",
         "rare": "レア",

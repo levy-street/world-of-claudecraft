@@ -3622,6 +3622,10 @@ export const ko_KR: EnTranslations = {
       "inkPickerUnread": "읽지 않음 ({count}개 보유)",
       "inkPickerCost": "{rarity}로 다시 그리기: 잉크 {inks}",
       "inkPickerCancel": "취소",
+      "inkMapGone": "그 보물 지도를 더 이상 가지고 있지 않습니다.",
+      "inkNoMapRead": "다시 그리려는 보물 지도를 먼저 읽으세요.",
+      "inkMapMaxed": "이 지도는 더 이상 개선할 수 없습니다.",
+      "inkShort": "이 지도를 다시 그리려면 {item} {inks}개가 필요합니다.",
       "rarity": {
         "common": "일반",
         "rare": "희귀",

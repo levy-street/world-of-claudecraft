@@ -23610,6 +23610,11 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': 'Не прочитано ({count})',
   'hudChrome.treasureMap.inkPickerCost': 'Перерисовать до {rarity}: чернила {inks}',
   'hudChrome.treasureMap.inkPickerCancel': 'Отмена',
+  'hudChrome.treasureMap.inkMapGone': 'У вас больше нет этой карты сокровищ.',
+  'hudChrome.treasureMap.inkNoMapRead':
+    'Сначала прочитайте карту сокровищ, которую хотите перерисовать.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Эту карту больше нельзя улучшить.',
+  'hudChrome.treasureMap.inkShort': 'Чтобы перерисовать эту карту, нужно: {item} ({inks}).',
   'hudChrome.bags.reorderLocked':
     'Закрепленные предметы остаются в своих ячейках. Снимите закрепление, чтобы переместить.',
   'hudChrome.nameplate.bountyTag': 'Награда',

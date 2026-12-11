@@ -9,25 +9,100 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "es_ES": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "fr_FR": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "fr_CA": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "de_DE": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "nl_NL": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "pl_PL": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "id_ID": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "tr_TR": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "sv_SE": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "vi_VN": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ],
+  "da_DK": [
+    "hudChrome.treasureMap.inkMapGone",
+    "hudChrome.treasureMap.inkMapMaxed",
+    "hudChrome.treasureMap.inkNoMapRead",
+    "hudChrome.treasureMap.inkShort"
+  ]
 };

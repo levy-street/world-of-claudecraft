@@ -3622,6 +3622,10 @@ export const id_ID: EnTranslations = {
       "inkPickerUnread": "Belum dibaca ({count} dimiliki)",
       "inkPickerCost": "Gambar ulang menjadi {rarity}: {inks} tinta",
       "inkPickerCancel": "Batal",
+      "inkMapGone": "You no longer hold that treasure map.",
+      "inkNoMapRead": "Read the treasure map you want to redraw first.",
+      "inkMapMaxed": "This map cannot be improved any further.",
+      "inkShort": "Redrawing this map takes {inks} {item}.",
       "rarity": {
         "common": "Umum",
         "rare": "Langka",

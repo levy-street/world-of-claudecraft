@@ -30782,6 +30782,29 @@ const RULES: Rule[] = [
     re: /^You need a (.+ Sigil of the .+) to buy (.+)\.$/,
     build: (m) => tSim('error.sigilNeeded', { sigil: locItem(m[1]), name: locItem(m[2]) }),
   },
+  // Cartographer's Ink refusals (src/sim/treasure_vault.ts useCartographersInk).
+  {
+    re: /^You no longer hold that treasure map\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapGone'),
+  },
+  {
+    re: /^Read the treasure map you want to redraw first\.$/,
+    build: () => t('hudChrome.treasureMap.inkNoMapRead'),
+  },
+  {
+    re: /^This map cannot be improved any further\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapMaxed'),
+  },
+  {
+    re: /^Redrawing this map takes (\S+) (Cartographer's Ink)\.$/,
+    build: (m) => {
+      const inks = Number(m[1]);
+      return t('hudChrome.treasureMap.inkShort', {
+        inks: Number.isFinite(inks) ? formatNumber(inks, { maximumFractionDigits: 0 }) : m[1],
+        item: locItem(m[2]),
+      });
+    },
+  },
   {
     re: /^All instances have been reset\.$/,
     build: () => t('hudChrome.dungeonDifficulty.resetDone'),

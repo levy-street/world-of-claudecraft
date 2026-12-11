@@ -3622,6 +3622,10 @@ export const ru_RU: EnTranslations = {
       "inkPickerUnread": "Не прочитано ({count})",
       "inkPickerCost": "Перерисовать до {rarity}: чернила {inks}",
       "inkPickerCancel": "Отмена",
+      "inkMapGone": "У вас больше нет этой карты сокровищ.",
+      "inkNoMapRead": "Сначала прочитайте карту сокровищ, которую хотите перерисовать.",
+      "inkMapMaxed": "Эту карту больше нельзя улучшить.",
+      "inkShort": "Чтобы перерисовать эту карту, нужно: {item} ({inks}).",
       "rarity": {
         "common": "Обычная",
         "rare": "Редкая",

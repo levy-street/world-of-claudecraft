@@ -3622,6 +3622,10 @@ export const es: EnTranslations = {
       "inkPickerUnread": "Sin leer ({count} en tu poder)",
       "inkPickerCost": "Redibujar a {rarity}: {inks} de tinta",
       "inkPickerCancel": "Cancelar",
+      "inkMapGone": "You no longer hold that treasure map.",
+      "inkNoMapRead": "Read the treasure map you want to redraw first.",
+      "inkMapMaxed": "This map cannot be improved any further.",
+      "inkShort": "Redrawing this map takes {inks} {item}.",
       "rarity": {
         "common": "Común",
         "rare": "Raro",

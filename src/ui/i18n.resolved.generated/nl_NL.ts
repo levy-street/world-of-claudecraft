@@ -3622,6 +3622,10 @@ export const nl_NL: EnTranslations = {
       "inkPickerUnread": "Ongelezen ({count} in bezit)",
       "inkPickerCost": "Opnieuw tekenen als {rarity}: {inks} inkt",
       "inkPickerCancel": "Annuleren",
+      "inkMapGone": "You no longer hold that treasure map.",
+      "inkNoMapRead": "Read the treasure map you want to redraw first.",
+      "inkMapMaxed": "This map cannot be improved any further.",
+      "inkShort": "Redrawing this map takes {inks} {item}.",
       "rarity": {
         "common": "Algemeen",
         "rare": "Zeldzaam",
