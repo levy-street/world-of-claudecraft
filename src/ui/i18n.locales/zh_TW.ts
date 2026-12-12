@@ -9129,7 +9129,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': '裂隙鍛匠梅莉絲',
   'entities.npcs.riftwright_maelis.title': '裂隙熔爐大師',
   'entities.npcs.riftwright_maelis.greeting':
-    '裂隙之戒記得造就它的那道裂隙，{className}。把戒指和裂隙散落的精華帶來，我會教它記住更多。',
+    '裂隙留下的不只是廢墟，{className}。贏得封印裂隙的競速，你或許能帶回一枚裂隙核心。把它和珠寶匠製作的戒環框架一起交給我，我會為你鍛造一枚裂隙鍛造之戒。裂隙鑲座能提升它的等級，寶石托扣用來鑲嵌寶石，釋放符印則能把寶石取下。我鍛造時，把戒指放在背包裡。',
   'entities.mobs.riftspawn.name': '裂隙孽生',
   'entities.mobs.breach_wretch.name': '裂口惡徒',
   'entities.mobs.void_stalker.name': '虛空潛獵者',

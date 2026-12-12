@@ -332,7 +332,7 @@ export const FARSHORE_NPCS: Record<string, NpcDef> = {
     questIds: [],
     riftForge: true,
     greeting:
-      'A Riftbound band remembers the break that made it, $C. Bring me the band, and the essence the breaks shed, and I will teach it to remember more.',
+      'The breaks leave more than ruin behind, $C. Win the race to seal a rift and you may carry out a Rift Core. Bring it to me with a Band Frame from a jewelcrafter and I will forge you a Riftforged Band. Rift Settings raise its rank, a Bezel Clasp sets a gem and a Releasing Sigil frees one. Keep the band in your bags while I work.',
   },
 };
 

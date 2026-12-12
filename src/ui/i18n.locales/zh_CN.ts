@@ -9127,7 +9127,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': '裂隙锻匠梅莉丝',
   'entities.npcs.riftwright_maelis.title': '裂隙熔炉大师',
   'entities.npcs.riftwright_maelis.greeting':
-    '裂隙之戒记得造就它的那道裂隙，{className}。把戒指和裂隙散落的精华带来，我会教它记住更多。',
+    '裂隙留下的不只是废墟，{className}。赢得封印裂隙的竞速，你或许能带回一枚裂隙核心。把它和珠宝匠制作的戒环框架一起交给我，我会为你锻造一枚裂隙锻造之戒。裂隙镶座能提升它的等级，宝石托扣用来镶嵌宝石，释放符印则能把宝石取下。我锻造时，把戒指放在背包里。',
   'entities.mobs.riftspawn.name': '裂生怪',
   'entities.mobs.breach_wretch.name': '裂口恶徒',
   'entities.mobs.void_stalker.name': '虚空潜行者',

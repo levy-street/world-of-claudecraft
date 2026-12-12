@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-42722-5ac5a288-c5a98e78-157d-421e9565-e4972e75",
+    "id": "live-427da-5cc83aec-1ff5b61c-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "42722-5ac5a288-c5a98e78",
+    "overworldBase": "427da-5cc83aec-1ff5b61c",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -5126,7 +5126,7 @@
         "facing": 3.141592653589793,
         "color": 8011658,
         "questIds": [],
-        "greeting": "A Riftbound band remembers the break that made it, $C. Bring me the band, and the essence the breaks shed, and I will teach it to remember more."
+        "greeting": "The breaks leave more than ruin behind, $C. Win the race to seal a rift and you may carry out a Rift Core. Bring it to me with a Band Frame from a jewelcrafter and I will forge you a Riftforged Band. Rift Settings raise its rank, a Bezel Clasp sets a gem and a Releasing Sigil frees one. Keep the band in your bags while I work."
       },
       "wayfarer_bryn": {
         "id": "wayfarer_bryn",

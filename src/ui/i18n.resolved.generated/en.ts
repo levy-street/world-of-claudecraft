@@ -27660,7 +27660,7 @@ export const en: EnTranslations = {
       "riftwright_maelis": {
         "name": "Riftwright Maelis",
         "title": "Rift Forgemaster",
-        "greeting": "A Riftbound band remembers the break that made it, {className}. Bring me the band, and the essence the breaks shed, and I will teach it to remember more."
+        "greeting": "The breaks leave more than ruin behind, {className}. Win the race to seal a rift and you may carry out a Rift Core. Bring it to me with a Band Frame from a jewelcrafter and I will forge you a Riftforged Band. Rift Settings raise its rank, a Bezel Clasp sets a gem and a Releasing Sigil frees one. Keep the band in your bags while I work."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Quartermaster Vaelen",

@@ -7806,7 +7806,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': 'リフトライトのマエリス',
   'entities.npcs.riftwright_maelis.title': 'リフト鍛冶の親方',
   'entities.npcs.riftwright_maelis.greeting':
-    'リフトバウンドリングは、自分を生んだ裂け目を覚えている、{className}。リングと、裂け目が落とすエッセンスを持ってくれば、もっと多くを覚えさせてやろう。',
+    '裂け目が残すのは廃墟だけではない、{className}。リフトを封じる競争に勝てば、リフトの核を持ち帰れるかもしれない。それを宝石細工師の作る指輪の枠と一緒に持ってくれば、リフト鍛造の指輪を鍛えてやろう。リフトの石座でランクを上げ、覆輪の留め金で宝石をはめ、解放の印章で宝石を外す。作業の間、指輪はカバンに入れておくこと。',
   'entities.mobs.riftspawn.name': '裂け目の落とし子',
   'entities.mobs.breach_wretch.name': '破れの成れの果て',
   'entities.mobs.void_stalker.name': '虚無の忍び寄り',

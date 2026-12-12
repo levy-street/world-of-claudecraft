@@ -7762,7 +7762,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': '균열장인 마엘리스',
   'entities.npcs.riftwright_maelis.title': '균열 화로장',
   'entities.npcs.riftwright_maelis.greeting':
-    '균열결속 반지는 자신을 만든 균열을 기억한다네, {className}. 반지와 균열이 흘린 정수를 가져오게. 더 많은 것을 기억하도록 가르쳐 주지.',
+    '균열이 남기는 것은 폐허만이 아니라네, {className}. 균열을 봉인하는 경주에서 이기면 균열의 핵을 얻어 나올 수도 있지. 그것을 보석세공사가 만든 반지 틀과 함께 가져오면 균열 단조 반지를 벼려 주겠네. 균열 받침으로 등급을 올리고, 베젤 걸쇠로 보석을 박고, 해방의 인장으로 보석을 빼낸다네. 내가 작업하는 동안 반지는 가방에 넣어 두게.',
   'entities.mobs.riftspawn.name': '균열의 산물',
   'entities.mobs.breach_wretch.name': '균열의 비루한 것',
   'entities.mobs.void_stalker.name': '공허 추적자',
