@@ -140,6 +140,11 @@ export interface CharacterState extends ReferralRewardState {
     clueCasketsOpened?: number;
     // Treasure maps (src/sim/treasure_vault.ts), written only when set.
     treasureMap?: { rarity: string; siteId: string; seed: number };
+    // The map switch timer and the marks of maps set aside (src/sim/treasure_map_focus.ts).
+    treasureMapFocus?: {
+      switchReadyAtMs?: number;
+      setAside?: Partial<Record<string, { siteId: string; seed: number }>>;
+    };
     vaultAttempt?: {
       id: string;
       rarity: string;

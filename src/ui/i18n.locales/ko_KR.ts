@@ -21455,6 +21455,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': '읽지 않음 ({count}개 보유)',
   'hudChrome.treasureMap.inkPickerCost': '{rarity}로 다시 그리기: 잉크 {inks}',
   'hudChrome.treasureMap.inkPickerCancel': '취소',
+  'hudChrome.treasureMap.inkMapGone': '그 보물 지도를 더 이상 가지고 있지 않습니다.',
+  'hudChrome.treasureMap.inkNoMapRead': '다시 그리려는 보물 지도를 먼저 읽으세요.',
+  'hudChrome.treasureMap.inkMapMaxed': '이 지도는 더 이상 개선할 수 없습니다.',
+  'hudChrome.treasureMap.inkShort': '이 지도를 다시 그리려면 {item} {inks}개가 필요합니다.',
   'hudChrome.bags.reorderLocked': '잠긴 아이템은 가방 칸에 남습니다. 이동하려면 잠금을 해제하세요.',
   'hudChrome.nameplate.bountyTag': '현상금',
   'hudChrome.keybindLayout.title': '키보드 배열',
@@ -25709,4 +25713,16 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '밭에 밤이 내린다! 누가 내 밭을 걷느냐?',
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
+  'hudChrome.treasureMap.followed': '이 지도를 추적 중입니다. X는 {zone}에 있습니다.',
+  'hudChrome.treasureMap.setAside': '이 지도는 잠시 접어 두었습니다. X는 여전히 {zone}에 있습니다.',
+  'hudChrome.treasureMap.switchWait': '{time} 후에 다른 보물 지도로 바꿀 수 있습니다.',
+  'hudChrome.treasureMap.restWait': '다음 보물찾기를 떠나려면 {time} 동안 휴식해야 합니다.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. 다른 지도를 추적하려면 그곳을 정리하거나 닫힐 때까지 {time} 기다려야 합니다.',
+  'hudChrome.treasureMap.openHoardWait':
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 이내에 닫힙니다.',
+  'questUi.logs.treasureMapSwitched':
+    '다른 지도를 접어 두고 {map}을(를) 추적합니다. X 표시는 {zone} 어딘가에 있습니다. {time} 후에 다시 지도를 바꿀 수 있습니다.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    '접어 둔 지도({count}개 보유). 다시 그린 지도는 이 X를 유지하지 않습니다.',
 };

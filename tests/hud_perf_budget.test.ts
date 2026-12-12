@@ -1132,6 +1132,30 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
       },
     ],
   },
+  // The open parchment's wait line ("You can switch ... in 7 minutes") counts down, and
+  // online the snapshot carrying a just-read map lands after the event that opened it.
+  {
+    file: 'hud/treasure/treasure_map_window.ts',
+    reflowAllow: {},
+    driverAllow: { setInterval: 1 },
+    drivers: [
+      {
+        driver: 'setInterval',
+        everyMs: 1000,
+        why: 'the open parchment re-reads its map and wait once per second. Armed on open, cleared on close and by its own first tick after anything else hides the panel.',
+        stopsAt: {
+          render:
+            'the shared paint, which returns before any write unless the rarity, the dig site, the ink held or the whole-minute wait changed.',
+          close: 'runs once: it clears this interval.',
+        },
+        // The open guard's one read of style.display.
+        writeAllow: { '.style': 1 },
+        queryAllow: {},
+        idlAllow: {},
+        reflowAllow: {},
+      },
+    ],
+  },
   // The Ley-alignment clock updates its whole-second text only while an attempt is open.
   // Element refs are captured when the board is built, and the urgent class changes once.
   {
@@ -2036,6 +2060,7 @@ describe('hud_perf_budget ARM 1: every src/ui painter holds its bucket contract 
     // over zero callbacks and reads as a pass.
     expect(sweep.scanned).toEqual([
       'gather_node_tooltip_controller.ts#0',
+      'hud/treasure/treasure_map_window.ts#0',
       'world_quest_ley_window.ts#0',
       'daily_rewards_window.ts#0',
       'daily_rewards_window.ts#1',
@@ -2067,6 +2092,10 @@ describe('hud_perf_budget ARM 1: every src/ui painter holds its bucket contract 
       // in the entry's why/stopsAt above): the tick body itself is the
       // shown guard plus one pure model rebuild.
       'gather_node_tooltip_controller.ts: paintAt',
+      // The parchment's shared paint (skipped whole when nothing shown changed) and its
+      // close, which ends the interval.
+      'hud/treasure/treasure_map_window.ts: render',
+      'hud/treasure/treasure_map_window.ts: close',
       'daily_rewards_window.ts: renderCurrent',
       // The journal's countdown tick cuts at the SAME full paint an open takes,
       // and only reaches it when the model's value signature actually moved

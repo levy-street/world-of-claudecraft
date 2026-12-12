@@ -1541,6 +1541,11 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     // refusals sit under the drift guard from day one.
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/clue_scrolls.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/clue_casket.ts'), 'utf8'),
+    // Treasure maps: the Cartographer's Ink refusals (treasure_vault.ts) and the
+    // switch, rest and open-hoard refusals (treasure_map_focus.ts). The ink lines
+    // shipped English to every locale because the file was missing here.
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/treasure_vault.ts'), 'utf8'),
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/treasure_map_focus.ts'), 'utf8'),
     // The trash engine's G3 use (a Soul Brazier toppled with the interact
     // press): its refusals ("Too far away.", "Line of sight.", "You are
     // busy.", the dead line) are RETURNED by kitUseRefusal and emitted
@@ -1646,6 +1651,9 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     // portal announcements' rules match exactly that class, so a NAME probe
     // would fail them for the wrong reason.
     if (/\btier\b/.test(expr)) return 'S';
+    // A treasure map refusal names its wait as a whole phrase (treasure_map_focus.ts
+    // waitPhrase: "7 minutes", "6 hours"), and the rules match exactly that shape.
+    if (/^(?:wait|waitPhrase\(.*\))$/.test(expr)) return '5 minutes';
     if (
       // The three ready-check tallies are counts whose names say so in words
       // rather than in any of the stems below, so they read as a NAME and the

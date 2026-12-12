@@ -23610,6 +23610,11 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': 'Не прочитано ({count})',
   'hudChrome.treasureMap.inkPickerCost': 'Перерисовать до {rarity}: чернила {inks}',
   'hudChrome.treasureMap.inkPickerCancel': 'Отмена',
+  'hudChrome.treasureMap.inkMapGone': 'У вас больше нет этой карты сокровищ.',
+  'hudChrome.treasureMap.inkNoMapRead':
+    'Сначала прочитайте карту сокровищ, которую хотите перерисовать.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Эту карту больше нельзя улучшить.',
+  'hudChrome.treasureMap.inkShort': 'Чтобы перерисовать эту карту, нужно: {item} ({inks}).',
   'hudChrome.bags.reorderLocked':
     'Закрепленные предметы остаются в своих ячейках. Снимите закрепление, чтобы переместить.',
   'hudChrome.nameplate.bountyTag': 'Награда',
@@ -26163,5 +26168,13 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': 'НОЧЬ опускается на поле! Кто бродит по МОЕМУ полю?',
   'seasonal.thatchgrin.sleepYell': 'Солнце встало. Обратно на шест, снова сторожить.',
   'seasonal.pumpkins.progress': "{label}: {current}/{total}",
-
+  'hudChrome.treasureMap.followed': 'Вы следуете этой карте. Крестик находится в зоне «{zone}».',
+  'hudChrome.treasureMap.setAside': 'Вы отложили эту карту. Крестик по-прежнему в зоне «{zone}».',
+  'hudChrome.treasureMap.switchWait': 'Сменить карту сокровищ можно будет через: {time}.',
+  'hudChrome.treasureMap.restWait': 'Перед следующей охотой за сокровищами нужно отдохнуть. Осталось: {time}.',
+  'hudChrome.treasureMap.hoardOpenRefusal': 'Ваш прошлый зарытый клад ещё открыт. Чтобы следовать другой карте, зачистите его или дождитесь закрытия. Осталось: {time}.',
+  'hudChrome.treasureMap.openHoardWait': 'Ваш прошлый зарытый клад ещё открыт. До закрытия не более: {time}.',
+  'questUi.logs.treasureMapSwitched': 'Вы откладываете другую карту и следуете предмету «{map}». Крестик где-то в зоне «{zone}». Снова сменить карту можно будет через: {time}.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Отложена ({count}). Перерисованная карта не сохранит этот крестик.',
 };

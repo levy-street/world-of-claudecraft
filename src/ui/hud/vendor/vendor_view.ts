@@ -191,13 +191,17 @@ export function buildVendorView(
     if (item.teachesRiding && ridingTier === 2) continue;
     const quantity = vendorStackSize(item);
     const gate = resolveVendorRowGate(itemId, balances.gatheringProficiency);
-    const factionGate = resolveFactionVendorRowGate(itemId, balances.factions);
+    const factionGate = resolveFactionVendorRowGate(
+      itemId,
+      balances.factions,
+      balances.vendorFactionId,
+    );
     const rowFactionId = factionGate.requirement?.factionId ?? balances.vendorFactionId;
     const factionMarks =
-      rowFactionId && factionGate.requirement?.currencyCost
+      rowFactionId && factionGate.currencyCost
         ? {
             factionId: rowFactionId,
-            amount: factionGate.requirement.currencyCost,
+            amount: factionGate.currencyCost,
           }
         : undefined;
     const token = vendorTokenPrice(item);

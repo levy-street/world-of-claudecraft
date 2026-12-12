@@ -29610,6 +29610,10 @@ function tRaidExtra(key: RaidExtraKey, params?: InterpolationValues): string {
   return interpolate(table[key] ?? RAID_EXTRA.en[key], params);
 }
 
+/** A whole "7 minutes" / "2 hours" wait from the treasure map refusals. */
+const simWaitText = (count: string, unit: string): string =>
+  durationText(Number(count) * (unit === 'hour' ? 3600 : 60));
+
 // factionCurrencyName's English (src/sim/factions.ts) -> the currency labels the
 // Currencies tab already renders, for the faction quartermaster refusal.
 const FACTION_CURRENCY_LABEL_KEYS: Record<string, TranslationKey> = {
@@ -30776,11 +30780,47 @@ const RULES: Rule[] = [
       });
     },
   },
+  // The treasure map refusals (src/sim/treasure_map_focus.ts).
+  {
+    re: /^You can switch to another treasure map in (\d+) (minute|hour)s?\.$/,
+    build: (m) => t('hudChrome.treasureMap.switchWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^You need to rest for (\d+) (minute|hour)s? before going on another treasure hunt\.$/,
+    build: (m) => t('hudChrome.treasureMap.restWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^Your last buried hoard is still open\. Clear it, or wait (\d+) (minute|hour)s? for it to close, before following another map\.$/,
+    build: (m) => t('hudChrome.treasureMap.hoardOpenRefusal', { time: simWaitText(m[1], m[2]) }),
+  },
   {
     // Anchored on the sigil naming vocabulary so a future unrelated
     // "You need a X to buy Y." emit cannot be shadowed by this rule.
     re: /^You need a (.+ Sigil of the .+) to buy (.+)\.$/,
     build: (m) => tSim('error.sigilNeeded', { sigil: locItem(m[1]), name: locItem(m[2]) }),
+  },
+  // Cartographer's Ink refusals (src/sim/treasure_vault.ts useCartographersInk).
+  {
+    re: /^You no longer hold that treasure map\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapGone'),
+  },
+  {
+    re: /^Read the treasure map you want to redraw first\.$/,
+    build: () => t('hudChrome.treasureMap.inkNoMapRead'),
+  },
+  {
+    re: /^This map cannot be improved any further\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapMaxed'),
+  },
+  {
+    re: /^Redrawing this map takes (\S+) (Cartographer's Ink)\.$/,
+    build: (m) => {
+      const inks = Number(m[1]);
+      return t('hudChrome.treasureMap.inkShort', {
+        inks: Number.isFinite(inks) ? formatNumber(inks, { maximumFractionDigits: 0 }) : m[1],
+        item: locItem(m[2]),
+      });
+    },
   },
   {
     re: /^All instances have been reset\.$/,

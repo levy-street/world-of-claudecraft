@@ -4150,12 +4150,28 @@ export const hudChromeStrings = {
     upgradeNote:
       "Redrawing it as a {rarity} map takes {inks} Cartographer's Ink (you hold {held}). The faction quartermasters sell it.",
     upgradeMaxed: 'No cartographer could better this map.',
+    // Which map is followed and how long until another may be (tooltip, parchment,
+    // and the sim's refusals through sim_i18n.ts). {time} is "7 minutes" or alike.
+    followed: 'You are following this map. Its X lies in {zone}.',
+    setAside: 'You set this map aside. Its X still lies in {zone}.',
+    switchWait: 'You can switch to another treasure map in {time}.',
+    restWait: 'You need to rest for {time} before going on another treasure hunt.',
+    hoardOpenRefusal:
+      'Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.',
+    openHoardWait: 'Your last buried hoard is still open. It closes within {time}.',
     inkPickerTitle: "Use Cartographer's Ink on which map?",
     inkPickerHeld: "You hold {held} Cartographer's Ink.",
     inkPickerRead: 'Being followed: its X lies in {zone}. The X stays put.',
     inkPickerUnread: 'Unread ({count} held)',
+    inkPickerSetAside: 'Set aside ({count} held). The redrawn map does not keep this X.',
     inkPickerCost: 'Redraw to {rarity}: {inks} ink',
     inkPickerCancel: 'Cancel',
+    // useCartographersInk's refusals (src/sim/treasure_vault.ts, through
+    // sim_i18n.ts). {item} is the ink's own localized item name.
+    inkMapGone: 'You no longer hold that treasure map.',
+    inkNoMapRead: 'Read the treasure map you want to redraw first.',
+    inkMapMaxed: 'This map cannot be improved any further.',
+    inkShort: 'Redrawing this map takes {inks} {item}.',
     rarity: {
       common: 'Common',
       rare: 'Rare',

@@ -11,10 +11,12 @@ import {
 import { WEEKLY_QUESTS_BY_ID } from '../sim/content/weekly_quests';
 import { ITEMS, WORLD_QUESTS_BY_ID } from '../sim/data';
 import { HOARD_GOBLIN_TEMPLATE_ID } from '../sim/rift/hoard_goblin';
+import { TREASURE_MAP_SWITCH_COOLDOWN_MS } from '../sim/treasure_map_focus';
 import type { SimEvent } from '../sim/types';
 import { questTitle } from './entity_display_core';
 import { itemDisplayName, zoneDisplayName } from './entity_i18n';
 import { worldQuestBannerModel } from './hud/quest/world_quest_banner_view';
+import { treasureWaitText } from './hud/treasure/treasure_map_status_view';
 import { cannonResultText } from './hud/vehicle/cannon_tactics_view';
 import { formatList, formatMoney, formatNumber, type TranslationKey, t } from './i18n';
 import { ownEntry } from './known_item';
@@ -241,10 +243,14 @@ export function questEventPresentation(event: SimEvent): QuestEventPresentation 
       // A re-read only re-opens the window; the line is for the first read.
       return event.fresh
         ? {
-            logText: t('questUi.logs.treasureMapRead', {
-              map: treasureMapName(event.rarity),
-              zone: zoneDisplayName(TREASURE_SITES_BY_ID[event.siteId]?.zoneId ?? ''),
-            }),
+            logText: t(
+              event.switched ? 'questUi.logs.treasureMapSwitched' : 'questUi.logs.treasureMapRead',
+              {
+                map: treasureMapName(event.rarity),
+                zone: zoneDisplayName(TREASURE_SITES_BY_ID[event.siteId]?.zoneId ?? ''),
+                time: treasureWaitText(TREASURE_MAP_SWITCH_COOLDOWN_MS),
+              },
+            ),
             sound: 'quest_accept',
           }
         : null;

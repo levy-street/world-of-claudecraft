@@ -1453,7 +1453,14 @@ export function buyItem(
   }
   // Faction standing gate (FACTION_VENDOR_GATES): the row is sold only once
   // the buyer's standing with the faction meets or exceeds the required threshold.
-  const factionGate = resolveFactionVendorRowGate(itemId, meta.factions);
+  // The seller is the quartermaster whose marks pay, so an allied row's standing
+  // discount reads that faction's standing. The vendor window passes the same
+  // vendorFactionForNpc seller, so a non-quartermaster seller is full price in both.
+  const factionGate = resolveFactionVendorRowGate(
+    itemId,
+    meta.factions,
+    vendorFactionForNpc(npc.templateId),
+  );
   if (factionGate.locked && factionGate.requirement) {
     const title = STANDING_TIER_LABELS[factionGate.requirement.standingTier];
     const factionName = factionGate.requirement.factionId
@@ -1482,7 +1489,7 @@ export function buyItem(
     def?.priceHonor !== undefined && Number.isFinite(def.priceHonor) && def.priceHonor > 0
       ? Math.floor(def.priceHonor)
       : 0;
-  const factionCurrencyCost = factionGate.requirement?.currencyCost ?? 0;
+  const factionCurrencyCost = factionGate.currencyCost ?? 0;
   const hasCopperPrice = copperUnitPrice > 0;
   const hasHonorPrice = honorPrice > 0;
   const hasFactionPrice = factionCurrencyCost > 0;

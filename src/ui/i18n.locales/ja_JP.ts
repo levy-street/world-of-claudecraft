@@ -21490,6 +21490,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': '未読（{count}枚所持）',
   'hudChrome.treasureMap.inkPickerCost': '{rarity}へ描き直し：インク{inks}',
   'hudChrome.treasureMap.inkPickerCancel': 'キャンセル',
+  'hudChrome.treasureMap.inkMapGone': 'その宝の地図はもう持っていません。',
+  'hudChrome.treasureMap.inkNoMapRead': '先に、描き直したい宝の地図を読んでください。',
+  'hudChrome.treasureMap.inkMapMaxed': 'この地図はこれ以上良くできません。',
+  'hudChrome.treasureMap.inkShort': 'この地図を描き直すには{item}が{inks}個必要です。',
   'hudChrome.bags.reorderLocked':
     'ロックされたアイテムはバッグ枠に残ります。移動するにはロックを解除してください。',
   'hudChrome.nameplate.bountyTag': '賞金首',
@@ -25708,4 +25712,16 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '夜が畑に降りたぞ！ わしの畑を歩くのは誰だ？',
   'seasonal.thatchgrin.sleepYell': '日が昇った。柱に戻って、また見張りだ。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
+  'hudChrome.treasureMap.followed': 'この地図を追跡中です。Xは{zone}にあります。',
+  'hudChrome.treasureMap.setAside': 'この地図は脇に置いてあります。Xは今も{zone}にあります。',
+  'hudChrome.treasureMap.switchWait': 'あと{time}で別の宝の地図に切り替えられます。',
+  'hudChrome.treasureMap.restWait': '次の宝探しに出るには、あと{time}の休息が必要です。',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    '前回の埋もれた財宝がまだ開いています。別の地図を追うには、制覇するか、閉じるまで{time}待ってください。',
+  'hudChrome.treasureMap.openHoardWait':
+    '前回の埋もれた財宝がまだ開いています。{time}以内に閉じます。',
+  'questUi.logs.treasureMapSwitched':
+    '別の地図を脇に置き、{map}の追跡を始めた。X印は{zone}のどこかにある。{time}後にまた地図を切り替えられる。',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    '脇に置いた地図（{count}枚所持）。描き直した地図はこのXを引き継ぎません。',
 };
