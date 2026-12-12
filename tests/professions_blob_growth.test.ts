@@ -62,6 +62,8 @@ import {
   RELIQUARY_MARK_IDS,
   RELIQUARY_PAGES,
 } from '../src/sim/content/reliquary';
+import { RIFTFORGED_BAND_ITEMS, RIFTFORGED_GEM_ITEMS } from '../src/sim/content/rift/band_items';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import { defaultBuild, MAX_LOADOUTS, SAVED_LOADOUT_BAR_SLOTS } from '../src/sim/content/talents';
 import { ALL_RECIPES, DELVES, DUNGEONS, ITEMS, QUESTS } from '../src/sim/data';
 import { VISITED_MARK_NAMESPACES } from '../src/sim/deeds';
@@ -2057,8 +2059,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
     expect(bytes).toBe(269764 + 1469);
-    // Keep the warning threshold unchanged: saves above it remain whole.
-    expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
+    // The Riftforged Band rework re-minted the warning to 288 KiB, which this
+    // envelope now sits under (saves above it would still remain whole).
+    expect(bytes).toBeLessThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
       `[referral-conservative-blob-envelope] ${JSON.stringify({ bytes, baselineBytes, receiptBytes: bytes - baselineBytes, warningBytes: CHARACTER_BLOB_WARN_BYTES })}\n`,
     );
@@ -2420,14 +2423,38 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     process.stdout.write(
       `[referral-blob-growth] ${JSON.stringify({ bytes, stampCardBytes, bankRewardBytes, stampDiscoveryBytes, stampBuddyBytes })}\n`,
     );
+    // The Riftforged Band rework adds its 63 item discovery ids and six recipe
+    // ids and no other saved field: +1,469 bytes. Strip exactly those first so
+    // the historical ledger below replays unchanged.
+    const bandItemIds = new Set([
+      ...Object.keys(RIFTFORGED_BAND_ITEMS),
+      ...Object.keys(RIFTFORGED_GEM_ITEMS),
+    ]);
+    const bandRecipeIds = new Set(RIFTFORGED_BAND_RECIPES.map((recipe) => recipe.id));
+    const withoutBand: CharacterState = {
+      ...beforeStampCards,
+      knownRecipes: (beforeStampCards.knownRecipes ?? []).filter((id) => !bandRecipeIds.has(id)),
+      deedStats: {
+        ...beforeStampCards.deedStats,
+        itemsDiscovered: (beforeStampCards.deedStats?.itemsDiscovered ?? []).filter(
+          (id) => !bandItemIds.has(id),
+        ),
+      },
+    };
+    expect(bandItemIds.size).toBe(63);
+    expect(bandRecipeIds.size).toBe(6);
+    const bandBytes =
+      Buffer.byteLength(JSON.stringify(beforeStampCards), 'utf8') -
+      Buffer.byteLength(JSON.stringify(withoutBand), 'utf8');
+    expect(bandBytes).toBe(1469);
     // Referral armour adds seven discovery ids and no saved entitlement fields.
     // Strip only these entries before replaying the historical growth ledger.
     const referralIds = new Set(Object.keys(REFERRAL_ITEMS));
     const withoutReferral: CharacterState = {
-      ...beforeStampCards,
+      ...withoutBand,
       deedStats: {
-        ...beforeStampCards.deedStats,
-        itemsDiscovered: (beforeStampCards.deedStats?.itemsDiscovered ?? []).filter(
+        ...withoutBand.deedStats,
+        itemsDiscovered: (withoutBand.deedStats?.itemsDiscovered ?? []).filter(
           (id) => !referralIds.has(id),
         ),
       },
@@ -2448,10 +2475,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
     expect(beforeReferralBytes).toBe(250915);
-    expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
-    expect(
-      fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
-    ).toBe(122);
+    expect(bytes - gourdlightEveBytes - stampCardBytes - bandBytes - beforeReferralBytes).toBe(122);
+    expect(fieldBytes(withoutBand, 'deedStats') - fieldBytes(withoutReferral, 'deedStats')).toBe(
+      122,
+    );
     // Membership adds nine discoverable item ids (the eight pieces, then the
     // Staff of Changing's 19 bytes, PR 4281) and no character entitlement
     // fields; the byte history below predates the staff. Isolate the measured content-only growth from the settled save:
@@ -3302,8 +3329,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the Riftforged Band rework: 252,506 bytes, exactly +1,469
+    // (the six recipe ids and 63 discovery ids isolated above as bandBytes).
+    // Floor at measurement minus 380, edge at measurement plus one:
+    // 252126..252507.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(252126);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(252507);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

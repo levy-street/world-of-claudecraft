@@ -170,6 +170,11 @@ storage-rich whole-character fixture to 233,360 bytes, so the warning threshold
 moved one more 32 KiB step to **262,144 bytes (256 KiB)**, level with the
 guild-bank scale. The history below is kept as recorded.
 
+Update 2026-12-13: the Riftforged Band rework (63 items, 6 recipes) moved the
+storage-rich whole-character fixture to 262,949 bytes and the gear-heavy
+envelope to 271,233, so the warning threshold moved one more 32 KiB step to
+**294,912 bytes (288 KiB)**. Still a warning only.
+
 The database review approved the **229,376-byte (224 KiB)** warning threshold,
 the next 32 KiB step above this measurement. It leaves 20,115 bytes of headroom
 and remains one 32 KiB step below the 256 KiB guild-bank scale. The previous
