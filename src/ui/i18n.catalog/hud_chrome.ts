@@ -7702,6 +7702,21 @@ export const hudChromeStrings = {
       'Purchase {count} additional guild bank slots for {price} from the guild treasury?',
     guildBuyNote: 'Paid from the guild treasury',
     guildTreasuryShort: 'Treasury short',
+    // The guild bank's bag-socket row (src/sim/guild_bank_sockets.ts): four
+    // sockets unlocked in order from the guild TREASURY, each holding one bag
+    // whose slots join the guild bank. Prices are interpolated from the WIRE
+    // (nextSocketPrice), never a client constant. The locked, unlock-hint,
+    // unsocket-hint and empty-aria lines REUSE the personal socket keys above.
+    // (Wordy values, M16: the five non-Latin fills land in this same change.)
+    guildSocketRowAria: 'Guild bank bag sockets',
+    // "in the guild bank", never "here": the bags-side click fills the FIRST
+    // empty unlocked socket (tooltip-writing.md: write from the live mechanic).
+    guildSocketEmptyHint: 'Click a bag in your bags to store it in the guild bank',
+    guildSocketUnlockAria: 'Unlock a guild bank bag socket for {price}',
+    guildSocketUnlockConfirm: 'Unlock a guild bank bag socket for {price} from the guild treasury?',
+    // The bags-side hover while the Guild tab is open and an unlocked guild
+    // socket is empty (the socket arm of the guild-deposit click ladder).
+    guildSocketHint: 'Click to socket this bag into the guild bank',
     // The UNOPENED pane (ladder rung 0): a new guild's bank has no item slots
     // until an officer opens it, paid from the CLICKING OFFICER'S OWN PURSE
     // (never the treasury). The row mirrors the expansion row's contract
@@ -7786,6 +7801,11 @@ export const hudChromeStrings = {
     logActionOpenBank: 'Opened the bank',
     logActionCharterFee: 'Paid the charter fee',
     logActionAdminPurge: 'Removed',
+    // Guild bank bag sockets: the treasury-paid unlock and the two bag moves
+    // (the bag rides the DETAILS column like any item row).
+    logActionUnlockSocket: 'Unlocked a bag socket',
+    logActionSocketBag: 'Socketed a bag',
+    logActionUnsocketBag: 'Unsocketed a bag',
     logActorAdmin: 'An administrator',
     // {count} from formatNumber, {item} the localized item name.
     logDetailItem: '{count} {item}',

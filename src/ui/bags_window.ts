@@ -87,6 +87,7 @@ import {
 } from './equip_drop_core';
 import { esc } from './esc';
 import { captureFocusKey, focusedWithin, restoreFirstEnabled } from './focus_restore';
+import { hasOpenGuildBankSocket } from './guild_bank_view';
 import { encodeHotbarAction, HOTBAR_ACTION_MIME } from './hud/action_bar/hotbar';
 import { SkullBagPaneController } from './hud/skull_bag';
 import { pickInkMap } from './hud/treasure';
@@ -1917,6 +1918,17 @@ export class BagsWindow {
           this.render();
           break;
         }
+      case 'guildBankSocketBag': // The guild twin of bankSocketBag: the EXACT clicked copy sockets
+        // into the guild bank's first empty unlocked socket (the sim owns the
+        // scan and every gate); the guild pane repaints through its signature.
+        {
+          const at = this.copyRefFor(s);
+          if (!at) return;
+          this.deps.world().guildBankSocketBag(s.itemId, undefined, at);
+          this.deps.hideTooltip();
+          this.render();
+          break;
+        }
       case 'bankDepositBlockedNoTarget':
         // The bank is open with no grid on screen to drop into (its guild pane's
         // Log view). SPEAK, do not go quiet: this is a deliberate click on an
@@ -2192,6 +2204,11 @@ export class BagsWindow {
       bankSocketable:
         this.deps.isPersonalBankTab() && hasOpenBankSocket(this.deps.world().bankInfo),
       guildBankDeposit: this.deps.isGuildBankTab(),
+      // The guild twin of bankSocketable: gated on the Guild tab, the edit
+      // right, and an empty unlocked guild socket (hasOpenGuildBankSocket
+      // tolerates a thin world fake, reading it as false).
+      guildBankSocketable:
+        this.deps.isGuildBankTab() && hasOpenGuildBankSocket(this.deps.world().guildBankInfo),
       vaultDeposit: this.deps.isVaultBankTab(),
       petFeed: this.deps.pendingPetFeed(),
     };

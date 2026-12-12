@@ -208,14 +208,30 @@ const GUILD_MONEY_OPS = Object.entries(GUILD_BANK_LOG_OP_KIND)
   .map(([op]) => op)
   .sort();
 
-export const BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL = `op IN (${GUILD_MONEY_OPS.map(
-  (op) => `'${op}'`,
-).join(', ')})`;
+/** The money-op set the FIRST money index was built with, frozen as a literal:
+ *  a partial index never changes its predicate once built (CREATE ... IF NOT
+ *  EXISTS is a no-op by name), so the shipped index keeps exactly this text,
+ *  and so does a fresh database that builds it before its successor below
+ *  retires it. */
+const LEGACY_GUILD_MONEY_OPS = [
+  'buy_slots',
+  'create_fee',
+  'deposit_gold',
+  'open_bank',
+  'withdraw_gold',
+];
+
+const moneyPredicate = (ops: readonly string[]): string =>
+  `op IN (${ops.map((op) => `'${op}'`).join(', ')})`;
+
+/** The predicate the money statement uses, derived from the seam's
+ *  classification so the statement and the CURRENT index always agree. */
+export const BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL = moneyPredicate(GUILD_MONEY_OPS);
 
 export const BANK_LEDGER_GUILD_MONEY_INDEX_SQL = `
 CREATE INDEX CONCURRENTLY IF NOT EXISTS bank_ledger_container_money_recent
   ON bank_ledger(container_id, id DESC)
-  WHERE container = 'guild' AND ${BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL};
+  WHERE container = 'guild' AND ${moneyPredicate(LEGACY_GUILD_MONEY_OPS)};
 `;
 
 export const BANK_LEDGER_GUILD_MONEY_INVALID_INDEX_CHECK_SQL = `
@@ -227,3 +243,33 @@ SELECT 1
 
 export const BANK_LEDGER_GUILD_MONEY_INVALID_INDEX_DROP_SQL =
   'DROP INDEX CONCURRENTLY IF EXISTS bank_ledger_container_money_recent';
+
+// The SUCCESSOR money index, built when the guild bag sockets added
+// `unlock_socket` (a treasury payment) to the money slice. The statement's
+// predicate grew with it, and the planner can only use a partial index whose
+// predicate the statement IMPLIES, so the frozen first index above can no
+// longer serve a Money page: a new name with the current predicate serves it.
+// A peer still running the previous release during a rolling deploy reads with
+// the legacy predicate, which this index also covers by implication (it is a
+// superset), so it keeps an index too.
+//
+// The FIRST index is deliberately NOT retired in this release: while its entry
+// stays in the registry, a retireSql would have every boot rebuild it
+// concurrently and then drop it again. The follow-up that retires it removes
+// its registry entry in the same change (the bank_ledger_account_recent staged
+// plan). It is small meanwhile: guild money rows only.
+export const BANK_LEDGER_GUILD_MONEY_V2_INDEX_SQL = `
+CREATE INDEX CONCURRENTLY IF NOT EXISTS bank_ledger_container_money_v2
+  ON bank_ledger(container_id, id DESC)
+  WHERE container = 'guild' AND ${BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL};
+`;
+
+export const BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_CHECK_SQL = `
+SELECT 1
+  FROM pg_index i
+ WHERE i.indexrelid = to_regclass('bank_ledger_container_money_v2')
+   AND NOT i.indisvalid
+`;
+
+export const BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_DROP_SQL =
+  'DROP INDEX CONCURRENTLY IF EXISTS bank_ledger_container_money_v2';

@@ -246,6 +246,10 @@ export function runGuildBankOp(
       // this command really moved, and dropping the field here would silently
       // demote every material move back to a legacy whole-stack projection.
       materialSources: delta.materialSources ?? null,
+      // The socket ops' compare-and-swap witness (src/sim/guild_bank_socket_replay.ts).
+      // Spread, never an explicit undefined, so every non-socket delta keeps
+      // exactly the keys it had before sockets existed.
+      ...(typeof delta.socketIndex === 'number' ? { socketIndex: delta.socketIndex } : {}),
     }));
 
     host.markGuildBankDirty(guildId);

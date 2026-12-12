@@ -9,7 +9,11 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { stackSizeOf } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
-import { GUILD_BANK_RUNG_PRICES, GUILD_BANK_TREASURY_CAP } from '../src/sim/guild_bank';
+import {
+  GUILD_BANK_RUNG_PRICES,
+  GUILD_BANK_SOCKET_PRICES,
+  GUILD_BANK_TREASURY_CAP,
+} from '../src/sim/guild_bank';
 import type { InvSlot } from '../src/sim/types';
 import { BankWindow, type BankWindowDeps } from '../src/ui/bank_window';
 import {
@@ -60,6 +64,13 @@ function guildInfo(over: Partial<GuildBankInfo> = {}): GuildBankInfo {
     capacity: 12,
     purchasedSlots: 24,
     nextExpansionPrice: GUILD_BANK_RUNG_PRICES[1],
+    generalCapacity: 12,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
     canEdit: true,
     ...over,
   };

@@ -298,7 +298,7 @@ import {
 } from './guild_bank_gold_notice';
 import { createGuildBankLazyLoader, type GuildBankLazyLoader } from './guild_bank_lazy_loader';
 import { bustGuildBankLog, GUILD_BANK_LOG_VISIBLE_OPS } from './guild_bank_log';
-import { deliverGuildBankLog } from './guild_bank_log_delivery';
+import { deliverGuildBankLog, guildBankLogGuildFor } from './guild_bank_log_delivery';
 import {
   consumeGuildBankLogReadToken,
   createGuildBankLogReadGuard,
@@ -4746,24 +4746,14 @@ export class GameServer {
   /** Answer one history request; authority is re-checked after the awaited read. */
   private sendGuildBankLog(session: ClientSession, pid: number, request: unknown): void {
     deliverGuildBankLog({
-      guildId: this.guildBankLogGuildFor(pid),
+      guildId: guildBankLogGuildFor(this.sim, pid),
       request,
       stillAuthorized: (guildId) =>
-        !session.left && session.pid === pid && this.guildBankLogGuildFor(pid) === guildId,
+        !session.left && session.pid === pid && guildBankLogGuildFor(this.sim, pid) === guildId,
       send: (frame) => this.send(session, frame),
       recordReadFailure: () => gameMetricsCounters().guildBankIncident('log_read_failed'),
       logError: (message, error) => console.error(message, error),
     });
-  }
-
-  /** The guild whose bank log this pid may read, or null when it may read
-   *  none. The single place the log's authorization is decided, shared by the
-   *  request gate and the post-await re-check so the two can never drift. */
-  private guildBankLogGuildFor(pid: number): number | null {
-    const guildId = this.sim.meta(pid)?.guildMembership?.guildId;
-    if (guildId === undefined) return null;
-    // The rank + proximity + alive + book-loaded gate, reused verbatim.
-    return this.sim.guildBankInfoFor(pid) === null ? null : guildId;
   }
 
   /** The OPERATOR READ of one guild's live bank (the admin route in
@@ -7518,7 +7508,7 @@ export class GameServer {
       case 'weekly_loot_spec':
         void dispatchWeeklyRewardCommand(this, session, command, msg);
         break;
-      // Guild Bank: the five officer-plus book mutations, dispatched by
+      // Guild Bank: the officer-plus book and socket mutations, dispatched by
       // server/guild_bank_wire.ts (shape checks) through runGuildBankOp
       // (ledger evidence + the guild gold notice). The guard token is drawn
       // here, once per frame, before the shape check.
@@ -7527,6 +7517,9 @@ export class GameServer {
       case 'guild_bank_deposit':
       case 'guild_bank_withdraw':
       case 'guild_bank_buy_slots':
+      case 'guild_bank_unlock_socket':
+      case 'guild_bank_socket_bag':
+      case 'guild_bank_unsocket_bag':
         if (!this.consumeGuildBankOp(session, receivedAtMs / 1000)) break;
         dispatchGuildBankCommand(
           {

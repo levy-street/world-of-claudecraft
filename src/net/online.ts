@@ -4682,6 +4682,18 @@ export class ClientWorld extends ReconWireState implements IWorld {
   guildBankBuySlots(): void {
     this.cmd({ cmd: 'guild_bank_buy_slots' });
   }
+  // Guild bank bag sockets: intent only, the server re-validates every rule
+  // (officer-plus, banker, open bank, treasury price, empty socket, pipe
+  // policy, carried fit). Socketing reuses the personal socket payload shape.
+  guildBankUnlockSocket(): void {
+    this.cmd({ cmd: 'guild_bank_unlock_socket' });
+  }
+  guildBankSocketBag(itemId: string, socket?: number, target?: { slotIndex: number }): void {
+    this.cmd({ cmd: 'guild_bank_socket_bag', ...bagSocketPayload(itemId, socket, target) });
+  }
+  guildBankUnsocketBag(socket: number): void {
+    this.cmd({ cmd: 'guild_bank_unsocket_bag', socket });
+  }
   /** The activity log, fetched ON DEMAND. The pane calls this only while the
    *  log view is open, and this send is the whole fetch trigger: there is no
    *  snapshot key and no polling timer.

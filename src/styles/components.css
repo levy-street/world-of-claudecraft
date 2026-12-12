@@ -10163,6 +10163,19 @@
     font-size: 12px;
     text-align: right;
   }
+  /* The guild pane's pool split under its capacity line (guild_bank_window.ts),
+     shown once a socketed materials bag splits the budget: the two pools sit
+     apart on one right-aligned row and wrap on a narrow pane. */
+  .gbank-capacity-pools {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px 12px;
+    margin: -2px 0 6px;
+    color: var(--gold-dim);
+    font-size: 11px;
+  }
   /* ---------- bank footer (meter + buy) ---------- */
   /* The personal pane's rigid footer (Bank Storage phase 08): ONE band below the
      scroll region holding the capacity meter and then the buy row. The footer

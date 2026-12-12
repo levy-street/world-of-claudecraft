@@ -3,6 +3,7 @@ import { ITEMS as REAL_ITEMS } from '../src/sim/data';
 import {
   GUILD_BANK_EXPANSION_SLOTS,
   GUILD_BANK_RUNG_PRICES,
+  GUILD_BANK_SOCKET_PRICES,
   GUILD_BANK_TREASURY_CAP,
   guildBankPipeRefusal,
 } from '../src/sim/guild_bank';
@@ -17,6 +18,7 @@ import {
   guildBankSlotAction,
   guildBankSlotDormant,
   guildBankSlotFocusKeys,
+  hasOpenGuildBankSocket,
 } from '../src/ui/guild_bank_view';
 import type { GuildBankInfo } from '../src/world_api';
 
@@ -32,7 +34,14 @@ import type { GuildBankInfo } from '../src/world_api';
 // The def dimensions the client pipe predicate reads, plus quality for the tint.
 const ITEMS: Record<
   string,
-  { quality?: string; kind?: string; soulbound?: boolean; noMarketList?: boolean }
+  {
+    quality?: string;
+    kind?: string;
+    soulbound?: boolean;
+    noMarketList?: boolean;
+    bagSlots?: number;
+    materialsOnly?: boolean;
+  }
 > = {
   sword: { quality: 'rare', kind: 'weapon' },
   potion: { quality: 'common', kind: 'potion' },
@@ -40,6 +49,8 @@ const ITEMS: Record<
   mark: { quality: 'rare', kind: 'tool', soulbound: true },
   riftplate: { quality: 'uncommon', kind: 'armor', noMarketList: true },
   bread: { kind: 'food' }, // quality-less -> 'common'
+  pack: { quality: 'uncommon', kind: 'bag', bagSlots: 10 },
+  satchel: { quality: 'common', kind: 'bag', bagSlots: 12, materialsOnly: true },
 };
 const lookup: GuildBankItemLookup = (id) => ITEMS[id];
 
@@ -54,6 +65,13 @@ function guildInfo(over: Partial<GuildBankInfo> = {}): GuildBankInfo {
     capacity: 12,
     purchasedSlots: 24,
     nextExpansionPrice: GUILD_BANK_RUNG_PRICES[1],
+    generalCapacity: 12,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
     canEdit: true,
     ...over,
   };
@@ -69,7 +87,7 @@ describe('buildGuildBankView', () => {
     if (view.kind !== 'guild') throw new Error('expected guild');
     expect(view.empty).toBe(true);
     expect(view.slots).toEqual([]);
-    expect(view.capacity).toEqual({ used: 0, total: 12, purchasedSlots: 24 });
+    expect(view.capacity).toEqual({ used: 0, total: 12, purchasedSlots: 24, pools: null });
     expect(view.emptyCells).toBe(12);
     expect(view.hasDormant).toBe(false);
   });
@@ -593,5 +611,145 @@ describe('the READ-ONLY member view (canEdit false)', () => {
     // The dormant arm is inert too (no refusal round-trip for a viewer who
     // was told the pane is read-only).
     expect(guildBankSlotAction(stack, 2, false, true, true)).toEqual({ kind: 'none' });
+  });
+});
+
+// Bag sockets: the opened pane carries the personal bank's socket cells (the
+// shared bankSocketCells rule) plus the guild-only facts: the TREASURY (never
+// the purse) affords the next unlock, and a read-only viewer gets an inert row.
+describe('buildGuildBankView: bag sockets', () => {
+  const opened = (over: Partial<GuildBankInfo>) => {
+    const view = buildGuildBankView(guildInfo(over), lookup, 0);
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    return view;
+  };
+
+  it('a fresh bank shows four locked sockets with only the next one priced', () => {
+    const view = opened({});
+    expect(view.sockets.cells).toEqual([
+      { kind: 'locked', socket: 0, unlockCost: GUILD_BANK_SOCKET_PRICES[0] },
+      { kind: 'locked', socket: 1, unlockCost: null },
+      { kind: 'locked', socket: 2, unlockCost: null },
+      { kind: 'locked', socket: 3, unlockCost: null },
+    ]);
+    expect(view.sockets.readOnly).toBe(false);
+  });
+
+  it('maps unlocked sockets to empty and filled cells with the bag slot line', () => {
+    const view = opened({
+      socketsUnlocked: 3,
+      socketBags: ['pack', null, 'satchel', null],
+      nextSocketPrice: GUILD_BANK_SOCKET_PRICES[3],
+    });
+    expect(view.sockets.cells[0]).toMatchObject({
+      kind: 'filled',
+      itemId: 'pack',
+      slots: 10,
+      slotsLineKey: 'itemUi.tooltip.bagSlots',
+    });
+    expect(view.sockets.cells[1]).toEqual({ kind: 'empty', socket: 1 });
+    // A materials-only satchel names the materials pool its slots buy.
+    expect(view.sockets.cells[2]).toMatchObject({
+      kind: 'filled',
+      itemId: 'satchel',
+      slotsLineKey: 'itemUi.tooltip.bagSlotsMaterials',
+    });
+    expect(view.sockets.cells[3]).toEqual({
+      kind: 'locked',
+      socket: 3,
+      unlockCost: GUILD_BANK_SOCKET_PRICES[3],
+    });
+  });
+
+  it('a maxed bank prices nothing', () => {
+    const view = opened({
+      socketsUnlocked: 4,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: null,
+    });
+    expect(view.sockets.cells.every((c) => c.kind === 'empty')).toBe(true);
+    expect(view.sockets.unlockAffordable).toBe(false);
+  });
+
+  it('affordability reads the treasury at the exact price edge, never the purse', () => {
+    const price = GUILD_BANK_SOCKET_PRICES[0];
+    expect(opened({ treasury: price }).sockets.unlockAffordable).toBe(true);
+    expect(opened({ treasury: price - 1 }).sockets.unlockAffordable).toBe(false);
+    // A rich purse does not buy a guild socket.
+    const rich = buildGuildBankView(guildInfo({ treasury: 0 }), lookup, 10_000_000_000);
+    if (rich.kind !== 'guild') throw new Error('expected guild');
+    expect(rich.sockets.unlockAffordable).toBe(false);
+  });
+
+  it('a read-only viewer gets the same cells, flagged read-only', () => {
+    const view = opened({
+      canEdit: false,
+      socketsUnlocked: 1,
+      socketBags: ['pack', null, null, null],
+    });
+    expect(view.sockets.readOnly).toBe(true);
+    expect(view.sockets.cells[0]).toMatchObject({ kind: 'filled', itemId: 'pack' });
+  });
+});
+
+describe('buildGuildBankView: the two capacity pools', () => {
+  it('omits the pool split while no materials pool exists', () => {
+    const view = buildGuildBankView(guildInfo({}), lookup, 0);
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    expect(view.capacity.pools).toBeNull();
+  });
+
+  it('reports both pools verbatim once a materials satchel adds one', () => {
+    const view = buildGuildBankView(
+      guildInfo({
+        capacity: 36,
+        generalCapacity: 24,
+        materialsCapacity: 12,
+        generalUsed: 5,
+        materialsUsed: 3,
+      }),
+      lookup,
+      0,
+    );
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    expect(view.capacity.pools).toEqual({
+      generalUsed: 5,
+      generalTotal: 24,
+      materialsUsed: 3,
+      materialsTotal: 12,
+    });
+  });
+
+  it('keeps the split visible when materials are stranded past a removed satchel', () => {
+    const view = buildGuildBankView(
+      guildInfo({ generalCapacity: 24, materialsCapacity: 0, materialsUsed: 2 }),
+      lookup,
+      0,
+    );
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    expect(view.capacity.pools?.materialsUsed).toBe(2);
+  });
+});
+
+describe('hasOpenGuildBankSocket: the bags-side socket click gate', () => {
+  it('is true only for an editor with an EMPTY unlocked socket', () => {
+    const base = { canEdit: true, socketsUnlocked: 2, socketBags: ['pack', null, null, null] };
+    expect(hasOpenGuildBankSocket(base)).toBe(true);
+    expect(hasOpenGuildBankSocket({ ...base, socketBags: ['pack', 'satchel', null, null] })).toBe(
+      false,
+    );
+    // The empty sockets past the unlocked count are locked, not open.
+    expect(hasOpenGuildBankSocket({ ...base, socketsUnlocked: 0 })).toBe(false);
+    expect(hasOpenGuildBankSocket({ ...base, canEdit: false })).toBe(false);
+  });
+
+  it('is false for a missing snapshot or a thin fake without socket fields', () => {
+    expect(hasOpenGuildBankSocket(null)).toBe(false);
+    expect(hasOpenGuildBankSocket(undefined)).toBe(false);
+    expect(
+      hasOpenGuildBankSocket({ canEdit: true } as unknown as Parameters<
+        typeof hasOpenGuildBankSocket
+      >[0]),
+    ).toBe(false);
   });
 });

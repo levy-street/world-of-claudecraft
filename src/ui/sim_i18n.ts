@@ -199,6 +199,19 @@ const baseEnTable = {
   'log.guildBankWithdrawGold': 'You withdraw {money} from the guild treasury.',
   'log.guildBankDepositItem': 'You deposit {item} into the guild bank.',
   'log.guildBankWithdrawItem': 'You withdraw {item} from the guild bank.',
+  // Guild bank bag sockets (src/sim/guild_bank_sockets.ts). The too-far,
+  // no-such-item, special-property, bags-full and pipe-policy refusals REUSE
+  // the rows above. The three placeholder lines are matched by RULES entries;
+  // the rest register in the EXACT matcher.
+  'error.guildBankSocketUnopened': 'Open the guild bank before unlocking a bag socket.',
+  'error.guildBankSocketMax': 'The guild bank has no more bag sockets to unlock.',
+  'error.guildBankSocketCannotAfford': 'Your guild cannot afford that bag socket.',
+  'error.guildBankSocketNoneOpen': 'The guild bank has no open bag socket.',
+  'error.guildBankSocketInUse': 'That guild bank bag socket is already in use.',
+  'log.guildBankSocketUnlocked':
+    'You unlock a guild bank bag socket for {money} from the guild treasury.',
+  'log.guildBankBagSocketed': 'You socket {item} into the guild bank.',
+  'log.guildBankBagUnsocketed': 'You take {item} out of the guild bank.',
   'error.specLevel': 'You may choose a specialization at level {level}.',
   'error.equipLevel': 'You must be level {level} to equip that.',
   'error.mountLevel': 'You must be level {level} to ride that mount.',
@@ -31124,6 +31137,21 @@ const RULES: Rule[] = [
   {
     re: /^You withdraw (.+) from the guild bank\.$/,
     build: (m) => tSim('log.guildBankWithdrawItem', { item: locItem(m[1]) }),
+  },
+  // Guild bank bag sockets (src/sim/guild_bank_sockets.ts): the unlock notice
+  // splices the sim-formatted price verbatim like the treasury rows above;
+  // the bag names re-localize through the entity dictionary.
+  {
+    re: /^You unlock a guild bank bag socket for (.+) from the guild treasury\.$/,
+    build: (m) => tSim('log.guildBankSocketUnlocked', { money: m[1] }),
+  },
+  {
+    re: /^You socket (.+) into the guild bank\.$/,
+    build: (m) => tSim('log.guildBankBagSocketed', { item: locItem(m[1]) }),
+  },
+  {
+    re: /^You take (.+) out of the guild bank\.$/,
+    build: (m) => tSim('log.guildBankBagUnsocketed', { item: locItem(m[1]) }),
   },
   // World PvP (/pvp flag): the parametrized notices and kill/defeat lines
   // (src/sim/pvp/world_pvp.ts). Player names splice through verbatim; the

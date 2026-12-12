@@ -1009,6 +1009,14 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // Guild bank bag sockets (IWorldGuildBank.guildBankUnlockSocket /
+  // guildBankSocketBag / guildBankUnsocketBag; src/sim/guild_bank_sockets.ts):
+  // the bank_*_socket wire shapes under the guild_bank_* prefix (never a reuse
+  // of the personal tokens). Dispatch is shape-only in server/guild_bank_wire.ts.
+  // Appended at the END because wire tokens are never reordered.
+  'guild_bank_unlock_socket',
+  'guild_bank_socket_bag',
+  'guild_bank_unsocket_bag',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1353,6 +1361,11 @@ export const COMMAND_FACETS = {
   guild_bank_withdraw: 'IWorldGuildBank',
   guild_bank_buy_slots: 'IWorldGuildBank',
   guild_bank_log: 'IWorldGuildBank',
+  // The guild bank bag sockets ride the same facet (same officer-plus gate,
+  // same banker proximity); the socket readouts ride guildBankInfo.
+  guild_bank_unlock_socket: 'IWorldGuildBank',
+  guild_bank_socket_bag: 'IWorldGuildBank',
+  guild_bank_unsocket_bag: 'IWorldGuildBank',
   // IWorldMounts: pick + mount/dismount (snake_case wire strings, by design).
   // The active mount is a self-snapshot read (terse `mnt`, no send, untagged);
   // summoning one is an item use (use_item), not a mount command.

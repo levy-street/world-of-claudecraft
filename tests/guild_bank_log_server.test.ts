@@ -627,6 +627,7 @@ describe('guild_bank_log: the transaction history query', () => {
       'create_fee',
       'deposit_gold',
       'open_bank',
+      'unlock_socket',
       'withdraw_gold',
     ]);
     expect(call[3]).toBe(500);

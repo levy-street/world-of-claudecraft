@@ -17,6 +17,13 @@ const book = (overrides: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   purchasedSlots: 24,
   nextExpansionPrice: 1_000,
   canEdit: true,
+  generalCapacity: 24,
+  materialsCapacity: 0,
+  generalUsed: 0,
+  materialsUsed: 0,
+  socketsUnlocked: 0,
+  socketBags: [null, null, null, null],
+  nextSocketPrice: null,
   ...overrides,
 });
 
@@ -56,6 +63,7 @@ function makeRig() {
       sourceUnits: new Map(),
       copper: 0,
       ladder: false,
+      sockets: false,
     }),
   );
   const flushUnsettledGuildBook = vi.fn();
@@ -700,6 +708,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
     sourceUnits: new Map(),
     copper: 0,
     ladder: false,
+    sockets: false,
   });
 
   it('refuses an unsettled withdraw BEFORE admission: no reservation, no mutation, notice, flush, incident', () => {
@@ -761,6 +770,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
       sourceUnits: new Map(),
       copper: 50_000,
       ladder: true,
+      sockets: false,
     });
     const deposit = vi.fn();
     runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'deposit', deposit, { slot: 0 });

@@ -117,6 +117,13 @@ export interface BankOpDelta {
   // the units it really moved instead of a whole after-stack. Absent on personal
   // and vault rows, on copper-only rows, and on every non-material item.
   materialSources?: readonly MaterialSourceDelta[] | null;
+  // The ONE socket a GUILD socket op touched (src/sim/guild_bank_socket_replay.ts):
+  // the socket unlock_socket unlocked, or the socket whose bag socket_bag /
+  // unsocket_bag changed. Not persisted to bank_ledger (its columns are picked
+  // explicitly); it rides only the guild escrow sidecar, where it is the
+  // compare-and-swap witness the replay and the inverse both check. Absent on
+  // every other row, personal socket rows included (they never feed a replay).
+  socketIndex?: number | null;
 }
 
 type BankSlot = BankInfo['slots'][number];
@@ -1058,7 +1065,17 @@ export type GuildBankLedgerOp =
   // one DORMANT slot removed from a guild's book. Its own op name so the audit
   // replay accounts for the removal instead of reading it as an unexplained
   // shortfall, and so an operator can find every purge with one WHERE clause.
-  | 'admin_purge';
+  | 'admin_purge'
+  // The guild bag sockets (src/sim/guild_bank_sockets.ts), sharing the personal
+  // socket trio's op names: unlock_socket is the TREASURY-paid socket rung
+  // (copper_delta the negated table price, replayed with the treasury like
+  // buy_slots), and socket_bag / unsocket_bag move exactly one bare bag between
+  // the acting officer's bags and the book's socket store, a container the
+  // slot replay cannot see. A guild socket command never swaps, so each writes
+  // exactly one row.
+  | 'unlock_socket'
+  | 'socket_bag'
+  | 'unsocket_bag';
 
 export type GuildBankRecordedOp =
   | GuildBankLedgerOp
@@ -1120,6 +1137,10 @@ export function diffGuildBankOp(
         purchasedSlotsAfter: after.purchasedSlots,
       },
     ];
+  }
+
+  if (op === 'unlock_socket' || op === 'socket_bag' || op === 'unsocket_bag') {
+    return diffGuildBankSocketOp(op, before, after);
   }
 
   if (op === 'buy_slots' || op === 'open_bank') {
@@ -1271,6 +1292,50 @@ function guildMaterialDeltas(
     });
   }
   return out;
+}
+
+/**
+ * The socket half of diffGuildBankOp: an unlock grows socketsUnlocked by
+ * exactly one (the treasury paying the BEFORE snapshot's quoted price), a
+ * socket_bag fills exactly one empty socket, an unsocket_bag empties exactly
+ * one. Anything else (a refusal, or a shape no sim path produces) diffs empty
+ * and records nothing. The socket index rides the delta as the replay's
+ * compare-and-swap witness; the ladder fields carry the unchanged position.
+ */
+function diffGuildBankSocketOp(
+  op: 'unlock_socket' | 'socket_bag' | 'unsocket_bag',
+  before: GuildBankInfo,
+  after: GuildBankInfo,
+): BankOpDelta[] {
+  const ladder = {
+    purchasedSlotsBefore: before.purchasedSlots,
+    purchasedSlotsAfter: after.purchasedSlots,
+  };
+  if (op === 'unlock_socket') {
+    if (after.socketsUnlocked !== before.socketsUnlocked + 1) return [];
+    return [
+      {
+        itemId: null,
+        count: null,
+        instance: null,
+        copperDelta: after.treasury - before.treasury,
+        socketIndex: before.socketsUnlocked,
+        ...ladder,
+      },
+    ];
+  }
+  const changed: number[] = [];
+  const sockets = Math.max(before.socketBags.length, after.socketBags.length);
+  for (let i = 0; i < sockets; i++) {
+    if ((before.socketBags[i] ?? null) !== (after.socketBags[i] ?? null)) changed.push(i);
+  }
+  if (changed.length !== 1) return [];
+  const i = changed[0];
+  const wasId = before.socketBags[i] ?? null;
+  const nowId = after.socketBags[i] ?? null;
+  const bag = op === 'socket_bag' ? (wasId === null ? nowId : null) : nowId === null ? wasId : null;
+  if (bag === null) return [];
+  return [{ itemId: bag, count: 1, instance: null, copperDelta: 0, socketIndex: i, ...ladder }];
 }
 
 // Legacy asynchronous writer retained only for terminal anomaly evidence,
@@ -1459,6 +1524,13 @@ export function recordGuildBankEscrowRollback(
         // The book would have gained the copies, so the bags gave them up.
         purseItems -= n;
       } else if (d.op === 'withdraw') {
+        items -= n;
+        purseItems += n;
+      } else if (d.op === 'socket_bag') {
+        // A socketed bag left the bags for the book's socket store.
+        items += n;
+        purseItems -= n;
+      } else if (d.op === 'unsocket_bag') {
         items -= n;
         purseItems += n;
       }

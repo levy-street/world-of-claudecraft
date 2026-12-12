@@ -3,7 +3,9 @@
 // GameServer + Sim against a DURABLE-STORE db mock that runs the REAL escrow
 // merge, because the whole question is what is DURABLE after a torn escrow,
 // not what the live sim holds.
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { GUILD_BANK_OP_BURST } from '../server/guild_bank_op_guard';
 
 type Book = { treasury: number; inventory: unknown[]; purchasedSlots: number };
 type CharRow = { level: number; state: { copper?: number; inventory?: unknown[] } };
@@ -694,12 +696,16 @@ describe('F: treasury cap and purse overflow boundaries', () => {
     const positions: number[] = [];
     const purses: number[] = [];
     const treasuries: number[] = [];
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 14; i++) {
       // Keep the treasury funded from outside the purse so the two pockets
       // stay independently observable.
       const funded = server.sim.guildBanks.get(GUILD_ID);
       if (!funded) throw new Error('missing ladder guild bank');
       funded.treasury += 2_000_000;
+      // The ladder has more rungs than the op guard's burst, and this walk
+      // runs at one instant: refill the bucket so the probe measures the
+      // ladder, not the flood guard.
+      s.guildBankOpGuard.tokens = GUILD_BANK_OP_BURST;
       dispatch(server, s, { cmd: 'guild_bank_buy_slots' });
       const b = server.sim.guildBanks.get(GUILD_ID);
       if (!b) throw new Error('missing ladder guild bank after purchase');
@@ -707,14 +713,17 @@ describe('F: treasury cap and purse overflow boundaries', () => {
       purses.push(purse(server, s));
       treasuries.push(b.treasury);
     }
-    // 8 attempts: rung 0..6 succeed, the 8th is refused at the ladder's end.
-    expect(positions).toEqual([24, 30, 36, 42, 48, 54, 60, 60]);
+    // 14 attempts: rung 0..12 succeed, the 14th is refused at the ladder's end.
+    expect(positions).toEqual([24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 96]);
     expect(purses[0]).toBe(0); // rung 0 emptied the PURSE
     expect(purses.every((p) => p === 0)).toBe(true); // and no later rung touched it
-    // Rung 0 took nothing from the treasury; rungs 1..6 took the table price.
+    // Rung 0 took nothing from the treasury; rungs 1..12 took the table price.
     const spent = treasuries.map((t, i) => 2_000_000 * (i + 1) - t);
-    expect(spent).toEqual([0, 25_000, 75_000, 175_000, 425_000, 925_000, 1_925_000, 1_925_000]);
-    expect(guildBankRungsBought(60)).toBe(7);
+    expect(spent).toEqual([
+      0, 625, 1_875, 5_000, 11_250, 23_750, 48_750, 98_750, 198_750, 386_250, 761_250, 1_511_250,
+      3_011_250, 3_011_250,
+    ]);
+    expect(guildBankRungsBought(96)).toBe(13);
   });
 });
 

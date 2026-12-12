@@ -54,6 +54,11 @@ export interface AdminGuildBankView {
   /** How many of `slots` are dormant: the "can this guild disband" answer. */
   dormantSlots: number;
   slots: AdminGuildBankSlotView[];
+  /** The bare bag id in each bag socket (null = empty). A socketed bag is an
+   *  item the guild owns, so it blocks disband exactly like a slot copy does;
+   *  surfacing it here is what explains a disband refusal on a book whose
+   *  slot list is empty. */
+  socketBags: (string | null)[];
 }
 
 /** Project the ungated book snapshot onto the operator payload. Pure: no db, no
@@ -72,5 +77,6 @@ export function adminGuildBankView(info: GuildBankInfo): AdminGuildBankView {
     usedSlots: slots.length,
     dormantSlots: slots.reduce((n, slot) => n + (slot.dormant ? 1 : 0), 0),
     slots,
+    socketBags: [...info.socketBags],
   };
 }

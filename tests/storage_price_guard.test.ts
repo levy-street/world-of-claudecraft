@@ -3,7 +3,7 @@ import { basename, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BANK_EXPANSION_PRICES, BANK_SOCKET_PRICES } from '../src/sim/bank';
-import { GUILD_BANK_RUNG_PRICES } from '../src/sim/guild_bank';
+import { GUILD_BANK_RUNG_PRICES, GUILD_BANK_SOCKET_PRICES } from '../src/sim/guild_bank';
 import { VAULT_UPGRADE_PRICES } from '../src/sim/materials_vault';
 
 // The storage-price authority guard (Bank Storage phase 09): clients RENDER
@@ -110,6 +110,7 @@ const banList: readonly number[] = [
   ...BANK_SOCKET_PRICES,
   ...VAULT_UPGRADE_PRICES,
   ...GUILD_BANK_RUNG_PRICES,
+  ...GUILD_BANK_SOCKET_PRICES,
 ];
 const banValues = [...new Set(banList)];
 
@@ -237,6 +238,7 @@ const BANNED_TOKENS = [
   'BANK_SOCKET_PRICES',
   'VAULT_UPGRADE_PRICES',
   'GUILD_BANK_RUNG_PRICES',
+  'GUILD_BANK_SOCKET_PRICES',
   'DEFAULT_STORAGE_PRICES',
   'resolveStoragePrices',
 ] as const;
@@ -522,8 +524,9 @@ describe('arm (e): the scan can never pass vacuously', () => {
   });
 
   it('the derived ban set has exactly the four live tables in it', () => {
-    // 12 bank expansions + 4 sockets + 10 vault rungs + 7 guild rungs. A table
-    // that grows or shrinks moves this pin: acknowledge the retune here.
-    expect(banList.length).toBe(33);
+    // 12 bank expansions + 4 sockets + 10 vault rungs + 13 guild rungs + 4 guild
+    // sockets. A table that grows or shrinks moves this pin: acknowledge the
+    // retune here.
+    expect(banList.length).toBe(43);
   });
 });

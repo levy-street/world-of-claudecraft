@@ -37,6 +37,9 @@ import {
   BANK_LEDGER_GUILD_MONEY_INDEX_SQL,
   BANK_LEDGER_GUILD_MONEY_INVALID_INDEX_CHECK_SQL,
   BANK_LEDGER_GUILD_MONEY_INVALID_INDEX_DROP_SQL,
+  BANK_LEDGER_GUILD_MONEY_V2_INDEX_SQL,
+  BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_CHECK_SQL,
+  BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_DROP_SQL,
 } from './bank_ledger_indexes';
 import {
   CHAT_VIOLATIONS_RETENTION_INDEX_SQL,
@@ -227,5 +230,15 @@ export const CONCURRENT_INDEX_MIGRATIONS: readonly ConcurrentIndexMigration[] = 
     createSql: REFERRAL_FRIEND_PAGE_INDEX_SQL,
     checkSql: REFERRAL_FRIEND_PAGE_INVALID_CHECK_SQL,
     dropSql: REFERRAL_FRIEND_PAGE_INVALID_DROP_SQL,
+  },
+  // The guild money slice's SUCCESSOR index (the bag sockets added
+  // unlock_socket to the money ops). Appended, never inserted. The first money
+  // index above stays for now: see bank_ledger_indexes.ts for why it is not
+  // retired in the same release.
+  {
+    name: 'bank_ledger_container_money_v2',
+    createSql: BANK_LEDGER_GUILD_MONEY_V2_INDEX_SQL,
+    checkSql: BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_CHECK_SQL,
+    dropSql: BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_DROP_SQL,
   },
 ];

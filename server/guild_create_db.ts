@@ -4,7 +4,11 @@
 
 import type { PoolClient } from 'pg';
 import type { CharacterState } from '../src/sim/character_state';
-import { createEmptyGuildBankState, GUILD_CREATION_FEE_COPPER } from '../src/sim/guild_bank';
+import {
+  createEmptyGuildBankState,
+  GUILD_CREATION_FEE_COPPER,
+  savedGuildBankState,
+} from '../src/sim/guild_bank';
 import { bustAdminGuildListReads } from './admin_guilds_read';
 import { bankLedgerCommandBatchPayloadSha256 } from './bank_ledger_batch_db';
 import {
@@ -824,7 +828,8 @@ export async function createPaidGuildWithLeaderAtomic(
     await transaction.query(
       `INSERT INTO guild_banks (guild_id, realm, data)
        VALUES ($1, $2, $3::jsonb)`,
-      [guildId, REALM, JSON.stringify(createEmptyGuildBankState())],
+      // The persisted shape, so a new guild's row has the exact pre-socket bytes.
+      [guildId, REALM, JSON.stringify(savedGuildBankState(createEmptyGuildBankState()))],
     );
 
     commitIssued = true;

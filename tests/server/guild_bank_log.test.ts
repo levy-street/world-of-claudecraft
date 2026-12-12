@@ -90,6 +90,9 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
         'deposit_gold',
         'escrow_deficit',
         'open_bank',
+        'socket_bag',
+        'unlock_socket',
+        'unsocket_bag',
         'withdraw',
         'withdraw_gold',
       ].sort(),
@@ -539,12 +542,19 @@ describe('the money slice rides its partial index', () => {
 describe('the transaction history query: kinds and cursors', () => {
   it('guildBankLogOpsFor narrows the allowlist by the seam classification, and `all` is the allowlist', () => {
     expect(guildBankLogOpsFor('all')).toBe(GUILD_BANK_LOG_VISIBLE_OPS);
-    expect([...guildBankLogOpsFor('items')].sort()).toEqual(['admin_purge', 'deposit', 'withdraw']);
+    expect([...guildBankLogOpsFor('items')].sort()).toEqual([
+      'admin_purge',
+      'deposit',
+      'socket_bag',
+      'unsocket_bag',
+      'withdraw',
+    ]);
     expect([...guildBankLogOpsFor('money')].sort()).toEqual([
       'buy_slots',
       'create_fee',
       'deposit_gold',
       'open_bank',
+      'unlock_socket',
       'withdraw_gold',
     ]);
     // items + money is exactly the allowlist: no visible op falls through.
