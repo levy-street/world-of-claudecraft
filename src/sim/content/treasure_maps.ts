@@ -47,7 +47,8 @@ export function nextTreasureMapRarity(rarity: TreasureMapRarity): TreasureMapRar
  *  currency (src/sim/content/faction_vendors.ts); using it redraws a held map
  *  the player picks one rarity finer. A higher-band world quest pays 10
  *  currency, so a full day is about 140: two inks at full price, up to four at
- *  Champion (the standing discounts live with the vendor row). */
+ *  Champion with every faction (each quartermaster discounts by its own standing;
+ *  the discounts live with the vendor row). */
 export const CARTOGRAPHERS_INK_ITEM_ID = 'cartographers_ink';
 export const CARTOGRAPHERS_INK_CURRENCY_COST = 60;
 /** Inks one redraw spends, by the map's CURRENT rarity. Epic to legendary is the

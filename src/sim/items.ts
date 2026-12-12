@@ -1453,7 +1453,13 @@ export function buyItem(
   }
   // Faction standing gate (FACTION_VENDOR_GATES): the row is sold only once
   // the buyer's standing with the faction meets or exceeds the required threshold.
-  const factionGate = resolveFactionVendorRowGate(itemId, meta.factions);
+  // The seller is the faction whose marks pay (the same fallback the charge below
+  // uses), so an allied row's standing discount reads that faction's standing.
+  const factionGate = resolveFactionVendorRowGate(
+    itemId,
+    meta.factions,
+    vendorFactionForNpc(npc.templateId) ?? 'church_order',
+  );
   if (factionGate.locked && factionGate.requirement) {
     const title = STANDING_TIER_LABELS[factionGate.requirement.standingTier];
     const factionName = factionGate.requirement.factionId
