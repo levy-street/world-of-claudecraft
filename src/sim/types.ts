@@ -1943,13 +1943,6 @@ export interface ItemInstancePayload {
    *  good. Additive and JSONB-safe: an absent or expired window is an
    *  ordinary soulbound copy. */
   partyTrade?: { untilMs: number; eligible: string[]; eligibleIds?: number[] };
-  /** Long-term Rift gear progression. `rolled.stats` is the authoritative
-   * aggregate consumed by recalcPlayerStats (the band's whole stat line plus
-   * its gem ratings); this record is the bounded input it is rebuilt from
-   * (rift/progression.ts rebuildRolledStats, priced by rift/band_ladder.ts):
-   * the clear's rank sets the base item level, every essence upgrade raises it
-   * by one, and each socketed gem adds one rating line. `power` is the rank's
-   * essence weight (salvage yield and first-clear essence count). */
   /** The Riftforged Band's per-copy state (rift/riftforged_band.ts): its rank,
    *  four sockets (two main, two secondary; a gem item id or null) and the
    *  Frame's masterwork mark. `rolled.stats` is rebuilt from this record and
@@ -1959,6 +1952,13 @@ export interface ItemInstancePayload {
     gems: (string | null)[];
     masterwork?: true;
   };
+  /** Long-term Rift gear progression. `rolled.stats` is the authoritative
+   * aggregate consumed by recalcPlayerStats (the band's whole stat line plus
+   * its gem ratings); this record is the bounded input it is rebuilt from
+   * (rift/progression.ts rebuildRolledStats, priced by rift/band_ladder.ts):
+   * the clear's rank sets the base item level, every essence upgrade raises it
+   * by one, and each socketed gem adds one rating line. `power` is the rank's
+   * essence weight (salvage yield and first-clear essence count). */
   rift?: {
     sourceEventId: string;
     tier: RiftTier;

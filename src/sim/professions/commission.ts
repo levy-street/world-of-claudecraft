@@ -55,9 +55,16 @@ export function isCommissionEligibleKind(kind: ItemDef['kind'] | undefined): boo
 }
 
 /** The def-level form of the opt-in rule. Soulbound equipment is owner-only,
- *  not a deliverable commission. Everything ineligible ignores the flag at craft time. */
+ *  not a deliverable commission, and the Riftforged Band is bound by design
+ *  (one per character), so the Maker's Bond never offers it. Everything
+ *  ineligible ignores the flag at craft time. */
 export function isCommissionEligible(def: ItemDef | undefined): boolean {
-  return !!def && !def.soulbound && isCommissionEligibleKind(def.kind);
+  return (
+    !!def &&
+    !def.soulbound &&
+    def.id !== RIFTFORGED_BAND_ITEM_ID &&
+    isCommissionEligibleKind(def.kind)
+  );
 }
 
 // The unbind fee ladder, in copper, indexed from the uncommon rung of

@@ -26,7 +26,8 @@
 // Riftforged Band op: forge, insert, remove, rank up, transmute, pattern
 // purchase). It does not stop the rest of the band economy: first-clear
 // essence, gem and Core grants, gem disenchant, pattern learning, and band
-// sell/salvage/disenchant keep running, since none of them rides a forge token.
+// discard/salvage/disenchant keep running, since none of them rides a forge
+// token (the band is never vendor-sold).
 
 import type { CommandName } from '../src/world_api';
 

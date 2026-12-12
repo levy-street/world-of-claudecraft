@@ -1,15 +1,14 @@
 // Riftforged Band disposal (docs/design/riftforged-band.md "The band"):
-// discarding, vendoring, salvaging or disenchanting a band never destroys its
-// gems. Every socketed gem returns to the owner: into the bags when the stack
-// fits, otherwise onto a Ravenpost letter (RIFT_GEMS_RETURNED_LETTER), so
-// nothing is ever lost. One module, called from each disposal path
-// (items.ts discardItem / sellItem, professions/salvage.ts,
-// professions/enchanting.ts), so the four cannot disagree on what a band
-// returns.
+// discarding, salvaging or disenchanting a band never destroys its gems.
+// Every socketed gem returns to the owner: into the bags when the stack fits,
+// otherwise onto a Ravenpost letter (RIFT_GEMS_RETURNED_LETTER), so nothing
+// is ever lost. One module, called from each disposal path (items.ts
+// discardItem, professions/salvage.ts, professions/enchanting.ts), so the
+// three cannot disagree on what a band returns.
 //
-// The vendor buyback row holds the band WITHOUT its gems (stripped here), so
-// a sell plus buyback cannot duplicate them: the gems come back on the sale,
-// the bought-back band comes back empty.
+// The band is never vendor-sold (its def is noVendorSell, so sellItem refuses
+// it before any disposal runs): no sale path, and no buyback row, ever holds
+// a band here.
 //
 // Draws no rng (gems are plain stackable items, never quality-rolled).
 // `src/sim`-pure: no DOM/Three or wall clock.

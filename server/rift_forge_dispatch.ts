@@ -29,9 +29,16 @@ type ForgeMessage = Readonly<Record<string, unknown>> & { cmd?: string };
 const BAND_SOCKETS = 4;
 /** Generous bound on an item id string on this token (real ids are short). */
 const MAX_FORGE_ID_LENGTH = 64;
+/** Generous exclusive bound on a bag index on this token (the backpack plus
+ *  every equipped bag is far below it); the sim re-checks the real cell. */
+const MAX_FRAME_SLOT = 256;
 
 function parseSocket(v: unknown): number | null {
   return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < BAND_SOCKETS ? v : null;
+}
+
+function parseFrameSlot(v: unknown): number | null {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < MAX_FRAME_SLOT ? v : null;
 }
 
 function parseId(v: unknown): string | null {
@@ -47,13 +54,13 @@ function parseColour(v: unknown): RiftGemColour | null {
 /** Parse a rift_band_forge frame into a request, or null when it is
  *  malformed: an op outside the closed set, a socket that is not an integer
  *  0 to 3, a missing or non-string gem / colour, an unknown colour, or a
- *  frameSlot that is present but not an integer. */
+ *  frameSlot that is present but not an integer 0 to MAX_FRAME_SLOT - 1. */
 export function parseRiftBandForgeRequest(msg: ForgeMessage): RiftBandForgeRequest | null {
   switch (msg.op) {
     case 'forge': {
       if (msg.frameSlot === undefined) return { op: 'forge' };
-      if (!Number.isInteger(msg.frameSlot)) return null;
-      return { op: 'forge', frameSlot: Number(msg.frameSlot) };
+      const frameSlot = parseFrameSlot(msg.frameSlot);
+      return frameSlot === null ? null : { op: 'forge', frameSlot };
     }
     case 'insert': {
       const socket = parseSocket(msg.socket);
@@ -89,8 +96,8 @@ export function dispatchRiftCommand(
   pid: number,
 ): RiftForgeResult | RiftBandForgeResult | null {
   if (msg.cmd === 'rift_band_forge') {
-    // The Frame copy rides `frameSlot` (an integer bag index or absent),
-    // validated with Number.isInteger inside the parse.
+    // The Frame copy rides `frameSlot` (a bounded integer bag index or
+    // absent), range-checked with Number.isInteger inside the parse.
     const req = parseRiftBandForgeRequest(msg);
     return req ? sim.riftBandForge(req, pid) : null;
   }

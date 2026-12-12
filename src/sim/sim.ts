@@ -795,7 +795,11 @@ import {
   socketRiftGem as socketRiftGemImpl,
   upgradeRiftItem as upgradeRiftItemImpl,
 } from './rift/progression';
-import { rebuildRiftSlotOnLoad, sanitizeRiftCopyOnLoad } from './rift/rift_copy_load';
+import {
+  rebuildBareWornRiftBands,
+  rebuildRiftSlotOnLoad,
+  sanitizeRiftCopyOnLoad,
+} from './rift/rift_copy_load';
 import { buildRiftFloorView, riftEventMsRemainingFor } from './rift/rift_floor_view';
 import {
   riftLockpickAbort as riftLockpickAbortImpl,
@@ -3014,21 +3018,15 @@ export class Sim {
         // different cause with a different owner.
         if (!owned) continue;
         // Both branches hand back a payload THIS load owns (a fresh clone, or
-        // a fresh rebuild), which is what lets the shared load bound delete
-        // keys in place (item_instance_load.ts). Its arms are the module's
-        // own contract (key count, key length, string values at the top and
-        // one level into rolled/charges, the subtree JSON ceiling under
-        // them): the phase 16 first cut clamped the signer alone and left
-        // the rest of the shape unbounded.
-        //
-        // On the RIFT branch the signer arm is DEAD, and saying so is the
-        // point: sanitizeRiftGearInstance REBUILDS the payload from bounded
-        // progression inputs and never copies a signer across, so nothing
-        // survives there for the name rule to bite on. Rift rebuild FIRST,
-        // then the bound, on BOTH this arm and the bags arm below: the
-        // rebuild reduces a corrupt rift payload to its bounded keys, so an
-        // over-keyed row that still carries a valid rift survives as the
+        // a fresh rebuild), which lets the shared load bound delete keys in
+        // place (item_instance_load.ts owns its arms: key count and length,
+        // string values, the subtree JSON ceiling). On the RIFT branch the
+        // signer arm is DEAD: the rebuild never copies a signer across. Rift
+        // rebuild FIRST, then the bound, on BOTH this arm and the bags arm
+        // below: the rebuild reduces a corrupt rift payload to its bounded
+        // keys, so an over-keyed row carrying a valid rift survives as the
         // rebuilt payload instead of being destroyed by the key-count arm.
+        // A worn band left bare is rebuilt after the loop.
         const { payload: clean, dropped } = sanitizeItemInstancePayloadOnLoad(owned);
         for (const d of dropped) droppedInstanceJunk.push(`equip.${slot}.${d}`);
         if (!clean) continue;
@@ -3041,6 +3039,7 @@ export class Sim {
         const worn = withoutPartyTradeMarker(clean);
         if (worn) meta.equipmentInstance[slot] = worn;
       }
+      rebuildBareWornRiftBands(meta.equipment, meta.equipmentInstance, player.id);
       // The shared tamper ceiling (bags.ts instancedCountCap, same rule as the
       // bank arm below): a counted instanced slot loads capped at what
       // identical-payload merges could legitimately have built, and a

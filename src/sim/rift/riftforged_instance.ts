@@ -41,10 +41,6 @@ export function rebuildRiftforgedBandStats(instance: ItemInstancePayload): void 
   instance.rolled = { quality: 'epic', stats };
 }
 
-export function isRiftforgedBandInstance(itemId: string, instance?: ItemInstancePayload): boolean {
-  return itemId === RIFTFORGED_BAND_ITEM_ID && !!instance?.riftBand;
-}
-
 /** Mint a fresh rank C band for `ownerId`, carrying the Frame's masterwork
  *  mark and loot-quality descriptor. */
 export function createRiftforgedBandInstance(

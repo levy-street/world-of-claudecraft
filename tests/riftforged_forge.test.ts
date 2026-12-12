@@ -17,7 +17,6 @@ import {
   RELEASING_SIGIL_ITEM_ID,
   RIFT_CORE_ITEM_ID,
   RIFT_GEM_SOCKET_FEE,
-  RIFT_GEM_TRANSMUTE_FEE,
   RIFT_SETTING_ITEM_IDS,
   RIFT_TRANSMUTE_PATTERN_PRICE,
   RIFTFORGED_BAND_FRAME_ITEM_ID,
@@ -214,11 +213,11 @@ describe('riftBandForge: insert and remove', () => {
       ok: true,
       op: 'insert',
       gemId: AMBER_B,
-      essenceSpent: RIFT_GEM_SOCKET_FEE.B,
+      essenceSpent: 3, // RIFT_GEM_SOCKET_FEE.B
     });
     const evs = sim.drainEvents();
     expect(logs(evs)).toContain('Rift gem inserted into Riftforged Band: Uncut Amber Rift Gem.');
-    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(10 - RIFT_GEM_SOCKET_FEE.B);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(10 - 3);
     expect(sim.countItem(BEZEL_CLASP_ITEM_ID)).toBe(1);
     expect(sim.countItem(AMBER_B)).toBe(0);
     const inst = band(meta);
@@ -235,6 +234,12 @@ describe('riftBandForge: insert and remove', () => {
     expectRefused(sim, { op: 'insert', socket: 0, gemId: BEZEL_CLASP_ITEM_ID }, 'invalid');
     expectRefused(sim, { op: 'insert', socket: 2, gemId: AMBER_D }, 'wrong_socket');
     expectRefused(sim, { op: 'insert', socket: 0, gemId: CRIMSON_B }, 'wrong_socket');
+    // A held C-rank gem is main only: either secondary socket refuses it, and a
+    // C-rank secondary id does not exist at all.
+    sim.addItem('rift_gem_amber_c', 1);
+    expectRefused(sim, { op: 'insert', socket: 2, gemId: 'rift_gem_amber_c' }, 'wrong_socket');
+    expectRefused(sim, { op: 'insert', socket: 3, gemId: 'rift_gem_amber_c' }, 'wrong_socket');
+    expectRefused(sim, { op: 'insert', socket: 2, gemId: 'rift_gem_crimson_c' }, 'invalid');
     // A rank C band caps gems at B.
     expectRefused(sim, { op: 'insert', socket: 0, gemId: AMBER_A }, 'gem_rank_cap');
     expectRefused(sim, { op: 'insert', socket: 0, gemId: AMBER_B }, 'no_gem');
@@ -269,14 +274,14 @@ describe('riftBandForge: insert and remove', () => {
       ok: true,
       op: 'remove',
       gemId: AMBER_B,
-      essenceSpent: RIFT_GEM_SOCKET_FEE.B,
+      essenceSpent: 3, // RIFT_GEM_SOCKET_FEE.B
     });
     expect(logs(sim.drainEvents())).toContain(
       'Rift gem removed from Riftforged Band: Uncut Amber Rift Gem.',
     );
     expect(sim.countItem(AMBER_B)).toBe(1);
     expect(sim.countItem(RELEASING_SIGIL_ITEM_ID)).toBe(0);
-    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(20 - 2 * RIFT_GEM_SOCKET_FEE.B);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(20 - 2 * 3);
     expect(band(meta).riftBand?.gems).toEqual([null, null, null, null]);
     expect(band(meta).rolled?.stats).toEqual({ sta: 4 });
   });
@@ -360,7 +365,7 @@ describe('riftBandForge: transmute and patterns', () => {
         ok: true,
         gemId: AMBER_B,
         resultItemId: CRIMSON_B,
-        essenceSpent: RIFT_GEM_TRANSMUTE_FEE.B,
+        essenceSpent: 5, // RIFT_GEM_TRANSMUTE_FEE.B
       },
     );
     expect(logs(sim.drainEvents())).toContain(
@@ -368,7 +373,7 @@ describe('riftBandForge: transmute and patterns', () => {
     );
     expect(sim.countItem(AMBER_B)).toBe(0);
     expect(sim.countItem(CRIMSON_B)).toBe(1);
-    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(10 - RIFT_GEM_TRANSMUTE_FEE.B);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(10 - 5);
   });
 
   it('refuses every transmute reason, D/C into a secondary colour included', () => {
@@ -420,7 +425,7 @@ describe('riftBandForge: transmute and patterns', () => {
     expect(sim.riftBandForge({ op: 'buyPattern', colour: 'verdant' })).toMatchObject({
       ok: true,
       resultItemId: pattern,
-      essenceSpent: RIFT_TRANSMUTE_PATTERN_PRICE,
+      essenceSpent: 40, // RIFT_TRANSMUTE_PATTERN_PRICE
     });
     expect(logs(sim.drainEvents())).toContain(
       'Rift pattern purchased: Pattern: Transmute to Verdant.',

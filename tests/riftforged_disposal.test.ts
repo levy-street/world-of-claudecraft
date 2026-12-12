@@ -1,7 +1,7 @@
-// Riftforged Band disposal (docs/design/riftforged-band.md): discard, vendor
-// sale, salvage and disenchant all return every socketed gem to the owner
-// (bags, or a Ravenpost letter when the bags cannot fit them), and a sell
-// plus buyback never duplicates a gem.
+// Riftforged Band disposal (docs/design/riftforged-band.md): discard, salvage
+// and disenchant all return every socketed gem to the owner (bags, or a
+// Ravenpost letter when the bags cannot fit them), and the band is never
+// vendor-sold (noVendorSell: the sale is refused, no buyback row appears).
 import { describe, expect, it } from 'vitest';
 import { bagPools, fitsAll } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
@@ -142,6 +142,31 @@ describe('band disposal returns socketed gems', () => {
     expect(result.ok).toBe(true);
     expect(result.materialItemId).not.toBe('rift_essence');
     expectGemsInBags(sim, pid);
+  });
+
+  it('salvage yield is the bounded epic-armor count, never more for a gemmed band', () => {
+    // baseSalvageYield: epic quality index 4 + floor(required level 20 / 10)
+    // + 1 = 7, plus the one 50/50 bonus unit: always 7 or 8, gems or not.
+    expect(ITEMS[RIFTFORGED_BAND_ITEM_ID]?.quality).toBe('epic');
+    expect(ITEMS[RIFTFORGED_BAND_ITEM_ID]?.requiredLevel).toBe(20);
+    const seen = new Set<number>();
+    const sim = new Sim({ seed: 9, playerClass: 'warrior', autoEquip: false });
+    const pid = sim.playerId;
+    for (let i = 0; i < 24; i++) {
+      const gemmed = i % 2 === 0;
+      const band = gemmed ? bandWithGems(pid) : createRiftforgedBandInstance(pid);
+      sim.addItemInstance(RIFTFORGED_BAND_ITEM_ID, band, pid);
+      const result = resolveSalvage(sim.ctx, pid, RIFTFORGED_BAND_ITEM_ID);
+      expect(result.ok, `salvage ${i}`).toBe(true);
+      expect(result.count, `salvage ${i}`).toBeGreaterThanOrEqual(7);
+      expect(result.count, `salvage ${i}`).toBeLessThanOrEqual(8);
+      expect(sim.ctx.countItem('rift_essence', pid)).toBe(0);
+      seen.add(result.count ?? -1);
+      // Clear the payout so the bags never fill across the loop.
+      const meta = sim.players.get(pid)!;
+      meta.inventory = meta.inventory.filter((s) => s.itemId !== result.materialItemId);
+    }
+    expect([...seen].sort()).toEqual([7, 8]);
   });
 
   it('salvage admission counts the returned gems', () => {

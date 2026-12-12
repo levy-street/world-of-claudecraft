@@ -8,17 +8,25 @@ import { describe, expect, it } from 'vitest';
 import { equippedInstanceWire } from '../server/equipped_instance_wire';
 import { decodeEquippedInstancesWire } from '../src/net/equipped_instances_wire';
 import { sanitizeBankState } from '../src/sim/bank';
+import { STATIONS } from '../src/sim/content/professions';
 import { ITEMS } from '../src/sim/data';
 import { publicInstanceView } from '../src/sim/item_instance_transfer';
 import { itemInstanceLevel } from '../src/sim/item_level';
 import type { LootQualityDescriptor } from '../src/sim/loot_quality/types';
+import { isCommissionEligible, resolveUnbind } from '../src/sim/professions/commission';
 import { RIFT_GEM_RATING, RIFT_GEM_RATING_STAT } from '../src/sim/rift/band_ladder';
 import { createRiftGearInstance } from '../src/sim/rift/progression';
 import { rebuildRiftSlotOnLoad, sanitizeRiftCopyOnLoad } from '../src/sim/rift/rift_copy_load';
 import {
   RIFT_BAND_RANKS,
+  RIFT_GEM_COLOUR_STAT,
   RIFT_GEM_DEFS,
   RIFT_GEM_ITEM_LEVEL_STEP,
+  RIFT_GEM_RANK_PREFIX,
+  RIFT_GEM_SOCKET_FEE,
+  RIFT_GEM_TRANSMUTE_FEE,
+  RIFT_SETTING_ITEM_IDS,
+  RIFT_TRANSMUTE_PATTERN_PRICE,
   RIFTFORGED_BAND_BASE_ITEM_LEVEL,
   RIFTFORGED_BAND_GEM_CAP,
   RIFTFORGED_BAND_ITEM_ID,
@@ -36,7 +44,9 @@ import { Sim } from '../src/sim/sim';
 import { tradeInfoFor } from '../src/sim/social/trade';
 import { cloneItemInstancePayload, type ItemInstancePayload } from '../src/sim/types';
 import { loadVaultSpecialRow } from '../src/sim/vault_slot_ops';
+import { groundHeight } from '../src/sim/world';
 import { wornItemLevel } from '../src/ui/gear_score_view';
+import { buildUnbindView } from '../src/ui/hud/vendor/unbind_view';
 import { t } from '../src/ui/i18n';
 import { itemCombatTooltipLines } from '../src/ui/item_combat_tooltip_view';
 import { itemNumber, itemStatName } from '../src/ui/item_instance_tooltip';
@@ -106,6 +116,82 @@ describe('riftforged band: the pure stat line', () => {
     expect(
       riftforgedBandItemLevel({ rank: 'B', gems: ['rift_gem_golden', null, null, null] }),
     ).toBe(riftforgedBandItemLevel({ rank: 'B', gems: [null, null, 'rift_gem_crimson', null] }));
+  });
+});
+
+// The design tables (docs/design/riftforged-band.md), pinned to LITERALS so a
+// silent retune of a constant fails here rather than moving both sides.
+describe('riftforged band: design table literals', () => {
+  it('pins the Forge fees, the pattern price and the Setting ids', () => {
+    expect(RIFT_GEM_SOCKET_FEE).toEqual({ D: 1, C: 2, B: 3, A: 5, S: 8, SS: 12, SSS: 20 });
+    expect(RIFT_GEM_TRANSMUTE_FEE).toEqual({ D: 2, C: 3, B: 5, A: 8, S: 15, SS: 35, SSS: 60 });
+    expect(RIFT_TRANSMUTE_PATTERN_PRICE).toBe(40);
+    expect(RIFT_SETTING_ITEM_IDS).toEqual({
+      B: 'rift_setting_b',
+      A: 'rift_setting_a',
+      S: 'rift_setting_s',
+    });
+  });
+
+  it('pins every colour to its stat and every rank to its value', () => {
+    expect(RIFT_GEM_COLOUR_STAT).toEqual({
+      amber: 'str',
+      ivory: 'agi',
+      violet: 'int',
+      golden: 'spi',
+      onyx: 'sta',
+      crimson: 'critRating',
+      azure: 'hasteRating',
+      verdant: 'hitRating',
+    });
+    // Rank order D C B A S SS SSS; null where the gem does not exist.
+    const table: Record<string, (number | null)[]> = {
+      amber: [2, 3, 4, 5, 6, 7, 8],
+      ivory: [2, 3, 4, 5, 6, 7, 8],
+      onyx: [2, 3, 4, 5, 6, 7, 8],
+      violet: [3, 5, 6, 8, 9, 10, 12],
+      golden: [3, 5, 6, 8, 9, 10, 12],
+      crimson: [null, null, 9, 12, 15, 18, 21],
+      azure: [null, null, 9, 12, 15, 18, 21],
+      verdant: [null, null, 9, 12, 15, 18, 21],
+    };
+    const ranks = ['D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] as const;
+    let pinned = 0;
+    for (const [colour, values] of Object.entries(table)) {
+      ranks.forEach((rank, i) => {
+        const id = rank === 'A' ? `rift_gem_${colour}` : `rift_gem_${colour}_${rank.toLowerCase()}`;
+        const def = riftGemDef(id);
+        if (values[i] === null) {
+          expect(def, id).toBeUndefined();
+          return;
+        }
+        expect(def?.value, id).toBe(values[i]);
+        expect(def?.rank, id).toBe(rank);
+        pinned++;
+      });
+    }
+    expect(pinned).toBe(RIFT_GEM_DEFS.length);
+    expect(RIFT_GEM_DEFS.length).toBe(5 * 7 + 3 * 5);
+  });
+
+  it('pins the rank prefix on the display name (A has none)', () => {
+    expect(RIFT_GEM_RANK_PREFIX).toEqual({
+      D: 'Cracked',
+      C: 'Clouded',
+      B: 'Uncut',
+      A: '',
+      S: 'Exceptional',
+      SS: 'Magnificent',
+      SSS: 'Transcendent',
+    });
+    expect(ITEMS.rift_gem_amber_d?.name).toBe('Cracked Amber Rift Gem');
+    expect(ITEMS.rift_gem_violet_c?.name).toBe('Clouded Violet Rift Gem');
+    expect(ITEMS.rift_gem_crimson_b?.name).toBe('Uncut Crimson Rift Gem');
+    expect(ITEMS.rift_gem_onyx?.name).toBe('Onyx Rift Gem');
+    expect(ITEMS.rift_gem_crimson?.name).toBe('Crimson Rift Gem');
+    expect(ITEMS.rift_gem_azure_s?.name).toBe('Exceptional Azure Rift Gem');
+    expect(ITEMS.rift_gem_golden_ss?.name).toBe('Magnificent Golden Rift Gem');
+    expect(ITEMS.rift_gem_verdant_sss?.name).toBe('Transcendent Verdant Rift Gem');
   });
 });
 
@@ -241,6 +327,29 @@ describe('riftforged band: character load round trips', () => {
       gems: [null, null, null, null],
     });
     expect(corrupt.meta.equipmentInstance.ring1?.boundTo).toBe(corrupt.pid);
+  });
+
+  it('rebuilds a worn band saved with no payload as an empty bound rank C band', () => {
+    const sim = freshSim();
+    const bare = restore(sim, (s) => {
+      (s.equipment as Record<string, string>).ring2 = BAND;
+      const eq = (s.equipmentInstance ?? {}) as Record<string, ItemInstancePayload>;
+      delete eq.ring2;
+      s.equipmentInstance = eq;
+    });
+    expect(bare.meta.equipment.ring2).toBe(BAND);
+    expect(bare.meta.equipmentInstance.ring2?.riftBand).toEqual({
+      rank: 'C',
+      gems: [null, null, null, null],
+    });
+    expect(bare.meta.equipmentInstance.ring2?.boundTo).toBe(bare.pid);
+    // The rebuilt band prices its rank C Stamina line like any band copy.
+    expect(bare.meta.equipmentInstance.ring2?.rolled?.stats?.sta).toBe(RIFTFORGED_BAND_STAMINA.C);
+    // A plain ring worn bare stays payload-free (the rule is band-only).
+    const plain = restore(sim, (s) => {
+      (s.equipment as Record<string, string>).ring2 = 'seal_of_the_forgewall';
+    });
+    expect(plain.meta.equipmentInstance.ring2).toBeUndefined();
   });
 
   it('restores a bagged band and a buyback band, rebuilding corrupt records empty', () => {
@@ -531,15 +640,109 @@ describe('riftforged band: transfers', () => {
     sim.tradeAccept(b);
     sim.tradeSetOffer([{ itemId: BAND, count: 2 }], 0, a);
     expect(tradeInfoFor(sim.ctx, a)?.myOffer.items ?? []).toEqual([]);
+    // Positive control: the same open trade accepts an ordinary item.
+    sim.addItem('worn_sword', 1, a);
+    sim.tradeSetOffer([{ itemId: 'worn_sword', count: 1 }], 0, a);
+    const offered = (tradeInfoFor(sim.ctx, a)?.myOffer.items ?? []).map((s) => s.itemId);
+    expect(offered).toEqual(['worn_sword']);
+    // And the band mixed into that offer is still dropped.
+    sim.tradeSetOffer(
+      [
+        { itemId: 'worn_sword', count: 1 },
+        { itemId: BAND, count: 1 },
+      ],
+      0,
+      a,
+    );
+    const mixed = (tradeInfoFor(sim.ctx, a)?.myOffer.items ?? []).map((s) => s.itemId);
+    expect(mixed).not.toContain(BAND);
   });
 
   it('a bound band copy never leaves through the mail', () => {
     const { sim, a } = twoPlayers();
+    // Stand the sender at a real mailbox, so only the band rule can refuse.
+    const box = sim.entities.get(sim.postOffice.mailboxIds[0]);
+    const sender = sim.entities.get(a);
+    if (!box || !sender) throw new Error('missing mailbox or sender');
+    sender.pos = { ...box.pos };
+    sender.prevPos = { ...box.pos };
+    sim.rebucket(sender);
     const meta = sim.players.get(a)!;
     meta.copper = 10_000;
+    const count = (id: string) =>
+      meta.inventory.filter((s) => s.itemId === id).reduce((n, s) => n + s.count, 0);
+    const sentCodes = () =>
+      sim
+        .drainEvents()
+        .filter((e) => e.type === 'mailResult')
+        .map((e) => (e as unknown as { code: string }).code);
+    sim.drainEvents();
+
+    // Positive control: an ordinary item leaves through this same mailbox.
+    sim.addItem('worn_sword', 1, a);
+    sim.mailSend('Bru', 'Sword', 'Here.', 0, [{ itemId: 'worn_sword', count: 1 }], a);
+    expect(sentCodes()).toContain('sent');
+    expect(count('worn_sword')).toBe(0);
+
     sim.addItemInstance(BAND, rankABand(a), a);
-    const before = meta.inventory.filter((s) => s.itemId === BAND).length;
+    expect(count(BAND)).toBe(1);
     sim.mailSend('Bru', 'Ring', 'Here.', 0, [{ itemId: BAND, count: 1 }], a);
-    expect(meta.inventory.filter((s) => s.itemId === BAND).length).toBe(before);
+    expect(sentCodes()).not.toContain('sent');
+    expect(count(BAND)).toBe(1);
+  });
+  it('refuses the band on the World Market, on both listing paths', () => {
+    const { sim, a } = twoPlayers();
+    let merchant: { pos: { x: number; z: number } } | undefined;
+    for (const e of sim.entities.values()) if (e.templateId === 'the_merchant') merchant = e;
+    const p = sim.entities.get(a);
+    if (!merchant || !p) throw new Error('missing merchant or seller');
+    p.pos = {
+      x: merchant.pos.x,
+      y: groundHeight(merchant.pos.x, merchant.pos.z, sim.cfg.seed),
+      z: merchant.pos.z,
+    };
+    p.prevPos = { ...p.pos };
+    const errors = () =>
+      sim
+        .drainEvents()
+        .filter((e): e is Extract<typeof e, { type: 'error' }> => e.type === 'error')
+        .map((e) => e.text);
+    sim.drainEvents();
+    expect(ITEMS[BAND]?.noMarketList).toBe(true);
+
+    // Positive control: an ordinary item lists from this same spot.
+    sim.addItem('worn_sword', 1, a);
+    sim.marketList('worn_sword', 1, 500, a);
+    expect(errors()).toEqual([]);
+    expect(sim.marketListings.some((l) => l.itemId === 'worn_sword')).toBe(true);
+
+    const band = rankABand(a);
+    sim.addItemInstance(BAND, band, a);
+    sim.marketList(BAND, 1, 500, a);
+    sim.marketListInstance(BAND, 500, band, a);
+    expect(errors()).toEqual([
+      'That item cannot be listed on the World Market.',
+      'That item cannot be listed on the World Market.',
+    ]);
+    expect(sim.marketListings.some((l) => l.itemId === BAND)).toBe(false);
+    expect(sim.players.get(a)?.inventory.filter((s) => s.itemId === BAND)).toHaveLength(1);
+  });
+
+  it("the Maker's Bond never offers or performs an unbind on the band", () => {
+    const { sim, a } = twoPlayers();
+    const meta = sim.players.get(a)!;
+    meta.copper = 1_000_000;
+    sim.addItemInstance(BAND, rankABand(a), a);
+    expect(meta.inventory.find((s) => s.itemId === BAND)?.instance?.boundTo).toBe(a);
+    expect(isCommissionEligible(ITEMS[BAND])).toBe(false);
+    // Standing at a station master, so only the band rule can refuse.
+    expect(resolveUnbind(STATIONS, meta, STATIONS[0].pos, BAND)).toMatchObject({
+      ok: false,
+      reason: 'unbind_not_eligible',
+    });
+    // Positive control: a bound commission piece IS listed beside it.
+    sim.addItemInstance('worn_sword', { bindOnTrade: true, boundTo: a }, a);
+    const view = buildUnbindView({ inventory: meta.inventory, copper: meta.copper, items: ITEMS });
+    expect(view.rows.map((r) => r.itemId)).toEqual(['worn_sword']);
   });
 });

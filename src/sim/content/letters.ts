@@ -234,9 +234,9 @@ export const RIFT_SPOILS_LETTER: LetterDef = {
   delaySeconds: 0,
 };
 
-// Riftforged Band disposal letter: the socketed gems a discarded, sold,
-// salvaged or disenchanted band returns (rift/riftforged_disposal.ts) that
-// did not fit in the bags. `items` is filled per delivery; the body stays
+// Riftforged Band disposal letter: the socketed gems a discarded, salvaged
+// or disenchanted band returns (rift/riftforged_disposal.ts; the band is
+// never vendor-sold) that did not fit in the bags. `items` is filled per delivery; the body stays
 // count-free so the letterId localizes cleanly.
 export const RIFT_GEMS_RETURNED_LETTER: LetterDef = {
   letterId: 'rift_gems_returned',

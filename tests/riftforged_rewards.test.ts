@@ -129,6 +129,62 @@ describe('first clear: essence and Rift Core per winner', () => {
     expect(sim.countItem(RIFT_CORE_ITEM_ID, hasBand)).toBe(0);
   });
 
+  it('withholds the Core on every held arm: band worn, band in bags, Core in bank', () => {
+    const { sim, pids, boss } = setup(['warrior', 'mage', 'rogue']);
+    const [worn, bagged, bankedCore] = pids;
+    metaOf(sim, worn).equipment.ring1 = RIFTFORGED_BAND_ITEM_ID;
+    sim.addItem(RIFTFORGED_BAND_ITEM_ID, 1, bagged);
+    metaOf(sim, bankedCore).bank.inventory.push({ itemId: RIFT_CORE_ITEM_ID, count: 1 });
+    stubRng(sim, false);
+    awardRiftFirstClearRewards(sim.ctx, boss, 'C', pids);
+    for (const pid of pids) {
+      expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(0);
+      // Every winner is still paid the essence: only the Core is withheld.
+      expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pid)).toBe(RIFT_FIRST_CLEAR_ESSENCE.C);
+    }
+    expect(
+      sim.postOffice.mail.some((m) => m.items.some((s) => s.itemId === RIFT_CORE_ITEM_ID)),
+    ).toBe(false);
+  });
+
+  it('withholds the Core while one already waits in the mail', () => {
+    const { sim, pids, boss } = setup();
+    const meta = metaOf(sim, pids[0]);
+    const pristine = meta.inventory.map((s) => ({ ...s }));
+    fillBags(meta, RIFT_CORE_ITEM_ID);
+    stubRng(sim, false);
+    awardRiftFirstClearRewards(sim.ctx, boss, 'B', pids);
+    const mailedCores = () =>
+      sim.postOffice.mail
+        .flatMap((m) => m.items)
+        .filter((s) => s.itemId === RIFT_CORE_ITEM_ID)
+        .reduce((n, s) => n + s.count, 0);
+    expect(mailedCores()).toBe(1);
+    // Room again: the second clear still grants none, the mailed Core counts as held.
+    meta.inventory = pristine;
+    awardRiftFirstClearRewards(sim.ctx, boss, 'B', pids);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, pids[0])).toBe(0);
+    expect(mailedCores()).toBe(1);
+  });
+
+  it('pays only a live winner; a disconnected winner neither gets paid nor splits the chance', () => {
+    const { sim, pids, boss } = setup();
+    const chances: number[] = [];
+    vi.spyOn(sim.ctx.rng, 'chance').mockImplementation((p: number) => {
+      chances.push(p);
+      return false;
+    });
+    vi.spyOn(sim.ctx.rng, 'next').mockReturnValue(0.99);
+    const mailBefore = sim.postOffice.mail.length;
+    awardRiftFirstClearRewards(sim.ctx, boss, 'S', [pids[0], 999999]);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pids[0])).toBe(RIFT_FIRST_CLEAR_ESSENCE.S);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, pids[0])).toBe(1);
+    expect(sim.postOffice.mail.length).toBe(mailBefore);
+    // ONE live winner: the gem rows roll once, the perKill rows divided by 1
+    // (12.5% and 7.5% whole), then the 20% vault gear roll.
+    expect(chances).toEqual([0.5, 0.15, 0.125, 0.075, 0.2]);
+  });
+
   it('pays only the participants it is handed (losers get none of it)', () => {
     const { sim, pids, boss } = setup(['warrior', 'mage']);
     const [winner, loser] = pids;

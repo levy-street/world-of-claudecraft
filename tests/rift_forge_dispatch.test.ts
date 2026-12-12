@@ -83,6 +83,7 @@ describe('dispatchRiftCommand', () => {
       dispatchRiftCommand(sim as never, { cmd: 'rift_band_forge', ...msg }, 9);
     expect(send({ op: 'forge' })?.ok).toBe(true);
     send({ op: 'forge', frameSlot: 4 });
+    send({ op: 'forge', frameSlot: 255 });
     send({ op: 'insert', socket: 2, gem: 'rift_gem_azure' });
     send({ op: 'remove', socket: 0 });
     send({ op: 'rankUp' });
@@ -91,6 +92,7 @@ describe('dispatchRiftCommand', () => {
     expect(calls).toEqual([
       [{ op: 'forge' }, 9],
       [{ op: 'forge', frameSlot: 4 }, 9],
+      [{ op: 'forge', frameSlot: 255 }, 9],
       [{ op: 'insert', socket: 2, gemId: 'rift_gem_azure' }, 9],
       [{ op: 'remove', socket: 0 }, 9],
       [{ op: 'rankUp' }, 9],
@@ -113,6 +115,9 @@ describe('dispatchRiftCommand', () => {
       { op: 7 },
       { op: 'forge', frameSlot: '2' },
       { op: 'forge', frameSlot: 1.5 },
+      { op: 'forge', frameSlot: -1 },
+      { op: 'forge', frameSlot: 256 },
+      { op: 'forge', frameSlot: Number.MAX_SAFE_INTEGER },
       { op: 'insert', socket: 4, gem: 'rift_gem_azure' },
       { op: 'insert', socket: -1, gem: 'rift_gem_azure' },
       { op: 'insert', socket: 1.5, gem: 'rift_gem_azure' },

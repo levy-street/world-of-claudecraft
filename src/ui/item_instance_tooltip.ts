@@ -174,9 +174,11 @@ export function instanceBindingLines(
   instance?: ItemInstancePayload,
   kind?: ItemDef['kind'],
 ): string {
-  // A Riftbound band is owner-bound personal reward gear, not a commission:
-  // its own Soulbound line (rift_band_tooltip.ts) states the bind.
-  if (!instance || instance.rift || !isCommissionEligibleKind(kind)) return '';
+  // A Riftbound band (legacy rift or Riftforged riftBand) is owner-bound
+  // personal reward gear, not a commission: its own bind line states it.
+  if (!instance || instance.rift || instance.riftBand || !isCommissionEligibleKind(kind)) {
+    return '';
+  }
   if (instance.boundTo !== undefined) {
     return `<div class="tt-sub" style="color:var(--gold)">${esc(t('hudChrome.crafting.commissionBound'))}</div>`;
   }

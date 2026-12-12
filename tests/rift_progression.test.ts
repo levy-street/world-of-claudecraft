@@ -152,6 +152,25 @@ describe('Rift band progression: the forge pair', () => {
     );
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(1);
   });
+
+  it('refuses every new Riftforged gem it is handed, held or not (A-rank secondaries only)', () => {
+    const sim = new Sim({ seed: 739, playerClass: 'warrior', autoEquip: false });
+    moveToRiftForge(sim);
+    const gear = createRiftGearInstance('rift-new-gems', 'S', 'warrior', sim.player.id);
+    sim.addItemInstance(gear.itemId, gear.instance);
+    // A B-rank secondary and an A-rank MAIN gem: real held gems, wrong family.
+    for (const gemId of ['rift_gem_crimson_b', 'rift_gem_amber']) {
+      sim.addItem(gemId, 1);
+      expect(sim.socketRiftGem(gear.itemId, gemId), gemId).toEqual(
+        expect.objectContaining({ ok: false, reason: 'invalid_gem' }),
+      );
+      expect(sim.countItem(gemId), gemId).toBe(1);
+    }
+    expect(bandSlot(sim, gear.itemId).instance?.rift?.gems).toEqual([]);
+    // Control: the legacy A-rank secondary gem still sockets on the same band.
+    sim.addItem(CRIMSON, 1);
+    expect(sim.socketRiftGem(gear.itemId, CRIMSON).ok).toBe(true);
+  });
 });
 
 describe('Rift band progression: worn', () => {

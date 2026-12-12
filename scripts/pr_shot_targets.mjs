@@ -21060,6 +21060,26 @@ export const TARGETS = [
           sim.addItem('rift_essence', 9);
           sim.addItem('rift_gem_verdant', 1);
         } catch {}
+        // The Riftforged Band (docs/design/riftforged-band.md), forged and
+        // socketed through the real Forge ops so its band section renders a
+        // live copy: two gems set, spare gems, a Setting and the consumables
+        // in the bags. A branch without the band (the BEFORE frame) skips this.
+        try {
+          if (typeof sim.riftBandForge === 'function') {
+            sim.addItem('rift_core', 1);
+            sim.addItem('riftforged_band_frame', 1);
+            sim.addItem('rift_essence', 60);
+            sim.addItem('bezel_clasp', 3);
+            sim.addItem('releasing_sigil', 1);
+            sim.addItem('rift_setting_b', 1);
+            sim.addItem('rift_gem_amber_b', 1);
+            sim.addItem('rift_gem_crimson_b', 1);
+            sim.addItem('rift_gem_onyx_c', 1);
+            sim.riftBandForge({ op: 'forge' });
+            sim.riftBandForge({ op: 'insert', socket: 0, gemId: 'rift_gem_amber_b' });
+            sim.riftBandForge({ op: 'insert', socket: 2, gemId: 'rift_gem_crimson_b' });
+          }
+        } catch {}
         game.hud.openRiftForge();
         return { ok: true, npc: !!forge };
       }, scene === 'window');
