@@ -1453,12 +1453,13 @@ export function buyItem(
   }
   // Faction standing gate (FACTION_VENDOR_GATES): the row is sold only once
   // the buyer's standing with the faction meets or exceeds the required threshold.
-  // The seller is the faction whose marks pay (the same fallback the charge below
-  // uses), so an allied row's standing discount reads that faction's standing.
+  // The seller is the quartermaster whose marks pay, so an allied row's standing
+  // discount reads that faction's standing. The vendor window passes the same
+  // vendorFactionForNpc seller, so a non-quartermaster seller is full price in both.
   const factionGate = resolveFactionVendorRowGate(
     itemId,
     meta.factions,
-    vendorFactionForNpc(npc.templateId) ?? 'church_order',
+    vendorFactionForNpc(npc.templateId),
   );
   if (factionGate.locked && factionGate.requirement) {
     const title = STANDING_TIER_LABELS[factionGate.requirement.standingTier];

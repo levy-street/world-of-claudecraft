@@ -184,6 +184,24 @@ describe('saving the switch timer and the set-aside maps', () => {
     expect(back.treasureMap).toEqual(first);
   });
 
+  it('drops a set-aside mark at the followed rarity when a damaged save holds both', () => {
+    const { sim, meta, use } = world();
+    use('rare');
+    const followed = { ...meta.treasureMap! };
+    const other = TREASURE_SITES.find((site) => site.id !== followed.siteId)!.id;
+    const state = JSON.parse(JSON.stringify(sim.serializeCharacter(sim.playerId)));
+    state.worldQuests.treasureMapFocus = {
+      setAside: {
+        rare: { siteId: followed.siteId, seed: followed.seed },
+        epic: { siteId: other, seed: 7 },
+      },
+    };
+    const host = new Sim({ seed: 9, playerClass: 'warrior', noPlayer: true, autoEquip: false });
+    const back = host.players.get(host.addPlayer('warrior', 'Back', { state }))!;
+    expect(back.treasureMap).toEqual(followed);
+    expect(back.treasureMapFocus).toEqual({ setAside: { epic: { siteId: other, seed: 7 } } });
+  });
+
   it('saves nothing new for a character that never switched', () => {
     const { sim, use } = world();
     use('common');

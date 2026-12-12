@@ -26,6 +26,7 @@ import {
   sanitizeTreasureMapFocus,
   savedTreasureMapFocus,
   type TreasureMapFocus,
+  takeSetAsideMark,
 } from './treasure_map_focus';
 import {
   sanitizeTreasureMap,
@@ -189,6 +190,9 @@ export function restoreWorldQuestState(
   meta.treasureMap = sanitizeTreasureMap(saved?.treasureMap);
   const treasureMapFocus = sanitizeTreasureMapFocus(saved?.treasureMapFocus);
   if (treasureMapFocus) meta.treasureMapFocus = treasureMapFocus;
+  // The followed rarity is never also set aside: a damaged save holding both would
+  // hand the same site and vault seed back after the dig.
+  if (meta.treasureMap) takeSetAsideMark(meta, meta.treasureMap.rarity);
   meta.vaultAttempt = sanitizeVaultAttempt(saved?.vaultAttempt, meta.characterId);
   meta.vaultAttemptSeq = Math.max(
     meta.vaultAttempt ? Number(meta.vaultAttempt.id.split(':')[1]) : 0,
