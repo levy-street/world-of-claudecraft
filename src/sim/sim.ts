@@ -10995,9 +10995,8 @@ export class Sim {
 
   // The primary player's active procedural Rift floor for the offline IWorld read.
   get riftFloor(): import('../world_api/dungeons').RiftFloorView | null {
-    // The renderer reads this per frame (camera clamp, per-entity ground
-    // reference): cache the derived view per tick instead of reallocating it
-    // and re-searching riftEvents on every read.
+    // Read per frame by the renderer (camera clamp, per-entity ground reference): cache the
+    // derived view per tick instead of reallocating it and re-searching riftEvents each read.
     if (this.riftFloorViewTick === this.tickCount) return this.riftFloorView;
     this.riftFloorViewTick = this.tickCount;
     this.riftFloorView = buildRiftFloorView(this.ctx);
