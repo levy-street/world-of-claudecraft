@@ -283,7 +283,7 @@ describe('RiftForgeWindow', () => {
   it('quotes the Riftwright greeting with the class spliced in', () => {
     win.open();
     const greeting = root.querySelector('.rf-greeting')?.textContent ?? '';
-    expect(greeting).toContain('A Riftbound band remembers the break that made it');
+    expect(greeting).toContain('I will forge you a Riftforged Band');
     expect(greeting).not.toContain('$C');
   });
 
@@ -509,6 +509,35 @@ describe('RiftForgeWindow', () => {
       expect(root.querySelector('.rf-status')?.textContent).toContain('The forge refused');
     });
 
+    it('skips the done line when the event lacks a field the sentence names', () => {
+      inventory = [{ itemId: RIFTFORGED_BAND_ITEM_ID, count: 1, instance: band() }];
+      win.open();
+      const done = (ev: Record<string, unknown>) =>
+        win.onBandResult({ type: 'riftBandForgeResult', pid: 1, ok: true, ...ev } as Extract<
+          SimEvent,
+          { type: 'riftBandForgeResult' }
+        >);
+      const status = () => root.querySelector('.rf-status')?.textContent ?? '';
+      for (const ev of [
+        { op: 'insert' },
+        { op: 'remove' },
+        { op: 'rankUp' },
+        { op: 'transmute', gemId: onyxD },
+        { op: 'transmute', resultItemId: amberB },
+        { op: 'buyPattern' },
+      ]) {
+        done(ev);
+        expect(status(), JSON.stringify(ev)).toBe('');
+      }
+      // The complete events still speak, and forge names nothing.
+      done({ op: 'insert', gemId: onyxD });
+      expect(status()).toBe('Socketed Cracked Onyx Rift Gem.');
+      done({ op: 'rankUp', rank: 'B' });
+      expect(status()).toBe('Your band is now rank B.');
+      done({ op: 'forge' });
+      expect(status()).toBe('Forged your Riftforged Band.');
+    });
+
     it('speaks a synchronous offline refusal and releases the controls', async () => {
       bandOutcome = { ok: false, op: 'forge', reason: 'too_far' };
       inventory = [
@@ -607,5 +636,61 @@ describe('RiftForgeWindow', () => {
       win.open();
       expect(btn('[data-band-buy="azure"]')?.disabled).toBe(true);
     });
+
+    it('keeps the frame and insert picks, and the focus, across a mid-pick re-render', () => {
+      const onyxC = riftGemItemId('onyx', 'C');
+      inventory = [
+        { itemId: RIFT_CORE_ITEM_ID, count: 1 },
+        { itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1 },
+        { itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1 },
+      ];
+      win.open();
+      const frames = () => root.querySelector<HTMLSelectElement>('[data-frame]');
+      // The default is the newest Frame; the player picks the older one.
+      expect(frames()?.value).toBe('2');
+      const framePick = expectEl(frames());
+      framePick.value = '1';
+      framePick.dispatchEvent(new Event('change'));
+      framePick.focus();
+      // A loot pickup repaints the whole window (Hud.repaintOpenServiceWindows).
+      inventory = [...inventory, { itemId: 'linen_cloth', count: 1 }];
+      win.render();
+      expect(frames()?.value).toBe('1');
+      expect(document.activeElement).toBe(frames());
+
+      // The band's empty socket: two fitting gems, the player picks the second.
+      inventory = [
+        { itemId: RIFTFORGED_BAND_ITEM_ID, count: 1, instance: band('C') },
+        { itemId: onyxD, count: 1 },
+        { itemId: onyxC, count: 1 },
+        { itemId: BEZEL_CLASP_ITEM_ID, count: 1 },
+        { itemId: RIFT_ESSENCE_ITEM_ID, count: 10 },
+      ];
+      win.render();
+      const insertPick = () => root.querySelector<HTMLSelectElement>('[data-band-insert-gem="1"]');
+      const defaultPick = expectEl(insertPick()).value;
+      const other = [onyxD, onyxC].find((id) => id !== defaultPick) ?? onyxC;
+      const gemPick = expectEl(insertPick());
+      gemPick.value = other;
+      gemPick.dispatchEvent(new Event('change'));
+      gemPick.focus();
+      inventory = [...inventory, { itemId: 'linen_cloth', count: 1 }];
+      win.render();
+      expect(insertPick()?.value).toBe(other);
+      expect(document.activeElement).toBe(insertPick());
+      // Socket 0 kept its own default: the pick is per socket.
+      expect(root.querySelector<HTMLSelectElement>('[data-band-insert-gem="0"]')?.value).toBe(
+        defaultPick,
+      );
+      // A pick that leaves the bags falls back to the first insertable gem.
+      inventory = inventory.filter((slot) => slot.itemId !== other);
+      win.render();
+      expect(insertPick()?.value).toBe(defaultPick);
+    });
   });
 });
+
+function expectEl<T extends Element>(el: T | null): T {
+  if (!el) throw new Error('missing element');
+  return el;
+}

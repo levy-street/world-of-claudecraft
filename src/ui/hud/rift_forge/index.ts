@@ -1,6 +1,7 @@
 // The Rift Forge domain (docs/design/rift-mode.md, "Progression"): the
 // Riftwright's window over the sim's forge pair and the Riftforged Band
-// Forge operations. Two pure cores + one thin painter.
+// Forge operations. Two pure cores + one thin painter (the window), which
+// composes the Riftforged Band section (riftforged_band_section.ts).
 
 export {
   buildRiftForgeView,

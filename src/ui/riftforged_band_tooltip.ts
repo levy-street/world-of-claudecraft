@@ -48,7 +48,9 @@ function descLine(text: string): string {
   return `<div class="tt-desc">${esc(text)}</div>`;
 }
 
-function gemStatText(gem: RiftGemDef): string {
+/** A gem's stat line, e.g. "+6 Strength": the ONE source the tooltip and the
+ *  Rift Forge window (hud/rift_forge/riftforged_band_section.ts) share. */
+export function riftGemStatText(gem: RiftGemDef): string {
   return t('itemUi.tooltip.stat', { value: itemNumber(gem.value), stat: itemStatName(gem.stat) });
 }
 
@@ -81,7 +83,7 @@ export function riftforgedBandTooltipLines(instance?: ItemInstancePayload): stri
       html += `<div class="tt-green">${esc(
         t('hudChrome.itemTooltip.riftforgedSocketGem', {
           gem: itemDisplayName(item),
-          bonus: gemStatText(gem),
+          bonus: riftGemStatText(gem),
         }),
       )}</div>`;
       return;
@@ -119,7 +121,7 @@ export function riftforgedGemTooltipLines(item: ItemDef, legacyBandGem: boolean)
       : band
         ? subLine(t('hudChrome.itemTooltip.riftforgedGemBandMin', { rank: band }))
         : '') +
-    `<div class="tt-green">${esc(gemStatText(gem))}</div>` +
+    `<div class="tt-green">${esc(riftGemStatText(gem))}</div>` +
     (legacyBandGem ? subLine(t('hudChrome.itemTooltip.riftforgedGemLegacyBand')) : '')
   );
 }
@@ -127,7 +129,8 @@ export function riftforgedGemTooltipLines(item: ItemDef, legacyBandGem: boolean)
 /** The band rank a band is made at (the Forge mints rank C). */
 const FORGED_BAND_RANK = RIFT_BAND_RANKS[0];
 
-const COLOUR_KEY: Readonly<Record<RiftGemColour, TranslationKey>> = {
+/** The localized colour name key per gem colour (tooltip and Forge window). */
+export const RIFT_GEM_COLOUR_KEY: Readonly<Record<RiftGemColour, TranslationKey>> = {
   amber: 'hudChrome.riftForge.band.colour.amber',
   ivory: 'hudChrome.riftForge.band.colour.ivory',
   violet: 'hudChrome.riftForge.band.colour.violet',
@@ -202,7 +205,7 @@ export function riftforgedItemTooltipLines(item: ItemDef): string {
   }
   const colour = riftTransmutePatternColour(id);
   if (colour) {
-    const name = t(COLOUR_KEY[colour]);
+    const name = t(RIFT_GEM_COLOUR_KEY[colour]);
     // A D or C gem has no secondary colour to become (riftTransmuteResult).
     const lowRankBarred =
       riftGemKindOf(colour) === 'secondary' &&
