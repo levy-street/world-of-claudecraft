@@ -5452,7 +5452,7 @@ export const zh_TW: EnTranslations = {
       "riftforgedSigilUse": "在裂隙熔爐中從你的裂隙鍛造之戒取下寶石時消耗。寶石會回到你的背包。",
       "riftforgedEssenceFee": "每次使用還需花費{min}到{max}個裂隙精華，取決於寶石等級",
       "riftforgedPatternUse": "使用：學會在裂隙熔爐中將裂隙寶石轉化為同等級的{colour}寶石",
-      "riftforgedPatternRequires": "學習和轉化均需要珠寶設計",
+      "riftforgedPatternRequires": "學習需要珠寶設計。學會後永久有效。",
       "riftforgedPatternNoLowRank": "D級和C級寶石無法轉化為{colour}寶石",
       "riftforgedTransmuteFee": "每次轉化花費{min}到{max}個裂隙精華，取決於寶石等級",
       "statEnchanted": "+{value} {stat}（附魔）",

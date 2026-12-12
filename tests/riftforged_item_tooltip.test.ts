@@ -104,7 +104,9 @@ describe('riftforged band items: tooltip use lines', () => {
           `Use: Teaches you to transmute a Rift gem into a ${name} gem of the same rank at the Rift Forge`,
         ),
       );
-      expect(html, id).toContain(esc('Requires Jewelcrafting to learn and to transmute'));
+      expect(html, id).toContain(
+        esc('Requires Jewelcrafting to learn. Once learned, it works forever.'),
+      );
       expect(html, id).toContain(
         esc('Each transmute costs 2 to 60 Rift Essence, by the rank of the gem'),
       );

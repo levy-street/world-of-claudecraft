@@ -5452,7 +5452,7 @@ export const ko_KR: EnTranslations = {
       "riftforgedSigilUse": "균열의 화로에서 균열 단조 반지의 보석을 뺄 때 소모됩니다. 보석은 가방으로 돌아갑니다.",
       "riftforgedEssenceFee": "사용할 때마다 보석 등급에 따라 균열 정수 {min}개에서 {max}개가 추가로 듭니다",
       "riftforgedPatternUse": "사용 효과: 균열의 화로에서 균열 보석을 같은 등급의 {colour} 보석으로 변환하는 법을 배웁니다",
-      "riftforgedPatternRequires": "배우고 변환하려면 보석세공이 필요합니다",
+      "riftforgedPatternRequires": "배우려면 보석세공이 필요합니다. 한 번 배우면 영구히 사용할 수 있습니다.",
       "riftforgedPatternNoLowRank": "D 등급과 C 등급 보석은 {colour} 보석이 될 수 없습니다",
       "riftforgedTransmuteFee": "변환할 때마다 보석 등급에 따라 균열 정수 {min}개에서 {max}개가 듭니다",
       "statEnchanted": "+{value} {stat} (마법부여)",

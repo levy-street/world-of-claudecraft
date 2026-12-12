@@ -15085,7 +15085,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '每次使用還需花費{min}到{max}個裂隙精華，取決於寶石等級',
   'hudChrome.itemTooltip.riftforgedPatternUse':
     '使用：學會在裂隙熔爐中將裂隙寶石轉化為同等級的{colour}寶石',
-  'hudChrome.itemTooltip.riftforgedPatternRequires': '學習和轉化均需要珠寶設計',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': '學習需要珠寶設計。學會後永久有效。',
   'hudChrome.itemTooltip.riftforgedPatternNoLowRank': 'D級和C級寶石無法轉化為{colour}寶石',
   'hudChrome.itemTooltip.riftforgedTransmuteFee':
     '每次轉化花費{min}到{max}個裂隙精華，取決於寶石等級',

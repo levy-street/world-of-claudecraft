@@ -5452,7 +5452,7 @@ export const ja_JP: EnTranslations = {
       "riftforgedSigilUse": "リフトの炉でリフト鍛造の指輪から宝石を取り外すときに消費する。宝石はカバンに戻る。",
       "riftforgedEssenceFee": "使用するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する",
       "riftforgedPatternUse": "使用: リフトの炉でリフト宝石を同じランクの{colour}の宝石に変成する方法を習得する",
-      "riftforgedPatternRequires": "習得と変成には宝石細工が必要",
+      "riftforgedPatternRequires": "習得には宝石細工が必要。一度習得すれば永久に使える。",
       "riftforgedPatternNoLowRank": "DランクとCランクの宝石は{colour}に変成できない",
       "riftforgedTransmuteFee": "変成するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する",
       "statEnchanted": "+{value} {stat}（エンチャント）",

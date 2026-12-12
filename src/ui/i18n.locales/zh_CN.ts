@@ -15085,7 +15085,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '每次使用还需花费{min}到{max}个裂隙精华，取决于宝石等级',
   'hudChrome.itemTooltip.riftforgedPatternUse':
     '使用：学会在裂隙熔炉中将裂隙宝石转化为同等级的{colour}宝石',
-  'hudChrome.itemTooltip.riftforgedPatternRequires': '学习和转化均需要珠宝加工',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': '学习需要珠宝加工。学会后永久有效。',
   'hudChrome.itemTooltip.riftforgedPatternNoLowRank': 'D级和C级宝石无法转化为{colour}宝石',
   'hudChrome.itemTooltip.riftforgedTransmuteFee':
     '每次转化花费{min}到{max}个裂隙精华，取决于宝石等级',

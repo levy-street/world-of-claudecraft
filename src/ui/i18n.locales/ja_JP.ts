@@ -14141,7 +14141,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '使用するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する',
   'hudChrome.itemTooltip.riftforgedPatternUse':
     '使用: リフトの炉でリフト宝石を同じランクの{colour}の宝石に変成する方法を習得する',
-  'hudChrome.itemTooltip.riftforgedPatternRequires': '習得と変成には宝石細工が必要',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': '習得には宝石細工が必要。一度習得すれば永久に使える。',
   'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
     'DランクとCランクの宝石は{colour}に変成できない',
   'hudChrome.itemTooltip.riftforgedTransmuteFee':

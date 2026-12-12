@@ -16081,7 +16081,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemTooltip.riftforgedSigilUse': 'Расходуется при извлечении самоцвета из вашего кованого кольца разлома в Горне разлома. Самоцвет возвращается в сумки.',
   'hudChrome.itemTooltip.riftforgedEssenceFee': 'Каждое использование также стоит от {min} до {max} эссенции разлома в зависимости от ранга самоцвета',
   'hudChrome.itemTooltip.riftforgedPatternUse': 'Использование: обучает превращать самоцвет разлома в самоцвет цвета «{colour}» того же ранга в Горне разлома',
-  'hudChrome.itemTooltip.riftforgedPatternRequires': 'Для изучения и превращения требуется ювелирное дело',
+  'hudChrome.itemTooltip.riftforgedPatternRequires': 'Для изучения требуется ювелирное дело. Изученный узор действует навсегда.',
   'hudChrome.itemTooltip.riftforgedPatternNoLowRank': 'Самоцветы рангов D и C нельзя превратить в цвет «{colour}»',
   'hudChrome.itemTooltip.riftforgedTransmuteFee': 'Каждое превращение стоит от {min} до {max} эссенции разлома в зависимости от ранга самоцвета',
   'sim.rift.alreadyCleared': 'Этот разлом уже закрыла группа {names}.',

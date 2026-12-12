@@ -82,7 +82,7 @@ All gems trade. No class restriction on any gem.
 |---|---|---|
 | Insert gem | 1 Bezel Clasp + the gem | 1 / 2 / 3 / 5 / 8 / 12 / 20 |
 | Remove gem (gem returns to bags) | 1 Releasing Sigil | 1 / 2 / 3 / 5 / 8 / 12 / 20 |
-| Transmute gem | the gem; requires the target colour's transmute pattern learned and Jewelcrafting held | 2 / 3 / 5 / 8 / 15 / 35 / 60 |
+| Transmute gem | the gem; requires the target colour's transmute pattern learned (Jewelcrafting gates learning only; a learned pattern works forever) | 2 / 3 / 5 / 8 / 15 / 35 / 60 |
 
 Insert rules: main gems go in main sockets, secondary gems in secondary sockets, rank at or
 below the band's cap, socket must be empty. Transmute rules: the output colour must differ

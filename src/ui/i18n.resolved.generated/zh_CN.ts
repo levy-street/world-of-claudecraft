@@ -5452,7 +5452,7 @@ export const zh_CN: EnTranslations = {
       "riftforgedSigilUse": "在裂隙熔炉中从你的裂隙锻造之戒取下宝石时消耗。宝石会回到你的背包。",
       "riftforgedEssenceFee": "每次使用还需花费{min}到{max}个裂隙精华，取决于宝石等级",
       "riftforgedPatternUse": "使用：学会在裂隙熔炉中将裂隙宝石转化为同等级的{colour}宝石",
-      "riftforgedPatternRequires": "学习和转化均需要珠宝加工",
+      "riftforgedPatternRequires": "学习需要珠宝加工。学会后永久有效。",
       "riftforgedPatternNoLowRank": "D级和C级宝石无法转化为{colour}宝石",
       "riftforgedTransmuteFee": "每次转化花费{min}到{max}个裂隙精华，取决于宝石等级",
       "statEnchanted": "+{value} {stat}（附魔）",

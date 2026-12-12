@@ -346,12 +346,13 @@ describe('riftBandForge: transmute and patterns', () => {
     const w = world();
     w.meta.knownRecipes.add(riftTransmuteKnownKey('onyx'));
     w.meta.knownRecipes.add(riftTransmuteKnownKey('crimson'));
-    w.meta.craftSkills.jewelcrafting = 1;
     return w;
   }
 
   it('turns a gem into the same rank in the learned colour for the exact fee', () => {
-    const { sim } = transmuteWorld();
+    const { sim, meta } = transmuteWorld();
+    // A learned pattern works forever: no Jewelcrafting is held here.
+    expect(meta.craftSkills.jewelcrafting ?? 0).toBe(0);
     sim.addItem(AMBER_B, 1);
     sim.addItem(RIFT_ESSENCE_ITEM_ID, 10);
     expect(sim.riftBandForge({ op: 'transmute', gemId: AMBER_B, colour: 'crimson' })).toMatchObject(
@@ -382,12 +383,6 @@ describe('riftBandForge: transmute and patterns', () => {
       'bad_transmute',
     );
     expectRefused(sim, { op: 'transmute', gemId: AMBER_D, colour: 'violet' }, 'pattern_unknown');
-    // A learned pattern stops working once Jewelcrafting is no longer held.
-    sim.addItem(RIFT_ESSENCE_ITEM_ID, 50);
-    meta.craftSkills.jewelcrafting = 0;
-    expectRefused(sim, { op: 'transmute', gemId: AMBER_D, colour: 'onyx' }, 'pattern_unknown');
-    meta.craftSkills.jewelcrafting = 1;
-    sim.removeItem(RIFT_ESSENCE_ITEM_ID, 50);
     expectRefused(sim, { op: 'transmute', gemId: AMBER_B, colour: 'onyx' }, 'no_gem');
     expectRefused(sim, { op: 'transmute', gemId: AMBER_D, colour: 'onyx' }, 'insufficient_essence');
     sim.addItem(RIFT_ESSENCE_ITEM_ID, 50);

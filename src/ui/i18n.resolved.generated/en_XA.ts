@@ -5452,7 +5452,7 @@ export const en_XA: EnTranslations = {
       "riftforgedSigilUse": "[Šþéñţ ţó ŕéɱóʋé á ĝéɱ ƒŕóɱ ýóúŕ Ŕíƒţƒóŕĝéð Ɓáñð áţ ţĥé Ŕíƒţ Ƒóŕĝé. Ţĥé ĝéɱ ŕéţúŕñš ţó ýóúŕ ƀáĝš.]",
       "riftforgedEssenceFee": "[Éáçĥ úšé áļšó çóšţš {min} ţó {max} Ŕíƒţ Éššéñçé, ƀý ţĥé ŕáñķ óƒ ţĥé ĝéɱ]",
       "riftforgedPatternUse": "[Úšé: Ţéáçĥéš ýóú ţó ţŕáñšɱúţé á Ŕíƒţ ĝéɱ íñţó á {colour} ĝéɱ óƒ ţĥé šáɱé ŕáñķ áţ ţĥé Ŕíƒţ Ƒóŕĝé]",
-      "riftforgedPatternRequires": "[Ŕéɋúíŕéš Ĵéŵéļçŕáƒţíñĝ ţó ļéáŕñ áñð ţó ţŕáñšɱúţé]",
+      "riftforgedPatternRequires": "[Ŕéɋúíŕéš Ĵéŵéļçŕáƒţíñĝ ţó ļéáŕñ. Óñçé ļéáŕñéð, íţ ŵóŕķš ƒóŕéʋéŕ.]",
       "riftforgedPatternNoLowRank": "[Ð-ŕáñķ áñð Ç-ŕáñķ ĝéɱš çáññóţ ƀéçóɱé {colour}]",
       "riftforgedTransmuteFee": "[Éáçĥ ţŕáñšɱúţé çóšţš {min} ţó {max} Ŕíƒţ Éššéñçé, ƀý ţĥé ŕáñķ óƒ ţĥé ĝéɱ]",
       "statEnchanted": "[+{value} {stat} (Éñçĥáñţéð)]",

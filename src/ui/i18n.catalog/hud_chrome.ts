@@ -7050,7 +7050,7 @@ export const hudChromeStrings = {
     riftforgedEssenceFee: 'Each use also costs {min} to {max} Rift Essence, by the rank of the gem',
     riftforgedPatternUse:
       'Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge',
-    riftforgedPatternRequires: 'Requires Jewelcrafting to learn and to transmute',
+    riftforgedPatternRequires: 'Requires Jewelcrafting to learn. Once learned, it works forever.',
     riftforgedPatternNoLowRank: 'D-rank and C-rank gems cannot become {colour}',
     riftforgedTransmuteFee:
       'Each transmute costs {min} to {max} Rift Essence, by the rank of the gem',
