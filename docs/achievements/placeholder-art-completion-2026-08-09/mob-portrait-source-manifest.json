@@ -6,17 +6,17 @@
     "bytes": 1510,
     "sha256": "bb0b6bacba9acb12568c3bbbe536e4442cb2964266cffef890f27ee4915dcf2a"
   },
-  "rendererFingerprint": "62769378878f05d6b44a916bdb3145f710872f92ef9e6ab6bfd2d72385fd01ef",
+  "rendererFingerprint": "b3847dc5da59ba438e3e3ca5a250d64ad1c49cf89fb67b82e086144510c52a7b",
   "renderEnv": {
     "schemaVersion": 1,
-    "platform": "darwin",
-    "arch": "arm64",
+    "platform": "linux",
+    "arch": "x64",
     "gpuVendor": "Google Inc. (Google)",
-    "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
-    "browserMajor": "156",
-    "browserVersion": "Chrome/156.0.8078.74",
+    "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browserMajor": "159",
+    "browserVersion": "Chrome/159.0.8154.58",
     "requestedBackend": "swiftshader",
-    "fingerprint": "9d557a3eb124d4b56ba598134261e432742c42c2c3e6c918df522c59de3d290d"
+    "fingerprint": "9b6bd3169ff6da26a8a54948d39f2928a88016b86e15c13449a0eb8cd32d96d9"
   },
   "renderer": {
     "trackedFiles": [
@@ -38,8 +38,8 @@
     ],
     "browserBundle": {
       "entry": "scripts/wiki/stills_render_entry.js",
-      "bytes": 6843349,
-      "sha256": "7622f08da9908015ba1a13363086c172379fbd1cccba48ad3ec51b64ea672518",
+      "bytes": 6846812,
+      "sha256": "1d6a878c0e065c8e8ddb48f53795ef9986eebde41b9d8b3305b09a03a4509316",
       "esbuildVersion": "0.28.1"
     },
     "output": {
@@ -51,7 +51,7 @@
       "backdrop": "scripts/lib/mob_portrait_background.mjs"
     }
   },
-  "portraitCount": 360,
+  "portraitCount": 379,
   "portraits": [
     {
       "id": "acolyte_tessa",
@@ -9511,6 +9511,40 @@
       }
     },
     {
+      "id": "rift_grave_shade",
+      "family": "undead",
+      "finderEncounter": false,
+      "visualKey": "mob_ghost",
+      "renderSpec": {
+        "model": {
+          "url": "models/creatures/ghost.glb",
+          "path": "public/models/creatures/ghost.glb",
+          "bytes": 78548,
+          "sha256": "553f37c4127b524bdf484e93acca4aeace00e100c7df0c7a7f4e5b5da4d54efc"
+        },
+        "idle": "Flying_Idle",
+        "height": 1.6,
+        "yaw": null,
+        "hover": 0.4,
+        "show": null,
+        "attach": [],
+        "weaponFix": null,
+        "tintStrength": 0.55
+      },
+      "tint": {
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#9fe8c8",
+        "strength": 0.55
+      },
+      "sourceFingerprint": "52ad9082760c803b18a5d2efec8016980b62a1ac6b1a2f83de03ff8066a2eac0",
+      "output": {
+        "path": "public/ui/mobs/rift_grave_shade.webp",
+        "bytes": 1884,
+        "sha256": "b3d15c2efc2a1ba9a2a73216e994d7b10d37ef8e6fed6f144479a1ceb5b5eda3"
+      }
+    },
+    {
       "id": "rift_hellguard",
       "family": "demon",
       "finderEncounter": false,
@@ -10036,6 +10070,1440 @@
         "path": "public/ui/mobs/rift_void_acolyte.webp",
         "bytes": 2006,
         "sha256": "4fc3b10e22d99c6851fdf65454fb4906113b1f7036e639941f3e5d5dfdc8a0ff"
+      }
+    },
+    {
+      "id": "rift_void_reflection_druid",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_druid",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_druid_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_druid_medium.glb",
+            "bytes": 680952,
+            "sha256": "d2559ce6c0c03710c1fbd2ce754278628f99a3f8c27bf6bf7ddc2ccc4160ffdf"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "c71d2467f2fc64c5c1873152f416ec295297289b92328d8807375c859c4fd0d9",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_druid.webp",
+        "bytes": 3126,
+        "sha256": "19d885f69cd6085fdbd8f4600f770c23350dcaea8060565e47c0c470bb1cabfc"
+      }
+    },
+    {
+      "id": "rift_void_reflection_druid_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_druid_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_druid_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_druid_medium.glb",
+            "bytes": 686640,
+            "sha256": "7241617f5af5dc436bb3ca20b08b187c96ced18e0c2bc07a12ccadb44bcd0110"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "e72c3bd0364d3a037dc774aa9b0179fdda9262ad2fd368880f9efeed12e61b4a",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_druid_female.webp",
+        "bytes": 2984,
+        "sha256": "ddf60608ec1b99cf8a71aed8a69b8d66f5b983ea64e0e8e84e6375653c2ed6b3"
+      }
+    },
+    {
+      "id": "rift_void_reflection_hunter",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_hunter",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/crossbow_starter.glb",
+              "path": "public/models/weapons/crossbow_starter.glb",
+              "bytes": 82812,
+              "sha256": "8de6658cc04fdb70617990c2fb55993498566e0ccf48b3ecd0c3dff7a0f4ea95"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_hunter_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_hunter_medium.glb",
+            "bytes": 710456,
+            "sha256": "8b527e22ea77e1c5bbef2c497ec1d52b506ed0e94578672adf80ee690ae381be"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "ce02a6a5d35366904079f2b8c179502aa3f0c131b663acad9846b09aad64bdfc",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_hunter.webp",
+        "bytes": 2904,
+        "sha256": "118847afc3cb9aa2bff9d2def59afac89f538fa3a1a830822df56bcfec2438e1"
+      }
+    },
+    {
+      "id": "rift_void_reflection_hunter_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_hunter_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/crossbow_starter.glb",
+              "path": "public/models/weapons/crossbow_starter.glb",
+              "bytes": 82812,
+              "sha256": "8de6658cc04fdb70617990c2fb55993498566e0ccf48b3ecd0c3dff7a0f4ea95"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_hunter_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_hunter_medium.glb",
+            "bytes": 621408,
+            "sha256": "3143916252a175eee4d7b38dbabb42395beab38061e2eaba24e46953cc5d42ff"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "c14ec8ba54003cbe2bce27c308b7f5eb2d61092f30ad373a4d171ce0542785e3",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_hunter_female.webp",
+        "bytes": 2804,
+        "sha256": "544dd62064ebb0c9dbcc5389f7bd2d10e3dd8dc378dab83b36ab5836f3475d50"
+      }
+    },
+    {
+      "id": "rift_void_reflection_mage",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_mage",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_mage_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_mage_medium.glb",
+            "bytes": 625136,
+            "sha256": "bbd45916a616cb53d3ba744a3444f9553673a02b0759d9f35bb0bd062181da31"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "a8335de0b20aa06f43bfdd7e0672b072c3bd95b40f2bb77add105d0216877b3c",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_mage.webp",
+        "bytes": 2878,
+        "sha256": "2e97546a03cdc1baecb11ed1367cb4008e53d4091fe9e3afad46216ecb5bb078"
+      }
+    },
+    {
+      "id": "rift_void_reflection_mage_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_mage_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_mage_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_mage_medium.glb",
+            "bytes": 605152,
+            "sha256": "0b8d40f0fb5294f90f6c6ceea95d4acd54f1d9f39486505952af646612d6d466"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "ae3e04172a2b87ea974dcae6169cef818b0a46744b53d31b05a6b91d9777b4ea",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_mage_female.webp",
+        "bytes": 2798,
+        "sha256": "c45f292ad5d879edad73290a7ba9452ef7fd067be22783117bd5e481ca85f3a5"
+      }
+    },
+    {
+      "id": "rift_void_reflection_paladin",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_paladin",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/axe_1handed.glb",
+              "path": "public/models/weapons/axe_1handed.glb",
+              "bytes": 32372,
+              "sha256": "4dc41dbbdcc1b0fe604f9095fdc8fd61a61ec22dd2bcad346f496e3dc50d1852"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/shield_square.glb",
+              "path": "public/models/weapons/shield_square.glb",
+              "bytes": 29960,
+              "sha256": "72b44c7882482f161b6aee28605ad2714d49b6b8f2e40763feae9e42eaa4c15b"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_paladin_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_paladin_medium.glb",
+            "bytes": 737080,
+            "sha256": "cca71d502b8f708faa7fe6e8916088798cdee0215d5901b0e70d8f57a7f6a2a5"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "4aed959f1b47566cf2ebebd5ea612cbe2e459fec37772c7393a6e5a3b4a908ca",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_paladin.webp",
+        "bytes": 3582,
+        "sha256": "331db692341e19e04b4a3aabb36f9b75dd62fa7da94d62e35b96bbf1cf811595"
+      }
+    },
+    {
+      "id": "rift_void_reflection_paladin_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_paladin_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/axe_1handed.glb",
+              "path": "public/models/weapons/axe_1handed.glb",
+              "bytes": 32372,
+              "sha256": "4dc41dbbdcc1b0fe604f9095fdc8fd61a61ec22dd2bcad346f496e3dc50d1852"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/shield_square.glb",
+              "path": "public/models/weapons/shield_square.glb",
+              "bytes": 29960,
+              "sha256": "72b44c7882482f161b6aee28605ad2714d49b6b8f2e40763feae9e42eaa4c15b"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_paladin_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_paladin_medium.glb",
+            "bytes": 664176,
+            "sha256": "567d32daa7cac3e46f1b58da7fb4b22e15f595efe688f0458a634c6d06d59ccd"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "1bbaf0660f1a4237a9805705a7d12cefde0a6d43992fd01e4a9760ccd5676b06",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_paladin_female.webp",
+        "bytes": 3336,
+        "sha256": "26916d0d09180789464313dd84b68c956d8cf4b56854ab71ca8c6a3306ca2a01"
+      }
+    },
+    {
+      "id": "rift_void_reflection_priest",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_priest",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_priest_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_priest_medium.glb",
+            "bytes": 637836,
+            "sha256": "c17a431e93bc5a4434be3e55ffb421c84ab3da488e452edc682a0ce685c7fef4"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "75267d520d4185540e9582abee02af13b7f5d159d4ae00dbd7788b39cc9f1336",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_priest.webp",
+        "bytes": 3086,
+        "sha256": "ce4c3fb76256cfdc2d87cd85c9f344ced2b9cec2ed54e2fc0f28e3d55f198e76"
+      }
+    },
+    {
+      "id": "rift_void_reflection_priest_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_priest_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_priest_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_priest_medium.glb",
+            "bytes": 662156,
+            "sha256": "4c5c2f6ab8e91a8ac29ac52a0054f0d34c0b7d97d71a70afd645484077394cc0"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "b39995641faa53bfb0368b56ecac708d0f90df7faa49ce5cdbe55c445ee667d9",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_priest_female.webp",
+        "bytes": 3036,
+        "sha256": "6eaaa0cb61c9326fbc595b09d286120389d92936a0c699aa1ee7453ae1e98e21"
+      }
+    },
+    {
+      "id": "rift_void_reflection_rogue",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_rogue",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/dagger.glb",
+              "path": "public/models/weapons/dagger.glb",
+              "bytes": 35340,
+              "sha256": "b3c3c662c3d9505f727480d0bb1a9dcb26f88550985516f5159ea22b16a86e56"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/dagger.glb",
+              "path": "public/models/weapons/dagger.glb",
+              "bytes": 35340,
+              "sha256": "b3c3c662c3d9505f727480d0bb1a9dcb26f88550985516f5159ea22b16a86e56"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_rogue_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_rogue_medium.glb",
+            "bytes": 609428,
+            "sha256": "3919570bffe2acfdeab02691ca7995f98307a01a06cc07b5a2ecce1cc2ee779e"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "d9b711f561770b43d73c384d734aad6aa636189a6a4f111a6c317d145cc49562",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_rogue.webp",
+        "bytes": 2420,
+        "sha256": "c324473b228c789dccde396896e91b4dad08af73d20302d434994c8b4fb212d5"
+      }
+    },
+    {
+      "id": "rift_void_reflection_rogue_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_rogue_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/dagger.glb",
+              "path": "public/models/weapons/dagger.glb",
+              "bytes": 35340,
+              "sha256": "b3c3c662c3d9505f727480d0bb1a9dcb26f88550985516f5159ea22b16a86e56"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/dagger.glb",
+              "path": "public/models/weapons/dagger.glb",
+              "bytes": 35340,
+              "sha256": "b3c3c662c3d9505f727480d0bb1a9dcb26f88550985516f5159ea22b16a86e56"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_rogue_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_rogue_medium.glb",
+            "bytes": 619872,
+            "sha256": "7c432d74d7eb7ac4bc9d066baa75cd3544121513e6ae8c176339377c9c835657"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "df7618c1aa0026371edc247dd93e9e86645244949cffeeb084cd7252af310ec0",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_rogue_female.webp",
+        "bytes": 2282,
+        "sha256": "681bc8ffc15ba49b09afaa9d512ef69311c530ff07739854276c54e56c296cea"
+      }
+    },
+    {
+      "id": "rift_void_reflection_shaman",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_shaman",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/axe_1handed.glb",
+              "path": "public/models/weapons/axe_1handed.glb",
+              "bytes": 32372,
+              "sha256": "4dc41dbbdcc1b0fe604f9095fdc8fd61a61ec22dd2bcad346f496e3dc50d1852"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/shield_round.glb",
+              "path": "public/models/weapons/shield_round.glb",
+              "bytes": 30432,
+              "sha256": "1f184eb71cf5f9bbbc8df984d9d049710c523daffb30d0f2955eb3a648dc86bb"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_shaman_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_shaman_medium.glb",
+            "bytes": 701536,
+            "sha256": "b1b95b7535f933dc8e073376931e4942a1be2015e1e6d95afea60d416e2d6204"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "e51545107eb74fea7330d16c8701f18dfc4350909692c4dd26543478b57f788b",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_shaman.webp",
+        "bytes": 3126,
+        "sha256": "6aa997eb80072158b940f806c2ad0dd83cc750c4b93becf374e82ee9162c75cb"
+      }
+    },
+    {
+      "id": "rift_void_reflection_shaman_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_shaman_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/axe_1handed.glb",
+              "path": "public/models/weapons/axe_1handed.glb",
+              "bytes": 32372,
+              "sha256": "4dc41dbbdcc1b0fe604f9095fdc8fd61a61ec22dd2bcad346f496e3dc50d1852"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/shield_round.glb",
+              "path": "public/models/weapons/shield_round.glb",
+              "bytes": 30432,
+              "sha256": "1f184eb71cf5f9bbbc8df984d9d049710c523daffb30d0f2955eb3a648dc86bb"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_shaman_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_shaman_medium.glb",
+            "bytes": 731684,
+            "sha256": "477e2af58dcb62804fc61e7c5abc41bc73b15983acacd5c3680a8fdfaa3c2864"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "4b8385ec7d8af4df0b519e96227a0c953b7f2c3fd680e85405fc46944057e049",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_shaman_female.webp",
+        "bytes": 2942,
+        "sha256": "a1d6fb04d64f4001f20c19bc33e14db6e364a80791e9f67723c9bace99f0c3a1"
+      }
+    },
+    {
+      "id": "rift_void_reflection_warlock",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_warlock",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/wand.glb",
+              "path": "public/models/weapons/wand.glb",
+              "bytes": 32520,
+              "sha256": "aecd32413de89cdd1375e9c83124af6b446fb28d58d7326b62ee342157610239"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_starter.glb",
+              "path": "public/models/weapons/spellbook_starter.glb",
+              "bytes": 190508,
+              "sha256": "5fc8070ce2ce297caeffedcccf7d92b65408f7c2d6b4a80eb29767cb4b9c66d1"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": 3.141592653589793,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_warlock_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_warlock_medium.glb",
+            "bytes": 548476,
+            "sha256": "bec7600289a559bfa4782675335886d6f9135449f843c3b72cc5945a9b9cb622"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "6899dd07f2511ad5cdffb30f9cafef8b7fd5781749d22c039baa4a3c583e2c0a",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_warlock.webp",
+        "bytes": 2414,
+        "sha256": "7eaf3532cdb9713e0dfa83348be25943409a09550f98ace193bf4866f34124aa"
+      }
+    },
+    {
+      "id": "rift_void_reflection_warlock_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_warlock_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/wand.glb",
+              "path": "public/models/weapons/wand.glb",
+              "bytes": 32520,
+              "sha256": "aecd32413de89cdd1375e9c83124af6b446fb28d58d7326b62ee342157610239"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_starter.glb",
+              "path": "public/models/weapons/spellbook_starter.glb",
+              "bytes": 190508,
+              "sha256": "5fc8070ce2ce297caeffedcccf7d92b65408f7c2d6b4a80eb29767cb4b9c66d1"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": 3.141592653589793,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_warlock_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_warlock_medium.glb",
+            "bytes": 569768,
+            "sha256": "bbb662b41c0228f3af47f2d88d9aea4bf23a9ee2db946e9428d23f2bf3e20f75"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "fbc71e13278b4c43f80c54246bd96722a2aeabaac4030bd1271ffba7d963a80d",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_warlock_female.webp",
+        "bytes": 2410,
+        "sha256": "c730e446f7ffe83abb998339368282c27c2b1ea9bfe4ac82e4ba39b65b4de8f8"
+      }
+    },
+    {
+      "id": "rift_void_reflection_warrior",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_warrior",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/sword_1handed.glb",
+              "path": "public/models/weapons/sword_1handed.glb",
+              "bytes": 30608,
+              "sha256": "3105728b5d9d5636b45c28570a2a8dc7aee916899c47d141879c0e66c87edf4f"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/shield_round.glb",
+              "path": "public/models/weapons/shield_round.glb",
+              "bytes": 30432,
+              "sha256": "1f184eb71cf5f9bbbc8df984d9d049710c523daffb30d0f2955eb3a648dc86bb"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_warrior_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_warrior_medium.glb",
+            "bytes": 787392,
+            "sha256": "63d567c6c41dcd68a234c76fcfdee257f7ee26d7ac0cc504d5cf993b1fda83eb"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "41c03f41862c77c5363a39930a83eaadaed30f964fc9d94fb0ac629c84f114bc",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_warrior.webp",
+        "bytes": 2542,
+        "sha256": "358387d914d87cc7bba6b8e428885ce585627422254b6fcbf94b2aa94b209d80"
+      }
+    },
+    {
+      "id": "rift_void_reflection_warrior_female",
+      "family": "demon",
+      "finderEncounter": false,
+      "visualKey": "player_warrior_female",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
+        },
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/sword_1handed.glb",
+              "path": "public/models/weapons/sword_1handed.glb",
+              "bytes": 30608,
+              "sha256": "3105728b5d9d5636b45c28570a2a8dc7aee916899c47d141879c0e66c87edf4f"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/shield_round.glb",
+              "path": "public/models/weapons/shield_round.glb",
+              "bytes": 30432,
+              "sha256": "1f184eb71cf5f9bbbc8df984d9d049710c523daffb30d0f2955eb3a648dc86bb"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_warrior_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_warrior_medium.glb",
+            "bytes": 732276,
+            "sha256": "f9874ed15775046826ff49675d1243a7404964359052b3707f001e150bf0ea49"
+          }
+        ]
+      },
+      "tint": {
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
+      },
+      "sourceFingerprint": "a2bb7a030ffbdf56586263e355eebbeffca05c2cf95b00a1aff811f00396b5cb",
+      "output": {
+        "path": "public/ui/mobs/rift_void_reflection_warrior_female.webp",
+        "bytes": 2496,
+        "sha256": "6621c9514225b456aabe92496b734e882f4acb00f1e27044fcefebb8daec6a04"
       }
     },
     {
