@@ -76,7 +76,7 @@ import { referralArmourXpActive } from '../referral_armour';
 import { emitReferralBossEvidence } from '../referral_evidence';
 import { resolveRespawnSeconds } from '../respawn_policy';
 import { aurasSurvivingDeath } from '../resurrection';
-import { riftKitHitHook } from '../rift/rift_boss_kit/hit_hook';
+import { riftKitFinalHitCap, riftKitHitHook } from '../rift/rift_boss_kit/hit_hook';
 import { computeCharacterModifiers } from '../set_bonus_mods';
 import type { PlayerMeta } from '../sim';
 import type { DamageResolution, SimContext } from '../sim_context';
@@ -644,6 +644,10 @@ export function dealDamage(
       amount = Math.round(amount * (1 - STANCE_MASTERY_GUARDED_CUT));
     }
   }
+
+  // Ranked-rift kit: a Tholaris reflection's collapse is capped on the FINAL
+  // amount, after every target-side amp above (rift_boss_kit/hit_hook.ts).
+  if (!resolvedHpLoss && amount > 0) amount = riftKitFinalHitCap(source, target, amount, ability);
 
   // Ignition (fire mage mastery, combat/fire_mage.ts): a Fire-school ABILITY
   // crit banks a stacking burn of the RESOLVED amount. Guards inside; a burn

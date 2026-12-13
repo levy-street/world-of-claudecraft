@@ -16,7 +16,7 @@ import type { RiftInstance } from '../types';
 import { bruteDazedMult, bruteHumbledMult, duelAbsorbHit } from './brute';
 import { emberHitScale } from './ember';
 import { necroHitRule } from './necro';
-import { reflectionHitScale } from './reflections';
+import { reflectionCollapseFinalCap, reflectionHitScale } from './reflections';
 import { kitFuryMult } from './shared';
 import type { RiftBossKitState } from './types';
 
@@ -106,4 +106,19 @@ export function riftKitHitHook(
     }
   }
   return amount;
+}
+
+/** The second, LATE hook (combat/damage.ts, after every target-side amp and
+ *  cut, right before absorb shields): a Tholaris reflection's collapse is
+ *  capped on its FINAL amount, so the boss's Spell Vulnerability (or any
+ *  damage-taken debuff) can never lift it past the non-lethal cap. Every
+ *  other hit returns untouched after one field read. */
+export function riftKitFinalHitCap(
+  source: Entity | null,
+  target: Entity,
+  amount: number,
+  ability: string | null,
+): number {
+  if (source?.riftKitReflectionOf === undefined) return amount;
+  return reflectionCollapseFinalCap(source, target, amount, ability);
 }

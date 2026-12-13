@@ -257,11 +257,15 @@ export function chargeLane(
 }
 
 /**
- * Where Tholaris's reflection of a player steps out: `dist` yards from the
- * player on open floor of the player's own tier, at the player's SIDE first
- * (square to the line to the boss: in view of a camera behind the player,
- * never inside him), then angled away from him, then straight back. The
- * player's own spot when nothing fits (a body in a tight corner).
+ * Tholaris's Mirror of the Self: where a reflection steps out beside its
+ * player. Always a walkable spot inside the room on the player's own tier
+ * with a clear straight line to the player (so the reflection, and the void
+ * rift it steps out of, is never behind a wall, a column or inside a prop).
+ * The player's SIDE first (square to the line to the boss: in view of a
+ * camera behind the player, never inside him), then angled away from him,
+ * then straight back; when none of those fit, the nearest valid spot on rings
+ * closer in and then farther out. The player's own spot when nothing fits (a
+ * body in a tight corner). Also where a stuck reflection rejoins its player.
  */
 export function reflectionSpot(
   probe: FloorProbe,
@@ -272,14 +276,50 @@ export function reflectionSpot(
 ): Pt {
   const base = Math.atan2(player.x - boss.x, player.z - boss.z);
   const lift = probe.lift(player.x, player.z);
+  const fits = (p: Pt): boolean =>
+    probe.open(p.x, p.z, bodyRadius) &&
+    Math.abs(probe.lift(p.x, p.z) - lift) <= REFLECTION_MAX_RISE &&
+    clearLineFrom(probe, player, p, bodyRadius, lift);
   for (const turn of [1, -1, 0.5, -0.5, 0, 1.5, -1.5]) {
     const a = base + (turn * Math.PI) / 2;
     const p = { x: player.x + Math.sin(a) * dist, z: player.z + Math.cos(a) * dist };
-    if (!probe.open(p.x, p.z, bodyRadius)) continue;
-    if (Math.abs(probe.lift(p.x, p.z) - lift) > 0.08) continue;
-    return p;
+    if (fits(p)) return p;
+  }
+  // Nearest first: rings closer in, then farther out, each swept from the
+  // preferred side alternately both ways.
+  for (const ring of REFLECTION_RINGS) {
+    const r = dist * ring;
+    for (let k = 0; k <= REFLECTION_RING_STEPS / 2; k++) {
+      for (const sign of k === 0 ? [1] : [1, -1]) {
+        const a = base + Math.PI / 2 + (sign * k * 2 * Math.PI) / REFLECTION_RING_STEPS;
+        const p = { x: player.x + Math.sin(a) * r, z: player.z + Math.cos(a) * r };
+        if (fits(p)) return p;
+      }
+    }
   }
   return { x: player.x, z: player.z };
+}
+
+/** Most a reflection's spot may rise or drop from its player's floor. */
+const REFLECTION_MAX_RISE = 0.08;
+/** The fallback rings, as a share of the preferred distance (nearest first). */
+const REFLECTION_RINGS: readonly number[] = [0.66, 0.4, 1.4, 2];
+/** Bearings tried round each fallback ring. */
+const REFLECTION_RING_STEPS = 16;
+
+/** Is the straight line from `from` (exclusive: a body standing there
+ *  already fits) to `to` open floor on one tier, every half yard? */
+function clearLineFrom(probe: FloorProbe, from: Pt, to: Pt, r: number, lift: number): boolean {
+  const dx = to.x - from.x;
+  const dz = to.z - from.z;
+  const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.5));
+  for (let i = 1; i <= n; i++) {
+    const x = from.x + (dx * i) / n;
+    const z = from.z + (dz * i) / n;
+    if (!probe.open(x, z, r)) return false;
+    if (Math.abs(probe.lift(x, z) - lift) > REFLECTION_MAX_RISE) return false;
+  }
+  return true;
 }
 
 /**

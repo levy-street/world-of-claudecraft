@@ -30,8 +30,14 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   player's own attacks a reflection copies, melee or ranged, the own-damage
   multiplier, the step toward its player). `reflections.ts` drives the bodies.
   Pinned by `tests/rift_boss_kit_reflections.test.ts`.
-- `hit_hook.ts`: the ONE `combat/damage.ts` hook (a reflection's own-player
-  damage cut, duel stamina, Rift Fury, Champion's Fury). Returns null when a hit is consumed.
+- `hit_hook.ts`: the `combat/damage.ts` hooks. `riftKitHitHook` runs early
+  (a reflection's own-player damage cut, duel stamina, Rift Fury, Champion's
+  Fury; null when a hit is consumed); `riftKitFinalHitCap` runs late, after
+  every target-side amp and before absorbs, and caps a reflection's collapse
+  on its FINAL amount (Spell Vulnerability never lifts it past the cap).
+- Reflections walk through the shared mob mover (`ctx.moveToward`), never
+  through walls or props; one pinned with no way round for `stuckSec`
+  rejoins its player through a void rift at a `reflectionSpot`.
 - `view.ts` + `types.ts`: the wire-safe view both worlds hand render/ui
   (`IWorld.riftBossKit`, online mirror `src/net/rift_boss_kit_mirror.ts`).
 - `shared.ts`: room roster, the kit hit (rank `mechanicDamageMult` x fury,

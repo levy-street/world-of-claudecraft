@@ -132,3 +132,17 @@ export function reflectionStep(
   const go = Math.min(step, d - reach);
   return { x: from.x + (dx / d) * go, z: from.z + (dz / d) * go, moved: true };
 }
+
+/** The stuck clock of a reflection walking to its player: back to 0 while it
+ *  is in reach or gets at least `progress` yards nearer than its best, else
+ *  it runs. `bestDist` is the nearest it has been since the clock last reset. */
+export function reflectionStuckClock(
+  clock: { stuck: number; bestDist: number },
+  dist: number,
+  inReach: boolean,
+  progress: number,
+  dt: number,
+): { stuck: number; bestDist: number } {
+  if (inReach || dist <= clock.bestDist - progress) return { stuck: 0, bestDist: dist };
+  return { stuck: clock.stuck + dt, bestDist: clock.bestDist };
+}

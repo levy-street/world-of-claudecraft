@@ -305,6 +305,20 @@ function finishMechanic(state: RiftBossKitState): void {
   state.spacing = RIFT_KIT_TUNING.spacingSec;
 }
 
+/** A duelist dropped into the ring starts the bout fresh: full health and,
+ *  for a mana class, full mana (rage, energy and the rest stay as they are).
+ *  Only the two duelists, only at the drop, so it is a fair start, never a
+ *  free heal for the room. Draws no rng. */
+function enterRingFresh(ctx: SimContext, p: Entity): void {
+  if (p.dead) return;
+  const heal = p.maxHp - p.hp;
+  if (heal > 0) {
+    p.hp = p.maxHp;
+    ctx.emit({ type: 'heal', targetId: p.id, amount: heal });
+  }
+  if (p.resourceType === 'mana') p.resource = p.maxResource;
+}
+
 export function startDuel(
   ctx: SimContext,
   inst: RiftInstance,
@@ -362,6 +376,7 @@ export function startDuel(
     settleTeleportArrival(p);
     p.facing = axis + (sign < 0 ? 0 : Math.PI);
     p.riftKitDuel = inst.instanceId;
+    enterRingFresh(ctx, p);
   }
   // The bout itself is a real duel (hostility + the countdown + the clamp).
   const duel: DuelState = {

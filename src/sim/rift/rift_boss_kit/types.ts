@@ -394,6 +394,11 @@ export interface RiftKitReflectionBook {
   attackIn: number;
   casting: { attack: number; left: number } | null;
   bolts: { attack: number; landIn: number }[];
+  /** Seconds out of reach without getting nearer (reflection_rules.ts
+   *  reflectionStuckClock); at `stuckSec` it rejoins its player. */
+  stuck: number;
+  /** The nearest it has been to its player since `stuck` last reset. */
+  bestDist: number;
 }
 
 /** Per-player heat bookkeeping (Mavrok), server-local. */
