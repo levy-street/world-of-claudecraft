@@ -1070,6 +1070,9 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
       addRiftClearGearLoot(ctx, boss, baseLevel);
       return boss.loot!.items.map((i) => i.itemId).filter((id) => !bonusDrawIds.has(id!));
     };
+    expect(RIFT_LEGENDARY_CHANCE_S).toBe(0.003);
+    // One S-rank clear can roll both rewards on the same corpse.
+    expect(run(28, 73_792)).toEqual(expect.arrayContaining(['heart_of_the_rift', 'voidsong_dirk']));
     // A 0.3% rate needs a big sample to be measurable at all; 20 000 clears puts
     // the expectation at 60 per legendary, tight enough to catch a 2x mistuning.
     const SAMPLE = 20_000;
@@ -1116,10 +1119,16 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
       true,
     );
     expect(sBoss.dead).toBe(true);
+    // Force the rare rolls after death, through the real clear sweep. A valid
+    // loot table alone would not catch a missing payout on the final boss.
+    const chance = s.rng.chance.bind(s.rng);
+    s.rng.chance = (p) => p === RIFT_LEGENDARY_CHANCE_S || chance(p);
     tickAlive(s, 25); // the 1 Hz sweep claims the clear and pays the gear
     const sItems = (sBoss.loot?.items ?? []).map((i) => i.itemId);
+    expect(sBoss.lootable).toBe(true);
+    expect(sItems).toEqual(expect.arrayContaining(['heart_of_the_rift', 'voidsong_dirk']));
     expect(
-      sItems.some((id) => epicIds.has(id!) || RIFT_LEGENDARY_ITEM_IDS.includes(id as never)),
+      sItems.some((id) => epicIds.has(id!)),
       `S corpse carries clear gear (got: ${sItems.join(',')})`,
     ).toBe(true);
 

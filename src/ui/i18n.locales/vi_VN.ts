@@ -439,6 +439,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Hàng Đầu: {name}',
   'hud.system.respawnKeeperToll':
     'Người Gìn Giữ Nhợt Nhạt đã hồi sinh bạn, nhưng bạn yếu đi vì nó: Phí Người Gìn Giữ làm suy giảm chỉ số của bạn cho đến khi nó biến mất.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Lượng máu đã tích trữ: {value}/{cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn.',
   'hudChrome.auraEffect.benisonPrayers':
     'Choirmend tiếp theo của bạn chữa lành thêm {pct}% và tiêu hủy tất cả chồng.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6678,6 +6680,9 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Phụ bản này được đặt ở độ khó Thường. Dùng Đặt Lại Tất Cả Phụ Bản để bắt đầu một lượt Anh Hùng mới.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Phụ bản này được đặt ở độ khó Anh Hùng. Dùng Đặt Lại Tất Cả Phụ Bản để bắt đầu một lượt Thường mới.',
+  'hudChrome.itemProc.echoName': 'Dư Âm Ân Sủng',
+  'hudChrome.itemProc.echo':
+    '{name} tích trữ {percent}% lượng máu bạn thực sự hồi trong giao tranh, tối đa {cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn. Lượng máu chưa dùng vẫn được giữ lại. Lần hồi máu này không thể chí mạng hay kích hoạt hiệu ứng khác. Lượng tích trữ mất đi khi bạn rời giao tranh, chết hoặc tháo chùy.',
   'hudChrome.itemProc.attackSlow':
     'và làm chậm tốc độ tấn công của mục tiêu thêm {pct}% trong {duration} giây',
   'hudChrome.itemProc.chainArc':
@@ -15178,7 +15183,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Da Lông Mùa Đông Dày',
   'entities.items.vigil_star_chart.name': 'Bản Đồ Sao Canh Thức',
   'entities.items.voidscar_handwraps.name': 'Quấn Tay Voidscar',
-  'entities.items.voidsong_dirk.name': 'Khúc Ca Hư Không, Dao Găm Của Bức Màn Bị Xé Rách',
+  'entities.items.voidsong_dirk.name': 'Khúc Ca Hư Không, Ân Sủng Của Bức Màn Bị Xé Rách',
   'entities.items.voidweave_mantle.name': 'Áo Choàng Dệt Hư Không',
   'entities.items.wickspun_treads.name': 'Giày Sợi Bấc',
   'entities.items.widowsilk_skein.name': 'Cuộn Tơ Góa Phụ',

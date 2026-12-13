@@ -459,6 +459,8 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'En yüksek: {name}',
   'hud.system.respawnKeeperToll':
     'Soluk Bekçi seni diriltmiş, ancak bunun bedeli vardır: Bekçi Bedeli, atflarını azaltana kadar seni zayıflatır.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Depolanan şifa: {value}/{cap}. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir.',
   'hudChrome.auraEffect.benisonPrayers':
     'Sonraki Koro Şifası {pct}% daha fazla iyileştiriyor ve tüm yığınları harcıyor.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6616,6 +6618,9 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'Bu örnek Normal zorluğa ayarlı. Yeni bir Kahramanca koşu başlatmak için Tüm Örnekleri Sıfırla seçeneğini kullan.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Bu örnek Kahramanca zorluğa ayarlı. Yeni bir Normal koşu başlatmak için Tüm Örnekleri Sıfırla seçeneğini kullan.',
+  'hudChrome.itemProc.echoName': 'Lütfun Yankısı',
+  'hudChrome.itemProc.echo':
+    '{name}, savaşta yenilediğin sağlığın %{percent} kadarını en fazla {cap} puana kadar depolar. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir. Kullanılmayan şifa saklanır. Bu iyileştirme kritik olamaz ve başka etkileri tetikleyemez. Savaştan çıktığında, öldüğünde veya topuzu çıkardığında depo boşalır.',
   'hudChrome.itemProc.attackSlow':
     've hedefin saldırı hızını {duration} sn boyunca {pct}% yavaşlatır',
   'hudChrome.itemProc.chainArc':
@@ -15251,7 +15256,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Kalın Kış Postu',
   'entities.items.vigil_star_chart.name': 'Nöbet Yıldız Haritası',
   'entities.items.voidscar_handwraps.name': 'Hiçlik Yarası El Sargıları',
-  'entities.items.voidsong_dirk.name': 'Hiçlik Şarkısı, Yırtık Perdenin Hançeri',
+  'entities.items.voidsong_dirk.name': 'Hiçlik Şarkısı, Yırtık Perdenin Lütfu',
   'entities.items.voidweave_mantle.name': 'Hiçlik Dokuması Pelerini',
   'entities.items.wickspun_treads.name': 'Fitil Örgüsü Botları',
   'entities.items.widowsilk_skein.name': 'Dul İpeği Yumağı',

@@ -2738,6 +2738,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': 'Выбрать отрезок боя',
   'hud.meters.topAbility': 'Топ: {name}',
   'hud.options.colorblindMode': 'Режим для дальтоников',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Накоплено {value} из {cap} ед. исцеления. Раз в {interval} сек. исцеляет участника группы или рейда с наименьшим процентом здоровья в радиусе {range} м, включая вас.',
   'hudChrome.auraEffect.benisonPrayers':
     'Ваше следующее «Хоровое исцеление» лечит на {pct}% сильнее и расходует все заряды.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -13566,6 +13568,9 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipLegendaryLimit':
     'Можно носить не более {cap} легендарного предмета Ковки мастера.',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': 'Эхо благодати',
+  'hudChrome.itemProc.echo':
+    '«{name}» накапливает {percent}% от количества здоровья, которое вы восстанавливаете в бою, до {cap} ед. Раз в {interval} сек. исцеляет участника группы или рейда с наименьшим процентом здоровья в радиусе {range} м, включая вас. Остаток сохраняется. Это исцеление не может быть критическим и не вызывает других эффектов. Запас сбрасывается при выходе из боя, смерти или снятии булавы.',
   'hudChrome.itemProc.onMeleeHit': 'Шанс при попадании ({chance}%): {effect}',
   'hudChrome.itemProc.onSpellDamage': 'Шанс от уронных заклинаний ({chance}%): {effect}',
   'hudChrome.itemProc.onHeal': 'Шанс при исцелении ({chance}%): {effect}',
@@ -16086,7 +16091,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': 'Наплечье пустотного плетения',
   'entities.items.abysswrought_band.name': 'Кольцо бездновой ковки',
   'entities.items.heart_of_the_rift.name': 'Сердце разлома',
-  'entities.items.voidsong_dirk.name': 'Песнь Пустоты, кинжал расколотой завесы',
+  'entities.items.voidsong_dirk.name': 'Песнь Пустоты, благодать расколотой завесы',
   'hudChrome.finder.title': 'Поиск подземелий',
   'hudChrome.finder.close': 'Закрыть',
   'hudChrome.finder.back': 'Назад',

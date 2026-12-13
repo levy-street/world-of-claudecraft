@@ -348,7 +348,7 @@ describe('U+00B7 stays out of every middot-joined English surface', () => {
     // relics on live pages, so the sweep below demonstrably walks the strings
     // the middot join was built for.
     expect(ITEMS.kingsbane_last_oath.name).toBe('Thronebane, Last Oath of Thornpeak');
-    expect(ITEMS.voidsong_dirk.name).toBe('Voidsong, Dirk of the Sundered Veil');
+    expect(ITEMS.voidsong_dirk.name).toBe('Voidsong, Grace of the Sundered Veil');
     const cataloguedItemIds = new Set(
       RELIQUARY_PAGES.flatMap((page) =>
         page.relics.flatMap((relic) => (relic.kind === 'item' ? [relic.itemId] : [])),

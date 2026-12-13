@@ -425,6 +425,7 @@ export interface MobChaseRoute {
 }
 
 export type AuraKind =
+  | 'voidsong_echo'
   | 'dot'
   | 'doctrine'
   | 'slow_fall'

@@ -740,7 +740,7 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'f79dd14b173b432d7056d797f2184116e645d03474c03ef9d8000cdeb5dd80b9';
+  '45b71e4f052dfa2ed5c96ef823a3599d04f3d65d77aa2f80d65a0145b1330219';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

@@ -916,6 +916,7 @@ import {
 import { ViewCreateRetryGate } from './view_create_retry';
 import { createViewVfxPoseFill } from './view_vfx_pose';
 import { measureCanvasViewport } from './viewport_measure';
+import { admitHealBloom, type HealBloom } from './voidsong_vfx_core';
 import {
   routeWarlockMeteorSpellfxAt,
   WarlockMeteorFx,
@@ -2067,13 +2068,9 @@ export class Renderer {
   private readonly warriorCameraImpact = new CameraImpact();
   private shakeElapsed = 0;
   private readonly fiestaEffects = createFiestaEffectsState();
-  // Per-target heal-glow throttle (ms since a target last bloomed a heal glow). A
-  // burst of many tiny simultaneous heals on one ally (e.g. Chronomancy's group echo
-  // converting one AoE cast that struck several enemies, five allies x N hits in a
-  // single frame) must not spawn a full particle bloom per heal, or the particle
-  // count spikes and the frame hitches. One bloom per target per HEAL_GLOW_ICD is
-  // plenty of feedback; the FCT numbers are unaffected.
-  private healGlowAt = new Map<number, number>();
+  // Coalesce simultaneous heals on one target (e.g. Chronomancy group
+  // echoes) for 110 ms. Echo of Grace may supersede an ordinary bloom.
+  private healGlowAt = new Map<number, HealBloom>();
 
   // seed-bound ground sampler, built once so per-frame drape updates
   // allocate no closure.
@@ -7572,17 +7569,19 @@ export class Renderer {
       case 'heal2':
         if (this.abilityVfx.warriorRecovery(ev, this.sim.entities.get(ev.targetId)?.maxHp ?? 0))
           break;
-        // Throttle the particle bloom to one per target per 110ms so a burst of tiny
-        // simultaneous heals (a Chronomancy group echo converting an AoE that hit
-        // several enemies onto five allies in one frame) cannot spike the particle
-        // count. Targets without a view have no VFX anchor, so do not timestamp
-        // them and suppress the first bloom after they become visible. The healing
-        // number itself (FCT) is emitted elsewhere and unaffected.
+        // Targets without a view have no VFX anchor. Do not timestamp an
+        // unseen heal and suppress their first visible bloom. Zero-healing
+        // crits can glow, but never play the Echo release.
         if ((ev.amount > 0 || ev.crit) && this.views.has(ev.targetId)) {
+          const abilityId = ev.amount > 0 ? ev.abilityId : undefined;
           const nowMs = performance.now();
-          if (nowMs - (this.healGlowAt.get(ev.targetId) ?? 0) >= 110) {
-            this.healGlowAt.set(ev.targetId, nowMs);
-            this.vfx.spellHealGlow(ev.targetId);
+          if (admitHealBloom(this.healGlowAt, ev.targetId, abilityId, nowMs)) {
+            this.vfx.spellHealGlow(
+              ev.targetId,
+              abilityId,
+              this.abilityVfxFx,
+              this.castVfxReadiness,
+            );
           }
         }
         break;

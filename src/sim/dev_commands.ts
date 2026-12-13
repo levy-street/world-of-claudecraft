@@ -1,6 +1,7 @@
 import { AUTHORED_TOWN_BUILDINGS } from './authored_town_registry';
 import { attachPendingBuddy, grantBuddy } from './buddies';
 import { applyCourserDaze } from './combat/hunter_shared';
+import { clearInactiveEcho } from './combat/voidsong';
 import { BUDDY_KEYS } from './content/buddies';
 import { DEV_KIT_ROLES, devKitRole } from './content/dev_kit_roles';
 import { MOUNT_SKIN_IDS } from './content/mount_skins';
@@ -162,6 +163,7 @@ export function resetCombatForDev(ctx: SimContext, pid: number): void {
   const player = ctx.entities.get(pid);
   if (!player) return;
   player.inCombat = false;
+  clearInactiveEcho(ctx, player);
   player.combatTimer = 99;
   player.autoAttack = false;
   player.queuedOnSwing = null;

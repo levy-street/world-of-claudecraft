@@ -47,6 +47,7 @@ import { clearSpiritmendState } from '../combat/shaman_spiritmend';
 import { clearShamanTalentState } from '../combat/shaman_talents';
 import { clearThundercallState } from '../combat/shaman_thundercall';
 import { clearWarspiritState } from '../combat/shaman_warspirit';
+import { clearInactiveEcho } from '../combat/voidsong';
 import { reconcileWarlockTalentState } from '../combat/warlock_talents';
 import { abilitiesKnownAt } from '../content/classes';
 import {
@@ -216,6 +217,7 @@ function normalizeAbilityCharges(
  *  bonuses from its own equipment mirror. */
 export function refreshModsForEquipmentChange(ctx: SimContext, meta: PlayerMeta): void {
   const e = ctx.entities.get(meta.entityId);
+  if (e) clearInactiveEcho(ctx, e);
   const previousMods = meta.talentMods;
   const previousChargeCaps = new Map(
     meta.known.map((ability) => [ability.def.id, ability.charges ?? 1] as const),

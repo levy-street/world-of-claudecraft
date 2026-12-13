@@ -3801,6 +3801,8 @@ export const fr_FR: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Écho de grâce",
+      "echo": "{name} accumule {percent} % des points de vie que vous rendez en combat, jusqu’à {cap}. Toutes les {interval} s, soigne le membre du groupe ou du raid ayant le plus faible pourcentage de vie dans un rayon de {range} m, vous compris. Les soins inutilisés restent en réserve. Ce soin ne peut pas être critique ni déclencher d’autres effets. La réserve se vide quand vous quittez le combat, mourez ou retirez la masse.",
       "onMeleeHit": "Chance à l'impact ({chance}%) : {effect}",
       "onSpellDamage": "Chance sur vos sorts offensifs ({chance}%) : {effect}",
       "onHeal": "Chance sur vos soins ({chance}%) : {effect}",
@@ -4674,6 +4676,7 @@ export const fr_FR: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Soins en réserve : {value} sur {cap}. Toutes les {interval} s, soigne le membre du groupe ou du raid ayant le plus faible pourcentage de vie dans un rayon de {range} m, vous compris.",
       "gourdlight": {
         "thatchbound": "Vieux Thatchgrin tire vos ficelles. Vous ne pouvez pas agir : il vous fait marcher vers votre allié le plus proche et le frapper toutes les {every} s pour {min} à {max} points de dégâts (jusqu’à {mult} fois plus contre un allié de niveau {level}). Prend fin prématurément si vous subissez des dégâts équivalents à {pct}% de votre maximum de points de vie ou si un allié dissipe cet effet (Magie)."
       },
@@ -20574,7 +20577,7 @@ export const fr_FR: EnTranslations = {
         "name": "Coeur de la Faille"
       },
       "voidsong_dirk": {
-        "name": "Chant-du-Vide, dague du Voile déchiré"
+        "name": "Chant-du-Vide, grâce du Voile déchiré"
       },
       "wildheart_tuskblade": {
         "name": "Lame-défense du Wildheart"

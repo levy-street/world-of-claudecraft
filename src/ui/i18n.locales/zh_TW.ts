@@ -2552,6 +2552,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': '選擇戰鬥片段',
   'hud.meters.topAbility': '主要：{name}',
   'hud.options.colorblindMode': '色盲模式',
+  'hudChrome.auraEffect.voidsong_echo':
+    '已儲存{value}/{cap}點治療量。每{interval}秒治療{range}碼內生命力百分比最低的隊伍或團隊成員，包括你自己。',
   'hudChrome.auraEffect.benisonPrayers': '你的下一次聖歌癒療治療量提高 {pct}%，並消耗所有層數。',
   'hudChrome.auraEffect.benisonWhisper':
     '你的下一次低語祈禱將變為瞬發，且治療量提高 {pct}%。請在此效果消失前使用。',
@@ -12739,6 +12741,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipAtCap': '你的全部{cap}個大師鍛造欄位均已佔用。',
   'hudChrome.masterwrought.tooltipLegendaryLimit': '最多只能穿戴{cap}件傳說品質的大師鍛造物品。',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': '恩典迴響',
+  'hudChrome.itemProc.echo':
+    '{name}會儲存你在戰鬥中實際恢復的生命力的{percent}%，上限為{cap}點。每{interval}秒治療{range}碼內生命力百分比最低的隊伍或團隊成員，包括你自己。未用完的治療量會保留。此治療不會致命一擊，也不會觸發其他效果。脫離戰鬥、死亡或卸下錘子時清空儲量。',
   'hudChrome.itemProc.onMeleeHit': '命中時機率（{chance}%）：{effect}',
   'hudChrome.itemProc.onSpellDamage': '造成傷害的法術機率（{chance}%）：{effect}',
   'hudChrome.itemProc.onHeal': '治療時機率（{chance}%）：{effect}',
@@ -15075,7 +15080,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': '虛織襯肩',
   'entities.items.abysswrought_band.name': '淵鑄指環',
   'entities.items.heart_of_the_rift.name': '裂隙之心',
-  'entities.items.voidsong_dirk.name': '虛空之歌，裂帷短匕',
+  'entities.items.voidsong_dirk.name': '虛空之歌，裂帷之恩',
   'hudChrome.finder.title': '地城搜尋器',
   'hudChrome.finder.close': '關閉',
   'hudChrome.finder.back': '返回',

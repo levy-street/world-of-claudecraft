@@ -4050,7 +4050,7 @@ const APPENDED_ITEM_NAMES: Partial<Record<ItemEntityId, string>> = {
   voidweave_mantle: 'Voidweave Mantle',
   abysswrought_band: 'Abysswrought Band',
   heart_of_the_rift: 'Heart of the Rift',
-  voidsong_dirk: 'Voidsong, Dirk of the Sundered Veil',
+  voidsong_dirk: 'Voidsong, Grace of the Sundered Veil',
   wildheart_tuskblade: 'Wildheart Tuskblade',
   wildheart_hexwood_staff: 'Hexwood Staff of the Basin',
   wildheart_fangknife: 'Fangknife of Zulgar',

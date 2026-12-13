@@ -2552,6 +2552,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': '选择战斗片段',
   'hud.meters.topAbility': '最高：{name}',
   'hud.options.colorblindMode': '色盲模式',
+  'hudChrome.auraEffect.voidsong_echo':
+    '已储存{value}/{cap}点治疗量。每{interval}秒治疗{range}码内生命值百分比最低的小队或团队成员，包括你自己。',
   'hudChrome.auraEffect.benisonPrayers': '你的下一次圣歌愈疗治疗量提高 {pct}%，并消耗所有层数。',
   'hudChrome.auraEffect.benisonWhisper':
     '你的下一次低语祈祷将变为瞬发，且治疗量提高 {pct}%。请在此效果消失前使用它。',
@@ -12739,6 +12741,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipAtCap': '你的全部{cap}个大师锻造栏位均已占用。',
   'hudChrome.masterwrought.tooltipLegendaryLimit': '最多只能穿戴{cap}件传说品质的大师锻造物品。',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': '恩典回响',
+  'hudChrome.itemProc.echo':
+    '{name}储存你在战斗中实际恢复的生命值的{percent}%，上限为{cap}点。每{interval}秒治疗{range}码内生命值百分比最低的小队或团队成员，包括你自己。未用完的治疗量会保留。此治疗不会暴击，也不会触发其他效果。脱离战斗、死亡或卸下战锤时清空储量。',
   'hudChrome.itemProc.onMeleeHit': '命中时几率（{chance}%）：{effect}',
   'hudChrome.itemProc.onSpellDamage': '造成伤害的法术几率（{chance}%）：{effect}',
   'hudChrome.itemProc.onHeal': '治疗时几率（{chance}%）：{effect}',
@@ -15075,7 +15080,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': '虚织衬肩',
   'entities.items.abysswrought_band.name': '渊铸指环',
   'entities.items.heart_of_the_rift.name': '裂隙之心',
-  'entities.items.voidsong_dirk.name': '虚空之歌，裂帷短匕',
+  'entities.items.voidsong_dirk.name': '虚空之歌，裂帷之恩',
   'hudChrome.finder.title': '地下城查找器',
   'hudChrome.finder.close': '关闭',
   'hudChrome.finder.back': '返回',

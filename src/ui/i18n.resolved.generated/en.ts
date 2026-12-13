@@ -3801,6 +3801,8 @@ export const en: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Echo of Grace",
+      "echo": "{name} stores {percent}% of the health you restore in combat, up to {cap}. Every {interval} sec, it heals whoever has the lowest health percentage within {range} yards in your party or raid, including you. Unused healing stays stored. It cannot critically heal or trigger other effects. Leaving combat, dying or unequipping the mace clears it.",
       "onMeleeHit": "Chance on hit ({chance}%): {effect}",
       "onSpellDamage": "Chance on your damaging spells ({chance}%): {effect}",
       "onHeal": "Chance on your heals ({chance}%): {effect}",
@@ -4674,6 +4676,7 @@ export const en: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "{value} of {cap} healing stored. Every {interval} sec, heals you or the party or raid member with the lowest health percentage within {range} yards.",
       "gourdlight": {
         "thatchbound": "Old Thatchgrin pulls your strings. You cannot act: you are walked to your nearest ally and strike them every {every} sec for {min} to {max} damage (up to {mult} times as much against a level {level} ally). Ends early when you take damage equal to {pct}% of your maximum health, or when an ally dispels it (Magic)."
       },
@@ -20574,7 +20577,7 @@ export const en: EnTranslations = {
         "name": "Heart of the Rift"
       },
       "voidsong_dirk": {
-        "name": "Voidsong, Dirk of the Sundered Veil"
+        "name": "Voidsong, Grace of the Sundered Veil"
       },
       "wildheart_tuskblade": {
         "name": "Wildheart Tuskblade"

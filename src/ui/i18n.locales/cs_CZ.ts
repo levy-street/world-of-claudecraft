@@ -467,6 +467,8 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Nejlepší: {name}',
   'hud.system.respawnKeeperToll':
     'Bledý strážce tě oživil, ale je to na tobě znát: Strážcovo mýto ti oslabuje vlastnosti, dokud nevyprchá.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Uložené léčení: {value} z {cap}. Každých {interval} s léčí člena skupiny nebo nájezdu s nejnižším procentem zdraví v okruhu {range} yardů, včetně tebe.',
   'hudChrome.auraEffect.benisonPrayers':
     'Tvé příští Sborové zacelení vyléčí o {pct} % více a spotřebuje všechna nabití.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6569,6 +6571,9 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Tato instance je nastavena na normální obtížnost. Použij Resetovat všechny instance a začni nový hrdinský průchod.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Tato instance je nastavena na hrdinskou obtížnost. Použij Resetovat všechny instance a začni nový normální průchod.',
+  'hudChrome.itemProc.echoName': 'Ozvěna milosti',
+  'hudChrome.itemProc.echo':
+    '{name} ukládá {percent} % zdraví, které v boji obnovíš, až do výše {cap}. Každých {interval} s léčí člena skupiny nebo nájezdu s nejnižším procentem zdraví v okruhu {range} yardů, včetně tebe. Nevyužité léčení zůstává v zásobě. Toto léčení nemůže být kritické ani spustit další efekty. Zásoba se vyprázdní po skončení boje, při smrti nebo po odložení palcátu.',
   'hudChrome.itemProc.attackSlow': 'a zpomalí rychlost útoku cíle o {pct} % na {duration} s',
   'hudChrome.itemProc.chainArc':
     'zasáhne cíl {school} kouzlem {name} ({damage}), které přeskočí na {jumps} nedalekých nepřátel se slábnoucím poškozením',
@@ -15226,7 +15231,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'entities.items.veilsteel_blade.name': 'Čepel ze závojové oceli',
   'entities.items.vigil_star_chart.name': 'Hvězdná mapa Hlídky',
   'entities.items.voidscar_handwraps.name': 'Omotávky Jizvy prázdnoty',
-  'entities.items.voidsong_dirk.name': 'Píseň prázdnoty, dýka Roztrženého závoje',
+  'entities.items.voidsong_dirk.name': 'Píseň prázdnoty, milost Roztrženého závoje',
   'entities.items.voidweave_mantle.name': 'Plášť tkaný prázdnotou',
   'entities.items.wardens_oathband.name': 'Přísežní prsten Strážce',
   'entities.items.wardens_seal.name': 'Pečeť Strážce',

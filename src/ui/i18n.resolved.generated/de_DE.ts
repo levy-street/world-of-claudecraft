@@ -3801,6 +3801,8 @@ export const de_DE: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Echo der Gnade",
+      "echo": "{name} speichert {percent}% der Gesundheit, die Ihr im Kampf wiederherstellt, bis zu {cap}. Heilt alle {interval} Sek. das Gruppen- oder Schlachtzugsmitglied mit dem niedrigsten prozentualen Gesundheitswert im Umkreis von {range} Metern, Euch eingeschlossen. Übrige Heilung bleibt gespeichert. Diese Heilung kann weder kritisch sein noch andere Effekte auslösen. Der Vorrat verfällt bei Kampfende, beim Tod oder wenn Ihr den Streitkolben ablegt.",
       "onMeleeHit": "Chance bei Treffer ({chance}%): {effect}",
       "onSpellDamage": "Chance bei euren schädigenden Zaubern ({chance}%): {effect}",
       "onHeal": "Chance bei euren Heilungen ({chance}%): {effect}",
@@ -4674,6 +4676,7 @@ export const de_DE: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Gespeicherte Heilung: {value} von {cap}. Heilt alle {interval} Sek. das Gruppen- oder Schlachtzugsmitglied mit dem niedrigsten prozentualen Gesundheitswert im Umkreis von {range} Metern, Euch eingeschlossen.",
       "gourdlight": {
         "thatchbound": "Alter Thatchgrin zieht deine Fäden. Du kannst nicht handeln: Du wirst zu deinem nächsten Verbündeten geführt und schlägst ihn alle {every} Sek. für {min} bis {max} Schaden (bis zum {mult}-Fachen gegen einen Verbündeten auf Stufe {level}). Endet vorzeitig, wenn du Schaden in Höhe von {pct}% deiner maximalen Gesundheit erleidest oder ein Verbündeter den Effekt bannt (Magie)."
       },
@@ -20574,7 +20577,7 @@ export const de_DE: EnTranslations = {
         "name": "Herz des Risses"
       },
       "voidsong_dirk": {
-        "name": "Voidsong, Dolch des Zerrissenen Schleiers"
+        "name": "Voidsong, Gnade des Zerrissenen Schleiers"
       },
       "wildheart_tuskblade": {
         "name": "Wildheart-Stoßzahnklinge"

@@ -3801,6 +3801,8 @@ export const vi_VN: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Dư Âm Ân Sủng",
+      "echo": "{name} tích trữ {percent}% lượng máu bạn thực sự hồi trong giao tranh, tối đa {cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn. Lượng máu chưa dùng vẫn được giữ lại. Lần hồi máu này không thể chí mạng hay kích hoạt hiệu ứng khác. Lượng tích trữ mất đi khi bạn rời giao tranh, chết hoặc tháo chùy.",
       "onMeleeHit": "Cơ hội khi đánh trúng ({chance}%): {effect}",
       "onSpellDamage": "Cơ hội khi phép của bạn gây sát thương ({chance}%): {effect}",
       "onHeal": "Cơ hội khi bạn hồi máu ({chance}%): {effect}",
@@ -4674,6 +4676,7 @@ export const vi_VN: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Lượng máu đã tích trữ: {value}/{cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn.",
       "gourdlight": {
         "thatchbound": "Lão Rơm Cười điều khiển bạn như con rối. Bạn không thể hành động: bạn bị đưa đến đồng minh gần nhất và đánh họ mỗi {every} giây, gây từ {min} đến {max} sát thương (tối đa gấp {mult} lần với đồng minh cấp {level}). Kết thúc sớm khi bạn chịu sát thương bằng {pct}% máu tối đa, hoặc khi đồng minh giải trừ hiệu ứng (Phép thuật)."
       },
@@ -20574,7 +20577,7 @@ export const vi_VN: EnTranslations = {
         "name": "Trái Tim Của Rạn Nứt"
       },
       "voidsong_dirk": {
-        "name": "Khúc Ca Hư Không, Dao Găm Của Bức Màn Bị Xé Rách"
+        "name": "Khúc Ca Hư Không, Ân Sủng Của Bức Màn Bị Xé Rách"
       },
       "wildheart_tuskblade": {
         "name": "Đao Ngà Wildheart"

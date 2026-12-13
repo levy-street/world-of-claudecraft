@@ -124,6 +124,7 @@ import {
   VARKHUL_SHARED_PYRE_TOTAL_DAMAGE_HEROIC,
   VARKHUL_SHARED_PYRE_TOTAL_DAMAGE_NORMAL,
 } from '../sim/varkhul_shared_pyre';
+import { ECHO_CAP, ECHO_INTERVAL, ECHO_RANGE } from '../sim/voidsong';
 import { bastionAuraEffectDescriptor } from './bastion_aura_effect';
 import { cryptAuraEffectDescriptor } from './crypt_aura_effect';
 import { gourdlightAuraEffectDescriptor } from './gourdlight_aura_effect';
@@ -531,6 +532,11 @@ export function auraEffectDescriptor(
     };
   }
   switch (a.kind) {
+    case 'voidsong_echo':
+      return {
+        key: `${KEY}.voidsong_echo`,
+        nums: { value: a.value, cap: ECHO_CAP, interval: ECHO_INTERVAL, range: ECHO_RANGE },
+      };
     case 'dot':
       return {
         key: `${KEY}.dot`,

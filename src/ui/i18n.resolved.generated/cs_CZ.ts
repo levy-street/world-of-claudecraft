@@ -3801,6 +3801,8 @@ export const cs_CZ: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Ozvěna milosti",
+      "echo": "{name} ukládá {percent} % zdraví, které v boji obnovíš, až do výše {cap}. Každých {interval} s léčí člena skupiny nebo nájezdu s nejnižším procentem zdraví v okruhu {range} yardů, včetně tebe. Nevyužité léčení zůstává v zásobě. Toto léčení nemůže být kritické ani spustit další efekty. Zásoba se vyprázdní po skončení boje, při smrti nebo po odložení palcátu.",
       "onMeleeHit": "Šance při zásahu ({chance} %): {effect}",
       "onSpellDamage": "Šance při tvých poškozujících kouzlech ({chance} %): {effect}",
       "onHeal": "Šance při tvém léčení ({chance} %): {effect}",
@@ -4674,6 +4676,7 @@ export const cs_CZ: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Uložené léčení: {value} z {cap}. Každých {interval} s léčí člena skupiny nebo nájezdu s nejnižším procentem zdraví v okruhu {range} yardů, včetně tebe.",
       "gourdlight": {
         "thatchbound": "Starý Slamoškleb tahá za tvé nitky. Nemůžeš jednat: dovede tě k nejbližšímu spojenci, kterého každých {every} s udeříš za {min} až {max} poškození (až {mult}krát více proti spojenci na úrovni {level}). Účinek skončí dříve, když utrpíš poškození rovné {pct}% svého maximálního zdraví nebo když jej spojenec rozptýlí (magie)."
       },
@@ -20574,7 +20577,7 @@ export const cs_CZ: EnTranslations = {
         "name": "Srdce trhliny"
       },
       "voidsong_dirk": {
-        "name": "Píseň prázdnoty, dýka Roztrženého závoje"
+        "name": "Píseň prázdnoty, milost Roztrženého závoje"
       },
       "wildheart_tuskblade": {
         "name": "Klová čepel Divokého srdce"

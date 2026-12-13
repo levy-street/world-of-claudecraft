@@ -11,7 +11,8 @@
     "docs/achievements/release-v039-icon-art-second-pass-2026-08-16/accepted-elixir-aura-art.json",
     "docs/achievements/release-v039-icon-art-second-pass-2026-08-16/accepted-fear-aura-art.json",
     "docs/achievements/release-v039-icon-art-second-pass-2026-08-16/accepted-mob-aura-art.json",
-    "docs/achievements/masterwrought-art-completion-2026-09-02/accepted-aura-art.json"
+    "docs/achievements/masterwrought-art-completion-2026-09-02/accepted-aura-art.json",
+    "docs/achievements/voidsong-mace-2026-12-13/accepted-aura-art.json"
   ],
   "externalAssets": [
     {
@@ -3810,33 +3811,19 @@
     },
     {
       "auraId": "voidsong_echo",
-      "sourcePack": "release-v039-second-pass-set-weapon-procs-2026-08-16",
-      "sourceFile": "tmp/imagegen/v039-second-pass/set-weapon-procs/raw/voidsong_echo.png",
-      "sourceBytes": 2251534,
+      "sourcePack": "voidsong-mace-2026-12-13",
+      "sourceFile": "tmp/imagegen/voidsong-mace/echo.png",
+      "sourceBytes": 2143443,
       "output": "voidsong_echo.webp",
       "source": "OpenAI built-in image generation",
       "owner": "World of ClaudeCraft",
       "license": "World of ClaudeCraft project-generated art, project asset, rights reserved",
-      "intendedVisualSubject": "A black-violet dagger aimed into a torn void with two spectral afterimages and broad violet echo shockwaves.",
-      "references": [
-        {
-          "path": "public/ui/items/voidsong_dirk.webp",
-          "role": "exact black-violet forked dagger materials and silhouette"
-        },
-        {
-          "path": "public/ui/skills/warlock/soul_lance.webp",
-          "role": "piercing spectral shadow-energy finish"
-        },
-        {
-          "path": "public/ui/skills/priest/shadow_word_pain.webp",
-          "role": "oppressive purple debuff contrast"
-        }
-      ],
-      "sourceSha256": "956c96f60c44645d66e49507754358a314c8f542c544fdf91ec890021c3c4ca2",
-      "acceptedSha256": "b9c73419226ec9880385d76037612cc544528728336bebd8b57ef345642853a5",
-      "acceptedBytes": 3554,
-      "acceptedArtManifest": "docs/achievements/release-v039-icon-art-second-pass-2026-08-16/accepted-aura-art.json",
-      "sourceProvenance": "tmp/imagegen/v039-second-pass/set-weapon-procs/provenance.json"
+      "intendedVisualSubject": "A winged violet gemstone sending out golden rings of healing.",
+      "references": [],
+      "sourceSha256": "e5c2f6bc204752b76547b9be132b34db3ea7a1b1633330ed7ac40b289f94b7a1",
+      "acceptedSha256": "ca8ab19ec66d301d60fca73ef60d9b776bee49d3a1818ad35e8fabcc892f94d0",
+      "acceptedBytes": 6568,
+      "acceptedArtManifest": "docs/achievements/voidsong-mace-2026-12-13/accepted-aura-art.json"
     },
     {
       "auraId": "water_jet",

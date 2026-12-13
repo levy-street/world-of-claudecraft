@@ -8257,7 +8257,7 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       },
       {
         "kind": "item",
-        "name": "Voidsong, Dirk of the Sundered Veil"
+        "name": "Voidsong, Grace of the Sundered Veil"
       }
     ]
   },

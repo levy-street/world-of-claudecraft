@@ -473,6 +473,8 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top: {name}',
   'hud.system.respawnKeeperToll':
     'De Bleke Bewaarder heeft je doen herleven, maar je bent er zwakker door geworden: de Tol van de Bewaarder put je eigenschappen uit totdat het vervalt.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Opgeslagen genezing: {value} van {cap}. Geneest elke {interval} sec. het groeps- of raidlid met het laagste gezondheidspercentage binnen {range} yard. Dit kun je ook zelf zijn.',
   'hudChrome.auraEffect.benisonPrayers':
     'Je volgende Koorherstel herstelt {pct}% meer en verbruikt alle stapels.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6803,6 +6805,9 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.enchanting.salvageConfirmTitle': '{item} salvagen?',
   'hudChrome.enchanting.salvagedLine': 'Je salvaged {item}.',
   'hudChrome.enchanting.targetTitle': 'Kies een voorwerp om te betoveren',
+  'hudChrome.itemProc.echoName': 'Echo van genade',
+  'hudChrome.itemProc.echo':
+    '{name} slaat {percent}% van de gezondheid op die je tijdens gevechten herstelt, tot een maximum van {cap}. Geneest elke {interval} sec. het groeps- of raidlid met het laagste gezondheidspercentage binnen {range} yard. Dit kun je ook zelf zijn. Ongebruikte genezing blijft bewaard. Deze genezing kan niet kritiek zijn of andere effecten activeren. De voorraad verdwijnt wanneer je het gevecht verlaat, sterft of de strijdknots aflegt.',
   'hudChrome.itemProc.attackSlow':
     'en verlaagt de aanvalssnelheid van het doelwit met {pct}% gedurende {duration} sec',
   'hudChrome.itemProc.chainArc':
@@ -15198,7 +15203,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Dikke Wintervacht',
   'entities.items.vigil_star_chart.name': 'Sterrenkaart van de Wacht',
   'entities.items.voidscar_handwraps.name': 'Leegtelitteken-Handwikkels',
-  'entities.items.voidsong_dirk.name': 'Leegtelied, Dolk van de Gespleten Sluier',
+  'entities.items.voidsong_dirk.name': 'Leegtelied, Genade van de Gespleten Sluier',
   'entities.items.voidweave_mantle.name': 'Leegteweefsel-Mantel',
   'entities.items.wickspun_treads.name': 'Wijkgesponnen Zolen',
   'entities.items.widowsilk_skein.name': 'Weduwzijde-Streng',

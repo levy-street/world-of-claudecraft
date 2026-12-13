@@ -2304,6 +2304,7 @@ export const MEDIA_ASSETS: Record<string, string> =
   "models/weapons/hammer_field_bronze.glb": "/media/models/weapons/hammer_field_bronze.9c81a0e05161.glb",
   "models/weapons/hammer_field_iron.glb": "/media/models/weapons/hammer_field_iron.2e35caad1da4.glb",
   "models/weapons/hammer_field_steel.glb": "/media/models/weapons/hammer_field_steel.d83b1cdcaeeb.glb",
+  "models/weapons/hammer_legendary_voidsong.glb": "/media/models/weapons/hammer_legendary_voidsong.8eb9f226c0ef.glb",
   "models/weapons/hammer_rare_a_ember.glb": "/media/models/weapons/hammer_rare_a_ember.a699f0bde997.glb",
   "models/weapons/hammer_rare_a_teal.glb": "/media/models/weapons/hammer_rare_a_teal.3f4faecc2b02.glb",
   "models/weapons/hammer_rare_b_ember.glb": "/media/models/weapons/hammer_rare_b_ember.ce1b7d50068d.glb",

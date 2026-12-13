@@ -947,6 +947,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': '전투 구간 선택',
   'hud.meters.topAbility': '최다: {name}',
   'hud.options.colorblindMode': '색맹 모드',
+  'hudChrome.auraEffect.voidsong_echo':
+    '저장된 치유량은 {value}/{cap}입니다. {interval}초마다 {range}미터 내에서 자신을 포함한 파티원 또는 공격대원 중 남은 생명력 비율이 가장 낮은 한 명을 치유합니다.',
   'hudChrome.auraEffect.benisonPrayers':
     '다음 성가 치유가 {pct}% 더 강하게 치유하며 모든 중첩을 소모합니다.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -11552,6 +11554,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipLegendaryLimit':
     '전설 등급 명장 제작 장비는 {cap}개까지만 착용할 수 있습니다.',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': '은총의 메아리',
+  'hudChrome.itemProc.echo':
+    '{name} 효과로 전투 중 자신이 실제로 회복시킨 생명력의 {percent}%를 최대 {cap}까지 저장합니다. {interval}초마다 {range}미터 내에서 자신을 포함한 파티원 또는 공격대원 중 남은 생명력 비율이 가장 낮은 한 명을 치유합니다. 남은 치유량은 유지됩니다. 이 치유는 극대화되지 않으며 다른 효과를 발동시키지 않습니다. 전투에서 벗어나거나 죽거나 둔기를 해제하면 저장량이 초기화됩니다.',
   'hudChrome.itemProc.onMeleeHit': '적중 시 확률 ({chance}%): {effect}',
   'hudChrome.itemProc.onSpellDamage': '피해 주문 시 확률 ({chance}%): {effect}',
   'hudChrome.itemProc.onHeal': '치유 시 확률 ({chance}%): {effect}',
@@ -14074,7 +14079,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': '공허직조 어깨걸이',
   'entities.items.abysswrought_band.name': '심연세공 반지',
   'entities.items.heart_of_the_rift.name': '균열의 심장',
-  'entities.items.voidsong_dirk.name': '공허의 노래, 찢겨진 장막의 단검',
+  'entities.items.voidsong_dirk.name': '공허의 노래, 찢겨진 장막의 은총',
   'hudChrome.finder.title': '던전 찾기',
   'hudChrome.finder.close': '닫기',
   'hudChrome.finder.back': '뒤로',

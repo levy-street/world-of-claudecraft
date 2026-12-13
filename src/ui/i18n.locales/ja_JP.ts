@@ -959,6 +959,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': '戦闘区間を選択',
   'hud.meters.topAbility': 'トップ：{name}',
   'hud.options.colorblindMode': '色覚サポートモード',
+  'hudChrome.auraEffect.voidsong_echo':
+    '回復量の蓄積：{value}/{cap}。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。',
   'hudChrome.auraEffect.benisonPrayers':
     '次の聖歌の癒しの回復量が{pct}%増加し、スタックをすべて消費します。',
   'hudChrome.auraEffect.benisonWhisper':
@@ -11575,6 +11577,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipLegendaryLimit':
     '伝説の名匠鍛造の品は{cap}つまでしか装備できません。',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': '恩寵の残響',
+  'hudChrome.itemProc.echo':
+    '{name}は戦闘中にあなたが実際に回復したHPの{percent}%を最大{cap}まで蓄える。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。余った分は持ち越す。この回復ではクリティカルも他の効果の発動も起こらない。戦闘終了時、死亡時、またはメイスを外したときに蓄積量がリセットされる。',
   'hudChrome.itemProc.onMeleeHit': '命中時に確率（{chance}%）：{effect}',
   'hudChrome.itemProc.onSpellDamage': 'ダメージ呪文で確率（{chance}%）：{effect}',
   'hudChrome.itemProc.onHeal': '回復時に確率（{chance}%）：{effect}',
@@ -14123,7 +14128,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': '虚無織りのマント',
   'entities.items.abysswrought_band.name': '深淵細工の指輪',
   'entities.items.heart_of_the_rift.name': 'リフトの心臓',
-  'entities.items.voidsong_dirk.name': 'ヴォイドソング、裂かれし帳の短剣',
+  'entities.items.voidsong_dirk.name': 'ヴォイドソング、裂かれし帳の恩寵',
   'hudChrome.finder.title': 'ダンジョンファインダー',
   'hudChrome.finder.close': '閉じる',
   'hudChrome.finder.back': '戻る',

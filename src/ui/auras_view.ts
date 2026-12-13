@@ -38,6 +38,7 @@ import { isCancelableAura } from '../sim/combat/aura_cancel';
 import { isColdsightInternalMarkerAuraId } from '../sim/combat/hunter_coldsight_read';
 import { isPersistentEngineAura } from '../sim/persistent_aura';
 import type { AuraKind } from '../sim/types';
+import { ECHO_ID } from '../sim/voidsong';
 import type { AuraSchool } from './aura_effect';
 import { AURA_URGENCY_BUCKET_COUNT, auraUrgencyBucket } from './aura_strip_order_core';
 
@@ -66,7 +67,8 @@ export const CARRIED_FLAG_AURA_ID = 'bg_carried_flag';
 // and a flat first-N cap would therefore shed it first, on the one tier, from
 // the one player who needs it. Hiding it is hiding an action, which the
 // gameplay-neutral-graphics invariant forbids (docs/design/graphics-settings-fairness.md).
-const NEVER_SHED_IDS: ReadonlySet<string> = new Set([CARRIED_FLAG_AURA_ID]);
+// Echo of Grace shows a live healing reserve that informs the next cast.
+const NEVER_SHED_IDS: ReadonlySet<string> = new Set([CARRIED_FLAG_AURA_ID, ECHO_ID]);
 
 /**
  * Whether an aura reads as a MODE rather than a timed effect (a stance, a druid
@@ -475,9 +477,11 @@ export function createAurasView(
         slot.alwaysRender = NEVER_SHED_IDS.has(a.id);
         // A charge-limited aura badges its remaining charges (shown even at 1); otherwise the
         // badge shows a stack count, and only when it stacks past 1.
+        // Voidsong's badge is the exact healing reserve, including zero.
+        const badge = a.kind === 'voidsong_echo' ? a.value : a.poolPct;
         slot.stacksText =
-          a.poolPct !== undefined
-            ? deps.formatStacks(a.poolPct)
+          badge !== undefined
+            ? deps.formatStacks(badge)
             : a.charges !== undefined
               ? deps.formatStacks(a.charges)
               : a.stacks !== undefined && (a.stacks > 1 || isPersistentEngineAura(a.id))
