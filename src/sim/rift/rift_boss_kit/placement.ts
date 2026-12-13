@@ -381,3 +381,62 @@ export function shelterSpot(
   }
   return null;
 }
+
+/**
+ * Durgan's Riftsunder's Challenge: where the duel ring goes. Out of reach of
+ * the boss's own splash (his Seismic Stomp is centred on him, his Sweeping Arc
+ * on whoever he is hitting, who stands with the group), so a bout is never
+ * decided by damage from outside it. Each candidate centre is tried with the
+ * two duelist spots it implies (square to the line to the boss, `half` out
+ * either side): every spot must be open floor on the boss's tier, at least
+ * `minBossDist` from the boss and `minGroupDist` from the group's centroid.
+ * Bearings start straight AWAY from the group and sweep round both ways;
+ * each bearing tries the distances in `dists` (farthest first). Null when
+ * nothing in the room fits (the caller keeps the old beside-the-boss ring).
+ */
+export function duelRingSpot(
+  probe: FloorProbe,
+  opts: {
+    boss: Pt;
+    group: Pt | null;
+    facing: number;
+    dists: readonly number[];
+    half: number;
+    ringRadius: number;
+    bodyRadius: number;
+    minBossDist: number;
+    minGroupDist: number;
+  },
+): Pt | null {
+  const { boss, group } = opts;
+  let away = opts.facing + Math.PI;
+  if (group && Math.hypot(group.x - boss.x, group.z - boss.z) >= 0.5)
+    away = Math.atan2(boss.x - group.x, boss.z - group.z);
+  const lift = probe.lift(boss.x, boss.z);
+  const onTier = (p: Pt): boolean => Math.abs(probe.lift(p.x, p.z) - lift) <= DUEL_RING_MAX_RISE;
+  const clearOf = (p: Pt): boolean =>
+    Math.hypot(p.x - boss.x, p.z - boss.z) >= opts.minBossDist &&
+    (!group || Math.hypot(p.x - group.x, p.z - group.z) >= opts.minGroupDist);
+  for (let k = 0; k <= DUEL_RING_STEPS / 2; k++) {
+    for (const sign of k === 0 ? [1] : [1, -1]) {
+      const a = away + (sign * k * 2 * Math.PI) / DUEL_RING_STEPS;
+      for (const d of opts.dists) {
+        const c = { x: boss.x + Math.sin(a) * d, z: boss.z + Math.cos(a) * d };
+        if (!probe.open(c.x, c.z, opts.ringRadius * 0.5) || !onTier(c)) continue;
+        const side = a + Math.PI / 2;
+        const spots = [-1, 1].map((s) => ({
+          x: c.x + Math.sin(side) * opts.half * s,
+          z: c.z + Math.cos(side) * opts.half * s,
+        }));
+        if (spots.every((p) => probe.open(p.x, p.z, opts.bodyRadius) && onTier(p) && clearOf(p)))
+          return c;
+      }
+    }
+  }
+  return null;
+}
+
+/** Most the duel ring's floor may rise or drop from the boss's. */
+const DUEL_RING_MAX_RISE = 0.08;
+/** Bearings tried round the boss for the duel ring. */
+const DUEL_RING_STEPS = 16;

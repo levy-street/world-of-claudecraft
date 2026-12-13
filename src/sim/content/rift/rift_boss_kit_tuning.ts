@@ -300,6 +300,16 @@ export const RIFT_KIT_TUNING = {
     /** The ring: radius, and how far beside the boss it is drawn. */
     ringRadius: 3.6,
     ringOffset: 10,
+    /** Where the ring goes first: this far from the boss (farthest tried
+     *  first), on the side away from the group, so his splash never reaches
+     *  a bout. Each duelist stands at least `ringMinBossDist` from him (his
+     *  Seismic Stomp reaches 12) and `ringMinGroupDist` from the group (his
+     *  Sweeping Arc reaches 9 round whoever he is hitting). Only when the
+     *  room has no such spot does the ring fall back to `ringOffset` beside
+     *  him (2026-12-13 bot test: a duelist at 10 yd died to the Arc). */
+    ringDists: [15, 14, 13.5] as readonly number[],
+    ringMinBossDist: 13,
+    ringMinGroupDist: 10.5,
     /** Both duelists get the SAME stamina pool: this share of the mean of
      *  their two max-health pools. No class or role compensation of any kind. */
     staminaOfMeanMaxHp: 0.5,
