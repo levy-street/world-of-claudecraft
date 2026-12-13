@@ -274,10 +274,10 @@ describe('PROBE G: purchasedSlots ladder through revertGuildBankDeltas', () => {
   });
 
   it('G4: buying at the ladder top is refused and takes no copper', () => {
-    const sim = makeOfficerSim({ purchasedSlots: 60, treasury: 1_000_000_000 });
+    const sim = makeOfficerSim({ purchasedSlots: 96, treasury: 1_000_000_000 });
     const before = book(sim).treasury;
     sim.guildBankBuySlotsFor(sim.playerId);
-    expect(book(sim).purchasedSlots).toBe(60);
+    expect(book(sim).purchasedSlots).toBe(96);
     expect(book(sim).treasury).toBe(before);
   });
 });

@@ -25,7 +25,23 @@ import type { InvSlot } from '../sim/types';
 export interface GuildBankInfo {
   treasury: number; // copper the guild holds, within [0, GUILD_BANK_TREASURY_CAP]
   slots: InvSlot[]; // the pooled contents (a boundary clone, never a live sim reference)
-  capacity: number; // total slot budget: the granted slots of every bought rung
+  // Total slot budget for DISPLAY: the granted slots of every bought rung plus
+  // every socketed bag's slots (generalCapacity + materialsCapacity). Never a
+  // fit answer: a materials bag's slots take only materials.
+  capacity: number;
+  // The two-pool split the deposit gate enforces (src/sim/bag_pools.ts): the
+  // ladder plus general bags feed `general`, materials bags feed `materials`;
+  // the used counts follow the same materials-first allocation rule.
+  generalCapacity: number;
+  materialsCapacity: number;
+  generalUsed: number;
+  materialsUsed: number;
+  // Bag sockets: unlocked in order from the TREASURY, each holding one bag
+  // whose slots join the budget above.
+  socketsUnlocked: number; // 0..GUILD_BANK_BAG_SOCKETS
+  socketBags: (string | null)[]; // bare bag id per socket, null = empty (a boundary clone)
+  // Copper price of the NEXT socket unlock (treasury-paid), null once all are unlocked.
+  nextSocketPrice: number | null;
   // Granted slots across bought ladder rungs, always a value from
   // GUILD_BANK_LADDER_POSITIONS: 0 while the bank is UNOPENED (the client
   // derives the open-the-bank pane from this), 24 once opened, +6 per expansion.
@@ -83,14 +99,18 @@ export type GuildBankLogOp =
   | 'buy_slots' // a treasury-paid expansion rung
   | 'open_bank' // ladder rung 0, opened from the officer's own purse
   | 'create_fee' // the founder's charter fee (a purse payment, not a treasury move)
-  | 'admin_purge'; // an operator removed a stuck item; NEVER a guildmate's doing
+  | 'admin_purge' // an operator removed a stuck item; NEVER a guildmate's doing
+  | 'unlock_socket' // a treasury-paid bag socket unlock
+  | 'socket_bag' // a bag went into a bag socket (one bag, item fields set)
+  | 'unsocket_bag'; // a bag came out of a bag socket
 
 /**
  * The TRANSACTION HISTORY filter: which slice of the visible ops one read asks
- * for. `all` is every visible op; `items` is the two item moves plus the
- * operator purge (the three ops that change the book's contents); `money` is
- * every copper movement (treasury moves and the purse-paid ladder/charter
- * payments). A CLOSED vocabulary on the seam because the server turns it into
+ * for. `all` is every visible op; `items` is the two item moves, the two bag
+ * socket moves and the operator purge (the ops that change the book's
+ * contents); `money` is every copper movement (treasury moves, the
+ * treasury-paid socket unlocks and the purse-paid ladder/charter payments). A
+ * CLOSED vocabulary on the seam because the server turns it into
  * the SQL op predicate: the client never names ops on the wire, only a kind,
  * so a tampered request can widen nothing (a kind outside this set is read as
  * `all`, which is the widest thing a member may see anyway).
@@ -117,6 +137,9 @@ export const GUILD_BANK_LOG_OP_KIND: Readonly<
   buy_slots: 'money',
   open_bank: 'money',
   create_fee: 'money',
+  unlock_socket: 'money',
+  socket_bag: 'items',
+  unsocket_bag: 'items',
 };
 
 /** Coerce anything (a wire field, a remembered setting) to a kind, `all` when
@@ -213,4 +236,14 @@ export interface IWorldGuildBank {
     selection?: MaterialSourceTransferSelection,
   ): void;
   guildBankBuySlots(): void;
+  // --- Guild bank bag sockets: officer-plus, banker-gated, every rule in the
+  // sim (src/sim/guild_bank_sockets.ts). Offline: inert (no guild). ---
+  // Buy the next socket from the guild treasury.
+  guildBankUnlockSocket(): void;
+  // Socket a carried bag into an unlocked, EMPTY socket (the first empty one
+  // when `socket` is omitted; an occupied socket is refused, never swapped).
+  // `target` names the exact carried copy, the equipBag named-slot idiom.
+  guildBankSocketBag(itemId: string, socket?: number, target?: { slotIndex: number }): void;
+  // Return the socketed bag to the acting officer's bags.
+  guildBankUnsocketBag(socket: number): void;
 }

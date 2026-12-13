@@ -31,6 +31,12 @@
 // section as normal plus the open-the-bank row (rung 0: 24 slots for the
 // PURSE-paid table price) instead of the slot grid; its affordability reads
 // the acting officer's live purse, the one deliberate purse read in this core.
+//
+// BAG SOCKETS (src/sim/guild_bank_sockets.ts): the opened pane carries the
+// personal bank's socket row model (bank_view.ts bankSocketCells, one shared
+// rule for both stores) plus the guild facts the personal row lacks: whether
+// the TREASURY covers the next unlock, and whether the viewer may act at all.
+// The socket readouts ride GuildBankInfo verbatim; no client price table.
 
 import {
   GUILD_BANK_EXPANSION_SLOTS,
@@ -43,6 +49,7 @@ import type { MaterialComposition } from '../sim/material_sources';
 import type { InvSlot, ItemInstancePayload } from '../sim/types';
 import type { GuildBankInfo } from '../world_api';
 import { bagQualityKey } from './bags_view';
+import { type BankSocketCellModel, bankSocketCells } from './bank_view';
 
 /** The item facts the guild grid needs from the item table: the quality tint
  *  plus the pipe-policy def dimensions. A miss (unknown id) marks the slot
@@ -53,6 +60,8 @@ export type GuildBankItemLookup = (itemId: string) =>
       kind?: string;
       soulbound?: boolean;
       noMarketList?: boolean;
+      bagSlots?: number;
+      materialsOnly?: boolean;
     }
   | undefined;
 
@@ -103,6 +112,27 @@ export interface GuildBankCapacityModel {
   used: number;
   total: number;
   purchasedSlots: number;
+  /** The two-pool split, read off the wire verbatim (the deposit gate's own
+   *  numbers), or null while the book has no materials pool to speak of (no
+   *  materials bag socketed and nothing counted there): the simple used/total
+   *  line then says everything. */
+  pools: {
+    generalUsed: number;
+    generalTotal: number;
+    materialsUsed: number;
+    materialsTotal: number;
+  } | null;
+}
+
+/** The guild bank's bag-socket row: the shared cells (bank_view.ts
+ *  bankSocketCells) plus the guild-only facts. `readOnly` withholds every
+ *  socket action (a plain member sees the bags, never a button);
+ *  `unlockAffordable` is whether the TREASURY covers the next unlock right now
+ *  (informational styling only: the sim refuses with its own line). */
+export interface GuildBankSocketRowModel {
+  cells: BankSocketCellModel[];
+  readOnly: boolean;
+  unlockAffordable: boolean;
 }
 
 /** The treasury row: raw copper plus the two gold-action enablements. The
@@ -180,6 +210,9 @@ export type GuildBankViewModel =
       // contents, which members do audit, stay fully rendered).
       buy: GuildBankBuySlotsModel | null;
       hasDormant: boolean; // any dormant slot present (drives the legend line)
+      // The bag-socket row (always exactly socketBags.length cells; the
+      // length rides the wire, never a client constant).
+      sockets: GuildBankSocketRowModel;
       readOnly: boolean;
     };
 
@@ -250,6 +283,15 @@ export function buildGuildBankView(
       used,
       total,
       purchasedSlots: info.purchasedSlots,
+      pools:
+        info.materialsCapacity > 0 || info.materialsUsed > 0
+          ? {
+              generalUsed: info.generalUsed,
+              generalTotal: info.generalCapacity,
+              materialsUsed: info.materialsUsed,
+              materialsTotal: info.materialsCapacity,
+            }
+          : null,
     },
     slots,
     emptyCells: Math.max(0, total - used),
@@ -264,8 +306,36 @@ export function buildGuildBankView(
           affordable: info.nextExpansionPrice !== null && info.treasury >= info.nextExpansionPrice,
         },
     hasDormant: slots.some((s) => s.dormant),
+    sockets: {
+      // `?? []`: a snapshot from a server that predates the sockets carries no
+      // socket fields during a rolling deploy; the row is then simply empty.
+      cells: bankSocketCells(
+        info.socketBags ?? [],
+        info.socketsUnlocked ?? 0,
+        info.nextSocketPrice ?? null,
+        lookup,
+      ),
+      readOnly,
+      unlockAffordable: info.nextSocketPrice !== null && info.treasury >= info.nextSocketPrice,
+    },
     readOnly,
   };
+}
+
+/** True when a carried bag clicked on the Guild tab has somewhere to go RIGHT
+ *  NOW: the viewer may edit and at least one unlocked guild socket is empty.
+ *  The bags-side click ladder arms its guild socket action on this (a click
+ *  with no open socket falls back to the plain guild deposit). Tolerant of
+ *  thin world fakes: a missing or malformed socket shape reads as false. */
+export function hasOpenGuildBankSocket(
+  info: Pick<GuildBankInfo, 'socketsUnlocked' | 'socketBags' | 'canEdit'> | null | undefined,
+): boolean {
+  if (!info?.canEdit || !Array.isArray(info.socketBags)) return false;
+  const unlocked = typeof info.socketsUnlocked === 'number' ? info.socketsUnlocked : 0;
+  for (let i = 0; i < unlocked && i < info.socketBags.length; i++) {
+    if (info.socketBags[i] === null) return true;
+  }
+  return false;
 }
 
 function canonicalFocusIdentity(value: unknown): string {

@@ -38,12 +38,14 @@ import { bagFineMark } from './bag_fine_mark_view';
 import { bagInstanceGlyphKind } from './bag_instance_glyph_view';
 import { showBuyConfirmPrompt } from './bank_buy_prompt';
 import { showQuantityPrompt } from './bank_quantity_prompt';
+import { BankSocketPurchaseController } from './bank_socket_purchase_controller';
 import { appendBankStatusLine, type BankStatusAnnouncementState } from './bank_status_line';
 import { formatCount } from './count_format';
 import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { buildGuildBankLogView, guildBankLogSignature } from './guild_bank_log_view';
 import { GuildBankLogPane } from './guild_bank_log_window';
+import { buildGuildBankSocketRow } from './guild_bank_socket_row';
 import {
   buildGuildBankView,
   clampGoldAmount,
@@ -173,15 +175,36 @@ export class GuildBankTab {
   // so repaints/language switches preserve visible feedback without replaying
   // an already-heard announcement.
   private priceChangedStatus: BankStatusAnnouncementState | null = null;
+  // The bag-socket unlock's consent/echo latch: the personal row's controller,
+  // reused with the guild's own confirm wording and the guild mirror as its
+  // snapshot. Its refusals arrive through onDefinitivePurchaseRefusal.
+  private readonly socketPurchase: BankSocketPurchaseController;
 
   constructor(private readonly deps: GuildBankTabDeps) {
-    this.purchaseEcho = new StorageRungEchoLatch(
-      {
-        schedule: (callback, delayMs) => window.setTimeout(callback, delayMs),
-        cancel: (handle) => window.clearTimeout(handle),
+    const timers = {
+      schedule: (callback: () => void, delayMs: number) => window.setTimeout(callback, delayMs),
+      cancel: (handle: number) => window.clearTimeout(handle),
+    };
+    this.purchaseEcho = new StorageRungEchoLatch(timers, () => this.deps.requestRender());
+    this.socketPurchase = new BankSocketPurchaseController({
+      timers,
+      current: () => {
+        const info = this.deps.world().guildBankInfo;
+        return info
+          ? { socketsUnlocked: info.socketsUnlocked, nextSocketCost: info.nextSocketPrice }
+          : null;
       },
-      () => this.deps.requestRender(),
-    );
+      send: () => {
+        this.deps.world().guildBankUnlockSocket();
+        audio.coin();
+      },
+      repaint: () => this.deps.requestRender(),
+      root: () => this.deps.root(),
+      installPromptDialog: (prompt, opener, close) =>
+        this.deps.installPromptDialog(prompt, opener, close),
+      dismissSiblings: () => this.deps.dismissPrompts(),
+      confirmText: (price) => t('hudChrome.bank.guildSocketUnlockConfirm', { price }),
+    });
   }
 
   /** The active sub-view, for BankWindow's per-pane scroll scoping. */
@@ -210,6 +233,7 @@ export class GuildBankTab {
     this.logQuery = '';
     this.prevReadOnly = null;
     this.priceChangedStatus = null;
+    this.socketPurchase.clearStatus();
   }
 
   /**
@@ -239,6 +263,7 @@ export class GuildBankTab {
   model(): GuildBankViewModel {
     const world = this.deps.world();
     this.purchaseEcho.observe(world.guildBankInfo?.purchasedSlots);
+    this.socketPurchase.observeRevision(world.guildBankInfo?.socketsUnlocked);
     // knownItemDef, never a raw ITEMS index: a prototype key ('constructor',
     // '__proto__') indexes to a truthy Function, which would send an unknown
     // server item id down the KNOWN arm below. The release's stale-client sweep
@@ -246,9 +271,15 @@ export class GuildBankTab {
     return buildGuildBankView(world.guildBankInfo, (id) => knownItemDef(ITEMS, id), world.copper);
   }
 
-  /** Release an in-flight rung when the authoritative command path refuses it. */
+  /** Release an in-flight rung or socket unlock when the authoritative command
+   *  path refuses it. One routing target covers both latches
+   *  (storage_rung_echo_core.ts GUILD_REFUSALS): releasing the one that was
+   *  not in flight is a no-op, and a released latch only re-enables a button
+   *  whose next click re-checks the live mirror. */
   onDefinitivePurchaseRefusal(): boolean {
-    return this.purchaseEcho.refuse();
+    const rung = this.purchaseEcho.refuse();
+    const socket = this.socketPurchase.refuse();
+    return rung || socket;
   }
 
   /** Append the guild pane sections (capacity, treasury, grid, buy row; for
@@ -321,12 +352,46 @@ export class GuildBankTab {
     capacity.textContent = t('hudChrome.bank.capacity', { used, total });
     capacity.setAttribute('aria-label', t('hudChrome.bank.guildCapacityAria', { used, total }));
     el.appendChild(capacity);
+    const pools = model.capacity.pools;
+    if (pools) {
+      // A socketed materials bag splits the budget: say both pools in words
+      // (the personal meter's tooltip lines, reused), so a refused deposit
+      // with room left on the total line explains itself.
+      const split = document.createElement('div');
+      split.className = 'gbank-capacity-pools';
+      const general = document.createElement('span');
+      general.textContent = t('hudChrome.bank.meterPoolGeneral', {
+        used: this.fmt(pools.generalUsed),
+        total: this.fmt(pools.generalTotal),
+      });
+      const materials = document.createElement('span');
+      materials.textContent = t('hudChrome.bank.meterPoolMaterials', {
+        used: this.fmt(pools.materialsUsed),
+        total: this.fmt(pools.materialsTotal),
+      });
+      split.append(general, materials);
+      el.appendChild(split);
+    }
     // The read-only note lands BEFORE the treasury row (assistive tech should
     // meet the explanation before the disabled controls it explains).
     if (model.readOnly) {
       el.appendChild(this.buildNote('hudChrome.bank.guildReadOnlyNote', announceReadOnly));
     }
     el.appendChild(this.buildTreasuryRow(model.treasury));
+    el.appendChild(
+      buildGuildBankSocketRow(model.sockets, {
+        world: () => this.deps.world(),
+        hideTooltip: () => this.deps.hideTooltip(),
+        consumePeek: () => this.deps.consumePeek(),
+        onInventoryChanged: () => this.deps.onInventoryChanged(),
+        itemIcon: (item, quality) => this.deps.itemIcon(item, quality),
+        itemTooltip: (item, instance, sources) => this.deps.itemTooltip(item, instance, sources),
+        attachTooltip: (target, html, isSpell) => this.deps.attachTooltip(target, html, isSpell),
+        moneyHtml: (copper) => this.deps.moneyHtml(copper),
+        purchase: this.socketPurchase,
+      }),
+    );
+    this.socketPurchase.appendStatus(el);
     if (model.hasDormant) {
       // The dormant legend is always-visible TEXT (never tooltip-only, the
       // mobile rule): these slots cannot leave and block disbanding the guild.

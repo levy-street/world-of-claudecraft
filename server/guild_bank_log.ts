@@ -97,6 +97,11 @@ export const GUILD_BANK_LOG_VISIBLE_OPS: readonly GuildBankLogOp[] = [
   'open_bank',
   'create_fee',
   'admin_purge',
+  // The guild bag sockets: a treasury-paid unlock (money) and the two bag
+  // moves into and out of the socket store (items).
+  'unlock_socket',
+  'socket_bag',
+  'unsocket_bag',
 ];
 
 /** The guild-container ops deliberately WITHHELD, named so the exhaustiveness

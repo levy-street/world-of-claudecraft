@@ -3254,6 +3254,8 @@ const UI_DOM_MODULES = [
   'src/ui/gather_node_tooltip_controller.ts',
   'src/ui/gpu_notice_toast.ts',
   'src/ui/guild_bank_log_window.ts',
+  // The guild bank bag-socket row painter (builds its cells with `document`).
+  'src/ui/guild_bank_socket_row.ts',
   'src/ui/guild_bank_window.ts',
   'src/ui/hud/professions/harvest_journal_window.ts',
   'src/ui/hud/professions/harvest_preference_picker.ts',

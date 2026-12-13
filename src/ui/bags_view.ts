@@ -98,6 +98,12 @@ export interface BagMode {
    *  bank instead. The wiring sets at most ONE of the three bank deposit
    *  modes (see vaultDeposit below). */
   guildBankDeposit: boolean;
+  /** An unlocked GUILD bank bag socket is empty and the viewer may edit
+   *  (guild_bank_view.ts hasOpenGuildBankSocket; meaningful only beside
+   *  guildBankDeposit): a clicked payload-free bag SOCKETS into the guild bank
+   *  instead of depositing as an item, the bankSocketable twin. Optional so
+   *  every pre-socket mode literal keeps reading as false. */
+  guildBankSocketable?: boolean;
   /** The bank window is open ON ITS VAULT TAB with the Materials Vault
    *  unlocked: a click deposits the material into the vault. The wiring sets
    *  at most ONE of the three bank deposit modes (keyed off the bank window's
@@ -129,6 +135,8 @@ export type BagAction =
   /** The bank window is open with NEITHER grid on screen to deposit into. */
   | 'bankDepositBlockedNoTarget'
   | 'guildBankDeposit'
+  /** Socket the clicked bag into the guild bank's first empty unlocked socket. */
+  | 'guildBankSocketBag'
   | 'guildBankDepositBlockedQuest'
   | 'guildBankDepositBlockedSoulbound'
   | 'guildBankDepositBlockedNoTransfer'
@@ -157,6 +165,7 @@ export type BagTooltipHintKey =
   | 'hudChrome.bank.cannotDepositNow'
   | 'hudChrome.bank.socketHint'
   | 'hudChrome.bank.guildDepositHint'
+  | 'hudChrome.bank.guildSocketHint'
   | 'hudChrome.bank.guildCannotDeposit'
   | 'hudChrome.bank.vaultDepositHint'
   | 'hudChrome.bank.vaultCannotDeposit'
@@ -241,6 +250,17 @@ export function bagItemAction(
     if (item.soulbound) return 'guildBankDepositBlockedSoulbound';
     if (item.noMarketList || isTransferLockedInstance(instance))
       return 'guildBankDepositBlockedNoTransfer';
+    // The guild socket arm, the bankSocketBag twin: a payload-free bag with an
+    // open guild socket SOCKETS; anything else (a payload-bearing copy, a full
+    // or locked socket row) falls through to the plain guild deposit.
+    if (
+      item.kind === 'bag' &&
+      mode.guildBankSocketable === true &&
+      !instance &&
+      craftedRecipeId === undefined
+    ) {
+      return 'guildBankSocketBag';
+    }
     return 'guildBankDeposit';
   }
   if (mode.bankDeposit) {
@@ -535,7 +555,12 @@ export function bagTooltipHintKey(
       item.noMarketList ||
       isTransferLockedInstance(instance)
       ? 'hudChrome.bank.guildCannotDeposit'
-      : 'hudChrome.bank.guildDepositHint';
+      : item.kind === 'bag' &&
+          mode.guildBankSocketable === true &&
+          !instance &&
+          craftedRecipeId === undefined
+        ? 'hudChrome.bank.guildSocketHint'
+        : 'hudChrome.bank.guildDepositHint';
   }
   if (mode.bankDeposit) {
     if (item.kind === 'quest') return 'hudChrome.bank.cannotDeposit';

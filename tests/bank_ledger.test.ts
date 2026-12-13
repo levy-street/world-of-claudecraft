@@ -1749,6 +1749,13 @@ function ginfo(
     purchasedSlots,
     nextExpansionPrice,
     canEdit: true,
+    generalCapacity: 12 + purchasedSlots,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: null,
   };
 }
 

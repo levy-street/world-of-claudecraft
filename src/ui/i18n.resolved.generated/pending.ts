@@ -9,25 +9,160 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "es_ES": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "fr_FR": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "fr_CA": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "de_DE": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "nl_NL": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "pl_PL": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "id_ID": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "tr_TR": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "sv_SE": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "vi_VN": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ],
+  "da_DK": [
+    "hudChrome.bank.guildSocketEmptyHint",
+    "hudChrome.bank.guildSocketHint",
+    "hudChrome.bank.guildSocketRowAria",
+    "hudChrome.bank.guildSocketUnlockAria",
+    "hudChrome.bank.guildSocketUnlockConfirm",
+    "hudChrome.bank.logActionSocketBag",
+    "hudChrome.bank.logActionUnlockSocket",
+    "hudChrome.bank.logActionUnsocketBag"
+  ]
 };
