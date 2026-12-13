@@ -10,10 +10,10 @@ it('ships the reviewed Voidsong with its original sources, centered grip and thr
   const bytes = readFileSync('public/models/weapons/hammer_legendary_voidsong.glb');
   expect(bytes.length).toBe(96524);
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(
-    '8eb9f226c0efdfd0fbb3a19932bd0ef2a2c01f7e7c624f5e48a0253bf163dbd0',
+    '399a81df0a3e76e8009b93498011af041598f55f5f20fd2c999ab459c62c9763',
   );
   const fingerprint = voidsongSourceFingerprint();
-  expect(fingerprint).toBe('ba30cbf449170f0bd05f8bb7af4182bc55308c578e2393bc267d102b087cdc26');
+  expect(fingerprint).toBe('3446981cdd2693055aaf76466c9d243a67f85220daa795890effa7083ac6893a');
   await MeshoptDecoder.ready;
   const io = new NodeIO()
     .registerExtensions(ALL_EXTENSIONS)
@@ -36,6 +36,7 @@ it('ships the reviewed Voidsong with its original sources, centered grip and thr
   ]);
   for (const p of primitives) {
     expect(p.getMaterial()?.getAlphaMode()).toBe('OPAQUE');
+    expect(p.getAttribute('COLOR_0')?.getType()).toBe('VEC4');
     expect(p.listSemantics().sort()).toEqual(['COLOR_0', 'NORMAL', 'POSITION']);
   }
   const [scene] = root.listScenes();

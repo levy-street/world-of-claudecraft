@@ -7,7 +7,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const VOIDSONG_REPO_ROOT = path.resolve(HERE, '..', '..', '..');
 
 export const VOIDSONG_SOURCE_FILES = Object.freeze([
-  'docs/screenshots/voidsong/concept.png',
+  'docs/achievements/voidsong-mace-2026-12-13/concept.png',
   'scripts/assets/voidsong/model.js',
   'scripts/assets/voidsong/export_entry.js',
   'scripts/assets/voidsong/export_voidsong.mjs',

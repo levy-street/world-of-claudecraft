@@ -325,10 +325,11 @@ export function createVoidsong() {
       colors = [];
     for (let i = 0; i < data.length; i += 6) {
       points.push(...data.slice(i, i + 3).map((v) => v * (1.5 / 155)));
-      colors.push(...data.slice(i + 3, i + 6));
+      // Opaque RGBA matches the vertex layout prewarmed for weapon auras.
+      colors.push(...data.slice(i + 3, i + 6), 1);
     }
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
     geometry.computeVertexNormals();
     const mesh = new THREE.Mesh(
       mergeVertices(geometry, 0.001),

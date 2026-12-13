@@ -15,7 +15,7 @@ if (
   !['mobile', 'desktop'].includes(process.argv[3])
 )
   throw new Error('Expected before|after and desktop|mobile');
-const out = 'docs/screenshots/voidsong/model';
+const out = 'tmp/voidsong/model';
 mkdirSync(out, { recursive: true });
 const before = process.argv[2] === 'before';
 const isMobile = process.argv[3] === 'mobile';

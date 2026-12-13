@@ -1,6 +1,6 @@
 # Voidsong, Grace of the Sundered Veil
 
-The approved [concept sheet](concept.png) shows the hero view, side profile, reverse and grip. OpenAI image generation used the [inventory master](../../achievements/voidsong-mace-2026-12-13/accepted-art.json) as its only image input. The owner selected this design for the golden sunburst, amethyst and distinct winged reverse. The cropped hero silhouette cleared reference admission after masking the sheet's dark background and typography. The unmodified sheet remains the source for all four views.
+The approved [concept sheet](../../achievements/voidsong-mace-2026-12-13/concept.png) shows the hero view, side profile, reverse and grip. OpenAI image generation used the [inventory master](../../achievements/voidsong-mace-2026-12-13/accepted-art.json) as its only image input. The owner selected this design for the golden sunburst, amethyst and distinct winged reverse. The cropped hero silhouette cleared reference admission after masking the sheet's dark background and typography. The unmodified sheet remains the source for all four views.
 
 - Input master SHA-256 `147624e3a7c869fccb62b6916201bf513c6d84269f99cb16df668ca00b3630b2`
 - Concept PNG SHA-256 `cd1bde9b2055afd46981566a230fb85495d7007331b5b2eb48ca84c866163a34`
