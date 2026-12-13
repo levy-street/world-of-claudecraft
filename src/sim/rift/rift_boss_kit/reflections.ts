@@ -17,8 +17,12 @@
 // Tholaris instead would double-dip with the S-rank Rift Fury clock). A
 // reflection whose player died or left the floor fades harmlessly.
 //
-// The kit drives every body (riftKitHold): movement, the cast bars, the bolts
-// and the hits, all on the sim clock. Rng: the roster pick when more than five
+// The kit drives every body (riftKitHold): the cast bars, the bolts and the
+// hits on the sim clock, and its walk through the shared mob mover
+// (ctx.moveToward: the room's walls, columns and props stop it like any rift
+// mob). A ranged reflection only holds at range with a clear sight line; one
+// pinned on geometry with no way round for `stuckSec` sinks into a void rift
+// and steps out again beside its player (never through the wall). Rng: the roster pick when more than five
 // stand in the room (at the start) and one damage roll per landed attack.
 
 import { RIFT_KIT_NAMES, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit_tuning';
@@ -27,6 +31,7 @@ import { MOBS } from '../../data';
 import { createMob } from '../../entity';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity, type PlayerClass } from '../../types';
+import { riftFx } from '../fx';
 import { capRiftNonLethalMechanicDamage } from '../ranks';
 import type { RiftInstance } from '../types';
 import { reflectionSpot } from './placement';
@@ -37,6 +42,7 @@ import {
   reflectionFightsInMelee,
   reflectionHitMult,
   reflectionStep,
+  reflectionStuckClock,
   reflectionTravelSec,
 } from './reflection_rules';
 import { kitGroupSize, riftKitCadence } from './rules';
@@ -155,6 +161,8 @@ function stepOut(
     attackIn: RF.firstAttackSec,
     casting: null,
     bolts: [],
+    stuck: 0,
+    bestDist: Math.hypot(owner.pos.x - mob.pos.x, owner.pos.z - mob.pos.z),
   });
   e.entityId = mob.id;
   // The personal line each player reads as their reflection steps out.
@@ -285,8 +293,30 @@ function release(
   });
 }
 
+/** Pinned on geometry with no way round: it sinks into a void rift and steps
+ *  out of another beside its player (the summon's own spot rule, so open
+ *  floor in sight of them), never through the wall. Draws no rng. */
+function rejoin(
+  ctx: SimContext,
+  inst: RiftInstance,
+  boss: Entity,
+  book: RiftKitReflectionBook,
+  mob: Entity,
+  owner: Entity,
+): void {
+  riftFx(ctx, mob.pos.x, mob.pos.z, 'arcane', 'nova');
+  const at = reflectionSpot(kitFloorProbe(ctx, inst), owner.pos, boss.pos, RF.spawnDist, 0.6);
+  const g = ctx.groundPos(at.x, at.z);
+  mob.pos = { x: g.x, y: g.y, z: g.z };
+  mob.prevPos = { ...mob.pos };
+  riftFx(ctx, g.x, g.z, 'arcane', 'nova');
+  book.stuck = 0;
+  book.bestDist = Math.hypot(owner.pos.x - g.x, owner.pos.z - g.z);
+}
+
 function fight(
   ctx: SimContext,
+  inst: RiftInstance,
   boss: Entity,
   state: RiftBossKitState,
   book: RiftKitReflectionBook,
@@ -301,17 +331,29 @@ function fight(
     book.bolts.splice(i, 1);
     land(ctx, boss, state, mob, owner, book.attacks[bolt.attack]);
   }
-  // Glide toward its player (through the void: no wall stops it).
-  const reach = book.melee ? RF.meleeReach : RF.rangedReach;
-  const step = reflectionStep(mob.pos, owner.pos, reach, RF.moveSpeed * DT);
-  if (step.moved && book.casting === null) {
-    const g = ctx.groundPos(step.x, step.z);
-    mob.pos.x = g.x;
-    mob.pos.y = g.y;
-    mob.pos.z = g.z;
+  // Walk toward its player through the shared mob mover: walls, columns and
+  // props stop it (it slides round what it can). A ranged copy holds at range
+  // only while it can see its player; walled off, it closes like a melee one.
+  const sees = book.melee || ctx.hasLineOfSight(mob, owner);
+  const reach = book.melee || !sees ? RF.meleeReach : RF.rangedReach;
+  let dist = Math.hypot(owner.pos.x - mob.pos.x, owner.pos.z - mob.pos.z);
+  const inReach = dist <= reach + 0.05;
+  if (!inReach && book.casting === null) {
+    const goal = reflectionStep(mob.pos, owner.pos, reach, dist);
+    ctx.moveToward(mob, { x: goal.x, y: owner.pos.y, z: goal.z }, RF.moveSpeed);
+    dist = Math.hypot(owner.pos.x - mob.pos.x, owner.pos.z - mob.pos.z);
+    const clock = reflectionStuckClock(book, dist, false, RF.stuckProgress, DT);
+    book.stuck = clock.stuck;
+    book.bestDist = clock.bestDist;
+    if (book.stuck >= RF.stuckSec - 1e-6) {
+      rejoin(ctx, inst, boss, book, mob, owner);
+      dist = Math.hypot(owner.pos.x - mob.pos.x, owner.pos.z - mob.pos.z);
+    }
+  } else if (inReach) {
+    book.stuck = 0;
+    book.bestDist = dist;
   }
   mob.facing = Math.atan2(owner.pos.x - mob.pos.x, owner.pos.z - mob.pos.z);
-  const dist = Math.hypot(owner.pos.x - mob.pos.x, owner.pos.z - mob.pos.z);
   if (book.casting) {
     const attack = book.attacks[book.casting.attack];
     // An interrupt (or anything else) cleared its cast bar: the cast is lost.
@@ -332,7 +374,7 @@ function fight(
   }
   book.attackIn -= DT;
   if (book.attackIn > 1e-6) return;
-  if (dist > reach + (book.melee ? 1.3 : 19)) return;
+  if (!sees || dist > reach + (book.melee ? 1.3 : 19)) return;
   const index = book.next;
   book.next = (book.next + 1) % book.attacks.length;
   const attack = book.attacks[index];
@@ -385,7 +427,9 @@ function tickOne(
     e.z = mob.pos.z;
     e.remaining -= DT;
     if (e.remaining <= 1e-6) {
-      // Not killed in time: it collapses into its player.
+      // Not killed in time: it collapses into its player. Capped twice: here
+      // on the roll, and again on the FINAL amount after every damage-taken
+      // amp (reflectionCollapseFinalCap, through hit_hook.ts).
       const raw = Math.round(
         ctx.rng.range(RF.collapse.min, RF.collapse.max) * kitDamageMult(boss, state),
       );
@@ -403,7 +447,7 @@ function tickOne(
       return;
     }
     const book = state.reflections.get(e.id);
-    if (book) fight(ctx, boss, state, book, mob, owner);
+    if (book) fight(ctx, inst, boss, state, book, mob, owner);
     return;
   }
   e.remaining -= DT;
@@ -462,4 +506,19 @@ export function clearReflections(
   }
   state.reflections.clear();
   if (boss) clearBossBar(boss, RIFT_KIT_NAMES.selfMirror);
+}
+
+/** The late hit hook's rule (hit_hook.ts riftKitFinalHitCap): a reflection's
+ *  collapse into its own player never lands past the non-lethal cap of their
+ *  max health, whatever Spell Vulnerability or damage-taken debuff they wear.
+ *  Every other hit a reflection lands is returned untouched. */
+export function reflectionCollapseFinalCap(
+  source: Entity,
+  target: Entity,
+  amount: number,
+  ability: string | null,
+): number {
+  if (source.riftKitReflectionOf !== target.id) return amount;
+  if (ability !== RIFT_KIT_NAMES.reflectionCollapse) return amount;
+  return capRiftNonLethalMechanicDamage(amount, target.maxHp);
 }

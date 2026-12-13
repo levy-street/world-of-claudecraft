@@ -103,8 +103,15 @@ export const RIFT_KIT_TUNING = {
     /** A reflection of a melee kit closes to this; a ranged one holds here. */
     meleeReach: 2.2,
     rangedReach: 11,
-    /** It glides through the void at the player's run speed. */
+    /** It walks at the player's run speed, round walls and props like any
+     *  rift mob (mob/move_toward.ts: same colliders, same slide fan). */
     moveSpeed: 7,
+    /** Out of reach and no nearer for this long (pinned on a wall with no
+     *  way round): it sinks into a void rift and steps out again beside its
+     *  player (placement.ts reflectionSpot). */
+    stuckSec: 3,
+    /** Nearer by at least this much counts as progress for `stuckSec`. */
+    stuckProgress: 0.5,
     /** A cast it copies is shortened to at most this (the read stays short). */
     maxCastSec: 1.5,
     /** Each copied attack, the Corrupted Pool band raised (capped: it cannot
