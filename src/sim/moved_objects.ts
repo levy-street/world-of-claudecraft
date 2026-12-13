@@ -36,6 +36,7 @@
 // parameters so data.ts can call in without an import cycle.
 
 import type { FarmBedDef, FarmPatchDef } from './content/farm_patches';
+import { isSiteNodeType } from './content/site_kinds';
 import type { DungeonDef, GatherNodeDef } from './types';
 
 export interface ObjectMove {
@@ -322,7 +323,9 @@ export function gatherNodesFor(
     const out: GatherNodeDef[] = [];
     for (const node of nodes) {
       const move = moves[objectMoveKey('gatherNode', node.id)];
-      if (!move) {
+      // Site nodes pick their own ground (professions/wood_trees.ts): the moves the live
+      // map carries for those kinds' old authored rows do not apply.
+      if (!move || isSiteNodeType(node.type)) {
         out.push(node);
         continue;
       }

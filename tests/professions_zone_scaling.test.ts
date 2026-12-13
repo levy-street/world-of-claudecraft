@@ -17,13 +17,45 @@ import { buildGatherNodes } from '../src/render/gather_nodes';
 import type { Collider } from '../src/sim/colliders';
 import { queryOpenWorldColliders } from '../src/sim/colliders';
 import { GATHER_NODE_TYPES } from '../src/sim/content/gather_nodes';
-import { GATHER_NODES, gatherNodesInActiveWorld, ZONES } from '../src/sim/data';
+import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
+import {
+  GATHER_NODES,
+  gatherNodesInActiveWorld,
+  getActiveWorldContent,
+  ZONES,
+} from '../src/sim/data';
 import { NODE_MATERIAL_TABLE } from '../src/sim/professions/gathering';
+import { WoodTreeState, woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { GATHER_NODE_BODIES } from '../src/sim/prop_layout';
 import { WORLD_SEED } from '../src/sim/world_seed';
 
 describe('node meshes: one resident object per authored node, identified by id', () => {
-  it('the render group holds exactly the GATHER_NODES id set, whatever the table grows to', () => {
+  it('the site engine holds one site per site row, and the static drawer exactly the rest', () => {
+    // Since the gathering rework, wood, ore and herb nodes live on the site engine
+    // (content/site_kinds.ts, professions/wood_trees.ts): one site per GATHER_NODES
+    // row, each with its own surveyed spots. That engine is now the resident set the
+    // projection names, so it is pinned as an ID SET per zone, derived from the
+    // table, so a fifteenth zone grows it linearly and nothing moves by hand.
+    const state = new WoodTreeState(WORLD_SEED, 0, getActiveWorldContent().presentationMode);
+    const siteRows = GATHER_NODES.filter((n) => isSiteNodeType(n.type));
+    const siteIds = state.sites.map((site) => site.row.id).sort();
+    expect(siteIds).toEqual(siteRows.map((n) => n.id).sort());
+    expect(new Set(siteIds).size).toBe(siteIds.length);
+    for (const site of state.sites) {
+      expect(woodSiteSpots(site.row.id).length, site.row.id).toBeGreaterThan(0);
+    }
+    for (const zone of ZONES) {
+      const zoneRows = siteRows.filter((n) => n.zoneId === zone.id);
+      expect(state.sites.filter((site) => site.row.zoneId === zone.id)).toHaveLength(
+        zoneRows.length,
+      );
+    }
+    // Wood is on the site engine; ore and herbs stay on the static path this
+    // stage, so the static batched drawer below holds exactly their rows.
+    expect([...SITE_NODE_TYPES].sort()).toEqual(['wood']);
+  });
+
+  it('the render group holds exactly the static (non-site) GATHER_NODES id set, whatever the table grows to', () => {
     // The renderer builds the whole world's node meshes ONCE at construction
     // and never per frame; the linear term the projection names is this
     // resident set. The nodes are InstancedMesh batches after the v0.33.0
@@ -37,8 +69,13 @@ describe('node meshes: one resident object per authored node, identified by id',
     const meshIds = group.children
       .flatMap((child) => (child.userData.gatherNodeIds as string[]) ?? [])
       .sort();
-    const nodeIds = GATHER_NODES.map((n) => n.id).sort();
+    // Site nodes move, so the static drawer skips them (site_nodes_layer.ts draws
+    // them from the live list); it holds exactly the rows of every other kind.
+    const staticRows = GATHER_NODES.filter((n) => !isSiteNodeType(n.type));
+    const nodeIds = staticRows.map((n) => n.id).sort();
     expect(meshIds).toEqual(nodeIds);
+    // No static kind ships today, so the drawer builds no batch at all.
+    if (nodeIds.length === 0) expect(group.children).toHaveLength(0);
     // Every batch sizes its instance count to its id list (the raycast
     // resolver indexes one by the other).
     for (const child of group.children) {
@@ -63,19 +100,24 @@ describe('node meshes: one resident object per authored node, identified by id',
     // The per-zone contribution is linear by construction: every zone's
     // authored nodes appear, none minted from anywhere else.
     for (const zone of ZONES) {
-      const zoneNodes = GATHER_NODES.filter((n) => n.zoneId === zone.id);
+      const zoneNodes = staticRows.filter((n) => n.zoneId === zone.id);
       const zoneMeshIds = meshIds.filter((id) => zoneNodes.some((n) => n.id === id));
       expect(zoneMeshIds).toHaveLength(zoneNodes.length);
     }
   });
 });
 
-describe('node colliders: solid ore and wood, soft herb, per authored node', () => {
+describe('node colliders: no body on a site node, soft herb, per authored node', () => {
   it('every node resolves its GATHER_NODE_BODIES arm through the real spatial grid', () => {
     // Query cost is local (the 16-yard grid), so the pin walks every node and
-    // asserts presence-iff-solid at the node's exact coordinates: ore and
-    // wood are permanent standable circles at their authored radii, herb
-    // clusters deliberately collide with nothing.
+    // asserts presence-iff-solid at the node's exact coordinates. A kind on the
+    // site engine moves (content/site_kinds.ts) and the grid is static, so it has
+    // no body: since the gathering rework that is ore, wood and herb alike, and
+    // every node collides with nothing. A static solid kind would take the solid
+    // arm at its authored radius.
+    for (const type of SITE_NODE_TYPES) {
+      expect(GATHER_NODE_BODIES[type], `${type} is a site kind`).toBeNull();
+    }
     let solid = 0;
     let soft = 0;
     for (const node of gatherNodesInActiveWorld()) {
@@ -104,12 +146,15 @@ describe('node colliders: solid ore and wood, soft herb, per authored node', () 
         soft++;
       }
     }
-    // Both arms genuinely ran, at the authored type split (one third of the
-    // table is herb by the per-zone type balance).
+    // Every node ran, and the split follows the kinds: only a static kind with a
+    // body is solid (ore, this stage; herbs are soft and wood is a site kind).
     expect(solid + soft).toBe(GATHER_NODES.length);
-    expect(soft).toBe(GATHER_NODES.filter((n) => n.type === 'herb').length);
+    expect(solid).toBe(
+      GATHER_NODES.filter((n) => !isSiteNodeType(n.type) && GATHER_NODE_BODIES[n.type]).length,
+    );
+    expect(solid).toBe(GATHER_NODES.filter((n) => n.type === 'ore').length);
+    expect(soft).toBe(GATHER_NODES.length - solid);
     expect(soft).toBeGreaterThan(0);
-    expect(solid).toBeGreaterThan(0);
   });
 });
 

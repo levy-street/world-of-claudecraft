@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { Renderer } from '../src/render/renderer';
+import { TreeChopping } from '../src/render/tree_chopping';
 
 interface Disposable {
   dispose(): void;
@@ -28,6 +29,7 @@ interface LifecycleView {
 interface LifecycleHarness {
   views: Map<number, LifecycleView>;
   healGlowAt: Map<number, number>;
+  treeChopping: TreeChopping;
   scene: { remove(object: THREE.Object3D): void };
   lightOwnerGroups: Set<THREE.Group>;
   viewLights: THREE.Light[];
@@ -65,6 +67,8 @@ describe('Metamorphosis renderer lifecycle', () => {
     const renderer = Object.create(Renderer.prototype) as unknown as LifecycleHarness;
     renderer.views = new Map([[42, view]]);
     renderer.healGlowAt = new Map();
+    // A field initializer on the real class, which the bypassed constructor never runs.
+    renderer.treeChopping = new TreeChopping(() => {});
     renderer.scene = { remove: vi.fn() };
     renderer.lightOwnerGroups = new Set([group]);
     renderer.viewLights = [];
@@ -73,6 +77,8 @@ describe('Metamorphosis renderer lifecycle', () => {
     renderer.weaponSkinApplies = { cancel: vi.fn() };
     renderer.nameplatePainter = { remove: vi.fn() };
 
+    renderer.treeChopping.begin(42, 'ore');
+
     renderer.removeView(42);
 
     expect(baseDispose).toHaveBeenCalledOnce();
@@ -80,5 +86,6 @@ describe('Metamorphosis renderer lifecycle', () => {
     expect(renderer.views.has(42)).toBe(false);
     expect(renderer.clickTargets).toHaveLength(0);
     expect(renderer.lightOwnerGroups.has(group)).toBe(false);
+    expect(renderer.treeChopping.isChopping(42)).toBe(false);
   });
 });

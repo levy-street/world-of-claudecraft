@@ -10,6 +10,7 @@ import {
 import { canGatherTier, slotEffect, type ToolEffectSlot } from '../src/sim/professions/tools';
 import { Rng } from '../src/sim/rng';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
 const TIERS: MaterialRarity[] = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 
@@ -264,13 +265,10 @@ describe('a slotted tool effect changes the yield and never the draw stream', ()
     sim.slotToolEffect('mining', 'artisans_eye', undefined, pid);
     const slotted = (sim.players.get(pid) as PlayerMeta).toolEffectSlots?.mining;
     expect(slotted?.effectId, 'the effect really is slotted').toBe('artisans_eye');
-    const t2 = GATHER_NODES.find((n) => n.id === 'ore_mirefen_t2');
-    if (!t2) throw new Error('missing ore_mirefen_t2');
-    const p = sim.entities.get(pid);
-    if (!p) throw new Error('missing player entity');
-    p.pos.x = t2.pos.x;
-    p.pos.z = t2.pos.z;
-    p.prevPos = { ...p.pos };
+    // A Mirefen vein site standing as grade 2 (an iron vein, tool tier 2).
+    const t2 = standSiteNode(sim, siteNodeId('ore', 'mirefen_marsh'), 2);
+    expect(t2.tier).toBe(2);
+    placeAtHarvestSpot(sim, pid, t2.id);
     sim.drainEvents();
     expect(sim.harvestNode(t2.id, undefined, pid)).toBe(false);
     expect(sim.drainEvents().filter((e) => e.type === 'gatherDenied')).toEqual([

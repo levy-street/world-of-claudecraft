@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Renderer } from '../src/render/renderer';
+import { TreeChopping } from '../src/render/tree_chopping';
 import type { SimEvent } from '../src/sim/types';
 
 interface NeedleRendererHarness {
@@ -25,7 +26,10 @@ function makeHarness() {
     sim: { entities: Map<number, never> };
     views: Map<number, never>;
     triggerAttack: ReturnType<typeof vi.fn>;
+    treeChopping: TreeChopping;
   };
+  // A field initializer on the real class, which the bypassed constructor never runs.
+  renderer.treeChopping = new TreeChopping(() => {});
   renderer.needleOfFateVfx = { spawn: needleSpawn, beginCast, endCast };
   renderer.vfx = { projectile: genericProjectile };
   const castInterrupted = vi.fn();
@@ -91,5 +95,7 @@ describe('Needle of Fate renderer routing', () => {
       time: 2,
     });
     expect(other.beginCast).not.toHaveBeenCalled();
+    // A non-gather cast never puts a gathering tool in the caster's hand.
+    expect(other.renderer.treeChopping.isChopping(11)).toBe(false);
   });
 });

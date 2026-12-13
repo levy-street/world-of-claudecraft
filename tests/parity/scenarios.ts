@@ -116,6 +116,7 @@ import {
 } from '../../src/sim/world_quests';
 import { WORLD_SEED } from '../../src/sim/world_seed';
 import { runCraft } from '../helpers/enchant_family_cast';
+import { placeAtHarvestSpot, standSiteNode } from '../helpers/harvest_spot';
 import { OPEN_FIELD } from '../helpers/open_field';
 import type { Recorder, Scenario } from './record';
 
@@ -184,8 +185,10 @@ function requireEntity(sim: AnySim, id: number, context: string): AnyEntity {
   return requireValue(sim.entities.get(id), context) as AnyEntity;
 }
 
-// Stand an entity exactly on a gather node, addressed by ID, with the position
-// read from content instead of copied into a literal here.
+// Stand an entity exactly on a STATIC gather node (a kind not on the site
+// engine, content/site_kinds.ts: ore veins and herb patches in this stage),
+// addressed by ID, with the position read from content instead of copied into
+// a literal here.
 //
 // The literal is what rotted: professions_gather_fine shipped its stand point
 // as `teleport(sim, p, 48, 352)` and went quiet when the v0.32.0 merge moved
@@ -199,6 +202,28 @@ function standOnNode(sim: AnySim, e: AnyEntity, nodeId: string): void {
   const node = gatherNodeById(nodeId);
   if (!node) throw new Error(`parity scenario: no gather node ${nodeId}`);
   teleport(sim, e, node.pos.x, node.pos.z);
+}
+
+// Stand a gather site's node on one of its surveyed spots AS a grade, hold it
+// there, and stand an entity on it. Trees are site nodes
+// (src/sim/professions/wood_trees.ts): a site's node lives on one of its
+// spots for a while as a grade drawn from its zone's mix, then rests and comes
+// back elsewhere, so a scenario never harvests a row's static `pos` and never
+// trusts the grade the site engine happened to roll. The hold seam is
+// draw-free (the engine's private stream and the shared ctx.rng both stay
+// untouched) and pins spot plus grade; the shared fixture helper derives the
+// stand point from the LIVE node, wading in from a swim-deep spot the way a
+// player must. Never an inlined coordinate (see standOnNode for why).
+function standOnSiteNode(
+  sim: AnySim,
+  e: AnyEntity,
+  nodeId: string,
+  grade: 1 | 2 | 3,
+  spot = 0,
+): void {
+  standSiteNode(sim, nodeId, grade, spot);
+  placeAtHarvestSpot(sim, e.id, nodeId);
+  teleport(sim, e, e.pos.x, e.pos.z);
 }
 
 // Spawn a mob from a template key and register it (entities + spatial grid),
@@ -5311,7 +5336,7 @@ function professionsGather(seed = 1): Scenario {
       // proficiency ceiling (zero common weight), so the rolled tier plus the
       // signed-or-fungible grant shape land in the state sample.
       meta.gatheringProficiency.logging = 100;
-      teleport(sim, p, -62, 8); // wood_eastbrook_1
+      standOnSiteNode(sim, p, 'wood_eastbrook_1', 1); // an Ironbark tree, held still
       sim.harvestNode('wood_eastbrook_1', undefined, pid);
       rec.tick(castTicks);
       rec.snapshot('harvest-wood-max-proficiency');
@@ -5338,7 +5363,7 @@ function professionsGather(seed = 1): Scenario {
       // byte-identical, and what moved is this position, the state digests that
       // hash it, and the mirror_lake POI visit the old spot only earned by
       // being underwater. The two-draw-per-harvest contract is untouched.
-      teleport(sim, p, -59, 91); // herb_eastbrook_1
+      teleport(sim, p, -59, 91); // herb_eastbrook_1 (a static row in this stage)
       for (let i = 0; i < 100; i++) {
         meta.gatheringProficiency.herbalism = 0;
         // The retention filter keeps the three tools (ahead of the gate,

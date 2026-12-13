@@ -45,7 +45,7 @@ import { forceDismount } from '../mounts';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import { type Entity, isConsuming, TOOL_RECHARGE_CAST_ID } from '../types';
-import { gatherNodeById, NODE_HARVEST_TABLE } from './gathering';
+import { NODE_HARVEST_TABLE } from './gathering';
 import {
   bestOwnedGatherToolFor,
   NO_TOOL_OWNED,
@@ -56,6 +56,7 @@ import {
   type ToolEffectConfirmMode,
   type ToolEffectSlot,
 } from './tools';
+import { liveGatherNodeById } from './wood_trees';
 
 /**
  * Ceiling for a wire-supplied id echoed back inside a `toolEffectResult`
@@ -175,7 +176,7 @@ function applyMintedSlot(
   // capture fields, key this scope off the profession instead.
   // Draw-free field writes; '' / false are the inert values.
   const castNode =
-    r.e.gatherCastNodeId !== '' ? gatherNodeById(r.e.gatherCastNodeId, ctx.objectMoves) : undefined;
+    r.e.gatherCastNodeId !== '' ? liveGatherNodeById(ctx, r.e.gatherCastNodeId) : undefined;
   const castProfession = castNode ? NODE_HARVEST_TABLE[castNode.type].professionId : undefined;
   if (castProfession === undefined || castProfession === professionId) {
     r.e.gatherCastToolRarity = '';

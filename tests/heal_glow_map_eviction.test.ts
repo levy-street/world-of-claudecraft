@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { type AbilityVfx, AbilityVfxFx } from '../src/render/ability_vfx';
 import { Renderer } from '../src/render/renderer';
+import { TreeChopping } from '../src/render/tree_chopping';
 import type { Entity, SimEvent } from '../src/sim/types';
 
 type HealEvent = Extract<SimEvent, { type: 'heal2' }>;
@@ -30,6 +31,7 @@ interface LifecycleHarness {
   abilityVfx: Pick<AbilityVfx, 'warriorRecovery'>;
   views: Map<number, LifecycleView>;
   healGlowAt: Map<number, number>;
+  treeChopping: TreeChopping;
   scene: { remove(object: THREE.Object3D): void };
   lightOwnerGroups: Set<THREE.Group>;
   viewLights: THREE.Light[];
@@ -75,6 +77,8 @@ function harness(views: Map<number, LifecycleView>, healGlowAt: Map<number, numb
   renderer.abilityVfx = { warriorRecovery: (ev, maxHp) => fx.warriorRecovery(ev, maxHp) };
   renderer.views = views;
   renderer.healGlowAt = healGlowAt;
+  // A field initializer on the real class, which the bypassed constructor never runs.
+  renderer.treeChopping = new TreeChopping(() => {});
   renderer.scene = { remove: vi.fn() };
   renderer.lightOwnerGroups = new Set(Array.from(views.values(), (v) => v.group));
   renderer.viewLights = [];
@@ -144,10 +148,16 @@ describe('healGlowAt eviction', () => {
     ]);
     const renderer = harness(views, healGlowAt);
 
+    renderer.treeChopping.begin(7, 'wood');
+    renderer.treeChopping.begin(9, 'wood');
+
     renderer.removeView(7);
 
     expect(healGlowAt.has(7)).toBe(false);
     expect(healGlowAt.has(9)).toBe(true);
+    // The same removal drops a gather swing the entity was drawing, and only its own.
+    expect(renderer.treeChopping.isChopping(7)).toBe(false);
+    expect(renderer.treeChopping.isChopping(9)).toBe(true);
   });
 
   it('is a no-op when the entity never bloomed a heal glow', () => {

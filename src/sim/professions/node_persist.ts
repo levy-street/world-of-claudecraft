@@ -120,3 +120,48 @@ export function applyNodeReadiness(
   }
   return out;
 }
+
+/** The site engine's reads the save and load need (professions/wood_trees.ts
+ *  WoodTreeState). A node that is not a grown site is a static row. */
+export interface SiteLifeReader {
+  isSite(nodeId: string): boolean;
+  stamp(): string;
+  grownSince(nodeId: string, stamp: string): boolean;
+  lockLeft(nodeId: string): number;
+}
+
+/** nodeReadinessSaveFragment plus, when any site lock runs, ONE stamp for the whole
+ *  save (`nodeHarvestStamp`: this boot and the lives grown so far). A site lock
+ *  means "worked this life", so a later login keeps it only while no new life has
+ *  grown there since the stamp. One stamp, not a life per lock, keeps the record to
+ *  a few bytes however many locks a save holds. */
+export function siteReadinessSaveFragment(
+  nodeHarvestReadyAt: Readonly<Record<string, number>>,
+  now: number,
+  sites: SiteLifeReader,
+): { nodeHarvestCooldowns?: Record<string, number>; nodeHarvestStamp?: string } {
+  const fragment = nodeReadinessSaveFragment(nodeHarvestReadyAt, now);
+  const any = Object.keys(fragment.nodeHarvestCooldowns ?? {}).some((id) => sites.isSite(id));
+  return any ? { ...fragment, nodeHarvestStamp: sites.stamp() } : fragment;
+}
+
+/** applyNodeReadiness for a whole saved state, with site locks tied to their life.
+ *  A site lock is dropped when the node grew a new life after the save's stamp, or
+ *  the stamp names another boot (a restart: every site is a new life); either way the
+ *  node is theirs to work. A kept site lock lasts no longer than the life has left,
+ *  and so does one saved without a stamp. Static rows load exactly as
+ *  applyNodeReadiness loads them. */
+export function applySiteReadiness(
+  state: { nodeHarvestCooldowns?: Record<string, number>; nodeHarvestStamp?: string },
+  now: number,
+  sites: SiteLifeReader,
+): Record<string, number> {
+  const out = applyNodeReadiness(state.nodeHarvestCooldowns, now);
+  const stamp = state.nodeHarvestStamp;
+  for (const nodeId of Object.keys(out)) {
+    if (!sites.isSite(nodeId)) continue;
+    if (stamp !== undefined && sites.grownSince(nodeId, stamp)) delete out[nodeId];
+    else out[nodeId] = Math.min(out[nodeId], now + sites.lockLeft(nodeId));
+  }
+  return out;
+}

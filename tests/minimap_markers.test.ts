@@ -22,6 +22,7 @@ import {
   zoneAt,
 } from '../src/sim/data';
 import { createGroundObject } from '../src/sim/entity';
+import { asSiteGrade } from '../src/sim/professions/site_materials';
 import { isProfessionQuest } from '../src/sim/quests/ambient_quest_marker';
 import { isQuestTurnInNpc } from '../src/sim/types';
 import { WORLD_BOSSES, worldBossLockoutId } from '../src/sim/world_boss';
@@ -614,17 +615,15 @@ describe('createMinimapMarkers: the discriminated union per draw kind', () => {
   it('emits exactly the expected kinds, classifies friend/guild, and skips party + stranger', () => {
     const markers = buildMarkers(makeWorld('sim'));
     const kinds = markers.map((m) => m.kind);
-    // Dungeon portals, mailbox/noticeboard services, and the full-footprint-safe
-    // gather node paint
-    // first, then ally (friend), ally (guild), object-loot, mob(aggro), mob,
+    // Dungeon portals and mailbox/noticeboard services paint first, then ally (friend), ally (guild), object-loot, mob(aggro), mob,
     // mob-loot, party-disc (pid 5), party-arrow
     // (pid 16), quest NPCs, player. The stranger
     // (id 4) and the party member (id 5) produce NO entity-loop marker; id 14 is culled.
     //
-    // The gather-node entry is content, not fixture: wood_eastbrook_4 sits 25.0
-    // yards from (0, PZ). wood_eastbrook_5's centre is inside the clip but its
-    // full ready raster would cross the circular edge, so it is intentionally
-    // omitted. Static map paintings precede
+    // Gather nodes are content, not fixture: on this stage (trees on sites, ore and
+    // herbs static) none stands with its full ready raster inside the clip, so no
+    // gather-node marker paints here (the locked-dimension suite below stages its
+    // own). Static map paintings precede
     // every live entity marker, and the navigation stack remains above both,
     // which is why the whole ordered sequence is asserted rather than a subset.
     expect(kinds).toEqual([
@@ -632,7 +631,6 @@ describe('createMinimapMarkers: the discriminated union per draw kind', () => {
       'portal',
       'service',
       'service',
-      'gather-node',
       'ally',
       'ally',
       'object-loot',
@@ -798,9 +796,21 @@ describe('createMinimapMarkers: the discriminated union per draw kind', () => {
   });
 
   it('preserves each gathering node type for the painter', () => {
-    const nodes = buildMarkers(makeWorld('sim')).filter((marker) => marker.kind === 'gather-node');
+    // Site nodes move, so the live list (IWorld.gatherNodes) is staged: one standing
+    // vein, tree and herb patch beside the viewer, in that order.
+    const world = makeWorld('sim');
+    const near = (type: 'ore' | 'wood' | 'herb', dx: number, dz: number) => {
+      const row = GATHER_NODES.find((n) => n.type === type)!;
+      return { ...row, pos: { x: world.player.pos.x + dx, z: world.player.pos.z + dz } };
+    };
+    (world as unknown as { gatherNodes: unknown }).gatherNodes = [
+      near('ore', 6, 0),
+      near('wood', 0, 6),
+      near('herb', -6, 0),
+    ];
+    const nodes = buildMarkers(world).filter((marker) => marker.kind === 'gather-node');
 
-    expect(nodes.map((node) => node.type)).toEqual(['wood']);
+    expect(nodes.map((node) => node.type)).toEqual(['ore', 'wood', 'herb']);
   });
 
   it('separates dungeon directions and civic services from generic loot', () => {
@@ -1454,8 +1464,30 @@ describe('minimap corpse marker (ghost run)', () => {
 // sits back inside the rim at 32.8 yards. That widens the coverage the arms
 // below care about: an ore vein a pick unlocks beside a herb patch AND a
 // wood stand it does not.
+//
+// Site nodes (content/site_kinds.ts) now move between surveyed spots and stand at a
+// live grade, so the rim is STAGED through the live list (IWorld.gatherNodes) in
+// the same shape: four grade-1 nodes in rim order (ore, ore, wood, herb) and a
+// grade-2 vein under the viewer at the map centre.
 describe('gather-node markers: the locked dimension', () => {
-  const T2 = { x: 36, z: 350 }; // ore_mirefen_t2, pinned literally (moved at the v0.32.0 merge)
+  const T2 = { x: 36, z: 350 };
+  const row = (id: string) => {
+    const found = GATHER_NODES.find((n) => n.id === id);
+    if (!found) throw new Error(`missing ${id}`);
+    return found;
+  };
+  const standing = (id: string, grade: 1 | 2, dx: number, dz: number) => ({
+    ...asSiteGrade(row(id), grade),
+    pos: { x: T2.x + dx, z: T2.z + dz },
+  });
+  const LIVE = [
+    standing('ore_mirefen_1', 1, 12, 6),
+    standing('ore_mirefen_3', 1, -14, 9),
+    standing('wood_mirefen_1', 1, 6, -22),
+    standing('herb_mirefen_3', 1, -9, -17),
+    // Ore stays on the static path this stage: the base game's tier-2 vein.
+    standing('ore_mirefen_t2', 2, 0, 0),
+  ];
 
   function makeGatherWorld(
     shape: 'sim' | 'client',
@@ -1492,6 +1524,7 @@ describe('gather-node markers: the locked dimension', () => {
       playerId: 1,
       stationPlacements: STATIONS,
       farmPatches: [],
+      gatherNodes: LIVE,
       inventory: opts.inventory ?? [],
       gatheringProficiency: opts.gatheringProficiency ?? {},
       nodeHarvestableByMe: opts.harvestable ?? (() => true),

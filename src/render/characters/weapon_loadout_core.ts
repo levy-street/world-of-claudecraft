@@ -94,3 +94,14 @@ export function swappedClip(
   if (alt === '') return null;
   return has(alt) ? alt : name;
 }
+
+/** Not an item: the main hand a body shows while it fells a tree (tree_chopping.ts).
+ *  Every body takes the lumber axe for it, a hunter's fixed crossbow and any ranged
+ *  skin included. */
+export const TREE_CHOP_HOLD = '@tree_chop_axe';
+/** The model the lumber axe borrows. */
+export const TREE_CHOP_AXE_MODEL_ITEM = 'rusty_hatchet';
+/** The work hold. */
+export function isGatherWorkHold(itemId: string | null | undefined): boolean {
+  return itemId === TREE_CHOP_HOLD;
+}

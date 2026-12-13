@@ -4892,6 +4892,9 @@ export interface GatherNodeDef {
   // unwieldable tool no longer opens the node). Pure access gating, never
   // a speed mechanic; every pre-phase node is tier 1.
   tier: number;
+  // A standing tree's wood (content/wood_sites.ts WOOD_BY_TIER): which log it
+  // gives and how it looks. Live state only; a standing tree's `tier` equals it.
+  wood?: 1 | 2 | 3;
 }
 
 export interface DungeonSpawnMinibossTuning {

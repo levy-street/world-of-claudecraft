@@ -68,6 +68,7 @@ import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import type { PerfectingSwapRequest } from '../sim/professions/perfecting_swap';
 import type { TownFocusPendingView } from '../sim/professions/town_focus_pending';
 import { emptyCraftSkills } from '../sim/professions/wheel';
+import { decodeLiveNodes } from '../sim/professions/wood_trees';
 import { isResting } from '../sim/progression/xp';
 import {
   accountReliquaryOwnershipOpts,
@@ -1412,6 +1413,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // `hpref` below. null until the mirror syncs; reset null on reconnect
   // hello (the marketInfo precedent) so a resume never shows a stale choice.
   harvestPreference: HarvestPreference | null = null;
+  gatherNodes = decodeLiveNodes('', undefined); // trees arrive with `wtree`
   // Intentional Gathering PR4: the viewer's single explicit gathering goal,
   // mirrored from the `ggoal` self-delta below. null until the mirror syncs,
   // and reset null on reconnect hello (the harvestPreference/marketInfo

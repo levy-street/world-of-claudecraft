@@ -14,7 +14,6 @@
 // changes.
 import { describe, expect, it } from 'vitest';
 import { DEEDS } from '../src/sim/content/deeds';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { LAKE, MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
 import { startFishing } from '../src/sim/professions/fishing';
@@ -24,6 +23,7 @@ import { FISHING_CAST_ID, type SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 import { completeCorpseHarvest } from './helpers/complete_corpse_harvest';
 import { runCraft } from './helpers/enchant_family_cast';
+import { placeAtHarvestSpot, standSiteNode } from './helpers/harvest_spot';
 
 // Re-hunted sequentially at the v0.45 release merge: authored world and wander
 // changes compose with permanent craft-quality RNG draws. All grants remain live.
@@ -353,7 +353,13 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // the wander fix around those huts (an idle pick inside a hut wall is
     // skipped for one more pause, mob/locomotion.ts): the murlocs' wander draws
     // move, so the shared stream forks again; the koi now lands on session index 3.
-    expect(koiSession).toBe(30);
+    // Re-hunted for the gathering site rework (0.46.0): trees and veins left the
+    // static collider grid (site nodes move and have no body), and colliders are
+    // world-gen inputs for every mob's wander, so the shared stream forks again;
+    // the koi now lands on session index 26 with every kind on sites, and on 32 on
+    // the wood-only stage (trees on sites, ore and herbs static). The hunts below
+    // were re-hunted for that stage too.
+    expect(koiSession).toBe(32);
     expect(sawBiteOnKoiSession).toBe(true); // the celebration follows the bite moment
     expect(meta.deedsEarned.has('col_glimmerfin')).toBe(false); // grant sweeps at the tick tail
     const evs = sim.tick();
@@ -418,25 +424,31 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // Re-recorded in order after composing the permanent loot-quality craft
     // draws with the current release world/combat stream. The real gather
     // events land at 114, 169 and 20, after the merged koi session at 9.
+    // Re-recorded in order, one run, for the gathering site rework named at the
+    // koi hunt above (69, 157, 21 to 19, 36, 148): each hunt now stands its site
+    // node as grade 1 on a fixed spot (draw-free) instead of walking to the
+    // removed static row.
     const hunts: { nodeId: string; deedId: string; itemId: string; hitAt: number }[] = [
-      { nodeId: 'ore_eastbrook_1', deedId: 'col_pristine_vein', itemId: 'copper_ore', hitAt: 69 },
+      { nodeId: 'ore_eastbrook_1', deedId: 'col_pristine_vein', itemId: 'copper_ore', hitAt: 35 },
       {
         nodeId: 'wood_eastbrook_1',
         deedId: 'col_ancient_heartwood',
         itemId: 'ironbark_log',
-        hitAt: 157,
+        hitAt: 125,
       },
       {
         nodeId: 'herb_eastbrook_1',
         deedId: 'col_moonlit_bloom',
         itemId: 'silverleaf_herb',
-        hitAt: 21,
+        hitAt: 117,
       },
     ];
     for (const hunt of hunts) {
-      const node = GATHER_NODES.find((n) => n.id === hunt.nodeId);
-      if (!node) throw new Error(`missing node ${hunt.nodeId}`);
-      teleportTo(node.pos.x, node.pos.z);
+      // Trees, veins and herb patches live on the site engine: stand this one as
+      // grade 1 (Eastbrook's home grade, the hunted item) on a fixed spot and walk
+      // onto it. Both are draw-free (the engine's own stream, never ctx.rng).
+      standSiteNode(sim, hunt.nodeId, 1);
+      placeAtHarvestSpot(sim, pid, hunt.nodeId);
       expect(meta.deedsEarned.has(hunt.deedId)).toBe(false);
       // The visit mark is absent going in (a read, zero draws), so this hunt
       // observes its own gather-cast event, never a mark from an earlier beat.
@@ -510,7 +522,9 @@ describe('scripted playthrough (one sim, live sites only)', () => {
     // mudfin huts (named at the koi hunt above) yield 7; the wander fix around
     // those huts (named at the koi hunt above) yields 0, a real first-harvest
     // hit (hitAt starts at -1), not a skipped hunt.
-    expect(hitAt).toBe(1);
+    // The gathering site rework (named at the koi hunt above) yields 6 with every kind
+    // on sites, and 10 on its wood-only stage (trees on sites, ore and herbs static).
+    expect(hitAt).toBe(10);
     const specimen = meta.inventory.find((s) => s.itemId === 'pristine_hide');
     // The signature rides materialSources, not instance.signer (the two are
     // mutually exclusive; corpse_harvest_grant.test.ts / corpse_harvest_sim.test.ts

@@ -21,7 +21,7 @@ import {
 import { WORLD_TOUCHUP, WORLD_TOUCHUP_SOURCE } from '../sim/world_touchup.generated';
 import { type CustomMap, placementsToPlayAssets } from './custom_map';
 import { ensureMapItemIdsFromContent } from './map_item_ids';
-import { movableObjectByKey } from './object_moves_core';
+import { isRetiredObjectMove, movableObjectByKey } from './object_moves_core';
 import { applyRoadEdits } from './road_edit_core';
 
 const DIRECT_LAYERS = [
@@ -209,7 +209,8 @@ export function compileLiveWorldDocument(raw: unknown): {
     );
   }
   for (const key of Object.keys(map.objectMoves ?? {})) {
-    if (!movableObjectByKey(key)) throw new Error(`Unknown gameplay object: ${key}`);
+    if (!movableObjectByKey(key) && !isRetiredObjectMove(key))
+      throw new Error(`Unknown gameplay object: ${key}`);
   }
   if (map.biomePaint?.custom?.some((swatch) => swatch.textureSha)) {
     throw new Error('Imported terrain textures must be shipped before world export');

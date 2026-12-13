@@ -10,8 +10,8 @@
     "fiesta lifesteal augment arm (~5499)",
     "multi-player fiesta meta"
   ],
-  "draws": 962,
-  "drawDigest": "cda7ad2b",
+  "draws": 967,
+  "drawDigest": "38ff2ca1",
   "frames": [
     {
       "tick": 0,
@@ -67,8 +67,8 @@
       "state": "63c4f11e",
       "events": "1b9b3d0d",
       "rng": {
-        "draws": 534,
-        "digest": "a559bed6"
+        "draws": 535,
+        "digest": "f976cdf1"
       }
     },
     {
@@ -78,8 +78,8 @@
       "state": "982aff7f",
       "events": "4518139e",
       "rng": {
-        "draws": 549,
-        "digest": "8e8e4e1c"
+        "draws": 550,
+        "digest": "1980faa4"
       },
       "label": "midcast-pushback",
       "players": [
@@ -697,8 +697,8 @@
       "state": "93033161",
       "events": "0b2f4dee",
       "rng": {
-        "draws": 549,
-        "digest": "8e8e4e1c"
+        "draws": 550,
+        "digest": "1980faa4"
       },
       "label": "midcast-fishcancel",
       "players": [
@@ -1314,8 +1314,8 @@
       "state": "606722bc",
       "events": "7ae990f1",
       "rng": {
-        "draws": 549,
-        "digest": "8e8e4e1c"
+        "draws": 550,
+        "digest": "1980faa4"
       },
       "label": "takedown",
       "players": [
@@ -1935,8 +1935,8 @@
       "state": "6bed3a7e",
       "events": "741638a5",
       "rng": {
-        "draws": 787,
-        "digest": "95afec4a"
+        "draws": 790,
+        "digest": "ddfbb55b"
       }
     },
     {
@@ -1946,8 +1946,8 @@
       "state": "a00316bd",
       "events": "741638a5",
       "rng": {
-        "draws": 962,
-        "digest": "cda7ad2b"
+        "draws": 967,
+        "digest": "38ff2ca1"
       },
       "label": "final",
       "players": [

@@ -24,6 +24,8 @@ vi.mock('../server/db', () => ({
 
 import { type ClientSession, GameServer } from '../server/game';
 import { bagCapacity } from '../src/sim/bags';
+import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
+import { WOOD_BY_TIER, woodTiersOf } from '../src/sim/content/wood_sites';
 import { GATHER_NODES, ITEMS, MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
 import { PLAYER_SWIM_DEPTH } from '../src/sim/pathfind';
@@ -35,12 +37,15 @@ import {
   MATERIAL_RARITY_MAX_PROFICIENCY,
   NODE_HARVEST_TABLE,
   nodeMaterialFor,
+  STATIC_NODE_RESPAWN_SEC,
 } from '../src/sim/professions/gathering';
+import { materialOfNode } from '../src/sim/professions/site_materials';
 import {
   TIER2_TOOL_WIELD_PROFICIENCY,
   TIER3_TOOL_WIELD_PROFICIENCY,
   wieldRequirementForTier,
 } from '../src/sim/professions/wield_gate';
+import { TREE_CHOP_LOCK_SEC } from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
 import { type Entity, INTERACT_RANGE, type SimEvent, xpForLevel } from '../src/sim/types';
 import { groundHeight, terrainHeight, waterLevelAt } from '../src/sim/world';
@@ -48,7 +53,7 @@ import { bareClient } from './helpers/bare_client';
 import { completeCorpseHarvest } from './helpers/complete_corpse_harvest';
 import { expectDefined } from './helpers/defined';
 import { runRecharge } from './helpers/enchant_family_cast';
-import { placeAtHarvestSpot } from './helpers/harvest_spot';
+import { placeAtHarvestSpot, standSiteNode } from './helpers/harvest_spot';
 
 function mustMeta(sim: Sim, pid: number) {
   const meta = sim.players.get(pid);
@@ -74,9 +79,24 @@ function mustNode(nodeId: string) {
 
 // Teleports a player entity onto a node (or, for a swim-deep waterline node,
 // the nearest wading spot inside interact range): the shared helper, also
-// consumed by tests/gather_rare_events.test.ts.
-function teleportOntoNode(sim: Sim, pid: number, nodeId: string) {
+// consumed by tests/gather_rare_events.test.ts. Which kinds are site nodes is
+// stage state (content/site_kinds.ts SITE_NODE_TYPES): in this stage only trees.
+// A tree site is first STOOD on its first surveyed spot as an explicit grade (held
+// there for the rest of the test, draw-free), because its grade is live state (the
+// zone mix in content/wood_sites.ts) and is also its tool tier and its wood. Ore
+// veins and herbs are static authored rows that always stand at their pos with
+// their authored tier, exactly as on the base game, so they take no grade and the
+// player just stands on them.
+function teleportOntoNode(sim: Sim, pid: number, nodeId: string, grade: 1 | 2 | 3 = 1) {
+  if (isSiteNodeType(mustNode(nodeId).type)) standSiteNode(sim, nodeId, grade);
   placeAtHarvestSpot(sim, pid, nodeId);
+}
+
+// The node as it stands right now (a tree: its grade-resolved tier and wood).
+function liveNode(sim: Sim, nodeId: string) {
+  const node = sim.gatherNodes.find((n) => n.id === nodeId);
+  if (!node) throw new Error(`node ${nodeId} is not standing`);
+  return node;
 }
 
 // A harvest is a short cast, not an instant grant. These helpers
@@ -122,11 +142,13 @@ function completeCastNow(sim: Sim, pid: number) {
   sim.ctx.completeGatherCast(p, meta);
 }
 
-const NODE_ID = GATHER_NODES[0].id;
+// Eastbrook's first static ore vein. Named literally: GATHER_NODES[0] is a tree
+// site now (the site rows list ahead of the static rows).
+const NODE_ID = 'ore_eastbrook_1';
 
 // Which material this node grants (zone x type matrix): the
 // harvest tuning row (NODE_HARVEST_TABLE) no longer carries an itemId.
-const NODE_MATERIAL = nodeMaterialFor(GATHER_NODES[0].type, GATHER_NODES[0].zoneId);
+const NODE_MATERIAL = nodeMaterialFor(mustNode(NODE_ID).type, mustNode(NODE_ID).zoneId);
 
 describe('gather node harvest (#1121)', () => {
   it('a player near a node receives the material item on harvest', () => {
@@ -203,9 +225,23 @@ describe('gather node harvest (#1121)', () => {
     teleportOntoNode(sim, pid, NODE_ID);
     const node = mustNode(NODE_ID);
     const entry = NODE_HARVEST_TABLE[node.type];
+    // Each kind's stage-correct timer, stated explicitly: in this stage only
+    // wood is a site kind, whose per-player lock is once per standing life
+    // (respawnSeconds is only its CEILING, a whole tree life plus one sweep).
+    // Ore and herb are static and keep the base game's flat per-player respawn.
+    expect(SITE_NODE_TYPES).toEqual(['wood']);
+    expect(TREE_CHOP_LOCK_SEC).toBe(30 * 60 + 60);
+    expect(STATIC_NODE_RESPAWN_SEC).toBe(240);
+    expect(NODE_HARVEST_TABLE.wood.respawnSeconds).toBe(TREE_CHOP_LOCK_SEC);
+    expect(NODE_HARVEST_TABLE.ore.respawnSeconds).toBe(STATIC_NODE_RESPAWN_SEC);
+    expect(NODE_HARVEST_TABLE.herb.respawnSeconds).toBe(STATIC_NODE_RESPAWN_SEC);
 
     expect(castAndComplete(sim, NODE_ID, pid)).toBe(true);
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(1);
+    // The static vein's lock is exactly the flat respawn.
+    const lock = mustMeta(sim, pid).nodeHarvestReadyAt[NODE_ID] - sim.time;
+    expect(lock).toBeGreaterThan(STATIC_NODE_RESPAWN_SEC - 1);
+    expect(lock).toBeLessThanOrEqual(STATIC_NODE_RESPAWN_SEC);
 
     // Immediately harvesting again is denied: this player's own timer has not
     // elapsed yet (the deny fires at cast START; no cast ever begins).
@@ -222,6 +258,71 @@ describe('gather node harvest (#1121)', () => {
     expect(sim.nodeHarvestableByMeFor(NODE_ID, pid)).toBe(true);
     expect(castAndComplete(sim, NODE_ID, pid)).toBe(true);
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(2);
+  });
+
+  it('a tree site: denies a second chop by the SAME player while it stands, allows it once the lock lapses', () => {
+    const TREE = 'wood_eastbrook_1';
+    expect(isSiteNodeType('wood')).toBe(true);
+    const sim = makeWorld();
+    const pid = sim.addPlayer('warrior', 'Feller');
+    sim.addItem('handaxe', 1, pid);
+    teleportOntoNode(sim, pid, TREE, 1);
+    // A grade-1 tree gives the grade-1 wood, whatever the zone row says.
+    expect(liveNode(sim, TREE).tier).toBe(1);
+    const wood = WOOD_BY_TIER[1];
+    expect(castAndComplete(sim, TREE, pid)).toBe(true);
+    expect(sim.countItem(wood, pid)).toBe(1);
+    // A HELD tree never rests, so its life left is unbounded and the lock is
+    // clamped to exactly the ceiling (life left plus 60 s, capped).
+    const lock = mustMeta(sim, pid).nodeHarvestReadyAt[TREE] - sim.time;
+    expect(lock).toBeGreaterThan(TREE_CHOP_LOCK_SEC - 1);
+    expect(lock).toBeLessThanOrEqual(TREE_CHOP_LOCK_SEC);
+
+    // Immediately chopping again is denied: this player has already worked
+    // this standing tree (the deny fires at cast START; no cast ever begins).
+    // Still denied past the static 240 s: the site lock is not the flat timer.
+    expect(sim.harvestNode(TREE, undefined, pid)).toBe(false);
+    sim.time += STATIC_NODE_RESPAWN_SEC + 1;
+    sim.tick();
+    expect(sim.nodeHarvestableByMeFor(TREE, pid)).toBe(false);
+    expect(sim.countItem(wood, pid)).toBe(1);
+
+    // Fast-forward past the lock by advancing the sim clock directly.
+    sim.time += NODE_HARVEST_TABLE.wood.respawnSeconds + 1;
+    sim.tick();
+    expect(sim.nodeHarvestableByMeFor(TREE, pid)).toBe(true);
+    expect(castAndComplete(sim, TREE, pid)).toBe(true);
+    expect(sim.countItem(wood, pid)).toBe(2);
+  });
+
+  it('static ore and herb nodes keep the flat per-player respawn: denied inside 240 s, granted after', () => {
+    // Per kind, this stage: ore and herb are NOT site kinds, so each row stands
+    // at its authored pos and yields its zone material on the 240 s timer.
+    const STATIC_CASES = [
+      { type: 'ore', id: 'ore_eastbrook_1', tool: 'copper_mining_pick' },
+      { type: 'herb', id: 'herb_eastbrook_1', tool: 'gathering_sickle' },
+    ] as const;
+    for (const { type, id, tool } of STATIC_CASES) {
+      expect(isSiteNodeType(type), id).toBe(false);
+      const sim = makeWorld();
+      const pid = sim.addPlayer('warrior', 'Picker');
+      sim.addItem(tool, 1, pid);
+      teleportOntoNode(sim, pid, id);
+      // The static row stands at its authored pos, never moved by a site engine.
+      expect(liveNode(sim, id).pos, id).toEqual(mustNode(id).pos);
+      const material = nodeMaterialFor(type, 'eastbrook_vale').itemId;
+      expect(castAndComplete(sim, id, pid), id).toBe(true);
+      expect(sim.countItem(material, pid), id).toBe(1);
+      const lock = mustMeta(sim, pid).nodeHarvestReadyAt[id] - sim.time;
+      expect(lock, id).toBeGreaterThan(STATIC_NODE_RESPAWN_SEC - 1);
+      expect(lock, id).toBeLessThanOrEqual(STATIC_NODE_RESPAWN_SEC);
+      expect(sim.harvestNode(id, undefined, pid), id).toBe(false);
+      sim.time += STATIC_NODE_RESPAWN_SEC + 1;
+      sim.tick();
+      expect(sim.nodeHarvestableByMeFor(id, pid), id).toBe(true);
+      expect(castAndComplete(sim, id, pid), id).toBe(true);
+      expect(sim.countItem(material, pid), id).toBe(2);
+    }
   });
 
   it('determinism: the same seed and same sequence of harvests yields the same result', () => {
@@ -527,9 +628,12 @@ describe('gather-completion event for audio (#1729)', () => {
 // def that shipped BEFORE the tool tier ramp keeps tier 1, and tier 1 now
 // means "needs the matching TIER-1 tool", never bare hands: a toolless
 // attempt is denied with requiredTier 1 ("no tool owned") and the tier-1
-// tool restores access. The id list is LITERAL, never derived from
-// GATHER_NODES (the FIELD_RECIPES tautology lesson): a future tier edit on
-// any shipped node reds this pin decisively instead of silently re-deriving.
+// tool restores access. Per kind, this stage: a TREE's tier is the grade its
+// site stands as (the zone mix in content/wood_sites.ts), so a tree id is
+// stood at grade 1 here; ore veins and herbs are static rows whose tier is the
+// authored row tier, exactly as on the base game. The id list is LITERAL, never
+// derived from GATHER_NODES (the FIELD_RECIPES tautology lesson): a future tier
+// edit on any shipped node, or a renamed site, reds this pin decisively.
 describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need only a tier-1 tool', () => {
   const PRE_PHASE_NODE_IDS = [
     'ore_eastbrook_1',
@@ -552,17 +656,15 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     'herb_mirefen_3',
     'ore_thornpeak_1',
     'ore_thornpeak_2',
-    'wood_thornpeak_1',
-    'wood_thornpeak_2',
     'herb_thornpeak_1',
     'herb_thornpeak_2',
   ] as const;
 
-  // The tier-1 tool per node type (content ids, src/sim/content/items.ts).
-  const TIER1_TOOL_BY_NODE_TYPE = {
-    ore: 'copper_mining_pick',
-    wood: 'handaxe',
-    herb: 'gathering_sickle',
+  // The tool per node type and tier (content ids, src/sim/content/items.ts).
+  const TOOL_BY_NODE_TYPE = {
+    ore: ['copper_mining_pick', 'iron_mining_pick', 'mithril_mining_pick'],
+    wood: ['handaxe', 'felling_axe', 'ironbark_axe'],
+    herb: ['gathering_sickle', 'bronze_sickle', 'silverleaf_sickle'],
   } as const;
 
   // Literal, deliberately NOT derived from NODE_HARVEST_TABLE (the table
@@ -574,8 +676,12 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     herb: 'herbalism',
   } as const;
 
-  it('all 24 pre-phase defs carry tier 1: bare hands deny with requiredTier 1 and zero draws, the matching tier-1 tool grants', () => {
-    expect(PRE_PHASE_NODE_IDS).toHaveLength(24);
+  // The wood ids are tree sites stood at grade 1 (wood_thornpeak_1/2 left the
+  // list: Thornpeak's mix never grows a grade-1 tree); the ore and herb ids are
+  // the static tier-1 rows (teleportOntoNode stands nothing for them).
+  it('all 22 pre-phase nodes stand at tier 1: bare hands deny with requiredTier 1 and zero draws, the matching tier-1 tool grants', () => {
+    expect(PRE_PHASE_NODE_IDS).toHaveLength(22);
+    expect(woodTiersOf('thornpeak_heights')).not.toContain(1);
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'BareHands');
     const meta = mustMeta(sim, pid);
@@ -585,10 +691,12 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     sim.rng.setObserver(() => draws++);
     try {
       for (const id of PRE_PHASE_NODE_IDS) {
-        const node = mustNode(id);
+        teleportOntoNode(sim, pid, id, 1);
+        const node = liveNode(sim, id);
         expect(node.tier, id).toBe(1);
+        // A static row stands as authored: its own tier is 1, not a held grade.
+        if (!isSiteNodeType(node.type)) expect(mustNode(id).tier, id).toBe(1);
         const professionId = PROFESSION_BY_NODE_TYPE[node.type];
-        teleportOntoNode(sim, pid, id);
         sim.drainEvents();
         // Bare hands: denied, with exactly one gatherDenied whose
         // requiredTier 1 on a tier-1 node means "no tool owned at all";
@@ -601,7 +709,7 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
         expect(mustEntity(sim, pid).castingAbility, id).toBe(null);
         // The matching tier-1 tool in bags grants the SAME node: the cast
         // starts and no denial fires.
-        const toolId = TIER1_TOOL_BY_NODE_TYPE[node.type];
+        const toolId = TOOL_BY_NODE_TYPE[node.type][0];
         sim.addItem(toolId, 1, pid);
         sim.drainEvents();
         expect(sim.harvestNode(id, undefined, pid), id).toBe(true);
@@ -625,16 +733,74 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     }
   });
 
-  it('the ramp is purely additive: only the _t2/_t3 veins carry tier 2 or higher', () => {
-    // Re-minted from nine ids to eighteen when every zone went to six nodes per
-    // type: Mirefen gained a second tier-2 vein of each type and Thornpeak a
-    // second tier-2 AND a second tier-3, so no tier is carried by a single node
-    // any more (a lone node's rate would have halved when respawn doubled). The
-    // load-bearing claim is unchanged and is why the list is spelled out rather
-    // than counted: every tier-2-or-higher node is a `_t2`/`_t3`-suffixed id, so
-    // no zone-1 node and no plainly-numbered node ever needs a better tool. A
-    // future tier bump on, say, ore_eastbrook_1 reds here rather than silently
-    // locking the starting zone behind a 120-copper pick.
+  it('the ladder follows the node tier: tier N denies a tier N-1 tool with requiredTier N and grants a tier N tool', () => {
+    // Each kind states its stage-correct source of tier explicitly: wood is ONE
+    // site stood as each grade; ore and herb are static, so each tier is its
+    // own authored row (tier 1 plain, the _t2 and _t3 rows).
+    const NODE_BY_TYPE_AND_TIER = {
+      ore: { 1: 'ore_mirefen_1', 2: 'ore_mirefen_t2', 3: 'ore_thornpeak_t3' },
+      wood: { 1: 'wood_mirefen_1', 2: 'wood_mirefen_1', 3: 'wood_mirefen_1' },
+      herb: { 1: 'herb_mirefen_1', 2: 'herb_mirefen_t2', 3: 'herb_thornpeak_t3' },
+    } as const;
+    expect(isSiteNodeType('wood')).toBe(true);
+    expect(isSiteNodeType('ore')).toBe(false);
+    expect(isSiteNodeType('herb')).toBe(false);
+    for (const type of ['ore', 'wood', 'herb'] as const) {
+      for (const grade of [1, 2, 3] as const) {
+        const label = `${type} tier ${grade}`;
+        const id = NODE_BY_TYPE_AND_TIER[type][grade];
+        if (!isSiteNodeType(type)) expect(mustNode(id).tier, label).toBe(grade);
+        const professionId = PROFESSION_BY_NODE_TYPE[type];
+        const sim = makeWorld();
+        const pid = sim.addPlayer('warrior', 'Ladder');
+        const meta = mustMeta(sim, pid);
+        // Every tool up to this tier wields, so the tier, not R22, decides.
+        meta.gatheringProficiency[professionId] = wieldRequirementForTier(grade);
+        teleportOntoNode(sim, pid, id, grade);
+        expect(liveNode(sim, id).tier, label).toBe(grade);
+        let draws = 0;
+        sim.rng.setObserver(() => draws++);
+        try {
+          if (grade > 1) {
+            // One tier short: the plain tier arm, naming the node's tier.
+            sim.addItem(TOOL_BY_NODE_TYPE[type][grade - 2], 1, pid);
+            sim.drainEvents();
+            expect(sim.harvestNode(id, undefined, pid), label).toBe(false);
+            expect(
+              sim.drainEvents().filter((e) => e.type === 'gatherDenied'),
+              label,
+            ).toEqual([
+              { type: 'gatherDenied', pid, surface: 'node', professionId, requiredTier: grade },
+            ]);
+          }
+          sim.addItem(TOOL_BY_NODE_TYPE[type][grade - 1], 1, pid);
+          sim.drainEvents();
+          expect(sim.harvestNode(id, undefined, pid), label).toBe(true);
+          expect(
+            sim.drainEvents().some((e) => e.type === 'gatherDenied'),
+            label,
+          ).toBe(false);
+          expect(draws, label).toBe(0);
+        } finally {
+          sim.rng.setObserver(null);
+        }
+      }
+    }
+  });
+
+  it('wood grades come from the zone mix with tier-1 site rows; ore and herbs keep the static _t2/_t3 ramp', () => {
+    // The base pin ("only the _t2/_t3 veins carry tier 2 or higher") holds for
+    // the static kinds, ore and herb, unchanged. Wood's ramp is the per-zone
+    // grade MIX now, spelled out literally so a mix edit reds here rather than
+    // silently moving which axes a zone asks for: Eastbrook and Mirefen can
+    // stand at grade 1, Thornpeak never does.
+    expect(woodTiersOf('eastbrook_vale')).toEqual([1, 2]);
+    expect(woodTiersOf('mirefen_marsh')).toEqual([1, 2]);
+    expect(woodTiersOf('thornpeak_heights')).toEqual([2, 3]);
+    // A tree's grade is also its wood: the same ladder for every zone.
+    expect(WOOD_BY_TIER).toEqual({ 1: 'ironbark_log', 2: 'ashwood_log', 3: 'elderwood_log' });
+    // A tree site row's own tier is a placeholder (the live tier is the grade),
+    // so every row above tier 1 is a static ore or herb row, as on the base game.
     const gated = GATHER_NODES.filter((n) => n.tier > 1)
       .map((n) => n.id)
       .sort();
@@ -651,13 +817,16 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
       'ore_thornpeak_t2b',
       'ore_thornpeak_t3',
       'ore_thornpeak_t3b',
-      'wood_mirefen_t2',
-      'wood_mirefen_t2b',
-      'wood_thornpeak_t2',
-      'wood_thornpeak_t2b',
-      'wood_thornpeak_t3',
-      'wood_thornpeak_t3b',
     ]);
+    // The static tree rows of the base game are gone; static ore stays.
+    for (const retired of ['wood_mirefen_t2', 'wood_thornpeak_t3']) {
+      expect(gatherNodeById(retired), retired).toBeUndefined();
+    }
+    expect(gatherNodeById('ore_mirefen_t2')?.tier).toBe(2);
+    expect(gatherNodeById('ore_thornpeak_t3')?.tier).toBe(3);
+    // The static materials are still the zone table's, not a grade ladder.
+    expect(nodeMaterialFor('ore', 'mirefen_marsh').itemId).toBe('iron_ore');
+    expect(nodeMaterialFor('herb', 'mirefen_marsh').itemId).toBe('goldleaf_herb');
   });
 });
 
@@ -2023,14 +2192,18 @@ describe('harvest denies in combat and while swimming (the startFishing pair)', 
     // sat in swim-deep water (herb_eastbrook_1 at seed 42); the merged world
     // reshaped every shore this suite hunted, and no shipped node sits over
     // swim depth at any nearby seed now. The acceptance shape survives
-    // inverted: wood_thornpeak_1 keeps a swim-deep pocket INSIDE
-    // INTERACT_RANGE at seed 1, so casting from the water is denied while
-    // the node's own dry footing grants. The node stays farmable, the swim
-    // route does not.
-    const WATERLINE = 'wood_thornpeak_1';
-    const DEEP = { x: -61.3, z: 766.8 };
+    // inverted, re-hunted for the wood site stage: the old wood_thornpeak_1
+    // row is a tree site now, and no surveyed tree spot has a swim-deep pocket
+    // in reach at seed 1 or 42. The static herb_eastbrook_1 row (herbs are not
+    // on the site engine in this stage, so it always stands at its authored
+    // pos) keeps a swim-deep pocket INSIDE INTERACT_RANGE at seed 42, so
+    // casting from the water is denied while the node's own dry footing
+    // grants. The node stays farmable, the swim route does not.
+    const WATERLINE = 'herb_eastbrook_1';
+    const DEEP = { x: -62.6, z: 90.1 };
     const node = mustNode(WATERLINE);
-    const sim = makeWorld(1);
+    expect(isSiteNodeType(node.type)).toBe(false);
+    const sim = makeWorld(42);
     expect(
       groundHeight(DEEP.x, DEEP.z, sim.cfg.seed) <
         waterLevelAt(DEEP.x, DEEP.z, sim.cfg.seed) - PLAYER_SWIM_DEPTH,
@@ -2039,7 +2212,7 @@ describe('harvest denies in combat and while swimming (the startFishing pair)', 
       INTERACT_RANGE,
     );
     const pid = sim.addPlayer('warrior', 'Wader');
-    sim.addItem('handaxe', 1, pid);
+    sim.addItem('gathering_sickle', 1, pid);
     const p = mustEntity(sim, pid);
     p.pos.x = DEEP.x;
     p.pos.z = DEEP.z;

@@ -19,6 +19,7 @@ import {
   HARVEST_COMPONENT_ITEMS,
   TOOL_EFFECTS,
 } from '../content/professions';
+import { isSiteNodeType } from '../content/site_kinds';
 import { ITEMS } from '../data';
 import { gatheredMaterialSources } from '../material_gatherer';
 import { forceDismount } from '../mounts';
@@ -41,10 +42,11 @@ import {
   GATHER_RARE_EVENT_YIELD_MULT,
   rollGatherRareEvent,
 } from './gather_events';
-import { type MaterialRarity, nodeMaterialFor } from './gathering_materials';
+import type { MaterialRarity } from './gathering_materials';
 import { fineGradeReachable, harvestGradeItemId } from './material_grades';
 import { gatherActionXp } from './profession_xp';
 import { proficiencyBandFor } from './proficiency_bands';
+import { materialOfNode } from './site_materials';
 import {
   applyToolEffectUse,
   bestOwnedGatherToolFor,
@@ -57,6 +59,10 @@ import {
 import type { PlayerProfessionSkill } from './types';
 import { tierProgressMultiplier } from './wheel';
 import { bestWieldableGatherToolTierOrNone, minWieldRequirementToWork } from './wield_gate';
+import { isSiteNodeId, liveGatherNodeById, liveNodesOf, TREE_CHOP_LOCK_SEC } from './wood_trees';
+
+/** The flat per-player respawn of a static node (a kind not on the site engine). */
+export const STATIC_NODE_RESPAWN_SEC = 240;
 
 export type GatheringProficiency = Record<GatheringProfessionId, number>;
 
@@ -85,15 +91,23 @@ export const NODE_HARVEST_TABLE: Record<
   GatherNodeType,
   { professionId: GatheringProfessionId; respawnSeconds: number }
 > = {
-  ore: { professionId: 'mining', respawnSeconds: 240 },
-  wood: { professionId: 'logging', respawnSeconds: 240 },
-  herb: { professionId: 'herbalism', respawnSeconds: 240 },
+  // A site node (content/site_kinds.ts) is worked once per player while it stands: the
+  // real lock is set at harvest and cleared when it stands again (wood_trees.ts), and
+  // this is its ceiling. A static node keeps the flat per-player respawn.
+  ore: { professionId: 'mining', respawnSeconds: respawnFor('ore') },
+  wood: { professionId: 'logging', respawnSeconds: respawnFor('wood') },
+  herb: { professionId: 'herbalism', respawnSeconds: respawnFor('herb') },
 };
+
+function respawnFor(type: GatherNodeType): number {
+  return isSiteNodeType(type) ? TREE_CHOP_LOCK_SEC : STATIC_NODE_RESPAWN_SEC;
+}
 
 export type { MaterialRarity } from './gathering_materials';
 // Public compatibility: callers historically import these through the command
 // module even though their canonical owner is now a pure leaf.
 export { NODE_MATERIAL_TABLE, nodeMaterialFor } from './gathering_materials';
+export { materialOfNode } from './site_materials';
 
 /** The item id a harvest of `node` grants a player whose best matching tool is
  *  `usableToolTier`: the zone row's material, upgraded to its fine grade when
@@ -102,11 +116,7 @@ export { NODE_MATERIAL_TABLE, nodeMaterialFor } from './gathering_materials';
  *  separate from nodeMaterialFor, whose (type, zoneId) shape is depended on by
  *  the quest-objective and placement suites and carries no player. */
 export function harvestYieldItemIdFor(node: GatherNodeDef, usableToolTier: number): string {
-  return harvestGradeItemId(
-    nodeMaterialFor(node.type, node.zoneId).itemId,
-    node.tier,
-    usableToolTier,
-  );
+  return harvestGradeItemId(materialOfNode(node).itemId, node.tier, usableToolTier);
 }
 
 /** The same resolution from a player's bags. One pure bag scan, no rng, so
@@ -160,7 +170,7 @@ export function usableToolEffectSlot(
 ): ToolEffectSlot | undefined {
   const slot = meta.toolEffectSlots?.[professionId];
   const slotKind = slot ? TOOL_EFFECTS[slot.effectId]?.kind : undefined;
-  const materialItemId = nodeMaterialFor(node.type, node.zoneId).itemId;
+  const materialItemId = materialOfNode(node).itemId;
   return slotKind === 'quality' && !fineGradeReachable(materialItemId, node.tier)
     ? undefined
     : slot;
@@ -391,7 +401,7 @@ export function resolveHarvest(
   // rng stream.
   const rarity = rollMaterialRarity(meta.gatheringProficiency[entry.professionId], rng);
   const rareEvent = rollGatherRareEvent(rng, node.type);
-  const material = nodeMaterialFor(node.type, node.zoneId);
+  const material = materialOfNode(node);
   // Grade resolution (D8): a pure bag scan against the node, AFTER both draws
   // so it cannot move them, and unit counts come from the base row either way
   // (a fine grade is a quality change, never a rate one). Read here, at the
@@ -554,7 +564,7 @@ export function harvestNode(
     ctx.error(meta.entityId, "You can't do that while shapeshifted.");
     return false;
   }
-  const node = gatherNodeById(nodeId, ctx.objectMoves);
+  const node = liveGatherNodeById(ctx, nodeId);
   if (!node) {
     ctx.error(meta.entityId, 'That resource node does not exist.');
     return false;
@@ -730,7 +740,7 @@ export function useGatherToolItem(
   let best: GatherNodeDef | null = null;
   let bestDist = Infinity;
   let bestReady = false;
-  for (const node of gatherNodesFor(ctx.objectMoves, GATHER_NODES)) {
+  for (const node of liveNodesOf(ctx)) {
     if (node.type !== nodeType) continue;
     const d = distToNode(p.pos, node.pos);
     if (d > INTERACT_RANGE) continue;
@@ -781,7 +791,7 @@ export function completeGatherCast(ctx: SimContext, p: Entity, meta: PlayerMeta)
   // grant actually mints, confirmed or not.
   const effectUseConfirmed = p.gatherCastEffectConfirmed;
   p.gatherCastEffectConfirmed = false;
-  const node = gatherNodeById(nodeId, ctx.objectMoves);
+  const node = liveGatherNodeById(ctx, nodeId);
   // Defensive: the id was validated at cast start and content is static.
   if (!node) return;
   if (distToNode(p.pos, node.pos) > INTERACT_RANGE) {
@@ -806,6 +816,11 @@ export function completeGatherCast(ctx: SimContext, p: Entity, meta: PlayerMeta)
     // cannot silently grant with no player-visible denial.
     ctx.error(meta.entityId, 'This resource node has not respawned for you yet.');
     return;
+  }
+  // A chopped tree or mined vein stays spent for this player until it
+  // stands again.
+  if (isSiteNodeId(node.id)) {
+    meta.nodeHarvestReadyAt[node.id] = ctx.time + ctx.woodTrees.secondsLeft(node.id, ctx.tickCount);
   }
   const { itemId, professionId, rarity, qty, signed, rareEvent } = result;
   if (!itemId || !professionId || !rarity || !qty) {

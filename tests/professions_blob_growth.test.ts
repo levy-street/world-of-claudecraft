@@ -142,6 +142,9 @@ const PROFESSIONS_BLOB_FIELDS = [
   'gatheringProficiency',
   'toolEffectSlots',
   'nodeHarvestCooldowns',
+  // One stamp for every site lock (professions/node_persist.ts): a few bytes,
+  // whatever the lock count.
+  'nodeHarvestStamp',
   'craftSkills',
   'knownRecipes',
   'equipmentInstance',
@@ -470,7 +473,11 @@ const NON_PROFESSIONS_BLOB_FIELDS = [
 //   cost, never the structural product the membership filter retired.
 // Crucible integration re-measure: 18,807 bytes. The prior 18 KiB structural
 // ceiling is crossed; 20 KiB is the next step with more than 1 KiB headroom.
-const PROFESSIONS_BYTE_CEILING = 20480;
+// Gathering site rework re-measure: 19,465 bytes (+243, the node lock record
+// at its reachable 150 locks and the 1860 s lock ceiling, plus the one
+// save stamp; itemized at the band below). The 20 KiB ceiling would leave 1,015
+// bytes, under the 1 KiB rule, so 21 KiB is the next step.
+const PROFESSIONS_BYTE_CEILING = 21504;
 
 // The TWO Masterwrought cap slots (R6/R16: at most two apex pieces worn)
 // carry real collection payloads, including immutable bonus provenance and
@@ -566,8 +573,26 @@ function collectionPayload(
   return enchantCeiling(itemId, payload);
 }
 
+// The node lock record's REACHABLE worst case, not every node at once. A site
+// lock lasts at most one node life (TREE_CHOP_LOCK_SEC, 1860 s) and is kept
+// across a save only while that life stands (nodeHarvestStamp), so a
+// player holds locks only on nodes worked inside one ~31 minute window, with
+// the sites spread over every zone: about 150 at the very most. The fixture
+// takes the 150 WIDEST node ids, so the bytes it measures stay an upper bound
+// for any reachable set of that size.
+const REACHABLE_NODE_LOCKS = 150;
+// Every ceiling settle runs on the SAME world seed as its source sim, as one
+// realm does: a site lock loads capped to what is left of its node's life
+// (applySiteReadiness), and that time left follows the seeded site clock, so a
+// settle on another seed would shave the locks again and never reach a fixed
+// point.
+const CEILING_SEED = 31;
+const REACHABLE_LOCK_NODES = [...GATHER_NODES]
+  .sort((a, b) => b.id.length - a.id.length || (a.id < b.id ? -1 : 1))
+  .slice(0, REACHABLE_NODE_LOCKS);
+
 function ceilingSim(nowMs?: number): Sim {
-  const sim = makeSim(31, nowMs);
+  const sim = makeSim(CEILING_SEED, nowMs);
   sim.setPlayerLevel(MAX_LEVEL);
   const meta = sim.players.get(sim.playerId) as PlayerMeta;
   // Every gathering skill at its own cap (fishing's is higher by design).
@@ -576,7 +601,7 @@ function ceilingSim(nowMs?: number): Sim {
   ) as PlayerMeta['gatheringProficiency'];
   for (const craft of CRAFT_RING) meta.craftSkills[craft.id] = craft.maxSkill;
   for (const id of RETAINABLE_KNOWN_IDS) meta.knownRecipes.add(id);
-  for (const node of GATHER_NODES) {
+  for (const node of REACHABLE_LOCK_NODES) {
     meta.nodeHarvestReadyAt[node.id] = sim.time + NODE_HARVEST_TABLE[node.type].respawnSeconds;
   }
   // The three slottable slots (fishing is policy-refused), each carrying the
@@ -891,10 +916,10 @@ describe('the professions blob growth bound (phase 16)', () => {
     // the SAME epoch clock, or the anchor rule would fold the 13-digit
     // production anchors back to the offline floor and the measurement would
     // understate every farm row (11d DB review, F2).
-    const second = makeSim(32, CEILING_EPOCH_MS);
+    const second = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
     const pid2 = second.addPlayer('warrior', 'Ceiling', { state: s1 });
     const s2 = second.serializeCharacter(pid2) as CharacterState;
-    const third = makeSim(33, CEILING_EPOCH_MS);
+    const third = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
     const pid3 = third.addPlayer('warrior', 'CeilingB', { state: s2 });
     const s3 = third.serializeCharacter(pid3) as CharacterState;
     expect(s3).toEqual(s2);
@@ -918,7 +943,8 @@ describe('the professions blob growth bound (phase 16)', () => {
     // Entry caps: the two content-scaled fields sit exactly at content size,
     // the per-player fields at their structural caps. These are what keep
     // the blob linear in CONTENT rather than unbounded per player.
-    expect(Object.keys(s2.nodeHarvestCooldowns ?? {})).toHaveLength(GATHER_NODES.length);
+    expect(Object.keys(s2.nodeHarvestCooldowns ?? {})).toHaveLength(REACHABLE_NODE_LOCKS);
+    expect(s2.nodeHarvestStamp).toBeDefined();
     expect(s2.knownRecipes ?? []).toHaveLength(RETAINABLE_KNOWN_IDS.size);
     expect(new Set(s2.knownRecipes)).toEqual(RETAINABLE_KNOWN_IDS);
     expect(MAX_KNOWN_RECIPE_IDS).toBe(512);
@@ -1218,8 +1244,23 @@ describe('the professions blob growth bound (phase 16)', () => {
     // One quest recipe adds exactly 30 UTF-8 bytes to retained knowledge.
     // +247 at the faction quartermasters (Buried Hoards merge, measured exactly):
     // the five vendor recipe ids and three vendor enchant ids in knownRecipes.
-    expect(bytes).toBeGreaterThan(18842);
-    expect(bytes).toBeLessThan(19223);
+    // Gathering site rework: 19,465 = 19,222 + 210 + 33, all of it the
+    // per-player node lock record. Wood moved to sites (eight wood sites in each
+    // of fourteen zones; ore and herbs stay static rows; the
+    // designer-accepted density), a site lock lasts up to TREE_CHOP_LOCK_SEC
+    // (1860 s, one node life plus a minute) and loads capped to what is left of
+    // that life, and a save with any site lock carries ONE stamp
+    // (nodeHarvestStamp: boot plus lives grown), not a life per lock. The
+    // fixture holds the REACHABLE worst case, 150 locks on the widest ids
+    // (REACHABLE_NODE_LOCKS above), not every node at once: the lock record
+    // measures 3,858 bytes against 3,648 before (+210), the stamp 13 bytes
+    // plus its key (+33). The exact record pins make each term decisive: a
+    // wider lock count, a longer stamp or a per-lock life record reds by name
+    // before the band. Edge measurement plus one, floor measurement minus 380.
+    expect(JSON.stringify(s2.nodeHarvestCooldowns).length).toBe(3858);
+    expect(JSON.stringify(s2.nodeHarvestStamp).length).toBe(13);
+    expect(bytes).toBeGreaterThan(19085);
+    expect(bytes).toBeLessThan(19466);
     // Strictly dominated by the band's upper edge while the band holds:
     // kept as documentation that the structural ceiling also bounds this
     // state, never the live guard.
@@ -1976,10 +2017,10 @@ describe('whole-character material source composition matrix', () => {
       const sim = maximalCharacterSim();
       applyMeasuredMaterialCase(sim, shape);
       const first = sim.serializeCharacter(sim.playerId) as CharacterState;
-      const secondSim = makeSim(52, CEILING_EPOCH_MS);
+      const secondSim = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
       const secondPid = secondSim.addPlayer('warrior', `Matrix-${shape}`, { state: first });
       const second = secondSim.serializeCharacter(secondPid) as CharacterState;
-      const thirdSim = makeSim(53, CEILING_EPOCH_MS);
+      const thirdSim = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
       const thirdPid = thirdSim.addPlayer('warrior', `Matrix-${shape}-again`, { state: second });
       const third = thirdSim.serializeCharacter(thirdPid) as CharacterState;
 
@@ -2020,7 +2061,7 @@ describe('whole-character material source composition matrix', () => {
 describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () => {
   it('measures the conservative full-gear plus referral-receipt field envelope without truncation', () => {
     const source = maximalCharacterSim();
-    const settled = makeSim(54, CEILING_EPOCH_MS);
+    const settled = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
     const pid = settled.addPlayer('warrior', 'ReceiptEnvelope', {
       state: source.serializeCharacter(source.playerId)!,
     });
@@ -2031,7 +2072,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const receipts = Object.fromEntries(
       Array.from({ length: 284 }, (_, index) => [2_147_483_647 - index, { redeemed: 31 }]),
     );
-    const loaded = makeSim(55, CEILING_EPOCH_MS);
+    const loaded = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
     const loadedPid = loaded.addPlayer('warrior', 'ReceiptEnvelope', {
       state: { ...baseline, referralRewards: receipts, referralInviterRewards: 31 },
     });
@@ -2048,10 +2089,15 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // 261,480 -> 261,723 with the gathering site rework (+243, kept): the node
+    // lock record at its reachable worst case (150 site locks, 3,648 -> 3,858)
+    // plus the one save stamp (nodeHarvestStamp, 33 with its key); itemized
+    // and pinned exactly at the professions band above.
+    expect(baselineBytes).toBe(261723);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    // 269,764 -> 270,007 with the gathering site rework (+243, as above).
+    expect(bytes).toBe(270007);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2062,10 +2108,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
   it('settles to a fixed point with every container at its legal ceiling, inside the band', () => {
     const sim = maximalCharacterSim();
     const s1 = sim.serializeCharacter(sim.playerId) as CharacterState;
-    const second = makeSim(52, CEILING_EPOCH_MS);
+    const second = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
     const pid2 = second.addPlayer('warrior', 'Maximal', { state: s1 });
     const s2 = second.serializeCharacter(pid2) as CharacterState;
-    const third = makeSim(53, CEILING_EPOCH_MS);
+    const third = makeSim(CEILING_SEED, CEILING_EPOCH_MS);
     const pid3 = third.addPlayer('warrior', 'MaximalB', { state: s2 });
     const s3 = third.serializeCharacter(pid3) as CharacterState;
     expect(s3).toEqual(s2);
@@ -2090,8 +2136,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // professions arm pins, so the two measurements can never describe
     // different fixtures.
     const professions = professionsBytes(s2);
-    expect(professions).toBeGreaterThan(18842);
-    expect(professions).toBeLessThan(19223);
+    expect(professions).toBeGreaterThan(19085);
+    expect(professions).toBeLessThan(19466);
 
     // Every container really reached its ceiling through the load (the
     // `field in state` and non-empty pins above are the pattern): a load clamp
@@ -2410,6 +2456,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const stampDiscoveryBytes = [...stampIds].reduce((sum, id) => sum + id.length + 3, 0);
     expect(stampCardBytes).toBe(bankRewardBytes + stampDiscoveryBytes + stampBuddyBytes);
     // Check the current payload independently of the historical counterfactual ledger.
+    // HEADROOM: 261,723 bytes after the gathering site rework, 421 under the
+    // 262,144 warning. That is about fifteen more 27-byte node locks, so the next
+    // growth here (more site nodes, a wider lock, a per-lock field) crosses it:
+    // compact first rather than raising the warning (server/character_blob_size.ts).
+    expect(bytes).toBe(261723);
     expect(bytes).toBeLessThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
       `[referral-blob-growth] ${JSON.stringify({ bytes, stampCardBytes, bankRewardBytes, stampDiscoveryBytes, stampBuddyBytes })}\n`,
@@ -2441,7 +2492,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (`"membership_staff",`, +19, PR 4281), isolated with membership below.
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(beforeReferralBytes).toBe(250915);
+    // 250,915 -> 251,158 with the gathering site rework (+243, kept): the reachable node lock
+    // record and the one save stamp, itemized at the professions band.
+    expect(beforeReferralBytes).toBe(251158);
     expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
     expect(
       fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
@@ -2467,7 +2520,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(membershipIds.size).toBe(9);
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
-    expect(beforeMembershipBytes).toBe(250741);
+    // 250,741 -> 250,984 with the gathering site rework (+243, kept): the reachable node lock
+    // record and the one save stamp, itemized at the professions band.
+    expect(beforeMembershipBytes).toBe(250984);
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
@@ -2993,7 +3048,13 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         // rewards carry no Reliquary page, so no firstFind row. MEASURED.
         68 +
         // Advanced riding adds the sparse scalar ,"ridingTier":2 (15 bytes).
-        15,
+        15 +
+        // Plus 243 at the gathering site rework: nodeHarvestCooldowns at its
+        // reachable 150 site locks grew 3,648 to 3,858 bytes (the 1860 s lock
+        // ceiling, up from 240 s, one more digit per entry), plus the one save
+        // stamp (nodeHarvestStamp, 33 with its key). Itemized and pinned exactly
+        // at the professions band.
+        243,
     );
     const forgeBaseline = {
       questsDone: 4606,
@@ -3105,7 +3166,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // 248,045 -> 248,288 with the gathering site rework (+243, the node
+      // lock record at its reachable 150 locks plus the save stamp, kept here).
+    ).toBe(248288);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3147,7 +3210,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // 250,903 -> 251,146 with the gathering site rework (+243, as above).
+    ).toBe(251146);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3296,8 +3360,13 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the gathering site rework: 251,280 bytes, exactly +243
+    // from the per-player node lock record (nodeHarvestCooldowns 3,648 ->
+    // 3,858 at the reachable 150 site locks and the 1860 s lock ceiling) plus
+    // the one save stamp (nodeHarvestStamp, 33 bytes with its key), pinned
+    // exactly at the professions band. Same 381-byte band: 250900..251281.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250900);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251281);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

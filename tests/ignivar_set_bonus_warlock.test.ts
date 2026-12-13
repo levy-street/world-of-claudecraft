@@ -395,7 +395,13 @@ describe('Gravebrand 4pc: unison strikes deal 25 percent more damage', () => {
       ),
     );
     equipSet(sim, 'gravebrand', 4);
-    for (let tick = 0; tick < 20 * 9; tick++) sim.tick(); // ride out the cooldown
+    // Ride out the cooldown. One tick past the nine seconds: the gathering site
+    // engine (professions/wood_trees.ts) took the ore and wood nodes' collider
+    // bodies away (prop_layout.ts GATHER_NODE_BODIES), so the world mobs' idle
+    // wander forks the shared stream and a ride of exactly 180 ticks parks it
+    // on the full-resist floor for the second command (a 0 hit). No warlock
+    // number changed: with those bodies restored the 180-tick ride passes.
+    for (let tick = 0; tick < 20 * 9 + 1; tick++) sim.tick();
     const secondEvents = finishCast(sim, 'reaping_command', target);
     const second = expectDefined(
       secondEvents.find(

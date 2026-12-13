@@ -8,6 +8,7 @@ import {
   isBlocked,
   resolveMovement,
 } from '../src/sim/colliders';
+import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
 import { OVERWORLD_GRAVEYARDS } from '../src/sim/content/graveyards';
 import { MAILBOXES } from '../src/sim/content/mailboxes';
 import { MUSTER_BOARDS } from '../src/sim/content/noticeboards';
@@ -476,14 +477,20 @@ describe('Fenbridge canonical pure layout', () => {
     }
   });
 
-  it('keeps the north connector runtime-clear of the preserved Mirefen wood node', () => {
+  it('keeps the north connector runtime-clear of the preserved Mirefen wood anchor', () => {
     const north = FENBRIDGE_LAYOUT.roads.find((road) => road.id === 'north_fen');
-    const woodNode = GATHER_NODES.find((node) => node.id === 'wood_mirefen_1');
+    // The old authored wood row survives as a terrain anchor only (its graded ground
+    // stays); the live wood_mirefen_1 is a tree site that stands elsewhere.
+    const woodNode = GATHER_TERRAIN_ANCHORS.find((node) => node.id === 'wood_mirefen_1');
     expect(north).toBeDefined();
     expect(woodNode).toMatchObject({
       id: 'wood_mirefen_1',
       type: 'wood',
       pos: { x: 20, z: 375 },
+    });
+    expect(GATHER_NODES.find((node) => node.id === 'wood_mirefen_1')?.pos).not.toEqual({
+      x: 20,
+      z: 375,
     });
     if (!north || !woodNode) return;
 

@@ -1178,6 +1178,7 @@ export const MEDIA_ASSETS: Record<string, string> =
   "models/foliage/twisted_2_field.glb": "/media/models/foliage/twisted_2_field.9e1f2b279fb0.glb",
   "models/foliage/twisted_3.glb": "/media/models/foliage/twisted_3.1f337078cda9.glb",
   "models/foliage/twisted_3_field.glb": "/media/models/foliage/twisted_3_field.6573b1ffdabf.glb",
+  "models/foliage/wood_nodes/wood_trees.glb": "/media/models/foliage/wood_nodes/wood_trees.0eb1717ea4bf.glb",
   "models/medieval_village_v2/buildings/CastleBalcony_01.glb": "/media/models/medieval_village_v2/buildings/CastleBalcony_01.dd4493f553c2.glb",
   "models/medieval_village_v2/buildings/CastleBase_01.glb": "/media/models/medieval_village_v2/buildings/CastleBase_01.e274ac53f557.glb",
   "models/medieval_village_v2/buildings/CastleBase_02.glb": "/media/models/medieval_village_v2/buildings/CastleBase_02.ef23db16c65d.glb",

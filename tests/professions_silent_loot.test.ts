@@ -3,18 +3,18 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ALL_RECIPES } from '../src/sim/content/recipes';
-import { GATHER_NODES, STATIONS } from '../src/sim/data';
+import { STATIONS } from '../src/sim/data';
 import { nodeMaterialFor } from '../src/sim/professions/gathering';
 import { stationsOfType } from '../src/sim/professions/stations';
 import { Sim } from '../src/sim/sim';
 import type { Entity, SimEvent, StationType } from '../src/sim/types';
-import { terrainHeight } from '../src/sim/world';
 import {
   runApplyEnchant,
   runCraft,
   runDisenchant,
   runSalvage,
 } from './helpers/enchant_family_cast';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 import { tsFilesUnder } from './helpers/ts_files_under';
 
 // Every grant in the game flows through the one shared inventory hub
@@ -68,18 +68,17 @@ function makeWorld(seed = 42) {
   return new Sim({ seed, playerClass: 'warrior', noPlayer: true });
 }
 
+// Stand the vein site as grade 1 (tier 1, copper) and put the player where it
+// lives now (tests/helpers/harvest_spot.ts).
 function teleportOntoNode(sim: Sim, pid: number, nodeId: string) {
-  const node = GATHER_NODES.find((n) => n.id === nodeId);
-  if (!node) throw new Error(`missing node ${nodeId}`);
-  const p = mustEntity(sim, pid);
-  p.pos.x = node.pos.x;
-  p.pos.z = node.pos.z;
-  p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-  p.prevPos = { ...p.pos };
+  standSiteNode(sim, nodeId, 1);
+  placeAtHarvestSpot(sim, pid, nodeId);
 }
 
-const NODE_ID = GATHER_NODES[0].id;
-const NODE_MATERIAL = nodeMaterialFor(GATHER_NODES[0].type, GATHER_NODES[0].zoneId);
+// An Eastbrook vein site (the tier-1 pick below is a mining tool). The hub arms
+// below only need a real gathered material id; the zone's base ore is it.
+const NODE_ID = siteNodeId('ore', 'eastbrook_vale');
+const NODE_MATERIAL = nodeMaterialFor('ore', 'eastbrook_vale');
 
 function lootEvents(events: SimEvent[]): Array<Extract<SimEvent, { type: 'loot' }>> {
   return events.filter((e): e is Extract<SimEvent, { type: 'loot' }> => e.type === 'loot');
@@ -102,7 +101,7 @@ describe('professions grants suppress BOTH generic hub feedbacks', () => {
     const pid = sim.addPlayer('warrior', 'Miner');
     // Bare-handed harvesting is denied even on a tier-1 node (the starting
     // kit carries no gathering tool); grant the matching tier-1 tool
-    // (ore_eastbrook_1 is 'ore', see tests/gather_node_harvest.test.ts's
+    // (NODE_ID is an 'ore' site, see tests/gather_node_harvest.test.ts's
     // TIER1_TOOL_BY_NODE_TYPE for the full id mapping).
     const meta = sim.players.get(pid);
     if (!meta) throw new Error('missing player meta');

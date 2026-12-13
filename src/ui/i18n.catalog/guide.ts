@@ -3338,7 +3338,7 @@ export const guideStrings = {
       mining:
         "Mining pulls ore straight out of the world's rock: copper in Eastbrook Vale, iron in Mirefen Marsh, and osmium up in Thornpeak Heights, with starter veins scattered through every younger zone beyond them, feeding the forge crafts. Open to everyone from level 1: a 20 copper mining pick from an Eastbrook, Fenbridge, or Highwatch counter opens every starter vein, and the higher rungs of the pick ladder wake as your own counter earns them. Tracked on its own counter to a cap of 100.",
       logging:
-        "Logging fells timber from stands of trees across the whole world: ironbark in Eastbrook Vale, ashwood in Mirefen Marsh, highpine in Thornpeak Heights, and starter stands in every younger zone, the raw stock for hafts, staves, and the engineer's bench. Open to everyone from level 1 with a logging axe in your bags (20 copper at the Eastbrook, Fenbridge, and Highwatch counters), tracked on its own counter to a cap of 100.",
+        "Logging fells timber from stands of trees across the whole world: ironbark mostly in Eastbrook Vale and on the Farshore, ashwood in Mirefen Marsh, highpine in Thornpeak Heights, and all three, highpine above all, in the wilder zones beyond. A tree never stands in one place for long: each grows back somewhere near where it last stood, sometimes as another wood. It is the raw stock for hafts, staves, and the engineer's bench. Open to everyone from level 1 with a logging axe in your bags (20 copper at the Eastbrook, Fenbridge, and Highwatch counters), tracked on its own counter to a cap of 100.",
       herbalism:
         'Herbalism gathers what grows wild: sheenleaf in Eastbrook Vale, goldleaf in Mirefen Marsh, sunpetal in Thornpeak Heights, and starter patches in every younger zone, the leaf and stem that keep the apothecary trades brewing. Open to everyone from level 1 with a herbalism sickle in your bags (20 copper at the Eastbrook, Fenbridge, and Highwatch counters), tracked on its own counter to a cap of 100.',
       fishing:
@@ -3358,6 +3358,9 @@ export const guideStrings = {
     nodesHeading: 'Nodes by zone',
     nodesNote:
       'Where the nodes are, their tier, the tool they need, and what they yield. Every node respawns for you {respawn} seconds after your own harvest, and that timer is yours alone: another gatherer working the same node never delays yours, so there is no node racing and no camping. Each zone up the ladder brings a better material out of tougher ground.',
+    // The logging page's version of nodesNote: trees have no respawn timer.
+    nodesNoteTrees:
+      'Where the trees grow, which woods they are, the axe each wood needs, and what they yield. A tree stands for about half an hour, then rests a few minutes and grows again somewhere nearby, possibly as another wood. Every gatherer may fell each tree once: after your harvest it stays a stump for you until it grows again, while anyone else can still chop it.',
     toolsHeading: 'Tools',
     // RE-KEYED at masterwrought Phase 19F (2026-09-02, ruling
     // qr-19-toolsnote-stale-nonlatin-fills) from toolsNoteThreeRods, the 11i

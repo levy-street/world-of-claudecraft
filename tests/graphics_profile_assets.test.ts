@@ -54,6 +54,9 @@ vi.mock('../src/render/canopy_detail', () => ({
 vi.mock('../src/render/great_tree_prewarm', () => ({
   prepareGreatTreeProfileAssets: mocks.greatTree,
 }));
+vi.mock('../src/render/wood_tree_assets', () => ({
+  resetWoodTreeProfileCaches: mocks.reset,
+}));
 vi.mock('../src/render/foliage', () => ({
   prepareFoliageProfileAssets: mocks.foliage,
   resetFoliageProfileCaches: mocks.reset,
@@ -312,6 +315,7 @@ describe('graphics profile derived-cache reset', () => {
       'paladin_ascension_visual',
       'goblin_rocket_sled_fx',
       'ground_decor_prewarm',
+      'wood_tree_assets',
     ]);
     expect(() => resetGraphicsProfileDerivedCaches()).not.toThrow();
     // The rocket sled owner is bound to its own resetter, not only named.

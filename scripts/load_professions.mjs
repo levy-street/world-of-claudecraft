@@ -1,8 +1,12 @@
 // Professions load rig: the phase 16 / R36 1,000-concurrent baseline capture.
 //
 // Drives BOTS synthetic professions sessions against a LOCAL dev server:
-// gather bots tour real GATHER_NODES positions (dev_teleport + the tool-press
-// 'use' command, which self-picks the nearest ready node), fish bots stand at
+// gather bots tour the nodes standing right now (dev_teleport + the tool-press
+// 'use' command, which self-picks the nearest ready node): site nodes
+// (content/site_kinds.ts) roam between their site's spots, so the rig decodes the realm's shared
+// `wtree` snapshot key with the sim's own decoder and sends each bot to a
+// standing node it has not harvested yet, falling back to the content rows
+// until the first snapshot lands. Fish bots stand at
 // discovered fishable shore spots, cast the rod, answer the fishingBite event
 // inside the reel window, and recast on every outcome. A sampled subset of
 // bots are parsing OBSERVERS that record snapshot sizes, snapshot gaps, and
@@ -60,6 +64,7 @@ import {
   ipFor,
   lettersOf,
   mulberry32,
+  pickTourNode,
   sanitizeBaseUrl,
   terminalAwareGapMax,
 } from './lib/prof_load_util.mjs';
@@ -131,6 +136,7 @@ async function loadSimData() {
     stdin: {
       contents: `
         export { GATHER_NODES } from './src/sim/content/gather_nodes.ts';
+        export { decodeLiveNodes } from './src/sim/professions/wood_trees.ts';
         export { zoneAt } from './src/sim/data.ts';
         export { firstFishableSampleAhead } from './src/sim/professions/fishing.ts';
         export { groundHeight, waterLevelAt } from './src/sim/world.ts';
@@ -148,6 +154,18 @@ async function loadSimData() {
   });
   const dataUrl = `data:text/javascript;base64,${Buffer.from(build.outputFiles[0].text).toString('base64')}`;
   return import(dataUrl);
+}
+
+// The realm's standing gather nodes: every session receives the SAME `wtree`
+// string, so whichever parsing observer sees it first updates it for the whole
+// fleet, and it is decoded once per change, not per bot.
+const live = { wire: null, decoded: null, nodes: [] };
+function liveGatherNodes(sim) {
+  if (live.wire !== null && live.wire !== live.decoded) {
+    live.decoded = live.wire;
+    live.nodes = sim.decodeLiveNodes(live.wire, undefined);
+  }
+  return live.nodes;
 }
 
 const LOADTEST_PASSWORD_HASH = 'loadtest:token-only';
@@ -343,6 +361,8 @@ class Bot {
     // gather driver state
     this.route = [];
     this.routeIndex = 0;
+    this.visited = new Set();
+    this.tourRng = mulberry32(0xfeed + index);
     this.nextTourAt = 0;
     this.pressAt = 0;
     this.pendingTool = null;
@@ -513,6 +533,7 @@ class Bot {
       }
       if (msg.tw === 2) this.sawStableTw = true;
       const self = msg.self;
+      if (self && typeof self.wtree === 'string') live.wire = self.wtree;
       if (self && self.ncd !== undefined) {
         this.ncdCount += 1;
         this.ncdBytes += JSON.stringify(self.ncd).length;
@@ -943,8 +964,11 @@ async function main() {
         if (!b.alive) continue;
         if (b.role === 'gather') {
           if (now >= b.nextTourAt) {
-            const node = b.route[b.routeIndex % b.route.length];
-            b.routeIndex += 1;
+            let node = pickTourNode(liveGatherNodes(sim), b.visited, b.tourRng);
+            if (!node) {
+              node = b.route[b.routeIndex % b.route.length];
+              b.routeIndex += 1;
+            }
             b.nextTourAt = now + TOUR_SEC * 1000;
             b.cmd({ cmd: 'dev_teleport', x: node.pos.x, z: node.pos.z });
             b.pressAt = now + 500;

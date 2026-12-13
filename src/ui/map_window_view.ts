@@ -1164,7 +1164,7 @@ export function buildOverworldMapModel(input: OverworldMapInput): OverworldMapMo
   const gatherNodes: MapGatherNodeMarker[] = [];
   let bestToolTiers: Map<GatheringProfessionId, number> | null = null;
   let proficiency: Readonly<Record<string, number>> | undefined;
-  for (const node of filters.gather ? gatherNodesInActiveWorld() : []) {
+  for (const node of filters.gather ? (world.gatherNodes ?? gatherNodesInActiveWorld()) : []) {
     if (node.zoneId !== zone.id) continue;
     if (!inView(node.pos.x, node.pos.z)) continue;
     bestToolTiers ??= new Map();

@@ -13303,6 +13303,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': '巻き上げるのが早すぎた。まだ何も食いついていなかった。',
   'hudChrome.gathering.nodeName.ore': '鉱脈',
   'hudChrome.gathering.nodeName.wood': '立木',
+  'hudChrome.gathering.treeName.1': 'アイアンバークの木',
+  'hudChrome.gathering.treeName.2': 'アッシュウッドの木',
+  'hudChrome.gathering.treeName.3': '高嶺松の木',
   'hudChrome.gathering.nodeName.herb': '薬草の群生地',
   'hudChrome.gathering.tierRequired.mining': 'ティア{tier}の採掘ピッケルが必要',
   'hudChrome.gathering.tierRequired.logging': 'ティア{tier}の伐採斧が必要',
@@ -16441,6 +16444,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': 'ゾーン別ノード',
   'guide.profPages.nodesNote':
     'ノードの場所・ティア・必要な道具・産出の一覧です。各ノードはあなたの採集から{respawn}秒後に、あなた専用に再出現します。',
+  'guide.profPages.nodesNoteTrees':
+    '木の生える場所、木材の種類、木材ごとに必要な斧、産出の一覧です。木は約30分立ったあと数分休み、近くの別の場所に再び生えます。そのとき別の木材になることもあります。各採集者はそれぞれの木を一度だけ伐採できます。伐採後は再び生えるまであなたにとっては切り株のままですが、他の人はまだ伐採できます。',
   'guide.profPages.toolsHeading': '道具',
   'guide.profPages.toolCrafted': '製作品（{craft}）',
   'guide.profPages.toolCraftedOrMarks': '{craft}で製作、または探索の印 {marks} で購入',

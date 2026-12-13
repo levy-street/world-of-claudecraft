@@ -11,7 +11,7 @@ import type {
   PerfectingSwapRequest,
 } from '../sim/professions/perfecting_swap';
 import type { PlayerProfessionSkill, ProfessionRecipeRecord } from '../sim/professions/types';
-import type { EquipSlot, ItemInstancePayload, StationDef } from '../sim/types';
+import type { EquipSlot, GatherNodeDef, ItemInstancePayload, StationDef } from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
 export type {
@@ -326,6 +326,11 @@ export interface IWorldProfessions {
   // choice (see PlayerMeta.harvestPreference). A settings read, never gated
   // on kit, location, combat, or cost.
   readonly harvestPreference: HarvestPreference | null;
+  /** Every gather node standing right now (professions/wood_trees.ts): a site node
+   *  (content/site_kinds.ts) is here only while its node stands, at that
+   *  spot and grade; a static row always is. The array identity changes only when a
+   *  site does. Online the sites come from the shared `wtree` key. */
+  readonly gatherNodes: readonly GatherNodeDef[];
   // Set the viewer's own harvest preference to a material item id, or the
   // 'all' token (HARVEST_PREFERENCE_ALL_TOKEN) to spread again. Validated
   // strictly server-side through parseHarvestPreferenceCommand; a malformed

@@ -391,7 +391,7 @@
       "tick": 104,
       "time": 5.2,
       "nextId": 1012,
-      "state": "198526a1",
+      "state": "961ef747",
       "events": "406e1423",
       "rng": {
         "draws": 4,
@@ -447,8 +447,7 @@
             "visited": [
               "gather:eastbrook_vale:ore",
               "gather:eastbrook_vale:wood",
-              "poi:eastbrook_vale:copper_dig",
-              "poi:eastbrook_vale:sableweb"
+              "poi:eastbrook_vale:copper_dig"
             ]
           },
           "deedsEarned": [
@@ -533,7 +532,7 @@
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
             "ore_eastbrook_1": 242.5,
-            "wood_eastbrook_1": 245
+            "wood_eastbrook_1": 1865
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -578,7 +577,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -0.791371,
+          "fallStartY": 0.175881,
           "fiveSecondRule": 104.2,
           "healPower": 5,
           "hp": 100,
@@ -594,9 +593,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": -62,
-            "y": -0.791371,
-            "z": 8
+            "x": -102,
+            "y": 0.175881,
+            "z": -96
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -627,7 +626,7 @@
       "tick": 500,
       "time": 25,
       "nextId": 1012,
-      "state": "c29f78d2",
+      "state": "58b827df",
       "events": "399a72b1",
       "rng": {
         "draws": 18,
@@ -638,7 +637,7 @@
       "tick": 1000,
       "time": 50,
       "nextId": 1012,
-      "state": "3ba394fe",
+      "state": "204beb59",
       "events": "421df635",
       "rng": {
         "draws": 38,
@@ -649,7 +648,7 @@
       "tick": 1500,
       "time": 75,
       "nextId": 1012,
-      "state": "a6fe8ade",
+      "state": "f32a92a7",
       "events": "3d8583ba",
       "rng": {
         "draws": 58,
@@ -660,7 +659,7 @@
       "tick": 2000,
       "time": 100,
       "nextId": 1012,
-      "state": "5058ee5f",
+      "state": "a9310844",
       "events": "9a716cef",
       "rng": {
         "draws": 78,
@@ -671,7 +670,7 @@
       "tick": 2500,
       "time": 125,
       "nextId": 1012,
-      "state": "81b45f86",
+      "state": "9da5cf6d",
       "events": "391a89a0",
       "rng": {
         "draws": 96,
@@ -682,7 +681,7 @@
       "tick": 3000,
       "time": 150,
       "nextId": 1012,
-      "state": "f3908cca",
+      "state": "6a98cd31",
       "events": "9a716cef",
       "rng": {
         "draws": 116,
@@ -693,7 +692,7 @@
       "tick": 3500,
       "time": 175,
       "nextId": 1012,
-      "state": "61318a2d",
+      "state": "45f21d6a",
       "events": "a8a0ee9b",
       "rng": {
         "draws": 136,
@@ -704,7 +703,7 @@
       "tick": 4000,
       "time": 200,
       "nextId": 1012,
-      "state": "5a339950",
+      "state": "9b27d1f9",
       "events": "41ec692b",
       "rng": {
         "draws": 156,
@@ -715,7 +714,7 @@
       "tick": 4500,
       "time": 225,
       "nextId": 1012,
-      "state": "e17fab61",
+      "state": "12b620b4",
       "events": "86982f6d",
       "rng": {
         "draws": 176,
@@ -726,7 +725,7 @@
       "tick": 5000,
       "time": 250,
       "nextId": 1012,
-      "state": "fba8780a",
+      "state": "13a9c1f1",
       "events": "bc44bdfc",
       "rng": {
         "draws": 194,
@@ -737,7 +736,7 @@
       "tick": 5206,
       "time": 260.3,
       "nextId": 1012,
-      "state": "a92de8d5",
+      "state": "2f7308bc",
       "events": "30ca4427",
       "rng": {
         "draws": 204,
@@ -797,8 +796,7 @@
               "gather:eastbrook_vale:ore",
               "gather:eastbrook_vale:wood",
               "gather_event:moonlit_bloom",
-              "poi:eastbrook_vale:copper_dig",
-              "poi:eastbrook_vale:sableweb"
+              "poi:eastbrook_vale:copper_dig"
             ]
           },
           "deedsEarned": [
@@ -913,7 +911,7 @@
           "nodeHarvestReadyAt": {
             "herb_eastbrook_1": 500.25,
             "ore_eastbrook_1": 242.5,
-            "wood_eastbrook_1": 245
+            "wood_eastbrook_1": 1865
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -1013,7 +1011,7 @@
       "tick": 5208,
       "time": 260.4,
       "nextId": 1012,
-      "state": "946ea244",
+      "state": "995674bb",
       "events": "741638a5",
       "rng": {
         "draws": 204,
@@ -1073,8 +1071,7 @@
               "gather:eastbrook_vale:ore",
               "gather:eastbrook_vale:wood",
               "gather_event:moonlit_bloom",
-              "poi:eastbrook_vale:copper_dig",
-              "poi:eastbrook_vale:sableweb"
+              "poi:eastbrook_vale:copper_dig"
             ]
           },
           "deedsEarned": [
@@ -1189,7 +1186,7 @@
           "nodeHarvestReadyAt": {
             "herb_eastbrook_1": 500.25,
             "ore_eastbrook_1": 242.5,
-            "wood_eastbrook_1": 245
+            "wood_eastbrook_1": 1865
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
