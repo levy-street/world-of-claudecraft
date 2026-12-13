@@ -6025,9 +6025,7 @@ export class Hud {
     this.saveSlotMap();
     this.spellbookWindow.refreshHotbarControls();
   }
-  // The touch bar editor (hud/action_bar/bar_editor/): the ONLY binding path on
-  // touch, replacing the retired long-press rearrange. Both mutations land on the
-  // SAME helpers the desktop HTML5 drop uses, so no second write path exists.
+  // The touch bar editor uses the same placement helpers as desktop drops.
   private readonly barEditorWindow = new BarEditorWindow({
     root: () => $('#bar-editor'),
     closeOthers: () => this.closeOtherWindows('#bar-editor'),
@@ -7030,11 +7028,8 @@ export class Hud {
     return this.actionBarController.isHotbarItemId(itemId);
   }
 
-  /** The touch arm of the desktop item-to-hotbar drop (the UX pass's mobile
-   *  angler item): a bag stack released over an action seat places the item
-   *  there, exactly the desktop drop's item branch, including its silent
-   *  refusal of a non-hotbar item. `slot` is the 1-based bar slot (a ring
-   *  release resolves it through the live page before this runs). */
+  /** Touch bag drops share the desktop eligibility check. A ring release
+   *  resolves the live page to a 1-based slot first. */
   private placeHotbarItemFromTouch(itemId: string, slot: number): void {
     if (!Number.isInteger(slot) || slot < 1) return;
     if (!this.isHotbarItemId(itemId)) return;

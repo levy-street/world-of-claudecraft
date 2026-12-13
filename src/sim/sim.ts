@@ -793,11 +793,7 @@ import {
   socketRiftGem as socketRiftGemImpl,
   upgradeRiftItem as upgradeRiftItemImpl,
 } from './rift/progression';
-import {
-  rebuildBareWornRiftBands,
-  rebuildRiftSlotOnLoad,
-  sanitizeRiftCopyOnLoad,
-} from './rift/rift_copy_load';
+import * as riftCopy from './rift/rift_copy_load';
 import { buildRiftFloorView, riftEventMsRemainingFor } from './rift/rift_floor_view';
 import {
   riftLockpickAbort as riftLockpickAbortImpl,
@@ -3008,7 +3004,7 @@ export class Sim {
         if (!itemId) continue;
         // A rift payload is validated against the worn item (anti-tamper); any
         // other instance (an enchant) deep-clones through the shared rules.
-        const rebuilt = sanitizeRiftCopyOnLoad(itemId, instance, player.id);
+        const rebuilt = riftCopy.sanitizeRiftCopyOnLoad(itemId, instance, player.id);
         const owned = rebuilt === undefined ? cloneItemInstancePayload(instance) : rebuilt;
         // A rift rebuild that REFUSES (item/payload mismatch, the anti-tamper
         // arm) drops silently exactly as it did before the payload bound
@@ -3038,7 +3034,7 @@ export class Sim {
         const worn = withoutPartyTradeMarker(clean);
         if (worn) meta.equipmentInstance[slot] = worn;
       }
-      rebuildBareWornRiftBands(meta.equipment, meta.equipmentInstance, player.id);
+      riftCopy.rebuildBareWornRiftBands(meta.equipment, meta.equipmentInstance, player.id);
       // The shared tamper ceiling (bags.ts instancedCountCap, same rule as the
       // bank arm below): a counted instanced slot loads capped at what
       // identical-payload merges could legitimately have built, and a
@@ -3064,7 +3060,7 @@ export class Sim {
         // skip while the diagnostic line silently named every drop but this
         // one. Hoisting is the durable shape against the continue.
         boundCraftedRecipeIdOnLoad(slot, droppedInstanceJunk, 'bag');
-        if (!rebuildRiftSlotOnLoad(slot, player.id)) continue;
+        if (!riftCopy.rebuildRiftSlotOnLoad(slot, player.id)) continue;
         // The payload bound covers BAGS too (the review round: the mint sites
         // put signed instances into bags in the common case, so an
         // equipment-only clamp missed the container that carries most of
@@ -3111,7 +3107,7 @@ export class Sim {
         // Rift rebuild FIRST, the same order as the bags arm above (the
         // whole-branch review: this arm skipped the rebuild, so the bound's
         // deliberate rift skip left buyback rift rows unvalidated).
-        rebuildRiftSlotOnLoad(slot, player.id);
+        riftCopy.rebuildRiftSlotOnLoad(slot, player.id);
         boundCraftedRecipeIdOnLoad(slot, droppedInstanceJunk, 'buyback');
         // Buyback rows carry real signed instances (anything sold to a vendor
         // lands here for five minutes), so they take the same payload bound

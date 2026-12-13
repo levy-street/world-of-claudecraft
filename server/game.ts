@@ -6497,8 +6497,7 @@ export class GameServer {
       case 'rift_upgrade_item':
       case 'rift_socket_gem':
       case 'rift_band_forge': {
-        // The forge pair answers the commandOutcome ack with the sim verdict
-        // (server/rift_forge_dispatch.ts): the forge window awaits it.
+        // The forge window awaits the sim verdict for each of these commands.
         const forged = dispatchRiftCommand(sim, msg, pid);
         if (forged) this.sendCommandOutcome(session, msg, forged.ok);
         break;
