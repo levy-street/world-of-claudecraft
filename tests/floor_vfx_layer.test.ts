@@ -364,7 +364,6 @@ const FLOOR_VFX_LAYERED_MODULES: readonly FloorVfxModule[] = [
   // telegraph, beam, ring and burst rides the encounter band.
   { file: 'src/render/rift_boss_kit_fx.ts', layer: 'encounter', strict: true },
   { file: 'src/render/rift_kit_fx_kit.ts', layer: 'encounter', strict: true },
-  { file: 'src/render/rift_kit_void_fx.ts', layer: 'encounter', strict: true },
   { file: 'src/render/rift_kit_storm_fx.ts', layer: 'encounter', strict: true },
   { file: 'src/render/rift_kit_tide_fx.ts', layer: 'encounter', strict: true },
   { file: 'src/render/rift_kit_duel_fx.ts', layer: 'encounter', strict: true },
