@@ -536,7 +536,8 @@ import type { CharacterSaveArgs } from './woc_market';
 import { activeWorldBossIdsWireJson, writeWorldBossWireFields } from './world_boss_wire';
 import * as objectCmds from './world_object_commands';
 import {
-  forfeitWorldPvpFightOnSessionDeparture,
+  forfeitOnLeavingFrame,
+  forfeitSessionWorldFight,
   holdWorldFightSession,
   worldFightHoldsBody,
 } from './world_pvp_departure';
@@ -3656,12 +3657,7 @@ export class GameServer {
     session.linkdead = true;
     session.graceUntil = Date.now() + LINKDEAD_GRACE_MS;
     this.botDetector.setTrackingConnection(session.botTrackingContext, false);
-    // A dropped socket never forfeits a world fight: it cannot be told apart
-    // from a network blip, a missed keepalive or a backpressure cut, and the
-    // client usually resumes within seconds. The body stays in the world for
-    // the grace and can still be killed like any other. A deliberate exit
-    // (Logout, or a closed window/tab: the client's t:'leaving' frame) is what
-    // forfeits. Stop held movement so the linkdead body stands still.
+    // A dropped socket never forfeits a world fight (see world_pvp_departure.ts).
     stopDisconnectedPlayerInput(this.sim, session.pid);
     // Safety flush so a process crash during the grace window loses nothing.
     void this.saveCharacter(session, { withMarket: opts.withMarket ?? true }).catch((err) =>
@@ -3729,7 +3725,7 @@ export class GameServer {
   async leave(session: ClientSession, _reason: string): Promise<void> {
     if (session.left || !this.clients.has(session.pid)) return;
     const departingPresence = presence.copyPresenceSubject(session);
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
+    forfeitSessionWorldFight(this.sim, session);
     this.sim.leaveVehicle(session.pid);
     if (session.spectating) this.exitSpectate(session, false);
     if (session.jailVisit) this.exitJailVisit(session, false);
@@ -5975,16 +5971,8 @@ export class GameServer {
       if (!holdWorldFightSession(this, session)) void this.leave(session, 'logout');
       return;
     }
-    // The client's page is going away on purpose (Alt+F4, closing the window or
-    // tab, Quit, a reload): pagehide sends this just before the socket closes.
-    // Forfeit a live world fight now, while the session is still live; the
-    // close that follows only starts the linkdead grace (socketClosed).
-    if (msg.t === 'leaving') {
-      if (!session.left && !session.linkdead) {
-        forfeitWorldPvpFightOnSessionDeparture(this.sim, pid, !session.escrowQuarantined);
-      }
-      return;
-    }
+    // A deliberate page close (pagehide) forfeits a live world fight.
+    if (msg.t === 'leaving') return void forfeitOnLeavingFrame(sim, session);
     if (msg.t === 'input') {
       if (!this.consumeLane(session, 'movement', receivedAtMs / 1000)) return;
       if (session.spectating) return;
