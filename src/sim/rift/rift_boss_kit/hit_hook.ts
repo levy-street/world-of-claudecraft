@@ -1,7 +1,7 @@
 // The one damage-pipeline hook the ranked-rift kits need
 // (combat/damage.ts dealDamage, beside the other early ward/immunity rules).
-// Before any mitigation it can: swallow a hit on a Tholaris copy (and lash
-// the attacker), bounce a direct spell off his Void Mirror, move a duel hit
+// Before any mitigation it can: halve a player's hit on their OWN Tholaris
+// reflection (while someone else can trade with them), move a duel hit
 // onto duel stamina, keep duelists off the boss, and scale hits by Rift Fury
 // and Durgan's Scorn (boss melee), Humbled (a thrown duel's duelists under Durgan), or
 // Champion's Fury (the duel winner on the boss).
@@ -13,10 +13,10 @@ import { RIFT_KIT_AURA, RIFT_KIT_TUNING } from '../../content/rift/rift_boss_kit
 import type { SimContext } from '../../sim_context';
 import type { Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { copyBacklash, reflectActive, reflectSpell } from './arcane';
 import { bruteDazedMult, bruteHumbledMult, duelAbsorbHit } from './brute';
 import { emberHitScale } from './ember';
 import { necroHitRule } from './necro';
+import { reflectionHitScale } from './reflections';
 import { kitFuryMult } from './shared';
 import type { RiftBossKitState } from './types';
 
@@ -43,12 +43,12 @@ export function riftKitHitHook(
   source: Entity | null,
   target: Entity,
   amount: number,
-  school: string,
-  direct: boolean,
+  _school: string,
+  _direct: boolean,
   ability: string | null,
 ): number | null {
   if (
-    target.riftKitCopyOf === undefined &&
+    target.riftKitReflectionOf === undefined &&
     !target.riftKitBoss &&
     target.riftKitDuel === undefined &&
     !source?.riftKitBoss &&
@@ -66,15 +66,9 @@ export function riftKitHitHook(
   // harm a shade, the shades never touch the bones.
   if (necroHitRule(attacker, target, ability) === 'consume') return null;
 
-  // A Tholaris copy takes nothing; the attacker pays.
-  if (target.riftKitCopyOf !== undefined) {
-    const kit = kitFor(ctx, target.riftKitCopyOf);
-    const boss = ctx.entities.get(target.riftKitCopyOf);
-    if (kit && boss && attacker && attacker.kind === 'player') {
-      copyBacklash(ctx, boss, kit.state, attacker);
-    }
-    return null;
-  }
+  // A Tholaris reflection: half damage from its own player (trade targets).
+  if (target.riftKitReflectionOf !== undefined)
+    return reflectionHitScale(ctx, attacker, target, amount);
 
   // Duelists: hits between them land on stamina; nothing else they do lands
   // on the boss while the bout runs.
@@ -88,11 +82,6 @@ export function riftKitHitHook(
   if (target.riftKitBoss && attacker) {
     const kit = kitFor(ctx, target.id);
     if (kit) {
-      // Void Mirror: a direct spell comes straight back.
-      if (direct && school !== 'physical' && reflectActive(kit.state)) {
-        reflectSpell(ctx, target, kit.state, source ?? attacker, amount, school);
-        return null;
-      }
       // Mavrok: the attacker's heat grows the hit (and banks their average).
       if (kit.state.boss === 'ember' && attacker.kind === 'player') {
         return emberHitScale(kit.state, attacker, amount, ability);

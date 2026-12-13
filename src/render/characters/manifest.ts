@@ -2,6 +2,7 @@
 // NPC id, druid/polymorph form) onto a rigged glTF asset + clip names + kit.
 // Pure data + dispatch — no three.js imports, no loading.
 
+import { riftVoidReflectionLook } from '../../sim/content/rift/void_reflections';
 import { MECH_CHROMAS, type MechChroma } from '../../sim/content/skins';
 import { offhandMirrorsWeaponSkin } from '../../sim/content/weapon_skin_rules';
 import { WEAPON_SKINS } from '../../sim/content/weapon_skins';
@@ -8733,6 +8734,10 @@ export function mobVisualKey(templateId: string): string {
   if (look) return npcBodyKey(look);
   const override = MOB_KEYS[templateId];
   if (override) return override;
+  // Tholaris's void reflections stand on the class body (and fit) of the player
+  // they copy, like the Nythraxis court's visions (one template per pair).
+  const reflection = riftVoidReflectionLook(templateId);
+  if (reflection) return playerVisualKey(reflection.cls, { gender: reflection.body });
   const family = MOBS[templateId]?.family;
   return (family && FAMILY_KEYS[family]) || 'mob_bandit';
 }

@@ -14690,11 +14690,9 @@ export const sv_SE: EnTranslations = {
       },
       "kit": {
         "name": {
-          "mirror": "Mirror of the Void",
-          "mirrorBacklash": "Mirror Backlash",
-          "mirrorShatter": "Shattered Reflection",
-          "reflect": "Void Mirror",
-          "reflected": "Reflected Spell",
+          "selfMirror": "Mirror of the Self",
+          "reflectionCollapse": "Collapsing Reflection",
+          "reflectionBlow": "Mirrored Blow",
           "voidShards": "Void Shards",
           "tether": "Lightning Tether",
           "tetherOverload": "Tether Overload",
@@ -14740,8 +14738,7 @@ export const sv_SE: EnTranslations = {
           "tideUndertow": "The deep pulls you home!",
           "tideCorruption": "The abyss festers in you.",
           "stormTether": "Bound by the storm!",
-          "arcaneMirror": "Which of us is real?",
-          "arcaneReflect": "Your magic is mine.",
+          "arcaneReflections": "Face the void within you.",
           "bruteDuel": "You two! Fight for my amusement!",
           "bruteChampion": "Ha! A worthy champion. Come, then!",
           "frostHeart": "Carry my heart, if you can bear the cold.",
@@ -14758,7 +14755,8 @@ export const sv_SE: EnTranslations = {
         },
         "log": {
           "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
-          "reflectWarning": "Tholaris raises a Void Mirror. Stop casting!",
+          "reflectionGroup": "Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!",
+          "reflectionSolo": "Your reflection steps out of the void beside you. Strike it down before it collapses into you!",
           "duelDraw": "The challenge ends in a draw.",
           "duelWon": "You win the challenge! Champion's Fury burns in you.",
           "softEnrage": "The rift feeds its master. Rift Fury grows!",
@@ -14768,7 +14766,8 @@ export const sv_SE: EnTranslations = {
           "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
           "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
           "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
-        }
+        },
+        "reflectionOf": "Reflection of {name}"
       }
     },
     "delve": {
@@ -26363,6 +26362,60 @@ export const sv_SE: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Avgrundsgapet"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Void Reflection"
       },
       "glimmerwisp": {
         "name": "Glimmerirrbloss"

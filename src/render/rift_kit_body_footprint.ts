@@ -1,5 +1,5 @@
 // Where a body is DRAWN on the floor, for kit effects that must sit under it
-// (Tholaris's rune circle and pool, the copies' foot sigils). Pure part and
+// (Durgan's crown band, and any ring that must sit under a body). Pure part and
 // the why: rift_kit_body_footprint_core.ts.
 //
 // The entity views are the renderer's own groups (direct scene children

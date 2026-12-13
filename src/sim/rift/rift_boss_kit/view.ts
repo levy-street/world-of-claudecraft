@@ -22,7 +22,6 @@ export function riftBossKitView(inst: RiftInstance, state: RiftBossKitState): Ri
           ...e,
           remaining: round2(Math.max(0, e.remaining)),
           total: round2(e.total),
-          ...('copyIds' in e ? { copyIds: [...e.copyIds] } : {}),
           ...('hops' in e ? { hops: [...e.hops] } : {}),
           ...('aStamina' in e
             ? { aStamina: Math.round(e.aStamina), bStamina: Math.round(e.bStamina) }

@@ -4,6 +4,7 @@
 
 import type { RiftKitBoss } from '../../content/rift/rift_boss_kit_tuning';
 import type { RiftTier } from '../../types';
+import type { ReflectionAttack } from './reflection_rules';
 
 export type { RiftKitBoss } from '../../content/rift/rift_boss_kit_tuning';
 
@@ -14,25 +15,19 @@ interface EffectBase {
   total: number;
 }
 
-/** Tholaris: the boss and three copies standing round the room. `realId` is
- *  the boss; the renderer gives it the subtle tell. */
-export interface RiftKitMirrorView extends EffectBase {
-  kind: 'mirror';
-  phase: 'gather' | 'active' | 'shatter' | 'broken';
-  realId: number;
-  copyIds: number[];
-}
-/** Tholaris: the reflect shield (windup = cast bar, active = reflecting). */
-export interface RiftKitReflectView extends EffectBase {
-  kind: 'reflect';
-  phase: 'windup' | 'active';
-  bossId: number;
-}
-/** A spell bouncing off the reflect shield back into its caster (short flash). */
-export interface RiftKitReflectHitView extends EffectBase {
-  kind: 'reflectHit';
-  bossId: number;
-  casterId: number;
+/** Tholaris: Mirror of the Self, one effect per reflection. 'summon' = the
+ *  void rift opening at (x, z) beside `ownerId` during his cast (`entityId`
+ *  null), 'hunt' = the reflection (mob `entityId`) is out, hunting its
+ *  player, `remaining` counting down to its collapse; then 'shatter' (killed
+ *  in time), 'collapse' (the time ran out: it burst into its player) or
+ *  'fade' (its player died or left; harmless). */
+export interface RiftKitReflectionView extends EffectBase {
+  kind: 'reflection';
+  phase: 'summon' | 'hunt' | 'shatter' | 'collapse' | 'fade';
+  ownerId: number;
+  entityId: number | null;
+  x: number;
+  z: number;
 }
 /** Tholaris: one falling void shard (falling = telegraph, impact = the hit). */
 export interface RiftKitShardView extends EffectBase {
@@ -357,9 +352,7 @@ export interface RiftKitDischargeView extends EffectBase {
 }
 
 export type RiftKitEffectView =
-  | RiftKitMirrorView
-  | RiftKitReflectView
-  | RiftKitReflectHitView
+  | RiftKitReflectionView
   | RiftKitShardView
   | RiftKitChainCastView
   | RiftKitChainBoltView
@@ -390,6 +383,18 @@ export type RiftKitEffectView =
   | RiftKitBoneActView
   | RiftKitHeatView
   | RiftKitDischargeView;
+
+/** One Tholaris reflection's fight (server-local): the attacks it copied
+ *  from its player, the next one in its rotation, its attack clock, the cast
+ *  it is in, and the copied bolts still in flight. */
+export interface RiftKitReflectionBook {
+  attacks: ReflectionAttack[];
+  melee: boolean;
+  next: number;
+  attackIn: number;
+  casting: { attack: number; left: number } | null;
+  bolts: { attack: number; landIn: number }[];
+}
 
 /** Per-player heat bookkeeping (Mavrok), server-local. */
 export interface RiftKitHeatBook {
@@ -435,9 +440,8 @@ export interface RiftBossKitState {
   /** Durgan: each duelist's busy seconds in the current bout, and the credit
    *  left from their last landed hit (brute.ts trackActivity). */
   duelActivity: Map<number, { activeSec: number; hitSec: number }>;
-  /** Mirror bookkeeping: copy entities, boss hp at the start, backlash ICDs. */
-  mirrorHpAtStart: number;
-  mirrorCooldowns: Map<number, number>;
+  /** Tholaris: each live reflection's fight book, by its effect id. */
+  reflections: Map<number, RiftKitReflectionBook>;
   /** Duel bookkeeping. */
   duelForcedTargetId: number | null;
   duelBossHeld: boolean;

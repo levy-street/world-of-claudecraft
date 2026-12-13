@@ -14690,11 +14690,9 @@ export const ko_KR: EnTranslations = {
       },
       "kit": {
         "name": {
-          "mirror": "공허의 거울",
-          "mirrorBacklash": "거울 역류",
-          "mirrorShatter": "산산이 부서진 반영",
-          "reflect": "공허 거울",
-          "reflected": "반사된 주문",
+          "selfMirror": "자아의 거울",
+          "reflectionCollapse": "붕괴하는 분신",
+          "reflectionBlow": "거울 일격",
           "voidShards": "공허 파편",
           "tether": "번개 결속",
           "tetherOverload": "결속 과부하",
@@ -14740,8 +14738,7 @@ export const ko_KR: EnTranslations = {
           "tideUndertow": "심연이 너를 고향으로 끌어당긴다!",
           "tideCorruption": "심연이 네 안에서 곪아간다.",
           "stormTether": "폭풍에 묶여라!",
-          "arcaneMirror": "우리 중 누가 진짜지?",
-          "arcaneReflect": "네 마법은 내 것이다.",
+          "arcaneReflections": "네 안의 공허를 마주하라.",
           "bruteDuel": "너희 둘! 나를 즐겁게 하도록 싸워라!",
           "bruteChampion": "하! 쓸 만한 투사로군. 그럼 와라!",
           "frostHeart": "내 심장을 옮겨 봐라, 그 냉기를 견딜 수 있다면.",
@@ -14758,7 +14755,8 @@ export const ko_KR: EnTranslations = {
         },
         "log": {
           "corruptionMarked": "심연의 부패가 몸에 스며듭니다. 파열하기 전에 정화하세요!",
-          "reflectWarning": "톨라리스가 공허 거울을 들어 올립니다. 시전을 멈추세요!",
+          "reflectionGroup": "당신의 분신이 곁의 공허에서 걸어 나옵니다. 당신에게서는 절반의 피해만 받습니다: 아군과 대상을 바꾸세요!",
+          "reflectionSolo": "당신의 분신이 곁의 공허에서 걸어 나옵니다. 당신에게 무너져 들어오기 전에 쓰러뜨리세요!",
           "duelDraw": "도전이 무승부로 끝났습니다.",
           "duelWon": "도전에서 승리했습니다! 투사의 격노가 몸속에서 타오릅니다.",
           "softEnrage": "균열이 주인에게 힘을 불어넣습니다. 균열의 격노가 커집니다!",
@@ -14768,7 +14766,8 @@ export const ko_KR: EnTranslations = {
           "corruptionRupture": "심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.",
           "duelSolo": "균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.",
           "duelThrown": "조작된 결투다! 둘 다 굴욕을 받고, 두르간의 경멸이 커집니다."
-        }
+        },
+        "reflectionOf": "{name}의 분신"
       }
     },
     "delve": {
@@ -26363,6 +26362,60 @@ export const ko_KR: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "심연의 아가리"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_priest": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_mage": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_druid": {
+        "name": "공허의 분신"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "공허의 분신"
       },
       "glimmerwisp": {
         "name": "미광 위습"

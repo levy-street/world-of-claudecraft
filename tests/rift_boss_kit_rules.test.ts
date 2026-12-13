@@ -23,11 +23,8 @@ import {
   heatRate,
   heatShareEstimate,
   inFrostStrike,
-  mirrorAnchors,
-  mirrorFound,
   pickPair,
   purifyComplete,
-  reflectedAmount,
   riftKitCadence,
   riftKitSlots,
   segmentDistance,
@@ -200,26 +197,7 @@ describe('Krellun: purify timing and undertow', () => {
   });
 });
 
-describe('Tholaris: copies, reflect and shards', () => {
-  it('anchors are evenly spaced on the ring', () => {
-    const a = mirrorAnchors({ x: 0, z: 0 }, 7, 4, 0);
-    expect(a).toHaveLength(4);
-    for (const p of a) expect(Math.hypot(p.x, p.z)).toBeCloseTo(7, 5);
-    expect(a[0].z).toBeCloseTo(7, 5);
-    expect(a[2].z).toBeCloseTo(-7, 5);
-  });
-
-  it('the copies break once the real one lost the break fraction', () => {
-    expect(mirrorFound(10000, 9600, 10000, 0.05)).toBe(false);
-    expect(mirrorFound(10000, 9500, 10000, 0.05)).toBe(true);
-  });
-
-  it('reflect is capped against the caster pool and never zero', () => {
-    expect(reflectedAmount(500, 1, 4000, 0.6)).toBe(500);
-    expect(reflectedAmount(5000, 1, 4000, 0.6)).toBe(2400);
-    expect(reflectedAmount(0.2, 1, 4000, 0.6)).toBe(1);
-  });
-
+describe('Tholaris: shards', () => {
   it('shard count grows with the group and caps', () => {
     expect(voidShardCount(1, 3, 5)).toBe(3);
     expect(voidShardCount(3, 3, 5)).toBe(4);

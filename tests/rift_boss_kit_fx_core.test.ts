@@ -3,24 +3,17 @@ import type { GfxTier } from '../src/render/gfx';
 import {
   createRiftKitShardRowPool,
   isRiftVoidShard,
-  RIFT_KIT_MIRROR_RUNE_MIN,
-  RIFT_KIT_MIRROR_VEIL_CYCLE,
   RIFT_KIT_PALETTES,
   RIFT_VOID_SHARD_CAST_ID,
   riftKitBarFillCenterX,
   riftKitBoltPointsInto,
   riftKitChainHopAlpha,
   riftKitCinderWarningsInto,
-  riftKitDomePlanInto,
   riftKitDuelRingPlanInto,
   riftKitEffectLayers,
   riftKitFuryStrength,
   riftKitLayerRequired,
   riftKitLayerVisible,
-  riftKitMirrorCopyStatic,
-  riftKitMirrorCopyVeil,
-  riftKitMirrorTellInto,
-  riftKitMirrorTellTargets,
   riftKitParticleScale,
   riftKitProgress,
   riftKitShardWarningsInto,
@@ -36,19 +29,17 @@ const base = { id: 1, remaining: 1, total: 2 };
 
 /** One effect per kind and phase (every case the painters draw). */
 const ALL_EFFECTS: RiftKitEffectView[] = [
-  ...(['gather', 'active', 'shatter', 'broken'] as const).map(
+  ...(['summon', 'hunt', 'shatter', 'collapse', 'fade'] as const).map(
     (phase): RiftKitEffectView => ({
       ...base,
-      kind: 'mirror',
+      kind: 'reflection',
       phase,
-      realId: 10,
-      copyIds: [11, 12, 13],
+      ownerId: 2,
+      entityId: phase === 'summon' ? null : 11,
+      x: 1,
+      z: 2,
     }),
   ),
-  ...(['windup', 'active'] as const).map(
-    (phase): RiftKitEffectView => ({ ...base, kind: 'reflect', phase, bossId: 10 }),
-  ),
-  { ...base, kind: 'reflectHit', bossId: 10, casterId: 2 },
   ...(['falling', 'impact'] as const).map(
     (phase): RiftKitEffectView => ({ ...base, kind: 'shard', phase, x: 1, z: 2, radius: 3.5 }),
   ),
@@ -290,7 +281,11 @@ describe('rift boss kit fx: layers and presets', () => {
 
   it('the actionable reads are required layers (never shed by a preset)', () => {
     for (const layer of [
-      'reflect-dome',
+      'reflection-rift',
+      'reflection-tether',
+      'reflection-clock',
+      'reflection-shatter',
+      'reflection-collapse',
       'tether-beam',
       'chain-target-mark',
       'undertow-danger',
@@ -360,90 +355,14 @@ describe('rift boss kit fx: palettes', () => {
 });
 
 describe('rift boss kit fx: Tholaris', () => {
-  it('the mirror tell is a readable rune circle, and only on the real boss', () => {
-    const tell = {
-      rune: 0,
-      runeScale: 0,
-      runeSpin: 0,
-      glint: 0,
-      glintSize: 0,
-      stream: 0,
-      shaft: 0,
-    };
-    expect(riftKitMirrorTellInto(tell, 0).rune).toBe(0);
-    // Once drawn in (0.6 s), the rune never drops below its readable floor.
-    for (let t = 0.6; t < 12; t += 0.01) {
-      riftKitMirrorTellInto(tell, t);
-      expect(tell.rune).toBeGreaterThanOrEqual(RIFT_KIT_MIRROR_RUNE_MIN - 1e-9);
-      expect(tell.rune).toBeLessThanOrEqual(1);
-    }
-    // The shaft tying the circle to his floating robe is always lit once in,
-    // and reaches into the robe (his model hovers well above the floor).
-    for (let t = 0.6; t < 12; t += 0.05) {
-      expect(riftKitMirrorTellInto(tell, t).shaft).toBeGreaterThan(0.3);
-    }
-    expect(riftKitMirrorTellInto(tell, 0).shaft).toBe(0);
-    // It turns (a living rune, not a static decal).
-    expect(riftKitMirrorTellInto(tell, 4).runeSpin).not.toBe(
-      riftKitMirrorTellInto(tell, 2).runeSpin,
+  it('a hunting reflection shows whose it is and when it collapses, on every preset', () => {
+    const hunt = ALL_EFFECTS.find((e) => e.kind === 'reflection' && e.phase === 'hunt')!;
+    expect(riftKitEffectLayers(hunt)).toEqual(
+      expect.arrayContaining(['reflection-tether', 'reflection-clock']),
     );
-    const active: RiftKitEffectView = {
-      ...base,
-      kind: 'mirror',
-      phase: 'active',
-      realId: 10,
-      copyIds: [11, 12, 13],
-    };
-    const target = riftKitMirrorTellTargets(
-      active as Extract<RiftKitEffectView, { kind: 'mirror' }>,
-    );
-    expect(target).toBe(10);
-    for (const copy of [11, 12, 13]) expect(target).not.toBe(copy);
-    const gather = { ...active, phase: 'gather' } as Extract<RiftKitEffectView, { kind: 'mirror' }>;
-    expect(riftKitMirrorTellTargets(gather)).toBeNull();
-  });
-
-  it('the copies glitch see-through in staggered bursts, solid most of the time', () => {
-    // Nothing glitches while the split lands.
-    for (let i = 0; i < 3; i++) expect(riftKitMirrorCopyVeil(i, 0.3)).toBe(0);
-    const step = 0.01;
-    const span = RIFT_KIT_MIRROR_VEIL_CYCLE * 5;
-    for (let i = 0; i < 3; i++) {
-      let veiled = 0;
-      let edges = 0;
-      let last = 0;
-      for (let t = 3; t < 3 + span; t += step) {
-        const v = riftKitMirrorCopyVeil(i, t);
-        if (v !== last) edges++;
-        last = v;
-        veiled += v * step;
-        if (v) expect(riftKitMirrorCopyStatic(i, t)).toBeGreaterThan(0);
-        else expect(riftKitMirrorCopyStatic(i, t)).toBe(0);
-      }
-      // Each copy glitches every cycle (a stutter of several edges), and is
-      // solid for well over half of the time: it takes a look, not a glance.
-      expect(edges).toBeGreaterThanOrEqual(5 * 4);
-      expect(veiled / span).toBeGreaterThan(0.25);
-      expect(veiled / span).toBeLessThan(0.45);
-    }
-    // Staggered: the three copies never all glitch at the same moment.
-    for (let t = 1; t < 20; t += step) {
-      const sum = [0, 1, 2].reduce((n, i) => n + riftKitMirrorCopyVeil(i, t), 0);
-      expect(sum).toBeLessThan(3);
-    }
-  });
-
-  it('the reflect dome grows through the windup and holds bright when active', () => {
-    const plan = { scale: 0, edges: 0, fill: 0, ring: 0, spin: 0 };
-    riftKitDomePlanInto(plan, 'windup', 2, 2, 0);
-    const start = { ...plan };
-    riftKitDomePlanInto(plan, 'windup', 0, 2, 0);
-    expect(plan.scale).toBeGreaterThan(start.scale);
-    expect(plan.edges).toBeGreaterThan(start.edges);
-    expect(plan.scale).toBeCloseTo(1);
-    riftKitDomePlanInto(plan, 'active', 1.5, 3, 1);
-    expect(plan.edges).toBeGreaterThan(0.75);
-    expect(plan.fill).toBeGreaterThan(0.15);
+    const summon = ALL_EFFECTS.find((e) => e.kind === 'reflection' && e.phase === 'summon')!;
+    expect(riftKitEffectLayers(summon)).toContain('reflection-rift');
+    expect(riftKitLayerVisible('reflection-wisps', 'low')).toBe(false);
   });
 
   it('turns live void shards into reused meteor rows, impact rows land at once', () => {
@@ -474,7 +393,17 @@ describe('rift boss kit fx: Tholaris', () => {
           remaining: 0.5,
           total: 0.7,
         },
-        { id: 5, kind: 'reflect', phase: 'windup', bossId: 10, remaining: 1, total: 2 },
+        {
+          id: 5,
+          kind: 'reflection',
+          phase: 'hunt',
+          ownerId: 2,
+          entityId: 11,
+          x: 0,
+          z: 0,
+          remaining: 1,
+          total: 2,
+        },
       ],
     };
     const pool = createRiftKitShardRowPool();

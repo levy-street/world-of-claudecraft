@@ -786,7 +786,7 @@ describe('veil states never reach a lit transparent twin; only gated Gloam does'
         'stealth-other',
         'moonkin',
         'soul-rend',
-        'void-echo',
+        'void-reflection',
       ] as const
     ).map((palette) => ({
       name: `ghost:${palette}`,

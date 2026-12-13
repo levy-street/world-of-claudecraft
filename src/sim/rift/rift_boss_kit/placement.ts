@@ -256,64 +256,30 @@ export function chargeLane(
   return { x: from.x + dx * len, z: from.z + dz * len, pillarId };
 }
 
-/** How far open, flat floor runs from `from` along (dx, dz) before a wall, a
- *  prop or a step stops a body of radius `r` (sampled every half yard, up to
- *  `maxLen`). */
-export function openRun(
-  probe: FloorProbe,
-  from: Pt,
-  dx: number,
-  dz: number,
-  r: number,
-  refLift: number,
-  maxLen: number,
-): number {
-  let walked = 0;
-  while (walked + 0.5 <= maxLen) {
-    const x = from.x + dx * (walked + 0.5);
-    const z = from.z + dz * (walked + 0.5);
-    if (!probe.open(x, z, r) || Math.abs(probe.lift(x, z) - refLift) > 0.08) return walked;
-    walked += 0.5;
-  }
-  return walked;
-}
-
 /**
- * Tholaris's mirror stands: one point per CORNER of the room he stands in.
- * The room's centre is the midpoint of the open floor through `from` on both
- * axes; from there each of the four diagonals runs out until a wall, a prop or
- * a step stops it, and the point sits `inset` short of that. A diagonal with
- * less than `minReach` of floor (a pillar right beside the centre) falls back
- * to a point `minReach` out, so four points always come back, in a fixed
- * order (NE, SE, SW, NW).
+ * Where Tholaris's reflection of a player steps out: `dist` yards from the
+ * player on open floor of the player's own tier, at the player's SIDE first
+ * (square to the line to the boss: in view of a camera behind the player,
+ * never inside him), then angled away from him, then straight back. The
+ * player's own spot when nothing fits (a body in a tight corner).
  */
-export function roomCornerAnchors(
+export function reflectionSpot(
   probe: FloorProbe,
-  from: Pt,
-  refLift: number,
-  opts: { bodyRadius: number; inset: number; maxReach: number; minReach: number },
-): Pt[] {
-  const r = opts.bodyRadius;
-  const east = openRun(probe, from, 1, 0, r, refLift, opts.maxReach);
-  const west = openRun(probe, from, -1, 0, r, refLift, opts.maxReach);
-  const north = openRun(probe, from, 0, 1, r, refLift, opts.maxReach);
-  const south = openRun(probe, from, 0, -1, r, refLift, opts.maxReach);
-  const centre = { x: from.x + (east - west) / 2, z: from.z + (north - south) / 2 };
-  const out: Pt[] = [];
-  const diag = Math.SQRT1_2;
-  for (const [sx, sz] of [
-    [1, 1],
-    [1, -1],
-    [-1, -1],
-    [-1, 1],
-  ] as const) {
-    const dx = sx * diag;
-    const dz = sz * diag;
-    const run = openRun(probe, centre, dx, dz, r, refLift, opts.maxReach * 1.5);
-    const d = Math.max(opts.minReach, run - opts.inset);
-    out.push({ x: centre.x + dx * d, z: centre.z + dz * d });
+  player: Pt,
+  boss: Pt,
+  dist: number,
+  bodyRadius: number,
+): Pt {
+  const base = Math.atan2(player.x - boss.x, player.z - boss.z);
+  const lift = probe.lift(player.x, player.z);
+  for (const turn of [1, -1, 0.5, -0.5, 0, 1.5, -1.5]) {
+    const a = base + (turn * Math.PI) / 2;
+    const p = { x: player.x + Math.sin(a) * dist, z: player.z + Math.cos(a) * dist };
+    if (!probe.open(p.x, p.z, bodyRadius)) continue;
+    if (Math.abs(probe.lift(p.x, p.z) - lift) > 0.08) continue;
+    return p;
   }
-  return out;
+  return { x: player.x, z: player.z };
 }
 
 /**

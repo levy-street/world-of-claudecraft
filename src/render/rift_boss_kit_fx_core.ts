@@ -4,8 +4,8 @@
 // duel bars, the shard meteor rows, which layer draws on which preset) lives
 // here so a plain Vitest pins it (tests/rift_boss_kit_fx_core.test.ts).
 //
-// Fairness: an actionable read (a danger ring, the tether beam, a mark, the
-// reflect dome, the duel ring) is a REQUIRED layer and draws on every preset;
+// Fairness: an actionable read (a danger ring, the tether beam, a mark, a
+// reflection's countdown, the duel ring) is a REQUIRED layer and draws on every preset;
 // a preset may only thin the cosmetic garnish (sparks, spray, embers).
 
 import type {
@@ -71,14 +71,12 @@ export function riftKitPalette(boss: RiftKitBoss): RiftKitPalette {
  *  actionable read and draws on every preset; the rest is garnish. */
 export type RiftKitLayer =
   // Tholaris
-  | 'mirror-split'
-  | 'mirror-tell'
-  | 'mirror-static'
-  | 'mirror-nova'
-  | 'mirror-glass'
-  | 'reflect-dome'
-  | 'reflect-sparkle'
-  | 'reflect-bolt'
+  | 'reflection-rift'
+  | 'reflection-tether'
+  | 'reflection-clock'
+  | 'reflection-wisps'
+  | 'reflection-shatter'
+  | 'reflection-collapse'
   | 'shard-fall'
   | 'shard-impact'
   | 'shard-debris'
@@ -180,12 +178,11 @@ export type RiftKitLayer =
 /** The actionable layers: drawn on every preset (pinned per painter in
  *  tests/rift_boss_kit_fx.test.ts). */
 export const RIFT_KIT_REQUIRED_LAYERS: readonly RiftKitLayer[] = [
-  'mirror-split',
-  'mirror-tell',
-  'mirror-nova',
-  'mirror-glass',
-  'reflect-dome',
-  'reflect-bolt',
+  'reflection-rift',
+  'reflection-tether',
+  'reflection-clock',
+  'reflection-shatter',
+  'reflection-collapse',
   'shard-fall',
   'shard-impact',
   'chain-charge',
@@ -270,15 +267,11 @@ export function riftKitParticleScale(tier: GfxTier): number {
  *  painters build exactly these; the test walks every kind and phase. */
 export function riftKitEffectLayers(effect: RiftKitEffectView): readonly RiftKitLayer[] {
   switch (effect.kind) {
-    case 'mirror':
-      if (effect.phase === 'gather') return MIRROR_GATHER;
-      if (effect.phase === 'active') return MIRROR_ACTIVE;
-      if (effect.phase === 'shatter') return MIRROR_SHATTER;
-      return MIRROR_BROKEN;
-    case 'reflect':
-      return REFLECT;
-    case 'reflectHit':
-      return REFLECT_HIT;
+    case 'reflection':
+      if (effect.phase === 'summon') return REFLECTION_SUMMON;
+      if (effect.phase === 'hunt') return REFLECTION_HUNT;
+      if (effect.phase === 'shatter') return REFLECTION_SHATTER;
+      return effect.phase === 'collapse' ? REFLECTION_COLLAPSE : REFLECTION_FADE;
     case 'shard':
       return effect.phase === 'impact' ? SHARD_IMPACT : SHARD_FALLING;
     case 'chainCast':
@@ -367,12 +360,15 @@ const BONE_ACT: readonly RiftKitLayer[] = ['bone-act'];
 const HEAT: readonly RiftKitLayer[] = ['heat-aura', 'heat-burn', 'heat-embers'];
 const DISCHARGE: readonly RiftKitLayer[] = ['discharge-lance', 'discharge-blast'];
 
-const MIRROR_GATHER: readonly RiftKitLayer[] = ['mirror-split'];
-const MIRROR_ACTIVE: readonly RiftKitLayer[] = ['mirror-tell', 'mirror-static'];
-const MIRROR_SHATTER: readonly RiftKitLayer[] = ['mirror-nova'];
-const MIRROR_BROKEN: readonly RiftKitLayer[] = ['mirror-glass'];
-const REFLECT: readonly RiftKitLayer[] = ['reflect-dome', 'reflect-sparkle'];
-const REFLECT_HIT: readonly RiftKitLayer[] = ['reflect-bolt'];
+const REFLECTION_SUMMON: readonly RiftKitLayer[] = ['reflection-rift', 'reflection-wisps'];
+const REFLECTION_HUNT: readonly RiftKitLayer[] = [
+  'reflection-tether',
+  'reflection-clock',
+  'reflection-wisps',
+];
+const REFLECTION_SHATTER: readonly RiftKitLayer[] = ['reflection-shatter'];
+const REFLECTION_COLLAPSE: readonly RiftKitLayer[] = ['reflection-collapse'];
+const REFLECTION_FADE: readonly RiftKitLayer[] = ['reflection-shatter', 'reflection-wisps'];
 // The falling read itself is the reused raid meteor (MageGroundFx's void
 // flavour, fed by riftKitShardWarningsInto); the kit adds the impact.
 const SHARD_FALLING: readonly RiftKitLayer[] = ['shard-fall', 'shard-impact'];
@@ -439,137 +435,6 @@ export function riftKitProgress(remaining: number, total: number): number {
 export function riftKitSmooth(t: number): number {
   const c = clamp01(t);
   return c * c * (3 - 2 * c);
-}
-
-// ---------------------------------------------------------------- Tholaris
-
-/** The real Tholaris's tell while the copies stand (playtest: the old faint
- *  glint could not be found). Two reads that need a look, not a hunt:
- *  - a crisp rotating violet rune circle under the REAL boss only, never
- *    fading below RIFT_KIT_MIRROR_RUNE_MIN once it is in;
- *  - the copies glitch (riftKitMirrorCopyVeil): every few seconds each one
- *    flickers translucent in void static, staggered, and is solid the rest of
- *    the time, so a glance at one body can still be wrong. */
-export const RIFT_KIT_MIRROR_RUNE_MIN = 0.62;
-
-export interface RiftKitMirrorTell {
-  /** Rune circle opacity (the readable floor once faded in). */
-  rune: number;
-  /** Rune circle radius in boss heights (a breath round its base size). */
-  runeScale: number;
-  /** Rune spin (radians, the outer ring; the inner counter-turns). */
-  runeSpin: number;
-  /** The brow glint and the rising mote stream (accents on the real one). */
-  glint: number;
-  glintSize: number;
-  stream: number;
-  /** The void shaft rising off the rune into his robe (opacity). Playtest:
-   *  his model floats high at rift scale (hover, robe hem well above the
-   *  floor), so a floor circle alone read as empty floor in front of him;
-   *  the shaft ties the circle to the body above it (its reach and the hem
-   *  halo: riftKitMirrorTellPlaceInto in rift_kit_mirror_rune_core.ts). */
-  shaft: number;
-}
-
-/** The tell at `elapsed` seconds into the active phase: the rune draws in
- *  over the first 0.6 s, then holds bright with a slow breath and a brighter
- *  pulse every ~2.6 s. */
-export function riftKitMirrorTellInto(out: RiftKitMirrorTell, elapsed: number): RiftKitMirrorTell {
-  const fadeIn = clamp01(elapsed / 0.6);
-  const breath = 0.5 + 0.5 * Math.sin(elapsed * 2.1);
-  const cycle = (elapsed % 2.6) / 2.6;
-  const twinkle = cycle < 0.1 ? Math.sin((cycle / 0.1) * Math.PI) : 0;
-  out.rune = fadeIn * Math.min(1, RIFT_KIT_MIRROR_RUNE_MIN + 0.18 * breath + 0.2 * twinkle);
-  out.runeScale = 1 + 0.04 * breath + 0.06 * twinkle;
-  out.runeSpin = elapsed * 0.55;
-  out.glint = fadeIn * (0.45 + 0.35 * breath + 0.2 * twinkle);
-  out.glintSize = 0.2 + 0.12 * twinkle;
-  out.stream = fadeIn * (0.35 + 0.2 * breath);
-  out.shaft = fadeIn * (0.32 + 0.12 * breath + 0.2 * twinkle);
-  return out;
-}
-
-/** Seconds in one copy glitch cycle, and the stagger between copies. */
-export const RIFT_KIT_MIRROR_VEIL_CYCLE = 2.4;
-const VEIL_STAGGER = 0.83;
-/** No copy glitches before this far into the active phase (the split lands). */
-const VEIL_LEAD = 0.6;
-
-/** Whether copy `index` (0-based in copyIds) wears the translucent void veil
- *  `elapsed` seconds into the active phase: a stutter (on, off, on, off) then
- *  a held glitch, about 0.9 s of each 2.4 s cycle, staggered per copy, so at
- *  any moment at most two of three copies are veiled and every copy is solid
- *  most of the time. 0 = solid, 1 = veiled; `static` (0..1) is the crackle
- *  strength while veiled (the stutter frames crackle hardest). */
-export function riftKitMirrorCopyVeil(index: number, elapsed: number): number {
-  const t = elapsed - VEIL_LEAD - index * VEIL_STAGGER;
-  if (t < 0) return 0;
-  const c = t % RIFT_KIT_MIRROR_VEIL_CYCLE;
-  if (c < 0.08) return 1;
-  if (c < 0.16) return 0;
-  if (c < 0.22) return 1;
-  if (c < 0.3) return 0;
-  if (c < 0.9) return 1;
-  return 0;
-}
-
-/** The void static crackle on a veiled copy (0..1): sharp in the stutter,
- *  easing off through the held glitch. */
-export function riftKitMirrorCopyStatic(index: number, elapsed: number): number {
-  if (riftKitMirrorCopyVeil(index, elapsed) === 0) return 0;
-  const t = elapsed - VEIL_LEAD - index * VEIL_STAGGER;
-  const c = t % RIFT_KIT_MIRROR_VEIL_CYCLE;
-  return c < 0.3 ? 1 : 1 - 0.6 * clamp01((c - 0.3) / 0.6);
-}
-
-/** Which bodies get the tell: ONLY the real boss, never a copy. */
-export function riftKitMirrorTellTargets(
-  effect: Extract<RiftKitEffectView, { kind: 'mirror' }>,
-): number | null {
-  return effect.phase === 'active' ? effect.realId : null;
-}
-
-export interface RiftKitDomePlan {
-  /** Dome radius multiplier (1 = full shield). */
-  scale: number;
-  /** Hex frame line opacity. */
-  edges: number;
-  /** Inner glass fill opacity. */
-  fill: number;
-  /** Ground ring opacity. */
-  ring: number;
-  /** Spin rate (rad/s) of the hex frame. */
-  spin: number;
-}
-
-/** The reflect shield: windup grows the dome from a third to full while the
- *  frame brightens; active holds it bright with a fast shimmer pulse. */
-export function riftKitDomePlanInto(
-  out: RiftKitDomePlan,
-  phase: 'windup' | 'active',
-  remaining: number,
-  total: number,
-  time: number,
-): RiftKitDomePlan {
-  const p = riftKitProgress(remaining, total);
-  if (phase === 'windup') {
-    const s = riftKitSmooth(p);
-    out.scale = 0.35 + 0.65 * s;
-    out.edges = 0.25 + 0.55 * s;
-    out.fill = 0.05 + 0.12 * s;
-    out.ring = 0.35 + 0.5 * s;
-    out.spin = 0.4 + 1.6 * s;
-    return out;
-  }
-  const shimmer = 0.85 + 0.15 * Math.sin(time * 9);
-  // A brief swell at the start of the active phase sells the "it's up" beat.
-  const pop = p < 0.12 ? 1 + 0.12 * Math.sin((p / 0.12) * Math.PI) : 1;
-  out.scale = pop;
-  out.edges = 0.95 * shimmer;
-  out.fill = 0.24 * shimmer;
-  out.ring = 0.9 * shimmer;
-  out.spin = 0.55;
-  return out;
 }
 
 // ---------------------------------------------------------------- Ixavor

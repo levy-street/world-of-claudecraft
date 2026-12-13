@@ -5,7 +5,8 @@ and /dev rifts). The same eight templates also run the Buried Hoard vaults
 (`inst.vault`), where `hoard_boss.ts` owns them; this kit NEVER runs in a vault
 (`riftKitFor` returns null there), and a vault boss keeps its old name.
 
-Bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`), Ixavor
+Bosses: Tholaris (`rift_boss_arcane`, `arcane.ts`: void shards + Mirror of the
+Self, a void reflection of every player in `reflections.ts`), Ixavor
 (`rift_boss_storm`, `storm.ts`: chain + Skyfall sky strikes), Krellun
 (`rift_boss_tide`, `tide.ts`: undertow + a per-player Abyssal Corruption bar the
 player purifies at will, leaving a pool, + Abyssal Tentacles), Durgan
@@ -22,11 +23,15 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   gate + spacing, the S soft enrage, teardown (`clearRiftBossKit`), and the
   per-player `riftBossKit` wire event.
 - `rules.ts`: PURE rules (chain hops, tether break, duel stamina/winner, ring
-  clamp, purify/rupture timing, mirror anchors and "found" test, shard count,
+  clamp, purify/rupture timing, shard count,
   undertow step, soft enrage stacks, rank slots). Pinned by
   `tests/rift_boss_kit_rules.test.ts`.
-- `hit_hook.ts`: the ONE `combat/damage.ts` hook (copies, Void Mirror reflect,
-  duel stamina, Rift Fury, Champion's Fury). Returns null when a hit is consumed.
+- `reflection_rules.ts`: PURE rules for Tholaris's reflections (which of the
+  player's own attacks a reflection copies, melee or ranged, the own-damage
+  multiplier, the step toward its player). `reflections.ts` drives the bodies.
+  Pinned by `tests/rift_boss_kit_reflections.test.ts`.
+- `hit_hook.ts`: the ONE `combat/damage.ts` hook (a reflection's own-player
+  damage cut, duel stamina, Rift Fury, Champion's Fury). Returns null when a hit is consumed.
 - `view.ts` + `types.ts`: the wire-safe view both worlds hand render/ui
   (`IWorld.riftBossKit`, online mirror `src/net/rift_boss_kit_mirror.ts`).
 - `shared.ts`: room roster, the kit hit (rank `mechanicDamageMult` x fury,
@@ -34,7 +39,7 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   `kitFloorProbe` (the room's collision + floor lift for placement).
 - `placement.ts`: PURE placement rules (spaced telegraph spots, strands on flat
   floor only, fissure lines trimmed to the floor, the charge lane and the pillar it
-  hits, the room's four corners for Tholaris's mirrors). Pinned by `tests/rift_boss_kit_feedback.test.ts`.
+  hits, the spot beside a player where Tholaris's reflection steps out). Pinned by `tests/rift_boss_kit_feedback.test.ts`.
 
 ## Rules
 - Tunables live in `content/rift/rift_boss_kit_tuning.ts` ONLY. Damage bands are
@@ -47,7 +52,7 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   tier, reachable in a straight line, never across stairs, walls or props.
 - All randomness through `ctx.rng`, drawn only when a mechanic starts or lands,
   in roster (sorted id) order. Entity flags (`riftKitBoss`, `riftKitHold`,
-  `riftKitCopyOf`, `riftKitDuel`) are server-local: never on a snapshot or save.
+  `riftKitReflectionOf`, `riftKitDuel`) are server-local: never on a snapshot or save.
 - Durgan's duel rides `social/duel.ts` (hostility, countdown, lethal clamp,
   aura cleanup); hits between duelists land on duel stamina in `hit_hook.ts`.
 - The EXTRA ACTION buttons (`src/sim/extra_action.ts` + `extra_action_run.ts`)
@@ -64,11 +69,11 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   still hold more (a raid-size party gets in), so any count that scales with the
   room reads `rules.ts kitGroupSize(players.length)` (never `players.length`
   directly), which stops at `RIFT_KIT_MAX_PLAYERS` (5, in the tuning file). That
-  covers the void shards, Skyfall circles, tentacle cap and the Grave Divide
+  covers Tholaris's reflections (five at most, rng-picked), the void shards, Skyfall circles, tentacle cap and the Grave Divide
   split (its swap never walks more than `divideMaxBones()` bones, so the shades
   stop growing too); Krellun keeps at most five corruption pools standing (the
   oldest dries first). Fixed-size picks stay fixed (one duel pair, one tether
-  pair, one curse, one charge, three mirror copies, chain at most five hits).
+  pair, one curse, one charge, chain at most five hits).
   Boss health and kit damage never read the group size (flat per rank,
   `rift/ranks.ts`). Pinned for 5 and 10 players by
   `tests/rift_boss_kit_feedback6.test.ts`.

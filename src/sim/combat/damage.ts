@@ -261,8 +261,8 @@ export function dealDamage(
   if (target.damageImmune) return 0;
   // A Tideglass Reflection never takes damage from the player it mirrors.
   if (reflectionIgnoresHit(source, target)) return 0;
-  // Ranked-rift boss kits (rift/rift_boss_kit/hit_hook.ts): a Tholaris copy, the
-  // Void Mirror, Durgan's duel stamina, and the Rift/Champion's Fury scales.
+  // Ranked-rift boss kits (rift/rift_boss_kit/hit_hook.ts): a Tholaris
+  // reflection, Durgan's duel stamina, and the Rift/Champion's Fury scales.
   const kitAmount = riftKitHitHook(ctx, source, target, amount, school, direct, ability);
   if (kitAmount === null) return 0;
   amount = kitAmount;

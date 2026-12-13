@@ -16,7 +16,7 @@ export type SpiritVeilPalette =
   | 'stealth-other'
   | 'moonkin'
   | 'soul-rend'
-  | 'void-echo';
+  | 'void-reflection';
 
 export interface SpiritVeilPaletteValues {
   tint: number;
@@ -126,19 +126,20 @@ export const SPIRIT_VEIL_PALETTES: Readonly<
     keepColor: 0,
     band: 1,
   },
-  // Tholaris's mirror copies glitching see-through in void static (the
-  // ranked-rift tell, rift_kit_body_veil.ts): the boss's own colours under a
-  // violet rim, a strong ripple for the static, no shadow while it holds.
-  'void-echo': {
-    tint: 0x8a5cff,
-    deep: 0x1c0638,
-    rim: 0xc89bff,
-    rimStrength: 2.4,
-    opacity: 0.3,
-    rise: 0.9,
-    shimmer: 0.035,
-    keepColor: 0.7,
-    band: 0.7,
+  // Tholaris's void reflections (Mirror of the Self, ghost_style_core.ts):
+  // a near-solid violet-black silhouette of the player's own class body, the
+  // faintest trace of its colours, and a bright violet rim that reads at
+  // range. Grounded by its shadow: it is a body you fight, not a spirit.
+  'void-reflection': {
+    tint: 0x34176e,
+    deep: 0x05010e,
+    rim: 0xb98cff,
+    rimStrength: 1.9,
+    opacity: 0.9,
+    rise: 1.1,
+    shimmer: 0.012,
+    keepColor: 0.12,
+    band: 0.35,
   },
 };
 
@@ -158,5 +159,5 @@ export const SPIRIT_VEIL_POLICY: Readonly<Record<SpiritVeilPalette, Readonly<Spi
   'stealth-other': { castsShadow: false, weaponVfx: false },
   moonkin: { castsShadow: true, weaponVfx: true },
   'soul-rend': { castsShadow: false, weaponVfx: true },
-  'void-echo': { castsShadow: false, weaponVfx: false },
+  'void-reflection': { castsShadow: true, weaponVfx: false },
 };

@@ -189,36 +189,7 @@ describe('Krellun', () => {
   });
 });
 
-describe('Tholaris', () => {
-  it('rank C: splits into three copies; hitting a copy hurts the attacker, not the copy', () => {
-    const { sim, inst, boss } = bossFloor('rift_boss_arcane', 'C');
-    let copies: Entity[] = [];
-    for (let i = 0; i < 30 * 20 && copies.length === 0; i++) {
-      sim.tick();
-      sim.drainEvents();
-      copies = [...sim.entities.values()].filter((e) => e.riftKitCopyOf === boss.id && !e.dead);
-    }
-    expect(copies).toHaveLength(RIFT_KIT_TUNING.mirror.copies);
-    sim.tick();
-    for (const c of copies) {
-      expect(c.templateId).toBe(boss.templateId);
-      expect(c.name).toBe(boss.name);
-      // No unit-frame tell: the copies wear his health and cast bar.
-      expect(c.hp).toBe(boss.hp);
-      expect(c.castingAbility).toBe(boss.castingAbility);
-      expect(c.castingAbility).not.toBeNull();
-      expect(c.castRemaining).toBeCloseTo(boss.castRemaining, 5);
-    }
-    const copy = copies[0];
-    const copyHp = copy.hp;
-    sim.player.gm = false;
-    const hpBefore = sim.player.hp;
-    sim.dealDamage(sim.player, copy, 500, false, 'physical', null, 'hit');
-    expect(copy.hp).toBe(copyHp);
-    expect(sim.player.hp).toBeLessThan(hpBefore);
-    expect(inst.riftBossKit?.effects.some((e) => e.kind === 'mirror')).toBe(true);
-  });
-});
+// Tholaris's Mirror of the Self: tests/rift_boss_kit_reflections.test.ts.
 
 describe('Durgan', () => {
   it('rank C: a stamina duel between two players; health never moves, the winner is crowned', () => {
