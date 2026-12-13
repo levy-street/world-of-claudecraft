@@ -32,6 +32,22 @@ export function forfeitWorldPvpFightOnSessionDeparture(
   return forfeitWorldPvpFightOnDeparture(sim.ctx, pid);
 }
 
+/** `forfeitWorldPvpFightOnSessionDeparture` for a whole session: a quarantined
+ *  session can never save, so it never forfeits. */
+export function forfeitSessionWorldFight(sim: Sim, session: ClientSession): boolean {
+  return forfeitWorldPvpFightOnSessionDeparture(sim, session.pid, !session.escrowQuarantined);
+}
+
+/** The client's t:'leaving' frame: its page is going away on purpose (Alt+F4,
+ *  closing the window or tab, Quit, a reload), sent on pagehide just before the
+ *  socket closes. Forfeits a live world fight now, while the session is still
+ *  live; the close that follows only starts the linkdead grace (socketClosed).
+ *  A session already gone or linkdead ignores it. */
+export function forfeitOnLeavingFrame(sim: Sim, session: ClientSession): void {
+  if (session.left || session.linkdead) return;
+  forfeitSessionWorldFight(sim, session);
+}
+
 /** A deliberate logout: forfeit a live world fight first, then report whether
  *  a fight inside WORLD_PVP_DEPARTURE_HOLD_WINDOW still holds the body in the
  *  world. True means the caller enters the linkdead grace (`socketClosed`), as

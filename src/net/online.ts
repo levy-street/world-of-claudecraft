@@ -261,6 +261,7 @@ import {
 import { applyReconSelfWire, ReconWireState } from './movement_reconciliation_wire';
 import { createNativeAttestationProof } from './native_attestation';
 import { createNetPipelineStats, type NetPipelineStats } from './net_pipeline_stats';
+import { watchPageHide } from './page_hide_watch';
 import { applyPeerMajorCooldownWire } from './peer_major_cooldown_wire';
 import { perfectingCommand } from './perfecting_command';
 import {
@@ -1709,9 +1710,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     }
     // A page leaving on purpose (Alt+F4, the window or tab closed, Quit, a
     // reload) forfeits a live world PvP fight; see sendLeaving.
-    if (typeof window !== 'undefined') {
-      window.addEventListener('pagehide', this.handlePageHide);
-    }
+    this.unwatchPageHide = watchPageHide(() => this.sendLeaving());
     // Inside a Capacitor WebView, document.visibilitychange above is the ONLY
     // signal driving the zombie-socket recovery below, but it is an indirect
     // one the WebView itself must derive and forward: real-world Android/iOS
@@ -1764,9 +1763,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // explicitly: a no-op difference now, but it means a future third state
   // would also flush on entering it, matching the "flush on anything not
   // foregrounded" intent instead of silently skipping the flush.
-  private readonly handlePageHide = (): void => {
-    this.sendLeaving();
-  };
+  // Optional: bare test clients built off the prototype skip the constructor.
+  private readonly unwatchPageHide?: () => void;
   private readonly handleVisibilityChange = (): void => {
     this.handleForegroundBackground(document.visibilityState === 'visible');
   };
@@ -1900,9 +1898,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     }
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('pagehide', this.handlePageHide);
-    }
+    this.unwatchPageHide?.();
     // If the App.addListener promise in the constructor has not resolved yet,
     // its .then() callback checks sessionEnded itself and removes the handle
     // as soon as it lands; this covers the already-resolved case.
