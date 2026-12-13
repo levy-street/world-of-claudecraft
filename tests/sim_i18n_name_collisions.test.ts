@@ -65,6 +65,33 @@ const EXPECTED: readonly {
     ids: ['rift_rime_elemental', 'rime_elemental'],
     resolved: 'rift_rime_elemental',
   },
+  // The ranked-rift Tholaris kit's Void Reflections, one per class and body, are
+  // one kind of copy like the Tideglass Reflections: one string everywhere.
+  {
+    kind: 'mob',
+    name: 'Void Reflection',
+    ids: [
+      'rift_void_reflection_druid',
+      'rift_void_reflection_druid_female',
+      'rift_void_reflection_hunter',
+      'rift_void_reflection_hunter_female',
+      'rift_void_reflection_mage',
+      'rift_void_reflection_mage_female',
+      'rift_void_reflection_paladin',
+      'rift_void_reflection_paladin_female',
+      'rift_void_reflection_priest',
+      'rift_void_reflection_priest_female',
+      'rift_void_reflection_rogue',
+      'rift_void_reflection_rogue_female',
+      'rift_void_reflection_shaman',
+      'rift_void_reflection_shaman_female',
+      'rift_void_reflection_warlock',
+      'rift_void_reflection_warlock_female',
+      'rift_void_reflection_warrior',
+      'rift_void_reflection_warrior_female',
+    ],
+    resolved: 'rift_void_reflection_druid',
+  },
   // The Drowned Temple rework: the Mere Hydra's three heads are one creature
   // and its per-class Tideglass Reflections one kind of copy; each set renders
   // one string everywhere, so which id the name resolves to cannot show.
