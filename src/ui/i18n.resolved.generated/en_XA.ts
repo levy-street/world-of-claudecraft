@@ -14666,11 +14666,9 @@ export const en_XA: EnTranslations = {
       },
       "kit": {
         "name": {
-          "mirror": "[Ɱíŕŕóŕ óƒ ţĥé Ʋóíð]",
-          "mirrorBacklash": "[Ɱíŕŕóŕ Ɓáçķļášĥ]",
-          "mirrorShatter": "[Šĥáţţéŕéð Ŕéƒļéçţíóñ]",
-          "reflect": "[Ʋóíð Ɱíŕŕóŕ]",
-          "reflected": "[Ŕéƒļéçţéð Šþéļļ]",
+          "selfMirror": "[Ɱíŕŕóŕ óƒ ţĥé Šéļƒ]",
+          "reflectionCollapse": "[Çóļļáþšíñĝ Ŕéƒļéçţíóñ]",
+          "reflectionBlow": "[Ɱíŕŕóŕéð Ɓļóŵ]",
           "voidShards": "[Ʋóíð Šĥáŕðš]",
           "tether": "[Ļíĝĥţñíñĝ Ţéţĥéŕ]",
           "tetherOverload": "[Ţéţĥéŕ Óʋéŕļóáð]",
@@ -14716,8 +14714,7 @@ export const en_XA: EnTranslations = {
           "tideUndertow": "[Ţĥé ðééþ þúļļš ýóú ĥóɱé!]",
           "tideCorruption": "[Ţĥé áƀýšš ƒéšţéŕš íñ ýóú.]",
           "stormTether": "[Ɓóúñð ƀý ţĥé šţóŕɱ!]",
-          "arcaneMirror": "[Ŵĥíçĥ óƒ úš íš ŕéáļ?]",
-          "arcaneReflect": "[Ýóúŕ ɱáĝíç íš ɱíñé.]",
+          "arcaneReflections": "[Ƒáçé ţĥé ʋóíð ŵíţĥíñ ýóú.]",
           "bruteDuel": "[Ýóú ţŵó! Ƒíĝĥţ ƒóŕ ɱý áɱúšéɱéñţ!]",
           "bruteChampion": "[Ĥá! Á ŵóŕţĥý çĥáɱþíóñ. Çóɱé, ţĥéñ!]",
           "frostHeart": "[Çáŕŕý ɱý ĥéáŕţ, íƒ ýóú çáñ ƀéáŕ ţĥé çóļð.]",
@@ -14734,7 +14731,8 @@ export const en_XA: EnTranslations = {
         },
         "log": {
           "corruptionMarked": "[Áƀýššáļ Çóŕŕúþţíóñ šééþš íñţó ýóú. Þúŕíƒý íţ ƀéƒóŕé íţ ŕúþţúŕéš!]",
-          "reflectWarning": "[Ţĥóļáŕíš ŕáíšéš á Ʋóíð Ɱíŕŕóŕ. Šţóþ çášţíñĝ!]",
+          "reflectionGroup": "[Ýóúŕ ŕéƒļéçţíóñ šţéþš óúţ óƒ ţĥé ʋóíð ƀéšíðé ýóú. Íţ ţáķéš ĥáļƒ ðáɱáĝé ƒŕóɱ ýóú: ţŕáðé ţáŕĝéţš ŵíţĥ ýóúŕ áļļíéš!]",
+          "reflectionSolo": "[Ýóúŕ ŕéƒļéçţíóñ šţéþš óúţ óƒ ţĥé ʋóíð ƀéšíðé ýóú. Šţŕíķé íţ ðóŵñ ƀéƒóŕé íţ çóļļáþšéš íñţó ýóú!]",
           "duelDraw": "[Ţĥé çĥáļļéñĝé éñðš íñ á ðŕáŵ.]",
           "duelWon": "[Ýóú ŵíñ ţĥé çĥáļļéñĝé! Çĥáɱþíóñ'š Ƒúŕý ƀúŕñš íñ ýóú.]",
           "softEnrage": "[Ţĥé ŕíƒţ ƒééðš íţš ɱášţéŕ. Ŕíƒţ Ƒúŕý ĝŕóŵš!]",
@@ -14744,7 +14742,8 @@ export const en_XA: EnTranslations = {
           "corruptionRupture": "[Ţĥé áƀýšš ŕúþţúŕéš íñšíðé ýóú! Þúŕíƒý ñóŵ óŕ íţ ŵíļļ ķééþ ţéáŕíñĝ áţ ýóú.]",
           "duelSolo": "[Ŕíƒţšúñðéŕ'š Çĥáļļéñĝé ñééðš ţŵó þļáýéŕš íñ ţĥé ŕóóɱ. Áļóñé, ýóú áŕé šþáŕéð ţĥé ðúéļ.]",
           "duelThrown": "[Á ţĥŕóŵñ ðúéļ! Ýóú áŕé ƀóţĥ Ĥúɱƀļéð, áñð Ðúŕĝáñ ĝŕóŵš šçóŕñƒúļ.]"
-        }
+        },
+        "reflectionOf": "[Ŕéƒļéçţíóñ óƒ {name}]"
       }
     },
     "delve": {
@@ -26339,6 +26338,60 @@ export const en_XA: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "[Áƀýššáļ Ɱáŵ]"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_priest": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_mage": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_druid": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "[Ʋóíð Ŕéƒļéçţíóñ]"
       },
       "glimmerwisp": {
         "name": "[Ĝļíɱɱéŕŵíšþ]"

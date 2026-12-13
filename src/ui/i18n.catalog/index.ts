@@ -1334,11 +1334,9 @@ export const en = {
       // sim_i18n.ts already translate.
       kit: {
         name: {
-          mirror: 'Mirror of the Void',
-          mirrorBacklash: 'Mirror Backlash',
-          mirrorShatter: 'Shattered Reflection',
-          reflect: 'Void Mirror',
-          reflected: 'Reflected Spell',
+          selfMirror: 'Mirror of the Self',
+          reflectionCollapse: 'Collapsing Reflection',
+          reflectionBlow: 'Mirrored Blow',
           voidShards: 'Void Shards',
           tether: 'Lightning Tether',
           tetherOverload: 'Tether Overload',
@@ -1385,8 +1383,7 @@ export const en = {
           tideUndertow: 'The deep pulls you home!',
           tideCorruption: 'The abyss festers in you.',
           stormTether: 'Bound by the storm!',
-          arcaneMirror: 'Which of us is real?',
-          arcaneReflect: 'Your magic is mine.',
+          arcaneReflections: 'Face the void within you.',
           bruteDuel: 'You two! Fight for my amusement!',
           bruteChampion: 'Ha! A worthy champion. Come, then!',
           frostHeart: 'Carry my heart, if you can bear the cold.',
@@ -1404,7 +1401,10 @@ export const en = {
         // The personal log lines the kits emit.
         log: {
           corruptionMarked: 'Abyssal Corruption seeps into you. Purify it before it ruptures!',
-          reflectWarning: 'Tholaris raises a Void Mirror. Stop casting!',
+          reflectionGroup:
+            'Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!',
+          reflectionSolo:
+            'Your reflection steps out of the void beside you. Strike it down before it collapses into you!',
           duelDraw: 'The challenge ends in a draw.',
           duelWon: "You win the challenge! Champion's Fury burns in you.",
           softEnrage: 'The rift feeds its master. Rift Fury grows!',
@@ -1418,6 +1418,9 @@ export const en = {
             "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
           duelThrown: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
         },
+        // Tholaris's void reflection of a player (Mirror of the Self): the sim names it
+        // "Reflection of <player>"; src/ui/rift_boss_alias_name.ts re-localizes it.
+        reflectionOf: 'Reflection of {name}',
       },
     },
     delve: {

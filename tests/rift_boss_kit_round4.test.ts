@@ -1,5 +1,5 @@
 // Ranked-rift boss kits, playtest round 4 (src/sim/rift/rift_boss_kit/):
-// Tholaris's corner mirrors and B-rank void shards, Krellun's standing
+// Tholaris's reflection spots and B-rank void shards, Krellun's standing
 // tentacles and held corruption, Ossenth's Claw on the boss, Durgan's solo
 // notice and closed duel ring, Mavrok's discharge and Cinderfall, Zhyra's
 // slowing silk, and the rank damage line every new hit rides.
@@ -11,7 +11,7 @@ import { EXTRA_ACTION_ABILITY_ID } from '../src/sim/extra_action';
 import { emberRainLandTimes } from '../src/sim/rift/rift_boss_kit/ember_rain';
 import {
   type FloorProbe,
-  roomCornerAnchors,
+  reflectionSpot,
   shelterSpot,
 } from '../src/sim/rift/rift_boss_kit/placement';
 import type { RiftKitEffectView } from '../src/sim/rift/rift_boss_kit/types';
@@ -65,42 +65,28 @@ function box(): FloorProbe {
   };
 }
 
-describe('Tholaris: the mirrors stand in the corners', () => {
-  it('roomCornerAnchors finds one point per corner of the room, inset from the walls', () => {
-    // From an off-centre spot the centre is still the room's own.
-    const pts = roomCornerAnchors(box(), { x: 92, z: 46 }, 0, {
-      bodyRadius: 1,
-      inset: 2.5,
-      maxReach: 30,
-      minReach: 5,
-    });
-    expect(pts).toHaveLength(4);
-    const quadrants = new Set(pts.map((p) => `${Math.sign(p.x - 100)}:${Math.sign(p.z - 50)}`));
-    expect(quadrants.size).toBe(4);
-    for (const p of pts) {
-      expect(box().open(p.x, p.z, 1)).toBe(true);
-      // Out in the corner, not a tight ring round the middle.
-      expect(Math.hypot(p.x - 100, p.z - 50)).toBeGreaterThan(8);
-    }
+describe('Tholaris: where a reflection steps out', () => {
+  it("beside its player on open floor, square to the boss's line", () => {
+    const player = { x: 100, z: 50 };
+    const boss = { x: 100, z: 44 };
+    const at = reflectionSpot(box(), player, boss, 3, 0.6);
+    expect(Math.hypot(at.x - player.x, at.z - player.z)).toBeCloseTo(3, 5);
+    // At the side (not between the player and the camera behind them) ...
+    expect(at.z).toBeCloseTo(player.z, 5);
+    // ... and never closer to the boss than its player is.
+    expect(Math.hypot(at.x - boss.x, at.z - boss.z)).toBeGreaterThan(6);
+    expect(box().open(at.x, at.z, 0.6)).toBe(true);
   });
 
-  it('a real room: the boss and his three copies stand far apart, one per corner', () => {
-    const { sim, inst, boss } = bossFloor('rift_boss_arcane', 'C');
-    force(sim, inst, 'mirror');
-    hold(sim, 0.3, [sim.player, boss]);
-    const mirror = effects(inst, 'mirror')[0];
-    expect(mirror).toBeDefined();
-    const bodies = [boss, ...mirror.copyIds.map((id) => sim.entities.get(id) as Entity)];
-    expect(bodies).toHaveLength(4);
-    let closest = Infinity;
-    for (let i = 0; i < bodies.length; i++)
-      for (let j = i + 1; j < bodies.length; j++)
-        closest = Math.min(
-          closest,
-          Math.hypot(bodies[i].pos.x - bodies[j].pos.x, bodies[i].pos.z - bodies[j].pos.z),
-        );
-    // The old ring put neighbours ~9.9 yd apart; corners are far wider.
-    expect(closest).toBeGreaterThan(14);
+  it('takes the other side at a wall, and falls back to the player in a closed pocket', () => {
+    // Against the side wall: the first side is out of the room.
+    const player = { x: 114, z: 50 };
+    const at = reflectionSpot(box(), player, { x: 114, z: 44 }, 3, 0.6);
+    expect(at.x).toBeLessThan(player.x);
+    expect(box().open(at.x, at.z, 0.6)).toBe(true);
+    expect(Math.hypot(at.x - player.x, at.z - player.z)).toBeCloseTo(3, 5);
+    const closed: FloorProbe = { open: () => false, lift: () => 0 };
+    expect(reflectionSpot(closed, player, { x: 0, z: 0 }, 3, 0.6)).toEqual(player);
   });
 });
 
@@ -133,7 +119,7 @@ describe('Tholaris: the void shards fall at B (regression)', () => {
     ).toBe(true);
   });
 
-  it('rank C keeps only the mirror', () => {
+  it('rank C keeps only the reflections', () => {
     const { sim, boss } = bossFloor('rift_boss_arcane', 'C');
     const events = run(sim, 40, [sim.player, boss]);
     expect(seenKinds(events).has('shard')).toBe(false);

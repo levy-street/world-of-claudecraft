@@ -658,7 +658,7 @@ const BODY_HEIGHT = 2.1;
 /** Where the renderer DRAWS a body this frame, on the x/z plane plus y: the
  *  entity loop's own pose (renderer.ts entityRenderPose: prevPos to pos by
  *  the per-entity net clock, remoteEntityAlpha). Online, a body that jumped
- *  (Tholaris's split puts him on a ring slot) glides there and can rest up
+ *  (a blink or a charge puts it somewhere new) glides there and can rest up
  *  to the extrapolation cap past its wire position until its next record;
  *  an effect pinned to the raw `pos` then sat on empty floor beside him.
  *  Offline (no net clock) it is the sim position. */

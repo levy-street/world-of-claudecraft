@@ -493,32 +493,51 @@ const SCRIPT: RiftKitEffectView[][] = [
   [
     {
       id: 1,
-      kind: 'mirror',
-      phase: 'gather',
-      realId: 10,
-      copyIds: [11, 12, 13],
+      kind: 'reflection',
+      phase: 'summon',
+      ownerId: 2,
+      entityId: null,
+      x: 3,
+      z: 1,
       remaining: 1,
-      total: 1.2,
+      total: 1.5,
     },
   ],
   [
     {
       id: 1,
-      kind: 'mirror',
-      phase: 'active',
-      realId: 10,
-      copyIds: [11, 12, 13],
-      remaining: 8,
-      total: 12,
+      kind: 'reflection',
+      phase: 'hunt',
+      ownerId: 2,
+      entityId: 11,
+      x: 3,
+      z: 1,
+      remaining: 14,
+      total: 20,
     },
   ],
   [
     {
       id: 1,
-      kind: 'mirror',
+      kind: 'reflection',
+      phase: 'hunt',
+      ownerId: 2,
+      entityId: 11,
+      x: 3,
+      z: 1,
+      remaining: 2,
+      total: 20,
+    },
+  ],
+  [
+    {
+      id: 1,
+      kind: 'reflection',
       phase: 'shatter',
-      realId: 10,
-      copyIds: [11, 12, 13],
+      ownerId: 2,
+      entityId: null,
+      x: 3,
+      z: 1,
       remaining: 0.5,
       total: 0.9,
     },
@@ -526,18 +545,28 @@ const SCRIPT: RiftKitEffectView[][] = [
   [
     {
       id: 2,
-      kind: 'mirror',
-      phase: 'broken',
-      realId: 10,
-      copyIds: [11, 12, 13],
+      kind: 'reflection',
+      phase: 'collapse',
+      ownerId: 2,
+      entityId: null,
+      x: 3,
+      z: 1,
       remaining: 0.5,
       total: 0.9,
     },
   ],
-  [{ id: 3, kind: 'reflect', phase: 'windup', bossId: 10, remaining: 1, total: 2 }],
   [
-    { id: 3, kind: 'reflect', phase: 'active', bossId: 10, remaining: 2, total: 3 },
-    { id: 4, kind: 'reflectHit', bossId: 10, casterId: 2, remaining: 0.3, total: 0.5 },
+    {
+      id: 3,
+      kind: 'reflection',
+      phase: 'fade',
+      ownerId: 2,
+      entityId: null,
+      x: 3,
+      z: 1,
+      remaining: 0.5,
+      total: 0.9,
+    },
   ],
   [{ id: 5, kind: 'shard', phase: 'falling', x: 3, z: 3, radius: 3.5, remaining: 1, total: 2.2 }],
   [{ id: 5, kind: 'shard', phase: 'impact', x: 3, z: 3, radius: 3.5, remaining: 0.5, total: 0.7 }],
@@ -709,7 +738,19 @@ describe('RiftBossKitFx', () => {
       'high',
     );
     fx.sync(
-      view([{ id: 3, kind: 'reflect', phase: 'active', bossId: 10, remaining: 2, total: 3 }]),
+      view([
+        {
+          id: 3,
+          kind: 'reflection',
+          phase: 'hunt',
+          ownerId: 2,
+          entityId: 11,
+          x: 3,
+          z: 1,
+          remaining: 2,
+          total: 20,
+        },
+      ]),
     );
     fx.update(1 / 60);
     fx.sync(null);
@@ -748,22 +789,20 @@ interface LayerProbe {
   names: string[];
 }
 const REQUIRED_LAYER_PROBES: Partial<Record<RiftKitLayer, LayerProbe>> = {
-  'mirror-split': { effects: SCRIPT[0], names: ['rift-kit-bolt-core', 'rift-kit-column'] },
-  'mirror-tell': {
-    effects: SCRIPT[1],
-    names: [
-      'rift-kit-mirror-tell-rune',
-      'rift-kit-mirror-tell-rune-inner',
-      'rift-kit-mirror-tell-glint',
-    ],
+  'reflection-rift': {
+    effects: SCRIPT[0],
+    names: ['rift-kit-reflection-pool', 'rift-kit-reflection-rim', 'rift-kit-reflection-crack'],
   },
-  'mirror-nova': { effects: SCRIPT[2], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
-  'mirror-glass': { effects: SCRIPT[3], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
-  'reflect-dome': {
+  'reflection-tether': { effects: SCRIPT[1], names: ['rift-kit-bolt-core', 'rift-kit-bolt-halo'] },
+  'reflection-clock': {
+    effects: SCRIPT[2],
+    names: ['rift-kit-reflection-clock', 'rift-kit-reflection-clock-floor'],
+  },
+  'reflection-shatter': { effects: SCRIPT[3], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
+  'reflection-collapse': {
     effects: SCRIPT[4],
-    names: ['rift-kit-reflect-frame', 'rift-kit-reflect-glass', 'rift-kit-reflect-ring'],
+    names: ['rift-kit-bolt-core', 'rift-kit-shock-ring', 'rift-kit-flash'],
   },
-  'reflect-bolt': { effects: SCRIPT[5], names: ['rift-kit-bolt-core'] },
   'shard-fall': { effects: SCRIPT[6], names: ['rift-kit-shard-fall', 'rift-kit-shard-beam'] },
   'shard-impact': { effects: SCRIPT[7], names: ['rift-kit-shock-ring', 'rift-kit-flash'] },
   'chain-charge': {

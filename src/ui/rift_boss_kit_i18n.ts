@@ -30,8 +30,7 @@ export const RIFT_KIT_YELLS = {
   tideUndertow: 'The deep pulls you home!',
   tideCorruption: 'The abyss festers in you.',
   stormTether: 'Bound by the storm!',
-  arcaneMirror: 'Which of us is real?',
-  arcaneReflect: 'Your magic is mine.',
+  arcaneReflections: 'Face the void within you.',
   bruteDuel: 'You two! Fight for my amusement!',
   bruteChampion: 'Ha! A worthy champion. Come, then!',
   frostHeart: 'Carry my heart, if you can bear the cold.',
@@ -50,7 +49,10 @@ export const RIFT_KIT_YELLS = {
 /** Personal log lines: catalog leaf (sim.rift.kit.log.*) -> the exact English. */
 export const RIFT_KIT_LOGS = {
   corruptionMarked: 'Abyssal Corruption seeps into you. Purify it before it ruptures!',
-  reflectWarning: 'Tholaris raises a Void Mirror. Stop casting!',
+  reflectionGroup:
+    'Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!',
+  reflectionSolo:
+    'Your reflection steps out of the void beside you. Strike it down before it collapses into you!',
   duelDraw: 'The challenge ends in a draw.',
   duelWon: "You win the challenge! Champion's Fury burns in you.",
   softEnrage: 'The rift feeds its master. Rift Fury grows!',

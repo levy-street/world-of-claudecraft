@@ -1,6 +1,6 @@
 // The ranked-rift boss kit VFX coordinator: reads IWorld.riftBossKit() (the
 // wire-safe view both worlds hand the renderer) and drives the four per-boss
-// painters (rift_kit_void_fx.ts Tholaris, rift_kit_storm_fx.ts Ixavor,
+// painters (rift_kit_void_fx.ts and rift_kit_reflection_fx.ts Tholaris, rift_kit_storm_fx.ts Ixavor,
 // rift_kit_tide_fx.ts Krellun, rift_kit_duel_fx.ts Durgan) plus the S-rank
 // Rift Fury aura, all on the pooled toolkit in rift_kit_fx_kit.ts. Pure
 // planning lives in rift_boss_kit_fx_core.ts.
@@ -29,7 +29,6 @@ import {
   riftKitParticleScale,
 } from './rift_boss_kit_fx_core';
 import { RiftKitBodyFootprints } from './rift_kit_body_footprint';
-import { riftKitBodyVeilBegin } from './rift_kit_body_veil';
 import { RiftKitDuelFx } from './rift_kit_duel_fx';
 import { RiftKitEmberFx } from './rift_kit_ember_fx';
 import { RiftKitFrostFx } from './rift_kit_frost_fx';
@@ -45,6 +44,7 @@ import {
   RingPool,
 } from './rift_kit_fx_kit';
 import { RiftKitNecroFx } from './rift_kit_necro_fx';
+import { RiftKitReflectionFx } from './rift_kit_reflection_fx';
 import { RiftKitStormFx } from './rift_kit_storm_fx';
 import { RiftKitTideFx } from './rift_kit_tide_fx';
 import { RiftKitVenomFx } from './rift_kit_venom_fx';
@@ -59,6 +59,7 @@ export class RiftBossKitFx {
   private readonly res = new KitResources();
   private readonly fx: KitFx;
   private readonly voidFx: RiftKitVoidFx;
+  private readonly reflectionFx: RiftKitReflectionFx;
   private readonly stormFx: RiftKitStormFx;
   private readonly tideFx: RiftKitTideFx;
   private readonly duelFx: RiftKitDuelFx;
@@ -136,6 +137,7 @@ export class RiftBossKitFx {
     this.bursts = [sparks, shards, ink, dust];
     this.oneShots = [rings, flashes, columns];
     this.voidFx = new RiftKitVoidFx(this.root, this.fx);
+    this.reflectionFx = new RiftKitReflectionFx(this.root, this.fx);
     this.stormFx = new RiftKitStormFx(this.root, this.fx);
     this.tideFx = new RiftKitTideFx(this.root, this.fx);
     this.duelFx = new RiftKitDuelFx(this.root, this.fx);
@@ -183,6 +185,7 @@ export class RiftBossKitFx {
     if (view && view.instanceId !== this.lastInstance) {
       this.lastInstance = view.instanceId;
       this.voidFx.clear();
+      this.reflectionFx.clear();
       this.fx.bodies.clear();
       this.stormFx.clear();
       this.tideFx.clear();
@@ -196,6 +199,7 @@ export class RiftBossKitFx {
     fx.bodies.tick(step);
     fx.bolts.begin();
     this.voidFx.begin();
+    this.reflectionFx.begin();
     this.stormFx.begin();
     this.tideFx.begin();
     this.duelFx.begin();
@@ -204,6 +208,7 @@ export class RiftBossKitFx {
     this.necroFx.begin();
     this.emberFx.begin();
     this.voidFx.reset();
+    this.reflectionFx.reset();
     this.stormFx.reset();
     this.tideFx.reset();
     this.duelFx.reset();
@@ -216,14 +221,8 @@ export class RiftBossKitFx {
       const id = view.instanceId;
       for (const e of view.effects) {
         switch (e.kind) {
-          case 'mirror':
-            this.voidFx.mirror(e, id, step);
-            break;
-          case 'reflect':
-            this.voidFx.reflect(e, id, step);
-            break;
-          case 'reflectHit':
-            this.voidFx.reflectHit(e, id);
+          case 'reflection':
+            this.reflectionFx.reflection(e, id);
             break;
           case 'shard':
             this.voidFx.shard(e, id);
@@ -321,6 +320,7 @@ export class RiftBossKitFx {
       this.fury(view);
     }
     this.voidFx.end(step);
+    this.reflectionFx.end(step);
     this.stormFx.end(step);
     this.tideFx.end(step);
     this.duelFx.end(step);
@@ -374,8 +374,6 @@ export class RiftBossKitFx {
     );
     step(() => this.tideFx.dispose());
     step(() => this.res.dispose());
-    // No mirror copy stays veiled once the kit is gone.
-    step(() => riftKitBodyVeilBegin());
     // Drop the measured body references (they may outlive their entities).
     step(() => this.fx.bodies.clear());
     if (errors.length > 0) throw new AggregateError(errors, 'RiftBossKitFx disposal failed');

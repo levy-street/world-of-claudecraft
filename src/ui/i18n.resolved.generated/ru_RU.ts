@@ -14666,11 +14666,9 @@ export const ru_RU: EnTranslations = {
       },
       "kit": {
         "name": {
-          "mirror": "Зеркало Пустоты",
-          "mirrorBacklash": "Отдача зеркала",
-          "mirrorShatter": "Разбитое отражение",
-          "reflect": "Пустотное зеркало",
-          "reflected": "Отражённое заклинание",
+          "selfMirror": "Зеркало себя",
+          "reflectionCollapse": "Рушащееся отражение",
+          "reflectionBlow": "Зеркальный удар",
           "voidShards": "Осколки Пустоты",
           "tether": "Молниевая связь",
           "tetherOverload": "Перегрузка связи",
@@ -14716,8 +14714,7 @@ export const ru_RU: EnTranslations = {
           "tideUndertow": "Бездна зовёт тебя домой!",
           "tideCorruption": "Бездна гниёт внутри тебя.",
           "stormTether": "Скованы бурей!",
-          "arcaneMirror": "Кто из нас настоящий?",
-          "arcaneReflect": "Твоя магия теперь моя.",
+          "arcaneReflections": "Взгляни на пустоту внутри себя.",
           "bruteDuel": "Вы двое! Деритесь мне на потеху!",
           "bruteChampion": "Ха! Достойный чемпион. Ну так иди сюда!",
           "frostHeart": "Неси моё сердце, если вынесешь этот холод.",
@@ -14734,7 +14731,8 @@ export const ru_RU: EnTranslations = {
         },
         "log": {
           "corruptionMarked": "Порча бездны проникает в вас. Очиститесь, пока она не прорвалась!",
-          "reflectWarning": "Толарис поднимает Пустотное зеркало. Прекратите произносить заклинания!",
+          "reflectionGroup": "Ваше отражение выходит из пустоты рядом с вами. От вас оно получает лишь половину урона: меняйтесь целями с союзниками!",
+          "reflectionSolo": "Ваше отражение выходит из пустоты рядом с вами. Сразите его, пока оно не обрушилось на вас!",
           "duelDraw": "Поединок закончился вничью.",
           "duelWon": "Вы выиграли поединок! В вас пылает Ярость чемпиона.",
           "softEnrage": "Разлом питает своего хозяина. Ярость разлома растёт!",
@@ -14744,7 +14742,8 @@ export const ru_RU: EnTranslations = {
           "corruptionRupture": "Бездна прорывается внутри вас! Очиститесь сейчас, иначе она будет терзать вас снова и снова.",
           "duelSolo": "Для Вызова Раскалывателя в комнате нужны два игрока. В одиночку вы избавлены от поединка.",
           "duelThrown": "Договорной поединок! Вы оба Унижены, а презрение Дургана растёт."
-        }
+        },
+        "reflectionOf": "Отражение: {name}"
       }
     },
     "delve": {
@@ -26339,6 +26338,60 @@ export const ru_RU: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Бездонная Пасть"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Отражение Пустоты"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Отражение Пустоты"
       },
       "glimmerwisp": {
         "name": "Мерцающий огонёк"

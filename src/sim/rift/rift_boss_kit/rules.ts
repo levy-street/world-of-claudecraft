@@ -229,33 +229,6 @@ export function corruptionRuptures(remainingSec: number, purified: boolean): boo
   return !purified && remainingSec <= 1e-6;
 }
 
-/** The four standing points of the mirror (boss + copies) round the boss. The
- *  real boss takes `realSlot` (an rng-drawn index), the copies the rest. */
-export function mirrorAnchors(
-  center: { x: number; z: number },
-  radius: number,
-  count: number,
-  rotation: number,
-): Array<{ x: number; z: number }> {
-  const out: Array<{ x: number; z: number }> = [];
-  for (let i = 0; i < count; i++) {
-    const a = rotation + (i / count) * Math.PI * 2;
-    out.push({ x: center.x + Math.sin(a) * radius, z: center.z + Math.cos(a) * radius });
-  }
-  return out;
-}
-
-/** The copies shatter early once the group has stripped this much of the real
- *  boss's health since they appeared (they found him). */
-export function mirrorFound(
-  hpAtStart: number,
-  hpNow: number,
-  maxHp: number,
-  fraction: number,
-): boolean {
-  return hpAtStart - hpNow >= maxHp * fraction;
-}
-
 /** How many void shards one volley drops for this many living players. */
 export function voidShardCount(livingPlayers: number, base: number, max: number): number {
   return Math.min(max, base + Math.floor(Math.max(0, kitGroupSize(livingPlayers) - 1) / 2));
@@ -291,16 +264,6 @@ export function softEnrageStacks(
 ): number {
   if (combatSec < cfg.afterSec) return 0;
   return Math.min(cfg.maxStacks, 1 + Math.floor((combatSec - cfg.afterSec) / cfg.stackEverySec));
-}
-
-/** The reflected amount: a share of the hit, capped against the caster's pool. */
-export function reflectedAmount(
-  amount: number,
-  share: number,
-  casterMaxHp: number,
-  capShare: number,
-): number {
-  return Math.max(1, Math.floor(Math.min(amount * share, casterMaxHp * capShare)));
 }
 
 // ---------------------------------------------------------------- phase 2

@@ -8544,12 +8544,13 @@ export interface Entity extends ClientMirroredEntityFields {
   riftMechanicLimit?: number;
   // Ranked-rift boss kits (rift/rift_boss_kit/). All server-local: never on a
   // snapshot or in a save. riftKitBoss marks the boss while his kit runs;
-  // riftKitHold freezes a mob's AI (a boss mid-mechanic, a Tholaris copy);
-  // riftKitCopyOf marks a copy with the real boss's id; riftKitDuel marks a
+  // riftKitHold freezes a mob's AI (a boss mid-mechanic, a Tholaris
+  // reflection the kit drives); riftKitReflectionOf marks a Tholaris
+  // reflection with the id of the player it copies; riftKitDuel marks a
   // player locked in Durgan's ring with the instance id.
   riftKitBoss?: boolean;
   riftKitHold?: boolean;
-  riftKitCopyOf?: number;
+  riftKitReflectionOf?: number;
   riftKitDuel?: number;
   // Phase 2 (same rules: server-local). riftKitShade marks an Ossenth Grave
   // Shade with its boss entity id; riftKitForm marks a player in skeleton form

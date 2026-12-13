@@ -14666,11 +14666,9 @@ export const zh_CN: EnTranslations = {
       },
       "kit": {
         "name": {
-          "mirror": "虚空之镜",
-          "mirrorBacklash": "镜像反噬",
-          "mirrorShatter": "破碎倒影",
-          "reflect": "虚空镜面",
-          "reflected": "被反射的法术",
+          "selfMirror": "自我之镜",
+          "reflectionCollapse": "崩塌的倒影",
+          "reflectionBlow": "镜像重击",
           "voidShards": "虚空碎片",
           "tether": "闪电系链",
           "tetherOverload": "系链过载",
@@ -14716,8 +14714,7 @@ export const zh_CN: EnTranslations = {
           "tideUndertow": "深渊要把你拉回故乡！",
           "tideCorruption": "深渊在你体内溃烂。",
           "stormTether": "被风暴束缚吧！",
-          "arcaneMirror": "我们之中，谁才是真的？",
-          "arcaneReflect": "你的魔法归我了。",
+          "arcaneReflections": "直面你内心的虚空。",
           "bruteDuel": "你们两个！打一场给我取乐！",
           "bruteChampion": "哈！真正的勇士。那就来吧！",
           "frostHeart": "背负我的心脏吧，如果你能承受这份寒冷。",
@@ -14734,7 +14731,8 @@ export const zh_CN: EnTranslations = {
         },
         "log": {
           "corruptionMarked": "深渊腐化渗入了你的身体。在它破裂之前净化它！",
-          "reflectWarning": "托拉里斯升起了虚空镜面。停止施法！",
+          "reflectionGroup": "你的倒影从你身旁的虚空中走出。你对它只造成一半伤害：和队友交换目标！",
+          "reflectionSolo": "你的倒影从你身旁的虚空中走出。在它崩塌进你体内之前击倒它！",
           "duelDraw": "挑战以平局告终。",
           "duelWon": "你赢得了挑战！勇士之怒在你体内燃烧。",
           "softEnrage": "裂隙在滋养它的主人。裂隙之怒正在增长！",
@@ -14744,7 +14742,8 @@ export const zh_CN: EnTranslations = {
           "corruptionRupture": "深渊在你体内破裂！立刻净化，否则它会不断撕扯你。",
           "duelSolo": "碎隙者的挑战需要房间里有两名玩家。独自一人时，你免于决斗。",
           "duelThrown": "故意放水的决斗！你们双方都受辱，杜尔根愈发轻蔑。"
-        }
+        },
+        "reflectionOf": "{name}的倒影"
       }
     },
     "delve": {
@@ -26339,6 +26338,60 @@ export const zh_CN: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "深渊之喉"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_priest": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_mage": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_druid": {
+        "name": "虚空倒影"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "虚空倒影"
       },
       "glimmerwisp": {
         "name": "微光灵"

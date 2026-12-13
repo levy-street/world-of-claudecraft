@@ -8,12 +8,6 @@ import {
   riftKitIceSpikeInto,
   riftKitIceSpikeRise,
 } from '../src/render/rift_kit_frost_floor_core';
-import {
-  RIFT_KIT_MIRROR_RUNE_INNER_FLOATS,
-  RIFT_KIT_MIRROR_RUNE_OUTER_FLOATS,
-  riftKitMirrorRuneInnerInto,
-  riftKitMirrorRuneOuterInto,
-} from '../src/render/rift_kit_mirror_rune_core';
 
 const spike = () => ({ dx: 0, dz: 0, height: 0, tilt: 0, yaw: 0, delay: 0 });
 
@@ -72,21 +66,5 @@ describe("Kaelvyr's frozen floor", () => {
     expect(late).toBeGreaterThan(0);
     expect(late).toBeLessThan(1);
     expect(riftKitIceSpikeRise(RIFT_KIT_ICE_SPIKE_SEC, 0.1)).toBe(0);
-  });
-});
-
-describe("Tholaris's rune circle", () => {
-  it('both rune pieces fill their buffers, flat, inside the unit circle', () => {
-    for (const [floats, fill] of [
-      [RIFT_KIT_MIRROR_RUNE_OUTER_FLOATS, riftKitMirrorRuneOuterInto],
-      [RIFT_KIT_MIRROR_RUNE_INNER_FLOATS, riftKitMirrorRuneInnerInto],
-    ] as const) {
-      const out = fill(new Float32Array(floats).fill(Number.NaN));
-      for (let i = 0; i < out.length; i += 3) {
-        expect(Number.isFinite(out[i]) && Number.isFinite(out[i + 2])).toBe(true);
-        expect(out[i + 1]).toBe(0);
-        expect(Math.hypot(out[i], out[i + 2])).toBeLessThanOrEqual(1.0001);
-      }
-    }
   });
 });

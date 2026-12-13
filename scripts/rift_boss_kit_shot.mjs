@@ -6,7 +6,7 @@
 // Needs the dev client running (any port; GAME_URL, default
 // http://localhost:5173). Writes PNGs to SHOTS_DIR (default
 // the rift-boss-mechanics folder under the screenshots docs). One headed-GPU browser, no
-// swiftshader. SCENES=mirror,reflect,... limits the run.
+// swiftshader. SCENES=reflections,shards,... limits the run.
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
@@ -180,97 +180,47 @@ async function leave() {
 }
 
 const scenes = {
-  async mirror() {
-    await setup('tholaris', 'B', { dist: 13 });
-    await force('mirror');
-    await hold(700);
-    await shot('tholaris-mirror-split');
-    await hold(2500);
-    await shot('tholaris-mirror-copies');
-    if (process.env.KIT_DEBUG) {
-      console.log(
-        await page.evaluate(() => {
-          const g = window.__game;
-          const v = g.world.riftBossKit?.();
-          const m = v?.effects.find((e) => e.kind === 'mirror');
-          const out = { realId: m?.realId, copies: m?.copyIds, ents: [], rune: null };
-          for (const id of [m?.realId, ...(m?.copyIds ?? [])]) {
-            const e = g.sim.entities.get(id);
-            out.ents.push({ id, x: e?.pos.x.toFixed(1), z: e?.pos.z.toFixed(1) });
-          }
-          g.renderer.scene.traverse((o) => {
-            if (o.name === 'rift-kit-mirror-tell-rune') {
-              const w = o.getWorldPosition(o.position.clone());
-              out.rune = { x: w.x.toFixed(1), z: w.z.toFixed(1), vis: o.visible };
-            }
-          });
-          const meshes = [];
-          g.renderer.scene.traverse((o) => {
-            const id = o.userData?.entityId;
-            if (id === m?.realId || m?.copyIds.includes(id)) {
-              const w = o.getWorldPosition(o.position.clone());
-              let vis = true;
-              for (let q = o; q; q = q.parent) if (!q.visible) vis = false;
-              const kids = [];
-              o.traverse((c) => {
-                if (c.isMesh && c.visible) {
-                  const mt = Array.isArray(c.material) ? c.material[0] : c.material;
-                  kids.push(
-                    `${c.name}|${mt?.type}|op${mt?.opacity}|tr${mt?.transparent}|${c.layers.mask}`,
-                  );
-                }
-              });
-              const skins = [];
-              o.traverse((c) => {
-                if (!c.isSkinnedMesh) return;
-                const b0 = c.skeleton?.bones?.[0];
-                const hips = c.skeleton?.bones?.find((b) => /hips/i.test(b.name));
-                const bw = b0 ? b0.getWorldPosition(b0.position.clone()) : null;
-                const hw = hips ? hips.getWorldPosition(hips.position.clone()) : null;
-                let inGroup = false;
-                for (let q = b0; q; q = q.parent) if (q === o) inGroup = true;
-                const mw = c.getWorldPosition(c.position.clone());
-                skins.push({
-                  name: c.name,
-                  mesh: `${mw.x.toFixed(1)},${mw.z.toFixed(1)}`,
-                  bone0: bw && `${b0.name}@${bw.x.toFixed(1)},${bw.z.toFixed(1)}`,
-                  hips: hw && `${hw.x.toFixed(1)},${hw.z.toFixed(1)}`,
-                  boneInGroup: inGroup,
-                  bindMode: c.bindMode,
-                  culled: c.frustumCulled,
-                  bs: c.boundingSphere
-                    ? `${c.boundingSphere.center.x.toFixed(1)},${c.boundingSphere.center.z.toFixed(1)} r${c.boundingSphere.radius.toFixed(1)}`
-                    : null,
-                });
-              });
-              meshes.push({
-                id,
-                x: w.x.toFixed(1),
-                z: w.z.toFixed(1),
-                y: w.y.toFixed(1),
-                vis,
-                kids,
-                skins,
-                sy: g.sim.entities.get(id)?.pos.y.toFixed(1),
-              });
-            }
-          });
-          out.meshes = meshes;
-          return JSON.stringify(out);
-        }),
+  // Mirror of the Self: a void reflection of each player steps out beside
+  // them (Brannoc the warrior partner and the mage), hunts its own player,
+  // and the two trade targets. KIT_SHOTS=summon,hunt,trade,shards picks.
+  async reflections() {
+    await setup('tholaris', 'B', { partner: true, dist: 9, side: -1.5 });
+    await aggroPartner();
+    // Let the floor stream in (and the deed banners clear) before the cast.
+    await hold(5000);
+    await force('reflections');
+    // The rifts open through his 1.5 s cast (the page runs the sim ahead of
+    // the wall clock while it loads the rigs, so look early).
+    await hold(250);
+    await shot('tholaris-reflections-summon');
+    await hold(2200);
+    await shot('tholaris-reflections-hunt');
+    // Trade targets: the mage burns the warrior's reflection.
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const pid = window.__kit.partnerId;
+      const theirs = [...sim.entities.values()].find(
+        (e) => e.riftKitReflectionOf === pid && !e.dead,
       );
+      if (theirs) {
+        sim.targetEntity?.(theirs.id);
+        sim.player.targetId = theirs.id;
+        window.__kit.theirs = theirs.id;
+      }
+    });
+    for (let i = 0; i < 6; i++) {
+      await page.evaluate(() => {
+        const sim = window.__game.sim;
+        const id = window.__kit.theirs;
+        const r = id ? sim.entities.get(id) : null;
+        if (r && !r.dead) sim.dealDamage(sim.player, r, 40, false, 'fire', 'Fireball', 'hit');
+      });
+      await hold(500);
     }
-    await hold(10500);
-    await shot('tholaris-mirror-shatter');
-    await leave();
-  },
-  async reflect() {
-    await setup('tholaris', 'B', { dist: 9 });
-    await force('reflect');
+    await shot('tholaris-reflections-trade');
+    await force('voidShards');
     await hold(1300);
-    await shot('tholaris-reflect-windup');
-    await hold(1500);
-    await shot('tholaris-reflect-dome');
+    await shot('tholaris-reflections-shards');
     await leave();
   },
   async shards() {

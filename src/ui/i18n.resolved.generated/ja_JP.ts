@@ -14666,11 +14666,9 @@ export const ja_JP: EnTranslations = {
       },
       "kit": {
         "name": {
-          "mirror": "虚空の鏡",
-          "mirrorBacklash": "鏡の反動",
-          "mirrorShatter": "砕けた映し身",
-          "reflect": "ヴォイドミラー",
-          "reflected": "反射された呪文",
+          "selfMirror": "己の鏡",
+          "reflectionCollapse": "崩れゆく映し身",
+          "reflectionBlow": "鏡写しの一撃",
           "voidShards": "虚空の破片",
           "tether": "稲妻の鎖",
           "tetherOverload": "鎖の過負荷",
@@ -14716,8 +14714,7 @@ export const ja_JP: EnTranslations = {
           "tideUndertow": "深淵がお前を故郷へ引き戻す！",
           "tideCorruption": "深淵がお前の内で膿んでいく。",
           "stormTether": "嵐に縛られよ！",
-          "arcaneMirror": "どちらが本物だ？",
-          "arcaneReflect": "お前の魔法は我がものだ。",
+          "arcaneReflections": "己の内なる虚空と向き合え。",
           "bruteDuel": "そこの二人！我を楽しませるために戦え！",
           "bruteChampion": "ハッ！見事な勇者だ。ならば来い！",
           "frostHeart": "我が心臓を運べ、その冷たさに耐えられるならな。",
@@ -14734,7 +14731,8 @@ export const ja_JP: EnTranslations = {
         },
         "log": {
           "corruptionMarked": "深淵の腐敗があなたに染み込む。破裂する前に浄化せよ！",
-          "reflectWarning": "トラリスがヴォイドミラーを掲げた。詠唱を止めろ！",
+          "reflectionGroup": "あなたの映し身が傍らの虚空から現れた。あなた自身からは半分のダメージしか受けない：味方と標的を交換しよう！",
+          "reflectionSolo": "あなたの映し身が傍らの虚空から現れた。崩れてあなたに流れ込む前に倒せ！",
           "duelDraw": "挑戦は引き分けに終わった。",
           "duelWon": "挑戦に勝利した！チャンピオンの憤怒があなたの内で燃え上がる。",
           "softEnrage": "リフトが主に力を注ぐ。リフトの憤怒が高まっていく！",
@@ -14744,7 +14742,8 @@ export const ja_JP: EnTranslations = {
           "corruptionRupture": "深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。",
           "duelSolo": "リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。",
           "duelThrown": "八百長の決闘だ！両者とも屈辱を受け、ダーガンの軽蔑が募る。"
-        }
+        },
+        "reflectionOf": "{name}の映し身"
       }
     },
     "delve": {
@@ -26339,6 +26338,60 @@ export const ja_JP: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "深淵の顎"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_priest": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_mage": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_druid": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "虚空の映し身"
       },
       "glimmerwisp": {
         "name": "グリマーウィスプ"

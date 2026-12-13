@@ -1481,7 +1481,7 @@ const RENDER_PURE_CORES = [
   'src/render/rift_kit_phase2_fx_core.ts',
   'src/render/rift_kit_lightning_core.ts',
   'src/render/rift_kit_mechanics_fx_core.ts',
-  'src/render/rift_kit_mirror_rune_core.ts',
+  'src/render/rift_kit_reflection_core.ts',
   'src/render/temple_water_palette_core.ts',
   'src/render/rift_kit_frost_floor_core.ts',
   'src/render/rift_kit_body_footprint_core.ts',

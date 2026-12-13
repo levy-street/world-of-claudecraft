@@ -71,41 +71,56 @@ export const RIFT_KIT_TUNING = {
   softEnrage: { afterSec: 150, stackEverySec: 10, dmgPerStack: 0.1, maxStacks: 20 },
 
   // ---- Tholaris, the Voidseer (arcane) ----
-  mirror: {
-    firstSec: 12,
-    everySec: 40,
-    /** Boss + copies stand at these many points, one per corner of the room
-     *  (3 copies; placement.ts roomCornerAnchors). */
-    copies: 3,
-    /** A standing point sits this far short of the wall its diagonal meets... */
-    cornerInset: 2.5,
-    /** ...looking at most this far for it (the rift room is far smaller)... */
-    cornerMaxReach: 30,
-    /** ...and never closer than this to the room's centre. */
-    cornerMinReach: 5,
-    /** The short shuffle before the copies settle (players see them split). */
-    gatherSec: 1.2,
-    /** How long the copies stand. */
-    activeSec: 12,
-    /** Fraction of the REAL boss's max health the group must strip while the
-     *  copies stand to shatter them early (and skip the backlash nova). */
-    breakFraction: 0.05,
-    /** A hit on a copy lashes back at the attacker (base units, arcane),
-     *  at most once per `backlashCooldownSec` per attacker. */
-    backlash: { min: 8, max: 12, cooldownSec: 1 },
-    /** Not found in time: the copies burst on everyone (Arcane Detonation's band). */
-    shatter: { min: 28, max: 40 },
-  },
-  reflect: {
-    firstSec: 22,
-    everySec: 30,
-    windupSec: 2,
-    activeSec: 3,
-    /** Spell damage that lands on him while the mirror is up returns to the
-     *  caster at this share of the pre-mitigation amount... */
-    share: 1,
-    /** ...capped per hit at this share of the CASTER's max health. */
-    capOfCasterMaxHp: 0.6,
+  /** Mirror of the Self (slot a): after a short cast Tholaris pulls a void
+   *  reflection of every player in the room (up to RIFT_KIT_MAX_PLAYERS)
+   *  out beside them. Each reflection hunts ITS player with that player's own
+   *  attacks (reflection_rules.ts picks them from the real kit) and takes
+   *  `ownDamageMult` from the player it copies, full damage from everyone
+   *  else: trading targets is the play. Alone, nobody can trade, so the
+   *  owner hits their own reflection at full damage. */
+  reflections: {
+    firstSec: 10,
+    /** C/B; the tempo slot (A, S) shortens it like every cadence. */
+    everySec: 45,
+    /** Tholaris's cast (his cast bar) before the reflections step out; the
+     *  void rifts open beside each player for the same span (the tell). */
+    summonSec: 1.5,
+    /** How far beside its player a reflection steps out. */
+    spawnDist: 3,
+    /** Each reflection has this share of HIS max health (the tentacle's
+     *  anchor: 3%, a touch more because a reflection fights back). The boss
+     *  pool rises by rank (rift/ranks.ts), so the same share asks for real
+     *  trading at A and S while B can be cleared on your own. */
+    healthShare: 0.035,
+    /** Damage a player deals to their OWN reflection (others deal full). */
+    ownDamageMult: 0.5,
+    /** Left standing this long, it collapses into its player. */
+    limitSec: 20,
+    /** Seconds between its attacks (the tempo slot shortens it). */
+    attackEverySec: 2.2,
+    /** The first attack waits this long after it steps out. */
+    firstAttackSec: 1.2,
+    /** A reflection of a melee kit closes to this; a ranged one holds here. */
+    meleeReach: 2.2,
+    rangedReach: 11,
+    /** It glides through the void at the player's run speed. */
+    moveSpeed: 7,
+    /** A cast it copies is shortened to at most this (the read stays short). */
+    maxCastSec: 1.5,
+    /** Each copied attack, the Corrupted Pool band raised (capped: it cannot
+     *  be stepped out of), x (1 + castBonus x its cast seconds). */
+    min: 9,
+    max: 13,
+    castBonus: 0.3,
+    /** A copied bolt travels at this many yards per second (the hit lands
+     *  when it arrives), capped at `maxTravelSec`. */
+    boltSpeed: 30,
+    maxTravelSec: 0.6,
+    /** Not killed in time: it collapses into its player (Tether Overload's
+     *  band, the heavy hit; capped, never a one-shot from full health). */
+    collapse: { min: 40, max: 56 },
+    /** How long a killed or collapsed reflection's burst lingers. */
+    endSec: 0.9,
   },
   /** Tholaris (B+, playtest round 4: rode the A-only tempo slot before, so a
    *  default B fight never saw one fall): telegraphed shards from the ceiling. */
@@ -576,11 +591,9 @@ export const RIFT_KIT_TUNING = {
 /** Names the kits put on bars, auras, combat log lines and the extra action.
  *  English source, re-localized on the client (src/ui/rift_boss_kit_i18n.ts). */
 export const RIFT_KIT_NAMES = {
-  mirror: 'Mirror of the Void',
-  mirrorBacklash: 'Mirror Backlash',
-  mirrorShatter: 'Shattered Reflection',
-  reflect: 'Void Mirror',
-  reflected: 'Reflected Spell',
+  selfMirror: 'Mirror of the Self',
+  reflectionCollapse: 'Collapsing Reflection',
+  reflectionBlow: 'Mirrored Blow',
   voidShards: 'Void Shards',
   chain: 'Chain Lightning',
   tether: 'Lightning Tether',
@@ -631,7 +644,6 @@ export const RIFT_KIT_NAMES = {
 
 /** Aura ids the kits stamp (stable, never localized). */
 export const RIFT_KIT_AURA = {
-  reflect: 'rift_kit_void_mirror',
   tetherSlow: 'rift_kit_tether_slow',
   corruption: 'rift_kit_corruption',
   champion: 'rift_kit_champion',

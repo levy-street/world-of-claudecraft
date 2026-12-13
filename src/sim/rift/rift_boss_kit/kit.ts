@@ -20,18 +20,13 @@ import type { SimContext } from '../../sim_context';
 import { DT, type Entity } from '../../types';
 import { riftRankForBaseLevel } from '../ranks';
 import type { RiftInstance } from '../types';
-import {
-  clearArcane,
-  startMirror,
-  startReflect,
-  startVoidShards,
-  tickArcaneEffects,
-} from './arcane';
+import { clearArcane, startVoidShards, tickArcaneEffects } from './arcane';
 import { clearBrute, startCharge, startDuel, startPillars, tickBruteEffects } from './brute';
 import { clearEmber, startEruption, startHeat, tickEmberEffects } from './ember';
 import { startEmberRain } from './ember_rain';
 import { clearFrost, startEcho, startFrostStrike, startHeart, tickFrostEffects } from './frost';
 import { clearNecro, startDivide, startSkeleton, tickNecroEffects } from './necro';
+import { startReflections } from './reflections';
 import { riftKitCadence, riftKitSlots, softEnrageStacks } from './rules';
 import { kitPlayers, removeAuraById } from './shared';
 import { clearStorm, startChain, startSkyStrike, startTether, tickStormEffects } from './storm';
@@ -66,24 +61,17 @@ const T = RIFT_KIT_TUNING;
 export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
   arcane: [
     {
-      key: 'mirror',
-      firstSec: T.mirror.firstSec,
-      everySec: T.mirror.everySec,
+      key: 'reflections',
+      firstSec: T.reflections.firstSec,
+      everySec: T.reflections.everySec,
       slot: 'a',
       busy: true,
-      start: (ctx, inst, boss, state) => (startMirror(ctx, inst, boss, state), true),
+      retrySec: 1,
+      start: (ctx, inst, boss, state, players) => startReflections(ctx, inst, boss, state, players),
     },
     {
-      key: 'reflect',
-      firstSec: T.reflect.firstSec,
-      everySec: T.reflect.everySec,
-      slot: 'b',
-      busy: true,
-      start: (ctx, _i, boss, state) => (startReflect(ctx, boss, state), true),
-    },
-    {
-      // B and up, beside the reflect (playtest round 4: it rode the A-only tempo
-      // slot, so the default B fight never dropped a single shard).
+      // B and up (playtest round 4: it rode the A-only tempo slot, so the
+      // default B fight never dropped a single shard).
       key: 'voidShards',
       firstSec: T.voidShards.firstSec,
       everySec: T.voidShards.everySec,
@@ -294,8 +282,7 @@ function createState(inst: RiftInstance, boss: Entity, kit: RiftKitBoss): RiftBo
     furyStacks: 0,
     scornStacks: 0,
     duelActivity: new Map(),
-    mirrorHpAtStart: boss.hp,
-    mirrorCooldowns: new Map(),
+    reflections: new Map(),
     duelForcedTargetId: null,
     duelBossHeld: false,
     lastStrike: null,
@@ -330,7 +317,7 @@ function emitView(ctx: SimContext, inst: RiftInstance, view: RiftBossKitView | n
   }
 }
 
-/** Tear the kit down: every aura, copy, duel and hold comes off. */
+/** Tear the kit down: every aura, reflection, duel and hold comes off. */
 export function clearRiftBossKit(ctx: SimContext, inst: RiftInstance): void {
   const state = inst.riftBossKit;
   if (!state) return;
