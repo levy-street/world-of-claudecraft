@@ -414,6 +414,7 @@ describe('guild/officer relay sender title (Book of Deeds)', () => {
     expect(spy).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Titled', activeTitle: 'prog_veteran' }),
       'hail',
+      [],
     );
 
     spy.mockClear();
@@ -422,6 +423,7 @@ describe('guild/officer relay sender title (Book of Deeds)', () => {
     expect(spy).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Titled', activeTitle: null }),
       'plain',
+      [],
     );
   });
 });
