@@ -518,7 +518,7 @@
       "tick": 91,
       "time": 4.55,
       "nextId": 1012,
-      "state": "c06828c5",
+      "state": "b0eee6f4",
       "events": "66e2a46a",
       "rng": {
         "draws": 2,
@@ -611,7 +611,7 @@
           "nodeHarvestReadyAt": {},
           "pendingGatherGrants": [
             {
-              "amount": 0.08,
+              "amount": 0.12,
               "professionId": "fishing"
             }
           ],
@@ -704,7 +704,7 @@
       "tick": 99,
       "time": 4.95,
       "nextId": 1012,
-      "state": "09ceee9c",
+      "state": "2e64f8c7",
       "events": "fe5ebcc0",
       "rng": {
         "draws": 3,
@@ -774,7 +774,7 @@
           "factionCurrencies": {},
           "factions": {},
           "gatheringProficiency": {
-            "fishing": 0.08
+            "fishing": 0.12
           },
           "gliderRecords": {},
           "harvestPreference": {
