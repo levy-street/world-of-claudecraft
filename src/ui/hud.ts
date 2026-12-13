@@ -12107,7 +12107,7 @@ export class Hud {
                   ev.classId,
                 );
                 audio.raidWarning();
-                this.raidWarningBanner.show(text);
+                this.raidWarningBanner.show(this.maskChat(chatLinkPlainText(text, ev.itemLinks)));
               }
               break;
             case 'yell':
