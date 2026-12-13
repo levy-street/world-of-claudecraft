@@ -52,7 +52,9 @@ export class RiftDuelPainter {
     this.paintSide(parts.right, state.rightName, state.rightStamina, state.rightFrac, state);
     this.writers.setText(parts.phase, state.phaseText);
     this.writers.setText(parts.hint, state.hint);
-    this.writers.setDisplay(parts.hint, state.hint ? 'block' : 'none');
+    // The hint's text already holds its single-slot entry, so its visibility takes the
+    // keyed display slot (PainterHost: one facet per single-slot writer per element).
+    this.writers.setStyleProp(parts.hint, 'display', state.hint ? 'block' : 'none');
   }
 
   hide(): void {
