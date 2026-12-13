@@ -6074,6 +6074,24 @@ export const pl_PL: EnTranslations = {
       "harvestLineQty": "Oprawiasz: {name} x{qty}.",
       "harvestSpecimenLine": "Otrzymujesz też {name}.",
       "catchLine": "Wyciągasz: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Coś wzięło przynętę!",
       "gotAwayLine": "Uciekło.",
       "earlyReelLine": "Zacinasz zbyt wcześnie. Nic nie wzięło przynęty.",
@@ -6117,7 +6135,8 @@ export const pl_PL: EnTranslations = {
         "mining": "Potrzebujesz Górnictwa {skill}, by machnąć kilofem, który masz już w torbach.",
         "logging": "Potrzebujesz Wyrębu {skill}, by machnąć siekierą, którą masz już w torbach.",
         "herbalism": "Potrzebujesz Zielarstwa {skill}, by pracować sierpem, który masz już w torbach.",
-        "farming": "Potrzebujesz Uprawy {skill}, aby użyć motyki, którą masz już w torbach."
+        "farming": "Potrzebujesz Uprawy {skill}, aby użyć motyki, którą masz już w torbach.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Potrzebujesz umiejętności zbieractwa {skill}, by wykorzystać swoje najlepsze narzędzie.",
       "toolTierUnmetCorpse": "Potrzebujesz narzędzia zbieracza {tier} poziomu, by odzyskać najlepsze materiały.",
@@ -6387,7 +6406,8 @@ export const pl_PL: EnTranslations = {
         "gatherersCache": "Skrytka Zbieracza",
         "artisansEye": "Oko Rzemieślnika",
         "quickeningCharm": "Talizman Sprężystości",
-        "makersCharm": "Urok wytwórcy"
+        "makersCharm": "Urok wytwórcy",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Talizman narzędzia",
@@ -6395,11 +6415,15 @@ export const pl_PL: EnTranslations = {
           "gatherersCache": "+1 do uzysku za zbiór, gdy naładowane.",
           "artisansEye": "Podnosi gatunek zbioru o 1 poziom narzędzia, gdy naładowane.",
           "quickeningCharm": "Skraca czas odnowienia węzła, który uruchamia.",
-          "makersCharm": "+2 plony przy każdym zbiorze po naładowaniu albo +1 dla narzędzia do uprawy."
+          "makersCharm": "+2 plony przy każdym zbiorze po naładowaniu albo +1 dla narzędzia do uprawy.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Osadź na narzędziu górniczym, drwalskim, zielarskim lub rolniczym w oknie Profesji. Zużywa się przy osadzeniu.",
         "charges": "Zaczyna z {base} ładunkami na pospolitym narzędziu (+{bonus} za każdy stopień rzadkości).",
         "landOnly": "Nie osadza się na wędkach.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Otwórz Profesje, aby osadzić to na narzędziu zbierackim."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const pl_PL: EnTranslations = {
         "readyOre": "Żyła rudy gotowa do wydobycia",
         "readyWood": "Drzewostan gotowy do wyrębu",
         "readyHerb": "Łan ziół gotowy do zebrania",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Żyła rudy gotowa do wydobycia, narzędzie niedostępne",
         "readyLockedWood": "Drzewostan gotowy do wyrębu, narzędzie niedostępne",
         "readyLockedHerb": "Łan ziół gotowy do zebrania, narzędzie niedostępne",
@@ -20779,6 +20805,9 @@ export const pl_PL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Skrytka Zbieracza"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Oko Rzemieślnika"

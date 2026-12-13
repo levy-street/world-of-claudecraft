@@ -6074,6 +6074,24 @@ export const ja_JP: EnTranslations = {
       "harvestLineQty": "{name}を{qty}個剥ぎ取った。",
       "harvestSpecimenLine": "さらに{name}を得た。",
       "catchLine": "{name}を釣り上げた",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "鏡マス",
+          "raw_bog_eel": "沼ウナギ",
+          "raw_stonescale_carp": "石鰭コイ",
+          "raw_deepbarb_catfish": "深棘ナマズ",
+          "raw_hollowgill_sturgeon": "空エラチョウザメ",
+          "raw_stillmere_salmon": "静湖サケ"
+        },
+        "shoal": "{fish}の小さな群れ",
+        "school": "{fish}の大群",
+        "rich": "小さな群れの2倍の魚がいる",
+        "regular": "普通：{fish}",
+        "prized": "珍魚：{fish}",
+        "rod": "ティア{tier}の釣り竿が必要",
+        "skill": "釣り{skill}が必要",
+        "empty": "ここの魚はすべて釣り尽くしました"
+      },
       "biteLine": "何かが食いついた！",
       "gotAwayLine": "逃げられてしまった。",
       "earlyReelLine": "巻き上げるのが早すぎた。まだ何も食いついていなかった。",
@@ -6117,7 +6135,8 @@ export const ja_JP: EnTranslations = {
         "mining": "バッグにある採掘ピッケルを振るうには採掘{skill}が必要です。",
         "logging": "バッグにある伐採斧を振るうには伐採{skill}が必要です。",
         "herbalism": "バッグにある薬草鎌を扱うには薬草学{skill}が必要です。",
-        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。"
+        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。",
+        "fishing": "ここで釣るには釣り{skill}が必要です。"
       },
       "wieldUnmetCorpse": "最高の道具を使いこなすには採集スキル{skill}が必要です。",
       "toolTierUnmetCorpse": "最高の素材を回収するにはティア{tier}の採集道具が必要です。",
@@ -6387,7 +6406,8 @@ export const ja_JP: EnTranslations = {
         "gatherersCache": "採集者の貯蔵袋",
         "artisansEye": "職人の眼",
         "quickeningCharm": "早戻りの護符",
-        "makersCharm": "匠のお守り"
+        "makersCharm": "匠のお守り",
+        "sunglintLure": "日映えのルアー"
       },
       "toolEffectTooltip": {
         "kind": "道具用の護符",
@@ -6395,11 +6415,15 @@ export const ja_JP: EnTranslations = {
           "gatherersCache": "充填中は採集ごとに産出+1。",
           "artisansEye": "充填中は収穫の品質がツール1段階ぶん上がる。",
           "quickeningCharm": "発動した資源ノードの再生タイマーを短縮する。",
-          "makersCharm": "充填中は採集ごとに産出+2、農具では+1。"
+          "makersCharm": "充填中は採集ごとに産出+2、農具では+1。",
+          "sunglintLure": "チャージがある間、かかった普通の魚は{chance}%の確率で珍魚になります。群れにいる珍魚の数には含まれません。"
         },
         "howToSlot": "専門技能ウィンドウから採掘・伐採・薬草学・農耕のツールに装着する。装着すると消費される。",
         "charges": "コモン品質のツールでは{base}回の充填から始まる（レア度が1段階上がるごとに+{bonus}回）。",
         "landOnly": "釣り竿には装着できない。",
+        "lureKind": "釣り用ルアー",
+        "lureHowToSlot": "専門技能ウィンドウで釣り竿に取り付けます。取り付けると消費されます。",
+        "lureOnly": "釣り竿専用。普通の魚がかかるたび、成否にかかわらずチャージを1消費します。珍魚、日映えの錦鯉、がらくたでは消費しません。",
         "openProfessions": "専門技能ウィンドウを開き、採集ツールに装着しよう。"
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const ja_JP: EnTranslations = {
         "readyOre": "採掘可能な鉱脈",
         "readyWood": "採集可能な木材",
         "readyHerb": "採集可能な薬草",
+        "fishSchool": "魚の群れ",
+        "closedFishSchool": "魚の群れ（釣れません）",
         "readyLockedOre": "採掘可能な鉱脈、道具未解放",
         "readyLockedWood": "採集可能な木材、道具未解放",
         "readyLockedHerb": "採集可能な薬草、道具未解放",
@@ -20779,6 +20805,9 @@ export const ja_JP: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者の貯蔵袋"
+      },
+      "sunglint_lure": {
+        "name": "日映えのルアー"
       },
       "artisans_eye": {
         "name": "職人の眼"

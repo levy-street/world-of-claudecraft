@@ -321,6 +321,9 @@ export function gatherDeniedLineKey(
   wieldProficiency?: number,
 ): TranslationKey {
   if (surface === 'fishing') {
+    if (wieldProficiency !== undefined && wieldProficiency > 0) {
+      return 'hudChrome.gathering.wieldUnmet.fishing';
+    }
     return requiredTier !== undefined && requiredTier > 1
       ? 'hudChrome.gathering.toolTierUnmet.fishing'
       : 'hudChrome.gathering.toolRequired.fishing';

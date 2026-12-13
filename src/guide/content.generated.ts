@@ -16232,6 +16232,49 @@ export const GUIDE_PROF_CRAFTS: GuideProfCraft[] = [
         }
       },
       {
+        "id": "recipe_sunglint_lure",
+        "name": "Sunglint Lure",
+        "skillReq": 25,
+        "tier": 1,
+        "station": "toolworks",
+        "acquisition": "trainer",
+        "feeCopper": 2500,
+        "materials": [
+          {
+            "itemId": "arcane_shard",
+            "name": "Chime Shard",
+            "count": 1
+          },
+          {
+            "itemId": "arcane_essence",
+            "name": "Chime Essence",
+            "count": 14
+          },
+          {
+            "itemId": "arcane_dust",
+            "name": "Chime Dust",
+            "count": 10
+          },
+          {
+            "itemId": "glimmerfin_koi",
+            "name": "Sunglint Koi",
+            "count": 2
+          }
+        ],
+        "output": {
+          "name": "Sunglint Lure",
+          "count": 1,
+          "quality": "rare"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 50,
+          "minimalAt": 75,
+          "zeroAt": 100
+        }
+      },
+      {
         "id": "recipe_lucent_reagent",
         "name": "Lucent Reagent",
         "skillReq": 75,

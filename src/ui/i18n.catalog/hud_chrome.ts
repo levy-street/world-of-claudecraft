@@ -8101,6 +8101,28 @@ export const hudChromeStrings = {
     // `caught` with count 1). A multi-fish catch would need the variant added
     // here, or the count would go unreported now that the hub line is gone.
     catchLine: 'You reel in: {name}',
+    // The school of fish hover and map tooltip
+    // (src/ui/hud/professions/fishing_school_tooltip.ts).
+    fishSchool: {
+      // The plain pool is a Shoal; the rich one, holding twice as much, a School.
+      // The prized fish as the pool's name wears it: no 'Raw', it is still swimming.
+      living: {
+        raw_mirror_trout: 'Mirror Trout',
+        raw_bog_eel: 'Bog Eel',
+        raw_stonescale_carp: 'Slatefin Carp',
+        raw_deepbarb_catfish: 'Deepbarb Catfish',
+        raw_hollowgill_sturgeon: 'Hollowgill Sturgeon',
+        raw_stillmere_salmon: 'Stillmere Salmon',
+      },
+      shoal: '{fish} Shoal',
+      school: '{fish} School',
+      rich: 'Holds twice as many fish as a shoal',
+      regular: 'Common: {fish}',
+      prized: 'Prized: {fish}',
+      rod: 'Requires a tier {tier} fishing rod',
+      skill: 'Requires Fishing {skill}',
+      empty: 'You have caught all the fish here',
+    },
     // Bite minigame lines (Professions 2.0), rendered from the
     // text-free personal fishingBite / fishingGotAway SimEvents. biteLine
     // keeps the bite moment visible in the log (never sound-only,
@@ -8186,6 +8208,7 @@ export const hudChromeStrings = {
       logging: 'You need Logging {skill} to swing the axe already in your bags.',
       herbalism: 'You need Herbalism {skill} to work the sickle already in your bags.',
       farming: 'You need Farming {skill} to swing the hoe already in your bags.',
+      fishing: 'You need Fishing {skill} to fish here.',
     },
     // The corpse flavor of the wield arm: profession-neutral like its
     // tier-based sibling below.
@@ -8741,6 +8764,7 @@ export const hudChromeStrings = {
       artisansEye: "Artisan's Eye",
       quickeningCharm: 'Springback Charm',
       makersCharm: "Maker's Charm",
+      sunglintLure: 'Sunglint Lure',
     },
     // Tool-effect charm tooltip copy (src/ui/tool_effect_tooltip.ts): what each
     // charm does, how to slot it, and the charge ladder. Shared by item tooltips
@@ -8762,11 +8786,17 @@ export const hudChromeStrings = {
         // at +1 (FARM_EFFECT_BONUS_PICK_CAP, masterwrought DECISION C);
         // mining, logging and herbalism pay the catalog's full 2.
         makersCharm: '+2 yield per harvest while charged, or +1 on a farming tool.',
+        sunglintLure:
+          'While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds.',
       },
       howToSlot:
         'Slot onto a mining, logging, herbalism, or farming tool from the Professions window. Consumed when slotted.',
       charges: 'Starts with {base} charges on a common tool (+{bonus} per rarity rung).',
       landOnly: 'Does not slot on fishing rods.',
+      lureKind: 'Fishing lure',
+      lureHowToSlot: 'Slot onto a fishing rod from the Professions window. Consumed when slotted.',
+      lureOnly:
+        'Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.',
       openProfessions: 'Open Professions to slot this onto a gathering tool.',
     },
     // Mobile-station tool tooltip copy (src/ui/hud/professions/mobile_station_tooltip.ts):

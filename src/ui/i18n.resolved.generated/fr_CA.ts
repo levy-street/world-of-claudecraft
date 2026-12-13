@@ -6074,6 +6074,24 @@ export const fr_CA: EnTranslations = {
       "harvestLineQty": "Vous dépècez : {name} x{qty}.",
       "harvestSpecimenLine": "Vous récupérez aussi {name}.",
       "catchLine": "Vous remontez : {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Quelque chose mord à l'hameçon !",
       "gotAwayLine": "Il s'est échappé.",
       "earlyReelLine": "Vous remontez trop tôt. Rien n'avait mordu.",
@@ -6117,7 +6135,8 @@ export const fr_CA: EnTranslations = {
         "mining": "Vous avez besoin de Minage {skill} pour manier le pic déjà dans vos sacs.",
         "logging": "Vous avez besoin de Bûcheronnage {skill} pour manier la hache déjà dans vos sacs.",
         "herbalism": "Vous avez besoin d'Herboristerie {skill} pour manier la serpe déjà dans vos sacs.",
-        "farming": "Vous avez besoin de {skill} en culture pour manier la houe déjà dans vos sacs."
+        "farming": "Vous avez besoin de {skill} en culture pour manier la houe déjà dans vos sacs.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Vous avez besoin de {skill} en compétence de collecte pour mettre votre meilleur outil au travail.",
       "toolTierUnmetCorpse": "Vous avez besoin d'un outil de collecte de palier {tier} pour récupérer les meilleurs matériaux.",
@@ -6387,7 +6406,8 @@ export const fr_CA: EnTranslations = {
         "gatherersCache": "Cache du collecteur",
         "artisansEye": "Œil de l'artisan",
         "quickeningCharm": "Breloque à ressort",
-        "makersCharm": "Charme du fabricant"
+        "makersCharm": "Charme du fabricant",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Breloque d'outil",
@@ -6395,11 +6415,15 @@ export const fr_CA: EnTranslations = {
           "gatherersCache": "+1 rendement par récolte tant que l'effet est chargé.",
           "artisansEye": "Augmente la qualité de récolte d'un palier d'outil tant que l'effet est chargé.",
           "quickeningCharm": "Raccourcit le délai de réapparition du nœud qu'il déclenche.",
-          "makersCharm": "+2 de rendement par récolte quand la charge est active, ou +1 avec un outil de culture."
+          "makersCharm": "+2 de rendement par récolte quand la charge est active, ou +1 avec un outil de culture.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Sertissez-le sur un outil de Minage, de Bûcheronnage, d'Herboristerie ou d'Agriculture depuis la fenêtre Métiers. Consommé une fois serti.",
         "charges": "Commence avec {base} charges sur un outil commun (+{bonus} par échelon de rareté).",
         "landOnly": "Ne se sertit pas sur les cannes à pêche.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Ouvrez Métiers pour le sertir sur un outil de récolte."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const fr_CA: EnTranslations = {
         "readyOre": "Filon de minerai disponible",
         "readyWood": "Bosquet de bois disponible",
         "readyHerb": "Parcelle de plantes disponible",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Filon de minerai disponible, outil indisponible",
         "readyLockedWood": "Bosquet de bois disponible, outil indisponible",
         "readyLockedHerb": "Parcelle de plantes disponible, outil indisponible",
@@ -20779,6 +20805,9 @@ export const fr_CA: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Cache du collecteur"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Œil de l'artisan"

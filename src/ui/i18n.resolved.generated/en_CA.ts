@@ -6074,6 +6074,24 @@ export const en_CA: EnTranslations = {
       "harvestLineQty": "You harvest: {name} x{qty}.",
       "harvestSpecimenLine": "You also recover {name}.",
       "catchLine": "You reel in: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Something takes the bait!",
       "gotAwayLine": "It got away.",
       "earlyReelLine": "You reel in too soon. Nothing had taken the bait.",
@@ -6117,7 +6135,8 @@ export const en_CA: EnTranslations = {
         "mining": "You need Mining {skill} to swing the pick already in your bags.",
         "logging": "You need Logging {skill} to swing the axe already in your bags.",
         "herbalism": "You need Herbalism {skill} to work the sickle already in your bags.",
-        "farming": "You need Farming {skill} to swing the hoe already in your bags."
+        "farming": "You need Farming {skill} to swing the hoe already in your bags.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "You need gathering skill {skill} to put your finest tool to work.",
       "toolTierUnmetCorpse": "You need a tier {tier} gathering tool to recover the finest materials.",
@@ -6387,7 +6406,8 @@ export const en_CA: EnTranslations = {
         "gatherersCache": "Gatherer's Cache",
         "artisansEye": "Artisan's Eye",
         "quickeningCharm": "Springback Charm",
-        "makersCharm": "Maker's Charm"
+        "makersCharm": "Maker's Charm",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Tool charm",
@@ -6395,11 +6415,15 @@ export const en_CA: EnTranslations = {
           "gatherersCache": "+1 yield per harvest while charged.",
           "artisansEye": "Raises the harvest grade by 1 tool tier while charged.",
           "quickeningCharm": "Shortens the node respawn timer it triggers.",
-          "makersCharm": "+2 yield per harvest while charged, or +1 on a farming tool."
+          "makersCharm": "+2 yield per harvest while charged, or +1 on a farming tool.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Slot onto a mining, logging, herbalism, or farming tool from the Professions window. Consumed when slotted.",
         "charges": "Starts with {base} charges on a common tool (+{bonus} per rarity rung).",
         "landOnly": "Does not slot on fishing rods.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Open Professions to slot this onto a gathering tool."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const en_CA: EnTranslations = {
         "readyOre": "Ready ore node",
         "readyWood": "Ready wood node",
         "readyHerb": "Ready herb node",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Ready ore node, tool locked",
         "readyLockedWood": "Ready wood node, tool locked",
         "readyLockedHerb": "Ready herb node, tool locked",
@@ -20779,6 +20805,9 @@ export const en_CA: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Gatherer's Cache"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Artisan's Eye"

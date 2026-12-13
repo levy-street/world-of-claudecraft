@@ -6074,6 +6074,24 @@ export const da_DK: EnTranslations = {
       "harvestLineQty": "Du høster: {name} x{qty}.",
       "harvestSpecimenLine": "Du får også {name}.",
       "catchLine": "Du hiver ind: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Noget tager madden!",
       "gotAwayLine": "Det slap væk.",
       "earlyReelLine": "Du hiver ind for tidligt. Der var intet, der havde taget madden.",
@@ -6117,7 +6135,8 @@ export const da_DK: EnTranslations = {
         "mining": "Du har brug for Minedrift {skill} for at svinge den hakke, du allerede har i taskerne.",
         "logging": "Du har brug for Skovhugst {skill} for at svinge den økse, du allerede har i taskerne.",
         "herbalism": "Du har brug for Urtekundskab {skill} for at bruge den segl, du allerede har i taskerne.",
-        "farming": "Du behøver landbrugsfærdighed {skill} for at bruge hakken i dine tasker."
+        "farming": "Du behøver landbrugsfærdighed {skill} for at bruge hakken i dine tasker.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Du har brug for indsamlingsfærdighed {skill} for at sætte dit fineste værktøj i arbejde.",
       "toolTierUnmetCorpse": "Du har brug for et niveau {tier} indsamlingsværktøj for at genvinde de fineste materialer.",
@@ -6387,7 +6406,8 @@ export const da_DK: EnTranslations = {
         "gatherersCache": "Indsamlerens Depot",
         "artisansEye": "Håndværkerens Øje",
         "quickeningCharm": "Fjedrende Amulet",
-        "makersCharm": "Magerens charme"
+        "makersCharm": "Magerens charme",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Værktøjsamulet",
@@ -6395,11 +6415,15 @@ export const da_DK: EnTranslations = {
           "gatherersCache": "+1 udbytte pr. høst, mens den er opladet.",
           "artisansEye": "Hæver høstkvaliteten med 1 værktøjsniveau, mens den er opladet.",
           "quickeningCharm": "Forkorter genskabelsestiden for den ressourcekilde, effekten udløses på.",
-          "makersCharm": "+2 udbytte pr. høst når den er ladet, eller +1 på et landbrugsredskab."
+          "makersCharm": "+2 udbytte pr. høst når den er ladet, eller +1 på et landbrugsredskab.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Sæt den i et minedrifts-, skovhugst-, urtekundskabs- eller landbrugsværktøj fra Erhverv-vinduet. Forbruges, når den sættes i.",
         "charges": "Starter med {base} ladninger på et almindeligt værktøj (+{bonus} pr. sjældenhedstrin).",
         "landOnly": "Kan ikke sættes i fiskestænger.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Åbn Erhverv for at sætte denne i et indsamlingsværktøj."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const da_DK: EnTranslations = {
         "readyOre": "Tilgængelig malmåre",
         "readyWood": "Tilgængelig tømmerlund",
         "readyHerb": "Tilgængelig urteplet",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Tilgængelig malmåre, værktøj låst",
         "readyLockedWood": "Tilgængelig tømmerlund, værktøj låst",
         "readyLockedHerb": "Tilgængelig urteplet, værktøj låst",
@@ -20779,6 +20805,9 @@ export const da_DK: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Indsamlerens Gemme"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Håndværkerens Øje"

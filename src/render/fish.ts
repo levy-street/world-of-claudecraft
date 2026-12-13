@@ -48,6 +48,12 @@ if (typeof window !== 'undefined') {
   );
 }
 
+/** The leaping fish body, null until its deferred preload lands. Shared by the
+ *  schools of fish (fish_schools.ts), which instance it. */
+export function loadedLeapingFish(): THREE.Group | null {
+  return loadedFishGltf;
+}
+
 /** Test-only window into the preload asset (mirrors props.ts). The setter lets
  *  a test drive the post-preload body swap without a loader or a GPU. */
 export const fishPreloadInternalsForTest = {
@@ -76,7 +82,14 @@ export type FishCompileGate = (root: THREE.Object3D) => Promise<unknown>;
 export interface FishView {
   group: THREE.Group;
   /** per-frame: advance leaps and recycle idle fish near the player */
-  update(px: number, pz: number, dt: number): void;
+  /** With `schools` given, fish only ever leap inside one of them: a leap is how
+   *  an angler spots fishable water, so it must never happen anywhere else. */
+  update(
+    px: number,
+    pz: number,
+    dt: number,
+    schools?: readonly { readonly x: number; readonly z: number }[],
+  ): void;
   /** Install (or clear) the renderer's live compile gate. Install it before the
    *  first `update()`; without one the GLB body swaps in as soon as the preload
    *  has resolved (previous behaviour, and what headless hosts and tests get). */
@@ -210,7 +223,17 @@ export function buildFish(
   }
 
   // place a fish's next leap at deep water near the player; false = none found
+  let stocked: readonly { readonly x: number; readonly z: number }[] | undefined;
   const seekWater = (f: Fish, px: number, pz: number): boolean => {
+    if (stocked) {
+      const near = stocked.filter((s) => Math.hypot(s.x - px, s.z - pz) < SPAWN_RADIUS);
+      if (near.length === 0) return false;
+      const s = near[Math.floor(rng() * near.length)];
+      f.heading = rng() * Math.PI * 2;
+      f.ox = s.x + (rng() - 0.5) * 2.4 - Math.sin(f.heading) * 1.2;
+      f.oz = s.z + (rng() - 0.5) * 2.4 - Math.cos(f.heading) * 1.2;
+      return isLeapableWater(f.ox, f.oz, depthAt);
+    }
     for (let t = 0; t < PLACE_TRIES; t++) {
       const ang = rng() * Math.PI * 2;
       const r = MIN_RADIUS + rng() * (SPAWN_RADIUS - MIN_RADIUS);
@@ -272,7 +295,8 @@ export function buildFish(
     setCompileGate(gate: FishCompileGate | null): void {
       compileGate = gate;
     },
-    update(px: number, pz: number, dt: number): void {
+    update(px, pz, dt, schools): void {
+      stocked = schools;
       const gltf = loadedFishGltf;
       if (gltf && glbState === 'waiting') beginGlbSwap(gltf);
       if (prewarm && glbState !== 'linking') {

@@ -6074,6 +6074,24 @@ export const cs_CZ: EnTranslations = {
       "harvestLineQty": "Sklízíte: {name} x{qty}.",
       "harvestSpecimenLine": "Také získáváte {name}.",
       "catchLine": "Vytahuješ: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Něco zabralo!",
       "gotAwayLine": "Ta ti unikla.",
       "earlyReelLine": "Zatahuješ příliš brzy. Nic nebralo návnadu.",
@@ -6117,7 +6135,8 @@ export const cs_CZ: EnTranslations = {
         "mining": "K máchnutí krumpáčem, který už máš v batozích, potřebuješ Těžbu {skill}.",
         "logging": "K máchnutí sekerou, kterou už máš v batozích, potřebuješ Dřevorubectví {skill}.",
         "herbalism": "K práci se srpem, který už máš v batozích, potřebuješ Bylinkářství {skill}.",
-        "farming": "Potřebuješ dovednost Farmaření {skill}, abys použil(a) motyku v brašnách."
+        "farming": "Potřebuješ dovednost Farmaření {skill}, abys použil(a) motyku v brašnách.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "K využití svého nejlepšího nástroje potřebuješ sběračskou dovednost {skill}.",
       "toolTierUnmetCorpse": "K získání nejjemnějších materiálů potřebuješ sběračský nástroj úrovně {tier}.",
@@ -6387,7 +6406,8 @@ export const cs_CZ: EnTranslations = {
         "gatherersCache": "Sběračova skrýš",
         "artisansEye": "Řemeslníkovo oko",
         "quickeningCharm": "Odpružení",
-        "makersCharm": "Kouzlo výrobce"
+        "makersCharm": "Kouzlo výrobce",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Amulet nástroje",
@@ -6395,11 +6415,15 @@ export const cs_CZ: EnTranslations = {
           "gatherersCache": "+1 výnos za sklizeň, dokud je nabito.",
           "artisansEye": "Dokud je nabito, zvyšuje jakost sklizně o 1 stupeň nástroje.",
           "quickeningCharm": "Zkracuje časovač obnovy naleziště, který spustí.",
-          "makersCharm": "+2 výnos za sklizeň při nabití, nebo +1 u farmářského nástroje."
+          "makersCharm": "+2 výnos za sklizeň při nabití, nebo +1 u farmářského nástroje.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Vlož do hornického, dřevorubeckého, bylinkářského nebo zemědělského nástroje z okna Profese. Při vložení se spotřebuje.",
         "charges": "Na běžném nástroji začíná s {base} nabitími (+{bonus} za každý stupeň vzácnosti).",
         "landOnly": "Nelze vložit do rybářských prutů.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Otevři Profese a vlož ho do sběračského nástroje."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const cs_CZ: EnTranslations = {
         "readyOre": "Dostupná rudná žíla",
         "readyWood": "Dostupná skupina stromů",
         "readyHerb": "Dostupný porost bylin",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Dostupná rudná žíla, potřebný nástroj je uzamčený",
         "readyLockedWood": "Dostupná skupina stromů, potřebný nástroj je uzamčený",
         "readyLockedHerb": "Dostupný porost bylin, potřebný nástroj je uzamčený",
@@ -20779,6 +20805,9 @@ export const cs_CZ: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Sběračova skrýš"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Řemeslníkovo oko"

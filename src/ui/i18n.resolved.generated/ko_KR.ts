@@ -6074,6 +6074,24 @@ export const ko_KR: EnTranslations = {
       "harvestLineQty": "{name}을(를) {qty}개 채취했습니다.",
       "harvestSpecimenLine": "추가로 {name}을(를) 얻었습니다.",
       "catchLine": "{name}을(를) 낚아 올렸습니다",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "거울송어",
+          "raw_bog_eel": "늪지 뱀장어",
+          "raw_stonescale_carp": "석판지느러미 잉어",
+          "raw_deepbarb_catfish": "심가시 메기",
+          "raw_hollowgill_sturgeon": "빈아가미 철갑상어",
+          "raw_stillmere_salmon": "고요호 연어"
+        },
+        "shoal": "{fish} 작은 떼",
+        "school": "{fish} 큰 떼",
+        "rich": "작은 떼보다 물고기가 두 배 많음",
+        "regular": "일반: {fish}",
+        "prized": "진귀: {fish}",
+        "rod": "{tier}단계 낚싯대 필요",
+        "skill": "낚시 {skill} 필요",
+        "empty": "이곳의 물고기를 모두 낚았습니다"
+      },
       "biteLine": "무언가 미끼를 물었습니다!",
       "gotAwayLine": "놓쳐 버렸습니다.",
       "earlyReelLine": "너무 일찍 줄을 감았습니다. 아직 아무것도 미끼를 물지 않았습니다.",
@@ -6117,7 +6135,8 @@ export const ko_KR: EnTranslations = {
         "mining": "가방에 있는 곡괭이를 휘두르려면 채광 {skill}이(가) 필요합니다.",
         "logging": "가방에 있는 도끼를 휘두르려면 벌목 {skill}이(가) 필요합니다.",
         "herbalism": "가방에 있는 낫을 다루려면 약초학 {skill}이(가) 필요합니다.",
-        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다."
+        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다.",
+        "fishing": "이곳에서 낚시하려면 낚시 {skill}이(가) 필요합니다."
       },
       "wieldUnmetCorpse": "최상급 도구를 제대로 다루려면 채집 기술 {skill}이(가) 필요합니다.",
       "toolTierUnmetCorpse": "최상급 재료를 회수하려면 {tier}티어 채집 도구가 필요합니다.",
@@ -6387,7 +6406,8 @@ export const ko_KR: EnTranslations = {
         "gatherersCache": "채집가의 주머니",
         "artisansEye": "장인의 눈",
         "quickeningCharm": "회복의 부적",
-        "makersCharm": "장인의 부적"
+        "makersCharm": "장인의 부적",
+        "sunglintLure": "햇빛 미끼"
       },
       "toolEffectTooltip": {
         "kind": "도구 부적",
@@ -6395,11 +6415,15 @@ export const ko_KR: EnTranslations = {
           "gatherersCache": "충전된 동안 채집당 획득량 +1.",
           "artisansEye": "충전된 동안 수확 등급이 도구 1단계만큼 올라갑니다.",
           "quickeningCharm": "발동한 자원 채집지의 재생성 시간을 단축합니다.",
-          "makersCharm": "충전된 동안 채집당 획득량 +2, 농기구에서는 +1."
+          "makersCharm": "충전된 동안 채집당 획득량 +2, 농기구에서는 +1.",
+          "sunglintLure": "충전이 남아 있으면 걸린 일반 물고기가 {chance}% 확률로 진귀한 물고기가 됩니다. 떼에 있는 진귀한 물고기 수에는 포함되지 않습니다."
         },
         "howToSlot": "전문 기술 창에서 채광, 벌목, 약초학, 농사 도구에 장착합니다. 장착 시 소모됩니다.",
         "charges": "일반 등급 도구에서는 {base}회 충전으로 시작합니다(희귀도 한 단계마다 +{bonus}회).",
         "landOnly": "낚싯대에는 장착할 수 없습니다.",
+        "lureKind": "낚시 미끼",
+        "lureHowToSlot": "전문 기술 창에서 낚싯대에 장착합니다. 장착하면 소모됩니다.",
+        "lureOnly": "낚싯대 전용. 일반 물고기가 걸릴 때마다 성공 여부와 관계없이 충전을 1회 소모합니다. 진귀한 물고기, 햇빛 비단잉어, 잡동사니는 소모하지 않습니다.",
         "openProfessions": "전문 기술 창을 열어 채집 도구에 장착하세요."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const ko_KR: EnTranslations = {
         "readyOre": "채광 가능한 광맥",
         "readyWood": "채집 가능한 목재",
         "readyHerb": "채집 가능한 약초",
+        "fishSchool": "물고기 떼",
+        "closedFishSchool": "물고기 떼, 낚시할 수 없음",
         "readyLockedOre": "채광 가능한 광맥, 도구 잠김",
         "readyLockedWood": "채집 가능한 목재, 도구 잠김",
         "readyLockedHerb": "채집 가능한 약초, 도구 잠김",
@@ -20779,6 +20805,9 @@ export const ko_KR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "채집가의 주머니"
+      },
+      "sunglint_lure": {
+        "name": "햇빛 미끼"
       },
       "artisans_eye": {
         "name": "장인의 눈"

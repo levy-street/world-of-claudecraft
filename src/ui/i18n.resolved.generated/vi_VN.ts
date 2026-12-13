@@ -6074,6 +6074,24 @@ export const vi_VN: EnTranslations = {
       "harvestLineQty": "Bạn thu hoạch: {name} x{qty}.",
       "harvestSpecimenLine": "Bạn cũng thu được {name}.",
       "catchLine": "Bạn giật cần: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Có thứ gì đó cắn mồi!",
       "gotAwayLine": "Nó thoát mất rồi.",
       "earlyReelLine": "Bạn giật cần quá sớm. Chưa có gì cắn mồi.",
@@ -6117,7 +6135,8 @@ export const vi_VN: EnTranslations = {
         "mining": "Bạn cần Khai mỏ {skill} để vung chiếc cuốc đã có trong túi.",
         "logging": "Bạn cần Đốn gỗ {skill} để vung chiếc rìu đã có trong túi.",
         "herbalism": "Bạn cần Thảo dược học {skill} để dùng chiếc liềm đã có trong túi.",
-        "farming": "Bạn cần Trồng trọt {skill} để vung cuốc trong túi."
+        "farming": "Bạn cần Trồng trọt {skill} để vung cuốc trong túi.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Bạn cần kỹ năng thu thập {skill} để dùng được công cụ tốt nhất của mình.",
       "toolTierUnmetCorpse": "Bạn cần công cụ thu thập bậc {tier} để lấy được nguyên liệu tốt nhất.",
@@ -6387,7 +6406,8 @@ export const vi_VN: EnTranslations = {
         "gatherersCache": "Kho Của Thợ Thu Thập",
         "artisansEye": "Mắt Nghệ Nhân",
         "quickeningCharm": "Bùa Hồi Nhanh",
-        "makersCharm": "Bùa của Thợ Chế Tác"
+        "makersCharm": "Bùa của Thợ Chế Tác",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Bùa Công Cụ",
@@ -6395,11 +6415,15 @@ export const vi_VN: EnTranslations = {
           "gatherersCache": "+1 sản lượng mỗi lần thu hoạch trong khi còn nạp.",
           "artisansEye": "Nâng bậc thu hoạch thêm 1 bậc công cụ trong khi còn nạp.",
           "quickeningCharm": "Rút ngắn thời gian hồi sinh của điểm tài nguyên mà nó kích hoạt.",
-          "makersCharm": "+2 sản lượng mỗi lần thu hoạch khi còn lượt, hoặc +1 trên dụng cụ trồng trọt."
+          "makersCharm": "+2 sản lượng mỗi lần thu hoạch khi còn lượt, hoặc +1 trên dụng cụ trồng trọt.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Gắn vào công cụ khai khoáng, đốn gỗ, thảo dược, hoặc nông nghiệp từ cửa sổ Nghề Nghiệp. Bị tiêu hao khi gắn.",
         "charges": "Bắt đầu với {base} lượt nạp trên một công cụ phổ thông (+{bonus} mỗi bậc hiếm).",
         "landOnly": "Không thể gắn vào cần câu.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Mở Nghề Nghiệp để gắn cái này vào một công cụ thu thập."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const vi_VN: EnTranslations = {
         "readyOre": "Mạch quặng sẵn sàng",
         "readyWood": "Cụm cây gỗ sẵn sàng",
         "readyHerb": "Khóm thảo dược sẵn sàng",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Mạch quặng sẵn sàng, dụng cụ chưa mở khóa",
         "readyLockedWood": "Cụm cây gỗ sẵn sàng, dụng cụ chưa mở khóa",
         "readyLockedHerb": "Khóm thảo dược sẵn sàng, dụng cụ chưa mở khóa",
@@ -20779,6 +20805,9 @@ export const vi_VN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Túi Trữ Của Thợ Thu Thập"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Con Mắt Nghệ Nhân"

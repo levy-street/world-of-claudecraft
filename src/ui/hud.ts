@@ -11774,6 +11774,7 @@ export class Hud {
             }),
             QUALITY_COLOR[ev.quality],
           );
+          if (ev.effectDepleted) this.showSelfNote(t('hudChrome.professions.toolEffectDepleted'));
           audio.fishReel();
           break;
         }

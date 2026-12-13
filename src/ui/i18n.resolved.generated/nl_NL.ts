@@ -6074,6 +6074,24 @@ export const nl_NL: EnTranslations = {
       "harvestLineQty": "Je oogst: {name} x{qty}.",
       "harvestSpecimenLine": "Je krijgt ook {name}.",
       "catchLine": "Je trekt in: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Er hapt iets naar het aas!",
       "gotAwayLine": "Hij ontsnapte.",
       "earlyReelLine": "Je haalt te vroeg binnen. Er had nog niets naar het aas gehapt.",
@@ -6117,7 +6135,8 @@ export const nl_NL: EnTranslations = {
         "mining": "Je hebt Mijnbouw {skill} nodig om het houweel in je tassen te zwaaien.",
         "logging": "Je hebt Houtkap {skill} nodig om de bijl in je tassen te zwaaien.",
         "herbalism": "Je hebt Kruidenkunde {skill} nodig om de sikkel in je tassen te hanteren.",
-        "farming": "Je hebt Landbouw {skill} nodig om de schoffel uit je tassen te gebruiken."
+        "farming": "Je hebt Landbouw {skill} nodig om de schoffel uit je tassen te gebruiken.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Je hebt verzamelvaardigheid {skill} nodig om je beste gereedschap aan het werk te zetten.",
       "toolTierUnmetCorpse": "Je hebt een rang {tier} verzamelgereedschap nodig om de fijnste materialen te verzamelen.",
@@ -6387,7 +6406,8 @@ export const nl_NL: EnTranslations = {
         "gatherersCache": "Verzamelaarsvoorraad",
         "artisansEye": "Ambachtsoog",
         "quickeningCharm": "Veerkrachtamulet",
-        "makersCharm": "Amulett van de Maker"
+        "makersCharm": "Amulett van de Maker",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Gereedschapsbedel",
@@ -6395,11 +6415,15 @@ export const nl_NL: EnTranslations = {
           "gatherersCache": "+1 opbrengst per oogst zolang het geladen is.",
           "artisansEye": "Verhoogt de oogstgraad met 1 gereedschapsrang zolang het geladen is.",
           "quickeningCharm": "Verkort de hergroeitijd van het grondstoffenpunt dat het activeert.",
-          "makersCharm": "+2 opbrengst per oogst zolang opgeladen, of +1 met een landbouwwerktuig."
+          "makersCharm": "+2 opbrengst per oogst zolang opgeladen, of +1 met een landbouwwerktuig.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Plaats op een mijnbouw-, houtkap-, kruidenkunde- of landbouwgereedschap vanuit het venster Beroepen. Wordt verbruikt bij plaatsing.",
         "charges": "Begint met {base} ladingen op een gewoon gereedschap (+{bonus} per zeldzaamheidsrang).",
         "landOnly": "Kan niet op hengels worden geplaatst.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Open Beroepen om dit op een verzamelgereedschap te plaatsen."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const nl_NL: EnTranslations = {
         "readyOre": "Beschikbare ertsader",
         "readyWood": "Beschikbare houtopstand",
         "readyHerb": "Beschikbaar kruidenveld",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Beschikbare ertsader, gereedschap vergrendeld",
         "readyLockedWood": "Beschikbare houtopstand, gereedschap vergrendeld",
         "readyLockedHerb": "Beschikbaar kruidenveld, gereedschap vergrendeld",
@@ -20779,6 +20805,9 @@ export const nl_NL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Buidel van de Verzamelaar"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Oog van de Ambachtsman"

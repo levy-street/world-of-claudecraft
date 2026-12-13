@@ -6074,6 +6074,24 @@ export const zh_CN: EnTranslations = {
       "harvestLineQty": "你剥取了：{name} x{qty}。",
       "harvestSpecimenLine": "你还获得了{name}。",
       "catchLine": "你钓上了：{name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "镜鳟鱼",
+          "raw_bog_eel": "沼泽鳗鱼",
+          "raw_stonescale_carp": "板鳍鲤鱼",
+          "raw_deepbarb_catfish": "深棘鲶鱼",
+          "raw_hollowgill_sturgeon": "空鳃鲟鱼",
+          "raw_stillmere_salmon": "静湖鲑鱼"
+        },
+        "shoal": "{fish}小鱼群",
+        "school": "{fish}大鱼群",
+        "rich": "鱼量是小鱼群的两倍",
+        "regular": "普通：{fish}",
+        "prized": "珍贵：{fish}",
+        "rod": "需要{tier}级鱼竿",
+        "skill": "需要钓鱼{skill}",
+        "empty": "你已钓完这里的所有鱼"
+      },
       "biteLine": "有东西上钩了！",
       "gotAwayLine": "它跑掉了。",
       "earlyReelLine": "收线太早了，还没有鱼上钩。",
@@ -6117,7 +6135,8 @@ export const zh_CN: EnTranslations = {
         "mining": "你需要采矿{skill}才能挥动背包里已有的采矿镐。",
         "logging": "你需要伐木{skill}才能挥动背包里已有的伐木斧。",
         "herbalism": "你需要草药学{skill}才能使用背包里已有的草药镰。",
-        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。"
+        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。",
+        "fishing": "你需要钓鱼{skill}才能在此垂钓。"
       },
       "wieldUnmetCorpse": "你需要采集技能{skill}才能让最上等的工具派上用场。",
       "toolTierUnmetCorpse": "你需要{tier}阶采集工具才能取得最上等的材料。",
@@ -6387,7 +6406,8 @@ export const zh_CN: EnTranslations = {
         "gatherersCache": "采集者储囊",
         "artisansEye": "匠人之眼",
         "quickeningCharm": "回春符",
-        "makersCharm": "匠人护符"
+        "makersCharm": "匠人护符",
+        "sunglintLure": "日辉鱼饵"
       },
       "toolEffectTooltip": {
         "kind": "工具符咒",
@@ -6395,11 +6415,15 @@ export const zh_CN: EnTranslations = {
           "gatherersCache": "充能期间每次采集产出+1。",
           "artisansEye": "充能期间将收获品级提升1个工具等级。",
           "quickeningCharm": "缩短其触发的资源节点重生计时。",
-          "makersCharm": "充能期间每次采集产出+2，在农具上为+1。"
+          "makersCharm": "充能期间每次采集产出+2，在农具上为+1。",
+          "sunglintLure": "有充能时，每条上钩的普通鱼有{chance}%的几率变为珍贵鱼，且不计入鱼群原有的珍贵鱼数量。"
         },
         "howToSlot": "在专业窗口中将其镶嵌到采矿、伐木、草药学或耕作工具上。镶嵌后即消耗。",
         "charges": "普通品质工具初始有{base}次充能（稀有度每升一级+{bonus}次）。",
         "landOnly": "无法镶嵌到鱼竿上。",
+        "lureKind": "钓鱼鱼饵",
+        "lureHowToSlot": "在专业窗口中装到鱼竿上。装上后消耗。",
+        "lureOnly": "仅限鱼竿。每条上钩的普通鱼都会消耗1次充能，无论是否成功。珍贵鱼、日辉锦鲤和杂物不消耗。",
         "openProfessions": "打开专业窗口，将其镶嵌到采集工具上。"
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const zh_CN: EnTranslations = {
         "readyOre": "可采集矿点",
         "readyWood": "可采伐木材点",
         "readyHerb": "可采集草药点",
+        "fishSchool": "鱼群",
+        "closedFishSchool": "鱼群，你无法垂钓",
         "readyLockedOre": "可采集矿点，工具未解锁",
         "readyLockedWood": "可采伐木材点，工具未解锁",
         "readyLockedHerb": "可采集草药点，工具未解锁",
@@ -20779,6 +20805,9 @@ export const zh_CN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "采集者储囊"
+      },
+      "sunglint_lure": {
+        "name": "日辉鱼饵"
       },
       "artisans_eye": {
         "name": "匠人之眼"

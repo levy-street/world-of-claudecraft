@@ -6,6 +6,12 @@
 // prior mirror) can be read and tested in one place, following the
 // bank_snapshot_wire.ts precedent.
 
+import {
+  decodeFishingSchoolRows,
+  type FishedOutSchools,
+  type FishingSchoolView,
+  NO_FISHED_OUT_SCHOOLS,
+} from '../sim/professions/fishing_schools';
 import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import {
   parseTownFocusPendingView,
@@ -38,6 +44,8 @@ export interface ProfessionsSelfMirrors {
   gatheringProficiency: Record<string, number>;
   toolEffectSlots: readonly ToolEffectSlotView[];
   harvestPreference: HarvestPreference | null;
+  fishingSchools: readonly FishingSchoolView[];
+  fishedOutSchools: FishedOutSchools;
   townFocusPending: TownFocusPendingView | null;
   gatheringGoal: GatheringGoalView | null;
   myFarmPlots: readonly FarmPlotView[];
@@ -60,6 +68,8 @@ export function applyProfessionsSelfMirror(
     gprof?: Record<string, number> | null;
     tslot?: readonly ToolEffectSlotView[] | null;
     hpref?: unknown;
+    fsch?: unknown;
+    fout?: FishedOutSchools | null;
     tfpend?: unknown;
     ggoal?: unknown;
     fplot?: readonly FarmPlotView[] | null;
@@ -95,6 +105,8 @@ export function applyProfessionsSelfMirror(
   // the shared strict wire leaf, which refuses a malformed frame to null
   // rather than rendering a partial or stale projection.
   if (s.ggoal !== undefined) target.gatheringGoal = decodeGatheringGoalWire(s.ggoal);
+  if (s.fsch !== undefined) target.fishingSchools = decodeFishingSchoolRows(s.fsch);
+  if (s.fout !== undefined) target.fishedOutSchools = s.fout ?? NO_FISHED_OUT_SCHOOLS;
   if (s.fplot !== undefined) target.myFarmPlots = s.fplot ?? [];
   if (s.prof !== undefined) target.professionsState = s.prof ?? { skills: [] };
   if (s.cprof !== undefined && s.cprof) {

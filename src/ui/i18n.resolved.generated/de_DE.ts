@@ -6074,6 +6074,24 @@ export const de_DE: EnTranslations = {
       "harvestLineQty": "Ihr häutet: {name} x{qty}.",
       "harvestSpecimenLine": "Ihr erhaltet außerdem {name}.",
       "catchLine": "Du holst ein: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Etwas nimmt den Köder!",
       "gotAwayLine": "Es ist entkommen.",
       "earlyReelLine": "Du holst zu früh ein. Nichts hatte angebissen.",
@@ -6117,7 +6135,8 @@ export const de_DE: EnTranslations = {
         "mining": "Du brauchst Bergbau {skill}, um die Spitzhacke in deinen Taschen zu schwingen.",
         "logging": "Du brauchst Holzfällen {skill}, um die Axt in deinen Taschen zu schwingen.",
         "herbalism": "Du brauchst Kräuterkunde {skill}, um die Sichel in deinen Taschen zu führen.",
-        "farming": "Du brauchst Pflanzenfertigkeit {skill}, um die bereits in deinen Taschen befindliche Hacke zu schwingen."
+        "farming": "Du brauchst Pflanzenfertigkeit {skill}, um die bereits in deinen Taschen befindliche Hacke zu schwingen.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Du brauchst Sammelfertigkeit {skill}, um dein bestes Werkzeug einzusetzen.",
       "toolTierUnmetCorpse": "Du brauchst ein Sammelwerkzeug der Stufe {tier}, um die feinsten Materialien zu gewinnen.",
@@ -6387,7 +6406,8 @@ export const de_DE: EnTranslations = {
         "gatherersCache": "Vorrat des Sammlers",
         "artisansEye": "Auge des Handwerkers",
         "quickeningCharm": "Federkraft-Talisman",
-        "makersCharm": "Talisman des Handwerkers"
+        "makersCharm": "Talisman des Handwerkers",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Werkzeug-Talisman",
@@ -6395,11 +6415,15 @@ export const de_DE: EnTranslations = {
           "gatherersCache": "+1 Ertrag pro Ernte, solange aufgeladen.",
           "artisansEye": "Erhöht die Erntegüte um eine Werkzeugstufe, solange aufgeladen.",
           "quickeningCharm": "Verkürzt die Zeit, bis der ausgelöste Knoten nachwächst.",
-          "makersCharm": "+2 Ertrag pro Ernte bei Ladung oder +1 an einem Landwirtschaftswerkzeug."
+          "makersCharm": "+2 Ertrag pro Ernte bei Ladung oder +1 an einem Landwirtschaftswerkzeug.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Auf ein Bergbau-, Holzfäller-, Kräuterkunde- oder Landwirtschafts-Werkzeug im Berufe-Fenster einsetzen. Wird beim Einsetzen verbraucht.",
         "charges": "Startet mit {base} Ladungen auf einem gewöhnlichen Werkzeug (+{bonus} pro Seltenheitsstufe).",
         "landOnly": "Lässt sich nicht auf Angelruten einsetzen.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Öffne die Berufe, um dies auf ein Sammelwerkzeug einzusetzen."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const de_DE: EnTranslations = {
         "readyOre": "Verfügbare Erzader",
         "readyWood": "Verfügbare Baumgruppe",
         "readyHerb": "Verfügbare Kräuterpflanze",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Verfügbare Erzader, Werkzeug gesperrt",
         "readyLockedWood": "Verfügbare Baumgruppe, Werkzeug gesperrt",
         "readyLockedHerb": "Verfügbare Kräuterpflanze, Werkzeug gesperrt",
@@ -20779,6 +20805,9 @@ export const de_DE: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Hort des Sammlers"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Auge des Handwerkers"

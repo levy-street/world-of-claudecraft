@@ -740,7 +740,9 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'f79dd14b173b432d7056d797f2184116e645d03474c03ef9d8000cdeb5dd80b9';
+  // Re-minted for fishing schools (feature/fishing-schools): the fish-school renderer moved the
+  // renderer leaf. No capture was retaken.
+  '97e9cf504b5b4c57d6134968dc03163707d14764b0b38f9ae41d0b25c3687f77';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

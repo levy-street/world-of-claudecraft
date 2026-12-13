@@ -70,6 +70,7 @@ import { type PlayerMeta, Sim } from '../src/sim/sim';
 import { DT, type Entity, FISHING_CAST_ID, GATHER_CAST_ID, type SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 import { bareClient } from './helpers/bare_client';
+import { floodWater, zoneTierFish } from './helpers/stock_water';
 
 function makeSim(seed = 467): Sim {
   return new Sim({ seed, playerClass: 'warrior', autoEquip: true });
@@ -134,6 +135,7 @@ function teleportToValeShore(sim: Sim): void {
   const pz = LAKE.z - LAKE.radius - 2;
   teleportTo(sim, LAKE.x, pz);
   sim.player.facing = Math.atan2(0, LAKE.z - pz);
+  floodWater(sim);
 }
 
 // Live-loop cast: startFishing draws the ONE hidden bite delay, the
@@ -168,6 +170,13 @@ function catchSequenceLive(sim: Sim, meta: PlayerMeta, n: number): (string | nul
   return out;
 }
 
+// Since the fishing schools the table still owns WHICH SLICE a draw lands in (a fish,
+// weed, koi, empty hook), but the fish itself comes out of the pool's share, so these
+// walks read: fraction of the fish slice below 0.2 is the prized trout, the rest the
+// perch (floodWater holds 500,000 prized to 2,000,000 regular). Each was re-derived
+// from the recorded draws and the weights below, independently of the live path, and
+// matched it. The exact cells where the bands part are pinned by "the three literal
+// walks really do diverge".
 // The literal band-0 catch sequence at seed 36 under the LIVE loop: each
 // session consumes TWO draws, draw 2i the hidden bite delay and draw 2i+1 the
 // table walk against the band-0 Vale rows (trout 46 / perch 31 / weed 12 /
@@ -188,10 +197,10 @@ const B0_SEQ_36: (string | null)[] = [
   WEED,
   null,
   PERCH,
-  TROUT,
+  PERCH,
   PERCH,
   WEED,
-  TROUT,
+  PERCH,
   null,
   null,
   TROUT,
@@ -199,14 +208,14 @@ const B0_SEQ_36: (string | null)[] = [
   PERCH,
   WEED,
   PERCH,
-  TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
   PERCH,
   TROUT,
+  PERCH,
+  PERCH,
+  PERCH,
+  TROUT,
+  PERCH,
+  PERCH,
   PERCH,
   null,
   PERCH,
@@ -215,15 +224,9 @@ const B0_SEQ_36: (string | null)[] = [
 
 // The literal band-1 live-loop sequence for the SAME seed with fishing
 // proficiency 150 (band-1 Vale weights trout 49 / perch 32 / weed 8 / koi 3 /
-// null 8). It first diverges from B0_SEQ_36 at index 6 (the perch where band 0
-// draws tangled weed: the junk row falls 12 to 8, so the perch span's ceiling
-// climbs 77 to 81 and swallows that draw), again at 9 by the same step, and at
-// 14 (trout where band 0 draws a perch: the trout row rises 46 to 49), so
-// matching the full 30-cast walk proves the live path actually switched
-// tables; index 7 is the hunted band DISCRIMINATOR against band 2 (the tangled
-// weed here, the rare koi there). The divergence is asserted rather than
-// described: see the discriminator pin below, which fails if the walks ever
-// collapse onto each other.
+// null 8). It parts from B0_SEQ_36 at 7, 9, 11 and 25 (9 the
+// perch where band 0 draws tangled weed, 11 the koi where band 0 draws nothing), so
+// matching the full 30-cast walk proves the live path switched tables.
 const B1_SEQ_36: (string | null)[] = [
   PERCH,
   TROUT,
@@ -235,7 +238,7 @@ const B1_SEQ_36: (string | null)[] = [
   TROUT,
   PERCH,
   PERCH,
-  TROUT,
+  PERCH,
   KOI,
   null,
   TROUT,
@@ -243,11 +246,11 @@ const B1_SEQ_36: (string | null)[] = [
   PERCH,
   WEED,
   PERCH,
+  PERCH,
   TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
+  PERCH,
+  PERCH,
+  PERCH,
   TROUT,
   PERCH,
   TROUT,
@@ -259,14 +262,10 @@ const B1_SEQ_36: (string | null)[] = [
 
 // The literal band-2 live-loop sequence for the SAME seed with fishing
 // proficiency 200 (band-2 Vale weights trout 50 / perch 34 / weed 4 / koi 6 /
-// null 6) against the same interleaved stream. It diverges, decisively, from
-// BOTH the band-0 and band-1 walks at index 7: that table draw lands where
-// the lower bands yield tangled weed but band 2 yields the rare koi (the junk
-// row falls 8 to 4 while the koi row rises 3 to 6, so the koi span's floor
-// drops 89 to 88 and takes that draw, the hunted divergence cell under the
-// two-draw stream), so matching this sequence proves the live path resolved
-// FISHING_TABLES_BY_BAND[2], not a band-1 collapse (the top-band wiring was
-// previously unpinned on the live path).
+// null 6) against the same interleaved stream. It parts from
+// BOTH lower walks at 4 and 16: there the draw lands where the lower bands yield
+// tangled weed and band 2 yields the perch (the junk row falls 8 to 4), so matching
+// it proves the live path resolved FISHING_TABLES_BY_BAND[2], not a band-1 collapse.
 const B2_SEQ_36: (string | null)[] = [
   PERCH,
   TROUT,
@@ -278,7 +277,7 @@ const B2_SEQ_36: (string | null)[] = [
   TROUT,
   PERCH,
   PERCH,
-  TROUT,
+  PERCH,
   KOI,
   null,
   TROUT,
@@ -286,11 +285,11 @@ const B2_SEQ_36: (string | null)[] = [
   PERCH,
   PERCH,
   PERCH,
+  PERCH,
   TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
-  TROUT,
+  PERCH,
+  PERCH,
+  PERCH,
   TROUT,
   PERCH,
   TROUT,
@@ -750,8 +749,9 @@ describe('fishing catch gain schedule (Professions 2.0)', () => {
     const sim = makeSim(467);
     const meta = sim.meta(sim.playerId)!;
     sim.addItem('ironreel_fishing_rod', 1);
-    teleportToDeepfenShore(sim, meta);
+    floodWater(sim, zoneTierFish);
     meta.gatheringProficiency.fishing = 120;
+    teleportToDeepfenShore(sim, meta);
     // The Mirefen-EXCLUSIVE band-1 rows, off the live table: a silent fallback
     // to the Vale rows (the zone key the table pick falls back to) must not be
     // mistakable for a Mirefen catch, and the koi sits in both tables.
@@ -1441,13 +1441,13 @@ describe('fishing table structure (pin 5)', () => {
     expect(B0_SEQ_36[9]).not.toBe(B1_SEQ_36[9]);
     expect(B1_SEQ_36[4]).not.toBe(B2_SEQ_36[4]);
     // The EXACT divergence sets, so every comment naming an index is held to
-    // the recording rather than trusted: bands 0 and 1 part at 9 and 11
-    // only; the two upper bands part at 4 and 16. Both sets sit inside the first
+    // the recording rather than trusted: bands 0 and 1 part at 7, 9, 11
+    // and 25; the two upper bands at 4 and 16. Both sets start inside the first
     // twelve sessions, which is what makes the 12-session slice below decisive.
     const differing01 = B0_SEQ_36.map((v, i) => (v === B1_SEQ_36[i] ? -1 : i)).filter(
       (i) => i >= 0,
     );
-    expect(differing01).toEqual([9, 11]);
+    expect(differing01).toEqual([7, 9, 11, 25]);
     const differing = B1_SEQ_36.map((v, i) => (v === B2_SEQ_36[i] ? -1 : i)).filter((i) => i >= 0);
     expect(differing).toEqual([4, 16]);
     // The 12-session slice pins band 0 against band 2 directly, so record where
@@ -1455,7 +1455,7 @@ describe('fishing table structure (pin 5)', () => {
     const differing02 = B0_SEQ_36.map((v, i) => (v === B2_SEQ_36[i] ? -1 : i)).filter(
       (i) => i >= 0,
     );
-    expect(differing02).toEqual([4, 9, 11, 16]);
+    expect(differing02).toEqual([4, 7, 9, 11, 16, 25]);
   });
 
   it('FISHING_TABLES is the identical band-0 object (alias identity, not a copy)', () => {
@@ -1518,7 +1518,7 @@ describe('fishing band selection liveness (pin 6)', () => {
     // rod-independent given the band.
     sim.addItem('ironreel_fishing_rod', 1);
     teleportToValeShore(sim);
-    // B1_SEQ_36 first diverges from B0_SEQ_36 at index 6 for the same rng
+    // B1_SEQ_36 first diverges from B0_SEQ_36 at index 7 for the same rng
     // stream, so this full-walk match proves the live path actually switched
     // tables.
     expect(catchSequenceLive(sim, meta, 30)).toEqual(B1_SEQ_36);
@@ -1531,7 +1531,7 @@ describe('fishing band selection liveness (pin 6)', () => {
     // Band 2 needs the tier-3 rod (band b requires tool tier b + 1).
     sim.addItem('silverstream_fishing_rod', 1);
     teleportToValeShore(sim);
-    // Index 7 is the hunted band-discriminating cell (the rare koi here, where
+    // Indices 4 and 16 are the band-discriminating cells (the perch here, where
     // both lower tables yield tangled weed; see the B2_SEQ_36 derivation
     // comment), so this match proves the live path resolved the TOP band, not
     // a band-1 collapse.
@@ -1556,7 +1556,7 @@ describe('fishing band tool cap (Professions 2.0)', () => {
     // arm's intent, unchanged.
     sim.addItem('simple_fishing_pole', 1);
     teleportToValeShore(sim);
-    // B0 and B1 diverge at indices 6, 9, and 14 on this stream, so the
+    // B0 and B1 diverge at indices 7, 9, 11 and 25 on this stream, so the
     // full 30-session walk is decisive: band-1 proficiency without a rod
     // still walks the SHIPPED band-0 table, and nothing else changes (no
     // error, no event).
@@ -1569,9 +1569,8 @@ describe('fishing band tool cap (Professions 2.0)', () => {
     meta.gatheringProficiency.fishing = 250;
     sim.addItem('ironreel_fishing_rod', 1);
     teleportToValeShore(sim);
-    // Indices 6, 9, and 14 (perch and trout, not band 0's weed and perch)
-    // prove the walk left band 0; index 7 is the hunted band DISCRIMINATOR:
-    // that table draw lands where band 2 yields the rare koi but band 1 still
+    // Indices 7, 9, 11 and 25 prove the walk left band 0; index 4 is the band
+    // DISCRIMINATOR: that table draw lands where band 2 yields the perch but band 1 still
     // yields tangled weed (the B2_SEQ_36 derivation comment), so that cell
     // proves the tier-2 rod held the walk at band 1 despite band-2
     // proficiency.
@@ -1595,8 +1594,8 @@ describe('fishing band tool cap (Professions 2.0)', () => {
     // allowedBand): a fresh buyer of the 150c rod cannot fish the band-2
     // table. Every other cap test binds the rod arm or the equal case, so
     // this is the only guard against the min() collapsing to allowedBand
-    // alone. B0 diverges from B2 at index 6 (tangled weed against the perch)
-    // and again at 7 (tangled weed against the rare koi), so 12 sessions are
+    // alone. B0 diverges from B2 at index 4 (tangled weed against the perch)
+    // and again at 11 (an empty hook against the rare koi), so 12 sessions are
     // decisive.
     sim.addItem('silverstream_fishing_rod', 1);
     teleportToValeShore(sim);
@@ -1664,6 +1663,7 @@ describe('fishing band tool cap (Professions 2.0)', () => {
       const pz = LAKE.z - LAKE.radius - 2;
       teleportTo(sim, LAKE.x, pz);
       sim.player.facing = Math.atan2(0, LAKE.z - pz);
+      floodWater(sim);
       sim.addItem(rodId, 1);
       sim.events = [];
       sim.useItem(rodId);
@@ -2040,7 +2040,7 @@ describe('startFishing arms through the extracted module path (pin 10)', () => {
         sim.player.facing = Math.PI;
       },
       () => {},
-      'You need to face fishable water.',
+      'You need to face a shoal or school of fish.',
     );
   });
 
@@ -2118,6 +2118,7 @@ describe('fishing over the live server (pin 8)', () => {
   // both send buffers cleared.
   function setupAngler() {
     const server = new GameServer();
+    floodWater(server.sim);
     const fcA = fakeWs();
     const fcB = fakeWs();
     const sa = joinServer(server, fcA, 91, 'Angler');

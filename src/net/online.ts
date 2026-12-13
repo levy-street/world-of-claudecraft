@@ -63,6 +63,7 @@ import { normalizeMoveFacing, sanitizeMoveInput } from '../sim/move_input';
 import { isPersistentEngineAura } from '../sim/persistent_aura';
 import { isPrimaryOwnedPetEntity } from '../sim/pet/pet_selection';
 import { getArchetypeTitle, getHobbyCraft } from '../sim/professions/archetype';
+import { NO_FISHED_OUT_SCHOOLS, NO_FISHING_SCHOOLS } from '../sim/professions/fishing_schools';
 import type { RespecPaymentTier } from '../sim/professions/focus';
 import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import type { PerfectingSwapRequest } from '../sim/professions/perfecting_swap';
@@ -1412,6 +1413,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // `hpref` below. null until the mirror syncs; reset null on reconnect
   // hello (the marketInfo precedent) so a resume never shows a stale choice.
   harvestPreference: HarvestPreference | null = null;
+  fishingSchools = NO_FISHING_SCHOOLS; // the shared `fsch` key
+  fishedOutSchools = NO_FISHED_OUT_SCHOOLS; // the viewer's own `fout` delta
   // Intentional Gathering PR4: the viewer's single explicit gathering goal,
   // mirrored from the `ggoal` self-delta below. null until the mirror syncs,
   // and reset null on reconnect hello (the harvestPreference/marketInfo

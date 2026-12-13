@@ -3224,6 +3224,14 @@ export const BASE_ITEMS: Record<string, ItemDef> = {
     use: { type: 'toolEffect', effectId: 'artisans_eye' },
     sellValue: 60,
   },
+  sunglint_lure: {
+    id: 'sunglint_lure',
+    name: 'Sunglint Lure',
+    kind: 'tool',
+    quality: 'rare',
+    use: { type: 'toolEffect', effectId: 'sunglint_lure' },
+    sellValue: 60,
+  },
 
   // --- Typed disenchant secondaries (Professions 2.0) -------------
   // A rare-or-better disenchant yields, alongside the universal ladder material

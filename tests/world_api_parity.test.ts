@@ -467,6 +467,8 @@ export const IWORLD_MEMBERS = [
   // The remembered corpse-harvest preference (Intentional Gathering PR3): a
   // settings read plus its command, never gated on kit/location/combat/cost.
   { name: 'harvestPreference', kind: 'data' },
+  { name: 'fishingSchools', kind: 'data' },
+  { name: 'fishedOutSchools', kind: 'data' },
   { name: 'setHarvestPreference', kind: 'method' },
   { name: 'recipeList', kind: 'data' },
   { name: 'lastCraftResult', kind: 'data' },
@@ -1031,8 +1033,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
-    expect(DATA_MEMBERS.length).toBe(140);
+    // + the fish pools (fishingSchools, fishedOutSchools): 473/142/331.
+    expect(IWORLD_MEMBERS.length).toBe(473);
+    expect(DATA_MEMBERS.length).toBe(142);
     expect(METHOD_MEMBERS.length).toBe(331);
   });
   it('has no duplicate member names', () => {
@@ -1214,6 +1217,8 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'farmPatches',
       'feedPet',
       'ferryView',
+      'fishedOutSchools',
+      'fishingSchools',
       'forfeitCardDuel',
       'friendAdd',
       'friendRemove',
@@ -1580,6 +1585,8 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'factionCurrencies',
       'factions',
       'farmPatches',
+      'fishedOutSchools',
+      'fishingSchools',
       'gatheringGoal',
       'gatheringProficiency',
       'guildBankInfo',
@@ -2622,6 +2629,8 @@ const FACET_PROFESSIONS = [
   'nodeRespawnSeconds',
   'harvestNode',
   'harvestPreference',
+  'fishingSchools',
+  'fishedOutSchools',
   'setHarvestPreference',
   'recipeList',
   'lastCraftResult',
@@ -2887,8 +2896,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(473);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(473);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

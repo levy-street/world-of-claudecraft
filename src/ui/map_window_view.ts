@@ -51,6 +51,7 @@ import type { FriendInfo, IWorld } from '../world_api';
 import { buildCastlePlanMarkers, type CastlePlanMarker } from './castle_plan_core';
 import { dungeonMapActive } from './dungeon_map_view';
 import { FERRY_PORTS, type FerryPortMapMarker } from './ferry_port_map_core';
+import { fishingSchoolStateFor, schoolMarkerId } from './hud/professions/fishing_school_view';
 import { viewerUsableToolTier } from './hud/professions/gathering_view';
 import { dawnholdMapActive, lastKeepMapActive } from './lastkeep_map_view';
 import { overworldDungeonPortals } from './map_dungeon_portals';
@@ -280,9 +281,12 @@ export function npcMarkerAt(
 export interface MapGatherNodeMarker {
   mx: number;
   my: number;
-  /** Authored content id; the hover tooltip reuses buildGatherNodeTooltip. */
+  /** Authored content id (buildGatherNodeTooltip), or a school's marker id. */
   nodeId: string;
-  type: GatherNodeType;
+  type: GatherNodeType | 'fish';
+  /** Type 'fish' only: what the school is prized for, which tints its mark. */
+  prizedItemId?: string;
+  rich?: boolean;
   ready: boolean;
   locked: boolean;
 }
@@ -1183,6 +1187,20 @@ export function buildOverworldMapModel(input: OverworldMapInput): OverworldMapMo
       type: node.type,
       ready: world.nodeHarvestableByMe(node.id),
       locked: !canGatherTier(best, node.tier),
+    });
+  }
+  // Schools of fish: live, not authored, but the same marker family.
+  for (const school of filters.gather ? (world.fishingSchools ?? []) : []) {
+    if (school.zoneId !== zone.id || !inView(school.x, school.z)) continue;
+    const { ready, locked } = fishingSchoolStateFor(world, school);
+    gatherNodes.push({
+      ...toMap(school.x, school.z),
+      nodeId: schoolMarkerId(school.id),
+      type: 'fish',
+      prizedItemId: school.prizedItemId,
+      rich: school.rich,
+      ready,
+      locked,
     });
   }
 

@@ -11220,6 +11220,8 @@ export type SimEvent = { pid?: number } & (
       quality: NonNullable<ItemDef['quality']>;
       zoneId: string;
       band: FishingCatchBand;
+      /** This catch spent the lure's last charge. */
+      effectDepleted?: true;
     }
   // Fishing bite (Professions 2.0): the hidden seeded bite fired
   // for this angler's running fishing session. Personal (pid = the angler)

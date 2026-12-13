@@ -3883,7 +3883,7 @@ describe('Guide professions pages and routes', () => {
     // 33 Crucible crafts and the one-time Forgebreaker quest recipe. 209 with
     // the five recipes the faction quartermasters sell
     // (src/sim/content/faction_vendors.ts).
-    expect(rows.length, 'published recipe rows').toBe(209);
+    expect(rows.length, 'published recipe rows').toBe(210);
     expect(
       rows.filter((r) => r.gain.zeroAt > r.cap).length,
       'rows carrying at least one unreachable boundary',
@@ -6834,7 +6834,7 @@ describe('Guide wiki completeness corrections (Phase 20, 2026-09-03)', () => {
     // The two per-player facets of a node marker are the two states the prose
     // describes; there is no discovery facet to describe.
     const facetPhrase: Record<
-      Exclude<keyof MapGatherNodeMarker, 'mx' | 'my' | 'nodeId' | 'type'>,
+      Exclude<keyof MapGatherNodeMarker, 'mx' | 'my' | 'nodeId' | 'type' | 'prizedItemId' | 'rich'>,
       string
     > = {
       ready: 'grayed out while it regrows',

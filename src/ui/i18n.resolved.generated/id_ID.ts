@@ -6074,6 +6074,24 @@ export const id_ID: EnTranslations = {
       "harvestLineQty": "Anda memanen: {name} x{qty}.",
       "harvestSpecimenLine": "Anda juga mendapatkan {name}.",
       "catchLine": "Kamu menarik: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Sesuatu menggigit umpannya!",
       "gotAwayLine": "Ikannya kabur.",
       "earlyReelLine": "Kamu menarik terlalu cepat. Belum ada yang memakan umpan.",
@@ -6117,7 +6135,8 @@ export const id_ID: EnTranslations = {
         "mining": "Kamu membutuhkan Penambangan {skill} untuk mengayunkan beliung yang sudah ada di tasmu.",
         "logging": "Kamu membutuhkan Penebangan {skill} untuk mengayunkan kapak yang sudah ada di tasmu.",
         "herbalism": "Kamu membutuhkan Herbalisme {skill} untuk memakai sabit yang sudah ada di tasmu.",
-        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu."
+        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Kamu membutuhkan keahlian pengumpulan {skill} untuk memakai alat terbaikmu.",
       "toolTierUnmetCorpse": "Kamu membutuhkan alat pengumpul tingkat {tier} untuk mendapatkan bahan terbaik.",
@@ -6387,7 +6406,8 @@ export const id_ID: EnTranslations = {
         "gatherersCache": "Simpanan Pengumpul",
         "artisansEye": "Mata Perajin",
         "quickeningCharm": "Jimat Pegas Balik",
-        "makersCharm": "Jimat Pembuat"
+        "makersCharm": "Jimat Pembuat",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Jimat Alat",
@@ -6395,11 +6415,15 @@ export const id_ID: EnTranslations = {
           "gatherersCache": "+1 hasil per panen selama masih memiliki muatan.",
           "artisansEye": "Meningkatkan mutu panen sebesar 1 tingkat alat selama masih memiliki muatan.",
           "quickeningCharm": "Mempersingkat penghitung waktu munculnya kembali simpul yang dipicunya.",
-          "makersCharm": "+2 hasil per panen saat terisi, atau +1 pada alat tani."
+          "makersCharm": "+2 hasil per panen saat terisi, atau +1 pada alat tani.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Pasangkan pada alat Penambangan, Penebangan, Herbalisme, atau Pertanian dari jendela Profesi. Habis terpakai saat dipasang.",
         "charges": "Dimulai dengan {base} muatan pada alat umum (+{bonus} per anak tangga kelangkaan).",
         "landOnly": "Tidak dapat dipasang pada joran pancing.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Buka Profesi untuk memasangnya pada alat pengumpulan."
       },
       "mobileStationTooltip": {
@@ -15652,6 +15676,8 @@ export const id_ID: EnTranslations = {
         "readyOre": "Urat bijih siap ditambang",
         "readyWood": "Tegakan pohon siap ditebang",
         "readyHerb": "Petak herba siap dipanen",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Urat bijih siap ditambang, alat belum dapat digunakan",
         "readyLockedWood": "Tegakan pohon siap ditebang, alat belum dapat digunakan",
         "readyLockedHerb": "Petak herba siap dipanen, alat belum dapat digunakan",
@@ -20779,6 +20805,9 @@ export const id_ID: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Simpanan Sang Pengumpul"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
       },
       "artisans_eye": {
         "name": "Mata Sang Perajin"
