@@ -740,7 +740,9 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  '45b71e4f052dfa2ed5c96ef823a3599d04f3d65d77aa2f80d65a0145b1330219';
+  // Re-minted for the Voidsong rework's renderer wiring on the v0.45.9 line. No capture
+  // was retaken.
+  'e8120251c817e3e801ef23760657f3e506caf78694c543540bbb7c1b6825820f';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

@@ -10,10 +10,10 @@ it('ships the reviewed Voidsong with its original sources, centered grip and thr
   const bytes = readFileSync('public/models/weapons/hammer_legendary_voidsong.glb');
   expect(bytes.length).toBe(96524);
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(
-    '399a81df0a3e76e8009b93498011af041598f55f5f20fd2c999ab459c62c9763',
+    'b97e559a429e4011df3158f22cc714a1b75d538ffbd4dc4d4bc8cc90f0cb9564',
   );
   const fingerprint = voidsongSourceFingerprint();
-  expect(fingerprint).toBe('3446981cdd2693055aaf76466c9d243a67f85220daa795890effa7083ac6893a');
+  expect(fingerprint).toBe('b89d5e676fc21adca564c6811832bde83cade95ada1e164c0233d56d42c6c207');
   await MeshoptDecoder.ready;
   const io = new NodeIO()
     .registerExtensions(ALL_EXTENSIONS)

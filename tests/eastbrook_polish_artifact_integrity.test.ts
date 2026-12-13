@@ -1438,7 +1438,7 @@ const ACCEPTED_POLISH_V2_METADATA_SHA256 =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'a1bc0396d5a210cfa34423a496a075f2a248c5ea90f07452afd9fb047cd48d52';
+  'a7da73722e207e3782fbd9193fd5a7f67ff307ced80a240e8a193890a74e909f';
 const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
   // down under promotedScenery.authoredTownDressing. No capture was retaken.
@@ -1496,7 +1496,7 @@ const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  '45b71e4f052dfa2ed5c96ef823a3599d04f3d65d77aa2f80d65a0145b1330219';
+  'e8120251c817e3e801ef23760657f3e506caf78694c543540bbb7c1b6825820f';
 const ACCEPTED_POLISH_V2_METADATA = readJsonFile<CaptureMetadata>(ACCEPTED_POLISH_V2_METADATA_PATH);
 const ACCEPTED_POLISH_V2_PROVENANCE = ACCEPTED_POLISH_V2_METADATA.polishProvenance;
 const ACCEPTED_POLISH_V2_TOWN_CONTRACT = ACCEPTED_POLISH_V2_METADATA.records[0]?.townContract;
@@ -2905,7 +2905,7 @@ describe('Eastbrook polish performance and contact evidence', () => {
       // release/v0.45.3: recomputed from the swept evidence. No capture was retaken.
       // v0.45.4 graphics and dungeon loading optimizations in renderer.ts:
       // recomputed from the swept evidence. No capture was retaken.
-    ).toBe('6c1a2389eee4cfedea15ef15e05b1373ff1d7e75902ef1df2af1a731214e8f81');
+    ).toBe('d20bc01e35b3cf294457ae3466bc944b23fd34e4467b8faca0f714961afe43d4');
   });
 
   it('binds every historical after record to its accepted source and asset provenance', () => {
