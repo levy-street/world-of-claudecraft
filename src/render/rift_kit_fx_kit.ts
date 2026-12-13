@@ -103,7 +103,9 @@ export class KitResources {
         .replace('#include <project_vertex>', `#include <project_vertex>\n${SOFT_GLOW_VERTEX}`);
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>\nvarying float vKitSoft;`)
-        .replace('#include <opaque_fragment>', `${SOFT_GLOW_FRAGMENT}\n#include <opaque_fragment>`);
+        // Anchored after envmap_fragment, the last chunk before the opaque write in
+        // MeshBasic: the same spot, and the NaN-guarded opaque chunk stays untouched.
+        .replace('#include <envmap_fragment>', `#include <envmap_fragment>\n${SOFT_GLOW_FRAGMENT}`);
     };
     material.customProgramCacheKey = () => 'rift-kit-soft-glow';
     return material;

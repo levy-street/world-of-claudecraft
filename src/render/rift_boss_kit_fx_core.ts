@@ -704,9 +704,13 @@ export function riftKitShardWarningsInto(
 
 // ---------------------------------------------------------------- edges
 
+/** The per-fight key stride: effect ids restart per fight and stay far below it.
+ *  A power of two, so the key is exact in a double for any realistic instance id. */
+export const RIFT_KIT_EFFECT_KEY_STRIDE = 2 ** 17;
+
 /** A stable key for one effect of one kit fight (ids restart per fight). */
 export function riftKitEffectKey(instanceId: number, effectId: number): number {
-  return instanceId * 100_000 + effectId;
+  return instanceId * RIFT_KIT_EFFECT_KEY_STRIDE + effectId;
 }
 
 /** How long a landed Cinder Hail meteor keeps its row (at zero remaining) so
