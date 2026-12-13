@@ -370,19 +370,23 @@ export class RiftForgeWindow {
       npcGreeting(RIFT_FORGE_NPC_ID, world.cfg.playerClass, world.player.name),
     )}</div>`;
     const focusKey = focusedControlKey(el);
-    const scroll = el.querySelector('.rf-body')?.scrollTop ?? 0;
-    el.innerHTML =
-      `<div class="panel-title"><span id="rift-forge-title">${esc(t('hudChrome.riftForge.title'))} ` +
-      '</span>' +
-      `<button type="button" class="x-btn" data-close aria-label="${esc(t('hudChrome.leaderboard.close'))}">${svgIcon('close')}</button></div>` +
-      `<div class="rf-wallet">${essence}${consumables}${gems}</div>` +
-      `<div class="rf-body window-fill" role="region" aria-labelledby="rift-forge-title">${greeting}${rows}</div>` +
-      status;
+    // Keep the scrolling region mounted across inventory and command updates.
+    // Replacing its contents leaves scrolling to the browser without layout reads.
+    if (!el.querySelector('.rf-body')) {
+      el.innerHTML =
+        '<div class="panel-title"></div><div class="rf-wallet"></div>' +
+        '<div class="rf-body window-fill" role="region" aria-labelledby="rift-forge-title"></div>' +
+        '<div class="rf-status"></div>';
+    }
+    el.querySelector('.panel-title')!.innerHTML =
+      `<span id="rift-forge-title">${esc(t('hudChrome.riftForge.title'))} </span>` +
+      `<button type="button" class="x-btn" data-close aria-label="${esc(t('hudChrome.leaderboard.close'))}">${svgIcon('close')}</button>`;
+    el.querySelector('.rf-wallet')!.innerHTML = essence + consumables + gems;
+    el.querySelector('.rf-body')!.innerHTML = greeting + rows;
+    el.querySelector('.rf-status')!.outerHTML = status;
     el.querySelector('[data-close]')?.addEventListener('click', () => this.close());
     this.wire(el, view.rings);
     this.band.wire(el, bandView);
-    const body = el.querySelector('.rf-body');
-    if (body) body.scrollTop = scroll;
     restoreControlFocus(el, focusKey);
   }
 

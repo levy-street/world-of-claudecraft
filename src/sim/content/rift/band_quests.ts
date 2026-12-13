@@ -57,7 +57,7 @@ function quest(rank: RiftTier, recovery: boolean): QuestDef {
     objectives: [
       {
         type: 'event',
-        eventId: bandRaceEvent(rank),
+        eventId: bandRaceEvent(rank, recovery),
         count: 1,
         label: `Win ${rank === 'S' || rank === 'A' ? 'an' : 'a'} ${rank}-rank Rift race`,
       },

@@ -26,7 +26,8 @@ export const BAND_RECOVERY_QUEST_IDS: Readonly<Record<RiftTier, string>> = {
   S: 'q_band_recover_s',
 };
 
-export const bandRaceEvent = (tier: RiftTier): string => `rift_race_win_${tier}`;
+export const bandRaceEvent = (tier: RiftTier, recovery: boolean): string =>
+  recovery ? `rift_recovery_win_${tier}` : `rift_race_win_${tier}`;
 
 export interface BandProgress {
   highestBandRank?: RiftTier;

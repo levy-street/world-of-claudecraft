@@ -169,6 +169,19 @@ describe('Riftwright Maelis', () => {
     expect(sim.countItem('rift_core')).toBe(0);
   });
 
+  it('credits the matching trial when recovery and an upgrade are both active', () => {
+    const sim = world();
+    forgeThrough(sim, 'C');
+    sim.acceptQuest(BAND_QUEST_IDS.B);
+    sim.discardItem(BAND, 1);
+    sim.acceptQuest(BAND_RECOVERY_QUEST_IDS.C);
+    win(sim, 'B');
+    expectState(sim, BAND_QUEST_IDS.B, 'ready');
+    expectState(sim, BAND_RECOVERY_QUEST_IDS.C, 'active');
+    win(sim, 'C');
+    expectState(sim, BAND_RECOVERY_QUEST_IDS.C, 'ready');
+  });
+
   it('keeps an earned upgrade available while recovering the lost previous ring', () => {
     const sim = world();
     forgeThrough(sim, 'C');

@@ -122,7 +122,9 @@ export function awardRiftFirstClearRewards(
     for (const gemId of rollRiftFirstClearGems(ctx.rng, tier, winners.length)) {
       rewards.push({ itemId: gemId, count: 1 });
     }
-    onQuestEventForQuests(ctx, meta, bandRaceEvent(tier));
+    // Losing a band does not cancel an active trial for the next rank.
+    const recovery = meta.bandLost === true && meta.highestBandRank === tier;
+    onQuestEventForQuests(ctx, meta, bandRaceEvent(tier, recovery));
     deliverRiftRewards(ctx, meta, rewards);
   }
 

@@ -670,11 +670,15 @@ describe('RiftForgeWindow', () => {
       framePick.value = '1';
       framePick.dispatchEvent(new Event('change'));
       framePick.focus();
+      const scroller = expectEl(root.querySelector<HTMLElement>('.rf-body'));
+      scroller.scrollTop = 75;
       // A loot pickup repaints the whole window (Hud.repaintOpenServiceWindows).
       inventory = [...inventory, { itemId: 'linen_cloth', count: 1 }];
       win.render();
       expect(frames()?.value).toBe('1');
       expect(document.activeElement).toBe(frames());
+      expect(root.querySelector('.rf-body')).toBe(scroller);
+      expect(scroller.scrollTop).toBe(75);
 
       // The band's empty socket: two fitting gems, the player picks the second.
       inventory = [
