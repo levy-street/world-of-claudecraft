@@ -50,6 +50,7 @@ import {
   type FishingSchool,
   schoolAt,
   schoolCatchFor,
+  schoolCatchGain,
   schoolRodTier,
   schoolShareFor,
   schoolSkillRequired,
@@ -829,13 +830,18 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
   // Grey vendor trash on the tables (weed/boot) is junk and not a cooking
   // catch; raw cooking catches are also kind junk but still teach.
   const isGreyFishingJunk = ITEMS[caught]?.kind === 'junk' && !isRawCookingCatch(caught);
+  // A catch out of a shoal or school teaches FISHING_SCHOOL_GAIN_MULT times the
+  // schedule (schoolCatchGain); the open-water Codfather cast keeps the plain amount.
   queueGatheringGrant(
     meta,
     'fishing',
-    fishingCatchGainAt(
-      meta.gatheringProficiency.fishing ?? 0,
-      isGreyFishingJunk,
-      school ? schoolRodTier(school.prizedItemId) : rodTierRequiredForZone(zoneId),
+    schoolCatchGain(
+      fishingCatchGainAt(
+        meta.gatheringProficiency.fishing ?? 0,
+        isGreyFishingJunk,
+        school ? schoolRodTier(school.prizedItemId) : rodTierRequiredForZone(zoneId),
+      ),
+      school !== null,
     ),
   );
 }

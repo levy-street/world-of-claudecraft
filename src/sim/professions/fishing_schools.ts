@@ -22,6 +22,7 @@
 // reproducible.
 
 import {
+  FISHING_SCHOOL_GAIN_MULT,
   FISHING_SCHOOL_ZONES,
   type FishingWaterKit,
   fishingKitForZone,
@@ -273,6 +274,13 @@ export function decodeFishingSchoolRows(raw: unknown): readonly FishingSchoolVie
     });
   }
   return out;
+}
+
+/** The fishing skill one landed catch teaches: the schedule amount, scaled by
+ *  FISHING_SCHOOL_GAIN_MULT when the fish came out of a shoal or school. The
+ *  open-water Codfather cast (no school) keeps the plain amount. Pure. */
+export function schoolCatchGain(scheduleGain: number, fromSchool: boolean): number {
+  return fromSchool ? scheduleGain * FISHING_SCHOOL_GAIN_MULT : scheduleGain;
 }
 
 export function schoolRodTier(prizedItemId: string): number {

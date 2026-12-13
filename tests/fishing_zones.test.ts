@@ -6,9 +6,11 @@
 // tests/material_grades.test.ts derives its own gather-tier column, so
 // re-tiering a zone's ground and leaving its water behind fails loudly
 // instead of quietly moving who can fish where.
+
 import { afterEach, describe, expect, it } from 'vitest';
 import { updateCasting } from '../src/sim/combat/casting_lifecycle';
 import { DEEDS } from '../src/sim/content/deeds';
+import { FISHING_SCHOOL_GAIN_MULT } from '../src/sim/content/fishing_schools';
 import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
 import { ALL_RECIPES } from '../src/sim/content/recipes';
@@ -1292,7 +1294,7 @@ describe('the rod gate reads the WATER zone at the probe point', () => {
     expect(p.castingAbility).toBeNull();
   });
 
-  it('the cross-boundary GAIN answers to the water zone: 0.04 at proficiency 120', () => {
+  it('the cross-boundary GAIN answers to the water zone: 0.04 (x1.5 in a school) at proficiency 120', () => {
     // The discriminating drive the live map cannot stage: no shipped fishable
     // water lies within the 24 yd cast reach of a tier-DIFFERING zone line
     // (the nearest rim is 36 yd out, at the thornpeak/veiled_hollow border),
@@ -1322,7 +1324,9 @@ describe('the rod gate reads the WATER zone at the probe point', () => {
       const gained = meta.pendingGatherGrants.slice(before);
       if (gained.length > 0) {
         taught++;
-        expect(gained).toEqual([{ professionId: 'fishing', amount: 0.04 }]);
+        expect(gained).toEqual([
+          { professionId: 'fishing', amount: 0.04 * FISHING_SCHOOL_GAIN_MULT },
+        ]);
       }
     }
     expect(taught, 'the drive must land a teaching catch').toBe(1);

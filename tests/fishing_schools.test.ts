@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { FISHING_SCHOOL_WATER } from '../src/sim/content/fishing_school_water';
 import {
+  FISHING_SCHOOL_GAIN_MULT,
   FISHING_SCHOOL_ZONES,
   FISHING_WATER_CELL,
   KIT_FISH,
   PRIZED_CATCH_ROD_TIER,
 } from '../src/sim/content/fishing_schools';
-import { FISHING_RARE_ID, FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
+import {
+  FISHING_RARE_ID,
+  FISHING_TABLES_BY_BAND,
+  isRawCookingCatch,
+} from '../src/sim/content/items';
 import { ITEMS, zoneAt } from '../src/sim/data';
 import { PLAYER_SWIM_DEPTH } from '../src/sim/pathfind';
 import { feastOwnerKey } from '../src/sim/professions/feast';
@@ -21,6 +26,7 @@ import {
   SCHOOL_REST_MAX_SEC,
   SCHOOL_REST_MIN_SEC,
   schoolCatchFor,
+  schoolCatchGain,
   schoolShareFor,
   schoolSkillRequired,
 } from '../src/sim/professions/fishing_schools';
@@ -453,5 +459,67 @@ describe('the share', () => {
     } as unknown as SimContext);
     expect(a.sim.fishedOutSchools).toBe(NO_FISHED_OUT_SCHOOLS);
     expect(a.sim.fishingSchoolState.fishedBy.size).toBe(0);
+  });
+});
+
+describe('school skill gain', () => {
+  /** A roll that lands the first table row `pick` accepts, for this band. */
+  const rollFor = (band: number, pick: (itemId: string | null) => boolean): number => {
+    const table = FISHING_TABLES_BY_BAND[band].eastbrook_vale;
+    const total = table.reduce((sum, e) => sum + e.weight, 0);
+    let at = 0;
+    for (const entry of table) {
+      if (pick(entry.itemId)) return (at + entry.weight / 2) / total;
+      at += entry.weight;
+    }
+    throw new Error('no such row');
+  };
+  const isFish = (id: string | null) =>
+    id !== null && id !== FISHING_RARE_ID && isRawCookingCatch(id);
+  const isGreyJunk = (id: string | null) =>
+    id !== null && ITEMS[id]?.kind === 'junk' && !isRawCookingCatch(id);
+  const grants = (a: Angler) => a.meta.pendingGatherGrants.map((g) => g.amount);
+
+  it('is 1.5 times the schedule, and plain outside a school', () => {
+    expect(FISHING_SCHOOL_GAIN_MULT).toBe(1.5);
+    expect(schoolCatchGain(0.08, true)).toBeCloseTo(0.12, 12);
+    expect(schoolCatchGain(0.03, true)).toBeCloseTo(0.045, 12);
+    expect(schoolCatchGain(0.08, false)).toBe(0.08);
+    expect(schoolCatchGain(0, true)).toBe(0);
+  });
+
+  it.each([
+    ['a beginner in a shoal', undefined, { skill: 0 }, 0, 0.08],
+    [
+      'a mid angler in a tier-2 school',
+      'raw_bog_eel',
+      { skill: 120, rod: 'ironreel_fishing_rod' },
+      1,
+      0.04,
+    ],
+  ] as const)(
+    'a landed fish teaches 1.5x the schedule: %s',
+    (_name, prized, opts, band, schedule) => {
+      const a = anglerAt('eastbrook_vale_lake_1', prized, opts);
+      expect(results(catchOnce(a, rollFor(band, isFish)))).toHaveLength(1);
+      expect(grants(a)).toHaveLength(1);
+      expect(grants(a)[0]).toBeCloseTo(schedule * 1.5, 12);
+    },
+  );
+
+  it('never revives a catch the schedule zeroes: grey junk past 100, water past its ceiling', () => {
+    const junk = anglerAt('eastbrook_vale_lake_1', 'raw_bog_eel', {
+      skill: 120,
+      rod: 'ironreel_fishing_rod',
+    });
+    expect(results(catchOnce(junk, rollFor(1, isGreyJunk)))).toHaveLength(1);
+    expect(grants(junk)).toEqual([]);
+    // A tier-1 shoal stops teaching at 100, bonus or not.
+    const grey = anglerAt('eastbrook_vale_lake_1', undefined, {
+      skill: 100,
+      rod: 'ironreel_fishing_rod',
+    });
+    expect(results(catchOnce(grey, rollFor(1, isFish)))).toHaveLength(1);
+    expect(grants(grey)).toEqual([]);
   });
 });

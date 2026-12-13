@@ -6,6 +6,13 @@
  *  its regular fish, junk, empty hooks and koi from. */
 export type FishingWaterKit = 'eastbrook_vale' | 'mirefen_marsh' | 'thornpeak_heights';
 
+/** How much more fishing skill a catch from a shoal or school teaches than the
+ *  shipped per-catch schedule (professions/fishing.ts FISHING_GAIN_SCHEDULE).
+ *  Applied on top of the schedule, after its water ceiling and junk cutoff, so
+ *  a catch that teaches nothing still teaches nothing. Sized so the climb from
+ *  0 to 200 drops from about 10.9 to about 7.3 hours of casting. */
+export const FISHING_SCHOOL_GAIN_MULT = 1.5;
+
 /** The survey grid of content/fishing_school_water.ts, in yards. */
 export const FISHING_WATER_CELL = 3;
 

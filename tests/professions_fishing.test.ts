@@ -4,7 +4,9 @@
 // routing), and the deliberately accepted gathering-deed drift. This file is
 // this arc's primary home; the shipped fishing cast lifecycle itself stays
 // pinned in tests/sim.test.ts.
+
 import { describe, expect, it, vi } from 'vitest';
+import { FISHING_SCHOOL_GAIN_MULT } from '../src/sim/content/fishing_schools';
 
 // Mock the db layer so no Postgres is needed; only live GameServer routing and
 // snapshot encoding are under test in the online suite below (the 2033 stub
@@ -737,7 +739,7 @@ describe('fishing catch gain schedule (Professions 2.0)', () => {
     expect(sawFish).toBe(true);
   });
 
-  it('live R19 in TIER-2 water: Mirefen still teaches 0.04 at proficiency 120', () => {
+  it('live R19 in TIER-2 water: Mirefen still teaches 0.04 (x1.5 in a school) at proficiency 120', () => {
     // The live evidence every drive above is blind to: they all fish tier-1
     // Vale water, so replacing the rodTierRequiredForZone(zoneId) read at
     // completeFishing's gain call with the literal 1 kept the whole suite
@@ -784,7 +786,7 @@ describe('fishing catch gain schedule (Professions 2.0)', () => {
         // the Vale rows being mistaken for tier-2 teaching.
         expect(result.zoneId).toBe('mirefen_marsh');
         expect(meta.pendingGatherGrants.slice(before)).toEqual([
-          { professionId: 'fishing', amount: 0.04 },
+          { professionId: 'fishing', amount: 0.04 * FISHING_SCHOOL_GAIN_MULT },
         ]);
       }
     }
@@ -2218,14 +2220,15 @@ describe('fishing over the live server (pin 8)', () => {
     // an integer field would have truncated it to zero.
     const bandZeroGain = FISHING_GAIN_SCHEDULE[0].gain;
     expect(bandZeroGain).toBe(0.08);
-    expect(meta.gatheringProficiency.fishing).toBe(bandZeroGain);
+    // Landed in a school, so the schedule amount times the school bonus.
+    expect(meta.gatheringProficiency.fishing).toBe(bandZeroGain * FISHING_SCHOOL_GAIN_MULT);
 
     // The gprof delta carries the accrual to the client mirror.
     (server as any).broadcastSnapshots();
     const delta = lastSnap(fcA.sent);
     expect(delta).not.toBeNull();
     (client as any).applySnapshot(delta);
-    expect(client.gatheringProficiency.fishing).toBe(bandZeroGain);
+    expect(client.gatheringProficiency.fishing).toBe(bandZeroGain * FISHING_SCHOOL_GAIN_MULT);
   });
 
   it('an empty-hook reel routes the personal fishingEmptyHook to the angler only', () => {
