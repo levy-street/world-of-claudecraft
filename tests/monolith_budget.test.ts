@@ -554,7 +554,11 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // RAISED 17736 -> 17748 for the v0.45.9 hotfix line (maintainer decision): the
+    // rift boss kit (+6), the new-player chat channel tip (+8) and the Riftforged
+    // Band rework (+1) land on a branch cut before v0.46.0's extractions. wc -l on
+    // the combined hotfix tree, zero slack.
+    ceiling: 17748,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
