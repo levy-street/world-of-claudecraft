@@ -316,6 +316,8 @@ const baseEnTable = {
   // dragged piece, e.g. a helm dropped on a ring finger (src/sim/items.ts equipItem).
   'error.wrongEquipSlot': 'That does not go in that slot.',
   'error.faceWater': 'You need to face fishable water.',
+  'error.faceSchool': 'You need to face a shoal or school of fish.',
+  'error.schoolFishedOut': 'You have caught all the fish here.',
   // The /cast self-readout while the planting cast runs (castingReadout in
   // src/sim/social/chat_readouts.ts, routed through ctx.error like every other
   // readout). Registered here rather than parked in the v0.7 English backstop
@@ -624,6 +626,7 @@ const baseEnTable = {
   'log.unequipped': 'Unequipped {item}.',
   'log.noFish': 'No fish are biting.',
   'log.rareCatch': 'Something golden flashes beneath the surface!',
+  'log.trophyCatch': 'A jewel-bright fish breaks the surface!',
   'log.sitEat': 'You sit down to eat.',
   'log.sitDrink': 'You sit down to drink.',
   'log.quaff': 'You quaff {item}.',
@@ -1959,6 +1962,8 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.loadoutLevel': 'That loadout needs a higher level.',
     'error.cannotEquip': 'You cannot equip that.',
     'error.faceWater': 'You need to face fishable water.',
+    'error.faceSchool': 'You need to face a shoal or school of fish.',
+    'error.schoolFishedOut': 'You have caught all the fish here.',
     'error.potionNotReady': 'That potion is not ready yet.',
     'error.strongerEffectActive': 'A more powerful effect is already active.',
     'error.fullHealth': 'You are already at full health.',
@@ -2027,6 +2032,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.unequipped': 'Unequipped {item}.',
     'log.noFish': 'No fish are biting.',
     'log.rareCatch': 'Something golden flashes beneath the surface!',
+    'log.trophyCatch': 'A jewel-bright fish breaks the surface!',
     'log.sitEat': 'You sit down to eat.',
     'log.sitDrink': 'You sit down to drink.',
     'log.quaff': 'You quaff {item}.',
@@ -7941,6 +7947,8 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.loadoutLevel': 'That loadout needs a higher level.',
     'error.cannotEquip': 'You cannot equip that.',
     'error.faceWater': 'You need to face fishable water.',
+    'error.faceSchool': 'You need to face a shoal or school of fish.',
+    'error.schoolFishedOut': 'You have caught all the fish here.',
     'error.potionNotReady': 'That potion is not ready yet.',
     'error.strongerEffectActive': 'A more powerful effect is already active.',
     'error.fullHealth': 'You are already at full health.',
@@ -8004,6 +8012,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.unequipped': 'Unequipped {item}.',
     'log.noFish': 'No fish are biting.',
     'log.rareCatch': 'Something golden flashes beneath the surface!',
+    'log.trophyCatch': 'A jewel-bright fish breaks the surface!',
     'log.sitEat': 'You sit down to eat.',
     'log.sitDrink': 'You sit down to drink.',
     'log.quaff': 'You quaff {item}.',

@@ -156,6 +156,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Galleria dell’Avanguardia',
     desc: 'I set di specializzazione e le armi della stagione 2 di Guerra, acquistati con l’onore.',
   },
+  professions_trophy_fish: {
+    name: 'I gioielli del pescatore',
+    desc: 'Nove pesci gemma dei banchi, da una cattura su 500 a una su 15.000.',
+  },
   horizons_vault_of_ages: {
     name: 'Camera del Tesoro delle Ere',
     desc: "Tesori ritirati di un'epoca passata. Queste reliquie non si possono più conquistare; la camera rende onore ai veterani che le conservano.",

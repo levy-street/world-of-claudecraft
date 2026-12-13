@@ -2547,6 +2547,9 @@ export const guideStrings = {
     personalTag: 'Personal',
     retiredNote:
       'These relics can no longer be won. The page honors the veterans who keep them and does not count toward completion or Curator rank.',
+    luckTag: 'Luck',
+    luckNote:
+      'These catches are a matter of luck. The page does not count toward completion or Curator rank.',
     personalNote:
       'Each character can only ever hold their own. The page does not count toward completion or Curator rank.',
     catalogHeading: 'Catalog of pages',

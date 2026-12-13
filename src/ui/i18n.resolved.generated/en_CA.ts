@@ -6074,6 +6074,24 @@ export const en_CA: EnTranslations = {
       "harvestLineQty": "You harvest: {name} x{qty}.",
       "harvestSpecimenLine": "You also recover {name}.",
       "catchLine": "You reel in: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Something takes the bait!",
       "gotAwayLine": "It got away.",
       "earlyReelLine": "You reel in too soon. Nothing had taken the bait.",
@@ -6117,7 +6135,8 @@ export const en_CA: EnTranslations = {
         "mining": "You need Mining {skill} to swing the pick already in your bags.",
         "logging": "You need Logging {skill} to swing the axe already in your bags.",
         "herbalism": "You need Herbalism {skill} to work the sickle already in your bags.",
-        "farming": "You need Farming {skill} to swing the hoe already in your bags."
+        "farming": "You need Farming {skill} to swing the hoe already in your bags.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "You need gathering skill {skill} to put your finest tool to work.",
       "toolTierUnmetCorpse": "You need a tier {tier} gathering tool to recover the finest materials.",
@@ -7364,6 +7383,7 @@ export const en_CA: EnTranslations = {
       "srankClearsLabel": "{count} S-rank clears",
       "retiredLabel": "Retired",
       "personalLabel": "Personal",
+      "luckLabel": "Luck",
       "backToShelf": "Back to shelf",
       "gridAria": "Relics on {name}",
       "pageProgressAria": "Page progress: {owned} of {total} relics filled",
@@ -10668,6 +10688,8 @@ export const en_CA: EnTranslations = {
       "retiredTag": "Retired",
       "personalTag": "Personal",
       "retiredNote": "These relics can no longer be won. The page honors the veterans who keep them and does not count toward completion or Curator rank.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Each character can only ever hold their own. The page does not count toward completion or Curator rank.",
       "catalogHeading": "Catalog of pages",
       "catalogBody": "Every authored Reliquary page and the relic names it holds. This list is spoiler-safe names only: open The Reliquary in game to see your own progress, clear counts, and silhouettes.",
@@ -15652,6 +15674,8 @@ export const en_CA: EnTranslations = {
         "readyOre": "Ready ore node",
         "readyWood": "Ready wood node",
         "readyHerb": "Ready herb node",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Ready ore node, tool locked",
         "readyLockedWood": "Ready wood node, tool locked",
         "readyLockedHerb": "Ready herb node, tool locked",
@@ -20779,6 +20803,33 @@ export const en_CA: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Gatherer's Cache"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Artisan's Eye"

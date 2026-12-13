@@ -6074,6 +6074,24 @@ export const en_XA: EnTranslations = {
       "harvestLineQty": "[Ýóú ĥáŕʋéšţ: {name} ẋ{qty}.]",
       "harvestSpecimenLine": "[Ýóú áļšó ŕéçóʋéŕ {name}.]",
       "catchLine": "[Ýóú ŕééļ íñ: {name}]",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "[Ɱíŕŕóŕ Ţŕóúţ]",
+          "raw_bog_eel": "[Ɓóĝ Ééļ]",
+          "raw_stonescale_carp": "[Šļáţéƒíñ Çáŕþ]",
+          "raw_deepbarb_catfish": "[Ðééþƀáŕƀ Çáţƒíšĥ]",
+          "raw_hollowgill_sturgeon": "[Ĥóļļóŵĝíļļ Šţúŕĝéóñ]",
+          "raw_stillmere_salmon": "[Šţíļļɱéŕé Šáļɱóñ]"
+        },
+        "shoal": "[{fish} Šĥóáļ]",
+        "school": "[{fish} Šçĥóóļ]",
+        "rich": "[Ĥóļðš ţŵíçé áš ɱáñý ƒíšĥ áš á šĥóáļ]",
+        "regular": "[Çóɱɱóñ: {fish}]",
+        "prized": "[Þŕížéð: {fish}]",
+        "rod": "[Ŕéɋúíŕéš á ţíéŕ {tier} ƒíšĥíñĝ ŕóð]",
+        "skill": "[Ŕéɋúíŕéš Ƒíšĥíñĝ {skill}]",
+        "empty": "[Ýóú ĥáʋé çáúĝĥţ áļļ ţĥé ƒíšĥ ĥéŕé]"
+      },
       "biteLine": "[Šóɱéţĥíñĝ ţáķéš ţĥé ƀáíţ!]",
       "gotAwayLine": "[Íţ ĝóţ áŵáý.]",
       "earlyReelLine": "[Ýóú ŕééļ íñ ţóó šóóñ. Ñóţĥíñĝ ĥáð ţáķéñ ţĥé ƀáíţ.]",
@@ -6117,7 +6135,8 @@ export const en_XA: EnTranslations = {
         "mining": "[Ýóú ñééð Ɱíñíñĝ {skill} ţó šŵíñĝ ţĥé þíçķ áļŕéáðý íñ ýóúŕ ƀáĝš.]",
         "logging": "[Ýóú ñééð Ļóĝĝíñĝ {skill} ţó šŵíñĝ ţĥé áẋé áļŕéáðý íñ ýóúŕ ƀáĝš.]",
         "herbalism": "[Ýóú ñééð Ĥéŕƀáļíšɱ {skill} ţó ŵóŕķ ţĥé šíçķļé áļŕéáðý íñ ýóúŕ ƀáĝš.]",
-        "farming": "[Ýóú ñééð Ƒáŕɱíñĝ {skill} ţó šŵíñĝ ţĥé ĥóé áļŕéáðý íñ ýóúŕ ƀáĝš.]"
+        "farming": "[Ýóú ñééð Ƒáŕɱíñĝ {skill} ţó šŵíñĝ ţĥé ĥóé áļŕéáðý íñ ýóúŕ ƀáĝš.]",
+        "fishing": "[Ýóú ñééð Ƒíšĥíñĝ {skill} ţó ƒíšĥ ĥéŕé.]"
       },
       "wieldUnmetCorpse": "[Ýóú ñééð ĝáţĥéŕíñĝ šķíļļ {skill} ţó þúţ ýóúŕ ƒíñéšţ ţóóļ ţó ŵóŕķ.]",
       "toolTierUnmetCorpse": "[Ýóú ñééð á ţíéŕ {tier} ĝáţĥéŕíñĝ ţóóļ ţó ŕéçóʋéŕ ţĥé ƒíñéšţ ɱáţéŕíáļš.]",
@@ -7364,6 +7383,7 @@ export const en_XA: EnTranslations = {
       "srankClearsLabel": "[{count} Š-ŕáñķ çļéáŕš]",
       "retiredLabel": "[Ŕéţíŕéð]",
       "personalLabel": "[Þéŕšóñáļ]",
+      "luckLabel": "[Ļúçķ]",
       "backToShelf": "[Ɓáçķ ţó šĥéļƒ]",
       "gridAria": "[Ŕéļíçš óñ {name}]",
       "pageProgressAria": "[Þáĝé þŕóĝŕéšš: {owned} óƒ {total} ŕéļíçš ƒíļļéð]",
@@ -10668,6 +10688,8 @@ export const en_XA: EnTranslations = {
       "retiredTag": "[Ŕéţíŕéð]",
       "personalTag": "[Þéŕšóñáļ]",
       "retiredNote": "[Ţĥéšé ŕéļíçš çáñ ñó ļóñĝéŕ ƀé ŵóñ. Ţĥé þáĝé ĥóñóŕš ţĥé ʋéţéŕáñš ŵĥó ķééþ ţĥéɱ áñð ðóéš ñóţ çóúñţ ţóŵáŕð çóɱþļéţíóñ óŕ Çúŕáţóŕ ŕáñķ.]",
+      "luckTag": "[Ļúçķ]",
+      "luckNote": "[Ţĥéšé çáţçĥéš áŕé á ɱáţţéŕ óƒ ļúçķ. Ţĥé þáĝé ðóéš ñóţ çóúñţ ţóŵáŕð çóɱþļéţíóñ óŕ Çúŕáţóŕ ŕáñķ.]",
       "personalNote": "[Éáçĥ çĥáŕáçţéŕ çáñ óñļý éʋéŕ ĥóļð ţĥéíŕ óŵñ. Ţĥé þáĝé ðóéš ñóţ çóúñţ ţóŵáŕð çóɱþļéţíóñ óŕ Çúŕáţóŕ ŕáñķ.]",
       "catalogHeading": "[Çáţáļóĝ óƒ þáĝéš]",
       "catalogBody": "[Éʋéŕý áúţĥóŕéð Ŕéļíɋúáŕý þáĝé áñð ţĥé ŕéļíç ñáɱéš íţ ĥóļðš. Ţĥíš ļíšţ íš šþóíļéŕ-šáƒé ñáɱéš óñļý: óþéñ Ţĥé Ŕéļíɋúáŕý íñ ĝáɱé ţó šéé ýóúŕ óŵñ þŕóĝŕéšš, çļéáŕ çóúñţš, áñð šíļĥóúéţţéš.]",
@@ -15652,6 +15674,8 @@ export const en_XA: EnTranslations = {
         "readyOre": "[Ŕéáðý óŕé ñóðé]",
         "readyWood": "[Ŕéáðý ŵóóð ñóðé]",
         "readyHerb": "[Ŕéáðý ĥéŕƀ ñóðé]",
+        "fishSchool": "[Šĥóáļ óŕ šçĥóóļ óƒ ƒíšĥ]",
+        "closedFishSchool": "[Šĥóáļ óŕ šçĥóóļ óƒ ƒíšĥ, çļóšéð ţó ýóú]",
         "readyLockedOre": "[Ŕéáðý óŕé ñóðé, ţóóļ ļóçķéð]",
         "readyLockedWood": "[Ŕéáðý ŵóóð ñóðé, ţóóļ ļóçķéð]",
         "readyLockedHerb": "[Ŕéáðý ĥéŕƀ ñóðé, ţóóļ ļóçķéð]",
@@ -20779,6 +20803,33 @@ export const en_XA: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "[Ĝáţĥéŕéŕ'š Çáçĥé]"
+      },
+      "topaz_river_perch": {
+        "name": "[Ţóþáž-Šçáļéð Ŕíʋéŕ Þéŕçĥ]"
+      },
+      "opal_mirror_trout": {
+        "name": "[Óþáļ-Ƒíññéð Ɱíŕŕóŕ Ţŕóúţ]"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "[Áɱéţĥýšţ-Ɓáçķéð Ðééþƀáŕƀ Çáţƒíšĥ]"
+      },
+      "jade_marsh_pike": {
+        "name": "[Ĵáðé-Šţŕíþéð Ɱáŕšĥ Þíķé]"
+      },
+      "emerald_bog_eel": {
+        "name": "[Éɱéŕáļð-Ɓáñðéð Ɓóĝ Ééļ]"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "[Ŕúƀý-Çŕóŵñéð Ĥóļļóŵĝíļļ Šţúŕĝéóñ]"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "[Šáþþĥíŕé-Ɓáçķéð Ƒŕóšţĝíļļ Ţŕóúţ]"
+      },
+      "garnet_slatefin_carp": {
+        "name": "[Ĝáŕñéţ-Šçáļéð Šļáţéƒíñ Çáŕþ]"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "[Ðíáɱóñð-Ɓáçķéð Šţíļļɱéŕé Šáļɱóñ]"
       },
       "artisans_eye": {
         "name": "[Áŕţíšáñ'š Éýé]"

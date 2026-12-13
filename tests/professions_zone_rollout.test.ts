@@ -16,6 +16,7 @@
 // loudly, and so does flipping a row without the content, which is exactly
 // the two-sided guard R37 asks for. Every sweep is DERIVED from the live
 // tables with per-table non-vacuity, never a hand-kept list of what exists.
+
 import { describe, expect, it } from 'vitest';
 import { GUIDE_PROF_GATHERING } from '../src/guide/content.generated';
 import { DEEDS } from '../src/sim/content/deeds';
@@ -28,6 +29,7 @@ import {
 } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
 import { FARM_PATTERN_ITEMS } from '../src/sim/content/farm_patterns';
+import { FISHING_SCHOOL_ZONES } from '../src/sim/content/fishing_schools';
 import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
 import { GATHERING_PROFESSIONS, STATIONS } from '../src/sim/content/professions';
@@ -602,6 +604,7 @@ describe('the new-zone checklist: every complete zone arrives mechanically whole
         catchableHere.size,
         `${zoneId} draws no named catch in any band, so the intersection below is vacuous`,
       ).toBeGreaterThan(0);
+      for (const row of FISHING_SCHOOL_ZONES[zoneId]?.prized ?? []) catchableHere.add(row.itemId);
       for (const itemId of ZONE_FISH[zoneId] ?? []) {
         expect(
           ITEMS[itemId],

@@ -6074,6 +6074,24 @@ export const ja_JP: EnTranslations = {
       "harvestLineQty": "{name}を{qty}個剥ぎ取った。",
       "harvestSpecimenLine": "さらに{name}を得た。",
       "catchLine": "{name}を釣り上げた",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "鏡マス",
+          "raw_bog_eel": "沼ウナギ",
+          "raw_stonescale_carp": "石鰭コイ",
+          "raw_deepbarb_catfish": "深棘ナマズ",
+          "raw_hollowgill_sturgeon": "空エラチョウザメ",
+          "raw_stillmere_salmon": "静湖サケ"
+        },
+        "shoal": "{fish}の小さな群れ",
+        "school": "{fish}の大群",
+        "rich": "小さな群れの2倍の魚がいる",
+        "regular": "普通：{fish}",
+        "prized": "珍魚：{fish}",
+        "rod": "ティア{tier}の釣り竿が必要",
+        "skill": "釣り{skill}が必要",
+        "empty": "ここの魚はすべて釣り尽くしました"
+      },
       "biteLine": "何かが食いついた！",
       "gotAwayLine": "逃げられてしまった。",
       "earlyReelLine": "巻き上げるのが早すぎた。まだ何も食いついていなかった。",
@@ -6117,7 +6135,8 @@ export const ja_JP: EnTranslations = {
         "mining": "バッグにある採掘ピッケルを振るうには採掘{skill}が必要です。",
         "logging": "バッグにある伐採斧を振るうには伐採{skill}が必要です。",
         "herbalism": "バッグにある薬草鎌を扱うには薬草学{skill}が必要です。",
-        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。"
+        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。",
+        "fishing": "ここで釣るには釣り{skill}が必要です。"
       },
       "wieldUnmetCorpse": "最高の道具を使いこなすには採集スキル{skill}が必要です。",
       "toolTierUnmetCorpse": "最高の素材を回収するにはティア{tier}の採集道具が必要です。",
@@ -7364,6 +7383,7 @@ export const ja_JP: EnTranslations = {
       "srankClearsLabel": "Sランク・クリア {count} 回",
       "retiredLabel": "絶版",
       "personalLabel": "専用",
+      "luckLabel": "Luck",
       "backToShelf": "棚に戻る",
       "gridAria": "{name} の聖遺物",
       "pageProgressAria": "ページ進捗：聖遺物 {owned}/{total} 埋め済み",
@@ -10668,6 +10688,8 @@ export const ja_JP: EnTranslations = {
       "retiredTag": "絶版",
       "personalTag": "専用",
       "retiredNote": "これらの聖遺物はもう入手できません。このページは持ち続ける古参を称えるもので、達成やキュレーターランクには数えません。",
+      "luckTag": "Luck",
+      "luckNote": "これらの獲物は運次第です。このページは達成率やキュレーターランクに含まれません。",
       "personalNote": "各キャラクターは自分のものしか持てません。このページは達成やキュレーターランクには数えません。",
       "catalogHeading": "ページ一覧",
       "catalogBody": "著された聖遺物庫の全ページと、そこに載る聖遺物の名前。防ネタバレの名前だけです。自分の進捗、クリア数、シルエットはゲーム内の聖遺物庫で確認してください。",
@@ -15652,6 +15674,8 @@ export const ja_JP: EnTranslations = {
         "readyOre": "採掘可能な鉱脈",
         "readyWood": "採集可能な木材",
         "readyHerb": "採集可能な薬草",
+        "fishSchool": "魚の群れ",
+        "closedFishSchool": "魚の群れ（釣れません）",
         "readyLockedOre": "採掘可能な鉱脈、道具未解放",
         "readyLockedWood": "採集可能な木材、道具未解放",
         "readyLockedHerb": "採集可能な薬草、道具未解放",
@@ -20779,6 +20803,33 @@ export const ja_JP: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者の貯蔵袋"
+      },
+      "topaz_river_perch": {
+        "name": "黄玉鱗の川スズキ"
+      },
+      "opal_mirror_trout": {
+        "name": "蛋白石鰭の鏡マス"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "紫水晶背の深棘ナマズ"
+      },
+      "jade_marsh_pike": {
+        "name": "翡翠縞の沼カワカマス"
+      },
+      "emerald_bog_eel": {
+        "name": "翠玉帯の沼ウナギ"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "紅玉冠の空エラチョウザメ"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "青玉背の霜エラマス"
+      },
+      "garnet_slatefin_carp": {
+        "name": "柘榴石鱗の石鰭コイ"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "金剛石背の静湖サケ"
       },
       "artisans_eye": {
         "name": "職人の眼"

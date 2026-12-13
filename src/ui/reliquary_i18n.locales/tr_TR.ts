@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Öncü Galerisi',
     desc: 'Savaş 2. sezonun uzmanlık setleri ve silahları, onurla satın alınır.',
   },
+  professions_trophy_fish: {
+    name: 'Balıkçının Mücevherleri',
+    desc: 'Sürülerdeki dokuz mücevher balık: 500 avda birden 15.000 avda bire kadar.',
+  },
   horizons_vault_of_ages: {
     name: 'Çağlar Hazinesi',
     desc: 'Geçmiş bir çağdan kaldırılmış hazineler. Bu yadigârlar artık kazanılamaz; hazine, onları saklayan kıdemlileri onurlandırır.',

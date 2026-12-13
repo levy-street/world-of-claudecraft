@@ -2143,6 +2143,71 @@ export const BASE_ITEMS: Record<string, ItemDef> = {
     quality: 'uncommon',
     sellValue: 75,
   },
+  // The trophy fish (content/trophy_fish.ts owns their waters and odds). Never
+  // 'poor', so the junk sweep leaves them alone.
+  topaz_river_perch: {
+    id: 'topaz_river_perch',
+    name: 'Topaz-Scaled River Perch',
+    kind: 'junk',
+    quality: 'rare',
+    sellValue: 10000,
+  },
+  opal_mirror_trout: {
+    id: 'opal_mirror_trout',
+    name: 'Opal-Finned Mirror Trout',
+    kind: 'junk',
+    quality: 'epic',
+    sellValue: 50000,
+  },
+  amethyst_deepbarb_catfish: {
+    id: 'amethyst_deepbarb_catfish',
+    name: 'Amethyst-Backed Deepbarb Catfish',
+    kind: 'junk',
+    quality: 'legendary',
+    sellValue: 180000,
+  },
+  jade_marsh_pike: {
+    id: 'jade_marsh_pike',
+    name: 'Jade-Striped Marsh Pike',
+    kind: 'junk',
+    quality: 'rare',
+    sellValue: 20000,
+  },
+  emerald_bog_eel: {
+    id: 'emerald_bog_eel',
+    name: 'Emerald-Banded Bog Eel',
+    kind: 'junk',
+    quality: 'epic',
+    sellValue: 80000,
+  },
+  ruby_hollowgill_sturgeon: {
+    id: 'ruby_hollowgill_sturgeon',
+    name: 'Ruby-Crowned Hollowgill Sturgeon',
+    kind: 'junk',
+    quality: 'legendary',
+    sellValue: 280000,
+  },
+  sapphire_frostgill_trout: {
+    id: 'sapphire_frostgill_trout',
+    name: 'Sapphire-Backed Frostgill Trout',
+    kind: 'junk',
+    quality: 'rare',
+    sellValue: 30000,
+  },
+  garnet_slatefin_carp: {
+    id: 'garnet_slatefin_carp',
+    name: 'Garnet-Scaled Slatefin Carp',
+    kind: 'junk',
+    quality: 'epic',
+    sellValue: 120000,
+  },
+  diamond_stillmere_salmon: {
+    id: 'diamond_stillmere_salmon',
+    name: 'Diamond-Backed Stillmere Salmon',
+    kind: 'junk',
+    quality: 'legendary',
+    sellValue: 400000,
+  },
   // The three HIGH-BAND catches (masterwrought Phase 11i). Like the koi they
   // read SKILL alone: each is present in every zone's cell for its band at the
   // same weight, so a recipe names one reagent id whatever water it came out

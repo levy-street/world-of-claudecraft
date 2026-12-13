@@ -14,10 +14,11 @@ describe('Crucible crafted Reliquary page', () => {
     const page = RELIQUARY_PAGES_BY_ID.professions_crucible;
     expect(page).toBeDefined();
     // Warfare Season 2 appended its Vanguard Gallery after these two.
-    expect(RELIQUARY_PAGES.slice(-3).map((entry) => entry.id)).toEqual([
+    expect(RELIQUARY_PAGES.slice(-4).map((entry) => entry.id)).toEqual([
       'professions_crucible',
       'professions_forgebreaker',
       'conquerors_vanguard_gallery',
+      'professions_trophy_fish',
     ]);
     expect(page.shelf).toBe('professions');
     expect(page.clearSource).toEqual({ kind: 'none' });

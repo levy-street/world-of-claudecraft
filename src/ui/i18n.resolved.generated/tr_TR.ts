@@ -6074,6 +6074,24 @@ export const tr_TR: EnTranslations = {
       "harvestLineQty": "Yüzersiniz: {name} x{qty}.",
       "harvestSpecimenLine": "Ayrıca {name} elde edersiniz.",
       "catchLine": "Çekiyorsunuz: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Bir şey yemi aldı!",
       "gotAwayLine": "Kaçtı gitti.",
       "earlyReelLine": "Çok erken çektin. Henüz hiçbir şey yemi almamıştı.",
@@ -6117,7 +6135,8 @@ export const tr_TR: EnTranslations = {
         "mining": "Çantanızdaki kazmayı sallamak için Madencilik {skill} becerisine ihtiyacınız var.",
         "logging": "Çantanızdaki baltayı sallamak için Ağaç kesme {skill} becerisine ihtiyacınız var.",
         "herbalism": "Çantanızdaki orağı kullanmak için Bitkicilik {skill} becerisine ihtiyacınız var.",
-        "farming": "Çantandaki çapayı savurmak için Çiftçilik {skill} gerekir."
+        "farming": "Çantandaki çapayı savurmak için Çiftçilik {skill} gerekir.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "En iyi aletinizi iş başına koymak için {skill} toplama becerisine ihtiyacınız var.",
       "toolTierUnmetCorpse": "En iyi malzemeleri kurtarmak için {tier}. kademe toplama aracına ihtiyacınız var.",
@@ -7364,6 +7383,7 @@ export const tr_TR: EnTranslations = {
       "srankClearsLabel": "{count} adet S derecesi tamamlama",
       "retiredLabel": "Kaldırıldı",
       "personalLabel": "Kişisel",
+      "luckLabel": "Luck",
       "backToShelf": "Rafa dön",
       "gridAria": "{name} sayfasındaki yadigârlar",
       "pageProgressAria": "Sayfa ilerlemesi: {total} yadigârdan {owned} tanesi doldu",
@@ -10668,6 +10688,8 @@ export const tr_TR: EnTranslations = {
       "retiredTag": "Kaldırıldı",
       "personalTag": "Kişisel",
       "retiredNote": "Bu yadigârlar artık kazanılamaz. Sayfa, onları saklayan kıdemlileri onurlandırır ve ne tamamlamaya ne de Küratör derecesine sayılır.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Her karakter yalnızca kendisininkini taşıyabilir. Bu sayfa ne tamamlamaya ne de Küratör derecesine sayılır.",
       "catalogHeading": "Sayfa kataloğu",
       "catalogBody": "Yazılmış her Yadigârlık sayfası ve barındırdığı yadigâr adları. Bu liste yalnızca sürprizi bozmayan adlardan oluşur: kendi ilerlemeni, tamamlama sayılarını ve siluetleri görmek için Yadigârlık'ı oyun içinde aç.",
@@ -15652,6 +15674,8 @@ export const tr_TR: EnTranslations = {
         "readyOre": "Toplanmaya hazır cevher damarı",
         "readyWood": "Kesilmeye hazır ağaç kümesi",
         "readyHerb": "Toplanmaya hazır ot öbeği",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Toplanmaya hazır cevher damarı, alet kullanılamıyor",
         "readyLockedWood": "Kesilmeye hazır ağaç kümesi, alet kullanılamıyor",
         "readyLockedHerb": "Toplanmaya hazır ot öbeği, alet kullanılamıyor",
@@ -20779,6 +20803,33 @@ export const tr_TR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Toplayıcının Zulası"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Zanaatkârın Gözü"

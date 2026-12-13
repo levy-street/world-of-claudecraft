@@ -6074,6 +6074,24 @@ export const id_ID: EnTranslations = {
       "harvestLineQty": "Anda memanen: {name} x{qty}.",
       "harvestSpecimenLine": "Anda juga mendapatkan {name}.",
       "catchLine": "Kamu menarik: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Sesuatu menggigit umpannya!",
       "gotAwayLine": "Ikannya kabur.",
       "earlyReelLine": "Kamu menarik terlalu cepat. Belum ada yang memakan umpan.",
@@ -6117,7 +6135,8 @@ export const id_ID: EnTranslations = {
         "mining": "Kamu membutuhkan Penambangan {skill} untuk mengayunkan beliung yang sudah ada di tasmu.",
         "logging": "Kamu membutuhkan Penebangan {skill} untuk mengayunkan kapak yang sudah ada di tasmu.",
         "herbalism": "Kamu membutuhkan Herbalisme {skill} untuk memakai sabit yang sudah ada di tasmu.",
-        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu."
+        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Kamu membutuhkan keahlian pengumpulan {skill} untuk memakai alat terbaikmu.",
       "toolTierUnmetCorpse": "Kamu membutuhkan alat pengumpul tingkat {tier} untuk mendapatkan bahan terbaik.",
@@ -7364,6 +7383,7 @@ export const id_ID: EnTranslations = {
       "srankClearsLabel": "{count} penyelesaian peringkat S",
       "retiredLabel": "Ditarik",
       "personalLabel": "Pribadi",
+      "luckLabel": "Luck",
       "backToShelf": "Kembali ke rak",
       "gridAria": "Relik pada {name}",
       "pageProgressAria": "Kemajuan halaman: {owned} dari {total} relik terisi",
@@ -10668,6 +10688,8 @@ export const id_ID: EnTranslations = {
       "retiredTag": "Ditarik",
       "personalTag": "Pribadi",
       "retiredNote": "Relik ini tidak bisa lagi diraih. Halaman ini menghormati para veteran yang menyimpannya dan tidak dihitung untuk penuntasan maupun peringkat Kurator.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Setiap karakter hanya bisa memiliki miliknya sendiri. Halaman ini tidak dihitung untuk penuntasan maupun peringkat Kurator.",
       "catalogHeading": "Katalog halaman",
       "catalogBody": "Semua halaman Relikuari yang tertulis beserta nama relik yang dimuatnya. Daftar ini hanya berisi nama yang aman dari bocoran: buka Relikuari di dalam game untuk melihat kemajuanmu sendiri, jumlah penyelesaian, dan siluetnya.",
@@ -15652,6 +15674,8 @@ export const id_ID: EnTranslations = {
         "readyOre": "Urat bijih siap ditambang",
         "readyWood": "Tegakan pohon siap ditebang",
         "readyHerb": "Petak herba siap dipanen",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Urat bijih siap ditambang, alat belum dapat digunakan",
         "readyLockedWood": "Tegakan pohon siap ditebang, alat belum dapat digunakan",
         "readyLockedHerb": "Petak herba siap dipanen, alat belum dapat digunakan",
@@ -20779,6 +20803,33 @@ export const id_ID: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Simpanan Sang Pengumpul"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Mata Sang Perajin"

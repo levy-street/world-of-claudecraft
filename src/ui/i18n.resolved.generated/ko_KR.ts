@@ -6074,6 +6074,24 @@ export const ko_KR: EnTranslations = {
       "harvestLineQty": "{name}을(를) {qty}개 채취했습니다.",
       "harvestSpecimenLine": "추가로 {name}을(를) 얻었습니다.",
       "catchLine": "{name}을(를) 낚아 올렸습니다",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "거울송어",
+          "raw_bog_eel": "늪지 뱀장어",
+          "raw_stonescale_carp": "석판지느러미 잉어",
+          "raw_deepbarb_catfish": "심가시 메기",
+          "raw_hollowgill_sturgeon": "빈아가미 철갑상어",
+          "raw_stillmere_salmon": "고요호 연어"
+        },
+        "shoal": "{fish} 작은 떼",
+        "school": "{fish} 큰 떼",
+        "rich": "작은 떼보다 물고기가 두 배 많음",
+        "regular": "일반: {fish}",
+        "prized": "진귀: {fish}",
+        "rod": "{tier}단계 낚싯대 필요",
+        "skill": "낚시 {skill} 필요",
+        "empty": "이곳의 물고기를 모두 낚았습니다"
+      },
       "biteLine": "무언가 미끼를 물었습니다!",
       "gotAwayLine": "놓쳐 버렸습니다.",
       "earlyReelLine": "너무 일찍 줄을 감았습니다. 아직 아무것도 미끼를 물지 않았습니다.",
@@ -6117,7 +6135,8 @@ export const ko_KR: EnTranslations = {
         "mining": "가방에 있는 곡괭이를 휘두르려면 채광 {skill}이(가) 필요합니다.",
         "logging": "가방에 있는 도끼를 휘두르려면 벌목 {skill}이(가) 필요합니다.",
         "herbalism": "가방에 있는 낫을 다루려면 약초학 {skill}이(가) 필요합니다.",
-        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다."
+        "farming": "가방에 있는 괭이를 휘두르려면 농사 {skill}이(가) 필요합니다.",
+        "fishing": "이곳에서 낚시하려면 낚시 {skill}이(가) 필요합니다."
       },
       "wieldUnmetCorpse": "최상급 도구를 제대로 다루려면 채집 기술 {skill}이(가) 필요합니다.",
       "toolTierUnmetCorpse": "최상급 재료를 회수하려면 {tier}티어 채집 도구가 필요합니다.",
@@ -7364,6 +7383,7 @@ export const ko_KR: EnTranslations = {
       "srankClearsLabel": "S 등급 클리어 {count}회",
       "retiredLabel": "단종",
       "personalLabel": "전용",
+      "luckLabel": "Luck",
       "backToShelf": "선반으로 돌아가기",
       "gridAria": "{name}의 성물",
       "pageProgressAria": "페이지 진행도: 성물 {owned}/{total} 채움",
@@ -10668,6 +10688,8 @@ export const ko_KR: EnTranslations = {
       "retiredTag": "단종",
       "personalTag": "전용",
       "retiredNote": "이 성유물들은 더 이상 얻을 수 없습니다. 이 페이지는 간직한 베테랑을 기리며 달성이나 큐레이터 등급에 들어가지 않습니다.",
+      "luckTag": "Luck",
+      "luckNote": "이 물고기들은 운에 달려 있습니다. 이 페이지는 완성도나 큐레이터 등급에 포함되지 않습니다.",
       "personalNote": "각 캐릭터는 자신의 것만 가질 수 있습니다. 이 페이지는 달성이나 큐레이터 등급에 들어가지 않습니다.",
       "catalogHeading": "페이지 목록",
       "catalogBody": "작성된 모든 성물고 페이지와 그 성유물 이름입니다. 스포일러 안전 이름만 있으며, 진행도·클리어 수·실루엣은 게임 속 성물고에서 확인하세요.",
@@ -15652,6 +15674,8 @@ export const ko_KR: EnTranslations = {
         "readyOre": "채광 가능한 광맥",
         "readyWood": "채집 가능한 목재",
         "readyHerb": "채집 가능한 약초",
+        "fishSchool": "물고기 떼",
+        "closedFishSchool": "물고기 떼, 낚시할 수 없음",
         "readyLockedOre": "채광 가능한 광맥, 도구 잠김",
         "readyLockedWood": "채집 가능한 목재, 도구 잠김",
         "readyLockedHerb": "채집 가능한 약초, 도구 잠김",
@@ -20779,6 +20803,33 @@ export const ko_KR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "채집가의 주머니"
+      },
+      "topaz_river_perch": {
+        "name": "황옥비늘 강농어"
+      },
+      "opal_mirror_trout": {
+        "name": "단백석지느러미 거울송어"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "자수정등 심가시 메기"
+      },
+      "jade_marsh_pike": {
+        "name": "비취줄무늬 늪지 강꼬치고기"
+      },
+      "emerald_bog_eel": {
+        "name": "에메랄드띠 늪지 뱀장어"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "루비볏 빈아가미 철갑상어"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "사파이어등 서리아가미 송어"
+      },
+      "garnet_slatefin_carp": {
+        "name": "석류석비늘 석판지느러미 잉어"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "다이아몬드등 고요호 연어"
       },
       "artisans_eye": {
         "name": "장인의 눈"

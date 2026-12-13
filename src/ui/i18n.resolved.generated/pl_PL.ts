@@ -6074,6 +6074,24 @@ export const pl_PL: EnTranslations = {
       "harvestLineQty": "Oprawiasz: {name} x{qty}.",
       "harvestSpecimenLine": "Otrzymujesz też {name}.",
       "catchLine": "Wyciągasz: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Coś wzięło przynętę!",
       "gotAwayLine": "Uciekło.",
       "earlyReelLine": "Zacinasz zbyt wcześnie. Nic nie wzięło przynęty.",
@@ -6117,7 +6135,8 @@ export const pl_PL: EnTranslations = {
         "mining": "Potrzebujesz Górnictwa {skill}, by machnąć kilofem, który masz już w torbach.",
         "logging": "Potrzebujesz Wyrębu {skill}, by machnąć siekierą, którą masz już w torbach.",
         "herbalism": "Potrzebujesz Zielarstwa {skill}, by pracować sierpem, który masz już w torbach.",
-        "farming": "Potrzebujesz Uprawy {skill}, aby użyć motyki, którą masz już w torbach."
+        "farming": "Potrzebujesz Uprawy {skill}, aby użyć motyki, którą masz już w torbach.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Potrzebujesz umiejętności zbieractwa {skill}, by wykorzystać swoje najlepsze narzędzie.",
       "toolTierUnmetCorpse": "Potrzebujesz narzędzia zbieracza {tier} poziomu, by odzyskać najlepsze materiały.",
@@ -7364,6 +7383,7 @@ export const pl_PL: EnTranslations = {
       "srankClearsLabel": "{count} przejść rangi S",
       "retiredLabel": "Wycofana",
       "personalLabel": "Osobista",
+      "luckLabel": "Luck",
       "backToShelf": "Powrót na półkę",
       "gridAria": "Relikwie na karcie {name}",
       "pageProgressAria": "Postęp karty: wypełniono {owned} z {total} relikwii",
@@ -10668,6 +10688,8 @@ export const pl_PL: EnTranslations = {
       "retiredTag": "Wycofana",
       "personalTag": "Osobista",
       "retiredNote": "Tych relikwii nie da się już zdobyć. Karta czci weteranów, którzy je zachowali, i nie liczy się do ukończenia ani do rangi Kustosza.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Każda postać może mieć tylko własną. Karta nie liczy się do ukończenia ani do rangi Kustosza.",
       "catalogHeading": "Katalog kart",
       "catalogBody": "Wszystkie spisane karty Relikwiarza i nazwy relikwii, które na nich stoją. Ta lista podaje wyłącznie nazwy bez spoilerów: otwórz Relikwiarz w grze, aby zobaczyć własne postępy, liczby przejść i sylwetki.",
@@ -15652,6 +15674,8 @@ export const pl_PL: EnTranslations = {
         "readyOre": "Żyła rudy gotowa do wydobycia",
         "readyWood": "Drzewostan gotowy do wyrębu",
         "readyHerb": "Łan ziół gotowy do zebrania",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Żyła rudy gotowa do wydobycia, narzędzie niedostępne",
         "readyLockedWood": "Drzewostan gotowy do wyrębu, narzędzie niedostępne",
         "readyLockedHerb": "Łan ziół gotowy do zebrania, narzędzie niedostępne",
@@ -20779,6 +20803,33 @@ export const pl_PL: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Skrytka Zbieracza"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Oko Rzemieślnika"

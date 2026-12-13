@@ -37,6 +37,7 @@ import {
 } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 import { placePlayerInOpenField } from './helpers/open_field';
+import { floodWater } from './helpers/stock_water';
 
 type AnySim = Sim & Record<string, any>;
 type AnyEntity = Entity & Record<string, any>;
@@ -1534,6 +1535,7 @@ describe('casting_lifecycle: session starts clear the queued slot', () => {
     p.pos.y = terrainHeight(LAKE.x, pz, sim.cfg.seed);
     p.prevPos = { ...p.pos };
     p.facing = Math.atan2(0, LAKE.z - pz);
+    floodWater(sim);
   }
 
   it('startFishing drops a held queued press', () => {

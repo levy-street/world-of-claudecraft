@@ -1066,13 +1066,15 @@ describe('Guide Reliquary spoiler-safe catalog', () => {
       ['professions_forgebreaker', 'personal'],
       // Class-locked Warfare Season 2 stock.
       ['conquerors_vanguard_gallery', 'personal'],
+      ['professions_trophy_fish', 'luck'],
     ]);
     // ...and the rendered catalog SHOWS the label: the tag beside the page
     // heading and the explanatory note, one pair per flagged page, resolved
     // through t() (never hardcoded English), with none on ordinary pages.
     const html = reliquaryCatalogSections(GUIDE_RELIQUARY);
-    expect(html.match(/guide-reliquary-flag/g)?.length).toBe(4);
-    expect(html.match(/guide-reliquary-note/g)?.length).toBe(4);
+    expect(html.match(/guide-reliquary-flag/g)?.length).toBe(5);
+    expect(html.match(/guide-reliquary-note/g)?.length).toBe(5);
+    expect(html).toContain(t('guide.reliquaryPage.luckNote'));
     expect(html).toContain(`(${t('guide.reliquaryPage.retiredTag')})`);
     expect(html).toContain(`(${t('guide.reliquaryPage.personalTag')})`);
     expect(html).toContain(t('guide.reliquaryPage.retiredNote'));
@@ -6834,7 +6836,7 @@ describe('Guide wiki completeness corrections (Phase 20, 2026-09-03)', () => {
     // The two per-player facets of a node marker are the two states the prose
     // describes; there is no discovery facet to describe.
     const facetPhrase: Record<
-      Exclude<keyof MapGatherNodeMarker, 'mx' | 'my' | 'nodeId' | 'type'>,
+      Exclude<keyof MapGatherNodeMarker, 'mx' | 'my' | 'nodeId' | 'type' | 'prizedItemId' | 'rich'>,
       string
     > = {
       ready: 'grayed out while it regrows',

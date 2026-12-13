@@ -6074,6 +6074,24 @@ export const ru_RU: EnTranslations = {
       "harvestLineQty": "Вы собираете: {name} x{qty}.",
       "harvestSpecimenLine": "Вы также получаете {name}.",
       "catchLine": "Вы выуживаете: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Зеркальная форель",
+          "raw_bog_eel": "Болотный угорь",
+          "raw_stonescale_carp": "Сланцеплавниковый карп",
+          "raw_deepbarb_catfish": "Глубокоусый сом",
+          "raw_hollowgill_sturgeon": "Полужаберный осётр",
+          "raw_stillmere_salmon": "Тихоозёрный лосось"
+        },
+        "shoal": "{fish}: стайка",
+        "school": "{fish}: косяк",
+        "rich": "Рыбы вдвое больше, чем в стайке",
+        "regular": "Обычная: {fish}",
+        "prized": "Ценная: {fish}",
+        "rod": "Требуется удочка {tier}-го ранга",
+        "skill": "Требуется рыбная ловля {skill}",
+        "empty": "Вы выловили здесь всю рыбу"
+      },
       "biteLine": "Что-то клюнуло!",
       "gotAwayLine": "Добыча сорвалась.",
       "earlyReelLine": "Вы подсекли слишком рано. Рыба ещё не клюнула.",
@@ -6117,7 +6135,8 @@ export const ru_RU: EnTranslations = {
         "mining": "Чтобы махать шахтерской киркой, которая уже лежит в ваших сумках, нужен навык горного дела {skill}.",
         "logging": "Чтобы махать лесорубным топором, который уже лежит в ваших сумках, нужен навык лесозаготовки {skill}.",
         "herbalism": "Чтобы работать серпом травника, который уже лежит в ваших сумках, нужен навык травничества {skill}.",
-        "farming": "Чтобы махать мотыгой, которая уже лежит в ваших сумках, нужен навык земледелия {skill}."
+        "farming": "Чтобы махать мотыгой, которая уже лежит в ваших сумках, нужен навык земледелия {skill}.",
+        "fishing": "Чтобы рыбачить здесь, нужна рыбная ловля {skill}."
       },
       "wieldUnmetCorpse": "Чтобы пустить в ход свой лучший инструмент, нужен навык сбора {skill}.",
       "toolTierUnmetCorpse": "Чтобы добыть лучшие материалы, нужен инструмент сбора {tier} уровня.",
@@ -7364,6 +7383,7 @@ export const ru_RU: EnTranslations = {
       "srankClearsLabel": "Прохождений ранга S: {count}",
       "retiredLabel": "Выведено",
       "personalLabel": "Личное",
+      "luckLabel": "Luck",
       "backToShelf": "Назад к полке",
       "gridAria": "Реликвии на странице {name}",
       "pageProgressAria": "Прогресс страницы: {owned} из {total} реликвий",
@@ -10668,6 +10688,8 @@ export const ru_RU: EnTranslations = {
       "retiredTag": "Выведено",
       "personalTag": "Личное",
       "retiredNote": "Эти реликвии больше нельзя добыть. Страница чтит ветеранов, которые их хранят, и не считается в завершении и ранге хранителя.",
+      "luckTag": "Luck",
+      "luckNote": "Этот улов зависит от удачи. Страница не учитывается в завершении и ранге хранителя.",
       "personalNote": "Каждый персонаж может держать только свою. Страница не считается в завершении и ранге хранителя.",
       "catalogHeading": "Каталог страниц",
       "catalogBody": "Каждая страница Реликвария и имена реликвий на ней. Только безопасные для спойлеров имена: свой прогресс, счётчики зачисток и силуэты смотрите в игровом Реликварии.",
@@ -15652,6 +15674,8 @@ export const ru_RU: EnTranslations = {
         "readyOre": "Доступная залежь руды",
         "readyWood": "Доступная древесина",
         "readyHerb": "Доступная трава",
+        "fishSchool": "Стая рыбы",
+        "closedFishSchool": "Стая рыбы, недоступна вам",
         "readyLockedOre": "Доступная залежь руды, инструмент недоступен",
         "readyLockedWood": "Доступная древесина, инструмент недоступен",
         "readyLockedHerb": "Доступная трава, инструмент недоступен",
@@ -20779,6 +20803,33 @@ export const ru_RU: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Сумка собирателя"
+      },
+      "topaz_river_perch": {
+        "name": "Топазовый речной окунь"
+      },
+      "opal_mirror_trout": {
+        "name": "Опаловая зеркальная форель"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Аметистовый глубокоусый сом"
+      },
+      "jade_marsh_pike": {
+        "name": "Нефритовая болотная щука"
+      },
+      "emerald_bog_eel": {
+        "name": "Изумрудный болотный угорь"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Рубиновый полужаберный осётр"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Сапфировая морозожаберная форель"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Гранатовый сланцеплавниковый карп"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Алмазный тихоозёрный лосось"
       },
       "artisans_eye": {
         "name": "Глаз ремесленника"

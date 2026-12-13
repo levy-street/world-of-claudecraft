@@ -6074,6 +6074,24 @@ export const vi_VN: EnTranslations = {
       "harvestLineQty": "Bạn thu hoạch: {name} x{qty}.",
       "harvestSpecimenLine": "Bạn cũng thu được {name}.",
       "catchLine": "Bạn giật cần: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Có thứ gì đó cắn mồi!",
       "gotAwayLine": "Nó thoát mất rồi.",
       "earlyReelLine": "Bạn giật cần quá sớm. Chưa có gì cắn mồi.",
@@ -6117,7 +6135,8 @@ export const vi_VN: EnTranslations = {
         "mining": "Bạn cần Khai mỏ {skill} để vung chiếc cuốc đã có trong túi.",
         "logging": "Bạn cần Đốn gỗ {skill} để vung chiếc rìu đã có trong túi.",
         "herbalism": "Bạn cần Thảo dược học {skill} để dùng chiếc liềm đã có trong túi.",
-        "farming": "Bạn cần Trồng trọt {skill} để vung cuốc trong túi."
+        "farming": "Bạn cần Trồng trọt {skill} để vung cuốc trong túi.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Bạn cần kỹ năng thu thập {skill} để dùng được công cụ tốt nhất của mình.",
       "toolTierUnmetCorpse": "Bạn cần công cụ thu thập bậc {tier} để lấy được nguyên liệu tốt nhất.",
@@ -7364,6 +7383,7 @@ export const vi_VN: EnTranslations = {
       "srankClearsLabel": "{count} lượt hoàn thành hạng S",
       "retiredLabel": "Đã ngừng",
       "personalLabel": "Riêng",
+      "luckLabel": "Luck",
       "backToShelf": "Về lại kệ",
       "gridAria": "Kỳ trân trên trang {name}",
       "pageProgressAria": "Tiến trình của trang: đã lấp đầy {owned} trên {total} kỳ trân",
@@ -10668,6 +10688,8 @@ export const vi_VN: EnTranslations = {
       "retiredTag": "Đã ngừng",
       "personalTag": "Riêng",
       "retiredNote": "Những kỳ trân này không còn giành được nữa. Trang này tôn vinh các kỳ cựu còn giữ chúng và không tính vào phần hoàn tất lẫn cấp Quản Thủ.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Mỗi nhân vật chỉ có thể giữ của riêng mình. Trang này không tính vào phần hoàn tất lẫn cấp Quản Thủ.",
       "catalogHeading": "Mục lục các trang",
       "catalogBody": "Mọi trang Kỳ Trân Các đã được soạn cùng tên các kỳ trân mà trang đó lưu giữ. Danh sách này chỉ gồm những cái tên không tiết lộ nội dung: hãy mở Kỳ Trân Các trong trò chơi để xem tiến trình của chính bạn, số lượt hoàn thành và các bóng hình.",
@@ -15652,6 +15674,8 @@ export const vi_VN: EnTranslations = {
         "readyOre": "Mạch quặng sẵn sàng",
         "readyWood": "Cụm cây gỗ sẵn sàng",
         "readyHerb": "Khóm thảo dược sẵn sàng",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Mạch quặng sẵn sàng, dụng cụ chưa mở khóa",
         "readyLockedWood": "Cụm cây gỗ sẵn sàng, dụng cụ chưa mở khóa",
         "readyLockedHerb": "Khóm thảo dược sẵn sàng, dụng cụ chưa mở khóa",
@@ -20779,6 +20803,33 @@ export const vi_VN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Túi Trữ Của Thợ Thu Thập"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Con Mắt Nghệ Nhân"

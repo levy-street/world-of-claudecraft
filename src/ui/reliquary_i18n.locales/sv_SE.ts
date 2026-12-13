@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Förtruppsgalleri',
     desc: 'Krigföringens säsong 2-set för varje specialisering och vapen, köpta för ära.',
   },
+  professions_trophy_fish: {
+    name: 'Sportfiskarens juveler',
+    desc: 'Nio juvelfiskar ur stimmen, från en fångst på 500 till en på 15 000.',
+  },
   horizons_vault_of_ages: {
     name: 'Tidsåldrarnas valv',
     desc: 'Utgångna skatter från en svunnen tid. Dessa reliker går inte längre att vinna; valvet hedrar de veteraner som behållit dem.',

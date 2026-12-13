@@ -46,7 +46,11 @@ import { ReliquaryWindow, type ReliquaryWindowDeps } from '../src/ui/reliquary_w
 
 // Pin the two profession pages separately from the 40 original pages.
 // Their names and descriptions are now supplied in every shipped locale.
-const NEW_PROFESSION_PAGES = new Set(['professions_crucible', 'professions_forgebreaker']);
+const NEW_PROFESSION_PAGES = new Set([
+  'professions_trophy_fish',
+  'professions_crucible',
+  'professions_forgebreaker',
+]);
 
 describe('reliquary_i18n English resolution', () => {
   it('resolves name and desc from the catalog page def', () => {
@@ -80,11 +84,11 @@ describe('reliquary_i18n English resolution', () => {
     // the Roots' Bramblehide set page keep all-locale coverage (40); the
     // Crucible collection and Forgebreaker personal-hammer pages add two more.
     // The Buried Hoards page joins them: 44. The Mirefen world boss page: 45.
-    expect(pageCount).toBe(45);
-    expect(descCount).toBe(45);
+    expect(pageCount).toBe(46);
+    expect(descCount).toBe(46);
     expect(manifest.length).toBe(pageCount + descCount);
-    expect(manifest.filter((row) => row.field === 'name').length).toBe(45);
-    expect(manifest.filter((row) => row.field === 'desc').length).toBe(45);
+    expect(manifest.filter((row) => row.field === 'name').length).toBe(46);
+    expect(manifest.filter((row) => row.field === 'desc').length).toBe(46);
     expect(manifest).toContainEqual({
       id: 'professions_forgebreaker',
       field: 'name',

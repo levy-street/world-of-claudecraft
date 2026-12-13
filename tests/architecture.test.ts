@@ -210,6 +210,7 @@ describe('live graphics profile architecture', () => {
 const UI_PURE_CORES = [
   'src/ui/hud/referral_cards/referral_reward_core.ts',
   'src/ui/hud/courier/courier_core.ts',
+  'src/ui/hud/professions/fishing_school_view.ts',
   'src/ui/hud/referral_cards/referral_cards_view.ts',
   // Whether the "restoring graphics" note shows over the held 3D view.
   'src/ui/graphics_restore_note_view.ts',
@@ -910,6 +911,8 @@ const RENDER_PURE_CORES = [
   'src/render/courier_visual_core.ts',
   // the lantern horse's ember rates and hoof-strike weight (mount_embers.ts)
   'src/render/mount_embers_core.ts',
+  // the per-species color a school of fish and its map mark share
+  'src/render/fish_tint_core.ts',
   // the destrier's standing rear-up trigger and hop cancel (mount_presentation.ts)
   'src/render/mount_rear_core.ts',
   // the per-skin swing trail lookup (renderer.ts triggerAttack)

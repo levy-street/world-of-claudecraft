@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Galerie de l’Avant-garde',
     desc: 'Les ensembles de spécialisation et les armes de la saison 2 de Guerre, achetés avec l’honneur.',
   },
+  professions_trophy_fish: {
+    name: 'Les joyaux du pêcheur',
+    desc: 'Neuf poissons précieux des bancs, d’une prise sur 500 à une sur 15 000.',
+  },
   horizons_vault_of_ages: {
     name: 'Chambre forte des âges',
     desc: "Trésors retirés d'une époque révolue. Ces reliques ne peuvent plus être gagnées ; la chambre forte rend hommage aux vétérans qui les conservent.",

@@ -82,7 +82,12 @@ export class FishingBobberVisual {
     if (this.anglers.length < MAX_NOTED_ANGLERS) this.anglers.push(id);
   }
 
-  update(dt: number, entities: ReadonlyMap<number, Entity>, seed: number): void {
+  update(
+    dt: number,
+    entities: ReadonlyMap<number, Entity>,
+    seed: number,
+    schools: readonly { x: number; z: number }[] = [],
+  ): void {
     this.time += dt;
     for (const id of this.anglers) {
       const e = entities.get(id);
@@ -94,7 +99,7 @@ export class FishingBobberVisual {
       }
       inst.live = true;
       inst.sinkT = 0;
-      if (!bobberAnchorInto(scratchAnchor, e.pos.x, e.pos.z, e.facing, seed)) {
+      if (!bobberAnchorInto(scratchAnchor, e.pos.x, e.pos.z, e.facing, seed, schools)) {
         inst.group.visible = false;
         continue;
       }

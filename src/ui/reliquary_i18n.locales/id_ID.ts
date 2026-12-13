@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Galeri Garda Depan',
     desc: 'Set spesialisasi dan senjata Peperangan Musim 2, dibeli dengan kehormatan.',
   },
+  professions_trophy_fish: {
+    name: 'Permata Sang Pemancing',
+    desc: 'Sembilan ikan permata dari kawanan, dari satu banding 500 hingga satu banding 15.000 tangkapan.',
+  },
   horizons_vault_of_ages: {
     name: 'Ruang Simpan Zaman',
     desc: 'Pusaka yang ditarik dari zaman yang telah lewat. Relik ini tidak bisa lagi diraih; ruang simpan ini menghormati para veteran yang menyimpannya.',

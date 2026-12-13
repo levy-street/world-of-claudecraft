@@ -6074,6 +6074,24 @@ export const zh_CN: EnTranslations = {
       "harvestLineQty": "你剥取了：{name} x{qty}。",
       "harvestSpecimenLine": "你还获得了{name}。",
       "catchLine": "你钓上了：{name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "镜鳟鱼",
+          "raw_bog_eel": "沼泽鳗鱼",
+          "raw_stonescale_carp": "板鳍鲤鱼",
+          "raw_deepbarb_catfish": "深棘鲶鱼",
+          "raw_hollowgill_sturgeon": "空鳃鲟鱼",
+          "raw_stillmere_salmon": "静湖鲑鱼"
+        },
+        "shoal": "{fish}小鱼群",
+        "school": "{fish}大鱼群",
+        "rich": "鱼量是小鱼群的两倍",
+        "regular": "普通：{fish}",
+        "prized": "珍贵：{fish}",
+        "rod": "需要{tier}级鱼竿",
+        "skill": "需要钓鱼{skill}",
+        "empty": "你已钓完这里的所有鱼"
+      },
       "biteLine": "有东西上钩了！",
       "gotAwayLine": "它跑掉了。",
       "earlyReelLine": "收线太早了，还没有鱼上钩。",
@@ -6117,7 +6135,8 @@ export const zh_CN: EnTranslations = {
         "mining": "你需要采矿{skill}才能挥动背包里已有的采矿镐。",
         "logging": "你需要伐木{skill}才能挥动背包里已有的伐木斧。",
         "herbalism": "你需要草药学{skill}才能使用背包里已有的草药镰。",
-        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。"
+        "farming": "你需要耕作{skill}才能挥动背包里已有的耕作锄。",
+        "fishing": "你需要钓鱼{skill}才能在此垂钓。"
       },
       "wieldUnmetCorpse": "你需要采集技能{skill}才能让最上等的工具派上用场。",
       "toolTierUnmetCorpse": "你需要{tier}阶采集工具才能取得最上等的材料。",
@@ -7364,6 +7383,7 @@ export const zh_CN: EnTranslations = {
       "srankClearsLabel": "{count} 次S级通关",
       "retiredLabel": "绝版",
       "personalLabel": "专属",
+      "luckLabel": "Luck",
       "backToShelf": "返回书架",
       "gridAria": "{name} 的圣物",
       "pageProgressAria": "页面进度：已填入 {owned}/{total} 件圣物",
@@ -10668,6 +10688,8 @@ export const zh_CN: EnTranslations = {
       "retiredTag": "绝版",
       "personalTag": "专属",
       "retiredNote": "这些圣物已无法再获得。此页致敬仍持有它们的老兵，不计入达成或策展人等级。",
+      "luckTag": "Luck",
+      "luckNote": "这些渔获全凭运气。此页不计入完成度或馆长等级。",
       "personalNote": "每个角色只能持有自己的一件。此页不计入达成或策展人等级。",
       "catalogHeading": "页面目录",
       "catalogBody": "每一页已编写的圣物库页面及其圣物名称。此列表仅含防剧透名称：请在游戏中打开圣物库查看你的进度、通关次数与剪影。",
@@ -15652,6 +15674,8 @@ export const zh_CN: EnTranslations = {
         "readyOre": "可采集矿点",
         "readyWood": "可采伐木材点",
         "readyHerb": "可采集草药点",
+        "fishSchool": "鱼群",
+        "closedFishSchool": "鱼群，你无法垂钓",
         "readyLockedOre": "可采集矿点，工具未解锁",
         "readyLockedWood": "可采伐木材点，工具未解锁",
         "readyLockedHerb": "可采集草药点，工具未解锁",
@@ -20779,6 +20803,33 @@ export const zh_CN: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "采集者储囊"
+      },
+      "topaz_river_perch": {
+        "name": "黄玉鳞河鲈鱼"
+      },
+      "opal_mirror_trout": {
+        "name": "蛋白石鳍镜鳟鱼"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "紫晶背深棘鲶鱼"
+      },
+      "jade_marsh_pike": {
+        "name": "翡翠纹沼泽狗鱼"
+      },
+      "emerald_bog_eel": {
+        "name": "祖母绿环沼泽鳗鱼"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "红宝石冠空鳃鲟鱼"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "蓝宝石背霜鳃鳟鱼"
+      },
+      "garnet_slatefin_carp": {
+        "name": "石榴石鳞板鳍鲤鱼"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "钻石背静湖鲑鱼"
       },
       "artisans_eye": {
         "name": "匠人之眼"

@@ -1365,7 +1365,8 @@ export class ReliquaryWindow {
     const chips = {
       retired: { attr: 'data-retired', key: 'hudChrome.reliquary.retiredLabel' },
       personal: { attr: 'data-personal', key: 'hudChrome.reliquary.personalLabel' },
-    } as const satisfies Record<'retired' | 'personal', { attr: string; key: string }>;
+      luck: { attr: 'data-luck', key: 'hudChrome.reliquary.luckLabel' },
+    } as const satisfies Record<'retired' | 'personal' | 'luck', { attr: string; key: string }>;
     const chip = chips[reason];
     return `<span class="reliquary-complete-badge ui-chip" ${chip.attr}="1">${esc(t(chip.key))}</span>`;
   }

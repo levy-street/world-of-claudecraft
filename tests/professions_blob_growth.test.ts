@@ -41,7 +41,7 @@ import {
   CRUCIBLE_COLLECTION_PATTERNS,
   CRUCIBLE_COLLECTION_RECIPES,
 } from '../src/sim/content/crucible_collections';
-import { DEEDS } from '../src/sim/content/deeds';
+import { DEEDS, TROPHY_FISH_DEEDS } from '../src/sim/content/deeds';
 import { ENCHANTS } from '../src/sim/content/enchants';
 import { FARM_CROPS } from '../src/sim/content/farm_crops';
 import { FARM_BED_IDS } from '../src/sim/content/farm_patches';
@@ -63,6 +63,7 @@ import {
   RELIQUARY_PAGES,
 } from '../src/sim/content/reliquary';
 import { defaultBuild, MAX_LOADOUTS, SAVED_LOADOUT_BAR_SLOTS } from '../src/sim/content/talents';
+import { TROPHY_FISH_IDS } from '../src/sim/content/trophy_fish';
 import { ALL_RECIPES, DELVES, DUNGEONS, ITEMS, QUESTS } from '../src/sim/data';
 import { VISITED_MARK_NAMESPACES } from '../src/sim/deeds';
 import {
@@ -2048,10 +2049,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // +814 for the trophy fish content: nine discovered ids and relics, the three
+    // deed rows and the page.
+    expect(baselineBytes).toBe(262294);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    expect(bytes).toBe(270578);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2257,14 +2260,34 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The three terms the prediction got EXACTLY right are the ones that are
     // pure content-table arithmetic with no shape question in them: `deeds`
     // (10,369), `questsDone` (4,620) and `raidLockouts` (541).
-    const bytes = Buffer.byteLength(JSON.stringify(s2), 'utf8');
+    // The trophy fish content (nine fish, three deeds, one page) strips first, so the historical ledger below replays untouched.
+    const fishing = new Set<string>([...TROPHY_FISH_IDS, ...TROPHY_FISH_DEEDS]);
+    const without = <T>(rec: Record<string, T> | undefined): Record<string, T> =>
+      Object.fromEntries(Object.entries(rec ?? {}).filter(([id]) => !fishing.has(id)));
+    const withoutFishing = {
+      ...s2,
+      deeds: without(s2.deeds),
+      deedStats: {
+        ...s2.deedStats,
+        itemsDiscovered: (s2.deedStats?.itemsDiscovered ?? []).filter((id) => !fishing.has(id)),
+      },
+      reliquary: {
+        ...s2.reliquary,
+        firstFind: without(s2.reliquary?.firstFind),
+        illuminatedPages: (s2.reliquary?.illuminatedPages ?? []).filter(
+          (id) => id !== 'professions_trophy_fish',
+        ),
+      },
+    } as CharacterState;
+    const bytes = Buffer.byteLength(JSON.stringify(withoutFishing), 'utf8');
+    expect(Buffer.byteLength(JSON.stringify(s2), 'utf8') - bytes).toBe(814);
     // The maximal fixture fills every DEEDS row. Isolate the new seasonal Feat
     // before replaying the historical content ledger: exactly 35 bytes for
     // `"feat_pumpkin_hunter":"2026-08-08",`. This does not change any ceiling.
     const withoutPumpkinHunter: CharacterState = {
-      ...s2,
+      ...withoutFishing,
       deeds: Object.fromEntries(
-        Object.entries(s2.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
+        Object.entries(withoutFishing.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
       ),
     };
     expect(s2.deeds?.feat_pumpkin_hunter).toBe('2026-08-08');
@@ -2474,7 +2497,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     ).toBe(174);
 
     // Isolate this retune from all inherited content and identity changes.
-    const priorVault = structuredClone(s2);
+    const priorVault = structuredClone(withoutFishing);
     if (!priorVault.vault) throw new Error('maximal fixture lacks its vault');
     const stockRows = Object.keys(priorVault.vault.stock).length;
     priorVault.vault.upgrades = 5;

@@ -8101,6 +8101,28 @@ export const hudChromeStrings = {
     // `caught` with count 1). A multi-fish catch would need the variant added
     // here, or the count would go unreported now that the hub line is gone.
     catchLine: 'You reel in: {name}',
+    // The school of fish hover and map tooltip
+    // (src/ui/hud/professions/fishing_school_tooltip.ts).
+    fishSchool: {
+      // The plain pool is a Shoal; the rich one, holding twice as much, a School.
+      // The prized fish as the pool's name wears it: no 'Raw', it is still swimming.
+      living: {
+        raw_mirror_trout: 'Mirror Trout',
+        raw_bog_eel: 'Bog Eel',
+        raw_stonescale_carp: 'Slatefin Carp',
+        raw_deepbarb_catfish: 'Deepbarb Catfish',
+        raw_hollowgill_sturgeon: 'Hollowgill Sturgeon',
+        raw_stillmere_salmon: 'Stillmere Salmon',
+      },
+      shoal: '{fish} Shoal',
+      school: '{fish} School',
+      rich: 'Holds twice as many fish as a shoal',
+      regular: 'Common: {fish}',
+      prized: 'Prized: {fish}',
+      rod: 'Requires a tier {tier} fishing rod',
+      skill: 'Requires Fishing {skill}',
+      empty: 'You have caught all the fish here',
+    },
     // Bite minigame lines (Professions 2.0), rendered from the
     // text-free personal fishingBite / fishingGotAway SimEvents. biteLine
     // keeps the bite moment visible in the log (never sound-only,
@@ -8186,6 +8208,7 @@ export const hudChromeStrings = {
       logging: 'You need Logging {skill} to swing the axe already in your bags.',
       herbalism: 'You need Herbalism {skill} to work the sickle already in your bags.',
       farming: 'You need Farming {skill} to swing the hoe already in your bags.',
+      fishing: 'You need Fishing {skill} to fish here.',
     },
     // The corpse flavor of the wield arm: profession-neutral like its
     // tier-based sibling below.
@@ -10297,6 +10320,8 @@ export const hudChromeStrings = {
     // Phase 21: the same chip on the OTHER outside-completion reason, a
     // class-personal page no one character can fill (the Riftbound bands).
     personalLabel: 'Personal',
+    // A page of catches so rare nobody is expected to finish it.
+    luckLabel: 'Luck',
     backToShelf: 'Back to shelf',
     // Phase 5: page grid, live unlock toast, Illumination celebration.
     gridAria: 'Relics on {name}',

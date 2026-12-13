@@ -6074,6 +6074,24 @@ export const de_DE: EnTranslations = {
       "harvestLineQty": "Ihr häutet: {name} x{qty}.",
       "harvestSpecimenLine": "Ihr erhaltet außerdem {name}.",
       "catchLine": "Du holst ein: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Etwas nimmt den Köder!",
       "gotAwayLine": "Es ist entkommen.",
       "earlyReelLine": "Du holst zu früh ein. Nichts hatte angebissen.",
@@ -6117,7 +6135,8 @@ export const de_DE: EnTranslations = {
         "mining": "Du brauchst Bergbau {skill}, um die Spitzhacke in deinen Taschen zu schwingen.",
         "logging": "Du brauchst Holzfällen {skill}, um die Axt in deinen Taschen zu schwingen.",
         "herbalism": "Du brauchst Kräuterkunde {skill}, um die Sichel in deinen Taschen zu führen.",
-        "farming": "Du brauchst Pflanzenfertigkeit {skill}, um die bereits in deinen Taschen befindliche Hacke zu schwingen."
+        "farming": "Du brauchst Pflanzenfertigkeit {skill}, um die bereits in deinen Taschen befindliche Hacke zu schwingen.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Du brauchst Sammelfertigkeit {skill}, um dein bestes Werkzeug einzusetzen.",
       "toolTierUnmetCorpse": "Du brauchst ein Sammelwerkzeug der Stufe {tier}, um die feinsten Materialien zu gewinnen.",
@@ -7364,6 +7383,7 @@ export const de_DE: EnTranslations = {
       "srankClearsLabel": "{count} Durchgänge des Rangs S",
       "retiredLabel": "Ausgemustert",
       "personalLabel": "Persönlich",
+      "luckLabel": "Luck",
       "backToShelf": "Zurück zum Regal",
       "gridAria": "Reliquien auf {name}",
       "pageProgressAria": "Seitenfortschritt: {owned} von {total} Reliquien gefüllt",
@@ -10668,6 +10688,8 @@ export const de_DE: EnTranslations = {
       "retiredTag": "Ausgemustert",
       "personalTag": "Persönlich",
       "retiredNote": "Diese Reliquien lassen sich nicht mehr erringen. Die Seite ehrt die Veteranen, die sie bewahren, und zählt weder für die Vervollständigung noch für den Kustos-Rang.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Jeder Charakter kann immer nur die eigene besitzen. Die Seite zählt weder für die Vervollständigung noch für den Kustos-Rang.",
       "catalogHeading": "Katalog der Seiten",
       "catalogBody": "Alle verfassten Reliquiar-Seiten und die Namen der Reliquien darauf. Diese Liste nennt ausschließlich spoilerfreie Namen: Öffne Das Reliquiar im Spiel, um deinen eigenen Fortschritt, deine Durchgänge und die Silhouetten zu sehen.",
@@ -15652,6 +15674,8 @@ export const de_DE: EnTranslations = {
         "readyOre": "Verfügbare Erzader",
         "readyWood": "Verfügbare Baumgruppe",
         "readyHerb": "Verfügbare Kräuterpflanze",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Verfügbare Erzader, Werkzeug gesperrt",
         "readyLockedWood": "Verfügbare Baumgruppe, Werkzeug gesperrt",
         "readyLockedHerb": "Verfügbare Kräuterpflanze, Werkzeug gesperrt",
@@ -20779,6 +20803,33 @@ export const de_DE: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Hort des Sammlers"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Auge des Handwerkers"

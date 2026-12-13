@@ -6074,6 +6074,24 @@ export const cs_CZ: EnTranslations = {
       "harvestLineQty": "Sklízíte: {name} x{qty}.",
       "harvestSpecimenLine": "Také získáváte {name}.",
       "catchLine": "Vytahuješ: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Něco zabralo!",
       "gotAwayLine": "Ta ti unikla.",
       "earlyReelLine": "Zatahuješ příliš brzy. Nic nebralo návnadu.",
@@ -6117,7 +6135,8 @@ export const cs_CZ: EnTranslations = {
         "mining": "K máchnutí krumpáčem, který už máš v batozích, potřebuješ Těžbu {skill}.",
         "logging": "K máchnutí sekerou, kterou už máš v batozích, potřebuješ Dřevorubectví {skill}.",
         "herbalism": "K práci se srpem, který už máš v batozích, potřebuješ Bylinkářství {skill}.",
-        "farming": "Potřebuješ dovednost Farmaření {skill}, abys použil(a) motyku v brašnách."
+        "farming": "Potřebuješ dovednost Farmaření {skill}, abys použil(a) motyku v brašnách.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "K využití svého nejlepšího nástroje potřebuješ sběračskou dovednost {skill}.",
       "toolTierUnmetCorpse": "K získání nejjemnějších materiálů potřebuješ sběračský nástroj úrovně {tier}.",
@@ -7364,6 +7383,7 @@ export const cs_CZ: EnTranslations = {
       "srankClearsLabel": "{count} průchodů hodnosti S",
       "retiredLabel": "Vyřazená",
       "personalLabel": "Osobní",
+      "luckLabel": "Luck",
       "backToShelf": "Zpět na polici",
       "gridAria": "Relikvie na stránce {name}",
       "pageProgressAria": "Postup stránky: vyplněno {owned} z {total} relikvií",
@@ -10668,6 +10688,8 @@ export const cs_CZ: EnTranslations = {
       "retiredTag": "Vyřazená",
       "personalTag": "Osobní",
       "retiredNote": "Tyto relikvie už nelze získat. Stránka ctí veterány, kteří si je uchovali, a nepočítá se do dokončení ani do hodnosti Kurátora.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Každá postava může vlastnit jen tu svou. Stránka se nepočítá do dokončení ani do hodnosti Kurátora.",
       "catalogHeading": "Katalog stránek",
       "catalogBody": "Všechny sepsané stránky Relikviáře a jména relikvií, které nesou. Tento seznam uvádí jen jména bez spoilerů: otevři Relikviář ve hře, ať vidíš vlastní postup, počty průchodů a siluety.",
@@ -15652,6 +15674,8 @@ export const cs_CZ: EnTranslations = {
         "readyOre": "Dostupná rudná žíla",
         "readyWood": "Dostupná skupina stromů",
         "readyHerb": "Dostupný porost bylin",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Dostupná rudná žíla, potřebný nástroj je uzamčený",
         "readyLockedWood": "Dostupná skupina stromů, potřebný nástroj je uzamčený",
         "readyLockedHerb": "Dostupný porost bylin, potřebný nástroj je uzamčený",
@@ -20779,6 +20803,33 @@ export const cs_CZ: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Sběračova skrýš"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Řemeslníkovo oko"

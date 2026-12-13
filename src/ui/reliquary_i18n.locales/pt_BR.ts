@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Galeria da Vanguarda',
     desc: 'Os conjuntos de especialização e as armas da temporada 2 de Guerra, comprados com honra.',
   },
+  professions_trophy_fish: {
+    name: 'As joias do pescador',
+    desc: 'Nove peixes preciosos dos cardumes, de uma captura em 500 até uma em 15.000.',
+  },
   horizons_vault_of_ages: {
     name: 'Câmara das Eras',
     desc: 'Tesouros retirados de uma era passada. Estas relíquias não podem mais ser conquistadas; a câmara honra os veteranos que as guardam.',

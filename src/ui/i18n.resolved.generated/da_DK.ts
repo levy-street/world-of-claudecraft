@@ -6074,6 +6074,24 @@ export const da_DK: EnTranslations = {
       "harvestLineQty": "Du høster: {name} x{qty}.",
       "harvestSpecimenLine": "Du får også {name}.",
       "catchLine": "Du hiver ind: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Noget tager madden!",
       "gotAwayLine": "Det slap væk.",
       "earlyReelLine": "Du hiver ind for tidligt. Der var intet, der havde taget madden.",
@@ -6117,7 +6135,8 @@ export const da_DK: EnTranslations = {
         "mining": "Du har brug for Minedrift {skill} for at svinge den hakke, du allerede har i taskerne.",
         "logging": "Du har brug for Skovhugst {skill} for at svinge den økse, du allerede har i taskerne.",
         "herbalism": "Du har brug for Urtekundskab {skill} for at bruge den segl, du allerede har i taskerne.",
-        "farming": "Du behøver landbrugsfærdighed {skill} for at bruge hakken i dine tasker."
+        "farming": "Du behøver landbrugsfærdighed {skill} for at bruge hakken i dine tasker.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Du har brug for indsamlingsfærdighed {skill} for at sætte dit fineste værktøj i arbejde.",
       "toolTierUnmetCorpse": "Du har brug for et niveau {tier} indsamlingsværktøj for at genvinde de fineste materialer.",
@@ -7364,6 +7383,7 @@ export const da_DK: EnTranslations = {
       "srankClearsLabel": "{count} gennemførsler med rang S",
       "retiredLabel": "Udgået",
       "personalLabel": "Personlig",
+      "luckLabel": "Luck",
       "backToShelf": "Tilbage til hylden",
       "gridAria": "Relikvier på {name}",
       "pageProgressAria": "Sidens fremskridt: {owned} af {total} relikvier udfyldt",
@@ -10668,6 +10688,8 @@ export const da_DK: EnTranslations = {
       "retiredTag": "Udgået",
       "personalTag": "Personlig",
       "retiredNote": "Disse relikvier kan ikke længere vindes. Siden hædrer de veteraner, der har beholdt dem, og tæller hverken med i fuldførelsen eller i Kurator-rangen.",
+      "luckTag": "Luck",
+      "luckNote": "These catches are a matter of luck. The page does not count toward completion or Curator rank.",
       "personalNote": "Hver figur kan kun eje sin egen. Siden tæller hverken med i fuldførelsen eller i Kurator-rangen.",
       "catalogHeading": "Katalog over sider",
       "catalogBody": "Hver skrevet side i Relikvariet og navnene på de relikvier, den rummer. Listen indeholder kun navne uden spoilere: åbn Relikvariet inde i spillet for at se dine egne fremskridt, dine gennemførsler og silhuetterne.",
@@ -15652,6 +15674,8 @@ export const da_DK: EnTranslations = {
         "readyOre": "Tilgængelig malmåre",
         "readyWood": "Tilgængelig tømmerlund",
         "readyHerb": "Tilgængelig urteplet",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Tilgængelig malmåre, værktøj låst",
         "readyLockedWood": "Tilgængelig tømmerlund, værktøj låst",
         "readyLockedHerb": "Tilgængelig urteplet, værktøj låst",
@@ -20779,6 +20803,33 @@ export const da_DK: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Indsamlerens Gemme"
+      },
+      "topaz_river_perch": {
+        "name": "Topaz-Scaled River Perch"
+      },
+      "opal_mirror_trout": {
+        "name": "Opal-Finned Mirror Trout"
+      },
+      "amethyst_deepbarb_catfish": {
+        "name": "Amethyst-Backed Deepbarb Catfish"
+      },
+      "jade_marsh_pike": {
+        "name": "Jade-Striped Marsh Pike"
+      },
+      "emerald_bog_eel": {
+        "name": "Emerald-Banded Bog Eel"
+      },
+      "ruby_hollowgill_sturgeon": {
+        "name": "Ruby-Crowned Hollowgill Sturgeon"
+      },
+      "sapphire_frostgill_trout": {
+        "name": "Sapphire-Backed Frostgill Trout"
+      },
+      "garnet_slatefin_carp": {
+        "name": "Garnet-Scaled Slatefin Carp"
+      },
+      "diamond_stillmere_salmon": {
+        "name": "Diamond-Backed Stillmere Salmon"
       },
       "artisans_eye": {
         "name": "Håndværkerens Øje"

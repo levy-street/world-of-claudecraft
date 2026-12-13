@@ -154,6 +154,10 @@ export const table: ReliquaryLocaleTable = {
     name: 'Fortropsgalleri',
     desc: 'Krigsførelsens sæson 2-sæt for hver specialisering og våben, købt for ære.',
   },
+  professions_trophy_fish: {
+    name: 'Lystfiskerens juveler',
+    desc: 'Ni juvelfisk fra stimerne, fra én fangst ud af 500 til én ud af 15.000.',
+  },
   horizons_vault_of_ages: {
     name: 'Tidsaldrenes hvælving',
     desc: 'Udgåede skatte fra en svunden tid. Disse relikvier kan ikke længere vindes; hvælvingen hædrer de veteraner, der har beholdt dem.',

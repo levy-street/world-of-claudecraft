@@ -8,7 +8,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { POWERUPS } from '../src/sim/content/augments';
 import { BUDDY_MOBS } from '../src/sim/content/buddy_mobs';
-import { DEED_ORDER, DEEDS, DEEDS_ERA } from '../src/sim/content/deeds';
+import { DEED_ORDER, DEEDS, DEEDS_ERA, TROPHY_FISH_DEEDS } from '../src/sim/content/deeds';
 import { drownedLitanyChestItemsForTier } from '../src/sim/content/delves/drowned_litany_loot';
 import { delveChestItemsForTier } from '../src/sim/content/delves/lockpick_tiers';
 import { DELVE_MOBS } from '../src/sim/content/delves/mobs';
@@ -16,6 +16,7 @@ import { DELVE_SHOPS } from '../src/sim/content/delves/shop';
 import { HEROIC_DUNGEON_TUNING } from '../src/sim/content/dungeon_difficulty';
 import { FARM_CROP_IDS, FARM_CROPS } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
+import { FISHING_SCHOOL_ZONES, KIT_FISH } from '../src/sim/content/fishing_schools';
 import { HEROIC_BOSS_LOOT } from '../src/sim/content/heroic_loot';
 import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import {
@@ -93,6 +94,19 @@ const PREFIX_CATEGORY: Record<string, DeedCategory> = {
   hid_: 'hidden',
 };
 
+/** Everything a zone's pools can land: its water's fish, every prized catch, the koi. */
+function catchesOf(zoneId: string): Set<string> {
+  const zone = FISHING_SCHOOL_ZONES[zoneId];
+  if (!zone) return new Set();
+  return new Set([...KIT_FISH[zone.kit], ...zone.prized.map((row) => row.itemId), FISHING_RARE_ID]);
+}
+/** A fish each water never holds. */
+const WRONG_FISH = {
+  eastbrook_vale: 'raw_marsh_pike',
+  mirefen_marsh: 'raw_frostgill_trout',
+  thornpeak_heights: 'raw_river_perch',
+} as const;
+
 describe('audited launch totals (literals: update deliberately with the catalog)', () => {
   it('ships exactly 302 deeds worth 3330 total Renown', () => {
     // Release base (262 / 3145 after the WARFARE lifetime-honor ladder) plus
@@ -153,7 +167,8 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    expect(DEED_ORDER.length).toBe(369);
+    // + three zero-Renown trophy fish deeds (content/trophy_fish.ts): 372.
+    expect(DEED_ORDER.length).toBe(372);
     expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4010);
   });
 
@@ -196,7 +211,8 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       // deeds on top of the release collection set, +1 col_golden_harvest,
       // +1 the Roots Bramblehide set collection (col_set_bramblehide) the
       // release side added independently. UNION MERGE: base plus both deltas.
-      collection: 41,
+      // +3 the trophy fish title deeds.
+      collection: 44,
       // Release's Thornhollow battlegrounds plus the WARFARE honor ladder.
       pvp: 40,
       // +2 bank socket ladder deeds (soc_strongbox_outfitter,
@@ -493,6 +509,9 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'feat_gourdlight_errands',
       'feat_gourdlight_frights',
       'feat_gourdlight_eve_complete',
+      'col_opal_cast',
+      'col_violet_line',
+      'col_fifteen_thousand_casts',
     ]);
     expect(DEEDS.dgn_wildheart_basin.renown).toBe(10);
     expect(DEEDS.dgn_wildheart_basin_heroic.renown).toBe(10);
@@ -891,11 +910,12 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // three more, and the Clue Scroll tenth-casket title (Treasure Hunter)
     // one more, and the Drowned Temple lore guide's Witness of the Choir
     // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more.
-    expect(titles.length).toBe(66);
+    // + the three trophy fish titles: 69.
+    expect(titles.length).toBe(69);
     expect(borders.length).toBe(4);
     // Titles and border slugs are unique (one deed per cosmetic).
     const titleTexts = titles.map((d) => (d.reward as { text: string }).text);
-    expect(new Set(titleTexts).size).toBe(66);
+    expect(new Set(titleTexts).size).toBe(69);
     const borderSlugs = borders.map((d) => (d.reward as { slug: string }).slug);
     expect([...borderSlugs].sort()).toEqual([
       'curators_gilt',
@@ -1138,7 +1158,8 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  const FROZEN_CATALOG_SHA256 = '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
+  // Re-baselined for the three trophy fish deeds, re-minted the auditable way.
+  const FROZEN_CATALOG_SHA256 = '47e30ab4f817834dff89d345c396bbf2902ba5eaceaf31a9abc7039b3d5d5f93';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1219,19 +1240,14 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   //
   // The hard Wisp Maze deed now appends after the World PvP title ladder.
   // Stripping it reproduces the previous 325-deed mint.
+  // The trophy fish deeds append after the Gourdlight ten; stripping them must
+  // reproduce the 6209fd36... literal, rotated down here.
   const PRE_APPEND_CATALOG_SHA256 =
-    'f0b1e522f87715f2ffbf812095ea6fb172aa9116d57c706a9fe65f945b1b482d';
+    '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
   const APPENDED_SINCE: readonly string[] = [
-    'feat_gourdlight_guise',
-    'feat_old_thatchgrin',
-    'feat_title_gourdlit',
-    'feat_title_trickster',
-    'feat_title_hollow_grinned',
-    'feat_pumpkin_hunter',
-    'feat_gourdlight_doorsteps',
-    'feat_gourdlight_errands',
-    'feat_gourdlight_frights',
-    'feat_gourdlight_eve_complete',
+    'col_opal_cast',
+    'col_violet_line',
+    'col_fifteen_thousand_casts',
   ];
 
   it('the catalog minus the ids appended since the previous mint reproduces the previous digest', () => {
@@ -1243,8 +1259,8 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
     // the ferry round trip. Pin the two predecessors too: an append into a known seat,
     // never a scattered insert or a retro-edit (the digest below proves it).
     expect(DEED_ORDER.slice(-2 - APPENDED_SINCE.length)).toEqual([
-      'feat_guild_hallsworn',
-      'feat_guild_of_lantern_hall',
+      'feat_gourdlight_frights',
+      'feat_gourdlight_eve_complete',
       ...APPENDED_SINCE,
     ]);
     const priorRows = DEED_ORDER.filter((id) => !appended.has(id)).map((id) => {
@@ -1475,12 +1491,13 @@ describe('table shape', () => {
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
     // quartermaster's third title last.
-    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 41]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 17]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER.at(-1)).toBe('feat_gourdlight_eve_complete');
+    expect(DEED_ORDER[DEED_ORDER.length - 54]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 45]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 44]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 20]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 14]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER.at(-4)).toBe('feat_gourdlight_eve_complete');
+    expect(DEED_ORDER.at(-1)).toBe('col_fifteen_thousand_casts');
   });
 
   it('every entry key matches its id and its prefix matches its category', () => {
@@ -1837,7 +1854,11 @@ describe('trigger references resolve against the real content tables', () => {
       'every deed desc naming a shipped item, each reviewed as naming the right one',
     ).toEqual([
       'col_deepest_cast:Clockreel Fishing Rod',
+      // Reviewed with the trophy fish: each collectItems trigger is exactly the fish its desc names.
+      'col_fifteen_thousand_casts:Diamond-Backed Stillmere Salmon',
       'col_glimmerfin:Sunglint Koi',
+      'col_opal_cast:Opal-Finned Mirror Trout',
+      'col_violet_line:Amethyst-Backed Deepbarb Catfish',
       // Reviewed at the Clue Scroll casket deeds: the first-casket desc names
       // the Treasure Casket, and the casket-opening site that bumps the
       // clueCasketsOpened meter consumes exactly that item
@@ -1973,12 +1994,12 @@ describe('trigger references resolve against the real content tables', () => {
         expect(rows.length, `${deedId}: ${mark} needs ZONE_FISH rows to ever fire`).toBeGreaterThan(
           0,
         );
-        const drawn = new Set<string>();
-        for (const band of FISHING_TABLES_BY_BAND) {
-          for (const entry of band[zoneId] ?? band.eastbrook_vale) {
-            if (entry.itemId !== null) drawn.add(entry.itemId);
-          }
-        }
+        // Thornpeak holds no pools: its mark follows the mountain fish to colder
+        // water (onFishCaughtForDeeds), so its rows need only be drawn SOMEWHERE.
+        const drawn =
+          zoneId === 'thornpeak_heights'
+            ? new Set(Object.keys(FISHING_SCHOOL_ZONES).flatMap((id) => [...catchesOf(id)]))
+            : catchesOf(zoneId);
         for (const itemId of rows) {
           expect(
             drawn.has(itemId),
@@ -2069,10 +2090,11 @@ describe('trigger references resolve against the real content tables', () => {
       const meta = sim.meta(sim.playerId) as PlayerMeta;
       // markVisited only dirties the evaluation key; the deed evaluator runs
       // in the tick phase, so each probe ticks before reading the grant.
-      onFishCaughtForDeeds(sim.ctx, meta, zoneId, 'raw_marsh_pike'); // a Mirefen fish
+      const kit = FISHING_SCHOOL_ZONES[zoneId].kit;
+      onFishCaughtForDeeds(sim.ctx, meta, zoneId, WRONG_FISH[kit]);
       sim.tick();
       expect(meta.deedsEarned.has(deedId), `${deedId} on a wrong-zone fish`).toBe(false);
-      onFishCaughtForDeeds(sim.ctx, meta, zoneId, 'raw_mirror_trout');
+      onFishCaughtForDeeds(sim.ctx, meta, zoneId, KIT_FISH[kit][0]);
       sim.tick();
       expect(meta.deedsEarned.has(deedId), deedId).toBe(true);
       // Zone-keyed: this zone's catch earned nothing for the sibling zones.
@@ -2161,12 +2183,10 @@ describe('trigger references resolve against the real content tables', () => {
     expect(catchIds.has(FISHING_RARE_ID)).toBe(true);
     let zonesChecked = 0;
     for (const [zoneId, rows] of Object.entries(ZONE_FISH)) {
-      const drawn = new Set<string>();
-      for (const band of FISHING_TABLES_BY_BAND) {
-        for (const entry of band[zoneId] ?? band.eastbrook_vale) {
-          if (entry.itemId && catchIds.has(entry.itemId)) drawn.add(entry.itemId);
-        }
-      }
+      const drawn =
+        zoneId === 'thornpeak_heights'
+          ? new Set<string>(KIT_FISH.thornpeak_heights)
+          : new Set([...catchesOf(zoneId)].filter((id) => catchIds.has(id)));
       expect([...rows].sort(), `ZONE_FISH.${zoneId} vs the cells that zone draws`).toEqual(
         [...drawn].sort(),
       );
@@ -2324,8 +2344,16 @@ describe('the completionist feat', () => {
     const t = DEEDS.feat_book_complete.trigger;
     expect(t.kind).toBe('meta');
     if (t.kind !== 'meta') return;
-    const expected = DEED_ORDER.filter((id) => !DEEDS[id].feat && !DEEDS[id].hidden);
+    // The trophy fish deeds are the one exclusion: a Feat never waits on a 1 in 15,000 catch.
+    const expected = DEED_ORDER.filter(
+      (id) => !DEEDS[id].feat && !DEEDS[id].hidden && !TROPHY_FISH_DEEDS.includes(id),
+    );
     expect(t.deedIds).toEqual(expected);
+    expect([...TROPHY_FISH_DEEDS]).toEqual([
+      'col_opal_cast',
+      'col_violet_line',
+      'col_fifteen_thousand_casts',
+    ]);
     expect(DEEDS.feat_book_complete.feat).toBe(true);
     expect(DEEDS.feat_book_complete.renown).toBe(0);
   });
