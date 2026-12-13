@@ -1,3 +1,4 @@
+import type { ChatItemLink } from './chat_item_link';
 import type { CourierAccountExchange, CourierBankExchange } from './courier';
 import { cloneItemProvenance, type ItemTrackedKind } from './item_provenance';
 import { cloneLootQuality, type LootQualityDescriptor } from './loot_quality/types';
@@ -10002,6 +10003,10 @@ export type SimEvent = { pid?: number } & (
       // yells never carry one.
       fromTitle?: string;
       text: string;
+      // Exact-copy item links (src/sim/chat_item_link.ts): one public link
+      // view per `[[i:id@ref]]` token the sim resolved against the SENDER's
+      // own bags and worn gear. Absent when the line links no held copy.
+      itemLinks?: ChatItemLink[];
       channel?:
         | 'say'
         | 'yell'

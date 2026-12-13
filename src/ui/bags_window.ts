@@ -302,7 +302,7 @@ export interface BagsWindowDeps extends PainterHostPresentation {
    *  `instance` mirrors stageMarketSell: an instanced copy stages as itself. */
   stageMailParcel(itemId: string, instance?: ItemInstancePayload): void;
   /** Shift-click: insert a readable item link into the chat input. */
-  insertItemChatLink(itemId: string): void;
+  insertItemChatLink(itemId: string, instance?: ItemInstancePayload): void;
   /** Surface a deps-owned error toast (reins-use denials and drag rejects). */
   showError(text: string): void;
   setPendingPetFeed(active: boolean): void;
@@ -1213,7 +1213,7 @@ export class BagsWindow {
           return;
         }
         if (ev.shiftKey && bagShiftLinks(this.bagMode())) {
-          this.deps.insertItemChatLink(s.itemId);
+          this.deps.insertItemChatLink(s.itemId, s.instance);
           return;
         }
         // Touch has no right-click, so a tap opens the action menu instead of

@@ -10,6 +10,7 @@
 // the real Postgres + socket implementations in.
 
 import type { ChatSenderFlair } from '../src/sim/account_flair';
+import { type ChatItemLink, clampChatText } from '../src/sim/chat_item_link';
 import { GUILD_CREATION_FEE_COPPER } from '../src/sim/guild_bank';
 import { pledgeCooldownActive } from '../src/sim/guild_pledge_ladder';
 import {
@@ -462,6 +463,12 @@ export interface SocialTransport {
   chatFlairFor(senderCharacterId: number): ChatSenderFlair | undefined;
 }
 
+/** The one failure log for a fire-and-forget social command (the game
+ *  server's dispatch arms hand it to `.catch`). Dev channel, English. */
+export function logSocialErr(err: unknown): void {
+  console.error('social command failed:', err);
+}
+
 export type SocialEvent =
   | { type: 'log'; text: string; color?: string }
   | { type: 'error'; text: string }
@@ -477,6 +484,9 @@ export type SocialEvent =
       from: string;
       fromTitle?: string;
       text: string;
+      // Exact-copy item links, resolved by the game server against the
+      // sender's own bags and gear (src/sim/chat_item_link.ts).
+      itemLinks?: ChatItemLink[];
       channel: 'guild' | 'officer';
       flair?: ChatSenderFlair;
       classId?: PlayerClass;
@@ -2201,10 +2211,12 @@ export class SocialService {
     await this.pushGuild(membership.guildId);
   }
 
-  async guildChat(actor: SocialActor, rawText: string): Promise<boolean> {
-    const text = String(rawText ?? '')
-      .trim()
-      .slice(0, GUILD_MESSAGE_MAX);
+  async guildChat(
+    actor: SocialActor,
+    rawText: string,
+    itemLinks: readonly ChatItemLink[] = [],
+  ): Promise<boolean> {
+    const text = clampChatText(String(rawText ?? '').trim(), GUILD_MESSAGE_MAX);
     if (!text) return false;
     const membership = await this.db.guildMembership(actor.characterId);
     if (!membership) {
@@ -2221,6 +2233,7 @@ export class SocialService {
       ...(actor.cls ? { classId: actor.cls } : {}),
       text,
       channel: 'guild',
+      ...(itemLinks.length > 0 ? { itemLinks: [...itemLinks] } : {}),
       flair: this.tx.chatFlairFor(actor.characterId),
     };
     const members = await this.db.guildMembers(membership.guildId);
@@ -2305,10 +2318,12 @@ export class SocialService {
 
   // Officer chat (/o): ranks holding the 'officerChat' permission (officers
   // + the Guild Master on the default ladder), delivered to the same.
-  async officerChat(actor: SocialActor, rawText: string): Promise<boolean> {
-    const text = String(rawText ?? '')
-      .trim()
-      .slice(0, GUILD_MESSAGE_MAX);
+  async officerChat(
+    actor: SocialActor,
+    rawText: string,
+    itemLinks: readonly ChatItemLink[] = [],
+  ): Promise<boolean> {
+    const text = clampChatText(String(rawText ?? '').trim(), GUILD_MESSAGE_MAX);
     if (!text) return false;
     const membership = await this.db.guildMembership(actor.characterId);
     if (!membership) {
@@ -2327,6 +2342,7 @@ export class SocialService {
       ...(actor.cls ? { classId: actor.cls } : {}),
       text,
       channel: 'officer',
+      ...(itemLinks.length > 0 ? { itemLinks: [...itemLinks] } : {}),
       flair: this.tx.chatFlairFor(actor.characterId),
     };
     const members = await this.db.guildMembers(membership.guildId);

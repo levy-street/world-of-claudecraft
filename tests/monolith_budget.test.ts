@@ -554,7 +554,9 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED 17736 -> 17684: chat bodies and quest/item links moved to
+    // hud/chat/chat_link_body.ts with the exact-copy chat links. wc -l.
+    ceiling: 17684,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1862,7 +1864,9 @@ const MONOLITHS: MonolithRow[] = [
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
     // Final-save retry and sweep policy now live in character_final_save.ts.
-    ceiling: 9666,
+    // LOWERED 9666 -> 9664: guild-chat item links paid for by moving
+    // logSocialErr into server/social.ts. wc -l.
+    ceiling: 9664,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {

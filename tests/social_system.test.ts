@@ -1490,6 +1490,27 @@ describe('guilds', () => {
     expect(h.tx.eventsFor(3)).toHaveLength(0); // Gimel is not in the guild
   });
 
+  it('guild and officer chat carry the item links the game server resolved', async () => {
+    await h.svc.guildCreate(h.actor(1), 'Knights');
+    await h.svc.guildInvite(h.actor(1), 'Bet');
+    await h.svc.guildAccept(h.actor(2));
+    await h.svc.guildPromote(h.actor(1), 'Bet');
+    const link = { itemId: 'redbrook_blade', ref: '0123abcd', instance: { name: 'Dawnsplitter' } };
+    h.tx.clear();
+    expect(await h.svc.guildChat(h.actor(1), 'see [[i:redbrook_blade@0123abcd]]', [link])).toBe(
+      true,
+    );
+    expect(await h.svc.officerChat(h.actor(1), 'and [[i:redbrook_blade@0123abcd]]', [link])).toBe(
+      true,
+    );
+    const lines = h.tx.eventsFor(2).filter((e) => e.type === 'chat');
+    expect(lines.map((e) => e.type === 'chat' && e.itemLinks)).toEqual([[link], [link]]);
+    // no links resolved: the key is omitted, the pre-link event shape
+    h.tx.clear();
+    expect(await h.svc.guildChat(h.actor(1), 'plain')).toBe(true);
+    expect('itemLinks' in h.tx.eventsFor(2).find((e) => e.type === 'chat')!).toBe(false);
+  });
+
   it('the snapshot carries each friend and roster member activeTitle (deed id or null)', async () => {
     await h.svc.guildCreate(h.actor(1), 'Knights');
     await h.svc.guildInvite(h.actor(1), 'Bet');

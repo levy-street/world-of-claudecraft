@@ -63,6 +63,7 @@ import { loadRiftWorldState, serializeRiftWorldState } from '../src/sim/rift/per
 import type { CharacterState, InstanceSlot, MailSave, PetState, PlayerMeta } from '../src/sim/sim';
 import { MAX_CHAT_MESSAGE_LEN, Sim } from '../src/sim/sim';
 import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
+import { chatItemLinksFor } from '../src/sim/social/chat_item_links_field';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
   parseTalentAllocation,
@@ -495,7 +496,7 @@ import {
   wireAura,
 } from './snapshot_timer_wire';
 import type { Presence, PresenceStatus, SocialActor, SocialTransport } from './social';
-import { SocialService } from './social';
+import { logSocialErr, SocialService } from './social';
 import { PgSocialDb } from './social_db';
 import { broadcastSocialPositions } from './social_positions';
 import { idleSpectatorBody } from './spectate_body';
@@ -1408,10 +1409,6 @@ interface SnapshotAnchor {
   anchorMeta: PlayerMeta;
   anchorSession: ClientSession;
   stableTimerWire: boolean;
-}
-
-function logSocialErr(err: unknown): void {
-  console.error('social command failed:', err);
 }
 
 export class GameServer {
@@ -6817,9 +6814,10 @@ export class GameServer {
           if (!match) break;
           const body = match[1];
           this.rememberChatChannel(session, { channel });
+          const links = chatItemLinksFor(this.sim.meta(pid), body);
           const route = gm
-            ? this.social.guildChat(this.actorFor(session), body)
-            : this.social.officerChat(this.actorFor(session), body);
+            ? this.social.guildChat(this.actorFor(session), body, links)
+            : this.social.officerChat(this.actorFor(session), body, links);
           void route
             .then((sent) => {
               if (sent) {
