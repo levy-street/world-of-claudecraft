@@ -30,6 +30,7 @@ import * as THREE from 'three';
 import { balgathRangedMaterials, buildBalgathRangedStandIn } from './balgath_ranged_fx';
 import { balgathStarwakeMaterials, buildBalgathStarwakeStandIn } from './balgath_starwake_fx';
 import { buildEffigyRigStandIn, effigyRigMaterials } from './characters/effigy_rig';
+import { buildFishingRodStandIn, fishingRodMaterials } from './characters/fishing_rod_prop';
 import { buildMoonwingStandIn, moonwingMaterials } from './characters/moonwing_adornment';
 import { buildCoachTrailStandIn, coachTrailMaterials } from './coach_trail_materials';
 import { FireballTravelVisual, fireballMaterials } from './fireball_travel_visual';
@@ -74,6 +75,12 @@ export interface AbilityMaterialSource {
  *  by tests/ability_material_prewarm_sweep.test.ts, which walks the tree for
  *  the same idiom and fails until it is registered here. */
 export const ABILITY_MATERIAL_SOURCES: readonly AbilityMaterialSource[] = [
+  {
+    id: 'fishing-rod',
+    module: 'fishing_rod_prop.ts',
+    materials: () => Object.values(fishingRodMaterials()),
+    build: () => buildFishingRodStandIn(),
+  },
   {
     id: 'world-quest-trace',
     module: 'world_quest_trace_materials.ts',
