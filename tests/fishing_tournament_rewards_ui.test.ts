@@ -61,7 +61,7 @@ describe('the tournament purse', () => {
     expect(purse.noteBought(15, 'rod_skin_cogwound_rod', true)).toBe(true);
     expect(purse.balance).toBe(15);
     expect(purse.owned).toEqual(['rod_skin_cogwound_rod']);
-    expect(purse.noteBought(13, 'rod_t1', false)).toBe(true);
+    expect(purse.noteBought(13, 'rod_t3', false)).toBe(true);
     expect(purse.owned).toEqual(['rod_skin_cogwound_rod']);
   });
 
@@ -158,7 +158,7 @@ describe('the Tournament Master shop view', () => {
     const away = offers(
       buildTournamentShopView({ ...here, shop: { canShop: false, owned: [] } }, null, null),
     );
-    expect(away.rod_t1).toMatchObject({ affordable: true, buyable: false });
+    expect(away.rod_t3).toMatchObject({ affordable: true, buyable: false });
   });
 
   it('arms only the offer pressed, and only while it is buyable', () => {
@@ -176,7 +176,7 @@ describe('the Tournament Master shop view', () => {
 describe('rod skin ownership and cosmetics actions', () => {
   it('maps owned reward ids to rod skins and ignores everything else', () => {
     expect(
-      rodSkinsFromRewards(['grand_angler', 'rod_skin_sweetheart_rod', 'rod_skin_nope', 'rod_t1']),
+      rodSkinsFromRewards(['grand_angler', 'rod_skin_sweetheart_rod', 'rod_skin_nope', 'rod_t3']),
     ).toEqual(['sweetheart_rod']);
   });
   it('parses the Wear and Take off buttons of the Rod Skins tab', () => {

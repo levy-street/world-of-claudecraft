@@ -164,11 +164,10 @@ export type TournamentShopRow =
     })
   | (TournamentShopRowBase & { kind: 'rodSkin'; rodSkin: RodSkinId; oncePerAccount: true });
 
-/** Rods by tier at two tokens a tier, the Sunglint Lure, the title writ, and the
- *  five rod skins. */
+/** Rods of tiers 3 to 6 at two tokens a tier (tiers 1 and 2 are not sold here:
+ *  any general goods vendor stocks them), the Sunglint Lure, the title writ, and
+ *  the five rod skins. */
 export const TOURNAMENT_SHOP: readonly TournamentShopRow[] = Object.freeze([
-  { id: 'rod_t1', shelf: 'rods', kind: 'item', itemId: 'simple_fishing_pole', tokens: 2 },
-  { id: 'rod_t2', shelf: 'rods', kind: 'item', itemId: 'ironreel_fishing_rod', tokens: 4 },
   { id: 'rod_t3', shelf: 'rods', kind: 'item', itemId: 'silverstream_fishing_rod', tokens: 6 },
   { id: 'rod_t4', shelf: 'rods', kind: 'item', itemId: 'stormreel_fishing_rod', tokens: 8 },
   { id: 'rod_t5', shelf: 'rods', kind: 'item', itemId: 'tidewrought_fishing_rod', tokens: 10 },

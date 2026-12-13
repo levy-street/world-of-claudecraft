@@ -104,12 +104,10 @@ function shop(db: FakeDb, opts: { pos?: { x: number; z: number } | null; inWorld
 }
 
 describe('the token shop stock', () => {
-  it('sells the six rods at two tokens a tier, the lure for 2, the title writ for 75 and five rod skins for 25', () => {
+  it('sells rods of tiers 3 to 6 at two tokens a tier, the lure for 2, the title writ for 75 and five rod skins for 25', () => {
     expect(
       TOURNAMENT_SHOP.map((r) => [r.shelf, r.kind === 'item' ? r.itemId : r.rodSkin, r.tokens]),
     ).toEqual([
-      ['rods', 'simple_fishing_pole', 2],
-      ['rods', 'ironreel_fishing_rod', 4],
       ['rods', 'silverstream_fishing_rod', 6],
       ['rods', 'stormreel_fishing_rod', 8],
       ['rods', 'tidewrought_fishing_rod', 10],
@@ -123,6 +121,12 @@ describe('the token shop stock', () => {
       ['skins', 'sweetheart_rod', 25],
     ]);
     expect(tournamentShopRow('grand_angler')?.oncePerAccount).toBe(true);
+    // Tiers 1 and 2 are vendor stock, never a tournament prize.
+    expect(tournamentShopRow('rod_t1')).toBeNull();
+    expect(tournamentShopRow('rod_t2')).toBeNull();
+    const items = TOURNAMENT_SHOP.flatMap((r) => (r.kind === 'item' ? [r.itemId] : []));
+    expect(items).not.toContain('simple_fishing_pole');
+    expect(items).not.toContain('ironreel_fishing_rod');
     for (const id of ROD_SKIN_IDS) {
       expect(tournamentShopRow(rodSkinRewardId(id))).toMatchObject({
         kind: 'rodSkin',
@@ -176,17 +180,17 @@ describe('buying', () => {
     expect(await s.buy(7, 'grand_angler')).toEqual({ ok: false, reason: 'already_owned' });
     expect(db.tokens.get(7)).toBe(125);
     // Rods are not once-only.
-    expect(await s.buy(7, 'rod_t1')).toEqual({ ok: true, tokens: 123 });
-    expect(await s.buy(7, 'rod_t1')).toEqual({ ok: true, tokens: 121 });
+    expect(await s.buy(7, 'rod_t3')).toEqual({ ok: true, tokens: 119 });
+    expect(await s.buy(7, 'rod_t3')).toEqual({ ok: true, tokens: 113 });
   });
 
   it('refuses away from the master, out of world, and an unknown reward, touching nothing', async () => {
     const db = new FakeDb();
-    expect(await shop(db, { pos: { x: 0, z: 0 } }).shop.buy(7, 'rod_t1')).toEqual({
+    expect(await shop(db, { pos: { x: 0, z: 0 } }).shop.buy(7, 'rod_t3')).toEqual({
       ok: false,
       reason: 'not_at_master',
     });
-    expect(await shop(db, { inWorld: false }).shop.buy(7, 'rod_t1')).toEqual({
+    expect(await shop(db, { inWorld: false }).shop.buy(7, 'rod_t3')).toEqual({
       ok: false,
       reason: 'not_in_world',
     });
@@ -216,9 +220,9 @@ describe('buying', () => {
   it('runs one purchase per account at a time', async () => {
     const db = new FakeDb();
     const { shop: s } = shop(db);
-    const first = s.buy(7, 'rod_t1');
-    expect(await s.buy(7, 'rod_t1')).toEqual({ ok: false, reason: 'busy' });
-    expect(await first).toEqual({ ok: true, tokens: 18 });
+    const first = s.buy(7, 'rod_t3');
+    expect(await s.buy(7, 'rod_t3')).toEqual({ ok: false, reason: 'busy' });
+    expect(await first).toEqual({ ok: true, tokens: 14 });
   });
 
   it('tells the viewer whether they may shop and which once-only rewards they own', async () => {
@@ -234,7 +238,7 @@ describe('buying', () => {
 describe('persistTournamentPurchase', () => {
   it("refuses a character that is not the account's own on this realm, rolling everything back", async () => {
     const db = new FakeDb();
-    const row = tournamentShopRow('rod_t1');
+    const row = tournamentShopRow('rod_t3');
     if (!row) throw new Error('row');
     await expect(
       persistTournamentPurchase(db, {
