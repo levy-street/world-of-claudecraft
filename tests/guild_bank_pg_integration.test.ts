@@ -1023,7 +1023,14 @@ describeDb('guild bank persistence (REAL Postgres)', () => {
       const explain = async (sql: string, params: unknown[]) =>
         rootPlanFromExplainRow((await pool.query(`EXPLAIN (FORMAT JSON) ${sql}`, params)).rows[0]);
       const ops = ['deposit', 'withdraw', 'deposit_gold'];
-      const moneyOps = ['deposit_gold', 'withdraw_gold', 'buy_slots', 'open_bank', 'create_fee'];
+      const moneyOps = [
+        'deposit_gold',
+        'withdraw_gold',
+        'buy_slots',
+        'open_bank',
+        'create_fee',
+        'unlock_socket',
+      ];
       const head = await explain(logDb.guildBankLogPageSql({ cursor: false, money: false }), [
         1,
         ops,
