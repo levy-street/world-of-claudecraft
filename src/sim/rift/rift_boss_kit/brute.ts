@@ -36,7 +36,7 @@ import { markQuietDuel } from '../../social/duel';
 import { settleTeleportArrival } from '../../teleport_arrival';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { chargeLane, farFromAll, flatWalk } from './placement';
+import { chargeLane, duelRingSpot, farFromAll, flatWalk } from './placement';
 import {
   clampIntoRing,
   type DuelVerdict,
@@ -353,10 +353,22 @@ export function startDuel(
     x: centroidOf.reduce((s, p) => s + p.pos.x, 0) / centroidOf.length,
     z: centroidOf.reduce((s, p) => s + p.pos.z, 0) / centroidOf.length,
   };
-  const center = duelRingCenter(boss.pos, centroid, boss.facing, D.ringOffset);
-  // Drop the pair into the ring, facing each other across it.
-  const axis = Math.atan2(center.x - boss.pos.x, center.z - boss.pos.z) + Math.PI / 2;
+  // Drop the pair into the ring, facing each other across it. The ring goes
+  // out of reach of the boss's own splash when the room allows it.
   const half = D.ringRadius * 0.55;
+  const center =
+    duelRingSpot(kitFloorProbe(ctx, inst), {
+      boss: boss.pos,
+      group: outsiders.length > 0 ? centroid : null,
+      facing: boss.facing,
+      dists: D.ringDists,
+      half,
+      ringRadius: D.ringRadius,
+      bodyRadius: D.outsiderBody,
+      minBossDist: D.ringMinBossDist,
+      minGroupDist: D.ringMinGroupDist,
+    }) ?? duelRingCenter(boss.pos, centroid, boss.facing, D.ringOffset);
+  const axis = Math.atan2(center.x - boss.pos.x, center.z - boss.pos.z) + Math.PI / 2;
   for (const [p, sign] of [
     [a, -1],
     [b, 1],
