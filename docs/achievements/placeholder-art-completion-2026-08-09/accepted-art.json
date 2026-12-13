@@ -366,8 +366,8 @@
   "sourceManifests": [
     {
       "path": "docs/achievements/placeholder-art-completion-2026-08-09/mob-portrait-source-manifest.json",
-      "acceptedSha256": "9def72fd81d11cfd90baf20ea7d61245215a05de33b10f64051feac1488b7dc6",
-      "acceptedBytes": 468817
+      "acceptedSha256": "36aa1b93c60b6f246eebaf99592d34ef36f421a746ed1db7655bf1be3d460513",
+      "acceptedBytes": 520895
     }
   ],
   "assets": [
