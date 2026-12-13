@@ -82,6 +82,7 @@ describe('dispatchRiftCommand', () => {
     const send = (msg: Record<string, unknown>) =>
       dispatchRiftCommand(sim as never, { cmd: 'rift_band_forge', ...msg }, 9);
     expect(send({ op: 'forge' })?.ok).toBe(true);
+    send({ op: 'reframe', frameSlot: 4, preview: '0:0:2:1' });
     send({ op: 'forge', frameSlot: 4 });
     send({ op: 'forge', frameSlot: 255 });
     send({ op: 'insert', socket: 2, gem: 'rift_gem_azure' });
@@ -91,6 +92,7 @@ describe('dispatchRiftCommand', () => {
     send({ op: 'buyPattern', colour: 'verdant' });
     expect(calls).toEqual([
       [{ op: 'forge' }, 9],
+      [{ op: 'reframe', frameSlot: 4, preview: '0:0:2:1' }, 9],
       [{ op: 'forge', frameSlot: 4 }, 9],
       [{ op: 'forge', frameSlot: 255 }, 9],
       [{ op: 'insert', socket: 2, gemId: 'rift_gem_azure' }, 9],
@@ -113,6 +115,8 @@ describe('dispatchRiftCommand', () => {
       {},
       { op: 'enchant' },
       { op: 7 },
+      { op: 'reframe', frameSlot: 1 },
+      { op: 'reframe', frameSlot: -1, preview: 'x' },
       { op: 'forge', frameSlot: '2' },
       { op: 'forge', frameSlot: 1.5 },
       { op: 'forge', frameSlot: -1 },

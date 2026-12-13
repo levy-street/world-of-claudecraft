@@ -5,8 +5,8 @@
 //
 // Per winner, in participant order, straight to the bags (mail if they do
 // not fit, rift_reward_delivery.ts): RIFT_FIRST_CLEAR_ESSENCE[tier] essence,
-// the RIFT_GEM_DROP_ROLLS gem rolls, and a Rift Core when the winner holds
-// neither a Riftforged Band nor a Core. Then once per clear, on the boss
+// the RIFT_GEM_DROP_ROLLS gem rolls, and credit for the active rank quest.
+// Maelis awards the Core herself. Then once per clear, on the boss
 // corpse as ordinary need/greed loot: one transmute pattern roll and one
 // vault-boss gear roll, quality-rolled like the clear ladder's own drops.
 //
@@ -22,7 +22,7 @@
 //          the gem rank has secondary gems (D and C are main only, no draw)
 //       3. rng.int(0, colours - 1) over RIFT_MAIN_GEM_COLOURS or
 //          RIFT_SECONDARY_GEM_COLOURS, in that array order
-//     Rift Core: no draw. Delivery: no draw.
+//     Quest progress: no draw. Delivery: no draw.
 //   Then once per clear:
 //     4. one rng.next() partitioned over RIFT_TRANSMUTE_PATTERN_ITEM_IDS at
 //        RIFT_TRANSMUTE_PATTERN_CHANCE each (an exclusive group: at most one
@@ -40,13 +40,13 @@ import { rollHoardBossDrop } from '../content/hoard_loot';
 import { RIFT_ESSENCE_ITEM_ID } from '../content/rift/items';
 import type { TreasureMapRarity } from '../content/treasure_maps';
 import { rollEnemyLootQuality } from '../loot/enemy_quality';
-import { playerHoldsQuestItem } from '../quests/quest_item_presence';
+import { onQuestEventForQuests } from '../quests/quest_credit';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { Entity, RiftTier } from '../types';
+import { bandRaceEvent } from './band_quest_data';
 import { deliverRiftRewards, type RiftRewardItem } from './rift_reward_delivery';
 import {
-  RIFT_CORE_ITEM_ID,
   RIFT_FIRST_CLEAR_ESSENCE,
   RIFT_FIRST_CLEAR_VAULT_GEAR_CHANCE,
   RIFT_GEM_DROP_ROLLS,
@@ -54,7 +54,6 @@ import {
   RIFT_SECONDARY_GEM_COLOURS,
   RIFT_TRANSMUTE_PATTERN_CHANCE,
   RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
-  RIFTFORGED_BAND_ITEM_ID,
   type RiftGemColour,
   type RiftGemRank,
   riftGemExists,
@@ -99,15 +98,6 @@ export function rollRiftFirstClearGems(
   return gems;
 }
 
-/** Whether a winner is owed a Rift Core: holds neither a band nor a Core in
- *  any recoverable store (bags, bank, vault, worn, mail, market). */
-export function riftWinnerNeedsCore(ctx: SimContext, meta: PlayerMeta): boolean {
-  return (
-    !playerHoldsQuestItem(ctx, meta, RIFTFORGED_BAND_ITEM_ID) &&
-    !playerHoldsQuestItem(ctx, meta, RIFT_CORE_ITEM_ID)
-  );
-}
-
 /** The whole first-clear reward. `lootMultiplier` (the Dungeon Upgrader)
  *  scales the corpse coin only, clamped to [0.5, 2] as before. */
 export function awardRiftFirstClearRewards(
@@ -132,7 +122,7 @@ export function awardRiftFirstClearRewards(
     for (const gemId of rollRiftFirstClearGems(ctx.rng, tier, winners.length)) {
       rewards.push({ itemId: gemId, count: 1 });
     }
-    if (riftWinnerNeedsCore(ctx, meta)) rewards.push({ itemId: RIFT_CORE_ITEM_ID, count: 1 });
+    onQuestEventForQuests(ctx, meta, bandRaceEvent(tier));
     deliverRiftRewards(ctx, meta, rewards);
   }
 

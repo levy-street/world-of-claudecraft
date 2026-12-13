@@ -26,6 +26,7 @@ import {
   STANDING_TIER_LABELS,
   STANDING_TIERS,
 } from '../sim/factions';
+import { BAND_OF_TRANSCENDENCE_NAME } from '../sim/rift/riftforged_band';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
 import { durationText } from './duration_text';
@@ -97,6 +98,9 @@ const baseEnTable = {
   'error.bankTooFar': 'You are too far from the banker.',
   // The Rift Forge place gate (src/sim/rift/forge_gate.ts): both forge
   // operations refuse away from the Riftwright.
+  'log.riftwalk': 'You step out of the rift beside the Rift Forge.',
+  'error.riftwalkEquip': 'Equip the Band of Transcendence first.',
+  'error.riftwalkBlocked': 'You cannot return to the Rift Forge from here.',
   'error.riftForgeTooFar': 'You are too far from the Rift Forge.',
   // The purchase-mutex refusal ('Your bank has a purchase in progress.') is a
   // SERVER emit (server/bank_wire.ts) and lives in server_i18n.ts beside its
@@ -26551,6 +26555,7 @@ const delveModuleNameToId = buildNameReverseMap(
 );
 
 function locItem(name: string): string {
+  if (name === BAND_OF_TRANSCENDENCE_NAME) return t('hudChrome.itemTooltip.bandOfTranscendence');
   const id = itemNameToId.get(name);
   return id ? tEntity({ kind: 'item', id, field: 'name' }) : name;
 }

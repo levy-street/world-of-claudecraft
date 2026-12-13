@@ -5045,7 +5045,7 @@ export class Renderer {
     sceneryDetail.updateSceneryDetail(this.camera.position.x, this.camera.position.z);
     this.fish.update(p.pos.x, p.pos.z, dt);
     this.abilityVfx.update(dt, this.reducedMotion());
-    this.vfx.update(dt);
+    this.vfx.update(dt, this.reducedMotion());
     this.vfx.prepareDraw(this.camera);
     this.needleOfFateVfx.update(dt, this.reducedMotion());
     this.sentenceVfx.update(dt, this.reducedMotion());
@@ -7121,13 +7121,13 @@ export class Renderer {
 
   private dispatchEvent(ev: SimEvent): void {
     if (this.riftDeathZoneVisuals?.handleEvent(ev)) return;
+    this.vfx?.riftwalk?.handleEvent(ev);
     switch (ev.type) {
-      case 'castStart': {
+      case 'castStart':
         if (ev.ability === 'needle_of_fate') {
           this.needleOfFateVfx.beginCast(ev.entityId, ev.time);
         }
         break;
-      }
       case 'castStop':
         this.needleOfFateVfx.endCast(ev.entityId);
         if (!ev.success) this.abilityVfx.castInterrupted(ev.entityId);
@@ -11245,7 +11245,7 @@ export class Renderer {
     this.bgFx.update(this.time);
     updateBattlegroundViews(this.bgViews, this.bgViewState, this.sim.bgInfo, this.sim.playerId);
     this.vfx.gloam.update(dt, this.reducedMotion());
-    this.vfx.update(dt);
+    this.vfx.update(dt, this.reducedMotion());
     this.worldGuidance.update(this.sim, this.time, dt, this.reducedMotion(), this.views.get(p.id));
     this.abilityVfx.update(dt, this.reducedMotion());
     this.needleOfFateVfx.update(dt, this.reducedMotion());

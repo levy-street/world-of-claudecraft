@@ -6471,6 +6471,42 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "dgn_riftforged",
+    "name": "Riftforged",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dgn_bound_to_the_beyond",
+    "name": "Bound to the Beyond",
+    "category": "dungeon",
+    "renown": 25,
+    "feat": false
+  },
+  {
+    "id": "dgn_flawless_resonance",
+    "name": "Flawless Resonance",
+    "category": "dungeon",
+    "renown": 0,
+    "feat": false
+  },
+  {
+    "id": "dgn_transcendence",
+    "name": "Transcendence",
+    "category": "dungeon",
+    "renown": 0,
+    "feat": false
+  },
+  {
+    "id": "dgn_master_of_the_rift",
+    "name": "Master of the Rift",
+    "category": "dungeon",
+    "renown": 0,
+    "feat": false,
+    "rewardTitle": "Master of the Rift"
   }
 ];
 
@@ -8175,6 +8211,10 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "the Gourdsworn"
+      },
+      {
+        "kind": "title",
+        "name": "Master of the Rift"
       }
     ]
   },

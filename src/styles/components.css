@@ -3715,6 +3715,19 @@
   #rift-forge-window .rf-band .rf-line {
     flex-wrap: wrap;
   }
+  #rift-forge-window .rf-band .rf-line-label {
+    flex: 1 1 12rem;
+    overflow-wrap: anywhere;
+  }
+  #rift-forge-window .rf-band .rf-select {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 14rem;
+  }
+  #rift-forge-window .rf-band [role="alert"] {
+    color: var(--color-text-error);
+    font-size: 12px;
+  }
   #rift-forge-window .rf-band-summary {
     gap: 4px 12px;
   }
@@ -9681,6 +9694,20 @@
     display: inline-flex;
     position: relative;
     flex: 0 0 auto;
+  }
+  .equip-quality-socket > .equip-riftwalk {
+    position: absolute;
+    bottom: calc(-1 * var(--spacing-xs));
+    right: calc(-1 * var(--spacing-xs));
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .equip-quality-socket > .equip-riftwalk > img {
+    width: 100%;
+    height: 100%;
   }
   .equip-quality-socket > .loot-quality-badge {
     position: absolute;

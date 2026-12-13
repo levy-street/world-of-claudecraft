@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const it_IT: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftwalk",
+    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+  },
   "referralCards": {
     "title": "Invita un amico",
     "subtitle": "Avventuratevi insieme. Guadagnate i vostri timbri.",
@@ -5342,12 +5346,21 @@ export const it_IT: EnTranslations = {
         "heading": "Riftforged Band",
         "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
         "coreReady": "Rift Core: ready",
-        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
         "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
         "frameOption": "{name}, bag slot {slot}",
         "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
         "framePickAria": "Band Frame to use",
         "forgeBtn": "Forge band",
+        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
+        "reframeHeading": "Replace Frame",
+        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
+        "plainFrame": "{quality} (+{amount} Stamina)",
+        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
+        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
+        "loseMark": "You will lose the masterwork bonus.",
+        "loseQuality": "The replacement has lower quality.",
+        "replace": "Replace Frame ({fee} essence)",
         "rank": "Rank {rank}",
         "gemCap": "Holds gems up to rank {cap}",
         "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
@@ -5360,7 +5373,7 @@ export const it_IT: EnTranslations = {
         "insertBtn": "Insert",
         "noFittingGems": "No fitting gems in your bags",
         "removeBtn": "Remove ({fee} essence)",
-        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
         "rankUpBtn": "Rank up",
         "rankMax": "Highest rank reached",
         "transmuteHeading": "Transmute a gem",
@@ -5407,6 +5420,7 @@ export const it_IT: EnTranslations = {
         },
         "done": {
           "forge": "Forged your Riftforged Band.",
+          "reframe": "Replaced your Band Frame.",
           "insert": "Socketed {gem}.",
           "remove": "Removed {gem}. It is back in your bags.",
           "rankUp": "Your band is now rank {rank}.",
@@ -5430,6 +5444,7 @@ export const it_IT: EnTranslations = {
       "riftUpgrade": "Potenziamento dello squarcio {level}/{max}",
       "riftSockets": "Gemme dello squarcio {used}/{total}",
       "riftGemSocket": "Bonus presa per una banda Riftbound",
+      "bandOfTranscendence": "Band of Transcendence",
       "riftforgedRank": "{rank}-rank Riftforged Band",
       "riftforgedGemCap": "Holds gems up to {rank} rank",
       "riftforgedSocketEmptyMain": "Empty main socket",
@@ -5443,7 +5458,11 @@ export const it_IT: EnTranslations = {
       "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
       "riftforgedOnePerCharacter": "One per character",
       "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
-      "riftforgedCoreSource": "Granted when you win a rift first clear while you hold no Riftforged Band and no Rift Core",
+      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
+      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
+      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
+      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
+      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
       "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
       "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
       "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
@@ -24654,6 +24673,15 @@ export const it_IT: EnTranslations = {
       "rift_core": {
         "name": "Rift Core"
       },
+      "condensed_rift_core": {
+        "name": "Condensed Rift Core"
+      },
+      "resonating_rift_core": {
+        "name": "Resonating Rift Core"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatic Rift Core"
+      },
       "riftforged_band_frame": {
         "name": "Band Frame"
       },
@@ -29902,6 +29930,86 @@ export const it_IT: EnTranslations = {
         "objectives": {
           "0": {
             "label": "L'Orrore Squarciato sconfitto"
+          }
+        }
+      },
+      "q_band_fracture": {
+        "title": "A Fracture in Reality",
+        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
+        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Tempered by the Rift",
+        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
+        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Beyond the Veil",
+        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
+        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "The Heart of the Rift",
+        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
+        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
           }
         }
       },

@@ -228,6 +228,7 @@ export const TOOL_RECHARGE_CAST_ID = 'tool_recharge';
 // harvest_admission.ts) is the frozen duration; professions/
 // corpse_harvest_session.ts owns the whole session.
 export const CORPSE_HARVEST_CAST_ID = 'corpse_harvest';
+export const RIFTWALK_CAST_ID = 'riftwalk';
 export const ALLIED_HEARTHSTONE_CAST_ID = 'allied_hearthstone';
 // The trash engine's G3 use (TrashKitDef.usable, mob/trash_kit/
 // encounter_use.ts): every usable body's cast id starts with this prefix, so
@@ -255,6 +256,7 @@ export function isNonSpellCast(castId: string | null): boolean {
     castId === SUNDER_CAST_ID ||
     castId === TOOL_RECHARGE_CAST_ID ||
     castId === CORPSE_HARVEST_CAST_ID ||
+    castId === RIFTWALK_CAST_ID ||
     castId === ALLIED_HEARTHSTONE_CAST_ID ||
     isKitUseCast(castId)
   );
@@ -9903,7 +9905,10 @@ export type SimEvent = { pid?: number } & (
       // tool-out cue (audio.gatherCast in src/game/audio.ts) instead of one
       // flat sound for every profession. Every other cast omits it.
       gatherNodeType?: GatherNodeType;
+      // Only Riftwalk sends these (at most four socketed gem ids).
+      riftGems?: string[];
     }
+  | { type: 'riftwalkArrival'; entityId: number; x: number; z: number; riftGems: string[] }
   | { type: 'castStop'; entityId: number; success: boolean }
   | { type: 'comboPoint'; points: number }
   // Classic-era death recap: killerId names the entity (by id, so the client
@@ -11120,7 +11125,7 @@ export type SimEvent = { pid?: number } & (
       type: 'riftBandForgeResult';
       pid: number;
       ok: boolean;
-      op: 'forge' | 'insert' | 'remove' | 'rankUp' | 'transmute' | 'buyPattern';
+      op: 'forge' | 'reframe' | 'insert' | 'remove' | 'rankUp' | 'transmute' | 'buyPattern';
       reason?: string;
       essenceSpent?: number;
       gemId?: string;

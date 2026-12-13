@@ -1,6 +1,6 @@
 # Riftforged Band (Riftbound band rework)
 
-Status: implementation spec for the band rework. Replaces the first-clear Riftbound band
+Design for the band rework. Replaces the first-clear Riftbound band
 drop (`docs/design/rift-mode.md`, "Rift gear") for NEW bands; the three legacy
 `riftbound_band_of_*` shells keep loading and working, fully separate.
 
@@ -13,8 +13,9 @@ drop (`docs/design/rift-mode.md`, "Rift gear") for NEW bands; the three legacy
 ## Ids (frozen once shipped)
 | Id | Name | Kind | Notes |
 |---|---|---|---|
-| `riftforged_band` | Riftforged Band | armor, ring, epic | the new band; bound, per-copy state in `instance.riftBand` |
-| `rift_core` | Rift Core | quest item | drops on a race first clear (see Core) |
+| `riftforged_band` | Riftforged Band | armor, ring, epic through A and legendary at S | the new band; bound, per-copy state in `instance.riftBand` |
+| `rift_core` | Rift Core | quest item | rank C quest reward |
+| `condensed_rift_core` / `resonating_rift_core` / `prismatic_rift_core` | Condensed / Resonating / Prismatic Rift Core | quest item | B / A / S quest rewards |
 | `riftforged_band_frame` | Band Frame | reagent, rare, tradeable | Jewelcrafting craft; carries the masterwork mark and quality tier |
 | `rift_setting_b` / `_a` / `_s` | Rift Setting: Rank B / A / S | tradeable consumable | Inscription craft; consumed by a rank-up |
 | `bezel_clasp` | Bezel Clasp | tradeable consumable | Jewelcrafting craft; consumed by a gem insert |
@@ -35,8 +36,8 @@ onyx (Stamina). Secondary: crimson (crit rating), azure (haste rating), verdant 
 | C | Clouded | 3 | 5 | none (main only) | 1 |
 | B | Uncut | 4 | 6 | 9 | 1 |
 | A | (none) | 5 | 8 | 12 | 2 |
-| S | Exceptional | 6 | 9 | 15 | 2 |
-| SS | Magnificent | 7 | 10 | 18 | 3 |
+| S | Exceptional | 6 | 9 | 14 | 2 |
+| SS | Magnificent | 7 | 10 | 17 | 3 |
 | SSS | Transcendent | 8 | 12 | 21 | 4 |
 
 All gems trade. No class restriction on any gem.
@@ -62,8 +63,19 @@ All gems trade. No class restriction on any gem.
 - One band per character. A player holding a band (bags, bank, worn) cannot forge another.
 
 ## Building the band
-1. Win a race (first clear). Each winner who holds neither a Riftforged Band nor a Rift Core
-   (bags, bank, worn, mail) receives a Rift Core, straight into the bags (mail if full).
+Riftwright Maelis offers a chain at level 20 in the Watch Meadow on the Farshore.
+Each step needs a race win of the exact rank while the quest is active. Every eligible
+winner receives personal credit. Return to Maelis to collect the soulbound Core.
+Forging that rank opens the next quest. Normal first-clear loot is independent.
+
+| Quest | Race | Core | Profession component |
+|---|---|---|---|
+| A Fracture in Reality | C | Rift Core | Band Frame |
+| Tempered by the Rift | B | Condensed | Rank B Setting |
+| Beyond the Veil | A | Resonating | Rank A Setting |
+| The Heart of the Rift | S | Prismatic | Rank S Setting |
+
+1. Earn the C Core from Maelis.
 2. Jewelcrafting crafts a Band Frame: 6 Fine Osmium Ore (`fine_thorium_ore`) + 10 Rift
    Essence, Jewelcrafting tier 2. The craft rolls masterwork (+1 Stamina on the band) and a
    loot-quality tier like any crafted gear; both ride the Frame copy. Frames trade.
@@ -71,22 +83,47 @@ All gems trade. No class restriction on any gem.
    rank C Riftforged Band carrying the Frame's masterwork mark and quality tier.
 
 ## Ranking up
-- At the Forge, consumes the next rank's Setting: C to B `rift_setting_b`, B to A
+- At the Forge, consumes the next rank's Core and Setting: C to B `rift_setting_b`, B to A
   `rift_setting_a`, A to S `rift_setting_s`. In order, one rank at a time.
 - Settings are Inscription crafts at tier 3 / 4 / 5 (skill 75 / 100 / 125), each with
   20 / 30 / 40 Rift Essence plus ordinary Inscription reagents.
-- A rank-up keeps every socketed gem. It gives +1 Stamina and the higher gem cap, nothing else.
+- A rank-up keeps every socketed gem. It gives +1 Stamina and the higher gem cap. Rank S also unlocks Riftwalk.
 
 ## Forge operations (all at the Riftwright, owner only, band in the bags)
 | Operation | Consumes | Essence fee by gem rank D / C / B / A / S / SS / SSS |
 |---|---|---|
 | Insert gem | 1 Bezel Clasp + the gem | 1 / 2 / 3 / 5 / 8 / 12 / 20 |
-| Remove gem (gem returns to bags) | 1 Releasing Sigil | 1 / 2 / 3 / 5 / 8 / 12 / 20 |
+| Remove gem (gem returns to bags) | 1 Releasing Sigil | 0 / 1 / 2 / 3 / 4 / 5 / 6 |
 | Transmute gem | the gem; requires the target colour's transmute pattern learned (Jewelcrafting gates learning only; a learned pattern works forever) | 2 / 3 / 5 / 8 / 15 / 35 / 60 |
 
 Insert rules: main gems go in main sockets, secondary gems in secondary sockets, rank at or
 below the band's cap, socket must be empty. Transmute rules: the output colour must differ
 from the input colour; rank is kept; a D or C gem cannot become a secondary colour.
+
+## Replacing a Frame and recovering a band
+
+Replace a Frame at the Forge for one new Frame and 10 Essence. The preview compares
+Stamina, quality and Masterwork. Both properties come entirely from the new Frame.
+Rank, enchantment, gems and item identity survive the change.
+
+What Was Lost is a repeatable recovery quest. Win another race at the highest rank
+previously forged and return to Maelis for that rank's Core. Forge with a replacement
+Frame and 5 / 10 / 15 / 20 Essence at C / B / A / S. The replacement starts with
+empty sockets and no enchantment. A missing earned, unspent Core is reissued at
+the Forge after checking all recoverable stores. See `rift/band_quests.ts`.
+
+## Band of Transcendence
+
+An S band keeps its item id and becomes Legendary without a second stat multiplier.
+While equipped, it grants Riftwalk, a 10-second out-of-combat cast back to Maelis.
+Only success starts its independent 15-minute cooldown. The cast and arrival summon
+a spectral crystal per occupied socket with the gem's colour and rank. Empty sockets
+still allow travel. See `rift/riftwalk.ts` and `src/render/riftwalk_vfx.ts`.
+
+The four deeds are Riftforged (first forge), Bound to the Beyond (S), Flawless
+Resonance (four SS or better gems) and Transcendence (four SSS gems). Four SSS gems
+satisfy both socket milestones. The Master of the Rift meta deed permanently unlocks
+the Master of the Rift title, even after removing gems or losing the band.
 
 ## Gem disenchant (Enchanting)
 Any rift gem disenchants into Rift Essence: D 1, C 1, B 2, A 3, S 6, SS 15, SSS 25.
@@ -134,3 +171,12 @@ and their salvage yield is halved: clamp(power + upgrades, 1, 10).
 ## Essence
 Stack size 99. Every recipe that consumes essence charges it at full price (no
 reagent-saving discount applies).
+
+## Rollout and rollback
+
+Drain older realm writers before activating the quest chain. The previous character
+serializer drops `highestBandRank` and `bandRecoveryReady` when rewriting a save.
+A held ring restores its rank from the item, but completed quests alone cannot
+prove which Cores were spent. Keep a backup of character progression before a
+rollback and restore those fields for affected characters before resuming recovery.
+Never grant an upgrade from quest completion alone.

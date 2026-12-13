@@ -32,6 +32,7 @@ import {
   LEGENDARY_REGALIA_RATE_PER_SEC,
 } from './legendary_regalia_core';
 import { PaladinSpellVfxController, type PaladinSpellVfxSprite } from './paladin_spell_vfx';
+import { RiftwalkVfx } from './riftwalk_vfx';
 import { spellEffectsMuted } from './spell_effects_switch';
 import { SwimWakeVfx } from './swim_wake_vfx';
 import type { VfxAnchorResolver, VfxOffsetAnchorResolver } from './vfx_anchor';
@@ -410,6 +411,7 @@ export class Vfx {
   /** Gloamveil's pool and dark smoke, which an additive cloud cannot draw. The
    *  renderer reports its wearers and closes its frame (gloam_field.ts). */
   readonly gloam: GloamField;
+  readonly riftwalk: RiftwalkVfx;
   /** Torched mudfin huts burning (hut_fire_fx.ts): the renderer hands it the
    *  `worldObjectBurning` events and update() ticks it. */
   readonly hutFires: HutFireFx;
@@ -635,6 +637,7 @@ export class Vfx {
       groundY,
       compileGate,
     );
+    this.riftwalk = new RiftwalkVfx(scene, anchor, groundY, compileGate);
     this.swimWakeVfx = new SwimWakeVfx(scene);
     this.hutSmoke = hutSmokeEnabled() ? buildHutSmoke() : null;
     if (this.hutSmoke) scene.add(this.hutSmoke.mesh);
@@ -816,6 +819,7 @@ export class Vfx {
     for (let i = this.bubbleBeams.length - 1; i >= 0; i--) this.removeBubbleBeam(i);
     this.drainLifeVfx.clear();
     this.gloam.clear();
+    this.riftwalk.clear();
     this.hutFires.clear();
     this.swimWakeVfx.clear();
     this.life.fill(0);
@@ -837,6 +841,7 @@ export class Vfx {
     this.disposed = true;
     this.drainLifeVfx.dispose();
     this.gloam.dispose();
+    this.riftwalk.dispose();
     this.swimWakeVfx.dispose();
     this.hutSmoke?.dispose();
     this.points.removeFromParent();
@@ -857,6 +862,7 @@ export class Vfx {
     this.cloudWarmed = false;
     this.points.visible = true;
     this.gloam.onContextRestored();
+    this.riftwalk.onContextRestored();
   }
 
   private scaledCount(count: number): number {
@@ -3014,6 +3020,7 @@ export class Vfx {
 
   update(dt: number, reducedMotion = false): void {
     if (this.disposed) return;
+    this.riftwalk.update(dt, reducedMotion);
     this.drainLifeVfx.update(dt, reducedMotion);
     this.hutFires.update(dt, reducedMotion);
 

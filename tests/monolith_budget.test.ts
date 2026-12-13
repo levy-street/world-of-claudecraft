@@ -1320,7 +1320,8 @@ const MONOLITHS: MonolithRow[] = [
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
     // LOWERED to 11403 by the Riftforged Band rework: the rift copy load
     // dispatch moved to rift/rift_copy_load.ts. wc -l.
-    ceiling: 11403,
+    // Quest progression serialization moved to quests/quest_progress_save.ts.
+    ceiling: 11361,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

@@ -1,16 +1,16 @@
 // Deterministic item art for the Riftforged Band content (docs/design/riftforged-band.md):
-// the band, its Rift Core and Band Frame, the three rank-up Settings, the Bezel Clasp, the
+// the band ranks, Riftwalk, Rift Cores and Band Frame, the three rank-up Settings, the Bezel Clasp, the
 // Releasing Sigil, the eight transmute patterns and every new rift gem
 // (src/sim/content/rift/band_items.ts).
 //
-// Every icon is DERIVED from committed project art under public/ui/items (no text-to-image
+// Every icon is DERIVED from committed project art under public/ui (no text-to-image
 // generation): the gems recolour the three legacy rift gem paintings per colour and add a
 // per-rank treatment (D cracked and dull, C cloudy, B rough, A plain, S / SS / SSS brighter
 // with a growing halo and a row of one to three rank pips), the band and its parts recolour
 // the Riftbound band, iron loop, prismglass setting and sigil paintings, and each pattern lays
 // its colour's gem over the Prismglass Loop pattern parchment. Same inputs, same bytes.
 //
-// Usage: npx tsx scripts/riftforged_item_art.mjs   (writes public/ui/items/<id>.webp; tsx
+// Usage: npx tsx scripts/riftforged_item_art.mjs   (writes public/ui/{items,rift}/<id>.webp; tsx
 // because the item list is read from the live content module)
 // Provenance: the "riftforged-band-derived-icons-2026-12-11" batch in mapping.json.
 import fs from 'node:fs';
@@ -129,7 +129,7 @@ function recolour(px, select, paint) {
   return out;
 }
 
-async function encode(img, id) {
+async function encode(img, id, dest = src(id)) {
   // Flatten first: sharp applies resize before composite inside one pipeline.
   const flat = await img.clone().removeAlpha().png().toBuffer();
   for (const quality of [86, 82, 78, 74, 70, 64]) {
@@ -138,7 +138,7 @@ async function encode(img, id) {
       .webp({ quality, effort: 6, smartSubsample: true })
       .toBuffer();
     if (buf.length <= MAX_BYTES) {
-      fs.writeFileSync(src(id), buf);
+      fs.writeFileSync(dest, buf);
       return buf.length;
     }
   }
@@ -448,13 +448,128 @@ async function patternArt(colour, gem) {
   ]);
 }
 
+// ---------------------------------------------------------------- ranked upgrades
+
+// Ranked Core and band art are paired by material. Additional rings and the
+// spell are copy-specific UI art, separate from the catalog's base WebP.
+const RANKED_ART = {
+  B: {
+    band: 'riftbound_band_of_insight',
+    core: 'wyrmfall_core',
+    coreId: 'condensed_rift_core',
+    hue: 202,
+    light: '#42e7ff',
+    centre: [128, 90],
+  },
+  A: {
+    band: 'collapsar_band_of_nyxaris',
+    core: 'lastflame_core',
+    coreId: 'resonating_rift_core',
+    hue: 276,
+    light: '#dc76ff',
+    centre: [119, 71],
+  },
+  S: {
+    band: 'champion_rift_band',
+    core: 'guardian_core',
+    coreId: 'prismatic_rift_core',
+    hue: 40,
+    light: '#ffca55',
+    centre: [127, 72],
+  },
+};
+
+// A tight coil of light winding into a dark centre. Each stroke follows
+// the same inward spiral, with gaps for the faceted base stone to show.
+function vortex(x, y, radius) {
+  let strokes = '';
+  for (let k = 0; k < 36; k++) {
+    const light = ['#ad66ff', '#fff4ff', '#54e7ff'][k % 3];
+    const theta = k * 2.4;
+    const r = radius * (0.42 + 0.58 * noise(k, 5, 3));
+    const a = Math.cos(theta);
+    const b = Math.sin(theta);
+    strokes += `<path d="M ${a * r} ${b * r} Q ${-b * r} ${a * r} ${-a * r * 0.28} ${-b * r * 0.28}" stroke="${light}" stroke-width="${radius * 0.06}" opacity="0.69" fill="none"/>`;
+  }
+  return svg(
+    `<g transform="translate(${x} ${y}) scale(1 .92)">${strokes}<circle r="${radius * 0.22}" fill="#170a36"/></g>`,
+  );
+}
+
+async function rankedArt(rank, kind) {
+  const look = RANKED_ART[rank];
+  const band = kind === 'band';
+  const px = await loadRaw(look[kind]);
+  const [cx, cy] = band ? look.centre : [128, 128];
+  const out = recolour(
+    px,
+    (_h, _s, v) => smooth(0.08, 0.24, v),
+    (h, s, v, x, y) => {
+      if (rank === 'S' && !band) {
+        const hue = (Math.atan2(y - cy, x - cx) * 180) / Math.PI;
+        return [hue + 42 + (x - cx) * 0.25, s * 0.4 + 0.5, v * 1.32];
+      }
+      if (band && rank === 'S' && Math.hypot(x - cx, y - cy) < 48) return [268, s, v];
+      if (band && rank === 'A' && h < 90) return [238, s * 0.28, v * 1.12];
+      return [look.hue + (h % 40) * 0.35, s * 0.7 + (rank === 'S' ? 0.44 : 0.2), v * 1.14];
+    },
+  );
+  const layers = [{ input: halo(look.light, 0.52, band ? 65 : 115, cx, cy), blend: 'screen' }];
+  if (rank === 'S') layers.push({ input: vortex(cx, cy, band ? 36 : 62) });
+  if (rank === 'A' && !band) {
+    const rings = [-27, 27]
+      .map(
+        (angle) =>
+          `<ellipse transform="rotate(${angle},128,128)" cx="128" cy="128" rx="108" ry="43" fill="none" stroke="#e7c6ff" stroke-width="3" opacity=".73"/>`,
+      )
+      .join('');
+    layers.push({ input: svg(rings) });
+  }
+  layers.push({
+    input: sparkles(
+      [
+        [cx - 25, cy - 20, 1],
+        [cx + 37, cy + 7, 0.64],
+      ],
+      17,
+    ),
+  });
+  return toSharp(out).composite(layers);
+}
+
+async function riftwalkArt() {
+  const pixels = await loadRaw('../skills/warlock/abyssal_rift');
+  const out = recolour(
+    pixels,
+    () => 1,
+    (h, s, v) => [h + 65, s, v],
+  );
+  const gems = [
+    [61, 82, '#ffb238'],
+    [187, 66, '#ff4055'],
+    [202, 177, '#4ccfff'],
+    [78, 191, '#40e060'],
+  ];
+  const body = gems
+    .map(
+      ([x, y, colour]) =>
+        `<g transform="translate(${x},${y}) rotate(19)"><path d="M0,-24 L15,0 L0,24 L-15,0 Z" fill="${colour}" stroke="white" stroke-width="2"/><path d="M0,-24 L-15,0 H0 Z" fill="#fff" opacity=".72"/><path d="M0,0 H15 L0,24 Z" fill="#12042b" opacity=".52"/></g>`,
+    )
+    .join('');
+  return toSharp(out).composite([
+    ...gems.map(([x, y, colour]) => ({ input: halo(colour, 0.8, 50, x, y), blend: 'screen' })),
+    { input: svg(body) },
+    { input: vortex(128, 128, 54) },
+  ]);
+}
+
 // ---------------------------------------------------------------- driver
 
 async function main() {
   const { RIFTFORGED_BAND_ITEMS } = await import('../src/sim/content/rift/band_items.ts');
   const written = [];
-  const write = async (id, img) => {
-    const bytes = await encode(img, id);
+  const write = async (id, img, dest) => {
+    const bytes = await encode(img, id, dest);
     written.push(id);
     console.log(`${id}.webp ${bytes} bytes`);
   };
@@ -480,6 +595,15 @@ async function main() {
   await write('releasing_sigil', await sigilArt());
   for (const colour of Object.keys(GEM_COLOURS))
     await write(`pattern_rift_transmute_${colour}`, await patternArt(colour, aGems[colour]));
+
+  const uiDir = path.join(ROOT, 'public', 'ui', 'rift');
+  fs.mkdirSync(uiDir, { recursive: true });
+  for (const [rank, info] of Object.entries(RANKED_ART)) {
+    await write(info.coreId, await rankedArt(rank, 'core'));
+    const id = `riftforged_band_${rank.toLowerCase()}`;
+    await write(id, await rankedArt(rank, 'band'), path.join(uiDir, `${id}.webp`));
+  }
+  await write('riftwalk', await riftwalkArt(), path.join(uiDir, 'riftwalk.webp'));
 
   const missing = Object.keys(RIFTFORGED_BAND_ITEMS).filter((id) => !written.includes(id));
   if (missing.length) throw new Error(`no art recipe for: ${missing.join(', ')}`);

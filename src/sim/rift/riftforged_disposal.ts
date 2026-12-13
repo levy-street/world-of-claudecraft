@@ -56,6 +56,10 @@ export function returnRiftforgedBandGems(
   itemId: string,
   instances: readonly (ItemInstancePayload | undefined)[],
 ): InvSlot[] {
+  if (itemId === RIFTFORGED_BAND_ITEM_ID && meta.highestBandRank && instances.length > 0) {
+    meta.bandLost = true;
+    meta.wireRev++;
+  }
   const mailed: InvSlot[] = [];
   for (const stack of riftforgedGemReturnStacks(itemId, instances)) {
     if (fitsAll(meta.inventory, bagPools(meta.bags), [stack])) {

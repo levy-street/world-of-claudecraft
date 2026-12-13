@@ -73,6 +73,7 @@ export type EventAnchorEntities = ReadonlyMap<number, { pos: Vec3 }>;
 // events follow their entity, world-coordinate events anchor at their own
 // point, and anchorless events (chat/log etc) broadcast.
 export function eventAnchor(ev: SimEvent, entities: EventAnchorEntities): Vec3 | null {
+  if (ev.type === 'riftwalkArrival') return { x: ev.x, y: 0, z: ev.z };
   let id: number | undefined;
   if ('targetId' in ev && typeof ev.targetId === 'number') id = ev.targetId;
   else if ('entityId' in ev && typeof ev.entityId === 'number') id = ev.entityId;

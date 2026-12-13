@@ -47,6 +47,7 @@ import { iconDataUrl } from '../../icons';
 import { compareStatLabelKey } from '../../item_affix_tooltip';
 import { itemNameColor } from '../../item_name_color';
 import { lootQualityAriaName, lootQualityBadgeHtml } from '../../loot_quality_view';
+import type { ItemWithIcon } from '../../rift_band_art';
 import { svgIcon } from '../../ui_icons';
 import { buildRiftForgeView, type RiftForgeRingRow } from './rift_forge_view';
 import { RiftforgedBandSection } from './riftforged_band_section';
@@ -115,6 +116,7 @@ const BAND_REASON_KEYS: Record<RiftBandForgeReason, TranslationKey> = {
  *  rather than speaking a sentence with a blank in it. */
 const BAND_DONE_FIELDS: Record<RiftBandForgeOp, readonly ('gemId' | 'resultItemId' | 'rank')[]> = {
   forge: [],
+  reframe: [],
   insert: ['gemId'],
   remove: ['gemId'],
   rankUp: ['rank'],
@@ -124,6 +126,7 @@ const BAND_DONE_FIELDS: Record<RiftBandForgeOp, readonly ('gemId' | 'resultItemI
 
 const BAND_DONE_KEYS: Record<RiftBandForgeOp, TranslationKey> = {
   forge: 'hudChrome.riftForge.band.done.forge',
+  reframe: 'hudChrome.riftForge.band.done.reframe',
   insert: 'hudChrome.riftForge.band.done.insert',
   remove: 'hudChrome.riftForge.band.done.remove',
   rankUp: 'hudChrome.riftForge.band.done.rankUp',
@@ -315,6 +318,7 @@ export class RiftForgeWindow {
       equipmentInstances: world.equipmentInstances,
     });
     const gems = view.gems
+      .filter((g) => g.count > 0)
       .map(
         (g) =>
           `<span class="rf-currency">${this.iconHtml(ITEMS[g.id])}${esc(
@@ -333,12 +337,19 @@ export class RiftForgeWindow {
       inventory: world.inventory,
       equipment: world.equipment,
       equipmentInstances: world.equipmentInstances,
+      highestBandRank: crafting?.highestBandRank,
+      questsDone: world.questsDone,
+      bandLost: crafting?.bandLost,
+      bandRecoveryReady: crafting?.bandRecoveryReady,
       knownRecipes: crafting?.synced ? crafting.knownRecipes : null,
     });
     // The legacy rows keep their own card list below the band section; their
     // old empty line (which promised a first-clear band mint) is retired, the
     // band section now being what a band-less player reads.
-    const rows = this.band.html(bandView) + view.rings.map((r, i) => this.rowHtml(r, i)).join('');
+    const legacy = view.rings.length
+      ? `<div class="rf-band-subheading">${esc(t('hudChrome.riftForge.subtitle'))}</div>${view.rings.map((r, i) => this.rowHtml(r, i)).join('')}`
+      : '';
+    const rows = this.band.html(bandView) + legacy;
     const consumables = [BEZEL_CLASP_ITEM_ID, RELEASING_SIGIL_ITEM_ID]
       .map(
         (id) =>
@@ -359,17 +370,19 @@ export class RiftForgeWindow {
       npcGreeting(RIFT_FORGE_NPC_ID, world.cfg.playerClass, world.player.name),
     )}</div>`;
     const focusKey = focusedControlKey(el);
+    const scroll = el.querySelector('.rf-body')?.scrollTop ?? 0;
     el.innerHTML =
       `<div class="panel-title"><span id="rift-forge-title">${esc(t('hudChrome.riftForge.title'))} ` +
-      `<span class="lb-subtitle">${esc(t('hudChrome.riftForge.subtitle'))}</span></span>` +
+      '</span>' +
       `<button type="button" class="x-btn" data-close aria-label="${esc(t('hudChrome.leaderboard.close'))}">${svgIcon('close')}</button></div>` +
-      greeting +
       `<div class="rf-wallet">${essence}${consumables}${gems}</div>` +
-      `<div class="rf-body window-fill" role="region" aria-labelledby="rift-forge-title">${rows}</div>` +
+      `<div class="rf-body window-fill" role="region" aria-labelledby="rift-forge-title">${greeting}${rows}</div>` +
       status;
     el.querySelector('[data-close]')?.addEventListener('click', () => this.close());
     this.wire(el, view.rings);
     this.band.wire(el, bandView);
+    const body = el.querySelector('.rf-body');
+    if (body) body.scrollTop = scroll;
     restoreControlFocus(el, focusKey);
   }
 
@@ -380,9 +393,9 @@ export class RiftForgeWindow {
     return item ? itemDisplayName(item) : itemId;
   }
 
-  private iconHtml(item: ItemDef | undefined): string {
+  private iconHtml(item: ItemWithIcon | undefined): string {
     if (!item) return '';
-    return `<img class="rf-icon" src="${iconDataUrl('item', item.id)}" alt="" />`;
+    return `<img class="rf-icon" src="${iconDataUrl('item', item.iconId ?? item.id)}" alt="" />`;
   }
 
   /** A gem's picker label: its name and the rating line its colour grants. */

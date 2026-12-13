@@ -1256,6 +1256,7 @@ const RENDER_PURE_CORES = [
   // stain lies and when it is laid, the smoke pool and its eviction).
   'src/render/characters/gloam_climb_core.ts',
   'src/render/gloam_field_core.ts',
+  'src/render/riftwalk_core.ts',
   'src/render/gloam_pool_core.ts',
   'src/render/gloam_smoke_core.ts',
   'src/render/entry_detail_horizon_core.ts',

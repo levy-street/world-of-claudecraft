@@ -76,6 +76,7 @@ import type { PainterHostPresentation } from './painter_host';
 import { hydratePortraits, type ModularLook, portraitChipHtml } from './portrait_chip';
 import { qualityGlowShadow } from './quality_glow';
 import { curatorRankNameKey } from './reliquary_view';
+import { itemWithBandIcon } from './rift_band_art';
 import { tTalent } from './talent_i18n';
 import { svgIcon } from './ui_icons';
 import { wornItemCellParts } from './worn_item_cell_view';
@@ -474,7 +475,8 @@ export class InspectWindow {
   // player-chosen name replaces the def name. The chosen name is
   // player-authored text, so it is esc'd raw, never through t().
   private buildSlotRow(cell: PaperdollSlot, wearer: InspectEntity): HTMLElement {
-    const { slot, item, instance } = cell;
+    const { slot, instance } = cell;
+    const item = itemWithBandIcon(cell.item, instance);
     const row = document.createElement('div');
     row.className = 'equip-slot';
     const parts = item ? wornItemCellParts(item, instance) : null;

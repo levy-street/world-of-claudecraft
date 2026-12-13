@@ -65,6 +65,7 @@ import { startCorpseHarvest } from './professions/corpse_harvest_session';
 import { storeLootedSkulls } from './pvp/skull_bag';
 import { isQuestGatedGroundObjectHidden } from './quest_gated_entity';
 import { corpseHasDecayed } from './respawn_policy';
+import { reissueBandCore } from './rift/band_quests';
 import { isRiftForgeNpc } from './rift/forge_gate';
 import type { SimContext } from './sim_context';
 import { interactSoulwell } from './soulwell';
@@ -599,6 +600,7 @@ export function interact(
       if (target.kind === 'npc' && isRiftForgeNpc(target)) {
         // Still an NPC conversation for the deeds ledger (Saul's streak resets).
         deedsMod.onNpcTalkedForDeeds(ctx, r.meta, target.templateId);
+        reissueBandCore(ctx, r.meta);
         ctx.emit({ type: 'riftForge', pid: p.id });
         return;
       }
@@ -722,6 +724,7 @@ export function interact(
   if (questEntity && isRiftForgeNpc(questEntity)) {
     // Still an NPC conversation for the deeds ledger (Saul's streak resets).
     deedsMod.onNpcTalkedForDeeds(ctx, r.meta, questEntity.templateId);
+    reissueBandCore(ctx, r.meta);
     ctx.emit({ type: 'riftForge', pid: p.id });
     return;
   }

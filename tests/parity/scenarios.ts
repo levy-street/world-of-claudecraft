@@ -8052,7 +8052,7 @@ function riftFirstClearRace(seed = RIFT_FIRST_CLEAR_RACE_SEED): Scenario {
       'real rollLoot on every floor kill with rift_essence_drop rank-priced essence chances (trash and theme boss)',
       'completeRiftClear race-claim arm: awardRiftFirstClearRewards after addRiftClearGearLoot',
       'first-clear draws: per-winner gem ladder, transmute pattern next(), vault-gear chance + rollHoardBossDrop, enemy quality roll',
-      'first-clear delivery: rank essence + Rift Core straight into the winner bags',
+      'first-clear delivery: rank essence straight into the winner bags',
     ],
     build: () => new Sim({ seed, playerClass: 'warrior', autoEquip: true }),
     drive(rec: Recorder) {

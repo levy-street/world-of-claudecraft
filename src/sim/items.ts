@@ -3,6 +3,8 @@ import { GOURDLIGHT_BROOM_ID } from './content/gourdlight_eve';
 import { MEMBERSHIP_TOKEN_ID } from './content/membership';
 import { gliderActionsLocked } from './glider_action_lock';
 import { membershipWeaponShape } from './membership_weapon';
+import { RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
+import { startRiftwalk } from './rift/riftwalk';
 import { shadowActionsLocked } from './shadow_action_lock';
 import { useCartographersInk, useTreasureMap } from './treasure_vault';
 // Inventory items + vendor: the player-facing equip/use/discard and buy/sell/buyback
@@ -976,6 +978,10 @@ export function useItem(
     return taken.instance;
   };
   if (!def) return;
+  if (itemId === RIFTFORGED_BAND_ITEM_ID && slotIndex === undefined) {
+    startRiftwalk(ctx, p, meta);
+    return;
+  }
   // The worn trinket is used where it sits, not from the bags (combat/trinkets.ts).
   if (isWornTrinket(meta, itemId)) {
     useWornTrinket(ctx, meta, p, itemId);

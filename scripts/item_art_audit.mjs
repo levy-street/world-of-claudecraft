@@ -169,11 +169,11 @@ const build = await buildItemArtAudit({
     // Wobbles the Slime's reins add one owner and one live definition.
     // + the sprite whistle and Lantern Hall seal/reins: 2186 owners / 2215 live items.
     // Recovered Season 2 feral staff and eight jewelry items, each with its own art.
-    // + the Riftforged Band's 63 derived paintings
-    // (riftforged-band-derived-icons-2026-12-11): 2254 / 2283 on 46 sheet
+    // + the Riftforged Band's 66 derived paintings
+    // (riftforged-band-derived-icons-2026-12-11): 2257 / 2286 on 46 sheet
     // pages, re-measured with `--verify-only`.
-    catalogCount: 2254,
-    liveItemCount: 2283,
+    catalogCount: 2257,
+    liveItemCount: 2286,
     // Companion items are removed; only the Infernal Quiver awaits artwork.
     pendingArtCount: 1,
     generatedHeroicDefinitions: 116,

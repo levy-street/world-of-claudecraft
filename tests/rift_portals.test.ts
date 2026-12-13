@@ -746,7 +746,7 @@ describe('rift portals: sealing pays Heroic Marks by rank', () => {
     expect(sim.players.get(sim.player.id)?.heroicDaily.marked.size).toBe(0);
   });
 
-  it('natural ranked first-clear: the winner receives essence and a Rift Core in the bags, no legacy band', () => {
+  it('natural ranked first-clear: the winner receives essence but neither a Core nor a legacy band', () => {
     // This is the POSITIVE pin for awardRiftFirstClearRewards on the live
     // reward sweep. The dev-portal negative (above) pins the "no first-clear
     // reward on unranked runs" path; tests/riftforged_rewards.test.ts covers
@@ -773,7 +773,7 @@ describe('rift portals: sealing pays Heroic Marks by rank', () => {
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pid) - essenceBefore).toBe(
       RIFT_FIRST_CLEAR_ESSENCE[ranked!.tier],
     );
-    expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(1);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(0);
     const items = boss.loot?.items ?? [];
     // The legacy band mint, its personal essence and the A/S gem are gone.
     expect(items.some((i) => (RIFT_GEAR_ITEM_IDS as readonly string[]).includes(i.itemId))).toBe(

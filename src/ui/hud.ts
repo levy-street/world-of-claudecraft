@@ -98,6 +98,7 @@ import {
 import { inRangeStationTypes, stationTypesSignature } from '../sim/professions/stations';
 import { TIER_SKILL_STEP, tierForSkill } from '../sim/professions/wheel';
 import { questObjectivesForMob } from '../sim/quest_targets';
+import { wornRiftwalkBand } from '../sim/rift/riftforged_band';
 import type { ResolvedAbility } from '../sim/sim';
 import { duelEndVisibleToViewer } from '../sim/social/duel_zone';
 import {
@@ -436,7 +437,7 @@ import {
   readDraggedAction,
   writeDraggedAction,
 } from './hud/action_bar/hotbar_drag';
-import { itemInBagsLine } from './hud/action_bar/item_bags_line_core';
+import { itemInBagsLine, riftwalkName, riftwalkTip } from './hud/action_bar/item_bags_line_core';
 import {
   clampMobilePage,
   MOBILE_ACTION_PAGE_COUNT,
@@ -698,6 +699,7 @@ import { itemCompareBlocksHtml } from './item_compare_view';
 import { ItemDragState } from './item_drag_state';
 import {
   instanceBadgeLines,
+  instanceBaseName,
   instanceBindingLines,
   instanceLockLine,
   instancePartyTradeLine,
@@ -6035,6 +6037,11 @@ export class Hud {
     barActions: () => this.hotbarActions,
     sourceSlotCount: () => MOBILE_ACTION_SOURCE_SLOT_COUNT,
     editAllowed: () => isActionBarEditAllowed(this.actionBarsLocked(), 'drop'),
+    riftwalk: {
+      equipped: () => !!wornRiftwalkBand(this.sim.equipment, this.sim.equipmentInstances),
+      place: (id, slot) =>
+        this.commitHotbarActions(placeItemOnSlot(this.hotbarActions, id, slot - 1)),
+    },
     placeAbility: (abilityId, slot) => {
       if (!this.actionBarController.isAssignableAction({ type: 'ability', id: abilityId })) return;
       this.commitHotbarActions(placeAbilityOnSlot(this.hotbarActions, abilityId, slot - 1));
@@ -7580,12 +7587,11 @@ export class Hud {
             return `<div class="tt-title">${esc(abilityDisplayName(freed.def))}</div><div class="tt-sub">${esc(t('abilityUi.tooltip.unavailable'))}</div>${clearHint}`;
           const item = this.itemForSlot(slot);
           if (item) {
+            const travel = riftwalkTip(item.id);
+            if (travel) return travel + clearHint;
             const worn = item.id === this.sim.equipment.trinket;
-            return (
-              this.itemTooltip(item) +
-              itemInBagsLine(this.inventoryCount(item.id), worn) +
-              clearHint
-            );
+            const count = this.inventoryCount(item.id);
+            return this.itemTooltip(item) + itemInBagsLine(count, worn) + clearHint;
           }
           const petAction = this.actionForSlot(slot);
           if (petAction?.type === 'pet') {
@@ -8016,7 +8022,7 @@ export class Hud {
     const ability = this.abilityForSlot(slot);
     if (ability) return abilityDisplayName(ability.def);
     const item = this.itemForSlot(slot);
-    if (item) return itemDisplayName(item);
+    if (item) return riftwalkName(item.id) ?? itemDisplayName(item);
     return null;
   }
 
@@ -13807,20 +13813,19 @@ export class Hud {
     itemId: string,
     instance?: ItemInstancePayload,
   ): void {
-    // knownItemDef, not bare truthiness: the token charset admits prototype
-    // keys ([[i:constructor]] is peer-typed text), and the bare read sent
-    // them down the known arm to throw inside the event batch.
-    const item = knownItemDef(ITEMS, itemId);
-    if (!item) {
+    const def = knownItemDef(ITEMS, itemId);
+    if (!def) {
       parent.append(document.createTextNode(this.maskChat('[?]')));
       return;
     }
     const link = document.createElement('span');
     link.className = 'chat-item-link';
+    const name = instanceBaseName(def, instance, itemDisplayName(def));
+    const item = { kind: def.kind, quality: tooltipEffectiveQuality(def, instance) };
     link.style.color = itemNameColor(item);
-    link.textContent = `[${lootQualityAriaName(itemDisplayName(item), instance)}]`;
+    link.textContent = `[${lootQualityAriaName(name, instance)}]`;
     link.tabIndex = 0;
-    this.attachTooltip(link, () => this.itemTooltip(item, true, instance));
+    this.attachTooltip(link, () => this.itemTooltip(def, true, instance));
     parent.append(link);
   }
 

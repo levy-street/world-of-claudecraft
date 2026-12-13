@@ -15,7 +15,7 @@
 import type { ItemDef, ItemInstancePayload } from '../sim/types';
 import { itemDisplayName } from './entity_i18n';
 import { QUALITY_COLOR } from './icons';
-import { tooltipEffectiveQuality } from './item_instance_tooltip';
+import { instanceBaseName, tooltipEffectiveQuality } from './item_instance_tooltip';
 import { lootQualityAriaName, lootQualityBadgeHtml } from './loot_quality_view';
 
 export interface WornItemCellParts {
@@ -45,11 +45,12 @@ export function wornItemCellParts(
   instance: ItemInstancePayload | null | undefined,
 ): WornItemCellParts {
   const quality = tooltipEffectiveQuality(item, instance ?? undefined);
+  const name = instance?.name ?? instanceBaseName(item, instance, itemDisplayName(item));
   return {
-    name: instance?.name ?? itemDisplayName(item),
+    name,
     qualityBadge: lootQualityBadgeHtml(instance ?? undefined),
     qualityBadgeLabelled: lootQualityBadgeHtml(instance ?? undefined, { labelled: true }),
-    ariaName: lootQualityAriaName(instance?.name ?? itemDisplayName(item), instance ?? undefined),
+    ariaName: lootQualityAriaName(name, instance ?? undefined),
     quality,
     color: QUALITY_COLOR[quality ?? 'common'] ?? QUALITY_COLOR.common,
   };

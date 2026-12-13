@@ -23,6 +23,7 @@ import {
   RIFT_GEM_DEFS,
   RIFT_GEM_ITEM_LEVEL_STEP,
   RIFT_GEM_RANK_PREFIX,
+  RIFT_GEM_REMOVAL_FEE,
   RIFT_GEM_SOCKET_FEE,
   RIFT_GEM_TRANSMUTE_FEE,
   RIFT_SETTING_ITEM_IDS,
@@ -123,6 +124,7 @@ describe('riftforged band: the pure stat line', () => {
 // silent retune of a constant fails here rather than moving both sides.
 describe('riftforged band: design table literals', () => {
   it('pins the Forge fees, the pattern price and the Setting ids', () => {
+    expect(RIFT_GEM_REMOVAL_FEE).toEqual({ D: 0, C: 1, B: 2, A: 3, S: 4, SS: 5, SSS: 6 });
     expect(RIFT_GEM_SOCKET_FEE).toEqual({ D: 1, C: 2, B: 3, A: 5, S: 8, SS: 12, SSS: 20 });
     expect(RIFT_GEM_TRANSMUTE_FEE).toEqual({ D: 2, C: 3, B: 5, A: 8, S: 15, SS: 35, SSS: 60 });
     expect(RIFT_TRANSMUTE_PATTERN_PRICE).toBe(40);
@@ -151,9 +153,9 @@ describe('riftforged band: design table literals', () => {
       onyx: [2, 3, 4, 5, 6, 7, 8],
       violet: [3, 5, 6, 8, 9, 10, 12],
       golden: [3, 5, 6, 8, 9, 10, 12],
-      crimson: [null, null, 9, 12, 15, 18, 21],
-      azure: [null, null, 9, 12, 15, 18, 21],
-      verdant: [null, null, 9, 12, 15, 18, 21],
+      crimson: [null, null, 9, 12, 14, 17, 21],
+      azure: [null, null, 9, 12, 14, 17, 21],
+      verdant: [null, null, 9, 12, 14, 17, 21],
     };
     const ranks = ['D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] as const;
     let pinned = 0;

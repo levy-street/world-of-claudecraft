@@ -39,14 +39,13 @@ describe('riftforged band items: tooltip use lines', () => {
       esc('Forge with a Band Frame at the Rift Forge to make a C-rank Riftforged Band'),
     );
     expect(html).toContain(
-      esc(
-        'Granted when you win a rift first clear while you hold no Riftforged Band and no Rift Core',
-      ),
+      esc('Complete the rank C Rift race quest for Maelis to earn this Core.'),
     );
   });
 
   it('Band Frame: forges with a Core and carries its masterwork mark and quality', () => {
     const html = lines(RIFTFORGED_BAND_FRAME_ITEM_ID);
+    expect(html).toContain('10 Rift Essence');
     expect(html).toContain(
       esc('Forge with a Rift Core at the Rift Forge to make a C-rank Riftforged Band'),
     );
@@ -65,6 +64,7 @@ describe('riftforged band items: tooltip use lines', () => {
     ];
     for (const c of cases) {
       const html = lines(c.id);
+      expect(html).toContain('Rift Core');
       expect(html, c.id).toContain(
         esc(`Raises your Riftforged Band from ${c.from} rank to ${c.to} rank at the Rift Forge`),
       );
@@ -89,7 +89,7 @@ describe('riftforged band items: tooltip use lines', () => {
         'Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.',
       ),
     );
-    expect(sigil).toContain(fee);
+    expect(sigil).toContain('0 to 6 Rift Essence');
   });
 
   it('transmute patterns: name the colour, the Jewelcrafting gate, the fee and the low-rank bar', () => {

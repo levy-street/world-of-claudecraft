@@ -33,6 +33,7 @@ import type {
   ZonePropsDef,
 } from '../types';
 import { emptyZoneProps } from '../types';
+import { BAND_QUEST_ORDER, BAND_QUESTS } from './rift/band_quests';
 
 export const FARSHORE_ZONE: ZoneDef = {
   id: 'farshore_isle',
@@ -329,10 +330,10 @@ export const FARSHORE_NPCS: Record<string, NpcDef> = {
     pos: { x: 366, z: 10 },
     facing: Math.PI,
     color: 0x7a3f8a,
-    questIds: [],
+    questIds: [...BAND_QUEST_ORDER],
     riftForge: true,
     greeting:
-      'The breaks leave more than ruin behind, $C. Win the race to seal a rift and you may carry out a Rift Core. Bring it to me with a Band Frame from a jewelcrafter and I will forge you a Riftforged Band. Rift Settings raise its rank, a Bezel Clasp sets a gem and a Releasing Sigil frees one. Keep the band in your bags while I work.',
+      'The breaks leave more than ruin behind, $C. At level 20 you can take my trials. Win the race at each rank and return for its Core. Start with a Band Frame from a jewelcrafter. Each upgrade takes a Core and a Rift Setting from a scribe. Open the Forge to reclaim a missing Core. Keep the band in your bags while I work.',
   },
 };
 
@@ -516,6 +517,7 @@ export const FARSHORE_QUESTS: Record<string, QuestDef> = {
     minLevel: 6,
     suggestedPlayers: 2,
   },
+  ...BAND_QUESTS,
 };
 
 // Level-braided presentation order (not strictly chain order), matching the
@@ -530,6 +532,7 @@ export const FARSHORE_QUEST_ORDER: string[] = [
   'q_fs_bram_come_home',
   'q_fs_stalkers_off_the_light',
   'q_fs_the_great_break',
+  ...BAND_QUEST_ORDER,
 ];
 
 export const FARSHORE_ITEMS: Record<string, ItemDef> = {

@@ -4121,6 +4121,58 @@ export const DEEDS: Record<string, DeedDef> = {
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
   },
+  // The Rift Forge records the exact instant a band reaches a milestone,
+  // even when the player pulls a gem again before the next tick. The two
+  // socket deeds and their meta depend on rare drops and award no Renown.
+  dgn_riftforged: {
+    id: 'dgn_riftforged',
+    name: 'Riftforged',
+    desc: 'Forge your first Riftforged Band.',
+    category: 'dungeon',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dgn_bound_to_the_beyond: {
+    id: 'dgn_bound_to_the_beyond',
+    name: 'Bound to the Beyond',
+    desc: 'Upgrade your Riftforged Band to the legendary Band of Transcendence.',
+    category: 'dungeon',
+    renown: 25,
+    trigger: { kind: 'manual' },
+  },
+  dgn_flawless_resonance: {
+    id: 'dgn_flawless_resonance',
+    name: 'Flawless Resonance',
+    desc: 'Fill all four sockets of the Band of Transcendence with gems of rank SS or higher.',
+    category: 'dungeon',
+    renown: 0,
+    trigger: { kind: 'manual' },
+  },
+  dgn_transcendence: {
+    id: 'dgn_transcendence',
+    name: 'Transcendence',
+    desc: 'Fill all four sockets of the Band of Transcendence with rank SSS gems.',
+    category: 'dungeon',
+    renown: 0,
+    trigger: { kind: 'manual' },
+  },
+  dgn_master_of_the_rift: {
+    id: 'dgn_master_of_the_rift',
+    name: 'Master of the Rift',
+    desc: 'Earn Riftforged, Bound to the Beyond, Flawless Resonance and Transcendence.',
+    category: 'dungeon',
+    renown: 0,
+    trigger: {
+      kind: 'meta',
+      deedIds: [
+        'dgn_riftforged',
+        'dgn_bound_to_the_beyond',
+        'dgn_flawless_resonance',
+        'dgn_transcendence',
+      ],
+    },
+    reward: { kind: 'title', text: 'Master of the Rift' },
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

@@ -7,13 +7,15 @@ import type { RiftGemColour } from './riftforged_band';
 
 export type RiftBandForgeRequest =
   /** Spend a Rift Core and one Band Frame (`frameSlot`: the bag index of the
-   *  Frame copy to use; the newest Frame when omitted) for a rank C band. */
+   *  Frame copy to use; the newest Frame when omitted) for a new or recovered band. */
   | { op: 'forge'; frameSlot?: number }
+  /** Compare the selected Frame and current craftsmanship again at commit. */
+  | { op: 'reframe'; frameSlot: number; preview: string }
   /** Socket a gem into an empty socket (0-1 main, 2-3 secondary). */
   | { op: 'insert'; socket: number; gemId: string }
   /** Empty a socket; the gem returns to the bags. */
   | { op: 'remove'; socket: number }
-  /** Spend the next rank's Setting to raise the band one rank. */
+  /** Spend the next rank's Core and Setting to raise the band one rank. */
   | { op: 'rankUp' }
   /** Turn one gem into the same rank in another colour (pattern learned). */
   | { op: 'transmute'; gemId: string; colour: RiftGemColour }

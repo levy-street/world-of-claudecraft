@@ -283,7 +283,7 @@ describe('RiftForgeWindow', () => {
   it('quotes the Riftwright greeting with the class spliced in', () => {
     win.open();
     const greeting = root.querySelector('.rf-greeting')?.textContent ?? '';
-    expect(greeting).toContain('I will forge you a Riftforged Band');
+    expect(greeting).toContain('Win the race at each rank and return for its Core');
     expect(greeting).not.toContain('$C');
   });
 
@@ -371,6 +371,23 @@ describe('RiftForgeWindow', () => {
       expect(bandCalls).toEqual([{ op: 'forge', frameSlot: 2 }]);
     });
 
+    it('shows the Legendary and previews losses before spending the chosen Frame', async () => {
+      const instance = band('S');
+      instance.riftBand!.masterwork = true;
+      inventory = [
+        { itemId: RIFTFORGED_BAND_ITEM_ID, count: 1, instance },
+        { itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1 },
+        { itemId: RIFT_ESSENCE_ITEM_ID, count: 10 },
+      ];
+      win.open();
+      expect(bandSection().textContent).toContain('Band of Transcendence');
+      expect(bandSection().textContent).toContain('You will lose the masterwork bonus');
+      expect(btn('[data-reframe]')?.disabled).toBe(false);
+      btn('[data-reframe]')?.click();
+      await Promise.resolve();
+      expect(bandCalls).toEqual([{ op: 'reframe', frameSlot: 1, preview: '0:1:0:0' }]);
+    });
+
     it('disables the forge without a Core, and names the missing Frame', () => {
       inventory = [];
       win.open();
@@ -390,6 +407,7 @@ describe('RiftForgeWindow', () => {
         { itemId: BEZEL_CLASP_ITEM_ID, count: 1 },
         { itemId: RELEASING_SIGIL_ITEM_ID, count: 1 },
         { itemId: RIFT_SETTING_ITEM_IDS.B, count: 1 },
+        { itemId: 'condensed_rift_core', count: 1 },
         { itemId: RIFT_ESSENCE_ITEM_ID, count: 10 },
       ];
       win.open();
@@ -404,7 +422,7 @@ describe('RiftForgeWindow', () => {
       expect(btn('[data-band-forge]')).toBeNull();
       expect(text()).toContain('Bezel Clasp: 1');
       // Socket 0 holds the amber gem (remove at the B fee); socket 1 takes onyx.
-      expect(btn('[data-band-remove="0"]')?.textContent).toContain('Remove (3 essence)');
+      expect(btn('[data-band-remove="0"]')?.textContent).toContain('Remove (2 essence)');
       const pick = root.querySelector<HTMLSelectElement>('[data-band-insert-gem="1"]');
       expect([...(pick?.options ?? [])].map((o) => o.value)).toEqual([onyxD]);
       expect(pick?.options[0]?.textContent).toContain('1 essence');

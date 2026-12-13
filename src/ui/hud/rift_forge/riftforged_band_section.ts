@@ -19,7 +19,10 @@
 // It is a direct response to that change event only, never per frame.
 
 import { ITEMS } from '../../../sim/data';
+import { compareBandFrames } from '../../../sim/rift/band_frame';
+import { RIFT_CORE_IDS } from '../../../sim/rift/band_quest_data';
 import {
+  BAND_REFRAME_FEE,
   RIFTFORGED_BAND_FRAME_ITEM_ID,
   type RiftGemColour,
   type RiftGemDef,
@@ -31,7 +34,12 @@ import { esc } from '../../esc';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { compareStatLabelKey } from '../../item_affix_tooltip';
 import { itemNameColor } from '../../item_name_color';
-import { lootQualityAriaName, lootQualityBadgeHtml } from '../../loot_quality_view';
+import {
+  lootQualityAriaName,
+  lootQualityBadgeHtml,
+  lootQualityName,
+} from '../../loot_quality_view';
+import { itemWithBandIcon } from '../../rift_band_art';
 import { RIFT_GEM_COLOUR_KEY, riftGemStatText } from '../../riftforged_band_tooltip';
 import type {
   RiftBandCard,
@@ -74,11 +82,16 @@ export class RiftforgedBandSection {
 
   html(v: RiftforgedForgeView): string {
     const title = esc(t('hudChrome.riftForge.band.heading'));
-    const top = v.band ? this.bandCardHtml(v.band) : v.forge ? this.forgeOfferHtml(v.forge) : '';
+    const top = v.band
+      ? this.bandCardHtml(v.band)
+      : v.forge
+        ? this.forgeOfferHtml(v.forge)
+        : `<div class="rf-hint">${esc(t('hudChrome.riftForge.band.reason.noBand'))}</div>`;
     return (
       `<section class="rf-band" aria-label="${title}">` +
-      `<div class="rf-band-heading">${title}</div>` +
+      (v.band ? '' : `<div class="rf-band-heading">${title}</div>`) +
       top +
+      (v.band && !v.band.worn ? this.reframeHtml(v.band, v) : '') +
       this.transmuteHtml(v.transmutes) +
       this.patternShopHtml(v.patterns) +
       '</section>'
@@ -93,40 +106,90 @@ export class RiftforgedBandSection {
     const core = `<div class="rf-hint">${esc(
       t(f.hasCore ? 'hudChrome.riftForge.band.coreReady' : 'hudChrome.riftForge.band.coreMissing'),
     )}</div>`;
-    const frameName = this.deps.itemName(RIFTFORGED_BAND_FRAME_ITEM_ID);
-    const picked = f.frames.some((fr) => fr.slotIndex === this.framePick) ? this.framePick : null;
-    const frames =
-      f.frames.length === 0
-        ? `<span class="rf-hint">${esc(t('hudChrome.riftForge.band.frameMissing'))}</span>`
-        : `<select class="rf-select" data-frame aria-label="${esc(t('hudChrome.riftForge.band.framePickAria'))}">${f.frames
-            .map(
-              (fr) =>
-                `<option value="${fr.slotIndex}"${fr.slotIndex === picked ? ' selected' : ''}>${esc(
-                  t(
-                    fr.masterwork
-                      ? 'hudChrome.riftForge.band.frameOptionMasterwork'
-                      : 'hudChrome.riftForge.band.frameOption',
-                    {
-                      name: lootQualityAriaName(frameName, fr.instance),
-                      slot: n(fr.slotIndex + 1),
-                    },
-                  ),
-                )}</option>`,
-            )
-            .join('')}</select>`;
+    const frames = this.framePicker(f.frames);
+    const intro = f.fee
+      ? t('hudChrome.riftForge.band.recover', {
+          rank: f.rank,
+          fee: n(f.fee),
+          core: this.deps.itemName(RIFT_CORE_IDS[f.rank]),
+        })
+      : t('hudChrome.riftForge.band.forgeIntro');
     return (
-      `<div class="rf-ring rf-band-forge"><div class="rf-hint">${esc(t('hudChrome.riftForge.band.forgeIntro'))}</div>${core}` +
+      `<div class="rf-ring rf-band-forge"><div class="rf-hint">${esc(intro)}</div>${core}` +
       `<div class="rf-line"><span class="rf-line-label">${frames}</span>` +
       `<button type="button" class="btn rf-btn" data-band-forge${this.off(f.canForge)}>${esc(t('hudChrome.riftForge.band.forgeBtn'))}</button></div></div>`
     );
   }
 
+  private framePicker(choices: RiftBandForgeOffer['frames']): string {
+    const frameName = this.deps.itemName(RIFTFORGED_BAND_FRAME_ITEM_ID);
+    const picked = choices.some((fr) => fr.slotIndex === this.framePick) ? this.framePick : null;
+    return choices.length === 0
+      ? `<span class="rf-hint">${esc(t('hudChrome.riftForge.band.frameMissing'))}</span>`
+      : `<select class="ui-input rf-select" data-frame aria-label="${esc(t('hudChrome.riftForge.band.framePickAria'))}">${choices
+          .map(
+            (fr) =>
+              `<option value="${fr.slotIndex}"${fr.slotIndex === picked ? ' selected' : ''}>${esc(
+                t(
+                  fr.masterwork
+                    ? 'hudChrome.riftForge.band.frameOptionMasterwork'
+                    : 'hudChrome.riftForge.band.frameOption',
+                  {
+                    name: lootQualityAriaName(frameName, fr.instance),
+                    slot: n(fr.slotIndex + 1),
+                  },
+                ),
+              )}</option>`,
+          )
+          .join('')}</select>`;
+  }
+
+  private reframeHtml(b: RiftBandCard, v: RiftforgedForgeView): string {
+    const current = v.frames.find((f) => f.slotIndex === this.framePick) ?? v.frames[0];
+    return `<div class="rf-ring"><div class="rf-band-subheading">${esc(t('hudChrome.riftForge.band.reframeHeading'))}</div>
+      <div class="rf-line">${this.framePicker(v.frames)}</div>
+      <div data-reframe-preview aria-live="polite">${current ? this.framePreview(b, current.instance) : ''}</div>
+      <div class="rf-line"><span class="rf-hint">${esc(t('hudChrome.riftForge.band.frameKeeps'))}</span>
+      <button type="button" class="btn rf-btn" data-reframe${this.off(!!current && v.essence >= BAND_REFRAME_FEE)}>${esc(t('hudChrome.riftForge.band.replace', { fee: n(BAND_REFRAME_FEE) }))}</button></div></div>`;
+  }
+
+  private framePreview(b: RiftBandCard, frame?: ItemInstancePayload) {
+    const { current, replacement, losesMark, losesQuality } = compareBandFrames(b.instance, frame);
+    const describe = (copy: ItemInstancePayload | undefined, props: typeof current) =>
+      t(
+        props.masterwork
+          ? 'hudChrome.riftForge.band.markedFrame'
+          : 'hudChrome.riftForge.band.plainFrame',
+        { quality: lootQualityName(copy), amount: n(props.stamina) },
+      );
+    const line = t('hudChrome.riftForge.band.frameCompare', {
+      old: describe(b.instance, current),
+      next: describe(frame, replacement),
+    });
+    return (
+      `<div class="rf-hint">${esc(line)}</div>` +
+      (losesMark ? `<div role="alert">${esc(t('hudChrome.riftForge.band.loseMark'))}</div>` : '') +
+      (losesQuality
+        ? `<div role="alert">${esc(t('hudChrome.riftForge.band.loseQuality'))}</div>`
+        : '')
+    );
+  }
+
   private bandCardHtml(b: RiftBandCard): string {
     const item = ITEMS[b.itemId];
-    const name = lootQualityAriaName(item ? itemDisplayName(item) : b.itemId, b.instance);
-    const color = item ? ` style="color:${itemNameColor(item)}"` : '';
+    const name = lootQualityAriaName(
+      b.rank === 'S'
+        ? t('hudChrome.itemTooltip.bandOfTranscendence')
+        : item
+          ? itemDisplayName(item)
+          : b.itemId,
+      b.instance,
+    );
+    const color = item
+      ? ` style="color:${itemNameColor(b.rank === 'S' ? { quality: 'legendary' } : item)}"`
+      : '';
     const head =
-      `<div class="rf-ring-head"><span class="rf-ring-name" data-band-tip${color}>${this.deps.iconHtml(item)}${lootQualityBadgeHtml(b.instance)}${esc(name)}</span>` +
+      `<div class="rf-ring-head"><span class="rf-ring-name" data-band-tip${color}>${this.deps.iconHtml(itemWithBandIcon(item, b.instance))}${lootQualityBadgeHtml(b.instance)}${esc(name)}</span>` +
       `<span class="rf-ring-tier">${esc(t('hudChrome.riftForge.band.rank', { rank: b.rank }))}</span></div>`;
     const stats = Object.entries(b.stats)
       .filter(([, value]) => value > 0)
@@ -153,6 +216,7 @@ export class RiftforgedBandSection {
             t('hudChrome.riftForge.band.rankUpLine', {
               rank: b.nextRank,
               setting: this.deps.itemName(b.nextSettingId),
+              core: this.deps.itemName(RIFT_CORE_IDS[b.nextRank]),
               cap: b.nextGemCap,
             }),
           )}</span><button type="button" class="btn rf-btn" data-band-rankup${this.off(b.canRankUp)}>${esc(t('hudChrome.riftForge.band.rankUpBtn'))}</button></div>`
@@ -216,7 +280,7 @@ export class RiftforgedBandSection {
       .join('');
     return (
       `<div class="rf-line rf-band-socket"><span class="rf-line-label">${label} ${empty}</span>` +
-      `<select class="rf-select" data-band-insert-gem="${s.index}" aria-label="${esc(t('hudChrome.riftForge.band.insertPickAria'))}">${options}</select>` +
+      `<select class="ui-input rf-select" data-band-insert-gem="${s.index}" aria-label="${esc(t('hudChrome.riftForge.band.insertPickAria'))}">${options}</select>` +
       `<button type="button" class="btn rf-btn" data-band-insert="${s.index}"${this.off(!!selected)}>${esc(t('hudChrome.riftForge.band.insertBtn'))}</button></div>`
     );
   }
@@ -269,8 +333,8 @@ export class RiftforgedBandSection {
     const ready = pick.option.affordable && !!target?.known;
     return (
       `<div class="rf-ring rf-band-transmute">${heading}<div class="rf-line rf-band-transmute-line">` +
-      `<select class="rf-select" data-band-tm-gem aria-label="${esc(t('hudChrome.riftForge.band.transmuteGemAria'))}">${gemOptions}</select>` +
-      `<select class="rf-select" data-band-tm-colour aria-label="${esc(t('hudChrome.riftForge.band.transmuteColourAria'))}">${this.colourOptionsHtml(pick.option, pick.colour)}</select>` +
+      `<select class="ui-input rf-select" data-band-tm-gem aria-label="${esc(t('hudChrome.riftForge.band.transmuteGemAria'))}">${gemOptions}</select>` +
+      `<select class="ui-input rf-select" data-band-tm-colour aria-label="${esc(t('hudChrome.riftForge.band.transmuteColourAria'))}">${this.colourOptionsHtml(pick.option, pick.colour)}</select>` +
       `<span class="rf-max" data-band-tm-fee>${esc(t('hudChrome.riftForge.band.transmuteFee', { fee: n(pick.option.fee) }))}</span>` +
       `<button type="button" class="btn rf-btn" data-band-transmute${this.off(ready)}>${esc(t('hudChrome.riftForge.band.transmuteBtn'))}</button>` +
       '</div></div>'
@@ -299,7 +363,23 @@ export class RiftforgedBandSection {
     if (tip && band && bandItem)
       this.deps.attachTooltip(tip, () => this.deps.itemTooltip(bandItem, band.instance));
     const framePick = el.querySelector<HTMLSelectElement>('[data-frame]');
+    const previewEl = el.querySelector<HTMLElement>('[data-reframe-preview]');
+    const selected = () => v.frames.find((f) => f.slotIndex === Number(framePick?.value));
+    const pin = () => {
+      const frame = selected();
+      if (!frame || !band || !previewEl) return;
+      previewEl.innerHTML = this.framePreview(band, frame.instance);
+      return {
+        frameSlot: frame.slotIndex,
+        preview: compareBandFrames(band.instance, frame.instance).preview,
+      };
+    };
+    let confirmation = pin();
+    el.querySelector<HTMLButtonElement>('[data-reframe]')?.addEventListener('click', () => {
+      if (confirmation) this.deps.sendBand({ op: 'reframe', ...confirmation });
+    });
     framePick?.addEventListener('change', () => {
+      confirmation = pin();
       const slot = Number(framePick.value);
       this.framePick = Number.isInteger(slot) ? slot : null;
     });

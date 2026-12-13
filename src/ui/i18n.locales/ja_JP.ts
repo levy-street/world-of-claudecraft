@@ -7806,7 +7806,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': 'リフトライトのマエリス',
   'entities.npcs.riftwright_maelis.title': 'リフト鍛冶の親方',
   'entities.npcs.riftwright_maelis.greeting':
-    '裂け目が残すのは廃墟だけではない、{className}。リフトを封じる競争に勝てば、リフトの核を持ち帰れるかもしれない。それを宝石細工師の作る指輪の枠と一緒に持ってくれば、リフト鍛造の指輪を鍛えてやろう。リフトの石座でランクを上げ、覆輪の留め金で宝石をはめ、解放の印章で宝石を外す。作業の間、指輪はカバンに入れておくこと。',
+    '裂け目が残すのは廃墟だけではない、{className}。レベル20になったら私の試練に挑めるぞ。各ランクの競争に勝ったら、核を受け取りに戻ってこい。まずは宝石細工師に指輪の枠を作ってもらうんだ。ランクを上げるたびに核と、銘文師が作るリフトの石座が要る。核をなくしたら炉を開けば取り戻せるぞ。作業の間、指輪はカバンに入れておくこと。',
   'entities.mobs.riftspawn.name': '裂け目の落とし子',
   'entities.mobs.breach_wretch.name': '破れの成れの果て',
   'entities.mobs.void_stalker.name': '虚無の忍び寄り',
@@ -14124,7 +14124,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemTooltip.riftforgedCoreUse':
     'リフトの炉で指輪の枠と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る',
   'hudChrome.itemTooltip.riftforgedCoreSource':
-    'リフト鍛造の指輪とリフトの核をどちらも持っていない状態でリフトの初回踏破を勝ち取ると手に入る',
+    'マエリスのランク{rank}のリフト競争クエストを完了すると、この核が手に入る。',
   'hudChrome.itemTooltip.riftforgedFrameUse':
     'リフトの炉でリフトの核と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る',
   'hudChrome.itemTooltip.riftforgedFrameCarry':
@@ -14160,7 +14160,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.forgeIntro': 'リフトの核と指輪の枠からリフト鍛造の指輪を鍛造します。',
   'hudChrome.riftForge.band.coreReady': 'リフトの核：準備完了',
   'hudChrome.riftForge.band.coreMissing':
-    'リフトの核：未所持。ランク付きリフトの初回踏破で1つ手に入ります。',
+    'リフトの核：未所持。クエストについてマエリスに尋ねましょう。',
   'hudChrome.riftForge.band.frameMissing': '指輪の枠：未所持。宝石細工師が製作します。',
   'hudChrome.riftForge.band.frameOption': '{name}、カバンのスロット {slot}',
   'hudChrome.riftForge.band.frameOptionMasterwork': '{name}、カバンのスロット {slot}、傑作',
@@ -14179,7 +14179,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.noFittingGems': 'カバンに合う宝石がありません',
   'hudChrome.riftForge.band.removeBtn': '取り外す（エッセンス {fee}）',
   'hudChrome.riftForge.band.rankUpLine':
-    'ランク{rank}へ昇格：{setting}を消費し、ランク{cap}までの宝石をはめ込めます',
+    'ランク{rank}への昇格には{core}と{setting}が必要です。ランク{cap}までの宝石をはめ込めます。',
   'hudChrome.riftForge.band.rankUpBtn': 'ランクアップ',
   'hudChrome.riftForge.band.rankMax': '最高ランクに到達',
   'hudChrome.riftForge.band.transmuteHeading': '宝石を変成',
@@ -18210,7 +18210,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     '名誉はほかのプレイヤーと戦って得るもので、名誉の需品係、イーストブルックのFURYとハイウォッチの戦元帥ドレイヴン・コールが、名誉でしか買えないウォーフェアの品ぞろえを預かっています。防具系統がまるごと、装身具、そしてコイン商人が扱わない武器です。名誉そのものの稼ぎ方についてはアリーナのページで説明しています。',
   'guide.gear.sourcesRifts':
-    'レベル上限に達すると、リフトがもう一つの入手先になります。リフトは競争で、最初に攻略しきったグループがその報酬を得ます。この初回攻略は、ランが残すもの一切に加えて装備を払います。その中には、あなたのクラスのロールに合わせて仕立てられたリフトバウンドリング、ワールドのほかのどこにもない指輪が含まれます。2番手のグループも自分たちのランは最後まで走り抜け、攻略の記録も残ります。失うのは初回攻略の報酬だけです。競争そのものについてはリフトのページで説明しています。',
+    'レベル上限に達すると、リフトでも装備を入手できます。リフトは競争で、最初に踏破したグループが報酬を得ます。競争の前にリフトライトのマエリスから試練を受けておきましょう。指定のランクで勝利し、彼女のもとに戻ると、リフト鍛造の指輪の製作や強化に使う核が手に入ります。2番手のグループも攻略は最後まで続けられ、踏破の記録も残ります。失うのは初回踏破の報酬だけです。競争についてはリフトのページをご覧ください。',
   'guide.glossary.chronicleDef':
     'そのゾーンならではの功績を、土地の年代記官が章ごとにまとめたものです。章はどの順番で進めても構いません。',
   'guide.glossary.chronicleTerm': '年代記',
@@ -18531,13 +18531,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     'リフトにはC、B、A、Sのいずれかのランクがつき、そのランクは告知にも乗るので、町を出る前に自分が何へ向かうのかがわかります。Cが最もおだやかで、BとAはそこから登り、Sはリフトが取りうる最も厳しいものです。調整のつまみはランクだけです。フロアの厳しさを決めるのはランクであり、それ以外の何ものでもありません。ですからCランクのリフトは小さいリフトではなく、同じかたちの挑戦を軽い手つきでなぞったものなのです。',
   'guide.riftsPage.ranksHeading': '四つのランク',
   'guide.riftsPage.rewardsBody':
-    '報酬を支払うのは、リフトを生き延びることではなく封印することです。最初に沈めたなら、そのランクが並び立つインスタンス内容と同じだけの支払いがあるので、厳しいランクほど厳しい挑戦に見合います。封印すると、その場にいた全員の手にリフトバウンドリングが渡ります。あなたのクラスの役割に合わせて仕立てられた、あなただけのものです。さらにリフトエッセンスとリフト宝石も鞄に残ります。帰り道のかたわらでは、底にいたものが封印された宝庫を残していきます。デルヴの宝箱でおなじみの錠前の道を使ってグループでこじ開ければ、追加の戦利品が手に入ります。急がず丁寧に開けたほうが実入りは良くなります。以上のどれも、二番手のグループには届きません。競争に敗れた場合、手元に残るのは下りながら雑魚から落ちたものだけです。例外は功績の書で、こちらはどちらであれあなたの踏破を数えてくれます。初めてリフトを封じたことへの功績と、Sランクを沈めたことへの功績が用意されています。',
+    'リフトの封印に一番乗りしたグループは、そのランクに見合った報酬を得ます。勝者全員がリフトエッセンスを受け取り、リフト宝石も手に入ることがあります。ボスの死体からは、まれに変成の意匠図や秘蔵の装備が見つかります。帰り道には封印された宝庫も残ります。デルヴの宝箱と同じ錠前の道で、落ち着いて解錠すれば追加の戦利品が手に入ります。競争に敗れたグループが持ち帰れるのは、道中の敵が落としたものだけです。ただし功績の書には勝敗にかかわらず踏破が記録されます。初めてのリフト封印とSランクの踏破には、それぞれ功績があります。',
   'guide.riftsPage.rewardsHeading': '持ち帰れるもの',
   'guide.riftsPage.trackerBody':
     '中にいるあいだ、画面の小さな帯が現在地を教えてくれます。全体で何フロアのうちの何階にいるのか、そして進行するカウントダウンです。このカウントダウンは注意して読んでください。これはあなたの挑戦の残り時間ではありません。世界に開いた入口が、新しいパーティを受け付けなくなるまでの時間です。いったん中に入ってしまえば、あなたのグループはどれだけ時間がかかっても自分たちのペースでリフトを進められます。',
   'guide.riftsPage.forgeHeading': 'リフトの炉',
   'guide.riftsPage.forgeBody':
-    'ランク付きリフトの初回踏破で鋳造されるリングは、受け取った時点では完成していません。ファーショアのウォッチメドウ、カモメ港から岸を上った破れの学者の隣で炉を守るリフトライトのマエリスが、アイテムレベルを一段ずつ引き上げ、リフトが落とす色とりどりの宝石をソケットにはめ込んでくれます。宝石の色はそれぞれひとつの戦闘レーティングです。ソケットが埋まったリングは新しい宝石を最も古いものと入れ替えるので、あとから調整し直せます。その代価はすべてリフトのエッセンスとリフトの宝石。リフトのボスから落ち、自由に取引できる炉の通貨なので、足りないぶんは仲間から分けてもらえます。持ち込む前にリングは外しておきましょう。彼女が扱うのはカバンの中のものだけで、しかも彼女の炉のそばに立っていなければ何もしてくれません。',
+    'レベル20になったら、ファーショアのカモメ港から海岸沿いに進み、ウォッチメドウにいるリフトライトのマエリスに話しかけましょう。クエストを受けてCランクのリフト競争に勝ち、戻るとリフトの核がもらえます。宝石細工師の作る指輪の枠を持っていけば、リフト鍛造の指輪を作れます。ランクを上げるたびに、次の競争クエストの核と銘文師の作る同ランクのリフトの石座が必要です。伝説の超越の指輪を装備すると、リフト歩行で炉に戻れます。マエリスは枠を交換したり、失った指輪を元のランクで復元したりすることもできます。ソケットは主能力値用と戦闘レーティング用が2つずつあります。競争に勝つとさまざまなランクのリフト宝石が手に入り、自由に取引できます。宝石をはめるには覆輪の留め金、外すには解放の印章を消費します。リフトエッセンスの費用は宝石のランクで決まります。変成の意匠図を習得すると、マエリスがその色に宝石を変えてくれます。指輪は本人専用で、1キャラクターにつき1つです。従来のリフトバウンドリングも引き続き使え、元の3種類の宝石をはめられます。作業を頼むときは指輪を外してカバンに入れ、炉のそばに立ちましょう。',
   'guide.riftsPage.trackerHeading': '画面のトラッカー',
   'guide.riftsPage.whatBody':
     'ダンジョンは場所です。昔からそこに在り続け、隅々まで覚えるほど通うことになります。デルヴは掲示板から始める短い私的な下降で、一人か二人向けに仕立てられています。リフトはそのどちらでもありません。前触れもなく世界のただ中で自ら開き、中身は開いたその瞬間に生成されます。誰もあなたに道順を教えられません。この一本を下ったことのある者がいないからです。他の二つと同じくインスタンス化されているので、中で見つけたものはあなたとグループだけのものですが、見つけられるのを待つのではなく、あなたを探しに来る唯一のインスタンス内容でもあります。',
@@ -25897,4 +25897,77 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.items.rift_gem_crimson_sss.name': '超越せし深紅のリフト宝石',
   'entities.items.rift_gem_azure_sss.name': '超越せし紺碧のリフト宝石',
   'entities.items.rift_gem_verdant_sss.name': '超越せし翠緑のリフト宝石',
+  'riftwalk.name': 'リフト歩行',
+  'riftwalk.description':
+    'リフト歩行を唱えると、ファーショアのウォッチメドウにあるリフトの炉に戻る。詠唱中は指輪を装備したまま戦闘を避けること。詠唱時間10秒。再使用まで15分。',
+  'hudChrome.riftForge.band.recover':
+    '{core}、指輪の枠、リフトエッセンス{fee}個でランク{rank}の指輪を復元します。',
+  'hudChrome.riftForge.band.reframeHeading': '指輪の枠を交換',
+  'hudChrome.riftForge.band.markedFrame': '{quality}の傑作（スタミナ+{amount}）',
+  'hudChrome.riftForge.band.plainFrame': '{quality}（スタミナ+{amount}）',
+  'hudChrome.riftForge.band.frameCompare': '現在の枠：{old}。交換後の枠：{next}。',
+  'hudChrome.riftForge.band.frameKeeps': '指輪のランク、宝石、付与効果はそのまま残ります。',
+  'hudChrome.riftForge.band.loseMark': '傑作ボーナスが失われます。',
+  'hudChrome.riftForge.band.loseQuality': '交換すると枠の品質が下がります。',
+  'hudChrome.riftForge.band.replace': '枠を交換（エッセンス {fee}）',
+  'hudChrome.riftForge.band.done.reframe': '指輪の枠を交換しました。',
+  'hudChrome.itemTooltip.bandOfTranscendence': '超越の指輪',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'リフトの炉で{setting}と組み合わせると、指輪がランク{rank}に上がる。',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    '失ったランク{rank}の指輪を復元するには、この核と指輪の枠、リフトエッセンス{fee}個を炉に持っていこう。',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'リフトエッセンス{fee}個で指輪の枠を交換する。品質と傑作の印はどちらも新しい枠のものになる。',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': 'リフトライトのクエストで手に入る{core}も消費する。',
+  'entities.items.condensed_rift_core.name': '凝縮したリフトの核',
+  'entities.items.resonating_rift_core.name': '共鳴するリフトの核',
+  'entities.items.prismatic_rift_core.name': '虹色のリフトの核',
+  'entities.quests.q_band_fracture.title': '現実の亀裂',
+  'entities.quests.q_band_fracture.text':
+    '金床の上に手をかざしてみろ、{playerName}。引っ張られるだろう？裂け目は閉じるとき、自分の一部を残すんだ。Cランクのリフトを封じる競争に勝てば、その最後の火花をここウォッチメドウで捕まえてやろう。',
+  'entities.quests.q_band_fracture.completion':
+    'ほら、まだ温かいぞ。宝石細工師に指輪の枠を作ってもらえ。その枠とこのリフトの核を私の炉へ持ってくれば、火花に宿る場所を与えてやろう。',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Cランクのリフト競争で勝利する',
+  'entities.quests.q_band_tempered.title': 'リフトに鍛えられて',
+  'entities.quests.q_band_tempered.text':
+    '金属に走る細いひびが見えるか？もっと強い核があれば、ひびを塞げるぞ。Bランクのリフト競争に勝ち、金床がまだ唸っているうちに戻ってこい。',
+  'entities.quests.q_band_tempered.completion':
+    '見事な封印だ、{playerName}。銘文師にBランクのリフトの石座を作ってもらい、この凝縮したリフトの核を指輪にはめるんだ。宝石は外さなくていい。',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Bランクのリフト競争で勝利する',
+  'entities.quests.q_band_beyond.title': '帳の向こうへ',
+  'entities.quests.q_band_beyond.text':
+    '昔はどの裂け目からもカモメ港の鐘が聞こえた。今は見たこともない土地の鐘が聞こえる。誰よりも早くAランクのリフトを封じて、その音をウォッチメドウに持ち帰ってくれ。',
+  'entities.quests.q_band_beyond.completion':
+    'お前にも聞こえたか？この共鳴するリフトの核に、あの鐘の音が響いている。銘文師が作ったAランクのリフトの石座と指輪を炉へ持ってこい。',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Aランクのリフト競争で勝利する',
+  'entities.quests.q_band_heart.title': 'リフトの心臓',
+  'entities.quests.q_band_heart.text':
+    '最後にもう一つ、教えてやれる技がある。お前が封じた裂け目はどれも、帰り道を覚えているんだ。Sランクのリフト競争に勝てば、その道をたどる術を教えよう。',
+  'entities.quests.q_band_heart.completion':
+    'この虹色のリフトの核をのぞいてみろ。私たちの草原が見えるだろう。銘文師が作ったSランクのリフトの石座と一緒に指輪に鍛え込むんだ。どこへ行っても、リフト歩行でここへ戻ってこられるぞ。',
+  'entities.quests.q_band_heart.objectives.0.label': 'Sランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_c.title': '失われたもの',
+  'entities.quests.q_band_recover_c.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Cランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス5個を私の炉へ持ってこい。作り直した指輪はCランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_c.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス5個が必要だ。',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Cランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_b.title': '失われたもの',
+  'entities.quests.q_band_recover_b.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Bランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス10個を私の炉へ持ってこい。作り直した指輪はBランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_b.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス10個が必要だ。',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Bランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_a.title': '失われたもの',
+  'entities.quests.q_band_recover_a.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Aランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス15個を私の炉へ持ってこい。作り直した指輪はAランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_a.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス15個が必要だ。',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Aランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_s.title': '失われたもの',
+  'entities.quests.q_band_recover_s.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Sランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス20個を私の炉へ持ってこい。作り直した指輪はSランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_s.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス20個が必要だ。',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Sランクのリフト競争で勝利する',
 };

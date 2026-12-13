@@ -66,7 +66,7 @@ import type { ItemCopyAnchor } from './item_copy_anchor';
 import * as membershipMod from './membership';
 import { refreshKnownAbilities } from './progression/known_abilities';
 import { setPlayerLevel as setPlayerLevelImpl } from './progression/level';
-import { savedQuestProgress } from './quests/quest_progress_save';
+import { restoreQuestProgress, savedQuestProgress } from './quests/quest_progress_save';
 import type { HostArmourAuthority } from './referral_armour';
 import type { ReferralCardsAction, ReferralCardsSnapshot } from './referral_contract';
 import { type ReferralRewardState, referralRewardState } from './referral_reward_state';
@@ -245,7 +245,6 @@ import {
   isArenaPos,
   isDelvePos,
   MOBS,
-  QUESTS,
   RIFT_SLOT_COUNT,
   SPIRIT_HEALER_NPC_ID,
   zoneAt,
@@ -670,7 +669,6 @@ import {
 } from './pvp/warfare_quartermaster';
 import * as worldPvpMod from './pvp/world_pvp';
 import { savedWorldPvpFields } from './pvp/world_pvp';
-import { sanitizeCreditedObjects } from './quests/interact_object_credit';
 import { turnInOrAcceptAtNpc } from './quests/npc_quest_talk';
 import { spawnRealmBuilderMonument } from './realm_builder_monument_spawn';
 import {
@@ -694,6 +692,7 @@ import {
   restoreRidingTraining,
   ridingTrainingTier as ridingTierOf,
 } from './riding_training';
+import type { BandProgress } from './rift/band_quest_data';
 import { Rng } from './rng';
 import { resolveSavedPosExit } from './saved_pos_exit';
 import * as seasonalMod from './seasonal';
@@ -787,7 +786,6 @@ import {
   onNodeGatheredForQuests,
   onRecipeCraftedForQuests,
 } from './quests/quest_credit';
-import { migrateRestoredQuestProgress } from './quests/quest_progress_migration';
 import { createRiftInstance } from './rift/instance_state';
 import { type NaturalRiftPortal, updateRiftPortals as updateRiftPortalsImpl } from './rift/portals';
 import {
@@ -1335,7 +1333,8 @@ export type JoinableChannel = (typeof JOINABLE_CHANNELS)[number];
 // Per-player progression and bags. The entity holds combat state; this holds
 // everything that belongs to the character sheet.
 export interface PlayerMeta
-  extends ReferralRewardState,
+  extends BandProgress,
+    ReferralRewardState,
     worldQuestState.WorldQuestPlayerState,
     RidingPlayerState,
     seasonalMod.SeasonalPlayerState,
@@ -3132,47 +3131,7 @@ export class Sim {
       // Expired bind-on-pickup party-trade markers retire here and at serialize.
       retirePartyTradeOnLoad(meta, this.lockoutNowMs());
       warnDroppedInstanceKeys(meta.name, droppedInstanceJunk);
-      let questRevReset = false;
-      for (const q of s.questLog) {
-        // Prune unknown quest ids at load (normalize on load, never crash): a save
-        // mid a since-deleted quest (e.g. the retirement of
-        // q_archetype_acceptance / q_prof_make_amends) must not leave a live
-        // questLog entry whose id is absent from QUESTS, or the next quest-touching
-        // tick op dereferences QUESTS[qp.questId].objectives and TypeErrors inside
-        // the server tick (quest_credit.ts + interactNpcForQuests). questsDone is
-        // membership-only (never dereferenced), so it is preserved as history below.
-        // Untrusted JSONB: normalize on load. Absent on any save written before
-        // the per-object interact ledger existed, which grants that player their
-        // remaining interacts rather than dead-ending a part-way-done quest.
-        const creditedObjects = sanitizeCreditedObjects(q.creditedObjects);
-        if (q.state !== 'done' && QUESTS[q.questId]) {
-          // migrateRestoredQuestProgress resets an in-flight run whose QuestDef.rev
-          // moved under it (the objective rework migration); a reset drops the
-          // per-run scratch (burnedObjects, creditedObjects) with the counts. The
-          // burnedObjects filter drops pre-stable-key rows (a legacy {id, at}
-          // save) so they can never alias a live hut key.
-          const restored = {
-            questId: q.questId,
-            counts: [...q.counts],
-            state: q.state,
-            ...(q.selection === undefined ? {} : { selection: q.selection }),
-            ...(q.resolvedCounts === undefined ? {} : { resolvedCounts: [...q.resolvedCounts] }),
-            ...(q.burnedObjects === undefined
-              ? {}
-              : {
-                  burnedObjects: q.burnedObjects
-                    .filter((b) => typeof b.key === 'string')
-                    .map((b) => ({ key: b.key, at: b.at })),
-                }),
-            ...(creditedObjects === undefined ? {} : { creditedObjects }),
-            ...(q.rev === undefined ? {} : { rev: q.rev }),
-          };
-          const migrated = migrateRestoredQuestProgress(QUESTS[q.questId], restored);
-          if (migrated !== restored) questRevReset = true;
-          meta.questLog.set(q.questId, migrated);
-        }
-      }
-      for (const q of s.questsDone) meta.questsDone.add(q);
+      const questRevReset = restoreQuestProgress(meta, s);
       worldQuestState.restoreWorldQuestState(
         meta,
         s.worldQuests,

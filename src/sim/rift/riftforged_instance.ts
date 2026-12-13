@@ -38,7 +38,7 @@ export function rebuildRiftforgedBandStats(instance: ItemInstancePayload): void 
       stats[stat] = (stats[stat] ?? 0) + value;
     }
   }
-  instance.rolled = { quality: 'epic', stats };
+  instance.rolled = { quality: band.rank === 'S' ? 'legendary' : 'epic', stats };
 }
 
 /** Mint a fresh rank C band for `ownerId`, carrying the Frame's masterwork

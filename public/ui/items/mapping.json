@@ -8605,7 +8605,7 @@
     },
     {
       "batchId": "riftforged-band-derived-icons-2026-12-11",
-      "source": "Derived deterministically by scripts/riftforged_item_art.mjs from committed project item paintings (no text-to-image generation, no outside reference art): each new rift gem recolours one of the three legacy rift gem paintings (rift_gem_crimson, rift_gem_azure, rift_gem_verdant) to its colour and adds a per-rank finish (D cracked and dull, C cloudy, B rough, A plain, S, SS and SSS brighter with a growing halo and one to three rank pips); the Riftforged Band recolours riftbound_band_of_might to rift violet with four coloured sockets; the Band Frame recolours etched_iron_loop; the Rift Core recolours guardian_core with violet light at its heart; the three Rift Settings recolour prismglass_setting (cool steel, violet silver, gold); the Bezel Clasp recolours prismglass_loop in brass; the Releasing Sigil recolours gravecaller_sigil to rift violet; and each transmute pattern dyes the pattern_prismglass_loop parchment ribbon and sets its colour gem in the ring emblem.",
+      "source": "Derived deterministically by scripts/riftforged_item_art.mjs from committed project item paintings (no text-to-image generation, no outside reference art): each new rift gem recolours one of the three legacy rift gem paintings (rift_gem_crimson, rift_gem_azure, rift_gem_verdant) to its colour and adds a per-rank finish (D cracked and dull, C cloudy, B rough, A plain, S, SS and SSS brighter with a growing halo and one to three rank pips); the Riftforged Band recolours riftbound_band_of_might to rift violet with four coloured sockets; the Band Frame recolours etched_iron_loop; the four Rift Cores adapt guardian_core (violet Rift Core and spectral Prismatic Rift Core), wyrmfall_core (Condensed) and lastflame_core (Resonating); the three Rift Settings recolour prismglass_setting (cool steel, violet silver, gold); the Bezel Clasp recolours prismglass_loop in brass; the Releasing Sigil recolours gravecaller_sigil to rift violet; and each transmute pattern dyes the pattern_prismglass_loop parchment ribbon and sets its colour gem in the ring emblem.",
       "owner": "World of ClaudeCraft",
       "license": "World of ClaudeCraft project-generated art, project asset, rights reserved",
       "styleReference": "woc-item-icon-v1: centred subject on an opaque dark painted ground, top-left key light, inherited from the derived source paintings",
@@ -8617,6 +8617,9 @@
       "itemIds": [
         "riftforged_band",
         "rift_core",
+        "condensed_rift_core",
+        "resonating_rift_core",
+        "prismatic_rift_core",
         "riftforged_band_frame",
         "rift_setting_b",
         "rift_setting_a",

@@ -25,6 +25,7 @@ import { professionImageUrl } from './hud/professions/profession_art';
 import { ITEM_ART_PLACEHOLDERS } from './item_art_placeholders';
 import { MOB_AURA_IMAGE_IDS } from './mob_aura_icon_art';
 import { PET_ACTION_IMAGE_IDS } from './pet_action_icons';
+import { riftBandImageUrl } from './rift_band_art';
 import { TRINKET_AURA_IMAGE_URLS } from './trinket_aura_art';
 import { ITEM_WEAPON_VARIANTS } from './weapon_variants';
 
@@ -5905,6 +5906,11 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
+  'dgn_riftforged',
+  'dgn_bound_to_the_beyond',
+  'dgn_flawless_resonance',
+  'dgn_transcendence',
+  'dgn_master_of_the_rift',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {
@@ -6032,7 +6038,7 @@ function staticIconUrl(kind: IconKind, id: string): string | null {
     if (currency) return currency;
     const weapon = weaponIconUrl(id);
     if (weapon) return weapon;
-    const img = itemImageUrl(id);
+    const img = itemImageUrl(id) ?? riftBandImageUrl(id);
     if (img) return img;
   }
   // Abilities use their skill art. Auras first check exact neutral-aura paintings,

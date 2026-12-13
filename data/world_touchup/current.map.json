@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-427da-5cc83aec-1ff5b61c-157d-421e9565-e4972e75",
+    "id": "live-4285e-22bf45b1-916c7f41-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "427da-5cc83aec-1ff5b61c",
+    "overworldBase": "4285e-22bf45b1-916c7f41",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -5125,8 +5125,17 @@
         },
         "facing": 3.141592653589793,
         "color": 8011658,
-        "questIds": [],
-        "greeting": "The breaks leave more than ruin behind, $C. Win the race to seal a rift and you may carry out a Rift Core. Bring it to me with a Band Frame from a jewelcrafter and I will forge you a Riftforged Band. Rift Settings raise its rank, a Bezel Clasp sets a gem and a Releasing Sigil frees one. Keep the band in your bags while I work."
+        "questIds": [
+          "q_band_fracture",
+          "q_band_recover_c",
+          "q_band_tempered",
+          "q_band_recover_b",
+          "q_band_beyond",
+          "q_band_recover_a",
+          "q_band_heart",
+          "q_band_recover_s"
+        ],
+        "greeting": "The breaks leave more than ruin behind, $C. At level 20 you can take my trials. Win the race at each rank and return for its Core. Start with a Band Frame from a jewelcrafter. Each upgrade takes a Core and a Rift Setting from a scribe. Open the Forge to reclaim a missing Core. Keep the band in your bags while I work."
       },
       "wayfarer_bryn": {
         "id": "wayfarer_bryn",

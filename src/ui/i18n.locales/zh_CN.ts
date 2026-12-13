@@ -9126,8 +9126,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '它就在晾网的地方裂开了。就在那儿，我这辈子每天清晨都站着的地方。我再也不下到海岸去了。如今我哪儿都不太去了。',
   'entities.npcs.riftwright_maelis.name': '裂隙锻匠梅莉丝',
   'entities.npcs.riftwright_maelis.title': '裂隙熔炉大师',
-  'entities.npcs.riftwright_maelis.greeting':
-    '裂隙留下的不只是废墟，{className}。赢得封印裂隙的竞速，你或许能带回一枚裂隙核心。把它和珠宝匠制作的戒环框架一起交给我，我会为你锻造一枚裂隙锻造之戒。裂隙镶座能提升它的等级，宝石托扣用来镶嵌宝石，释放符印则能把宝石取下。我锻造时，把戒指放在背包里。',
   'entities.mobs.riftspawn.name': '裂生怪',
   'entities.mobs.breach_wretch.name': '裂口恶徒',
   'entities.mobs.void_stalker.name': '虚空潜行者',
@@ -15068,8 +15066,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemTooltip.riftforgedOnePerCharacter': '每个角色限一枚',
   'hudChrome.itemTooltip.riftforgedCoreUse':
     '在裂隙熔炉中与戒环框架一起锻造，制成一枚{rank}级裂隙锻造之戒',
-  'hudChrome.itemTooltip.riftforgedCoreSource':
-    '在你未持有裂隙锻造之戒和裂隙核心时，赢得一次裂隙首次通关即可获得',
   'hudChrome.itemTooltip.riftforgedFrameUse':
     '在裂隙熔炉中与裂隙核心一起锻造，制成一枚{rank}级裂隙锻造之戒',
   'hudChrome.itemTooltip.riftforgedFrameCarry':
@@ -15101,7 +15097,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.heading': '裂隙锻造之戒',
   'hudChrome.riftForge.band.forgeIntro': '用一枚裂隙核心和一个戒环框架锻造裂隙锻造之戒。',
   'hudChrome.riftForge.band.coreReady': '裂隙核心：已就绪',
-  'hudChrome.riftForge.band.coreMissing': '裂隙核心：缺少。首次通关排位裂隙可获得一枚。',
   'hudChrome.riftForge.band.frameMissing': '戒环框架：缺少。由珠宝匠制作。',
   'hudChrome.riftForge.band.frameOption': '{name}，背包栏位 {slot}',
   'hudChrome.riftForge.band.frameOptionMasterwork': '{name}，背包栏位 {slot}，杰作',
@@ -15119,7 +15114,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.insertBtn': '镶嵌',
   'hudChrome.riftForge.band.noFittingGems': '背包里没有合适的宝石',
   'hudChrome.riftForge.band.removeBtn': '取下（{fee} 精华）',
-  'hudChrome.riftForge.band.rankUpLine': '升至 {rank} 级：消耗{setting}，可容纳最高 {cap} 级的宝石',
   'hudChrome.riftForge.band.rankUpBtn': '升级',
   'hudChrome.riftForge.band.rankMax': '已达最高等级',
   'hudChrome.riftForge.band.transmuteHeading': '转化宝石',
@@ -18977,8 +18971,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '少数特殊奖励是灵魂绑定的，从你挣到它的那一刻起便与你的角色绑在一起。灵魂绑定的物品无法交易、邮寄、卖给商人，也无法上架到市场；它只属于你一个人。这守住了英雄徽记之类的珍贵凭证，也覆盖每一件用荣誉买来的战争装备，因此一套玩家对战的行头，只会由挣得它的那个角色穿在身上。你从世界中赢来的大多数装备，依然可以自由交易、出售或分享。',
   'guide.gear.sourcesHonor':
     '荣誉是与其他玩家作战换来的报酬，而荣誉军需官（东溪镇的 FURY 与高守哨站的 Warmarshal Draven Kole）守着只有荣誉买得到的战争商店：整套的护甲系列、饰品，以及任何钱币商人都不进货的武器。竞技场页面讲的是荣誉本身如何挣得。',
-  'guide.gear.sourcesRifts':
-    '到了等级上限，裂隙又添上一处来源，而裂隙是一场竞速：最先通关的那支队伍赢得它的奖励。这份首杀会在这一趟留下的所有东西之外额外给出装备，其中包括一枚按你职业定位打造的 Riftbound 指环，这是一枚在世界的其他任何地方都找不到的戒指。第二个完成的队伍照样跑完了自己的这一趟，通关的记录也归他们；他们失去的只有首杀奖励。裂隙页面讲的是这场竞速本身。',
   'guide.glossary.chronicleDef':
     '一个区域自有的一套功绩，由当地的编年史者收拢成一个个章节。这些章节你可以按任意顺序去完成。',
   'guide.glossary.chronicleTerm': '编年史',
@@ -19293,14 +19285,10 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.riftsPage.ranksBody':
     '每一道裂隙都有 C、B、A 或 S 的等级，等级会写在通报里，所以你还没出城就知道自己要去面对什么。C 最温和，B 和 A 逐级攀升，而 S 是一道裂隙所能达到的最难。等级是唯一的旋钮。它决定各层有多凶狠，除此之外再没有别的东西由它决定，所以 C 级裂隙并不是一道更小的裂隙，而是同样形状的一趟路，只是手下留了情。',
   'guide.riftsPage.ranksHeading': '四个等级',
-  'guide.riftsPage.rewardsBody':
-    '真正给报酬的，是封印一道裂隙，而不只是活着从里面出来。抢先把裂隙打下来，它的报酬就对得起与它等级相当的副本内容，所以更高的等级值得你跑更难的一趟。封印还会把一枚裂隙之戒交到在场每个人手里，按你职业的定位裁剪打造，并且专属于你，同时在你的背包里留下裂隙精华和裂隙宝石。除了归途之外，最底下那个东西还会留下一口封着的储藏，你的队伍可以撬开它取走额外的战利品，用的正是你在探秘宝箱那里熟悉的锁簧之径撬锁，所以干净沉稳地撬，比慌乱赶工赚得更多。这些第二名的队伍一样都拿不到：输掉的竞速只留给你一路向下时从小怪身上掉出来的东西。功绩之书是唯一的例外，无论输赢它都会记下你的通关，其中一个功绩为封闭你的第一道裂隙，另一个为放倒一道 S 级裂隙。',
   'guide.riftsPage.rewardsHeading': '你能带走什么',
   'guide.riftsPage.trackerBody':
     '在里面时，屏幕上的一小条会帮你保持方向：你在第几层、总共几层，以及一个实时倒计时。这个倒计时要看仔细，因为它数的不是你这一趟剩下的时间，而是外面世界里的入口对新队伍关闭的时间。只要你已经进来了，你的小队就能按自己的节奏把这道裂隙打完，花多久都行。',
   'guide.riftsPage.forgeHeading': '裂隙熔炉',
-  'guide.riftsPage.forgeBody':
-    '首次通关排位裂隙铸造的戒指，在你拿到手时还没有完工。裂隙锻匠梅莉丝在远滩的守望草甸、沿岸上行离开鸥港后的破裂学者身旁守着一座熔炉，她会一步步提升戒指的物品等级，并把裂隙掉落的彩色宝石镶进插槽，每种颜色对应一项战斗评级。插槽已满的戒指会用新宝石替换最早镶嵌的那颗，所以日后还能重新调整。这一切都以裂隙精华和裂隙宝石支付，它们是裂隙首领掉落、可自由交易的熔炉货币，所以缺的精华可以请朋友递给你。带去之前先把戒指卸下：她只处理背包里的东西，而且除非你站在她的熔炉旁，否则她什么都不会做。',
   'guide.riftsPage.trackerHeading': '屏幕上的追踪条',
   'guide.riftsPage.whatBody':
     '地下城是地方。它们一直待在原处，你会一遍遍地学它们，直到每一个角落都了然于心。探秘是你从告示板开始的一段短促而私人的下行，为一两个人裁剪。裂隙两者都不是：它自行开启，就在世界之中，毫无预兆，而里面的一切都是在它开启的那一刻生成的。没人能给你一条路线，因为没人下过这一道。它和另外两者一样是独立副本，所以你在里面找到的东西只属于你和你的队伍；但它是游戏里唯一一种主动来找你、而不是等着被找到的副本内容。',
@@ -24494,6 +24482,93 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '夜幕降临南瓜田！谁敢踏进我的田地？',
   'seasonal.thatchgrin.sleepYell': '太阳出来了。回到木桩上，继续看守。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
+  // Riftwright Maelis and the Band of Transcendence.
+  'riftwalk.name': '裂隙穿行',
+  'riftwalk.description':
+    '施放裂隙穿行，返回远滩守望草甸的裂隙熔炉。施法时须佩戴戒指并保持脱离战斗。施法时间 10 秒，冷却时间 15 分钟。',
+  'entities.npcs.riftwright_maelis.greeting':
+    '裂隙留下的不只是废墟，{className}。等你到 20 级，就能接受我的试炼。每赢得一个等级的裂隙竞速，就回来领取对应的核心。先请珠宝匠做个戒环框架。往后每次升级都需要一枚核心和铭文师制作的裂隙镶座。要是弄丢了核心，打开熔炉就能补领。我动手时，记得把戒指放在背包里。',
+  'entities.items.condensed_rift_core.name': '凝缩裂隙核心',
+  'entities.items.resonating_rift_core.name': '共鸣裂隙核心',
+  'entities.items.prismatic_rift_core.name': '棱彩裂隙核心',
+  'guide.riftsPage.forgeBody':
+    '达到 20 级后，从鸥港沿岸前往远滩的守望草甸，找裂隙锻匠梅莉丝接取任务。赢得 C 级裂隙竞速后，回去领取裂隙核心。带上珠宝匠制作的戒环框架，就能锻造裂隙锻造之戒。每次升级都需要下一级竞速任务奖励的核心，以及铭文师制作的同级裂隙镶座。佩戴传说品质的超凡之戒可施放裂隙穿行，回到熔炉旁。梅莉丝还能更换框架，或帮你按原等级重铸遗失的戒指。每枚戒指都有两个主属性插槽和两个战斗评级插槽。赢得裂隙竞速有机会获得从破裂到超凡各级的裂隙宝石，均可交易。镶嵌宝石消耗宝石托扣，取下宝石消耗释放符印。所需的裂隙精华数量取决于宝石等级。学会转化设计图后，梅莉丝可以将宝石变为图中指定的颜色。每个角色只能拥有一枚裂隙锻造之戒，且戒指与角色绑定。旧的裂隙之戒仍可使用，也能镶嵌原来的三种宝石。请先卸下戒指放进背包，再到梅莉丝的熔炉旁操作。',
+  'guide.riftsPage.rewardsBody':
+    '只有率先封印裂隙的队伍才能拿到竞速奖励。等级越高，挑战越难，奖励也越好。每位胜者都能获得裂隙精华，并有机会获得裂隙宝石。首领有时还会掉落转化设计图或一件宝库装备。队伍也可以用撬开探秘宝箱时学会的锁簧之径技巧，打开归途旁的密封宝箱，获得额外战利品。落败的队伍只能带走沿途怪物掉落的物品。无论输赢，功绩之书都会记录通关。首次封印裂隙和通关 S 级裂隙各有一项功绩。',
+  'guide.gear.sourcesRifts':
+    '达到等级上限后，裂隙竞速也是装备的来源。率先通关的队伍除了沿途的战利品，还能获得额外奖励。接取裂隙锻匠梅莉丝的任务后，赢得对应等级的竞速就能向她领取核心，锻造或升级裂隙锻造之戒。其他队伍也能完成挑战并获得通关记录。详情请参阅裂隙页面。',
+  'hudChrome.riftForge.band.coreMissing': '缺少裂隙核心。请向梅莉丝询问你的任务。',
+  'hudChrome.riftForge.band.rankUpLine':
+    '升至 {rank} 级需要{core}和{setting}。升级后可镶嵌最高 {cap} 级的宝石。',
+  'hudChrome.riftForge.band.recover':
+    '用{core}、一个戒环框架和 {fee} 个裂隙精华重铸 {rank} 级戒指。',
+  'hudChrome.riftForge.band.reframeHeading': '更换框架',
+  'hudChrome.riftForge.band.markedFrame': '{quality}杰作（+{amount} 耐力）',
+  'hudChrome.riftForge.band.plainFrame': '{quality}（+{amount} 耐力）',
+  'hudChrome.riftForge.band.frameCompare': '当前框架：{old}。新框架：{next}。',
+  'hudChrome.riftForge.band.frameKeeps': '保留戒指的等级、宝石和附魔。',
+  'hudChrome.riftForge.band.loseMark': '你将失去杰作加成。',
+  'hudChrome.riftForge.band.loseQuality': '新框架的品质较低。',
+  'hudChrome.riftForge.band.replace': '更换框架（{fee} 精华）',
+  'hudChrome.riftForge.band.done.reframe': '已更换戒环框架。',
+  'hudChrome.itemTooltip.bandOfTranscendence': '超凡之戒',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    '完成梅莉丝的 {rank} 级裂隙竞速任务，即可获得这枚核心。',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    '在裂隙熔炉中将这枚核心与{setting}一起使用，将戒指升至 {rank} 级。',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    '若遗失了 {rank} 级戒指，带上这枚核心、一个戒环框架和 {fee} 个裂隙精华到熔炉重铸。',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    '花费 {fee} 个裂隙精华为现有戒指更换框架。品质和杰作标记均以新框架为准。',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': '还会消耗裂隙锻匠的任务奖励{core}。',
+  'entities.quests.q_band_fracture.title': '现实的裂痕',
+  'entities.quests.q_band_fracture.text':
+    '把手悬在铁砧上方，{playerName}。感觉到那股牵引力了吗？每道裂隙封合时，都会留下自己的一小部分。去赢得一场 C 级裂隙竞速，我会在守望草甸替你接住最后那点火花。',
+  'entities.quests.q_band_fracture.completion':
+    '瞧，还热着呢。找珠宝匠做个戒环框架。把它和这枚裂隙核心带到我的熔炉旁，咱们给那点火花安个家。',
+  'entities.quests.q_band_fracture.objectives.0.label': '赢得一场 C 级裂隙竞速',
+  'entities.quests.q_band_tempered.title': '裂隙淬炼',
+  'entities.quests.q_band_tempered.text':
+    '看见金属上那道细如发丝的裂纹了吗？一枚更强的核心就能把它弥合。去赢得一场 B 级裂隙竞速，趁铁砧还在嗡嗡作响时回来。',
+  'entities.quests.q_band_tempered.completion':
+    '封得漂亮，{playerName}。用铭文师制作的 B 级裂隙镶座，把这枚凝缩裂隙核心嵌进戒指里。宝石留在原处就好。',
+  'entities.quests.q_band_tempered.objectives.0.label': '赢得一场 B 级裂隙竞速',
+  'entities.quests.q_band_beyond.title': '帷幕之外',
+  'entities.quests.q_band_beyond.text':
+    '从前，我总能从裂隙里听到鸥港的钟声。如今，那钟声却来自我从未见过的地方。去抢先封印一道 A 级裂隙，把那声音带回守望草甸。',
+  'entities.quests.q_band_beyond.completion':
+    '你也听到了？这枚共鸣裂隙核心里还留着钟声的回响。带上铭文师制作的 A 级裂隙镶座和你的戒指，到熔炉旁来吧。',
+  'entities.quests.q_band_beyond.objectives.0.label': '赢得一场 A 级裂隙竞速',
+  'entities.quests.q_band_heart.title': '裂隙之心',
+  'entities.quests.q_band_heart.text':
+    '我还有最后一招要教你。你封印过的每一道裂隙都记得回家的路。去赢得一场 S 级裂隙竞速，我就教你怎么走。',
+  'entities.quests.q_band_heart.completion':
+    '看看这枚棱彩裂隙核心里面。那是咱们的草甸。用铭文师制作的 S 级裂隙镶座，把核心锻进戒指。无论你走到哪里，裂隙穿行都能带你回到我们身边。',
+  'entities.quests.q_band_heart.objectives.0.label': '赢得一场 S 级裂隙竞速',
+  'entities.quests.q_band_recover_c.title': '失而复得',
+  'entities.quests.q_band_recover_c.text':
+    '铁砧还记得我为你锻造的那枚戒指，{playerName}。再赢一场 C 级裂隙竞速，就能重新点燃它的核心。带上一个新戒环框架和 5 个裂隙精华到我的熔炉旁来。重铸的戒指仍是 C 级，插槽全空，也没有附魔。',
+  'entities.quests.q_band_recover_c.completion':
+    '核心准备好了。仔细挑选新戒环框架，重铸的戒指会继承它的品质和工艺。熔炉还需要 5 个裂隙精华。',
+  'entities.quests.q_band_recover_c.objectives.0.label': '赢得一场 C 级裂隙竞速',
+  'entities.quests.q_band_recover_b.title': '失而复得',
+  'entities.quests.q_band_recover_b.text':
+    '铁砧还记得我为你锻造的那枚戒指，{playerName}。再赢一场 B 级裂隙竞速，就能重新点燃它的核心。带上一个新戒环框架和 10 个裂隙精华到我的熔炉旁来。重铸的戒指仍是 B 级，插槽全空，也没有附魔。',
+  'entities.quests.q_band_recover_b.completion':
+    '核心准备好了。仔细挑选新戒环框架，重铸的戒指会继承它的品质和工艺。熔炉还需要 10 个裂隙精华。',
+  'entities.quests.q_band_recover_b.objectives.0.label': '赢得一场 B 级裂隙竞速',
+  'entities.quests.q_band_recover_a.title': '失而复得',
+  'entities.quests.q_band_recover_a.text':
+    '铁砧还记得我为你锻造的那枚戒指，{playerName}。再赢一场 A 级裂隙竞速，就能重新点燃它的核心。带上一个新戒环框架和 15 个裂隙精华到我的熔炉旁来。重铸的戒指仍是 A 级，插槽全空，也没有附魔。',
+  'entities.quests.q_band_recover_a.completion':
+    '核心准备好了。仔细挑选新戒环框架，重铸的戒指会继承它的品质和工艺。熔炉还需要 15 个裂隙精华。',
+  'entities.quests.q_band_recover_a.objectives.0.label': '赢得一场 A 级裂隙竞速',
+  'entities.quests.q_band_recover_s.title': '失而复得',
+  'entities.quests.q_band_recover_s.text':
+    '铁砧还记得我为你锻造的那枚戒指，{playerName}。再赢一场 S 级裂隙竞速，就能重新点燃它的核心。带上一个新戒环框架和 20 个裂隙精华到我的熔炉旁来。重铸的戒指仍是 S 级，插槽全空，也没有附魔。',
+  'entities.quests.q_band_recover_s.completion':
+    '核心准备好了。仔细挑选新戒环框架，重铸的戒指会继承它的品质和工艺。熔炉还需要 20 个裂隙精华。',
+  'entities.quests.q_band_recover_s.objectives.0.label': '赢得一场 S 级裂隙竞速',
   'entities.items.riftforged_band.name': '裂隙锻造之戒',
   'entities.items.rift_core.name': '裂隙核心',
   'entities.items.riftforged_band_frame.name': '戒环框架',

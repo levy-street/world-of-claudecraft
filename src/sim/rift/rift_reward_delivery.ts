@@ -1,6 +1,6 @@
 // Rift first-clear spoils that go straight to a winner (docs/design/
-// riftforged-band.md "Rift rewards"): the first-clear essence, the gem rolls
-// and the Rift Core. Each item lands in the bags through the inventory hub
+// riftforged-band.md "Rift rewards"): the first-clear essence and gem rolls.
+// Maelis grants the Core at turn-in. Each item lands in the bags through the inventory hub
 // when the whole stack fits; a stack that does not fit is booked onto a
 // Ravenpost letter (RIFT_SPOILS_LETTER) instead of being lost, and the winner
 // is told with one log line. The race pays once per portal, so there is no

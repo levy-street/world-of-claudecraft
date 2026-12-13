@@ -3278,9 +3278,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
 
   questState(questId: string): QuestState {
     const identity = this.craftingIdentity;
-    // The server-computed work-order cooldown set rides cprof and gates
-    // computeQuestState here exactly as it does server-side (the offline Sim
-    // re-derives the same set from live PlayerMeta.questCadence).
+    // Server cprof mirrors work-order cooldowns and Rift Forge progression.
     const cadenceBlocked =
       identity?.cadenceBlockedQuests && identity.cadenceBlockedQuests.length > 0
         ? new Set(identity.cadenceBlockedQuests)
@@ -3310,6 +3308,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
         : undefined,
       cadenceBlocked,
       this.cfg?.playerClass,
+      identity,
     );
   }
 
@@ -3605,7 +3604,11 @@ export class ClientWorld extends ReconWireState implements IWorld {
       socket: 'socket' in req ? req.socket : undefined,
       gem: 'gemId' in req ? req.gemId : undefined,
       colour: 'colour' in req ? req.colour : undefined,
-      frameSlot: req.op === 'forge' ? req.frameSlot : undefined,
+      ...(req.op === 'reframe'
+        ? { frameSlot: req.frameSlot, preview: req.preview }
+        : req.op === 'forge'
+          ? { frameSlot: req.frameSlot }
+          : {}),
     });
   }
   // IWorldInventory: server-stamped untilMs vs Date.now(), riftEventMsRemaining's clock.

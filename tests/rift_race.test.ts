@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { HEROIC_MARK_CURRENCY_ID } from '../src/sim/content/dungeon_difficulty';
 import { RIFT_ESSENCE_ITEM_ID, RIFT_GEM_IDS } from '../src/sim/content/rift/items';
 import { BUILTIN_WORLD, isRiftPos } from '../src/sim/data';
+import { BAND_QUEST_IDS } from '../src/sim/rift/band_quest_data';
 import { spawnNaturalRiftPortal } from '../src/sim/rift/portals';
 import { RIFT_CORE_ITEM_ID, RIFT_FIRST_CLEAR_ESSENCE } from '../src/sim/rift/riftforged_band';
 import { descendRift, updateRiftInstances } from '../src/sim/rift/runs';
@@ -87,6 +88,12 @@ describe('shared Rift race with group-isolated dungeon instances', () => {
     const loserRun = sim.riftInstances.find((instance) => instance.memberIds.has(loser))!;
     expect(isRiftPos(sim.entities.get(loser)!.pos.x)).toBe(true);
 
+    const raceQuest = BAND_QUEST_IDS[winnerRun.tier!];
+    for (const pid of [winner, loser]) {
+      sim.players
+        .get(pid)!
+        .questLog.set(raceQuest, { questId: raceQuest, counts: [0], state: 'active' });
+    }
     clearToBoss(sim, winnerRun, winner);
     const boss = sim.entities.get(winnerRun.bossId!)!;
     boss.dead = true;
@@ -124,11 +131,12 @@ describe('shared Rift race with group-isolated dungeon instances', () => {
     );
     expect((boss.loot?.items ?? []).length).toBeGreaterThan(0);
     // The winner DOES receive the first-clear payload straight into the bags
-    // (riftforged_rewards.ts: essence by rank plus a Rift Core), so the
+    // (riftforged_rewards.ts: essence by rank, plus quest credit), so the
     // loser-side absence assertions below cannot pass vacuously. No legacy
     // band is minted onto the corpse any more.
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, winner)).toBe(RIFT_FIRST_CLEAR_ESSENCE[event.tier]);
-    expect(sim.countItem(RIFT_CORE_ITEM_ID, winner)).toBe(1);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, winner)).toBe(0);
+    expect(sim.questState(raceQuest, winner)).toBe('ready');
     expect((boss.loot?.items ?? []).some((item) => item.instance?.rift !== undefined)).toBe(false);
 
     // The loser finishes their own run: lost outcome, egress spawned, but NO
@@ -165,6 +173,7 @@ describe('shared Rift race with group-isolated dungeon instances', () => {
     expect(loserItems.some((item) => item.itemId === RIFT_ESSENCE_ITEM_ID)).toBe(false);
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, loser)).toBe(0);
     expect(sim.countItem(RIFT_CORE_ITEM_ID, loser)).toBe(0);
+    expect(sim.questState(raceQuest, loser)).toBe('active');
     expect(
       loserItems.some((item) => (RIFT_GEM_IDS as readonly string[]).includes(item.itemId)),
     ).toBe(false);

@@ -10,9 +10,19 @@
 //
 // Pure and host-agnostic (no ctx, no rng): the sim, the client tooltips and
 // the Forge window all read the same numbers from here.
-import type { RiftTier } from '../types';
+import type { ItemInstancePayload, RiftTier } from '../types';
 
 export const RIFTFORGED_BAND_ITEM_ID = 'riftforged_band';
+export const BAND_OF_TRANSCENDENCE_NAME = 'Band of Transcendence';
+
+/** The name and rarity change on the copy. Its item id and lineage stay intact. */
+export function isBandOfTranscendence(
+  itemId: string,
+  instance?: ItemInstancePayload | null,
+): boolean {
+  return itemId === RIFTFORGED_BAND_ITEM_ID && instance?.riftBand?.rank === 'S';
+}
+
 export const RIFT_CORE_ITEM_ID = 'rift_core';
 export const RIFTFORGED_BAND_FRAME_ITEM_ID = 'riftforged_band_frame';
 export const BEZEL_CLASP_ITEM_ID = 'bezel_clasp';
@@ -88,8 +98,8 @@ const RATING_VALUE: Readonly<Record<RiftGemRank, number>> = {
   C: 0,
   B: 9,
   A: 12,
-  S: 15,
-  SS: 18,
+  S: 14,
+  SS: 17,
   SSS: 21,
 };
 
@@ -104,7 +114,7 @@ export const RIFT_GEM_ITEM_LEVEL_STEP: Readonly<Record<RiftGemRank, number>> = {
   SSS: 4,
 };
 
-/** Essence one gem insert or removal costs, by the gem's rank. */
+/** Essence one gem insert costs, by the gem's rank. */
 export const RIFT_GEM_SOCKET_FEE: Readonly<Record<RiftGemRank, number>> = {
   D: 1,
   C: 2,
@@ -114,6 +124,18 @@ export const RIFT_GEM_SOCKET_FEE: Readonly<Record<RiftGemRank, number>> = {
   SS: 12,
   SSS: 20,
 };
+
+/** Every removal also consumes one Releasing Sigil, even at D. */
+export const RIFT_GEM_REMOVAL_FEE: Readonly<Record<RiftGemRank, number>> = {
+  D: 0,
+  C: 1,
+  B: 2,
+  A: 3,
+  S: 4,
+  SS: 5,
+  SSS: 6,
+};
+export const BAND_REFRAME_FEE = 10;
 
 /** Essence one transmute costs, by the gem's rank. */
 export const RIFT_GEM_TRANSMUTE_FEE: Readonly<Record<RiftGemRank, number>> = {
@@ -403,3 +425,16 @@ export const RIFT_TRANSMUTE_PATTERN_CHANCE = 0.025;
 
 /** Chance of one vault-boss gear piece on a first-clear boss corpse. */
 export const RIFT_FIRST_CLEAR_VAULT_GEAR_CHANCE = 0.2;
+
+/** Both ring slots support the legendary travel spell. Resolve the id and
+ *  rank on the same slot, never on an arbitrary copy in the bags. */
+export function wornRiftwalkBand(
+  equipment?: Partial<Record<'ring1' | 'ring2', string>>,
+  instances?: Partial<Record<'ring1' | 'ring2', ItemInstancePayload>>,
+): RiftforgedBandState | undefined {
+  if (equipment?.ring1 && isBandOfTranscendence(equipment.ring1, instances?.ring1))
+    return instances?.ring1?.riftBand;
+  if (equipment?.ring2 && isBandOfTranscendence(equipment.ring2, instances?.ring2))
+    return instances?.ring2?.riftBand;
+  return undefined;
+}

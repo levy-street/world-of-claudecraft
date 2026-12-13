@@ -12,12 +12,14 @@
 
 import { describe, expect, it } from 'vitest';
 import { RIFT_ESSENCE_ITEM_ID } from '../src/sim/content/rift/items';
+import { BAND_QUEST_IDS, RIFT_CORE_IDS } from '../src/sim/rift/band_quest_data';
 import {
   BEZEL_CLASP_ITEM_ID,
   RELEASING_SIGIL_ITEM_ID,
   RIFT_CORE_ITEM_ID,
   RIFT_GEM_COLOURS,
   RIFT_GEM_ITEM_LEVEL_STEP,
+  RIFT_GEM_REMOVAL_FEE,
   RIFT_GEM_SOCKET_FEE,
   RIFT_GEM_TRANSMUTE_FEE,
   RIFT_SETTING_ITEM_IDS,
@@ -89,6 +91,44 @@ describe('buildRiftforgedForgeView: forge the band', () => {
       input([{ itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1 }]),
     );
     expect(frameOnly.forge).toMatchObject({ hasCore: false, canForge: false });
+  });
+
+  it('requires a completed trial even for a Core owned before the quest line', () => {
+    const questsDone = new Set<string>();
+    const offer = input(
+      [
+        { itemId: RIFT_CORE_ITEM_ID, count: 1 },
+        { itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1 },
+      ],
+      { questsDone },
+    );
+    expect(buildRiftforgedForgeView(offer).forge?.canForge).toBe(false);
+    questsDone.add(BAND_QUEST_IDS.C);
+    expect(buildRiftforgedForgeView(offer).forge?.canForge).toBe(true);
+  });
+
+  it('hides recovery for a stored band and requires the recovery trial and full price after loss', () => {
+    const essence = { itemId: RIFT_ESSENCE_ITEM_ID, count: 19 };
+    const offer = input(
+      [
+        { itemId: RIFT_CORE_IDS.S, count: 1 },
+        { itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1 },
+        essence,
+      ],
+      { highestBandRank: 'S', questsDone: new Set([BAND_QUEST_IDS.S]) },
+    );
+    expect(buildRiftforgedForgeView(offer).forge).toBeNull();
+    offer.bandLost = true;
+    expect(buildRiftforgedForgeView(offer).forge?.hasCore).toBe(false);
+    offer.bandRecoveryReady = true;
+    expect(buildRiftforgedForgeView(offer).forge).toMatchObject({
+      rank: 'S',
+      fee: 20,
+      hasCore: true,
+      canForge: false,
+    });
+    essence.count = 20;
+    expect(buildRiftforgedForgeView(offer).forge?.canForge).toBe(true);
   });
 
   it('withdraws the forge offer once a band is held, bagged or worn', () => {
@@ -173,13 +213,14 @@ describe('buildRiftforgedForgeView: the band card', () => {
       { itemId: RELEASING_SIGIL_ITEM_ID, count: sigils },
       { itemId: RIFT_ESSENCE_ITEM_ID, count: essence },
     ];
-    const ok = buildRiftforgedForgeView(input(inv(1, RIFT_GEM_SOCKET_FEE.B))).band!.sockets[0];
-    expect(ok.removeFee).toBe(RIFT_GEM_SOCKET_FEE.B);
+    const ok = buildRiftforgedForgeView(input(inv(1, RIFT_GEM_REMOVAL_FEE.B))).band!.sockets[0];
+    expect(ok.removeFee).toBe(RIFT_GEM_REMOVAL_FEE.B);
     expect(ok.canRemove).toBe(true);
     expect(ok.candidates).toEqual([]);
     expect(buildRiftforgedForgeView(input(inv(0, 99))).band!.sockets[0].canRemove).toBe(false);
     expect(
-      buildRiftforgedForgeView(input(inv(1, RIFT_GEM_SOCKET_FEE.B - 1))).band!.sockets[0].canRemove,
+      buildRiftforgedForgeView(input(inv(1, RIFT_GEM_REMOVAL_FEE.B - 1))).band!.sockets[0]
+        .canRemove,
     ).toBe(false);
     const empty = buildRiftforgedForgeView(input(inv(1, 99))).band!.sockets[1];
     expect(empty.removeFee).toBeNull();
@@ -196,7 +237,11 @@ describe('buildRiftforgedForgeView: the band card', () => {
       canRankUp: false,
     });
     const withSetting = buildRiftforgedForgeView(
-      input([bandSlot(band('A')), { itemId: RIFT_SETTING_ITEM_IDS.S, count: 1 }]),
+      input([
+        bandSlot(band('A')),
+        { itemId: RIFT_SETTING_ITEM_IDS.S, count: 1 },
+        { itemId: 'prismatic_rift_core', count: 1 },
+      ]),
     ).band!;
     expect(withSetting).toMatchObject({
       nextRank: 'S',

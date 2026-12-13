@@ -78,14 +78,14 @@ function fillBags(meta: PlayerMeta, itemId: string): void {
     meta.inventory.push({ itemId: filler.id, count: 1 });
 }
 
-describe('first clear: essence and Rift Core per winner', () => {
+describe('first clear: personal essence, Cores only from Maelis', () => {
   it.each(TIERS)('rank %s pays its essence straight into every winner bag', (tier) => {
     const { sim, pids, boss } = setup(['warrior', 'mage']);
     stubRng(sim, false);
     awardRiftFirstClearRewards(sim.ctx, boss, tier, pids);
     for (const pid of pids) {
       expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pid)).toBe(RIFT_FIRST_CLEAR_ESSENCE[tier]);
-      expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(1);
+      expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(0);
     }
     // Pinned literals, not the table read back: C 2, B 3, A 4, S 5.
     expect(TIERS.map((t) => RIFT_FIRST_CLEAR_ESSENCE[t])).toEqual([2, 3, 4, 5]);
@@ -108,7 +108,6 @@ describe('first clear: essence and Rift Core per winner', () => {
     expect(letters[0].recipientKey).toBe(sim.postOffice.mailKeyFor(meta));
     expect(letters[0].items.map((s) => ({ itemId: s.itemId, count: s.count }))).toEqual([
       { itemId: RIFT_ESSENCE_ITEM_ID, count: 5 },
-      { itemId: RIFT_CORE_ITEM_ID, count: 1 },
     ]);
     const logs = sim
       .drainEvents()
@@ -116,7 +115,7 @@ describe('first clear: essence and Rift Core per winner', () => {
     expect(logs).toHaveLength(1);
   });
 
-  it('grants a Core only to a winner holding neither a band nor a Core', () => {
+  it('never grants a Core, even to a winner without a band or a Core', () => {
     const { sim, pids, boss } = setup(['warrior', 'mage', 'rogue']);
     const [fresh, hasCore, hasBand] = pids;
     sim.addItem(RIFT_CORE_ITEM_ID, 1, hasCore);
@@ -124,7 +123,7 @@ describe('first clear: essence and Rift Core per winner', () => {
     metaOf(sim, hasBand).bank.inventory.push({ itemId: RIFTFORGED_BAND_ITEM_ID, count: 1 });
     stubRng(sim, false);
     awardRiftFirstClearRewards(sim.ctx, boss, 'B', pids);
-    expect(sim.countItem(RIFT_CORE_ITEM_ID, fresh)).toBe(1);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, fresh)).toBe(0);
     expect(sim.countItem(RIFT_CORE_ITEM_ID, hasCore)).toBe(1);
     expect(sim.countItem(RIFT_CORE_ITEM_ID, hasBand)).toBe(0);
   });
@@ -147,26 +146,6 @@ describe('first clear: essence and Rift Core per winner', () => {
     ).toBe(false);
   });
 
-  it('withholds the Core while one already waits in the mail', () => {
-    const { sim, pids, boss } = setup();
-    const meta = metaOf(sim, pids[0]);
-    const pristine = meta.inventory.map((s) => ({ ...s }));
-    fillBags(meta, RIFT_CORE_ITEM_ID);
-    stubRng(sim, false);
-    awardRiftFirstClearRewards(sim.ctx, boss, 'B', pids);
-    const mailedCores = () =>
-      sim.postOffice.mail
-        .flatMap((m) => m.items)
-        .filter((s) => s.itemId === RIFT_CORE_ITEM_ID)
-        .reduce((n, s) => n + s.count, 0);
-    expect(mailedCores()).toBe(1);
-    // Room again: the second clear still grants none, the mailed Core counts as held.
-    meta.inventory = pristine;
-    awardRiftFirstClearRewards(sim.ctx, boss, 'B', pids);
-    expect(sim.countItem(RIFT_CORE_ITEM_ID, pids[0])).toBe(0);
-    expect(mailedCores()).toBe(1);
-  });
-
   it('pays only a live winner; a disconnected winner neither gets paid nor splits the chance', () => {
     const { sim, pids, boss } = setup();
     const chances: number[] = [];
@@ -178,7 +157,7 @@ describe('first clear: essence and Rift Core per winner', () => {
     const mailBefore = sim.postOffice.mail.length;
     awardRiftFirstClearRewards(sim.ctx, boss, 'S', [pids[0], 999999]);
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pids[0])).toBe(RIFT_FIRST_CLEAR_ESSENCE.S);
-    expect(sim.countItem(RIFT_CORE_ITEM_ID, pids[0])).toBe(1);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, pids[0])).toBe(0);
     expect(sim.postOffice.mail.length).toBe(mailBefore);
     // ONE live winner: the gem rows roll once, the perKill rows divided by 1
     // (12.5% and 7.5% whole), then the 20% vault gear roll.

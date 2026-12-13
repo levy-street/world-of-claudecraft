@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const en: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftwalk",
+    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+  },
   "referralCards": {
     "title": "Refer a Friend",
     "subtitle": "Adventure together. Earn your stamps.",
@@ -5342,12 +5346,21 @@ export const en: EnTranslations = {
         "heading": "Riftforged Band",
         "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
         "coreReady": "Rift Core: ready",
-        "coreMissing": "Rift Core: missing. A ranked Rift first clear grants one.",
+        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
         "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
         "frameOption": "{name}, bag slot {slot}",
         "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
         "framePickAria": "Band Frame to use",
         "forgeBtn": "Forge band",
+        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
+        "reframeHeading": "Replace Frame",
+        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
+        "plainFrame": "{quality} (+{amount} Stamina)",
+        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
+        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
+        "loseMark": "You will lose the masterwork bonus.",
+        "loseQuality": "The replacement has lower quality.",
+        "replace": "Replace Frame ({fee} essence)",
         "rank": "Rank {rank}",
         "gemCap": "Holds gems up to rank {cap}",
         "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
@@ -5360,7 +5373,7 @@ export const en: EnTranslations = {
         "insertBtn": "Insert",
         "noFittingGems": "No fitting gems in your bags",
         "removeBtn": "Remove ({fee} essence)",
-        "rankUpLine": "Rank up to {rank}: spends {setting}, holds gems up to rank {cap}",
+        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
         "rankUpBtn": "Rank up",
         "rankMax": "Highest rank reached",
         "transmuteHeading": "Transmute a gem",
@@ -5407,6 +5420,7 @@ export const en: EnTranslations = {
         },
         "done": {
           "forge": "Forged your Riftforged Band.",
+          "reframe": "Replaced your Band Frame.",
           "insert": "Socketed {gem}.",
           "remove": "Removed {gem}. It is back in your bags.",
           "rankUp": "Your band is now rank {rank}.",
@@ -5430,6 +5444,7 @@ export const en: EnTranslations = {
       "riftUpgrade": "Rift upgrade {level}/{max}",
       "riftSockets": "Rift gems {used}/{total}",
       "riftGemSocket": "Socket bonus for a Riftbound band",
+      "bandOfTranscendence": "Band of Transcendence",
       "riftforgedRank": "{rank}-rank Riftforged Band",
       "riftforgedGemCap": "Holds gems up to {rank} rank",
       "riftforgedSocketEmptyMain": "Empty main socket",
@@ -5443,7 +5458,11 @@ export const en: EnTranslations = {
       "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
       "riftforgedOnePerCharacter": "One per character",
       "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
-      "riftforgedCoreSource": "Granted when you win a rift first clear while you hold no Riftforged Band and no Rift Core",
+      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
+      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
+      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
+      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
+      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
       "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
       "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
       "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
@@ -10597,9 +10616,9 @@ export const en: EnTranslations = {
       "raceHeading": "The race for the first clear",
       "raceBody": "Every group in the realm can attack the same rift at once, each in its own copy, and only the first to bring down the thing at the bottom seals it. When a group wins, the realm hears their names and their time, and the way in closes behind them. Losing the race does not end your run: your copy stays open, the thing at the bottom still falls to you, and you still walk out under your own power. What it costs you is everything that clearing it would have paid. The boss leaves nothing behind for the group that came second, so what you carry home is what dropped off the mobs on the way down, and nothing more. The Book of Deeds still counts the clear, because you did put the thing down. It is the only race in the game you can lose without ever laying eyes on the people who beat you.",
       "rewardsHeading": "What you carry out",
-      "rewardsBody": "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Sealing also leaves Rift Essence and rift gems in the bags of everyone who was there, hands a Rift Core to any winner who has neither a Riftforged Band nor a Core yet, and now and then leaves a transmute pattern or a piece of the boss's hoard on the corpse. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
+      "rewardsBody": "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Each winner earns Rift Essence and a chance at rift gems. The boss sometimes leaves a transmute pattern or a piece of the boss's hoard on the corpse. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
       "forgeHeading": "The Rift Forge",
-      "forgeBody": "Riftwright Maelis keeps a forge in the Watch Meadow on the Farshore, up the shore from Gullhaven beside the Breach Scholar, and it is where a Riftforged Band is made and grown. Win the race for a rift's first clear while you hold no band and no Core, and you walk out with a Rift Core. Bring her that Core and a Band Frame, which jewelcrafters make and anyone can trade you, and she forges the two into a band of the lowest rank. A Rift Setting, which scribes craft, raises the band one rank at a time, and every rank lets it hold stronger gems. Every band has four sockets, two for gems of the main attributes and two for gems of the combat ratings. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, each with a little Rift Essence, and once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
+      "forgeBody": "At level 20, speak to Riftwright Maelis in the Watch Meadow on the Farshore, up the shore from Gullhaven. Take her quest, win a C-rank rift race and return for a Rift Core. Bring a Band Frame from a jewelcrafter to forge your Riftforged Band. Each upgrade needs a Core from the next race quest and a matching Rift Setting from a scribe. The Legendary Band of Transcendence grants Riftwalk, which brings you back to the Forge. Maelis can replace your Frame or help you recover a lost band at its former rank. Every band has four sockets, two for gems of the main attributes and two for gems of the combat ratings. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, with a Rift Essence fee that depends on gem rank. Once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
       "trackerHeading": "The tracker on your screen",
       "trackerBody": "While you are inside, a small strip on your screen keeps you oriented: which floor you are on out of how many, and a live countdown. Read that countdown carefully, because it is not your run running out. It is the entrance back in the world closing. Once you are through, your group plays the rift out at its own pace, however long that takes, but when that clock reaches zero the way in is gone for everybody, so think twice about stepping outside near the end of it."
     },
@@ -10941,7 +10960,7 @@ export const en: EnTranslations = {
       "bagsSort": "When the pack gets messy, the Sort button in the bags window tidies it in one press. Partial stacks of the same thing are merged together, and everything is laid back out in a readable order: weapons and armor first, then bags, consumables, tools, and mounts, then crafting materials with each fine grade sitting beside its plain version, then quest items, with grey junk last so you can see at a glance what to sell. Nothing is ever created or lost, only rearranged, so it is always safe to press.",
       "requiredLevelBody": "Some pieces also carry a required level, shown on the tooltip. You can loot, buy, or be handed such a piece at any level, but you cannot wear it until you get there. The requirement follows where the piece came from rather than its color alone, so a rare you win at your own level is usually wearable straight away, while a hand-me-down from far above you waits in your bags until you catch up.",
       "sourcesHonor": "Honor is what fighting other players pays, and the honor quartermasters, FURY in Eastbrook and Warmarshal Draven Kole in Highwatch, keep the Warfare stores: the newest season of armor and weapons, sold for Honor alone, beside the armor families, jewelry, and weapons of the last season, now sold for gold. The arena page covers how the Honor itself is earned.",
-      "sourcesRifts": "Rifts add one more source once you are at the level cap, and a rift is a race: the group that clears one first wins its rewards. That first clear pays gear on top of everything else the run leaves behind, including a Riftbound band cut to your class role, a ring you will not find anywhere else in the world. A group that finishes second still finishes its own run and keeps the credit for the clear; what it forfeits are the first-clear rewards. The rifts page covers the race itself.",
+      "sourcesRifts": "Rifts add one more source once you are at the level cap, and a rift is a race: the group that clears one first wins its rewards. Accept a trial from Riftwright Maelis before the race. Win at the required rank and return to her for a Core to forge or upgrade your Riftforged Band. A group that finishes second still finishes its own run and keeps the credit for the clear; what it forfeits are the first-clear rewards. The rifts page covers the race itself.",
       "bindOnTradeBody": "A softer version of the same idea also exists: some things bind on trade, meaning they can change hands exactly once and then belong to whoever received them. A crafted piece made on commission binds when the crafter hands it over. A copy under that rule never rides the market or the post, which are anonymous; it passes face to face or not at all, and once it has passed, it is bound. The tooltip says which rule a piece follows, so check before you plan to resell it.",
       "cosmeticsWeapons": "Weapon skins are a third line, and they change what you carry rather than who carries it. A skin repaints a weapon type, so the look follows whichever sword, staff, or bow you have equipped, and it never touches the weapon's stats, reach, or speed. Skins unlock for your whole account rather than one character, and they come in collections with rarity tiers like everything else. They are offered in the Armory's seasonal collections rather than found out in the world, and the Armory is also where you set them, one per weapon type, rather than from the appearance row. Everyone standing near you sees the skin you are wearing.",
       "soulboundBodyBound": "A few special rewards are soulbound, bound to your character from the moment you earn them. A soulbound item cannot be traded, mailed, sold to a vendor, or listed on the market; it is yours and yours alone. That guards prize tokens such as Heroic Marks, and it covers every piece of Warfare gear bought with Honor, so a player-versus-player kit is worn only by the character who earned it. Most of the gear you win from the world is still yours to trade, sell, or share freely."
@@ -24654,6 +24673,15 @@ export const en: EnTranslations = {
       "rift_core": {
         "name": "Rift Core"
       },
+      "condensed_rift_core": {
+        "name": "Condensed Rift Core"
+      },
+      "resonating_rift_core": {
+        "name": "Resonating Rift Core"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatic Rift Core"
+      },
       "riftforged_band_frame": {
         "name": "Band Frame"
       },
@@ -27660,7 +27688,7 @@ export const en: EnTranslations = {
       "riftwright_maelis": {
         "name": "Riftwright Maelis",
         "title": "Rift Forgemaster",
-        "greeting": "The breaks leave more than ruin behind, {className}. Win the race to seal a rift and you may carry out a Rift Core. Bring it to me with a Band Frame from a jewelcrafter and I will forge you a Riftforged Band. Rift Settings raise its rank, a Bezel Clasp sets a gem and a Releasing Sigil frees one. Keep the band in your bags while I work."
+        "greeting": "The breaks leave more than ruin behind, {className}. At level 20 you can take my trials. Win the race at each rank and return for its Core. Start with a Band Frame from a jewelcrafter. Each upgrade takes a Core and a Rift Setting from a scribe. Open the Forge to reclaim a missing Core. Keep the band in your bags while I work."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Quartermaster Vaelen",
@@ -29902,6 +29930,86 @@ export const en: EnTranslations = {
         "objectives": {
           "0": {
             "label": "The Sundered Horror slain"
+          }
+        }
+      },
+      "q_band_fracture": {
+        "title": "A Fracture in Reality",
+        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
+        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Tempered by the Rift",
+        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
+        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Beyond the Veil",
+        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
+        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "The Heart of the Rift",
+        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
+        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
           }
         }
       },

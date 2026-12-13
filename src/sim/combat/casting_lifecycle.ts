@@ -56,6 +56,7 @@ import { effectiveFishingBand, fishReelWindowSecFor } from '../professions/fishi
 import { bestOwnedGatherToolFor } from '../professions/tools';
 import { scheduleProjectile } from '../projectile_travel';
 import { isWorldPvpHostile, WORLD_PVP_AID_REFUSED_LINE } from '../pvp/world_pvp';
+import { canContinueRiftwalk, completeRiftwalk } from '../rift/riftwalk';
 import type { PlayerMeta, ResolvedAbility } from '../sim';
 import type { SimContext } from '../sim_context';
 import { primaryHealingMultiplier } from '../spec_output_tuning';
@@ -88,6 +89,7 @@ import {
   MELEE_RANGE,
   MIN_GCD,
   normAngle,
+  RIFTWALK_CAST_ID,
   SALVAGE_CAST_ID,
   SUNDER_CAST_ID,
   TOOL_RECHARGE_CAST_ID,
@@ -429,6 +431,13 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
     if (p.queuedCastAbility) fireQueuedCast(ctx, p);
     return;
   }
+  if (
+    p.castingAbility === RIFTWALK_CAST_ID &&
+    !canContinueRiftwalk(ctx, p, meta, p.castRemaining <= DT + CAST_COMPLETE_EPS)
+  ) {
+    cancelCast(ctx, p);
+    return;
+  }
   if (isStunned(p)) {
     cancelCast(ctx, p);
     return;
@@ -752,6 +761,10 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
     }
     if (castId === TOOL_RECHARGE_CAST_ID) {
       ctx.completeRechargeCast(p, meta);
+      return;
+    }
+    if (castId === RIFTWALK_CAST_ID) {
+      completeRiftwalk(ctx, p, meta);
       return;
     }
     if (castId === ALLIED_HEARTHSTONE_CAST_ID) {

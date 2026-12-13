@@ -79,7 +79,6 @@ import {
   RIFT_PATTERN_ITEM_IDS,
 } from '../src/sim/rift/progression';
 import {
-  RIFT_CORE_ITEM_ID,
   RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
   riftTransmutePatternColour,
 } from '../src/sim/rift/riftforged_band';
@@ -707,9 +706,9 @@ describe('the no-fourth-channel sweep (masterwrought R8: three pillars, no fourt
   it('the rift first-clear grants patterns only as learnable pattern_rift_transmute_* ids', () => {
     // awardRiftFirstClearRewards (rift/riftforged_rewards.ts) is the OTHER rift
     // grant beside the clear draw. Its per-winner personal grant (Rift
-    // Essence, the gem rolls, a Rift Core) never carries a pattern: sweep the
+    // Essence and the gem rolls) never carries a pattern: sweep the
     // live gem roll over every rank, winner count and a fixed seed range.
-    const personal = new Set<string>([RIFT_ESSENCE_ITEM_ID, RIFT_CORE_ITEM_ID]);
+    const personal = new Set<string>([RIFT_ESSENCE_ITEM_ID]);
     for (const tier of ['C', 'B', 'A', 'S'] as const) {
       for (const winners of [1, 5]) {
         for (let seed = 1; seed <= 400; seed++) {

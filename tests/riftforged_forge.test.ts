@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { bagCapacity } from '../src/sim/bags';
 import { RIFT_ESSENCE_ITEM_ID } from '../src/sim/content/rift/items';
 import { ITEMS } from '../src/sim/data';
+import { BAND_QUEST_IDS, RIFT_CORE_IDS } from '../src/sim/rift/band_quest_data';
 import {
   BEZEL_CLASP_ITEM_ID,
   RELEASING_SIGIL_ITEM_ID,
@@ -42,6 +43,7 @@ function world(): { sim: Sim; meta: PlayerMeta } {
   moveToRiftForge(sim);
   const meta = sim.players.get(sim.playerId);
   if (!meta) throw new Error('no meta');
+  meta.questsDone.add(BAND_QUEST_IDS.C);
   sim.drainEvents();
   return { sim, meta };
 }
@@ -132,6 +134,20 @@ describe('riftBandForge: shared gates', () => {
 });
 
 describe('riftBandForge: forge', () => {
+  it('protects locked Frames from explicit selection and automatic spending', () => {
+    const { sim, meta } = world();
+    sim.addItem(RIFT_CORE_ITEM_ID, 1);
+    sim.addItemInstance(RIFTFORGED_BAND_FRAME_ITEM_ID, { locked: true });
+    const frameSlot = meta.inventory.findIndex((s) => s.itemId === RIFTFORGED_BAND_FRAME_ITEM_ID);
+    expectRefused(sim, { op: 'forge', frameSlot }, 'no_frame');
+    expectRefused(sim, { op: 'forge' }, 'no_frame');
+    sim.addItem(RIFTFORGED_BAND_FRAME_ITEM_ID, 1);
+    expect(sim.riftBandForge({ op: 'forge' }).ok).toBe(true);
+    expect(
+      meta.inventory.find((s) => s.itemId === RIFTFORGED_BAND_FRAME_ITEM_ID)?.instance?.locked,
+    ).toBe(true);
+  });
+
   it('consumes one Core and the chosen Frame copy and grants a rank C band carrying its mark', () => {
     const { sim, meta } = world();
     sim.addItem(RIFT_CORE_ITEM_ID, 1);
@@ -256,6 +272,11 @@ describe('riftBandForge: insert and remove', () => {
   it('refuses no_band when the band is not in the bags', () => {
     const { sim, meta } = bandWorld();
     sim.addItem(RIFT_SETTING_ITEM_IDS.B, 1);
+    meta.questsDone.add(BAND_QUEST_IDS.B);
+    expectRefused(sim, { op: 'rankUp' }, 'no_core');
+    meta.questsDone.delete(BAND_QUEST_IDS.B);
+    sim.addItem(RIFT_CORE_IDS.B, 1);
+    meta.questsDone.add(BAND_QUEST_IDS.B);
     const idx = meta.inventory.findIndex((s) => s.itemId === RIFTFORGED_BAND_ITEM_ID);
     meta.bank.inventory.push(...meta.inventory.splice(idx, 1));
     expectRefused(sim, { op: 'rankUp' }, 'no_band');
@@ -274,14 +295,14 @@ describe('riftBandForge: insert and remove', () => {
       ok: true,
       op: 'remove',
       gemId: AMBER_B,
-      essenceSpent: 3, // RIFT_GEM_SOCKET_FEE.B
+      essenceSpent: 2,
     });
     expect(logs(sim.drainEvents())).toContain(
       'Rift gem removed from Riftforged Band: Uncut Amber Rift Gem.',
     );
     expect(sim.countItem(AMBER_B)).toBe(1);
     expect(sim.countItem(RELEASING_SIGIL_ITEM_ID)).toBe(0);
-    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(20 - 2 * 3);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(20 - 3 - 2);
     expect(band(meta).riftBand?.gems).toEqual([null, null, null, null]);
     expect(band(meta).rolled?.stats).toEqual({ sta: 4 });
   });
@@ -320,6 +341,10 @@ describe('riftBandForge: rank up', () => {
     // The wrong rank's Setting does not count.
     expectRefused(sim, { op: 'rankUp' }, 'no_setting');
     sim.addItem(RIFT_SETTING_ITEM_IDS.B, 1);
+    expectRefused(sim, { op: 'rankUp' }, 'no_core');
+    sim.addItem(RIFT_CORE_IDS.B, 1);
+    expectRefused(sim, { op: 'rankUp' }, 'no_core');
+    meta.questsDone.add(BAND_QUEST_IDS.B);
     sim.drainEvents();
     expect(sim.riftBandForge({ op: 'rankUp' })).toMatchObject({ ok: true, rank: 'B' });
     expect(logs(sim.drainEvents())).toContain(
@@ -335,9 +360,24 @@ describe('riftBandForge: rank up', () => {
     sim.addItem(RELEASING_SIGIL_ITEM_ID, 1);
     sim.riftBandForge({ op: 'remove', socket: 1 });
     expectRefused(sim, { op: 'insert', socket: 1, gemId: ONYX_SSS }, 'gem_rank_cap');
+    for (const rank of ['A', 'S'] as const) {
+      sim.addItem(RIFT_CORE_IDS[rank], 1);
+      meta.questsDone.add(BAND_QUEST_IDS[rank]);
+    }
     sim.riftBandForge({ op: 'rankUp' });
+    const original = band(meta);
+    original.enchant = 'enchant_ring_strength';
+    original.riftBand!.masterwork = true;
+    original.lootQuality = { version: 1, tier: 2, weights: [10, 20, 30, 40, 50] };
     sim.addItem(RIFT_SETTING_ITEM_IDS.S, 1);
     expect(sim.riftBandForge({ op: 'rankUp' })).toMatchObject({ ok: true, rank: 'S' });
+    expect(band(meta)).toBe(original);
+    expect(original).toMatchObject({
+      rolled: { quality: 'legendary' },
+      lootQuality: { tier: 2 },
+      enchant: 'enchant_ring_strength',
+      riftBand: { masterwork: true, gems: [AMBER_B, null, null, null] },
+    });
     expect(sim.riftBandForge({ op: 'insert', socket: 1, gemId: ONYX_SSS })).toMatchObject({
       ok: true,
     });
@@ -457,5 +497,57 @@ describe('riftBandForge: transmute and patterns', () => {
     sim.useItem(pattern);
     expect(errors(sim.drainEvents())).toEqual(['You already know that recipe.']);
     expect(sim.countItem(pattern)).toBe(1);
+  });
+});
+
+describe('Band Frame replacement', () => {
+  it('uses both properties of one new Frame, preserving the Legendary copy, gems and enchantment', () => {
+    const { meta, sim } = bandWorld();
+    const copy = band(meta);
+    copy.riftBand = { rank: 'S', gems: [ONYX_SSS, null, CRIMSON_B, null], masterwork: true };
+    copy.enchant = 'enchant_ring_strength';
+    sim.addItemInstance(RIFTFORGED_BAND_FRAME_ITEM_ID, {
+      lootQuality: { version: 1, tier: 2, weights: [10, 20, 30, 40, 50] },
+    });
+    const frameSlot = meta.inventory.findIndex((x) => x.itemId === RIFTFORGED_BAND_FRAME_ITEM_ID);
+    const req = { op: 'reframe', frameSlot, preview: '0:1:2:0' } as const;
+    expectRefused(sim, req, 'insufficient_essence');
+    sim.addItem(RIFT_ESSENCE_ITEM_ID, 20);
+    expectRefused(sim, { ...req, preview: '0:1:2:1' }, 'invalid');
+    expectRefused(sim, { ...req, frameSlot: 999 }, 'no_frame');
+    expect(sim.riftBandForge(req)).toMatchObject({ ok: true, rank: 'S', essenceSpent: 10 });
+    expect(band(meta)).toBe(copy);
+    expect(copy.enchant).toBe('enchant_ring_strength');
+    expect(copy.riftBand).toEqual({ rank: 'S', gems: [ONYX_SSS, null, CRIMSON_B, null] });
+    expect(copy.rolled).toMatchObject({
+      quality: 'legendary',
+      stats: { sta: 17, str: 2, critRating: 9 },
+    });
+    expect(copy.lootQuality?.tier).toBe(2);
+    expect(sim.countItem(RIFTFORGED_BAND_FRAME_ITEM_ID)).toBe(0);
+    sim.addItemInstance(RIFTFORGED_BAND_FRAME_ITEM_ID, { rolled: { stats: {}, masterwork: true } });
+    expect(
+      sim.riftBandForge({
+        ...req,
+        frameSlot: meta.inventory.findIndex((x) => x.itemId === RIFTFORGED_BAND_FRAME_ITEM_ID),
+        preview: '2:0:0:1',
+      }).ok,
+    ).toBe(true);
+    expect(copy.lootQuality).toBeUndefined();
+    expect(copy.riftBand.masterwork).toBe(true);
+    expect(copy.rolled?.stats?.sta).toBe(16);
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(0);
+  });
+  it('removes a D gem for just the Sigil', () => {
+    const { sim, meta } = bandWorld();
+    band(meta).riftBand!.gems[0] = AMBER_D;
+    expectRefused(sim, { op: 'remove', socket: 0 }, 'no_sigil');
+    sim.addItem(RELEASING_SIGIL_ITEM_ID, 1);
+    expect(sim.riftBandForge({ op: 'remove', socket: 0 })).toMatchObject({
+      ok: true,
+      essenceSpent: 0,
+    });
+    expect(sim.countItem(AMBER_D)).toBe(1);
+    expect(sim.countItem(RELEASING_SIGIL_ITEM_ID)).toBe(0);
   });
 });

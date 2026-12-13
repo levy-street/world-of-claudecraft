@@ -20,12 +20,17 @@ import { RIFT_ESSENCE_ITEM_ID } from '../../../sim/content/rift/items';
 import type { PlayerEquipmentInstances } from '../../../sim/entity';
 import { lootQualityItemLevelBonus, lootQualityTier } from '../../../sim/loot_quality';
 import {
+  BAND_QUEST_IDS,
+  BAND_RECOVERY_COST,
+  RIFT_CORE_IDS,
+} from '../../../sim/rift/band_quest_data';
+import {
   BEZEL_CLASP_ITEM_ID,
   nextRiftBandRank,
   RELEASING_SIGIL_ITEM_ID,
-  RIFT_CORE_ITEM_ID,
   RIFT_GEM_COLOURS,
   RIFT_GEM_DEFS,
+  RIFT_GEM_REMOVAL_FEE,
   RIFT_GEM_SOCKET_FEE,
   RIFT_GEM_TRANSMUTE_FEE,
   RIFT_SETTING_ITEM_IDS,
@@ -53,6 +58,10 @@ import type { RiftForgeRingSource } from './rift_forge_view';
 
 export interface RiftforgedForgeInput {
   inventory: readonly InvSlot[];
+  highestBandRank?: RiftTier;
+  questsDone?: ReadonlySet<string>;
+  bandLost?: boolean;
+  bandRecoveryReady?: boolean;
   /** Worn slot -> item id (IWorld.equipment). */
   equipment: Partial<Record<EquipSlot, string>>;
   /** Worn slot -> per-copy payload (IWorld.equipmentInstances). */
@@ -121,6 +130,8 @@ export interface RiftBandFrameChoice {
 
 export interface RiftBandForgeOffer {
   hasCore: boolean;
+  rank: RiftTier;
+  fee: number;
   /** Band Frame copies in the bags, newest (highest slot) first. */
   frames: RiftBandFrameChoice[];
   canForge: boolean;
@@ -158,6 +169,7 @@ export interface RiftforgedForgeView {
   sigils: number;
   /** The player's band (bagged first, else worn); null when none is held. */
   band: RiftBandCard | null;
+  frames: RiftBandFrameChoice[];
   /** The forge-band affordance; null when a band is already held. */
   forge: RiftBandForgeOffer | null;
   transmutes: RiftBandTransmuteOption[];
@@ -210,7 +222,7 @@ function bandCard(
   const sockets: RiftBandSocketRow[] = RIFTFORGED_BAND_SOCKETS.map((kind, index) => {
     const id = state.gems[index];
     const gem = id ? (riftGemDef(id) ?? null) : null;
-    const removeFee = gem ? RIFT_GEM_SOCKET_FEE[gem.rank] : null;
+    const removeFee = gem ? RIFT_GEM_REMOVAL_FEE[gem.rank] : null;
     const candidates: RiftBandGemCandidate[] =
       gem || worn
         ? []
@@ -253,7 +265,8 @@ function bandCard(
     nextSettingId,
     nextGemCap: nextRank ? RIFTFORGED_BAND_GEM_CAP[nextRank] : null,
     settingOwned,
-    canRankUp: !worn && settingOwned,
+    canRankUp:
+      !worn && settingOwned && !!nextRank && countOf(inventory, RIFT_CORE_IDS[nextRank]) > 0,
   };
 }
 
@@ -273,21 +286,35 @@ export function buildRiftforgedForgeView(input: RiftforgedForgeInput): Riftforge
   const state = found ? sanitizeRiftforgedBandState(found.instance.riftBand) : null;
   const band = found && state ? bandCard(found, state, owned, wallet, inventory) : null;
 
+  if (band?.nextRank && input.questsDone && !input.questsDone.has(BAND_QUEST_IDS[band.nextRank]))
+    band.canRankUp = false;
   let forge: RiftBandForgeOffer | null = null;
-  if (!band) {
-    const frames: RiftBandFrameChoice[] = [];
-    inventory.forEach((slot, slotIndex) => {
-      if (slot.itemId !== RIFTFORGED_BAND_FRAME_ITEM_ID || slot.count <= 0) return;
-      frames.push({
-        slotIndex,
-        instance: slot.instance,
-        masterwork: slot.instance?.rolled?.masterwork === true,
-        qualityTier: lootQualityTier(slot.instance),
-      });
+  const frames: RiftBandFrameChoice[] = [];
+  inventory.forEach((slot, slotIndex) => {
+    if (slot.itemId !== RIFTFORGED_BAND_FRAME_ITEM_ID || slot.count <= 0 || slot.instance?.locked)
+      return;
+    frames.push({
+      slotIndex,
+      instance: slot.instance,
+      masterwork: slot.instance?.rolled?.masterwork === true,
+      qualityTier: lootQualityTier(slot.instance),
     });
-    frames.reverse();
-    const hasCore = countOf(inventory, RIFT_CORE_ITEM_ID) > 0;
-    forge = { hasCore, frames, canForge: hasCore && frames.length > 0 };
+  });
+  frames.reverse();
+  if (!band && (!input.highestBandRank || input.bandLost)) {
+    const rank = input.highestBandRank ?? 'C';
+    const fee = input.highestBandRank ? BAND_RECOVERY_COST[rank] : 0;
+    const hasCore =
+      (!input.questsDone || input.questsDone.has(BAND_QUEST_IDS[rank])) &&
+      (!fee || input.bandRecoveryReady === true) &&
+      countOf(inventory, RIFT_CORE_IDS[rank]) > 0;
+    forge = {
+      hasCore,
+      frames,
+      rank,
+      fee,
+      canForge: hasCore && frames.length > 0 && wallet.essence >= fee,
+    };
   }
 
   const transmutes: RiftBandTransmuteOption[] = owned.map(({ gem, count }) => {
@@ -308,5 +335,5 @@ export function buildRiftforgedForgeView(input: RiftforgedForgeInput): Riftforge
     known: isKnown(colour),
   }));
 
-  return { ...wallet, band, forge, transmutes, patterns };
+  return { ...wallet, band, frames, forge, transmutes, patterns };
 }

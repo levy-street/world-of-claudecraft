@@ -62,6 +62,11 @@ export function parseRiftBandForgeRequest(msg: ForgeMessage): RiftBandForgeReque
       const frameSlot = parseFrameSlot(msg.frameSlot);
       return frameSlot === null ? null : { op: 'forge', frameSlot };
     }
+    case 'reframe': {
+      const frameSlot = parseFrameSlot(msg.frameSlot);
+      const preview = parseId(msg.preview);
+      return frameSlot === null || !preview ? null : { op: 'reframe', frameSlot, preview };
+    }
     case 'insert': {
       const socket = parseSocket(msg.socket);
       const gemId = parseId(msg.gem);

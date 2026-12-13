@@ -7,10 +7,10 @@
 // The gem records are generated from RIFT_GEM_DEFS so the id, name and table
 // can never disagree. The three A-rank secondary gems already exist as the
 // legacy rift_gem_crimson / azure / verdant (items.ts) and are skipped here.
+import { RIFT_CORE_IDS } from '../../rift/band_quest_data';
 import {
   BEZEL_CLASP_ITEM_ID,
   RELEASING_SIGIL_ITEM_ID,
-  RIFT_CORE_ITEM_ID,
   RIFT_GEM_COLOURS,
   RIFT_GEM_DEFS,
   RIFT_GEM_RANK_PREFIX,
@@ -101,19 +101,27 @@ export const RIFTFORGED_BAND_ITEMS: Record<string, ItemDef> = {
     noVendorSell: true,
     noMarketList: true,
   },
-  // Dropped to a race winner who holds no band and no Core; spent at the
-  // Riftwright to forge the band. Bound and unsellable, like a quest item.
-  [RIFT_CORE_ITEM_ID]: {
-    id: RIFT_CORE_ITEM_ID,
-    name: 'Rift Core',
-    kind: 'quest',
-    quality: 'epic',
-    soulbound: true,
-    noVendorSell: true,
-    noMarketList: true,
-    unique: true,
-    sellValue: 0,
-  },
+  ...Object.fromEntries(
+    (['C', 'B', 'A', 'S'] as const).map((rank) => [
+      RIFT_CORE_IDS[rank],
+      {
+        id: RIFT_CORE_IDS[rank],
+        name: {
+          C: 'Rift Core',
+          B: 'Condensed Rift Core',
+          A: 'Resonating Rift Core',
+          S: 'Prismatic Rift Core',
+        }[rank],
+        kind: 'quest',
+        quality: 'epic',
+        soulbound: true,
+        noVendorSell: true,
+        noMarketList: true,
+        unique: true,
+        sellValue: 0,
+      } satisfies ItemDef,
+    ]),
+  ),
   // The Jewelcrafting half of the band. A masterwork craft (+1 Stamina) and
   // the loot-quality tier ride this copy into the band it forges.
   [RIFTFORGED_BAND_FRAME_ITEM_ID]: {

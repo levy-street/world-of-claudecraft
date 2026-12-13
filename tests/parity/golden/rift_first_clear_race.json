@@ -3413,8 +3413,8 @@
       "tick": 60,
       "time": 3,
       "nextId": 1060,
-      "state": "7ffa8a51",
-      "events": "3279c232",
+      "state": "86f5ee67",
+      "events": "4937efdb",
       "rng": {
         "draws": 462,
         "digest": "6d008a93"
@@ -3424,7 +3424,7 @@
       "tick": 67,
       "time": 3.35,
       "nextId": 1060,
-      "state": "941cbb2a",
+      "state": "861a7276",
       "events": "741638a5",
       "rng": {
         "draws": 525,
@@ -3477,7 +3477,6 @@
               "baked_bread",
               "eastbrook_buckler",
               "recruit_tunic",
-              "rift_core",
               "rift_essence",
               "rift_gem_ivory_sss",
               "worn_sword",
@@ -3563,10 +3562,6 @@
             {
               "count": 1,
               "itemId": "rift_gem_ivory_sss"
-            },
-            {
-              "count": 1,
-              "itemId": "rift_core"
             },
             {
               "count": 2,
@@ -4261,7 +4256,7 @@
       "tick": 67,
       "time": 3.35,
       "nextId": 1060,
-      "state": "941cbb2a",
+      "state": "861a7276",
       "events": "741638a5",
       "rng": {
         "draws": 525,
@@ -4314,7 +4309,6 @@
               "baked_bread",
               "eastbrook_buckler",
               "recruit_tunic",
-              "rift_core",
               "rift_essence",
               "rift_gem_ivory_sss",
               "worn_sword",
@@ -4400,10 +4394,6 @@
             {
               "count": 1,
               "itemId": "rift_gem_ivory_sss"
-            },
-            {
-              "count": 1,
-              "itemId": "rift_core"
             },
             {
               "count": 2,

@@ -6912,12 +6912,21 @@ export const hudChromeStrings = {
       heading: 'Riftforged Band',
       forgeIntro: 'Forge a Riftforged Band from a Rift Core and a Band Frame.',
       coreReady: 'Rift Core: ready',
-      coreMissing: 'Rift Core: missing. A ranked Rift first clear grants one.',
+      coreMissing: 'Rift Core: missing. Ask Maelis about your quest.',
       frameMissing: 'Band Frame: missing. Jewelcrafters craft it.',
       frameOption: '{name}, bag slot {slot}',
       frameOptionMasterwork: '{name}, bag slot {slot}, masterwork',
       framePickAria: 'Band Frame to use',
       forgeBtn: 'Forge band',
+      recover: 'Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.',
+      reframeHeading: 'Replace Frame',
+      markedFrame: '{quality} masterwork (+{amount} Stamina)',
+      plainFrame: '{quality} (+{amount} Stamina)',
+      frameCompare: 'Current Frame: {old}. Replacement: {next}.',
+      frameKeeps: 'Your rank, gems and enchantment stay on the band.',
+      loseMark: 'You will lose the masterwork bonus.',
+      loseQuality: 'The replacement has lower quality.',
+      replace: 'Replace Frame ({fee} essence)',
       rank: 'Rank {rank}',
       gemCap: 'Holds gems up to rank {cap}',
       consumablesHint: 'Each insert spends a Bezel Clasp, each removal a Releasing Sigil.',
@@ -6932,7 +6941,7 @@ export const hudChromeStrings = {
       insertBtn: 'Insert',
       noFittingGems: 'No fitting gems in your bags',
       removeBtn: 'Remove ({fee} essence)',
-      rankUpLine: 'Rank up to {rank}: spends {setting}, holds gems up to rank {cap}',
+      rankUpLine: 'Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.',
       rankUpBtn: 'Rank up',
       rankMax: 'Highest rank reached',
       transmuteHeading: 'Transmute a gem',
@@ -6982,6 +6991,7 @@ export const hudChromeStrings = {
       },
       done: {
         forge: 'Forged your Riftforged Band.',
+        reframe: 'Replaced your Band Frame.',
         insert: 'Socketed {gem}.',
         remove: 'Removed {gem}. It is back in your bags.',
         rankUp: 'Your band is now rank {rank}.',
@@ -7011,6 +7021,7 @@ export const hudChromeStrings = {
     // rank, the highest gem rank it holds, then one line per socket in layout
     // order (two main, two secondary). {gem} is the gem's localized item name,
     // {bonus} the already-localized "+N Stat" line it grants.
+    bandOfTranscendence: 'Band of Transcendence',
     riftforgedRank: '{rank}-rank Riftforged Band',
     riftforgedGemCap: 'Holds gems up to {rank} rank',
     riftforgedSocketEmptyMain: 'Empty main socket',
@@ -7034,8 +7045,14 @@ export const hudChromeStrings = {
     // the localized hudChrome.riftForge.band.colour.* name.
     riftforgedCoreUse:
       'Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band',
-    riftforgedCoreSource:
-      'Granted when you win a rift first clear while you hold no Riftforged Band and no Rift Core',
+    riftforgedCoreSource: 'Complete the rank {rank} Rift race quest for Maelis to earn this Core.',
+    riftforgedUpgradeCore:
+      'Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.',
+    riftforgedRecovery:
+      'To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.',
+    riftforgedReplace:
+      'Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.',
+    riftforgedNeedsCore: 'Also consumes {core} from the Riftwright’s quest.',
     riftforgedFrameUse:
       'Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band',
     riftforgedFrameCarry:

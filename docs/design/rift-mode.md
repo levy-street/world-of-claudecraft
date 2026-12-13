@@ -98,9 +98,9 @@ rule that no untrusted remote URL enters entity wire data.
 
 ## Progression
 
-**New bands are the Riftforged Band** (`docs/design/riftforged-band.md`): a race
-win grants a Rift Core, the Riftwright forges it with a crafted Band Frame into a
-ranked four-socket band, and Settings rank it up. The first-clear Riftbound band
+**New bands are the Riftforged Band** (`docs/design/riftforged-band.md`): Maelis
+awards a Core for each ranked race quest. Forge the first with a crafted Band Frame
+and each later Core with a matching Setting. The first-clear Riftbound band
 drop described below is retired; what follows is the LEGACY band, kept because the
 three `riftbound_band_of_*` shells still load, work and take the three A-rank
 secondary gems. The first-clear rewards now follow the Riftforged spec's "Rift

@@ -175,6 +175,10 @@ storage-rich whole-character fixture to 262,949 bytes and the gear-heavy
 envelope to 271,233, so the warning threshold moved one more 32 KiB step to
 **294,912 bytes (288 KiB)**. Still a warning only.
 
+The Band of Transcendence chain adds 388 bytes to both fixtures through
+three Core discoveries, eight quest ids and five deeds. The measured values
+are 263,337 and 271,621 bytes. The warning threshold stays unchanged.
+
 The database review approved the **229,376-byte (224 KiB)** warning threshold,
 the next 32 KiB step above this measurement. It leaves 20,115 bytes of headroom
 and remains one 32 KiB step below the 256 KiB guild-bank scale. The previous

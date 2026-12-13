@@ -10,13 +10,16 @@
 // Rift Core, the Band Frame, the rank-up Settings, the two Forge consumables
 // and the transmute patterns) states what it is spent on, read off the same
 // live tables the Forge (rift/riftforged_forge.ts) charges.
+
 import { ITEMS } from '../sim/data';
+import { BAND_RECOVERY_COST, RIFT_CORE_IDS } from '../sim/rift/band_quest_data';
 import {
+  BAND_REFRAME_FEE,
   BEZEL_CLASP_ITEM_ID,
   nextRiftBandRank,
   RELEASING_SIGIL_ITEM_ID,
   RIFT_BAND_RANKS,
-  RIFT_CORE_ITEM_ID,
+  RIFT_GEM_REMOVAL_FEE,
   RIFT_GEM_SOCKET_FEE,
   RIFT_GEM_TRANSMUTE_FEE,
   RIFT_SETTING_ITEM_IDS,
@@ -71,7 +74,14 @@ export function riftforgedBandTooltipLines(instance?: ItemInstancePayload): stri
     `<div class="tt-sub" style="color:var(--gold)">${esc(
       t('hudChrome.itemTooltip.riftforgedOnePerCharacter'),
     )}</div>` +
-    subLine(t('hudChrome.itemTooltip.riftforgedRank', { rank: band.rank })) +
+    subLine(
+      t(
+        band.rank === 'S'
+          ? 'hudChrome.riftForge.band.rank'
+          : 'hudChrome.itemTooltip.riftforgedRank',
+        { rank: band.rank },
+      ),
+    ) +
     subLine(
       t('hudChrome.itemTooltip.riftforgedGemCap', { rank: RIFTFORGED_BAND_GEM_CAP[band.rank] }),
     );
@@ -96,6 +106,7 @@ export function riftforgedBandTooltipLines(instance?: ItemInstancePayload): stri
       ),
     );
   });
+  if (band.rank === 'S') html += descLine(t('riftwalk.description'));
   return html;
 }
 
@@ -166,14 +177,29 @@ function settingStep(itemId: string): { from: RiftTier; to: RiftTier } | null {
  *  Releasing Sigil and the transmute patterns ('' for any other item). */
 export function riftforgedItemTooltipLines(item: ItemDef): string {
   const id = item.id;
-  if (id === RIFT_CORE_ITEM_ID)
+  const rank = RIFT_BAND_RANKS.find((r) => RIFT_CORE_IDS[r] === id);
+  if (rank)
     return (
-      descLine(t('hudChrome.itemTooltip.riftforgedCoreUse', { rank: FORGED_BAND_RANK })) +
-      subLine(t('hudChrome.itemTooltip.riftforgedCoreSource'))
+      descLine(
+        rank === 'C'
+          ? t('hudChrome.itemTooltip.riftforgedCoreUse', { rank })
+          : t('hudChrome.itemTooltip.riftforgedUpgradeCore', {
+              rank,
+              setting: itemDisplayName(ITEMS[RIFT_SETTING_ITEM_IDS[rank]]),
+            }),
+      ) +
+      subLine(t('hudChrome.itemTooltip.riftforgedCoreSource', { rank })) +
+      subLine(
+        t('hudChrome.itemTooltip.riftforgedRecovery', {
+          rank,
+          fee: itemNumber(BAND_RECOVERY_COST[rank]),
+        }),
+      )
     );
   if (id === RIFTFORGED_BAND_FRAME_ITEM_ID)
     return (
       descLine(t('hudChrome.itemTooltip.riftforgedFrameUse', { rank: FORGED_BAND_RANK })) +
+      subLine(t('hudChrome.itemTooltip.riftforgedReplace', { fee: itemNumber(BAND_REFRAME_FEE) })) +
       subLine(
         t('hudChrome.itemTooltip.riftforgedFrameCarry', {
           value: itemNumber(RIFTFORGED_BAND_MASTERWORK_STAMINA),
@@ -188,13 +214,18 @@ export function riftforgedItemTooltipLines(item: ItemDef): string {
   if (id === RELEASING_SIGIL_ITEM_ID)
     return (
       descLine(t('hudChrome.itemTooltip.riftforgedSigilUse')) +
-      essenceFeeLine('hudChrome.itemTooltip.riftforgedEssenceFee', RIFT_GEM_SOCKET_FEE)
+      essenceFeeLine('hudChrome.itemTooltip.riftforgedEssenceFee', RIFT_GEM_REMOVAL_FEE)
     );
   const step = settingStep(id);
   if (step) {
     const { from, to } = step;
     return (
       descLine(t('hudChrome.itemTooltip.riftforgedSettingUse', { from, to })) +
+      subLine(
+        t('hudChrome.itemTooltip.riftforgedNeedsCore', {
+          core: itemDisplayName(ITEMS[RIFT_CORE_IDS[to]]),
+        }),
+      ) +
       subLine(
         t('hudChrome.itemTooltip.riftforgedSettingResult', {
           value: itemNumber(RIFTFORGED_BAND_STAMINA[to] - RIFTFORGED_BAND_STAMINA[from]),

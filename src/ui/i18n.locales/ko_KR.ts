@@ -7762,7 +7762,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': '균열장인 마엘리스',
   'entities.npcs.riftwright_maelis.title': '균열 화로장',
   'entities.npcs.riftwright_maelis.greeting':
-    '균열이 남기는 것은 폐허만이 아니라네, {className}. 균열을 봉인하는 경주에서 이기면 균열의 핵을 얻어 나올 수도 있지. 그것을 보석세공사가 만든 반지 틀과 함께 가져오면 균열 단조 반지를 벼려 주겠네. 균열 받침으로 등급을 올리고, 베젤 걸쇠로 보석을 박고, 해방의 인장으로 보석을 빼낸다네. 내가 작업하는 동안 반지는 가방에 넣어 두게.',
+    '균열이 남기는 것은 폐허만이 아니라네, {className}. 20레벨이 되면 내 시험에 도전할 수 있지. 각 등급의 경주에서 이기면 돌아와서 핵을 받아 가게. 우선 보석세공사에게 반지 틀을 구하고, 등급을 올릴 때마다 핵과 각인사가 만든 균열 받침을 가져오게. 핵을 잃어버리면 화로를 열어 되찾을 수 있네. 내가 작업하는 동안 반지는 가방에 넣어 두게.',
   'entities.mobs.riftspawn.name': '균열의 산물',
   'entities.mobs.breach_wretch.name': '균열의 비루한 것',
   'entities.mobs.void_stalker.name': '공허 추적자',
@@ -14075,7 +14075,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemTooltip.riftforgedCoreUse':
     '균열의 화로에서 반지 틀과 함께 단조하여 {rank} 등급 균열 단조 반지를 만듭니다',
   'hudChrome.itemTooltip.riftforgedCoreSource':
-    '균열 단조 반지와 균열의 핵을 모두 가지고 있지 않을 때 균열 첫 완파에서 승리하면 얻습니다',
+    '마엘리스의 {rank}등급 균열 경주 퀘스트를 완료하면 이 핵을 얻습니다.',
   'hudChrome.itemTooltip.riftforgedFrameUse':
     '균열의 화로에서 균열의 핵과 함께 단조하여 {rank} 등급 균열 단조 반지를 만듭니다',
   'hudChrome.itemTooltip.riftforgedFrameCarry':
@@ -14110,8 +14110,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.heading': '균열 단조 반지',
   'hudChrome.riftForge.band.forgeIntro': '균열의 핵과 반지 틀로 균열 단조 반지를 단조합니다.',
   'hudChrome.riftForge.band.coreReady': '균열의 핵: 준비됨',
-  'hudChrome.riftForge.band.coreMissing':
-    '균열의 핵: 없음. 등급 균열을 처음 완파하면 하나를 얻습니다.',
+  'hudChrome.riftForge.band.coreMissing': '균열의 핵: 없음. 마엘리스에게 퀘스트에 대해 물어보세요.',
   'hudChrome.riftForge.band.frameMissing': '반지 틀: 없음. 보석세공사가 제작합니다.',
   'hudChrome.riftForge.band.frameOption': '{name}, 가방 칸 {slot}',
   'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, 가방 칸 {slot}, 걸작',
@@ -14130,7 +14129,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.noFittingGems': '가방에 맞는 보석이 없습니다',
   'hudChrome.riftForge.band.removeBtn': '빼기 (정수 {fee})',
   'hudChrome.riftForge.band.rankUpLine':
-    '{rank}등급으로 승급: {setting} 소모, {cap}등급까지의 보석을 박을 수 있음',
+    '{rank}등급으로 승급하려면 {core} 및 {setting} 필요. {cap}등급까지의 보석을 박을 수 있습니다.',
   'hudChrome.riftForge.band.rankUpBtn': '승급',
   'hudChrome.riftForge.band.rankMax': '최고 등급 도달',
   'hudChrome.riftForge.band.transmuteHeading': '보석 변환',
@@ -18162,7 +18161,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     '명예는 다른 플레이어와 싸워서 받는 것이며, 명예 병참장교인 이스트브룩의 퓨리와 하이워치의 전쟁원수 드레이븐 콜이 오직 명예로만 살 수 있는 워페어 상점을 지킵니다. 방어구 계열 전부와 장신구, 그리고 동전 상인은 취급하지 않는 무기들이 그곳에 있습니다. 명예 자체를 어떻게 얻는지는 투기장 페이지에서 다룹니다.',
   'guide.gear.sourcesRifts':
-    '최고 레벨에 이르면 균열이 출처를 하나 더 더해 줍니다. 균열은 경주입니다. 가장 먼저 하나를 완파한 파티가 그 보상을 가져갑니다. 그 최초 완파는 공략이 남기는 다른 모든 것 위에 장비를 얹어 주며, 그중에는 여러분의 직업 역할에 맞춰 깎아 낸 균열결속 반지도 있습니다. 세계 어디에서도 찾을 수 없는 반지입니다. 두 번째로 끝낸 파티도 자기 공략은 온전히 마치고 완파 기록도 그대로 가져가며, 잃는 것은 최초 완파 보상뿐입니다. 경주 자체는 균열 페이지에서 다룹니다.',
+    '최고 레벨에 이르면 균열에서도 장비를 얻을 수 있습니다. 균열은 가장 먼저 완파한 파티가 보상을 차지하는 경주입니다. 경주 전에 균열장인 마엘리스에게 시험을 받으세요. 지정된 등급의 경주에서 승리하고 돌아가면 균열 단조 반지를 제작하거나 강화할 때 쓰는 핵을 받습니다. 두 번째로 도착한 파티도 공략을 끝까지 마치고 완파 기록을 남길 수 있지만 최초 완파 보상은 받지 못합니다. 경주에 대한 자세한 내용은 균열 페이지에서 확인하세요.',
   'guide.glossary.chronicleDef':
     '한 지역이 간직한 업적 모음으로, 그 고장의 연대기 기록관이 장으로 나누어 엮어 둡니다. 여러 장은 마음에 드는 순서대로 진행하면 됩니다.',
   'guide.glossary.chronicleTerm': '연대기',
@@ -18482,13 +18481,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '모든 균열에는 C, B, A, S의 등급이 매겨지고 그 등급은 알림에 함께 실리므로, 마을을 떠나기 전에 무엇을 향해 걸어가는지 알 수 있습니다. C가 가장 순하고 B와 A로 갈수록 올라가며, S는 균열이 다다를 수 있는 가장 험한 단계입니다. 조절되는 것은 등급뿐입니다. 등급은 층이 얼마나 사나운지를 정하고 그 밖의 무엇도 바꾸지 않으므로, C 균열은 작은 균열이 아니라 손길이 가벼운 같은 모양의 공략입니다.',
   'guide.riftsPage.ranksHeading': '네 가지 등급',
   'guide.riftsPage.rewardsBody':
-    '보상을 주는 것은 균열에서 살아남는 일이 아니라 균열을 봉인하는 일입니다. 균열을 가장 먼저 무너뜨리면 그 등급에 견주는 인스턴스 콘텐츠만큼의 보상이 나오므로, 높은 등급일수록 험한 공략의 값어치를 합니다. 봉인은 또한 그 자리에 있던 모두의 손에 균열결속 반지를 쥐여 줍니다. 직업의 역할에 맞게 재단된, 당신만의 것입니다. 그 밖에 균열 정수와 균열 보석도 가방에 남습니다. 귀환의 길 옆에는 맨 아래의 존재가 봉인된 상자를 남기며, 탐굴 상자에서 익힌 것과 같은 열쇠공의 길 자물쇠 따기로 파티가 열어 추가 전리품을 챙길 수 있으니, 서두른 손보다 깔끔하고 참을성 있는 손이 더 많이 가져갑니다. 두 번째로 도착한 파티에게는 그중 무엇도 돌아가지 않습니다. 경쟁에서 지면 내려오는 길에 적들이 떨어뜨린 것만 남습니다. 업적의 서만이 예외로, 어느 쪽이든 당신의 공략을 인정하며, 첫 균열을 닫는 업적과 S등급 균열을 쓰러뜨리는 업적이 준비되어 있습니다.',
+    '균열을 가장 먼저 봉인한 파티는 등급에 걸맞은 보상을 받습니다. 승자 모두에게 균열 정수가 주어지며 균열 보석도 얻을 수 있습니다. 우두머리의 시체에는 가끔 변환 도안이나 비장해 둔 장비가 남습니다. 돌아가는 길목에 남은 봉인된 상자도 열어 보세요. 탐굴 상자에서 익힌 열쇠공의 길로 차분하게 자물쇠를 따면 추가 전리품을 얻습니다. 경주에서 진 파티는 내려오는 길에 적들이 떨어뜨린 것만 가져갈 수 있습니다. 단, 업적의 서에는 승패와 관계없이 완파가 기록됩니다. 첫 균열 봉인과 S등급 균열 완파에는 각각 업적이 있습니다.',
   'guide.riftsPage.rewardsHeading': '무엇을 들고 나오나',
   'guide.riftsPage.trackerBody':
     '안에 있는 동안 화면 한쪽의 작은 띠가 길잡이가 되어 줍니다. 전체 몇 층 가운데 지금 몇 층인지, 그리고 실시간 카운트다운이 표시됩니다. 그 카운트다운은 주의해서 읽으세요. 당신의 공략 시간이 끝나 가는 것이 아니라, 바깥 세계의 입구가 새 파티에게 닫히는 시간이니까요. 일단 들어온 뒤에는 파티가 원하는 만큼 시간을 들여 균열을 끝까지 풀어 갈 수 있습니다.',
   'guide.riftsPage.forgeHeading': '균열의 화로',
   'guide.riftsPage.forgeBody':
-    '등급 균열의 첫 완파가 만들어 내는 반지는 받은 순간에 완성된 것이 아닙니다. 파샤 해안의 감시 초원, 갈매기항에서 해안을 따라 올라간 곳의 파열 학자 곁에서 화로를 지키는 균열장인 마엘리스가 반지의 아이템 레벨을 한 단계씩 끌어올리고, 균열이 떨어뜨리는 색색의 보석을 홈에 박아 줍니다. 보석의 색은 각각 하나의 전투 능력치입니다. 홈이 가득 찬 반지는 새 보석이 가장 오래된 보석을 대체하므로 나중에 다시 조정할 수 있습니다. 그 대가는 모두 균열의 정수와 균열 보석입니다. 균열 우두머리에게서 떨어지고 자유롭게 거래되는 화로 통화이니, 모자란 정수는 친구가 건네줄 수 있습니다. 가져가기 전에 반지를 벗으세요. 그녀는 가방 안에 있는 것만 다루며, 당신이 화로 곁에 서 있지 않으면 아무것도 하지 않습니다.',
+    '20레벨이 되면 파샤 해안의 갈매기항에서 해변을 따라 올라가 감시 초원의 균열장인 마엘리스와 대화하세요. 퀘스트를 받고 C등급 균열 경주에서 승리한 뒤 돌아가면 균열의 핵을 받습니다. 보석세공사가 만든 반지 틀을 가져가면 균열 단조 반지를 만들 수 있습니다. 승급할 때마다 다음 경주 퀘스트에서 얻은 핵과 각인사가 만든 해당 등급의 균열 받침이 필요합니다. 전설 아이템인 초월의 반지를 착용하면 균열 걷기로 화로에 돌아올 수 있습니다. 마엘리스는 반지 틀을 교체하거나 잃어버린 반지를 원래 등급으로 복원해 줍니다. 반지에는 주 능력치와 전투 평점을 위한 소켓이 두 개씩 있습니다. 경주에서 승리하면 다양한 등급의 균열 보석을 얻을 수 있으며 자유롭게 거래할 수 있습니다. 보석을 박을 때는 베젤 걸쇠를, 뺄 때는 해방의 인장을 소모합니다. 균열 정수 비용은 보석 등급에 따라 다릅니다. 변환 도안을 배우면 마엘리스가 보석을 해당 색으로 바꿔 줍니다. 반지는 귀속되며 캐릭터당 하나만 소유할 수 있습니다. 기존 균열결속 반지도 계속 사용할 수 있고 원래의 세 가지 보석을 박을 수 있습니다. 작업을 맡기려면 반지를 벗어 가방에 넣고 화로 곁에 서세요.',
   'guide.riftsPage.trackerHeading': '화면의 추적기',
   'guide.riftsPage.whatBody':
     '던전은 장소입니다. 늘 있던 자리에 있고, 구석구석 알게 될 때까지 익히게 됩니다. 탐굴은 게시판에서 시작하는 짧고 사적인 하강로로, 1인이나 2인에 맞게 재단되어 있습니다. 균열은 둘 중 어느 쪽도 아닙니다. 예고 없이 세계 한복판에서 스스로 열리고, 그 안의 모든 것은 열리는 그 순간 생성됩니다. 아무도 당신에게 공략 경로를 건네줄 수 없습니다. 이 균열을 내려가 본 사람이 아직 없으니까요. 다른 둘처럼 인스턴스이므로 안에서 마주치는 것은 당신과 파티만의 것이지만, 발견되기를 기다리는 대신 당신을 찾아오는 이 게임 유일한 인스턴스 콘텐츠입니다.',
@@ -25896,4 +25895,77 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.rift_gem_crimson_sss.name': '초월한 진홍빛 균열 보석',
   'entities.items.rift_gem_azure_sss.name': '초월한 푸른빛 균열 보석',
   'entities.items.rift_gem_verdant_sss.name': '초월한 초록빛 균열 보석',
+  'riftwalk.name': '균열 걷기',
+  'riftwalk.description':
+    '균열 걷기를 시전해 파샤 해안의 감시 초원에 있는 균열의 화로로 돌아갑니다. 시전 중에는 반지를 착용한 채 전투를 피해야 합니다. 시전 시간 10초, 재사용 대기시간 15분.',
+  'hudChrome.riftForge.band.recover':
+    '{core}, 반지 틀, 균열 정수 {fee}개로 {rank}등급 반지를 복원합니다.',
+  'hudChrome.riftForge.band.reframeHeading': '반지 틀 교체',
+  'hudChrome.riftForge.band.markedFrame': '{quality} 걸작 (체력 +{amount})',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (체력 +{amount})',
+  'hudChrome.riftForge.band.frameCompare': '현재 틀: {old}. 교체할 틀: {next}.',
+  'hudChrome.riftForge.band.frameKeeps': '반지의 등급과 보석, 마법부여는 유지됩니다.',
+  'hudChrome.riftForge.band.loseMark': '걸작 보너스가 사라집니다.',
+  'hudChrome.riftForge.band.loseQuality': '교체할 틀의 품질이 더 낮습니다.',
+  'hudChrome.riftForge.band.replace': '틀 교체 (정수 {fee})',
+  'hudChrome.riftForge.band.done.reframe': '반지 틀을 교체했습니다.',
+  'hudChrome.itemTooltip.bandOfTranscendence': '초월의 반지',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    '균열의 화로에서 {setting}와(과) 결합하여 반지를 {rank}등급으로 올립니다.',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    '잃어버린 {rank}등급 반지를 복원하려면 이 핵과 반지 틀, 균열 정수 {fee}개를 화로로 가져가세요.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    '균열 정수 {fee}개를 소모하여 기존 반지의 틀을 교체합니다. 품질과 걸작 표식 모두 새 틀의 것을 따릅니다.',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': '균열장인의 퀘스트로 얻은 {core}도 소모합니다.',
+  'entities.items.condensed_rift_core.name': '응축된 균열의 핵',
+  'entities.items.resonating_rift_core.name': '공명하는 균열의 핵',
+  'entities.items.prismatic_rift_core.name': '오색 균열의 핵',
+  'entities.quests.q_band_fracture.title': '현실의 균열',
+  'entities.quests.q_band_fracture.text':
+    '모루 위에 손을 펼쳐 보게, {playerName}. 끌어당기는 힘이 느껴지나? 균열은 닫힐 때 자신의 일부를 남기지. C등급 균열을 봉인하는 경주에서 이기면 여기 감시 초원에서 마지막 불꽃을 잡아 주겠네.',
+  'entities.quests.q_band_fracture.completion':
+    '자, 아직 따뜻하지? 보석세공사에게 반지 틀을 만들어 달라고 하게. 그 틀과 이 균열의 핵을 내 화로로 가져오면 불꽃이 깃들 곳을 마련해 주겠네.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'C등급 균열 경주에서 승리',
+  'entities.quests.q_band_tempered.title': '균열의 담금질',
+  'entities.quests.q_band_tempered.text':
+    '금속에 실금이 보이나? 더 강한 핵이 있으면 벌어진 틈을 메울 수 있네. B등급 균열 경주에서 이기고 모루의 울림이 가시기 전에 돌아오게.',
+  'entities.quests.q_band_tempered.completion':
+    '깔끔한 봉인이군, {playerName}. 각인사가 만든 B등급 균열 받침으로 이 응축된 균열의 핵을 반지에 끼우게. 보석은 그대로 두어도 되네.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'B등급 균열 경주에서 승리',
+  'entities.quests.q_band_beyond.title': '장막 너머',
+  'entities.quests.q_band_beyond.text':
+    '예전에는 어느 균열에서나 갈매기항의 종소리가 들렸지. 이제는 가 본 적도 없는 곳의 종소리가 들린다네. A등급 균열을 가장 먼저 봉인하고 그 소리를 감시 초원으로 가져오게.',
+  'entities.quests.q_band_beyond.completion':
+    '자네도 들었나? 이 공명하는 균열의 핵에 그 메아리가 남아 있네. 각인사가 만든 A등급 균열 받침과 반지를 화로로 가져오게.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'A등급 균열 경주에서 승리',
+  'entities.quests.q_band_heart.title': '균열의 심장',
+  'entities.quests.q_band_heart.text':
+    '마지막으로 가르쳐 줄 재주가 하나 있네. 자네가 봉인한 균열은 모두 집으로 돌아오는 길을 기억하고 있지. S등급 균열 경주에서 이기면 그 길을 따라가는 법을 알려 주겠네.',
+  'entities.quests.q_band_heart.completion':
+    '이 오색 균열의 핵을 들여다보게. 저 안에 우리 초원이 보이지? 각인사가 만든 S등급 균열 받침과 함께 반지에 벼려 넣게. 어디로 가든 균열 걷기로 우리 곁에 돌아올 수 있을 걸세.',
+  'entities.quests.q_band_heart.objectives.0.label': 'S등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_c.title': '잃어버린 것',
+  'entities.quests.q_band_recover_c.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. C등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 5개를 내 화로로 가져오게. 새로 만든 반지는 C등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_c.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 5개가 필요하네.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'C등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_b.title': '잃어버린 것',
+  'entities.quests.q_band_recover_b.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. B등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 10개를 내 화로로 가져오게. 새로 만든 반지는 B등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_b.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 10개가 필요하네.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'B등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_a.title': '잃어버린 것',
+  'entities.quests.q_band_recover_a.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. A등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 15개를 내 화로로 가져오게. 새로 만든 반지는 A등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_a.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 15개가 필요하네.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'A등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_s.title': '잃어버린 것',
+  'entities.quests.q_band_recover_s.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. S등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 20개를 내 화로로 가져오게. 새로 만든 반지는 S등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_s.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 20개가 필요하네.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'S등급 균열 경주에서 승리',
 };

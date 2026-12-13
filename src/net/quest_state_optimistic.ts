@@ -20,7 +20,9 @@
 // optimism reconciled the moment a real snapshot lands and clears
 // `pendingQuestCommands` (see `ClientWorld.applySnapshot`); the server still
 // authoritatively resolves the turn-in itself.
+
 import type { ArchetypeState } from '../sim/professions/archetype';
+import type { BandProgress } from '../sim/rift/band_quest_data';
 import { computeQuestState } from '../sim/sim';
 import type { PlayerClass, QuestProgress, QuestState } from '../sim/types';
 
@@ -34,6 +36,7 @@ export function optimisticQuestState(
   // The server-computed work-order cooldown set, mirrored via cprof.
   withinCadence?: ReadonlySet<string>,
   playerClass?: PlayerClass,
+  band?: BandProgress,
 ): QuestState {
   let effectiveDone = questsDone;
   if (pendingQuestCommands.size > 0) {
@@ -52,6 +55,7 @@ export function optimisticQuestState(
     professionState,
     withinCadence,
     playerClass,
+    band,
   );
   const pending = pendingQuestCommands.get(questId);
   if (

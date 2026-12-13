@@ -23,13 +23,18 @@ import { playerHoldsQuestItem } from '../quests/quest_item_presence';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { InvSlot, ItemInstancePayload } from '../types';
+import { compareBandFrames, replaceBandFrame } from './band_frame';
+import { BAND_RECOVERY_COST, RIFT_CORE_IDS } from './band_quest_data';
+import { bandForgeRank, canRankUpBand, recordBandForged } from './band_quests';
 import { nearRiftForge, RIFT_FORGE_TOO_FAR_TEXT } from './forge_gate';
 import {
+  BAND_OF_TRANSCENDENCE_NAME,
+  BAND_REFRAME_FEE,
   BEZEL_CLASP_ITEM_ID,
   nextRiftBandRank,
   RELEASING_SIGIL_ITEM_ID,
-  RIFT_CORE_ITEM_ID,
   RIFT_GEM_COLOURS,
+  RIFT_GEM_REMOVAL_FEE,
   RIFT_GEM_SOCKET_FEE,
   RIFT_GEM_TRANSMUTE_FEE,
   RIFT_SETTING_ITEM_IDS,
@@ -44,6 +49,7 @@ import {
   riftTransmutePatternItemId,
   riftTransmuteResult,
 } from './riftforged_band';
+import { recordBandDeeds } from './riftforged_deeds';
 import type {
   RiftBandForgeOp,
   RiftBandForgeReason,
@@ -126,6 +132,7 @@ function refused(
  *  revision, as the legacy forge does after an upgrade or socket. */
 function bandChanged(ctx: SimContext, meta: PlayerMeta, slot: InvSlot, detail: string): void {
   if (slot.instance) rebuildRiftforgedBandStats(slot.instance);
+  recordBandDeeds(ctx, meta, slot.instance?.riftBand);
   recordTrackedChange(ctx, meta, slot.itemId, slot.instance, 'modify', 'riftBandForge', detail);
   meta.wireRev++;
 }
@@ -138,15 +145,21 @@ function forgeBand(
   const pid = meta.entityId;
   if (playerHoldsQuestItem(ctx, meta, RIFTFORGED_BAND_ITEM_ID))
     return refused(ctx, pid, 'forge', 'has_band');
-  if (ctx.countItem(RIFT_CORE_ITEM_ID, pid) < 1) return refused(ctx, pid, 'forge', 'no_core');
+  const rank = bandForgeRank(meta);
+  if (!rank) return refused(ctx, pid, 'forge', 'no_core');
+  const coreId = RIFT_CORE_IDS[rank];
+  const cost = meta.highestBandRank ? BAND_RECOVERY_COST[rank] : 0;
+  if (ctx.countItem(coreId, pid) < 1) return refused(ctx, pid, 'forge', 'no_core');
+  if (ctx.countItem(RIFT_ESSENCE_ITEM_ID, pid) < cost)
+    return refused(ctx, pid, 'forge', 'insufficient_essence');
   let frameIndex = -1;
   if (frameSlot !== undefined) {
-    if (selectedInventorySlot(meta.inventory, RIFTFORGED_BAND_FRAME_ITEM_ID, frameSlot))
-      frameIndex = frameSlot;
+    const frame = selectedInventorySlot(meta.inventory, RIFTFORGED_BAND_FRAME_ITEM_ID, frameSlot);
+    if (frame && !frame.instance?.locked) frameIndex = frameSlot;
   } else {
     for (let i = meta.inventory.length - 1; i >= 0; i--) {
       const s = meta.inventory[i];
-      if (s.itemId === RIFTFORGED_BAND_FRAME_ITEM_ID && s.count > 0) {
+      if (s.itemId === RIFTFORGED_BAND_FRAME_ITEM_ID && s.count > 0 && !s.instance?.locked) {
         frameIndex = i;
         break;
       }
@@ -154,17 +167,39 @@ function forgeBand(
   }
   if (frameIndex < 0) return refused(ctx, pid, 'forge', 'no_frame');
   const band = createRiftforgedBandInstance(pid, meta.inventory[frameIndex].instance);
+  if (band.riftBand) band.riftBand.rank = rank;
+  rebuildRiftforgedBandStats(band);
   const fits = fitsAfter(
     meta,
     [
       { itemId: RIFTFORGED_BAND_FRAME_ITEM_ID, count: 1, index: frameIndex },
-      { itemId: RIFT_CORE_ITEM_ID, count: 1 },
+      { itemId: coreId, count: 1 },
+      ...(cost ? [{ itemId: RIFT_ESSENCE_ITEM_ID, count: cost }] : []),
     ],
     { itemId: RIFTFORGED_BAND_ITEM_ID, instance: band },
   );
   if (!fits) return refused(ctx, pid, 'forge', 'bags_full');
   // The Frame leaves by its cell first (the index is only valid before the
   // Core's removal can shift the array), then the Core through the hub.
+  spendFrame(ctx, meta, frameIndex);
+  if (cost) ctx.removeItem(RIFT_ESSENCE_ITEM_ID, cost, pid);
+  const core = ctx.removeItem(coreId, 1, pid);
+  recordTrackedConsumed(ctx, meta, coreId, core, 'riftBandForge');
+  ctx.addItemInstance(RIFTFORGED_BAND_ITEM_ID, band, pid, 1, { callerLogs: true });
+  recordBandForged(meta, rank);
+  recordBandDeeds(ctx, meta, band.riftBand);
+  meta.wireRev++;
+  const name = rank === 'S' ? BAND_OF_TRANSCENDENCE_NAME : itemName(RIFTFORGED_BAND_ITEM_ID);
+  ctx.emit({ type: 'log', text: `Rift band forged: ${name}.`, color: FORGE_LOG_COLOR, pid });
+  return emitBandResult(ctx, pid, {
+    ok: true,
+    op: 'forge',
+    rank,
+    ...(cost ? { essenceSpent: cost } : {}),
+  });
+}
+
+function spendFrame(ctx: SimContext, meta: PlayerMeta, frameIndex: number) {
   const frame = consumeSelectedInventorySlot(
     meta.inventory,
     RIFTFORGED_BAND_FRAME_ITEM_ID,
@@ -178,13 +213,33 @@ function forgeBand(
     [frame?.instance],
     'riftBandForge',
   );
-  const core = ctx.removeItem(RIFT_CORE_ITEM_ID, 1, pid);
-  recordTrackedConsumed(ctx, meta, RIFT_CORE_ITEM_ID, core, 'riftBandForge');
-  ctx.addItemInstance(RIFTFORGED_BAND_ITEM_ID, band, pid, 1, { callerLogs: true });
-  meta.wireRev++;
-  const name = itemName(RIFTFORGED_BAND_ITEM_ID);
-  ctx.emit({ type: 'log', text: `Rift band forged: ${name}.`, color: FORGE_LOG_COLOR, pid });
-  return emitBandResult(ctx, pid, { ok: true, op: 'forge', rank: 'C' });
+}
+
+function reframeBand(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  req: Extract<RiftBandForgeRequest, { op: 'reframe' }>,
+): RiftBandForgeResult {
+  const pid = meta.entityId;
+  const slot = bandSlot(meta);
+  const copy = slot?.instance;
+  if (!slot || !copy?.riftBand) return refused(ctx, pid, 'reframe', 'no_band');
+  const frame = selectedInventorySlot(meta.inventory, RIFTFORGED_BAND_FRAME_ITEM_ID, req.frameSlot);
+  if (!frame || frame.instance?.locked) return refused(ctx, pid, 'reframe', 'no_frame');
+  if (compareBandFrames(copy, frame.instance).preview !== req.preview)
+    return refused(ctx, pid, 'reframe', 'invalid');
+  if (ctx.countItem(RIFT_ESSENCE_ITEM_ID, pid) < BAND_REFRAME_FEE)
+    return refused(ctx, pid, 'reframe', 'insufficient_essence');
+  spendFrame(ctx, meta, req.frameSlot);
+  ctx.removeItem(RIFT_ESSENCE_ITEM_ID, BAND_REFRAME_FEE, pid);
+  replaceBandFrame(copy, frame.instance);
+  bandChanged(ctx, meta, slot, 'replace frame');
+  return emitBandResult(ctx, pid, {
+    ok: true,
+    op: 'reframe',
+    rank: copy.riftBand.rank,
+    essenceSpent: BAND_REFRAME_FEE,
+  });
 }
 
 function insertGem(
@@ -214,7 +269,7 @@ function insertGem(
   ctx.removeItem(RIFT_ESSENCE_ITEM_ID, fee, pid);
   band.gems[socket] = gem.id;
   bandChanged(ctx, meta, slot, `insert ${socket} ${gem.id}`);
-  const name = itemName(RIFTFORGED_BAND_ITEM_ID);
+  const name = band.rank === 'S' ? BAND_OF_TRANSCENDENCE_NAME : itemName(RIFTFORGED_BAND_ITEM_ID);
   const gemName = itemName(gem.id);
   ctx.emit({
     type: 'log',
@@ -244,7 +299,7 @@ function removeGem(ctx: SimContext, meta: PlayerMeta, socket: unknown): RiftBand
   if (!gemId || !gem) return refused(ctx, pid, 'remove', 'socket_empty');
   if (ctx.countItem(RELEASING_SIGIL_ITEM_ID, pid) < 1)
     return refused(ctx, pid, 'remove', 'no_sigil');
-  const fee = RIFT_GEM_SOCKET_FEE[gem.rank];
+  const fee = RIFT_GEM_REMOVAL_FEE[gem.rank];
   if (ctx.countItem(RIFT_ESSENCE_ITEM_ID, pid) < fee)
     return refused(ctx, pid, 'remove', 'insufficient_essence');
   const fits = fitsAfter(
@@ -257,13 +312,13 @@ function removeGem(ctx: SimContext, meta: PlayerMeta, socket: unknown): RiftBand
   );
   if (!fits) return refused(ctx, pid, 'remove', 'bags_full');
   ctx.removeItem(RELEASING_SIGIL_ITEM_ID, 1, pid);
-  ctx.removeItem(RIFT_ESSENCE_ITEM_ID, fee, pid);
+  if (fee) ctx.removeItem(RIFT_ESSENCE_ITEM_ID, fee, pid);
   band.gems[socket] = null;
   // The gem was the player's before it was socketed: a relocation, never a
   // fresh obtain (InventoryGrantOptions.movement).
   ctx.addItem(gemId, 1, pid, { movement: true });
   bandChanged(ctx, meta, slot, `remove ${socket} ${gemId}`);
-  const name = itemName(RIFTFORGED_BAND_ITEM_ID);
+  const name = band.rank === 'S' ? BAND_OF_TRANSCENDENCE_NAME : itemName(RIFTFORGED_BAND_ITEM_ID);
   const gemName = itemName(gemId);
   ctx.emit({
     type: 'log',
@@ -289,11 +344,17 @@ function rankUpBand(ctx: SimContext, meta: PlayerMeta): RiftBandForgeResult {
   if (!next || next === 'C') return refused(ctx, pid, 'rankUp', 'max_rank');
   const setting = RIFT_SETTING_ITEM_IDS[next];
   if (ctx.countItem(setting, pid) < 1) return refused(ctx, pid, 'rankUp', 'no_setting');
+  const coreId = RIFT_CORE_IDS[next];
+  if (!canRankUpBand(meta, next) || ctx.countItem(coreId, pid) < 1)
+    return refused(ctx, pid, 'rankUp', 'no_core');
+  const core = ctx.removeItem(coreId, 1, pid);
+  recordTrackedConsumed(ctx, meta, coreId, core, 'riftBandForge');
   ctx.removeItem(setting, 1, pid);
   // A rank-up keeps every socketed gem: the cap only ever rises.
   band.rank = next;
+  recordBandForged(meta, next);
   bandChanged(ctx, meta, slot, `rank ${next}`);
-  const name = itemName(RIFTFORGED_BAND_ITEM_ID);
+  const name = band.rank === 'S' ? BAND_OF_TRANSCENDENCE_NAME : itemName(RIFTFORGED_BAND_ITEM_ID);
   ctx.emit({
     type: 'log',
     text: `Rift band ranked up: ${name} is now rank ${next}.`,
@@ -406,6 +467,8 @@ export function riftBandForge(
   switch (req.op) {
     case 'forge':
       return forgeBand(ctx, meta, Number.isInteger(req.frameSlot) ? req.frameSlot : undefined);
+    case 'reframe':
+      return reframeBand(ctx, meta, req);
     case 'insert':
       return insertGem(ctx, meta, req.socket, req.gemId);
     case 'remove':

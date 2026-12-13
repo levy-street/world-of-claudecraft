@@ -3973,6 +3973,9 @@ const ITEM_ENTITY_IDS = [
   // The Riftforged Band rework (content/rift/band_items.ts).
   'riftforged_band',
   'rift_core',
+  'condensed_rift_core',
+  'resonating_rift_core',
+  'prismatic_rift_core',
   'riftforged_band_frame',
   'rift_setting_b',
   'rift_setting_a',
@@ -5526,6 +5529,9 @@ const APPENDED_ITEM_NAMES: Partial<Record<ItemEntityId, string>> = {
   // The Riftforged Band rework (content/rift/band_items.ts).
   riftforged_band: 'Riftforged Band',
   rift_core: 'Rift Core',
+  condensed_rift_core: 'Condensed Rift Core',
+  resonating_rift_core: 'Resonating Rift Core',
+  prismatic_rift_core: 'Prismatic Rift Core',
   riftforged_band_frame: 'Band Frame',
   rift_setting_b: 'Rift Setting: Rank B',
   rift_setting_a: 'Rift Setting: Rank A',

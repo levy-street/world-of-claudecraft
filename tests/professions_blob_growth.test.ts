@@ -2055,10 +2055,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
     // The Riftforged Band rework: 261,480 -> 262,949 (+1,469): six recipe ids
     // in knownRecipes (+149) plus the new band items' discovery ids.
-    expect(baselineBytes).toBe(262949);
+    // Quest chain and recovery +143, five deeds +178, three Core discovery ids +67.
+    expect(baselineBytes).toBe(263337);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764 + 1469);
+    expect(bytes).toBe(269764 + 1469 + 388);
     // The Riftforged Band rework re-minted the warning to 288 KiB, which this
     // envelope now sits under (saves above it would still remain whole).
     expect(bytes).toBeLessThan(CHARACTER_BLOB_WARN_BYTES);
@@ -2423,16 +2424,27 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     process.stdout.write(
       `[referral-blob-growth] ${JSON.stringify({ bytes, stampCardBytes, bankRewardBytes, stampDiscoveryBytes, stampBuddyBytes })}\n`,
     );
-    // The Riftforged Band rework adds its 63 item discovery ids and six recipe
-    // ids and no other saved field: +1,469 bytes. Strip exactly those first so
+    // The two Band releases add 66 discoveries, six recipes, eight quests
+    // and five deeds. Strip these together (+1,469 and +388 bytes) so
     // the historical ledger below replays unchanged.
     const bandItemIds = new Set([
       ...Object.keys(RIFTFORGED_BAND_ITEMS),
       ...Object.keys(RIFTFORGED_GEM_ITEMS),
     ]);
     const bandRecipeIds = new Set(RIFTFORGED_BAND_RECIPES.map((recipe) => recipe.id));
+    const bandDeeds = new Set([
+      'dgn_riftforged',
+      'dgn_bound_to_the_beyond',
+      'dgn_flawless_resonance',
+      'dgn_transcendence',
+      'dgn_master_of_the_rift',
+    ]);
     const withoutBand: CharacterState = {
       ...beforeStampCards,
+      questsDone: beforeStampCards.questsDone?.filter((id) => !id.startsWith('q_band_')),
+      deeds: Object.fromEntries(
+        Object.entries(beforeStampCards.deeds ?? {}).filter(([id]) => !bandDeeds.has(id)),
+      ),
       knownRecipes: (beforeStampCards.knownRecipes ?? []).filter((id) => !bandRecipeIds.has(id)),
       deedStats: {
         ...beforeStampCards.deedStats,
@@ -2441,12 +2453,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         ),
       },
     };
-    expect(bandItemIds.size).toBe(63);
+    expect(bandItemIds.size).toBe(66);
     expect(bandRecipeIds.size).toBe(6);
     const bandBytes =
       Buffer.byteLength(JSON.stringify(beforeStampCards), 'utf8') -
       Buffer.byteLength(JSON.stringify(withoutBand), 'utf8');
-    expect(bandBytes).toBe(1469);
+    expect(bandBytes).toBe(1469 + 388);
     // Referral armour adds seven discovery ids and no saved entitlement fields.
     // Strip only these entries before replaying the historical growth ledger.
     const referralIds = new Set(Object.keys(REFERRAL_ITEMS));
@@ -3332,9 +3344,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // RE-BASED for the Riftforged Band rework: 252,506 bytes, exactly +1,469
     // (the six recipe ids and 63 discovery ids isolated above as bandBytes).
     // Floor at measurement minus 380, edge at measurement plus one:
-    // 252126..252507.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(252126);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(252507);
+    // The quest chain adds 388 bytes to 252,894. Keep the same 381-byte band.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(252514);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(252895);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

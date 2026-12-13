@@ -2080,11 +2080,11 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     expect(event?.status).toBe('cleared');
     expect(event?.firstClear?.memberIds).toEqual([sim.playerId]);
 
-    // awardRiftFirstClearRewards, per winner: the rank essence and a Rift Core
-    // landed in the bags (no other path grants either into the bags here), and
+    // awardRiftFirstClearRewards, per winner: the rank essence landed in the bags,
+    // the Core is reserved for quest turn-in, and
     // the gem ladder hit at least once on this seed.
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, sim.playerId)).toBe(RIFT_FIRST_CLEAR_ESSENCE.S);
-    expect(sim.countItem(RIFT_CORE_ITEM_ID, sim.playerId)).toBe(1);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, sim.playerId)).toBe(0);
     const meta = sim.players.get(sim.playerId);
     const gems = (meta?.inventory ?? []).filter((slot) => isRiftGemItem(slot.itemId));
     expect(gems.length).toBeGreaterThanOrEqual(1);
