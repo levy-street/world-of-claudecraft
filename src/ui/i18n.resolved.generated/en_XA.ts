@@ -6074,6 +6074,24 @@ export const en_XA: EnTranslations = {
       "harvestLineQty": "[Ýóú ĥáŕʋéšţ: {name} ẋ{qty}.]",
       "harvestSpecimenLine": "[Ýóú áļšó ŕéçóʋéŕ {name}.]",
       "catchLine": "[Ýóú ŕééļ íñ: {name}]",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "[Ɱíŕŕóŕ Ţŕóúţ]",
+          "raw_bog_eel": "[Ɓóĝ Ééļ]",
+          "raw_stonescale_carp": "[Šļáţéƒíñ Çáŕþ]",
+          "raw_deepbarb_catfish": "[Ðééþƀáŕƀ Çáţƒíšĥ]",
+          "raw_hollowgill_sturgeon": "[Ĥóļļóŵĝíļļ Šţúŕĝéóñ]",
+          "raw_stillmere_salmon": "[Šţíļļɱéŕé Šáļɱóñ]"
+        },
+        "shoal": "[{fish} Šĥóáļ]",
+        "school": "[{fish} Šçĥóóļ]",
+        "rich": "[Ĥóļðš ţŵíçé áš ɱáñý ƒíšĥ áš á šĥóáļ]",
+        "regular": "[Çóɱɱóñ: {fish}]",
+        "prized": "[Þŕížéð: {fish}]",
+        "rod": "[Ŕéɋúíŕéš á ţíéŕ {tier} ƒíšĥíñĝ ŕóð]",
+        "skill": "[Ŕéɋúíŕéš Ƒíšĥíñĝ {skill}]",
+        "empty": "[Ýóú ĥáʋé çáúĝĥţ áļļ ţĥé ƒíšĥ ĥéŕé]"
+      },
       "biteLine": "[Šóɱéţĥíñĝ ţáķéš ţĥé ƀáíţ!]",
       "gotAwayLine": "[Íţ ĝóţ áŵáý.]",
       "earlyReelLine": "[Ýóú ŕééļ íñ ţóó šóóñ. Ñóţĥíñĝ ĥáð ţáķéñ ţĥé ƀáíţ.]",
@@ -6117,7 +6135,8 @@ export const en_XA: EnTranslations = {
         "mining": "[Ýóú ñééð Ɱíñíñĝ {skill} ţó šŵíñĝ ţĥé þíçķ áļŕéáðý íñ ýóúŕ ƀáĝš.]",
         "logging": "[Ýóú ñééð Ļóĝĝíñĝ {skill} ţó šŵíñĝ ţĥé áẋé áļŕéáðý íñ ýóúŕ ƀáĝš.]",
         "herbalism": "[Ýóú ñééð Ĥéŕƀáļíšɱ {skill} ţó ŵóŕķ ţĥé šíçķļé áļŕéáðý íñ ýóúŕ ƀáĝš.]",
-        "farming": "[Ýóú ñééð Ƒáŕɱíñĝ {skill} ţó šŵíñĝ ţĥé ĥóé áļŕéáðý íñ ýóúŕ ƀáĝš.]"
+        "farming": "[Ýóú ñééð Ƒáŕɱíñĝ {skill} ţó šŵíñĝ ţĥé ĥóé áļŕéáðý íñ ýóúŕ ƀáĝš.]",
+        "fishing": "[Ýóú ñééð Ƒíšĥíñĝ {skill} ţó ƒíšĥ ĥéŕé.]"
       },
       "wieldUnmetCorpse": "[Ýóú ñééð ĝáţĥéŕíñĝ šķíļļ {skill} ţó þúţ ýóúŕ ƒíñéšţ ţóóļ ţó ŵóŕķ.]",
       "toolTierUnmetCorpse": "[Ýóú ñééð á ţíéŕ {tier} ĝáţĥéŕíñĝ ţóóļ ţó ŕéçóʋéŕ ţĥé ƒíñéšţ ɱáţéŕíáļš.]",
@@ -15652,6 +15671,8 @@ export const en_XA: EnTranslations = {
         "readyOre": "[Ŕéáðý óŕé ñóðé]",
         "readyWood": "[Ŕéáðý ŵóóð ñóðé]",
         "readyHerb": "[Ŕéáðý ĥéŕƀ ñóðé]",
+        "fishSchool": "[Šĥóáļ óŕ šçĥóóļ óƒ ƒíšĥ]",
+        "closedFishSchool": "[Šĥóáļ óŕ šçĥóóļ óƒ ƒíšĥ, çļóšéð ţó ýóú]",
         "readyLockedOre": "[Ŕéáðý óŕé ñóðé, ţóóļ ļóçķéð]",
         "readyLockedWood": "[Ŕéáðý ŵóóð ñóðé, ţóóļ ļóçķéð]",
         "readyLockedHerb": "[Ŕéáðý ĥéŕƀ ñóðé, ţóóļ ļóçķéð]",

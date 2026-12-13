@@ -592,7 +592,7 @@ describe('item-art audit builder', () => {
           evidence: {
             ...source.evidence,
             shippingCatalogSha256:
-              '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b'.repeat(64),
+              'dd5ecfdb31e1290c1ab170a0f73d2cab5fb01d4a1cdf00dcf61a65dfc49e3bf4'.repeat(64),
           },
         },
         build,
@@ -903,11 +903,11 @@ describe('item-art audit builder', () => {
       // + the sprite buddy's whistle render: 2186 / 2215, re-measured with --verify-only.
       // Release adds five painted owners; measured with --verify-only on the combined tree.
       // Restored feral staff and eight jewelry paintings; measured with --verify-only.
-      catalogSha256: '5ef9cee82541194673dc4768027c5f0b6f0667b11c63f251501db76473f75b58',
-      catalogBytes: 1196985,
+      catalogSha256: '9fcc0d7e10eb0db4f74db6dd95efea65f24929b6c76f74377fce79b10fb86171',
+      catalogBytes: 1202267,
       rendererFingerprint: '41f5404c4d6d9643c8f03b9d88a8546e44564cc03a1baabdd4a72cb9258a2da7',
-      catalogCount: 2191,
-      liveItemCount: 2220,
+      catalogCount: 2201,
+      liveItemCount: 2230,
       generatedHeroicDefinitions: 116,
       heroicDefinitionsWithOwnWebp: 86,
       heroicWeaponArtAliases: 30,
@@ -925,7 +925,7 @@ describe('item-art audit builder', () => {
         identity: 45,
       },
       sheetSetSha256: null,
-      shippingCatalogSha256: '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b',
+      shippingCatalogSha256: 'dd5ecfdb31e1290c1ab170a0f73d2cab5fb01d4a1cdf00dcf61a65dfc49e3bf4',
       machineChecksPassed: true,
       verdict: null,
     });

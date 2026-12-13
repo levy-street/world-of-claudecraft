@@ -6074,6 +6074,24 @@ export const en: EnTranslations = {
       "harvestLineQty": "You harvest: {name} x{qty}.",
       "harvestSpecimenLine": "You also recover {name}.",
       "catchLine": "You reel in: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Something takes the bait!",
       "gotAwayLine": "It got away.",
       "earlyReelLine": "You reel in too soon. Nothing had taken the bait.",
@@ -6117,7 +6135,8 @@ export const en: EnTranslations = {
         "mining": "You need Mining {skill} to swing the pick already in your bags.",
         "logging": "You need Logging {skill} to swing the axe already in your bags.",
         "herbalism": "You need Herbalism {skill} to work the sickle already in your bags.",
-        "farming": "You need Farming {skill} to swing the hoe already in your bags."
+        "farming": "You need Farming {skill} to swing the hoe already in your bags.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "You need gathering skill {skill} to put your finest tool to work.",
       "toolTierUnmetCorpse": "You need a tier {tier} gathering tool to recover the finest materials.",
@@ -15652,6 +15671,8 @@ export const en: EnTranslations = {
         "readyOre": "Ready ore node",
         "readyWood": "Ready wood node",
         "readyHerb": "Ready herb node",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Ready ore node, tool locked",
         "readyLockedWood": "Ready wood node, tool locked",
         "readyLockedHerb": "Ready herb node, tool locked",

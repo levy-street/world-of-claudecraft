@@ -2,6 +2,7 @@ import type {
   CommissionOrderScope,
   CommissionOrderStatus,
 } from '../sim/professions/commission_order';
+import type { FishedOutSchools, FishingSchoolView } from '../sim/professions/fishing_schools';
 import type { MaterialRarity } from '../sim/professions/gathering';
 import type { GatheringGoalView } from '../sim/professions/gathering_goal_types';
 import type { HarvestPreference } from '../sim/professions/harvest_preference';
@@ -318,6 +319,12 @@ export interface IWorldProfessions {
   // (no bonus, no charge; the harvest itself proceeds). The sim re-validates
   // everything server-side; an 'always' slot ignores the flag entirely.
   harvestNode(nodeId: string, confirmEffectUse?: boolean): WorldInteractionOutcome;
+  /** Every live school of fish on the realm (professions/fishing_schools.ts):
+   *  the same list for every viewer, online from the shared `fsch` key. */
+  readonly fishingSchools: readonly FishingSchoolView[];
+  /** The live schools the LOCAL viewer has emptied, by id. How many fish a school
+   *  holds or has left is never readable. Online the `fout` self-delta. */
+  readonly fishedOutSchools: FishedOutSchools;
   // The remembered corpse-harvest preference (Intentional Gathering PR3, src/sim/
   // professions/harvest_preference.ts): which material a corpse harvest
   // concentrates on, or the `{ kind: 'all' }` spread (the default). `null` is

@@ -6,9 +6,11 @@
 // tests/material_grades.test.ts derives its own gather-tier column, so
 // re-tiering a zone's ground and leaving its water behind fails loudly
 // instead of quietly moving who can fish where.
+
 import { afterEach, describe, expect, it } from 'vitest';
 import { updateCasting } from '../src/sim/combat/casting_lifecycle';
 import { DEEDS } from '../src/sim/content/deeds';
+import { FISHING_SCHOOL_GAIN_MULT } from '../src/sim/content/fishing_schools';
 import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
 import { ALL_RECIPES } from '../src/sim/content/recipes';
@@ -52,6 +54,7 @@ import {
 } from '../src/sim/types';
 import { isInWaterBody, terrainHeight, waterLevel, waterLevelAt } from '../src/sim/world';
 import { WORLD_SEED } from '../src/sim/world_seed';
+import { floodWater, zoneTierFish } from './helpers/stock_water';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 // DERIVED from the authored tables' own keys, never a hand list: the
@@ -109,7 +112,10 @@ const surplusFor = (zoneId: string, band: number): number =>
   Math.min(MAX_BAND, Math.max(0, band - requiredBandFor(zoneId)));
 
 function makeSim(seed = 4242): Sim {
-  return new Sim({ seed, playerClass: 'warrior', autoEquip: true, world: EMPTY_TEST_WORLD });
+  const sim = new Sim({ seed, playerClass: 'warrior', autoEquip: true, world: EMPTY_TEST_WORLD });
+  floodWater(sim, zoneTierFish);
+  (sim.meta(sim.playerId) as PlayerMeta).gatheringProficiency.fishing = 0;
+  return sim;
 }
 
 function teleportTo(sim: Sim, x: number, z: number): void {
@@ -142,6 +148,7 @@ function fishableSpotOn(lake: { x: number; z: number; radius: number }): {
   const sim = makeSim();
   const meta = sim.meta(sim.playerId) as PlayerMeta;
   sim.addItem('silverstream_fishing_rod', 1);
+  meta.gatheringProficiency.fishing = 200;
   for (let r = lake.radius * 0.7; r <= lake.radius + 10; r += 1) {
     for (let i = 0; i < 72; i++) {
       const a = (i / 72) * Math.PI * 2;
@@ -722,6 +729,7 @@ describe('the zone rod gate at the cast', () => {
     const sim = makeSim();
     const meta = sim.meta(sim.playerId) as PlayerMeta;
     sim.addItem('silverstream_fishing_rod', 1);
+    meta.gatheringProficiency.fishing = 150; // what a tier-3 pool asks for
     placeAt(sim, spot);
     startFishing(sim.ctx, sim.player, meta);
     expect(sim.player.castingAbility).toBe(FISHING_CAST_ID);
@@ -761,7 +769,10 @@ describe('the zone rod gate at the cast', () => {
       [],
     );
     expect(sim.events.slice(evStart)).toContainEqual(
-      expect.objectContaining({ type: 'error', text: 'You need to face fishable water.' }),
+      expect.objectContaining({
+        type: 'error',
+        text: 'You need to face a shoal or school of fish.',
+      }),
     );
   });
 
@@ -869,6 +880,7 @@ describe('the zone rod gate at the cast', () => {
     );
     expect(rodOfNamedTier, `no rod of the tier the gate named (${namedTier})`).toBeDefined();
     allowed.addItem((rodOfNamedTier as { id: string }).id, 1);
+    allowedMeta.gatheringProficiency.fishing = 150;
     placeAt(allowed, spot);
     const zoneId = zoneAt(allowed.player.pos.x, allowed.player.pos.z).id;
     startFishing(allowed.ctx, allowed.player, allowedMeta);
@@ -1215,6 +1227,7 @@ describe('the rod gate reads the WATER zone at the probe point', () => {
     const sim = makeSim();
     const meta = sim.meta(sim.playerId) as PlayerMeta;
     sim.addItem('ironreel_fishing_rod', 1); // tier 2: mirefen's requirement
+    meta.gatheringProficiency.fishing = 100; // and what a tier-2 pool asks for
     placeAtBorderShore(sim);
     startFishing(sim.ctx, sim.player, meta);
     expect(sim.player.castingAbility).toBe(FISHING_CAST_ID);
@@ -1281,7 +1294,7 @@ describe('the rod gate reads the WATER zone at the probe point', () => {
     expect(p.castingAbility).toBeNull();
   });
 
-  it('the cross-boundary GAIN answers to the water zone: 0.04 at proficiency 120', () => {
+  it('the cross-boundary GAIN answers to the water zone: 0.04 (x1.5 in a school) at proficiency 120', () => {
     // The discriminating drive the live map cannot stage: no shipped fishable
     // water lies within the 24 yd cast reach of a tier-DIFFERING zone line
     // (the nearest rim is 36 yd out, at the thornpeak/veiled_hollow border),
@@ -1311,7 +1324,9 @@ describe('the rod gate reads the WATER zone at the probe point', () => {
       const gained = meta.pendingGatherGrants.slice(before);
       if (gained.length > 0) {
         taught++;
-        expect(gained).toEqual([{ professionId: 'fishing', amount: 0.04 }]);
+        expect(gained).toEqual([
+          { professionId: 'fishing', amount: 0.04 * FISHING_SCHOOL_GAIN_MULT },
+        ]);
       }
     }
     expect(taught, 'the drive must land a teaching catch').toBe(1);
@@ -1716,7 +1731,10 @@ describe('every rod-tier row stands on real water and a real schedule row', () =
     startFishing(sim.ctx, sim.player, meta);
     expect(sim.player.castingAbility).toBeNull();
     expect(sim.events.slice(evStart)).toContainEqual(
-      expect.objectContaining({ type: 'error', text: 'You need to face fishable water.' }),
+      expect.objectContaining({
+        type: 'error',
+        text: 'You need to face a shoal or school of fish.',
+      }),
     );
   });
 

@@ -6074,6 +6074,24 @@ export const zh_TW: EnTranslations = {
       "harvestLineQty": "你剝取了：{name} x{qty}。",
       "harvestSpecimenLine": "你還獲得了 {name}。",
       "catchLine": "你釣上了：{name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "鏡鱒魚",
+          "raw_bog_eel": "沼澤鰻魚",
+          "raw_stonescale_carp": "板鰭鯉魚",
+          "raw_deepbarb_catfish": "深棘鯰魚",
+          "raw_hollowgill_sturgeon": "空鰓鱘魚",
+          "raw_stillmere_salmon": "靜湖鮭魚"
+        },
+        "shoal": "{fish}小魚群",
+        "school": "{fish}大魚群",
+        "rich": "魚量是小魚群的兩倍",
+        "regular": "普通：{fish}",
+        "prized": "珍貴：{fish}",
+        "rod": "需要{tier}級釣竿",
+        "skill": "需要釣魚{skill}",
+        "empty": "你已釣完這裡的所有魚"
+      },
       "biteLine": "有東西上鉤了！",
       "gotAwayLine": "牠跑掉了。",
       "earlyReelLine": "收線太早了，還沒有魚上鉤。",
@@ -6117,7 +6135,8 @@ export const zh_TW: EnTranslations = {
         "mining": "你需要採礦{skill}才能揮動背包裡已有的採礦鎬。",
         "logging": "你需要伐木{skill}才能揮動背包裡已有的伐木斧。",
         "herbalism": "你需要藥草學{skill}才能使用背包裡已有的草藥鐮。",
-        "farming": "你需要耕作{skill}才能揮動背包裡已有的耕作鋤。"
+        "farming": "你需要耕作{skill}才能揮動背包裡已有的耕作鋤。",
+        "fishing": "你需要釣魚{skill}才能在此垂釣。"
       },
       "wieldUnmetCorpse": "你需要採集技能{skill}才能讓最上等的工具派上用場。",
       "toolTierUnmetCorpse": "你需要{tier}階採集工具才能取得最上等的材料。",
@@ -15652,6 +15671,8 @@ export const zh_TW: EnTranslations = {
         "readyOre": "可採集礦點",
         "readyWood": "可採伐木材點",
         "readyHerb": "可採集草藥點",
+        "fishSchool": "魚群",
+        "closedFishSchool": "魚群，你無法垂釣",
         "readyLockedOre": "可採集礦點，工具未解鎖",
         "readyLockedWood": "可採伐木材點，工具未解鎖",
         "readyLockedHerb": "可採集草藥點，工具未解鎖",

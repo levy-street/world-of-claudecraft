@@ -994,7 +994,7 @@ export const DEEDS: Record<string, DeedDef> = {
   chr_peaks_glimmer_cast: {
     id: 'chr_peaks_glimmer_cast',
     name: 'Cold Water, Colder Light',
-    desc: 'Catch a fish from the Glimmermere.',
+    desc: 'Catch a Frostgill Trout or a Slatefin Carp.',
     category: 'chronicle',
     renown: 5,
     trigger: { kind: 'visit', markId: 'fish:thornpeak_heights' },

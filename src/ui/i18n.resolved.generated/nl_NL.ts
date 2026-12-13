@@ -6074,6 +6074,24 @@ export const nl_NL: EnTranslations = {
       "harvestLineQty": "Je oogst: {name} x{qty}.",
       "harvestSpecimenLine": "Je krijgt ook {name}.",
       "catchLine": "Je trekt in: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Er hapt iets naar het aas!",
       "gotAwayLine": "Hij ontsnapte.",
       "earlyReelLine": "Je haalt te vroeg binnen. Er had nog niets naar het aas gehapt.",
@@ -6117,7 +6135,8 @@ export const nl_NL: EnTranslations = {
         "mining": "Je hebt Mijnbouw {skill} nodig om het houweel in je tassen te zwaaien.",
         "logging": "Je hebt Houtkap {skill} nodig om de bijl in je tassen te zwaaien.",
         "herbalism": "Je hebt Kruidenkunde {skill} nodig om de sikkel in je tassen te hanteren.",
-        "farming": "Je hebt Landbouw {skill} nodig om de schoffel uit je tassen te gebruiken."
+        "farming": "Je hebt Landbouw {skill} nodig om de schoffel uit je tassen te gebruiken.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Je hebt verzamelvaardigheid {skill} nodig om je beste gereedschap aan het werk te zetten.",
       "toolTierUnmetCorpse": "Je hebt een rang {tier} verzamelgereedschap nodig om de fijnste materialen te verzamelen.",
@@ -15652,6 +15671,8 @@ export const nl_NL: EnTranslations = {
         "readyOre": "Beschikbare ertsader",
         "readyWood": "Beschikbare houtopstand",
         "readyHerb": "Beschikbaar kruidenveld",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Beschikbare ertsader, gereedschap vergrendeld",
         "readyLockedWood": "Beschikbare houtopstand, gereedschap vergrendeld",
         "readyLockedHerb": "Beschikbaar kruidenveld, gereedschap vergrendeld",

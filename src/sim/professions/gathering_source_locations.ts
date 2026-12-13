@@ -22,7 +22,9 @@
 
 import { FARM_CROPS, farmCropSkillThreshold } from '../content/farm_crops';
 import { FARM_PATCHES } from '../content/farm_patches';
-import { FISHING_TABLES_BY_BAND, type FishingEntry } from '../content/items';
+import { FISHING_SCHOOL_WATER } from '../content/fishing_school_water';
+import { FISHING_SCHOOL_ZONES, KIT_FISH } from '../content/fishing_schools';
+import { FISHING_RARE_ID } from '../content/items';
 import { HARVEST_COMPONENT_ITEMS, HARVEST_COMPONENT_SPECIMENS } from '../content/professions';
 import {
   CAMPS,
@@ -41,7 +43,7 @@ import type { GatherNodeType } from '../types';
 import { groundHeight, isInWaterBody, waterLevel } from '../world';
 import { WORLD_SEED } from '../world_seed';
 import { FISHING_CATCH_BAND_THRESHOLDS } from './fishing_bands';
-import { FISHING_ZONE_ROD_TIERS, rodTierRequiredForZone } from './fishing_zones';
+import { schoolRodTier } from './fishing_schools';
 import { nodeMaterialFor } from './gathering_materials';
 import {
   baseMaterialFor,
@@ -431,87 +433,33 @@ function buildFarmSources(): ReadonlyMap<string, FarmMaterialSource> {
   return out;
 }
 
-/** The runtime fallback completeFishing itself applies (src/sim/professions/
- *  fishing.ts: `bandTables[zoneId] ?? bandTables.eastbrook_vale`), restated
- *  here so the source lookup answers what a cast actually resolves rather
- *  than only the zones that author their own table. */
-function resolvedFishingTable(band: number, zoneId: string): readonly FishingEntry[] {
-  const byZone = FISHING_TABLES_BY_BAND[band];
-  return byZone[zoneId] ?? byZone.eastbrook_vale;
-}
-
-/** Fixed sample offsets as fractions of a lake's own radius: the centre plus
- *  an 8-direction ring at three radii, so a lake whose deep water is not
- *  perfectly centred is still very likely caught. A FIXED point count
- *  regardless of radius is what keeps this a probe rather than an area scan
- *  (contrast tests/fishing_zones.test.ts's own 0.5-yard grid census, which
- *  exists to PROVE the two known decorative lakes hold zero wet cells at
- *  all, not to be re-run at content-load time). */
-const LAKE_PROBE_RADIUS_FRACTIONS = [0.5, 0.6, 0.85] as const;
-const LAKE_PROBE_RING_DIRECTIONS = 8;
-
-/** A cheap, bounded, pure probe for "does this declared lake actually hold a
- *  spot a real cast accepts", reusing the EXACT depth rule startFishing's own
- *  firstFishableSampleAhead casts against (isInWaterBody plus the
- *  groundHeight/waterLevel swim-depth compare), sampled at the shipped
- *  WORLD_SEED. A fixed set of offsets per lake, never a per-lake area scan
- *  and never a Sim: this runs once, at first cache build, over every
- *  declared lake in every fishing-eligible zone (61 lakes across 14 zones on
- *  the shipped tree), not per material lookup. A lake with no real water at
- *  any sampled point (a decorative disc a terrain lift dried out) fails
- *  every offset. */
-function lakeHasFishableWater(lake: {
-  readonly x: number;
-  readonly z: number;
-  readonly radius: number;
-}): boolean {
-  const isWet = (x: number, z: number): boolean =>
-    isInWaterBody(x, z) && groundHeight(x, z, WORLD_SEED) < waterLevel() - PLAYER_SWIM_DEPTH;
-  if (isWet(lake.x, lake.z)) return true;
-  for (const fraction of LAKE_PROBE_RADIUS_FRACTIONS) {
-    const r = lake.radius * fraction;
-    for (let i = 0; i < LAKE_PROBE_RING_DIRECTIONS; i++) {
-      const angle = (i / LAKE_PROBE_RING_DIRECTIONS) * Math.PI * 2;
-      if (isWet(lake.x + Math.cos(angle) * r, lake.z + Math.sin(angle) * r)) return true;
-    }
-  }
-  return false;
-}
-
-/** Every fishing-eligible zone (a FISHING_ZONE_ROD_TIERS row) that declares
- *  at least one real, cast-accepting lake: computed once and cached, never
- *  per lookup. A zone with zero declared lakes, or whose declared lakes are
- *  all decorative, is honestly absent rather than assumed present. */
+/** Every zone that keeps schools AND has surveyed water to keep them in. */
 function buildProvenFishingZoneIds(): ReadonlySet<string> {
   const proven = new Set<string>();
-  for (const zone of ZONES) {
-    if (!Object.hasOwn(FISHING_ZONE_ROD_TIERS, zone.id)) continue;
-    if (zone.lakes.some((lake) => lakeHasFishableWater(lake))) proven.add(zone.id);
+  for (const [zoneId, water] of Object.entries(FISHING_SCHOOL_WATER)) {
+    const surveyed = water.lake !== '' || water.coast !== '';
+    if (surveyed && Object.hasOwn(FISHING_SCHOOL_ZONES, zoneId)) proven.add(zoneId);
   }
   return proven;
 }
 
+/** Where each fish swims, read off the schools: a school's common fish and koi
+ *  take the rung of the zone's plain school, a prized catch takes its own. */
 function buildFishingSources(
   provenZoneIds: ReadonlySet<string>,
 ): ReadonlyMap<string, FishingMaterialSource> {
-  const zoneIds = Object.keys(FISHING_ZONE_ROD_TIERS);
   const bandByItemByZone = new Map<string, Map<string, number>>();
-  for (let band = 0; band < FISHING_TABLES_BY_BAND.length; band++) {
-    for (const zoneId of zoneIds) {
-      for (const entry of resolvedFishingTable(band, zoneId)) {
-        if (entry.itemId === null) continue;
-        if (ITEMS[entry.itemId]?.quality === 'poor') continue;
-        let byZone = bandByItemByZone.get(entry.itemId);
-        if (!byZone) {
-          byZone = new Map();
-          bandByItemByZone.set(entry.itemId, byZone);
-        }
-        const existing = byZone.get(zoneId);
-        if (existing === undefined || band < existing) byZone.set(zoneId, band);
-      }
-    }
+  const note = (itemId: string, zoneId: string, rodTier: number): void => {
+    const byZone = bandByItemByZone.get(itemId) ?? new Map<string, number>();
+    bandByItemByZone.set(itemId, byZone);
+    byZone.set(zoneId, Math.min(byZone.get(zoneId) ?? rodTier - 1, rodTier - 1));
+  };
+  for (const [zoneId, zone] of Object.entries(FISHING_SCHOOL_ZONES)) {
+    const plainTier = schoolRodTier(KIT_FISH[zone.kit][1]);
+    note(KIT_FISH[zone.kit][0], zoneId, plainTier);
+    note(FISHING_RARE_ID, zoneId, plainTier);
+    for (const row of zone.prized) note(row.itemId, zoneId, schoolRodTier(row.itemId));
   }
-
   const out = new Map<string, FishingMaterialSource>();
   for (const [itemId, byZone] of bandByItemByZone) {
     const zones = [...byZone.entries()]
@@ -519,7 +467,7 @@ function buildFishingSources(
         zoneId,
         band,
         minimumProficiency: FISHING_CATCH_BAND_THRESHOLDS[band],
-        minimumRodTier: Math.max(rodTierRequiredForZone(zoneId), band + 1),
+        minimumRodTier: band + 1,
         provenLocation: provenZoneIds.has(zoneId),
       }))
       .sort((a, b) => a.zoneId.localeCompare(b.zoneId));
