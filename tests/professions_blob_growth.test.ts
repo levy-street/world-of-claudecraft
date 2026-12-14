@@ -490,11 +490,15 @@ const RETAINABLE_KNOWN_IDS = new Set([
     .map((enchant) => enchant.id),
 ]);
 
-// Phase 13: EXACTLY ONE of the two Perfected cap slots also carries the
-// orange promotion, the LEGAL worst case (MASTERWROUGHT_LEGENDARY_CAP is 1,
-// so a second promoted worn copy cannot exist): rolled.quality 'legendary'
-// plus the player-chosen name at its full MAX_LEGENDARY_NAME_LENGTH width.
-const PROMOTED_CAP_SLOT: EquipSlot = PERFECTED_CAP_SLOTS[0][0];
+// Phase 13: the Perfected cap slots also carry the orange promotion, the
+// LEGAL worst case. Since the Crucible Perfecting retune that is BOTH slots
+// (MASTERWROUGHT_LEGENDARY_CAP equals the equip cap): rolled.quality
+// 'legendary' plus the player-chosen name at its full MAX_LEGENDARY_NAME_LENGTH
+// width on each.
+const PROMOTED_CAP_SLOTS: readonly EquipSlot[] = PERFECTED_CAP_SLOTS.slice(
+  0,
+  MASTERWROUGHT_LEGENDARY_CAP,
+).map(([slot]) => slot);
 const PROMOTED_CAP_NAME = 'A'.repeat(MAX_LEGENDARY_NAME_LENGTH);
 
 // The R2 bind stamp at PRODUCTION width (Phase 12 QA's boundTo digit-width
@@ -662,7 +666,7 @@ function ceilingSim(nowMs?: number): Sim {
       apexId,
       longName,
       true,
-      slot === PROMOTED_CAP_SLOT,
+      PROMOTED_CAP_SLOTS.includes(slot),
     );
   }
   // Every repeatable cadence window live (the first mint never set the field,
@@ -878,11 +882,11 @@ describe('the professions blob growth bound (phase 16)', () => {
   });
 
   it('the settled ceiling honors the byte bound and every entry cap', () => {
-    // The fixture promotes exactly ONE cap slot on the strength of the worn
-    // legendary sub-cap being 1; pin that premise, or a widened sub-cap would
-    // silently understate the worst case by one promotion's bytes (the phase
-    // 13 QA test-coverage audit).
-    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(1);
+    // The fixture promotes MASTERWROUGHT_LEGENDARY_CAP cap slots, every one
+    // the equip cap allows since the Crucible Perfecting retune; pin that
+    // premise, or a changed sub-cap would silently misstate the worst case by
+    // one promotion's bytes (the phase 13 QA test-coverage audit).
+    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(MASTERWROUGHT_EQUIP_CAP);
     const sim = ceilingSim(CEILING_EPOCH_MS);
     const s1 = sim.serializeCharacter(sim.playerId) as CharacterState;
     // Settle through one real load (normalizers, one-shot transforms), then
@@ -1000,9 +1004,12 @@ describe('the professions blob growth bound (phase 16)', () => {
     // The phase 13 promotion worst case survives the settle too (the same
     // shrink-side reasoning: the floor sits 380 under the measurement, so
     // losing the 88 promotion bytes alone would still pass the band).
-    const promoted = s2.equipmentInstance?.[PROMOTED_CAP_SLOT];
-    expect(promoted?.rolled?.quality, 'the promoted slot keeps its quality').toBe('legendary');
-    expect(promoted?.name, 'the promoted slot keeps its full-width name').toBe(PROMOTED_CAP_NAME);
+    expect(PROMOTED_CAP_SLOTS).toHaveLength(MASTERWROUGHT_LEGENDARY_CAP);
+    for (const slot of PROMOTED_CAP_SLOTS) {
+      const promoted = s2.equipmentInstance?.[slot];
+      expect(promoted?.rolled?.quality, `${slot} keeps its quality`).toBe('legendary');
+      expect(promoted?.name, `${slot} keeps its full-width name`).toBe(PROMOTED_CAP_NAME);
+    }
     expect(PROMOTED_CAP_NAME).toHaveLength(32);
 
     // The byte bound itself, on the settled state: the two-sided tracking
@@ -1172,9 +1179,8 @@ describe('the professions blob growth bound (phase 16)', () => {
     // plus comma); the promoted cap slot's quality override inside its
     // rolled record, `,"quality":"legendary"` (22); and the full-width
     // player name, `,"name":"` plus 32 plus the closing quote (42). Exactly
-    // ONE cap slot carries the promotion (PROMOTED_CAP_SLOT: the legendary
-    // sub-cap is 1, so a second promoted worn copy is not a LEGAL state and
-    // the fixture never writes one). The edge stays measurement plus one
+    // ONE cap slot carried the promotion then (the legendary sub-cap was 1;
+    // since the Crucible Perfecting retune PROMOTED_CAP_SLOTS holds both). The edge stays measurement plus one
     // (the 11m rule) and the floor measurement minus 380. The 17 KiB
     // structural ceiling fell to 57 bytes of headroom at this measurement,
     // thinner than one recipe id, and re-minted at 18 KiB = 18432 per the
@@ -1218,8 +1224,15 @@ describe('the professions blob growth bound (phase 16)', () => {
     // One quest recipe adds exactly 30 UTF-8 bytes to retained knowledge.
     // +247 at the faction quartermasters (Buried Hoards merge, measured exactly):
     // the five vendor recipe ids and three vendor enchant ids in knownRecipes.
-    expect(bytes).toBeGreaterThan(18842);
-    expect(bytes).toBeLessThan(19223);
+    // Crucible Perfecting retune (2026-12-01): +80, 19,222 -> 19,302, fully
+    // accounted. +64: the second promoted cap slot (the legendary sub-cap now
+    // equals the equip cap), `,"quality":"legendary"` (22) plus the full-width
+    // name `,"name":"` + 32 + quote (42). +16: the healer waist's record minted
+    // at six item levels gains a Stamina key, `,"sta":1` (8), once in
+    // perfectingBonus and once in the Perfected rolled.stats it merges into.
+    // Edge measurement plus one, floor measurement minus 380.
+    expect(bytes).toBeGreaterThan(18922);
+    expect(bytes).toBeLessThan(19303);
     // Strictly dominated by the band's upper edge while the band holds:
     // kept as documentation that the structural ceiling also bounds this
     // state, never the live guard.
@@ -2048,10 +2061,15 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // Crucible Perfecting retune: +80, the same two professions-block terms
+    // (the second promotion, the healer waist's Stamina key); stored copies
+    // keep their key set.
+    expect(baselineBytes).toBe(261560);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    // Crucible Perfecting retune: +80, the same two accounted terms as the
+    // baseline above (the second promotion, the healer waist's Stamina key).
+    expect(bytes).toBe(269844);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2090,8 +2108,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // professions arm pins, so the two measurements can never describe
     // different fixtures.
     const professions = professionsBytes(s2);
-    expect(professions).toBeGreaterThan(18842);
-    expect(professions).toBeLessThan(19223);
+    expect(professions).toBeGreaterThan(18922);
+    expect(professions).toBeLessThan(19303);
 
     // Every container really reached its ceiling through the load (the
     // `field in state` and non-empty pins above are the pattern): a load clamp
@@ -2441,7 +2459,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (`"membership_staff",`, +19, PR 4281), isolated with membership below.
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(beforeReferralBytes).toBe(250915);
+    // Crucible Perfecting retune: +80, the same two accounted terms.
+    expect(beforeReferralBytes).toBe(250995);
     expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
     expect(
       fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
@@ -2467,7 +2486,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(membershipIds.size).toBe(9);
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
-    expect(beforeMembershipBytes).toBe(250741);
+    // Crucible Perfecting retune: +80, the same two accounted terms.
+    expect(beforeMembershipBytes).toBe(250821);
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
@@ -2554,9 +2574,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // formula id); the professions band above re-measured at 18,975.
     // The trinket slot (PR 4173) then adds its equipment row (the id-ordered
     // first trinket a warrior can wear, bastion_sigil): 115 to 141.
+    // Crucible Perfecting retune: equipmentInstance -6 to 74 (+80), the
+    // second promoted cap slot (64) and the healer waist's Stamina key (16).
     expect(fixtureDelta).toEqual({
       equipment: 141,
-      equipmentInstance: -6,
+      equipmentInstance: 74,
       inventory: 16400,
       bank: 36080,
       vendorBuyback: 756,
@@ -3105,7 +3127,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
+    ).toBe(248125);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3147,7 +3170,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
+    ).toBe(250983);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3172,7 +3196,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         return [field, beforeReferralBytes - Buffer.byteLength(JSON.stringify(stripped), 'utf8')];
       }),
     );
-    expect(metadataDelta).toEqual({ perfectingBonus: 11872, perfectingBound: 5934 });
+    // Crucible Perfecting retune: perfectingBonus +8, the healer waist record's
+    // new `,"sta":1` key (its rolled.stats twin is not in this field).
+    expect(metadataDelta).toEqual({ perfectingBonus: 11880, perfectingBound: 5934 });
     // Combined fixture (Crucible baseline + hammer recipe/proof content +
     // field_kit + the Bramblehide/Nythgap release content, commit
     // 0ca3d01a60), measured after this release merge's settle: 211,034
@@ -3296,8 +3322,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the Crucible Perfecting retune: 251,117 bytes, +80, the
+    // second promoted cap slot (64) and the healer waist's Stamina key in its
+    // Perfecting record and rolled.stats (16). Same 381-byte band.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250737);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251118);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

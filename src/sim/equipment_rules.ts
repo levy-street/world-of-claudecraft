@@ -248,13 +248,16 @@ export function equipCandidateInstance(
 
 // How many Masterwrought pieces a character may wear at once, and how many of
 // those may be legendary. A two-hander occupies one equipment slot and so
-// counts once, like every other piece. Retuning either cap is never a quiet
+// counts once, like every other piece. The legendary sub-cap equals the equip
+// cap since the Crucible Perfecting retune: a wearer may name and wear BOTH
+// crafted pieces, so the 'legendary' conflict below cannot fire today; the
+// rule and its refusal line stay so a future lower sub-cap is one constant. Retuning either cap is never a quiet
 // one-line edit: the refusal prose in src/ui/sim_i18n.ts spells these numbers
 // out in every locale and the tooltip copy interpolates the equip cap, so a
 // retune must sweep all of that copy with it (the pinned test in
 // tests/masterwrought_cap.test.ts is the reminder).
 export const MASTERWROUGHT_EQUIP_CAP = 2;
-export const MASTERWROUGHT_LEGENDARY_CAP = 1;
+export const MASTERWROUGHT_LEGENDARY_CAP = 2;
 
 export type MasterwroughtConflict = { slot: EquipSlot; reason: 'cap' | 'legendary' };
 

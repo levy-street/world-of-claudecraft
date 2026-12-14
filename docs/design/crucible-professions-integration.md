@@ -24,8 +24,11 @@ extraction scaffolding removes raid loot that must remain live.
   remains a comparison baseline, not an identity the new crafts inherit.
 - Each item must be useful individually. Raid chest, waist, and feet remain
   possible choices because players choose which two crafted slots to wear.
-- Preserve the global two-Masterwrought equipment limit and one promoted item
-  limit. Crafted weapons and jewelry compete with the armor pair, not beside it.
+- Preserve the global two-Masterwrought equipment limit. Crafted weapons and
+  jewelry compete with the armor pair, not beside it. Superseded 2026-12-01
+  (see "Perfecting value retune" below): both worn Masterwrought pieces may be
+  promoted legends; the one-promoted limit is retired by raising
+  `MASTERWROUGHT_LEGENDARY_CAP` to the equip cap.
 - Cover native armor and gameplay roles, including cat and bear, Stonebound,
   melee/ranged hunters, pet builds, periodic healers, and conversion healers.
 - Perfecting exchanges the ranks of two distinct, owned pieces of the same
@@ -66,7 +69,8 @@ This is a reference-fixture correction, not a relaxation of raid balance bounds.
 - Base crafted equipment starts at iLvl 35, with primary budgets and role-specific
   ratings, armor, Spell Power, and Healing Power checked against actual Crucible
   alternatives. New collections Perfect to a primary budget three item levels
-  higher. Existing Masterwrought items retain their prior behavior.
+  higher (superseded 2026-12-01: the whole piece, six item levels higher; see
+  below). Existing Masterwrought items retain their prior behavior.
 - Collection manuals teach all three recipes, with traded raid drops and an
   actual deterministic quartermaster fallback. Skill 100 learns the armor tier.
 - A base armor craft consumes three existing Cores of the Last Flame plus
@@ -80,6 +84,48 @@ This is a reference-fixture correction, not a relaxation of raid balance bounds.
   Melee weapon attacks qualify, ranged shots do not borrow the melee enchant.
 - Combat effects must have explicit trigger, scaling, cap, duration, and reset
   rules, and tooltips must describe the implemented result.
+
+## Perfecting value retune (2026-12-01)
+
+Player feedback: Perfecting a collection piece cost about five attempts' worth
+of Maker's Embers, Sundered Essence, and Prismglass Settings, bound the piece
+for good, and returned as little as one Stamina point (boots), because only the
+primary line moved three item levels. Only one of the pair could be worn as a
+named legend. The retune changes three things and nothing else:
+
+- `COLLECTION_PERFECTING_SOURCE_INCREASE` is 6: a Perfected piece reads at item
+  level 41 (`itemInstanceLevel`).
+- The whole piece scales, not only its primary line. The per-copy
+  `perfectingBonus` record stays primary-only and frozen (swaps move it
+  exactly); `perfectedCollectionTopUp` in
+  `src/sim/professions/perfecting_bonus.ts` derives every other line (armor,
+  crit and haste rating, Spell and Healing Power) from the def through
+  `itemLevelLineBonuses` (`src/sim/loot_quality/core.ts`), the same rule loot
+  quality uses to raise a piece's item level (armor and ratings linear in the
+  rise, Spell and Healing Power along their own lanes), plus any
+  primary difference on a copy minted under the old three-level rule. It is
+  added in `activeItemInstanceStats`, the one projection recalc, tooltips,
+  comparison, and auto-equip share, so already-Perfected copies are lifted
+  with no save migration, no new payload field, and no blob growth.
+- `MASTERWROUGHT_LEGENDARY_CAP` equals `MASTERWROUGHT_EQUIP_CAP` (2). The
+  sub-cap rule, its refusal line, and its tooltip key stay for a future lower
+  cap; the tooltip row only shows while the sub-cap binds.
+
+Example (Striker mail): the chest gains +2 Str, +2 Sta, +65 armor, +10 crit and
++4 haste rating (was +1 Str, +1 Sta); the boots gain +2 Str, +1 Sta, +44 armor,
++10 crit and +4 haste rating (was +1 Sta). Pinned in
+`tests/perfecting_bonus.test.ts`. The base-gear budgets and the balance
+report's base-pair measurements are unchanged; its Perfected columns predate
+this retune and understate the Perfected pair.
+
+Balance consequence, stated for the sign-off: no chest in the game is above
+item level 35, and the only armor above it are two outliers (the Heart of the
+Rift neck and the Varkhul Emberward off-hand); every Ignivar raid piece, tier
+sets included, is at most 35. A Perfected collection piece now sits
+six item levels above the raid that supplies its reagents, on every line, and
+a player may wear two. Crafted gear deliberately outranks raid loot here; a
+smaller tier (the whole piece at +3, item level 38) is the fallback if that
+is too far.
 
 ## Ownership and seams
 

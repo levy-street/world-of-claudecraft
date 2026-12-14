@@ -3941,13 +3941,12 @@ describe('Guide professions pages and routes', () => {
     expect(hub).toContain('one Deed of Making');
     expect(hub).toContain('the promotion is deterministic');
     expect(hub).toContain('what changes is the name and the color');
-    // The gear page's cap sentence moved to masterwroughtBodyLegendary: both
-    // caps spelled (the words themselves are derived from the constants in
-    // tests/masterwrought_cap.test.ts; these are the rendered-page halves).
-    // The cap constants pin beside the rendered words so a cap retune reds
-    // this anchor too, not only the derived catalog pins.
+    // The gear page renders masterwroughtBody again: the equip cap is spelled,
+    // and no legendary sub-cap line, since MASTERWROUGHT_LEGENDARY_CAP equals
+    // the equip cap (the Crucible Perfecting retune). The cap constants pin
+    // beside the rendered words so a cap retune reds this anchor too.
     expect(MASTERWROUGHT_EQUIP_CAP).toBe(2);
-    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(1);
+    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(MASTERWROUGHT_EQUIP_CAP);
     const gearHtml =
       pageFor('gear')?.render({
         params: [],
@@ -3955,7 +3954,7 @@ describe('Guide professions pages and routes', () => {
         titleKey: 'guide.nav.gear',
       } as never) ?? '';
     expect(gearHtml).toContain('at most two Masterwrought pieces at once');
-    expect(gearHtml).toContain('at most one legendary Masterwrought piece among the two');
+    expect(gearHtml).not.toContain('legendary Masterwrought piece');
     // The enchanting page's Infusion tail is corrected: Perfecting is live,
     // so the authored-ahead disclosure must be gone and the pointer present.
     const ench = professionsPage.render(ctx(['enchanting']));
