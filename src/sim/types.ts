@@ -9775,7 +9775,14 @@ export type SimEvent = { pid?: number } & (
   /** World quest reward items that did not fit in the bags and were posted to
    *  the Ravenpost instead (src/sim/world_quest_reward_mail.ts). Ids only. */
   | { type: 'worldQuestRewardMailed'; itemIds: string[] }
-  | { type: 'treasureMapRead'; rarity: TreasureMapRarity; siteId: string; fresh: boolean }
+  | {
+      type: 'treasureMapRead';
+      rarity: TreasureMapRarity;
+      siteId: string;
+      fresh: boolean;
+      /** Another map was set aside for this one, which started the switch timer. */
+      switched?: true;
+    }
   | { type: 'treasureMapUpgraded'; rarity: TreasureMapRarity; inks: number }
   | { type: 'treasureVaultOpened'; rarity: TreasureMapRarity }
   /** Server-only durable settlement input, never forwarded to clients. */

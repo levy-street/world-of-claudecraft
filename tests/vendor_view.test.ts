@@ -486,6 +486,8 @@ describe('buildVendorView count multiples (phase 21)', () => {
         vendorFactionId: 'automatons',
       },
     );
+    // Vanguard standing takes 20 marks off the ink, and off the ink alone.
+    expect(allAlliedView.goods.map((g) => g.price.factionMarks?.amount)).toEqual([40, 100, 120]);
     expect(allAlliedView.goods.map((g) => g.itemId)).toEqual([
       'cartographers_ink',
       'allied_hearthstone',

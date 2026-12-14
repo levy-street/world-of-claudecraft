@@ -3,7 +3,8 @@
 // treasure_map_view.ts: the cropped terrain plate with the X, the digging hint,
 // and what redrawing it a rarity finer would take. Self-mounting: the
 // panel is created beside the other windows on first open, so the static HTML
-// entries stay untouched. Cold chrome, painted only on open and on a click.
+// entries stay untouched. Cold chrome: painted on open, then once a second only
+// if what it shows has changed (the wait counts down in minutes).
 
 import {
   CARTOGRAPHERS_INK_ITEM_ID,
@@ -17,17 +18,29 @@ import { esc } from '../../esc';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { ownEntry } from '../../known_item';
 import { svgIcon } from '../../ui_icons';
+import { treasureMapWaitLine } from './treasure_map_status_view';
 import { treasureMapModel } from './treasure_map_view';
 
 export interface TreasureMapWindowDeps {
-  world(): Pick<IWorld, 'treasureMap' | 'inventory'>;
+  world(): Pick<IWorld, 'treasureMap' | 'treasureMapStatus' | 'inventory'>;
 }
+
+/** Online, a read's event arrives before the snapshot that carries the map. */
+type ReadMap = NonNullable<IWorld['treasureMap']>;
+const POLL_MS = 1000;
+const MAX_AHEAD_POLLS = 5;
 
 const NUM0 = { maximumFractionDigits: 0 } as const;
 const pct = (fraction: number) => `${(fraction * 100).toFixed(2)}%`;
 
 export class TreasureMapWindow {
   private el: HTMLElement | null = null;
+  private poll: number | null = null;
+  /** The map just read, shown until the world's own copy catches up. */
+  private ahead: { map: ReadMap; polls: number } | null = null;
+  private painted = '';
+  private wait = '';
+  private waitEl: Element | null = null;
 
   constructor(private readonly deps: TreasureMapWindowDeps) {}
 
@@ -46,11 +59,18 @@ export class TreasureMapWindow {
     return this.el !== null && this.el.style.display === 'block';
   }
 
-  open(): void {
+  open(read?: ReadMap): void {
+    this.ahead = read ? { map: { rarity: read.rarity, siteId: read.siteId }, polls: 0 } : null;
+    this.painted = '';
     this.render();
+    if (this.isOpen && this.poll === null)
+      this.poll = window.setInterval(() => this.tick(), POLL_MS);
   }
 
   close(): void {
+    if (this.poll !== null) window.clearInterval(this.poll);
+    this.poll = null;
+    this.ahead = null;
     if (this.el) this.el.style.display = 'none';
   }
 
@@ -59,18 +79,52 @@ export class TreasureMapWindow {
     if (this.isOpen) this.render();
   }
 
+  /** Escape and the other shared closers hide the panel without calling close(). */
+  private tick(): void {
+    if (!this.isOpen) {
+      this.close();
+      return;
+    }
+    if (this.ahead && ++this.ahead.polls >= MAX_AHEAD_POLLS) this.ahead = null;
+    this.render();
+  }
+
+  private shownMap(): ReadMap | null {
+    const own = this.deps.world().treasureMap;
+    const read = this.ahead?.map;
+    if (!read) return own;
+    if (own?.rarity !== read.rarity || own.siteId !== read.siteId) return read;
+    this.ahead = null;
+    return own;
+  }
+
   private render(): void {
     const world = this.deps.world();
+    const map = this.shownMap();
     const inks = world.inventory.reduce(
       (sum, slot) => sum + (slot?.itemId === CARTOGRAPHERS_INK_ITEM_ID ? slot.count : 0),
       0,
     );
-    const model = treasureMapModel(world, inks);
+    const model = treasureMapModel({ treasureMap: map }, inks);
     const el = this.panel();
     if (!model) {
       this.close();
       return;
     }
+    const wait = treasureMapWaitLine({
+      treasureMap: map,
+      treasureMapStatus: () => world.treasureMapStatus(),
+    });
+    // Only the wait moved: rewrite its line, so a focused Close button and the
+    // phone window's scroll position survive the countdown.
+    const shown = [model.rarity, map?.siteId, inks].join('|');
+    if (this.isOpen && shown === this.painted) {
+      if (wait !== this.wait && this.waitEl) this.waitEl.textContent = wait;
+      this.wait = wait;
+      return;
+    }
+    this.painted = shown;
+    this.wait = wait;
     const mapDef = ownEntry(ITEMS, TREASURE_MAP_ITEM_IDS[model.rarity]);
     const title = mapDef ? itemDisplayName(mapDef) : '';
     // The plate is laid out larger than the parchment and shifted so only the
@@ -103,7 +157,9 @@ export class TreasureMapWindow {
         t('hudChrome.treasureMap.zone', { zone: zoneDisplayName(model.zoneId) }),
       )}</div>` +
       `<div class="tmap-hint">${esc(t('hudChrome.treasureMap.hint'))}</div>` +
-      upgrade;
+      upgrade +
+      `<div class="tmap-wait">${esc(wait)}</div>`;
+    this.waitEl = el.querySelector('.tmap-wait');
     el.style.display = 'block';
     el.querySelector('[data-close]')?.addEventListener('click', () => this.close());
   }

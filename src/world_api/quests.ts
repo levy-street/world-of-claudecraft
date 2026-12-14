@@ -1,6 +1,7 @@
 import type { TreasureMapRarity } from '../sim/content/treasure_maps';
 import type { FactionId } from '../sim/factions';
 import type { GuildContractsView } from '../sim/guild_contracts';
+import type { TreasureMapStatus } from '../sim/treasure_map_focus';
 import type {
   QuestProgress,
   QuestState,
@@ -71,6 +72,8 @@ export interface IWorldQuests {
    * null when none.
    */
   readonly treasureMap: Readonly<{ rarity: TreasureMapRarity; siteId: string }> | null;
+  /** How long until another map may be followed, and where the maps set aside lie. */
+  treasureMapStatus(): TreasureMapStatus;
   /** The faction hub the Allied Hearthstone is bound to (persisted), or null while unbound. */
   readonly alliedHearthstoneAttunement: FactionId | null;
   /** Bind the Allied Hearthstone at a faction quartermaster (server-validated: in range, holding it). */

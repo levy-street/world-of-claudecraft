@@ -2,6 +2,11 @@ import type { TreasureMapRarity } from '../sim/content/treasure_maps';
 import type { FactionId } from '../sim/factions';
 import { freshFactionCurrencies, freshFactionReputation } from '../sim/factions';
 import { sanitizeHeroicMarks } from '../sim/heroic_marks';
+import {
+  type TreasureMapFocusWire,
+  type TreasureMapStatus,
+  treasureMapStatusAt,
+} from '../sim/treasure_map_focus';
 import type {
   CannonActionId,
   CannonPoint,
@@ -66,6 +71,9 @@ export class QuestWorldWireState {
   clueHunt: Readonly<{ huntId: string; step: number }> | null = null;
   /** The read treasure map mirrored from the `tmap` self key (null when none). */
   treasureMap: Readonly<{ rarity: TreasureMapRarity; siteId: string }> | null = null;
+  /** The switch, rest and open-hoard deadlines and the set-aside dig sites
+   *  mirrored from the `tmapf` self key (null when there is nothing to tell). */
+  treasureMapFocusWire: Readonly<TreasureMapFocusWire> | null = null;
   /** The group dungeon run the player stands in, mirrored from the `dgrun`
    *  self key (null outside one); the same object until the run changes. */
   dungeonRun: DungeonRunView | null = null;
@@ -193,6 +201,11 @@ export class QuestWorldWireState {
     this.sendQuestWorldCommand({ cmd: 'world_quest_start', quest: questId, difficulty });
   }
 
+  /** Deadlines are on the server's wall clock, like the raid lockouts'. */
+  treasureMapStatus(): TreasureMapStatus {
+    return treasureMapStatusAt(this.treasureMapFocusWire, Date.now());
+  }
+
   abandonClueHunt(): void {
     this.sendQuestWorldCommand({ cmd: 'clue_hunt_abandon' });
   }
@@ -255,6 +268,7 @@ export class QuestWorldWireState {
     this.weeklyQuestResetAtMs = 0;
     this.clueHunt = null;
     this.treasureMap = null;
+    this.treasureMapFocusWire = null;
     this.dungeonRun = null;
     this.alliedHearthstoneAttunement = null;
     this.heroicMarks = 0;
