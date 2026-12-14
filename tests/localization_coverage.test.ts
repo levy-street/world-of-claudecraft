@@ -1398,8 +1398,20 @@ describe('i18n Localization Key Coverage', () => {
   const deedCognateAllowlist: Record<string, readonly string[]> = {
     es: ['soc_market_magnate.title'],
     es_ES: ['soc_market_magnate.title'],
-    fr_FR: ['prog_champion.name', 'prog_champion.title', 'dlv_lore_journal.name'],
-    fr_CA: ['prog_champion.name', 'prog_champion.title', 'dlv_lore_journal.name'],
+    fr_FR: [
+      'prog_champion.name',
+      'prog_champion.title',
+      'dlv_lore_journal.name',
+      // "Assistant" is the French word too (the first Helper deed tier).
+      'dgn_helper_assistant.name',
+    ],
+    fr_CA: [
+      'prog_champion.name',
+      'prog_champion.title',
+      'dlv_lore_journal.name',
+      // "Assistant" is the French word too (the first Helper deed tier).
+      'dgn_helper_assistant.name',
+    ],
     it_IT: ['soc_market_magnate.title'],
     de_DE: [
       'pvp_honor_sergeant.name',
