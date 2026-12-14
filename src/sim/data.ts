@@ -258,6 +258,7 @@ import {
 } from './content/recipes';
 import { RIFT_ITEMS } from './content/rift/items';
 import { HOARD_MOBS, RIFT_MOBS } from './content/rift/mobs';
+import { RIFT_VOID_REFLECTION_MOBS } from './content/rift/void_reflections';
 import { SUNKEN_BASTION_MOBS } from './content/sunken_bastion';
 import { SUNKEN_BASTION_ITEMS } from './content/sunken_bastion_items';
 import {
@@ -510,6 +511,7 @@ export const MOBS: Record<string, MobTemplate> = {
   ...TEMPLE_DUNGEON_MOBS,
   ...DELVE_MOBS,
   ...RIFT_MOBS,
+  ...RIFT_VOID_REFLECTION_MOBS,
   ...HOARD_MOBS,
   ...YUMI_MOBS,
   ...REALM_MOBS,

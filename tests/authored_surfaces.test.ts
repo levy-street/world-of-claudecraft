@@ -136,6 +136,8 @@ const AUTHORED_ATLAS_DEFS = [
   // swarmling bat and the skeleton minion, carrying their authored atlas with them.
   'form_trick_bat',
   'form_trick_skeleton',
+  // Ossenth's cursed skeleton (rift_kit_form_looks.ts): the same minion, player-sized in bone.
+  'form_rift_skeleton',
   // ...and the Gurglegreen Cauldron's goblin: the Coinsack Scurrier, resized the same way.
   'form_costume_goblin',
   // The one authored PLAYER body: the WOC warrior (woc_warrior.glb, its own

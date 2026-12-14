@@ -103,6 +103,22 @@
       background: Highlight;
     }
   }
+  body.wearing-bone-form
+    :is(
+      #actionbar,
+      #actionbar2,
+      #actionbar3,
+      #cross-hotbar,
+      #stancebar,
+      #petbar,
+      #mobile-action-ring,
+      #mobile-action-radial,
+      #mobile-consumable-strip,
+      #mobile-stance-radial,
+      #extra-action
+    ) {
+    display: none !important;
+  }
   body.wearing-shadow-cloak
     :is(
       #actionbar,
@@ -140,6 +156,34 @@
   }
   .shadow-action-bar .vehicle-action-slots {
     justify-content: center;
+  }
+  /* Ossenth's skeleton form: the form's three buttons stand in for the action bars
+     (bone_form_action_bar_controller.ts), on the same single-column vehicle chrome. */
+  /* A compact strip lifted clear of the player frame (which drops into the hidden
+     bars' row): the player's own health stays readable while the form lasts. */
+  .vehicle-bar.bone-form-bar {
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 92px);
+    grid-template-columns: 1fr;
+    gap: 4px;
+    width: min(300px, calc(100% - 24px));
+    padding: 8px 14px 10px;
+  }
+  .vehicle-bar.bone-form-bar > * {
+    grid-column: 1 / -1;
+  }
+  .bone-form-bar .vehicle-bar-status {
+    font-size: 12px;
+  }
+  .bone-form-bar .vehicle-action-slots {
+    justify-content: center;
+  }
+  /* The docked player frame drops into the hidden bars' row, so the stock target
+     seat (level with it over the action bar) drops by the same socket row: the
+     pair stays level and the target frame no longer paints over the bone bar.
+     A transform, like the pad bar's lift, so a dragged seat keeps its position;
+     touch pins its own seat and the pad bar has its own lift. */
+  body.wearing-bone-form:not(.mobile-touch):not(.xhb-mode) #target-frame {
+    transform: translateY(calc(var(--socket-size) + var(--socket-row-gap)));
   }
 
   /* The forge workshop panel: timing meter over a heat gauge over Strike / Stoke.
@@ -5873,6 +5917,431 @@
   body.actionbar-bind-active .action-btn:hover {
     outline: 2px dashed var(--gold);
     outline-offset: 1px;
+  }
+
+  /* The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button an encounter
+     hands a player for one job (Krellun's Purify). Seated on #ui at the bottom LEFT,
+     just above the chat window (playtest: centre screen covered the fight and sat in the
+     band the cast bar and the player frame share), its left edge on the chat's. The
+     button module measures the chat box once each time the button appears and writes
+     --xa-chat-left / --xa-chat-top (px from the left / bottom of the viewport), so a
+     chat the player resized or moved still never sits under it; the fallbacks are the
+     default chat box (left 12px, its 184px log plus the tab strip, 8px off the floor).
+     Big on purpose: it is the one press the fight is asking for. The frame system can
+     move it (HUD_FRAME_SPECS 'extraAction'). The root is pointer-inert; only the button
+     takes input, so the name line never eats a click aimed at the world. */
+  #extra-action {
+    display: none;
+    position: absolute;
+    left: calc(var(--xa-chat-left, 12px) + 6px);
+    bottom: calc(var(--xa-chat-top, 220px) + 14px);
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 14px;
+    z-index: 7;
+    pointer-events: none;
+  }
+  /* One column per slot (src/sim/extra_action.ts EXTRA_ACTION_SLOTS): the big button
+     (slot 0) first in the row, a form's extra buttons (Ossenth's bone bar) to its right,
+     smaller, so the one the fight is about still reads first. */
+  .xa-slot {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .xa-side .xa-btn {
+    width: 50px;
+    height: 50px;
+  }
+  .xa-side .xa-count {
+    font-size: 17px;
+  }
+  .xa-side .xa-name {
+    font-size: 12px;
+  }
+  .xa-btn {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 3px solid var(--color-xa-frame-lo);
+    border-radius: 11px;
+    background: var(--color-xa-plate);
+    box-shadow:
+      0 0 0 2px var(--color-xa-frame-hi),
+      0 0 0 4px var(--color-xa-frame-lo),
+      0 0 calc(18px * var(--fx-shadow, 1)) 5px var(--color-xa-glow),
+      0 4px 10px var(--color-xa-shadow);
+    cursor: var(--cursor-point);
+    pointer-events: auto;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    animation: xa-appear 280ms ease-out;
+  }
+  .xa-btn:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 5px;
+  }
+  .xa-icon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  /* The channel fill: rises from the bottom as Purify runs on the cast bar. */
+  .xa-channel {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: linear-gradient(0deg, var(--color-xa-channel), var(--color-xa-rim-off));
+    transform: scaleY(var(--xa-channel, 0));
+    transform-origin: bottom;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .xa-slot.channeling .xa-channel {
+    opacity: 1;
+  }
+  /* The granting aura's clock as a draining rim (a conic arc masked to the border, the
+     Shardpike window ring's technique), so the time left reads without reading digits. */
+  .xa-rim {
+    position: absolute;
+    inset: -3px;
+    border-radius: 11px;
+    padding: 3px;
+    pointer-events: none;
+    background: conic-gradient(
+      from -90deg,
+      var(--color-xa-rim) 0turn,
+      var(--color-xa-rim) calc(var(--xa-remaining, 1) * 1turn),
+      var(--color-xa-rim-off) calc(var(--xa-remaining, 1) * 1turn),
+      var(--color-xa-rim-off) 1turn
+    );
+    -webkit-mask:
+      linear-gradient(var(--color-keyline) 0 0) content-box,
+      linear-gradient(var(--color-keyline) 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(var(--color-keyline) 0 0) content-box,
+      linear-gradient(var(--color-keyline) 0 0);
+    mask-composite: exclude;
+  }
+  .xa-count {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--title-font);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-xa-count-text);
+    text-shadow:
+      0 0 6px var(--color-xa-count-halo),
+      0 1px 3px var(--color-xa-count-halo);
+    pointer-events: none;
+  }
+  /* The keycap rides the frame's top edge as a small tab, centred, so a long combo
+     ("Shift+E") never covers the icon art or the countdown. */
+  .xa-key {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 14px;
+    max-width: 90px;
+    padding: 0 4px;
+    border: 1px solid var(--color-xa-frame-lo);
+    border-radius: 3px;
+    background: var(--color-xa-key-plate);
+    color: var(--color-xa-key-text);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 13px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .xa-key.unbound {
+    display: none;
+  }
+  .xa-name {
+    font-family: var(--title-font);
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--color-xa-name-text);
+    text-shadow: 1px 1px 3px var(--color-keyline);
+    white-space: nowrap;
+  }
+  /* A METER action (corruption, heat) also draws its reading as a small bar. */
+  .xa-meter {
+    display: none;
+    position: relative;
+    width: 132px;
+    height: 9px;
+    margin-top: 3px;
+    border: 1px solid var(--color-xa-frame-lo);
+    border-radius: 5px;
+    background: var(--color-xa-meter-back);
+    box-shadow: 0 1px 4px var(--color-xa-shadow);
+    overflow: hidden;
+  }
+  .xa-slot.meter .xa-meter {
+    display: block;
+  }
+  .xa-meter-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: scaleX(var(--xa-remaining, 0));
+    background: linear-gradient(90deg, var(--color-xa-meter-lo), var(--color-xa-meter-hi));
+    transition: transform 120ms linear;
+  }
+  .xa-slot[data-xa-action="rift_purify"] .xa-meter-fill {
+    background: linear-gradient(90deg, var(--color-xa-abyss-lo), var(--color-xa-abyss-hi));
+  }
+  .xa-slot.urgent .xa-meter-fill {
+    background: linear-gradient(90deg, var(--color-xa-meter-hi), var(--color-xa-urgent));
+    animation: xa-urgent 0.6s ease-in-out infinite;
+  }
+  /* The last seconds before the mark kills: the frame burns and the rim turns hot. */
+  .xa-slot.urgent .xa-btn {
+    box-shadow:
+      0 0 0 2px var(--color-xa-urgent),
+      0 0 0 4px var(--color-xa-frame-lo),
+      0 0 calc(22px * var(--fx-shadow, 1)) 7px var(--color-xa-urgent-glow),
+      0 4px 10px var(--color-xa-shadow);
+    animation: xa-urgent 0.6s ease-in-out infinite;
+  }
+  .xa-slot.urgent .xa-rim {
+    background: conic-gradient(
+      from -90deg,
+      var(--color-xa-urgent) 0turn,
+      var(--color-xa-urgent) calc(var(--xa-remaining, 1) * 1turn),
+      var(--color-xa-rim-off) calc(var(--xa-remaining, 1) * 1turn),
+      var(--color-xa-rim-off) 1turn
+    );
+  }
+  .xa-slot.urgent .xa-count {
+    color: var(--color-xa-count-urgent);
+  }
+  /* While Purify channels the clock no longer matters: the fill is the readout. */
+  .xa-slot.channeling .xa-btn {
+    animation: none;
+  }
+  /* A meter (Mavrok's heat): the rim is the fill, in forge colours, and the number is
+     the heat; near the top it turns urgent like a clock in its last seconds. */
+  .xa-slot.meter .xa-rim {
+    background: conic-gradient(
+      from -90deg,
+      var(--color-xa-urgent) 0turn,
+      var(--color-xa-urgent) calc(var(--xa-remaining, 0) * 1turn),
+      var(--color-xa-rim-off) calc(var(--xa-remaining, 0) * 1turn),
+      var(--color-xa-rim-off) 1turn
+    );
+  }
+  /* The action's own cooldown: the art dims and the number is the time to ready. */
+  .xa-slot.cooling .xa-icon,
+  .xa-slot.short .xa-icon {
+    filter: grayscale(0.7) brightness(0.55);
+  }
+  /* A meter below its minimum (src/sim/extra_action.ts meterMin): the press would be
+     refused, so the art dims like a cooldown while the reading keeps climbing. */
+  .xa-slot.cooling .xa-btn {
+    animation: none;
+  }
+  /* The extra hotbar lifts only the bottom-centre cluster: the chat (and the button
+     above it) stay where they are, so no lift here. */
+  @keyframes xa-appear {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes xa-urgent {
+    0%,
+    100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.35);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xa-btn,
+    .xa-slot.urgent .xa-btn,
+    .xa-slot.urgent .xa-meter-fill {
+      animation: none;
+    }
+    .xa-meter-fill {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .xa-meter {
+      border-color: CanvasText;
+    }
+    .xa-meter-fill {
+      background: Highlight;
+    }
+  }
+
+  /* Durgan Riftsunder's duel frame (src/ui/hud/rift/rift_duel_painter.ts): a top-centre
+     versus plate while a bout runs, under the zone text and above the Shardpike prompt's
+     band. The viewer stands on the left (cool) against the rival (hot); each stamina bar
+     drains toward the central emblem. A spectator gets the compact form. Pointer-inert:
+     it carries no controls. */
+  #rift-duel-frame {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 9%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px 10px;
+    border: 2px solid var(--color-keyline);
+    outline: 1px solid var(--color-rd-rim);
+    border-radius: 8px;
+    background: linear-gradient(170deg, var(--color-rd-plate-hi), var(--color-rd-plate-lo));
+    box-shadow: 0 4px 14px var(--color-rd-shadow);
+    color: var(--color-rd-text);
+    pointer-events: none;
+    z-index: 6;
+  }
+  .rd-title {
+    font-family: var(--title-font);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--color-rd-title);
+    text-shadow: 1px 1px 3px var(--color-keyline);
+    white-space: nowrap;
+  }
+  .rd-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+    gap: 10px;
+    width: 100%;
+  }
+  .rd-side {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .rd-right {
+    text-align: right;
+  }
+  .rd-name {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 2px var(--color-keyline);
+  }
+  .rd-bar {
+    position: relative;
+    height: 12px;
+    border: 1px solid var(--color-keyline);
+    border-radius: 3px;
+    background: var(--color-rd-track);
+    overflow: hidden;
+  }
+  .rd-fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(var(--rd-frac, 1));
+    transition: transform 120ms linear;
+  }
+  /* Each bar drains toward the emblem: the viewer's from its outer edge inward. */
+  .rd-left .rd-fill {
+    transform-origin: right;
+    background: linear-gradient(90deg, var(--color-rd-left-lo), var(--color-rd-left-hi));
+  }
+  .rd-right .rd-fill {
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--color-rd-right-hi), var(--color-rd-right-lo));
+  }
+  /* The emblem between the bars: a gold lozenge, drawn, never a glyph or a word. */
+  .rd-emblem {
+    width: 14px;
+    height: 14px;
+    margin-bottom: 0;
+    border: 2px solid var(--color-rd-emblem);
+    background: var(--color-rd-plate-lo);
+    transform: rotate(45deg);
+  }
+  .rd-phase {
+    font-family: var(--title-font);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-rd-text);
+    text-shadow: 1px 1px 3px var(--color-keyline);
+    white-space: nowrap;
+  }
+  #rift-duel-frame[data-phase="countdown"] .rd-phase {
+    font-size: 22px;
+    color: var(--color-rd-title);
+  }
+  /* The fight itself: the bars are the whole story, so they grow. */
+  #rift-duel-frame[data-phase="fight"] .rd-bar {
+    height: 18px;
+  }
+  #rift-duel-frame[data-verdict="you"] .rd-phase,
+  #rift-duel-frame[data-verdict="other"] .rd-phase {
+    color: var(--color-rd-win);
+  }
+  #rift-duel-frame[data-verdict="draw"] .rd-phase,
+  #rift-duel-frame[data-verdict="thrown"] .rd-phase {
+    color: var(--color-rd-draw);
+  }
+  .rd-hint {
+    display: none;
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--color-rd-hint);
+  }
+  /* The compact frame for the rest of the room: smaller, quieter, no hint. */
+  #rift-duel-frame.spectator {
+    max-width: 300px;
+    padding: 5px 10px 6px;
+    gap: 3px;
+    opacity: 0.88;
+  }
+  #rift-duel-frame.spectator .rd-title {
+    font-size: 13px;
+  }
+  #rift-duel-frame.spectator .rd-phase {
+    font-size: 14px;
+  }
+  #rift-duel-frame.spectator .rd-bar {
+    height: 8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rd-fill {
+      transition: none;
+    }
   }
 
   /* ---------- chat frame ---------- */

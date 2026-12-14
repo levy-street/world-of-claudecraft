@@ -2,6 +2,7 @@
 // NPC id, druid/polymorph form) onto a rigged glTF asset + clip names + kit.
 // Pure data + dispatch — no three.js imports, no loading.
 
+import { riftVoidReflectionLook } from '../../sim/content/rift/void_reflections';
 import { MECH_CHROMAS, type MechChroma } from '../../sim/content/skins';
 import { offhandMirrorsWeaponSkin } from '../../sim/content/weapon_skin_rules';
 import { WEAPON_SKINS } from '../../sim/content/weapon_skins';
@@ -211,6 +212,7 @@ import type { EyeGlowSpec } from './eye_glow_core';
 import type { MeshToggleDef } from './gesture_mesh_toggles';
 import type { GlowPulseSet } from './glow_pulse_core';
 import { NPC_PROP_SET_IDS, type NpcLook, type NpcPropSet, npcLookFor } from './npc_looks';
+import { riftKitFormLooks } from './rift_kit_form_looks';
 import { SANCTUM_BOSS_LOOKS, SANCTUM_BOSS_MOB_KEYS } from './sanctum_boss_looks';
 import { SANCTUM_MOB_KEYS, sanctumCreatureLooks } from './sanctum_creature_looks';
 import { seasonalTrickLooks } from './seasonal_trick_looks';
@@ -8189,6 +8191,7 @@ Object.assign(VISUALS, sanctumCreatureLooks(VISUALS));
 Object.assign(VISUALS, SANCTUM_BOSS_LOOKS);
 // Gourdlight Eve's trick bodies, the bat and the skeleton (seasonal_trick_looks.ts).
 Object.assign(VISUALS, seasonalTrickLooks(VISUALS));
+Object.assign(VISUALS, riftKitFormLooks(VISUALS));
 
 /** The composed-body variant of a class visual (every class has one). */
 export function modularVisualKey(cls: PlayerClass): string {
@@ -8573,6 +8576,9 @@ const MOB_KEYS: Record<string, string> = {
   rift_stormscale: 'mob_hoard_stormscale_drake',
   rift_boneclad: 'mob_hoard_boneclad_warrior',
   rift_marrow_golem: 'skel_golem',
+  // Ossenth's Grave Divide shades (ranked rift necro kit): the Veiled Hollow's
+  // spirit rig, a soul the bones half must cut down.
+  rift_grave_shade: 'mob_ghost',
 };
 
 const FAMILY_KEYS: Record<string, string> = {
@@ -8728,6 +8734,10 @@ export function mobVisualKey(templateId: string): string {
   if (look) return npcBodyKey(look);
   const override = MOB_KEYS[templateId];
   if (override) return override;
+  // Tholaris's void reflections stand on the class body (and fit) of the player
+  // they copy, like the Nythraxis court's visions (one template per pair).
+  const reflection = riftVoidReflectionLook(templateId);
+  if (reflection) return playerVisualKey(reflection.cls, { gender: reflection.body });
   const family = MOBS[templateId]?.family;
   return (family && FAMILY_KEYS[family]) || 'mob_bandit';
 }

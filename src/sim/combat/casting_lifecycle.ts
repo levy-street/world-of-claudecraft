@@ -1,5 +1,7 @@
 import { BENISON_4PC_WHISPER_HEAL_BONUS } from '../content/ignivar_set_bonuses';
 import { courierSummon } from '../courier';
+import { extraActionLocksSpellbook, extraActionSlotOf, isExtraActionCast } from '../extra_action';
+import { completeExtraActionCast, useExtraAction } from '../extra_action_run';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
 import { BENISON_WHISPER_AURA_ID } from './priest/benison_dawnweave';
@@ -717,6 +719,11 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
       completeCorpseHarvestCast(ctx, p, meta);
       return;
     }
+    // An encounter extra action (extra_action_run.ts): same shape.
+    if (isExtraActionCast(castId)) {
+      completeExtraActionCast(ctx, p, castId);
+      return;
+    }
     // A trash-engine use (G3): same route-then-return shape.
     if (isKitUseCast(castId)) {
       completeKitUse(ctx, p, castId ?? '', p.castTargetId);
@@ -940,6 +947,8 @@ export function cancelCast(ctx: SimContext, p: Entity): void {
 
 export function pushbackCast(p: Entity): void {
   if (hasCastShield(p)) return;
+  // An encounter extra action is a job, not a spell: hits never delay it.
+  if (isExtraActionCast(p.castingAbility)) return;
   if (p.castingAbility === 'drain_life' && hasAfflictionConsumePushbackImmunity(p)) return;
   // Item-set caster bonus scales damage-driven pushback (1 = fully immune).
   const factor = 1 - p.castPushbackReduction;
@@ -1078,6 +1087,17 @@ export function castAbility(
     gliderActionsLocked(meta.worldQuestLog)
   )
     return;
+  // The encounter EXTRA ACTION buttons (extra_action.ts) are not spellbook ids.
+  const extraSlot = extraActionSlotOf(abilityId);
+  if (extraSlot !== null) {
+    useExtraAction(ctx, p, extraSlot);
+    return;
+  }
+  // A transformed body (Ossenth's skeletons) has only its extra action bar.
+  if (extraActionLocksSpellbook(p)) {
+    ctx.error(p.id, 'You are busy.');
+    return;
+  }
   let res = ctx.resolvedAbility(abilityId, p.id);
   if (!res) {
     ctx.error(p.id, 'You do not know that ability.');

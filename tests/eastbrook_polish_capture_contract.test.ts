@@ -740,7 +740,10 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'ffd2da58022d92efb024cd844eb81a07df56bb5756dc63c0e9ac90ca1cab83f5';
+  // Re-minted for the rift boss mechanics (feature/rift-boss-mechanics): the kit's
+  // dark-floor light rig and VFX wiring moved the renderer leaf. No capture was retaken.
+  // Both on the v0.45.9 hotfix line: the v0.45.x renderer changes plus the rift kit.
+  'b38bde06fab8599024864d4557c620c4101df1db4c7339b20e859ec015e7d3a1';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

@@ -671,6 +671,28 @@ const HOT_PAINTERS: ReadonlyArray<ScannedPainter> = [
     allow: { '.className': 2, '.setAttribute': 3 },
     reflowAllow: {},
   },
+  // The EXTRA ACTION button (hud/extra_action/), built once on the first visible paint:
+  // seven className assignments (the button, its icon, the channel fill, the draining rim,
+  // the countdown, the keycap, the name line) and five aria-hidden setAttribute calls (the
+  // four decorative layers and the name, which the button's own aria-label already says).
+  // Every per-frame write (the digits, the two CSS fractions, the urgent and channelling
+  // classes, the keycap, the accessible name and shortcut) is facet-routed, and the name
+  // and icon are re-resolved only when the action or the language changes.
+  {
+    file: 'hud/extra_action/extra_action_painter.ts',
+    // +2 className and +1 aria-hidden for the meter bar and its fill (built once).
+    allow: { '.className': 9, '.setAttribute': 6 },
+    reflowAllow: {},
+  },
+  // Durgan Riftsunder's duel frame (hud/rift/), built once on the first visible paint:
+  // nine className assignments (title, row, emblem, phase, hint, and per side the column,
+  // name, bar and fill) and four setAttribute calls (the frame's group role, each meter's
+  // role and floor, the emblem's aria-hidden). Every per-frame write is facet-routed.
+  {
+    file: 'hud/rift/rift_duel_painter.ts',
+    allow: { '.className': 9, '.setAttribute': 4 },
+    reflowAllow: {},
+  },
   { file: 'party_frames_painter.ts', allow: {}, reflowAllow: {} },
   // The portrait rest badge. Cold by cadence (the caller gates it on the
   // resting flag changing, and the language fan-out clears that memo so a

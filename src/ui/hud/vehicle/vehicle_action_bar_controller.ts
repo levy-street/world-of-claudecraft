@@ -18,6 +18,8 @@ import { formatNumber, t } from '../../i18n';
 import { iconDataUrl } from '../../icons';
 import type { PainterHostWriters } from '../../painter_host';
 import { ActionBarPainter, type ActionBarSlotElements } from '../action_bar/action_bar_painter';
+import { BoneFormActionBarController, type BoneFormWorld } from './bone_form_action_bar_controller';
+import type { BoneFormPlayer } from './bone_form_action_bar_view';
 import { CannonFeedbackCursor } from './cannon_feedback_core';
 import { cannonTacticsHint } from './cannon_tactics_view';
 import { ForgeActionBarController, type ForgeBarWorld } from './forge_action_bar_controller';
@@ -29,7 +31,7 @@ import { VEHICLE_ACTION_SLOTS, VehicleAimCore } from './vehicle_aim_core';
 
 interface VehicleBarDeps {
   world: IWorldVehicles &
-    Partial<ShadowControlWorld & ForgeBarWorld> & {
+    Partial<ShadowControlWorld & ForgeBarWorld & BoneFormWorld> & {
       boostWorldQuestGlider?(): void;
     };
   writers: PainterHostWriters;
@@ -72,6 +74,7 @@ export class VehicleActionBarController {
   private gliderMode: boolean | null = null;
   private readonly shadow: ShadowActionBarController | null;
   private readonly forge: ForgeActionBarController | null;
+  private readonly bones: BoneFormActionBarController | null;
 
   constructor(private readonly deps: VehicleBarDeps) {
     this.shadow =
@@ -93,6 +96,19 @@ export class VehicleActionBarController {
       deps.world.worldQuestLog && deps.world.player && deps.world.pickUpObject
         ? new ForgeActionBarController(
             deps.world as ForgeBarWorld,
+            deps.writers,
+            deps.keyLabel,
+            deps.cancelOnEnter,
+            deps.attachTooltip,
+            deps.consumePeek,
+            deps.padKind,
+          )
+        : null;
+    // Ossenth's skeletons: the form's own three buttons replace the bars.
+    this.bones =
+      deps.world.player && deps.world.castAbility
+        ? new BoneFormActionBarController(
+            deps.world as BoneFormWorld,
             deps.writers,
             deps.keyLabel,
             deps.cancelOnEnter,
@@ -221,6 +237,10 @@ export class VehicleActionBarController {
       }
       return;
     }
+    if (this.bones && BoneFormActionBarController.isActive(this.deps.world)) {
+      this.bones.chooseSlot(slot);
+      return;
+    }
     if (this.shadow && shadowControlsActive(this.deps.world as ShadowControlWorld)) {
       shadowChooseSlot(this.deps.world as ShadowControlWorld, slot);
       return;
@@ -236,6 +256,7 @@ export class VehicleActionBarController {
   update(): void {
     this.shadow?.update();
     this.forge?.update();
+    this.bones?.update();
     const session = this.deps.world.vehicleSession;
     const writers = this.deps.writers;
     const gliderActive = this.gliderActive();
@@ -325,11 +346,12 @@ export class VehicleActionBarController {
 
   static blocksPlayerActions(
     world: Pick<IWorldVehicles, 'vehicleSession'> &
-      Partial<Pick<ShadowControlWorld, 'worldQuestLog'>>,
+      Partial<Pick<ShadowControlWorld, 'worldQuestLog'>> & { player?: BoneFormPlayer },
   ): boolean {
     const worldQuestLog = world.worldQuestLog;
     return (
       !!world.vehicleSession ||
+      BoneFormActionBarController.isActive(world) ||
       (!!worldQuestLog &&
         (gliderControlsActive({ worldQuestLog }) ||
           shadowControlsActive({ worldQuestLog }) ||

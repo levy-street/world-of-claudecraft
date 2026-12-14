@@ -810,6 +810,8 @@ import {
   hoardBossCueViewsForPlayer,
   leaveRift as leaveRiftImpl,
   liftRiftEntities as liftRiftEntitiesImpl,
+  riftBossDeathZonesForPlayer,
+  riftBossKitViewForPlayer,
   riftInstanceAtPos,
   riftOpenTreasure as riftOpenTreasureImpl,
   tickRiftBossDeathZones as tickRiftBossDeathZonesImpl,
@@ -10989,9 +10991,8 @@ export class Sim {
 
   // The primary player's active procedural Rift floor for the offline IWorld read.
   get riftFloor(): import('../world_api/dungeons').RiftFloorView | null {
-    // The renderer reads this per frame (camera clamp, per-entity ground
-    // reference): cache the derived view per tick instead of reallocating it
-    // and re-searching riftEvents on every read.
+    // Read per frame by the renderer (camera clamp, per-entity ground reference): cache the
+    // derived view per tick instead of reallocating it and re-searching riftEvents each read.
     if (this.riftFloorViewTick === this.tickCount) return this.riftFloorView;
     this.riftFloorViewTick = this.tickCount;
     this.riftFloorView = buildRiftFloorView(this.ctx);
@@ -11000,11 +11001,10 @@ export class Sim {
   private riftFloorViewTick = -1;
   private riftFloorView: import('../world_api/dungeons').RiftFloorView | null = null;
   riftBossDeathZones(): import('../world_api/dungeons').RiftBossDeathZoneView[] {
-    const p = this.entities.get(this.primaryId);
-    if (!p) return [];
-    const inst = riftInstanceAtPos(this.ctx, p.pos);
-    if (!inst || inst.partyKey === null) return [];
-    return inst.bossDeathZones;
+    return riftBossDeathZonesForPlayer(this.ctx, this.primaryId);
+  }
+  riftBossKit(): import('../world_api/dungeons').RiftBossKitView | null {
+    return riftBossKitViewForPlayer(this.ctx, this.primaryId);
   }
   hoardBossCues(): import('../world_api/dungeons').HoardBossCueView[] {
     return hoardBossCueViewsForPlayer(this.ctx, this.primaryId);
