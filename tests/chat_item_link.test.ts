@@ -172,6 +172,8 @@ describe('clampChatText', () => {
     expect(clampChatText(text, 30)).toBe('a'.repeat(20));
     expect(clampChatText(text, text.length)).toBe(text);
     expect(clampChatText(`${token} tail`, token.length + 2)).toBe(`${token} t`);
+    // a cut inside the closing brackets still backs off before the token
+    expect(clampChatText(`${token} x`, token.length - 1)).toBe('');
   });
 
   it('cuts a stray "[[" the player typed like any other character', () => {
@@ -273,6 +275,67 @@ describe('the sim chat router carries resolved links (offline Sim, same code as 
     expect(chatItemLinksFor(sim.players.get(aleph), `[[i:${BLADE}@${ref}]]`)).toHaveLength(1);
     expect(chatItemLinksFor(undefined, `[[i:${BLADE}@${ref}]]`)).toEqual([]);
     expect(chatItemLinksFor(null, `[[i:${BLADE}@${ref}]]`)).toEqual([]);
+  });
+});
+
+describe('the copy reference is a wire contract between builds', () => {
+  // A cached client drafts refs that a newer server resolves (and back), so
+  // the hash is pinned to literals: a change to the seed, prime, separator or
+  // serializer must fail here, not silently unlink every copy mid-deploy.
+  it('pins golden fingerprints', () => {
+    expect(chatItemLinkRef(BLADE, { enchant: 'enchant_weapon_might' })).toBe('3b499a55');
+    expect(
+      chatItemLinkRef(BLADE, {
+        name: 'Dawnsplitter',
+        rolled: { quality: 'legendary', stats: { str: 7, sta: 3 } },
+      }),
+    ).toBe('cb0ce040');
+  });
+
+  it('ignores nested key order and undefined fields', () => {
+    const a = { name: 'D', rolled: { quality: 'legendary' as const, stats: { str: 7, sta: 3 } } };
+    const b = { rolled: { stats: { sta: 3, str: 7 }, quality: 'legendary' as const }, name: 'D' };
+    expect(chatItemLinkRef(BLADE, b)).toBe(chatItemLinkRef(BLADE, a));
+    expect(chatItemLinkRef(BLADE, { ...a, signer: undefined })).toBe(chatItemLinkRef(BLADE, a));
+  });
+});
+
+describe('every player-to-player channel carries the resolved link', () => {
+  function party() {
+    const sim = new Sim({ seed: 7, noPlayer: true });
+    const aleph = sim.addPlayer('warrior', 'Aleph');
+    const bet = sim.addPlayer('warrior', 'Bet');
+    const a = sim.entities.get(aleph)!;
+    const b = sim.entities.get(bet)!;
+    b.pos.x = a.pos.x;
+    b.pos.z = a.pos.z;
+    sim.partyInvite(bet, aleph);
+    sim.partyAccept(bet);
+    sim.players.get(aleph)!.inventory.push({ itemId: BLADE, count: 1, instance: legendaryCopy() });
+    sim.events.length = 0;
+    return { sim, aleph, bet };
+  }
+
+  it.each([
+    ['/y', 'yell'],
+    ['/p', 'party'],
+    ['/w Bet', 'whisper'],
+    ['/rw', 'raidWarning'],
+    ['/general', 'general'],
+  ])('%s', (prefix, channel) => {
+    const { sim, aleph, bet } = party();
+    const ref = chatItemLinkRef(BLADE, legendaryCopy())!;
+    sim.chat(`${prefix} [[i:${BLADE}@${ref}]]`, aleph);
+    const heard = sim.events.filter(
+      (e): e is ChatEvent =>
+        e.type === 'chat' && e.channel === channel && (e.pid === bet || e.pid === undefined),
+    );
+    expect(heard.length).toBeGreaterThan(0);
+    for (const ev of heard) {
+      expect(ev.itemLinks).toEqual([
+        { itemId: BLADE, ref, instance: chatLinkInstanceView(legendaryCopy()) },
+      ]);
+    }
   });
 });
 

@@ -113,4 +113,20 @@ describe('exact-copy chat links online', () => {
       [`still [[i:${BLADE}@${ref}]]`, [link]],
     ]);
   });
+
+  it('a delivered guild or officer line is logged for moderation, sticky lines included', async () => {
+    const { server, a } = rig();
+    const social = (server as any).social;
+    vi.spyOn(social, 'guildChat').mockResolvedValue(true as never);
+    vi.spyOn(social, 'officerChat').mockResolvedValue(true as never);
+    const log = vi.spyOn((server as any).chatLog, 'log').mockImplementation(() => {});
+    say(server, a, '/o first');
+    say(server, a, 'sticky');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(log.mock.calls.map((c: any[]) => [c[0].channel, c[0].message])).toEqual([
+      ['officer', 'first'],
+      ['officer', 'sticky'],
+    ]);
+  });
 });

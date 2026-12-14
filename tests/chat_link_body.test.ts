@@ -1,6 +1,12 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { chatItemLinkRef, chatLinkInstanceView } from '../src/sim/chat_item_link';
+import {
+  CHAT_LINK_BOUND_SENTINEL,
+  chatItemLinkRef,
+  chatLinkInstanceView,
+} from '../src/sim/chat_item_link';
 import { ITEMS, QUESTS } from '../src/sim/data';
 import type { ItemDef, ItemInstancePayload } from '../src/sim/types';
 import { questTitle } from '../src/ui/entity_display_core';
@@ -11,7 +17,8 @@ import {
   chatItemLinkLabel,
   chatLinkPlainText,
 } from '../src/ui/hud/chat/chat_link_body';
-import { setLanguage } from '../src/ui/i18n';
+import { setLanguage, t } from '../src/ui/i18n';
+import { instanceBindingLines } from '../src/ui/item_instance_tooltip';
 import { itemNameColor } from '../src/ui/item_name_color';
 
 const BLADE = 'redbrook_blade';
@@ -124,5 +131,42 @@ describe('chat quest links open the linked quest', () => {
       expect(parent.querySelector('.chat-quest-link')).toBeNull();
       expect(parent.textContent).toBe('[?]');
     }
+  });
+});
+
+describe('the linked copy tooltip states the bind from the sentinel', () => {
+  it('a bound link view still reads as bound, never as unbound', () => {
+    const view = chatLinkInstanceView({ boundTo: 41 })!;
+    expect(view.boundTo).toBe(CHAT_LINK_BOUND_SENTINEL);
+    const html = instanceBindingLines(view, 'weapon');
+    expect(html).toContain(t('hudChrome.crafting.commissionBound'));
+    expect(html).not.toContain(t('hudChrome.crafting.commissionUnbound'));
+  });
+});
+
+describe('the HUD feeds each chat event its own resolved links', () => {
+  // The chat log, the speech bubble and the raid-warning banner all read the
+  // event's itemLinks; dropping any of these, or the reset that keeps one
+  // line's links off the next, would quietly unlink copies or leak them.
+  const hud = readFileSync(path.join(__dirname, '../src/ui/hud.ts'), 'utf8').replace(
+    /^\s*\/\/.*$/gm,
+    '',
+  );
+  it('sets the links for the chat log, then clears them after the event', () => {
+    const set = hud.indexOf('this.chatEventItemLinks = ev.itemLinks;');
+    const reset = hud.indexOf('this.chatEventItemLinks = undefined;');
+    expect(set).toBeGreaterThan(0);
+    expect(reset).toBeGreaterThan(set);
+    expect(hud.split('this.chatEventItemLinks = ').length - 1).toBe(2);
+    expect(hud).toMatch(
+      /appendChatMessageBody\(this\.chatLinkDeps, parent, text, fromPid, this\.chatEventItemLinks\)/,
+    );
+  });
+
+  it('the raid-warning banner and the bubble show resolved, masked names', () => {
+    expect(hud).toContain(
+      'this.raidWarningBanner.show(this.maskChat(chatLinkPlainText(text, ev.itemLinks)));',
+    );
+    expect(hud).toContain('this.maskChat(chatLinkPlainText(visibleText, ev.itemLinks))');
   });
 });

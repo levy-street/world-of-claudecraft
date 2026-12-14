@@ -1516,6 +1516,15 @@ describe('guilds', () => {
     const cut = h.tx.eventsFor(2).find((e) => e.type === 'chat')!;
     expect(cut.type === 'chat' && cut.text).toBe('a'.repeat(190));
     expect('itemLinks' in cut).toBe(false);
+    // the officer arm is its own copy of the same rules
+    h.tx.clear();
+    expect(await h.svc.officerChat(h.actor(1), long, [link])).toBe(true);
+    const officerCut = h.tx.eventsFor(2).find((e) => e.type === 'chat')!;
+    expect(officerCut.type === 'chat' && officerCut.text).toBe('a'.repeat(190));
+    expect('itemLinks' in officerCut).toBe(false);
+    h.tx.clear();
+    expect(await h.svc.officerChat(h.actor(1), 'plain')).toBe(true);
+    expect('itemLinks' in h.tx.eventsFor(2).find((e) => e.type === 'chat')!).toBe(false);
   });
 
   it('the snapshot carries each friend and roster member activeTitle (deed id or null)', async () => {

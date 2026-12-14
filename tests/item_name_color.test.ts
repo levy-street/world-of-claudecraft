@@ -103,8 +103,6 @@ describe('item_name_color: consumer source pins', () => {
     );
     // Chat link must not re-inline QUALITY_COLOR for the name color.
     expect(linkSrc).not.toContain('QUALITY_COLOR');
-    const hudSrc = readFileSync(path.join(__dirname, '../src/ui/hud.ts'), 'utf8');
-    expect(hudSrc).not.toMatch(/link\.style\.color\s*=\s*QUALITY_COLOR\[item\.quality/);
   });
 
   it('loot roll need/greed, watch, and master name colors use itemNameColor', () => {
