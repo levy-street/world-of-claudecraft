@@ -523,13 +523,29 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     expect((rec.notes.instMobIds as number[]).every((id) => !sim.entities.has(id))).toBe(true);
   });
 
-  it('dungeon_raid_lockout: an active raid lockout blocks Nythraxis arena re-entry', () => {
+  it('dungeon_raid_lockout: a locked raider enters the Nythraxis arena claim as a helper', () => {
     const rec = run('dungeon_raid_lockout');
+    const sim = rec.sim as any;
+    const leaderId = rec.notes.leaderId as number;
+    // No lockout error: the door no longer reads lockouts.
     expect(
       (rec.allEvents as Ev[]).some(
-        (e) => e.type === 'error' && e.text === 'You are locked to Nythraxis Raid Arena.',
+        (e) =>
+          e.type === 'error' &&
+          typeof e.text === 'string' &&
+          e.text.startsWith('You are locked to'),
       ),
-    ).toBe(true);
+    ).toBe(false);
+    // The lockout is still held, and the leader stands inside its live arena claim.
+    expect(sim.players.get(leaderId).raidLockouts.has('nythraxis_boss_arena')).toBe(true);
+    const claim = (sim.instances as any[]).find(
+      (i) =>
+        i.dungeonId === 'nythraxis_boss_arena' && i.partyKey === sim.ctx.instanceKeyFor(leaderId),
+    );
+    expect(claim).toBeDefined();
+    expect(sim.instanceInfoAt(sim.entities.get(leaderId).pos)?.dungeonId).toBe(
+      'nythraxis_boss_arena',
+    );
   });
 
   it('c3_aura_runner: dot kills victim mid-tick (guard fires, rider aura survives), regen heal emitted, AoE hits 2+ mobs', () => {

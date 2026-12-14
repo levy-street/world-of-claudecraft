@@ -203,8 +203,11 @@ describe('profile page Reliquary pair + Curator rank lines', () => {
     // 531 with the referral stamp cards (642100fe8aa): the referral_raptor and
     // referral_tank reward mounts take two slots on the Horizons mounts page;
     // 532 with nightwing_chimera on Horizons mounts; 533 with wobbles_slime.
-    // Riftforged Band progression adds one Legendary ring completion slot.
-    expect(catalogTotal).toBe(552);
+    // Halloween adds the broom and five title deeds
+    // across the existing collection pages (six additional completion slots).
+    // 556 with the locked-out helper title chain (PR 4840): five title deeds.
+    // Riftforged Band progression adds one Legendary ring completion slot: 557.
+    expect(catalogTotal).toBe(557);
     // The Warfare Season 2 Vanguard Gallery is class-personal and sits outside
     // completion, so it moves nothing here.
   });

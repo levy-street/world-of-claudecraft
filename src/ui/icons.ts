@@ -5944,6 +5944,13 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
+  // The locked-out helper title chain: wears the heroic Nythraxis crest
+  // (deeds_view.ts DEED_BORROWED_ART) until its own paintings are commissioned.
+  'dgn_helper_helper',
+  'dgn_helper_assistant',
+  'dgn_helper_oathkeeper',
+  'dgn_helper_lightbearer',
+  'dgn_helper_selfless',
   'dgn_riftforged',
   'dgn_bound_to_the_beyond',
   'dgn_flawless_resonance',

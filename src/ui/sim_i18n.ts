@@ -26,6 +26,7 @@ import {
   STANDING_TIER_LABELS,
   STANDING_TIERS,
 } from '../sim/factions';
+import { HELPER_ENTRY_TEXT } from '../sim/loot/locked_helper_loot';
 import { BAND_OF_TRANSCENDENCE_NAME } from '../sim/rift/riftforged_band';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
@@ -31373,6 +31374,7 @@ export function localizeSimText(text: string): string | null {
   if (riftKit !== null) return riftKit;
   if (text === 'That material selection is no longer available.')
     return t('hudChrome.materialStackSelectionUnavailable');
+  if (text === HELPER_ENTRY_TEXT) return t('hudChrome.raidLockout.helperEntry');
   const traceReaction = localizeWorldQuestTraceReaction(text);
   if (traceReaction !== null) return traceReaction;
   const exactKey = EXACT[text];

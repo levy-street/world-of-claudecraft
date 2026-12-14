@@ -69,7 +69,6 @@ describe('difficulty change feedback reaches the screen and chat', () => {
     'You cannot reset instances while someone is still inside.',
     'You cannot reset instances while loot remains inside.',
     'Instances can only be reset once every 5 minutes.',
-    'You are locked to Heroic Nythraxis Raid Arena.',
     queued,
     cancelled,
   ])('shows and retains the reason: %s', (text) => {

@@ -153,8 +153,9 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    expect(DEED_ORDER.length).toBe(374);
-    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4045);
+    // + the locked-out helper title chain (5, 10, 10, 25, 50): 374, 4110.
+    expect(DEED_ORDER.length).toBe(379);
+    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4145);
   });
 
   it('ships the audited per-category counts', () => {
@@ -188,7 +189,8 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       // +3 the Hollow Crypt wing bosses' encounter deeds.
       // +1 Morthen's Every Candle Lit.
       // +3 Lantern Hall's contract milestones.
-      dungeon: 68,
+      // +5 the locked-out helper title chain (dgn_helper_*).
+      dungeon: 73,
       delve: 13,
       // +4 farming first-harvest chronicles (chr_*_first_harvest).
       chronicle: 53,
@@ -493,6 +495,12 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'feat_gourdlight_errands',
       'feat_gourdlight_frights',
       'feat_gourdlight_eve_complete',
+      // The locked-out helper title chain (loot/locked_helper_loot.ts).
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
       'dgn_riftforged',
       'dgn_bound_to_the_beyond',
       'dgn_flawless_resonance',
@@ -895,12 +903,13 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // faction standing Champion titles (Riftwarden, Dawnkeeper, Forgemaster)
     // three more, and the Clue Scroll tenth-casket title (Treasure Hunter)
     // one more, and the Drowned Temple lore guide's Witness of the Choir
-    // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more.
-    expect(titles.length).toBe(67);
+    // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more,
+    // and the locked-out helper chain five more.
+    expect(titles.length).toBe(72);
     expect(borders.length).toBe(4);
     // Titles and border slugs are unique (one deed per cosmetic).
     const titleTexts = titles.map((d) => (d.reward as { text: string }).text);
-    expect(new Set(titleTexts).size).toBe(67);
+    expect(new Set(titleTexts).size).toBe(72);
     const borderSlugs = borders.map((d) => (d.reward as { slug: string }).slug);
     expect([...borderSlugs].sort()).toEqual([
       'curators_gilt',
@@ -1143,7 +1152,10 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  const FROZEN_CATALOG_SHA256 = '158e7da4180966ea6bc1f9edb22389d17326951a0dd09f6f18f57ac4db005476';
+  // The locked-out helper title chain appends five dungeon deeds, then the Riftforged
+  // Band rework appends five more (the 6209fd36... literal rotated down into
+  // PRE_APPEND_CATALOG_SHA256).
+  const FROZEN_CATALOG_SHA256 = 'd2450c8ee40783f5f470e6098f048d1225ee83a9315c05e2833f78fc03db2f53';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1222,10 +1234,21 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // previous mint is the v0.45.0 integration's 9e4d4f50... literal (rotated down here), and
   // stripping the six must reproduce it exactly.
   //
+  // The hard Wisp Maze deed now appends after the World PvP title ladder.
+  // Stripping it reproduces the previous 325-deed mint.
+  // The locked-out helper title chain appends five dgn_helper_* deeds after
+  // feat_gourdlight_eve_complete; the previous mint is the Halloween append's
+  // 6209fd36... literal (rotated down here), and stripping the five (and their
+  // feat_book_complete meta entries) must reproduce it exactly.
   // The Riftforged Band series appends behind the Gourdlight Eve meta.
   const PRE_APPEND_CATALOG_SHA256 =
     '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
   const APPENDED_SINCE: readonly string[] = [
+    'dgn_helper_helper',
+    'dgn_helper_assistant',
+    'dgn_helper_oathkeeper',
+    'dgn_helper_lightbearer',
+    'dgn_helper_selfless',
     'dgn_riftforged',
     'dgn_bound_to_the_beyond',
     'dgn_flawless_resonance',
@@ -1470,13 +1493,15 @@ describe('table shape', () => {
     // Clue Scroll casket pair, then the release's ferry round trip, then the
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
-    // quartermaster's third title last.
-    expect(DEED_ORDER[DEED_ORDER.length - 56]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 47]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 46]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 22]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 16]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER.at(-6)).toBe('feat_gourdlight_eve_complete');
+    // quartermaster's third title, the Gourdlight Eve meta, the locked-out helper
+    // title chain's five, then the Riftforged Band rework's five last.
+    expect(DEED_ORDER[DEED_ORDER.length - 61]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 52]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 27]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 21]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_gourdlight_eve_complete');
+    expect(DEED_ORDER.at(-6)).toBe('dgn_helper_selfless');
     expect(DEED_ORDER.at(-1)).toBe('dgn_master_of_the_rift');
   });
 

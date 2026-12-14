@@ -7296,17 +7296,17 @@ export class Sim {
   //  - rollLoot: ctx.rollLoot (combat/damage.ts handleDeath) + (sim as any) test casts.
   //  - resolveLootRoll: the updateLootRolls tick driver (stays on Sim) calls it.
   //  - activeLootRolls/submitLootRoll: the public IWorld surface (HUD + player action).
-  // The strategy resolvers + copper/need-greed internals had no external caller and
-  // moved fully (no delegate). The corpse-loot helpers (distributeLootCopper/
-  // awardSharedLootItem/lootSlotVisibleTo/pruneCorpseLoot) had their sole Sim caller
-  // (lootCorpse) moved to interaction.ts (W3), which now imports them directly.
+  // The strategy resolvers + copper/need-greed internals had no external caller: no delegate.
+  // The corpse-loot helpers (distributeLootCopper/awardSharedLootItem/lootSlotVisibleTo/
+  // pruneCorpseLoot) are imported directly by their sole caller, lootCorpse (interaction.ts).
   private rollLoot(
     mob: Entity,
     meta: PlayerMeta,
     eligible: PlayerMeta[] = [meta],
     contributors?: PlayerMeta[],
+    helperLoot?: Parameters<typeof rollLootImpl>[5],
   ): void {
-    rollLootImpl(this.ctx, mob, meta, eligible, contributors);
+    rollLootImpl(this.ctx, mob, meta, eligible, contributors, helperLoot);
   }
 
   // World-boss personal loot: an independent roll per contributor, once per day.
