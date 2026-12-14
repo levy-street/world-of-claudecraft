@@ -3661,8 +3661,7 @@ export class GameServer {
     session.linkdead = true;
     session.graceUntil = Date.now() + LINKDEAD_GRACE_MS;
     this.botDetector.setTrackingConnection(session.botTrackingContext, false);
-    // A dropped socket never forfeits a world fight (see world_pvp_departure.ts).
-    stopDisconnectedPlayerInput(this.sim, session.pid);
+    stopDisconnectedPlayerInput(this.sim, session.pid); // no forfeit: world_pvp_departure.ts
     // Safety flush so a process crash during the grace window loses nothing.
     void this.saveCharacter(session, { withMarket: opts.withMarket ?? true }).catch((err) =>
       console.error(`linkdead save failed for ${session.name}:`, err),
@@ -5943,8 +5942,7 @@ export class GameServer {
       if (!holdWorldFightSession(this, session)) void this.leave(session, 'logout');
       return;
     }
-    // A deliberate page close (pagehide) forfeits a live world fight.
-    if (msg.t === 'leaving') return void forfeitOnLeavingFrame(sim, session);
+    if (msg.t === 'leaving') return void forfeitOnLeavingFrame(sim, session); // deliberate page close
     if (msg.t === 'input') {
       if (!this.consumeLane(session, 'movement', receivedAtMs / 1000)) return;
       if (session.spectating) return;
