@@ -427,7 +427,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Fängelser',
   'character.lockoutRaids': 'Räder',
   'character.lockoutWorldBosses': 'Världsbossar',
-  'character.lockouts': 'Låsningar ({count})',
+  'character.lockouts': 'Bytesspärrar ({count})',
   'hud.core.deathRecap': 'Sammanfattning',
   'hud.core.deathRecapClose': 'Stäng',
   'hud.core.deathRecapCrit': 'Kritisk',
@@ -2130,7 +2130,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Bastionens sigill',
   'entities.items.champion_dawn_medallion.name': 'Mästares gryningsmedalj',
   'entities.items.champion_forged_loop.name': 'Mästares smidda ring',
-  'entities.items.champion_rift_band.name': 'Mästares klyfta band',
+  'entities.items.champion_rift_band.name': 'Mästarens revring',
   'entities.items.champions_dawn_loop.name': 'Mästares gryningsring',
   'entities.items.clockwork_tinkers_pack.name': 'Urmakares verktygspaket',
   'entities.items.clue_scroll.name': 'Ledtrådsrull',
@@ -3904,7 +3904,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Heder är vad striden mot andra spelare betalar ut, och hederskvartermästarna, RASERI i Eastbrook och Krigsmarskalk Draven Kole i Highwatch, håller Krigföringsförråden som bara Heder kan köpa: hela rustningsfamiljer, smycken och vapen som ingen mynthandlare bär. Sidan om Arena och PvP tar upp hur Heder i sig tjänas in.',
   'guide.gear.sourcesRifts':
-    'Revor lägger till ännu en källa så snart du är vid nivåtaket, och en reva är ett lopp: gruppen som rensar en först vinner dess belöningar. Den första rensningen betalar ut utrustning utöver allt annat genomgången lämnar efter sig, inklusive en Revbunden ring skuren för din klassroll, en ring du inte hittar någon annanstans i världen. En grupp som kommer tvåa fullbordar ändå sin egen genomgång och behåller äran för rensningen; det den går miste om är belöningarna för den första rensningen. Sidan om revor tar upp själva loppet.',
+    'Revor lägger till ännu en källa så snart du är vid nivåtaket, och en reva är ett lopp: gruppen som rensar en först vinner dess belöningar. Anta ett prov från Riftsmed Maelis före loppet. Vinn på den grad som krävs och återvänd till henne efter en kärna för att smida eller uppgradera ditt revsmidda band. En grupp som kommer tvåa fullbordar ändå sin egen genomgång och behåller äran för rensningen; det den går miste om är belöningarna för den första rensningen. Sidan om revor tar upp själva loppet.',
   'guide.glossary.chronicleDef':
     'En zons egen samling bedrifter, sammanställd i kapitel av en lokal krönikör. Du får beta av kapitlen i den ordning som passar dig.',
   'guide.glossary.chronicleTerm': 'Krönika',
@@ -4208,7 +4208,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Varje reva har en grad: C, B, A eller S, och graden följer med i kungörelsen, så ni vet vad ni går mot innan ni lämnar staden. C är den mildaste, B och A stiger därifrån, och S är det hårdaste en reva kan bli. Graden är ratten som avgör hur elaka våningarna är, och de hårdare graderna betalar därefter, så ta den ni faktiskt klarar av att hålla.',
   'guide.riftsPage.ranksHeading': 'De fyra graderna',
   'guide.riftsPage.rewardsBody':
-    'Det är att försegla en reva, inte bara att överleva en, som lönar sig. Fäller ni revan först betalar den som det instansinnehåll dess grad står bredvid, så de hårdare graderna är värda den hårdare körningen. Att försegla lägger också en Revbunden ring i händerna på alla som var där, var och en skuren efter den egna klassens roll och personlig för den spelaren, och lämnar Revessens i era väskor därtill, med revstenar ovanpå det på de hårdare graderna. Vid sidan av vägen hem lämnar det som väntar längst ner ett förseglat förråd er grupp kan dyrka upp för extra byte, med samma Tappens väg-dyrkning ni känner från delve-kistor, så ett rent, tålmodigt arbete lönar sig bättre än ett hastigt. Inget av detta når en grupp som kom tvåa: en förlorad kapplöpning lämnar er bara det som föll från fienderna på vägen ner. Bedrifternas bok är undantaget, och den räknar er rensning oavsett, med en bedrift för att försegla er första reva och en till för att fälla en av grad S.',
+    'Det är att försegla en reva, inte bara att överleva en, som lönar sig. Fäller ni revan först betalar den som det instansinnehåll dess grad står bredvid, så de hårdare graderna är värda den hårdare körningen. Varje vinnare får revessens och en chans till revstenar. Bossen lämnar ibland ett omvandlingsmönster eller en del av bossens skatt på kroppen. Vid sidan av vägen hem lämnar det som väntar längst ner ett förseglat förråd er grupp kan dyrka upp för extra byte, med samma Tappens väg-dyrkning ni känner från delve-kistor, så ett rent, tålmodigt arbete lönar sig bättre än ett hastigt. Inget av detta når en grupp som kom tvåa: en förlorad kapplöpning lämnar er bara det som föll från fienderna på vägen ner. Bedrifternas bok är undantaget, och den räknar er rensning oavsett, med en bedrift för att försegla er första reva och en till för att fälla en av grad S.',
   'guide.riftsPage.rewardsHeading': 'Vad ni bär ut',
   'guide.riftsPage.trackerBody':
     'Medan ni är därinne håller en liten rad på skärmen er orienterade: vilken våning ni är på av hur många, och en levande nedräkning. Läs den nedräkningen noga, för det är inte er kopia som rinner ut. Det är ingången tillbaka ut i världen som stängs. När ni väl är igenom spelar er grupp ut revan i sin egen takt, hur lång tid det än tar, men när klockan når noll är vägen in borta för alla, så tänk er för innan ni kliver ut nära slutet av den.',
@@ -6149,9 +6149,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv {level} {className}',
   'hudChrome.finder.levelOne': 'Nivå {level}',
   'hudChrome.finder.levels': 'Nivåerna {min} till {max}',
-  'hudChrome.finder.lockedFor': 'Låst i ungefär {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Daglig spärr på slutbossen',
-  'hudChrome.finder.lockoutNone': 'Ingen spärr',
+  'hudChrome.finder.lockedFor': 'Byte låst i ungefär {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Daglig bytesspärr på slutbossen',
+  'hudChrome.finder.lockoutNone': 'Ingen bytesspärr',
   'hudChrome.finder.lootChance': 'Extra chans till föremål:',
   'hudChrome.finder.lootGuaranteed': 'Ett av dessa faller alltid:',
   'hudChrome.finder.lootHeroic': 'Heroisk bonus, ett av dessa faller alltid:',
@@ -6542,7 +6542,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Du kan inte återställa instanser medan byte finns kvar inuti.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Återställ alla instanser?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Detta överger dina tomma instanser så att nästa runda börjar om på vald svårighetsgrad. Spärrar ändras inte. Någon som är kvar inne eller outhämtat byte förhindrar återställningen.',
+    'Detta överger dina tomma instanser så att nästa runda börjar om på vald svårighetsgrad. Bytesspärrar ändras inte. Någon som är kvar inne eller outhämtat byte förhindrar återställningen.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Återställ instanser',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Instanser kan bara återställas en gång var 5:e minut.',
@@ -11732,7 +11732,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Du är låst till {raid}. Låses upp om {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Raidlåsningar',
+  'hudChrome.raidLockout.title': 'Bytesspärrar i raider',
   'hudChrome.rest.resting': 'Vilar',
   'hudChrome.skipLinks.chat': 'Hoppa till chatt',
   'hudChrome.skipLinks.mainHud': 'Hoppa till huvud-HUD',
@@ -14209,7 +14209,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Välj svårighetsgrad innan din grupp gör anspråk på instansen: skriv /dungeon heroic, eller välj Ställ in fängelsehålans svårighet i menyn för ditt eget porträtt. På egen hand ställer du in den själv; i grupp kan bara ledaren göra det, och valet gäller alla och låses vid dörren, så en vända förblir det den gjordes anspråk på som.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Vanliga fängelsehålor går att löpa hela dagen. Heroiskt kräver tålamod: slutbossens fall begränsar alla i vändan till en enda heroisk genomgång av den fängelsehålan per dag, och raiden håller en daglig spärr för varje svårighetsgrad. På ett aktivt rike släpper alla dagliga spärrar tillsammans vid rikets egen nattliga återställningstimme, så en genomgång tagen strax före den timmen och en tagen strax efter hamnar på två olika dagar; spela i stället offline i din webbläsare och en spärr löper helt enkelt ut ett dygn efter ditt eget bossfall. En redan klarad vända för fem spelare står kvar öppen för den egna gruppen för likvandringar och byte, så ingen låses ute från det den förtjänat där. Raiden är strängare: när dess seger väl har spärrat dig står dörren stängd till återställningen, och enda vägen tillbaka in är en likvandring av någon som föll i just den vända som spärrade dem, så en levande raidare som går ut har gått ut för dagen. Samla ihop dina byten innan du lämnar arenan. Var och en av dessa spärrar tillhör den rollperson som förtjänade den, så en genomgång på din huvudperson lämnar dina andra rollpersoner fria.',
+    'Vanliga fängelsehålor går att löpa hela dagen. Heroiskt kräver tålamod: slutbossens fall ger alla i vändan en bytesspärr på den heroiska fängelsehålan för dagen, och varje raid håller en bytesspärr för varje svårighetsgrad, daglig eller veckovis beroende på raiden. På ett aktivt rike släpper alla dagliga bytesspärrar tillsammans vid rikets egen nattliga återställningstimme, så en genomgång tagen strax före den timmen och en tagen strax efter hamnar på två olika dagar; spela i stället offline i din webbläsare och en bytesspärr löper helt enkelt ut ett dygn efter ditt eget bossfall. En bytesspärr stänger aldrig dörren. Gå in igen med vilken grupp som helst som hjälpare så strider du vid deras sida och får äran för fällningen, men du slår inte om något föremål förrän din spärr har släppt. Hjälp en spelare som fortfarande kan plundra vändan hela vägen genom slutbossen så delar du även på det fallets guld; en grupp som bara består av hjälpare tjänar ingenting på fallet, och föremålen som faller anpassas efter de spelare som fortfarande kan slå om dem. Var och en av dessa bytesspärrar tillhör den rollperson som förtjänade den, så en genomgång på din huvudperson lämnar dina andra rollpersoner fria.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroiska bossar tappar bytet du känner till, uppgraderat och märkt Heroiskt i informationsrutan, och slutbossen i varje vända lägger till episka föremål som inte finns någon annanstans. Den sista segern lämnar också Heroiska märken till varje deltagare: en valuta som spenderas hos kvartermästare Vex i Highwatch, vars disk är en hylla med ringar och hängen som ingenting utom beviset från de heroiska djupen kan köpa.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Heroiska märken och uppgraderat byte',
@@ -14241,8 +14241,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'En sparad talanguppsättning, upp till tio stycken. Var och en minns sina radval och sin handlingsrad, och kan även minnas utrustningen du bar, så att byta bygge är ett klick i stället för att göra om varje rad.',
   'guide.glossary.loadoutTerm': 'Uppsättning',
   'guide.glossary.lockoutDef':
-    'Ett dagligt tak på de största upprepbara belöningarna. Varje heroisk fängelsehåla betalar ut en rensning per dag, raiden håller reda på normalt och heroiskt var för sig, och att plundra en världsboss startar din. Ett rensat pass för fem spelare förblir öppet för den egna gruppen; den låsta raiddörren öppnas inte igen förrän återställningen.',
-  'guide.glossary.lockoutTerm': 'Spärr',
+    'Ett tak för hur ofta de största upprepbara belöningarna faller för dig. Varje heroisk fängelsehåla ger dig en rensning med byte per dag, varje raid håller reda på normalt och heroiskt var för sig, och att plundra en världsboss startar din. En bytesspärr stänger aldrig dörren: du kan fortfarande gå med i en genomgång som hjälpare och få äran för fällningen utan att slå om något föremål, och du delar slutbossens guld så fort någon i den fällningen fortfarande kan plundra den.',
+  'guide.glossary.lockoutTerm': 'Bytesspärr',
   'guide.glossary.metersDef':
     'Gruppens resultattavla för den pågående striden: skada given, läkning utförd och vem som håller mest hot, sparat per drabbning. Öppna den med dess tangentbindning (Shift+H som standard).',
   'guide.glossary.metersTerm': 'Skademätare',
@@ -14981,8 +14981,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Slutför aktiva uppdrag',
   'devCommand.actions.raid.description': 'Gå direkt in i Nythraxis arena.',
   'devCommand.actions.raid.label': 'Gå in i raid',
-  'devCommand.actions.raidreset.description': 'Rensa de aktuella raidlåsningarna.',
-  'devCommand.actions.raidreset.label': 'Återställ raidlåsning',
+  'devCommand.actions.raidreset.description': 'Rensa de aktuella bytesspärrarna för raider.',
+  'devCommand.actions.raidreset.label': 'Återställ bytesspärrar för raider',
   'devCommand.actions.resource.description': 'Fyll på mana, raseri eller energi.',
   'devCommand.actions.resource.label': 'Återställ resurs',
   'devCommand.actions.revive.description': 'Återuppliva genom den vanliga återuppståndelsevägen.',
@@ -18047,11 +18047,11 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Tändningsnyckel: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Tändningsnyckel: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Ett Riftbound-band minns pausen som gjorde det, {className}. Ta med mig bandet och essensen som rasterna fäller, så ska jag lära det att komma ihåg mer.',
+    'Bräscherna lämnar mer än ruiner efter sig, {className}. På nivå 20 kan du ta mina prov. Vinn loppet på varje grad och kom tillbaka efter dess kärna. Börja med en bandram från en juvelerare. Varje uppgradering kräver en kärna och en revinfattning från en skrivare. Öppna Smedjan för att återfå en saknad kärna. Ha bandet i väskorna medan jag arbetar.',
   'entities.npcs.riftwright_maelis.name': 'Riftsmed Maelis',
   'entities.npcs.riftwright_maelis.title': 'Riftsmedmästare',
   'guide.riftsPage.forgeBody':
-    'Bandet en rankad första klara mints är inte färdig när du får den. Riftwright Maelis, som håller en smedja i Watch Meadow på Farshore, upp längs stranden från Gullhaven bredvid Breach Scholar, kommer att höja sin objektnivå ett steg i taget och sätta de färgade ädelstenarna som klyftorna faller i sina hylsor, varje färg ett stridsbetyg. Ett helt band tar en ny pärla i stället för sin äldsta, så du kan stämma om den senare. Allt detta betalas i Rift Essence och Rift gems, smidesvalutan som faller från riftbossarna och handlar fritt, så en vän kan ge dig essensen som du är kort. Ta av bandet innan du tar med det till henne: hon jobbar med det som finns i dina väskor, och hon gör ingenting alls om du inte står vid hennes smedja.',
+    'På nivå 20 talar du med Riftsmed Maelis på Vaktängen på Fjärrkusten, uppför stranden från Måshamn. Ta hennes uppdrag, vinn ett revlopp av grad C och återvänd efter en revkärna. Ta med en bandram från en juvelerare för att smida ditt revsmidda band. Varje uppgradering kräver en kärna från nästa loppuppdrag och en matchande revinfattning från en skrivare. Den legendariska Transcendensens ring ger Revvandring, som för dig tillbaka till Smedjan. Maelis kan byta ut din ram eller hjälpa dig att återfå ett förlorat band på dess tidigare grad. Varje band har fyra uttag, två för stenar med huvudattribut och två för stenar med stridsvärden. Revstenar fås genom att vinna revlopp, i grader från Sprucken upp till Transcendent, och de kan handlas fritt. Att fatta in en sten förbrukar ett infattningsspänne och att ta ut den igen förbrukar ett frigörande sigill, plus en avgift i revessens som beror på stenens grad. När du har lärt dig ett omvandlingsmönster kan hon omvandla en sten till mönstrets färg. Ett band är bara ditt, ett per rollperson. De äldre revbundna ringarna fungerar fortfarande och tar fortfarande de tre ursprungliga stenarna. Ta av bandet innan du tar med det till henne: hon jobbar med det som finns i dina väskor, och hon gör ingenting alls om du inte står vid hennes smedja.',
   'guide.riftsPage.forgeHeading': 'Rift Forge',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Flyttar buffraden under din enhetsram i stället för ovanför den. Spelar bara roll när förstärkningar visas på spelarramen.',
@@ -18076,9 +18076,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Instanskarta',
   'hudChrome.discord.queuePingsLabel':
     'Skicka mig ett Discord direktmeddelande när min slagfält eller arena kö dyker upp (behöver ett länkat Discord-konto)',
-  'hudChrome.enchanting.riftGear': 'Riftbundna band tar Rift-ädelstenar, inte förtrollningar.',
+  'hudChrome.enchanting.riftGear': 'Revbundna ringar tar revstenar, inte förtrollningar.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Målprickar',
-  'hudChrome.itemTooltip.riftGemSocket': 'Socketbonus för ett Riftbound-band',
+  'hudChrome.itemTooltip.riftGemSocket': 'Uttagsbonus för en revbunden ring',
   'hudChrome.lootExplorer.category.delve': 'Fördjupa',
   'hudChrome.lootExplorer.category.dungeon': 'Instans',
   'hudChrome.lootExplorer.category.ground_object': 'Världsobjekt',
@@ -18149,7 +18149,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Socket en pärla i {name}; {gem} förstördes.',
   'hudChrome.riftForge.done.upgrade': 'Uppgraderad {name}.',
   'hudChrome.riftForge.empty':
-    'Inget Riftbound-band i dina väskor. En rankad Rift först klarar ett.',
+    'Ingen revbunden ring i dina väskor. Den första rensningen av en graderad reva ger en.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gem till uttag',
   'hudChrome.riftForge.noGems': 'Inga Rift-ädelstenar i dina väskor',
@@ -18158,7 +18158,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.reason.invalidGem': 'Du har ingen sådan Rift-pärla.',
   'hudChrome.riftForge.reason.maxUpgrade': 'Det bandet är helt uppgraderat.',
   'hudChrome.riftForge.reason.notFound': 'Det bandet finns inte i dina väskor.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Endast ett Riftbound-band kan smidas.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Endast en revbunden ring kan smidas.',
   'hudChrome.riftForge.reason.tooFar': 'Du är för långt från Rift Forge.',
   'hudChrome.riftForge.refused': 'Smedjan vägrade. Stå vid Riftwright och försök igen.',
   'hudChrome.riftForge.socketBtn': 'Uttag',
@@ -19636,7 +19636,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Tränarrecept kommer från de bofasta mästarna och lärs ut vid deras stationer. Regeln ryms på en rad: en mästare lär dig ett recept så snart din skicklighet i hantverket har nått receptets eget färdighetssteg, och inget annat spärrar det, varken din karaktärsnivå eller din arketyp. Stegarna för utrustnings- och förbrukningsrecept har steg vid skicklighet 0, 25 och 50. Varje hantverk lägger dessutom till en mellanprodukt på steg 75 som lärs ut vid dess station (för Förtrollning är det lysande reagens, bredvid hantverkets två talismanrecept på steg 25). Ingenjörskonstens två lektioner för fiskespön fortsätter stegen vid 75 och 125, så ett nytt steg öppnas i takt med att dina färdigheter stiger.\n\nAvgifterna betalas en gång och är fasta per steg: startsteget är gratis, steget vid skicklighet 25 kostar {tier1} per recept, steget vid skicklighet 50 kostar {tier2} per recept, och stegen vid 75 och 125 ovanför dem har egna avgifter som står bredvid varje recept i tabellen. För att lära dig recepten måste du stå vid mästarens riktiga station, och en mobil station räknas aldrig. De vanliga fältrecepten och de sex recepten för tillverkade landverktyg kräver ingen undervisning alls; varje karaktär kan dem från början.',
   'guide.professions.crucibleCollectionsBody':
-    'Var och en av de elva Degel-samlingarna erbjuder bröst-, midje- och fotföremål med sin egen rustningstyp och rollprofil. Vilka två föremål som helst aktiverar dess enda setbonus, även före fulländning, och det finns ingen bonus för tre föremål. Varje föremål börjar på föremålsnivå 35 och kostar 3 Kärnor från den sista lågan plus vanliga insamlingsmaterial av hög kvalitet, så ett par kostar sex kärnor före det valfria köpet av manualen. Ingen Wyrmfall-kärna, daglig mellanliggande tillverkning eller Skaparens glöd krävs för grundhantverket. På rang fyra höjer fulländning budgeten för huvudsakliga egenskaper till föremålsnivå 38. Fulländning följer fortfarande sin egen veckovisa Glöd-progression, oberoende av att skaffa och bära grundutrustningen.\n\nDu kan byta fulländningsranger mellan två exemplar från samma samling vid rätt hantverksstation, med färdighet 125, medan du lever, står stilla och är utanför strid. Rangerna byts, de dupliceras aldrig, och varje plats använder sin egen bonus från fulländning. Bytet kostar inga material och har ingen nedkylning. Båda exemplaren binds till dig, medan deras enskilda namn, förtrollningar och skaparmärken stannar på sina ursprungliga föremål.',
+    'Var och en av de elva Degel-samlingarna erbjuder bröst-, midje- och fotföremål med sin egen rustningstyp och rollprofil. Vilka två föremål som helst aktiverar dess enda setbonus, även före fulländning, och det finns ingen bonus för tre föremål. Varje föremål börjar på föremålsnivå 35 och kostar 3 Kärnor från den sista lågan plus vanliga insamlingsmaterial av hög kvalitet, så ett par kostar sex kärnor före det valfria köpet av manualen. Ingen Wyrmfall-kärna, daglig mellanliggande tillverkning eller Skaparens glöd krävs för grundhantverket. På rang fyra höjer fulländning hela föremålet till föremålsnivå 41: dess huvudsakliga egenskaper, värden, rustning och Besvärjelsekraft eller Läkningskraft växer alla till den föremålsnivån. Fulländning följer fortfarande sin egen veckovisa Glöd-progression, oberoende av att skaffa och bära grundutrustningen.\n\nDu kan byta fulländningsranger mellan två exemplar från samma samling vid rätt hantverksstation, med färdighet 125, medan du lever, står stilla och är utanför strid. Rangerna byts, de dupliceras aldrig, och varje plats använder sin egen bonus från fulländning. Bytet kostar inga material och har ingen nedkylning. Båda exemplaren binds till dig, medan deras enskilda namn, förtrollningar och skaparmärken stannar på sina ursprungliga föremål.',
   'guide.professions.curveBodyRetunedFishing':
     'Färdighetsökning följer samma regel överallt: mästerskapskurvans fyra lägen. Varje {step} färdighetspoäng utgör ett steg, och varje recept bedöms i förhållande till ditt steg. Ett recept på eller över ditt steg ger full ökning, ett steg under ger hälften, två steg under en fjärdedel och tre eller fler steg under ingenting.\n\nTillverkningsfönstret visar detta direkt i receptlistan med de klassiska färgerna: orange för full ökning, gult för minskad, grönt för en liten ökning och grått för ingen. Ökningen är deterministisk och avgörs aldrig av ett färdighetsslag. Samma tillverkning på samma steg ökar därför alltid färdigheten med exakt lika mycket, och när ett recept blir gult är det dags att lära sig nästa steg.\n\nInsamling följer samma kurva med samma steglängd, men bedömer resursplatsen i stället för ett recept. Enkla resursplatser blir grå när du växer ifrån dem, och de rikare resursplatserna i senare zoner avslutar klättringen. Fiske har sin egen takt: 0,08 poäng per fångst under färdighet 50, 0,05 upp till 100, 0,04 upp till 150 och 0,03 upp till 200. Skräpfångster ger ingen färdighet från 100 och uppåt.',
   'guide.professions.deedsBody':
@@ -19652,7 +19652,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Ett färdigt toppföremål är inte slutet på dess historia. Dess ägare, med färdighet 125 i hantverket som skapade det, kan föra föremålet genom fyra ranger av fulländning. Varje försök förbrukar en Skaparens glöd, en Söndrad essens och en Prismglasinfattning och lyckas fyra gånger av fem. Ett misslyckande kostar materialen och inget annat, föremålet skadas aldrig och går aldrig tillbaka i rang. Det första försöket binder föremålet till den som fulländar det, så ett exemplar avsett för försäljning ska säljas innan arbetet börjar. Ett fulländat föremål har en egenskapsbonus utöver grundvärdet, och fulländad är precis vad den Lysande infusionen väntar på: den enda förtrollning som förtrollningssidan markerar som endast fulländad kan inte fästas på något sämre.\n\nArbetet kan börja en rang in. En mästerverksproc på ett topphantverk kan inte göra föremålet en kvalitet finare, eftersom toppen redan är stegens högsta nivå, utan ger försprånget i stället: föremålet lämnar bänken på den första rangen av fulländning, med tre i stället för fyra ranger kvar att arbeta igenom. Det är samma slagning och samma sannolikhet som avsnittet Mästerverk på varje hantverkssida anger, men den används på en rang i stället för en kvalitet.',
   'guide.professions.perfectingHeading': 'Fulländning och den orange befordran',
   'guide.professions.promotionBody':
-    'Det sista steget är den orange befordran, och det är Skapandets bedrifts hela syfte. Ta med ett fulländat föremål och en Skapandets bedrift, en skrivelse på färdighet 125 från en inskriptionist, så befordras exemplaret till en legendar med ett namn som du själv väljer. Ingen slagning avgör det: befordran är deterministisk, egenskaperna ändras inte alls och det som ändras är namnet och färgen. Bedriften kan handlas, så skrivaren och bäraren behöver aldrig vara samma person, och familjegränsen har sin extra rad: en karaktär kan bland sina två bära högst ett legendariskt Mästersmitt föremål.',
+    'Det sista steget är den orange befordran, och det är Skapandets bedrifts hela syfte. Ta med ett fulländat föremål och en Skapandets bedrift, en skrivelse på färdighet 125 från en inskriptionist, så befordras exemplaret till en legendar med ett namn som du själv väljer. Ingen slagning avgör det: befordran är deterministisk, egenskaperna ändras inte alls och det som ändras är namnet och färgen. Bedriften kan handlas, så skrivaren och bäraren behöver aldrig vara samma person, och båda en karaktärs två Mästersmidda föremål får vara namngivna legendarer.',
   'guide.professions.ringBody':
     'Varje hantverk på ringen har taket 125 i skicklighet: Vapensmide, Rustningssmide, Juveleringskonst, Inskription, Skrädderi, Läderhantverkeri, Matlagning, Alkemi, Ingenjörskonst och Förtrollning. Vid taket fortsätter yrket att fungera, skördar ger fortfarande utbyte, hantverk avslutas och mästerverk kan fortfarande inträffa; bara siffran slutar stiga. Välj ett kort nedan för ett hantverks fullständiga recepttabeller och siffror.',
   'guide.professions.ringWaveNote':
@@ -19706,7 +19706,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Dina yrken bildar ett hjul. Justera till ett angränsande par och de två hantverken blir obegränsade majors, ett hantverk över hjulet blir en sällsynt begränsad hobby, och resten ligger vilande: deras kunskap hålls, men begränsas till vanligt tills du tar upp dem igen.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Ett hantverk når sin första nivå vid {skill} skicklighet, och varje nivå förbättrar vad det kan göra. Men ett hantverk klättrar bara förbi sällsynt arbete när det är en av dina två majors.',
-  'hudChrome.finder.lockoutWeekly': 'Veckovis lockout på varje chef',
+  'hudChrome.finder.lockoutWeekly': 'Veckovis bytesspärr på varje boss',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (läker sina allierade)',
   'hudChrome.finder.mech.anvils_decree':
     "Anvil's Decree (tre raid-breda hammare slår, läker igenom)",
@@ -20469,7 +20469,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Användbar utrustning med egenskaper som passar den valda specialiseringen. Allmänna belöningar visas också. Chansen att få ett föremål utgår från hela bytestabellen.',
   'hudChrome.adventureGuide.raidTravel':
-    'Samla din raidgrupp, läs om striderna och kontrollera din spärr innan ni går in.',
+    'Samla din raidgrupp, läs om striderna och kontrollera din bytesspärr innan ni går in.',
   'hudChrome.adventureGuide.reset': 'Rensa filter',
   'hudChrome.adventureGuide.search': 'Sök äventyr',
   'hudChrome.adventureGuide.soloTravel': 'Ett soloäventyr. Res till ingången för att börja.',

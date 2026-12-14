@@ -433,7 +433,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Penggudangan',
   'character.lockoutRaids': 'Penyerbuan',
   'character.lockoutWorldBosses': 'Bos Dunia',
-  'character.lockouts': 'Penguncian ({count})',
+  'character.lockouts': 'Penguncian jarahan ({count})',
   'hud.core.deathRecap': 'Ringkasan',
   'hud.core.deathRecapClose': 'Tutup',
   'hud.core.deathRecapCrit': 'Kritis',
@@ -2157,7 +2157,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Sigil Benteng',
   'entities.items.champion_dawn_medallion.name': 'Medali Fajar Juara',
   'entities.items.champion_forged_loop.name': 'Cincin Tempa Juara',
-  'entities.items.champion_rift_band.name': 'Pita Celah Juara',
+  'entities.items.champion_rift_band.name': 'Cincin Celah Juara',
   'entities.items.champions_dawn_loop.name': 'Cincin Fajar Juara',
   'entities.items.clockwork_tinkers_pack.name': 'Pakan Tukang Jam',
   'entities.items.clue_scroll.name': 'Gulir Petunjuk',
@@ -3957,7 +3957,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Kehormatan adalah apa yang dibayar oleh pertarungan melawan pemain lain, dan kedua kepala perbekalan Kehormatan, AMARAH di Eastbrook dan Marsekal Perang Draven Kole di Highwatch, menyimpan toko Perang yang hanya bisa dibeli dengan Kehormatan: seluruh keluarga zirah, perhiasan, dan senjata yang tak dibawa penjaja koin mana pun. Halaman Arena & PvP membahas cara Kehormatan itu sendiri diperoleh.',
   'guide.gear.sourcesRifts':
-    'Rift menambahkan satu sumber lagi begitu kamu mencapai batas level, dan sebuah rift adalah sebuah balapan: kelompok yang membersihkannya lebih dulu memenangkan hadiahnya. Pembersihan pertama itu membayar perlengkapan di atas segala yang ditinggalkan perjalanan itu, termasuk sebuah Cincin Terikat Rift yang disesuaikan dengan peran kelasmu, sebuah cincin yang tak akan kamu temukan di tempat lain mana pun di dunia. Sebuah kelompok yang menyelesaikannya kedua tetap menuntaskan perjalanannya sendiri dan tetap mendapat kredit atas pembersihan itu; yang mereka lepaskan adalah hadiah pembersihan pertama. Halaman Rift membahas balapan itu sendiri.',
+    'Rift menambahkan satu sumber lagi begitu kamu mencapai batas level, dan sebuah rift adalah sebuah balapan: kelompok yang membersihkannya lebih dulu memenangkan hadiahnya. Terima ujian dari Pandai Rift Maelis sebelum balapan. Menangkan balapan di peringkat yang diminta dan kembalilah kepadanya untuk mendapatkan Inti guna menempa atau meningkatkan Cincin Tempaan Rift-mu. Sebuah kelompok yang menyelesaikannya kedua tetap menuntaskan perjalanannya sendiri dan tetap mendapat kredit atas pembersihan itu; yang mereka lepaskan adalah hadiah pembersihan pertama. Halaman Rift membahas balapan itu sendiri.',
   'guide.glossary.chronicleDef':
     'Koleksi jasa milik sebuah zona sendiri, dihimpun ke dalam bab-bab oleh seorang Juru Kronik setempat. Kamu bebas menggarap bab-babnya dalam urutan mana pun yang cocok untukmu.',
   'guide.glossary.chronicleTerm': 'Kronik',
@@ -4261,7 +4261,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Setiap rift diberi peringkat C, B, A, atau S, dan peringkat itu ikut tercantum dalam pengumumannya, sehingga kamu tahu apa yang akan kamu hadapi sebelum meninggalkan kota. C adalah yang paling ringan, B dan A menanjak dari sana, dan S adalah yang paling berat yang bisa dicapai sebuah rift. Peringkat adalah kenop yang menentukan seberapa kejam lantai-lantainya, dan peringkat yang lebih berat membayar sepadan, jadi ambillah peringkat yang benar-benar sanggup ditahan kelompokmu.',
   'guide.riftsPage.ranksHeading': 'Keempat peringkat',
   'guide.riftsPage.rewardsBody':
-    'Menyegel sebuah rift, bukan sekadar bertahan hidup di dalamnya, adalah yang membayar. Jatuhkan rift itu lebih dulu dan ia membayar setara konten instans yang setingkat dengan peringkatnya, sehingga peringkat yang lebih berat sepadan dengan lari yang lebih berat pula. Menyegelnya juga menyerahkan sebuah Cincin Terikat Rift ke tangan setiap orang yang hadir di sana, disesuaikan dengan peran kelasmu dan pribadi untukmu, serta meninggalkan Sari Rift di dalam tasmu, ditambah permata rift di peringkat yang lebih berat. Selain jalan pulang, sosok di dasarnya juga meninggalkan sebuah peti tersegel yang bisa dibongkar kelompokmu untuk rampasan tambahan, memakai cara membobol kunci Jalur Tumbler yang sama seperti yang kamu kenal dari peti-peti delve, sehingga kerja yang bersih dan sabar membayar lebih baik daripada yang tergesa-gesa. Tak satu pun dari itu sampai ke kelompok yang datang kedua: balapan yang kalah hanya menyisakan apa yang dijatuhkan mob-mob di sepanjang jalan turun. Kitab Jasa adalah pengecualiannya, dan tetap menghitung penuntasanmu apa pun hasilnya, dengan satu jasa untuk menutup rift pertamamu dan satu lagi untuk menjatuhkan rift peringkat S.',
+    'Menyegel sebuah rift, bukan sekadar bertahan hidup di dalamnya, adalah yang membayar. Jatuhkan rift itu lebih dulu dan ia membayar setara konten instans yang setingkat dengan peringkatnya, sehingga peringkat yang lebih berat sepadan dengan lari yang lebih berat pula. Setiap pemenang mendapat Sari Rift dan peluang mendapatkan permata rift. Bos terkadang meninggalkan pola transmutasi atau sepotong timbunan harta bos itu pada mayatnya. Selain jalan pulang, sosok di dasarnya juga meninggalkan sebuah peti tersegel yang bisa dibongkar kelompokmu untuk rampasan tambahan, memakai cara membobol kunci Jalur Tumbler yang sama seperti yang kamu kenal dari peti-peti delve, sehingga kerja yang bersih dan sabar membayar lebih baik daripada yang tergesa-gesa. Tak satu pun dari itu sampai ke kelompok yang datang kedua: balapan yang kalah hanya menyisakan apa yang dijatuhkan mob-mob di sepanjang jalan turun. Kitab Jasa adalah pengecualiannya, dan tetap menghitung penuntasanmu apa pun hasilnya, dengan satu jasa untuk menutup rift pertamamu dan satu lagi untuk menjatuhkan rift peringkat S.',
   'guide.riftsPage.rewardsHeading': 'Apa yang kamu bawa pulang',
   'guide.riftsPage.trackerBody':
     'Selama kamu berada di dalam, sebuah strip kecil di layarmu menjaga arahmu tetap jelas: lantai keberapa yang sedang kamu jalani dari berapa total lantainya, dan sebuah hitung mundur langsung. Bacalah hitung mundur itu baik-baik, sebab itu bukan larimu yang habis waktu. Itu adalah pintu masuk kembali di dunia luar yang sedang menutup. Begitu kamu sudah masuk, kelompokmu menjalani rift itu dengan temponya sendiri, selama apa pun itu, tetapi begitu jam itu mencapai nol, jalan masuknya lenyap bagi semua orang, jadi pikirkan dua kali sebelum melangkah keluar menjelang akhirnya.',
@@ -6171,9 +6171,9 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Lvl {level} {className}',
   'hudChrome.finder.levelOne': 'Tingkat {level}',
   'hudChrome.finder.levels': 'Level {min} hingga {max}',
-  'hudChrome.finder.lockedFor': 'Terkunci sekitar {minutes} menit',
-  'hudChrome.finder.lockoutDaily': 'Penguncian harian pada bos terakhir',
-  'hudChrome.finder.lockoutNone': 'Tanpa penguncian',
+  'hudChrome.finder.lockedFor': 'Jarahan terkunci sekitar {minutes} menit',
+  'hudChrome.finder.lockoutDaily': 'Penguncian jarahan harian pada bos terakhir',
+  'hudChrome.finder.lockoutNone': 'Tanpa penguncian jarahan',
   'hudChrome.finder.lootChance': 'Peluang jatuhan tambahan:',
   'hudChrome.finder.lootGuaranteed': 'Salah satu dari ini selalu jatuh:',
   'hudChrome.finder.lootHeroic': 'Bonus heroik, salah satu dari ini selalu jatuh:',
@@ -6704,7 +6704,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Kamu tidak dapat mereset instans selama masih ada jarahan di dalamnya.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Reset Semua Instans?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Tindakan ini meninggalkan instans kosongmu agar penjelajahan berikutnya dimulai dari awal pada kesulitan pilihanmu. Penguncian tidak berubah. Siapa pun yang masih di dalam, atau jarahan yang belum diambil, akan mencegah reset.',
+    'Tindakan ini meninggalkan instans kosongmu agar penjelajahan berikutnya dimulai dari awal pada kesulitan pilihanmu. Penguncian jarahan tidak berubah. Siapa pun yang masih di dalam, atau jarahan yang belum diambil, akan mencegah reset.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Reset Instans',
   'hudChrome.dungeonDifficulty.resetCooldown': 'Instans hanya dapat direset sekali setiap 5 menit.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -12653,7 +12653,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1mnt',
   'hudChrome.raidLockout.lockedToast': 'Anda terkunci pada {raid}. Terbuka dalam {time}.',
   'hudChrome.raidLockout.minutes': '{m}mnt',
-  'hudChrome.raidLockout.title': 'Penguncian Raid',
+  'hudChrome.raidLockout.title': 'Penguncian Jarahan Raid',
   'hudChrome.rest.resting': 'Beristirahat',
   'hudChrome.skipLinks.chat': 'Lewati ke Obrolan',
   'hudChrome.skipLinks.mainHud': 'Lewati ke HUD Utama',
@@ -14254,7 +14254,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Pilih tingkat kesulitan sebelum kelompokmu mengklaim instance: ketik /dungeon heroic, atau pilih Atur Kesulitan Dungeon di menu potretmu sendiri. Seorang diri kamu mengaturnya sendiri; dalam kelompok hanya pemimpin yang bisa, dan pilihan itu berlaku untuk semua orang dan terkunci di pintu, sehingga sebuah penjelajahan tetap menjadi apa yang diklaim.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Dungeon biasa bisa dijelajahi sepanjang hari. Heroik menuntut kesabaran: kematian bos terakhir membatasi semua orang dalam penjelajahan itu pada satu penuntasan heroik dungeon tersebut per hari, dan raid menyimpan kunci harian untuk setiap tingkat kesulitan. Di alam daring semua kunci harian terlepas bersamaan pada jam penyetelan ulang malam milik alam itu, sehingga penuntasan yang diambil tepat sebelum jam itu dan yang diambil tepat sesudahnya jatuh pada dua hari berbeda; mainlah luring di peramban dan sebuah kunci akan berakhir begitu saja sehari setelah kematian bos versimu sendiri. Penjelajahan lima pemain yang sudah tuntas tetap terbuka bagi kelompoknya sendiri untuk lari mayat dan jarahan, sehingga tak seorang pun terkunci dari apa yang ia peroleh di sana. Raid lebih ketat: begitu kematiannya mengunci kamu, pintunya tetap tertutup sampai penyetelan ulang, dan satu-satunya jalan kembali masuk adalah lari mayat oleh seseorang yang tumbang persis dalam penjelajahan yang menguncinya, jadi seorang peraid hidup yang keluar berarti sudah keluar untuk hari itu. Kumpulkan rampasanmu sebelum meninggalkan arena. Setiap kunci ini milik karakter yang memperolehnya, jadi penuntasan pada karakter utamamu membiarkan karakter lainmu bebas.',
+    'Dungeon biasa bisa dijelajahi sepanjang hari. Heroik menuntut kesabaran: kematian bos terakhir memberi semua orang dalam penjelajahan itu penguncian jarahan pada dungeon heroik tersebut untuk hari itu, dan setiap raid menyimpan penguncian jarahan untuk setiap tingkat kesulitan, harian atau mingguan tergantung raidnya. Di alam daring semua penguncian jarahan harian terlepas bersamaan pada jam penyetelan ulang malam milik alam itu, sehingga penuntasan yang diambil tepat sebelum jam itu dan yang diambil tepat sesudahnya jatuh pada dua hari berbeda; mainlah luring di peramban dan sebuah penguncian jarahan akan berakhir begitu saja sehari setelah kamu sendiri mengalahkan bosnya. Penguncian jarahan tidak pernah menutup pintu. Masuklah kembali bersama kelompok mana pun sebagai penolong dan kamu bertarung di samping mereka serta mendapat kredit pembunuhan, tetapi kamu tidak ikut mengundi barang apa pun sampai penguncianmu terlepas. Bantu pemain yang masih bisa menjarah penjelajahan itu hingga melewati bos terakhirnya dan kamu juga ikut berbagi emas dari pembunuhan itu; kelompok yang seluruhnya terdiri dari penolong tidak mendapat apa pun dari pembunuhan itu, dan jumlah barang yang jatuh disesuaikan dengan pemain yang masih bisa mengundinya. Setiap penguncian jarahan ini milik karakter yang memperolehnya, jadi penuntasan pada karakter utamamu membiarkan karakter lainmu bebas.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Bos heroik menjatuhkan jarahan yang kamu kenal, ditingkatkan dan ditandai Heroik pada keterangannya, dan bos terakhir setiap penjelajahan menambahkan epik yang tidak ditemukan di tempat lain. Kematian terakhir itu juga meninggalkan Tanda Heroik bagi setiap peserta: mata uang yang dibelanjakan pada Kepala Perbekalan Vex di Highwatch, yang meja layannya adalah rak berisi cincin dan liontin yang tak bisa dibeli oleh apa pun selain bukti dari kedalaman heroik.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Tanda Heroik dan rampasan yang ditingkatkan',
@@ -14286,8 +14286,8 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Sebuah susunan talenta tersimpan, hingga sepuluh buah. Masing-masing mengingat pilihan barisnya dan bilah aksinya, serta bisa pula mengingat perlengkapan yang kamu kenakan, sehingga berganti build cukup satu klik alih-alih menyusun ulang tiap baris.',
   'guide.glossary.loadoutTerm': 'Loadout',
   'guide.glossary.lockoutDef':
-    'Batas harian pada hadiah berulang terbesar. Tiap dungeon heroik membayar satu penuntasan per hari, raid melacak normal dan heroik secara terpisah, dan menjarah bos dunia memulai batasmu. Sesi lima pemain yang dituntaskan tetap terbuka bagi party-nya sendiri; pintu raid yang terkunci tak terbuka kembali hingga reset.',
-  'guide.glossary.lockoutTerm': 'Lockout',
+    'Batas seberapa sering hadiah berulang terbesar jatuh untukmu. Tiap dungeon heroik memberimu satu penuntasan berjarahan per hari, tiap raid melacak normal dan heroik secara terpisah, dan menjarah bos dunia memulai penguncianmu. Penguncian jarahan tidak pernah menghalangi pintu: kamu tetap bisa bergabung dalam penjelajahan sebagai penolong dan mendapat kredit pembunuhan tanpa mengundi barang apa pun, dan kamu ikut berbagi emas bos terakhir setiap kali seseorang dalam pembunuhan itu masih bisa menjarahnya.',
+  'guide.glossary.lockoutTerm': 'Penguncian jarahan',
   'guide.glossary.metersDef':
     'Jendela papan skor party untuk pertarungan saat ini: kerusakan yang diberikan, penyembuhan yang dilakukan, dan siapa yang memegang ancaman terbesar, disimpan per perjumpaan. Buka dengan keybind-nya (Shift+H secara bawaan).',
   'guide.glossary.metersTerm': 'Meter kerusakan',
@@ -15065,8 +15065,8 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Selesaikan misi aktif',
   'devCommand.actions.raid.description': 'Masuki arena Nythraxis secara langsung.',
   'devCommand.actions.raid.label': 'Masuk raid',
-  'devCommand.actions.raidreset.description': 'Hapus penguncian raid saat ini.',
-  'devCommand.actions.raidreset.label': 'Atur ulang penguncian raid',
+  'devCommand.actions.raidreset.description': 'Hapus penguncian jarahan raid saat ini.',
+  'devCommand.actions.raidreset.label': 'Atur ulang penguncian jarahan raid',
   'devCommand.actions.resource.description': 'Isi mana, amukan, atau energi.',
   'devCommand.actions.resource.label': 'Pulihkan sumber daya',
   'devCommand.actions.revive.description': 'Hidupkan kembali melalui jalur kebangkitan normal.',
@@ -18446,11 +18446,11 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Kunci Pengapian: Burung Mech Cluckwork',
   'entities.items.reins_rallycart_rxt.name': 'Kunci kontak: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Sebuah band Riftbound mengingat terobosan yang membuatnya, {className}. Bawakan saya bandnya, dan inti dari jeda tersebut, dan saya akan mengajarinya untuk mengingat lebih banyak.',
-  'entities.npcs.riftwright_maelis.name': 'Penulis Riftwright Maelis',
+    'Celah-celah itu meninggalkan lebih dari sekadar reruntuhan, {className}. Pada level 20 kamu bisa mengambil ujian-ujianku. Menangkan balapan di setiap peringkat dan kembalilah untuk mengambil Intinya. Mulailah dengan Bingkai Cincin dari pengrajin permata. Setiap peningkatan membutuhkan satu Inti dan satu Dudukan Rift dari ahli Inskripsi. Buka Tempa untuk mengambil kembali Inti yang hilang. Simpan cincinnya di tasmu selama aku bekerja.',
+  'entities.npcs.riftwright_maelis.name': 'Pandai Rift Maelis',
   'entities.npcs.riftwright_maelis.title': 'Ahli Tempa Retakan',
   'guide.riftsPage.forgeBody':
-    'Band yang menduduki peringkat pertama permen bening belum habis saat Anda menerimanya. Riftwright Maelis, yang menyimpan bengkel di Watch Meadow di Farshore, di tepi pantai Gullhaven di samping Breach Scholar, akan menaikkan level itemnya selangkah demi selangkah dan mengatur permata berwarna yang dijatuhkan oleh celah tersebut ke dalam soketnya, masing-masing memiliki satu peringkat pertempuran. Sebuah band penuh mengambil permata baru sebagai pengganti yang tertua, sehingga Anda dapat menyetelnya kembali nanti. Semua itu dibayar dalam Rift Essence dan permata Rift, mata uang palsu yang jatuh dari bos rift dan diperdagangkan secara bebas, sehingga seorang teman dapat memberikan esensi yang Anda miliki. Lepaskan talinya sebelum Anda membawanya: dia mengerjakan apa yang ada di tas Anda, dan dia tidak melakukan apa pun kecuali Anda berdiri di depan bengkelnya.',
+    'Pada level 20, temui Pandai Rift Maelis di Padang Rumput Jaga di Pesisir Jauh, menyusuri pantai dari Gullhaven. Ambil misinya, menangkan balapan rift peringkat C, lalu kembalilah untuk mendapatkan Inti Rift. Bawa Bingkai Cincin dari pengrajin permata untuk menempa Cincin Tempaan Rift-mu. Setiap peningkatan membutuhkan Inti dari misi balapan berikutnya dan Dudukan Rift yang sesuai dari ahli Inskripsi. Cincin Transendensi yang Legendaris memberikan Langkah Rift, yang membawamu kembali ke Tempa. Maelis dapat mengganti Bingkaimu atau membantumu memulihkan cincin yang hilang pada peringkat sebelumnya. Setiap cincin memiliki empat soket, dua untuk permata atribut utama dan dua untuk permata rating tempur. Permata rift didapat dari memenangkan balapan rift, dalam peringkat mulai dari Retak hingga Transenden, dan dapat diperdagangkan secara bebas. Memasang permata memakan satu Kait Bezel dan melepasnya kembali memakan satu Segel Pelepas, dengan biaya Sari Rift yang bergantung pada peringkat permata. Setelah kamu mempelajari sebuah pola transmutasi, ia dapat mengubah permata menjadi warna pola tersebut. Cincin itu hanya milikmu, satu untuk setiap karakter. Cincin Terikat Rift yang lebih lama masih berfungsi dan masih menerima tiga permata aslinya. Lepaskan cincin itu sebelum kamu membawanya kepadanya: ia mengerjakan apa yang ada di tasmu, dan ia tidak melakukan apa pun kecuali kamu berdiri di depan tempanya.',
   'guide.riftsPage.forgeHeading': 'Penempaan Keretakan',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Memindahkan baris buff ke bawah bingkai unitmu alih-alih di atasnya. Hanya berpengaruh saat buff ditampilkan pada bingkai pemain.',
@@ -18475,9 +18475,9 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Peta contoh',
   'hudChrome.discord.queuePingsLabel':
     'Kirimi saya pesan langsung Discord ketika antrian medan pertempuran atau arena saya muncul (membutuhkan akun Discord yang tertaut)',
-  'hudChrome.enchanting.riftGear': 'Band Riftbound mengambil permata Rift, bukan pesona.',
+  'hudChrome.enchanting.riftGear': 'Cincin Terikat Rift menerima permata Rift, bukan pesona.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Titik Sasaran',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus soket untuk band Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bonus soket untuk Cincin Terikat Rift',
   'hudChrome.itemTooltip.bandOfTranscendence': 'Cincin Transendensi',
   'hudChrome.itemTooltip.riftforgedRank': 'Cincin Tempaan Rift peringkat {rank}',
   'hudChrome.itemTooltip.riftforgedGemCap': 'Menampung permata hingga peringkat {rank}',
@@ -18504,7 +18504,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Untuk memulihkan cincin peringkat {rank} yang hilang, bawa Inti ini, sebuah Bingkai Cincin, dan {fee} Sari Rift ke Tempa.',
   'hudChrome.itemTooltip.riftforgedReplace':
     'Ganti Bingkai cincin yang sudah ada dengan {fee} Sari Rift. Kualitas dan tanda mahakarya sama-sama berasal dari Bingkai baru.',
-  'hudChrome.itemTooltip.riftforgedNeedsCore': 'Juga memakan {core} dari misi Riftwright.',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': 'Juga memakan {core} dari misi Pandai Rift.',
   'hudChrome.itemTooltip.riftforgedFrameUse':
     'Tempa bersama Inti Rift di Tempa Rift untuk membuat Cincin Tempaan Rift peringkat {rank}',
   'hudChrome.itemTooltip.riftforgedFrameCarry':
@@ -18684,23 +18684,24 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.done.buyPattern': 'Membeli {name}.',
   'hudChrome.riftForge.done.upgrade': '{name} yang ditingkatkan.',
   'hudChrome.riftForge.empty':
-    'Tidak ada tali Riftbound di tas Anda. Mint bening pertama di Rift yang diberi peringkat.',
+    'Tidak ada Cincin Terikat Rift di tasmu. Penuntasan pertama Rift berperingkat menghasilkan satu.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Permata ke soket',
   'hudChrome.riftForge.noGems': 'Tidak ada permata Rift di tas Anda',
   'hudChrome.riftForge.reason.dead': 'Anda tidak dapat melakukan itu saat mati.',
-  'hudChrome.riftForge.reason.insufficientEssence': 'Esensi Rift tidak cukup.',
+  'hudChrome.riftForge.reason.insufficientEssence': 'Sari Rift tidak cukup.',
   'hudChrome.riftForge.reason.invalidGem': 'Anda tidak memiliki permata Rift seperti itu.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Band itu telah ditingkatkan sepenuhnya.',
-  'hudChrome.riftForge.reason.notFound': 'Band itu tidak ada di tasmu.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Hanya pita Riftbound yang dapat ditempa.',
-  'hudChrome.riftForge.reason.tooFar': 'Anda terlalu jauh dari Rift Forge.',
-  'hudChrome.riftForge.refused': 'Bengkel itu menolak. Berdirilah di Riftwright dan coba lagi.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Cincin itu telah ditingkatkan sepenuhnya.',
+  'hudChrome.riftForge.reason.notFound': 'Cincin itu tidak ada di tasmu.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Hanya Cincin Terikat Rift yang dapat ditempa.',
+  'hudChrome.riftForge.reason.tooFar': 'Kamu terlalu jauh dari Tempa Rift.',
+  'hudChrome.riftForge.refused':
+    'Tempa itu menolak. Berdirilah di dekat Pandai Rift dan coba lagi.',
   'hudChrome.riftForge.socketBtn': 'Soket',
   'hudChrome.riftForge.socketReplaceHint':
     'Soket penuh: permata berikutnya menggantikan yang terlama, {gem}.',
   'hudChrome.riftForge.socketsNone': 'tidak ada permata',
-  'hudChrome.riftForge.subtitle': 'Band yang terikat erat',
+  'hudChrome.riftForge.subtitle': 'Cincin Terikat Rift',
   'hudChrome.riftForge.title': 'Penempaan Keretakan',
   'hudChrome.riftForge.upgradeBtn': 'Tingkatkan ke level item {level} (esensi {cost})',
   'hudChrome.riftForge.upgradeMax': 'Ditingkatkan sepenuhnya',
@@ -20186,7 +20187,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Resep pelatih berasal dari master penghuni dan diajarkan di stasiun mereka. Aturannya satu baris: master mengajarkan resep setelah tingkatmu dalam kerajinan mencapai tingkat resep itu sendiri, dan tidak ada hal lain yang menjadi gerbang, bukan levelmu dan bukan arketipemu. Tangga perlengkapan dan konsumabel memiliki anak tangga pada keahlian 0, 25, dan 50, dan setiap kerajinan menambah satu perantara anak tangga 75 di atasnya, diajarkan di stasiunnya, Reagen Bercahaya untuk Pemantraan di samping dua resep jimat pada anak tangga 25; dua pelajaran joran Rekayasa melanjutkan tangganya pada 75 dan 125, sehingga anak tangga baru terbuka saat tingkatmu naik.\n\nBiaya dibayar sekali dan tetap per anak tangga: anak tangga awal gratis, anak tangga keahlian 25 berharga {tier1} per resep, anak tangga keahlian 50 {tier2}, dan anak tangga 75 serta 125 di atasnya memiliki biaya sendiri, tercantum di samping setiap resep dalam tabel. Kamu harus berdiri di stasiun nyata master untuk berlatih, dan stasiun bergerak tidak pernah dihitung. Resep lapangan biasa dan enam resep alat darat buatan tidak memerlukan latihan sama sekali; setiap karakter mengetahuinya sejak awal.',
   'guide.professions.crucibleCollectionsBody':
-    'Masing-masing dari sebelas koleksi Tungku menawarkan potongan dada, pinggang, dan kaki dalam profil zirah serta peran aslinya. Dua potongan apa pun mengaktifkan satu-satunya bonus setnya, bahkan sebelum Penyempurnaan; tidak ada bonus tiga potong. Setiap barang dimulai pada level barang 35 dan berharga 3 Inti Api Terakhir ditambah material pengumpulan bermutu tinggi biasa, sehingga sepasang potongan berharga enam inti sebelum pembelian manual opsional. Tidak ada Inti Kejatuhan Wyrm, kerajinan perantara harian, atau Bara Pembuat yang diperlukan untuk kerajinan dasar. Pada peringkat empat, Penyempurnaan menaikkan anggaran stat utama ke level barang 38. Penyempurnaan tetap mengikuti kemajuan Bara mingguannya sendiri, terpisah dari memperoleh dan mengenakan perlengkapan dasar.\n\nKamu dapat menukar peringkat Penyempurnaan di antara dua salinan dari koleksi yang sama pada stasiun kerajinan yang tepat, dengan keahlian 125, saat hidup, diam, dan tidak bertempur. Peringkat ditukar, tidak digandakan, dan setiap slot menerapkan bonus stat Disempurnakannya sendiri. Pertukaran tidak memiliki biaya material atau masa tunggu. Kedua salinan mengikat kepadamu; nama, mantra, dan tanda pembuat masing-masing tetap pada barang asalnya.',
+    'Masing-masing dari sebelas koleksi Tungku menawarkan potongan dada, pinggang, dan kaki dalam profil zirah serta peran aslinya. Dua potongan apa pun mengaktifkan satu-satunya bonus setnya, bahkan sebelum Penyempurnaan; tidak ada bonus tiga potong. Setiap barang dimulai pada level barang 35 dan berharga 3 Inti Api Terakhir ditambah material pengumpulan bermutu tinggi biasa, sehingga sepasang potongan berharga enam inti sebelum pembelian manual opsional. Tidak ada Inti Kejatuhan Wyrm, kerajinan perantara harian, atau Bara Pembuat yang diperlukan untuk kerajinan dasar. Pada peringkat empat, Penyempurnaan menaikkan seluruh potongan ke level barang 41: stat utama, rating, zirah, serta Kekuatan Mantra atau Kekuatan Penyembuhan semuanya tumbuh ke level barang itu. Penyempurnaan tetap mengikuti kemajuan Bara mingguannya sendiri, terpisah dari memperoleh dan mengenakan perlengkapan dasar.\n\nKamu dapat menukar peringkat Penyempurnaan di antara dua salinan dari koleksi yang sama pada stasiun kerajinan yang tepat, dengan keahlian 125, saat hidup, diam, dan tidak bertempur. Peringkat ditukar, tidak digandakan, dan setiap slot menerapkan bonus stat Disempurnakannya sendiri. Pertukaran tidak memiliki biaya material atau masa tunggu. Kedua salinan mengikat kepadamu; nama, mantra, dan tanda pembuat masing-masing tetap pada barang asalnya.',
   'guide.professions.curveBodyRetunedFishing':
     'Perolehan keahlian mengikuti satu aturan di mana-mana, Kurva Penguasaan empat keadaan. Setiap {step} poin keahlian adalah satu tingkat, dan setiap resep dinilai berdasarkan posisinya terhadap tingkatmu: pada atau di atas tingkatmu memberi perolehan penuh, satu tingkat di bawah memberi setengah, dua tingkat di bawah seperempat, dan tiga atau lebih di bawah tidak memberi apa pun.\n\nJendela kerajinan menampilkan ini langsung pada daftar resep dengan warna klasik: oranye untuk perolehan penuh, kuning untuk berkurang, hijau untuk tetesan, abu-abu untuk tidak ada. Perolehan bersifat deterministik, bukan lemparan naik keahlian, sehingga pembuatan yang sama pada tingkat yang sama selalu menggerakkan keahlianmu dengan jumlah tepat yang sama, dan resep yang berubah kuning menjadi tanda untuk melatih anak tangga berikutnya.\n\nPengumpulan berjalan pada kurva yang sama dengan langkah tingkat yang sama, dinilai terhadap simpul, bukan resep: simpul mudah memudar menjadi abu-abu saat kamu melewatinya, dan simpul lebih kaya di zona berikutnya menyelesaikan pendakian. Memancing memiliki jadwal sendiri: 0,08 poin per tangkapan di bawah keahlian 50, 0,05 hingga 100, 0,04 hingga 150, dan 0,03 hingga 200, dengan tangkapan sampah tidak mengajar sejak 100.',
   'guide.professions.deedsBody':
@@ -20203,7 +20204,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Potongan puncak yang selesai bukan akhir ceritanya. Pemiliknya, dengan keahlian 125 dalam kerajinan yang membuatnya, dapat menaikkan potongan melalui empat peringkat Penyempurnaan. Setiap percobaan menghabiskan satu Bara Pembuat, satu Esensi Terbelah, dan satu Dudukan Kaca Prisma, lalu berhasil empat dari lima kali; kegagalan menghabiskan material dan tidak ada yang lain, potongan tidak pernah rusak atau mundur. Percobaan pertama mengikat potongan kepada orang yang menyempurnakannya, jadi salinan untuk dijual harus dijual sebelum pekerjaan dimulai. Potongan Disempurnakan membawa bonus stat di atas dasarnya, dan Disempurnakan adalah tepat syarat yang ditunggu Infusi Bercahaya: satu mantra yang ditandai Disempurnakan di halaman Pemantraan tidak akan berlaku pada apa pun yang kurang.\n\nPerjalanan dapat dimulai dari satu peringkat. Proc karya master pada kerajinan puncak tidak dapat menyelesaikan potongan satu tingkat lebih halus, karena puncak sudah merupakan tingkat teratas, sehingga proc itu justru memberi awal: potongan keluar dari meja pada peringkat Penyempurnaan pertama, menyisakan tiga peringkat untuk dilalui, bukan empat. Itu adalah lemparan dan peluang yang sama dengan yang diterbitkan bagian Karya Master pada setiap halaman kerajinan, hanya digunakan untuk peringkat, bukan mutu.',
   'guide.professions.perfectingHeading': 'Penyempurnaan dan promosi oranye',
   'guide.professions.promotionBody':
-    'Langkah terakhir adalah promosi oranye, dan itulah seluruh tujuan Surat Perintah Pembuatan. Bawa satu potongan Disempurnakan dan satu Surat Perintah Pembuatan, surat yang dibuat ahli Inskripsi dengan keahlian 125, lalu salinan itu dipromosikan menjadi legendaris dengan nama pilihanmu. Tidak ada lemparan: promosi bersifat deterministik, statistik sama sekali tidak berubah, dan yang berubah adalah nama serta warnanya. Surat itu dapat diperdagangkan, sehingga penulis dan pemakai tidak harus orang yang sama, dan batas keluarga mempertahankan satu jalur tambahan: karakter mengenakan paling banyak satu potongan Tempaan Ahli legendaris dari dua potongannya.',
+    'Langkah terakhir adalah promosi oranye, dan itulah seluruh tujuan Surat Perintah Pembuatan. Bawa satu potongan Disempurnakan dan satu Surat Perintah Pembuatan, surat yang dibuat ahli Inskripsi dengan keahlian 125, lalu salinan itu dipromosikan menjadi legendaris dengan nama pilihanmu. Tidak ada lemparan: promosi bersifat deterministik, statistik sama sekali tidak berubah, dan yang berubah adalah nama serta warnanya. Surat itu dapat diperdagangkan, sehingga penulis dan pemakai tidak harus orang yang sama, dan kedua potongan Tempaan Empu milik satu karakter boleh sama-sama menjadi legendaris bernama.',
   'guide.professions.ringBody':
     'Setiap kerajinan pada cincin berhenti pada keahlian 125: Pembuatan Senjata, Pembuatan Zirah, Pembuatan Perhiasan, Prasasti, Menjahit, Pengolahan Kulit, Memasak, Alkimia, Rekayasa, dan Pemantraan. Pada batas, perdagangan tetap bekerja, hasil panen tetap muncul, kerajinan tetap selesai, dan karya master tetap dapat terjadi; hanya angkanya yang berhenti naik. Pilih kartu di bawah untuk tabel resep dan angka lengkap sebuah kerajinan.',
   'guide.professions.ringWaveNote':
@@ -20247,7 +20248,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Profesi Anda membentuk roda. Selaraskan dengan pasangan yang berdekatan dan kedua kerajinan itu menjadi jurusan yang belum dibuka, satu kerajinan di roda menjadi hobi yang jarang ditutup, dan sisanya tidak aktif: pengetahuan mereka disimpan, tetapi dibatasi secara umum sampai Anda mempelajarinya lagi.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Sebuah kerajinan mencapai tingkat pertamanya pada keterampilan {skill}, dan setiap tingkat meningkatkan kemampuannya. Tapi sebuah kerajinan hanya bisa melewati karya langka jika itu adalah salah satu dari dua jurusan Anda.',
-  'hudChrome.finder.lockoutWeekly': 'Penguncian mingguan pada setiap bos',
+  'hudChrome.finder.lockoutWeekly': 'Penguncian jarahan mingguan pada setiap bos',
   'hudChrome.finder.mech.ancestral_sap': 'Getah Leluhur (menyembuhkan sekutunya)',
   'hudChrome.finder.mech.anvils_decree':
     'Dekrit Anvil (tiga serangan palu di seluruh serangan, sembuhkan)',
@@ -21029,7 +21030,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Perlengkapan yang dapat digunakan dengan atribut yang sesuai dengan spesialisasi terpilih. Hadiah umum tetap ditampilkan. Peluang jatuh dihitung dari seluruh tabel jarahan.',
   'hudChrome.adventureGuide.raidTravel':
-    'Kumpulkan kelompok raid, pelajari pertempuran, dan periksa penguncianmu sebelum masuk.',
+    'Kumpulkan kelompok raid, pelajari pertempuran, dan periksa penguncian jarahanmu sebelum masuk.',
   'hudChrome.adventureGuide.reset': 'Hapus filter',
   'hudChrome.adventureGuide.search': 'Cari petualangan',
   'hudChrome.adventureGuide.soloTravel': 'Petualangan solo. Pergi ke pintu masuk untuk memulai.',

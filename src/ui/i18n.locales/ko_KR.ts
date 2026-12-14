@@ -132,7 +132,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.dungeonTravel':
     '아래 전투 정보를 살펴본 뒤 그룹을 선택하거나 입구로 이동하세요.',
   'hudChrome.adventureGuide.raidTravel':
-    '공격대를 모으고 전투 정보와 귀속 상태를 확인한 뒤 입장하세요.',
+    '공격대를 모으고 전투 정보와 전리품 귀속 상태를 확인한 뒤 입장하세요.',
   'hudChrome.adventureGuide.soloTravel': '혼자 즐기는 모험입니다. 입구로 이동하여 시작하세요.',
   'hudChrome.adventureGuide.browseOnly': '입구로 이동',
   'hudChrome.adventureGuide.findGroup': '그룹 찾기',
@@ -2116,7 +2116,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.professions.endgamePatternsBodyCollections':
     '기존 장비 도안은 판매하지 않고 발견으로 얻는다. 기존 소모품 도안은 영웅 군수관이 영웅 징표로 팔고, 농경 도안은 두 경로를 모두 이용한다. 반면 도가니 세트 설명서와 마지막 불꽃의 열의 공식은 도가니의 어느 우두머리에게서든, 어느 난이도에서든 드롭된다. 이들은 공통 드롭 묶음을 공유하여 우두머리마다 30% 확률로 두루마리 하나가 나오며, 열두 종류가 같은 확률로 선택된다. 도가니 군수관도 이 두루마리를 각각 핵 1개로 판매하므로 운에 기대지 않고 원하는 것을 얻을 수 있다. 각 세트 설명서는 숙련 100에서 해당 세트의 제조법 세 가지를 모두 가르친다. 일부를 이미 배웠다면 빠진 제조법만 채우고 두루마리는 하나만 소모한다. 설명서와 공식은 거래할 수 있다.',
   'guide.professions.crucibleCollectionsBody':
-    '도가니 세트 열한 종류는 각각 고유한 방어구 유형과 역할에 맞는 능력치로 가슴, 허리, 발 장비를 제공한다. 완전하게 만들기 전에도 아무 두 부위를 착용하면 유일한 세트 효과가 활성화되며, 3부위 효과는 없다. 각 기본 장비는 아이템 레벨 35이며 마지막 불꽃의 핵 3개와 일반 고등급 채집 재료가 필요하다. 따라서 두 부위에는 핵 6개가 들고, 선택적으로 구매하는 설명서 비용은 별도다. 기본 제작에는 낙룡의 핵, 일일 제한 중간 재료, 장인의 불씨가 필요 없다. 완전하게 만들기 4등급에서는 주 능력치 배분이 아이템 레벨 38 수준으로 올라간다. 완전하게 만들기는 여전히 주간 불씨 진도를 따르며, 기본 장비를 얻고 착용하는 일과는 별개다.\n\n해당 제작소에서 관련 숙련이 125이고 살아 있으며, 다른 행동을 하지 않는 비전투 상태라면 같은 세트의 두 개체 사이에서 완전하게 만들기 등급을 교환할 수 있다. 등급은 복제하지 않고 서로 맞바꾸며, 각 부위에는 그 부위의 완전 능력치 보너스가 적용된다. 재료 비용도 재사용 대기시간도 없다. 두 물건 모두 당신에게 귀속되지만, 개별 이름과 마법부여, 제작자의 표식은 원래 물건에 그대로 남는다.',
+    '도가니 세트 열한 종류는 각각 고유한 방어구 유형과 역할에 맞는 능력치로 가슴, 허리, 발 장비를 제공한다. 완전하게 만들기 전에도 아무 두 부위를 착용하면 유일한 세트 효과가 활성화되며, 3부위 효과는 없다. 각 기본 장비는 아이템 레벨 35이며 마지막 불꽃의 핵 3개와 일반 고등급 채집 재료가 필요하다. 따라서 두 부위에는 핵 6개가 들고, 선택적으로 구매하는 설명서 비용은 별도다. 기본 제작에는 낙룡의 핵, 일일 제한 중간 재료, 장인의 불씨가 필요 없다. 완전하게 만들기 4등급에서는 장비 전체가 아이템 레벨 41로 올라가며, 주 능력치, 등급, 방어도, 주문력 또는 치유력이 모두 그 아이템 레벨에 맞게 커진다. 완전하게 만들기는 여전히 주간 불씨 진도를 따르며, 기본 장비를 얻고 착용하는 일과는 별개다.\n\n해당 제작소에서 관련 숙련이 125이고 살아 있으며, 다른 행동을 하지 않는 비전투 상태라면 같은 세트의 두 개체 사이에서 완전하게 만들기 등급을 교환할 수 있다. 등급은 복제하지 않고 서로 맞바꾸며, 각 부위에는 그 부위의 완전 능력치 보너스가 적용된다. 재료 비용도 재사용 대기시간도 없다. 두 물건 모두 당신에게 귀속되지만, 개별 이름과 마법부여, 제작자의 표식은 원래 물건에 그대로 남는다.',
   'guide.profPages.masterworkBodyRaidCollections':
     '제작에 성공하면 제조법이 약속한 물건이 나오고, 때로는 그보다 더 좋은 것이 나온다. 걸작은 같은 물건의 품질을 한 단계 높이며 제작 순간 추가 능력치를 새긴다. 좋아질 뿐, 내려가지는 않는다. 일반 제작은 기존 장비 사다리를 따르고, 공격대 재료를 쓰는 도가니 세트는 현재 공격대 단계의 별도 대안이다.\n\n최상위 명장 제작품만은 예외로, 같은 걸작 발동을 다른 보상으로 받는다. 이미 제작 경로의 꼭대기에 있어 품질을 더 높일 수 없으므로, 완전하게 만들기 1등급으로 완성된다. 생산 전문직 페이지가 설명하는 4등급 여정의 첫 등급을 무료로 얻는 셈이다. 이때 능력치 자체가 추가되지는 않으며, 확률과 조건은 아래와 같다.\n\n확률은 공개되어 있다. 기본 {base}%, 숙련이 제조법보다 한 단계 높을 때마다 {perTier}%, 서명된 재료를 쓰면 {signed}%, 전문화하면 {spec}%가 더해진다. 상위 단계 재료는 1%에서 2%를 더하며 총 상한은 {cap}%다. 실제 능력치가 있는 물건만 개선될 수 있으므로 능력치 없는 일반 물건, 도구, 소모품에는 발동하지 않는다. 휴면 전문직에서는 걸작이 나오지 않으며, 취미 전문직의 걸작은 희귀 품질 상한을 넘지 못한다.\n\n좋은 작품에는 만든 이가 남는다. 희귀 이상 완성품은 모든 개체에 제작자의 서명이 붙고, 채집 재료에는 채집자의 서명이 붙는다. 걸작은 품질과 관계없이 항상 서명된다. 서명은 출처이지 잠금이 아니다. 서명된 상품도 자유롭게 거래하고 우편으로 보내고 세계 시장에 올릴 수 있다.',
   'guide.profPages.specializationBodyUndiscounted':
@@ -3487,7 +3487,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.removeAccept': '등급 제거',
   'hudChrome.guildRanks.promoteTo': '{name}님을 {rank}(으)로 승급',
   'hudChrome.guildRanks.demoteTo': '{name}님을 {rank}(으)로 강등',
-  'hudChrome.raidLockout.title': '공격대 잠금',
+  'hudChrome.raidLockout.title': '공격대 전리품 귀속',
   'hudChrome.raidLockout.allReady': '모든 공격대 준비됨',
   'hudChrome.raidLockout.daysHours': '{d}일 {h}시간',
   'hudChrome.raidLockout.hoursMinutes': '{h}시간 {m}분',
@@ -3616,7 +3616,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '안에 전리품이 남아 있으면 인스턴스를 초기화할 수 없습니다.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': '모든 인스턴스를 초기화할까요?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    '빈 인스턴스를 포기하여 다음 도전을 선택한 난이도로 새로 시작합니다. 귀속은 바뀌지 않습니다. 안에 누군가 남아 있거나 획득하지 않은 전리품이 있으면 초기화할 수 없습니다.',
+    '빈 인스턴스를 포기하여 다음 도전을 선택한 난이도로 새로 시작합니다. 전리품 귀속은 바뀌지 않습니다. 안에 누군가 남아 있거나 획득하지 않은 전리품이 있으면 초기화할 수 없습니다.',
   'hudChrome.dungeonDifficulty.resetConfirm': '인스턴스 초기화',
   'hudChrome.dungeonDifficulty.resetCooldown': '인스턴스는 5분마다 한 번만 초기화할 수 있습니다.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -4826,7 +4826,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'character.takeOver': '넘겨받기',
   'character.inWorldHint': '이미 세계에 있습니다. 다른 곳에서 로그아웃하거나 넘겨받으세요.',
   'character.currentLocation': '현재 위치: {zone}',
-  'character.lockouts': '잠금 ({count})',
+  'character.lockouts': '전리품 귀속 ({count})',
   'character.lockoutRaids': '공격대',
   'character.lockoutDungeons': '던전',
   'character.lockoutWorldBosses': '월드 보스',
@@ -9919,7 +9919,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicRewardsBody':
     "영웅 우두머리는 당신이 아는 전리품을 떨구되 강화되어 있고 설명에 '영웅'으로 표시되며, 각 여정의 마지막 우두머리는 다른 어디에서도 찾을 수 없는 영웅 등급 물품을 더합니다. 그 마지막 처치는 참가자 모두에게 영웅의 증표도 남깁니다. 하이워치의 병참관 벡스에게서 쓰는 화폐이며, 그의 판매대는 반지와 목걸이가 놓인 선반으로, 영웅의 심부에서 얻은 증거 말고는 무엇으로도 살 수 없습니다.",
   'guide.dungeonsPage.heroicLockoutBody':
-    '일반 던전은 하루 종일 돌 수 있습니다. 영웅은 인내를 요구합니다. 마지막 우두머리의 처치는 그 여정에 있던 모두를 그 던전의 하루 한 번 영웅 완주로 묶고, 공격대는 난이도마다 하루 단위의 잠금을 따로 지닙니다. 운영 중인 세계에서는 모든 하루 잠금이 그 세계 자체의 밤 초기화 시각에 함께 풀리므로, 그 시각 직전에 마친 여정과 직후에 마친 여정은 서로 다른 날에 놓입니다. 대신 브라우저에서 오프라인으로 플레이하면 잠금은 자신의 처치로부터 하루 뒤에 그냥 만료됩니다. 이미 완주한 5인 여정은 시신 달리기와 전리품을 위해 그 파티 자신에게는 열린 채 남으므로, 그곳에서 얻은 것에서 밀려나는 사람은 없습니다. 공격대는 더 엄격합니다. 그 처치가 한 번 당신을 묶으면 문은 초기화까지 닫힌 채이고, 안으로 돌아가는 유일한 길은 바로 그 잠근 여정에서 쓰러진 이의 시신 달리기뿐이므로, 살아서 걸어 나간 공격대원은 그날은 나간 것입니다. 투기장을 떠나기 전에 전리품을 챙기세요. 이 잠금들은 저마다 그것을 얻어낸 캐릭터의 것이므로, 주력 캐릭터에서의 완주가 다른 캐릭터를 묶지는 않습니다.',
+    '일반 던전은 하루 종일 돌 수 있습니다. 영웅은 인내를 요구합니다. 마지막 우두머리를 처치하면 그 여정에 있던 모두가 그날 하루 해당 영웅 던전의 전리품 귀속을 받고, 각 공격대는 난이도마다 전리품 귀속을 따로 지니며, 공격대에 따라 일일 또는 주간 단위입니다. 운영 중인 세계에서는 모든 일일 전리품 귀속이 그 세계 자체의 밤 초기화 시각에 함께 풀리므로, 그 시각 직전에 마친 여정과 직후에 마친 여정은 서로 다른 날에 놓입니다. 대신 브라우저에서 오프라인으로 플레이하면 전리품 귀속은 자신의 처치로부터 하루 뒤에 그냥 만료됩니다. 전리품 귀속은 결코 문을 닫지 않습니다. 어느 파티와든 조력자로 다시 들어가면 그들과 나란히 싸우고 처치 인정도 받지만, 귀속이 풀릴 때까지 어떤 아이템에도 주사위를 굴릴 수 없습니다. 아직 전리품을 얻을 수 있는 플레이어를 도와 마지막 우두머리까지 함께하면 그 처치의 골드도 나눠 받습니다. 조력자로만 이루어진 파티는 처치에서 아무것도 얻지 못하며, 떨어지는 아이템은 아직 주사위를 굴릴 수 있는 플레이어에 맞춰집니다. 이 전리품 귀속들은 저마다 그것을 얻어낸 캐릭터의 것이므로, 주력 캐릭터에서의 완주가 다른 캐릭터를 묶지는 않습니다.',
   'guide.abilityHook.arcane_intellect':
     '지능을 높여 아군의 마나량을 늘려 줍니다. 전투를 시작하기 전에 시전하세요.',
   'guide.abilityHook.arcane_shot': '원거리에서 즉시 날리는 사격으로, 빠르게 추가 피해를 줍니다.',
@@ -14270,10 +14270,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.roleHealer': '치유 전담',
   'hudChrome.finder.roleDps': '공격 전담',
   'hudChrome.finder.freeRoles': '역할 제한 없음',
-  'hudChrome.finder.lockoutDaily': '최종 우두머리 일일 귀속',
-  'hudChrome.finder.lockoutWeekly': '각 우두머리 주간 귀속',
-  'hudChrome.finder.lockoutNone': '귀속 없음',
-  'hudChrome.finder.lockedFor': '약 {minutes}분 동안 귀속됨',
+  'hudChrome.finder.lockoutDaily': '최종 우두머리 일일 전리품 귀속',
+  'hudChrome.finder.lockoutWeekly': '각 우두머리 주간 전리품 귀속',
+  'hudChrome.finder.lockoutNone': '전리품 귀속 없음',
+  'hudChrome.finder.lockedFor': '약 {minutes}분 동안 전리품 귀속됨',
   'hudChrome.finder.attunement': '선행 퀘스트 필요: {quest}',
   'hudChrome.finder.heroicMarks': '영웅의 징표: 1인당 {count}개',
   'hudChrome.finder.entrance': '입구: {zone}',
@@ -14746,8 +14746,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '주워 담은 모든 것은 하나의 공용 배낭에 실리며, 가방을 장착해 그것을 넓힙니다. 가방 창에는 가방 칸이 넷 있습니다. 배낭 속 가방을 클릭하면 빈 칸에 끼울 수 있고, 걸친 가방마다 자기 공간을 더합니다. 소박한 가방은 값싼 상인 물건이고, 더 넉넉한 것은 짐승에게서 떨어지며, 가장 좋은 것은 던전 우두머리에게서 오므로, 실을 수 있는 공간은 장비와 나란히 자랍니다. 겹쳐 쌓이는 물건은 모두 한 칸에 몇 개가 들어가는지 설명에 적혀 있으니, 물약을 넉넉히 사들이면 칸 둘을 쓰게 된다는 것을 미리 알 수 있습니다.',
   'guide.gear.bagsTitle': '가방과 소지 공간',
   'guide.glossary.lockoutDef':
-    '가장 큰 반복 보상에 걸린 일일 제한입니다. 각 영웅 던전은 하루에 한 번의 공략만 보상하고, 공격대는 일반과 영웅을 따로 기록하며, 월드 보스의 전리품을 주우면 여러분의 제한이 시작됩니다. 공략을 마친 5인 던전은 해당 파티에게는 계속 열려 있지만, 잠긴 공격대의 문은 초기화 전까지 다시 열리지 않습니다.',
-  'guide.glossary.lockoutTerm': '입장 제한',
+    '가장 큰 반복 보상이 여러분에게 떨어지는 빈도의 제한입니다. 각 영웅 던전은 하루에 한 번 전리품을 얻는 공략을 주고, 각 공격대는 일반과 영웅을 따로 기록하며, 월드 보스의 전리품을 주우면 여러분의 귀속이 시작됩니다. 전리품 귀속은 결코 문을 막지 않습니다. 조력자로 공략에 참여해 아이템에 주사위를 굴리지 않고 처치 인정을 받을 수 있으며, 그 처치에 아직 전리품을 얻을 수 있는 사람이 있다면 마지막 우두머리의 골드도 나눠 받습니다.',
+  'guide.glossary.lockoutTerm': '전리품 귀속',
   'guide.glossary.metersDef':
     '현재 전투의 파티 점수판 창입니다. 가한 피해, 치유량, 그리고 누가 가장 높은 위협을 지녔는지를 전투별로 기록합니다. 지정된 단축키(기본값 Shift+H)로 엽니다.',
   'guide.glossary.metersTerm': '피해 미터기',
@@ -15083,8 +15083,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': '진행 중인 퀘스트 완료',
   'devCommand.actions.raid.description': '니트락시스 투기장에 바로 입장합니다.',
   'devCommand.actions.raid.label': '공격대 입장',
-  'devCommand.actions.raidreset.description': '현재 공격대 잠금을 초기화합니다.',
-  'devCommand.actions.raidreset.label': '공격대 잠금 초기화',
+  'devCommand.actions.raidreset.description': '현재 공격대 전리품 귀속을 초기화합니다.',
+  'devCommand.actions.raidreset.label': '공격대 전리품 귀속 초기화',
   'devCommand.actions.resource.description': '마나, 분노 또는 기력을 가득 채웁니다.',
   'devCommand.actions.resource.label': '자원 회복',
   'devCommand.actions.revive.description': '정상적인 부활 경로로 되살아납니다.',
@@ -18471,7 +18471,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     '완성된 정점 장비의 이야기는 거기서 끝나지 않는다. 그 장비를 만든 기술의 숙련 125를 지닌 소유자는 장비를 완전하게 만들기의 네 단계 위로 끌어올릴 수 있다. 시도마다 장인의 불씨 하나, 갈라진 정수 하나, 프리즘 유리 받침 하나를 쓰고, 다섯 번에 네 번 성공한다. 빗나가면 재료만 잃을 뿐, 장비는 결코 상하거나 뒤로 물러나지 않는다. 첫 시도에서 장비가 완전하게 만드는 사람에게 귀속되니, 팔 생각인 물건은 일을 시작하기 전에 팔아야 한다. 완전해진 장비는 본래 위에 능력치 보너스를 얹고, 광휘 주입이 기다리는 것이 바로 이 상태다. 마법부여 페이지에 "완전해진 아이템 전용"이라 적힌 그 하나의 마법부여는 그보다 못한 것에는 결코 내려앉지 않는다.',
   'guide.professions.promotionBody':
-    '마지막 걸음이 주황색 승격이고, 창조의 증서의 쓰임새는 이것이 전부다. 완전해진 장비와 창조의 증서 하나(각인사의 숙련 125 문서)를 가져오면, 그 사본은 소유자가 직접 이름 붙인 전설 장비로 승격된다. 여기에는 주사위가 없다. 승격은 결정적이고, 능력치는 전혀 변하지 않으며, 바뀌는 것은 이름과 색뿐이다. 증서 자체는 거래할 수 있으니 쓰는 사람과 차는 사람이 같을 필요가 없고, 가족 상한의 덧붙은 한 줄은 여기서도 유효하다. 착용하는 두 개 가운데 전설 명장 제작 장비는 동시에 최대 한 개다.',
+    '마지막 걸음이 주황색 승격이고, 창조의 증서의 쓰임새는 이것이 전부다. 완전해진 장비와 창조의 증서 하나(각인사의 숙련 125 문서)를 가져오면, 그 사본은 소유자가 직접 이름 붙인 전설 장비로 승격된다. 여기에는 주사위가 없다. 승격은 결정적이고, 능력치는 전혀 변하지 않으며, 바뀌는 것은 이름과 색뿐이다. 증서 자체는 거래할 수 있으니 쓰는 사람과 차는 사람이 같을 필요가 없고, 한 캐릭터의 명장 제작 장비 두 개 모두 이름 붙은 전설이 될 수 있다.',
   'guide.professions.harvestBodyFamilies':
     '채집은 노드에서 끝나지 않는다. 쓰러뜨린 짐승 상당수는 시체에서 곧바로 한 번씩, 선착순으로 채집할 수 있어 가죽과 송곳니, 발톱, 엄니, 뿔, 아가미, 비단실, 독, 천, 고기가 평범한 전리품과 나란히 나온다. 상호작용 키로는 전리품만 가져간다. 채집은 따로 하는 선택으로, 전리품 창의 채집 항목에서 한다. 짐승이 쓸 만한 부위를 둘 이상 지녔다면 선택은 당신 몫이다. 그 시체가 내줄 수 있는 것을 전부 가져가거나, 더 적은 부위에 집중해 실제로 얻는 것을 눈에 띄게 더 좋은 등급으로 가져가거나.\n\n표본이 나오는 계열에서 희귀 이상 판정이 뜨면 평범한 산출물 위에 서명된 완벽한 표본(Pristine Hide, Pristine Silk, Pristine Venom Gland, Pristine Claw, Prime Cut)이 하나 더 주어지고, 업적의 서에 A Perfect Specimen이 기록된다. 채집에는 훈련이 필요 없어 어떤 캐릭터든 할 수 있으며, 지니고 있는 채집 도구는 어느 전문직의 것이든 최상급 재료 판정에 반영된다.',
   'guide.professions.toolEffectsBody':

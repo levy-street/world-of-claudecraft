@@ -12,8 +12,8 @@ import type { EnTranslations } from '../i18n.catalog';
 
 export const es_ES: EnTranslations = {
   "riftwalk": {
-    "name": "Riftwalk",
-    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+    "name": "Paso de la Brecha",
+    "description": "Lanza Paso de la Brecha para volver a la Forja de la Brecha en el Prado de Vigilancia, en la Costa Lejana. Mantén el anillo equipado y no entres en combate. 10 s de lanzamiento. 15 min de reutilización."
   },
   "referralCards": {
     "title": "Invita a un amigo",
@@ -298,8 +298,8 @@ export const es_ES: EnTranslations = {
         "description": "Entra directamente en la arena de Nythraxis."
       },
       "raidreset": {
-        "label": "Reiniciar bloqueo de banda",
-        "description": "Elimina los bloqueos de banda actuales."
+        "label": "Reiniciar bloqueos de botín de banda",
+        "description": "Elimina los bloqueos de botín de banda actuales."
       },
       "bot": {
         "label": "Crear bot social",
@@ -528,7 +528,7 @@ export const es_ES: EnTranslations = {
       "delve": "Expedición",
       "delveTravel": "Entra por la entrada de la expedición. Elige tu grado en el tablón local; no hay emparejamiento automático.",
       "dungeonTravel": "Explora los encuentros de abajo y luego elige un grupo o viaja a la entrada.",
-      "raidTravel": "Reúne tu banda, revisa los encuentros y comprueba tu bloqueo antes de entrar.",
+      "raidTravel": "Reúne tu banda, revisa los encuentros y comprueba tu bloqueo de botín antes de entrar.",
       "soloTravel": "Una aventura en solitario. Viaja a la entrada para empezar.",
       "browseOnly": "Viajar a la entrada",
       "findGroup": "Buscar grupo",
@@ -996,30 +996,30 @@ export const es_ES: EnTranslations = {
       "promptCloserEffigy": "Ponte al alcance del Capataz de Paja, estás a {yards} yardas"
     },
     "extraAction": {
-      "label": "Extra Action",
+      "label": "Acción adicional",
       "tooltip": {
-        "rift_purify": "Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.",
-        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
-        "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
-        "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
-        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.",
-        "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
+        "rift_purify": "Canaliza durante {seconds} s para vaciar tu barra de Corrupción Abisal cuando quieras (necesita al menos {purifyMin}). La corrupción expulsada se acumula donde estás durante {poolSec} s y daña y corrompe a quien esté dentro, así que elige bien el sitio. Mientras canalizas no puedes atacar ni lanzar hechizos, y moverte o quedar aturdido lo interrumpe. La barra se llena sola durante todo el combate, más rápido dentro de un charco; una vez llena, permanece llena y estalla en tu interior cada {rupturePulse} s hasta que uses Purificar.",
+        "rift_heart_pass": "Lanza el Corazón Helado al aliado que tengas como objetivo a menos de {passRange} m, o al aliado más cercano si tu objetivo no lo es. Sin aliados a tu alcance, hace añicos el Eco Helado más cercano (ambos se rompen), y si tampoco hay ningún eco se lo arrojas a Kaelvyr: queda aturdido {hurlStun} s, recibe un {hurlPct}% de su salud máxima y el corazón vuelve a ti {lodgeSec} s después. No se puede lanzar durante los primeros {passLock} s tras recibirlo. Cada pase lo vuelve más frío para siempre, y un corazón retenido demasiado tiempo se hace añicos sobre todos.",
+        "rift_bone_claw": "Araña a un esbirro alzado a menos de {clawRange} m (tu objetivo o, si no, el más cercano) por un {clawPct}% de su salud máxima. Con Ossenth como objetivo, o sin esbirros a tu alcance, lo araña a él por un {clawBossPct}% de su salud máxima. {cooldown} s de reutilización. Los demás ataques de un esqueleto no infligen daño.",
+        "rift_bone_wall": "Alza un muro de hueso alrededor del aliado que tengas como objetivo a menos de {wallRange} m, o del más herido: absorbe daño igual al {wallPct}% de la salud máxima de ese aliado durante {wallSec} s. {cooldown} s de reutilización.",
+        "rift_bone_burst": "Haz añicos tus propios huesos y recupera tu forma viva al instante, desde cualquier lugar. Si el Invocador de Tumbas está a menos de {burstRange} m, el estallido también le inflige un {burstPct}% de su salud máxima; más lejos solo rompe la maldición.",
+        "rift_heat_discharge": "Vierte todo tu Calor de la Forja sobre el Capataz en una sola ráfaga de fuego: con el calor al máximo inflige unos {heatSec} s de tu propio daño, menos con menos calor. Necesita al menos {heatMin} de calor. El calor sube mientras combates y añade hasta un {heatPct}% a tu daño; con {heatMax} te quema un {burnPct}% de tu salud máxima cada segundo."
       }
     },
     "boneForm": {
-      "title": "Skeleton Form",
-      "remaining": "Flesh returns in {seconds} sec"
+      "title": "Forma esquelética",
+      "remaining": "La carne vuelve en {seconds} s"
     },
     "riftDuel": {
-      "countdown": "Fight in {seconds}",
-      "fight": "Fight!",
-      "timer": "{seconds} sec",
-      "winner": "{name} wins!",
-      "winnerYou": "You win!",
-      "draw": "A draw!",
-      "thrown": "Thrown duel! Both Humbled",
-      "hint": "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
-      "staminaAria": "{name}: {value} of {max} stamina"
+      "countdown": "Combate en {seconds}",
+      "fight": "¡A luchar!",
+      "timer": "{seconds} s",
+      "winner": "¡{name} gana!",
+      "winnerYou": "¡Has ganado!",
+      "draw": "¡Empate!",
+      "thrown": "¡Duelo rehuido! Ambos Humillados",
+      "hint": "Gana el duelo o inflige más daño que tu rival en {seconds} s, y sigue usando tus habilidades: si cualquiera de los dos se queda inactivo, ambos quedáis Humillados y Durgan se hace más fuerte. El ganador obtiene Furia del Campeón. Ambos os curáis un {heal}% al terminar.",
+      "staminaAria": "{name}: {value} de {max} de aguante"
     },
     "vehicle": {
       "title": "El cañón de La Guardia del Norte",
@@ -1978,7 +1978,7 @@ export const es_ES: EnTranslations = {
       "nextTipQuestLog": "Abre tu Diario de misiones ({key}) para encontrar la siguiente tarea cercana.",
       "nextTipMap": "Consulta el mapa del mundo ({key}) para ver dónde te esperan misiones.",
       "nextTipSocial": "Abre el panel Social ({key}) para buscar un grupo para los combates más difíciles.",
-      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
+      "nextTipChat": "Pulsa {key} para chatear. Empieza un mensaje con /p para tu grupo o con /general para General."
     },
     "bootcamp": {
       "title": "Primeros pasos",
@@ -2265,7 +2265,7 @@ export const es_ES: EnTranslations = {
       "demoteTo": "Degradar a {name} a {rank}"
     },
     "raidLockout": {
-      "title": "Bloqueos de banda",
+      "title": "Bloqueos de botín de banda",
       "allReady": "Todas las bandas listas",
       "daysHours": "{d}d {h}h",
       "hoursMinutes": "{h}h {m}min",
@@ -2274,7 +2274,7 @@ export const es_ES: EnTranslations = {
       "lockedToast": "Estás bloqueado en {raid}. Se desbloquea en {time}.",
       "heroicName": "{name} Heroico",
       "heroicLocked": "Estás bloqueado en {name} Heroico.",
-      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "Ya tienes el bloqueo de botín de esta partida: puedes ayudar y repartir el oro, pero no tirarás dados por los objetos."
     },
     "practiceDps": {
       "title": "Muñeco de prácticas",
@@ -2575,9 +2575,9 @@ export const es_ES: EnTranslations = {
       "targetPrev": "Objetivo anterior",
       "discord": "Discord",
       "bgFlag": "Acción de bandera de campo de batalla",
-      "extraAction": "Extra Action Button",
-      "extraAction2": "Extra Action Button 2",
-      "extraAction3": "Extra Action Button 3",
+      "extraAction": "Botón de acción adicional",
+      "extraAction2": "Botón de acción adicional 2",
+      "extraAction3": "Botón de acción adicional 3",
       "friendlyNameplates": "Alternar placas de nombre de aliados",
       "sheathe": "Envainar/Desenvainar arma",
       "hideInterface": "Ocultar interfaz",
@@ -3651,23 +3651,23 @@ export const es_ES: EnTranslations = {
       "hint": "Encuentra el terreno que muestra este mapa, colócate sobre la X y usa el mapa otra vez para cavar. Se abrirá un tesoro enterrado para ti y tu grupo.",
       "upgradeNote": "Redibujarlo como mapa {rarity} cuesta {inks} de Tinta de cartógrafo (tienes {held}). La venden los intendentes de las facciones.",
       "upgradeMaxed": "Ningún cartógrafo podría mejorar este mapa.",
-      "followed": "You are following this map. Its X lies in {zone}.",
-      "setAside": "You set this map aside. Its X still lies in {zone}.",
-      "switchWait": "You can switch to another treasure map in {time}.",
-      "restWait": "You need to rest for {time} before going on another treasure hunt.",
-      "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
+      "followed": "Estás siguiendo este mapa. Su X está en {zone}.",
+      "setAside": "Has apartado este mapa. Su X sigue estando en {zone}.",
+      "switchWait": "Podrás cambiar a otro mapa del tesoro en {time}.",
+      "restWait": "Necesitas descansar {time} antes de emprender otra búsqueda del tesoro.",
+      "hoardOpenRefusal": "Tu último tesoro enterrado sigue abierto. Despéjalo, o espera {time} a que se cierre, antes de seguir otro mapa.",
+      "openHoardWait": "Tu último tesoro enterrado sigue abierto. Se cierra en menos de {time}.",
       "inkPickerTitle": "¿En qué mapa quieres usar la Tinta de Cartógrafo?",
       "inkPickerHeld": "Tienes {held} de Tinta de Cartógrafo.",
       "inkPickerRead": "En seguimiento: su X está en {zone}. La X no se mueve.",
       "inkPickerUnread": "Sin leer ({count} en tu poder)",
-      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
+      "inkPickerSetAside": "Apartado ({count} en tu poder). El mapa redibujado no conserva esta X.",
       "inkPickerCost": "Redibujar a {rarity}: {inks} de tinta",
       "inkPickerCancel": "Cancelar",
-      "inkMapGone": "You no longer hold that treasure map.",
-      "inkNoMapRead": "Read the treasure map you want to redraw first.",
-      "inkMapMaxed": "This map cannot be improved any further.",
-      "inkShort": "Redrawing this map takes {inks} {item}.",
+      "inkMapGone": "Ya no tienes ese mapa del tesoro.",
+      "inkNoMapRead": "Primero lee el mapa del tesoro que quieres redibujar.",
+      "inkMapMaxed": "Este mapa no se puede mejorar más.",
+      "inkShort": "Redibujar este mapa requiere {inks} {item}.",
       "rarity": {
         "common": "Común",
         "rare": "Raro",
@@ -3854,15 +3854,15 @@ export const es_ES: EnTranslations = {
       "joinChannels": "Consejo: escribe /join world o /join lfg para chatear con jugadores de todas partes del mundo."
     },
     "chatHints": {
-      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
-      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
-      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
-      "switched": "Now talking in {channel}. Type /s to go back to Say.",
-      "switchedSay": "Now talking in Say (nearby players only).",
-      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "joinedParty": "Te has unido a un grupo. Empieza un mensaje con /p, o usa la pestaña de chat Grupo, para hablar con tu grupo.",
+      "joinedGuild": "Te has unido a una hermandad. Empieza un mensaje con /gu para hablar con tu hermandad.",
+      "firstSay": "Consejo: los mensajes normales van a Decir, que solo ven los jugadores cercanos. Empieza con /general para hablar en General o con /p para hablar con tu grupo. Escribe /channels para ver la lista completa.",
+      "switched": "Ahora hablas en {channel}. Escribe /s para volver a Decir.",
+      "switchedSay": "Ahora hablas en Decir (solo jugadores cercanos).",
+      "channelsTitle": "Canales de chat: empieza un mensaje con el comando o elige una pestaña de chat.",
       "channelsRow": "{channel}: {command}",
-      "channelsRowJoin": "{channel}: {join}, then {command}",
-      "cannotSwitch": "You can't talk in {channel} chat right now."
+      "channelsRowJoin": "{channel}: {join}, después {command}",
+      "cannotSwitch": "Ahora mismo no puedes hablar en el chat de {channel}."
     },
     "itemHeroicTag": "[HEROICO]",
     "itemHeroicLabel": "Heroico",
@@ -4430,7 +4430,7 @@ export const es_ES: EnTranslations = {
       "resetSameDifficulty": "Cambia la dificultad de la mazmorra antes de restablecer estas instancias. Las instancias vacías se restablecen solas después de 5 minutos.",
       "resetLoot": "No puedes restablecer instancias mientras quede botín dentro.",
       "resetConfirmTitle": "¿Restablecer todas las instancias?",
-      "resetConfirmBody": "Esto abandona tus instancias vacías para que la siguiente partida empiece de nuevo en la dificultad elegida. Los bloqueos no cambian. Cualquier jugador que siga dentro o botín sin recoger impide el restablecimiento.",
+      "resetConfirmBody": "Esto abandona tus instancias vacías para que la siguiente partida empiece de nuevo en la dificultad elegida. Los bloqueos de botín no cambian. Cualquier jugador que siga dentro o botín sin recoger impide el restablecimiento.",
       "resetConfirm": "Restablecer instancias",
       "resetCooldown": "Las instancias solo se pueden restablecer una vez cada 5 minutos.",
       "resetAlreadyFresh": "Tus instancias ya están como nuevas. Nadie ha entrado en ellas desde el último reinicio.",
@@ -4785,19 +4785,19 @@ export const es_ES: EnTranslations = {
         "spentVoice": "No puedes hacer sonar otra baldosa lunar hasta que otro jugador toque la siguiente nota correcta. Pisar una baldosa durante este efecto no reinicia la respuesta ni te daña. No se puede disipar. Se elimina cuando eres el único jugador vivo de tu estancia o termina la partitura."
       },
       "riftKit": {
-        "corruption": "When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
-        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
-        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
-        "humbled": "The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
-        "scorn": "A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.",
-        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
-        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
-        "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
-        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).",
-        "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
-        "boneWall": "A wall of bone absorbs the damage you take.",
-        "silkSnare": "Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.",
-        "heat": "Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second."
+        "corruption": "Cuando la barra se llena, estalla en tu interior y permanece llena, desgarrándote cada {pulse} s hasta que te purifiques. Pulsa Purificar en el Botón de acción adicional y quédate quieto {channel} s para eliminarla.",
+        "tether": "Un rayo te enlaza con otro objetivo: te mueves un {pct}% más despacio. Separaos al menos {yards} m para romper el enlace, o cuando termine se sobrecargará y os golpeará a ambos.",
+        "champion": "Has ganado el desafío: tu daño contra el jefe de la brecha aumenta un {pct}%.",
+        "humbled": "Se rehuyó el desafío: el daño que Durgan te inflige aumenta un {pct}% durante {seconds} s.",
+        "scorn": "Un duelo rehuido alimentó su desprecio: todo el daño que inflige Durgan aumenta un {pct}% durante el resto del combate. Cada duelo rehuido añade un {per}%, hasta un {max}%.",
+        "riftFury": "La brecha alimenta a su amo: todo el daño que inflige aumenta un {pct}%. Gana otro {per}% cada {every} s.",
+        "riftFuryMax": "La brecha alimenta a su amo: todo el daño que inflige aumenta un {pct}%, su fuerza máxima.",
+        "frozenHeart": "Un Corazón Helado te congela cada segundo. Pásaselo a un aliado a menos de {range} m con el Botón de acción adicional (no durante los primeros {lock} s tras recibirlo). Si lo retienes más de {hold} s, se hace añicos sobre todos.",
+        "skeleton": "Eres solo huesos durante {seconds} s: tus hechizos y ataques desaparecen y solo funciona la barra de hueso. Araña a los esbirros alzados, levanta un muro sobre un aliado o usa Estallido para terminarlo al instante desde cualquier lugar (también golpea al Invocador de Tumbas si está a tu alcance).",
+        "skeletonDivide": "Tu mitad de la sala es solo huesos durante {seconds} s: solo tú puedes dañar a las Sombras Sepulcrales, y no puedes dañar al Invocador de Tumbas. Araña a las sombras antes de que las mitades se intercambien, o cada una que quede lo sanará.",
+        "boneWall": "Un muro de hueso absorbe el daño que recibes.",
+        "silkSnare": "La seda se te adhiere: te mueves un {pct}% más despacio durante {seconds} s. Zhyra se abalanza sobre quien toque sus hilos, así que pasa por encima con cuidado.",
+        "heat": "Calor de la Forja {heat} de {max}: tu daño aumenta un {pct}%. Descárgalo con el Botón de acción adicional. Con {max} de calor te quema un {burn}% de tu salud máxima cada segundo."
       },
       "bastion": {
         "brineColumn": "Inmovilizado en una columna de agua marina: recibes de {min} a {max} de daño de Naturaleza cada {tick} s durante un máximo de {seconds} s. Interrumpe o aturde al Acólito de la Marea para romperla.",
@@ -5257,7 +5257,7 @@ export const es_ES: EnTranslations = {
         "minimap": "Minimapa",
         "stanceBar": "Barra de actitud",
         "shardpikeBar": "Barra de la Pica de Fragmentos",
-        "extraAction": "Extra Action Button",
+        "extraAction": "Botón de acción adicional",
         "xpBar": "Barra de experiencia",
         "chat": "Chat",
         "actionBarGroup": "Barras de acción",
@@ -5387,9 +5387,9 @@ export const es_ES: EnTranslations = {
     },
     "riftForge": {
       "title": "Forja de grieta",
-      "subtitle": "Bandas ligadas a la grieta",
+      "subtitle": "Anillos ligados a la Brecha",
       "currency": "{name}: {count}",
-      "empty": "No hay banda Riftbound en tus bolsos. Un Rift clasificado primero elimina uno.",
+      "empty": "No hay ningún anillo ligado a la Brecha en tus bolsas. El primer despeje de una brecha con rango otorga uno.",
       "wornHint": "Usado. Desequiparlo para forjar.",
       "upgradeBtn": "Mejora al nivel de objeto {level} (esencia {cost})",
       "upgradeMax": "Completamente actualizado",
@@ -5401,9 +5401,9 @@ export const es_ES: EnTranslations = {
       "noGems": "No hay gemas Rift en tus bolsos",
       "refused": "La fragua se negó. Párese en Riftwright e inténtelo de nuevo.",
       "reason": {
-        "notFound": "Esa banda no está en tus bolsos.",
-        "notRiftGear": "Sólo se puede forjar una banda Riftbound.",
-        "maxUpgrade": "Esa banda está completamente actualizada.",
+        "notFound": "Ese anillo no está en tus bolsas.",
+        "notRiftGear": "Solo se puede forjar un anillo ligado a la Brecha.",
+        "maxUpgrade": "Ese anillo está completamente mejorado.",
         "insufficientEssence": "No hay suficiente esencia de falla.",
         "invalidGem": "No tienes esa joya del Rift.",
         "dead": "No puedes hacer eso mientras estás muerto.",
@@ -5415,89 +5415,89 @@ export const es_ES: EnTranslations = {
         "socketReplaced": "Engarzó una gema en {name}; {gem} fue destruido."
       },
       "band": {
-        "heading": "Riftforged Band",
-        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
-        "coreReady": "Rift Core: ready",
-        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
-        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
-        "frameOption": "{name}, bag slot {slot}",
-        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
-        "framePickAria": "Band Frame to use",
-        "forgeBtn": "Forge band",
-        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
-        "reframeHeading": "Replace Frame",
-        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
-        "plainFrame": "{quality} (+{amount} Stamina)",
-        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
-        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
-        "loseMark": "You will lose the masterwork bonus.",
-        "loseQuality": "The replacement has lower quality.",
-        "replace": "Replace Frame ({fee} essence)",
-        "rank": "Rank {rank}",
-        "gemCap": "Holds gems up to rank {cap}",
-        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
-        "socketMain": "Main socket",
-        "socketSecondary": "Secondary socket",
-        "socketEmpty": "Empty",
+        "heading": "Anillo Forjado en la Brecha",
+        "forgeIntro": "Forja un Anillo Forjado en la Brecha a partir de un Núcleo de la Brecha y un Armazón de Anillo.",
+        "coreReady": "Núcleo de la Brecha: listo",
+        "coreMissing": "Núcleo de la Brecha: falta. Pregunta a Maelis por tu misión.",
+        "frameMissing": "Armazón de Anillo: falta. Lo fabrican los joyeros.",
+        "frameOption": "{name}, espacio de bolsa {slot}",
+        "frameOptionMasterwork": "{name}, espacio de bolsa {slot}, obra maestra",
+        "framePickAria": "Armazón de Anillo que usar",
+        "forgeBtn": "Forjar anillo",
+        "recover": "Recupera el rango {rank} con {core}, un Armazón de Anillo y {fee} de Esencia de la Brecha.",
+        "reframeHeading": "Sustituir Armazón",
+        "markedFrame": "{quality} obra maestra (+{amount} de Aguante)",
+        "plainFrame": "{quality} (+{amount} de Aguante)",
+        "frameCompare": "Armazón actual: {old}. Sustituto: {next}.",
+        "frameKeeps": "Tu rango, tus gemas y tu encantamiento permanecen en el anillo.",
+        "loseMark": "Perderás la bonificación de obra maestra.",
+        "loseQuality": "El sustituto tiene una calidad inferior.",
+        "replace": "Sustituir Armazón ({fee} de esencia)",
+        "rank": "Rango {rank}",
+        "gemCap": "Admite gemas hasta el rango {cap}",
+        "consumablesHint": "Cada engarce gasta un Cierre de Bisel y cada extracción, un Sello Liberador.",
+        "socketMain": "Ranura principal",
+        "socketSecondary": "Ranura secundaria",
+        "socketEmpty": "Vacía",
         "gemLine": "{name} ({bonus})",
-        "insertOption": "{name} ({bonus}), {fee} essence",
-        "insertPickAria": "Gem to insert",
-        "insertBtn": "Insert",
-        "noFittingGems": "No fitting gems in your bags",
-        "removeBtn": "Remove ({fee} essence)",
-        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
-        "rankUpBtn": "Rank up",
-        "rankMax": "Highest rank reached",
-        "transmuteHeading": "Transmute a gem",
+        "insertOption": "{name} ({bonus}), {fee} de esencia",
+        "insertPickAria": "Gema que engarzar",
+        "insertBtn": "Engarzar",
+        "noFittingGems": "No hay gemas compatibles en tus bolsas",
+        "removeBtn": "Extraer ({fee} de esencia)",
+        "rankUpLine": "Subir al rango {rank}: requiere {core} y {setting}. Admite gemas hasta el rango {cap}.",
+        "rankUpBtn": "Subir de rango",
+        "rankMax": "Rango máximo alcanzado",
+        "transmuteHeading": "Transmutar una gema",
         "transmuteGemOption": "{name} ({count})",
-        "transmuteGemAria": "Gem to transmute",
-        "transmuteColourAria": "Colour to transmute into",
-        "transmuteColourUnknown": "{colour} (pattern not learned)",
-        "transmuteFee": "{fee} essence",
-        "transmuteBtn": "Transmute",
-        "transmuteNone": "No Rift gems in your bags to transmute.",
-        "shopHeading": "Transmute patterns",
-        "patternPrice": "{price} essence",
-        "patternKnown": "Learned",
-        "buyBtn": "Buy",
+        "transmuteGemAria": "Gema que transmutar",
+        "transmuteColourAria": "Color al que transmutar",
+        "transmuteColourUnknown": "{colour} (patrón no aprendido)",
+        "transmuteFee": "{fee} de esencia",
+        "transmuteBtn": "Transmutar",
+        "transmuteNone": "No hay gemas de la Brecha en tus bolsas para transmutar.",
+        "shopHeading": "Patrones de transmutación",
+        "patternPrice": "{price} de esencia",
+        "patternKnown": "Aprendido",
+        "buyBtn": "Comprar",
         "colour": {
-          "amber": "Amber",
-          "ivory": "Ivory",
-          "violet": "Violet",
-          "golden": "Golden",
-          "onyx": "Onyx",
-          "crimson": "Crimson",
-          "azure": "Azure",
-          "verdant": "Verdant"
+          "amber": "Ámbar",
+          "ivory": "Marfil",
+          "violet": "Violeta",
+          "golden": "Dorado",
+          "onyx": "Ónice",
+          "crimson": "Carmesí",
+          "azure": "Azur",
+          "verdant": "Verde"
         },
         "reason": {
-          "notFound": "That item is not in your bags.",
-          "invalid": "The forge cannot do that.",
-          "noBand": "Your Riftforged Band must be in your bags.",
-          "hasBand": "You already own a Riftforged Band.",
-          "noCore": "You need a Rift Core.",
-          "noFrame": "You need a Band Frame.",
-          "socketFull": "That socket already holds a gem.",
-          "socketEmpty": "That socket is empty.",
-          "wrongSocket": "That gem does not fit that socket.",
-          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
-          "noGem": "You have no such gem.",
-          "noClasp": "You need a Bezel Clasp.",
-          "noSigil": "You need a Releasing Sigil.",
-          "noSetting": "You need the Rift Setting for the next rank.",
-          "maxRank": "Your band is already at its highest rank.",
-          "badTransmute": "That gem cannot become that colour.",
-          "patternUnknown": "You have not learned that transmute pattern.",
-          "bagsFull": "Your bags are full."
+          "notFound": "Ese objeto no está en tus bolsas.",
+          "invalid": "La forja no puede hacer eso.",
+          "noBand": "Tu Anillo Forjado en la Brecha debe estar en tus bolsas.",
+          "hasBand": "Ya tienes un Anillo Forjado en la Brecha.",
+          "noCore": "Necesitas un Núcleo de la Brecha.",
+          "noFrame": "Necesitas un Armazón de Anillo.",
+          "socketFull": "Esa ranura ya tiene una gema.",
+          "socketEmpty": "Esa ranura está vacía.",
+          "wrongSocket": "Esa gema no encaja en esa ranura.",
+          "gemRankCap": "Tu anillo aún no puede admitir una gema de ese rango.",
+          "noGem": "No tienes esa gema.",
+          "noClasp": "Necesitas un Cierre de Bisel.",
+          "noSigil": "Necesitas un Sello Liberador.",
+          "noSetting": "Necesitas el Engaste de la Brecha del siguiente rango.",
+          "maxRank": "Tu anillo ya está en su rango máximo.",
+          "badTransmute": "Esa gema no puede volverse de ese color.",
+          "patternUnknown": "No has aprendido ese patrón de transmutación.",
+          "bagsFull": "Tus bolsas están llenas."
         },
         "done": {
-          "forge": "Forged your Riftforged Band.",
-          "reframe": "Replaced your Band Frame.",
-          "insert": "Socketed {gem}.",
-          "remove": "Removed {gem}. It is back in your bags.",
-          "rankUp": "Your band is now rank {rank}.",
-          "transmute": "Transmuted {gem} into {result}.",
-          "buyPattern": "Bought {name}."
+          "forge": "Has forjado tu Anillo Forjado en la Brecha.",
+          "reframe": "Has sustituido tu Armazón de Anillo.",
+          "insert": "Has engarzado {gem}.",
+          "remove": "Has extraído {gem}. Ha vuelto a tus bolsas.",
+          "rankUp": "Tu anillo es ahora de rango {rank}.",
+          "transmute": "Has transmutado {gem} en {result}.",
+          "buyPattern": "Has comprado {name}."
         }
       }
     },
@@ -5515,37 +5515,37 @@ export const es_ES: EnTranslations = {
       "riftTier": "Objeto de Brecha de rango {tier}",
       "riftUpgrade": "Mejora de brecha {level}/{max}",
       "riftSockets": "Gemas de brecha {used}/{total}",
-      "riftGemSocket": "Bonificación de ranura para una banda Riftbound",
-      "bandOfTranscendence": "Band of Transcendence",
-      "riftforgedRank": "{rank}-rank Riftforged Band",
-      "riftforgedGemCap": "Holds gems up to {rank} rank",
-      "riftforgedSocketEmptyMain": "Empty main socket",
-      "riftforgedSocketEmptySecondary": "Empty secondary socket",
+      "riftGemSocket": "Bonificación de ranura para un anillo ligado a la Brecha",
+      "bandOfTranscendence": "Anillo de Trascendencia",
+      "riftforgedRank": "Anillo Forjado en la Brecha de rango {rank}",
+      "riftforgedGemCap": "Admite gemas hasta el rango {rank}",
+      "riftforgedSocketEmptyMain": "Ranura principal vacía",
+      "riftforgedSocketEmptySecondary": "Ranura secundaria vacía",
       "riftforgedSocketGem": "{gem}: {bonus}",
-      "riftforgedGemRank": "{rank}-rank Rift gem",
-      "riftforgedGemMainSocket": "Fits a main socket",
-      "riftforgedGemSecondarySocket": "Fits a secondary socket",
-      "riftforgedGemBandMin": "Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge",
-      "riftforgedGemBandOnlyS": "Socket in an S-rank Riftforged Band at the Rift Forge",
-      "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
-      "riftforgedOnePerCharacter": "One per character",
-      "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
-      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
-      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
-      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
-      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
-      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
-      "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
-      "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
-      "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
-      "riftforgedSettingResult": "The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems",
-      "riftforgedClaspUse": "Spent to insert a gem into your Riftforged Band at the Rift Forge",
-      "riftforgedSigilUse": "Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.",
-      "riftforgedEssenceFee": "Each use also costs {min} to {max} Rift Essence, by the rank of the gem",
-      "riftforgedPatternUse": "Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge",
-      "riftforgedPatternRequires": "Requires Jewelcrafting to learn. Once learned, it works forever.",
-      "riftforgedPatternNoLowRank": "D-rank and C-rank gems cannot become {colour}",
-      "riftforgedTransmuteFee": "Each transmute costs {min} to {max} Rift Essence, by the rank of the gem",
+      "riftforgedGemRank": "Gema de la Brecha de rango {rank}",
+      "riftforgedGemMainSocket": "Encaja en una ranura principal",
+      "riftforgedGemSecondarySocket": "Encaja en una ranura secundaria",
+      "riftforgedGemBandMin": "Se engarza en un Anillo Forjado en la Brecha de rango {rank} o superior en la Forja de la Brecha",
+      "riftforgedGemBandOnlyS": "Se engarza en un Anillo Forjado en la Brecha de rango S en la Forja de la Brecha",
+      "riftforgedGemLegacyBand": "También encaja en un anillo ligado a la Brecha con la misma bonificación",
+      "riftforgedOnePerCharacter": "Uno por personaje",
+      "riftforgedCoreUse": "Fórjalo con un Armazón de Anillo en la Forja de la Brecha para crear un Anillo Forjado en la Brecha de rango {rank}",
+      "riftforgedCoreSource": "Completa la misión de carrera de brecha de rango {rank} de Maelis para obtener este Núcleo.",
+      "riftforgedUpgradeCore": "Combínalo con {setting} en la Forja de la Brecha para mejorar tu anillo al rango {rank}.",
+      "riftforgedRecovery": "Para recuperar un anillo perdido de rango {rank}, lleva este Núcleo, un Armazón de Anillo y {fee} de Esencia de la Brecha a la Forja.",
+      "riftforgedReplace": "Sustituye el Armazón de un anillo existente por {fee} de Esencia de la Brecha. Tanto la calidad como el sello de obra maestra provienen del nuevo Armazón.",
+      "riftforgedNeedsCore": "También consume {core} de la misión de Maelis.",
+      "riftforgedFrameUse": "Fórjalo con un Núcleo de la Brecha en la Forja de la Brecha para crear un Anillo Forjado en la Brecha de rango {rank}",
+      "riftforgedFrameCarry": "El anillo conserva el sello de obra maestra y la calidad de este Armazón. Un sello de obra maestra añade {value} de Aguante.",
+      "riftforgedSettingUse": "Eleva tu Anillo Forjado en la Brecha del rango {from} al rango {to} en la Forja de la Brecha",
+      "riftforgedSettingResult": "El anillo gana {value} de Aguante, admite gemas hasta el rango {cap} y conserva sus gemas engarzadas",
+      "riftforgedClaspUse": "Se gasta para engarzar una gema en tu Anillo Forjado en la Brecha en la Forja de la Brecha",
+      "riftforgedSigilUse": "Se gasta para extraer una gema de tu Anillo Forjado en la Brecha en la Forja de la Brecha. La gema vuelve a tus bolsas.",
+      "riftforgedEssenceFee": "Cada uso cuesta además de {min} a {max} de Esencia de la Brecha, según el rango de la gema",
+      "riftforgedPatternUse": "Uso: Te enseña a transmutar una gema de la Brecha en una gema {colour} del mismo rango en la Forja de la Brecha",
+      "riftforgedPatternRequires": "Requiere Joyería para aprenderlo. Una vez aprendido, funciona para siempre.",
+      "riftforgedPatternNoLowRank": "Las gemas de rango D y C no pueden volverse {colour}",
+      "riftforgedTransmuteFee": "Cada transmutación cuesta de {min} a {max} de Esencia de la Brecha, según el rango de la gema",
       "statEnchanted": "+{value} {stat} (Encantado)",
       "enchantedFallback": "Encantado",
       "partyTradeWindow": "Puedes intercambiar este objeto con jugadores que compartieron su botín durante los próximos {time}. Equiparlo termina la ventana de intercambio.",
@@ -6638,7 +6638,7 @@ export const es_ES: EnTranslations = {
       "toolEffectRechargeFull": "{effect} ya tiene la carga completa.",
       "toolEffectRechargeToolCapped": "Lleva una herramienta de {profession} mejor para cargar más {effect}.",
       "toolEffectRechargeMaterials": "Recargar {effect} requiere {material} x{count}.",
-      "toolEffectRechargeLocked": "Recharging {effect} needs {material} x{count}, but your copies are locked. Unlock them in your bags.",
+      "toolEffectRechargeLocked": "Recargar {effect} requiere {material} x{count}, pero tus unidades están bloqueadas. Desbloquéalas en tus bolsas.",
       "craftingProgress": "Estás elaborando: quedan {remaining}s de {total}s.",
       "disenchantingProgress": "Estás desencantando: quedan {remaining}s de {total}s.",
       "enchantingProgress": "Estás encantando: quedan {remaining}s de {total}s.",
@@ -6894,7 +6894,7 @@ export const es_ES: EnTranslations = {
       "sameEnchant": "Ese objeto ya tiene ese encantamiento.",
       "notPerfected": "Solo un objeto perfeccionado puede llevar ese encantamiento.",
       "enchantSkillTooLow": "Tu habilidad de Encantamiento es demasiado baja para ese encantamiento.",
-      "riftGear": "Las bandas ligadas al Rift toman gemas del Rift, no encantamientos.",
+      "riftGear": "Los anillos ligados a la Brecha admiten gemas de la Brecha, no encantamientos.",
       "replaceTag": "Reemplaza {enchant}",
       "sameEnchantTag": "Ya aplicado",
       "plainTag": "Sin encantar",
@@ -7114,10 +7114,10 @@ export const es_ES: EnTranslations = {
       "roleHealer": "Sanador",
       "roleDps": "Dano",
       "freeRoles": "Cualquier rol es bienvenido",
-      "lockoutDaily": "Bloqueo diario en el jefe final",
-      "lockoutWeekly": "Bloqueo semanal de cada jefe",
-      "lockoutNone": "Sin bloqueo",
-      "lockedFor": "Bloqueado aproximadamente {minutes} min",
+      "lockoutDaily": "Bloqueo de botín diario en el jefe final",
+      "lockoutWeekly": "Bloqueo de botín semanal en cada jefe",
+      "lockoutNone": "Sin bloqueo de botín",
+      "lockedFor": "Botín bloqueado aproximadamente {minutes} min",
       "attunement": "Requiere sintonizacion: {quest}",
       "heroicMarks": "Marcas heroicas: {count} por jugador",
       "entrance": "Entrada: {zone}",
@@ -9883,7 +9883,7 @@ export const es_ES: EnTranslations = {
       "frameGroups": "{trackers} puede combinar misiones, gestas, brechas, expediciones, objetivos de recolección y el seguimiento del Relicario. {auras} puede combinar los dots de objetivo y las seis franjas de auras. Activa cualquiera de los dos grupos en Configuración de marcos, o déjalo desactivado para mover cada marco por separado. {tot} incluye una barra de recurso. {focus} tiene tres objetivos que se mueven de forma independiente: Shift+F1 a Shift+F3 los asigna; Ctrl+F1 a Ctrl+F3 los selecciona. Arrastra el medidor de daño o de amenaza en cualquier punto fuera de sus botones para moverlo, y arrastra sus bordes para redimensionarlo, incluso con los marcos bloqueados. Mientras los marcos están desbloqueados, Mostrar u Ocultar Marcos tiene su propio menú agrupado. Haz clic derecho en un marco desbloqueado para Restablecer tamaño u Opciones de marco. Interfaz > Marcos también contiene Configuración de marcos y las Opciones de marco de grupo, que se pueden contraer. Vincular el objetivo de tu objetivo al objetivo mantiene esos marcos juntos. Desactívalo para mover el objetivo de tu objetivo por separado; volver a activarlo conserva esa posición aparte para más tarde. Los marcos de foco asignados ocultan sus controles de configuración; haz clic derecho y elige Quitar foco para restaurarlos. El lanzamiento al pasar el cursor también funciona en los marcos de foco.",
       "framesGovernedTalkingHead": "Editar fotogramas también afloja el panel de Diálogo, que lleva la línea hablada de un NPC mientras ese NPC está fuera de tu vista; lleva su chip con nombre mientras está suelto.",
       "framesGovernedShardpike": "Editar marcos también permite mover la barra de la Pica de Fragmentos, la fila breve de acciones de herramienta de misión que aparece junto a tus barras de acción solo mientras llevas la propia Pica de Fragmentos. Muestra su etiqueta de nombre mientras está desbloqueada para que puedas colocarla antes del combate en lugar de durante él.",
-      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
+      "framesGovernedExtraAction": "Editar marcos también suelta el Botón de acción adicional, el único botón grande que un combate contra un jefe puede darte para una sola tarea (como quitarte una maldición mortal); aparece encima de tu barra de lanzamiento solo mientras el combate lo concede y muestra su etiqueta de nombre mientras está suelto, para que puedas colocarlo donde ya tienes las manos antes de iniciar el combate.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Editar marcos también te permite mover el medallón de Diezmo sombrío y Bomba del diezmo del sacerdote de Sombras.",
       "framesGovernedResourceAndHill": "Activa Separar barra de recursos en la pestaña Marcos y Editar marcos también desbloqueará tu barra de recursos, para que puedas colocar el maná, la energía o la ira por separado en cualquier lugar; Anchura de la barra de recursos y Altura de la barra de recursos, en esa misma pestaña, ajustan su tamaño. Editar marcos también desbloquea la barra de El Rey de la Colina, y Opacidad del fondo de El Rey de la Colina, en esa pestaña, atenúa su panel sin reducir la claridad del texto.",
@@ -10102,8 +10102,8 @@ export const es_ES: EnTranslations = {
       "renownDef": "La puntuación de por vida que suman tus gestas. Solo sube, y el reino lleva su clasificación en la Tabla de Clasificación.",
       "heroicTerm": "Heroico",
       "heroicDef": "La versión más difícil de una mazmorra o de la banda, ajustada para grupos de final de juego bien equipados. Los jefes heroicos sueltan botín mejorado, y el jefe final paga Marcas Heroicas.",
-      "lockoutTerm": "Bloqueo",
-      "lockoutDef": "Un tope diario sobre las mayores recompensas repetibles. Cada mazmorra heroica paga una compleción por día, la banda registra el modo normal y el heroico por separado, y saquear a un jefe del mundo inicia el tuyo. Una incursión de cinco jugadores ya completada sigue abierta para su propio grupo; la puerta bloqueada de la banda no vuelve a abrirse hasta el reinicio.",
+      "lockoutTerm": "Bloqueo de botín",
+      "lockoutDef": "Un tope sobre la frecuencia con la que caen para ti las mayores recompensas repetibles. Cada mazmorra heroica te da un despeje con botín por día, cada banda registra el modo normal y el heroico por separado, y saquear a un jefe del mundo inicia el tuyo. Un bloqueo de botín nunca cierra la puerta: aún puedes unirte a una incursión como ayudante y obtener el crédito de la muerte, sin tirar por ningún objeto, y compartes el oro del jefe final siempre que alguien en esa muerte aún pueda saquearlo.",
       "restedTerm": "Descanso",
       "restedDef": "Experiencia extra que tu personaje acumula mientras descansa en una posada, fuera de combate. Tus siguientes muertes ganan experiencia adicional hasta que la reserva se agota.",
       "petBarTerm": "Barra de mascota",
@@ -10656,7 +10656,7 @@ export const es_ES: EnTranslations = {
       "heroicHowBody": "Elige la dificultad antes de que tu grupo reclame la instancia: escribe /dungeon heroic, o elige Fijar dificultad de mazmorra en el menú de tu propio retrato. En solitario la fijas tú mismo; en grupo solo puede el líder, y la elección cubre a todos y se cierra en la puerta, así que una incursión sigue siendo aquello por lo que se reclamó.",
       "heroicRewardsTitle": "Marcas Heroicas y botín mejorado",
       "heroicRewardsBody": "Los jefes heroicos sueltan el botín que ya conoces, mejorado y marcado como Heroico en la información, y el jefe final de cada incursión añade épicos que no se encuentran en ningún otro sitio. Esa última muerte también deja Marcas Heroicas a cada participante: una moneda que se gasta con el intendente Vex en Highwatch, cuyo mostrador es un estante de anillos y colgantes que nada salvo la prueba de las profundidades heroicas puede comprar.",
-      "heroicLockoutBody": "Las mazmorras normales se pueden recorrer todo el día. El heroico pide paciencia: la muerte del jefe final limita a todos los de la incursión a un solo despeje heroico de esa mazmorra al día, y la banda mantiene un bloqueo diario para cada dificultad. En un reino en vivo todos los bloqueos diarios se liberan juntos a la hora del reinicio nocturno propio del reino, así que un despeje tomado justo antes de esa hora y otro tomado justo después caen en días distintos; juega en tu navegador sin conexión y un bloqueo simplemente expira un día después de tu propia muerte del jefe. Una incursión de cinco jugadores ya despejada sigue abierta a su propio grupo para carreras de cadáver y botín, así que nadie queda apartado de lo que ganó allí. La banda es más estricta: una vez que su muerte te bloquea, la puerta permanece cerrada hasta el reinicio, y la única forma de volver a cruzarla es una carrera de cadáver de alguien que cayó en la misma incursión que lo bloqueó, así que un incursor vivo que sale ha salido por ese día. Recoge tus despojos antes de dejar la arena. Cada uno de estos bloqueos pertenece al personaje que se lo ganó, así que un despeje en tu personaje principal deja libres a tus demás personajes.",
+      "heroicLockoutBody": "Las mazmorras normales se pueden recorrer todo el día. El heroico pide paciencia: la muerte del jefe final da a todos los de la incursión un bloqueo de botín en esa mazmorra heroica durante el día, y cada banda mantiene un bloqueo de botín para cada dificultad, diario o semanal según la banda. En un reino en vivo todos los bloqueos de botín diarios se liberan juntos a la hora del reinicio nocturno propio del reino, así que un despeje tomado justo antes de esa hora y otro tomado justo después caen en días distintos; juega en tu navegador sin conexión y un bloqueo de botín simplemente expira un día después de tu propia muerte del jefe. Un bloqueo de botín nunca cierra la puerta. Vuelve a entrar con cualquier grupo como ayudante y lucharás a su lado y obtendrás el crédito de la muerte, pero no tirarás por ningún objeto hasta que tu bloqueo se libere. Ayuda a un jugador que aún puede saquear a llevar la incursión hasta su jefe final y también compartirás el oro de esa muerte; un grupo formado solo por ayudantes no obtiene nada de la muerte, y los objetos que caen se ajustan a los jugadores que aún pueden tirar por ellos. Cada uno de estos bloqueos de botín pertenece al personaje que se lo ganó, así que un despeje en tu personaje principal deja libres a tus demás personajes.",
       "resetTitle": "Restablecer tus instancias",
       "resetBody": "Las partidas reclamadas vacías tardan un tiempo en desaparecer solas. El líder del grupo puede abandonarlas de inmediato: elige Restablecer todas las instancias en el menú de su propio retrato o escribe /dungeon reset. La siguiente partida empezará de nuevo con tu dificultad actual. Cambiar la dificultad hace lo mismo con las partidas de la dificultad anterior. Solo se puede restablecer cuando no queda nadie dentro, vivo ni muerto, y se ha recogido todo el botín de los cadáveres. Nunca acorta un bloqueo: una mazmorra heroica o banda bloqueada sigue bloqueada hasta su reinicio. Hay un breve tiempo de espera entre restablecimientos. Si llegas a la puerta con la dificultad equivocada, el juego te lo indica antes de empezar. La banda se restablece igual y conserva sus reglas de bloqueo y regreso al cadáver. Al cambiar la dificultad de una banda no hay tiempo de espera: si el grupo eligió mal o no pudo con Heroico, puede volver de inmediato, pues su propio bloqueo limita las repeticiones.",
       "templeLoreTitle": "El Templo Ahogado, un poco más a fondo",
@@ -10690,9 +10690,9 @@ export const es_ES: EnTranslations = {
       "raceHeading": "La carrera por el primer despeje",
       "raceBody": "Todos los grupos del reino pueden atacar la misma brecha a la vez, cada uno en su propia copia, y solo el primero en derribar a lo que espera al fondo la sella. Cuando un grupo gana, el reino se entera de sus nombres y de su tiempo, y la entrada se cierra tras ellos. Perder la carrera no acaba tu partida: tu copia sigue abierta, lo que espera al fondo sigue cayendo ante ti, y sigues saliendo por tu propio pie. Lo que pierdes es cuanto te habría pagado despejarla. El jefe no deja nada para el grupo que llega segundo, así que lo que te llevas a casa es lo que soltaron los monstruos por el camino, y nada más. El Libro de Gestas sigue contando el despeje, porque tú sí derribaste a la criatura. Es la única carrera del juego que puedes perder sin llegar a ver jamás a quienes te ganaron.",
       "rewardsHeading": "Lo que te llevas",
-      "rewardsBody": "Sellar una brecha, no simplemente sobrevivirla, es lo que paga. Gánala primero y paga como el contenido instanciado junto al que se sitúa su rango, así que los rangos más duros merecen la partida más dura. Sellarla también pone una banda ligada a la brecha en las manos de todos los que estaban presentes, ajustada al rol de tu clase y personal para ti, y además deja Esencia de la Brecha en tus bolsas, con gemas de brecha añadidas en los rangos más duros. Además del camino a casa, lo que espera al fondo deja un alijo sellado que tu grupo puede forzar para obtener botín extra, usando el mismo forzado de cerraduras de la Senda del Tambor que conoces de los cofres de expedición, así que un trabajo limpio y paciente paga mejor que uno apresurado. Nada de eso llega a un grupo que quedó segundo: una carrera perdida solo te deja lo que soltaron los monstruos por el camino. El Libro de Gestas es la excepción, y cuenta tu despeje de cualquier modo, con una gesta por cerrar tu primera brecha y otra por derribar una de rango S.",
+      "rewardsBody": "Sellar una brecha, no simplemente sobrevivirla, es lo que paga. Gánala primero y paga como el contenido instanciado junto al que se sitúa su rango, así que los rangos más duros merecen la partida más dura. Cada ganador obtiene Esencia de la Brecha y una probabilidad de conseguir gemas de brecha. A veces el jefe deja en su cadáver un patrón de transmutación o una pieza de su tesoro. Además del camino a casa, lo que espera al fondo deja un alijo sellado que tu grupo puede forzar para obtener botín extra, usando el mismo forzado de cerraduras de la Senda del Tambor que conoces de los cofres de expedición, así que un trabajo limpio y paciente paga mejor que uno apresurado. Nada de eso llega a un grupo que quedó segundo: una carrera perdida solo te deja lo que soltaron los monstruos por el camino. El Libro de Gestas es la excepción, y cuenta tu despeje de cualquier modo, con una gesta por cerrar tu primera brecha y otra por derribar una de rango S.",
       "forgeHeading": "La fragua de la grieta",
-      "forgeBody": "La banda, una de las primeras casas de moneda claras clasificadas, no está terminada cuando la recibes. Riftwright Maelis, que mantiene una forja en Watch Meadow en Farshore, en la costa de Gullhaven al lado de Breach Scholar, aumentará su nivel de objeto paso a paso y colocará las gemas de colores que las grietas dejan caer en sus cuencas, cada color con una calificación de combate. Una banda completa toma una nueva gema en lugar de la más antigua, para que puedas volver a sintonizarla más tarde. Todo eso se paga en Rift Essence y Rift Gems, la moneda de forja que cae de los jefes de Rift y se comercializa libremente, para que un amigo pueda entregarte la esencia que te falta. Quítate la banda antes de llevársela: ella trabaja en lo que hay en tus bolsos y no hace nada en absoluto a menos que estés parado en su forja.",
+      "forgeBody": "A partir del nivel 20, habla con Maelis, Constructor de grietas, en el Prado de Vigilancia de la Costa Lejana, costa arriba desde Gullhaven. Acepta su misión, gana una carrera de brecha de rango C y vuelve a por un Núcleo de la Brecha. Trae un Armazón de Anillo de un joyero para forjar tu Anillo Forjado en la Brecha. Cada mejora requiere un Núcleo de la siguiente misión de carrera y un Engaste de la Brecha a juego de un escriba. El legendario Anillo de Trascendencia otorga Paso de la Brecha, que te devuelve a la Forja. Maelis puede sustituir tu Armazón o ayudarte a recuperar un anillo perdido en su rango anterior. Cada anillo tiene cuatro ranuras, dos para gemas de los atributos principales y dos para gemas de los índices de combate. Las gemas de la Brecha se obtienen ganando carreras de brecha, en rangos que van de Agrietada a Trascendente, y se comercian libremente. Engarzar una gema gasta un Cierre de Bisel y extraerla gasta un Sello Liberador, con una tarifa de Esencia de la Brecha que depende del rango de la gema. Una vez que hayas aprendido un patrón de transmutación, ella puede convertir una gema al color de ese patrón. Un anillo es solo tuyo, uno por personaje. Los antiguos anillos ligados a la Brecha siguen funcionando y siguen admitiendo las tres gemas originales. Quítate el anillo antes de llevárselo: ella trabaja con lo que hay en tus bolsas y no hace nada en absoluto a menos que estés junto a su forja.",
       "trackerHeading": "El rastreador en tu pantalla",
       "trackerBody": "Mientras estás dentro, una pequeña franja en tu pantalla te mantiene orientado: en qué piso estás de cuántos hay, y una cuenta atrás en vivo. Lee esa cuenta atrás con atención, porque no es tu partida la que se agota. Es la entrada de vuelta al mundo la que se está cerrando. Una vez que has entrado, tu grupo juega la brecha a su propio ritmo, por mucho que tarde, pero cuando ese reloj llega a cero, la entrada desaparece para todos, así que piénsatelo dos veces antes de salir cerca del final."
     },
@@ -11010,7 +11010,7 @@ export const es_ES: EnTranslations = {
       "uniqueTitle": "Único al equipar: un legendario de cada tipo",
       "uniqueBody": "Los objetos legendarios son únicos al equipar: tu personaje solo puede llevar puesta una copia de un legendario dado a la vez, y su versión heroica cuenta como el mismo objeto. Una segunda copia puede viajar en tus bolsas, en el banco o en el mercado, pero intentar llevar puestas ambas a la vez se rechaza, y la información emergente lleva una etiqueta dorada de Único al equipar para que veas la regla antes de planear una configuración en torno a dos de ellos.",
       "masterwroughtTitle": "Maestroforjado: la cumbre fabricada",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "El mejor equipo fabricado lleva en su descripción una etiqueta dorada de Equipado único: Maestroforjado. Estas piezas son la cumbre de las profesiones de fabricación, creadas por maestros artesanos con materiales raros y comerciadas libremente en el mercado abierto, y están a la altura de los tesoros de las mazmorras más profundas. La etiqueta es una única regla de familia compartida: un personaje puede llevar como máximo dos piezas Maestroforjadas a la vez, vengan del oficio que vengan, así que elige las dos ranuras donde mejor sirvan a tu configuración.",
       "masterwroughtBodyLegendary": "El mejor equipo fabricado lleva en su descripción una etiqueta dorada «Único equipado: Maestroforjado». Estas piezas son la cumbre de las profesiones de fabricación, hechas por maestros con materiales raros y comerciadas libremente en el mercado abierto, y se sitúan junto a los tesoros de las mazmorras más profundas. La etiqueta es una regla familiar: un personaje puede llevar como máximo dos piezas de Maestroforjado a la vez, vengan de la profesión que vengan, así que elige los dos huecos donde mejor sirvan a tu configuración. La familia tiene una regla final: quien haya perfeccionado una pieza de Maestroforjado puede convertirla en una legendaria con el nombre que elija, como explica la página de Profesiones, y puede llevar como máximo una legendaria de Maestroforjado entre esas dos.",
       "setsTitle": "Conjuntos y bonificaciones de conjunto",
       "setsBody": "Algunas armaduras vienen en familias a juego, varias piezas cortadas para verse y combatir como una sola. Lleva puestas suficientes piezas de una familia a la vez y el conjunto despierta, otorgando bonificaciones por encima de las estadísticas propias de cada pieza, y cuantas más piezas lleves más fuerte se vuelve. Unas pocas de esas familias aparecen como botín codiciado mientras subes de nivel, y las mejores vienen del contenido de grupo más duro cerca del nivel máximo, así que perseguir un conjunto completo es un objetivo clásico de final de juego. El combate contra otros jugadores tiene sus propias familias a juego, compradas pieza a pieza con Honor; despiertan con un número de piezas distinto al de las familias de botín, y sus bonificaciones solo responden cuando el enemigo es otro jugador.",
@@ -11034,7 +11034,7 @@ export const es_ES: EnTranslations = {
       "bagsSort": "Cuando la mochila se desordena, el botón Ordenar de la ventana de bolsas la arregla con una sola pulsación. Las pilas parciales de lo mismo se fusionan, y las piezas vuelven a colocarse en un orden legible: armas y armadura primero, luego bolsas, consumibles, herramientas y monturas, después materiales de artesanía con cada grado fino junto a su versión corriente, luego objetos de misión, y la chatarra gris al final para que veas de un vistazo qué vender. Nunca se crea ni se pierde nada, solo se reordena, así que siempre es seguro pulsarlo.",
       "requiredLevelBody": "Algunas piezas también llevan un nivel requerido, indicado en la información emergente. Puedes saquear, comprar o recibir una pieza así a cualquier nivel, pero no podrás vestirla hasta que llegues a ese nivel. El requisito sigue de dónde viene la pieza más que solo su color, así que un objeto raro que ganas a tu propio nivel suele poder vestirse de inmediato, mientras que una herencia de mucho más arriba espera en tus bolsas hasta que te pongas al día.",
       "sourcesHonor": "El Honor es lo que paga luchar contra otros jugadores, y los intendentes de Honor, FURIA en Eastbrook y el Mariscal de Guerra Draven Kole en Highwatch, guardan las tiendas de guerra que solo el Honor compra: conjuntos de armadura completos, joyería y armas que ningún mercader de monedas tiene. La página de Arena y JcJ cubre cómo se gana el Honor.",
-      "sourcesRifts": "Las brechas añaden una fuente más una vez que estás en el límite de nivel, y una brecha es una carrera: el grupo que la despeja primero se lleva sus recompensas. Ese primer despeje paga equipo además de cuanto más deje la partida, incluida una Banda Ligada a la Brecha recortada para tu rol de clase, un anillo que no encontrarás en ningún otro lugar del mundo. Un grupo que termina segundo aun así completa su propia partida y conserva el crédito por el despeje; lo que pierde son las recompensas de primer despeje. La página de las brechas cubre la carrera en sí.",
+      "sourcesRifts": "Las brechas añaden una fuente más una vez que estás en el límite de nivel, y una brecha es una carrera: el grupo que la despeja primero se lleva sus recompensas. Acepta una prueba de Maelis, Constructor de grietas, antes de la carrera. Gana en el rango requerido y vuelve con ella para obtener un Núcleo con el que forjar o mejorar tu Anillo Forjado en la Brecha. Un grupo que termina segundo aun así completa su propia partida y conserva el crédito por el despeje; lo que pierde son las recompensas de primer despeje. La página de las brechas cubre la carrera en sí.",
       "bindOnTradeBody": "También existe una versión más suave de la misma idea: algunas cosas se vinculan al intercambiar, lo que significa que pueden cambiar de manos exactamente una vez y luego pertenecen a quien las recibió. Una pieza elaborada como encargo se vincula cuando el artesano la entrega. Una copia sujeta a esa regla nunca circula por el mercado ni por el correo, que son anónimos; pasa cara a cara o no pasa en absoluto, y en cuanto pasa, queda vinculada. La información emergente indica qué regla sigue una pieza, así que compruébalo antes de planear revenderla.",
       "cosmeticsWeapons": "Las apariencias de arma son una tercera línea, y cambian lo que llevas en la mano, no quién lo lleva. Una apariencia repinta un tipo de arma, así que el aspecto sigue a la espada, el bastón o el arco que tengas equipado, y nunca toca las características, el alcance ni la velocidad del arma. Las apariencias se desbloquean para toda tu cuenta en vez de para un solo personaje, y vienen en colecciones con niveles de rareza igual que el resto del equipo. Se ofrecen en las colecciones de temporada de la Armería en lugar de encontrarse por el mundo, y la Armería es también donde las fijas, una por tipo de arma, en vez de desde la fila de apariencia. Cualquiera que esté cerca de ti ve la apariencia que llevas puesta.",
       "soulboundBodyBound": "Unas pocas recompensas especiales están ligadas al alma, atadas a tu personaje desde el momento en que las consigues. Un objeto ligado al alma no se puede intercambiar, enviar por correo, vender a un vendedor ni publicar en el mercado; es tuyo y de nadie más. Eso protege fichas de premio como las Marcas Heroicas, y cubre todas las piezas de los conjuntos de guerra compradas con Honor, así que un equipo para el combate entre jugadores solo lo viste el personaje que lo ganó. La mayor parte del equipo que ganas en el mundo sigue siendo tuyo para intercambiarlo, venderlo o compartirlo con libertad."
@@ -11075,9 +11075,9 @@ export const es_ES: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Tres materiales compartidos alimentan la cadena. El Núcleo de Wyrmfall es el catalizador comerciable: cada victoria final del contenido más profundo concede al personaje acreditado de 1 a 3 núcleos, una vez por fuente y día; los despejes de brecha superior dan además una cantidad fija propia con el mismo reloj diario, y el Intendente Heroico vende uno por 12 Marcas Heroicas como respaldo contra la mala suerte. Los núcleos se comercian libremente. La Esencia Quebrada está ligada al alma y quebrar es su única fuente: cualquier personaje puede quebrar, sin exigir oficio, y el lanzamiento convierte una pieza épica de equipo ganada en una incursión, en cualquier incursión y dificultad, en exactamente una esencia; el equipo es el precio. La Brasa del Hacedor también está ligada al alma y es el reloj de la cadena: una por semana y personaje, concedida en la primera finalización de contenido final elegible de la semana. Una semana perdida no se pierde, porque las brasas se acumulan y pagan en la siguiente finalización.",
       "perfectingHeading": "Perfeccionamiento y promoción naranja",
-      "crucibleCollectionsBody": "Cada una de las once colecciones del Crisol ofrece piezas de pecho, cintura y pies con su propia armadura y perfil de función. Cualquier dos piezas activan su único bonus de conjunto, incluso antes de Perfeccionar; no hay bonus de tres piezas. Cada objeto empieza en nivel de objeto 35 y cuesta 3 Núcleos de la Última Llama más materiales comunes de recolección de alta calidad, así que una pareja cuesta seis núcleos antes de comprar el manual opcional. La fabricación base no exige Núcleo de Wyrmfall, intermedio diario ni Brasa del Hacedor. En rango cuatro, Perfeccionar eleva el presupuesto de estadísticas primarias al nivel de objeto 38. El Perfeccionamiento sigue su propia progresión semanal de Brasas, independiente de conseguir y vestir el equipo base.\n\nPuedes intercambiar rangos de Perfeccionamiento entre dos copias de la misma colección en la estación apropiada, con habilidad 125, estando vivo, quieto y fuera de combate. Los rangos se intercambian, nunca se duplican, y cada ranura aplica su propio bonus Perfeccionado. El intercambio no cuesta materiales ni tiene enfriamiento. Ambas copias se vinculan contigo; sus nombres, encantamientos y marcas de creador individuales permanecen en sus objetos originales.",
+      "crucibleCollectionsBody": "Cada una de las once colecciones del Crisol ofrece piezas de pecho, cintura y pies con su propia armadura y perfil de función. Cualquier dos piezas activan su único bonus de conjunto, incluso antes de Perfeccionar; no hay bonus de tres piezas. Cada objeto empieza en nivel de objeto 35 y cuesta 3 Núcleos de la Última Llama más materiales comunes de recolección de alta calidad, así que una pareja cuesta seis núcleos antes de comprar el manual opcional. La fabricación base no exige Núcleo de Wyrmfall, intermedio diario ni Brasa del Hacedor. En rango cuatro, Perfeccionar eleva la pieza entera al nivel de objeto 41: sus estadísticas primarias, índices, armadura y poder con hechizos o de sanación crecen hasta ese nivel de objeto. El Perfeccionamiento sigue su propia progresión semanal de Brasas, independiente de conseguir y vestir el equipo base.\n\nPuedes intercambiar rangos de Perfeccionamiento entre dos copias de la misma colección en la estación apropiada, con habilidad 125, estando vivo, quieto y fuera de combate. Los rangos se intercambian, nunca se duplican, y cada ranura aplica su propio bonus Perfeccionado. El intercambio no cuesta materiales ni tiene enfriamiento. Ambas copias se vinculan contigo; sus nombres, encantamientos y marcas de creador individuales permanecen en sus objetos originales.",
       "perfectingBody": "Una pieza cumbre terminada no acaba ahí su historia. Su dueño, con habilidad 125 en el oficio que la creó, puede subirla por cuatro rangos de Perfeccionamiento. Cada intento gasta una Brasa del Hacedor, una Esencia Quebrada y un Engaste de Vidriocristal, y tiene éxito cuatro veces de cada cinco; un fallo consume los materiales y nada más, pues la pieza nunca sufre ni retrocede. El primer intento vincula la pieza con quien la perfecciona, así que una copia destinada a la venta se vende antes de empezar. Una pieza Perfeccionada lleva una bonificación de estadísticas sobre la base y es exactamente lo que espera la Infusión Luminosa: el único encantamiento que la página de Encantamiento marca como exclusivo de piezas Perfeccionadas.\n\nEl recorrido puede comenzar con un rango. Una obra maestra de una fabricación cumbre no puede terminar la pieza con un nivel de calidad superior, porque la cumbre ya está arriba de la escala; por eso concede el adelanto: la pieza sale del banco en el primer rango de Perfeccionamiento y le quedan tres rangos en vez de cuatro. Es la misma tirada y las mismas probabilidades que publica la sección de Obras maestras de cada página, gastadas en un rango y no en calidad.",
-      "promotionBody": "El último paso es la promoción naranja y es el propósito entero de la Escritura de creación. Lleva una pieza Perfeccionada y una Escritura de creación, un escrito de Inscripción de habilidad 125, y la copia se promociona a legendaria con el nombre que elijas. No hay una tirada: la promoción es determinista, las estadísticas no cambian y solo cambian el nombre y el color. La Escritura se puede comerciar, así que escriba y portador no tienen que ser la misma persona, y el límite de familia conserva una línea adicional: un personaje lleva como máximo una pieza legendaria Maestroforjada entre las dos.",
+      "promotionBody": "El último paso es la promoción naranja y es el propósito entero de la Escritura de creación. Lleva una pieza Perfeccionada y una Escritura de creación, un escrito de Inscripción de habilidad 125, y la copia se promociona a legendaria con el nombre que elijas. No hay una tirada: la promoción es determinista, las estadísticas no cambian y solo cambian el nombre y el color. La Escritura se puede comerciar, así que escriba y portador no tienen que ser la misma persona, y las dos piezas Maestroforjadas de un personaje pueden ser leyendas con nombre.",
       "stationsHeading": "Estaciones y los tres centros",
       "stationsBody": "Seis estaciones especializadas sirven a los nueve oficios ligados a estación y se reparten entre los tres centros. Eastbrook tiene la forja, que comparten Fabricación de Armas, Armería y Joyería, además de cocinas, telar y talleres. Fenbridge conserva la curtiduría y Highwatch la botica, compartida por Alquimia e Inscripción. Cada estación tiene al lado un maestro residente que entrena recetas, publica pedidos de trabajo y ofrece el servicio de desvinculación.\n\nEl radio de trabajo es de 20 metros, aproximadamente el patio de la estación, así que fabricas junto al yunque y no desde el otro lado de la ciudad. Encantamiento es el único oficio sin estación y funciona en cualquier parte por diseño.",
       "deedsHeading": "Gestas que recuerdan el viaje",
@@ -14651,7 +14651,7 @@ export const es_ES: EnTranslations = {
       "hoardStepBack": "Sales por la entrada del tesoro.",
       "hoardNotYours": "Este tesoro lo desenterró otro grupo.",
       "hoardEntrantsFull": "Este tesoro ya ha admitido cinco aventureros.",
-      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
+      "riftOccupancyFull": "Esta brecha solo admite cinco aventureros a la vez.",
       "portalOpens": "¡Una brecha de rango {tier} se abre en {zone}!",
       "portalSealed": "La brecha de rango {tier} en {zone} ha sido sellada.",
       "portalCollapses": "La brecha de rango {tier} en {zone} colapsa.",
@@ -14676,14 +14676,14 @@ export const es_ES: EnTranslations = {
       "forgeEnchanted": "Encantamiento de brecha completado para {name}.",
       "forgeSocketed": "Gema de brecha engarzada para {name}.",
       "forgeGemReplaced": "Gema de grieta reemplazada por {name}: {gem} destruido.",
-      "bandForged": "Rift band forged: {name}.",
-      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
-      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
-      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
-      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
-      "bandPatternBought": "Rift pattern purchased: {name}.",
-      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
-      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
+      "bandForged": "Anillo de la Brecha forjado: {name}.",
+      "bandGemInserted": "Gema de la Brecha engarzada en {name}: {gem}.",
+      "bandGemRemoved": "Gema de la Brecha extraída de {name}: {gem}.",
+      "bandRankUp": "Anillo de la Brecha mejorado: {name} es ahora de rango {rank}.",
+      "bandGemTransmuted": "Gema de la Brecha transmutada: {gem} en {result}.",
+      "bandPatternBought": "Patrón de la Brecha comprado: {name}.",
+      "bandPatternLearned": "Patrón de transmutación de la Brecha aprendido: {name}.",
+      "spoilsMailed": "Tus bolsas estaban llenas, así que los cuervos han llevado tu botín de la brecha a tu buzón.",
       "detonateGlacialGrave": "¡La Tumba Glacial detona!",
       "detonateAbsoluteZero": "¡Cero Absoluto estalla!",
       "detonateMagmaWell": "¡El Pozo de Magma estalla!",
@@ -14847,84 +14847,84 @@ export const es_ES: EnTranslations = {
       },
       "kit": {
         "name": {
-          "selfMirror": "Mirror of the Self",
-          "reflectionCollapse": "Collapsing Reflection",
-          "reflectionBlow": "Mirrored Blow",
-          "voidShards": "Void Shards",
-          "tether": "Lightning Tether",
-          "tetherOverload": "Tether Overload",
-          "undertowWave": "Breaking Wave",
-          "corruption": "Abyssal Corruption",
-          "corruptionDetonate": "Abyssal Rupture",
-          "purify": "Purify",
-          "duel": "Riftsunder's Challenge",
-          "champion": "Champion's Fury",
-          "humbled": "Humbled",
-          "scorn": "Durgan's Scorn",
-          "softEnrage": "Rift Fury",
-          "heart": "Frozen Heart",
-          "heartShatter": "Heart Shatter",
-          "heartPass": "Pass the Heart",
-          "rimeBreath": "Rime Breath",
-          "rimeNova": "Rime Nova",
-          "echo": "Frozen Echo",
-          "ambush": "Ceiling Ambush",
-          "ambushSplash": "Venom Splash",
-          "threads": "Silken Snare",
-          "pounce": "Silk Pounce",
-          "skeleton": "Skeletal Curse",
-          "boneClaw": "Claw",
-          "boneWall": "Bone Wall",
-          "boneBurst": "Burst",
-          "divide": "Grave Divide",
-          "divideSkeleton": "Restless Bones",
-          "heat": "Forge Heat",
-          "discharge": "Heat Discharge",
-          "overheat": "Overheated",
-          "eruption": "Forge Eruption",
-          "emberRain": "Cinder Hail",
-          "forgeBlast": "Forge Blast",
-          "charge": "Riftsunder Charge",
-          "dazed": "Dazed",
-          "skyStrike": "Skyfall",
-          "corruptionPool": "Corrupted Pool",
-          "tentacle": "Abyssal Lash",
-          "heartHurl": "Hurled Heart"
+          "selfMirror": "Espejo del Ser",
+          "reflectionCollapse": "Reflejo Desplomado",
+          "reflectionBlow": "Golpe Reflejado",
+          "voidShards": "Fragmentos del Vacío",
+          "tether": "Enlace de Rayos",
+          "tetherOverload": "Sobrecarga del Enlace",
+          "undertowWave": "Ola Rompiente",
+          "corruption": "Corrupción Abisal",
+          "corruptionDetonate": "Ruptura Abisal",
+          "purify": "Purificar",
+          "duel": "Desafío de Desgarrabrechas",
+          "champion": "Furia del Campeón",
+          "humbled": "Humillado",
+          "scorn": "Desprecio de Durgan",
+          "softEnrage": "Furia de la Brecha",
+          "heart": "Corazón Helado",
+          "heartShatter": "Corazón Hecho Añicos",
+          "heartPass": "Pasar el Corazón",
+          "rimeBreath": "Aliento de Escarcha",
+          "rimeNova": "Nova de Escarcha",
+          "echo": "Eco Helado",
+          "ambush": "Emboscada desde el Techo",
+          "ambushSplash": "Salpicadura de Veneno",
+          "threads": "Trampa de Seda",
+          "pounce": "Salto de Seda",
+          "skeleton": "Maldición Esquelética",
+          "boneClaw": "Zarpazo",
+          "boneWall": "Muro de Hueso",
+          "boneBurst": "Estallido",
+          "divide": "División Sepulcral",
+          "divideSkeleton": "Huesos Inquietos",
+          "heat": "Calor de la Forja",
+          "discharge": "Descarga de Calor",
+          "overheat": "Sobrecalentado",
+          "eruption": "Erupción de la Forja",
+          "emberRain": "Granizo de Ceniza",
+          "forgeBlast": "Explosión de la Forja",
+          "charge": "Carga Desgarrabrechas",
+          "dazed": "Aturdido",
+          "skyStrike": "Caída del Cielo",
+          "corruptionPool": "Charco Corrupto",
+          "tentacle": "Latigazo Abisal",
+          "heartHurl": "Corazón Arrojado"
         },
         "yell": {
-          "tideUndertow": "The deep pulls you home!",
-          "tideCorruption": "The abyss festers in you.",
-          "stormTether": "Bound by the storm!",
-          "arcaneReflections": "Face the void within you.",
-          "bruteDuel": "You two! Fight for my amusement!",
-          "bruteChampion": "Ha! A worthy champion. Come, then!",
-          "frostHeart": "Carry my heart, if you can bear the cold.",
-          "venomAmbush": "Look up, little flies.",
-          "venomThreads": "Mind the silk.",
-          "necroSkeleton": "Shed that tiresome flesh.",
-          "necroDivide": "Half of you belong to me already.",
-          "emberEruption": "The forge floor breaks!",
-          "bruteCharge": "Nowhere to run!",
-          "bruteDazed": "Graah! My head!",
-          "bruteSolo": "Only one of you? No one to pit you against. Shame.",
-          "emberRain": "Into the shelter, or burn!",
-          "bruteScorn": "Cowards! You waste my time."
+          "tideUndertow": "¡Las profundidades os llevan a casa!",
+          "tideCorruption": "El abismo se pudre en vuestro interior.",
+          "stormTether": "¡Atados por la tormenta!",
+          "arcaneReflections": "Enfréntate al vacío que llevas dentro.",
+          "bruteDuel": "¡Vosotros dos! ¡Luchad para divertirme!",
+          "bruteChampion": "¡Ja! Un campeón digno. ¡Venga, pues!",
+          "frostHeart": "Llevad mi corazón, si podéis soportar el frío.",
+          "venomAmbush": "Mirad arriba, moscas.",
+          "venomThreads": "Cuidado con la seda.",
+          "necroSkeleton": "Despojaos de esa carne tan molesta.",
+          "necroDivide": "La mitad de vosotros ya me pertenece.",
+          "emberEruption": "¡El suelo de la forja se rompe!",
+          "bruteCharge": "¡No hay adónde huir!",
+          "bruteDazed": "¡Graah! ¡Mi cabeza!",
+          "bruteSolo": "¿Solo uno de vosotros? No hay nadie a quien enfrentarte. Qué lástima.",
+          "emberRain": "¡Al refugio, o arded!",
+          "bruteScorn": "¡Cobardes! Me hacéis perder el tiempo."
         },
         "log": {
-          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
-          "reflectionGroup": "Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!",
-          "reflectionSolo": "Your reflection steps out of the void beside you. Strike it down before it collapses into you!",
-          "duelDraw": "The challenge ends in a draw.",
-          "duelWon": "You win the challenge! Champion's Fury burns in you.",
-          "softEnrage": "The rift feeds its master. Rift Fury grows!",
-          "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
-          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
-          "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
-          "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
-          "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
-          "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
+          "corruptionMarked": "La Corrupción Abisal se filtra en tu interior. ¡Purifícala antes de que estalle!",
+          "reflectionGroup": "Tu reflejo sale del vacío a tu lado. Recibe la mitad del daño que le haces tú: ¡intercambia objetivos con tus aliados!",
+          "reflectionSolo": "Tu reflejo sale del vacío a tu lado. ¡Derríbalo antes de que se desplome sobre ti!",
+          "duelDraw": "El desafío termina en empate.",
+          "duelWon": "¡Ganas el desafío! La Furia del Campeón arde en ti.",
+          "softEnrage": "La brecha alimenta a su amo. ¡La Furia de la Brecha crece!",
+          "heartCarried": "Un Corazón Helado late en tu pecho. ¡Pásalo antes de que se haga añicos!",
+          "skeletonCursed": "Tu carne se desprende. Usa tu barra de hueso: Araña a los esbirros, levanta un muro sobre un aliado o lánzale un Estallido.",
+          "shadesMend": "Las Sombras Sepulcrales se hunden en Ossenth y le reparan los huesos.",
+          "corruptionRupture": "¡El abismo estalla en tu interior! Purifícate ya o seguirá desgarrándote.",
+          "duelSolo": "El Desafío de Desgarrabrechas necesita dos jugadores en la sala. Estando solo, te libras del duelo.",
+          "duelThrown": "¡Un duelo rehuido! Ambos quedáis Humillados, y Durgan se llena de desprecio."
         },
-        "reflectionOf": "Reflection of {name}"
+        "reflectionOf": "Reflejo de {name}"
       }
     },
     "delve": {
@@ -15581,7 +15581,7 @@ export const es_ES: EnTranslations = {
       "dungeons": "Consejo: prueba una mazmorra en dificultad heroica cuando tu equipo supere la dificultad normal para disfrutar de un combate más exigente y con mejores recompensas.",
       "market": "Consejo: el Mercado Mundial te permite comprar y vender con jugadores de cualquier parte del reino.",
       "guilds": "Consejo: unirte a una hermandad te da un canal de chat privado y una lista compartida de tus compañeros.",
-      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
+      "chat": "Consejo: empieza un mensaje de chat con /p para tu grupo, /general para General o /gu para tu hermandad. Escribe /channels para ver la lista completa.",
       "professions": "Consejo: puedes aprender profesiones de recolección y artesanía junto con tu clase de combate.",
       "loadouts": "Consejo: guarda más de una configuración de talentos para cambiar de estilo sin gastar los puntos dos veces.",
       "pvp": "Consejo: desafía a otro jugador a un duelo amistoso o entra en la cola de la arena del Coliseo Cinéreo para poner a prueba tu configuración.",
@@ -15719,7 +15719,7 @@ export const es_ES: EnTranslations = {
     "takeOver": "Tomar control",
     "inWorldHint": "Ya está en el mundo. Cierra la sesión en otro lugar, o toma el control.",
     "currentLocation": "Ubicación actual: {zone}",
-    "lockouts": "Bloqueos ({count})",
+    "lockouts": "Bloqueos de botín ({count})",
     "lockoutRaids": "Bandas",
     "lockoutDungeons": "Mazmorras",
     "lockoutWorldBosses": "Jefes del mundo",
@@ -17356,7 +17356,7 @@ export const es_ES: EnTranslations = {
       "treasureMapLost": "Todas las misiones de mundo del día están hechas, pero no tienes sitio en las bolsas para el mapa del tesoro.",
       "worldQuestRewardMailed": "Tus bolsas están llenas. Tu recompensa se envió al buzón: {items}.",
       "treasureMapRead": "Estudias el {map}. La X está en algún lugar de {zone}.",
-      "treasureMapSwitched": "You set your other map aside and follow the {map}. The X lies somewhere in {zone}. You can switch maps again in {time}.",
+      "treasureMapSwitched": "Apartas tu otro mapa y sigues el {map}. La X está en algún lugar de {zone}. Podrás volver a cambiar de mapa en {time}.",
       "treasureMapUpgraded": "El mapa se ha redibujado con tinta más fina: ahora es un {map}.",
       "treasureVaultOpened": "El suelo cede. Un tesoro enterrado se abre ante ti.",
       "treasureVaultLooted": "El tesoro contiene {money} y {items}.",
@@ -20830,13 +20830,13 @@ export const es_ES: EnTranslations = {
         "name": "Gema Verde de la Brecha"
       },
       "riftbound_band_of_might": {
-        "name": "Banda Ligada a la Brecha del Poder"
+        "name": "Anillo Ligado a la Brecha del Poder"
       },
       "riftbound_band_of_insight": {
-        "name": "Banda Ligada a la Brecha de la Perspicacia"
+        "name": "Anillo Ligado a la Brecha de la Perspicacia"
       },
       "riftbound_band_of_guile": {
-        "name": "Banda Ligada a la Brecha de la Astucia"
+        "name": "Anillo Ligado a la Brecha de la Astucia"
       },
       "hoarfrost_edge": {
         "name": "Filo de Escarcha"
@@ -24826,202 +24826,202 @@ export const es_ES: EnTranslations = {
         "name": "Pluma de cuervo de la Noche de las Calabazas"
       },
       "riftforged_band": {
-        "name": "Riftforged Band"
+        "name": "Anillo Forjado en la Brecha"
       },
       "rift_core": {
-        "name": "Rift Core"
+        "name": "Núcleo de la Brecha"
       },
       "condensed_rift_core": {
-        "name": "Condensed Rift Core"
+        "name": "Núcleo de la Brecha Condensado"
       },
       "resonating_rift_core": {
-        "name": "Resonating Rift Core"
+        "name": "Núcleo de la Brecha Resonante"
       },
       "prismatic_rift_core": {
-        "name": "Prismatic Rift Core"
+        "name": "Núcleo de la Brecha Prismático"
       },
       "riftforged_band_frame": {
-        "name": "Band Frame"
+        "name": "Armazón de Anillo"
       },
       "rift_setting_b": {
-        "name": "Rift Setting: Rank B"
+        "name": "Engaste de la Brecha: rango B"
       },
       "rift_setting_a": {
-        "name": "Rift Setting: Rank A"
+        "name": "Engaste de la Brecha: rango A"
       },
       "rift_setting_s": {
-        "name": "Rift Setting: Rank S"
+        "name": "Engaste de la Brecha: rango S"
       },
       "bezel_clasp": {
-        "name": "Bezel Clasp"
+        "name": "Cierre de Bisel"
       },
       "releasing_sigil": {
-        "name": "Releasing Sigil"
+        "name": "Sello Liberador"
       },
       "pattern_rift_transmute_amber": {
-        "name": "Pattern: Transmute to Amber"
+        "name": "Patrón: Transmutar a Ámbar"
       },
       "pattern_rift_transmute_ivory": {
-        "name": "Pattern: Transmute to Ivory"
+        "name": "Patrón: Transmutar a Marfil"
       },
       "pattern_rift_transmute_violet": {
-        "name": "Pattern: Transmute to Violet"
+        "name": "Patrón: Transmutar a Violeta"
       },
       "pattern_rift_transmute_golden": {
-        "name": "Pattern: Transmute to Golden"
+        "name": "Patrón: Transmutar a Dorado"
       },
       "pattern_rift_transmute_onyx": {
-        "name": "Pattern: Transmute to Onyx"
+        "name": "Patrón: Transmutar a Ónice"
       },
       "pattern_rift_transmute_crimson": {
-        "name": "Pattern: Transmute to Crimson"
+        "name": "Patrón: Transmutar a Carmesí"
       },
       "pattern_rift_transmute_azure": {
-        "name": "Pattern: Transmute to Azure"
+        "name": "Patrón: Transmutar a Azur"
       },
       "pattern_rift_transmute_verdant": {
-        "name": "Pattern: Transmute to Verdant"
+        "name": "Patrón: Transmutar a Verde"
       },
       "rift_gem_amber_d": {
-        "name": "Cracked Amber Rift Gem"
+        "name": "Gema Ámbar Agrietada de la Brecha"
       },
       "rift_gem_ivory_d": {
-        "name": "Cracked Ivory Rift Gem"
+        "name": "Gema Marfil Agrietada de la Brecha"
       },
       "rift_gem_violet_d": {
-        "name": "Cracked Violet Rift Gem"
+        "name": "Gema Violeta Agrietada de la Brecha"
       },
       "rift_gem_golden_d": {
-        "name": "Cracked Golden Rift Gem"
+        "name": "Gema Dorada Agrietada de la Brecha"
       },
       "rift_gem_onyx_d": {
-        "name": "Cracked Onyx Rift Gem"
+        "name": "Gema Ónice Agrietada de la Brecha"
       },
       "rift_gem_amber_c": {
-        "name": "Clouded Amber Rift Gem"
+        "name": "Gema Ámbar Turbia de la Brecha"
       },
       "rift_gem_ivory_c": {
-        "name": "Clouded Ivory Rift Gem"
+        "name": "Gema Marfil Turbia de la Brecha"
       },
       "rift_gem_violet_c": {
-        "name": "Clouded Violet Rift Gem"
+        "name": "Gema Violeta Turbia de la Brecha"
       },
       "rift_gem_golden_c": {
-        "name": "Clouded Golden Rift Gem"
+        "name": "Gema Dorada Turbia de la Brecha"
       },
       "rift_gem_onyx_c": {
-        "name": "Clouded Onyx Rift Gem"
+        "name": "Gema Ónice Turbia de la Brecha"
       },
       "rift_gem_amber_b": {
-        "name": "Uncut Amber Rift Gem"
+        "name": "Gema Ámbar en Bruto de la Brecha"
       },
       "rift_gem_ivory_b": {
-        "name": "Uncut Ivory Rift Gem"
+        "name": "Gema Marfil en Bruto de la Brecha"
       },
       "rift_gem_violet_b": {
-        "name": "Uncut Violet Rift Gem"
+        "name": "Gema Violeta en Bruto de la Brecha"
       },
       "rift_gem_golden_b": {
-        "name": "Uncut Golden Rift Gem"
+        "name": "Gema Dorada en Bruto de la Brecha"
       },
       "rift_gem_onyx_b": {
-        "name": "Uncut Onyx Rift Gem"
+        "name": "Gema Ónice en Bruto de la Brecha"
       },
       "rift_gem_crimson_b": {
-        "name": "Uncut Crimson Rift Gem"
+        "name": "Gema Carmesí en Bruto de la Brecha"
       },
       "rift_gem_azure_b": {
-        "name": "Uncut Azure Rift Gem"
+        "name": "Gema Azur en Bruto de la Brecha"
       },
       "rift_gem_verdant_b": {
-        "name": "Uncut Verdant Rift Gem"
+        "name": "Gema Verde en Bruto de la Brecha"
       },
       "rift_gem_amber": {
-        "name": "Amber Rift Gem"
+        "name": "Gema Ámbar de la Brecha"
       },
       "rift_gem_ivory": {
-        "name": "Ivory Rift Gem"
+        "name": "Gema Marfil de la Brecha"
       },
       "rift_gem_violet": {
-        "name": "Violet Rift Gem"
+        "name": "Gema Violeta de la Brecha"
       },
       "rift_gem_golden": {
-        "name": "Golden Rift Gem"
+        "name": "Gema Dorada de la Brecha"
       },
       "rift_gem_onyx": {
-        "name": "Onyx Rift Gem"
+        "name": "Gema Ónice de la Brecha"
       },
       "rift_gem_amber_s": {
-        "name": "Exceptional Amber Rift Gem"
+        "name": "Gema Ámbar Excepcional de la Brecha"
       },
       "rift_gem_ivory_s": {
-        "name": "Exceptional Ivory Rift Gem"
+        "name": "Gema Marfil Excepcional de la Brecha"
       },
       "rift_gem_violet_s": {
-        "name": "Exceptional Violet Rift Gem"
+        "name": "Gema Violeta Excepcional de la Brecha"
       },
       "rift_gem_golden_s": {
-        "name": "Exceptional Golden Rift Gem"
+        "name": "Gema Dorada Excepcional de la Brecha"
       },
       "rift_gem_onyx_s": {
-        "name": "Exceptional Onyx Rift Gem"
+        "name": "Gema Ónice Excepcional de la Brecha"
       },
       "rift_gem_crimson_s": {
-        "name": "Exceptional Crimson Rift Gem"
+        "name": "Gema Carmesí Excepcional de la Brecha"
       },
       "rift_gem_azure_s": {
-        "name": "Exceptional Azure Rift Gem"
+        "name": "Gema Azur Excepcional de la Brecha"
       },
       "rift_gem_verdant_s": {
-        "name": "Exceptional Verdant Rift Gem"
+        "name": "Gema Verde Excepcional de la Brecha"
       },
       "rift_gem_amber_ss": {
-        "name": "Magnificent Amber Rift Gem"
+        "name": "Gema Ámbar Magnífica de la Brecha"
       },
       "rift_gem_ivory_ss": {
-        "name": "Magnificent Ivory Rift Gem"
+        "name": "Gema Marfil Magnífica de la Brecha"
       },
       "rift_gem_violet_ss": {
-        "name": "Magnificent Violet Rift Gem"
+        "name": "Gema Violeta Magnífica de la Brecha"
       },
       "rift_gem_golden_ss": {
-        "name": "Magnificent Golden Rift Gem"
+        "name": "Gema Dorada Magnífica de la Brecha"
       },
       "rift_gem_onyx_ss": {
-        "name": "Magnificent Onyx Rift Gem"
+        "name": "Gema Ónice Magnífica de la Brecha"
       },
       "rift_gem_crimson_ss": {
-        "name": "Magnificent Crimson Rift Gem"
+        "name": "Gema Carmesí Magnífica de la Brecha"
       },
       "rift_gem_azure_ss": {
-        "name": "Magnificent Azure Rift Gem"
+        "name": "Gema Azur Magnífica de la Brecha"
       },
       "rift_gem_verdant_ss": {
-        "name": "Magnificent Verdant Rift Gem"
+        "name": "Gema Verde Magnífica de la Brecha"
       },
       "rift_gem_amber_sss": {
-        "name": "Transcendent Amber Rift Gem"
+        "name": "Gema Ámbar Trascendente de la Brecha"
       },
       "rift_gem_ivory_sss": {
-        "name": "Transcendent Ivory Rift Gem"
+        "name": "Gema Marfil Trascendente de la Brecha"
       },
       "rift_gem_violet_sss": {
-        "name": "Transcendent Violet Rift Gem"
+        "name": "Gema Violeta Trascendente de la Brecha"
       },
       "rift_gem_golden_sss": {
-        "name": "Transcendent Golden Rift Gem"
+        "name": "Gema Dorada Trascendente de la Brecha"
       },
       "rift_gem_onyx_sss": {
-        "name": "Transcendent Onyx Rift Gem"
+        "name": "Gema Ónice Trascendente de la Brecha"
       },
       "rift_gem_crimson_sss": {
-        "name": "Transcendent Crimson Rift Gem"
+        "name": "Gema Carmesí Trascendente de la Brecha"
       },
       "rift_gem_azure_sss": {
-        "name": "Transcendent Azure Rift Gem"
+        "name": "Gema Azur Trascendente de la Brecha"
       },
       "rift_gem_verdant_sss": {
-        "name": "Transcendent Verdant Rift Gem"
+        "name": "Gema Verde Trascendente de la Brecha"
       },
       "membership_staff": {
         "name": "Bastón del cambio"
@@ -26646,7 +26646,7 @@ export const es_ES: EnTranslations = {
         "name": "Caminante Óseo Resucitado"
       },
       "rift_grave_shade": {
-        "name": "Grave Shade"
+        "name": "Sombra Sepulcral"
       },
       "rift_frost_revenant": {
         "name": "Aparecido Escarchado"
@@ -26721,58 +26721,58 @@ export const es_ES: EnTranslations = {
         "name": "Fauces Abisales"
       },
       "rift_void_reflection_warrior": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_warrior_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_paladin": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_paladin_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_hunter": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_hunter_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_rogue": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_rogue_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_priest": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_priest_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_shaman": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_shaman_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_mage": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_mage_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_warlock": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_warlock_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_druid": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "rift_void_reflection_druid_female": {
-        "name": "Void Reflection"
+        "name": "Reflejo del Vacío"
       },
       "glimmerwisp": {
         "name": "Fuego Fatuo Centelleante"
@@ -27903,7 +27903,7 @@ export const es_ES: EnTranslations = {
       "riftwright_maelis": {
         "name": "Constructor de grietas Maelis",
         "title": "Maestro de falsificación de la grieta",
-        "greeting": "Una banda de Riftbound recuerda la ruptura que lo logró, {className}. Tráeme la banda, y la esencia que arrojan las rupturas, y le enseñaré a recordar más."
+        "greeting": "Las rupturas dejan algo más que ruina tras de sí, {className}. A partir del nivel 20 puedes afrontar mis pruebas. Gana la carrera en cada rango y vuelve a por su Núcleo. Empieza con un Armazón de Anillo de un joyero. Cada mejora requiere un Núcleo y un Engaste de la Brecha de un escriba. Abre la Forja para recuperar un Núcleo que te falte. Guarda el anillo en tus bolsas mientras trabajo."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Intendente Vaelen",
@@ -30149,82 +30149,82 @@ export const es_ES: EnTranslations = {
         }
       },
       "q_band_fracture": {
-        "title": "A Fracture in Reality",
-        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
-        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "title": "Una fractura en la realidad",
+        "text": "Pon la mano sobre el yunque, {playerName}. ¿Notas el tirón? Una brecha deja atrás un poco de sí misma cuando se sella. Gana la carrera para cerrar una brecha de rango C y atraparé esa última chispa para ti aquí, en el Prado de Vigilancia.",
+        "completion": "Ahí está, aún caliente. Un joyero puede fabricarte un Armazón de Anillo. Tráelo a mi Forja junto con este Núcleo de la Brecha y le daremos un hogar a esa chispa.",
         "objectives": {
           "0": {
-            "label": "Win a C-rank Rift race"
+            "label": "Gana una carrera de brecha de rango C"
           }
         }
       },
       "q_band_tempered": {
-        "title": "Tempered by the Rift",
-        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
-        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "title": "Templado por la Brecha",
+        "text": "¿Ves esa fisura finísima en el metal? Un núcleo más fuerte puede unir esos bordes. Gana una carrera de brecha de rango B y vuelve mientras el yunque aún vibra.",
+        "completion": "Un sellado limpio, {playerName}. Engasta este Núcleo de la Brecha Condensado en tu anillo con un Engaste de la Brecha de rango B de un escriba. Tus gemas pueden quedarse donde están.",
         "objectives": {
           "0": {
-            "label": "Win a B-rank Rift race"
+            "label": "Gana una carrera de brecha de rango B"
           }
         }
       },
       "q_band_beyond": {
-        "title": "Beyond the Veil",
-        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
-        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "title": "Más allá del velo",
+        "text": "Antes oía las campanas de Gullhaven en cada brecha. Ahora oigo campanas de lugares que nunca he visto. Sé el primero en sellar una brecha de rango A. Trae ese sonido de vuelta al Prado de Vigilancia.",
+        "completion": "¿Tú también las oíste? Este Núcleo de la Brecha Resonante lleva su eco. Trae a la Forja un Engaste de la Brecha de rango A de un escriba y tu anillo.",
         "objectives": {
           "0": {
-            "label": "Win an A-rank Rift race"
+            "label": "Gana una carrera de brecha de rango A"
           }
         }
       },
       "q_band_heart": {
-        "title": "The Heart of the Rift",
-        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
-        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "title": "El corazón de la Brecha",
+        "text": "Me queda un último truco que enseñarte. Cada brecha que has sellado recuerda el camino a casa. Gana una carrera de brecha de rango S y te enseñaré a seguirlo.",
+        "completion": "Mira dentro de este Núcleo de la Brecha Prismático. Ahí dentro está nuestro prado. Fórjalo en tu anillo con un Engaste de la Brecha de rango S de un escriba. Vayas donde vayas, el Paso de la Brecha te traerá de vuelta con nosotros.",
         "objectives": {
           "0": {
-            "label": "Win an S-rank Rift race"
+            "label": "Gana una carrera de brecha de rango S"
           }
         }
       },
       "q_band_recover_c": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "title": "Lo que se perdió",
+        "text": "El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango C para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 5 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango C, con las ranuras vacías y sin encantamiento.",
+        "completion": "Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 5 de Esencia de la Brecha.",
         "objectives": {
           "0": {
-            "label": "Win a C-rank Rift race"
+            "label": "Gana una carrera de brecha de rango C"
           }
         }
       },
       "q_band_recover_b": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "title": "Lo que se perdió",
+        "text": "El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango B para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 10 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango B, con las ranuras vacías y sin encantamiento.",
+        "completion": "Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 10 de Esencia de la Brecha.",
         "objectives": {
           "0": {
-            "label": "Win a B-rank Rift race"
+            "label": "Gana una carrera de brecha de rango B"
           }
         }
       },
       "q_band_recover_a": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "title": "Lo que se perdió",
+        "text": "El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango A para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 15 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango A, con las ranuras vacías y sin encantamiento.",
+        "completion": "Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 15 de Esencia de la Brecha.",
         "objectives": {
           "0": {
-            "label": "Win an A-rank Rift race"
+            "label": "Gana una carrera de brecha de rango A"
           }
         }
       },
       "q_band_recover_s": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "title": "Lo que se perdió",
+        "text": "El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango S para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 20 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango S, con las ranuras vacías y sin encantamiento.",
+        "completion": "Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 20 de Esencia de la Brecha.",
         "objectives": {
           "0": {
-            "label": "Win an S-rank Rift race"
+            "label": "Gana una carrera de brecha de rango S"
           }
         }
       },
@@ -31369,14 +31369,14 @@ export const es_ES: EnTranslations = {
         "body": "Tus bolsas estaban llenas cuando ganaste esta recompensa de misión del mundo, así que los cuervos te la han traído aquí. Haz espacio y recógela en cualquier pilar de cuervos.\n\n- El Correo del Cuervo"
       },
       "rift_spoils": {
-        "sender": "The Ravenpost",
-        "subject": "Spoils of the Rift",
-        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+        "sender": "El Correo del Cuervo",
+        "subject": "Botín de la Brecha",
+        "body": "Tus bolsas estaban llenas cuando tu grupo se hizo con la brecha, así que los cuervos te han traído aquí tu botín. Haz algo de sitio y recógelo en cualquier pilar de cuervos.\n\n- El Correo del Cuervo"
       },
       "rift_gems_returned": {
-        "sender": "The Ravenpost",
-        "subject": "Your Rift Gems",
-        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+        "sender": "El Correo del Cuervo",
+        "subject": "Tus gemas de la Brecha",
+        "body": "Tus bolsas estaban llenas cuando te desprendiste de tu Anillo Forjado en la Brecha, así que los cuervos te han traído aquí sus gemas. Haz algo de sitio y recógelas en cualquier pilar de cuervos.\n\n- El Correo del Cuervo"
       }
     },
     "itemSets": {
@@ -31815,15 +31815,15 @@ export const es_ES: EnTranslations = {
     "realmBuilderMonumentName": "Monumento al constructor de reinos",
     "musterRackName": "Armero de la leva",
     "riftBossAliases": {
-      "rift_boss_frost": "Kaelvyr, the Rimebound",
-      "rift_boss_ember": "Mavrok, Cinder Overseer",
-      "rift_boss_venom": "Zhyra, the Silkmother",
-      "rift_boss_necro": "Ossenth, the Gravecaller",
-      "rift_boss_brute": "Durgan Riftsunder",
-      "rift_boss_arcane": "Tholaris, the Voidseer",
-      "rift_boss_storm": "Ixavor, Stormcaller",
-      "rift_boss_tide": "Krellun, the Depthmaw",
-      "hoard_abyssal_tentacle": "Depthmaw Tentacle"
+      "rift_boss_frost": "Kaelvyr, el Atado a la Escarcha",
+      "rift_boss_ember": "Mavrok, Capataz de Ceniza",
+      "rift_boss_venom": "Zhyra, la Madre de la Seda",
+      "rift_boss_necro": "Ossenth, el Invocador de Tumbas",
+      "rift_boss_brute": "Durgan Desgarrabrechas",
+      "rift_boss_arcane": "Tholaris, el Vidente del Vacío",
+      "rift_boss_storm": "Ixavor, Clamatormentas",
+      "rift_boss_tide": "Krellun, las Fauces Abisales",
+      "hoard_abyssal_tentacle": "Tentáculo de las Fauces"
     }
   }
 };

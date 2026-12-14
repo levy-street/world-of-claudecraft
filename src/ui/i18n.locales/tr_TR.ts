@@ -419,7 +419,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dungeonlar',
   'character.lockoutRaids': 'Raidler',
   'character.lockoutWorldBosses': 'Dünya patronları',
-  'character.lockouts': 'Kilitler ({count})',
+  'character.lockouts': 'Ganimet kilitleri ({count})',
   'hud.core.deathRecap': 'Özet',
   'hud.core.deathRecapClose': 'Kapat',
   'hud.core.deathRecapCrit': 'Kritik',
@@ -2106,7 +2106,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Kale İşareti',
   'entities.items.champion_dawn_medallion.name': 'Şampiyonun Şafak Madalyası',
   'entities.items.champion_forged_loop.name': 'Şampiyonun Dövülen Halka',
-  'entities.items.champion_rift_band.name': 'Şampiyonun Yarık Bandı',
+  'entities.items.champion_rift_band.name': 'Şampiyonun Yarık Halkası',
   'entities.items.champions_dawn_loop.name': 'Şampiyonun Şafak Halkası',
   'entities.items.clockwork_tinkers_pack.name': 'Saat Ustalığı Tamircinin Paketi',
   'entities.items.clue_scroll.name': 'İpucu Tomarı',
@@ -3871,7 +3871,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     "Onur, diğer oyuncularla dövüşmenin karşılığıdır ve onur levazımcıları, Doğudere'deki ÖFKE ile Highwatch'taki Savaş Mareşali Draven Kole, yalnızca Onur'un satın alabildiği Harp mağazalarını tutar: hiçbir para tüccarının taşımadığı bütün zırh aileleri, takılar ve silahlar. Onurun kendisinin nasıl kazanıldığını Arena sayfası anlatır.",
   'guide.gear.sourcesRifts':
-    'Seviye sınırına ulaştığınızda yarıklar bir kaynak daha ekler ve bir yarık bir yarıştır: onu ilk temizleyen grup ödüllerini kazanır. O ilk temizlik, koşunun geride bıraktığı her şeyin üzerine, sınıf rolünüze göre kesilmiş bir Yarık Bağlı halka, dünyada başka hiçbir yerde bulamayacağınız bir yüzük dahil, teçhizat da öder. İkinci biten bir grup yine de kendi koşusunu bitirir ve temizliğin hakkını korur; kaybettiği yalnızca ilk temizlik ödülleridir. Yarışın kendisini Yarıklar sayfası anlatır.',
+    "Seviye sınırına ulaştığınızda yarıklar bir kaynak daha ekler ve bir yarık bir yarıştır: onu ilk temizleyen grup ödüllerini kazanır. Yarıştan önce Yarık yazarı Maelis'ten bir sınav kabul edin. Gereken derecede kazanın ve Yarıkta Dövülmüş Halkanızı dövmek ya da yükseltmek için bir Çekirdek almak üzere ona dönün. İkinci biten bir grup yine de kendi koşusunu bitirir ve temizliğin hakkını korur; kaybettiği yalnızca ilk temizlik ödülleridir. Yarışın kendisini Yarıklar sayfası anlatır.",
   'guide.glossary.chronicleDef':
     'Bir bölgenin kendi yiğitlik koleksiyonu, yerel bir Vakanüvis tarafından bölümlere ayrılmış. Bölümleri sana uyan sırayla çalışabilirsin.',
   'guide.glossary.chronicleTerm': 'Vakayiname',
@@ -4175,7 +4175,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'Her Yarık C, B, A ya da S derecesine sahiptir ve derece duyuruda yer alır, böylece kasabadan çıkmadan önce neye doğru yürüdüğünü bilirsin. C en yumuşağıdır, B ve A oradan yükselir, S ise bir Yarığın olabileceği en zorlu haldir. Derece, katların ne kadar acımasız olacağına karar veren kadrandır ve daha zor dereceler buna göre öder, bu yüzden grubunun gerçekten kaldırabileceği olanı seç.',
   'guide.riftsPage.ranksHeading': 'Dört derece',
   'guide.riftsPage.rewardsBody':
-    'Ödeyen şey bir Yarığı yalnızca atlatmak değil, onu mühürlemektir. Yarığı ilk sen devirirsen, derecesinin yanında durduğu kopya alanlı içerik gibi öder, bu yüzden daha zor dereceler daha zor koşuya değer. Mühürlemek ayrıca orada bulunan herkesin eline, sınıfının rolüne göre kesilmiş ve sana özel bir Yarık Bağlı halka koyar, çantalarına da üstüne Yarık Özü bırakır, daha zor derecelerde bunun üstüne Yarık Mücevherleri de eklenir. Eve giden yolun yanı sıra, diptekinin bıraktığı mühürlü bir zulayı grubun, mağara sandıklarından bildiğin aynı Maşa Yolu kilit açma yöntemiyle ekstra ganimet için açabilir, bu yüzden temiz ve sabırlı bir iş, acele edilmiş birinden daha iyi öder. Bunların hiçbiri ikinci gelen bir gruba ulaşmaz: kaybedilen bir yarış sana yalnızca inişte canavarlardan düşenleri bırakır. Yiğitlikler Kitabı bir istisnadır ve temizliğini her hâlükârda sayar; ilk Yarığını kapatman için bir yiğitlik, bir S dereceli olanı devirmen için bir başkası vardır.',
+    'Ödeyen şey bir Yarığı yalnızca atlatmak değil, onu mühürlemektir. Yarığı ilk sen devirirsen, derecesinin yanında durduğu kopya alanlı içerik gibi öder, bu yüzden daha zor dereceler daha zor koşuya değer. Her kazanan Yarık Özü ve yarık mücevherleri için bir şans elde eder. Patron bazen cesedinde bir dönüşüm deseni ya da hazinesinden bir parça bırakır. Eve giden yolun yanı sıra, diptekinin bıraktığı mühürlü bir zulayı grubun, mağara sandıklarından bildiğin aynı Maşa Yolu kilit açma yöntemiyle ekstra ganimet için açabilir, bu yüzden temiz ve sabırlı bir iş, acele edilmiş birinden daha iyi öder. Bunların hiçbiri ikinci gelen bir gruba ulaşmaz: kaybedilen bir yarış sana yalnızca inişte canavarlardan düşenleri bırakır. Yiğitlikler Kitabı bir istisnadır ve temizliğini her hâlükârda sayar; ilk Yarığını kapatman için bir yiğitlik, bir S dereceli olanı devirmen için bir başkası vardır.',
   'guide.riftsPage.rewardsHeading': 'Dışarı ne çıkarırsın',
   'guide.riftsPage.trackerBody':
     'İçerideyken, ekranındaki küçük bir şerit seni yönlendirir: kaç kattan hangisinde olduğunu ve canlı bir geri sayımı gösterir. O geri sayımı dikkatle oku, çünkü tükenen şey koşun değildir. Tükenen, dünyadaki dönüş girişidir. Bir kez içeri girdikten sonra, grubun Yarığı ne kadar sürerse sürsün kendi hızında oynar, ama o saat sıfıra ulaştığında giriş yolu herkes için kaybolur, bu yüzden süre bitimine yakın dışarı adım atmayı iki kez düşün.',
@@ -6072,9 +6072,9 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Sv. {level} {className}',
   'hudChrome.finder.levelOne': 'Seviye {level}',
   'hudChrome.finder.levels': '{min} ile {max} arasındaki seviyeler',
-  'hudChrome.finder.lockedFor': 'Yaklaşık {minutes} dakika kilitli',
-  'hudChrome.finder.lockoutDaily': 'Son canavarla günlük kilitlenme',
-  'hudChrome.finder.lockoutNone': 'Kilitlenme yok',
+  'hudChrome.finder.lockedFor': 'Yaklaşık {minutes} dakika ganimet kilitli',
+  'hudChrome.finder.lockoutDaily': 'Son patronda günlük ganimet kilidi',
+  'hudChrome.finder.lockoutNone': 'Ganimet kilidi yok',
   'hudChrome.finder.lootChance': 'Ek düşme şansı:',
   'hudChrome.finder.lootGuaranteed': 'Bunlardan biri her zaman düşer:',
   'hudChrome.finder.lootHeroic': 'Heroik bonusu, bunlardan biri her zaman düşer:',
@@ -6611,7 +6611,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'İçeride ganimet kaldığı sürece örnekleri sıfırlayamazsın.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Tüm Örnekler Sıfırlansın mı?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Bu işlem boş örneklerinden vazgeçerek sonraki seferi seçtiğin zorlukta baştan başlatır. Kilitler değişmez. İçeride kalan biri veya alınmamış ganimet sıfırlamayı engeller.',
+    'Bu işlem boş örneklerinden vazgeçerek sonraki seferi seçtiğin zorlukta baştan başlatır. Ganimet kilitleri değişmez. İçeride kalan biri veya alınmamış ganimet sıfırlamayı engeller.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Örnekleri Sıfırla',
   'hudChrome.dungeonDifficulty.resetCooldown': 'Örnekler yalnızca 5 dakikada bir sıfırlanabilir.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -12414,7 +12414,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1d',
   'hudChrome.raidLockout.lockedToast': '{raid} akınına kilitlisin. {time} içinde açılır.',
   'hudChrome.raidLockout.minutes': '{m}d',
-  'hudChrome.raidLockout.title': 'Akın Kilitleri',
+  'hudChrome.raidLockout.title': 'Akın Ganimet Kilitleri',
   'hudChrome.rest.resting': 'Dinleniyor',
   'hudChrome.skipLinks.chat': 'Sohbete Atla',
   'hudChrome.skipLinks.mainHud': 'Ana Arayüze Atla',
@@ -14154,7 +14154,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     "Grubun instance'ı üstlenmeden önce zorluğu seç: /dungeon heroic yaz ya da kendi portre menünden Zindan Zorluğunu Ayarla'yı seç. Tek başınayken onu sen ayarlarsın; grupta bunu yalnızca lider yapabilir ve seçim herkesi kapsar ve kapıda kilitlenir, böylece bir sefer neyle üstlenildiyse o olarak kalır.",
   'guide.dungeonsPage.heroicLockoutBody':
-    'Normal zindanlar gün boyu gezilebilir. Kahramanca sabır ister: son patronun ölümü seferdeki herkesi o zindanın günde tek bir kahramanca temizliğiyle sınırlar ve akın her zorluk için ayrı bir günlük kilit tutar. Canlı bir diyarda tüm günlük kilitler diyarın kendi gecelik sıfırlama saatinde birlikte düşer, dolayısıyla o saatten hemen önce alınan bir temizlik ile hemen sonra alınan biri iki ayrı güne düşer; bunun yerine tarayıcında çevrimdışı oyna, kilit basitçe kendi öldürüşünden bir gün sonra sona erer. Halihazırda temizlenmiş beş kişilik bir sefer, kendi grubuna ceset koşuları ve ganimet için açık kalır, böylece kimse orada kazandığından mahrum kalmaz. Akın daha katıdır: öldürüşü seni bir kez kilitledi mi kapı sıfırlamaya dek kapalı kalır ve içeri dönmenin tek yolu, tam da kendisini kilitleyen o seferde düşmüş birinin ceset koşusudur, dolayısıyla dışarı çıkan canlı bir akıncı o gün için dışarı çıkmıştır. Arenayı terk etmeden önce ganimetini topla. Bu kilitlerin her biri onu kazanan karaktere aittir, dolayısıyla ana karakterindeki bir temizlik diğer karakterlerini serbest bırakır.',
+    'Normal zindanlar gün boyu gezilebilir. Kahramanca sabır ister: son patronun ölümü seferdeki herkese o kahramanca zindan için o güne ait bir ganimet kilidi verir ve her akın, akına göre günlük ya da haftalık olmak üzere, her zorluk için ayrı bir ganimet kilidi tutar. Canlı bir diyarda tüm günlük ganimet kilitleri diyarın kendi gecelik sıfırlama saatinde birlikte düşer, dolayısıyla o saatten hemen önce alınan bir temizlik ile hemen sonra alınan biri iki ayrı güne düşer; bunun yerine tarayıcında çevrimdışı oyna, ganimet kilidi basitçe kendi öldürüşünden bir gün sonra sona erer. Ganimet kilidi kapıyı asla kapatmaz. Herhangi bir grupla yardımcı olarak yeniden içeri gir; onların yanında savaşır ve öldürme hakkı kazanırsın, ancak kilidin kalkana dek hiçbir eşya için zar atamazsın. Hâlâ ganimet alabilen bir oyuncunun seferi son patrona kadar tamamlamasına yardım edersen o öldürüşün altınını da paylaşırsın; yalnızca yardımcılardan oluşan bir grup öldürüşten hiçbir şey kazanmaz ve düşen eşyalar, onlar için hâlâ zar atabilen oyunculara göre ayarlanır. Bu ganimet kilitlerinin her biri onu kazanan karaktere aittir, dolayısıyla ana karakterindeki bir temizlik diğer karakterlerini serbest bırakır.',
   'guide.dungeonsPage.heroicRewardsBody':
     "Kahramanca patronlar bildiğin ganimeti düşürür, yükseltilmiş ve ipucunda Kahramanca olarak işaretli, ve her seferin son patronu başka hiçbir yerde bulunmayan epikler ekler. O son öldürüş ayrıca her katılımcıya Kahramanca Nişan bırakır: Highwatch'ta levazımcı Vex'te harcanan bir para birimi; onun tezgâhı, kahramanca derinliklerin kanıtından başka hiçbir şeyin satın alamayacağı yüzükler ve kolye uçlarıyla dolu bir raftır.",
   'guide.dungeonsPage.heroicRewardsTitle': 'Kahramanca Nişanları ve yükseltilmiş ganimetler',
@@ -14186,8 +14186,8 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'Kaydedilmiş bir yetenek düzeni, en fazla on tane. Her biri sıra tercihlerini ve eylem çubuğunu hatırlar, ayrıca üzerindeki ekipmanı da hatırlayabilir, böylece yapı değiştirmek her sırayı yeniden kurmak yerine tek bir tıktır.',
   'guide.glossary.loadoutTerm': 'Düzen',
   'guide.glossary.lockoutDef':
-    'En büyük tekrarlanabilir ödüllere konan günlük bir sınır. Her kahramanca zindan günde bir temizleme öder, akın normali ve kahramancayı ayrı ayrı izler ve bir dünya şefini yağmalamak seninkini başlatır. Temizlenmiş beş oyunculu bir sefer kendi grubuna açık kalır; kilitli akın kapısı sıfırlanmaya dek yeniden açılmaz.',
-  'guide.glossary.lockoutTerm': 'Kilitlenme',
+    'En büyük tekrarlanabilir ödüllerin sana ne sıklıkla düştüğüne konan bir sınır. Her kahramanca zindan sana günde bir ganimetli temizlik verir, her akın normali ve kahramancayı ayrı ayrı izler ve bir dünya şefini yağmalamak seninkini başlatır. Ganimet kilidi kapıyı asla kapatmaz: bir sefere yine de yardımcı olarak katılıp hiçbir eşya için zar atmadan öldürme hakkı kazanabilirsin ve o öldürüşte hâlâ ganimet alabilen biri olduğunda son patronun altınını da paylaşırsın.',
+  'guide.glossary.lockoutTerm': 'Ganimet kilidi',
   'guide.glossary.metersDef':
     'Mevcut dövüş için grup skor tablosu penceresi: verilen hasar, yapılan iyileştirme ve en çok tehdidi kimin tuttuğu, karşılaşma başına tutulur. Tuş atamasıyla aç (varsayılan olarak Shift+H).',
   'guide.glossary.metersTerm': 'Hasar sayaçları',
@@ -14938,8 +14938,8 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Etkin görevleri tamamla',
   'devCommand.actions.raid.description': 'Doğrudan Nythraxis arenasına gir.',
   'devCommand.actions.raid.label': 'Akına gir',
-  'devCommand.actions.raidreset.description': 'Mevcut akın kilitlerini temizle.',
-  'devCommand.actions.raidreset.label': 'Akın kilidini sıfırla',
+  'devCommand.actions.raidreset.description': 'Mevcut akın ganimet kilitlerini temizle.',
+  'devCommand.actions.raidreset.label': 'Akın ganimet kilitlerini sıfırla',
   'devCommand.actions.resource.description': 'Mana, öfke veya enerjiyi doldur.',
   'devCommand.actions.resource.label': 'Kaynağı yenile',
   'devCommand.actions.revive.description': 'Normal dirilme sürecini kullanarak diril.',
@@ -18042,11 +18042,11 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Kontak Anahtarı: Cluckwork Makine Kuşu',
   'entities.items.reins_rallycart_rxt.name': 'Kontak anahtarı: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Bir Riftbound grubu, onu yaratan kırılma noktasını hatırlıyor: {className}. Bana grubu ve molaların döktüğü özü getirin, ben de ona daha fazlasını hatırlamayı öğreteyim.',
+    'Gedikler ardında yıkımdan fazlasını bırakır, {className}. 20. seviyede sınavlarıma girebilirsin. Her derecede yarışı kazan ve o derecenin Çekirdeği için geri dön. İşe bir kuyumcudan alacağın bir Halka Çerçevesi ile başla. Her yükseltme bir Çekirdek ve bir hattattan alınacak bir Yarık Montürü gerektirir. Kayıp bir Çekirdeği geri almak için Demirhaneyi aç. Ben çalışırken halkayı çantanda tut.',
   'entities.npcs.riftwright_maelis.name': 'Yarık yazarı Maelis',
   'entities.npcs.riftwright_maelis.title': 'Yarık Demirci Ustası',
   'guide.riftsPage.forgeBody':
-    "İlk sırada yer alan açık naneli grup, onu aldığınızda bitmemiş demektir. Gullhaven kıyısında, Breach Scholar'ın yanında, Farshore'deki Watch Meadow'da bir demir ocağı tutan Riftwright Maelis, eşya seviyesini her seferinde bir adım yükseltecek ve yarıkların bıraktığı renkli mücevherleri, her biri bir savaş puanı olan yuvalarına yerleştirecek. Tam bir grup, en eskisinin yerine yeni bir mücevher alır, böylece onu daha sonra yeniden ayarlayabilirsiniz. Bunların tümü, Rift Essence ve Rift gemleri ile ödenir; bu, Rift boss'larından düşen ve serbestçe ticareti yapılan dövme para birimidir, böylece bir arkadaşınız size eksik olduğunuz özü verebilir. Ona götürmeden önce bandı çıkarın: Çantanızda ne varsa çalışıyor ve siz onun demirhanesinin önünde durmadığınız sürece hiçbir şey yapmıyor.",
+    "20. seviyede, Uzak Kıyı'da, Gullhaven'dan kıyı boyunca yukarıdaki Nöbet Çayırı'nda Yarık yazarı Maelis ile konuş. Görevini al, C dereceli bir yarık yarışını kazan ve bir Yarık Çekirdeği için geri dön. Yarıkta Dövülmüş Halkanı dövmek için bir kuyumcudan Halka Çerçevesi getir. Her yükseltme, bir sonraki yarış görevinden bir Çekirdek ve bir hattattan uygun bir Yarık Montürü gerektirir. Efsanevi Aşkınlık Yüzüğü, seni Demirhaneye geri götüren Yarık Yürüyüşü'nü verir. Maelis Çerçeveni değiştirebilir ya da kaybettiğin bir halkayı eski derecesinde geri kazanmana yardım edebilir. Her halkanın dört yuvası vardır: ikisi ana nitelik mücevherleri, ikisi savaş puanı mücevherleri için. Yarık mücevherleri yarık yarışlarını kazanarak elde edilir, dereceleri Çatlak'tan Aşkın'a kadar uzanır ve serbestçe takas edilir. Bir mücevher yerleştirmek bir Kaş Tokası, geri çıkarmak bir Çözülme Mührü harcar; buna mücevherin derecesine bağlı bir Yarık Özü ücreti eklenir. Bir dönüşüm desenini öğrendiğinde bir mücevheri o desenin rengine dönüştürebilir. Halka yalnızca senindir, karakter başına bir tane. Eski Yarık Bağlı halkalar hâlâ çalışır ve hâlâ üç özgün mücevheri alır. Halkayı ona götürmeden önce çıkar: o çantanda olanla çalışır ve sen onun demirhanesinin önünde durmadıkça hiçbir şey yapmaz.",
   'guide.riftsPage.forgeHeading': 'Rift Demirhanesi',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Güçlendirme satırını birim çerçevenin üstü yerine altına taşır. Yalnızca güçlendirmeler oyuncu çerçevesindeyken önemlidir.',
@@ -18071,9 +18071,9 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Örnek haritası',
   'hudChrome.discord.queuePingsLabel':
     'Savaş alanım veya arena kuyruğum belirdiğinde bana bir Discord doğrudan mesajı gönder (bağlı bir Discord hesabına ihtiyaç duyar)',
-  'hudChrome.enchanting.riftGear': 'Riftbound grupları efsunları değil, Rift mücevherlerini alır.',
+  'hudChrome.enchanting.riftGear': 'Yarık Bağlı halkalar efsun değil, Yarık mücevheri alır.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Hedef Noktalar',
-  'hudChrome.itemTooltip.riftGemSocket': 'Riftbound grubu için soket bonusu',
+  'hudChrome.itemTooltip.riftGemSocket': 'Yarık Bağlı halka için yuva bonusu',
   'hudChrome.lootExplorer.category.delve': 'Derinlik',
   'hudChrome.lootExplorer.category.dungeon': 'Zindan',
   'hudChrome.lootExplorer.category.ground_object': 'Dünya Nesnesi',
@@ -18146,23 +18146,23 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     "{name}'a bir mücevher yerleştirildi; {gem} yok edildi.",
   'hudChrome.riftForge.done.upgrade': '{name} yükseltildi.',
   'hudChrome.riftForge.empty':
-    'Çantalarınızda Riftbound bant yok. Dereceli bir Rift ilk olarak naneli şekeri temizler.',
+    'Çantanda Yarık Bağlı halka yok. Dereceli bir yarığın ilk temizliği bir tane verir.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Sokete taş',
   'hudChrome.riftForge.noGems': 'Çantalarınızda Rift mücevherleri yok',
   'hudChrome.riftForge.reason.dead': 'Ölüyken bunu yapamazsın.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Yeterli Rift Özü yok.',
   'hudChrome.riftForge.reason.invalidGem': 'Böyle bir Rift mücevheriniz yok.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Bu grup tamamen yükseltildi.',
-  'hudChrome.riftForge.reason.notFound': 'O grup çantanda değil.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Yalnızca Riftbound bandı oluşturulabilir.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Bu halka tamamen yükseltildi.',
+  'hudChrome.riftForge.reason.notFound': 'O halka çantanda değil.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Yalnızca Yarık Bağlı bir halka dövülebilir.',
   'hudChrome.riftForge.reason.tooFar': "Rift Forge'dan çok uzaktasınız.",
   'hudChrome.riftForge.refused': "Demirci bunu reddetti. Riftwright'ta durun ve tekrar deneyin.",
   'hudChrome.riftForge.socketBtn': 'Soket',
   'hudChrome.riftForge.socketReplaceHint':
     'Soketler dolu: sonraki mücevher en eskisinin yerini alır, {gem}.',
   'hudChrome.riftForge.socketsNone': 'mücevher yok',
-  'hudChrome.riftForge.subtitle': 'Rift bağlı bantlar',
+  'hudChrome.riftForge.subtitle': 'Yarık Bağlı halkalar',
   'hudChrome.riftForge.title': 'Yarık Demirhanesi',
   'hudChrome.riftForge.upgradeBtn': '{level} ({cost} özü) öğe seviyesine yükseltme',
   'hudChrome.riftForge.upgradeMax': 'Tamamen yükseltildi',
@@ -19633,7 +19633,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Eğitmen tarifleri yerleşik ustalardan gelir ve istasyonlarında öğretilir. Kural tek satırdır: meslek kademeniz tarifin kendi kademesine ulaştığında usta tarifi öğretir; seviye veya arketip başka hiçbir şeyi kilitlemez. Ekipman ve tüketilebilir kademeleri 0, 25 ve 50 beceride ilerler; her meslek istasyonunda 75. kademe ara tarifi vardır (Büyüleme’de 25. kademedeki iki tılsımın yanında Parlak Reaktif). Mühendisliğin iki çubuk dersi 75 ve 125’te sürer; kademeniz yükseldikçe yeni sıra açılır.\n\nÜcretler sıra başına tek seferlik ve sabittir: başlangıç ücretsiz, beceri 25 sırası tarif başına {tier1}, beceri 50 sırası {tier2}, üstteki 75 ve 125 sıraları tabloda tarifin yanında yazan kendi ücretini taşır. Eğitim için ustanın gerçek istasyonunda durmalısınız; mobil istasyon sayılmaz. Sıradan tarla tarifleri ve altı üretilmiş kara aleti eğitimsizdir, her karakter onları başlangıçtan bilir.',
   'guide.professions.crucibleCollectionsBody':
-    'On bir Pota koleksiyonunun her biri kendi doğal zırh ve rol profilinde göğüs, bel ve ayak parçası sunar. Herhangi iki parça, Kusursuzlaştırmadan önce bile tek set bonusunu etkinleştirir; üç parça bonusu yoktur. Her eşya 35 eşya seviyesinde başlar ve 3 Son Alev Çekirdeği ile sıradan yüksek kalite toplama malzemelerine mal olur; bir çift, isteğe bağlı kılavuz alımından önce altı çekirdek ister. Temel üretimde Wyrmfall Çekirdeği, günlük ara üretim veya Ustanın Koru gerekmez. Dördüncü kademede Kusursuzlaştırma ana istatistik bütçesini eşya seviyesi 38’e çıkarır; Kusursuzlaştırma, temel ekipmanı edinmek ve giymekten bağımsız kendi haftalık Koru ilerlemesini izler.\n\nUygun üretim istasyonunda, beceri 125 ile, canlı, boşta ve savaş dışında aynı koleksiyondan iki kopya arasındaki Kusursuzlaştırma kademelerini değiştirebilirsiniz. Kademeler kopyalanmaz, takas edilir ve her yuva kendi Kusursuzlaştırılmış istatistik bonusunu uygular. Değişimin malzeme maliyeti veya bekleme süresi yoktur. İki kopya da size bağlanır; kendi adları, büyüleri ve üretici işaretleri ilk eşyalarında kalır.',
+    'On bir Pota koleksiyonunun her biri kendi doğal zırh ve rol profilinde göğüs, bel ve ayak parçası sunar. Herhangi iki parça, Kusursuzlaştırmadan önce bile tek set bonusunu etkinleştirir; üç parça bonusu yoktur. Her eşya 35 eşya seviyesinde başlar ve 3 Son Alev Çekirdeği ile sıradan yüksek kalite toplama malzemelerine mal olur; bir çift, isteğe bağlı kılavuz alımından önce altı çekirdek ister. Temel üretimde Wyrmfall Çekirdeği, günlük ara üretim veya Ustanın Koru gerekmez. Dördüncü kademede Kusursuzlaştırma parçanın tamamını eşya seviyesi 41’e çıkarır: ana istatistikleri, puanları, zırhı ve Büyü Gücü ya da İyileştirme Gücü o eşya seviyesine yükselir. Kusursuzlaştırma, temel ekipmanı edinmek ve giymekten bağımsız kendi haftalık Koru ilerlemesini izler.\n\nUygun üretim istasyonunda, beceri 125 ile, canlı, boşta ve savaş dışında aynı koleksiyondan iki kopya arasındaki Kusursuzlaştırma kademelerini değiştirebilirsiniz. Kademeler kopyalanmaz, takas edilir ve her yuva kendi Kusursuzlaştırılmış istatistik bonusunu uygular. Değişimin malzeme maliyeti veya bekleme süresi yoktur. İki kopya da size bağlanır; kendi adları, büyüleri ve üretici işaretleri ilk eşyalarında kalır.',
   'guide.profPages.farm.tableBodyOneMeal':
     'Mutfak, mevsimin ileriye ödediği yerdir. Gündelik çiftlik yemeklerinin yanında her ürün kademesi sizi Doymuş bırakan daha zengin bir yemek taşır; yemeği bitirdiğinizde kalıcı bir nimet kalır, grup zindana girmeden önce yemek ister. Aynı anda yalnızca bir Doymuş etkisi vardır; yeni yemek eskisinin yerini alır. Setin tacı Hasat Şöleni’dir: aşçının dünyanın kendisinde kurduğu sofradan yakındaki herkes kendi porsiyonunu, kişi başı bir tane alır ve her bitmiş yemek aynı Doymuş nimetini verir. Merdivenin tepesi, en zengin iki yemek ve şölen, tohumlarını yatak yanındaki çiftçilerin sattığı dağ ve parter ürünlerine yaslanır. Tarifler başka meseledir: çiftlik kademesinin üst sıraları artık sayaçta öğretilmez, son oyunda bulunur veya diğer son oyun tarifleri gibi Kahramanlık Markı ile alınır. Yemeğin kendi kademesi Yemek Pişirmenin işidir ve tüm basamakları Yemek Pişirme sayfası taşır.\n\nŞans o sofrada da yer bulur. Her hasat, diğer toplama mesleklerinin aynı talihli taşma şansını atar; ara sıra ürün altın çıkar: verim normal çekişin çok üzerine çıkar, yanında fazladan bir şey gelir (çalıştığınızdan daha ince bir zemin için tohum veya bazen son oyun tariflerinden biri), bütün bölge buluntuyu adıyla duyurur ve Altın Hasat Kitab-ı Deeds’e kaydedilir.',
   'guide.professions.curveBodyRetunedFishing':
@@ -19648,7 +19648,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     'Bitmiş bir zirve parçası hikâyesinin sonu değildir. Onu yapan meslekte 125 becerisi olan sahibi, parçayı Kusursuzlaştırmanın dört kademesi boyunca yükseltebilir. Her deneme bir Ustanın Koru, bir Yarılmış Öz ve bir Prizma Camı Yuvası harcar; beşte dört başarı şansı vardır. Başarısızlık malzemeleri harcar, başka hiçbir şey yapmaz; parça asla zarar görmez veya geriye düşmez. İlk deneme parçayı kusursuzlaştıran kişiye bağlar; satılacak kopya işe başlamadan önce satılmalıdır. Kusursuzlaştırılmış parça tabanının üzerinde istatistik bonusu taşır ve Kusursuzlaştırılmış, Işıltılı Aşının beklediği tam koşuldur: Büyüleme sayfasının yalnızca Kusursuzlaştırılmış olarak işaretlediği büyü daha düşüğe inmez.\n\nYol bir kademe içeriden başlayabilir. Zirve üretimindeki şaheser tetiklenmesi, zirve zaten merdivenin tepesi olduğundan parçayı daha ince kaliteye taşıyamaz; bunun yerine başlangıç verir: parça tezgahtan Kusursuzlaştırmanın ilk kademesinde çıkar ve dört yerine üç kademe yürünür. Bu, her meslek sayfasındaki Şaheserler bölümünün yayımladığı aynı atış ve aynı olasılıktır; kalite yerine kademeye harcanır.',
   'guide.professions.promotionBody':
-    'Son adım turuncu terfidir ve Üretim Senedinin tüm amacı budur. Bir Kusursuzlaştırılmış parça ile 125 becerili bir hattatın yazdığı Üretim Senedini getirin; kopya, kendi seçtiğiniz adı taşıyan efsanevi parçaya yükseltilir. Atış yoktur: terfi belirleyicidir, istatistikler hiç değişmez, değişen yalnızca ad ve renktir. Senet takas edilebilir; hattat ile giyen kişi aynı olmak zorunda değildir. Aile sınırı da bir ek kural koyar: karakter iki parçası arasında en fazla bir efsanevi Usta İşçilik parçası giyer.',
+    'Son adım turuncu terfidir ve Üretim Senedinin tüm amacı budur. Bir Kusursuzlaştırılmış parça ile 125 becerili bir hattatın yazdığı Üretim Senedini getirin; kopya, kendi seçtiğiniz adı taşıyan efsanevi parçaya yükseltilir. Atış yoktur: terfi belirleyicidir, istatistikler hiç değişmez, değişen yalnızca ad ve renktir. Senet takas edilebilir; hattat ile giyen kişi aynı olmak zorunda değildir ve bir karakterin iki Usta İşi parçasının ikisi de adı konmuş efsane olabilir.',
   'guide.professions.toolEffectsBody':
     'Toplama aletinin bir yuvası vardır ve içine üretilmiş tılsım girer. Toplayıcının Zulası hasadın verdiğine bir birim ekler; Zanaatkârın Gözü çıkan derecesini yükseltir; Ustanın Tılsımı aynı şekilde iki birim ekler. İlk ikisi Büyüleme işidir: Doğudere Alet Atölyesi Ustası Tinker Gizzel, meslekte 25 beceriye ulaşmış büyücülere bunları öğretir. Ustanın Tılsımı ise Mühendislik işidir, beceri 100’de yapılan düşmüş bir kalıptır; üçü de onun alet atölyesinde yapılır.\n\nYeni yuvalanan tılsım sıradan alette 20 yük taşır; sıradan üstündeki her nadirlik sırası 10 daha ekler, bu yüzden destansı kazmaya takılan aynı tılsım 50’den başlar. Yük yalnızca tılsım sonucu gerçekten değiştirdiğinde harcanır; iyileştirmediği hasatta harcanmaz. Yuva her kullanımda soracak şekilde ayarlanabilir, tılsım Yük Kullan deyene kadar bekler. Taze tılsım takmak, taşıdığınız aletin etrafındaki yuvayı yeniden basar; eski yüksek işarete değil o aletin tutabileceği değere dolar. Hiçbir şeyi değiştirmeyecek yeniden yuvalama tılsımı tüketmeden reddedilir.\n\nYük bitince tılsım yok olmaz: alet sahibi yuvayı doldurur, harcanan her gizemli malzeme başına 10 yük verir. İstediği malzeme taşıdığınız alet ile o yuvanın şimdiye dek doldurulduğu en iyi aletin yükseğinden iyisini izler: sıradan veya sıra dışı alette Çan Tozu, nadirde Çan Özü, destansıda Çan Kırığı. İyi aleti bankada bırakmak daha ucuz dolum sağlamaz, aynı fiyata yalnız daha küçük dolum verir; ucuz kademeye inmenin doğru yolu daha düşük aleti taşırken taze bir tılsım takıp yuvayı orada yeniden basmaktır. Tavan mevcut aletin doldurabileceğinden yüksekse dolum aletin durduğu yerde kesilir ve iyi aleti taşımanız söylenir. Tılsımı imzalayan üretici dolumda malzemenin yarısını öder; tılsımın mesleğinde uzmanlaşmışsa tekrar azalır: Zula veya Göz için Büyüleme, Ustanın Tılsımı için Mühendislik. Herkes tam oranı öder. Dolum, meslek ailesinin geri kalanı gibi kısa bir işlemdir.',
   'guide.professions.whatBody':
@@ -19681,7 +19681,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'Meslekleriniz bir çark oluşturur. Bitişik bir çifte uyum sağladığınızda, bu iki zanaat sınırsız ana dallara dönüşür, çarkın karşısındaki bir zanaat nadir bulunan bir hobi haline gelir ve geri kalanı hareketsiz kalır: bilgileri korunur, ancak siz onları tekrar ele alana kadar ortak olarak sınırlandırılır.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Bir zanaat, ilk aşamasına {skill} becerisiyle ulaşır ve her aşama, yapabileceğini geliştirir. Ancak bir zanaat ancak iki daldan biri olduğunda nadir işlerden geçebilir.',
-  'hudChrome.finder.lockoutWeekly': 'Her boss için haftalık lokavt',
+  'hudChrome.finder.lockoutWeekly': 'Her patronda haftalık ganimet kilidi',
   'hudChrome.finder.mech.ancestral_sap': 'Ata Bitki Özü (müttefiklerini iyileştirir)',
   'hudChrome.finder.mech.anvils_decree':
     "Anvil'in Kararnamesi (baskın çapında üç çekiç darbesi, iyileşir)",
@@ -20626,7 +20626,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Seçili uzmanlığın nitelik eğilimine uygun, kullanılabilir ekipman. Genel ödüller görünür kalır. Düşme olasılıkları tam ganimet tablosunu kullanır.',
   'hudChrome.adventureGuide.raidTravel':
-    'Baskın grubunu topla, karşılaşmaları incele ve girmeden önce kilit durumunu kontrol et.',
+    'Baskın grubunu topla, karşılaşmaları incele ve girmeden önce ganimet kilidini kontrol et.',
   'hudChrome.adventureGuide.reset': 'Filtreleri temizle',
   'hudChrome.adventureGuide.search': 'Macera ara',
   'hudChrome.adventureGuide.soloTravel': 'Tek kişilik bir macera. Başlamak için girişe seyahat et.',

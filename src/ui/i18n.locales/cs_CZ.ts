@@ -427,7 +427,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dungeony',
   'character.lockoutRaids': 'Raidy',
   'character.lockoutWorldBosses': 'Světoví bossové',
-  'character.lockouts': 'Zámky ({count})',
+  'character.lockouts': 'Uzamčení kořisti ({count})',
   'hud.core.deathRecap': 'Shrnutí',
   'hud.core.deathRecapClose': 'Zavřít',
   'hud.core.deathRecapCrit': 'Krit',
@@ -3896,7 +3896,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Čest je to, co vyplácí boj s ostatními hráči, a intendanti cti, FÚRIE v Eastbrooku a Válečný maršál Draven Kole v Highwatchi, vedou zásoby Válečnictví, které koupíš jen za čest: celé rodiny brnění, šperky a zbraně, které nenese žádný obchodník za mince. Stránka Aréna a PvP popisuje, jak se čest samotná získává.',
   'guide.gear.sourcesRifts':
-    'Trhliny přidávají další zdroj, jakmile jsi na maximální úrovni, a trhlina je závod: skupina, která ji vyčistí jako první, vyhrává její odměny. To první vyčištění vyplatí výbavu navrch všeho ostatního, co běh zanechá, včetně trhlinou spoutaného prstenu ušitého na míru tvé třídní roli, prstenu, který nikde jinde ve světě nenajdeš. Skupina, která doběhne druhá, pořád dokončí svůj vlastní běh a získá zásluhu za vyčištění; přichází jen o odměny za první vyčištění. Stránka o trhlinách popisuje samotný závod.',
+    'Trhliny přidávají další zdroj, jakmile jsi na maximální úrovni, a trhlina je závod: skupina, která ji vyčistí jako první, vyhrává její odměny. Před závodem přijmi zkoušku od Riftové tvůrkyně Maelis. Vyhraj na požadovaném stupni a vrať se k ní pro jádro, kterým vykováš nebo vylepšíš svůj Trhlinou kovaný prsten. Skupina, která doběhne druhá, pořád dokončí svůj vlastní běh a získá zásluhu za vyčištění; přichází jen o odměny za první vyčištění. Stránka o trhlinách popisuje samotný závod.',
   'guide.glossary.chronicleDef':
     'Vlastní sbírka skutků dané zóny, shromážděná do kapitol místním kronikářem. Kapitolami se můžeš probírat v pořadí, jaké ti vyhovuje.',
   'guide.glossary.chronicleTerm': 'Kronika',
@@ -4200,7 +4200,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Každá trhlina má stupeň C, B, A nebo S a stupeň jede společně s oznámením, takže víš, co tě čeká, ještě než opustíš město. C je nejmírnější, B a A se odtud šplhají výš a S je to nejtěžší, čím trhlina může být. Stupeň je ovladač, který rozhoduje, jak zlá patra budou, a těžší stupně podle toho i platí, takže si vyber ten, který tvoje skupina skutečně udrží.',
   'guide.riftsPage.ranksHeading': 'Čtyři stupně',
   'guide.riftsPage.rewardsBody':
-    'Vyplácí se zapečetit trhlinu, ne ji jen přežít. Sraz trhlinu jako první a zaplatí jako instancovaný obsah, vedle kterého svým stupněm stojí, takže těžší stupně stojí za tu těžší dřinu. Zapečetění navíc vloží trhlinou spoutaný prsten do rukou každého, kdo byl u toho, ušitý na míru roli tvé třídy a osobní jen pro tebe, a k tomu ti do batohů přidá esenci trhliny, na těžších stupních doplněnou drahokamy trhliny. Kromě cesty domů zanechá to, co čeká na dně, zapečetěnou skrýš, kterou tvoje skupina může otevřít za extra kořist, za použití stejného vypáčení Cestou stavítek, jaké znáš ze skrýší ve výpravách, takže čistá, trpělivá práce se vyplatí víc než uspěchaná. Nic z toho se nedostane ke skupině, která doběhla druhá: prohraný závod ti nechá jen to, co upustili nepřátelé cestou dolů. Výjimkou je Kniha skutků, která tvou čistku počítá tak jako tak, se skutkem za zapečetění tvé první trhliny a dalším za sražení trhliny stupně S.',
+    'Vyplácí se zapečetit trhlinu, ne ji jen přežít. Sraz trhlinu jako první a zaplatí jako instancovaný obsah, vedle kterého svým stupněm stojí, takže těžší stupně stojí za tu těžší dřinu. Každý vítěz získá Esenci trhliny a šanci na drahokamy trhliny. Boss na své mrtvole občas zanechá vzor přeměny nebo kus svého pokladu. Kromě cesty domů zanechá to, co čeká na dně, zapečetěnou skrýš, kterou tvoje skupina může otevřít za extra kořist, za použití stejného vypáčení Cestou stavítek, jaké znáš ze skrýší ve výpravách, takže čistá, trpělivá práce se vyplatí víc než uspěchaná. Nic z toho se nedostane ke skupině, která doběhla druhá: prohraný závod ti nechá jen to, co upustili nepřátelé cestou dolů. Výjimkou je Kniha skutků, která tvou čistku počítá tak jako tak, se skutkem za zapečetění tvé první trhliny a dalším za sražení trhliny stupně S.',
   'guide.riftsPage.rewardsHeading': 'Co si odnášíš',
   'guide.riftsPage.trackerBody':
     'Zatímco jsi uvnitř, malý pruh na obrazovce tě drží v obraze: na kterém jsi patře z kolika celkem, a živé odpočítávání. Čti to odpočítávání pozorně, protože nejde o čas tvého běhu. Je to čas, po který se zavře vstup zpátky do světa. Jakmile jsi uvnitř, tvoje skupina hraje trhlinu vlastním tempem, ať to trvá jakkoli dlouho, ale jakmile ty hodiny dojdou na nulu, cesta dovnitř zmizí pro každého, takže si to rozmysli, než těsně před koncem vyjdeš ven.',
@@ -6113,9 +6113,9 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Úr. {level} {className}',
   'hudChrome.finder.levelOne': 'Úroveň {level}',
   'hudChrome.finder.levels': 'Úrovně {min} až {max}',
-  'hudChrome.finder.lockedFor': 'Uzamčeno přibližně na {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Denní uzamčení na závěrečného bosse',
-  'hudChrome.finder.lockoutNone': 'Žádné uzamčení',
+  'hudChrome.finder.lockedFor': 'Kořist uzamčena přibližně na {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Denní uzamčení kořisti na závěrečném bossovi',
+  'hudChrome.finder.lockoutNone': 'Žádné uzamčení kořisti',
   'hudChrome.finder.lootChance': 'Dodatečné šance na kořist:',
   'hudChrome.finder.lootGuaranteed': 'Vždy vypadne jedno z těchto:',
   'hudChrome.finder.lootHeroic': 'Hrdinský bonus, vždy vypadne jedno z těchto:',
@@ -6564,7 +6564,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.dungeonDifficulty.resetLoot': 'Instance nelze resetovat, dokud uvnitř zůstává kořist.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Resetovat všechny instance?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Opustíte své prázdné instance, aby další průchod začal znovu na zvolené obtížnosti. Uzamčení se nemění. Reset znemožní kdokoli uvnitř nebo nevyzvednutá kořist.',
+    'Opustíte své prázdné instance, aby další průchod začal znovu na zvolené obtížnosti. Uzamčení kořisti se nemění. Reset znemožní kdokoli uvnitř nebo nevyzvednutá kořist.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Resetovat instance',
   'hudChrome.dungeonDifficulty.resetCooldown': 'Instance lze resetovat pouze jednou za 5 minut.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -9767,7 +9767,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1 min',
   'hudChrome.raidLockout.lockedToast': 'Jsi uzamčen(a) k {raid}. Odemkne se za {time}.',
   'hudChrome.raidLockout.minutes': '{m} min',
-  'hudChrome.raidLockout.title': 'Raidové zámky',
+  'hudChrome.raidLockout.title': 'Uzamčení kořisti v raidech',
   'hudChrome.chatTimestamps.clock12h': '12hodinový',
   'hudChrome.chatTimestamps.clock24h': '24hodinový',
   'hudChrome.chatTimestamps.format': 'Formát časových značek',
@@ -14281,7 +14281,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Zvol obtížnost dřív, než si tvá skupina nárokuje instanci: napiš /dungeon heroic, nebo vyber Nastavit obtížnost dungeonu v nabídce vlastního portrétu. Sám si ji nastavíš ty; ve skupině to může jen vůdce a volba platí pro všechny a zamkne se u dveří, takže běh zůstane tím, jako co byl nárokován.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Normální dungeony lze běhat celý den. Hrdinský žádá trpělivost: zabití koncového bosse omezí všechny v běhu na jedno hrdinské dokončení toho dungeonu za den a raid drží denní zámek pro každou obtížnost. Na živé říši všechny denní zámky padají společně v její vlastní noční hodině obnovy, takže dokončení vzaté těsně před tou hodinou a jiné těsně po ní spadnou do dvou různých dnů; hraj místo toho offline v prohlížeči a zámek prostě vyprší den po tvém vlastním zabití. Už dokončený pětičlenný běh zůstává otevřený vlastní skupině pro běhy k mrtvole a kořist, takže nikdo není odříznut od toho, co si tam vysloužil. Raid je přísnější: jakmile tě jeho zabití zamkne, dveře zůstanou zavřené až do obnovy, a jediná cesta zpět dovnitř je běh k mrtvole toho, kdo padl právě v tom běhu, který ho zamkl, takže živý raider, který vyjde ven, vyšel ven na celý den. Posbírej svou kořist, než opustíš arénu. Každý z těchto zámků patří postavě, která si ho vysloužila, takže dokončení na tvé hlavní postavě nechává ostatní postavy volné.',
+    'Normální dungeony lze běhat celý den. Hrdinský žádá trpělivost: zabití koncového bosse dá všem v běhu uzamčení kořisti na ten hrdinský dungeon pro daný den a každý raid drží uzamčení kořisti pro každou obtížnost, denní nebo týdenní podle raidu. Na živé říši všechna denní uzamčení kořisti padají společně v její vlastní noční hodině obnovy, takže dokončení vzaté těsně před tou hodinou a jiné těsně po ní spadnou do dvou různých dnů; hraj místo toho offline v prohlížeči a uzamčení kořisti prostě vyprší den po tvém vlastním zabití. Uzamčení kořisti ti nikdy nezavře dveře. Vrať se dovnitř s jakoukoli skupinou jako pomocník a budeš bojovat po jejich boku a získáš zásluhu za zabití, ale o žádný předmět házet nebudeš, dokud tvé uzamčení nevyprší. Pomoz hráči, který ještě může brát kořist, dovést běh až přes závěrečného bosse, a podělíš se i o zlato z toho zabití; skupina složená jen z pomocníků ze zabití nezíská nic a předměty, které padnou, se odměřují podle hráčů, kteří o ně ještě mohou házet. Každé z těchto uzamčení kořisti patří postavě, která si ho vysloužila, takže dokončení na tvé hlavní postavě nechává ostatní postavy volné.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Hrdinští bossové upouštějí kořist, kterou znáš, vylepšenou a v popisku označenou jako Hrdinská, a koncový boss každého běhu přidává epiky, které jinde nenajdeš. To poslední zabití také zanechá Hrdinské známky každému účastníkovi: měnu, kterou utratíš u ubytovatele Vexe v Highwatch, jehož pult je regál prstenů a přívěsků, který nekoupí nic než důkaz z hrdinských hlubin.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Hrdinské známky a vylepšená kořist',
@@ -14313,8 +14313,8 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Uložené rozvržení talentů, až deset kusů. Každé si pamatuje své volby v řadách a svou akční lištu a může si zapamatovat i výbavu, kterou jsi měl na sobě, takže přepnutí buildu je jedno kliknutí místo předělávání každé řady.',
   'guide.glossary.loadoutTerm': 'Rozložení',
   'guide.glossary.lockoutDef':
-    'Denní strop na největší opakovatelné odměny. Každý hrdinský dungeon vyplatí jedno vyčištění za den, raid sleduje normální a hrdinský zvlášť a vylootování světového bosse ten tvůj spustí. Vyčištěný pětičlenný běh zůstává otevřený vlastní partě; uzamčené dveře raidu se znovu neotevřou až do resetu.',
-  'guide.glossary.lockoutTerm': 'Zámek',
+    'Strop na to, jak často ti padají největší opakovatelné odměny. Každý hrdinský dungeon ti dá jedno vyčištění s kořistí za den, každý raid sleduje normální a hrdinskou obtížnost zvlášť a vylootování světového bosse to tvé spustí. Uzamčení kořisti ti nikdy nezatarasí dveře: do běhu se pořád můžeš přidat jako pomocník a získat zásluhu za zabití, o žádný předmět ale házet nebudeš, a o zlato závěrečného bosse se podělíš, kdykoli ho někdo z toho zabití ještě může získat.',
+  'guide.glossary.lockoutTerm': 'Uzamčení kořisti',
   'guide.glossary.metersDef':
     'Okno se skóre party pro aktuální boj: způsobené poškození, odvedené léčení a kdo drží nejvíc hrozby, vedené pro každý souboj. Otevřeš ho jeho klávesou (ve výchozím stavu Shift+H).',
   'guide.glossary.metersTerm': 'Měřiče poškození',
@@ -14946,8 +14946,8 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Dokončit aktivní úkoly',
   'devCommand.actions.raid.description': 'Vstup přímo do arény Nythraxis.',
   'devCommand.actions.raid.label': 'Vstoupit do raidu',
-  'devCommand.actions.raidreset.description': 'Vymaž aktuální uzamčení raidů.',
-  'devCommand.actions.raidreset.label': 'Resetovat uzamčení raidu',
+  'devCommand.actions.raidreset.description': 'Vymaž aktuální uzamčení kořisti v raidech.',
+  'devCommand.actions.raidreset.label': 'Resetovat uzamčení kořisti v raidech',
   'devCommand.actions.resource.description': 'Doplň manu, vztek nebo energii.',
   'devCommand.actions.resource.label': 'Obnovit zdroj',
   'devCommand.actions.revive.description': 'Oživ postavu běžným způsobem vzkříšení.',
@@ -17944,11 +17944,11 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Klíč zapalování: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Klíček zapalování: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Kapela Riftbound si pamatuje přestávku, která ji udělala, {className}. Přines mi kapelu a esenci, která se zbaví, a já ji naučím pamatovat si víc.',
+    'Průlomy po sobě nechávají víc než jen trosky, {className}. Na úrovni 20 můžeš podstoupit mé zkoušky. Vyhraj závod na každém stupni a vrať se pro jeho jádro. Začni Rámem prstenu od klenotníka. Každé vylepšení vyžaduje jádro a Lůžko trhliny od písaře. Otevři Kovárnu, chceš-li získat zpět chybějící jádro. Zatímco pracuji, měj prsten v batozích.',
   'entities.npcs.riftwright_maelis.name': 'Riftová tvůrkyně Maelis',
   'entities.npcs.riftwright_maelis.title': 'Mistryně riftové kovárny',
   'guide.riftsPage.forgeBody':
-    'Kapela na prvním místě v žebříčku není dokončena, když ji obdržíte. Riftwright Maelis, který má kovárnu na Watch Meadow na Farshore, na břehu od Gullhavenu vedle Breach Scholar, bude postupně zvyšovat úroveň svých předmětů a dávat barevné drahokamy, které trhliny vhazují do zásuvek, každá barva má jedno bojové hodnocení. Celá kapela má místo svého nejstaršího klenot nový, takže jej můžete později přeladit. To vše se platí v Rift Essence a Rift drahokamy, měně kovárny, která padá z riftových bossů a volně se s ní obchoduje, takže vám přítel může předat esenci, na kterou jste málo. Sundejte si pásek, než jí ho přinesete: pracuje na tom, co máte v taškách, a nedělá vůbec nic, pokud nestojíte u její kovárny.',
+    'Na úrovni 20 promluv s Riftovou tvůrkyní Maelis na Hlídkové louce na Vzdáleném pobřeží, nahoru po pobřeží od Racčího přístavu. Přijmi její úkol, vyhraj závod trhliny stupně C a vrať se pro Jádro trhliny. Přines Rám prstenu od klenotníka a vykovej svůj Trhlinou kovaný prsten. Každé vylepšení potřebuje jádro z dalšího závodního úkolu a odpovídající Lůžko trhliny od písaře. Legendární Prsten transcendence propůjčuje Krok trhlinou, který tě přenese zpět ke Kovárně. Maelis ti může vyměnit rám nebo pomoci obnovit ztracený prsten na jeho dřívějším stupni. Každý prsten má čtyři objímky, dvě pro drahokamy hlavních atributů a dvě pro drahokamy bojových hodnocení. Drahokamy trhliny se získávají za vítězství v závodech trhlin, ve stupních od Prasklého až po Transcendentní, a volně se s nimi obchoduje. Vsazení drahokamu spotřebuje Kastlíkovou sponu a jeho vyjmutí Uvolňující pečeť, k tomu poplatek v Esenci trhliny podle stupně drahokamu. Jakmile se naučíš vzor přeměny, dokáže drahokam přeměnit na barvu toho vzoru. Prsten patří jen tobě, jeden na postavu. Starší Trhlinou spoutané prsteny stále fungují a stále přijímají tři původní drahokamy. Než jí prsten přineseš, sundej ho: pracuje s tím, co máš v batozích, a nedělá vůbec nic, pokud nestojíš u její kovárny.',
   'guide.riftsPage.forgeHeading': 'Rift Forge',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Přesune řadu buffů pod rám jednotky místo nad něj. Má význam jen tehdy, když jsou buffy na rámu hráče.',
@@ -17973,9 +17973,10 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Mapa instance',
   'hudChrome.discord.queuePingsLabel':
     'Pošlete mi přímou zprávu Discord, když se objeví fronta na bojišti nebo v aréně (vyžaduje propojený účet Discord)',
-  'hudChrome.enchanting.riftGear': 'Riftbound kapely berou Rift drahokamy, ne enchanty.',
+  'hudChrome.enchanting.riftGear':
+    'Trhlinou spoutané prsteny přijímají drahokamy trhliny, ne očarování.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Cílové body',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus do zásuvky pro kapelu Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bonus objímky pro Trhlinou spoutaný prsten',
   'hudChrome.lootExplorer.category.delve': 'Ponořte se',
   'hudChrome.lootExplorer.category.dungeon': 'Podzemí',
   'hudChrome.lootExplorer.category.ground_object': 'Světový objekt',
@@ -18046,23 +18047,23 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Zasunutý drahokam do {name}; {gem} byl zničen.',
   'hudChrome.riftForge.done.upgrade': 'Vylepšený {name}.',
   'hudChrome.riftForge.empty':
-    'Žádná Riftbound kapela ve vašich taškách. Zařazená Rift jako první čistá mincovna.',
+    'V batozích nemáš žádný Trhlinou spoutaný prsten. Jeden vznikne prvním vyčištěním hodnocené trhliny.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Drahokam do zásuvky',
   'hudChrome.riftForge.noGems': 'Žádné drahokamy Rift ve vašich taškách',
   'hudChrome.riftForge.reason.dead': 'Nemůžeš to udělat, když jsi mrtvý.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Nedostatek Rift Essence.',
   'hudChrome.riftForge.reason.invalidGem': 'Nemáte žádný takový drahokam Rift.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Ta kapela je plně upgradovaná.',
-  'hudChrome.riftForge.reason.notFound': 'Ta kapela není ve vašich taškách.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Kovat lze pouze pásku Riftbound.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Ten prsten je plně vylepšený.',
+  'hudChrome.riftForge.reason.notFound': 'Ten prsten není v tvých batozích.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Kovat lze jen Trhlinou spoutaný prsten.',
   'hudChrome.riftForge.reason.tooFar': 'Jste příliš daleko od Rift Forge.',
   'hudChrome.riftForge.refused': 'Kovárna odmítla. Postavte se k Riftwrightovi a zkuste to znovu.',
   'hudChrome.riftForge.socketBtn': 'Zásuvka',
   'hudChrome.riftForge.socketReplaceHint':
     'Zásuvky plné: další drahokam nahrazuje nejstarší, {gem}.',
   'hudChrome.riftForge.socketsNone': 'žádné drahokamy',
-  'hudChrome.riftForge.subtitle': 'Riftbound kapely',
+  'hudChrome.riftForge.subtitle': 'Trhlinou spoutané prsteny',
   'hudChrome.riftForge.title': 'Kovárna trhlin',
   'hudChrome.riftForge.upgradeBtn': 'Upgradujte na úroveň položky {level} (podstata {cost})',
   'hudChrome.riftForge.upgradeMax': 'Plně upgradováno',
@@ -19533,7 +19534,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.masterworkBodyRaidCollections':
     'Každá úspěšná výroba vytvoří přesně to, co recept slibuje, a někdy trochu navíc: mistrovské dílo dokončí stejný kus o jednu kvalitativní úroveň jemněji a bonusové statistiky se zapíšou v okamžiku výroby. Pouze přidává, nikdy nesnižuje. Běžná výroba se řídí existující řadou výbavy; kolekce Tavicího kelímku financované raidy jsou samostatnou alternativou na úrovni aktuálního raidu.\n\nVrcholové kusy Mistrovsky kované jsou jedinou výjimkou a stejný proc využívají jinak. Vrcholový kus už sedí na nejvyšším místě své řady, takže neexistuje jemnější úroveň, do které by ho šlo dokončit; mistrovské dílo mu místo toho předá jednu hodnost Zdokonalování, bezplatnou první hodnost ze čtyřhodnostní cesty popsané na stránce Povolání. Statistiky se tímto nepečou, šance i její podmínky jsou ty uvedené níže.\n\nŠance je zveřejněná, ne mystická: základ {base}%, plus {perTier}% za každou příčku, o kterou tvá dovednost přesahuje recept, plus {signed}%, když se použije jakákoli podepsaná reagencie, plus {spec}%, jakmile jsi specializovaný(á), přičemž materiály vyššího stupně přidávají ještě 1 až 2%, vše se zastropováním na {cap}%. Zlepšit se může jen kus se skutečnými statistikami, takže obyčejné předměty bez statistik, nástroje a spotřební předměty nikdy neprocnou; spící řemeslo mistrovské dílo nevytvoří a koníčkové řemeslo nemůže mistrovství posunout nad svůj vzácný strop.\n\nJemná práce nese svého tvůrce. Vzácné a lepší výstupy jsou podepsané, každá kopie uvádí Vyrobil(a); nasbírané materiály uvádějí Sebral(a), a mistrovské dílo je vždy podepsané bez ohledu na kvalitu. Podpis je původ, nikoli zámek: podepsané zboží se volně obchoduje, posílá poštou a vystavuje na Světovém trhu.',
   'guide.professions.crucibleCollectionsBody':
-    'Každá z jedenácti kolekcí Tavicího kelímku nabízí kus na hruď, pas a chodidla ve vlastním přirozeném profilu zbroje a role. Libovolné dva kusy aktivují jediný bonus sady, ještě před Zdokonalením; bonus za tři kusy neexistuje. Každý předmět začíná na úrovni předmětu 35 a stojí 3 Jádra Posledního plamene plus běžné sběračské materiály vysoké třídy, takže dvojice stojí šest jader před volitelným nákupem manuálu. Základní výroba nevyžaduje Jádro Wyrmfallu, denní mezimateriál ani Řemeslníkovu žhavinu. Na čtvrté hodnosti Zdokonalení zvýší rozpočet hlavních statistik úroveň předmětu na 38. Zdokonalování stále sleduje vlastní týdenní postup žhaviny, nezávisle na získání a nošení základní výbavy.\n\nHodnosti Zdokonalení můžeš mezi dvěma kopiemi stejné kolekce vyměnit u příslušné řemeslné stanice, s dovedností 125, pokud jsi naživu, nečinný(á) a mimo boj. Hodnosti se prohodí, nikdy nezdvojí, a každý slot použije vlastní statistický bonus Zdokonalení. Výměna nemá cenu materiálu ani obnovu. Obě kopie se k tobě připoutají; jejich vlastní jména, očarování a značky tvůrců zůstanou u původních předmětů.',
+    'Každá z jedenácti kolekcí Tavicího kelímku nabízí kus na hruď, pas a chodidla ve vlastním přirozeném profilu zbroje a role. Libovolné dva kusy aktivují jediný bonus sady, ještě před Zdokonalením; bonus za tři kusy neexistuje. Každý předmět začíná na úrovni předmětu 35 a stojí 3 Jádra Posledního plamene plus běžné sběračské materiály vysoké třídy, takže dvojice stojí šest jader před volitelným nákupem manuálu. Základní výroba nevyžaduje Jádro Wyrmfallu, denní mezimateriál ani Řemeslníkovu žhavinu. Na čtvrté hodnosti Zdokonalení zvýší celý kus na úroveň předmětu 41: jeho hlavní statistiky, hodnocení, brnění i Síla kouzel nebo Síla léčení vzrostou na tuto úroveň předmětu. Zdokonalování stále sleduje vlastní týdenní postup žhaviny, nezávisle na získání a nošení základní výbavy.\n\nHodnosti Zdokonalení můžeš mezi dvěma kopiemi stejné kolekce vyměnit u příslušné řemeslné stanice, s dovedností 125, pokud jsi naživu, nečinný(á) a mimo boj. Hodnosti se prohodí, nikdy nezdvojí, a každý slot použije vlastní statistický bonus Zdokonalení. Výměna nemá cenu materiálu ani obnovu. Obě kopie se k tobě připoutají; jejich vlastní jména, očarování a značky tvůrců zůstanou u původních předmětů.',
   'guide.professions.curveBodyRetunedFishing':
     'Zisk dovednosti se všude řídí jediným pravidlem, čtyřstavovou Křivkou mistrovství. Každých {step} bodů dovednosti tvoří příčku a každý recept se hodnotí podle toho, kde leží vůči tvé příčce: na ní nebo výše dává plný zisk, o jednu příčku níže polovinu, o dvě čtvrtinu a o tři nebo více níže vůbec nic.\n\nVýrobní okno to kreslí přímo do seznamu receptů klasickými barvami: oranžová pro plný zisk, žlutá pro snížený, zelená pro drobný a šedá pro žádný. Zisky jsou deterministické, nikdy nejde o hod na zvýšení dovednosti, takže stejná výroba na stejné příčce vždy posune dovednost přesně stejně a recept, který zežloutne, je signál k naučení další příčky.\n\nSběr používá stejnou křivku se stejným krokem příčky a hodnotí se proti nalezišti místo receptu: snadná naleziště při postupu zešednou a bohatší naleziště pozdějších zón dokončí cestu. Rybaření má vlastní rozvrh: 0,08 bodu za úlovek pod zdatností 50, 0,05 do 100, 0,04 do 150 a 0,03 do 200, přičemž odpadní úlovky od 100 nic neučí.',
   'guide.professions.deedsBody':
@@ -19549,7 +19550,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Hotový vrcholový kus není koncem svého příběhu. Jeho vlastník s dovedností 125 v řemesle, které ho vyrobilo, může kus provést čtyřmi hodnostmi Zdokonalení. Každý pokus spotřebuje jednu Řemeslníkovu žhavinu, jednu Rozštěpenou esenci a jedno Prizmatické skleněné osazení a uspěje ve čtyřech případech z pěti; neúspěch stojí materiály a nic jiného, kus se nikdy nepoškodí ani nevrátí zpět. První pokus ho připoutá k osobě, která ho zdokonaluje, takže kopie určená k prodeji se prodává před začátkem práce. Zdokonalený kus nese proti základu statistický bonus a Zdokonalené je přesně to, na co čeká Zářivá infuze: jediné očarování, které stránka Okouzlování označuje jako pouze pro Zdokonalené, nepřijme nic menšího.\n\nCesta může začít o jednu hodnost výše. Proc mistrovského díla na vrcholové výrobě nemůže kus dokončit o třídu jemněji, protože vrchol už je na vršku řady, a tak místo toho udělí náskok: kus sjede ze stolu na první hodnosti Zdokonalení a zbývají mu tři hodnosti místo čtyř. Je to stejný hod a stejné šance, jaké zveřejňuje sekce Mistrovská díla na každé stránce řemesla, jen utracené za hodnost místo kvality.',
   'guide.professions.perfectingHeading': 'Zdokonalení a oranžové povýšení',
   'guide.professions.promotionBody':
-    'Posledním krokem je oranžové povýšení a to je celý účel Listiny tvorby. Přines Zdokonalený kus a jednu Listinu tvorby, písařský zápis dovednosti 125, a kopie se povýší na legendární kus s vlastním jménem podle tvé volby. Neprovádí se žádný hod: povýšení je deterministické, statistiky se vůbec nezmění a změní se jméno a barva. Listina je obchodovatelná, takže písař a nositel nemusí být tatáž osoba, a limit rodiny si drží svou jedinou další řadu: postava nosí mezi svými dvěma kusy nejvýše jeden legendární kus Mistrovsky kovaný.',
+    'Posledním krokem je oranžové povýšení a to je celý účel Listiny tvorby. Přines Zdokonalený kus a jednu Listinu tvorby, písařský zápis dovednosti 125, a kopie se povýší na legendární kus s vlastním jménem podle tvé volby. Neprovádí se žádný hod: povýšení je deterministické, statistiky se vůbec nezmění a změní se jméno a barva. Listina je obchodovatelná, takže písař a nositel nemusí být tatáž osoba, a oba kusy Mistrovsky kovaný, které postava nosí, smějí být pojmenovanými legendami.',
   'guide.professions.ringBody':
     'Každé řemeslo na kruhu končí na dovednosti 125: Zbrojířství zbraní, Zbrojířství, Klenotnictví, Písařství, Krejčovství, Koželužství, Vaření, Alchymie, Strojírenství a Okouzlování. Na stropu řemeslo dál funguje, sklizně stále přinášejí výnos, výroby se dokončují a mistrovská díla mohou stále procnout; zastaví se pouze číslo. Vyber níže kartu pro úplné tabulky receptů a čísel daného řemesla.',
   'guide.professions.ringWaveNote':
@@ -19604,7 +19605,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Vaše profese tvoří kolo. Nalaďte se na sousední pár a tato dvě řemesla se stanou hlavními obory bez omezení, jedno řemeslo napříč volantem se stane koníčkem se vzácnými omezeními a zbytek zůstane nečinný: jejich znalosti jsou zachovány, ale jsou omezeny na společné, dokud se o ně znovu nepustíte.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Řemeslo dosáhne své první úrovně při dovednosti {skill} a každá úroveň vylepšuje, co dokáže. Ale řemeslo proleze kolem vzácného díla pouze tehdy, když je jedním z vašich dvou majorů.',
-  'hudChrome.finder.lockoutWeekly': 'Týdenní výluka na každého šéfa',
+  'hudChrome.finder.lockoutWeekly': 'Týdenní uzamčení kořisti na každém bossovi',
   'hudChrome.finder.mech.ancestral_sap': 'Rodová míza (léčí své spojence)',
   'hudChrome.finder.mech.anvils_decree':
     'Dekret kovadliny (tři údery kladivem po celém nájezdu, uzdravení)',
@@ -20543,7 +20544,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Použitelné vybavení s vlastnostmi vhodnými pro vybranou specializaci. Obecné odměny zůstávají viditelné. Šance na získání vycházejí z úplné tabulky kořisti.',
   'hudChrome.adventureGuide.raidTravel':
-    'Sestav nájezd, prohlédni si střetnutí a před vstupem zkontroluj uzamčení.',
+    'Sestav nájezd, prohlédni si střetnutí a před vstupem zkontroluj uzamčení kořisti.',
   'hudChrome.adventureGuide.reset': 'Vymazat filtry',
   'hudChrome.adventureGuide.search': 'Hledat dobrodružství',
   'hudChrome.adventureGuide.soloTravel': 'Dobrodružství pro jednoho. Začni cestou ke vchodu.',

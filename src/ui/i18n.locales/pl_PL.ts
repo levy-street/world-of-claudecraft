@@ -418,7 +418,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Podziemia',
   'character.lockoutRaids': 'Rajdy',
   'character.lockoutWorldBosses': 'Światowi czarowcy',
-  'character.lockouts': 'Blokady ({count})',
+  'character.lockouts': 'Blokady łupów ({count})',
   'hud.core.deathRecap': 'Podsumowanie',
   'hud.core.deathRecapClose': 'Zamknij',
   'hud.core.deathRecapCrit': 'Krytyczne',
@@ -2144,7 +2144,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Pieczęć Bastionu',
   'entities.items.champion_dawn_medallion.name': 'Medal Świtu Mistrza',
   'entities.items.champion_forged_loop.name': 'Pętla Kuźni Mistrza',
-  'entities.items.champion_rift_band.name': 'Opaska Rozdarcia Mistrza',
+  'entities.items.champion_rift_band.name': 'Obręcz Szczeliny Mistrza',
   'entities.items.champions_dawn_loop.name': 'Pętla Świtu Mistrza',
   'entities.items.clockwork_tinkers_pack.name': 'Paczka Rzemieślnika Mechanicznego',
   'entities.items.clue_scroll.name': 'Zwój Wskazówek',
@@ -2182,7 +2182,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.paired_talons.name': 'Parzyste Szpony',
   'entities.items.reins_avian_strider.name': 'Wodze Zielonego Szybkobiegacza Ptaka',
   'entities.items.rift_surveyors_satchel.name': 'Torba Geodety Szczelin',
-  'entities.items.rift_watchers_band.name': 'Opaska Strażnika Szczelin',
+  'entities.items.rift_watchers_band.name': 'Obręcz Strażnika Szczelin',
   'entities.items.riftwalkers_cord.name': 'Sznur Podróżnika Szczelin',
   'entities.items.riftwalkers_treads.name': 'Pantofle Podróżnika Szczelin',
   'entities.items.riftwalkers_tunic.name': 'Tunika Podróżnika Szczelin',
@@ -3931,7 +3931,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Honor to nagroda za walkę z innymi graczami, a honorowi kwatermistrzowie, FURIA w Eastbrook i Marszałek Wojenny Draven Kole w Wysokiej Straży, prowadzą sklepy Działań Wojennych, które kupuje się wyłącznie za Honor: całe rodziny zbroi, biżuterię i broń, których nie sprzeda żaden kupiec za monety. Strona Areny opisuje, jak zdobywa się sam Honor.',
   'guide.gear.sourcesRifts':
-    'Szczeliny dodają jeszcze jedno źródło, gdy osiągniesz pułap poziomu, a Szczelina to wyścig: grupa, która oczyści ją pierwsza, zgarnia jej nagrody. Pierwsze oczyszczenie wypłaca ekwipunek ponad wszystko inne, co zostawia po sobie przebieg, w tym Obręcz Szczeliny dopasowaną do roli twojej klasy, pierścień, którego nie znajdziesz nigdzie indziej w świecie. Grupa, która skończy druga, wciąż kończy własny przebieg i zachowuje zaliczenie oczyszczenia; to, co traci, to nagrody za pierwsze oczyszczenie. Strona Szczelin opisuje sam wyścig.',
+    'Szczeliny dodają jeszcze jedno źródło, gdy osiągniesz pułap poziomu, a Szczelina to wyścig: grupa, która oczyści ją pierwsza, zgarnia jej nagrody. Przed wyścigiem przyjmij próbę od Maelis, rzemieślniczki Szczelin. Wygraj na wymaganej randze i wróć do niej po Rdzeń, aby wykuć lub ulepszyć swoją Obręcz Wykutą w Szczelinie. Grupa, która skończy druga, wciąż kończy własny przebieg i zachowuje zaliczenie oczyszczenia; to, co traci, to nagrody za pierwsze oczyszczenie. Strona Szczelin opisuje sam wyścig.',
   'guide.glossary.chronicleDef':
     'Własny zbiór czynów danej krainy, podzielony na rozdziały przez miejscowego Kronikarza. Możesz przechodzić przez rozdziały w dowolnej kolejności, jaka ci odpowiada.',
   'guide.glossary.chronicleTerm': 'Kronika',
@@ -4235,7 +4235,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Każda Szczelina ma rangę C, B, A albo S, a ranga jedzie razem z ogłoszeniem, więc wiesz, w co się pakujesz, zanim jeszcze opuścisz miasto. C jest najłagodniejsza, B i A rosną od niej w górę, a S to najtrudniejsza rzecz, jaką Szczelina może być. Ranga to pokrętło decydujące o tym, jak zjadliwe są piętra, a trudniejsze rangi płacą odpowiednio więcej, więc wybierz tę, którą twoja drużyna naprawdę jest w stanie utrzymać.',
   'guide.riftsPage.ranksHeading': 'Cztery rangi',
   'guide.riftsPage.rewardsBody':
-    'To zapieczętowanie Szczeliny popłaca, a nie samo jej przetrwanie. Powal Szczelinę jako pierwszy, a zapłaci ona tak, jak instancjowana treść, obok której stoi jej ranga, więc trudniejsze rangi są warte trudniejszego przebiegu. Zapieczętowanie wkłada też w ręce każdego, kto tam był, Obręcz Szczeliny, dobraną do roli twojej klasy i osobistą dla ciebie, a do tego zostawia w twoich torbach Esencję Szczeliny, do której na trudniejszych rangach dochodzą jeszcze klejnoty Szczeliny. Obok drogi do domu to, co czeka na dole, zostawia zapieczętowaną skrytkę, którą twoja drużyna może otworzyć dla dodatkowych łupów, korzystając z tego samego otwierania zamków ze Ścieżki bębenka, które znasz ze skrzyń w wyprawach, więc czysta, cierpliwa robota płaci lepiej niż pospieszna. Nic z tego nie trafia do drużyny, która przyszła druga: przegrany wyścig zostawia ci tylko to, co spadło z pokonanych po drodze na dół. Wyjątkiem jest Księga Czynów, która liczy twoje oczyszczenie tak czy inaczej, z czynem za zamknięcie pierwszej Szczeliny i kolejnym za pokonanie Szczeliny rangi S.',
+    'To zapieczętowanie Szczeliny popłaca, a nie samo jej przetrwanie. Powal Szczelinę jako pierwszy, a zapłaci ona tak, jak instancjowana treść, obok której stoi jej ranga, więc trudniejsze rangi są warte trudniejszego przebiegu. Każdy zwycięzca otrzymuje Esencję Szczeliny i szansę na klejnoty Szczeliny. Boss czasem zostawia na zwłokach wzór transmutacji albo część swojego skarbu. Obok drogi do domu to, co czeka na dole, zostawia zapieczętowaną skrytkę, którą twoja drużyna może otworzyć dla dodatkowych łupów, korzystając z tego samego otwierania zamków ze Ścieżki bębenka, które znasz ze skrzyń w wyprawach, więc czysta, cierpliwa robota płaci lepiej niż pospieszna. Nic z tego nie trafia do drużyny, która przyszła druga: przegrany wyścig zostawia ci tylko to, co spadło z pokonanych po drodze na dół. Wyjątkiem jest Księga Czynów, która liczy twoje oczyszczenie tak czy inaczej, z czynem za zamknięcie pierwszej Szczeliny i kolejnym za pokonanie Szczeliny rangi S.',
   'guide.riftsPage.rewardsHeading': 'Co wynosisz ze sobą',
   'guide.riftsPage.trackerBody':
     'Gdy jesteś w środku, mały pasek na ekranie utrzymuje twoją orientację: na którym jesteś piętrze z ilu w sumie, oraz żywy odliczający zegar. Czytaj ten zegar uważnie, bo to nie twój przebieg dobiega końca. To wejście z powrotem do świata się zamyka. Gdy już jesteś w środku, twoja drużyna gra Szczelinę we własnym tempie, jakkolwiek długo by to trwało, lecz gdy ten zegar dojdzie do zera, wejście znika dla wszystkich, więc dwa razy się zastanów, zanim wyjdziesz na zewnątrz pod koniec odliczania.',
@@ -6261,9 +6261,9 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Poz. {level} {className}',
   'hudChrome.finder.levelOne': 'Poziom {level}',
   'hudChrome.finder.levels': 'Poziomy {min} do {max}',
-  'hudChrome.finder.lockedFor': 'Zablokowany na około {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Dzienny blokada na ostatniego bossa',
-  'hudChrome.finder.lockoutNone': 'Brak blokady',
+  'hudChrome.finder.lockedFor': 'Łupy zablokowane na około {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Dzienna blokada łupów na końcowego bossa',
+  'hudChrome.finder.lockoutNone': 'Brak blokady łupów',
   'hudChrome.finder.lootChance': 'Losowe przedmioty do zdobycia:',
   'hudChrome.finder.lootGuaranteed': 'Jeden z tych zawsze wypada:',
   'hudChrome.finder.lootHeroic': 'Bonus heroiczny, jeden z tych zawsze wypada:',
@@ -6736,7 +6736,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Nie możesz zresetować instancji, dopóki w środku pozostaje łup.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Zresetować wszystkie instancje?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Porzucasz swoje puste instancje, aby kolejny przebieg zaczął się od nowa na wybranym poziomie trudności. Blokady się nie zmieniają. Każdy gracz wewnątrz lub nieodebrany łup uniemożliwia reset.',
+    'Porzucasz swoje puste instancje, aby kolejny przebieg zaczął się od nowa na wybranym poziomie trudności. Blokady łupów się nie zmieniają. Każdy gracz wewnątrz lub nieodebrany łup uniemożliwia reset.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Zresetuj instancje',
   'hudChrome.dungeonDifficulty.resetCooldown': 'Instancje można resetować tylko raz na 5 minut.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -11941,7 +11941,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Jesteś przypisany do rajdu {raid}. Odblokowanie za {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Blokady rajdów',
+  'hudChrome.raidLockout.title': 'Blokady łupów w rajdach',
   'hudChrome.rest.resting': 'Odpoczynek',
   'hudChrome.skipLinks.chat': 'Przejdź do czatu',
   'hudChrome.skipLinks.mainHud': 'Przejdź do głównego HUD',
@@ -14392,7 +14392,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Wybierz poziom trudności, zanim twoja drużyna zajmie instancję: wpisz /dungeon heroic albo wybierz Ustaw trudność lochu w menu własnego portretu. Sam ustawiasz go ty; w drużynie może to tylko przywódca, a wybór obejmuje wszystkich i zatrzaskuje się przy drzwiach, więc przejście pozostaje tym, jako co je zajęto.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Zwykłe lochy można przemierzać cały dzień. Heroiczny wymaga cierpliwości: zabicie końcowego bossa ogranicza wszystkich w przejściu do jednego heroicznego ukończenia tego lochu na dzień, a rajd trzyma dzienną blokadę dla każdego poziomu trudności. Na żywym królestwie wszystkie dzienne blokady opadają razem o własnej nocnej godzinie resetu królestwa, więc ukończenie wzięte tuż przed tą godziną i inne tuż po niej wypadają w dwóch różnych dniach; zagraj zamiast tego offline w przeglądarce, a blokada po prostu wygasa dobę po twoim własnym zabiciu. Już ukończone pięcioosobowe przejście pozostaje otwarte dla własnej drużyny na biegi po zwłoki i łup, więc nikt nie zostaje odcięty od tego, na co tam zapracował. Rajd jest surowszy: gdy jego zabicie raz cię zablokuje, drzwi pozostają zamknięte do resetu, a jedyna droga z powrotem do środka to bieg po zwłoki kogoś, kto padł dokładnie w tym przejściu, które go zablokowało, więc żywy rajdowiec, który wychodzi, wyszedł na cały dzień. Zbierz swoje zdobycze, zanim opuścisz arenę. Każda z tych blokad należy do postaci, która na nią zapracowała, więc ukończenie na twojej głównej postaci zostawia pozostałe postacie wolne.',
+    'Zwykłe lochy można przemierzać cały dzień. Heroiczny wymaga cierpliwości: zabicie końcowego bossa daje każdemu w przejściu blokadę łupów na ten heroiczny loch na dany dzień, a każdy rajd utrzymuje blokadę łupów dla każdego poziomu trudności, dzienną lub tygodniową zależnie od rajdu. Na żywym królestwie wszystkie dzienne blokady łupów opadają razem o własnej nocnej godzinie resetu królestwa, więc ukończenie wzięte tuż przed tą godziną i inne tuż po niej wypadają w dwóch różnych dniach; zagraj zamiast tego offline w przeglądarce, a blokada łupów po prostu wygasa dobę po twoim własnym zabiciu. Blokada łupów nigdy nie zamyka drzwi. Wejdź ponownie z dowolną drużyną jako pomocnik, a będziesz walczyć u jej boku i zdobywać zaliczenie zabicia, ale nie będziesz losować żadnego przedmiotu, dopóki twoja blokada nie wygaśnie. Pomóż graczowi, który wciąż może zbierać łupy, przejść przebieg aż do końcowego bossa, a podzielisz się też złotem z tego zabicia; drużyna złożona wyłącznie z pomocników nic nie zarabia na zabiciu, a przedmioty, które wypadają, są dostosowane do graczy, którzy wciąż mogą je losować. Każda z tych blokad łupów należy do postaci, która na nią zapracowała, więc ukończenie na twojej głównej postaci zostawia pozostałe postacie wolne.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroiczni bossowie upuszczają łup, który znasz, ulepszony i oznaczony jako Heroiczny w opisie, a końcowy boss każdego przejścia dokłada epiki nie do znalezienia nigdzie indziej. To ostatnie zabicie zostawia też Heroiczne Znaki każdemu uczestnikowi: walutę, którą wydaje się u kwatermistrza Vexa w Highwatch, którego lada to półka pierścieni i wisiorów, jakich nie kupi nic poza dowodem z heroicznych głębin.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Znaki Heroiczne i ulepszone zdobycze',
@@ -14424,8 +14424,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Zapisany układ talentów, do dziesięciu sztuk. Każdy pamięta swoje wybory w rzędach i swój pasek akcji, a może też pamiętać wyposażenie, które nosiłeś, więc zmiana buildu to jedno kliknięcie zamiast przerabiania każdego rzędu.',
   'guide.glossary.loadoutTerm': 'Układ',
   'guide.glossary.lockoutDef':
-    'Dzienny limit największych powtarzalnych nagród. Każdy heroiczny loch wypłaca jedno ukończenie na dzień, rajd liczy tryb normalny i heroiczny osobno, a złupienie bossa świata uruchamia twoją blokadę. Ukończony przebieg dla pięciu graczy pozostaje otwarty dla własnej drużyny; zablokowane drzwi rajdu nie otworzą się ponownie aż do resetu.',
-  'guide.glossary.lockoutTerm': 'Blokada',
+    'Limit tego, jak często wypadają dla ciebie największe powtarzalne nagrody. Każdy heroiczny loch daje ci jedno ukończenie z łupem dziennie, każdy rajd liczy tryb normalny i heroiczny osobno, a złupienie bossa świata uruchamia twoją blokadę. Blokada łupów nigdy nie zamyka drzwi: wciąż możesz dołączyć do przebiegu jako pomocnik i zdobyć zaliczenie zabicia, nie losując żadnego przedmiotu, a złotem z końcowego bossa dzielisz się zawsze, gdy ktoś przy tym zabiciu wciąż może zebrać z niego łup.',
+  'guide.glossary.lockoutTerm': 'Blokada łupów',
   'guide.glossary.metersDef':
     'Okno tablicy wyników drużyny dla bieżącej walki: zadane obrażenia, wykonane leczenie i kto dzierży najwięcej zagrożenia, liczone dla każdego starcia. Otwórz je przypisanym klawiszem (domyślnie Shift+H).',
   'guide.glossary.metersTerm': 'Liczniki obrażeń',
@@ -15173,8 +15173,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Ukończ aktywne zadania',
   'devCommand.actions.raid.description': 'Wejdź bezpośrednio na arenę Nythraxis.',
   'devCommand.actions.raid.label': 'Wejdź do rajdu',
-  'devCommand.actions.raidreset.description': 'Wyczyść bieżące blokady rajdu.',
-  'devCommand.actions.raidreset.label': 'Zresetuj blokadę rajdu',
+  'devCommand.actions.raidreset.description': 'Wyczyść bieżące blokady łupów w rajdach.',
+  'devCommand.actions.raidreset.label': 'Zresetuj blokady łupów w rajdach',
   'devCommand.actions.resource.description': 'Uzupełnij manę, szał lub energię.',
   'devCommand.actions.resource.label': 'Przywróć zasób',
   'devCommand.actions.revive.description': 'Wskrześ przez zwykły proces wskrzeszenia.',
@@ -18173,11 +18173,11 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Kluczyk zapłonu: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Kluczyk zapłonu: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Zespół Riftbound pamięta przerwę, która go dokonała, {className}. Przynieś mi zespół i esencję przerw, a nauczę go zapamiętywać więcej.',
+    'Rozłamy zostawiają po sobie coś więcej niż ruinę, {className}. Na poziomie 20 możesz podjąć moje próby. Wygraj wyścig na każdej randze i wróć po jej Rdzeń. Zacznij od Oprawy Obręczy od jubilera. Każde ulepszenie wymaga Rdzenia i Osadzenia Szczeliny od skryby. Otwórz Kuźnię, aby odzyskać brakujący Rdzeń. Trzymaj obręcz w torbach, gdy pracuję.',
   'entities.npcs.riftwright_maelis.name': 'Maelis, rzemieślniczka Szczelin',
   'entities.npcs.riftwright_maelis.title': 'Mistrz Kuźni Szczeliny',
   'guide.riftsPage.forgeBody':
-    'Zespół, który zajmuje pierwsze miejsce w czystych mennicach, nie jest gotowy w momencie jego otrzymania. Riftwright Maelis, który prowadzi kuźnię na Łące Strażniczej na Farshore, w górę brzegu od Gullhaven, obok Uczonego Przekroczenia, będzie podnosił poziom swoich przedmiotów krok po kroku i umieszczał w gniazdach kolorowe klejnoty wpadające przez szczeliny, każdy kolor ma jedną ocenę bojową. Pełny zespół zabiera nowy klejnot w miejsce najstarszego, więc możesz go później dostroić. Wszystko to jest płacone w Esencji Szczeliny i klejnotach Szczeliny, w walucie kuźni, która wypada z bossów szczeliny i którą można swobodnie handlować, dzięki czemu znajomy może przekazać Ci esencję, której brakuje. Zdejmij opaskę, zanim jej ją przyniesiesz: ona pracuje nad tym, co masz w torbach, a nie robi nic, chyba że stoisz w jej kuźni.',
+    'Na poziomie 20 porozmawiaj z Maelis, rzemieślniczką Szczelin, na Łące Straży na Dalekim Wybrzeżu, w górę brzegu od Gullhaven. Przyjmij jej zadanie, wygraj wyścig Szczeliny rangi C i wróć po Rdzeń Szczeliny. Przynieś Oprawę Obręczy od jubilera, aby wykuć swoją Obręcz Wykutą w Szczelinie. Każde ulepszenie wymaga Rdzenia z kolejnego zadania wyścigowego i pasującego Osadzenia Szczeliny od skryby. Legendarny Pierścień Transcendencji daje Krok przez Szczelinę, który przenosi cię z powrotem do Kuźni. Maelis może wymienić twoją Oprawę albo pomóc ci odzyskać utraconą obręcz na jej dawnej randze. Każda obręcz ma cztery gniazda: dwa na klejnoty głównych atrybutów i dwa na klejnoty ocen bojowych. Klejnoty Szczeliny zdobywa się, wygrywając wyścigi Szczelin, w rangach od Pękniętych aż po Transcendentne, i można nimi swobodnie handlować. Osadzenie klejnotu zużywa Klamrę Oprawy, a wyjęcie go z powrotem zużywa Pieczęć Uwolnienia, do tego dochodzi opłata w Esencji Szczeliny zależna od rangi klejnotu. Gdy poznasz wzór transmutacji, Maelis może zmienić klejnot na kolor tego wzoru. Obręcz należy tylko do ciebie, jedna na postać. Starsze Obręcze Szczeliny wciąż działają i wciąż przyjmują trzy pierwotne klejnoty. Zdejmij obręcz, zanim jej ją przyniesiesz: Maelis pracuje na tym, co masz w torbach, i nie robi nic, jeśli nie stoisz przy jej kuźni.',
   'guide.riftsPage.forgeHeading': 'Kuźnia Szczeliny',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Przenosi rząd wzmocnień pod ramkę twojej jednostki zamiast nad nią. Ma znaczenie tylko wtedy, gdy wzmocnienia są wyświetlane na ramce gracza.',
@@ -18202,9 +18202,10 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Mapa instancji',
   'hudChrome.discord.queuePingsLabel':
     'Wyślij mi bezpośrednią wiadomość Discord, gdy pojawi się kolejka na polu bitwy lub arenie (wymaga połączonego konta Discord)',
-  'hudChrome.enchanting.riftGear': 'Zespoły Riftbound przyjmują klejnoty Rift, a nie zaklęcia.',
+  'hudChrome.enchanting.riftGear':
+    'Obręcze Szczeliny przyjmują klejnoty Szczeliny, a nie zaklęcia.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Punkty docelowe',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus za gniazdo dla zespołu Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Premia za gniazdo dla Obręczy Szczeliny',
   'hudChrome.lootExplorer.category.delve': 'Zagłęb się',
   'hudChrome.lootExplorer.category.dungeon': 'Loch',
   'hudChrome.lootExplorer.category.ground_object': 'Obiekt Świata',
@@ -18275,23 +18276,23 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Włożono klejnot do {name}; {gem} został zniszczony.',
   'hudChrome.riftForge.done.upgrade': 'Ulepszono {name}.',
   'hudChrome.riftForge.empty':
-    'Żadnego zespołu Riftbound w twoich torbach. Rankingowa Szczelina jako pierwsza wyczyści miętówki.',
+    'Brak Obręczy Szczeliny w twoich torbach. Pierwsze oczyszczenie rankingowej Szczeliny daje jedną.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Klejnot do gniazda',
   'hudChrome.riftForge.noGems': 'Żadnych klejnotów Rift w twoich torbach',
   'hudChrome.riftForge.reason.dead': 'Nie możesz tego zrobić będąc martwym.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Za mało Esencji Szczeliny.',
   'hudChrome.riftForge.reason.invalidGem': 'Nie masz takiego klejnotu Rift.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Ten zespół jest w pełni zmodernizowany.',
-  'hudChrome.riftForge.reason.notFound': 'Tego zespołu nie ma w twoich torbach.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Można stworzyć tylko bandę Riftbound.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Ta obręcz jest w pełni ulepszona.',
+  'hudChrome.riftForge.reason.notFound': 'Tej obręczy nie ma w twoich torbach.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Wykuć można tylko Obręcz Szczeliny.',
   'hudChrome.riftForge.reason.tooFar': 'Jesteś za daleko od Kuźni Szczeliny.',
   'hudChrome.riftForge.refused': 'Kuźnia odmówiła. Stań u Riftwrighta i spróbuj ponownie.',
   'hudChrome.riftForge.socketBtn': 'Gniazdo',
   'hudChrome.riftForge.socketReplaceHint':
     'Gniazda pełne: kolejna perełka zastępuje najstarszą, {gem}.',
   'hudChrome.riftForge.socketsNone': 'żadnych klejnotów',
-  'hudChrome.riftForge.subtitle': 'Zespoły Riftbound',
+  'hudChrome.riftForge.subtitle': 'Obręcze Szczeliny',
   'hudChrome.riftForge.title': 'Kuźnia Szczeliny',
   'hudChrome.riftForge.upgradeBtn': 'Uaktualnij do poziomu przedmiotu {level} (esencja {cost})',
   'hudChrome.riftForge.upgradeMax': 'W pełni zmodernizowany',
@@ -19783,7 +19784,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Receptury trenerskie pochodzą od miejscowych mistrzów, którzy uczą ich przy swoich stanowiskach. Zasada jest jedna: mistrz uczy receptury, gdy twój szczebel w profesji osiągnie własny szczebel receptury, i nic więcej jej nie ogranicza, ani poziom, ani archetyp. Drabiny wyposażenia i materiałów zużywalnych mają szczeble przy umiejętności 0, 25 i 50, a każde rzemiosło dodaje jeden pośredni szczebel 75, uczony przy swoim stanowisku, w Czarodziejstwa jest to Lucent Reagent obok dwóch receptur uroków na szczeblu 25. Dwie lekcje wędek Inżynierii kontynuują jej drabinę przy 75 i 125, więc nowy szczebel otwiera się wraz ze wzrostem twoich poziomów.\n\nOpłaty są jednorazowe i stałe dla szczebla: szczebel startowy jest darmowy, szczebel umiejętności 25 kosztuje {tier1} za recepturę, szczebel umiejętności 50 kosztuje {tier2}, a szczeble 75 i 125 mają własne opłaty wymienione przy każdej recepturze w tabeli. Musisz stać przy prawdziwym stanowisku mistrza, aby się szkolić, mobilne stanowisko nigdy się nie liczy. Zwykłe receptury terenowe i sześć receptur wykonywanych narzędzi lądowych nie wymagają szkolenia, każda postać zna je od początku.',
 
   'guide.professions.crucibleCollectionsBody':
-    'Każda z jedenastu kolekcji Tygla oferuje elementy na tors, pas i stopy, odpowiednie dla właściwego jej typu pancerza i roli. Dowolne dwa elementy aktywują jedyny bonus zestawu, nawet przed doskonaleniem, nie ma bonusu za trzy elementy. Każdy przedmiot zaczyna na poziomie przedmiotu 35 i kosztuje 3 Rdzenie Ostatniego Płomienia oraz zwykłe materiały zbierackie wysokiej jakości, więc para kosztuje sześć rdzeni przed opcjonalnym zakupem podręcznika. Do podstawowego rzemiosła nie potrzeba Rdzenia Wyrmfall, codziennego półproduktu ani Żaru wytwórcy. Na randze czwartej Doskonalenie podnosi budżet głównych statystyk do poziomu przedmiotu 38. Doskonalenie nadal korzysta z własnego cotygodniowego postępu Żaru, niezależnie od zdobycia i noszenia podstawowego wyposażenia.\n\nMożesz wymieniać rangi doskonalenia między dwiema kopiami z tej samej kolekcji przy odpowiednim stanowisku rzemieślniczym, przy umiejętności 125, żywy, bezczynny i poza walką. Rangi są zamieniane, nigdy kopiowane, a każde miejsce wyposażenia stosuje własną premię do statystyk Udoskonalonego przedmiotu. Wymiana nie kosztuje materiałów i nie ma czasu odnowienia. Obie kopie wiążą się z tobą, a ich indywidualne nazwy, zaklęcia i znaki twórców pozostają przy swoich pierwotnych przedmiotach.',
+    'Każda z jedenastu kolekcji Tygla oferuje elementy na tors, pas i stopy, odpowiednie dla właściwego jej typu pancerza i roli. Dowolne dwa elementy aktywują jedyny bonus zestawu, nawet przed doskonaleniem, nie ma bonusu za trzy elementy. Każdy przedmiot zaczyna na poziomie przedmiotu 35 i kosztuje 3 Rdzenie Ostatniego Płomienia oraz zwykłe materiały zbierackie wysokiej jakości, więc para kosztuje sześć rdzeni przed opcjonalnym zakupem podręcznika. Do podstawowego rzemiosła nie potrzeba Rdzenia Wyrmfall, codziennego półproduktu ani Żaru wytwórcy. Na randze czwartej Doskonalenie podnosi cały przedmiot do poziomu przedmiotu 41: jego główne statystyki, oceny, pancerz oraz Moc zaklęć lub Moc leczenia rosną do tego poziomu przedmiotu. Doskonalenie nadal korzysta z własnego cotygodniowego postępu Żaru, niezależnie od zdobycia i noszenia podstawowego wyposażenia.\n\nMożesz wymieniać rangi doskonalenia między dwiema kopiami z tej samej kolekcji przy odpowiednim stanowisku rzemieślniczym, przy umiejętności 125, żywy, bezczynny i poza walką. Rangi są zamieniane, nigdy kopiowane, a każde miejsce wyposażenia stosuje własną premię do statystyk Udoskonalonego przedmiotu. Wymiana nie kosztuje materiałów i nie ma czasu odnowienia. Obie kopie wiążą się z tobą, a ich indywidualne nazwy, zaklęcia i znaki twórców pozostają przy swoich pierwotnych przedmiotach.',
   'guide.professions.curveBodyRetunedFishing':
     'Zdobywanie umiejętności wszędzie podlega jednej zasadzie, czterostanowej Krzywej Mistrzostwa. Co {step} punktów umiejętności stanowi szczebel, a każda receptura jest oceniana względem twojego szczebla: na twoim szczeblu albo powyżej daje pełny przyrost, o jeden szczebel niżej połowę, o dwa szczeble niżej ćwierć, a o trzy lub więcej szczebli niżej nic.\n\nOkno rzemiosła nanosi to bezpośrednio na listę receptur w klasycznych kolorach: pomarańczowy oznacza pełny przyrost, żółty zmniejszony, zielony strużkę, a szary brak. Przyrosty są deterministyczne, nigdy nie zależą od rzutu na rozwój umiejętności, więc to samo rzemiosło na tym samym szczeblu zawsze przesuwa umiejętność dokładnie o tę samą wartość, a receptura zmieniająca kolor na żółty podpowiada, by wyszkolić następny szczebel.\n\nZbieractwo korzysta z tej samej krzywej i tego samego kroku szczebla, ale porównuje się z węzłem zamiast z recepturą: łatwe węzły szarzeją, gdy je przerastasz, a bogatsze węzły późniejszych stref kończą wspinaczkę. Wędkarstwo ma własny harmonogram: 0,08 punktu za połów poniżej biegłości 50, 0,05 do 100, 0,04 do 150 i 0,03 do 200, a śmieciowe połowy od 100 nie uczą już niczego.',
   'guide.professions.deedsBody':
@@ -19797,7 +19798,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     'Ukończenie szczytowego przedmiotu nie kończy jego historii. Właściciel z umiejętnością 125 w profesji, która go wytworzyła, może podnieść go o cztery rangi doskonalenia. Każda próba zużywa jeden Żar wytwórcy, jedną Rozszczepioną esencję i jedną Oprawę pryzmatycznego szkła, a udaje się cztery razy na pięć. Porażka zużywa materiały i nic więcej: przedmiot nigdy nie zostaje uszkodzony ani zdegradowany. Pierwsza próba wiąże go z osobą, która go doskonali, więc egzemplarz przeznaczony na sprzedaż należy sprzedać przed rozpoczęciem pracy. Udoskonalony przedmiot otrzymuje premię do statystyk względem podstawy. Właśnie takiego przedmiotu wymaga Świetlisty Wlew: jedyne zaklęcie oznaczone na stronie Czarodziejstwa jako wymagające Udoskonalonego przedmiotu nie przyjmie niczego słabszego.\n\nŚcieżkę można rozpocząć o jedną rangę wyżej. Mistrzowskie wykonanie szczytowego przedmiotu nie może podnieść jego jakości, ponieważ jest już na najwyższym szczeblu swojej drabiny. Zamiast tego daje przewagę na starcie: przedmiot opuszcza stanowisko z pierwszą rangą doskonalenia, więc pozostają trzy rangi zamiast czterech. To ten sam rzut i te same szanse, które publikuje sekcja Mistrzowskich wykonań na każdej stronie profesji, wykorzystane do uzyskania rangi zamiast jakości.',
   'guide.professions.promotionBody':
-    'Ostatnim krokiem jest pomarańczowy awans i właśnie temu służy Akt stworzenia. Przynieś Udoskonalony przedmiot oraz jeden Akt stworzenia, dokument wytwarzany przez kaligrafa z umiejętnością 125, a przedmiot stanie się legendarny i otrzyma wybraną przez ciebie nazwę. Nie ma tu rzutu: awans jest deterministyczny, statystyki w ogóle się nie zmieniają, zmieniają się tylko nazwa i kolor. Aktem można handlować, więc skryba i osoba nosząca przedmiot nie muszą być tą samą osobą. Limit rodziny ma jeszcze jedną zasadę: spośród dwóch mistrzowsko kutych przedmiotów postać może nosić najwyżej jeden legendarny.',
+    'Ostatnim krokiem jest pomarańczowy awans i właśnie temu służy Akt stworzenia. Przynieś Udoskonalony przedmiot oraz jeden Akt stworzenia, dokument wytwarzany przez kaligrafa z umiejętnością 125, a przedmiot stanie się legendarny i otrzyma wybraną przez ciebie nazwę. Nie ma tu rzutu: awans jest deterministyczny, statystyki w ogóle się nie zmieniają, zmieniają się tylko nazwa i kolor. Aktem można handlować, więc skryba i osoba nosząca przedmiot nie muszą być tą samą osobą, a oba mistrzowsko kute przedmioty postaci mogą być legendami z własną nazwą.',
   'guide.professions.ringBody':
     'Każde rzemiosło na pierścieniu kończy się przy umiejętności 125: Wytwarzanie Broni, Wytwarzanie Pancerzy, Jubilerstwo, Kaligrafia, Krawiectwo, Garbarstwo, Gotowanie, Alchemia, Inżynieria i Czarodziejstwo. Po osiągnięciu limitu profesja nadal działa, zbiory wciąż dają plony, rzemiosło nadal się rozstrzyga i wciąż może dojść do mistrzowskiego wykonania, zatrzymuje się tylko liczba. Wybierz kartę poniżej, aby zobaczyć pełne tabele receptur i liczby danej profesji.',
   'guide.professions.ringWaveNote':
@@ -19837,7 +19838,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Twoje zawody tworzą koło. Dostosuj się do sąsiedniej pary, a te dwa rzemiosła staną się nieograniczonymi specjalizacjami, jedno rzemiosło na kole stanie się hobby z rzadkim ograniczeniem, a reszta pozostaje uśpiona: ich wiedza zostaje zachowana, ale ograniczona wspólnie, dopóki nie podejmiesz ich ponownie.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Jednostka osiąga swój pierwszy poziom z umiejętnością {skill}, a każdy poziom ulepsza to, co może wytworzyć. Ale rzemiosło może pokonać rzadkie prace tylko wtedy, gdy jest jedną z twoich dwóch specjalizacji.',
-  'hudChrome.finder.lockoutWeekly': 'Cotygodniowa blokada każdego bossa',
+  'hudChrome.finder.lockoutWeekly': 'Cotygodniowa blokada łupów na każdego bossa',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (leczy sojuszników)',
   'hudChrome.finder.mech.anvils_decree':
     'Dekret Anvila (trzy uderzenia młotem na cały najazd, leczenie poprzez)',
@@ -20792,7 +20793,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Przydatne wyposażenie ze statystykami pasującymi do wybranej specjalizacji. Ogólne nagrody pozostają widoczne. Szanse na łup uwzględniają pełną tabelę łupów.',
   'hudChrome.adventureGuide.raidTravel':
-    'Zbierz rajd, przejrzyj starcia i sprawdź swoją blokadę przed wejściem.',
+    'Zbierz rajd, przejrzyj starcia i sprawdź swoją blokadę łupów przed wejściem.',
   'hudChrome.adventureGuide.reset': 'Wyczyść filtry',
   'hudChrome.adventureGuide.search': 'Szukaj przygód',
   'hudChrome.adventureGuide.soloTravel':

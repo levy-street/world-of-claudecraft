@@ -917,7 +917,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dungeons',
   'character.lockoutRaids': 'Schlachtzüge',
   'character.lockoutWorldBosses': 'Weltbosse',
-  'character.lockouts': 'Sperren ({count})',
+  'character.lockouts': 'Beutesperren ({count})',
   'hud.core.deathRecap': 'Rückblick',
   'hud.core.deathRecapClose': 'Schließen',
   'hud.core.deathRecapCrit': 'Krit',
@@ -4489,7 +4489,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Ehre ist das, was das Kämpfen gegen andere Spieler auszahlt, und die Ehrenquartiermeister, WUT in Eastbrook und Kriegsmarschall Draven Kole in Highwatch, führen die Kriegsführungsläden, die man allein mit Ehre kauft: ganze Rüstungsfamilien, Schmuck und Waffen, die kein Münzhändler führt. Die Seite Arena und PvP behandelt, wie du die Ehre selbst verdienst.',
   'guide.gear.sourcesRifts':
-    'Risse fügen dir eine weitere Quelle hinzu, sobald du die Höchststufe erreicht hast, und ein Riss ist ein Rennen: Die Gruppe, die ihn zuerst bereinigt, gewinnt seine Belohnungen. Diese erste Bereinigung zahlt Ausrüstung obendrauf zu allem, was der Lauf sonst hinterlässt, darunter einen rissgebundenen Reif, zugeschnitten auf deine Klassenrolle, einen Ring, den du sonst nirgends in der Welt findest. Eine Gruppe, die als Zweite fertig wird, schließt ihren eigenen Lauf trotzdem ab und behält die Anerkennung für die Bereinigung; was sie verliert, sind die Erstbereinigungs-Belohnungen. Die Seite zu den Rissen behandelt das Rennen selbst.',
+    'Risse fügen dir eine weitere Quelle hinzu, sobald du die Höchststufe erreicht hast, und ein Riss ist ein Rennen: Die Gruppe, die ihn zuerst bereinigt, gewinnt seine Belohnungen. Nimm vor dem Rennen eine Prüfung von Rissschmiedin Maelis an. Gewinne auf dem geforderten Rang und kehre zu ihr zurück, um einen Kern zu erhalten, mit dem du deinen Rissgeschmiedeten Ring schmiedest oder aufwertest. Eine Gruppe, die als Zweite fertig wird, schließt ihren eigenen Lauf trotzdem ab und behält die Anerkennung für die Bereinigung; was sie verliert, sind die Erstbereinigungs-Belohnungen. Die Seite zu den Rissen behandelt das Rennen selbst.',
   'guide.glossary.chronicleDef':
     'Die eigene Sammlung von Taten einer Zone, zusammengetragen in Kapiteln von einem ortsansässigen Chronisten. Du kannst die Kapitel in der Reihenfolge angehen, die dir zusagt.',
   'guide.glossary.chronicleTerm': 'Chronik',
@@ -4793,7 +4793,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Jeder Riss trägt den Rang C, B, A oder S, und der Rang steht schon in der Ankündigung, also weißt du, worauf du dich einlässt, bevor du die Stadt verlässt. C ist der mildeste, B und A steigern sich von dort aus, und S ist das Härteste, was ein Riss sein kann. Der Rang ist der Regler, der bestimmt, wie gemein die Ebenen sind, und die härteren Ränge zahlen entsprechend mehr, nimm also den, den deine Gruppe wirklich halten kann.',
   'guide.riftsPage.ranksHeading': 'Die vier Ränge',
   'guide.riftsPage.rewardsBody':
-    'Einen Riss zu versiegeln, nicht bloß ihn zu überstehen, ist das, was sich lohnt. Bringt ihr den Riss als Erste zu Fall, zahlt er wie der instanzierte Inhalt, neben dem sein Rang steht, sodass die härteren Ränge den härteren Lauf wert sind. Das Versiegeln legt außerdem jedem, der dabei war, einen Rissgebundenen Reif in die Hand, zugeschnitten auf die Rolle deiner Klasse und persönlich an dich gebunden, dazu Riss-Essenz in deinen Taschen, und bei den härteren Rängen obendrauf Riss-Edelsteine. Neben dem Weg zurück hinterlässt das, was am Grund wartet, einen versiegelten Hort, den deine Gruppe für zusätzliche Beute aufknacken kann, mit demselben Pfad der Stifte, den du von Tiefgang-Truhen kennst, sodass eine saubere, geduldige Arbeit sich mehr lohnt als eine hastige. Nichts davon erreicht eine Gruppe, die als Zweite ankommt: Ein verlorenes Rennen lässt dir nur, was von den Gegnern auf dem Weg nach unten gefallen ist. Das Buch der Taten ist die Ausnahme, es zählt deinen Abschluss so oder so, mit einer Tat für den Abschluss deines ersten Risses und einer weiteren für die Bezwingung eines Risses vom Rang S.',
+    'Einen Riss zu versiegeln, nicht bloß ihn zu überstehen, ist das, was sich lohnt. Bringt ihr den Riss als Erste zu Fall, zahlt er wie der instanzierte Inhalt, neben dem sein Rang steht, sodass die härteren Ränge den härteren Lauf wert sind. Jeder Sieger erhält Riss-Essenz und eine Chance auf Riss-Edelsteine. Manchmal hinterlässt der Boss an seiner Leiche ein Umwandlungsmuster oder ein Stück aus seinem Schatz. Neben dem Weg zurück hinterlässt das, was am Grund wartet, einen versiegelten Hort, den deine Gruppe für zusätzliche Beute aufknacken kann, mit demselben Pfad der Stifte, den du von Tiefgang-Truhen kennst, sodass eine saubere, geduldige Arbeit sich mehr lohnt als eine hastige. Nichts davon erreicht eine Gruppe, die als Zweite ankommt: Ein verlorenes Rennen lässt dir nur, was von den Gegnern auf dem Weg nach unten gefallen ist. Das Buch der Taten ist die Ausnahme, es zählt deinen Abschluss so oder so, mit einer Tat für den Abschluss deines ersten Risses und einer weiteren für die Bezwingung eines Risses vom Rang S.',
   'guide.riftsPage.rewardsHeading': 'Was du davonträgst',
   'guide.riftsPage.trackerBody':
     'Solange du drinnen bist, hält dich ein schmaler Streifen auf deinem Bildschirm orientiert: auf welcher Ebene du bist, von wie vielen insgesamt, und ein laufender Countdown. Lies diesen Countdown genau, denn er zählt nicht deinen Lauf herunter. Er zählt herunter, bis sich der Eingang draußen in der Welt schließt. Bist du erst einmal drin, spielt deine Gruppe den Riss in ihrem eigenen Tempo aus, so lange es auch dauert, doch erreicht die Uhr null, ist der Weg hinein für alle verschwunden, also überleg es dir zweimal, kurz vor Ablauf noch nach draußen zu treten.',
@@ -6806,9 +6806,9 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Stufe {level} {className}',
   'hudChrome.finder.levelOne': 'Stufe {level}',
   'hudChrome.finder.levels': 'Stufen {min} bis {max}',
-  'hudChrome.finder.lockedFor': 'Gesperrt fur etwa {minutes} Min.',
-  'hudChrome.finder.lockoutDaily': 'Tagliche Sperre fur den Endgegner',
-  'hudChrome.finder.lockoutNone': 'Keine Sperre',
+  'hudChrome.finder.lockedFor': 'Beute gesperrt für etwa {minutes} Min.',
+  'hudChrome.finder.lockoutDaily': 'Tägliche Beutesperre für den Endgegner',
+  'hudChrome.finder.lockoutNone': 'Keine Beutesperre',
   'hudChrome.finder.lootChance': 'Zusatzliche Beutemoglichkeiten:',
   'hudChrome.finder.lootGuaranteed': 'Eines davon fallt immer:',
   'hudChrome.finder.lootHeroic': 'Heroischer Bonus, eines davon fallt immer:',
@@ -7255,7 +7255,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Du kannst Instanzen nicht zurücksetzen, solange sich noch Beute darin befindet.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Alle Instanzen zurücksetzen?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Damit gibst du deine leeren Instanzen auf, sodass der nächste Durchlauf auf der gewählten Schwierigkeit frisch beginnt. Sperren bleiben unverändert. Spieler im Inneren oder nicht abgeholte Beute verhindern das Zurücksetzen.',
+    'Damit gibst du deine leeren Instanzen auf, sodass der nächste Durchlauf auf der gewählten Schwierigkeit frisch beginnt. Beutesperren bleiben unverändert. Spieler im Inneren oder nicht abgeholte Beute verhindern das Zurücksetzen.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Instanzen zurücksetzen',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Instanzen können nur einmal alle 5 Minuten zurückgesetzt werden.',
@@ -8269,7 +8269,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Deine Aufgabe ist erledigt. Kehre zu Marschall Redbrook zurück und tippe auf die Schaltfläche Benutzen, um sie abzugeben.',
   'hudChrome.tutorial.doneBodyTouch':
     'Du beherrschst die Grundlagen, {name}. Das Eastbrook-Tal liegt bereit, von dir erkundet zu werden. Tippe auf Mehr und dann auf Questlog, um jederzeit dein Questlog einzusehen. Gute Jagd.',
-  'hudChrome.raidLockout.title': 'Schlachtzug-Sperren',
+  'hudChrome.raidLockout.title': 'Schlachtzug-Beutesperren',
   'hudChrome.raidLockout.allReady': 'Alle Schlachtzüge bereit',
   'hudChrome.raidLockout.daysHours': '{d}T {h}Std',
   'hudChrome.raidLockout.hoursMinutes': '{h}Std {m}Min',
@@ -14125,7 +14125,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Wähle den Schwierigkeitsgrad, bevor deine Gruppe die Instanz beansprucht: Tippe /dungeon heroic, oder wähle Dungeon-Schwierigkeit festlegen im Menü deines eigenen Porträts. Allein stellst du sie selbst ein; in einer Gruppe kann das nur der Anführer, und die Wahl gilt für alle und wird an der Tür festgelegt, sodass ein Durchgang das bleibt, als was er beansprucht wurde.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Normale Dungeons lassen sich den ganzen Tag lang laufen. Der heroische Modus verlangt Geduld: Die Tötung des Endbosses beschränkt alle im Durchgang auf einen heroischen Abschluss dieses Dungeons pro Tag, und der Schlachtzug führt für jeden Schwierigkeitsgrad eine eigene Tagessperre. Auf einem Live-Reich enden alle Tagessperren gemeinsam zur nächtlichen Zurücksetzungsstunde des Reichs, ein Abschluss kurz vor dieser Stunde und einer kurz danach fallen also auf zwei verschiedene Tage; spielst du stattdessen offline in deinem Browser, läuft eine Sperre schlicht einen Tag nach deiner eigenen Tötung ab. Ein abgeschlossener Fünf-Spieler-Durchgang bleibt seiner eigenen Gruppe für Leichenläufe und Beute offen, sodass niemand von dem ausgesperrt wird, was er dort verdient hat. Der Schlachtzug ist strenger: Hat seine Tötung dich einmal gesperrt, bleibt die Tür bis zur Zurücksetzung verschlossen, und der einzige Weg zurück hindurch ist ein Leichenlauf von jemandem, der in genau dem Durchgang gefallen ist, der ihn gesperrt hat, ein lebender Schlachtzügler, der hinausgeht, ist also für den Tag hinausgegangen. Sammle deine Beute ein, bevor du die Arena verlässt. Jede dieser Sperren gehört dem Charakter, der sie sich eingehandelt hat, ein Abschluss auf deinem Hauptcharakter lässt deine anderen Charaktere also frei.',
+    'Normale Dungeons lassen sich den ganzen Tag lang laufen. Der heroische Modus verlangt Geduld: Die Tötung des Endbosses gibt allen im Durchgang für den Tag eine Beutesperre für diesen heroischen Dungeon, und jeder Schlachtzug führt für jeden Schwierigkeitsgrad eine eigene Beutesperre, je nach Schlachtzug täglich oder wöchentlich. Auf einem Live-Reich enden alle täglichen Beutesperren gemeinsam zur nächtlichen Zurücksetzungsstunde des Reichs, ein Abschluss kurz vor dieser Stunde und einer kurz danach fallen also auf zwei verschiedene Tage; spielst du stattdessen offline in deinem Browser, läuft eine Beutesperre schlicht einen Tag nach deiner eigenen Tötung ab. Eine Beutesperre verschließt niemals die Tür. Geh mit einer beliebigen Gruppe als Helfer wieder hinein, dann kämpfst du an ihrer Seite und bekommst die Tötung angerechnet, würfelst aber um keinen Gegenstand, bis deine Sperre abgelaufen ist. Hilfst du einem Spieler, der noch plündern darf, den Durchgang bis zu seinem Endboss zu bringen, teilst du auch das Gold dieser Tötung; eine Gruppe nur aus Helfern erhält aus der Tötung nichts, und die fallenden Gegenstände richten sich nach den Spielern, die noch um sie würfeln dürfen. Jede dieser Beutesperren gehört dem Charakter, der sie sich eingehandelt hat, ein Abschluss auf deinem Hauptcharakter lässt deine anderen Charaktere also frei.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroische Bosse lassen die Beute fallen, die du kennst, verbessert und im Tooltip als Heroisch gekennzeichnet, und der Endboss jedes Durchgangs fügt Epics hinzu, die es sonst nirgends gibt. Diese letzte Tötung hinterlässt zudem für jeden Teilnehmer Heroische Marken: eine Währung, die du bei Quartiermeister Vex in Highwatch ausgibst, dessen Theke ein Regal voller Ringe und Anhänger ist, das nichts als der Nachweis der heroischen Tiefen kaufen kann.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Heroische Marken und verbesserte Beute',
@@ -14157,8 +14157,8 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Eine gespeicherte Talentverteilung, bis zu zehn davon. Jede merkt sich ihre Reihenwahlen und ihre Aktionsleiste und kann sich auch die Ausrüstung merken, die du getragen hast, sodass ein Wechsel des Builds ein Klick ist statt jede Reihe neu zu setzen.',
   'guide.glossary.loadoutTerm': 'Loadout',
   'guide.glossary.lockoutDef':
-    'Eine Tagesgrenze für die größten wiederholbaren Belohnungen. Jeder heroische Dungeon zahlt einen Abschluss pro Tag aus, der Schlachtzug führt Normal und Heroisch getrennt, und das Plündern eines Weltbosses startet deine. Ein abgeschlossener Fünf-Spieler-Durchgang bleibt seiner eigenen Gruppe offen; die gesperrte Schlachtzugstür öffnet sich erst zur Zurücksetzung wieder.',
-  'guide.glossary.lockoutTerm': 'Sperre',
+    'Eine Grenze dafür, wie oft die größten wiederholbaren Belohnungen für dich fallen. Jeder heroische Dungeon gewährt dir einen Abschluss mit Beute pro Tag, jeder Schlachtzug führt Normal und Heroisch getrennt, und das Plündern eines Weltbosses startet deine. Eine Beutesperre versperrt niemals die Tür: Du kannst dich weiterhin als Helfer einem Durchgang anschließen und bekommst die Tötung angerechnet, würfelst aber um keinen Gegenstand, und du teilst das Gold des Endbosses, sobald jemand bei dieser Tötung noch plündern darf.',
+  'guide.glossary.lockoutTerm': 'Beutesperre',
   'guide.glossary.metersDef':
     'Das Anzeigefenster der Gruppe für den aktuellen Kampf: verursachter Schaden, gewirkte Heilung und wer die meiste Bedrohung hält, je Begegnung geführt. Öffne es mit seiner Tastenbelegung (standardmäßig Shift+H).',
   'guide.glossary.metersTerm': 'Schadensmesser',
@@ -14754,8 +14754,8 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Aktive Quests abschließen',
   'devCommand.actions.raid.description': 'Die Nythraxis-Arena direkt betreten.',
   'devCommand.actions.raid.label': 'Schlachtzug betreten',
-  'devCommand.actions.raidreset.description': 'Aktuelle Schlachtzugssperren zurücksetzen.',
-  'devCommand.actions.raidreset.label': 'Schlachtzugssperren zurücksetzen',
+  'devCommand.actions.raidreset.description': 'Aktuelle Schlachtzugs-Beutesperren zurücksetzen.',
+  'devCommand.actions.raidreset.label': 'Schlachtzugs-Beutesperren zurücksetzen',
   'devCommand.actions.resource.description': 'Mana, Wut oder Energie auffüllen.',
   'devCommand.actions.resource.label': 'Ressource wiederherstellen',
   'devCommand.actions.revive.description': 'Über den normalen Wiederbelebungsablauf zurückkehren.',
@@ -18897,11 +18897,11 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Zündschlüssel: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Zündschlüssel: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Eine Riftbound-Band erinnert sich an den Durchbruch, der es geschafft hat, {className}. Bring mir die Band und die Essenz, die die Pausen vergießen, und ich werde ihr beibringen, sich mehr zu erinnern.',
+    'Die Brüche hinterlassen mehr als Verwüstung, {className}. Ab Stufe 20 kannst du dich meinen Prüfungen stellen. Gewinne auf jedem Rang das Rennen und kehre für seinen Kern zurück. Beginne mit einer Ringfassung von einem Juwelenschleifer. Jede Aufwertung erfordert einen Kern und eine Rissfassung von einem Schreiber. Öffne die Schmiede, um einen fehlenden Kern zurückzuholen. Behalte den Ring in deinen Taschen, während ich arbeite.',
   'entities.npcs.riftwright_maelis.name': 'Rissschmiedin Maelis',
   'entities.npcs.riftwright_maelis.title': 'Rift-Schmiedemeister',
   'guide.riftsPage.forgeBody':
-    'Das Band, das als Erstes klar prägt, ist noch nicht fertig, wenn Sie es erhalten. Riftwright Maelis, der eine Schmiede in der Watch Meadow auf dem Farshore unterhält, oberhalb von Gullhaven neben dem Breach Scholar, wird seine Gegenstandsstufe Schritt für Schritt erhöhen und die farbigen Edelsteine, die die Risse fallen lassen, in seine Fassungen einsetzen, jede Farbe hat eine Kampfwertung. Eine vollständige Band ersetzt den ältesten durch einen neuen Edelstein, sodass Sie ihn später neu stimmen können. All das wird in Rift-Essenz und Rift-Edelsteinen bezahlt, der Schmiedewährung, die von Rift-Bossen fällt und frei gehandelt werden kann, sodass ein Freund dir die Essenz geben kann, die dir fehlt. Nimm das Band ab, bevor du es ihr bringst: Sie arbeitet mit dem, was in deinen Taschen ist, und sie tut überhaupt nichts, es sei denn, du stehst an ihrer Schmiede.',
+    'Sprich ab Stufe 20 mit Rissschmiedin Maelis auf der Wachwiese an der Fernküste, die Küste hinauf von Gullhaven. Nimm ihre Quest an, gewinne ein Rissrennen des Rangs C und kehre für einen Risskern zurück. Bring eine Ringfassung von einem Juwelenschleifer mit, um deinen Rissgeschmiedeten Ring zu schmieden. Jede Aufwertung erfordert einen Kern aus der nächsten Rennquest und eine passende Rissfassung von einem Schreiber. Der legendäre Ring der Transzendenz gewährt Rissgang, der dich zur Schmiede zurückbringt. Maelis kann deine Fassung ersetzen oder dir helfen, einen verlorenen Ring auf seinem früheren Rang wiederherzustellen. Jeder Ring hat vier Sockel, zwei für Edelsteine der Hauptattribute und zwei für Edelsteine der Kampfwertungen. Riss-Edelsteine erhältst du durch gewonnene Rissrennen, in Rängen von Gesprungen bis Transzendent, und sie sind frei handelbar. Das Einsetzen eines Edelsteins verbraucht eine Fassungsspange und das Herausnehmen ein Lösesiegel, dazu kommt eine Gebühr in Riss-Essenz, die vom Rang des Edelsteins abhängt. Sobald du ein Umwandlungsmuster erlernt hast, kann sie einen Edelstein in die Farbe dieses Musters umwandeln. Ein Ring gehört allein dir, einer pro Charakter. Die älteren Rissgebundenen Reife funktionieren weiterhin und nehmen weiterhin die drei ursprünglichen Edelsteine auf. Nimm den Ring ab, bevor du ihn ihr bringst: Sie arbeitet mit dem, was in deinen Taschen ist, und sie tut überhaupt nichts, es sei denn, du stehst an ihrer Schmiede.',
   'guide.riftsPage.forgeHeading': 'Die Rissschmiede',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Verschiebt die Stärkungszauberleiste unter dein Einheitenfenster statt darüber. Wirkt nur, solange Stärkungszauber am Spielerfenster angezeigt werden.',
@@ -18928,9 +18928,9 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.discord.queuePingsLabel':
     'Sende mir eine Discord-Direktnachricht, wenn meine Schlachtfeld- oder Arena-Warteschlange auftaucht (erfordert ein verknüpftes Discord-Konto)',
   'hudChrome.enchanting.riftGear':
-    'Riftbound-Bands erhalten Rift-Edelsteine, keine Verzauberungen.',
+    'Rissgebundene Reife nehmen Riss-Edelsteine auf, keine Verzauberungen.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Zielpunkte',
-  'hudChrome.itemTooltip.riftGemSocket': 'Sockelbonus für ein Riftbound-Band',
+  'hudChrome.itemTooltip.riftGemSocket': 'Sockelbonus für einen Rissgebundenen Reif',
   'hudChrome.lootExplorer.category.delve': 'Tauchen Sie ein',
   'hudChrome.lootExplorer.category.dungeon': 'Kerker',
   'hudChrome.lootExplorer.category.ground_object': 'Weltobjekt',
@@ -19003,24 +19003,24 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Einen Edelstein in {name} eingesteckt; {gem} wurde zerstört.',
   'hudChrome.riftForge.done.upgrade': '{name} aktualisiert.',
   'hudChrome.riftForge.empty':
-    'Kein Riftbound-Band in Ihren Taschen. Ein Rift-Ranglistenspieler, der als Erster klarkommt, prägt einen.',
+    'Kein Rissgebundener Reif in deinen Taschen. Die erste Bereinigung eines Risses mit Rang bringt einen hervor.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Edelstein zum Sockel',
   'hudChrome.riftForge.noGems': 'Keine Rift-Juwelen in deinen Taschen',
   'hudChrome.riftForge.reason.dead': 'Das kann man nicht tun, wenn man tot ist.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Nicht genug Rift-Essenz.',
   'hudChrome.riftForge.reason.invalidGem': 'Du hast kein solches Rift-Juwel.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Diese Band ist vollständig aufgerüstet.',
-  'hudChrome.riftForge.reason.notFound': 'Diese Band ist nicht in euren Taschen.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Nur ein Riftbound-Band kann geschmiedet werden.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Dieser Reif ist vollständig aufgewertet.',
+  'hudChrome.riftForge.reason.notFound': 'Dieser Reif ist nicht in deinen Taschen.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Nur ein Rissgebundener Reif kann geschmiedet werden.',
   'hudChrome.riftForge.reason.tooFar': 'Du bist zu weit von der Rift Forge entfernt.',
   'hudChrome.riftForge.refused':
     'Die Schmiede lehnte ab. Stellen Sie sich zum Riftwright und versuchen Sie es erneut.',
-  'hudChrome.riftForge.socketBtn': 'Steckdose',
+  'hudChrome.riftForge.socketBtn': 'Sockeln',
   'hudChrome.riftForge.socketReplaceHint':
-    'Steckdosen voll: Der nächste Edelstein ersetzt den ältesten, {gem}.',
+    'Sockel voll: Der nächste Edelstein ersetzt den ältesten, {gem}.',
   'hudChrome.riftForge.socketsNone': 'keine Edelsteine',
-  'hudChrome.riftForge.subtitle': 'Riftbound-Bänder',
+  'hudChrome.riftForge.subtitle': 'Rissgebundene Reife',
   'hudChrome.riftForge.title': 'Rissschmiede',
   'hudChrome.riftForge.upgradeBtn': 'Upgrade auf Gegenstandsebene {level} ({cost}-Essenz)',
   'hudChrome.riftForge.upgradeMax': 'Vollständig aufgerüstet',
@@ -20535,7 +20535,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Trainerrezepte kommen von den ansässigen Meistern und werden an ihren Stationen gelehrt. Die Regel ist eine Zeile: Ein Meister lehrt ein Rezept, sobald deine Stufe im Beruf die eigene Stufe des Rezepts erreicht hat, und nichts anderes sperrt es, weder deine Stufe noch dein Archetyp. Die Leitern für Ausrüstung und Verbrauchsgüter haben Stufen bei Fertigkeit 0, 25 und 50, und jeder Beruf fügt eine Zwischenstufe 75 darüber hinzu, die an seiner Station gelehrt wird. Bei Verzauberung ist es das Leuchtende Reagenz neben den beiden Amulettrezepten der Stufe 25. Die beiden Angelrutenlektionen der Ingenieurskunst setzen die Leiter bei 75 und 125 fort, sodass eine neue Stufe aufgeht, sobald deine Bänder steigen.\n\nGebühren sind einmalig und je Stufe pauschal: Die Anfangsstufe ist kostenlos, die Stufe 25 kostet {tier1} pro Rezept, die Stufe 50 {tier2}, und die Stufen 75 und 125 darüber haben ihre eigenen Gebühren, die neben jedem Rezept in der Tabelle stehen. Du musst zum Trainieren an der tatsächlichen Station des Meisters stehen, und eine mobile Station zählt nie. Die gewöhnlichen Feldrezepte und die sechs hergestellten Landwerkzeugrezepte brauchen überhaupt kein Training; jeder Charakter kennt sie von Anfang an.',
   'guide.professions.crucibleCollectionsBody':
-    'Jede der elf Schmelztiegel-Sammlungen bietet Brust-, Taillen- und Fußstücke mit eigener Rüstung und eigenem Rollenprofil. Zwei beliebige Teile aktivieren den einzigen Setbonus, schon vor der Perfektionierung; einen Dreierbonus gibt es nicht. Jedes Stück beginnt auf Gegenstandsstufe 35 und kostet 3 Kerne der Letzten Flamme plus gewöhnliche hochwertige Sammelmaterialien, also kostet ein Paar sechs Kerne vor dem optionalen Handbuchkauf. Kein Wyrmfall-Kern, keine tägliche Zwischenarbeit und keine Handwerker-Glut ist für die Grundherstellung nötig. Auf Rang vier hebt Perfektionierung das Primärwertebudget auf Gegenstandsstufe 38. Die Perfektionierung folgt weiterhin ihrer eigenen wöchentlichen Glutprogression, unabhängig davon, ob du die Grundausrüstung erhältst und trägst.\n\nDu kannst Perfektionsränge zwischen zwei Kopien derselben Sammlung an der passenden Handwerksstation tauschen, mit Fertigkeit 125, solange du lebst, untätig und außerhalb des Kampfes bist. Die Ränge werden getauscht, niemals vervielfacht, und jeder Platz wendet seinen eigenen Perfektionsbonus an. Der Tausch kostet kein Material und hat keine Abklingzeit. Beide Kopien binden sich an dich; ihre individuellen Namen, Verzauberungen und Herstellerzeichen bleiben bei ihren ursprünglichen Gegenständen.',
+    'Jede der elf Schmelztiegel-Sammlungen bietet Brust-, Taillen- und Fußstücke mit eigener Rüstung und eigenem Rollenprofil. Zwei beliebige Teile aktivieren den einzigen Setbonus, schon vor der Perfektionierung; einen Dreierbonus gibt es nicht. Jedes Stück beginnt auf Gegenstandsstufe 35 und kostet 3 Kerne der Letzten Flamme plus gewöhnliche hochwertige Sammelmaterialien, also kostet ein Paar sechs Kerne vor dem optionalen Handbuchkauf. Kein Wyrmfall-Kern, keine tägliche Zwischenarbeit und keine Handwerker-Glut ist für die Grundherstellung nötig. Auf Rang vier hebt Perfektionierung das gesamte Stück auf Gegenstandsstufe 41: Primärwerte, Wertungen, Rüstung sowie Zaubermacht oder Heilkraft wachsen alle auf diese Gegenstandsstufe. Die Perfektionierung folgt weiterhin ihrer eigenen wöchentlichen Glutprogression, unabhängig davon, ob du die Grundausrüstung erhältst und trägst.\n\nDu kannst Perfektionsränge zwischen zwei Kopien derselben Sammlung an der passenden Handwerksstation tauschen, mit Fertigkeit 125, solange du lebst, untätig und außerhalb des Kampfes bist. Die Ränge werden getauscht, niemals vervielfacht, und jeder Platz wendet seinen eigenen Perfektionsbonus an. Der Tausch kostet kein Material und hat keine Abklingzeit. Beide Kopien binden sich an dich; ihre individuellen Namen, Verzauberungen und Herstellerzeichen bleiben bei ihren ursprünglichen Gegenständen.',
   'guide.professions.curveBodyRetunedFishing':
     'Fertigkeitsgewinn folgt überall einer Regel, der vierstufigen Meisterschaftskurve. Alle {step} Fertigkeitspunkte sind eine Stufe, und jedes Rezept wird danach bewertet, wo es im Verhältnis zu deiner Stufe liegt: auf oder über deiner Stufe gewährt es den vollen Gewinn, eine Stufe darunter die Hälfte, zwei darunter ein Viertel und drei oder mehr darunter überhaupt nichts.\n\nDas Handwerksfenster malt dies direkt auf die Rezeptliste in den klassischen Farben: orange für vollen Gewinn, gelb für verminderten, grün für ein Rinnsal und grau für keinen. Gewinne sind deterministisch und niemals ein Fertigkeitswurf, daher bewegt dasselbe Handwerk auf derselben Stufe deine Fertigkeit immer um genau denselben Betrag. Wird ein Rezept gelb, ist das dein Zeichen, die nächste Stufe zu lernen.\n\nSammeln läuft mit derselben Kurve und derselben Stufenlänge, wird aber gegen den Knoten statt gegen ein Rezept bewertet: Leichte Knoten werden grau, wenn du sie überholst, und die reicheren Knoten späterer Zonen beenden den Aufstieg. Angeln hat seinen eigenen Zeitplan: 0,08 Punkte je Fang unter 50 Fertigkeit, 0,05 bis 100, 0,04 bis 150 und 0,03 bis 200, wobei Schrottfänge ab 100 nichts mehr lehren.',
   'guide.professions.deedsBody':
@@ -20551,7 +20551,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Ein fertiges Apex-Stück ist nicht das Ende seiner Geschichte. Sein Besitzer kann es mit 125 Fertigkeit im Beruf, der es hergestellt hat, über vier Ränge der Perfektionierung führen. Jeder Versuch verbraucht eine Handwerker-Glut, eine Zersprungene Essenz und eine Prismaglasfassung und gelingt vier von fünf Malen. Ein Fehlschlag kostet die Materialien und nichts weiter; das Stück wird nie beschädigt oder zurückgesetzt. Der erste Versuch bindet das Stück an die Person, die es perfektioniert, daher wird eine zum Verkauf bestimmte Kopie vor Arbeitsbeginn verkauft. Ein perfektioniertes Stück trägt einen Wertebonus über seiner Basis, und Perfektioniert ist genau das, worauf die Leuchtend-Infusion wartet: Die eine Verzauberung, die die Verzauberungsseite als „Nur perfektionierte Stücke“ markiert, landet auf nichts Geringerem.\n\nDer Weg kann einen Rang weiter oben beginnen. Ein Meisterwerk-Proc bei einem Apex-Handwerk kann das Stück nicht eine Qualitätsstufe feiner fertigstellen, weil Apex bereits oben auf der Leiter liegt, daher gewährt er stattdessen den Vorsprung: Das Stück kommt mit dem ersten Rang der Perfektionierung von der Werkbank, und es bleiben drei statt vier Ränge. Es ist derselbe Wurf und dieselbe Wahrscheinlichkeit, die der Meisterwerkabschnitt jeder Handwerksseite veröffentlicht, nur für einen Rang statt für Qualität ausgegeben.',
   'guide.professions.perfectingHeading': 'Perfektionierung und die orange Aufwertung',
   'guide.professions.promotionBody':
-    'Der letzte Schritt ist die orange Beförderung, und genau dafür ist die Urkunde des Schaffens da. Bring ein perfektioniertes Stück und eine Urkunde des Schaffens, eine Urkunde der Inschriftenkunde mit Fertigkeit 125. Die Kopie wird zu einem legendären Stück mit einem Namen deiner Wahl befördert. Dabei gibt es keinen Wurf: Die Beförderung ist deterministisch, die Werte ändern sich überhaupt nicht, nur Name und Farbe ändern sich. Die Urkunde ist handelbar, daher müssen Schreiber und Träger nicht dieselbe Person sein. Die Familienobergrenze behält ihre zusätzliche Zeile: Ein Charakter trägt unter seinen beiden Meistergeschmiedeten Stücken höchstens ein legendäres.',
+    'Der letzte Schritt ist die orange Beförderung, und genau dafür ist die Urkunde des Schaffens da. Bring ein perfektioniertes Stück und eine Urkunde des Schaffens, eine Urkunde der Inschriftenkunde mit Fertigkeit 125. Die Kopie wird zu einem legendären Stück mit einem Namen deiner Wahl befördert. Dabei gibt es keinen Wurf: Die Beförderung ist deterministisch, die Werte ändern sich überhaupt nicht, nur Name und Farbe ändern sich. Die Urkunde ist handelbar, daher müssen Schreiber und Träger nicht dieselbe Person sein, und beide Meistergeschmiedeten Stücke eines Charakters dürfen benannte Legenden sein.',
   'guide.professions.ringBody':
     'Jedes Handwerk im Ring endet bei Fertigkeit 125: Waffenfertigung, Rüstungsfertigung, Juwelierskunst, Inschriftenkunde, Schneiderei, Lederverarbeitung, Kochen, Alchemie, Ingenieurskunst und Verzauberung. An der Obergrenze arbeitet der Beruf weiter, Ernten liefern weiterhin, Handwerke werden weiterhin ausgeführt und Meisterwerke können weiterhin entstehen; nur die Zahl steigt nicht mehr. Wähle unten eine Karte für die vollständigen Rezepttabellen und Zahlen des Berufs.',
   'guide.professions.ringWaveNote':
@@ -20595,7 +20595,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Materialien in Ihrem Tresor werden automatisch gezogen. Weitere Rezepte erfahren Sie am Bahnhof.',
   'hudChrome.crafting.reagentOrdinaryHeld':
     '({name} gehalten: {count}, hier zählt aber nur die gute Note)',
-  'hudChrome.finder.lockoutWeekly': 'Wöchentliche Aussperrung für jeden Boss',
+  'hudChrome.finder.lockoutWeekly': 'Wöchentliche Beutesperre für jeden Boss',
   'hudChrome.finder.mech.ancestral_sap': 'Ahnensaft (heilt seine Verbündeten)',
   'hudChrome.finder.mech.anvils_decree':
     'Amboss-Dekret (drei Raid-weite Hammerschläge, Heilung durch)',
@@ -21432,7 +21432,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Nutzbare Ausrüstung mit passenden Werten für die gewählte Spezialisierung. Allgemeine Belohnungen bleiben sichtbar. Die Beutechancen beziehen sich auf die gesamte Beutetabelle.',
   'hudChrome.adventureGuide.raidTravel':
-    'Versammle deinen Schlachtzug, sieh dir die Begegnungen an und prüfe vor dem Betreten deine Sperre.',
+    'Versammle deinen Schlachtzug, sieh dir die Begegnungen an und prüfe vor dem Betreten deine Beutesperre.',
   'hudChrome.adventureGuide.reset': 'Filter zurücksetzen',
   'hudChrome.adventureGuide.search': 'Abenteuer suchen',
   'hudChrome.adventureGuide.soloTravel': 'Ein Soloabenteuer. Reise zum Eingang, um zu beginnen.',

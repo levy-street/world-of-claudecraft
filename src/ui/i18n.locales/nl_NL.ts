@@ -433,7 +433,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dungeons',
   'character.lockoutRaids': 'Raids',
   'character.lockoutWorldBosses': 'Wereldbazen',
-  'character.lockouts': 'Lockouts ({count})',
+  'character.lockouts': 'Buit-lockouts ({count})',
   'hud.core.deathRecap': 'Samenvatting',
   'hud.core.deathRecapClose': 'Sluiten',
   'hud.core.deathRecapCrit': 'Kritiek',
@@ -2154,7 +2154,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Bastion Zegel',
   'entities.items.champion_dawn_medallion.name': 'Medaille van de Kampioen-Dageraad',
   'entities.items.champion_forged_loop.name': 'Lus van de Kampioen-Gesmede',
-  'entities.items.champion_rift_band.name': 'Riembandlus van de Kampioen-Rift',
+  'entities.items.champion_rift_band.name': 'Riftband van de Kampioen',
   'entities.items.champions_dawn_loop.name': 'Lus van de Kampioen-Dageraad',
   'entities.items.clockwork_tinkers_pack.name': 'Klokwerkpakket van Knutselaar',
   'entities.items.clue_scroll.name': 'Aanwijzingsrol',
@@ -2192,7 +2192,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'entities.items.paired_talons.name': 'Gekoppelde Klauwen',
   'entities.items.reins_avian_strider.name': 'Teugels van de Groene Valestrider',
   'entities.items.rift_surveyors_satchel.name': "Breuk-Inspecteur's Schouderzak",
-  'entities.items.rift_watchers_band.name': "Breukwachter's Armband",
+  'entities.items.rift_watchers_band.name': 'Band van de Riftwachter',
   'entities.items.riftwalkers_cord.name': "Breukwandelaar's Koord",
   'entities.items.riftwalkers_treads.name': "Breukwandelaar's Stappen",
   'entities.items.riftwalkers_tunic.name': "Breukwandelaar's Tuniek",
@@ -3955,7 +3955,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Eer is wat vechten tegen andere spelers oplevert, en de erekwartiermeesters, WOEDE in Oostbeek en Oorlogsmaarschalk Draven Kole in Hoogwacht, beheren de Oorlogvoering-winkels die alleen Eer koopt: hele wapenrustingfamilies, sieraden en wapens die geen enkele muntenhandelaar voert. De arenapagina behandelt hoe je de Eer zelf verdient.',
   'guide.gear.sourcesRifts':
-    'Rifts voegen op de levellimiet nog een bron toe, en een rift is een race: de groep die er als eerste een opruimt, wint de beloningen. Die eerste clear betaalt uitrusting boven op alles wat de run verder achterlaat, waaronder een Riftgebonden band gesneden voor je klassenrol, een ring die je nergens anders in de wereld vindt. Een groep die als tweede eindigt, voltooit nog steeds zijn eigen run en behoudt de erkenning voor de clear; wat hij misloopt zijn de beloningen voor de eerste clear. De pagina over rifts behandelt de race zelf.',
+    'Rifts voegen op de levellimiet nog een bron toe, en een rift is een race: de groep die er als eerste een opruimt, wint de beloningen. Neem vóór de race een beproeving aan van Riftsmid Maelis. Win op de vereiste rang en keer naar haar terug voor een Kern om je Riftgesmede Band te smeden of te verbeteren. Een groep die als tweede eindigt, voltooit nog steeds zijn eigen run en behoudt de erkenning voor de clear; wat hij misloopt zijn de beloningen voor de eerste clear. De pagina over rifts behandelt de race zelf.',
   'guide.glossary.chronicleDef':
     'Een eigen verzameling daden van een zone, gebundeld in hoofdstukken door een plaatselijke Kroniekschrijver. Je kunt de hoofdstukken doorlopen in de volgorde die jou het beste uitkomt.',
   'guide.glossary.chronicleTerm': 'Kroniek',
@@ -4259,7 +4259,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Elke rift heeft rang C, B, A of S, en de rang staat in de aankondiging, zodat je al weet waar je naartoe loopt voordat je de stad verlaat. C is de zachtste, B en A klimmen vandaar omhoog, en S is het zwaarste wat een rift kan zijn. Rang is de knop die bepaalt hoe gemeen de verdiepingen zijn, en de zwaardere rangen betalen navenant, dus kies de rang die je groep daadwerkelijk aankan.',
   'guide.riftsPage.ranksHeading': 'De vier rangen',
   'guide.riftsPage.rewardsBody':
-    'Een rift verzegelen, niet alleen overleven, is wat loont. Haal de rift als eerste neer en hij betaalt als de geïnstantieerde inhoud waar zijn rang naast staat, dus de zwaardere rangen zijn de zwaardere run waard. Verzegelen geeft ook iedereen die erbij was een riftgebonden band in handen, afgestemd op de rol van jouw klasse en persoonlijk voor jou, en laat daarnaast Rift-Essentie in je tassen achter, met riftjuwelen erbovenop bij de zwaardere rangen. Naast de weg naar huis laat het wezen onderaan een verzegelde bergplaats achter die je groep kan openpeuteren voor extra buit, met hetzelfde slotenkraken van het Pad van de Tuimelaar dat je kent van delve-kisten, dus een schone, geduldige klus loont beter dan een gehaaste. Niets daarvan bereikt een groep die als tweede eindigt: een verloren race levert je alleen op wat er van de monsters onderweg naar beneden viel. Het Boek der Daden is de uitzondering, en telt je clear hoe dan ook mee, met een daad voor het sluiten van je eerste rift en nog een voor het neerhalen van een S-rang exemplaar.',
+    'Een rift verzegelen, niet alleen overleven, is wat loont. Haal de rift als eerste neer en hij betaalt als de geïnstantieerde inhoud waar zijn rang naast staat, dus de zwaardere rangen zijn de zwaardere run waard. Elke winnaar verdient Rift-Essentie en een kans op Riftjuwelen. De baas laat soms een transmutatiepatroon of een stuk van zijn schat achter op het lijk. Naast de weg naar huis laat het wezen onderaan een verzegelde bergplaats achter die je groep kan openpeuteren voor extra buit, met hetzelfde slotenkraken van het Pad van de Tuimelaar dat je kent van delve-kisten, dus een schone, geduldige klus loont beter dan een gehaaste. Niets daarvan bereikt een groep die als tweede eindigt: een verloren race levert je alleen op wat er van de monsters onderweg naar beneden viel. Het Boek der Daden is de uitzondering, en telt je clear hoe dan ook mee, met een daad voor het sluiten van je eerste rift en nog een voor het neerhalen van een S-rang exemplaar.',
   'guide.riftsPage.rewardsHeading': 'Wat je mee naar buiten neemt',
   'guide.riftsPage.trackerBody':
     'Terwijl je binnen bent, houdt een smalle strook op je scherm je georiënteerd: op welke verdieping je zit van hoeveel, en een lopend aftellen. Lees dat aftellen zorgvuldig, want het is niet je run die afloopt. Het is de ingang terug in de wereld die sluit. Zodra je erdoor bent, speelt je groep de rift op eigen tempo uit, hoe lang dat ook duurt, maar wanneer die klok op nul komt, is de weg naar binnen voor iedereen verdwenen, dus denk twee keer na voordat je tegen het einde naar buiten stapt.',
@@ -6289,9 +6289,9 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Niv {level} {className}',
   'hudChrome.finder.levelOne': 'Niveau {level}',
   'hudChrome.finder.levels': 'Niveaus {min} tot {max}',
-  'hudChrome.finder.lockedFor': 'Vergrendeld voor ongeveer {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Dagelijkse vergrendeling op de eindbaas',
-  'hudChrome.finder.lockoutNone': 'Geen vergrendeling',
+  'hudChrome.finder.lockedFor': 'Buit-lockout voor ongeveer {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Dagelijkse buit-lockout op de eindbaas',
+  'hudChrome.finder.lockoutNone': 'Geen buit-lockout',
   'hudChrome.finder.lootChance': 'Extra kansen op buit:',
   'hudChrome.finder.lootGuaranteed': 'Een van deze valt altijd:',
   'hudChrome.finder.lootHeroic': 'Heroïsche bonus, een van deze valt altijd:',
@@ -6773,7 +6773,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Je kunt instanties niet resetten zolang er nog buit binnen ligt.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Alle instanties resetten?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Dit verlaat je lege instanties zodat de volgende poging opnieuw begint op de gekozen moeilijkheid. Vergrendelingen veranderen niet. Spelers binnen of niet opgehaalde buit voorkomen de reset.',
+    'Dit verlaat je lege instanties zodat de volgende poging opnieuw begint op de gekozen moeilijkheid. Buit-lockouts veranderen niet. Spelers binnen of niet opgehaalde buit voorkomen de reset.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Instanties resetten',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Instanties kunnen slechts eenmaal per 5 minuten worden gereset.',
@@ -11946,7 +11946,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Je bent vergrendeld voor {raid}. Ontgrendelt over {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Raidvergrendelingen',
+  'hudChrome.raidLockout.title': 'Buit-lockouts van raids',
   'hudChrome.rest.resting': 'Aan het rusten',
   'hudChrome.skipLinks.chat': 'Ga naar chat',
   'hudChrome.skipLinks.mainHud': 'Ga naar hoofd-HUD',
@@ -14209,7 +14209,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Kies de moeilijkheid voordat je groep de instantie opeist: typ /dungeon heroic, of kies Kerkermoeilijkheid instellen in het menu van je eigen portret. In je eentje stel je hem zelf in; in een groep kan alleen de leider dat, en de keuze geldt voor iedereen en klikt vast bij de deur, zodat een tocht blijft waarvoor hij is opgeëist.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Gewone kerkers kun je de hele dag door lopen. Heroïsch vraagt geduld: de dood van de eindbaas beperkt iedereen in de tocht tot één heroïsche voltooiing van die kerker per dag, en de raid houdt een dagelijkse vergrendeling aan voor elke moeilijkheid. Op een live rijk vallen alle dagelijkse vergrendelingen samen weg op het eigen nachtelijke hersteluur van het rijk, zodat een voltooiing vlak voor dat uur en een vlak erna op twee verschillende dagen vallen; speel in plaats daarvan offline in je browser en een vergrendeling loopt gewoon een dag na je eigen dood af. Een al voltooide tocht voor vijf spelers blijft open voor de eigen groep voor lijkentochten en buit, zodat niemand wordt buitengesloten van wat hij daar verdiende. De raid is strenger: zodra zijn dood je heeft vergrendeld, blijft de deur dicht tot het herstel, en de enige weg terug naar binnen is een lijkentocht van iemand die viel in precies de tocht die hem vergrendelde, dus een levende raider die naar buiten loopt, is voor die dag naar buiten gelopen. Verzamel je buit voor je de arena verlaat. Elk van deze vergrendelingen hoort bij het personage dat hem verdiende, dus een voltooiing op je hoofdpersonage laat je andere personages vrij.',
+    'Gewone kerkers kun je de hele dag door lopen. Heroïsch vraagt geduld: de kill op de eindbaas geeft iedereen in de tocht voor die dag een buit-lockout op die heroïsche kerker, en elke raid houdt per moeilijkheid een buit-lockout bij, dagelijks of wekelijks afhankelijk van de raid. Op een live rijk vallen alle dagelijkse buit-lockouts samen weg op het eigen nachtelijke hersteluur van het rijk, zodat een voltooiing vlak voor dat uur en een vlak erna op twee verschillende dagen vallen; speel in plaats daarvan offline in je browser en een buit-lockout loopt gewoon een dag na je eigen kill af. Een buit-lockout sluit nooit de deur. Loop met welke groep dan ook weer naar binnen als helper en je vecht naast hen en verdient erkenning voor de kill, maar je dobbelt op geen enkel voorwerp tot je lockout afloopt. Help je een speler die nog buit kan krijgen de tocht door tot en met de eindbaas, dan deel je ook het goud van die kill; een groep die alleen uit helpers bestaat, verdient niets aan de kill, en de voorwerpen die vallen zijn afgestemd op de spelers die er nog op kunnen dobbelen. Elk van deze buit-lockouts hoort bij het personage dat hem verdiende, dus een voltooiing op je hoofdpersonage laat je andere personages vrij.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroïsche bazen laten de buit vallen die je kent, opgewaardeerd en in de tooltip als Heroïsch aangeduid, en de eindbaas van elke tocht voegt daar epics aan toe die nergens anders te vinden zijn. Die laatste dood laat ook Heroïsche Tekens achter voor elke deelnemer: een munt die je uitgeeft bij kwartiermeester Vex in Highwatch, wiens toonbank een plank vol ringen en hangers is die niets dan het bewijs van de heroïsche diepten kan kopen.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Heroïsche Merken en verbeterde buit',
@@ -14241,8 +14241,8 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Een opgeslagen talentindeling, tot tien stuks. Elke indeling onthoudt haar rijkeuzes en haar actiebalk, en kan ook onthouden welke uitrusting je droeg, zodat van build wisselen één klik is in plaats van elke rij opnieuw doen.',
   'guide.glossary.loadoutTerm': 'Loadout',
   'guide.glossary.lockoutDef':
-    'Een dagelijkse limiet op de grootste herhaalbare beloningen. Elke heroïsche kerker keert één clear per dag uit, de raid houdt gewoon en heroïsch apart bij, en het plunderen van een wereldbaas start de jouwe. Een uitgespeelde run voor vijf spelers blijft open voor de eigen groep; de vergrendelde raiddeur gaat pas open bij de reset.',
-  'guide.glossary.lockoutTerm': 'Daglockout',
+    'Een limiet op hoe vaak de grootste herhaalbare beloningen voor jou vallen. Elke heroïsche kerker geeft je één voltooiing met buit per dag, elke raid houdt gewoon en heroïsch apart bij, en het plunderen van een wereldbaas start de jouwe. Een buit-lockout houdt de deur nooit dicht: je kunt nog steeds als helper aan een run meedoen en erkenning voor de kill verdienen, zonder op voorwerpen te dobbelen, en je deelt het goud van de eindbaas zodra iemand bij die kill er nog buit van kan krijgen.',
+  'guide.glossary.lockoutTerm': 'Buit-lockout',
   'guide.glossary.metersDef':
     'Het scorebordvenster van de groep voor het huidige gevecht: aangerichte schade, verrichte genezing en wie de meeste dreiging vasthoudt, per gevecht bijgehouden. Open het met de toetsbinding (standaard Shift+H).',
   'guide.glossary.metersTerm': 'Schademeters',
@@ -14931,8 +14931,8 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Actieve missies voltooien',
   'devCommand.actions.raid.description': 'Ga rechtstreeks de Nythraxis-arena binnen.',
   'devCommand.actions.raid.label': 'Raid binnengaan',
-  'devCommand.actions.raidreset.description': 'Wis de huidige raidvergrendelingen.',
-  'devCommand.actions.raidreset.label': 'Raidvergrendeling resetten',
+  'devCommand.actions.raidreset.description': 'Wis de huidige buit-lockouts van de raid.',
+  'devCommand.actions.raidreset.label': 'Buit-lockouts van de raid resetten',
   'devCommand.actions.resource.description': 'Vul mana, woede of energie aan.',
   'devCommand.actions.resource.label': 'Hulpbron herstellen',
   'devCommand.actions.revive.description':
@@ -18243,11 +18243,11 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Contactsleutel: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Contactsleutel: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Een Riftbound-band herinnert zich de doorbraak die het maakte, {className}. Breng mij de band en de essentie van de pauzes, en ik zal hem leren meer te onthouden.',
+    'De breuken laten meer achter dan verwoesting, {className}. Op niveau 20 kun je mijn beproevingen aangaan. Win de race op elke rang en keer terug voor de bijbehorende Kern. Begin met een Bandmontuur van een juwelier. Elke verbetering vraagt een Kern en een Riftzetting van een schrijver. Open de Smederij om een ontbrekende Kern terug te winnen. Houd de band in je tassen terwijl ik werk.',
   'entities.npcs.riftwright_maelis.name': 'Riftsmid Maelis',
   'entities.npcs.riftwright_maelis.title': 'Riftsmeedmeester',
   'guide.riftsPage.forgeBody':
-    'De band met de als eerste gerangschikte Clear Mints is nog niet klaar wanneer u deze ontvangt. Riftwright Maelis, die een smederij heeft in de Watch Meadow op de Farshore, aan de kust van Gullhaven naast de Breach Scholar, zal het itemniveau stap voor stap verhogen en de gekleurde edelstenen plaatsen die de kloven in de sockets laten vallen, elke kleur één gevechtswaarde. Een volledige band neemt een nieuwe edelsteen in plaats van de oudste, zodat je deze later opnieuw kunt stemmen. Dat alles wordt betaald in Rift Essence en Rift-edelstenen, de smeedvaluta die van riftbazen valt en vrijelijk kan worden verhandeld, zodat een vriend je de essentie kan overhandigen die je te kort komt. Doe het bandje af voordat je het naar haar brengt: ze werkt aan wat er in je tassen zit, en ze doet helemaal niets tenzij je bij haar smidse staat.',
+    'Spreek op niveau 20 Riftsmid Maelis aan in de Wachtweide op de Verrekust, de kust op vanaf Meeuwenhaven. Neem haar quest aan, win een Riftrace van rang C en keer terug voor een Riftkern. Breng een Bandmontuur van een juwelier mee om je Riftgesmede Band te smeden. Elke verbetering vraagt een Kern uit de volgende racequest en een bijpassende Riftzetting van een schrijver. De legendarische Ring der Transcendentie geeft Riftwandeling, waarmee je terugkeert naar de Smederij. Maelis kan je Montuur vervangen of je helpen een verloren band op zijn vroegere rang terug te krijgen. Elke band heeft vier sockets, twee voor juwelen van de hoofdattributen en twee voor juwelen van de gevechtsbeoordelingen. Riftjuwelen verdien je door Riftraces te winnen, in rangen van Gebarsten tot en met Transcendent, en ze zijn vrij verhandelbaar. Een juweel zetten kost een Kastgesp en er een weer uithalen kost een Bevrijdingszegel, plus een vergoeding in Rift-Essentie die afhangt van de rang van het juweel. Zodra je een transmutatiepatroon hebt geleerd, kan ze een juweel omzetten naar de kleur van dat patroon. Een band is van jou alleen, één per personage. De oudere Riftgebonden banden werken nog steeds en nemen nog steeds de drie oorspronkelijke juwelen. Doe de band af voordat je hem naar haar brengt: ze werkt aan wat er in je tassen zit, en ze doet helemaal niets tenzij je bij haar smidse staat.',
   'guide.riftsPage.forgeHeading': 'De Riftsmederij',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Verplaatst de buffrij onder je eenheidsframe in plaats van erboven. Heeft alleen effect zolang buffs op het spelerframe staan.',
@@ -18272,9 +18272,9 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Instantiekaart',
   'hudChrome.discord.queuePingsLabel':
     'Stuur mij een direct Discord-bericht wanneer mijn wachtrij op het slagveld of in de arena verschijnt (vereist een gekoppeld Discord-account)',
-  'hudChrome.enchanting.riftGear': 'Riftbound-bands nemen Rift-edelstenen, geen betoveringen.',
+  'hudChrome.enchanting.riftGear': 'Riftgebonden banden nemen Riftjuwelen, geen betoveringen.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Doelpunten',
-  'hudChrome.itemTooltip.riftGemSocket': 'Socketbonus voor een Riftbound-band',
+  'hudChrome.itemTooltip.riftGemSocket': 'Socketbonus voor een Riftgebonden band',
   'hudChrome.lootExplorer.category.delve': 'Duik',
   'hudChrome.lootExplorer.category.dungeon': 'Kerker',
   'hudChrome.lootExplorer.category.ground_object': 'Wereldobject',
@@ -18346,7 +18346,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Een juweeltje in {name} gestopt; {gem} werd vernietigd.',
   'hudChrome.riftForge.done.upgrade': 'Verbeterde {name}.',
   'hudChrome.riftForge.empty':
-    'Geen Riftbound-band in je tassen. Een gerangschikte Rift eerste heldere munt er één.',
+    'Geen Riftgebonden band in je tassen. De eerste clear van een gerangschikte Rift levert er een op.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Juweeltje tot stopcontact',
   'hudChrome.riftForge.noGems': 'Geen Rift-edelstenen in je tassen',
@@ -18354,8 +18354,8 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.reason.insufficientEssence': 'Niet genoeg Rift Essentie.',
   'hudChrome.riftForge.reason.invalidGem': "Je hebt niet zo'n Rift-juweeltje.",
   'hudChrome.riftForge.reason.maxUpgrade': 'Die band is volledig geüpgraded.',
-  'hudChrome.riftForge.reason.notFound': 'Die band zit niet in je koffers.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Alleen een Riftbound-band kan worden gesmeed.',
+  'hudChrome.riftForge.reason.notFound': 'Die band zit niet in je tassen.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Alleen een Riftgebonden band kan worden gesmeed.',
   'hudChrome.riftForge.reason.tooFar': 'Je bent te ver van de Rift Forge.',
   'hudChrome.riftForge.refused':
     'De smederij weigerde. Ga bij de Riftwright staan ​​en probeer het opnieuw.',
@@ -19866,7 +19866,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Trainerrecepten komen van de plaatselijke meesters en worden bij hun stations aangeleerd. De regel is eenvoudig: een meester leert een recept zodra je band in het ambacht de eigen band van het recept heeft bereikt. Niets anders blokkeert het, niet je niveau en niet je archetype. De ladders voor uitrusting en verbruiksartikelen hebben sporten op vaardigheid 0, 25 en 50 en elk ambacht voegt op zijn station één tussensport op 75 toe. Voor Betoveren is dat het Lichtende reagens naast de twee amuletrecepten op 25. De twee hengellessen van Techniek gaan door op 75 en 125, dus een nieuwe sport opent wanneer je banden stijgen.\n\nBijdragen zijn eenmalig en vlak per sport: de startsport is gratis, de sport op 25 kost {tier1} per recept, die op 50 {tier2} en de sporten op 75 en 125 hebben hun eigen bijdragen naast elk recept in de tabel. Je moet bij het echte station van de meester staan om te trainen; een mobiel station telt nooit. De gewone veldrecepten en de zes recepten voor gemaakt landgereedschap hebben helemaal geen training nodig. Elk personage kent ze vanaf het begin.',
   'guide.professions.crucibleCollectionsBody':
-    'Elk van de elf Smeltkroes-collecties biedt borst-, taille- en voetstukken in zijn eigen pantser- en rolprofiel. Twee stukken activeren de enige setbonus, zelfs vóór Volmaken; er is geen bonus voor drie stukken. Elk item begint op itemniveau 35 en kost 3 Kernen van de Laatste Vlam plus gewone hoogwaardige verzamelmaterialen, dus een paar kost zes kernen vóór de optionele aankoop van de handleiding. Geen Wyrmval-kern, dagelijks tussenproduct of Sintel van de maker is nodig voor het basisambacht. Op rang vier verhoogt Volmaken het budget voor primaire statistieken naar itemniveau 38. Volmaken volgt nog steeds zijn eigen wekelijkse Sintelvoortgang, onafhankelijk van het verkrijgen en dragen van de basisuitrusting.\n\nJe kunt Volmaakrangen tussen twee kopieën van dezelfde collectie ruilen bij het juiste ambachtsstation, met vaardigheid 125, terwijl je leeft, stilstaat en uit gevecht bent. De rangen worden omgewisseld, nooit gekopieerd, en elk vak past zijn eigen Volmaakt-statistiekbonus toe. De ruil kost geen materialen en heeft geen afkoeling. Beide kopieën binden aan je; hun afzonderlijke namen, betoveringen en makersmerken blijven bij hun oorspronkelijke items.',
+    'Elk van de elf Smeltkroes-collecties biedt borst-, taille- en voetstukken in zijn eigen pantser- en rolprofiel. Twee stukken activeren de enige setbonus, zelfs vóór Volmaken; er is geen bonus voor drie stukken. Elk item begint op itemniveau 35 en kost 3 Kernen van de Laatste Vlam plus gewone hoogwaardige verzamelmaterialen, dus een paar kost zes kernen vóór de optionele aankoop van de handleiding. Geen Wyrmval-kern, dagelijks tussenproduct of Sintel van de maker is nodig voor het basisambacht. Op rang vier tilt Volmaken het hele stuk naar itemniveau 41: de primaire statistieken, beoordelingen, het pantser en de Spreukkracht of Genezingskracht groeien allemaal mee tot dat itemniveau. Volmaken volgt nog steeds zijn eigen wekelijkse Sintelvoortgang, onafhankelijk van het verkrijgen en dragen van de basisuitrusting.\n\nJe kunt Volmaakrangen tussen twee kopieën van dezelfde collectie ruilen bij het juiste ambachtsstation, met vaardigheid 125, terwijl je leeft, stilstaat en uit gevecht bent. De rangen worden omgewisseld, nooit gekopieerd, en elk vak past zijn eigen Volmaakt-statistiekbonus toe. De ruil kost geen materialen en heeft geen afkoeling. Beide kopieën binden aan je; hun afzonderlijke namen, betoveringen en makersmerken blijven bij hun oorspronkelijke items.',
   'guide.professions.curveBodyRetunedFishing':
     'Vaardigheidswinst volgt overal één regel, de vierstanden-Beheersingscurve. Elke {step} vaardigheidspunten vormen één niveau en elk recept wordt beoordeeld tegenover het jouwe: op of boven jouw niveau geeft volledige winst, één niveau lager halve winst, twee niveaus lager een kwart en drie of meer niveaus lager niets.\n\nHet maakvenster schildert dit rechtstreeks op de receptenlijst in de klassieke kleuren: oranje voor volledige winst, geel voor minder, groen voor een druppel en grijs voor niets. Winst is deterministisch en nooit een vaardigheidsrol, dus hetzelfde ambacht op hetzelfde niveau verplaatst je vaardigheid altijd exact evenveel. Wanneer een recept geel wordt, is dat je teken om de volgende sport te leren.\n\nVerzamelen gebruikt dezelfde curve met dezelfde niveaustap, beoordeeld tegen het knooppunt in plaats van een recept. Makkelijke knooppunten worden grijs wanneer je ze voorbijgaat en rijkere knooppunten in latere zones maken de klim af. Vissen houdt zijn eigen schema: 0,08 punt per vangst onder vaardigheid 50, 0,05 tot 100, 0,04 tot 150 en 0,03 tot 200, waarbij rommelvangsten vanaf 100 niets meer leren.',
   'guide.professions.deedsBody':
@@ -19882,7 +19882,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Een voltooid topstuk is niet het einde van zijn verhaal. De eigenaar kan het met vaardigheid 125 in het ambacht dat het maakte vier rangen Volmaken laten doorlopen. Elke poging gebruikt één Sintel van de maker, één Gespleten essentie en één Prismaglaszetting en slaagt vier van de vijf keer. Een misser kost de materialen en niets anders; het stuk wordt nooit beschadigd of teruggezet. De eerste poging bindt het aan degene die het volmaakt, dus een kopie die verkocht moet worden, verkoop je vóór je begint. Een Volmaakt stuk draagt een statistiekbonus boven zijn basis en Volmaakt is precies wat de Lichtende Infusie vereist. Die ene betovering die de pagina Betoveren markeert als alleen Volmaakt, landt nergens anders op.\n\nDe route kan één rang hoger beginnen. Een Meesterwerkproc op een topambacht kan het stuk niet één kwaliteitsniveau fijner maken, want topniveau is al het hoogste van de ladder. In plaats daarvan geeft het een voorsprong: het stuk komt van de werkbank op de eerste Volmaakrang, met drie rangen over in plaats van vier. Het is dezelfde rol en dezelfde kans die de sectie Meesterwerken op elke ambachtspagina publiceert, besteed aan een rang in plaats van kwaliteit.',
   'guide.professions.perfectingHeading': 'Volmaken en de oranje promotie',
   'guide.professions.promotionBody':
-    'De laatste stap is de oranje promotie en dat is het volledige doel van de Scheppingsakte. Breng een Volmaakt stuk en één Scheppingsakte, een akte die een inscriptist met vaardigheid 125 maakt, en de kopie wordt een legendarisch stuk met een naam die je zelf kiest. Er wordt niet gerold: de promotie is deterministisch, de statistieken veranderen helemaal niet en alleen naam en kleur veranderen. De akte is verhandelbaar, dus schrijver en drager hoeven nooit dezelfde persoon te zijn. Het familieplafond houdt zijn extra regel: een personage draagt binnen zijn twee Meestergesmede stukken maximaal één legendarisch Meestergesmeed stuk.',
+    'De laatste stap is de oranje promotie en dat is het volledige doel van de Scheppingsakte. Breng een Volmaakt stuk en één Scheppingsakte, een akte die een inscriptist met vaardigheid 125 maakt, en de kopie wordt een legendarisch stuk met een naam die je zelf kiest. Er wordt niet gerold: de promotie is deterministisch, de statistieken veranderen helemaal niet en alleen naam en kleur veranderen. De akte is verhandelbaar, dus schrijver en drager hoeven nooit dezelfde persoon te zijn, en beide Meestergesmede stukken van een personage mogen legendes met een eigen naam zijn.',
   'guide.professions.ringBody':
     'Elk ambacht op de ring stopt op vaardigheid 125: Wapensmeden, Pantserbewerking, Juwelierskunst, Inscriptie, Kleermakerij, Leerbewerking, Koken, Alchemie, Techniek en Betoveren. Op het maximum blijft het ambacht werken, oogsten leveren nog steeds op, ambachten lossen nog steeds op en Meesterwerken kunnen nog steeds gebeuren. Alleen het getal klimt niet verder. Kies hieronder een kaart voor de volledige recepttabellen en getallen van een ambacht.',
   'guide.professions.ringWaveNote':
@@ -19940,7 +19940,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Je beroepen vormen een wiel. Stem je af op een aangrenzend paar en die twee ambachten worden onbegrensde majors, één vaartuig aan de overkant wordt een hobby met zeldzame limieten, en de rest sluimert: hun kennis blijft behouden, maar wordt gemeenschappelijk beperkt totdat je ze weer oppakt.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Een ambacht bereikt zijn eerste niveau met de vaardigheid {skill}, en elk niveau verbetert wat het kan maken. Maar een ambacht klimt pas voorbij zeldzaam werk als het een van je twee hoofdvakken is.',
-  'hudChrome.finder.lockoutWeekly': 'Wekelijkse uitsluiting voor elke baas',
+  'hudChrome.finder.lockoutWeekly': 'Wekelijkse buit-lockout op elke baas',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (geneest zijn bondgenoten)',
   'hudChrome.finder.mech.anvils_decree':
     "Anvil's Decreet (drie hamerslagen over de hele raid, genezen door)",
@@ -22736,7 +22736,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Bruikbare uitrusting met de passende eigenschappen voor de gekozen specialisatie. Algemene beloningen blijven zichtbaar. De buitkansen gebruiken de volledige buittabel.',
   'hudChrome.adventureGuide.raids': 'Overvallen',
   'hudChrome.adventureGuide.raidTravel':
-    'Verzamel je overvalsgroep, bekijk de ontmoetingen en controleer je uitsluitingen voordat je binnengaat.',
+    'Verzamel je raid, bekijk de gevechten en controleer je buit-lockout voordat je naar binnen gaat.',
   'hudChrome.adventureGuide.reset': 'Filters wissen',
   'hudChrome.adventureGuide.search': 'Avonturen zoeken',
   'hudChrome.adventureGuide.soloTravel': 'Een soloavontuur. Reis naar de ingang om te beginnen.',

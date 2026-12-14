@@ -458,7 +458,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dungeon',
   'character.lockoutRaids': 'Incursioni',
   'character.lockoutWorldBosses': 'Boss del mondo',
-  'character.lockouts': 'Blocchi ({count})',
+  'character.lockouts': 'Blocchi del bottino ({count})',
   'hud.core.deathRecap': 'Riepilogo',
   'hud.core.deathRecapClose': 'Chiudi',
   'hud.core.deathRecapCrit': 'Critico',
@@ -4009,7 +4009,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     "L'Onore è ciò che paga il combattere altri giocatori, e i quartiermastri d'onore, FURIA a Eastbrook e il Guerramaresciallo Draven Kole a Highwatch, custodiscono i negozi da Guerra che solo l'Onore può comprare: intere famiglie di armatura, gioielli e armi che nessun mercante vende per monete. La pagina dell'arena spiega come si guadagna l'Onore stesso.",
   'guide.gear.sourcesRifts':
-    "Gli squarci aggiungono un'altra fonte una volta raggiunto il livello massimo, e uno squarcio è una corsa: il gruppo che lo completa per primo ne vince le ricompense. Quel primo completamento paga equipaggiamento oltre a tutto ciò che la corsa lascia comunque, incluso un Anello dello Squarcio adatto al tuo ruolo di classe, un anello che non troverai da nessun'altra parte nel mondo. Un gruppo che arriva secondo porta comunque a termine la propria corsa e conserva il merito del completamento; ciò che perde sono le ricompense da primo completamento. La pagina degli squarci copre la corsa in sé.",
+    "Gli squarci aggiungono un'altra fonte una volta raggiunto il livello massimo, e uno squarcio è una corsa: il gruppo che lo completa per primo ne vince le ricompense. Accetta una prova dalla Modellatrice di Squarci Maelis prima della corsa. Vinci al rango richiesto e torna da lei per ottenere un Nucleo con cui forgiare o migliorare il tuo Anello Forgiato nello Squarcio. Un gruppo che arriva secondo porta comunque a termine la propria corsa e conserva il merito del completamento; ciò che perde sono le ricompense da primo completamento. La pagina degli squarci copre la corsa in sé.",
   'guide.glossary.chronicleDef':
     "La raccolta di imprese di una zona, riunita in capitoli da un Cronista locale. Puoi affrontare i capitoli nell'ordine che preferisci.",
   'guide.glossary.chronicleTerm': 'Cronaca',
@@ -4315,7 +4315,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Ogni squarcio ha un rango C, B, A o S, e il rango viaggia nell'annuncio, così sai verso cosa ti stai dirigendo prima ancora di lasciare la città. C è il più mite, B e A salgono da lì, e S è la cosa più dura che uno squarcio possa essere. Il rango è la manopola che decide quanto siano ostili i piani, e i ranghi più duri pagano di conseguenza, quindi scegli quello che il tuo gruppo può davvero reggere.",
   'guide.riftsPage.ranksHeading': 'I quattro ranghi',
   'guide.riftsPage.rewardsBody':
-    "È sigillare uno squarcio, non semplicemente sopravvivergli, a pagare. Sigillalo per primo e paga come il contenuto istanziato al cui fianco si colloca il suo rango, così i ranghi più duri valgono la run più dura. Sigillarlo mette anche un Anello dello Squarcio nelle mani di tutti quelli che erano presenti, tagliato per il ruolo della tua classe e personale per te, e lascia inoltre Essenza dello Squarcio nelle tue borse, con gemme dello squarcio in aggiunta ai ranghi più duri. Oltre alla via del ritorno, la cosa in fondo lascia uno scrigno sigillato che il tuo gruppo può forzare per bottino extra, usando lo stesso scasso della Via del Cilindro che conosci dagli scrigni delle incursioni, quindi un lavoro pulito e paziente paga meglio di uno frettoloso. Niente di tutto questo arriva al gruppo arrivato secondo: una corsa persa ti lascia solo ciò che i mostri hanno lasciato cadere lungo la discesa. Il Libro delle Imprese è l'eccezione, e conta comunque il tuo completamento, con un'impresa per aver chiuso il tuo primo squarcio e un'altra per averne abbattuto uno di rango S.",
+    "È sigillare uno squarcio, non semplicemente sopravvivergli, a pagare. Sigillalo per primo e paga come il contenuto istanziato al cui fianco si colloca il suo rango, così i ranghi più duri valgono la run più dura. Ogni vincitore ottiene Essenza dello Squarcio e la possibilità di ricevere gemme dello Squarcio. Il boss a volte lascia sul cadavere uno schema di trasmutazione o un pezzo del suo tesoro. Oltre alla via del ritorno, la cosa in fondo lascia uno scrigno sigillato che il tuo gruppo può forzare per bottino extra, usando lo stesso scasso della Via del Cilindro che conosci dagli scrigni delle incursioni, quindi un lavoro pulito e paziente paga meglio di uno frettoloso. Niente di tutto questo arriva al gruppo arrivato secondo: una corsa persa ti lascia solo ciò che i mostri hanno lasciato cadere lungo la discesa. Il Libro delle Imprese è l'eccezione, e conta comunque il tuo completamento, con un'impresa per aver chiuso il tuo primo squarcio e un'altra per averne abbattuto uno di rango S.",
   'guide.riftsPage.rewardsHeading': 'Cosa porti fuori',
   'guide.riftsPage.trackerBody':
     "Mentre sei all'interno, una piccola striscia sul tuo schermo ti tiene orientato: su quale piano ti trovi rispetto al totale, e un conto alla rovescia in tempo reale. Leggi quel conto alla rovescia con attenzione, perché non è la tua run che sta per scadere: è l'ingresso nel mondo che si sta chiudendo. Una volta dentro, il tuo gruppo gioca lo squarcio al proprio ritmo, per quanto tempo serva, ma quando l'orologio arriva a zero la via d'ingresso scompare per tutti, quindi pensaci due volte prima di uscire fuori verso la fine.",
@@ -6348,9 +6348,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Lv {level} {className}',
   'hudChrome.finder.levelOne': 'Livello {level}',
   'hudChrome.finder.levels': 'Livelli da {min} a {max}',
-  'hudChrome.finder.lockedFor': 'Bloccato per circa {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Blocco giornaliero sul boss finale',
-  'hudChrome.finder.lockoutNone': 'Nessun blocco',
+  'hudChrome.finder.lockedFor': 'Bottino bloccato per circa {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Blocco del bottino giornaliero sul boss finale',
+  'hudChrome.finder.lockoutNone': 'Nessun blocco del bottino',
   'hudChrome.finder.lootChance': 'Possibilita di bottino aggiuntivo:',
   'hudChrome.finder.lootGuaranteed': 'Uno di questi cade sempre:',
   'hudChrome.finder.lootHeroic': 'Bonus eroico, uno di questi cade sempre:',
@@ -6752,7 +6752,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Non puoi reimpostare le istanze mentre c'è ancora del bottino all'interno.",
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Reimpostare tutte le istanze?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Abbandona le tue istanze vuote affinché la prossima partita riparta da zero alla difficoltà selezionata. I blocchi non cambiano. Chiunque sia ancora dentro, o il bottino non raccolto, impedisce la reimpostazione.',
+    'Abbandona le tue istanze vuote affinché la prossima partita riparta da zero alla difficoltà selezionata. I blocchi del bottino non cambiano. Chiunque sia ancora dentro, o il bottino non raccolto, impedisce la reimpostazione.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Reimposta istanze',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Le istanze possono essere reimpostate solo una volta ogni 5 minuti.',
@@ -7762,7 +7762,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Il tuo incarico è compiuto. Torna dal maresciallo Redbrook e tocca il pulsante Usa per consegnarlo.',
   'hudChrome.tutorial.doneBodyTouch':
     'Hai imparato le basi, {name}. La Valle è tutta da esplorare: tocca Altro, poi Registro missioni, per rivedere il tuo registro missioni in qualsiasi momento. Buona caccia!',
-  'hudChrome.raidLockout.title': 'Blocchi incursione',
+  'hudChrome.raidLockout.title': 'Blocchi del bottino delle incursioni',
   'hudChrome.raidLockout.allReady': 'Tutte le incursioni pronte',
   'hudChrome.raidLockout.daysHours': '{d}g {h}h',
   'hudChrome.raidLockout.hoursMinutes': '{h}h {m}m',
@@ -14670,7 +14670,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     "Scegli la difficoltà prima che il gruppo rivendichi l'istanza: digita /dungeon heroic, oppure scegli Imposta difficoltà dungeon nel menu del tuo ritratto. Da solo la imposti tu; in gruppo può farlo solo il capogruppo, e la scelta vale per tutti e si blocca sulla porta, così una sessione resta ciò per cui è stata rivendicata.",
   'guide.dungeonsPage.heroicLockoutBody':
-    "I dungeon normali si possono percorrere tutto il giorno. L'eroico chiede pazienza: l'uccisione del boss finale limita tutti i partecipanti a un solo completamento eroico di quel dungeon al giorno, e l'incursione tiene un blocco giornaliero per ciascuna difficoltà. Su un reame in linea tutti i blocchi giornalieri decadono insieme all'ora del ripristino notturno del reame, così un completamento preso poco prima di quell'ora e uno preso poco dopo cadono in due giorni diversi; gioca invece offline nel tuo browser e un blocco scade semplicemente un giorno dopo la tua uccisione. Una sessione a cinque già completata resta aperta al suo stesso gruppo per corse del cadavere e bottino, così nessuno viene escluso da ciò che vi ha guadagnato. L'incursione è più severa: una volta che la sua uccisione ti ha bloccato, la porta resta chiusa fino al ripristino, e l'unico modo di rientrarvi è una corsa del cadavere di qualcuno caduto proprio nella sessione che lo ha bloccato, quindi un incursore vivo che esce è uscito per la giornata. Raccogli le tue spoglie prima di lasciare l'arena. Ognuno di questi blocchi appartiene al personaggio che se l'è guadagnato, così un completamento sul tuo personaggio principale lascia liberi gli altri.",
+    "I dungeon normali si possono percorrere tutto il giorno. L'eroico chiede pazienza: l'uccisione del boss finale dà a tutti i partecipanti un blocco del bottino su quel dungeon eroico per la giornata, e ogni incursione tiene un blocco del bottino per ciascuna difficoltà, giornaliero o settimanale a seconda dell'incursione. Su un reame in linea tutti i blocchi del bottino giornalieri decadono insieme all'ora del ripristino notturno del reame, così un completamento preso poco prima di quell'ora e uno preso poco dopo cadono in due giorni diversi; gioca invece offline nel tuo browser e un blocco del bottino scade semplicemente un giorno dopo la tua uccisione. Un blocco del bottino non chiude mai la porta. Rientra con qualsiasi gruppo come aiutante e combatterai al loro fianco guadagnando il merito dell'uccisione, ma non tirerai i dadi per nessun oggetto finché il tuo blocco non decade. Aiuta un giocatore che può ancora ottenere bottino a portare la sessione fino al boss finale e dividerai anche l'oro di quell'uccisione; un gruppo composto solo da aiutanti non guadagna nulla dall'uccisione, e gli oggetti che cadono sono commisurati ai giocatori che possono ancora tirare i dadi per ottenerli. Ognuno di questi blocchi del bottino appartiene al personaggio che se l'è guadagnato, così un completamento sul tuo personaggio principale lascia liberi gli altri.",
   'guide.dungeonsPage.heroicRewardsBody':
     "I boss eroici lasciano cadere il bottino che conosci, migliorato e contrassegnato come Eroico nella descrizione, e il boss finale di ogni sessione aggiunge epici introvabili altrove. Quell'ultima uccisione lascia anche Sigilli Eroici a ogni partecipante: una valuta che si spende dal quartiermastro Vex a Highwatch, il cui bancone è uno scaffale di anelli e pendenti che nulla se non la prova delle profondità eroiche può comprare.",
   'guide.dungeonsPage.heroicRewardsTitle': 'Marchi Eroici e bottino potenziato',
@@ -14702,8 +14702,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Una disposizione di talenti salvata, fino a dieci. Ognuna ricorda le sue scelte di fila e la sua barra delle azioni, e può ricordare anche l'equipaggiamento che indossavi, così cambiare build è un clic invece di rifare ogni fila.",
   'guide.glossary.loadoutTerm': 'Configurazione',
   'guide.glossary.lockoutDef':
-    "Un limite giornaliero sulle ricompense ripetibili più grandi. Ogni dungeon eroico paga una conquista al giorno, l'incursione conta normale ed eroica separatamente, e saccheggiare un boss del mondo fa scattare il tuo. Una spedizione a cinque giocatori già completata resta aperta al suo stesso gruppo; la porta bloccata dell'incursione non si riapre fino al ripristino.",
-  'guide.glossary.lockoutTerm': 'Blocco',
+    "Un limite alla frequenza con cui le ricompense ripetibili più grandi cadono per te. Ogni dungeon eroico ti concede un completamento con bottino al giorno, ogni incursione conta normale ed eroica separatamente, e saccheggiare un boss del mondo fa scattare il tuo. Un blocco del bottino non sbarra mai la porta: puoi comunque unirti a una sessione come aiutante e guadagnare il merito dell'uccisione, senza tirare i dadi per alcun oggetto, e dividi l'oro del boss finale ogni volta che qualcuno presente a quell'uccisione può ancora ottenerne il bottino.",
+  'guide.glossary.lockoutTerm': 'Blocco del bottino',
   'guide.glossary.metersDef':
     'La finestra tabellone del gruppo per lo scontro in corso: danno inflitto, cure prestate e chi regge più minaccia, tenuti scontro per scontro. Aprila con la sua scorciatoia (Shift+H di default).',
   'guide.glossary.metersTerm': 'Misuratori di danno',
@@ -15327,8 +15327,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Completa missioni attive',
   'devCommand.actions.raid.description': 'Entra direttamente nell’arena di Nythraxis.',
   'devCommand.actions.raid.label': 'Entra nell’incursione',
-  'devCommand.actions.raidreset.description': 'Azzera i blocchi incursione attuali.',
-  'devCommand.actions.raidreset.label': 'Reimposta blocco incursione',
+  'devCommand.actions.raidreset.description':
+    'Azzera i blocchi del bottino attuali delle incursioni.',
+  'devCommand.actions.raidreset.label': 'Reimposta i blocchi del bottino delle incursioni',
   'devCommand.actions.resource.description': 'Ripristina mana, rabbia o energia.',
   'devCommand.actions.resource.label': 'Ripristina risorsa',
   'devCommand.actions.revive.description': 'Rianima seguendo il normale processo di resurrezione.',
@@ -19004,11 +19005,11 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Chiave di accensione: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Chiave di accensione: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    "Una band dei Riftbound ricorda la svolta che l'ha fatta, {className}. Portami la fascia e l'essenza delle pause, e gli insegnerò a ricordare di più.",
+    "Le fratture si lasciano dietro più che rovine, {className}. Al livello 20 puoi affrontare le mie prove. Vinci la corsa a ogni rango e torna da me per il suo Nucleo. Comincia con una Montatura d'Anello di un orafo. Ogni miglioramento richiede un Nucleo e un'Incastonatura dello Squarcio di uno scriba. Apri la Forgia per recuperare un Nucleo mancante. Tieni l'anello nelle borse mentre lavoro.",
   'entities.npcs.riftwright_maelis.name': 'Maelis, modellatrice di fenditure',
   'entities.npcs.riftwright_maelis.title': 'Mastro Forgiatore della Spaccatura',
   'guide.riftsPage.forgeBody':
-    "Il cinturino al primo posto nella classifica delle zecche trasparenti non è finito quando lo ricevi. Riftwright Maelis, che mantiene una fucina nel Watch Meadow sul Farshore, lungo la costa da Gullhaven accanto al Breach Scholar, aumenterà il suo livello oggetto un passo alla volta e incastonerà le gemme colorate che le spaccature lasciano cadere nei suoi incavi, ciascun colore di un valore di combattimento. Una banda completa prende una nuova gemma al posto della più vecchia, così puoi riaccordarla in seguito. Tutto ciò viene pagato in Rift Essence e Rift Gems, la valuta della forgia che cade dai boss del Rift e viene scambiata liberamente, così un amico può darti l'essenza di cui ti manca. Togli la fascia prima di portargliela: lei lavora su quello che hai nelle borse, e non fa niente a meno che tu non sia nella sua fucina.",
+    "Al livello 20, parla con la Modellatrice di Squarci Maelis nel Prato della Vedetta, sul Farshore, risalendo la costa da Gullhaven. Accetta la sua missione, vinci una corsa in uno squarcio di rango C e torna da lei per un Nucleo dello Squarcio. Porta una Montatura d'Anello di un orafo per forgiare il tuo Anello Forgiato nello Squarcio. Ogni miglioramento richiede un Nucleo dalla missione di corsa successiva e un'Incastonatura dello Squarcio corrispondente di uno scriba. Il leggendario Anello della Trascendenza concede Passo dello Squarcio, che ti riporta alla Forgia. Maelis può sostituire la tua Montatura o aiutarti a recuperare un anello perduto al suo rango precedente. Ogni anello ha quattro prese, due per gemme degli attributi principali e due per gemme delle valutazioni di combattimento. Le gemme dello Squarcio si ottengono vincendo le corse negli squarci, in ranghi che vanno da Incrinata fino a Trascendente, e si scambiano liberamente. Incastonare una gemma consuma un Fermaglio di Castone e rimuoverla consuma un Sigillo di Rilascio, con un costo in Essenza dello Squarcio che dipende dal rango della gemma. Una volta appreso uno schema di trasmutazione, lei può trasformare una gemma nel colore di quello schema. Un anello è soltanto tuo, uno per personaggio. I vecchi Anelli dello Squarcio funzionano ancora e accolgono ancora le tre gemme originali. Togliti l'anello prima di portarglielo: lei lavora su ciò che hai nelle borse, e non fa niente a meno che tu non sia presso la sua forgia.",
   'guide.riftsPage.forgeHeading': 'La Forgia della Spaccatura',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Sposta la riga dei buff sotto il tuo riquadro unità invece che sopra. Conta solo quando i buff sono sul riquadro del giocatore.',
@@ -19034,9 +19035,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.discord.queuePingsLabel':
     "Inviami un messaggio diretto Discord quando compare la coda del campo di battaglia o dell'arena (è necessario un account Discord collegato)",
   'hudChrome.enchanting.riftGear':
-    'Le bande legate al Rift prendono le gemme del Rift, non gli incantesimi.',
+    'Gli Anelli dello Squarcio accolgono gemme dello Squarcio, non incantamenti.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Punti bersaglio',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus presa per una banda Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bonus presa per un Anello dello Squarcio',
   'hudChrome.lootExplorer.category.delve': 'Approfondire',
   'hudChrome.lootExplorer.category.dungeon': 'Spedizione',
   'hudChrome.lootExplorer.category.ground_object': 'Oggetto del mondo',
@@ -19110,23 +19111,23 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Incastonata una gemma in {name}; {gem} è stato distrutto.',
   'hudChrome.riftForge.done.upgrade': '{name} aggiornato.',
   'hudChrome.riftForge.empty':
-    'Nessun cinturino Riftbound nelle tue borse. Un Rift classificato ne elimina per primo uno.',
+    'Nessun Anello dello Squarcio nelle tue borse. Il primo completamento di uno squarcio classificato ne crea uno.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gemma alla presa',
   'hudChrome.riftForge.noGems': 'Nessuna gemma Rift nelle tue borse',
   'hudChrome.riftForge.reason.dead': 'Non puoi farlo da morto.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Non abbastanza Essenza del Rift.',
   'hudChrome.riftForge.reason.invalidGem': 'Non hai una gemma del Rift del genere.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Quella banda è completamente aggiornata.',
-  'hudChrome.riftForge.reason.notFound': 'Quella band non è nelle tue borse.',
-  'hudChrome.riftForge.reason.notRiftGear': 'È possibile forgiare solo una fascia Riftbound.',
+  'hudChrome.riftForge.reason.maxUpgrade': "Quell'anello è completamente migliorato.",
+  'hudChrome.riftForge.reason.notFound': "Quell'anello non è nelle tue borse.",
+  'hudChrome.riftForge.reason.notRiftGear': 'Si può forgiare solo un Anello dello Squarcio.',
   'hudChrome.riftForge.reason.tooFar': 'Sei troppo lontano dalla Rift Forge.',
   'hudChrome.riftForge.refused': 'La fucina rifiutò. Posizionati al Riftwright e riprova.',
   'hudChrome.riftForge.socketBtn': 'Presa',
   'hudChrome.riftForge.socketReplaceHint':
     'Zoccoli pieni: la gemma successiva sostituisce la più vecchia, {gem}.',
   'hudChrome.riftForge.socketsNone': 'niente gemme',
-  'hudChrome.riftForge.subtitle': 'Bande riftbound',
+  'hudChrome.riftForge.subtitle': 'Anelli dello Squarcio',
   'hudChrome.riftForge.title': 'Forgia della spaccatura',
   'hudChrome.riftForge.upgradeBtn': 'Migliora al livello oggetto {level} (essenza {cost})',
   'hudChrome.riftForge.upgradeMax': 'Completamente aggiornato',
@@ -20036,7 +20037,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Le ricette dei maestri arrivano dai maestri residenti, insegnate presso le loro stazioni. La regola è una sola: un maestro insegna una ricetta quando la tua fascia nella professione raggiunge quella della ricetta, e nient’altro la blocca, né il livello né l’archetipo. Le scale di equipaggiamento e consumabili hanno gradini a competenza 0, 25 e 50, e ogni professione aggiunge un intermedio di livello 75 insegnato presso la propria stazione, per esempio il Reagente Lucente dell’Incantamento accanto ai suoi due ciondoli del gradino 25; le due lezioni delle canne dell’Ingegneria continuano a 75 e 125, così un nuovo gradino si apre quando salgono le tue fasce.\n\nLe commissioni sono una tantum e fisse per gradino: quello iniziale è gratuito, il gradino di competenza 25 costa {tier1} per ricetta, quello di competenza 50 {tier2} e i gradini 75 e 125 sopra di essi hanno le proprie commissioni, indicate accanto a ogni ricetta nella tabella. Devi stare presso la stazione effettiva del maestro per addestrarti e una stazione mobile non conta. Le ricette comuni da campo e le sei ricette di strumenti terrestri fabbricati non richiedono addestramento: ogni personaggio le conosce fin dall’inizio.',
   'guide.professions.crucibleCollectionsBody':
-    'Ognuna delle undici collezioni del Crogiolo offre pezzi per petto, vita e piedi nel proprio profilo nativo di armatura e ruolo. Due pezzi qualsiasi attivano l’unico bonus del set, anche prima del Perfezionamento, e non esiste un bonus da tre pezzi. Ogni oggetto parte dal livello oggetto 35 e costa 3 Nuclei dell’Ultima Fiamma più normali materiali di raccolta di alto grado, quindi una coppia costa sei nuclei prima dell’eventuale acquisto manuale. Per la creazione base non servono Nuclei di Caduta del Wyrm, intermedi giornalieri né Braci del Creatore. Al grado 4, il Perfezionamento porta il budget della statistica primaria al livello oggetto 38. Il Perfezionamento segue comunque la propria progressione settimanale delle Braci, indipendente dall’ottenere e indossare l’equipaggiamento base.\n\nPuoi scambiare i gradi di Perfezionamento fra due copie della stessa collezione presso la stazione artigianale corretta, con competenza 125, da vivo, inattivo e fuori dal combattimento. I gradi vengono scambiati, mai duplicati, e ogni slot applica il proprio bonus di statistica Perfezionato. Lo scambio non ha costo in materiali né recupero. Entrambe le copie si vincolano a te; i loro nomi individuali, incantamenti e marchi del creatore restano sugli oggetti originali.',
+    'Ognuna delle undici collezioni del Crogiolo offre pezzi per petto, vita e piedi nel proprio profilo nativo di armatura e ruolo. Due pezzi qualsiasi attivano l’unico bonus del set, anche prima del Perfezionamento, e non esiste un bonus da tre pezzi. Ogni oggetto parte dal livello oggetto 35 e costa 3 Nuclei dell’Ultima Fiamma più normali materiali di raccolta di alto grado, quindi una coppia costa sei nuclei prima dell’eventuale acquisto manuale. Per la creazione base non servono Nuclei di Caduta del Wyrm, intermedi giornalieri né Braci del Creatore. Al grado 4, il Perfezionamento porta l’intero pezzo al livello oggetto 41: statistiche primarie, valutazioni, armatura e Potere Magico o Potere di Guarigione crescono tutti fino a quel livello oggetto. Il Perfezionamento segue comunque la propria progressione settimanale delle Braci, indipendente dall’ottenere e indossare l’equipaggiamento base.\n\nPuoi scambiare i gradi di Perfezionamento fra due copie della stessa collezione presso la stazione artigianale corretta, con competenza 125, da vivo, inattivo e fuori dal combattimento. I gradi vengono scambiati, mai duplicati, e ogni slot applica il proprio bonus di statistica Perfezionato. Lo scambio non ha costo in materiali né recupero. Entrambe le copie si vincolano a te; i loro nomi individuali, incantamenti e marchi del creatore restano sugli oggetti originali.',
   'guide.professions.curveBodyRetunedFishing':
     'Il guadagno di competenza segue ovunque una regola, la Curva della Maestria a quattro stati. Ogni {step} punti di competenza formano un gradino e ogni ricetta viene valutata rispetto al tuo: alla tua fascia o sopra concede il guadagno pieno, una fascia sotto la metà, due sotto un quarto e tre o più sotto nulla.\n\nLa finestra dell’artigianato dipinge questa regola direttamente sull’elenco delle ricette con i colori classici: arancione per il guadagno pieno, giallo per quello ridotto, verde per il rivolo e grigio per nulla. I guadagni sono deterministici e non un tiro di aumento, quindi la stessa creazione alla stessa fascia muove sempre la competenza della stessa quantità, e quando una ricetta diventa gialla è il segnale per imparare il gradino successivo.\n\nLa raccolta segue la stessa curva e lo stesso intervallo di gradi, valutati rispetto al nodo invece che a una ricetta: i nodi facili diventano grigi quando li superi e i nodi più ricchi delle zone successive concludono la salita. La Pesca mantiene il proprio schema: 0,08 punti per cattura sotto competenza 50, 0,05 fino a 100, 0,04 fino a 150 e 0,03 fino a 200, mentre le catture spazzatura non insegnano più da 100.',
   'guide.professions.deedsBody':
@@ -20052,7 +20053,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Un pezzo d’apice finito non ha concluso la propria storia. Il proprietario, con competenza 125 nella professione che lo ha creato, può portarlo attraverso quattro gradi di Perfezionamento. Ogni tentativo spende una Brace dell’Artefice, un’Essenza Frantumata e un Castone di Vetroprisma e riesce quattro volte su cinque; un fallimento consuma i materiali e nient’altro, il pezzo non viene mai danneggiato né retrocesso. Il primo tentativo vincola il pezzo a chi lo perfeziona, quindi una copia destinata alla vendita va venduta prima di iniziare il lavoro. Un pezzo Perfezionato porta un bonus alle statistiche rispetto alla base e Perfezionato è esattamente ciò che attende l’Infusione Lucente: l’unico incantamento che la pagina dell’Incantamento indica come vincolato a un pezzo Perfezionato non si applica a nulla di meno.\n\nIl percorso può iniziare già a un grado. Un proc di capolavoro su una creazione d’apice non può terminare il pezzo a una qualità superiore, perché l’apice è già in cima alla scala, quindi concede invece l’inizio: il pezzo esce dal banco al primo grado di Perfezionamento, con tre gradi da percorrere invece di quattro. È lo stesso tiro e ha le stesse probabilità pubblicate dalla sezione Capolavori di ogni pagina professionale, spesi per un grado invece che per una qualità.',
   'guide.professions.perfectingHeading': 'Perfezionamento e promozione arancione',
   'guide.professions.promotionBody':
-    'L’ultimo passo è la promozione arancione, ed è proprio questo lo scopo dell’Impresa della Creazione. Porta un pezzo Perfezionato e un’Impresa della Creazione, un documento realizzato da un esperto di Inscrizione con competenza 125: quella copia viene promossa a leggendaria e porta un nome scelto da te. Non c’è alcun tiro: la promozione è deterministica, le statistiche non cambiano affatto e cambiano solo il nome e il colore. Il documento è commerciabile, quindi chi lo scrive e chi indossa il pezzo non devono essere la stessa persona. Il limite della famiglia conserva una regola aggiuntiva: un personaggio può indossare al massimo un pezzo leggendario Forgiato dal maestro tra i suoi due pezzi.',
+    'L’ultimo passo è la promozione arancione, ed è proprio questo lo scopo dell’Impresa della Creazione. Porta un pezzo Perfezionato e un’Impresa della Creazione, un documento realizzato da un esperto di Inscrizione con competenza 125: quella copia viene promossa a leggendaria e porta un nome scelto da te. Non c’è alcun tiro: la promozione è deterministica, le statistiche non cambiano affatto e cambiano solo il nome e il colore. Il documento è commerciabile, quindi chi lo scrive e chi indossa il pezzo non devono essere la stessa persona, ed entrambi i pezzi Forgiati dal maestro di un personaggio possono essere leggende con un nome proprio.',
   'guide.professions.ringBody':
     'Ogni professione dell’anello ha limite 125: Forgiatura delle Armi, Armature, Oreficeria, Inscrizione, Sartoria, Lavorazione del Cuoio, Cucina, Alchimia, Ingegneria e Incantamento. Al limite il mestiere continua a produrre, raccogliere e fare capolavori, ma il numero non sale. Scegli una scheda per vedere ricette e numeri.',
   'guide.professions.ringWaveNote':
@@ -20098,7 +20099,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Le tue professioni formano una ruota. Attune to an adjacent pair and those two crafts become uncapped majors, one craft across the wheel becomes a rare-capped hobby, and the rest lie dormant: their knowledge kept, but capped at common until you take them up again.',
   'hudChrome.crafting.tierTutorial.tierCap':
     "Un mestiere raggiunge il suo primo livello con l'abilità {skill} e ogni livello migliora ciò che può fare. Ma un mestiere supera i lavori rari solo quando è una delle tue due specializzazioni.",
-  'hudChrome.finder.lockoutWeekly': 'Blocco settimanale su ciascun boss',
+  'hudChrome.finder.lockoutWeekly': 'Blocco del bottino settimanale su ciascun boss',
   'hudChrome.finder.mech.ancestral_sap': 'Linfa ancestrale (cura i suoi alleati)',
   'hudChrome.finder.mech.anvils_decree':
     "Decreto dell'incudine (tre colpi di martello in tutto il raid, guarigione)",
@@ -21329,7 +21330,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     "Equipaggiamento utilizzabile con statistiche adatte alla specializzazione scelta. Le ricompense generali restano visibili. Le probabilità di ottenimento si riferiscono all'intera tabella del bottino.",
   'hudChrome.adventureGuide.raidTravel':
-    'Raduna la tua incursione, esamina gli scontri e controlla il tuo vincolo prima di entrare.',
+    'Raduna la tua incursione, esamina gli scontri e controlla il tuo blocco del bottino prima di entrare.',
   'hudChrome.adventureGuide.reset': 'Azzera filtri',
   'hudChrome.adventureGuide.search': 'Cerca avventure',
   'hudChrome.adventureGuide.soloTravel':

@@ -411,7 +411,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dødninger',
   'character.lockoutRaids': 'Raids',
   'character.lockoutWorldBosses': 'Verdensbosser',
-  'character.lockouts': 'Forbud ({count})',
+  'character.lockouts': 'Byttespærringer ({count})',
   'hud.core.deathRecap': 'Sammenfatning',
   'hud.core.deathRecapClose': 'Luk',
   'hud.core.deathRecapCrit': 'Kritisk',
@@ -3881,7 +3881,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Ære er det, som kamp mod andre spillere udbetaler, og æreskvartermestrene, RASERI i Eastbrook og Krigsmarskal Draven Kole i Highwatch, holder Krigsførelseslagrene, som kun Ære kan købe: hele rustningsfamilier, smykker og våben, som ingen møntsælger fører. Arena-siden dækker, hvordan selve Æren optjenes.',
   'guide.gear.sourcesRifts':
-    'Rifter tilføjer endnu en kilde, når du først er på niveaugrænsen, og en rift er et kapløb: den gruppe, der rydder én først, vinder dens belønninger. Den første rydning udbetaler udstyr oven i alt andet, turen ellers efterlader, heriblandt et riftbundet bånd skåret til din klasserolle, en ring du ikke finder andre steder i verden. En gruppe, der bliver nummer to, gennemfører stadig sin egen tur og beholder æren for rydningen; det, den går glip af, er belønningerne for den første rydning. Rift-siden dækker selve kapløbet.',
+    'Rifter tilføjer endnu en kilde, når du først er på niveaugrænsen, og en rift er et kapløb: den gruppe, der rydder én først, vinder dens belønninger. Tag imod en prøve fra Riftbygger Maelis før kapløbet. Vind på den krævede rang, og vend tilbage til hende efter en kerne, så du kan smede eller opgradere dit Riftsmedet Bånd. En gruppe, der bliver nummer to, gennemfører stadig sin egen tur og beholder æren for rydningen; det, den går glip af, er belønningerne for den første rydning. Rift-siden dækker selve kapløbet.',
   'guide.glossary.chronicleDef':
     'En zones egen samling af bedrifter, samlet i kapitler af en lokal krønikeskriver. Du kan arbejde dig igennem kapitlerne i den rækkefølge, der passer dig.',
   'guide.glossary.chronicleTerm': 'Krønike',
@@ -4185,7 +4185,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Enhver rift er rangeret C, B, A eller S, og rangen følger med i meddelelsen, så du ved, hvad du går imod, før du forlader byen. C er den mildeste, B og A klatrer derfra, og S er det hårdeste, en rift kan være. Rang er den skive, der afgør, hvor ondskabsfulde etagerne er, og de hårdere rangeringer betaler derefter, så tag den, din gruppe rent faktisk kan holde til.',
   'guide.riftsPage.ranksHeading': 'De fire rangeringer',
   'guide.riftsPage.rewardsBody':
-    'At forsegle en rift, ikke blot at overleve den, er det, der betaler sig. Fæld riften først, og den betaler som det instansindhold, dens rang står ved siden af, så de hårdere rangeringer er den hårdere tur værd. At forsegle lægger også et Riftbundet Bånd i hænderne på alle, der var der, skåret til din klasses rolle og personligt til dig, og efterlader Rift-Essens i dine tasker oven i det, med Rift-Juveler oven i det igen ved de hårdere rangeringer. Ved siden af vejen hjem efterlader tingen på bunden en forseglet kiste, som din gruppe kan dirke op for ekstra bytte, med den samme Tappens vej-dirkning, du kender fra delve-kister, så et rent, tålmodigt arbejde betaler bedre end et forhastet et. Intet af det når frem til en gruppe, der kom nummer to: et tabt løb efterlader jer kun det, der droppede fra mobs på vejen ned. Bedrifternes Bog er undtagelsen, og den tæller jeres oprydning under alle omstændigheder, med en bedrift for at lukke jeres første rift og endnu en for at fælde en S-rangs rift.',
+    'At forsegle en rift, ikke blot at overleve den, er det, der betaler sig. Fæld riften først, og den betaler som det instansindhold, dens rang står ved siden af, så de hårdere rangeringer er den hårdere tur værd. Hver vinder får Rift-Essens og en chance for Rift-juveler. Bossen efterlader nogle gange et omdannelsesmønster eller en del af bossens skat på liget. Ved siden af vejen hjem efterlader tingen på bunden en forseglet kiste, som din gruppe kan dirke op for ekstra bytte, med den samme Tappens vej-dirkning, du kender fra delve-kister, så et rent, tålmodigt arbejde betaler bedre end et forhastet et. Intet af det når frem til en gruppe, der kom nummer to: et tabt løb efterlader jer kun det, der droppede fra mobs på vejen ned. Bedrifternes Bog er undtagelsen, og den tæller jeres oprydning under alle omstændigheder, med en bedrift for at lukke jeres første rift og endnu en for at fælde en S-rangs rift.',
   'guide.riftsPage.rewardsHeading': 'Det du bærer ud',
   'guide.riftsPage.trackerBody':
     'Mens du er indenfor, holder en lille strimmel på din skærm dig orienteret: hvilken etage du er på ud af hvor mange, og en live nedtælling. Læs den nedtælling omhyggeligt, for det er ikke din tur, der løber ud. Det er indgangen tilbage i verden, der lukker. Når du først er igennem, spiller din gruppe riften færdig i sit eget tempo, hvor lang tid det end tager, men når det ur når nul, er vejen ind væk for alle, så tænk dig om, før du træder udenfor tæt på slutningen af den.',
@@ -6124,9 +6124,9 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv. {level} {className}',
   'hudChrome.finder.levelOne': 'Niveau {level}',
   'hudChrome.finder.levels': 'Niveauer {min} til {max}',
-  'hudChrome.finder.lockedFor': 'Låst i ca. {minutes} min.',
-  'hudChrome.finder.lockoutDaily': 'Daglig låsning på den endelige chef',
-  'hudChrome.finder.lockoutNone': 'Ingen låsning',
+  'hudChrome.finder.lockedFor': 'Bytte låst i ca. {minutes} min.',
+  'hudChrome.finder.lockoutDaily': 'Daglig byttespærring på slutbossen',
+  'hudChrome.finder.lockoutNone': 'Ingen byttespærring',
   'hudChrome.finder.lootChance': 'Chancedråb ekstra:',
   'hudChrome.finder.lootGuaranteed': 'Et af disse falder altid:',
   'hudChrome.finder.lootHeroic': 'Heroisk bonus, et af disse falder altid:',
@@ -6525,7 +6525,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Du kan ikke nulstille instanser, mens der stadig er bytte derinde.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Nulstil alle instanser?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Dette opgiver dine tomme instanser, så næste tur starter forfra på den valgte sværhedsgrad. Låsninger ændres ikke. Nogen, der stadig er inde, eller uhentet bytte forhindrer nulstillingen.',
+    'Dette opgiver dine tomme instanser, så næste tur starter forfra på den valgte sværhedsgrad. Byttespærringer ændres ikke. Nogen, der stadig er inde, eller uhentet bytte forhindrer nulstillingen.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Nulstil instanser',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Instanser kan kun nulstilles én gang hvert 5. minut.',
@@ -11708,7 +11708,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Du er låst til {raid}. Låses op om {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Raidlåse',
+  'hudChrome.raidLockout.title': 'Byttespærringer i raids',
   'hudChrome.rest.resting': 'Hviler',
   'hudChrome.skipLinks.chat': 'Spring til chat',
   'hudChrome.skipLinks.mainHud': 'Spring til hoved-HUD',
@@ -14050,7 +14050,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Vælg sværhedsgraden, før din gruppe gør krav på instansen: skriv /dungeon heroic, eller vælg Indstil fangekælderens sværhedsgrad i menuen for dit eget portræt. Alene sætter du den selv; i en gruppe kan kun lederen, og valget gælder alle og låses ved døren, så en tur bliver ved med at være det, den blev gjort krav på som.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Almindelige fangekældre kan løbes hele dagen. Heroisk kræver tålmodighed: slutbossens fald begrænser alle på turen til én heroisk gennemførelse af den fangekælder om dagen, og raidet holder en daglig spærring for hver sværhedsgrad. På et levende rige falder alle daglige spærringer sammen ved rigets egen natlige nulstillingstime, så en gennemførelse taget lige før den time og en taget lige efter falder på to forskellige dage; spil i stedet offline i din browser, og en spærring udløber ganske enkelt et døgn efter dit eget drab. En allerede gennemført tur for fem spillere står stadig åben for gruppen selv til ligløb og bytte, så ingen bliver låst ude fra det, de tjente derinde. Raidet er strengere: når dets drab først har spærret dig, står døren lukket til nulstillingen, og den eneste vej tilbage ind er et ligløb af en, der faldt netop i den tur, som spærrede dem, så en levende raider, der går ud, er gået ud for dagen. Saml dit bytte, før du forlader arenaen. Hver af disse spærringer tilhører den figur, der tjente den, så en gennemførelse på din hovedfigur lader dine andre figurer være frie.',
+    'Almindelige fangekældre kan løbes hele dagen. Heroisk kræver tålmodighed: slutbossens fald giver alle på turen en byttespærring på den heroiske fangekælder for dagen, og hvert raid holder en byttespærring for hver sværhedsgrad, daglig eller ugentlig alt efter raidet. På et levende rige falder alle daglige byttespærringer sammen ved rigets egen natlige nulstillingstime, så en gennemførelse taget lige før den time og en taget lige efter falder på to forskellige dage; spil i stedet offline i din browser, og en byttespærring udløber ganske enkelt et døgn efter dit eget drab. En byttespærring lukker aldrig døren. Gå ind igen med en hvilken som helst gruppe som hjælper, og du kæmper ved deres side og får drabskredit, men du kaster ikke om nogen genstand, før din spærring udløber. Hjælp en spiller, der stadig kan få bytte, gennem turen til og med slutbossen, og du deler også drabets guld; en gruppe, der kun består af hjælpere, tjener intet på drabet, og de genstande, der falder, afstemmes efter de spillere, der stadig kan kaste om dem. Hver af disse byttespærringer tilhører den figur, der tjente den, så en gennemførelse på din hovedfigur lader dine andre figurer være frie.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroiske bosser taber det bytte, du kender, opgraderet og mærket Heroisk i værktøjstippet, og hver turs slutboss lægger episke genstande til, som ikke findes andre steder. Det sidste drab efterlader også Heroiske Mærker til hver deltager: en valuta, der bruges hos kvartermester Vex i Highwatch, hvis disk er en hylde med ringe og vedhæng, som intet andet end beviset fra de heroiske dybder kan købe.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Heroiske Mærker og opgraderet bytte',
@@ -14082,8 +14082,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'En gemt talentopsætning, op til ti af dem. Hver enkelt husker sine rækkevalg og sin handlingsbjælke og kan også huske det udstyr, du bar, så et skift af build er ét klik i stedet for at lave hver række om.',
   'guide.glossary.loadoutTerm': 'Opsæt',
   'guide.glossary.lockoutDef':
-    'Et dagligt loft over de største gentagelige belønninger. Hver heroisk fangekælder udbetaler én gennemførelse om dagen, raidet sporer normal og heroisk hver for sig, og at samle bytte fra en verdensboss starter din. En gennemført tur for fem spillere står stadig åben for dens egen gruppe; den spærrede raiddør åbner ikke igen før nulstillingen.',
-  'guide.glossary.lockoutTerm': 'Spærring',
+    'Et loft over, hvor ofte de største gentagelige belønninger falder for dig. Hver heroisk fangekælder giver dig én gennemførelse med bytte om dagen, hvert raid sporer normal og heroisk hver for sig, og at samle bytte fra en verdensboss starter din. En byttespærring spærrer aldrig døren: du kan stadig deltage i en tur som hjælper og få drabskredit uden at kaste om nogen genstand, og du deler slutbossens guld, når nogen i det drab stadig kan tage bytte fra den.',
+  'guide.glossary.lockoutTerm': 'Byttespærring',
   'guide.glossary.metersDef':
     'Gruppens pointtavle for den aktuelle kamp: skade givet, helbredelse ydet, og hvem der bærer mest trussel, ført pr. kamp. Åbn det med dets tastebinding (Shift+H som standard).',
   'guide.glossary.metersTerm': 'Skadesmålere',
@@ -14762,8 +14762,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Fuldfør aktive opgaver',
   'devCommand.actions.raid.description': 'Gå direkte ind i Nythraxis-arenaen.',
   'devCommand.actions.raid.label': 'Gå ind i raid',
-  'devCommand.actions.raidreset.description': 'Ryd de aktuelle raidlåsninger.',
-  'devCommand.actions.raidreset.label': 'Nulstil raidlåsning',
+  'devCommand.actions.raidreset.description': 'Ryd de aktuelle byttespærringer for raids.',
+  'devCommand.actions.raidreset.label': 'Nulstil byttespærringer for raids',
   'devCommand.actions.resource.description': 'Fyld mana, raseri eller energi.',
   'devCommand.actions.resource.label': 'Gendan ressource',
   'devCommand.actions.revive.description': 'Genopliv gennem den normale genopstandelsesproces.',
@@ -17990,11 +17990,11 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Tændingsnøgle: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Tændingsnøgle: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Et Riftbound-band husker pausen, der gjorde det, {className}. Bring mig bandet og essensen af ​​pauserne, og jeg vil lære det at huske mere.',
+    'Bruddene efterlader mere end ruiner, {className}. På niveau 20 kan du tage mine prøver. Vind kapløbet på hver rang, og vend tilbage efter dens kerne. Begynd med en Båndramme fra en juvelsmed. Hver opgradering kræver en kerne og en Rift-fatning fra en skriver. Åbn Smedjen for at genvinde en manglende kerne. Behold båndet i dine tasker, mens jeg arbejder.',
   'entities.npcs.riftwright_maelis.name': 'Riftbygger Maelis',
   'entities.npcs.riftwright_maelis.title': 'Riftsmedemester',
   'guide.riftsPage.forgeBody':
-    'Bandet en rangeret første clear mints er ikke færdig, når du modtager det. Riftwright Maelis, der holder en smedje i Watch Meadow på Farshore, op ad kysten fra Gullhaven ved siden af ​​Breach Scholar, vil hæve sit emneniveau et trin ad gangen og sætte de farvede ædelstene, som riftsene falder i sine sokler, hver farve en kampvurdering. Et fuldt band tager en ny perle i stedet for dens ældste, så du kan genindstille den senere. Alt dette betales i Rift Essence og Rift gems, smedevalutaen, der falder fra rift-bosserne og handler frit, så en ven kan give dig den essens, du mangler. Tag båndet af, før du bringer det til hende: hun arbejder på det, der er i dine tasker, og hun gør slet ikke noget, medmindre du står ved hendes smedje.',
+    'På niveau 20 skal du tale med Riftbygger Maelis på Vagteng på Fjernkysten, op ad kysten fra Mågehavn. Tag hendes opgave, vind et Rift-kapløb af rang C, og vend tilbage efter en Rift-kerne. Medbring en Båndramme fra en juvelsmed for at smede dit Riftsmedet Bånd. Hver opgradering kræver en kerne fra den næste kapløbsopgave og en matchende Rift-fatning fra en skriver. Den legendariske Transcendensens Ring giver Riftvandring, som bringer dig tilbage til Smedjen. Maelis kan udskifte din ramme eller hjælpe dig med at genskabe et mistet bånd på dets tidligere rang. Hvert bånd har fire sokler, to til juveler med hovedegenskaber og to til juveler med kampvurderinger. Rift-juveler fås ved at vinde Rift-kapløb, i rang fra Revnet op til Transcendent, og de kan handles frit. At sætte en juvel i koster et Fatningsspænde, og at tage en ud igen koster et Frigørelsessegl, med et gebyr i Rift-Essens, der afhænger af juvelens rang. Når du har lært et omdannelsesmønster, kan hun omdanne en juvel til mønstrets farve. Et bånd er kun dit, ét pr. figur. De ældre riftbundne bånd virker stadig og tager stadig de tre oprindelige juveler. Tag båndet af, før du bringer det til hende: hun arbejder på det, der er i dine tasker, og hun gør slet ikke noget, medmindre du står ved hendes smedje.',
   'guide.riftsPage.forgeHeading': 'Rift Forge',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Flytter buffrækken under din enhedsramme i stedet for over den. Betyder kun noget, når buffs vises på spillerrammen.',
@@ -18019,9 +18019,9 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Forekomst kort',
   'hudChrome.discord.queuePingsLabel':
     'Send mig en Discord direkte besked, når min kampplads eller arena-kø dukker op (skal have en tilknyttet Discord-konto)',
-  'hudChrome.enchanting.riftGear': 'Riftbundne bands tager Rift-perler, ikke fortryllelser.',
+  'hudChrome.enchanting.riftGear': 'Riftbundne bånd tager Rift-juveler, ikke fortryllelser.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Mål prikker',
-  'hudChrome.itemTooltip.riftGemSocket': 'Socket bonus for et Riftbound-bånd',
+  'hudChrome.itemTooltip.riftGemSocket': 'Sokkelbonus for et riftbundet bånd',
   'hudChrome.lootExplorer.category.delve': 'Dyk',
   'hudChrome.lootExplorer.category.dungeon': 'Fangehul',
   'hudChrome.lootExplorer.category.ground_object': 'Verdensobjekt',
@@ -18092,16 +18092,16 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Socket en perle i {name}; {gem} blev ødelagt.',
   'hudChrome.riftForge.done.upgrade': 'Opgraderet {name}.',
   'hudChrome.riftForge.empty':
-    'Intet Riftbound-bånd i dine tasker. En rangeret Rift-første klar slår en.',
+    'Intet riftbundet bånd i dine tasker. Den første rydning af en rangeret rift giver et.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Perle til fatning',
   'hudChrome.riftForge.noGems': 'Ingen Rift ædelstene i dine tasker',
   'hudChrome.riftForge.reason.dead': 'Du kan ikke gøre det, mens du er død.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Ikke nok Rift Essence.',
   'hudChrome.riftForge.reason.invalidGem': 'Du har ikke sådan en Rift-perle.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Det band er fuldt opgraderet.',
-  'hudChrome.riftForge.reason.notFound': 'Det band er ikke i din taske.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Kun et Riftbound-bånd kan smedes.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Det bånd er fuldt opgraderet.',
+  'hudChrome.riftForge.reason.notFound': 'Det bånd er ikke i dine tasker.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Kun et riftbundet bånd kan smedes.',
   'hudChrome.riftForge.reason.tooFar': 'Du er for langt fra Rift Forge.',
   'hudChrome.riftForge.refused': 'Smedjen nægtede. Stå ved Riftwright og prøv igen.',
   'hudChrome.riftForge.socketBtn': 'Stikkontakt',
@@ -19601,7 +19601,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Træneropskrifter kommer fra de faste mestre og læres ved deres stationer. Reglen er én linje: En mester lærer en opskrift, når dit niveau i faget har nået opskriftens eget niveau, og intet andet låser den, hverken dit niveau eller din arketype. Udstyrs- og forbrugsstigernes trin ligger ved færdighed 0, 25 og 50, og hvert fag tilføjer ét mellemtrin ved 75 over dem, lært ved sin station (fortryllelsens er det Lysende reagens ved siden af de to amuletopskrifter på trin 25). Ingeniørkunstens to stanglektioner fortsætter stigen ved 75 og 125, så et nyt trin åbner, når dine niveauer stiger.\n\nGebyrerne er engangsbeløb og faste per trin: Starttrinnet er gratis, trinnet ved færdighed 25 koster {tier1} per opskrift, trinnet ved færdighed 50 {tier2}, og trinnene ved 75 og 125 over dem har deres egne gebyrer, vist ved siden af hver opskrift i tabellen. Du skal stå ved mesterens faktiske station for at træne, og en mobil station tæller aldrig. De almindelige feltopskrifter og de seks fremstillede landværktøjsopskrifter kræver slet ingen træning. Alle figurer kender dem fra starten.',
   'guide.professions.crucibleCollectionsBody':
-    'Hver af de elleve Digelsamlinger tilbyder bryst-, talje- og foddele i sin egen oprindelige rustning og rolleprofil. To dele aktiverer dens eneste sætbonus, selv før Perfektionering. Der er ingen bonus for tre dele. Hver genstand starter på genstandsniveau 35 og koster 3 Kerner af Den Sidste Flamme plus almindelige indsamlingsmaterialer af høj kvalitet, så et par koster seks kerner før det valgfri køb af en håndbog. Ingen Wyrmfaldskerne, dagligt mellemtrin eller Skaberens glød kræves til grundhåndværket. Ved trin fire hæver Perfektionering det primære egenskabsbudget til genstandsniveau 38. Perfektionering følger stadig sin egen ugentlige glød-fremgang, uafhængigt af at få og bære grundudstyret.\n\nDu kan bytte Perfektioneringstrin mellem to kopier fra samme samling ved den rette håndværksstation, med færdighed 125, mens du er i live, inaktiv og ude af kamp. Trinene byttes, aldrig duplikeres, og hver plads anvender sin egen Perfektioneret-egenskabsbonus. Byttet har ingen materialepris og ingen nedkøling. Begge kopier bindes til dig, og deres individuelle navne, fortryllelser og skabermærker bliver hos deres oprindelige genstande.',
+    'Hver af de elleve Digelsamlinger tilbyder bryst-, talje- og foddele i sin egen oprindelige rustning og rolleprofil. To dele aktiverer dens eneste sætbonus, selv før Perfektionering. Der er ingen bonus for tre dele. Hver genstand starter på genstandsniveau 35 og koster 3 Kerner af Den Sidste Flamme plus almindelige indsamlingsmaterialer af høj kvalitet, så et par koster seks kerner før det valgfri køb af en håndbog. Ingen Wyrmfaldskerne, dagligt mellemtrin eller Skaberens glød kræves til grundhåndværket. Ved trin fire hæver Perfektionering hele delen til genstandsniveau 41: dens primære egenskaber, vurderinger, rustning og Besværgelseskraft eller Helbredelseskraft vokser alle til det genstandsniveau. Perfektionering følger stadig sin egen ugentlige glød-fremgang, uafhængigt af at få og bære grundudstyret.\n\nDu kan bytte Perfektioneringstrin mellem to kopier fra samme samling ved den rette håndværksstation, med færdighed 125, mens du er i live, inaktiv og ude af kamp. Trinene byttes, aldrig duplikeres, og hver plads anvender sin egen Perfektioneret-egenskabsbonus. Byttet har ingen materialepris og ingen nedkøling. Begge kopier bindes til dig, og deres individuelle navne, fortryllelser og skabermærker bliver hos deres oprindelige genstande.',
   'guide.professions.curveBodyRetunedFishing':
     'Færdighedsgevinst følger én regel overalt, den firetilstands Mestringskurve. Hver {step} point færdighed er et trin, og hver opskrift vurderes efter, hvor den ligger i forhold til din: Ved eller over dit trin giver den fuld gevinst, ét trin under giver halv, to under en fjerdedel og tre eller flere under slet ingen.\n\nHåndværksvinduet maler dette direkte på opskriftslisten i de klassiske farver: orange for fuld gevinst, gul for reduceret, grøn for en dråbe og grå for ingen. Gevinster er deterministiske, aldrig et færdighedskast, så samme håndværk på samme trin flytter altid færdigheden med præcis samme beløb, og en opskrift, der bliver gul, er dit signal til at lære næste trin.\n\nIndsamling bruger samme kurve med samme trintrin, vurderet mod noden i stedet for en opskrift: Nemme noder bliver grå, når du passerer dem, og de rigere noder i senere zoner er det, der færdiggør en klatring. Fiskeri har sin egen tidsplan: 0,08 point per fangst under færdighed 50, 0,05 til 100, 0,04 til 150 og 0,03 til 200, hvor skrammelfangster ikke lærer noget fra 100 og frem.',
 
@@ -19618,7 +19618,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'En færdig topdel er ikke slutningen på dens historie. Dens ejer kan med 125 færdighed i faget, der fremstillede den, føre delen op gennem fire trin af Perfektionering. Hvert forsøg bruger én Skaberens glød, én Spaltet essens og én Prismaglasfatning og lykkes fire ud af fem gange. En misser koster materialerne og intet andet, delen skades eller sættes aldrig tilbage. Det første forsøg binder delen til den, der perfektionerer den, så en kopi til salg sælges, før arbejdet begynder. En Perfektioneret del har en egenskabsbonus over sin grunddel, og Perfektioneret er præcis det, den Lysende infusion venter på: Den ene fortryllelse, fortryllelsessiden kun markerer Perfektioneret, lander ikke på mindre.\n\nVandringen kan begynde ét trin inde. En mesterværksproc på et topfremstillede kan ikke færdiggøre delen en grad finere, for toppen er allerede øverst på stigen, så den giver i stedet forspringet: Delen kommer fra bænken ved første trin af Perfektionering, med tre trin tilbage i stedet for fire. Det er det samme kast og de samme odds, som Mesterværksafsnittet på hver fagside offentliggør, brugt på et trin i stedet for en kvalitet.',
   'guide.professions.perfectingHeading': 'Perfektionering og den orange forfremmelse',
   'guide.professions.promotionBody':
-    'Det sidste trin er den orange forfremmelse, og det er Skabelsesgerningens hele formål. Bring en Perfektioneret del og én Skabelsesgerning, en skrivemagers færdigheds-125-skrivelse, så forfremmes kopien til en legendarisk genstand med et navn, du selv vælger. Intet kast følger den: Forfremmelsen er deterministisk, egenskaberne ændres slet ikke, og det, der ændres, er navnet og farven. Gerningen kan handles, så skriveren og bæreren aldrig behøver være samme person, og familiens loft beholder sin ene ekstra linje: En figur bærer højst én legendarisk Mestersmedet-del blandt de to.',
+    'Det sidste trin er den orange forfremmelse, og det er Skabelsesgerningens hele formål. Bring en Perfektioneret del og én Skabelsesgerning, en skrivemagers færdigheds-125-skrivelse, så forfremmes kopien til en legendarisk genstand med et navn, du selv vælger. Intet kast følger den: Forfremmelsen er deterministisk, egenskaberne ændres slet ikke, og det, der ændres, er navnet og farven. Gerningen kan handles, så skriveren og bæreren aldrig behøver være samme person, og begge en figurs to Mestersmedet-dele må være navngivne legender.',
   'guide.professions.ringBody':
     'Hvert fag på ringen har loft på 125 færdighed: Våbensmedning, rustningssmedning, juvelkunst, skriftkunst, skrædderkunst, læderarbejde, madlavning, alkymi, ingeniørkunst og fortryllelse. Ved et loft bliver faget ved med at fungere, høster giver stadig udbytte, håndværk afsluttes stadig, og mesterværker kan stadig ske. Kun tallet holder op med at stige. Vælg et kort nedenfor for et fags fulde opskriftstabeller og tal.',
   'guide.professions.ringWaveNote':
@@ -19673,7 +19673,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Dine erhverv danner et hjul. Tilpas dig til et tilstødende par, og de to håndværk bliver store store, et håndværk på tværs af hjulet bliver en sjælden hobby, og resten ligger i dvale: deres viden bevares, men begrænset til fælles, indtil du tager dem op igen.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Et fartøj når sit første niveau ved {skill} færdigheder, og hvert niveau forbedrer, hvad det kan lave. Men et fartøj klatrer kun forbi sjældent arbejde, når det er en af ​​dine to hovedfag.',
-  'hudChrome.finder.lockoutWeekly': 'Ugentlig lockout på hver chef',
+  'hudChrome.finder.lockoutWeekly': 'Ugentlig byttespærring på hver boss',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (helbreder sine allierede)',
   'hudChrome.finder.mech.anvils_decree':
     "Ambolt's Decreet (tre hammerslag over hele raid, heles igennem)",
@@ -20435,7 +20435,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Brugbart udstyr med egenskaber, der passer til den valgte specialisering. Generelle belønninger vises også. Chancen for bytte beregnes ud fra hele byttetabellen.',
   'hudChrome.adventureGuide.raidTravel':
-    'Saml din raidgruppe, gennemgå kampene, og tjek din låsning, før I går ind.',
+    'Saml din raidgruppe, gennemgå kampene, og tjek din byttespærring, før I går ind.',
   'hudChrome.adventureGuide.reset': 'Ryd filtre',
   'hudChrome.adventureGuide.search': 'Søg efter eventyr',
   'hudChrome.adventureGuide.soloTravel': 'Et soloeventyr. Rejs til indgangen for at begynde.',

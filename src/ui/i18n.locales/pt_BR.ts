@@ -462,7 +462,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Masmorras',
   'character.lockoutRaids': 'Raides',
   'character.lockoutWorldBosses': 'Chefes mundiais',
-  'character.lockouts': 'Bloqueios ({count})',
+  'character.lockouts': 'Bloqueios de saque ({count})',
   'hud.core.deathRecap': 'Resumo',
   'hud.core.deathRecapClose': 'Fechar',
   'hud.core.deathRecapCrit': 'Crítico',
@@ -3984,7 +3984,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Honra é o que lutar contra outros jogadores paga, e os intendentes de Honra, FÚRIA em Eastbrook e o Marechal de Guerra Draven Kole em Highwatch, mantêm as lojas de Guerra que só a Honra compra: famílias inteiras de armadura, joalheria e armas que nenhum vendedor de moedas carrega. A página da arena explica como a própria Honra é ganha.',
   'guide.gear.sourcesRifts':
-    'As fendas somam mais uma fonte assim que você chega ao limite de nível, e uma fenda é uma corrida: o grupo que a conclui primeiro fica com suas recompensas. Essa primeira conclusão paga equipamento por cima de tudo o mais que a corrida deixa, incluindo um Anel da Fenda talhado para o papel da sua classe, um anel que você não vai encontrar em nenhum outro lugar do mundo. Um grupo que termina em segundo ainda conclui sua própria corrida e mantém o crédito pela conclusão; o que ele perde são as recompensas de primeira conclusão. A página das fendas explica a própria corrida.',
+    'As fendas somam mais uma fonte assim que você chega ao limite de nível, e uma fenda é uma corrida: o grupo que a conclui primeiro fica com suas recompensas. Aceite uma prova da Artífice das Fendas Maelis antes da corrida. Vença no nível exigido e volte até ela para receber um Núcleo e forjar ou aprimorar seu Anel Forjado na Fenda. Um grupo que termina em segundo ainda conclui sua própria corrida e mantém o crédito pela conclusão; o que ele perde são as recompensas de primeira conclusão. A página das fendas explica a própria corrida.',
   'guide.glossary.chronicleDef':
     'A própria coleção de feitos de uma zona, reunida em capítulos por um Cronista local. Você pode percorrer os capítulos na ordem que preferir.',
   'guide.glossary.chronicleTerm': 'Crônica',
@@ -4288,7 +4288,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Toda fenda tem um nível C, B, A ou S, e esse nível vem junto no anúncio, então você sabe o que está enfrentando antes mesmo de sair da cidade. C é o mais brando, B e A sobem a partir daí, e S é a coisa mais difícil que uma fenda pode ser. O nível é o botão que decide o quão implacáveis são os andares, e os níveis mais difíceis pagam à altura, então escolha aquele que seu grupo realmente consegue aguentar.',
   'guide.riftsPage.ranksHeading': 'Os quatro níveis',
   'guide.riftsPage.rewardsBody':
-    'Selar uma fenda, não apenas sobreviver a ela, é o que compensa. Derrube a fenda primeiro e ela paga como o conteúdo instanciado equivalente ao nível dela, então os níveis mais difíceis valem a corrida mais dura. Selar também coloca um Anel da Fenda nas mãos de todos que estavam presentes, talhado para a função da sua classe e pessoal para você, além de deixar Essência da Fenda em suas bolsas, com gemas da fenda por cima disso nos níveis mais difíceis. Além do caminho de volta para casa, a coisa lá no fundo deixa uma reserva selada que seu grupo pode arrombar para saques extras, usando o mesmo arrombamento de fechaduras do Caminho dos Pinos que você já conhece dos baús de incursão, então um trabalho limpo e paciente paga melhor que um apressado. Nada disso chega a um grupo que ficou em segundo lugar: uma corrida perdida deixa para você só o que caiu dos mobs pelo caminho. O Livro dos Feitos é a exceção, e ele conta sua conclusão de qualquer jeito, com um feito por selar sua primeira fenda e outro por derrubar uma de nível S.',
+    'Selar uma fenda, não apenas sobreviver a ela, é o que compensa. Derrube a fenda primeiro e ela paga como o conteúdo instanciado equivalente ao nível dela, então os níveis mais difíceis valem a corrida mais dura. Cada vencedor ganha Essência da Fenda e uma chance de obter gemas da Fenda. O chefe às vezes deixa no cadáver um padrão de transmutação ou uma parte do tesouro dele. Além do caminho de volta para casa, a coisa lá no fundo deixa uma reserva selada que seu grupo pode arrombar para saques extras, usando o mesmo arrombamento de fechaduras do Caminho dos Pinos que você já conhece dos baús de incursão, então um trabalho limpo e paciente paga melhor que um apressado. Nada disso chega a um grupo que ficou em segundo lugar: uma corrida perdida deixa para você só o que caiu dos mobs pelo caminho. O Livro dos Feitos é a exceção, e ele conta sua conclusão de qualquer jeito, com um feito por selar sua primeira fenda e outro por derrubar uma de nível S.',
   'guide.riftsPage.rewardsHeading': 'O que você leva para casa',
   'guide.riftsPage.trackerBody':
     'Enquanto você está lá dentro, uma pequena faixa na tela mantém você orientado: em qual andar você está, de quantos no total, e uma contagem regressiva ao vivo. Leia essa contagem com atenção, porque ela não é sua corrida se esgotando. É a entrada de volta ao mundo se fechando. Uma vez que você atravessa, seu grupo joga a fenda no seu próprio ritmo, por quanto tempo for preciso, mas quando esse relógio chega a zero o caminho de entrada desaparece para todos, então pense duas vezes antes de sair perto do fim dele.',
@@ -6303,9 +6303,9 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv {level} {className}',
   'hudChrome.finder.levelOne': 'Nível {level}',
   'hudChrome.finder.levels': 'Níveis {min} a {max}',
-  'hudChrome.finder.lockedFor': 'Bloqueado por cerca de {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Bloqueio diário no chefe final',
-  'hudChrome.finder.lockoutNone': 'Sem bloqueio',
+  'hudChrome.finder.lockedFor': 'Saque bloqueado por cerca de {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Bloqueio de saque diário no chefe final',
+  'hudChrome.finder.lockoutNone': 'Sem bloqueio de saque',
   'hudChrome.finder.lootChance': 'Chance adicional de drops:',
   'hudChrome.finder.lootGuaranteed': 'Um destes cai sempre:',
   'hudChrome.finder.lootHeroic': 'Bônus heroico, um destes cai sempre:',
@@ -6703,7 +6703,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Você não pode redefinir instâncias enquanto houver saque dentro delas.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Redefinir todas as instâncias?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Isso abandona suas instâncias vazias para que a próxima tentativa comece do zero na dificuldade selecionada. Os bloqueios não mudam. Qualquer jogador ainda dentro ou saque não recolhido impede a redefinição.',
+    'Isso abandona suas instâncias vazias para que a próxima tentativa comece do zero na dificuldade selecionada. Os bloqueios de saque não mudam. Qualquer jogador ainda dentro ou saque não recolhido impede a redefinição.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Redefinir instâncias',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'As instâncias só podem ser redefinidas uma vez a cada 5 minutos.',
@@ -7691,7 +7691,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Sua tarefa está concluída. Volte ao marechal Redbrook e toque no botão Usar para entregá-la.',
   'hudChrome.tutorial.doneBodyTouch':
     'Você já domina o básico, {name}. O Vale é seu para explorar. Toque em Mais e depois em Registro de missões para ver seu registro de missões a qualquer momento. Boa caçada!',
-  'hudChrome.raidLockout.title': 'Bloqueios de raide',
+  'hudChrome.raidLockout.title': 'Bloqueios de saque da raide',
   'hudChrome.raidLockout.allReady': 'Todas as raides prontas',
   'hudChrome.raidLockout.daysHours': '{d}d {h}h',
   'hudChrome.raidLockout.hoursMinutes': '{h}h {m}min',
@@ -14517,7 +14517,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Escolha a dificuldade antes de o grupo reivindicar a instância: digite /dungeon heroic, ou escolha Definir dificuldade da masmorra no menu do seu próprio retrato. Sozinho você a define; em grupo só o líder pode, e a escolha vale para todos e trava na porta, então uma sessão continua sendo aquilo pelo que foi reivindicada.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'As masmorras normais podem ser percorridas o dia inteiro. O heroico pede paciência: a morte do chefe final limita todos na sessão a uma única conclusão heroica daquela masmorra por dia, e a incursão mantém um bloqueio diário para cada dificuldade. Num reino ao vivo todos os bloqueios diários caem juntos na hora da reinicialização noturna do próprio reino, então uma conclusão obtida logo antes dessa hora e outra logo depois caem em dias diferentes; jogue offline no seu navegador e um bloqueio simplesmente expira um dia depois da sua própria morte do chefe. Uma sessão de cinco jogadores já concluída continua aberta ao próprio grupo para corridas de cadáver e espólio, então ninguém fica trancado longe do que conquistou ali. A incursão é mais rígida: uma vez que a morte dela bloqueia você, a porta fica fechada até a reinicialização, e o único caminho de volta é uma corrida de cadáver de alguém que tombou na mesma sessão que o bloqueou, então um incursor vivo que sai saiu pelo resto do dia. Recolha seus despojos antes de deixar a arena. Cada um desses bloqueios pertence ao personagem que o conquistou, então uma conclusão no seu personagem principal deixa os outros livres.',
+    'As masmorras normais podem ser percorridas o dia inteiro. O heroico pede paciência: a morte do chefe final dá a todos na sessão um bloqueio de saque naquela masmorra heroica pelo dia, e cada raide mantém um bloqueio de saque para cada dificuldade, diário ou semanal conforme a raide. Num reino ao vivo todos os bloqueios de saque diários caem juntos na hora da reinicialização noturna do próprio reino, então uma conclusão obtida logo antes dessa hora e outra logo depois caem em dois dias diferentes; jogue offline no seu navegador e um bloqueio de saque simplesmente expira um dia depois da sua própria morte do chefe. Um bloqueio de saque nunca fecha a porta. Volte com qualquer grupo como ajudante e você luta ao lado deles e recebe crédito pela morte do chefe, mas não rola dados por nenhum item até o seu bloqueio expirar. Ajude um jogador que ainda pode saquear a sessão a chegar ao chefe final e você também divide o ouro dessa morte; um grupo formado só por ajudantes não ganha nada com a morte, e os itens que caem são dimensionados para os jogadores que ainda podem rolar dados por eles. Cada um desses bloqueios de saque pertence ao personagem que o conquistou, então uma conclusão no seu personagem principal deixa os outros livres.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Os chefes heroicos deixam cair o espólio que você conhece, aprimorado e marcado como Heroico na descrição, e o chefe final de cada sessão acrescenta épicos que não se acham em lugar nenhum. Essa última morte também deixa Selos Heroicos para cada participante: uma moeda gasta com o intendente Vex em Highwatch, cujo balcão é uma prateleira de anéis e pingentes que nada além da prova das profundezas heroicas consegue comprar.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Marcas Heroicas e despojos aprimorados',
@@ -14549,8 +14549,8 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Uma disposição de talentos salva, até dez delas. Cada uma lembra suas escolhas de fileira e sua barra de ações, e também pode lembrar o equipamento que você usava, então trocar de build é um clique em vez de refazer cada fileira.',
   'guide.glossary.loadoutTerm': 'Configuração',
   'guide.glossary.lockoutDef':
-    'Um limite diário sobre as maiores recompensas repetíveis. Cada masmorra heroica paga uma conclusão por dia, a raide controla o normal e o heroico separadamente, e saquear um chefe mundial inicia o seu. Uma incursão de cinco jogadores já concluída continua aberta ao próprio grupo; a porta trancada da raide não reabre até a redefinição.',
-  'guide.glossary.lockoutTerm': 'Bloqueio',
+    'Um limite para a frequência com que as maiores recompensas repetíveis caem para você. Cada masmorra heroica dá a você uma conclusão com saque por dia, cada raide controla o normal e o heroico separadamente, e saquear um chefe mundial inicia o seu. Um bloqueio de saque nunca tranca a porta: você ainda pode entrar numa sessão como ajudante e ganhar crédito pela morte, sem rolar dados por nenhum item, e divide o ouro do chefe final sempre que alguém nessa morte ainda puder saqueá-lo.',
+  'guide.glossary.lockoutTerm': 'Bloqueio de saque',
   'guide.glossary.metersDef':
     'A janela de placar do grupo para a luta atual: dano causado, cura realizada e quem detém a maior ameaça, mantidos por confronto. Abra-a com seu atalho (Shift+H por padrão).',
   'guide.glossary.metersTerm': 'Medidores de dano',
@@ -15173,8 +15173,8 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Concluir missões ativas',
   'devCommand.actions.raid.description': 'Entra diretamente na arena de Nythraxis.',
   'devCommand.actions.raid.label': 'Entrar na raide',
-  'devCommand.actions.raidreset.description': 'Limpa os bloqueios de raide atuais.',
-  'devCommand.actions.raidreset.label': 'Redefinir bloqueio de raide',
+  'devCommand.actions.raidreset.description': 'Limpa os bloqueios de saque atuais da raide.',
+  'devCommand.actions.raidreset.label': 'Redefinir bloqueios de saque da raide',
   'devCommand.actions.resource.description': 'Preenche mana, raiva ou energia.',
   'devCommand.actions.resource.label': 'Restaurar recurso',
   'devCommand.actions.revive.description': 'Revive pelo processo normal de ressurreição.',
@@ -18892,11 +18892,11 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Chave de ignição: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Chave de ignição: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Uma banda Riftbound se lembra do rompimento que surgiu, {className}. Traga-me a banda e a essência que os breaks derramam, e eu o ensinarei a lembrar mais.',
+    'As rupturas deixam mais do que ruína para trás, {className}. No nível 20 você pode encarar minhas provas. Vença a corrida em cada nível e volte para buscar o Núcleo dele. Comece com uma Armação de Anel feita por um joalheiro. Cada aprimoramento exige um Núcleo e um Engaste da Fenda feito por um escriba. Abra a Forja para recuperar um Núcleo que esteja faltando. Mantenha o anel nas suas bolsas enquanto eu trabalho.',
   'entities.npcs.riftwright_maelis.name': 'Construtor de fendas Maelis',
   'entities.npcs.riftwright_maelis.title': 'Mestre Forjador de Rift',
   'guide.riftsPage.forgeBody':
-    'A banda classificada em primeiro lugar com balas claras não está concluída quando você a recebe. Riftwright Maelis, que mantém uma forja em Watch Meadow no Farshore, na costa de Gullhaven ao lado do Breach Scholar, aumentará seu nível de item um passo de cada vez e colocará as gemas coloridas que as fendas colocam em seus encaixes, cada cor com uma classificação de combate. Uma banda completa substitui a mais antiga por uma nova joia, para que você possa reajustá-la mais tarde. Tudo isso é pago em Rift Essence e Rift Gems, a moeda forjada que cai dos chefes do Rift e é negociada livremente, para que um amigo possa lhe entregar a essência que você está precisando. Tire a faixa antes de levá-la para ela: ela trabalha no que está em suas malas e não faz nada, a menos que você esteja na forja dela.',
+    'No nível 20, fale com a Artífice das Fendas Maelis no Prado da Vigia, em Farshore, subindo a costa a partir de Gullhaven. Aceite a missão dela, vença uma corrida de Fenda de nível C e volte para buscar um Núcleo da Fenda. Traga uma Armação de Anel feita por um joalheiro para forjar seu Anel Forjado na Fenda. Cada aprimoramento exige um Núcleo da próxima missão de corrida e um Engaste da Fenda correspondente feito por um escriba. O lendário Anel da Transcendência concede Passo da Fenda, que leva você de volta à Forja. Maelis pode substituir sua Armação ou ajudar você a recuperar um anel perdido no nível que ele tinha antes. Todo anel tem quatro encaixes, dois para gemas dos atributos principais e dois para gemas dos índices de combate. As gemas da Fenda vêm de vitórias em corridas de Fenda, em níveis que vão de Rachada até Transcendente, e podem ser trocadas livremente. Encaixar uma gema gasta um Fecho de Engaste e retirá-la gasta um Sigilo de Liberação, com uma taxa em Essência da Fenda que depende do nível da gema. Depois que você aprende um padrão de transmutação, ela pode transformar uma gema na cor desse padrão. Um anel é só seu, um por personagem. Os antigos Anéis da Fenda ainda funcionam e ainda aceitam as três gemas originais. Tire o anel antes de levá-lo até ela: ela trabalha no que está nas suas bolsas e não faz absolutamente nada a menos que você esteja junto à forja dela.',
   'guide.riftsPage.forgeHeading': 'A Forja da Fenda',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Move a fileira de benefícios para baixo do quadro da sua unidade em vez de acima dele. Só faz diferença enquanto os benefícios aparecem no quadro do jogador.',
@@ -18921,9 +18921,9 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Mapa de instância',
   'hudChrome.discord.queuePingsLabel':
     'Envie-me uma mensagem direta Discord quando meu campo de batalha ou fila de arena aparecer (precisa de uma conta Discord vinculada)',
-  'hudChrome.enchanting.riftGear': 'Bandas Riftbound pegam joias Rift, não encantam.',
+  'hudChrome.enchanting.riftGear': 'Anéis da Fenda recebem gemas da Fenda, não encantamentos.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Pontos alvo',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bônus de soquete para uma banda Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bônus de encaixe para um Anel da Fenda',
   'hudChrome.lootExplorer.category.delve': 'Aprofundar',
   'hudChrome.lootExplorer.category.dungeon': 'Masmorra',
   'hudChrome.lootExplorer.category.ground_object': 'Objeto Mundial',
@@ -18995,23 +18995,23 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Encaixou uma joia em {name}; {gem} foi destruído.',
   'hudChrome.riftForge.done.upgrade': '{name} atualizado.',
   'hudChrome.riftForge.empty':
-    'Nenhuma banda Riftbound em suas malas. Um Rift classificado primeiro limpa um.',
+    'Nenhum Anel da Fenda nas suas bolsas. A primeira conclusão de uma Fenda ranqueada concede um.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gema para soquete',
   'hudChrome.riftForge.noGems': 'Sem joias Rift em suas malas',
   'hudChrome.riftForge.reason.dead': 'Você não pode fazer isso enquanto estiver morto.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Essência de Fenda insuficiente.',
   'hudChrome.riftForge.reason.invalidGem': 'Você não tem essa joia Rift.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Essa banda está totalmente atualizada.',
-  'hudChrome.riftForge.reason.notFound': 'Essa banda não está em suas malas.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Apenas uma banda Riftbound pode ser forjada.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Esse anel já está totalmente aprimorado.',
+  'hudChrome.riftForge.reason.notFound': 'Esse anel não está nas suas bolsas.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Apenas um Anel da Fenda pode ser forjado.',
   'hudChrome.riftForge.reason.tooFar': 'Você está muito longe da Rift Forge.',
   'hudChrome.riftForge.refused': 'A forja recusou. Fique no Riftwright e tente novamente.',
   'hudChrome.riftForge.socketBtn': 'Soquete',
   'hudChrome.riftForge.socketReplaceHint':
     'Soquetes cheios: a próxima gema substitui a mais antiga, {gem}.',
   'hudChrome.riftForge.socketsNone': 'sem joias',
-  'hudChrome.riftForge.subtitle': 'Bandas Riftbound',
+  'hudChrome.riftForge.subtitle': 'Anéis da Fenda',
   'hudChrome.riftForge.title': 'Forja da Fenda',
   'hudChrome.riftForge.upgradeBtn': 'Atualize para o nível de item {level} (essência {cost})',
   'hudChrome.riftForge.upgradeMax': 'Totalmente atualizado',
@@ -19901,7 +19901,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Receitas de treinador vêm dos mestres residentes, ensinadas em suas estações. A regra cabe em uma linha: um mestre ensina uma receita quando seu nível na profissão alcança o próprio nível da receita, e nada mais a bloqueia, nem seu nível nem seu arquétipo. As escadas de equipamentos e consumíveis têm degraus em habilidade 0, 25 e 50, e cada profissão acrescenta um intermediário de degrau 75 acima deles, ensinado em sua estação, o Reagente Luminoso no caso de Encantamento, ao lado das duas receitas de amuleto no degrau 25; as duas lições de vara de Engenharia continuam em 75 e 125, então um degrau novo abre conforme seus níveis sobem.\n\nAs taxas são únicas e fixas por degrau: o inicial é grátis, o degrau de habilidade 25 custa {tier1} por receita, o degrau 50 custa {tier2}, e os degraus 75 e 125 acima carregam suas próprias taxas, listadas ao lado de cada receita na tabela. Você precisa estar na estação real do mestre para treinar, e uma estação móvel nunca conta. As receitas comuns de campo e as seis receitas de ferramentas terrestres criadas não exigem treino: todo personagem as conhece desde o começo.',
   'guide.professions.crucibleCollectionsBody':
-    'Cada uma das onze coleções do Crisol oferece peças de peito, cintura e pés em sua própria armadura e perfil de função. Quaisquer duas peças ativam seu único bônus de conjunto, mesmo antes do Aperfeiçoamento; não existe bônus de três peças. Cada item começa no nível de item 35 e custa 3 Núcleos da Última Chama mais materiais comuns de coleta de alto nível, então um par custa seis núcleos antes da compra opcional do manual. Nenhum Núcleo de Wyrmfall, intermediário diário ou Brasa do Criador é exigido para a criação básica. No nível quatro, Aperfeiçoamento eleva o orçamento de atributo primário para o nível de item 38. Aperfeiçoamento ainda segue sua própria progressão semanal de Brasas, independente de obter e usar o equipamento básico.\n\nVocê pode trocar níveis de Aperfeiçoamento entre duas cópias da mesma coleção na estação de criação apropriada, com habilidade 125, vivo, ocioso e fora de combate. Os níveis são trocados, nunca duplicados, e cada espaço aplica seu próprio bônus de atributo Aperfeiçoado. A troca não tem custo de material nem recarga. As duas cópias se vinculam a você; seus nomes individuais, encantamentos e marcas do criador permanecem nos itens originais.',
+    'Cada uma das onze coleções do Crisol oferece peças de peito, cintura e pés em sua própria armadura e perfil de função. Quaisquer duas peças ativam seu único bônus de conjunto, mesmo antes do Aperfeiçoamento; não existe bônus de três peças. Cada item começa no nível de item 35 e custa 3 Núcleos da Última Chama mais materiais comuns de coleta de alto nível, então um par custa seis núcleos antes da compra opcional do manual. Nenhum Núcleo de Wyrmfall, intermediário diário ou Brasa do Criador é exigido para a criação básica. No nível quatro, o Aperfeiçoamento eleva a peça inteira ao nível de item 41: atributos primários, índices, armadura e Poder Mágico ou Poder de Cura crescem todos até esse nível de item. Aperfeiçoamento ainda segue sua própria progressão semanal de Brasas, independente de obter e usar o equipamento básico.\n\nVocê pode trocar níveis de Aperfeiçoamento entre duas cópias da mesma coleção na estação de criação apropriada, com habilidade 125, vivo, ocioso e fora de combate. Os níveis são trocados, nunca duplicados, e cada espaço aplica seu próprio bônus de atributo Aperfeiçoado. A troca não tem custo de material nem recarga. As duas cópias se vinculam a você; seus nomes individuais, encantamentos e marcas do criador permanecem nos itens originais.',
   'guide.professions.curveBodyRetunedFishing':
     'O ganho de habilidade segue uma regra em qualquer lugar, a Curva de Maestria de quatro estados. A cada {step} pontos de habilidade há um nível, e cada receita é avaliada por sua posição em relação ao seu: no seu nível ou acima dá ganho completo, um nível abaixo dá metade, dois abaixo um quarto e três ou mais abaixo não dá nada.\n\nA janela de criação pinta isso diretamente na lista de receitas nas cores clássicas: laranja para ganho completo, amarelo para reduzido, verde para um fio e cinza para nenhum. Os ganhos são determinísticos, nunca uma rolagem de aumento, então a mesma criação no mesmo nível sempre move sua habilidade exatamente pelo mesmo valor, e uma receita que fica amarela é o aviso para treinar o próximo degrau.\n\nColeta usa a mesma curva e o mesmo intervalo de nível, comparada ao nó em vez da receita: nós fáceis ficam cinza à medida que você passa deles, e os nós mais ricos das zonas posteriores completam a subida. Pesca mantém seu próprio cronograma: 0,08 ponto por captura abaixo de 50 de proficiência, 0,05 até 100, 0,04 até 150 e 0,03 até 200, e capturas inúteis não ensinam nada a partir de 100.',
   'guide.professions.deedsBody':
@@ -19917,7 +19917,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Uma peça de ápice pronta não encerra sua história. Seu dono, com 125 de habilidade na profissão que a criou, pode elevar a peça por quatro níveis de Aperfeiçoamento. Cada tentativa gasta uma Brasa do Criador, uma Essência Dissipada e um Engaste de Vidro Prismático e tem sucesso quatro vezes em cinco; uma falha custa os materiais e nada além, a peça nunca é danificada nem recua. A primeira tentativa vincula a peça à pessoa que a aperfeiçoa, então uma cópia destinada à venda deve ser vendida antes do trabalho começar. Uma peça Aperfeiçoada traz um bônus de atributo sobre sua base, e Aperfeiçoado é exatamente o que a Infusão Luminosa espera: o único encantamento que a página Encantamento marca como Aperfeiçoado só funciona em nada menos que isso.\n\nA caminhada pode começar um nível acima. Uma ativação de obra-prima em uma criação de ápice não pode terminar a peça em uma qualidade ainda maior, pois o ápice já é o topo da escada, então concede o início: a peça sai da bancada no primeiro nível de Aperfeiçoamento, com três níveis restantes em vez de quatro. É a mesma rolagem e as mesmas chances que a seção Obras-primas publica em cada página de criação, gastas em um nível em vez de qualidade.',
   'guide.professions.perfectingHeading': 'Aperfeiçoamento e a promoção laranja',
   'guide.professions.promotionBody':
-    'O último passo é a promoção laranja, e esse é o propósito inteiro da Escritura de Criação. Leve uma peça Aperfeiçoada e uma Escritura de Criação, um documento de habilidade 125 de um escriba, e a cópia é promovida a uma lendária com o nome que você escolher. Nenhuma rolagem acompanha: a promoção é determinística, os atributos não mudam e o que muda é o nome e a cor. A escritura pode ser trocada, então escriba e usuário nunca precisam ser a mesma pessoa, e o limite da família mantém sua linha extra: um personagem usa no máximo uma peça Forjada por Mestre lendária entre suas duas.',
+    'O último passo é a promoção laranja, e esse é o propósito inteiro da Escritura de Criação. Leve uma peça Aperfeiçoada e uma Escritura de Criação, um documento de habilidade 125 de um escriba, e a cópia é promovida a uma lendária com o nome que você escolher. Nenhuma rolagem acompanha: a promoção é determinística, os atributos não mudam e o que muda é o nome e a cor. A escritura pode ser trocada, então escriba e usuário nunca precisam ser a mesma pessoa, e as duas peças Forjadas por Mestre de um personagem podem ser lendas com nome próprio.',
   'guide.professions.ringBody':
     'Toda profissão do anel chega a 125 de habilidade: Fabricação de Armas, Fabricação de Armaduras, Joalheria, Inscrição, Alfaiataria, Couraria, Culinária, Alquimia, Engenharia e Encantamento. No limite, a profissão continua funcionando, colheitas continuam rendendo, criações continuam resolvendo e obras-primas ainda podem acontecer; apenas o número para de subir. Escolha um cartão abaixo para as tabelas e números completos de receitas de cada profissão.',
   'guide.professions.ringWaveNote':
@@ -19962,7 +19962,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Suas profissões formam uma roda. Sintonize-se com um par adjacente e esses dois ofícios se tornarão maiores sem limite, um ofício do outro lado da roda se tornará um hobby de limite raro e o resto permanecerá adormecido: seu conhecimento será mantido, mas limitado em comum até que você os retome.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Uma nave atinge seu primeiro nível na habilidade {skill}, e cada nível melhora o que ela pode fazer. Mas um ofício só ultrapassa o trabalho raro quando é um de seus dois cursos.',
-  'hudChrome.finder.lockoutWeekly': 'Bloqueio semanal em cada chefe',
+  'hudChrome.finder.lockoutWeekly': 'Bloqueio de saque semanal em cada chefe',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (cura seus aliados)',
   'hudChrome.finder.mech.anvils_decree':
     'Decreto da Bigorna (três golpes de martelo em todo o ataque, cura completa)',
@@ -24027,7 +24027,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Equipamento utilizável com a afinidade de atributos da especialização selecionada. As recompensas gerais continuam visíveis. As chances de saque usam a tabela completa.',
   'hudChrome.adventureGuide.raidTravel':
-    'Reúna sua raide, revise os encontros e verifique seu bloqueio antes de entrar.',
+    'Reúna sua raide, revise os encontros e verifique seu bloqueio de saque antes de entrar.',
   'hudChrome.adventureGuide.soloTravel': 'Uma aventura solo. Viaje até a entrada para começar.',
   'hudChrome.auraEffect.bastion.anchored':
     'Preso à Âncora afogada: você pode se mover, mas nunca se afastar mais do guincho, que puxa você para o Fosso de afogamento. Chegue a menos de {reach} jardas de um poste de amarração aceso a pelo menos {run} jardas de onde foi fisgado para prender a corrente (o poste fica apagado por {dark} s), ou peça ao grupo que a rompa com {links} golpes ({linksHeroic} no heroico). O fosso tira {pit}% da sua vida máxima ({pitHeroic}% no heroico).',

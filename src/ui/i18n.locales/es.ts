@@ -1065,7 +1065,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Mazmorras',
   'character.lockoutRaids': 'Bandas',
   'character.lockoutWorldBosses': 'Jefes del mundo',
-  'character.lockouts': 'Bloqueos ({count})',
+  'character.lockouts': 'Bloqueos de botín ({count})',
   'hud.core.deathRecap': 'Resumen',
   'hud.core.deathRecapClose': 'Cerrar',
   'hud.core.deathRecapCrit': 'Crítico',
@@ -4228,7 +4228,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'El Honor es lo que paga luchar contra otros jugadores, y los intendentes de Honor, FURIA en Eastbrook y el Mariscal de Guerra Draven Kole en Highwatch, guardan las tiendas de guerra que solo el Honor compra: conjuntos de armadura completos, joyería y armas que ningún mercader de monedas tiene. La página de Arena y JcJ cubre cómo se gana el Honor.',
   'guide.gear.sourcesRifts':
-    'Las brechas añaden una fuente más una vez que estás en el límite de nivel, y una brecha es una carrera: el grupo que la despeja primero se lleva sus recompensas. Ese primer despeje paga equipo además de cuanto más deje la partida, incluida una Banda Ligada a la Brecha recortada para tu rol de clase, un anillo que no encontrarás en ningún otro lugar del mundo. Un grupo que termina segundo aun así completa su propia partida y conserva el crédito por el despeje; lo que pierde son las recompensas de primer despeje. La página de las brechas cubre la carrera en sí.',
+    'Las brechas añaden una fuente más una vez que estás en el límite de nivel, y una brecha es una carrera: el grupo que la despeja primero se lleva sus recompensas. Acepta una prueba de Maelis, Constructor de grietas, antes de la carrera. Gana en el rango requerido y vuelve con ella para obtener un Núcleo con el que forjar o mejorar tu Anillo Forjado en la Brecha. Un grupo que termina segundo aun así completa su propia partida y conserva el crédito por el despeje; lo que pierde son las recompensas de primer despeje. La página de las brechas cubre la carrera en sí.',
   'guide.glossary.chronicleDef':
     'La propia colección de gestas de una zona, reunida en capítulos por un Cronista local. Puedes avanzar por los capítulos en el orden que prefieras.',
   'guide.glossary.chronicleTerm': 'Crónica',
@@ -4532,7 +4532,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Toda brecha tiene un rango C, B, A o S, y el rango va incluido en el anuncio, así que sabes hacia qué te diriges antes de salir del pueblo. C es el más suave, B y A suben desde ahí, y S es lo más duro que puede llegar a ser una brecha. El rango es el dial que decide cuán despiadados son los pisos, y los rangos más duros pagan en consecuencia, así que elige el que tu grupo pueda de verdad aguantar.',
   'guide.riftsPage.ranksHeading': 'Los cuatro rangos',
   'guide.riftsPage.rewardsBody':
-    'Sellar una brecha, no simplemente sobrevivirla, es lo que paga. Gánala primero y paga como el contenido instanciado junto al que se sitúa su rango, así que los rangos más duros merecen la partida más dura. Sellarla también pone una banda ligada a la brecha en las manos de todos los que estaban presentes, ajustada al rol de tu clase y personal para ti, y además deja Esencia de la Brecha en tus bolsas, con gemas de brecha añadidas en los rangos más duros. Además del camino a casa, lo que espera al fondo deja un alijo sellado que tu grupo puede forzar para obtener botín extra, usando el mismo forzado de cerraduras de la Senda del Tambor que conoces de los cofres de expedición, así que un trabajo limpio y paciente paga mejor que uno apresurado. Nada de eso llega a un grupo que quedó segundo: una carrera perdida solo te deja lo que soltaron los monstruos por el camino. El Libro de Gestas es la excepción, y cuenta tu despeje de cualquier modo, con una gesta por cerrar tu primera brecha y otra por derribar una de rango S.',
+    'Sellar una brecha, no simplemente sobrevivirla, es lo que paga. Gánala primero y paga como el contenido instanciado junto al que se sitúa su rango, así que los rangos más duros merecen la partida más dura. Cada ganador obtiene Esencia de la Brecha y una probabilidad de conseguir gemas de brecha. A veces el jefe deja en su cadáver un patrón de transmutación o una pieza de su tesoro. Además del camino a casa, lo que espera al fondo deja un alijo sellado que tu grupo puede forzar para obtener botín extra, usando el mismo forzado de cerraduras de la Senda del Tambor que conoces de los cofres de expedición, así que un trabajo limpio y paciente paga mejor que uno apresurado. Nada de eso llega a un grupo que quedó segundo: una carrera perdida solo te deja lo que soltaron los monstruos por el camino. El Libro de Gestas es la excepción, y cuenta tu despeje de cualquier modo, con una gesta por cerrar tu primera brecha y otra por derribar una de rango S.',
   'guide.riftsPage.rewardsHeading': 'Lo que te llevas',
   'guide.riftsPage.trackerBody':
     'Mientras estás dentro, una pequeña franja en tu pantalla te mantiene orientado: en qué piso estás de cuántos hay, y una cuenta atrás en vivo. Lee esa cuenta atrás con atención, porque no es tu partida la que se agota. Es la entrada de vuelta al mundo la que se está cerrando. Una vez que has entrado, tu grupo juega la brecha a su propio ritmo, por mucho que tarde, pero cuando ese reloj llega a cero, la entrada desaparece para todos, así que piénsatelo dos veces antes de salir cerca del final.',
@@ -6631,9 +6631,9 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv {level} {className}',
   'hudChrome.finder.levelOne': 'Nivel {level}',
   'hudChrome.finder.levels': 'Niveles {min} a {max}',
-  'hudChrome.finder.lockedFor': 'Bloqueado aproximadamente {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Bloqueo diario en el jefe final',
-  'hudChrome.finder.lockoutNone': 'Sin bloqueo',
+  'hudChrome.finder.lockedFor': 'Botín bloqueado aproximadamente {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Bloqueo de botín diario en el jefe final',
+  'hudChrome.finder.lockoutNone': 'Sin bloqueo de botín',
   'hudChrome.finder.lootChance': 'Objetos con probabilidad de caer:',
   'hudChrome.finder.lootGuaranteed': 'Siempre cae uno de estos:',
   'hudChrome.finder.lootHeroic': 'Bonus heroico, siempre cae uno de estos:',
@@ -7034,7 +7034,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'No puedes restablecer instancias mientras quede botín dentro.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': '¿Restablecer todas las instancias?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Esto abandona tus instancias vacías para que la siguiente partida empiece de nuevo en la dificultad elegida. Los bloqueos no cambian. Cualquier jugador que siga dentro o botín sin recoger impide el restablecimiento.',
+    'Esto abandona tus instancias vacías para que la siguiente partida empiece de nuevo en la dificultad elegida. Los bloqueos de botín no cambian. Cualquier jugador que siga dentro o botín sin recoger impide el restablecimiento.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Restablecer instancias',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Las instancias solo se pueden restablecer una vez cada 5 minutos.',
@@ -8026,7 +8026,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Tu tarea está hecha. Vuelve con el mariscal Redbrook y toca el botón Usar para entregarla.',
   'hudChrome.tutorial.doneBodyTouch':
     'Ya dominas lo básico, {name}. El Valle es tuyo para explorar: toca Más y luego Diario de misiones para revisar tu diario de misiones en cualquier momento. ¡Buena caza!',
-  'hudChrome.raidLockout.title': 'Bloqueos de banda',
+  'hudChrome.raidLockout.title': 'Bloqueos de botín de banda',
   'hudChrome.raidLockout.allReady': 'Todas las bandas listas',
   'hudChrome.raidLockout.daysHours': '{d}d {h}h',
   'hudChrome.raidLockout.hoursMinutes': '{h}h {m}min',
@@ -15116,7 +15116,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Elige la dificultad antes de que tu grupo reclame la instancia: escribe /dungeon heroic, o elige Fijar dificultad de mazmorra en el menú de tu propio retrato. En solitario la fijas tú mismo; en grupo solo puede el líder, y la elección cubre a todos y se cierra en la puerta, así que una incursión sigue siendo aquello por lo que se reclamó.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Las mazmorras normales se pueden recorrer todo el día. El heroico pide paciencia: la muerte del jefe final limita a todos los de la incursión a un solo despeje heroico de esa mazmorra al día, y la banda mantiene un bloqueo diario para cada dificultad. En un reino en vivo todos los bloqueos diarios se liberan juntos a la hora del reinicio nocturno propio del reino, así que un despeje tomado justo antes de esa hora y otro tomado justo después caen en días distintos; juega en tu navegador sin conexión y un bloqueo simplemente expira un día después de tu propia muerte del jefe. Una incursión de cinco jugadores ya despejada sigue abierta a su propio grupo para carreras de cadáver y botín, así que nadie queda apartado de lo que ganó allí. La banda es más estricta: una vez que su muerte te bloquea, la puerta permanece cerrada hasta el reinicio, y la única forma de volver a cruzarla es una carrera de cadáver de alguien que cayó en la misma incursión que lo bloqueó, así que un incursor vivo que sale ha salido por ese día. Recoge tus despojos antes de dejar la arena. Cada uno de estos bloqueos pertenece al personaje que se lo ganó, así que un despeje en tu personaje principal deja libres a tus demás personajes.',
+    'Las mazmorras normales se pueden recorrer todo el día. El heroico pide paciencia: la muerte del jefe final da a todos los de la incursión un bloqueo de botín en esa mazmorra heroica durante el día, y cada banda mantiene un bloqueo de botín para cada dificultad, diario o semanal según la banda. En un reino en vivo todos los bloqueos de botín diarios se liberan juntos a la hora del reinicio nocturno propio del reino, así que un despeje tomado justo antes de esa hora y otro tomado justo después caen en días distintos; juega en tu navegador sin conexión y un bloqueo de botín simplemente expira un día después de tu propia muerte del jefe. Un bloqueo de botín nunca cierra la puerta. Vuelve a entrar con cualquier grupo como ayudante y lucharás a su lado y obtendrás el crédito de la muerte, pero no tirarás por ningún objeto hasta que tu bloqueo se libere. Ayuda a un jugador que aún puede saquear a llevar la incursión hasta su jefe final y también compartirás el oro de esa muerte; un grupo formado solo por ayudantes no obtiene nada de la muerte, y los objetos que caen se ajustan a los jugadores que aún pueden tirar por ellos. Cada uno de estos bloqueos de botín pertenece al personaje que se lo ganó, así que un despeje en tu personaje principal deja libres a tus demás personajes.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Los jefes heroicos sueltan el botín que ya conoces, mejorado y marcado como Heroico en la información, y el jefe final de cada incursión añade épicos que no se encuentran en ningún otro sitio. Esa última muerte también deja Marcas Heroicas a cada participante: una moneda que se gasta con el intendente Vex en Highwatch, cuyo mostrador es un estante de anillos y colgantes que nada salvo la prueba de las profundidades heroicas puede comprar.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Marcas Heroicas y botín mejorado',
@@ -15148,8 +15148,8 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Una distribución de talentos guardada, hasta diez de ellas. Cada una recuerda sus elecciones de fila y su barra de acción, y también puede recordar el equipo que llevabas puesto, así que cambiar de build es un clic en lugar de rehacer cada fila.',
   'guide.glossary.loadoutTerm': 'Configuración',
   'guide.glossary.lockoutDef':
-    'Un tope diario sobre las mayores recompensas repetibles. Cada mazmorra heroica paga una compleción por día, la banda registra el modo normal y el heroico por separado, y saquear a un jefe del mundo inicia el tuyo. Una incursión de cinco jugadores ya completada sigue abierta para su propio grupo; la puerta bloqueada de la banda no vuelve a abrirse hasta el reinicio.',
-  'guide.glossary.lockoutTerm': 'Bloqueo',
+    'Un tope sobre la frecuencia con la que caen para ti las mayores recompensas repetibles. Cada mazmorra heroica te da un despeje con botín por día, cada banda registra el modo normal y el heroico por separado, y saquear a un jefe del mundo inicia el tuyo. Un bloqueo de botín nunca cierra la puerta: aún puedes unirte a una incursión como ayudante y obtener el crédito de la muerte, sin tirar por ningún objeto, y compartes el oro del jefe final siempre que alguien en esa muerte aún pueda saquearlo.',
+  'guide.glossary.lockoutTerm': 'Bloqueo de botín',
   'guide.glossary.metersDef':
     'La ventana de marcador del grupo para el combate actual: daño infligido, sanación realizada y quién acumula más amenaza, registrado por enfrentamiento. Ábrela con su atajo de teclado (Shift+H de forma predeterminada).',
   'guide.glossary.metersTerm': 'Medidores de daño',
@@ -15822,8 +15822,8 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Completar misiones activas',
   'devCommand.actions.raid.description': 'Entra directamente en la arena de Nythraxis.',
   'devCommand.actions.raid.label': 'Entrar en banda',
-  'devCommand.actions.raidreset.description': 'Elimina los bloqueos de banda actuales.',
-  'devCommand.actions.raidreset.label': 'Reiniciar bloqueo de banda',
+  'devCommand.actions.raidreset.description': 'Elimina los bloqueos de botín de banda actuales.',
+  'devCommand.actions.raidreset.label': 'Reiniciar bloqueos de botín de banda',
   'devCommand.actions.resource.description': 'Rellena el maná, la ira o la energía.',
   'devCommand.actions.resource.label': 'Restaurar recurso',
   'devCommand.actions.revive.description': 'Revive mediante el proceso normal de resurrección.',
@@ -16104,9 +16104,9 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'entities.items.rift_gem_azure.name': 'Gema Azur de la Brecha',
   'entities.items.rift_gem_crimson.name': 'Gema Carmesí de la Brecha',
   'entities.items.rift_gem_verdant.name': 'Gema Verde de la Brecha',
-  'entities.items.riftbound_band_of_guile.name': 'Banda Ligada a la Brecha de la Astucia',
-  'entities.items.riftbound_band_of_insight.name': 'Banda Ligada a la Brecha de la Perspicacia',
-  'entities.items.riftbound_band_of_might.name': 'Banda Ligada a la Brecha del Poder',
+  'entities.items.riftbound_band_of_guile.name': 'Anillo Ligado a la Brecha de la Astucia',
+  'entities.items.riftbound_band_of_insight.name': 'Anillo Ligado a la Brecha de la Perspicacia',
+  'entities.items.riftbound_band_of_might.name': 'Anillo Ligado a la Brecha del Poder',
   'entities.items.saltforged_grips.name': 'Guantes Forjados en Sal',
   'entities.items.saltwalker_sandals.name': 'Sandalias del Paso Salino',
   'entities.items.scorched_supply_crate.name': 'Cajón de Suministros Chamuscado',
@@ -18729,11 +18729,11 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Llave de encendido: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Llave de encendido: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Una banda de Riftbound recuerda la ruptura que lo logró, {className}. Tráeme la banda, y la esencia que arrojan las rupturas, y le enseñaré a recordar más.',
+    'Las rupturas dejan algo más que ruina tras de sí, {className}. A partir del nivel 20 puedes afrontar mis pruebas. Gana la carrera en cada rango y vuelve a por su Núcleo. Empieza con un Armazón de Anillo de un joyero. Cada mejora requiere un Núcleo y un Engaste de la Brecha de un escriba. Abre la Forja para recuperar un Núcleo que te falte. Guarda el anillo en tus bolsas mientras trabajo.',
   'entities.npcs.riftwright_maelis.name': 'Constructor de grietas Maelis',
   'entities.npcs.riftwright_maelis.title': 'Maestro de falsificación de la grieta',
   'guide.riftsPage.forgeBody':
-    'La banda, una de las primeras casas de moneda claras clasificadas, no está terminada cuando la recibes. Riftwright Maelis, que mantiene una forja en Watch Meadow en Farshore, en la costa de Gullhaven al lado de Breach Scholar, aumentará su nivel de objeto paso a paso y colocará las gemas de colores que las grietas dejan caer en sus cuencas, cada color con una calificación de combate. Una banda completa toma una nueva gema en lugar de la más antigua, para que puedas volver a sintonizarla más tarde. Todo eso se paga en Rift Essence y Rift Gems, la moneda de forja que cae de los jefes de Rift y se comercializa libremente, para que un amigo pueda entregarte la esencia que te falta. Quítate la banda antes de llevársela: ella trabaja en lo que hay en tus bolsos y no hace nada en absoluto a menos que estés parado en su forja.',
+    'A partir del nivel 20, habla con Maelis, Constructor de grietas, en el Prado de Vigilancia de la Costa Lejana, costa arriba desde Gullhaven. Acepta su misión, gana una carrera de brecha de rango C y vuelve a por un Núcleo de la Brecha. Trae un Armazón de Anillo de un joyero para forjar tu Anillo Forjado en la Brecha. Cada mejora requiere un Núcleo de la siguiente misión de carrera y un Engaste de la Brecha a juego de un escriba. El legendario Anillo de Trascendencia otorga Paso de la Brecha, que te devuelve a la Forja. Maelis puede sustituir tu Armazón o ayudarte a recuperar un anillo perdido en su rango anterior. Cada anillo tiene cuatro ranuras, dos para gemas de los atributos principales y dos para gemas de los índices de combate. Las gemas de la Brecha se obtienen ganando carreras de brecha, en rangos que van de Agrietada a Trascendente, y se comercian libremente. Engarzar una gema gasta un Cierre de Bisel y extraerla gasta un Sello Liberador, con una tarifa de Esencia de la Brecha que depende del rango de la gema. Una vez que hayas aprendido un patrón de transmutación, ella puede convertir una gema al color de ese patrón. Un anillo es solo tuyo, uno por personaje. Los antiguos anillos ligados a la Brecha siguen funcionando y siguen admitiendo las tres gemas originales. Quítate el anillo antes de llevárselo: ella trabaja con lo que hay en tus bolsas y no hace nada en absoluto a menos que estés junto a su forja.',
   'guide.riftsPage.forgeHeading': 'La fragua de la grieta',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Mueve la fila de beneficios debajo de tu marco de unidad en vez de encima. Solo importa mientras los beneficios estén en el marco del jugador.',
@@ -18759,9 +18759,9 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.discord.queuePingsLabel':
     'Envíame un mensaje directo de Discord cuando aparezca mi cola de campo de batalla o arena (necesita una cuenta Discord vinculada)',
   'hudChrome.enchanting.riftGear':
-    'Las bandas ligadas al Rift toman gemas del Rift, no encantamientos.',
+    'Los anillos ligados a la Brecha admiten gemas de la Brecha, no encantamientos.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Puntos de destino',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonificación de ranura para una banda Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bonificación de ranura para un anillo ligado a la Brecha',
   'hudChrome.lootExplorer.category.delve': 'profundizar',
   'hudChrome.lootExplorer.category.dungeon': 'mazmorra',
   'hudChrome.lootExplorer.category.ground_object': 'Objeto mundial',
@@ -18833,23 +18833,23 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Engarzó una gema en {name}; {gem} fue destruido.',
   'hudChrome.riftForge.done.upgrade': '{name} actualizado.',
   'hudChrome.riftForge.empty':
-    'No hay banda Riftbound en tus bolsos. Un Rift clasificado primero elimina uno.',
+    'No hay ningún anillo ligado a la Brecha en tus bolsas. El primer despeje de una brecha con rango otorga uno.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gema al zócalo',
   'hudChrome.riftForge.noGems': 'No hay gemas Rift en tus bolsos',
   'hudChrome.riftForge.reason.dead': 'No puedes hacer eso mientras estás muerto.',
   'hudChrome.riftForge.reason.insufficientEssence': 'No hay suficiente esencia de falla.',
   'hudChrome.riftForge.reason.invalidGem': 'No tienes esa joya del Rift.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Esa banda está completamente actualizada.',
-  'hudChrome.riftForge.reason.notFound': 'Esa banda no está en tus bolsos.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Sólo se puede forjar una banda Riftbound.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Ese anillo está completamente mejorado.',
+  'hudChrome.riftForge.reason.notFound': 'Ese anillo no está en tus bolsas.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Solo se puede forjar un anillo ligado a la Brecha.',
   'hudChrome.riftForge.reason.tooFar': 'Estás demasiado lejos de Rift Forge.',
   'hudChrome.riftForge.refused': 'La fragua se negó. Párese en Riftwright e inténtelo de nuevo.',
   'hudChrome.riftForge.socketBtn': 'Zócalo',
   'hudChrome.riftForge.socketReplaceHint':
     'Zócalos llenos: la siguiente gema reemplaza a la más antigua, {gem}.',
   'hudChrome.riftForge.socketsNone': 'sin gemas',
-  'hudChrome.riftForge.subtitle': 'Bandas ligadas a la grieta',
+  'hudChrome.riftForge.subtitle': 'Anillos ligados a la Brecha',
   'hudChrome.riftForge.title': 'Forja de grieta',
   'hudChrome.riftForge.upgradeBtn': 'Mejora al nivel de objeto {level} (esencia {cost})',
   'hudChrome.riftForge.upgradeMax': 'Completamente actualizado',
@@ -20372,7 +20372,7 @@ Por encima de los vendedores, los tres oficios de nodos tienen dos herramientas 
   'guide.profPages.trainingBody': `Las recetas de entrenador proceden de los maestros residentes y se enseñan en sus estaciones. La regla es una sola: un maestro enseña una receta cuando tu nivel del oficio alcanza el nivel propio de la receta y nada más la bloquea, ni tu nivel, ni tu arquetipo. Las escalas de equipo y consumibles tienen peldaños de habilidad 0, 25 y 50, y cada oficio añade un intermedio de 75 en su estación; el de Encantamiento es el Reactivo Luminoso junto a sus dos talismanes del peldaño 25. Las dos lecciones de caña de Ingeniería continúan su escala a 75 y 125, de modo que el nuevo peldaño se abre mientras suben tus niveles.
 
 Las tarifas son únicas y fijas por peldaño: el inicial es gratis, el de habilidad 25 cuesta {tier1} por receta, el de habilidad 50 cuesta {tier2} y los de 75 y 125 tienen sus propias tarifas, mostradas junto a cada receta de la tabla. Debes estar en la estación real del maestro para entrenar; una estación móvil nunca cuenta. Las recetas comunes de campo y las seis recetas de herramientas de tierra no necesitan entrenamiento: todos las conocen desde el principio.`,
-  'guide.professions.crucibleCollectionsBody': `Cada una de las once colecciones del Crisol ofrece piezas de pecho, cintura y pies con su propia armadura y perfil de función. Cualquier dos piezas activan su único bonus de conjunto, incluso antes de Perfeccionar; no hay bonus de tres piezas. Cada objeto empieza en nivel de objeto 35 y cuesta 3 Núcleos de la Última Llama más materiales comunes de recolección de alta calidad, así que una pareja cuesta seis núcleos antes de comprar el manual opcional. La fabricación base no exige Núcleo de Wyrmfall, intermedio diario ni Brasa del Hacedor. En rango cuatro, Perfeccionar eleva el presupuesto de estadísticas primarias al nivel de objeto 38. El Perfeccionamiento sigue su propia progresión semanal de Brasas, independiente de conseguir y vestir el equipo base.
+  'guide.professions.crucibleCollectionsBody': `Cada una de las once colecciones del Crisol ofrece piezas de pecho, cintura y pies con su propia armadura y perfil de función. Cualquier dos piezas activan su único bonus de conjunto, incluso antes de Perfeccionar; no hay bonus de tres piezas. Cada objeto empieza en nivel de objeto 35 y cuesta 3 Núcleos de la Última Llama más materiales comunes de recolección de alta calidad, así que una pareja cuesta seis núcleos antes de comprar el manual opcional. La fabricación base no exige Núcleo de Wyrmfall, intermedio diario ni Brasa del Hacedor. En rango cuatro, Perfeccionar eleva la pieza entera al nivel de objeto 41: sus estadísticas primarias, índices, armadura y poder con hechizos o de sanación crecen hasta ese nivel de objeto. El Perfeccionamiento sigue su propia progresión semanal de Brasas, independiente de conseguir y vestir el equipo base.
 
 Puedes intercambiar rangos de Perfeccionamiento entre dos copias de la misma colección en la estación apropiada, con habilidad 125, estando vivo, quieto y fuera de combate. Los rangos se intercambian, nunca se duplican, y cada ranura aplica su propio bonus Perfeccionado. El intercambio no cuesta materiales ni tiene enfriamiento. Ambas copias se vinculan contigo; sus nombres, encantamientos y marcas de creador individuales permanecen en sus objetos originales.`,
   'guide.professions.curveBodyRetunedFishing': `La ganancia de habilidad sigue una regla en todas partes, la Curva de Maestría de cuatro estados. Cada {step} puntos de habilidad forman un nivel y cada receta se puntúa según su posición frente al tuyo: en tu nivel o por encima da ganancia completa, un nivel por debajo da la mitad, dos niveles por debajo un cuarto y tres o más por debajo no da nada.
@@ -20393,7 +20393,7 @@ También hay páginas más discretas: Deeds para tu primera cosecha y fabricaci�
 El recorrido puede comenzar con un rango. Una obra maestra de una fabricación cumbre no puede terminar la pieza con un nivel de calidad superior, porque la cumbre ya está arriba de la escala; por eso concede el adelanto: la pieza sale del banco en el primer rango de Perfeccionamiento y le quedan tres rangos en vez de cuatro. Es la misma tirada y las mismas probabilidades que publica la sección de Obras maestras de cada página, gastadas en un rango y no en calidad.`,
   'guide.professions.perfectingHeading': 'Perfeccionamiento y promoción naranja',
   'guide.professions.promotionBody':
-    'El último paso es la promoción naranja y es el propósito entero de la Escritura de creación. Lleva una pieza Perfeccionada y una Escritura de creación, un escrito de Inscripción de habilidad 125, y la copia se promociona a legendaria con el nombre que elijas. No hay una tirada: la promoción es determinista, las estadísticas no cambian y solo cambian el nombre y el color. La Escritura se puede comerciar, así que escriba y portador no tienen que ser la misma persona, y el límite de familia conserva una línea adicional: un personaje lleva como máximo una pieza legendaria Maestroforjada entre las dos.',
+    'El último paso es la promoción naranja y es el propósito entero de la Escritura de creación. Lleva una pieza Perfeccionada y una Escritura de creación, un escrito de Inscripción de habilidad 125, y la copia se promociona a legendaria con el nombre que elijas. No hay una tirada: la promoción es determinista, las estadísticas no cambian y solo cambian el nombre y el color. La Escritura se puede comerciar, así que escriba y portador no tienen que ser la misma persona, y las dos piezas Maestroforjadas de un personaje pueden ser leyendas con nombre.',
   'guide.professions.ringBody':
     'Cada profesión del anillo llega a 125: Armas, Armaduras, Joyería, Inscripción, Sastrería, Peletería, Cocina, Alquimia, Ingeniería y Encantamiento. En el límite sigue funcionando y las obras maestras pueden ocurrir; solo deja de subir el número. Elige una tarjeta para ver sus recetas y valores.',
   'guide.professions.ringWaveNote':
@@ -20437,7 +20437,7 @@ No hay un límite de profesiones que debas temer. Cada personaje puede subir nue
     'Los materiales en su bóveda se extraen automáticamente. Conoce más recetas en la estación.',
   'hudChrome.crafting.reagentOrdinaryHeld':
     '({name} retenido: {count}, pero aquí solo cuenta la calificación fina)',
-  'hudChrome.finder.lockoutWeekly': 'Bloqueo semanal de cada jefe',
+  'hudChrome.finder.lockoutWeekly': 'Bloqueo de botín semanal en cada jefe',
   'hudChrome.finder.mech.ancestral_sap': 'Savia Ancestral (cura a sus aliados)',
   'hudChrome.finder.mech.anvils_decree':
     'Decreto del Yunque (tres golpes de martillo en toda la banda, curación completa)',
@@ -24617,7 +24617,7 @@ No hay un límite de profesiones que debas temer. Cada personaje puede subir nue
   'hudChrome.adventureGuide.lootHint':
     'Equipo utilizable con afinidad de estadísticas para la especialización seleccionada. Las recompensas generales siguen visibles. Las probabilidades de botín usan la tabla completa.',
   'hudChrome.adventureGuide.raidTravel':
-    'Reúne tu banda, revisa los encuentros y comprueba tu bloqueo antes de entrar.',
+    'Reúne tu banda, revisa los encuentros y comprueba tu bloqueo de botín antes de entrar.',
   'hudChrome.adventureGuide.soloTravel':
     'Una aventura en solitario. Viaja a la entrada para empezar.',
   'hudChrome.auraEffect.bastion.anchored':

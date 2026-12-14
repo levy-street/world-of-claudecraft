@@ -929,7 +929,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Donjons',
   'character.lockoutRaids': 'Raids',
   'character.lockoutWorldBosses': 'Boss mondiaux',
-  'character.lockouts': 'Verrous ({count})',
+  'character.lockouts': 'Verrouillages de butin ({count})',
   'hud.core.deathRecap': 'Résumé',
   'hud.core.deathRecapClose': 'Fermer',
   'hud.core.deathRecapCrit': 'Critique',
@@ -4550,7 +4550,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     "L'Honneur est ce que rapporte le combat contre d'autres joueurs, et les intendants de l'honneur, FURIE à Eastbrook et le Maréchal de guerre Draven Kole à Highwatch, tiennent les réserves de Guerre que l'Honneur seul permet d'acheter : des familles d'armure entières, des bijoux et des armes qu'aucun marchand ordinaire ne propose. La page Arène et JcJ détaille comment l'Honneur lui-même s'acquiert.",
   'guide.gear.sourcesRifts':
-    "Les failles ajoutent une source supplémentaire une fois au niveau plafond, et une faille est une course : le groupe qui la nettoie le premier remporte ses récompenses. Ce premier nettoyage verse de l'équipement en plus de tout ce que la sortie laisse par ailleurs, y compris un anneau lié à la faille taillé pour votre rôle de classe, un anneau que vous ne trouverez nulle part ailleurs dans le monde. Un groupe qui termine second achève quand même sa propre sortie et en garde le crédit ; ce qu'il perd, ce sont les récompenses du premier nettoyage. La page sur les failles détaille la course elle-même.",
+    "Les failles ajoutent une source supplémentaire une fois au niveau plafond, et une faille est une course : le groupe qui la nettoie le premier remporte ses récompenses. Acceptez une épreuve de Maelis, Charpentier de faille, avant la course. Gagnez au rang requis et retournez la voir pour obtenir un Noyau qui forge ou améliore votre Anneau forgé dans la faille. Un groupe qui termine second achève quand même sa propre sortie et en garde le crédit ; ce qu'il perd, ce sont les récompenses du premier nettoyage. La page sur les failles détaille la course elle-même.",
   'guide.glossary.chronicleDef':
     "La collection de hauts faits propre à une zone, rassemblée en chapitres par un Chroniqueur local. Vous pouvez parcourir les chapitres dans l'ordre qui vous convient.",
   'guide.glossary.chronicleTerm': 'Chronique',
@@ -4859,7 +4859,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     "Chaque faille est classée C, B, A ou S, et le rang figure dans l'annonce, si bien que vous savez à quoi vous attendre avant même de quitter la ville. C est le plus clément, B et A montent en difficulté à partir de là, et S est le pire qu'une faille puisse offrir. Le rang est le curseur qui décide à quel point les étages sont impitoyables, et les rangs les plus durs paient en conséquence, alors choisissez celui que votre groupe peut vraiment tenir.",
   'guide.riftsPage.ranksHeading': 'Les quatre rangs',
   'guide.riftsPage.rewardsBody':
-    "Sceller une faille, et non simplement y survivre, voilà ce qui rapporte. Faites tomber la faille en premier et elle paie comme le contenu instancié auquel son rang s'apparente, si bien que les rangs plus durs valent le parcours plus dur. Sceller met aussi un anneau lié à la faille entre les mains de tous ceux qui étaient présents, taillé pour le rôle de votre classe et personnel à vous, et laisse en prime de l'Essence de faille dans vos sacs, avec des gemmes de faille par-dessus aux rangs les plus durs. En plus du chemin du retour, ce qui attend au fond laisse une cachette scellée que votre groupe peut crocheter pour un butin supplémentaire, avec la même Voie du crocheteur que vous connaissez des coffres de plongée, si bien qu'un travail propre et patient paie mieux qu'une tentative précipitée. Rien de tout cela ne revient à un groupe arrivé second : une course perdue ne laisse que ce qu'ont lâché les monstres en chemin. Le Livre des hauts faits fait exception, et il compte votre nettoyage dans tous les cas, avec un haut fait pour avoir scellé votre première faille et un autre pour avoir vaincu une faille de rang S.",
+    "Sceller une faille, et non simplement y survivre, voilà ce qui rapporte. Faites tomber la faille en premier et elle paie comme le contenu instancié auquel son rang s'apparente, si bien que les rangs plus durs valent le parcours plus dur. Chaque vainqueur obtient de l'Essence de faille et une chance d'obtenir des gemmes de faille. Le boss laisse parfois sur sa dépouille un patron de transmutation ou une pièce de son trésor. En plus du chemin du retour, ce qui attend au fond laisse une cachette scellée que votre groupe peut crocheter pour un butin supplémentaire, avec la même Voie du crocheteur que vous connaissez des coffres de plongée, si bien qu'un travail propre et patient paie mieux qu'une tentative précipitée. Rien de tout cela ne revient à un groupe arrivé second : une course perdue ne laisse que ce qu'ont lâché les monstres en chemin. Le Livre des hauts faits fait exception, et il compte votre nettoyage dans tous les cas, avec un haut fait pour avoir scellé votre première faille et un autre pour avoir vaincu une faille de rang S.",
   'guide.riftsPage.rewardsHeading': 'Ce que vous en ramenez',
   'guide.riftsPage.trackerBody':
     "Pendant que vous êtes à l'intérieur, une petite bande sur votre écran vous garde repéré : à quel étage vous êtes, sur combien au total, et un compte à rebours en direct. Lisez ce compte à rebours avec attention, car ce n'est pas votre parcours qui s'épuise. C'est l'entrée retour vers le monde qui se referme. Une fois entré, votre groupe joue la faille à son propre rythme, aussi longtemps qu'il le faut, mais quand cette horloge atteint zéro, le passage disparaît pour tout le monde, alors réfléchissez à deux fois avant de ressortir près de la fin.",
@@ -6931,9 +6931,9 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv {level} {className}',
   'hudChrome.finder.levelOne': 'Niveau {level}',
   'hudChrome.finder.levels': 'Niveaux {min} à {max}',
-  'hudChrome.finder.lockedFor': 'Verrouillé environ {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Verrouillage quotidien sur le boss final',
-  'hudChrome.finder.lockoutNone': 'Aucun verrouillage',
+  'hudChrome.finder.lockedFor': 'Butin verrouillé pendant environ {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Verrouillage de butin quotidien sur le boss final',
+  'hudChrome.finder.lockoutNone': 'Aucun verrouillage de butin',
   'hudChrome.finder.lootChance': 'Chances de butin supplémentaires:',
   'hudChrome.finder.lootGuaranteed': "L'un de ces objets tombe toujours:",
   'hudChrome.finder.lootHeroic': "Bonus héroïque, l'un de ces objets tombe toujours:",
@@ -7751,7 +7751,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     "Vous ne pouvez pas réinitialiser les instances tant qu'il reste du butin à l'intérieur.",
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Réinitialiser toutes les instances ?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    "Cela abandonne vos instances vides pour que la prochaine partie reparte à neuf à la difficulté choisie. Les verrouillages ne changent pas. Tout joueur encore à l'intérieur ou butin non récupéré empêche la réinitialisation.",
+    "Cela abandonne vos instances vides pour que la prochaine partie reparte à neuf à la difficulté choisie. Les verrouillages de butin ne changent pas. Tout joueur encore à l'intérieur ou butin non récupéré empêche la réinitialisation.",
   'hudChrome.dungeonDifficulty.resetConfirm': 'Réinitialiser les instances',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Les instances ne peuvent être réinitialisées qu’une fois toutes les 5 minutes.',
@@ -8781,7 +8781,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'Ta mission est accomplie. Retourne voir le maréchal Redbrook et touche le bouton Utiliser pour la rendre.',
   'hudChrome.tutorial.doneBodyTouch':
     'Tu maîtrises les bases, {name}. Le Val est à toi : touche Plus, puis Journal de quêtes, pour consulter ton journal de quêtes à tout moment. Bonne chasse !',
-  'hudChrome.raidLockout.title': 'Verrous de raid',
+  'hudChrome.raidLockout.title': 'Verrouillages de butin de raid',
   'hudChrome.raidLockout.allReady': 'Tous les raids prêts',
   'hudChrome.raidLockout.daysHours': '{d}j {h}h',
   'hudChrome.raidLockout.hoursMinutes': '{h}h {m}min',
@@ -15806,7 +15806,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     "Choisissez la difficulté avant que votre groupe ne réserve l'instance : tapez /dungeon heroic, ou choisissez Définir la difficulté du donjon dans le menu de votre propre portrait. Seul, vous la réglez vous-même ; en groupe, seul le chef le peut, et le choix vaut pour tout le monde et se verrouille à la porte, si bien qu'un parcours reste ce pour quoi il a été réservé.",
   'guide.dungeonsPage.heroicLockoutBody':
-    "Les donjons normaux se parcourent toute la journée. L'héroïque demande de la patience : la mort du boss final limite tous les participants à un seul passage héroïque de ce donjon par jour, et le raid tient un verrou quotidien pour chaque difficulté. Sur un royaume en ligne, tous les verrous quotidiens tombent ensemble à l'heure de réinitialisation nocturne propre au royaume, si bien qu'un passage pris juste avant cette heure et un autre juste après relèvent de deux jours différents ; jouez plutôt hors ligne dans votre navigateur et un verrou expire simplement un jour après votre propre victoire. Un parcours à cinq déjà bouclé reste ouvert à son propre groupe pour les courses de cadavre et le butin, personne n'est donc coupé de ce qu'il y a gagné. Le raid est plus strict : une fois que sa victoire vous a verrouillé, la porte reste close jusqu'à la réinitialisation, et le seul chemin de retour est une course de cadavre de quelqu'un tombé dans le passage même qui l'a verrouillé, un raideur vivant qui sort est donc sorti pour la journée. Ramassez vos prises avant de quitter l'arène. Chacun de ces verrous appartient au personnage qui l'a gagné, un passage sur votre personnage principal laisse donc vos autres personnages libres.",
+    "Les donjons normaux se parcourent toute la journée. L'héroïque demande de la patience : la mort du boss final donne à tous les participants un verrouillage de butin sur ce donjon héroïque pour la journée, et chaque raid tient un verrouillage de butin pour chaque difficulté, quotidien ou hebdomadaire selon le raid. Sur un royaume en ligne, tous les verrouillages de butin quotidiens tombent ensemble à l'heure de réinitialisation nocturne propre au royaume, si bien qu'un passage pris juste avant cette heure et un autre juste après relèvent de deux jours différents ; jouez plutôt hors ligne dans votre navigateur et un verrouillage de butin expire simplement un jour après votre propre victoire. Un verrouillage de butin ne ferme jamais la porte. Retournez à l'intérieur avec n'importe quel groupe en tant qu'aide : vous combattez à ses côtés et la victoire vous est créditée, mais vous ne lancez les dés pour aucun objet tant que votre verrouillage n'est pas levé. Aidez un joueur qui peut encore piller à mener le parcours jusqu'à son boss final et vous partagez aussi l'or de cette victoire ; un groupe composé uniquement d'aides ne gagne rien à la victoire, et les objets qui tombent sont calibrés sur les joueurs qui peuvent encore lancer les dés pour les obtenir. Chacun de ces verrouillages de butin appartient au personnage qui l'a gagné, un passage sur votre personnage principal laisse donc vos autres personnages libres.",
   'guide.dungeonsPage.heroicRewardsBody':
     "Les boss héroïques lâchent le butin que vous connaissez, amélioré et marqué Héroïque sur l'infobulle, et le boss final de chaque parcours y ajoute des épiques introuvables ailleurs. Cette dernière victoire laisse aussi des Marques héroïques à chaque participant : une monnaie que l'on dépense chez le quartier-maître Vex à Highwatch, dont le comptoir est une étagère d'anneaux et de pendentifs que rien d'autre que la preuve des profondeurs héroïques ne peut acheter.",
   'guide.dungeonsPage.heroicRewardsTitle': 'Marques héroïques et butin amélioré',
@@ -15838,8 +15838,8 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     "Une disposition de talents enregistrée, jusqu'à dix. Chacune retient ses choix de rangée et sa barre d'action, et peut aussi retenir l'équipement que vous portiez, si bien que changer de build tient en un clic au lieu de refaire chaque rangée.",
   'guide.glossary.loadoutTerm': 'Configuration',
   'guide.glossary.lockoutDef':
-    "Un plafond quotidien sur les plus grosses récompenses répétables. Chaque donjon héroïque n'accorde qu'un nettoyage par jour, le raid suit le normal et l'héroïque séparément, et piller un boss de monde déclenche le vôtre. Une expédition à cinq joueurs déjà nettoyée reste ouverte à son propre groupe ; la porte verrouillée du raid ne se rouvre qu'à la réinitialisation.",
-  'guide.glossary.lockoutTerm': 'Verrouillage',
+    "Un plafond sur la fréquence à laquelle les plus grosses récompenses répétables tombent pour vous. Chaque donjon héroïque vous accorde un nettoyage avec butin par jour, chaque raid suit le normal et l'héroïque séparément, et piller un boss de monde déclenche le vôtre. Un verrouillage de butin ne ferme jamais la porte : vous pouvez toujours rejoindre une sortie en tant qu'aide et obtenir le crédit de la victoire, sans lancer les dés pour aucun objet, et vous partagez l'or du boss final chaque fois que quelqu'un présent lors de cette victoire peut encore le piller.",
+  'guide.glossary.lockoutTerm': 'Verrouillage de butin',
   'guide.glossary.metersDef':
     'La fenêtre de tableau de bord du groupe pour le combat en cours : dégâts infligés, soins prodigués et qui détient le plus de menace, conservés par rencontre. Ouvrez-la avec son raccourci (Shift+H par défaut).',
   'guide.glossary.metersTerm': 'Compteurs de dégâts',
@@ -16111,8 +16111,8 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Accomplir les quêtes actives',
   'devCommand.actions.raid.description': 'Entre directement dans l’arène de Nythraxis.',
   'devCommand.actions.raid.label': 'Entrer dans le raid',
-  'devCommand.actions.raidreset.description': 'Efface les verrouillages de raid actuels.',
-  'devCommand.actions.raidreset.label': 'Réinitialiser le verrouillage de raid',
+  'devCommand.actions.raidreset.description': 'Efface les verrouillages de butin de raid actuels.',
+  'devCommand.actions.raidreset.label': 'Réinitialiser les verrouillages de butin de raid',
   'devCommand.actions.resource.description': 'Restaure le mana, la rage ou l’énergie.',
   'devCommand.actions.resource.label': 'Rétablir la ressource',
   'devCommand.actions.revive.description':
@@ -19033,11 +19033,11 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Clé de contact: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Clé de contact : Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    "Un groupe de Riftbound se souvient du break qui l'a fait, {className}. Apportez-moi le groupe et l'essence des pauses, et je lui apprendrai à se souvenir davantage.",
+    "Les brèches laissent derrière elles plus que des ruines, {className}. Dès le niveau 20, vous pouvez passer mes épreuves. Remportez la course à chaque rang et revenez chercher son Noyau. Commencez par une Monture d'anneau fabriquée par un joaillier. Chaque amélioration demande un Noyau et une Sertissure de faille fabriquée par un scribe. Ouvrez la Forge pour récupérer un Noyau manquant. Gardez l'anneau dans vos sacs pendant que je travaille.",
   'entities.npcs.riftwright_maelis.name': 'Charpentier de faille Maelis',
   'entities.npcs.riftwright_maelis.title': 'Maître forgeron de la Faille',
   'guide.riftsPage.forgeBody':
-    "Le groupe classé premier menthe claire n'est pas terminé lorsque vous le recevez. Riftwright Maelis, qui tient une forge dans Watch Meadow sur le Farshore, sur la rive de Gullhaven à côté du Breach Scholar, augmentera son niveau d'objet étape par étape et placera les gemmes colorées que les failles déposent dans ses emplacements, chaque couleur étant d'une valeur de combat. Un groupe complet prend une nouvelle gemme à la place de la plus ancienne, afin que vous puissiez la réaccorder plus tard. Tout cela est payé en Rift Essence et en gemmes Rift, la monnaie forgée qui tombe des boss du Rift et s'échange librement, afin qu'un ami puisse vous remettre l'essence qui vous manque. Enlevez le bracelet avant de le lui apporter: elle travaille sur ce qu'il y a dans vos sacs, et elle ne fait rien du tout si vous n'êtes pas à sa forge.",
+    "Dès le niveau 20, parlez à Maelis, Charpentier de faille, au Pré du Guet sur le Rivage Lointain, en remontant la côte depuis Gullhaven. Acceptez sa quête, remportez une course de faille de rang C et revenez chercher un Noyau de faille. Apportez une Monture d'anneau fabriquée par un joaillier pour forger votre Anneau forgé dans la faille. Chaque amélioration nécessite un Noyau issu de la quête de course suivante et une Sertissure de faille correspondante fabriquée par un scribe. L'Anneau de Transcendance légendaire confère Marche des failles, qui vous ramène à la Forge. Maelis peut remplacer votre Monture ou vous aider à récupérer un anneau perdu à son ancien rang. Chaque anneau possède quatre châsses, deux pour des gemmes de caractéristiques principales et deux pour des gemmes de scores de combat. Les gemmes de faille s'obtiennent en remportant des courses de faille, en rangs allant de Fêlée à Transcendante, et s'échangent librement. Enchâsser une gemme consomme un Fermoir de chaton et la retirer consomme un Sceau de libération, avec des frais en Essence de faille qui dépendent du rang de la gemme. Une fois que vous avez appris un patron de transmutation, elle peut changer une gemme en la couleur de ce patron. Un anneau n'appartient qu'à vous, un seul par personnage. Les anciens anneaux liés à la faille fonctionnent toujours et acceptent toujours les trois gemmes d'origine. Retirez l'anneau avant de le lui apporter : elle travaille sur ce qu'il y a dans vos sacs, et elle ne fait rien du tout si vous ne vous tenez pas à sa forge.",
   'guide.riftsPage.forgeHeading': 'La Forge de la Faille',
   'guide.settingsPage.ifAuraBarBelowFrame':
     "Déplace la rangée des améliorations sous votre cadre d'unité au lieu de la placer au-dessus. Cela n'a d'effet que lorsque les améliorations sont affichées sur le cadre du joueur.",
@@ -19063,9 +19063,9 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.discord.queuePingsLabel':
     "Envoyez-moi un message direct Discord lorsque la file d'attente de mon champ de bataille ou de mon arène apparaît (nécessite un compte Discord lié)",
   'hudChrome.enchanting.riftGear':
-    'Les groupes Riftbound prennent les gemmes Rift, pas les enchantements.',
+    'Les anneaux liés à la faille accueillent des gemmes de faille, pas des enchantements.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Points cibles',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus de châsse pour un groupe Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bonus de châsse pour un anneau lié à la faille',
   'hudChrome.lootExplorer.category.delve': 'Plonger',
   'hudChrome.lootExplorer.category.dungeon': 'Donjon',
   'hudChrome.lootExplorer.category.ground_object': 'Objet du monde',
@@ -19138,16 +19138,16 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Enchâssé une gemme dans {name}; {gem} a été détruit.',
   'hudChrome.riftForge.done.upgrade': '{name} mis à niveau.',
   'hudChrome.riftForge.empty':
-    'Pas de groupe Riftbound dans vos sacs. Un Rift classé en premier clair en obtient un.',
+    "Aucun anneau lié à la faille dans vos sacs. Le premier nettoyage d'une faille classée en procure un.",
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gemme à douille',
   'hudChrome.riftForge.noGems': 'Pas de gemmes Rift dans vos sacs',
   'hudChrome.riftForge.reason.dead': 'Vous ne pouvez pas faire ça une fois mort.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Pas assez d’essence du Rift.',
   'hudChrome.riftForge.reason.invalidGem': "Vous n'avez pas un tel joyau du Rift.",
-  'hudChrome.riftForge.reason.maxUpgrade': 'Ce groupe est entièrement mis à niveau.',
-  'hudChrome.riftForge.reason.notFound': "Ce groupe n'est pas dans vos sacs.",
-  'hudChrome.riftForge.reason.notRiftGear': 'Seule une bande Riftbound peut être forgée.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Cet anneau est entièrement amélioré.',
+  'hudChrome.riftForge.reason.notFound': "Cet anneau n'est pas dans vos sacs.",
+  'hudChrome.riftForge.reason.notRiftGear': 'Seul un anneau lié à la faille peut être forgé.',
   'hudChrome.riftForge.reason.tooFar': 'Vous êtes trop loin de Rift Forge.',
   'hudChrome.riftForge.refused':
     'La forge a refusé. Placez-vous devant le Riftwright et réessayez.',
@@ -19155,7 +19155,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.socketReplaceHint':
     'Sockets pleins: la gemme suivante remplace la plus ancienne, {gem}.',
   'hudChrome.riftForge.socketsNone': 'pas de pierres précieuses',
-  'hudChrome.riftForge.subtitle': 'Bandes riftbound',
+  'hudChrome.riftForge.subtitle': 'Anneaux liés à la faille',
   'hudChrome.riftForge.title': 'Forge de la Faille',
   'hudChrome.riftForge.upgradeBtn': "Mise à niveau vers le niveau d'objet {level} (essence {cost})",
   'hudChrome.riftForge.upgradeMax': 'Entièrement mis à niveau',
@@ -20606,7 +20606,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Les recettes de formateur viennent des maîtres résidents, qui les enseignent dans leurs stations. La règle tient en une ligne : un maître enseigne une recette lorsque votre palier dans le métier atteint le palier propre à cette recette, et rien d’autre ne la bloque, ni votre niveau ni votre archétype. Les échelles d’équipement et de consommables ont des paliers de compétence 0, 25 et 50, et chaque métier ajoute un intermédiaire au palier 75 dans sa station. Celui de l’enchantement est le Réactif lumineux, à côté de ses deux recettes de charmes au palier 25. Les deux leçons de cannes de l’ingénierie continuent l’échelle aux paliers 75 et 125, si bien qu’un nouveau palier s’ouvre à mesure que votre compétence monte.\n\nLes frais sont uniques et fixes pour chaque palier : le palier de départ est gratuit, celui de compétence 25 coûte {tier1} par recette, celui de compétence 50 coûte {tier2}, et les paliers 75 et 125 ont leurs propres frais, indiqués à côté de chaque recette dans le tableau. Vous devez vous tenir à la station réelle du maître pour apprendre, et une station mobile ne compte jamais. Les recettes communes de terrain et les six recettes d’outils terrestres fabriqués ne demandent aucune formation ; chaque personnage les connaît dès le départ.',
   'guide.professions.crucibleCollectionsBody':
-    'Chacune des onze collections du Creuset propose des pièces de torse, de taille et de pieds dans son profil d’armure et de rôle propre. Deux pièces activent leur unique bonus d’ensemble, même avant le Perfectionnement ; il n’existe aucun bonus à trois pièces. Chaque objet commence au niveau d’objet 35 et coûte 3 cœurs de la Dernière Flamme ainsi que des matériaux de récolte ordinaires de haute qualité, soit six cœurs par paire avant l’achat facultatif du manuel. Aucun cœur de la Chute-du-wyrm, intermédiaire quotidien ou braise de créateur n’est requis pour la fabrication de base. Au rang 4, le Perfectionnement augmente le budget de statistiques principales jusqu’au niveau d’objet 38. Le Perfectionnement suit toujours sa propre progression hebdomadaire de braises, indépendamment de l’obtention et du port de l’équipement de base.\n\nVous pouvez échanger les rangs de Perfectionnement entre deux exemplaires de la même collection à la station d’artisanat appropriée, avec 125 de compétence, vivant, immobile et hors combat. Les rangs sont échangés, jamais dupliqués, et chaque emplacement applique son propre bonus de statistiques perfectionné. L’échange ne coûte ni matériau ni temps de recharge. Les deux exemplaires se lient à vous ; leurs noms individuels, leurs enchantements et leurs marques d’artisan restent sur leurs objets d’origine.',
+    'Chacune des onze collections du Creuset propose des pièces de torse, de taille et de pieds dans son profil d’armure et de rôle propre. Deux pièces activent leur unique bonus d’ensemble, même avant le Perfectionnement ; il n’existe aucun bonus à trois pièces. Chaque objet commence au niveau d’objet 35 et coûte 3 cœurs de la Dernière Flamme ainsi que des matériaux de récolte ordinaires de haute qualité, soit six cœurs par paire avant l’achat facultatif du manuel. Aucun cœur de la Chute-du-wyrm, intermédiaire quotidien ou braise de créateur n’est requis pour la fabrication de base. Au rang 4, le Perfectionnement élève la pièce entière au niveau d’objet 41 : ses statistiques principales, ses scores, son armure et sa puissance des sorts ou des soins progressent tous jusqu’à ce niveau d’objet. Le Perfectionnement suit toujours sa propre progression hebdomadaire de braises, indépendamment de l’obtention et du port de l’équipement de base.\n\nVous pouvez échanger les rangs de Perfectionnement entre deux exemplaires de la même collection à la station d’artisanat appropriée, avec 125 de compétence, vivant, immobile et hors combat. Les rangs sont échangés, jamais dupliqués, et chaque emplacement applique son propre bonus de statistiques perfectionné. L’échange ne coûte ni matériau ni temps de recharge. Les deux exemplaires se lient à vous ; leurs noms individuels, leurs enchantements et leurs marques d’artisan restent sur leurs objets d’origine.',
   'guide.professions.curveBodyRetunedFishing':
     'Le gain de compétence suit partout une seule règle, la courbe de maîtrise à quatre états. Chaque tranche de {step} points de compétence forme un palier, et chaque recette est évaluée selon sa position par rapport au vôtre : au niveau du vôtre ou au-dessus, elle donne le gain complet ; un palier en dessous, la moitié ; deux paliers en dessous, le quart ; trois ou plus en dessous, rien.\n\nLa fenêtre d’artisanat peint cette règle directement sur la liste des recettes avec les couleurs classiques : orange pour le gain complet, jaune pour le gain réduit, vert pour un filet de gain et gris pour aucun gain. Les gains sont déterministes, jamais un jet de progression, si bien que la même fabrication au même palier fait toujours avancer votre compétence de la même quantité. Lorsqu’une recette devient jaune, c’est le signal d’apprendre le palier suivant.\n\nLa récolte suit la même courbe et les mêmes tranches, mais elle les évalue par rapport au nœud plutôt qu’à une recette : les nœuds faciles deviennent gris à mesure que vous les dépassez, et les nœuds plus riches des zones tardives terminent la progression. La pêche suit son propre calendrier : 0,08 point par prise sous 50 de compétence, 0,05 jusqu’à 100, 0,04 jusqu’à 150 et 0,03 jusqu’à 200, les prises inutiles n’enseignant plus rien à partir de 100.',
   'guide.professions.deedsBody':
@@ -20622,7 +20622,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'Une pièce d’apogée terminée n’a pas fini son histoire. Son propriétaire, avec 125 de compétence dans le métier qui l’a fabriquée, peut la faire monter à travers quatre rangs de Perfectionnement. Chaque tentative consomme une braise de créateur, une essence fracturée et une monture de verre prismatique, et réussit quatre fois sur cinq. Un échec coûte les matériaux et rien d’autre : la pièce n’est jamais endommagée ni rétrogradée. La première tentative lie la pièce à la personne qui la perfectionne ; une copie destinée à la vente doit donc être vendue avant le début du travail. Une pièce perfectionnée reçoit un bonus de statistiques par rapport à sa base, et le Perfectionnement est exactement ce qu’attend l’Infusion lumineuse, le seul enchantement marqué Réservé aux pièces perfectionnées sur la page Enchantement.\n\nLa progression peut commencer avec un rang déjà gagné. Un déclenchement de chef-d’œuvre sur une fabrication d’apogée ne peut pas terminer la pièce à une qualité supérieure, puisque l’apogée se trouve déjà au sommet de l’échelle. Il donne donc cette avance : la pièce quitte l’établi au premier rang de Perfectionnement, avec trois rangs à parcourir plutôt que quatre. C’est le même jet et les mêmes chances que ceux publiés dans la section Chefs-d’œuvre de chaque page de métier, dépensés pour un rang plutôt que pour une qualité.',
   'guide.professions.perfectingHeading': 'Perfectionnement et promotion orange',
   'guide.professions.promotionBody':
-    'La dernière étape est la promotion orange, but de l’acte de création. Apportez une pièce perfectionnée et un acte de création, commande d’inscription à 125, pour promouvoir la copie en légendaire sous le nom de votre choix. La promotion est déterministe, les statistiques ne changent pas et seul le nom et la couleur évoluent. L’acte est échangeable ; la limite familiale autorise au maximum une pièce forgée de maître légendaire parmi les deux portées.',
+    'La dernière étape est la promotion orange, but de l’acte de création. Apportez une pièce perfectionnée et un acte de création, commande d’inscription à 125, pour promouvoir la copie en légendaire sous le nom de votre choix. La promotion est déterministe, les statistiques ne changent pas et seul le nom et la couleur évoluent. L’acte est échangeable, si bien que le scribe et le porteur n’ont jamais besoin d’être la même personne, et les deux pièces forgées de maître d’un personnage peuvent toutes deux être des légendes nommées.',
   'guide.professions.ringBody':
     'Chaque métier de l’anneau atteint 125 : forge d’armes, armurerie, joaillerie, inscription, couture, travail du cuir, cuisine, alchimie, ingénierie et enchantement. Au plafond, le métier continue de récolter et de fabriquer et les chefs-d’œuvre restent possibles ; seul le nombre cesse de monter. Choisissez une carte pour les tableaux complets.',
   'guide.professions.ringWaveNote':
@@ -20666,7 +20666,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'Les matériaux de votre coffre-fort sont automatiquement dessinés. Apprenez plus de recettes à la gare.',
   'hudChrome.crafting.reagentOrdinaryHeld':
     '({name} détenu: {count}, mais seule la bonne note compte ici)',
-  'hudChrome.finder.lockoutWeekly': 'Lock-out hebdomadaire sur chaque patron',
+  'hudChrome.finder.lockoutWeekly': 'Verrouillage de butin hebdomadaire sur chaque boss',
   'hudChrome.finder.mech.ancestral_sap': 'Sève ancestrale (soigne ses alliés)',
   'hudChrome.finder.mech.anvils_decree':
     "Décret d'Anvil (trois coups de marteau à l'échelle du raid, guérison)",
@@ -21496,7 +21496,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     "Équipement utilisable dont les caractéristiques conviennent à la spécialisation choisie. Les récompenses générales restent visibles. Les chances d'obtention se fondent sur la table de butin complète.",
   'hudChrome.adventureGuide.raidTravel':
-    "Rassemblez votre raid, consultez les rencontres et vérifiez votre verrouillage avant d'entrer.",
+    "Rassemblez votre raid, consultez les rencontres et vérifiez votre verrouillage de butin avant d'entrer.",
   'hudChrome.adventureGuide.raids': 'Raids',
   'hudChrome.adventureGuide.reset': 'Effacer les filtres',
   'hudChrome.adventureGuide.search': 'Rechercher des aventures',
