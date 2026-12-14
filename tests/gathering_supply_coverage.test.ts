@@ -168,6 +168,7 @@ import { baseMaterialFor, MATERIAL_GRADES } from '../src/sim/professions/materia
 import { gatherToolTier } from '../src/sim/professions/tools';
 import { TIER_SKILL_STEP, tierForSkill } from '../src/sim/professions/wheel';
 import { WORLD_PVP_TROPHY_MATERIAL_ITEM_IDS } from '../src/sim/pvp/world_pvp_trophy';
+import { RIFT_GEM_DEFS } from '../src/sim/rift/riftforged_band';
 
 // THE SUPPLY DERIVATION MOVED OUT AT masterwrought Phase 11k, and the move is
 // why this file no longer carries it. The provisioning wiki page became a
@@ -566,6 +567,13 @@ describe('masterwrought R21: the world eats what the gathering families supply',
     // content for lacking a recipe. Named, and counted exactly below.
     const trophies = new Set<string>(WORLD_PVP_TROPHY_MATERIAL_ITEM_IDS);
     let trophiesExempted = 0;
+    // Rift gems are Rift Forge currency (rift/rift_vault_materials.ts): a gem
+    // is spent by setting it in a Riftforged Band's socket at the Forge, never
+    // as a recipe, enchant, quest or farming reagent, so the wide index cannot
+    // see their one consumer. Named from the live gem list, counted exactly
+    // below. Rift Essence is NOT exempt: it already has a consumer here.
+    const riftGems = new Set<string>(RIFT_GEM_DEFS.map((gem) => gem.id));
+    let riftGemsExempted = 0;
     const orphans: string[] = [];
     let exempted = 0;
     for (const id of [...MATERIAL_ITEM_IDS].sort()) {
@@ -575,6 +583,10 @@ describe('masterwrought R21: the world eats what the gathering families supply',
       }
       if (trophies.has(id)) {
         trophiesExempted++;
+        continue;
+      }
+      if (riftGems.has(id)) {
+        riftGemsExempted++;
         continue;
       }
       const consumers = consumptionIdsFor(id).reduce(
@@ -601,6 +613,7 @@ describe('masterwrought R21: the world eats what the gathering families supply',
     // Core of the Last Flame now has live raid recipes; no staged exemption remains.
     expect(exempted).toBe(0);
     expect(trophiesExempted).toBe(trophies.size);
+    expect(riftGemsExempted).toBe(riftGems.size);
     // Subject non-vacuity: the material set is the live derived one, and it
     // is not empty (tests/material_taxonomy.test.ts pins its exact members).
     expect(MATERIAL_ITEM_IDS.size).toBeGreaterThan(0);
