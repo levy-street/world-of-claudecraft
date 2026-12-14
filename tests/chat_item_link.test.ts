@@ -302,7 +302,7 @@ describe('the copy reference is a wire contract between builds', () => {
 
 describe('every player-to-player channel carries the resolved link', () => {
   function party() {
-    const sim = new Sim({ seed: 7, noPlayer: true });
+    const sim = new Sim({ seed: 7, playerClass: 'warrior', noPlayer: true });
     const aleph = sim.addPlayer('warrior', 'Aleph');
     const bet = sim.addPlayer('warrior', 'Bet');
     const a = sim.entities.get(aleph)!;
