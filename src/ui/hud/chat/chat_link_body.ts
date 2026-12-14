@@ -19,7 +19,7 @@ import { ITEMS, QUESTS } from '../../../sim/data';
 import type { ItemDef, ItemInstancePayload } from '../../../sim/types';
 import { questTitle } from '../../entity_display_core';
 import { itemDisplayName } from '../../entity_i18n';
-import { tooltipEffectiveQuality } from '../../item_instance_tooltip';
+import { instanceBaseName, tooltipEffectiveQuality } from '../../item_instance_tooltip';
 import { itemNameColor } from '../../item_name_color';
 import { knownItemDef, ownEntry } from '../../known_item';
 import { lootQualityAriaName } from '../../loot_quality_view';
@@ -45,7 +45,10 @@ export function chatItemLinkLabel(
   instance: ItemInstancePayload | undefined,
   maskChat: (text: string) => string,
 ): { text: string; color: string } {
-  const name = typeof instance?.name === 'string' ? maskChat(instance.name) : itemDisplayName(item);
+  const name =
+    typeof instance?.name === 'string'
+      ? maskChat(instance.name)
+      : instanceBaseName(item, instance, itemDisplayName(item));
   return {
     text: `[${lootQualityAriaName(name, instance)}]`,
     color: itemNameColor({ kind: item.kind, quality: tooltipEffectiveQuality(item, instance) }),
