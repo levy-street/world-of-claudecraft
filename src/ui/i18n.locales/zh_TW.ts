@@ -5750,6 +5750,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': '現在在{channel}頻道發言。輸入 /s 可切回「說」。',
   'hudChrome.chatHints.switchedSay': '現在在「說」頻道發言（僅附近玩家可見）。',
   'hudChrome.chatHints.channelsTitle': '聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。',
+  'hudChrome.chatHints.channelsRow': '{channel}：{command}',
   'hudChrome.chatHints.cannotSwitch': '你現在無法在{channel}頻道發言。',
   'hudChrome.chatHints.channelsRowJoin': '{channel}：先輸入 {join}，再用 {command}',
   'hudChrome.tutorial.nextTipChat':
@@ -15131,6 +15132,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.socketMain': '主插槽',
   'hudChrome.riftForge.band.socketSecondary': '副插槽',
   'hudChrome.riftForge.band.socketEmpty': '空',
+  'hudChrome.riftForge.band.gemLine': '{name}（{bonus}）',
   'hudChrome.riftForge.band.insertOption': '{name} ({bonus})，{fee} 精華',
   'hudChrome.riftForge.band.insertPickAria': '要鑲嵌的寶石',
   'hudChrome.riftForge.band.insertBtn': '鑲嵌',
@@ -15139,6 +15141,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.rankUpBtn': '升級',
   'hudChrome.riftForge.band.rankMax': '已達最高等級',
   'hudChrome.riftForge.band.transmuteHeading': '轉化寶石',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name}（{count}）',
   'hudChrome.riftForge.band.transmuteGemAria': '要轉化的寶石',
   'hudChrome.riftForge.band.transmuteColourAria': '要轉化成的顏色',
   'hudChrome.riftForge.band.transmuteColourUnknown': '{colour}（尚未學會設計圖）',

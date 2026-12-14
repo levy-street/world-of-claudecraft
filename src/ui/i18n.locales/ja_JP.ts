@@ -4289,6 +4289,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay': '発言で会話中です（近くのプレイヤーのみ）。',
   'hudChrome.chatHints.channelsTitle':
     'チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。',
+  'hudChrome.chatHints.channelsRow': '{channel}：{command}',
   'hudChrome.chatHints.cannotSwitch': '現在、{channel}チャンネルでは発言できません。',
   'hudChrome.chatHints.channelsRowJoin': '{channel}：{join} の後に {command}',
   'hudChrome.tutorial.nextTipChat':
@@ -14197,6 +14198,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.socketMain': 'メインソケット',
   'hudChrome.riftForge.band.socketSecondary': 'サブソケット',
   'hudChrome.riftForge.band.socketEmpty': '空き',
+  'hudChrome.riftForge.band.gemLine': '{name}（{bonus}）',
   'hudChrome.riftForge.band.insertOption': '{name} ({bonus})、エッセンス {fee}',
   'hudChrome.riftForge.band.insertPickAria': 'はめ込む宝石',
   'hudChrome.riftForge.band.insertBtn': 'はめ込む',
@@ -14207,6 +14209,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.rankUpBtn': 'ランクアップ',
   'hudChrome.riftForge.band.rankMax': '最高ランクに到達',
   'hudChrome.riftForge.band.transmuteHeading': '宝石を変成',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name}（{count}）',
   'hudChrome.riftForge.band.transmuteGemAria': '変成する宝石',
   'hudChrome.riftForge.band.transmuteColourAria': '変成後の色',
   'hudChrome.riftForge.band.transmuteColourUnknown': '{colour}（意匠図は未習得）',

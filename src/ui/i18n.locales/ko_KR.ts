@@ -4265,6 +4265,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay': '이제 일반 대화로 말합니다(근처 플레이어만).',
   'hudChrome.chatHints.channelsTitle':
     '채팅 채널: 메시지 앞에 명령어를 붙이거나 채팅 탭을 선택하세요.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
   'hudChrome.chatHints.cannotSwitch': '지금은 {channel} 채널에서 대화할 수 없습니다.',
   'hudChrome.chatHints.channelsRowJoin': '{channel}: {join} 입력 후 {command}',
   'hudChrome.tutorial.nextTipChat':
@@ -14148,6 +14149,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.socketMain': '주 소켓',
   'hudChrome.riftForge.band.socketSecondary': '보조 소켓',
   'hudChrome.riftForge.band.socketEmpty': '비어 있음',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
   'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), 정수 {fee}',
   'hudChrome.riftForge.band.insertPickAria': '박을 보석',
   'hudChrome.riftForge.band.insertBtn': '박기',
@@ -14158,6 +14160,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.rankUpBtn': '승급',
   'hudChrome.riftForge.band.rankMax': '최고 등급 도달',
   'hudChrome.riftForge.band.transmuteHeading': '보석 변환',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
   'hudChrome.riftForge.band.transmuteGemAria': '변환할 보석',
   'hudChrome.riftForge.band.transmuteColourAria': '변환할 색',
   'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (도안 미습득)',
