@@ -20438,6 +20438,7 @@ export type TranslationKeyFlat =
   | 'sim.rift.raceLostBanner'
   | 'sim.rift.raceWinBanner'
   | 'sim.rift.raceWorldWin'
+  | 'sim.rift.riftOccupancyFull'
   | 'sim.rift.seqProgress'
   | 'sim.rift.seqReset'
   | 'sim.rift.socketsShut'

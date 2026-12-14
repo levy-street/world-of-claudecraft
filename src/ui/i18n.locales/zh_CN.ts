@@ -2479,6 +2479,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'clues.hunt_evergarden_beacon_road.reply.2':
     '原来是磨坊把你一路送到了海岸路上。灯塔还藏着最后一个秘密：在它西北方，就在小路旁，草皮被切开又铺了回去。就在那里挖。',
   'sim.rift.hoardEntrantsFull': '这处宝藏已经接纳了五名冒险者。',
+  'sim.rift.riftOccupancyFull': '这道裂隙一次最多只能容纳五名冒险者。',
   'entities.letters.hoard_vault_reward.sender': '渡鸦邮局',
   'entities.letters.hoard_vault_reward.subject': '你的宝藏奖励',
   'entities.letters.hoard_vault_reward.body':

@@ -888,6 +888,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'clues.hunt_evergarden_beacon_road.reply.2':
     '風車があなたを海沿いの道へ送ったか。灯台には最後の秘密がひとつある。北西、小道のすぐ脇で、芝が切られて元に戻されている。そこを掘れ。',
   'sim.rift.hoardEntrantsFull': 'この秘宝の間には、すでに5人の冒険者が入っています。',
+  'sim.rift.riftOccupancyFull': 'この裂け目に一度に入れる冒険者は5人までだ。',
   'entities.letters.hoard_vault_reward.sender': 'カラス便',
   'entities.letters.hoard_vault_reward.subject': '宝物庫の報酬',
   'entities.letters.hoard_vault_reward.body':
