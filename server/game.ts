@@ -9286,7 +9286,6 @@ export class GameServer {
     return sent;
   }
 
-  /** Every sticky-channel write advances the fence the async General path checks. */
   /** One route for /g, /o and a line sticky to either: resolve the sender's item
    *  links (exact copies from their own bags) and log what the guild saw. */
   private sendGuildChat(
@@ -9316,6 +9315,7 @@ export class GameServer {
       .catch((err) => console.error(`${channel} chat failed:`, err));
   }
 
+  /** Every sticky-channel write advances the fence the async General path checks. */
   private rememberChatChannel(session: ClientSession, value: RememberedChat): void {
     session.chatChannelSequence++;
     session.rememberedChat = value;
