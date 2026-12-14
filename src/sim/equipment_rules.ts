@@ -1,4 +1,5 @@
 import { membershipWeaponShape } from './membership_weapon';
+import { isBandOfTranscendence } from './rift/riftforged_band';
 import {
   ALL_CLASSES,
   ALL_EQUIP_SLOTS,
@@ -105,7 +106,7 @@ export function slotAcceptsItem(item: ItemDef, slot: EquipSlot): boolean {
 // disagreeing about a legacy copy is a decision, not drift; do not "fix"
 // either side to match the other.
 export function isUniqueEquipped(item: ItemDef, instance?: ItemInstancePayload): boolean {
-  if (item.quality === 'legendary') return true;
+  if (item.quality === 'legendary' || isBandOfTranscendence(item.id, instance)) return true;
   // Crafted set membership first shipped with Crucible collections, after
   // legacy quality rolls retired. Their only legendary writer is promotion,
   // so a public copy does not need private binding proof to show uniqueness.

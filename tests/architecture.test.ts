@@ -766,6 +766,8 @@ const UI_PURE_CORES = [
   'src/ui/hud/guild_board/guild_roster_view.ts',
   // The Rift Forge window's row/affordance core (the Riftwright's service).
   'src/ui/hud/rift_forge/rift_forge_view.ts',
+  // Its Riftforged Band section core (band card, sockets, forge, transmute, shop).
+  'src/ui/hud/rift_forge/riftforged_forge_view.ts',
   'src/ui/dev_leaderboard_view.ts',
   'src/ui/dev_command_view.ts',
   'src/ui/dev_item_picker_view.ts',
@@ -1265,6 +1267,7 @@ const RENDER_PURE_CORES = [
   // stain lies and when it is laid, the smoke pool and its eviction).
   'src/render/characters/gloam_climb_core.ts',
   'src/render/gloam_field_core.ts',
+  'src/render/riftwalk_core.ts',
   'src/render/gloam_pool_core.ts',
   'src/render/gloam_smoke_core.ts',
   'src/render/entry_detail_horizon_core.ts',

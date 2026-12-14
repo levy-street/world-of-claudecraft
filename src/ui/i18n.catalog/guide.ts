@@ -2109,10 +2109,9 @@ export const guideStrings = {
     // Rifts: the procedural instanced descents that open on their own out in the zones.
     // Spoiler-safe: the rank letters, the level gate, the shape of a run, and the race
     // rule are all broadcast to the whole realm in chat, so they are public. NO rank
-    // multipliers, mob levels, drop rates, coin amounts, or boss scripts. The "Rift
-    // Forge" is deliberately unnamed: the upgrade/socket seam has no client
-    // caller and the server refuses its wire commands until the feature ships
-    // (server/rift_forge_gate.ts).
+    // multipliers, mob levels, drop rates, coin amounts, or boss scripts. The Rift
+    // Forge section names the service, its NPC and the Riftforged Band's building
+    // blocks (docs/design/riftforged-band.md), never its fees, gem values or caps.
     heading: 'Rifts',
     intro:
       'A rift is a tear in the world itself, not a door you walk to. Step through one and you get a descent nobody has run before: the floors, the monsters, and the thing waiting at the bottom are all built fresh for that rift alone, so the same rank never plays out the same way twice.',
@@ -2145,14 +2144,14 @@ export const guideStrings = {
       'Every group in the realm can attack the same rift at once, each in its own copy, and only the first to bring down the thing at the bottom seals it. When a group wins, the realm hears their names and their time, and the way in closes behind them. Losing the race does not end your run: your copy stays open, the thing at the bottom still falls to you, and you still walk out under your own power. What it costs you is everything that clearing it would have paid. The boss leaves nothing behind for the group that came second, so what you carry home is what dropped off the mobs on the way down, and nothing more. The Book of Deeds still counts the clear, because you did put the thing down. It is the only race in the game you can lose without ever laying eyes on the people who beat you.',
     rewardsHeading: 'What you carry out',
     rewardsBody:
-      "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Sealing also puts a Riftbound band in the hands of everyone who was there, cut to your class's role and personal to you, and leaves Rift Essence in your bags besides, with rift gems on top of it at the harder ranks. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
-    // The Rift Forge (src/ui/hud/rift_forge/, the Riftwright in Gullhaven):
-    // spoiler-safe by the same rule as the rest of this page: the service, the
-    // currency it takes, and where to find it, never the cost ladder or the
-    // stat numbers a forge step adds.
+      "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Each winner earns Rift Essence and a chance at rift gems. The boss sometimes leaves a transmute pattern or a piece of the boss's hoard on the corpse. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
+    // The Rift Forge (src/ui/hud/rift_forge/, the Riftwright in the Watch Meadow):
+    // spoiler-safe by the same rule as the rest of this page: how a Riftforged Band
+    // is built and grown, what it is made from, and where to find the forge, never
+    // the essence fees, the gem values or the rank caps.
     forgeHeading: 'The Rift Forge',
     forgeBody:
-      'The band a ranked first clear mints is not finished when you receive it. Riftwright Maelis, who keeps a forge in the Watch Meadow on the Farshore, up the shore from Gullhaven beside the Breach Scholar, will raise its item level one step at a time and set the coloured gems the rifts drop into its sockets, each colour one combat rating. A full band takes a new gem in place of its oldest, so you can retune it later. All of that is paid in Rift Essence and Rift gems, the forge currency that falls from rift bosses and trades freely, so a friend can hand you the essence you are short. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.',
+      "At level 20, speak to Riftwright Maelis in the Watch Meadow on the Farshore, up the shore from Gullhaven. Take her quest, win a C-rank rift race and return for a Rift Core. Bring a Band Frame from a jewelcrafter to forge your Riftforged Band. Each upgrade needs a Core from the next race quest and a matching Rift Setting from a scribe. The Legendary Band of Transcendence grants Riftwalk, which brings you back to the Forge. Maelis can replace your Frame or help you recover a lost band at its former rank. Every band has four sockets, two for gems of the main attributes and two for gems of the combat ratings. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, with a Rift Essence fee that depends on gem rank. Once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
     trackerHeading: 'The tracker on your screen',
     trackerBody:
       'While you are inside, a small strip on your screen keeps you oriented: which floor you are on out of how many, and a live countdown. Read that countdown carefully, because it is not your run running out. It is the entrance back in the world closing. Once you are through, your group plays the rift out at its own pace, however long that takes, but when that clock reaches zero the way in is gone for everybody, so think twice about stepping outside near the end of it.',
@@ -2827,7 +2826,7 @@ export const guideStrings = {
     sourcesHonor:
       'Honor is what fighting other players pays, and the honor quartermasters, FURY in Eastbrook and Warmarshal Draven Kole in Highwatch, keep the Warfare stores: the newest season of armor and weapons, sold for Honor alone, beside the armor families, jewelry, and weapons of the last season, now sold for gold. The arena page covers how the Honor itself is earned.',
     sourcesRifts:
-      'Rifts add one more source once you are at the level cap, and a rift is a race: the group that clears one first wins its rewards. That first clear pays gear on top of everything else the run leaves behind, including a Riftbound band cut to your class role, a ring you will not find anywhere else in the world. A group that finishes second still finishes its own run and keeps the credit for the clear; what it forfeits are the first-clear rewards. The rifts page covers the race itself.',
+      'Rifts add one more source once you are at the level cap, and a rift is a race: the group that clears one first wins its rewards. Accept a trial from Riftwright Maelis before the race. Win at the required rank and return to her for a Core to forge or upgrade your Riftforged Band. A group that finishes second still finishes its own run and keeps the credit for the clear; what it forfeits are the first-clear rewards. The rifts page covers the race itself.',
     // Bind on trade: the per-copy lock in src/sim/item_instance_transfer.ts. An
     // armed copy may still pass face to face (trade.ts isTradeLocked is boundTo
     // only), which is exactly what stamps it; the anonymous pipes refuse both.

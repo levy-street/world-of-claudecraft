@@ -858,6 +858,14 @@ const QUEST_IDS = [
   'q_fs_bram_come_home',
   'q_fs_stalkers_off_the_light',
   'q_fs_the_great_break',
+  'q_band_fracture',
+  'q_band_tempered',
+  'q_band_beyond',
+  'q_band_heart',
+  'q_band_recover_c',
+  'q_band_recover_b',
+  'q_band_recover_a',
+  'q_band_recover_s',
   // the Proving Shore (tutorial island)
   'q_ps_the_gauntlet',
   'q_ps_strike_true',
@@ -987,6 +995,12 @@ const LETTER_IDS = [
   // The full-bags world quest reward delivery (WORLD_QUEST_REWARD_LETTER in
   // src/sim/content/letters.ts).
   'world_quest_reward',
+  // The full-bags Rift first-clear spoils delivery (RIFT_SPOILS_LETTER in
+  // src/sim/content/letters.ts).
+  'rift_spoils',
+  // The full-bags Riftforged Band gem return (RIFT_GEMS_RETURNED_LETTER in
+  // src/sim/content/letters.ts).
+  'rift_gems_returned',
 ] as const;
 
 type MobId = (typeof MOB_IDS)[number];

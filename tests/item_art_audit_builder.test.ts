@@ -903,29 +903,32 @@ describe('item-art audit builder', () => {
       // + the sprite buddy's whistle render: 2186 / 2215, re-measured with --verify-only.
       // Release adds five painted owners; measured with --verify-only on the combined tree.
       // Restored feral staff and eight jewelry paintings; measured with --verify-only.
-      catalogSha256: '5ef9cee82541194673dc4768027c5f0b6f0667b11c63f251501db76473f75b58',
-      catalogBytes: 1196985,
+      // RE-MEASURED for the Riftforged Band rows: its 66 derived paintings
+      // (riftforged-band-derived-icons-2026-12-11) make 2257 / 2286 on 46 sheet
+      // pages, sha and bytes straight from `--verify-only` on this tree.
+      catalogSha256: '1fef19552339d959c998326bf01a06d346840235191a4820a8754f12cbe80b16',
+      catalogBytes: 1232109,
       rendererFingerprint: '41f5404c4d6d9643c8f03b9d88a8546e44564cc03a1baabdd4a72cb9258a2da7',
-      catalogCount: 2191,
-      liveItemCount: 2220,
+      catalogCount: 2257,
+      liveItemCount: 2286,
       generatedHeroicDefinitions: 116,
       heroicDefinitionsWithOwnWebp: 86,
       heroicWeaponArtAliases: 30,
       groupCount: 26,
-      sheetPageCount: 45,
-      sheetCount: 360,
+      sheetPageCount: 46,
+      sheetCount: 368,
       sheetModeCounts: {
-        '128-color': 45,
-        '40-color': 45,
-        '28-color': 45,
-        '22-color': 45,
-        '28-grayscale': 45,
-        '64-circle': 45,
-        'small-multiview': 45,
-        identity: 45,
+        '128-color': 46,
+        '40-color': 46,
+        '28-color': 46,
+        '22-color': 46,
+        '28-grayscale': 46,
+        '64-circle': 46,
+        'small-multiview': 46,
+        identity: 46,
       },
       sheetSetSha256: null,
-      shippingCatalogSha256: '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b',
+      shippingCatalogSha256: '102f1c224024f41a63aff35a7b59b3ca1e9894cf7b2537c2a45ecac0825ddba8',
       machineChecksPassed: true,
       verdict: null,
     });

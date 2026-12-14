@@ -3,6 +3,7 @@ import type { NamedSlotTarget } from '../sim/item_copy_ref';
 import type { MaterialComposition } from '../sim/material_sources';
 import type { MaterialStackSelection } from '../sim/material_stack_selection';
 import type { RiftForgeResult } from '../sim/rift/progression';
+import type { RiftBandForgeRequest, RiftBandForgeResult } from '../sim/rift/riftforged_forge_types';
 import type { EquipSlot, InvSlot, ItemInstancePayload, ItemUseTarget } from '../sim/types';
 import type { VendorBuyOptions } from '../sim/vendor_buy_stack';
 
@@ -111,6 +112,11 @@ export interface IWorldInventory {
    *  as a dispatch-only tombstone because the vocabulary is append-only. */
   upgradeRiftItem(itemId: string, target?: { slotIndex: number }): RiftForgeOutcome;
   socketRiftGem(itemId: string, gemId: string, target?: { slotIndex: number }): RiftForgeOutcome;
+  /** The Riftforged Band Forge (src/sim/rift/riftforged_forge.ts): forge,
+   *  gem insert / remove, rank-up, transmute and pattern purchase. The offline
+   *  Sim answers synchronously; ClientWorld answers the commandOutcome ack.
+   *  The riftBandForgeResult event carries the reason either way. */
+  riftBandForge(req: RiftBandForgeRequest): RiftBandForgeResult | Promise<boolean>;
   /** Milliseconds left before the bind-on-pickup party trade deadline
    *  `untilMs` (an ItemInstancePayload.partyTrade.untilMs value), clamped to
    *  zero. Host-aware on purpose: `untilMs` is stamped from the sim's

@@ -50,6 +50,7 @@
 import type { ProfessionRecipeRecord } from '../professions/types';
 import { CRUCIBLE_COLLECTION_RECIPES } from './crucible_collections';
 import { FORGEBREAKER_RECIPES } from './forgebreaker_recipe';
+import { RIFTFORGED_BAND_RECIPES } from './rift/band_recipes';
 
 // Economy invariant: the reagent lists of the former
 // LEGACY_GOLD_POSITIVE_RECIPE_IDS members below were reworked so
@@ -4766,6 +4767,8 @@ export const ALL_RECIPES: ProfessionRecipeRecord[] = [
   ...CRUCIBLE_COLLECTION_RECIPES,
   ...FORGEBREAKER_RECIPES,
   ...FACTION_REWARD_RECIPES,
+  // Riftforged Band (docs/design/riftforged-band.md), appended last.
+  ...RIFTFORGED_BAND_RECIPES,
 ];
 
 // O(1) indexes for the two per-lookup resolvers below (the recipe table grows

@@ -10,12 +10,13 @@ import { PRIMARY_STATS } from '../sim/item_budget';
 import { activeItemInstanceStats } from '../sim/item_instance_stats';
 import { itemInstanceLevel, itemScore } from '../sim/item_level';
 import { lootQualityBonuses, lootQualityWeapon } from '../sim/loot_quality';
-import { RIFT_GEM_RATING, RIFT_GEM_RATING_STAT, riftBandItemLevel } from '../sim/rift/band_ladder';
+import { RIFT_GEM_RATING_STAT, riftBandItemLevel } from '../sim/rift/band_ladder';
+import { riftforgedBandItemLevel } from '../sim/rift/riftforged_band';
 import type { ItemDef, ItemInstancePayload } from '../sim/types';
 import { esc } from './esc';
-import { type TranslationKey, t } from './i18n';
+import { t } from './i18n';
 import { itemNumber } from './item_instance_tooltip';
-import { statNameKey } from './stat_tooltip_view';
+import { riftforgedGemTooltipLines } from './riftforged_band_tooltip';
 
 export interface ItemLevelReadout {
   level: number;
@@ -25,21 +26,23 @@ export interface ItemLevelReadout {
 /** The "Item Level N" / "Score S" pair for a tooltip: per definition for an
  *  authored piece (item_level.ts), per copy for a Riftbound band, whose level
  *  is its rank base plus essence upgrades and whose score is the rolled
- *  primary line the ladder priced onto it. Undefined when the piece has no
+ *  primary line the ladder priced onto it, and per copy for a Riftforged Band
+ *  (rank base plus each socketed gem's step, rolled primary line scored). Undefined when the piece has no
  *  derivable level (the caller omits the lines). */
 export function itemLevelReadout(
   item: ItemDef,
   instance?: ItemInstancePayload,
 ): ItemLevelReadout | undefined {
   const rift = instance?.rift;
-  if (rift) {
+  const riftBand = instance?.riftBand;
+  if (rift || riftBand) {
     const rolled = activeItemInstanceStats(instance, item) ?? {};
     let score = itemScore(item);
     for (const stat of PRIMARY_STATS) score += rolled[stat] ?? 0;
-    return {
-      level: itemInstanceLevel(item, instance) ?? riftBandItemLevel(rift.tier, rift.upgradeLevel),
-      score,
-    };
+    const fallback = riftBand
+      ? riftforgedBandItemLevel(riftBand)
+      : riftBandItemLevel(rift!.tier, rift!.upgradeLevel);
+    return { level: itemInstanceLevel(item, instance) ?? fallback, score };
   }
   const level = itemInstanceLevel(item, instance);
   if (level === undefined) return undefined;
@@ -82,18 +85,12 @@ export function riftBandTooltipLines(instance?: ItemInstancePayload): string {
   );
 }
 
-/** What a Rift gem grants once socketed: the colour's rating line, stated on
- *  the gem itself so the choice is legible in the bag ('' for a non-gem). */
+/** What a Rift gem grants once socketed, stated on the gem itself so the
+ *  choice is legible in the bag ('' for a non-gem). Every rift gem reads the
+ *  Riftforged Band lines (riftforged_band_tooltip.ts); the three legacy gems
+ *  are its A-rank secondary gems, whose rating equals the legacy band's
+ *  RIFT_GEM_RATING, so one stat line is true for both bands. */
 export function riftGemTooltipLines(item: ItemDef): string {
-  const stat = RIFT_GEM_RATING_STAT[item.id as RiftGemId];
-  if (!stat) return '';
-  return (
-    subLine(t('hudChrome.itemTooltip.riftGemSocket')) +
-    `<div class="tt-green">${esc(
-      t('itemUi.tooltip.stat', {
-        value: itemNumber(RIFT_GEM_RATING),
-        stat: t(statNameKey(stat) as TranslationKey),
-      }),
-    )}</div>`
-  );
+  const legacy = RIFT_GEM_RATING_STAT[item.id as RiftGemId] !== undefined;
+  return riftforgedGemTooltipLines(item, legacy);
 }

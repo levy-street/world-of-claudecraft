@@ -1322,7 +1322,10 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // LOWERED to 11403 by the Riftforged Band rework: the rift copy load
+    // dispatch moved to rift/rift_copy_load.ts. wc -l.
+    // Quest progression serialization moved to quests/quest_progress_save.ts.
+    ceiling: 11361,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

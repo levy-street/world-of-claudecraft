@@ -90,6 +90,11 @@ export type Leaves<T, D extends number = 5> = [D] extends [never]
     : '';
 
 export const en = {
+  riftwalk: {
+    name: 'Riftwalk',
+    description:
+      'Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown.',
+  },
   referralCards: referralCardStrings,
   meta: { builtOn: 'Built {date}' },
   realmTypes: { normal: 'Normal', pvp: 'PvP', rp: 'RP', rpPvp: 'RP-PvP' },
@@ -1150,6 +1155,17 @@ export const en = {
       forgeEnchanted: 'Rift enchant completed for {name}.',
       forgeSocketed: 'Rift gem socketed for {name}.',
       forgeGemReplaced: 'Rift gem replaced for {name}: {gem} destroyed.',
+      // Riftforged Band Forge success lines (src/sim/rift/riftforged_forge.ts),
+      // re-localized via the sim.rift.band* rules in sim_i18n.ts.
+      bandForged: 'Rift band forged: {name}.',
+      bandGemInserted: 'Rift gem inserted into {name}: {gem}.',
+      bandGemRemoved: 'Rift gem removed from {name}: {gem}.',
+      bandRankUp: 'Rift band ranked up: {name} is now rank {rank}.',
+      bandGemTransmuted: 'Rift gem transmuted: {gem} into {result}.',
+      bandPatternBought: 'Rift pattern purchased: {name}.',
+      bandPatternLearned: 'Rift transmute pattern learned: {name}.',
+      // The full-bags first-clear spoils delivery (src/sim/rift/rift_reward_delivery.ts).
+      spoilsMailed: 'Your bags were full, so the ravens carried your rift spoils to your mailbox.',
       // Boss lethal death-zone detonation log lines (src/sim/mob/locomotion.ts).
       // Each fires at the moment a telegraphed zone expires. Emitted in English
       // by the sim; re-localized via the sim.rift.detonate* rules in sim_i18n.ts.

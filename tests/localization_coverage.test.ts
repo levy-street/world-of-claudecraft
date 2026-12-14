@@ -1169,11 +1169,13 @@ describe('i18n Localization Key Coverage', () => {
       // three $WOC Exchange custody letters (the release side, joined at the
       // Phase 11k QA sync: 4 + 3 = 7) + the Buried Hoards vault reward letter
       // (hoard_vault_reward: 8) + membership token delivery (9) + annual mount reward (10) + world quest reward (11)
+      // + the full-bags Rift spoils letter (rift_spoils: 12) + the Riftforged
+      // Band gem return letter (rift_gems_returned: 13)
       // + quest letters + Guild trend letters +
       // master tier letters (keyed pair -> tier), 3 fields each. Counted by
       // hand on purpose: deriving it from authoredLettersById would compare the
       // manifest with itself.
-      (11 +
+      (13 +
         Object.keys(QUEST_LETTERS).length +
         Object.keys(GUILD_TREND_LETTERS).length +
         Object.values(MASTER_TIER_LETTERS).reduce(

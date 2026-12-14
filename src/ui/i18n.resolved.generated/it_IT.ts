@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const it_IT: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftwalk",
+    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+  },
   "referralCards": {
     "title": "Invita un amico",
     "subtitle": "Avventuratevi insieme. Guadagnate i vostri timbri.",
@@ -5405,6 +5409,92 @@ export const it_IT: EnTranslations = {
         "upgrade": "{name} aggiornato.",
         "socket": "Inserita una gemma in {name}.",
         "socketReplaced": "Incastonata una gemma in {name}; {gem} è stato distrutto."
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
+        "reframeHeading": "Replace Frame",
+        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
+        "plainFrame": "{quality} (+{amount} Stamina)",
+        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
+        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
+        "loseMark": "You will lose the masterwork bonus.",
+        "loseQuality": "The replacement has lower quality.",
+        "replace": "Replace Frame ({fee} essence)",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "reframe": "Replaced your Band Frame.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5422,6 +5512,36 @@ export const it_IT: EnTranslations = {
       "riftUpgrade": "Potenziamento dello squarcio {level}/{max}",
       "riftSockets": "Gemme dello squarcio {used}/{total}",
       "riftGemSocket": "Bonus presa per una banda Riftbound",
+      "bandOfTranscendence": "Band of Transcendence",
+      "riftforgedRank": "{rank}-rank Riftforged Band",
+      "riftforgedGemCap": "Holds gems up to {rank} rank",
+      "riftforgedSocketEmptyMain": "Empty main socket",
+      "riftforgedSocketEmptySecondary": "Empty secondary socket",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank}-rank Rift gem",
+      "riftforgedGemMainSocket": "Fits a main socket",
+      "riftforgedGemSecondarySocket": "Fits a secondary socket",
+      "riftforgedGemBandMin": "Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge",
+      "riftforgedGemBandOnlyS": "Socket in an S-rank Riftforged Band at the Rift Forge",
+      "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
+      "riftforgedOnePerCharacter": "One per character",
+      "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
+      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
+      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
+      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
+      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
+      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
+      "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
+      "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
+      "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
+      "riftforgedSettingResult": "The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems",
+      "riftforgedClaspUse": "Spent to insert a gem into your Riftforged Band at the Rift Forge",
+      "riftforgedSigilUse": "Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.",
+      "riftforgedEssenceFee": "Each use also costs {min} to {max} Rift Essence, by the rank of the gem",
+      "riftforgedPatternUse": "Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge",
+      "riftforgedPatternRequires": "Requires Jewelcrafting to learn. Once learned, it works forever.",
+      "riftforgedPatternNoLowRank": "D-rank and C-rank gems cannot become {colour}",
+      "riftforgedTransmuteFee": "Each transmute costs {min} to {max} Rift Essence, by the rank of the gem",
       "statEnchanted": "+{value} {stat} (Incantato)",
       "enchantedFallback": "Incantato",
       "partyTradeWindow": "Puoi scambiare questo oggetto con i giocatori che hanno condiviso il suo bottino per i prossimi {time}. Indossarlo pone fine alla finestra di scambio.",
@@ -14552,6 +14672,14 @@ export const it_IT: EnTranslations = {
       "forgeEnchanted": "Incantesimo dello squarcio completato per {name}.",
       "forgeSocketed": "Gemma dello squarcio incastonata per {name}.",
       "forgeGemReplaced": "Gemma del Rift sostituita per {name}: {gem} distrutto.",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "Tomba Glaciale detona!",
       "detonateAbsoluteZero": "Zero Assoluto erompe!",
       "detonateMagmaWell": "Il Pozzo di Magma erompe!",
@@ -24693,6 +24821,204 @@ export const it_IT: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Piuma di corvo della Notte delle zucche"
       },
+      "riftforged_band": {
+        "name": "Riftforged Band"
+      },
+      "rift_core": {
+        "name": "Rift Core"
+      },
+      "condensed_rift_core": {
+        "name": "Condensed Rift Core"
+      },
+      "resonating_rift_core": {
+        "name": "Resonating Rift Core"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatic Rift Core"
+      },
+      "riftforged_band_frame": {
+        "name": "Band Frame"
+      },
+      "rift_setting_b": {
+        "name": "Rift Setting: Rank B"
+      },
+      "rift_setting_a": {
+        "name": "Rift Setting: Rank A"
+      },
+      "rift_setting_s": {
+        "name": "Rift Setting: Rank S"
+      },
+      "bezel_clasp": {
+        "name": "Bezel Clasp"
+      },
+      "releasing_sigil": {
+        "name": "Releasing Sigil"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Pattern: Transmute to Amber"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Pattern: Transmute to Ivory"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Pattern: Transmute to Violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Pattern: Transmute to Golden"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Pattern: Transmute to Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Pattern: Transmute to Crimson"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Pattern: Transmute to Azure"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Pattern: Transmute to Verdant"
+      },
+      "rift_gem_amber_d": {
+        "name": "Cracked Amber Rift Gem"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Cracked Ivory Rift Gem"
+      },
+      "rift_gem_violet_d": {
+        "name": "Cracked Violet Rift Gem"
+      },
+      "rift_gem_golden_d": {
+        "name": "Cracked Golden Rift Gem"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Cracked Onyx Rift Gem"
+      },
+      "rift_gem_amber_c": {
+        "name": "Clouded Amber Rift Gem"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Clouded Ivory Rift Gem"
+      },
+      "rift_gem_violet_c": {
+        "name": "Clouded Violet Rift Gem"
+      },
+      "rift_gem_golden_c": {
+        "name": "Clouded Golden Rift Gem"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Clouded Onyx Rift Gem"
+      },
+      "rift_gem_amber_b": {
+        "name": "Uncut Amber Rift Gem"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Uncut Ivory Rift Gem"
+      },
+      "rift_gem_violet_b": {
+        "name": "Uncut Violet Rift Gem"
+      },
+      "rift_gem_golden_b": {
+        "name": "Uncut Golden Rift Gem"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Uncut Onyx Rift Gem"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Uncut Crimson Rift Gem"
+      },
+      "rift_gem_azure_b": {
+        "name": "Uncut Azure Rift Gem"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Uncut Verdant Rift Gem"
+      },
+      "rift_gem_amber": {
+        "name": "Amber Rift Gem"
+      },
+      "rift_gem_ivory": {
+        "name": "Ivory Rift Gem"
+      },
+      "rift_gem_violet": {
+        "name": "Violet Rift Gem"
+      },
+      "rift_gem_golden": {
+        "name": "Golden Rift Gem"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyx Rift Gem"
+      },
+      "rift_gem_amber_s": {
+        "name": "Exceptional Amber Rift Gem"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Exceptional Ivory Rift Gem"
+      },
+      "rift_gem_violet_s": {
+        "name": "Exceptional Violet Rift Gem"
+      },
+      "rift_gem_golden_s": {
+        "name": "Exceptional Golden Rift Gem"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Exceptional Onyx Rift Gem"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Exceptional Crimson Rift Gem"
+      },
+      "rift_gem_azure_s": {
+        "name": "Exceptional Azure Rift Gem"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Exceptional Verdant Rift Gem"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Magnificent Amber Rift Gem"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Magnificent Ivory Rift Gem"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Magnificent Violet Rift Gem"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Magnificent Golden Rift Gem"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Magnificent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Magnificent Crimson Rift Gem"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Magnificent Azure Rift Gem"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Magnificent Verdant Rift Gem"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendent Amber Rift Gem"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendent Ivory Rift Gem"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendent Violet Rift Gem"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendent Golden Rift Gem"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendent Crimson Rift Gem"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendent Azure Rift Gem"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendent Verdant Rift Gem"
+      },
       "membership_staff": {
         "name": "Bastone del mutamento"
       },
@@ -29818,6 +30144,86 @@ export const it_IT: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "A Fracture in Reality",
+        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
+        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Tempered by the Rift",
+        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
+        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Beyond the Veil",
+        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
+        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "The Heart of the Rift",
+        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
+        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Affronta la Corsa a Ostacoli",
         "text": "Ogni paio di gambe che la valle rispetta ha percorso per prima queste corsie, {playerName}. Percorri la prima corsia a ovest fino alla sua bandiera, giratti, percorri la corsia a sud fino alla seconda, poi spostati di lato lungo l'ultima corsia fino alla bandiera rossa. Supera le bandiere in ordine, e la scheda in cima al tuo schermo ti mostrerà ogni pulsante man mano che procedi. Il Sorvegliante Pell cronometra ogni corsa dall'estremità opposta: quando la bandiera rossa sarà alle tue spalle, lui sarà proprio lì ad accoglierti.",
@@ -30957,6 +31363,16 @@ export const it_IT: EnTranslations = {
         "sender": "La Posta dei Corvi",
         "subject": "La tua ricompensa di missione mondiale",
         "body": "Le tue borse erano piene quando hai ottenuto questa ricompensa di missione mondiale, perciò i corvi l'hanno portata qui. Fai spazio e ritirala da qualsiasi pilastro dei corvi.\n\n- La Posta dei Corvi"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {

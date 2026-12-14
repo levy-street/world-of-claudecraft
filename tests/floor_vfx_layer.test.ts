@@ -106,6 +106,7 @@ const FLOOR_VFX_LAYERED_MODULES: readonly FloorVfxModule[] = [
   // ground band, alone (pinned below), over the world's marks and under every
   // player and encounter piece.
   { file: 'src/render/gloam_pool.ts', layer: 'ground', strict: true },
+  { file: 'src/render/riftwalk_vfx.ts', layer: 'player', strict: true },
   // Balgath's circle telegraphs (the Barrow Smash's safe gap, his solid stomp, hammer and
   // Barrowfall): mechanics a raid must read, on the encounter band.
   { file: 'src/render/balgath_ring_fx.ts', layer: 'encounter', strict: true },

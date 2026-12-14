@@ -20,6 +20,7 @@ export function equippedInstanceWire(e: Pick<Entity, 'equippedInstances'>) {
     if (inst.name !== undefined) pub.name = inst.name;
     if (inst.perfected === true) pub.perfected = inst.perfected;
     if (inst.rift !== undefined) pub.rift = inst.rift;
+    if (inst.riftBand !== undefined) pub.riftBand = inst.riftBand;
     // Validated like publicInstanceView, so a malformed descriptor never rides
     // the wire; copied by reference (not cloned) because the projection is
     // serialized immediately and the pins above want the dotted own-field copy.

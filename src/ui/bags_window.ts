@@ -127,6 +127,7 @@ import {
   installPromptDialog as installModalPromptDialog,
   type PromptDialogHandle,
 } from './prompt_dialog';
+import { itemWithBandIcon } from './rift_band_art';
 import { tSim } from './sim_i18n';
 import { bindTouchItemDrag } from './touch_item_drag';
 import { resolveTradeOfferSubmit } from './trade_view';
@@ -1073,9 +1074,10 @@ export class BagsWindow {
   // null in a derived list view where a square names no position.
   private buildStackCell(
     s: InvSlot,
-    item: (typeof ITEMS)[string],
+    def: (typeof ITEMS)[string],
     cell: number | null,
   ): HTMLElement {
+    const item = itemWithBandIcon(def, s.instance);
     const world = this.deps.world();
     {
       const row = document.createElement('button');

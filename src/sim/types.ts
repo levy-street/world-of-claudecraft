@@ -228,6 +228,7 @@ export const TOOL_RECHARGE_CAST_ID = 'tool_recharge';
 // harvest_admission.ts) is the frozen duration; professions/
 // corpse_harvest_session.ts owns the whole session.
 export const CORPSE_HARVEST_CAST_ID = 'corpse_harvest';
+export const RIFTWALK_CAST_ID = 'riftwalk';
 export const ALLIED_HEARTHSTONE_CAST_ID = 'allied_hearthstone';
 // The trash engine's G3 use (TrashKitDef.usable, mob/trash_kit/
 // encounter_use.ts): every usable body's cast id starts with this prefix, so
@@ -255,6 +256,7 @@ export function isNonSpellCast(castId: string | null): boolean {
     castId === SUNDER_CAST_ID ||
     castId === TOOL_RECHARGE_CAST_ID ||
     castId === CORPSE_HARVEST_CAST_ID ||
+    castId === RIFTWALK_CAST_ID ||
     castId === ALLIED_HEARTHSTONE_CAST_ID ||
     isKitUseCast(castId)
   );
@@ -1367,6 +1369,14 @@ interface BaseItemDef {
   // worn, at most one of them with effective legendary quality
   // (src/sim/equipment_rules.ts masterwroughtConflictSlot).
   masterwrought?: boolean;
+  /** A Riftforged Band transmute pattern (content/rift/band_items.ts): using
+   *  the item teaches the transmute into this gem colour
+   *  (rift/riftforged_band.ts riftTransmuteKnownKey). */
+  teachesRiftTransmute?: string;
+  /** A slotless item that still takes the permanent loot-quality roll when it
+   *  first enters the world (the Band Frame, whose tier passes to the band it
+   *  forges; loot_quality/core.ts isEligibleLootQualityItem). */
+  lootQualityCarrier?: true;
 }
 
 // Item-set bonuses (classic "tier set" style). Flat effects fold into
@@ -1935,6 +1945,15 @@ export interface ItemInstancePayload {
    *  good. Additive and JSONB-safe: an absent or expired window is an
    *  ordinary soulbound copy. */
   partyTrade?: { untilMs: number; eligible: string[]; eligibleIds?: number[] };
+  /** The Riftforged Band's per-copy state (rift/riftforged_band.ts): its rank,
+   *  four sockets (two main, two secondary; a gem item id or null) and the
+   *  Frame's masterwork mark. `rolled.stats` is rebuilt from this record and
+   *  the copy's lootQuality tier, never trusted from JSONB or the wire. */
+  riftBand?: {
+    rank: RiftTier;
+    gems: (string | null)[];
+    masterwork?: true;
+  };
   /** Long-term Rift gear progression. `rolled.stats` is the authoritative
    * aggregate consumed by recalcPlayerStats (the band's whole stat line plus
    * its gem ratings); this record is the bounded input it is rebuilt from
@@ -2000,6 +2019,12 @@ export function cloneItemInstancePayload(src: ItemInstancePayload): ItemInstance
       ...(src.rift.baseStats && { baseStats: { ...src.rift.baseStats } }),
       ...(src.rift.enchant && { enchant: { ...src.rift.enchant } }),
       ...(Array.isArray(src.rift.gems) ? { gems: [...src.rift.gems] } : {}),
+    };
+  }
+  if (src.riftBand && typeof src.riftBand === 'object') {
+    instance.riftBand = {
+      ...src.riftBand,
+      ...(Array.isArray(src.riftBand.gems) ? { gems: [...src.riftBand.gems] } : {}),
     };
   }
   if (src.partyTrade) {
@@ -9907,7 +9932,10 @@ export type SimEvent = { pid?: number } & (
       // tool-out cue (audio.gatherCast in src/game/audio.ts) instead of one
       // flat sound for every profession. Every other cast omits it.
       gatherNodeType?: GatherNodeType;
+      // Only Riftwalk sends these (at most four socketed gem ids).
+      riftGems?: string[];
     }
+  | { type: 'riftwalkArrival'; entityId: number; x: number; z: number; riftGems: string[] }
   | { type: 'castStop'; entityId: number; success: boolean }
   | { type: 'comboPoint'; points: number }
   // Classic-era death recap: killerId names the entity (by id, so the client
@@ -11120,6 +11148,20 @@ export type SimEvent = { pid?: number } & (
       essenceSpent?: number;
       /** The gem a socket destroyed to make room (sockets are replaceable). */
       replacedGem?: string;
+    }
+  // The Riftforged Band Forge outcome (rift/riftforged_forge.ts), personal.
+  // The field set is RiftBandForgeResult (rift/riftforged_forge_types.ts),
+  // inlined here as plain types so this union stays import-free.
+  | {
+      type: 'riftBandForgeResult';
+      pid: number;
+      ok: boolean;
+      op: 'forge' | 'reframe' | 'insert' | 'remove' | 'rankUp' | 'transmute' | 'buyPattern';
+      reason?: string;
+      essenceSpent?: number;
+      gemId?: string;
+      resultItemId?: string;
+      rank?: string;
     }
   // Gather-node harvest outcome (#1729): a successful resource harvest emits
   // this so the client can play a gathering audio cue for the acting player.

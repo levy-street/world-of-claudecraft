@@ -66,7 +66,7 @@ import type { ItemCopyAnchor } from './item_copy_anchor';
 import * as membershipMod from './membership';
 import { refreshKnownAbilities } from './progression/known_abilities';
 import { setPlayerLevel as setPlayerLevelImpl } from './progression/level';
-import { savedQuestProgress } from './quests/quest_progress_save';
+import { restoreQuestProgress, savedQuestProgress } from './quests/quest_progress_save';
 import type { HostArmourAuthority } from './referral_armour';
 import type { ReferralCardsAction, ReferralCardsSnapshot } from './referral_contract';
 import { type ReferralRewardState, referralRewardState } from './referral_reward_state';
@@ -245,7 +245,6 @@ import {
   isArenaPos,
   isDelvePos,
   MOBS,
-  QUESTS,
   RIFT_SLOT_COUNT,
   SPIRIT_HEALER_NPC_ID,
   zoneAt,
@@ -670,7 +669,6 @@ import {
 } from './pvp/warfare_quartermaster';
 import * as worldPvpMod from './pvp/world_pvp';
 import { savedWorldPvpFields } from './pvp/world_pvp';
-import { sanitizeCreditedObjects } from './quests/interact_object_credit';
 import { turnInOrAcceptAtNpc } from './quests/npc_quest_talk';
 import { spawnRealmBuilderMonument } from './realm_builder_monument_spawn';
 import {
@@ -694,6 +692,7 @@ import {
   restoreRidingTraining,
   ridingTrainingTier as ridingTierOf,
 } from './riding_training';
+import type { BandProgress } from './rift/band_quest_data';
 import { Rng } from './rng';
 import { resolveSavedPosExit } from './saved_pos_exit';
 import * as seasonalMod from './seasonal';
@@ -787,15 +786,14 @@ import {
   onNodeGatheredForQuests,
   onRecipeCraftedForQuests,
 } from './quests/quest_credit';
-import { migrateRestoredQuestProgress } from './quests/quest_progress_migration';
 import { createRiftInstance } from './rift/instance_state';
 import { type NaturalRiftPortal, updateRiftPortals as updateRiftPortalsImpl } from './rift/portals';
 import {
   type RiftForgeResult,
-  sanitizeRiftGearInstance,
   socketRiftGem as socketRiftGemImpl,
   upgradeRiftItem as upgradeRiftItemImpl,
 } from './rift/progression';
+import * as riftCopy from './rift/rift_copy_load';
 import { buildRiftFloorView, riftEventMsRemainingFor } from './rift/rift_floor_view';
 import {
   riftLockpickAbort as riftLockpickAbortImpl,
@@ -803,6 +801,8 @@ import {
   riftLockpickEngage as riftLockpickEngageImpl,
   riftLockpickViewFor as riftLockpickViewForImpl,
 } from './rift/rift_lockpick';
+import { riftBandForge as riftBandForgeImpl } from './rift/riftforged_forge';
+import type { RiftBandForgeRequest, RiftBandForgeResult } from './rift/riftforged_forge_types';
 import {
   advanceRiftRollers as advanceRiftRollersImpl,
   emitRiftDeparture as emitRiftDepartureImpl,
@@ -1332,7 +1332,8 @@ export type JoinableChannel = (typeof JOINABLE_CHANNELS)[number];
 // Per-player progression and bags. The entity holds combat state; this holds
 // everything that belongs to the character sheet.
 export interface PlayerMeta
-  extends ReferralRewardState,
+  extends BandProgress,
+    ReferralRewardState,
     worldQuestState.WorldQuestPlayerState,
     RidingPlayerState,
     seasonalMod.SeasonalPlayerState,
@@ -3001,9 +3002,8 @@ export class Sim {
         if (!itemId) continue;
         // A rift payload is validated against the worn item (anti-tamper); any
         // other instance (an enchant) deep-clones through the shared rules.
-        const owned = instance.rift
-          ? sanitizeRiftGearInstance(itemId, instance, player.id)
-          : cloneItemInstancePayload(instance);
+        const rebuilt = riftCopy.sanitizeRiftCopyOnLoad(itemId, instance, player.id);
+        const owned = rebuilt === undefined ? cloneItemInstancePayload(instance) : rebuilt;
         // A rift rebuild that REFUSES (item/payload mismatch, the anti-tamper
         // arm) drops silently exactly as it did before the payload bound
         // existed: routing the null through the bound would log "dropped
@@ -3011,21 +3011,15 @@ export class Sim {
         // different cause with a different owner.
         if (!owned) continue;
         // Both branches hand back a payload THIS load owns (a fresh clone, or
-        // a fresh rebuild), which is what lets the shared load bound delete
-        // keys in place (item_instance_load.ts). Its arms are the module's
-        // own contract (key count, key length, string values at the top and
-        // one level into rolled/charges, the subtree JSON ceiling under
-        // them): the phase 16 first cut clamped the signer alone and left
-        // the rest of the shape unbounded.
-        //
-        // On the RIFT branch the signer arm is DEAD, and saying so is the
-        // point: sanitizeRiftGearInstance REBUILDS the payload from bounded
-        // progression inputs and never copies a signer across, so nothing
-        // survives there for the name rule to bite on. Rift rebuild FIRST,
-        // then the bound, on BOTH this arm and the bags arm below: the
-        // rebuild reduces a corrupt rift payload to its bounded keys, so an
-        // over-keyed row that still carries a valid rift survives as the
+        // a fresh rebuild), which lets the shared load bound delete keys in
+        // place (item_instance_load.ts owns its arms: key count and length,
+        // string values, the subtree JSON ceiling). On the RIFT branch the
+        // signer arm is DEAD: the rebuild never copies a signer across. Rift
+        // rebuild FIRST, then the bound, on BOTH this arm and the bags arm
+        // below: the rebuild reduces a corrupt rift payload to its bounded
+        // keys, so an over-keyed row carrying a valid rift survives as the
         // rebuilt payload instead of being destroyed by the key-count arm.
+        // A worn band left bare is rebuilt after the loop.
         const { payload: clean, dropped } = sanitizeItemInstancePayloadOnLoad(owned);
         for (const d of dropped) droppedInstanceJunk.push(`equip.${slot}.${d}`);
         if (!clean) continue;
@@ -3038,6 +3032,7 @@ export class Sim {
         const worn = withoutPartyTradeMarker(clean);
         if (worn) meta.equipmentInstance[slot] = worn;
       }
+      riftCopy.rebuildBareWornRiftBands(meta.equipment, meta.equipmentInstance, player.id);
       // The shared tamper ceiling (bags.ts instancedCountCap, same rule as the
       // bank arm below): a counted instanced slot loads capped at what
       // identical-payload merges could legitimately have built, and a
@@ -3063,14 +3058,7 @@ export class Sim {
         // skip while the diagnostic line silently named every drop but this
         // one. Hoisting is the durable shape against the continue.
         boundCraftedRecipeIdOnLoad(slot, droppedInstanceJunk, 'bag');
-        if (slot.instance?.rift) {
-          const rebuilt = sanitizeRiftGearInstance(slot.itemId, slot.instance, player.id);
-          if (rebuilt) slot.instance = rebuilt;
-          else {
-            delete slot.instance;
-            continue;
-          }
-        }
+        if (!riftCopy.rebuildRiftSlotOnLoad(slot, player.id)) continue;
         // The payload bound covers BAGS too (the review round: the mint sites
         // put signed instances into bags in the common case, so an
         // equipment-only clamp missed the container that carries most of
@@ -3117,11 +3105,7 @@ export class Sim {
         // Rift rebuild FIRST, the same order as the bags arm above (the
         // whole-branch review: this arm skipped the rebuild, so the bound's
         // deliberate rift skip left buyback rift rows unvalidated).
-        if (slot.instance?.rift) {
-          const rebuilt = sanitizeRiftGearInstance(slot.itemId, slot.instance, player.id);
-          if (rebuilt) slot.instance = rebuilt;
-          else delete slot.instance;
-        }
+        riftCopy.rebuildRiftSlotOnLoad(slot, player.id);
         boundCraftedRecipeIdOnLoad(slot, droppedInstanceJunk, 'buyback');
         // Buyback rows carry real signed instances (anything sold to a vendor
         // lands here for five minutes), so they take the same payload bound
@@ -3141,47 +3125,7 @@ export class Sim {
       // Expired bind-on-pickup party-trade markers retire here and at serialize.
       retirePartyTradeOnLoad(meta, this.lockoutNowMs());
       warnDroppedInstanceKeys(meta.name, droppedInstanceJunk);
-      let questRevReset = false;
-      for (const q of s.questLog) {
-        // Prune unknown quest ids at load (normalize on load, never crash): a save
-        // mid a since-deleted quest (e.g. the retirement of
-        // q_archetype_acceptance / q_prof_make_amends) must not leave a live
-        // questLog entry whose id is absent from QUESTS, or the next quest-touching
-        // tick op dereferences QUESTS[qp.questId].objectives and TypeErrors inside
-        // the server tick (quest_credit.ts + interactNpcForQuests). questsDone is
-        // membership-only (never dereferenced), so it is preserved as history below.
-        // Untrusted JSONB: normalize on load. Absent on any save written before
-        // the per-object interact ledger existed, which grants that player their
-        // remaining interacts rather than dead-ending a part-way-done quest.
-        const creditedObjects = sanitizeCreditedObjects(q.creditedObjects);
-        if (q.state !== 'done' && QUESTS[q.questId]) {
-          // migrateRestoredQuestProgress resets an in-flight run whose QuestDef.rev
-          // moved under it (the objective rework migration); a reset drops the
-          // per-run scratch (burnedObjects, creditedObjects) with the counts. The
-          // burnedObjects filter drops pre-stable-key rows (a legacy {id, at}
-          // save) so they can never alias a live hut key.
-          const restored = {
-            questId: q.questId,
-            counts: [...q.counts],
-            state: q.state,
-            ...(q.selection === undefined ? {} : { selection: q.selection }),
-            ...(q.resolvedCounts === undefined ? {} : { resolvedCounts: [...q.resolvedCounts] }),
-            ...(q.burnedObjects === undefined
-              ? {}
-              : {
-                  burnedObjects: q.burnedObjects
-                    .filter((b) => typeof b.key === 'string')
-                    .map((b) => ({ key: b.key, at: b.at })),
-                }),
-            ...(creditedObjects === undefined ? {} : { creditedObjects }),
-            ...(q.rev === undefined ? {} : { rev: q.rev }),
-          };
-          const migrated = migrateRestoredQuestProgress(QUESTS[q.questId], restored);
-          if (migrated !== restored) questRevReset = true;
-          meta.questLog.set(q.questId, migrated);
-        }
-      }
-      for (const q of s.questsDone) meta.questsDone.add(q);
+      const questRevReset = restoreQuestProgress(meta, s);
       worldQuestState.restoreWorldQuestState(
         meta,
         s.worldQuests,
@@ -8531,6 +8475,10 @@ export class Sim {
   ): RiftForgeResult {
     const { pid, named } = foldNamedSlotTarget(pidOrTarget, slotIndex);
     return socketRiftGemImpl(this.ctx, itemId, gemId, pid, named);
+  }
+
+  riftBandForge(req: RiftBandForgeRequest, pid?: number): RiftBandForgeResult {
+    return riftBandForgeImpl(this.ctx, req, pid);
   }
 
   // The Sundered Essence extraction (IWorldProfessions, Masterwrought phase

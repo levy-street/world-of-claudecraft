@@ -124,6 +124,8 @@ export interface CharacterState extends ReferralRewardState {
   vendorBuyback?: InvSlot[];
   questLog: QuestProgress[];
   questsDone: string[];
+  highestBandRank?: import('./types').RiftTier;
+  bandRecoveryReady?: true;
   // Daily world-quest state. Optional so every pre-feature save loads as an
   // untouched empty cycle; available quests are implicit and are not stored.
   worldQuests?: {

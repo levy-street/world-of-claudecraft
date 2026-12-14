@@ -5767,6 +5767,12 @@
   body.mobile-touch #rift-forge-window .rf-btn {
     min-height: 40px;
   }
+  /* The Riftforged Band pickers (insert, frame, transmute) take a full row on a
+     phone so a long gem label never squeezes its button off the sheet. */
+  body.mobile-touch #rift-forge-window .rf-band .rf-select {
+    flex: 1 1 100%;
+    max-width: none;
+  }
   /* Loot Settings is a small dialog; JS docks it beside the party frames on desktop
      but on touch it joins the sheet. Its select is the one interactive control, so
      the sheet pin plus the touch floor below is all it needs (no reflow hazard). */
@@ -6481,6 +6487,16 @@
   }
   body.mobile-touch #char-window .equip-col-right {
     grid-column: 3;
+  }
+  /* Keep the spell clear of the expanded touch target for Unequip. */
+  body.mobile-touch #char-window .equip-quality-socket:has(> .equip-riftwalk) {
+    margin-bottom: 60px;
+  }
+  body.mobile-touch #char-window .equip-riftwalk {
+    width: 40px;
+    height: 40px;
+    right: 0;
+    bottom: -44px;
   }
   body.mobile-touch #char-window .equip-col .equip-slot {
     flex-direction: column;
@@ -8355,8 +8371,10 @@
   body.mobile-touch #bar-editor .bar-editor-actions {
     display: flex;
     justify-content: flex-end;
+    gap: 8px;
     margin-top: 8px;
   }
+  body.mobile-touch #bar-editor .bar-editor-riftwalk,
   body.mobile-touch #bar-editor .bar-editor-clear {
     min-width: 88px;
     min-height: 40px;
@@ -8367,10 +8385,12 @@
     color: var(--color-mobile-joy-label);
     font: 600 14px / 1 var(--ui-font);
   }
+  body.mobile-touch #bar-editor .bar-editor-riftwalk.active,
   body.mobile-touch #bar-editor .bar-editor-clear.active {
     color: var(--gold);
     border-color: var(--gold);
   }
+  body.mobile-touch #bar-editor .bar-editor-riftwalk:disabled,
   body.mobile-touch #bar-editor .bar-editor-clear:disabled {
     opacity: 0.5;
   }
@@ -9768,6 +9788,7 @@
   body.mobile-touch #mobile-action-radial-cancel:focus-visible,
   body.mobile-touch .bar-editor-cell:focus-visible,
   body.mobile-touch .bar-editor-tab:focus-visible,
+  body.mobile-touch .bar-editor-riftwalk:focus-visible,
   body.mobile-touch .bar-editor-clear:focus-visible,
   body.mobile-touch .spell-hotbar-assign:focus-visible {
     outline: 2px solid var(--color-border-focus);

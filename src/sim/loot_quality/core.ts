@@ -35,7 +35,12 @@ export function createLootQuality(rng: Pick<Rng, 'int'>): LootQualityDescriptor 
   };
 }
 
+/** Whether a fresh copy of `item` takes the permanent quality roll: slotted
+ *  gear of uncommon or better, plus a declared slotless carrier (the Band
+ *  Frame, whose tier passes to the band it forges). A carrier has no slot and
+ *  no stats, so the stat and item-level bonus paths stay inert for it. */
 export function isEligibleLootQualityItem(item: ItemDef): boolean {
+  if (item.lootQualityCarrier === true) return true;
   return (
     !!item.slot &&
     ['weapon', 'armor', 'held_offhand'].includes(item.kind) &&

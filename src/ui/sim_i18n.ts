@@ -26,6 +26,7 @@ import {
   STANDING_TIER_LABELS,
   STANDING_TIERS,
 } from '../sim/factions';
+import { BAND_OF_TRANSCENDENCE_NAME } from '../sim/rift/riftforged_band';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
 import { durationText } from './duration_text';
@@ -99,6 +100,9 @@ const baseEnTable = {
   'error.bankTooFar': 'You are too far from the banker.',
   // The Rift Forge place gate (src/sim/rift/forge_gate.ts): both forge
   // operations refuse away from the Riftwright.
+  'log.riftwalk': 'You step out of the rift beside the Rift Forge.',
+  'error.riftwalkEquip': 'Equip the Band of Transcendence first.',
+  'error.riftwalkBlocked': 'You cannot return to the Rift Forge from here.',
   'error.riftForgeTooFar': 'You are too far from the Rift Forge.',
   // The purchase-mutex refusal ('Your bank has a purchase in progress.') is a
   // SERVER emit (server/bank_wire.ts) and lives in server_i18n.ts beside its
@@ -26553,6 +26557,7 @@ const delveModuleNameToId = buildNameReverseMap(
 );
 
 function locItem(name: string): string {
+  if (name === BAND_OF_TRANSCENDENCE_NAME) return t('hudChrome.itemTooltip.bandOfTranscendence');
   const id = itemNameToId.get(name);
   return id ? tEntity({ kind: 'item', id, field: 'name' }) : name;
 }
@@ -30520,6 +30525,41 @@ const RULES: Rule[] = [
     // A socket on a full band destroys its oldest gem; the line names it.
     re: /^Rift gem replaced for (.+): (.+) destroyed\.$/,
     build: (m) => t('sim.rift.forgeGemReplaced', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  // The Riftforged Band Forge success lines (src/sim/rift/riftforged_forge.ts).
+  {
+    re: /^Rift band forged: (.+)\.$/,
+    build: (m) => t('sim.rift.bandForged', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift gem inserted into (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemInserted', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift gem removed from (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemRemoved', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    // The guard substitutes "Aki" for the rank, so it is not narrowed to C/B/A/S.
+    re: /^Rift band ranked up: (.+) is now rank (.+)\.$/,
+    build: (m) => t('sim.rift.bandRankUp', { name: locItem(m[1]), rank: m[2] }),
+  },
+  {
+    re: /^Rift gem transmuted: (.+) into (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemTransmuted', { gem: locItem(m[1]), result: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift pattern purchased: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternBought', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift transmute pattern learned: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternLearned', { name: locItem(m[1]) }),
+  },
+  {
+    // The full-bags first-clear spoils delivery (src/sim/rift/rift_reward_delivery.ts).
+    re: /^Your bags were full, so the ravens carried your rift spoils to your mailbox\.$/,
+    build: () => t('sim.rift.spoilsMailed'),
   },
   // Boss lethal death-zone detonation lines (src/sim/mob/locomotion.ts). The sim
   // emits def.detonateText verbatim at zone expiry; match each exact string here and

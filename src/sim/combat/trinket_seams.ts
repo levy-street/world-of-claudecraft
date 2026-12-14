@@ -7,6 +7,7 @@
 import { isTrinketCooldownKey, MEDALLION_USE_COOLDOWN_KEY } from '../content/trinkets';
 import { ABILITIES } from '../data';
 import { wildheartControlBlocks } from '../encounters/wildheart_basin/control_gate';
+import { RIFTFORGED_BAND_ITEM_ID } from '../rift/riftforged_band';
 import type { Aura, Entity } from '../types';
 import { isUnstuckSystemCooldown } from '../unstuck_cooldown';
 import { veilboundMarchBlocksAura } from './paladin_veilbound_march';
@@ -42,6 +43,7 @@ export function restorableCooldown(id: string): boolean {
     return false;
   }
   return (
+    id === RIFTFORGED_BAND_ITEM_ID ||
     id === MEDALLION_USE_COOLDOWN_KEY ||
     isUnstuckSystemCooldown(id) ||
     ABILITIES[id] !== undefined ||

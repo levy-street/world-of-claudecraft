@@ -30,6 +30,12 @@ import {
   spawnNaturalRiftPortal,
   updateRiftPortals,
 } from '../src/sim/rift/portals';
+import {
+  isRiftGemItem,
+  RIFT_CORE_ITEM_ID,
+  RIFT_FIRST_CLEAR_ESSENCE,
+  RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
+} from '../src/sim/rift/riftforged_band';
 import { updateRiftInstances, updateRiftTriggers } from '../src/sim/rift/runs';
 import type { RiftEvent, RiftInstance } from '../src/sim/rift/types';
 import { Sim } from '../src/sim/sim';
@@ -727,23 +733,30 @@ describe('rift portals: sealing pays Heroic Marks by rank', () => {
       rewardItems.some((item) => (RIFT_GEM_IDS as readonly string[]).includes(item.itemId)),
     ).toBe(false);
     expect(rewardItems.some((item) => item.instance?.rift !== undefined)).toBe(false);
+    // Nor the Riftforged first-clear reward: no transmute pattern on the
+    // corpse, no essence, gem or Rift Core straight into the bags.
+    expect(rewardItems.some((item) => RIFT_TRANSMUTE_PATTERN_ITEM_IDS.includes(item.itemId))).toBe(
+      false,
+    );
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, sim.player.id)).toBe(0);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, sim.player.id)).toBe(0);
+    expect(
+      sim.players.get(sim.player.id)?.inventory.some((slot) => isRiftGemItem(slot.itemId)),
+    ).toBe(false);
     expect(sim.players.get(sim.player.id)?.heroicDaily.marked.size).toBe(0);
   });
 
-  it('natural ranked first-clear: boss corpse carries a personal riftbound ring, essence, and A/S gem', () => {
-    // This is the POSITIVE pin for addRiftProgressionLoot. The dev-portal negative
-    // (above) already pins the "no progression loot on unranked runs" path. This
-    // test confirms that the first ranked clear actually deposits ring + essence +
-    // gem personalFor the winning player on the boss corpse.
+  it('natural ranked first-clear: the winner receives essence but neither a Core nor a legacy band', () => {
+    // This is the POSITIVE pin for awardRiftFirstClearRewards on the live
+    // reward sweep. The dev-portal negative (above) pins the "no first-clear
+    // reward on unranked runs" path; tests/riftforged_rewards.test.ts covers
+    // the gem, pattern and gear rolls in isolation.
     const sim = makeSim();
     sim.setPlayerLevel(RIFT_MIN_LEVEL);
     sim.utcDay = '2026-07-08';
-    // Need an A- or S-rank NATURAL portal so the gem arm triggers (a dev portal
-    // would pay no progression loot at all). The one-per-zone population always
-    // contains one: most eligible zones weight A/S heavily.
     spawnDuePortal(sim);
-    const ranked = sim.naturalRiftPortals.find((q) => q.tier === 'A' || q.tier === 'S');
-    expect(ranked, 'an A/S natural portal exists in the population').toBeDefined();
+    const ranked = sim.naturalRiftPortals[0];
+    expect(ranked, 'a ranked natural portal exists in the population').toBeDefined();
     const portalEntity = sim.entities.get(ranked!.id)!;
     sim.player.pos = { ...portalEntity.pos };
     sim.player.prevPos = { ...portalEntity.pos };
@@ -752,32 +765,21 @@ describe('rift portals: sealing pays Heroic Marks by rank', () => {
     expect(inst, 'entered a rift').toBeDefined();
 
     const boss = clearRiftToBossKill(sim, inst);
+    const pid = sim.player.id;
+    const essenceBefore = sim.countItem(RIFT_ESSENCE_ITEM_ID, pid);
     tickSeconds(sim, 1.2); // let the 1 Hz reward sweep fire
     expect(inst.rewarded, 'rift marked rewarded').toBe(true);
 
-    const pid = sim.player.id;
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pid) - essenceBefore).toBe(
+      RIFT_FIRST_CLEAR_ESSENCE[ranked!.tier],
+    );
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(0);
     const items = boss.loot?.items ?? [];
-
-    // Personal riftbound ring: personalFor the winner.
-    const ringItem = items.find(
-      (i) =>
-        (RIFT_GEAR_ITEM_IDS as readonly string[]).includes(i.itemId) &&
-        i.personalFor?.includes(pid),
+    // The legacy band mint, its personal essence and the A/S gem are gone.
+    expect(items.some((i) => (RIFT_GEAR_ITEM_IDS as readonly string[]).includes(i.itemId))).toBe(
+      false,
     );
-    expect(ringItem, 'riftbound ring is personal to the winner').toBeDefined();
-    expect(ringItem?.instance?.rift, 'ring has a rift instance payload').toBeDefined();
-
-    // Rift Essence: at least one personal essence drop.
-    const essenceItems = items.filter(
-      (i) => i.itemId === RIFT_ESSENCE_ITEM_ID && i.personalFor?.includes(pid),
-    );
-    expect(essenceItems.length, 'at least one essence dropped').toBeGreaterThanOrEqual(1);
-
-    // A/S gem: exactly one gem from the RIFT_GEM_IDS pool, personal to the winner.
-    const gemItem = items.find(
-      (i) => (RIFT_GEM_IDS as readonly string[]).includes(i.itemId) && i.personalFor?.includes(pid),
-    );
-    expect(gemItem, 'A/S gem is personal to the winner').toBeDefined();
+    expect(items.some((i) => i.personalFor?.includes(pid))).toBe(false);
   });
 });
 

@@ -7029,6 +7029,103 @@ export const hudChromeStrings = {
       // The same success on a full band: the oldest gem was destroyed.
       socketReplaced: 'Socketed a gem into {name}; {gem} was destroyed.',
     },
+    // The Riftforged Band section (src/ui/hud/rift_forge/riftforged_forge_view.ts,
+    // docs/design/riftforged-band.md): forge the band, its four sockets, the
+    // rank-up, gem transmutes and the Riftwright's pattern shop. {fee},
+    // {price}, {value}, {count} and {slot} run through formatNumber; {rank}
+    // and {cap} are the rank letters (C, B, A, S, SS, SSS); item names come
+    // from the item-name localization path.
+    band: {
+      heading: 'Riftforged Band',
+      forgeIntro: 'Forge a Riftforged Band from a Rift Core and a Band Frame.',
+      coreReady: 'Rift Core: ready',
+      coreMissing: 'Rift Core: missing. Ask Maelis about your quest.',
+      frameMissing: 'Band Frame: missing. Jewelcrafters craft it.',
+      frameOption: '{name}, bag slot {slot}',
+      frameOptionMasterwork: '{name}, bag slot {slot}, masterwork',
+      framePickAria: 'Band Frame to use',
+      forgeBtn: 'Forge band',
+      recover: 'Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.',
+      reframeHeading: 'Replace Frame',
+      markedFrame: '{quality} masterwork (+{amount} Stamina)',
+      plainFrame: '{quality} (+{amount} Stamina)',
+      frameCompare: 'Current Frame: {old}. Replacement: {next}.',
+      frameKeeps: 'Your rank, gems and enchantment stay on the band.',
+      loseMark: 'You will lose the masterwork bonus.',
+      loseQuality: 'The replacement has lower quality.',
+      replace: 'Replace Frame ({fee} essence)',
+      rank: 'Rank {rank}',
+      gemCap: 'Holds gems up to rank {cap}',
+      consumablesHint: 'Each insert spends a Bezel Clasp, each removal a Releasing Sigil.',
+      socketMain: 'Main socket',
+      socketSecondary: 'Secondary socket',
+      socketEmpty: 'Empty',
+      // A socketed gem or a gem in a picker: its name and the stat line it
+      // grants (itemUi.tooltip.stat), never concatenated.
+      gemLine: '{name} ({bonus})',
+      insertOption: '{name} ({bonus}), {fee} essence',
+      insertPickAria: 'Gem to insert',
+      insertBtn: 'Insert',
+      noFittingGems: 'No fitting gems in your bags',
+      removeBtn: 'Remove ({fee} essence)',
+      rankUpLine: 'Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.',
+      rankUpBtn: 'Rank up',
+      rankMax: 'Highest rank reached',
+      transmuteHeading: 'Transmute a gem',
+      transmuteGemOption: '{name} ({count})',
+      transmuteGemAria: 'Gem to transmute',
+      transmuteColourAria: 'Colour to transmute into',
+      transmuteColourUnknown: '{colour} (pattern not learned)',
+      transmuteFee: '{fee} essence',
+      transmuteBtn: 'Transmute',
+      transmuteNone: 'No Rift gems in your bags to transmute.',
+      shopHeading: 'Transmute patterns',
+      patternPrice: '{price} essence',
+      patternKnown: 'Learned',
+      buyBtn: 'Buy',
+      colour: {
+        amber: 'Amber',
+        ivory: 'Ivory',
+        violet: 'Violet',
+        golden: 'Golden',
+        onyx: 'Onyx',
+        crimson: 'Crimson',
+        azure: 'Azure',
+        verdant: 'Verdant',
+      },
+      // The sim's structured riftBandForgeResult reasons
+      // (src/sim/rift/riftforged_forge_types.ts RiftBandForgeReason); dead,
+      // too far and short of essence reuse the reason.* rows above.
+      reason: {
+        notFound: 'That item is not in your bags.',
+        invalid: 'The forge cannot do that.',
+        noBand: 'Your Riftforged Band must be in your bags.',
+        hasBand: 'You already own a Riftforged Band.',
+        noCore: 'You need a Rift Core.',
+        noFrame: 'You need a Band Frame.',
+        socketFull: 'That socket already holds a gem.',
+        socketEmpty: 'That socket is empty.',
+        wrongSocket: 'That gem does not fit that socket.',
+        gemRankCap: 'Your band cannot hold a gem of that rank yet.',
+        noGem: 'You have no such gem.',
+        noClasp: 'You need a Bezel Clasp.',
+        noSigil: 'You need a Releasing Sigil.',
+        noSetting: 'You need the Rift Setting for the next rank.',
+        maxRank: 'Your band is already at its highest rank.',
+        badTransmute: 'That gem cannot become that colour.',
+        patternUnknown: 'You have not learned that transmute pattern.',
+        bagsFull: 'Your bags are full.',
+      },
+      done: {
+        forge: 'Forged your Riftforged Band.',
+        reframe: 'Replaced your Band Frame.',
+        insert: 'Socketed {gem}.',
+        remove: 'Removed {gem}. It is back in your bags.',
+        rankUp: 'Your band is now rank {rank}.',
+        transmute: 'Transmuted {gem} into {result}.',
+        buyPattern: 'Bought {name}.',
+      },
+    },
   },
   lootQuality: {
     ordinary: 'Ordinary',
@@ -7047,6 +7144,60 @@ export const hudChromeStrings = {
     // On a Rift gem's own tooltip, above the rating line its colour grants
     // once socketed (src/ui/rift_band_tooltip.ts).
     riftGemSocket: 'Socket bonus for a Riftbound band',
+    // Riftforged Band copy lines (src/ui/riftforged_band_tooltip.ts): its
+    // rank, the highest gem rank it holds, then one line per socket in layout
+    // order (two main, two secondary). {gem} is the gem's localized item name,
+    // {bonus} the already-localized "+N Stat" line it grants.
+    bandOfTranscendence: 'Band of Transcendence',
+    riftforgedRank: '{rank}-rank Riftforged Band',
+    riftforgedGemCap: 'Holds gems up to {rank} rank',
+    riftforgedSocketEmptyMain: 'Empty main socket',
+    riftforgedSocketEmptySecondary: 'Empty secondary socket',
+    riftforgedSocketGem: '{gem}: {bonus}',
+    // A rift gem's own lines: its rank, its socket kind, the lowest band rank
+    // that holds it (S-rank gems and above fit only an S-rank band), and, on
+    // the three legacy gems, that a Riftbound band takes it too.
+    riftforgedGemRank: '{rank}-rank Rift gem',
+    riftforgedGemMainSocket: 'Fits a main socket',
+    riftforgedGemSecondarySocket: 'Fits a secondary socket',
+    riftforgedGemBandMin: 'Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge',
+    riftforgedGemBandOnlyS: 'Socket in an S-rank Riftforged Band at the Rift Forge',
+    riftforgedGemLegacyBand: 'Also fits a Riftbound band for the same bonus',
+    // A band copy's ownership limit, under its Soulbound line: a character
+    // holding a band anywhere cannot forge or be granted the parts for another.
+    riftforgedOnePerCharacter: 'One per character',
+    // The other band items' use lines (riftforged_band_tooltip.ts
+    // riftforgedItemTooltipLines). {rank}, {from}, {to} and {cap} are rank
+    // letters; {value}, {min} and {max} run through formatNumber; {colour} is
+    // the localized hudChrome.riftForge.band.colour.* name.
+    riftforgedCoreUse:
+      'Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band',
+    riftforgedCoreSource: 'Complete the rank {rank} Rift race quest for Maelis to earn this Core.',
+    riftforgedUpgradeCore:
+      'Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.',
+    riftforgedRecovery:
+      'To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.',
+    riftforgedReplace:
+      'Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.',
+    riftforgedNeedsCore: 'Also consumes {core} from the Riftwright’s quest.',
+    riftforgedFrameUse:
+      'Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band',
+    riftforgedFrameCarry:
+      'The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.',
+    riftforgedSettingUse:
+      'Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge',
+    riftforgedSettingResult:
+      'The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems',
+    riftforgedClaspUse: 'Spent to insert a gem into your Riftforged Band at the Rift Forge',
+    riftforgedSigilUse:
+      'Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.',
+    riftforgedEssenceFee: 'Each use also costs {min} to {max} Rift Essence, by the rank of the gem',
+    riftforgedPatternUse:
+      'Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge',
+    riftforgedPatternRequires: 'Requires Jewelcrafting to learn. Once learned, it works forever.',
+    riftforgedPatternNoLowRank: 'D-rank and C-rank gems cannot become {colour}',
+    riftforgedTransmuteFee:
+      'Each transmute costs {min} to {max} Rift Essence, by the rank of the gem',
     // The enchant-attributed sibling of itemUi.tooltip.stat, rendered on the
     // share of a per-copy bonus stat that an applied enchant granted
     // (item_instance_tooltip.ts instanceBonusStatLines). It replaced the old
@@ -10569,13 +10720,11 @@ export const hudChromeStrings = {
     // vendor, or quest in between.
     sourceActivityCorpseHarvest: 'Recovered while harvesting creature corpses',
     sourceActivityMasterworkCraft: 'Earned by crafting a masterwork',
-    // The Riftbound bands: minted per participant for the party that wins a
-    // ranked rift's first-clear race (addRiftProgressionLoot), any rank. The
-    // English names the RACE, not a personal milestone: a party that clears a
-    // ranked event after its first clear mints nothing (claimRiftFirstClear
-    // returns won: false). The five non-Latin fills were sharpened WITH this
-    // English at Phase 21 QA (both gained the ranked and party qualifiers;
-    // the old fills carried the race reading but not those qualifiers).
+    // DORMANT: the retired rift_first_clear activity's line. The Riftforged
+    // Band rework retired the first-clear Riftbound band drop, so no activity
+    // id maps here any more (the Riftbound page is retired and sourceless).
+    // The key stays only until its locale overlay rows can be dropped in the
+    // same change that removes it.
     sourceActivityRiftFirstClear:
       "Awarded to every member of the party that wins a ranked Rift's first clear",
     // The Buried Hoard pieces (content/hoard_loot.ts): rolled from the reward

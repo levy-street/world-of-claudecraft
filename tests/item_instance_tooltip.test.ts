@@ -366,6 +366,13 @@ describe('instanceBindingLines (commission lines)', () => {
     expect(instanceBindingLines(undefined, 'weapon')).toBe('');
     expect(instanceBindingLines({ bindOnTrade: true }, undefined)).toBe('');
   });
+
+  it('a bound Riftforged Band copy renders no commission line (its own bind line states it)', () => {
+    const band = { boundTo: 7, riftBand: { rank: 'C' as const, gems: [null, null, null, null] } };
+    expect(instanceBindingLines(band, 'armor')).toBe('');
+    // Control: the same bound armor copy without the band record does render the line.
+    expect(instanceBindingLines({ boundTo: 7 }, 'armor')).toContain('Commission piece: bound');
+  });
 });
 
 // The worn-slot projection: the paperdoll renders the public eqi allowlist

@@ -5,6 +5,7 @@
 // mount_race_wire.ts, bank_snapshot_wire.ts): DOM-free, ClientWorld-free, so
 // tests/crafting_wire.test.ts can pin both decode contracts directly while
 // tests/snapshots.test.ts keeps exercising them through real snapshots.
+import { bandProgressView } from '../sim/rift/band_quest_data';
 import type { CraftingIdentityView } from '../world_api/professions';
 
 // The one frozen empty craft set the mst mirror hands out (initial value and
@@ -37,6 +38,7 @@ export function decodeCraftingIdentity(cprof: CraftingIdentityView): {
   const identity: CraftingIdentityView = {
     version: 1,
     synced: true,
+    ...bandProgressView(cprof),
     craftSkills,
     activeArchetype: cprof.activeArchetype ?? null,
     pairedMajor: cprof.pairedMajor ?? null,

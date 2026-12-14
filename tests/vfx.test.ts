@@ -511,7 +511,9 @@ describe('pooled VFX cloud', () => {
     const root = scene.getObjectByName('gloam_field');
     // The renderer's gate holds the field from construction...
     expect(root).toBeDefined();
-    expect(gated).toEqual([root]);
+    const riftwalk = scene.getObjectByName('riftwalk');
+    expect(riftwalk?.visible).toBe(false);
+    expect(gated).toEqual([root, riftwalk]);
     expect(root?.visible).toBe(false);
     // ...its ground sampler is the one the pool is draped with...
     vfx.gloam.wearer(1, GLOAM_CUE_PRESENT, true, 0, 0);
@@ -522,13 +524,14 @@ describe('pooled VFX cloud', () => {
     // ...and a restored context sends it back through the gate.
     if (root) root.visible = true;
     vfx.onContextRestored();
-    expect(gated).toEqual([root, root]);
+    expect(gated).toEqual([root, riftwalk, root, riftwalk]);
     expect(root?.visible).toBe(false);
     // clear and dispose reach it too.
     vfx.clear();
     expect(vfx.gloam.stats().wearers).toBe(0);
     vfx.dispose();
     expect(scene.getObjectByName('gloam_field')).toBeUndefined();
+    expect(scene.getObjectByName('riftwalk')).toBeUndefined();
   });
 
   it('is driven by the renderer with its own ground sampler, gate and reduced-motion setting', () => {
@@ -560,7 +563,7 @@ describe('pooled VFX cloud', () => {
     // setting, right before the cloud it emits its glints into is advanced.
     const close = [
       ...source.matchAll(
-        /this\.vfx\.gloam\.update\(dt, this\.reducedMotion\(\)\);\n\s*this\.vfx\.update\(dt\);/g,
+        /this\.vfx\.gloam\.update\(dt, this\.reducedMotion\(\)\);\n\s*this\.vfx\.update\(dt, this\.reducedMotion\(\)\);/g,
       ),
     ];
     expect(close).toHaveLength(1);
@@ -623,7 +626,7 @@ describe('pooled VFX cloud', () => {
     }
     expect(source).toContain(`async captureScreenshot(maxEdge = 1280, quality = 0.7)`);
     expect(source.match(/this\.vfx\.prepareDraw\(this\.camera\);/g)).toHaveLength(2);
-    expect(source).toContain(`this.vfx.update(dt);
+    expect(source).toContain(`this.vfx.update(dt, this.reducedMotion());
     this.vfx.prepareDraw(this.camera);
     this.needleOfFateVfx.update(dt, this.reducedMotion());
     this.sentenceVfx.update(dt, this.reducedMotion());

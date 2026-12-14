@@ -1346,6 +1346,11 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     // the portal announcements, re-localized via the sim.rift.* rules.
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/runs.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/progression.ts'), 'utf8'),
+    // The Riftforged Band Forge result lines and the transmute pattern learn.
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/riftforged_forge.ts'), 'utf8'),
+    // The rift spoils mail fallback line and the band gem-return path.
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/rift_reward_delivery.ts'), 'utf8'),
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/riftforged_disposal.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/rift_lockpick.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/rift/portals.ts'), 'utf8'),
     // Mob locomotion: the deathZoneCast/deathZoneStrike driver emits def.detonateText

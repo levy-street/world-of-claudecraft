@@ -7,11 +7,12 @@ import { t } from './i18n';
 import { itemAffixTooltipLines, itemRatingTooltipLines } from './item_affix_tooltip';
 import { instanceBonusStatLines, itemNumber, itemStatName } from './item_instance_tooltip';
 import { riftBandTooltipLines, riftGemTooltipLines } from './rift_band_tooltip';
+import { riftforgedBandTooltipLines, riftforgedItemTooltipLines } from './riftforged_band_tooltip';
 
 export function itemCombatTooltipLines(item: ItemDef, instance?: ItemInstancePayload): string {
-  const bonuses: Partial<Record<string, number>> = instance?.rift
-    ? {}
-    : { ...lootQualityBonuses(item, instance) };
+  // A band copy's quality Stamina already rides its rebuilt rolled line.
+  const bonuses: Partial<Record<string, number>> =
+    instance?.rift || instance?.riftBand ? {} : { ...lootQualityBonuses(item, instance) };
   // A Perfected Crucible collection piece reads at its raised item level on
   // every line. Its frozen primary record already renders as the instance
   // bonus lines below (rolled.stats); the derived rest (armor, ratings, Spell
@@ -66,8 +67,10 @@ export function itemCombatTooltipLines(item: ItemDef, instance?: ItemInstancePay
     html +
     instanceBonusStatLines(instance, instance?.rift ? item : undefined) +
     riftBandTooltipLines(instance) +
+    riftforgedBandTooltipLines(instance) +
     itemAffixTooltipLines(resolved) +
     riftGemTooltipLines(item) +
+    riftforgedItemTooltipLines(item) +
     itemRatingTooltipLines(resolved)
   );
 }

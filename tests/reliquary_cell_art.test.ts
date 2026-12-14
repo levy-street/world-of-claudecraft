@@ -202,6 +202,7 @@ describe('title relics resolve the deed crest', () => {
       'pvp_flag_6h',
       'pvp_flag_24h',
       'pvp_flag_168h',
+      'dgn_master_of_the_rift',
     ]);
     for (const id of pending) {
       expect(DEED_ART_PENDING.has(id), id).toBe(true);

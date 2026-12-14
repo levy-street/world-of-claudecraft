@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const zh_TW: EnTranslations = {
+  "riftwalk": {
+    "name": "裂隙穿行",
+    "description": "施放裂隙穿行，返回遠灘守望草甸的裂隙熔爐。施法時須佩戴戒指並保持脫離戰鬥。施法時間 10 秒，冷卻時間 15 分鐘。"
+  },
   "referralCards": {
     "title": "推薦好友",
     "subtitle": "攜手冒險，收集印章。",
@@ -5405,6 +5409,92 @@ export const zh_TW: EnTranslations = {
         "upgrade": "已強化{name}。",
         "socket": "已為{name}鑲嵌一顆寶石。",
         "socketReplaced": "已將寶石鑲入{name}；{gem}已被摧毀。"
+      },
+      "band": {
+        "heading": "裂隙鍛造之戒",
+        "forgeIntro": "用一枚裂隙核心和一個戒環框架鍛造裂隙鍛造之戒。",
+        "coreReady": "裂隙核心：已就緒",
+        "coreMissing": "缺少裂隙核心。請向梅莉絲詢問你的任務。",
+        "frameMissing": "戒環框架：缺少。由珠寶匠製作。",
+        "frameOption": "{name}，背包欄位 {slot}",
+        "frameOptionMasterwork": "{name}，背包欄位 {slot}，傑作",
+        "framePickAria": "要使用的戒環框架",
+        "forgeBtn": "鍛造戒指",
+        "recover": "用{core}、一個戒環框架和 {fee} 個裂隙精華重鑄 {rank} 級戒指。",
+        "reframeHeading": "更換框架",
+        "markedFrame": "{quality}傑作（+{amount} 耐力）",
+        "plainFrame": "{quality}（+{amount} 耐力）",
+        "frameCompare": "目前框架：{old}。新框架：{next}。",
+        "frameKeeps": "保留戒指的等級、寶石和附魔。",
+        "loseMark": "你將失去傑作加成。",
+        "loseQuality": "新框架的品質較低。",
+        "replace": "更換框架（{fee} 精華）",
+        "rank": "{rank}級",
+        "gemCap": "可容納最高 {cap} 級的寶石",
+        "consumablesHint": "每次鑲嵌消耗一個寶石托扣，每次取下消耗一個釋放符印。",
+        "socketMain": "主插槽",
+        "socketSecondary": "副插槽",
+        "socketEmpty": "空",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus})，{fee} 精華",
+        "insertPickAria": "要鑲嵌的寶石",
+        "insertBtn": "鑲嵌",
+        "noFittingGems": "背包裡沒有合適的寶石",
+        "removeBtn": "取下（{fee} 精華）",
+        "rankUpLine": "升至 {rank} 級需要{core}和{setting}。升級後可鑲嵌最高 {cap} 級的寶石。",
+        "rankUpBtn": "升級",
+        "rankMax": "已達最高等級",
+        "transmuteHeading": "轉化寶石",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "要轉化的寶石",
+        "transmuteColourAria": "要轉化成的顏色",
+        "transmuteColourUnknown": "{colour}（尚未學會設計圖）",
+        "transmuteFee": "{fee} 精華",
+        "transmuteBtn": "轉化",
+        "transmuteNone": "背包裡沒有可轉化的裂隙寶石。",
+        "shopHeading": "轉化設計圖",
+        "patternPrice": "{price} 精華",
+        "patternKnown": "已學會",
+        "buyBtn": "購買",
+        "colour": {
+          "amber": "琥珀",
+          "ivory": "象牙",
+          "violet": "紫羅蘭",
+          "golden": "金黃",
+          "onyx": "黑瑪瑙",
+          "crimson": "緋紅",
+          "azure": "蔚藍",
+          "verdant": "翠綠"
+        },
+        "reason": {
+          "notFound": "那件物品不在你的背包裡。",
+          "invalid": "熔爐無法這樣做。",
+          "noBand": "你的裂隙鍛造之戒必須在背包裡。",
+          "hasBand": "你已經擁有一枚裂隙鍛造之戒。",
+          "noCore": "你需要一枚裂隙核心。",
+          "noFrame": "你需要一個戒環框架。",
+          "socketFull": "該插槽已鑲有寶石。",
+          "socketEmpty": "該插槽是空的。",
+          "wrongSocket": "該寶石不適合該插槽。",
+          "gemRankCap": "你的戒指還無法容納該等級的寶石。",
+          "noGem": "你沒有這樣的寶石。",
+          "noClasp": "你需要一個寶石托扣。",
+          "noSigil": "你需要一個釋放符印。",
+          "noSetting": "你需要下一等級的裂隙鑲座。",
+          "maxRank": "你的戒指已達最高等級。",
+          "badTransmute": "該寶石無法轉化為該顏色。",
+          "patternUnknown": "你尚未學會該轉化設計圖。",
+          "bagsFull": "你的背包已滿。"
+        },
+        "done": {
+          "forge": "已鍛造你的裂隙鍛造之戒。",
+          "reframe": "已更換戒環框架。",
+          "insert": "已鑲嵌{gem}。",
+          "remove": "已取下{gem}，它已回到你的背包。",
+          "rankUp": "你的戒指現在是 {rank} 級。",
+          "transmute": "已將{gem}轉化為{result}。",
+          "buyPattern": "已購買{name}。"
+        }
       }
     },
     "lootQuality": {
@@ -5422,6 +5512,36 @@ export const zh_TW: EnTranslations = {
       "riftUpgrade": "裂隙強化 {level}/{max}",
       "riftSockets": "裂隙寶石 {used}/{total}",
       "riftGemSocket": "裂隙之戒的鑲嵌加成",
+      "bandOfTranscendence": "超凡之戒",
+      "riftforgedRank": "{rank}級裂隙鍛造之戒",
+      "riftforgedGemCap": "可鑲嵌最高{rank}級的寶石",
+      "riftforgedSocketEmptyMain": "空的主屬性插槽",
+      "riftforgedSocketEmptySecondary": "空的副屬性插槽",
+      "riftforgedSocketGem": "{gem}：{bonus}",
+      "riftforgedGemRank": "{rank}級裂隙寶石",
+      "riftforgedGemMainSocket": "適用於主屬性插槽",
+      "riftforgedGemSecondarySocket": "適用於副屬性插槽",
+      "riftforgedGemBandMin": "在裂隙熔爐中鑲嵌到{rank}級或更高的裂隙鍛造之戒",
+      "riftforgedGemBandOnlyS": "在裂隙熔爐中鑲嵌到S級裂隙鍛造之戒",
+      "riftforgedGemLegacyBand": "也可鑲嵌到裂隙之戒，加成相同",
+      "riftforgedOnePerCharacter": "每個角色限一枚",
+      "riftforgedCoreUse": "在裂隙熔爐中與戒環框架一起鍛造，製成一枚{rank}級裂隙鍛造之戒",
+      "riftforgedCoreSource": "完成梅莉絲的 {rank} 級裂隙競速任務，即可獲得這枚核心。",
+      "riftforgedUpgradeCore": "在裂隙熔爐中將這枚核心與{setting}一起使用，將戒指升至 {rank} 級。",
+      "riftforgedRecovery": "若遺失了 {rank} 級戒指，帶上這枚核心、一個戒環框架和 {fee} 個裂隙精華到熔爐重鑄。",
+      "riftforgedReplace": "花費 {fee} 個裂隙精華為現有戒指更換框架。品質和傑作標記均以新框架為準。",
+      "riftforgedNeedsCore": "還會消耗裂隙鍛匠的任務獎勵{core}。",
+      "riftforgedFrameUse": "在裂隙熔爐中與裂隙核心一起鍛造，製成一枚{rank}級裂隙鍛造之戒",
+      "riftforgedFrameCarry": "戒指會保留此框架的傑作標記和品質。傑作標記使耐力提高{value}點。",
+      "riftforgedSettingUse": "在裂隙熔爐中將你的裂隙鍛造之戒從{from}級提升到{to}級",
+      "riftforgedSettingResult": "戒指獲得{value}點耐力，可鑲嵌最高{cap}級的寶石，並保留已鑲嵌的寶石",
+      "riftforgedClaspUse": "在裂隙熔爐中將寶石鑲嵌到你的裂隙鍛造之戒時消耗",
+      "riftforgedSigilUse": "在裂隙熔爐中從你的裂隙鍛造之戒取下寶石時消耗。寶石會回到你的背包。",
+      "riftforgedEssenceFee": "每次使用還需花費{min}到{max}個裂隙精華，取決於寶石等級",
+      "riftforgedPatternUse": "使用：學會在裂隙熔爐中將裂隙寶石轉化為同等級的{colour}寶石",
+      "riftforgedPatternRequires": "學習需要珠寶設計。學會後永久有效。",
+      "riftforgedPatternNoLowRank": "D級和C級寶石無法轉化為{colour}寶石",
+      "riftforgedTransmuteFee": "每次轉化花費{min}到{max}個裂隙精華，取決於寶石等級",
       "statEnchanted": "+{value} {stat}（附魔）",
       "enchantedFallback": "已附魔",
       "partyTradeWindow": "在接下來的{time}內，你可以將此物品交易給共同獲得該掉落的玩家。裝備後交易期限即告結束。",
@@ -10566,9 +10686,9 @@ export const zh_TW: EnTranslations = {
       "raceHeading": "首殺競速",
       "raceBody": "王國裡的每一支隊伍都能同時攻打同一道裂隙，各自在自己的複本裡進行，而只有第一個打倒最底下那個東西的隊伍能封印它。當一支隊伍獲勝，全王國都會聽見他們的名字與所用的時間，進入的通道也隨之在他們身後關上。輸掉這場競速並不會終結你的旅程：你的複本依然開著，最底下那個東西照樣會倒在你手上，你也依然能靠自己的本事走出來。它奪走的，是通關本該給你的一切。首領絕不會為第二名的隊伍留下任何東西，因此你帶回家的，就只有沿路從怪物身上掉落的那些，再無其他。功績之書仍然會計入這次通關，因為你確實把那東西放倒了。這是遊戲裡唯一一場你可能連贏家的面都沒見過就輸掉的競速。",
       "rewardsHeading": "你帶得出來的東西",
-      "rewardsBody": "封印一道裂隙，而不只是從裡頭活著出來，才是有報酬的那件事。搶先把裂隙打下來，它的報酬會比照與其等級相當的副本內容，因此愈難的等級愈值得這趟辛苦。封印同時會把一枚裂隙之戒交到在場每一個人手上，依你職業的定位裁製，並專屬於你，另外還會在你的背包裡留下裂隙精華與裂隙寶石。除了回家的路之外，最底下那個東西還會留下一只封印寶櫃，供你的隊伍撬開取得額外戰利品，用的正是你在秘探寶箱那裡熟悉的「轉珠之路」開鎖，因此手法乾淨、有耐性的一次，會比匆忙硬闖賺得更多。這一切都不會落到第二名的隊伍手上：輸掉競速，你只會留下沿路從怪物身上掉落的東西。功績之書是唯一的例外，無論輸贏它都會記下你的通關，其中一項功績表彰你封印的第一道裂隙，另一項則表彰你放倒的 S 級裂隙。",
+      "rewardsBody": "只有率先封印裂隙的隊伍才能拿到競速獎勵。等級越高，挑戰越難，獎勵也越好。每位勝者都能獲得裂隙精華，並有機會獲得裂隙寶石。首領有時還會掉落轉化設計圖或一件寶庫裝備。隊伍也可以用撬開秘探寶箱時學會的轉珠之路技巧，打開歸途旁的密封寶箱，獲得額外戰利品。落敗的隊伍只能帶走沿途怪物掉落的物品。無論輸贏，功績之書都會記錄通關。首次封印裂隙和通關 S 級裂隙各有一項功績。",
       "forgeHeading": "裂隙熔爐",
-      "forgeBody": "首次通關排位裂隙鑄造的戒指，在你拿到手時還沒有完工。裂隙鍛匠梅莉絲在遠灘的守望草甸、沿岸上行離開鷗港後的破裂學者身旁守著一座熔爐，她會一步步提升戒指的物品等級，並把裂隙掉落的彩色寶石鑲進插槽，每種顏色對應一項戰鬥評級。插槽已滿的戒指會用新寶石替換最早鑲嵌的那顆，所以日後還能重新調整。這一切都以裂隙精華和裂隙寶石支付，它們是裂隙首領掉落、可自由交易的熔爐貨幣，所以缺的精華可以請朋友遞給你。帶去之前先把戒指卸下：她只處理背包裡的東西，而且除非你站在她的熔爐旁，否則她什麼都不會做。",
+      "forgeBody": "達到 20 級後，從鷗港沿岸前往遠灘的守望草甸，找裂隙鍛匠梅莉絲接取任務。贏得 C 級裂隙競速後，回去領取裂隙核心。帶上珠寶匠製作的戒環框架，就能鍛造裂隙鍛造之戒。每次升級都需要下一級競速任務獎勵的核心，以及銘文師製作的同級裂隙鑲座。佩戴傳說品質的超凡之戒可施放裂隙穿行，回到熔爐旁。梅莉絲還能更換框架，或幫你按原等級重鑄遺失的戒指。每枚戒指都有兩個主屬性插槽和兩個戰鬥評級插槽。贏得裂隙競速有機會獲得從破裂到超凡各級的裂隙寶石，均可交易。鑲嵌寶石消耗寶石托扣，取下寶石消耗釋放符印。所需的裂隙精華數量取決於寶石等級。學會轉化設計圖後，梅莉絲可以將寶石變為圖中指定的顏色。每個角色只能擁有一枚裂隙鍛造之戒，且戒指與角色綁定。舊的裂隙之戒仍可使用，也能鑲嵌原來的三種寶石。請先卸下戒指放進背包，再到梅莉絲的熔爐旁操作。",
       "trackerHeading": "螢幕上的追蹤條",
       "trackerBody": "在裡頭的時候，螢幕上一小條資訊會讓你隨時掌握方位：你在第幾層、總共幾層，以及一個即時倒數。仔細讀那個倒數，因為它並不是你的旅程剩下的時間。它是外面世界那道入口對新隊伍關閉的時間。只要你已經進來了，你的隊伍就能照自己的節奏把這道裂隙走完，不論花多久。"
     },
@@ -10910,7 +11030,7 @@ export const zh_TW: EnTranslations = {
       "bagsSort": "當背包變亂時，背包視窗中的「整理」按鈕一按就能把它收拾乾淨。同一種物品的零散堆疊會被合併，所有東西也會依好讀的順序重新排列：武器與護甲在前，接著是背包、消耗品、工具與坐騎，然後是製作材料，每一種優質材料都緊挨著它的普通版本，再來是任務物品，最後才是灰色雜物，讓你一眼看出該賣掉什麼。過程中絕不會憑空產生或遺失任何東西，只是重新排列，因此隨時按下都很安全。",
       "requiredLevelBody": "有些裝備還帶著需求等級，會顯示在物品提示上。你在任何等級都可以拾取、購買或收下這樣一件裝備，但要等你達到那個等級才穿得上。這項需求取決於裝備的來源，而不只是它的顏色，因此一件你在自己的等級贏得的稀有裝備，通常可以馬上穿上；而一件來自遠高於你的層級的傳承品，則會待在你的背包裡等你追上。",
       "sourcesHonor": "榮譽是與其他玩家作戰所得的報酬，而榮譽軍需官，也就是東溪的怒焰與高望的戰帥德拉文·科爾，掌管著只有榮譽買得到的戰爭商店：整套護甲家族、飾品，以及沒有任何錢幣商人販售的武器。競技場頁面說明榮譽本身如何賺取。",
-      "sourcesRifts": "到了等級上限之後，裂隙會再添一處來源，而裂隙是一場競賽：最先通關的隊伍贏得它的獎勵。首次通關除了這趟征程留下的一切之外，還會另外給予裝備，其中包括一枚依你職業定位裁製的裂隙之戒，那是世界上其他任何地方都找不到的戒指。第二支完成的隊伍仍然完成了自己的征程，也保有通關的紀錄；他們失去的只是首次通關的獎勵。裂隙頁面說明這場競賽本身。",
+      "sourcesRifts": "達到等級上限後，裂隙競速也是裝備的來源。率先通關的隊伍除了沿途的戰利品，還能獲得額外獎勵。接取裂隙鍛匠梅莉絲的任務後，贏得對應等級的競速就能向她領取核心，鍛造或升級裂隙鍛造之戒。其他隊伍也能完成挑戰並獲得通關記錄。詳情請參閱裂隙頁面。",
       "bindOnTradeBody": "同樣的想法還有一個較寬鬆的版本：有些東西是交易時綁定，意思是它們只能易手一次，之後便屬於收下它的人。受委託製作的成品會在製作者交出時綁定。遵循這條規則的副本絕不會出現在市場或郵驛上，因為那兩者都是匿名的；它要麼當面遞出，要麼哪兒也去不了，而一旦遞了出去，它就綁定了。物品提示會寫明一件裝備遵循哪條規則，所以在你打算轉賣之前先確認一下。",
       "cosmeticsWeapons": "武器外觀是第三條路線，它們改變的是你所攜帶之物，而非攜帶的人。一款外觀會為一種武器類型重新上色，因此這副外貌會跟著你當前裝備的劍、法杖或弓，而且絕不會影響武器的屬性、攻擊距離或速度。武器外觀以整個帳號為單位解鎖，而非單一角色，並和其他一切一樣分成帶有稀有度層級的收藏。它們在兵器庫的賽季收藏中提供，而不是在世界中拾獲；設定它們的地方同樣是兵器庫，每種武器類型設定一款，而不是在外觀欄位設定。站在你身旁的每個人都看得見你所佩戴的外觀。",
       "soulboundBodyBound": "少數特殊獎勵是靈魂綁定的，從你掙得它們的那一刻起便與你的角色綁定。靈魂綁定的物品無法交易、無法郵寄、無法賣給商人，也無法在市場上架；它只屬於你，別無他人。這一點守護著英雄徽記這類珍貴的憑證，也涵蓋每一件以榮譽購得的戰爭裝備，因此一套玩家對戰的行頭只由掙得它的那個角色穿戴。你從世界中贏得的大多數裝備，仍然可以自由交易、販售或分享。"
@@ -14552,6 +14672,14 @@ export const zh_TW: EnTranslations = {
       "forgeEnchanted": "{name} 的裂隙附魔已完成。",
       "forgeSocketed": "已為 {name} 鑲嵌裂隙寶石。",
       "forgeGemReplaced": "已為 {name} 更換裂隙寶石：{gem} 已被摧毀。",
+      "bandForged": "裂隙之戒已鍛造：{name}。",
+      "bandGemInserted": "裂隙寶石已鑲入 {name}：{gem}。",
+      "bandGemRemoved": "已從 {name} 取下裂隙寶石：{gem}。",
+      "bandRankUp": "裂隙之戒已升級：{name} 現為 {rank} 級。",
+      "bandGemTransmuted": "裂隙寶石已轉化：{gem} 轉化為 {result}。",
+      "bandPatternBought": "已購買裂隙設計圖：{name}。",
+      "bandPatternLearned": "已學會裂隙轉化設計圖：{name}。",
+      "spoilsMailed": "你的背包已滿，所以渡鴉把你的裂隙戰利品送到了你的郵箱。",
       "detonateGlacialGrave": "冰川之墓引爆！",
       "detonateAbsoluteZero": "絕對零度爆發！",
       "detonateMagmaWell": "岩漿泉噴湧！",
@@ -24693,6 +24821,204 @@ export const zh_TW: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "南瓜燈烏鴉羽毛"
       },
+      "riftforged_band": {
+        "name": "裂隙鍛造之戒"
+      },
+      "rift_core": {
+        "name": "裂隙核心"
+      },
+      "condensed_rift_core": {
+        "name": "凝縮裂隙核心"
+      },
+      "resonating_rift_core": {
+        "name": "共鳴裂隙核心"
+      },
+      "prismatic_rift_core": {
+        "name": "稜彩裂隙核心"
+      },
+      "riftforged_band_frame": {
+        "name": "戒環框架"
+      },
+      "rift_setting_b": {
+        "name": "裂隙鑲座：B級"
+      },
+      "rift_setting_a": {
+        "name": "裂隙鑲座：A級"
+      },
+      "rift_setting_s": {
+        "name": "裂隙鑲座：S級"
+      },
+      "bezel_clasp": {
+        "name": "寶石托扣"
+      },
+      "releasing_sigil": {
+        "name": "釋放符印"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "設計：轉化為琥珀寶石"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "設計：轉化為象牙寶石"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "設計：轉化為紫羅蘭寶石"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "設計：轉化為金黃寶石"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "設計：轉化為黑瑪瑙寶石"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "設計：轉化為緋紅寶石"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "設計：轉化為蔚藍寶石"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "設計：轉化為翠綠寶石"
+      },
+      "rift_gem_amber_d": {
+        "name": "碎裂的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_d": {
+        "name": "碎裂的象牙裂隙寶石"
+      },
+      "rift_gem_violet_d": {
+        "name": "碎裂的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_d": {
+        "name": "碎裂的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_d": {
+        "name": "碎裂的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_amber_c": {
+        "name": "渾濁的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_c": {
+        "name": "渾濁的象牙裂隙寶石"
+      },
+      "rift_gem_violet_c": {
+        "name": "渾濁的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_c": {
+        "name": "渾濁的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_c": {
+        "name": "渾濁的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_amber_b": {
+        "name": "未切割的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_b": {
+        "name": "未切割的象牙裂隙寶石"
+      },
+      "rift_gem_violet_b": {
+        "name": "未切割的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_b": {
+        "name": "未切割的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_b": {
+        "name": "未切割的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_b": {
+        "name": "未切割的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_b": {
+        "name": "未切割的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_b": {
+        "name": "未切割的翠綠裂隙寶石"
+      },
+      "rift_gem_amber": {
+        "name": "琥珀裂隙寶石"
+      },
+      "rift_gem_ivory": {
+        "name": "象牙裂隙寶石"
+      },
+      "rift_gem_violet": {
+        "name": "紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden": {
+        "name": "金黃裂隙寶石"
+      },
+      "rift_gem_onyx": {
+        "name": "黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_amber_s": {
+        "name": "非凡的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_s": {
+        "name": "非凡的象牙裂隙寶石"
+      },
+      "rift_gem_violet_s": {
+        "name": "非凡的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_s": {
+        "name": "非凡的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_s": {
+        "name": "非凡的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_s": {
+        "name": "非凡的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_s": {
+        "name": "非凡的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_s": {
+        "name": "非凡的翠綠裂隙寶石"
+      },
+      "rift_gem_amber_ss": {
+        "name": "華美的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "華美的象牙裂隙寶石"
+      },
+      "rift_gem_violet_ss": {
+        "name": "華美的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_ss": {
+        "name": "華美的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "華美的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "華美的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_ss": {
+        "name": "華美的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "華美的翠綠裂隙寶石"
+      },
+      "rift_gem_amber_sss": {
+        "name": "超凡的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "超凡的象牙裂隙寶石"
+      },
+      "rift_gem_violet_sss": {
+        "name": "超凡的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_sss": {
+        "name": "超凡的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "超凡的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "超凡的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_sss": {
+        "name": "超凡的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "超凡的翠綠裂隙寶石"
+      },
       "membership_staff": {
         "name": "萬變法杖"
       },
@@ -27573,7 +27899,7 @@ export const zh_TW: EnTranslations = {
       "riftwright_maelis": {
         "name": "裂隙鍛匠梅莉絲",
         "title": "裂隙熔爐大師",
-        "greeting": "裂隙之戒記得造就它的那道裂隙，{className}。把戒指和裂隙散落的精華帶來，我會教它記住更多。"
+        "greeting": "裂隙留下的不只是廢墟，{className}。等你到 20 級，就能接受我的試煉。每贏得一個等級的裂隙競速，就回來領取對應的核心。先請珠寶匠做個戒環框架。往後每次升級都需要一枚核心和銘文師製作的裂隙鑲座。要是弄丟了核心，打開熔爐就能補領。我動手時，記得把戒指放在背包裡。"
       },
       "npc_rift_watch_quartermaster": {
         "name": "軍需官維倫",
@@ -29818,6 +30144,86 @@ export const zh_TW: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "現實的裂痕",
+        "text": "把手懸在鐵砧上方，{playerName}。感覺到那股牽引力了嗎？每道裂隙封合時，都會留下自己的一小部分。去贏得一場 C 級裂隙競速，我會在守望草甸替你接住最後那點火花。",
+        "completion": "瞧，還熱著呢。找珠寶匠做個戒環框架。把它和這枚裂隙核心帶到我的熔爐旁，咱們給那點火花安個家。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 C 級裂隙競速"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "裂隙淬煉",
+        "text": "看見金屬上那道細如發絲的裂紋了嗎？一枚更強的核心就能把它彌合。去贏得一場 B 級裂隙競速，趁鐵砧還在嗡嗡作響時回來。",
+        "completion": "封得漂亮，{playerName}。用銘文師製作的 B 級裂隙鑲座，把這枚凝縮裂隙核心嵌進戒指裡。寶石留在原處就好。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 B 級裂隙競速"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "帷幕之外",
+        "text": "從前，我總能從裂隙裡聽到鷗港的鐘聲。如今，那鐘聲卻來自我從未見過的地方。去搶先封印一道 A 級裂隙，把那聲音帶回守望草甸。",
+        "completion": "你也聽到了？這枚共鳴裂隙核心裡還留著鐘聲的回響。帶上銘文師製作的 A 級裂隙鑲座和你的戒指，到熔爐旁來吧。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 A 級裂隙競速"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "裂隙之心",
+        "text": "我還有最後一招要教你。你封印過的每一道裂隙都記得回家的路。去贏得一場 S 級裂隙競速，我就教你怎麼走。",
+        "completion": "看看這枚稜彩裂隙核心裡面。那是咱們的草甸。用銘文師製作的 S 級裂隙鑲座，把核心鍛進戒指。無論你走到哪裡，裂隙穿行都能帶你回到我們身邊。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 S 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 C 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 5 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 C 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 5 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 C 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 B 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 10 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 B 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 10 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 B 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 A 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 15 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 A 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 15 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 A 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 S 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 20 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 S 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 20 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 S 級裂隙競速"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "跑過試煉跑道",
         "text": "谷地敬重的每一雙腿，都是先從這幾條跑道跑出來的，{playerName}。沿第一條跑道向西走到旗幟處，原地轉過身來，沿南邊的跑道走到第二面旗，最後沿末尾的跑道橫移到紅旗處。旗幟要按順序經過；螢幕上方的卡片會隨時告訴你該按哪個鍵。監工佩爾在跑道盡頭掐著每一趟的錶：等紅旗被你甩在身後，他就站在那裡等著收你的成績。",
@@ -30957,6 +31363,16 @@ export const zh_TW: EnTranslations = {
         "sender": "渡鴉郵局",
         "subject": "你的世界任務獎勵",
         "body": "你獲得這份世界任務獎勵時背包已滿，所以渡鴉把它送到了這裡。騰出空間後，可在任意渡鴉石柱領取。\n\n- 渡鴉郵局"
+      },
+      "rift_spoils": {
+        "sender": "渡鴉郵局",
+        "subject": "裂隙戰利品",
+        "body": "你的隊伍攻克裂隙時你的背包已滿，所以渡鴉把你的戰利品送到了這裡。騰出空間後，可在任意渡鴉石柱領取。\n\n- 渡鴉郵局"
+      },
+      "rift_gems_returned": {
+        "sender": "渡鴉郵局",
+        "subject": "你的裂隙寶石",
+        "body": "你捨棄裂隙鍛造之戒時背包已滿，所以渡鴉把戒上的寶石送到了這裡。騰出空間後，可在任意渡鴉石柱領取。\n\n- 渡鴉郵局"
       }
     },
     "itemSets": {

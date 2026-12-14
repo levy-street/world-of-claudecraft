@@ -18,8 +18,8 @@
 // Determinism: the only randomness is ONE ctx.rng.int draw per credited
 // eligible boss kill, and the call site (combat/damage.ts handleDeath) sits
 // AFTER ctx.rollLoot returns, so the draw appends to the tick's sequence and
-// never reorders loot rolls. The rift arm is deliberately draw-free, matching
-// addRiftProgressionLoot's documented no-draw contract.
+// never reorders loot rolls. The rift arm is deliberately draw-free, so it
+// never shifts the rift first-clear reward draws.
 //
 // Daily and weekly boundaries: everything keys on ctx.resetDay (the
 // realm-local reset window; '' = no calendar known, nothing rolls over, the
