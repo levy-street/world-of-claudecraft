@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   CHAT_ITEM_LINK_REF_LEN,
+  CHAT_LINK_BOUND_SENTINEL,
   chatItemLinkFor,
   chatItemLinkRef,
   chatItemLinksInText,
@@ -53,9 +54,23 @@ describe('chatLinkInstanceView: what a chat link shows other players', () => {
       rolled: { quality: 'legendary', stats: { str: 7 } },
       enchant: 'enchant_weapon_might',
       signer: 'Aleph',
-      boundTo: 12,
+      boundTo: CHAT_LINK_BOUND_SENTINEL,
       bindOnTrade: true,
     });
+  });
+
+  it('states that a copy is bound but never whose entity it bound to', () => {
+    const a = chatLinkInstanceView({ name: 'Dawnsplitter', boundTo: 12 });
+    const b = chatLinkInstanceView({ name: 'Dawnsplitter', boundTo: 4077 });
+    expect(a).toEqual({ name: 'Dawnsplitter', boundTo: 0 });
+    expect(JSON.stringify(a)).not.toContain('12');
+    // the bound holder never reaches the fingerprint either
+    expect(chatItemLinkRef(BLADE, { name: 'Dawnsplitter', boundTo: 12 })).toBe(
+      chatItemLinkRef(BLADE, { name: 'Dawnsplitter', boundTo: 4077 }),
+    );
+    expect(b).toEqual(a);
+    // a re-projection on the reader keeps the sentinel
+    expect(chatLinkInstanceView(a!)).toEqual(a);
   });
 
   it('is null for a copy with nothing public to show', () => {

@@ -53,6 +53,10 @@ export interface ChatItemLink {
   instance: ItemInstancePayload;
 }
 
+/** The `boundTo` every bound copy carries in a link view: the tooltip states
+ *  only that a copy is bound, never to whom. */
+export const CHAT_LINK_BOUND_SENTINEL = 0;
+
 /** The part of a copy a chat link shows to other players: the inspect
  *  allowlist (publicInstanceView: signer, enchant, rolled stats and quality,
  *  legendary name, Perfected, loot quality, Rift rank and gems) plus whether
@@ -63,7 +67,9 @@ export function chatLinkInstanceView(
 ): ItemInstancePayload | null {
   if (!instance || typeof instance !== 'object') return null;
   const view = publicInstanceView(instance);
-  if (typeof instance.boundTo === 'number') view.boundTo = instance.boundTo;
+  // Only THAT the copy is bound is public; whose entity id it bound to stays
+  // private, as on the inspect wire, so every bound copy shows one sentinel.
+  if (typeof instance.boundTo === 'number') view.boundTo = CHAT_LINK_BOUND_SENTINEL;
   if (instance.bindOnTrade === true) view.bindOnTrade = true;
   return Object.keys(view).length > 0 ? view : null;
 }
