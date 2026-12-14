@@ -3413,7 +3413,7 @@
       "tick": 60,
       "time": 3,
       "nextId": 1060,
-      "state": "86f5ee67",
+      "state": "482c4e6f",
       "events": "4937efdb",
       "rng": {
         "draws": 462,
@@ -3424,7 +3424,7 @@
       "tick": 67,
       "time": 3.35,
       "nextId": 1060,
-      "state": "861a7276",
+      "state": "a0996756",
       "events": "741638a5",
       "rng": {
         "draws": 525,
@@ -3557,11 +3557,23 @@
             },
             {
               "count": 5,
-              "itemId": "rift_essence"
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 5,
+                  "source": {}
+                }
+              ]
             },
             {
               "count": 1,
-              "itemId": "rift_gem_ivory_sss"
+              "itemId": "rift_gem_ivory_sss",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
             },
             {
               "count": 2,
@@ -4256,7 +4268,7 @@
       "tick": 67,
       "time": 3.35,
       "nextId": 1060,
-      "state": "861a7276",
+      "state": "a0996756",
       "events": "741638a5",
       "rng": {
         "draws": 525,
@@ -4389,11 +4401,23 @@
             },
             {
               "count": 5,
-              "itemId": "rift_essence"
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 5,
+                  "source": {}
+                }
+              ]
             },
             {
               "count": 1,
-              "itemId": "rift_gem_ivory_sss"
+              "itemId": "rift_gem_ivory_sss",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
             },
             {
               "count": 2,
