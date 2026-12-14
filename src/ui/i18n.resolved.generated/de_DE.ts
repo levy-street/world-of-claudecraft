@@ -855,7 +855,7 @@ export const de_DE: EnTranslations = {
       "seals": "Laternensiegel: {count}",
       "resetIn": "Neue Aufträge in {time}",
       "resetSoon": "Neue Aufträge bei der nächsten wöchentlichen Zurücksetzung",
-      "contractsIntro": "Drei Aufträge pro Woche, dieselben für jeden Abenteurer des Realms. Keine Unterschrift nötig: Schließe einen ab und seine Siegel landen direkt in deinen Taschen, einmal pro Woche.",
+      "contractsIntro": "Drei Aufträge pro Woche, dieselben für jeden Abenteurer des Realms. Keine Unterschrift nötig: Schließe einen ab und seine Siegel werden dir direkt ausgezahlt, einmal pro Woche.",
       "kinds": {
         "boss": "Kopfgeld",
         "heroic": "Heroischer Abschluss",
@@ -904,7 +904,7 @@ export const de_DE: EnTranslations = {
         "cardProgress": "{done}/{total} diese Woche",
         "rewardLine": "Belohnung: {reward}",
         "stamp": "Besiegelt",
-        "sealsTip": "Laternensiegel gibt es für die wöchentlichen Aufträge der Laternenhalle. Sie können nur bei Rüstmeister Garrick Holt ausgegeben werden und sind an dich gebunden."
+        "sealsTip": "Laternensiegel gibt es für die wöchentlichen Aufträge der Laternenhalle. Sie können nur bei Rüstmeister Garrick Holt ausgegeben werden. Sie sind eine an dich gebundene Währung und belegen keinen Taschenplatz."
       },
       "shop": {
         "stockLabel": "Garrick Holts Waren",
@@ -3683,7 +3683,7 @@ export const de_DE: EnTranslations = {
       "delveMark": "Tiefgang-Marke",
       "wocToken": "WoC-Token",
       "heroicMarkNote": "Heroische Dungeons . beim heroischen Quartiermeister ausgeben",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Wöchentliche Aufträge der Laternenhalle . beim Rüstmeister der Gilde ausgeben",
       "honorNote": "Schlachtfelder, die Arena und Weltquests",
       "delveMarkNote": "Abgeschlossene Tiefgänge",
       "wocTokenNote": "Guthaben der verknüpften Wallet",

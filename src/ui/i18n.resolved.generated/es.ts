@@ -855,7 +855,7 @@ export const es: EnTranslations = {
       "seals": "Sellos del farol: {count}",
       "resetIn": "Nuevos contratos en {time}",
       "resetSoon": "Nuevos contratos en el próximo reinicio semanal",
-      "contractsIntro": "Tres contratos por semana, los mismos para todos los aventureros del reino. No hace falta firmar: completa uno y sus sellos irán directamente a tus bolsas, una vez por semana.",
+      "contractsIntro": "Tres contratos por semana, los mismos para todos los aventureros del reino. No hace falta firmar: completa uno y sus sellos se te pagarán directamente, una vez por semana.",
       "kinds": {
         "boss": "Recompensa por captura",
         "heroic": "Completar en heroico",
@@ -904,7 +904,7 @@ export const es: EnTranslations = {
         "cardProgress": "{done}/{total} esta semana",
         "rewardLine": "Recompensa: {reward}",
         "stamp": "Sellado",
-        "sealsTip": "Los sellos del farol se obtienen por los contratos semanales del Salón del Farol y solo se gastan con Garrick Holt, el intendente. Están ligados a ti."
+        "sealsTip": "Los sellos del farol se obtienen por los contratos semanales del Salón del Farol y solo se gastan con Garrick Holt, el intendente. Son una moneda ligada a ti y no ocupan espacio en las bolsas."
       },
       "shop": {
         "stockLabel": "Mercancía de Garrick Holt",
@@ -3683,7 +3683,7 @@ export const es: EnTranslations = {
       "delveMark": "Marca de expedición",
       "wocToken": "Ficha WoC",
       "heroicMarkNote": "Mazmorras heroicas . gástala con el intendente heroico",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Contratos semanales del Salón del Farol . gástalos con el intendente de la hermandad",
       "honorNote": "Campos de batalla, la arena y misiones de mundo",
       "delveMarkNote": "Expediciones completadas",
       "wocTokenNote": "Saldo de la cartera vinculada",

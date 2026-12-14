@@ -855,7 +855,7 @@ export const cs_CZ: EnTranslations = {
       "seals": "Lucernové pečeti: {count}",
       "resetIn": "Nové zakázky za {time}",
       "resetSoon": "Nové zakázky při příštím týdenním resetu",
-      "contractsIntro": "Tři zakázky týdně, stejné pro každého dobrodruha v říši. Nemusíš se zapisovat: dokonči zakázku a její pečeti dostaneš rovnou do brašen, jednou za týden.",
+      "contractsIntro": "Tři zakázky týdně, stejné pro každého dobrodruha v říši. Nemusíš se zapisovat: dokonči zakázku a její pečeti ti budou vyplaceny rovnou, jednou za týden.",
       "kinds": {
         "boss": "Odměna za hlavu",
         "heroic": "Hrdinské dokončení",
@@ -904,7 +904,7 @@ export const cs_CZ: EnTranslations = {
         "cardProgress": "{done}/{total} tento týden",
         "rewardLine": "Odměna: {reward}",
         "stamp": "Zapečetěno",
-        "sealsTip": "Lucernové pečeti získáváš za týdenní zakázky Síně luceren a utrácíš je pouze u zásobovače Garricka Holta. Jsou vázané na tebe."
+        "sealsTip": "Lucernové pečeti získáváš za týdenní zakázky Síně luceren a utrácíš je pouze u zásobovače Garricka Holta. Jsou to měna vázaná na tebe a nezabírají místo v brašně."
       },
       "shop": {
         "stockLabel": "Nabídka Garricka Holta",
@@ -3683,7 +3683,7 @@ export const cs_CZ: EnTranslations = {
       "delveMark": "Výpravní žeton",
       "wocToken": "WoC Token",
       "heroicMarkNote": "Hrdinské dungeony . utrácej u hrdinského intendanta",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Týdenní zakázky Síně luceren . utrácej u cechovního zásobovače",
       "honorNote": "Bitevní pole, aréna a světové úkoly",
       "delveMarkNote": "Dokončené výpravy",
       "wocTokenNote": "Zůstatek propojené peněženky",

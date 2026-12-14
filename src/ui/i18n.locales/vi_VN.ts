@@ -625,6 +625,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Chiến Trường, Đấu Trường và Nhiệm Vụ Thế Giới',
   'hudChrome.currencies.intro':
     'Không có cái nào chiếm chỗ túi. Tiền xu vẫn ở túi của bạn như mọi khi.',
+  'hudChrome.currencies.lanternSealNote':
+    'Hợp đồng hằng tuần của Sảnh Đèn Lồng . tiêu tại quân nhu bang hội',
   'hudChrome.currencies.lifetime': 'Trọn Đời {amount}',
   'hudChrome.currencies.walletNotLinked': 'Không có ví nào được liên kết',
   'hudChrome.currencies.wocPreview': 'Xem trước số dư, chưa được xác minh',
@@ -23181,7 +23183,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Hợp Đồng Tuần Này',
   'hudChrome.guildHall.board.rewardLine': 'Phần thưởng: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Ấn Đèn Lồng được trả cho hợp đồng hằng tuần của Sảnh Đèn Lồng, chỉ tiêu tại quân nhu Garrick Holt. Chúng gắn với bạn.',
+    'Ấn Đèn Lồng được trả cho hợp đồng hằng tuần của Sảnh Đèn Lồng, chỉ tiêu tại quân nhu Garrick Holt. Chúng là tiền tệ gắn với bạn và không chiếm chỗ túi.',
   'hudChrome.guildHall.board.stamp': 'Đã Đóng Ấn',
   'hudChrome.guildHall.board.weekProgress': 'Tuần này: hoàn thành {done}/{total} hợp đồng',
   'hudChrome.guildHall.board.weekProgressAria': 'Hợp Đồng Hoàn Thành Tuần Này',
@@ -23199,7 +23201,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Hoàn thành hợp đồng: {contract}. Bạn nhận {count} Ấn Đèn Lồng.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Ba hợp đồng mỗi tuần, giống nhau cho mọi nhà thám hiểm trên máy chủ. Không cần ký: hoàn thành một hợp đồng, ấn sẽ vào thẳng túi, mỗi hợp đồng một lần mỗi tuần.',
+    'Ba hợp đồng mỗi tuần, giống nhau cho mọi nhà thám hiểm trên máy chủ. Không cần ký: hoàn thành một hợp đồng, ấn sẽ được trả thẳng cho bạn, mỗi hợp đồng một lần mỗi tuần.',
   'hudChrome.guildHall.emptyBoard': 'Bảng đang được viết lại. Quay lại sau khi đặt lại tuần.',
   'hudChrome.guildHall.goals.boss': 'Hạ {boss} trong {dungeon}, ở bất kỳ độ khó nào.',
   'hudChrome.guildHall.goals.heroic':

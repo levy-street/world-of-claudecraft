@@ -855,7 +855,7 @@ export const nl_NL: EnTranslations = {
       "seals": "Lantaarnzegels: {count}",
       "resetIn": "Nieuwe contracten over {time}",
       "resetSoon": "Nieuwe contracten bij de volgende wekelijkse herstart",
-      "contractsIntro": "Drie contracten per week, dezelfde voor elke avonturier in het rijk. Tekenen hoeft niet: voltooi er één en de zegels gaan direct naar je tassen, eenmaal per week.",
+      "contractsIntro": "Drie contracten per week, dezelfde voor elke avonturier in het rijk. Tekenen hoeft niet: voltooi er één en de zegels worden direct aan je uitbetaald, eenmaal per week.",
       "kinds": {
         "boss": "Premie",
         "heroic": "Heroïsche voltooiing",
@@ -904,7 +904,7 @@ export const nl_NL: EnTranslations = {
         "cardProgress": "{done}/{total} deze week",
         "rewardLine": "Beloning: {reward}",
         "stamp": "Verzegeld",
-        "sealsTip": "Lantaarnzegels worden betaald voor de wekelijkse contracten van Lantaarnhal en zijn alleen te besteden bij kwartiermeester Garrick Holt. Ze zijn aan jou gebonden."
+        "sealsTip": "Lantaarnzegels worden betaald voor de wekelijkse contracten van Lantaarnhal en zijn alleen te besteden bij kwartiermeester Garrick Holt. Ze zijn een valuta die aan jou gebonden is en nemen geen rugzakruimte in beslag."
       },
       "shop": {
         "stockLabel": "Voorraad van Garrick Holt",
@@ -3683,7 +3683,7 @@ export const nl_NL: EnTranslations = {
       "delveMark": "Delve-embleem",
       "wocToken": "WoC-token",
       "heroicMarkNote": "Heroïsche kerkers . besteed bij de heroïsche kwartiermeester",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Wekelijkse contracten van Lantaarnhal . besteed bij de kwartiermeester van de gilde",
       "honorNote": "Slagvelden, de arena en wereldquests",
       "delveMarkNote": "Delves voltooid",
       "wocTokenNote": "Gekoppeld portefeuillesaldo",

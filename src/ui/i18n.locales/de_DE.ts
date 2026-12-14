@@ -1130,6 +1130,8 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Schlachtfelder, die Arena und Weltquests',
   'hudChrome.currencies.intro':
     'Keine davon belegt Taschenplatz. Münze bleibt wie gewohnt in deiner Tasche.',
+  'hudChrome.currencies.lanternSealNote':
+    'Wöchentliche Aufträge der Laternenhalle . beim Rüstmeister der Gilde ausgeben',
   'hudChrome.currencies.lifetime': 'Insgesamt {amount}',
   'hudChrome.currencies.walletNotLinked': 'Keine Wallet verknüpft',
   'hudChrome.currencies.wocPreview': 'Vorschau-Guthaben, noch nicht bestätigt',
@@ -22027,7 +22029,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Aufträge dieser Woche',
   'hudChrome.guildHall.board.rewardLine': 'Belohnung: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Laternensiegel gibt es für die wöchentlichen Aufträge der Laternenhalle. Sie können nur bei Rüstmeister Garrick Holt ausgegeben werden und sind an dich gebunden.',
+    'Laternensiegel gibt es für die wöchentlichen Aufträge der Laternenhalle. Sie können nur bei Rüstmeister Garrick Holt ausgegeben werden. Sie sind eine an dich gebundene Währung und belegen keinen Taschenplatz.',
   'hudChrome.guildHall.board.stamp': 'Besiegelt',
   'hudChrome.guildHall.board.weekProgress':
     'Diese Woche: {done} von {total} Aufträgen abgeschlossen',
@@ -22047,7 +22049,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Auftrag abgeschlossen: {contract}. Du erhältst {count} Laternensiegel.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Drei Aufträge pro Woche, dieselben für jeden Abenteurer des Realms. Keine Unterschrift nötig: Schließe einen ab und seine Siegel landen direkt in deinen Taschen, einmal pro Woche.',
+    'Drei Aufträge pro Woche, dieselben für jeden Abenteurer des Realms. Keine Unterschrift nötig: Schließe einen ab und seine Siegel werden dir direkt ausgezahlt, einmal pro Woche.',
   'hudChrome.guildHall.emptyBoard':
     'Die Tafel wird neu beschrieben. Komm nach der wöchentlichen Zurücksetzung wieder.',
   'hudChrome.guildHall.goals.boss':

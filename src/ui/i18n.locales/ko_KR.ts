@@ -22653,7 +22653,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '{time} 후 새 계약',
   'hudChrome.guildHall.resetSoon': '다음 주간 초기화에 새 계약',
   'hudChrome.guildHall.contractsIntro':
-    '계약은 일주일에 세 건, 왕국의 모든 모험가에게 똑같이 게시됩니다. 서명할 필요는 없습니다. 하나를 끝까지 해내면 그 인장이 매주 한 번씩 곧바로 가방에 들어옵니다.',
+    '계약은 일주일에 세 건, 왕국의 모든 모험가에게 똑같이 게시됩니다. 서명할 필요는 없습니다. 하나를 끝까지 해내면 그 인장이 매주 한 번씩 곧바로 지급됩니다.',
   'hudChrome.guildHall.kinds.boss': '현상금',
   'hudChrome.guildHall.kinds.heroic': '영웅 돌파',
   'hudChrome.guildHall.kinds.task': '수행',
@@ -22707,7 +22707,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '보상: {reward}',
   'hudChrome.guildHall.board.stamp': '봉인됨',
   'hudChrome.guildHall.board.sealsTip':
-    '등불 인장은 등불 회관 주간 계약의 보상으로 지급되며, 보급관 개릭 홀트에게서만 사용할 수 있습니다. 귀속 아이템입니다.',
+    '등불 인장은 등불 회관 주간 계약의 보상으로 지급되며, 보급관 개릭 홀트에게서만 사용할 수 있습니다. 귀속 화폐이며 가방 칸을 차지하지 않습니다.',
   'hudChrome.guildHall.shop.stockLabel': '개릭 홀트의 판매 목록',
   'hudChrome.guildHall.shop.kindMount': '탈것',
   'hudChrome.guildHall.shop.kindSword': '검 외형',

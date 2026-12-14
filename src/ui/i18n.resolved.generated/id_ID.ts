@@ -855,7 +855,7 @@ export const id_ID: EnTranslations = {
       "seals": "Segel Lentera: {count}",
       "resetIn": "Kontrak baru dalam {time}",
       "resetSoon": "Kontrak baru pada pengaturan ulang mingguan berikutnya",
-      "contractsIntro": "Tiga kontrak per minggu, sama bagi setiap petualang di realm. Tak perlu mendaftar: selesaikan satu dan segelnya langsung masuk tasmu, sekali setiap minggu.",
+      "contractsIntro": "Tiga kontrak per minggu, sama bagi setiap petualang di realm. Tak perlu mendaftar: selesaikan satu dan segelnya langsung dibayarkan kepadamu, sekali setiap minggu.",
       "kinds": {
         "boss": "Buruan",
         "heroic": "Penyelesaian Heroik",
@@ -904,7 +904,7 @@ export const id_ID: EnTranslations = {
         "cardProgress": "{done}/{total} minggu ini",
         "rewardLine": "Hadiah: {reward}",
         "stamp": "Disegel",
-        "sealsTip": "Segel Lentera diberikan untuk kontrak mingguan Balai Lentera dan hanya dibelanjakan di Garrick Holt, pengurus perbekalan. Segel terikat padamu."
+        "sealsTip": "Segel Lentera diberikan untuk kontrak mingguan Balai Lentera dan hanya dibelanjakan di Garrick Holt, pengurus perbekalan. Segel ini adalah mata uang yang terikat padamu dan tidak memakan ruang tas."
       },
       "shop": {
         "stockLabel": "Persediaan Garrick Holt",
@@ -3683,7 +3683,7 @@ export const id_ID: EnTranslations = {
       "delveMark": "Merek Galian",
       "wocToken": "Token WoC",
       "heroicMarkNote": "Dungeon Heroik: belanjakan di kepala perlengkapan heroik",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Kontrak mingguan Balai Lentera . belanjakan di pengurus perbekalan guild",
       "honorNote": "Medan Pertempuran, arena, dan Misi Dunia",
       "delveMarkNote": "Galian diselesaikan",
       "wocTokenNote": "Saldo dompet tertaut",

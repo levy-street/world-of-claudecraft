@@ -645,6 +645,8 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Slagvelden, de arena en wereldquests',
   'hudChrome.currencies.intro':
     'Geen van deze nemen rugzakruimte in beslag. Munten blijven altijd in je rugzak.',
+  'hudChrome.currencies.lanternSealNote':
+    'Wekelijkse contracten van Lantaarnhal . besteed bij de kwartiermeester van de gilde',
   'hudChrome.currencies.lifetime': 'Totaal {amount}',
   'hudChrome.currencies.walletNotLinked': 'Geen portefeuille gekoppeld',
   'hudChrome.currencies.wocPreview': 'Voorbeeld van saldo, nog niet geverifieerd',
@@ -23317,7 +23319,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Contracten van deze week',
   'hudChrome.guildHall.board.rewardLine': 'Beloning: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Lantaarnzegels worden betaald voor de wekelijkse contracten van Lantaarnhal en zijn alleen te besteden bij kwartiermeester Garrick Holt. Ze zijn aan jou gebonden.',
+    'Lantaarnzegels worden betaald voor de wekelijkse contracten van Lantaarnhal en zijn alleen te besteden bij kwartiermeester Garrick Holt. Ze zijn een valuta die aan jou gebonden is en nemen geen rugzakruimte in beslag.',
   'hudChrome.guildHall.board.stamp': 'Verzegeld',
   'hudChrome.guildHall.board.weekProgress': 'Deze week: {done} van {total} contracten voltooid',
   'hudChrome.guildHall.board.weekProgressAria': 'Contracten voltooid deze week',
@@ -23336,7 +23338,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Contract voltooid: {contract}. Je ontvangt {count} Lantaarnzegels.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Drie contracten per week, dezelfde voor elke avonturier in het rijk. Tekenen hoeft niet: voltooi er één en de zegels gaan direct naar je tassen, eenmaal per week.',
+    'Drie contracten per week, dezelfde voor elke avonturier in het rijk. Tekenen hoeft niet: voltooi er één en de zegels worden direct aan je uitbetaald, eenmaal per week.',
   'hudChrome.guildHall.emptyBoard':
     'Het bord wordt herschreven. Kom terug na de wekelijkse herstart.',
   'hudChrome.guildHall.goals.boss':

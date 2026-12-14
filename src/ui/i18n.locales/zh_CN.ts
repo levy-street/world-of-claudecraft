@@ -23171,7 +23171,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '{time}后发布新契约',
   'hudChrome.guildHall.resetSoon': '下次每周重置时发布新契约',
   'hudChrome.guildHall.contractsIntro':
-    '每周三份契约，王国中的每位冒险者看到的都一样。无需签署：完成其中一份，它的印章就会直接放进你的背包，每周一次。',
+    '每周三份契约，王国中的每位冒险者看到的都一样。无需签署：完成其中一份，它的印章就会直接支付给你，每周一次。',
   'hudChrome.guildHall.kinds.boss': '悬赏',
   'hudChrome.guildHall.kinds.heroic': '英雄通关',
   'hudChrome.guildHall.kinds.task': '执行',
@@ -23219,7 +23219,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '奖励：{reward}',
   'hudChrome.guildHall.board.stamp': '已盖印',
   'hudChrome.guildHall.board.sealsTip':
-    '灯火印章由灯火大厅的每周契约发放，只能在军需官加里克·霍尔特处使用。它们与你绑定。',
+    '灯火印章由灯火大厅的每周契约发放，只能在军需官加里克·霍尔特处使用。它们是与你绑定的货币，不占背包空间。',
   'hudChrome.guildHall.shop.stockLabel': '加里克·霍尔特的货品',
   'hudChrome.guildHall.shop.kindMount': '坐骑',
   'hudChrome.guildHall.shop.kindSword': '剑的外观',

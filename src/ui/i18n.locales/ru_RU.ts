@@ -24857,7 +24857,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': 'Новые контракты через {time}',
   'hudChrome.guildHall.resetSoon': 'Новые контракты после еженедельного сброса',
   'hudChrome.guildHall.contractsIntro':
-    'Три контракта в неделю, одни и те же для всех искателей приключений королевства. Подписывать ничего не нужно: выполните контракт, и его печати сразу попадут в ваши сумки, раз в неделю.',
+    'Три контракта в неделю, одни и те же для всех искателей приключений королевства. Подписывать ничего не нужно: выполните контракт, и его печати будут сразу выплачены вам, раз в неделю.',
   'hudChrome.guildHall.kinds.boss': 'Награда за голову',
   'hudChrome.guildHall.kinds.heroic': 'Героическое прохождение',
   'hudChrome.guildHall.kinds.task': 'Поручение',
@@ -24912,7 +24912,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': 'Награда: {reward}',
   'hudChrome.guildHall.board.stamp': 'Скреплено',
   'hudChrome.guildHall.board.sealsTip':
-    'Печати Фонаря выдаются за еженедельные контракты Зала Фонаря и тратятся только у интенданта Гаррика Холта. Они привязаны к вам.',
+    'Печати Фонаря выдаются за еженедельные контракты Зала Фонаря и тратятся только у интенданта Гаррика Холта. Это валюта, привязанная к вам, и она не занимает место в сумке.',
   'hudChrome.guildHall.shop.stockLabel': 'Товары Гаррика Холта',
   'hudChrome.guildHall.shop.kindMount': 'Скакун',
   'hudChrome.guildHall.shop.kindSword': 'Облик меча',

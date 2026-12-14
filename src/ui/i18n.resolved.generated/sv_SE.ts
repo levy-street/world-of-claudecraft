@@ -855,7 +855,7 @@ export const sv_SE: EnTranslations = {
       "seals": "Lyktsigill: {count}",
       "resetIn": "Nya kontrakt om {time}",
       "resetSoon": "Nya kontrakt vid nästa veckoåterställning",
-      "contractsIntro": "Tre kontrakt i veckan, samma för varje äventyrare i riket. Du behöver inte skriva under: slutför ett så hamnar dess sigill direkt i dina väskor, en gång varje vecka.",
+      "contractsIntro": "Tre kontrakt i veckan, samma för varje äventyrare i riket. Du behöver inte skriva under: slutför ett så betalas dess sigill ut direkt till dig, en gång varje vecka.",
       "kinds": {
         "boss": "Belöningsjakt",
         "heroic": "Heroisk rensning",
@@ -904,7 +904,7 @@ export const sv_SE: EnTranslations = {
         "cardProgress": "{done}/{total} denna vecka",
         "rewardLine": "Belöning: {reward}",
         "stamp": "Förseglat",
-        "sealsTip": "Lyktsigill betalas för Lykthallens veckokontrakt och kan bara användas hos kvartermästaren Garrick Holt. De är bundna till dig."
+        "sealsTip": "Lyktsigill betalas för Lykthallens veckokontrakt och kan bara användas hos kvartermästaren Garrick Holt. De är en valuta bunden till dig och tar inget väskeutrymme."
       },
       "shop": {
         "stockLabel": "Garrick Holts sortiment",
@@ -3683,7 +3683,7 @@ export const sv_SE: EnTranslations = {
       "delveMark": "Delve-märke",
       "wocToken": "WoC-token",
       "heroicMarkNote": "Heroiska dungeons . spenderas på heroisk kvartermästare",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Lykthallens veckokontrakt . spenderas hos gillets kvartermästare",
       "honorNote": "Slagfält, arena och världsuppdrag",
       "delveMarkNote": "Genomförda grottvandringar",
       "wocTokenNote": "Kopplat plånbokssaldo",

@@ -855,7 +855,7 @@ export const pl_PL: EnTranslations = {
       "seals": "Pieczęcie Latarni: {count}",
       "resetIn": "Nowe kontrakty za {time}",
       "resetSoon": "Nowe kontrakty przy następnym tygodniowym resecie",
-      "contractsIntro": "Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie trafią prosto do twoich toreb, raz w tygodniu.",
+      "contractsIntro": "Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie zostaną ci wypłacone od razu, raz w tygodniu.",
       "kinds": {
         "boss": "Nagroda za głowę",
         "heroic": "Ukończenie heroiczne",
@@ -904,7 +904,7 @@ export const pl_PL: EnTranslations = {
         "cardProgress": "{done}/{total} w tym tygodniu",
         "rewardLine": "Nagroda: {reward}",
         "stamp": "Zapieczętowane",
-        "sealsTip": "Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. Są przypisane do ciebie."
+        "sealsTip": "Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. To waluta przypisana do ciebie, która nie zajmuje miejsca w plecaku."
       },
       "shop": {
         "stockLabel": "Oferta Garricka Holta",
@@ -3683,7 +3683,7 @@ export const pl_PL: EnTranslations = {
       "delveMark": "Znak Wyprawy",
       "wocToken": "Token WoC",
       "heroicMarkNote": "Lochowiska heroiczne. Wydaj w kwatermistrzu heroicznym",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Tygodniowe kontrakty Sali Latarni . wydaj u kwatermistrza gildii",
       "honorNote": "Pola Bitwy, Arena i zadania światowe",
       "delveMarkNote": "Ukończone wyprawy",
       "wocTokenNote": "Saldo połączonego portfela",

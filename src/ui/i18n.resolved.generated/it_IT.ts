@@ -855,7 +855,7 @@ export const it_IT: EnTranslations = {
       "seals": "Sigilli della Lanterna: {count}",
       "resetIn": "Nuovi contratti tra {time}",
       "resetSoon": "Nuovi contratti al prossimo ripristino settimanale",
-      "contractsIntro": "Tre contratti a settimana, uguali per ogni avventuriero del reame. Non occorre firmare: portane a termine uno e i suoi sigilli andranno direttamente nelle tue borse, una volta a settimana.",
+      "contractsIntro": "Tre contratti a settimana, uguali per ogni avventuriero del reame. Non occorre firmare: portane a termine uno e i suoi sigilli ti verranno pagati direttamente, una volta a settimana.",
       "kinds": {
         "boss": "Taglia",
         "heroic": "Completamento eroico",
@@ -904,7 +904,7 @@ export const it_IT: EnTranslations = {
         "cardProgress": "{done}/{total} questa settimana",
         "rewardLine": "Ricompensa: {reward}",
         "stamp": "Sigillato",
-        "sealsTip": "I Sigilli della Lanterna si ottengono dai contratti settimanali della Sala della Lanterna e si spendono solo dal quartiermastro Garrick Holt. Sono vincolati a te."
+        "sealsTip": "I Sigilli della Lanterna si ottengono dai contratti settimanali della Sala della Lanterna e si spendono solo dal quartiermastro Garrick Holt. Sono una valuta vincolata a te e non occupano spazio nelle borse."
       },
       "shop": {
         "stockLabel": "Assortimento di Garrick Holt",
@@ -3683,7 +3683,7 @@ export const it_IT: EnTranslations = {
       "delveMark": "Marchio dell'Incursione",
       "wocToken": "WoC Token",
       "heroicMarkNote": "Dungeon eroici . spendi dal quartiermastro eroico",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Contratti settimanali della Sala della Lanterna . spendi dal quartiermastro della gilda",
       "honorNote": "Campi di battaglia, arena e missioni mondiali",
       "delveMarkNote": "Incursioni completate",
       "wocTokenNote": "Saldo del portafoglio collegato",

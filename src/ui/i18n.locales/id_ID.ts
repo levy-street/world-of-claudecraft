@@ -645,6 +645,8 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Medan Pertempuran, arena, dan Misi Dunia',
   'hudChrome.currencies.intro':
     'Tidak satu pun dari ini menggunakan ruang tas. Koin tetap di tas seperti biasanya.',
+  'hudChrome.currencies.lanternSealNote':
+    'Kontrak mingguan Balai Lentera . belanjakan di pengurus perbekalan guild',
   'hudChrome.currencies.lifetime': 'Seumur hidup {amount}',
   'hudChrome.currencies.walletNotLinked': 'Tidak ada dompet yang ditautkan',
   'hudChrome.currencies.wocPreview': 'Saldo pratinjau, belum diverifikasi',
@@ -24144,7 +24146,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Kontrak minggu ini',
   'hudChrome.guildHall.board.rewardLine': 'Hadiah: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Segel Lentera diberikan untuk kontrak mingguan Balai Lentera dan hanya dibelanjakan di Garrick Holt, pengurus perbekalan. Segel terikat padamu.',
+    'Segel Lentera diberikan untuk kontrak mingguan Balai Lentera dan hanya dibelanjakan di Garrick Holt, pengurus perbekalan. Segel ini adalah mata uang yang terikat padamu dan tidak memakan ruang tas.',
   'hudChrome.guildHall.board.stamp': 'Disegel',
   'hudChrome.guildHall.board.weekProgress': 'Minggu ini: {done} dari {total} kontrak selesai',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrak selesai minggu ini',
@@ -24163,7 +24165,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Kontrak selesai: {contract}. Kamu menerima {count} Segel Lentera.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Tiga kontrak per minggu, sama bagi setiap petualang di realm. Tak perlu mendaftar: selesaikan satu dan segelnya langsung masuk tasmu, sekali setiap minggu.',
+    'Tiga kontrak per minggu, sama bagi setiap petualang di realm. Tak perlu mendaftar: selesaikan satu dan segelnya langsung dibayarkan kepadamu, sekali setiap minggu.',
   'hudChrome.guildHall.done': 'Selesai minggu ini',
   'hudChrome.guildHall.emptyBoard':
     'Papan sedang ditulis ulang. Kembali setelah pengaturan ulang mingguan.',

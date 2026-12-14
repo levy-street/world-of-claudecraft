@@ -855,7 +855,7 @@ export const pt_BR: EnTranslations = {
       "seals": "Selos da lanterna: {count}",
       "resetIn": "Novos contratos em {time}",
       "resetSoon": "Novos contratos no próximo reinício semanal",
-      "contractsIntro": "Três contratos por semana, iguais para todos os aventureiros do reino. Sem precisar assinar: conclua um e os selos vão direto para suas bolsas, uma vez por semana.",
+      "contractsIntro": "Três contratos por semana, iguais para todos os aventureiros do reino. Sem precisar assinar: conclua um e os selos são pagos direto a você, uma vez por semana.",
       "kinds": {
         "boss": "Recompensa por captura",
         "heroic": "Conclusão heroica",
@@ -904,7 +904,7 @@ export const pt_BR: EnTranslations = {
         "cardProgress": "{done}/{total} nesta semana",
         "rewardLine": "Recompensa: {reward}",
         "stamp": "Selado",
-        "sealsTip": "Selos da lanterna são pagos pelos contratos semanais do Salão da Lanterna e gastos apenas com Garrick Holt, o intendente. São vinculados a você."
+        "sealsTip": "Selos da lanterna são pagos pelos contratos semanais do Salão da Lanterna e gastos apenas com Garrick Holt, o intendente. São uma moeda vinculada a você e não ocupam espaço na mochila."
       },
       "shop": {
         "stockLabel": "Estoque de Garrick Holt",
@@ -3683,7 +3683,7 @@ export const pt_BR: EnTranslations = {
       "delveMark": "Marca de Incursão",
       "wocToken": "Ficha WoC",
       "heroicMarkNote": "Masmorras heroicas. Use com o intendente heroico",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Contratos semanais do Salão da Lanterna . use com o intendente da guilda",
       "honorNote": "Campos de batalha, arena e missões de mundo",
       "delveMarkNote": "Incursões concluídas",
       "wocTokenNote": "Saldo da carteira vinculada",

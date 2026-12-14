@@ -855,7 +855,7 @@ export const vi_VN: EnTranslations = {
       "seals": "Ấn Đèn Lồng: {count}",
       "resetIn": "Hợp đồng mới sau {time}",
       "resetSoon": "Hợp Đồng Mới Khi Đặt Lại Tuần Tiếp Theo",
-      "contractsIntro": "Ba hợp đồng mỗi tuần, giống nhau cho mọi nhà thám hiểm trên máy chủ. Không cần ký: hoàn thành một hợp đồng, ấn sẽ vào thẳng túi, mỗi hợp đồng một lần mỗi tuần.",
+      "contractsIntro": "Ba hợp đồng mỗi tuần, giống nhau cho mọi nhà thám hiểm trên máy chủ. Không cần ký: hoàn thành một hợp đồng, ấn sẽ được trả thẳng cho bạn, mỗi hợp đồng một lần mỗi tuần.",
       "kinds": {
         "boss": "Truy nã",
         "heroic": "Hoàn Thành Anh Hùng",
@@ -904,7 +904,7 @@ export const vi_VN: EnTranslations = {
         "cardProgress": "{done}/{total} tuần này",
         "rewardLine": "Phần thưởng: {reward}",
         "stamp": "Đã Đóng Ấn",
-        "sealsTip": "Ấn Đèn Lồng được trả cho hợp đồng hằng tuần của Sảnh Đèn Lồng, chỉ tiêu tại quân nhu Garrick Holt. Chúng gắn với bạn."
+        "sealsTip": "Ấn Đèn Lồng được trả cho hợp đồng hằng tuần của Sảnh Đèn Lồng, chỉ tiêu tại quân nhu Garrick Holt. Chúng là tiền tệ gắn với bạn và không chiếm chỗ túi."
       },
       "shop": {
         "stockLabel": "Hàng Của Garrick Holt",
@@ -3683,7 +3683,7 @@ export const vi_VN: EnTranslations = {
       "delveMark": "Dấu Khai Quật",
       "wocToken": "Token WoC",
       "heroicMarkNote": "Hầm Ngục Anh Hùng - tiêu tại quản lý hậu cần Anh Hùng",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Hợp đồng hằng tuần của Sảnh Đèn Lồng . tiêu tại quân nhu bang hội",
       "honorNote": "Chiến Trường, Đấu Trường và Nhiệm Vụ Thế Giới",
       "delveMarkNote": "Các khai quật đã hoàn thành",
       "wocTokenNote": "Số dư ví được liên kết",

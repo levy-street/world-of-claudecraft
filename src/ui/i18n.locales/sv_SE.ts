@@ -636,6 +636,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Slagfält, arena och världsuppdrag',
   'hudChrome.currencies.intro':
     'Ingen av dessa tar upp väskeutrymme. Mynt stannar i din väska som vanligt.',
+  'hudChrome.currencies.lanternSealNote':
+    'Lykthallens veckokontrakt . spenderas hos gillets kvartermästare',
   'hudChrome.currencies.lifetime': 'Livstid {amount}',
   'hudChrome.currencies.walletNotLinked': 'Ingen ansluten plånbok',
   'hudChrome.currencies.wocPreview': 'Förhandsvisning av saldo, ännu ej verifierat',
@@ -21050,7 +21052,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Veckans kontrakt',
   'hudChrome.guildHall.board.rewardLine': 'Belöning: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Lyktsigill betalas för Lykthallens veckokontrakt och kan bara användas hos kvartermästaren Garrick Holt. De är bundna till dig.',
+    'Lyktsigill betalas för Lykthallens veckokontrakt och kan bara användas hos kvartermästaren Garrick Holt. De är en valuta bunden till dig och tar inget väskeutrymme.',
   'hudChrome.guildHall.board.stamp': 'Förseglat',
   'hudChrome.guildHall.board.weekProgress': 'Denna vecka: {done} av {total} kontrakt slutförda',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrakt slutförda denna vecka',
@@ -21067,7 +21069,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.contractDone.other':
     'Kontrakt slutfört: {contract}. Du får {count} lyktsigill.',
   'hudChrome.guildHall.contractsIntro':
-    'Tre kontrakt i veckan, samma för varje äventyrare i riket. Du behöver inte skriva under: slutför ett så hamnar dess sigill direkt i dina väskor, en gång varje vecka.',
+    'Tre kontrakt i veckan, samma för varje äventyrare i riket. Du behöver inte skriva under: slutför ett så betalas dess sigill ut direkt till dig, en gång varje vecka.',
   'hudChrome.guildHall.done': 'Slutfört denna vecka',
   'hudChrome.guildHall.emptyBoard': 'Tavlan skrivs om. Kom tillbaka efter veckoåterställningen.',
   'hudChrome.guildHall.goals.boss': 'Besegra {boss} i {dungeon}, på valfri svårighetsgrad.',

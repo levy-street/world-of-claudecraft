@@ -636,6 +636,8 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Bitevní pole, aréna a světové úkoly',
   'hudChrome.currencies.intro':
     'Žádná z nich nezabírá místo v brašně. Mince zůstávají v brašně jako obvykle.',
+  'hudChrome.currencies.lanternSealNote':
+    'Týdenní zakázky Síně luceren . utrácej u cechovního zásobovače',
   'hudChrome.currencies.lifetime': 'Získáno celkem: {amount}',
   'hudChrome.currencies.walletNotLinked': 'Žádná propojená peněženka',
   'hudChrome.currencies.wocPreview': 'Náhled zůstatku, zatím neověřeno',
@@ -20560,7 +20562,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Zakázky na tento týden',
   'hudChrome.guildHall.board.rewardLine': 'Odměna: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Lucernové pečeti získáváš za týdenní zakázky Síně luceren a utrácíš je pouze u zásobovače Garricka Holta. Jsou vázané na tebe.',
+    'Lucernové pečeti získáváš za týdenní zakázky Síně luceren a utrácíš je pouze u zásobovače Garricka Holta. Jsou to měna vázaná na tebe a nezabírají místo v brašně.',
   'hudChrome.guildHall.board.stamp': 'Zapečetěno',
   'hudChrome.guildHall.board.weekProgress': 'Tento týden: dokončeno {done} z {total} zakázek',
   'hudChrome.guildHall.board.weekProgressAria': 'Zakázky dokončené tento týden',
@@ -20581,7 +20583,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Zakázka dokončena: {contract}. Získané Lucernové pečeti: {count}.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Tři zakázky týdně, stejné pro každého dobrodruha v říši. Nemusíš se zapisovat: dokonči zakázku a její pečeti dostaneš rovnou do brašen, jednou za týden.',
+    'Tři zakázky týdně, stejné pro každého dobrodruha v říši. Nemusíš se zapisovat: dokonči zakázku a její pečeti ti budou vyplaceny rovnou, jednou za týden.',
   'hudChrome.guildHall.done': 'Dokončeno tento týden',
   'hudChrome.guildHall.emptyBoard': 'Nástěnka se přepisuje. Vrať se po týdenním resetu.',
   'hudChrome.guildHall.goals.boss': 'Poraz cíl {boss} v kobce {dungeon} na kteroukoli obtížnost.',

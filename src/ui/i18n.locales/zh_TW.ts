@@ -23187,7 +23187,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '{time}後發布新契約',
   'hudChrome.guildHall.resetSoon': '下次每週重置時發布新契約',
   'hudChrome.guildHall.contractsIntro':
-    '每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接放進你的背包，每週一次。',
+    '每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接支付給你，每週一次。',
   'hudChrome.guildHall.kinds.boss': '懸賞',
   'hudChrome.guildHall.kinds.heroic': '英雄通關',
   'hudChrome.guildHall.kinds.task': '執行',
@@ -23235,7 +23235,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '獎勵：{reward}',
   'hudChrome.guildHall.board.stamp': '已蓋印',
   'hudChrome.guildHall.board.sealsTip':
-    '燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們與你綁定。',
+    '燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們是與你綁定的貨幣，不佔背包空間。',
   'hudChrome.guildHall.shop.stockLabel': '加里克·霍爾特的貨品',
   'hudChrome.guildHall.shop.kindMount': '坐騎',
   'hudChrome.guildHall.shop.kindSword': '劍的外觀',

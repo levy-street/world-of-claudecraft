@@ -855,7 +855,7 @@ export const fr_FR: EnTranslations = {
       "seals": "Sceaux de lanterne : {count}",
       "resetIn": "Nouveaux contrats dans {time}",
       "resetSoon": "Nouveaux contrats à la prochaine réinitialisation hebdomadaire",
-      "contractsIntro": "Trois contrats par semaine, identiques pour chaque aventurier du royaume. Pas besoin de signer : menez-en un à terme et ses sceaux vont directement dans vos sacs, une fois par semaine.",
+      "contractsIntro": "Trois contrats par semaine, identiques pour chaque aventurier du royaume. Pas besoin de signer : menez-en un à terme et ses sceaux vous sont versés directement, une fois par semaine.",
       "kinds": {
         "boss": "Prime",
         "heroic": "Victoire héroïque",
@@ -904,7 +904,7 @@ export const fr_FR: EnTranslations = {
         "cardProgress": "{done}/{total} cette semaine",
         "rewardLine": "Récompense : {reward}",
         "stamp": "Scellé",
-        "sealsTip": "Les Sceaux de lanterne récompensent les contrats hebdomadaires du Hall de la Lanterne et ne se dépensent que chez Garrick Holt, l'intendant. Ils vous sont liés."
+        "sealsTip": "Les Sceaux de lanterne récompensent les contrats hebdomadaires du Hall de la Lanterne et ne se dépensent que chez Garrick Holt, l'intendant. Il s'agit d'une monnaie liée à vous, qui n'occupe aucune place dans vos sacs."
       },
       "shop": {
         "stockLabel": "Marchandises de Garrick Holt",
@@ -3683,7 +3683,7 @@ export const fr_FR: EnTranslations = {
       "delveMark": "Marque de plongée",
       "wocToken": "Jeton WoC",
       "heroicMarkNote": "Donjons héroïques . à dépenser auprès de l'intendant héroïque",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Contrats hebdomadaires du Hall de la Lanterne . à dépenser auprès de l'intendant de guilde",
       "honorNote": "Champs de bataille, arène et quêtes mondiales",
       "delveMarkNote": "Plongées terminées",
       "wocTokenNote": "Solde du portefeuille lié",

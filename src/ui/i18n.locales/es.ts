@@ -1206,6 +1206,8 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Campos de batalla, la arena y misiones de mundo',
   'hudChrome.currencies.intro':
     'Ninguna de estas ocupa espacio en las bolsas. Las monedas siguen en tu bolsa como siempre.',
+  'hudChrome.currencies.lanternSealNote':
+    'Contratos semanales del Salón del Farol . gástalos con el intendente de la hermandad',
   'hudChrome.currencies.lifetime': 'Total histórico {amount}',
   'hudChrome.currencies.walletNotLinked': 'Ninguna cartera vinculada',
   'hudChrome.currencies.wocPreview': 'Saldo provisional, aún no verificado',
@@ -25043,7 +25045,7 @@ No hay un límite de profesiones que debas temer. Cada personaje puede subir nue
   'hudChrome.finder.partyRolesNote':
     'Elige una función para cada miembro o deja que conserven la suya.',
   'hudChrome.guildHall.board.sealsTip':
-    'Los sellos del farol se obtienen por los contratos semanales del Salón del Farol y solo se gastan con Garrick Holt, el intendente. Están ligados a ti.',
+    'Los sellos del farol se obtienen por los contratos semanales del Salón del Farol y solo se gastan con Garrick Holt, el intendente. Son una moneda ligada a ti y no ocupan espacio en las bolsas.',
   'hudChrome.guildHall.bought': 'Has comprado el título {title}. Elígelo en el Libro de Gestas.',
   'hudChrome.guildHall.boughtMount': 'Has comprado {mount}. Sus riendas están en tus bolsas.',
   'hudChrome.guildHall.boughtSkin':
@@ -25057,7 +25059,7 @@ No hay un límite de profesiones que debas temer. Cada personaje puede subir nue
   'hudChrome.guildHall.contractDone.other':
     'Contrato completado: {contract}. Recibes {count} sellos del farol.',
   'hudChrome.guildHall.contractsIntro':
-    'Tres contratos por semana, los mismos para todos los aventureros del reino. No hace falta firmar: completa uno y sus sellos irán directamente a tus bolsas, una vez por semana.',
+    'Tres contratos por semana, los mismos para todos los aventureros del reino. No hace falta firmar: completa uno y sus sellos se te pagarán directamente, una vez por semana.',
   'hudChrome.guildHall.emptyBoard':
     'Están reescribiendo el tablón. Vuelve después del reinicio semanal.',
   'hudChrome.guildHall.goals.boss':

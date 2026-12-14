@@ -627,6 +627,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Pola Bitwy, Arena i zadania światowe',
   'hudChrome.currencies.intro':
     'Żadne z nich nie zajmuje miejsca w plecaku. Monety zostają w plecaku jak zawsze.',
+  'hudChrome.currencies.lanternSealNote':
+    'Tygodniowe kontrakty Sali Latarni . wydaj u kwatermistrza gildii',
   'hudChrome.currencies.lifetime': 'Całkowicie {amount}',
   'hudChrome.currencies.walletNotLinked': 'Brak połączonego portfela',
   'hudChrome.currencies.wocPreview': 'Podgląd salda, nie zweryfikowane',
@@ -20814,7 +20816,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Kontrakty na ten tydzień',
   'hudChrome.guildHall.board.rewardLine': 'Nagroda: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. Są przypisane do ciebie.',
+    'Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. To waluta przypisana do ciebie, która nie zajmuje miejsca w plecaku.',
   'hudChrome.guildHall.board.stamp': 'Zapieczętowane',
   'hudChrome.guildHall.board.weekProgress': 'W tym tygodniu: ukończone kontrakty {done} z {total}',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrakty ukończone w tym tygodniu',
@@ -20833,7 +20835,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Kontrakt ukończony: {contract}. Otrzymane Pieczęcie Latarni: {count}.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie trafią prosto do twoich toreb, raz w tygodniu.',
+    'Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie zostaną ci wypłacone od razu, raz w tygodniu.',
   'hudChrome.guildHall.done': 'Ukończono w tym tygodniu',
   'hudChrome.guildHall.emptyBoard': 'Tablica jest przepisywana. Wróć po tygodniowym resecie.',
   'hudChrome.guildHall.goals.boss':

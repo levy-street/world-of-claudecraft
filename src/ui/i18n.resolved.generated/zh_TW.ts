@@ -855,7 +855,7 @@ export const zh_TW: EnTranslations = {
       "seals": "燈火印章：{count}",
       "resetIn": "{time}後發布新契約",
       "resetSoon": "下次每週重置時發布新契約",
-      "contractsIntro": "每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接放進你的背包，每週一次。",
+      "contractsIntro": "每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接支付給你，每週一次。",
       "kinds": {
         "boss": "懸賞",
         "heroic": "英雄通關",
@@ -904,7 +904,7 @@ export const zh_TW: EnTranslations = {
         "cardProgress": "本週 {done}/{total}",
         "rewardLine": "獎勵：{reward}",
         "stamp": "已蓋印",
-        "sealsTip": "燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們與你綁定。"
+        "sealsTip": "燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們是與你綁定的貨幣，不佔背包空間。"
       },
       "shop": {
         "stockLabel": "加里克·霍爾特的貨品",

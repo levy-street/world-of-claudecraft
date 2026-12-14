@@ -22683,7 +22683,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '新しい契約まで{time}',
   'hudChrome.guildHall.resetSoon': '新しい契約は次の週次リセットで',
   'hudChrome.guildHall.contractsIntro':
-    '契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接バッグに届く。',
+    '契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接あなたに支払われる。',
   'hudChrome.guildHall.kinds.boss': '討伐依頼',
   'hudChrome.guildHall.kinds.heroic': 'ヒロイック踏破',
   'hudChrome.guildHall.kinds.task': '遂行',
@@ -22736,7 +22736,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '報酬：{reward}',
   'hudChrome.guildHall.board.stamp': '封印済み',
   'hudChrome.guildHall.board.sealsTip':
-    '燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられている。',
+    '燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられた通貨で、バッグの枠を使わない。',
   'hudChrome.guildHall.shop.stockLabel': 'ギャリック・ホルトの品揃え',
   'hudChrome.guildHall.shop.kindMount': 'マウント',
   'hudChrome.guildHall.shop.kindSword': '剣の外見',

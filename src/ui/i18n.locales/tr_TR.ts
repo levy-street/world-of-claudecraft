@@ -626,6 +626,8 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Savaş alanları, arena ve dünya görevleri',
   'hudChrome.currencies.intro':
     'Bunların hiçbiri çanta alanı kapmaz. Para her zaman çantanda kalır.',
+  'hudChrome.currencies.lanternSealNote':
+    'Fener Salonunun haftalık sözleşmeleri . lonca levazım subayında harca',
   'hudChrome.currencies.lifetime': 'Yaşamboyu {amount}',
   'hudChrome.currencies.walletNotLinked': 'Bağlı cüzdan yok',
   'hudChrome.currencies.wocPreview': 'Ön izleme bakiyesi, henüz doğrulanmadı',
@@ -20646,7 +20648,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Bu haftanın sözleşmeleri',
   'hudChrome.guildHall.board.rewardLine': 'Ödül: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    "Fener Mühürleri, Fener Salonunun haftalık sözleşmeleri için verilir ve yalnızca levazım subayı Garrick Holt'ta harcanır. Sana bağlıdırlar.",
+    "Fener Mühürleri, Fener Salonunun haftalık sözleşmeleri için verilir ve yalnızca levazım subayı Garrick Holt'ta harcanır. Sana bağlı bir para birimidir ve çanta alanı kaplamaz.",
   'hudChrome.guildHall.board.stamp': 'Mühürlendi',
   'hudChrome.guildHall.board.weekProgress':
     'Bu hafta: {total} sözleşmeden {done} tanesi tamamlandı',
@@ -20666,7 +20668,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'Sözleşme tamamlandı: {contract}. {count} Fener Mührü alıyorsun.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Haftada üç sözleşme, diyardaki her maceracı için aynı. İmza gerekmez: birini bitir, mühürleri haftada bir kez doğrudan çantalarına gelsin.',
+    'Haftada üç sözleşme, diyardaki her maceracı için aynı. İmza gerekmez: birini bitir, mühürleri haftada bir kez doğrudan sana ödensin.',
   'hudChrome.guildHall.done': 'Bu hafta tamamlandı',
   'hudChrome.guildHall.emptyBoard': 'Pano yeniden yazılıyor. Haftalık sıfırlamadan sonra geri gel.',
   'hudChrome.guildHall.goals.boss':

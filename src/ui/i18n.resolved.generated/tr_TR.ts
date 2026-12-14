@@ -855,7 +855,7 @@ export const tr_TR: EnTranslations = {
       "seals": "Fener Mühürleri: {count}",
       "resetIn": "Yeni sözleşmelere kalan süre: {time}",
       "resetSoon": "Yeni sözleşmeler bir sonraki haftalık sıfırlamada",
-      "contractsIntro": "Haftada üç sözleşme, diyardaki her maceracı için aynı. İmza gerekmez: birini bitir, mühürleri haftada bir kez doğrudan çantalarına gelsin.",
+      "contractsIntro": "Haftada üç sözleşme, diyardaki her maceracı için aynı. İmza gerekmez: birini bitir, mühürleri haftada bir kez doğrudan sana ödensin.",
       "kinds": {
         "boss": "Baş Ödülü",
         "heroic": "Kahramanca Tamamlama",
@@ -904,7 +904,7 @@ export const tr_TR: EnTranslations = {
         "cardProgress": "Bu hafta {done}/{total}",
         "rewardLine": "Ödül: {reward}",
         "stamp": "Mühürlendi",
-        "sealsTip": "Fener Mühürleri, Fener Salonunun haftalık sözleşmeleri için verilir ve yalnızca levazım subayı Garrick Holt'ta harcanır. Sana bağlıdırlar."
+        "sealsTip": "Fener Mühürleri, Fener Salonunun haftalık sözleşmeleri için verilir ve yalnızca levazım subayı Garrick Holt'ta harcanır. Sana bağlı bir para birimidir ve çanta alanı kaplamaz."
       },
       "shop": {
         "stockLabel": "Garrick Holt'un malları",
@@ -3683,7 +3683,7 @@ export const tr_TR: EnTranslations = {
       "delveMark": "Delve İşareti",
       "wocToken": "WoC Token",
       "heroicMarkNote": "Kahramanlık zindanları . Kahramanlık idarecisinden harca",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Fener Salonunun haftalık sözleşmeleri . lonca levazım subayında harca",
       "honorNote": "Savaş alanları, arena ve dünya görevleri",
       "delveMarkNote": "Tamamlanan Delve'ler",
       "wocTokenNote": "Bağlı cüzdan bakiyesi",

@@ -855,7 +855,7 @@ export const zh_CN: EnTranslations = {
       "seals": "灯火印章：{count}",
       "resetIn": "{time}后发布新契约",
       "resetSoon": "下次每周重置时发布新契约",
-      "contractsIntro": "每周三份契约，王国中的每位冒险者看到的都一样。无需签署：完成其中一份，它的印章就会直接放进你的背包，每周一次。",
+      "contractsIntro": "每周三份契约，王国中的每位冒险者看到的都一样。无需签署：完成其中一份，它的印章就会直接支付给你，每周一次。",
       "kinds": {
         "boss": "悬赏",
         "heroic": "英雄通关",
@@ -904,7 +904,7 @@ export const zh_CN: EnTranslations = {
         "cardProgress": "本周 {done}/{total}",
         "rewardLine": "奖励：{reward}",
         "stamp": "已盖印",
-        "sealsTip": "灯火印章由灯火大厅的每周契约发放，只能在军需官加里克·霍尔特处使用。它们与你绑定。"
+        "sealsTip": "灯火印章由灯火大厅的每周契约发放，只能在军需官加里克·霍尔特处使用。它们是与你绑定的货币，不占背包空间。"
       },
       "shop": {
         "stockLabel": "加里克·霍尔特的货品",

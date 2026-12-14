@@ -670,6 +670,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Campi di battaglia, arena e missioni mondiali',
   'hudChrome.currencies.intro':
     'Nessuna di queste occupa spazio nelle borse. Il denaro resta nella tua borsa come sempre.',
+  'hudChrome.currencies.lanternSealNote':
+    'Contratti settimanali della Sala della Lanterna . spendi dal quartiermastro della gilda',
   'hudChrome.currencies.lifetime': 'Cumulativo: {amount}',
   'hudChrome.currencies.walletNotLinked': 'Nessun portafoglio collegato',
   'hudChrome.currencies.wocPreview': 'Saldo di anteprima, non ancora verificato',
@@ -21917,7 +21919,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Contratti di questa settimana',
   'hudChrome.guildHall.board.rewardLine': 'Ricompensa: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'I Sigilli della Lanterna si ottengono dai contratti settimanali della Sala della Lanterna e si spendono solo dal quartiermastro Garrick Holt. Sono vincolati a te.',
+    'I Sigilli della Lanterna si ottengono dai contratti settimanali della Sala della Lanterna e si spendono solo dal quartiermastro Garrick Holt. Sono una valuta vincolata a te e non occupano spazio nelle borse.',
   'hudChrome.guildHall.board.stamp': 'Sigillato',
   'hudChrome.guildHall.board.weekProgress':
     'Questa settimana: {done} contratti completati su {total}',
@@ -21939,7 +21941,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Contratto completato: {contract}. Ricevi {count} Sigilli della Lanterna.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Tre contratti a settimana, uguali per ogni avventuriero del reame. Non occorre firmare: portane a termine uno e i suoi sigilli andranno direttamente nelle tue borse, una volta a settimana.',
+    'Tre contratti a settimana, uguali per ogni avventuriero del reame. Non occorre firmare: portane a termine uno e i suoi sigilli ti verranno pagati direttamente, una volta a settimana.',
   'hudChrome.guildHall.done': 'Completato questa settimana',
   'hudChrome.guildHall.emptyBoard':
     'La bacheca è in aggiornamento. Torna dopo il ripristino settimanale.',

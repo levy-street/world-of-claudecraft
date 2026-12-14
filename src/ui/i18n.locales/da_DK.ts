@@ -620,6 +620,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Slagmarker, arenaen og verdensopgaver',
   'hudChrome.currencies.intro':
     'Ingen af disse tager plads i din rygsæk. Mønter bliver som altid i din rygsæk.',
+  'hudChrome.currencies.lanternSealNote':
+    'Lygtehallens ugentlige kontrakter . brug hos laugets kvartermester',
   'hudChrome.currencies.lifetime': 'Levetid {amount}',
   'hudChrome.currencies.walletNotLinked': 'Ingen pung knyttet',
   'hudChrome.currencies.wocPreview': 'Forhåndsvisning af saldo, ikke endnu bekræftet',
@@ -21564,7 +21566,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Ugens kontrakter',
   'hudChrome.guildHall.board.rewardLine': 'Belønning: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er bundet til dig.',
+    'Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er en valuta bundet til dig og fylder ikke i rygsækken.',
   'hudChrome.guildHall.board.stamp': 'Forseglet',
   'hudChrome.guildHall.board.weekProgress': 'Denne uge: {done} af {total} kontrakter fuldført',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrakter fuldført denne uge',
@@ -21581,7 +21583,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.contractDone.other':
     'Kontrakt fuldført: {contract}. Du modtager {count} lygtesegl.',
   'hudChrome.guildHall.contractsIntro':
-    'Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl går direkte til dine tasker, én gang om ugen.',
+    'Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl udbetales direkte til dig, én gang om ugen.',
   'hudChrome.guildHall.done': 'Fuldført denne uge',
   'hudChrome.guildHall.emptyBoard':
     'Tavlen bliver skrevet om. Kom tilbage efter den ugentlige nulstilling.',

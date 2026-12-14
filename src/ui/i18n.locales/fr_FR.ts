@@ -1142,6 +1142,8 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Champs de bataille, arène et quêtes mondiales',
   'hudChrome.currencies.intro':
     "Aucune de ces monnaies n'occupe de place dans vos sacs. Les pièces restent dans votre sac comme toujours.",
+  'hudChrome.currencies.lanternSealNote':
+    "Contrats hebdomadaires du Hall de la Lanterne . à dépenser auprès de l'intendant de guilde",
   'hudChrome.currencies.lifetime': 'À vie : {amount}',
   'hudChrome.currencies.walletNotLinked': 'Aucun portefeuille lié',
   'hudChrome.currencies.wocPreview': "Solde d'aperçu, pas encore vérifié",
@@ -22091,7 +22093,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Contrats de la semaine',
   'hudChrome.guildHall.board.rewardLine': 'Récompense : {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    "Les Sceaux de lanterne récompensent les contrats hebdomadaires du Hall de la Lanterne et ne se dépensent que chez Garrick Holt, l'intendant. Ils vous sont liés.",
+    "Les Sceaux de lanterne récompensent les contrats hebdomadaires du Hall de la Lanterne et ne se dépensent que chez Garrick Holt, l'intendant. Il s'agit d'une monnaie liée à vous, qui n'occupe aucune place dans vos sacs.",
   'hudChrome.guildHall.board.stamp': 'Scellé',
   'hudChrome.guildHall.board.weekProgress': 'Cette semaine : {done} contrats terminés sur {total}',
   'hudChrome.guildHall.board.weekProgressAria': 'Contrats terminés cette semaine',
@@ -22112,7 +22114,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'Contrat terminé : {contract}. Vous recevez {count} Sceaux de lanterne.',
   'hudChrome.guildHall.contractLabel': '{kind} : {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Trois contrats par semaine, identiques pour chaque aventurier du royaume. Pas besoin de signer : menez-en un à terme et ses sceaux vont directement dans vos sacs, une fois par semaine.',
+    'Trois contrats par semaine, identiques pour chaque aventurier du royaume. Pas besoin de signer : menez-en un à terme et ses sceaux vous sont versés directement, une fois par semaine.',
   'hudChrome.guildHall.emptyBoard':
     'Le tableau est en cours de réécriture. Revenez après la réinitialisation hebdomadaire.',
   'hudChrome.guildHall.goals.boss':

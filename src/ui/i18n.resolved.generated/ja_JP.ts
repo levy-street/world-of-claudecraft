@@ -855,7 +855,7 @@ export const ja_JP: EnTranslations = {
       "seals": "燈火の印章：{count}",
       "resetIn": "新しい契約まで{time}",
       "resetSoon": "新しい契約は次の週次リセットで",
-      "contractsIntro": "契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接バッグに届く。",
+      "contractsIntro": "契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接あなたに支払われる。",
       "kinds": {
         "boss": "討伐依頼",
         "heroic": "ヒロイック踏破",
@@ -904,7 +904,7 @@ export const ja_JP: EnTranslations = {
         "cardProgress": "今週 {done}/{total}",
         "rewardLine": "報酬：{reward}",
         "stamp": "封印済み",
-        "sealsTip": "燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられている。"
+        "sealsTip": "燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられた通貨で、バッグの枠を使わない。"
       },
       "shop": {
         "stockLabel": "ギャリック・ホルトの品揃え",

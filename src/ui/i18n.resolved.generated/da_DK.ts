@@ -855,7 +855,7 @@ export const da_DK: EnTranslations = {
       "seals": "Lygtesegl: {count}",
       "resetIn": "Nye kontrakter om {time}",
       "resetSoon": "Nye kontrakter ved næste ugentlige nulstilling",
-      "contractsIntro": "Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl går direkte til dine tasker, én gang om ugen.",
+      "contractsIntro": "Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl udbetales direkte til dig, én gang om ugen.",
       "kinds": {
         "boss": "Dusør",
         "heroic": "Heroisk gennemførsel",
@@ -904,7 +904,7 @@ export const da_DK: EnTranslations = {
         "cardProgress": "{done}/{total} denne uge",
         "rewardLine": "Belønning: {reward}",
         "stamp": "Forseglet",
-        "sealsTip": "Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er bundet til dig."
+        "sealsTip": "Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er en valuta bundet til dig og fylder ikke i rygsækken."
       },
       "shop": {
         "stockLabel": "Garrick Holts varer",
@@ -3683,7 +3683,7 @@ export const da_DK: EnTranslations = {
       "delveMark": "Dykkermærke",
       "wocToken": "WoC-mønt",
       "heroicMarkNote": "Heroiske fangehuse, brug hos den heroiske kvartermester",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Lygtehallens ugentlige kontrakter . brug hos laugets kvartermester",
       "honorNote": "Slagmarker, arenaen og verdensopgaver",
       "delveMarkNote": "Dykninger afsluttet",
       "wocTokenNote": "Knyttet pungs saldo",

@@ -673,6 +673,8 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Campos de batalha, arena e missões de mundo',
   'hudChrome.currencies.intro':
     'Nenhuma delas ocupa espaço na mochila. As moedas continuam na sua mochila como sempre.',
+  'hudChrome.currencies.lanternSealNote':
+    'Contratos semanais do Salão da Lanterna . use com o intendente da guilda',
   'hudChrome.currencies.lifetime': 'Acumulado: {amount}',
   'hudChrome.currencies.walletNotLinked': 'Nenhuma carteira vinculada',
   'hudChrome.currencies.wocPreview': 'Saldo de pré-visualização, ainda não verificado',
@@ -24450,7 +24452,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.partyRolesNote':
     'Escolha uma função para cada membro ou deixe que mantenham a própria.',
   'hudChrome.guildHall.board.sealsTip':
-    'Selos da lanterna são pagos pelos contratos semanais do Salão da Lanterna e gastos apenas com Garrick Holt, o intendente. São vinculados a você.',
+    'Selos da lanterna são pagos pelos contratos semanais do Salão da Lanterna e gastos apenas com Garrick Holt, o intendente. São uma moeda vinculada a você e não ocupam espaço na mochila.',
   'hudChrome.guildHall.board.weekProgress': 'Nesta semana: {done} de {total} contratos concluídos',
   'hudChrome.guildHall.bought': 'Você comprou o título {title}. Escolha no Livro dos Feitos.',
   'hudChrome.guildHall.boughtMount': 'Você comprou {mount}. As rédeas estão nas suas bolsas.',
@@ -24465,7 +24467,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.contractDone.other':
     'Contrato concluído: {contract}. Você recebe {count} selos da lanterna.',
   'hudChrome.guildHall.contractsIntro':
-    'Três contratos por semana, iguais para todos os aventureiros do reino. Sem precisar assinar: conclua um e os selos vão direto para suas bolsas, uma vez por semana.',
+    'Três contratos por semana, iguais para todos os aventureiros do reino. Sem precisar assinar: conclua um e os selos são pagos direto a você, uma vez por semana.',
   'hudChrome.guildHall.emptyBoard': 'O quadro está sendo reescrito. Volte após o reinício semanal.',
   'hudChrome.guildHall.goals.boss': 'Derrote {boss} em {dungeon}, em qualquer dificuldade.',
   'hudChrome.guildHall.goals.heroic':
