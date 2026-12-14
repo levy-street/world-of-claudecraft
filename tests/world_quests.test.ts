@@ -43,6 +43,7 @@ import {
   terrainSteepnessAt,
   waterLevel,
 } from '../src/sim/world';
+import { positionInWorldQuestArea } from '../src/sim/world_quest_area';
 import { resolveWorldQuestMatch3Level } from '../src/sim/world_quest_daily_levels';
 import { hasWorldQuestDeliveryCargo } from '../src/sim/world_quest_delivery';
 import { applyWorldQuestMatch3Move } from '../src/sim/world_quest_match3';
@@ -265,11 +266,10 @@ describe('world quest content', () => {
         }
       } else if (quest.objective.type === 'gather') {
         const nodeType = quest.objective.nodeType;
-        const nodes = GATHER_NODES.filter((node) => {
-          const dx = node.pos.x - quest.area.x;
-          const dz = node.pos.z - quest.area.z;
-          return node.type === nodeType && dx * dx + dz * dz <= quest.area.radius ** 2;
-        });
+        // The quest's own area rule: a zone-wide quest counts its whole zone.
+        const nodes = GATHER_NODES.filter(
+          (node) => node.type === nodeType && positionInWorldQuestArea(node.pos, quest),
+        );
         expect(nodes.length, quest.id).toBeGreaterThanOrEqual(quest.count);
       } else if (quest.objective.type === 'interact') {
         const targetObjectItemId = quest.objective.targetObjectItemId;
@@ -888,9 +888,12 @@ describe('world quest lifecycle', () => {
     expect(sim.worldQuestLog.get(quest.id)?.count).toBe(1);
   });
 
-  it('credits the three authored Willowfen ore nodes and completes the gather objective', () => {
+  it('credits a vein anywhere in the Willowfen, starts anywhere there, and ignores other zones', () => {
     const quest = WORLD_QUESTS_BY_ID.wq_willowfen_ore;
     if (quest.objective.type !== 'gather') throw new Error('Expected gather world quest fixture');
+    // Veins move about their zone (professions/wood_trees.ts), so the whole zone is
+    // the quest's ground, not its marker circle.
+    expect(quest.objective.zoneWide).toBe(true);
     const nodeType = quest.objective.nodeType;
     const sim = new Sim({ seed: 42, playerClass: 'warrior', autoEquip: true });
     sim.setPlayerLevel(quest.minLevel);
@@ -899,27 +902,49 @@ describe('world quest lifecycle', () => {
     // and salvage quests they were written against.
     sim.utcDay = '2026-09-28';
     sim.resetDay = '2026-09-28';
-    sim.player.pos.x = quest.area.x;
-    sim.player.pos.z = quest.area.z;
-    sim.player.pos.y = terrainHeight(quest.area.x, quest.area.z, sim.cfg.seed);
+    const outside = (n: { pos: { x: number; z: number } }) =>
+      (n.pos.x - quest.area.x) ** 2 + (n.pos.z - quest.area.z) ** 2 > quest.area.radius ** 2;
+    const veins = GATHER_NODES.filter((n) => n.type === nodeType && n.zoneId === quest.zoneId);
+    expect(veins.length).toBeGreaterThanOrEqual(quest.count);
+    // Stand by a vein well outside the marker circle: the quest starts there.
+    const far = veins.find(outside);
+    if (!far) throw new Error('every Willowfen vein site sits inside the circle');
+    sim.player.pos.x = far.pos.x + 2;
+    sim.player.pos.z = far.pos.z;
+    sim.player.pos.y = terrainHeight(far.pos.x + 2, far.pos.z, sim.cfg.seed);
     sim.player.prevPos = { ...sim.player.pos };
     sim.tick();
     const meta = sim.meta(sim.playerId);
     if (!meta) throw new Error('Missing player meta');
-    const nodes = GATHER_NODES.filter(
-      (node) =>
-        node.type === nodeType &&
-        (node.pos.x - quest.area.x) ** 2 + (node.pos.z - quest.area.z) ** 2 <=
-          quest.area.radius ** 2,
-    );
-
-    expect(nodes).toHaveLength(quest.count);
-    for (const node of nodes) onNodeGatheredForWorldQuests(sim.ctx, node, meta);
-
+    expect(sim.worldQuestLog.get(quest.id)?.state).toBe('active');
+    // A vein of another zone never counts.
+    const foreign = GATHER_NODES.find((n) => n.type === nodeType && n.zoneId !== quest.zoneId);
+    if (!foreign) throw new Error('no foreign vein');
+    onNodeGatheredForWorldQuests(sim.ctx, foreign, meta);
+    expect(sim.worldQuestLog.get(quest.id)?.count ?? 0).toBe(0);
+    // Willowfen veins outside the circle complete it.
+    for (const node of veins.filter(outside).slice(0, quest.count))
+      onNodeGatheredForWorldQuests(sim.ctx, node, meta);
     expect(sim.worldQuestLog.get(quest.id)).toMatchObject({
       count: quest.count,
       state: 'completed',
     });
+  });
+
+  it('keeps a plain gather quest to its circle', () => {
+    const circle = { area: { x: 0, z: 0, radius: 10 } };
+    expect(positionInWorldQuestArea({ x: 5, z: 5 }, circle)).toBe(true);
+    expect(positionInWorldQuestArea({ x: 50, z: 0 }, circle)).toBe(false);
+    const zoneWide = {
+      ...circle,
+      zoneId: 'willowfen',
+      objective: { type: 'gather' as const, nodeType: 'ore' as const, zoneWide: true },
+    };
+    const willowfen = GATHER_NODES.find((n) => n.zoneId === 'willowfen');
+    const eastbrook = GATHER_NODES.find((n) => n.zoneId === 'eastbrook_vale');
+    if (!willowfen || !eastbrook) throw new Error('fixtures');
+    expect(positionInWorldQuestArea(willowfen.pos, zoneWide)).toBe(true);
+    expect(positionInWorldQuestArea(eastbrook.pos, zoneWide)).toBe(false);
   });
 
   it('carries one personal freight crate at a time and banks only delivered progress', () => {

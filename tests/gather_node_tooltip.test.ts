@@ -29,7 +29,7 @@ function model(over: Partial<GatherNodeTooltipModel> = {}): GatherNodeTooltipMod
 describe('gatherNodeTooltipHtml', () => {
   it('renders title, requirement, and state lines for a locked tier-2 vein', () => {
     const html = gatherNodeTooltipHtml(model());
-    expect(html).toContain('<div class="tt-title">Ore Vein</div>');
+    expect(html).toContain('<div class="tt-title">Copper Vein</div>');
     // Locked: the requirement line renders red (the unmet-requirement idiom).
     expect(html).toContain('<div class="tt-red">Requires a tier 2 mining pick</div>');
     expect(html).toContain('<div class="tt-green">Ready</div>');
@@ -59,7 +59,7 @@ describe('gatherNodeTooltipHtml', () => {
     // Locked (no pick owned): the tierless line renders red.
     const locked = gatherNodeTooltipHtml(model({ tier: 1, locked: true }));
     expect(locked).toContain('<div class="tt-red">Requires a mining pick</div>');
-    expect(locked).toContain('<div class="tt-title">Ore Vein</div>');
+    expect(locked).toContain('<div class="tt-title">Copper Vein</div>');
     // Owning the pick turns the same line neutral, never drops it.
     const tooled = gatherNodeTooltipHtml(model({ tier: 1, locked: false }));
     expect(tooled).toContain('<div class="tt-sub">Requires a mining pick</div>');
@@ -104,11 +104,20 @@ describe('gatherNodeTooltipHtml', () => {
 
   it('each node family resolves its own name key', () => {
     expect(gatherNodeTooltipHtml(model({ type: 'wood', professionId: 'logging' }))).toContain(
-      'Timber Stand',
+      'Ironbark Tree',
     );
+    // A herb patch is named for the herb it grows, like a tree for its wood.
     expect(gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism' }))).toContain(
-      'Herb Patch',
+      'Sheenleaf',
     );
+    for (const [herb, name] of [
+      [2, 'Goldleaf'],
+      [3, 'Sunpetal'],
+    ] as const) {
+      expect(
+        gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism', herb, tier: herb })),
+      ).toContain(name);
+    }
     // The keys exist in the catalog (the hasTranslation floor).
     for (const key of [
       'hudChrome.gathering.nodeName.ore',

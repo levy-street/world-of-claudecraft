@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { type Collider, queryOpenWorldColliders } from '../src/sim/colliders';
+import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
 import { EASTBROOK_FERRY_HULL, TRANSPORT_ROUTES } from '../src/sim/content/transport_ships';
 import {
   deckPoint,
@@ -50,6 +51,7 @@ import {
   galeDeckSurfaceAt,
 } from '../src/sim/gale_harbor';
 import { MAX_STEP_HEIGHT } from '../src/sim/physics/character';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
 import { collectCalmAnchorPads } from '../src/sim/terrain_calm_anchors';
 import { wickharborHarborColliders } from '../src/sim/wickharbor_harbor';
@@ -500,7 +502,17 @@ describe('Wickharbor harbor: what stays as it was', () => {
     const anchors: [string, number, number][] = [
       ...Object.values(NPCS).map((n) => [n.id, n.pos.x, n.pos.z] as [string, number, number]),
       ...CAMPS.map((c) => [c.mobId, c.center.x, c.center.z] as [string, number, number]),
-      ...GATHER_NODES.map((g) => [g.id, g.pos.x, g.pos.z] as [string, number, number]),
+      // Every spot a gather node may stand on: site nodes move between surveyed
+      // spots (professions/wood_trees.ts), so the row's first spot is not enough.
+      ...GATHER_NODES.flatMap((g) =>
+        woodSiteSpots(g.id).map((s) => [g.id, s.x, s.z] as [string, number, number]),
+      ),
+      // The old authored gather rows the harbor was built around: they hold no node
+      // now, but they still grade the terrain flat (terrain_calm_anchors.ts), so the
+      // harbor must still keep off them.
+      ...GATHER_TERRAIN_ANCHORS.map(
+        (g) => [`anchor ${g.id}`, g.pos.x, g.pos.z] as [string, number, number],
+      ),
       ...ZONES.flatMap((zn) =>
         zn.pois.map((p) => [p.id ?? p.label, p.x, p.z] as [string, number, number]),
       ),

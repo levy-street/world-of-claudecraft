@@ -215,7 +215,11 @@ import { SANCTUM_BOSS_LOOKS, SANCTUM_BOSS_MOB_KEYS } from './sanctum_boss_looks'
 import { SANCTUM_MOB_KEYS, sanctumCreatureLooks } from './sanctum_creature_looks';
 import { seasonalTrickLooks } from './seasonal_trick_looks';
 import type { SeatClipSet } from './seat_clips';
-import type { WeaponLoadout } from './weapon_loadout_core';
+import {
+  HERB_SICKLE_MODEL_URL,
+  ORE_MINE_PICK_MODEL_URL,
+  type WeaponLoadout,
+} from './weapon_loadout_core';
 import { WILDHEART_MOB_KEYS, wildheartPlaceholderLooks } from './wildheart_creature_looks';
 import { type WocFit, wocAnimsUrl, wocBaseUrl } from './woc_armor_core';
 import wocAutoAttackContacts from './woc_autoattack_contacts.json';
@@ -8828,6 +8832,10 @@ export function manifestUrls(): string[] {
   // gear), so they are resolved-and-ready when setWeapon attaches them.
   for (const url of itemWeaponModelUrls()) urls.add(url);
   for (const url of itemOffhandModelUrls()) urls.add(url);
+  // The pickaxe any miner swings and the sickle any herbalist holds
+  // (render/tree_chopping.ts): not items, so the item sweep above never names them.
+  urls.add(ORE_MINE_PICK_MODEL_URL);
+  urls.add(HERB_SICKLE_MODEL_URL);
   // Season 1 Armory weapon-skin models: also attachable on any nearby player at
   // any moment (account-wide cosmetics), so they preload with the same sweep.
   for (const url of weaponSkinModelUrls()) urls.add(url);

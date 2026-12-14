@@ -467,6 +467,7 @@ export const IWORLD_MEMBERS = [
   // The remembered corpse-harvest preference (Intentional Gathering PR3): a
   // settings read plus its command, never gated on kit/location/combat/cost.
   { name: 'harvestPreference', kind: 'data' },
+  { name: 'gatherNodes', kind: 'data' },
   { name: 'setHarvestPreference', kind: 'method' },
   { name: 'recipeList', kind: 'data' },
   { name: 'lastCraftResult', kind: 'data' },
@@ -1031,8 +1032,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
-    expect(DATA_MEMBERS.length).toBe(140);
+    // + the live gather nodes (gatherNodes): 472/141/331.
+    expect(IWORLD_MEMBERS.length).toBe(472);
+    expect(DATA_MEMBERS.length).toBe(141);
     expect(METHOD_MEMBERS.length).toBe(331);
   });
   it('has no duplicate member names', () => {
@@ -1218,6 +1220,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'friendAdd',
       'friendRemove',
       'friendlyTabTarget',
+      'gatherNodes',
       'gatheringGoal',
       'gatheringProficiency',
       'groundAimPlacementPreview',
@@ -1580,6 +1583,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'factionCurrencies',
       'factions',
       'farmPatches',
+      'gatherNodes',
       'gatheringGoal',
       'gatheringProficiency',
       'guildBankInfo',
@@ -2622,6 +2626,7 @@ const FACET_PROFESSIONS = [
   'nodeRespawnSeconds',
   'harvestNode',
   'harvestPreference',
+  'gatherNodes',
   'setHarvestPreference',
   'recipeList',
   'lastCraftResult',
@@ -2887,8 +2892,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

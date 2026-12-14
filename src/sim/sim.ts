@@ -589,9 +589,9 @@ import {
 } from './professions/mobile_station';
 import { dropMobileStationObject } from './professions/mobile_station_object';
 import {
-  applyNodeReadiness,
+  applySiteReadiness,
   isLiveGatherNodeId,
-  nodeReadinessSaveFragment,
+  siteReadinessSaveFragment,
 } from './professions/node_persist';
 import type { PerfectItemRef, PerfectingInfoView } from './professions/perfecting';
 import type { PerfectingSwapRequest } from './professions/perfecting_swap';
@@ -646,6 +646,7 @@ import {
   gainCraftSkill,
   normalizeCraftSkills,
 } from './professions/wheel';
+import { WoodTreeState } from './professions/wood_trees';
 import {
   applyTalentAllocation,
   deleteTalentLoadout,
@@ -1993,6 +1994,7 @@ export class Sim {
   tradeInvites = new Map<number, { fromPid: number; expires: number }>();
   duels = new Map<number, DuelState>(); // pid -> shared duel (both pids)
   duelInvites = new Map<number, { fromPid: number; expires: number }>();
+  readonly woodTrees: WoodTreeState; // professions/wood_trees.ts
   feasts = new Map<number, FeastState>(); // entity id -> live shared feast (transient; professions/feast.ts)
   // Card Duel minigame (src/sim/social/card_duel.ts): its own FIFO queue and
   // live-match map, independent of the HP-based duels above.
@@ -2268,6 +2270,7 @@ export class Sim {
     };
     const activeWorldContent = getActiveWorldContent();
     this.worldContent = cfg.world ?? activeWorldContent;
+    this.woodTrees = WoodTreeState.forWorld(this.cfg, this.worldContent);
     const activeNoticeboardDefinitions = activeWorldContent.services?.noticeboards ?? [];
     for (const definition of activeNoticeboardDefinitions) {
       assertCanonicalEastbrookNoticeboardDef(definition);
@@ -2978,7 +2981,7 @@ export class Sim {
       // never smaller than reality; the full story, including the
       // cast-in-flight crash corner (which rolls back timer and yield
       // together, value-neutral), lives in professions/node_persist.ts.
-      meta.nodeHarvestReadyAt = applyNodeReadiness(s.nodeHarvestCooldowns, this.time);
+      meta.nodeHarvestReadyAt = applySiteReadiness(s, this.time, this.woodTrees);
       if (s.unlockedMilestones)
         for (const id of s.unlockedMilestones) meta.unlockedMilestones.add(id);
       meta.copper = s.copper;
@@ -3965,7 +3968,7 @@ export class Sim {
       ),
       // Node respawn timers as remaining deltas (D6), absent when every node
       // is ready (zero-default omission; see the CharacterState field doc).
-      ...nodeReadinessSaveFragment(meta.nodeHarvestReadyAt, this.time),
+      ...siteReadinessSaveFragment(meta.nodeHarvestReadyAt, this.time, this.woodTrees),
       skin: meta.skin,
       skinCatalog: meta.skinCatalog,
       // Absent while no mount skin is worn (zero-default omission; back-compat).
@@ -4983,6 +4986,9 @@ export class Sim {
       },
       get feasts() {
         return sim.feasts;
+      },
+      get woodTrees() {
+        return sim.woodTrees;
       },
       get nextId() {
         return sim.nextId;
@@ -6127,12 +6133,9 @@ export class Sim {
     this.updateReadyChecks();
     this.updatePullTimers();
     resurrectionOfferMod.updateResurrectionOffers(this.ctx);
-    // Commission order board retention sweep (issue #1298): draws no rng, so
-    // appending here is safe (the Vale Cup zero-rng-phase precedent); expires
-    // stale open orders and prunes terminal ones past their retain window
-    // (each mutation advances the board revision through the module's own
-    // bump sites).
+    // Order board retention and the trees: both draw no ctx.rng, so appending is safe.
     updateCommissionOrders(this.ctx);
+    this.woodTrees.sweep(this.ctx);
     lap?.('trades');
     this.updateLootRolls();
     lap?.('lootRolls');
@@ -8196,17 +8199,17 @@ export class Sim {
     return harvestNodeImpl(this.ctx, nodeId, confirmEffectUse === true, pid);
   }
 
-  // IWorld read surface (IWorldProfessions): whether the given node is
-  // harvestable right now BY THIS PLAYER specifically (per-player respawn
+  get gatherNodes() {
+    return this.woodTrees.liveNodes(this.ctx.objectMoves);
+  }
+  // IWorld: whether the given node is harvestable right now BY THIS PLAYER specifically (per-player respawn
   // timer, #1121). Never reflects another player's cooldown for the same node.
   // Takes an explicit pid (mirrors gatheringProficiencyFor) so both the
   // local-viewer getter below and tests can check any player's own timer.
   nodeHarvestableByMeFor(nodeId: string, pid: number): boolean {
     const meta = this.players.get(pid);
     if (!meta) return false;
-    // Existence via the node_persist id map (O(1)), the same reasoning as
-    // nodeRespawnSecondsFor below: this read runs on the tooltip path and
-    // only needs membership, never the record.
+    // Existence via the node_persist id map (O(1)), never the linear table scan.
     if (!isLiveGatherNodeId(nodeId)) return false;
     return isNodeHarvestableBy(meta, nodeId, this.time);
   }
@@ -8222,9 +8225,6 @@ export class Sim {
   nodeRespawnSecondsFor(nodeId: string, pid: number): number | null {
     const meta = this.players.get(pid);
     if (!meta) return null;
-    // Existence via the node_persist id map (O(1)): this read runs on the
-    // tooltip path, where gatherNodeById's linear GATHER_NODES scan would be
-    // paid per call for a lookup that only needs membership.
     if (!isLiveGatherNodeId(nodeId)) return null;
     return nodeRespawnRemainingSec(meta, nodeId, this.time);
   }

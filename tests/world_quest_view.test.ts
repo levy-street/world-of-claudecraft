@@ -4,7 +4,7 @@ import { createGroundObject } from '../src/sim/entity';
 import { worldQuestHonorRewardForQuest } from '../src/sim/world_quest_honor_slots';
 import { activeWorldQuestsForCycle } from '../src/sim/world_quest_rotation';
 import { entityDisplayName } from '../src/ui/entity_display_core';
-import { ensureLocaleLoaded, setLanguage } from '../src/ui/i18n';
+import { ensureLocaleLoaded, setLanguage, t } from '../src/ui/i18n';
 import {
   worldQuestDisplayName,
   worldQuestHonorRewardText,
@@ -16,16 +16,18 @@ import {
 } from '../src/ui/world_quest_view';
 
 describe('world quest view', () => {
-  it('names the ore actually harvested in Willowfen', () => {
-    expect(worldQuestObjectiveLabel('wq_willowfen_ore')).toBe('Mine Osmium Ore');
-    expect(worldQuestDisplayName('wq_willowfen_ore')).toBe('The Willowfen: Mine Osmium Ore');
+  it('asks for any ore vein in the Willowfen, whatever ore it holds', () => {
+    expect(worldQuestObjectiveLabel('wq_willowfen_ore')).toBe('Mine Ore Veins');
+    expect(worldQuestDisplayName('wq_willowfen_ore')).toBe('The Willowfen: Mine Ore Veins');
   });
 
-  it('uses the translated ore name in the Spanish Willowfen objective', async () => {
+  it('resolves the Willowfen objective through its own key in Spanish', async () => {
     await ensureLocaleLoaded('es');
     setLanguage('es');
     try {
-      expect(worldQuestObjectiveLabel('wq_willowfen_ore')).toBe('Extrae Mineral de Osmio');
+      expect(worldQuestObjectiveLabel('wq_willowfen_ore')).toBe(
+        t('questUi.worldQuest.mineOreVeins'),
+      );
     } finally {
       setLanguage('en');
     }

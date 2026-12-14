@@ -3,7 +3,7 @@ import { DELVE_SHOPS } from '../src/sim/content/delves/shop';
 import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import { TOOL_EFFECT_IDS, TOOL_EFFECTS } from '../src/sim/content/professions';
 import { VENDOR_ROW_GATES } from '../src/sim/content/vendor_row_gates';
-import { GATHER_NODES, ITEMS, NPCS } from '../src/sim/data';
+import { ITEMS, NPCS } from '../src/sim/data';
 import { rodTierRequiredForZone } from '../src/sim/professions/fishing_zones';
 import { MATERIAL_GRADES, yieldsFineGrade } from '../src/sim/professions/material_grades';
 import {
@@ -34,7 +34,7 @@ import {
 import { wieldRequirementForTier } from '../src/sim/professions/wield_gate';
 import { Sim } from '../src/sim/sim';
 import type { InvSlot, ItemDef } from '../src/sim/types';
-import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 describe('gathering tool tier gating (#1123)', () => {
@@ -281,21 +281,28 @@ describe('toolless-state helpers (#2343)', () => {
 // a tier-1 vein needs a tier-1 tool, and requiredTier 1 on the denial means
 // "no tool owned at all".
 describe('sim-level node access gating (Professions 2.0)', () => {
-  const T2_ORE = 'ore_mirefen_t2';
-  const T3_ORE = 'ore_thornpeak_t3';
-  const T2_WOOD = 'wood_thornpeak_t2';
+  // Site nodes (professions/wood_trees.ts): a node's tier and material are the
+  // grade it stands as, so each fixture names the grade its zone mix can roll and
+  // simAtNode stands it so before placing the player where it lives.
+  const T1_ORE = siteNodeId('ore', 'eastbrook_vale'); // grade 1: copper
+  const T2_ORE = siteNodeId('ore', 'mirefen_marsh'); // grade 2: iron
+  const T3_ORE = siteNodeId('ore', 'thornpeak_heights'); // grade 3: osmium (thorium_ore)
+  const T2_WOOD = siteNodeId('wood', 'thornpeak_heights'); // grade 2: ashwood
+  const T2_HERB = siteNodeId('herb', 'mirefen_marsh'); // grade 2: goldleaf
+  const GRADE: Record<string, 1 | 2 | 3> = {
+    [T1_ORE]: 1,
+    [T2_ORE]: 2,
+    [T3_ORE]: 3,
+    [T2_WOOD]: 2,
+    [T2_HERB]: 2,
+  };
 
   function simAtNode(nodeId: string, seed = 42) {
     const sim = new Sim({ seed, playerClass: 'warrior', noPlayer: true, world: EMPTY_TEST_WORLD });
     const pid = sim.addPlayer('warrior', 'Prospector');
-    const node = GATHER_NODES.find((n) => n.id === nodeId);
-    if (!node) throw new Error(`missing node ${nodeId}`);
-    const p = sim.entities.get(pid);
-    if (!p) throw new Error(`missing entity ${pid}`);
-    p.pos.x = node.pos.x;
-    p.pos.z = node.pos.z;
-    p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-    p.prevPos = { ...p.pos };
+    const node = standSiteNode(sim, nodeId, GRADE[nodeId]);
+    expect(node.tier).toBe(GRADE[nodeId]);
+    placeAtHarvestSpot(sim, pid, nodeId);
     return { sim, pid };
   }
 
@@ -380,7 +387,6 @@ describe('sim-level node access gating (Professions 2.0)', () => {
   });
 
   it('#2343: a bare-hands harvest of a TIER-1 vein is denied too, requiredTier 1 meaning no tool owned', () => {
-    const T1_ORE = 'ore_eastbrook_1';
     const { sim, pid } = simAtNode(T1_ORE);
     const meta = sim.players.get(pid);
     if (!meta) throw new Error('missing meta');
@@ -409,7 +415,6 @@ describe('sim-level node access gating (Professions 2.0)', () => {
   });
 
   it('#2343: the copper (tier-1) pick in bags unlocks the same tier-1 vein (grant lands, timer set)', () => {
-    const T1_ORE = 'ore_eastbrook_1';
     const { sim, pid } = simAtNode(T1_ORE);
     sim.addItem('copper_mining_pick', 1, pid);
     sim.drainEvents();
@@ -447,7 +452,7 @@ describe('sim-level node access gating (Professions 2.0)', () => {
     wood.sim.addItem('felling_axe', 1, wood.pid);
     makeWieldable(wood.sim, wood.pid, 'felling_axe'); // the tool must wield (R22)
     expect(castAndComplete(wood.sim, T2_WOOD, wood.pid)).toBe(true);
-    expect(wood.sim.countItem('elderwood_log', wood.pid)).toBeGreaterThanOrEqual(1);
+    expect(wood.sim.countItem('ashwood_log', wood.pid)).toBeGreaterThanOrEqual(1);
   });
 
   it('owned-best picks the highest tier among multiple owned tools of one profession', () => {
@@ -479,7 +484,6 @@ describe('sim-level node access gating (Professions 2.0)', () => {
   });
 
   it('the herbalism arm denies and unlocks through the real harvestNode like the others', () => {
-    const T2_HERB = 'herb_mirefen_t2';
     const bare = simAtNode(T2_HERB);
     bare.sim.drainEvents();
     expectDeniedDrawFreeNoCast(bare.sim, T2_HERB, bare.pid);

@@ -1,0 +1,11 @@
+{
+  "note": "The ore vein kit: ONE GLB with nine named mesh nodes (vein_<ore>_hi, vein_<ore>_lo, rubble_<ore> for copper, iron, osmium) and glint socket empties. The raw GLB comes from the deterministic Blender factory scripts/assets/ore_veins/model.py, driven by export_ore_veins.mjs, which stamps the source fingerprint and runs this spec. Vertex-coloured, texture-free (no KTX2 step); the runtime adds the shared rock surface detail (src/render/worn_stone.ts). Original work; the look follows a designer-supplied reference, nothing traced.",
+  "items": [
+    {
+      "src": "tmp/asset_src/ore_veins/ore_veins.glb",
+      "out": "models/resources/ore_veins.glb",
+      "type": "static",
+      "keepExtras": true
+    }
+  ]
+}

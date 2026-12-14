@@ -50,6 +50,12 @@ import {
   meadowClusterScale,
   meadowCoverage,
 } from './meadow_tuning';
+import {
+  type GrassClearDisc,
+  type NodeGrassClearIndex,
+  nearNodeGrassClear,
+  nodeGrassClearIndex,
+} from './node_grass_clear_core';
 import { paletteLabPanelEnabled } from './palette_lab';
 import { bladeSectorAxis, renderLayerDisabled } from './render_dev_flags';
 import { groundGrassColorAt, groundLushnessAt } from './terrain_chunk_build';
@@ -94,6 +100,9 @@ export interface BladeGrassView {
    *  the next frames at the normal placement budget. Nothing hides meanwhile:
    *  a slot keeps its old tint until its turn. */
   recolor(): void;
+  /** The discs kept clear around the standing ore veins (node_grass_clear_core.ts).
+   *  Only the slots near a disc that came or went are re-placed. */
+  setNodeClears(discs: readonly GrassClearDisc[]): void;
 }
 
 // The live view, so the palette lab can recolour it without a renderer field
@@ -308,6 +317,7 @@ export function buildBladeGrass(
       update: (px: number, pz: number) =>
         stepSharedGrassInteraction(px, pz, sharedUniforms.uTime.value),
       recolor: () => undefined,
+      setNodeClears: () => undefined,
     };
     return liveView;
   }
@@ -387,6 +397,7 @@ export function buildBladeGrass(
 
   // per-slot current cell (packed); 0x7fffffff = never placed
   const slotCell = new Int32Array(POOL).fill(0x7fffffff);
+  let nodeClears: NodeGrassClearIndex = nodeGrassClearIndex([]);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const qLean = new THREE.Quaternion();
@@ -437,6 +448,8 @@ export function buildBladeGrass(
       // meadow through it. This is that consumer: the blade carpet is what
       // actually shows on a city floor.
       if (ok) ok = !grassClearedAt(activeContent.grassClear, x, z);
+      // Never over a standing ore vein: the boulder must read on every preset.
+      if (ok) ok = !nearNodeGrassClear(nodeClears, x, z);
       if (ok) ok = !insideGrassHubExclusion(activeContent.zones, x, z, GRASS_HUB_INNER_RADIUS);
       if (ok) ok = !insidePavedGrassExclusion(x, z);
       if (ok) ok = !insideEastbrookGrassExclusion(townExclusions, x, z, 0.85);
@@ -530,6 +543,22 @@ export function buildBladeGrass(
     recolor(): void {
       slotCell.fill(0x7fffffff);
       pending = true;
+    },
+    setNodeClears(discs): void {
+      const before = nodeClears;
+      nodeClears = nodeGrassClearIndex(discs);
+      // A slot's cluster may sit up to CELL * 0.65 off its cell centre.
+      const pad = CELL;
+      for (let slot = 0; slot < POOL; slot++) {
+        const packed = slotCell[slot];
+        if (packed === 0x7fffffff) continue;
+        const x = (packed >> 16) * CELL;
+        const z = ((packed << 16) >> 16) * CELL;
+        if (nearNodeGrassClear(before, x, z, pad) || nearNodeGrassClear(nodeClears, x, z, pad)) {
+          slotCell[slot] = 0x7fffffff;
+          pending = true;
+        }
+      }
     },
     update(px: number, pz: number): void {
       uPlayerPos.value.set(px, pz);

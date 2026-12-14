@@ -6976,6 +6976,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'questUi.worldQuest.expiresIn': '{time}后结束',
   'questUi.worldQuest.mineOre': '开采铜矿石',
   'questUi.worldQuest.mineMaterial': '开采{name}',
+  'questUi.worldQuest.mineOreVeins': '开采矿脉',
   'questUi.worldQuest.recoverObject': '回收{name}',
   'questUi.worldQuest.redirectLeyBeam': '引导魔网光束',
   'questUi.worldQuest.puzzleTitle': '魔网光束校准',
@@ -14297,6 +14298,12 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': '收线太早了，还没有鱼上钩。',
   'hudChrome.gathering.nodeName.ore': '矿脉',
   'hudChrome.gathering.nodeName.wood': '林木',
+  'hudChrome.gathering.treeName.1': '铁皮木树',
+  'hudChrome.gathering.treeName.2': '灰木树',
+  'hudChrome.gathering.treeName.3': '高松树',
+  'hudChrome.gathering.veinName.1': '铜矿脉',
+  'hudChrome.gathering.veinName.2': '铁矿脉',
+  'hudChrome.gathering.veinName.3': '锇矿脉',
   'hudChrome.gathering.nodeName.herb': '草药丛',
   'hudChrome.gathering.tierRequired.mining': '需要{tier}阶采矿镐',
   'hudChrome.gathering.tierRequired.logging': '需要{tier}阶伐木斧',
@@ -17290,6 +17297,12 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': '各区域节点',
   'guide.profPages.nodesNote':
     '节点的位置、阶级、所需工具与产出；每个节点在你采集后{respawn}秒才会为你本人刷新。',
+  'guide.profPages.nodesNoteTrees':
+    '树木的生长位置、木材种类、每种木材所需的斧头与产出。一棵树会存在约半小时，然后休息几分钟，再在附近重新长出，可能变成另一种木材。每位采集者对每棵树只能砍伐一次：你采集后它对你而言会一直是树桩，直到重新长出，而其他人仍可砍伐它。',
+  'guide.profPages.nodesNoteVeins':
+    '矿脉出现的位置、所含矿石的种类、每种矿石所需的矿镐以及产出。矿脉出现在丘陵和山脚下。一条矿脉大约存在半小时，随后沉入地下几分钟，再在附近某处重新露出，有时会含有另一种矿石。每位采集者可以开采每条矿脉一次：采完之后，在它重新露出之前，对你来说它只是一堆碎石，而其他人仍然可以开采。',
+  'guide.profPages.nodesNoteHerbs':
+    '草药生长的位置、草药的种类、每种草药所需的镰刀以及产出。草药生长在开阔的草地上。一片草药大约存在半小时，随后枯萎几分钟，再在附近某处重新长出，有时会变成另一种草药。每位采集者可以采摘每片草药一次：采完之后，在它重新长出之前，对你来说那里只剩空地，而其他人仍然可以采摘。',
   'guide.profPages.toolsHeading': '工具',
   'guide.profPages.toolCrafted': '制作获得（{craft}）',
   'guide.profPages.toolCraftedOrMarks': '由{craft}制作，或用 {marks} 秘境印记购买',

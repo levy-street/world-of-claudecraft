@@ -8,8 +8,8 @@
     "updateGroundAoEs first-in-tick (~2256)",
     "pulseGroundAoE both callers (immediate ~4097 + deferred ~3052)"
   ],
-  "draws": 1698,
-  "drawDigest": "70c13361",
+  "draws": 1710,
+  "drawDigest": "147628ff",
   "frames": [
     {
       "tick": 0,
@@ -240,52 +240,52 @@
       "state": "76d2c0cd",
       "events": "5f537afa",
       "rng": {
-        "draws": 974,
-        "digest": "d3cf8e0f"
+        "draws": 975,
+        "digest": "88a5eb0f"
       }
     },
     {
       "tick": 160,
       "time": 8,
       "nextId": 1013,
-      "state": "5c11f173",
-      "events": "f454ebfb",
+      "state": "0dde3fe1",
+      "events": "c990449c",
       "rng": {
-        "draws": 1210,
-        "digest": "812869f6"
+        "draws": 1208,
+        "digest": "0f861876"
       }
     },
     {
       "tick": 180,
       "time": 9,
       "nextId": 1013,
-      "state": "e2d98e9e",
-      "events": "3262094d",
+      "state": "8ef17f1b",
+      "events": "7e6f24a0",
       "rng": {
-        "draws": 1431,
-        "digest": "9fb6d4ce"
+        "draws": 1435,
+        "digest": "ea56b2cd"
       }
     },
     {
       "tick": 200,
       "time": 10,
       "nextId": 1013,
-      "state": "f3fb66f3",
+      "state": "27037978",
       "events": "741638a5",
       "rng": {
-        "draws": 1696,
-        "digest": "f6c2317d"
+        "draws": 1707,
+        "digest": "23b0d1ad"
       }
     },
     {
       "tick": 201,
       "time": 10.05,
       "nextId": 1013,
-      "state": "03e02a92",
+      "state": "f664dddb",
       "events": "741638a5",
       "rng": {
-        "draws": 1698,
-        "digest": "70c13361"
+        "draws": 1710,
+        "digest": "147628ff"
       },
       "label": "final",
       "players": [
@@ -316,14 +316,14 @@
           "cls": "paladin",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 237,
-            "damageTaken": 20
+            "damageDealt": 242,
+            "damageTaken": 26
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 237
+              "damageDealt": 242
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -422,7 +422,7 @@
           "attackPower": 120,
           "blockChance": 0.05,
           "blockValue": 6,
-          "combatTimer": 2.05,
+          "combatTimer": 1.95,
           "comboUntil": -1,
           "cooldowns": [
             [
@@ -436,7 +436,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 10,
           "healPower": 16,
-          "hp": 49980,
+          "hp": 49974,
           "id": 1004,
           "inCombat": true,
           "kind": "player",
@@ -486,7 +486,7 @@
           "aggroTargetId": 1004,
           "aiState": "attack",
           "autoAttack": true,
-          "combatTimer": 2.05,
+          "combatTimer": 1.95,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -495,7 +495,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 39763,
+          "hp": 39758,
           "id": 1012,
           "inCombat": true,
           "kind": "mob",
@@ -531,7 +531,7 @@
           "threat": [
             [
               1004,
-              1079.35
+              1102.1
             ]
           ],
           "wanderTarget": {

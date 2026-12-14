@@ -30,6 +30,7 @@ const PROFESSIONS_BLOB_FIELDS = [
   'gatheringProficiency',
   'toolEffectSlots',
   'nodeHarvestCooldowns',
+  'nodeHarvestStamp',
   'craftSkills',
   'knownRecipes',
   'equipmentInstance',

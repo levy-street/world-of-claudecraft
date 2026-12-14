@@ -123,6 +123,9 @@ const questStringsEn = {
       expiresIn: 'Expires in {time}',
       mineOre: 'Mine copper ore',
       mineMaterial: 'Mine {name}',
+      // A zone-wide gather world quest: any ore vein in the zone counts, whatever
+      // ore it holds. The tracker already names the zone.
+      mineOreVeins: 'Mine Ore Veins',
       recoverObject: 'Recover {name}',
       redirectLeyBeam: 'Redirect the ley beam',
       matchConfections: 'Match enchanted confections',

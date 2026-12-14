@@ -19,9 +19,12 @@ import {
   zoneAt,
 } from '../src/sim/data';
 import { farmPatchesFor } from '../src/sim/moved_objects';
-import { nodeMaterialFor } from '../src/sim/professions/gathering';
+import { materialOfNode, nodeMaterialFor } from '../src/sim/professions/gathering';
 import { fineMaterialFor } from '../src/sim/professions/material_grades';
+import { asSiteGrade, siteGradesOf } from '../src/sim/professions/site_materials';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import {
+  clusterStandingPoints,
   gatherNodeClusters,
   nodeYieldClusters,
   questGiverNpcMarkers,
@@ -200,9 +203,13 @@ describe('questObjectiveAreas', () => {
     expect(clusters.length).toBeGreaterThan(0);
     const areas = questObjectiveAreas(activeLog(found.quest));
     // Every yield cluster earned a circle carrying this objective's ref.
+    // The circle encloses every spot the cluster's sites can stand on
+    // (clusterStandingPoints), not only the rows' resting positions.
     for (const group of clusters) {
-      const cx = group.reduce((sum, node) => sum + node.x, 0) / group.length;
-      const cz = group.reduce((sum, node) => sum + node.z, 0) / group.length;
+      const standing = clusterStandingPoints(group);
+      expect(standing.length).toBeGreaterThan(group.length);
+      const cx = standing.reduce((sum, node) => sum + node.x, 0) / standing.length;
+      const cz = standing.reduce((sum, node) => sum + node.z, 0) / standing.length;
       const area = areas.find((a) => a.center.x === cx && a.center.z === cz);
       expect(area, `yield cluster at ${cx},${cz} should have an area`).toBeTruthy();
       expect(
@@ -211,38 +218,53 @@ describe('questObjectiveAreas', () => {
         ),
       ).toBe(true);
     }
-    // And only matching nodes feed the clusters: a yield id never clusters
-    // a node whose zone-and-type yield is a different material.
+    // And only matching nodes feed the clusters: a yield id never clusters a
+    // site that cannot stand as a grade yielding it (a site stands as any grade
+    // of its zone mix, its material that grade's).
     for (const group of nodeYieldClusters(found.itemId)) {
       for (const point of group) {
         const node = activeGatherNodes().find((n) => n.pos.x === point.x && n.pos.z === point.z);
         expect(node).toBeTruthy();
         if (node) {
-          const base = nodeMaterialFor(node.type, node.zoneId).itemId;
-          expect(base === found.itemId || fineMaterialFor(base) === found.itemId).toBe(true);
+          const yieldsIt = siteGradesOf(node).some((grade) => {
+            const base = materialOfNode(asSiteGrade(node, grade)).itemId;
+            return base === found?.itemId || fineMaterialFor(base) === found?.itemId;
+          });
+          expect(yieldsIt, node.id).toBe(true);
         }
       }
     }
   });
 
   it('the fine-grade arm circles only veins that can actually mint the fine item', () => {
-    // The grant's node-tier arm (fineGradeReachable): iron_ore is a
-    // gatherTier-2 material, so mirefen's tier-1 ore nodes yield plain
-    // iron_ore forever, whatever the tool. A fine_iron_ore collect
-    // objective must not guide the player to them. Literal coordinates from
-    // src/sim/content/gather_nodes.ts pin the split: ore_mirefen_2 (tier 1,
-    // -30/360) excluded, ore_mirefen_t2b (tier 2, 45/491) included.
-    const points = nodeYieldClusters('fine_iron_ore').flat();
+    // Since the site rework a vein stands as one grade of its zone's ore mix and
+    // its tier IS that grade (content/ore_sites.ts), so a standing vein always
+    // meets its own ore's rung (fineGradeReachable): the fine arm circles exactly
+    // the sites that can stand as the ore, no fewer, and none that cannot. Osmium
+    // (thorium_ore, grade 3) grows in Thornpeak and the wild zones but never in
+    // Eastbrook (mix 90/10/0), so the split is by zone mix.
+    const veinsIn = (zoneId: string) =>
+      activeGatherNodes().filter((n) => n.type === 'ore' && n.zoneId === zoneId);
+    const has = (
+      points: readonly { x: number; z: number }[],
+      node: { pos: { x: number; z: number } },
+    ) => points.some((p) => p.x === node.pos.x && p.z === node.pos.z);
+    const points = nodeYieldClusters('fine_thorium_ore').flat();
     expect(points.length).toBeGreaterThan(0);
-    expect(points.some((p) => p.x === -30 && p.z === 360)).toBe(false);
-    expect(points.some((p) => p.x === 45 && p.z === 491)).toBe(true);
-    // The BASE arm keeps every vein: a plain iron_ore objective still
-    // circles the tier-1 nodes that yield it.
-    const basePoints = nodeYieldClusters('iron_ore').flat();
-    expect(basePoints.some((p) => p.x === -30 && p.z === 360)).toBe(true);
+    expect(veinsIn('eastbrook_vale').length).toBeGreaterThan(0);
+    expect(veinsIn('thornpeak_heights').length).toBeGreaterThan(0);
+    for (const vein of veinsIn('eastbrook_vale')) expect(has(points, vein), vein.id).toBe(false);
+    for (const vein of veinsIn('thornpeak_heights')) expect(has(points, vein), vein.id).toBe(true);
+    // The BASE arm circles the same sites: every grade-3 vein can mint fine osmium.
+    const basePoints = nodeYieldClusters('thorium_ore').flat();
+    expect(basePoints).toEqual(points);
+    // And copper never circles Thornpeak (its mix grows no grade 1).
+    const copper = nodeYieldClusters('copper_ore').flat();
+    for (const vein of veinsIn('thornpeak_heights')) expect(has(copper, vein), vein.id).toBe(false);
+    for (const vein of veinsIn('eastbrook_vale')) expect(has(copper, vein), vein.id).toBe(true);
     // And the memo returns the identical object per (item, distance) ask:
     // static content, computed once.
-    expect(nodeYieldClusters('fine_iron_ore')).toBe(nodeYieldClusters('fine_iron_ore'));
+    expect(nodeYieldClusters('fine_thorium_ore')).toBe(nodeYieldClusters('fine_thorium_ore'));
   });
 
   it('a gather objective still draws its node clusters (the hand-verify arm)', () => {
@@ -313,11 +335,20 @@ describe('questObjectiveAreas', () => {
       );
       expect(gatherNodeClusters(type), `${type} must be call-stable`).toEqual(groups);
     }
-    // The band is not open-ended in either direction: 60 yards merges groups
-    // that 30 keeps apart, and 25 splits an ore cluster that 30 chains, so
-    // moving the constant past either edge cannot pass unnoticed.
+    // The band is not open-ended in either direction. Since the site rework every
+    // tree and vein site row stands apart (no two link at 30 yards: one group per
+    // site), measured plateaus of the grouping are ore 1 to 41, wood 1 to 53 and
+    // herb 17 to 32 yards, so the LOWER edge now belongs to herb (16 splits a
+    // pair 30 chains), and 42 merges ore sites 30 keeps apart.
+    for (const type of ['ore', 'wood'] as const) {
+      expect(
+        gatherNodeClusters(type).every((g) => g.length === 1),
+        `${type} sites stand apart`,
+      ).toBe(true);
+    }
     expect(key(gatherNodeClusters('wood', 60))).not.toBe(key(gatherNodeClusters('wood')));
-    expect(key(gatherNodeClusters('ore', 25))).not.toBe(key(gatherNodeClusters('ore')));
+    expect(key(gatherNodeClusters('ore', 42))).not.toBe(key(gatherNodeClusters('ore')));
+    expect(key(gatherNodeClusters('herb', 16))).not.toBe(key(gatherNodeClusters('herb')));
     // The UPPER edge belongs to HERB (the expansion's (32,8) pairs merge at
     // 33); wood does not flip again until 60, so without this arm the band's
     // stated ceiling was unpinned.
@@ -342,9 +373,11 @@ describe('questObjectiveAreas', () => {
     };
     let worst = 0;
     let worstType = '';
+    // Measured over what is DRAWN: every spot the cluster's sites can stand on
+    // (clusterStandingPoints), since a site's node moves between them.
     for (const type of GATHER_NODE_TYPES) {
       for (const group of gatherNodeClusters(type)) {
-        const r = radiusOf(group);
+        const r = radiusOf(clusterStandingPoints(group));
         if (r > worst) {
           worst = r;
           worstType = type;
@@ -367,8 +400,9 @@ describe('questObjectiveAreas', () => {
       worst,
       `widest ${worstType} cluster is ${worst.toFixed(2)}yd against the widest authored cluster's ${authoredWidest.toFixed(2)}`,
     ).toBeLessThanOrEqual(authoredWidest);
-    // Ceiling two, tight enough to notice: 29.89yd ships today, so a chain that
-    // grows past 35 reds here and gets looked at rather than shipping quietly.
+    // Ceiling two, tight enough to notice: 31.54yd ships today (the one herb pair
+    // that links, with all its sites' spots), so a chain that grows past 35 reds
+    // here and gets looked at rather than shipping quietly.
     expect(worst, `widest cluster ${worst.toFixed(2)}yd`).toBeLessThan(35);
   });
 
@@ -414,16 +448,32 @@ describe('questObjectiveAreas', () => {
         if (!area) continue;
         expect(area.objectives).toContainEqual({ questId: quest.id, objectiveIndex });
         areaFor.set(node.id, area);
+        // And wherever the site's node stands now, it is inside that same circle:
+        // a site node moves between its surveyed spots (professions/wood_trees.ts).
+        const spots = woodSiteSpots(node.id);
+        expect(spots.length, `${node.id} is a site`).toBeGreaterThan(1);
+        for (const spot of spots) {
+          expect(
+            Math.hypot(area.center.x - spot.x, area.center.z - spot.z),
+            `${node.id} spot ${spot.x},${spot.z}`,
+          ).toBeLessThanOrEqual(area.radius + 1e-9);
+        }
       }
 
-      // 2. Fewer circles than nodes: the clustering is doing something. A per-node
-      // implementation passes arm 1 trivially, so without this the rewrite would
-      // not be pinned at all.
+      // 2. The circles follow the clusters exactly: one per cluster. Since the site
+      // rework the survey spaces vein sites apart (no two ore rows link at 30
+      // yards), so ore draws one circle per site; herb still has a linked pair, so
+      // there the clustering is doing something and draws fewer circles than nodes.
       const distinct = new Set(areaFor.values());
-      expect(
-        distinct.size,
-        `${distinct.size} circles for ${nodes.length} ${type} nodes`,
-      ).toBeLessThan(nodes.length);
+      expect(distinct.size, `${type} circles`).toBe(gatherNodeClusters(type).length);
+      if (type === 'herb') {
+        expect(
+          distinct.size,
+          `${distinct.size} circles for ${nodes.length} ${type} nodes`,
+        ).toBeLessThan(nodes.length);
+      } else {
+        expect(distinct.size, `${type} draws one circle per site`).toBe(nodes.length);
+      }
 
       // 3. Every area's centre resolves to the same zone as the nodes inside it.
       // map_window_view culls areas by centre z against the committed zone band, so
@@ -438,28 +488,27 @@ describe('questObjectiveAreas', () => {
         ).toBe(node.zoneId);
       }
 
-      // 4. The worst case specifically, and only ore has one: Eastbrook's six
-      // veins are all held inside a 20-yard ring around the Copper Dig landmark
-      // (tests/gather_nodes.test.ts), which is exactly the pile the old loop drew
-      // six times over. They must resolve to ONE circle holding all six. The
-      // Eastbrook herb patches are deliberately spread instead, so herb has no
-      // equivalent pile and asserting one for it would be asserting a coincidence.
+      // 4. The EXACT circle of one site, computed from its surveyed spots rather
+      // than restated (Eastbrook's first ore site; its eight vein sites no longer
+      // pile up at the Copper Dig, they spread over the zone). Every other grouping
+      // pin in this file reads gatherNodeClusters, so a caller that re-grouped
+      // WITHOUT the helper, or circled only the row's resting pos, would satisfy
+      // the looser arms. This is the arm that reads what questObjectiveAreas
+      // actually emitted.
       if (type === 'ore') {
-        const eastbrook = nodes.filter((n) => n.zoneId === 'eastbrook_vale');
-        expect(eastbrook.length).toBe(6);
-        const digAreas = [...new Set(eastbrook.map((n) => areaFor.get(n.id)))];
-        expect(digAreas.length, 'the Copper Dig ore field should be one circle').toBe(1);
-        // And the EXACT circle, computed from the six veins rather than restated.
-        // Every other grouping pin in this file reads gatherNodeClusters, so a
-        // caller that re-grouped WITHOUT the helper (grouping by zoneId, say) would
-        // satisfy containment, fewer-circles, one-circle and zone residency alike.
-        // This is the arm that reads what questObjectiveAreas actually emitted.
-        const cx = eastbrook.reduce((s, n) => s + n.pos.x, 0) / 6;
-        const cz = eastbrook.reduce((s, n) => s + n.pos.z, 0) / 6;
-        const far = Math.max(...eastbrook.map((n) => Math.hypot(n.pos.x - cx, n.pos.z - cz)));
-        expect(digAreas[0]?.center.x).toBeCloseTo(cx, 9);
-        expect(digAreas[0]?.center.z).toBeCloseTo(cz, 9);
-        expect(digAreas[0]?.radius).toBeCloseTo(Math.max(6, far + 4), 9);
+        const site = nodes.find((n) => n.zoneId === 'eastbrook_vale');
+        expect(site).toBeTruthy();
+        if (!site) continue;
+        const spots = woodSiteSpots(site.id);
+        const cx = spots.reduce((s, p) => s + p.x, 0) / spots.length;
+        const cz = spots.reduce((s, p) => s + p.z, 0) / spots.length;
+        const far = Math.max(...spots.map((p) => Math.hypot(p.x - cx, p.z - cz)));
+        const area = areaFor.get(site.id);
+        expect(area?.center.x).toBeCloseTo(cx, 9);
+        expect(area?.center.z).toBeCloseTo(cz, 9);
+        expect(area?.radius).toBeCloseTo(Math.max(6, far + 4), 9);
+        // The row's resting pos alone would draw a 6 yard circle that misses spots.
+        expect(far + 4).toBeGreaterThan(6);
       }
     }
   });

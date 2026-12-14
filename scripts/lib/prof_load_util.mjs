@@ -153,3 +153,22 @@ export function aggregateObservers(observers, { gapStats, sampleStats }) {
   }
   return byRole;
 }
+
+/** The next gather stop: a node standing right now that this bot has not
+ *  harvested yet. Site nodes (content/site_kinds.ts) roam between their site's spots and a
+ *  player harvests each one once until it regrows, so a fixed route of content
+ *  positions mostly lands where nothing stands. `live` is the realm's standing
+ *  set (decoded from the shared `wtree` snapshot key); `visited` is the bot's own
+ *  id set, cleared when every standing node has been visited (by then the first
+ *  ones have regrown or moved). Null while nothing stands. */
+export function pickTourNode(live, visited, rng) {
+  if (live.length === 0) return null;
+  let open = live.filter((n) => !visited.has(n.id));
+  if (open.length === 0) {
+    visited.clear();
+    open = live;
+  }
+  const node = open[Math.floor(rng() * open.length) % open.length];
+  visited.add(node.id);
+  return node;
+}

@@ -1,3 +1,4 @@
+import { isSiteNodeType } from './content/site_kinds';
 import { hash2 } from './rng';
 
 // Layout and size of the SUB-PROPS that dress the world's composite props:
@@ -268,8 +269,10 @@ export function delveArchZ(markerZ: number, delveId: string): number {
  * half-extent, lightly trimmed; tops are offset + native max y.
  */
 export const GATHER_NODE_BODIES: Readonly<Record<string, { r: number; top: number } | null>> = {
-  ore: { r: 0.44, top: 0.45 + 0.39 },
-  wood: { r: 0.42, top: 0.9 + 0.31 },
+  // Site nodes move (professions/wood_trees.ts) and this grid is static, so a kind on
+  // the site engine (content/site_kinds.ts) has no body; herbs stay soft either way.
+  ore: isSiteNodeType('ore') ? null : { r: 0.44, top: 0.45 + 0.39 },
+  wood: isSiteNodeType('wood') ? null : { r: 0.42, top: 0.9 + 0.31 },
   herb: null,
 };
 

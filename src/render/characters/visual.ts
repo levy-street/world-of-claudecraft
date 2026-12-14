@@ -74,6 +74,7 @@ import {
   attachDeferredFaceDecals,
   ensureSkinTexture,
   farSourceMaterials,
+  hasMainhandSwapTarget,
   heldPropHolders,
   modularFarBake,
   peekModularFarBake,
@@ -532,6 +533,10 @@ function shadowOnlyMat(): THREE.Material {
 // the blade's long axis measured from the grip) and how quickly it ramps in.
 const WEAPON_AURA_TIP_START = 0.55;
 const WEAPON_AURA_TIP_RAMP = 0.35;
+
+const TREE_CHOP_CLIPS = ['1H_Melee_Attack_Chop', '1H_Chop', '1H_Chop_Single', '2H_Chop'];
+/** The kneel a herbalist picks from: the WOC rig's own, the KayKit floor sit. */
+const HERB_KNEEL_CLIPS = ['Kneel', 'Sit_Floor_Down'];
 
 /** A private clone of the weapon mesh geometry carrying an RGBA vertex-color
  *  ramp: opaque white at the blade tip fading to alpha 0 toward the grip, so
@@ -1353,6 +1358,8 @@ export class CharacterVisual {
   /** True while the live one-shot is the TOUCHDOWN clip, so a body that lands
    *  already travelling can drop it instead of sliding through it. */
   private currentOneShotIsLanding = false;
+  /** The kneel a herb is being picked from (playKneel), while it drives the body. */
+  private kneelAction: THREE.AnimationAction | null = null;
   private currentOneShotIsEmote = false;
   /** the running one-shot is a cast-exit play-out (a recovery tail): it
    *  yields to any real body state the moment one appears, because holding it
@@ -3159,6 +3166,49 @@ export class CharacterVisual {
     }
   }
 
+  /** One overhead chop at a tree (tree_chopping.ts): the rig's own one-hand chop, at an
+   *  unhurried pace. Returns its seconds, 0 on a rig without one or while it is dead. */
+  playChop(): number {
+    if (this.deadLock) return 0;
+    const clip = TREE_CHOP_CLIPS.find((name) => this.action(name));
+    if (!clip) return 0;
+    this.playOneShot(clip, 1);
+    return this.action(clip)?.getClip().duration ?? 0;
+  }
+
+  /** The kneel a herb is picked from (tree_chopping.ts). Returns the clip's seconds, 0
+   *  on a rig without one or while it is dead. */
+  playKneel(): number {
+    if (this.deadLock) return 0;
+    const clip = HERB_KNEEL_CLIPS.find((name) => this.action(name));
+    if (!clip) return 0;
+    this.playOneShot(clip, 1);
+    this.kneelAction = this.current;
+    return this.kneelAction?.getClip().duration ?? 0;
+  }
+
+  /** Holds the kneel at this share of its clip once it gets there, or (null) lets it
+   *  play on so the body stands up. False once the kneel no longer drives the body
+   *  (something else took over, or it was never started). */
+  holdKneel(at: number | null): boolean {
+    const a = this.kneelAction;
+    if (!a || this.current !== a || this.deadLock) {
+      this.kneelAction = null;
+      return false;
+    }
+    if (at === null) {
+      a.paused = false;
+      this.kneelAction = null;
+      return true;
+    }
+    const t = at * a.getClip().duration;
+    if (a.paused || a.time >= t) {
+      a.time = t;
+      a.paused = true;
+    }
+    return true;
+  }
+
   /** Bladed Gyre is instant, so it uses one short body spin instead of the
    *  held Bladestorm channel pose. Repeated AoE hits only refresh the timer. */
   playWhirl(abilityId?: string): void {
@@ -4527,7 +4577,7 @@ export class CharacterVisual {
     if (ownPropsShown !== fixedHandPropsShown(this.bareWhenUnarmed, weaponItemId)) {
       return this.reattachAllHeld();
     }
-    if (!this.def.weaponSlots?.length) return null;
+    if (!hasMainhandSwapTarget(this.def)) return null;
     return this.reattachHeldWeapon();
   }
 

@@ -2940,27 +2940,32 @@ describe('Guide professions gathering accuracy', () => {
         expect(row.toolTier).toBe(row.tier);
         const zone = ZONES.find((z) => z.name === row.zone);
         expect(zone, `node row zone "${row.zone}" is not a real zone`).toBeDefined();
-        const simCount = simNodes.filter(
-          (n) => n.zoneId === zone?.id && n.tier === row.tier,
-        ).length;
-        expect(row.count).toBe(simCount);
+        // A zone's trees, veins and herb patches split over one row per grade (each
+        // grade its own tier, by the zone mix), summing to the zone's site count.
+        const simCount = simNodes.filter((n) => n.zoneId === zone?.id).length;
+        const listed = (g.nodes ?? [])
+          .filter((r) => r.zone === row.zone)
+          .reduce((sum, r) => sum + r.count, 0);
+        expect(listed, `${row.zone} ${g.id} sites`).toBe(simCount);
       }
       // Re-minted from 120 alongside the node-count expansion: the wiki prints
       // this straight out of NODE_HARVEST_TABLE, and the two moved together so
       // the per-zone harvest ceiling stayed flat (gathering.ts).
-      expect(g.respawnSeconds).toBe(240);
+      // Trees have no respawn number: each is chopped once per gatherer.
+      // Trees, veins and herb patches: none has a respawn number, each is worked once
+      // per gatherer while it stands.
+      expect(g.respawnSeconds).toBeUndefined();
     }
-    // Spot pin: Thornpeak ships two tier-3 nodes per gathering type. Was one,
-    // and doubled with the respawn so a tier-3 gatherer's rate held; the number
-    // matters here because tier 3 is the only tier that finishes the climb to
-    // proficiency 100.
+    // Spot pin: Thornpeak's eight vein sites stand as osmium 85% of the time
+    // (ORE_ZONES mix 0/15/85), which the wiki lists as 7 osmium veins; tier 3 is the
+    // only tier that finishes the climb to proficiency 100.
     const mining = GUIDE_PROF_GATHERING.find((g) => g.id === 'mining');
-    const t3 = mining?.nodes?.find((n) => n.tier === 3);
+    const t3 = mining?.nodes?.find((n) => n.zone === 'Thornpeak Heights' && n.tier === 3);
     expect(t3).toEqual({
       zone: 'Thornpeak Heights',
       tier: 3,
       toolTier: 3,
-      count: 2,
+      count: 7,
       material: 'Osmium Ore',
     });
   });

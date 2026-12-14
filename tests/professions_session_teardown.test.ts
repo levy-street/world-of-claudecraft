@@ -7,7 +7,6 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { DELVES, LAKE, PORTALS } from '../src/sim/data';
 import { advanceDelveModule, ejectToDelveDoor, failDelveRun } from '../src/sim/delves/runs';
 import { handleDevChat } from '../src/sim/dev_commands';
@@ -20,8 +19,10 @@ import { Sim } from '../src/sim/sim';
 import { moveToGraveyardForUnstuck } from '../src/sim/spirit';
 import { type Entity, FISHING_CAST_ID, GATHER_CAST_ID } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
-const NODE = GATHER_NODES[0]; // ore_eastbrook_1, tier 1
+// An Eastbrook vein site, stood as grade 1 (tier 1) by startGatherSession.
+const NODE = { id: siteNodeId('ore', 'eastbrook_vale') };
 
 function makeSim(seed = 4242): Sim {
   return new Sim({ seed, playerClass: 'warrior', autoEquip: true });
@@ -51,7 +52,8 @@ function despawnMobs(sim: Sim): void {
 // Real gather session on the shipped tier-1 node.
 function startGatherSession(sim: Sim, pid: number): Entity {
   sim.addItem('copper_mining_pick', 1, pid);
-  teleportTo(sim, pid, NODE.pos.x, NODE.pos.z);
+  standSiteNode(sim, NODE.id, 1);
+  placeAtHarvestSpot(sim, pid, NODE.id);
   expect(sim.harvestNode(NODE.id, undefined, pid)).toBe(true);
   const p = sim.entities.get(pid);
   if (!p) throw new Error('missing entity');

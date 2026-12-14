@@ -3,7 +3,7 @@ import { MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
 import { Sim } from '../src/sim/sim';
 import type { Entity } from '../src/sim/types';
-import { WORLD_WITHOUT_HUB_YARD } from './helpers/hub_yard';
+import { EMPTY_TEST_WORLD } from './sim_shared';
 
 type PaladinSpec = 'holy' | 'protection' | 'retribution';
 
@@ -61,11 +61,22 @@ const PRIORITY: Readonly<Record<PaladinSpec, readonly string[]>> = {
 // pines and bed-side decorations the renderer never drew, so their trunk
 // colliders are gone) forks it once more: protection 40.15 to 38.65; holy
 // and retribution unmoved.
-// The wide 35-65s design band still holds.
+// The gathering site engine (professions/wood_trees.ts) forks it once more:
+// ore and wood nodes moved onto surveyed sites with no collider
+// (prop_layout.ts GATHER_NODE_BODIES), so the old vein and woodpile bodies are
+// gone and the world mobs' idle wander settles on other ticks. No paladin
+// number changed: with those bodies restored the old pins pass. Holy 43 to
+// 41.25, protection 41.7 to 38.65, retribution 52.45 to 48.35.
+// The wood-only stage of that rework forked protection to 34.3, under the
+// 35 s floor, with no paladin change at all. Every fork above came from world
+// content moving the shared stream, never from the rotation, so the fights now
+// run in the empty test world (EMPTY_TEST_WORLD): no world mob wanders, and
+// world content can no longer fork the pacing. Measured there: holy 41.25,
+// protection 39.6, retribution 46.85. The wide 35-65s design band still holds.
 const EXPECTED_SECONDS: Readonly<Record<PaladinSpec, number>> = {
-  holy: 43,
-  protection: 41.7,
-  retribution: 52.45,
+  holy: 41.25,
+  protection: 39.6,
+  retribution: 46.85,
 };
 
 function addDummy(sim: Sim): Entity {
@@ -105,7 +116,7 @@ function secondsToTwenty(spec: PaladinSpec): number {
     seed: 53,
     playerClass: 'paladin',
     autoEquip: true,
-    world: WORLD_WITHOUT_HUB_YARD,
+    world: EMPTY_TEST_WORLD,
   });
   sim.setPlayerLevel(20);
   sim.setSpec(spec);
@@ -144,7 +155,7 @@ function protectionSecondsToTwentyWhileBlocking(): { seconds: number; devotionFr
     seed: 61,
     playerClass: 'paladin',
     autoEquip: true,
-    world: WORLD_WITHOUT_HUB_YARD,
+    world: EMPTY_TEST_WORLD,
   });
   sim.setPlayerLevel(20);
   sim.setSpec('protection');

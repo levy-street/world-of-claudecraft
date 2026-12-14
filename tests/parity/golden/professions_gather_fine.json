@@ -2,17 +2,18 @@
   "scenario": "professions_gather_fine",
   "seed": 1,
   "sampleEvery": 500,
-  "ticks": 159,
+  "ticks": 212,
   "coverage": [
     "class:warrior (out-tooled gatherer)",
-    "tool STRICTLY above the material tier at a full-grade vein: fine grade granted",
-    "same tool at the zone lower-tier vein: plain grade, so the base stays gatherable",
+    "tool STRICTLY above the vein grade (its ore rung): fine grade granted at grade 2",
+    "a lower-grade vein yields its own lower ore, and the same tool upgrades it too",
+    "same tool only AT the vein grade (grade 3): plain grade, so the base stays gatherable",
     "wrong-profession tool never upgrades: tier-3 pick beside a tier-2 sickle at a herb patch",
     "fine grant costs no extra rng draw (two per granted harvest, unchanged)",
     "gatherResult itemId carries the resolved grade"
   ],
-  "draws": 6,
-  "drawDigest": "1272a77a",
+  "draws": 8,
+  "drawDigest": "3c3c49a7",
   "frames": [
     {
       "tick": 0,
@@ -178,8 +179,8 @@
       "tick": 51,
       "time": 2.55,
       "nextId": 1012,
-      "state": "deaf0187",
-      "events": "677a0761",
+      "state": "4a342c03",
+      "events": "4b030dc8",
       "rng": {
         "draws": 2,
         "digest": "00a2a78c"
@@ -294,7 +295,7 @@
           "lifetimeXp": 36,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_t2": 242.1
+            "ore_mirefen_1": 1862.1
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -339,7 +340,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.134597,
+          "fallStartY": 4.353948,
           "fiveSecondRule": 101.55,
           "healPower": 5,
           "hp": 100,
@@ -356,8 +357,8 @@
           "petMode": "defensive",
           "pos": {
             "x": 36,
-            "y": -2.134597,
-            "z": 350
+            "y": 4.353948,
+            "z": 219
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -388,13 +389,13 @@
       "tick": 104,
       "time": 5.2,
       "nextId": 1012,
-      "state": "0465eb50",
-      "events": "0c996522",
+      "state": "78767913",
+      "events": "9f4f2272",
       "rng": {
         "draws": 4,
         "digest": "49d036fe"
       },
-      "label": "plain-grade-at-lower-tier-vein",
+      "label": "fine-grade-at-lower-grade-vein",
       "players": [
         {
           "activeLoadout": -1,
@@ -434,8 +435,8 @@
               "baked_bread",
               "bronze_sickle",
               "eastbrook_buckler",
+              "fine_copper_ore",
               "fine_iron_ore",
-              "iron_ore",
               "mithril_mining_pick",
               "recruit_tunic",
               "worn_sword"
@@ -503,7 +504,7 @@
             },
             {
               "count": 2,
-              "itemId": "iron_ore",
+              "itemId": "fine_copper_ore",
               "materialSources": [
                 {
                   "count": 2,
@@ -517,8 +518,8 @@
           "lifetimeXp": 72,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_1": 244.35,
-            "ore_mirefen_t2": 242.1
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.35
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -563,7 +564,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.314273,
+          "fallStartY": 0.904703,
           "fiveSecondRule": 104.2,
           "healPower": 5,
           "hp": 100,
@@ -579,9 +580,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 40,
-            "y": -2.314273,
-            "z": 340
+            "x": -63,
+            "y": 0.904703,
+            "z": 222
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -612,11 +613,250 @@
       "tick": 157,
       "time": 7.85,
       "nextId": 1012,
-      "state": "9d3174cd",
-      "events": "f7fd6862",
+      "state": "e8678688",
+      "events": "d061b583",
       "rng": {
         "draws": 6,
         "digest": "1272a77a"
+      },
+      "label": "plain-grade-at-tool-tier-vein",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "xpGained": 125
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {},
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "bronze_sickle",
+              "eastbrook_buckler",
+              "fine_copper_ore",
+              "fine_iron_ore",
+              "mithril_mining_pick",
+              "recruit_tunic",
+              "thorium_ore",
+              "worn_sword"
+            ],
+            "visited": [
+              "gather:mirefen_marsh:ore",
+              "gather:thornpeak_heights:ore"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "exp_first_herb",
+              ""
+            ],
+            [
+              "exp_first_ore",
+              ""
+            ],
+            [
+              "prog_first_harvest",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {
+            "herbalism": 40,
+            "mining": 71.75
+          },
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            },
+            {
+              "count": 1,
+              "itemId": "mithril_mining_pick"
+            },
+            {
+              "count": 1,
+              "itemId": "bronze_sickle"
+            },
+            {
+              "count": 2,
+              "itemId": "fine_iron_ore",
+              "materialSources": [
+                {
+                  "count": 2,
+                  "source": {}
+                }
+              ]
+            },
+            {
+              "count": 2,
+              "itemId": "fine_copper_ore",
+              "materialSources": [
+                {
+                  "count": 2,
+                  "source": {
+                    "signer": "Adventurer"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 3,
+              "itemId": "thorium_ore",
+              "materialSources": [
+                {
+                  "count": 3,
+                  "source": {
+                    "signer": "Adventurer"
+                  }
+                }
+              ]
+            }
+          ],
+          "lifetimeXp": 125,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.35,
+            "ore_thornpeak_1": 1867.8
+          },
+          "profTierTutorialSent": true,
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 15,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {},
+          "xp": 125
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 46,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3592.15,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "castTotal": 2.5,
+          "combatTimer": 106.85,
+          "comboUntil": -1,
+          "critChance": 0.06,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.06,
+          "fallStartY": 17.109705,
+          "fiveSecondRule": 106.85,
+          "healPower": 5,
+          "hp": 100,
+          "id": 1004,
+          "kind": "player",
+          "level": 1,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 100,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 45,
+            "y": 17.109705,
+            "z": 570
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 20,
+            "armor": 144,
+            "int": 10,
+            "spi": 11,
+            "sta": 23,
+            "str": 23
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 210,
+      "time": 10.5,
+      "nextId": 1012,
+      "state": "4ab67d67",
+      "events": "b70ad949",
+      "rng": {
+        "draws": 8,
+        "digest": "3c3c49a7"
       },
       "label": "wrong-profession-tool-does-not-upgrade",
       "players": [
@@ -647,7 +887,7 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "xpGained": 108
+            "xpGained": 161
           },
           "craftDaily": {},
           "craftSkills": {},
@@ -658,16 +898,18 @@
               "baked_bread",
               "bronze_sickle",
               "eastbrook_buckler",
+              "fine_copper_ore",
               "fine_iron_ore",
               "goldleaf_herb",
-              "iron_ore",
               "mithril_mining_pick",
               "recruit_tunic",
+              "thorium_ore",
               "worn_sword"
             ],
             "visited": [
               "gather:mirefen_marsh:herb",
-              "gather:mirefen_marsh:ore"
+              "gather:mirefen_marsh:ore",
+              "gather:thornpeak_heights:ore"
             ]
           },
           "deedsEarned": [
@@ -697,7 +939,7 @@
           "factions": {},
           "gatheringProficiency": {
             "herbalism": 41,
-            "mining": 70.75
+            "mining": 71.75
           },
           "gliderRecords": {},
           "harvestPreference": {
@@ -729,10 +971,22 @@
             },
             {
               "count": 2,
-              "itemId": "iron_ore",
+              "itemId": "fine_copper_ore",
               "materialSources": [
                 {
                   "count": 2,
+                  "source": {
+                    "signer": "Adventurer"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 3,
+              "itemId": "thorium_ore",
+              "materialSources": [
+                {
+                  "count": 3,
                   "source": {
                     "signer": "Adventurer"
                   }
@@ -752,12 +1006,13 @@
               ]
             }
           ],
-          "lifetimeXp": 108,
+          "lifetimeXp": 161,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "herb_mirefen_t2": 247.8,
-            "ore_mirefen_1": 244.35,
-            "ore_mirefen_t2": 242.1
+            "herb_mirefen_1": 1870.45,
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.35,
+            "ore_thornpeak_1": 1867.8
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -776,7 +1031,7 @@
           "vaultAttemptDurable": true,
           "worldQuestReplacements": {},
           "wyrmfallDaily": {},
-          "xp": 108
+          "xp": 161
         }
       ],
       "entities": [
@@ -789,7 +1044,7 @@
               "id": "battle_stance",
               "kind": "battle_stance",
               "name": "Battle Stance",
-              "remaining": 3592.15,
+              "remaining": 3589.5,
               "school": "physical",
               "sourceId": 1004
             }
@@ -797,13 +1052,13 @@
           "blockChance": 0.05,
           "blockValue": 6,
           "castTotal": 2.5,
-          "combatTimer": 106.85,
+          "combatTimer": 109.5,
           "comboUntil": -1,
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.247485,
-          "fiveSecondRule": 106.85,
+          "fallStartY": 9.012045,
+          "fiveSecondRule": 109.5,
           "healPower": 5,
           "hp": 100,
           "id": 1004,
@@ -818,9 +1073,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 23,
-            "y": -2.247485,
-            "z": 416
+            "x": -84,
+            "y": 9.012045,
+            "z": 198
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -848,14 +1103,14 @@
       ]
     },
     {
-      "tick": 159,
-      "time": 7.95,
+      "tick": 212,
+      "time": 10.6,
       "nextId": 1012,
-      "state": "45758fe4",
+      "state": "cda3af0a",
       "events": "741638a5",
       "rng": {
-        "draws": 6,
-        "digest": "1272a77a"
+        "draws": 8,
+        "digest": "3c3c49a7"
       },
       "label": "final",
       "players": [
@@ -886,7 +1141,7 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "xpGained": 108
+            "xpGained": 161
           },
           "craftDaily": {},
           "craftSkills": {},
@@ -897,16 +1152,18 @@
               "baked_bread",
               "bronze_sickle",
               "eastbrook_buckler",
+              "fine_copper_ore",
               "fine_iron_ore",
               "goldleaf_herb",
-              "iron_ore",
               "mithril_mining_pick",
               "recruit_tunic",
+              "thorium_ore",
               "worn_sword"
             ],
             "visited": [
               "gather:mirefen_marsh:herb",
-              "gather:mirefen_marsh:ore"
+              "gather:mirefen_marsh:ore",
+              "gather:thornpeak_heights:ore"
             ]
           },
           "deedsEarned": [
@@ -936,7 +1193,7 @@
           "factions": {},
           "gatheringProficiency": {
             "herbalism": 41,
-            "mining": 70.75
+            "mining": 71.75
           },
           "gliderRecords": {},
           "harvestPreference": {
@@ -968,10 +1225,22 @@
             },
             {
               "count": 2,
-              "itemId": "iron_ore",
+              "itemId": "fine_copper_ore",
               "materialSources": [
                 {
                   "count": 2,
+                  "source": {
+                    "signer": "Adventurer"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 3,
+              "itemId": "thorium_ore",
+              "materialSources": [
+                {
+                  "count": 3,
                   "source": {
                     "signer": "Adventurer"
                   }
@@ -991,12 +1260,13 @@
               ]
             }
           ],
-          "lifetimeXp": 108,
+          "lifetimeXp": 161,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "herb_mirefen_t2": 247.8,
-            "ore_mirefen_1": 244.35,
-            "ore_mirefen_t2": 242.1
+            "herb_mirefen_1": 1870.45,
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.35,
+            "ore_thornpeak_1": 1867.8
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -1015,7 +1285,7 @@
           "vaultAttemptDurable": true,
           "worldQuestReplacements": {},
           "wyrmfallDaily": {},
-          "xp": 108
+          "xp": 161
         }
       ],
       "entities": [
@@ -1028,7 +1298,7 @@
               "id": "battle_stance",
               "kind": "battle_stance",
               "name": "Battle Stance",
-              "remaining": 3592.05,
+              "remaining": 3589.4,
               "school": "physical",
               "sourceId": 1004
             }
@@ -1036,13 +1306,13 @@
           "blockChance": 0.05,
           "blockValue": 6,
           "castTotal": 2.5,
-          "combatTimer": 106.95,
+          "combatTimer": 109.6,
           "comboUntil": -1,
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.247485,
-          "fiveSecondRule": 106.95,
+          "fallStartY": 9.012045,
+          "fiveSecondRule": 109.6,
           "healPower": 5,
           "hp": 100,
           "id": 1004,
@@ -1057,9 +1327,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 23,
-            "y": -2.247485,
-            "z": 416
+            "x": -84,
+            "y": 9.012045,
+            "z": 198
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",

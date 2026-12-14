@@ -16,6 +16,7 @@ import {
   NODE_TIERS,
 } from '../server/economy_telemetry';
 import { GATHER_NODES, ZONES } from '../src/sim/data';
+import { asSiteGrade, materialOfNode, siteGradesOf } from '../src/sim/professions/site_materials';
 
 describe('copper flow source classification', () => {
   it('maps each economic surface to its own label', () => {
@@ -152,11 +153,23 @@ describe('harvest tier classification (R31)', () => {
   });
 
   it('classifies every live node under its own tier', () => {
+    // A site node's tier is the grade it stands as (professions/wood_trees.ts), and
+    // a harvest is counted by the item it gave. Swept over every site row and every
+    // grade its zone mix can stand it as, both grades of the item.
     expect(GATHER_NODES.length).toBeGreaterThan(0);
     const seen = new Set<string>();
     for (const node of GATHER_NODES) {
-      expect(harvestTierForNode(node.id), node.id).toBe(String(node.tier));
-      seen.add(harvestTierForNode(node.id));
+      const grades = siteGradesOf(node);
+      expect(grades.length, node.id).toBeGreaterThan(0);
+      for (const grade of grades) {
+        const itemId = materialOfNode(asSiteGrade(node, grade)).itemId;
+        for (const given of [itemId, `fine_${itemId}`]) {
+          expect(harvestTierForNode(node.id, given), `${node.id} gave ${given}`).toBe(
+            String(grade),
+          );
+        }
+        seen.add(harvestTierForNode(node.id, itemId));
+      }
     }
     // All three tiers are reachable from live content, so no exported tier
     // series is permanently dead across the whole world (a given ZONE may
@@ -172,6 +185,21 @@ describe('harvest tier classification (R31)', () => {
     for (const node of GATHER_NODES) {
       expect(members.has(harvestTierForNode(node.id)), node.id).toBe(true);
     }
+  });
+
+  it('counts a site harvest under the grade of the log, ore or herb it gave', () => {
+    // A site node's grade is live state (professions/wood_trees.ts), so the row's
+    // own tier cannot name it: the granted item does, either grade of it.
+    const herbSite = GATHER_NODES.find((n) => n.type === 'herb');
+    const oreSite = GATHER_NODES.find((n) => n.type === 'ore');
+    const woodSite = GATHER_NODES.find((n) => n.type === 'wood');
+    if (!herbSite || !oreSite || !woodSite) throw new Error('missing site rows');
+    expect(harvestTierForNode(herbSite.id, 'goldleaf_herb')).toBe('2');
+    expect(harvestTierForNode(herbSite.id, 'fine_sunpetal_herb')).toBe('3');
+    expect(harvestTierForNode(oreSite.id, 'iron_ore')).toBe('2');
+    expect(harvestTierForNode(woodSite.id, 'fine_ashwood_log')).toBe('2');
+    // An item that names no grade falls back to the row's own tier.
+    expect(harvestTierForNode(herbSite.id, 'not_an_item')).toBe(String(herbSite.tier));
   });
 
   it('counts an unknown node id at tier 1 rather than dropping it', () => {
@@ -190,14 +218,20 @@ describe('harvest tier classification (R31)', () => {
   it('is an independent axis from the zone band, not a re-spelling of it', () => {
     // The whole point of R31's tier label: one zone must carry more than one
     // tier, or the label adds no information the band did not already have.
+    // Counted over the items a zone's sites can give (a site's tier is live).
     const tiersByZone = new Map<string, Set<string>>();
     for (const node of GATHER_NODES) {
       const zone = harvestBandForNode(node.id);
       const tiers = tiersByZone.get(zone) ?? new Set<string>();
-      tiers.add(harvestTierForNode(node.id));
+      for (const grade of siteGradesOf(node)) {
+        tiers.add(harvestTierForNode(node.id, materialOfNode(asSiteGrade(node, grade)).itemId));
+      }
       tiersByZone.set(zone, tiers);
     }
     expect([...tiersByZone.values()].some((tiers) => tiers.size > 1)).toBe(true);
+    // And the band still separates what the tier cannot: two zones share tier 1.
+    const tierOne = [...tiersByZone].filter(([, tiers]) => tiers.has('1'));
+    expect(tierOne.length).toBeGreaterThan(1);
   });
 });
 

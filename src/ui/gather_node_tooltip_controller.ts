@@ -71,7 +71,15 @@ const REQUIRES_TOOL_KEYS: Partial<Record<GatheringProfessionId, string>> = {
  *  hover module's own use; all copy resolves through t() here (the pure core
  *  stays i18n-free). */
 export function gatherNodeTooltipHtml(model: GatherNodeTooltipModel): string {
-  const name = t(NODE_NAME_KEYS[model.type] as TranslationKey);
+  const name = t(
+    (model.type === 'wood'
+      ? `hudChrome.gathering.treeName.${model.wood ?? 1}`
+      : model.type === 'ore'
+        ? `hudChrome.gathering.veinName.${model.ore ?? 1}`
+        : model.type === 'herb'
+          ? `hudChrome.gathering.herbName.${model.herb ?? 1}`
+          : NODE_NAME_KEYS[model.type]) as TranslationKey,
+  );
   let html = `<div class="tt-title">${esc(name)}</div>`;
   // The R22 wield arm outranks the tier line: when the model carries a
   // wield shortfall, the viewer already OWNS a covering tool and "Requires a

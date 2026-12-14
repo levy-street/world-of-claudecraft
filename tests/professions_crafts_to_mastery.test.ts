@@ -39,14 +39,28 @@
 //    specialization discount enters the bill exactly where it enters the
 //    game (armorcrafting specializes at skill 75, and the last 50 skill of
 //    the climb is charged the discounted counts).
-// 6. Hours: a gathered material's units become harvest casts at the COMMON
-//    row of its NODE_MATERIAL_TABLE qtyByRarity (see the simplification note
-//    below), and casts become hours at that zone-and-type's harvest ceiling,
-//    nodes * 3600 / NODE_HARVEST_TABLE respawnSeconds, the same shape
-//    tests/gather_node_placement.test.ts pins as "every zone lands on one
-//    harvest ceiling". The respawn timer is per player
-//    (gathering.ts writes meta.nodeHarvestReadyAt), so this ceiling is a
-//    personal rate, not a shared-server one.
+// 6. Hours, priced PER MATERIAL on the site engine
+//    (src/sim/professions/wood_trees.ts). Wood, ore and herb nodes are site
+//    nodes: each zone has a fixed number of sites per kind (the GATHER_NODES
+//    rows), a site's node stands for TREE_LIFE_SEC and then rests between
+//    TREE_REST_MIN_SEC and TREE_REST_MAX_SEC, and it stands as ONE grade
+//    rolled from the zone's mix (content/{wood,ore,herb}_sites.ts
+//    *_ZONES[zone].mix), the grade picking the material (*_BY_TIER). A
+//    player may work each standing node once per life (the per-player lock,
+//    meta.nodeHarvestReadyAt, lasts until the node stands again;
+//    TREE_CHOP_LOCK_SEC is only that lock's saved CEILING, never a respawn
+//    period, so it is deliberately not a term here). One site therefore
+//    hands one player one harvest per cycle of TREE_LIFE_SEC plus the mean
+//    rest, and a zone's supply of a material is
+//    sites x mix share x 3600 / (TREE_LIFE_SEC + mean rest) harvests an
+//    hour, each yielding the COMMON row of the zone's NODE_MATERIAL_TABLE
+//    qtyByRarity (see the simplification note below). Every term is a live
+//    read of those constants and tables.
+//    The PRIMARY figure prices each material against the WHOLE WORLD's
+//    supply (the roaming gatherer: every zone that can grant it, summed);
+//    the single-zone figure (each material camped at its richest zone) is
+//    kept beside it as information only, because single-zone farming was
+//    accepted to slow down with the site rework (see the arm below).
 //
 // DELIBERATE SIMPLIFICATIONS, each named with its bias DIRECTION (they do
 // not all point the same way; the per-bullet direction is what a tuner needs)
@@ -79,13 +93,19 @@
 //   gold cost and a kill count, not a harvest rate. They are still summed and
 //   asserted non-empty, because a bill that became all-gathered or all-vendor
 //   would be a different game and should redden here.
-// - No travel, no node contention, no cast time: biases DOWN, though barely.
-//   The measured six-node circuits run well under the respawn timer, so the
-//   respawn ceiling is genuinely the binding term (450 thorium casts over
-//   six nodes is five hours of respawn against roughly nineteen minutes of
-//   casting at GATHER_CAST_BASE_SEC): folding circuit time in moves the
-//   total by nothing, and modeling it would only hide the lever that
-//   matters.
+// - No travel, no node contention, no cast time: biases DOWN. The roaming
+//   figure sums every granting zone as if the player stood in all of them at
+//   once, so the walk between zones is unpriced; within one site the node
+//   life plus rest (about 35 minutes) still dwarfs the cast (450 thorium
+//   casts is roughly nineteen minutes of casting at GATHER_CAST_BASE_SEC),
+//   so the site cycle stays the binding term per site.
+// - The engine's floor rule is unmodeled: biases the hours UP. A zone never
+//   lets fewer than its `min` sites stand, and a site that would rest below
+//   that floor re-grows at once (a fresh node, the locks cleared), so real
+//   sites rest less often than the mean-rest cycle assumes.
+// - The mix is priced as its expected share: a site's grade is a fresh roll
+//   each life, so over the hours this model prices, share x sites is the
+//   expected number of that grade standing. Neutral on average.
 // - The gathering-proficiency climb needed to work the later zones is not
 //   priced. The design record tracks that separately (gathering 100 in 8 to
 //   12 hours), and double-counting it here would conflate two targets.
@@ -97,34 +117,50 @@
 // record's own figure, now derived rather than asserted), over four recipes
 // spanning all four skillReq rungs, for a bill of 450 thorium_ore,
 // 375 smithing_flux, 100 iron_ore, 100 rough_hide, 75 copper_ore,
-// 50 bone_fragments and 25 arcanite_bar. That is 6.94 gather hours:
-// 5.00 thorium, 1.11 iron, 0.83 copper, with the other 550 units free.
+// 50 bone_fragments and 25 arcanite_bar.
 //
-// The window asserted below is 5 to 10 hours. Wide enough that a legitimate
-// small tune does not redden it, and the bite arms measure both ends: tripling
-// the gathered half of every reagent list reaches 21.7 hours, trimming it to a
-// third reaches 1.7, and halving node density reaches 13.9.
+// Re-derived at the gathering site rework (8 sites per zone per kind in all
+// fourteen zones, a node life of 30 minutes plus a 2 to 8 minute rest, the
+// designer-accepted throughput change). The old model priced one material
+// per tuned zone row against a flat per-node respawn; once the 1860 s lock
+// ceiling stood in for that respawn it read 40.36 hours, which was neither
+// model: the lock is not a respawn, and a zone's sites roll several grades.
+// Priced per material against the site cycle, the ROAMING figure (the
+// asserted one) is 8.36 gather hours: 4.79 thorium (Thornpeak's 85 percent
+// share plus the ten wild zones' 60 percent each), 1.78 iron (every zone's
+// tier 2 share), 1.79 copper (Eastbrook and the Farshore at 90 percent,
+// Mirefen at 25, the wilds at 10), with the other 550 units free. Camping
+// each material's richest single zone instead takes about 54 hours (38.6
+// thorium at Thornpeak, 9.7 iron at Mirefen, 6.1 copper at Eastbrook): that
+// figure is pinned as information only, because single-zone farming was
+// accepted to slow down with the rework.
 //
-// READ THE 6.94 HONESTLY: it bounds the TUNED-CIRCUIT MODEL, not the
-// player, and the UP biases dominate (measured in the QA round: the
-// unmodeled rare-event multiplier alone brings it to ~6.66, the real
-// proficiency climb to ~3.6, and the self-signed reduction to ~2.8; the
-// post-#2387 Battlefield Experience credit lowers the craft count further
-// and is deliberately unmodeled, another UP bias). The content pass then
-// re-derived supply over EVERY granting zone (the all-zones arm below): the
-// v0.32.0 starter zones grant thorium from ten zones and iron from one, so
-// the same conservative bill lands at ~2.8 gather hours before any of the
-// yield biases, and a real focused all-levers climb sits nearer 1 to 3
-// hours against the design record's former 10-to-20 prose target. The
-// target MOVED to the measured band by the content pass's veto-able ruling
-// (the review worklist's ledger; the pre-approved material-quantities
-// lever stays named for the maintainer): the shipped content is FASTER
-// than the old prose promised, and a
-// tuner reaching for a lever should start from that reading.
+// The window asserted below is 5 to 10 hours, on the roaming figure. Wide
+// enough that a legitimate small tune does not redden it, and the bite arms
+// measure both ends: tripling the gathered half of every reagent list
+// reaches 25.9 hours, trimming it to a third reaches 2.1, and halving site
+// density reaches 16.7.
+//
+// READ THE FIGURE HONESTLY: it bounds the MODEL, not the player, and the UP
+// biases dominate (measured in the QA round on the pre-rework model: the
+// unmodeled rare-event multiplier, the real proficiency climb, and the
+// self-signed reduction each cut the figure materially; the post-#2387
+// Battlefield Experience credit lowers the craft count further and is
+// deliberately unmodeled, another UP bias). Before the site rework the
+// world-supply reading sat near 2.8 hours and the target MOVED to the
+// measured band by the content pass's veto-able ruling (the review
+// worklist's ledger; the pre-approved material-quantities lever stays named
+// for the maintainer). The rework slowed world supply back into the middle
+// of that band, and a tuner reaching for a lever should start from that
+// reading.
 
 import { describe, expect, it } from 'vitest';
 import { GATHER_NODES } from '../src/sim/content/gather_nodes';
+import { HERB_BY_TIER, HERB_ZONES } from '../src/sim/content/herb_sites';
+import { ORE_BY_TIER, ORE_ZONES } from '../src/sim/content/ore_sites';
 import { craftMaxSkillFor } from '../src/sim/content/professions';
+import { SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
+import { WOOD_BY_TIER, WOOD_ZONES } from '../src/sim/content/wood_sites';
 import { ALL_RECIPES } from '../src/sim/data';
 import { craftSkillGainMultiplier } from '../src/sim/professions/archetype';
 import {
@@ -133,7 +169,7 @@ import {
   requiredReagentCountFor,
   resolveCraftForRecipe,
 } from '../src/sim/professions/crafting';
-import { NODE_HARVEST_TABLE, NODE_MATERIAL_TABLE } from '../src/sim/professions/gathering';
+import { NODE_MATERIAL_TABLE, nodeMaterialFor } from '../src/sim/professions/gathering_materials';
 import {
   MAKERS_EMBER_ITEM_ID,
   WYRMFALL_CORE_ITEM_ID,
@@ -141,8 +177,13 @@ import {
 import { teachTierMet } from '../src/sim/professions/training';
 import type { ProfessionRecipeRecord } from '../src/sim/professions/types';
 import { type CraftSkills, emptyCraftSkills, gainCraftSkill } from '../src/sim/professions/wheel';
+import {
+  TREE_CHOP_LOCK_SEC,
+  TREE_LIFE_SEC,
+  TREE_REST_MAX_SEC,
+  TREE_REST_MIN_SEC,
+} from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
-import type { GatherNodeType } from '../src/sim/types';
 
 const CRAFT = 'armorcrafting';
 
@@ -181,84 +222,86 @@ function attunedArmorcrafter(): Attunement {
   return metaOf(sim, sim.playerId).archetype;
 }
 
-interface GatheredSource {
-  type: GatherNodeType;
+type SiteKind = 'wood' | 'ore' | 'herb';
+type Grade = 1 | 2 | 3;
+
+/** The site tables per kind, read live: which zones carry sites, each zone's
+ *  grade mix (percent per grade), and the material each grade gives. */
+const SITE_TABLES: Readonly<
+  Record<
+    SiteKind,
+    {
+      zones: Readonly<Record<string, { mix: readonly [number, number, number] }>>;
+      byTier: Readonly<Record<Grade, string>>;
+    }
+  >
+> = {
+  wood: { zones: WOOD_ZONES, byTier: WOOD_BY_TIER },
+  ore: { zones: ORE_ZONES, byTier: ORE_BY_TIER },
+  herb: { zones: HERB_ZONES, byTier: HERB_BY_TIER },
+};
+
+/** One site's cycle as one player sees it: a node stands for TREE_LIFE_SEC (and
+ *  is worked once in that life), then rests a uniform TREE_REST_MIN_SEC to
+ *  TREE_REST_MAX_SEC before the next node stands. */
+const SITE_CYCLE_SEC = TREE_LIFE_SEC + (TREE_REST_MIN_SEC + TREE_REST_MAX_SEC) / 2;
+
+interface ZoneSupply {
+  type: SiteKind;
   zoneId: string;
+  /** Harvests of THIS material one player can take here per hour:
+   *  sites x mix share x 3600 / SITE_CYCLE_SEC. */
+  harvestsPerHour: number;
+  /** Units one COMMON-rarity harvest yields (the zone's NODE_MATERIAL_TABLE row). */
   unitsPerCast: number;
 }
 
-/** Every material a node can grant, with the zone and node type that grants
- *  it and the units one COMMON-rarity harvest yields. Inverted from the live
- *  NODE_MATERIAL_TABLE, so a material that stops being node-granted (or a
- *  new one that starts) changes what this file prices as time.
- *
- *  Scoped to the TUNED zones (the R37 'complete' set): the v0.32.0 expansion
- *  zones re-grant the same materials from their starter nodes, so the
- *  one-zone-per-material premise now holds only inside the tuned circuits
- *  this derivation prices. That keeps every hour figure the figure the
- *  packet's mastery pass authored against; the expansion's extra supply is
- *  the phase 13 economy integration's problem and would only LOWER real
- *  hours, so the floors below stay the conservative reading. Inside the
- *  tuned set the ambiguity refusal keeps its old teeth. */
-const MASTERY_TUNED_ZONE_IDS = new Set(['eastbrook_vale', 'mirefen_marsh', 'thornpeak_heights']);
-
-/** The ALL-ZONES harvest ceiling for one gathered material: the sum of every
- *  granting zone's own per-hour ceiling (nodes x 3600 / respawn), tuned and
- *  starter zones alike. The un-blinded supply read the phase 13 content pass
- *  added: the tuned-circuit inversion above deliberately prices three zones,
- *  and this prices the world, so the floor below can SEE the expansion's
- *  extra faucets instead of assuming them away. Two stated biases, one per
- *  direction: cross-zone travel is unmodeled (bias DOWN on real supply,
- *  which keeps this a ceiling like its single-zone sibling), and units per
- *  cast are hard-assumed at the 1-unit common yield (bias UP on hours,
- *  matching the tuned model's own common-only assumption; the rarity
- *  ladder and rare events only shorten the real climb, which the floor's
- *  purpose tolerates). */
-function allZonesHarvestsPerHour(itemId: string): number {
-  let perHour = 0;
-  for (const [type, byZone] of Object.entries(NODE_MATERIAL_TABLE)) {
-    for (const [zoneId, row] of Object.entries(byZone)) {
-      if (row.itemId !== itemId) continue;
-      const nodes = GATHER_NODES.filter(
-        (node) => node.zoneId === zoneId && node.type === type,
-      ).length;
-      if (nodes === 0) continue;
-      perHour += (nodes * 3600) / NODE_HARVEST_TABLE[type as GatherNodeType].respawnSeconds;
-    }
-  }
-  return perHour;
-}
-function gatheredSources(): Map<string, GatheredSource> {
-  const sources = new Map<string, GatheredSource>();
-  for (const [type, byZone] of Object.entries(NODE_MATERIAL_TABLE)) {
-    for (const [zoneId, row] of Object.entries(byZone)) {
-      if (!MASTERY_TUNED_ZONE_IDS.has(zoneId)) continue;
-      // Keying by itemId assumes one granting zone per material. Refuse the
-      // day that stops being true instead of silently keeping whichever zone
-      // the iteration visits last (the cheapest zone might be the dropped
-      // one, quietly inflating every hour figure).
-      if (sources.has(row.itemId)) {
-        throw new Error(`${row.itemId} is granted by more than one zone; the inversion must pick`);
+/** Every zone and site kind that can grant this material, each with its own
+ *  per-player rate. Inverted from the live site tables, so a mix retune, a
+ *  site-count change, a life or rest change, or a new grade-to-material
+ *  mapping all move every hour figure in this file. Empty for a material no
+ *  site grants (a vendor or mob-drop reagent, priced at zero hours). */
+const SUPPLY_CACHE = new Map<string, readonly ZoneSupply[]>();
+function supplyOf(itemId: string): readonly ZoneSupply[] {
+  const cached = SUPPLY_CACHE.get(itemId);
+  if (cached) return cached;
+  const out: ZoneSupply[] = [];
+  for (const type of Object.keys(SITE_TABLES) as SiteKind[]) {
+    const table = SITE_TABLES[type];
+    for (const [zoneId, zone] of Object.entries(table.zones)) {
+      let share = 0;
+      for (const grade of [1, 2, 3] as const) {
+        if (table.byTier[grade] === itemId) share += zone.mix[grade - 1];
       }
-      sources.set(row.itemId, {
-        type: type as GatherNodeType,
+      if (share <= 0) continue;
+      const sites = GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type).length;
+      if (sites === 0) continue;
+      out.push({
+        type,
         zoneId,
-        unitsPerCast: row.qtyByRarity.common,
+        harvestsPerHour: (sites * (share / 100) * 3600) / SITE_CYCLE_SEC,
+        unitsPerCast: nodeMaterialFor(type, zoneId).qtyByRarity.common,
       });
     }
   }
-  return sources;
+  SUPPLY_CACHE.set(itemId, out);
+  return out;
 }
 
-/** The harvest ceiling for one node type in one zone: how many casts of that
- *  type the zone can hand a single player in an hour, nodes * 3600 /
- *  respawnSeconds. Both levers are live reads, so moving either one moves
- *  every hour figure in this file. */
-function harvestsPerHour(source: GatheredSource): number {
-  const nodes = GATHER_NODES.filter(
-    (node) => node.zoneId === source.zoneId && node.type === source.type,
-  ).length;
-  return (nodes * 3600) / NODE_HARVEST_TABLE[source.type].respawnSeconds;
+function isGathered(itemId: string): boolean {
+  return supplyOf(itemId).length > 0;
+}
+
+/** The ROAMING rate (the primary model): units an hour with every granting
+ *  zone worked, summed across the world. */
+function roamingUnitsPerHour(itemId: string): number {
+  return supplyOf(itemId).reduce((sum, s) => sum + s.harvestsPerHour * s.unitsPerCast, 0);
+}
+
+/** The SINGLE-ZONE rate (information only): units an hour camping this
+ *  material's richest zone alone. */
+function singleZoneUnitsPerHour(itemId: string): number {
+  return Math.max(0, ...supplyOf(itemId).map((s) => s.harvestsPerHour * s.unitsPerCast));
 }
 
 interface MasteryDerivation {
@@ -269,9 +312,14 @@ interface MasteryDerivation {
   bill: Map<string, number>;
   /** How many crafts each recipe id contributed. */
   recipeUse: Map<string, number>;
-  /** Hours attributable to each gathered material id. */
+  /** ROAMING hours attributable to each gathered material id (the primary
+   *  model: whole-world supply). */
   gatherHoursByMaterial: Map<string, number>;
   gatherHours: number;
+  /** SINGLE-ZONE hours per material (each camped at its richest zone);
+   *  information only, see the arm that pins it. */
+  singleZoneHoursByMaterial: Map<string, number>;
+  singleZoneHours: number;
   /** Units of vendor and mob-drop reagents, priced at zero hours. */
   nonGatheredUnits: number;
 }
@@ -285,7 +333,6 @@ interface MasteryDerivation {
  *  window actually excludes it. */
 function deriveMastery(pool: ProfessionRecipeRecord[], attunement: Attunement): MasteryDerivation {
   const { activeArchetype, pairedMajor, hobbyCraft } = attunement;
-  const sources = gatheredSources();
   const cap = craftMaxSkillFor(CRAFT);
   const skills: CraftSkills = emptyCraftSkills();
   const bill = new Map<string, number>();
@@ -295,7 +342,7 @@ function deriveMastery(pool: ProfessionRecipeRecord[], attunement: Attunement): 
   const unitsOf = (recipe: ProfessionRecipeRecord, gatheredOnly: boolean): number =>
     recipe.reagents.reduce(
       (total, reagent) =>
-        gatheredOnly && !sources.has(reagent.itemId)
+        gatheredOnly && !isGathered(reagent.itemId)
           ? total
           : total + requiredReagentCountFor(false, reagent, skills, CRAFT).count,
       0,
@@ -361,17 +408,17 @@ function deriveMastery(pool: ProfessionRecipeRecord[], attunement: Attunement): 
   }
 
   const gatherHoursByMaterial = new Map<string, number>();
+  const singleZoneHoursByMaterial = new Map<string, number>();
   let nonGatheredUnits = 0;
   for (const [itemId, units] of bill) {
-    const source = sources.get(itemId);
-    if (!source) {
+    if (!isGathered(itemId)) {
       nonGatheredUnits += units;
       continue;
     }
-    const casts = Math.ceil(units / source.unitsPerCast);
-    gatherHoursByMaterial.set(itemId, casts / harvestsPerHour(source));
+    gatherHoursByMaterial.set(itemId, units / roamingUnitsPerHour(itemId));
+    singleZoneHoursByMaterial.set(itemId, units / singleZoneUnitsPerHour(itemId));
   }
-  const gatherHours = [...gatherHoursByMaterial.values()].reduce((a, b) => a + b, 0);
+  const sum = (m: Map<string, number>) => [...m.values()].reduce((a, b) => a + b, 0);
 
   return {
     cap,
@@ -380,7 +427,9 @@ function deriveMastery(pool: ProfessionRecipeRecord[], attunement: Attunement): 
     bill,
     recipeUse,
     gatherHoursByMaterial,
-    gatherHours,
+    gatherHours: sum(gatherHoursByMaterial),
+    singleZoneHoursByMaterial,
+    singleZoneHours: sum(singleZoneHoursByMaterial),
     nonGatheredUnits,
   };
 }
@@ -485,8 +534,8 @@ describe('the daily-gate exclusion actually excludes (filter liveness)', () => {
 const ATTUNEMENT = attunedArmorcrafter();
 const RUN = deriveMastery(ARMORCRAFTING_RECIPES, ATTUNEMENT);
 
-// The asserted window, in hours. Sits either side of the measured 6.94 with
-// room for a modest tune in both directions; the bite arms below show each
+// The asserted window, in ROAMING hours. Sits either side of the measured
+// 8.36 with room for a modest tune in both directions; the bite arms below show each
 // bound is reachable by a real edit rather than sitting at slack.
 const MIN_GATHER_HOURS = 5;
 const MAX_GATHER_HOURS = 10;
@@ -654,28 +703,66 @@ describe('armorcrafting mastery derives from the live tables (R13)', () => {
     // material dropped from or double-counted in the hour map while the bill
     // lists it), never production. The production-facing teeth are the
     // mechanism literals in the pin arm below.
-    const sources = gatheredSources();
-    const billed = [...RUN.bill.keys()].filter((itemId) => sources.has(itemId));
+    const billed = [...RUN.bill.keys()].filter((itemId) => isGathered(itemId));
     expect(new Set(gathered)).toEqual(new Set(billed));
-    const recomputed = billed.reduce((hours, itemId) => {
-      const source = sources.get(itemId)!;
-      return (
-        hours + Math.ceil(RUN.bill.get(itemId)! / source.unitsPerCast) / harvestsPerHour(source)
-      );
-    }, 0);
+    const recomputed = billed.reduce(
+      (hours, itemId) => hours + RUN.bill.get(itemId)! / roamingUnitsPerHour(itemId),
+      0,
+    );
     expect(RUN.gatherHours).toBeCloseTo(recomputed, 10);
     // And the split is real on both sides: the non-gathered ids are exactly
     // the bill's remainder, so a reagent cannot be priced twice or not at all.
     expect(billed.length).toBeLessThan(RUN.bill.size);
   });
 
-  it('mastery lands inside the derived gather-hour window', () => {
-    // The headline. A reagent-bill edit, a gain-curve retune, a node-count
-    // or respawn change, or a specialization-discount tune all move this
-    // number, and the bite arm below shows the bounds are reachable.
+  it('the supply model reads the live site engine, not a respawn timer', () => {
+    // Every material NODE_MATERIAL_TABLE grants comes from a site kind: a
+    // static (non-site) node kind granting a billed material would have a
+    // flat respawn this model does not price, so it must red here first.
+    for (const type of Object.keys(NODE_MATERIAL_TABLE)) {
+      expect(SITE_NODE_TYPES, type).toContain(type);
+    }
+    expect(new Set(Object.keys(SITE_TABLES))).toEqual(new Set(SITE_NODE_TYPES));
+    // The cycle is the node life plus the MEAN rest, read live: 30 minutes of
+    // life and a 2 to 8 minute rest at the time of writing, 2,100 s.
+    expect(SITE_CYCLE_SEC).toBe(TREE_LIFE_SEC + (TREE_REST_MIN_SEC + TREE_REST_MAX_SEC) / 2);
+    expect(SITE_CYCLE_SEC).toBe(2100);
+    // The per-player lock ceiling is NOT the supply term: pricing the 1860 s
+    // ceiling as a respawn is what produced the 40.36 hour misreading this
+    // model replaced. Pinned apart so the two cannot be conflated silently.
+    expect(TREE_CHOP_LOCK_SEC).toBe(TREE_LIFE_SEC + 60);
+    expect(SITE_CYCLE_SEC).not.toBe(TREE_CHOP_LOCK_SEC);
+    // Supply spans zones: every billed material is granted by more than one
+    // zone (the per-material pricing is the point), and thorium by Thornpeak
+    // plus every wild zone.
+    for (const itemId of RUN.gatherHoursByMaterial.keys()) {
+      expect(supplyOf(itemId).length, itemId).toBeGreaterThan(1);
+    }
+    const thoriumZones = supplyOf('thorium_ore').map((s) => s.zoneId);
+    expect(thoriumZones).toContain('thornpeak_heights');
+    expect(thoriumZones.length).toBe(
+      Object.values(ORE_ZONES).filter((zone) => zone.mix[2] > 0).length,
+    );
+    // And one site's rate is exactly sites x share x 3600 / cycle: Eastbrook's
+    // copper share (tier 1) across its ore sites.
+    const eastbrookCopper = supplyOf('copper_ore').find((s) => s.zoneId === 'eastbrook_vale');
+    const eastbrookOreSites = GATHER_NODES.filter(
+      (n) => n.zoneId === 'eastbrook_vale' && n.type === 'ore',
+    ).length;
+    expect(eastbrookOreSites).toBeGreaterThan(0);
+    expect(eastbrookCopper?.harvestsPerHour).toBeCloseTo(
+      (eastbrookOreSites * (ORE_ZONES.eastbrook_vale.mix[0] / 100) * 3600) / SITE_CYCLE_SEC,
+      10,
+    );
+  });
+
+  it('mastery lands inside the derived gather-hour window (roaming, the primary model)', () => {
+    // The headline. A reagent-bill edit, a gain-curve retune, a site-count,
+    // mix, life or rest change, or a specialization-discount tune all move
+    // this number, and the bite arms below show the bounds are reachable.
     expect(
       RUN.gatherHours,
-      `derived ${RUN.gatherHours.toFixed(2)} gather hours from ${RUN.crafts} crafts; bill ${[
+      `derived ${RUN.gatherHours.toFixed(2)} roaming gather hours from ${RUN.crafts} crafts; bill ${[
         ...RUN.bill.entries(),
       ]
         .map(([id, n]) => `${id} x${n}`)
@@ -684,32 +771,35 @@ describe('armorcrafting mastery derives from the live tables (R13)', () => {
     expect(RUN.gatherHours).toBeLessThanOrEqual(MAX_GATHER_HOURS);
   });
 
-  it('the ALL-ZONES supply floor sees the expansion faucets (the un-blinded arm)', () => {
-    // This arm replaced the KNOWINGLY BLIND note the phase 11 QA left: the
-    // tuned-circuit floor above cannot see the grind turning trivially
-    // short, because ten starter zones re-grant thorium_ore and one
-    // re-grants iron_ore. Price the SAME bill against the whole world's
-    // ceilings and hold a floor there instead. Measured 2.82 hours at the
-    // time of writing; the floor at 2 is the trivially-short alarm with
-    // headroom for a starter-node nudge, and the upper relation is derived,
-    // not a literal: world supply can only lower hours, never raise them.
-    const billed = [...RUN.bill.entries()].filter(([id]) => allZonesHarvestsPerHour(id) > 0);
-    const allZonesGatherHours = billed.reduce(
-      (hours, [id, units]) => hours + units / allZonesHarvestsPerHour(id),
-      0,
+  it('single-zone camping is slower than the window (informational, accepted)', () => {
+    // INFORMATION, not a target. Camping each material at its richest single
+    // zone (Thornpeak for thorium, Mirefen for iron, Eastbrook or the Farshore
+    // for copper) measured about 54 hours at the site rework: the designer
+    // accepted that single-zone farming slows down (eight sites a zone, one
+    // harvest per node life) while roaming stays inside the window above.
+    // Pinned so the relation stays visible: the single-zone figure is above
+    // the window (so this arm reds if a retune quietly makes camping one zone
+    // the fast path again) and can never be faster than roaming, which sums
+    // the same zones and more.
+    expect(RUN.singleZoneHours).toBeGreaterThan(MAX_GATHER_HOURS);
+    expect(RUN.singleZoneHours).toBeGreaterThan(RUN.gatherHours);
+    for (const [itemId, hours] of RUN.singleZoneHoursByMaterial) {
+      expect(hours, itemId).toBeGreaterThanOrEqual(RUN.gatherHoursByMaterial.get(itemId)!);
+    }
+    expect([...RUN.singleZoneHoursByMaterial.keys()].sort()).toEqual(
+      [...RUN.gatherHoursByMaterial.keys()].sort(),
     );
-    expect(allZonesGatherHours).toBeGreaterThanOrEqual(2);
-    expect(allZonesGatherHours).toBeLessThanOrEqual(RUN.gatherHours);
-    // Non-vacuity, both ways: the arm really sees supply the tuned circuit
-    // does not (thorium alone is granted well beyond Thornpeak), and the
-    // billed set matches the tuned model's gathered set exactly.
-    expect(allZonesHarvestsPerHour('thorium_ore')).toBeGreaterThan(
-      allZonesHarvestsPerHour('copper_ore'),
+    const round2 = (m: Map<string, number>) =>
+      Object.fromEntries([...m].map(([id, h]) => [id, Number(h.toFixed(2))]));
+    process.stdout.write(
+      `[mastery-gather-hours] ${JSON.stringify({
+        roaming: Number(RUN.gatherHours.toFixed(2)),
+        roamingByMaterial: round2(RUN.gatherHoursByMaterial),
+        singleZone: Number(RUN.singleZoneHours.toFixed(2)),
+        singleZoneByMaterial: round2(RUN.singleZoneHoursByMaterial),
+      })}
+`,
     );
-    expect(allZonesHarvestsPerHour('thorium_ore')).toBeGreaterThanOrEqual(
-      (6 * 3600) / NODE_HARVEST_TABLE.ore.respawnSeconds + 1,
-    );
-    expect(billed.map(([id]) => id).sort()).toEqual([...RUN.gatherHoursByMaterial.keys()].sort());
   });
 
   it('the window bites: inflating or trimming the reagent bill leaves it', () => {
@@ -717,12 +807,11 @@ describe('armorcrafting mastery derives from the live tables (R13)', () => {
     // identical derivation over a scaled copy of the real recipe table and
     // show both bounds are reachable. Scaling only the GATHERED reagents,
     // because those are the ones the hour figure is a function of.
-    const sources = gatheredSources();
     const scaled = (factor: number): ProfessionRecipeRecord[] =>
       ARMORCRAFTING_RECIPES.map((recipe) => ({
         ...recipe,
         reagents: recipe.reagents.map((reagent) =>
-          sources.has(reagent.itemId)
+          isGathered(reagent.itemId)
             ? { ...reagent, count: Math.max(1, Math.round(reagent.count * factor)) }
             : reagent,
         ),
@@ -737,29 +826,25 @@ describe('armorcrafting mastery derives from the live tables (R13)', () => {
     expect(trimmed.gatherHours).toBeLessThan(MIN_GATHER_HOURS);
   });
 
-  it('the window bites on the supply side too: halving node density leaves it', () => {
-    // The other lever the hour figure rides on, and the one this file shares
-    // with tests/gather_node_placement.test.ts. Recomputing the total against
-    // a halved harvest ceiling says something real about the SHIPPED bill:
-    // the headroom between the measured total and the upper bound is less
-    // than a factor of two, so a node-count or respawn change of that size
+  it('the window bites on the supply side too: halving site density leaves it', () => {
+    // The other lever the hour figure rides on. Recomputing the total against
+    // a halved world supply says something real about the SHIPPED bill: the
+    // headroom between the measured total and the upper bound is less than a
+    // factor of two, so a site-count, mix or cycle change of that size
     // reddens the window rather than sliding under it. If the bill ever
     // shrank far enough for that to stop holding, this arm reports it.
-    const sources = gatheredSources();
     let halvedDensityHours = 0;
     for (const [itemId, units] of RUN.bill) {
-      const source = sources.get(itemId);
-      if (!source) continue;
-      const casts = Math.ceil(units / source.unitsPerCast);
-      halvedDensityHours += casts / (harvestsPerHour(source) / 2);
+      if (!isGathered(itemId)) continue;
+      halvedDensityHours += units / (roamingUnitsPerHour(itemId) / 2);
     }
     expect(halvedDensityHours).toBeGreaterThan(MAX_GATHER_HOURS);
   });
 
   it('pins the mechanisms the window is too wide to feel', () => {
     // The [5, 10] window is a balance ALARM, not a mechanism guard: removing
-    // the specialization material discount lands the model at 8.61 hours and
-    // deleting the tier gain curve lands it at 5.56, both comfortably inside
+    // the specialization material discount landed the pre-rework model at 8.61
+    // hours and deleting the tier gain curve at 5.56, both comfortably inside
     // the window (hand-run mutations, QA round). These literals are the
     // mechanism teeth. A deliberate retune updates them consciously; a
     // silently deleted mechanic reddens them.
@@ -798,7 +883,7 @@ describe('armorcrafting mastery derives from the live tables (R13)', () => {
     // And the dominant gathered line reaches the hour total through a real
     // per-material figure (the split assertion above only checks the model's
     // own internal consistency; this is the production-facing number).
-    expect(RUN.gatherHoursByMaterial.get('thorium_ore')).toBeCloseTo(5.0, 2);
+    expect(RUN.gatherHoursByMaterial.get('thorium_ore')).toBeCloseTo(4.79, 2);
   });
 
   it('the self-signed reduction the model deliberately skips is itself alive', () => {

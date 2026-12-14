@@ -6082,6 +6082,21 @@ export const vi_VN: EnTranslations = {
         "wood": "Bãi Gỗ",
         "herb": "Bụi Thảo Dược"
       },
+      "treeName": {
+        "1": "Ironbark Tree",
+        "2": "Ashwood Tree",
+        "3": "Highpine Tree"
+      },
+      "veinName": {
+        "1": "Copper Vein",
+        "2": "Iron Vein",
+        "3": "Osmium Vein"
+      },
+      "herbName": {
+        "1": "Sheenleaf",
+        "2": "Goldleaf",
+        "3": "Sunpetal"
+      },
       "tierRequired": {
         "mining": "Yêu cầu cuốc khai khoáng bậc {tier}",
         "logging": "Yêu cầu rìu đốn gỗ bậc {tier}",
@@ -11090,6 +11105,9 @@ export const vi_VN: EnTranslations = {
       "gainBody": "Tích lũy là tất định, không bao giờ là một lần tung may kỹ năng: một điểm tài nguyên bằng hoặc cao hơn bậc tích lũy của bạn dạy trọn một điểm mỗi lần thu hoạch, và cứ {step} thành thạo là một bậc được tính đối chiếu với điểm tài nguyên. Điểm tài nguyên bậc 1 trả đầy đủ khi dưới 25, một nửa đến 49, một phần tư đến 74, và không gì từ 75 trở đi; điểm tài nguyên bậc 2 trả đầy đủ đến 49; hai điểm tài nguyên bậc 3 của mỗi nghề trả đầy đủ đến 74 và trả một nửa suốt tới giới hạn {cap}.\n\nLộ trình dự kiến rất rõ ràng: học nghề trên các điểm tài nguyên khởi đầu của Thung Lũng, chuyển sang đầm lầy, rồi hoàn tất chặng leo trên vùng đất cao của Cao Nguyên Đỉnh Gai. Ở giới hạn, việc học dừng lại nhưng sản lượng thì không: một người thu thập đã đạt trần vẫn cứ tung ra xác suất tốt nhất mà nghề này có, mãi mãi.",
       "nodesHeading": "Điểm tài nguyên theo khu vực",
       "nodesNote": "Vị trí các điểm tài nguyên, bậc của chúng, công cụ cần thiết, và những gì chúng mang lại. Mỗi điểm tài nguyên hồi sinh cho bạn {respawn} giây sau khi bạn tự thu hoạch, và bộ đếm đó là của riêng bạn: người thu thập khác làm việc cùng điểm tài nguyên đó không bao giờ làm chậm bộ đếm của bạn, nên không có tranh giành điểm tài nguyên và không cần canh gác. Mỗi khu vực lên cao hơn mang lại nguyên liệu tốt hơn từ mặt đất khó hơn.",
+      "nodesNoteTrees": "Where the trees grow, which woods they are, the axe each wood needs, and what they yield. A tree stands for about half an hour, then rests a few minutes and grows again somewhere nearby, possibly as another wood. Every gatherer may fell each tree once: after your harvest it stays a stump for you until it grows again, while anyone else can still chop it.",
+      "nodesNoteVeins": "Where the veins surface, which ores they hold, the pick each ore needs, and what they yield. Veins rise at the foot of hills and mountains. A vein stands for about half an hour, then sinks for a few minutes and surfaces again somewhere nearby, possibly holding another ore. Every gatherer may mine each vein once: after your harvest it is rubble for you until it surfaces again, while anyone else can still mine it.",
+      "nodesNoteHerbs": "Where the herbs grow, which herbs they are, the sickle each herb needs, and what they yield. Herbs grow on open grassland. A patch stands for about half an hour, then withers for a few minutes and grows again somewhere nearby, possibly as another herb. Every gatherer may pick each patch once: after your harvest it is picked bare for you until it grows again, while anyone else can still pick it.",
       "toolsHeading": "Công cụ",
       "toolsNoteFishingPageMarks": "Mọi nút cần công cụ của nghề trong túi, kể cả bậc 1: không cuốc thì không quặng, không cần thì không cá. Thang người bán phủ bậc 1 đến 3 ở ba trung tâm vùng lõi: công cụ bậc 1 bán ở cả ba, bậc trên bắt đầu tại nơi đất dùng đến chúng, Fenbridge thêm bậc 2 và Highwatch bậc 3, còn khu định cư trẻ hơn không bán công cụ, nên chuẩn bị trước khi đi. Nông Nghiệp mua nơi khác: cuốc bậc 1 do nông dân giữ ô đầu tiên bán, người đứng ở các ô Eastbrook chứ không ở quầy công cụ, và không cuốc nào trên đó bán bằng tiền. Mỗi quầy bán tự do mọi bậc mình có, công cụ giao dịch trực tiếp được; mọi bậc cũng niêm yết trên Chợ và gửi qua thư, trừ bốn công cụ trên cạn khởi đầu giá 20 đồng, Cuốc Khai Khoáng Đồng, Rìu Tay, Liềm Thu Thập và Cuốc Vườn, chỉ mua ở quầy hoặc chuyền tay, không bán lại, gửi thư hay đăng chợ. Điều bị khóa là cầm dùng. Công cụ trên cạn trên bậc 1 chỉ dùng được khi kỹ năng nghề đạt yêu cầu, {tier2Prof} cho bậc 2, {tier3Prof} cho bậc 3, 85 cho bậc 4 và 100 cho bậc 5; dòng người bán, chú giải và bảng dưới đều ghi sẵn yêu cầu. Trước lúc đó công cụ mua trước chỉ nằm trong túi, không mở đất, mua tốc độ hay tạo phẩm tinh, rồi tự dùng ngay khi bộ đếm chạm số. Cần câu là ngoại lệ: không cần nào có yêu cầu cầm dùng, và Thương Nhân Wilkes ở Eastbrook cố ý bán cần bậc 2 và 3 cho người câu mua trước. Công cụ không chiếm ô trang bị và không mòn, nên mỗi chiếc mua một lần, chỉ bậc quyết định cổng; công cụ hiếm hơn cùng bậc không mở thêm gì. Độ hiếm không chỉ đổi màu: nó kéo dài hiệu ứng công cụ gắn vào, còn trên cần thì mở rộng cửa sổ kéo.\n\nCông cụ tốt hơn mua ba thứ chứ không phải hai: mở đất cao hơn, rút ngắn lượt đúc và cải thiện thứ đi ra. Làm việc trên một mạch bằng công cụ xếp hạng CAO HƠN vật liệu riêng của vùng thì thu hoạch ra phẩm tinh thay vì thường. Mạch phải là mạch đủ phẩm cấp của vùng, nên mạch dễ dành cho khách qua đường vẫn cho nguyên liệu thường. Nguyên liệu tinh là thứ công thức công cụ chế tạo tiêu thụ, và phẩm tinh được tính như bản thường ở mọi nơi công thức hoặc đơn việc yêu cầu bản đó, nên nâng cấp không đẩy bạn vào ngõ cụt, chỉ khiến quặng đồng thành Quặng Đồng Thượng Hạng.\n\nTrên thang người bán, ba nghề nút mỗi nghề có hai công cụ chế tạo, bậc 4 và 5, làm ở xưởng dụng cụ, ai cũng biết hai công thức và kỹ năng tăng từ công việc là Cơ Khí, hoặc mua bằng Huy Hiệu Hang Sâu tại quầy Khúc Ai Ca Chìm sau khi đạt mốc hoàn thành; bảng dưới có giá huy hiệu và số mốc mỗi bậc yêu cầu. Không thương nhân nào bán bằng tiền. Thang Nông Nghiệp dài hơn: mọi cuốc trên chiếc khởi đầu 20 đồng đều chế tạo, bậc 2 đến 5, cả bốn do người chế công cụ dạy thay vì biết từ đầu, hai bậc trên cũng có ở quầy huy hiệu. Câu Cá có ba công cụ riêng, cũng phải học: người chế công cụ dạy Stormreel bậc 4 và Tidewrought bậc 5, Clockreel bậc 6 dựng từ sơ đồ; Stormreel và Tidewrought cũng ở quầy huy hiệu sau các mốc giống công cụ nút cùng bậc, bảng công cụ trang Câu Cá ghi giá. Cần câu là thang duy nhất mà bậc trên mua QUYỀN TIẾP CẬN nước: cả ba đều mở bậc bắt mà kỹ năng không thể tự chạm, nên cần tốt hơn không chỉ là tiện nghi. Với ba nghề nút, hôm nay không nút nào cần quá bậc 3, nên công cụ bậc 4 và 5 vẫn mua tốc độ và phẩm chất, sẽ là vé vào khi đất bậc cao tới. Nông Nghiệp nằm giữa: thứ cần cuốc là gieo, nên luống bậc N cần cuốc bậc N tới bậc cây thứ tư và cuối, còn bậc thứ năm không mở đất mới.",
       "toolCrafted": "Chế tạo ({craft})",
@@ -16698,6 +16716,7 @@ export const vi_VN: EnTranslations = {
       "expiresIn": "Hết hạn trong {time}",
       "mineOre": "Khai thác đồng",
       "mineMaterial": "Khai thác {name}",
+      "mineOreVeins": "Mine Ore Veins",
       "recoverObject": "Khôi phục {name}",
       "redirectLeyBeam": "Chuyển hướng tia ley",
       "matchConfections": "Xếp bánh ngọt được mê hoặc",

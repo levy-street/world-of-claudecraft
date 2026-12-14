@@ -52,6 +52,7 @@ import { prepareTransportShipAssets, resetTransportShipCaches } from '../transpo
 import { prepareWaterProfileAssets } from '../water';
 import { prepareWickharborHarborAssets, resetWickharborHarborCaches } from '../wickharbor_harbor';
 import { prepareWickharborWharfAssets, resetWickharborWharfCaches } from '../wickharbor_wharf';
+import { resetWoodTreeProfileCaches } from '../wood_tree_assets';
 import { prepareSurfaceDetailProfileAssets, resetSurfaceDetailProfileCaches } from '../worn_stone';
 import { prepareWyrmwatchHarborAssets, resetWyrmwatchHarborCaches } from '../wyrmwatch_harbor';
 
@@ -136,6 +137,9 @@ const RESETTERS = [
   // materials of the retiring profile: a rebuild mints new ones, and a twin
   // wearing a retired material links a program nothing will ever draw.
   ['ground_decor_prewarm', clearGroundDecorPrewarmDraws],
+  // The choppable trees' material list: its class follows the profile, and its cut
+  // wood wears the retiring profile's surface material.
+  ['wood_tree_assets', resetWoodTreeProfileCaches],
 ] as const satisfies readonly (readonly [owner: string, reset: () => void])[];
 
 /**

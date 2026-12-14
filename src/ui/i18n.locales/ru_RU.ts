@@ -7401,6 +7401,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'questUi.worldQuest.expiresIn': 'Истекает через {time}',
   'questUi.worldQuest.mineOre': 'Добыть медную руду',
   'questUi.worldQuest.mineMaterial': 'Добудьте {name}',
+  'questUi.worldQuest.mineOreVeins': 'Добыть рудные жилы',
   'questUi.worldQuest.recoverObject': 'Вернуть: {name}',
   'questUi.worldQuest.redirectLeyBeam': 'Направить силовой луч',
   'questUi.worldQuest.puzzleTitle': 'Настройка силового луча',
@@ -15310,6 +15311,12 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': 'Вы подсекли слишком рано. Рыба ещё не клюнула.',
   'hudChrome.gathering.nodeName.ore': 'Рудная жила',
   'hudChrome.gathering.nodeName.wood': 'Древостой',
+  'hudChrome.gathering.treeName.1': 'Железнокорое дерево',
+  'hudChrome.gathering.treeName.2': 'Пепельное дерево',
+  'hudChrome.gathering.treeName.3': 'Горная сосна',
+  'hudChrome.gathering.veinName.1': 'Медная жила',
+  'hudChrome.gathering.veinName.2': 'Железная жила',
+  'hudChrome.gathering.veinName.3': 'Осмиевая жила',
   'hudChrome.gathering.nodeName.herb': 'Заросли трав',
   'hudChrome.gathering.tierRequired.mining': 'Требуется шахтерская кирка {tier} уровня',
   'hudChrome.gathering.tierRequired.logging': 'Требуется лесорубный топор {tier} уровня',
@@ -18479,6 +18486,12 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': 'Залежи по зонам',
   'guide.profPages.nodesNote':
     'Где лежат залежи, их уровень, нужный инструмент и добыча; каждая залежь возрождается лично для вас через {respawn} секунд после вашего сбора.',
+  'guide.profPages.nodesNoteTrees':
+    'Где растут деревья, какой они породы, какой топор нужен для каждой древесины и что они дают. Дерево стоит около получаса, затем несколько минут отдыхает и снова вырастает неподалёку, возможно уже другой породы. Каждый собиратель может срубить каждое дерево один раз: после вашей добычи оно остаётся для вас пнём, пока не вырастет снова, а другие всё ещё могут его рубить.',
+  'guide.profPages.nodesNoteVeins':
+    'Где выходят жилы, какую руду они несут, какая кирка нужна для каждой руды и что они дают. Жилы выходят у подножия холмов и гор. Жила стоит около получаса, затем на несколько минут уходит в землю и выходит снова где-то рядом, иногда уже с другой рудой. Каждый собиратель может добыть каждую жилу один раз: после добычи она остается для вас грудой камней, пока не выйдет снова, а другие все еще могут ее добывать.',
+  'guide.profPages.nodesNoteHerbs':
+    'Где растут травы, какие это травы, какой серп нужен для каждой травы и что они дают. Травы растут на открытых лугах. Заросль стоит около получаса, затем на несколько минут увядает и вырастает снова где-то рядом, иногда уже другой травой. Каждый собиратель может собрать каждую заросль один раз: после сбора она остается для вас пустой, пока не вырастет снова, а другие все еще могут ее собирать.',
   'guide.profPages.toolsHeading': 'Инструменты',
   'guide.profPages.toolCrafted': 'Создается ({craft})',
   'guide.profPages.toolCraftedOrMarks': 'Изготовление ({craft}) или {marks} меток вылазок',

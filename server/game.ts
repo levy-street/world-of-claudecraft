@@ -251,11 +251,7 @@ import * as entryFacing from './dungeon_entry_facing';
 import { DF_WIRE_INTERVAL_TICKS, dispatchDungeonFinderCommand } from './dungeon_finder_commands';
 import { appendRunSelfWire } from './dungeon_run_wire';
 import { formatDuration } from './duration';
-import {
-  copperFlowSourceForCommand,
-  harvestBandForNode,
-  harvestTierForNode,
-} from './economy_telemetry';
+import { copperFlowSourceForCommand, harvestLabels } from './economy_telemetry';
 import { identityFields } from './entity_identity_wire';
 import { canObserveEntity } from './entity_observation';
 import { writeEntityStatusWire } from './entity_status_wire';
@@ -8870,7 +8866,7 @@ export class GameServer {
       // beside it). Bots emit this too and are counted like anyone else,
       // deliberately: the series exists to show where the world is harvesting.
       if (ev.type === 'gatherResult') {
-        gameMetricsCounters().harvest(harvestBandForNode(ev.nodeId), harvestTierForNode(ev.nodeId));
+        gameMetricsCounters().harvest(...harvestLabels(ev));
       }
       // Fishing telemetry: the three outcome events the sim emits (catch,
       // got-away, empty hook), each carrying the session's pinned water zone

@@ -226,6 +226,11 @@ export interface CharacterState extends ReferralRewardState {
   // to the loading sim's clock, filtered to live node ids, clamped to one
   // respawn. Closes the relog exploit that used to reset every node timer.
   nodeHarvestCooldowns?: Record<string, number>;
+  // One stamp for every site lock above (professions/wood_trees.ts): the boot and
+  // the lives grown so far when saved. A site lock keeps on load only while no new
+  // life grew on its node since (applySiteReadiness, professions/node_persist.ts).
+  // Absent when no site lock runs, so unchanged characters stay byte-equal.
+  nodeHarvestStamp?: string;
   // The remembered corpse-harvest material preference (Intentional Gathering
   // PR3; see professions/harvest_preference.ts). Absent is the legacy
   // default, All (loadHarvestPreference(undefined)); a stored material item

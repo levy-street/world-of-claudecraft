@@ -14,7 +14,7 @@ import {
   refreshLiveWorldTerrain,
 } from '../src/editor/live_world_core';
 import { upgradeLoadedMap } from '../src/editor/map_load_upgrades';
-import { MOVABLE_OBJECTS } from '../src/editor/object_moves_core';
+import { isRetiredObjectMove, MOVABLE_OBJECTS } from '../src/editor/object_moves_core';
 import { parseMap, serializeMap } from '../src/editor/persist';
 import { bankerChestSpots, colliderInternalsForTest, isBlocked } from '../src/sim/colliders';
 import {
@@ -22,6 +22,7 @@ import {
   BASE_WORLD,
   BUILTIN_WORLD,
   farmPatchesInActiveWorld,
+  GATHER_NODES,
   gatherNodesInActiveWorld,
   isBuiltinWorldActive,
   setActiveWorldContent,
@@ -29,6 +30,7 @@ import {
 } from '../src/sim/data';
 import { FENBRIDGE_LAYOUT, localToWorld } from '../src/sim/fenbridge_layout';
 import { activeFenbridgeLayout } from '../src/sim/fenbridge_touchup';
+import { objectMoveKey } from '../src/sim/moved_objects';
 import { isResting } from '../src/sim/progression/xp';
 import { Sim } from '../src/sim/sim';
 import { traversalBand } from '../src/sim/traversal_band';
@@ -438,11 +440,21 @@ describe('live-world touch-up pipeline', () => {
       ).toBe(false);
     }
 
-    // 7. Moved Mirefen gather nodes and farm beds apply in BUILTIN_WORLD.
-    const movedWood3 = gatherNodesInActiveWorld().find((n) => n.id === 'wood_mirefen_3');
-    if (!movedWood3) throw new Error('Expected wood_mirefen_3 in active world');
-    expect(movedWood3.pos.x).toBeCloseTo(-28.655306607051592, 6);
-    expect(movedWood3.pos.z).toBeCloseTo(366.6594938238977, 6);
+    // 7. Moved Mirefen farm beds apply in BUILTIN_WORLD. The touch-up still carries
+    // its old move of the wood_mirefen_3 row, but wood is on the site engine now
+    // (content/site_kinds.ts): that move is a retired key that moves nothing, and
+    // the live site row stands on its own first surveyed spot.
+    const woodKey = objectMoveKey('gatherNode', 'wood_mirefen_3');
+    expect(BUILTIN_WORLD.objectMoves?.[woodKey]).toMatchObject({
+      x: expect.closeTo(-28.655306607051592, 6),
+      z: expect.closeTo(366.6594938238977, 6),
+    });
+    expect(isRetiredObjectMove(woodKey)).toBe(true);
+    expect(MOVABLE_OBJECTS.some((o) => o.key === woodKey)).toBe(false);
+    const wood3 = gatherNodesInActiveWorld().find((n) => n.id === 'wood_mirefen_3');
+    if (!wood3) throw new Error('Expected wood_mirefen_3 in active world');
+    expect(wood3.pos).toEqual(GATHER_NODES.find((n) => n.id === 'wood_mirefen_3')?.pos);
+    expect(wood3.pos.x).not.toBeCloseTo(-28.655306607051592, 1);
     const mirefenPatch = farmPatchesInActiveWorld().find((p) => p.id === 'patch_mirefen');
     const bed1 = mirefenPatch?.beds.find((b) => b.id === 'bed_mirefen_1');
     if (!bed1) throw new Error('Expected bed_mirefen_1 in patch_mirefen');

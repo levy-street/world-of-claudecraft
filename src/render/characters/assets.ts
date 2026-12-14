@@ -125,7 +125,15 @@ import { TINTED_MATERIAL_IDLE_CACHE_MAX, TintedMaterialCache } from './tinted_ma
 import { prepareWarriorAbilityClips } from './warrior_ability_clips';
 import { prepareWarriorActionFallbacks } from './warrior_action_fallbacks';
 import { variantGripTransform, WEAPON_GRIP_OVERRIDES } from './weapon_grip';
-import { fixedHandPropsShown } from './weapon_loadout_core';
+import {
+  fixedHandPropsShown,
+  HERB_PICK_HOLD,
+  HERB_SICKLE_MODEL_URL,
+  isGatherWorkHold,
+  ORE_MINE_HOLD,
+  ORE_MINE_PICK_MODEL_URL,
+  TREE_CHOP_AXE_MODEL_ITEM,
+} from './weapon_loadout_core';
 import { markOwnedWeaponSkinMaterials } from './weapon_skin_materials';
 import { WOC_ANATOMY_TOP, type WocArmorDetail, wocArmorTierFor } from './woc_armor_core';
 import { attachWocArmorAtBuild, type WocArmorFile } from './woc_armor_dressing';
@@ -648,6 +656,7 @@ function swapAttachDef(
   weaponSkinId: string | null | undefined = null,
   bareWhenUnarmed = false,
 ): AttachDef | null {
+  if (isGatherWorkHold(weaponItemId)) return workToolAttach(weaponItemId, base.bone);
   // A DISPLAYED ranged skin takes the ranged hand rule here too, not only on
   // the fixed-attach path (rangedSkinAttachDef): the Combat Mech is a swap-slot
   // body that a hunter can wear, so a drawn bow must move to the left handslot
@@ -700,6 +709,25 @@ const RANGED_SWAP_BASENAMES = new Set(['crossbow_1handed', 'crossbow_2handed', '
 
 function attachBasename(att: AttachDef): string {
   return modelBasename(att.url);
+}
+
+/** The lumber axe, the pickaxe or the herb sickle in the right hand (tree_chopping.ts),
+ *  or null while it streams. All are held at a plain low-tier weapon's size. */
+function workToolAttach(hold: string | null | undefined, bone = 'handslot.r'): AttachDef | null {
+  const url = residentOrEnsure(
+    hold === ORE_MINE_HOLD
+      ? ORE_MINE_PICK_MODEL_URL
+      : hold === HERB_PICK_HOLD
+        ? HERB_SICKLE_MODEL_URL
+        : itemWeaponModelUrl(TREE_CHOP_AXE_MODEL_ITEM),
+  );
+  return url ? { url, bone, size: heldWeaponSize(TREE_CHOP_AXE_MODEL_ITEM) } : null;
+}
+
+/** A body whose main hand setHeldWeapon can change: a swap slot, or a fixed ranged
+ *  attach (the hunter's crossbow, which a ranged skin or any work tool replaces). */
+export function hasMainhandSwapTarget(def: VisualDef): boolean {
+  return Boolean(def.weaponSlots?.length) || (def.attach ?? []).some(isRangedSwapAttach);
 }
 
 function isRangedSwapAttach(att: AttachDef): boolean {
@@ -2308,7 +2336,9 @@ function heldPropChoices(
       ? swapAttachDef(base, weaponItemId, weaponSkinId, bareWhenUnarmed)
       : isOffhandSwap
         ? offhandAttachDef(base, offhandItemId, weaponSkinId)
-        : (rangedSkinAttachDef(base, weaponSkinId) ?? base);
+        : isGatherWorkHold(weaponItemId) && isRangedSwapAttach(base)
+          ? workToolAttach(weaponItemId)
+          : (rangedSkinAttachDef(base, weaponSkinId) ?? base);
     if (att) choices.push({ att, isWeapon: isSwap || isRangedSwapAttach(base), isOffhandSwap });
   }
   return choices;
@@ -2403,9 +2433,11 @@ export function setHeldWeapon(
     const base = attachments[i];
     const att = def.weaponSlots?.includes(i)
       ? swapAttachDef(base, weaponItemId, weaponSkinId, bareWhenUnarmed)
-      : fixedHandPropsShown(bareWhenUnarmed, weaponItemId)
-        ? (rangedSkinAttachDef(base, weaponSkinId) ?? base)
-        : null;
+      : isGatherWorkHold(weaponItemId)
+        ? workToolAttach(weaponItemId)
+        : fixedHandPropsShown(bareWhenUnarmed, weaponItemId)
+          ? (rangedSkinAttachDef(base, weaponSkinId) ?? base)
+          : null;
     if (!att) continue;
     const bone = attachTargetBone(root, att, stowed);
     if (!bone) continue;

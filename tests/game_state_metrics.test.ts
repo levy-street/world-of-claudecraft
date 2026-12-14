@@ -939,14 +939,14 @@ function vendorSellFrame(item: string, count: number): string {
  *  this test still green. Real shipped node ids, because the band IS the
  *  node's zone now. */
 type GatherResultEvent = Extract<SimEvent, { type: 'gatherResult' }>;
-function harvestEvent(nodeId: string): SimEvent {
+function harvestEvent(nodeId: string, itemId = 'copper_ore'): SimEvent {
   const event: GatherResultEvent = {
     type: 'gatherResult',
     pid: 999,
     nodeId,
     nodeType: 'ore',
     professionId: 'mining',
-    itemId: 'copper_ore',
+    itemId,
     rarity: 'common',
     qty: 1,
     rareEvent: null,
@@ -1078,12 +1078,13 @@ describe('economy telemetry counters at their emission sites', () => {
     // Bands are the node's zone since the R3 re-key: what it yields no longer
     // decides anything, where it stands does. The tier rides beside it (R31),
     // so a starter-zone bare-hands node and a tool-gated vein in the same
-    // zone land on different series.
+    // zone land on different series. A vein site's tier is the grade it stood
+    // as (live state), so the tier is read off the ore the harvest gave.
     (server as unknown as Record<string, any>).detectActivity([
-      harvestEvent('ore_eastbrook_1'),
-      harvestEvent('ore_mirefen_t2'),
-      harvestEvent('ore_thornpeak_t3'),
-      harvestEvent('ore_eastbrook_1'),
+      harvestEvent('ore_eastbrook_1', 'copper_ore'),
+      harvestEvent('ore_mirefen_1', 'iron_ore'),
+      harvestEvent('ore_thornpeak_1', 'thorium_ore'),
+      harvestEvent('ore_eastbrook_1', 'fine_copper_ore'),
     ]);
 
     expect(rec.harvests).toEqual([
@@ -1103,9 +1104,10 @@ describe('economy telemetry counters at their emission sites', () => {
     // The arm that would break if the tier were derived from the zone (or
     // hardcoded): ONE zone carrying two different tiers must produce two
     // different label pairs, which is the whole R31 traveler-versus-capped read.
+    // One vein site standing first as copper, later as iron (grades of its mix).
     (server as unknown as Record<string, any>).detectActivity([
-      harvestEvent('ore_mirefen_1'),
-      harvestEvent('ore_mirefen_t2'),
+      harvestEvent('ore_mirefen_1', 'copper_ore'),
+      harvestEvent('ore_mirefen_1', 'fine_iron_ore'),
     ]);
 
     expect(rec.harvests).toEqual([
@@ -1123,7 +1125,9 @@ describe('economy telemetry counters at their emission sites', () => {
     // pid 999 has no ClientSession (a bot, or a player who left mid-tick). The
     // deed and levelup arms in this same loop filter on this.clients; the
     // harvest counter deliberately does not, because it measures the world.
-    (server as unknown as Record<string, any>).detectActivity([harvestEvent('ore_thornpeak_t3')]);
+    (server as unknown as Record<string, any>).detectActivity([
+      harvestEvent('ore_thornpeak_1', 'thorium_ore'),
+    ]);
 
     expect(rec.harvests).toEqual([['thornpeak_heights', '3']]);
     server.stop();

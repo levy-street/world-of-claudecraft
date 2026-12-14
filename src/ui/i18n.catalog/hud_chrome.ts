@@ -8121,6 +8121,24 @@ export const hudChromeStrings = {
       wood: 'Timber Stand',
       herb: 'Herb Patch',
     },
+    // A wood node is one of three trees, named for the log it gives.
+    treeName: {
+      '1': 'Ironbark Tree',
+      '2': 'Ashwood Tree',
+      '3': 'Highpine Tree',
+    },
+    // An ore node is one of three veins, named for the ore it gives.
+    veinName: {
+      '1': 'Copper Vein',
+      '2': 'Iron Vein',
+      '3': 'Osmium Vein',
+    },
+    // A herb node is one of three herbs, named for the herb it gives.
+    herbName: {
+      '1': 'Sheenleaf',
+      '2': 'Goldleaf',
+      '3': 'Sunpetal',
+    },
     // Tooltip requirement line for tier 2+ nodes; doubles as the locked-state
     // line (red while the viewer's usable tool falls short: the R22
     // wield-filtered scan, so an owned but unwieldable tool reads short too).

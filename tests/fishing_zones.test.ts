@@ -2,16 +2,18 @@
 // cast does when you do not carry it, and the schedule the nine catch-table
 // cells are authored against.
 //
-// The zone column is DERIVED from GATHER_NODES here, the way
+// The zone column is DERIVED from the gather site mixes here, the way
 // tests/material_grades.test.ts derives its own gather-tier column, so
 // re-tiering a zone's ground and leaving its water behind fails loudly
 // instead of quietly moving who can fish where.
 import { afterEach, describe, expect, it } from 'vitest';
 import { updateCasting } from '../src/sim/combat/casting_lifecycle';
 import { DEEDS } from '../src/sim/content/deeds';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
+import { HERB_ZONES } from '../src/sim/content/herb_sites';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
+import { ORE_ZONES } from '../src/sim/content/ore_sites';
 import { ALL_RECIPES } from '../src/sim/content/recipes';
+import { WOOD_ZONES } from '../src/sim/content/wood_sites';
 import {
   BUILTIN_WORLD,
   DEEPFEN_SHALLOWS_LAKE,
@@ -183,16 +185,50 @@ const junkTotal = (band: number, zoneId: string): number =>
 
 describe('the rod a zone takes', () => {
   it('IS the zone tier its own ground carries (content and gate cannot drift apart)', () => {
-    // Derived from GATHER_NODES, exactly like the fine-material gather-tier
-    // column: a zone's water asks for the same rung its veins do.
-    const highestNodeTierIn = (zoneId: string) =>
-      Math.max(...GATHER_NODES.filter((n) => n.zoneId === zoneId).map((n) => n.tier));
+    // Derived from the site mixes, like the fine-material gather-tier column in
+    // tests/material_grades.test.ts: a zone's water asks for the rung its ground
+    // mostly stands as. Since the site rework (content/site_kinds.ts) a tree, vein
+    // or herb's tier is its live grade, drawn from the zone mix, so the zone's
+    // ground tier is the HOME grade (the mix's largest share), the same for all
+    // three kinds. GATHER_NODES rows only carry the resting tier now.
+    const homeGradeOf = (mix: readonly number[]) => mix.indexOf(Math.max(...mix)) + 1;
+    const homeGradeIn = (zoneId: string) => {
+      const homes = [WOOD_ZONES, ORE_ZONES, HERB_ZONES].map((zones) => {
+        expect(zones[zoneId], `${zoneId} has a site mix`).toBeDefined();
+        return homeGradeOf(zones[zoneId].mix);
+      });
+      expect(new Set(homes).size, `${zoneId} kinds share one home grade`).toBe(1);
+      return homes[0];
+    };
+    // The wild zones grow 60% grade 3 since the rework (Osmium, Highpine and
+    // Sunpetal need a tier 3 tool there), but their water still asks for the tier 1
+    // rod of the R37 starter kit. That is a NAMED inversion (fishing_zones.ts), and
+    // listing it exactly is what keeps any other zone from drifting apart silently.
+    const WATER_BELOW_GROUND = [
+      'veiled_hollow',
+      'drakelands',
+      'frostveil',
+      'amberfall',
+      'willowfen',
+      'nightbloom',
+      'wraithwood',
+      'palmreach',
+      'evergarden',
+      'galecrest',
+    ];
     let checked = 0;
+    const inverted: string[] = [];
     for (const zoneId of [...ZONE_IDS, ...EXPANSION_ZONE_IDS]) {
-      expect(rodTierRequiredForZone(zoneId), zoneId).toBe(highestNodeTierIn(zoneId));
-      checked += 1;
+      const home = homeGradeIn(zoneId);
+      if (rodTierRequiredForZone(zoneId) === home) checked += 1;
+      else {
+        expect(rodTierRequiredForZone(zoneId), zoneId).toBe(1);
+        expect(home, zoneId).toBe(3);
+        inverted.push(zoneId);
+      }
     }
-    expect(checked).toBe(14);
+    expect(checked).toBe(4);
+    expect(inverted.sort()).toEqual([...WATER_BELOW_GROUND].sort());
     // And the ladder really is a ladder, so the loop above is not three copies
     // of one number.
     expect(rodTierRequiredForZone('eastbrook_vale')).toBe(1);

@@ -47,7 +47,7 @@ export function interactKeyGatherOptions(
   effectConfirm: GatherEffectConfirmGate,
 ): NearbyGatherOptions {
   return {
-    nodes: gatherNodesInActiveWorld(),
+    nodes: world.gatherNodes ?? gatherNodesInActiveWorld(),
     toolGateFor: (node) => gatherNodeToolGateFor(world, node),
     tooFarText: t('questUi.errors.tooFar'),
     notReadyText: t('hudChrome.gathering.notReady'),

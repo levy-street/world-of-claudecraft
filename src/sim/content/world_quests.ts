@@ -561,7 +561,9 @@ export const WORLD_QUESTS: readonly WorldQuestDef[] = [
     area: { x: -370, z: 355, radius: 108 },
     // Clear of Bridgemere's painted building footprint.
     championAt: { x: -362, z: 372 },
-    objective: { type: 'gather', nodeType: 'ore' },
+    // Veins move about the zone (professions/wood_trees.ts), so every Willowfen vein
+    // counts, wherever it stands: the circle above only places the quest marker.
+    objective: { type: 'gather', nodeType: 'ore', zoneWide: true },
     count: 3,
   },
   {

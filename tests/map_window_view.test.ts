@@ -35,9 +35,11 @@ import {
 } from '../src/sim/data';
 import { EASTBROOK_LAYOUT } from '../src/sim/eastbrook_layout';
 import { KIT_BUILDINGS } from '../src/sim/kit_buildings';
+import { asSiteGrade } from '../src/sim/professions/site_materials';
 import type { QuestObjectiveRef } from '../src/sim/quest_targets';
 import {
   emptyZoneProps,
+  type GatherNodeDef,
   type NoticeboardDef,
   type QuestProgress,
   type WorldQuestProgress,
@@ -174,6 +176,13 @@ function makeOverworldWorld(
 /** makeOverworldWorld plus a party roster (issue 2652): self (pid 1, must draw
  *  no marker), one alive member inside the zone/view, one dead member inside
  *  the zone/view, and one member well outside the committed zone. */
+/** Hands the world a live gather node list (IWorld.gatherNodes): site nodes move,
+ *  so a test that needs nodes at particular spots stages them here. */
+function withGatherNodes(world: IWorld, nodes: readonly GatherNodeDef[]): IWorld {
+  (world as unknown as { gatherNodes: readonly GatherNodeDef[] }).gatherNodes = nodes;
+  return world;
+}
+
 function makeOverworldWorldWithParty(shape: 'sim' | 'client'): IWorld {
   const world = makeOverworldWorld(shape) as unknown as { partyInfo: unknown };
   world.partyInfo = {
@@ -1391,9 +1400,19 @@ describe('zone-map gather nodes', () => {
       const world = makeOverworldWorld('sim') as unknown as {
         inventory: unknown;
         gatheringProficiency: unknown;
+        gatherNodes: unknown;
       };
       world.inventory = inventory;
       world.gatheringProficiency = proficiency;
+      // A site's grade is live state (IWorld.gatherNodes): Mirefen's first vein
+      // stands as copper (grade 1) and its second as iron (grade 2) here.
+      world.gatherNodes = GATHER_NODES.map((n) =>
+        n.id === 'ore_mirefen_1'
+          ? asSiteGrade(n, 1)
+          : n.id === 'ore_mirefen_2'
+            ? asSiteGrade(n, 2)
+            : n,
+      );
       return buildOverworldMapModel({
         ...input(world as unknown as IWorld, 1),
         zone: mirefen,
@@ -1404,23 +1423,23 @@ describe('zone-map gather nodes', () => {
     // A tier-1 pick works tier-1 veins only: the per-node tier read.
     const copper = build([{ itemId: 'copper_mining_pick', count: 1 }], { mining: 1 });
     expect(lockOf(copper, 'ore_mirefen_1')).toBe(false);
-    expect(lockOf(copper, 'ore_mirefen_t2')).toBe(true);
+    expect(lockOf(copper, 'ore_mirefen_2')).toBe(true);
     // An iron (tier 2) pick wields at proficiency 40 exactly (the shipped
     // TIER2 wield floor, pinned as a literal)...
     const wields = build([{ itemId: 'iron_mining_pick', count: 1 }], { mining: 40 });
     expect(lockOf(wields, 'ore_mirefen_1')).toBe(false);
-    expect(lockOf(wields, 'ore_mirefen_t2')).toBe(false);
+    expect(lockOf(wields, 'ore_mirefen_2')).toBe(false);
     // ...and degrades at 39: the same owned pick still works as the best
     // lower tier the counter can wield, so tier-1 veins open while tier-2
     // veins stay locked (the wield arm, not the tier compare).
     const under = build([{ itemId: 'iron_mining_pick', count: 1 }], { mining: 39 });
     expect(lockOf(under, 'ore_mirefen_1')).toBe(false);
-    expect(lockOf(under, 'ore_mirefen_t2')).toBe(true);
+    expect(lockOf(under, 'ore_mirefen_2')).toBe(true);
     // A client mirror before its first gprof delta has NO proficiency map at
     // all: the read coerces to 0, so an owned higher tool degrades to tier 1.
     const preGprof = build([{ itemId: 'iron_mining_pick', count: 1 }], undefined);
     expect(lockOf(preGprof, 'ore_mirefen_1')).toBe(false);
-    expect(lockOf(preGprof, 'ore_mirefen_t2')).toBe(true);
+    expect(lockOf(preGprof, 'ore_mirefen_2')).toBe(true);
   });
 
   it('locked agrees with the minimap classifier for every in-zone node', () => {
@@ -1508,10 +1527,24 @@ describe('zone-map gather nodes', () => {
   });
 
   it('resolves the NEAREST icon in a tight field (not the first, not the last)', () => {
-    const model = buildOverworldMapModel(input(makeOverworldWorld('sim'), 1));
-    // The three Copper Dig veins project ~7.8px apart at zone scale, so a
-    // probe near one keeps its neighbours inside the radius too: first-wins,
-    // last-wins, and nearest-wins genuinely disagree here.
+    // Site nodes stand 30yd circles apart, so the live list is staged: three
+    // Eastbrook veins standing ~4px apart at zone scale, so a probe near one
+    // keeps its neighbours inside the radius too: first-wins, last-wins, and
+    // nearest-wins genuinely disagree here.
+    const ydPerPx = FULL_SPAN / CANVAS;
+    const base = GATHER_NODES.find((n) => n.id === 'ore_eastbrook_1')!;
+    const tight = ['ore_eastbrook_1', 'ore_eastbrook_2', 'ore_eastbrook_3'].map((id, i) => {
+      const row = GATHER_NODES.find((n) => n.id === id)!;
+      return { ...row, pos: { x: base.pos.x + i * 4 * ydPerPx, z: base.pos.z } };
+    });
+    const model = buildOverworldMapModel(
+      input(withGatherNodes(makeOverworldWorld('sim'), tight), 1),
+    );
+    expect(model.gatherNodes.map((n) => n.nodeId)).toEqual([
+      'ore_eastbrook_1',
+      'ore_eastbrook_2',
+      'ore_eastbrook_3',
+    ]);
     const first = model.gatherNodes.find((n) => n.nodeId === 'ore_eastbrook_1');
     const last = model.gatherNodes.find((n) => n.nodeId === 'ore_eastbrook_3');
     expect(first).toBeDefined();
@@ -1536,35 +1569,54 @@ describe('zone-map gather nodes', () => {
   it('drops every node when only the committed zone id differs (the id filter alone)', () => {
     // Same frame as Eastbrook, a different committed zone id: every Eastbrook
     // node still projects inside the view rect, so ONLY the zone-id guard can
-    // empty this model. No authored foreign node currently falls inside the
-    // Eastbrook frame, so the leak test below cannot see a deleted id filter;
-    // this one can.
+    // empty this model. The live list holds Eastbrook's nodes alone (Mirefen's
+    // first sites stand inside the Eastbrook frame's padding, and under a
+    // Mirefen id they would rightly show), so the leak test below cannot see a
+    // deleted id filter; this one can.
+    const eastbrookOnly = GATHER_NODES.filter((n) => n.zoneId === ZONE.id);
+    const own = buildOverworldMapModel(
+      input(withGatherNodes(makeOverworldWorld('sim'), eastbrookOnly), 1),
+    );
+    expect(own.gatherNodes.length).toBeGreaterThan(0); // non-vacuity: they DO project
     const model = buildOverworldMapModel({
-      ...input(makeOverworldWorld('sim'), 1),
+      ...input(withGatherNodes(makeOverworldWorld('sim'), eastbrookOnly), 1),
       zone: { ...ZONE, id: ZONES[1].id },
     });
     expect(model.gatherNodes).toEqual([]);
   });
 
   it('culls nodes outside the zoomed view rect (pan pays only for what is on screen)', () => {
-    // zoom 3 framed at the player (0, 0): the visible square is 120yd wide
-    // and the cull pads it by the marker margin, so the band runs to +-84yd.
-    // The whole Copper Dig ore field sits on the dig headland since the New
-    // Eastbrook relocation, entirely west of the pad, so every vein culls;
-    // the near-edge discrimination the old vein pair gave comes from
-    // wood_eastbrook_3 (16yd inside the west bound) and herb_eastbrook_5
-    // (5yd past the east bound). Both sides of the z bound are named too, so
-    // a cull that stopped culling and one that culled everything both red.
-    const model = buildOverworldMapModel(input(makeOverworldWorld('sim'), 3));
+    // zoom 3 framed at the player: the visible square is 120yd wide and the
+    // cull pads it by the marker margin, so the band runs to +-84yd. Site nodes
+    // move, so the live list is staged around the player: one node in plain
+    // view, one just inside each of three pad edges, and one just past each of
+    // three edges, so a cull that stopped culling and one that culled
+    // everything both red.
+    const world = makeOverworldWorld('sim');
+    const p = world.player.pos;
+    const at = (id: string, dx: number, dz: number) => {
+      const row = GATHER_NODES.find((n) => n.id === id)!;
+      return { ...row, pos: { x: p.x + dx, z: p.z + dz } };
+    };
+    const staged = [
+      at('wood_eastbrook_2', -10, 5), // in plain view
+      at('wood_eastbrook_3', -79, 0), // inside the west pad
+      at('ore_eastbrook_1', -89, 0), // past the west bound
+      at('herb_eastbrook_5', 89, 0), // past the east bound
+      at('herb_eastbrook_4', 0, -79), // inside the south pad
+      at('wood_eastbrook_5', 0, 89), // past the north bound
+      at('ore_eastbrook_2', 79, 0), // inside the east pad
+    ];
+    const model = buildOverworldMapModel(input(withGatherNodes(world, staged), 3));
     const kept = new Set(model.gatherNodes.map((n) => n.nodeId));
-    expect(kept.has('wood_eastbrook_2')).toBe(true); // (-57, -6): in view
-    expect(kept.has('wood_eastbrook_3')).toBe(true); // (-68, 18): inside the pad
-    expect(kept.has('ore_eastbrook_1')).toBe(false); // (-130, -77): headland, west of the pad
-    expect(kept.has('ore_eastbrook_4')).toBe(false); // (-152, -72): west of the pad
-    expect(kept.has('herb_eastbrook_5')).toBe(false); // (89, -27): just past the east bound
-    expect(kept.has('herb_eastbrook_4')).toBe(true); // (6, -69): inside the pad
-    expect(kept.has('wood_eastbrook_5')).toBe(false); // (7, 140): north of the pad
-    expect(model.gatherNodes).toHaveLength(5);
+    expect(kept.has('wood_eastbrook_2')).toBe(true);
+    expect(kept.has('wood_eastbrook_3')).toBe(true);
+    expect(kept.has('ore_eastbrook_1')).toBe(false);
+    expect(kept.has('herb_eastbrook_5')).toBe(false);
+    expect(kept.has('herb_eastbrook_4')).toBe(true);
+    expect(kept.has('wood_eastbrook_5')).toBe(false);
+    expect(kept.has('ore_eastbrook_2')).toBe(true);
+    expect(model.gatherNodes).toHaveLength(4);
   });
 
   it('never leaks nodes from another zone into the committed zone model', () => {
