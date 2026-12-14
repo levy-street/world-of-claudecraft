@@ -25,6 +25,7 @@
 // id, character id, name, ip) is ever a label.
 
 import { GATHER_NODES, ZONES } from '../src/sim/data';
+import { oreTierOfItem, woodTierOfItem } from '../src/sim/professions/site_materials';
 
 /**
  * The fixed sources copper is attributed to. One label per economic surface,
@@ -178,12 +179,12 @@ export function harvestBandForNode(nodeId: string): HarvestBand {
  * the harvest series.
  *
  * Why the harvest counter needs it (R31): the zone band alone cannot separate a
- * level-1 traveler working Thornpeak's tier-1 faucet from a capped player
- * working the tier-2 and tier-3 veins beside it (Eastbrook ships tier-1
- * ground only, so the zones where the question arises are the later two), and those two are the
- * opposite sides of the question the series exists to answer. Zones x tiers is
- * nine series, and the combinations no live node fills (Eastbrook has no tier-3
- * ground) sit at a permanent, honest zero.
+ * traveler working a zone's low-grade site nodes from a capped player working the
+ * higher grades beside them (each site stands as a grade of its zone mix, the
+ * content/*_sites.ts tables), and those two are the opposite sides of
+ * the question the series exists to answer. Zones x tiers is a fixed grid, and
+ * the combinations no zone mix fills (Eastbrook grows no grade 3) sit at a
+ * permanent, honest zero.
  */
 export const NODE_TIERS = ['1', '2', '3'] as const;
 
@@ -197,14 +198,24 @@ const NODE_TIER_BY_ID: ReadonlyMap<string, string> = new Map(
 );
 
 /**
- * The tier one granted harvest is counted under: the NODE's own tier. An
+ * The tier one granted harvest is counted under: the grade of the item it gave
+ * (a site node's tier is its live grade), else the NODE row's own tier. An
  * unknown node id (a retired node named by a stale event) falls to tier 1, the
  * same counted-not-dropped direction harvestBandForNode takes, and a tier the
  * vocabulary does not carry falls there too rather than minting a series.
  */
-export function harvestTierForNode(nodeId: string): HarvestTier {
+export function harvestTierForNode(nodeId: string, itemId = ''): HarvestTier {
+  // A tree's or vein's tier is live state, so a site harvest is counted by the log
+  // or ore it gave.
+  const grade = woodTierOfItem(itemId) || oreTierOfItem(itemId);
+  if (grade) return String(grade) as HarvestTier;
   const tier = NODE_TIER_BY_ID.get(nodeId);
   return tier !== undefined && (NODE_TIERS as readonly string[]).includes(tier)
     ? (tier as HarvestTier)
     : NODE_TIERS[0];
+}
+
+/** Both labels of one granted harvest. */
+export function harvestLabels(ev: { nodeId: string; itemId: string }): [HarvestBand, HarvestTier] {
+  return [harvestBandForNode(ev.nodeId), harvestTierForNode(ev.nodeId, ev.itemId)];
 }

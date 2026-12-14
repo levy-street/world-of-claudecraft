@@ -31,7 +31,7 @@ export function gatherToolProfessionFor(item: ItemDef): GatheringProfessionId | 
  *  useGatherToolItem selection policy; the sim re-validates whichever id is
  *  sent, so the mirror is a UX nicety, never an authority. */
 export function nearestGatherNodeForProfession(
-  world: Pick<IWorld, 'player' | 'nodeHarvestableByMe'>,
+  world: Pick<IWorld, 'player' | 'nodeHarvestableByMe'> & Partial<Pick<IWorld, 'gatherNodes'>>,
   professionId: GatheringProfessionId,
 ): GatherNodeDef | null {
   const nodeType = NODE_TYPE_BY_PROFESSION[professionId];
@@ -40,7 +40,7 @@ export function nearestGatherNodeForProfession(
   let best: GatherNodeDef | null = null;
   let bestDist = Infinity;
   let bestReady = false;
-  for (const node of gatherNodesInActiveWorld()) {
+  for (const node of world.gatherNodes ?? gatherNodesInActiveWorld()) {
     if (node.type !== nodeType) continue;
     const dx = p.pos.x - node.pos.x;
     const dz = p.pos.z - node.pos.z;

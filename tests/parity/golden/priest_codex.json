@@ -9,8 +9,8 @@
     "class:priest Vespers Effigy, deterministic echo, Gloomtithe, and Tithefiend",
     "Priest respec cleanup removes links, bank, and guardian"
   ],
-  "draws": 3401,
-  "drawDigest": "75c27cb1",
+  "draws": 3407,
+  "drawDigest": "214cc829",
   "frames": [
     {
       "tick": 0,
@@ -2565,19 +2565,19 @@
       "state": "aac24bcd",
       "events": "ba9543d9",
       "rng": {
-        "draws": 3292,
-        "digest": "6db84787"
+        "draws": 3293,
+        "digest": "7a329662"
       }
     },
     {
       "tick": 393,
       "time": 19.65,
       "nextId": 1021,
-      "state": "6c9230cf",
-      "events": "8293afd0",
+      "state": "afc1d2a1",
+      "events": "ba133cdf",
       "rng": {
-        "draws": 3401,
-        "digest": "75c27cb1"
+        "draws": 3407,
+        "digest": "214cc829"
       },
       "label": "respec-cleanup",
       "players": [
@@ -3545,7 +3545,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 49434,
+          "hp": 49437,
           "id": 1016,
           "inCombat": true,
           "kind": "mob",
@@ -3589,7 +3589,7 @@
             ],
             [
               1020,
-              83
+              80
             ]
           ],
           "weapon": {
@@ -3795,11 +3795,11 @@
       "tick": 393,
       "time": 19.65,
       "nextId": 1021,
-      "state": "6c9230cf",
+      "state": "afc1d2a1",
       "events": "741638a5",
       "rng": {
-        "draws": 3401,
-        "digest": "75c27cb1"
+        "draws": 3407,
+        "digest": "214cc829"
       },
       "label": "final",
       "players": [
@@ -4767,7 +4767,7 @@
           "fallStartY": -2,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 49434,
+          "hp": 49437,
           "id": 1016,
           "inCombat": true,
           "kind": "mob",
@@ -4811,7 +4811,7 @@
             ],
             [
               1020,
-              83
+              80
             ]
           ],
           "weapon": {

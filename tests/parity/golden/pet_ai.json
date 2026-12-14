@@ -10,8 +10,8 @@
     "updatePet melee arm: close + auto-taunt + mobSwing (PET_COMBAT_LINGER owner inCombat)",
     "petFollow heel transition (pets return to a moved owner)"
   ],
-  "draws": 1454,
-  "drawDigest": "674e532e",
+  "draws": 1458,
+  "drawDigest": "a07f6ffe",
   "frames": [
     {
       "tick": 0,
@@ -633,8 +633,8 @@
       "state": "fd440fdd",
       "events": "741638a5",
       "rng": {
-        "draws": 1200,
-        "digest": "e5ad5156"
+        "draws": 1199,
+        "digest": "f8e701ec"
       }
     },
     {
@@ -644,8 +644,8 @@
       "state": "eca9955e",
       "events": "741638a5",
       "rng": {
-        "draws": 1454,
-        "digest": "674e532e"
+        "draws": 1458,
+        "digest": "a07f6ffe"
       }
     },
     {
@@ -655,8 +655,8 @@
       "state": "eca9955e",
       "events": "741638a5",
       "rng": {
-        "draws": 1454,
-        "digest": "674e532e"
+        "draws": 1458,
+        "digest": "a07f6ffe"
       },
       "label": "final",
       "players": [

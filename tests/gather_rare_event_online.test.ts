@@ -23,12 +23,20 @@ vi.mock('../server/db', () => ({
 }));
 
 import { type ClientSession, GameServer } from '../server/game';
+import { INTEREST_DROP_RADIUS, INTEREST_QUERY_RADIUS } from '../server/interest_policy';
 import { ClientWorld } from '../src/net/online';
 import { GATHER_NODES } from '../src/sim/content/gather_nodes';
+import { zoneAt } from '../src/sim/data';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import type { PlayerMeta } from '../src/sim/sim';
 import { type Entity, GATHER_CAST_ID, INTERACT_RANGE, type SimEvent } from '../src/sim/types';
+import { siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
-const NODE_ID = 'ore_eastbrook_1';
+// An Eastbrook vein site; liveSetup stands it as grade 1 (tier 1, copper).
+const NODE_ID = siteNodeId('ore', 'eastbrook_vale');
+// Bravo's idle spot: inside Eastbrook Vale but outside the interest radius of the
+// vein (asserted in liveSetup), so a delivery to Bravo proves zone fanout.
+const BRAVO_AT = { x: -150, z: 150 };
 
 type SimInternals = {
   entities: Map<number, Entity>;
@@ -68,7 +76,7 @@ function moveTo(internals: SimInternals, pid: number, x: number, z: number): voi
   e.prevPos = { ...e.pos };
 }
 
-// Alpha harvests at the eastbrook ore node; Bravo idles FAR away (x 300, well
+// Alpha harvests at the eastbrook ore node; Bravo idles FAR away (BRAVO_AT, well
 // outside the ~120 yd interest radius) but inside eastbrook_vale, so receiving
 // the broadcast proves zone fanout rather than interest proximity; Charlie
 // stands in mirefen_marsh (z 340) and must never receive it.
@@ -81,10 +89,13 @@ function liveSetup() {
   const sb = joinServer(server, fcB, 92, 'Bravo');
   const sc = joinServer(server, fcC, 93, 'Charlie');
   const internals = server.sim as unknown as SimInternals;
-  const node = GATHER_NODES.find((n) => n.id === NODE_ID);
-  if (!node) throw new Error(`missing node ${NODE_ID}`);
+  const node = standSiteNode(server.sim, NODE_ID, 1);
   moveTo(internals, sa.pid, node.pos.x, node.pos.z);
-  moveTo(internals, sb.pid, 150, 0);
+  // Precondition guard: Bravo is in the vein's zone and out of its interest reach.
+  expect(zoneAt(BRAVO_AT.x, BRAVO_AT.z).id).toBe('eastbrook_vale');
+  const bravoDist = Math.hypot(BRAVO_AT.x - node.pos.x, BRAVO_AT.z - node.pos.z);
+  expect(bravoDist).toBeGreaterThan(Math.max(INTEREST_DROP_RADIUS, INTEREST_QUERY_RADIUS));
+  moveTo(internals, sb.pid, BRAVO_AT.x, BRAVO_AT.z);
   moveTo(internals, sc.pid, 0, 340);
   // #2343: every node harvest needs the matching-profession tool in bags
   // (addItem draws no rng; its loot event drains with the settle tick below).
@@ -224,9 +235,14 @@ describe('gathering-tool use over the live command path (#2343)', () => {
     // genuinely ore-free within interact range, so the denial below is the
     // no-node arm and never a range coincidence.
     moveTo(internals, sa.pid, 300, 0);
+    // Every surveyed spot any vein site can stand on, not just the rows' first.
     for (const node of GATHER_NODES) {
       if (node.type !== 'ore') continue;
-      expect(Math.hypot(300 - node.pos.x, 0 - node.pos.z)).toBeGreaterThan(INTERACT_RANGE);
+      const spots = woodSiteSpots(node.id);
+      expect(spots.length, node.id).toBeGreaterThan(0);
+      for (const spot of spots) {
+        expect(Math.hypot(300 - spot.x, 0 - spot.z)).toBeGreaterThan(INTERACT_RANGE);
+      }
     }
 
     server.handleMessage(sa, JSON.stringify({ t: 'cmd', cmd: 'use', item: 'copper_mining_pick' }));

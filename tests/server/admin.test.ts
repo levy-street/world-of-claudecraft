@@ -63,6 +63,7 @@ import {
   setRateLimitClock,
 } from '../../server/ratelimit';
 import { type AccountFlair, wireStreamerLinks } from '../../src/sim/account_flair';
+import { TREE_CHOP_LOCK_SEC } from '../../src/sim/professions/wood_trees';
 import { type FakeRes, fakeCtx, makeReq } from './helpers';
 
 // A well-formed bearer header (64 lowercase-hex, matching the gate BEARER_PATTERN).
@@ -4582,14 +4583,17 @@ describe('R35 professions inspector: fix-round edge pins', () => {
     const sheet = (r.body as { data: Record<string, any> }).data;
     // The one-shot load migrations have not run: the operator is warned.
     expect(sheet.preMigration).toBe(true);
-    // The load-side clamp: never display a wait the game would not honor
-    // (ore respawn is 240s).
+    // The load-side clamp: never display a wait the game would not honor. An ore
+    // vein is a site node (src/sim/content/site_kinds.ts), so its per-player lock
+    // lasts at most one standing life plus a minute (TREE_CHOP_LOCK_SEC in
+    // src/sim/professions/wood_trees.ts, 1860s), not the old 240s static respawn.
+    expect(TREE_CHOP_LOCK_SEC).toBe(1860);
     expect(sheet.nodeTimers).toEqual([
       {
         nodeId: 'ore_eastbrook_1',
         zoneId: 'eastbrook_vale',
         nodeType: 'ore',
-        remainingSeconds: 240,
+        remainingSeconds: TREE_CHOP_LOCK_SEC,
       },
     ]);
     // The loader's slot rules: the refused fishing row DROPS; the legacy

@@ -15,6 +15,7 @@ import {
   STALL_CANOPY_TOP,
   supportHeightAt,
 } from '../src/sim/colliders';
+import { isSiteNodeType } from '../src/sim/content/site_kinds';
 import {
   ARENA_X,
   BUILTIN_WORLD,
@@ -245,29 +246,28 @@ describe('interactable landmarks are solid (the v0.31 walk-through sweep)', () =
     }
   });
 
-  it('ore veins and wood piles block and stand at their drawn tops; herbs stay soft', () => {
-    let ore = 0;
-    let wood = 0;
-    let herb = 0;
+  it('gather nodes on the site engine move, so trees and veins carry no body', () => {
+    // A site node walks between surveyed spots (professions/wood_trees.ts) and the
+    // collider grid is static, so no kind on the site engine has a body
+    // (prop_layout.ts GATHER_NODE_BODIES): the grid holds no circle at any node row.
+    const seen = { ore: 0, wood: 0, herb: 0 };
     for (const node of gatherNodesInActiveWorld()) {
-      const body = GATHER_NODE_BODIES[node.type];
-      if (!body) {
-        expect(node.type).toBe('herb');
-        herb++;
+      // Herbs stay on the static path: an authored row with its solid body.
+      if (node.type === 'herb') {
+        expect(isSiteNodeType(node.type), node.id).toBe(false);
         continue;
       }
-      if (node.type === 'ore') ore++;
-      else wood++;
-      expect(isBlocked(SEED, node.pos.x, node.pos.z, 0.5), node.id).toBe(true);
-      const expected = groundHeight(node.pos.x, node.pos.z, SEED) + body.top;
-      expect(
-        supportHeightAt(SEED, node.pos.x, node.pos.z, 0.5, expected + 0.01),
-        node.id,
-      ).toBeCloseTo(expected, 6);
+      expect(isSiteNodeType(node.type), node.id).toBe(true);
+      expect(GATHER_NODE_BODIES[node.type], node.id).toBeNull();
+      seen[node.type]++;
+      const { x, z } = node.pos;
+      const bodyHere = queryOpenWorldColliders(SEED, x - 1, z - 1, x + 1, z + 1, []).filter(
+        (c) => c.type === 'circle' && Math.hypot(c.x - x, c.z - z) < 1e-6,
+      );
+      expect(bodyHere, node.id).toEqual([]);
     }
-    expect(ore).toBeGreaterThan(0);
-    expect(wood).toBeGreaterThan(0);
-    expect(herb).toBeGreaterThan(0);
+    expect(seen.ore).toBeGreaterThan(0);
+    expect(seen.wood).toBeGreaterThan(0);
   });
 
   it('dungeon door jambs block while the mouth stays a walkable trigger lane', () => {

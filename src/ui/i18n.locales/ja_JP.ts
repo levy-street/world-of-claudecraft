@@ -5578,6 +5578,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'questUi.worldQuest.expiresIn': '終了まで{time}',
   'questUi.worldQuest.mineOre': '銅鉱石を採掘',
   'questUi.worldQuest.mineMaterial': '{name}を採掘',
+  'questUi.worldQuest.mineOreVeins': '鉱脈を採掘する',
   'questUi.worldQuest.recoverObject': '{name}を回収',
   'questUi.worldQuest.redirectLeyBeam': 'レイビームを目的地へ導く',
   'questUi.worldQuest.puzzleTitle': 'レイビームの調整',
@@ -13303,6 +13304,12 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': '巻き上げるのが早すぎた。まだ何も食いついていなかった。',
   'hudChrome.gathering.nodeName.ore': '鉱脈',
   'hudChrome.gathering.nodeName.wood': '立木',
+  'hudChrome.gathering.treeName.1': 'アイアンバークの木',
+  'hudChrome.gathering.treeName.2': 'アッシュウッドの木',
+  'hudChrome.gathering.treeName.3': '高嶺松の木',
+  'hudChrome.gathering.veinName.1': '銅の鉱脈',
+  'hudChrome.gathering.veinName.2': '鉄の鉱脈',
+  'hudChrome.gathering.veinName.3': 'オスミウムの鉱脈',
   'hudChrome.gathering.nodeName.herb': '薬草の群生地',
   'hudChrome.gathering.tierRequired.mining': 'ティア{tier}の採掘ピッケルが必要',
   'hudChrome.gathering.tierRequired.logging': 'ティア{tier}の伐採斧が必要',
@@ -16441,6 +16448,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': 'ゾーン別ノード',
   'guide.profPages.nodesNote':
     'ノードの場所・ティア・必要な道具・産出の一覧です。各ノードはあなたの採集から{respawn}秒後に、あなた専用に再出現します。',
+  'guide.profPages.nodesNoteTrees':
+    '木の生える場所、木材の種類、木材ごとに必要な斧、産出の一覧です。木は約30分立ったあと数分休み、近くの別の場所に再び生えます。そのとき別の木材になることもあります。各採集者はそれぞれの木を一度だけ伐採できます。伐採後は再び生えるまであなたにとっては切り株のままですが、他の人はまだ伐採できます。',
+  'guide.profPages.nodesNoteVeins':
+    '鉱脈の現れる場所、含まれる鉱石の種類、鉱石ごとに必要なつるはし、産出の一覧です。鉱脈は丘や山のふもとに現れます。鉱脈は約30分そこにあったあと数分沈み、近くの別の場所に再び現れます。そのとき別の鉱石を含むこともあります。各採集者はそれぞれの鉱脈を一度だけ採掘できます。採掘後は再び現れるまであなたにとっては瓦礫のままですが、他の人はまだ採掘できます。',
   'guide.profPages.toolsHeading': '道具',
   'guide.profPages.toolCrafted': '製作品（{craft}）',
   'guide.profPages.toolCraftedOrMarks': '{craft}で製作、または探索の印 {marks} で購入',

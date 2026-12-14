@@ -133,9 +133,15 @@ function nodesSection(g: GuideProfGathering): string {
     .join('');
   return `<section class="guide-block" id="prof-nodes">
       <h2>${esc(t('guide.profPages.nodesHeading'))}</h2>
-      ${paras('guide.profPages.nodesNote', {
-        respawn: formatNumber(g.respawnSeconds ?? 0),
-      })}
+      ${
+        g.id === 'logging'
+          ? paras('guide.profPages.nodesNoteTrees')
+          : g.id === 'mining'
+            ? paras('guide.profPages.nodesNoteVeins')
+            : paras('guide.profPages.nodesNote', {
+                respawn: formatNumber(g.respawnSeconds ?? 0),
+              })
+      }
       ${paras('guide.profPages.findingNodesNote')}
       <div class="guide-table-scroll"><table class="guide-keytable guide-prof-table">
         <thead><tr>

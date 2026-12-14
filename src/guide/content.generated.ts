@@ -18803,18 +18803,39 @@ export const GUIDE_PROF_GATHERING: GuideProfGathering[] = [
         "zone": "Eastbrook Vale",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 7,
         "material": "Copper Ore"
+      },
+      {
+        "zone": "Eastbrook Vale",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 1,
+        "material": "Iron Ore"
       },
       {
         "zone": "Mirefen Marsh",
         "tier": 1,
         "toolTier": 1,
-        "count": 4,
-        "material": "Iron Ore"
+        "count": 2,
+        "material": "Copper Ore"
       },
       {
         "zone": "Mirefen Marsh",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 6,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Amberfall",
+        "tier": 1,
+        "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Amberfall",
         "tier": 2,
         "toolTier": 2,
         "count": 2,
@@ -18822,104 +18843,229 @@ export const GUIDE_PROF_GATHERING: GuideProfGathering[] = [
       },
       {
         "zone": "The Amberfall",
-        "tier": 1,
-        "toolTier": 1,
-        "count": 2,
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Drakelands",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Drakelands",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Drakelands",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Evergarden",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Evergarden",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Evergarden",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Farshore",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 7,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Farshore",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 1,
         "material": "Iron Ore"
       },
       {
         "zone": "The Frostveil Reach",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Frostveil Reach",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Frostveil Reach",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Galecrest",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Galecrest",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Galecrest",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Nightbloom",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Nightbloom",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Nightbloom",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Palmreach",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Palmreach",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Palmreach",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Veiled Hollow",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Veiled Hollow",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Veiled Hollow",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Willowfen",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 1,
+        "material": "Copper Ore"
+      },
+      {
+        "zone": "The Willowfen",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Willowfen",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "The Wraithwood",
         "tier": 1,
         "toolTier": 1,
-        "count": 2,
-        "material": "Osmium Ore"
+        "count": 1,
+        "material": "Copper Ore"
       },
       {
-        "zone": "Thornpeak Heights",
-        "tier": 1,
-        "toolTier": 1,
+        "zone": "The Wraithwood",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Iron Ore"
+      },
+      {
+        "zone": "The Wraithwood",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Osmium Ore"
       },
       {
         "zone": "Thornpeak Heights",
         "tier": 2,
         "toolTier": 2,
-        "count": 2,
-        "material": "Osmium Ore"
+        "count": 1,
+        "material": "Iron Ore"
       },
       {
         "zone": "Thornpeak Heights",
         "tier": 3,
         "toolTier": 3,
-        "count": 2,
+        "count": 7,
         "material": "Osmium Ore"
       }
-    ],
-    "respawnSeconds": 240
+    ]
   },
   {
     "id": "logging",
@@ -19013,18 +19159,39 @@ export const GUIDE_PROF_GATHERING: GuideProfGathering[] = [
         "zone": "Eastbrook Vale",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 7,
         "material": "Ironbark Log"
+      },
+      {
+        "zone": "Eastbrook Vale",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 1,
+        "material": "Ashwood Log"
       },
       {
         "zone": "Mirefen Marsh",
         "tier": 1,
         "toolTier": 1,
-        "count": 4,
-        "material": "Ashwood Log"
+        "count": 2,
+        "material": "Ironbark Log"
       },
       {
         "zone": "Mirefen Marsh",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 6,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Amberfall",
+        "tier": 1,
+        "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Amberfall",
         "tier": 2,
         "toolTier": 2,
         "count": 2,
@@ -19032,104 +19199,229 @@ export const GUIDE_PROF_GATHERING: GuideProfGathering[] = [
       },
       {
         "zone": "The Amberfall",
-        "tier": 1,
-        "toolTier": 1,
-        "count": 2,
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Drakelands",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Drakelands",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Drakelands",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Evergarden",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Evergarden",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Evergarden",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Farshore",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 7,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Farshore",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 1,
         "material": "Ashwood Log"
       },
       {
         "zone": "The Frostveil Reach",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Frostveil Reach",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Frostveil Reach",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Galecrest",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Galecrest",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Galecrest",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Nightbloom",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Nightbloom",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Nightbloom",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Palmreach",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Palmreach",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Palmreach",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Veiled Hollow",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Veiled Hollow",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Veiled Hollow",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Willowfen",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 1,
+        "material": "Ironbark Log"
+      },
+      {
+        "zone": "The Willowfen",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Willowfen",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "The Wraithwood",
         "tier": 1,
         "toolTier": 1,
-        "count": 2,
-        "material": "Highpine Log"
+        "count": 1,
+        "material": "Ironbark Log"
       },
       {
-        "zone": "Thornpeak Heights",
-        "tier": 1,
-        "toolTier": 1,
+        "zone": "The Wraithwood",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Ashwood Log"
+      },
+      {
+        "zone": "The Wraithwood",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Highpine Log"
       },
       {
         "zone": "Thornpeak Heights",
         "tier": 2,
         "toolTier": 2,
-        "count": 2,
-        "material": "Highpine Log"
+        "count": 1,
+        "material": "Ashwood Log"
       },
       {
         "zone": "Thornpeak Heights",
         "tier": 3,
         "toolTier": 3,
-        "count": 2,
+        "count": 7,
         "material": "Highpine Log"
       }
-    ],
-    "respawnSeconds": 240
+    ]
   },
   {
     "id": "herbalism",

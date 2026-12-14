@@ -12,7 +12,9 @@
 //     paint stay profile-free.
 //   - The node props' TIER differentiation (nodeTierScale): tier is the
 //     access gate's number, so the scale ladder is static content -> size,
-//     identical everywhere.
+//     identical everywhere. (Every shipped kind now draws through the site
+//     drawer, render/wood_trees.ts, whose grade picks a per-grade mesh; the
+//     ladder below stays the static batcher's contract.)
 //   - The farm beds and the crop GROWTH STAGE meshes: a player walks to a bed
 //     because it looks ready, so which mesh a plot shows is actionable. Both
 //     farm_patches.ts and its core are profile-free, and the core's stage
@@ -36,11 +38,11 @@
 
 import { readFileSync } from 'node:fs';
 import type * as THREE from 'three';
-import { Matrix4, Quaternion, Vector3 } from 'three';
+import { BoxGeometry, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { auraVisibleCap } from '../src/game/ui_tier_knobs';
 import { resolveFarmPlotVisual } from '../src/render/farm_patches_core';
-import { buildGatherNodes } from '../src/render/gather_nodes';
+import { buildGatherNodes, gatherNodePreloadInternalsForTest } from '../src/render/gather_nodes';
 import { NODE_TIER_SCALE_STEP, nodeTierScale } from '../src/render/gather_nodes_lookup';
 import { GATHER_NODES, ITEMS } from '../src/sim/data';
 import { WELL_FED_AURA_ID } from '../src/sim/wellfed';
@@ -125,12 +127,28 @@ describe('professions graphics fairness (actionable surfaces stay preset-identic
     // props). The nodes are InstancedMesh batches after the v0.33.0
     // draw-call diet: resolve each node to (batch, instance index) through
     // the same userData.gatherNodeIds list the raycast resolver uses.
+    //
+    // Wood and ore are on the site engine now (content/site_kinds.ts) and drawn by
+    // the site drawer (render/wood_trees.ts), so the shipped static view holds herbs
+    // only. The ladder stays the batcher's contract for any static kind, so the
+    // batcher is driven directly with two staged rows of different tiers and a
+    // template sunk half below its origin (a non-zero minY to compensate).
     const seed = 20260730;
-    const { group } = buildGatherNodes(seed);
-    const t1 = GATHER_NODES.find((n) => n.type === 'ore' && n.tier === 1);
-    const t2 = GATHER_NODES.find((n) => n.type === 'ore' && n.tier === 2);
-    expect(t1 && t2).toBeTruthy();
-    if (!t1 || !t2) return;
+    const staticIds = buildGatherNodes(seed).group.children.flatMap(
+      (c) => (c.userData.gatherNodeIds as string[] | undefined) ?? [],
+    );
+    expect(staticIds.length).toBeGreaterThan(0);
+    for (const id of staticIds) expect(id.startsWith('herb_'), id).toBe(true);
+    const ore = GATHER_NODES.filter((n) => n.type === 'ore');
+    const t1 = { ...ore[0], id: 'ladder_t1', tier: 1 };
+    const t2 = { ...ore[1], id: 'ladder_t2', tier: 2 };
+    const template = new Mesh(new BoxGeometry(1, 1, 1), new MeshStandardMaterial());
+    const { group } = gatherNodePreloadInternalsForTest.buildFromTemplates(
+      seed,
+      new Map([['ore', template]]),
+      [t1, t2],
+      'coarse',
+    );
     const instanceOf = (
       id: string,
     ): { position: THREE.Vector3; scale: THREE.Vector3; minY: number } => {

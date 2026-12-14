@@ -7,6 +7,7 @@
 // ground (no gap, no sinking); and nothing around the door is blocked.
 import { describe, expect, it } from 'vitest';
 import { isBlocked, queryOpenWorldColliders } from '../src/sim/colliders';
+import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
 import {
   CAMPS,
   DUNGEON_X_THRESHOLD,
@@ -17,6 +18,7 @@ import {
   PROPS,
 } from '../src/sim/data';
 import { PLAYER_BODY_RADIUS, PLAYER_MAX_CLIMB_SLOPE } from '../src/sim/pathfind';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import {
   SANCTUM_SEAL_GATE_COLLIDERS,
   SANCTUM_SEAL_GATE_FOOTINGS,
@@ -313,17 +315,28 @@ describe('the Seal Gate blocks nothing around the door', () => {
       if (!near(npc.pos.x, npc.pos.z)) continue;
       expect(gateHits(npc.pos.x, npc.pos.z, 0.6), npc.id).toBe(false);
     }
-    let nodes = 0;
+    // Gather nodes move between surveyed spots (professions/wood_trees.ts), so every
+    // spot a node may stand on is checked, not only the row's first one.
+    let spots = 0;
+    const sites = new Set<string>();
     for (const node of GATHER_NODES) {
-      if (!near(node.pos.x, node.pos.z)) continue;
-      expect(gateHits(node.pos.x, node.pos.z, 1.5), node.id).toBe(false);
-      nodes++;
+      // A static row (herbs, this stage) stands only on its own authored spot.
+      const nodeSpots = woodSiteSpots(node.id);
+      for (const spot of nodeSpots.length > 0 ? nodeSpots : [node.pos]) {
+        if (!near(spot.x, spot.z)) continue;
+        expect(gateHits(spot.x, spot.z, 1.5), `${node.id} at ${spot.x},${spot.z}`).toBe(false);
+        spots++;
+        sites.add(node.id);
+      }
     }
-    // the guards are not vacuous: the door has neighbours to keep clear
-    expect(nodes).toBeGreaterThanOrEqual(2);
-    // the wood node the design names, at (-34, 850)
-    const wood = GATHER_NODES.find((n) => n.pos.x === -34 && n.pos.z === 850);
+    // the guards are not vacuous: the door has tree, vein and herb sites to keep clear
+    expect(sites.size).toBeGreaterThanOrEqual(3);
+    expect(spots).toBeGreaterThanOrEqual(20);
+    // the wood row the design names, at (-34, 850), survives as a terrain anchor
+    // only (its ground still shapes the terrain) and stays clear of the gate
+    const wood = GATHER_TERRAIN_ANCHORS.find((n) => n.pos.x === -34 && n.pos.z === 850);
     expect(wood?.type).toBe('wood');
+    expect(GATHER_NODES.some((n) => n.pos.x === -34 && n.pos.z === 850)).toBe(false);
     expect(gateHits(-34, 850, 3)).toBe(false);
     // the two flanking ruin rings stay: none of their columns or fallen
     // blocks (the world's own colliders on the ring) touches a gate solid

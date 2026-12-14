@@ -18,6 +18,7 @@ import { emptyAllocation, emptyModifiers } from '../../src/sim/content/talents';
 import { ALL_RECIPES } from '../../src/sim/data';
 import { freshDeedStats } from '../../src/sim/deeds';
 import { emptyCraftSkills } from '../../src/sim/professions/wheel';
+import { decodeLiveNodes } from '../../src/sim/professions/wood_trees';
 import { emptyMoveInput, type PlayerClass } from '../../src/sim/types';
 
 export interface BareClientOverrides {
@@ -188,6 +189,7 @@ export function bareClient(pid: number, overrides: BareClientOverrides = {}): Cl
   // null until the first `hpref` snapshot decodes, matching the class field
   // default (src/net/online.ts).
   c.harvestPreference = null;
+  c.gatherNodes = decodeLiveNodes('', undefined);
   // The tracked recipe/commission gathering goal (Intentional Gathering PR4):
   // null until the first `ggoal` snapshot decodes, matching the class field
   // default (src/net/online.ts).

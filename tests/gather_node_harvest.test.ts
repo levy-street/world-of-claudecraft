@@ -24,6 +24,9 @@ vi.mock('../server/db', () => ({
 
 import { type ClientSession, GameServer } from '../server/game';
 import { bagCapacity } from '../src/sim/bags';
+import { ORE_BY_TIER, oreTiersOf } from '../src/sim/content/ore_sites';
+import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
+import { WOOD_BY_TIER, woodTiersOf } from '../src/sim/content/wood_sites';
 import { GATHER_NODES, ITEMS, MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
 import { PLAYER_SWIM_DEPTH } from '../src/sim/pathfind';
@@ -35,12 +38,15 @@ import {
   MATERIAL_RARITY_MAX_PROFICIENCY,
   NODE_HARVEST_TABLE,
   nodeMaterialFor,
+  STATIC_NODE_RESPAWN_SEC,
 } from '../src/sim/professions/gathering';
+import { materialOfNode } from '../src/sim/professions/site_materials';
 import {
   TIER2_TOOL_WIELD_PROFICIENCY,
   TIER3_TOOL_WIELD_PROFICIENCY,
   wieldRequirementForTier,
 } from '../src/sim/professions/wield_gate';
+import { TREE_CHOP_LOCK_SEC } from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
 import { type Entity, INTERACT_RANGE, type SimEvent, xpForLevel } from '../src/sim/types';
 import { groundHeight, terrainHeight, waterLevelAt } from '../src/sim/world';
@@ -48,7 +54,7 @@ import { bareClient } from './helpers/bare_client';
 import { completeCorpseHarvest } from './helpers/complete_corpse_harvest';
 import { expectDefined } from './helpers/defined';
 import { runRecharge } from './helpers/enchant_family_cast';
-import { placeAtHarvestSpot } from './helpers/harvest_spot';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
 function mustMeta(sim: Sim, pid: number) {
   const meta = sim.players.get(pid);
@@ -72,11 +78,35 @@ function mustNode(nodeId: string) {
   return node;
 }
 
-// Teleports a player entity onto a node (or, for a swim-deep waterline node,
-// the nearest wading spot inside interact range): the shared helper, also
-// consumed by tests/gather_rare_events.test.ts.
-function teleportOntoNode(sim: Sim, pid: number, nodeId: string) {
+// Stands a site node on its first surveyed spot as an EXPLICIT grade (held there
+// for the rest of the test, draw-free), then teleports a player entity onto where
+// it lives now (or, for a swim-deep waterline spot, the nearest wading spot inside
+// interact range): the shared helpers, also consumed by
+// tests/gather_rare_events.test.ts. Every site fixture names its grade, because a
+// site's grade is live state (the zone mix in content/{ore,wood}_sites.ts) and is
+// also the node's tool tier and its material. Herbs are NOT on the site engine in
+// this stage (SITE_NODE_TYPES): a herb node is a static authored row that always
+// stands at its pos with its authored tier, so it takes no grade and the player
+// just stands on it.
+function teleportOntoNode(sim: Sim, pid: number, nodeId: string, grade: 1 | 2 | 3 = 1) {
+  if (isSiteNodeType(mustNode(nodeId).type)) standSiteNode(sim, nodeId, grade);
   placeAtHarvestSpot(sim, pid, nodeId);
+}
+
+// The node as it stands right now (its grade-resolved tier and material).
+function liveNode(sim: Sim, nodeId: string) {
+  const node = sim.gatherNodes.find((n) => n.id === nodeId);
+  if (!node) throw new Error(`node ${nodeId} is not standing`);
+  return node;
+}
+
+// A server entity onto a node standing as the given grade (the online suites).
+function teleportServerEntity(sim: Sim, e: Entity, nodeId: string, grade: 1 | 2 | 3) {
+  const node = standSiteNode(sim, nodeId, grade);
+  e.pos.x = node.pos.x;
+  e.pos.z = node.pos.z;
+  e.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
+  e.prevPos = { ...e.pos };
 }
 
 // A harvest is a short cast, not an instant grant. These helpers
@@ -122,11 +152,19 @@ function completeCastNow(sim: Sim, pid: number) {
   sim.ctx.completeGatherCast(p, meta);
 }
 
-const NODE_ID = GATHER_NODES[0].id;
+// Eastbrook's first ore site, stood as a grade-1 vein by teleportOntoNode.
+// (GATHER_NODES[0] is a tree site now: trees list first.)
+const NODE_ID = siteNodeId('ore', 'eastbrook_vale', 1);
 
-// Which material this node grants (zone x type matrix): the
-// harvest tuning row (NODE_HARVEST_TABLE) no longer carries an itemId.
-const NODE_MATERIAL = nodeMaterialFor(GATHER_NODES[0].type, GATHER_NODES[0].zoneId);
+// Which material this node grants: a standing node gives its GRADE's own
+// material (a grade-1 vein is copper in any zone), not a per-zone row.
+const NODE_MATERIAL = { itemId: ORE_BY_TIER[1] };
+
+// The Mirefen ore fixture site (the old fixed ore_mirefen_t2 vein is gone): each
+// test stands it as an explicit grade. Herbs stay static in this stage, so the
+// Mirefen herb fixture is still the authored tier-2 row herb_mirefen_t2.
+const MIREFEN_ORE = siteNodeId('ore', 'mirefen_marsh', 1);
+const MIREFEN_HERB = 'herb_mirefen_t2';
 
 describe('gather node harvest (#1121)', () => {
   it('a player near a node receives the material item on harvest', () => {
@@ -196,32 +234,69 @@ describe('gather node harvest (#1121)', () => {
     expect(sim.nodeHarvestableByMeFor(NODE_ID, pidA)).toBe(false);
   });
 
-  it('denies a second harvest by the SAME player before their own timer elapses, allows it after', () => {
+  it('denies a second harvest by the SAME player while the node stands, allows it once the lock lapses', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Repeat');
     sim.addItem('copper_mining_pick', 1, pid);
     teleportOntoNode(sim, pid, NODE_ID);
     const node = mustNode(NODE_ID);
     const entry = NODE_HARVEST_TABLE[node.type];
+    // On a site kind (wood and ore in this stage) the per-player lock is once
+    // per standing life: respawnSeconds is only its CEILING, a whole tree life
+    // plus one sweep. Herbs are static here and keep the base game's flat
+    // per-player respawn.
+    expect(SITE_NODE_TYPES).toEqual(['wood', 'ore']);
+    expect(TREE_CHOP_LOCK_SEC).toBe(30 * 60 + 60);
+    expect(STATIC_NODE_RESPAWN_SEC).toBe(240);
+    expect(NODE_HARVEST_TABLE.ore.respawnSeconds).toBe(TREE_CHOP_LOCK_SEC);
+    expect(NODE_HARVEST_TABLE.wood.respawnSeconds).toBe(TREE_CHOP_LOCK_SEC);
+    expect(NODE_HARVEST_TABLE.herb.respawnSeconds).toBe(STATIC_NODE_RESPAWN_SEC);
 
     expect(castAndComplete(sim, NODE_ID, pid)).toBe(true);
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(1);
+    // A HELD node never rests, so its life left is unbounded and the lock is
+    // clamped to exactly the ceiling (life left plus 60 s, capped).
+    const lock = mustMeta(sim, pid).nodeHarvestReadyAt[NODE_ID] - sim.time;
+    expect(lock).toBeGreaterThan(TREE_CHOP_LOCK_SEC - 1);
+    expect(lock).toBeLessThanOrEqual(TREE_CHOP_LOCK_SEC);
 
-    // Immediately harvesting again is denied: this player's own timer has not
-    // elapsed yet (the deny fires at cast START; no cast ever begins).
+    // Immediately harvesting again is denied: this player has already worked
+    // this standing node (the deny fires at cast START; no cast ever begins).
     expect(sim.harvestNode(NODE_ID, undefined, pid)).toBe(false);
     sim.tick();
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(1);
 
-    // Fast-forward past the node's respawn window by advancing the sim clock
-    // directly (sim.time, not wall-clock) rather than looping thousands of
-    // ticks: only the deterministic clock value matters to the readiness
-    // check, and a real tick still runs afterward to prove the transition.
+    // Fast-forward past the lock by advancing the sim clock directly
+    // (sim.time, not wall-clock) rather than looping thousands of ticks: only
+    // the deterministic clock value matters to the readiness check, and a
+    // real tick still runs afterward to prove the transition.
     sim.time += entry.respawnSeconds + 1;
     sim.tick();
     expect(sim.nodeHarvestableByMeFor(NODE_ID, pid)).toBe(true);
     expect(castAndComplete(sim, NODE_ID, pid)).toBe(true);
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(2);
+  });
+
+  it('a static herb node keeps the flat per-player respawn: denied inside 240 s, granted after', () => {
+    const HERB = 'herb_eastbrook_1';
+    const sim = makeWorld();
+    const pid = sim.addPlayer('warrior', 'Picker');
+    sim.addItem('gathering_sickle', 1, pid);
+    teleportOntoNode(sim, pid, HERB);
+    // The static row stands at its authored pos, never moved by a site engine.
+    expect(liveNode(sim, HERB).pos).toEqual(mustNode(HERB).pos);
+    const herbMaterial = nodeMaterialFor('herb', 'eastbrook_vale').itemId;
+    expect(castAndComplete(sim, HERB, pid)).toBe(true);
+    expect(sim.countItem(herbMaterial, pid)).toBe(1);
+    const lock = mustMeta(sim, pid).nodeHarvestReadyAt[HERB] - sim.time;
+    expect(lock).toBeGreaterThan(STATIC_NODE_RESPAWN_SEC - 1);
+    expect(lock).toBeLessThanOrEqual(STATIC_NODE_RESPAWN_SEC);
+    expect(sim.harvestNode(HERB, undefined, pid)).toBe(false);
+    sim.time += STATIC_NODE_RESPAWN_SEC + 1;
+    sim.tick();
+    expect(sim.nodeHarvestableByMeFor(HERB, pid)).toBe(true);
+    expect(castAndComplete(sim, HERB, pid)).toBe(true);
+    expect(sim.countItem(herbMaterial, pid)).toBe(2);
   });
 
   it('determinism: the same seed and same sequence of harvests yields the same result', () => {
@@ -523,15 +598,18 @@ describe('gather-completion event for audio (#1729)', () => {
   });
 });
 
-// The prime directive, inverted by #2343 (the RuneScape rule): every node
-// def that shipped BEFORE the tool tier ramp keeps tier 1, and tier 1 now
-// means "needs the matching TIER-1 tool", never bare hands: a toolless
-// attempt is denied with requiredTier 1 ("no tool owned") and the tier-1
-// tool restores access. The id list is LITERAL, never derived from
-// GATHER_NODES (the FIELD_RECIPES tautology lesson): a future tier edit on
-// any shipped node reds this pin decisively instead of silently re-deriving.
-describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need only a tier-1 tool', () => {
-  const PRE_PHASE_NODE_IDS = [
+// The prime directive, inverted by #2343 (the RuneScape rule): tier 1 means
+// "needs the matching TIER-1 tool", never bare hands: a toolless attempt is
+// denied with requiredTier 1 ("no tool owned") and the tier-1 tool restores
+// access. Since the site rework a wood or ore node's tier is the GRADE it stands
+// as (the zone mix in content/{ore,wood}_sites.ts), so the pin is per grade: a
+// grade-1 site needs only a tier-1 tool, a grade-2 site a tier-2, a grade-3 site
+// a tier-3. Herbs are static rows in this stage: a herb node's tier is its
+// authored row tier (the _t2/_t3 patches), exactly as on the base game. The id
+// list is LITERAL, never derived from GATHER_NODES (the FIELD_RECIPES tautology
+// lesson): a renamed site or row reds this pin decisively.
+describe('the RuneScape rule (#2343): a node needs the tool of its tier (site grade or static row tier)', () => {
+  const GRADE_ONE_SITE_IDS = [
     'ore_eastbrook_1',
     'ore_eastbrook_2',
     'ore_eastbrook_3',
@@ -550,19 +628,13 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     'herb_mirefen_1',
     'herb_mirefen_2',
     'herb_mirefen_3',
-    'ore_thornpeak_1',
-    'ore_thornpeak_2',
-    'wood_thornpeak_1',
-    'wood_thornpeak_2',
-    'herb_thornpeak_1',
-    'herb_thornpeak_2',
   ] as const;
 
-  // The tier-1 tool per node type (content ids, src/sim/content/items.ts).
-  const TIER1_TOOL_BY_NODE_TYPE = {
-    ore: 'copper_mining_pick',
-    wood: 'handaxe',
-    herb: 'gathering_sickle',
+  // The tool per node type and tier (content ids, src/sim/content/items.ts).
+  const TOOL_BY_NODE_TYPE = {
+    ore: ['copper_mining_pick', 'iron_mining_pick', 'mithril_mining_pick'],
+    wood: ['handaxe', 'felling_axe', 'ironbark_axe'],
+    herb: ['gathering_sickle', 'bronze_sickle', 'silverleaf_sickle'],
   } as const;
 
   // Literal, deliberately NOT derived from NODE_HARVEST_TABLE (the table
@@ -574,8 +646,10 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     herb: 'herbalism',
   } as const;
 
-  it('all 24 pre-phase defs carry tier 1: bare hands deny with requiredTier 1 and zero draws, the matching tier-1 tool grants', () => {
-    expect(PRE_PHASE_NODE_IDS).toHaveLength(24);
+  // The wood and ore ids are sites stood at grade 1; the herb ids are the
+  // static tier-1 rows (teleportOntoNode stands nothing for them).
+  it('all 18 starter-strip nodes at tier 1: bare hands deny with requiredTier 1 and zero draws, the tier-1 tool grants', () => {
+    expect(GRADE_ONE_SITE_IDS).toHaveLength(18);
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'BareHands');
     const meta = mustMeta(sim, pid);
@@ -584,14 +658,14 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     let draws = 0;
     sim.rng.setObserver(() => draws++);
     try {
-      for (const id of PRE_PHASE_NODE_IDS) {
-        const node = mustNode(id);
+      for (const id of GRADE_ONE_SITE_IDS) {
+        teleportOntoNode(sim, pid, id, 1);
+        const node = liveNode(sim, id);
         expect(node.tier, id).toBe(1);
         const professionId = PROFESSION_BY_NODE_TYPE[node.type];
-        teleportOntoNode(sim, pid, id);
         sim.drainEvents();
         // Bare hands: denied, with exactly one gatherDenied whose
-        // requiredTier 1 on a tier-1 node means "no tool owned at all";
+        // requiredTier 1 on a grade-1 node means "no tool owned at all";
         // no cast starts.
         expect(sim.harvestNode(id, undefined, pid), id).toBe(false);
         expect(
@@ -601,7 +675,7 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
         expect(mustEntity(sim, pid).castingAbility, id).toBe(null);
         // The matching tier-1 tool in bags grants the SAME node: the cast
         // starts and no denial fires.
-        const toolId = TIER1_TOOL_BY_NODE_TYPE[node.type];
+        const toolId = TOOL_BY_NODE_TYPE[node.type][0];
         sim.addItem(toolId, 1, pid);
         sim.drainEvents();
         expect(sim.harvestNode(id, undefined, pid), id).toBe(true);
@@ -625,39 +699,104 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
     }
   });
 
-  it('the ramp is purely additive: only the _t2/_t3 veins carry tier 2 or higher', () => {
-    // Re-minted from nine ids to eighteen when every zone went to six nodes per
-    // type: Mirefen gained a second tier-2 vein of each type and Thornpeak a
-    // second tier-2 AND a second tier-3, so no tier is carried by a single node
-    // any more (a lone node's rate would have halved when respawn doubled). The
-    // load-bearing claim is unchanged and is why the list is spelled out rather
-    // than counted: every tier-2-or-higher node is a `_t2`/`_t3`-suffixed id, so
-    // no zone-1 node and no plainly-numbered node ever needs a better tool. A
-    // future tier bump on, say, ore_eastbrook_1 reds here rather than silently
-    // locking the starting zone behind a 120-copper pick.
-    const gated = GATHER_NODES.filter((n) => n.tier > 1)
-      .map((n) => n.id)
-      .sort();
-    expect(gated).toEqual([
+  it('the ladder follows the node tier: tier N denies a tier N-1 tool with requiredTier N and grants a tier N tool', () => {
+    // Each kind states its stage-correct source of tier explicitly: wood and
+    // ore are ONE site stood as each grade; herb is static, so each tier is
+    // its own authored row (tier 1 plain, the _t2 and _t3 patches).
+    const NODE_BY_TYPE_AND_TIER = {
+      ore: { 1: 'ore_mirefen_1', 2: 'ore_mirefen_1', 3: 'ore_mirefen_1' },
+      wood: { 1: 'wood_mirefen_1', 2: 'wood_mirefen_1', 3: 'wood_mirefen_1' },
+      herb: { 1: 'herb_mirefen_1', 2: 'herb_mirefen_t2', 3: 'herb_thornpeak_t3' },
+    } as const;
+    expect(isSiteNodeType('ore')).toBe(true);
+    expect(isSiteNodeType('wood')).toBe(true);
+    expect(isSiteNodeType('herb')).toBe(false);
+    for (const type of ['ore', 'wood', 'herb'] as const) {
+      for (const grade of [1, 2, 3] as const) {
+        const label = `${type} tier ${grade}`;
+        const id = NODE_BY_TYPE_AND_TIER[type][grade];
+        if (type === 'herb') expect(mustNode(id).tier, label).toBe(grade);
+        const professionId = PROFESSION_BY_NODE_TYPE[type];
+        const sim = makeWorld();
+        const pid = sim.addPlayer('warrior', 'Ladder');
+        const meta = mustMeta(sim, pid);
+        // Every tool up to this grade wields, so the tier, not R22, decides.
+        meta.gatheringProficiency[professionId] = wieldRequirementForTier(grade);
+        teleportOntoNode(sim, pid, id, grade);
+        expect(liveNode(sim, id).tier, label).toBe(grade);
+        let draws = 0;
+        sim.rng.setObserver(() => draws++);
+        try {
+          if (grade > 1) {
+            // One tier short: the plain tier arm, naming the grade.
+            sim.addItem(TOOL_BY_NODE_TYPE[type][grade - 2], 1, pid);
+            sim.drainEvents();
+            expect(sim.harvestNode(id, undefined, pid), label).toBe(false);
+            expect(
+              sim.drainEvents().filter((e) => e.type === 'gatherDenied'),
+              label,
+            ).toEqual([
+              { type: 'gatherDenied', pid, surface: 'node', professionId, requiredTier: grade },
+            ]);
+          }
+          sim.addItem(TOOL_BY_NODE_TYPE[type][grade - 1], 1, pid);
+          sim.drainEvents();
+          expect(sim.harvestNode(id, undefined, pid), label).toBe(true);
+          expect(
+            sim.drainEvents().some((e) => e.type === 'gatherDenied'),
+            label,
+          ).toBe(false);
+          expect(draws, label).toBe(0);
+        } finally {
+          sim.rng.setObserver(null);
+        }
+      }
+    }
+  });
+
+  it('wood and ore grades come from the zone mix with tier-1 site rows; herbs keep the static _t2/_t3 ramp', () => {
+    // Replaces the "only the _t2/_t3 veins carry tier 2 or higher" pin for the
+    // site kinds: their ramp is the per-zone grade MIX now, spelled out
+    // literally so a mix edit reds here rather than silently moving which
+    // tools a zone asks for. Eastbrook and Mirefen can stand at grade 1 (a
+    // tier-1 tool works some of their sites), Thornpeak never does. Herbs are
+    // static in this stage and keep the base pin: only the _t2/_t3 patches
+    // carry tier 2 or higher.
+    for (const tiersOf of [oreTiersOf, woodTiersOf]) {
+      expect(tiersOf('eastbrook_vale')).toEqual([1, 2]);
+      expect(tiersOf('mirefen_marsh')).toEqual([1, 2]);
+      expect(tiersOf('thornpeak_heights')).toEqual([2, 3]);
+    }
+    // A grade is also the material: the same ladder for every zone.
+    expect(ORE_BY_TIER).toEqual({ 1: 'copper_ore', 2: 'iron_ore', 3: 'thorium_ore' });
+    expect(WOOD_BY_TIER).toEqual({ 1: 'ironbark_log', 2: 'ashwood_log', 3: 'elderwood_log' });
+    // A site row's own tier is a placeholder (the live tier is the grade), so
+    // every row above tier 1 is a static herb patch.
+    expect(
+      GATHER_NODES.filter((n) => n.tier !== 1)
+        .map((n) => n.id)
+        .sort(),
+    ).toEqual([
       'herb_mirefen_t2',
       'herb_mirefen_t2b',
       'herb_thornpeak_t2',
       'herb_thornpeak_t2b',
       'herb_thornpeak_t3',
       'herb_thornpeak_t3b',
-      'ore_mirefen_t2',
-      'ore_mirefen_t2b',
-      'ore_thornpeak_t2',
-      'ore_thornpeak_t2b',
-      'ore_thornpeak_t3',
-      'ore_thornpeak_t3b',
-      'wood_mirefen_t2',
-      'wood_mirefen_t2b',
-      'wood_thornpeak_t2',
-      'wood_thornpeak_t2b',
-      'wood_thornpeak_t3',
-      'wood_thornpeak_t3b',
     ]);
+    // The static herb material is still the zone table's, not a grade ladder.
+    expect(nodeMaterialFor('herb', 'mirefen_marsh').itemId).toBe('goldleaf_herb');
+    expect(
+      GATHER_NODES.filter((n) => n.type === 'ore' && n.zoneId === 'eastbrook_vale').map(
+        (n) => n.id,
+      ),
+    ).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `ore_eastbrook_${n}`));
+    for (const retired of ['ore_mirefen_t2', 'wood_thornpeak_t3']) {
+      expect(gatherNodeById(retired), retired).toBeUndefined();
+    }
+    // The static herb rows are still authored as on the base game.
+    expect(gatherNodeById('herb_mirefen_t2')?.tier).toBe(2);
+    expect(gatherNodeById('herb_thornpeak_t3')?.tier).toBe(3);
   });
 });
 
@@ -665,12 +804,13 @@ describe('the RuneScape rule (#2343): pre-phase nodes deny bare hands and need o
 // tool gate -> bags full. Each case constructs the two competing denials at
 // once, so the winning arm proves the order.
 describe('node tool gate ordering', () => {
-  const T2 = 'ore_mirefen_t2';
+  // A Mirefen ore site stood as a grade-2 (iron) vein: the old ore_mirefen_t2.
+  const T2 = MIREFEN_ORE;
 
   it('the respawn deny fires before the tool gate: a cooling node never emits gatherDenied', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'OrderA');
-    teleportOntoNode(sim, pid, T2);
+    teleportOntoNode(sim, pid, T2, 2);
     sim.addItem('iron_mining_pick', 1, pid);
     // The tier-2 pick must wield (R22) for the first harvest to start at all.
     mustMeta(sim, pid).gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
@@ -695,7 +835,7 @@ describe('node tool gate ordering', () => {
   it('the tool gate fires before the bags-full deny', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'OrderB');
-    teleportOntoNode(sim, pid, T2);
+    teleportOntoNode(sim, pid, T2, 2);
     const meta = mustMeta(sim, pid);
     meta.inventory.length = 0;
     for (let i = 0; i < bagCapacity(meta.bags); i++) {
@@ -742,14 +882,14 @@ describe('gated-path determinism (same seed, same drive)', () => {
       sim.tick();
       const meta = mustMeta(sim, pid);
       const events: unknown[] = [];
-      teleportOntoNode(sim, pid, 'ore_mirefen_t2');
+      teleportOntoNode(sim, pid, MIREFEN_ORE, 2);
       sim.drainEvents();
-      sim.harvestNode('ore_mirefen_t2', undefined, pid); // denied: bare hands at a tier-2 vein
+      sim.harvestNode(MIREFEN_ORE, undefined, pid); // denied: bare hands at a grade-2 vein
       sim.addItem('iron_mining_pick', 1, pid);
       // The tier-2 pick must wield (R22). Set AFTER the bare-hands attempt
       // above so that denial stays the plain no-tool-owned arm.
       meta.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
-      sim.harvestNode('ore_mirefen_t2', undefined, pid); // granted: the cast starts
+      sim.harvestNode(MIREFEN_ORE, undefined, pid); // granted: the cast starts
       completeCastNow(sim, pid); // the two draws and the grant land here
       // A wolf corpse harvest beside the vein (the tier-1 corpse path). This
       // now runs a real multi-tick cast (Intentional Gathering PR3), so every
@@ -789,7 +929,7 @@ describe('gated-path determinism (same seed, same drive)', () => {
         fishDraws,
         ore: sim.countItem('iron_ore', pid),
         proficiency: { ...meta.gatheringProficiency },
-        nodeReady: sim.nodeHarvestableByMeFor('ore_mirefen_t2', pid),
+        nodeReady: sim.nodeHarvestableByMeFor(MIREFEN_ORE, pid),
         inventory: JSON.parse(JSON.stringify(meta.inventory)),
       };
     };
@@ -902,20 +1042,16 @@ describe('node tool gating over the live server', () => {
     const fcB = fakeWs();
     const sa = joinServer(server, fcA, 71, 'Prospector');
     const sb = joinServer(server, fcB, 72, 'Bystander');
-    const node = mustNode('ore_mirefen_t2');
     const e = server.sim.entities.get(sa.pid);
     if (!e) throw new Error('missing server entity');
-    e.pos.x = node.pos.x;
-    e.pos.z = node.pos.z;
-    e.pos.y = terrainHeight(node.pos.x, node.pos.z, server.sim.cfg.seed);
-    e.prevPos = { ...e.pos };
+    teleportServerEntity(server.sim, e, MIREFEN_ORE, 2);
     server.sim.tick();
     fcA.sent.length = 0;
     fcB.sent.length = 0;
 
     // Bare hands: the deny is denied server-side and routed personally by
     // ev.pid through the generic router (no gatherDenied-specific wiring).
-    expect(server.sim.harvestNode('ore_mirefen_t2', undefined, sa.pid)).toBe(false);
+    expect(server.sim.harvestNode(MIREFEN_ORE, undefined, sa.pid)).toBe(false);
     serverHarness(server).routeEvents(server.sim.drainEvents());
     expect(deliveredEvents(fcA).filter((ev) => ev.type === 'gatherDenied')).toEqual([
       {
@@ -941,7 +1077,7 @@ describe('node tool gating over the live server', () => {
     // so that event keeps its no-tool-owned shape, and it stays inside band 0
     // (the 100 boundary), which is what holds the pinned 2.5 s duration.
     mustMeta(server.sim, sa.pid).gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
-    expect(server.sim.harvestNode('ore_mirefen_t2', undefined, sa.pid)).toBe(true);
+    expect(server.sim.harvestNode(MIREFEN_ORE, undefined, sa.pid)).toBe(true);
     serverHarness(server).routeEvents(server.sim.drainEvents());
     expect(deliveredEvents(fcA)).toContainEqual(
       expect.objectContaining({ type: 'castStart', ability: 'gathering', time: 2.5 }),
@@ -954,8 +1090,8 @@ describe('node tool gating over the live server', () => {
     const snap = lastSnap(fcA.sent);
     expect(snap).not.toBeNull();
     snapshotClient(client).applySnapshot(expectDefined(snap));
-    expect(client.nodeHarvestableByMe('ore_mirefen_t2')).toBe(false);
-    expect(client.nodeHarvestableByMe('ore_mirefen_1')).toBe(true);
+    expect(client.nodeHarvestableByMe(MIREFEN_ORE)).toBe(false);
+    expect(client.nodeHarvestableByMe(siteNodeId('ore', 'mirefen_marsh', 2))).toBe(true);
   });
 
   it('the R22 wield deny reaches the session with wieldProficiency intact', () => {
@@ -967,13 +1103,9 @@ describe('node tool gating over the live server', () => {
     const server = new GameServer();
     const fc = fakeWs();
     const s = joinServer(server, fc, 73, 'Apprentice');
-    const node = mustNode('ore_mirefen_t2');
     const e = server.sim.entities.get(s.pid);
     if (!e) throw new Error('missing server entity');
-    e.pos.x = node.pos.x;
-    e.pos.z = node.pos.z;
-    e.pos.y = terrainHeight(node.pos.x, node.pos.z, server.sim.cfg.seed);
-    e.prevPos = { ...e.pos };
+    teleportServerEntity(server.sim, e, MIREFEN_ORE, 2);
     server.sim.tick();
     fc.sent.length = 0;
 
@@ -982,7 +1114,7 @@ describe('node tool gating over the live server', () => {
     server.sim.addItem('iron_mining_pick', 1, s.pid);
     expect(mustMeta(server.sim, s.pid).gatheringProficiency.mining).toBe(0);
 
-    expect(server.sim.harvestNode('ore_mirefen_t2', undefined, s.pid)).toBe(false);
+    expect(server.sim.harvestNode(MIREFEN_ORE, undefined, s.pid)).toBe(false);
     serverHarness(server).routeEvents(server.sim.drainEvents());
     expect(deliveredEvents(fc).filter((ev) => ev.type === 'gatherDenied')).toEqual([
       {
@@ -1011,13 +1143,9 @@ describe('node tool gating over the live server', () => {
     const fc = fakeWs();
     const s = joinServer(server, fc, 74, 'Prompter');
     despawnMobs(server.sim);
-    const node = mustNode('ore_mirefen_t2');
     const e = server.sim.entities.get(s.pid);
     if (!e) throw new Error('missing server entity');
-    e.pos.x = node.pos.x;
-    e.pos.z = node.pos.z;
-    e.pos.y = terrainHeight(node.pos.x, node.pos.z, server.sim.cfg.seed);
-    e.prevPos = { ...e.pos };
+    teleportServerEntity(server.sim, e, MIREFEN_ORE, 2);
     server.sim.addItem('iron_mining_pick', 1, s.pid);
     server.sim.addItem('artisans_eye', 1, s.pid);
     server.sim.slotToolEffect('mining', 'artisans_eye', 'prompt', s.pid);
@@ -1030,7 +1158,7 @@ describe('node tool gating over the live server', () => {
     const driveFrame = (extra: Record<string, unknown>) => {
       server.handleMessage(
         s,
-        JSON.stringify({ t: 'cmd', cmd: 'harvest_node', node: 'ore_mirefen_t2', ...extra }),
+        JSON.stringify({ t: 'cmd', cmd: 'harvest_node', node: MIREFEN_ORE, ...extra }),
       );
       for (let i = 0; i < 80 && e.castingAbility; i++) server.sim.tick();
       expect(e.castingAbility).toBe(null);
@@ -1042,7 +1170,7 @@ describe('node tool gating over the live server', () => {
     expect(server.sim.countItem('fine_iron_ore', s.pid)).toBe(1);
     expect(slot.durability).toBe(charges - 1);
 
-    meta.nodeHarvestReadyAt.ore_mirefen_t2 = server.sim.time;
+    meta.nodeHarvestReadyAt[MIREFEN_ORE] = server.sim.time;
     driveFrame({});
     // Re-hunted for the release/v0.34.0 merge: both parents re-pinned these two
     // literals independently (the release to 2 and 3 in a456bb5150, this branch
@@ -1053,7 +1181,7 @@ describe('node tool gating over the live server', () => {
     expect(server.sim.countItem('iron_ore', s.pid)).toBe(1);
     expect(slot.durability).toBe(charges - 1);
 
-    meta.nodeHarvestReadyAt.ore_mirefen_t2 = server.sim.time;
+    meta.nodeHarvestReadyAt[MIREFEN_ORE] = server.sim.time;
     driveFrame({ confirmUse: 'yes' });
     expect(server.sim.countItem('iron_ore', s.pid)).toBe(2);
     expect(slot.durability).toBe(charges - 1);
@@ -1062,15 +1190,15 @@ describe('node tool gating over the live server', () => {
 
 // The fine-material axis (D8) through the LIVE harvest path: the pure rule is
 // pinned in tests/material_grades.test.ts, this is the wiring that makes a
-// real harvest hand over the other id. The mirefen ore family is the useful
-// fixture because that zone ships both a tier-1 vein and a tier-2 one for the
-// SAME material, so one tool can be above the material at one vein and not at
-// the other without any content edit.
+// real harvest hand over the other id. The fixture is ONE Mirefen ore site
+// stood as either grade: a site's grade is its material's own rung (grade 1
+// copper, grade 2 iron), so a standing vein is always a full-grade vein for
+// what it gives, and one tool can sit above the material at one grade and not
+// at the other without any content edit.
 describe('fine material grades on the live harvest path', () => {
-  const MIREFEN_T1 = 'ore_mirefen_1';
-  const MIREFEN_T2 = 'ore_mirefen_t2';
+  const MIREFEN_T2 = MIREFEN_ORE; // stood as grade 2 (iron) in every case below
 
-  function harvestWith(nodeId: string, toolId: string) {
+  function harvestWith(nodeId: string, toolId: string, grade: 1 | 2 | 3) {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
     sim.addItem(toolId, 1, pid);
@@ -1081,36 +1209,44 @@ describe('fine material grades on the live harvest path', () => {
     if (use?.type === 'gatherTool' && use.professionId !== 'fishing') {
       mustMeta(sim, pid).gatheringProficiency[use.professionId] = wieldRequirementForTier(use.tier);
     }
-    teleportOntoNode(sim, pid, nodeId);
+    teleportOntoNode(sim, pid, nodeId, grade);
     expect(castAndComplete(sim, nodeId, pid)).toBe(true);
     return { sim, pid };
   }
 
-  it('the fixture nodes are the two tiers of one material, as the cases assume', () => {
-    expect(mustNode(MIREFEN_T1).tier).toBe(1);
-    expect(mustNode(MIREFEN_T2).tier).toBe(2);
-    expect(mustNode(MIREFEN_T1).zoneId).toBe('mirefen_marsh');
+  it('the fixture site stands as either grade, each with its own material, as the cases assume', () => {
+    const sim = makeWorld();
     expect(mustNode(MIREFEN_T2).zoneId).toBe('mirefen_marsh');
+    const one = standSiteNode(sim, MIREFEN_T2, 1);
+    expect(one.tier).toBe(1);
+    expect(materialOfNode(one).itemId).toBe('copper_ore');
+    const two = standSiteNode(sim, MIREFEN_T2, 2);
+    expect(two.tier).toBe(2);
+    expect(materialOfNode(two).itemId).toBe('iron_ore');
+    // The zone row is only the fallback for a node with no grade.
     expect(nodeMaterialFor('ore', 'mirefen_marsh').itemId).toBe('iron_ore');
   });
 
   it('a tool AT the material tier yields the plain grade, even at the full-grade vein', () => {
-    const { sim, pid } = harvestWith(MIREFEN_T2, 'iron_mining_pick'); // tier 2
+    const { sim, pid } = harvestWith(MIREFEN_T2, 'iron_mining_pick', 2); // tier 2
     expect(sim.countItem('iron_ore', pid)).toBeGreaterThanOrEqual(1);
     expect(sim.countItem('fine_iron_ore', pid)).toBe(0);
   });
 
   it('a tool ABOVE the material tier yields the fine grade at the full-grade vein', () => {
-    const { sim, pid } = harvestWith(MIREFEN_T2, 'mithril_mining_pick'); // tier 3
+    const { sim, pid } = harvestWith(MIREFEN_T2, 'mithril_mining_pick', 2); // tier 3
     expect(sim.countItem('fine_iron_ore', pid)).toBeGreaterThanOrEqual(1);
     expect(sim.countItem('iron_ore', pid)).toBe(0);
   });
 
-  it('the same tool still yields the plain grade at the zone LOWER-tier vein', () => {
-    // The arm that keeps the base material gatherable by the player who
-    // out-tooled it: mirefen and thornpeak both keep low-tier veins on purpose.
-    const { sim, pid } = harvestWith(MIREFEN_T1, 'mithril_mining_pick'); // tier 3
-    expect(sim.countItem('iron_ore', pid)).toBeGreaterThanOrEqual(1);
+  it('the same site stood as grade 1 yields its OWN rung (copper), never the zone iron', () => {
+    // Replaces "the same tool still yields plain iron at the zone's lower-tier
+    // vein": a lower grade is a lower MATERIAL now, not a lesser vein of the
+    // zone's ore, so the out-tooled player's tier-3 pick earns fine copper there.
+    const { sim, pid } = harvestWith(MIREFEN_T2, 'mithril_mining_pick', 1); // tier 3
+    expect(sim.countItem('fine_copper_ore', pid)).toBeGreaterThanOrEqual(1);
+    expect(sim.countItem('copper_ore', pid)).toBe(0);
+    expect(sim.countItem('iron_ore', pid)).toBe(0);
     expect(sim.countItem('fine_iron_ore', pid)).toBe(0);
   });
 
@@ -1131,8 +1267,8 @@ describe('fine material grades on the live harvest path', () => {
     const meta = mustMeta(sim, pid);
     meta.gatheringProficiency.herbalism = TIER2_TOOL_WIELD_PROFICIENCY;
     meta.gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, 'herb_mirefen_t2');
-    expect(castAndComplete(sim, 'herb_mirefen_t2', pid)).toBe(true);
+    teleportOntoNode(sim, pid, MIREFEN_HERB);
+    expect(castAndComplete(sim, MIREFEN_HERB, pid)).toBe(true);
 
     // The sickle is AT the material tier, so the plain grade, and the pick's
     // tier must not leak across professions.
@@ -1149,8 +1285,8 @@ describe('fine material grades on the live harvest path', () => {
     sim.addItem('silverleaf_sickle', 1, pid); // herbalism tier 3
     // The tier-3 sickle must wield (R22).
     mustMeta(sim, pid).gatheringProficiency.herbalism = TIER3_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, 'herb_mirefen_t2');
-    expect(castAndComplete(sim, 'herb_mirefen_t2', pid)).toBe(true);
+    teleportOntoNode(sim, pid, MIREFEN_HERB);
+    expect(castAndComplete(sim, MIREFEN_HERB, pid)).toBe(true);
 
     expect(sim.countItem('fine_goldleaf_herb', pid)).toBeGreaterThanOrEqual(1);
     expect(sim.countItem('goldleaf_herb', pid)).toBe(0);
@@ -1164,7 +1300,7 @@ describe('fine material grades on the live harvest path', () => {
     sim.addItem('mithril_mining_pick', 1, pid);
     // The tier-3 pick must wield (R22).
     mustMeta(sim, pid).gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     let draws = 0;
     sim.rng.setObserver(() => {
       draws++;
@@ -1196,7 +1332,7 @@ describe('fine material grades on the live harvest path', () => {
     expect(sim.ctx.canAddItem('iron_ore', 1, pid)).toBe(true);
     expect(sim.ctx.canAddItem('fine_iron_ore', 1, pid)).toBe(false);
 
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     let draws = 0;
     sim.rng.setObserver(() => {
       draws++;
@@ -1226,7 +1362,7 @@ describe('fine material grades on the live harvest path', () => {
     sim.addItem('mithril_mining_pick', 1, pid);
     // The tier-3 pick must wield (R22).
     mustMeta(sim, pid).gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
 
     // Room for everything at cast start, so the cast really does begin.
     expect(sim.harvestNode(MIREFEN_T2, undefined, pid)).toBe(true);
@@ -1277,7 +1413,7 @@ describe('fine material grades on the live harvest path', () => {
     expect(sim.ctx.canAddItem('iron_ore', 1, pid)).toBe(true);
     expect(sim.ctx.canAddItem('fine_iron_ore', 1, pid)).toBe(false);
 
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     let draws = 0;
     sim.rng.setObserver(() => {
       draws++;
@@ -1321,12 +1457,11 @@ describe('fine material grades on the live harvest path', () => {
       if (!slot) continue;
       slot.confirmMode = arm.confirmMode; // as a persisted row would load
       const chargesBefore = slot.durability;
-      const node = gatherNodeById(MIREFEN_T2);
-      expect(node).toBeDefined();
-      if (!node) continue;
+      // The node as it STANDS (grade 2): the static row carries no grade.
+      const node = standSiteNode(sim, MIREFEN_T2, 2);
       const reserved = harvestYieldItemId(meta, node, arm.confirm === true);
       expect(reserved, label).toBe(arm.fine ? 'fine_iron_ore' : 'iron_ore');
-      teleportOntoNode(sim, pid, MIREFEN_T2);
+      teleportOntoNode(sim, pid, MIREFEN_T2, 2);
       expect(castAndComplete(sim, MIREFEN_T2, pid, arm.confirm)).toBe(true);
       expect(sim.countItem(reserved, pid), label).toBeGreaterThanOrEqual(1);
       // The charge follows the consent: a fired quality bonus spends (the
@@ -1363,7 +1498,7 @@ describe('fine material grades on the live harvest path', () => {
     expect(sim.ctx.canAddItem('iron_ore', 1, pid)).toBe(true);
     expect(sim.ctx.canAddItem('fine_iron_ore', 1, pid)).toBe(false);
 
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     sim.drainEvents();
     // The cast STARTS: the start pre-gate reserved the base grade.
     expect(sim.harvestNode(MIREFEN_T2, undefined, pid)).toBe(true);
@@ -1406,7 +1541,7 @@ describe('fine material grades on the live harvest path', () => {
     sim.addItem('gathering_sickle', 1, pid);
     sim.addItem('gatherers_cache', 1, pid);
 
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     expect(sim.harvestNode(MIREFEN_T2, true, pid)).toBe(true);
     sim.slotToolEffect('herbalism', 'gatherers_cache', undefined, pid);
     completeCastNow(sim, pid);
@@ -1435,7 +1570,7 @@ describe('fine material grades on the live harvest path', () => {
     meta.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
     expect(meta.toolEffectSlots?.mining?.confirmMode).toBe('always');
 
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     expect(sim.harvestNode(MIREFEN_T2, true, pid)).toBe(true);
     // Replace the casting profession's own slot mid-cast, prompt-mode mint.
     sim.slotToolEffect('mining', 'artisans_eye', 'prompt', pid);
@@ -1471,9 +1606,8 @@ describe('fine material grades on the live harvest path', () => {
     expect(slot).toBeDefined();
     if (!slot) return;
     slot.confirmMode = 'prompt';
-    const node = gatherNodeById(MIREFEN_T2);
-    expect(node).toBeDefined();
-    if (!node) return;
+    // The node as it STANDS (grade 2): the static row carries no grade.
+    const node = standSiteNode(sim, MIREFEN_T2, 2);
     // Reader default: the omitted argument previews the effect-assisted id.
     expect(harvestYieldItemId(meta, node)).toBe('fine_iron_ore');
     expect(harvestYieldItemId(meta, node, false)).toBe('iron_ore');
@@ -1500,7 +1634,7 @@ describe('fine material grades on the live harvest path', () => {
     expect(sim.ctx.canAddItem('iron_ore', 1, pid)).toBe(false);
     expect(sim.ctx.canAddItem('fine_iron_ore', 1, pid)).toBe(true);
 
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     expect(castAndComplete(sim, MIREFEN_T2, pid)).toBe(true);
     expect(sim.countItem('fine_iron_ore', pid)).toBeGreaterThanOrEqual(2);
   });
@@ -1523,7 +1657,7 @@ describe('fine material grades on the live harvest path', () => {
     meta.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
     const chargesBefore = meta.toolEffectSlots?.mining?.durability ?? 0;
     expect(chargesBefore).toBeGreaterThan(0);
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     let draws = 0;
     sim.rng.setObserver(() => {
       draws++;
@@ -1534,34 +1668,40 @@ describe('fine material grades on the live harvest path', () => {
     expect(meta.toolEffectSlots?.mining?.durability).toBe(chargesBefore - 1);
   });
 
-  it('a quality effect keeps its charge where the fine grade is unreachable (starter zones)', () => {
-    // The v0.32.0 expansion's starter nodes are tier 1 while their materials
-    // sit at rung 2 and 3 (veiled_hollow grants thorium_ore, gatherTier 3),
-    // so yieldsFineGrade is false there at EVERY tool tier and a quality
-    // charge can never pay off. The use-time gate (gathering.ts, the R9
-    // zero-benefit refusal) must keep the charge: the harvest still grants
-    // the plain material, still at two draws, and the slot is untouched. The
-    // spend arm on a reachable node is the exactly-two-draws test above.
-    const sim = makeWorld();
-    const pid = sim.addPlayer('warrior', 'Prospector');
-    sim.addItem('copper_mining_pick', 1, pid); // tier 1: opens the tier-1 vein
-    sim.addItem('artisans_eye', 1, pid); // the charm the slot consumes
-    sim.slotToolEffect('mining', 'artisans_eye', undefined, pid);
-    const meta = mustMeta(sim, pid);
-    const chargesBefore = meta.toolEffectSlots?.mining?.durability ?? 0;
-    expect(chargesBefore).toBeGreaterThan(0);
-    const STARTER = 'ore_veiled_hollow_1';
-    teleportOntoNode(sim, pid, STARTER);
-    let draws = 0;
-    sim.rng.setObserver(() => {
-      draws++;
-    });
-    expect(castAndComplete(sim, STARTER, pid)).toBe(true);
-    sim.rng.setObserver(null);
-    expect(draws).toBe(2);
-    expect(sim.countItem('thorium_ore', pid)).toBeGreaterThanOrEqual(1);
-    expect(sim.countItem('fine_thorium_ore', pid)).toBe(0);
-    expect(meta.toolEffectSlots?.mining?.durability).toBe(chargesBefore);
+  it('a quality effect pays at every grade a site stands as: no live vein is fine-unreachable', () => {
+    // Replaces "a quality effect keeps its charge where the fine grade is
+    // unreachable (starter zones)". That arm needed a node whose tier sat
+    // below its material's rung (the v0.32.0 starter veins: tier 1, osmium).
+    // A standing site's grade IS its material's rung now, so at every grade a
+    // tool of that tier plus the Eye lifts above the rung: the fine grade
+    // mints, the charge spends, and still at exactly two draws. The R9
+    // suppression itself is pinned on a gradeless row by the PREVIEW case below.
+    const STARTER = siteNodeId('ore', 'veiled_hollow', 1);
+    const PICK_BY_GRADE = ['copper_mining_pick', 'iron_mining_pick', 'mithril_mining_pick'];
+    for (const grade of [1, 2, 3] as const) {
+      const label = `grade ${grade}`;
+      const sim = makeWorld();
+      const pid = sim.addPlayer('warrior', 'Prospector');
+      sim.addItem(PICK_BY_GRADE[grade - 1], 1, pid);
+      sim.addItem('artisans_eye', 1, pid); // the charm the slot consumes
+      sim.slotToolEffect('mining', 'artisans_eye', undefined, pid);
+      const meta = mustMeta(sim, pid);
+      meta.gatheringProficiency.mining = wieldRequirementForTier(grade);
+      const chargesBefore = meta.toolEffectSlots?.mining?.durability ?? 0;
+      expect(chargesBefore, label).toBeGreaterThan(0);
+      teleportOntoNode(sim, pid, STARTER, grade);
+      const ore = ORE_BY_TIER[grade];
+      let draws = 0;
+      sim.rng.setObserver(() => {
+        draws++;
+      });
+      expect(castAndComplete(sim, STARTER, pid), label).toBe(true);
+      sim.rng.setObserver(null);
+      expect(draws, label).toBe(2);
+      expect(sim.countItem(`fine_${ore}`, pid), label).toBeGreaterThanOrEqual(1);
+      expect(sim.countItem(ore, pid), label).toBe(0);
+      expect(meta.toolEffectSlots?.mining?.durability, label).toBe(chargesBefore - 1);
+    }
   });
 
   it('a QUANTITY effect still spends and pays in a starter zone (the gate is quality-only)', () => {
@@ -1569,8 +1709,8 @@ describe('fine material grades on the live harvest path', () => {
     // its quality-only conjunct would silently stop quantity effects from
     // spending (and paying) in all eleven starter zones with every other
     // arm green. Gatherer's Cache adds +1 unit regardless of grade
-    // reachability, so on the same starter vein it must spend the charge
-    // AND grant base quantity plus one.
+    // reachability, so on a starter-zone vein (stood as grade 1, copper) it
+    // must spend the charge AND grant base quantity plus one.
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
     sim.addItem('copper_mining_pick', 1, pid);
@@ -1579,9 +1719,9 @@ describe('fine material grades on the live harvest path', () => {
     const meta = mustMeta(sim, pid);
     const chargesBefore = meta.toolEffectSlots?.mining?.durability ?? 0;
     expect(chargesBefore).toBeGreaterThan(0);
-    const STARTER = 'ore_veiled_hollow_1';
-    teleportOntoNode(sim, pid, STARTER);
-    const before = sim.countItem('thorium_ore', pid);
+    const STARTER = siteNodeId('ore', 'veiled_hollow', 1);
+    teleportOntoNode(sim, pid, STARTER, 1);
+    const before = sim.countItem('copper_ore', pid);
     // The two-draw contract holds on the quantity-mattered arm too, so the
     // R42 settle family is draw-count-pinned in every direction.
     let draws = 0;
@@ -1591,7 +1731,7 @@ describe('fine material grades on the live harvest path', () => {
     expect(castAndComplete(sim, STARTER, pid)).toBe(true);
     sim.rng.setObserver(null);
     expect(draws).toBe(2);
-    expect(sim.countItem('thorium_ore', pid)).toBeGreaterThanOrEqual(before + 2);
+    expect(sim.countItem('copper_ore', pid)).toBeGreaterThanOrEqual(before + 2);
     expect(meta.toolEffectSlots?.mining?.durability).toBe(chargesBefore - 1);
   });
 
@@ -1613,7 +1753,7 @@ describe('fine material grades on the live harvest path', () => {
     meta.gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
     const chargesBefore = meta.toolEffectSlots?.mining?.durability ?? 0;
     expect(chargesBefore).toBeGreaterThan(0);
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     let draws = 0;
     sim.rng.setObserver(() => {
       draws++;
@@ -1784,21 +1924,24 @@ describe('fine material grades on the live harvest path', () => {
   });
 
   it('the last-charge signal never fires on a KEPT charge (R42: the bonus did not matter)', () => {
-    // A quality charm on a fine-unreachable starter node keeps its charge
-    // (the R9 use-time suppression), so even at one remaining charge the
-    // event must not claim a depletion that never happened.
+    // A quality charm whose bonus changes nothing keeps its charge (R42: a
+    // tier-3 pick already earns fine iron at a grade-2 vein), so even at one
+    // remaining charge the event must not claim a depletion that never
+    // happened. (The old fixture, a fine-unreachable starter node, no longer
+    // exists: a standing vein's grade is always its material's rung.)
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
-    sim.addItem('copper_mining_pick', 1, pid);
+    sim.addItem('mithril_mining_pick', 1, pid);
     sim.addItem('artisans_eye', 1, pid);
     sim.slotToolEffect('mining', 'artisans_eye', undefined, pid);
-    const slot = mustMeta(sim, pid).toolEffectSlots?.mining;
+    const meta = mustMeta(sim, pid);
+    meta.gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
+    const slot = meta.toolEffectSlots?.mining;
     if (!slot) throw new Error('slot minted');
     slot.durability = 1;
-    // veiled_hollow's tier-1 node grants a rung-3 material: fine unreachable.
-    teleportOntoNode(sim, pid, 'ore_veiled_hollow_1');
+    teleportOntoNode(sim, pid, MIREFEN_ORE, 2);
     sim.drainEvents();
-    expect(sim.harvestNode('ore_veiled_hollow_1', undefined, pid)).toBe(true);
+    expect(sim.harvestNode(MIREFEN_ORE, undefined, pid)).toBe(true);
     completeCastNow(sim, pid);
     const ev = sim.drainEvents().find((e) => e.type === 'gatherResult');
     if (ev?.type !== 'gatherResult') throw new Error('missing gatherResult');
@@ -1895,30 +2038,36 @@ describe('fine material grades on the live harvest path', () => {
         sim.addItem('gatherers_cache', 1, pid);
         sim.slotToolEffect('mining', 'gatherers_cache', undefined, pid);
       }
-      const STARTER = 'ore_veiled_hollow_1';
-      teleportOntoNode(sim, pid, STARTER);
+      const STARTER = siteNodeId('ore', 'veiled_hollow', 1);
+      teleportOntoNode(sim, pid, STARTER, 1);
       expect(castAndComplete(sim, STARTER, pid)).toBe(true);
-      return sim.countItem('thorium_ore', pid);
+      return sim.countItem('copper_ore', pid);
     };
     expect(run(true)).toBe(run(false) + 1);
   });
 
   it('the grade PREVIEW suppresses a quality slot exactly where the grant does', () => {
     // effectiveGradeToolTier and resolveHarvest both read
-    // usableToolEffectSlot: on a starter node the preview must not advertise
-    // the +1 the grant refuses (a tooltip promising a bonus the sim never
-    // pays), and on a fine-grade-reachable node it must keep it.
+    // usableToolEffectSlot: on a node whose tier sits below its material's
+    // rung the preview must not advertise the +1 the grant refuses (a tooltip
+    // promising a bonus the sim never pays), and on a fine-grade-reachable
+    // node it must keep it. Only a GRADELESS row is below its rung now (the
+    // static site row: tier 1, the zone's osmium); every standing node is a
+    // full-grade vein, so the preview there keeps the bonus.
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
     sim.addItem('copper_mining_pick', 1, pid);
     sim.addItem('artisans_eye', 1, pid); // the charm the slot consumes
     sim.slotToolEffect('mining', 'artisans_eye', undefined, pid);
     const meta = mustMeta(sim, pid);
-    const starter = gatherNodeById('ore_veiled_hollow_1');
-    const reachable = gatherNodeById('ore_mirefen_t2');
-    if (!starter || !reachable) throw new Error('missing fixture node');
-    expect(effectiveGradeToolTier(meta, 'mining', starter)).toBe(1);
-    expect(effectiveGradeToolTier(meta, 'mining', reachable)).toBe(2);
+    const STARTER = siteNodeId('ore', 'veiled_hollow', 1);
+    const gradeless = gatherNodeById(STARTER);
+    if (!gradeless) throw new Error('missing fixture node');
+    expect(gradeless.tier).toBe(1);
+    expect(materialOfNode(gradeless).itemId).toBe('thorium_ore');
+    expect(effectiveGradeToolTier(meta, 'mining', gradeless)).toBe(1);
+    expect(effectiveGradeToolTier(meta, 'mining', standSiteNode(sim, STARTER, 1))).toBe(2);
+    expect(effectiveGradeToolTier(meta, 'mining', standSiteNode(sim, MIREFEN_ORE, 2))).toBe(2);
   });
 
   it('no skilling while dead: a dead player cannot start a harvest at all (R31)', () => {
@@ -1933,7 +2082,7 @@ describe('fine material grades on the live harvest path', () => {
     // The tier-2 pick must wield (R22), so the live control below really is
     // the dead gate lifting and not a tool the player could never swing.
     mustMeta(sim, pid).gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     const p = mustEntity(sim, pid);
     p.dead = true;
     p.hp = 0;
@@ -1961,7 +2110,7 @@ describe('fine material grades on the live harvest path', () => {
 });
 
 describe('harvest denies in combat and while swimming (the startFishing pair)', () => {
-  const MIREFEN_T2 = 'ore_mirefen_t2';
+  const MIREFEN_T2 = MIREFEN_ORE; // stood as grade 2
 
   it('in combat: exact literal, zero draws, timer untouched, then the live control grants', () => {
     const sim = makeWorld();
@@ -1970,7 +2119,7 @@ describe('harvest denies in combat and while swimming (the startFishing pair)', 
     // The tier-2 pick must wield (R22), so the live control below really is
     // combat lifting and not a tool the player could never swing.
     mustMeta(sim, pid).gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, MIREFEN_T2);
+    teleportOntoNode(sim, pid, MIREFEN_T2, 2);
     const p = mustEntity(sim, pid);
     p.inCombat = true;
     let draws = 0;
@@ -2023,14 +2172,18 @@ describe('harvest denies in combat and while swimming (the startFishing pair)', 
     // sat in swim-deep water (herb_eastbrook_1 at seed 42); the merged world
     // reshaped every shore this suite hunted, and no shipped node sits over
     // swim depth at any nearby seed now. The acceptance shape survives
-    // inverted: wood_thornpeak_1 keeps a swim-deep pocket INSIDE
-    // INTERACT_RANGE at seed 1, so casting from the water is denied while
-    // the node's own dry footing grants. The node stays farmable, the swim
-    // route does not.
-    const WATERLINE = 'wood_thornpeak_1';
-    const DEEP = { x: -61.3, z: 766.8 };
-    const node = mustNode(WATERLINE);
-    const sim = makeWorld(1);
+    // inverted, re-hunted for the site rework (the old wood_thornpeak_1 node
+    // is a site now, with its own surveyed spots): Willowfen ore site 3 on its
+    // surveyed spot 11 keeps a swim-deep LAKE pocket inside INTERACT_RANGE at
+    // seed 42 (the sea-plane reach rule, scripts/lib/site_spot_reach.ts, does not
+    // cover lakes), so casting from the water is denied while the vein's own dry
+    // footing grants. The vein stays farmable, the swim route does not.
+    const WATERLINE = siteNodeId('ore', 'willowfen', 3);
+    const SPOT = 11;
+    const DEEP = { x: -216.5, z: 393 };
+    const sim = makeWorld(42);
+    const node = standSiteNode(sim, WATERLINE, 1, SPOT);
+    expect(node.pos).toEqual({ x: -213, z: 393 });
     expect(
       groundHeight(DEEP.x, DEEP.z, sim.cfg.seed) <
         waterLevelAt(DEEP.x, DEEP.z, sim.cfg.seed) - PLAYER_SWIM_DEPTH,
@@ -2039,7 +2192,7 @@ describe('harvest denies in combat and while swimming (the startFishing pair)', 
       INTERACT_RANGE,
     );
     const pid = sim.addPlayer('warrior', 'Wader');
-    sim.addItem('handaxe', 1, pid);
+    sim.addItem('copper_mining_pick', 1, pid);
     const p = mustEntity(sim, pid);
     p.pos.x = DEEP.x;
     p.pos.z = DEEP.z;
@@ -2053,8 +2206,10 @@ describe('harvest denies in combat and while swimming (the startFishing pair)', 
         .drainEvents()
         .some((e) => e.type === 'error' && e.text === "You can't do that while swimming."),
     ).toBe(true);
-    // The node's own dry footing (teleportOntoNode) grants the same node.
-    teleportOntoNode(sim, pid, WATERLINE);
+    // The vein's own dry footing (placeAtHarvestSpot onto the live spot)
+    // grants the same node.
+    placeAtHarvestSpot(sim, pid, WATERLINE);
+    expect(Math.hypot(p.pos.x - node.pos.x, p.pos.z - node.pos.z)).toBe(0);
     expect(sim.ctx.isSwimming(p)).toBe(false);
     expect(sim.harvestNode(WATERLINE, undefined, pid)).toBe(true);
   });

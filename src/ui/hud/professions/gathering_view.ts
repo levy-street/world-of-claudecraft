@@ -32,8 +32,8 @@ import {
   effectiveGradeToolTier,
   type GradeReadMeta,
   harvestYieldItemIdFor,
+  materialOfNode,
   NODE_HARVEST_TABLE,
-  nodeMaterialFor,
   usableToolEffectSlot,
 } from '../../../sim/professions/gathering';
 import {
@@ -125,7 +125,7 @@ export function buildNearbyGatherNodes(world: IWorld, radiusYd: number): NearbyG
   const out: NearbyGatherNode[] = [];
   // activeGatherNodes(), not the raw table: an authored map has none, and a
   // panel listing veins nobody can see or reach is worse than an empty one.
-  for (const node of activeGatherNodes()) {
+  for (const node of activeGatherNodes(world.gatherNodes)) {
     const dx = node.pos.x - p.pos.x;
     const dz = node.pos.z - p.pos.z;
     if (Math.sqrt(dx * dx + dz * dz) > radiusYd) continue;
@@ -151,6 +151,10 @@ export interface GatherNodeTooltipModel {
   type: GatherNodeDef['type'];
   professionId: GatheringProfessionId;
   tier: number;
+  /** A tree's wood, which names it. */
+  wood?: number;
+  /** A vein's ore, which names it. */
+  ore?: number;
   /** True when the viewer cannot work this node: no covering USABLE tool
    *  (the wield-filtered scan; 0 owned and owned-but-unearned both lock). */
   locked: boolean;
@@ -229,7 +233,7 @@ export function gatherEffectPrompt(
   world: IWorld,
   nodeId: string,
 ): { effectId: string; charges: number } | null {
-  const node = GATHER_NODES.find((n) => n.id === nodeId);
+  const node = (world.gatherNodes ?? GATHER_NODES).find((n) => n.id === nodeId);
   if (!node) return null;
   const professionId = NODE_HARVEST_TABLE[node.type].professionId;
   const meta = gradeReadMetaFor(world);
@@ -271,7 +275,7 @@ export function buildGatherNodeTooltip(
   world: IWorld,
   nodeId: string,
 ): GatherNodeTooltipModel | null {
-  const node = GATHER_NODES.find((n) => n.id === nodeId);
+  const node = (world.gatherNodes ?? GATHER_NODES).find((n) => n.id === nodeId);
   if (!node) return null;
   const professionId = NODE_HARVEST_TABLE[node.type].professionId;
   const locked = isNodeToolLockedFor(world, node);
@@ -288,11 +292,13 @@ export function buildGatherNodeTooltip(
     : harvestYieldItemIdFor(
         node,
         effectiveGradeToolTier(gradeReadMetaFor(world), professionId, node),
-      ) !== nodeMaterialFor(node.type, node.zoneId).itemId;
+      ) !== materialOfNode(node).itemId;
   return {
     type: node.type,
     professionId,
     tier: node.tier,
+    ...(node.wood ? { wood: node.wood } : {}),
+    ...(node.ore ? { ore: node.ore } : {}),
     locked,
     ...(wieldReq !== null && wieldReq > 0 ? { wieldSkill: wieldReq } : {}),
     state,

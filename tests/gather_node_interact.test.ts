@@ -4,11 +4,10 @@ import {
   handleGatherNodeInteract,
   resetGatherEffectConfirmLatch,
 } from '../src/game/gather_node_interact';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
-import { nodeMaterialFor } from '../src/sim/professions/gathering';
+import { materialOfNode } from '../src/sim/professions/gathering';
 import { Sim } from '../src/sim/sim';
 import { GATHER_CAST_ID, INTERACT_RANGE } from '../src/sim/types';
-import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
 describe('decideGatherNodeAction', () => {
   const nodePos = { x: 100, z: 200 };
@@ -391,19 +390,20 @@ describe('the real harvestNode behind the helper (cast start)', () => {
     // #2343: bare hands never gather, so the fixture carries the tier-1 pick
     // (addItem draws no rng).
     sim.addItem('copper_mining_pick', 1, pid);
-    const node = GATHER_NODES[0];
+    // An Eastbrook vein site stood as a grade-1 copper vein (a site node's tier
+    // is its grade), with the player placed where it stands now.
+    const node = standSiteNode(sim, siteNodeId('ore', 'eastbrook_vale'), 1);
+    expect(node.tier).toBe(1);
+    placeAtHarvestSpot(sim, pid, node.id);
     const p = sim.entities.get(pid);
     if (!p) throw new Error('missing entity');
-    p.pos.x = node.pos.x;
-    p.pos.z = node.pos.z;
-    p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-    p.prevPos = { ...p.pos };
     expect(sim.harvestNode(node.id, undefined, pid)).toBe(true);
     expect(p.castingAbility).toBe(GATHER_CAST_ID);
     // Band 0, tier-1 node: a tier-1 pick at a tier-1 node still casts the
     // 2.5s base (only a tool tier ABOVE the node shortens it).
     expect(p.castTotal).toBe(2.5);
     // The grant has NOT landed yet: it belongs to cast completion.
-    expect(sim.countItem(nodeMaterialFor(node.type, node.zoneId).itemId, pid)).toBe(0);
+    expect(materialOfNode(node).itemId).toBe('copper_ore');
+    expect(sim.countItem(materialOfNode(node).itemId, pid)).toBe(0);
   });
 });

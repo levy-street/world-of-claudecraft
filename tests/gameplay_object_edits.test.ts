@@ -37,6 +37,7 @@ import {
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
 import { HEALING_TRAINING_GROUND_SPAWNS } from '../src/sim/content/healing_training';
 import { HUB_HEALING_DUMMY_ID, HUB_TRAINING_DUMMY_ID } from '../src/sim/content/practice_dummies';
+import { isSiteNodeType } from '../src/sim/content/site_kinds';
 import {
   BUILTIN_WORLD,
   DUNGEON_LIST,
@@ -128,32 +129,33 @@ describe('object edits: the shared record', () => {
     expect(after?.beds[0]).toEqual({ id: bed.id, x: bed.x, z: bed.z, rotY: 0.75, scale: 1.5 });
   });
 
-  it('a deleted gather node leaves the table; a resized one scales its collider', () => {
+  it('a delete or resize keyed to a site gather node moves nothing, and adds no collider', () => {
+    // Every gather kind is on the site engine (content/site_kinds.ts): a site node
+    // picks its own ground (professions/wood_trees.ts), so the moves a live map still
+    // carries for those rows are inert, and a node has no body to scale.
     const ore = GATHER_NODES.find((n) => n.type === 'ore');
     const other = GATHER_NODES.find((n) => n.type === 'ore' && n.id !== ore?.id);
     if (!ore || !other) throw new Error('no ore nodes');
+    expect(isSiteNodeType('ore')).toBe(true);
     const moves = freezeObjectMoves({
       [objectMoveKey('gatherNode', ore.id)]: { x: ore.pos.x, z: ore.pos.z, removed: true },
       [objectMoveKey('gatherNode', other.id)]: { x: other.pos.x, z: other.pos.z, scale: 2 },
     });
     const nodes = gatherNodesFor(moves, GATHER_NODES);
-    expect(nodes).toHaveLength(GATHER_NODES.length - 1);
-    expect(nodes.some((n) => n.id === ore.id)).toBe(false);
-    expect(nodes.find((n) => n.id === other.id)?.scale).toBe(2);
+    expect(nodes).toHaveLength(GATHER_NODES.length);
+    expect(nodes.find((n) => n.id === ore.id)).toBe(GATHER_NODES.find((n) => n.id === ore.id));
+    expect(nodes.find((n) => n.id === other.id)?.scale).toBeUndefined();
     const circleAt = (p: { x: number; z: number }): Collider | undefined =>
       queryOpenWorldColliders(20061, p.x - 0.5, p.z - 0.5, p.x + 0.5, p.z + 0.5, []).find(
         (c) => c.type === 'circle' && Math.hypot(c.x - p.x, c.z - p.z) < 0.01,
       );
     invalidateStaticColliders();
-    const shipped = circleAt(other.pos);
+    expect(circleAt(other.pos)).toBeUndefined();
     setActiveWorldContent(editedWorld({ ...moves }));
     invalidateStaticColliders();
-    expect(gatherNodesInActiveWorld().some((n) => n.id === ore.id)).toBe(false);
-    const grown = circleAt(other.pos);
-    const gone = circleAt(ore.pos);
-    expect(shipped && grown && grown.type === 'circle' && shipped.type === 'circle').toBe(true);
-    if (grown?.type === 'circle' && shipped?.type === 'circle') expect(grown.r).toBe(shipped.r * 2);
-    expect(gone).toBeUndefined();
+    expect(gatherNodesInActiveWorld().some((n) => n.id === ore.id)).toBe(true);
+    expect(circleAt(other.pos)).toBeUndefined();
+    expect(circleAt(ore.pos)).toBeUndefined();
   });
 });
 

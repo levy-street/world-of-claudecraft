@@ -8,6 +8,8 @@ import {
   resolveGatherNodePick,
 } from '../src/render/gather_nodes';
 import { NODE_Y_OFFSET, nodeTierScale } from '../src/render/gather_nodes_lookup';
+import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
+import { isSiteNodeType } from '../src/sim/content/site_kinds';
 import { activeGatherNodes } from '../src/sim/data';
 import type { GatherNodeDef, GatherNodeType } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
@@ -21,6 +23,25 @@ function oreTemplate(): THREE.Mesh {
 
 function oreNode(id: string, x: number, z: number, zoneId = 'test_zone'): GatherNodeDef {
   return { id, zoneId, type: 'ore', pos: { x, z }, level: 1, tier: 1 };
+}
+
+/** One opaque single-part template per site type: distinct geometry and material
+ *  each, with the box sunk half below its origin so the tier-scale base anchor
+ *  has a non-zero minY to compensate. */
+function siteTemplates(): Map<GatherNodeType, THREE.Object3D> {
+  const out = new Map<GatherNodeType, THREE.Object3D>();
+  for (const [type, height] of [
+    ['ore', 1],
+    ['wood', 3],
+    ['herb', 0.5],
+  ] as const) {
+    const geometry = new THREE.BoxGeometry(1, height, 1);
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial());
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    out.set(type, mesh);
+  }
+  return out;
 }
 
 function sunWithShadow(castShadow: boolean): THREE.DirectionalLight {
@@ -41,19 +62,61 @@ function instancedMeshes(group: THREE.Group): THREE.InstancedMesh[] {
 }
 
 describe('gather node rendering', () => {
+  // Trees and veins are site nodes drawn live by the site drawer
+  // (render/wood_trees.ts + site_nodes_layer.ts). This static batched drawer draws
+  // exactly the static kinds (herbs in this stage, the authored GATHER_NODE_ROWS) and
+  // receives no site row at all, so no node is ever drawn twice (once fixed, once live).
+  it('the built-in view draws every static herb row and no site node in either batch-key mode', () => {
+    const staticRows = activeGatherNodes().filter((node) => !isSiteNodeType(node.type));
+    const siteRows = activeGatherNodes().filter((node) => isSiteNodeType(node.type));
+    expect(staticRows.length).toBeGreaterThan(0);
+    expect(siteRows.length).toBeGreaterThan(0);
+    expect(new Set(staticRows.map((node) => node.type))).toEqual(new Set(['herb']));
+    // The static rows are the authored base rows, ids and spots unchanged.
+    // GATHER_TERRAIN_ANCHORS is the authored GATHER_NODE_ROWS table itself.
+    const authoredHerbs = GATHER_TERRAIN_ANCHORS.filter((node) => node.type === 'herb');
+    expect(staticRows.map((node) => node.id).sort()).toEqual(
+      authoredHerbs.map((node) => node.id).sort(),
+    );
+    for (const mode of ['coarse', 'band'] as const) {
+      const view = buildGatherNodes(1, mode);
+      expect(view.group.name).toBe('gatherNodes');
+      const meshes = instancedMeshes(view.group);
+      expect(meshes.length).toBeGreaterThan(0);
+      const drawn = meshes.flatMap((mesh) => mesh.userData.gatherNodeIds as string[]);
+      expect(drawn.sort()).toEqual(staticRows.map((node) => node.id).sort());
+      for (const mesh of meshes) expect(mesh.userData.gatherNodeType).toBe('herb');
+      const siteIds = new Set(siteRows.map((node) => node.id));
+      expect(drawn.some((id) => siteIds.has(id))).toBe(false);
+      // The per-frame update keeps every herb batch.
+      const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 2_000);
+      camera.updateMatrixWorld(true);
+      view.update(camera, sunWithShadow(true), NO_HIDE_REACH);
+      expect(instancedMeshes(view.group)).toHaveLength(meshes.length);
+    }
+  });
+
+  // The batcher itself stays (the tests below feed it fixture templates). These
+  // three pins run it over the shipped site table, one opaque template per type,
+  // so the (zone, type) and z-band keys and the id alignment are checked at real
+  // content scale. Counts derive from the content, never hand-typed.
+
   it('batches repeated opaque nodes by zone and type under the coarse key', () => {
-    const { group } = buildGatherNodes(1, 'coarse');
+    const { group } = gatherNodePreloadInternalsForTest.buildFromTemplates(
+      1,
+      siteTemplates(),
+      activeGatherNodes(),
+      'coarse',
+    );
     const expectedBatches = new Set(
       activeGatherNodes().map((node) => `${node.zoneId}:${node.type}`),
     );
     const meshes = instancedMeshes(group);
 
-    // 156 nodes since the phase 20 density pass; the coarse key makes one
-    // InstancedMesh per (zone, type), 42 today, derived from the content
-    // rather than hand-typed so a new zone or node type moves both sides.
-    expect(activeGatherNodes()).toHaveLength(156);
-    expect(expectedBatches.size).toBe(42);
+    // Every (zone, type) holds several sites, so batching is a real fold.
+    expect(expectedBatches.size).toBeLessThan(activeGatherNodes().length);
     expect(meshes).toHaveLength(expectedBatches.size);
+    expect(group.children).toHaveLength(meshes.length);
     expect(meshes.reduce((sum, mesh) => sum + mesh.count, 0)).toBe(activeGatherNodes().length);
     expect(new Set(meshes.map((mesh) => mesh.geometry)).size).toBe(3);
     expect(new Set(meshes.map((mesh) => mesh.material)).size).toBe(3);
@@ -81,7 +144,13 @@ describe('gather node rendering', () => {
   });
 
   it('keeps the (zone, type, regional z-band) key under the band arm', () => {
-    const { group } = buildGatherNodes(1, 'band');
+    const { group } = gatherNodePreloadInternalsForTest.buildFromTemplates(
+      1,
+      siteTemplates(),
+      activeGatherNodes(),
+      'band',
+    );
+    const coarseBatches = new Set(activeGatherNodes().map((node) => `${node.zoneId}:${node.type}`));
     const expectedBatches = new Set(
       activeGatherNodes().map(
         (node) => `${node.zoneId}:${node.type}:${Math.floor(node.pos.z / 180)}`,
@@ -89,11 +158,9 @@ describe('gather node rendering', () => {
     );
     const meshes = instancedMeshes(group);
 
-    // 120 nodes in 57 batches through v0.33.0; the phase 20 density pass
-    // (the +36 bottom-three set) took the content to 156 nodes and 69
-    // batches. This is the ?gathercoarse=off A/B arm.
-    expect(expectedBatches.size).toBe(69);
-    expect(meshes).toHaveLength(69);
+    // The band split is live on this content: some (zone, type) spans two bands.
+    expect(expectedBatches.size).toBeGreaterThan(coarseBatches.size);
+    expect(meshes).toHaveLength(expectedBatches.size);
     expect(meshes.reduce((sum, mesh) => sum + mesh.count, 0)).toBe(activeGatherNodes().length);
     for (const mesh of meshes) {
       const nodeIds = mesh.userData.gatherNodeIds as string[];
@@ -109,29 +176,36 @@ describe('gather node rendering', () => {
 
   it('keeps each content id aligned with its instance transform and picking id', () => {
     const seed = 9;
-    const { group } = buildGatherNodes(seed, 'coarse');
+    const { group } = gatherNodePreloadInternalsForTest.buildFromTemplates(
+      seed,
+      siteTemplates(),
+      activeGatherNodes(),
+      'coarse',
+    );
     const matrix = new THREE.Matrix4();
     const position = new THREE.Vector3();
     const seenIds = new Set<string>();
 
+    expect(group.children.length).toBeGreaterThan(0);
     for (const child of group.children) {
       expect(child).toBeInstanceOf(THREE.InstancedMesh);
       const mesh = child as THREE.InstancedMesh;
       const nodeIds = mesh.userData.gatherNodeIds as string[];
       // The tier-scale base anchor (the packet's UX pass): the instance
       // translation compensates the upscale by (tierScale - 1) * minY of the
-      // UNSCALED template. Headless builds use the single-part fallback
-      // primitives, so the template union minY is this mesh's own geometry
-      // bounding-box min.y under an identity part transform.
+      // UNSCALED template. These single-part templates sit under an identity
+      // part transform, so the template union minY is this mesh's own geometry
+      // bounding-box min.y (offset below zero so the compensation is non-trivial).
       mesh.geometry.computeBoundingBox();
       const templateMinY = mesh.geometry.boundingBox?.min.y ?? 0;
+      expect(templateMinY).toBeLessThan(0);
       for (const [instanceId, nodeId] of nodeIds.entries()) {
         mesh.getMatrixAt(instanceId, matrix);
         position.setFromMatrixPosition(matrix);
         const node = activeGatherNodes().find((candidate) => candidate.id === nodeId);
         expect(node).toBeDefined();
         if (!node) continue;
-        // Instance translations store float32, including fractional authored moves.
+        // Instance translations store float32, including fractional positions.
         expect(position.x).toBe(Math.fround(node.pos.x));
         // 5 decimal places, not 6: the instance matrix stores float32, whose
         // quantum at double-digit heights (~2e-6) already exceeds a 5e-7

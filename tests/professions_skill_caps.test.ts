@@ -7,7 +7,6 @@
 // (load time gathering, the legacy professions-key shape included). At cap,
 // actions still resolve, proc, and yield: only skill gain stops.
 import { describe, expect, it } from 'vitest';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import {
   CRAFT_RING,
   craftMaxSkillFor,
@@ -21,7 +20,7 @@ import { completeFishing } from '../src/sim/professions/fishing';
 import {
   drainGatheringGrants,
   emptyGatheringProficiency,
-  nodeMaterialFor,
+  materialOfNode,
   normalizeGatheringProficiency,
   queueGatheringGrant,
 } from '../src/sim/professions/gathering';
@@ -32,9 +31,10 @@ import {
 } from '../src/sim/professions/wheel';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
 import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
-const NODE = GATHER_NODES[0]; // ore_eastbrook_1, tier 1
-const NODE_MATERIAL = nodeMaterialFor(NODE.type, NODE.zoneId);
+// An Eastbrook vein site; the harvest arm stands it as grade 1 (tier 1, copper).
+const NODE_ID = siteNodeId('ore', 'eastbrook_vale');
 
 const mustMeta = (sim: Sim, pid: number): PlayerMeta => {
   const meta = (sim as any).players.get(pid);
@@ -185,13 +185,13 @@ describe('at cap, actions still work: only skill gain stops', () => {
     sim.addItem('copper_mining_pick', 1, pid);
     const meta = mustMeta(sim, pid);
     meta.gatheringProficiency.mining = 100;
+    const node = standSiteNode(sim, NODE_ID, 1);
+    const NODE_MATERIAL = materialOfNode(node);
+    expect(NODE_MATERIAL.itemId).toBe('copper_ore');
+    placeAtHarvestSpot(sim, pid, NODE_ID);
     const p = (sim as any).entities.get(pid);
-    p.pos.x = NODE.pos.x;
-    p.pos.z = NODE.pos.z;
-    p.pos.y = terrainHeight(NODE.pos.x, NODE.pos.z, sim.cfg.seed);
-    p.prevPos = { ...p.pos };
 
-    expect(sim.harvestNode(NODE.id, undefined, pid)).toBe(true);
+    expect(sim.harvestNode(NODE_ID, undefined, pid)).toBe(true);
     // Complete the gather cast synchronously (the gathering_rhythm idiom).
     p.castingAbility = null;
     p.castRemaining = 0;

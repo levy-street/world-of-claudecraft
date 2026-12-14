@@ -3383,7 +3383,7 @@ async function startGame(
     );
     if (id === null || deferDirectCorpseToNode) {
       const nodeId = renderer.picking.pickGatherNode(x, y);
-      const node = nodeId !== null ? activeGatherNodeById(nodeId) : undefined;
+      const node = nodeId !== null ? activeGatherNodeById(nodeId, world.gatherNodes) : undefined;
       if (node) {
         stopAutorunForInteraction(
           handleGatherNodeInteract(

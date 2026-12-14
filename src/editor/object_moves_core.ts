@@ -11,6 +11,7 @@
 // or re-keys anything.
 
 import { FARM_PATCHES } from '../sim/content/farm_patches';
+import { GATHER_TERRAIN_ANCHORS } from '../sim/content/gather_nodes';
 import { HEALING_TRAINING_GROUND_SPAWNS } from '../sim/content/healing_training';
 import {
   HUB_HEALING_DUMMY_ID,
@@ -18,6 +19,7 @@ import {
   HUB_TRAINING_DUMMY_ID,
   HUB_TRAINING_DUMMY_POS,
 } from '../sim/content/practice_dummies';
+import { isSiteNodeType } from '../sim/content/site_kinds';
 import { DUNGEON_LIST, GATHER_NODES } from '../sim/data';
 import {
   freezeObjectMoves,
@@ -79,7 +81,9 @@ function roster(): MovableObject[] {
       builtinFacing: dummy.facing,
     });
   }
+  // Site nodes are not movable (they pick their own ground); static gather nodes are.
   for (const node of GATHER_NODES) {
+    if (isSiteNodeType(node.type)) continue;
     out.push({
       key: objectMoveKey('gatherNode', node.id),
       kind: 'gatherNode',
@@ -257,4 +261,16 @@ export function nearestMovableObject(
     }
   }
   return best;
+}
+
+/** Moves of the old authored rows of every kind now on the site engine
+ *  (content/site_kinds.ts), still carried by shipped maps. They move nothing. */
+const RETIRED_KEYS: ReadonlySet<string> = new Set(
+  GATHER_TERRAIN_ANCHORS.filter((n) => isSiteNodeType(n.type)).map((n) =>
+    objectMoveKey('gatherNode', n.id),
+  ),
+);
+
+export function isRetiredObjectMove(key: string): boolean {
+  return RETIRED_KEYS.has(key);
 }

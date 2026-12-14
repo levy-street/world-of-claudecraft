@@ -107,8 +107,9 @@ const VALE = 'eastbrook_vale';
 const PEAKS = 'thornpeak_heights';
 
 const ROWS: readonly CompassRow[] = [
-  // "There are ore veins in the rocks around the Copper Dig, northeast of
-  // town past the wolf runs": anchored on town, as the sentence says, and
+  // "the Copper Dig, northeast of town past the wolf runs, is only the best
+  // known" (the veins themselves are spread across the Vale since the
+  // gathering site rework): anchored on town, as the sentence says, and
   // pointed at the POI it names (src/sim/content/zone1.ts, ZONE1_ZONE.pois
   // copper_dig; moved northeast in phase 0b of the New Eastbrook program).
   {

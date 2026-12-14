@@ -4892,6 +4892,11 @@ export interface GatherNodeDef {
   // unwieldable tool no longer opens the node). Pure access gating, never
   // a speed mechanic; every pre-phase node is tier 1.
   tier: number;
+  // A standing tree's wood (content/wood_sites.ts WOOD_BY_TIER): which log it
+  // gives and how it looks. Live state only; a standing tree's `tier` equals it.
+  wood?: 1 | 2 | 3;
+  // A standing vein's ore (content/ore_sites.ts ORE_BY_TIER), the same way.
+  ore?: 1 | 2 | 3;
 }
 
 export interface DungeonSpawnMinibossTuning {
@@ -7173,7 +7178,14 @@ export type WorldQuestObjective =
       /** Stable ground-object entity ids, one eight-piece arrangement per week. */
       layouts: readonly (readonly number[])[];
     }
-  | { type: 'gather'; nodeType: GatherNodeType }
+  | {
+      type: 'gather';
+      nodeType: GatherNodeType;
+      /** Every node of this type anywhere in the quest's zone counts, and the quest
+       *  starts and tracks anywhere in the zone: for nodes that move (trees and ore
+       *  veins, professions/wood_trees.ts), which an authored circle cannot hold. */
+      zoneWide?: boolean;
+    }
   | {
       type: 'delivery';
       pickupObjectItemId: string;

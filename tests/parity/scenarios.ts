@@ -116,6 +116,7 @@ import {
 } from '../../src/sim/world_quests';
 import { WORLD_SEED } from '../../src/sim/world_seed';
 import { runCraft } from '../helpers/enchant_family_cast';
+import { placeAtHarvestSpot, standSiteNode } from '../helpers/harvest_spot';
 import { OPEN_FIELD } from '../helpers/open_field';
 import type { Recorder, Scenario } from './record';
 
@@ -184,8 +185,9 @@ function requireEntity(sim: AnySim, id: number, context: string): AnyEntity {
   return requireValue(sim.entities.get(id), context) as AnyEntity;
 }
 
-// Stand an entity exactly on a gather node, addressed by ID, with the position
-// read from content instead of copied into a literal here.
+// Stand an entity exactly on a STATIC gather node (a kind not on the site
+// engine, content/site_kinds.ts: herb patches in this stage), addressed by ID,
+// with the position read from content instead of copied into a literal here.
 //
 // The literal is what rotted: professions_gather_fine shipped its stand point
 // as `teleport(sim, p, 48, 352)` and went quiet when the v0.32.0 merge moved
@@ -199,6 +201,28 @@ function standOnNode(sim: AnySim, e: AnyEntity, nodeId: string): void {
   const node = gatherNodeById(nodeId);
   if (!node) throw new Error(`parity scenario: no gather node ${nodeId}`);
   teleport(sim, e, node.pos.x, node.pos.z);
+}
+
+// Stand a gather site's node on one of its surveyed spots AS a grade, hold it
+// there, and stand an entity on it. Trees and veins are site nodes
+// (src/sim/professions/wood_trees.ts): a site's node lives on one of its
+// spots for a while as a grade drawn from its zone's mix, then rests and comes
+// back elsewhere, so a scenario never harvests a row's static `pos` and never
+// trusts the grade the site engine happened to roll. The hold seam is
+// draw-free (the engine's private stream and the shared ctx.rng both stay
+// untouched) and pins spot plus grade; the shared fixture helper derives the
+// stand point from the LIVE node, wading in from a swim-deep spot the way a
+// player must. Never an inlined coordinate (see standOnNode for why).
+function standOnSiteNode(
+  sim: AnySim,
+  e: AnyEntity,
+  nodeId: string,
+  grade: 1 | 2 | 3,
+  spot = 0,
+): void {
+  standSiteNode(sim, nodeId, grade, spot);
+  placeAtHarvestSpot(sim, e.id, nodeId);
+  teleport(sim, e, e.pos.x, e.pos.z);
 }
 
 // Spawn a mob from a template key and register it (entities + spatial grid),
@@ -5298,9 +5322,11 @@ function professionsGather(seed = 1): Scenario {
 
       // Step 1: proficiency-0 ore harvest (common, fungible grant, resolved
       // at cast completion on the tick path) plus a post-completion second
-      // attempt denied by the player's own cooldown, which must add ZERO
-      // draws to the digest.
-      standOnNode(sim, p, 'ore_eastbrook_1'); // position derived, not a literal (see standOnNode)
+      // attempt denied by the player's own per-node lock (held until the
+      // vein stands again), which must add ZERO draws to the digest. The
+      // site's vein is stood as grade 1 (copper, any tool), the grade the
+      // tier-1 pick works and the zone mix mostly rolls.
+      standOnSiteNode(sim, p, 'ore_eastbrook_1', 1);
       sim.harvestNode('ore_eastbrook_1', undefined, pid);
       rec.tick(castTicks); // the cast completes inside this window
       sim.harvestNode('ore_eastbrook_1', undefined, pid); // denied: own timer, no draw
@@ -5311,7 +5337,7 @@ function professionsGather(seed = 1): Scenario {
       // proficiency ceiling (zero common weight), so the rolled tier plus the
       // signed-or-fungible grant shape land in the state sample.
       meta.gatheringProficiency.logging = 100;
-      teleport(sim, p, -62, 8); // wood_eastbrook_1
+      standOnSiteNode(sim, p, 'wood_eastbrook_1', 1); // an Ironbark tree, held still
       sim.harvestNode('wood_eastbrook_1', undefined, pid);
       rec.tick(castTicks);
       rec.snapshot('harvest-wood-max-proficiency');
@@ -5338,7 +5364,7 @@ function professionsGather(seed = 1): Scenario {
       // byte-identical, and what moved is this position, the state digests that
       // hash it, and the mirror_lake POI visit the old spot only earned by
       // being underwater. The two-draw-per-harvest contract is untouched.
-      teleport(sim, p, -59, 91); // herb_eastbrook_1
+      teleport(sim, p, -59, 91); // herb_eastbrook_1 (a static row in this stage)
       for (let i = 0; i < 100; i++) {
         meta.gatheringProficiency.herbalism = 0;
         // The retention filter keeps the three tools (ahead of the gate,
@@ -5744,20 +5770,26 @@ function priestCodex(seed = 2929): Scenario {
 // draw-position slip on the fine branch is caught by the gate rather than by a
 // single hand-written observer count in a unit test.
 //
-// Mirefen is the useful ground because it ships BOTH tiers of vein for one
-// material, so a single tool sits above the material at one vein and not at the
-// other with no content edit.
+// Site nodes: a vein's grade IS its ore (grade 1 copper, 2 iron, 3 osmium,
+// stored as thorium_ore), so the material rung and the vein grade always agree
+// and the old full-grade-vein arm of yieldsFineGrade (nodeTier >= gatherTier)
+// can no longer refuse an upgrade. What decides the grade is now only the tool
+// against the vein's own ore: one tier-3 pick works three held veins, strictly
+// above the ore at grades 2 and 1 (fine) and only AT it at grade 3 (plain, so
+// the top ore's base stays gatherable). Each vein is stood with the hold seam
+// at an explicit grade, never left to the site engine's roll.
 function professionsGatherFine(seed = 1): Scenario {
-  // Tier-3 pick on a tier-2 vein: two tiers above the node, so the cast is
-  // shorter than the base. Use the worst case anyway; surplus ticks are plain
+  // Tier-3 pick on grade 1 to 3 veins: at or above the node, so the cast is
+  // never longer than the base. Use the worst case anyway; surplus ticks are plain
   // world ticks.
   const castTicks = Math.ceil(gatherCastDurationSec(1, 1, 0) / DT) + 1;
   return {
     name: 'professions_gather_fine',
     coverage: [
       'class:warrior (out-tooled gatherer)',
-      'tool STRICTLY above the material tier at a full-grade vein: fine grade granted',
-      'same tool at the zone lower-tier vein: plain grade, so the base stays gatherable',
+      'tool STRICTLY above the vein grade (its ore rung): fine grade granted at grade 2',
+      'a lower-grade vein yields its own lower ore, and the same tool upgrades it too',
+      'same tool only AT the vein grade (grade 3): plain grade, so the base stays gatherable',
       'wrong-profession tool never upgrades: tier-3 pick beside a tier-2 sickle at a herb patch',
       'fine grant costs no extra rng draw (two per granted harvest, unchanged)',
       'gatherResult itemId carries the resolved grade',
@@ -5793,24 +5825,36 @@ function professionsGatherFine(seed = 1): Scenario {
       meta.gatheringProficiency.mining = 70;
       meta.gatheringProficiency.herbalism = 40;
 
-      // Step 1: the full-grade vein upgrades. The stand point is DERIVED from
-      // the node (standOnNode): this step's inlined literal is the one that
-      // went stale and cost the scenario its headline arm.
-      standOnNode(sim, p, 'ore_mirefen_t2'); // tier 2
-      sim.harvestNode('ore_mirefen_t2', undefined, pid);
+      // Step 1: a grade-2 (iron) vein, the zone's common grade, upgrades. The
+      // stand point is DERIVED from the live node (standOnSiteNode): an
+      // inlined literal is what once went stale and cost the scenario its
+      // headline arm.
+      standOnSiteNode(sim, p, 'ore_mirefen_1', 2);
+      sim.harvestNode('ore_mirefen_1', undefined, pid);
       rec.tick(castTicks);
       rec.snapshot('fine-grade-at-full-tier-vein');
       rec.tick(2);
 
-      // Step 2: the SAME tool at the zone's tier-1 vein still yields plain.
-      standOnNode(sim, p, 'ore_mirefen_1'); // tier 1
-      sim.harvestNode('ore_mirefen_1', undefined, pid);
+      // Step 2: the zone's grade-1 vein gives copper, and the same pick,
+      // strictly above copper too, upgrades it as well.
+      standOnSiteNode(sim, p, 'ore_mirefen_2', 1);
+      sim.harvestNode('ore_mirefen_2', undefined, pid);
       rec.tick(castTicks);
-      rec.snapshot('plain-grade-at-lower-tier-vein');
+      rec.snapshot('fine-grade-at-lower-grade-vein');
       rec.tick(2);
 
-      // Step 3: the herb patch, worked by a sickle that is only AT its tier.
-      // The tier-3 pick in the same bags must not leak across professions.
+      // Step 3: a grade-3 (osmium) vein, where the pick only MATCHES the ore,
+      // yields plain. Thornpeak is the zone that grows grade-3 veins.
+      standOnSiteNode(sim, p, 'ore_thornpeak_1', 3);
+      sim.harvestNode('ore_thornpeak_1', undefined, pid);
+      rec.tick(castTicks);
+      rec.snapshot('plain-grade-at-tool-tier-vein');
+      rec.tick(2);
+
+      // Step 4: the static tier-2 (goldleaf) herb patch, worked by a sickle
+      // that is only AT its tier. The tier-3 pick in the same bags must not
+      // leak across professions. Herbs are static rows in this stage, so the
+      // stand point is derived from the row (standOnNode).
       standOnNode(sim, p, 'herb_mirefen_t2'); // tier 2
       sim.harvestNode('herb_mirefen_t2', undefined, pid);
       rec.tick(castTicks);
@@ -5836,14 +5880,15 @@ function professionsGatherFine(seed = 1): Scenario {
 // above the same-draw base. No seed hunting, and the charge spend is
 // unconditional rather than content-dependent.
 function professionsToolEffectSlot(seed = 1): Scenario {
-  // The sibling gather scenarios' worst-case window: a tier-3 pick two tiers
-  // over a tier-2 vein casts shorter than this, and surplus ticks are plain
+  // The sibling gather scenarios' worst-case window: a tier-3 pick over a
+  // grade 1 or 2 vein casts shorter than this, and surplus ticks are plain
   // world ticks.
   const castTicks = Math.ceil(gatherCastDurationSec(1, 1, 0) / DT) + 1;
-  // The same vein professions_gather_fine works. Named once, and stood on
-  // through standOnNode, so the position comes from content (see that helper
-  // for why an inlined coordinate is the thing that rotted).
-  const VEIN_ID = 'ore_mirefen_t2';
+  // The same site professions_gather_fine works first, held as a grade-2
+  // (iron) vein. Named once, and stood on through standOnSiteNode, so the
+  // position comes from the live node (see that helper for why an inlined
+  // coordinate is the thing that rotted).
+  const VEIN_ID = 'ore_mirefen_1';
   return {
     name: 'professions_tool_effect_slot',
     coverage: [
@@ -5881,7 +5926,7 @@ function professionsToolEffectSlot(seed = 1): Scenario {
       // The tier-3 pick: the slot's owned-tool gate reads these same bags, and
       // the pick's own rarity is what sizes the minted slot's charges. It must
       // also WIELD (R22, mining 70), the fine scenario's setup idiom, or the
-      // tier-2 vein refuses the harvest below.
+      // grade-2 vein refuses the harvest below.
       sim.addItem('mithril_mining_pick', 1, pid);
       const meta = sim.meta(pid) as {
         name: string;
@@ -5902,14 +5947,14 @@ function professionsToolEffectSlot(seed = 1): Scenario {
       // The harvest the bonus rides: two draws at completion, the +1 quantity
       // applied after both of them, and the charge settled against the GRANTED
       // count at the command boundary.
-      standOnNode(sim, p, VEIN_ID);
+      standOnSiteNode(sim, p, VEIN_ID, 2);
       sim.harvestNode(VEIN_ID, undefined, pid);
       rec.tick(castTicks); // the cast completes inside this window
       rec.snapshot('harvest-with-effect-applied');
       rec.tick(2);
 
-      // The same vein again: the player's own node timer denies it ahead of
-      // every arm that draws or spends, so this adds zero draws and leaves the
+      // The same vein again: the player's own lock on it (held until the vein
+      // stands again) denies it ahead of every arm that draws or spends, so this adds zero draws and leaves the
       // slot's remaining charges untouched.
       sim.harvestNode(VEIN_ID, undefined, pid);
       rec.snapshot('same-vein-denied-by-own-timer');
@@ -5924,19 +5969,21 @@ function professionsToolEffectSlot(seed = 1): Scenario {
       sim.slotToolEffect('mining', 'gatherers_cache', 'prompt', pid);
       rec.snapshot('prompt-mode-reslotted');
 
-      // Unconfirmed prompt use on the tier-1 vein: the harvest proceeds on
-      // its exact two-draw contract while the effect skips whole (base
-      // quantity, charge kept), the stale-client fail-safe digest.
-      standOnNode(sim, p, 'ore_mirefen_1');
-      sim.harvestNode('ore_mirefen_1', undefined, pid);
+      // Unconfirmed prompt use on a second site held as a grade-1 vein: the
+      // harvest proceeds on its exact two-draw contract while the effect
+      // skips whole (base quantity, charge kept), the stale-client fail-safe
+      // digest.
+      standOnSiteNode(sim, p, 'ore_mirefen_2', 1);
+      sim.harvestNode('ore_mirefen_2', undefined, pid);
       rec.tick(castTicks);
       rec.snapshot('prompt-unconfirmed-skips-whole');
 
-      // Confirmed on the second tier-2 vein: the consent-gated branch runs
-      // (bonus applied, charge spent) inside the same two-draw contract, so
-      // a draw added or reordered anywhere in that branch moves THIS digest.
-      standOnNode(sim, p, 'ore_mirefen_t2b');
-      sim.harvestNode('ore_mirefen_t2b', true, pid);
+      // Confirmed on a third site held as a grade-2 vein: the consent-gated
+      // branch runs (bonus applied, charge spent) inside the same two-draw
+      // contract, so a draw added or reordered anywhere in that branch moves
+      // THIS digest.
+      standOnSiteNode(sim, p, 'ore_mirefen_3', 2);
+      sim.harvestNode('ore_mirefen_3', true, pid);
       rec.tick(castTicks);
       rec.snapshot('prompt-confirmed-fires-and-spends');
       rec.tick(2);

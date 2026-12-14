@@ -42,13 +42,13 @@ import { groundHeight, isInWaterBody, waterLevel } from '../world';
 import { WORLD_SEED } from '../world_seed';
 import { FISHING_CATCH_BAND_THRESHOLDS } from './fishing_bands';
 import { FISHING_ZONE_ROD_TIERS, rodTierRequiredForZone } from './fishing_zones';
-import { nodeMaterialFor } from './gathering_materials';
 import {
   baseMaterialFor,
   fineGradeReachable,
   fineMaterialFor,
   gatherMaterialTier,
 } from './material_grades';
+import { asSiteGrade, materialOfNode, siteGradesOf } from './site_materials';
 
 /** One creature+zone example a corpse-harvest material is actually farmed from. */
 export interface CorpseSourceExample {
@@ -327,11 +327,15 @@ function buildNodeSources(): ReadonlyMap<string, NodeMaterialSource> {
 
     for (const node of GATHER_NODES) {
       if (node.type !== type) continue;
-      const baseItemId = nodeMaterialFor(type, node.zoneId).itemId;
-      recordMinTier(baseTierByItemZone, baseItemId, node.zoneId, node.tier);
-      const fineItemId = fineMaterialFor(baseItemId);
-      if (fineItemId && fineGradeReachable(baseItemId, node.tier)) {
-        recordMinTier(fineTierByItemZone, fineItemId, node.zoneId, node.tier);
+      // A tree or vein site can stand as any wood or ore of its zone's mix.
+      for (const grade of siteGradesOf(node)) {
+        const tier = asSiteGrade(node, grade).tier;
+        const baseItemId = materialOfNode(asSiteGrade(node, grade)).itemId;
+        recordMinTier(baseTierByItemZone, baseItemId, node.zoneId, tier);
+        const fineItemId = fineMaterialFor(baseItemId);
+        if (fineItemId && fineGradeReachable(baseItemId, tier)) {
+          recordMinTier(fineTierByItemZone, fineItemId, node.zoneId, tier);
+        }
       }
     }
 

@@ -834,6 +834,7 @@ import {
 } from './shadow_texel_snap_core';
 import { disposeUnsharedMeshResources } from './shared_resource';
 import { shipShadowHold } from './ship_shadow_hold';
+import { SiteNodesLayer } from './site_nodes_layer';
 import {
   buildSky,
   ensureSkyAssetsAt,
@@ -890,6 +891,7 @@ import {
   trackLocalPos,
 } from './travel_speed_fx';
 import { TravelSpeedFxPainter } from './travel_speed_fx_painter';
+import { TreeChopping } from './tree_chopping';
 import { updateTreeSwayPlayer } from './tree_sway';
 import { UnderwaterView } from './underwater';
 import { createPrewarmGroupSlot, createVariantPrewarmSlot } from './variant_prewarm_slot';
@@ -1459,6 +1461,10 @@ export class Renderer {
   // `pick()`'s numeric-id contract.
   gatherNodeMeshes: THREE.Object3D[] = [];
   private gatherNodes: GatherNodesView;
+  private siteNodes: SiteNodesLayer; // trees and ore veins (site_nodes_layer.ts)
+  private readonly treeChopping = new TreeChopping((e) => {
+    if (!this.reducedMotion()) this.siteNodes.bite(e.pos.x, e.pos.z);
+  });
   camYaw = Math.PI;
   camPitch = 0.32;
   camDist = 12;
@@ -2781,7 +2787,8 @@ export class Renderer {
     // Node transforms are baked into world space. The lightweight frame update
     // below changes only provably unreachable directional-shadow eligibility.
     freezeStaticSubtreeMatrices(this.gatherNodes.group);
-    this.gatherNodeMeshes = this.gatherNodes.group.children;
+    this.siteNodes = new SiteNodesLayer(this.sim.cfg.seed, this.scene);
+    this.gatherNodeMeshes = [...this.gatherNodes.group.children, ...this.siteNodes.meshes()];
     bd('jail-gather');
 
     // Crafting-station scenery (Professions 2.0): static, except the kitchens
@@ -5092,6 +5099,13 @@ export class Renderer {
     }
     this.jailScene.updateVisibility(this.camera, this.sun);
     this.gatherNodes.update(this.camera, this.sun, Math.max(fogFar, this.lastRequestedFogFar));
+    this.siteNodes.update(
+      this.sim,
+      this.camera,
+      Math.max(fogFar, this.lastRequestedFogFar),
+      dt,
+      this.reducedMotion(),
+    );
     this.sky.position.set(this.camera.position.x, 0, this.camera.position.z);
     // The dome rides the camera, so it serves every open-air state: the
     // overworld, Wildheart's field, and the Thornhollow Fields hollow (hiding
@@ -7122,7 +7136,17 @@ export class Renderer {
   private dispatchEvent(ev: SimEvent): void {
     if (this.riftDeathZoneVisuals?.handleEvent(ev)) return;
     switch (ev.type) {
+      case 'gatherResult':
+        this.siteNodes.finished(
+          ev.nodeType,
+          ev.nodeId,
+          this.sim.player.pos.x,
+          this.sim.player.pos.z,
+          this.reducedMotion(),
+        );
+        break;
       case 'castStart': {
+        this.treeChopping.begin(ev.entityId, ev.gatherNodeType);
         if (ev.ability === 'needle_of_fate') {
           this.needleOfFateVfx.beginCast(ev.entityId, ev.time);
         }
@@ -9413,6 +9437,7 @@ export class Renderer {
     // Clear it before the idempotent early return so legacy or raced missing-view
     // removals cannot leave a stale throttle entry for the rest of the session.
     this.healGlowAt.delete(id);
+    this.treeChopping.forget(id);
     const v = this.views.get(id);
     if (!v) return;
     disposeRaidEncounterVisuals(v.group);
@@ -9690,6 +9715,7 @@ export class Renderer {
       if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id);
       if (!inDrawRange) {
         v.group.visible = false;
+        this.treeChopping.forget(id);
         continue;
       }
       this.syncDrainChannelVisual(id, e);
@@ -10164,9 +10190,10 @@ export class Renderer {
       // Gated per newly attached payload: nothing else in this loop drives its own
       // .visible, so first-sight materials link off-thread instead of freezing the
       // frame the gear lands on (#2571).
-      if (e.mainhandItemId !== v.mainhandItemId) {
-        v.mainhandItemId = e.mainhandItemId;
-        const changed = v.visual.setWeapon(e.mainhandItemId);
+      const heldItemId = this.treeChopping.sync(e, v.visual, dt);
+      if (heldItemId !== v.mainhandItemId) {
+        v.mainhandItemId = heldItemId;
+        const changed = v.visual.setWeapon(heldItemId);
         if (changed) for (const node of changed) this.gateSwapOnCompile(node);
         this.reconcileViewLights(v);
       }
@@ -10387,7 +10414,8 @@ export class Renderer {
       // Mounting folds into the SAME overlay for the same reason (nobody rides
       // with a sword in hand); it must stay the single writer of
       // `v.weaponStowed` (see weaponStowedOverlay's header).
-      const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '');
+      const chopping = this.treeChopping.isChopping(id);
+      const stowed = weaponStowedOverlay(e.weaponStowed && !chopping, swimming, mountKey !== '');
       if (stowed !== v.weaponStowed) {
         v.weaponStowed = stowed;
         v.visual.setWeaponStowed(stowed);
@@ -11469,6 +11497,7 @@ export class Renderer {
       p.pos.x,
       p.pos.z,
     );
+    this.siteNodes.syncGrass(this.sim.gatherNodes, this.bladeGrass); // clear around veins
     this.bladeGrass.update(focusX, focusZ);
     // fogFar here is subsystemCullFar(): the residency-clamped detail
     // horizon, so band blades never stand past unbuilt ground
@@ -11585,6 +11614,13 @@ export class Renderer {
     interiorCam.constrainInteriorCameraDraw(this.camera);
     this.jailScene.updateVisibility(this.camera, this.sun);
     this.gatherNodes.update(this.camera, this.sun, Math.max(fogFar, this.lastRequestedFogFar));
+    this.siteNodes.update(
+      this.sim,
+      this.camera,
+      Math.max(fogFar, this.lastRequestedFogFar),
+      dt,
+      this.reducedMotion(),
+    );
     this.updateOpaqueDrawOrder(dt);
     if (warriorShifted || shakeX !== 0 || shakeY !== 0) refreshFrozenWorldMatrix(this.camera);
     // Refresh the reused host every frame instead of building a literal: sync

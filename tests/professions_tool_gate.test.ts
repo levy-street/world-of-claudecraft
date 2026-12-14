@@ -31,6 +31,7 @@ import {
   gatherNodeGainMultiplier,
   harvestYieldItemId,
 } from '../src/sim/professions/gathering';
+import { siteGradesOf } from '../src/sim/professions/site_materials';
 import {
   bestWieldableAnyGatherToolTier,
   bestWieldableGatherToolTierOrNone,
@@ -44,12 +45,20 @@ import {
   WIELD_REQUIREMENT_BY_TIER,
   wieldRequirementForTier,
 } from '../src/sim/professions/wield_gate';
+import { isSiteNodeId, woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
-import { type Entity, INTERACT_RANGE, type SimEvent } from '../src/sim/types';
+import { type Entity, type GatherNodeDef, INTERACT_RANGE, type SimEvent } from '../src/sim/types';
 import { buildVendorView } from '../src/ui/hud/vendor/vendor_view';
 import { NPC_WINDOW_CLOSE_RANGE } from '../src/ui/npc_service_range';
+import { siteNodeId, standSiteNode } from './helpers/harvest_spot';
 import { VENDOR_TEST_WORLD } from './sim_shared';
+
+/** Every tier a node can stand as: a site node's grades (its zone mix), or a
+ *  static row's own tier. */
+function nodeTiersOf(node: GatherNodeDef): number[] {
+  return siteGradesOf(node).map((grade) => grade ?? node.tier);
+}
 
 function ctxOf(sim: Sim): SimContext {
   return (sim as unknown as { ctx: SimContext }).ctx;
@@ -369,7 +378,7 @@ describe('gate thresholds against the live gain curve', () => {
     // node tier up to min(t-1, the highest shipped node tier), and the best
     // of that ground's teaching ceilings bounds what they can climb to. A
     // requirement past that ceiling dead-ends the ladder.
-    const maxNodeTier = Math.max(...GATHER_NODES.map((n) => n.tier));
+    const maxNodeTier = Math.max(...GATHER_NODES.flatMap(nodeTiersOf));
     expect(maxNodeTier).toBe(3); // the premise the t4/t5 derivation leans on
     for (const tier of [2, 3, 4, 5]) {
       const req = wieldRequirementForTier(tier);
@@ -640,13 +649,17 @@ describe('the counter sells ahead; the wield gate owns enforcement (R22)', () =>
 });
 
 describe('the harvest boundary enforces the wield gate (the re-minted deny pins)', () => {
-  // A miner standing beside a Copper Dig vein. Placed 1.2yd off the node
+  // An Eastbrook vein stood as grade 1 and a Mirefen vein stood as grade 2.
+  const T1_VEIN = siteNodeId('ore', 'eastbrook_vale');
+  const T2_VEIN = siteNodeId('ore', 'mirefen_marsh', 2);
+
+  // A miner standing beside a vein site stood as the named grade (a site node's
+  // tier is its grade; professions/wood_trees.ts). Placed 1.2yd off the node
   // centre (ore nodes are solid bodies; standing ON one reads blocked) and
   // rebucketed so the spatial grid agrees with the teleport. No ticks run in
   // the deny arms, so no mob can aggro and no cast can be interrupted.
   function miner(sim: Sim, nodeId: string) {
-    const node = GATHER_NODES.find((n) => n.id === nodeId);
-    if (!node) throw new Error(`missing node ${nodeId}`);
+    const node = standSiteNode(sim, nodeId, nodeId === T2_VEIN ? 2 : 1);
     const anySim = sim as unknown as { rebucket(e: Entity): void };
     const pid = sim.addPlayer('warrior', 'Digger');
     const p = sim.entities.get(pid) as Entity;
@@ -675,10 +688,10 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid, p, meta } = miner(sim, 'ore_eastbrook_1');
+    const { pid, p, meta } = miner(sim, T1_VEIN);
     sim.addItem('iron_mining_pick', 1, pid);
     expect(meta.gatheringProficiency.mining).toBe(0);
-    expect(sim.harvestNode('ore_eastbrook_1', undefined, pid)).toBe(true);
+    expect(sim.harvestNode(T1_VEIN, undefined, pid)).toBe(true);
     expect(p.castingAbility).toBeTruthy();
     expect(denials(sim.drainEvents())).toHaveLength(0);
   });
@@ -692,7 +705,7 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid, p, meta, node } = miner(sim, 'ore_mirefen_t2b');
+    const { pid, p, meta, node } = miner(sim, T2_VEIN);
     expect(node.tier).toBe(2);
     sim.addItem('iron_mining_pick', 1, pid);
     expect(meta.gatheringProficiency.mining).toBe(0);
@@ -701,7 +714,7 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       draws++;
     });
 
-    expect(sim.harvestNode('ore_mirefen_t2b', undefined, pid)).toBe(false);
+    expect(sim.harvestNode(T2_VEIN, undefined, pid)).toBe(false);
 
     const denied = denials(sim.drainEvents());
     expect(denied).toHaveLength(1);
@@ -722,14 +735,14 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid, p, meta } = miner(sim, 'ore_mirefen_t2b');
+    const { pid, p, meta } = miner(sim, T2_VEIN);
     sim.addItem('iron_mining_pick', 1, pid);
     meta.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY - 1;
-    expect(sim.harvestNode('ore_mirefen_t2b', undefined, pid)).toBe(false);
+    expect(sim.harvestNode(T2_VEIN, undefined, pid)).toBe(false);
     expect(denials(sim.drainEvents())).toHaveLength(1);
 
     meta.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
-    expect(sim.harvestNode('ore_mirefen_t2b', undefined, pid)).toBe(true);
+    expect(sim.harvestNode(T2_VEIN, undefined, pid)).toBe(true);
     expect(p.castingAbility).toBeTruthy();
     expect(denials(sim.drainEvents())).toHaveLength(0);
   });
@@ -741,9 +754,9 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid } = miner(sim, 'ore_eastbrook_1');
+    const { pid } = miner(sim, T1_VEIN);
 
-    expect(sim.harvestNode('ore_eastbrook_1', undefined, pid)).toBe(false);
+    expect(sim.harvestNode(T1_VEIN, undefined, pid)).toBe(false);
 
     const denied = denials(sim.drainEvents());
     expect(denied).toHaveLength(1);
@@ -760,11 +773,11 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid, p, meta } = miner(sim, 'ore_eastbrook_1');
+    const { pid, p, meta } = miner(sim, T1_VEIN);
     sim.addItem('copper_mining_pick', 1, pid);
     expect(meta.gatheringProficiency.mining).toBe(0);
 
-    expect(sim.harvestNode('ore_eastbrook_1', undefined, pid)).toBe(true);
+    expect(sim.harvestNode(T1_VEIN, undefined, pid)).toBe(true);
     expect(p.castingAbility).toBeTruthy();
   });
 
@@ -783,7 +796,7 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid, p, meta } = miner(sim, 'ore_eastbrook_1');
+    const { pid, p, meta } = miner(sim, T1_VEIN);
     sim.addItem('copper_mining_pick', 1, pid);
     sim.addItem('thorium_mining_pick', 1, pid);
     expect(meta.gatheringProficiency.mining).toBe(0);
@@ -796,7 +809,7 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       e.corpseTimer = 9999;
       e.inCombat = false;
     }
-    expect(sim.harvestNode('ore_eastbrook_1', undefined, pid)).toBe(true);
+    expect(sim.harvestNode(T1_VEIN, undefined, pid)).toBe(true);
     // Tier-1 tool at a tier-1 node in band 0: the base 2.5s cast, no
     // tool-tier reduction (a tier-4 read would shave 1.2s).
     expect(p.castTotal).toBeCloseTo(2.5, 5);
@@ -837,10 +850,11 @@ describe('the harvest boundary enforces the wield gate (the re-minted deny pins)
       noPlayer: true,
       world: VENDOR_TEST_WORLD,
     });
-    const { pid, meta } = miner(sim, 'ore_eastbrook_1');
+    const { pid, meta } = miner(sim, T1_VEIN);
     sim.addItem('thorium_mining_pick', 1, pid);
-    const t3 = GATHER_NODES.find((n) => n.id === 'ore_thornpeak_t3');
-    if (!t3) throw new Error('missing ore_thornpeak_t3');
+    // A Thornpeak vein site standing as grade 3 (osmium, tier 3).
+    const t3 = standSiteNode(sim, siteNodeId('ore', 'thornpeak_heights'), 3);
+    expect(t3.tier).toBe(3);
     meta.gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
     expect(harvestYieldItemId(meta, t3)).toBe('thorium_ore');
     meta.gatheringProficiency.mining = TIER4_TOOL_WIELD_PROFICIENCY;
@@ -1053,11 +1067,13 @@ describe('the gated tools are stocked somewhere a gated row can be seen', () => 
     // rule for its whole life and shipped green, and dropping a tier-3 axe onto
     // the Fenbridge counter would still ship green today. This arm is the upper
     // bound, and it holds for every current and future tool-stocking NPC.
+    // A site node's tier is the grade it stands as, so a zone's ground is every
+    // grade its mix can roll (siteGradesOf), never the row's static tier.
     const maxNodeTierInZone = new Map<string, number>();
     for (const node of GATHER_NODES) {
       maxNodeTierInZone.set(
         node.zoneId,
-        Math.max(maxNodeTierInZone.get(node.zoneId) ?? 0, node.tier),
+        Math.max(maxNodeTierInZone.get(node.zoneId) ?? 0, ...nodeTiersOf(node)),
       );
     }
     expect(maxNodeTierInZone.size).toBeGreaterThan(0);
@@ -1130,12 +1146,18 @@ describe('the gated tools are stocked somewhere a gated row can be seen', () => 
     expect(GATHER_NODES.length).toBeGreaterThan(0);
     let closest = Number.POSITIVE_INFINITY;
     let closestPair = '';
+    // A site node can stand on any of its surveyed spots (professions/
+    // wood_trees.ts), so every spot is a place a harvest can happen.
     for (const npc of gatedStockists) {
       for (const node of GATHER_NODES) {
-        const d = Math.hypot(node.pos.x - npc.pos.x, node.pos.z - npc.pos.z);
-        if (d < closest) {
-          closest = d;
-          closestPair = `${npc.id} to ${node.id}`;
+        const spots = isSiteNodeId(node.id) ? woodSiteSpots(node.id) : [node.pos];
+        expect(spots.length, node.id).toBeGreaterThan(0);
+        for (const spot of spots) {
+          const d = Math.hypot(spot.x - npc.pos.x, spot.z - npc.pos.z);
+          if (d < closest) {
+            closest = d;
+            closestPair = `${npc.id} to ${node.id}`;
+          }
         }
       }
     }

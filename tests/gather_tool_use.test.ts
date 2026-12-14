@@ -5,15 +5,15 @@
 // hook composes (gatherToolProfessionFor / nearestGatherNodeForProfession).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   gatherToolProfessionFor,
   nearestGatherNodeForProfession,
 } from '../src/game/gather_tool_use';
-import { GATHER_NODES, ITEMS } from '../src/sim/data';
+import { ITEMS } from '../src/sim/data';
 import { Sim } from '../src/sim/sim';
-import { GATHER_CAST_ID } from '../src/sim/types';
-import { terrainHeight } from '../src/sim/world';
+import { GATHER_CAST_ID, type GatherNodeDef, INTERACT_RANGE } from '../src/sim/types';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
 function makeWorld() {
   return new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true });
@@ -25,19 +25,31 @@ function mustEntity(sim: Sim, pid: number) {
   return entity;
 }
 
-function mustNode(nodeId: string) {
-  const node = GATHER_NODES.find((n) => n.id === nodeId);
-  if (!node) throw new Error(`missing node ${nodeId}`);
-  return node;
-}
+// Two Eastbrook vein sites. A site node stands on one surveyed spot as one grade
+// (professions/wood_trees.ts), so a fixture stands it first (grade 1: copper, tool
+// tier 1) and then teleports onto where it lives now.
+const VEIN_1 = siteNodeId('ore', 'eastbrook_vale', 1);
+const VEIN_2 = siteNodeId('ore', 'eastbrook_vale', 2);
 
 function teleportOntoNode(sim: Sim, pid: number, nodeId: string) {
-  const node = mustNode(nodeId);
-  const p = mustEntity(sim, pid);
-  p.pos.x = node.pos.x;
-  p.pos.z = node.pos.z;
-  p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-  p.prevPos = { ...p.pos };
+  standSiteNode(sim, nodeId, 1);
+  placeAtHarvestSpot(sim, pid, nodeId);
+}
+
+// Surveyed vein sites never share a spot inside INTERACT_RANGE, so the
+// ready-versus-nearer tiebreak cannot be staged on real spots. This stages it on
+// the live list itself: vein 2 is reported standing exactly INTERACT_RANGE from
+// vein 1 (inclusive reach) through the one read every harvest path uses
+// (WoodTreeState.liveNodes), so the scan, the cast start and the completion all
+// see the same world.
+function standVein2BesideVein1(sim: Sim) {
+  const v1 = standSiteNode(sim, VEIN_1, 1);
+  const v2 = standSiteNode(sim, VEIN_2, 1);
+  const beside: GatherNodeDef = { ...v2, pos: { x: v1.pos.x, z: v1.pos.z + INTERACT_RANGE } };
+  const real = sim.woodTrees.liveNodes.bind(sim.woodTrees);
+  vi.spyOn(sim.woodTrees, 'liveNodes').mockImplementation((moves) =>
+    real(moves).map((n) => (n.id === VEIN_2 ? beside : n)),
+  );
 }
 
 function despawnMobs(sim: Sim) {
@@ -67,7 +79,7 @@ describe('useGatherToolItem via Sim.useItem (the sim command body)', () => {
   it('using a pick beside a ready vein starts the standard gather cast, draw-free', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
-    teleportOntoNode(sim, pid, 'ore_eastbrook_1');
+    teleportOntoNode(sim, pid, VEIN_1);
     sim.addItem('copper_mining_pick', 1, pid);
     despawnMobs(sim);
     let draws = 0;
@@ -80,27 +92,52 @@ describe('useGatherToolItem via Sim.useItem (the sim command body)', () => {
     const p = mustEntity(sim, pid);
     expect(p.castingAbility).toBe(GATHER_CAST_ID);
     expect(p.castTotal).toBe(2.5); // a tier-1 pick at a tier-1 vein: base cast
-    expect(p.gatherCastNodeId).toBe('ore_eastbrook_1');
+    expect(p.gatherCastNodeId).toBe(VEIN_1);
     expect(draws).toBe(0); // draws happen at completion, never at the click
   });
 
   it('prefers a ready node over a nearer one still respawning for this player', () => {
-    // ore_eastbrook_1 (-20,153) and ore_eastbrook_2 (-23,157) sit exactly
-    // 5yd apart, so standing ON node 1 keeps node 2 at INTERACT_RANGE
-    // (inclusive). Harvest node 1, then click the pick again from the same
-    // spot: the respawning node 1 is nearer, the ready node 2 must win.
+    // Vein 2 stands exactly INTERACT_RANGE from vein 1 (inclusive), so standing
+    // ON vein 1 keeps both in reach. Harvest vein 1, then click the pick again
+    // from the same spot: the spent vein 1 is nearer, the ready vein 2 must win.
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
-    teleportOntoNode(sim, pid, 'ore_eastbrook_1');
+    standVein2BesideVein1(sim);
+    placeAtHarvestSpot(sim, pid, VEIN_1);
+    sim.addItem('copper_mining_pick', 1, pid);
+    despawnMobs(sim);
+    sim.useItem('copper_mining_pick', pid);
+    expect(mustEntity(sim, pid).gatherCastNodeId).toBe(VEIN_1);
+    completeCastNow(sim, pid);
+    expect(sim.nodeHarvestableByMeFor(VEIN_1, pid)).toBe(false);
+    sim.useItem('copper_mining_pick', pid);
+    const p = mustEntity(sim, pid);
+    expect(p.castingAbility).toBe(GATHER_CAST_ID);
+    expect(p.gatherCastNodeId).toBe(VEIN_2);
+  });
+
+  it('with only a spent vein in reach, the pick still targets it and is refused', () => {
+    // The fallback arm on real surveyed ground: one vein in reach, already
+    // worked this life. The scan still picks it (never gatherToolNoNode) and the
+    // harvest gate answers "not respawned", with no new cast.
+    const sim = makeWorld();
+    const pid = sim.addPlayer('warrior', 'Prospector');
+    teleportOntoNode(sim, pid, VEIN_1);
     sim.addItem('copper_mining_pick', 1, pid);
     despawnMobs(sim);
     sim.useItem('copper_mining_pick', pid);
     completeCastNow(sim, pid);
-    expect(sim.nodeHarvestableByMeFor('ore_eastbrook_1', pid)).toBe(false);
+    sim.drainEvents();
     sim.useItem('copper_mining_pick', pid);
-    const p = mustEntity(sim, pid);
-    expect(p.castingAbility).toBe(GATHER_CAST_ID);
-    expect(p.gatherCastNodeId).toBe('ore_eastbrook_2');
+    const events = sim.drainEvents();
+    expect(events.some((ev) => ev.type === 'gatherToolNoNode')).toBe(false);
+    expect(
+      events.some(
+        (ev) =>
+          ev.type === 'error' && ev.text === 'This resource node has not respawned for you yet.',
+      ),
+    ).toBe(true);
+    expect(mustEntity(sim, pid).castingAbility).toBeNull();
   });
 
   it('no matching node in reach: one text-free gatherToolNoNode, no cast, zero draws, item kept', () => {
@@ -125,7 +162,7 @@ describe('useGatherToolItem via Sim.useItem (the sim command body)', () => {
   it('a wrong-profession tool beside a vein reports no timber in reach, never a harvest', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
-    teleportOntoNode(sim, pid, 'ore_eastbrook_1');
+    teleportOntoNode(sim, pid, VEIN_1);
     sim.addItem('handaxe', 1, pid);
     despawnMobs(sim);
     sim.drainEvents();
@@ -138,7 +175,7 @@ describe('useGatherToolItem via Sim.useItem (the sim command body)', () => {
   it('a dead player gets the harvest gate answer, not a scan result', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
-    teleportOntoNode(sim, pid, 'ore_eastbrook_1');
+    teleportOntoNode(sim, pid, VEIN_1);
     sim.addItem('copper_mining_pick', 1, pid);
     despawnMobs(sim);
     mustEntity(sim, pid).dead = true;
@@ -154,7 +191,7 @@ describe('useGatherToolItem via Sim.useItem (the sim command body)', () => {
   it('re-clicking the pick mid-cast answers busy and keeps the running cast', () => {
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'Prospector');
-    teleportOntoNode(sim, pid, 'ore_eastbrook_1');
+    teleportOntoNode(sim, pid, VEIN_1);
     sim.addItem('copper_mining_pick', 1, pid);
     despawnMobs(sim);
     sim.useItem('copper_mining_pick', pid);
@@ -214,28 +251,53 @@ describe('gatherToolProfessionFor (the client hook item filter)', () => {
 });
 
 describe('nearestGatherNodeForProfession (the client hook node pick)', () => {
-  const AT_NODE_1 = { x: -20, z: 153 }; // ore_eastbrook_1; node 2 is exactly 5yd away
+  // The live list the client mirrors (IWorld.gatherNodes): vein 1 standing where
+  // the player is, vein 2 standing exactly INTERACT_RANGE away (inclusive reach).
+  const sim = makeWorld();
+  const V1 = standSiteNode(sim, VEIN_1, 1);
+  const AT_NODE_1 = { x: V1.pos.x, z: V1.pos.z };
+  const V2: GatherNodeDef = {
+    ...standSiteNode(sim, VEIN_2, 1),
+    pos: { x: V1.pos.x, z: V1.pos.z + INTERACT_RANGE },
+  };
+  const LIVE: readonly GatherNodeDef[] = [V1, V2];
 
-  function fakeWorld(pos: { x: number; z: number }, readyIds: (id: string) => boolean) {
+  function fakeWorld(
+    pos: { x: number; z: number },
+    readyIds: (id: string) => boolean,
+    gatherNodes: readonly GatherNodeDef[] = LIVE,
+  ) {
     return {
       player: { pos: { x: pos.x, y: 0, z: pos.z } },
       nodeHarvestableByMe: readyIds,
+      gatherNodes,
     } as Parameters<typeof nearestGatherNodeForProfession>[0];
   }
 
   it('picks the nearest matching node when everything is ready', () => {
     const world = fakeWorld(AT_NODE_1, () => true);
-    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe('ore_eastbrook_1');
+    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe(VEIN_1);
   });
 
   it('prefers a ready node over a nearer respawning one', () => {
-    const world = fakeWorld(AT_NODE_1, (id) => id !== 'ore_eastbrook_1');
-    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe('ore_eastbrook_2');
+    const world = fakeWorld(AT_NODE_1, (id) => id !== VEIN_1);
+    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe(VEIN_2);
   });
 
   it('falls back to the nearest respawning node when nothing is ready', () => {
     const world = fakeWorld(AT_NODE_1, () => false);
-    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe('ore_eastbrook_1');
+    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe(VEIN_1);
+  });
+
+  it('reads the live list: a resting vein is never picked, even on its own spot', () => {
+    const world = fakeWorld(AT_NODE_1, () => true, [V2]);
+    expect(nearestGatherNodeForProfession(world, 'mining')?.id).toBe(VEIN_2);
+    expect(
+      nearestGatherNodeForProfession(
+        fakeWorld(AT_NODE_1, () => true, []),
+        'mining',
+      ),
+    ).toBe(null);
   });
 
   it('returns null out of range and for professions with no matching node type', () => {

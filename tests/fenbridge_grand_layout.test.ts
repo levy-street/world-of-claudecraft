@@ -15,6 +15,7 @@ import { loadPublishedMap, MAP_SEED } from '../src/sim/maps/eastbrook_rebuild.ge
 import { PLAYER_MAX_CLIMB_SLOPE } from '../src/sim/pathfind';
 import { distancePointToObb, localToWorld, type Obb2 } from '../src/sim/placed_town_kit';
 import { isInTownZone } from '../src/sim/professions/focus';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { isResting } from '../src/sim/progression/xp';
 import { GRAVE_COUNT, GRAVE_RADIUS, graveOffset } from '../src/sim/prop_layout';
 import { Sim } from '../src/sim/sim';
@@ -286,11 +287,18 @@ describe('the grand Fenbridge buildings', () => {
     for (const building of BUILDINGS.filter((candidate) => candidate !== chapel)) {
       expect(distancePointToObb(ledger, building.reach), building.id).toBeGreaterThan(5);
     }
-    // ...and every gather node near town keeps clear of the eaves
-    const nearNodes = GATHER_NODES.filter((node) => Math.hypot(node.pos.x, node.pos.z - 303) <= 60);
-    expect(nearNodes.length).toBeGreaterThan(0);
-    for (const node of nearNodes) {
-      expect(nearestBox(node.pos, REACHES), node.id).toBeGreaterThan(2);
+    // ...and every spot a gather node may stand on near town keeps clear of the
+    // eaves. Site nodes move between surveyed spots (professions/wood_trees.ts), so
+    // every spot is checked; the survey keeps them out of the town itself, so the
+    // ring reaches 100 yards to take in the nearest sites.
+    const nearSpots = GATHER_NODES.flatMap((node) =>
+      woodSiteSpots(node.id)
+        .filter((spot) => Math.hypot(spot.x, spot.z - 303) <= 100)
+        .map((spot) => ({ id: `${node.id} at ${spot.x},${spot.z}`, spot })),
+    );
+    expect(nearSpots.length).toBeGreaterThan(0);
+    for (const { id, spot } of nearSpots) {
+      expect(nearestBox(spot, REACHES), id).toBeGreaterThan(2);
     }
   });
 

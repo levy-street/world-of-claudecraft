@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { GATHER_NODES } from '../src/sim/content/gather_nodes';
+import { ORE_SITES_PER_ZONE } from '../src/sim/content/ore_sites';
 import { ZONE1_CAMPS, ZONE1_QUESTS, ZONE1_ZONE } from '../src/sim/content/zone1';
 import { en } from '../src/ui/i18n.resolved.generated/en';
 
@@ -42,6 +44,27 @@ describe('zone1 quest text direction (issue #2680)', () => {
     const resolved = en.entities.quests.q_prof_intro.text;
     expect(resolved).toContain('Copper Dig, northeast of town');
     expect(resolved).not.toContain('Copper Dig, northwest of town');
+  });
+
+  it("says the veins are spread across the Vale, as the ore sites are, in Odell's quest text", () => {
+    // The gathering site rework spread the Vale's veins over its ore sites
+    // (content/ore_sites.ts, one vein per site, sites all over the zone), so
+    // the old "veins in the rocks around the Copper Dig" sent a new miner to
+    // one corner. The Dig stays named (and compass-checked above) as the best
+    // known of them; the count stays the objective's own.
+    const quest = ZONE1_QUESTS.q_prof_intro;
+    const sites = GATHER_NODES.filter((n) => n.zoneId === 'eastbrook_vale' && n.type === 'ore');
+    expect(sites).toHaveLength(ORE_SITES_PER_ZONE);
+    expect(ORE_SITES_PER_ZONE).toBeGreaterThan(1);
+    const resolved = en.entities.quests.q_prof_intro.text;
+    for (const text of [quest.text, resolved]) {
+      expect(text).toContain('ore veins spread across Eastbrook Vale');
+      expect(text).not.toContain('veins in the rocks around the Copper Dig');
+      expect(text).toContain('work 5 of them');
+    }
+    expect(quest.objectives).toEqual([
+      { type: 'gather', nodeType: 'ore', count: 5, label: 'Ore vein harvested' },
+    ]);
   });
 
   // Re-anchored 2026-08 with the owner's bandit reunification: the two bandit

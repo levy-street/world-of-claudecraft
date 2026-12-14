@@ -66,8 +66,8 @@ const DRESS_LOW_SCALE_BOOST = 1.08;
 // set earns the same compensation. A plain low session takes medium-parity
 // dressing density; leanFoliage alone keeps only the LIGHTER lean knobs
 // (model set, variants, deco filter, tint softening).
-export function dressStep(): number {
-  return GFX.denseDressing ? DRESS_STEP_LOW : DRESS_STEP_HIGH;
+export function dressStep(dense: boolean = GFX.denseDressing): number {
+  return dense ? DRESS_STEP_LOW : DRESS_STEP_HIGH;
 }
 
 function dressKindFor(biome: BiomeId, r: number): DressKind {
@@ -188,7 +188,7 @@ export function tooSteep(x: number, z: number, seed: number): boolean {
   return Math.hypot(hx, hz) / (2 * GRASS_SLOPE_EPS) > GRASS_MAX_SLOPE;
 }
 
-export function generateDressing(seed: number): DressingSpot[] {
+export function generateDressing(seed: number, dense: boolean = GFX.denseDressing): DressingSpot[] {
   const out: DressingSpot[] = [];
   const activeContent = getActiveWorldContent();
   // The render-side twin of sim/ground_dressing.ts generateGroundDressing, and
@@ -199,8 +199,8 @@ export function generateDressing(seed: number): DressingSpot[] {
   // placements now sitting on top of them.
   if (activeContent.decorationsMode === 'empty') return out;
   const xHalf = WORLD_MAX_X - 16;
-  const step = dressStep();
-  const scaleBoost = GFX.denseDressing ? DRESS_LOW_SCALE_BOOST : 1;
+  const step = dressStep(dense);
+  const scaleBoost = dense ? DRESS_LOW_SCALE_BOOST : 1;
   for (let gx = -xHalf; gx < xHalf; gx += step) {
     for (let gz = WORLD_MIN_Z + 16; gz < WORLD_MAX_Z - 16; gz += step) {
       const r = hashAt(gx, gz, 41);
@@ -208,7 +208,7 @@ export function generateDressing(seed: number): DressingSpot[] {
       // the Evergarden takes NO random dressing: every bush there belongs to
       // an authored parterre arrangement (appended after this scatter loop)
       if (biome === 'garden') continue;
-      const density = DRESS_DENSITY[biome] * (GFX.denseDressing ? DRESS_DENSITY_LOW_SCALE : 1);
+      const density = DRESS_DENSITY[biome] * (dense ? DRESS_DENSITY_LOW_SCALE : 1);
       if (r > density) continue;
       const x = gx + (hashAt(gx, gz, 42) - 0.5) * step;
       const z = gz + (hashAt(gx, gz, 43) - 0.5) * step;

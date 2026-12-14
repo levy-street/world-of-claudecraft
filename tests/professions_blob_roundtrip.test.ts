@@ -30,6 +30,7 @@ const PROFESSIONS_BLOB_FIELDS = [
   'gatheringProficiency',
   'toolEffectSlots',
   'nodeHarvestCooldowns',
+  'nodeHarvestStamp',
   'craftSkills',
   'knownRecipes',
   'equipmentInstance',
@@ -47,7 +48,7 @@ const PROFESSIONS_BLOB_FIELDS = [
   'farmPlots',
 ] as const;
 
-const NODE = GATHER_NODES.find((n) => n.type === 'herb' && n.zoneId === 'eastbrook_vale');
+const NODE = GATHER_NODES.find((n) => n.type === 'ore' && n.zoneId === 'eastbrook_vale');
 if (!NODE) throw new Error('no eastbrook herb node in content');
 
 /** A player exercising every professions field with a non-default value

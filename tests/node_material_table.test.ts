@@ -59,7 +59,10 @@ const EXPECTED_MATRIX: Record<GatherNodeType, Record<(typeof ZONES)[number], str
     galecrest: 'elderwood_log',
     palmreach: 'elderwood_log',
     evergarden: 'elderwood_log',
-    farshore_isle: 'ashwood_log',
+    // Ironbark since the tree-site rework: Farshore's tree mix is 90/10
+    // Ironbark/Ashwood like Eastbrook's (content/wood_sites.ts), so its zone
+    // fallback row names the wood most of its trees stand as.
+    farshore_isle: 'ironbark_log',
   },
   herb: {
     eastbrook_vale: 'silverleaf_herb',

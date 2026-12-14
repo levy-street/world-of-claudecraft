@@ -95,6 +95,7 @@ import {
   ROD_RECIPES,
 } from '../src/sim/content/recipes';
 import { RELIQUARY_PAGES } from '../src/sim/content/reliquary';
+import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
 import {
   TIER2_TOOL_GATE_PROFICIENCY,
   TIER3_TOOL_GATE_PROFICIENCY,
@@ -185,7 +186,7 @@ import {
   FINDER_DECLINE_COOLDOWN_SECONDS,
   FINDER_PROPOSAL_SECONDS,
 } from '../src/sim/social/dungeon_finder';
-import { CONSUME_DURATION, type DeedDef, DT } from '../src/sim/types';
+import { CONSUME_DURATION, type DeedDef, DT, type GatherNodeType } from '../src/sim/types';
 import { SYSTEM_EVENTS } from '../src/ui/calendar_view';
 import { DEED_IMAGE_IDS } from '../src/ui/deed_image_ids';
 import { entityTranslationKey } from '../src/ui/entity_i18n';
@@ -2940,27 +2941,54 @@ describe('Guide professions gathering accuracy', () => {
         expect(row.toolTier).toBe(row.tier);
         const zone = ZONES.find((z) => z.name === row.zone);
         expect(zone, `node row zone "${row.zone}" is not a real zone`).toBeDefined();
-        const simCount = simNodes.filter(
-          (n) => n.zoneId === zone?.id && n.tier === row.tier,
-        ).length;
-        expect(row.count).toBe(simCount);
+        if (isSiteNodeType(typeFor[g.id] as GatherNodeType)) {
+          // A site kind (trees, veins): a zone's sites split over one row per
+          // grade (each grade its own tier, by the zone mix), summing to the
+          // zone's site count.
+          const simCount = simNodes.filter((n) => n.zoneId === zone?.id).length;
+          const listed = (g.nodes ?? [])
+            .filter((r) => r.zone === row.zone)
+            .reduce((sum, r) => sum + r.count, 0);
+          expect(listed, `${row.zone} ${g.id} sites`).toBe(simCount);
+        } else {
+          // A static kind (herb patches): one row per authored tier, counting
+          // exactly the zone's rows of that tier (the base rule).
+          const simCount = simNodes.filter(
+            (n) => n.zoneId === zone?.id && n.tier === row.tier,
+          ).length;
+          expect(row.count, `${row.zone} ${g.id} tier ${row.tier}`).toBe(simCount);
+        }
       }
-      // Re-minted from 120 alongside the node-count expansion: the wiki prints
-      // this straight out of NODE_HARVEST_TABLE, and the two moved together so
-      // the per-zone harvest ceiling stayed flat (gathering.ts).
-      expect(g.respawnSeconds).toBe(240);
+      if (isSiteNodeType(typeFor[g.id] as GatherNodeType)) {
+        // Trees and veins have no respawn number: each is worked once per
+        // gatherer while it stands.
+        expect(g.respawnSeconds).toBeUndefined();
+      } else {
+        // Herb patches keep the flat static respawn the wiki prints straight out
+        // of NODE_HARVEST_TABLE (re-minted from 120 alongside the node-count
+        // expansion, so the per-zone harvest ceiling stayed flat).
+        expect(g.respawnSeconds).toBe(240);
+      }
     }
-    // Spot pin: Thornpeak ships two tier-3 nodes per gathering type. Was one,
-    // and doubled with the respawn so a tier-3 gatherer's rate held; the number
-    // matters here because tier 3 is the only tier that finishes the climb to
-    // proficiency 100.
+    // Per kind, so the branches above are each exercised: logging and mining
+    // are site kinds, herbalism is static, in this build.
+    expect(SITE_NODE_TYPES).toEqual(['wood', 'ore']);
+    // Spot pin (static herbs): Thornpeak ships two tier-3 herb patches, doubled
+    // with the respawn so a tier-3 gatherer's rate held; tier 3 is the only tier
+    // that finishes the climb to proficiency 100.
+    const herbalism = GUIDE_PROF_GATHERING.find((g) => g.id === 'herbalism');
+    const herbT3 = herbalism?.nodes?.find((n) => n.zone === 'Thornpeak Heights' && n.tier === 3);
+    expect(herbT3?.count).toBe(2);
+    expect(herbT3?.toolTier).toBe(3);
+    // Spot pin (site veins): Thornpeak's eight vein sites stand as osmium 85% of
+    // the time (ORE_ZONES mix 0/15/85), which the wiki lists as 7 osmium veins.
     const mining = GUIDE_PROF_GATHERING.find((g) => g.id === 'mining');
-    const t3 = mining?.nodes?.find((n) => n.tier === 3);
+    const t3 = mining?.nodes?.find((n) => n.zone === 'Thornpeak Heights' && n.tier === 3);
     expect(t3).toEqual({
       zone: 'Thornpeak Heights',
       tier: 3,
       toolTier: 3,
-      count: 2,
+      count: 7,
       material: 'Osmium Ore',
     });
   });

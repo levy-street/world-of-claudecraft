@@ -74,6 +74,7 @@ import {
   attachDeferredFaceDecals,
   ensureSkinTexture,
   farSourceMaterials,
+  hasMainhandSwapTarget,
   heldPropHolders,
   modularFarBake,
   peekModularFarBake,
@@ -532,6 +533,8 @@ function shadowOnlyMat(): THREE.Material {
 // the blade's long axis measured from the grip) and how quickly it ramps in.
 const WEAPON_AURA_TIP_START = 0.55;
 const WEAPON_AURA_TIP_RAMP = 0.35;
+
+const TREE_CHOP_CLIPS = ['1H_Melee_Attack_Chop', '1H_Chop', '1H_Chop_Single', '2H_Chop'];
 
 /** A private clone of the weapon mesh geometry carrying an RGBA vertex-color
  *  ramp: opaque white at the blade tip fading to alpha 0 toward the grip, so
@@ -3159,6 +3162,16 @@ export class CharacterVisual {
     }
   }
 
+  /** One overhead chop at a tree (tree_chopping.ts): the rig's own one-hand chop, at an
+   *  unhurried pace. Returns its seconds, 0 on a rig without one or while it is dead. */
+  playChop(): number {
+    if (this.deadLock) return 0;
+    const clip = TREE_CHOP_CLIPS.find((name) => this.action(name));
+    if (!clip) return 0;
+    this.playOneShot(clip, 1);
+    return this.action(clip)?.getClip().duration ?? 0;
+  }
+
   /** Bladed Gyre is instant, so it uses one short body spin instead of the
    *  held Bladestorm channel pose. Repeated AoE hits only refresh the timer. */
   playWhirl(abilityId?: string): void {
@@ -4527,7 +4540,7 @@ export class CharacterVisual {
     if (ownPropsShown !== fixedHandPropsShown(this.bareWhenUnarmed, weaponItemId)) {
       return this.reattachAllHeld();
     }
-    if (!this.def.weaponSlots?.length) return null;
+    if (!hasMainhandSwapTarget(this.def)) return null;
     return this.reattachHeldWeapon();
   }
 

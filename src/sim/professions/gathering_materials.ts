@@ -58,7 +58,7 @@ export const NODE_MATERIAL_TABLE: Record<GatherNodeType, Record<string, NodeMate
     galecrest: { itemId: 'elderwood_log', qtyByRarity: MATERIAL_QTY_BY_RARITY },
     palmreach: { itemId: 'elderwood_log', qtyByRarity: MATERIAL_QTY_BY_RARITY },
     evergarden: { itemId: 'elderwood_log', qtyByRarity: MATERIAL_QTY_BY_RARITY },
-    farshore_isle: { itemId: 'ashwood_log', qtyByRarity: MATERIAL_QTY_BY_RARITY },
+    farshore_isle: { itemId: 'ironbark_log', qtyByRarity: MATERIAL_QTY_BY_RARITY },
   },
   herb: {
     eastbrook_vale: { itemId: 'silverleaf_herb', qtyByRarity: MATERIAL_QTY_BY_RARITY },

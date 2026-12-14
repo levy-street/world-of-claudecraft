@@ -8,8 +8,8 @@
     "Cat Form fixed-cadence auto-attack: 1.0s swing timer, normalized mainhand weapon roll",
     "bear-form control swinging at half the equipped weapon speed on the same loadout"
   ],
-  "draws": 1493,
-  "drawDigest": "66ba649d",
+  "draws": 1494,
+  "drawDigest": "31605526",
   "frames": [
     {
       "tick": 0,
@@ -384,8 +384,8 @@
       "state": "d7788fa7",
       "events": "741638a5",
       "rng": {
-        "draws": 1288,
-        "digest": "8a71350d"
+        "draws": 1289,
+        "digest": "b98d7f1b"
       }
     },
     {
@@ -395,8 +395,8 @@
       "state": "7a92a890",
       "events": "741638a5",
       "rng": {
-        "draws": 1360,
-        "digest": "dac3f4b6"
+        "draws": 1362,
+        "digest": "62c7390d"
       }
     },
     {
@@ -406,8 +406,8 @@
       "state": "7a92a890",
       "events": "741638a5",
       "rng": {
-        "draws": 1360,
-        "digest": "dac3f4b6"
+        "draws": 1362,
+        "digest": "62c7390d"
       },
       "label": "after-swings",
       "players": [
@@ -921,8 +921,8 @@
       "state": "c8a38594",
       "events": "741638a5",
       "rng": {
-        "draws": 1420,
-        "digest": "a34ee4f0"
+        "draws": 1422,
+        "digest": "21b51f01"
       }
     },
     {
@@ -932,8 +932,8 @@
       "state": "9fb519cf",
       "events": "741638a5",
       "rng": {
-        "draws": 1493,
-        "digest": "66ba649d"
+        "draws": 1494,
+        "digest": "31605526"
       }
     },
     {
@@ -943,8 +943,8 @@
       "state": "9fb519cf",
       "events": "741638a5",
       "rng": {
-        "draws": 1493,
-        "digest": "66ba649d"
+        "draws": 1494,
+        "digest": "31605526"
       },
       "label": "final",
       "players": [

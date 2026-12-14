@@ -1,6 +1,8 @@
 // Studio-movable gameplay objects (src/sim/moved_objects.ts): farm beds,
-// practice dummies, gather nodes and dungeon doors keep their ids and spawn
-// slots and only change position per map. Every arm below pins one read site
+// practice dummies and dungeon doors keep their ids and spawn slots and only
+// change position per map. Trees and veins are site nodes that pick their own
+// ground: a saved move of one is a retired key and moves nothing. Herbs are static
+// gather rows in this stage and move like any other object. Every arm below pins one read site
 // against a moved position, plus the built-in identity contract: a world that
 // moves nothing reads the very shipped tables, so the built-in world cannot
 // drift.
@@ -49,9 +51,10 @@ import {
 } from '../src/sim/moved_objects';
 import { plantCrop } from '../src/sim/professions/farming';
 import { gatherNodeById } from '../src/sim/professions/gathering';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { DOOR_ARCH_JAMB_X } from '../src/sim/prop_layout';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
-import type { SimEvent, WorldContent } from '../src/sim/types';
+import type { GatherNodeDef, SimEvent, WorldContent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 
 const BED = 'bed_eastbrook_1';
@@ -277,11 +280,30 @@ describe('moved objects: practice dummies', () => {
   });
 });
 
-describe('moved objects: gather nodes', () => {
-  const node = GATHER_NODES.find((n) => n.type === 'ore');
-  if (!node) throw new Error('no ore node');
+describe('moved objects: gather nodes (site nodes ignore moves, static herbs move)', () => {
+  // Trees and veins are site nodes (professions/wood_trees.ts): each picks its own
+  // ground among its site's surveyed spots, so the Studio can no longer move one.
+  // Shipped maps still carry `gatherNode:` moves from the old static trees and veins;
+  // those are retired keys and must change nothing: no row, no live node, no reach, no
+  // collider. Herbs are static rows in this stage, so a herb move applies as on base.
+  const pick = (type: GatherNodeDef['type']): GatherNodeDef => {
+    const row = GATHER_NODES.find((n) => n.type === type);
+    if (!row) throw new Error(`no ${type} row`);
+    return row;
+  };
+  const node = pick('ore');
+  const tree = pick('wood');
+  const herb = pick('herb');
+  const goneHerb = GATHER_NODES.find((n) => n.type === 'herb' && n.id !== herb.id);
+  if (!goneHerb) throw new Error('no second herb row');
   const target = { x: node.pos.x + 30, z: node.pos.z + 12 };
-  const moves = freezeObjectMoves({ [objectMoveKey('gatherNode', node.id)]: target });
+  const herbTarget = { x: herb.pos.x + 6, z: herb.pos.z - 4 };
+  const moves = freezeObjectMoves({
+    [objectMoveKey('gatherNode', node.id)]: target,
+    [objectMoveKey('gatherNode', tree.id)]: { x: tree.pos.x - 40, z: tree.pos.z, rotY: 1 },
+    [objectMoveKey('gatherNode', herb.id)]: { ...herbTarget, rotY: 0.5 },
+    [objectMoveKey('gatherNode', goneHerb.id)]: { ...goneHerb.pos, removed: true },
+  });
 
   it('memoizes only on deep-frozen content, and hands out frozen answers', () => {
     // ONE table: the data merge re-exports the deep-frozen content table, so
@@ -292,43 +314,111 @@ describe('moved objects: gather nodes', () => {
     expect(Object.isFrozen(GATHER_NODES[0].pos)).toBe(true);
     const nodes = gatherNodesFor(moves, GATHER_NODES);
     expect(Object.isFrozen(nodes)).toBe(true);
-    const moved = nodes.find((n) => n.id === node.id);
+    expect(nodes).toBe(gatherNodesFor(moves, GATHER_NODES));
+    const moved = nodes.find((n) => n.id === herb.id);
     expect(Object.isFrozen(moved)).toBe(true);
     expect(Object.isFrozen(moved?.pos)).toBe(true);
-    // A record frozen on the outside with a live entry is never memoized:
-    // each read resolves afresh, so an entry mutated in place shows at once.
-    const entry = { x: 1, z: 2 };
-    const shallow = Object.freeze({ [objectMoveKey('gatherNode', node.id)]: entry });
+    // A record frozen on the outside with a live entry is never memoized: each
+    // read resolves afresh, so a herb entry mutated in place shows at once, while a
+    // mutated vein entry still moves nothing.
+    const herbEntry = { x: 1, z: 2 };
+    const veinEntry = { x: 1, z: 2 };
+    const shallow = Object.freeze({
+      [objectMoveKey('gatherNode', herb.id)]: herbEntry,
+      [objectMoveKey('gatherNode', node.id)]: veinEntry,
+    });
     const a = gatherNodesFor(shallow, GATHER_NODES);
     expect(gatherNodesFor(shallow, GATHER_NODES)).not.toBe(a);
-    entry.x = 9;
-    expect(gatherNodesFor(shallow, GATHER_NODES).find((n) => n.id === node.id)?.pos.x).toBe(9);
+    herbEntry.x = 9;
+    veinEntry.x = 9;
+    const fresh = gatherNodesFor(shallow, GATHER_NODES);
+    expect(fresh.find((n) => n.id === herb.id)?.pos.x).toBe(9);
+    expect(fresh.find((n) => n.id === node.id)).toBe(node);
     // A different table never answers from another table's memo entry.
     const copy = [...GATHER_NODES];
     expect(gatherNodesFor(moves, copy)).not.toBe(nodes);
     expect(gatherNodesFor(moves, copy)).toEqual(nodes);
   });
 
-  it('resolves the moved node in place, keeping order and every other row', () => {
+  it('a retired move of a tree or vein leaves its shipped row in place', () => {
     const nodes = gatherNodesFor(moves, GATHER_NODES);
-    expect(nodes).toBe(gatherNodesFor(moves, GATHER_NODES));
-    expect(nodes).toHaveLength(GATHER_NODES.length);
-    expect(nodes.map((n) => n.id)).toEqual(GATHER_NODES.map((n) => n.id));
-    const moved = nodes.find((n) => n.id === node.id);
-    expect(moved).toEqual({ ...node, pos: target });
+    // A move and a move with a facing: neither applies to a site row.
+    for (const shipped of [node, tree]) {
+      expect(nodes.find((n) => n.id === shipped.id)).toBe(shipped);
+      expect(gatherNodeById(shipped.id, moves)).toBe(shipped);
+      expect(gatherNodeById(shipped.id)).toBe(shipped);
+    }
     expect(node.pos).not.toEqual(target);
-    expect(gatherNodeById(node.id, moves)?.pos).toEqual(target);
-    expect(gatherNodeById(node.id)).toBe(node);
+    // Every untouched row is the shipped row itself.
+    for (const row of nodes) {
+      if (row.id !== herb.id) expect(row).toBe(GATHER_NODES.find((n) => n.id === row.id));
+    }
+    // A site removal is retired too.
+    const siteGone = gatherNodesFor(
+      freezeObjectMoves({ [objectMoveKey('gatherNode', node.id)]: { ...node.pos, removed: true } }),
+      GATHER_NODES,
+    );
+    expect(siteGone).toHaveLength(GATHER_NODES.length);
   });
 
-  it('the harvest command measures its reach from the moved node', () => {
-    const ore = GATHER_NODES.find((n) => n.id === 'ore_eastbrook_1');
-    if (!ore) throw new Error('no ore_eastbrook_1');
-    const spot = { x: ore.pos.x + 7, z: ore.pos.z + 3 };
-    const world = movedWorld({ [objectMoveKey('gatherNode', ore.id)]: spot });
+  it('a static herb row moves in place and a removed herb leaves every table', () => {
+    const nodes = gatherNodesFor(moves, GATHER_NODES);
+    expect(nodes).toHaveLength(GATHER_NODES.length - 1);
+    expect(nodes.map((n) => n.id)).toEqual(
+      GATHER_NODES.filter((n) => n.id !== goneHerb.id).map((n) => n.id),
+    );
+    expect(nodes.find((n) => n.id === herb.id)).toEqual({ ...herb, pos: herbTarget, rotY: 0.5 });
+    expect(herb.pos).not.toEqual(herbTarget);
+    expect(gatherNodeById(herb.id, moves)?.pos).toEqual(herbTarget);
+    expect(gatherNodeById(herb.id)).toBe(herb);
+    expect(nodes.some((n) => n.id === goneHerb.id)).toBe(false);
+  });
+
+  it('the harvest command measures its reach from the live node, never the retired move', () => {
+    const world = movedWorld({ [objectMoveKey('gatherNode', node.id)]: target });
     const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true, world });
+    const plain = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true });
+    // The moved world grows the very same live nodes as the built-in one.
+    expect(sim.gatherNodes).toEqual(plain.gatherNodes);
     const pid = sim.addPlayer('warrior', 'Gatherer');
     sim.addItem('copper_mining_pick', 1, pid); // bare hands never harvest
+    for (const e of sim.entities.values()) {
+      if (e.kind === 'mob') e.dead = true;
+    }
+    sim.woodTrees.hold(node.id, 0, 1);
+    const live = sim.gatherNodes.find((n) => n.id === node.id);
+    if (!live) throw new Error(`${node.id} did not stand`);
+    expect(live.pos).toEqual(woodSiteSpots(node.id)[0]);
+    expect(Math.hypot(live.pos.x - target.x, live.pos.z - target.z)).toBeGreaterThan(5);
+    const errors = (): string[] =>
+      sim
+        .tick()
+        .filter((e): e is Extract<SimEvent, { type: 'error' }> => e.type === 'error')
+        .map((e) => e.text);
+    const p = sim.entities.get(pid);
+    if (!p) throw new Error('no player');
+    const stand = (x: number, z: number) => {
+      p.pos.x = x;
+      p.pos.z = z;
+      p.pos.y = terrainHeight(x, z, sim.cfg.seed);
+      p.prevPos = { ...p.pos };
+    };
+    stand(target.x, target.z);
+    expect(sim.harvestNode(node.id, undefined, pid)).toBe(false);
+    expect(errors()).toContain('Too far away.');
+    stand(live.pos.x, live.pos.z);
+    const ok = sim.harvestNode(node.id, undefined, pid);
+    expect(errors()).toEqual([]);
+    expect(ok).toBe(true);
+    expect(p.gatherCastNodeId).toBe(node.id);
+  });
+
+  it('the harvest command measures a static herb reach from its moved spot', () => {
+    const spot = { x: herb.pos.x + 7, z: herb.pos.z + 3 };
+    const world = movedWorld({ [objectMoveKey('gatherNode', herb.id)]: spot });
+    const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true, world });
+    const pid = sim.addPlayer('warrior', 'Gatherer');
+    sim.addItem('gathering_sickle', 1, pid); // bare hands never harvest
     for (const e of sim.entities.values()) {
       if (e.kind === 'mob') e.dead = true;
     }
@@ -345,32 +435,44 @@ describe('moved objects: gather nodes', () => {
       p.pos.y = terrainHeight(x, z, sim.cfg.seed);
       p.prevPos = { ...p.pos };
     };
-    stand(ore.pos.x, ore.pos.z);
-    expect(sim.harvestNode(ore.id, undefined, pid)).toBe(false);
+    stand(herb.pos.x, herb.pos.z);
+    expect(sim.harvestNode(herb.id, undefined, pid)).toBe(false);
     expect(errors()).toContain('Too far away.');
     stand(spot.x, spot.z);
-    const ok = sim.harvestNode(ore.id, undefined, pid);
+    const ok = sim.harvestNode(herb.id, undefined, pid);
     expect(errors()).toEqual([]);
     expect(ok).toBe(true);
-    expect(p.gatherCastNodeId).toBe(ore.id);
+    expect(p.gatherCastNodeId).toBe(herb.id);
   });
 
-  it('the active world reads the moved node, and its collider travels with it', () => {
+  it('the active world reads the shipped site rows and the moved herb, and no collider appears at a move', () => {
     const near = (x: number, z: number): Collider[] =>
       queryOpenWorldColliders(20061, x - 0.5, z - 0.5, x + 0.5, z + 0.5, []).filter(
         (c) => c.type === 'circle' && Math.hypot(c.x - x, c.z - z) < 0.01,
       );
-    setActiveWorldContent(movedWorld({ [objectMoveKey('gatherNode', node.id)]: target }));
+    setActiveWorldContent(
+      movedWorld({
+        [objectMoveKey('gatherNode', node.id)]: target,
+        [objectMoveKey('gatherNode', herb.id)]: herbTarget,
+      }),
+    );
     invalidateStaticColliders();
     try {
-      expect(gatherNodesInActiveWorld().find((n) => n.id === node.id)?.pos).toEqual(target);
-      expect(near(target.x, target.z)).toHaveLength(1);
-      expect(near(node.pos.x, node.pos.z)).toHaveLength(0);
+      const active = gatherNodesInActiveWorld();
+      expect(active).toHaveLength(GATHER_NODES.length);
+      for (const [i, row] of active.entries()) {
+        if (row.id === herb.id) expect(row.pos).toEqual(herbTarget);
+        else expect(row).toBe(GATHER_NODES[i]);
+      }
+      expect(near(target.x, target.z)).toHaveLength(0);
+      // Herbs stay soft (prop_layout.ts GATHER_NODE_BODIES): no body at either spot.
+      expect(near(herbTarget.x, herbTarget.z)).toHaveLength(0);
     } finally {
       setActiveWorldContent(null);
       invalidateStaticColliders();
     }
-    expect(near(node.pos.x, node.pos.z)).toHaveLength(1);
+    // A site node has no static body at all: it moves, and the collider grid does not.
+    expect(near(node.pos.x, node.pos.z)).toHaveLength(0);
   });
 });
 

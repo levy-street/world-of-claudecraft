@@ -664,10 +664,9 @@ function staticWorldColliders(seed: number): Collider[] {
     });
   }
 
-  // Gather nodes: the renderer draws every node's GLB at a fixed spot whether
-  // or not it is ready to harvest, so ore veins and wood piles are permanent
-  // solid, standable bodies; herb clusters stay soft vegetation on purpose
-  // (GATHER_NODE_BODIES). INTERACT_RANGE (5) dwarfs the radii, so collision
+  // Gather nodes with a body (GATHER_NODE_BODIES): static ore and wood rows only.
+  // Herb clusters stay soft vegetation on purpose, and site nodes move
+  // (content/site_kinds.ts). INTERACT_RANGE (5) dwarfs the radii, so collision
   // never pushes a gatherer out of harvesting reach.
   for (const node of gatherNodesInActiveWorld()) {
     const nodeBody = GATHER_NODE_BODIES[node.type];
