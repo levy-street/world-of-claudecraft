@@ -5799,7 +5799,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Giữ để tích tụ màn băng giá ngày càng rộng, rồi thả ra thành hình nón. Tích tụ lâu hơn sẽ đạt xa hơn và gây nhiều sát thương hơn. Tất cả kẻ thù bị trúng sẽ bị làm chậm 50% trong 4 giây; tích tụ tối đa còn cố định chúng trong 1 giây. (Băng)',
   'entities.abilities.glacial_front.name': 'Tiền Tuyến Băng Hà',
   'entities.abilities.glacial_spike.description':
-    'Triệu hồi một gai băng khổng lồ, tiêu hao 5 Băng Nhọn để gây {damage} sát thương Băng và đóng băng mục tiêu tại chỗ trong 4 giây. (Băng)',
+    "Triệu hồi một gai băng, tiêu hao 5 Băng Nhọn để gây {damage} sát thương Băng, đóng băng mục tiêu tại chỗ trong 4 giây và đặt Winter's Chill lên mục tiêu trong 5 giây: 2 phép thuật tương thích tiếp theo sẽ coi mục tiêu như bị đóng băng, kể cả khi hiệu ứng đóng băng không trúng. (Băng)",
   'entities.abilities.ice_lance.description':
     'Phóng một mảnh băng gây {damage} sát thương Băng, nhân ba lần với mục tiêu đang đóng băng. Tiêu hao Fingers of Frost hoặc một điện tích Cơn Lạnh Mùa Đông để coi mục tiêu như đang đóng băng. (Băng)',
   'entities.abilities.ice_lance.name': 'Thương Băng',

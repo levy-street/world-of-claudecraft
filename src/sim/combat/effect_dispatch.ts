@@ -4474,8 +4474,9 @@ export function runEffects(
   }
 
   // Frost mage post-impact rider (combat/frost_mage.ts): frostbolt rolls its
-  // two procs (committed frost only, so no existing golden moves); Flurry
-  // plants Winter's Chill on its surviving target. Inert for everyone else.
+  // two procs (committed frost only, so no existing golden moves); Flurry and
+  // Rimeneedle plant Winter's Chill on their surviving target. Inert for
+  // everyone else.
   frostMageAfterCast(ctx, p, meta, ability, target);
   benisonAfterAbility(ctx, p, meta, target, ability.id);
   doctrineAfterAbility(ctx, p, meta, target, ability.id);

@@ -5,8 +5,8 @@
 // The loop: Rimelance (frostbolt) impacts roll the two procs. Fingers of
 // Frost (up to 2 stacks) lets an Ice Lance treat its target as frozen.
 // Brain Freeze makes the next Flurry instant and cooldown-free;
-// Flurry's impact plants Winter's Chill (2 charges) on the target, and each
-// charge lets one compatible spell treat the target as frozen. "Frozen"
+// Flurry's impact (and Rimeneedle's) plants Winter's Chill (2 charges) on the
+// target, and each charge lets one compatible spell treat the target as frozen. "Frozen"
 // pays off through Shatter's +50% spell crit chance plus Ice Lance's own 3x
 // damage.
 //
@@ -208,18 +208,28 @@ export function frostMageOnSpellHit(
   for (let i = 0; i < FROSTQUENCH_2PC_CRIT_BONUS_ICICLES; i++) gainIcicle(ctx, p);
 }
 
-/** Plant Winter's Chill (2 charges, 5s) on the target: Flurry's impact rider.
- *  applyAura's refresh-by-id keeps one debuff per target (a re-plant restores
- *  it to full charges). Frostquench 4pc: wearers plant 3 charges instead of 2
- *  on BOTH branches; the debuff tooltip prints the live charge count, so the
- *  wearer reads 3 dynamically. Draws no rng either way. */
-export function applyWintersChill(ctx: SimContext, p: Entity, target: Entity): void {
-  const charges = wearsSetBonus(ctx, p, 'frostquench', 4)
-    ? FROSTQUENCH_4PC_WINTERS_CHILL_CHARGES
-    : WINTERS_CHILL_CHARGES;
+/** Plant Winter's Chill (2 charges, 5s) on the target: the impact rider of
+ *  Flurry and Rimeneedle.
+ *  applyAura's refresh-by-id keeps one debuff per target (a Winterlash
+ *  re-plant restores it to full charges). Frostquench 4pc: wearers' Winterlash
+ *  plants 3 charges instead of 2 on BOTH branches; the debuff tooltip prints
+ *  the live charge count, so the wearer reads 3 dynamically. A Rimeneedle
+ *  plant (`rimeneedle`) is outside the set text ("Winterlash plants 3"), so it
+ *  always plants the base 2 and only TOPS UP a live chill: it never lowers a
+ *  4pc Winterlash's 3 charges. Draws no rng either way. */
+export function applyWintersChill(
+  ctx: SimContext,
+  p: Entity,
+  target: Entity,
+  opts: { rimeneedle?: boolean } = {},
+): void {
+  const charges =
+    !opts.rimeneedle && wearsSetBonus(ctx, p, 'frostquench', 4)
+      ? FROSTQUENCH_4PC_WINTERS_CHILL_CHARGES
+      : WINTERS_CHILL_CHARGES;
   const existing = target.auras.find((a) => a.id === 'winters_chill');
   if (existing) {
-    existing.charges = charges;
+    existing.charges = opts.rimeneedle ? Math.max(existing.charges ?? 0, charges) : charges;
     existing.remaining = WINTERS_CHILL_DURATION;
     existing.duration = WINTERS_CHILL_DURATION;
     existing.sourceId = p.id;
@@ -354,7 +364,8 @@ export function refundFlitstep(p: Entity, seconds: number): void {
 }
 
 /** Post-impact rider, called once at the end of runEffects: frostbolt rolls
- *  its two procs; Flurry plants Winter's Chill on its (surviving) target.
+ *  its two procs; Flurry and Rimeneedle plant Winter's Chill on their
+ *  (surviving) target.
  *  Inert for anything that is not a committed-frost mage cast. */
 export function frostMageAfterCast(
   ctx: SimContext,
@@ -376,6 +387,11 @@ export function frostMageAfterCast(
     if (isCommittedFrost(ctx, meta)) gainIcicle(ctx, p);
   } else if (ability.id === 'flurry' && isCommittedFrost(ctx, meta)) {
     if (target && !target.dead) applyWintersChill(ctx, p, target);
+  } else if (ability.id === 'glacial_spike' && isCommittedFrost(ctx, meta)) {
+    // Rimeneedle plants it too: its own root never lands on a crowd-control
+    // immune target (raid bosses), but Winter's Chill is not crowd control, so
+    // the spike still sets up two Shattered Ice Lances there.
+    if (target && !target.dead) applyWintersChill(ctx, p, target, { rimeneedle: true });
   }
 }
 

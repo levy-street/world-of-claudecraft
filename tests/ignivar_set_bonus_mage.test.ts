@@ -418,6 +418,31 @@ describe("Frostquench 4pc: Winterlash plants 3 Winter's Chill charges, up from 2
     expect(chill.charges).toBe(FROSTQUENCH_4PC_WINTERS_CHILL_CHARGES);
     expect(mob.auras.filter((a) => a.id === 'winters_chill')).toHaveLength(1);
   });
+
+  // The set text names Winterlash only: a wearer's Rimeneedle plants the base 2,
+  // and its top-up never lowers a live 3-charge Winterlash chill.
+  it("a wearer's Rimeneedle plants the base 2 and never lowers a 3-charge chill", () => {
+    const sim = liveMage(462, 'frost');
+    equipSet(sim, 'frostquench', 4);
+    const meta = expectDefined(sim.ctx.players.get(sim.player.id));
+    const spike = expectDefined(ABILITIES.glacial_spike);
+
+    const fresh = addHostileMob(sim);
+    frostMageAfterCast(sim.ctx, sim.player, meta, spike, fresh);
+    expect(fresh.auras.find((a) => a.id === 'winters_chill')?.charges).toBe(WINTERS_CHILL_CHARGES);
+
+    const chilled = addHostileMob(sim, 5);
+    frostMageAfterCast(sim.ctx, sim.player, meta, expectDefined(ABILITIES.flurry), chilled);
+    frostMageAfterCast(sim.ctx, sim.player, meta, spike, chilled);
+    expect(chilled.auras.find((a) => a.id === 'winters_chill')?.charges).toBe(
+      FROSTQUENCH_4PC_WINTERS_CHILL_CHARGES,
+    );
+    // A part-spent chill is topped back up to the base 2.
+    const chill = expectDefined(chilled.auras.find((a) => a.id === 'winters_chill'));
+    chill.charges = 1;
+    frostMageAfterCast(sim.ctx, sim.player, meta, spike, chilled);
+    expect(chill.charges).toBe(WINTERS_CHILL_CHARGES);
+  });
 });
 
 describe('the wearer literals against the authored copy', () => {
