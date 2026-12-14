@@ -1,7 +1,10 @@
 import * as THREE from 'three';
+import { ECHO_ID } from '../sim/voidsong';
+import type { AbilityVfxFx } from './ability_vfx';
 import { loadTexture, releaseTexture } from './assets/loader';
 import { registerDeferredPreload } from './assets/preload';
-import { tagCastVfxEngine } from './cast_vfx_family';
+import { CAST_VFX_ENGINE, tagCastVfxEngine } from './cast_vfx_family';
+import type { CastVfxReadiness } from './cast_vfx_readiness_core';
 import { registerContextRestoreReset } from './context_restore_registry';
 import {
   type DrainLifeParticleKind,
@@ -42,6 +45,7 @@ import {
   pointSpriteBoundingRadius,
   spriteEarlyRejectRadiusSq,
 } from './vfx_pool_core';
+import { emitGrace, GRACE_RUNE, GRACE_SPARKS, GRACE_WAVE } from './voidsong_vfx_core';
 
 // Spell & ambience particle system. One pooled THREE.Points cloud drawn with
 // additive blending; projectiles are lightweight emitters that home on their
@@ -2259,8 +2263,56 @@ export class Vfx {
     if (!spellEffectsMuted()) this.burst(at, school, count, power);
   }
 
-  spellHealGlow(targetId: number): void {
-    if (!spellEffectsMuted(targetId)) this.healGlow(targetId);
+  spellHealGlow(
+    targetId: number,
+    abilityId?: string,
+    floor?: Pick<AbilityVfxFx, 'decalXZ' | 'groundYAt' | 'ringAt'>,
+    gate?: Pick<CastVfxReadiness, 'ready'>,
+  ): void {
+    if (spellEffectsMuted(targetId)) return;
+    if (abilityId !== ECHO_ID) {
+      this.healGlow(targetId);
+      return;
+    }
+    const at = this.anchor(targetId, 0);
+    if (!at) return;
+    const { x, z } = at;
+    // Ground pools wait for their shaders. The boot-warmed particle cloud
+    // can already show the glints on the first heal after entering a world.
+    if (floor && gate?.ready(CAST_VFX_ENGINE)) {
+      const ground = floor.groundYAt(x, z);
+      floor.decalXZ(x, z, GRACE_RUNE.radius, GRACE_RUNE.color, 'rune', GRACE_RUNE.duration);
+      floor.ringAt(
+        x,
+        ground + GRACE_WAVE.lift,
+        z,
+        GRACE_WAVE.radius,
+        GRACE_WAVE.duration,
+        GRACE_WAVE.color,
+        GRACE_WAVE.intensity,
+        false,
+      );
+    }
+    const tint = new THREE.Color();
+    emitGrace(
+      this.scaledCount(GRACE_SPARKS),
+      (sprite, color, size, life, dx, dy, dz, vx, vy, vz, gravity, rot) => {
+        this.spawn(
+          x + dx,
+          at.y + dy,
+          z + dz,
+          vx,
+          vy,
+          vz,
+          tint.setHex(color).multiplyScalar(hdr(2)),
+          size,
+          life,
+          gravity,
+          SPR[sprite],
+          rot,
+        );
+      },
+    );
   }
 
   spellBuffSwirl(targetId: number, color?: number): void {

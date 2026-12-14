@@ -161,9 +161,18 @@ function manifest(): CompletionManifest {
   return JSON.parse(readFileSync(manifestPath, 'utf8')) as CompletionManifest;
 }
 
-function itemConsistencyManifest(): ItemConsistencyManifest {
-  return JSON.parse(readFileSync(itemConsistencyManifestPath, 'utf8')) as ItemConsistencyManifest;
+function replacementManifestAt(file: string): ItemConsistencyManifest {
+  const value = JSON.parse(readFileSync(file, 'utf8'));
+  validateAcceptedArtManifest(value);
+  return value as ItemConsistencyManifest;
 }
+
+const replacements = {
+  'item-art-consistency-2026-08-09': replacementManifestAt(itemConsistencyManifestPath),
+  'voidsong-mace-2026-12-13': replacementManifestAt(
+    path.join(repoRoot, 'docs/achievements/voidsong-mace-2026-12-13/accepted-art.json'),
+  ),
+};
 
 function assertPinnedFile(asset: {
   runtimeUrl: string;
@@ -183,7 +192,9 @@ function resolvedCompletionAssetPin(asset: ManifestAsset): {
   acceptedSha256: string;
   acceptedBytes: number;
 } {
-  const replacementManifest = itemConsistencyManifest();
+  const batchId =
+    asset.id === 'voidsong_dirk' ? 'voidsong-mace-2026-12-13' : 'item-art-consistency-2026-08-09';
+  const replacementManifest = replacements[batchId];
   const supersession = replacementManifest.supersedes.find(({ itemId }) => itemId === asset.id);
   if (!supersession) return asset;
 
@@ -201,7 +212,7 @@ function resolvedCompletionAssetPin(asset: ManifestAsset): {
   const replacement = replacementManifest.assets.find(({ id }) => id === asset.id);
   expect(replacement, `${asset.id} replacement asset`).toBeDefined();
   expect(supersession.replacement, `${asset.id} current replacement pin`).toEqual({
-    batchId: 'item-art-consistency-2026-08-09',
+    batchId,
     acceptedSha256: replacement?.acceptedSha256,
     acceptedBytes: replacement?.acceptedBytes,
     generationReport: replacement?.generationReport,
@@ -415,7 +426,7 @@ describe('v0.36 placeholder-art completion evidence', () => {
       asset.acceptedSha256 = resolved.acceptedSha256;
       asset.acceptedBytes = resolved.acceptedBytes;
     }
-    expect(resolvedSupersessions).toBe(4);
+    expect(resolvedSupersessions).toBe(5);
     const report = await auditIconAssets({ manifest: currentManifest, repoRoot });
     expect(report.summary).toMatchObject({
       ok: true,

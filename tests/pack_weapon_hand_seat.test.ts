@@ -29,8 +29,8 @@ type Vec3 = [number, number, number];
 type Tri = [Vec3, Vec3, Vec3];
 type Hand = 'r' | 'l';
 
-/** The pack sets: starter, field, rare, epic. */
-const PACK = /_(starter|field|rare|epic)(_|$)/;
+/** The pack sets and the legendary weapons using the same grip convention. */
+const PACK = /_(starter|field|rare|epic|legendary)(_|$)/;
 /** Every pack weapon the attach path seats with a family grip. Shields seat on the forearm
  *  and the hunter's crossbow on the kit crossbow's node (their own tests). */
 const KEYS = Object.keys(KAYKIT_WEAPON_ACCESSORY)
@@ -212,6 +212,7 @@ describe('pack weapons in the hand', () => {
   it('covers every pack weapon an item draws', () => {
     const drawn = new Set(Object.values(ITEM_WEAPON_VARIANTS).filter((key) => PACK.test(key)));
     expect(drawn.size).toBeGreaterThan(50);
+    expect(KEYS).toContain('hammer_legendary_voidsong');
     for (const key of drawn) expect(KEYS, key).toContain(key);
     for (const key of KEYS) expect(meshes.get(key)?.length ?? 0, key).toBeGreaterThan(100);
   });

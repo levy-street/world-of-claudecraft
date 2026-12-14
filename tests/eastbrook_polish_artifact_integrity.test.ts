@@ -1438,7 +1438,7 @@ const ACCEPTED_POLISH_V2_METADATA_SHA256 =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'd17a1f224c2183ebaec1d3711ca026c477ba616f5c73939c6c71a770a9b0aa6c';
+  'cbebc784edc65277c4cb04214f666df23debf2efd3bae08f009acf59b39763e6';
 const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // Re-minted for the Studio town-dressing promotion: eastbrook_town.ts stands its micro batch
   // down under promotedScenery.authoredTownDressing. No capture was retaken.
@@ -1497,7 +1497,9 @@ const ACCEPTED_POLISH_V2_COMPOSITE_PROVENANCE =
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
   // Riftwalk event and reduced motion wiring changed renderer.ts. No capture was retaken.
-  'baa9768b553e2632f49c03c3b2bfdd4714e57b3d4c654302ea559dd3082572a6';
+  // v0.45.9 hotfix line: re-minted over the rift boss kit, Riftwalk and Voidsong renderer
+  // wiring together (remint_polish_provenance.mjs). No capture was retaken.
+  '3f0dc97fc5aacb4dce0d35a2e234516462345a77ee0763bdff67e6b4d04c4801';
 const ACCEPTED_POLISH_V2_METADATA = readJsonFile<CaptureMetadata>(ACCEPTED_POLISH_V2_METADATA_PATH);
 const ACCEPTED_POLISH_V2_PROVENANCE = ACCEPTED_POLISH_V2_METADATA.polishProvenance;
 const ACCEPTED_POLISH_V2_TOWN_CONTRACT = ACCEPTED_POLISH_V2_METADATA.records[0]?.townContract;
@@ -2906,7 +2908,7 @@ describe('Eastbrook polish performance and contact evidence', () => {
       // release/v0.45.3: recomputed from the swept evidence. No capture was retaken.
       // v0.45.4 graphics and dungeon loading optimizations in renderer.ts:
       // recomputed from the swept evidence. No capture was retaken.
-    ).toBe('0c504648713fae5420015cdef79cccf8e6702099f5be49ffcdad13ad6a5500a5');
+    ).toBe('beac9e6d80071de46227dd065787119a43886408541c11b9d846385b652500fb');
   });
 
   it('binds every historical after record to its accepted source and asset provenance', () => {

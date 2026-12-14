@@ -3881,6 +3881,8 @@ export const ja_JP: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "恩寵の残響",
+      "echo": "{name}は戦闘中にあなたが実際に回復したHPの{percent}%を最大{cap}まで蓄える。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。余った分は持ち越す。この回復ではクリティカルも他の効果の発動も起こらない。戦闘終了時、死亡時、またはメイスを外したときに蓄積量がリセットされる。",
       "onMeleeHit": "命中時に確率（{chance}%）：{effect}",
       "onSpellDamage": "ダメージ呪文で確率（{chance}%）：{effect}",
       "onHeal": "回復時に確率（{chance}%）：{effect}",
@@ -4754,6 +4756,7 @@ export const ja_JP: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "回復量の蓄積：{value}/{cap}。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。",
       "gourdlight": {
         "thatchbound": "オールド・サッチグリンに操られています。行動できず、最も近い味方のもとへ歩かされ、{every}秒ごとに{min}から{max}のダメージを与えます（レベル{level}の味方には最大{mult}倍）。最大HPの{pct}%に相当するダメージを受けるか、味方に解呪（魔法）されると早めに解除されます。"
       },
@@ -20880,7 +20883,7 @@ export const ja_JP: EnTranslations = {
         "name": "リフトの心臓"
       },
       "voidsong_dirk": {
-        "name": "ヴォイドソング、裂かれし帳の短剣"
+        "name": "ヴォイドソング、裂かれし帳の恩寵"
       },
       "wildheart_tuskblade": {
         "name": "ワイルドハートの牙大剣"

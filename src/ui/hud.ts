@@ -1001,7 +1001,7 @@ import { visibleVendorStock } from './vendor_stock_gate_core';
 import { nextVoicedYell, type VoicedYellState, voicedYellGain } from './voice_events';
 import { onWalletUiChange, walletConnectionView } from './wallet_balance';
 import { requestWalletVerify } from './wallet_verify_request';
-import { weaponProcEffectText } from './weapon_proc_text';
+import { voidsongTooltip, weaponProcEffectText } from './weapon_proc_text';
 import { weaponProcLines } from './weapon_proc_view';
 import { weaponTypeLabelKey } from './weapon_type_label';
 import { WeeklyQuestsWindow } from './weekly_quests_window';
@@ -6609,10 +6609,10 @@ export class Hud {
     return html;
   }
 
-  // Legendary "chance on action" procs: one green trigger line per proc, each
-  // wrapping its joined effect fragments. Reads ItemDef.weaponProcs through the
-  // pure weapon_proc_view core so the derived numbers stay unit-tested.
+  // Voidsong stores healing continuously. Other procs each roll a chance on action.
   private itemProcBlock(item: ItemDef): string {
+    const echo = voidsongTooltip(item.id);
+    if (echo) return `<div class="tt-green">${esc(echo)}</div>`;
     const lines = weaponProcLines(item.kind === 'weapon' ? item.weaponProcs : undefined);
     if (!lines.length) return '';
     let html = '';

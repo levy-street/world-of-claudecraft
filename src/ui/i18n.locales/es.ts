@@ -633,6 +633,8 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectMode': 'Seleccionar modo del medidor',
   'hud.meters.selectSegment': 'Seleccionar segmento de combate',
   'hud.meters.topAbility': 'Mejor: {name}',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Sanación acumulada: {value} de {cap}. Cada {interval} s sana a quien tenga el menor porcentaje de salud en tu grupo o banda en un radio de {range} m, incluyéndote.',
   'hudChrome.auraEffect.benisonPrayers':
     'Tu próximo Coro Sanador cura un {pct}% más y consume todas las acumulaciones.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6570,6 +6572,9 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Esta instancia está configurada en dificultad Normal. Usa Restablecer todas las instancias para iniciar una nueva partida Heroica.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Esta instancia está configurada en dificultad Heroica. Usa Restablecer todas las instancias para iniciar una nueva partida Normal.',
+  'hudChrome.itemProc.echoName': 'Eco de gracia',
+  'hudChrome.itemProc.echo':
+    '{name} acumula el {percent}% de la salud que restauras en combate, hasta un máximo de {cap}. Cada {interval} s sana a quien tenga el menor porcentaje de salud en tu grupo o banda en un radio de {range} m, incluyéndote. La sanación sobrante se conserva. Esta cura no puede ser crítica ni activar otros efectos. La reserva se pierde al salir de combate, morir o desequipar la maza.',
   'hudChrome.itemProc.attackSlow':
     'y ralentiza la velocidad de ataque del objetivo un {pct}% durante {duration} s',
   'hudChrome.itemProc.chainArc':
@@ -15648,7 +15653,7 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Piel Gruesa de Invierno',
   'entities.items.vigil_star_chart.name': 'Carta Estelar de la Vela',
   'entities.items.voidscar_handwraps.name': 'Vendas de Manos Cicatriz del Vacío',
-  'entities.items.voidsong_dirk.name': 'Canto del Vacío, Daga del Velo Escindido',
+  'entities.items.voidsong_dirk.name': 'Canto del Vacío, Gracia del Velo Escindido',
   'entities.items.voidweave_mantle.name': 'Manto de Tejido del Vacío',
   'entities.items.wickspun_treads.name': 'Botas Hiladas de Wick',
   'entities.items.widowsilk_skein.name': 'Madeja de Seda de Viuda',

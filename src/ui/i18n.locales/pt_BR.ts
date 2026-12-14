@@ -502,6 +502,8 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Melhor: {name}',
   'hud.system.respawnKeeperToll':
     'O Guardião Pálido reviveu você, mas isso tem um preço: o Tributo do Guardião drena seus atributos até que se dissipe.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Cura armazenada: {value} de {cap}. A cada {interval} s, cura o membro do grupo ou raide com a menor porcentagem de vida em um raio de {range} jardas, incluindo você.',
   'hudChrome.auraEffect.benisonPrayers':
     'Sua próxima Cura do Coro cura {pct}% mais e consome todas as cargas.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6709,6 +6711,9 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Esta instância está definida na dificuldade Normal. Use Redefinir todas as instâncias para iniciar uma nova sessão Heroica.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Esta instância está definida na dificuldade Heroica. Use Redefinir todas as instâncias para iniciar uma nova sessão Normal.',
+  'hudChrome.itemProc.echoName': 'Eco da Graça',
+  'hudChrome.itemProc.echo':
+    '{name} armazena {percent}% da vida que você restaura em combate, até o limite de {cap}. A cada {interval} s, cura o membro do grupo ou raide com a menor porcentagem de vida em um raio de {range} jardas, incluindo você. A cura que sobrar fica armazenada. Essa cura não pode ser crítica nem ativar outros efeitos. A reserva é zerada ao sair de combate, morrer ou desequipar a maça.',
   'hudChrome.itemProc.attackSlow':
     'e reduz a velocidade de ataque do alvo em {pct}% por {duration} s',
   'hudChrome.itemProc.chainArc':
@@ -15485,7 +15490,7 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Pelagem Invernal Espessa',
   'entities.items.vigil_star_chart.name': 'Carta Estelar da Vigília',
   'entities.items.voidscar_handwraps.name': 'Ataduras da Cicatriz do Vazio',
-  'entities.items.voidsong_dirk.name': 'Canto do Vazio, Adaga do Véu Rompido',
+  'entities.items.voidsong_dirk.name': 'Canto do Vazio, Graça do Véu Rompido',
   'entities.items.voidweave_mantle.name': 'Manto do Tecido do Vazio',
   'entities.items.wickspun_treads.name': 'Botas de Pavio Trançado',
   'entities.items.widowsilk_skein.name': 'Meada de Seda da Viúva',

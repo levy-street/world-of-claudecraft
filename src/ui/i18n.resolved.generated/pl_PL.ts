@@ -3881,6 +3881,8 @@ export const pl_PL: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Echo łaski",
+      "echo": "{name} gromadzi {percent}% zdrowia przywróconego przez ciebie w walce, maksymalnie {cap} pkt. Co {interval} sek. leczy członka grupy lub rajdu z najniższym procentem zdrowia w promieniu {range} jardów. Możesz to być również ty. Niewykorzystane leczenie pozostaje w zapasie. To leczenie nie może być krytyczne ani wywołać innych efektów. Zapas znika po zakończeniu walki, śmierci lub odłożeniu buławy.",
       "onMeleeHit": "Szansa przy trafieniu ({chance}%): {effect}",
       "onSpellDamage": "Szansa przy zaklęciach zadających obrażenia ({chance}%): {effect}",
       "onHeal": "Szansa przy leczeniu ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const pl_PL: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Zgromadzone leczenie: {value} z {cap}. Co {interval} sek. leczy członka grupy lub rajdu z najniższym procentem zdrowia w promieniu {range} jardów. Możesz to być również ty.",
       "gourdlight": {
         "thatchbound": "Stary Słomochichot pociąga za twoje sznurki. Nie możesz działać: podchodzisz do najbliższego sojusznika i uderzasz go co {every} s, zadając od {min} do {max} obrażeń (do {mult} razy więcej przeciw sojusznikowi na poziomie {level}). Efekt kończy się wcześniej, gdy otrzymasz obrażenia równe {pct}% maksymalnego zdrowia lub gdy sojusznik go rozproszy (magia)."
       },
@@ -20880,7 +20883,7 @@ export const pl_PL: EnTranslations = {
         "name": "Serce Szczeliny"
       },
       "voidsong_dirk": {
-        "name": "Pieśń Pustki, Sztylet Rozdartej Zasłony"
+        "name": "Pieśń Pustki, Łaska Rozdartej Zasłony"
       },
       "wildheart_tuskblade": {
         "name": "Kłowe Ostrze Dzikiego Serca"

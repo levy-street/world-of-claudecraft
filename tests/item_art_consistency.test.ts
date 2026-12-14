@@ -1079,9 +1079,21 @@ describe('item-art consistency accepted-art provenance', () => {
     // Recomputed over exactly the dated passIds set (not the live shipping
     // directory), so this stays a check on the frozen snapshot's own bytes.
     const shippingCatalogDigest = createHash('sha256');
+    const [mace] = readJson<{ supersedes: SupersessionRecord[] }>(
+      'docs/achievements/voidsong-mace-2026-12-13/accepted-art.json',
+    ).supersedes;
+    expect(mace.itemId).toBe('voidsong_dirk');
     for (const id of datedIds) {
       const bytes = readFileSync(path.join(repoRoot, `public/ui/items/${id}.webp`));
-      shippingCatalogDigest.update(`${id}\0${sha256(bytes)}\0${bytes.length}\n`);
+      // Verify the live mace, then reconstruct the dated digest with the original dagger.
+      if (id === mace.itemId) {
+        expect(sha256(bytes)).toBe(mace.replacement.acceptedSha256);
+        expect(bytes.length).toBe(mace.replacement.acceptedBytes);
+        const original = mace.previous.shipping;
+        shippingCatalogDigest.update(`${id}\0${original.sha256}\0${original.bytes}\n`);
+      } else {
+        shippingCatalogDigest.update(`${id}\0${sha256(bytes)}\0${bytes.length}\n`);
+      }
     }
     expect(verdict.evidence.shippingCatalogSha256).toBe(
       // Verified by recomputing the same digest over the merged working tree's
@@ -1614,8 +1626,9 @@ describe('item-art consistency accepted-art provenance', () => {
     // The membership weapon batch (membership-weapon-2026-10-14, PR 4281): 60.
     // Backlog replacements consolidate old owners into a net 21 additional batches; Lantern
     // Hall's seal and its horse's reins add two: 83.
-    // The Riftforged Band derived-icon batch adds one: 91.
-    expect(mapping.generatedBatches).toHaveLength(91);
+    // The Riftforged Band derived-icon batch adds one, and the Voidsong mace replaces its
+    // original dagger painting in a separate batch: 92.
+    expect(mapping.generatedBatches).toHaveLength(92);
     const batch = mapping.generatedBatches.find(({ batchId }) => batchId === BATCH_ID);
     expect(batch).toBeDefined();
     expect(batch).toMatchObject({

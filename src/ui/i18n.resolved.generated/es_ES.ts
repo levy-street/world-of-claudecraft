@@ -3881,6 +3881,8 @@ export const es_ES: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Eco de gracia",
+      "echo": "{name} acumula el {percent}% de la salud que restauras en combate, hasta un máximo de {cap}. Cada {interval} s sana a quien tenga el menor porcentaje de salud en tu grupo o banda en un radio de {range} m, incluyéndote. La sanación sobrante se conserva. Esta cura no puede ser crítica ni activar otros efectos. La reserva se pierde al salir de combate, morir o desequipar la maza.",
       "onMeleeHit": "Probabilidad al golpear ({chance}%): {effect}",
       "onSpellDamage": "Probabilidad con tus hechizos dañinos ({chance}%): {effect}",
       "onHeal": "Probabilidad con tus sanaciones ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const es_ES: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Sanación acumulada: {value} de {cap}. Cada {interval} s sana a quien tenga el menor porcentaje de salud en tu grupo o banda en un radio de {range} m, incluyéndote.",
       "gourdlight": {
         "thatchbound": "Viejo Thatchgrin tira de tus hilos. No puedes actuar: te obliga a caminar hacia tu aliado más cercano y golpearlo cada {every} s, infligiéndole de {min} a {max} de daño (hasta {mult} veces más contra un aliado de nivel {level}). Termina antes si recibes daño equivalente al {pct}% de tu salud máxima o si un aliado lo disipa (Magia)."
       },
@@ -20880,7 +20883,7 @@ export const es_ES: EnTranslations = {
         "name": "Corazón de la Brecha"
       },
       "voidsong_dirk": {
-        "name": "Canto del Vacío, Daga del Velo Escindido"
+        "name": "Canto del Vacío, Gracia del Velo Escindido"
       },
       "wildheart_tuskblade": {
         "name": "Hoja de Colmillo Wildheart"

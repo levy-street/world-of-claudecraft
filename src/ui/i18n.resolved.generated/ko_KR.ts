@@ -3881,6 +3881,8 @@ export const ko_KR: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "은총의 메아리",
+      "echo": "{name} 효과로 전투 중 자신이 실제로 회복시킨 생명력의 {percent}%를 최대 {cap}까지 저장합니다. {interval}초마다 {range}미터 내에서 자신을 포함한 파티원 또는 공격대원 중 남은 생명력 비율이 가장 낮은 한 명을 치유합니다. 남은 치유량은 유지됩니다. 이 치유는 극대화되지 않으며 다른 효과를 발동시키지 않습니다. 전투에서 벗어나거나 죽거나 둔기를 해제하면 저장량이 초기화됩니다.",
       "onMeleeHit": "적중 시 확률 ({chance}%): {effect}",
       "onSpellDamage": "피해 주문 시 확률 ({chance}%): {effect}",
       "onHeal": "치유 시 확률 ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const ko_KR: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "저장된 치유량은 {value}/{cap}입니다. {interval}초마다 {range}미터 내에서 자신을 포함한 파티원 또는 공격대원 중 남은 생명력 비율이 가장 낮은 한 명을 치유합니다.",
       "gourdlight": {
         "thatchbound": "올드 대치그린이 당신을 조종합니다. 행동할 수 없으며, 가장 가까운 아군에게 걸어가 {every}초마다 {min}~{max}의 피해를 줍니다 (레벨 {level} 아군에게는 최대 {mult}배). 최대 생명력의 {pct}%에 해당하는 피해를 받거나 아군이 해제하면 (마법) 일찍 끝납니다."
       },
@@ -20880,7 +20883,7 @@ export const ko_KR: EnTranslations = {
         "name": "균열의 심장"
       },
       "voidsong_dirk": {
-        "name": "공허의 노래, 찢겨진 장막의 단검"
+        "name": "공허의 노래, 찢겨진 장막의 은총"
       },
       "wildheart_tuskblade": {
         "name": "야생심장 엄니대검"

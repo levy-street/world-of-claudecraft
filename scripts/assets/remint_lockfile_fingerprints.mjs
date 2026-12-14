@@ -35,6 +35,7 @@ import { musterEffigySourceFingerprint } from './muster_effigy/source_fingerprin
 import { musterGrapnelSourceFingerprint } from './muster_grapnel/source_fingerprint.mjs';
 import { musterStandardSourceFingerprint } from './muster_standard/source_fingerprint.mjs';
 import { tankSourceFingerprint } from './terrorspark_groundshaker/source_fingerprint.mjs';
+import { voidsongSourceFingerprint } from './voidsong/source_fingerprint.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -89,6 +90,7 @@ const ASSETS = [
   { rel: 'public/models/vfx/balgath_boulder.glb', kind: 'balgathBoulder' },
   { rel: 'public/models/vfx/balgath_starwake.glb', kind: 'balgathStarwake' },
   { rel: 'public/models/weapons/craterglass_stave.glb', kind: 'craterglassStave' },
+  { rel: 'public/models/weapons/hammer_legendary_voidsong.glb', kind: 'voidsong' },
   { rel: 'public/models/vfx/guttered_eye.glb', kind: 'gutteredEye' },
   { rel: 'public/models/creatures/muster_effigy.glb', kind: 'musterEffigy' },
   { rel: 'public/models/weapons/muster_mallet.glb', kind: 'musterEffigy' },
@@ -152,6 +154,7 @@ const fps = {
   balgathBoulder: balgathBoulderSourceFingerprint(ROOT),
   balgathStarwake: balgathStarwakeSourceFingerprint(ROOT),
   craterglassStave: craterglassStaveSourceFingerprint(ROOT),
+  voidsong: voidsongSourceFingerprint(ROOT),
   gutteredEye: gutteredEyeSourceFingerprint(ROOT),
   musterCamp: musterCampSourceFingerprint(ROOT),
   musterEffigy: musterEffigySourceFingerprint(ROOT),

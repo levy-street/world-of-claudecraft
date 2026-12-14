@@ -14,7 +14,7 @@
     "mode": "composite-sha256",
     "algorithm": "sha256",
     "baselineRevision": "3ab740db453bd8b5858a52c304edc811c9d520ca",
-    "fingerprint": "baa9768b553e2632f49c03c3b2bfdd4714e57b3d4c654302ea559dd3082572a6",
+    "fingerprint": "3f0dc97fc5aacb4dce0d35a2e234516462345a77ee0763bdff67e6b4d04c4801",
     "components": {
       "townAsset": {
         "source": "scripts/assets/eastbrook_town/source_fingerprint.mjs",
@@ -43,7 +43,7 @@
         },
         "renderer": {
           "path": "src/render/renderer.ts",
-          "sha256": "3c690196be7ee8197da8dc90f210276190ef4a9cfd3fe3eb28375fe0e7cc5ebc"
+          "sha256": "bab32275c2f0bed611ef573d45cb2cf2fc96271b7dac69a807b9818bedc676ee"
         },
         "entityGroundSample": {
           "path": "src/render/entity_ground_sample.ts",

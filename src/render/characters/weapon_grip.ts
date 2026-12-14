@@ -151,6 +151,8 @@ export const WEAPON_GRIP_OVERRIDES: Record<string, WeaponGripOverride> = {
   // carries the bulk); the 180 yaw about the haft is the owner's final pick
   // for how the head reads at rest.
   hammer_varkhul: { rot: [0, 180, 0], rotOffhand: [0, 0, 0], scale: 1.66 },
+  // Face the amethyst away from the wearer in the idle pose.
+  hammer_legendary_voidsong: { rot: [0, 180, 0] },
   // The starter staff. Its file is turned head-up about the grip so the crook rides
   // over the shoulder in the carry (the carry reads the file, not this table). In the
   // HAND the owner wants the crook at the front end, so the hand alone turns it back.

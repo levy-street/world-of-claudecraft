@@ -450,8 +450,9 @@ describe('authored surfaces', () => {
     // the two Varkhul drops, the eight starter models, the 23 field models, the 50
     // rare models (37 pack finishes and 13 repaints of them) and the 27 epic models
     // plus Balgath's three on the v0.45.0 integration (the Foreman's Barrowmaul, the
-    // Shardpike and the Craterglass Stave)
-    expect(AUTHORED_HELD_MODELS.size).toBe(113);
+    // Shardpike and the Craterglass Stave) and Voidsong
+    expect(isAuthoredHeldModelUrl(itemWeaponModelUrl('voidsong_dirk') ?? '')).toBe(true);
+    expect(AUTHORED_HELD_MODELS.size).toBe(114);
   });
 
   it('flags exactly the replaced creature and mount rigs, never a player body', () => {

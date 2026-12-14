@@ -133,7 +133,7 @@ import {
 } from './combat/damage';
 import { druidEngineCombatState } from './combat/druid_engines';
 import { runEffects as runEffectsImpl } from './combat/effect_dispatch';
-import { collectEngagedPids } from './combat/engaged_combat';
+import { collectEngagedPids, updatePlayerCombatFlag } from './combat/engaged_combat';
 import { steerFearFromWalls } from './combat/fear_steering';
 import { applyIgnite } from './combat/fire_mage';
 import { frostMageChannelPulse } from './combat/frost_mage';
@@ -6051,7 +6051,7 @@ export class Sim {
     for (const meta of this.players.values()) {
       const p = this.entities.get(meta.entityId);
       if (p) {
-        p.inCombat = this.engagedPids.has(p.id) || p.combatTimer < 5;
+        updatePlayerCombatFlag(this.ctx, p);
         updatePaladinDevotion(p, DT, this.playerMods(meta).global.paladinSacredReserve > 0);
         druidEngineCombatState(this.ctx, p);
         updateHunterTick(this.ctx, p);

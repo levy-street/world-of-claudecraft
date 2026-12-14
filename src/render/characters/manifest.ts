@@ -2213,6 +2213,7 @@ export const ITEM_OFFHAND_MODELS: Readonly<Record<string, string>> = {
 export const AUTHORED_HELD_MODELS: ReadonlySet<string> = new Set([
   'balgath_barrowmaul_hammer', // Foreman's Barrowmaul (Balgath world-boss drop)
   'craterglass_stave', // Craterglass Stave (Balgath world-boss drop)
+  'hammer_legendary_voidsong', // Voidsong (S-rank Rift legendary)
   'hammer_varkhul', // Varkhul Forgebreaker (Ignivar raid legendary)
   'shardpike_spear', // Skerrit's Shardpike (Balgath quest tool)
   'varkhul_emberward', // Varkhul Emberward (Ignivar raid legendary)

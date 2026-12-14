@@ -3881,6 +3881,8 @@ export const tr_TR: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Lütfun Yankısı",
+      "echo": "{name}, savaşta yenilediğin sağlığın %{percent} kadarını en fazla {cap} puana kadar depolar. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir. Kullanılmayan şifa saklanır. Bu iyileştirme kritik olamaz ve başka etkileri tetikleyemez. Savaştan çıktığında, öldüğünde veya topuzu çıkardığında depo boşalır.",
       "onMeleeHit": "Vuruşta şans (%{chance}): {effect}",
       "onSpellDamage": "Hasar veren büyülerinde şans (%{chance}): {effect}",
       "onHeal": "İyileştirmelerinde şans (%{chance}): {effect}",
@@ -4754,6 +4756,7 @@ export const tr_TR: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Depolanan şifa: {value}/{cap}. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir.",
       "gourdlight": {
         "thatchbound": "Yaşlı Sırıtan Saman iplerini çekiyor. Hareket edemezsin: en yakın müttefikine yürütülür ve her {every} sn. bir ona {min} ila {max} hasar verirsin ({level}. seviye bir müttefiğe karşı {mult} katına kadar). Azami sağlığının %{pct} kadarına eşit hasar aldığında veya bir müttefikin etkisini kaldırdığında (Büyü) erken sona erer."
       },
@@ -20880,7 +20883,7 @@ export const tr_TR: EnTranslations = {
         "name": "Yarığın Kalbi"
       },
       "voidsong_dirk": {
-        "name": "Hiçlik Şarkısı, Yırtık Perdenin Hançeri"
+        "name": "Hiçlik Şarkısı, Yırtık Perdenin Lütfu"
       },
       "wildheart_tuskblade": {
         "name": "Yaban Yürek Diş Bıçağı"

@@ -592,7 +592,7 @@ describe('item-art audit builder', () => {
           evidence: {
             ...source.evidence,
             shippingCatalogSha256:
-              '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b'.repeat(64),
+              '9528a2079b6b0fb2b1dc116de7e4f06132db30e23e771688c90aad89a6bd1854'.repeat(64),
           },
         },
         build,
@@ -906,8 +906,9 @@ describe('item-art audit builder', () => {
       // RE-MEASURED for the Riftforged Band rows: its 66 derived paintings
       // (riftforged-band-derived-icons-2026-12-11) make 2257 / 2286 on 46 sheet
       // pages, sha and bytes straight from `--verify-only` on this tree.
-      catalogSha256: '1fef19552339d959c998326bf01a06d346840235191a4820a8754f12cbe80b16',
-      catalogBytes: 1232109,
+      // Then the Voidsong mace artwork and name, re-measured with --verify-only.
+      catalogSha256: '28c5729a31816f5af0ea2b8996ea89b138e54acaa7aae03a2e1eabcc4e37a461',
+      catalogBytes: 1232110,
       rendererFingerprint: '41f5404c4d6d9643c8f03b9d88a8546e44564cc03a1baabdd4a72cb9258a2da7',
       catalogCount: 2257,
       liveItemCount: 2286,
@@ -928,7 +929,7 @@ describe('item-art audit builder', () => {
         identity: 46,
       },
       sheetSetSha256: null,
-      shippingCatalogSha256: '102f1c224024f41a63aff35a7b59b3ca1e9894cf7b2537c2a45ecac0825ddba8',
+      shippingCatalogSha256: 'bcc5018313985957a44afe40fa2553cdbde2502c9129535c4d40ce3d18c04ff5',
       machineChecksPassed: true,
       verdict: null,
     });

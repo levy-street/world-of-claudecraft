@@ -4544,6 +4544,8 @@ export const hudChromeStrings = {
   // the ItemDef.weaponProcs data (see src/ui/weapon_proc_view.ts). One trigger
   // line wraps the joined effect fragments below it.
   itemProc: {
+    echoName: 'Echo of Grace',
+    echo: '{name} stores {percent}% of the health you restore in combat, up to {cap}. Every {interval} sec, it heals whoever has the lowest health percentage within {range} yards in your party or raid, including you. Unused healing stays stored. It cannot critically heal or trigger other effects. Leaving combat, dying or unequipping the mace clears it.',
     onMeleeHit: 'Chance on hit ({chance}%): {effect}',
     onSpellDamage: 'Chance on your damaging spells ({chance}%): {effect}',
     onHeal: 'Chance on your heals ({chance}%): {effect}',
@@ -5938,6 +5940,8 @@ export const hudChromeStrings = {
     },
   },
   auraEffect: {
+    voidsong_echo:
+      '{value} of {cap} healing stored. Every {interval} sec, heals you or the party or raid member with the lowest health percentage within {range} yards.',
     // Gourdlight Eve's encounter auras (src/ui/gourdlight_aura_effect.ts).
     gourdlight: {
       thatchbound:

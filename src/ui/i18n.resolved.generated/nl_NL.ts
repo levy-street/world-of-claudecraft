@@ -3881,6 +3881,8 @@ export const nl_NL: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Echo van genade",
+      "echo": "{name} slaat {percent}% van de gezondheid op die je tijdens gevechten herstelt, tot een maximum van {cap}. Geneest elke {interval} sec. het groeps- of raidlid met het laagste gezondheidspercentage binnen {range} yard. Dit kun je ook zelf zijn. Ongebruikte genezing blijft bewaard. Deze genezing kan niet kritiek zijn of andere effecten activeren. De voorraad verdwijnt wanneer je het gevecht verlaat, sterft of de strijdknots aflegt.",
       "onMeleeHit": "Kans bij treffer ({chance}%): {effect}",
       "onSpellDamage": "Kans bij je schadespreuken ({chance}%): {effect}",
       "onHeal": "Kans bij je genezingen ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const nl_NL: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Opgeslagen genezing: {value} van {cap}. Geneest elke {interval} sec. het groeps- of raidlid met het laagste gezondheidspercentage binnen {range} yard. Dit kun je ook zelf zijn.",
       "gourdlight": {
         "thatchbound": "Oude Thatchgrin trekt aan je touwtjes. Je kunt niets doen: je wordt naar je dichtstbijzijnde bondgenoot geleid en slaat die elke {every} sec. voor {min} tot {max} schade (tot {mult} keer zoveel tegen een bondgenoot van niveau {level}). Eindigt eerder als je schade gelijk aan {pct}% van je maximale gezondheid oploopt of als een bondgenoot het effect verdrijft (Magie)."
       },
@@ -20880,7 +20883,7 @@ export const nl_NL: EnTranslations = {
         "name": "Hart van de Rift"
       },
       "voidsong_dirk": {
-        "name": "Leegtelied, Dolk van de Gespleten Sluier"
+        "name": "Leegtelied, Genade van de Gespleten Sluier"
       },
       "wildheart_tuskblade": {
         "name": "Wildhart-Slagtandkling"

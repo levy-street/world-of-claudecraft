@@ -3881,6 +3881,8 @@ export const da_DK: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Nådens ekko",
+      "echo": "{name} lagrer {percent}% af det helbred, du genskaber i kamp, op til {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv. Ubrugt helbredelse gemmes. Denne helbredelse kan hverken være kritisk eller udløse andre effekter. Lageret tømmes, når du forlader kamp, dør eller lægger stridskøllen fra dig.",
       "onMeleeHit": "Chance ved træffer ({chance}%): {effect}",
       "onSpellDamage": "Chance ved dine skadevoldende besværgelser ({chance}%): {effect}",
       "onHeal": "Chance ved dine helbredelser ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const da_DK: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Lagret helbredelse: {value} af {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv.",
       "gourdlight": {
         "thatchbound": "Gamle Halmgrin trækker i dine snore. Du kan ikke handle: du føres til din nærmeste allierede og slår vedkommende hvert {every}. sek. for {min} til {max} skade (op til {mult} gange så meget mod en allieret på niveau {level}). Slutter tidligt, når du tager skade svarende til {pct}% af dit maksimale helbred, eller når en allieret ophæver effekten (magi)."
       },
@@ -20880,7 +20883,7 @@ export const da_DK: EnTranslations = {
         "name": "Riftens Hjerte"
       },
       "voidsong_dirk": {
-        "name": "Tomrumssang, Dolk fra Det Splittede Slør"
+        "name": "Tomrumssang, Nåde fra Det Splittede Slør"
       },
       "wildheart_tuskblade": {
         "name": "Vildhjerte-Stødtandsklinge"

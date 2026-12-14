@@ -29,6 +29,7 @@ import {
 import { BAND_OF_TRANSCENDENCE_NAME } from '../sim/rift/riftforged_band';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
+import { ECHO_NAME } from '../sim/voidsong';
 import { durationText } from './duration_text';
 import { tEntity } from './entity_i18n';
 import { localizeHearthstoneText } from './hearthstone_text_i18n';
@@ -27447,6 +27448,7 @@ export function localizeSimAuraName(name: string): string | null {
   if (trinketItemId) return tEntity({ kind: 'item', id: trinketItemId, field: 'name' });
   const namedAbilityId = ABILITY_NAMED_AURA_IDS[name];
   if (namedAbilityId) return tEntity({ kind: 'ability', id: namedAbilityId, field: 'name' });
+  if (name === ECHO_NAME) return t('hudChrome.itemProc.echoName');
   if (name === 'Condemnation') return t('hudChrome.warlock.doomLabel');
   if (name === 'Fate Threads') return t('hudChrome.warlock.fateThreadsLabel');
   if (name === 'Soul Fragments') return t('hudChrome.procOverlay.soulFragmentsMeter');

@@ -3881,6 +3881,8 @@ export const id_ID: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Gema Anugerah",
+      "echo": "{name} menyimpan {percent}% dari nyawa yang kamu pulihkan dalam pertempuran, hingga {cap}. Setiap {interval} detik, menyembuhkan anggota grup atau raid dengan persentase nyawa terendah dalam jarak {range} yard, termasuk dirimu. Sisa penyembuhan tetap tersimpan. Penyembuhan ini tidak bisa menjadi kritis atau memicu efek lain. Simpanan hilang saat kamu keluar dari pertempuran, mati, atau melepas gada.",
       "onMeleeHit": "Peluang saat memukul ({chance}%): {effect}",
       "onSpellDamage": "Peluang saat mantra kerusakanmu ({chance}%): {effect}",
       "onHeal": "Peluang saat penyembuhanmu ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const id_ID: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Penyembuhan tersimpan: {value} dari {cap}. Setiap {interval} detik, menyembuhkan anggota grup atau raid dengan persentase nyawa terendah dalam jarak {range} yard, termasuk dirimu.",
       "gourdlight": {
         "thatchbound": "Si Tua Seringai Jerami mengendalikanmu seperti boneka. Kamu tidak dapat bertindak: kamu digerakkan ke sekutu terdekat dan menyerangnya setiap {every} dtk dengan {min} hingga {max} kerusakan (hingga {mult} kali lipat terhadap sekutu level {level}). Berakhir lebih awal setelah kamu menerima kerusakan setara {pct}% kesehatan maksimum, atau saat sekutu menghalaunya (Sihir)."
       },
@@ -20880,7 +20883,7 @@ export const id_ID: EnTranslations = {
         "name": "Jantung Rift"
       },
       "voidsong_dirk": {
-        "name": "Voidsong, Belati Selubung Terbelah"
+        "name": "Voidsong, Anugerah Selubung Terbelah"
       },
       "wildheart_tuskblade": {
         "name": "Bilah Taring Wildheart"

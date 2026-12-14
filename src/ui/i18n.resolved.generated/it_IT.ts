@@ -3881,6 +3881,8 @@ export const it_IT: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Eco della Grazia",
+      "echo": "{name} accumula il {percent}% della salute che ripristini in combattimento, fino a {cap}. Ogni {interval} s cura il membro del gruppo o dell’incursione con la percentuale di salute più bassa entro {range} m, te compreso. Le cure inutilizzate restano in riserva. Questa cura non può essere critica né attivare altri effetti. La riserva si azzera quando esci dal combattimento, muori o rimuovi la mazza.",
       "onMeleeHit": "Probabilità al colpo ({chance}%): {effect}",
       "onSpellDamage": "Probabilità sui tuoi incantesimi dannosi ({chance}%): {effect}",
       "onHeal": "Probabilità sulle tue cure ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const it_IT: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Cure accumulate: {value} su {cap}. Ogni {interval} s cura il membro del gruppo o dell’incursione con la percentuale di salute più bassa entro {range} m, te compreso.",
       "gourdlight": {
         "thatchbound": "Vecchio Thatchgrin tira i tuoi fili. Non puoi agire: vieni condotto verso l’alleato più vicino e lo colpisci ogni {every} s, infliggendo da {min} a {max} danni (fino a {mult} volte tanto contro un alleato di livello {level}). Termina in anticipo se subisci danni pari al {pct}% della tua salute massima o se un alleato dissolve l’effetto (Magia)."
       },
@@ -20880,7 +20883,7 @@ export const it_IT: EnTranslations = {
         "name": "Cuore dello Squarcio"
       },
       "voidsong_dirk": {
-        "name": "Canto del Vuoto, Pugnale del Velo Squarciato"
+        "name": "Canto del Vuoto, Grazia del Velo Squarciato"
       },
       "wildheart_tuskblade": {
         "name": "Lama Zanna di Wildheart"

@@ -3881,6 +3881,8 @@ export const zh_TW: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "恩典迴響",
+      "echo": "{name}會儲存你在戰鬥中實際恢復的生命力的{percent}%，上限為{cap}點。每{interval}秒治療{range}碼內生命力百分比最低的隊伍或團隊成員，包括你自己。未用完的治療量會保留。此治療不會致命一擊，也不會觸發其他效果。脫離戰鬥、死亡或卸下錘子時清空儲量。",
       "onMeleeHit": "命中時機率（{chance}%）：{effect}",
       "onSpellDamage": "造成傷害的法術機率（{chance}%）：{effect}",
       "onHeal": "治療時機率（{chance}%）：{effect}",
@@ -4754,6 +4756,7 @@ export const zh_TW: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "已儲存{value}/{cap}點治療量。每{interval}秒治療{range}碼內生命力百分比最低的隊伍或團隊成員，包括你自己。",
       "gourdlight": {
         "thatchbound": "老稻草獰笑正在操縱你。你無法行動：你會被帶到最近的盟友身邊，每{every}秒對其造成{min}到{max}點傷害（對{level}級盟友最多{mult}倍）。當你受到相當於最大生命值{pct}%的傷害，或被盟友驅散（魔法）時提前結束。"
       },
@@ -20880,7 +20883,7 @@ export const zh_TW: EnTranslations = {
         "name": "裂隙之心"
       },
       "voidsong_dirk": {
-        "name": "虛空之歌，裂帷短匕"
+        "name": "虛空之歌，裂帷之恩"
       },
       "wildheart_tuskblade": {
         "name": "荒野之心獠牙巨刃"

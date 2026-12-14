@@ -3881,6 +3881,8 @@ export const pt_BR: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Eco da Graça",
+      "echo": "{name} armazena {percent}% da vida que você restaura em combate, até o limite de {cap}. A cada {interval} s, cura o membro do grupo ou raide com a menor porcentagem de vida em um raio de {range} jardas, incluindo você. A cura que sobrar fica armazenada. Essa cura não pode ser crítica nem ativar outros efeitos. A reserva é zerada ao sair de combate, morrer ou desequipar a maça.",
       "onMeleeHit": "Chance ao acertar ({chance}%): {effect}",
       "onSpellDamage": "Chance nas suas magias de dano ({chance}%): {effect}",
       "onHeal": "Chance nas suas curas ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const pt_BR: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Cura armazenada: {value} de {cap}. A cada {interval} s, cura o membro do grupo ou raide com a menor porcentagem de vida em um raio de {range} jardas, incluindo você.",
       "gourdlight": {
         "thatchbound": "Velho Thatchgrin puxa suas cordas. Você não pode agir: é levado até o aliado mais próximo e o ataca a cada {every} s, causando de {min} a {max} de dano (até {mult} vezes esse valor contra um aliado de nível {level}). Termina antes se você sofrer dano equivalente a {pct}% da sua vida máxima ou se um aliado dissipar o efeito (Magia)."
       },
@@ -20880,7 +20883,7 @@ export const pt_BR: EnTranslations = {
         "name": "Coração da Fenda"
       },
       "voidsong_dirk": {
-        "name": "Canto do Vazio, Adaga do Véu Rompido"
+        "name": "Canto do Vazio, Graça do Véu Rompido"
       },
       "wildheart_tuskblade": {
         "name": "Lâmina-Presa de Wildheart"

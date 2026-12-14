@@ -3881,6 +3881,8 @@ export const sv_SE: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Nådens eko",
+      "echo": "{name} lagrar {percent} % av den hälsa du återställer i strid, upp till {cap}. Var {interval}:e sekund läks den i din grupp eller räd som har lägst andel hälsa kvar inom {range} yards. Det kan även vara du själv. Oanvänd läkning sparas. Läkningen kan inte bli kritisk eller utlösa andra effekter. Reserven töms när du lämnar striden, dör eller lägger undan stridsklubban.",
       "onMeleeHit": "Chans vid träff ({chance}%): {effect}",
       "onSpellDamage": "Chans vid dina skadebesvärjelser ({chance}%): {effect}",
       "onHeal": "Chans vid dina läkningar ({chance}%): {effect}",
@@ -4754,6 +4756,7 @@ export const sv_SE: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Lagrad läkning: {value} av {cap}. Var {interval}:e sekund läks den i din grupp eller räd som har lägst andel hälsa kvar inom {range} yards. Det kan även vara du själv.",
       "gourdlight": {
         "thatchbound": "Gamle Halmflin drar i dina trådar. Du kan inte agera: du förs till din närmaste allierade och slår denne var {every} sek för {min} till {max} skada (upp till {mult} gånger så mycket mot en allierad på nivå {level}). Avslutas i förtid när du tar skada motsvarande {pct}% av din maximala hälsa, eller när en allierad skingrar effekten (magi)."
       },
@@ -20880,7 +20883,7 @@ export const sv_SE: EnTranslations = {
         "name": "Revans hjärta"
       },
       "voidsong_dirk": {
-        "name": "Tomrumssång, Den splittrade slöjans dolk"
+        "name": "Tomrumssång, Den splittrade slöjans nåd"
       },
       "wildheart_tuskblade": {
         "name": "Vildhjärtats betklinga"

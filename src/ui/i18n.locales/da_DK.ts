@@ -451,6 +451,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top: {name}',
   'hud.system.respawnKeeperToll':
     'Den blege vogter har genoplivet dig, men du er svagere for det: vogterens livstold er reduceret.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Lagret helbredelse: {value} af {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv.',
   'hudChrome.auraEffect.benisonPrayers':
     'Din næste Korhelbredelse healer for {pct}% mere og forbruger alle stakke.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6531,6 +6533,9 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Denne instans er indstillet til Normal sværhedsgrad. Brug Nulstil alle instanser for at starte en ny Heroisk gennemspilning.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Denne instans er indstillet til Heroisk sværhedsgrad. Brug Nulstil alle instanser for at starte en ny Normal gennemspilning.',
+  'hudChrome.itemProc.echoName': 'Nådens ekko',
+  'hudChrome.itemProc.echo':
+    '{name} lagrer {percent}% af det helbred, du genskaber i kamp, op til {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv. Ubrugt helbredelse gemmes. Denne helbredelse kan hverken være kritisk eller udløse andre effekter. Lageret tømmes, når du forlader kamp, dør eller lægger stridskøllen fra dig.',
   'hudChrome.itemProc.attackSlow': 'og sænker målets angrebshastighed med {pct}% i {duration} sek.',
   'hudChrome.itemProc.chainArc':
     'rammer målet med en {school} {name} ({damage}), der springer til {jumps} nærliggende fjender for aftagende skade',
@@ -15030,7 +15035,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Tyk Vinterpels',
   'entities.items.vigil_star_chart.name': 'Vagtens Stjernekort',
   'entities.items.voidscar_handwraps.name': 'Tomrumsar-Håndviklinger',
-  'entities.items.voidsong_dirk.name': 'Tomrumssang, Dolk fra Det Splittede Slør',
+  'entities.items.voidsong_dirk.name': 'Tomrumssang, Nåde fra Det Splittede Slør',
   'entities.items.voidweave_mantle.name': 'Tomrumsvæv-Kappe',
   'entities.items.wickspun_treads.name': 'Vigspundne Såler',
   'entities.items.widowsilk_skein.name': 'Enkesilke-Nøgle',
