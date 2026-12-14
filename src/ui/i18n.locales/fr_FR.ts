@@ -13,11 +13,345 @@
 import type { TranslationKey } from '../i18n.catalog';
 
 export const fr_FR: Partial<Record<TranslationKey, string>> = {
+  'riftwalk.name': 'Marche des failles',
+  'riftwalk.description':
+    "Lancez Marche des failles pour retourner à la Forge de la Faille, au Pré du Guet, sur le Farshore. Gardez l'anneau équipé et restez hors de combat. Incantation de 10 s. Temps de recharge de 15 min.",
+  'hudChrome.extraAction.label': 'Action supplémentaire',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    "Canalisez pendant {seconds} s pour vider votre barre de Corruption abyssale, quand vous le voulez (il faut au moins {purifyMin}). La corruption lavée forme une flaque là où vous vous tenez pendant {poolSec} s et blesse et corrompt quiconque s'y trouve : choisissez donc bien votre place. Pendant la canalisation, vous ne pouvez ni attaquer ni lancer de sorts, et bouger ou être étourdi l'interrompt. La barre se remplit d'elle-même tout au long du combat, plus vite dans une flaque ; une fois pleine, elle reste pleine et se rompt en vous toutes les {rupturePulse} s jusqu'à ce que vous utilisiez Purification.",
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    "Lancez le Cœur gelé à l'allié ciblé à moins de {passRange} yards, ou à l'allié le plus proche si votre cible n'en est pas un. Sans allié à portée, il brise l'Écho gelé le plus proche (les deux se brisent), et sans écho non plus, vous le projetez sur Kaelvyr : il est étourdi pendant {hurlStun} s, perd {hurlPct}% de sa vie maximale, et le cœur vous revient {lodgeSec} s plus tard. Il ne peut pas être lancé durant les {passLock} premières secondes après l'avoir reçu. Chaque passe le rend plus froid pour de bon, et un cœur gardé trop longtemps se brise sur tout le monde.",
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    "Lacérez un renfort relevé à moins de {clawRange} yards (votre cible, sinon le plus proche) pour {clawPct}% de sa vie maximale. Si Ossenth est ciblé, ou si aucun renfort n'est à portée, c'est lui que vous lacérez pour {clawBossPct}% de sa vie maximale. Temps de recharge : {cooldown} s. Les autres attaques d'un squelette n'infligent aucun dégât.",
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    "Dressez un mur d'os autour de l'allié ciblé à moins de {wallRange} yards, ou du plus blessé : il absorbe des dégâts égaux à {wallPct}% de la vie maximale de cet allié pendant {wallSec} s. Temps de recharge : {cooldown} s.",
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    "Brisez vos propres os et retrouvez aussitôt votre forme vivante, où que vous soyez. Si l'Appeleur des tombes est à moins de {burstRange} yards, l'éclatement inflige aussi {burstPct}% de sa vie maximale ; plus loin, il ne fait que rompre la malédiction.",
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    "Déversez toute votre Chaleur de la forge sur le Surveillant en une seule gerbe de feu : à pleine chaleur, elle inflige environ {heatSec} s de vos propres dégâts, moins à chaleur plus basse. Nécessite au moins {heatMin} de chaleur. La chaleur monte pendant que vous combattez et ajoute jusqu'à {heatPct}% à vos dégâts ; à {heatMax}, elle vous brûle pour {burnPct}% de votre vie maximale chaque seconde.",
+  'hudChrome.boneForm.title': 'Forme squelettique',
+  'hudChrome.boneForm.remaining': 'La chair revient dans {seconds} s',
+  'hudChrome.riftDuel.countdown': 'Combat dans {seconds}',
+  'hudChrome.riftDuel.fight': 'Combattez !',
+  'hudChrome.riftDuel.timer': '{seconds} s',
+  'hudChrome.riftDuel.winner': "{name} l'emporte !",
+  'hudChrome.riftDuel.winnerYou': "Vous l'emportez !",
+  'hudChrome.riftDuel.draw': 'Match nul !',
+  'hudChrome.riftDuel.thrown': 'Duel bâclé ! Tous deux Humiliés',
+  'hudChrome.riftDuel.hint':
+    "Remportez le duel ou infligez plus de dégâts que votre rival en {seconds} s, et continuez d'utiliser vos techniques : si l'un de vous reste inactif, vous êtes tous deux Humiliés et Durgan devient plus fort. Le vainqueur obtient la Fureur du champion. Les deux récupèrent {heal}% de leur vie à la fin.",
+  'hudChrome.riftDuel.staminaAria': "{name} : {value} sur {max} d'endurance",
+  'hudChrome.tutorial.nextTipChat':
+    'Appuyez sur {key} pour discuter. Commencez un message par /p pour votre groupe ou par /general pour Général.',
+  'hudChrome.raidLockout.helperEntry':
+    "Vous détenez déjà le verrou de butin de cette expédition : vous pouvez aider et partager l'or, mais vous ne participerez pas aux jets pour les objets.",
+  'hudChrome.keybinds.extraAction': "Bouton d'action supplémentaire",
+  'hudChrome.keybinds.extraAction2': "Bouton d'action supplémentaire 2",
+  'hudChrome.keybinds.extraAction3': "Bouton d'action supplémentaire 3",
+  'hudChrome.treasureMap.followed': 'Vous suivez cette carte. Son X se trouve dans {zone}.',
+  'hudChrome.treasureMap.setAside':
+    'Vous avez mis cette carte de côté. Son X se trouve toujours dans {zone}.',
+  'hudChrome.treasureMap.switchWait':
+    'Vous pourrez passer à une autre carte au trésor dans {time}.',
+  'hudChrome.treasureMap.restWait':
+    'Vous devez vous reposer pendant {time} avant de partir pour une nouvelle chasse au trésor.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    "Votre dernier Butin enfoui est encore ouvert. Videz-le, ou attendez {time} qu'il se referme, avant de suivre une autre carte.",
+  'hudChrome.treasureMap.openHoardWait':
+    "Votre dernier Butin enfoui est encore ouvert. Il se referme d'ici {time}.",
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Mise de côté ({count} en votre possession). La carte redessinée ne conserve pas ce X.',
+  'hudChrome.treasureMap.inkMapGone': 'Vous ne possédez plus cette carte au trésor.',
+  'hudChrome.treasureMap.inkNoMapRead':
+    "Lisez d'abord la carte au trésor que vous voulez redessiner.",
+  'hudChrome.treasureMap.inkMapMaxed': 'Cette carte ne peut plus être améliorée.',
+  'hudChrome.treasureMap.inkShort': 'Redessiner cette carte demande {inks} {item}.',
+  'hudChrome.chatHints.joinedParty':
+    "Vous avez rejoint un groupe. Commencez un message par /p, ou utilisez l'onglet de discussion Groupe, pour parler à votre groupe.",
+  'hudChrome.chatHints.joinedGuild':
+    'Vous avez rejoint une guilde. Commencez un message par /gu pour parler à votre guilde.',
+  'hudChrome.chatHints.firstSay':
+    'Astuce : les messages simples vont sur Dire, que seuls les joueurs proches voient. Commencez par /general pour parler sur Général ou par /p pour parler à votre groupe. Tapez /channels pour la liste complète.',
+  'hudChrome.chatHints.switched':
+    'Vous parlez désormais sur {channel}. Tapez /s pour revenir à Dire.',
+  'hudChrome.chatHints.switchedSay': 'Vous parlez désormais sur Dire (joueurs proches uniquement).',
+  'hudChrome.chatHints.channelsTitle':
+    'Canaux de discussion : commencez un message par la commande, ou choisissez un onglet de discussion.',
+  'hudChrome.chatHints.channelsRow': '{channel} : {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel} : {join}, puis {command}',
+  'hudChrome.chatHints.cannotSwitch':
+    'Vous ne pouvez pas parler sur le canal {channel} pour le moment.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    "Quand la barre se remplit, elle se rompt en vous et reste pleine, vous déchirant toutes les {pulse} s jusqu'à ce que vous soyez purifié. Appuyez sur Purification sur le bouton d'action supplémentaire et restez immobile pendant {channel} s pour vous en laver.",
+  'hudChrome.auraEffect.riftKit.tether':
+    "La foudre vous lie à une autre cible : vous vous déplacez {pct}% moins vite. Éloignez-vous d'au moins {yards} yards pour rompre le lien, sinon à son terme il entre en surcharge et vous frappe tous les deux.",
+  'hudChrome.auraEffect.riftKit.champion':
+    'Vous avez remporté le défi : vos dégâts contre le boss de la faille sont augmentés de {pct}%.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Le défi a été bâclé : les dégâts que Durgan vous inflige sont augmentés de {pct}% pendant {seconds} s.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    "Un duel bâclé a nourri son mépris : tous les dégâts infligés par Durgan sont augmentés de {pct}% jusqu'à la fin du combat. Chaque duel bâclé ajoute {per}%, jusqu'à {max}%.",
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%. Ils augmentent encore de {per}% toutes les {every} s.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%, sa pleine puissance.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    "Un Cœur gelé vous glace chaque seconde. Passez-le à un allié à moins de {range} yards avec le bouton d'action supplémentaire (impossible durant les {lock} premières secondes après l'avoir reçu). Gardez-le plus de {hold} s et il se brise sur tout le monde.",
+  'hudChrome.auraEffect.riftKit.skeleton':
+    "Vous n'êtes plus qu'os pendant {seconds} s : vos sorts et attaques disparaissent et seule la barre d'os fonctionne. Griffez les renforts relevés, dressez un mur autour d'un allié, ou utilisez Éclatement pour y mettre fin aussitôt, où que vous soyez (il touche aussi l'Appeleur des tombes s'il est à portée).",
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    "Votre moitié de la salle n'est plus qu'os pendant {seconds} s : vous seul pouvez blesser les Ombres sépulcrales, et vous ne pouvez pas blesser l'Appeleur des tombes. Griffez les ombres avant que les moitiés ne s'inversent, sinon chacune de celles qui restent le soigne.",
+  'hudChrome.auraEffect.riftKit.boneWall': "Un mur d'os absorbe les dégâts que vous subissez.",
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'La soie colle à vous : vous vous déplacez {pct}% moins vite pendant {seconds} s. Zhyra bondit sur quiconque touche ses fils, alors enjambez-les avec prudence.',
+  'hudChrome.auraEffect.riftKit.heat':
+    "Chaleur de la forge {heat} sur {max} : vos dégâts sont augmentés de {pct}%. Déchargez-la avec le bouton d'action supplémentaire. À {max} de chaleur, elle vous brûle pour {burn}% de votre vie maximale chaque seconde.",
+  'hudChrome.interfaceUnlock.frameNames.extraAction': "Bouton d'action supplémentaire",
+  'hudChrome.riftForge.band.heading': 'Anneau forgé dans la faille',
+  'hudChrome.riftForge.band.forgeIntro':
+    "Forgez un Anneau forgé dans la faille à partir d'un Noyau de faille et d'une Monture d'anneau.",
+  'hudChrome.riftForge.band.coreReady': 'Noyau de faille : prêt',
+  'hudChrome.riftForge.band.coreMissing':
+    'Noyau de faille : manquant. Interrogez Maelis au sujet de votre quête.',
+  'hudChrome.riftForge.band.frameMissing':
+    "Monture d'anneau : manquante. Les joailliers la fabriquent.",
+  'hudChrome.riftForge.band.frameOption': '{name}, emplacement de sac {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork':
+    "{name}, emplacement de sac {slot}, chef-d'œuvre",
+  'hudChrome.riftForge.band.framePickAria': "Monture d'anneau à utiliser",
+  'hudChrome.riftForge.band.forgeBtn': "Forger l'anneau",
+  'hudChrome.riftForge.band.recover':
+    "Restaurez le rang {rank} avec {core}, une Monture d'anneau et {fee} Essence de faille.",
+  'hudChrome.riftForge.band.reframeHeading': 'Remplacer la Monture',
+  'hudChrome.riftForge.band.markedFrame': "{quality}, chef-d'œuvre (+{amount} Endurance)",
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Endurance)',
+  'hudChrome.riftForge.band.frameCompare': 'Monture actuelle : {old}. Remplacement : {next}.',
+  'hudChrome.riftForge.band.frameKeeps':
+    "Votre rang, vos gemmes et votre enchantement restent sur l'anneau.",
+  'hudChrome.riftForge.band.loseMark': "Vous perdrez le bonus de chef-d'œuvre.",
+  'hudChrome.riftForge.band.loseQuality': 'Le remplacement est de qualité inférieure.',
+  'hudChrome.riftForge.band.replace': 'Remplacer la Monture ({fee} essence)',
+  'hudChrome.riftForge.band.rank': 'Rang {rank}',
+  'hudChrome.riftForge.band.gemCap': "Accepte les gemmes jusqu'au rang {cap}",
+  'hudChrome.riftForge.band.consumablesHint':
+    'Chaque enchâssement consomme un Fermoir de chaton, chaque retrait un Sceau de libération.',
+  'hudChrome.riftForge.band.socketMain': 'Châsse principale',
+  'hudChrome.riftForge.band.socketSecondary': 'Châsse secondaire',
+  'hudChrome.riftForge.band.socketEmpty': 'Vide',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} essence',
+  'hudChrome.riftForge.band.insertPickAria': 'Gemme à enchâsser',
+  'hudChrome.riftForge.band.insertBtn': 'Enchâsser',
+  'hudChrome.riftForge.band.noFittingGems': 'Aucune gemme adaptée dans vos sacs',
+  'hudChrome.riftForge.band.removeBtn': 'Retirer ({fee} essence)',
+  'hudChrome.riftForge.band.rankUpLine':
+    "Passer au rang {rank} : nécessite {core} et {setting}. Accepte les gemmes jusqu'au rang {cap}.",
+  'hudChrome.riftForge.band.rankUpBtn': 'Monter de rang',
+  'hudChrome.riftForge.band.rankMax': 'Rang maximal atteint',
+  'hudChrome.riftForge.band.transmuteHeading': 'Transmuter une gemme',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Gemme à transmuter',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Couleur de transmutation',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (patron non appris)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} essence',
+  'hudChrome.riftForge.band.transmuteBtn': 'Transmuter',
+  'hudChrome.riftForge.band.transmuteNone': 'Aucune gemme de faille à transmuter dans vos sacs.',
+  'hudChrome.riftForge.band.shopHeading': 'Patrons de transmutation',
+  'hudChrome.riftForge.band.patternPrice': '{price} essence',
+  'hudChrome.riftForge.band.patternKnown': 'Appris',
+  'hudChrome.riftForge.band.buyBtn': 'Acheter',
+  'hudChrome.riftForge.band.colour.amber': 'Ambre',
+  'hudChrome.riftForge.band.colour.ivory': 'Ivoire',
+  'hudChrome.riftForge.band.colour.violet': 'Violet',
+  'hudChrome.riftForge.band.colour.golden': 'Doré',
+  'hudChrome.riftForge.band.colour.onyx': 'Onyx',
+  'hudChrome.riftForge.band.colour.crimson': 'Cramoisi',
+  'hudChrome.riftForge.band.colour.azure': 'Azur',
+  'hudChrome.riftForge.band.colour.verdant': 'Vert',
+  'hudChrome.riftForge.band.reason.notFound': "Cet objet n'est pas dans vos sacs.",
+  'hudChrome.riftForge.band.reason.invalid': 'La forge ne peut pas faire cela.',
+  'hudChrome.riftForge.band.reason.noBand':
+    'Votre Anneau forgé dans la faille doit se trouver dans vos sacs.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Vous possédez déjà un Anneau forgé dans la faille.',
+  'hudChrome.riftForge.band.reason.noCore': 'Il vous faut un Noyau de faille.',
+  'hudChrome.riftForge.band.reason.noFrame': "Il vous faut une Monture d'anneau.",
+  'hudChrome.riftForge.band.reason.socketFull': 'Cette châsse contient déjà une gemme.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Cette châsse est vide.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Cette gemme ne convient pas à cette châsse.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Votre anneau ne peut pas encore accueillir une gemme de ce rang.',
+  'hudChrome.riftForge.band.reason.noGem': "Vous n'avez pas cette gemme.",
+  'hudChrome.riftForge.band.reason.noClasp': 'Il vous faut un Fermoir de chaton.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Il vous faut un Sceau de libération.',
+  'hudChrome.riftForge.band.reason.noSetting':
+    'Il vous faut la Sertissure de faille du rang suivant.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Votre anneau est déjà à son rang maximal.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Cette gemme ne peut pas prendre cette couleur.',
+  'hudChrome.riftForge.band.reason.patternUnknown':
+    "Vous n'avez pas appris ce patron de transmutation.",
+  'hudChrome.riftForge.band.reason.bagsFull': 'Vos sacs sont pleins.',
+  'hudChrome.riftForge.band.done.forge': 'Vous avez forgé votre Anneau forgé dans la faille.',
+  'hudChrome.riftForge.band.done.reframe': "Monture d'anneau remplacée.",
+  'hudChrome.riftForge.band.done.insert': '{gem} enchâssée.',
+  'hudChrome.riftForge.band.done.remove': '{gem} retirée. Elle est de retour dans vos sacs.',
+  'hudChrome.riftForge.band.done.rankUp': 'Votre anneau est désormais de rang {rank}.',
+  'hudChrome.riftForge.band.done.transmute': '{gem} transmutée en {result}.',
+  'hudChrome.riftForge.band.done.buyPattern': '{name} acheté.',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Anneau de Transcendance',
+  'hudChrome.itemTooltip.riftforgedRank': 'Anneau forgé dans la faille de rang {rank}',
+  'hudChrome.itemTooltip.riftforgedGemCap': "Accepte les gemmes jusqu'au rang {rank}",
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Châsse principale vide',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Châsse secondaire vide',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem} : {bonus}',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Gemme de faille de rang {rank}',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': "S'adapte à une châsse principale",
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': "S'adapte à une châsse secondaire",
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'À enchâsser dans un Anneau forgé dans la faille de rang {rank} ou supérieur à la Forge de la Faille',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'À enchâsser dans un Anneau forgé dans la faille de rang S à la Forge de la Faille',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    "S'adapte aussi à un anneau lié à la faille pour le même bonus",
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Un par personnage',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    "À forger avec une Monture d'anneau à la Forge de la Faille pour créer un Anneau forgé dans la faille de rang {rank}",
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    "Accomplissez la quête de course de faille de rang {rank} pour Maelis afin d'obtenir ce Noyau.",
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'À combiner avec {setting} à la Forge de la Faille pour élever votre anneau au rang {rank}.',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    "Pour restaurer un anneau de rang {rank} perdu, apportez ce Noyau, une Monture d'anneau et {fee} Essence de faille à la Forge.",
+  'hudChrome.itemTooltip.riftforgedReplace':
+    "Remplacez la Monture d'un anneau existant pour {fee} Essence de faille. La qualité comme la marque de chef-d'œuvre proviennent de la nouvelle Monture.",
+  'hudChrome.itemTooltip.riftforgedNeedsCore':
+    'Consomme aussi {core}, obtenu par la quête de Maelis.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'À forger avec un Noyau de faille à la Forge de la Faille pour créer un Anneau forgé dans la faille de rang {rank}',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    "L'anneau conserve la marque de chef-d'œuvre et la qualité de cette Monture. Une marque de chef-d'œuvre ajoute {value} d'Endurance.",
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Élève votre Anneau forgé dans la faille du rang {from} au rang {to} à la Forge de la Faille',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    "L'anneau gagne {value} d'Endurance, accepte les gemmes jusqu'au rang {cap} et conserve ses gemmes enchâssées",
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Utilisé pour enchâsser une gemme dans votre Anneau forgé dans la faille à la Forge de la Faille',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Utilisé pour retirer une gemme de votre Anneau forgé dans la faille à la Forge de la Faille. La gemme retourne dans vos sacs.',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Chaque utilisation coûte aussi de {min} à {max} Essence de faille, selon le rang de la gemme',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Utiliser : vous apprend à transmuter une gemme de faille en gemme de couleur {colour} du même rang à la Forge de la Faille',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Nécessite la Joaillerie pour être appris. Une fois appris, il fonctionne pour toujours.',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Les gemmes de rang D et de rang C ne peuvent pas devenir {colour}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Chaque transmutation coûte de {min} à {max} Essence de faille, selon le rang de la gemme',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Recharger {effect} nécessite {material} x{count}, mais vos exemplaires sont verrouillés. Déverrouillez-les dans vos sacs.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    "Modifier les cadres déverrouille aussi le bouton d'action supplémentaire, ce grand bouton unique qu'un combat de boss peut vous confier pour une seule tâche (comme vous laver d'une malédiction mortelle) ; il n'apparaît au-dessus de votre barre d'incantation que tant que le combat l'accorde et porte son étiquette lorsqu'il est déverrouillé, afin que vous puissiez le placer là où vos mains se trouvent déjà avant l'engagement.",
+  'guide.gear.masterwroughtBody':
+    "Le meilleur équipement fabriqué porte une étiquette dorée Équipé unique : forgé de maître dans son infobulle. Ces pièces sont le sommet des métiers d'artisanat, créées par des maîtres artisans à partir de matériaux rares et échangées librement sur le marché, et elles soutiennent la comparaison avec les trésors des donjons les plus profonds. L'étiquette est une règle commune à toute la famille : un personnage peut porter au plus deux pièces forgées de maître à la fois, quel que soit le métier dont elles proviennent, alors choisissez les deux emplacements où elles servent le mieux votre build.",
   'auth.wocBuilder.cat.eyeColor': 'Couleur des yeux',
   'auth.wocBuilder.cat.hairColor': 'Couleur des cheveux',
   'auth.wocBuilder.cat.skinTone': 'Teint de peau',
   'auth.wocBuilder.section.eyes': 'Forme des yeux',
   'auth.wocBuilder.slider.eyeSize': 'Taille des yeux',
+  'sim.rift.riftOccupancyFull': 'Cette faille ne peut accueillir que cinq aventuriers à la fois.',
+  'sim.rift.bandForged': 'Anneau de faille forgé : {name}.',
+  'sim.rift.bandGemInserted': 'Gemme de faille enchâssée dans {name} : {gem}.',
+  'sim.rift.bandGemRemoved': 'Gemme de faille retirée de {name} : {gem}.',
+  'sim.rift.bandRankUp': 'Anneau de faille amélioré : {name} est désormais de rang {rank}.',
+  'sim.rift.bandGemTransmuted': 'Gemme de faille transmutée : {gem} en {result}.',
+  'sim.rift.bandPatternBought': 'Patron de faille acheté : {name}.',
+  'sim.rift.bandPatternLearned': 'Patron de transmutation de faille appris : {name}.',
+  'sim.rift.spoilsMailed':
+    'Vos sacs étaient pleins, les corbeaux ont donc porté votre butin de faille à votre boîte aux lettres.',
+  'sim.rift.kit.name.selfMirror': 'Miroir de soi',
+  'sim.rift.kit.name.reflectionCollapse': 'Effondrement du reflet',
+  'sim.rift.kit.name.reflectionBlow': 'Coup reflété',
+  'sim.rift.kit.name.voidShards': 'Éclats du Vide',
+  'sim.rift.kit.name.tether': 'Lien de foudre',
+  'sim.rift.kit.name.tetherOverload': 'Surcharge du lien',
+  'sim.rift.kit.name.undertowWave': 'Vague déferlante',
+  'sim.rift.kit.name.corruption': 'Corruption abyssale',
+  'sim.rift.kit.name.corruptionDetonate': 'Rupture abyssale',
+  'sim.rift.kit.name.purify': 'Purification',
+  'sim.rift.kit.name.duel': 'Défi de Brise-faille',
+  'sim.rift.kit.name.champion': 'Fureur du champion',
+  'sim.rift.kit.name.humbled': 'Humilié',
+  'sim.rift.kit.name.scorn': 'Mépris de Durgan',
+  'sim.rift.kit.name.softEnrage': 'Fureur de la faille',
+  'sim.rift.kit.name.heart': 'Cœur gelé',
+  'sim.rift.kit.name.heartShatter': 'Bris du cœur',
+  'sim.rift.kit.name.heartPass': 'Passer le cœur',
+  'sim.rift.kit.name.rimeBreath': 'Souffle de givre',
+  'sim.rift.kit.name.rimeNova': 'Nova de givre',
+  'sim.rift.kit.name.echo': 'Écho gelé',
+  'sim.rift.kit.name.ambush': 'Embuscade du plafond',
+  'sim.rift.kit.name.ambushSplash': 'Éclaboussure de venin',
+  'sim.rift.kit.name.threads': 'Piège de soie',
+  'sim.rift.kit.name.pounce': 'Bond soyeux',
+  'sim.rift.kit.name.skeleton': 'Malédiction squelettique',
+  'sim.rift.kit.name.boneClaw': 'Griffe',
+  'sim.rift.kit.name.boneWall': "Mur d'os",
+  'sim.rift.kit.name.boneBurst': 'Éclatement',
+  'sim.rift.kit.name.divide': 'Fracture sépulcrale',
+  'sim.rift.kit.name.divideSkeleton': 'Os sans repos',
+  'sim.rift.kit.name.heat': 'Chaleur de la forge',
+  'sim.rift.kit.name.discharge': 'Décharge de chaleur',
+  'sim.rift.kit.name.overheat': 'Surchauffe',
+  'sim.rift.kit.name.eruption': 'Éruption de la forge',
+  'sim.rift.kit.name.emberRain': 'Grêle de cendres',
+  'sim.rift.kit.name.forgeBlast': 'Déflagration de la forge',
+  'sim.rift.kit.name.charge': 'Charge de Brise-faille',
+  'sim.rift.kit.name.dazed': 'Hébété',
+  'sim.rift.kit.name.skyStrike': 'Chute céleste',
+  'sim.rift.kit.name.corruptionPool': 'Flaque corrompue',
+  'sim.rift.kit.name.tentacle': 'Fouet abyssal',
+  'sim.rift.kit.name.heartHurl': 'Cœur projeté',
+  'sim.rift.kit.yell.tideUndertow': 'Les profondeurs vous ramènent chez vous !',
+  'sim.rift.kit.yell.tideCorruption': "L'abîme suppure en vous.",
+  'sim.rift.kit.yell.stormTether': 'Liés par la tempête !',
+  'sim.rift.kit.yell.arcaneReflections': 'Affrontez le vide qui est en vous.',
+  'sim.rift.kit.yell.bruteDuel': 'Vous deux ! Battez-vous pour mon amusement !',
+  'sim.rift.kit.yell.bruteChampion': 'Ha ! Un champion digne de ce nom. Approche, alors !',
+  'sim.rift.kit.yell.frostHeart': 'Portez mon cœur, si vous supportez le froid.',
+  'sim.rift.kit.yell.venomAmbush': 'Levez les yeux, petites mouches.',
+  'sim.rift.kit.yell.venomThreads': 'Gare à la soie.',
+  'sim.rift.kit.yell.necroSkeleton': 'Débarrassez-vous de cette chair encombrante.',
+  'sim.rift.kit.yell.necroDivide': "La moitié d'entre vous m'appartient déjà.",
+  'sim.rift.kit.yell.emberEruption': 'Le sol de la forge se brise !',
+  'sim.rift.kit.yell.bruteCharge': 'Nulle part où fuir !',
+  'sim.rift.kit.yell.bruteDazed': 'Graah ! Ma tête !',
+  'sim.rift.kit.yell.bruteSolo': "Un seul d'entre vous ? Personne à vous opposer. Dommage.",
+  'sim.rift.kit.yell.emberRain': "À l'abri, ou brûlez !",
+  'sim.rift.kit.yell.bruteScorn': 'Lâches ! Vous me faites perdre mon temps.',
+  'sim.rift.kit.log.corruptionMarked':
+    "La Corruption abyssale s'infiltre en vous. Purifiez-la avant qu'elle ne se rompe !",
+  'sim.rift.kit.log.reflectionGroup':
+    'Votre reflet sort du Vide à vos côtés. Il ne subit que la moitié de vos dégâts : échangez vos cibles avec vos alliés !',
+  'sim.rift.kit.log.reflectionSolo':
+    "Votre reflet sort du Vide à vos côtés. Abattez-le avant qu'il ne s'effondre en vous !",
+  'sim.rift.kit.log.duelDraw': 'Le défi se termine sur un match nul.',
+  'sim.rift.kit.log.duelWon': 'Vous remportez le défi ! La Fureur du champion brûle en vous.',
+  'sim.rift.kit.log.softEnrage': 'La faille nourrit son maître. La Fureur de la faille grandit !',
+  'sim.rift.kit.log.heartCarried':
+    "Un Cœur gelé bat dans votre poitrine. Passez-le avant qu'il ne se brise !",
+  'sim.rift.kit.log.skeletonCursed':
+    "Votre chair se détache. Utilisez votre barre d'os : Griffe sur les renforts, Mur d'os sur un allié, ou Éclatement sur lui.",
+  'sim.rift.kit.log.shadesMend':
+    "Les Ombres sépulcrales s'enfoncent dans Ossenth et réparent ses os.",
+  'sim.rift.kit.log.corruptionRupture':
+    "L'abîme se rompt en vous ! Purifiez-vous maintenant ou il continuera de vous déchirer.",
+  'sim.rift.kit.log.duelSolo':
+    'Le Défi de Brise-faille nécessite deux joueurs dans la salle. Seul, vous êtes épargné par le duel.',
+  'sim.rift.kit.log.duelThrown':
+    'Un duel bâclé ! Vous êtes tous deux Humiliés, et le mépris de Durgan grandit.',
+  'sim.rift.kit.reflectionOf': 'Reflet de {name}',
+  'loading.tips.chat':
+    'Astuce : commencez un message par /p pour votre groupe, /general pour Général ou /gu pour votre guilde. Tapez /channels pour la liste complète.',
   'hud.social.friendNextPage': 'Page suivante',
   'hudChrome.adventureGuide.delves': 'Plongées',
   'hudChrome.adventureGuide.dungeons': 'Donjons',
@@ -250,6 +584,8 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.worldQuestTooltip.standingAmount': '{amount} {faction}',
   'hudChrome.worldQuestTooltip.standingReward': '+{amount} de réputation {faction}',
   'hudChrome.worldQuestTooltip.timeRemaining': 'Temps restant :',
+  'questUi.logs.treasureMapSwitched':
+    'Vous mettez votre autre carte de côté et suivez la {map}. Le X se trouve quelque part dans {zone}. Vous pourrez de nouveau changer de carte dans {time}.',
   'questUi.logs.hoardGoblinExplain':
     "Un voleur gobelin se cache dans ce butin avec un sac d'or volé. Il ne se bat jamais, il ne fait que courir. Votre premier coup lance une barre d'échappement de {seconds} secondes : s'il est toujours vivant à la fin de la barre, il ouvre un portail et s'enfuit avec l'or. Laissé seul, il s'échappe après {minutes} minutes. Tuez-le à temps et tous les gens dans la pièce reçoivent une récompense en or.",
   'questUi.logs.hoardGoblinSighted': 'Un voleur gobelin apparaît !',
@@ -429,6 +765,72 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.hoardExitOpens': "Le trésor est vôtre. Retournez à l'entrée pour remonter.",
   'sim.rift.hoardNotYours': 'Ce trésor a été déterré par un autre groupe.',
   'sim.rift.hoardStepBack': "Vous remontez par l'entrée du trésor.",
+  'entities.items.riftforged_band.name': 'Anneau forgé dans la faille',
+  'entities.items.rift_core.name': 'Noyau de faille',
+  'entities.items.condensed_rift_core.name': 'Noyau de faille condensé',
+  'entities.items.resonating_rift_core.name': 'Noyau de faille résonnant',
+  'entities.items.prismatic_rift_core.name': 'Noyau de faille prismatique',
+  'entities.items.riftforged_band_frame.name': "Monture d'anneau",
+  'entities.items.rift_setting_b.name': 'Sertissure de faille : rang B',
+  'entities.items.rift_setting_a.name': 'Sertissure de faille : rang A',
+  'entities.items.rift_setting_s.name': 'Sertissure de faille : rang S',
+  'entities.items.bezel_clasp.name': 'Fermoir de chaton',
+  'entities.items.releasing_sigil.name': 'Sceau de libération',
+  'entities.items.pattern_rift_transmute_amber.name': 'Patron : transmutation en ambre',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Patron : transmutation en ivoire',
+  'entities.items.pattern_rift_transmute_violet.name': 'Patron : transmutation en violet',
+  'entities.items.pattern_rift_transmute_golden.name': 'Patron : transmutation en doré',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Patron : transmutation en onyx',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Patron : transmutation en cramoisi',
+  'entities.items.pattern_rift_transmute_azure.name': 'Patron : transmutation en azur',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Patron : transmutation en vert',
+  'entities.items.rift_gem_amber_d.name': 'Gemme de faille ambre fêlée',
+  'entities.items.rift_gem_ivory_d.name': 'Gemme de faille ivoire fêlée',
+  'entities.items.rift_gem_violet_d.name': 'Gemme de faille violette fêlée',
+  'entities.items.rift_gem_golden_d.name': 'Gemme de faille dorée fêlée',
+  'entities.items.rift_gem_onyx_d.name': 'Gemme de faille onyx fêlée',
+  'entities.items.rift_gem_amber_c.name': 'Gemme de faille ambre trouble',
+  'entities.items.rift_gem_ivory_c.name': 'Gemme de faille ivoire trouble',
+  'entities.items.rift_gem_violet_c.name': 'Gemme de faille violette trouble',
+  'entities.items.rift_gem_golden_c.name': 'Gemme de faille dorée trouble',
+  'entities.items.rift_gem_onyx_c.name': 'Gemme de faille onyx trouble',
+  'entities.items.rift_gem_amber_b.name': 'Gemme de faille ambre brute',
+  'entities.items.rift_gem_ivory_b.name': 'Gemme de faille ivoire brute',
+  'entities.items.rift_gem_violet_b.name': 'Gemme de faille violette brute',
+  'entities.items.rift_gem_golden_b.name': 'Gemme de faille dorée brute',
+  'entities.items.rift_gem_onyx_b.name': 'Gemme de faille onyx brute',
+  'entities.items.rift_gem_crimson_b.name': 'Gemme de faille cramoisie brute',
+  'entities.items.rift_gem_azure_b.name': 'Gemme de faille azur brute',
+  'entities.items.rift_gem_verdant_b.name': 'Gemme de faille verte brute',
+  'entities.items.rift_gem_amber.name': 'Gemme de faille ambre',
+  'entities.items.rift_gem_ivory.name': 'Gemme de faille ivoire',
+  'entities.items.rift_gem_violet.name': 'Gemme de faille violette',
+  'entities.items.rift_gem_golden.name': 'Gemme de faille dorée',
+  'entities.items.rift_gem_onyx.name': 'Gemme de faille onyx',
+  'entities.items.rift_gem_amber_s.name': 'Gemme de faille ambre exceptionnelle',
+  'entities.items.rift_gem_ivory_s.name': 'Gemme de faille ivoire exceptionnelle',
+  'entities.items.rift_gem_violet_s.name': 'Gemme de faille violette exceptionnelle',
+  'entities.items.rift_gem_golden_s.name': 'Gemme de faille dorée exceptionnelle',
+  'entities.items.rift_gem_onyx_s.name': 'Gemme de faille onyx exceptionnelle',
+  'entities.items.rift_gem_crimson_s.name': 'Gemme de faille cramoisie exceptionnelle',
+  'entities.items.rift_gem_azure_s.name': 'Gemme de faille azur exceptionnelle',
+  'entities.items.rift_gem_verdant_s.name': 'Gemme de faille verte exceptionnelle',
+  'entities.items.rift_gem_amber_ss.name': 'Gemme de faille ambre magnifique',
+  'entities.items.rift_gem_ivory_ss.name': 'Gemme de faille ivoire magnifique',
+  'entities.items.rift_gem_violet_ss.name': 'Gemme de faille violette magnifique',
+  'entities.items.rift_gem_golden_ss.name': 'Gemme de faille dorée magnifique',
+  'entities.items.rift_gem_onyx_ss.name': 'Gemme de faille onyx magnifique',
+  'entities.items.rift_gem_crimson_ss.name': 'Gemme de faille cramoisie magnifique',
+  'entities.items.rift_gem_azure_ss.name': 'Gemme de faille azur magnifique',
+  'entities.items.rift_gem_verdant_ss.name': 'Gemme de faille verte magnifique',
+  'entities.items.rift_gem_amber_sss.name': 'Gemme de faille ambre transcendante',
+  'entities.items.rift_gem_ivory_sss.name': 'Gemme de faille ivoire transcendante',
+  'entities.items.rift_gem_violet_sss.name': 'Gemme de faille violette transcendante',
+  'entities.items.rift_gem_golden_sss.name': 'Gemme de faille dorée transcendante',
+  'entities.items.rift_gem_onyx_sss.name': 'Gemme de faille onyx transcendante',
+  'entities.items.rift_gem_crimson_sss.name': 'Gemme de faille cramoisie transcendante',
+  'entities.items.rift_gem_azure_sss.name': 'Gemme de faille azur transcendante',
+  'entities.items.rift_gem_verdant_sss.name': 'Gemme de faille verte transcendante',
   'entities.mobs.hoard_abyssal_tentacle.name': 'Tentacule de la Gueule',
   'entities.mobs.hoard_bat_swarmling.name': 'Essaim de chauves-souris',
   'entities.mobs.hoard_bloat_cap.name': 'Chapeau gonflé',
@@ -444,7 +846,74 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.hoard_healing_tide_totem.name': 'Totem de marée guérisseuse',
   'entities.mobs.hoard_silk_cocoon.name': 'Cocon de soie',
   'entities.mobs.hoard_sporeling.name': 'Sporelin',
+  'entities.mobs.rift_grave_shade.name': 'Ombre sépulcrale',
   'entities.mobs.rift_marrow_golem.name': 'Golem de moelle',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_priest.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_mage.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_druid.name': 'Reflet du Vide',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Reflet du Vide',
+  'entities.quests.q_band_fracture.title': 'Une fracture dans la réalité',
+  'entities.quests.q_band_fracture.text':
+    "Tendez la main au-dessus de l'enclume, {playerName}. Vous sentez cette attraction ? Une brèche laisse un peu d'elle-même derrière elle lorsqu'elle se scelle. Remportez la course pour refermer une faille de rang C et je recueillerai pour vous cette dernière étincelle, ici, au Pré du Guet.",
+  'entities.quests.q_band_fracture.completion':
+    "Voilà, encore chaude. Un joaillier peut vous fabriquer une Monture d'anneau. Apportez-la avec ce Noyau de faille à ma Forge et nous offrirons un foyer à cette étincelle.",
+  'entities.quests.q_band_fracture.objectives.0.label': 'Remporter une course de faille de rang C',
+  'entities.quests.q_band_tempered.title': 'Trempé par la faille',
+  'entities.quests.q_band_tempered.text':
+    "Vous voyez cette fissure fine comme un cheveu dans le métal ? Un noyau plus puissant peut en rapprocher les bords. Remportez une course de faille de rang B, puis revenez tant que l'enclume vibre encore.",
+  'entities.quests.q_band_tempered.completion':
+    "Un scellement net, {playerName}. Sertissez ce Noyau de faille condensé dans votre anneau avec une Sertissure de faille de rang B d'un scribe. Vos gemmes peuvent rester où elles sont.",
+  'entities.quests.q_band_tempered.objectives.0.label': 'Remporter une course de faille de rang B',
+  'entities.quests.q_band_beyond.title': 'Au-delà du Voile',
+  'entities.quests.q_band_beyond.text':
+    "J'entendais autrefois les cloches de Gullhaven dans chaque brèche. Aujourd'hui, j'entends des cloches venues de lieux que je n'ai jamais vus. Soyez le premier à sceller une faille de rang A. Rapportez ce son jusqu'au Pré du Guet.",
+  'entities.quests.q_band_beyond.completion':
+    "Vous les avez entendues, vous aussi ? Ce Noyau de faille résonnant porte leur écho. Apportez une Sertissure de faille de rang A d'un scribe ainsi que votre anneau à la Forge.",
+  'entities.quests.q_band_beyond.objectives.0.label': 'Remporter une course de faille de rang A',
+  'entities.quests.q_band_heart.title': 'Le Cœur de la faille',
+  'entities.quests.q_band_heart.text':
+    'Il me reste un dernier tour à vous apprendre. Chaque brèche que vous avez scellée se souvient du chemin du retour. Remportez une course de faille de rang S et je vous montrerai comment le suivre.',
+  'entities.quests.q_band_heart.completion':
+    "Regardez dans ce Noyau de faille prismatique. C'est notre pré, là-dedans. Forgez-le dans votre anneau avec une Sertissure de faille de rang S d'un scribe. Où que vous alliez, la Marche des failles vous ramènera à nous.",
+  'entities.quests.q_band_heart.objectives.0.label': 'Remporter une course de faille de rang S',
+  'entities.quests.q_band_recover_c.title': 'Ce qui fut perdu',
+  'entities.quests.q_band_recover_c.text':
+    "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang C pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 5 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang C, avec des châsses vides et sans enchantement.",
+  'entities.quests.q_band_recover_c.completion':
+    "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 5 Essence de faille.",
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Remporter une course de faille de rang C',
+  'entities.quests.q_band_recover_b.title': 'Ce qui fut perdu',
+  'entities.quests.q_band_recover_b.text':
+    "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang B pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 10 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang B, avec des châsses vides et sans enchantement.",
+  'entities.quests.q_band_recover_b.completion':
+    "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 10 Essence de faille.",
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Remporter une course de faille de rang B',
+  'entities.quests.q_band_recover_a.title': 'Ce qui fut perdu',
+  'entities.quests.q_band_recover_a.text':
+    "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang A pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 15 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang A, avec des châsses vides et sans enchantement.",
+  'entities.quests.q_band_recover_a.completion':
+    "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 15 Essence de faille.",
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Remporter une course de faille de rang A',
+  'entities.quests.q_band_recover_s.title': 'Ce qui fut perdu',
+  'entities.quests.q_band_recover_s.text':
+    "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang S pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 20 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang S, avec des châsses vides et sans enchantement.",
+  'entities.quests.q_band_recover_s.completion':
+    "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 20 Essence de faille.",
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Remporter une course de faille de rang S',
   'entities.letters.hoard_vault_reward.body':
     "Le coffre a été vidé, mais votre part n'a pas été collectée du coffre. Les corbeaux l'ont amenée jusqu'à vous ici, avec les biens et les pièces que vous avez gagnés.",
   'entities.letters.hoard_vault_reward.sender': 'La Posternoire',
@@ -2075,6 +2544,14 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.thunderstorm.description':
     'Appelle un coup de tonnerre, infligeant {damage} points de dégâts de Nature aux ennemis dans un rayon de 10 mètres et les ralentissant de 50 % pendant 5 s. Restaure 8 % de votre mana maximum. Les dégâts augmentent avec la puissance des sorts. (Thundercall)',
   'entities.abilities.thunderstorm.name': 'Brise-tempête',
+  'entities.letters.rift_spoils.sender': 'La Poste aux corbeaux',
+  'entities.letters.rift_spoils.subject': 'Butin de la faille',
+  'entities.letters.rift_spoils.body':
+    "Vos sacs étaient pleins lorsque votre groupe a remporté la faille, les corbeaux vous ont donc apporté votre butin ici. Faites de la place et récupérez-le à n'importe quel pilier aux corbeaux.\n\n- La Poste aux corbeaux",
+  'entities.letters.rift_gems_returned.sender': 'La Poste aux corbeaux',
+  'entities.letters.rift_gems_returned.subject': 'Vos gemmes de faille',
+  'entities.letters.rift_gems_returned.body':
+    "Vos sacs étaient pleins lorsque vous vous êtes séparé de votre Anneau forgé dans la faille, les corbeaux vous ont donc apporté ses gemmes ici. Faites de la place et récupérez-les à n'importe quel pilier aux corbeaux.\n\n- La Poste aux corbeaux",
   'entities.itemSets.vanguard_druid_balance.bonus2':
     "Le temps d'incantation de Racines agrippantes est réduit de 0,5 s. Les dégâts subis ne retardent plus vos incantations.",
   'entities.itemSets.vanguard_druid_balance.bonus4':
@@ -26551,4 +27028,13 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'Un jeton d’abonnement que vous recevez en jeu. Échangez-le contre 30 jours d’abonnement, ou échangez-le avec d’autres joueurs et vendez-le à l’hôtel des ventes.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Passer à 12 mois',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, le Lié au givre',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Surveillant des cendres',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, la Mère des soies',
+  'worldContent.riftBossAliases.rift_boss_necro': "Ossenth, l'Appeleur des tombes",
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Brise-faille',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, le Voyant du Vide',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Mande-tempête',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, Gueule-des-profondeurs',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Tentacule de Gueule-des-profondeurs',
 };

@@ -13,11 +13,341 @@
 import type { TranslationKey } from '../i18n.catalog';
 
 export const de_DE: Partial<Record<TranslationKey, string>> = {
+  'riftwalk.name': 'Rissgang',
+  'riftwalk.description':
+    'Wirke Rissgang, um zur Rissschmiede auf der Wachwiese an der Fernküste zurückzukehren. Behalte den Ring angelegt und bleib außerhalb des Kampfes. 10 Sek. Zauberzeit. 15 Min. Abklingzeit.',
+  'hudChrome.extraAction.label': 'Extra-Aktion',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Kanalisiere {seconds} Sek. lang, um deine Leiste der Abgrundverderbnis zu leeren, wann immer du willst (sie benötigt mindestens {purifyMin}). Die ausgewaschene Verderbnis sammelt sich {poolSec} Sek. lang dort, wo du stehst, und schadet und verdirbt jeden darin, also wähle deinen Platz. Während du kanalisierst, kannst du weder angreifen noch zaubern, und Bewegung oder Betäubung unterbricht es. Die Leiste füllt sich den ganzen Kampf über von selbst, in einer Lache schneller; ist sie einmal voll, bleibt sie voll und bricht alle {rupturePulse} Sek. in dir auf, bis du läuterst.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    'Wirf das Gefrorene Herz deinem anvisierten Verbündeten im Umkreis von {passRange} Yard zu, oder dem nächsten Verbündeten, falls dein Ziel keiner ist. Ist kein Verbündeter in Reichweite, zerschmettert es das nächste Gefrorene Echo (beide zerbrechen), und gibt es auch kein Echo, schleuderst du es auf Kaelvyr: Er ist {hurlStun} Sek. lang betäubt, erleidet {hurlPct}% seiner maximalen Gesundheit, und das Herz kehrt {lodgeSec} Sek. später zu dir zurück. In den ersten {passLock} Sek., nachdem es dich erreicht hat, kann es nicht geworfen werden. Jede Weitergabe macht es dauerhaft kälter, und ein zu lange gehaltenes Herz zerspringt auf allen.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Kratze einen erweckten Diener im Umkreis von {clawRange} Yard (dein Ziel, sonst den nächsten) um {clawPct}% seiner maximalen Gesundheit. Hast du Ossenth im Ziel oder ist kein Diener in Reichweite, kratzt du stattdessen ihn um {clawBossPct}% seiner maximalen Gesundheit. {cooldown} Sek. Abklingzeit. Die übrigen Angriffe eines Skeletts verursachen keinen Schaden.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    'Errichte einen Knochenwall um deinen anvisierten Verbündeten im Umkreis von {wallRange} Yard oder um den am schwersten verwundeten: Er absorbiert {wallSec} Sek. lang Schaden in Höhe von {wallPct}% der maximalen Gesundheit dieses Verbündeten. {cooldown} Sek. Abklingzeit.',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'Zerschmettere deine eigenen Knochen und kehre sofort und von überall in deine lebende Gestalt zurück. Ist der Gräberrufer im Umkreis von {burstRange} Yard, verursacht das Bersten zusätzlich {burstPct}% seiner maximalen Gesundheit; weiter entfernt bricht es nur den Fluch.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    'Gieße deine gesamte Schmiedehitze als einen einzigen Feuerstoß in den Aufseher: Bei voller Hitze verursacht er etwa {heatSec} Sek. deines eigenen Schadens, bei geringerer Hitze weniger. Benötigt mindestens {heatMin} Hitze. Die Hitze steigt, während du kämpfst, und erhöht deinen Schaden um bis zu {heatPct}%; bei {heatMax} verbrennt sie dich jede Sekunde um {burnPct}% deiner maximalen Gesundheit.',
+  'hudChrome.boneForm.title': 'Skelettgestalt',
+  'hudChrome.boneForm.remaining': 'Fleisch kehrt in {seconds} Sek. zurück',
+  'hudChrome.riftDuel.countdown': 'Kampf in {seconds}',
+  'hudChrome.riftDuel.fight': 'Kämpft!',
+  'hudChrome.riftDuel.timer': '{seconds} Sek.',
+  'hudChrome.riftDuel.winner': '{name} gewinnt!',
+  'hudChrome.riftDuel.winnerYou': 'Du gewinnst!',
+  'hudChrome.riftDuel.draw': 'Unentschieden!',
+  'hudChrome.riftDuel.thrown': 'Duell verschenkt! Beide Gedemütigt',
+  'hudChrome.riftDuel.hint':
+    'Gewinne das Duell oder verursache in {seconds} Sek. mehr Schaden als dein Rivale, und setze weiter deine Fähigkeiten ein: Bleibt einer von euch untätig, seid ihr beide Gedemütigt, und Durgan wird stärker. Der Sieger erhält Zorn des Champions. Beide werden am Ende um {heal}% geheilt.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} von {max} Ausdauer',
+  'hudChrome.tutorial.nextTipChat':
+    'Drücke {key}, um zu chatten. Beginne eine Nachricht mit /p für deine Gruppe oder mit /general für Allgemein.',
+  'hudChrome.raidLockout.helperEntry':
+    'Du hast für diesen Lauf bereits eine Beutesperre: Du kannst helfen und das Gold teilen, würfelst aber nicht um Gegenstände.',
+  'hudChrome.keybinds.extraAction': 'Extra-Aktionstaste',
+  'hudChrome.keybinds.extraAction2': 'Extra-Aktionstaste 2',
+  'hudChrome.keybinds.extraAction3': 'Extra-Aktionstaste 3',
+  'hudChrome.treasureMap.followed': 'Du folgst dieser Karte. Ihr X liegt in {zone}.',
+  'hudChrome.treasureMap.setAside':
+    'Du hast diese Karte beiseitegelegt. Ihr X liegt weiterhin in {zone}.',
+  'hudChrome.treasureMap.switchWait': 'Du kannst in {time} zu einer anderen Schatzkarte wechseln.',
+  'hudChrome.treasureMap.restWait':
+    'Du musst dich {time} lang ausruhen, bevor du auf eine weitere Schatzsuche gehst.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    'Dein letzter vergrabener Schatz ist noch offen. Räume ihn aus oder warte {time}, bis er sich schließt, bevor du einer anderen Karte folgst.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Dein letzter vergrabener Schatz ist noch offen. Er schließt sich innerhalb von {time}.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Beiseitegelegt ({count} im Besitz). Die neu gezeichnete Karte behält dieses X nicht.',
+  'hudChrome.treasureMap.inkMapGone': 'Du besitzt diese Schatzkarte nicht mehr.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Lies zuerst die Schatzkarte, die du neu zeichnen willst.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Diese Karte lässt sich nicht weiter verbessern.',
+  'hudChrome.treasureMap.inkShort': 'Das Neuzeichnen dieser Karte erfordert {inks} {item}.',
+  'hudChrome.chatHints.joinedParty':
+    'Du bist einer Gruppe beigetreten. Beginne eine Nachricht mit /p oder nutze den Chat-Reiter Gruppe, um mit deiner Gruppe zu sprechen.',
+  'hudChrome.chatHints.joinedGuild':
+    'Du bist einer Gilde beigetreten. Beginne eine Nachricht mit /gu, um mit deiner Gilde zu sprechen.',
+  'hudChrome.chatHints.firstSay':
+    'Tipp: Einfache Nachrichten gehen an Sagen, was nur Spieler in der Nähe sehen. Beginne mit /general, um in Allgemein zu sprechen, oder mit /p, um mit deiner Gruppe zu sprechen. Gib /channels ein, um die vollständige Liste zu sehen.',
+  'hudChrome.chatHints.switched':
+    'Du sprichst jetzt in {channel}. Gib /s ein, um zu Sagen zurückzukehren.',
+  'hudChrome.chatHints.switchedSay': 'Du sprichst jetzt in Sagen (nur Spieler in der Nähe).',
+  'hudChrome.chatHints.channelsTitle':
+    'Chatkanäle: Beginne eine Nachricht mit dem Befehl oder wähle einen Chat-Reiter.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, dann {command}',
+  'hudChrome.chatHints.cannotSwitch': 'Du kannst gerade nicht im Chat {channel} sprechen.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Ist die Leiste voll, bricht sie in dir auf und bleibt voll, und sie zerreißt dich alle {pulse} Sek., bis du gereinigt bist. Drücke Läutern auf der Extra-Aktionstaste und halte {channel} Sek. still, um sie fortzuwaschen.',
+  'hudChrome.auraEffect.riftKit.tether':
+    'Ein Blitz verbindet dich mit einem anderen Ziel: Du bewegst dich {pct}% langsamer. Entferne dich mindestens {yards} Yard, um die Verbindung zu zerreißen, sonst überlädt sie sich bei ihrem Ende und trifft euch beide.',
+  'hudChrome.auraEffect.riftKit.champion':
+    'Du hast die Herausforderung gewonnen: Dein Schaden gegen den Rissboss ist um {pct}% erhöht.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Die Herausforderung wurde verschenkt: Der Schaden, den Durgan dir zufügt, ist {seconds} Sek. lang um {pct}% erhöht.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'Ein verschenktes Duell hat seine Verachtung genährt: Sämtlicher Schaden, den Durgan verursacht, ist für den Rest des Kampfes um {pct}% erhöht. Jedes verschenkte Duell fügt {per}% hinzu, bis zu {max}%.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Der Riss nährt seinen Meister: Sämtlicher Schaden, den er verursacht, ist um {pct}% erhöht. Alle {every} Sek. kommen weitere {per}% hinzu.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Der Riss nährt seinen Meister: Sämtlicher Schaden, den er verursacht, ist um {pct}% erhöht, seine volle Stärke.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Ein Gefrorenes Herz lässt dich jede Sekunde erstarren. Gib es mit der Extra-Aktionstaste an einen Verbündeten im Umkreis von {range} Yard weiter (nicht in den ersten {lock} Sek., nachdem es dich erreicht hat). Hältst du es länger als {hold} Sek., zerspringt es auf allen.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    'Du bist {seconds} Sek. lang nur Knochen: Deine Zauber und Angriffe sind fort, und nur die Knochenleiste funktioniert. Kratze die erweckten Diener, ummauere einen Verbündeten oder nutze Bersten, um es von überall sofort zu beenden (es trifft auch den Gräberrufer, wenn er in Reichweite ist).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    'Deine Hälfte des Raums ist {seconds} Sek. lang nur Knochen: Nur du kannst den Grabschatten schaden, und du kannst dem Gräberrufer nicht schaden. Kratze die Schatten, bevor die Hälften tauschen, sonst heilt ihn jeder verbliebene.',
+  'hudChrome.auraEffect.riftKit.boneWall':
+    'Ein Knochenwall absorbiert den Schaden, den du erleidest.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'Seide klebt an dir: Du bewegst dich {seconds} Sek. lang {pct}% langsamer. Zhyra stürzt sich auf jeden, der ihre Fäden berührt, also steig vorsichtig darüber.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Schmiedehitze {heat} von {max}: Dein Schaden ist um {pct}% erhöht. Entlade sie mit der Extra-Aktionstaste. Bei {max} Hitze verbrennt sie dich jede Sekunde um {burn}% deiner maximalen Gesundheit.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Extra-Aktionstaste',
+  'hudChrome.riftForge.band.heading': 'Rissgeschmiedeter Ring',
+  'hudChrome.riftForge.band.forgeIntro':
+    'Schmiede einen Rissgeschmiedeten Ring aus einem Risskern und einer Ringfassung.',
+  'hudChrome.riftForge.band.coreReady': 'Risskern: bereit',
+  'hudChrome.riftForge.band.coreMissing': 'Risskern: fehlt. Frag Maelis nach deiner Quest.',
+  'hudChrome.riftForge.band.frameMissing': 'Ringfassung: fehlt. Juwelenschleifer stellen sie her.',
+  'hudChrome.riftForge.band.frameOption': '{name}, Taschenplatz {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, Taschenplatz {slot}, Meisterwerk',
+  'hudChrome.riftForge.band.framePickAria': 'Zu verwendende Ringfassung',
+  'hudChrome.riftForge.band.forgeBtn': 'Ring schmieden',
+  'hudChrome.riftForge.band.recover':
+    'Stelle Rang {rank} mit {core}, einer Ringfassung und {fee} Riss-Essenz wieder her.',
+  'hudChrome.riftForge.band.reframeHeading': 'Fassung ersetzen',
+  'hudChrome.riftForge.band.markedFrame': '{quality}, Meisterwerk (+{amount} Ausdauer)',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Ausdauer)',
+  'hudChrome.riftForge.band.frameCompare': 'Aktuelle Fassung: {old}. Ersatz: {next}.',
+  'hudChrome.riftForge.band.frameKeeps':
+    'Dein Rang, deine Edelsteine und deine Verzauberung bleiben am Ring.',
+  'hudChrome.riftForge.band.loseMark': 'Du verlierst den Meisterwerkbonus.',
+  'hudChrome.riftForge.band.loseQuality': 'Der Ersatz hat eine geringere Qualität.',
+  'hudChrome.riftForge.band.replace': 'Fassung ersetzen ({fee} Essenz)',
+  'hudChrome.riftForge.band.rank': 'Rang {rank}',
+  'hudChrome.riftForge.band.gemCap': 'Fasst Edelsteine bis Rang {cap}',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Jedes Einsetzen verbraucht eine Fassungsspange, jedes Entfernen ein Lösesiegel.',
+  'hudChrome.riftForge.band.socketMain': 'Hauptsockel',
+  'hudChrome.riftForge.band.socketSecondary': 'Nebensockel',
+  'hudChrome.riftForge.band.socketEmpty': 'Leer',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} Essenz',
+  'hudChrome.riftForge.band.insertPickAria': 'Einzusetzender Edelstein',
+  'hudChrome.riftForge.band.insertBtn': 'Einsetzen',
+  'hudChrome.riftForge.band.noFittingGems': 'Keine passenden Edelsteine in deinen Taschen',
+  'hudChrome.riftForge.band.removeBtn': 'Entfernen ({fee} Essenz)',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Rangaufstieg auf {rank}: erfordert {core} und {setting}. Fasst Edelsteine bis Rang {cap}.',
+  'hudChrome.riftForge.band.rankUpBtn': 'Rang erhöhen',
+  'hudChrome.riftForge.band.rankMax': 'Höchster Rang erreicht',
+  'hudChrome.riftForge.band.transmuteHeading': 'Einen Edelstein umwandeln',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Umzuwandelnder Edelstein',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Zielfarbe der Umwandlung',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (Muster nicht erlernt)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} Essenz',
+  'hudChrome.riftForge.band.transmuteBtn': 'Umwandeln',
+  'hudChrome.riftForge.band.transmuteNone':
+    'Keine Riss-Edelsteine zum Umwandeln in deinen Taschen.',
+  'hudChrome.riftForge.band.shopHeading': 'Umwandlungsmuster',
+  'hudChrome.riftForge.band.patternPrice': '{price} Essenz',
+  'hudChrome.riftForge.band.patternKnown': 'Erlernt',
+  'hudChrome.riftForge.band.buyBtn': 'Kaufen',
+  'hudChrome.riftForge.band.colour.amber': 'Bernstein',
+  'hudChrome.riftForge.band.colour.ivory': 'Elfenbein',
+  'hudChrome.riftForge.band.colour.violet': 'Violett',
+  'hudChrome.riftForge.band.colour.golden': 'Gold',
+  'hudChrome.riftForge.band.colour.onyx': 'Onyx',
+  'hudChrome.riftForge.band.colour.crimson': 'Karmin',
+  'hudChrome.riftForge.band.colour.azure': 'Azur',
+  'hudChrome.riftForge.band.colour.verdant': 'Grün',
+  'hudChrome.riftForge.band.reason.notFound': 'Dieser Gegenstand ist nicht in deinen Taschen.',
+  'hudChrome.riftForge.band.reason.invalid': 'Das kann die Schmiede nicht.',
+  'hudChrome.riftForge.band.reason.noBand':
+    'Dein Rissgeschmiedeter Ring muss in deinen Taschen sein.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Du besitzt bereits einen Rissgeschmiedeten Ring.',
+  'hudChrome.riftForge.band.reason.noCore': 'Du brauchst einen Risskern.',
+  'hudChrome.riftForge.band.reason.noFrame': 'Du brauchst eine Ringfassung.',
+  'hudChrome.riftForge.band.reason.socketFull': 'In diesem Sockel sitzt bereits ein Edelstein.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Dieser Sockel ist leer.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Dieser Edelstein passt nicht in diesen Sockel.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Dein Ring kann noch keinen Edelstein dieses Rangs fassen.',
+  'hudChrome.riftForge.band.reason.noGem': 'Du hast keinen solchen Edelstein.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Du brauchst eine Fassungsspange.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Du brauchst ein Lösesiegel.',
+  'hudChrome.riftForge.band.reason.noSetting': 'Du brauchst die Rissfassung für den nächsten Rang.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Dein Ring hat bereits seinen höchsten Rang.',
+  'hudChrome.riftForge.band.reason.badTransmute':
+    'Dieser Edelstein kann diese Farbe nicht annehmen.',
+  'hudChrome.riftForge.band.reason.patternUnknown':
+    'Du hast dieses Umwandlungsmuster nicht erlernt.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Deine Taschen sind voll.',
+  'hudChrome.riftForge.band.done.forge': 'Du hast deinen Rissgeschmiedeten Ring geschmiedet.',
+  'hudChrome.riftForge.band.done.reframe': 'Deine Ringfassung wurde ersetzt.',
+  'hudChrome.riftForge.band.done.insert': '{gem} eingesetzt.',
+  'hudChrome.riftForge.band.done.remove': '{gem} entfernt. Er ist wieder in deinen Taschen.',
+  'hudChrome.riftForge.band.done.rankUp': 'Dein Ring hat jetzt Rang {rank}.',
+  'hudChrome.riftForge.band.done.transmute': '{gem} in {result} umgewandelt.',
+  'hudChrome.riftForge.band.done.buyPattern': '{name} gekauft.',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Ring der Transzendenz',
+  'hudChrome.itemTooltip.riftforgedRank': 'Rissgeschmiedeter Ring des Rangs {rank}',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Fasst Edelsteine bis Rang {rank}',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Leerer Hauptsockel',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Leerer Nebensockel',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Riss-Edelstein des Rangs {rank}',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Passt in einen Hauptsockel',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Passt in einen Nebensockel',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'In einen Rissgeschmiedeten Ring des Rangs {rank} oder höher an der Rissschmiede einsetzbar',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'In einen Rissgeschmiedeten Ring des Rangs S an der Rissschmiede einsetzbar',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Passt auch in einen Rissgebundenen Reif, mit demselben Bonus',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Einer pro Charakter',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'Schmiede ihn mit einer Ringfassung an der Rissschmiede zu einem Rissgeschmiedeten Ring des Rangs {rank}',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Schließe für Maelis die Rissrennen-Quest des Rangs {rank} ab, um diesen Kern zu verdienen.',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Kombiniere ihn an der Rissschmiede mit {setting}, um deinen Ring auf Rang {rank} zu verbessern.',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    'Um einen verlorenen Ring des Rangs {rank} wiederherzustellen, bring diesen Kern, eine Ringfassung und {fee} Riss-Essenz zur Schmiede.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Ersetze die Fassung eines vorhandenen Rings für {fee} Riss-Essenz. Sowohl die Qualität als auch das Meisterwerkzeichen stammen von der neuen Fassung.',
+  'hudChrome.itemTooltip.riftforgedNeedsCore':
+    'Verbraucht außerdem {core} aus der Quest der Rissschmiedin.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Schmiede sie mit einem Risskern an der Rissschmiede zu einem Rissgeschmiedeten Ring des Rangs {rank}',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    'Der Ring behält das Meisterwerkzeichen und die Qualität dieser Fassung. Ein Meisterwerkzeichen fügt {value} Ausdauer hinzu.',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Hebt deinen Rissgeschmiedeten Ring an der Rissschmiede von Rang {from} auf Rang {to}',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    'Der Ring erhält {value} Ausdauer, fasst Edelsteine bis Rang {cap} und behält seine eingesetzten Edelsteine',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Wird verbraucht, um an der Rissschmiede einen Edelstein in deinen Rissgeschmiedeten Ring einzusetzen',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Wird verbraucht, um an der Rissschmiede einen Edelstein aus deinem Rissgeschmiedeten Ring zu entfernen. Der Edelstein kehrt in deine Taschen zurück.',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Jede Verwendung kostet außerdem {min} bis {max} Riss-Essenz, je nach Rang des Edelsteins',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Benutzen: Lehrt dich, an der Rissschmiede einen Riss-Edelstein in einen Edelstein der Farbe {colour} desselben Rangs umzuwandeln',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Erfordert Juwelenkunde zum Erlernen. Einmal erlernt, wirkt es für immer.',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Edelsteine der Ränge D und C können nicht die Farbe {colour} annehmen',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Jede Umwandlung kostet {min} bis {max} Riss-Essenz, je nach Rang des Edelsteins',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Das Aufladen von {effect} benötigt {material} x{count}, aber deine Exemplare sind gesperrt. Entsperre sie in deinen Taschen.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    'Rahmen bearbeiten löst außerdem die Extra-Aktionstaste, die eine große Taste, die dir ein Bosskampf für eine einzige Aufgabe geben kann (etwa um einen tödlichen Fluch abzuwaschen); sie erscheint nur über deiner Zauberleiste, solange der Kampf sie gewährt, und trägt beim Lösen ihren Namenschip, sodass du sie vor dem Pull dort platzieren kannst, wo deine Hände ohnehin schon sind.',
+  'guide.gear.masterwroughtBody':
+    'Die feinste gefertigte Ausrüstung trägt im Tooltip das goldene Merkmal Einzigartig ausgerüstet: Meistergeschmiedet. Diese Stücke sind der Gipfel der Handwerksberufe, werden von Meisterhandwerkern aus seltenen Materialien gefertigt und auf dem offenen Markt frei gehandelt, und sie stehen neben den Schätzen der tiefsten Dungeons. Das Merkmal ist eine gemeinsame Familienregel: Ein Charakter darf höchstens zwei meistergeschmiedete Stücke gleichzeitig tragen, ganz gleich, aus welchem Handwerk sie stammen, also wähle die zwei Plätze, an denen sie deinem Build am besten dienen.',
   'auth.wocBuilder.cat.eyeColor': 'Augenfarbe',
   'auth.wocBuilder.cat.hairColor': 'Haarfarbe',
   'auth.wocBuilder.cat.skinTone': 'Hautton',
   'auth.wocBuilder.section.eyes': 'Augenform',
   'auth.wocBuilder.slider.eyeSize': 'Augengröße',
+  'sim.rift.riftOccupancyFull': 'Dieser Riss kann nur fünf Abenteurer gleichzeitig aufnehmen.',
+  'sim.rift.bandForged': 'Rissring geschmiedet: {name}.',
+  'sim.rift.bandGemInserted': 'Riss-Edelstein in {name} eingesetzt: {gem}.',
+  'sim.rift.bandGemRemoved': 'Riss-Edelstein aus {name} entfernt: {gem}.',
+  'sim.rift.bandRankUp': 'Rissring aufgestiegen: {name} hat jetzt Rang {rank}.',
+  'sim.rift.bandGemTransmuted': 'Riss-Edelstein umgewandelt: {gem} in {result}.',
+  'sim.rift.bandPatternBought': 'Rissmuster gekauft: {name}.',
+  'sim.rift.bandPatternLearned': 'Riss-Umwandlungsmuster erlernt: {name}.',
+  'sim.rift.spoilsMailed':
+    'Deine Taschen waren voll, also haben die Raben deine Rissbeute in deinen Briefkasten gebracht.',
+  'sim.rift.kit.name.selfMirror': 'Spiegel des Selbst',
+  'sim.rift.kit.name.reflectionCollapse': 'Zerfallende Spiegelung',
+  'sim.rift.kit.name.reflectionBlow': 'Gespiegelter Hieb',
+  'sim.rift.kit.name.voidShards': 'Leerensplitter',
+  'sim.rift.kit.name.tether': 'Blitzfessel',
+  'sim.rift.kit.name.tetherOverload': 'Fesselüberladung',
+  'sim.rift.kit.name.undertowWave': 'Brechende Woge',
+  'sim.rift.kit.name.corruption': 'Abgrundverderbnis',
+  'sim.rift.kit.name.corruptionDetonate': 'Abgrundbruch',
+  'sim.rift.kit.name.purify': 'Läutern',
+  'sim.rift.kit.name.duel': 'Rissspalters Herausforderung',
+  'sim.rift.kit.name.champion': 'Zorn des Champions',
+  'sim.rift.kit.name.humbled': 'Gedemütigt',
+  'sim.rift.kit.name.scorn': 'Durgans Verachtung',
+  'sim.rift.kit.name.softEnrage': 'Risszorn',
+  'sim.rift.kit.name.heart': 'Gefrorenes Herz',
+  'sim.rift.kit.name.heartShatter': 'Herzbruch',
+  'sim.rift.kit.name.heartPass': 'Herz weitergeben',
+  'sim.rift.kit.name.rimeBreath': 'Raureifatem',
+  'sim.rift.kit.name.rimeNova': 'Raureifnova',
+  'sim.rift.kit.name.echo': 'Gefrorenes Echo',
+  'sim.rift.kit.name.ambush': 'Hinterhalt von der Decke',
+  'sim.rift.kit.name.ambushSplash': 'Giftspritzer',
+  'sim.rift.kit.name.threads': 'Seidenschlinge',
+  'sim.rift.kit.name.pounce': 'Seidensprung',
+  'sim.rift.kit.name.skeleton': 'Skelettfluch',
+  'sim.rift.kit.name.boneClaw': 'Kralle',
+  'sim.rift.kit.name.boneWall': 'Knochenwall',
+  'sim.rift.kit.name.boneBurst': 'Bersten',
+  'sim.rift.kit.name.divide': 'Grabteilung',
+  'sim.rift.kit.name.divideSkeleton': 'Ruhelose Knochen',
+  'sim.rift.kit.name.heat': 'Schmiedehitze',
+  'sim.rift.kit.name.discharge': 'Hitzeentladung',
+  'sim.rift.kit.name.overheat': 'Überhitzt',
+  'sim.rift.kit.name.eruption': 'Schmiedeeruption',
+  'sim.rift.kit.name.emberRain': 'Schlackenhagel',
+  'sim.rift.kit.name.forgeBlast': 'Schmiedestoß',
+  'sim.rift.kit.name.charge': 'Rissspalter-Ansturm',
+  'sim.rift.kit.name.dazed': 'Benommen',
+  'sim.rift.kit.name.skyStrike': 'Himmelssturz',
+  'sim.rift.kit.name.corruptionPool': 'Verderbte Lache',
+  'sim.rift.kit.name.tentacle': 'Abgrundpeitsche',
+  'sim.rift.kit.name.heartHurl': 'Geschleudertes Herz',
+  'sim.rift.kit.yell.tideUndertow': 'Die Tiefe zieht euch heim!',
+  'sim.rift.kit.yell.tideCorruption': 'Der Abgrund schwärt in euch.',
+  'sim.rift.kit.yell.stormTether': 'Vom Sturm gebunden!',
+  'sim.rift.kit.yell.arcaneReflections': 'Stellt euch der Leere in euch.',
+  'sim.rift.kit.yell.bruteDuel': 'Ihr zwei! Kämpft zu meiner Belustigung!',
+  'sim.rift.kit.yell.bruteChampion': 'Ha! Ein würdiger Champion. Dann komm!',
+  'sim.rift.kit.yell.frostHeart': 'Trag mein Herz, wenn du die Kälte erträgst.',
+  'sim.rift.kit.yell.venomAmbush': 'Schaut nach oben, kleine Fliegen.',
+  'sim.rift.kit.yell.venomThreads': 'Gebt acht auf die Seide.',
+  'sim.rift.kit.yell.necroSkeleton': 'Werft dieses lästige Fleisch ab.',
+  'sim.rift.kit.yell.necroDivide': 'Die Hälfte von euch gehört schon mir.',
+  'sim.rift.kit.yell.emberEruption': 'Der Schmiedeboden bricht!',
+  'sim.rift.kit.yell.bruteCharge': 'Kein Entkommen!',
+  'sim.rift.kit.yell.bruteDazed': 'Graah! Mein Kopf!',
+  'sim.rift.kit.yell.bruteSolo':
+    'Nur einer von euch? Niemand, gegen den ich dich hetzen kann. Schade.',
+  'sim.rift.kit.yell.emberRain': 'In Deckung, oder brennt!',
+  'sim.rift.kit.yell.bruteScorn': 'Feiglinge! Ihr verschwendet meine Zeit.',
+  'sim.rift.kit.log.corruptionMarked':
+    'Abgrundverderbnis sickert in dich ein. Läutere sie, bevor sie aufbricht!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Deine Spiegelung tritt neben dir aus der Leere. Sie erleidet von dir nur halben Schaden: Tauscht die Ziele mit euren Verbündeten!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Deine Spiegelung tritt neben dir aus der Leere. Streck sie nieder, bevor sie in dich zusammenfällt!',
+  'sim.rift.kit.log.duelDraw': 'Die Herausforderung endet unentschieden.',
+  'sim.rift.kit.log.duelWon': 'Du gewinnst die Herausforderung! Zorn des Champions brennt in dir.',
+  'sim.rift.kit.log.softEnrage': 'Der Riss nährt seinen Meister. Risszorn wächst!',
+  'sim.rift.kit.log.heartCarried':
+    'Ein Gefrorenes Herz schlägt in deiner Brust. Gib es weiter, bevor es zerspringt!',
+  'sim.rift.kit.log.skeletonCursed':
+    'Dein Fleisch fällt von dir ab. Nutze deine Knochenleiste: Kratze die Diener, ummauere einen Verbündeten oder lass ihn Bersten.',
+  'sim.rift.kit.log.shadesMend': 'Die Grabschatten sinken in Ossenth ein und heilen seine Knochen.',
+  'sim.rift.kit.log.corruptionRupture':
+    'Der Abgrund bricht in dir auf! Läutere dich jetzt, sonst zerreißt er dich weiter.',
+  'sim.rift.kit.log.duelSolo':
+    'Rissspalters Herausforderung braucht zwei Spieler im Raum. Allein bleibt dir das Duell erspart.',
+  'sim.rift.kit.log.duelThrown':
+    'Ein verschenktes Duell! Ihr seid beide Gedemütigt, und Durgan wird verächtlich.',
+  'sim.rift.kit.reflectionOf': 'Spiegelung von {name}',
+  'loading.tips.chat':
+    'Tipp: Beginne eine Chatnachricht mit /p für deine Gruppe, mit /general für Allgemein oder mit /gu für deine Gilde. Gib /channels ein, um die vollständige Liste zu sehen.',
   'hud.social.friendNextPage': 'Nächste Seite',
   'hudChrome.adventureGuide.delves': 'Tiefgänge',
   'hudChrome.adventureGuide.lootSpec': 'Spezialisierung',
@@ -245,6 +575,8 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.worldQuestTooltip.standingAmount': '{amount} {faction}',
   'hudChrome.worldQuestTooltip.standingReward': '+{amount} {faction} Ansehen',
   'hudChrome.worldQuestTooltip.timeRemaining': 'Verbleibende Zeit:',
+  'questUi.logs.treasureMapSwitched':
+    'Du legst deine andere Karte beiseite und folgst {map}. Das X liegt irgendwo in {zone}. Du kannst in {time} erneut die Karte wechseln.',
   'questUi.logs.hoardGoblinExplain':
     'Ein Gobblin-Dieb versteckt sich in diesem Schatz mit einem Sack voll gestohlenen Goldes. Er kämpft niemals zurück, er läuft nur. Dein erster Treffer startet einen {seconds}-Sekunden-Fluchtbalken: Wenn er noch am Leben ist, wenn der Balken abläuft, öffnet er ein Portal und ist mit dem Gold weg. Allein gelassen schlüpft er nach {minutes} Minuten davon. Töte ihn rechtzeitig und jeder im Raum wird mit Gold bezahlt.',
   'questUi.logs.hoardGoblinSighted': 'Ein Gobblin-Dieb erscheint!',
@@ -415,6 +747,139 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'entities.items.treasure_map_legendary.name': 'Souveräne Schatzkarte',
   'entities.items.treasure_map_rare.name': 'Tintengefärbte Schatzkarte',
   'entities.items.venom_etched_waistcord.name': 'Gift-geätzter Taillenmantel',
+  'entities.items.riftforged_band.name': 'Rissgeschmiedeter Ring',
+  'entities.items.rift_core.name': 'Risskern',
+  'entities.items.condensed_rift_core.name': 'Verdichteter Risskern',
+  'entities.items.resonating_rift_core.name': 'Widerhallender Risskern',
+  'entities.items.prismatic_rift_core.name': 'Prismatischer Risskern',
+  'entities.items.riftforged_band_frame.name': 'Ringfassung',
+  'entities.items.rift_setting_b.name': 'Rissfassung: Rang B',
+  'entities.items.rift_setting_a.name': 'Rissfassung: Rang A',
+  'entities.items.rift_setting_s.name': 'Rissfassung: Rang S',
+  'entities.items.bezel_clasp.name': 'Fassungsspange',
+  'entities.items.releasing_sigil.name': 'Lösesiegel',
+  'entities.items.pattern_rift_transmute_amber.name': 'Muster: Umwandlung zu Bernstein',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Muster: Umwandlung zu Elfenbein',
+  'entities.items.pattern_rift_transmute_violet.name': 'Muster: Umwandlung zu Violett',
+  'entities.items.pattern_rift_transmute_golden.name': 'Muster: Umwandlung zu Gold',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Muster: Umwandlung zu Onyx',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Muster: Umwandlung zu Karmin',
+  'entities.items.pattern_rift_transmute_azure.name': 'Muster: Umwandlung zu Azur',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Muster: Umwandlung zu Grün',
+  'entities.items.rift_gem_amber_d.name': 'Gesprungener bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory_d.name': 'Gesprungener elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet_d.name': 'Gesprungener violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden_d.name': 'Gesprungener goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx_d.name': 'Gesprungener onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_amber_c.name': 'Getrübter bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory_c.name': 'Getrübter elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet_c.name': 'Getrübter violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden_c.name': 'Getrübter goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx_c.name': 'Getrübter onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_amber_b.name': 'Ungeschliffener bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory_b.name': 'Ungeschliffener elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet_b.name': 'Ungeschliffener violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden_b.name': 'Ungeschliffener goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx_b.name': 'Ungeschliffener onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_crimson_b.name': 'Ungeschliffener karminroter Riss-Edelstein',
+  'entities.items.rift_gem_azure_b.name': 'Ungeschliffener azurblauer Riss-Edelstein',
+  'entities.items.rift_gem_verdant_b.name': 'Ungeschliffener grüner Riss-Edelstein',
+  'entities.items.rift_gem_amber.name': 'Bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory.name': 'Elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet.name': 'Violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden.name': 'Goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx.name': 'Onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_amber_s.name': 'Außergewöhnlicher bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory_s.name': 'Außergewöhnlicher elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet_s.name': 'Außergewöhnlicher violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden_s.name': 'Außergewöhnlicher goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx_s.name': 'Außergewöhnlicher onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_crimson_s.name': 'Außergewöhnlicher karminroter Riss-Edelstein',
+  'entities.items.rift_gem_azure_s.name': 'Außergewöhnlicher azurblauer Riss-Edelstein',
+  'entities.items.rift_gem_verdant_s.name': 'Außergewöhnlicher grüner Riss-Edelstein',
+  'entities.items.rift_gem_amber_ss.name': 'Prächtiger bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory_ss.name': 'Prächtiger elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet_ss.name': 'Prächtiger violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden_ss.name': 'Prächtiger goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx_ss.name': 'Prächtiger onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_crimson_ss.name': 'Prächtiger karminroter Riss-Edelstein',
+  'entities.items.rift_gem_azure_ss.name': 'Prächtiger azurblauer Riss-Edelstein',
+  'entities.items.rift_gem_verdant_ss.name': 'Prächtiger grüner Riss-Edelstein',
+  'entities.items.rift_gem_amber_sss.name': 'Transzendenter bernsteinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_ivory_sss.name': 'Transzendenter elfenbeinfarbener Riss-Edelstein',
+  'entities.items.rift_gem_violet_sss.name': 'Transzendenter violetter Riss-Edelstein',
+  'entities.items.rift_gem_golden_sss.name': 'Transzendenter goldener Riss-Edelstein',
+  'entities.items.rift_gem_onyx_sss.name': 'Transzendenter onyxschwarzer Riss-Edelstein',
+  'entities.items.rift_gem_crimson_sss.name': 'Transzendenter karminroter Riss-Edelstein',
+  'entities.items.rift_gem_azure_sss.name': 'Transzendenter azurblauer Riss-Edelstein',
+  'entities.items.rift_gem_verdant_sss.name': 'Transzendenter grüner Riss-Edelstein',
+  'entities.mobs.rift_grave_shade.name': 'Grabschatten',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_priest.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_mage.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_druid.name': 'Leerenspiegelung',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Leerenspiegelung',
+  'entities.quests.q_band_fracture.title': 'Ein Bruch in der Wirklichkeit',
+  'entities.quests.q_band_fracture.text':
+    'Halte deine Hand über den Amboss, {playerName}. Spürst du den Sog? Ein Bruch lässt ein wenig von sich zurück, wenn er sich schließt. Gewinne das Rennen um die Schließung eines Risses des Rangs C, und ich fange diesen letzten Funken hier auf der Wachwiese für dich ein.',
+  'entities.quests.q_band_fracture.completion':
+    'Da, noch warm. Ein Juwelenschleifer kann dir eine Ringfassung anfertigen. Bring sie und diesen Risskern zu meiner Schmiede, und wir geben diesem Funken ein Zuhause.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Gewinne ein Rissrennen des Rangs C',
+  'entities.quests.q_band_tempered.title': 'Vom Riss gehärtet',
+  'entities.quests.q_band_tempered.text':
+    'Siehst du den haarfeinen Sprung im Metall? Ein stärkerer Kern kann diese Ränder zusammenziehen. Gewinne ein Rissrennen des Rangs B und komm dann zurück, solange der Amboss noch summt.',
+  'entities.quests.q_band_tempered.completion':
+    'Ein sauberes Siegel, {playerName}. Setze diesen Verdichteten Risskern mit einer Rissfassung des Rangs B von einem Schreiber in deinen Ring ein. Deine Edelsteine können bleiben, wo sie sind.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Gewinne ein Rissrennen des Rangs B',
+  'entities.quests.q_band_beyond.title': 'Jenseits des Schleiers',
+  'entities.quests.q_band_beyond.text':
+    'Früher hörte ich in jedem Bruch die Glocken von Gullhaven. Jetzt höre ich Glocken von Orten, die ich nie gesehen habe. Versiegle als Erster einen Riss des Rangs A. Bring diesen Klang zurück zur Wachwiese.',
+  'entities.quests.q_band_beyond.completion':
+    'Du hast sie auch gehört? Dieser Widerhallende Risskern trägt ihr Echo. Bring eine Rissfassung des Rangs A von einem Schreiber und deinen Ring zur Schmiede.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Gewinne ein Rissrennen des Rangs A',
+  'entities.quests.q_band_heart.title': 'Das Herz des Risses',
+  'entities.quests.q_band_heart.text':
+    'Einen letzten Kniff kann ich dir noch beibringen. Jeder Bruch, den du versiegelt hast, erinnert sich an den Weg nach Hause. Gewinne ein Rissrennen des Rangs S, und ich zeige dir, wie du ihm folgst.',
+  'entities.quests.q_band_heart.completion':
+    'Schau in diesen Prismatischen Risskern. Das da drin ist unsere Wiese. Schmiede ihn mit einer Rissfassung des Rangs S von einem Schreiber in deinen Ring. Wohin du auch gehst, Rissgang bringt dich zu uns zurück.',
+  'entities.quests.q_band_heart.objectives.0.label': 'Gewinne ein Rissrennen des Rangs S',
+  'entities.quests.q_band_recover_c.title': 'Was verloren ging',
+  'entities.quests.q_band_recover_c.text':
+    'Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs C, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 5 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang C, leere Sockel und keine Verzauberung.',
+  'entities.quests.q_band_recover_c.completion':
+    'Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 5 Riss-Essenz.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Gewinne ein Rissrennen des Rangs C',
+  'entities.quests.q_band_recover_b.title': 'Was verloren ging',
+  'entities.quests.q_band_recover_b.text':
+    'Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs B, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 10 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang B, leere Sockel und keine Verzauberung.',
+  'entities.quests.q_band_recover_b.completion':
+    'Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 10 Riss-Essenz.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Gewinne ein Rissrennen des Rangs B',
+  'entities.quests.q_band_recover_a.title': 'Was verloren ging',
+  'entities.quests.q_band_recover_a.text':
+    'Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs A, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 15 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang A, leere Sockel und keine Verzauberung.',
+  'entities.quests.q_band_recover_a.completion':
+    'Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 15 Riss-Essenz.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Gewinne ein Rissrennen des Rangs A',
+  'entities.quests.q_band_recover_s.title': 'Was verloren ging',
+  'entities.quests.q_band_recover_s.text':
+    'Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs S, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 20 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang S, leere Sockel und keine Verzauberung.',
+  'entities.quests.q_band_recover_s.completion':
+    'Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 20 Riss-Essenz.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Gewinne ein Rissrennen des Rangs S',
   'entities.letters.hoard_vault_reward.body':
     'Der Tresor wurde geleert, aber dein Anteil wurde nicht aus der Kiste eingesammelt. Die Raben haben ihn dir hier gebracht, zusammen mit den Waren und Münzen, die du verdient hast.\n\n- Die Rabenpflicht',
   'entities.letters.hoard_vault_reward.sender': 'Die Rabenpflicht',
@@ -2063,6 +2528,14 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.thunderstorm.description':
     'Ruft einen Donnerschlag herab, der Gegnern im Umkreis von 10 m {damage} Naturschaden zufügt und sie 5 Sek. lang um 50% verlangsamt. Stellt 8% Eures maximalen Manas wieder her. Der Schaden steigt mit der Zaubermacht. (Donnerruf)',
   'entities.abilities.thunderstorm.name': 'Sturmbruch',
+  'entities.letters.rift_spoils.sender': 'Die Rabenpost',
+  'entities.letters.rift_spoils.subject': 'Beute des Risses',
+  'entities.letters.rift_spoils.body':
+    'Deine Taschen waren voll, als deine Gruppe den Riss für sich beanspruchte, also haben die Raben deine Beute stattdessen hierher gebracht. Schaffe etwas Platz und hole sie an einer beliebigen Rabensäule ab.\n\n- Die Rabenpost',
+  'entities.letters.rift_gems_returned.sender': 'Die Rabenpost',
+  'entities.letters.rift_gems_returned.subject': 'Deine Riss-Edelsteine',
+  'entities.letters.rift_gems_returned.body':
+    'Deine Taschen waren voll, als du dich von deinem Rissgeschmiedeten Ring getrennt hast, also haben die Raben seine Edelsteine stattdessen hierher gebracht. Schaffe etwas Platz und hole sie an einer beliebigen Rabensäule ab.\n\n- Die Rabenpost',
   'entities.itemSets.vanguard_druid_balance.name': 'Sternwächter-Gewand',
   'entities.itemSets.vanguard_druid_balance.bonus2':
     'Die Zauberzeit von Greifende Wurzeln wird um 0,5 Sek. verkürzt. Erlittener Schaden verzögert dein Zauberwirken nicht mehr.',
@@ -26463,4 +26936,13 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'Eine Mitgliedschaftsmarke, die du im Spiel erhältst. Löse sie für 30 Tage Mitgliedschaft ein oder handle damit mit anderen Spielern und verkaufe sie im Auktionshaus.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Auf 12 Monate umstellen',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, der Raureifgebundene',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Schlackenaufseher',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, die Seidenmutter',
+  'worldContent.riftBossAliases.rift_boss_necro': 'Ossenth, der Gräberrufer',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Rissspalter',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, der Leerenseher',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Sturmrufer',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, der Tiefenschlund',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Tentakel des Tiefenschlunds',
 };

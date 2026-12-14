@@ -13,11 +13,338 @@
 import type { TranslationKey } from '../i18n.catalog';
 
 export const es: Partial<Record<TranslationKey, string>> = {
+  'riftwalk.name': 'Paso de la Brecha',
+  'riftwalk.description':
+    'Lanza Paso de la Brecha para volver a la Forja de la Brecha en el Prado de Vigilancia, en la Costa Lejana. Mantén el anillo equipado y no entres en combate. 10 s de lanzamiento. 15 min de reutilización.',
+  'hudChrome.extraAction.label': 'Acción adicional',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Canaliza durante {seconds} s para vaciar tu barra de Corrupción Abisal cuando quieras (necesita al menos {purifyMin}). La corrupción expulsada se acumula donde estás durante {poolSec} s y daña y corrompe a quien esté dentro, así que elige bien el sitio. Mientras canalizas no puedes atacar ni lanzar hechizos, y moverte o quedar aturdido lo interrumpe. La barra se llena sola durante todo el combate, más rápido dentro de un charco; una vez llena, permanece llena y estalla en tu interior cada {rupturePulse} s hasta que uses Purificar.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    'Lanza el Corazón Helado al aliado que tengas como objetivo a menos de {passRange} m, o al aliado más cercano si tu objetivo no lo es. Sin aliados a tu alcance, hace añicos el Eco Helado más cercano (ambos se rompen), y si tampoco hay ningún eco se lo arrojas a Kaelvyr: queda aturdido {hurlStun} s, recibe un {hurlPct}% de su salud máxima y el corazón vuelve a ti {lodgeSec} s después. No se puede lanzar durante los primeros {passLock} s tras recibirlo. Cada pase lo vuelve más frío para siempre, y un corazón retenido demasiado tiempo se hace añicos sobre todos.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Araña a un esbirro alzado a menos de {clawRange} m (tu objetivo o, si no, el más cercano) por un {clawPct}% de su salud máxima. Con Ossenth como objetivo, o sin esbirros a tu alcance, lo araña a él por un {clawBossPct}% de su salud máxima. {cooldown} s de reutilización. Los demás ataques de un esqueleto no infligen daño.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    'Alza un muro de hueso alrededor del aliado que tengas como objetivo a menos de {wallRange} m, o del más herido: absorbe daño igual al {wallPct}% de la salud máxima de ese aliado durante {wallSec} s. {cooldown} s de reutilización.',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'Haz añicos tus propios huesos y recupera tu forma viva al instante, desde cualquier lugar. Si el Invocador de Tumbas está a menos de {burstRange} m, el estallido también le inflige un {burstPct}% de su salud máxima; más lejos solo rompe la maldición.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    'Vierte todo tu Calor de la Forja sobre el Capataz en una sola ráfaga de fuego: con el calor al máximo inflige unos {heatSec} s de tu propio daño, menos con menos calor. Necesita al menos {heatMin} de calor. El calor sube mientras combates y añade hasta un {heatPct}% a tu daño; con {heatMax} te quema un {burnPct}% de tu salud máxima cada segundo.',
+  'hudChrome.boneForm.title': 'Forma esquelética',
+  'hudChrome.boneForm.remaining': 'La carne vuelve en {seconds} s',
+  'hudChrome.riftDuel.countdown': 'Combate en {seconds}',
+  'hudChrome.riftDuel.fight': '¡A luchar!',
+  'hudChrome.riftDuel.timer': '{seconds} s',
+  'hudChrome.riftDuel.winner': '¡{name} gana!',
+  'hudChrome.riftDuel.winnerYou': '¡Has ganado!',
+  'hudChrome.riftDuel.draw': '¡Empate!',
+  'hudChrome.riftDuel.thrown': '¡Duelo rehuido! Ambos Humillados',
+  'hudChrome.riftDuel.hint':
+    'Gana el duelo o inflige más daño que tu rival en {seconds} s, y sigue usando tus habilidades: si cualquiera de los dos se queda inactivo, ambos quedáis Humillados y Durgan se hace más fuerte. El ganador obtiene Furia del Campeón. Ambos os curáis un {heal}% al terminar.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} de {max} de aguante',
+  'hudChrome.tutorial.nextTipChat':
+    'Pulsa {key} para chatear. Empieza un mensaje con /p para tu grupo o con /general para General.',
+  'hudChrome.raidLockout.helperEntry':
+    'Ya tienes el bloqueo de botín de esta partida: puedes ayudar y repartir el oro, pero no tirarás dados por los objetos.',
+  'hudChrome.keybinds.extraAction': 'Botón de acción adicional',
+  'hudChrome.keybinds.extraAction2': 'Botón de acción adicional 2',
+  'hudChrome.keybinds.extraAction3': 'Botón de acción adicional 3',
+  'hudChrome.treasureMap.followed': 'Estás siguiendo este mapa. Su X está en {zone}.',
+  'hudChrome.treasureMap.setAside': 'Has apartado este mapa. Su X sigue estando en {zone}.',
+  'hudChrome.treasureMap.switchWait': 'Podrás cambiar a otro mapa del tesoro en {time}.',
+  'hudChrome.treasureMap.restWait':
+    'Necesitas descansar {time} antes de emprender otra búsqueda del tesoro.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    'Tu último tesoro enterrado sigue abierto. Despéjalo, o espera {time} a que se cierre, antes de seguir otro mapa.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Tu último tesoro enterrado sigue abierto. Se cierra en menos de {time}.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Apartado ({count} en tu poder). El mapa redibujado no conserva esta X.',
+  'hudChrome.treasureMap.inkMapGone': 'Ya no tienes ese mapa del tesoro.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Primero lee el mapa del tesoro que quieres redibujar.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Este mapa no se puede mejorar más.',
+  'hudChrome.treasureMap.inkShort': 'Redibujar este mapa requiere {inks} {item}.',
+  'hudChrome.chatHints.joinedParty':
+    'Te has unido a un grupo. Empieza un mensaje con /p, o usa la pestaña de chat Grupo, para hablar con tu grupo.',
+  'hudChrome.chatHints.joinedGuild':
+    'Te has unido a una hermandad. Empieza un mensaje con /gu para hablar con tu hermandad.',
+  'hudChrome.chatHints.firstSay':
+    'Consejo: los mensajes normales van a Decir, que solo ven los jugadores cercanos. Empieza con /general para hablar en General o con /p para hablar con tu grupo. Escribe /channels para ver la lista completa.',
+  'hudChrome.chatHints.switched': 'Ahora hablas en {channel}. Escribe /s para volver a Decir.',
+  'hudChrome.chatHints.switchedSay': 'Ahora hablas en Decir (solo jugadores cercanos).',
+  'hudChrome.chatHints.channelsTitle':
+    'Canales de chat: empieza un mensaje con el comando o elige una pestaña de chat.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, después {command}',
+  'hudChrome.chatHints.cannotSwitch': 'Ahora mismo no puedes hablar en el chat de {channel}.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Cuando la barra se llena, estalla en tu interior y permanece llena, desgarrándote cada {pulse} s hasta que te purifiques. Pulsa Purificar en el Botón de acción adicional y quédate quieto {channel} s para eliminarla.',
+  'hudChrome.auraEffect.riftKit.tether':
+    'Un rayo te enlaza con otro objetivo: te mueves un {pct}% más despacio. Separaos al menos {yards} m para romper el enlace, o cuando termine se sobrecargará y os golpeará a ambos.',
+  'hudChrome.auraEffect.riftKit.champion':
+    'Has ganado el desafío: tu daño contra el jefe de la brecha aumenta un {pct}%.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Se rehuyó el desafío: el daño que Durgan te inflige aumenta un {pct}% durante {seconds} s.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'Un duelo rehuido alimentó su desprecio: todo el daño que inflige Durgan aumenta un {pct}% durante el resto del combate. Cada duelo rehuido añade un {per}%, hasta un {max}%.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'La brecha alimenta a su amo: todo el daño que inflige aumenta un {pct}%. Gana otro {per}% cada {every} s.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'La brecha alimenta a su amo: todo el daño que inflige aumenta un {pct}%, su fuerza máxima.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Un Corazón Helado te congela cada segundo. Pásaselo a un aliado a menos de {range} m con el Botón de acción adicional (no durante los primeros {lock} s tras recibirlo). Si lo retienes más de {hold} s, se hace añicos sobre todos.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    'Eres solo huesos durante {seconds} s: tus hechizos y ataques desaparecen y solo funciona la barra de hueso. Araña a los esbirros alzados, levanta un muro sobre un aliado o usa Estallido para terminarlo al instante desde cualquier lugar (también golpea al Invocador de Tumbas si está a tu alcance).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    'Tu mitad de la sala es solo huesos durante {seconds} s: solo tú puedes dañar a las Sombras Sepulcrales, y no puedes dañar al Invocador de Tumbas. Araña a las sombras antes de que las mitades se intercambien, o cada una que quede lo sanará.',
+  'hudChrome.auraEffect.riftKit.boneWall': 'Un muro de hueso absorbe el daño que recibes.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'La seda se te adhiere: te mueves un {pct}% más despacio durante {seconds} s. Zhyra se abalanza sobre quien toque sus hilos, así que pasa por encima con cuidado.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Calor de la Forja {heat} de {max}: tu daño aumenta un {pct}%. Descárgalo con el Botón de acción adicional. Con {max} de calor te quema un {burn}% de tu salud máxima cada segundo.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Botón de acción adicional',
+  'hudChrome.riftForge.band.heading': 'Anillo Forjado en la Brecha',
+  'hudChrome.riftForge.band.forgeIntro':
+    'Forja un Anillo Forjado en la Brecha a partir de un Núcleo de la Brecha y un Armazón de Anillo.',
+  'hudChrome.riftForge.band.coreReady': 'Núcleo de la Brecha: listo',
+  'hudChrome.riftForge.band.coreMissing':
+    'Núcleo de la Brecha: falta. Pregunta a Maelis por tu misión.',
+  'hudChrome.riftForge.band.frameMissing': 'Armazón de Anillo: falta. Lo fabrican los joyeros.',
+  'hudChrome.riftForge.band.frameOption': '{name}, espacio de bolsa {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, espacio de bolsa {slot}, obra maestra',
+  'hudChrome.riftForge.band.framePickAria': 'Armazón de Anillo que usar',
+  'hudChrome.riftForge.band.forgeBtn': 'Forjar anillo',
+  'hudChrome.riftForge.band.recover':
+    'Recupera el rango {rank} con {core}, un Armazón de Anillo y {fee} de Esencia de la Brecha.',
+  'hudChrome.riftForge.band.reframeHeading': 'Sustituir Armazón',
+  'hudChrome.riftForge.band.markedFrame': '{quality} obra maestra (+{amount} de Aguante)',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} de Aguante)',
+  'hudChrome.riftForge.band.frameCompare': 'Armazón actual: {old}. Sustituto: {next}.',
+  'hudChrome.riftForge.band.frameKeeps':
+    'Tu rango, tus gemas y tu encantamiento permanecen en el anillo.',
+  'hudChrome.riftForge.band.loseMark': 'Perderás la bonificación de obra maestra.',
+  'hudChrome.riftForge.band.loseQuality': 'El sustituto tiene una calidad inferior.',
+  'hudChrome.riftForge.band.replace': 'Sustituir Armazón ({fee} de esencia)',
+  'hudChrome.riftForge.band.rank': 'Rango {rank}',
+  'hudChrome.riftForge.band.gemCap': 'Admite gemas hasta el rango {cap}',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Cada engarce gasta un Cierre de Bisel y cada extracción, un Sello Liberador.',
+  'hudChrome.riftForge.band.socketMain': 'Ranura principal',
+  'hudChrome.riftForge.band.socketSecondary': 'Ranura secundaria',
+  'hudChrome.riftForge.band.socketEmpty': 'Vacía',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} de esencia',
+  'hudChrome.riftForge.band.insertPickAria': 'Gema que engarzar',
+  'hudChrome.riftForge.band.insertBtn': 'Engarzar',
+  'hudChrome.riftForge.band.noFittingGems': 'No hay gemas compatibles en tus bolsas',
+  'hudChrome.riftForge.band.removeBtn': 'Extraer ({fee} de esencia)',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Subir al rango {rank}: requiere {core} y {setting}. Admite gemas hasta el rango {cap}.',
+  'hudChrome.riftForge.band.rankUpBtn': 'Subir de rango',
+  'hudChrome.riftForge.band.rankMax': 'Rango máximo alcanzado',
+  'hudChrome.riftForge.band.transmuteHeading': 'Transmutar una gema',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Gema que transmutar',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Color al que transmutar',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (patrón no aprendido)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} de esencia',
+  'hudChrome.riftForge.band.transmuteBtn': 'Transmutar',
+  'hudChrome.riftForge.band.transmuteNone':
+    'No hay gemas de la Brecha en tus bolsas para transmutar.',
+  'hudChrome.riftForge.band.shopHeading': 'Patrones de transmutación',
+  'hudChrome.riftForge.band.patternPrice': '{price} de esencia',
+  'hudChrome.riftForge.band.patternKnown': 'Aprendido',
+  'hudChrome.riftForge.band.buyBtn': 'Comprar',
+  'hudChrome.riftForge.band.colour.amber': 'Ámbar',
+  'hudChrome.riftForge.band.colour.ivory': 'Marfil',
+  'hudChrome.riftForge.band.colour.violet': 'Violeta',
+  'hudChrome.riftForge.band.colour.golden': 'Dorado',
+  'hudChrome.riftForge.band.colour.onyx': 'Ónice',
+  'hudChrome.riftForge.band.colour.crimson': 'Carmesí',
+  'hudChrome.riftForge.band.colour.azure': 'Azur',
+  'hudChrome.riftForge.band.colour.verdant': 'Verde',
+  'hudChrome.riftForge.band.reason.notFound': 'Ese objeto no está en tus bolsas.',
+  'hudChrome.riftForge.band.reason.invalid': 'La forja no puede hacer eso.',
+  'hudChrome.riftForge.band.reason.noBand':
+    'Tu Anillo Forjado en la Brecha debe estar en tus bolsas.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Ya tienes un Anillo Forjado en la Brecha.',
+  'hudChrome.riftForge.band.reason.noCore': 'Necesitas un Núcleo de la Brecha.',
+  'hudChrome.riftForge.band.reason.noFrame': 'Necesitas un Armazón de Anillo.',
+  'hudChrome.riftForge.band.reason.socketFull': 'Esa ranura ya tiene una gema.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Esa ranura está vacía.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Esa gema no encaja en esa ranura.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Tu anillo aún no puede admitir una gema de ese rango.',
+  'hudChrome.riftForge.band.reason.noGem': 'No tienes esa gema.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Necesitas un Cierre de Bisel.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Necesitas un Sello Liberador.',
+  'hudChrome.riftForge.band.reason.noSetting':
+    'Necesitas el Engaste de la Brecha del siguiente rango.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Tu anillo ya está en su rango máximo.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Esa gema no puede volverse de ese color.',
+  'hudChrome.riftForge.band.reason.patternUnknown': 'No has aprendido ese patrón de transmutación.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Tus bolsas están llenas.',
+  'hudChrome.riftForge.band.done.forge': 'Has forjado tu Anillo Forjado en la Brecha.',
+  'hudChrome.riftForge.band.done.reframe': 'Has sustituido tu Armazón de Anillo.',
+  'hudChrome.riftForge.band.done.insert': 'Has engarzado {gem}.',
+  'hudChrome.riftForge.band.done.remove': 'Has extraído {gem}. Ha vuelto a tus bolsas.',
+  'hudChrome.riftForge.band.done.rankUp': 'Tu anillo es ahora de rango {rank}.',
+  'hudChrome.riftForge.band.done.transmute': 'Has transmutado {gem} en {result}.',
+  'hudChrome.riftForge.band.done.buyPattern': 'Has comprado {name}.',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Anillo de Trascendencia',
+  'hudChrome.itemTooltip.riftforgedRank': 'Anillo Forjado en la Brecha de rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Admite gemas hasta el rango {rank}',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Ranura principal vacía',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Ranura secundaria vacía',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Gema de la Brecha de rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Encaja en una ranura principal',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Encaja en una ranura secundaria',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Se engarza en un Anillo Forjado en la Brecha de rango {rank} o superior en la Forja de la Brecha',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Se engarza en un Anillo Forjado en la Brecha de rango S en la Forja de la Brecha',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'También encaja en un anillo ligado a la Brecha con la misma bonificación',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Uno por personaje',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'Fórjalo con un Armazón de Anillo en la Forja de la Brecha para crear un Anillo Forjado en la Brecha de rango {rank}',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Completa la misión de carrera de brecha de rango {rank} de Maelis para obtener este Núcleo.',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Combínalo con {setting} en la Forja de la Brecha para mejorar tu anillo al rango {rank}.',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    'Para recuperar un anillo perdido de rango {rank}, lleva este Núcleo, un Armazón de Anillo y {fee} de Esencia de la Brecha a la Forja.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Sustituye el Armazón de un anillo existente por {fee} de Esencia de la Brecha. Tanto la calidad como el sello de obra maestra provienen del nuevo Armazón.',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': 'También consume {core} de la misión de Maelis.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Fórjalo con un Núcleo de la Brecha en la Forja de la Brecha para crear un Anillo Forjado en la Brecha de rango {rank}',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    'El anillo conserva el sello de obra maestra y la calidad de este Armazón. Un sello de obra maestra añade {value} de Aguante.',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Eleva tu Anillo Forjado en la Brecha del rango {from} al rango {to} en la Forja de la Brecha',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    'El anillo gana {value} de Aguante, admite gemas hasta el rango {cap} y conserva sus gemas engarzadas',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Se gasta para engarzar una gema en tu Anillo Forjado en la Brecha en la Forja de la Brecha',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Se gasta para extraer una gema de tu Anillo Forjado en la Brecha en la Forja de la Brecha. La gema vuelve a tus bolsas.',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Cada uso cuesta además de {min} a {max} de Esencia de la Brecha, según el rango de la gema',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Uso: Te enseña a transmutar una gema de la Brecha en una gema {colour} del mismo rango en la Forja de la Brecha',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Requiere Joyería para aprenderlo. Una vez aprendido, funciona para siempre.',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Las gemas de rango D y C no pueden volverse {colour}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Cada transmutación cuesta de {min} a {max} de Esencia de la Brecha, según el rango de la gema',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Recargar {effect} requiere {material} x{count}, pero tus unidades están bloqueadas. Desbloquéalas en tus bolsas.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    'Editar marcos también suelta el Botón de acción adicional, el único botón grande que un combate contra un jefe puede darte para una sola tarea (como quitarte una maldición mortal); aparece encima de tu barra de lanzamiento solo mientras el combate lo concede y muestra su etiqueta de nombre mientras está suelto, para que puedas colocarlo donde ya tienes las manos antes de iniciar el combate.',
+  'guide.gear.masterwroughtBody':
+    'El mejor equipo fabricado lleva en su descripción una etiqueta dorada de Equipado único: Maestroforjado. Estas piezas son la cumbre de las profesiones de fabricación, creadas por maestros artesanos con materiales raros y comerciadas libremente en el mercado abierto, y están a la altura de los tesoros de las mazmorras más profundas. La etiqueta es una única regla de familia compartida: un personaje puede llevar como máximo dos piezas Maestroforjadas a la vez, vengan del oficio que vengan, así que elige las dos ranuras donde mejor sirvan a tu configuración.',
   'auth.wocBuilder.cat.eyeColor': 'Color de ojos',
   'auth.wocBuilder.cat.hairColor': 'Color de cabello',
   'auth.wocBuilder.cat.skinTone': 'Tono de piel',
   'auth.wocBuilder.section.eyes': 'Forma de ojos',
   'auth.wocBuilder.slider.eyeSize': 'Tamaño de ojos',
+  'sim.rift.riftOccupancyFull': 'Esta brecha solo admite cinco aventureros a la vez.',
+  'sim.rift.bandForged': 'Anillo de la Brecha forjado: {name}.',
+  'sim.rift.bandGemInserted': 'Gema de la Brecha engarzada en {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Gema de la Brecha extraída de {name}: {gem}.',
+  'sim.rift.bandRankUp': 'Anillo de la Brecha mejorado: {name} es ahora de rango {rank}.',
+  'sim.rift.bandGemTransmuted': 'Gema de la Brecha transmutada: {gem} en {result}.',
+  'sim.rift.bandPatternBought': 'Patrón de la Brecha comprado: {name}.',
+  'sim.rift.bandPatternLearned': 'Patrón de transmutación de la Brecha aprendido: {name}.',
+  'sim.rift.spoilsMailed':
+    'Tus bolsas estaban llenas, así que los cuervos han llevado tu botín de la brecha a tu buzón.',
+  'sim.rift.kit.name.selfMirror': 'Espejo del Ser',
+  'sim.rift.kit.name.reflectionCollapse': 'Reflejo Desplomado',
+  'sim.rift.kit.name.reflectionBlow': 'Golpe Reflejado',
+  'sim.rift.kit.name.voidShards': 'Fragmentos del Vacío',
+  'sim.rift.kit.name.tether': 'Enlace de Rayos',
+  'sim.rift.kit.name.tetherOverload': 'Sobrecarga del Enlace',
+  'sim.rift.kit.name.undertowWave': 'Ola Rompiente',
+  'sim.rift.kit.name.corruption': 'Corrupción Abisal',
+  'sim.rift.kit.name.corruptionDetonate': 'Ruptura Abisal',
+  'sim.rift.kit.name.purify': 'Purificar',
+  'sim.rift.kit.name.duel': 'Desafío de Desgarrabrechas',
+  'sim.rift.kit.name.champion': 'Furia del Campeón',
+  'sim.rift.kit.name.humbled': 'Humillado',
+  'sim.rift.kit.name.scorn': 'Desprecio de Durgan',
+  'sim.rift.kit.name.softEnrage': 'Furia de la Brecha',
+  'sim.rift.kit.name.heart': 'Corazón Helado',
+  'sim.rift.kit.name.heartShatter': 'Corazón Hecho Añicos',
+  'sim.rift.kit.name.heartPass': 'Pasar el Corazón',
+  'sim.rift.kit.name.rimeBreath': 'Aliento de Escarcha',
+  'sim.rift.kit.name.rimeNova': 'Nova de Escarcha',
+  'sim.rift.kit.name.echo': 'Eco Helado',
+  'sim.rift.kit.name.ambush': 'Emboscada desde el Techo',
+  'sim.rift.kit.name.ambushSplash': 'Salpicadura de Veneno',
+  'sim.rift.kit.name.threads': 'Trampa de Seda',
+  'sim.rift.kit.name.pounce': 'Salto de Seda',
+  'sim.rift.kit.name.skeleton': 'Maldición Esquelética',
+  'sim.rift.kit.name.boneClaw': 'Zarpazo',
+  'sim.rift.kit.name.boneWall': 'Muro de Hueso',
+  'sim.rift.kit.name.boneBurst': 'Estallido',
+  'sim.rift.kit.name.divide': 'División Sepulcral',
+  'sim.rift.kit.name.divideSkeleton': 'Huesos Inquietos',
+  'sim.rift.kit.name.heat': 'Calor de la Forja',
+  'sim.rift.kit.name.discharge': 'Descarga de Calor',
+  'sim.rift.kit.name.overheat': 'Sobrecalentado',
+  'sim.rift.kit.name.eruption': 'Erupción de la Forja',
+  'sim.rift.kit.name.emberRain': 'Granizo de Ceniza',
+  'sim.rift.kit.name.forgeBlast': 'Explosión de la Forja',
+  'sim.rift.kit.name.charge': 'Carga Desgarrabrechas',
+  'sim.rift.kit.name.dazed': 'Aturdido',
+  'sim.rift.kit.name.skyStrike': 'Caída del Cielo',
+  'sim.rift.kit.name.corruptionPool': 'Charco Corrupto',
+  'sim.rift.kit.name.tentacle': 'Latigazo Abisal',
+  'sim.rift.kit.name.heartHurl': 'Corazón Arrojado',
+  'sim.rift.kit.yell.tideUndertow': '¡Las profundidades os llevan a casa!',
+  'sim.rift.kit.yell.tideCorruption': 'El abismo se pudre en vuestro interior.',
+  'sim.rift.kit.yell.stormTether': '¡Atados por la tormenta!',
+  'sim.rift.kit.yell.arcaneReflections': 'Enfréntate al vacío que llevas dentro.',
+  'sim.rift.kit.yell.bruteDuel': '¡Vosotros dos! ¡Luchad para divertirme!',
+  'sim.rift.kit.yell.bruteChampion': '¡Ja! Un campeón digno. ¡Venga, pues!',
+  'sim.rift.kit.yell.frostHeart': 'Llevad mi corazón, si podéis soportar el frío.',
+  'sim.rift.kit.yell.venomAmbush': 'Mirad arriba, moscas.',
+  'sim.rift.kit.yell.venomThreads': 'Cuidado con la seda.',
+  'sim.rift.kit.yell.necroSkeleton': 'Despojaos de esa carne tan molesta.',
+  'sim.rift.kit.yell.necroDivide': 'La mitad de vosotros ya me pertenece.',
+  'sim.rift.kit.yell.emberEruption': '¡El suelo de la forja se rompe!',
+  'sim.rift.kit.yell.bruteCharge': '¡No hay adónde huir!',
+  'sim.rift.kit.yell.bruteDazed': '¡Graah! ¡Mi cabeza!',
+  'sim.rift.kit.yell.bruteSolo':
+    '¿Solo uno de vosotros? No hay nadie a quien enfrentarte. Qué lástima.',
+  'sim.rift.kit.yell.emberRain': '¡Al refugio, o arded!',
+  'sim.rift.kit.yell.bruteScorn': '¡Cobardes! Me hacéis perder el tiempo.',
+  'sim.rift.kit.log.corruptionMarked':
+    'La Corrupción Abisal se filtra en tu interior. ¡Purifícala antes de que estalle!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Tu reflejo sale del vacío a tu lado. Recibe la mitad del daño que le haces tú: ¡intercambia objetivos con tus aliados!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Tu reflejo sale del vacío a tu lado. ¡Derríbalo antes de que se desplome sobre ti!',
+  'sim.rift.kit.log.duelDraw': 'El desafío termina en empate.',
+  'sim.rift.kit.log.duelWon': '¡Ganas el desafío! La Furia del Campeón arde en ti.',
+  'sim.rift.kit.log.softEnrage': 'La brecha alimenta a su amo. ¡La Furia de la Brecha crece!',
+  'sim.rift.kit.log.heartCarried':
+    'Un Corazón Helado late en tu pecho. ¡Pásalo antes de que se haga añicos!',
+  'sim.rift.kit.log.skeletonCursed':
+    'Tu carne se desprende. Usa tu barra de hueso: Araña a los esbirros, levanta un muro sobre un aliado o lánzale un Estallido.',
+  'sim.rift.kit.log.shadesMend':
+    'Las Sombras Sepulcrales se hunden en Ossenth y le reparan los huesos.',
+  'sim.rift.kit.log.corruptionRupture':
+    '¡El abismo estalla en tu interior! Purifícate ya o seguirá desgarrándote.',
+  'sim.rift.kit.log.duelSolo':
+    'El Desafío de Desgarrabrechas necesita dos jugadores en la sala. Estando solo, te libras del duelo.',
+  'sim.rift.kit.log.duelThrown':
+    '¡Un duelo rehuido! Ambos quedáis Humillados, y Durgan se llena de desprecio.',
+  'sim.rift.kit.reflectionOf': 'Reflejo de {name}',
+  'loading.tips.chat':
+    'Consejo: empieza un mensaje de chat con /p para tu grupo, /general para General o /gu para tu hermandad. Escribe /channels para ver la lista completa.',
   'hud.social.friendNextPage': 'Página siguiente',
   'hudChrome.adventureGuide.delves': 'Expediciones',
   'hudChrome.adventureGuide.dungeons': 'Mazmorras',
@@ -221,6 +548,8 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'El vicario ordenó esa vela y nunca la pagó. Ha estado ayunando desde entonces, rezando y nada más. Trae algo para que mastique y pregúntale por qué.',
   'clues.hunt_wraithwood_mournstone_candles.reply.1':
     'Gracias, amigo. Nunca encendí esa vela. Algo camina por el claro pasados los cuervos de noche, y no pude enfrentarlo. Ve y ponte allí, si puedes.',
+  'questUi.logs.treasureMapSwitched':
+    'Apartas tu otro mapa y sigues el {map}. La X está en algún lugar de {zone}. Podrás volver a cambiar de mapa en {time}.',
   'entities.items.allied_hearthstone.name': 'Piedra de Encancaramiento Aliada',
   'entities.items.allied_vanguard_duffel.name': 'Bolsa de Vanguardia Aliada',
   'entities.items.clockwork_shock_bomb.name': 'Bomba de choque mecánica',
@@ -243,6 +572,139 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'entities.items.reinforced_armor_kit.name': 'Kit de Armadura Reforzado',
   'entities.items.rift_feather_glider.name': 'Planeador de Pluma de Brecha',
   'entities.items.schematic_clockwork_shock_bomb.name': 'Esquema: Bomba de choque mecánica',
+  'entities.items.riftforged_band.name': 'Anillo Forjado en la Brecha',
+  'entities.items.rift_core.name': 'Núcleo de la Brecha',
+  'entities.items.condensed_rift_core.name': 'Núcleo de la Brecha Condensado',
+  'entities.items.resonating_rift_core.name': 'Núcleo de la Brecha Resonante',
+  'entities.items.prismatic_rift_core.name': 'Núcleo de la Brecha Prismático',
+  'entities.items.riftforged_band_frame.name': 'Armazón de Anillo',
+  'entities.items.rift_setting_b.name': 'Engaste de la Brecha: rango B',
+  'entities.items.rift_setting_a.name': 'Engaste de la Brecha: rango A',
+  'entities.items.rift_setting_s.name': 'Engaste de la Brecha: rango S',
+  'entities.items.bezel_clasp.name': 'Cierre de Bisel',
+  'entities.items.releasing_sigil.name': 'Sello Liberador',
+  'entities.items.pattern_rift_transmute_amber.name': 'Patrón: Transmutar a Ámbar',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Patrón: Transmutar a Marfil',
+  'entities.items.pattern_rift_transmute_violet.name': 'Patrón: Transmutar a Violeta',
+  'entities.items.pattern_rift_transmute_golden.name': 'Patrón: Transmutar a Dorado',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Patrón: Transmutar a Ónice',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Patrón: Transmutar a Carmesí',
+  'entities.items.pattern_rift_transmute_azure.name': 'Patrón: Transmutar a Azur',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Patrón: Transmutar a Verde',
+  'entities.items.rift_gem_amber_d.name': 'Gema Ámbar Agrietada de la Brecha',
+  'entities.items.rift_gem_ivory_d.name': 'Gema Marfil Agrietada de la Brecha',
+  'entities.items.rift_gem_violet_d.name': 'Gema Violeta Agrietada de la Brecha',
+  'entities.items.rift_gem_golden_d.name': 'Gema Dorada Agrietada de la Brecha',
+  'entities.items.rift_gem_onyx_d.name': 'Gema Ónice Agrietada de la Brecha',
+  'entities.items.rift_gem_amber_c.name': 'Gema Ámbar Turbia de la Brecha',
+  'entities.items.rift_gem_ivory_c.name': 'Gema Marfil Turbia de la Brecha',
+  'entities.items.rift_gem_violet_c.name': 'Gema Violeta Turbia de la Brecha',
+  'entities.items.rift_gem_golden_c.name': 'Gema Dorada Turbia de la Brecha',
+  'entities.items.rift_gem_onyx_c.name': 'Gema Ónice Turbia de la Brecha',
+  'entities.items.rift_gem_amber_b.name': 'Gema Ámbar en Bruto de la Brecha',
+  'entities.items.rift_gem_ivory_b.name': 'Gema Marfil en Bruto de la Brecha',
+  'entities.items.rift_gem_violet_b.name': 'Gema Violeta en Bruto de la Brecha',
+  'entities.items.rift_gem_golden_b.name': 'Gema Dorada en Bruto de la Brecha',
+  'entities.items.rift_gem_onyx_b.name': 'Gema Ónice en Bruto de la Brecha',
+  'entities.items.rift_gem_crimson_b.name': 'Gema Carmesí en Bruto de la Brecha',
+  'entities.items.rift_gem_azure_b.name': 'Gema Azur en Bruto de la Brecha',
+  'entities.items.rift_gem_verdant_b.name': 'Gema Verde en Bruto de la Brecha',
+  'entities.items.rift_gem_amber.name': 'Gema Ámbar de la Brecha',
+  'entities.items.rift_gem_ivory.name': 'Gema Marfil de la Brecha',
+  'entities.items.rift_gem_violet.name': 'Gema Violeta de la Brecha',
+  'entities.items.rift_gem_golden.name': 'Gema Dorada de la Brecha',
+  'entities.items.rift_gem_onyx.name': 'Gema Ónice de la Brecha',
+  'entities.items.rift_gem_amber_s.name': 'Gema Ámbar Excepcional de la Brecha',
+  'entities.items.rift_gem_ivory_s.name': 'Gema Marfil Excepcional de la Brecha',
+  'entities.items.rift_gem_violet_s.name': 'Gema Violeta Excepcional de la Brecha',
+  'entities.items.rift_gem_golden_s.name': 'Gema Dorada Excepcional de la Brecha',
+  'entities.items.rift_gem_onyx_s.name': 'Gema Ónice Excepcional de la Brecha',
+  'entities.items.rift_gem_crimson_s.name': 'Gema Carmesí Excepcional de la Brecha',
+  'entities.items.rift_gem_azure_s.name': 'Gema Azur Excepcional de la Brecha',
+  'entities.items.rift_gem_verdant_s.name': 'Gema Verde Excepcional de la Brecha',
+  'entities.items.rift_gem_amber_ss.name': 'Gema Ámbar Magnífica de la Brecha',
+  'entities.items.rift_gem_ivory_ss.name': 'Gema Marfil Magnífica de la Brecha',
+  'entities.items.rift_gem_violet_ss.name': 'Gema Violeta Magnífica de la Brecha',
+  'entities.items.rift_gem_golden_ss.name': 'Gema Dorada Magnífica de la Brecha',
+  'entities.items.rift_gem_onyx_ss.name': 'Gema Ónice Magnífica de la Brecha',
+  'entities.items.rift_gem_crimson_ss.name': 'Gema Carmesí Magnífica de la Brecha',
+  'entities.items.rift_gem_azure_ss.name': 'Gema Azur Magnífica de la Brecha',
+  'entities.items.rift_gem_verdant_ss.name': 'Gema Verde Magnífica de la Brecha',
+  'entities.items.rift_gem_amber_sss.name': 'Gema Ámbar Trascendente de la Brecha',
+  'entities.items.rift_gem_ivory_sss.name': 'Gema Marfil Trascendente de la Brecha',
+  'entities.items.rift_gem_violet_sss.name': 'Gema Violeta Trascendente de la Brecha',
+  'entities.items.rift_gem_golden_sss.name': 'Gema Dorada Trascendente de la Brecha',
+  'entities.items.rift_gem_onyx_sss.name': 'Gema Ónice Trascendente de la Brecha',
+  'entities.items.rift_gem_crimson_sss.name': 'Gema Carmesí Trascendente de la Brecha',
+  'entities.items.rift_gem_azure_sss.name': 'Gema Azur Trascendente de la Brecha',
+  'entities.items.rift_gem_verdant_sss.name': 'Gema Verde Trascendente de la Brecha',
+  'entities.mobs.rift_grave_shade.name': 'Sombra Sepulcral',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_priest.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_mage.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_druid.name': 'Reflejo del Vacío',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Reflejo del Vacío',
+  'entities.quests.q_band_fracture.title': 'Una fractura en la realidad',
+  'entities.quests.q_band_fracture.text':
+    'Pon la mano sobre el yunque, {playerName}. ¿Notas el tirón? Una brecha deja atrás un poco de sí misma cuando se sella. Gana la carrera para cerrar una brecha de rango C y atraparé esa última chispa para ti aquí, en el Prado de Vigilancia.',
+  'entities.quests.q_band_fracture.completion':
+    'Ahí está, aún caliente. Un joyero puede fabricarte un Armazón de Anillo. Tráelo a mi Forja junto con este Núcleo de la Brecha y le daremos un hogar a esa chispa.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Gana una carrera de brecha de rango C',
+  'entities.quests.q_band_tempered.title': 'Templado por la Brecha',
+  'entities.quests.q_band_tempered.text':
+    '¿Ves esa fisura finísima en el metal? Un núcleo más fuerte puede unir esos bordes. Gana una carrera de brecha de rango B y vuelve mientras el yunque aún vibra.',
+  'entities.quests.q_band_tempered.completion':
+    'Un sellado limpio, {playerName}. Engasta este Núcleo de la Brecha Condensado en tu anillo con un Engaste de la Brecha de rango B de un escriba. Tus gemas pueden quedarse donde están.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Gana una carrera de brecha de rango B',
+  'entities.quests.q_band_beyond.title': 'Más allá del velo',
+  'entities.quests.q_band_beyond.text':
+    'Antes oía las campanas de Gullhaven en cada brecha. Ahora oigo campanas de lugares que nunca he visto. Sé el primero en sellar una brecha de rango A. Trae ese sonido de vuelta al Prado de Vigilancia.',
+  'entities.quests.q_band_beyond.completion':
+    '¿Tú también las oíste? Este Núcleo de la Brecha Resonante lleva su eco. Trae a la Forja un Engaste de la Brecha de rango A de un escriba y tu anillo.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Gana una carrera de brecha de rango A',
+  'entities.quests.q_band_heart.title': 'El corazón de la Brecha',
+  'entities.quests.q_band_heart.text':
+    'Me queda un último truco que enseñarte. Cada brecha que has sellado recuerda el camino a casa. Gana una carrera de brecha de rango S y te enseñaré a seguirlo.',
+  'entities.quests.q_band_heart.completion':
+    'Mira dentro de este Núcleo de la Brecha Prismático. Ahí dentro está nuestro prado. Fórjalo en tu anillo con un Engaste de la Brecha de rango S de un escriba. Vayas donde vayas, el Paso de la Brecha te traerá de vuelta con nosotros.',
+  'entities.quests.q_band_heart.objectives.0.label': 'Gana una carrera de brecha de rango S',
+  'entities.quests.q_band_recover_c.title': 'Lo que se perdió',
+  'entities.quests.q_band_recover_c.text':
+    'El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango C para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 5 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango C, con las ranuras vacías y sin encantamiento.',
+  'entities.quests.q_band_recover_c.completion':
+    'Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 5 de Esencia de la Brecha.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Gana una carrera de brecha de rango C',
+  'entities.quests.q_band_recover_b.title': 'Lo que se perdió',
+  'entities.quests.q_band_recover_b.text':
+    'El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango B para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 10 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango B, con las ranuras vacías y sin encantamiento.',
+  'entities.quests.q_band_recover_b.completion':
+    'Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 10 de Esencia de la Brecha.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Gana una carrera de brecha de rango B',
+  'entities.quests.q_band_recover_a.title': 'Lo que se perdió',
+  'entities.quests.q_band_recover_a.text':
+    'El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango A para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 15 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango A, con las ranuras vacías y sin encantamiento.',
+  'entities.quests.q_band_recover_a.completion':
+    'Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 15 de Esencia de la Brecha.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Gana una carrera de brecha de rango A',
+  'entities.quests.q_band_recover_s.title': 'Lo que se perdió',
+  'entities.quests.q_band_recover_s.text':
+    'El yunque recuerda el anillo que forjé para ti, {playerName}. Gana otra carrera de brecha de rango S para reavivar su núcleo. Trae un nuevo Armazón de Anillo y 20 de Esencia de la Brecha a mi Forja. Tu sustituto será de rango S, con las ranuras vacías y sin encantamiento.',
+  'entities.quests.q_band_recover_s.completion':
+    'Tu núcleo está listo. Elige con cuidado un nuevo Armazón de Anillo. La calidad y la factura de ese Armazón pasarán a tu sustituto. La Forja necesitará 20 de Esencia de la Brecha.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Gana una carrera de brecha de rango S',
   'entities.letters.hoard_vault_reward.body':
     'La cámara fue despejada, pero no recogiste tu parte del cofre. Los cuervos te la han traído aquí, con los bienes y las monedas que ganaste adjuntos.\n\n- El Correo del Cuervo',
   'entities.letters.hoard_vault_reward.sender': 'El Correo del Cuervo',
@@ -1742,6 +2204,14 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'entities.items.vanguard_druid_balance_helmet.name': 'Tocado Guardaestrellas',
   'entities.items.vanguard_druid_balance_legs.name': 'Calzas Guardaestrellas',
   'entities.items.vanguard_druid_balance_shoulder.name': 'Hombreras Guardaestrellas',
+  'entities.letters.rift_spoils.sender': 'El Correo del Cuervo',
+  'entities.letters.rift_spoils.subject': 'Botín de la Brecha',
+  'entities.letters.rift_spoils.body':
+    'Tus bolsas estaban llenas cuando tu grupo se hizo con la brecha, así que los cuervos te han traído aquí tu botín. Haz algo de sitio y recógelo en cualquier pilar de cuervos.\n\n- El Correo del Cuervo',
+  'entities.letters.rift_gems_returned.sender': 'El Correo del Cuervo',
+  'entities.letters.rift_gems_returned.subject': 'Tus gemas de la Brecha',
+  'entities.letters.rift_gems_returned.body':
+    'Tus bolsas estaban llenas cuando te desprendiste de tu Anillo Forjado en la Brecha, así que los cuervos te han traído aquí sus gemas. Haz algo de sitio y recógelas en cualquier pilar de cuervos.\n\n- El Correo del Cuervo',
   'entities.itemSets.vanguard_druid_balance.name': 'Vestimenta Guardaestrellas',
   'entities.itemSets.vanguard_druid_balance.bonus2':
     'El tiempo de lanzamiento de Raíces Aferradoras se reduce 0,5 s. El daño recibido ya no retrasa tus hechizos.',
@@ -26437,4 +26907,13 @@ No hay un límite de profesiones que debas temer. Cada personaje puede subir nue
   'hudChrome.wocStore.subscription.tokenDescription':
     'Una ficha de membresía que recibes en el juego. Canjéala por 30 días de membresía, o intercámbiala con otros jugadores y véndela en la casa de subastas.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Cambiar a 12 meses',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, el Atado a la Escarcha',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Capataz de Ceniza',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, la Madre de la Seda',
+  'worldContent.riftBossAliases.rift_boss_necro': 'Ossenth, el Invocador de Tumbas',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Desgarrabrechas',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, el Vidente del Vacío',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Clamatormentas',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, las Fauces Abisales',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Tentáculo de las Fauces',
 };
