@@ -2074,13 +2074,15 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The Riftforged Band rework: 261,480 -> 262,949 (+1,469): six recipe ids
     // in knownRecipes (+149) plus the new band items' discovery ids.
     // Quest chain and recovery +143, five deeds +178, three Core discovery ids +67.
-    expect(baselineBytes).toBe(263621);
+    // Rift currency in the Materials Vault: 263,621 -> 264,876 (+1,255), the
+    // vault stocking Rift Essence and the 50 rift gems as materials.
+    expect(baselineBytes).toBe(264876);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
     // Helper title chain +204 and Crucible Perfecting retune +80 (the same
     // accounted terms as the baseline above), plus the Riftforged Band rework's
-    // +1469 and +388.
-    expect(bytes).toBe(269764 + 204 + 80 + 1469 + 388);
+    // +1469 and +388, and the Rift currency vault stock's +1255.
+    expect(bytes).toBe(269764 + 204 + 80 + 1469 + 388 + 1255);
     // The Riftforged Band rework re-minted the warning to 288 KiB, which this
     // envelope now sits under (saves above it would still remain whole).
     expect(bytes).toBeLessThan(CHARACTER_BLOB_WARN_BYTES);
@@ -2534,7 +2536,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
     // Crucible Perfecting retune: +80, the same two accounted terms.
-    expect(beforeReferralBytes).toBe(250995);
+    // Rift currency in the Materials Vault: +1,255 (Rift Essence and the 50
+    // rift gems now stocked as materials), the same term as the baseline.
+    expect(beforeReferralBytes).toBe(252250);
     expect(bytes - gourdlightEveBytes - stampCardBytes - bandBytes - beforeReferralBytes).toBe(122);
     expect(fieldBytes(withoutBand, 'deedStats') - fieldBytes(withoutReferral, 'deedStats')).toBe(
       122,
@@ -2561,7 +2565,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
     // Crucible Perfecting retune: +80, the same two accounted terms.
-    expect(beforeMembershipBytes).toBe(250821);
+    // Rift currency in the Materials Vault: +1,255, the same term again.
+    expect(beforeMembershipBytes).toBe(252076);
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
@@ -2575,7 +2580,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     for (const id of Object.keys(priorVault.vault.stock)) priorVault.vault.stock[id] = 200;
     const vaultRetuneBytes = bytes - Buffer.byteLength(JSON.stringify(priorVault), 'utf8');
     expect(vaultRetuneBytes).toBe(stockRows + 1);
-    expect(vaultRetuneBytes).toBe(119);
+    // 169 material rows (118 plus Rift Essence and the 50 rift gems) + 1.
+    expect(vaultRetuneBytes).toBe(170);
     process.stdout.write(
       `[professions-blob-compact-vault] ${JSON.stringify({
         bytes,
@@ -3089,7 +3095,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         // rewards carry no Reliquary page, so no firstFind row. MEASURED.
         68 +
         // Advanced riding adds the sparse scalar ,"ridingTier":2 (15 bytes).
-        15,
+        15 +
+        // Plus 1,255 for Rift currency in the Materials Vault: Rift Essence
+        // and the 50 rift gems now stocked as materials in the maximal vault.
+        1255,
     );
     const forgeBaseline = {
       questsDone: 4606,
@@ -3202,7 +3211,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
       // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
-    ).toBe(248125);
+      // Rift currency in the Materials Vault: +1,255 (same term as above).
+    ).toBe(249380);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3245,7 +3255,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
       // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
-    ).toBe(250983);
+      // Rift currency in the Materials Vault: +1,255 (same term as above).
+    ).toBe(252238);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3403,8 +3414,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (the six recipe ids and 63 discovery ids isolated above as bandBytes).
     // Floor at measurement minus 380, edge at measurement plus one:
     // The quest chain adds 388 bytes to 252,894. Keep the same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(252594);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(252975);
+    // RE-BASED for Rift currency in the Materials Vault: 254,229 bytes, exactly
+    // +1,255 (Rift Essence and the 50 rift gems stocked as vault materials).
+    // Same 381-byte band: 253849..254230.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(253849);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(254230);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was
