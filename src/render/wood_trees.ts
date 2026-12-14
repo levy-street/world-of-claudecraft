@@ -1,26 +1,35 @@
-// Draws the choppable trees (sim/professions/wood_trees.ts): one instanced mesh per
-// grade for the standing nodes and one for the spent ones (stumps), each holding only what is in reach of the camera. Which node
+// Draws the choppable trees and the mineable veins
+// (sim/professions/wood_trees.ts): one instanced mesh per grade for the standing nodes
+// and one for the spent ones (stumps, rubble), each holding only what is in reach of the camera. Which node
 // stands where, and which one THIS player has already worked, are actionable, so
 // nothing here reads a graphics tier.
 //
-// SPENT. A node is spent per player, so the stump is per player too: it is drawn from
-// the viewer's own respawn timer and nobody else sees it. A tree topples once, as the
-// last chop lands; only nodes in mid-exit or mid-shudder cost anything per frame.
+// SPENT. A node is spent per player, so the stump or rubble is per player too: it is
+// drawn from the viewer's own respawn timer and nobody else sees it. A tree topples
+// once, as the last chop lands, and a vein crumbles; only nodes in mid-exit or
+// mid-shudder cost anything per frame.
 //
 // The meshes are built once at boot with the rest of the gather nodes and link with
 // them, so a node standing up never links a program.
 import * as THREE from 'three';
+import { resolveUiEffectsProfile } from '../game/ui_effects_profile';
 import type { WoodTier } from '../sim/content/wood_sites';
 import { activeGatherNodes, GATHER_NODES } from '../sim/data';
 import type { GatherNodeDef } from '../sim/types';
 import { terrainHeight } from '../sim/world';
-import { surfaceMat } from './gfx';
+import { GFX, surfaceMat } from './gfx';
+import { GLINT_REACH_YD } from './ore_glint_core';
+import { OreGlints } from './ore_glints';
+import { type OreVeinDetail, oreVeinDetailFor } from './ore_vein_detail_core';
+import { oreVeinKitGeometry, oreVeinKitGlints, oreVeinKitRevision } from './ore_vein_kit';
+import { buildOreRubbleGeometry, buildOreVeinGeometry } from './ore_vein_models';
 import {
   woodTreeKitGeometry,
   woodTreeKitRevision,
   woodTreeMaterials,
   woodTreeStandIn,
 } from './wood_tree_assets';
+import { detailedSurfaceMat } from './worn_stone';
 
 const TIERS: readonly WoodTier[] = [1, 2, 3];
 /** The drawn set is replanned when the camera moves this far or a node changes. */
@@ -30,9 +39,12 @@ const SPENT_POLL_SEC = 0.25;
 const SINK = 0.06;
 /** The tree kit and its stand-ins are built at their size (wood_tree_assets.ts). */
 export const WOOD_TREE_SCALE = 1;
+/** A vein's model is already built at its size (ore_vein_models.ts). */
+export const ORE_VEIN_SCALE = 1;
 const FALL_SEC = 1.15;
 const LIE_SEC = 0.7;
 const FADE_SEC = 0.5;
+const CRUMBLE_SEC = 0.85;
 const SHUDDER_SEC = 0.35;
 /** Room in each mesh for nodes in mid-exit beside the standing ones. */
 const FALLING_MAX = 4;
@@ -50,7 +62,7 @@ interface Falling {
   t: number;
 }
 
-/** What differs between one kind of site node and another. */
+/** What differs between the trees and the veins. */
 interface SiteNodeKind {
   readonly type: GatherNodeDef['type'];
   readonly name: string;
@@ -62,15 +74,20 @@ interface SiteNodeKind {
   standing(tier: WoodTier): THREE.BufferGeometry;
   spent(tier: WoodTier): THREE.BufferGeometry;
   grade(node: GatherNodeDef): WoodTier;
+  /** How the node leaves as the viewer finishes it: a tree falls, a vein crumbles. */
+  readonly exit: 'fall' | 'crumble';
+  /** Glints per vein (ore_glints.ts); 0 for trees. */
+  readonly glints: number;
   /** What the meshes draw with; omitted, one shared flat vertex-coloured surface. A
    *  material list follows the geometry's groups. */
   material?(): THREE.Material | THREE.Material[];
-  /** A Blender-built kit that lands after boot (wood_tree_assets.ts): when its
-   *  revision moves, its geometry replaces the procedural stand-ins. */
+  /** A Blender-built kit that lands after boot (ore_vein_kit.ts): when its revision
+   *  moves, its geometry and glint points replace the procedural stand-ins. */
   readonly upgrade?: {
     revision(): number;
     standing(tier: WoodTier): THREE.BufferGeometry | null;
     spent(tier: WoodTier): THREE.BufferGeometry | null;
+    glints(tier: WoodTier): readonly THREE.Vector3[] | null;
   };
 }
 
@@ -83,13 +100,42 @@ const WOOD_KIND: SiteNodeKind = {
   standing: (t) => woodTreeStandIn(t, 'tree'),
   spent: (t) => woodTreeStandIn(t, 'stump'),
   grade: (node) => node.wood ?? 1,
+  exit: 'fall',
+  glints: 0,
   material: woodTreeMaterials,
   upgrade: {
     revision: woodTreeKitRevision,
     standing: (t) => woodTreeKitGeometry(t, 'tree'),
     spent: (t) => woodTreeKitGeometry(t, 'stump'),
+    glints: () => null,
   },
 };
+
+/** The veins at a preset's detail (ore_vein_detail_core.ts). */
+const oreKind = (detail: OreVeinDetail): SiteNodeKind => ({
+  type: 'ore',
+  name: 'oreVeins',
+  spentName: 'oreRubble',
+  scale: ORE_VEIN_SCALE,
+  footRadius: 1.3,
+  standing: buildOreVeinGeometry,
+  spent: buildOreRubbleGeometry,
+  grade: (node) => node.ore ?? 1,
+  exit: 'crumble',
+  glints: detail.glints,
+  // Split stone with the shared rock surface detail (High and up; the Lambert tier
+  // gets the plain material), and the crystals and bright crack fills metallic.
+  material: () => [
+    detailedSurfaceMat({ color: 0xffffff, vertexColors: true }, 'rock', { strength: 0.5 }),
+    surfaceMat({ color: 0xffffff, vertexColors: true, roughness: 0.28, metalness: 0.9 }),
+  ],
+  upgrade: {
+    revision: oreVeinKitRevision,
+    standing: (t) => oreVeinKitGeometry(t, detail.model),
+    spent: (t) => oreVeinKitGeometry(t, 'rubble'),
+    glints: oreVeinKitGlints,
+  },
+});
 
 export interface WoodTreesWorld {
   readonly gatherNodes?: readonly GatherNodeDef[];
@@ -105,7 +151,8 @@ export interface WoodTreesView {
     dt: number,
     reducedMotion?: boolean,
   ): void;
-  /** The viewer finished this node, standing at x, z: a tree topples away from them. */
+  /** The viewer finished this node, standing at x, z: a tree topples away from them,
+   *  a vein crumbles where it stands. */
   fell(nodeId: string, x: number, z: number, reducedMotion: boolean): void;
   /** A tool bit the node nearest this point. */
   shudder(x: number, z: number): void;
@@ -113,6 +160,17 @@ export interface WoodTreesView {
 
 export function buildWoodTrees(seed: number): WoodTreesView {
   return buildSiteNodes(seed, WOOD_KIND);
+}
+
+/** The veins, built at the detail of the STATIC preset the player chose (read once,
+ *  as the scene is built; never the FPS governor). */
+export function buildOreVeins(seed: number): WoodTreesView {
+  const { tier } = resolveUiEffectsProfile({
+    presetLabel: GFX.tier,
+    effectsQuality: 1,
+    reduceMotion: false,
+  });
+  return buildSiteNodes(seed, oreKind(oreVeinDetailFor(tier)));
 }
 
 function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
@@ -139,8 +197,9 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
   );
   const spentMeshes = TIERS.map((t) => build(`${kind.spentName}:${t}`, kind.spent(t), capacity));
   const meshes = [...standing, ...spentMeshes];
+  const glints = kind.glints > 0 ? new OreGlints(group, capacity, kind.glints) : null;
   let upgradedAt = 0;
-  /** Swap in the kit's geometry once it has landed. */
+  /** Swap in the kit's geometry (and glint points) once it has landed. */
   const upgrade = (): boolean => {
     const kit = kind.upgrade;
     if (!kit || kit.revision() === upgradedAt) return false;
@@ -154,6 +213,8 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
         mesh.geometry.dispose(); // the stand-in was this mesh's own
         mesh.geometry = next;
       }
+      const spots = kit.glints(t);
+      if (spots) glints?.setSpots(t, spots);
     });
     return true;
   };
@@ -167,7 +228,7 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
   let atReach = 0;
   const falling: Falling[] = [];
   const shaking = new Map<string, number>();
-  // Finished this moment: its stump shows before the viewer's timer read
+  // Finished this moment: its stump or rubble shows before the viewer's timer read
   // catches up.
   const justFelled = new Map<string, number>();
 
@@ -214,13 +275,14 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
     mesh.userData.gatherNodeIds[mesh.count] = id;
     mesh.count++;
   };
-  const exitSec = FALL_SEC + LIE_SEC + FADE_SEC;
+  const exitSec = kind.exit === 'fall' ? FALL_SEC + LIE_SEC + FADE_SEC : CRUMBLE_SEC;
 
   const rebuild = (isSpent: (id: string) => boolean): void => {
     for (const mesh of meshes) {
       mesh.count = 0;
       mesh.userData.gatherNodeIds.length = 0;
     }
+    glints?.clear();
     for (const node of near) {
       const size = sizeOf(node);
       if (isSpent(node.id)) {
@@ -234,9 +296,21 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
         m4.premultiply(tip.makeRotationX(lean));
       }
       put(standing[kind.grade(node) - 1], seat(m4, node), node.id);
+      if (glints && Math.hypot(node.pos.x - atX, node.pos.z - atZ) <= GLINT_REACH_YD)
+        glints.add(kind.grade(node), m4);
     }
     for (const f of falling) {
       const size = sizeOf(f.node);
+      if (kind.exit === 'crumble') {
+        // A last shiver, then the boulder settles into its own rubble.
+        const e = Math.min(1, f.t / CRUMBLE_SEC);
+        const sink = e * e;
+        placeInto(m4, f.node, size * (1 - 0.5 * sink));
+        m4.premultiply(tip.makeRotationX(Math.sin(f.t * 55) * 0.04 * (1 - e)));
+        seat(m4, f.node, -sink * 1.1 * size);
+        put(standing[kind.grade(f.node) - 1], m4, f.node.id);
+        continue;
+      }
       const fall = Math.min(1, f.t / FALL_SEC);
       const gone = Math.max(0, (f.t - FALL_SEC - LIE_SEC) / FADE_SEC);
       // Slow to start, then the weight takes it, with one small bounce on the ground.
@@ -256,7 +330,7 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
 
   return {
     group,
-    update(world, camera, reach, dt) {
+    update(world, camera, reach, dt, reducedMotion = false) {
       const live = world.gatherNodes ?? NONE;
       const { x, z } = camera.position;
       let dirty = upgrade();
@@ -303,6 +377,7 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
         }
       }
       if (dirty) rebuild(isSpent);
+      glints?.tick(dt, reducedMotion);
     },
     fell(nodeId, x, z, reducedMotion) {
       const node = near.find((n) => n.id === nodeId);

@@ -10,8 +10,8 @@
     "petSpellSightVerdict at the release tick: a committed windup whose target hid fails with no damage and no rng draw (mob/cast_sight.ts)",
     "the trash kit driver at the end of a bar: a Grave Bolt whose victim hid is dropped for sight and handed back (mob/trash_kit/driver.ts, kit_cast_sight.ts)"
   ],
-  "draws": 5489,
-  "drawDigest": "5647498d",
+  "draws": 5497,
+  "drawDigest": "973cc5c4",
   "frames": [
     {
       "tick": 0,
@@ -1914,8 +1914,8 @@
       "state": "3a8201c9",
       "events": "741638a5",
       "rng": {
-        "draws": 4369,
-        "digest": "46f8c91f"
+        "draws": 4370,
+        "digest": "6ba96d6b"
       }
     },
     {
@@ -1925,8 +1925,8 @@
       "state": "022ea155",
       "events": "741638a5",
       "rng": {
-        "draws": 4420,
-        "digest": "2bbdc319"
+        "draws": 4421,
+        "digest": "4a37a00d"
       }
     },
     {
@@ -2261,8 +2261,8 @@
       "state": "6dc8f318",
       "events": "ffa6f929",
       "rng": {
-        "draws": 4547,
-        "digest": "134bec0f"
+        "draws": 4545,
+        "digest": "796df8db"
       },
       "label": "windup-target-hides",
       "players": [
@@ -2575,8 +2575,8 @@
       "state": "f089da90",
       "events": "741638a5",
       "rng": {
-        "draws": 4656,
-        "digest": "5bc6bc93"
+        "draws": 4653,
+        "digest": "b4f73332"
       }
     },
     {
@@ -2586,8 +2586,8 @@
       "state": "d85f7670",
       "events": "741638a5",
       "rng": {
-        "draws": 4674,
-        "digest": "6222b00f"
+        "draws": 4672,
+        "digest": "a1082444"
       },
       "label": "windup-fizzled",
       "players": [
@@ -2877,8 +2877,8 @@
       "state": "0305626d",
       "events": "741638a5",
       "rng": {
-        "draws": 4684,
-        "digest": "8966e40f"
+        "draws": 4682,
+        "digest": "d45a58a1"
       }
     },
     {
@@ -2888,8 +2888,8 @@
       "state": "6758e0c0",
       "events": "741638a5",
       "rng": {
-        "draws": 4727,
-        "digest": "87851319"
+        "draws": 4721,
+        "digest": "1d54510e"
       }
     },
     {
@@ -2899,8 +2899,8 @@
       "state": "cfeb0831",
       "events": "741638a5",
       "rng": {
-        "draws": 4763,
-        "digest": "20ae163f"
+        "draws": 4760,
+        "digest": "12c2fff8"
       }
     },
     {
@@ -2910,8 +2910,8 @@
       "state": "5c563702",
       "events": "741638a5",
       "rng": {
-        "draws": 4822,
-        "digest": "2a23d1a4"
+        "draws": 4819,
+        "digest": "7d7908ae"
       }
     },
     {
@@ -2921,8 +2921,8 @@
       "state": "fe622ef7",
       "events": "741638a5",
       "rng": {
-        "draws": 4848,
-        "digest": "bd87c4dc"
+        "draws": 4849,
+        "digest": "ae3bb35b"
       }
     },
     {
@@ -2932,8 +2932,8 @@
       "state": "b1070f30",
       "events": "741638a5",
       "rng": {
-        "draws": 4894,
-        "digest": "2e0d5f57"
+        "draws": 4891,
+        "digest": "5130bd04"
       }
     },
     {
@@ -2943,8 +2943,8 @@
       "state": "ada7be26",
       "events": "741638a5",
       "rng": {
-        "draws": 4936,
-        "digest": "da02b5dd"
+        "draws": 4937,
+        "digest": "02aca9b9"
       }
     },
     {
@@ -2954,8 +2954,8 @@
       "state": "1d1dbf17",
       "events": "741638a5",
       "rng": {
-        "draws": 4974,
-        "digest": "8f6d4c5a"
+        "draws": 4972,
+        "digest": "8e8f5809"
       }
     },
     {
@@ -2965,8 +2965,8 @@
       "state": "ea2b79f4",
       "events": "ffa6f929",
       "rng": {
-        "draws": 5016,
-        "digest": "5d2b3d62"
+        "draws": 5008,
+        "digest": "b287ba38"
       }
     },
     {
@@ -2976,8 +2976,8 @@
       "state": "8c1e20b0",
       "events": "741638a5",
       "rng": {
-        "draws": 5036,
-        "digest": "0ad23cb9"
+        "draws": 5029,
+        "digest": "70ecf1c5"
       },
       "label": "bar-target-hides",
       "players": [
@@ -3289,8 +3289,8 @@
       "state": "f41b2b82",
       "events": "741638a5",
       "rng": {
-        "draws": 5076,
-        "digest": "ca0a47ff"
+        "draws": 5063,
+        "digest": "ac45401d"
       }
     },
     {
@@ -3300,8 +3300,8 @@
       "state": "f21ae7b0",
       "events": "741638a5",
       "rng": {
-        "draws": 5121,
-        "digest": "120068d4"
+        "draws": 5113,
+        "digest": "adb9ae73"
       }
     },
     {
@@ -3311,8 +3311,8 @@
       "state": "73270e56",
       "events": "741638a5",
       "rng": {
-        "draws": 5161,
-        "digest": "786f4004"
+        "draws": 5146,
+        "digest": "4010353e"
       }
     },
     {
@@ -3322,8 +3322,8 @@
       "state": "2e9b46e5",
       "events": "741638a5",
       "rng": {
-        "draws": 5206,
-        "digest": "36dd3b43"
+        "draws": 5199,
+        "digest": "030548b0"
       }
     },
     {
@@ -3333,8 +3333,8 @@
       "state": "c5b56e1a",
       "events": "741638a5",
       "rng": {
-        "draws": 5232,
-        "digest": "5c664436"
+        "draws": 5233,
+        "digest": "91c61912"
       }
     },
     {
@@ -3344,8 +3344,8 @@
       "state": "dc692918",
       "events": "741638a5",
       "rng": {
-        "draws": 5268,
-        "digest": "63b11608"
+        "draws": 5269,
+        "digest": "57d9c8ad"
       }
     },
     {
@@ -3355,8 +3355,8 @@
       "state": "dfc76b12",
       "events": "741638a5",
       "rng": {
-        "draws": 5320,
-        "digest": "d2181ed8"
+        "draws": 5318,
+        "digest": "6b6d3f0e"
       }
     },
     {
@@ -3366,8 +3366,8 @@
       "state": "713dacfb",
       "events": "741638a5",
       "rng": {
-        "draws": 5360,
-        "digest": "3a988aa5"
+        "draws": 5368,
+        "digest": "100c89f8"
       }
     },
     {
@@ -3377,8 +3377,8 @@
       "state": "31660a96",
       "events": "741638a5",
       "rng": {
-        "draws": 5409,
-        "digest": "0452f259"
+        "draws": 5423,
+        "digest": "be9d2e80"
       }
     },
     {
@@ -3388,8 +3388,8 @@
       "state": "1ab81f70",
       "events": "741638a5",
       "rng": {
-        "draws": 5459,
-        "digest": "b0ec62eb"
+        "draws": 5473,
+        "digest": "18e35d5e"
       }
     },
     {
@@ -3399,8 +3399,8 @@
       "state": "88ec1668",
       "events": "741638a5",
       "rng": {
-        "draws": 5489,
-        "digest": "5647498d"
+        "draws": 5497,
+        "digest": "973cc5c4"
       },
       "label": "bar-fizzled",
       "players": [
@@ -3701,8 +3701,8 @@
       "state": "88ec1668",
       "events": "741638a5",
       "rng": {
-        "draws": 5489,
-        "digest": "5647498d"
+        "draws": 5497,
+        "digest": "973cc5c4"
       },
       "label": "final",
       "players": [

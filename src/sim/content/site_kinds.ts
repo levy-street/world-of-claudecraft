@@ -8,7 +8,7 @@
 
 import type { GatherNodeType } from '../types';
 
-export const SITE_NODE_TYPES: readonly GatherNodeType[] = ['wood'];
+export const SITE_NODE_TYPES: readonly GatherNodeType[] = ['wood', 'ore'];
 
 export function isSiteNodeType(type: GatherNodeType): boolean {
   return SITE_NODE_TYPES.includes(type);

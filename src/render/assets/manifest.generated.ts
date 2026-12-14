@@ -1934,6 +1934,7 @@ export const MEDIA_ASSETS: Record<string, string> =
   "models/resources/money_pile_medium.glb": "/media/models/resources/money_pile_medium.4a717696886c.glb",
   "models/resources/money_pile_small.glb": "/media/models/resources/money_pile_small.2bf03409043b.glb",
   "models/resources/money_single.glb": "/media/models/resources/money_single.b9b8c79e7eb4.glb",
+  "models/resources/ore_veins.glb": "/media/models/resources/ore_veins.ca45d5c101a6.glb",
   "models/resources/pallet_plastic_blue.glb": "/media/models/resources/pallet_plastic_blue.3675b1a25080.glb",
   "models/resources/pallet_plastic_grey.glb": "/media/models/resources/pallet_plastic_grey.b9cd3febcf86.glb",
   "models/resources/pallet_plastic_orange.glb": "/media/models/resources/pallet_plastic_orange.0e69c53468f2.glb",

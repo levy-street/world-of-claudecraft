@@ -1461,7 +1461,7 @@ export class Renderer {
   // `pick()`'s numeric-id contract.
   gatherNodeMeshes: THREE.Object3D[] = [];
   private gatherNodes: GatherNodesView;
-  private siteNodes: SiteNodesLayer; // trees (site_nodes_layer.ts)
+  private siteNodes: SiteNodesLayer; // trees and ore veins (site_nodes_layer.ts)
   private readonly treeChopping = new TreeChopping((e) => {
     if (!this.reducedMotion()) this.siteNodes.bite(e.pos.x, e.pos.z);
   });
@@ -5099,7 +5099,13 @@ export class Renderer {
     }
     this.jailScene.updateVisibility(this.camera, this.sun);
     this.gatherNodes.update(this.camera, this.sun, Math.max(fogFar, this.lastRequestedFogFar));
-    this.siteNodes.update(this.sim, this.camera, Math.max(fogFar, this.lastRequestedFogFar), dt);
+    this.siteNodes.update(
+      this.sim,
+      this.camera,
+      Math.max(fogFar, this.lastRequestedFogFar),
+      dt,
+      this.reducedMotion(),
+    );
     this.sky.position.set(this.camera.position.x, 0, this.camera.position.z);
     // The dome rides the camera, so it serves every open-air state: the
     // overworld, Wildheart's field, and the Thornhollow Fields hollow (hiding
@@ -11491,6 +11497,7 @@ export class Renderer {
       p.pos.x,
       p.pos.z,
     );
+    this.siteNodes.syncGrass(this.sim.gatherNodes, this.bladeGrass); // clear around veins
     this.bladeGrass.update(focusX, focusZ);
     // fogFar here is subsystemCullFar(): the residency-clamped detail
     // horizon, so band blades never stand past unbuilt ground
@@ -11607,7 +11614,13 @@ export class Renderer {
     interiorCam.constrainInteriorCameraDraw(this.camera);
     this.jailScene.updateVisibility(this.camera, this.sun);
     this.gatherNodes.update(this.camera, this.sun, Math.max(fogFar, this.lastRequestedFogFar));
-    this.siteNodes.update(this.sim, this.camera, Math.max(fogFar, this.lastRequestedFogFar), dt);
+    this.siteNodes.update(
+      this.sim,
+      this.camera,
+      Math.max(fogFar, this.lastRequestedFogFar),
+      dt,
+      this.reducedMotion(),
+    );
     this.updateOpaqueDrawOrder(dt);
     if (warriorShifted || shakeX !== 0 || shakeY !== 0) refreshFrozenWorldMatrix(this.camera);
     // Refresh the reused host every frame instead of building a literal: sync

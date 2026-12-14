@@ -329,10 +329,9 @@ describe('the Seal Gate blocks nothing around the door', () => {
         sites.add(node.id);
       }
     }
-    // the guards are not vacuous: the door has tree sites and static rows to keep clear
-    // (two near it on this stage, with ore and herbs on the static path)
-    expect(sites.size).toBeGreaterThanOrEqual(2);
-    expect(spots).toBeGreaterThanOrEqual(10);
+    // the guards are not vacuous: the door has tree, vein and herb sites to keep clear
+    expect(sites.size).toBeGreaterThanOrEqual(3);
+    expect(spots).toBeGreaterThanOrEqual(20);
     // the wood row the design names, at (-34, 850), survives as a terrain anchor
     // only (its ground still shapes the terrain) and stays clear of the gate
     const wood = GATHER_TERRAIN_ANCHORS.find((n) => n.pos.x === -34 && n.pos.z === 850);

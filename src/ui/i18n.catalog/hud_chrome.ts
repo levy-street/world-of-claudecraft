@@ -8127,6 +8127,12 @@ export const hudChromeStrings = {
       '2': 'Ashwood Tree',
       '3': 'Highpine Tree',
     },
+    // An ore node is one of three veins, named for the ore it gives.
+    veinName: {
+      '1': 'Copper Vein',
+      '2': 'Iron Vein',
+      '3': 'Osmium Vein',
+    },
     // Tooltip requirement line for tier 2+ nodes; doubles as the locked-state
     // line (red while the viewer's usable tool falls short: the R22
     // wield-filtered scan, so an owned but unwieldable tool reads short too).

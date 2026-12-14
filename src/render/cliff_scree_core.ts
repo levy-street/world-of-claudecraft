@@ -1,3 +1,4 @@
+import { ORE_SITE_SPOTS } from '../sim/content/ore_site_spots';
 import { WOOD_SITE_SPOTS } from '../sim/content/wood_site_spots';
 import {
   gatherNodesInActiveWorld,
@@ -33,14 +34,15 @@ const HUB_EXCLUSION_RADIUS = 15; // same radius the grass hub exclusion uses
 // that draw scree, which is exactly the cosmetic-richness-vs-actionable-info
 // line the fairness rules draw: the node prop IS actionable info.
 const NODE_EXCLUSION_RADIUS = 6;
-/** A tree may stand on any of its site's spots (professions/wood_trees.ts), and scree
- *  has no collider to keep the site survey off it, so the scree keeps off the spots. */
+/** A tree or vein may stand on any of its site's spots (professions/wood_trees.ts),
+ *  and scree has no collider to keep the site surveys off it, so the scree keeps off
+ *  the spots. Veins sit at the foot of slopes, right where scree gathers. */
 const TREE_SPOT_CLEAR = 3;
 let treeSpots: Set<string> | null = null;
 function nearTreeSpot(x: number, z: number): boolean {
   // Spots sit on a 3 yd grid, so the clear circle touches at most nine of its points.
   treeSpots ??= new Set(
-    Object.values(WOOD_SITE_SPOTS).flatMap((sites) =>
+    [...Object.values(WOOD_SITE_SPOTS), ...Object.values(ORE_SITE_SPOTS)].flatMap((sites) =>
       sites.flatMap((s) => s.flatMap((v, i) => (i % 2 ? [] : [`${v},${s[i + 1]}`]))),
     ),
   );

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NODE_COLOR, NODE_GEOMETRY_KEYS } from '../src/render/gather_nodes_lookup';
 import { GATHER_NODE_TYPES, GATHER_NODES, ZONES } from '../src/sim/data';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 
 describe('gather node content', () => {
   const zonesById = new Map(ZONES.map((z) => [z.id, z]));
@@ -50,12 +51,21 @@ describe('gather node content', () => {
     expect(copperDig).toBeDefined();
     if (!copperDig) throw new Error('missing Copper Dig POI');
 
+    // Veins are site nodes now (professions/wood_trees.ts): eight surveyed vein
+    // sites spread over the zone, each standing on any of its spots. The premise
+    // that EVERY Eastbrook vein sits by the dig is gone with that rework; what
+    // keeps the quest giver's directions true is that at least one vein site
+    // lies wholly at the dig, so a vein always stands there while that site is up.
     const oreNodes = GATHER_NODES.filter((n) => n.zoneId === 'eastbrook_vale' && n.type === 'ore');
-    expect(oreNodes.length).toBeGreaterThan(0);
-    for (const node of oreNodes) {
-      const dist = Math.hypot(node.pos.x - copperDig.x, node.pos.z - copperDig.z);
-      expect(dist).toBeLessThanOrEqual(20);
-    }
+    expect(oreNodes.length).toBe(8);
+    const atTheDig = oreNodes.filter((node) => {
+      const spots = woodSiteSpots(node.id);
+      return (
+        spots.length > 0 &&
+        spots.every((s) => Math.hypot(s.x - copperDig.x, s.z - copperDig.z) <= 35)
+      );
+    });
+    expect(atTheDig.length).toBeGreaterThanOrEqual(1);
   });
 
   it('every zone offers all three gather node types, so players are not forced back to one zone', () => {

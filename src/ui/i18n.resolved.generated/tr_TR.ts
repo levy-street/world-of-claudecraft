@@ -6087,6 +6087,11 @@ export const tr_TR: EnTranslations = {
         "2": "Ashwood Tree",
         "3": "Highpine Tree"
       },
+      "veinName": {
+        "1": "Copper Vein",
+        "2": "Iron Vein",
+        "3": "Osmium Vein"
+      },
       "tierRequired": {
         "mining": "{tier}. kademe madenci kazması gerektirir",
         "logging": "{tier}. kademe odun kesme baltası gerektirir",
@@ -11096,6 +11101,7 @@ export const tr_TR: EnTranslations = {
       "nodesHeading": "Bölgeye göre düğümler",
       "nodesNote": "Düğümlerin nerede olduğu, kademeleri, hangi aleti gerektirdikleri ve ne verdikleri. Her düğüm, kendi hasatının {respawn} saniye sonra senin için yeniden oluşur; bu zamanlayıcı yalnızca senindir: aynı düğümde çalışan başka bir toplayıcı seni asla geciktirmez, bu yüzden düğüm yarışması ve bekleme yoktur. Merdivende yukarı çıkan her bölge, daha sert araziden daha iyi malzeme çıkarır.",
       "nodesNoteTrees": "Where the trees grow, which woods they are, the axe each wood needs, and what they yield. A tree stands for about half an hour, then rests a few minutes and grows again somewhere nearby, possibly as another wood. Every gatherer may fell each tree once: after your harvest it stays a stump for you until it grows again, while anyone else can still chop it.",
+      "nodesNoteVeins": "Where the veins surface, which ores they hold, the pick each ore needs, and what they yield. Veins rise at the foot of hills and mountains. A vein stands for about half an hour, then sinks for a few minutes and surfaces again somewhere nearby, possibly holding another ore. Every gatherer may mine each vein once: after your harvest it is rubble for you until it surfaces again, while anyone else can still mine it.",
       "toolsHeading": "Aletler",
       "toolsNoteFishingPageMarks": "Her düğüm, kademe 1 dahil, mesleğinin aletini çantanızda ister: kazma yoksa cevher, olta yoksa balık yok. Satıcı kademesi üç merkezde 1’den 3’e uzanır: 1. kademe üçünde de, üst kademeler onları kullanan arazi başladığında satılır (Fenbridge 2, Yükseknöbet 3); ötesindeki genç yerleşimler alet stoklamaz, seyahatten önce hazırlanmalısınız. Çiftçilik başka yerde alınır: 1. kademe çapa ilk tarlayı tutan çiftçide, Doğudere parsellerinde bulunur; bunun üzerindeki hiçbir çapa kademesi para karşılığı satılmaz. Her sayaç stokladığı her kademeyi serbestçe satar ve her alet doğrudan takas edilebilir. Dört 20 bakırlık kara başlangıcı (Bakır Madencilik Kazması, El Baltası, Toplama Orağı ve Bahçe Çapası) dışındaki her kademe Pazarda listelenir ve postayla gider; başlangıçlar yalnızca sayaçtan alınır veya elden verilir, geri satılamaz, postalanamaz ve listelenemez. Kilitli olan kullanımdır. Kademe 1 üzerindeki kara aleti ancak kendi mesleğinizde {tier2Prof} ile kademe 2, {tier3Prof} ile kademe 3, 4. kademede 85 ve 5. kademede 100 yeterlilik kazandığınızda kullanırsınız. Satıcı satırı, ipucu ve tablo gereksinimi baştan gösterir. O zamana kadar erkenden aldığınız alet çantada bekler; arazi açmaz, hız kazandırmaz, ince kalite üretmez. Sayaç sayısına geldiğinde kullanılır. Balık oltaları istisnadır: hiçbir olta kullanım yeterliliği istemez ve Doğudere’de Tüccar Wilkes kademe 2 ve 3 oltalarını erkenden almak isteyenlere bilerek stoklar. Alet ekipman yuvası kaplamaz ve eskimez; tek seferlik alımdır, aynı kademenin daha nadir aleti ek kapı açmaz. Nadirlik yine yalnız renk değildir: yuvalı alet etkisini daha uzun sürdürür ve oltada sarma penceresini genişletir.\n\nDaha iyi alet iki değil üç şey alır: daha yüksek araziyi açar, atışı kısaltır ve çıkan şeyi iyileştirir. Bölgenin kendi malzemesinden ÜSTÜN aletle tam kalite damarını işlerseniz düz yerine ince kalite alırsınız; yolcular için tutulan kolay damarlar yine sıradan malzeme verir. Üretilmiş alet tarifleri ince malzemeyi tüketir ve ince derece, tarif veya iş emri sıradan sürüm istediğinde her yerde sıradan sayılır; yükseltmek sizi sıkıştırmaz, bakır cevherinizin İnce Bakır Cevheri olması demektir.\n\nSatıcı kademesinin üstünde üç düğüm mesleğinin her biri alet atölyesinde yapılan 4 ve 5. kademe üretilmiş alete sahiptir; her karakter bu tarifleri bilir, işten yükselen beceri Mühendislik’tir. Alternatif olarak geçiş kapıları karşılanınca Drowned Litany sayacında Delve Markı ile alınır; tabloda Marks fiyatı ve her kademenin istediği geçişler vardır. Hiçbir tüccar bunları parayla satmaz. Çiftçiliğin uzun hattı vardır: 20 bakırlık başlangıçtan sonraki 2’den 5’e her çapa üretilir, dördünü de aletçi öğretir ve son ikisi aynı Marks sayacında bulunur. Balıkçılığın üçü de başlangıçtan bilinmez: aletçi 4. kademe Stormreel ve 5. kademe Tidewrought’u öğretir, 6. kademe Clockreel ise şemadan yapılır; ilk ikisi yine aynı Marks sayacında stoklanır ve balıkçılık tablosu fiyatlarını taşır. Çubuklar su üzerinde becerinin açamayacağı bandı açan tek kademedir; daha iyi çubuk rahatlık değildir. Üç düğüm mesleğinde bugün hiçbir düğüm 3 üstü istemez; 4 ve 5 hız ve kalite alır, daha yüksek arazi geldiğinde giriş bileti olur. Çiftçilik aradadır: ekim çapayı ister, bu yüzden N kademesi yatak son iki dahil 4. kademe boyunca N çapa ister, yalnız 5. kademe yeni arazi açmaz.",
       "toolCrafted": "Üretilmiş ({craft})",
@@ -16704,6 +16710,7 @@ export const tr_TR: EnTranslations = {
       "expiresIn": "Şu zaman sona eriyor {time}",
       "mineOre": "Bakır cevheri kaz",
       "mineMaterial": "{name} çıkar",
+      "mineOreVeins": "Mine Ore Veins",
       "recoverObject": "{name} kurtarin",
       "redirectLeyBeam": "Ley isinini yonlendir",
       "matchConfections": "Büyülü şekerleme eşleştir",

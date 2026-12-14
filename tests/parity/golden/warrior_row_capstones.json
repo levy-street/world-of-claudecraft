@@ -9,8 +9,8 @@
     "victory rush on-kill window + selfHealPctMax",
     "bladestorm self-centered channel ticks"
   ],
-  "draws": 1013,
-  "drawDigest": "7ad1000e",
+  "draws": 1014,
+  "drawDigest": "5f96fd59",
   "frames": [
     {
       "tick": 0,
@@ -2438,8 +2438,8 @@
       "state": "ec835cce",
       "events": "741638a5",
       "rng": {
-        "draws": 624,
-        "digest": "ba1d9dc3"
+        "draws": 625,
+        "digest": "eed4fbbf"
       }
     },
     {
@@ -2526,8 +2526,8 @@
       "state": "f0b9c2a1",
       "events": "741638a5",
       "rng": {
-        "draws": 979,
-        "digest": "6dd4aef1"
+        "draws": 977,
+        "digest": "71496708"
       }
     },
     {
@@ -2537,8 +2537,8 @@
       "state": "f0b9c2a1",
       "events": "741638a5",
       "rng": {
-        "draws": 979,
-        "digest": "6dd4aef1"
+        "draws": 977,
+        "digest": "71496708"
       },
       "label": "bladestorm-done",
       "players": [
@@ -3166,22 +3166,22 @@
       "tick": 144,
       "time": 7.2,
       "nextId": 1017,
-      "state": "4ed32228",
-      "events": "5a97aca7",
+      "state": "7a8f7b3d",
+      "events": "2b7b8ca5",
       "rng": {
-        "draws": 1013,
-        "digest": "7ad1000e"
+        "draws": 1014,
+        "digest": "5f96fd59"
       }
     },
     {
       "tick": 144,
       "time": 7.2,
       "nextId": 1017,
-      "state": "4ed32228",
+      "state": "7a8f7b3d",
       "events": "741638a5",
       "rng": {
-        "draws": 1013,
-        "digest": "7ad1000e"
+        "draws": 1014,
+        "digest": "5f96fd59"
       },
       "label": "final",
       "players": [
@@ -3213,7 +3213,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 1200,
-            "damageTaken": 56,
+            "damageTaken": 58,
             "kills": 1
           },
           "craftDaily": {},
@@ -3423,7 +3423,7 @@
           "channelTickEvery": 1,
           "channelTickTimer": 1,
           "chargeTimeLeft": 2.4,
-          "combatTimer": 1.15,
+          "combatTimer": 0.15,
           "comboUntil": -1,
           "cooldowns": [
             [
@@ -3450,7 +3450,7 @@
           "fallStartY": 6.765431,
           "fiveSecondRule": 106.2,
           "healPower": 5,
-          "hp": 619,
+          "hp": 617,
           "id": 1004,
           "inCombat": true,
           "kind": "player",
@@ -3469,7 +3469,7 @@
             "z": 17.299013
           },
           "potionCooldownUntil": -1,
-          "resource": 80.225,
+          "resource": 82.425,
           "resourceType": "rage",
           "spawnPos": {
             "x": -94,

@@ -39,19 +39,18 @@ function setup() {
 }
 
 describe('tree nodes over the wire', () => {
-  it('shows every client exactly the trees the server has, and only the static ore and herbs before that', () => {
+  it('shows every client exactly the trees the server has, and only the static herbs before that', () => {
     const { server, viewers, sync } = setup();
-    // Trees arrive on the one site wire: none before it. The static ore and herb rows
-    // (not on the site engine in this stage) are known to the client up front.
+    // Trees and veins arrive on the one site wire: none before it. The static herb
+    // rows (not on the site engine in this stage) are known to the client up front.
     const staticRows = GATHER_NODES.filter((n) => !isSiteNodeType(n.type));
     expect(staticRows.length).toBeGreaterThan(0);
-    expect(new Set(staticRows.map((n) => n.type))).toEqual(new Set(['ore', 'herb']));
+    expect(new Set(staticRows.map((n) => n.type))).toEqual(new Set(['herb']));
     expect(viewers[0].client.gatherNodes).toEqual(staticRows);
     expect(viewers[0].client.gatherNodes.some((n) => isSiteNodeType(n.type))).toBe(false);
     sync();
     for (const v of viewers) expect(v.client.gatherNodes).toEqual(server.sim.gatherNodes);
     expect(viewers[0].client.gatherNodes.some((n) => n.type === 'wood')).toBe(true);
-    expect(viewers[0].client.gatherNodes.some((n) => n.type === 'ore')).toBe(true);
     expect(viewers[0].client.gatherNodes.some((n) => n.type === 'herb')).toBe(true);
   });
 

@@ -116,14 +116,13 @@ export function gatherMaterialTier(baseItemId: string): number | undefined {
  *   it. Strict is what keeps the parity gather scenario (tier-1 tool, tier-1
  *   eastbrook nodes, gatherTier 1) on its shipped yields; `>=` would flip all
  *   102 of its harvests and move a golden.
- * - `nodeTier >= gatherTier`: the vein must be a full-grade vein for its zone.
- *   Mirefen and Thornpeak deliberately keep lower-tier nodes so a traveler
- *   carrying the quest-granted starter tool can still gather there, and this
- *   arm is what keeps those nodes yielding the PLAIN material: without it a
- *   tier-3 pick would turn every Mirefen vein fine and the base material
- *   would stop being gatherable at all for its owner. A tree (a site node,
- *   professions/wood_trees.ts) is always its own wood's tier, so for trees this
- *   arm always holds and the fine grade follows the axe alone.
+ * - `nodeTier >= gatherTier`: the node must be at least the material's own
+ *   tier. A site node (professions/wood_trees.ts) is always its own material's
+ *   tier (a grade-2 vein is iron, a grade-2 tree Ashwood), so on sites this arm
+ *   always holds and the fine grade follows the tool alone: a tool that
+ *   out-tiers the grade gives fine copper at a copper vein, as a tier-2 pick
+ *   always did in Eastbrook. It still matters for any node whose material sits
+ *   above its tier.
  *
  * Pure comparison, no rng, no allocation: safe to call on both sides of a
  * capacity pre-gate and again at the grant, which is exactly how gathering.ts

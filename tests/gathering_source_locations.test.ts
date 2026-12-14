@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FARM_CROPS } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
+import { ORE_BY_TIER, ORE_ZONES } from '../src/sim/content/ore_sites';
 import {
   HARVEST_COMPONENT_ITEMS,
   HARVEST_COMPONENT_SPECIMENS,
@@ -11,7 +12,6 @@ import {
   FISHING_ZONE_ROD_TIERS,
   rodTierRequiredForZone,
 } from '../src/sim/professions/fishing_zones';
-import { nodeMaterialFor } from '../src/sim/professions/gathering_materials';
 import {
   type CorpseMaterialSource,
   type FarmMaterialSource,
@@ -160,25 +160,42 @@ describe('gathering source locations: perfect specimens', () => {
   });
 });
 
+// zoneId -> the lowest tier a vein standing as this ore has there: every zone whose
+// ore mix grows the ore's grade and has site rows, at that grade (a vein's tier is
+// its grade since the site rework).
+function oreStands(itemId: string): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [zoneId, zone] of Object.entries(ORE_ZONES)) {
+    if (!GATHER_NODES.some((n) => n.type === 'ore' && n.zoneId === zoneId)) continue;
+    for (const grade of [1, 2, 3] as const) {
+      if (zone.mix[grade - 1] > 0 && ORE_BY_TIER[grade] === itemId) {
+        out.set(zoneId, Math.min(out.get(zoneId) ?? grade, grade));
+      }
+    }
+  }
+  return out;
+}
+
 describe('gathering source locations: node materials (mining/logging/herbalism)', () => {
   it('derives copper_ore zones and PER-ZONE minimum node tier from real placements', () => {
+    // Since the site rework a vein stands as one grade of its zone's ore mix, and
+    // its tier is that grade (content/ore_sites.ts). Copper is grade 1, so it comes
+    // from every zone whose mix grows grade-1 veins, at tier 1, and never from
+    // Thornpeak (its mix has no grade 1). Derived from the mix and the per-grade ore
+    // table directly, not through the resolver's own helpers.
     const info = materialSourceInfo('copper_ore') as NodeMaterialSource;
     expect(info.kind).toBe('node');
     expect(info.nodeType).toBe('ore');
     expect(info.isFineGrade).toBe(false);
-    expect(info.zones.length).toBeGreaterThan(0);
+    const expected = oreStands('copper_ore');
+    expect(expected.size).toBeGreaterThan(1);
+    expect(info.zones.map((z) => z.zoneId)).toEqual([...expected.keys()].sort());
     for (const zone of info.zones) {
-      const nodesHere = GATHER_NODES.filter(
-        (node) =>
-          node.type === 'ore' &&
-          node.zoneId === zone.zoneId &&
-          nodeMaterialFor('ore', node.zoneId).itemId === 'copper_ore',
-      );
-      expect(nodesHere.length).toBeGreaterThan(0);
-      const trueMin = Math.min(...nodesHere.map((n) => n.tier));
-      expect(zone.minimumNodeTier, zone.zoneId).toBe(trueMin);
-      expect(zone.zoneId).toBe('eastbrook_vale');
+      expect(zone.minimumNodeTier, zone.zoneId).toBe(expected.get(zone.zoneId));
+      expect(zone.minimumNodeTier, zone.zoneId).toBe(1);
     }
+    expect(expected.has('eastbrook_vale')).toBe(true);
+    expect(expected.has('thornpeak_heights')).toBe(false);
   });
 
   it('gates the fine grade behind a strictly-above tool tier, over reachable nodes only', () => {
@@ -190,35 +207,34 @@ describe('gathering source locations: node materials (mining/logging/herbalism)'
     // STRICTLY above it, so the minimum satisfying tool tier is 2, computed
     // at the view layer, never stored here as if it were the gatherTier.
     expect(info.fineGatherTier).toBe(1);
+    // A standing copper vein is always grade 1, its material's own rung, so the
+    // fine grade is reachable in every zone that grows copper, at that tier.
+    const plain = oreStands('copper_ore');
+    expect(info.zones.map((z) => z.zoneId)).toEqual([...plain.keys()].sort());
     for (const zone of info.zones) {
-      const reachable = GATHER_NODES.some(
-        (node) =>
-          node.type === 'ore' &&
-          node.zoneId === zone.zoneId &&
-          node.tier === zone.minimumNodeTier &&
-          nodeMaterialFor('ore', node.zoneId).itemId === 'copper_ore' &&
-          fineGradeReachable('copper_ore', node.tier),
-      );
-      expect(reachable, zone.zoneId).toBe(true);
+      expect(zone.minimumNodeTier, zone.zoneId).toBe(plain.get(zone.zoneId));
+      expect(fineGradeReachable('copper_ore', zone.minimumNodeTier), zone.zoneId).toBe(true);
     }
   });
 
   it('reports a per-zone minimum tier that reflects an actual tier-2/3 placement, never a blanket tier-1 claim', () => {
-    // thorium_ore is thornpeak_heights' ore yield; the zone carries BOTH
-    // tier-1 (ore_thornpeak_1/2) and tier-3 (ore_thornpeak_t3/t3b) ore veins.
-    // The reported minimum must be the cheapest real vein (1), derived, never
-    // hand-asserted as if every placement in the zone were that tier.
-    const info = materialSourceInfo('thorium_ore') as NodeMaterialSource;
-    const thornpeak = info.zones.find((z) => z.zoneId === 'thornpeak_heights');
-    expect(thornpeak).toBeDefined();
-    const tiersInZone = new Set(
-      GATHER_NODES.filter((n) => n.type === 'ore' && n.zoneId === 'thornpeak_heights').map(
-        (n) => n.tier,
-      ),
+    // Thornpeak's ore mix grows iron (grade 2) and osmium (thorium_ore, grade 3)
+    // veins and no copper. A vein's tier is its grade, so thorium is reported at
+    // tier 3 and iron at tier 2 there: the real standing tier, never a tier-1
+    // claim (the resting rows still carry tier 1, which must not leak in).
+    const thornpeakRows = GATHER_NODES.filter(
+      (n) => n.type === 'ore' && n.zoneId === 'thornpeak_heights',
     );
-    expect(tiersInZone.has(1)).toBe(true);
-    expect(tiersInZone.has(3)).toBe(true);
-    expect(thornpeak?.minimumNodeTier).toBe(1);
+    expect(thornpeakRows.length).toBeGreaterThan(0);
+    expect(new Set(thornpeakRows.map((n) => n.tier))).toEqual(new Set([1]));
+    expect(ORE_ZONES.thornpeak_heights.mix[0]).toBe(0);
+    const thorium = materialSourceInfo('thorium_ore') as NodeMaterialSource;
+    const iron = materialSourceInfo('iron_ore') as NodeMaterialSource;
+    expect(thorium.zones.find((z) => z.zoneId === 'thornpeak_heights')?.minimumNodeTier).toBe(3);
+    expect(iron.zones.find((z) => z.zoneId === 'thornpeak_heights')?.minimumNodeTier).toBe(2);
+    expect(oreStands('thorium_ore').get('thornpeak_heights')).toBe(3);
+    // And thorium is never reported below its own grade anywhere.
+    for (const zone of thorium.zones) expect(zone.minimumNodeTier, zone.zoneId).toBe(3);
   });
 
   it('answers unknown for a material no real node resolves to', () => {

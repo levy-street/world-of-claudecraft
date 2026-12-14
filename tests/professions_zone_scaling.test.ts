@@ -50,9 +50,9 @@ describe('node meshes: one resident object per authored node, identified by id',
         zoneRows.length,
       );
     }
-    // Wood is on the site engine; ore and herbs stay on the static path this
-    // stage, so the static batched drawer below holds exactly their rows.
-    expect([...SITE_NODE_TYPES].sort()).toEqual(['wood']);
+    // Wood and ore are on the site engine; herbs stay on the static path this
+    // stage, so the static batched drawer below holds exactly the herb rows.
+    expect([...SITE_NODE_TYPES].sort()).toEqual(['ore', 'wood']);
   });
 
   it('the render group holds exactly the static (non-site) GATHER_NODES id set, whatever the table grows to', () => {
@@ -147,13 +147,12 @@ describe('node colliders: no body on a site node, soft herb, per authored node',
       }
     }
     // Every node ran, and the split follows the kinds: only a static kind with a
-    // body is solid (ore, this stage; herbs are soft and wood is a site kind).
+    // body is solid (none today, every kind is a site kind).
     expect(solid + soft).toBe(GATHER_NODES.length);
     expect(solid).toBe(
       GATHER_NODES.filter((n) => !isSiteNodeType(n.type) && GATHER_NODE_BODIES[n.type]).length,
     );
-    expect(solid).toBe(GATHER_NODES.filter((n) => n.type === 'ore').length);
-    expect(soft).toBe(GATHER_NODES.length - solid);
+    expect(soft).toBe(GATHER_NODES.length);
     expect(soft).toBeGreaterThan(0);
   });
 });

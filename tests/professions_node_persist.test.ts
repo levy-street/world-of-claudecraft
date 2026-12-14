@@ -38,14 +38,13 @@ const metaOf = (sim: Sim): PlayerMeta => sim.meta(sim.playerId) as PlayerMeta;
 // until it stands again, and TREE_CHOP_LOCK_SEC (one 30 minute life plus 60 s,
 // so 1860) is the ceiling of that lock (NODE_HARVEST_TABLE), pinned literally
 // where the delta value matters.
-// Trees are the one site kind on this stage (ore and herbs stay static rows).
-const NODE = GATHER_NODES.find((n) => n.type === 'wood' && n.zoneId === 'eastbrook_vale');
-if (!NODE) throw new Error('no eastbrook wood node in content');
+const NODE = GATHER_NODES.find((n) => n.type === 'ore' && n.zoneId === 'eastbrook_vale');
+if (!NODE) throw new Error('no eastbrook ore node in content');
 // A second live node for the multi-entry arms: truncation regressions
 // (first-entry-only, break-after-first-surviving-write) are invisible to
 // single-survivor fixtures in either direction.
-const NODE2 = GATHER_NODES.filter((n) => n.type === 'wood' && n.zoneId === 'eastbrook_vale')[1];
-if (!NODE2) throw new Error('no second eastbrook wood node in content');
+const NODE2 = GATHER_NODES.find((n) => n.type === 'wood' && n.zoneId === 'eastbrook_vale');
+if (!NODE2) throw new Error('no eastbrook wood node in content');
 const RESPAWN_SECONDS = 1860;
 
 describe('the pure remaining-delta round trip (no Sim)', () => {
@@ -126,19 +125,19 @@ describe('the pure remaining-delta round trip (no Sim)', () => {
 
   it('a save from before the site rework loads sensibly: never extended, retired ids dropped', () => {
     // A v0.46 save carried flat 240 s timers. An id that is still live (the
-    // zone's first tree site kept its old row id) resumes with exactly its
+    // zone's first vein site kept its old row id) resumes with exactly its
     // saved remaining: the higher site ceiling clamps, it never lengthens.
-    expect(NODE.id).toBe('wood_eastbrook_1');
+    expect(NODE.id).toBe('ore_eastbrook_1');
     expect(applyNodeReadiness({ [NODE.id]: 240 }, 100)).toEqual({ [NODE.id]: 340 });
     expect(applyNodeReadiness({ [NODE.id]: 199.5 }, 0)).toEqual({ [NODE.id]: 199.5 });
-    // The old wood tier rows (wood_thornpeak_t2 and its kind) are gone, so their
-    // timers drop on load and self-heal out of the save, while a live id beside them
-    // survives. Ore stays static this stage, so its tier rows are still live.
-    expect(GATHER_NODES.some((n) => n.id === 'ore_mirefen_t2')).toBe(true);
+    // The old tier rows (ore_mirefen_t2 and its kind) are gone, so their timers
+    // drop on load and self-heal out of the save, while a live id beside them
+    // survives.
+    expect(GATHER_NODES.some((n) => n.id === 'ore_mirefen_t2')).toBe(false);
     expect(GATHER_NODES.some((n) => n.id === 'wood_thornpeak_t2')).toBe(false);
-    expect(applyNodeReadiness({ wood_thornpeak_t2: 60, [NODE2.id]: 30 }, 0)).toEqual({
-      [NODE2.id]: 30,
-    });
+    expect(
+      applyNodeReadiness({ ore_mirefen_t2: 120, wood_thornpeak_t2: 60, [NODE2.id]: 30 }, 0),
+    ).toEqual({ [NODE2.id]: 30 });
   });
 
   it('nodeReadinessSaveFragment wraps serializeNodeReadiness into the sim.ts save shape', () => {
@@ -155,14 +154,12 @@ describe('the write ceiling, the load clamp, and the record bound stay coupled',
     // (1860 seconds) today, which is the only reason the clamp arms above can
     // assert one literal. When a node type's ceiling diverges, this pin goes
     // red and the clamp arms must gain a per-type case.
-    // Ore and herbs stay on the static path this stage, at the base game's flat
-    // 240 s respawn; the clamp is per node type (NODE_HARVEST_TABLE), pinned per
-    // node below.
+    // Herbs stay on the static path this stage, at the base game's flat 240 s
+    // respawn; the clamp is per node type (NODE_HARVEST_TABLE), pinned per node below.
     expect(new Set(Object.values(NODE_HARVEST_TABLE).map((e) => e.respawnSeconds))).toEqual(
       new Set([RESPAWN_SECONDS, 240]),
     );
     expect(NODE_HARVEST_TABLE.herb.respawnSeconds).toBe(240);
-    expect(NODE_HARVEST_TABLE.ore.respawnSeconds).toBe(240);
     // Write-versus-load coupling, per node: the readiness resolveHarvest
     // actually writes equals the ceiling applyNodeReadiness clamps a
     // tampered save to. If a future modifier (event, debuff, tool penalty)
@@ -235,7 +232,7 @@ describe('the real save/load path closes the relog exploit', () => {
   it('a harvest-consumed timer survives serialize, addPlayer, and a second save', () => {
     const sim = makeSim();
     const meta = metaOf(sim);
-    // A tree that stands through the test, so its life never caps the lock.
+    // A vein that stands through the test, so its life never caps the lock.
     standSiteNode(sim, NODE.id, 1);
     // The REAL write: resolveHarvest consumes this player's timer for the node
     // (nodeHarvestReadyAt[id] = now + respawn) exactly as a live harvest does.
@@ -248,7 +245,7 @@ describe('the real save/load path closes the relog exploit', () => {
 
     // The logout gap: the realm's clock runs on while the player is away. The
     // delta FROZE during logout, so the timer resumes with its full remaining
-    // anchored at load time rather than expiring on wall time. The tree is the
+    // anchored at load time rather than expiring on wall time. The vein is the
     // same life it was (a site lock keeps only while its life stands, and a
     // fresh Sim would be a restart, where every site grows again).
     const reloaded = sim;
@@ -329,16 +326,16 @@ describe('the real save/load path closes the relog exploit', () => {
 
   it('a live site harvest saves the lock it really set (life left plus 60 s), and loads it back', () => {
     // The live writer is the cast completion, which overwrites resolveHarvest's
-    // ceiling write with the standing node's life left plus 60 s. Give the tree
+    // ceiling write with the standing node's life left plus 60 s. Give the vein
     // 100 s of life: the saved lock is 160, well under the 1860 ceiling, and the
     // load keeps it exactly (the clamp only ever bites above the ceiling).
     const sim = makeSim();
     const pid = sim.playerId;
-    sim.addItem('handaxe', 1, pid);
+    sim.addItem('copper_mining_pick', 1, pid);
     standSiteNode(sim, NODE.id, 1);
     placeAtHarvestSpot(sim, pid, NODE.id);
     const site = sim.woodTrees.sites.find((s) => s.row.id === NODE.id);
-    if (!site) throw new Error('no tree site');
+    if (!site) throw new Error('no vein site');
     site.nextAtTick = sim.tickCount + 100 * 20;
     expect(sim.woodTrees.secondsLeft(NODE.id, sim.tickCount)).toBe(160);
     expect(sim.harvestNode(NODE.id, undefined, pid)).toBe(true);
@@ -368,7 +365,7 @@ describe('site locks are tied to the life they were set on', () => {
     grownSince: (id: string, stamp: string) => !stamp.startsWith('b.') || regrew.includes(id),
     lockLeft: () => left,
   });
-  const NODE = GATHER_NODES.find((n) => n.type === 'wood')?.id ?? '';
+  const NODE = GATHER_NODES.find((n) => n.type === 'ore')?.id ?? '';
 
   it('saves one stamp when a site lock runs, and nothing for static rows alone', () => {
     const fragment = siteReadinessSaveFragment({ [NODE]: 100, other: 150 }, 40, reader([NODE]));
@@ -406,15 +403,15 @@ describe('site locks are tied to the life they were set on', () => {
     meta.nodeHarvestReadyAt[nodeId] = sim.time + TREE_CHOP_LOCK_SEC;
     return sim.serializeCharacter(sim.playerId) as CharacterState;
   };
-  const treeSite = (): string => {
-    const node = GATHER_NODES.find((n) => n.type === 'wood');
-    if (!node) throw new Error('no wood site');
+  const oreSite = (): string => {
+    const node = GATHER_NODES.find((n) => n.type === 'ore');
+    if (!node) throw new Error('no ore site');
     return node.id;
   };
 
   it('a relog in the same life finds the node spent; after it regrew, workable', () => {
     const sim = new Sim({ seed: 7, playerClass: 'warrior', world: EMPTY_TEST_WORLD });
-    const id = treeSite();
+    const id = oreSite();
     standSiteNode(sim, id, 1, 0);
     const state = lockedSave(sim, id);
     expect(state.nodeHarvestStamp).toBe(sim.woodTrees.stamp());
@@ -434,7 +431,7 @@ describe('site locks are tied to the life they were set on', () => {
       world: EMPTY_TEST_WORLD,
       lockoutNowMs: () => 1_000_000,
     });
-    const id = treeSite();
+    const id = oreSite();
     standSiteNode(before, id, 1, 0);
     const state = lockedSave(before, id);
     // The same seed and the same stand, on a later boot: still a new life.
@@ -451,7 +448,7 @@ describe('site locks are tied to the life they were set on', () => {
 
   it('a lock saved while the site rested holds until the site grows again', () => {
     const sim = new Sim({ seed: 7, playerClass: 'warrior', world: EMPTY_TEST_WORLD });
-    const id = treeSite();
+    const id = oreSite();
     standSiteNode(sim, id, 1, 0);
     const site = sim.woodTrees.sites.find((s) => s.row.id === id);
     if (!site) throw new Error('no site');

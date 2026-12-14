@@ -252,8 +252,8 @@ describe('interactable landmarks are solid (the v0.31 walk-through sweep)', () =
     // (prop_layout.ts GATHER_NODE_BODIES): the grid holds no circle at any node row.
     const seen = { ore: 0, wood: 0, herb: 0 };
     for (const node of gatherNodesInActiveWorld()) {
-      // Ore and herbs stay on the static path this stage: authored rows.
-      if (node.type !== 'wood') {
+      // Herbs stay on the static path: an authored row with its solid body.
+      if (node.type === 'herb') {
         expect(isSiteNodeType(node.type), node.id).toBe(false);
         continue;
       }
@@ -266,6 +266,7 @@ describe('interactable landmarks are solid (the v0.31 walk-through sweep)', () =
       );
       expect(bodyHere, node.id).toEqual([]);
     }
+    expect(seen.ore).toBeGreaterThan(0);
     expect(seen.wood).toBeGreaterThan(0);
   });
 

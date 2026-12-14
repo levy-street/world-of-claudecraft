@@ -8,18 +8,26 @@
 // during a live session) is owned by useItem's generic busy guard, pinned
 // here so neither half regresses alone.
 import { describe, expect, it } from 'vitest';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { LAKE } from '../src/sim/data';
 import { summonMountItem } from '../src/sim/mounts';
 import { prepareRidingLessonRace, RIDING_LESSONS_QUEST_ID } from '../src/sim/mounts_training';
 import { startFishing } from '../src/sim/professions/fishing';
+import { materialOfNode } from '../src/sim/professions/site_materials';
 import { Sim } from '../src/sim/sim';
 import { type Entity, FISHING_CAST_ID, GATHER_CAST_ID } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { siteNodeId, standSiteNode } from './helpers/harvest_spot';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
-const NODE = GATHER_NODES.find((n) => n.zoneId === 'veiled_hollow' && n.type === 'ore');
-if (!NODE) throw new Error('no veiled_hollow ore node in content');
+// A Veiled Hollow vein site. Its grade is live state (the zone mix runs 1 to 3),
+// so every fixture stands it as grade 1, the tier the copper pick works.
+const VEIN = siteNodeId('ore', 'veiled_hollow');
+
+/** Stand the vein as grade 1 and put the player 1.2 yards off it on each axis. */
+function standBesideVein(sim: Sim, pid: number): void {
+  const vein = standSiteNode(sim, VEIN, 1);
+  teleportTo(sim, pid, vein.pos.x + 1.2, vein.pos.z + 1.2);
+}
 
 // Every case here exercises mounts (reins_valorsteed, item-driven, a content
 // table of its own), gathering (GATHER_NODES) and fishing (LAKE), neither of
@@ -63,7 +71,7 @@ function mountedRider(sim: Sim): { pid: number; p: Entity } {
   meta.ridingTrained = true;
   sim.addItem('reins_valorsteed', 1, pid);
   sim.addItem('copper_mining_pick', 1, pid);
-  teleportTo(sim, pid, NODE!.pos.x + 1.2, NODE!.pos.z + 1.2);
+  standBesideVein(sim, pid);
   expect(summonMountItem(sim.ctx, pid, 'valorsteed')).toBe(true);
   const p = sim.entities.get(pid) as Entity;
   for (let i = 0; i < 100 && !p.mountKey; i++) sim.tick();
@@ -75,12 +83,15 @@ describe('starting a profession cast dismounts, like every other cast', () => {
   it('a mounted rider dismounts the moment a gather cast starts, and the harvest completes', () => {
     const sim = makeSim(7);
     const { pid, p } = mountedRider(sim);
-    expect(sim.harvestNode(NODE!.id, undefined, pid)).toBe(true);
+    expect(sim.harvestNode(VEIN, undefined, pid)).toBe(true);
     expect(p.mountKey).toBe('');
     expect(p.castingAbility).toBe(GATHER_CAST_ID);
     for (let i = 0; i < 200 && p.castingAbility; i++) sim.tick();
     expect(p.castingAbility).toBeNull();
-    expect(sim.countItem('thorium_ore', pid)).toBeGreaterThan(0);
+    // A grade-1 vein gives copper, whatever the zone's richer grades are.
+    const vein = sim.gatherNodes.find((n) => n.id === VEIN);
+    expect(vein && materialOfNode(vein).itemId).toBe('copper_ore');
+    expect(sim.countItem('copper_ore', pid)).toBeGreaterThan(0);
   });
 
   it('a mounted angler dismounts the moment a fishing cast starts', () => {
@@ -112,7 +123,7 @@ describe('starting a profession cast dismounts, like every other cast', () => {
     // Drop the pick: the tool gate refuses before the cast (and therefore
     // before the dismount arm) is reached.
     meta.inventory = meta.inventory.filter((s) => s.itemId !== 'copper_mining_pick');
-    expect(sim.harvestNode(NODE!.id, undefined, pid)).toBe(false);
+    expect(sim.harvestNode(VEIN, undefined, pid)).toBe(false);
     expect(p.mountKey).toBe('valorsteed');
     expect(p.castingAbility).toBeNull();
   });
@@ -126,11 +137,11 @@ describe('starting a profession cast dismounts, like every other cast', () => {
     meta.ridingTrained = true;
     sim.addItem('reins_valorsteed', 1, pid);
     sim.addItem('copper_mining_pick', 1, pid);
-    teleportTo(sim, pid, NODE!.pos.x + 1.2, NODE!.pos.z + 1.2);
+    standBesideVein(sim, pid);
     expect(summonMountItem(sim.ctx, pid, 'valorsteed')).toBe(true);
     const p = sim.entities.get(pid) as Entity;
     expect(p.mountCastKey).toBe('valorsteed');
-    expect(sim.harvestNode(NODE!.id, undefined, pid)).toBe(true);
+    expect(sim.harvestNode(VEIN, undefined, pid)).toBe(true);
     expect(p.mountCastKey).toBe('');
     expect(p.mountCastRemaining).toBe(0);
     expect(p.castingAbility).toBe(GATHER_CAST_ID);
@@ -159,8 +170,8 @@ describe('the other direction is the busy guard, not a dismount', () => {
       phase: 'ride',
     };
     sim.addItem('copper_mining_pick', 1, pid);
-    teleportTo(sim, pid, NODE!.pos.x + 1.2, NODE!.pos.z + 1.2);
-    expect(sim.harvestNode(NODE!.id, undefined, pid)).toBe(true);
+    standBesideVein(sim, pid);
+    expect(sim.harvestNode(VEIN, undefined, pid)).toBe(true);
     const p = sim.entities.get(pid) as Entity;
     sim.drainEvents();
     expect(sim.toggleMountFor(pid)).toBe(false);
@@ -182,8 +193,8 @@ describe('the other direction is the busy guard, not a dismount', () => {
     if (!meta) throw new Error('no meta');
     sim.setPlayerLevel(20, pid);
     sim.addItem('copper_mining_pick', 1, pid);
-    teleportTo(sim, pid, NODE!.pos.x + 1.2, NODE!.pos.z + 1.2);
-    expect(sim.harvestNode(NODE!.id, undefined, pid)).toBe(true);
+    standBesideVein(sim, pid);
+    expect(sim.harvestNode(VEIN, undefined, pid)).toBe(true);
     // Set AFTER the item adds: the entry only needs to exist for the
     // needsRidingLessonRace gate, and a hand-built entry must not ride the
     // quest-credit inventory walk.
@@ -208,8 +219,8 @@ describe('the other direction is the busy guard, not a dismount', () => {
     meta.ridingTrained = true;
     sim.addItem('reins_valorsteed', 1, pid);
     sim.addItem('copper_mining_pick', 1, pid);
-    teleportTo(sim, pid, NODE!.pos.x + 1.2, NODE!.pos.z + 1.2);
-    expect(sim.harvestNode(NODE!.id, undefined, pid)).toBe(true);
+    standBesideVein(sim, pid);
+    expect(sim.harvestNode(VEIN, undefined, pid)).toBe(true);
     const p = sim.entities.get(pid) as Entity;
     sim.drainEvents();
     // The REAL wire path: a reins click routes through useItem, whose busy

@@ -615,15 +615,17 @@ describe('createMinimapMarkers: the discriminated union per draw kind', () => {
   it('emits exactly the expected kinds, classifies friend/guild, and skips party + stranger', () => {
     const markers = buildMarkers(makeWorld('sim'));
     const kinds = markers.map((m) => m.kind);
-    // Dungeon portals and mailbox/noticeboard services paint first, then ally (friend), ally (guild), object-loot, mob(aggro), mob,
+    // Dungeon portals, mailbox/noticeboard services, and the full-footprint-safe
+    // gather node paint
+    // first, then ally (friend), ally (guild), object-loot, mob(aggro), mob,
     // mob-loot, party-disc (pid 5), party-arrow
     // (pid 16), quest NPCs, player. The stranger
     // (id 4) and the party member (id 5) produce NO entity-loop marker; id 14 is culled.
     //
-    // Gather nodes are content, not fixture: on this stage (trees on sites, ore and
-    // herbs static) none stands with its full ready raster inside the clip, so no
-    // gather-node marker paints here (the locked-dimension suite below stages its
-    // own). Static map paintings precede
+    // The gather-node entry is content, not fixture: wood_eastbrook_4 sits 25.0
+    // yards from (0, PZ). wood_eastbrook_5's centre is inside the clip but its
+    // full ready raster would cross the circular edge, so it is intentionally
+    // omitted. Static map paintings precede
     // every live entity marker, and the navigation stack remains above both,
     // which is why the whole ordered sequence is asserted rather than a subset.
     expect(kinds).toEqual([
@@ -631,6 +633,7 @@ describe('createMinimapMarkers: the discriminated union per draw kind', () => {
       'portal',
       'service',
       'service',
+      'gather-node',
       'ally',
       'ally',
       'object-loot',
@@ -1485,8 +1488,7 @@ describe('gather-node markers: the locked dimension', () => {
     standing('ore_mirefen_3', 1, -14, 9),
     standing('wood_mirefen_1', 1, 6, -22),
     standing('herb_mirefen_3', 1, -9, -17),
-    // Ore stays on the static path this stage: the base game's tier-2 vein.
-    standing('ore_mirefen_t2', 2, 0, 0),
+    standing('ore_mirefen_2', 2, 0, 0),
   ];
 
   function makeGatherWorld(

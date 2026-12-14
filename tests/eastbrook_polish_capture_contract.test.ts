@@ -742,7 +742,7 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for the gathering site-node rework in renderer.ts.
   // No capture was retaken.
-  'bb5de998bd29f48a311831631b1e1237791d63d6aba33e3a77e5a05e760dc228';
+  'ef512a95493fedcb026088f410906333a13b6aa05434dc0629ce27b392131532';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

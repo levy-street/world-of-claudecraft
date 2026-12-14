@@ -37,6 +37,7 @@ vi.mock('../server/db', () => ({
 import { type ClientSession, GameServer } from '../server/game';
 import { GATHER_NODES } from '../src/sim/data';
 import { EMPTY_TOOL_EFFECT_SLOT_VIEWS } from '../src/sim/professions/tools';
+import { TREE_CHOP_LOCK_SEC } from '../src/sim/professions/wood_trees';
 import { probeAllocationStability } from './util/alloc_probe';
 
 interface RawClient {
@@ -216,7 +217,11 @@ describe('ncd bytes per player per tick under the delta rules (stable arm)', () 
     // indistinguishable from legacy remaining-seconds). Thirty days of
     // uptime with a fractional clock is the honest worst case.
     (server.sim as unknown as { time: number }).time = 2_592_000.33;
-    for (const node of GATHER_NODES) meta.nodeHarvestReadyAt[node.id] = server.sim.time + 240;
+    // Every lock at the site ceiling (one node life plus 60 s, 1860), the
+    // longest a live harvest can write.
+    for (const node of GATHER_NODES) {
+      meta.nodeHarvestReadyAt[node.id] = server.sim.time + TREE_CHOP_LOCK_SEC;
+    }
     broadcast(server);
     const raw = lastRawSnap(fc.sent);
     // The arm under measurement really is the stable wire.
@@ -244,10 +249,21 @@ describe('ncd bytes per player per tick under the delta rules (stable arm)', () 
     // per deadline is the true maximum at this magnitude; the next integer
     // digit arrives past roughly 116 days of continuous realm uptime and
     // costs about 156 bytes against the remaining headroom.
+    // It moved 8192 to 16384 with the gathering site rework, together with
+    // the node_persist record bound (same 16384): every zone now carries
+    // eight wood, eight ore and eight herb sites (336 live ids, up from 156;
+    // the designer accepted the eight-sites-per-zone-per-kind density), and
+    // the lock ceiling went from the flat 240 s respawn to TREE_CHOP_LOCK_SEC
+    // (1860 s). At thirty days of uptime the deadline keeps its 10 characters
+    // (2593860.33), so the growth is the id count: MEASURED 10,209 bytes,
+    // against 4,740 at 156 nodes. Every node locked at once is a theoretical
+    // bound only: a lock lasts at most one node life and the sites span all
+    // fourteen zones, so a realistic map holds about 150 locks (about 5 KB).
     // Two-sided on purpose: the lower bracket proves the raise was needed
-    // (this form crossed the old pin), so reverting 8192 to 4096 reds twice.
-    expect(payload.length).toBeGreaterThan(4096);
-    expect(payload.length).toBeLessThanOrEqual(8192);
+    // (this form crossed the old 8192 pin), so reverting the site density
+    // reds the floor, and another doubling of the node count crosses 16384.
+    expect(payload.length).toBeGreaterThan(8192);
+    expect(payload.length).toBeLessThanOrEqual(16384);
   });
 });
 
@@ -300,12 +316,16 @@ describe('ncd on the legacy per-tick arm', () => {
     const session = joinServer(server, fc, 1, 'Legacy');
     const meta = mustMeta(server, session.pid);
     // Fractional deadlines on purpose (the QA round): a whole-second offset
-    // broadcast in the same instant encodes as the integer "240" (3 chars per
-    // entry, 3,648 bytes total), which understates the legacy worst case the
-    // same way measuring the stable arm at sim.time near zero understated it
-    // above. round2 keeps the two decimals, so this fixture builds the widest
-    // remaining-seconds record a live tick can produce.
-    for (const node of GATHER_NODES) meta.nodeHarvestReadyAt[node.id] = server.sim.time + 239.95;
+    // broadcast in the same instant encodes as an integer (the "240" of the
+    // flat-respawn days: 3 chars per entry, 3,648 bytes total then), which
+    // understates the legacy worst case the same way measuring the stable arm
+    // at sim.time near zero understated it above. round2 keeps the two
+    // decimals, so this fixture builds the widest remaining-seconds record a
+    // live tick can produce: one twentieth of a second after the harvests at
+    // the site lock ceiling (TREE_CHOP_LOCK_SEC), every entry is 1859.95.
+    for (const node of GATHER_NODES) {
+      meta.nodeHarvestReadyAt[node.id] = server.sim.time + TREE_CHOP_LOCK_SEC - 0.05;
+    }
     broadcast(server);
     const raw = lastRawSnap(fc.sent);
     const m = raw.match(/"ncd":(\{[^}]*\})/);
@@ -322,6 +342,15 @@ describe('ncd on the legacy per-tick arm', () => {
     // inherited from the stable arm. The thin margin is deliberate; an
     // id-shortening sweep or a small node-count drop reds the lower bracket
     // as a signal to re-measure, not as a defect.
+    // 16384 since the gathering site rework, with the stable arm above and
+    // the node_persist record bound: 336 live ids (eight sites per zone per
+    // kind, designer-accepted) at the 1859.95 remaining form MEASURE 9,201
+    // bytes, the same size as the persist two-decimal record and past the old
+    // 8192 pin, so the lower bracket moves with the ceiling. Every node
+    // cooling at once is unreachable in play (a realistic map holds about 150
+    // locks, about 5 KB). With herbs on the static path (this stage) the herb
+    // entries carry the 239.95 remaining form: MEASURED 7,538 bytes, back under
+    // 8192, so the bracket is 4096 to 8192 here.
     expect(payload.length).toBeGreaterThan(4096);
     expect(payload.length).toBeLessThanOrEqual(8192);
     // This payload repeats per player per tick at 20 Hz for a pre-stable

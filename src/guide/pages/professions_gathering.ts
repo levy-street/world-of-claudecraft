@@ -136,7 +136,9 @@ function nodesSection(g: GuideProfGathering): string {
       ${
         g.id === 'logging'
           ? paras('guide.profPages.nodesNoteTrees')
-          : paras('guide.profPages.nodesNote', {
+          : g.id === 'mining'
+            ? paras('guide.profPages.nodesNoteVeins')
+            : paras('guide.profPages.nodesNote', {
                 respawn: formatNumber(g.respawnSeconds ?? 0),
               })
       }

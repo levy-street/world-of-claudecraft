@@ -6977,6 +6977,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'questUi.worldQuest.expiresIn': '{time}後結束',
   'questUi.worldQuest.mineOre': '開採銅礦石',
   'questUi.worldQuest.mineMaterial': '開採{name}',
+  'questUi.worldQuest.mineOreVeins': '開採礦脈',
   'questUi.worldQuest.recoverObject': '回收{name}',
   'questUi.worldQuest.redirectLeyBeam': '引導魔網光束',
   'questUi.worldQuest.puzzleTitle': '魔網光束校準',
@@ -14300,6 +14301,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.treeName.1': '鐵皮木樹',
   'hudChrome.gathering.treeName.2': '灰木樹',
   'hudChrome.gathering.treeName.3': '高松樹',
+  'hudChrome.gathering.veinName.1': '銅礦脈',
+  'hudChrome.gathering.veinName.2': '鐵礦脈',
+  'hudChrome.gathering.veinName.3': '鋨礦脈',
   'hudChrome.gathering.nodeName.herb': '草藥叢',
   'hudChrome.gathering.tierRequired.mining': '需要{tier}階採礦鎬',
   'hudChrome.gathering.tierRequired.logging': '需要{tier}階伐木斧',
@@ -17297,6 +17301,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '節點的位置、階級、所需工具與產出；每個節點在你採集後{respawn}秒才會為你本人重生。',
   'guide.profPages.nodesNoteTrees':
     '樹木的生長位置、木材種類、每種木材所需的斧頭與產出。一棵樹會存在約半小時，然後休息幾分鐘，再在附近重新長出，可能變成另一種木材。每位採集者對每棵樹只能砍伐一次：你採集後它對你而言會一直是樹樁，直到重新長出，而其他人仍可砍伐它。',
+  'guide.profPages.nodesNoteVeins':
+    '礦脈出現的位置、所含礦石的種類、每種礦石所需的礦鎬以及產出。礦脈出現在丘陵與山腳下。一條礦脈大約存在半小時，隨後沉入地下幾分鐘，再於附近某處重新露出，有時會含有另一種礦石。每位採集者可以開採每條礦脈一次：採完之後，在它重新露出之前，對你來說它只是一堆碎石，而其他人仍然可以開採。',
   'guide.profPages.toolsHeading': '工具',
   'guide.profPages.toolCrafted': '製作獲得（{craft}）',
   'guide.profPages.toolCraftedOrMarks': '由{craft}製作，或用 {marks} 祕境印記購買',

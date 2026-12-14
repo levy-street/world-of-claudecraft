@@ -39,11 +39,10 @@ describe('object_moves_core: the roster', () => {
     const doors = DUNGEON_LIST.filter((d) => d.overworldDoor !== false).length;
     const count = (kind: string) => MOVABLE_OBJECTS.filter((o) => o.kind === kind).length;
     expect(count('farmBed')).toBe(beds);
-    // Trees pick their own ground (sim/professions/wood_trees.ts) and are not
-    // movable; every static gather row (ore and herbs in this stage) is, once each.
+    // Trees and veins pick their own ground (sim/professions/wood_trees.ts) and are
+    // not movable; every static gather row (the herbs in this stage) is, once each.
     const staticNodes = GATHER_NODES.filter((n) => !isSiteNodeType(n.type));
     expect(staticNodes.length).toBeGreaterThan(0);
-    expect(new Set(staticNodes.map((n) => n.type))).toEqual(new Set(['ore', 'herb']));
     expect(count('gatherNode')).toBe(staticNodes.length);
     for (const node of staticNodes) {
       expect(movableObjectByKey(objectMoveKey('gatherNode', node.id))).toMatchObject({
@@ -64,19 +63,18 @@ describe('object_moves_core: the roster', () => {
 });
 
 describe('object_moves_core: retired gather-node moves', () => {
-  it('lists no site node, and retires the moves of every old static tree only', () => {
+  it('lists no site node, and retires the moves of every old static tree and vein only', () => {
     const siteAnchors = GATHER_TERRAIN_ANCHORS.filter((n) => isSiteNodeType(n.type));
-    const staticAnchors = GATHER_TERRAIN_ANCHORS.filter((n) => !isSiteNodeType(n.type));
-    expect(new Set(siteAnchors.map((n) => n.type))).toEqual(new Set(['wood']));
-    expect(new Set(staticAnchors.map((n) => n.type))).toEqual(new Set(['ore', 'herb']));
+    const herbAnchors = GATHER_TERRAIN_ANCHORS.filter((n) => n.type === 'herb');
+    expect(new Set(siteAnchors.map((n) => n.type))).toEqual(new Set(['wood', 'ore']));
+    expect(herbAnchors.length).toBeGreaterThan(0);
     for (const node of siteAnchors) {
       const key = objectMoveKey('gatherNode', node.id);
       expect(isRetiredObjectMove(key)).toBe(true);
       expect(movableObjectByKey(key)).toBeUndefined();
     }
-    // Ore and herbs are static rows in this stage: their moves apply, so they never
-    // retire.
-    for (const node of staticAnchors) {
+    // Herbs are static rows in this stage: their moves apply, so they never retire.
+    for (const node of herbAnchors) {
       const key = objectMoveKey('gatherNode', node.id);
       expect(isRetiredObjectMove(key)).toBe(false);
       expect(movableObjectByKey(key)?.kind).toBe('gatherNode');
@@ -91,27 +89,25 @@ describe('object_moves_core: retired gather-node moves', () => {
   });
 
   it('a retired key cannot be written into a record', () => {
-    const tree = GATHER_TERRAIN_ANCHORS.find((n) => n.type === 'wood');
-    if (!tree) throw new Error('no wood anchor');
-    const key = objectMoveKey('gatherNode', tree.id);
+    const vein = GATHER_TERRAIN_ANCHORS.find((n) => n.type === 'ore');
+    if (!vein) throw new Error('no ore anchor');
+    const key = objectMoveKey('gatherNode', vein.id);
     expect(withObjectMovedTo(undefined, key, { x: 1, z: 2 })).toBeUndefined();
     const start = freezeObjectMoves({ [BED_KEY]: { x: 9, z: 9 } });
     expect(withObjectMovedTo(start, key, { x: 1, z: 2 })).toBe(start);
   });
 
-  for (const type of ['ore', 'herb'] as const) {
-    it(`a static ${type} row writes a move like any movable object`, () => {
-      const row = GATHER_NODES.find((n) => n.type === type);
-      if (!row) throw new Error(`no ${type} row`);
-      const key = objectMoveKey('gatherNode', row.id);
-      const moved = withObjectMovedTo(undefined, key, { x: row.pos.x + 3, z: row.pos.z });
-      expect(moved).toEqual({ [key]: { x: row.pos.x + 3, z: row.pos.z } });
-      const obj = movableObjectByKey(key);
-      if (!obj) throw new Error(`${type} not movable`);
-      expect(objectPosition(moved, obj)).toEqual({ x: row.pos.x + 3, z: row.pos.z });
-      expect(withObjectMovedTo(moved, key, obj.builtin)).toBeUndefined();
-    });
-  }
+  it('a static herb row writes a move like any movable object', () => {
+    const herb = GATHER_NODES.find((n) => n.type === 'herb');
+    if (!herb) throw new Error('no herb row');
+    const key = objectMoveKey('gatherNode', herb.id);
+    const moved = withObjectMovedTo(undefined, key, { x: herb.pos.x + 3, z: herb.pos.z });
+    expect(moved).toEqual({ [key]: { x: herb.pos.x + 3, z: herb.pos.z } });
+    const obj = movableObjectByKey(key);
+    if (!obj) throw new Error('herb not movable');
+    expect(objectPosition(moved, obj)).toEqual({ x: herb.pos.x + 3, z: herb.pos.z });
+    expect(withObjectMovedTo(moved, key, obj.builtin)).toBeUndefined();
+  });
 });
 
 describe('object_moves_core: the record edit', () => {

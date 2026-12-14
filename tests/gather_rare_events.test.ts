@@ -53,21 +53,25 @@ function mustNode(nodeId: string) {
   return node;
 }
 
-// Which kinds are site nodes in this stage (content/site_kinds.ts SITE_NODE_TYPES):
-// only trees. A tree's yield is its standing GRADE, not its zone. Ore veins and herbs
-// are NOT on the site engine in this stage: each is a static authored row that always
-// stands at its pos and yields its zone material at the row's tier (the base path).
-// The unit fixtures below read the static ore_eastbrook_1 row as authored.
-const STATIC_KINDS_THIS_STAGE: readonly GatherNodeType[] = ['ore', 'herb'];
+// Trees and veins are site nodes (professions/wood_trees.ts): what one gives is its
+// standing GRADE, not its zone. Herbs are NOT on the site engine in this stage: a herb
+// node is a static authored row that always stands at its pos and yields its zone
+// herb, so the herb fixtures below just stand on it. The unit fixtures below read a node the
+// way a standing grade-1 one looks (asSiteGrade is the same shaper the live decoder
+// uses), so the yield is the tier-1 material whatever the zone mix would roll.
+function gradeOneNode(nodeId: string) {
+  return asSiteGrade(mustNode(nodeId), 1);
+}
 
-// The Sim fixtures stand a site node (a tree) on its first surveyed spot as grade 1
-// and hold it there (standSiteNode, draw-free), then teleport onto where it LIVES.
-// Without the hold a fresh world rolls each site's grade from its zone mix. A static
-// ore or herb row has no grade to hold: the player stands on its authored pos.
-function standForHarvest(sim: Sim, pid: number, nodeId: string) {
+// The Sim fixtures stand the site node on its first surveyed spot as grade 1 and
+// hold it there (standSiteNode, draw-free), then teleport onto where it LIVES.
+// Without the hold a fresh world rolls each site's grade from its zone mix, and a
+// grade-2 vein would refuse the tier-1 pick these hunts carry. A static herb row has
+// no grade to hold: the player stands on its authored pos (the base path).
+function standGradeOne(sim: Sim, pid: number, nodeId: string) {
   const row = mustNode(nodeId);
   if (!isSiteNodeType(row.type)) {
-    expect(STATIC_KINDS_THIS_STAGE).toContain(row.type);
+    expect(row.type).toBe('herb');
     placeAtHarvestSpot(sim, pid, nodeId);
     return row;
   }
@@ -166,7 +170,7 @@ describe('gather rare events: cadence knob + flavor mapping', () => {
 // opposite sides of the rare-event threshold: swapping the draws would flip the
 // rareEvent outcome.
 describe('resolveHarvest two-draw order pin', () => {
-  const node = mustNode('ore_eastbrook_1');
+  const node = gradeOneNode('ore_eastbrook_1');
 
   // The tier-1 pick is load-bearing, not decoration: resolveHarvest resolves
   // the material GRADE off the bags (D8), so an inventory-less fixture no
@@ -243,7 +247,7 @@ describe('resolveHarvest two-draw order pin', () => {
 });
 
 describe('announceGatherRareEvent: soft zone fanout + dormant deed mark', () => {
-  const node = mustNode('ore_eastbrook_1');
+  const node = gradeOneNode('ore_eastbrook_1');
 
   function fakeCtx() {
     const emitted: SimEvent[] = [];
@@ -406,7 +410,7 @@ describe('rare events through Sim.harvestNode (all three flavors)', () => {
     const node = mustNode(nodeId);
     const p = sim.entities.get(pid);
     if (!p) throw new Error('missing player entity');
-    standForHarvest(sim, pid, nodeId);
+    standGradeOne(sim, pid, nodeId);
     const meta = sim.players.get(pid);
     if (!meta) throw new Error('missing player meta');
     for (let i = 0; i < 2000; i++) {
@@ -543,7 +547,7 @@ describe('rarity-floor signing through Sim.harvestNode', () => {
     const node = mustNode(nodeId);
     const p = sim.entities.get(pid);
     if (!p) throw new Error('missing player entity');
-    standForHarvest(sim, pid, nodeId);
+    standGradeOne(sim, pid, nodeId);
     const meta = sim.players.get(pid);
     if (!meta) throw new Error('missing player meta');
     // Max proficiency: zero common weight, so rare-or-better shows up fast.
@@ -614,7 +618,7 @@ describe('grant truncation at the command boundary (full bags)', () => {
     const node = mustNode(nodeId);
     const p = sim.entities.get(pid);
     if (!p) throw new Error('missing player entity');
-    standForHarvest(sim, pid, nodeId);
+    standGradeOne(sim, pid, nodeId);
     const meta = sim.players.get(pid);
     if (!meta) throw new Error('missing player meta');
     return { sim, pid, nodeId, meta };

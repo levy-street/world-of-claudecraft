@@ -25,7 +25,7 @@
 // id, character id, name, ip) is ever a label.
 
 import { GATHER_NODES, ZONES } from '../src/sim/data';
-import { woodTierOfItem } from '../src/sim/professions/site_materials';
+import { oreTierOfItem, woodTierOfItem } from '../src/sim/professions/site_materials';
 
 /**
  * The fixed sources copper is attributed to. One label per economic surface,
@@ -205,8 +205,9 @@ const NODE_TIER_BY_ID: ReadonlyMap<string, string> = new Map(
  * vocabulary does not carry falls there too rather than minting a series.
  */
 export function harvestTierForNode(nodeId: string, itemId = ''): HarvestTier {
-  // A tree's tier is live state, so a wood harvest is counted by the log it gave.
-  const grade = woodTierOfItem(itemId);
+  // A tree's or vein's tier is live state, so a site harvest is counted by the log
+  // or ore it gave.
+  const grade = woodTierOfItem(itemId) || oreTierOfItem(itemId);
   if (grade) return String(grade) as HarvestTier;
   const tier = NODE_TIER_BY_ID.get(nodeId);
   return tier !== undefined && (NODE_TIERS as readonly string[]).includes(tier)

@@ -29,7 +29,7 @@ function model(over: Partial<GatherNodeTooltipModel> = {}): GatherNodeTooltipMod
 describe('gatherNodeTooltipHtml', () => {
   it('renders title, requirement, and state lines for a locked tier-2 vein', () => {
     const html = gatherNodeTooltipHtml(model());
-    expect(html).toContain('<div class="tt-title">Ore Vein</div>');
+    expect(html).toContain('<div class="tt-title">Copper Vein</div>');
     // Locked: the requirement line renders red (the unmet-requirement idiom).
     expect(html).toContain('<div class="tt-red">Requires a tier 2 mining pick</div>');
     expect(html).toContain('<div class="tt-green">Ready</div>');
@@ -59,7 +59,7 @@ describe('gatherNodeTooltipHtml', () => {
     // Locked (no pick owned): the tierless line renders red.
     const locked = gatherNodeTooltipHtml(model({ tier: 1, locked: true }));
     expect(locked).toContain('<div class="tt-red">Requires a mining pick</div>');
-    expect(locked).toContain('<div class="tt-title">Ore Vein</div>');
+    expect(locked).toContain('<div class="tt-title">Copper Vein</div>');
     // Owning the pick turns the same line neutral, never drops it.
     const tooled = gatherNodeTooltipHtml(model({ tier: 1, locked: false }));
     expect(tooled).toContain('<div class="tt-sub">Requires a mining pick</div>');
@@ -106,24 +106,14 @@ describe('gatherNodeTooltipHtml', () => {
     expect(gatherNodeTooltipHtml(model({ type: 'wood', professionId: 'logging' }))).toContain(
       'Ironbark Tree',
     );
-    // Ore and herbs are static nodes in this stage: every tier is named by the
-    // base node-name key, never a per-vein or per-herb name.
+    // Herbs are static nodes in this stage: every tier is named by the base
+    // node-name key, never a per-herb name.
     for (const tier of [1, 2, 3] as const) {
       expect(
         gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism', tier })),
       ).toContain('<div class="tt-title">Herb Patch</div>');
-      expect(gatherNodeTooltipHtml(model({ tier }))).toContain(
-        '<div class="tt-title">Ore Vein</div>',
-      );
     }
-    for (const key of [
-      'hudChrome.gathering.herbName.1',
-      'hudChrome.gathering.veinName.1',
-      'hudChrome.gathering.veinName.2',
-      'hudChrome.gathering.veinName.3',
-    ]) {
-      expect(hasTranslation(key), key).toBe(false);
-    }
+    expect(hasTranslation('hudChrome.gathering.herbName.1')).toBe(false);
     // The keys exist in the catalog (the hasTranslation floor).
     for (const key of [
       'hudChrome.gathering.nodeName.ore',

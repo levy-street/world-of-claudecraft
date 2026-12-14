@@ -60,6 +60,10 @@ export function worldQuestObjectiveLabel(questId: string): string {
   if (quest.objective.type === 'escort') {
     return t('questUi.worldQuest.escortCaravan', { zone: zoneDisplayName(quest.zoneId) });
   }
+  if (quest.objective.type === 'gather' && quest.objective.zoneWide) {
+    // Any vein of the zone counts, whatever ore it holds.
+    return t('questUi.worldQuest.mineOreVeins');
+  }
   if (quest.objective.type === 'gather') {
     const material = nodeMaterialFor(quest.objective.nodeType, quest.zoneId);
     return t('questUi.worldQuest.mineMaterial', { name: itemDisplayName(ITEMS[material.itemId]) });

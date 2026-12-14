@@ -128,6 +128,8 @@ import { variantGripTransform, WEAPON_GRIP_OVERRIDES } from './weapon_grip';
 import {
   fixedHandPropsShown,
   isGatherWorkHold,
+  ORE_MINE_HOLD,
+  ORE_MINE_PICK_MODEL_URL,
   TREE_CHOP_AXE_MODEL_ITEM,
 } from './weapon_loadout_core';
 import { markOwnedWeaponSkinMaterials } from './weapon_skin_materials';
@@ -707,10 +709,12 @@ function attachBasename(att: AttachDef): string {
   return modelBasename(att.url);
 }
 
-/** The lumber axe in the right hand (tree_chopping.ts), or null while it streams. Held
- *  at a plain low-tier weapon's size. */
+/** The lumber axe or the pickaxe in the right hand (tree_chopping.ts), or null while it
+ *  streams. Both are held at a plain low-tier weapon's size. */
 function workToolAttach(hold: string | null | undefined, bone = 'handslot.r'): AttachDef | null {
-  const url = residentOrEnsure(itemWeaponModelUrl(TREE_CHOP_AXE_MODEL_ITEM));
+  const url = residentOrEnsure(
+    hold === ORE_MINE_HOLD ? ORE_MINE_PICK_MODEL_URL : itemWeaponModelUrl(TREE_CHOP_AXE_MODEL_ITEM),
+  );
   return url ? { url, bone, size: heldWeaponSize(TREE_CHOP_AXE_MODEL_ITEM) } : null;
 }
 

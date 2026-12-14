@@ -1,16 +1,18 @@
-// A logger at work: while a player's gather cast runs on a tree, a lumber axe is in
-// their hand whatever they normally carry (a hunter's crossbow included), and they
-// swing it until the cast ends.
+// A logger or a miner at work: while a player's gather cast runs on a tree or a vein,
+// an axe or a pickaxe is in their hand whatever they normally carry (a hunter's
+// crossbow included), and they swing it until the cast ends.
 //
 // Who is working comes from the castStart event everyone nearby already receives
 // (its gatherNodeType), so peers see it too and nothing new crosses the wire. The tool
 // is the ordinary held-weapon swap, so its first draw rides the same compile gate as
 // any equip.
 import { type Entity, GATHER_CAST_ID } from '../sim/types';
-import { TREE_CHOP_HOLD } from './characters/weapon_loadout_core';
+import { ORE_MINE_HOLD, TREE_CHOP_HOLD } from './characters/weapon_loadout_core';
 
-/** What the main hand shows: every tier of lumber axe shares one look. */
+/** What the main hand shows: every tier of lumber axe shares one look, and every tier
+ *  of mining pick another. */
 export const CHOP_AXE_ITEM = TREE_CHOP_HOLD;
+export const MINE_PICK_ITEM = ORE_MINE_HOLD;
 /** Where in the swing the blade bites. */
 const BITE_AT = 0.45;
 /** A cast event can beat its snapshot by a frame or two. */
@@ -36,9 +38,9 @@ export class TreeChopping {
   constructor(private readonly onBite: (e: Entity) => void) {}
 
   begin(entityId: number, gatherNodeType: string | undefined): void {
-    if (gatherNodeType === 'wood') {
+    if (gatherNodeType === 'wood' || gatherNodeType === 'ore') {
       this.active.set(entityId, {
-        hold: CHOP_AXE_ITEM,
+        hold: gatherNodeType === 'wood' ? CHOP_AXE_ITEM : MINE_PICK_ITEM,
         age: 0,
         next: -1,
         bite: -1,

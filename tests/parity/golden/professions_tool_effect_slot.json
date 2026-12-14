@@ -363,8 +363,8 @@
       "tick": 51,
       "time": 2.55,
       "nextId": 1012,
-      "state": "b454eb60",
-      "events": "5522c295",
+      "state": "082e7060",
+      "events": "08b64cf0",
       "rng": {
         "draws": 2,
         "digest": "00a2a78c"
@@ -475,7 +475,7 @@
           "lifetimeXp": 36,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_t2": 242.1
+            "ore_mirefen_1": 1862.1
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -529,7 +529,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.134597,
+          "fallStartY": 4.353948,
           "fiveSecondRule": 101.55,
           "healPower": 5,
           "hp": 100,
@@ -546,8 +546,8 @@
           "petMode": "defensive",
           "pos": {
             "x": 36,
-            "y": -2.134597,
-            "z": 350
+            "y": 4.353948,
+            "z": 219
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -578,7 +578,7 @@
       "tick": 53,
       "time": 2.65,
       "nextId": 1012,
-      "state": "4639bcf1",
+      "state": "7ee04527",
       "events": "d27aa7ba",
       "rng": {
         "draws": 2,
@@ -690,7 +690,7 @@
           "lifetimeXp": 36,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_t2": 242.1
+            "ore_mirefen_1": 1862.1
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -744,7 +744,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.134597,
+          "fallStartY": 4.353948,
           "fiveSecondRule": 101.65,
           "healPower": 5,
           "hp": 100,
@@ -761,8 +761,8 @@
           "petMode": "defensive",
           "pos": {
             "x": 36,
-            "y": -2.134597,
-            "z": 350
+            "y": 4.353948,
+            "z": 219
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -793,7 +793,7 @@
       "tick": 55,
       "time": 2.75,
       "nextId": 1012,
-      "state": "639d6261",
+      "state": "7bf0b2b9",
       "events": "feef7003",
       "rng": {
         "draws": 2,
@@ -905,7 +905,7 @@
           "lifetimeXp": 36,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_t2": 242.1
+            "ore_mirefen_1": 1862.1
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -959,7 +959,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.134597,
+          "fallStartY": 4.353948,
           "fiveSecondRule": 101.75,
           "healPower": 5,
           "hp": 100,
@@ -976,8 +976,8 @@
           "petMode": "defensive",
           "pos": {
             "x": 36,
-            "y": -2.134597,
-            "z": 350
+            "y": 4.353948,
+            "z": 219
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1008,8 +1008,8 @@
       "tick": 106,
       "time": 5.3,
       "nextId": 1012,
-      "state": "defe5cf4",
-      "events": "0c996522",
+      "state": "15471333",
+      "events": "9f4f2272",
       "rng": {
         "draws": 4,
         "digest": "49d036fe"
@@ -1053,9 +1053,9 @@
             "itemsDiscovered": [
               "baked_bread",
               "eastbrook_buckler",
+              "fine_copper_ore",
               "fine_iron_ore",
               "gatherers_cache",
-              "iron_ore",
               "mithril_mining_pick",
               "recruit_tunic",
               "worn_sword"
@@ -1119,7 +1119,7 @@
             },
             {
               "count": 2,
-              "itemId": "iron_ore",
+              "itemId": "fine_copper_ore",
               "materialSources": [
                 {
                   "count": 2,
@@ -1133,8 +1133,8 @@
           "lifetimeXp": 72,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_1": 244.45,
-            "ore_mirefen_t2": 242.1
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.45
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -1188,7 +1188,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.314273,
+          "fallStartY": 0.904703,
           "fiveSecondRule": 104.3,
           "healPower": 5,
           "hp": 100,
@@ -1204,9 +1204,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 40,
-            "y": -2.314273,
-            "z": 340
+            "x": -63,
+            "y": 0.904703,
+            "z": 222
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1237,8 +1237,8 @@
       "tick": 157,
       "time": 7.85,
       "nextId": 1012,
-      "state": "6cb64804",
-      "events": "bb2884c2",
+      "state": "4dffddd8",
+      "events": "e0661a6f",
       "rng": {
         "draws": 6,
         "digest": "1272a77a"
@@ -1282,16 +1282,15 @@
             "itemsDiscovered": [
               "baked_bread",
               "eastbrook_buckler",
+              "fine_copper_ore",
               "fine_iron_ore",
               "gatherers_cache",
-              "iron_ore",
               "mithril_mining_pick",
               "recruit_tunic",
               "worn_sword"
             ],
             "visited": [
               "gather:mirefen_marsh:ore",
-              "poi:mirefen_marsh:the_sunken_bastion",
               "quality:rare"
             ]
           },
@@ -1355,7 +1354,7 @@
             },
             {
               "count": 2,
-              "itemId": "iron_ore",
+              "itemId": "fine_copper_ore",
               "materialSources": [
                 {
                   "count": 2,
@@ -1369,9 +1368,9 @@
           "lifetimeXp": 108,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_1": 244.45,
-            "ore_mirefen_t2": 242.1,
-            "ore_mirefen_t2b": 247.4
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.45,
+            "ore_mirefen_3": 1867.4
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -1425,7 +1424,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": 1.743181,
+          "fallStartY": 4.51105,
           "fiveSecondRule": 106.85,
           "healPower": 5,
           "hp": 100,
@@ -1441,9 +1440,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 45,
-            "y": 1.743181,
-            "z": 491
+            "x": -144,
+            "y": 4.51105,
+            "z": 240
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1474,7 +1473,7 @@
       "tick": 159,
       "time": 7.95,
       "nextId": 1012,
-      "state": "eb7ca873",
+      "state": "5a3cc623",
       "events": "741638a5",
       "rng": {
         "draws": 6,
@@ -1519,16 +1518,15 @@
             "itemsDiscovered": [
               "baked_bread",
               "eastbrook_buckler",
+              "fine_copper_ore",
               "fine_iron_ore",
               "gatherers_cache",
-              "iron_ore",
               "mithril_mining_pick",
               "recruit_tunic",
               "worn_sword"
             ],
             "visited": [
               "gather:mirefen_marsh:ore",
-              "poi:mirefen_marsh:the_sunken_bastion",
               "quality:rare"
             ]
           },
@@ -1592,7 +1590,7 @@
             },
             {
               "count": 2,
-              "itemId": "iron_ore",
+              "itemId": "fine_copper_ore",
               "materialSources": [
                 {
                   "count": 2,
@@ -1606,9 +1604,9 @@
           "lifetimeXp": 108,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "ore_mirefen_1": 244.45,
-            "ore_mirefen_t2": 242.1,
-            "ore_mirefen_t2b": 247.4
+            "ore_mirefen_1": 1862.1,
+            "ore_mirefen_2": 1864.45,
+            "ore_mirefen_3": 1867.4
           },
           "profTierTutorialSent": true,
           "recipesGrandfathered": true,
@@ -1662,7 +1660,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": 1.743181,
+          "fallStartY": 4.51105,
           "fiveSecondRule": 106.95,
           "healPower": 5,
           "hp": 100,
@@ -1678,9 +1676,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 45,
-            "y": 1.743181,
-            "z": 491
+            "x": -144,
+            "y": 4.51105,
+            "z": 240
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",

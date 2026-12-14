@@ -153,6 +153,8 @@ export interface GatherNodeTooltipModel {
   tier: number;
   /** A tree's wood, which names it. */
   wood?: number;
+  /** A vein's ore, which names it. */
+  ore?: number;
   /** True when the viewer cannot work this node: no covering USABLE tool
    *  (the wield-filtered scan; 0 owned and owned-but-unearned both lock). */
   locked: boolean;
@@ -296,6 +298,7 @@ export function buildGatherNodeTooltip(
     professionId,
     tier: node.tier,
     ...(node.wood ? { wood: node.wood } : {}),
+    ...(node.ore ? { ore: node.ore } : {}),
     locked,
     ...(wieldReq !== null && wieldReq > 0 ? { wieldSkill: wieldReq } : {}),
     state,

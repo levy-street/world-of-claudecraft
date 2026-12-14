@@ -62,22 +62,21 @@ function instancedMeshes(group: THREE.Group): THREE.InstancedMesh[] {
 }
 
 describe('gather node rendering', () => {
-  // Trees are site nodes drawn live by the site drawer (render/wood_trees.ts +
-  // site_nodes_layer.ts). This static batched drawer draws exactly the static kinds
-  // (ore and herbs in this stage, the authored GATHER_NODE_ROWS) and receives no site
-  // row at all, so no node is ever drawn twice (once fixed, once live).
-  it('the built-in view draws every static ore and herb row and no site node in either batch-key mode', () => {
+  // Trees and veins are site nodes drawn live by the site drawer
+  // (render/wood_trees.ts + site_nodes_layer.ts). This static batched drawer draws
+  // exactly the static kinds (herbs in this stage, the authored GATHER_NODE_ROWS) and
+  // receives no site row at all, so no node is ever drawn twice (once fixed, once live).
+  it('the built-in view draws every static herb row and no site node in either batch-key mode', () => {
     const staticRows = activeGatherNodes().filter((node) => !isSiteNodeType(node.type));
     const siteRows = activeGatherNodes().filter((node) => isSiteNodeType(node.type));
     expect(staticRows.length).toBeGreaterThan(0);
     expect(siteRows.length).toBeGreaterThan(0);
-    expect(new Set(staticRows.map((node) => node.type))).toEqual(new Set(['ore', 'herb']));
-    expect(new Set(siteRows.map((node) => node.type))).toEqual(new Set(['wood']));
+    expect(new Set(staticRows.map((node) => node.type))).toEqual(new Set(['herb']));
     // The static rows are the authored base rows, ids and spots unchanged.
     // GATHER_TERRAIN_ANCHORS is the authored GATHER_NODE_ROWS table itself.
-    const authoredStatic = GATHER_TERRAIN_ANCHORS.filter((node) => node.type !== 'wood');
+    const authoredHerbs = GATHER_TERRAIN_ANCHORS.filter((node) => node.type === 'herb');
     expect(staticRows.map((node) => node.id).sort()).toEqual(
-      authoredStatic.map((node) => node.id).sort(),
+      authoredHerbs.map((node) => node.id).sort(),
     );
     for (const mode of ['coarse', 'band'] as const) {
       const view = buildGatherNodes(1, mode);
@@ -86,12 +85,10 @@ describe('gather node rendering', () => {
       expect(meshes.length).toBeGreaterThan(0);
       const drawn = meshes.flatMap((mesh) => mesh.userData.gatherNodeIds as string[]);
       expect(drawn.sort()).toEqual(staticRows.map((node) => node.id).sort());
-      expect(new Set(meshes.map((mesh) => mesh.userData.gatherNodeType))).toEqual(
-        new Set(['ore', 'herb']),
-      );
+      for (const mesh of meshes) expect(mesh.userData.gatherNodeType).toBe('herb');
       const siteIds = new Set(siteRows.map((node) => node.id));
       expect(drawn.some((id) => siteIds.has(id))).toBe(false);
-      // The per-frame update keeps every static batch.
+      // The per-frame update keeps every herb batch.
       const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 2_000);
       camera.updateMatrixWorld(true);
       view.update(camera, sunWithShadow(true), NO_HIDE_REACH);
@@ -100,7 +97,7 @@ describe('gather node rendering', () => {
   });
 
   // The batcher itself stays (the tests below feed it fixture templates). These
-  // three pins run it over the shipped gather table, one opaque template per type,
+  // three pins run it over the shipped site table, one opaque template per type,
   // so the (zone, type) and z-band keys and the id alignment are checked at real
   // content scale. Counts derive from the content, never hand-typed.
 
@@ -208,7 +205,7 @@ describe('gather node rendering', () => {
         const node = activeGatherNodes().find((candidate) => candidate.id === nodeId);
         expect(node).toBeDefined();
         if (!node) continue;
-        // Instance translations store float32, including fractional authored moves.
+        // Instance translations store float32, including fractional positions.
         expect(position.x).toBe(Math.fround(node.pos.x));
         // 5 decimal places, not 6: the instance matrix stores float32, whose
         // quantum at double-digit heights (~2e-6) already exceeds a 5e-7

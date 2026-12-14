@@ -1,8 +1,7 @@
-// The chopper's axe and the swing (render/tree_chopping.ts), and that neither can
-// stick. Ore and herbs are static nodes in this stage: no tool swap for them.
+// The chopper's axe, the miner's pick and the swing (render/tree_chopping.ts), and
+// that none of them can stick. Herbs are static nodes in this stage: no tool swap.
 import { describe, expect, it, vi } from 'vitest';
-import * as treeChopping from '../src/render/tree_chopping';
-import { CHOP_AXE_ITEM, TreeChopping } from '../src/render/tree_chopping';
+import { CHOP_AXE_ITEM, MINE_PICK_ITEM, TreeChopping } from '../src/render/tree_chopping';
 import { type Entity, GATHER_CAST_ID } from '../src/sim/types';
 
 function setup(over: Partial<Entity> = {}) {
@@ -41,10 +40,10 @@ describe('a logger at work', () => {
     expect(w.body.playChop.mock.calls.length).toBe(swings);
   });
 
-  it('holds the axe while a tree cast runs, a hunter too', () => {
+  it('holds a pickaxe and swings it while a vein cast runs, a hunter too', () => {
     const w = setup({ mainhandItemId: 'worn_crossbow' });
-    w.chop.begin(7, 'wood');
-    expect(w.frame()).toBe(CHOP_AXE_ITEM);
+    w.chop.begin(7, 'ore');
+    expect(w.frame()).toBe(MINE_PICK_ITEM);
     w.frame(40);
     expect(w.body.playChop.mock.calls.length).toBeGreaterThanOrEqual(2);
     expect(w.bite).toHaveBeenCalled();
@@ -61,8 +60,8 @@ describe('a logger at work', () => {
   it('a later cast clears or replaces a chop that ended out of sight', () => {
     const w = setup();
     w.chop.begin(7, 'wood');
-    w.chop.begin(7, 'wood');
-    expect(w.frame()).toBe(CHOP_AXE_ITEM);
+    w.chop.begin(7, 'ore');
+    expect(w.frame()).toBe(MINE_PICK_ITEM);
     w.chop.begin(7, undefined);
     expect(w.frame()).toBe('worn_sword');
   });
@@ -96,26 +95,20 @@ describe('a logger at work', () => {
   });
 });
 
-describe('a miner or herbalist at work (static nodes in this stage)', () => {
-  it('has no mining pick hold in this stage', () => {
-    expect('MINE_PICK_ITEM' in treeChopping).toBe(false);
+describe('a herbalist at work (herbs are static nodes in this stage)', () => {
+  it('gets no tool swap and no swing for a herb gather cast', () => {
+    const w = setup({ mainhandItemId: 'worn_crossbow' });
+    w.chop.begin(7, 'herb');
+    expect(w.frame()).toBe('worn_crossbow');
+    w.frame(60);
+    expect(w.body.playChop).not.toHaveBeenCalled();
+    expect(w.bite).not.toHaveBeenCalled();
   });
 
-  for (const type of ['ore', 'herb'] as const) {
-    it(`gets no tool swap and no swing for a ${type} gather cast`, () => {
-      const w = setup({ mainhandItemId: 'worn_crossbow' });
-      w.chop.begin(7, type);
-      expect(w.frame()).toBe('worn_crossbow');
-      w.frame(60);
-      expect(w.body.playChop).not.toHaveBeenCalled();
-      expect(w.bite).not.toHaveBeenCalled();
-    });
-
-    it(`a ${type} cast clears a chop that ended out of sight`, () => {
-      const w = setup();
-      w.chop.begin(7, 'wood');
-      w.chop.begin(7, type);
-      expect(w.frame()).toBe('worn_sword');
-    });
-  }
+  it('a herb cast clears a chop that ended out of sight', () => {
+    const w = setup();
+    w.chop.begin(7, 'ore');
+    w.chop.begin(7, 'herb');
+    expect(w.frame()).toBe('worn_sword');
+  });
 });

@@ -1,10 +1,10 @@
-// Site nodes: every wood node is a tree that stands somewhere inside its own 30 yard
-// site for a while, then
-// rests and comes back elsewhere in the site, possibly as a different grade. One tree is ONE
+// Site nodes: every wood node is a tree and every ore node a vein that stands
+// somewhere inside its own 30 yard site for a while, then
+// rests and comes back elsewhere in the site, possibly as a different grade. One tree or vein is ONE
 // object everybody sees, and every player may work it once: their lock on the node
 // lasts until it stands again (TREE_CHOP_LOCK_SEC is only the ceiling a saved lock is
-// clamped to). The engine is written for more than one kind of site (its tables are
-// keyed by kind); trees (content/wood_sites.ts) are the only kind on it so far. Kinds
+// clamped to). Trees and veins run the same rules; only their tables differ
+// (content/wood_sites.ts, content/ore_sites.ts). "Tree" below means either. Kinds
 // not on this engine (content/site_kinds.ts) stay static rows.
 //
 // COST. The sweep compares one integer per site every 15 seconds, and the wire state
@@ -15,6 +15,8 @@
 // public seed, while the offline and headless hosts (clock 0) stay reproducible.
 
 import { GATHER_NODES } from '../content/gather_nodes';
+import { ORE_SITE_SPOTS } from '../content/ore_site_spots';
+import { ORE_ZONES } from '../content/ore_sites';
 import { isSiteNodeType } from '../content/site_kinds';
 import { WOOD_SITE_SPOTS } from '../content/wood_site_spots';
 import { WOOD_ZONES, type WoodTier } from '../content/wood_sites';
@@ -37,9 +39,9 @@ const SWEEP_TICKS = Math.round(15 / DT);
 /** A tree never grows back with a player standing on it. */
 const PLAYER_CLEAR = 3;
 
-/** Every site row, in kind order: the order of the wire codes.
+/** Every site row, trees first, then veins: the order of the wire codes.
  *  Only kinds on the site engine (content/site_kinds.ts); the rest are static rows. */
-const WOOD_ROWS: readonly GatherNodeDef[] = (['wood'] as const)
+const WOOD_ROWS: readonly GatherNodeDef[] = (['wood', 'ore'] as const)
   .filter(isSiteNodeType)
   .flatMap((type) => GATHER_NODES.filter((n) => n.type === type));
 /** The authored rows of every kind that is not on the site engine: always standing. */
@@ -48,8 +50,8 @@ const REST_CODE = '00';
 const TIERS = 3;
 
 type SiteType = keyof typeof SITE_ZONES;
-const SITE_ZONES = { wood: WOOD_ZONES } as const;
-const SITE_SPOTS = { wood: WOOD_SITE_SPOTS } as const;
+const SITE_ZONES = { wood: WOOD_ZONES, ore: ORE_ZONES } as const;
+const SITE_SPOTS = { wood: WOOD_SITE_SPOTS, ore: ORE_SITE_SPOTS } as const;
 const siteType = (row: GatherNodeDef): SiteType => row.type as SiteType;
 /** The zone's mix and floor for this row's kind of site. */
 const zoneOf = (row: GatherNodeDef) => SITE_ZONES[siteType(row)][row.zoneId];
@@ -66,7 +68,7 @@ const SPOTS: readonly (readonly { x: number; z: number }[])[] = WOOD_ROWS.map((r
   );
 });
 
-/** Every spot a site's tree may stand on. */
+/** Every spot a site's tree or vein may stand on. */
 export function woodSiteSpots(nodeId: string): readonly { x: number; z: number }[] {
   return SPOTS[WOOD_ROWS.findIndex((row) => row.id === nodeId)] ?? [];
 }
@@ -282,7 +284,7 @@ export class WoodTreeState {
   }
 }
 
-/** The one decoder both hosts use. A site row is present only while its tree
+/** The one decoder both hosts use. A site row is present only while its tree or vein
  *  stands, at that spot and grade; a static row (a kind not on the site engine)
  *  is always present, where the map placed it. */
 export function decodeLiveNodes(
@@ -301,8 +303,9 @@ export function decodeLiveNodes(
     const spot = SPOTS[i][Math.floor((n - 1) / TIERS)];
     if (!spot) continue;
     const pos = row === WOOD_ROWS[i] ? spot : row.pos;
-    // The grade is also the node's tool tier: Ironbark takes any axe, Ashwood a tier 2
-    // and Highpine a tier 3, so their wield skills (0, 40, 70) stay under the cap.
+    // The grade is also the node's tool tier: Ironbark and copper take any tool,
+    // Ashwood and iron a tier 2, Highpine and osmium a tier 3, so their wield skills
+    // (0, 40, 70) stay under the cap.
     const grade = (((n - 1) % TIERS) + 1) as WoodTier;
     out.push(Object.freeze(asSiteGrade({ ...row, pos }, grade)));
   }

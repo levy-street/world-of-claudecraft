@@ -149,8 +149,8 @@ describe('MapMarkerTooltipContent', () => {
     } satisfies MapGatherNodeMarker;
 
     const cooldownHtml = content.gather(marker);
-    // Ore stays on the static path this stage: a static vein keeps the generic name.
-    expect(cooldownHtml).toContain('<div class="tt-title">Ore Vein</div>');
+    // Named by the live grade-2 vein, not the row's resting grade nor the generic name.
+    expect(cooldownHtml).toContain('<div class="tt-title">Iron Vein</div>');
     expect(cooldownHtml).toContain('Respawns in 1:05');
     expect(content.gather(marker)).toBe(cooldownHtml);
     expect(harvestable).toHaveBeenCalledTimes(1);

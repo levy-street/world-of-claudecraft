@@ -32,8 +32,7 @@ import type { IWorld } from '../src/world_api';
 const NODE = GATHER_NODES.find((n) => n.id === 'ore_eastbrook_1')!;
 // A tier-2 vein: Mirefen's first vein site standing as a grade-2 (iron) vein. A site's
 // grade is live state, so it reaches the views only through IWorld.gatherNodes.
-// Ore stays on the static path this stage: the base game's authored tier-2 vein.
-const T2 = asSiteGrade(GATHER_NODES.find((n) => n.id === 'ore_mirefen_t2')!, 2);
+const T2 = asSiteGrade(GATHER_NODES.find((n) => n.id === 'ore_mirefen_1')!, 2);
 const LIVE_NODES = GATHER_NODES.map((n) => (n.id === T2.id ? T2 : n));
 
 function makeWorld(opts: {
@@ -165,7 +164,7 @@ describe('tool-tier lock dimension', () => {
   // T2 (top of file) is the tier-2 vein; NODE stays the tier-1 arm.
   it('the fixtures are what the arms below assume', () => {
     expect(NODE).toMatchObject({ type: 'ore', tier: 1 });
-    expect(T2).toMatchObject({ type: 'ore', tier: 2 });
+    expect(T2).toMatchObject({ type: 'ore', tier: 2, ore: 2 });
   });
   const PICK: InvSlot[] = [{ itemId: 'iron_mining_pick', count: 1 }];
   const T1_PICK: InvSlot[] = [{ itemId: 'copper_mining_pick', count: 1 }];
@@ -288,6 +287,8 @@ describe('tool-tier lock dimension', () => {
       type: 'ore',
       professionId: 'mining',
       tier: 2,
+      // The live grade, which names the vein (hudChrome.gathering.veinName).
+      ore: 2,
       locked: true,
       state: 'ready',
     });

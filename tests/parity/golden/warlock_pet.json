@@ -9,8 +9,8 @@
     "applyTaunt pet auto-taunt arm (~8110)",
     "applyTaunt pet manual-taunt arm (petTaunt, ~4885)"
   ],
-  "draws": 1900,
-  "drawDigest": "e2695396",
+  "draws": 1898,
+  "drawDigest": "a23e0ff0",
   "frames": [
     {
       "tick": 0,
@@ -257,41 +257,41 @@
       "state": "9bc18335",
       "events": "0c97c5c2",
       "rng": {
-        "draws": 1430,
-        "digest": "0f008db9"
+        "draws": 1431,
+        "digest": "8e4679e6"
       }
     },
     {
       "tick": 200,
       "time": 10,
       "nextId": 1014,
-      "state": "bc68a784",
-      "events": "2e1ad3cc",
+      "state": "56b79ee4",
+      "events": "185d02a8",
       "rng": {
-        "draws": 1693,
-        "digest": "52149cec"
+        "draws": 1698,
+        "digest": "9c560168"
       }
     },
     {
       "tick": 220,
       "time": 11,
       "nextId": 1014,
-      "state": "d807c5ea",
+      "state": "67df2af9",
       "events": "0c97c5c2",
       "rng": {
-        "draws": 1860,
-        "digest": "e74c776b"
+        "draws": 1861,
+        "digest": "782c5db8"
       }
     },
     {
       "tick": 220,
       "time": 11,
       "nextId": 1014,
-      "state": "1c27099b",
+      "state": "7488b1a6",
       "events": "741638a5",
       "rng": {
-        "draws": 1860,
-        "digest": "e74c776b"
+        "draws": 1861,
+        "digest": "782c5db8"
       },
       "label": "pet-taunt",
       "players": [
@@ -470,7 +470,7 @@
           "facing": 1.892547,
           "fallStartY": -2,
           "fiveSecondRule": 99,
-          "hp": 355,
+          "hp": 345,
           "id": 1012,
           "inCombat": true,
           "kind": "mob",
@@ -521,7 +521,7 @@
           "forcedTargetId": 1012,
           "forcedTargetTimer": 3,
           "hostile": true,
-          "hp": 49967,
+          "hp": 49968,
           "id": 1013,
           "inCombat": true,
           "kind": "mob",
@@ -562,7 +562,7 @@
             ],
             [
               1012,
-              24
+              23
             ]
           ],
           "weapon": {
@@ -577,11 +577,11 @@
       "tick": 224,
       "time": 11.2,
       "nextId": 1014,
-      "state": "c3445fa4",
-      "events": "f58c87b3",
+      "state": "249aab43",
+      "events": "95eb2394",
       "rng": {
-        "draws": 1900,
-        "digest": "e2695396"
+        "draws": 1898,
+        "digest": "a23e0ff0"
       },
       "label": "final",
       "players": [
@@ -761,7 +761,7 @@
           "facing": 1.570796,
           "fallStartY": -2,
           "fiveSecondRule": 99,
-          "hp": 342,
+          "hp": 334,
           "id": 1012,
           "inCombat": true,
           "kind": "mob",
@@ -813,7 +813,7 @@
           "forcedTargetId": 1012,
           "forcedTargetTimer": 2.8,
           "hostile": true,
-          "hp": 49954,
+          "hp": 49956,
           "id": 1013,
           "inCombat": true,
           "kind": "mob",
@@ -854,7 +854,7 @@
             ],
             [
               1012,
-              37
+              35
             ]
           ],
           "weapon": {

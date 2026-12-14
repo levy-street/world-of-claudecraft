@@ -13,7 +13,8 @@
 // program per role (the tint is only a colour), and the leaves cast cut-out shadows
 // through three's own depth variant (it copies map and alphaTest).
 //
-// LOADING. Loaded on the deferred world-content lane, and until it lands (or if it fails, or in a Node test) the trees draw the
+// LOADING. As the ore vein kit (ore_vein_kit.ts): loaded on the deferred world-content
+// lane, and until it lands (or if it fails, or in a Node test) the trees draw the
 // procedural stand-ins of wood_tree_models.ts. A stand-in carries the kit's attribute set
 // and a degenerate triangle in each of its wood's groups, so every material links at
 // boot and the swap relinks nothing. `woodTreeKitRevision()` moves once when it lands.

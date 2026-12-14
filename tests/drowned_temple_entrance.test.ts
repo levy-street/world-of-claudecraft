@@ -533,20 +533,17 @@ describe('the Moon Stair walls nothing in', () => {
     let spots = 0;
     const sites = new Set<string>();
     for (const node of GATHER_NODES) {
-      // A static row (ore and herbs, this stage) stands only on its authored spot.
-      const nodeSpots = woodSiteSpots(node.id);
-      for (const spot of nodeSpots.length > 0 ? nodeSpots : [node.pos]) {
+      for (const spot of woodSiteSpots(node.id)) {
         if (!near(spot.x, spot.z)) continue;
         expect(setHits(spot.x, spot.z, 1.5), `${node.id} at ${spot.x},${spot.z}`).toBe(false);
         spots++;
         sites.add(node.id);
       }
     }
-    // the guards are not vacuous: Ondrel, and the tree site round the mere (ore and
-    // herbs are static rows this stage, and none stands by the mere)
+    // the guards are not vacuous: Ondrel, and the tree, vein and herb sites round the mere
     expect(npcs).toBeGreaterThanOrEqual(1);
-    expect(sites.size).toBeGreaterThanOrEqual(1);
-    expect(spots).toBeGreaterThanOrEqual(10);
+    expect(sites.size).toBeGreaterThanOrEqual(3);
+    expect(spots).toBeGreaterThanOrEqual(20);
     // the old wood row under the weir survives as a terrain anchor only, and its
     // ground is still reachable from the pit side
     const wood = GATHER_TERRAIN_ANCHORS.find((n) => n.pos.x === -63 && n.pos.z === 771);

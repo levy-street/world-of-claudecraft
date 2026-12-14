@@ -13,7 +13,6 @@
 // deterministic ring inside INTERACT_RANGE for the nearest standable point, the way a
 // real player must wade (the swimming denial on harvestNode). Draw-free and
 // content-driven, so fixtures never hand-pick magic coordinates per node.
-import { isSiteNodeType } from '../../src/sim/content/site_kinds';
 import { GATHER_NODES } from '../../src/sim/data';
 import { PLAYER_SWIM_DEPTH } from '../../src/sim/pathfind';
 import type { Sim } from '../../src/sim/sim';
@@ -38,11 +37,7 @@ export function standSiteNode(
 
 /** The n-th site row of a kind in a zone (the zone's sites are numbered from 1). */
 export function siteNodeId(type: GatherNodeDef['type'], zoneId: string, nth = 1): string {
-  // A kind still on the static path cannot stand as another grade, so its rows are
-  // taken highest tier first: the zone's own tier (the base game's t2/t3 rows), the
-  // grade a site of that zone mostly stands as.
   const rows = GATHER_NODES.filter((n) => n.type === type && n.zoneId === zoneId);
-  if (!isSiteNodeType(type)) rows.sort((a, b) => b.tier - a.tier);
   const row = rows[nth - 1];
   if (!row) throw new Error(`no ${type} site ${nth} in ${zoneId}`);
   return row.id;

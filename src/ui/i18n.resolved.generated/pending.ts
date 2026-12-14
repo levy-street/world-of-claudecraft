@@ -11,40 +11,70 @@
 export const pending: Record<string, readonly string[]> = {
   "es": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "es_ES": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "fr_FR": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "fr_CA": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "en_CA": [],
   "it_IT": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "de_DE": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "zh_CN": [],
   "zh_TW": [],
@@ -52,57 +82,102 @@ export const pending: Record<string, readonly string[]> = {
   "ja_JP": [],
   "pt_BR": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "ru_RU": [],
   "cs_CZ": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "nl_NL": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "pl_PL": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "id_ID": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "tr_TR": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "sv_SE": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "vi_VN": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ],
   "da_DK": [
     "guide.profPages.nodesNoteTrees",
+    "guide.profPages.nodesNoteVeins",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
-    "hudChrome.gathering.treeName.3"
+    "hudChrome.gathering.treeName.3",
+    "hudChrome.gathering.veinName.1",
+    "hudChrome.gathering.veinName.2",
+    "hudChrome.gathering.veinName.3",
+    "questUi.worldQuest.mineOreVeins"
   ]
 };
