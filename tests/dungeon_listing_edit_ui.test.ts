@@ -70,7 +70,7 @@ describe('view model: party members and the difficulty switch', () => {
         roles: ['healer', 'dps'],
         assigned: 'healer',
       },
-      { pid: 3, name: 'Spark', cls: 'mage', level: 20, roles: ['dps'], assigned: null },
+      { pid: 3, name: 'Spark', cls: 'mage', level: 20, roles: ['healer', 'dps'], assigned: null },
     ]);
     // A non-leader member gets no pickers; the leader manages the roster.
     expect(live({ playerId: 2 }).board.partyMembers).toEqual([]);
@@ -141,7 +141,7 @@ describe('markup: my listing and the create form', () => {
     expect(root.querySelector<HTMLSelectElement>('[data-party-role="2"]')?.value).toBe('healer');
     const spark = root.querySelector<HTMLSelectElement>('[data-party-role="3"]');
     expect(spark?.value).toBe('');
-    expect([...(spark?.options ?? [])].map((o) => o.value)).toEqual(['', 'dps']);
+    expect([...(spark?.options ?? [])].map((o) => o.value)).toEqual(['', 'healer', 'dps']);
     expect(spark?.getAttribute('aria-label')).toBe('Role for Spark');
   });
 
@@ -161,7 +161,11 @@ describe('markup: my listing and the create form', () => {
     );
     expect(root.querySelector('.df-party-roles h3')?.textContent).toBe('Bringing your party');
     expect(root.querySelector<HTMLSelectElement>('[data-party-role="2"]')?.value).toBe('');
-    expect(root.querySelector<HTMLSelectElement>('[data-party-role="3"]')?.value).toBe('dps');
+    // Read the selected option from the markup: happy-dom 21 reports the wrong
+    // select.value when the selected option is not the second one.
+    expect(
+      root.querySelector('[data-party-role="3"] option[selected]')?.getAttribute('value'),
+    ).toBe('dps');
   });
 });
 
