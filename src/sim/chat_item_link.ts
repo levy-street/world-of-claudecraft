@@ -188,3 +188,10 @@ export function clampChatText(text: string, max: number): string {
   if (open >= 0 && cut.indexOf(']]', open) < 0) return cut.slice(0, open).trimEnd();
   return cut;
 }
+
+/** Keep only the links whose token still appears in `text`: a resolver that
+ *  ran on the unclamped line must not attach a copy whose token the clamp
+ *  then dropped. */
+export function chatItemLinksInText(links: readonly ChatItemLink[], text: string): ChatItemLink[] {
+  return links.filter((l) => text.includes(`[[i:${l.itemId}@${l.ref}]]`));
+}

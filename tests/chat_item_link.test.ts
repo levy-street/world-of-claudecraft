@@ -4,6 +4,7 @@ import {
   CHAT_ITEM_LINK_REF_LEN,
   chatItemLinkFor,
   chatItemLinkRef,
+  chatItemLinksInText,
   chatLinkInstanceView,
   clampChatText,
   MAX_CHAT_ITEM_LINKS,
@@ -156,6 +157,13 @@ describe('clampChatText', () => {
     expect(clampChatText(text, 30)).toBe('a'.repeat(20));
     expect(clampChatText(text, text.length)).toBe(text);
     expect(clampChatText(`${token} tail`, token.length + 2)).toBe(`${token} t`);
+  });
+
+  it('drops the link of a token the clamp cut, keeps one that survived', () => {
+    const kept = { itemId: BLADE, ref: '0123abcd', instance: { name: 'Kept' } };
+    const cut = { itemId: BLADE, ref: '89abcdef', instance: { name: 'Cut' } };
+    const text = clampChatText(`[[i:${BLADE}@0123abcd]] [[i:${BLADE}@89abcdef]]`, 30);
+    expect(chatItemLinksInText([kept, cut], text)).toEqual([kept]);
   });
 });
 

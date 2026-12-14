@@ -1509,6 +1509,13 @@ describe('guilds', () => {
     h.tx.clear();
     expect(await h.svc.guildChat(h.actor(1), 'plain')).toBe(true);
     expect('itemLinks' in h.tx.eventsFor(2).find((e) => e.type === 'chat')!).toBe(false);
+    // a token the 200-character clamp cut off takes its link with it
+    h.tx.clear();
+    const long = `${'a'.repeat(190)} [[i:redbrook_blade@0123abcd]]`;
+    expect(await h.svc.guildChat(h.actor(1), long, [link])).toBe(true);
+    const cut = h.tx.eventsFor(2).find((e) => e.type === 'chat')!;
+    expect(cut.type === 'chat' && cut.text).toBe('a'.repeat(190));
+    expect('itemLinks' in cut).toBe(false);
   });
 
   it('the snapshot carries each friend and roster member activeTitle (deed id or null)', async () => {

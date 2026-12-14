@@ -8,6 +8,7 @@ import {
   wireStreamerLinks,
 } from '../src/sim/account_flair';
 import type { AccountLedger } from '../src/sim/account_ledger';
+import { clampChatText } from '../src/sim/chat_item_link';
 import { verifyChallenge } from '../src/sim/client_challenge';
 import { damageTakenWithin } from '../src/sim/combat/damage_history';
 import { wireParkedMana } from '../src/sim/combat/form_auto_unshift';
@@ -6814,24 +6815,7 @@ export class GameServer {
           if (!match) break;
           const body = match[1];
           this.rememberChatChannel(session, { channel });
-          const links = chatItemLinksFor(this.sim.meta(pid), body);
-          const route = gm
-            ? this.social.guildChat(this.actorFor(session), body, links)
-            : this.social.officerChat(this.actorFor(session), body, links);
-          void route
-            .then((sent) => {
-              if (sent) {
-                gameMetricsCounters().chatMessage();
-                this.chatLog.log({
-                  accountId: session.accountId,
-                  characterId: session.characterId,
-                  characterName: session.name,
-                  channel,
-                  message: body.trim().slice(0, MAX_CHAT_MESSAGE_LEN),
-                });
-              }
-            })
-            .catch((err) => console.error(`${channel} chat failed:`, err));
+          this.sendGuildChat(session, pid, channel, body);
           break;
         }
         // /r: reply to whoever last whispered you
@@ -9264,25 +9248,7 @@ export class GameServer {
       switch (session.rememberedChat.channel) {
         case 'guild':
         case 'officer': {
-          const channel = session.rememberedChat.channel;
-          const route =
-            channel === 'guild'
-              ? this.social.guildChat(this.actorFor(session), body)
-              : this.social.officerChat(this.actorFor(session), body);
-          void route
-            .then((sent) => {
-              if (sent) {
-                gameMetricsCounters().chatMessage();
-                this.chatLog.log({
-                  accountId: session.accountId,
-                  characterId: session.characterId,
-                  characterName: session.name,
-                  channel,
-                  message: body.trim().slice(0, MAX_CHAT_MESSAGE_LEN),
-                });
-              }
-            })
-            .catch((err) => console.error(`${channel} chat failed:`, err));
+          this.sendGuildChat(session, pid, session.rememberedChat.channel, body);
           return null;
         }
         case 'whisper':
@@ -9321,6 +9287,35 @@ export class GameServer {
   }
 
   /** Every sticky-channel write advances the fence the async General path checks. */
+  /** One route for /g, /o and a line sticky to either: resolve the sender's item
+   *  links (exact copies from their own bags) and log what the guild saw. */
+  private sendGuildChat(
+    session: ClientSession,
+    pid: number,
+    channel: 'guild' | 'officer',
+    body: string,
+  ): void {
+    const links = chatItemLinksFor(this.sim.meta(pid), body);
+    const actor = this.actorFor(session);
+    const route =
+      channel === 'guild'
+        ? this.social.guildChat(actor, body, links)
+        : this.social.officerChat(actor, body, links);
+    void route
+      .then((sent) => {
+        if (!sent) return;
+        gameMetricsCounters().chatMessage();
+        this.chatLog.log({
+          accountId: session.accountId,
+          characterId: session.characterId,
+          characterName: session.name,
+          channel,
+          message: clampChatText(body.trim(), MAX_CHAT_MESSAGE_LEN),
+        });
+      })
+      .catch((err) => console.error(`${channel} chat failed:`, err));
+  }
+
   private rememberChatChannel(session: ClientSession, value: RememberedChat): void {
     session.chatChannelSequence++;
     session.rememberedChat = value;

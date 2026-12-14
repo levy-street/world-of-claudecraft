@@ -1866,7 +1866,9 @@ const MONOLITHS: MonolithRow[] = [
     // Final-save retry and sweep policy now live in character_final_save.ts.
     // LOWERED 9666 -> 9664: guild-chat item links paid for by moving
     // logSocialErr into server/social.ts. wc -l.
-    ceiling: 9664,
+    // LOWERED 9664 -> 9659: the /g, /o and sticky guild/officer routes share
+    // one sendGuildChat. wc -l.
+    ceiling: 9659,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {

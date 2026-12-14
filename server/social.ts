@@ -10,7 +10,7 @@
 // the real Postgres + socket implementations in.
 
 import type { ChatSenderFlair } from '../src/sim/account_flair';
-import { type ChatItemLink, clampChatText } from '../src/sim/chat_item_link';
+import { type ChatItemLink, chatItemLinksInText, clampChatText } from '../src/sim/chat_item_link';
 import { GUILD_CREATION_FEE_COPPER } from '../src/sim/guild_bank';
 import { pledgeCooldownActive } from '../src/sim/guild_pledge_ladder';
 import {
@@ -2218,6 +2218,7 @@ export class SocialService {
   ): Promise<boolean> {
     const text = clampChatText(String(rawText ?? '').trim(), GUILD_MESSAGE_MAX);
     if (!text) return false;
+    const links = chatItemLinksInText(itemLinks, text);
     const membership = await this.db.guildMembership(actor.characterId);
     if (!membership) {
       this.err(actor.characterId, 'You are not in a guild.');
@@ -2233,7 +2234,7 @@ export class SocialService {
       ...(actor.cls ? { classId: actor.cls } : {}),
       text,
       channel: 'guild',
-      ...(itemLinks.length > 0 ? { itemLinks: [...itemLinks] } : {}),
+      ...(links.length > 0 ? { itemLinks: links } : {}),
       flair: this.tx.chatFlairFor(actor.characterId),
     };
     const members = await this.db.guildMembers(membership.guildId);
@@ -2325,6 +2326,7 @@ export class SocialService {
   ): Promise<boolean> {
     const text = clampChatText(String(rawText ?? '').trim(), GUILD_MESSAGE_MAX);
     if (!text) return false;
+    const links = chatItemLinksInText(itemLinks, text);
     const membership = await this.db.guildMembership(actor.characterId);
     if (!membership) {
       this.err(actor.characterId, 'You are not in a guild.');
@@ -2342,7 +2344,7 @@ export class SocialService {
       ...(actor.cls ? { classId: actor.cls } : {}),
       text,
       channel: 'officer',
-      ...(itemLinks.length > 0 ? { itemLinks: [...itemLinks] } : {}),
+      ...(links.length > 0 ? { itemLinks: links } : {}),
       flair: this.tx.chatFlairFor(actor.characterId),
     };
     const members = await this.db.guildMembers(membership.guildId);

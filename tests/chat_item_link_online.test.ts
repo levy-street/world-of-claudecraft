@@ -91,4 +91,26 @@ describe('exact-copy chat links online', () => {
     say(server, a, `/s [[i:${BLADE}@${forged}]]`);
     expect('itemLinks' in chatsOf(listener).at(-1)).toBe(false);
   });
+
+  it('guild and officer chat resolve links, a line sticky to either included', () => {
+    const { server, a } = rig();
+    const ref = chatItemLinkRef(BLADE, COPY)!;
+    const link = { itemId: BLADE, ref, instance: chatLinkInstanceView(COPY) };
+    const social = (server as any).social;
+    const guild = vi.spyOn(social, 'guildChat').mockResolvedValue(false as never);
+    const officer = vi.spyOn(social, 'officerChat').mockResolvedValue(false as never);
+    say(server, a, `/g [[i:${BLADE}@${ref}]]`);
+    // A plain line now sticks to guild: it must carry the same resolved link.
+    say(server, a, `again [[i:${BLADE}@${ref}]]`);
+    say(server, a, `/o [[i:${BLADE}@${ref}]]`);
+    say(server, a, `still [[i:${BLADE}@${ref}]]`);
+    expect(guild.mock.calls.map((c) => [c[1], c[2]])).toEqual([
+      [`[[i:${BLADE}@${ref}]]`, [link]],
+      [`again [[i:${BLADE}@${ref}]]`, [link]],
+    ]);
+    expect(officer.mock.calls.map((c) => [c[1], c[2]])).toEqual([
+      [`[[i:${BLADE}@${ref}]]`, [link]],
+      [`still [[i:${BLADE}@${ref}]]`, [link]],
+    ]);
+  });
 });
