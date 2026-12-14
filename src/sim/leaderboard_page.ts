@@ -4,8 +4,10 @@ import type {
   DevLeaderboardEntry,
   GuildLeaderboardEntry,
   LeaderboardEntry,
+  RaidLeaderboardEntry,
 } from '../world_api';
 import type { GuildBoardCategory } from './guild_board_category';
+import type { RaidBoardKind } from './raid_board';
 
 // Host-agnostic pagination for the high-score boards. Lives in src/sim/
 // (no DOM, no randomness) so BOTH the authoritative server and the offline Sim
@@ -64,6 +66,11 @@ export type DevLeaderboardPage = RankedPage<DevLeaderboardEntry>;
 export type DeedsLeaderboardPage = RankedPage<DeedsLeaderboardEntry> & {
   self?: DeedsLeaderboardSelf;
 };
+
+// The raid board page (characters or guilds ranked by weighted raid boss
+// kills, src/sim/raid_board.ts) echoes which board it ranks, so a client can
+// never paint a guild page under the players switch or the reverse.
+export type RaidLeaderboardPage = RankedPage<RaidLeaderboardEntry> & { kind: RaidBoardKind };
 
 // Slice `entries` (already sorted, rank ascending) into a single page. The
 // requested page is clamped into range so a stale page index never yields an

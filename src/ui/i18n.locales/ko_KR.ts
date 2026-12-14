@@ -20624,6 +20624,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.vehicle.shotRules':
     '표시된 구역 안을 조준하세요. 마나 소모 없음. 피해는 장비나 특성의 영향을 받지 않습니다.',
   'hudChrome.leaderboard.tabWorldQuests': '전역 퀘스트',
+  'hudChrome.leaderboard.tabRaids': '공격대',
+  'hudChrome.leaderboard.raidBoardsLabel': '공격대 순위표',
+  'hudChrome.leaderboard.raidNormal': '일반',
+  'hudChrome.leaderboard.raidHeroic': '영웅',
+  'hudChrome.leaderboard.raidScore': '공격대 점수',
+  'hudChrome.leaderboard.raidScoringNote':
+    '공격대 우두머리를 처치할 때마다 1점, 영웅 난이도 처치는 {weight}점입니다.',
+  'hudChrome.leaderboard.raidGuildNote': '길드 점수는 현재 길드원 점수의 합계입니다.',
+  'hudChrome.leaderboard.raidEmpty': '이 순위표에는 아직 공격대 우두머리 처치 기록이 없습니다.',
   'hudChrome.leaderboard.wqBoardsLabel': '전역 퀘스트 점수판',
   'hudChrome.leaderboard.wqMedal': '메달',
   'hudChrome.leaderboard.wqWaves': '버틴 웨이브',

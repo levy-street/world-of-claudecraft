@@ -60,6 +60,7 @@ describe('bucket completeness (the contract narrow marks rely on)', () => {
           expect(deedIdsForDirtyKey('earned')).toContain(id);
           break;
         case 'dungeonClears':
+        case 'raidScore':
           expect(deedIdsForDirtyKey('dungeonClears')).toContain(id);
           break;
         case 'meter':

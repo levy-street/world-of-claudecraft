@@ -19,6 +19,7 @@ import {
   paginateLeaderboard,
 } from '../src/sim/leaderboard_page';
 import { settleAllWorldPvpSpoils } from '../src/sim/pvp/world_pvp_spoils';
+import { raidBoardKindForQuery } from '../src/sim/raid_board';
 import { Sim } from '../src/sim/sim';
 import type { PlayerClass } from '../src/sim/types';
 import { virtualLevel } from '../src/sim/types';
@@ -340,6 +341,8 @@ import {
   configureLeaderboardRuntime,
   decodedRouteName,
   decodeGuildBoardCategory,
+  decodePage,
+  decodePageSize,
   type ReleaseEntry,
   readArenaLeaderboard,
   readProjectStats,
@@ -396,6 +399,7 @@ import { handleAvatar, handleCharacterSitemap, handleProfilePage } from './profi
 import { progressEventsIdle } from './progress_events';
 import { pruneFtueEventsBatch, pruneLevelUpEventsBatch } from './progress_events_db';
 import { recordUsageCacheEvent, recordUsageMetric, setUsageCacheSize } from './provider_usage';
+import { bustRaidBoardCaches, serveRaidBoard } from './raid_board';
 import {
   assetUploadRateLimited,
   authThrottled,
@@ -992,6 +996,7 @@ function bustBoardCaches(): void {
   guildBoardPresence.bust();
   bustDailyRewardBoardCache();
   bustWorldQuestLeaderboardCaches();
+  bustRaidBoardCaches();
   // Not a board, but the same delisting-must-be-immediate reasoning: the
   // per-character lifetime-XP rank cache (server/character_rank_cache.ts).
   // A ban/unban changes every OTHER eligible character's ahead/total counts
@@ -2417,6 +2422,14 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse): P
         const bearer = await bearerScopeAccount(req).catch(() => null);
         const self = bearer ? await deedsSelfRank(bearer.accountId) : null;
         return json(res, 200, buildDeedsBoard(REALM, deedsEntries, deedsPage, deedsPageSize, self));
+      }
+      // ?board=raids | raidGuilds: the raid board, through the shared builder
+      // the RouteDef fork uses (server/raid_board.ts).
+      const raidKind = raidBoardKindForQuery(params.get('board'));
+      if (raidKind !== null) {
+        const raidPage = decodePage(params.get('page') ?? undefined);
+        const raidPageSize = decodePageSize(params.get('pageSize') ?? undefined);
+        return json(res, 200, await serveRaidBoard(REALM, scope, raidKind, raidPage, raidPageSize));
       }
       const entries = await getLeaderboard(scope);
       // Legacy ?limit=N (home-page board): top N as a single page, no paging UI.

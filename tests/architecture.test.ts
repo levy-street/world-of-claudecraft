@@ -308,6 +308,7 @@ const UI_PURE_CORES = [
   'src/ui/leaderboard_podium_view.ts',
   'src/ui/leaderboard_podium_html.ts',
   'src/ui/leaderboard_board_html.ts',
+  'src/ui/raid_leaderboard_html.ts',
   'src/ui/weekly_quests_view.ts',
   'src/ui/hud/guild_hall/guild_hall_view.ts',
   'src/ui/hud/guild_hall/guild_quartermaster_view.ts',
@@ -746,6 +747,8 @@ const UI_PURE_CORES = [
   'src/ui/hud/battleground/battleground_scoreboard_view.ts',
   'src/ui/leaderboard_view.ts',
   'src/ui/guild_leaderboard_view.ts',
+  // The leaderboard window's Raids tab (players / guilds switch, row model).
+  'src/ui/raid_leaderboard_view.ts',
   // The signpost guild board's roster drill-in core (the board itself reuses
   // guild_leaderboard_view above).
   'src/ui/hud/guild_board/guild_roster_view.ts',
@@ -758,6 +761,7 @@ const UI_PURE_CORES = [
   'src/ui/leaderboard_podium_view.ts',
   'src/ui/leaderboard_podium_html.ts',
   'src/ui/leaderboard_board_html.ts',
+  'src/ui/raid_leaderboard_html.ts',
   'src/ui/daily_rewards_view.ts',
   'src/ui/deed_border_view.ts',
   'src/ui/deed_heraldry_plaque_core.ts',
@@ -1591,6 +1595,7 @@ const BARE_NAMED = [
   'src/ui/woc_market_sales_html.ts',
   'src/ui/leaderboard_podium_html.ts',
   'src/ui/leaderboard_board_html.ts',
+  'src/ui/raid_leaderboard_html.ts',
   'src/ui/guild_tag.ts',
   'src/ui/wallet_bridge_reason_text.ts',
   'src/ui/terms_link.ts',
@@ -2748,6 +2753,7 @@ const EXPECTED_BARE_NAMED = [
   'src/ui/purchase_intent_record.ts',
   'src/ui/quality_glow.ts',
   'src/ui/quest_marker_tags.ts',
+  'src/ui/raid_leaderboard_html.ts',
   'src/ui/realm_builder_name.ts',
   'src/ui/reliquary_cell_art.ts',
   'src/ui/rest_indicator.ts',

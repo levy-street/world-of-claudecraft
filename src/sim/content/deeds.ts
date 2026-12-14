@@ -4121,6 +4121,59 @@ export const DEEDS: Record<string, DeedDef> = {
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
   },
+  // The raid title chain: five rungs on the raid leaderboard's Raid Score
+  // (src/sim/raid_board.ts: every raid boss kill scores 1, a heroic kill
+  // RAID_HEROIC_WEIGHT, daily and weekly rooms alike), at the thresholds and
+  // Renown of the release/v0.45.9 lockout-helper title chain (dgn_helper_*:
+  // 10, 25, 50, 100, 250 at Renown 5, 10, 10, 25, 50). The 'raidScore' trigger reads the persisted
+  // dungeonClears record, so kills from before the chain count on the next
+  // pass. Titles ride the dungeon category crest on DEED_ART_PENDING until
+  // their art is commissioned. Appended at the END (append-only DEED_ORDER).
+  dgn_raid_score_10: {
+    id: 'dgn_raid_score_10',
+    name: 'Raider',
+    desc: 'Earn a Raid Score of 10. Every raid boss kill scores 1 point, and a Heroic kill scores 3.',
+    category: 'dungeon',
+    renown: 5,
+    trigger: { kind: 'raidScore', score: 10 },
+    reward: { kind: 'title', text: 'Raider' },
+  },
+  dgn_raid_score_25: {
+    id: 'dgn_raid_score_25',
+    name: 'Stalwart',
+    desc: 'Earn a Raid Score of 25. Every raid boss kill scores 1 point, and a Heroic kill scores 3.',
+    category: 'dungeon',
+    renown: 10,
+    trigger: { kind: 'raidScore', score: 25 },
+    reward: { kind: 'title', text: 'Stalwart' },
+  },
+  dgn_raid_score_50: {
+    id: 'dgn_raid_score_50',
+    name: 'Steadfast',
+    desc: 'Earn a Raid Score of 50. Every raid boss kill scores 1 point, and a Heroic kill scores 3.',
+    category: 'dungeon',
+    renown: 10,
+    trigger: { kind: 'raidScore', score: 50 },
+    reward: { kind: 'title', text: 'Steadfast' },
+  },
+  dgn_raid_score_100: {
+    id: 'dgn_raid_score_100',
+    name: 'Fearless',
+    desc: 'Earn a Raid Score of 100. Every raid boss kill scores 1 point, and a Heroic kill scores 3.',
+    category: 'dungeon',
+    renown: 25,
+    trigger: { kind: 'raidScore', score: 100 },
+    reward: { kind: 'title', text: 'Fearless' },
+  },
+  dgn_raid_score_250: {
+    id: 'dgn_raid_score_250',
+    name: 'Unvanquished',
+    desc: 'Earn a Raid Score of 250. Every raid boss kill scores 1 point, and a Heroic kill scores 3.',
+    category: 'dungeon',
+    renown: 50,
+    trigger: { kind: 'raidScore', score: 250 },
+    reward: { kind: 'title', text: 'Unvanquished' },
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

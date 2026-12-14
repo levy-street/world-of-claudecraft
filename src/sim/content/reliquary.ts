@@ -549,6 +549,12 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_pumpkin_hunter',
   // Gourdlight Eve's whole-event meta (round 12): the Gourdsworn, same locked rule.
   'feat_gourdlight_eve_complete',
+  // The raid title chain's five Raid Score rungs (Raider to Unvanquished), same locked rule.
+  'dgn_raid_score_10',
+  'dgn_raid_score_25',
+  'dgn_raid_score_50',
+  'dgn_raid_score_100',
+  'dgn_raid_score_250',
 ] as const;
 
 // Profession lifetime mark ids (Phase 7). Prefer existing visited namespaces

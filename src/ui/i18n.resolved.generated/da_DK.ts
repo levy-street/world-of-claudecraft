@@ -2114,6 +2114,14 @@ export const da_DK: EnTranslations = {
         "bronze": "Bronze"
       },
       "wqEmpty": "Ingen pointtal på denne tavle endnu. Fuldfør verdensopgaven for at kræve en plads.",
+      "tabRaids": "Raids",
+      "raidBoardsLabel": "Raid boards",
+      "raidNormal": "Normal",
+      "raidHeroic": "Heroic",
+      "raidScore": "Raid Score",
+      "raidScoringNote": "Every raid boss kill scores 1 point. A heroic kill scores {weight}.",
+      "raidGuildNote": "A guild scores the total of its current members.",
+      "raidEmpty": "No raid boss kills on this board yet.",
       "podiumLabel": "Top tre",
       "unclaimed": "Uafhentet",
       "prestigeTitle": "Prestige {rank}"

@@ -6471,6 +6471,46 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "dgn_raid_score_10",
+    "name": "Raider",
+    "category": "dungeon",
+    "renown": 5,
+    "feat": false,
+    "rewardTitle": "Raider"
+  },
+  {
+    "id": "dgn_raid_score_25",
+    "name": "Stalwart",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "Stalwart"
+  },
+  {
+    "id": "dgn_raid_score_50",
+    "name": "Steadfast",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "Steadfast"
+  },
+  {
+    "id": "dgn_raid_score_100",
+    "name": "Fearless",
+    "category": "dungeon",
+    "renown": 25,
+    "feat": false,
+    "rewardTitle": "Fearless"
+  },
+  {
+    "id": "dgn_raid_score_250",
+    "name": "Unvanquished",
+    "category": "dungeon",
+    "renown": 50,
+    "feat": false,
+    "rewardTitle": "Unvanquished"
   }
 ];
 
@@ -8175,6 +8215,26 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "the Gourdsworn"
+      },
+      {
+        "kind": "title",
+        "name": "Raider"
+      },
+      {
+        "kind": "title",
+        "name": "Stalwart"
+      },
+      {
+        "kind": "title",
+        "name": "Steadfast"
+      },
+      {
+        "kind": "title",
+        "name": "Fearless"
+      },
+      {
+        "kind": "title",
+        "name": "Unvanquished"
       }
     ]
   },

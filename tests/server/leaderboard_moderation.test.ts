@@ -425,6 +425,8 @@ describe('main.ts wiring', () => {
     expect(body).toContain("arenaLeaderboardCache['2v2'] = null");
     expect(body).toContain('deedsBoardCache = null');
     expect(body).toContain('bustDailyRewardBoardCache()');
+    // The raid boards (players and guilds, realm and global; server/raid_board.ts).
+    expect(body).toContain('bustRaidBoardCaches()');
     // The guild board's officer roster (guild_board_presence.ts): a moderated
     // officer's name leaves the presence tooltip as fast as the boards.
     expect(body).toContain('guildBoardPresence.bust()');

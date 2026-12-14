@@ -3424,6 +3424,9 @@
   #leaderboard-window .lb-row-deeds {
     grid-template-columns: 56px minmax(0, 1fr) 96px minmax(110px, 240px);
   }
+  #leaderboard-window .lb-row-raids {
+    grid-template-columns: 56px minmax(0, 1fr) 72px 72px 72px minmax(88px, 130px);
+  }
   #leaderboard-window .lb-row-dev {
     grid-template-columns: 56px minmax(0, 1fr) 170px 110px;
   }
@@ -3468,6 +3471,9 @@
   #leaderboard-window .lb-lvl,
   #leaderboard-window .lb-vlvl,
   #leaderboard-window .lb-members,
+  #leaderboard-window .lb-raid-mid,
+  #leaderboard-window .lb-raid-normal,
+  #leaderboard-window .lb-raid-heroic,
   #leaderboard-window .lb-dev-tier,
   #leaderboard-window .lb-deed-title,
   #leaderboard-window .lb-realm,
@@ -4920,6 +4926,24 @@
   }
   .lb-row.lb-daily {
     grid-template-columns: 44px 1fr 96px;
+  }
+  /* Raids board: rank, name (guild tag on the players board), level or
+     members, normal kills, heroic kills, and the ranked Raid Score. */
+  .lb-row-raids {
+    grid-template-columns: 44px minmax(0, 1fr) 48px 56px 56px 80px;
+  }
+  /* The color comes from the window-scoped ranking-text rule; here only the
+     layout, plus an ellipsis so a long localized Normal / Heroic header can
+     never spill into the next column on a narrow phone grid. */
+  .lb-raid-mid,
+  .lb-raid-normal,
+  .lb-raid-heroic {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   /* World Quests board: rank, name, medal, the board's number. */
   .lb-row.lb-wq {

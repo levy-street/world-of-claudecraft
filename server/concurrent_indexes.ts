@@ -67,6 +67,12 @@ import {
   PLAYER_REPORTS_RETENTION_INVALID_INDEX_DROP_SQL,
 } from './player_reports_retention_index';
 import {
+  RAID_SCORE_INDEX,
+  RAID_SCORE_INDEX_SQL,
+  RAID_SCORE_INVALID_INDEX_CHECK_SQL,
+  RAID_SCORE_INVALID_INDEX_DROP_SQL,
+} from './raid_board_sql';
+import {
   REFERRAL_FRIEND_PAGE_INDEX_SQL,
   REFERRAL_FRIEND_PAGE_INVALID_CHECK_SQL,
   REFERRAL_FRIEND_PAGE_INVALID_DROP_SQL,
@@ -227,5 +233,13 @@ export const CONCURRENT_INDEX_MIGRATIONS: readonly ConcurrentIndexMigration[] = 
     createSql: REFERRAL_FRIEND_PAGE_INDEX_SQL,
     checkSql: REFERRAL_FRIEND_PAGE_INVALID_CHECK_SQL,
     dropSql: REFERRAL_FRIEND_PAGE_INVALID_DROP_SQL,
+  },
+  // The raid board's player reads (raid_board_db.ts topRaidPlayers): one
+  // partial expression index on the weighted raid score, serving both scopes.
+  {
+    name: RAID_SCORE_INDEX,
+    createSql: RAID_SCORE_INDEX_SQL,
+    checkSql: RAID_SCORE_INVALID_INDEX_CHECK_SQL,
+    dropSql: RAID_SCORE_INVALID_INDEX_DROP_SQL,
   },
 ];

@@ -2114,6 +2114,14 @@ export const es: EnTranslations = {
         "bronze": "Bronce"
       },
       "wqEmpty": "Todavía no hay puntuaciones en este tablón. Completa la misión mundial para conseguir un puesto.",
+      "tabRaids": "Raids",
+      "raidBoardsLabel": "Raid boards",
+      "raidNormal": "Normal",
+      "raidHeroic": "Heroic",
+      "raidScore": "Raid Score",
+      "raidScoringNote": "Every raid boss kill scores 1 point. A heroic kill scores {weight}.",
+      "raidGuildNote": "A guild scores the total of its current members.",
+      "raidEmpty": "No raid boss kills on this board yet.",
       "podiumLabel": "Los tres primeros",
       "unclaimed": "Sin reclamar",
       "prestigeTitle": "Prestigio {rank}"

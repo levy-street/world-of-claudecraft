@@ -26,6 +26,8 @@ import type {
   GuildLeaderboardPage,
   IWorld,
   LeaderboardPage,
+  RaidBoardKind,
+  RaidLeaderboardPage,
   WorldQuestLeaderboardPage,
 } from '../world_api';
 import { deedTitleText } from './deed_i18n';
@@ -62,6 +64,18 @@ import {
   type LeaderboardRow,
   type LeaderboardStanding,
 } from './leaderboard_view';
+import {
+  raidBoardSwitchHtml,
+  raidHeaderHtml,
+  raidPodiumSlot,
+  raidRowHtml,
+  raidScoringNoteHtml,
+} from './raid_leaderboard_html';
+import {
+  buildRaidLeaderboardView,
+  DEFAULT_RAID_BOARD,
+  raidBoardSwitch,
+} from './raid_leaderboard_view';
 import { rovingTarget } from './roving_index';
 import { svgIcon } from './ui_icons';
 import {
@@ -79,7 +93,7 @@ import {
 import { formatXp } from './xp_bar';
 
 /** Which high-score board the window is showing. */
-type LeaderboardBoard = 'players' | 'guilds' | 'deeds' | 'devs' | 'daily' | 'worldQuests';
+type LeaderboardBoard = 'players' | 'guilds' | 'raids' | 'deeds' | 'devs' | 'daily' | 'worldQuests';
 
 /**
  * Hud-supplied glue. The leaderboard window renders entirely from IWorld + these
@@ -106,7 +120,7 @@ export interface LeaderboardWindowDeps {
 /** Where focus should land after a (re)render: into the window on open, back onto
  *  the page control the keyboard user just activated, or onto the freshly active
  *  tab (a tab switch rebuilds the strip, so the roving focus must follow). */
-type FocusTarget = 'open' | 'prev' | 'next' | 'tab' | 'action' | null;
+type FocusTarget = 'open' | 'prev' | 'next' | 'tab' | 'action' | 'raidSwitch' | null;
 
 export class LeaderboardWindow {
   // The current tab + a page index PER board. The server clamps the requested
@@ -119,6 +133,9 @@ export class LeaderboardWindow {
   private devPage = 0;
   private dailyPage = 0;
   private worldQuestPage = 0;
+  private raidPage = 0;
+  // Which raid board the Raids tab shows (its players / guilds switch).
+  private raidBoard: RaidBoardKind = DEFAULT_RAID_BOARD;
   // Which world-quest scoreboard the World Quests tab shows (a chip strip
   // inside the tab, not a top-level tab per board).
   private worldQuestBoard: string = DEFAULT_WORLD_QUEST_BOARD;
@@ -161,6 +178,7 @@ export class LeaderboardWindow {
     if (this.board === 'devs') return this.devPage;
     if (this.board === 'daily') return this.dailyPage;
     if (this.board === 'worldQuests') return this.worldQuestPage;
+    if (this.board === 'raids') return this.raidPage;
     return this.playerPage;
   }
 
@@ -170,6 +188,7 @@ export class LeaderboardWindow {
     else if (this.board === 'devs') this.devPage = value;
     else if (this.board === 'daily') this.dailyPage = value;
     else if (this.board === 'worldQuests') this.worldQuestPage = value;
+    else if (this.board === 'raids') this.raidPage = value;
     else this.playerPage = value;
   }
 
@@ -205,6 +224,8 @@ export class LeaderboardWindow {
     this.devPage = 0;
     this.dailyPage = 0;
     this.worldQuestPage = 0;
+    this.raidPage = 0;
+    this.raidBoard = DEFAULT_RAID_BOARD;
     this.deps.root().style.display = 'flex';
     this.deps.onVisibilityChange?.();
     void this.render('open');
@@ -250,6 +271,10 @@ export class LeaderboardWindow {
 
     if (this.board === 'guilds') {
       await this.renderGuildBoard(el, world, focus, seq);
+      return;
+    }
+    if (this.board === 'raids') {
+      await this.renderRaidBoard(el, world, focus, seq);
       return;
     }
     if (this.board === 'deeds') {
@@ -371,6 +396,78 @@ export class LeaderboardWindow {
       this.standingHtml(ownGuild ? this.guildRowHtml(ownGuild) : '') +
       this.pagerHtml(view.pager);
     this.wirePager(body as HTMLElement, focus);
+  }
+
+  // The Raids tab: characters, or guilds summed over their current members,
+  // ranked by weighted raid boss kills. Same async + epoch + pager shape as
+  // the other boards, plus the players / guilds switch (window state, like the
+  // World Quests chips) above the always-visible scoring note. Offline the
+  // Sim ranks none, so this lands on the empty state.
+  private async renderRaidBoard(
+    el: HTMLElement,
+    world: IWorld,
+    focus: FocusTarget,
+    seq: number,
+  ): Promise<void> {
+    const board = this.raidBoard;
+    let result: RaidLeaderboardPage | null = null;
+    try {
+      result = await world.raidLeaderboard(board, this.page, LEADERBOARD_PAGE_SIZE);
+    } catch {
+      result = null;
+    }
+    if (seq !== this.renderSeq || el.style.display !== 'flex') return;
+    const body = el.querySelector('.lb-body');
+    if (!body) return;
+    const view = buildRaidLeaderboardView(
+      result === null
+        ? { kind: 'error' }
+        : {
+            kind: 'page',
+            page: result,
+            viewer: { name: world.player.name, guild: world.player.guild ?? null },
+          },
+    );
+    const head = raidBoardSwitchHtml(raidBoardSwitch(board)) + raidScoringNoteHtml(board);
+    if (view.kind === 'error') {
+      body.innerHTML =
+        head +
+        `<div class="lb-empty lb-error" role="alert">${esc(t('game.leaderboard.retry'))}</div>`;
+    } else if (view.kind === 'empty') {
+      body.innerHTML = `${head}<div class="lb-empty">${esc(t('hudChrome.leaderboard.raidEmpty'))}</div>`;
+    } else if (view.kind === 'ranked') {
+      this.page = view.page;
+      const split = podiumSplit(view.page, view.rows, (row) => row.rank);
+      const own = viewerRowOnPage(view.rows);
+      body.innerHTML =
+        head +
+        this.podiumHtml(split.podium.map(raidPodiumSlot)) +
+        raidHeaderHtml(view.board) +
+        split.listed.map(raidRowHtml).join('') +
+        this.standingHtml(own ? raidRowHtml(own) : '') +
+        this.pagerHtml(view.pager);
+      this.wirePager(body as HTMLElement, focus);
+    }
+    this.wireRaidSwitch(body as HTMLElement);
+    // The repaint destroyed the activated chip: return focus to the now-active
+    // one so a keyboard or gamepad switch never drops focus to <body> (WCAG 2.4.3).
+    if (focus === 'raidSwitch') {
+      body
+        .querySelector<HTMLButtonElement>(`[data-leaderboard-raid-board="${this.raidBoard}"]`)
+        ?.focus();
+    } else if (view.kind !== 'ranked') this.focusCloseAfterPage(focus);
+  }
+
+  private wireRaidSwitch(body: HTMLElement): void {
+    body.querySelectorAll<HTMLButtonElement>('[data-leaderboard-raid-board]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = button.dataset.leaderboardRaidBoard === 'guilds' ? 'guilds' : 'players';
+        if (next === this.raidBoard) return;
+        this.raidBoard = next;
+        this.raidPage = 0;
+        void this.render('raidSwitch');
+      });
+    });
   }
 
   // The Renown tab: same async + page-control shape as the other boards, but
@@ -666,6 +763,7 @@ export class LeaderboardWindow {
       `<div class="lb-tabs ui-tabs" role="tablist" aria-label="${esc(t('hudChrome.leaderboard.tabsLabel'))}">` +
       tab('players', t('hudChrome.leaderboard.tabPlayers')) +
       tab('guilds', t('hudChrome.leaderboard.tabGuilds')) +
+      tab('raids', t('hudChrome.leaderboard.tabRaids')) +
       tab('deeds', t('hudChrome.deeds.lbTab')) +
       (this.deps.showDevBadges() ? tab('devs', t('hudChrome.leaderboard.tabDevs')) : '') +
       tab('daily', t('hudChrome.dailyRewards.leaderboard')) +

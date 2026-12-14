@@ -5905,6 +5905,12 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
+  // The raid title chain (Raid Score rungs): dungeon category crest until commissioned.
+  'dgn_raid_score_10',
+  'dgn_raid_score_25',
+  'dgn_raid_score_50',
+  'dgn_raid_score_100',
+  'dgn_raid_score_250',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {

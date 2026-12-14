@@ -20674,6 +20674,15 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.vehicle.shotRules':
     '印のついた範囲内を狙う。マナ消費なし。ダメージは装備やタレントの影響を受けない。',
   'hudChrome.leaderboard.tabWorldQuests': 'ワールドクエスト',
+  'hudChrome.leaderboard.tabRaids': 'レイド',
+  'hudChrome.leaderboard.raidBoardsLabel': 'レイドボード',
+  'hudChrome.leaderboard.raidNormal': 'ノーマル',
+  'hudChrome.leaderboard.raidHeroic': 'ヒロイック',
+  'hudChrome.leaderboard.raidScore': 'レイドスコア',
+  'hudChrome.leaderboard.raidScoringNote':
+    'レイドボスを1体倒すごとに1ポイント、ヒロイックでの撃破は{weight}ポイントです。',
+  'hudChrome.leaderboard.raidGuildNote': 'ギルドのスコアは現在のメンバー全員のスコアの合計です。',
+  'hudChrome.leaderboard.raidEmpty': 'このボードにはまだレイドボスの撃破記録がありません。',
   'hudChrome.leaderboard.wqBoardsLabel': 'ワールドクエストのスコアボード',
   'hudChrome.leaderboard.wqMedal': 'メダル',
   'hudChrome.leaderboard.wqWaves': '耐えたウェーブ',

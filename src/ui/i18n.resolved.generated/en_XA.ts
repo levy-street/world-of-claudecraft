@@ -2114,6 +2114,14 @@ export const en_XA: EnTranslations = {
         "bronze": "[Ɓŕóñžé]"
       },
       "wqEmpty": "[Ñó šçóŕéš óñ ţĥíš ƀóáŕð ýéţ. Ƒíñíšĥ ţĥé ŵóŕļð ɋúéšţ ţó çļáíɱ á šþóţ.]",
+      "tabRaids": "[Ŕáíðš]",
+      "raidBoardsLabel": "[Ŕáíð ƀóáŕðš]",
+      "raidNormal": "[Ñóŕɱáļ]",
+      "raidHeroic": "[Ĥéŕóíç]",
+      "raidScore": "[Ŕáíð Šçóŕé]",
+      "raidScoringNote": "[Éʋéŕý ŕáíð ƀóšš ķíļļ šçóŕéš 1 þóíñţ. Á ĥéŕóíç ķíļļ šçóŕéš {weight}.]",
+      "raidGuildNote": "[Á ĝúíļð šçóŕéš ţĥé ţóţáļ óƒ íţš çúŕŕéñţ ɱéɱƀéŕš.]",
+      "raidEmpty": "[Ñó ŕáíð ƀóšš ķíļļš óñ ţĥíš ƀóáŕð ýéţ.]",
       "podiumLabel": "[Ţóþ ţĥŕéé]",
       "unclaimed": "[Úñçļáíɱéð]",
       "prestigeTitle": "[Þŕéšţíĝé {rank}]"

@@ -38,6 +38,7 @@ import {
   paginateGuildLeaderboard,
   paginateLeaderboard,
 } from '../src/sim/leaderboard_page';
+import { raidBoardKindForQuery } from '../src/sim/raid_board';
 import type { ArenaFormat } from '../src/sim/types';
 import type {
   DeedsLeaderboardEntry,
@@ -72,6 +73,7 @@ import type { Ctx, RouteDef } from './http/types';
 import { json } from './http_util';
 import type { LiveReportTarget } from './moderation_db';
 import { recordUsageMetric } from './provider_usage';
+import { serveRaidBoard } from './raid_board';
 import { guildBoardPresenceRateLimited, publicReadRateLimited } from './ratelimit';
 import { REALM, REALM_DIRECTORY } from './realm';
 import { steamEnabled } from './steam/config';
@@ -684,6 +686,16 @@ async function leaderboardHandler(ctx: Ctx): Promise<void> {
       const self = ctx.account ? await rt.deedsSelfRank(ctx.account.accountId) : null;
       json(ctx.res, 200, buildDeedsBoard(REALM, entries, page, pageSize, self));
     });
+    return;
+  }
+  // The raid board forks (?board=raids | raidGuilds, server/raid_board.ts):
+  // characters or guilds ranked by weighted raid boss kills, served through
+  // the same cached builder as the legacy main.ts arm.
+  const raidKind = raidBoardKindForQuery(firstQueryValue(ctx.query.board));
+  if (raidKind !== null) {
+    const page = decodePage(firstQueryValue(ctx.query.page));
+    const pageSize = decodePageSize(firstQueryValue(ctx.query.pageSize));
+    json(ctx.res, 200, await serveRaidBoard(REALM, scope, raidKind, page, pageSize));
     return;
   }
   const entries = await rt.getLeaderboard(scope);
