@@ -281,7 +281,10 @@ those rather than a roster here. The ones whose CONTRACT you cannot infer from t
   table arrives as a parameter); `material_ids.ts` derives ONE frozen registry EAGERLY
   at module evaluation from the gathering/salvage table leaves (importable by sim files,
   so its eval order is pinned by `tests/material_ids_eval_order.test.ts`, data-first
-  arms included); `vaultMaterialIds()` delegates to the registry.
+  arms included); `vaultMaterialIds()` delegates to the registry. Every source is
+  junk-kind filtered EXCEPT `riftForgeMaterialItemIds` (`rift/rift_vault_materials.ts`:
+  Rift Essence and every rift gem, kind 'tool', admitted by name so they stack in the
+  vault; pinned by `tests/rift_vault_materials.test.ts`).
 - `professions/gathering_materials.ts` + `professions/salvage_materials.ts`: the two PURE
   table leaves the eager `material_ids.ts` registry evaluates against
   (`NODE_MATERIAL_TABLE`, `SALVAGE_MATERIAL_BY_QUALITY`; type-only imports by contract,

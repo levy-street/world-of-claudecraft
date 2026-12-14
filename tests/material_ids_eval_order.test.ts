@@ -78,6 +78,7 @@ describe('material_ids evaluation-order probe (pure table leaves keep the regist
     const grades = await import('../src/sim/professions/material_grades');
     const salvage = await import('../src/sim/professions/salvage_materials');
     const trophy = await import('../src/sim/pvp/world_pvp_trophy');
+    const rift = await import('../src/sim/rift/rift_vault_materials');
     const rederived = derivation.deriveMaterialItemIds({
       nodeMaterialTable: gathering.NODE_MATERIAL_TABLE,
       materialGrades: grades.MATERIAL_GRADES,
@@ -89,6 +90,7 @@ describe('material_ids evaluation-order probe (pure table leaves keep the regist
       enchants: enchants.ENCHANTS,
       recipePendingMaterialItemIds: crucible.CRUCIBLE_RECIPE_PENDING_MATERIAL_ITEM_IDS,
       trophyMaterialItemIds: trophy.WORLD_PVP_TROPHY_MATERIAL_ITEM_IDS,
+      riftForgeMaterialItemIds: rift.RIFT_VAULT_MATERIAL_ITEM_IDS,
       items: data.ITEMS,
     });
     expect([...set].sort()).toEqual([...rederived].sort());
