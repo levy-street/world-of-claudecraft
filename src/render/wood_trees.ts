@@ -194,8 +194,20 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
     }
     return y;
   };
+  // The ground under a node never changes while it stands on its spot, and groundOf
+  // is nine terrain samples (about 11 us each): a shudder or a fall rebuilds every
+  // frame, so the height is kept per node and spot, and re-sampled only when the node
+  // grows somewhere else. Bounded by the kind's node count.
+  const grounds = new Map<string, { x: number; z: number; y: number }>();
+  const groundAt = (node: GatherNodeDef): number => {
+    const known = grounds.get(node.id);
+    if (known && known.x === node.pos.x && known.z === node.pos.z) return known.y;
+    const y = groundOf(node);
+    grounds.set(node.id, { x: node.pos.x, z: node.pos.z, y });
+    return y;
+  };
   const seat = (out: THREE.Matrix4, node: GatherNodeDef, lift = 0): THREE.Matrix4 =>
-    out.setPosition(node.pos.x, groundOf(node) - SINK + lift, node.pos.z);
+    out.setPosition(node.pos.x, groundAt(node) - SINK + lift, node.pos.z);
   const put = (mesh: THREE.InstancedMesh, matrix: THREE.Matrix4, id: string): void => {
     if (mesh.count >= mesh.instanceMatrix.count) return;
     mesh.setMatrixAt(mesh.count, matrix);
