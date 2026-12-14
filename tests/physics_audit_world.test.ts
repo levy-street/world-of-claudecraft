@@ -246,17 +246,12 @@ describe('interactable landmarks are solid (the v0.31 walk-through sweep)', () =
     }
   });
 
-  it('gather nodes on the site engine move, so trees and veins carry no body', () => {
+  it('gather nodes on the site engine move, so trees, veins and herbs carry no body', () => {
     // A site node walks between surveyed spots (professions/wood_trees.ts) and the
     // collider grid is static, so no kind on the site engine has a body
     // (prop_layout.ts GATHER_NODE_BODIES): the grid holds no circle at any node row.
     const seen = { ore: 0, wood: 0, herb: 0 };
     for (const node of gatherNodesInActiveWorld()) {
-      // Herbs stay on the static path: an authored row with its solid body.
-      if (node.type === 'herb') {
-        expect(isSiteNodeType(node.type), node.id).toBe(false);
-        continue;
-      }
       expect(isSiteNodeType(node.type), node.id).toBe(true);
       expect(GATHER_NODE_BODIES[node.type], node.id).toBeNull();
       seen[node.type]++;
@@ -268,6 +263,7 @@ describe('interactable landmarks are solid (the v0.31 walk-through sweep)', () =
     }
     expect(seen.ore).toBeGreaterThan(0);
     expect(seen.wood).toBeGreaterThan(0);
+    expect(seen.herb).toBeGreaterThan(0);
   });
 
   it('dungeon door jambs block while the mouth stays a walkable trigger lane', () => {

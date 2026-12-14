@@ -4897,6 +4897,8 @@ export interface GatherNodeDef {
   wood?: 1 | 2 | 3;
   // A standing vein's ore (content/ore_sites.ts ORE_BY_TIER), the same way.
   ore?: 1 | 2 | 3;
+  // A standing herb patch's herb (content/herb_sites.ts HERB_BY_TIER), the same way.
+  herb?: 1 | 2 | 3;
 }
 
 export interface DungeonSpawnMinibossTuning {

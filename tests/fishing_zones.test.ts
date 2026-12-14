@@ -9,6 +9,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { updateCasting } from '../src/sim/combat/casting_lifecycle';
 import { DEEDS } from '../src/sim/content/deeds';
+import { HERB_ZONES } from '../src/sim/content/herb_sites';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
 import { ORE_ZONES } from '../src/sim/content/ore_sites';
 import { ALL_RECIPES } from '../src/sim/content/recipes';
@@ -186,13 +187,13 @@ describe('the rod a zone takes', () => {
   it('IS the zone tier its own ground carries (content and gate cannot drift apart)', () => {
     // Derived from the site mixes, like the fine-material gather-tier column in
     // tests/material_grades.test.ts: a zone's water asks for the rung its ground
-    // mostly stands as. Since the site rework (content/site_kinds.ts) a tree's or
-    // vein's tier is its live grade, drawn from the zone mix, so the zone's ground
-    // tier is the HOME grade (the mix's largest share), the same for both kinds.
-    // GATHER_NODES rows only carry the resting tier now.
+    // mostly stands as. Since the site rework (content/site_kinds.ts) a tree, vein
+    // or herb's tier is its live grade, drawn from the zone mix, so the zone's
+    // ground tier is the HOME grade (the mix's largest share), the same for all
+    // three kinds. GATHER_NODES rows only carry the resting tier now.
     const homeGradeOf = (mix: readonly number[]) => mix.indexOf(Math.max(...mix)) + 1;
     const homeGradeIn = (zoneId: string) => {
-      const homes = [WOOD_ZONES, ORE_ZONES].map((zones) => {
+      const homes = [WOOD_ZONES, ORE_ZONES, HERB_ZONES].map((zones) => {
         expect(zones[zoneId], `${zoneId} has a site mix`).toBeDefined();
         return homeGradeOf(zones[zoneId].mix);
       });

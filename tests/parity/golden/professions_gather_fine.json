@@ -852,8 +852,8 @@
       "tick": 210,
       "time": 10.5,
       "nextId": 1012,
-      "state": "b32d9bb2",
-      "events": "f7fd6862",
+      "state": "4ab67d67",
+      "events": "b70ad949",
       "rng": {
         "draws": 8,
         "digest": "3c3c49a7"
@@ -1009,7 +1009,7 @@
           "lifetimeXp": 161,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "herb_mirefen_t2": 250.45,
+            "herb_mirefen_1": 1870.45,
             "ore_mirefen_1": 1862.1,
             "ore_mirefen_2": 1864.35,
             "ore_thornpeak_1": 1867.8
@@ -1057,7 +1057,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.247485,
+          "fallStartY": 9.012045,
           "fiveSecondRule": 109.5,
           "healPower": 5,
           "hp": 100,
@@ -1073,9 +1073,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 23,
-            "y": -2.247485,
-            "z": 416
+            "x": -84,
+            "y": 9.012045,
+            "z": 198
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",
@@ -1106,7 +1106,7 @@
       "tick": 212,
       "time": 10.6,
       "nextId": 1012,
-      "state": "a070efdf",
+      "state": "cda3af0a",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -1263,7 +1263,7 @@
           "lifetimeXp": 161,
           "mailWelcomed": true,
           "nodeHarvestReadyAt": {
-            "herb_mirefen_t2": 250.45,
+            "herb_mirefen_1": 1870.45,
             "ore_mirefen_1": 1862.1,
             "ore_mirefen_2": 1864.35,
             "ore_thornpeak_1": 1867.8
@@ -1311,7 +1311,7 @@
           "critChance": 0.06,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.06,
-          "fallStartY": -2.247485,
+          "fallStartY": 9.012045,
           "fiveSecondRule": 109.6,
           "healPower": 5,
           "hp": 100,
@@ -1327,9 +1327,9 @@
           "overpowerUntil": -1,
           "petMode": "defensive",
           "pos": {
-            "x": 23,
-            "y": -2.247485,
-            "z": 416
+            "x": -84,
+            "y": 9.012045,
+            "z": 198
           },
           "potionCooldownUntil": -1,
           "resourceType": "rage",

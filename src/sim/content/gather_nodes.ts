@@ -52,6 +52,8 @@
 // per type; the remaining eight keep the starter kit until their zone-4 pass.
 
 import type { GatherNodeDef, GatherNodeType } from '../types';
+import { HERB_SITE_SPOTS } from './herb_site_spots';
+import { HERB_ZONES } from './herb_sites';
 import { ORE_SITE_SPOTS } from './ore_site_spots';
 import { ORE_ZONES } from './ore_sites';
 import { isSiteNodeType } from './site_kinds';
@@ -1680,14 +1682,14 @@ const GATHER_NODE_ROWS: GatherNodeDef[] = [
   },
 ];
 
-// The wood and ore rows above no longer hold trees or veins (the herb rows still hold
-// the herbs). They all stay because the
+// The wood, ore and herb rows above no longer hold trees, veins or herbs. They stay because the
 // terrain was graded flat around them (terrain_calm_anchors.ts), so dropping one
 // would move the ground.
 export const GATHER_TERRAIN_ANCHORS: readonly GatherNodeDef[] = GATHER_NODE_ROWS;
 
-// One row per tree site (wood_sites.ts) and vein site (ore_sites.ts): the node's
-// identity, timers and level. Where its tree or vein stands and which grade it is today is live state (professions/wood_trees.ts);
+// One row per tree site (wood_sites.ts), vein site (ore_sites.ts) and herb site
+// (herb_sites.ts): the node's identity, timers and level. Where its tree, vein or
+// herb stands and which grade it is today is live state (professions/wood_trees.ts);
 // `pos` is the site's first surveyed spot; a standing node's tier is its grade.
 function siteRows(
   type: GatherNodeType,
@@ -1710,6 +1712,7 @@ function siteRows(
 }
 const WOOD_SITE_ROWS = siteRows('wood', WOOD_ZONES, WOOD_SITE_SPOTS);
 const ORE_SITE_ROWS = siteRows('ore', ORE_ZONES, ORE_SITE_SPOTS);
+const HERB_SITE_ROWS = siteRows('herb', HERB_ZONES, HERB_SITE_SPOTS);
 
 // Deep-frozen at module load, not just shared: a Studio map resolves its moved
 // veins against this table through an identity-keyed memo
@@ -1722,6 +1725,7 @@ export const GATHER_NODES: GatherNodeDef[] = Object.freeze(
   [
     ...WOOD_SITE_ROWS,
     ...ORE_SITE_ROWS,
+    ...HERB_SITE_ROWS,
     ...GATHER_NODE_ROWS.filter((n) => !isSiteNodeType(n.type)),
   ].map((node) => Object.freeze({ ...node, pos: Object.freeze({ ...node.pos }) })),
 ) as GatherNodeDef[];

@@ -454,7 +454,7 @@ export function buildGatherNodes(
   // authored map, ore and herbs through a town and 223k triangles a frame to
   // draw them). Building no templates at all also
   // keeps the node GLBs out of the world-entry decode.
-  // Static kinds only: site nodes (trees and veins on the site engine) are drawn
+  // Static kinds only: site nodes (trees, veins, herbs on the site engine) are drawn
   // live by wood_trees.ts.
   const nodes = activeGatherNodes().filter((n) => !isSiteNodeType(n.type));
   const templates = new Map<GatherNodeType, THREE.Object3D>();

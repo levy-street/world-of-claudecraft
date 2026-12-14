@@ -91,7 +91,7 @@ function tightestVeinPair(veins: ReturnType<typeof oldEastbrookVeins>) {
 
 describe('the Copper Dig is open ground (site nodes carry no body)', () => {
   it('every kind on the site engine has a null body', () => {
-    expect([...SITE_NODE_TYPES].sort()).toEqual(['ore', 'wood']);
+    expect([...SITE_NODE_TYPES].sort()).toEqual(['herb', 'ore', 'wood']);
     for (const type of SITE_NODE_TYPES) expect(GATHER_NODE_BODIES[type]).toBeNull();
   });
 
@@ -111,15 +111,11 @@ describe('the Copper Dig is open ground (site nodes carry no body)', () => {
     }
   });
 
-  it('no site node stands on blocked ground, so none adds a collider', () => {
-    // A kind still on the static path keeps its solid body, so it blocks its own spot.
-    const sites = GATHER_NODES.filter((n) =>
-      (SITE_NODE_TYPES as readonly string[]).includes(n.type),
-    );
-    expect(sites.length).toBeGreaterThan(0);
-    const blocked = sites
-      .filter((n) => isBlocked(WORLD_SEED, n.pos.x, n.pos.z, PLAYER_BODY_RADIUS))
-      .map((n) => n.id);
+  it('no live gather node stands on blocked ground, so none adds a collider', () => {
+    expect(GATHER_NODES.length).toBeGreaterThan(0);
+    const blocked = GATHER_NODES.filter((n) =>
+      isBlocked(WORLD_SEED, n.pos.x, n.pos.z, PLAYER_BODY_RADIUS),
+    ).map((n) => n.id);
     expect(blocked).toEqual([]);
   });
 

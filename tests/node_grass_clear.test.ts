@@ -1,7 +1,7 @@
-// Grass kept clear around standing ore veins (render/node_grass_clear_core.ts). Herbs
-// are static nodes in this stage and clear no grass.
+// Grass kept clear around standing ore veins and herbs (render/node_grass_clear_core.ts).
 import { describe, expect, it } from 'vitest';
 import {
+  HERB_GRASS_CLEAR_RADIUS,
   nearNodeGrassClear,
   nodeGrassClearIndex,
   VEIN_GRASS_CLEAR_RADIUS,
@@ -16,15 +16,16 @@ describe('grass around a standing vein', () => {
     { type: 'ore', pos: { x: 9.5, z: -15.2 } },
   ];
 
-  it('clears a disc around every vein and nothing around herbs or trees', () => {
+  it('clears a disc around every vein and herb and nothing around trees', () => {
     const index = nodeGrassClearIndex(veinGrassClears(nodes));
-    expect(index.discs).toHaveLength(2);
+    expect(index.discs).toHaveLength(3);
     expect(nearNodeGrassClear(index, 10, 20)).toBe(true);
     expect(nearNodeGrassClear(index, 10 + VEIN_GRASS_CLEAR_RADIUS * 0.95, 20)).toBe(true);
     expect(nearNodeGrassClear(index, 10 + VEIN_GRASS_CLEAR_RADIUS * 1.05, 20)).toBe(false);
     expect(nearNodeGrassClear(index, 9.5, -15.2)).toBe(true);
-    expect(nearNodeGrassClear(index, 50, 50)).toBe(false);
-    expect(veinGrassClears([{ type: 'herb', pos: { x: 0, z: 0 } }])).toEqual([]);
+    expect(nearNodeGrassClear(index, 50, 50)).toBe(true);
+    expect(nearNodeGrassClear(index, 50 + HERB_GRASS_CLEAR_RADIUS * 0.95, 50)).toBe(true);
+    expect(nearNodeGrassClear(index, 50 + HERB_GRASS_CLEAR_RADIUS * 1.05, 50)).toBe(false);
     expect(nearNodeGrassClear(index, -30, 7)).toBe(false);
   });
 

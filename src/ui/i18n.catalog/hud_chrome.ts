@@ -8133,6 +8133,12 @@ export const hudChromeStrings = {
       '2': 'Iron Vein',
       '3': 'Osmium Vein',
     },
+    // A herb node is one of three herbs, named for the herb it gives.
+    herbName: {
+      '1': 'Sheenleaf',
+      '2': 'Goldleaf',
+      '3': 'Sunpetal',
+    },
     // Tooltip requirement line for tier 2+ nodes; doubles as the locked-state
     // line (red while the viewer's usable tool falls short: the R22
     // wield-filtered scan, so an owned but unwieldable tool reads short too).

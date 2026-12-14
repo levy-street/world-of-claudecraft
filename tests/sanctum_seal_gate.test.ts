@@ -320,9 +320,7 @@ describe('the Seal Gate blocks nothing around the door', () => {
     let spots = 0;
     const sites = new Set<string>();
     for (const node of GATHER_NODES) {
-      // A static row (herbs, this stage) stands only on its own authored spot.
-      const nodeSpots = woodSiteSpots(node.id);
-      for (const spot of nodeSpots.length > 0 ? nodeSpots : [node.pos]) {
+      for (const spot of woodSiteSpots(node.id)) {
         if (!near(spot.x, spot.z)) continue;
         expect(gateHits(spot.x, spot.z, 1.5), `${node.id} at ${spot.x},${spot.z}`).toBe(false);
         spots++;

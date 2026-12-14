@@ -450,8 +450,6 @@ describe('questObjectiveAreas', () => {
         areaFor.set(node.id, area);
         // And wherever the site's node stands now, it is inside that same circle:
         // a site node moves between its surveyed spots (professions/wood_trees.ts).
-        // Herbs stay on the static path this stage: an authored row never moves.
-        if (node.type === 'herb') continue;
         const spots = woodSiteSpots(node.id);
         expect(spots.length, `${node.id} is a site`).toBeGreaterThan(1);
         for (const spot of spots) {

@@ -50,9 +50,9 @@ describe('node meshes: one resident object per authored node, identified by id',
         zoneRows.length,
       );
     }
-    // Wood and ore are on the site engine; herbs stay on the static path this
-    // stage, so the static batched drawer below holds exactly the herb rows.
-    expect([...SITE_NODE_TYPES].sort()).toEqual(['ore', 'wood']);
+    // Every kind is on the site engine today, so the static batched drawer below
+    // is empty BY DERIVATION (its rows are the non-site rows), not by accident.
+    expect([...SITE_NODE_TYPES].sort()).toEqual([...GATHER_NODE_TYPES].sort());
   });
 
   it('the render group holds exactly the static (non-site) GATHER_NODES id set, whatever the table grows to', () => {

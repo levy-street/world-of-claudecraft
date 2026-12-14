@@ -106,7 +106,13 @@ export const TREE_CHOP_AXE_MODEL_ITEM = 'rusty_hatchet';
 export const ORE_MINE_HOLD = '@ore_mine_pick';
 /** The pickaxe model, built to the weapon grip convention (haft on the origin, +y). */
 export const ORE_MINE_PICK_MODEL_URL = '/models/tools/pickaxe.glb';
+/** Not an item either: the main hand a body shows while it picks a herb. Every body
+ *  takes the herb sickle for it, the same way. */
+export const HERB_PICK_HOLD = '@herb_pick_sickle';
+/** The sickle model (scripts/herb/build_sickle_glb.mjs), built to the same grip
+ *  convention as the pickaxe. */
+export const HERB_SICKLE_MODEL_URL = '/models/tools/sickle.glb';
 /** Any work hold. */
 export function isGatherWorkHold(itemId: string | null | undefined): boolean {
-  return itemId === TREE_CHOP_HOLD || itemId === ORE_MINE_HOLD;
+  return itemId === TREE_CHOP_HOLD || itemId === ORE_MINE_HOLD || itemId === HERB_PICK_HOLD;
 }

@@ -10,8 +10,12 @@
 
 export const pending: Record<string, readonly string[]> = {
   "es": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -21,8 +25,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "es_ES": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -32,8 +40,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "fr_FR": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -43,8 +55,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "fr_CA": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -55,8 +71,12 @@ export const pending: Record<string, readonly string[]> = {
   ],
   "en_CA": [],
   "it_IT": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -66,8 +86,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "de_DE": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -76,13 +100,33 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.veinName.3",
     "questUi.worldQuest.mineOreVeins"
   ],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
+  "zh_CN": [
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3"
+  ],
+  "zh_TW": [
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3"
+  ],
+  "ko_KR": [
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3"
+  ],
+  "ja_JP": [
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3"
+  ],
   "pt_BR": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -91,10 +135,18 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.gathering.veinName.3",
     "questUi.worldQuest.mineOreVeins"
   ],
-  "ru_RU": [],
+  "ru_RU": [
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3"
+  ],
   "cs_CZ": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -104,8 +156,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "nl_NL": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -115,8 +171,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "pl_PL": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -126,8 +186,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "id_ID": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -137,8 +201,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "tr_TR": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -148,8 +216,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "sv_SE": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -159,8 +231,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "vi_VN": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",
@@ -170,8 +246,12 @@ export const pending: Record<string, readonly string[]> = {
     "questUi.worldQuest.mineOreVeins"
   ],
   "da_DK": [
+    "guide.profPages.nodesNoteHerbs",
     "guide.profPages.nodesNoteTrees",
     "guide.profPages.nodesNoteVeins",
+    "hudChrome.gathering.herbName.1",
+    "hudChrome.gathering.herbName.2",
+    "hudChrome.gathering.herbName.3",
     "hudChrome.gathering.treeName.1",
     "hudChrome.gathering.treeName.2",
     "hudChrome.gathering.treeName.3",

@@ -127,6 +127,8 @@ import { prepareWarriorActionFallbacks } from './warrior_action_fallbacks';
 import { variantGripTransform, WEAPON_GRIP_OVERRIDES } from './weapon_grip';
 import {
   fixedHandPropsShown,
+  HERB_PICK_HOLD,
+  HERB_SICKLE_MODEL_URL,
   isGatherWorkHold,
   ORE_MINE_HOLD,
   ORE_MINE_PICK_MODEL_URL,
@@ -709,11 +711,15 @@ function attachBasename(att: AttachDef): string {
   return modelBasename(att.url);
 }
 
-/** The lumber axe or the pickaxe in the right hand (tree_chopping.ts), or null while it
- *  streams. Both are held at a plain low-tier weapon's size. */
+/** The lumber axe, the pickaxe or the herb sickle in the right hand (tree_chopping.ts),
+ *  or null while it streams. All are held at a plain low-tier weapon's size. */
 function workToolAttach(hold: string | null | undefined, bone = 'handslot.r'): AttachDef | null {
   const url = residentOrEnsure(
-    hold === ORE_MINE_HOLD ? ORE_MINE_PICK_MODEL_URL : itemWeaponModelUrl(TREE_CHOP_AXE_MODEL_ITEM),
+    hold === ORE_MINE_HOLD
+      ? ORE_MINE_PICK_MODEL_URL
+      : hold === HERB_PICK_HOLD
+        ? HERB_SICKLE_MODEL_URL
+        : itemWeaponModelUrl(TREE_CHOP_AXE_MODEL_ITEM),
   );
   return url ? { url, bone, size: heldWeaponSize(TREE_CHOP_AXE_MODEL_ITEM) } : null;
 }

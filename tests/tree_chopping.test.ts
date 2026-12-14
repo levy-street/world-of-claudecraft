@@ -1,7 +1,14 @@
-// The chopper's axe, the miner's pick and the swing (render/tree_chopping.ts), and
-// that none of them can stick. Herbs are static nodes in this stage: no tool swap.
+// The chopper's axe, the miner's pick, the herbalist's sickle, the swing and the
+// kneel (render/tree_chopping.ts), and that none of them can stick.
 import { describe, expect, it, vi } from 'vitest';
-import { CHOP_AXE_ITEM, MINE_PICK_ITEM, TreeChopping } from '../src/render/tree_chopping';
+import {
+  CHOP_AXE_ITEM,
+  HERB_SICKLE_ITEM,
+  KNEEL_LOW_AT,
+  KNEEL_RISE_SEC,
+  MINE_PICK_ITEM,
+  TreeChopping,
+} from '../src/render/tree_chopping';
 import { type Entity, GATHER_CAST_ID } from '../src/sim/types';
 
 function setup(over: Partial<Entity> = {}) {
@@ -15,7 +22,22 @@ function setup(over: Partial<Entity> = {}) {
     weaponStowed: false,
     ...over,
   } as Entity;
-  const body = { playChop: vi.fn(() => 1) };
+  // A stand-in body whose kneel holds until something else takes it over.
+  let kneeled = false;
+  const body = {
+    playChop: vi.fn(() => 1),
+    playKneel: vi.fn(() => {
+      kneeled = true;
+      return 2;
+    }),
+    holdKneel: vi.fn((at: number | null) => {
+      if (at === null) kneeled = false;
+      return kneeled;
+    }),
+    interrupt: () => {
+      kneeled = false;
+    },
+  };
   const frame = (n = 1) => {
     let held: string | null = null;
     for (let i = 0; i < n; i++) held = chop.sync(e, body, 0.05);
@@ -95,20 +117,53 @@ describe('a logger at work', () => {
   });
 });
 
-describe('a herbalist at work (herbs are static nodes in this stage)', () => {
-  it('gets no tool swap and no swing for a herb gather cast', () => {
+describe('a herbalist at work', () => {
+  it('kneels once with a sickle, holds low, cuts, and stands when the herb is picked', () => {
     const w = setup({ mainhandItemId: 'worn_crossbow' });
     w.chop.begin(7, 'herb');
-    expect(w.frame()).toBe('worn_crossbow');
+    expect(w.frame()).toBe(HERB_SICKLE_ITEM);
     w.frame(60);
+    expect(w.body.playKneel).toHaveBeenCalledTimes(1);
     expect(w.body.playChop).not.toHaveBeenCalled();
-    expect(w.bite).not.toHaveBeenCalled();
+    expect(w.bite).toHaveBeenCalled();
+    // Held near the bottom of the kneel the whole time.
+    const held = w.body.holdKneel.mock.calls.map(([at]) => at).filter((at) => at !== null);
+    expect(held.length).toBeGreaterThan(50);
+    for (const at of held) expect(Math.abs((at as number) - KNEEL_LOW_AT)).toBeLessThan(0.03);
+    w.e.castingAbility = null;
+    // The sickle stays in hand while the body stands up, then the crossbow returns.
+    expect(w.frame()).toBe(HERB_SICKLE_ITEM);
+    expect(w.body.holdKneel).toHaveBeenLastCalledWith(null);
+    expect(w.frame(Math.ceil(KNEEL_RISE_SEC / 0.05) + 1)).toBe('worn_crossbow');
+    w.frame(40);
+    expect(w.body.playKneel).toHaveBeenCalledTimes(1);
   });
 
-  it('a herb cast clears a chop that ended out of sight', () => {
+  it('kneels again when a hit reaction knocks it out of the kneel', () => {
     const w = setup();
-    w.chop.begin(7, 'ore');
     w.chop.begin(7, 'herb');
-    expect(w.frame()).toBe('worn_sword');
+    w.frame(40);
+    w.body.interrupt();
+    w.frame(40);
+    expect(w.body.playKneel).toHaveBeenCalledTimes(2);
+  });
+
+  it('a new cast during the stand takes over at once', () => {
+    const w = setup();
+    w.chop.begin(7, 'herb');
+    w.frame(40);
+    w.e.castingAbility = null;
+    w.frame();
+    w.chop.begin(7, 'ore');
+    w.e.castingAbility = GATHER_CAST_ID;
+    expect(w.frame()).toBe(MINE_PICK_ITEM);
+  });
+
+  it('does not stand a body that never knelt', () => {
+    const w = setup({ castingAbility: null });
+    w.chop.begin(7, 'herb');
+    w.e.dead = true;
+    w.frame();
+    expect(w.body.holdKneel).not.toHaveBeenCalledWith(null);
   });
 });

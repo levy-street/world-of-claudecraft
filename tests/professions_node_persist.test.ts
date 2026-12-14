@@ -154,12 +154,9 @@ describe('the write ceiling, the load clamp, and the record bound stay coupled',
     // (1860 seconds) today, which is the only reason the clamp arms above can
     // assert one literal. When a node type's ceiling diverges, this pin goes
     // red and the clamp arms must gain a per-type case.
-    // Herbs stay on the static path this stage, at the base game's flat 240 s
-    // respawn; the clamp is per node type (NODE_HARVEST_TABLE), pinned per node below.
     expect(new Set(Object.values(NODE_HARVEST_TABLE).map((e) => e.respawnSeconds))).toEqual(
-      new Set([RESPAWN_SECONDS, 240]),
+      new Set([RESPAWN_SECONDS]),
     );
-    expect(NODE_HARVEST_TABLE.herb.respawnSeconds).toBe(240);
     // Write-versus-load coupling, per node: the readiness resolveHarvest
     // actually writes equals the ceiling applyNodeReadiness clamps a
     // tampered save to. If a future modifier (event, debuff, tool penalty)
@@ -203,18 +200,17 @@ describe('the write ceiling, the load clamp, and the record bound stay coupled',
     // usual headroom rather than describing a reachable save.
     const all = serializeNodeReadiness(meta.nodeHarvestReadyAt, 0);
     expect(all && Object.keys(all).length).toBe(GATHER_NODES.length);
-    expect(JSON.stringify(all).length).toBeLessThanOrEqual(8192);
+    expect(JSON.stringify(all).length).toBeLessThanOrEqual(16384);
     // The two-decimal REAL-record form, the shape live saves actually carry
     // and the number the raise was decided on: one twentieth of a second
     // after the harvests every remaining serializes as 1859.95. This is what
-    // makes the pin load-bearing in both directions here. With herbs on the
-    // static path (this stage, 240 s, the 239.95 form) it MEASURES 7,486 bytes,
-    // so the record stays under the 8192 pin and the bracket is 4096 to 8192.
+    // makes the 16384 pin load-bearing in both directions here: reverting it
+    // to 8192 reds on the 9,201-byte measurement below.
     const twoDecimal = serializeNodeReadiness(meta.nodeHarvestReadyAt, 0.05);
     expect(twoDecimal && Object.keys(twoDecimal).length).toBe(GATHER_NODES.length);
     const twoDecimalBytes = JSON.stringify(twoDecimal).length;
-    expect(twoDecimalBytes).toBeGreaterThan(4096);
-    expect(twoDecimalBytes).toBeLessThanOrEqual(8192);
+    expect(twoDecimalBytes).toBeGreaterThan(8192);
+    expect(twoDecimalBytes).toBeLessThanOrEqual(16384);
     // Form ordering, kept live (the QA round): the integer bound above is
     // strictly subsumed by the two-decimal bound, and this is the assertion
     // that says so, so the wider-form premise behind the wire twin's

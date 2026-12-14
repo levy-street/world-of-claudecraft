@@ -106,14 +106,18 @@ describe('gatherNodeTooltipHtml', () => {
     expect(gatherNodeTooltipHtml(model({ type: 'wood', professionId: 'logging' }))).toContain(
       'Ironbark Tree',
     );
-    // Herbs are static nodes in this stage: every tier is named by the base
-    // node-name key, never a per-herb name.
-    for (const tier of [1, 2, 3] as const) {
+    // A herb patch is named for the herb it grows, like a tree for its wood.
+    expect(gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism' }))).toContain(
+      'Sheenleaf',
+    );
+    for (const [herb, name] of [
+      [2, 'Goldleaf'],
+      [3, 'Sunpetal'],
+    ] as const) {
       expect(
-        gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism', tier })),
-      ).toContain('<div class="tt-title">Herb Patch</div>');
+        gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism', herb, tier: herb })),
+      ).toContain(name);
     }
-    expect(hasTranslation('hudChrome.gathering.herbName.1')).toBe(false);
     // The keys exist in the catalog (the hasTranslation floor).
     for (const key of [
       'hudChrome.gathering.nodeName.ore',

@@ -76,7 +76,9 @@ export function gatherNodeTooltipHtml(model: GatherNodeTooltipModel): string {
       ? `hudChrome.gathering.treeName.${model.wood ?? 1}`
       : model.type === 'ore'
         ? `hudChrome.gathering.veinName.${model.ore ?? 1}`
-        : NODE_NAME_KEYS[model.type]) as TranslationKey,
+        : model.type === 'herb'
+          ? `hudChrome.gathering.herbName.${model.herb ?? 1}`
+          : NODE_NAME_KEYS[model.type]) as TranslationKey,
   );
   let html = `<div class="tt-title">${esc(name)}</div>`;
   // The R22 wield arm outranks the tier line: when the model carries a

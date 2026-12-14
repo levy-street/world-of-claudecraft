@@ -8,8 +8,6 @@ import {
   resolveGatherNodePick,
 } from '../src/render/gather_nodes';
 import { NODE_Y_OFFSET, nodeTierScale } from '../src/render/gather_nodes_lookup';
-import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
-import { isSiteNodeType } from '../src/sim/content/site_kinds';
 import { activeGatherNodes } from '../src/sim/data';
 import type { GatherNodeDef, GatherNodeType } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
@@ -62,37 +60,21 @@ function instancedMeshes(group: THREE.Group): THREE.InstancedMesh[] {
 }
 
 describe('gather node rendering', () => {
-  // Trees and veins are site nodes drawn live by the site drawer
-  // (render/wood_trees.ts + site_nodes_layer.ts). This static batched drawer draws
-  // exactly the static kinds (herbs in this stage, the authored GATHER_NODE_ROWS) and
-  // receives no site row at all, so no node is ever drawn twice (once fixed, once live).
-  it('the built-in view draws every static herb row and no site node in either batch-key mode', () => {
-    const staticRows = activeGatherNodes().filter((node) => !isSiteNodeType(node.type));
-    const siteRows = activeGatherNodes().filter((node) => isSiteNodeType(node.type));
-    expect(staticRows.length).toBeGreaterThan(0);
-    expect(siteRows.length).toBeGreaterThan(0);
-    expect(new Set(staticRows.map((node) => node.type))).toEqual(new Set(['herb']));
-    // The static rows are the authored base rows, ids and spots unchanged.
-    // GATHER_TERRAIN_ANCHORS is the authored GATHER_NODE_ROWS table itself.
-    const authoredHerbs = GATHER_TERRAIN_ANCHORS.filter((node) => node.type === 'herb');
-    expect(staticRows.map((node) => node.id).sort()).toEqual(
-      authoredHerbs.map((node) => node.id).sort(),
-    );
+  // Trees, veins and herbs are site nodes drawn live by the site drawer
+  // (render/wood_trees.ts + site_nodes_layer.ts). This static batched drawer
+  // receives no site row at all: building the world's view yields an empty group
+  // in both batch-key modes, so no node is ever drawn twice (once fixed, once live).
+  it('the built-in view draws no site node in either batch-key mode', () => {
+    expect(activeGatherNodes().length).toBeGreaterThan(0);
     for (const mode of ['coarse', 'band'] as const) {
       const view = buildGatherNodes(1, mode);
       expect(view.group.name).toBe('gatherNodes');
-      const meshes = instancedMeshes(view.group);
-      expect(meshes.length).toBeGreaterThan(0);
-      const drawn = meshes.flatMap((mesh) => mesh.userData.gatherNodeIds as string[]);
-      expect(drawn.sort()).toEqual(staticRows.map((node) => node.id).sort());
-      for (const mesh of meshes) expect(mesh.userData.gatherNodeType).toBe('herb');
-      const siteIds = new Set(siteRows.map((node) => node.id));
-      expect(drawn.some((id) => siteIds.has(id))).toBe(false);
-      // The per-frame update keeps every herb batch.
+      expect(view.group.children).toHaveLength(0);
+      // The per-frame update stays a safe no-op over the empty view.
       const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 2_000);
       camera.updateMatrixWorld(true);
-      view.update(camera, sunWithShadow(true), NO_HIDE_REACH);
-      expect(instancedMeshes(view.group)).toHaveLength(meshes.length);
+      view.update(camera, sunWithShadow(true), 100);
+      expect(view.group.children).toHaveLength(0);
     }
   });
 

@@ -40,11 +40,11 @@
 //    game (armorcrafting specializes at skill 75, and the last 50 skill of
 //    the climb is charged the discounted counts).
 // 6. Hours, priced PER MATERIAL on the site engine
-//    (src/sim/professions/wood_trees.ts). Wood and ore nodes are site
+//    (src/sim/professions/wood_trees.ts). Wood, ore and herb nodes are site
 //    nodes: each zone has a fixed number of sites per kind (the GATHER_NODES
 //    rows), a site's node stands for TREE_LIFE_SEC and then rests between
 //    TREE_REST_MIN_SEC and TREE_REST_MAX_SEC, and it stands as ONE grade
-//    rolled from the zone's mix (content/{wood,ore}_sites.ts
+//    rolled from the zone's mix (content/{wood,ore,herb}_sites.ts
 //    *_ZONES[zone].mix), the grade picking the material (*_BY_TIER). A
 //    player may work each standing node once per life (the per-player lock,
 //    meta.nodeHarvestReadyAt, lasts until the node stands again;
@@ -156,6 +156,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { GATHER_NODES } from '../src/sim/content/gather_nodes';
+import { HERB_BY_TIER, HERB_ZONES } from '../src/sim/content/herb_sites';
 import { ORE_BY_TIER, ORE_ZONES } from '../src/sim/content/ore_sites';
 import { craftMaxSkillFor } from '../src/sim/content/professions';
 import { SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
@@ -168,7 +169,6 @@ import {
   requiredReagentCountFor,
   resolveCraftForRecipe,
 } from '../src/sim/professions/crafting';
-import { NODE_HARVEST_TABLE } from '../src/sim/professions/gathering';
 import { NODE_MATERIAL_TABLE, nodeMaterialFor } from '../src/sim/professions/gathering_materials';
 import {
   MAKERS_EMBER_ITEM_ID,
@@ -184,7 +184,6 @@ import {
   TREE_REST_MIN_SEC,
 } from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
-import type { GatherNodeType } from '../src/sim/types';
 
 const CRAFT = 'armorcrafting';
 
@@ -223,7 +222,7 @@ function attunedArmorcrafter(): Attunement {
   return metaOf(sim, sim.playerId).archetype;
 }
 
-type SiteKind = 'wood' | 'ore';
+type SiteKind = 'wood' | 'ore' | 'herb';
 type Grade = 1 | 2 | 3;
 
 /** The site tables per kind, read live: which zones carry sites, each zone's
@@ -239,6 +238,7 @@ const SITE_TABLES: Readonly<
 > = {
   wood: { zones: WOOD_ZONES, byTier: WOOD_BY_TIER },
   ore: { zones: ORE_ZONES, byTier: ORE_BY_TIER },
+  herb: { zones: HERB_ZONES, byTier: HERB_BY_TIER },
 };
 
 /** One site's cycle as one player sees it: a node stands for TREE_LIFE_SEC (and
@@ -247,7 +247,7 @@ const SITE_TABLES: Readonly<
 const SITE_CYCLE_SEC = TREE_LIFE_SEC + (TREE_REST_MIN_SEC + TREE_REST_MAX_SEC) / 2;
 
 interface ZoneSupply {
-  type: GatherNodeType;
+  type: SiteKind;
   zoneId: string;
   /** Harvests of THIS material one player can take here per hour:
    *  sites x mix share x 3600 / SITE_CYCLE_SEC. */
@@ -280,25 +280,6 @@ function supplyOf(itemId: string): readonly ZoneSupply[] {
         type,
         zoneId,
         harvestsPerHour: (sites * (share / 100) * 3600) / SITE_CYCLE_SEC,
-        unitsPerCast: nodeMaterialFor(type, zoneId).qtyByRarity.common,
-      });
-    }
-  }
-  // A kind still on the static path (not in SITE_NODE_TYPES) is priced the base
-  // game's way: every row in the zone respawns on its flat timer.
-  for (const [type, byZone] of Object.entries(NODE_MATERIAL_TABLE) as [
-    GatherNodeType,
-    Record<string, { itemId: string }>,
-  ][]) {
-    if ((SITE_NODE_TYPES as readonly string[]).includes(type)) continue;
-    for (const [zoneId, row] of Object.entries(byZone)) {
-      if (row.itemId !== itemId) continue;
-      const rows = GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type).length;
-      if (rows === 0) continue;
-      out.push({
-        type,
-        zoneId,
-        harvestsPerHour: (rows * 3600) / NODE_HARVEST_TABLE[type].respawnSeconds,
         unitsPerCast: nodeMaterialFor(type, zoneId).qtyByRarity.common,
       });
     }
@@ -735,9 +716,12 @@ describe('armorcrafting mastery derives from the live tables (R13)', () => {
   });
 
   it('the supply model reads the live site engine, not a respawn timer', () => {
-    // Every site kind is priced from its site table; any other kind
-    // NODE_MATERIAL_TABLE grants stays on the static path and is priced by its
-    // flat respawn (supplyOf).
+    // Every material NODE_MATERIAL_TABLE grants comes from a site kind: a
+    // static (non-site) node kind granting a billed material would have a
+    // flat respawn this model does not price, so it must red here first.
+    for (const type of Object.keys(NODE_MATERIAL_TABLE)) {
+      expect(SITE_NODE_TYPES, type).toContain(type);
+    }
     expect(new Set(Object.keys(SITE_TABLES))).toEqual(new Set(SITE_NODE_TYPES));
     // The cycle is the node life plus the MEAN rest, read live: 30 minutes of
     // life and a 2 to 8 minute rest at the time of writing, 2,100 s.

@@ -348,11 +348,9 @@ describe('ncd on the legacy per-tick arm', () => {
     // bytes, the same size as the persist two-decimal record and past the old
     // 8192 pin, so the lower bracket moves with the ceiling. Every node
     // cooling at once is unreachable in play (a realistic map holds about 150
-    // locks, about 5 KB). With herbs on the static path (this stage) the herb
-    // entries carry the 239.95 remaining form: MEASURED 7,538 bytes, back under
-    // 8192, so the bracket is 4096 to 8192 here.
-    expect(payload.length).toBeGreaterThan(4096);
-    expect(payload.length).toBeLessThanOrEqual(8192);
+    // locks, about 5 KB).
+    expect(payload.length).toBeGreaterThan(8192);
+    expect(payload.length).toBeLessThanOrEqual(16384);
     // This payload repeats per player per tick at 20 Hz for a pre-stable
     // client while anything cools: that per-tick repetition is exactly why
     // the stable arm exists, and the load rig measures both arms live.

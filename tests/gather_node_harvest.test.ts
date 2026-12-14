@@ -24,8 +24,8 @@ vi.mock('../server/db', () => ({
 
 import { type ClientSession, GameServer } from '../server/game';
 import { bagCapacity } from '../src/sim/bags';
+import { HERB_BY_TIER, herbTiersOf } from '../src/sim/content/herb_sites';
 import { ORE_BY_TIER, oreTiersOf } from '../src/sim/content/ore_sites';
-import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
 import { WOOD_BY_TIER, woodTiersOf } from '../src/sim/content/wood_sites';
 import { GATHER_NODES, ITEMS, MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
@@ -38,7 +38,6 @@ import {
   MATERIAL_RARITY_MAX_PROFICIENCY,
   NODE_HARVEST_TABLE,
   nodeMaterialFor,
-  STATIC_NODE_RESPAWN_SEC,
 } from '../src/sim/professions/gathering';
 import { materialOfNode } from '../src/sim/professions/site_materials';
 import {
@@ -82,14 +81,11 @@ function mustNode(nodeId: string) {
 // for the rest of the test, draw-free), then teleports a player entity onto where
 // it lives now (or, for a swim-deep waterline spot, the nearest wading spot inside
 // interact range): the shared helpers, also consumed by
-// tests/gather_rare_events.test.ts. Every site fixture names its grade, because a
-// site's grade is live state (the zone mix in content/{ore,wood}_sites.ts) and is
-// also the node's tool tier and its material. Herbs are NOT on the site engine in
-// this stage (SITE_NODE_TYPES): a herb node is a static authored row that always
-// stands at its pos with its authored tier, so it takes no grade and the player
-// just stands on it.
+// tests/gather_rare_events.test.ts. Every fixture names its grade, because a
+// site's grade is live state (the zone mix in content/{ore,wood,herb}_sites.ts)
+// and is also the node's tool tier and its material.
 function teleportOntoNode(sim: Sim, pid: number, nodeId: string, grade: 1 | 2 | 3 = 1) {
-  if (isSiteNodeType(mustNode(nodeId).type)) standSiteNode(sim, nodeId, grade);
+  standSiteNode(sim, nodeId, grade);
   placeAtHarvestSpot(sim, pid, nodeId);
 }
 
@@ -160,11 +156,10 @@ const NODE_ID = siteNodeId('ore', 'eastbrook_vale', 1);
 // material (a grade-1 vein is copper in any zone), not a per-zone row.
 const NODE_MATERIAL = { itemId: ORE_BY_TIER[1] };
 
-// The Mirefen ore fixture site (the old fixed ore_mirefen_t2 vein is gone): each
-// test stands it as an explicit grade. Herbs stay static in this stage, so the
-// Mirefen herb fixture is still the authored tier-2 row herb_mirefen_t2.
+// The Mirefen fixture sites (the old fixed ore_mirefen_t2 / herb_mirefen_t2
+// veins are gone): each test stands them as an explicit grade.
 const MIREFEN_ORE = siteNodeId('ore', 'mirefen_marsh', 1);
-const MIREFEN_HERB = 'herb_mirefen_t2';
+const MIREFEN_HERB = siteNodeId('herb', 'mirefen_marsh', 1);
 
 describe('gather node harvest (#1121)', () => {
   it('a player near a node receives the material item on harvest', () => {
@@ -241,16 +236,12 @@ describe('gather node harvest (#1121)', () => {
     teleportOntoNode(sim, pid, NODE_ID);
     const node = mustNode(NODE_ID);
     const entry = NODE_HARVEST_TABLE[node.type];
-    // On a site kind (wood and ore in this stage) the per-player lock is once
-    // per standing life: respawnSeconds is only its CEILING, a whole tree life
-    // plus one sweep. Herbs are static here and keep the base game's flat
-    // per-player respawn.
-    expect(SITE_NODE_TYPES).toEqual(['wood', 'ore']);
+    // The per-player lock is once per standing life now: respawnSeconds is
+    // only its CEILING, a whole tree life plus one sweep, for every type.
     expect(TREE_CHOP_LOCK_SEC).toBe(30 * 60 + 60);
-    expect(STATIC_NODE_RESPAWN_SEC).toBe(240);
     expect(NODE_HARVEST_TABLE.ore.respawnSeconds).toBe(TREE_CHOP_LOCK_SEC);
     expect(NODE_HARVEST_TABLE.wood.respawnSeconds).toBe(TREE_CHOP_LOCK_SEC);
-    expect(NODE_HARVEST_TABLE.herb.respawnSeconds).toBe(STATIC_NODE_RESPAWN_SEC);
+    expect(NODE_HARVEST_TABLE.herb.respawnSeconds).toBe(TREE_CHOP_LOCK_SEC);
 
     expect(castAndComplete(sim, NODE_ID, pid)).toBe(true);
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(1);
@@ -275,28 +266,6 @@ describe('gather node harvest (#1121)', () => {
     expect(sim.nodeHarvestableByMeFor(NODE_ID, pid)).toBe(true);
     expect(castAndComplete(sim, NODE_ID, pid)).toBe(true);
     expect(sim.countItem(NODE_MATERIAL.itemId, pid)).toBe(2);
-  });
-
-  it('a static herb node keeps the flat per-player respawn: denied inside 240 s, granted after', () => {
-    const HERB = 'herb_eastbrook_1';
-    const sim = makeWorld();
-    const pid = sim.addPlayer('warrior', 'Picker');
-    sim.addItem('gathering_sickle', 1, pid);
-    teleportOntoNode(sim, pid, HERB);
-    // The static row stands at its authored pos, never moved by a site engine.
-    expect(liveNode(sim, HERB).pos).toEqual(mustNode(HERB).pos);
-    const herbMaterial = nodeMaterialFor('herb', 'eastbrook_vale').itemId;
-    expect(castAndComplete(sim, HERB, pid)).toBe(true);
-    expect(sim.countItem(herbMaterial, pid)).toBe(1);
-    const lock = mustMeta(sim, pid).nodeHarvestReadyAt[HERB] - sim.time;
-    expect(lock).toBeGreaterThan(STATIC_NODE_RESPAWN_SEC - 1);
-    expect(lock).toBeLessThanOrEqual(STATIC_NODE_RESPAWN_SEC);
-    expect(sim.harvestNode(HERB, undefined, pid)).toBe(false);
-    sim.time += STATIC_NODE_RESPAWN_SEC + 1;
-    sim.tick();
-    expect(sim.nodeHarvestableByMeFor(HERB, pid)).toBe(true);
-    expect(castAndComplete(sim, HERB, pid)).toBe(true);
-    expect(sim.countItem(herbMaterial, pid)).toBe(2);
   });
 
   it('determinism: the same seed and same sequence of harvests yields the same result', () => {
@@ -601,14 +570,12 @@ describe('gather-completion event for audio (#1729)', () => {
 // The prime directive, inverted by #2343 (the RuneScape rule): tier 1 means
 // "needs the matching TIER-1 tool", never bare hands: a toolless attempt is
 // denied with requiredTier 1 ("no tool owned") and the tier-1 tool restores
-// access. Since the site rework a wood or ore node's tier is the GRADE it stands
-// as (the zone mix in content/{ore,wood}_sites.ts), so the pin is per grade: a
+// access. Since the site rework a node's tier is the GRADE it stands as (the
+// zone mix in content/{ore,wood,herb}_sites.ts), so the pin is per grade: a
 // grade-1 site needs only a tier-1 tool, a grade-2 site a tier-2, a grade-3 site
-// a tier-3. Herbs are static rows in this stage: a herb node's tier is its
-// authored row tier (the _t2/_t3 patches), exactly as on the base game. The id
-// list is LITERAL, never derived from GATHER_NODES (the FIELD_RECIPES tautology
-// lesson): a renamed site or row reds this pin decisively.
-describe('the RuneScape rule (#2343): a node needs the tool of its tier (site grade or static row tier)', () => {
+// a tier-3. The id list is LITERAL, never derived from GATHER_NODES (the
+// FIELD_RECIPES tautology lesson): a renamed site reds this pin decisively.
+describe('the RuneScape rule (#2343): a node needs the tool of the grade it stands as', () => {
   const GRADE_ONE_SITE_IDS = [
     'ore_eastbrook_1',
     'ore_eastbrook_2',
@@ -646,9 +613,7 @@ describe('the RuneScape rule (#2343): a node needs the tool of its tier (site gr
     herb: 'herbalism',
   } as const;
 
-  // The wood and ore ids are sites stood at grade 1; the herb ids are the
-  // static tier-1 rows (teleportOntoNode stands nothing for them).
-  it('all 18 starter-strip nodes at tier 1: bare hands deny with requiredTier 1 and zero draws, the tier-1 tool grants', () => {
+  it('all 18 starter-strip sites stood at grade 1: bare hands deny with requiredTier 1 and zero draws, the tier-1 tool grants', () => {
     expect(GRADE_ONE_SITE_IDS).toHaveLength(18);
     const sim = makeWorld();
     const pid = sim.addPlayer('warrior', 'BareHands');
@@ -699,23 +664,16 @@ describe('the RuneScape rule (#2343): a node needs the tool of its tier (site gr
     }
   });
 
-  it('the ladder follows the node tier: tier N denies a tier N-1 tool with requiredTier N and grants a tier N tool', () => {
-    // Each kind states its stage-correct source of tier explicitly: wood and
-    // ore are ONE site stood as each grade; herb is static, so each tier is
-    // its own authored row (tier 1 plain, the _t2 and _t3 patches).
-    const NODE_BY_TYPE_AND_TIER = {
-      ore: { 1: 'ore_mirefen_1', 2: 'ore_mirefen_1', 3: 'ore_mirefen_1' },
-      wood: { 1: 'wood_mirefen_1', 2: 'wood_mirefen_1', 3: 'wood_mirefen_1' },
-      herb: { 1: 'herb_mirefen_1', 2: 'herb_mirefen_t2', 3: 'herb_thornpeak_t3' },
+  it('the ladder follows the standing grade: grade N denies a tier N-1 tool with requiredTier N and grants a tier N tool', () => {
+    const SITE_BY_TYPE = {
+      ore: 'ore_mirefen_1',
+      wood: 'wood_mirefen_1',
+      herb: 'herb_mirefen_1',
     } as const;
-    expect(isSiteNodeType('ore')).toBe(true);
-    expect(isSiteNodeType('wood')).toBe(true);
-    expect(isSiteNodeType('herb')).toBe(false);
     for (const type of ['ore', 'wood', 'herb'] as const) {
       for (const grade of [1, 2, 3] as const) {
-        const label = `${type} tier ${grade}`;
-        const id = NODE_BY_TYPE_AND_TIER[type][grade];
-        if (type === 'herb') expect(mustNode(id).tier, label).toBe(grade);
+        const label = `${type} grade ${grade}`;
+        const id = SITE_BY_TYPE[type];
         const professionId = PROFESSION_BY_NODE_TYPE[type];
         const sim = makeWorld();
         const pid = sim.addPlayer('warrior', 'Ladder');
@@ -754,15 +712,13 @@ describe('the RuneScape rule (#2343): a node needs the tool of its tier (site gr
     }
   });
 
-  it('wood and ore grades come from the zone mix with tier-1 site rows; herbs keep the static _t2/_t3 ramp', () => {
-    // Replaces the "only the _t2/_t3 veins carry tier 2 or higher" pin for the
-    // site kinds: their ramp is the per-zone grade MIX now, spelled out
-    // literally so a mix edit reds here rather than silently moving which
-    // tools a zone asks for. Eastbrook and Mirefen can stand at grade 1 (a
-    // tier-1 tool works some of their sites), Thornpeak never does. Herbs are
-    // static in this stage and keep the base pin: only the _t2/_t3 patches
-    // carry tier 2 or higher.
-    for (const tiersOf of [oreTiersOf, woodTiersOf]) {
+  it('grades come from the zone mix, the static rows carry tier 1, and the old fixed _t2/_t3 ids are gone', () => {
+    // Replaces the "only the _t2/_t3 veins carry tier 2 or higher" pin: the
+    // ramp is the per-zone grade MIX now, spelled out literally so a mix edit
+    // reds here rather than silently moving which tools a zone asks for.
+    // Eastbrook and Mirefen can stand at grade 1 (a tier-1 tool works some of
+    // their sites), Thornpeak never does.
+    for (const tiersOf of [oreTiersOf, woodTiersOf, herbTiersOf]) {
       expect(tiersOf('eastbrook_vale')).toEqual([1, 2]);
       expect(tiersOf('mirefen_marsh')).toEqual([1, 2]);
       expect(tiersOf('thornpeak_heights')).toEqual([2, 3]);
@@ -770,33 +726,17 @@ describe('the RuneScape rule (#2343): a node needs the tool of its tier (site gr
     // A grade is also the material: the same ladder for every zone.
     expect(ORE_BY_TIER).toEqual({ 1: 'copper_ore', 2: 'iron_ore', 3: 'thorium_ore' });
     expect(WOOD_BY_TIER).toEqual({ 1: 'ironbark_log', 2: 'ashwood_log', 3: 'elderwood_log' });
-    // A site row's own tier is a placeholder (the live tier is the grade), so
-    // every row above tier 1 is a static herb patch.
-    expect(
-      GATHER_NODES.filter((n) => n.tier !== 1)
-        .map((n) => n.id)
-        .sort(),
-    ).toEqual([
-      'herb_mirefen_t2',
-      'herb_mirefen_t2b',
-      'herb_thornpeak_t2',
-      'herb_thornpeak_t2b',
-      'herb_thornpeak_t3',
-      'herb_thornpeak_t3b',
-    ]);
-    // The static herb material is still the zone table's, not a grade ladder.
-    expect(nodeMaterialFor('herb', 'mirefen_marsh').itemId).toBe('goldleaf_herb');
+    expect(HERB_BY_TIER).toEqual({ 1: 'silverleaf_herb', 2: 'goldleaf_herb', 3: 'sunpetal_herb' });
+    // The row's own tier is a placeholder: the live tier is the grade.
+    expect(GATHER_NODES.filter((n) => n.tier !== 1).map((n) => n.id)).toEqual([]);
     expect(
       GATHER_NODES.filter((n) => n.type === 'ore' && n.zoneId === 'eastbrook_vale').map(
         (n) => n.id,
       ),
     ).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `ore_eastbrook_${n}`));
-    for (const retired of ['ore_mirefen_t2', 'wood_thornpeak_t3']) {
+    for (const retired of ['ore_mirefen_t2', 'herb_mirefen_t2', 'wood_thornpeak_t3']) {
       expect(gatherNodeById(retired), retired).toBeUndefined();
     }
-    // The static herb rows are still authored as on the base game.
-    expect(gatherNodeById('herb_mirefen_t2')?.tier).toBe(2);
-    expect(gatherNodeById('herb_thornpeak_t3')?.tier).toBe(3);
   });
 });
 
@@ -1267,7 +1207,7 @@ describe('fine material grades on the live harvest path', () => {
     const meta = mustMeta(sim, pid);
     meta.gatheringProficiency.herbalism = TIER2_TOOL_WIELD_PROFICIENCY;
     meta.gatheringProficiency.mining = TIER3_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, MIREFEN_HERB);
+    teleportOntoNode(sim, pid, MIREFEN_HERB, 2);
     expect(castAndComplete(sim, MIREFEN_HERB, pid)).toBe(true);
 
     // The sickle is AT the material tier, so the plain grade, and the pick's
@@ -1285,7 +1225,7 @@ describe('fine material grades on the live harvest path', () => {
     sim.addItem('silverleaf_sickle', 1, pid); // herbalism tier 3
     // The tier-3 sickle must wield (R22).
     mustMeta(sim, pid).gatheringProficiency.herbalism = TIER3_TOOL_WIELD_PROFICIENCY;
-    teleportOntoNode(sim, pid, MIREFEN_HERB);
+    teleportOntoNode(sim, pid, MIREFEN_HERB, 2);
     expect(castAndComplete(sim, MIREFEN_HERB, pid)).toBe(true);
 
     expect(sim.countItem('fine_goldleaf_herb', pid)).toBeGreaterThanOrEqual(1);

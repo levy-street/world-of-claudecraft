@@ -2227,6 +2227,7 @@ export const MEDIA_ASSETS: Record<string, string> =
   "models/tools/screwdriver_b_short.glb": "/media/models/tools/screwdriver_b_short.b552bb685de7.glb",
   "models/tools/screwdriver_b_short_color.glb": "/media/models/tools/screwdriver_b_short_color.18cdf454cbb7.glb",
   "models/tools/shovel.glb": "/media/models/tools/shovel.7e9b866eb89e.glb",
+  "models/tools/sickle.glb": "/media/models/tools/sickle.fb01fabffe75.glb",
   "models/tools/tongs.glb": "/media/models/tools/tongs.b005d34cdb95.glb",
   "models/tools/torch.glb": "/media/models/tools/torch.95a30bd2454f.glb",
   "models/tools/torch_burnt.glb": "/media/models/tools/torch_burnt.7faaa5b6acda.glb",

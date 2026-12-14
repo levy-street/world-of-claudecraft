@@ -1,6 +1,6 @@
-// Draws the choppable trees and the mineable veins
+// Draws the choppable trees, the mineable veins and the herb patches
 // (sim/professions/wood_trees.ts): one instanced mesh per grade for the standing nodes
-// and one for the spent ones (stumps, rubble), each holding only what is in reach of the camera. Which node
+// and one for the spent ones (stumps, rubble, picked patches), each holding only what is in reach of the camera. Which node
 // stands where, and which one THIS player has already worked, are actionable, so
 // nothing here reads a graphics tier.
 //
@@ -18,6 +18,7 @@ import { activeGatherNodes, GATHER_NODES } from '../sim/data';
 import type { GatherNodeDef } from '../sim/types';
 import { terrainHeight } from '../sim/world';
 import { GFX, surfaceMat } from './gfx';
+import { buildHerbGeometry, buildHerbPickedGeometry } from './herb_models';
 import { GLINT_REACH_YD } from './ore_glint_core';
 import { OreGlints } from './ore_glints';
 import { type OreVeinDetail, oreVeinDetailFor } from './ore_vein_detail_core';
@@ -41,10 +42,15 @@ const SINK = 0.06;
 export const WOOD_TREE_SCALE = 1;
 /** A vein's model is already built at its size (ore_vein_models.ts). */
 export const ORE_VEIN_SCALE = 1;
+/** A herb is drawn half again its model's size: about waist high on a player, so a
+ *  patch stands out of the meadow's own grass and flowers. */
+export const HERB_SCALE = 1.45;
 const FALL_SEC = 1.15;
 const LIE_SEC = 0.7;
 const FADE_SEC = 0.5;
 const CRUMBLE_SEC = 0.85;
+/** A picked herb draws down into its mound. */
+const PLUCK_SEC = 0.6;
 const SHUDDER_SEC = 0.35;
 /** Room in each mesh for nodes in mid-exit beside the standing ones. */
 const FALLING_MAX = 4;
@@ -74,8 +80,9 @@ interface SiteNodeKind {
   standing(tier: WoodTier): THREE.BufferGeometry;
   spent(tier: WoodTier): THREE.BufferGeometry;
   grade(node: GatherNodeDef): WoodTier;
-  /** How the node leaves as the viewer finishes it: a tree falls, a vein crumbles. */
-  readonly exit: 'fall' | 'crumble';
+  /** How the node leaves as the viewer finishes it: a tree falls, a vein crumbles, a
+   *  herb is drawn down into its mound. */
+  readonly exit: 'fall' | 'crumble' | 'pluck';
   /** Glints per vein (ore_glints.ts); 0 for trees. */
   readonly glints: number;
   /** What the meshes draw with; omitted, one shared flat vertex-coloured surface. A
@@ -137,6 +144,19 @@ const oreKind = (detail: OreVeinDetail): SiteNodeKind => ({
   },
 });
 
+const HERB_KIND: SiteNodeKind = {
+  type: 'herb',
+  name: 'herbPatches',
+  spentName: 'herbPicked',
+  scale: HERB_SCALE,
+  footRadius: 0.55,
+  standing: buildHerbGeometry,
+  spent: buildHerbPickedGeometry,
+  grade: (node) => node.herb ?? 1,
+  exit: 'pluck',
+  glints: 0,
+};
+
 export interface WoodTreesWorld {
   readonly gatherNodes?: readonly GatherNodeDef[];
   nodeHarvestableByMe?(nodeId: string): boolean;
@@ -160,6 +180,10 @@ export interface WoodTreesView {
 
 export function buildWoodTrees(seed: number): WoodTreesView {
   return buildSiteNodes(seed, WOOD_KIND);
+}
+
+export function buildHerbPatches(seed: number): WoodTreesView {
+  return buildSiteNodes(seed, HERB_KIND);
 }
 
 /** The veins, built at the detail of the STATIC preset the player chose (read once,
@@ -275,7 +299,12 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
     mesh.userData.gatherNodeIds[mesh.count] = id;
     mesh.count++;
   };
-  const exitSec = kind.exit === 'fall' ? FALL_SEC + LIE_SEC + FADE_SEC : CRUMBLE_SEC;
+  const exitSec =
+    kind.exit === 'fall'
+      ? FALL_SEC + LIE_SEC + FADE_SEC
+      : kind.exit === 'pluck'
+        ? PLUCK_SEC
+        : CRUMBLE_SEC;
 
   const rebuild = (isSpent: (id: string) => boolean): void => {
     for (const mesh of meshes) {
@@ -301,6 +330,15 @@ function buildSiteNodes(seed: number, kind: SiteNodeKind): WoodTreesView {
     }
     for (const f of falling) {
       const size = sizeOf(f.node);
+      if (kind.exit === 'pluck') {
+        // A quick tug upward, then the plant draws down into its mound.
+        const e = Math.min(1, f.t / PLUCK_SEC);
+        const tug = Math.sin(Math.min(1, e * 3) * Math.PI) * 0.08;
+        placeInto(m4, f.node, size * (1 - e * e * 0.95));
+        seat(m4, f.node, tug * size - e * e * 0.25 * size);
+        put(standing[kind.grade(f.node) - 1], m4, f.node.id);
+        continue;
+      }
       if (kind.exit === 'crumble') {
         // A last shiver, then the boulder settles into its own rubble.
         const e = Math.min(1, f.t / CRUMBLE_SEC);

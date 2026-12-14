@@ -128,17 +128,13 @@ describe('professions graphics fairness (actionable surfaces stay preset-identic
     // draw-call diet: resolve each node to (batch, instance index) through
     // the same userData.gatherNodeIds list the raycast resolver uses.
     //
-    // Wood and ore are on the site engine now (content/site_kinds.ts) and drawn by
-    // the site drawer (render/wood_trees.ts), so the shipped static view holds herbs
-    // only. The ladder stays the batcher's contract for any static kind, so the
-    // batcher is driven directly with two staged rows of different tiers and a
+    // Every shipped kind is on the site engine now (content/site_kinds.ts) and drawn
+    // by the site drawer (render/wood_trees.ts), so the shipped static view is empty
+    // (pinned below). The ladder stays the batcher's contract for any static kind, so
+    // the batcher is driven directly with two staged rows of different tiers and a
     // template sunk half below its origin (a non-zero minY to compensate).
     const seed = 20260730;
-    const staticIds = buildGatherNodes(seed).group.children.flatMap(
-      (c) => (c.userData.gatherNodeIds as string[] | undefined) ?? [],
-    );
-    expect(staticIds.length).toBeGreaterThan(0);
-    for (const id of staticIds) expect(id.startsWith('herb_'), id).toBe(true);
+    expect(buildGatherNodes(seed).group.children).toHaveLength(0);
     const ore = GATHER_NODES.filter((n) => n.type === 'ore');
     const t1 = { ...ore[0], id: 'ladder_t1', tier: 1 };
     const t2 = { ...ore[1], id: 'ladder_t2', tier: 2 };

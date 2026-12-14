@@ -288,8 +288,7 @@ describe('sim-level node access gating (Professions 2.0)', () => {
   const T2_ORE = siteNodeId('ore', 'mirefen_marsh'); // grade 2: iron
   const T3_ORE = siteNodeId('ore', 'thornpeak_heights'); // grade 3: osmium (thorium_ore)
   const T2_WOOD = siteNodeId('wood', 'thornpeak_heights'); // grade 2: ashwood
-  // Herbs stay on the static path this stage: the base game's authored tier-2 row.
-  const T2_HERB = 'herb_mirefen_t2'; // tier 2: goldleaf
+  const T2_HERB = siteNodeId('herb', 'mirefen_marsh'); // grade 2: goldleaf
   const GRADE: Record<string, 1 | 2 | 3> = {
     [T1_ORE]: 1,
     [T2_ORE]: 2,

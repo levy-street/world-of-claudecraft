@@ -138,7 +138,9 @@ function nodesSection(g: GuideProfGathering): string {
           ? paras('guide.profPages.nodesNoteTrees')
           : g.id === 'mining'
             ? paras('guide.profPages.nodesNoteVeins')
-            : paras('guide.profPages.nodesNote', {
+            : g.id === 'herbalism'
+              ? paras('guide.profPages.nodesNoteHerbs')
+              : paras('guide.profPages.nodesNote', {
                 respawn: formatNumber(g.respawnSeconds ?? 0),
               })
       }

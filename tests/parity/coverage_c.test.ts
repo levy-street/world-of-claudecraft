@@ -671,15 +671,15 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     // against that ore decides: fine at the grade-2 vein (tier-3 pick strictly
     // above iron's rung 2) and at the grade-1 vein (strictly above copper),
     // plain at the grade-3 vein (the pick only MATCHES osmium's rung), plain
-    // at the static tier-2 herb patch (the tier-2 sickle only MATCHES
-    // goldleaf's rung, and the pick is the wrong profession).
+    // at the herb patch (the tier-2 sickle only MATCHES goldleaf's rung, and
+    // the pick is the wrong profession).
     const gathers = ev.filter((e) => e.type === 'gatherResult');
     expect(gathers).toHaveLength(4);
     expect(gathers.map((e) => [e.nodeId, e.itemId])).toEqual([
       ['ore_mirefen_1', 'fine_iron_ore'],
       ['ore_mirefen_2', 'fine_copper_ore'],
       ['ore_thornpeak_1', 'thorium_ore'],
-      ['herb_mirefen_t2', 'goldleaf_herb'],
+      ['herb_mirefen_1', 'goldleaf_herb'],
     ]);
 
     // No harvest was refused for standing in the wrong place: the exact

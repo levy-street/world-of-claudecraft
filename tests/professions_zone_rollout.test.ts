@@ -28,12 +28,12 @@ import {
 } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
 import { FARM_PATTERN_ITEMS } from '../src/sim/content/farm_patterns';
+import { HERB_ZONES } from '../src/sim/content/herb_sites';
 import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
 import { ORE_ZONES } from '../src/sim/content/ore_sites';
 import { GATHERING_PROFESSIONS, STATIONS } from '../src/sim/content/professions';
 import { ALL_RECIPES, FARM_RECIPES, HOE_RECIPES } from '../src/sim/content/recipes';
-import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
 import { WOOD_ZONES } from '../src/sim/content/wood_sites';
 import { ZONE1_NPCS } from '../src/sim/content/zone1';
 import { ZONE2_NPCS } from '../src/sim/content/zone2';
@@ -155,43 +155,32 @@ describe('the R37 professions zone-rollout guard', () => {
         `${zoneId} ships nodes by its row but has none`,
       ).toBeGreaterThan(0);
     }
-    // The starter shape EXACTLY, per kind and per zone. Stated per kind because
-    // the kinds differ in this build. Trees and veins are on the site engine
-    // (content/site_kinds.ts): the authored kits gave way to eight sites per
-    // zone (content/{wood,ore}_sites.ts). Herbs are still the authored static
-    // rows, so they keep the base kit: two per zone, six in willowfen,
-    // galecrest and farshore_isle after the phase 20 density pass
-    // (docs/design/professions-tuning-packet-review.md, Q9 and Q12). The
-    // ledger rows stay 'starter' either way (density is not rollout: a
-    // 'complete' flip also demands a crafting station, catch tables in every
-    // band, and the rest of the checklist below). The pin stays per zone and
-    // per kind, so a zone silently losing its herbs while keeping ore must
-    // still red here.
-    expect(SITE_NODE_TYPES).toEqual(['wood', 'ore']);
-    const STARTER_SITES_PER_KIND = 8;
-    const STARTER_HERBS_PER_ZONE: Readonly<Record<string, number>> = {
-      veiled_hollow: 2,
-      drakelands: 2,
-      frostveil: 2,
-      amberfall: 2,
-      willowfen: 6,
-      nightbloom: 2,
-      wraithwood: 2,
-      palmreach: 2,
-      evergarden: 2,
-      galecrest: 6,
-      farshore_isle: 6,
+    // The starter shape EXACTLY, per type and per zone. The authored kits (two
+    // per type, six in willowfen, galecrest and farshore_isle after the phase 20
+    // density pass) gave way to the site rework: every gathering zone now has
+    // eight tree, vein and herb sites (content/{wood,ore,herb}_sites.ts), while
+    // the ledger rows stay 'starter' (density is not rollout: a 'complete' flip
+    // also demands a crafting station, catch tables in every band, and the rest
+    // of the checklist below). The pin stays per zone and per type, so a zone
+    // silently losing its herbs while keeping ore must still red here.
+    const STARTER_NODES_PER_TYPE: Readonly<Record<string, number>> = {
+      veiled_hollow: 8,
+      drakelands: 8,
+      frostveil: 8,
+      amberfall: 8,
+      willowfen: 8,
+      nightbloom: 8,
+      wraithwood: 8,
+      palmreach: 8,
+      evergarden: 8,
+      galecrest: 8,
+      farshore_isle: 8,
     };
-    expect(new Set(Object.keys(STARTER_HERBS_PER_ZONE))).toEqual(STARTER_ZONES);
-    const starterCount = (zoneId: string, type: (typeof GATHER_NODE_TYPES)[number]) => {
-      if (type === 'wood') return STARTER_SITES_PER_KIND;
-      if (type === 'ore') return STARTER_SITES_PER_KIND;
-      return STARTER_HERBS_PER_ZONE[zoneId];
-    };
+    expect(new Set(Object.keys(STARTER_NODES_PER_TYPE))).toEqual(STARTER_ZONES);
     for (const zoneId of STARTER_ZONES) {
       for (const type of GATHER_NODE_TYPES) {
         const ofType = GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type);
-        expect(ofType.length, `${zoneId} ${type} starter kit`).toBe(starterCount(zoneId, type));
+        expect(ofType.length, `${zoneId} ${type} starter kit`).toBe(STARTER_NODES_PER_TYPE[zoneId]);
       }
     }
   });
@@ -325,25 +314,17 @@ describe('the new-zone checklist: every complete zone arrives mechanically whole
     return zone;
   };
   const nodesIn = (zoneId: string) => GATHER_NODES.filter((n) => n.zoneId === zoneId);
-  // A zone's tier, read per kind. A site kind (trees and veins here) reads the
-  // grade its sites stand as most of the time (the site mixes,
-  // content/{wood,ore}_sites.ts): Eastbrook 1 with a rare 2, Mirefen mostly 2,
-  // Thornpeak mostly 3. A static kind (herbs here) reads its authored rows'
-  // highest tier, the base rule. The zone tier is the highest of the kinds.
-  const SITE_MIXES = { wood: WOOD_ZONES, ore: ORE_ZONES } as const;
-  const kindTierOf = (zoneId: string, type: (typeof GATHER_NODE_TYPES)[number]): number => {
-    if (type === 'wood' || type === 'ore') {
-      const mix = SITE_MIXES[type][zoneId]?.mix ?? [100, 0, 0];
-      return mix.indexOf(Math.max(...mix)) + 1;
-    }
-    return Math.max(
-      ...nodesIn(zoneId)
-        .filter((n) => n.type === type)
-        .map((n) => n.tier),
-    );
-  };
+  // A zone's tier is the grade its trees, veins and herbs stand as most of the time
+  // (the site mixes, content/{wood,ore,herb}_sites.ts): Eastbrook 1 with a rare 2,
+  // Mirefen mostly 2, Thornpeak mostly 3. The highest of the three kinds.
+  const SITE_MIXES = { wood: WOOD_ZONES, ore: ORE_ZONES, herb: HERB_ZONES } as const;
   const zoneTierOf = (zoneId: string) =>
-    Math.max(...GATHER_NODE_TYPES.map((type) => kindTierOf(zoneId, type)));
+    Math.max(
+      ...GATHER_NODE_TYPES.map((type) => {
+        const mix = SITE_MIXES[type][zoneId]?.mix ?? [100, 0, 0];
+        return mix.indexOf(Math.max(...mix)) + 1;
+      }),
+    );
   const landTools = Object.entries(ITEMS).filter(
     ([, def]) => def.use?.type === 'gatherTool' && def.use.professionId !== 'fishing',
   );
@@ -361,32 +342,16 @@ describe('the new-zone checklist: every complete zone arrives mechanically whole
       for (const type of GATHER_NODE_TYPES) {
         const ofType = nodesIn(zoneId).filter((n) => n.type === type);
         expect(ofType.length, `${zoneId} ${type} circuit floor`).toBeGreaterThanOrEqual(6);
-        if (isSiteNodeType(type)) {
-          // A site kind: the entry rung is the lowest grade the zone's sites stand
-          // as. Eastbrook and Mirefen keep grade 1 (any tool); Thornpeak's mix
-          // (0/15/85) starts at grade 2 by design, a tier-2 tool at 40 skill,
-          // under the gathering cap.
-          const grades = siteGradesOf({ type, zoneId });
-          const entry = Math.min(...grades.map((g) => g ?? 1));
-          expect(entry, `${zoneId} ${type} entry rung`).toBe(
-            zoneId === 'thornpeak_heights' ? 2 : 1,
-          );
-          expect(
-            grades.includes(zoneTier as 1 | 2 | 3),
-            `${zoneId} ${type} sites must stand as the zone tier`,
-          ).toBe(true);
-        } else {
-          // A static kind (herbs): the base rule. A tier-1 entry node in every
-          // zone, and the zone tier carried by a real authored row.
-          expect(
-            ofType.some((n) => n.tier === 1),
-            `${zoneId} ${type} needs a tier-1 entry node`,
-          ).toBe(true);
-          expect(
-            ofType.some((n) => n.tier === zoneTier),
-            `${zoneId} ${type} tier assignment must be carried by a real node`,
-          ).toBe(true);
-        }
+        // The entry rung is the lowest grade the zone's sites stand as. Eastbrook and
+        // Mirefen keep grade 1 (any tool); Thornpeak's mix (0/15/85) starts at grade
+        // 2 by design, a tier-2 tool at 40 skill, under the gathering cap.
+        const grades = siteGradesOf({ type, zoneId });
+        const entry = Math.min(...grades.map((g) => g ?? 1));
+        expect(entry, `${zoneId} ${type} entry rung`).toBe(zoneId === 'thornpeak_heights' ? 2 : 1);
+        expect(
+          grades.includes(zoneTier as 1 | 2 | 3),
+          `${zoneId} ${type} sites must stand as the zone tier`,
+        ).toBe(true);
       }
     }
   });

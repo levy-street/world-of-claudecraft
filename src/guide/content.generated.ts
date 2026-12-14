@@ -19515,18 +19515,39 @@ export const GUIDE_PROF_GATHERING: GuideProfGathering[] = [
         "zone": "Eastbrook Vale",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 7,
         "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "Eastbrook Vale",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 1,
+        "material": "Goldleaf Herb"
       },
       {
         "zone": "Mirefen Marsh",
         "tier": 1,
         "toolTier": 1,
-        "count": 4,
-        "material": "Goldleaf Herb"
+        "count": 2,
+        "material": "Sheenleaf Herb"
       },
       {
         "zone": "Mirefen Marsh",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 6,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Amberfall",
+        "tier": 1,
+        "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Amberfall",
         "tier": 2,
         "toolTier": 2,
         "count": 2,
@@ -19534,104 +19555,229 @@ export const GUIDE_PROF_GATHERING: GuideProfGathering[] = [
       },
       {
         "zone": "The Amberfall",
-        "tier": 1,
-        "toolTier": 1,
-        "count": 2,
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Drakelands",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Drakelands",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Drakelands",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Evergarden",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Evergarden",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Evergarden",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Farshore",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 7,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Farshore",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 1,
         "material": "Goldleaf Herb"
       },
       {
         "zone": "The Frostveil Reach",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Frostveil Reach",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Frostveil Reach",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Galecrest",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Galecrest",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Galecrest",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Nightbloom",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Nightbloom",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Nightbloom",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Palmreach",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Palmreach",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Palmreach",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Veiled Hollow",
         "tier": 1,
         "toolTier": 1,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Veiled Hollow",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Veiled Hollow",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Willowfen",
         "tier": 1,
         "toolTier": 1,
-        "count": 6,
+        "count": 1,
+        "material": "Sheenleaf Herb"
+      },
+      {
+        "zone": "The Willowfen",
+        "tier": 2,
+        "toolTier": 2,
+        "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Willowfen",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "The Wraithwood",
         "tier": 1,
         "toolTier": 1,
-        "count": 2,
-        "material": "Sunpetal Herb"
+        "count": 1,
+        "material": "Sheenleaf Herb"
       },
       {
-        "zone": "Thornpeak Heights",
-        "tier": 1,
-        "toolTier": 1,
+        "zone": "The Wraithwood",
+        "tier": 2,
+        "toolTier": 2,
         "count": 2,
+        "material": "Goldleaf Herb"
+      },
+      {
+        "zone": "The Wraithwood",
+        "tier": 3,
+        "toolTier": 3,
+        "count": 5,
         "material": "Sunpetal Herb"
       },
       {
         "zone": "Thornpeak Heights",
         "tier": 2,
         "toolTier": 2,
-        "count": 2,
-        "material": "Sunpetal Herb"
+        "count": 1,
+        "material": "Goldleaf Herb"
       },
       {
         "zone": "Thornpeak Heights",
         "tier": 3,
         "toolTier": 3,
-        "count": 2,
+        "count": 7,
         "material": "Sunpetal Herb"
       }
-    ],
-    "respawnSeconds": 240
+    ]
   },
   {
     "id": "fishing",

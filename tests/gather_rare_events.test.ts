@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { freshAccountLedger } from '../src/sim/account_ledger';
 import { bagCapacity } from '../src/sim/bags';
 import { GATHER_NODE_TYPES, GATHER_NODES } from '../src/sim/content/gather_nodes';
-import { isSiteNodeType } from '../src/sim/content/site_kinds';
 import { DUNGEON_X_THRESHOLD, zoneAt } from '../src/sim/data';
 import {
   announceGatherRareEvent,
@@ -53,10 +52,8 @@ function mustNode(nodeId: string) {
   return node;
 }
 
-// Trees and veins are site nodes (professions/wood_trees.ts): what one gives is its
-// standing GRADE, not its zone. Herbs are NOT on the site engine in this stage: a herb
-// node is a static authored row that always stands at its pos and yields its zone
-// herb, so the herb fixtures below just stand on it. The unit fixtures below read a node the
+// Trees, veins and herb patches are site nodes (professions/wood_trees.ts): what one
+// gives is its standing GRADE, not its zone. The unit fixtures below read a node the
 // way a standing grade-1 one looks (asSiteGrade is the same shaper the live decoder
 // uses), so the yield is the tier-1 material whatever the zone mix would roll.
 function gradeOneNode(nodeId: string) {
@@ -66,15 +63,8 @@ function gradeOneNode(nodeId: string) {
 // The Sim fixtures stand the site node on its first surveyed spot as grade 1 and
 // hold it there (standSiteNode, draw-free), then teleport onto where it LIVES.
 // Without the hold a fresh world rolls each site's grade from its zone mix, and a
-// grade-2 vein would refuse the tier-1 pick these hunts carry. A static herb row has
-// no grade to hold: the player stands on its authored pos (the base path).
+// grade-2 vein would refuse the tier-1 pick these hunts carry.
 function standGradeOne(sim: Sim, pid: number, nodeId: string) {
-  const row = mustNode(nodeId);
-  if (!isSiteNodeType(row.type)) {
-    expect(row.type).toBe('herb');
-    placeAtHarvestSpot(sim, pid, nodeId);
-    return row;
-  }
   const live = standSiteNode(sim, nodeId, 1, 0);
   expect(live.tier).toBe(1);
   placeAtHarvestSpot(sim, pid, nodeId);

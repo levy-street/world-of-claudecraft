@@ -817,7 +817,7 @@ export function completeGatherCast(ctx: SimContext, p: Entity, meta: PlayerMeta)
     ctx.error(meta.entityId, 'This resource node has not respawned for you yet.');
     return;
   }
-  // A chopped tree or mined vein stays spent for this player until it
+  // A chopped tree, mined vein or picked herb stays spent for this player until it
   // stands again.
   if (isSiteNodeId(node.id)) {
     meta.nodeHarvestReadyAt[node.id] = ctx.time + ctx.woodTrees.secondsLeft(node.id, ctx.tickCount);

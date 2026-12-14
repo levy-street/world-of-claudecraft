@@ -164,9 +164,8 @@ describe('harvest tier classification (R31)', () => {
       for (const grade of grades) {
         const itemId = materialOfNode(asSiteGrade(node, grade)).itemId;
         for (const given of [itemId, `fine_${itemId}`]) {
-          // A static row (no grade) counts under its own tier, whatever it gave.
           expect(harvestTierForNode(node.id, given), `${node.id} gave ${given}`).toBe(
-            String(grade ?? node.tier),
+            String(grade),
           );
         }
         seen.add(harvestTierForNode(node.id, itemId));
@@ -188,15 +187,15 @@ describe('harvest tier classification (R31)', () => {
     }
   });
 
-  it('counts a site harvest under the grade of the log or ore it gave', () => {
+  it('counts a site harvest under the grade of the log, ore or herb it gave', () => {
     // A site node's grade is live state (professions/wood_trees.ts), so the row's
     // own tier cannot name it: the granted item does, either grade of it.
     const herbSite = GATHER_NODES.find((n) => n.type === 'herb');
     const oreSite = GATHER_NODES.find((n) => n.type === 'ore');
     const woodSite = GATHER_NODES.find((n) => n.type === 'wood');
     if (!herbSite || !oreSite || !woodSite) throw new Error('missing site rows');
-    // Herbs stay on the static path: a herb row counts under its own tier.
-    expect(harvestTierForNode(herbSite.id, 'goldleaf_herb')).toBe(String(herbSite.tier));
+    expect(harvestTierForNode(herbSite.id, 'goldleaf_herb')).toBe('2');
+    expect(harvestTierForNode(herbSite.id, 'fine_sunpetal_herb')).toBe('3');
     expect(harvestTierForNode(oreSite.id, 'iron_ore')).toBe('2');
     expect(harvestTierForNode(woodSite.id, 'fine_ashwood_log')).toBe('2');
     // An item that names no grade falls back to the row's own tier.

@@ -19,17 +19,14 @@
 // world, so validating them at any other seed would be checking placements
 // against terrain that never ships.
 //
-// SITE NODES AND STATIC NODES. The kinds on the site engine
-// (content/site_kinds.ts SITE_NODE_TYPES: trees and veins) no longer sit on fixed
-// authored coordinates. Every GATHER_NODES row of those kinds is a SITE (eight of
-// each kind per zone, content/{wood,ore}_sites.ts), and its node stands on one of
-// the site's surveyed spots (content/{wood,ore}_site_spots.ts) for a while, then
-// rests and comes back on another (professions/wood_trees.ts). A site row's `pos`
-// is only its first spot. Herb patches are NOT on the engine: they keep the
-// authored static rows (content/gather_nodes.ts GATHER_NODE_ROWS), always standing
-// at their `pos`. So every physical arm below sweeps PLACES: every surveyed spot of
-// every site plus every static row's own `pos`, the whole set of places a player
-// can ever find a node standing. The old wood and ore static rows live on only as
+// SITE NODES. Trees, veins and herb patches no longer sit on fixed authored
+// coordinates. Every GATHER_NODES row is a SITE (eight of each kind per zone,
+// content/{wood,ore,herb}_sites.ts), and its node stands on one of the site's
+// surveyed spots (content/{wood,ore,herb}_site_spots.ts) for a while, then rests
+// and comes back on another (professions/wood_trees.ts). A row's `pos` is only its
+// first spot. So every physical arm below sweeps EVERY surveyed spot of every
+// site, the whole set of places a player can ever find a node standing, rather
+// than the rows' positions. The old static rows live on only as
 // GATHER_TERRAIN_ANCHORS, which shape terrain and carry no prop, so nothing here
 // screens them.
 
@@ -37,8 +34,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { isBlocked } from '../src/sim/colliders';
+import { HERB_SITE_RADIUS, HERB_SITES_PER_ZONE, HERB_ZONES } from '../src/sim/content/herb_sites';
 import { ORE_SITE_RADIUS, ORE_SITES_PER_ZONE, ORE_ZONES } from '../src/sim/content/ore_sites';
-import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
 import { WOOD_SITE_RADIUS, WOOD_SITES_PER_ZONE, WOOD_ZONES } from '../src/sim/content/wood_sites';
 import {
   BASE_WORLD,
@@ -60,7 +57,6 @@ import {
 import { POI_VISIT_RADIUS } from '../src/sim/deeds';
 import { MAX_AGGRO_RADIUS } from '../src/sim/mob/aggro_ranges';
 import { PLAYER_BODY_RADIUS, PLAYER_MAX_CLIMB_SLOPE, PLAYER_SWIM_DEPTH } from '../src/sim/pathfind';
-import { NODE_HARVEST_TABLE, STATIC_NODE_RESPAWN_SEC } from '../src/sim/professions/gathering';
 import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { GATHER_NODE_BODIES } from '../src/sim/prop_layout';
 import { type GatherNodeType, INTERACT_RANGE } from '../src/sim/types';
@@ -343,68 +339,48 @@ function hubFloodStart(zone: (typeof ZONES)[number]): { x: number; z: number } {
   return { x, z };
 }
 
-// Every place a node can stand. A site row contributes its surveyed spots, in
-// survey order (spot 0 is the row's `pos`); a static row (a kind not on the site
-// engine) contributes its one authored `pos`, which is where it always stands.
-// The physical arms below sweep this list.
-interface Place {
+// Every place a node can stand: each site row's surveyed spots, in survey order
+// (spot 0 is the row's `pos`). The physical arms below sweep this list.
+interface SiteSpot {
   id: string;
   nodeId: string;
   type: GatherNodeType;
   zoneId: string;
-  /** True for a site spot, false for a static row's own `pos`. */
-  site: boolean;
   x: number;
   z: number;
 }
-const SITE_ROWS = GATHER_NODES.filter((n) => isSiteNodeType(n.type));
-const STATIC_ROWS = GATHER_NODES.filter((n) => !isSiteNodeType(n.type));
-const PLACES: readonly Place[] = GATHER_NODES.flatMap((node): Place[] =>
-  isSiteNodeType(node.type)
-    ? woodSiteSpots(node.id).map((p, i) => ({
-        id: `${node.id} spot ${i}`,
-        nodeId: node.id,
-        type: node.type,
-        zoneId: node.zoneId,
-        site: true,
-        x: p.x,
-        z: p.z,
-      }))
-    : [
-        {
-          id: node.id,
-          nodeId: node.id,
-          type: node.type,
-          zoneId: node.zoneId,
-          site: false,
-          x: node.pos.x,
-          z: node.pos.z,
-        },
-      ],
+const SITE_SPOTS: readonly SiteSpot[] = GATHER_NODES.flatMap((node) =>
+  woodSiteSpots(node.id).map((p, i) => ({
+    id: `${node.id} spot ${i}`,
+    nodeId: node.id,
+    type: node.type,
+    zoneId: node.zoneId,
+    x: p.x,
+    z: p.z,
+  })),
 );
-const SITE_SPOTS = PLACES.filter((p) => p.site);
-const STATIC_PLACES = PLACES.filter((p) => !p.site);
-// The site tables of the kinds on the engine in this build. Herbs are static
-// here, so they have no site radius, mix or per-zone count.
-const SITE_RADIUS: Readonly<Partial<Record<GatherNodeType, number>>> = {
+const SITE_RADIUS: Readonly<Record<GatherNodeType, number>> = {
   wood: WOOD_SITE_RADIUS,
   ore: ORE_SITE_RADIUS,
+  herb: HERB_SITE_RADIUS,
 };
-const SITE_ZONES: Readonly<Partial<Record<GatherNodeType, Readonly<Record<string, unknown>>>>> = {
+const SITE_ZONES: Readonly<Record<GatherNodeType, Readonly<Record<string, unknown>>>> = {
   wood: WOOD_ZONES,
   ore: ORE_ZONES,
+  herb: HERB_ZONES,
 };
-const SITES_PER_ZONE: Readonly<Partial<Record<GatherNodeType, number>>> = {
+const SITES_PER_ZONE: Readonly<Record<GatherNodeType, number>> = {
   wood: WOOD_SITES_PER_ZONE,
   ore: ORE_SITES_PER_ZONE,
+  herb: HERB_SITES_PER_ZONE,
 };
-const at = (s: Place) => `${s.id} at (${s.x},${s.z})`;
+const at = (s: SiteSpot) => `${s.id} at (${s.x},${s.z})`;
 
 // Reachability floods are the one expensive thing here, so run each zone's once
-// and share it across the arms that need it. The box spans every place.
+// and share it across the arms that need it. The box spans every surveyed spot.
 const reachedByZone = new Map<string, Set<string>>();
 for (const zone of ZONES) {
-  const nodes = PLACES.filter((s) => s.zoneId === zone.id);
+  const nodes = SITE_SPOTS.filter((s) => s.zoneId === zone.id);
   const start = hubFloodStart(zone);
   reachedByZone.set(zone.id, floodFrom(start, boxAround([start, ...nodes])));
 }
@@ -464,18 +440,11 @@ const INSIDE_A_TOWN_COLLIDER = { x: -7, z: -123 };
 const DEEP_INSIDE_A_BUILDING = { x: -59, z: -55 };
 
 describe('gather node placement: every node sits on ground a player can work', () => {
-  it('the swept set is every site row with its surveyed spots, plus every static row', () => {
-    // Which kinds are which in this build, stated per kind: trees and veins are
-    // site nodes, herb patches are static authored rows.
-    expect(SITE_NODE_TYPES).toEqual(['wood', 'ore']);
-    expect(isSiteNodeType('wood')).toBe(true);
-    expect(isSiteNodeType('ore')).toBe(true);
-    expect(isSiteNodeType('herb')).toBe(false);
-    // Non-vacuity for every arm below: each site row is a real site with a
-    // survey behind it, its `pos` is its first spot, and the sweep is not empty.
-    expect(SITE_ROWS.length).toBeGreaterThan(0);
-    expect(SITE_SPOTS.length).toBeGreaterThan(SITE_ROWS.length);
-    for (const node of SITE_ROWS) {
+  it('the swept spot set is every site row and its surveyed spots', () => {
+    // Non-vacuity for every arm below: each row is a real site with a survey
+    // behind it, its `pos` is its first spot, and the sweep is not empty.
+    expect(SITE_SPOTS.length).toBeGreaterThan(GATHER_NODES.length);
+    for (const node of GATHER_NODES) {
       const spots = woodSiteSpots(node.id);
       expect(spots.length, `${node.id} has no surveyed spots`).toBeGreaterThan(0);
       expect(spots[0], `${node.id}'s pos is not its first spot`).toEqual({
@@ -483,20 +452,10 @@ describe('gather node placement: every node sits on ground a player can work', (
         z: node.pos.z,
       });
     }
-    // Every static row is a herb, has no survey, and is swept at its own `pos`.
-    expect(STATIC_ROWS.length).toBeGreaterThan(0);
-    expect(new Set(STATIC_ROWS.map((n) => n.type))).toEqual(new Set(['herb']));
-    for (const node of STATIC_ROWS) {
-      expect(woodSiteSpots(node.id), `${node.id} is static, so it has no survey`).toEqual([]);
-    }
-    expect(STATIC_PLACES.map((p) => [p.id, p.x, p.z])).toEqual(
-      STATIC_ROWS.map((n) => [n.id, n.pos.x, n.pos.z]),
-    );
-    expect(PLACES.length).toBe(SITE_SPOTS.length + STATIC_ROWS.length);
   });
 
   it('dry land: no spot sits at or under a declared water surface', () => {
-    const wet = PLACES.filter((s) => !isDryLand(s.x, s.z)).map(
+    const wet = SITE_SPOTS.filter((s) => !isDryLand(s.x, s.z)).map(
       (s) =>
         `${at(s)} clears the water by ${(groundHeight(s.x, s.z, WORLD_SEED) - waterAt(s.x, s.z)).toFixed(2)}yd, needs ${WATER_MARGIN}`,
     );
@@ -545,7 +504,7 @@ describe('gather node placement: every node sits on ground a player can work', (
   // to record, so all three moved ashore and the list went with them. A node
   // under the sea plane now simply reds.
   it('sea plane: every spot clears the WORLD water surface by the prop freeboard', () => {
-    const low = PLACES.filter((s) => seaFreeboardAt(s.x, s.z) < WATER_MARGIN).map(
+    const low = SITE_SPOTS.filter((s) => seaFreeboardAt(s.x, s.z) < WATER_MARGIN).map(
       (s) => `${at(s)} clears the sea plane by ${seaFreeboardAt(s.x, s.z).toFixed(2)}yd`,
     );
     expect(low).toEqual([]);
@@ -554,13 +513,12 @@ describe('gather node placement: every node sits on ground a player can work', (
   it('the sea-plane floor is exercised by real content, not passing by slack', () => {
     // What the retired exemption list used to do, without the license: name
     // the tightest shipped spot, so the floor is provably load-bearing rather
-    // than clearing by twenty yards everywhere. The surveys keep every site spot
-    // a yard and a half above the sea, and the authored static herb rows hold
-    // the same floor, so the tightest passer sits inside a yard of the bound; if
-    // this reds, terrain or the waterline moved under a spot.
+    // than clearing by twenty yards everywhere. The surveys keep every spot a
+    // yard and a half above the sea, so the tightest passer sits inside a yard
+    // of the bound; if this reds, terrain or the waterline moved under a spot.
     let tightest = Number.POSITIVE_INFINITY;
     let who = '';
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const freeboard = seaFreeboardAt(s.x, s.z);
       if (freeboard < tightest) {
         tightest = freeboard;
@@ -617,7 +575,7 @@ describe('gather node placement: every node sits on ground a player can work', (
   // but wall time, since the function is a pure read of the (seed, position)
   // pair both arms already validate.
   const seaClearanceBySpot = new Map(
-    PLACES.map((s) => [s.id, seaClearanceInReach(s.x, s.z)] as const),
+    SITE_SPOTS.map((s) => [s.id, seaClearanceInReach(s.x, s.z)] as const),
   );
   function cachedSeaClearance(spotId: string): number {
     const cached = seaClearanceBySpot.get(spotId);
@@ -640,7 +598,7 @@ describe('gather node placement: every node sits on ground a player can work', (
     // whose working area contains water is not placed on land. Swept over every
     // surveyed spot: the surveys hold only a ring a body and a half out to the
     // sea line, so this disc-wide rule is not implied by them.
-    const wet = PLACES.filter((s) => cachedSeaClearance(s.id) < 0).map(
+    const wet = SITE_SPOTS.filter((s) => cachedSeaClearance(s.id) < 0).map(
       (s) =>
         `${at(s)} has open water ${(-cachedSeaClearance(s.id)).toFixed(2)}yd deep inside its ${REACH}yd harvest reach`,
     );
@@ -681,7 +639,7 @@ describe('gather node placement: every node sits on ground a player can work', (
     // one shoreline).
     let tightest = Number.POSITIVE_INFINITY;
     let who = '';
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const clearance = cachedSeaClearance(s.id);
       if (clearance < tightest) {
         tightest = clearance;
@@ -722,7 +680,7 @@ describe('gather node placement: every node sits on ground a player can work', (
       'this arm reads the movement climb limit as the prop-anchoring limit too; world.ts says they are the same gradient, and they are two independent literals, so pin the equality rather than the coincidence',
     ).toBe(PLAYER_MAX_CLIMB_SLOPE);
     const bad: string[] = [];
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const { x, z } = s;
       const own = terrainSteepness(x, z, WORLD_SEED);
       if (own > PLAYER_MAX_CLIMB_SLOPE) bad.push(`${at(s)} stands on ${own.toFixed(2)}`);
@@ -796,7 +754,7 @@ describe('gather node placement: every node sits on ground a player can work', (
     // player's own radius plus that step; the arm reads it from the table so a
     // body coming back widens it in one place.)
     const buried: string[] = [];
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const selfClearance = selfClearanceFor(s.type);
       const spot = nearestStandSpot(s.x, s.z);
       if (!spot) buried.push(`${at(s)} has no unblocked ground in reach`);
@@ -848,7 +806,7 @@ describe('gather node placement: every node sits on ground a player can work', (
     // of the zone would satisfy "there is somewhere to stand" while being no use
     // to a player, so the spot has to sit in the hub's reachable set too.
     const stranded: string[] = [];
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const spot = nearestStandSpot(s.x, s.z);
       if (!spot) {
         stranded.push(`${at(s)} has nowhere within ${REACH}yd a player can stand`);
@@ -885,7 +843,7 @@ describe('gather node placement: every node sits on ground a player can work', (
 
   it('hub reachability: every spot is walkable-or-swimmable from its zone hub', () => {
     const cut: string[] = [];
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const reached = reachedByZone.get(s.zoneId);
       expect(reached, `no flood for zone ${s.zoneId}`).toBeDefined();
       if (!reached?.has(cellKey(s.x, s.z)))
@@ -919,7 +877,7 @@ describe('gather node placement: every node sits on ground a player can work', (
     // boundary passes there and is mis-zoned here. Every spot, not just the
     // row's first: a node standing on any of them grants the row's zone.
     const misplaced: string[] = [];
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const zone = zoneAt(s.x, s.z).id;
       if (zone !== s.zoneId) misplaced.push(`${at(s)} claims ${s.zoneId} but stands in ${zone}`);
       if (Math.abs(s.x) > WORLD_MAX_X) misplaced.push(`${at(s)} is outside the world's x bounds`);
@@ -937,18 +895,17 @@ describe('gather node placement: every node sits on ground a player can work', (
     expect(zoneAt(0, boundary).id).not.toBe(eastbrook.id);
   });
 
-  it('minimum spacing: no two nodes collapse into one harvest reach', () => {
+  it('minimum spacing: no two sites collapse into one harvest reach', () => {
     // Two nodes closer than the reach are one node to a player: useGatherToolItem
     // has to arbitrate between them, and the props overlap. One site holds one
-    // node at a time, so the rule is between places of DIFFERENT nodes (any two
-    // of which can stand at once): site spot against site spot, site spot
-    // against a static herb row, and static row against static row.
-    // INTERACT_RANGE is the floor rather than a fresh number, inclusive.
+    // node at a time, so the rule is between spots of DIFFERENT sites (any two
+    // of which can stand at once), of any kind. INTERACT_RANGE is the floor
+    // rather than a fresh number.
     const close: string[] = [];
-    for (let i = 0; i < PLACES.length; i++) {
-      const a = PLACES[i];
-      for (let j = i + 1; j < PLACES.length; j++) {
-        const b = PLACES[j];
+    for (let i = 0; i < SITE_SPOTS.length; i++) {
+      const a = SITE_SPOTS[i];
+      for (let j = i + 1; j < SITE_SPOTS.length; j++) {
+        const b = SITE_SPOTS[j];
         if (a.nodeId === b.nodeId) continue;
         if (Math.abs(a.x - b.x) >= INTERACT_RANGE) continue;
         const d = Math.hypot(a.x - b.x, a.z - b.z);
@@ -960,54 +917,38 @@ describe('gather node placement: every node sits on ground a player can work', (
 
   it('the spacing floor is exercised by real content, not passing by slack', () => {
     // Without this the arm above could hold simply because nothing comes close
-    // to the floor. Two scopes, each bracketed. SITE pairs: the surveys keep a
-    // vein 12 yards off every spot of a tree site (scripts/ore/survey_ore_sites.ts),
-    // and the tightest cross-site pair sits right on that keep-out, so a survey
-    // that stopped honouring it reds here. STATIC pairs (the authored herb rows):
-    // the base table's bracket was [INTERACT_RANGE, INTERACT_RANGE + 1), held
-    // by the Eastbrook ore trio at exactly 5 yards; the veins are sites now, so
-    // the tightest static pair is the Thornpeak herb pair at about 6 yards and
-    // the bracket widens by one yard to keep that pair load-bearing.
-    const tightestOf = (scope: readonly Place[]) => {
-      let tightest = Number.POSITIVE_INFINITY;
-      let pair = '';
-      for (let i = 0; i < scope.length; i++) {
-        const a = scope[i];
-        for (let j = i + 1; j < scope.length; j++) {
-          const b = scope[j];
-          if (a.nodeId === b.nodeId || Math.abs(a.x - b.x) >= tightest) continue;
-          const d = Math.hypot(a.x - b.x, a.z - b.z);
-          if (d < tightest) {
-            tightest = d;
-            pair = `${a.id} / ${b.id}`;
-          }
+    // to the floor. The surveys keep a vein or a herb 12 yards off every spot
+    // of another kind's site (scripts/ore/survey_ore_sites.ts, scripts/herb/
+    // survey_herb_sites.ts), and the tightest cross-site pair sits right on
+    // that keep-out, so a survey that stopped honouring it reds here.
+    let tightest = Number.POSITIVE_INFINITY;
+    let pair = '';
+    for (let i = 0; i < SITE_SPOTS.length; i++) {
+      const a = SITE_SPOTS[i];
+      for (let j = i + 1; j < SITE_SPOTS.length; j++) {
+        const b = SITE_SPOTS[j];
+        if (a.nodeId === b.nodeId || Math.abs(a.x - b.x) >= tightest) continue;
+        const d = Math.hypot(a.x - b.x, a.z - b.z);
+        if (d < tightest) {
+          tightest = d;
+          pair = `${a.id} / ${b.id}`;
         }
       }
-      return { tightest, pair };
-    };
-    const site = tightestOf(SITE_SPOTS);
-    expect(site.tightest, `tightest site pair ${site.pair}`).toBeGreaterThanOrEqual(INTERACT_RANGE);
-    expect(site.tightest, `tightest site pair ${site.pair}`).toBeLessThan(13);
-    const stat = tightestOf(STATIC_PLACES);
-    expect(stat.tightest, `tightest static pair ${stat.pair}`).toBeGreaterThanOrEqual(
-      INTERACT_RANGE,
-    );
-    expect(stat.tightest, `tightest static pair ${stat.pair}`).toBeLessThan(INTERACT_RANGE + 2);
+    }
+    expect(tightest, `tightest pair ${pair}`).toBeGreaterThanOrEqual(INTERACT_RANGE);
+    expect(tightest, `tightest pair ${pair}`).toBeLessThan(13);
   });
 
   it('a site is a 30 yard circle of distinct spots', () => {
-    // content/{wood,ore}_sites.ts: "A node's site is a circle 30 yards
+    // content/{wood,ore,herb}_sites.ts: "A node's site is a circle 30 yards
     // across". Every spot sits within SITE_RADIUS of the site's centre, so no
     // two spots of one site are further apart than the diameter, and no two
-    // coincide (a repeat would weight the draw toward one place). Site rows
-    // only: a static herb row stands at one place and has no circle.
+    // coincide (a repeat would weight the draw toward one place).
     const bad: string[] = [];
     let widest = 0;
-    for (const node of SITE_ROWS) {
+    for (const node of GATHER_NODES) {
       const spots = woodSiteSpots(node.id);
-      const radius = SITE_RADIUS[node.type];
-      expect(radius, `${node.type} has no site radius`).toBeDefined();
-      const diameter = 2 * (radius ?? 0);
+      const diameter = 2 * SITE_RADIUS[node.type];
       for (let i = 0; i < spots.length; i++) {
         for (let j = i + 1; j < spots.length; j++) {
           const d = Math.hypot(spots[i].x - spots[j].x, spots[i].z - spots[j].z);
@@ -1019,193 +960,62 @@ describe('gather node placement: every node sits on ground a player can work', (
     }
     expect(bad).toEqual([]);
     // Not by slack: the widest site really spans its whole circle.
-    expect(widest).toBe(2 * Math.max(...Object.values(SITE_RADIUS).map((r) => r ?? 0)));
+    expect(widest).toBe(2 * Math.max(...Object.values(SITE_RADIUS)));
   });
 
   // The circuit-design arms below (count floors, spatial coverage, the road
   // band, named-mob margins) used to audit two scopes, the tuned strip at six
   // nodes a type and the bottom-map zones at their own density, with the other
   // expansion zones on a two-per-type starter kit. The site rework put every
-  // zone with sites on ONE contract for the kinds on the engine (trees and
-  // veins here): eight sites of each, by the same surveys and the same rules.
-  // Herb patches are still the authored static rows, so the base table's
-  // per-scope herb arms (tuned strip, bottom map) stay, scoped to herbs.
+  // zone with sites on ONE contract: eight sites of every kind, by the same
+  // surveys and the same rules. So there is one scope now, the zones the three
+  // site tables name, and the per-scope arms merged into it.
   const SITE_ZONE_IDS = Object.keys(WOOD_ZONES);
-  const SITE_KINDS = GATHER_NODE_TYPES.filter(isSiteNodeType);
-  const STATIC_KINDS = GATHER_NODE_TYPES.filter((t) => !isSiteNodeType(t));
 
   it('the site tables name the same real zones, every zone but the tutorial', () => {
     expect(Object.keys(ORE_ZONES).sort()).toEqual([...SITE_ZONE_IDS].sort());
-    // Per kind: wood and ore have site tables; herbs have none in this build
-    // (static rows), and their authored rows still cover exactly the site zones.
-    expect(Object.keys(SITE_ZONES).sort()).toEqual(['ore', 'wood']);
-    expect([...SITE_KINDS].sort()).toEqual(['ore', 'wood']);
-    expect(STATIC_KINDS).toEqual(['herb']);
-    expect([...new Set(STATIC_ROWS.map((n) => n.zoneId))].sort()).toEqual(
-      [...SITE_ZONE_IDS].sort(),
-    );
+    expect(Object.keys(HERB_ZONES).sort()).toEqual([...SITE_ZONE_IDS].sort());
     const zoneIds = ZONES.map((zn) => zn.id);
     for (const id of SITE_ZONE_IDS) expect(zoneIds, `${id} is not a zone`).toContain(id);
     // The Proving Shore tutorial has no sites on purpose (the site tables say so).
     expect(zoneIds.filter((id) => !SITE_ZONE_IDS.includes(id))).toEqual(['proving_shore']);
   });
 
-  it('count floor: every site zone carries exactly eight sites of every site kind', () => {
+  it('count floor: every site zone carries exactly eight sites of every kind', () => {
     // A relocation must never be allowed to drain a zone of a kind (moving a
     // site across a band boundary would), and the count is the density the
     // world is tuned around. Exact, not a floor: the rows are generated from
     // the surveys, so a survey that placed seven sites reds here by name.
     // The literal pin stops the shared constants from drifting together.
-    // Herbs are static here and are counted by the authored-row arms below.
-    expect(SITES_PER_ZONE).toEqual({ wood: 8, ore: 8 });
+    expect(SITES_PER_ZONE).toEqual({ wood: 8, ore: 8, herb: 8 });
     for (const zoneId of SITE_ZONE_IDS) {
-      for (const type of SITE_KINDS) {
-        const zones = SITE_ZONES[type] ?? {};
-        const perZone = SITES_PER_ZONE[type] ?? 0;
-        expect(Object.hasOwn(zones, zoneId), `${zoneId} has no ${type} mix`).toBe(true);
+      for (const type of GATHER_NODE_TYPES) {
+        expect(Object.hasOwn(SITE_ZONES[type], zoneId), `${zoneId} has no ${type} mix`).toBe(true);
         const ofType = GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type);
-        expect(ofType.length, `${zoneId} offers ${ofType.length} ${type} site(s)`).toBe(perZone);
+        expect(ofType.length, `${zoneId} offers ${ofType.length} ${type} site(s)`).toBe(
+          SITES_PER_ZONE[type],
+        );
         // Ids are the zone's n-th site, numbered from 1.
         expect(ofType.map((n) => Number(n.id.slice(n.id.lastIndexOf('_') + 1)))).toEqual(
-          Array.from({ length: perZone }, (_, i) => i + 1),
+          Array.from({ length: SITES_PER_ZONE[type] }, (_, i) => i + 1),
         );
       }
     }
-    expect(SITE_ROWS.length).toBe(SITE_ZONE_IDS.length * 2 * 8);
-    expect(GATHER_NODES.length).toBe(SITE_ROWS.length + STATIC_ROWS.length);
-  });
-
-  // The authored herb rows, audited exactly as the base table audited every
-  // static kind (see the herb-scoped arms that follow). TUNED: the original
-  // strip, whose circuits phases 8 to 10 rebuilt against these floors. BOTTOM:
-  // the three bottom-map zones the phase 20 density pass grew to the strip's
-  // own density. The other expansion zones carry a two-patch starter kit.
-  const TUNED_ZONE_IDS = ['eastbrook_vale', 'mirefen_marsh', 'thornpeak_heights'] as const;
-  const TUNED_ZONES = ZONES.filter((zn) => (TUNED_ZONE_IDS as readonly string[]).includes(zn.id));
-  const BOTTOM_ZONE_IDS = ['willowfen', 'galecrest', 'farshore_isle'] as const;
-  const BOTTOM_ZONES = ZONES.filter((zn) => (BOTTOM_ZONE_IDS as readonly string[]).includes(zn.id));
-  const herbsIn = (zoneId: string) =>
-    STATIC_ROWS.filter((n) => n.zoneId === zoneId && n.type === 'herb');
-
-  it('the tuned-zone and bottom-zone herb scopes name real zones, in order', () => {
-    expect(TUNED_ZONES.map((zn) => zn.id)).toEqual([...TUNED_ZONE_IDS]);
-    expect(BOTTOM_ZONES.map((zn) => zn.id)).toEqual([...BOTTOM_ZONE_IDS]);
-  });
-
-  it('count floor: every TUNED zone keeps six herb patches, at least one tier 1', () => {
-    // The base table's tuned-zone floor, scoped to the kind that is still
-    // static. A relocation must never drain a zone of herbs, and the total is
-    // NOT enough on its own: Thornpeak carries six patches but only two tier 1,
-    // so a total-only floor would pass a move that left a starter sickle with
-    // nothing to work.
-    for (const zone of TUNED_ZONES) {
-      const ofType = herbsIn(zone.id);
-      expect(
-        ofType.length,
-        `${zone.id} offers only ${ofType.length} herb node(s)`,
-      ).toBeGreaterThanOrEqual(6);
-      expect(
-        ofType.filter((n) => n.tier === 1).length,
-        `${zone.id} offers no tier-1 herb node, so a starter tool cannot work the zone`,
-      ).toBeGreaterThanOrEqual(1);
-    }
-  });
-
-  it('the tuned herb count floors are exercised by real content, not passing by slack', () => {
-    let leanestTotal = Number.POSITIVE_INFINITY;
-    let leanestTier1 = Number.POSITIVE_INFINITY;
-    for (const zone of TUNED_ZONES) {
-      const ofType = herbsIn(zone.id);
-      leanestTotal = Math.min(leanestTotal, ofType.length);
-      leanestTier1 = Math.min(leanestTier1, ofType.filter((n) => n.tier === 1).length);
-    }
-    // Every tuned zone carries exactly six patches, and Thornpeak exactly two
-    // tier-1 ones (its additions went to tier 2 and tier 3).
-    expect(leanestTotal).toBe(6);
-    expect(leanestTier1).toBe(2);
-  });
-
-  it('the added higher-tier herb of a zone is the one further from its hub', () => {
-    // The rule the tier-ramp block in gather_nodes.ts states: of a type's two
-    // additions in a later zone, the higher tier goes to the further one. Herbs
-    // only in this build: trees and veins are sites, whose grade is drawn per
-    // life from the zone mix rather than authored per row.
-    let groupsChecked = 0;
-    for (const zone of ZONES) {
-      const added = herbsIn(zone.id).filter((n) => /(_[456]|_t[23]b)$/.test(n.id));
-      if (added.length < 2) continue;
-      const byTier = [...added].sort((a, b) => a.tier - b.tier);
-      const lowest = byTier[0];
-      const highest = byTier[byTier.length - 1];
-      if (lowest.tier === highest.tier) continue; // all one tier
-      const hubDist = (n: (typeof added)[number]) =>
-        Math.hypot(n.pos.x - zone.hub.x, n.pos.z - zone.hub.z);
-      expect(
-        hubDist(highest),
-        `${highest.id} (tier ${highest.tier}) is ${hubDist(highest).toFixed(1)}yd from the ${zone.id} hub but ${lowest.id} (tier ${lowest.tier}) is ${hubDist(lowest).toFixed(1)}`,
-      ).toBeGreaterThan(hubDist(lowest));
-      groupsChecked += 1;
-    }
-    // Non-vacuity: Mirefen and Thornpeak both ramp their herbs.
-    expect(groupsChecked).toBe(2);
-  });
-
-  it('every tuned and bottom zone lands on one herb harvest ceiling', () => {
-    // The base table held every zone's ceiling (nodes * 3600 / respawn) flat at
-    // 270 an hour over all three kinds sharing one 240 second respawn. Per kind
-    // now: a static kind keeps that flat respawn, so the herb share of the
-    // ceiling is six patches at 240 seconds, 90 an hour, in every tuned and
-    // bottom zone. A site kind's entry is not a respawn at all but the
-    // once-per-life lock ceiling (TREE_CHOP_LOCK_SEC), so it has no ceiling here.
-    expect(STATIC_NODE_RESPAWN_SEC).toBe(240);
-    for (const type of STATIC_KINDS) {
-      expect(NODE_HARVEST_TABLE[type].respawnSeconds, `${type} respawn`).toBe(
-        STATIC_NODE_RESPAWN_SEC,
-      );
-    }
-    for (const type of SITE_KINDS) {
-      expect(NODE_HARVEST_TABLE[type].respawnSeconds, `${type} lock ceiling`).not.toBe(
-        STATIC_NODE_RESPAWN_SEC,
-      );
-    }
-    const perHour = (nodes: number) => (nodes * 3600) / NODE_HARVEST_TABLE.herb.respawnSeconds;
-    for (const zone of [...TUNED_ZONES, ...BOTTOM_ZONES]) {
-      expect(perHour(herbsIn(zone.id).length), `${zone.id} herb harvest ceiling`).toBe(90);
-    }
-  });
-
-  it('count floor: every bottom-map zone carries six herb patches, all of them tier 1', () => {
-    for (const zone of BOTTOM_ZONES) {
-      const ofType = herbsIn(zone.id);
-      expect(
-        ofType.length,
-        `${zone.id} offers only ${ofType.length} herb node(s)`,
-      ).toBeGreaterThanOrEqual(6);
-      // Tier 1 across the WHOLE kit: re-tiering is the zone-4 pass's decision.
-      for (const node of ofType) {
-        expect(node.tier, `${node.id} outruns the bottom-zone tier-1 density pass`).toBe(1);
-      }
-    }
-  });
-
-  it('the bottom-zone herb count floor is exercised by real content, not passing by slack', () => {
-    const leanest = Math.min(...BOTTOM_ZONES.map((zone) => herbsIn(zone.id).length));
-    expect(leanest).toBe(6);
+    expect(GATHER_NODES.length).toBe(SITE_ZONE_IDS.length * 3 * 8);
   });
 
   it('spatial coverage: the sites reach at least as much of every zone as its mob camps', () => {
-    // The count floor above says a zone HAS eight sites of each site kind; it
-    // cannot say they are spread. Sixteen sites thickened into one clearing
-    // would satisfy it while leaving most of the zone with nothing to gather.
+    // The count floor above says a zone HAS eight sites of each kind; it cannot
+    // say they are spread. Twenty-four sites thickened into one clearing would
+    // satisfy it while leaving most of the zone with nothing to gather.
     //
     // The metric is an AREA measure: the share of a zone's walkable-and-dry
-    // ground within COVERAGE_RADIUS of any place a node may stand (every
-    // surveyed site spot, plus every static herb row's `pos`). The bar is the
-    // world's own answer to "how thickly is content laid out", the same measure
-    // over the zone's mob camp centres, plus the old absolute floor the
-    // bottom-map zones held. The static-node era sat BELOW the camp figure by
-    // design (six nodes a type); sixteen sites of up to twenty-four spots each,
-    // with the herb rows, sit well above it in every zone, and that is the
+    // ground within COVERAGE_RADIUS of any surveyed spot (anywhere a node may
+    // stand). The bar is the world's own answer to "how thickly is content laid
+    // out", the same measure over the zone's mob camp centres, plus the old
+    // absolute floor the bottom-map zones held. The static-node era sat BELOW the
+    // camp figure by design (six nodes a type); twenty-four sites of up to
+    // twenty-four spots each sit well above it in every zone, and that is the
     // relationship pinned now, derived per zone rather than a fresh number.
     //
     // If this arm ever reds, read the message before assuming a site moved: the
@@ -1240,7 +1050,7 @@ describe('gather node placement: every node sits on ground a player can work', (
         }
       }
       expect(cells.length, `${zone.id} has no walkable ground sampled`).toBeGreaterThan(0);
-      const spots = PLACES.filter((s) => s.zoneId === zone.id);
+      const spots = SITE_SPOTS.filter((s) => s.zoneId === zone.id);
       const camps = CAMPS.filter((c) => zoneAt(c.center.x, c.center.z).id === zone.id).map(
         (c) => c.center,
       );
@@ -1279,52 +1089,39 @@ describe('gather node placement: every node sits on ground a player can work', (
   // gathering risk.
   //
   // The static era carried an allowlist of deliberate dangers (a herb beside
-  // Mogger, the ironvein dig in the foreman's shadow, and so on). Per kind now:
-  // every tree and vein row is gone, because the surveys keep every SITE spot
-  // clear of every named mob's whole clamped reach plus the harvest disc, so a
-  // hot site spot is a survey regression, not a decision to record. The herb
-  // rows are still the authored static ones, so their two deliberate dangers
-  // stay allowlisted exactly as the base table recorded them.
+  // Mogger, the ironvein dig in the foreman's shadow, and so on). Every one of
+  // those rows is gone: the surveys keep every spot clear of every named mob's
+  // whole clamped reach plus the harvest disc, so the hot set is now empty and
+  // a new hot spot is a survey regression, not a decision to record.
   const scaledAggro = (base: number, mobLevel: number, playerLevel: number) =>
     Math.max(4, Math.min(MAX_AGGRO_RADIUS, base + (mobLevel - playerLevel) * 1.5));
 
-  // The deliberate dangers, node:mob, sorted, all of them static herb rows.
-  // Mogger's meadow: the patch sits beside the group-quest boss, sharing the
-  // danger of a fight the zone already tells players to bring friends to.
-  // Gorrak's band: the ringleader's aggro walks out to this patch; Gorrak is
-  // himself a quest target, and no tutorial quest routes anyone here.
-  const DELIBERATE_DANGERS = ['herb_eastbrook_5:mogger', 'herb_eastbrook_6:gorrak'];
-
-  // Every place-versus-named-mob pairing with the margin rule's clearance:
+  // Every spot-versus-named-mob pairing with the margin rule's clearance:
   // distance minus spawn ring minus scaled reach minus the harvest disc.
   // Negative means the disc overlaps the reach (the pairing is "hot").
-  function namedMobClearances(): { key: string; clearance: number; site: boolean }[] {
-    const out: { key: string; clearance: number; site: boolean }[] = [];
+  function namedMobClearances(): { key: string; clearance: number }[] {
+    const out: { key: string; clearance: number }[] = [];
     const namedCamps = CAMPS.filter((c) => MOBS[c.mobId]?.rare || MOBS[c.mobId]?.boss);
-    for (const s of PLACES) {
+    for (const s of SITE_SPOTS) {
       const playerLevel = zoneAt(s.x, s.z).levelRange[0];
       for (const camp of namedCamps) {
         const mob = MOBS[camp.mobId];
         const reach = camp.radius + scaledAggro(mob.aggroRadius, mob.maxLevel, playerLevel);
         const d = Math.hypot(s.x - camp.center.x, s.z - camp.center.z);
-        out.push({ key: `${s.id}:${camp.mobId}`, clearance: d - reach - REACH, site: s.site });
+        out.push({ key: `${s.id}:${camp.mobId}`, clearance: d - reach - REACH });
       }
       for (const boss of WORLD_BOSSES) {
         const mob = MOBS[boss.templateId];
         if (!mob) continue;
         const reach = scaledAggro(mob.aggroRadius, mob.maxLevel, playerLevel);
         const d = Math.hypot(s.x - boss.pos.x, s.z - boss.pos.z);
-        out.push({
-          key: `${s.id}:${boss.templateId}`,
-          clearance: d - reach - REACH,
-          site: s.site,
-        });
+        out.push({ key: `${s.id}:${boss.templateId}`, clearance: d - reach - REACH });
       }
     }
     return out;
   }
 
-  it('no surveyed spot puts a gatherer inside a named mob reach; static herbs only where pinned', () => {
+  it('no surveyed spot puts a gatherer inside a named mob reach', () => {
     const namedCamps = CAMPS.filter(
       (camp) => MOBS[camp.mobId]?.rare === true || MOBS[camp.mobId]?.boss === true,
     );
@@ -1341,65 +1138,15 @@ describe('gather node placement: every node sits on ground a player can work', (
     );
     const all = namedMobClearances();
     expect(all.length, 'no pairings measured, so this arm proves nothing').toBeGreaterThan(100);
-    // Site spots (trees and veins): none hot.
-    const hotSites = all
-      .filter((p) => p.site && p.clearance < 0)
+    const hot = all
+      .filter((p) => p.clearance < 0)
       .map((p) => `${p.key} overlaps by ${(-p.clearance).toFixed(2)}yd`);
-    expect(hotSites).toEqual([]);
-    // Not passing by slack: the tightest site pairing sits on the margin itself
+    expect(hot).toEqual([]);
+    // Not passing by slack: the tightest pairing sits on the margin itself
     // (the surveys cut at exactly the clamped reach plus the disc), so a spot
     // nudged a yard toward a named mob reds above.
-    const tightest = all
-      .filter((p) => p.site)
-      .reduce((min, p) => Math.min(min, p.clearance), Number.POSITIVE_INFINITY);
+    const tightest = all.reduce((min, p) => Math.min(min, p.clearance), Number.POSITIVE_INFINITY);
     expect(tightest).toBeLessThan(1);
-    // Static rows (herbs): hot exactly where the deliberate dangers say.
-    const hotStatic = [
-      ...new Set(all.filter((p) => !p.site && p.clearance < 0).map((p) => p.key)),
-    ].sort();
-    expect(hotStatic).toEqual(DELIBERATE_DANGERS);
-    expect([...DELIBERATE_DANGERS].sort()).toEqual(DELIBERATE_DANGERS);
-  });
-
-  it('every allowlisted herb danger stays at its RECORDED heat (the clearance floor)', () => {
-    // The base table's clearance floor for the herb rows: a deliberate danger
-    // is a recorded number, not an unbounded license. Negative = yards of
-    // overlap; one yard of tolerance.
-    const EXPECTED_CLEARANCE: Record<string, number> = {
-      'herb_eastbrook_5:mogger': -0.98,
-      'herb_eastbrook_6:gorrak': -4.53,
-    };
-    expect(Object.keys(EXPECTED_CLEARANCE).sort()).toEqual(DELIBERATE_DANGERS);
-    const worst = new Map<string, number>();
-    for (const pairing of namedMobClearances()) {
-      const prev = worst.get(pairing.key);
-      if (prev === undefined || pairing.clearance < prev) worst.set(pairing.key, pairing.clearance);
-    }
-    for (const [key, expected] of Object.entries(EXPECTED_CLEARANCE)) {
-      const actual = worst.get(key);
-      expect(actual, `${key} was measured when allowlisted`).toBeDefined();
-      expect(
-        Math.abs((actual ?? 0) - expected),
-        `${key} drifted from its recorded clearance (${expected} to ${actual?.toFixed(2)})`,
-      ).toBeLessThanOrEqual(1);
-    }
-  });
-
-  it('every allowlisted pair names a real static herb row and a real named mob', () => {
-    const staticIds = new Set(STATIC_ROWS.map((n) => n.id));
-    const namedIds = new Set([
-      ...CAMPS.filter((c) => MOBS[c.mobId]?.rare === true || MOBS[c.mobId]?.boss === true).map(
-        (c) => c.mobId,
-      ),
-      ...WORLD_BOSSES.map((b) => b.templateId),
-    ]);
-    for (const entry of DELIBERATE_DANGERS) {
-      const [nodeId, mobId] = entry.split(':');
-      expect(staticIds.has(nodeId), `${entry} names a node that is not a static row`).toBe(true);
-      expect(namedIds.has(mobId), `${entry} names a mob that is not a named rare or boss`).toBe(
-        true,
-      );
-    }
   });
 
   it('the margin arm mirrors the LIVE aggro formula (source pin on locomotion)', () => {
@@ -1445,14 +1192,13 @@ describe('gather node placement: every node sits on ground a player can work', (
     for (const s of veins) expect(clearanceAt(s.x, s.z), s.id).toBeGreaterThan(0);
   });
 
-  it('road clearance: no site spot sits inside the 5 yard prop road band', () => {
+  it('road clearance: no spot sits inside the 5 yard prop road band', () => {
     // generateDecorations refuses to anchor a world prop within 5 yards of a
     // road (world.ts, `roadDistance(x, z) < 5`). The static era could not adopt
     // that as an arm (the Copper Dig veins stood beside the mine road on
     // purpose, and verge placements in the expansion zones were pinned as a
-    // recorded exemption set). The surveys hold every site spot 6 yards off any
-    // road, so for trees and veins the screen is a plain rule now. The static
-    // herb rows keep the base table's recorded exemption sets (the next arm).
+    // recorded exemption set). The surveys hold every spot 6 yards off any road,
+    // so the exemption sets retired and the screen is a plain rule now.
     const onRoad = SITE_SPOTS.filter((s) => roadDistance(s.x, s.z) < 5).map(
       (s) => `${at(s)} is ${roadDistance(s.x, s.z).toFixed(2)}yd from a road`,
     );
@@ -1463,43 +1209,6 @@ describe('gather node placement: every node sits on ground a player can work', (
       Number.POSITIVE_INFINITY,
     );
     expect(tightest).toBeLessThan(7);
-  });
-
-  it('the static herb road band holds exactly the recorded exemptions', () => {
-    // The base table's two exemption pins (tuned strip and expansion zones),
-    // narrowed to the kind that is still static: their ore and wood members
-    // (ore_mirefen_2, ore_galecrest_1, wood_amberfall_2, wood_wraithwood_1) are
-    // site rows now and answer to the plain rule above. A NEW in-band herb must
-    // be a human adding to these lists, not a drift the suite cannot see.
-    const inBand = (tuned: boolean) =>
-      STATIC_ROWS.filter(
-        (n) =>
-          (TUNED_ZONE_IDS as readonly string[]).includes(n.zoneId) === tuned &&
-          roadDistance(n.pos.x, n.pos.z) < 5,
-      )
-        .map((n) => n.id)
-        .sort();
-    expect(inBand(true)).toEqual(['herb_thornpeak_2']);
-    const EXPANSION_ROAD_EXEMPT = [
-      'herb_amberfall_2',
-      'herb_palmreach_1',
-      'herb_palmreach_2',
-      'herb_veiled_hollow_2',
-      'herb_wraithwood_2',
-    ];
-    expect(inBand(false)).toEqual(EXPANSION_ROAD_EXEMPT);
-    // Severity floor, per exemption: each is a VERGE placement, not a roadway
-    // one, so an exempt patch drifting under a full yard from the centre line
-    // reds here even while it stays on the list.
-    for (const id of EXPANSION_ROAD_EXEMPT) {
-      const node = STATIC_ROWS.find((n) => n.id === id);
-      expect(node, `${id} names a live static row`).toBeDefined();
-      if (!node) continue;
-      expect(
-        roadDistance(node.pos.x, node.pos.z),
-        `${id} drifted from the verge into the roadway`,
-      ).toBeGreaterThanOrEqual(1);
-    }
   });
 
   it('every node level equals its zone authored level (the ceil-midpoint rule)', () => {
@@ -1527,9 +1236,8 @@ describe('gather node placement: every node sits on ground a player can work', (
     // dock plank and raised-walkway surfaces on top of the same baseline.
     // Where the two disagree the prop renders sunk into the platform a player is
     // standing on, so a node authored onto a dock or a walkway tier is a bug even
-    // though it is dry, level, clear and reachable. Every place: each surveyed
-    // site spot and each static herb row.
-    const raised = PLACES.filter(
+    // though it is dry, level, clear and reachable. Every surveyed spot.
+    const raised = SITE_SPOTS.filter(
       (s) =>
         Math.abs(groundHeight(s.x, s.z, WORLD_SEED) - terrainHeight(s.x, s.z, WORLD_SEED)) > 1e-9,
     ).map((s) => `${at(s)} is anchored on a raised walkable surface`);

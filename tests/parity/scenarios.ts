@@ -76,7 +76,7 @@ import { convertHusks, harvestCrop, plantCrop } from '../../src/sim/professions/
 const FARM_PLANT_WINDOW_TICKS = 41;
 
 import { startFishing } from '../../src/sim/professions/fishing';
-import { gatherCastDurationSec, gatherNodeById } from '../../src/sim/professions/gathering';
+import { gatherCastDurationSec } from '../../src/sim/professions/gathering';
 import {
   PERFECTING_ATTEMPT_COST,
   PERFECTING_SKILL_REQ,
@@ -185,34 +185,22 @@ function requireEntity(sim: AnySim, id: number, context: string): AnyEntity {
   return requireValue(sim.entities.get(id), context) as AnyEntity;
 }
 
-// Stand an entity exactly on a STATIC gather node (a kind not on the site
-// engine, content/site_kinds.ts: herb patches in this stage), addressed by ID,
-// with the position read from content instead of copied into a literal here.
-//
-// The literal is what rotted: professions_gather_fine shipped its stand point
-// as `teleport(sim, p, 48, 352)` and went quiet when the v0.32.0 merge moved
-// ore_mirefen_t2 to (36, 350). harvestNode gates on INTERACT_RANGE (5 yd), so a
-// 12.2 yd stale stand point turned that scenario's entire fine-grade arm into a
-// "Too far away." denial, which the golden faithfully recorded (0 draws where 2
-// belonged) and no assertion watched. Deriving the position still moves the
-// golden when content moves, since position is sampled, and that is the gate
-// doing its job; what it buys is that the HARVEST stays a harvest.
-function standOnNode(sim: AnySim, e: AnyEntity, nodeId: string): void {
-  const node = gatherNodeById(nodeId);
-  if (!node) throw new Error(`parity scenario: no gather node ${nodeId}`);
-  teleport(sim, e, node.pos.x, node.pos.z);
-}
-
 // Stand a gather site's node on one of its surveyed spots AS a grade, hold it
-// there, and stand an entity on it. Trees and veins are site nodes
-// (src/sim/professions/wood_trees.ts): a site's node lives on one of its
+// there, and stand an entity on it. Trees, veins and herb patches are site
+// nodes (src/sim/professions/wood_trees.ts): a site's node lives on one of its
 // spots for a while as a grade drawn from its zone's mix, then rests and comes
 // back elsewhere, so a scenario never harvests a row's static `pos` and never
 // trusts the grade the site engine happened to roll. The hold seam is
 // draw-free (the engine's private stream and the shared ctx.rng both stay
 // untouched) and pins spot plus grade; the shared fixture helper derives the
 // stand point from the LIVE node, wading in from a swim-deep spot the way a
-// player must. Never an inlined coordinate (see standOnNode for why).
+// player must.
+//
+// Never an inlined coordinate: professions_gather_fine once shipped its stand
+// point as a literal that went quiet when content moved its vein. harvestNode
+// gates on INTERACT_RANGE (5 yd), so the scenario's whole fine-grade arm became
+// a "Too far away." denial, which the golden faithfully recorded (0 draws where
+// 2 belonged) and no assertion watched.
 function standOnSiteNode(
   sim: AnySim,
   e: AnyEntity,
@@ -5356,15 +5344,12 @@ function professionsGather(seed = 1): Scenario {
       // survives into the final inventory sample even when the window hits
       // more than once. The hunted seed's FIRST
       // rare event lands inside this window (gatherRareEvent + x5 yield).
-      // Stands ON herb_eastbrook_1, since harvestNode gates on INTERACT_RANGE.
-      // This literal tracked the patch when it sat on the Mirror Lake floor;
-      // the patch moved onto the dry bank and the golden was re-minted for the
-      // new stand point. The re-mint is confined to position: the draw digest,
-      // the 204-draw count, the tick count and every event digest are
-      // byte-identical, and what moved is this position, the state digests that
-      // hash it, and the mirror_lake POI visit the old spot only earned by
-      // being underwater. The two-draw-per-harvest contract is untouched.
-      teleport(sim, p, -59, 91); // herb_eastbrook_1 (a static row in this stage)
+      // Stands ON herb_eastbrook_1's patch, held at grade 1 on its first spot
+      // (harvestNode gates on INTERACT_RANGE). The held patch never rests, and
+      // the per-iteration lock delete below is what re-opens it, so all 100
+      // casts work the same patch. The two-draw-per-harvest contract is
+      // untouched.
+      standOnSiteNode(sim, p, 'herb_eastbrook_1', 1);
       for (let i = 0; i < 100; i++) {
         meta.gatheringProficiency.herbalism = 0;
         // The retention filter keeps the three tools (ahead of the gate,
@@ -5851,12 +5836,11 @@ function professionsGatherFine(seed = 1): Scenario {
       rec.snapshot('plain-grade-at-tool-tier-vein');
       rec.tick(2);
 
-      // Step 4: the static tier-2 (goldleaf) herb patch, worked by a sickle
-      // that is only AT its tier. The tier-3 pick in the same bags must not
-      // leak across professions. Herbs are static rows in this stage, so the
-      // stand point is derived from the row (standOnNode).
-      standOnNode(sim, p, 'herb_mirefen_t2'); // tier 2
-      sim.harvestNode('herb_mirefen_t2', undefined, pid);
+      // Step 4: a grade-2 (goldleaf) herb patch, worked by a sickle that is
+      // only AT its tier. The tier-3 pick in the same bags must not leak
+      // across professions.
+      standOnSiteNode(sim, p, 'herb_mirefen_1', 2);
+      sim.harvestNode('herb_mirefen_1', undefined, pid);
       rec.tick(castTicks);
       rec.snapshot('wrong-profession-tool-does-not-upgrade');
       rec.tick(2);

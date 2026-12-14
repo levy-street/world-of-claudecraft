@@ -14,8 +14,6 @@ vi.mock('../server/db', () => ({
 }));
 
 import { GameServer } from '../server/game';
-import { isSiteNodeType } from '../src/sim/content/site_kinds';
-import { GATHER_NODES } from '../src/sim/data';
 import { bareClient, broadcast, fakeWs, joinServer, lastSnap } from './helpers/bare_client';
 
 function setup() {
@@ -39,19 +37,13 @@ function setup() {
 }
 
 describe('tree nodes over the wire', () => {
-  it('shows every client exactly the trees the server has, and only the static herbs before that', () => {
+  it('shows every client exactly the trees the server has, and nothing before that', () => {
     const { server, viewers, sync } = setup();
-    // Trees and veins arrive on the one site wire: none before it. The static herb
-    // rows (not on the site engine in this stage) are known to the client up front.
-    const staticRows = GATHER_NODES.filter((n) => !isSiteNodeType(n.type));
-    expect(staticRows.length).toBeGreaterThan(0);
-    expect(new Set(staticRows.map((n) => n.type))).toEqual(new Set(['herb']));
-    expect(viewers[0].client.gatherNodes).toEqual(staticRows);
-    expect(viewers[0].client.gatherNodes.some((n) => isSiteNodeType(n.type))).toBe(false);
+    // Trees, veins and herb patches all arrive on the one site wire: none before it.
+    expect(viewers[0].client.gatherNodes).toEqual([]);
     sync();
     for (const v of viewers) expect(v.client.gatherNodes).toEqual(server.sim.gatherNodes);
     expect(viewers[0].client.gatherNodes.some((n) => n.type === 'wood')).toBe(true);
-    expect(viewers[0].client.gatherNodes.some((n) => n.type === 'herb')).toBe(true);
   });
 
   it('follows a tree that moves, changes wood, or rests', () => {

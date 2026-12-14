@@ -3340,7 +3340,7 @@ export const guideStrings = {
       logging:
         "Logging fells timber from stands of trees across the whole world: ironbark mostly in Eastbrook Vale and on the Farshore, ashwood in Mirefen Marsh, highpine in Thornpeak Heights, and all three, highpine above all, in the wilder zones beyond. A tree never stands in one place for long: each grows back somewhere near where it last stood, sometimes as another wood. It is the raw stock for hafts, staves, and the engineer's bench. Open to everyone from level 1 with a logging axe in your bags (20 copper at the Eastbrook, Fenbridge, and Highwatch counters), tracked on its own counter to a cap of 100.",
       herbalism:
-        'Herbalism gathers what grows wild: sheenleaf in Eastbrook Vale, goldleaf in Mirefen Marsh, sunpetal in Thornpeak Heights, and starter patches in every younger zone, the leaf and stem that keep the apothecary trades brewing. Open to everyone from level 1 with a herbalism sickle in your bags (20 copper at the Eastbrook, Fenbridge, and Highwatch counters), tracked on its own counter to a cap of 100.',
+        'Herbalism gathers what grows wild: sheenleaf mostly in Eastbrook Vale and on the Farshore, goldleaf in Mirefen Marsh, sunpetal in Thornpeak Heights, and all three, sunpetal above all, in the wilder zones beyond, the leaf and stem that keep the apothecary trades brewing. Herbs grow on open grassland, and never in one place for long: each patch grows again somewhere near where it last stood, sometimes as another herb. Open to everyone from level 1 with a herbalism sickle in your bags (20 copper at the Eastbrook, Fenbridge, and Highwatch counters), tracked on its own counter to a cap of 100.',
       fishing:
         "Fishing is the odd one out among the gathering trades, and the deepest: a real bite-and-reel minigame, its own catch tables in each of the three heartland zones (the young waters beyond them all serve the Vale's table for now), and a proficiency cap of 200, twice the others. Buy a pole, face open water, and cast.",
       // Reworded at the farming go-live (the farmer NPCs, the intro quest,
@@ -3364,6 +3364,9 @@ export const guideStrings = {
     // The mining page's version of nodesNote: veins have no respawn timer either.
     nodesNoteVeins:
       'Where the veins surface, which ores they hold, the pick each ore needs, and what they yield. Veins rise at the foot of hills and mountains. A vein stands for about half an hour, then sinks for a few minutes and surfaces again somewhere nearby, possibly holding another ore. Every gatherer may mine each vein once: after your harvest it is rubble for you until it surfaces again, while anyone else can still mine it.',
+    // The herbalism page's version of nodesNote: herb patches have no respawn timer either.
+    nodesNoteHerbs:
+      'Where the herbs grow, which herbs they are, the sickle each herb needs, and what they yield. Herbs grow on open grassland. A patch stands for about half an hour, then withers for a few minutes and grows again somewhere nearby, possibly as another herb. Every gatherer may pick each patch once: after your harvest it is picked bare for you until it grows again, while anyone else can still pick it.',
     toolsHeading: 'Tools',
     // RE-KEYED at masterwrought Phase 19F (2026-09-02, ruling
     // qr-19-toolsnote-stale-nonlatin-fills) from toolsNoteThreeRods, the 11i

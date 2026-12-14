@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { CRUCIBLE_COLLECTION_RECIPES } from '../src/sim/content/crucible_collections';
 import { FORGEBREAKER_RECIPES } from '../src/sim/content/forgebreaker_recipe';
 import { GATHER_NODE_TYPES, GATHER_NODES } from '../src/sim/content/gather_nodes';
+import { HERB_ZONES } from '../src/sim/content/herb_sites';
 import { ORE_ZONES } from '../src/sim/content/ore_sites';
 import { ALL_RECIPES, TOOL_RECIPES } from '../src/sim/content/recipes';
 import { WOOD_ZONES } from '../src/sim/content/wood_sites';
@@ -37,12 +38,9 @@ const ZONES = ['eastbrook_vale', 'mirefen_marsh', 'thornpeak_heights'] as const;
 
 // The grade most of a zone's site nodes of this kind stand as (the mix's largest
 // share): the zone's tier since the site rework.
-// A kind still on the static path (herbs, this stage) keeps the tuned ladder:
-// Eastbrook 1, Mirefen 2, Thornpeak 3 (the ZONES order).
-const SITE_MIXES = { wood: WOOD_ZONES, ore: ORE_ZONES } as const;
-const homeGradeIn = (zoneId: string, type: string) => {
-  if (!(type in SITE_MIXES)) return (ZONES as readonly string[]).indexOf(zoneId) + 1;
-  const mix = SITE_MIXES[type as keyof typeof SITE_MIXES][zoneId].mix;
+const SITE_MIXES = { wood: WOOD_ZONES, ore: ORE_ZONES, herb: HERB_ZONES } as const;
+const homeGradeIn = (zoneId: string, type: keyof typeof SITE_MIXES) => {
+  const mix = SITE_MIXES[type][zoneId].mix;
   return mix.indexOf(Math.max(...mix)) + 1;
 };
 
@@ -133,9 +131,7 @@ describe('MATERIAL_GRADES table', () => {
     // over every site row and every grade it can stand as, so re-tiering a grade
     // table without revisiting MATERIAL_GRADES fails here.
     let standing = 0;
-    // Herbs stay on the static path this stage: a herb row has no grade.
-    const siteRows = GATHER_NODES.filter((n) => n.type !== 'herb');
-    for (const node of siteRows) {
+    for (const node of GATHER_NODES) {
       for (const grade of siteGradesOf(node)) {
         expect(grade, `${node.id} is a site node`).toBeDefined();
         const live = asSiteGrade(node, grade);
@@ -147,8 +143,8 @@ describe('MATERIAL_GRADES table', () => {
         standing += 1;
       }
     }
-    // Every wood and ore row, each over at least one grade.
-    expect(standing).toBeGreaterThan(siteRows.length);
+    // Every row of all three kinds, each over at least one grade.
+    expect(standing).toBeGreaterThan(GATHER_NODES.length);
     // The zone-keyed row (the fallback a node with no grade reads) names the
     // grade most of the tuned zone's nodes stand as: its home grade.
     let checked = 0;
@@ -179,7 +175,6 @@ describe('MATERIAL_GRADES table', () => {
     // rows of the type reds instead of counting.
     let checkedStarter = 0;
     for (const type of GATHER_NODE_TYPES) {
-      if (type === 'herb') continue; // the static path: a herb row keeps its row tier
       for (const [zoneId, row] of Object.entries(NODE_MATERIAL_TABLE[type])) {
         if ((ZONES as readonly string[]).includes(zoneId)) continue;
         expect(gatherMaterialTier(row.itemId), `${type}/${zoneId} row is graded`).toBeDefined();
@@ -201,7 +196,7 @@ describe('MATERIAL_GRADES table', () => {
         checkedStarter += 1;
       }
     }
-    expect(checkedStarter).toBe(22); // wood and ore; herbs are static this stage
+    expect(checkedStarter).toBe(33);
   });
 
   it('resolves both directions, and refuses ids that have no grade', () => {

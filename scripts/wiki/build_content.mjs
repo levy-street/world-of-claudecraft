@@ -75,6 +75,7 @@ const entrySource = `
   export { GATHER_NODES } from './src/sim/content/gather_nodes.ts';
   export { WOOD_ZONES } from './src/sim/content/wood_sites.ts';
   export { ORE_ZONES } from './src/sim/content/ore_sites.ts';
+  export { HERB_ZONES } from './src/sim/content/herb_sites.ts';
   export { asSiteGrade, siteGradesOf } from './src/sim/professions/site_materials.ts';
   export { FISHING_TABLES_BY_BAND, FISHING_RARE_ID } from './src/sim/content/items.ts';
   export {
@@ -193,6 +194,7 @@ const {
   GATHER_NODES,
   WOOD_ZONES,
   ORE_ZONES,
+  HERB_ZONES,
   asSiteGrade,
   siteGradesOf,
   materialOfNode,
@@ -1068,15 +1070,15 @@ const toolLadderFor = (professionId) => {
 };
 
 // Node kinds that live on the site engine (sim/professions/wood_trees.ts).
-const SITE_NODE_TYPES = new Set(['wood', 'ore']);
+const SITE_NODE_TYPES = new Set(['wood', 'ore', 'herb']);
 
 // Node lists per zone: count, node tier (which IS the required tool tier;
 // every tier requires its tool, tier 1 included, #2343), and the zone's
 // material.
 const nodeRowsFor = (professionId) => {
   const byKey = new Map();
-  // A tree or vein stands as any grade of its zone, so those are listed by the zone
-  // mix, each grade at its own tool tier.
+  // A tree, vein or herb patch stands as any grade of its zone, so those are listed by
+  // the zone mix, each grade at its own tool tier.
   const nodes = GATHER_NODES.flatMap((node) =>
     siteGradesOf(node).map((grade) => asSiteGrade(node, grade)),
   );
@@ -1085,7 +1087,9 @@ const nodeRowsFor = (professionId) => {
       ? WOOD_ZONES[node.zoneId].mix[node.wood - 1] / 100
       : node.type === 'ore'
         ? ORE_ZONES[node.zoneId].mix[node.ore - 1] / 100
-        : 1;
+        : node.type === 'herb'
+          ? HERB_ZONES[node.zoneId].mix[node.herb - 1] / 100
+          : 1;
   for (const node of nodes) {
     if (NODE_HARVEST_TABLE[node.type].professionId !== professionId) continue;
     const material = itemName(materialOfNode(node).itemId);
@@ -1168,8 +1172,8 @@ const profGathering = GATHERING_PROFESSION_IDS.map((id) => {
   return {
     ...base,
     nodes: nodeRowsFor(id),
-    // A tree or vein has no respawn timer: each is worked once per gatherer while it
-    // stands.
+    // A tree, vein or herb patch has no respawn timer: each is worked once per
+    // gatherer while it stands.
     ...(harvest && !SITE_NODE_TYPES.has(nodeType)
       ? { respawnSeconds: harvest.respawnSeconds }
       : {}),
