@@ -465,7 +465,7 @@ import {
 } from './hud/battleground';
 import { BgProposalPopup } from './hud/battleground/battleground_proposal_popup';
 import { openBuddyMenu as openBuddyMenuPopup } from './hud/buddy_menu';
-import { ChatAnnouncer, ChatScrollFollow } from './hud/chat';
+import { ChatAnnouncer, ChatScrollFollow, chatMembershipOf } from './hud/chat';
 import { chatChannelColor } from './hud/chat/chat_channels';
 import { ChatGeometryController } from './hud/chat/chat_geometry_controller';
 import {
@@ -1123,6 +1123,8 @@ export interface HudFeatures {
   dailyRewardsEnabled: boolean;
   devCommandsEnabled?: boolean;
   constrainedMemory?: boolean;
+  /** The online host (a ClientWorld): bare "/g" is guild online, general offline. */
+  online?: boolean;
 }
 
 export interface BugReportPayload {
@@ -2631,6 +2633,10 @@ export class Hud {
       showError: (text) => this.showError(text),
       openWhoTab: (filter) => this.socialWindow.openWhoTab(filter),
       openGroupFinder: () => this.dungeonFinderWindow.open(),
+      isOnline: () => this.features.online === true,
+      socialKnown: () => this.features.online !== true || this.sim.socialInfo !== null,
+      logHint: (text) => this.log(text, HUD_LOG.TIP),
+      chatMembership: () => chatMembershipOf(this.sim),
       afterTabShown: (pane) => {
         window.requestAnimationFrame(() => this.chatFollow.scrollToBottomIfPinned(pane));
       },
@@ -8455,6 +8461,7 @@ export class Hud {
     if (fastHud) {
       this.lastHudFastAt = now;
       this.reconcileSfx();
+      this.chatWindow.observeSocial(sim);
     }
     if (now - this.lastIdleSweepAt >= MOB_IDLE_CHECK_INTERVAL_MS) {
       this.lastIdleSweepAt = now;
@@ -13761,6 +13768,7 @@ export class Hud {
       this.chatLogEl.removeChild(first);
     }
     if (wasNearBottom) this.chatFollow.scrollToBottom(this.chatLogEl);
+    this.chatWindow.noteLineAppended(chan, fromPid === this.sim.playerId);
   }
 
   // Append a chat message body, rendering [[q:id]] links and masking only text.

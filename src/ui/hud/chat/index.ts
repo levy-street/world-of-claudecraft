@@ -1,4 +1,5 @@
 export * from './chat_announcer';
+export * from './chat_channel_hints_core';
 export * from './chat_channels';
 export * from './chat_geometry_controller';
 export * from './chat_input_autosize';

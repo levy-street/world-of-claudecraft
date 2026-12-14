@@ -108,4 +108,5 @@ export const TUTORIAL_NEXT_TIPS: TutorialNextTip[] = [
   { bodyKey: 'hudChrome.tutorial.nextTipQuestLog', keybindId: 'questlog' },
   { bodyKey: 'hudChrome.tutorial.nextTipMap', keybindId: 'map' },
   { bodyKey: 'hudChrome.tutorial.nextTipSocial', keybindId: 'social' },
+  { bodyKey: 'hudChrome.tutorial.nextTipChat', keybindId: 'chat' },
 ];
