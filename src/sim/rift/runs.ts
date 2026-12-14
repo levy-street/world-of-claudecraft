@@ -66,6 +66,7 @@ import {
   spawnHoardRewardChest,
 } from './hoard_reward_chest';
 import { rollHoardReward } from './hoard_reward_roll';
+import { riftMemberFloorAt } from './member_floor';
 import {
   RIFT_LOOT_RECOVERY_GRACE,
   RIFT_MIN_LEVEL,
@@ -322,10 +323,20 @@ export function riftStateEventFor(ctx: SimContext, pid: number): RiftStateEvent 
  * `from` by something other than the rift exit (a spirit release or an /unstuck
  * to a graveyard). ClientWorld mirrors its floor from these events alone, so
  * without the exit a ghost running back from a rift kept the rift map, minimap,
- * and floor tracker the whole way. A no-op for a position on no member floor. */
-export function emitRiftDeparture(ctx: SimContext, pid: number, from: Vec3): void {
-  const inst = riftInstanceAtPos(ctx, from);
-  if (inst?.memberIds.has(pid)) emitRiftState(ctx, pid, inst, false);
+ * and floor tracker the whole way. A no-op for a position on no member floor.
+ *
+ * With `to` (a move that has already landed, the resurrection teleport) it also
+ * emits the active floor when `to` is on a different member floor than `from`:
+ * a ghost at the graveyard rezzed back beside its corpse otherwise stood on the
+ * floor with the client's riftFloor null, and the client turns movement
+ * prediction off on a rift floor it cannot see (src/game/self_motion_gate.ts),
+ * so every step waited a server round trip. Same floor at both ends: nothing. */
+export function emitRiftDeparture(ctx: SimContext, pid: number, from: Vec3, to?: Vec3): void {
+  const left = riftMemberFloorAt(ctx, pid, from);
+  const arrived = to ? riftMemberFloorAt(ctx, pid, to) : null;
+  if (left === arrived) return;
+  if (left) emitRiftState(ctx, pid, left, false);
+  if (arrived) emitRiftState(ctx, pid, arrived, true);
 }
 
 /** Detach `p` from the rift floor they stand on ahead of a teleport somewhere
