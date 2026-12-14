@@ -1,5 +1,6 @@
 // The keyboard and pad targeting actions main.ts routes (the Tab cycles, the
-// friendly picks, Pet: Mark, and the party target hotkeys), split out of
+// friendly picks, Pet: Mark, the party target hotkeys, and the Extra Action
+// press that shares their bind category), split out of
 // main.ts so it stays a firewall. dispatchTargetingAction is the pad's flat
 // action arm; targetingInputCallbacks is the keyboard arm (the InputCallbacks
 // slice input.ts fires). Both take injected IWorld-shaped bags, never the
@@ -9,6 +10,7 @@ import { focusTargetAction } from '../ui/focus_targets_core';
 import { type PartyFrameSettingKey, readPartyFrameDisplayConfig } from '../ui/party_frames';
 import { partyHotkeyTargetId } from '../ui/party_target_hotkeys_core';
 import type { IWorld } from '../world_api';
+import { type ExtraActionWorld, pressExtraAction } from './extra_action_press';
 import type { InputCallbacks } from './input';
 import { partyTargetActionSlot } from './keybinds';
 
@@ -22,7 +24,15 @@ export type TargetingWorld = Pick<
   | 'partyInfo'
   | 'playerId'
   | 'player'
->;
+> &
+  // Optional so a targeting-only host (and the narrow test stubs) need not carry it;
+  // without it the Extra Action bind is a no-op.
+  Partial<Pick<IWorld, 'castAbility'>>;
+
+/** The Extra Action press, when the host world can cast at all. */
+function extraActionPress(world: TargetingWorld, slot = 0): void {
+  if (world.castAbility) pressExtraAction(world as ExtraActionWorld, slot);
+}
 
 /** The one Hud call targeting needs: Pet: Mark selects the pet the frame shows. */
 export interface TargetingHud {
@@ -85,6 +95,15 @@ export function dispatchTargetingAction(
     case 'targetPet':
       hud.targetOwnPet();
       return true;
+    case 'extraAction':
+      extraActionPress(world, 0);
+      return true;
+    case 'extraAction2':
+      extraActionPress(world, 1);
+      return true;
+    case 'extraAction3':
+      extraActionPress(world, 2);
+      return true;
   }
   const slot = partyTargetActionSlot(id);
   if (slot === null) return false;
@@ -107,6 +126,7 @@ export function targetingInputCallbacks(
   | 'onTargetPet'
   | 'onTargetParty'
   | 'onFocusTarget'
+  | 'onExtraAction'
 > {
   return {
     onFocusTarget: (slot, assign) => hud.focusTarget?.(slot, assign),
@@ -115,6 +135,7 @@ export function targetingInputCallbacks(
     onTargetFriendly: () => world.targetNearestFriendly(),
     onCycleFriendly: () => world.friendlyTabTarget(),
     onTargetPet: () => hud.targetOwnPet(),
+    onExtraAction: (slot) => extraActionPress(world, slot ?? 0),
     onTargetParty: (slot) => {
       targetPartyHotkey(world, settings, slot);
     },

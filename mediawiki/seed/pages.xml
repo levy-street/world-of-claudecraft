@@ -1766,7 +1766,7 @@ Headless training environment, Codex/Claude agent culture, and anti-bot roadmap.
       <comment>Seed World of Claudecraft wiki content</comment>
       <model>wikitext</model>
       <format>text/x-wiki</format>
-      <text xml:space="preserve" bytes="58071">== Articles ==
+      <text xml:space="preserve" bytes="58072">== Articles ==
 * [[Abyssal Loop]]
 * [[Abysswrought Band]]
 * [[Acolyte Chain Grips]]
@@ -3901,7 +3901,7 @@ Headless training environment, Codex/Claude agent culture, and anti-bot roadmap.
 * [[Vipersear Elixir]]
 * [[Voidbound Grimoire]]
 * [[Voidscar Handwraps]]
-* [[Voidsong, Dirk of the Sundered Veil]]
+* [[Voidsong, Grace of the Sundered Veil]]
 * [[Voidweave Mantle]]
 * [[Voss&apos;s Sanctified Mace]]
 * [[Votive Chain Belt]]
@@ -106841,7 +106841,7 @@ Heart of the Rift is a legendary armor for neck.
   </page>
 
   <page>
-    <title>Voidsong, Dirk of the Sundered Veil</title>
+    <title>Voidsong, Grace of the Sundered Veil</title>
     <ns>0</ns>
     <id>2115</id>
     <revision>
@@ -106852,7 +106852,7 @@ Heart of the Rift is a legendary armor for neck.
       <model>wikitext</model>
       <format>text/x-wiki</format>
       <text xml:space="preserve" bytes="537">== Overview ==
-Voidsong, Dirk of the Sundered Veil is a legendary weapon for mainhand.
+Voidsong, Grace of the Sundered Veil is a legendary weapon for mainhand.
 
 == Facts ==
 {| class=&quot;wikitable article-facts&quot;
@@ -106886,7 +106886,7 @@ Voidsong, Dirk of the Sundered Veil is a legendary weapon for mainhand.
 | 1.8
 |-
 ! Dagger
-| Yes
+| No
 |}
 
 == Stats ==
@@ -176498,7 +176498,7 @@ Throws a Clockwork Shock Bomb at the target location, dealing 120 to 160 Nature 
       <comment>Seed World of Claudecraft wiki content</comment>
       <model>wikitext</model>
       <format>text/x-wiki</format>
-      <text xml:space="preserve" bytes="91765">== Complete index ==
+      <text xml:space="preserve" bytes="91766">== Complete index ==
 * [[A Cart for the Orchard]]
 * [[A Chip Off the Foreman]]
 * [[A Different Pastime]]
@@ -179779,7 +179779,7 @@ Throws a Clockwork Shock Bomb at the target location, dealing 120 to 160 Nature 
 * [[Voidbound Grimoire]]
 * [[Voidscar Acolyte (Mob)]]
 * [[Voidscar Handwraps]]
-* [[Voidsong, Dirk of the Sundered Veil]]
+* [[Voidsong, Grace of the Sundered Veil]]
 * [[Voidweave Mantle]]
 * [[Volley (Ability)]]
 * [[Voracious Chest (Mob)]]

@@ -13,6 +13,7 @@ import {
   sanitizeFactionCurrencies,
   sanitizeFactionReputation,
 } from '../sim/factions';
+import { sanitizeTreasureMapFocusWire, type TreasureMapFocusWire } from '../sim/treasure_map_focus';
 import { sanitizeTreasureMap } from '../sim/treasure_vault';
 import { sanitizeWorldQuestReplacements } from '../sim/world_quest_reroll';
 import { sanitizeWorldQuestCycle } from '../sim/world_quests';
@@ -24,10 +25,11 @@ export interface FactionSelfMirrors {
   worldQuestReplacements: Readonly<Record<string, string>>;
   clueHunt: Readonly<{ huntId: string; step: number }> | null;
   treasureMap: Readonly<{ rarity: TreasureMapRarity; siteId: string }> | null;
+  treasureMapFocusWire: Readonly<TreasureMapFocusWire> | null;
   alliedHearthstoneAttunement: FactionId | null;
 }
 
-/** Apply the `fac`, `facCur`, `wqrr`, `wqrep`, `cluh`, `tmap` and `ahs` self keys; each is independent. */
+/** Apply the `fac`, `facCur`, `wqrr`, `wqrep`, `cluh`, `tmap`, `tmapf` and `ahs` self keys; each is independent. */
 export function applyFactionSelfWire(
   target: Partial<FactionSelfMirrors> & { worldQuestCycle?: string },
   self: {
@@ -37,6 +39,7 @@ export function applyFactionSelfWire(
     wqrep?: unknown;
     cluh?: unknown;
     tmap?: unknown;
+    tmapf?: unknown;
     ahs?: unknown;
   },
 ): void {
@@ -68,6 +71,9 @@ export function applyFactionSelfWire(
     // unknown site decodes to null); the seed never leaves the server.
     const map = sanitizeTreasureMap(self.tmap);
     target.treasureMap = map ? Object.freeze({ rarity: map.rarity, siteId: map.siteId }) : null;
+  }
+  if (self.tmapf !== undefined) {
+    target.treasureMapFocusWire = sanitizeTreasureMapFocusWire(self.tmapf);
   }
   if (self.ahs !== undefined) {
     // The Allied Hearthstone's bound hub: an unknown id or null decodes unbound.

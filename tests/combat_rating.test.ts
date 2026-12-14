@@ -204,7 +204,6 @@ describe('combat-rating tier ladder', () => {
       'heroic_deathless_heartwood',
       'kingsbane_last_oath',
       'heroic_kingsbane_last_oath',
-      'voidsong_dirk',
       'heart_of_the_rift',
       'varkhul_forgebreaker',
       'varkhul_emberward',
@@ -324,7 +323,15 @@ describe('combat-rating tier ladder', () => {
     }
   });
 
-  it('heart_of_the_rift (ilvl-35 legendary) carries zero ratings by design', () => {
+  it('Voidsong matches Heroic Heartwood ratings without adding Hit', () => {
+    const mace = ITEMS.voidsong_dirk;
+    expect(mace.hasteRating).toBe(70);
+    expect(mace.critRating).toBe(30);
+    expect(mace.hitRating ?? 0).toBe(0);
+    expect(ratingValues(mace)).toEqual(ratingValues(ITEMS.heroic_deathless_heartwood));
+  });
+
+  it('heart_of_the_rift (ilvl-49 legendary) carries zero ratings by design', () => {
     // The rift legendary neck is class-neutral and carries no combat ratings:
     // its differentiation is a large multi-stat primary-stat block, not ratings.
     // This is intentional (pinned here so a future tuner does not silently add one).

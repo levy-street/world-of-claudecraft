@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const tr_TR: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftwalk",
+    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+  },
   "referralCards": {
     "title": "Arkadaş Davet Et",
     "subtitle": "Birlikte maceraya atılın. Damgalarınızı kazanın.",
@@ -991,6 +995,32 @@ export const tr_TR: EnTranslations = {
       "promptLanternOut": "Fener söndü, {seconds} sn: kendi silahınla vur",
       "promptCloserEffigy": "Saman Ustabaşının erişimine gir, {yards} yarda uzakta"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.",
+        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
+        "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+        "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.",
+        "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
+      }
+    },
+    "boneForm": {
+      "title": "Skeleton Form",
+      "remaining": "Flesh returns in {seconds} sec"
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "fight": "Fight!",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "thrown": "Thrown duel! Both Humbled",
+      "hint": "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Kuzey İzlemelik Topu",
       "objective": "Kuzey İzlemelik'i savun",
@@ -1947,7 +1977,8 @@ export const tr_TR: EnTranslations = {
       "nextTipsTitle": "Sonraki nereye",
       "nextTipQuestLog": "Yakındaki bir sonraki görevinizi bulmak için Görev Günlüğünüzü ({key}) açın.",
       "nextTipMap": "Görevlerin sizi nerede beklediğini görmek için Dünya Haritasını ({key}) kontrol edin.",
-      "nextTipSocial": "Daha zorlu dövüşler için bir grup bulmak üzere Sosyal ({key}) dosyasını açın."
+      "nextTipSocial": "Daha zorlu dövüşler için bir grup bulmak üzere Sosyal ({key}) dosyasını açın.",
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "İlk Adımlar",
@@ -2242,7 +2273,8 @@ export const tr_TR: EnTranslations = {
       "lessThanMinute": "<1d",
       "lockedToast": "{raid} akınına kilitlisin. {time} içinde açılır.",
       "heroicName": "Kahramanca {name}",
-      "heroicLocked": "Kahramanca {name} akınına kilitlisin."
+      "heroicLocked": "Kahramanca {name} akınına kilitlisin.",
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Pratik Kuklası",
@@ -2543,6 +2575,9 @@ export const tr_TR: EnTranslations = {
       "targetPrev": "Hedefler Arasında Geri Geç",
       "discord": "Discord",
       "bgFlag": "Savaş Alanı Sancak Eylemi",
+      "extraAction": "Extra Action Button",
+      "extraAction2": "Extra Action Button 2",
+      "extraAction3": "Extra Action Button 3",
       "friendlyNameplates": "Dost İsim Levhalarını Aç/Kapat",
       "sheathe": "Silahı Kın'a Tak / Çıkar",
       "hideInterface": "Arayüzü Gizle",
@@ -3616,12 +3651,23 @@ export const tr_TR: EnTranslations = {
       "hint": "Haritanın gösterdiği yeri bul, X'in üzerinde dur ve haritayı tekrar kullan kazmak için. Bir gizli hazine sende ve takımında açılır.",
       "upgradeNote": "Bir {rarity} harita olarak yeniden çizmek {inks} Haritacı Mürekkebi gerektirir (sahip olduğun: {held}). Faktiyonun ihtiyaç memurları bunu satarlar.",
       "upgradeMaxed": "Hiçbir haritacı bu haritayı daha iyi çizemez.",
+      "followed": "You are following this map. Its X lies in {zone}.",
+      "setAside": "You set this map aside. Its X still lies in {zone}.",
+      "switchWait": "You can switch to another treasure map in {time}.",
+      "restWait": "You need to rest for {time} before going on another treasure hunt.",
+      "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Haritacının Mürekkebini hangi haritada kullanacaksın?",
       "inkPickerHeld": "{held} Haritacının Mürekkebi taşıyorsun.",
       "inkPickerRead": "Takip ediliyor: X işareti {zone} bölgesinde. X işareti yer değiştirmez.",
       "inkPickerUnread": "Okunmamış ({count} adet taşınıyor)",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "{rarity} olarak yeniden çiz: {inks} mürekkep",
       "inkPickerCancel": "İptal",
+      "inkMapGone": "You no longer hold that treasure map.",
+      "inkNoMapRead": "Read the treasure map you want to redraw first.",
+      "inkMapMaxed": "This map cannot be improved any further.",
+      "inkShort": "Redrawing this map takes {inks} {item}.",
       "rarity": {
         "common": "Yaygın",
         "rare": "Nadir",
@@ -3807,6 +3853,17 @@ export const tr_TR: EnTranslations = {
     "tips": {
       "joinChannels": "İpucu: Dünya genelindeki oyuncularla sohbet etmek için /join world ya da /join lfg yaz."
     },
+    "chatHints": {
+      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
+      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "switched": "Now talking in {channel}. Type /s to go back to Say.",
+      "switchedSay": "Now talking in Say (nearby players only).",
+      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, then {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
+    },
     "itemHeroicTag": "[KAHRAMANCA]",
     "itemHeroicLabel": "Heroik",
     "itemSoulbound": "Ruha Bağlı",
@@ -3825,6 +3882,8 @@ export const tr_TR: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Lütfun Yankısı",
+      "echo": "{name}, savaşta yenilediğin sağlığın %{percent} kadarını en fazla {cap} puana kadar depolar. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir. Kullanılmayan şifa saklanır. Bu iyileştirme kritik olamaz ve başka etkileri tetikleyemez. Savaştan çıktığında, öldüğünde veya topuzu çıkardığında depo boşalır.",
       "onMeleeHit": "Vuruşta şans (%{chance}): {effect}",
       "onSpellDamage": "Hasar veren büyülerinde şans (%{chance}): {effect}",
       "onHeal": "İyileştirmelerinde şans (%{chance}): {effect}",
@@ -4698,6 +4757,7 @@ export const tr_TR: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Depolanan şifa: {value}/{cap}. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir.",
       "gourdlight": {
         "thatchbound": "Yaşlı Sırıtan Saman iplerini çekiyor. Hareket edemezsin: en yakın müttefikine yürütülür ve her {every} sn. bir ona {min} ila {max} hasar verirsin ({level}. seviye bir müttefiğe karşı {mult} katına kadar). Azami sağlığının %{pct} kadarına eşit hasar aldığında veya bir müttefikin etkisini kaldırdığında (Büyü) erken sona erer."
       },
@@ -4723,6 +4783,21 @@ export const tr_TR: EnTranslations = {
         "scoreWard": "Partisyonu söylüyor: bitene kadar hasar almaz. Dize bitmeden ay karolarına çaldıkları sırayla basarak sesini kır. Sırayla yap: bir nota çaldıktan sonra başka bir oyuncunun sonraki doğru notayı çalmasını bekle. Hayatta kalan tek kişi yalnız tamamlayabilir. Dize önce biterse Uyumsuzluk avludaki herkese {min} ile {max} Don hasarı (Kahramanlıkta {heroicMin} ile {heroicMax}) verir.",
         "brokenVoice": "Sesi kırıldı: bu etki bitene kadar {pct}% daha fazla hasar alır.",
         "spentVoice": "Başka bir oyuncu sonraki doğru notayı çalana kadar başka bir ay karosu çalamazsın. Bu etki sürerken karoya basmak yanıtı sıfırlamaz veya sana zarar vermez. Giderilemez. Kendi örneğindeki tek yaşayan oyuncu olduğunda veya Partisyon bittiğinde kalkar."
+      },
+      "riftKit": {
+        "corruption": "When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "humbled": "The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
+        "scorn": "A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
+        "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).",
+        "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
+        "boneWall": "A wall of bone absorbs the damage you take.",
+        "silkSnare": "Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.",
+        "heat": "Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second."
       },
       "bastion": {
         "brineColumn": "Deniz suyu sütununda köklüsün: en fazla {seconds} sn boyunca her {tick} sn'de {min} ile {max} arası Doğa hasarı alırsın. Kırmak için Gelgite Bağlı Müridi kes veya sersemlet.",
@@ -5182,6 +5257,7 @@ export const tr_TR: EnTranslations = {
         "minimap": "Mini Harita",
         "stanceBar": "Duruş Çubuğu",
         "shardpikeBar": "Kıymık Kargısı Çubuğu",
+        "extraAction": "Extra Action Button",
         "xpBar": "XP Çubuğu",
         "chat": "Sohbet",
         "actionBarGroup": "Eylem Çubukları",
@@ -5337,6 +5413,92 @@ export const tr_TR: EnTranslations = {
         "upgrade": "{name} yükseltildi.",
         "socket": "{name}'a bir mücevher yerleştirildi.",
         "socketReplaced": "{name}'a bir mücevher yerleştirildi; {gem} yok edildi."
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
+        "reframeHeading": "Replace Frame",
+        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
+        "plainFrame": "{quality} (+{amount} Stamina)",
+        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
+        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
+        "loseMark": "You will lose the masterwork bonus.",
+        "loseQuality": "The replacement has lower quality.",
+        "replace": "Replace Frame ({fee} essence)",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "reframe": "Replaced your Band Frame.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5516,36 @@ export const tr_TR: EnTranslations = {
       "riftUpgrade": "Yarık yükseltmesi {level}/{max}",
       "riftSockets": "Yarık mücevherleri {used}/{total}",
       "riftGemSocket": "Riftbound grubu için soket bonusu",
+      "bandOfTranscendence": "Band of Transcendence",
+      "riftforgedRank": "{rank}-rank Riftforged Band",
+      "riftforgedGemCap": "Holds gems up to {rank} rank",
+      "riftforgedSocketEmptyMain": "Empty main socket",
+      "riftforgedSocketEmptySecondary": "Empty secondary socket",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank}-rank Rift gem",
+      "riftforgedGemMainSocket": "Fits a main socket",
+      "riftforgedGemSecondarySocket": "Fits a secondary socket",
+      "riftforgedGemBandMin": "Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge",
+      "riftforgedGemBandOnlyS": "Socket in an S-rank Riftforged Band at the Rift Forge",
+      "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
+      "riftforgedOnePerCharacter": "One per character",
+      "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
+      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
+      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
+      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
+      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
+      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
+      "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
+      "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
+      "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
+      "riftforgedSettingResult": "The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems",
+      "riftforgedClaspUse": "Spent to insert a gem into your Riftforged Band at the Rift Forge",
+      "riftforgedSigilUse": "Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.",
+      "riftforgedEssenceFee": "Each use also costs {min} to {max} Rift Essence, by the rank of the gem",
+      "riftforgedPatternUse": "Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge",
+      "riftforgedPatternRequires": "Requires Jewelcrafting to learn. Once learned, it works forever.",
+      "riftforgedPatternNoLowRank": "D-rank and C-rank gems cannot become {colour}",
+      "riftforgedTransmuteFee": "Each transmute costs {min} to {max} Rift Essence, by the rank of the gem",
       "statEnchanted": "+{value} {stat} (Büyülü)",
       "enchantedFallback": "Büyülü",
       "partyTradeWindow": "Bu eşyayı, düşüşünü paylaşan oyunculara önümüzdeki {time} boyunca takas edebilirsin. Kuşanmak takas penceresini sona erdirir.",
@@ -9691,6 +9883,7 @@ export const tr_TR: EnTranslations = {
       "frameGroups": "{trackers} görevleri, işleri, riftleri, delveleri, toplama hedeflerini ve Hazine izlemesini birleştirebilir. {auras} Hedef noktalarını ve altı aura izini birleştirebilir. Her grubu Çerçeveler Ayarları'nda etkinleştirin ya da her çerçeveyi ayrı olarak taşımak için kapalı bırakın. {tot} kaynağı çubuğu içerir. {focus} üç bağımsız taşınabilir hedef içerir: Shift+F1 ile Shift+F3 tayin; Ctrl+F1 ile Ctrl+F3 seçin. Hasar ya da tehdit ölçüsünü düğmelerinin dışında herhangi bir yere sürükleyin ve taşınması için kenarlarını sürükleyin, çerçeveler kilitli iken de olsa. Çerçeveler kilitli değilken, Çerçeveleri Göster ya da Gizle kendi gruplanmış menüsü vardır. Kilitli olmayan çerçeve için sağ tıkla Sıfırla boyutu ya da Çerçeve Seçenekleri. Arabirim > Çerçeveler da Çerçeveler Ayarları ve daraltılabilir Puan Çerçevesi Seçenekleri içerir. Hedefin Hedefini Hedefe Kilitle, bu çerçeveleri birlikte tutar. Hedefin Hedefini ayrı olarak taşıyacak şekilde kapatın; geri açmak daha sonra için ayrı konumu saklar. Atanmış odak çerçeveleri kurulum denetimleri saklar; sağ tıkla ve Odak Ayarı'nı seç düzeltmek için. Mouseover dökme da odak çerçevelerde çalışır.",
       "framesGovernedTalkingHead": "Çerçeveleri Düzenle, NPC görüş alanınızın dışındayken bir NPC'nin konuşulan hattını taşıyan Diyalog panelini de gevşetir; gevşekken isim çipini takar.",
       "framesGovernedShardpike": "Çerçeveleri Düzenle, Kıymık Kargısı çubuğunu da serbest bırakır. Bu, yalnızca kargıyı taşırken eylem çubuklarının yanında görünen kısa görev aracı eylem sırasıdır. Serbestken ad etiketini taşır; böylece savaş sırasında değil, öncesinde yerleştirebilirsin.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Çerçeveleri Düzenle, Gölge rahibinin Kasvet Öşrü ve Öşür Bombası madalyonunu da taşımana izin verir.",
       "framesGovernedResourceAndHill": "Çerçeveler sekmesinde Kaynak Çubuğunu Ayır seçeneğini açtığında Çerçeveleri Düzenle, kaynak çubuğunun kilidini de açar. Böylece mana, enerji veya öfke çubuğunu bağımsız olarak istediğin yere yerleştirebilirsin. Aynı sekmedeki Kaynak Çubuğu Genişliği ve Kaynak Çubuğu Yüksekliği boyutunu ayarlar. Çerçeveleri Düzenle, Tepede Kral çubuğunun kilidini de açar. Bu sekmedeki Tepede Kral Arka Plan Opaklığı, yazı net kalırken paneli saydamlaştırır.",
@@ -14458,6 +14651,7 @@ export const tr_TR: EnTranslations = {
       "hoardStepBack": "Hazine girişi üzerinden çıkıyorsun.",
       "hoardNotYours": "Bu hazine başka bir ekip tarafından kazıldı.",
       "hoardEntrantsFull": "Bu hazine zaten beş maceracıyı kabul etti.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "{zone} bölgesinde {tier} dereceli bir Yarık açılıyor!",
       "portalSealed": "{zone} bölgesindeki {tier} dereceli Yarık mühürlendi.",
       "portalCollapses": "{zone} bölgesindeki {tier} dereceli Yarık çöküyor.",
@@ -14482,6 +14676,14 @@ export const tr_TR: EnTranslations = {
       "forgeEnchanted": "{name} için Yarık büyüsü tamamlandı.",
       "forgeSocketed": "{name} için Yarık mücevheri yuvalandı.",
       "forgeGemReplaced": "{name} için yarık taşı değiştirildi: {gem} yok edildi.",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "Buzul Mezarı patlıyor!",
       "detonateAbsoluteZero": "Mutlak Sıfır patlıyor!",
       "detonateMagmaWell": "Magma Kuyusu patlıyor!",
@@ -14642,6 +14844,87 @@ export const tr_TR: EnTranslations = {
           "sanctum": "Mabet",
           "rift": "Yarık"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Mirror of the Self",
+          "reflectionCollapse": "Collapsing Reflection",
+          "reflectionBlow": "Mirrored Blow",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "humbled": "Humbled",
+          "scorn": "Durgan's Scorn",
+          "softEnrage": "Rift Fury",
+          "heart": "Frozen Heart",
+          "heartShatter": "Heart Shatter",
+          "heartPass": "Pass the Heart",
+          "rimeBreath": "Rime Breath",
+          "rimeNova": "Rime Nova",
+          "echo": "Frozen Echo",
+          "ambush": "Ceiling Ambush",
+          "ambushSplash": "Venom Splash",
+          "threads": "Silken Snare",
+          "pounce": "Silk Pounce",
+          "skeleton": "Skeletal Curse",
+          "boneClaw": "Claw",
+          "boneWall": "Bone Wall",
+          "boneBurst": "Burst",
+          "divide": "Grave Divide",
+          "divideSkeleton": "Restless Bones",
+          "heat": "Forge Heat",
+          "discharge": "Heat Discharge",
+          "overheat": "Overheated",
+          "eruption": "Forge Eruption",
+          "emberRain": "Cinder Hail",
+          "forgeBlast": "Forge Blast",
+          "charge": "Riftsunder Charge",
+          "dazed": "Dazed",
+          "skyStrike": "Skyfall",
+          "corruptionPool": "Corrupted Pool",
+          "tentacle": "Abyssal Lash",
+          "heartHurl": "Hurled Heart"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneReflections": "Face the void within you.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!",
+          "frostHeart": "Carry my heart, if you can bear the cold.",
+          "venomAmbush": "Look up, little flies.",
+          "venomThreads": "Mind the silk.",
+          "necroSkeleton": "Shed that tiresome flesh.",
+          "necroDivide": "Half of you belong to me already.",
+          "emberEruption": "The forge floor breaks!",
+          "bruteCharge": "Nowhere to run!",
+          "bruteDazed": "Graah! My head!",
+          "bruteSolo": "Only one of you? No one to pit you against. Shame.",
+          "emberRain": "Into the shelter, or burn!",
+          "bruteScorn": "Cowards! You waste my time."
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectionGroup": "Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!",
+          "reflectionSolo": "Your reflection steps out of the void beside you. Strike it down before it collapses into you!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!",
+          "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
+          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
+          "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
+          "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
+          "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+          "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
+        },
+        "reflectionOf": "Reflection of {name}"
       }
     },
     "delve": {
@@ -15298,6 +15581,7 @@ export const tr_TR: EnTranslations = {
       "dungeons": "İpucu: normal zorluk için fazla güçlü hale geldiğinde, daha çetin ve daha ödüllendirici bir mücadele için zindanı kahramanca zorlukta dene.",
       "market": "İpucu: Dünya Pazarı, dünya genelindeki oyuncularla alım satım yapmanı sağlar.",
       "guilds": "İpucu: bir loncaya katılmak sana özel bir sohbet kanalı ve lonca arkadaşlarınla ortak bir üye listesi verir.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "İpucu: toplama ve üretim mesleklerini savaş sınıfının yanında geliştirebilirsin.",
       "loadouts": "İpucu: puanları iki kez harcamadan farklı dizilimler arasında geçmek için birden fazla yetenek düzeni kaydet.",
       "pvp": "İpucu: dizilimini sınamak için başka bir oyuncuya dostça düello teklif et veya Kül Koliseumu arenası sırasına gir.",
@@ -17072,6 +17356,7 @@ export const tr_TR: EnTranslations = {
       "treasureMapLost": "Günün tüm dünya görevleri tamamlanmıştır, ancak çantanızda hazine haritası için yer yok.",
       "worldQuestRewardMailed": "Çantaların dolu. Ödülün posta kutuna gönderildi: {items}.",
       "treasureMapRead": "{map} haritasını inceliyor. X {zone} içinde bir yerde.",
+      "treasureMapSwitched": "You set your other map aside and follow the {map}. The X lies somewhere in {zone}. You can switch maps again in {time}.",
       "treasureMapUpgraded": "Harita daha güzel mürekkeple yeniden çizilmiştir: şimdi bir {map}.",
       "treasureVaultOpened": "Zemin çöküyor. Gizli bir hazine açık halde seni karşılıyor.",
       "treasureVaultLooted": "Hazine {money} ve {items} içerir.",
@@ -20599,7 +20884,7 @@ export const tr_TR: EnTranslations = {
         "name": "Yarığın Kalbi"
       },
       "voidsong_dirk": {
-        "name": "Hiçlik Şarkısı, Yırtık Perdenin Hançeri"
+        "name": "Hiçlik Şarkısı, Yırtık Perdenin Lütfu"
       },
       "wildheart_tuskblade": {
         "name": "Yaban Yürek Diş Bıçağı"
@@ -24540,6 +24825,204 @@ export const tr_TR: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Kabak Işığı Karga Tüyü"
       },
+      "riftforged_band": {
+        "name": "Riftforged Band"
+      },
+      "rift_core": {
+        "name": "Rift Core"
+      },
+      "condensed_rift_core": {
+        "name": "Condensed Rift Core"
+      },
+      "resonating_rift_core": {
+        "name": "Resonating Rift Core"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatic Rift Core"
+      },
+      "riftforged_band_frame": {
+        "name": "Band Frame"
+      },
+      "rift_setting_b": {
+        "name": "Rift Setting: Rank B"
+      },
+      "rift_setting_a": {
+        "name": "Rift Setting: Rank A"
+      },
+      "rift_setting_s": {
+        "name": "Rift Setting: Rank S"
+      },
+      "bezel_clasp": {
+        "name": "Bezel Clasp"
+      },
+      "releasing_sigil": {
+        "name": "Releasing Sigil"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Pattern: Transmute to Amber"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Pattern: Transmute to Ivory"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Pattern: Transmute to Violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Pattern: Transmute to Golden"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Pattern: Transmute to Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Pattern: Transmute to Crimson"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Pattern: Transmute to Azure"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Pattern: Transmute to Verdant"
+      },
+      "rift_gem_amber_d": {
+        "name": "Cracked Amber Rift Gem"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Cracked Ivory Rift Gem"
+      },
+      "rift_gem_violet_d": {
+        "name": "Cracked Violet Rift Gem"
+      },
+      "rift_gem_golden_d": {
+        "name": "Cracked Golden Rift Gem"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Cracked Onyx Rift Gem"
+      },
+      "rift_gem_amber_c": {
+        "name": "Clouded Amber Rift Gem"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Clouded Ivory Rift Gem"
+      },
+      "rift_gem_violet_c": {
+        "name": "Clouded Violet Rift Gem"
+      },
+      "rift_gem_golden_c": {
+        "name": "Clouded Golden Rift Gem"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Clouded Onyx Rift Gem"
+      },
+      "rift_gem_amber_b": {
+        "name": "Uncut Amber Rift Gem"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Uncut Ivory Rift Gem"
+      },
+      "rift_gem_violet_b": {
+        "name": "Uncut Violet Rift Gem"
+      },
+      "rift_gem_golden_b": {
+        "name": "Uncut Golden Rift Gem"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Uncut Onyx Rift Gem"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Uncut Crimson Rift Gem"
+      },
+      "rift_gem_azure_b": {
+        "name": "Uncut Azure Rift Gem"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Uncut Verdant Rift Gem"
+      },
+      "rift_gem_amber": {
+        "name": "Amber Rift Gem"
+      },
+      "rift_gem_ivory": {
+        "name": "Ivory Rift Gem"
+      },
+      "rift_gem_violet": {
+        "name": "Violet Rift Gem"
+      },
+      "rift_gem_golden": {
+        "name": "Golden Rift Gem"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyx Rift Gem"
+      },
+      "rift_gem_amber_s": {
+        "name": "Exceptional Amber Rift Gem"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Exceptional Ivory Rift Gem"
+      },
+      "rift_gem_violet_s": {
+        "name": "Exceptional Violet Rift Gem"
+      },
+      "rift_gem_golden_s": {
+        "name": "Exceptional Golden Rift Gem"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Exceptional Onyx Rift Gem"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Exceptional Crimson Rift Gem"
+      },
+      "rift_gem_azure_s": {
+        "name": "Exceptional Azure Rift Gem"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Exceptional Verdant Rift Gem"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Magnificent Amber Rift Gem"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Magnificent Ivory Rift Gem"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Magnificent Violet Rift Gem"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Magnificent Golden Rift Gem"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Magnificent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Magnificent Crimson Rift Gem"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Magnificent Azure Rift Gem"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Magnificent Verdant Rift Gem"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendent Amber Rift Gem"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendent Ivory Rift Gem"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendent Violet Rift Gem"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendent Golden Rift Gem"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendent Crimson Rift Gem"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendent Azure Rift Gem"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendent Verdant Rift Gem"
+      },
       "membership_staff": {
         "name": "Değişim Asası"
       },
@@ -26162,6 +26645,9 @@ export const tr_TR: EnTranslations = {
       "rift_bonewalker": {
         "name": "Dirilmiş Kemik Yürüyücü"
       },
+      "rift_grave_shade": {
+        "name": "Grave Shade"
+      },
       "rift_frost_revenant": {
         "name": "Kırağıya Bağlı Hayalet"
       },
@@ -26233,6 +26719,60 @@ export const tr_TR: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Uçurum Ağzı"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Void Reflection"
       },
       "glimmerwisp": {
         "name": "Parıldayan Işık Cini"
@@ -29608,6 +30148,86 @@ export const tr_TR: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "A Fracture in Reality",
+        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
+        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Tempered by the Rift",
+        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
+        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Beyond the Veil",
+        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
+        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "The Heart of the Rift",
+        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
+        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Parkuru Koş",
         "text": "Vadi'nin saygı duyduğu her çift bacak önce bu şeritleri koşmuştur, {playerName}. İlk şeridi batıya, bayrağına kadar yürü, kendini etrafında döndür, güney şeridini ikinci bayrağa kadar yürü, sonra son şeridi kırmızı bayrağa doğru yana kayarak geç. Bayrakları sırayla geç, ve ekranının üstündeki kart, ilerledikçe sana her düğmeyi gösterecek. Gözetmen Pell, her koşuyu uzak uçtan kronometreliyor: kırmızı bayrak arkanda kaldığında, onu karşılamak için tam orada duruyor.",
@@ -30747,6 +31367,16 @@ export const tr_TR: EnTranslations = {
         "sender": "Kuzgun Postası",
         "subject": "Dünya görevi ödülün",
         "body": "Bu dünya görevi ödülünü kazandığında çantaların doluydu, bu yüzden kuzgunlar ödülü buraya getirdi. Yer açıp herhangi bir kuzgun sütunundan alabilirsin.\n\n- Kuzgun Postası"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {
@@ -31183,6 +31813,17 @@ export const tr_TR: EnTranslations = {
     "noticeboardName": "İlan Tahtası",
     "farmPatchName": "Bahçe Yatakları",
     "realmBuilderMonumentName": "Bölge Oluşturucu Anıtı",
-    "musterRackName": "Toplanma Silah Rafı"
+    "musterRackName": "Toplanma Silah Rafı",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw",
+      "hoard_abyssal_tentacle": "Depthmaw Tentacle"
+    }
   }
 };

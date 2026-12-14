@@ -782,6 +782,11 @@ export const guideStrings = {
     // Wordy (M16): the five non-Latin fills land in this same change.
     framesGovernedShardpike:
       'Edit Frames also loosens the Shardpike bar, the short row of quest-tool verbs that appears beside your action bars only while you are carrying the Shardpike itself; it wears its name chip while it is loose, so you can place it before the fight rather than during it.',
+    // The encounter EXTRA ACTION button (src/ui/hud/extra_action/) joined
+    // HUD_FRAME_SPECS with the ranked-rift boss kits. Own key for the same reason as
+    // the Shardpike bar. Wordy (M16): the five non-Latin fills land in this change.
+    framesGovernedExtraAction:
+      'Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.',
     // The mouseover tooltip's movable seat (interface_unlock_core.ts
     // 'unitTooltip', unit_tooltip_seat.ts) joined HUD_FRAME_SPECS with the
     // player card's title, guild, and spec lines (player_tooltip_view.ts).
@@ -1187,9 +1192,9 @@ export const guideStrings = {
     heroicTerm: 'Heroic',
     heroicDef:
       'The harder version of a dungeon or the raid, tuned for geared endgame parties. Heroic bosses drop upgraded loot, and the final boss pays Heroic Marks.',
-    lockoutTerm: 'Lockout',
+    lockoutTerm: 'Loot lockout',
     lockoutDef:
-      'A daily cap on the biggest repeatable rewards. Each heroic dungeon pays out one clear per day, the raid tracks normal and heroic separately, and looting a world boss starts yours. A cleared five-player run stays open to its own party; the locked raid door does not reopen until reset.',
+      "A cap on how often the biggest repeatable rewards drop for you. Each heroic dungeon gives you one looting clear per day, each raid tracks normal and heroic separately, and looting a world boss starts yours. A loot lockout never bars the door: you can still join a run as a helper and earn kill credit, rolling on no item, and you share the final boss's gold whenever someone in that kill can still loot it.",
     restedTerm: 'Rested',
     restedDef:
       'Bonus experience your character banks while resting at an inn, out of combat. Your next kills earn extra experience until the pool runs dry.',
@@ -2054,7 +2059,7 @@ export const guideStrings = {
     heroicRewardsBody:
       'Heroic bosses drop the loot you know, upgraded and tagged Heroic on the tooltip, and the final boss of each run adds epics found nowhere else. That last kill also leaves Heroic Marks for every participant: a currency spent with Quartermaster Vex in Highwatch, whose counter is a shelf of rings and pendants that nothing but proof of the heroic depths will buy.',
     heroicLockoutBody:
-      "Normal dungeons can be run all day. Heroic asks patience: the final boss kill locks everyone in the run to one heroic clear of that dungeon per day, and the raid keeps a daily lockout for each difficulty. On a live realm every daily lockout clears together at the realm's own nightly reset hour, so a clear taken just before that hour and one taken just after fall on two different days; play offline in your browser instead and a lockout simply runs out a day after your own kill. A cleared five-player run stays open to its own party for corpse runs and loot, so nobody is locked away from what they earned there. The raid is stricter: once its kill locks you the door stays shut until the reset, and the only way back through it is a corpse run by someone who fell in the very run that locked them, so a living raider who walks out has walked out for the day. Collect your spoils before you leave the arena. Every one of these lockouts belongs to the character that earned it, so a clear on your main leaves your other characters free.",
+      "Normal dungeons can be run all day. Heroic asks patience: the final boss kill gives everyone in the run a loot lockout on that heroic dungeon for the day, and each raid keeps a loot lockout for each difficulty, daily or weekly depending on the raid. On a live realm every daily loot lockout clears together at the realm's own nightly reset hour, so a clear taken just before that hour and one taken just after fall on two different days; play offline in your browser instead and a loot lockout simply runs out a day after your own kill. A loot lockout never shuts the door. Walk back in with any group as a helper and you fight beside them and earn kill credit, but you roll on no item until your lockout clears. Help a player who can still loot the run through its final boss and you share that kill's gold too; a group made only of helpers earns nothing from the kill, and the items that drop are paced to the players who can still roll on them. Every one of these loot lockouts belongs to the character that earned it, so a clear on your main leaves your other characters free.",
 
     // Reset All Instances: start a run fresh, same difficulty or a new one. Spoiler-safe: no exact
     // cooldown or timer lengths in the prose.
@@ -2104,10 +2109,9 @@ export const guideStrings = {
     // Rifts: the procedural instanced descents that open on their own out in the zones.
     // Spoiler-safe: the rank letters, the level gate, the shape of a run, and the race
     // rule are all broadcast to the whole realm in chat, so they are public. NO rank
-    // multipliers, mob levels, drop rates, coin amounts, or boss scripts. The "Rift
-    // Forge" is deliberately unnamed: the upgrade/socket seam has no client
-    // caller and the server refuses its wire commands until the feature ships
-    // (server/rift_forge_gate.ts).
+    // multipliers, mob levels, drop rates, coin amounts, or boss scripts. The Rift
+    // Forge section names the service, its NPC and the Riftforged Band's building
+    // blocks (docs/design/riftforged-band.md), never its fees, gem values or caps.
     heading: 'Rifts',
     intro:
       'A rift is a tear in the world itself, not a door you walk to. Step through one and you get a descent nobody has run before: the floors, the monsters, and the thing waiting at the bottom are all built fresh for that rift alone, so the same rank never plays out the same way twice.',
@@ -2140,14 +2144,14 @@ export const guideStrings = {
       'Every group in the realm can attack the same rift at once, each in its own copy, and only the first to bring down the thing at the bottom seals it. When a group wins, the realm hears their names and their time, and the way in closes behind them. Losing the race does not end your run: your copy stays open, the thing at the bottom still falls to you, and you still walk out under your own power. What it costs you is everything that clearing it would have paid. The boss leaves nothing behind for the group that came second, so what you carry home is what dropped off the mobs on the way down, and nothing more. The Book of Deeds still counts the clear, because you did put the thing down. It is the only race in the game you can lose without ever laying eyes on the people who beat you.',
     rewardsHeading: 'What you carry out',
     rewardsBody:
-      "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Sealing also puts a Riftbound band in the hands of everyone who was there, cut to your class's role and personal to you, and leaves Rift Essence in your bags besides, with rift gems on top of it at the harder ranks. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
-    // The Rift Forge (src/ui/hud/rift_forge/, the Riftwright in Gullhaven):
-    // spoiler-safe by the same rule as the rest of this page: the service, the
-    // currency it takes, and where to find it, never the cost ladder or the
-    // stat numbers a forge step adds.
+      "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Each winner earns Rift Essence and a chance at rift gems. The boss sometimes leaves a transmute pattern or a piece of the boss's hoard on the corpse. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
+    // The Rift Forge (src/ui/hud/rift_forge/, the Riftwright in the Watch Meadow):
+    // spoiler-safe by the same rule as the rest of this page: how a Riftforged Band
+    // is built and grown, what it is made from, and where to find the forge, never
+    // the essence fees, the gem values or the rank caps.
     forgeHeading: 'The Rift Forge',
     forgeBody:
-      'The band a ranked first clear mints is not finished when you receive it. Riftwright Maelis, who keeps a forge in the Watch Meadow on the Farshore, up the shore from Gullhaven beside the Breach Scholar, will raise its item level one step at a time and set the coloured gems the rifts drop into its sockets, each colour one combat rating. A full band takes a new gem in place of its oldest, so you can retune it later. All of that is paid in Rift Essence and Rift gems, the forge currency that falls from rift bosses and trades freely, so a friend can hand you the essence you are short. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.',
+      "At level 20, speak to Riftwright Maelis in the Watch Meadow on the Farshore, up the shore from Gullhaven. Take her quest, win a C-rank rift race and return for a Rift Core. Bring a Band Frame from a jewelcrafter to forge your Riftforged Band. Each upgrade needs a Core from the next race quest and a matching Rift Setting from a scribe. The Legendary Band of Transcendence grants Riftwalk, which brings you back to the Forge. Maelis can replace your Frame or help you recover a lost band at its former rank. Every band has four sockets, two for gems of the main attributes and two for gems of the combat ratings. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, with a Rift Essence fee that depends on gem rank. Once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
     trackerHeading: 'The tracker on your screen',
     trackerBody:
       'While you are inside, a small strip on your screen keeps you oriented: which floor you are on out of how many, and a live countdown. Read that countdown carefully, because it is not your run running out. It is the entrance back in the world closing. Once you are through, your group plays the rift out at its own pace, however long that takes, but when that clock reaches zero the way in is gone for everybody, so think twice about stepping outside near the end of it.',
@@ -2750,17 +2754,18 @@ export const guideStrings = {
 
     // The Masterwrought counted family. Rule-level only: no item names, slots,
     // or budget numbers; the two-piece cap is the rule itself, so it stays.
-    // RETIRED reword, as a NEW key (the soulboundBody precedent below): the
-    // phase 13 legendary sub-cap (MASTERWROUGHT_LEGENDARY_CAP) made this body
-    // incomplete, and every non-Latin overlay carries a reviewed fill of it.
-    // masterwroughtBody stays in the catalog at its original English until the
-    // release-tier fill retires it; the live key is masterwroughtBodyLegendary.
+    // masterwroughtBody is the LIVE key again: the phase 13 legendary sub-cap
+    // once made it incomplete (masterwroughtBodyLegendary replaced it), but the
+    // Crucible Perfecting retune raised MASTERWROUGHT_LEGENDARY_CAP to the
+    // equip cap, so the original text is complete and its reviewed fills stand.
     masterwroughtTitle: 'Masterwrought: the crafted summit',
     masterwroughtBody:
       'The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.',
-    // The live body: the original text plus the legendary sub-cap and the
-    // promotion pointer. Cap prose derived from MASTERWROUGHT_EQUIP_CAP and
-    // MASTERWROUGHT_LEGENDARY_CAP, pinned by tests/masterwrought_cap.test.ts.
+    // RETIRED by the Crucible Perfecting retune: MASTERWROUGHT_LEGENDARY_CAP
+    // now equals the equip cap, so the "at most one legendary" clause below is
+    // no longer true. The gear page renders masterwroughtBody again (its
+    // reviewed fills are still current); this key stays until the release-tier
+    // fill retires it, the masterwroughtBody precedent above.
     masterwroughtBodyLegendary:
       'The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best. The rule keeps one further line for the very top of the family: a wearer who has Perfected a Masterwrought piece can promote it into a legendary of their own naming, a chain the Professions page tells in full, and a character can wear at most one legendary Masterwrought piece among the two.',
 
@@ -2821,7 +2826,7 @@ export const guideStrings = {
     sourcesHonor:
       'Honor is what fighting other players pays, and the honor quartermasters, FURY in Eastbrook and Warmarshal Draven Kole in Highwatch, keep the Warfare stores: the newest season of armor and weapons, sold for Honor alone, beside the armor families, jewelry, and weapons of the last season, now sold for gold. The arena page covers how the Honor itself is earned.',
     sourcesRifts:
-      'Rifts add one more source once you are at the level cap, and a rift is a race: the group that clears one first wins its rewards. That first clear pays gear on top of everything else the run leaves behind, including a Riftbound band cut to your class role, a ring you will not find anywhere else in the world. A group that finishes second still finishes its own run and keeps the credit for the clear; what it forfeits are the first-clear rewards. The rifts page covers the race itself.',
+      'Rifts add one more source once you are at the level cap, and a rift is a race: the group that clears one first wins its rewards. Accept a trial from Riftwright Maelis before the race. Win at the required rank and return to her for a Core to forge or upgrade your Riftforged Band. A group that finishes second still finishes its own run and keeps the credit for the clear; what it forfeits are the first-clear rewards. The rifts page covers the race itself.',
     // Bind on trade: the per-copy lock in src/sim/item_instance_transfer.ts. An
     // armed copy may still pass face to face (trade.ts isTradeLocked is boundTo
     // only), which is exactly what stamps it; the anonymous pipes refuse both.
@@ -2938,11 +2943,11 @@ export const guideStrings = {
       "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear, from any raid and either difficulty, into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
     perfectingHeading: 'Perfecting, and the orange promotion',
     crucibleCollectionsBody:
-      "Each of the eleven Crucible collections offers chest, waist, and feet pieces in its own native armor and role profile. Any two pieces activate its only set bonus, even before Perfecting; there is no three-piece bonus. Each item starts at item level 35 and costs 3 Cores of the Last Flame plus ordinary high-grade gathering materials, so a pair costs six cores before the optional manual purchase. No Wyrmfall Core, daily intermediate, or Maker's Ember is required for the base craft. At rank four, Perfecting raises the primary-stat budget to item level 38. Perfecting still follows its own weekly Ember progression, independent of obtaining and wearing the base gear.\n\nYou can exchange Perfecting ranks between two copies from the same collection at the appropriate crafting station, with skill 125, while alive, idle, and out of combat. The ranks are swapped, never duplicated, and each slot applies its own Perfected stat bonus. The exchange has no material cost and no cooldown. Both copies bind to you; their individual names, enchants, and maker marks stay with their original items.",
+      "Each of the eleven Crucible collections offers chest, waist, and feet pieces in its own native armor and role profile. Any two pieces activate its only set bonus, even before Perfecting; there is no three-piece bonus. Each item starts at item level 35 and costs 3 Cores of the Last Flame plus ordinary high-grade gathering materials, so a pair costs six cores before the optional manual purchase. No Wyrmfall Core, daily intermediate, or Maker's Ember is required for the base craft. At rank four, Perfecting raises the whole piece to item level 41: its primary stats, ratings, armor, and Spell or Healing Power all grow to that item level. Perfecting still follows its own weekly Ember progression, independent of obtaining and wearing the base gear.\n\nYou can exchange Perfecting ranks between two copies from the same collection at the appropriate crafting station, with skill 125, while alive, idle, and out of combat. The ranks are swapped, never duplicated, and each slot applies its own Perfected stat bonus. The exchange has no material cost and no cooldown. Both copies bind to you; their individual names, enchants, and maker marks stay with their original items.",
     perfectingBody:
       "A finished apex piece is not the end of its story. Its owner, with 125 skill in the craft that made it, can walk the piece up four ranks of Perfecting. Each attempt spends one Maker's Ember, one Sundered Essence, and one Prismglass Setting, and succeeds four times in five; a miss costs the materials and nothing else, the piece is never harmed or set back. The first attempt binds the piece to the one perfecting it, so a copy meant for sale is sold before the work begins. A Perfected piece carries a stat bonus over its base, and Perfected is exactly what the Lucent Infusion waits for: the one enchant the Enchanting page marks Perfected only lands on nothing less.\n\nThe walk can begin one rank in. A masterwork proc on an apex craft cannot finish the piece a tier finer, since apex is already the top of the ladder, so it grants the head start instead: the piece comes off the bench at the first rank of Perfecting, with three ranks left to walk rather than four. It is the same roll and the same odds the Masterworks section on every craft page publishes, spent on a rank instead of a quality.",
     promotionBody:
-      "The last step is the orange promotion, and it is the Deed of Making's whole purpose. Bring a Perfected piece and one Deed of Making, an inscriptionist's skill-125 writ, and the copy is promoted into a legendary carrying a name of your own choosing. No roll rides it: the promotion is deterministic, the stats do not change at all, and what changes is the name and the color. The deed is tradable, so the scribe and the wearer need never be the same person, and the family cap keeps its one extra line: a character wears at most one legendary Masterwrought piece among their two.",
+      "The last step is the orange promotion, and it is the Deed of Making's whole purpose. Bring a Perfected piece and one Deed of Making, an inscriptionist's skill-125 writ, and the copy is promoted into a legendary carrying a name of your own choosing. No roll rides it: the promotion is deterministic, the stats do not change at all, and what changes is the name and the color. The deed is tradable, so the scribe and the wearer need never be the same person, and both of a character's two Masterwrought pieces may be named legends.",
     stationsHeading: 'Stations and the three hubs',
     stationsBody:
       "Six typed stations serve the nine station-bound crafts, spread across the three town hubs. Eastbrook holds the forge (Weaponcrafting, Armorcrafting, and Jewelcrafting all share it), the kitchens, the loom, and the toolworks; Fenbridge keeps the tannery, and Highwatch the apothecary (Alchemy and Inscription share that bench). Each station has a resident master beside it who trains recipes, posts work orders, and offers the unbind service.\n\nThe working radius is 20 yards, roughly the station's own yard, so you craft standing at the anvil rather than from across town. Enchanting alone has no station: it works anywhere by design.",

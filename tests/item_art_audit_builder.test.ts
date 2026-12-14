@@ -592,7 +592,7 @@ describe('item-art audit builder', () => {
           evidence: {
             ...source.evidence,
             shippingCatalogSha256:
-              '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b'.repeat(64),
+              '9528a2079b6b0fb2b1dc116de7e4f06132db30e23e771688c90aad89a6bd1854'.repeat(64),
           },
         },
         build,
@@ -903,29 +903,33 @@ describe('item-art audit builder', () => {
       // + the sprite buddy's whistle render: 2186 / 2215, re-measured with --verify-only.
       // Release adds five painted owners; measured with --verify-only on the combined tree.
       // Restored feral staff and eight jewelry paintings; measured with --verify-only.
-      catalogSha256: '5ef9cee82541194673dc4768027c5f0b6f0667b11c63f251501db76473f75b58',
-      catalogBytes: 1196985,
+      // RE-MEASURED for the Riftforged Band rows: its 66 derived paintings
+      // (riftforged-band-derived-icons-2026-12-11) make 2257 / 2286 on 46 sheet
+      // pages, sha and bytes straight from `--verify-only` on this tree.
+      // Then the Voidsong mace artwork and name, re-measured with --verify-only.
+      catalogSha256: '28c5729a31816f5af0ea2b8996ea89b138e54acaa7aae03a2e1eabcc4e37a461',
+      catalogBytes: 1232110,
       rendererFingerprint: '41f5404c4d6d9643c8f03b9d88a8546e44564cc03a1baabdd4a72cb9258a2da7',
-      catalogCount: 2191,
-      liveItemCount: 2220,
+      catalogCount: 2257,
+      liveItemCount: 2286,
       generatedHeroicDefinitions: 116,
       heroicDefinitionsWithOwnWebp: 86,
       heroicWeaponArtAliases: 30,
       groupCount: 26,
-      sheetPageCount: 45,
-      sheetCount: 360,
+      sheetPageCount: 46,
+      sheetCount: 368,
       sheetModeCounts: {
-        '128-color': 45,
-        '40-color': 45,
-        '28-color': 45,
-        '22-color': 45,
-        '28-grayscale': 45,
-        '64-circle': 45,
-        'small-multiview': 45,
-        identity: 45,
+        '128-color': 46,
+        '40-color': 46,
+        '28-color': 46,
+        '22-color': 46,
+        '28-grayscale': 46,
+        '64-circle': 46,
+        'small-multiview': 46,
+        identity: 46,
       },
       sheetSetSha256: null,
-      shippingCatalogSha256: '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b',
+      shippingCatalogSha256: 'bcc5018313985957a44afe40fa2553cdbde2502c9129535c4d40ce3d18c04ff5',
       machineChecksPassed: true,
       verdict: null,
     });

@@ -37,7 +37,7 @@ vi.mock('../server/db', () => ({
 }));
 
 import { GameServer } from '../server/game';
-import { bareClient, fakeWs, joinServer } from './helpers/bare_client';
+import { bareClient, broadcast, fakeWs, joinServer, lastSnap } from './helpers/bare_client';
 
 function recordingClient(pid: number) {
   const sent: Record<string, unknown>[] = [];
@@ -89,5 +89,46 @@ describe("Cartographer's Ink target on the wire", () => {
     expect(sim.countItem(TREASURE_MAP_ITEM_IDS.rare, session.pid)).toBe(2);
     expect(sim.countItem(CARTOGRAPHERS_INK_ITEM_ID, session.pid)).toBe(0);
     expect(sim.players.get(session.pid)!.treasureMap).toEqual(read);
+  });
+});
+
+describe('switching treasure maps on the wire', () => {
+  it('follows, refuses and mirrors the wait, the same through the real server', () => {
+    const server = new GameServer();
+    const fc = fakeWs();
+    const session = joinServer(server, fc, 9102, 'Mapwell');
+    const { sim } = server;
+    const meta = sim.players.get(session.pid)!;
+    for (const id of [TREASURE_MAP_ITEM_IDS.common, TREASURE_MAP_ITEM_IDS.rare])
+      sim.addItem(id, 1, session.pid);
+    const { client, sent } = recordingClient(session.pid);
+    const use = (id: string) => {
+      client.useItem(id);
+      for (const frame of sent.splice(0)) server.handleMessage(session, JSON.stringify(frame));
+      broadcast(server);
+      const snap = lastSnap(fc.sent);
+      (client as unknown as { applySnapshot(s: unknown): void }).applySnapshot(snap);
+      return snap.self;
+    };
+    use(TREASURE_MAP_ITEM_IDS.common);
+    expect(client.treasureMap?.rarity).toBe('common');
+    expect(client.treasureMapStatus()).toMatchObject({ switchMs: 0, setAside: {} });
+    const commonSite = client.treasureMap!.siteId;
+
+    const self = use(TREASURE_MAP_ITEM_IDS.rare);
+    expect(client.treasureMap?.rarity).toBe('rare');
+    expect(client.treasureMapStatus().setAside).toEqual({ common: commonSite });
+    const wait = client.treasureMapStatus().switchMs;
+    expect(wait).toBeGreaterThan(9 * 60_000);
+    expect(wait).toBeLessThanOrEqual(10 * 60_000);
+    expect(JSON.stringify([self.tmap, self.tmapf])).not.toContain('seed');
+
+    // Too soon: refused, nothing moved. Once the timer is over it goes back.
+    const unchanged = use(TREASURE_MAP_ITEM_IDS.common);
+    expect(client.treasureMap?.rarity).toBe('rare');
+    expect(unchanged).not.toHaveProperty('tmapf');
+    meta.treasureMapFocus!.switchReadyAtMs = Date.now() - 1;
+    use(TREASURE_MAP_ITEM_IDS.common);
+    expect(client.treasureMap).toEqual({ rarity: 'common', siteId: commonSite });
   });
 });

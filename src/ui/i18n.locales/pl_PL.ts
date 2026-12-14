@@ -458,6 +458,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top: {name}',
   'hud.system.respawnKeeperToll':
     'Blady Strażnik cię wskrzesił, ale jesteś przez to słabszy: Danina Strażnika osłabia twoimi atrybuty, aż się zniknie.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Zgromadzone leczenie: {value} z {cap}. Co {interval} sek. leczy członka grupy lub rajdu z najniższym procentem zdrowia w promieniu {range} jardów. Możesz to być również ty.',
   'hudChrome.auraEffect.benisonPrayers':
     'Twoja następna Modlitwa chóru leczy za {pct}% więcej i konsumuje wszystkie stosy.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6750,6 +6752,9 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemMenu.equip': 'Załóż',
   'hudChrome.itemMenu.salvage': 'Odzyskaj',
   'hudChrome.itemMenu.use': 'Użyj',
+  'hudChrome.itemProc.echoName': 'Echo łaski',
+  'hudChrome.itemProc.echo':
+    '{name} gromadzi {percent}% zdrowia przywróconego przez ciebie w walce, maksymalnie {cap} pkt. Co {interval} sek. leczy członka grupy lub rajdu z najniższym procentem zdrowia w promieniu {range} jardów. Możesz to być również ty. Niewykorzystane leczenie pozostaje w zapasie. To leczenie nie może być krytyczne ani wywołać innych efektów. Zapas znika po zakończeniu walki, śmierci lub odłożeniu buławy.',
   'hudChrome.itemProc.attackSlow': 'i spowalnia szybkość ataku celu o {pct}% na {duration} s',
   'hudChrome.itemProc.chainArc':
     'razi cel czarem {school} {name} ({damage}), który przeskakuje na {jumps} pobliskich wrogów, zadając malejące obrażenia',
@@ -15437,7 +15442,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Gruba Zimowa Skóra',
   'entities.items.vigil_star_chart.name': 'Mapa Gwiazd Czuwania',
   'entities.items.voidscar_handwraps.name': 'Owinięcia Dłoni Blizny Pustki',
-  'entities.items.voidsong_dirk.name': 'Pieśń Pustki, Sztylet Rozdartej Zasłony',
+  'entities.items.voidsong_dirk.name': 'Pieśń Pustki, Łaska Rozdartej Zasłony',
   'entities.items.voidweave_mantle.name': 'Płaszcz Tkaniny Pustki',
   'entities.items.wickspun_treads.name': 'Buty Snute z Knota',
   'entities.items.widowsilk_skein.name': 'Motek Wdowiego Jedwabiu',

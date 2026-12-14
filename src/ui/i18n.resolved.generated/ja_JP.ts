@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const ja_JP: EnTranslations = {
+  "riftwalk": {
+    "name": "リフト歩行",
+    "description": "リフト歩行を唱えると、ファーショアのウォッチメドウにあるリフトの炉に戻る。詠唱中は指輪を装備したまま戦闘を避けること。詠唱時間10秒。再使用まで15分。"
+  },
   "referralCards": {
     "title": "フレンド招待",
     "subtitle": "一緒に冒険して、スタンプを集めよう。",
@@ -991,6 +995,32 @@ export const ja_JP: EnTranslations = {
       "promptLanternOut": "ランタンが消えた、残り {seconds} 秒：自分の武器で叩け",
       "promptCloserEffigy": "藁の監督に近づけ、あと {yards} ヤード"
     },
+    "extraAction": {
+      "label": "エクストラアクション",
+      "tooltip": {
+        "rift_purify": "好きなときに{seconds}秒間詠唱し、深淵の腐敗ゲージを空にする(最低{purifyMin}必要)。洗い流された腐敗は{poolSec}秒間足元に溜まり、中にいる者を傷つけ腐敗させるので、場所を選ぶこと。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ゲージは戦闘中ずっと自然に溜まり、溜まりの中ではさらに速く溜まる。満タンになるとそのまま残り、浄化するまで{rupturePulse}秒ごとに体内で破裂する。",
+        "rift_heart_pass": "凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届く範囲に味方がいなければ最も近い凍てつく残響を砕き(両方とも砕ける)、残響もいなければボスに投げつける。ボスは{hurlStun}秒間スタンし、最大体力の{hurlPct}%のダメージを受け、心臓は{lodgeSec}秒後に戻ってくる。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。",
+        "rift_bone_claw": "{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。オセンスをターゲットしているか、届く手下がいなければ、代わりに彼を引き裂き最大体力の{clawBossPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。",
+        "rift_bone_wall": "{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。",
+        "rift_bone_burst": "どこからでも自らの骨を砕き、すぐに生身の姿に戻る。墓を呼ぶ者が{burstRange}ヤード以内にいれば、その最大体力の{burstPct}%も与える。それより遠ければ呪いが解けるだけ。",
+        "rift_heat_discharge": "鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。"
+      }
+    },
+    "boneForm": {
+      "title": "骸骨の姿",
+      "remaining": "肉体が戻るまで{seconds}秒"
+    },
+    "riftDuel": {
+      "countdown": "{seconds}秒後に開始",
+      "fight": "戦え！",
+      "timer": "{seconds}秒",
+      "winner": "{name}の勝利！",
+      "winnerYou": "あなたの勝利！",
+      "draw": "引き分け！",
+      "thrown": "八百長の決闘！両者とも屈辱",
+      "hint": "{seconds}秒以内に決闘に勝つか相手より多くのダメージを与え、アビリティを使い続けよ。どちらかが何もせずにいれば両者とも屈辱を受け、ダーガンが強くなる。勝者はチャンピオンの憤怒を得る。終了時、両者とも体力が{heal}%回復する。",
+      "staminaAria": "{name}：スタミナ {value}/{max}"
+    },
     "vehicle": {
       "title": "北の見張りの大砲",
       "objective": "北の見張り所を守れ",
@@ -1947,7 +1977,8 @@ export const ja_JP: EnTranslations = {
       "nextTipsTitle": "次にすべきこと",
       "nextTipQuestLog": "クエストログ（{key}）を開いて近くの次のクエストを確認しましょう。",
       "nextTipMap": "ワールドマップ（{key}）でクエストの場所を確認しましょう。",
-      "nextTipSocial": "ソーシャル（{key}）を開いて、手強い戦いに備えるパーティーを探しましょう。"
+      "nextTipSocial": "ソーシャル（{key}）を開いて、手強い戦いに備えるパーティーを探しましょう。",
+      "nextTipChat": "{key} でチャット。メッセージの先頭に /p でパーティ、/general で一般チャンネルに送れます。"
     },
     "bootcamp": {
       "title": "最初の一歩",
@@ -2242,7 +2273,8 @@ export const ja_JP: EnTranslations = {
       "lessThanMinute": "1分未満",
       "lockedToast": "{raid}にロックされています。解除まで{time}。",
       "heroicName": "ヒロイック:{name}",
-      "heroicLocked": "ヒロイックの{name}にロックされています。"
+      "heroicLocked": "ヒロイックの{name}にロックされています。",
+      "helperEntry": "この攻略の戦利品ロックがかかっています。手伝ってゴールドを分け合えますが、アイテムのロールには参加できません。"
     },
     "practiceDps": {
       "title": "練習用ダミー",
@@ -2543,6 +2575,9 @@ export const ja_JP: EnTranslations = {
       "targetPrev": "ターゲットを逆順に切り替え",
       "discord": "Discord",
       "bgFlag": "戦場フラッグアクション",
+      "extraAction": "エクストラアクションボタン",
+      "extraAction2": "エクストラアクションボタン2",
+      "extraAction3": "エクストラアクションボタン3",
       "friendlyNameplates": "友好ネームプレート切り替え",
       "sheathe": "武器を納刀/抜刀",
       "hideInterface": "インターフェースを隠す",
@@ -3616,12 +3651,23 @@ export const ja_JP: EnTranslations = {
       "hint": "この地図が示す場所を見つけ、X印の上に立ち、もう一度地図を使って掘りましょう。あなたとパーティーのために埋もれた財宝が開かれます。",
       "upgradeNote": "{rarity}の地図として描き直すには地図職人のインクが{inks}個必要です（所持: {held}）。各勢力の補給係が販売しています。",
       "upgradeMaxed": "どんな地図職人もこの地図をこれ以上良くはできません。",
+      "followed": "この地図を追跡中です。Xは{zone}にあります。",
+      "setAside": "この地図は脇に置いてあります。Xは今も{zone}にあります。",
+      "switchWait": "あと{time}で別の宝の地図に切り替えられます。",
+      "restWait": "次の宝探しに出るには、あと{time}の休息が必要です。",
+      "hoardOpenRefusal": "前回の埋もれた財宝がまだ開いています。別の地図を追うには、制覇するか、閉じるまで{time}待ってください。",
+      "openHoardWait": "前回の埋もれた財宝がまだ開いています。{time}以内に閉じます。",
       "inkPickerTitle": "どの地図に製図師のインクを使いますか？",
       "inkPickerHeld": "製図師のインクを{held}個持っています。",
       "inkPickerRead": "追跡中：Xは{zone}にあります。Xは動きません。",
       "inkPickerUnread": "未読（{count}枚所持）",
+      "inkPickerSetAside": "脇に置いた地図（{count}枚所持）。描き直した地図はこのXを引き継ぎません。",
       "inkPickerCost": "{rarity}へ描き直し：インク{inks}",
       "inkPickerCancel": "キャンセル",
+      "inkMapGone": "その宝の地図はもう持っていません。",
+      "inkNoMapRead": "先に、描き直したい宝の地図を読んでください。",
+      "inkMapMaxed": "この地図はこれ以上良くできません。",
+      "inkShort": "この地図を描き直すには{item}が{inks}個必要です。",
       "rarity": {
         "common": "コモン",
         "rare": "レア",
@@ -3807,6 +3853,17 @@ export const ja_JP: EnTranslations = {
     "tips": {
       "joinChannels": "ヒント：/join world または /join lfg と入力すると、ワールド全体のプレイヤーとチャットできます。"
     },
+    "chatHints": {
+      "joinedParty": "パーティに参加しました。メッセージの先頭に /p を付けるか、パーティのチャットタブを使うと、仲間と会話できます。",
+      "joinedGuild": "ギルドに参加しました。メッセージの先頭に /gu を付けると、ギルドで会話できます。",
+      "firstSay": "ヒント：そのまま入力したメッセージは「発言」になり、近くのプレイヤーにしか見えません。/general で一般チャンネル、/p でパーティに話せます。/channels で一覧を表示できます。",
+      "switched": "{channel}で会話中です。/s で発言に戻ります。",
+      "switchedSay": "発言で会話中です（近くのプレイヤーのみ）。",
+      "channelsTitle": "チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}：{join} の後に {command}",
+      "cannotSwitch": "現在、{channel}チャンネルでは発言できません。"
+    },
     "itemHeroicTag": "[ヒロイック]",
     "itemHeroicLabel": "ヒロイック",
     "itemSoulbound": "魂縛",
@@ -3825,6 +3882,8 @@ export const ja_JP: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "恩寵の残響",
+      "echo": "{name}は戦闘中にあなたが実際に回復したHPの{percent}%を最大{cap}まで蓄える。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。余った分は持ち越す。この回復ではクリティカルも他の効果の発動も起こらない。戦闘終了時、死亡時、またはメイスを外したときに蓄積量がリセットされる。",
       "onMeleeHit": "命中時に確率（{chance}%）：{effect}",
       "onSpellDamage": "ダメージ呪文で確率（{chance}%）：{effect}",
       "onHeal": "回復時に確率（{chance}%）：{effect}",
@@ -4698,6 +4757,7 @@ export const ja_JP: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "回復量の蓄積：{value}/{cap}。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。",
       "gourdlight": {
         "thatchbound": "オールド・サッチグリンに操られています。行動できず、最も近い味方のもとへ歩かされ、{every}秒ごとに{min}から{max}のダメージを与えます（レベル{level}の味方には最大{mult}倍）。最大HPの{pct}%に相当するダメージを受けるか、味方に解呪（魔法）されると早めに解除されます。"
       },
@@ -4723,6 +4783,21 @@ export const ja_JP: EnTranslations = {
         "scoreWard": "楽譜を歌っている：終わるまでダメージを受けない。歌が終わる前に、鳴った順番どおりに月のタイルへ踏み入ると彼女の声が砕ける。交代して踏むこと。音を鳴らしたら、別のプレイヤーが次の正しい音を鳴らすまで待つ。生存者が一人なら、一人で最後まで答えられる。先に歌が終わると、不協和音が広間の全員に{min}から{max}の冷気ダメージ（ヒロイックでは{heroicMin}から{heroicMax}）を与える。",
         "brokenVoice": "声が砕けている：この効果が終わるまで受けるダメージが{pct}%増加する。",
         "spentVoice": "別のプレイヤーが次の正しい音を鳴らすまで、月のタイルを鳴らせない。この間にタイルを踏んでも答えはリセットされず、ダメージも受けない。解除不可。同じインスタンスで生きているプレイヤーが自分だけになるか、楽譜が終了すると解除される。"
+      },
+      "riftKit": {
+        "corruption": "ゲージが満タンになると体内で破裂し、満タンのまま浄化されるまで{pulse}秒ごとに引き裂かれる。エクストラアクションボタンの浄化を押し、{channel}秒間動かずにいれば洗い流せる。",
+        "tether": "稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。",
+        "champion": "挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。",
+        "humbled": "挑戦が放棄された：ダーガンから受けるダメージが{seconds}秒間{pct}%増加する。",
+        "scorn": "八百長の決闘が彼の軽蔑を煽った：ダーガンの与えるすべてのダメージが戦闘終了まで{pct}%増加する。八百長の決闘ごとに{per}%ずつ増え、最大{max}%。",
+        "riftFury": "リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。{every}秒ごとにさらに{per}%増加する。",
+        "riftFuryMax": "リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。これが最大の強さだ。",
+        "frozenHeart": "凍てつく心臓が毎秒あなたを凍えさせる。エクストラアクションボタンで{range}ヤード以内の味方に渡せ（届いてから最初の{lock}秒は不可）。{hold}秒より長く持つと全員の上で砕ける。",
+        "skeleton": "{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂くか、味方に壁を築くか、炸裂でどこからでもすぐに終わらせよ（墓を呼ぶ者が範囲内にいれば彼にも当たる）。",
+        "skeletonDivide": "{seconds}秒間、部屋のあなたの側は骨になる：墓の影を傷つけられるのはあなたたちだけで、墓を呼ぶ者は傷つけられない。両側が入れ替わる前に影を爪で裂け。残った影はすべて彼を癒す。",
+        "boneWall": "骨の壁があなたの受けるダメージを吸収する。",
+        "silkSnare": "絹がまとわりつく:{seconds}秒間、移動速度が{pct}%低下する。ジーラは糸に触れた者に跳びかかるので、慎重にまたぐこと。",
+        "heat": "鍛冶場の熱 {heat}/{max}：与えるダメージが{pct}%増加している。エクストラアクションボタンで放出せよ。熱が{max}になると毎秒最大体力の{burn}%の炎で自身を焼く。"
       },
       "bastion": {
         "brineColumn": "海水の柱に捕らわれ、{tick}秒ごとに{min}～{max}の自然ダメージを最大{seconds}秒間受ける。潮縛りの侍祭を妨害するかスタンさせれば抜け出せる。",
@@ -5182,6 +5257,7 @@ export const ja_JP: EnTranslations = {
         "minimap": "ミニマップ",
         "stanceBar": "スタンスバー",
         "shardpikeBar": "シャードパイクバー",
+        "extraAction": "エクストラアクションボタン",
         "xpBar": "経験値バー",
         "chat": "チャット",
         "actionBarGroup": "アクションバー",
@@ -5337,6 +5413,92 @@ export const ja_JP: EnTranslations = {
         "upgrade": "{name}を強化しました。",
         "socket": "{name}に宝石をはめ込みました。",
         "socketReplaced": "{name}に宝石をはめ込みました。{gem}は破壊されました。"
+      },
+      "band": {
+        "heading": "リフト鍛造の指輪",
+        "forgeIntro": "リフトの核と指輪の枠からリフト鍛造の指輪を鍛造します。",
+        "coreReady": "リフトの核：準備完了",
+        "coreMissing": "リフトの核：未所持。クエストについてマエリスに尋ねましょう。",
+        "frameMissing": "指輪の枠：未所持。宝石細工師が製作します。",
+        "frameOption": "{name}、カバンのスロット {slot}",
+        "frameOptionMasterwork": "{name}、カバンのスロット {slot}、傑作",
+        "framePickAria": "使用する指輪の枠",
+        "forgeBtn": "指輪を鍛造",
+        "recover": "{core}、指輪の枠、リフトエッセンス{fee}個でランク{rank}の指輪を復元します。",
+        "reframeHeading": "指輪の枠を交換",
+        "markedFrame": "{quality}の傑作（スタミナ+{amount}）",
+        "plainFrame": "{quality}（スタミナ+{amount}）",
+        "frameCompare": "現在の枠：{old}。交換後の枠：{next}。",
+        "frameKeeps": "指輪のランク、宝石、付与効果はそのまま残ります。",
+        "loseMark": "傑作ボーナスが失われます。",
+        "loseQuality": "交換すると枠の品質が下がります。",
+        "replace": "枠を交換（エッセンス {fee}）",
+        "rank": "ランク{rank}",
+        "gemCap": "ランク{cap}までの宝石をはめ込めます",
+        "consumablesHint": "はめ込むたびに覆輪の留め金を1つ、取り外すたびに解放の印章を1つ消費します。",
+        "socketMain": "メインソケット",
+        "socketSecondary": "サブソケット",
+        "socketEmpty": "空き",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus})、エッセンス {fee}",
+        "insertPickAria": "はめ込む宝石",
+        "insertBtn": "はめ込む",
+        "noFittingGems": "カバンに合う宝石がありません",
+        "removeBtn": "取り外す（エッセンス {fee}）",
+        "rankUpLine": "ランク{rank}への昇格には{core}と{setting}が必要です。ランク{cap}までの宝石をはめ込めます。",
+        "rankUpBtn": "ランクアップ",
+        "rankMax": "最高ランクに到達",
+        "transmuteHeading": "宝石を変成",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "変成する宝石",
+        "transmuteColourAria": "変成後の色",
+        "transmuteColourUnknown": "{colour}（意匠図は未習得）",
+        "transmuteFee": "エッセンス {fee}",
+        "transmuteBtn": "変成",
+        "transmuteNone": "カバンに変成できるリフトの宝石がありません。",
+        "shopHeading": "変成の意匠図",
+        "patternPrice": "エッセンス {price}",
+        "patternKnown": "習得済み",
+        "buyBtn": "購入",
+        "colour": {
+          "amber": "琥珀色",
+          "ivory": "象牙色",
+          "violet": "菫色",
+          "golden": "黄金",
+          "onyx": "漆黒",
+          "crimson": "深紅",
+          "azure": "紺碧",
+          "verdant": "翠緑"
+        },
+        "reason": {
+          "notFound": "そのアイテムはカバンにありません。",
+          "invalid": "炉ではそれはできません。",
+          "noBand": "リフト鍛造の指輪をカバンに入れておく必要があります。",
+          "hasBand": "リフト鍛造の指輪はすでに持っています。",
+          "noCore": "リフトの核が必要です。",
+          "noFrame": "指輪の枠が必要です。",
+          "socketFull": "そのソケットにはすでに宝石がはまっています。",
+          "socketEmpty": "そのソケットは空です。",
+          "wrongSocket": "その宝石はそのソケットに合いません。",
+          "gemRankCap": "指輪はまだそのランクの宝石をはめ込めません。",
+          "noGem": "その宝石は持っていません。",
+          "noClasp": "覆輪の留め金が必要です。",
+          "noSigil": "解放の印章が必要です。",
+          "noSetting": "次のランクのリフトの石座が必要です。",
+          "maxRank": "指輪はすでに最高ランクです。",
+          "badTransmute": "その宝石はその色に変成できません。",
+          "patternUnknown": "その変成の意匠図はまだ習得していません。",
+          "bagsFull": "カバンがいっぱいです。"
+        },
+        "done": {
+          "forge": "リフト鍛造の指輪を鍛造しました。",
+          "reframe": "指輪の枠を交換しました。",
+          "insert": "{gem}をはめ込みました。",
+          "remove": "{gem}を取り外しました。カバンに戻っています。",
+          "rankUp": "指輪がランク{rank}になりました。",
+          "transmute": "{gem}を{result}に変成しました。",
+          "buyPattern": "{name}を購入しました。"
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5516,36 @@ export const ja_JP: EnTranslations = {
       "riftUpgrade": "リフト強化 {level}/{max}",
       "riftSockets": "リフト宝石 {used}/{total}",
       "riftGemSocket": "リフトバウンドリングのソケット効果",
+      "bandOfTranscendence": "超越の指輪",
+      "riftforgedRank": "{rank}ランクのリフト鍛造の指輪",
+      "riftforgedGemCap": "{rank}ランクまでの宝石をはめ込める",
+      "riftforgedSocketEmptyMain": "空のメインソケット",
+      "riftforgedSocketEmptySecondary": "空のサブソケット",
+      "riftforgedSocketGem": "{gem}：{bonus}",
+      "riftforgedGemRank": "{rank}ランクのリフト宝石",
+      "riftforgedGemMainSocket": "メインソケット用",
+      "riftforgedGemSecondarySocket": "サブソケット用",
+      "riftforgedGemBandMin": "リフトの炉で{rank}ランク以上のリフト鍛造の指輪にはめ込める",
+      "riftforgedGemBandOnlyS": "リフトの炉でSランクのリフト鍛造の指輪にはめ込める",
+      "riftforgedGemLegacyBand": "リフトバウンドリングにも同じ効果ではめ込める",
+      "riftforgedOnePerCharacter": "1キャラクターにつき1つまで",
+      "riftforgedCoreUse": "リフトの炉で指輪の枠と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る",
+      "riftforgedCoreSource": "マエリスのランク{rank}のリフト競争クエストを完了すると、この核が手に入る。",
+      "riftforgedUpgradeCore": "リフトの炉で{setting}と組み合わせると、指輪がランク{rank}に上がる。",
+      "riftforgedRecovery": "失ったランク{rank}の指輪を復元するには、この核と指輪の枠、リフトエッセンス{fee}個を炉に持っていこう。",
+      "riftforgedReplace": "リフトエッセンス{fee}個で指輪の枠を交換する。品質と傑作の印はどちらも新しい枠のものになる。",
+      "riftforgedNeedsCore": "リフトライトのクエストで手に入る{core}も消費する。",
+      "riftforgedFrameUse": "リフトの炉でリフトの核と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る",
+      "riftforgedFrameCarry": "指輪はこの枠の傑作の印と品質を引き継ぐ。傑作の印はスタミナを{value}上昇させる。",
+      "riftforgedSettingUse": "リフトの炉でリフト鍛造の指輪を{from}ランクから{to}ランクに上げる",
+      "riftforgedSettingResult": "指輪のスタミナが{value}上昇し、{cap}ランクまでの宝石をはめ込めるようになる。はめ込んだ宝石はそのまま残る",
+      "riftforgedClaspUse": "リフトの炉でリフト鍛造の指輪に宝石をはめ込むときに消費する",
+      "riftforgedSigilUse": "リフトの炉でリフト鍛造の指輪から宝石を取り外すときに消費する。宝石はカバンに戻る。",
+      "riftforgedEssenceFee": "使用するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する",
+      "riftforgedPatternUse": "使用: リフトの炉でリフト宝石を同じランクの{colour}の宝石に変成する方法を習得する",
+      "riftforgedPatternRequires": "習得には宝石細工が必要。一度習得すれば永久に使える。",
+      "riftforgedPatternNoLowRank": "DランクとCランクの宝石は{colour}に変成できない",
+      "riftforgedTransmuteFee": "変成するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する",
       "statEnchanted": "+{value} {stat}（エンチャント）",
       "enchantedFallback": "エンチャント済み",
       "partyTradeWindow": "このアイテムはあと{time}の間、同じドロップを分かち合ったプレイヤーと取引できます。装備すると取引期間は終了します。",
@@ -9691,6 +9883,7 @@ export const ja_JP: EnTranslations = {
       "frameGroups": "{trackers} はクエスト、功績、リフト、地下探索、採集目標、聖遺物の追跡をまとめられます。{auras} は対象の継続ダメージと6種のオーラ追跡をまとめられます。フレーム設定で有効にするとまとめて移動でき、無効なら個別に移動できます。{tot} にはリソースバーがあります。{focus} の3つの対象は個別に移動できます。Shift+F1～F3で設定し、Ctrl+F1～F3で選択します。ダメージと脅威メーターはロック中でも、ボタン以外をドラッグして移動し、端をドラッグしてサイズ変更できます。ロック解除中は専用のグループ別メニューで表示を切り替えられます。フレームを右クリックするとサイズのリセットや関連設定を開けます。インターフェースのフレームタブには共通設定と折りたたみ可能なパーティ設定があります。「ターゲットのターゲットをターゲットに固定」をオフにすると個別に移動でき、オンに戻しても個別の位置は保存されます。フォーカスを設定すると設定ボタンと説明が隠れます。右クリックして「フォーカスを解除」を選ぶと元に戻ります。マウスオーバーキャストはフォーカスフレームでも使えます。",
       "framesGovernedTalkingHead": "「フレームを編集」では会話パネルも動かせるようになります。会話パネルは、話しているNPCが視界の外にいるときにそのセリフを表示するもので、ロック解除中は名前チップを表示します。",
       "framesGovernedShardpike": "「フレームを編集」ではシャードパイクバーも動かせるようになります。シャードパイクバーは、シャードパイクを持っているあいだだけアクションバーの横に現れるクエスト道具の短い列で、ロック解除中は名前チップを表示します。戦闘中ではなく戦闘前に配置しておけます。",
+      "framesGovernedExtraAction": "「フレームを編集」ではエクストラアクションボタンも動かせるようになります。これはボス戦がひとつの役目（命取りの呪いを洗い流すなど）のために手渡してくる大きなボタンで、戦闘がそれを与えているあいだだけ詠唱バーの上に現れ、ロック解除中は名前チップを表示します。戦闘開始前に、手の届きやすい位置へ置いておけます。",
       "framesGovernedUnitTooltip": "「フレーム編集」ではツールチップフレームも動かせるようになります。マウスを合わせた対象のカードが表示される位置で、クリーチャーならレベルと種類、ほかのプレイヤーなら称号、ギルド、レベルとクラス、そして専門化とその役割が表示されます。好きな場所へドラッグすると、カードはそこから画面の近い端を避ける向きに広がります。「フレーム設定」の「フレームの表示・非表示」でツールチップのチェックを外すと、このカードを完全に非表示にできます。",
       "framesGovernedPriest": "フレーム編集では、シャドウプリーストの闇の献納と献納の爆弾を表示するメダリオンも移動できます。",
       "framesGovernedResourceAndHill": "「フレーム」タブで「リソースバーを分離」をオンにすると、「フレーム編集」でリソースバーも動かせるようになり、マナ、エネルギー、怒りを好きな場所に単独で置けます。同じタブの「リソースバーの幅」と「リソースバーの高さ」でサイズを変えられます。「フレーム編集」では丘の王のバーも動かせ、同じタブの「丘の王の背景の不透明度」で文字はそのままにパネルを薄くできます。",
@@ -10497,9 +10690,9 @@ export const ja_JP: EnTranslations = {
       "raceHeading": "最初の踏破を巡る競争",
       "raceBody": "レルム中のどのグループも、同じリフトに同時に挑めます。それぞれが自分の写しの中で戦い、底にいるものを最初に倒したグループだけがそれを封印します。勝ったグループの名前と時間はレルム全体に告げられ、入口はその背後で閉じます。競争に敗れても、あなたの挑戦が終わるわけではありません。写しは開いたままで、底にいるものはあなたの手でも倒せますし、自分の足で外へ出ることもできます。失われるのは、踏破が支払ってくれるはずだったものすべてです。ボスは二番手のグループには何も残さないので、持ち帰れるのは下りながら雑魚から落ちたものだけになります。功績の書はそれでも踏破を数えてくれます。あなたは確かにそれを倒したのですから。相手の顔をひと目も見ないまま負けうる、このゲームで唯一の競争です。",
       "rewardsHeading": "持ち帰れるもの",
-      "rewardsBody": "報酬を支払うのは、リフトを生き延びることではなく封印することです。最初に沈めたなら、そのランクが並び立つインスタンス内容と同じだけの支払いがあるので、厳しいランクほど厳しい挑戦に見合います。封印すると、その場にいた全員の手にリフトバウンドリングが渡ります。あなたのクラスの役割に合わせて仕立てられた、あなただけのものです。さらにリフトエッセンスとリフト宝石も鞄に残ります。帰り道のかたわらでは、底にいたものが封印された宝庫を残していきます。デルヴの宝箱でおなじみの錠前の道を使ってグループでこじ開ければ、追加の戦利品が手に入ります。急がず丁寧に開けたほうが実入りは良くなります。以上のどれも、二番手のグループには届きません。競争に敗れた場合、手元に残るのは下りながら雑魚から落ちたものだけです。例外は功績の書で、こちらはどちらであれあなたの踏破を数えてくれます。初めてリフトを封じたことへの功績と、Sランクを沈めたことへの功績が用意されています。",
+      "rewardsBody": "リフトの封印に一番乗りしたグループは、そのランクに見合った報酬を得ます。勝者全員がリフトエッセンスを受け取り、リフト宝石も手に入ることがあります。ボスの死体からは、まれに変成の意匠図や秘蔵の装備が見つかります。帰り道には封印された宝庫も残ります。デルヴの宝箱と同じ錠前の道で、落ち着いて解錠すれば追加の戦利品が手に入ります。競争に敗れたグループが持ち帰れるのは、道中の敵が落としたものだけです。ただし功績の書には勝敗にかかわらず踏破が記録されます。初めてのリフト封印とSランクの踏破には、それぞれ功績があります。",
       "forgeHeading": "リフトの炉",
-      "forgeBody": "ランク付きリフトの初回踏破で鋳造されるリングは、受け取った時点では完成していません。ファーショアのウォッチメドウ、カモメ港から岸を上った破れの学者の隣で炉を守るリフトライトのマエリスが、アイテムレベルを一段ずつ引き上げ、リフトが落とす色とりどりの宝石をソケットにはめ込んでくれます。宝石の色はそれぞれひとつの戦闘レーティングです。ソケットが埋まったリングは新しい宝石を最も古いものと入れ替えるので、あとから調整し直せます。その代価はすべてリフトのエッセンスとリフトの宝石。リフトのボスから落ち、自由に取引できる炉の通貨なので、足りないぶんは仲間から分けてもらえます。持ち込む前にリングは外しておきましょう。彼女が扱うのはカバンの中のものだけで、しかも彼女の炉のそばに立っていなければ何もしてくれません。",
+      "forgeBody": "レベル20になったら、ファーショアのカモメ港から海岸沿いに進み、ウォッチメドウにいるリフトライトのマエリスに話しかけましょう。クエストを受けてCランクのリフト競争に勝ち、戻るとリフトの核がもらえます。宝石細工師の作る指輪の枠を持っていけば、リフト鍛造の指輪を作れます。ランクを上げるたびに、次の競争クエストの核と銘文師の作る同ランクのリフトの石座が必要です。伝説の超越の指輪を装備すると、リフト歩行で炉に戻れます。マエリスは枠を交換したり、失った指輪を元のランクで復元したりすることもできます。ソケットは主能力値用と戦闘レーティング用が2つずつあります。競争に勝つとさまざまなランクのリフト宝石が手に入り、自由に取引できます。宝石をはめるには覆輪の留め金、外すには解放の印章を消費します。リフトエッセンスの費用は宝石のランクで決まります。変成の意匠図を習得すると、マエリスがその色に宝石を変えてくれます。指輪は本人専用で、1キャラクターにつき1つです。従来のリフトバウンドリングも引き続き使え、元の3種類の宝石をはめられます。作業を頼むときは指輪を外してカバンに入れ、炉のそばに立ちましょう。",
       "trackerHeading": "画面のトラッカー",
       "trackerBody": "中にいるあいだ、画面の小さな帯が現在地を教えてくれます。全体で何フロアのうちの何階にいるのか、そして進行するカウントダウンです。このカウントダウンは注意して読んでください。これはあなたの挑戦の残り時間ではありません。世界に開いた入口が、新しいパーティを受け付けなくなるまでの時間です。いったん中に入ってしまえば、あなたのグループはどれだけ時間がかかっても自分たちのペースでリフトを進められます。"
     },
@@ -10841,7 +11034,7 @@ export const ja_JP: EnTranslations = {
       "bagsSort": "バッグが散らかってきたら、バッグウィンドウの「整理」ボタンがひと押しで片付けてくれます。同じ品の半端なスタックはまとめられ、すべてが読みやすい順に並べ直されます。まず武器と防具、次にバッグ、消耗品、道具、マウント、続いて製作素材が上質な等級とその素の版を隣り合わせで、その後にクエストアイテム、そして灰色のがらくたが最後に来るので、何を売ればよいかがひと目で分かります。何かが生まれたり失われたりすることはなく、並べ替えるだけなので、いつ押しても安全です。",
       "requiredLevelBody": "一部の装備には必要レベルも設定されていて、ツールチップに表示されます。そうした品はどのレベルでも拾ったり、買ったり、譲り受けたりできますが、そのレベルに達するまで身につけられません。この条件は色だけでなく、その品がどこから来たかに従います。ですから自分のレベルで手に入れたレアはたいていすぐ着られますが、はるかに格上のところから譲られた品は、追いつくまでバッグの中で待つことになります。",
       "sourcesHonor": "名誉はほかのプレイヤーと戦って得るもので、名誉の需品係、イーストブルックのFURYとハイウォッチの戦元帥ドレイヴン・コールが、名誉でしか買えないウォーフェアの品ぞろえを預かっています。防具系統がまるごと、装身具、そしてコイン商人が扱わない武器です。名誉そのものの稼ぎ方についてはアリーナのページで説明しています。",
-      "sourcesRifts": "レベル上限に達すると、リフトがもう一つの入手先になります。リフトは競争で、最初に攻略しきったグループがその報酬を得ます。この初回攻略は、ランが残すもの一切に加えて装備を払います。その中には、あなたのクラスのロールに合わせて仕立てられたリフトバウンドリング、ワールドのほかのどこにもない指輪が含まれます。2番手のグループも自分たちのランは最後まで走り抜け、攻略の記録も残ります。失うのは初回攻略の報酬だけです。競争そのものについてはリフトのページで説明しています。",
+      "sourcesRifts": "レベル上限に達すると、リフトでも装備を入手できます。リフトは競争で、最初に踏破したグループが報酬を得ます。競争の前にリフトライトのマエリスから試練を受けておきましょう。指定のランクで勝利し、彼女のもとに戻ると、リフト鍛造の指輪の製作や強化に使う核が手に入ります。2番手のグループも攻略は最後まで続けられ、踏破の記録も残ります。失うのは初回踏破の報酬だけです。競争についてはリフトのページをご覧ください。",
       "bindOnTradeBody": "同じ考え方の、少しやわらかい版もあります。取引時にバインドされる品です。一度だけ手を渡ることができ、その後は受け取った人のものになります。受注で作られた品は、製作者が手渡した時点でバインドされます。この規則の下にある品は、匿名でやり取りされるマーケットにも郵便にも乗りません。顔を合わせて渡すか、渡さないかのどちらかで、一度渡れば、そこでバインドされます。どちらの規則に従う品かはツールチップに書かれているので、転売を当て込む前に確かめておきましょう。",
       "cosmeticsWeapons": "武器スキンは第三の系統で、変えるのは誰が持つかではなく、何を持っているかです。スキンは武器の種類を塗り替えるので、装備している剣、杖、弓のどれにもその見た目が付いてきます。武器のステータス、間合い、速度には一切触れません。スキンは1キャラクターではなくアカウント全体で解除され、ほかと同じようにレアリティ段階のあるコレクションとしてまとまっています。ワールドで見つかるものではなく武器庫の季節ごとのコレクションで提供され、設定するのも外見の欄ではなく武器庫で、武器の種類ごとに一つずつ選びます。あなたが身につけたスキンは、近くにいる全員に見えています。",
       "soulboundBodyBound": "一部の特別な報酬は魂縛で、手に入れた瞬間からあなたのキャラクターに縛られます。魂縛のアイテムは取引も郵送も、商人への売却もマーケットへの出品もできません。あなただけのものです。これは英雄の証のような賞品トークンを守り、名誉で買うウォーフェア装備すべてにも及ぶので、対人戦の装いはそれを勝ち取ったキャラクターだけが身につけます。ワールドで手に入る装備のほとんどは、これまでどおり自由に取引し、売り、分け合えます。"
@@ -14458,6 +14651,7 @@ export const ja_JP: EnTranslations = {
       "hoardStepBack": "財宝庫の入口から地上へ戻った。",
       "hoardNotYours": "この財宝は別のパーティーが掘り当てたものです。",
       "hoardEntrantsFull": "この秘宝の間には、すでに5人の冒険者が入っています。",
+      "riftOccupancyFull": "この裂け目に一度に入れる冒険者は5人までだ。",
       "portalOpens": "{zone}に{tier}ランクの裂け目が裂け開いた！",
       "portalSealed": "{zone}の{tier}ランクの裂け目が封印された。",
       "portalCollapses": "{zone}の{tier}ランクの裂け目が崩れ落ちた。",
@@ -14482,6 +14676,14 @@ export const ja_JP: EnTranslations = {
       "forgeEnchanted": "{name} のリフト付与が完了しました。",
       "forgeSocketed": "{name} にリフトの宝石をはめ込みました。",
       "forgeGemReplaced": "{name} のリフトの宝石を交換しました。{gem} は破壊されました。",
+      "bandForged": "リフトの指輪を鍛造しました：{name}。",
+      "bandGemInserted": "{name} にリフトの宝石をはめ込みました：{gem}。",
+      "bandGemRemoved": "{name} からリフトの宝石を取り外しました：{gem}。",
+      "bandRankUp": "リフトの指輪がランクアップしました：{name} はランク{rank}になりました。",
+      "bandGemTransmuted": "リフトの宝石を変成しました：{gem} から {result} へ。",
+      "bandPatternBought": "リフトの意匠図を購入しました：{name}。",
+      "bandPatternLearned": "リフトの変成の意匠図を習得しました：{name}。",
+      "spoilsMailed": "バッグがいっぱいだったため、リフトの戦利品はカラスがメールボックスに届けました。",
       "detonateGlacialGrave": "氷河の墓が炸裂する！",
       "detonateAbsoluteZero": "絶対零度が爆発する！",
       "detonateMagmaWell": "マグマの泉が噴出する！",
@@ -14642,6 +14844,87 @@ export const ja_JP: EnTranslations = {
           "sanctum": "聖域",
           "rift": "リフト"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "己の鏡",
+          "reflectionCollapse": "崩れゆく映し身",
+          "reflectionBlow": "鏡写しの一撃",
+          "voidShards": "虚空の破片",
+          "tether": "稲妻の鎖",
+          "tetherOverload": "鎖の過負荷",
+          "undertowWave": "砕ける波",
+          "corruption": "深淵の腐敗",
+          "corruptionDetonate": "深淵の破裂",
+          "purify": "浄化",
+          "duel": "リフトサンダーの挑戦",
+          "champion": "チャンピオンの憤怒",
+          "humbled": "屈辱",
+          "scorn": "ダーガンの軽蔑",
+          "softEnrage": "リフトの憤怒",
+          "heart": "凍てつく心臓",
+          "heartShatter": "心臓の砕裂",
+          "heartPass": "心臓を渡す",
+          "rimeBreath": "霧氷の吐息",
+          "rimeNova": "霧氷の新星",
+          "echo": "凍てつく残響",
+          "ambush": "天井からの奇襲",
+          "ambushSplash": "毒のしぶき",
+          "threads": "絹の罠",
+          "pounce": "絹の跳びかかり",
+          "skeleton": "骸骨の呪い",
+          "boneClaw": "爪",
+          "boneWall": "骨の壁",
+          "boneBurst": "炸裂",
+          "divide": "墓の分断",
+          "divideSkeleton": "安らがぬ骨",
+          "heat": "鍛冶場の熱",
+          "discharge": "熱の放出",
+          "overheat": "過熱",
+          "eruption": "鍛冶場の噴火",
+          "emberRain": "燃え殻の雹",
+          "forgeBlast": "炉の爆風",
+          "charge": "裂界の突進",
+          "dazed": "朦朧",
+          "skyStrike": "天墜の雷",
+          "corruptionPool": "腐敗の溜まり",
+          "tentacle": "深淵の鞭打ち",
+          "heartHurl": "投げつけた心臓"
+        },
+        "yell": {
+          "tideUndertow": "深淵がお前を故郷へ引き戻す！",
+          "tideCorruption": "深淵がお前の内で膿んでいく。",
+          "stormTether": "嵐に縛られよ！",
+          "arcaneReflections": "己の内なる虚空と向き合え。",
+          "bruteDuel": "そこの二人！我を楽しませるために戦え！",
+          "bruteChampion": "ハッ！見事な勇者だ。ならば来い！",
+          "frostHeart": "我が心臓を運べ、その冷たさに耐えられるならな。",
+          "venomAmbush": "上を見よ、小さな羽虫ども。",
+          "venomThreads": "絹に気をつけよ。",
+          "necroSkeleton": "その退屈な肉を脱ぎ捨てよ。",
+          "necroDivide": "お前たちの半分はもう我がものだ。",
+          "emberEruption": "鍛冶場の床が裂けるぞ!",
+          "bruteCharge": "逃げ場はないぞ!",
+          "bruteDazed": "ぐあっ!頭が!",
+          "bruteSolo": "一人きりか? 戦わせる相手もおらんとは。残念だ。",
+          "emberRain": "避難所へ入れ、さもなくば燃え尽きろ!",
+          "bruteScorn": "臆病者どもめ！時間の無駄だ。"
+        },
+        "log": {
+          "corruptionMarked": "深淵の腐敗があなたに染み込む。破裂する前に浄化せよ！",
+          "reflectionGroup": "あなたの映し身が傍らの虚空から現れた。あなた自身からは半分のダメージしか受けない：味方と標的を交換しよう！",
+          "reflectionSolo": "あなたの映し身が傍らの虚空から現れた。崩れてあなたに流れ込む前に倒せ！",
+          "duelDraw": "挑戦は引き分けに終わった。",
+          "duelWon": "挑戦に勝利した！チャンピオンの憤怒があなたの内で燃え上がる。",
+          "softEnrage": "リフトが主に力を注ぐ。リフトの憤怒が高まっていく！",
+          "heartCarried": "凍てつく心臓があなたの胸で脈打つ。砕ける前に次へ渡せ！",
+          "skeletonCursed": "肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。",
+          "shadesMend": "墓の影がオセンスに沈み込み、その骨を繕う。",
+          "corruptionRupture": "深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。",
+          "duelSolo": "リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。",
+          "duelThrown": "八百長の決闘だ！両者とも屈辱を受け、ダーガンの軽蔑が募る。"
+        },
+        "reflectionOf": "{name}の映し身"
       }
     },
     "delve": {
@@ -15298,6 +15581,7 @@ export const ja_JP: EnTranslations = {
       "dungeons": "ヒント：通常難易度の装備が整ったら、より歯応えのあるヒロイック難易度のダンジョンに挑戦してみましょう。",
       "market": "ヒント：ワールドマーケットではサーバー中のプレイヤーと売買ができます。",
       "guilds": "ヒント：ギルドに加入すると専用のチャットチャンネルとギルドメンバーの名簿が使えるようになります。",
+      "chat": "ヒント：チャットの先頭に /p でパーティ、/general で一般、/gu でギルドに送れます。/channels で一覧を表示できます。",
       "professions": "ヒント：採集や製作の生産系スキルは、戦闘クラスと並行して育てられます。",
       "loadouts": "ヒント：複数の特性ロードアウトを保存しておけば、ポイントを使い直さずにビルドを切り替えられます。",
       "pvp": "ヒント：他のプレイヤーに友好的な決闘を申し込むか、灰塵のコロシアムに参加してビルドを試してみましょう。",
@@ -17072,6 +17356,7 @@ export const ja_JP: EnTranslations = {
       "treasureMapLost": "本日のワールドクエストをすべて達成しましたが、宝の地図を入れるバッグの空きがありません。",
       "worldQuestRewardMailed": "バッグがいっぱいです。報酬はメールボックスに送られました: {items}。",
       "treasureMapRead": "{map}を調べた。X印は{zone}のどこかにある。",
+      "treasureMapSwitched": "別の地図を脇に置き、{map}の追跡を始めた。X印は{zone}のどこかにある。{time}後にまた地図を切り替えられる。",
       "treasureMapUpgraded": "地図がより上質なインクで描き直された：今や{map}だ。",
       "treasureVaultOpened": "地面が崩れ落ちた。目の前に埋もれた財宝が口を開けている。",
       "treasureVaultLooted": "財宝には{money}と{items}が入っていた。",
@@ -20599,7 +20884,7 @@ export const ja_JP: EnTranslations = {
         "name": "リフトの心臓"
       },
       "voidsong_dirk": {
-        "name": "ヴォイドソング、裂かれし帳の短剣"
+        "name": "ヴォイドソング、裂かれし帳の恩寵"
       },
       "wildheart_tuskblade": {
         "name": "ワイルドハートの牙大剣"
@@ -24540,6 +24825,204 @@ export const ja_JP: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "ゴードライトのカラスの羽根"
       },
+      "riftforged_band": {
+        "name": "リフト鍛造の指輪"
+      },
+      "rift_core": {
+        "name": "リフトの核"
+      },
+      "condensed_rift_core": {
+        "name": "凝縮したリフトの核"
+      },
+      "resonating_rift_core": {
+        "name": "共鳴するリフトの核"
+      },
+      "prismatic_rift_core": {
+        "name": "虹色のリフトの核"
+      },
+      "riftforged_band_frame": {
+        "name": "指輪の枠"
+      },
+      "rift_setting_b": {
+        "name": "リフトの石座：ランクB"
+      },
+      "rift_setting_a": {
+        "name": "リフトの石座：ランクA"
+      },
+      "rift_setting_s": {
+        "name": "リフトの石座：ランクS"
+      },
+      "bezel_clasp": {
+        "name": "覆輪の留め金"
+      },
+      "releasing_sigil": {
+        "name": "解放の印章"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "意匠図：琥珀色の宝石への変成"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "意匠図：象牙色の宝石への変成"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "意匠図：菫色の宝石への変成"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "意匠図：黄金の宝石への変成"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "意匠図：漆黒の宝石への変成"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "意匠図：深紅の宝石への変成"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "意匠図：紺碧の宝石への変成"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "意匠図：翠緑の宝石への変成"
+      },
+      "rift_gem_amber_d": {
+        "name": "ひび割れた琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_d": {
+        "name": "ひび割れた象牙色のリフト宝石"
+      },
+      "rift_gem_violet_d": {
+        "name": "ひび割れた菫色のリフト宝石"
+      },
+      "rift_gem_golden_d": {
+        "name": "ひび割れた黄金のリフト宝石"
+      },
+      "rift_gem_onyx_d": {
+        "name": "ひび割れた漆黒のリフト宝石"
+      },
+      "rift_gem_amber_c": {
+        "name": "曇った琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_c": {
+        "name": "曇った象牙色のリフト宝石"
+      },
+      "rift_gem_violet_c": {
+        "name": "曇った菫色のリフト宝石"
+      },
+      "rift_gem_golden_c": {
+        "name": "曇った黄金のリフト宝石"
+      },
+      "rift_gem_onyx_c": {
+        "name": "曇った漆黒のリフト宝石"
+      },
+      "rift_gem_amber_b": {
+        "name": "未研磨の琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_b": {
+        "name": "未研磨の象牙色のリフト宝石"
+      },
+      "rift_gem_violet_b": {
+        "name": "未研磨の菫色のリフト宝石"
+      },
+      "rift_gem_golden_b": {
+        "name": "未研磨の黄金のリフト宝石"
+      },
+      "rift_gem_onyx_b": {
+        "name": "未研磨の漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_b": {
+        "name": "未研磨の深紅のリフト宝石"
+      },
+      "rift_gem_azure_b": {
+        "name": "未研磨の紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_b": {
+        "name": "未研磨の翠緑のリフト宝石"
+      },
+      "rift_gem_amber": {
+        "name": "琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory": {
+        "name": "象牙色のリフト宝石"
+      },
+      "rift_gem_violet": {
+        "name": "菫色のリフト宝石"
+      },
+      "rift_gem_golden": {
+        "name": "黄金のリフト宝石"
+      },
+      "rift_gem_onyx": {
+        "name": "漆黒のリフト宝石"
+      },
+      "rift_gem_amber_s": {
+        "name": "卓越した琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_s": {
+        "name": "卓越した象牙色のリフト宝石"
+      },
+      "rift_gem_violet_s": {
+        "name": "卓越した菫色のリフト宝石"
+      },
+      "rift_gem_golden_s": {
+        "name": "卓越した黄金のリフト宝石"
+      },
+      "rift_gem_onyx_s": {
+        "name": "卓越した漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_s": {
+        "name": "卓越した深紅のリフト宝石"
+      },
+      "rift_gem_azure_s": {
+        "name": "卓越した紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_s": {
+        "name": "卓越した翠緑のリフト宝石"
+      },
+      "rift_gem_amber_ss": {
+        "name": "壮麗な琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "壮麗な象牙色のリフト宝石"
+      },
+      "rift_gem_violet_ss": {
+        "name": "壮麗な菫色のリフト宝石"
+      },
+      "rift_gem_golden_ss": {
+        "name": "壮麗な黄金のリフト宝石"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "壮麗な漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "壮麗な深紅のリフト宝石"
+      },
+      "rift_gem_azure_ss": {
+        "name": "壮麗な紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "壮麗な翠緑のリフト宝石"
+      },
+      "rift_gem_amber_sss": {
+        "name": "超越せし琥珀色のリフト宝石"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "超越せし象牙色のリフト宝石"
+      },
+      "rift_gem_violet_sss": {
+        "name": "超越せし菫色のリフト宝石"
+      },
+      "rift_gem_golden_sss": {
+        "name": "超越せし黄金のリフト宝石"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "超越せし漆黒のリフト宝石"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "超越せし深紅のリフト宝石"
+      },
+      "rift_gem_azure_sss": {
+        "name": "超越せし紺碧のリフト宝石"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "超越せし翠緑のリフト宝石"
+      },
       "membership_staff": {
         "name": "変化の杖"
       },
@@ -26162,6 +26645,9 @@ export const ja_JP: EnTranslations = {
       "rift_bonewalker": {
         "name": "蘇りし骨歩き"
       },
+      "rift_grave_shade": {
+        "name": "墓の影"
+      },
       "rift_frost_revenant": {
         "name": "氷縛の亡霊"
       },
@@ -26233,6 +26719,60 @@ export const ja_JP: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "深淵の顎"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_priest": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_mage": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_druid": {
+        "name": "虚空の映し身"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "虚空の映し身"
       },
       "glimmerwisp": {
         "name": "グリマーウィスプ"
@@ -27363,7 +27903,7 @@ export const ja_JP: EnTranslations = {
       "riftwright_maelis": {
         "name": "リフトライトのマエリス",
         "title": "リフト鍛冶の親方",
-        "greeting": "リフトバウンドリングは、自分を生んだ裂け目を覚えている、{className}。リングと、裂け目が落とすエッセンスを持ってくれば、もっと多くを覚えさせてやろう。"
+        "greeting": "裂け目が残すのは廃墟だけではない、{className}。レベル20になったら私の試練に挑めるぞ。各ランクの競争に勝ったら、核を受け取りに戻ってこい。まずは宝石細工師に指輪の枠を作ってもらうんだ。ランクを上げるたびに核と、銘文師が作るリフトの石座が要る。核をなくしたら炉を開けば取り戻せるぞ。作業の間、指輪はカバンに入れておくこと。"
       },
       "npc_rift_watch_quartermaster": {
         "name": "需品係ヴェイレン",
@@ -29608,6 +30148,86 @@ export const ja_JP: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "現実の亀裂",
+        "text": "金床の上に手をかざしてみろ、{playerName}。引っ張られるだろう？裂け目は閉じるとき、自分の一部を残すんだ。Cランクのリフトを封じる競争に勝てば、その最後の火花をここウォッチメドウで捕まえてやろう。",
+        "completion": "ほら、まだ温かいぞ。宝石細工師に指輪の枠を作ってもらえ。その枠とこのリフトの核を私の炉へ持ってくれば、火花に宿る場所を与えてやろう。",
+        "objectives": {
+          "0": {
+            "label": "Cランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "リフトに鍛えられて",
+        "text": "金属に走る細いひびが見えるか？もっと強い核があれば、ひびを塞げるぞ。Bランクのリフト競争に勝ち、金床がまだ唸っているうちに戻ってこい。",
+        "completion": "見事な封印だ、{playerName}。銘文師にBランクのリフトの石座を作ってもらい、この凝縮したリフトの核を指輪にはめるんだ。宝石は外さなくていい。",
+        "objectives": {
+          "0": {
+            "label": "Bランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "帳の向こうへ",
+        "text": "昔はどの裂け目からもカモメ港の鐘が聞こえた。今は見たこともない土地の鐘が聞こえる。誰よりも早くAランクのリフトを封じて、その音をウォッチメドウに持ち帰ってくれ。",
+        "completion": "お前にも聞こえたか？この共鳴するリフトの核に、あの鐘の音が響いている。銘文師が作ったAランクのリフトの石座と指輪を炉へ持ってこい。",
+        "objectives": {
+          "0": {
+            "label": "Aランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "リフトの心臓",
+        "text": "最後にもう一つ、教えてやれる技がある。お前が封じた裂け目はどれも、帰り道を覚えているんだ。Sランクのリフト競争に勝てば、その道をたどる術を教えよう。",
+        "completion": "この虹色のリフトの核をのぞいてみろ。私たちの草原が見えるだろう。銘文師が作ったSランクのリフトの石座と一緒に指輪に鍛え込むんだ。どこへ行っても、リフト歩行でここへ戻ってこられるぞ。",
+        "objectives": {
+          "0": {
+            "label": "Sランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "失われたもの",
+        "text": "金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Cランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス5個を私の炉へ持ってこい。作り直した指輪はCランクで、ソケットは空、付与効果もないぞ。",
+        "completion": "核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス5個が必要だ。",
+        "objectives": {
+          "0": {
+            "label": "Cランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "失われたもの",
+        "text": "金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Bランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス10個を私の炉へ持ってこい。作り直した指輪はBランクで、ソケットは空、付与効果もないぞ。",
+        "completion": "核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス10個が必要だ。",
+        "objectives": {
+          "0": {
+            "label": "Bランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "失われたもの",
+        "text": "金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Aランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス15個を私の炉へ持ってこい。作り直した指輪はAランクで、ソケットは空、付与効果もないぞ。",
+        "completion": "核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス15個が必要だ。",
+        "objectives": {
+          "0": {
+            "label": "Aランクのリフト競争で勝利する"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "失われたもの",
+        "text": "金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Sランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス20個を私の炉へ持ってこい。作り直した指輪はSランクで、ソケットは空、付与効果もないぞ。",
+        "completion": "核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス20個が必要だ。",
+        "objectives": {
+          "0": {
+            "label": "Sランクのリフト競争で勝利する"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "ガントレットを走れ",
         "text": "渓谷に名を知られた者は皆、まずこのレーンを走った、{playerName}。最初のレーンを西へ旗まで歩き、その場で向きを変え、南のレーンを二本目の旗まで歩き、それから最後のレーンを赤い旗まで横歩きで進むんだ。旗は順番どおりに通ること。画面上部のカードが、そのつど必要なボタンを見せてくれる。監督官ペルがレーンの先で走りをすべて計っている。赤い旗を越えれば、彼がすぐそこに立って走りを受け取ってくれるよ。",
@@ -30747,6 +31367,16 @@ export const ja_JP: EnTranslations = {
         "sender": "カラス便",
         "subject": "ワールドクエストの報酬",
         "body": "このワールドクエストの報酬を獲得したとき、バッグがいっぱいでした。そのため、カラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便"
+      },
+      "rift_spoils": {
+        "sender": "カラス便",
+        "subject": "リフトの戦利品",
+        "body": "パーティーがリフトを制したとき、バッグがいっぱいでした。そのため、戦利品はカラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便"
+      },
+      "rift_gems_returned": {
+        "sender": "カラス便",
+        "subject": "あなたのリフトの宝石",
+        "body": "リフト鍛造の指輪を手放したとき、バッグがいっぱいでした。そのため、はまっていた宝石はカラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便"
       }
     },
     "itemSets": {
@@ -31183,6 +31813,17 @@ export const ja_JP: EnTranslations = {
     "noticeboardName": "掲示板",
     "farmPatchName": "菜園",
     "realmBuilderMonumentName": "王国建設者の記念碑",
-    "musterRackName": "召集兵団の武器棚"
+    "musterRackName": "召集兵団の武器棚",
+    "riftBossAliases": {
+      "rift_boss_frost": "ケルヴィア、凍縛の者",
+      "rift_boss_ember": "マヴロク、燃え殻の監督者",
+      "rift_boss_venom": "ジャイラ、絹の母",
+      "rift_boss_necro": "オセンス、墓を呼ぶ者",
+      "rift_boss_brute": "ダーガン・リフトサンダー",
+      "rift_boss_arcane": "トラリス、虚空の見者",
+      "rift_boss_storm": "イクサヴォル、嵐を呼ぶ者",
+      "rift_boss_tide": "クレラン、深淵の顎",
+      "hoard_abyssal_tentacle": "深淵の顎の触手"
+    }
   }
 };

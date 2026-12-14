@@ -44,6 +44,9 @@ const INVENTORY: Record<string, Answer> = {
       'CPU state: the zone geometry is built and survives; its GPU halves are the environment re-bake, the texture ledger and the program sets',
   },
   'src/render/renderer.ts:shutdownStarted': { exempt: 'renderer lifetime, not GPU state' },
+  'src/render/rift_kit_fx_kit.ts:touched': {
+    exempt: 'CPU: the per-frame set of entity anchors the rift kit painters read',
+  },
   'src/render/texture_residency_ledger.ts:ready': { reset: 'texture-residency' },
   'src/render/hoard_entrance.ts:alreadyOpen': {
     exempt: 'the hatch pose read from the sim (a rift floor exists), not a GPU proof',

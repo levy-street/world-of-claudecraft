@@ -2563,7 +2563,9 @@ describe('a pick of nothing but unmapped families is refused, claim intact (#250
     // Retiring buddy_sapling leaves 299. Zulgar's Hunting Spear is an encounter
     // object without harvest components, bringing the merged roster to 300.
     // The four Halloween encounter templates are untagged too.
-    expect(Object.keys(MOBS).length - tagged.length).toBe(304);
+    // The ranked-rift boss kits' nineteen adds (the Grave Shade and the void
+    // reflections) ship untagged as well: 323.
+    expect(Object.keys(MOBS).length - tagged.length).toBe(323);
     withMixedTemplates(() => {
       const mixed = mixedTemplates();
       expect(mixed.map(([id]) => id).sort()).toEqual(

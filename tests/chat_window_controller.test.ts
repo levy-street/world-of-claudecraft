@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { ChatMembership } from '../src/ui/hud/chat/chat_channel_hints_core';
 import {
   type ChatContextMenuPort,
   ChatWindowController,
 } from '../src/ui/hud/chat/chat_window_controller';
 import { t } from '../src/ui/i18n';
-import { FakeDocument, type FakeElement } from './helpers/fake_dom';
+import { FakeDocument, type FakeElement, FakeWindow } from './helpers/fake_dom';
 
 class MemoryStorage {
   readonly values = new Map<string, string>();
@@ -46,6 +47,8 @@ function dragEvent(type: string): Event {
 }
 
 interface Harness {
+  social: { known: boolean };
+  membership: ChatMembership;
   controller: ChatWindowController;
   document: FakeDocument;
   input: FakeElement;
@@ -56,17 +59,28 @@ interface Harness {
   errors: string[];
   activateContextAction(action: string): void;
   shownPanes: HTMLElement[];
+  hints: string[];
 }
 
 function makeHarness(
   initialStorage: Record<string, string> = {},
   selectedQuest: string | null = null,
   isMobileLayout = false,
+  online = false,
 ): Harness {
+  const social = { known: true };
+  // A member of everything by default, so a bare switch is allowed.
+  const membership: ChatMembership = {
+    inParty: true,
+    guild: { rank: 'leader' },
+    inBattleground: true,
+  };
   const document = new FakeDocument();
   const tabs = document.element('chatlog-tabs');
   tabs.clientWidth = 400;
   const input = document.element('chat-input', 'input');
+  // Mounted, as in the real page: the channel badge is inserted beside it.
+  document.body.appendChild(input);
   const chatLog = document.element('chatlog');
   const combatLog = document.element('combatlog');
   const menu = document.element('ctx-menu');
@@ -74,6 +88,7 @@ function makeHarness(
   const sent: string[] = [];
   const errors: string[] = [];
   const shownPanes: HTMLElement[] = [];
+  const hints: string[] = [];
   let opener: HTMLElement | null = null;
   let handleContextAction: (action: string) => void = () => {};
   const contextMenu: ChatContextMenuPort = {
@@ -110,8 +125,14 @@ function makeHarness(
     openWhoTab: () => false,
     openGroupFinder: () => {},
     afterTabShown: (pane) => shownPanes.push(pane),
+    isOnline: () => online,
+    socialKnown: () => social.known,
+    chatMembership: () => membership,
+    logHint: (text) => hints.push(text),
   });
   return {
+    social,
+    membership,
     controller,
     document,
     input,
@@ -121,6 +142,7 @@ function makeHarness(
     sent,
     errors,
     shownPanes,
+    hints,
     activateContextAction: (action) => handleContextAction(action),
   };
 }
@@ -243,7 +265,8 @@ describe('ChatWindowController', () => {
     harness.controller.syncTabsForInput('/join world');
 
     expect(harness.sent).toEqual([]);
-    expect(harness.storage.getItem('woc_chat_tabs')).toBe('["world"]');
+    // A fresh device starts with the default General tab; the typed join adds World.
+    expect(harness.storage.getItem('woc_chat_tabs')).toBe('["general","world"]');
     expect(harness.controller.composeSend('hello')).toBe('/say hello');
   });
 
@@ -686,5 +709,349 @@ describe('ChatWindowController pointer-only blur (Space must not re-click the la
     add.dispatchEvent(click(0));
     expect(menu.style.display).toBe('block');
     expect(add.focused).toBe(true);
+  });
+});
+
+// Fire a bubbling-phase event at the document whose target is the chat input,
+// the way a real keystroke reaches the controller's document listener.
+function fireInputEvent(harness: Harness, type: 'input' | 'focusin' | 'focusout'): void {
+  (harness.input as unknown as { id: string }).id = 'chat-input';
+  const event = new Event(type);
+  Object.defineProperty(event, 'target', { value: harness.input });
+  harness.document.dispatchEvent(event);
+}
+
+// A world whose party and guild state is the given pair, for the join-hint observer.
+function socialWorld(inParty: boolean, inGuild: boolean) {
+  return {
+    partyInfo: inParty ? ({} as never) : null,
+    socialInfo: inGuild ? ({ guild: { rank: 'member' } } as never) : null,
+  };
+}
+
+function click(detail: number): Event {
+  const event = new Event('click', { cancelable: true });
+  Object.defineProperty(event, 'detail', { value: detail });
+  return event;
+}
+
+function badge(harness: Harness): FakeElement | undefined {
+  return harness.document.body.children.find((child) => child.className === 'chat-channel-badge');
+}
+
+// Set the input's offset box and its viewport rect together, as a browser reports them.
+function placeInput(
+  harness: Harness,
+  box: { left: number; top: number; width: number; height: number },
+): void {
+  harness.input.offsetLeft = box.left;
+  harness.input.offsetTop = box.top;
+  harness.input.offsetWidth = box.width;
+  harness.input.offsetHeight = box.height;
+  harness.input.setRect(box);
+}
+
+describe('ChatWindowController new-player channel teaching', () => {
+  it('starts a fresh device with a General tab, but keeps a saved empty layout empty', () => {
+    const fresh = makeHarness();
+    fresh.controller.init();
+    expect(tabButton(fresh, 'general')).toBeTruthy();
+    expect(fresh.sent).toEqual([]);
+
+    const saved = makeHarness({ woc_chat_tabs: '[]' });
+    saved.controller.init();
+    expect(tabsBar(saved).children.some((child) => child.dataset.tab === 'general')).toBe(false);
+  });
+
+  it('previews the channel a typed prefix will reach before Enter', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    placeInput(harness, { left: 12, top: 400, width: 300, height: 24 });
+
+    harness.input.value = '/p hi';
+    fireInputEvent(harness, 'input');
+    const el = badge(harness);
+    expect(el?.textContent).toBe(t('hud.core.chatChannels.names.party'));
+    expect((el as unknown as { hidden: boolean }).hidden).toBe(false);
+    expect(el?.style.left).toBe('12px');
+    expect(el?.style.top).toBe('400px');
+    expect(harness.input.style.color).toBe('#7fd4ff');
+
+    // Plain text previews where it goes from this tab (Say on All).
+    harness.input.value = 'hello';
+    fireInputEvent(harness, 'input');
+    expect(el?.textContent).toBe(t('hud.core.chatChannels.names.say'));
+
+    // A non-channel command hides it; so does leaving the input.
+    harness.input.value = '/dance';
+    fireInputEvent(harness, 'input');
+    expect((el as unknown as { hidden: boolean }).hidden).toBe(true);
+    harness.input.value = '/1 hi';
+    fireInputEvent(harness, 'input');
+    expect(el?.textContent).toBe(t('hud.core.chatChannels.names.general'));
+    fireInputEvent(harness, 'focusout');
+    expect((el as unknown as { hidden: boolean }).hidden).toBe(true);
+  });
+
+  it('re-places a visible badge when the viewport resizes (the mobile keyboard opening)', () => {
+    const harness = makeHarness();
+    const view = new FakeWindow(800, 600) as FakeWindow & { visualViewport?: EventTarget };
+    view.visualViewport = new EventTarget();
+    (harness.document as unknown as { defaultView: unknown }).defaultView = view;
+    harness.controller.init();
+    placeInput(harness, { left: 12, top: 400, width: 300, height: 24 });
+    harness.input.value = '/p hi';
+    fireInputEvent(harness, 'input');
+    const el = badge(harness);
+    expect(el?.style.top).toBe('400px');
+
+    // The keyboard pins the composer to the top: no room above, so it flips below.
+    placeInput(harness, { left: 6, top: 6, width: 500, height: 40 });
+    view.visualViewport.dispatchEvent(new Event('resize'));
+    expect(el?.classList.contains('chat-channel-badge-below')).toBe(true);
+    expect(el?.style.left).toBe('506px');
+    expect(el?.style.top).toBe('46px');
+
+    // A window resize re-places it too.
+    placeInput(harness, { left: 20, top: 300, width: 300, height: 24 });
+    view.dispatchEvent(new Event('resize'));
+    expect(el?.style.top).toBe('300px');
+
+    // A hidden badge stays hidden: a resize never shows it on its own.
+    fireInputEvent(harness, 'focusout');
+    placeInput(harness, { left: 30, top: 200, width: 300, height: 24 });
+    view.dispatchEvent(new Event('resize'));
+    expect((el as unknown as { hidden: boolean }).hidden).toBe(true);
+    expect(el?.style.top).toBe('300px');
+  });
+
+  it('previews bare "/g" as Guild online', () => {
+    const harness = makeHarness({}, null, false, true);
+    harness.controller.init();
+    harness.input.value = '/g hi';
+    fireInputEvent(harness, 'input');
+    expect(badge(harness)?.textContent).toBe(t('hud.core.chatChannels.names.guild'));
+  });
+
+  it('a bare channel command switches the send channel instead of erroring', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+
+    expect(harness.controller.maybeHandleLocalChatCommand('/p')).toBe(true);
+    expect(harness.sent).toEqual([]);
+    expect(harness.hints).toEqual([
+      t('hudChrome.chatHints.switched', { channel: t('hud.core.chatChannels.names.party') }),
+    ]);
+    expect(harness.controller.composeSend('hello')).toBe('/p hello');
+    expect(harness.input.style.color).toBe('#7fd4ff');
+
+    expect(harness.controller.maybeHandleLocalChatCommand('/s')).toBe(true);
+    expect(harness.hints.at(-1)).toBe(t('hudChrome.chatHints.switchedSay'));
+    expect(harness.controller.composeSend('hello')).toBe('/say hello');
+
+    // A line WITH a message is not intercepted.
+    expect(harness.controller.maybeHandleLocalChatCommand('/p hello')).toBe(false);
+  });
+
+  it('a bare switch moves a filtered view to All, so its confirmation is visible', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["general","party"]' });
+    harness.controller.init();
+    tabButton(harness, 'general').dispatchEvent(click(1));
+    expect(harness.controller.composeSend('hi')).toBe('/general hi');
+
+    // Even with the Party tab open, the view goes to All: the Party tab's filter
+    // would hide the "Now talking in Party" line the switch prints.
+    harness.controller.maybeHandleLocalChatCommand('/p');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+    expect(harness.controller.composeSend('hi')).toBe('/p hi');
+
+    harness.controller.maybeHandleLocalChatCommand('/y');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+    expect(harness.controller.composeSend('hi')).toBe('/y hi');
+  });
+
+  it('/channels lists every channel with its shortcut', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    expect(harness.controller.maybeHandleLocalChatCommand('/channels')).toBe(true);
+    expect(harness.hints[0]).toBe(t('hudChrome.chatHints.channelsTitle'));
+    expect(harness.hints).toContain(
+      t('hudChrome.chatHints.channelsRow', {
+        channel: t('hud.core.chatChannels.names.general'),
+        command: '/general',
+      }),
+    );
+    expect(harness.hints).toHaveLength(10);
+    // Opt-in channels name the /join they need first.
+    expect(harness.hints).toContain(
+      t('hudChrome.chatHints.channelsRowJoin', {
+        channel: t('hud.core.chatChannels.names.world'),
+        join: '/join world',
+        command: '/world',
+      }),
+    );
+  });
+
+  it('/channels and a bare switch from the Combat Log move to All, where their lines show', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    tabButton(harness, 'combat').dispatchEvent(click(1));
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('combat');
+    harness.controller.maybeHandleLocalChatCommand('/channels');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+
+    tabButton(harness, 'combat').dispatchEvent(click(1));
+    harness.controller.maybeHandleLocalChatCommand('/general');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+    expect(harness.controller.composeSend('hi')).toBe('/general hi');
+  });
+
+  it('/channels from a channel tab moves to All, where its lines are visible', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["general"]' });
+    harness.controller.init();
+    tabButton(harness, 'general').dispatchEvent(click(1));
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('general');
+    harness.controller.maybeHandleLocalChatCommand('/channels');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('all');
+  });
+
+  it('joining a party prints the hint once per device and opens a Party tab', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    harness.controller.observeSocial(socialWorld(false, false));
+    expect(harness.hints).toEqual([]);
+
+    harness.controller.observeSocial(socialWorld(true, false));
+    expect(harness.hints).toEqual([t('hudChrome.chatHints.joinedParty')]);
+    expect(tabButton(harness, 'party')).toBeTruthy();
+    // The new tab does not steal the view.
+    expect(harness.controller.composeSend('hi')).toBe('/say hi');
+
+    harness.controller.observeSocial(socialWorld(false, false));
+    harness.controller.observeSocial(socialWorld(true, true));
+    expect(harness.hints).toEqual([
+      t('hudChrome.chatHints.joinedParty'),
+      t('hudChrome.chatHints.joinedGuild'),
+    ]);
+    expect(harness.storage.getItem('woc_chat_hints')).toBe('["party","guild"]');
+
+    // A later session on the same device never repeats them.
+    const later = makeHarness({ woc_chat_hints: '["party","guild"]' });
+    later.controller.init();
+    later.controller.observeSocial(socialWorld(false, false));
+    later.controller.observeSocial(socialWorld(true, true));
+    expect(later.hints).toEqual([]);
+  });
+
+  it('online: a guild that lands after login is not read as a fresh join', () => {
+    const harness = makeHarness({}, null, false, true);
+    harness.controller.init();
+    // Before the async social frame: membership unknown, nothing latches.
+    harness.social.known = false;
+    harness.controller.observeSocial(socialWorld(false, false));
+    harness.social.known = true;
+    harness.controller.observeSocial(socialWorld(true, true));
+    expect(harness.hints).toEqual([]);
+    // A real join after the baseline still teaches.
+    harness.controller.observeSocial(socialWorld(false, true));
+    harness.controller.observeSocial(socialWorld(true, true));
+    expect(harness.hints).toEqual([t('hudChrome.chatHints.joinedParty')]);
+  });
+
+  it('logging in already grouped prints nothing', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    harness.controller.observeSocial(socialWorld(true, true));
+    harness.controller.observeSocial(socialWorld(true, true));
+    expect(harness.hints).toEqual([]);
+  });
+
+  it("the first plain Say line earns one tip, printed after the player's own line, once", () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    harness.controller.composeSend('hello');
+    expect(harness.hints).toEqual([]);
+    // A nearby stranger's Say line does not trigger it, nor does another channel.
+    harness.controller.noteLineAppended('say', false);
+    harness.controller.noteLineAppended('party', true);
+    expect(harness.hints).toEqual([]);
+    // The player's own echoed Say line is in the log: the tip follows it.
+    harness.controller.noteLineAppended('say', true);
+    expect(harness.hints).toEqual([t('hudChrome.chatHints.firstSay')]);
+    expect(harness.storage.getItem('woc_chat_hints')).toBe('["firstSay"]');
+
+    harness.controller.composeSend('again');
+    harness.controller.noteLineAppended('say', true);
+    expect(harness.hints).toHaveLength(1);
+  });
+
+  it('a Say line that never comes back leaves the tip unspent for the next plain Say', () => {
+    const harness = makeHarness();
+    harness.controller.init();
+    harness.controller.composeSend('hello');
+    expect(harness.storage.getItem('woc_chat_hints')).toBeNull();
+    // Any later send that does not earn it disarms it: an explicit "/s" shows the
+    // player already knows Say, so its echo must not print the tip.
+    harness.controller.composeSend('/s hi');
+    harness.controller.noteLineAppended('say', true);
+    harness.controller.composeSend('/p hi');
+    harness.controller.noteLineAppended('party', true);
+    expect(harness.hints).toEqual([]);
+    expect(harness.storage.getItem('woc_chat_hints')).toBeNull();
+    // The next plain Say line re-arms it, and its echo prints the tip.
+    harness.controller.composeSend('hello again');
+    harness.controller.noteLineAppended('say', true);
+    expect(harness.hints).toEqual([t('hudChrome.chatHints.firstSay')]);
+  });
+
+  it('a plain line to another channel never earns the Say tip', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    harness.controller.maybeHandleLocalChatCommand('/p');
+    harness.controller.composeSend('hello group');
+    harness.controller.noteLineAppended('say', true);
+    expect(harness.hints).not.toContain(t('hudChrome.chatHints.firstSay'));
+  });
+
+  it('refuses a bare switch to a channel the player is not in, and keeps the old one', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    harness.membership.inParty = false;
+    harness.membership.guild = { rank: 'member' };
+    harness.membership.inBattleground = false;
+    const refused = (channel: string) =>
+      t('hudChrome.chatHints.cannotSwitch', {
+        channel: t(`hud.core.chatChannels.names.${channel}` as never),
+      });
+
+    for (const [cmd, channel] of [
+      ['/p', 'party'],
+      ['/o', 'officer'],
+      ['/bg', 'battleground'],
+    ] as const) {
+      expect(harness.controller.maybeHandleLocalChatCommand(cmd)).toBe(true);
+      expect(harness.errors.at(-1)).toBe(refused(channel));
+    }
+    expect(harness.hints).toEqual([]);
+    expect(harness.controller.composeSend('hi')).toBe('/say hi');
+
+    // A plain member may still use guild chat; guildless may not.
+    harness.controller.maybeHandleLocalChatCommand('/gu');
+    expect(harness.controller.composeSend('hi')).toBe('/gu hi');
+    harness.membership.guild = null;
+    harness.controller.maybeHandleLocalChatCommand('/s');
+    expect(harness.controller.maybeHandleLocalChatCommand('/gu')).toBe(true);
+    expect(harness.errors.at(-1)).toBe(refused('guild'));
+    expect(harness.controller.composeSend('hi')).toBe('/say hi');
+  });
+
+  it('a tab switch mid-message keeps the typed command preview tint', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["general"]' });
+    harness.controller.init();
+    harness.input.value = '/p hi';
+    fireInputEvent(harness, 'input');
+    expect(harness.input.style.color).toBe('#7fd4ff');
+    tabButton(harness, 'general').dispatchEvent(click(1));
+    expect(harness.input.style.color).toBe('#7fd4ff');
   });
 });

@@ -98,6 +98,7 @@ import {
 import { inRangeStationTypes, stationTypesSignature } from '../sim/professions/stations';
 import { TIER_SKILL_STEP, tierForSkill } from '../sim/professions/wheel';
 import { questObjectivesForMob } from '../sim/quest_targets';
+import { wornRiftwalkBand } from '../sim/rift/riftforged_band';
 import type { ResolvedAbility } from '../sim/sim';
 import { duelEndVisibleToViewer } from '../sim/social/duel_zone';
 import {
@@ -436,7 +437,7 @@ import {
   readDraggedAction,
   writeDraggedAction,
 } from './hud/action_bar/hotbar_drag';
-import { itemInBagsLine } from './hud/action_bar/item_bags_line_core';
+import { itemInBagsLine, riftwalkName, riftwalkTip } from './hud/action_bar/item_bags_line_core';
 import {
   clampMobilePage,
   MOBILE_ACTION_PAGE_COUNT,
@@ -465,7 +466,7 @@ import {
 } from './hud/battleground';
 import { BgProposalPopup } from './hud/battleground/battleground_proposal_popup';
 import { openBuddyMenu as openBuddyMenuPopup } from './hud/buddy_menu';
-import { ChatAnnouncer, ChatScrollFollow } from './hud/chat';
+import { ChatAnnouncer, ChatScrollFollow, chatMembershipOf } from './hud/chat';
 import { chatChannelColor } from './hud/chat/chat_channels';
 import { ChatGeometryController } from './hud/chat/chat_geometry_controller';
 import {
@@ -476,6 +477,12 @@ import {
   chatRoleTagEl,
   chatStreamerBadgeEl,
 } from './hud/chat/chat_line';
+import {
+  appendChatItemLink,
+  appendChatMessageBody,
+  type ChatLinkBodyDeps,
+  chatLinkPlainText,
+} from './hud/chat/chat_link_body';
 import { type ChatClock, clampChatClock, formatChatTimestamp } from './hud/chat/chat_timestamp';
 import { ChatWindowController } from './hud/chat/chat_window_controller';
 import { DEED_NAME_TOKEN, deedChatLinkEl, deedLineNodes } from './hud/chat/deed_chat_line';
@@ -633,7 +640,7 @@ import { QuestLogWindow } from './hud/quest/questlog_window';
 import { createReferralCardsHud } from './hud/referral_cards/referral_cards_hud_controller';
 import { paintFactionTierCelebrations } from './hud/reputation/faction_tier_celebration_painter';
 import { advanceFactionTierObservation } from './hud/reputation/faction_tier_celebration_view';
-import { RiftMapPainter } from './hud/rift';
+import { createRiftKitChrome, RiftMapPainter } from './hud/rift';
 import { RiftFloorTrackerController } from './hud/rift/rift_floor_tracker_controller';
 import { RiftForgeWindow, riftForgeInReach } from './hud/rift_forge';
 import { createShardpikeBar, shardpikeBlindFeedback } from './hud/shardpike';
@@ -710,7 +717,6 @@ import {
 } from './item_instance_tooltip';
 import { itemKindLabel, itemQualityLabel } from './item_kind_label';
 import { itemLevelTooltipLines } from './item_level_tooltip';
-import { itemNameColor } from './item_name_color';
 import {
   equippedSetTooltipPieces,
   itemSetMemberCounts,
@@ -719,12 +725,10 @@ import {
 import { itemSlotLabel as itemSlotName } from './item_slot_labels';
 import { keeperReviveConfirm, keeperReviveDialogue } from './keeper_revive_dialog_core';
 import { bindActionDisplayName } from './keybind_action_names_core';
-import { knownItemDef, ownEntry } from './known_item';
 import { LeaderboardWindow } from './leaderboard_window';
 import { ReannounceMarker } from './live_region_reannounce';
 import { chatBubbleKind, isCombatFlavorLog, logEventCue } from './log_event_route';
 import { craftedLineBody, lootQualityReceiptBody } from './loot_quality_receipt';
-import { lootQualityAriaName } from './loot_quality_view';
 import { lootRollWinBanner } from './loot_roll_win_view';
 import { lowHealthVignette } from './low_health';
 import { type LowResourceView, lowResourceViewInto } from './low_resource';
@@ -999,7 +1003,7 @@ import { visibleVendorStock } from './vendor_stock_gate_core';
 import { nextVoicedYell, type VoicedYellState, voicedYellGain } from './voice_events';
 import { onWalletUiChange, walletConnectionView } from './wallet_balance';
 import { requestWalletVerify } from './wallet_verify_request';
-import { weaponProcEffectText } from './weapon_proc_text';
+import { voidsongTooltip, weaponProcEffectText } from './weapon_proc_text';
 import { weaponProcLines } from './weapon_proc_view';
 import { weaponTypeLabelKey } from './weapon_type_label';
 import { WeeklyQuestsWindow } from './weekly_quests_window';
@@ -1123,6 +1127,8 @@ export interface HudFeatures {
   dailyRewardsEnabled: boolean;
   devCommandsEnabled?: boolean;
   constrainedMemory?: boolean;
+  /** The online host (a ClientWorld): bare "/g" is guild online, general offline. */
+  online?: boolean;
 }
 
 export interface BugReportPayload {
@@ -2631,6 +2637,10 @@ export class Hud {
       showError: (text) => this.showError(text),
       openWhoTab: (filter) => this.socialWindow.openWhoTab(filter),
       openGroupFinder: () => this.dungeonFinderWindow.open(),
+      isOnline: () => this.features.online === true,
+      socialKnown: () => this.features.online !== true || this.sim.socialInfo !== null,
+      logHint: (text) => this.log(text, HUD_LOG.TIP),
+      chatMembership: () => chatMembershipOf(this.sim),
       afterTabShown: (pane) => {
         window.requestAnimationFrame(() => this.chatFollow.scrollToBottomIfPinned(pane));
       },
@@ -4247,8 +4257,8 @@ export class Hud {
     this.chatWindow.insertQuestLink(questId);
   }
 
-  insertItemChatLink(itemId: string): void {
-    this.chatWindow.insertItemLink(itemId);
+  insertItemChatLink(itemId: string, instance?: ItemInstancePayload): void {
+    this.chatWindow.insertItemLink(itemId, instance);
   }
 
   clearPendingChatLinks(): void {
@@ -4564,6 +4574,11 @@ export class Hud {
     attachTooltip: (el, html) => this.attachTooltip(el, html),
     consumePeek: () => this.peekGuard.consume(),
     keybinds: () => this.keybinds, // live, for the lean keycaps (hud/shardpike/)
+  });
+  private readonly riftKit = createRiftKitChrome(document, this.writerFacet, () => this.sim, {
+    attachTooltip: (el, html) => this.attachTooltip(el, html),
+    consumePeek: () => this.peekGuard.consume(),
+    keybinds: () => this.keybinds, // live, for the Extra Action keycap (hud/extra_action/)
   });
   private readonly doomMeter = createClassResourceMeters(
     document,
@@ -5248,7 +5263,7 @@ export class Hud {
       this.tradeOpen ? tradeOfferHeadroom(this.stagedTrade.items, this.sim.inventory, itemId) : 0,
     stageMarketSell: (itemId, instance) => this.marketWindow.stageSell(itemId, instance),
     stageMailParcel: (itemId, instance) => this.mailboxWindow.stageParcel(itemId, instance),
-    insertItemChatLink: (itemId) => this.insertItemChatLink(itemId),
+    insertItemChatLink: (itemId, instance) => this.insertItemChatLink(itemId, instance),
     showError: (text) => this.showError(text),
     setPendingPetFeed: (active) => {
       this.pendingPetFeed = active;
@@ -6023,9 +6038,7 @@ export class Hud {
     this.saveSlotMap();
     this.spellbookWindow.refreshHotbarControls();
   }
-  // The touch bar editor (hud/action_bar/bar_editor/): the ONLY binding path on
-  // touch, replacing the retired long-press rearrange. Both mutations land on the
-  // SAME helpers the desktop HTML5 drop uses, so no second write path exists.
+  // The touch bar editor uses the same placement helpers as desktop drops.
   private readonly barEditorWindow = new BarEditorWindow({
     root: () => $('#bar-editor'),
     closeOthers: () => this.closeOtherWindows('#bar-editor'),
@@ -6035,6 +6048,11 @@ export class Hud {
     barActions: () => this.hotbarActions,
     sourceSlotCount: () => MOBILE_ACTION_SOURCE_SLOT_COUNT,
     editAllowed: () => isActionBarEditAllowed(this.actionBarsLocked(), 'drop'),
+    riftwalk: {
+      equipped: () => !!wornRiftwalkBand(this.sim.equipment, this.sim.equipmentInstances),
+      place: (id, slot) =>
+        this.commitHotbarActions(placeItemOnSlot(this.hotbarActions, id, slot - 1)),
+    },
     placeAbility: (abilityId, slot) => {
       if (!this.actionBarController.isAssignableAction({ type: 'ability', id: abilityId })) return;
       this.commitHotbarActions(placeAbilityOnSlot(this.hotbarActions, abilityId, slot - 1));
@@ -6378,6 +6396,7 @@ export class Hud {
     instance?: ItemInstancePayload,
     materialSources?: MaterialComposition,
     inspectedWearer?: MembershipTooltipWearer,
+    ownCopy = true, // false for a chat link: another player's copy, no viewer map state
   ): string {
     const wearer = inspectedWearer ?? this.sim.player;
     item = membershipTooltipItem(item, this.sim, inspectedWearer);
@@ -6580,7 +6599,9 @@ export class Hud {
     if (requiredClasses) {
       html += `<div class="tt-sub">${esc(t('itemUi.tooltip.classes', { classes: requiredClasses.map(classDisplayName).join(', ') }))}</div>`;
     }
-    html += itemRequiredLevelLine(item, wearer.level) + treasureMapTooltipLine(item);
+    html +=
+      itemRequiredLevelLine(item, wearer.level) +
+      treasureMapTooltipLine(item, ownCopy ? this.sim : undefined);
     html += this.itemProcBlock(item) + trinketTooltipLines(item, this.sim.player);
     if (compare !== 'noset') html += this.itemSetBlock(item);
     html += materialMakersMarkLines(item, instance, materialSources);
@@ -6593,10 +6614,10 @@ export class Hud {
     return html;
   }
 
-  // Legendary "chance on action" procs: one green trigger line per proc, each
-  // wrapping its joined effect fragments. Reads ItemDef.weaponProcs through the
-  // pure weapon_proc_view core so the derived numbers stay unit-tested.
+  // Voidsong stores healing continuously. Other procs each roll a chance on action.
   private itemProcBlock(item: ItemDef): string {
+    const echo = voidsongTooltip(item.id);
+    if (echo) return `<div class="tt-green">${esc(echo)}</div>`;
     const lines = weaponProcLines(item.kind === 'weapon' ? item.weaponProcs : undefined);
     if (!lines.length) return '';
     let html = '';
@@ -7023,11 +7044,8 @@ export class Hud {
     return this.actionBarController.isHotbarItemId(itemId);
   }
 
-  /** The touch arm of the desktop item-to-hotbar drop (the UX pass's mobile
-   *  angler item): a bag stack released over an action seat places the item
-   *  there, exactly the desktop drop's item branch, including its silent
-   *  refusal of a non-hotbar item. `slot` is the 1-based bar slot (a ring
-   *  release resolves it through the live page before this runs). */
+  /** Touch bag drops share the desktop eligibility check. A ring release
+   *  resolves the live page to a 1-based slot first. */
   private placeHotbarItemFromTouch(itemId: string, slot: number): void {
     if (!Number.isInteger(slot) || slot < 1) return;
     if (!this.isHotbarItemId(itemId)) return;
@@ -7580,12 +7598,11 @@ export class Hud {
             return `<div class="tt-title">${esc(abilityDisplayName(freed.def))}</div><div class="tt-sub">${esc(t('abilityUi.tooltip.unavailable'))}</div>${clearHint}`;
           const item = this.itemForSlot(slot);
           if (item) {
+            const travel = riftwalkTip(item.id);
+            if (travel) return travel + clearHint;
             const worn = item.id === this.sim.equipment.trinket;
-            return (
-              this.itemTooltip(item) +
-              itemInBagsLine(this.inventoryCount(item.id), worn) +
-              clearHint
-            );
+            const count = this.inventoryCount(item.id);
+            return this.itemTooltip(item) + itemInBagsLine(count, worn) + clearHint;
           }
           const petAction = this.actionForSlot(slot);
           if (petAction?.type === 'pet') {
@@ -8016,7 +8033,7 @@ export class Hud {
     const ability = this.abilityForSlot(slot);
     if (ability) return abilityDisplayName(ability.def);
     const item = this.itemForSlot(slot);
-    if (item) return itemDisplayName(item);
+    if (item) return riftwalkName(item.id) ?? itemDisplayName(item);
     return null;
   }
 
@@ -8455,6 +8472,7 @@ export class Hud {
     if (fastHud) {
       this.lastHudFastAt = now;
       this.reconcileSfx();
+      this.chatWindow.observeSocial(sim);
     }
     if (now - this.lastIdleSweepAt >= MOB_IDLE_CHECK_INTERVAL_MS) {
       this.lastIdleSweepAt = now;
@@ -9050,6 +9068,7 @@ export class Hud {
     actionBarWorld.pet = this.renderPetBar(pet);
     this.cooldownManager.paint(actionBarWorld);
     this.shardpikeBar.paint(p.dead);
+    this.riftKit.paint();
     this.renderStanceBar();
     this.flushPendingProcAuraNotes();
     if (this.spellbookWindow.isOpen) this.spellbookWindow.tickOpen();
@@ -12064,6 +12083,7 @@ export class Hud {
             typeof bubbleSpeakerId === 'number'
               ? this.sim.entities.get(bubbleSpeakerId)
               : undefined;
+          this.chatEventItemLinks = ev.itemLinks;
           switch (ev.channel) {
             case 'party':
               this.chatLogFrom(
@@ -12103,7 +12123,7 @@ export class Hud {
                   ev.classId,
                 );
                 audio.raidWarning();
-                this.raidWarningBanner.show(text);
+                this.raidWarningBanner.show(this.maskChat(chatLinkPlainText(text, ev.itemLinks)));
               }
               break;
             case 'yell':
@@ -12240,6 +12260,7 @@ export class Hud {
               );
               break;
           }
+          this.chatEventItemLinks = undefined;
           // Overhead speech bubbles. say/yell/emote carry the speaker's entity
           // id; party also anchors on the speaker because its emit sets
           // fromPid = the speaker entity (#1659), so it bubbles with no sim
@@ -12253,7 +12274,7 @@ export class Hud {
               ev.channel === 'yell'
                 ? localizeAuthoredYellText(ev.text, bubbleSpeaker?.kind, ev.classId)
                 : ev.text;
-            const masked = this.maskChat(this.chatLinkPlainText(visibleText));
+            const masked = this.maskChat(chatLinkPlainText(visibleText, ev.itemLinks));
             const bubble = ev.channel === 'emote' ? `${ev.from} ${masked}` : masked;
             this.renderer.showChatBubble(bubbleSpeakerId, bubble, bubbleStyle);
           }
@@ -12941,6 +12962,7 @@ export class Hud {
         case 'riftRaceWorld':
           break; // its localized log line carries the non-modal detail
         case 'riftForgeResult':
+        case 'riftBandForgeResult': // the window routes it to onBandResult
           this.riftForgeWindow.onResult(ev); // the window owns the reason line
           break;
         case 'companionBark': {
@@ -13750,7 +13772,8 @@ export class Hud {
       aiTag: flair?.ai ? chatAiTagEl(document) : null,
       streamerBadge,
       sender,
-      appendBody: (parent) => this.appendChatMessageBody(parent, text, fromPid),
+      appendBody: (parent) =>
+        appendChatMessageBody(this.chatLinkDeps, parent, text, fromPid, this.chatEventItemLinks),
     });
     this.chatLogEl.appendChild(div);
     // Announce the player-chat line through the tab-independent #chat-live region.
@@ -13761,81 +13784,28 @@ export class Hud {
       this.chatLogEl.removeChild(first);
     }
     if (wasNearBottom) this.chatFollow.scrollToBottom(this.chatLogEl);
+    this.chatWindow.noteLineAppended(chan, fromPid === this.sim.playerId);
   }
 
-  // Append a chat message body, rendering [[q:id]] links and masking only text.
-  // Links bind the author so party members can accept shared quests.
-  private appendChatMessageBody(parent: HTMLElement, text: string, fromPid?: number): void {
-    for (const seg of parseChatSegments(text)) {
-      if (seg.kind === 'text') {
-        if (seg.value) parent.append(document.createTextNode(this.maskChat(seg.value)));
-        continue;
-      }
-      if (seg.kind === 'item') {
-        this.appendChatItemLink(parent, seg.itemId);
-        continue;
-      }
-      const quest = QUESTS[seg.questId];
-      if (!quest) {
-        parent.append(document.createTextNode(this.maskChat('[?]')));
-        continue;
-      }
-      const link = document.createElement('span');
-      link.className = 'chat-quest-link';
-      link.textContent = `[${questTitle(seg.questId)}]`;
-      link.setAttribute('role', 'button');
-      link.tabIndex = 0;
-      const open = (): void => this.openLinkedQuestDialog(seg.questId, fromPid);
-      link.addEventListener('click', open);
-      link.addEventListener('keydown', (ev) => {
-        if (ev.key !== 'Enter' && ev.key !== ' ') return;
-        ev.preventDefault();
-        open();
-      });
-      parent.append(link);
-    }
+  // Chat bodies, quest links and item links live in hud/chat/chat_link_body.ts;
+  // the Hud supplies only its tooltip builder, mask and quest dialog. A getter,
+  // not a field: chat lines are event-rate, and prototype harnesses skip fields.
+  private get chatLinkDeps(): ChatLinkBodyDeps {
+    return {
+      doc: document,
+      maskChat: (text) => this.maskChat(text),
+      itemTooltip: (item, instance) =>
+        this.itemTooltip(item, true, instance, undefined, undefined, false),
+      attachTooltip: (el, html) => this.attachTooltip(el, html),
+      openLinkedQuest: (questId, fromPid) => this.openLinkedQuestDialog(questId, fromPid),
+    };
   }
+  // The `itemLinks` of the chat event being rendered: set around the 'chat'
+  // event's channel switch so every chatLogFrom arm sees it without a new param.
+  private chatEventItemLinks: unknown;
 
-  // Render a [[i:id]] chat segment as a quality-colored, inspectable item link.
-  // Quest kinds use quest gold (purpose class) via itemNameColor so chat matches
-  // bag / tooltip / loot name language. Hover/focus shows the same item tooltip
-  // the bags window uses; an unknown id (e.g. content drift between players)
-  // degrades to a plain [?].
-  private appendChatItemLink(
-    parent: HTMLElement,
-    itemId: string,
-    instance?: ItemInstancePayload,
-  ): void {
-    // knownItemDef, not bare truthiness: the token charset admits prototype
-    // keys ([[i:constructor]] is peer-typed text), and the bare read sent
-    // them down the known arm to throw inside the event batch.
-    const item = knownItemDef(ITEMS, itemId);
-    if (!item) {
-      parent.append(document.createTextNode(this.maskChat('[?]')));
-      return;
-    }
-    const link = document.createElement('span');
-    link.className = 'chat-item-link';
-    link.style.color = itemNameColor(item);
-    link.textContent = `[${lootQualityAriaName(itemDisplayName(item), instance)}]`;
-    link.tabIndex = 0;
-    this.attachTooltip(link, () => this.itemTooltip(item, true, instance));
-    parent.append(link);
-  }
-
-  // The plain-text form of a chat string with [[q:id]]/[[i:id]] tokens replaced by
-  // [Name]: used for 3D chat bubbles, which can't host interactive spans.
-  private chatLinkPlainText(text: string): string {
-    return parseChatSegments(text)
-      .map((s) => {
-        if (s.kind === 'text') return s.value;
-        if (s.kind === 'item') {
-          const item = knownItemDef(ITEMS, s.itemId);
-          return `[${item ? itemDisplayName(item) : '?'}]`;
-        }
-        return `[${ownEntry(QUESTS, s.questId) ? questTitle(s.questId) : '?'}]`;
-      })
-      .join('');
+  private appendChatItemLink(parent: HTMLElement, id: string, copy?: ItemInstancePayload): void {
+    appendChatItemLink(this.chatLinkDeps, parent, id, copy);
   }
 
   /** Replace the server-supplied soft word list (online play only). */

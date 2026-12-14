@@ -15,7 +15,8 @@ export type SpiritVeilPalette =
   | 'stealth-rogue'
   | 'stealth-other'
   | 'moonkin'
-  | 'soul-rend';
+  | 'soul-rend'
+  | 'void-reflection';
 
 export interface SpiritVeilPaletteValues {
   tint: number;
@@ -125,6 +126,21 @@ export const SPIRIT_VEIL_PALETTES: Readonly<
     keepColor: 0,
     band: 1,
   },
+  // Tholaris's void reflections (Mirror of the Self, ghost_style_core.ts):
+  // a near-solid violet-black silhouette of the player's own class body, the
+  // faintest trace of its colours, and a bright violet rim that reads at
+  // range. Grounded by its shadow: it is a body you fight, not a spirit.
+  'void-reflection': {
+    tint: 0x34176e,
+    deep: 0x05010e,
+    rim: 0xb98cff,
+    rimStrength: 1.9,
+    opacity: 0.9,
+    rise: 1.1,
+    shimmer: 0.012,
+    keepColor: 0.12,
+    band: 0.35,
+  },
 };
 
 /** What a veiled rig keeps. The class halo is hidden under every palette. */
@@ -143,4 +159,5 @@ export const SPIRIT_VEIL_POLICY: Readonly<Record<SpiritVeilPalette, Readonly<Spi
   'stealth-other': { castsShadow: false, weaponVfx: false },
   moonkin: { castsShadow: true, weaponVfx: true },
   'soul-rend': { castsShadow: false, weaponVfx: true },
+  'void-reflection': { castsShadow: true, weaponVfx: false },
 };

@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const vi_VN: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftwalk",
+    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+  },
   "referralCards": {
     "title": "Giới Thiệu Bạn",
     "subtitle": "Cùng Phiêu Lưu. Kiếm Những Con Tem.",
@@ -991,6 +995,32 @@ export const vi_VN: EnTranslations = {
       "promptLanternOut": "Đèn đã tắt, {seconds} giây: đánh bằng vũ khí của chính bạn",
       "promptCloserEffigy": "Đến trong tầm Đốc Công Rơm, đang cách {yards} thước Anh"
     },
+    "extraAction": {
+      "label": "Extra Action",
+      "tooltip": {
+        "rift_purify": "Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.",
+        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
+        "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+        "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.",
+        "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
+      }
+    },
+    "boneForm": {
+      "title": "Skeleton Form",
+      "remaining": "Flesh returns in {seconds} sec"
+    },
+    "riftDuel": {
+      "countdown": "Fight in {seconds}",
+      "fight": "Fight!",
+      "timer": "{seconds} sec",
+      "winner": "{name} wins!",
+      "winnerYou": "You win!",
+      "draw": "A draw!",
+      "thrown": "Thrown duel! Both Humbled",
+      "hint": "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
+      "staminaAria": "{name}: {value} of {max} stamina"
+    },
     "vehicle": {
       "title": "Pháo Canh Giữ Phía Bắc",
       "objective": "Bảo vệ canh giữ phía bắc",
@@ -1947,7 +1977,8 @@ export const vi_VN: EnTranslations = {
       "nextTipsTitle": "Tiếp theo sẽ ở đâu",
       "nextTipQuestLog": "Mở Nhật ký nhiệm vụ ({key}) của bạn để tìm nhiệm vụ tiếp theo ở gần.",
       "nextTipMap": "Kiểm tra Bản đồ thế giới ({key}) để xem nhiệm vụ đang chờ ở đâu.",
-      "nextTipSocial": "Mở Xã Hội ({key}) để tìm nhóm có những trận chiến khó khăn hơn."
+      "nextTipSocial": "Mở Xã Hội ({key}) để tìm nhóm có những trận chiến khó khăn hơn.",
+      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
     },
     "bootcamp": {
       "title": "Những Bước Đầu Tiên",
@@ -2242,7 +2273,8 @@ export const vi_VN: EnTranslations = {
       "lessThanMinute": "<1p",
       "lockedToast": "Bạn đang bị khóa với {raid}. Mở khóa sau {time}.",
       "heroicName": "{name} Anh Hùng",
-      "heroicLocked": "Bạn đang bị khóa với {name} Anh Hùng."
+      "heroicLocked": "Bạn đang bị khóa với {name} Anh Hùng.",
+      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
     },
     "practiceDps": {
       "title": "Hình nộm luyện tập",
@@ -2543,6 +2575,9 @@ export const vi_VN: EnTranslations = {
       "targetPrev": "Luân Phiên Mục Tiêu Ngược",
       "discord": "Discord",
       "bgFlag": "Hành Động Cờ Chiến Trường",
+      "extraAction": "Extra Action Button",
+      "extraAction2": "Extra Action Button 2",
+      "extraAction3": "Extra Action Button 3",
       "friendlyNameplates": "Bật/Tắt Bảng Tên Đồng Minh",
       "sheathe": "Tra/Rút Vũ Khí",
       "hideInterface": "Ẩn giao diện",
@@ -3616,12 +3651,23 @@ export const vi_VN: EnTranslations = {
       "hint": "Gợi Ý",
       "upgradeNote": "Vẽ Lại Thành Bản Đồ {rarity} Cần {inks} Mực Của Nhà Địa Lý (Bạn Có {held}). Những Người Quản Lý Phái Bộ Bán Nó.",
       "upgradeMaxed": "Nâng Cấp Tối Đa",
+      "followed": "You are following this map. Its X lies in {zone}.",
+      "setAside": "You set this map aside. Its X still lies in {zone}.",
+      "switchWait": "You can switch to another treasure map in {time}.",
+      "restWait": "You need to rest for {time} before going on another treasure hunt.",
+      "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
+      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
       "inkPickerTitle": "Dùng Mực Người Vẽ Bản Đồ lên bản đồ nào?",
       "inkPickerHeld": "Bạn có {held} Mực Người Vẽ Bản Đồ.",
       "inkPickerRead": "Đang lần theo: dấu X nằm tại {zone}. Dấu X giữ nguyên vị trí.",
       "inkPickerUnread": "Chưa đọc (đang có {count})",
+      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
       "inkPickerCost": "Vẽ lại thành {rarity}: {inks} mực",
       "inkPickerCancel": "Hủy",
+      "inkMapGone": "You no longer hold that treasure map.",
+      "inkNoMapRead": "Read the treasure map you want to redraw first.",
+      "inkMapMaxed": "This map cannot be improved any further.",
+      "inkShort": "Redrawing this map takes {inks} {item}.",
       "rarity": {
         "common": "Phổ Biến",
         "rare": "Hiếm",
@@ -3807,6 +3853,17 @@ export const vi_VN: EnTranslations = {
     "tips": {
       "joinChannels": "Mẹo: gõ /join world hoặc /join lfg để trò chuyện với người chơi khắp thế giới."
     },
+    "chatHints": {
+      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
+      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
+      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
+      "switched": "Now talking in {channel}. Type /s to go back to Say.",
+      "switchedSay": "Now talking in Say (nearby players only).",
+      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, then {command}",
+      "cannotSwitch": "You can't talk in {channel} chat right now."
+    },
     "itemHeroicTag": "[ANH HÙNG]",
     "itemHeroicLabel": "Anh Hùng",
     "itemSoulbound": "Ràng Buộc Linh Hồn",
@@ -3825,6 +3882,8 @@ export const vi_VN: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Dư Âm Ân Sủng",
+      "echo": "{name} tích trữ {percent}% lượng máu bạn thực sự hồi trong giao tranh, tối đa {cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn. Lượng máu chưa dùng vẫn được giữ lại. Lần hồi máu này không thể chí mạng hay kích hoạt hiệu ứng khác. Lượng tích trữ mất đi khi bạn rời giao tranh, chết hoặc tháo chùy.",
       "onMeleeHit": "Cơ hội khi đánh trúng ({chance}%): {effect}",
       "onSpellDamage": "Cơ hội khi phép của bạn gây sát thương ({chance}%): {effect}",
       "onHeal": "Cơ hội khi bạn hồi máu ({chance}%): {effect}",
@@ -4698,6 +4757,7 @@ export const vi_VN: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Lượng máu đã tích trữ: {value}/{cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn.",
       "gourdlight": {
         "thatchbound": "Lão Rơm Cười điều khiển bạn như con rối. Bạn không thể hành động: bạn bị đưa đến đồng minh gần nhất và đánh họ mỗi {every} giây, gây từ {min} đến {max} sát thương (tối đa gấp {mult} lần với đồng minh cấp {level}). Kết thúc sớm khi bạn chịu sát thương bằng {pct}% máu tối đa, hoặc khi đồng minh giải trừ hiệu ứng (Phép thuật)."
       },
@@ -4723,6 +4783,21 @@ export const vi_VN: EnTranslations = {
         "scoreWard": "Đang hát Bản Nhạc: cô ta không nhận sát thương đến khi kết thúc. Bước lên các ô trăng theo thứ tự chúng đã vang trước khi câu hát kết thúc để phá giọng cô ta. Thay phiên nhau: sau khi phát một nốt, đợi người khác phát nốt đúng tiếp theo. Người sống sót duy nhất có thể hoàn thành một mình. Nếu câu hát kết thúc trước, Nghịch Âm gây {min} đến {max} sát thương Băng ({heroicMin} đến {heroicMax} ở Anh Hùng) cho mọi người trong sân.",
         "brokenVoice": "Giọng hát của cô ta đã vỡ: nhận thêm {pct}% sát thương đến khi hiệu ứng kết thúc.",
         "spentVoice": "Bạn không thể phát tiếng ô trăng khác cho đến khi người khác phát nốt đúng tiếp theo. Bước lên ô trong thời gian này không đặt lại câu trả lời hay gây hại cho bạn. Không thể giải trừ. Bị xóa khi bạn là người chơi còn sống duy nhất trong phụ bản hoặc Bản Nhạc kết thúc."
+      },
+      "riftKit": {
+        "corruption": "When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
+        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
+        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
+        "humbled": "The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
+        "scorn": "A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.",
+        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
+        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
+        "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).",
+        "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
+        "boneWall": "A wall of bone absorbs the damage you take.",
+        "silkSnare": "Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.",
+        "heat": "Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second."
       },
       "bastion": {
         "brineColumn": "Bị trói chân trong cột nước biển: chịu {min} đến {max} sát thương Thiên Nhiên mỗi {tick} giây, tối đa {seconds} giây. Ngắt phép hoặc làm choáng Tín Đồ Triều Trói để phá.",
@@ -5182,6 +5257,7 @@ export const vi_VN: EnTranslations = {
         "minimap": "Bản Đồ Nhỏ",
         "stanceBar": "Thanh Thế Đứng",
         "shardpikeBar": "Thanh Thương Mảnh Vỡ",
+        "extraAction": "Extra Action Button",
         "xpBar": "Thanh Kinh Nghiệm",
         "chat": "Trò Chuyện",
         "actionBarGroup": "Các Thanh Hành Động",
@@ -5337,6 +5413,92 @@ export const vi_VN: EnTranslations = {
         "upgrade": "Đã nâng cấp {name}.",
         "socket": "Đã gắn một viên đá quý vào {name}.",
         "socketReplaced": "Gắn một viên đá quý vào {name}; {gem} đã bị phá hủy."
+      },
+      "band": {
+        "heading": "Riftforged Band",
+        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
+        "coreReady": "Rift Core: ready",
+        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
+        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
+        "frameOption": "{name}, bag slot {slot}",
+        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
+        "framePickAria": "Band Frame to use",
+        "forgeBtn": "Forge band",
+        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
+        "reframeHeading": "Replace Frame",
+        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
+        "plainFrame": "{quality} (+{amount} Stamina)",
+        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
+        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
+        "loseMark": "You will lose the masterwork bonus.",
+        "loseQuality": "The replacement has lower quality.",
+        "replace": "Replace Frame ({fee} essence)",
+        "rank": "Rank {rank}",
+        "gemCap": "Holds gems up to rank {cap}",
+        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
+        "socketMain": "Main socket",
+        "socketSecondary": "Secondary socket",
+        "socketEmpty": "Empty",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gem to insert",
+        "insertBtn": "Insert",
+        "noFittingGems": "No fitting gems in your bags",
+        "removeBtn": "Remove ({fee} essence)",
+        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
+        "rankUpBtn": "Rank up",
+        "rankMax": "Highest rank reached",
+        "transmuteHeading": "Transmute a gem",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gem to transmute",
+        "transmuteColourAria": "Colour to transmute into",
+        "transmuteColourUnknown": "{colour} (pattern not learned)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmute",
+        "transmuteNone": "No Rift gems in your bags to transmute.",
+        "shopHeading": "Transmute patterns",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Learned",
+        "buyBtn": "Buy",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivory",
+          "violet": "Violet",
+          "golden": "Golden",
+          "onyx": "Onyx",
+          "crimson": "Crimson",
+          "azure": "Azure",
+          "verdant": "Verdant"
+        },
+        "reason": {
+          "notFound": "That item is not in your bags.",
+          "invalid": "The forge cannot do that.",
+          "noBand": "Your Riftforged Band must be in your bags.",
+          "hasBand": "You already own a Riftforged Band.",
+          "noCore": "You need a Rift Core.",
+          "noFrame": "You need a Band Frame.",
+          "socketFull": "That socket already holds a gem.",
+          "socketEmpty": "That socket is empty.",
+          "wrongSocket": "That gem does not fit that socket.",
+          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
+          "noGem": "You have no such gem.",
+          "noClasp": "You need a Bezel Clasp.",
+          "noSigil": "You need a Releasing Sigil.",
+          "noSetting": "You need the Rift Setting for the next rank.",
+          "maxRank": "Your band is already at its highest rank.",
+          "badTransmute": "That gem cannot become that colour.",
+          "patternUnknown": "You have not learned that transmute pattern.",
+          "bagsFull": "Your bags are full."
+        },
+        "done": {
+          "forge": "Forged your Riftforged Band.",
+          "reframe": "Replaced your Band Frame.",
+          "insert": "Socketed {gem}.",
+          "remove": "Removed {gem}. It is back in your bags.",
+          "rankUp": "Your band is now rank {rank}.",
+          "transmute": "Transmuted {gem} into {result}.",
+          "buyPattern": "Bought {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5516,36 @@ export const vi_VN: EnTranslations = {
       "riftUpgrade": "Nâng cấp Rạn Nứt {level}/{max}",
       "riftSockets": "Ngọc Rạn Nứt {used}/{total}",
       "riftGemSocket": "Phần thưởng ổ cắm cho ban nhạc Riftbound",
+      "bandOfTranscendence": "Band of Transcendence",
+      "riftforgedRank": "{rank}-rank Riftforged Band",
+      "riftforgedGemCap": "Holds gems up to {rank} rank",
+      "riftforgedSocketEmptyMain": "Empty main socket",
+      "riftforgedSocketEmptySecondary": "Empty secondary socket",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank}-rank Rift gem",
+      "riftforgedGemMainSocket": "Fits a main socket",
+      "riftforgedGemSecondarySocket": "Fits a secondary socket",
+      "riftforgedGemBandMin": "Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge",
+      "riftforgedGemBandOnlyS": "Socket in an S-rank Riftforged Band at the Rift Forge",
+      "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
+      "riftforgedOnePerCharacter": "One per character",
+      "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
+      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
+      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
+      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
+      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
+      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
+      "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
+      "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
+      "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
+      "riftforgedSettingResult": "The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems",
+      "riftforgedClaspUse": "Spent to insert a gem into your Riftforged Band at the Rift Forge",
+      "riftforgedSigilUse": "Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.",
+      "riftforgedEssenceFee": "Each use also costs {min} to {max} Rift Essence, by the rank of the gem",
+      "riftforgedPatternUse": "Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge",
+      "riftforgedPatternRequires": "Requires Jewelcrafting to learn. Once learned, it works forever.",
+      "riftforgedPatternNoLowRank": "D-rank and C-rank gems cannot become {colour}",
+      "riftforgedTransmuteFee": "Each transmute costs {min} to {max} Rift Essence, by the rank of the gem",
       "statEnchanted": "+{value} {stat} (Đã Pháp Khắc)",
       "enchantedFallback": "Đã Pháp Khắc",
       "partyTradeWindow": "Bạn có thể giao dịch vật phẩm này cho những người chơi đã cùng nhận nó rơi ra, trong {time} tới. Trang bị nó sẽ kết thúc khoảng thời gian giao dịch này.",
@@ -9691,6 +9883,7 @@ export const vi_VN: EnTranslations = {
       "frameGroups": "{trackers} có thể kết hợp các nhiệm vụ, công tích, vết nứt, đào sâu, mục tiêu thu thập, và theo dõi Reliquary. {auras} có thể kết hợp các chấm Mục tiêu và sáu rãnh hào quang. Bật một trong hai nhóm trong Cài đặt Khung, hoặc bỏ nó để di chuyển từng khung riêng biệt. {tot} bao gồm một thanh tài nguyên. {focus} có ba mục tiêu có thể di chuyển độc lập: Shift+F1 qua Shift+F3 gán chúng; Ctrl+F1 qua Ctrl+F3 chọn chúng. Kéo mét thiệt hại hoặc mối đe dọa bất kỳ nơi nào bên ngoài các nút của nó để di chuyển nó, và kéo các cạnh của nó để thay đổi kích thước nó, thậm chí khi các khung bị khóa. Trong khi các khung bị mở khóa, Hiển thị hoặc Ẩn Khung có trình đơn được nhóm riêng. Nhấp chuột phải một khung bị mở khóa để Kích thước Đặt lại hoặc Tùy chọn Khung. Giao diện > Khung cũng chứa Cài đặt Khung và Tùy chọn Khung Đảng có thể thu gọn. Khóa Mục tiêu Mục tiêu với Mục tiêu giữ các khung đó cùng nhau. Tắt nó để di chuyển Mục tiêu của Mục tiêu riêng biệt; bật nó trở lại bảo tồn vị trí riêng biệt cho sau này. Các khung tiêu điểm được gán ẩn các điều khiển thiết lập của chúng; nhấp chuột phải và chọn Bỏ đặt Tiêu điểm để khôi phục chúng. Khả năng đúc chuột qua cũng hoạt động trên các khung tiêu điểm.",
       "framesGovernedTalkingHead": "Chỉnh sửa Khung cũng nới lỏng bảng Đối thoại, bảng này mang lời thoại của NPC trong khi NPC đó nằm ngoài tầm nhìn của bạn; nó đeo chip tên khi nó bị lỏng.",
       "framesGovernedShardpike": "Sửa Khung cũng mở khóa thanh Thương Mảnh Vỡ, hàng ngắn gồm thao tác công cụ nhiệm vụ cạnh thanh hành động chỉ khi bạn mang thương. Khi mở khóa nó có nhãn tên, để bạn đặt trước trận thay vì trong trận.",
+      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Chỉnh sửa Khung cũng cho phép di chuyển huy hiệu Thuế Bóng Tối và Bom Thập Phân của tư tế Bóng tối.",
       "framesGovernedResourceAndHill": "Bật Tách thanh tài nguyên trong thẻ Khung để Chỉnh Sửa Khung cũng mở khóa thanh tài nguyên, cho phép đặt thanh năng lượng phép, năng lượng hoặc nộ riêng ở bất kỳ đâu. Chiều rộng thanh tài nguyên và Chiều cao thanh tài nguyên trong cùng thẻ sẽ điều chỉnh kích thước của thanh. Chỉnh Sửa Khung cũng mở khóa thanh Vua của Đồi. Độ đục nền Vua của Đồi trong thẻ đó làm mờ nền bảng trong khi chữ vẫn rõ ràng.",
@@ -14458,6 +14651,7 @@ export const vi_VN: EnTranslations = {
       "hoardStepBack": "Bạn trèo quay trở lại qua lối vào kho báu.",
       "hoardNotYours": "Kho báu này đã được đào lên bởi một nhóm khác.",
       "hoardEntrantsFull": "Kho báu này đã tiếp nhận năm nhà mạo hiểm.",
+      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
       "portalOpens": "Một Rạn Nứt hạng {tier} xé toạc mở ra tại {zone}!",
       "portalSealed": "Rạn Nứt hạng {tier} tại {zone} đã bị niêm phong.",
       "portalCollapses": "Rạn Nứt hạng {tier} tại {zone} sụp đổ.",
@@ -14482,6 +14676,14 @@ export const vi_VN: EnTranslations = {
       "forgeEnchanted": "Đã hoàn tất phù phép Rạn Nứt cho {name}.",
       "forgeSocketed": "Đã gắn ngọc Rạn Nứt cho {name}.",
       "forgeGemReplaced": "Đá quý rạn nứt được thay thế cho {name}: {gem} bị phá hủy.",
+      "bandForged": "Rift band forged: {name}.",
+      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
+      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
+      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
+      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
+      "bandPatternBought": "Rift pattern purchased: {name}.",
+      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
+      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
       "detonateGlacialGrave": "Nấm Mồ Băng Hà phát nổ!",
       "detonateAbsoluteZero": "Độ Không Tuyệt Đối bùng nổ!",
       "detonateMagmaWell": "Giếng Dung Nham bùng nổ!",
@@ -14642,6 +14844,87 @@ export const vi_VN: EnTranslations = {
           "sanctum": "Thánh Điện",
           "rift": "Khe Nứt"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Mirror of the Self",
+          "reflectionCollapse": "Collapsing Reflection",
+          "reflectionBlow": "Mirrored Blow",
+          "voidShards": "Void Shards",
+          "tether": "Lightning Tether",
+          "tetherOverload": "Tether Overload",
+          "undertowWave": "Breaking Wave",
+          "corruption": "Abyssal Corruption",
+          "corruptionDetonate": "Abyssal Rupture",
+          "purify": "Purify",
+          "duel": "Riftsunder's Challenge",
+          "champion": "Champion's Fury",
+          "humbled": "Humbled",
+          "scorn": "Durgan's Scorn",
+          "softEnrage": "Rift Fury",
+          "heart": "Frozen Heart",
+          "heartShatter": "Heart Shatter",
+          "heartPass": "Pass the Heart",
+          "rimeBreath": "Rime Breath",
+          "rimeNova": "Rime Nova",
+          "echo": "Frozen Echo",
+          "ambush": "Ceiling Ambush",
+          "ambushSplash": "Venom Splash",
+          "threads": "Silken Snare",
+          "pounce": "Silk Pounce",
+          "skeleton": "Skeletal Curse",
+          "boneClaw": "Claw",
+          "boneWall": "Bone Wall",
+          "boneBurst": "Burst",
+          "divide": "Grave Divide",
+          "divideSkeleton": "Restless Bones",
+          "heat": "Forge Heat",
+          "discharge": "Heat Discharge",
+          "overheat": "Overheated",
+          "eruption": "Forge Eruption",
+          "emberRain": "Cinder Hail",
+          "forgeBlast": "Forge Blast",
+          "charge": "Riftsunder Charge",
+          "dazed": "Dazed",
+          "skyStrike": "Skyfall",
+          "corruptionPool": "Corrupted Pool",
+          "tentacle": "Abyssal Lash",
+          "heartHurl": "Hurled Heart"
+        },
+        "yell": {
+          "tideUndertow": "The deep pulls you home!",
+          "tideCorruption": "The abyss festers in you.",
+          "stormTether": "Bound by the storm!",
+          "arcaneReflections": "Face the void within you.",
+          "bruteDuel": "You two! Fight for my amusement!",
+          "bruteChampion": "Ha! A worthy champion. Come, then!",
+          "frostHeart": "Carry my heart, if you can bear the cold.",
+          "venomAmbush": "Look up, little flies.",
+          "venomThreads": "Mind the silk.",
+          "necroSkeleton": "Shed that tiresome flesh.",
+          "necroDivide": "Half of you belong to me already.",
+          "emberEruption": "The forge floor breaks!",
+          "bruteCharge": "Nowhere to run!",
+          "bruteDazed": "Graah! My head!",
+          "bruteSolo": "Only one of you? No one to pit you against. Shame.",
+          "emberRain": "Into the shelter, or burn!",
+          "bruteScorn": "Cowards! You waste my time."
+        },
+        "log": {
+          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
+          "reflectionGroup": "Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!",
+          "reflectionSolo": "Your reflection steps out of the void beside you. Strike it down before it collapses into you!",
+          "duelDraw": "The challenge ends in a draw.",
+          "duelWon": "You win the challenge! Champion's Fury burns in you.",
+          "softEnrage": "The rift feeds its master. Rift Fury grows!",
+          "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
+          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
+          "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
+          "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
+          "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+          "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
+        },
+        "reflectionOf": "Reflection of {name}"
       }
     },
     "delve": {
@@ -15298,6 +15581,7 @@ export const vi_VN: EnTranslations = {
       "dungeons": "Mẹo: khi trang bị đã vượt mức thường, hãy thử hầm ngục ở độ khó anh hùng để có trận chiến khó hơn và phần thưởng hậu hĩnh hơn.",
       "market": "Mẹo: Chợ Thế Giới cho phép bạn mua bán với người chơi trên toàn thế giới.",
       "guilds": "Mẹo: gia nhập bang hội cho bạn một kênh trò chuyện riêng và danh sách chung các thành viên trong bang.",
+      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
       "professions": "Mẹo: có thể rèn luyện nghề thu thập và chế tác song song với lớp chiến đấu của bạn.",
       "loadouts": "Mẹo: lưu nhiều hơn một bộ tài năng để chuyển đổi giữa các lối xây dựng mà không phải dùng điểm hai lần.",
       "pvp": "Mẹo: thách đấu người chơi khác trong một trận giao hữu, hoặc xếp hàng vào Đấu Trường Tro Tàn, để thử sức lối xây dựng của bạn.",
@@ -17072,6 +17356,7 @@ export const vi_VN: EnTranslations = {
       "treasureMapLost": "Bạn đã mất một bản đồ kho.",
       "worldQuestRewardMailed": "Túi của bạn đã đầy. Phần thưởng được gửi đến hộp thư: {items}.",
       "treasureMapRead": "Bạn nghiên cứu {map}. X nằm ở đâu đó trong {zone}.",
+      "treasureMapSwitched": "You set your other map aside and follow the {map}. The X lies somewhere in {zone}. You can switch maps again in {time}.",
       "treasureMapUpgraded": "Bản đồ được vẽ lại bằng mực tốt hơn: nó hiện là một {map}.",
       "treasureVaultOpened": "Bạn đã mở kho.",
       "treasureVaultLooted": "Kho chứa {money} và {items}.",
@@ -20599,7 +20884,7 @@ export const vi_VN: EnTranslations = {
         "name": "Trái Tim Của Rạn Nứt"
       },
       "voidsong_dirk": {
-        "name": "Khúc Ca Hư Không, Dao Găm Của Bức Màn Bị Xé Rách"
+        "name": "Khúc Ca Hư Không, Ân Sủng Của Bức Màn Bị Xé Rách"
       },
       "wildheart_tuskblade": {
         "name": "Đao Ngà Wildheart"
@@ -24540,6 +24825,204 @@ export const vi_VN: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Lông Quạ Đèn Bí Ngô"
       },
+      "riftforged_band": {
+        "name": "Riftforged Band"
+      },
+      "rift_core": {
+        "name": "Rift Core"
+      },
+      "condensed_rift_core": {
+        "name": "Condensed Rift Core"
+      },
+      "resonating_rift_core": {
+        "name": "Resonating Rift Core"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatic Rift Core"
+      },
+      "riftforged_band_frame": {
+        "name": "Band Frame"
+      },
+      "rift_setting_b": {
+        "name": "Rift Setting: Rank B"
+      },
+      "rift_setting_a": {
+        "name": "Rift Setting: Rank A"
+      },
+      "rift_setting_s": {
+        "name": "Rift Setting: Rank S"
+      },
+      "bezel_clasp": {
+        "name": "Bezel Clasp"
+      },
+      "releasing_sigil": {
+        "name": "Releasing Sigil"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Pattern: Transmute to Amber"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Pattern: Transmute to Ivory"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Pattern: Transmute to Violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Pattern: Transmute to Golden"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Pattern: Transmute to Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Pattern: Transmute to Crimson"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Pattern: Transmute to Azure"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Pattern: Transmute to Verdant"
+      },
+      "rift_gem_amber_d": {
+        "name": "Cracked Amber Rift Gem"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Cracked Ivory Rift Gem"
+      },
+      "rift_gem_violet_d": {
+        "name": "Cracked Violet Rift Gem"
+      },
+      "rift_gem_golden_d": {
+        "name": "Cracked Golden Rift Gem"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Cracked Onyx Rift Gem"
+      },
+      "rift_gem_amber_c": {
+        "name": "Clouded Amber Rift Gem"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Clouded Ivory Rift Gem"
+      },
+      "rift_gem_violet_c": {
+        "name": "Clouded Violet Rift Gem"
+      },
+      "rift_gem_golden_c": {
+        "name": "Clouded Golden Rift Gem"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Clouded Onyx Rift Gem"
+      },
+      "rift_gem_amber_b": {
+        "name": "Uncut Amber Rift Gem"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Uncut Ivory Rift Gem"
+      },
+      "rift_gem_violet_b": {
+        "name": "Uncut Violet Rift Gem"
+      },
+      "rift_gem_golden_b": {
+        "name": "Uncut Golden Rift Gem"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Uncut Onyx Rift Gem"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Uncut Crimson Rift Gem"
+      },
+      "rift_gem_azure_b": {
+        "name": "Uncut Azure Rift Gem"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Uncut Verdant Rift Gem"
+      },
+      "rift_gem_amber": {
+        "name": "Amber Rift Gem"
+      },
+      "rift_gem_ivory": {
+        "name": "Ivory Rift Gem"
+      },
+      "rift_gem_violet": {
+        "name": "Violet Rift Gem"
+      },
+      "rift_gem_golden": {
+        "name": "Golden Rift Gem"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyx Rift Gem"
+      },
+      "rift_gem_amber_s": {
+        "name": "Exceptional Amber Rift Gem"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Exceptional Ivory Rift Gem"
+      },
+      "rift_gem_violet_s": {
+        "name": "Exceptional Violet Rift Gem"
+      },
+      "rift_gem_golden_s": {
+        "name": "Exceptional Golden Rift Gem"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Exceptional Onyx Rift Gem"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Exceptional Crimson Rift Gem"
+      },
+      "rift_gem_azure_s": {
+        "name": "Exceptional Azure Rift Gem"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Exceptional Verdant Rift Gem"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Magnificent Amber Rift Gem"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Magnificent Ivory Rift Gem"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Magnificent Violet Rift Gem"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Magnificent Golden Rift Gem"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Magnificent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Magnificent Crimson Rift Gem"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Magnificent Azure Rift Gem"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Magnificent Verdant Rift Gem"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendent Amber Rift Gem"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendent Ivory Rift Gem"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendent Violet Rift Gem"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendent Golden Rift Gem"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendent Onyx Rift Gem"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendent Crimson Rift Gem"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendent Azure Rift Gem"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendent Verdant Rift Gem"
+      },
       "membership_staff": {
         "name": "Trượng Biến Đổi"
       },
@@ -26162,6 +26645,9 @@ export const vi_VN: EnTranslations = {
       "rift_bonewalker": {
         "name": "Kẻ Đi Xương Hồi Sinh"
       },
+      "rift_grave_shade": {
+        "name": "Grave Shade"
+      },
       "rift_frost_revenant": {
         "name": "Oán Linh Bị Băng Trói"
       },
@@ -26233,6 +26719,60 @@ export const vi_VN: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Hàm Vực Thẳm"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Void Reflection"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Void Reflection"
       },
       "glimmerwisp": {
         "name": "Tinh Linh Lấp Lánh"
@@ -29608,6 +30148,86 @@ export const vi_VN: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "A Fracture in Reality",
+        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
+        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Tempered by the Rift",
+        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
+        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Beyond the Veil",
+        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
+        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "The Heart of the Rift",
+        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
+        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a C-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win a B-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an A-rank Rift race"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "What Was Lost",
+        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
+        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "objectives": {
+          "0": {
+            "label": "Win an S-rank Rift race"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Chạy Vòng Khổ Luyện",
         "text": "Mọi đôi chân được thung lũng nể trọng đều đã chạy qua những đường chạy này trước tiên, {playerName}. Đi theo đường chạy đầu tiên về phía tây đến lá cờ của nó, xoay người lại, đi theo đường chạy phía nam đến lá cờ thứ hai, rồi bước ngang qua đường chạy cuối cùng đến lá cờ đỏ. Hãy qua các lá cờ theo đúng thứ tự, và tấm thẻ nhiệm vụ ở đầu màn hình của bạn sẽ chỉ cho bạn từng nút bấm khi bạn đi. Giám Sát Pell bấm giờ mọi lượt chạy từ đầu kia: khi lá cờ đỏ đã ở sau lưng bạn, ông ấy đứng ngay đó để ghi nhận.",
@@ -30747,6 +31367,16 @@ export const vi_VN: EnTranslations = {
         "sender": "Bưu Điện Quạ",
         "subject": "Phần thưởng nhiệm vụ thế giới của bạn",
         "body": "Túi đã đầy khi bạn nhận phần thưởng nhiệm vụ thế giới này, nên đàn quạ mang nó đến đây. Dọn chỗ và nhận phần thưởng tại bất kỳ trụ quạ nào.\n\n- Bưu Điện Quạ"
+      },
+      "rift_spoils": {
+        "sender": "The Ravenpost",
+        "subject": "Spoils of the Rift",
+        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "The Ravenpost",
+        "subject": "Your Rift Gems",
+        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
       }
     },
     "itemSets": {
@@ -31183,6 +31813,17 @@ export const vi_VN: EnTranslations = {
     "noticeboardName": "Bảng Thông Báo",
     "farmPatchName": "Luống Vườn",
     "realmBuilderMonumentName": "Đài tưởng niệm người xây dựng vương quốc",
-    "musterRackName": "Giá Vũ Khí Tập Kết"
+    "musterRackName": "Giá Vũ Khí Tập Kết",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, the Rimebound",
+      "rift_boss_ember": "Mavrok, Cinder Overseer",
+      "rift_boss_venom": "Zhyra, the Silkmother",
+      "rift_boss_necro": "Ossenth, the Gravecaller",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, the Voidseer",
+      "rift_boss_storm": "Ixavor, Stormcaller",
+      "rift_boss_tide": "Krellun, the Depthmaw",
+      "hoard_abyssal_tentacle": "Depthmaw Tentacle"
+    }
   }
 };

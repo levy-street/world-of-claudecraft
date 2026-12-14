@@ -467,6 +467,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Topp: {name}',
   'hud.system.respawnKeeperToll':
     'Den bleka väktaren har återupplivat dig, men du är svagare för det: väktarens avgift dränerar dina attribut tills det försvinner.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Lagrad läkning: {value} av {cap}. Var {interval}:e sekund läks den i din grupp eller räd som har lägst andel hälsa kvar inom {range} yards. Det kan även vara du själv.',
   'hudChrome.auraEffect.benisonPrayers':
     'Din nästa Körläkning läker för {pct}% mer och förbrukar alla stackar.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6548,6 +6550,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Den här instansen är inställd på Normal svårighetsgrad. Använd Återställ alla instanser för att starta en ny Heroisk omgång.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Den här instansen är inställd på Heroisk svårighetsgrad. Använd Återställ alla instanser för att starta en ny Normal omgång.',
+  'hudChrome.itemProc.echoName': 'Nådens eko',
+  'hudChrome.itemProc.echo':
+    '{name} lagrar {percent} % av den hälsa du återställer i strid, upp till {cap}. Var {interval}:e sekund läks den i din grupp eller räd som har lägst andel hälsa kvar inom {range} yards. Det kan även vara du själv. Oanvänd läkning sparas. Läkningen kan inte bli kritisk eller utlösa andra effekter. Reserven töms när du lämnar striden, dör eller lägger undan stridsklubban.',
   'hudChrome.itemProc.attackSlow': 'och saktar målets attackhastighet med {pct}% i {duration} sek',
   'hudChrome.itemProc.chainArc':
     'träffar målet med en {school} {name} ({damage}) som hoppar till {jumps} närliggande fiender med avtagande skada',
@@ -15245,7 +15250,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Tjock vinterpäls',
   'entities.items.vigil_star_chart.name': 'Vakans stjärnkarta',
   'entities.items.voidscar_handwraps.name': 'Tomrumsärrshandlindor',
-  'entities.items.voidsong_dirk.name': 'Tomrumssång, Den splittrade slöjans dolk',
+  'entities.items.voidsong_dirk.name': 'Tomrumssång, Den splittrade slöjans nåd',
   'entities.items.voidweave_mantle.name': 'Tomrumsvävd mantel',
   'entities.items.wickspun_treads.name': 'Vekspunna stövlar',
   'entities.items.widowsilk_skein.name': 'Änkesidenhärva',

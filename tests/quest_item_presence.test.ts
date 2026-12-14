@@ -10,6 +10,7 @@
 // rather than fakes; the real ACCEPT-path drive lives in
 // tests/professions_starter_tools.test.ts.
 import { describe, expect, it } from 'vitest';
+import { ITEMS } from '../src/sim/data';
 import type { MarketListing } from '../src/sim/market';
 import {
   playerHoldsQuestItem,
@@ -57,6 +58,36 @@ function listing(overrides: Partial<MarketListing>): MarketListing {
 }
 
 describe('playerHoldsQuestItem, one store at a time', () => {
+  it('never touches market escrow for the unlistable band and its Cores', () => {
+    let reads = 0;
+    const marketListings = Array.from({ length: 1000 }, (_, i) =>
+      listing({ id: i + 1, itemId: i === 999 ? 'iron_ore' : TOOL }),
+    );
+    const ctx = fakeCtx({ marketListingBelongsTo: () => true });
+    Object.defineProperty(ctx, 'marketListings', {
+      get() {
+        reads++;
+        return marketListings;
+      },
+    });
+    for (const id of [
+      'riftforged_band',
+      'rift_core',
+      'condensed_rift_core',
+      'resonating_rift_core',
+      'prismatic_rift_core',
+    ]) {
+      expect(ITEMS[id].noMarketList).toBe(true);
+      expect(playerHoldsQuestItem(ctx, fakeMeta(), id)).toBe(false);
+      expect(
+        playerHoldsQuestItem({ ...fakeCtx(), mailboxHoldsItem: () => true }, fakeMeta(), id),
+      ).toBe(true);
+    }
+    expect(reads).toBe(0);
+    expect(playerHoldsQuestItem(ctx, fakeMeta(), 'iron_ore')).toBe(true);
+    expect(reads).toBe(1);
+  });
+
   it('nothing anywhere: not held, so the fallback WOULD re-grant', () => {
     expect(playerHoldsQuestItem(fakeCtx(), fakeMeta(), TOOL)).toBe(false);
   });

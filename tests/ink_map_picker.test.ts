@@ -20,8 +20,14 @@ const slot = (itemId: string, count: number): InvSlot => ({ itemId, count }) as 
 function world(
   inventory: InvSlot[],
   treasureMap: { rarity: 'common' | 'rare' | 'epic' | 'legendary'; siteId: string } | null = null,
+  setAside: Partial<Record<'common' | 'rare' | 'epic' | 'legendary', string>> = {},
 ) {
-  return { inventory, treasureMap, useItem: vi.fn() };
+  return {
+    inventory,
+    treasureMap,
+    treasureMapStatus: () => ({ switchMs: 0, restMs: 0, openHoardMs: 0, setAside }),
+    useItem: vi.fn(),
+  };
 }
 
 const SITE = TREASURE_SITES[0].id;
@@ -180,5 +186,17 @@ describe('ink map picker prompt', () => {
     expect(notes[0]).not.toBe('');
     expect(notes[0]).not.toContain('{zone}');
     expect(notes[1]).toBe(t('hudChrome.treasureMap.inkPickerUnread', { count: '2' }));
+  });
+
+  it('does not call a map that was read and set aside unread', () => {
+    const w = world(
+      [slot(CARTOGRAPHERS_INK_ITEM_ID, 5), slot(TREASURE_MAP_ITEM_IDS.common, 1)],
+      { rarity: 'rare', siteId: SITE },
+      { common: SITE },
+    );
+    pickInkMap(w, CARTOGRAPHERS_INK_ITEM_ID, { inertRoot: bags });
+    expect(rows()[0].querySelector('.tmap-ink-note')?.textContent).toBe(
+      'Set aside (1 held). The redrawn map does not keep this X.',
+    );
   });
 });

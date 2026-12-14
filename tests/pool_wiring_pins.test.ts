@@ -331,6 +331,14 @@ const PINS: PoolWiringPin[] = [
         what: 'the same yield-row gate on the pre-cast admission arm',
       },
       {
+        // A real new grant boundary, not a moved one: the Riftforged Band
+        // rift gem arm of disenchant (docs/design/riftforged-band.md "Gem
+        // disenchant") grants a fixed Rift Essence count through its own
+        // admission, which resolveRiftGemDisenchant re-runs before it grants.
+        fn: 'evaluateRiftGemDisenchantAdmission',
+        what: 'the fitsAll gate on the fixed rift gem essence yield',
+      },
+      {
         fn: 'resolveReplaceEnchantBagged',
         what: 'the countFit gate on a replacement enchant minted over a bagged victim',
       },

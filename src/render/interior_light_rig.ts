@@ -13,7 +13,11 @@ import { sharedUniforms } from './gfx';
 import { SANCTUM_KEY_DIRECTION } from './gravewyrm_sanctum/sanctum_plan_core';
 import { applyIgnivarRaidLighting, type IgnivarRaidFogState } from './ignivar_raid_environment';
 import { RIM_GLOW_DEFAULT_COLOR } from './pbr_fragment_shader';
+import type { RiftLightRig } from './rift_boss_room_light_core';
 import { BASIN_SUN_DIRECTION } from './wildheart_basin/basin_plan_core';
+
+// The rig's floor rule, re-exported so the renderer reads one rig module.
+export { RIFT_LIGHT_RIG_PLAIN, riftLightRigFor } from './rift_boss_room_light_core';
 
 /** Every fog scene state the renderer resolves to (single source of truth). */
 export type FogSceneState =
@@ -437,19 +441,27 @@ export function applyInteriorLightRig(
 }
 
 /**
- * The Rift's two-arm rig: authored floors (the Infernal Citadel) carry their
- * own brazier-budgeted grade, generated floors keep the crypt rig.
+ * The Rift's rig: authored floors (the Infernal Citadel) carry their own
+ * brazier-budgeted grade, generated floors keep the crypt rig, and a ranked kit
+ * boss floor that reads too dark on it takes its themed lift
+ * (rift_boss_room_light_core.ts).
  */
-export function applyRiftLightRig(authored: boolean, targets: InteriorLightTargets): void {
-  targets.sun.intensity = authored ? INFERNAL_SUN_INTENSITY : DUNGEON_SUN_INTENSITY;
-  targets.hemi.intensity = authored ? INFERNAL_HEMI_INTENSITY : DUNGEON_HEMI_INTENSITY;
-  targets.scene.environmentIntensity = authored ? INFERNAL_ENV_INTENSITY : DUNGEON_ENV_INTENSITY;
-  targets.rim.value = authored ? INFERNAL_RIM_BOOST : DUNGEON_RIM_BOOST;
-  targets.rimColor.value.setHex(RIM_GLOW_DEFAULT_COLOR);
+export function applyRiftLightRig(rig: RiftLightRig, targets: InteriorLightTargets): void {
+  const { authored, bossRoom: lift } = rig;
+  targets.sun.intensity =
+    lift?.sunIntensity ?? (authored ? INFERNAL_SUN_INTENSITY : DUNGEON_SUN_INTENSITY);
+  targets.hemi.intensity =
+    lift?.hemiIntensity ?? (authored ? INFERNAL_HEMI_INTENSITY : DUNGEON_HEMI_INTENSITY);
+  targets.scene.environmentIntensity =
+    lift?.envIntensity ?? (authored ? INFERNAL_ENV_INTENSITY : DUNGEON_ENV_INTENSITY);
+  targets.rim.value = lift?.rimBoost ?? (authored ? INFERNAL_RIM_BOOST : DUNGEON_RIM_BOOST);
+  targets.rimColor.value.setHex(lift?.rimColor ?? RIM_GLOW_DEFAULT_COLOR);
   sharedUniforms.uRoofDarkStrength.value = 0;
-  targets.sun.color.setHex(authored ? INFERNAL_SUN_COLOR : DUNGEON_SUN_COLOR);
-  targets.hemi.color.setHex(authored ? INFERNAL_HEMI_SKY_COLOR : DUNGEON_HEMI_SKY_COLOR);
+  targets.sun.color.setHex(lift?.sunColor ?? (authored ? INFERNAL_SUN_COLOR : DUNGEON_SUN_COLOR));
+  targets.hemi.color.setHex(
+    lift?.hemiSkyColor ?? (authored ? INFERNAL_HEMI_SKY_COLOR : DUNGEON_HEMI_SKY_COLOR),
+  );
   targets.hemi.groundColor.setHex(
-    authored ? INFERNAL_HEMI_GROUND_COLOR : DUNGEON_HEMI_GROUND_COLOR,
+    lift?.hemiGroundColor ?? (authored ? INFERNAL_HEMI_GROUND_COLOR : DUNGEON_HEMI_GROUND_COLOR),
   );
 }

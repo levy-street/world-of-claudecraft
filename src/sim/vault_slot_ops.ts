@@ -52,7 +52,7 @@ import {
   PreparedMaterialInventory,
   planMaterialStackAdd,
 } from './material_stack_packing';
-import { sanitizeRiftGearInstance } from './rift/progression';
+import { rebuildRiftSlotOnLoad } from './rift/rift_copy_load';
 import { cloneInvSlot, type InvSlot, type ItemInstancePayload } from './types';
 import { absorbsCompactStock, drawableStockUnits, needsSourceRow } from './vault_material_sources';
 
@@ -449,11 +449,7 @@ export function loadVaultSpecialRow(
   if (e.materialSources !== undefined) slot.materialSources = e.materialSources;
   const cleaned = cloneInvSlot(slot);
   delete cleaned.slot;
-  if (cleaned.instance?.rift && ownerId !== undefined) {
-    const rebuilt = sanitizeRiftGearInstance(cleaned.itemId, cleaned.instance, ownerId);
-    if (rebuilt) cleaned.instance = rebuilt;
-    else delete cleaned.instance;
-  }
+  if (ownerId !== undefined) rebuildRiftSlotOnLoad(cleaned, ownerId);
   if (cleaned.instance) {
     const { payload, dropped } = sanitizeItemInstancePayloadOnLoad(cleaned.instance);
     for (const path of dropped) localDrops.push(`vault.${cleaned.itemId}.${path}`);

@@ -50,8 +50,9 @@ export { isTransferLockedInstance };
 /** The public display projection of a payload, for wire surfaces other players
  *  see (market browse rows, letter attachment chips). The allowlist is the eqi
  *  wire's (server/game.ts identityFields): signer, enchant, rolled, name,
- *  perfected, and a Riftbound band's rift record (rank, upgrades, gems: what
- *  its tooltip's item level and rank lines read; bands never reach these
+ *  perfected, a Riftbound band's rift record (rank, upgrades, gems: what
+ *  its tooltip's item level and rank lines read) and a Riftforged Band's
+ *  riftBand record (rank, sockets, masterwork mark; bands never reach these
  *  pipes, but the two allowlists are pinned to each other), and nothing else,
  *  so boundTo / bindOnTrade / charges are excluded BY CONSTRUCTION, as is any
  *  future non-cosmetic field. 2026-08-27: `name` (the player-chosen legendary
@@ -60,7 +61,7 @@ export { isTransferLockedInstance };
  *  visible Perfected marker to resolve dormant enchants honestly; mid-track
  *  ranks and the permanent binding/bonus provenance stay private. The eqi
  *  cross-pin in tests/item_instance_transfer.test.ts holds the two sites in
- *  lockstep. Deep-copies the mutable rolled and rift maps so a projection
+ *  lockstep. Deep-copies the mutable rolled, rift and riftBand maps so a projection
  *  never aliases the live escrowed payload. */
 export function publicInstanceView(instance: ItemInstancePayload): ItemInstancePayload {
   const pub: ItemInstancePayload = {};
@@ -84,6 +85,12 @@ export function publicInstanceView(instance: ItemInstancePayload): ItemInstanceP
     pub.rift = {
       ...instance.rift,
       gems: Array.isArray(instance.rift.gems) ? [...instance.rift.gems] : [],
+    };
+  }
+  if (instance.riftBand !== undefined) {
+    pub.riftBand = {
+      ...instance.riftBand,
+      gems: Array.isArray(instance.riftBand.gems) ? [...instance.riftBand.gems] : [],
     };
   }
   return pub;

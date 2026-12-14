@@ -256,7 +256,7 @@ describe('the persisted stamp is the whole gate against a second payout', () => 
     return returned;
   }
 
-  it('a save that CARRIES the stamp is refused at the door and paid nothing', () => {
+  it('a save that CARRIES the stamp walks back in as a helper and is paid nothing', () => {
     const { sim, leader, away, boss } = heroicRig();
     killBoss(sim, leader, boss);
     expect(markLetters(sim, 'Mate')).toHaveLength(1);
@@ -265,9 +265,11 @@ describe('the persisted stamp is the whole gate against a second payout', () => 
     expect(afterKill.raidLockouts?.[LOCK_ID]).toBeGreaterThan(0);
     const returned = relog(sim, away, leader, afterKill);
 
-    // The locked returner cannot walk back into the claim...
-    expect(enterDungeon(sim.ctx, DUNGEON, returned)).toBe(false);
-    // ...and the award arm refuses them anyway.
+    // No lockout bars the door any more: the locked returner walks back into
+    // the claim as a loot-less helper (loot/locked_helper_loot.ts)...
+    expect(enterDungeon(sim.ctx, DUNGEON, returned)).toBe(true);
+    teleport(sim, sim.entities.get(returned) as AnyEntity, boss.pos.x + 300, boss.pos.z);
+    // ...and the stamp alone keeps the award arm from paying them again.
     awardHeroicMarks(sim.ctx, boss, [metaOf(sim, leader)]);
     expect(markLetters(sim, 'Mate')).toHaveLength(1);
     expect(sim.meta(returned)!.heroicMarks).toBe(0);

@@ -512,6 +512,8 @@ import {
   type FogSceneState,
   interiorKeyLightDirection,
   isOpenAirFogState,
+  RIFT_LIGHT_RIG_PLAIN,
+  riftLightRigFor,
 } from './interior_light_rig';
 import type { QuestGuidanceOptions } from './island_guidance';
 import { buildJailScene, type JailSceneView } from './jail_scene';
@@ -916,6 +918,7 @@ import {
 import { ViewCreateRetryGate } from './view_create_retry';
 import { createViewVfxPoseFill } from './view_vfx_pose';
 import { measureCanvasViewport } from './viewport_measure';
+import { admitHealBloom, type HealBloom } from './voidsong_vfx_core';
 import {
   routeWarlockMeteorSpellfxAt,
   WarlockMeteorFx,
@@ -2067,13 +2070,9 @@ export class Renderer {
   private readonly warriorCameraImpact = new CameraImpact();
   private shakeElapsed = 0;
   private readonly fiestaEffects = createFiestaEffectsState();
-  // Per-target heal-glow throttle (ms since a target last bloomed a heal glow). A
-  // burst of many tiny simultaneous heals on one ally (e.g. Chronomancy's group echo
-  // converting one AoE cast that struck several enemies, five allies x N hits in a
-  // single frame) must not spawn a full particle bloom per heal, or the particle
-  // count spikes and the frame hitches. One bloom per target per HEAL_GLOW_ICD is
-  // plenty of feedback; the FCT numbers are unaffected.
-  private healGlowAt = new Map<number, number>();
+  // Coalesce simultaneous heals on one target (e.g. Chronomancy group
+  // echoes) for 110 ms. Echo of Grace may supersede an ordinary bloom.
+  private healGlowAt = new Map<number, HealBloom>();
 
   // seed-bound ground sampler, built once so per-frame drape updates
   // allocate no closure.
@@ -5045,7 +5044,7 @@ export class Renderer {
     sceneryDetail.updateSceneryDetail(this.camera.position.x, this.camera.position.z);
     this.fish.update(p.pos.x, p.pos.z, dt);
     this.abilityVfx.update(dt, this.reducedMotion());
-    this.vfx.update(dt);
+    this.vfx.update(dt, this.reducedMotion());
     this.vfx.prepareDraw(this.camera);
     this.needleOfFateVfx.update(dt, this.reducedMotion());
     this.sentenceVfx.update(dt, this.reducedMotion());
@@ -7121,13 +7120,13 @@ export class Renderer {
 
   private dispatchEvent(ev: SimEvent): void {
     if (this.riftDeathZoneVisuals?.handleEvent(ev)) return;
+    this.vfx?.riftwalk?.handleEvent(ev);
     switch (ev.type) {
-      case 'castStart': {
+      case 'castStart':
         if (ev.ability === 'needle_of_fate') {
           this.needleOfFateVfx.beginCast(ev.entityId, ev.time);
         }
         break;
-      }
       case 'castStop':
         this.needleOfFateVfx.endCast(ev.entityId);
         if (!ev.success) this.abilityVfx.castInterrupted(ev.entityId);
@@ -7572,17 +7571,19 @@ export class Renderer {
       case 'heal2':
         if (this.abilityVfx.warriorRecovery(ev, this.sim.entities.get(ev.targetId)?.maxHp ?? 0))
           break;
-        // Throttle the particle bloom to one per target per 110ms so a burst of tiny
-        // simultaneous heals (a Chronomancy group echo converting an AoE that hit
-        // several enemies onto five allies in one frame) cannot spike the particle
-        // count. Targets without a view have no VFX anchor, so do not timestamp
-        // them and suppress the first bloom after they become visible. The healing
-        // number itself (FCT) is emitted elsewhere and unaffected.
+        // Targets without a view have no VFX anchor. Do not timestamp an
+        // unseen heal and suppress their first visible bloom. Zero-healing
+        // crits can glow, but never play the Echo release.
         if ((ev.amount > 0 || ev.crit) && this.views.has(ev.targetId)) {
+          const abilityId = ev.amount > 0 ? ev.abilityId : undefined;
           const nowMs = performance.now();
-          if (nowMs - (this.healGlowAt.get(ev.targetId) ?? 0) >= 110) {
-            this.healGlowAt.set(ev.targetId, nowMs);
-            this.vfx.spellHealGlow(ev.targetId);
+          if (admitHealBloom(this.healGlowAt, ev.targetId, abilityId, nowMs)) {
+            this.vfx.spellHealGlow(
+              ev.targetId,
+              abilityId,
+              this.abilityVfxFx,
+              this.castVfxReadiness,
+            );
           }
         }
         break;
@@ -8661,9 +8662,9 @@ export class Renderer {
   // Re-applied rift fog is keyed by the floor descriptor (seed:floorIndex) so a
   // descent (same 'rift' fogState, different palette) still refreshes the fog.
   private riftFogKey: string | null = null;
-  // Cached with riftFogKey: whether the current rift floor is an authored set
-  // piece, so the per-frame lighting read avoids regenerating the floor.
-  private riftFogAuthored = false;
+  // Cached with riftFogKey: the floor's rig (authored set piece, kit boss lift),
+  // so the per-frame lighting read avoids regenerating the floor.
+  private riftRig = RIFT_LIGHT_RIG_PLAIN;
   /** Read by scenery eligibility; atmosphere updates remain owned here. */
   fogState: FogSceneState = 'outdoor';
 
@@ -8743,7 +8744,7 @@ export class Renderer {
       rimColor: sharedUniforms.uRimColor,
     };
     if (state === 'rift') {
-      applyRiftLightRig(this.riftFogAuthored, targets);
+      applyRiftLightRig(this.riftRig, targets);
       return;
     }
     const baseSun = this.lowGfx ? lowSunIntensity(GFX) : SUN_INTENSITY;
@@ -8980,6 +8981,10 @@ export class Renderer {
           if (Math.abs(px - o.x) < 200 && Math.abs(pz - o.z) < 250) {
             this.builtInteriors.add(key);
             const floor = generateRiftFloor(rf.seed, rf.baseLevel, rf.floorIndex, rf.upgrade);
+            encounterPrewarm.startRiftEncounterPrewarm(
+              floor.spawns.find((s) => s.boss)?.templateId,
+              this,
+            );
             const build = floor.outdoor
               ? hoardValley.buildInterior(floor, o, valley, {
                   scene: this.scene,
@@ -9043,7 +9048,7 @@ export class Renderer {
           riftFloor.floorIndex,
           riftFloor.upgrade,
         );
-        this.riftFogAuthored = floor.authored === true;
+        this.riftRig = riftLightRigFor(floor, riftFloor.seed);
         const style = floor.style;
         fog.color.setHex(style.fog.color);
         fog.near = style.fog.near;
@@ -11245,7 +11250,7 @@ export class Renderer {
     this.bgFx.update(this.time);
     updateBattlegroundViews(this.bgViews, this.bgViewState, this.sim.bgInfo, this.sim.playerId);
     this.vfx.gloam.update(dt, this.reducedMotion());
-    this.vfx.update(dt);
+    this.vfx.update(dt, this.reducedMotion());
     this.worldGuidance.update(this.sim, this.time, dt, this.reducedMotion(), this.views.get(p.id));
     this.abilityVfx.update(dt, this.reducedMotion());
     this.needleOfFateVfx.update(dt, this.reducedMotion());

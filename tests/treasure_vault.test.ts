@@ -89,7 +89,7 @@ describe('reading a treasure map', () => {
     expect(ofType(evs, 'treasureMapRead')[0]).toMatchObject({ rarity: 'rare', fresh: true });
   });
 
-  it('off the X a second use re-shows the map; another rarity is refused', () => {
+  it('off the X a second use re-shows the map; another rarity is followed instead', () => {
     const sim = makeSim();
     sim.addItem(TREASURE_MAP_ITEM_IDS.common, 1);
     sim.addItem(TREASURE_MAP_ITEM_IDS.epic, 1);
@@ -101,10 +101,15 @@ describe('reading a treasure map', () => {
     expect(sim.countItem(TREASURE_MAP_ITEM_IDS.common)).toBe(1);
     sim.useItem(TREASURE_MAP_ITEM_IDS.epic);
     evs = sim.drainEvents();
-    expect(ofType(evs, 'error').map((ev) => ev.text)).toEqual([
-      'You are already following another treasure map.',
-    ]);
-    expect(metaOf(sim).treasureMap?.rarity).toBe('common');
+    expect(ofType(evs, 'error')).toEqual([]);
+    expect(ofType(evs, 'treasureMapRead')[0]).toMatchObject({
+      rarity: 'epic',
+      fresh: true,
+      switched: true,
+    });
+    expect(metaOf(sim).treasureMap?.rarity).toBe('epic');
+    expect(sim.countItem(TREASURE_MAP_ITEM_IDS.common)).toBe(1);
+    expect(sim.countItem(TREASURE_MAP_ITEM_IDS.epic)).toBe(1);
   });
 });
 
@@ -235,7 +240,7 @@ describe('the vault run', () => {
     sim.drainEvents();
     sim.useItem(TREASURE_MAP_ITEM_IDS.rare);
     expect(ofType(sim.drainEvents(), 'error').map((event) => event.text)).toEqual([
-      'You are already following another treasure map.',
+      'Your last buried hoard is still open. Clear it, or wait 6 hours for it to close, before following another map.',
     ]);
 
     for (const id of inst.mobIds) {
@@ -252,8 +257,19 @@ describe('the vault run', () => {
     expect(inst.outcome).toBe('won');
     expect(metaOf(sim).vaultAttempt?.bossKilledAtMs).toBe(1000);
     expect(metaOf(sim).vaultAttempt?.expiresAtMs).toBe(901000);
-    now = 901000;
+    // The rest counts down, and its last second still reads as a whole minute.
     sim.drainEvents();
+    for (const [at, wait] of [
+      [180_000, '13 minutes'],
+      [900_999, '1 minute'],
+    ] as const) {
+      now = at;
+      sim.useItem(TREASURE_MAP_ITEM_IDS.rare);
+      expect(ofType(sim.drainEvents(), 'error').map((event) => event.text)).toEqual([
+        `You need to rest for ${wait} before going on another treasure hunt.`,
+      ]);
+    }
+    now = 901000;
     sim.useItem(TREASURE_MAP_ITEM_IDS.rare);
     expect(ofType(sim.drainEvents(), 'treasureMapRead')).toEqual([
       expect.objectContaining({ rarity: 'rare', fresh: true }),
@@ -285,13 +301,13 @@ describe('the vault run', () => {
     sim.drainEvents();
     sim.useItem(TREASURE_MAP_ITEM_IDS.rare);
     expect(ofType(sim.drainEvents(), 'error').map((event) => event.text)).toEqual([
-      'You are already following another treasure map.',
+      'You need to rest for 15 minutes before going on another treasure hunt.',
     ]);
 
     expect(finishVaultAttempt(sim.ctx, 8123, '8123:1')).toBe(sim.playerId);
     sim.useItem(TREASURE_MAP_ITEM_IDS.rare);
     expect(ofType(sim.drainEvents(), 'error').map((event) => event.text)).toEqual([
-      'You are already following another treasure map.',
+      'You need to rest for 15 minutes before going on another treasure hunt.',
     ]);
     now = 901000;
     sim.useItem(TREASURE_MAP_ITEM_IDS.rare);

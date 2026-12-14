@@ -4,7 +4,9 @@
 // an award held on a corpse (loot/awarded_loot_hold.ts) stays reachable.
 // Before the route, leaving the raid stranded them: a solo entrant was refused
 // for having no raid group, a new raid's fresh claim was barred by the
-// lockout, and the held item rotted on the corpse. Driven through a real Sim
+// lockout (today it admits them only as a loot-less helper, never into the
+// run that holds their award), and the held item rotted on the corpse. Driven
+// through a real Sim
 // and the real enterDungeon door (the tests/ignivar_weekly_lockout.test.ts
 // harness idiom).
 import { describe, expect, it } from 'vitest';
@@ -37,14 +39,13 @@ import {
   NYTHRAXIS_BOSS_ID,
 } from '../src/sim/types';
 
-const ARENA_LOCKED_ERROR = 'You are locked to Crucible of the Last Spring.';
 const GATE_SEALED_ERROR = 'The forge gate is sealed to you.';
 const NEEDS_RAID_ERROR = 'You must convert your party to a raid group first.';
 const HELD_ITEM = 'worn_sword';
 const NYTHRAXIS_ATTUNEMENT = 'q_nythraxis_bound_guardian';
 
 // The setup walks the interior gates with the dev arm (it stands in for the
-// lift ride and the Halls gate; the raid LOCKOUT is never dev-bypassed), and
+// lift ride and the Halls gate), and
 // the dev flag also waives the raid-group gate. productionDoor turns the flag
 // off afterwards, so every assertion runs the door exactly as a live realm does.
 function makeSim(seed = 42): Sim {
@@ -321,13 +322,13 @@ describe('raid return route: a cleared Ignivar raider who left the raid', () => 
     expect(errors).toEqual([NEEDS_RAID_ERROR]);
   });
 
-  it('once the cleared run is freed the route is gone, and the lockout bars a fresh run', () => {
+  it('once the cleared run is freed the route is gone, and a fresh run takes them as a helper', () => {
     const sim = makeSim();
     const { lead, ally, fillers } = clearIgnivarArena(sim);
     for (const pid of [lead.entityId, ally.entityId]) stepOutside(sim, pid);
     sim.partyLeave(ally.entityId);
     for (const pid of fillers) sim.partyLeave(pid);
-    formRaid(sim, ally.entityId, fillers);
+    const newKey = formRaid(sim, ally.entityId, fillers);
     for (let second = 0; second <= INSTANCE_CLEARED_EMPTY_TIMEOUT; second += 1) {
       updateInstances(sim.ctx);
     }
@@ -335,14 +336,20 @@ describe('raid return route: a cleared Ignivar raider who left the raid', () => 
     productionDoor(sim);
     const errors = captureErrors(sim);
 
-    // The lift itself carries no lock: the fresh run starts, then the arena bars it.
+    // No route: the door starts a fresh run at the lift, and the still-locked
+    // ally walks on into the fresh arena as a loot-less helper.
     expect(enterDungeon(sim.ctx, IGNIVAR_LIFT_ROOM_ID, ally.entityId)).toBe(true);
     expect(sim.instanceInfoAt(entityOf(sim, ally).pos)?.dungeonId).toBe(IGNIVAR_LIFT_ROOM_ID);
     (sim as { devCommands: boolean }).devCommands = true;
     expect(enterDungeon(sim.ctx, IGNIVAR_FORGE_APPROACH_ID, ally.entityId, true)).toBe(true);
-    expect(enterDungeon(sim.ctx, IGNIVAR_RAID_ARENA_ID, ally.entityId, true)).toBe(false);
+    expect(enterDungeon(sim.ctx, IGNIVAR_RAID_ARENA_ID, ally.entityId, true)).toBe(true);
 
-    expect(errors).toContain(ARENA_LOCKED_ERROR);
+    expect(errors).toEqual([]);
+    expect(ally.raidLockouts.has(IGNIVAR_RAID_ARENA_ID)).toBe(true);
+    const boss = bossIn(sim, liveClaim(sim, IGNIVAR_RAID_ARENA_ID, newKey), IGNIVAR_BOSS_ID);
+    sim.ctx.dealDamage(entityOf(sim, ally), boss, boss.hp + 100, false, 'physical', null, 'hit');
+    expect(boss.dead).toBe(true);
+    expect(boss.lootHelperIds).toEqual([ally.entityId]);
   });
 
   it('lands in the cleared arena, never in the deeper rooms the raid pushed on into', () => {

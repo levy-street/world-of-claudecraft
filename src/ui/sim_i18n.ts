@@ -26,8 +26,11 @@ import {
   STANDING_TIER_LABELS,
   STANDING_TIERS,
 } from '../sim/factions';
+import { HELPER_ENTRY_TEXT } from '../sim/loot/locked_helper_loot';
+import { BAND_OF_TRANSCENDENCE_NAME } from '../sim/rift/riftforged_band';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
+import { ECHO_NAME } from '../sim/voidsong';
 import { durationText } from './duration_text';
 import { tEntity } from './entity_i18n';
 import { localizeHearthstoneText } from './hearthstone_text_i18n';
@@ -41,6 +44,8 @@ import {
   type TranslationKey,
   t,
 } from './i18n';
+import { riftBossAliasNameFor, riftBossAliasNameFromSource } from './rift_boss_alias_name';
+import { localizeRiftKitName, localizeRiftKitText } from './rift_boss_kit_i18n';
 import { localizeRiftBossYell, localizeRiftPlaceName } from './rift_text_i18n';
 import { ARENA_NEW, BASE_NEW, ITEM_NEW, PET_NEW, QUEST_NEW, RAID_NEW } from './sim_i18n.newlocales';
 import { localizeTalentTitle } from './talent_i18n';
@@ -97,6 +102,9 @@ const baseEnTable = {
   'error.bankTooFar': 'You are too far from the banker.',
   // The Rift Forge place gate (src/sim/rift/forge_gate.ts): both forge
   // operations refuse away from the Riftwright.
+  'log.riftwalk': 'You step out of the rift beside the Rift Forge.',
+  'error.riftwalkEquip': 'Equip the Band of Transcendence first.',
+  'error.riftwalkBlocked': 'You cannot return to the Rift Forge from here.',
   'error.riftForgeTooFar': 'You are too far from the Rift Forge.',
   // The purchase-mutex refusal ('Your bank has a purchase in progress.') is a
   // SERVER emit (server/bank_wire.ts) and lives in server_i18n.ts beside its
@@ -26551,12 +26559,15 @@ const delveModuleNameToId = buildNameReverseMap(
 );
 
 function locItem(name: string): string {
+  if (name === BAND_OF_TRANSCENDENCE_NAME) return t('hudChrome.itemTooltip.bandOfTranscendence');
   const id = itemNameToId.get(name);
   return id ? tEntity({ kind: 'item', id, field: 'name' }) : name;
 }
 function locMob(name: string): string {
   const id = mobNameToId.get(name);
-  return id ? tEntity({ kind: 'mob', id, field: 'name' }) : name;
+  if (id) return tEntity({ kind: 'mob', id, field: 'name' });
+  // A ranked-rift boss's rift-only alias is no template name (rift_boss_alias_name.ts).
+  return riftBossAliasNameFromSource(name) ?? name;
 }
 function locAbility(name: string): string {
   const id = abilityNameToId.get(name);
@@ -27438,13 +27449,15 @@ export function localizeSimAuraName(name: string): string | null {
   if (trinketItemId) return tEntity({ kind: 'item', id: trinketItemId, field: 'name' });
   const namedAbilityId = ABILITY_NAMED_AURA_IDS[name];
   if (namedAbilityId) return tEntity({ kind: 'ability', id: namedAbilityId, field: 'name' });
+  if (name === ECHO_NAME) return t('hudChrome.itemProc.echoName');
   if (name === 'Condemnation') return t('hudChrome.warlock.doomLabel');
   if (name === 'Fate Threads') return t('hudChrome.warlock.fateThreadsLabel');
   if (name === 'Soul Fragments') return t('hudChrome.procOverlay.soulFragmentsMeter');
   const abilityId = WARLOCK_ABILITY_AURA_IDS[name];
   if (abilityId) return tEntity({ kind: 'ability', id: abilityId, field: 'name' });
   if (WARLOCK_TALENT_AURA_NAMES.has(name)) return localizeTalentTitle(name);
-  return null;
+  // The ranked-rift boss kits' bar, aura and combat-log names (rift_boss_kit_i18n.ts).
+  return localizeRiftKitName(name);
 }
 
 // A boss/mob "mechanic" name spliced into "{mob} unleashes {mechanic}!". Reuses the shared
@@ -29610,6 +29623,10 @@ function tRaidExtra(key: RaidExtraKey, params?: InterpolationValues): string {
   return interpolate(table[key] ?? RAID_EXTRA.en[key], params);
 }
 
+/** A whole "7 minutes" / "2 hours" wait from the treasure map refusals. */
+const simWaitText = (count: string, unit: string): string =>
+  durationText(Number(count) * (unit === 'hour' ? 3600 : 60));
+
 // factionCurrencyName's English (src/sim/factions.ts) -> the currency labels the
 // Currencies tab already renders, for the faction quartermaster refusal.
 const FACTION_CURRENCY_LABEL_KEYS: Record<string, TranslationKey> = {
@@ -30414,6 +30431,11 @@ const RULES: Rule[] = [
   // The Buried Hoard's own entry and clear lines (src/sim/rift/runs.ts, vault arm).
   { re: /^This hoard was dug up by another party\.$/, build: () => t('sim.rift.hoardNotYours') },
   { re: /^This hoard has already admitted five adventurers\.$/, build: () => t('sim.rift.hoardEntrantsFull') },
+  // The S-rank occupancy cap (src/sim/rift/roster_cap.ts, enforced in runs.ts enterRift).
+  {
+    re: /^This rift can hold only five adventurers at a time\.$/,
+    build: () => t('sim.rift.riftOccupancyFull'),
+  },
   {
     re: /^You climb down into (.+)\.$/,
     build: (m) => t('sim.rift.hoardEnter', { name: localizeRiftPlaceName(m[1]) ?? m[1] }),
@@ -30506,6 +30528,41 @@ const RULES: Rule[] = [
     // A socket on a full band destroys its oldest gem; the line names it.
     re: /^Rift gem replaced for (.+): (.+) destroyed\.$/,
     build: (m) => t('sim.rift.forgeGemReplaced', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  // The Riftforged Band Forge success lines (src/sim/rift/riftforged_forge.ts).
+  {
+    re: /^Rift band forged: (.+)\.$/,
+    build: (m) => t('sim.rift.bandForged', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift gem inserted into (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemInserted', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift gem removed from (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemRemoved', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    // The guard substitutes "Aki" for the rank, so it is not narrowed to C/B/A/S.
+    re: /^Rift band ranked up: (.+) is now rank (.+)\.$/,
+    build: (m) => t('sim.rift.bandRankUp', { name: locItem(m[1]), rank: m[2] }),
+  },
+  {
+    re: /^Rift gem transmuted: (.+) into (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemTransmuted', { gem: locItem(m[1]), result: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift pattern purchased: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternBought', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift transmute pattern learned: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternLearned', { name: locItem(m[1]) }),
+  },
+  {
+    // The full-bags first-clear spoils delivery (src/sim/rift/rift_reward_delivery.ts).
+    re: /^Your bags were full, so the ravens carried your rift spoils to your mailbox\.$/,
+    build: () => t('sim.rift.spoilsMailed'),
   },
   // Boss lethal death-zone detonation lines (src/sim/mob/locomotion.ts). The sim
   // emits def.detonateText verbatim at zone expiry; match each exact string here and
@@ -30776,11 +30833,47 @@ const RULES: Rule[] = [
       });
     },
   },
+  // The treasure map refusals (src/sim/treasure_map_focus.ts).
+  {
+    re: /^You can switch to another treasure map in (\d+) (minute|hour)s?\.$/,
+    build: (m) => t('hudChrome.treasureMap.switchWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^You need to rest for (\d+) (minute|hour)s? before going on another treasure hunt\.$/,
+    build: (m) => t('hudChrome.treasureMap.restWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^Your last buried hoard is still open\. Clear it, or wait (\d+) (minute|hour)s? for it to close, before following another map\.$/,
+    build: (m) => t('hudChrome.treasureMap.hoardOpenRefusal', { time: simWaitText(m[1], m[2]) }),
+  },
   {
     // Anchored on the sigil naming vocabulary so a future unrelated
     // "You need a X to buy Y." emit cannot be shadowed by this rule.
     re: /^You need a (.+ Sigil of the .+) to buy (.+)\.$/,
     build: (m) => tSim('error.sigilNeeded', { sigil: locItem(m[1]), name: locItem(m[2]) }),
+  },
+  // Cartographer's Ink refusals (src/sim/treasure_vault.ts useCartographersInk).
+  {
+    re: /^You no longer hold that treasure map\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapGone'),
+  },
+  {
+    re: /^Read the treasure map you want to redraw first\.$/,
+    build: () => t('hudChrome.treasureMap.inkNoMapRead'),
+  },
+  {
+    re: /^This map cannot be improved any further\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapMaxed'),
+  },
+  {
+    re: /^Redrawing this map takes (\S+) (Cartographer's Ink)\.$/,
+    build: (m) => {
+      const inks = Number(m[1]);
+      return t('hudChrome.treasureMap.inkShort', {
+        inks: Number.isFinite(inks) ? formatNumber(inks, { maximumFractionDigits: 0 }) : m[1],
+        item: locItem(m[2]),
+      });
+    },
   },
   {
     re: /^All instances have been reset\.$/,
@@ -31276,8 +31369,12 @@ const RULES: Rule[] = [
 export function localizeSimText(text: string): string | null {
   const hearthstone = localizeHearthstoneText(text);
   if (hearthstone !== null) return hearthstone;
+  // The ranked-rift boss kits' yells and log lines (rift_boss_kit_i18n.ts).
+  const riftKit = localizeRiftKitText(text);
+  if (riftKit !== null) return riftKit;
   if (text === 'That material selection is no longer available.')
     return t('hudChrome.materialStackSelectionUnavailable');
+  if (text === HELPER_ENTRY_TEXT) return t('hudChrome.raidLockout.helperEntry');
   const traceReaction = localizeWorldQuestTraceReaction(text);
   if (traceReaction !== null) return traceReaction;
   const exactKey = EXACT[text];
@@ -31322,11 +31419,18 @@ export function localizeAuthoredYellSpeakerName(
   const freightSpeaker = worldQuestFreightSpeakerName(name, speakerKind, templateId);
   if (freightSpeaker !== null) return freightSpeaker;
   if (templateId && (speakerKind === 'mob' || speakerKind === 'npc')) {
+    // A ranked-rift boss yells under its rift-only alias, not its template name.
+    if (speakerKind === 'mob') {
+      const alias = riftBossAliasNameFor(templateId, name);
+      if (alias !== null) return alias;
+    }
     return tEntity({ kind: speakerKind, id: templateId, field: 'name' });
   }
   // Through the shared reverse map, not a fresh `find`: a bare find is FIRST-write
   // wins where the map is last-write wins, so on a colliding mob name the yell
   // speaker and the combat log used to disagree with each other.
   const id = mobNameToId.get(name);
-  return id ? tEntity({ kind: 'mob', id, field: 'name' }) : name;
+  if (id) return tEntity({ kind: 'mob', id, field: 'name' });
+  // A ranked-rift boss's alias is no template's name, so the reverse map cannot know it.
+  return riftBossAliasNameFromSource(name) ?? name;
 }

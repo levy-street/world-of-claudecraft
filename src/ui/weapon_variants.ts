@@ -25,7 +25,7 @@
 // - Legendary weapons wear the "epic" models: one design per named weapon line,
 //   `<family>_epic_<design>_<finish>` (tests/epic_weapon_models.test.ts). The two Ignivar
 //   forge legendaries keep the models made for them (`hammer_varkhul`, and the shield in
-//   ITEM_OFFHAND_MODELS).
+//   ITEM_OFFHAND_MODELS). Voidsong also has its own model.
 //
 // Every weapon item draws one of these sets: no item draws a kit model any more.
 export const ITEM_WEAPON_VARIANTS: Record<string, string> = {
@@ -90,7 +90,6 @@ export const ITEM_WEAPON_VARIANTS: Record<string, string> = {
   drowned_choir_fang: 'dagger_field_iron',
   mistcallers_fang: 'dagger_rare_b_teal', // EPIC: Heroic Vael dagger
   wildheart_fangknife: 'dagger_rare_b_ember',
-  voidsong_dirk: 'dagger_epic_dragonfang_ivory_violet', // LEGENDARY: the S-rift caster dirk
   // The rogue epics and a rare
   rimefang: 'dagger_rare_a_frost', // EPIC: Rift frost dagger
   marrowpoint: 'dagger_rare_a_bone', // EPIC: Cindraleth (Drakelands) bone dagger
@@ -136,6 +135,7 @@ export const ITEM_WEAPON_VARIANTS: Record<string, string> = {
   scepter_of_the_deathless_court: 'wand_rare_b_violet', // EPIC: Nythraxis raid scepter
 
   // ---- maces -------------------------------------------------------------------
+  voidsong_dirk: 'hammer_legendary_voidsong', // LEGENDARY: S-rank Rift healer mace
   training_mace: 'hammer_starter', // the paladin's and shaman's starting mace
   bronzework_mace: 'hammer_field_bronze',
   copper_flanged_mace: 'hammer_field_bronze', // crafted (weaponcrafting tier 1)

@@ -5,6 +5,7 @@ import {
   RIFT_RARE_ITEM_IDS,
 } from '../src/sim/content/rift/items';
 import { RIFT_BOSS_IDS, RIFT_TRASH_IDS } from '../src/sim/content/rift/mobs';
+import { RIFT_KIT_RANK_KEYS, riftKitBossFor } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import { BUILTIN_WORLD, ITEMS, MOBS, riftInstanceOrigin } from '../src/sim/data';
 import { RIFT_MECHANIC_SPACING_SEC } from '../src/sim/mob/mechanic_spacing';
 import { RIFT_MECHANIC_WINDUP_SEC } from '../src/sim/mob/rift_escape_window';
@@ -56,6 +57,11 @@ import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
 import type { Entity, RiftTier, WorldContent } from '../src/sim/types';
 import { isInWaterBody } from '../src/sim/world';
+import { useLegacyRiftRankMechanics } from './util/rift_legacy_kit';
+
+// These suites pin the shared rank-gating engine, not the ranked kit
+// (tests/rift_boss_kit*.test.ts): run the four templates on their legacy lists.
+useLegacyRiftRankMechanics();
 
 // Rank-driven rift difficulty (rift/ranks.ts): the C/B/A/S level bands, the A/S
 // heroic stat transform, the rank-gated boss mechanic kits (C=1 .. S=4), the
@@ -173,6 +179,12 @@ describe('rift ranks: boss mechanic kits (content integrity)', () => {
       expect(kit, `${id} has a rankMechanics kit`).toBeDefined();
       expect(kit, id).toHaveLength(4);
       expect(new Set(kit).size, `${id} kit keys are distinct`).toBe(4);
+      // The ranked-rift kit bosses list the four kit slots instead
+      // (rift/rift_boss_kit/, pinned by tests/rift_boss_kit.test.ts).
+      if (riftKitBossFor(id)) {
+        expect([...(kit ?? [])], id).toEqual([...RIFT_KIT_RANK_KEYS]);
+        continue;
+      }
       for (const key of kit ?? []) {
         expect(DRIVER_KEYS.has(key), `${id} kit key ${key} has a gated driver`).toBe(true);
         expect(t[key], `${id} template carries ${key}`).toBeDefined();
@@ -1200,6 +1212,8 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
       addRiftClearGearLoot(ctx, boss, baseLevel);
       return boss.loot!.items.map((i) => i.itemId).filter((id) => !bonusDrawIds.has(id!));
     };
+    // One S-rank clear can roll both rewards on the same corpse.
+    expect(run(28, 1475)).toEqual(expect.arrayContaining(['heart_of_the_rift', 'voidsong_dirk']));
     // 20 000 clears puts the expectation at 460 per legendary (standard
     // deviation about 21), so the 0.8x to 1.25x band below is over four sigma
     // wide and still catches a mistuning of a quarter in either direction.
@@ -1247,10 +1261,16 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
       true,
     );
     expect(sBoss.dead).toBe(true);
+    // Force the rare rolls after death, through the real clear sweep. A valid
+    // loot table alone would not catch a missing payout on the final boss.
+    const chance = s.rng.chance.bind(s.rng);
+    s.rng.chance = (p) => p === RIFT_LEGENDARY_CHANCE_S || chance(p);
     tickAlive(s, 25); // the 1 Hz sweep claims the clear and pays the gear
     const sItems = (sBoss.loot?.items ?? []).map((i) => i.itemId);
+    expect(sBoss.lootable).toBe(true);
+    expect(sItems).toEqual(expect.arrayContaining(['heart_of_the_rift', 'voidsong_dirk']));
     expect(
-      sItems.some((id) => epicIds.has(id!) || RIFT_LEGENDARY_ITEM_IDS.includes(id as never)),
+      sItems.some((id) => epicIds.has(id!)),
       `S corpse carries clear gear (got: ${sItems.join(',')})`,
     ).toBe(true);
 

@@ -66,7 +66,7 @@ export function filterBankSlots(
   if (state.sort === 'quality') {
     const rank = (m: BankSlotModel) => {
       const item = lookup(m.itemId);
-      return item ? qualityRank(item) : UNKNOWN_QUALITY_RANK;
+      return item ? qualityRank(item, m.instance) : UNKNOWN_QUALITY_RANK;
     };
     // Ties break on the sim's canonical clean-up ladder (like the bags'
     // quality view): same-item stacks sit adjacent and a fine material grade

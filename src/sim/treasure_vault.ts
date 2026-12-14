@@ -3,6 +3,8 @@
 //
 //   - reading a map (the `treasureMap` item-use arm) marks a dig site and fixes
 //     the vault's Rift seed; the map stays in the bags until the dig;
+//   - using a map of another rarity switches to it, once in a while; every
+//     rarity keeps its X until dug up (src/sim/treasure_map_focus.ts);
 //   - using it again on the X spends it and opens a private vault portal, an
 //     event-less Rift portal (src/sim/rift/) stamped with its owner, so only
 //     the owner and their party may enter and the run pays no Rift ladder;
@@ -51,6 +53,7 @@ import {
 } from './rift/vault_seed';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
+import { refuseTreasureMap, setFollowedMapAside, takeSetAsideMark } from './treasure_map_focus';
 import { findHoardEntrancePosition } from './treasure_vault_placement';
 import type { Entity } from './types';
 import {
@@ -148,10 +151,24 @@ function atTreasureSite(player: Entity, map: TreasureMapProgress): boolean {
   return dx * dx + dz * dz <= TREASURE_DIG_RADIUS * TREASURE_DIG_RADIUS;
 }
 
+/** The mark this rarity was set aside with, or a new site and seed (two draws). */
+function readMap(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  rarity: TreasureMapRarity,
+): TreasureMapProgress {
+  const kept = takeSetAsideMark(meta, rarity);
+  if (kept) return { rarity, ...kept };
+  const site = TREASURE_SITES[ctx.rng.int(0, TREASURE_SITES.length - 1)];
+  return { rarity, siteId: site.id, seed: pickVaultSeed(ctx, rarity, site.zoneId) };
+}
+
 /**
- * Using a treasure map. With no map read yet, reads this one: marks a site,
- * fixes the vault seed, keeps the item. With this rarity already read, off the
- * X it re-shows the map; on the X it spends the item and opens the vault.
+ * Using a treasure map. With no map followed, reads this one: marks a site,
+ * fixes the vault seed, keeps the item. With another rarity followed, sets that
+ * one aside and reads this one (a map set aside earlier keeps its mark). With
+ * this rarity already read, off the X it re-shows the map; on the X it spends
+ * the item and opens the vault.
  */
 export function useTreasureMap(
   ctx: SimContext,
@@ -162,20 +179,22 @@ export function useTreasureMap(
 ): void {
   const pid = meta.entityId;
   expireVaultAttempt(meta, ctx.lockoutNowMs());
+  if (refuseTreasureMap(ctx, meta, rarity)) return;
   const active = meta.treasureMap;
-  if (meta.vaultAttempt) {
-    ctx.error(pid, 'You are already following another treasure map.');
-    return;
-  }
-  if (!active) {
-    const site = TREASURE_SITES[ctx.rng.int(0, TREASURE_SITES.length - 1)];
-    meta.treasureMap = { rarity, siteId: site.id, seed: pickVaultSeed(ctx, rarity, site.zoneId) };
+  if (active?.rarity !== rarity) {
+    const switched = !!active;
+    if (switched) setFollowedMapAside(meta, ctx.lockoutNowMs());
+    const map = readMap(ctx, meta, rarity);
+    meta.treasureMap = map;
     meta.wireRev++;
-    ctx.emit({ type: 'treasureMapRead', rarity, siteId: site.id, fresh: true, pid });
-    return;
-  }
-  if (active.rarity !== rarity) {
-    ctx.error(pid, 'You are already following another treasure map.');
+    ctx.emit({
+      type: 'treasureMapRead',
+      rarity,
+      siteId: map.siteId,
+      fresh: true,
+      ...(switched ? { switched } : {}),
+      pid,
+    });
     return;
   }
   if (!atTreasureSite(player, active)) {
@@ -489,6 +508,8 @@ export function useCartographersInk(ctx: SimContext, meta: PlayerMeta, rawTarget
   ctx.addItem(TREASURE_MAP_ITEM_IDS[next], 1, pid);
   if (redrawsRead && read) {
     const site = TREASURE_SITES_BY_ID[read.siteId];
+    // One mark per rarity: the redrawn map replaces one set aside at its new rarity.
+    takeSetAsideMark(meta, next);
     meta.treasureMap = {
       rarity: next,
       siteId: read.siteId,

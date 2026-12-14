@@ -189,7 +189,7 @@ export const table: ReliquaryLocaleTable = {
   // the Rift page uses.
   horizons_riftbound: {
     name: '裂隙之戒',
-    desc: '個人專屬的裂隙之戒，為率先通關分級裂隙的隊伍中每位勇士鑄造。每個角色只能擁有自己的那一枚。',
+    desc: '早期裂隙競速所鑄的裂隙之戒。這些戒指已不再鑄造；本頁致敬仍保有它們的勇士。',
   },
   conquerors_ignivar: {
     name: '最後泉源熔爐',

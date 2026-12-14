@@ -213,7 +213,12 @@ as the score and tie-break on that row. Cross-surface agreement is pinned by
    `src/ui/deed_image_ids.ts`); an artless deed falls back to its procedural
    category crest, so art can trail the deed. Flag new ids to the maintainer
    for the commissioned set (a line in the PR body listing the new ids is
-   enough).
+   enough). An artless deed may instead BORROW another deed's painted crest
+   until its own is commissioned: list it in `src/ui/deed_borrowed_art.ts`
+   (borrower -> lender). It stays on `DEED_ART_PENDING`, no WebP is copied
+   (the art bijection still holds), and the Book of Deeds, the Reliquary and
+   the wiki all resolve the lender's crest through that one map. Borrow only
+   when the project owner asks for it; the category crest is the default.
 7. Steam: if the deed is marquee, legible, and spoiler-safe, add its
    `ACH_<UPPER_SNAKE>` mapping in `server/steam/achievement_map.ts` (hard
    cap 100 registered names; API names are stable forever).

@@ -26,7 +26,8 @@ describe('hotbar drag-drop clears the stale tooltip (#1485)', () => {
   it('desktop drop calls hideTooltip after saving the rearranged slot map', () => {
     // The action-bar desktop drop handler is the block that places an item onto a
     // hotbar slot; isolate it up to the following dragend handler.
-    const start = code.indexOf('placeItemOnSlot(this.hotbarActions');
+    // Touch editor and bags also call placeItemOnSlot, so match the dragged action.
+    const start = code.indexOf('placeItemOnSlot(this.hotbarActions, action.id, slot - 1)');
     expect(start).toBeGreaterThan(-1);
     const handler = code.slice(start, code.indexOf("addEventListener('dragend'", start));
     const saveIdx = handler.indexOf('this.saveSlotMap();');
@@ -48,6 +49,9 @@ describe('hotbar drag-drop clears the stale tooltip (#1485)', () => {
     const hideIdx = tapCellBody.indexOf('this.deps.hideTooltip();');
     expect(placeIdx).toBeGreaterThan(-1);
     expect(hideIdx).toBeGreaterThan(placeIdx);
+    const itemIdx = tapCellBody.indexOf('this.deps.riftwalk.place(tap.itemId, tap.slot);');
+    expect(itemIdx).toBeGreaterThan(-1);
+    expect(hideIdx).toBeGreaterThan(itemIdx);
   });
 
   it('the bar editor swap clears the stale tooltip after the mutation', () => {

@@ -1406,14 +1406,17 @@ describe('char_window: the worn trinket drags onto the action bar', () => {
   // A usable trinket is used where it is worn, so the paperdoll drag carries the
   // hotbar payload (the bar reads it on drop) alongside the unequip; every other
   // worn piece keeps the plain move-only unequip drag.
-  function dragFrom(equipment: Record<string, string>, slot: string) {
+  function dragFrom(equipment: Record<string, string>, slot: string, rank?: 'S' | 'A') {
     const root = document.createElement('div');
     const beginUnequipDrag = vi.fn();
     const world = {
       cfg: { playerClass: 'warrior' },
       player: { name: 'Aurelia', level: 60, skin: 0 },
       equipment,
-      equipmentInstances: {},
+      equipmentInstances: rank
+        ? { [slot]: { riftBand: { rank, gems: [null, null, null, null] } } }
+        : {},
+      useItem: vi.fn(),
       honor: 0,
       archetypeTitle: null,
       hobbyCraft: null,
@@ -1465,7 +1468,7 @@ describe('char_window: the worn trinket drags onto the action bar', () => {
     const ev = new Event('dragstart');
     Object.defineProperty(ev, 'dataTransfer', { value: dataTransfer });
     row?.dispatchEvent(ev);
-    return { beginUnequipDrag, data, dataTransfer };
+    return { beginUnequipDrag, data, dataTransfer, row, world };
   }
 
   it('hands the bar a payload for a worn usable trinket', () => {
@@ -1475,6 +1478,22 @@ describe('char_window: the worn trinket drags onto the action bar', () => {
       JSON.stringify({ type: 'item', id: 'stormjar' }),
     );
     expect(dataTransfer.effectAllowed).toBe('copyMove');
+  });
+
+  it('offers Riftwalk from the equipped ring and drag payload only for rank S', () => {
+    const equipment = { ring2: 'riftforged_band' };
+    const s = dragFrom(equipment, 'ring2', 'S');
+    const travel = s.row?.querySelector<HTMLButtonElement>('.equip-riftwalk');
+    expect(travel?.getAttribute('aria-label')).toBe('Riftwalk');
+    travel?.click();
+    expect(s.world.useItem).toHaveBeenCalledWith('riftforged_band');
+    expect(s.beginUnequipDrag).toHaveBeenCalledWith('ring2', {
+      type: 'item',
+      id: 'riftforged_band',
+    });
+    const a = dragFrom(equipment, 'ring2', 'A');
+    expect(a.row?.querySelector('.equip-riftwalk')).toBeNull();
+    expect(a.beginUnequipDrag).toHaveBeenCalledWith('ring2', null);
   });
 
   it('keeps any other worn piece a move-only unequip drag', () => {

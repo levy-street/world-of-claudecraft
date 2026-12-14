@@ -49,6 +49,8 @@ describe('quest snapshot wire', () => {
       ['cluh', { huntId: 'hunt_test', step: 2 }],
       // The Buried Hoard treasure map (null until one is read).
       ['tmap', null],
+      // When another map may be followed (null until there is something to tell).
+      ['tmapf', null],
       // The Allied Hearthstone's bound hub (null while unbound).
       ['ahs', 'rift_watch'],
       ['wqrr', meta.worldQuestRerollCycle],

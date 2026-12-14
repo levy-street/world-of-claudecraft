@@ -95,6 +95,7 @@ import {
   ROD_RECIPES,
 } from '../src/sim/content/recipes';
 import { RELIQUARY_PAGES } from '../src/sim/content/reliquary';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import {
   TIER2_TOOL_GATE_PROFICIENCY,
   TIER3_TOOL_GATE_PROFICIENCY,
@@ -187,6 +188,7 @@ import {
 } from '../src/sim/social/dungeon_finder';
 import { CONSUME_DURATION, type DeedDef, DT } from '../src/sim/types';
 import { SYSTEM_EVENTS } from '../src/ui/calendar_view';
+import { DEED_BORROWED_ART } from '../src/ui/deed_borrowed_art';
 import { DEED_IMAGE_IDS } from '../src/ui/deed_image_ids';
 import { entityTranslationKey } from '../src/ui/entity_i18n';
 import { esc } from '../src/ui/esc';
@@ -845,6 +847,12 @@ describe('Guide deeds spoiler safety', () => {
         expect(gd.crest, `art-backed deed "${gd.id}" is missing its crest`).toBe(
           `/ui/deeds/${gd.id}.webp`,
         );
+      } else if (Object.hasOwn(DEED_BORROWED_ART, gd.id)) {
+        // A pending deed borrowing a painted lender's crest shows the lender's
+        // art, as the Book of Deeds and the Reliquary do (src/ui/deed_borrowed_art.ts).
+        expect(gd.crest, `borrowing deed "${gd.id}" lost its lender's crest`).toBe(
+          `/ui/deeds/${DEED_BORROWED_ART[gd.id]}.webp`,
+        );
       } else {
         expect(gd.crest, `artless deed "${gd.id}" grew a crest`).toBeUndefined();
       }
@@ -1062,7 +1070,7 @@ describe('Guide Reliquary spoiler-safe catalog', () => {
       ]),
     ).toEqual([
       ['horizons_vault_of_ages', 'retired'],
-      ['horizons_riftbound', 'personal'],
+      ['horizons_riftbound', 'retired'],
       ['professions_forgebreaker', 'personal'],
       // Class-locked Warfare Season 2 stock.
       ['conquerors_vanguard_gallery', 'personal'],
@@ -3882,12 +3890,14 @@ describe('Guide professions pages and routes', () => {
     );
     // 33 Crucible crafts and the one-time Forgebreaker quest recipe. 209 with
     // the five recipes the faction quartermasters sell
-    // (src/sim/content/faction_vendors.ts).
-    expect(rows.length, 'published recipe rows').toBe(209);
+    // (src/sim/content/faction_vendors.ts). 215 with the six Riftforged Band
+    // rows (src/sim/content/rift/band_recipes.ts).
+    expect(rows.length, 'published recipe rows').toBe(215);
     expect(
       rows.filter((r) => r.gain.zeroAt > r.cap).length,
       'rows carrying at least one unreachable boundary',
-    ).toBe(97);
+      // +3: the Rift Settings at inscription 75 / 100 / 125.
+    ).toBe(100);
 
     const never = t('guide.profPages.gainNever');
     const cell = (reduced: string, minimal: string, zero: string): string =>
@@ -3941,13 +3951,12 @@ describe('Guide professions pages and routes', () => {
     expect(hub).toContain('one Deed of Making');
     expect(hub).toContain('the promotion is deterministic');
     expect(hub).toContain('what changes is the name and the color');
-    // The gear page's cap sentence moved to masterwroughtBodyLegendary: both
-    // caps spelled (the words themselves are derived from the constants in
-    // tests/masterwrought_cap.test.ts; these are the rendered-page halves).
-    // The cap constants pin beside the rendered words so a cap retune reds
-    // this anchor too, not only the derived catalog pins.
+    // The gear page renders masterwroughtBody again: the equip cap is spelled,
+    // and no legendary sub-cap line, since MASTERWROUGHT_LEGENDARY_CAP equals
+    // the equip cap (the Crucible Perfecting retune). The cap constants pin
+    // beside the rendered words so a cap retune reds this anchor too.
     expect(MASTERWROUGHT_EQUIP_CAP).toBe(2);
-    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(1);
+    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(MASTERWROUGHT_EQUIP_CAP);
     const gearHtml =
       pageFor('gear')?.render({
         params: [],
@@ -3955,7 +3964,7 @@ describe('Guide professions pages and routes', () => {
         titleKey: 'guide.nav.gear',
       } as never) ?? '';
     expect(gearHtml).toContain('at most two Masterwrought pieces at once');
-    expect(gearHtml).toContain('at most one legendary Masterwrought piece among the two');
+    expect(gearHtml).not.toContain('legendary Masterwrought piece');
     // The enchanting page's Infusion tail is corrected: Perfecting is live,
     // so the authored-ahead disclosure must be gone and the pointer present.
     const ench = professionsPage.render(ctx(['enchanting']));
@@ -5959,7 +5968,10 @@ describe('the craft ladder prose keeps its counts derived or count-free (Masterw
           r.professionId === craft &&
           (r.acquisition ?? []).includes('trainer') &&
           r.skillReq <= 50 &&
-          !COMBO_RECIPES.some((c) => c.id === r.id),
+          !COMBO_RECIPES.some((c) => c.id === r.id) &&
+          // The Riftforged Band rows (Band Frame, Bezel Clasp) are rift
+          // components the ladder prose does not cover, not ladder rungs.
+          !RIFTFORGED_BAND_RECIPES.some((c) => c.id === r.id),
       );
     const armor = t('guide.profPages.craftProse.armorcrafting.ladderBody');
     expect(armor).toContain('nine recipes in three rungs');
@@ -6749,6 +6761,8 @@ describe('Guide wiki completeness corrections (Phase 20, 2026-09-03)', () => {
       auraTrack_friendly: `the ${t('hudChrome.auraTracks.friendly')} track`,
       talkingHead: 'the Dialogue panel',
       shardpikeBar: 'the Shardpike bar',
+      // guide.interfacePage.framesGovernedExtraAction.
+      extraAction: 'the Extra Action Button',
       // guide.interfacePage.framesGovernedUnitTooltip, named by its live chip.
       unitTooltip: `the ${t('hudChrome.interfaceUnlock.frameNames.unitTooltip')} frame`,
       // guide.interfacePage.framesGovernedResourceAndHill.

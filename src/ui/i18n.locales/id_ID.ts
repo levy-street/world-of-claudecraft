@@ -458,6 +458,8 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Teratas: {name}',
   'hud.system.respawnKeeperToll':
     'Penjaga Pucat telah menghidupkan kembali Anda, namun Anda melemah karenanya: Pajak Penjaga menguras atribut Anda sampai pudar.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Penyembuhan tersimpan: {value} dari {cap}. Setiap {interval} detik, menyembuhkan anggota grup atau raid dengan persentase nyawa terendah dalam jarak {range} yard, termasuk dirimu.',
   'hudChrome.auraEffect.benisonPrayers':
     'Penyembuhan Koor berikutnya Anda menyembuhkan {pct}% lebih banyak dan mengonsumsi semua tumpukan.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6687,6 +6689,9 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Instans ini diatur ke kesulitan Normal. Gunakan Reset Semua Instans untuk memulai perjalanan Heroik baru.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Instans ini diatur ke kesulitan Heroik. Gunakan Reset Semua Instans untuk memulai perjalanan Normal baru.',
+  'hudChrome.itemProc.echoName': 'Gema Anugerah',
+  'hudChrome.itemProc.echo':
+    '{name} menyimpan {percent}% dari nyawa yang kamu pulihkan dalam pertempuran, hingga {cap}. Setiap {interval} detik, menyembuhkan anggota grup atau raid dengan persentase nyawa terendah dalam jarak {range} yard, termasuk dirimu. Sisa penyembuhan tetap tersimpan. Penyembuhan ini tidak bisa menjadi kritis atau memicu efek lain. Simpanan hilang saat kamu keluar dari pertempuran, mati, atau melepas gada.',
   'hudChrome.itemProc.attackSlow':
     'dan memperlambat kecepatan serangan target sebesar {pct}% selama {duration} dtk',
   'hudChrome.itemProc.chainArc':
@@ -15276,7 +15281,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Bulu Musim Dingin yang Tebal',
   'entities.items.vigil_star_chart.name': 'Peta Bintang Sang Penjaga Tegak',
   'entities.items.voidscar_handwraps.name': 'Pembalut Tangan Voidscar',
-  'entities.items.voidsong_dirk.name': 'Voidsong, Belati Selubung Terbelah',
+  'entities.items.voidsong_dirk.name': 'Voidsong, Anugerah Selubung Terbelah',
   'entities.items.voidweave_mantle.name': 'Mantel Voidweave',
   'entities.items.wickspun_treads.name': 'Alas Kaki Wickspun',
   'entities.items.widowsilk_skein.name': 'Gulungan Benang Widowsilk',

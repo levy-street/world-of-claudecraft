@@ -25,6 +25,7 @@ import { professionImageUrl } from './hud/professions/profession_art';
 import { ITEM_ART_PLACEHOLDERS } from './item_art_placeholders';
 import { MOB_AURA_IMAGE_IDS } from './mob_aura_icon_art';
 import { PET_ACTION_IMAGE_IDS } from './pet_action_icons';
+import { riftBandImageUrl } from './rift_band_art';
 import { TRINKET_AURA_IMAGE_URLS } from './trinket_aura_art';
 import { ITEM_WEAPON_VARIANTS } from './weapon_variants';
 
@@ -2547,6 +2548,27 @@ const ABILITY_RECIPES: Record<string, IconRecipe> = {
   lance_brace: r('frost', 'ice', ['staff', { p: 'hand', ...BR }], ['glow']),
   lance_thrust: r('frost', 'ice', ['staff', { p: 'eye', ...TL }], ['sparkle']),
   lance_release: r('frost', 'ice', ['staff', { p: 'cross', ...BR }]),
+  // The EXTRA ACTION button's actions (src/sim/extra_action.ts EXTRA_ACTIONS, painted by
+  // src/ui/hud/extra_action/). Not spellbook abilities, so each is authored here rather
+  // than left to the name-keyword fallback. Purify washes Krellun's Abyssal Corruption
+  // off: a bead of clean water held in a halo of light, the cleansing read at a glance
+  // against the corruption mark's dark teal (AURA_RECIPES rift_kit_corruption).
+  rift_purify: r(
+    'holy',
+    'ice',
+    [
+      { p: 'sunburst', ...BIG },
+      { p: 'droplet', s: 0.95 },
+    ],
+    ['glow', 'sparkle'],
+  ),
+  // Kaelvyr's pass: the frozen heart thrown on. Ossenth's bone bar: a raking claw, a
+  // bone shield, a skull breaking apart. Mavrok's discharge: the heat let go as a meteor.
+  rift_heart_pass: r('frost', 'ice', ['heart', { p: 'snowflake', ...BR }], ['motion']),
+  rift_bone_claw: r('shadow', 'bone', ['claw_slash'], ['motion']),
+  rift_bone_wall: r('shadow', 'bone', ['shield', { p: 'bone', ...BR }], ['glow']),
+  rift_bone_burst: r('shadow', 'bone', [{ p: 'sunburst', ...BIG }, 'skull'], ['sparkle']),
+  rift_heat_discharge: r('fire', 'ember', ['meteor', { p: 'sunburst', ...BR }], ['glow']),
   // Talents 2.0 ground-targeted spells (each aimed AoE gets a distinct recipe;
   // grouped here so the family reads together, order within the map is cosmetic).
   flamestrike: r('fire', 'ember', ['meteor', { p: 'sunburst', ...BIG }], ['glow']),
@@ -3989,6 +4011,23 @@ const ITEM_RECIPES: Record<string, IconRecipe> = {
 
 // generic per-aura-kind fallbacks for auras not applied by a known ability
 const AURA_RECIPES: Record<string, IconRecipe> = {
+  // The ranked-rift boss kit auras (src/sim/content/rift/rift_boss_kit_tuning.ts
+  // RIFT_KIT_AURA). Each is kind 'internal_cd' or 'slow', whose generic aura_<kind>
+  // icons say nothing about these fights: the corruption mark is the dark water the
+  // Purify button's clean drop answers, the tether is the storm's chain, and the two
+  // fury buffs split by who wears them (the duel winner's fist, the boss's roar).
+  rift_kit_corruption: r('shadow', 'venom', ['droplet', { p: 'skull', ...BR }], ['drips']),
+  rift_kit_tether_slow: r('storm', 'sky', ['lightning', { p: 'tendrils', ...BR }], ['arcs']),
+  rift_kit_champion: r('fury', 'gold', ['fist', { p: 'sunburst', ...BIG }], ['glow']),
+  rift_kit_humbled: r('steel', 'steel', ['fist', { p: 'skull', ...BR }], ['drips']),
+  rift_kit_scorn: r('fury', 'blood', ['roar', { p: 'fist', ...BR }], ['glow']),
+  rift_kit_rift_fury: r('fury', 'ember', ['roar', { p: 'flame', ...BR }], ['glow']),
+  rift_kit_frozen_heart: r('frost', 'ice', ['heart'], ['sparkle']),
+  rift_kit_skeleton: r('shadow', 'bone', ['skull', { p: 'bone', ...BR }], ['drips']),
+  rift_kit_skeleton_divide: r('shadow', 'bone', ['skull', { p: 'eye', ...BR }], ['glow']),
+  rift_kit_bone_wall: r('earth', 'bone', ['shield'], ['glow']),
+  rift_kit_forge_heat: r('fire', 'ember', ['flame', { p: 'heart', ...BR }], ['glow']),
+  rift_kit_silk_snare: r('nature', 'venom', ['tendrils', { p: 'boot', ...BR }], ['drips']),
   aura_dot: r('shadow', 'shadowPurple', ['skull'], ['drips']),
   aura_hot: r('nature', 'leafGreen', ['heart'], ['sparkle']),
   aura_slow: r('frost', 'ice', ['boot', { p: 'snowflake', ...TR }]),
@@ -5905,6 +5944,18 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
+  // The locked-out helper title chain: wears the heroic Nythraxis crest
+  // (deeds_view.ts DEED_BORROWED_ART) until its own paintings are commissioned.
+  'dgn_helper_helper',
+  'dgn_helper_assistant',
+  'dgn_helper_oathkeeper',
+  'dgn_helper_lightbearer',
+  'dgn_helper_selfless',
+  'dgn_riftforged',
+  'dgn_bound_to_the_beyond',
+  'dgn_flawless_resonance',
+  'dgn_transcendence',
+  'dgn_master_of_the_rift',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {
@@ -6032,7 +6083,7 @@ function staticIconUrl(kind: IconKind, id: string): string | null {
     if (currency) return currency;
     const weapon = weaponIconUrl(id);
     if (weapon) return weapon;
-    const img = itemImageUrl(id);
+    const img = itemImageUrl(id) ?? riftBandImageUrl(id);
     if (img) return img;
   }
   // Abilities use their skill art. Auras first check exact neutral-aura paintings,

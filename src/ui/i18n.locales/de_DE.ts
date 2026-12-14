@@ -492,6 +492,8 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top: {name}',
   'hud.system.respawnKeeperToll':
     'Der Bleiche Hüter hat dich wiederbelebt, doch das schwächt dich: Der Zoll des Hüters zehrt an deinen Attributen, bis er nachlässt.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Gespeicherte Heilung: {value} von {cap}. Heilt alle {interval} Sek. das Gruppen- oder Schlachtzugsmitglied mit dem niedrigsten prozentualen Gesundheitswert im Umkreis von {range} Metern, Euch eingeschlossen.',
   'hudChrome.auraEffect.benisonPrayers':
     'Deine nächste Chorheilung heilt {pct}% mehr und verbraucht alle Stapel.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6788,6 +6790,9 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Diese Instanz ist auf die Schwierigkeit Normal eingestellt. Verwende Alle Instanzen zurücksetzen, um einen neuen heroischen Durchlauf zu starten.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Diese Instanz ist auf die Schwierigkeit Heroisch eingestellt. Verwende Alle Instanzen zurücksetzen, um einen neuen normalen Durchlauf zu starten.',
+  'hudChrome.itemProc.echoName': 'Echo der Gnade',
+  'hudChrome.itemProc.echo':
+    '{name} speichert {percent}% der Gesundheit, die Ihr im Kampf wiederherstellt, bis zu {cap}. Heilt alle {interval} Sek. das Gruppen- oder Schlachtzugsmitglied mit dem niedrigsten prozentualen Gesundheitswert im Umkreis von {range} Metern, Euch eingeschlossen. Übrige Heilung bleibt gespeichert. Diese Heilung kann weder kritisch sein noch andere Effekte auslösen. Der Vorrat verfällt bei Kampfende, beim Tod oder wenn Ihr den Streitkolben ablegt.',
   'hudChrome.itemProc.attackSlow':
     'und verlangsamt das Angriffstempo des Ziels {duration} Sek. lang um {pct}%',
   'hudChrome.itemProc.chainArc':
@@ -15415,7 +15420,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Dickes Winterfell',
   'entities.items.vigil_star_chart.name': 'Sternenkarte der Wache',
   'entities.items.voidscar_handwraps.name': 'Leerennarbe-Handbandagen',
-  'entities.items.voidsong_dirk.name': 'Voidsong, Dolch des Zerrissenen Schleiers',
+  'entities.items.voidsong_dirk.name': 'Voidsong, Gnade des Zerrissenen Schleiers',
   'entities.items.voidweave_mantle.name': 'Leerengewebe-Umhang',
   'entities.items.wickspun_treads.name': 'Dochtgesponnene Tritte',
   'entities.items.widowsilk_skein.name': 'Witwenseiden-Strang',

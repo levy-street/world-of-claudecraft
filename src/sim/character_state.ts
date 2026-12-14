@@ -124,6 +124,8 @@ export interface CharacterState extends ReferralRewardState {
   vendorBuyback?: InvSlot[];
   questLog: QuestProgress[];
   questsDone: string[];
+  highestBandRank?: import('./types').RiftTier;
+  bandRecoveryReady?: true;
   // Daily world-quest state. Optional so every pre-feature save loads as an
   // untouched empty cycle; available quests are implicit and are not stored.
   worldQuests?: {
@@ -143,6 +145,11 @@ export interface CharacterState extends ReferralRewardState {
     clueCasketsOpened?: number;
     // Treasure maps (src/sim/treasure_vault.ts), written only when set.
     treasureMap?: { rarity: string; siteId: string; seed: number };
+    // The map switch timer and the marks of maps set aside (src/sim/treasure_map_focus.ts).
+    treasureMapFocus?: {
+      switchReadyAtMs?: number;
+      setAside?: Partial<Record<string, { siteId: string; seed: number }>>;
+    };
     vaultAttempt?: {
       id: string;
       rarity: string;

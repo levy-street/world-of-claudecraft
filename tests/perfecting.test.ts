@@ -750,23 +750,22 @@ describe('perfectingInfoFrom: the shared both-hosts view', () => {
 
   it('equipBlocked pre-answers the promotion equip-legality arm, drawing zero rng', () => {
     // The affordance rule: the view may not promise a promotion arm 4 of
-    // promotePerfectedCopy would refuse. Worn fixture: a perfected (pending)
-    // neck beside a worn ALREADY-legendary masterwrought ring trips the
-    // legendary sub-cap, so the pending copy reads equipBlocked true; the
-    // clean fixture (nothing else worn) reads false, and the promoted ring
-    // itself reads false (nothing is pending on it).
+    // promotePerfectedCopy would refuse. A perfected (pending) neck reads
+    // false alone AND beside a worn legendary ring (two legends fit the
+    // Masterwrought cap since the Crucible Perfecting retune); a bagged
+    // pending twin of that worn promoted ring trips the unique rule and reads
+    // true; the promoted ring itself reads false (nothing is pending on it).
     const { sim, pid, meta } = perfecter(45);
     sim.setPlayerLevel(20);
     sim.addItemInstance(APEX_NECK, { perfected: true, boundTo: meta.entityId }, pid, 1);
     sim.equipItem(APEX_NECK, pid);
-    const wornView = (slot: 'neck' | 'ring1') =>
-      perfectingInfoFrom({
-        ref: { slot },
-        inventory: meta.inventory,
-        equipment: meta.equipment,
-        equipmentInstances: meta.equipmentInstance,
-        craftSkills: meta.craftSkills,
-      });
+    const reads = {
+      inventory: meta.inventory,
+      equipment: meta.equipment,
+      equipmentInstances: meta.equipmentInstance,
+      craftSkills: meta.craftSkills,
+    };
+    const wornView = (slot: 'neck' | 'ring1') => perfectingInfoFrom({ ref: { slot }, ...reads });
     expect(
       drawsDuring(sim, () => {
         expect(wornView('neck')?.equipBlocked, 'clean fixture').toBe(false);
@@ -775,9 +774,16 @@ describe('perfectingInfoFrom: the shared both-hosts view', () => {
     sim.addItemInstance(APEX_RING, { perfected: true, rolled: { quality: 'legendary' } }, pid, 1);
     sim.equipItem(APEX_RING, pid);
     expect(meta.equipment.ring1, 'the legendary ring is really worn').toBe(APEX_RING);
+    sim.addItemInstance(APEX_RING, { perfected: true, boundTo: meta.entityId }, pid, 1);
+    const twin = bagRefOf(meta, APEX_RING);
+    expect(meta.inventory[twin.bag].instance?.rolled?.quality).toBeUndefined();
     expect(
       drawsDuring(sim, () => {
-        expect(wornView('neck')?.equipBlocked, 'blocked beside a worn legendary').toBe(true);
+        expect(wornView('neck')?.equipBlocked, 'a second legend fits the cap').toBe(false);
+        expect(
+          perfectingInfoFrom({ ref: twin, ...reads })?.equipBlocked,
+          'a pending twin of a worn unique legend',
+        ).toBe(true);
         expect(wornView('ring1')?.promoted).toBe(true);
         expect(wornView('ring1')?.equipBlocked, 'a promoted copy has nothing pending').toBe(false);
       }),

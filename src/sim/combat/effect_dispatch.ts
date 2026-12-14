@@ -1,4 +1,5 @@
 import { buildBenisonPrayer, consumeBenisonPrayers } from './priest/benison_dawnweave';
+import { clearInactiveEcho } from './voidsong';
 // Effect dispatch (C4b): the per-effect switch that fans a RESOLVED ability's
 // `effects[]` into damage, auras, CC, threat, combo, pets, healing, ground-AoE,
 // charge, and stat-recalc. Lifted verbatim out of the 17.5k-line `Sim` monolith
@@ -334,6 +335,7 @@ function dropsCombatOnStealth(ability: AbilityDef): boolean {
 export function dropSelfFromHostileFocus(ctx: SimContext, p: Entity): readonly number[] {
   p.combatTimer = 5;
   p.inCombat = false;
+  clearInactiveEcho(ctx, p);
   p.autoAttack = false;
   p.targetId = null;
   p.queuedOnSwing = null;

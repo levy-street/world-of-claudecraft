@@ -153,8 +153,9 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    expect(DEED_ORDER.length).toBe(369);
-    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4010);
+    // + the locked-out helper title chain (5, 10, 10, 25, 50): 374, 4110.
+    expect(DEED_ORDER.length).toBe(379);
+    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4145);
   });
 
   it('ships the audited per-category counts', () => {
@@ -188,7 +189,8 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       // +3 the Hollow Crypt wing bosses' encounter deeds.
       // +1 Morthen's Every Candle Lit.
       // +3 Lantern Hall's contract milestones.
-      dungeon: 63,
+      // +5 the locked-out helper title chain (dgn_helper_*).
+      dungeon: 73,
       delve: 13,
       // +4 farming first-harvest chronicles (chr_*_first_harvest).
       chronicle: 53,
@@ -493,6 +495,17 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'feat_gourdlight_errands',
       'feat_gourdlight_frights',
       'feat_gourdlight_eve_complete',
+      // The locked-out helper title chain (loot/locked_helper_loot.ts).
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
+      'dgn_riftforged',
+      'dgn_bound_to_the_beyond',
+      'dgn_flawless_resonance',
+      'dgn_transcendence',
+      'dgn_master_of_the_rift',
     ]);
     expect(DEEDS.dgn_wildheart_basin.renown).toBe(10);
     expect(DEEDS.dgn_wildheart_basin_heroic.renown).toBe(10);
@@ -876,7 +889,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     });
   });
 
-  it('ships exactly 56 titles and 4 borders', () => {
+  it('ships exactly 67 titles and 4 borders', () => {
     const titles = ALL.filter((d) => d.reward?.kind === 'title');
     const borders = ALL.filter((d) => d.reward?.kind === 'border');
     // Reliquary Curator ranks append 3 titles + 1 border, the WARFARE honor
@@ -890,12 +903,13 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // faction standing Champion titles (Riftwarden, Dawnkeeper, Forgemaster)
     // three more, and the Clue Scroll tenth-casket title (Treasure Hunter)
     // one more, and the Drowned Temple lore guide's Witness of the Choir
-    // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more.
-    expect(titles.length).toBe(66);
+    // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more,
+    // and the locked-out helper chain five more.
+    expect(titles.length).toBe(72);
     expect(borders.length).toBe(4);
     // Titles and border slugs are unique (one deed per cosmetic).
     const titleTexts = titles.map((d) => (d.reward as { text: string }).text);
-    expect(new Set(titleTexts).size).toBe(66);
+    expect(new Set(titleTexts).size).toBe(72);
     const borderSlugs = borders.map((d) => (d.reward as { slug: string }).slug);
     expect([...borderSlugs].sort()).toEqual([
       'curators_gilt',
@@ -1138,7 +1152,10 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  const FROZEN_CATALOG_SHA256 = '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
+  // The locked-out helper title chain appends five dungeon deeds, then the Riftforged
+  // Band rework appends five more (the 6209fd36... literal rotated down into
+  // PRE_APPEND_CATALOG_SHA256).
+  const FROZEN_CATALOG_SHA256 = 'd2450c8ee40783f5f470e6098f048d1225ee83a9315c05e2833f78fc03db2f53';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1219,19 +1236,24 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   //
   // The hard Wisp Maze deed now appends after the World PvP title ladder.
   // Stripping it reproduces the previous 325-deed mint.
+  // The locked-out helper title chain appends five dgn_helper_* deeds after
+  // feat_gourdlight_eve_complete; the previous mint is the Halloween append's
+  // 6209fd36... literal (rotated down here), and stripping the five (and their
+  // feat_book_complete meta entries) must reproduce it exactly.
+  // The Riftforged Band series appends behind the Gourdlight Eve meta.
   const PRE_APPEND_CATALOG_SHA256 =
-    'f0b1e522f87715f2ffbf812095ea6fb172aa9116d57c706a9fe65f945b1b482d';
+    '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
   const APPENDED_SINCE: readonly string[] = [
-    'feat_gourdlight_guise',
-    'feat_old_thatchgrin',
-    'feat_title_gourdlit',
-    'feat_title_trickster',
-    'feat_title_hollow_grinned',
-    'feat_pumpkin_hunter',
-    'feat_gourdlight_doorsteps',
-    'feat_gourdlight_errands',
-    'feat_gourdlight_frights',
-    'feat_gourdlight_eve_complete',
+    'dgn_helper_helper',
+    'dgn_helper_assistant',
+    'dgn_helper_oathkeeper',
+    'dgn_helper_lightbearer',
+    'dgn_helper_selfless',
+    'dgn_riftforged',
+    'dgn_bound_to_the_beyond',
+    'dgn_flawless_resonance',
+    'dgn_transcendence',
+    'dgn_master_of_the_rift',
   ];
 
   it('the catalog minus the ids appended since the previous mint reproduces the previous digest', () => {
@@ -1239,12 +1261,9 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
     for (const id of APPENDED_SINCE) {
       expect(DEED_ORDER.includes(id), `${id} is in the live catalog`).toBe(true);
     }
-    // The Mirefen world-boss deeds sit at the true tail after the Coinsack catch and
-    // the ferry round trip. Pin the two predecessors too: an append into a known seat,
-    // never a scattered insert or a retro-edit (the digest below proves it).
     expect(DEED_ORDER.slice(-2 - APPENDED_SINCE.length)).toEqual([
-      'feat_guild_hallsworn',
-      'feat_guild_of_lantern_hall',
+      'feat_gourdlight_frights',
+      'feat_gourdlight_eve_complete',
       ...APPENDED_SINCE,
     ]);
     const priorRows = DEED_ORDER.filter((id) => !appended.has(id)).map((id) => {
@@ -1474,13 +1493,16 @@ describe('table shape', () => {
     // Clue Scroll casket pair, then the release's ferry round trip, then the
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
-    // quartermaster's third title last.
-    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 41]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 17]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER.at(-1)).toBe('feat_gourdlight_eve_complete');
+    // quartermaster's third title, the Gourdlight Eve meta, the locked-out helper
+    // title chain's five, then the Riftforged Band rework's five last.
+    expect(DEED_ORDER[DEED_ORDER.length - 61]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 52]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 27]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 21]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_gourdlight_eve_complete');
+    expect(DEED_ORDER.at(-6)).toBe('dgn_helper_selfless');
+    expect(DEED_ORDER.at(-1)).toBe('dgn_master_of_the_rift');
   });
 
   it('every entry key matches its id and its prefix matches its category', () => {
@@ -1838,6 +1860,8 @@ describe('trigger references resolve against the real content tables', () => {
     ).toEqual([
       'col_deepest_cast:Clockreel Fishing Rod',
       'col_glimmerfin:Sunglint Koi',
+      'dgn_bound_to_the_beyond:Riftforged Band',
+      'dgn_riftforged:Riftforged Band',
       // Reviewed at the Clue Scroll casket deeds: the first-casket desc names
       // the Treasure Casket, and the casket-opening site that bumps the
       // clueCasketsOpened meter consumes exactly that item

@@ -4,6 +4,7 @@
 // private, so the router takes the Hud untyped; the members it reads are welded
 // to hud.ts in tests/quest_event_router.test.ts.
 import { sfx } from '../../../game/sfx';
+import type { TreasureMapRarity } from '../../../sim/content/treasure_maps';
 import type { SimEvent } from '../../../sim/types';
 import { HUD_LOG } from '../../hud_tones';
 import { t } from '../../i18n';
@@ -30,7 +31,10 @@ interface QuestEventHost {
   dungeonFinderWindow: { open(): void };
   showError(text: string): void;
   worldQuestPuzzleWindow: { applyEventPresentation(presentation: QuestEventPresentation): void };
-  treasureMapWindow: { open(): void; refresh(): void };
+  treasureMapWindow: {
+    open(read: { rarity: TreasureMapRarity; siteId: string }): void;
+    refresh(): void;
+  };
 }
 
 /** Present one sim event through the quest channels. True when it was a quest event,
@@ -45,7 +49,7 @@ export function applyQuestEventPresentation(hud: object, ev: SimEvent): boolean 
   if (applyGuildHallEvent(h, ev)) return true;
   // A read treasure map opens its parchment (a re-read has no log line, so
   // this runs before the presentation check); an upgrade or a dig repaints it.
-  if (ev.type === 'treasureMapRead') h.treasureMapWindow.open();
+  if (ev.type === 'treasureMapRead') h.treasureMapWindow.open(ev);
   else if (ev.type === 'treasureMapUpgraded' || ev.type === 'treasureVaultOpened')
     h.treasureMapWindow.refresh();
   const questEvent = questEventPresentation(ev);

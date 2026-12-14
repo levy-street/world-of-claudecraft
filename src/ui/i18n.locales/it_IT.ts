@@ -498,6 +498,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Migliore: {name}',
   'hud.system.respawnKeeperToll':
     'Il Custode Pallido ti ha fatto rivivere, ma ne esci indebolito: il Mal di resurrezione drena i tuoi attributi finché non svanisce.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Cure accumulate: {value} su {cap}. Ogni {interval} s cura il membro del gruppo o dell’incursione con la percentuale di salute più bassa entro {range} m, te compreso.',
   'hudChrome.auraEffect.benisonPrayers':
     'La tua prossima Cura del Coro guarisce del {pct}% in più e consuma tutti gli accumuli.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -6758,6 +6760,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Questa istanza è impostata sulla difficoltà Normale. Usa Reimposta tutte le istanze per iniziare una nuova sessione Eroica.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Questa istanza è impostata sulla difficoltà Eroica. Usa Reimposta tutte le istanze per iniziare una nuova sessione Normale.',
+  'hudChrome.itemProc.echoName': 'Eco della Grazia',
+  'hudChrome.itemProc.echo':
+    '{name} accumula il {percent}% della salute che ripristini in combattimento, fino a {cap}. Ogni {interval} s cura il membro del gruppo o dell’incursione con la percentuale di salute più bassa entro {range} m, te compreso. Le cure inutilizzate restano in riserva. Questa cura non può essere critica né attivare altri effetti. La riserva si azzera quando esci dal combattimento, muori o rimuovi la mazza.',
   'hudChrome.itemProc.attackSlow':
     "e rallenta la velocità d'attacco del bersaglio del {pct}% per {duration} sec",
   'hudChrome.itemProc.chainArc':
@@ -15641,7 +15646,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Pelliccia Invernale Spessa',
   'entities.items.vigil_star_chart.name': 'Mappa Stellare della Veglia',
   'entities.items.voidscar_handwraps.name': 'Bende della Cicatrice del Vuoto',
-  'entities.items.voidsong_dirk.name': 'Canto del Vuoto, Pugnale del Velo Squarciato',
+  'entities.items.voidsong_dirk.name': 'Canto del Vuoto, Grazia del Velo Squarciato',
   'entities.items.voidweave_mantle.name': 'Mantello del Tessuto del Vuoto',
   'entities.items.wickspun_treads.name': 'Stivali di Stoppino Intrecciato',
   'entities.items.widowsilk_skein.name': 'Matassa di Seta della Vedova',

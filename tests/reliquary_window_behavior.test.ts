@@ -3279,6 +3279,7 @@ describe('ReliquaryWindow: the S-rank second clear meter', () => {
 describe('ReliquaryWindow: the outside-completion chips', () => {
   const VAULT_PAGE_ID = 'horizons_vault_of_ages';
   const RIFTBOUND_PAGE_ID = 'horizons_riftbound';
+  const PERSONAL_PAGE_ID = 'professions_forgebreaker';
 
   it('wears the Retired chip on the vault shelf row AND its page header', () => {
     expect(pageDef(VAULT_PAGE_ID).excludeFromCompletion).toBe('retired');
@@ -3286,13 +3287,17 @@ describe('ReliquaryWindow: the outside-completion chips', () => {
     // Shelf row first, before any navigation. The compound query pins the
     // selector reach (class + hook on one element); the bare-attribute count
     // beside it keeps a STRAY hook without the badge class from hiding on
-    // the flagged page (the two counts must always agree).
+    // the flagged page (the two counts must always agree). Two retired rows
+    // sit on this shelf (the vault and the retired Riftbound bands).
     const rowChips = [
       ...rig.el.querySelectorAll<HTMLElement>('.reliquary-complete-badge[data-retired]'),
     ];
-    expect(rowChips).toHaveLength(1);
-    expect(rig.el.querySelectorAll('[data-retired]')).toHaveLength(1);
-    expect(rowChips[0]?.textContent).toBe(t('hudChrome.reliquary.retiredLabel'));
+    expect(rowChips).toHaveLength(2);
+    expect(rig.el.querySelectorAll('[data-retired]')).toHaveLength(2);
+    const vaultRowChip = must(rig.el, `[data-page="${VAULT_PAGE_ID}"]`).querySelector<HTMLElement>(
+      '.reliquary-complete-badge[data-retired]',
+    );
+    expect(vaultRowChip?.textContent).toBe(t('hudChrome.reliquary.retiredLabel'));
     // Then the page header, on the same live window (bare count mirrored so
     // a stray hook cannot hide on this surface either).
     click(rig.el, `[data-page="${VAULT_PAGE_ID}"]`);
@@ -3304,21 +3309,40 @@ describe('ReliquaryWindow: the outside-completion chips', () => {
     expect(headerChips[0]?.textContent).toBe(t('hudChrome.reliquary.retiredLabel'));
   });
 
-  it('wears the Personal chip on the riftbound row AND its page header, never the Retired word', () => {
-    expect(pageDef(RIFTBOUND_PAGE_ID).excludeFromCompletion).toBe('personal');
+  it('wears the Retired chip on the retired riftbound row AND its page header', () => {
+    // The first-clear band drop retired with the Riftforged Band rework, so
+    // the Riftbound page wears the same Retired word as the vault and never
+    // the Personal one.
+    expect(pageDef(RIFTBOUND_PAGE_ID).excludeFromCompletion).toBe('retired');
     const rig = makeWindow(baseState(), { nav: 'horizons' });
     const row = must(rig.el, `[data-page="${RIFTBOUND_PAGE_ID}"]`);
+    const chip = row.querySelector<HTMLElement>('.reliquary-complete-badge[data-retired]');
+    expect(chip, 'the riftbound shelf row carries the retired chip').toBeTruthy();
+    expect(chip?.textContent).toBe(t('hudChrome.reliquary.retiredLabel'));
+    expect(row.querySelector('[data-personal]')).toBeNull();
+    click(rig.el, `[data-page="${RIFTBOUND_PAGE_ID}"]`);
+    const headerChips = [
+      ...rig.el.querySelectorAll<HTMLElement>('.reliquary-complete-badge[data-retired]'),
+    ];
+    expect(headerChips).toHaveLength(1);
+    expect(rig.el.querySelectorAll('[data-retired]')).toHaveLength(1);
+    expect(headerChips[0]?.textContent).toBe(t('hudChrome.reliquary.retiredLabel'));
+    expect(rig.el.querySelectorAll('[data-personal]')).toHaveLength(0);
+  });
+
+  it('wears the Personal chip on a personal row AND its page header, never the Retired word', () => {
+    expect(pageDef(PERSONAL_PAGE_ID).excludeFromCompletion).toBe('personal');
+    const rig = makeWindow(baseState(), { nav: 'professions' });
+    const row = must(rig.el, `[data-page="${PERSONAL_PAGE_ID}"]`);
     const chip = row.querySelector<HTMLElement>('.reliquary-complete-badge[data-personal]');
-    expect(chip, 'the riftbound shelf row carries the personal chip').toBeTruthy();
+    expect(chip, 'the personal shelf row carries the personal chip').toBeTruthy();
     expect(chip?.textContent).toBe(t('hudChrome.reliquary.personalLabel'));
     // The two reasons never wear each other's word: this row carries no
-    // data-retired hook, and the vault row (same paint) carries no personal one.
+    // data-retired hook.
     expect(row.querySelector('[data-retired]')).toBeNull();
-    const vaultRow = must(rig.el, `[data-page="${VAULT_PAGE_ID}"]`);
-    expect(vaultRow.querySelector('[data-personal]')).toBeNull();
     // Then the page header, on the same live window (the vault arm's mirror,
     // bare count included so a stray personal hook cannot hide either).
-    click(rig.el, `[data-page="${RIFTBOUND_PAGE_ID}"]`);
+    click(rig.el, `[data-page="${PERSONAL_PAGE_ID}"]`);
     const headerChips = [
       ...rig.el.querySelectorAll<HTMLElement>('.reliquary-complete-badge[data-personal]'),
     ];

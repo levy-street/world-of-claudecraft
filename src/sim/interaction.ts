@@ -48,9 +48,11 @@ import { trySpearWrench } from './encounters/wildheart_basin/zulgar_spear';
 import { tryStartEscort } from './escort';
 import { interactIgnivarRaidLore } from './ignivar_raid_lore';
 import { isInRaidInstance } from './instances/dungeons';
+import { durableMemberKey } from './instances/raid_return';
 import { FERRY_BELL_OBJECT_ID, tryRingFerryBell } from './interactions/ferry_bell';
 import { HUT_OBJECT_ID, tryBurnHut } from './interactions/firebottle_hut';
 import { mobLootSource } from './loot/awarded_loot_hold';
+import { isCorpseLootBarred } from './loot/locked_helper_loot';
 import { hasSharedLootRights as computeSharedLootRights, lootHasGoneFfa } from './loot/loot_ffa';
 import {
   awardSharedLootItem,
@@ -65,6 +67,7 @@ import { startCorpseHarvest } from './professions/corpse_harvest_session';
 import { storeLootedSkulls } from './pvp/skull_bag';
 import { isQuestGatedGroundObjectHidden } from './quest_gated_entity';
 import { corpseHasDecayed } from './respawn_policy';
+import { reissueBandCore } from './rift/band_quests';
 import { isRiftForgeNpc } from './rift/forge_gate';
 import type { SimContext } from './sim_context';
 import { interactSoulwell } from './soulwell';
@@ -101,7 +104,7 @@ function corpseLootRights(
   mob: Entity,
   entityId: number,
   ffaUnlocked: boolean,
-): { shared: boolean; personal: boolean; open: boolean } {
+): { shared: boolean; sharedItems: boolean; personal: boolean; open: boolean } {
   // A World PvP body's gold is the killing blow's alone (bodyPoolSharedWithParty).
   const tapperParty =
     mob.tappedById !== null && bodyPoolSharedWithParty(mob) ? ctx.partyOf(mob.tappedById) : null;
@@ -111,9 +114,19 @@ function corpseLootRights(
     tapperParty?.members ?? null,
     ffaUnlocked,
   );
+  // A locked-out helper (loot/locked_helper_loot.ts) keeps the gold and personal
+  // slots, but no shared item slot (FFA or not) and no passed-on item.
+  const barred = isCorpseLootBarred(
+    mob,
+    entityId,
+    ctx.players.get(entityId)?.raidLockouts,
+    ctx.instances,
+    ctx.lockoutNowMs(),
+    durableMemberKey(ctx, entityId),
+  );
   const personal = mob.loot?.items.some((s) => s.personalFor?.includes(entityId)) ?? false;
-  const open = mob.loot?.items.some((s) => s.openToAll && s.count > 0) ?? false;
-  return { shared, personal, open };
+  const open = !barred && (mob.loot?.items.some((s) => s.openToAll && s.count > 0) ?? false);
+  return { shared, sharedItems: shared && !barred, personal, open };
 }
 
 // `honorFfa` (default true) keeps manual looting honoring the owner-lock lapse; the
@@ -174,6 +187,7 @@ export function lootCorpse(
   for (const s of [...mob.loot.items]) {
     if (!lootSlotVisibleTo(s, meta.entityId)) continue;
     if (s.openToAll) {
+      if (!rights.open) continue;
       while (
         s.count > 0 &&
         (s.instance
@@ -243,7 +257,7 @@ export function lootCorpse(
       didLoot = true;
       continue;
     }
-    if (!rights.shared) continue;
+    if (!rights.sharedItems) continue;
     while (s.count > 0) {
       if (!awardSharedLootItem(ctx, s.itemId, mob, meta, ffaUnlocked, s.instance)) break;
       s.count--;
@@ -599,6 +613,7 @@ export function interact(
       if (target.kind === 'npc' && isRiftForgeNpc(target)) {
         // Still an NPC conversation for the deeds ledger (Saul's streak resets).
         deedsMod.onNpcTalkedForDeeds(ctx, r.meta, target.templateId);
+        reissueBandCore(ctx, r.meta);
         ctx.emit({ type: 'riftForge', pid: p.id });
         return;
       }
@@ -722,6 +737,7 @@ export function interact(
   if (questEntity && isRiftForgeNpc(questEntity)) {
     // Still an NPC conversation for the deeds ledger (Saul's streak resets).
     deedsMod.onNpcTalkedForDeeds(ctx, r.meta, questEntity.templateId);
+    reissueBandCore(ctx, r.meta);
     ctx.emit({ type: 'riftForge', pid: p.id });
     return;
   }

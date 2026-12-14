@@ -500,6 +500,8 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top : {name}',
   'hud.system.respawnKeeperToll':
     "Le Veilleur pâle vous a ranimé, mais vous en ressortez affaibli : le Glas du Veilleur draine vos attributs jusqu'à ce qu'il se dissipe.",
+  'hudChrome.auraEffect.voidsong_echo':
+    'Soins en réserve : {value} sur {cap}. Toutes les {interval} s, soigne le membre du groupe ou du raid ayant le plus faible pourcentage de vie dans un rayon de {range} m, vous compris.',
   'hudChrome.auraEffect.benisonPrayers':
     'Votre prochain Soin du chœur soigne {pct}% de plus et consomme toutes les charges.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -7280,6 +7282,9 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'Cette instance est réglée sur la difficulté Normal. Utilisez Réinitialiser toutes les instances pour commencer une nouvelle partie Héroïque.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Cette instance est réglée sur la difficulté Héroïque. Utilisez Réinitialiser toutes les instances pour commencer une nouvelle partie Normal.',
+  'hudChrome.itemProc.echoName': 'Écho de grâce',
+  'hudChrome.itemProc.echo':
+    '{name} accumule {percent} % des points de vie que vous rendez en combat, jusqu’à {cap}. Toutes les {interval} s, soigne le membre du groupe ou du raid ayant le plus faible pourcentage de vie dans un rayon de {range} m, vous compris. Les soins inutilisés restent en réserve. Ce soin ne peut pas être critique ni déclencher d’autres effets. La réserve se vide quand vous quittez le combat, mourez ou retirez la masse.',
   'hudChrome.itemProc.attackSlow':
     "et ralentit la vitesse d'attaque de la cible de {pct}% pendant {duration} s",
   'hudChrome.itemProc.chainArc':
@@ -15956,7 +15961,7 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': "Épaisse fourrure d'hiver",
   'entities.items.vigil_star_chart.name': 'Carte stellaire de la Vigie',
   'entities.items.voidscar_handwraps.name': 'Bandes de mains Cicatrice-du-Vide',
-  'entities.items.voidsong_dirk.name': 'Chant-du-Vide, dague du Voile déchiré',
+  'entities.items.voidsong_dirk.name': 'Chant-du-Vide, grâce du Voile déchiré',
   'entities.items.voidweave_mantle.name': 'Manteau Tissé-du-Vide',
   'entities.items.wickspun_treads.name': 'Bottines Mèche-filée',
   'entities.items.widowsilk_skein.name': 'Écheveau de soie-de-veuve',

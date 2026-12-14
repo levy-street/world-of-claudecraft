@@ -127,6 +127,7 @@ import {
   installPromptDialog as installModalPromptDialog,
   type PromptDialogHandle,
 } from './prompt_dialog';
+import { itemWithBandIcon } from './rift_band_art';
 import { tSim } from './sim_i18n';
 import { bindTouchItemDrag } from './touch_item_drag';
 import { resolveTradeOfferSubmit } from './trade_view';
@@ -302,7 +303,7 @@ export interface BagsWindowDeps extends PainterHostPresentation {
    *  `instance` mirrors stageMarketSell: an instanced copy stages as itself. */
   stageMailParcel(itemId: string, instance?: ItemInstancePayload): void;
   /** Shift-click: insert a readable item link into the chat input. */
-  insertItemChatLink(itemId: string): void;
+  insertItemChatLink(itemId: string, instance?: ItemInstancePayload): void;
   /** Surface a deps-owned error toast (reins-use denials and drag rejects). */
   showError(text: string): void;
   setPendingPetFeed(active: boolean): void;
@@ -1073,9 +1074,10 @@ export class BagsWindow {
   // null in a derived list view where a square names no position.
   private buildStackCell(
     s: InvSlot,
-    item: (typeof ITEMS)[string],
+    def: (typeof ITEMS)[string],
     cell: number | null,
   ): HTMLElement {
+    const item = itemWithBandIcon(def, s.instance);
     const world = this.deps.world();
     {
       const row = document.createElement('button');
@@ -1213,7 +1215,7 @@ export class BagsWindow {
           return;
         }
         if (ev.shiftKey && bagShiftLinks(this.bagMode())) {
-          this.deps.insertItemChatLink(s.itemId);
+          this.deps.insertItemChatLink(s.itemId, s.instance);
           return;
         }
         // Touch has no right-click, so a tap opens the action menu instead of

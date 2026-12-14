@@ -12,6 +12,7 @@
 
 import { clearRiftRegion, resolveMovement, setRiftRegion } from '../colliders';
 import { delveChestItemsForTier } from '../content/delves/lockpick_tiers';
+import { riftBossAliasName } from '../content/rift/rift_boss_aliases';
 import { HOARD_MIN_LEVEL, HOARD_SUGGESTED_PLAYERS } from '../content/treasure_maps';
 import {
   DUNGEON_FLOOR_Y,
@@ -72,7 +73,7 @@ import {
   RIFT_MIN_LEVEL,
   sealNaturalRiftPortalForRecovery,
 } from './portals';
-import { addRiftClearGearLoot, addRiftProgressionLoot } from './progression';
+import { addRiftClearGearLoot } from './progression';
 import { claimRiftFirstClear, markRiftEventActive } from './race';
 import {
   RIFT_RANK_MECHANIC_BUDGET,
@@ -84,8 +85,11 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from './ranks';
+import { clearRiftBossKit, riftBossKitViewFor, tickRiftBossKits } from './rift_boss_kit';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
+import { awardRiftFirstClearRewards } from './riftforged_rewards';
+import { riftOccupancyFull, riftPlayerCap } from './roster_cap';
 import type { RiftInstance, RiftRoller } from './types';
 import { isRiftEntranceTemplate } from './vault_seed';
 
@@ -367,6 +371,20 @@ export function detachFromRift(
   return { x: inst.returnPos.x, z: inst.returnPos.z, facing: inst.returnFacing ?? 0 };
 }
 
+/** The kit fight on the floor a player stands on (offline IWorld read). */
+export function riftBossKitViewForPlayer(ctx: SimContext, pid: number) {
+  const player = ctx.entities.get(pid);
+  const inst = player ? riftInstanceAtPos(ctx, player.pos) : null;
+  return riftBossKitViewFor(inst && inst.partyKey !== null ? inst : null);
+}
+
+/** The pending lethal death zones on the floor a player stands on. */
+export function riftBossDeathZonesForPlayer(ctx: SimContext, pid: number) {
+  const player = ctx.entities.get(pid);
+  const inst = player ? riftInstanceAtPos(ctx, player.pos) : null;
+  return inst && inst.partyKey !== null ? inst.bossDeathZones : [];
+}
+
 export function hoardBossCueViewsForPlayer(ctx: SimContext, pid: number) {
   const player = ctx.entities.get(pid);
   if (!player) return [];
@@ -413,6 +431,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   inst.orbId = null;
   inst.orbActive = false;
   delete inst.hoardBoss;
+  clearRiftBossKit(ctx, inst);
 
   // Every rank is stat-scaled: a spawn-time stat transform plus the per-entity
   // mechanic multipliers, mirroring instances/difficulty.ts. C takes the
@@ -434,6 +453,9 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
       ctx.groundPos(origin.x + spawn.x, origin.z + spawn.z),
     );
     if (spawn.name) mob.name = spawn.name;
+    // A ranked rift's boss wears his rift-only name; a vault keeps the old one
+    // (content/rift/rift_boss_aliases.ts). Display only: the id is unchanged.
+    if (spawn.boss && !inst.vault) mob.name = riftBossAliasName(mob.templateId) ?? mob.name;
     // Mechanic damage/heal numbers are read from the base MOBS table at fire
     // time, so the template transform cannot reach them; the per-entity
     // multipliers apply AFTER each rng draw (draw order identical across ranks).
@@ -621,6 +643,7 @@ function freeRiftFloorEntities(ctx: SimContext, inst: RiftInstance): void {
   inst.orbId = null;
   inst.orbActive = false;
   delete inst.hoardBoss;
+  clearRiftBossKit(ctx, inst);
   clearRiftBossDeathZones(ctx, inst);
 }
 
@@ -957,6 +980,19 @@ export function enterRift(
     reconcileHoardParty(ctx, inst, (pid) => evictHoardEntrant(ctx, inst, pid), r.meta.entityId);
   if (hoardRosterFull(inst, r.meta.entityId, r.meta.characterId)) {
     ctx.error(r.meta.entityId, 'This hoard has already admitted five adventurers.');
+    return;
+  }
+  // Every rift is a five-player encounter: never more than five inside at once. A
+  // dead member keeps their slot (their corpse is still on the floor), so a
+  // released ghost can always make the corpse run and a raid cannot swap a fresh
+  // player in for everyone who dies.
+  if (
+    riftOccupancyFull(riftPlayerCap(inst.vault !== null), riftOccupants(ctx, inst), r.meta.entityId)
+  ) {
+    if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
+      r.e.riftDeniedAt = ctx.time;
+      ctx.error(r.meta.entityId, 'This rift can hold only five adventurers at a time.');
+    }
     return;
   }
   inst.memberIds.add(r.meta.entityId);
@@ -1757,14 +1793,15 @@ function completeRiftClear(ctx: SimContext, inst: RiftInstance, boss: Entity | n
 
   if (claim.event) {
     if (boss) {
-      addRiftProgressionLoot(
+      // The Riftforged Band first-clear reward (riftforged_rewards.ts): essence,
+      // gem rolls and a Rift Core per winner, then a pattern and a vault gear
+      // roll on the corpse. The Upgrader multiplier scales the coin only.
+      awardRiftFirstClearRewards(
         ctx,
         boss,
-        claim.event.eventId,
         claim.event.tier,
         participants,
         inst.upgrade?.rewards.lootMultiplier,
-        inst.upgrade?.rewards.craftingMaterialBias,
       );
     }
     // Masterwrought (phase 04): A/S first-clear cores (daily-gated per
@@ -1829,6 +1866,16 @@ export function riftInstanceInCombat(ctx: SimContext, inst: RiftInstance): boole
     if (m && !m.dead && m.inCombat) return true;
   }
   return false;
+}
+
+/** Who holds an occupancy slot on a run: every player on its live floor plus
+ * every member who is dead (a released ghost's corpse still lies inside). */
+function riftOccupants(ctx: SimContext, inst: RiftInstance): number[] {
+  const out = instancePlayerIds(ctx, inst);
+  for (const pid of inst.memberIds) {
+    if (ctx.entities.get(pid)?.dead && !out.includes(pid)) out.push(pid);
+  }
+  return out;
 }
 
 export function instancePlayerIds(ctx: SimContext, inst: RiftInstance): number[] {
@@ -1998,7 +2045,10 @@ export function liftRiftEntities(ctx: SimContext): void {
     const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
     const lift = (id: number): void => {
       const e = ctx.entities.get(id);
-      if (e) e.pos.y = DUNGEON_FLOOR_Y + riftLiftAt(floor, e.pos.x - origin.x, e.pos.z - origin.z);
+      if (!e) return;
+      // A kit-lifted body (Zhyra on the ceiling) keeps its height over the tier.
+      const tier = DUNGEON_FLOOR_Y + riftLiftAt(floor, e.pos.x - origin.x, e.pos.z - origin.z);
+      e.pos.y = tier + (e.riftKitLift ?? 0);
     };
     for (const id of inst.mobIds) lift(id);
     for (const id of inst.objectIds) lift(id);
@@ -2102,6 +2152,7 @@ export function updateRiftInstances(ctx: SimContext): void {
   tickHoardLightningStrikes(ctx);
   tickHoardAddCasts(ctx);
   tickHoardGoblins(ctx);
+  tickRiftBossKits(ctx);
   if (ctx.tickCount % 20 !== 0) return; // once a second
   for (const inst of ctx.riftInstances) {
     if (inst.partyKey === null) continue;

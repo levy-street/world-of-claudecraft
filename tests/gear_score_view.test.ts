@@ -90,9 +90,9 @@ describe('gear_score_view: Gearscore (average worn item level)', () => {
     const levels = (['chest', 'legs', 'ring1'] as const).map(
       (slot) => itemLevelReadout(ITEMS[equipment[slot]], instances[slot])?.level,
     );
-    expect(levels).toEqual([38, 39, 29]);
+    expect(levels).toEqual([41, 39, 29]);
     const view = buildPaperdollView(equipment, ITEMS, instances);
-    expect(gearScore(view)).toBe(35.3);
+    expect(gearScore(view)).toBe(36.3);
     expect(gearScore(view)).not.toBe(gearScore(buildPaperdollView(equipment, ITEMS)));
   });
 

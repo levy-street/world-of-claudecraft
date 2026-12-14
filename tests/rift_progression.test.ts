@@ -152,6 +152,25 @@ describe('Rift band progression: the forge pair', () => {
     );
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(1);
   });
+
+  it('refuses every new Riftforged gem it is handed, held or not (A-rank secondaries only)', () => {
+    const sim = new Sim({ seed: 739, playerClass: 'warrior', autoEquip: false });
+    moveToRiftForge(sim);
+    const gear = createRiftGearInstance('rift-new-gems', 'S', 'warrior', sim.player.id);
+    sim.addItemInstance(gear.itemId, gear.instance);
+    // A B-rank secondary and an A-rank MAIN gem: real held gems, wrong family.
+    for (const gemId of ['rift_gem_crimson_b', 'rift_gem_amber']) {
+      sim.addItem(gemId, 1);
+      expect(sim.socketRiftGem(gear.itemId, gemId), gemId).toEqual(
+        expect.objectContaining({ ok: false, reason: 'invalid_gem' }),
+      );
+      expect(sim.countItem(gemId), gemId).toBe(1);
+    }
+    expect(bandSlot(sim, gear.itemId).instance?.rift?.gems).toEqual([]);
+    // Control: the legacy A-rank secondary gem still sockets on the same band.
+    sim.addItem(CRIMSON, 1);
+    expect(sim.socketRiftGem(gear.itemId, CRIMSON).ok).toBe(true);
+  });
 });
 
 describe('Rift band progression: worn', () => {
@@ -414,6 +433,9 @@ describe('Rift band progression: salvage', () => {
     const gear = createRiftGearInstance('rift-test', 'A', 'mage', sim.player.id, 2);
     expect(gear.instance.rift?.upgradeLevel).toBe(2);
     const expected = riftSalvageYield(gear.instance);
+    // Halved by the Riftforged Band rework: clamp(power + upgrades, 1, 10),
+    // A power 3 plus 2 upgrades (was 10 under the old 2x formula).
+    expect(expected).toBe(5);
     sim.addItemInstance(gear.itemId, gear.instance);
     runSalvage(sim, gear.itemId);
     expect(sim.lastSalvageResult).toEqual(
@@ -425,6 +447,16 @@ describe('Rift band progression: salvage', () => {
     );
     expect(sim.countItem(RIFT_ESSENCE_ITEM_ID)).toBe(expected);
     expect(sim.inventory.some((slot) => slot.itemId === gear.itemId)).toBe(false);
+  });
+
+  it('prices legacy salvage at clamp(power + upgrades, 1, 10)', () => {
+    const yieldOf = (tier: 'C' | 'S', upgrades: number) =>
+      riftSalvageYield(createRiftGearInstance('rift-test', tier, 'mage', 1, upgrades).instance);
+    expect(yieldOf('C', 0)).toBe(1);
+    expect(yieldOf('C', 3)).toBe(4);
+    expect(yieldOf('S', 0)).toBe(4);
+    expect(yieldOf('S', 5)).toBe(9);
+    expect(riftSalvageYield({})).toBe(0);
   });
 
   it('salvages the exact same-id copy that inventory removal consumes', () => {

@@ -259,6 +259,35 @@ export const BIND_ACTIONS: BindAction[] = [
     kind: 'edge',
     defaults: ['Shift+KeyF'],
   },
+  {
+    // The encounter-granted EXTRA ACTION button (src/sim/extra_action.ts, painted by
+    // src/ui/hud/extra_action/). Acts only while a fight has handed the player the
+    // button. Shift+E: free on the shifted layer and under the movement hand, and the press
+    // it fires (Purify) needs the player standing still anyway. Never bare Y: that key is
+    // deliberately left unbound since its old entry was retired (tests/guide.test.ts).
+    id: 'extraAction',
+    label: 'Extra Action Button',
+    category: 'Targeting',
+    kind: 'edge',
+    defaults: ['Shift+KeyE'],
+  },
+  {
+    // The second and third extra action buttons: only a fight that hands out a whole
+    // bar fills them (Ossenth's skeleton form: Bone Wall, Burst). Shift+R and Shift+G
+    // sit beside Shift+E under the same hand.
+    id: 'extraAction2',
+    label: 'Extra Action Button 2',
+    category: 'Targeting',
+    kind: 'edge',
+    defaults: ['Shift+KeyR'],
+  },
+  {
+    id: 'extraAction3',
+    label: 'Extra Action Button 3',
+    category: 'Targeting',
+    kind: 'edge',
+    defaults: ['Shift+KeyG'],
+  },
   // Only acts while the Attack Move setting is on; shares its default key with
   // Turn Left intentionally, and only that key is reserved while active.
   {

@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Nhẫn Rạn Nứt',
-    desc: 'Những chiếc nhẫn Rạn Nứt riêng, đúc cho mọi nhà vô địch trong tổ đội giành lượt hoàn thành đầu tiên của một Rạn Nứt xếp hạng. Mỗi nhân vật chỉ có thể giữ của riêng mình.',
+    desc: 'Những chiếc nhẫn Rạn Nứt từ các cuộc đua Rạn Nứt đầu tiên. Những chiếc nhẫn này không còn được đúc nữa; trang này tôn vinh các nhà vô địch còn giữ chúng.',
   },
   conquerors_ignivar: {
     name: 'Lò Luyện Suối Nguồn Cuối Cùng',

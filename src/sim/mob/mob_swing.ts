@@ -564,6 +564,9 @@ export function runMobSwingAffixes(
     !target.dead &&
     ctx.rng.chance(knockback.chance) &&
     !suppressHoardStormShove(ctx, mob) &&
+    // A ranked-rift kit boss never shoves with his melee: his kit owns the
+    // movement mechanics (playtest: Ixavor's Thunder Slam threw players around).
+    !mob.riftKitBoss &&
     // escape window: roll drawn, shove skipped (see ensnare above)
     !riftControlSuppressed(ctx, mob)
   ) {

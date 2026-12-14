@@ -409,8 +409,10 @@ describe('cost model parity with src/sim/rift/progression.ts', () => {
     expect(progressionSource).toContain('ctx.removeItem(gemId, 1, r.meta.entityId);');
   });
 
-  test('refund stack size matches the essence and gem item stack size', () => {
-    expect(RIFT_ITEMS.rift_essence.stackSize).toBe(20);
+  test('refund stacks never exceed the essence and gem item stack size', () => {
+    // Essence stacks to 99 since the Riftforged Band rework; the one-off
+    // migration's 20-unit refund stacks stay legal under that limit.
+    expect(RIFT_ITEMS.rift_essence.stackSize).toBeGreaterThanOrEqual(20);
     expect(RIFT_ITEMS.rift_gem_crimson.stackSize).toBe(20);
   });
 });

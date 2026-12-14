@@ -3,6 +3,8 @@ import { GOURDLIGHT_BROOM_ID } from './content/gourdlight_eve';
 import { MEMBERSHIP_TOKEN_ID } from './content/membership';
 import { gliderActionsLocked } from './glider_action_lock';
 import { membershipWeaponShape } from './membership_weapon';
+import { RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
+import { startRiftwalk } from './rift/riftwalk';
 import { shadowActionsLocked } from './shadow_action_lock';
 import { useCartographersInk, useTreasureMap } from './treasure_vault';
 // Inventory items + vendor: the player-facing equip/use/discard and buy/sell/buyback
@@ -109,6 +111,8 @@ import { placeMobileStationFromItem } from './professions/mobile_station';
 import { useRecipePatternItem } from './professions/pattern_items';
 import { refreshModsForEquipmentChange } from './progression/talents';
 import { useForgebreakerEmber } from './quests/forgebreaker_ember';
+import { returnRiftforgedBandGems } from './rift/riftforged_disposal';
+import { learnRiftTransmutePattern } from './rift/riftforged_forge';
 import { openGourdlightPouch, openThatchgrinSack, useSeasonalItem } from './seasonal';
 import type { ItemUseResult, PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
@@ -539,6 +543,8 @@ export function discardItem(
     ctx.onInventoryChangedForQuests?.(meta);
     // Destroying a tracked copy ends it: its final ledger row.
     recordTrackedChange(ctx, meta, itemId, taken?.instance, 'consume', 'discard');
+    // A Riftforged Band never takes its gems with it (riftforged_disposal.ts).
+    returnRiftforgedBandGems(ctx, meta, itemId, [taken?.instance]);
   } else {
     // The copy-choice rule on the discard arm (the phase 18 whole-branch
     // review): with a plain and a self-signed charm copy in the bags, the
@@ -552,6 +558,7 @@ export function discardItem(
       sellerSignedCharmDeprioritize(meta.name, itemId),
     );
     recordTrackedConsumed(ctx, meta, itemId, destroyed, 'discard');
+    returnRiftforgedBandGems(ctx, meta, itemId, destroyed);
   }
   ctx.emit({
     type: 'log',
@@ -971,6 +978,10 @@ export function useItem(
     return taken.instance;
   };
   if (!def) return;
+  if (itemId === RIFTFORGED_BAND_ITEM_ID && slotIndex === undefined) {
+    startRiftwalk(ctx, p, meta);
+    return;
+  }
   // The worn trinket is used where it sits, not from the bags (combat/trinkets.ts).
   if (isWornTrinket(meta, itemId)) {
     useWornTrinket(ctx, meta, p, itemId);
@@ -1092,6 +1103,12 @@ export function useItem(
     return;
   }
   if (p.dead) return;
+  // A Riftforged Band transmute pattern: the module owns every gate and spends
+  // exactly the used copy through consumeOneUnit (rift/riftforged_forge.ts).
+  if (def.teachesRiftTransmute !== undefined) {
+    learnRiftTransmutePattern(ctx, meta, itemId, def.teachesRiftTransmute, consumeOneUnit);
+    return;
+  }
   if (def.use?.type === 'container') {
     if (def.use.container === 'gourdlight_pouch') openGourdlightPouch(ctx, meta, consumeOneUnit);
     else if (def.use.container === 'thatchgrin_sack') openThatchgrinSack(ctx, meta, consumeOneUnit);
@@ -1453,7 +1470,14 @@ export function buyItem(
   }
   // Faction standing gate (FACTION_VENDOR_GATES): the row is sold only once
   // the buyer's standing with the faction meets or exceeds the required threshold.
-  const factionGate = resolveFactionVendorRowGate(itemId, meta.factions);
+  // The seller is the quartermaster whose marks pay, so an allied row's standing
+  // discount reads that faction's standing. The vendor window passes the same
+  // vendorFactionForNpc seller, so a non-quartermaster seller is full price in both.
+  const factionGate = resolveFactionVendorRowGate(
+    itemId,
+    meta.factions,
+    vendorFactionForNpc(npc.templateId),
+  );
   if (factionGate.locked && factionGate.requirement) {
     const title = STANDING_TIER_LABELS[factionGate.requirement.standingTier];
     const factionName = factionGate.requirement.factionId
@@ -1482,7 +1506,7 @@ export function buyItem(
     def?.priceHonor !== undefined && Number.isFinite(def.priceHonor) && def.priceHonor > 0
       ? Math.floor(def.priceHonor)
       : 0;
-  const factionCurrencyCost = factionGate.requirement?.currencyCost ?? 0;
+  const factionCurrencyCost = factionGate.currencyCost ?? 0;
   const hasCopperPrice = copperUnitPrice > 0;
   const hasHonorPrice = honorPrice > 0;
   const hasFactionPrice = factionCurrencyCost > 0;
