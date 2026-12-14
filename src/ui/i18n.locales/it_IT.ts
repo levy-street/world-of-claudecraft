@@ -26429,4 +26429,493 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'Un gettone di abbonamento che ricevi nel gioco. Riscattalo per 30 giorni di abbonamento, oppure scambialo con altri giocatori e vendilo alla casa d’aste.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Passa a 12 mesi',
+  'entities.items.bezel_clasp.name': 'Fermaglio di Castone',
+  'entities.items.condensed_rift_core.name': 'Nucleo dello Squarcio Condensato',
+  'entities.items.pattern_rift_transmute_amber.name': 'Schema: Trasmuta in Ambra',
+  'entities.items.pattern_rift_transmute_azure.name': 'Schema: Trasmuta in Azzurro',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Schema: Trasmuta in Cremisi',
+  'entities.items.pattern_rift_transmute_golden.name': 'Schema: Trasmuta in Dorato',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Schema: Trasmuta in Avorio',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Schema: Trasmuta in Onice',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Schema: Trasmuta in Verdeggiante',
+  'entities.items.pattern_rift_transmute_violet.name': 'Schema: Trasmuta in Viola',
+  'entities.items.prismatic_rift_core.name': 'Nucleo dello Squarcio Prismatico',
+  'entities.items.releasing_sigil.name': 'Sigillo di Rilascio',
+  'entities.items.resonating_rift_core.name': 'Nucleo dello Squarcio Risonante',
+  'entities.items.rift_core.name': 'Nucleo dello Squarcio',
+  'entities.items.rift_gem_amber.name': 'Gemma Ambra dello Squarcio',
+  'entities.items.rift_gem_amber_b.name': 'Gemma Ambra dello Squarcio Grezza',
+  'entities.items.rift_gem_amber_c.name': 'Gemma Ambra dello Squarcio Opaca',
+  'entities.items.rift_gem_amber_d.name': 'Gemma Ambra dello Squarcio Incrinata',
+  'entities.items.rift_gem_amber_s.name': 'Gemma Ambra dello Squarcio Eccezionale',
+  'entities.items.rift_gem_amber_ss.name': 'Gemma Ambra dello Squarcio Magnifica',
+  'entities.items.rift_gem_amber_sss.name': 'Gemma Ambra dello Squarcio Trascendente',
+  'entities.items.rift_gem_azure_b.name': 'Gemma Azzurra dello Squarcio Grezza',
+  'entities.items.rift_gem_azure_s.name': 'Gemma Azzurra dello Squarcio Eccezionale',
+  'entities.items.rift_gem_azure_ss.name': 'Gemma Azzurra dello Squarcio Magnifica',
+  'entities.items.rift_gem_azure_sss.name': 'Gemma Azzurra dello Squarcio Trascendente',
+  'entities.items.rift_gem_crimson_b.name': 'Gemma Cremisi dello Squarcio Grezza',
+  'entities.items.rift_gem_crimson_s.name': 'Gemma Cremisi dello Squarcio Eccezionale',
+  'entities.items.rift_gem_crimson_ss.name': 'Gemma Cremisi dello Squarcio Magnifica',
+  'entities.items.rift_gem_crimson_sss.name': 'Gemma Cremisi dello Squarcio Trascendente',
+  'entities.items.rift_gem_golden.name': 'Gemma Dorata dello Squarcio',
+  'entities.items.rift_gem_golden_b.name': 'Gemma Dorata dello Squarcio Grezza',
+  'entities.items.rift_gem_golden_c.name': 'Gemma Dorata dello Squarcio Opaca',
+  'entities.items.rift_gem_golden_d.name': 'Gemma Dorata dello Squarcio Incrinata',
+  'entities.items.rift_gem_golden_s.name': 'Gemma Dorata dello Squarcio Eccezionale',
+  'entities.items.rift_gem_golden_ss.name': 'Gemma Dorata dello Squarcio Magnifica',
+  'entities.items.rift_gem_golden_sss.name': 'Gemma Dorata dello Squarcio Trascendente',
+  'entities.items.rift_gem_ivory.name': 'Gemma Avorio dello Squarcio',
+  'entities.items.rift_gem_ivory_b.name': 'Gemma Avorio dello Squarcio Grezza',
+  'entities.items.rift_gem_ivory_c.name': 'Gemma Avorio dello Squarcio Opaca',
+  'entities.items.rift_gem_ivory_d.name': 'Gemma Avorio dello Squarcio Incrinata',
+  'entities.items.rift_gem_ivory_s.name': 'Gemma Avorio dello Squarcio Eccezionale',
+  'entities.items.rift_gem_ivory_ss.name': 'Gemma Avorio dello Squarcio Magnifica',
+  'entities.items.rift_gem_ivory_sss.name': 'Gemma Avorio dello Squarcio Trascendente',
+  'entities.items.rift_gem_onyx.name': 'Gemma Onice dello Squarcio',
+  'entities.items.rift_gem_onyx_b.name': 'Gemma Onice dello Squarcio Grezza',
+  'entities.items.rift_gem_onyx_c.name': 'Gemma Onice dello Squarcio Opaca',
+  'entities.items.rift_gem_onyx_d.name': 'Gemma Onice dello Squarcio Incrinata',
+  'entities.items.rift_gem_onyx_s.name': 'Gemma Onice dello Squarcio Eccezionale',
+  'entities.items.rift_gem_onyx_ss.name': 'Gemma Onice dello Squarcio Magnifica',
+  'entities.items.rift_gem_onyx_sss.name': 'Gemma Onice dello Squarcio Trascendente',
+  'entities.items.rift_gem_verdant_b.name': 'Gemma Verdeggiante dello Squarcio Grezza',
+  'entities.items.rift_gem_verdant_s.name': 'Gemma Verdeggiante dello Squarcio Eccezionale',
+  'entities.items.rift_gem_verdant_ss.name': 'Gemma Verdeggiante dello Squarcio Magnifica',
+  'entities.items.rift_gem_verdant_sss.name': 'Gemma Verdeggiante dello Squarcio Trascendente',
+  'entities.items.rift_gem_violet.name': 'Gemma Viola dello Squarcio',
+  'entities.items.rift_gem_violet_b.name': 'Gemma Viola dello Squarcio Grezza',
+  'entities.items.rift_gem_violet_c.name': 'Gemma Viola dello Squarcio Opaca',
+  'entities.items.rift_gem_violet_d.name': 'Gemma Viola dello Squarcio Incrinata',
+  'entities.items.rift_gem_violet_s.name': 'Gemma Viola dello Squarcio Eccezionale',
+  'entities.items.rift_gem_violet_ss.name': 'Gemma Viola dello Squarcio Magnifica',
+  'entities.items.rift_gem_violet_sss.name': 'Gemma Viola dello Squarcio Trascendente',
+  'entities.items.rift_setting_a.name': 'Incastonatura dello Squarcio: Rango A',
+  'entities.items.rift_setting_b.name': 'Incastonatura dello Squarcio: Rango B',
+  'entities.items.rift_setting_s.name': 'Incastonatura dello Squarcio: Rango S',
+  'entities.items.riftforged_band.name': 'Anello Forgiato nello Squarcio',
+  'entities.items.riftforged_band_frame.name': "Montatura d'Anello",
+  'entities.letters.rift_gems_returned.body':
+    'Le tue borse erano piene quando ti sei separato dal tuo Anello Forgiato nello Squarcio, perciò i corvi hanno portato qui le sue gemme. Fai spazio e ritirale da qualsiasi pilastro dei corvi.\n\n- La Posta dei Corvi',
+  'entities.letters.rift_gems_returned.sender': 'La Posta dei Corvi',
+  'entities.letters.rift_gems_returned.subject': 'Le tue Gemme dello Squarcio',
+  'entities.letters.rift_spoils.body':
+    'Le tue borse erano piene quando il tuo gruppo ha conquistato lo squarcio, perciò i corvi hanno portato qui il tuo bottino. Fai spazio e ritiralo da qualsiasi pilastro dei corvi.\n\n- La Posta dei Corvi',
+  'entities.letters.rift_spoils.sender': 'La Posta dei Corvi',
+  'entities.letters.rift_spoils.subject': 'Bottino dello Squarcio',
+  'entities.mobs.rift_grave_shade.name': 'Ombra Sepolcrale',
+  'entities.mobs.rift_void_reflection_druid.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_mage.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_priest.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Riflesso del Vuoto',
+  'entities.quests.q_band_beyond.completion':
+    "Li hai sentiti anche tu? Questo Nucleo dello Squarcio Risonante ne porta l'eco. Porta alla Forgia un'Incastonatura dello Squarcio di Rango A di uno scriba e il tuo anello.",
+  'entities.quests.q_band_beyond.objectives.0.label': 'Vinci una corsa in uno Squarcio di rango A',
+  'entities.quests.q_band_beyond.text':
+    'Un tempo sentivo le campane di Gullhaven in ogni breccia. Ora sento campane da luoghi che non ho mai visto. Sii il primo a sigillare uno Squarcio di rango A. Riporta quel suono al Prato della Vedetta.',
+  'entities.quests.q_band_beyond.title': 'Oltre il Velo',
+  'entities.quests.q_band_fracture.completion':
+    "Ecco, ancora caldo. Un orafo può crearti una Montatura d'Anello. Portala alla mia Forgia insieme a questo Nucleo dello Squarcio e daremo una casa a quella scintilla.",
+  'entities.quests.q_band_fracture.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango C',
+  'entities.quests.q_band_fracture.text':
+    "Tieni la mano sopra l'incudine, {playerName}. Senti l'attrazione? Una breccia lascia dietro di sé un po' di se stessa quando si sigilla. Vinci la corsa per chiudere uno Squarcio di rango C e catturerò per te quell'ultima scintilla qui, nel Prato della Vedetta.",
+  'entities.quests.q_band_fracture.title': 'Una Frattura nella Realtà',
+  'entities.quests.q_band_heart.completion':
+    "Guarda dentro questo Nucleo dello Squarcio Prismatico. Lì dentro c'è il nostro prato. Forgialo nel tuo anello con un'Incastonatura dello Squarcio di Rango S di uno scriba. Ovunque tu vada, Passo dello Squarcio ti riporterà da noi.",
+  'entities.quests.q_band_heart.objectives.0.label': 'Vinci una corsa in uno Squarcio di rango S',
+  'entities.quests.q_band_heart.text':
+    "C'è un ultimo trucco che posso insegnarti. Ogni breccia che hai sigillato ricorda la via di casa. Vinci una corsa in uno Squarcio di rango S e ti mostrerò come seguirla.",
+  'entities.quests.q_band_heart.title': 'Il Cuore dello Squarcio',
+  'entities.quests.q_band_recover_a.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 15 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_a.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango A',
+  'entities.quests.q_band_recover_a.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango A per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 15 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango A, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_a.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_recover_b.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 10 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_b.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango B',
+  'entities.quests.q_band_recover_b.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango B per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 10 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango B, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_b.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_recover_c.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 5 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_c.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango C',
+  'entities.quests.q_band_recover_c.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango C per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 5 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango C, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_c.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_recover_s.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 20 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_s.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango S',
+  'entities.quests.q_band_recover_s.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango S per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 20 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango S, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_s.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_tempered.completion':
+    "Un sigillo pulito, {playerName}. Incastona questo Nucleo dello Squarcio Condensato nel tuo anello con un'Incastonatura dello Squarcio di Rango B di uno scriba. Le tue gemme possono restare dove sono.",
+  'entities.quests.q_band_tempered.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango B',
+  'entities.quests.q_band_tempered.text':
+    "Vedi la crepa sottile nel metallo? Un nucleo più forte può riunirne i bordi. Vinci una corsa in uno Squarcio di rango B, poi torna finché l'incudine vibra ancora.",
+  'entities.quests.q_band_tempered.title': 'Temprato dallo Squarcio',
+  'guide.gear.masterwroughtBody':
+    "Il miglior equipaggiamento fabbricato porta nel suggerimento un'etichetta dorata Equipaggiato unico: Forgiato dal maestro. Questi pezzi sono la vetta dei mestieri artigianali, realizzati da maestri artigiani con materiali rari e scambiati liberamente sul mercato aperto, e stanno alla pari dei tesori dei dungeon più profondi. L'etichetta è un'unica regola di famiglia condivisa: un personaggio può indossare al massimo due pezzi Forgiati dal maestro alla volta, qualunque sia il mestiere da cui provengono, quindi scegli i due slot in cui servono meglio la tua build.",
+  'guide.interfacePage.framesGovernedExtraAction':
+    "Modifica riquadri sblocca anche il Pulsante Azione Extra, l'unico grande pulsante che uno scontro con un boss può affidarti per un solo compito (come lavare via una maledizione mortale); compare sopra la tua barra di lancio solo mentre lo scontro lo concede e mostra la sua targhetta col nome mentre è sbloccato, così puoi sistemarlo dove le tue mani si trovano già prima dell'ingaggio.",
+  'hudChrome.auraEffect.riftKit.boneWall': "Un muro d'ossa assorbe i danni che subisci.",
+  'hudChrome.auraEffect.riftKit.champion':
+    'Hai vinto la sfida: i tuoi danni contro il boss dello squarcio sono aumentati del {pct}%.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Quando la barra si riempie si rompe dentro di te e resta piena, lacerandoti ogni {pulse} sec finché non vieni purificato. Premi Purifica sul Pulsante Azione Extra e resta fermo per {channel} sec per lavarla via.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Un Cuore Gelato ti raggela ogni secondo. Passalo a un alleato entro {range} iarde con il Pulsante Azione Extra (non nei primi {lock} sec dopo che ti ha raggiunto). Tienilo più di {hold} sec e si frantuma su tutti.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Calore della Forgia {heat} su {max}: i tuoi danni sono aumentati del {pct}%. Scaricalo con il Pulsante Azione Extra. A {max} di calore ti brucia per il {burn}% della tua salute massima ogni secondo.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'La sfida è stata buttata: i danni che Durgan ti infligge sono aumentati del {pct}% per {seconds} sec.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Lo squarcio nutre il suo padrone: tutti i danni che infligge sono aumentati del {pct}%. Guadagna un altro {per}% ogni {every} sec.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Lo squarcio nutre il suo padrone: tutti i danni che infligge sono aumentati del {pct}%, la sua piena potenza.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'Un duello buttato ha nutrito il suo disprezzo: tutti i danni che Durgan infligge sono aumentati del {pct}% per il resto dello scontro. Ogni duello buttato aggiunge il {per}%, fino al {max}%.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'La seta ti si aggrappa addosso: ti muovi più lentamente del {pct}% per {seconds} sec. Zhyra si avventa su chiunque tocchi i suoi fili, quindi scavalcali con cautela.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    "Sei solo ossa per {seconds} sec: i tuoi incantesimi e attacchi spariscono e funziona solo la barra delle ossa. Artiglia gli scagnozzi risorti, proteggi un alleato con un muro o usa Scoppio per porvi fine all'istante da qualsiasi punto (colpisce anche l'Evocatore di Tombe quando è a portata).",
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    "La tua metà della stanza è ossa per {seconds} sec: solo tu puoi ferire le Ombre Sepolcrali, e non puoi ferire l'Evocatore di Tombe. Artiglia le ombre prima che le metà si scambino, o ognuna rimasta lo risanerà.",
+  'hudChrome.auraEffect.riftKit.tether':
+    'Un fulmine ti lega a un altro bersaglio: ti muovi più lentamente del {pct}%. Allontanatevi di almeno {yards} iarde per spezzare il legame, altrimenti quando termina si sovraccarica e vi colpisce entrambi.',
+  'hudChrome.boneForm.remaining': 'La carne ritorna tra {seconds} sec',
+  'hudChrome.boneForm.title': 'Forma di Scheletro',
+  'hudChrome.chatHints.cannotSwitch': 'Non puoi parlare nella chat {channel} in questo momento.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, poi {command}',
+  'hudChrome.chatHints.channelsTitle':
+    'Canali di chat: inizia un messaggio con il comando, oppure scegli una scheda della chat.',
+  'hudChrome.chatHints.firstSay':
+    "Suggerimento: i messaggi semplici vanno in Dire, che vedono solo i giocatori vicini. Inizia con /general per parlare in Generale o con /p per parlare al tuo gruppo. Digita /channels per l'elenco completo.",
+  'hudChrome.chatHints.joinedGuild':
+    'Ti sei unito a una gilda. Inizia un messaggio con /gu per parlare alla tua gilda.',
+  'hudChrome.chatHints.joinedParty':
+    'Ti sei unito a un gruppo. Inizia un messaggio con /p, oppure usa la scheda della chat Gruppo, per parlare al tuo gruppo.',
+  'hudChrome.chatHints.switched': 'Ora parli in {channel}. Digita /s per tornare a Dire.',
+  'hudChrome.chatHints.switchedSay': 'Ora parli in Dire (solo giocatori vicini).',
+  'hudChrome.extraAction.label': 'Azione Extra',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    "Frantuma le tue stesse ossa e torna subito alla tua forma vivente, da qualsiasi punto. Con l'Evocatore di Tombe entro {burstRange} iarde lo scoppio infligge anche il {burstPct}% della sua salute massima; più lontano spezza soltanto la maledizione.",
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Artiglia uno scagnozzo risorto entro {clawRange} iarde (il tuo bersaglio, altrimenti il più vicino) per il {clawPct}% della sua salute massima. Con Ossenth come bersaglio, o senza scagnozzi a portata, artiglia invece lui per il {clawBossPct}% della sua salute massima. Tempo di recupero di {cooldown} sec. Gli altri attacchi di uno scheletro non infliggono danni.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    "Erigi un muro d'ossa attorno all'alleato bersagliato entro {wallRange} iarde, o al più ferito: assorbe danni pari al {wallPct}% della salute massima di quell'alleato per {wallSec} sec. Tempo di recupero di {cooldown} sec.",
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    "Lancia il Cuore Gelato all'alleato bersagliato entro {passRange} iarde, o all'alleato più vicino se il tuo bersaglio non lo è. Senza alleati a portata frantuma l'Eco Gelata più vicina (si spezzano entrambi), e se non c'è nemmeno un'eco lo scagli contro Kaelvyr: resta stordito per {hurlStun} sec, subisce il {hurlPct}% della sua salute massima e il cuore ti ritorna {lodgeSec} sec dopo. Non può essere lanciato nei primi {passLock} sec dopo che ti ha raggiunto. Ogni passaggio lo rende più freddo per sempre, e un cuore tenuto troppo a lungo si frantuma su tutti.",
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    "Riversa tutto il tuo Calore della Forgia sul Sorvegliante in un'unica esplosione di fuoco: a calore pieno infligge circa {heatSec} sec dei tuoi danni, meno a calore inferiore. Richiede almeno {heatMin} di calore. Il calore sale mentre combatti e aggiunge fino al {heatPct}% ai tuoi danni; a {heatMax} ti brucia per il {burnPct}% della tua salute massima ogni secondo.",
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Canalizza per {seconds} sec per svuotare la tua barra di Corruzione Abissale, quando vuoi (richiede almeno {purifyMin}). La corruzione lavata via si raccoglie dove ti trovi per {poolSec} sec e ferisce e corrompe chiunque vi si trovi, quindi scegli bene il punto. Mentre canalizzi non puoi attaccare né lanciare incantesimi, e muoverti o essere stordito lo interrompe. La barra si riempie da sola per tutto lo scontro, più in fretta in una pozza; una volta piena resta piena e si rompe dentro di te ogni {rupturePulse} sec finché non usi Purifica.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Pulsante Azione Extra',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Anello della Trascendenza',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Si consuma per inserire una gemma nel tuo Anello Forgiato nello Squarcio alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Completa la missione della corsa nello Squarcio di rango {rank} per Maelis per ottenere questo Nucleo.',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    "Forgialo con una Montatura d'Anello alla Forgia dello Squarcio per creare un Anello Forgiato nello Squarcio di rango {rank}",
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Ogni uso costa anche da {min} a {max} Essenza dello Squarcio, in base al rango della gemma',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    "L'anello conserva il marchio di capolavoro e la qualità di questa Montatura. Un marchio di capolavoro aggiunge {value} Tempra.",
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Forgiala con un Nucleo dello Squarcio alla Forgia dello Squarcio per creare un Anello Forgiato nello Squarcio di rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Incastonala in un Anello Forgiato nello Squarcio di rango {rank} o superiore alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Incastonala in un Anello Forgiato nello Squarcio di rango S alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Accoglie gemme fino al rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Si adatta anche a un Anello dello Squarcio per lo stesso bonus',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Si adatta a una presa principale',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Gemma dello Squarcio di rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Si adatta a una presa secondaria',
+  'hudChrome.itemTooltip.riftforgedNeedsCore':
+    'Consuma anche {core} dalla missione della Modellatrice di Squarci.',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Uno per personaggio',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Le gemme di rango D e C non possono diventare {colour}',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Richiede Oreficeria per essere appreso. Una volta appreso, funziona per sempre.',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Uso: ti insegna a trasmutare una gemma dello Squarcio in una gemma {colour} dello stesso rango alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedRank': 'Anello Forgiato nello Squarcio di rango {rank}',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    "Per ripristinare un anello perduto di rango {rank}, porta alla Forgia questo Nucleo, una Montatura d'Anello e {fee} Essenza dello Squarcio.",
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Sostituisci la Montatura di un anello esistente per {fee} Essenza dello Squarcio. Sia la qualità sia il marchio di capolavoro provengono dalla nuova Montatura.',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    "L'anello ottiene {value} Tempra, accoglie gemme fino al rango {cap} e conserva le gemme incastonate",
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Porta il tuo Anello Forgiato nello Squarcio dal rango {from} al rango {to} alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Si consuma per rimuovere una gemma dal tuo Anello Forgiato nello Squarcio alla Forgia dello Squarcio. La gemma torna nelle tue borse.',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Presa principale vuota',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Presa secondaria vuota',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Ogni trasmutazione costa da {min} a {max} Essenza dello Squarcio, in base al rango della gemma',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Combinalo con {setting} alla Forgia dello Squarcio per portare il tuo anello al rango {rank}.',
+  'hudChrome.keybinds.extraAction': 'Pulsante Azione Extra',
+  'hudChrome.keybinds.extraAction2': 'Pulsante Azione Extra 2',
+  'hudChrome.keybinds.extraAction3': 'Pulsante Azione Extra 3',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Ricaricare {effect} richiede {material} x{count}, ma le tue copie sono bloccate. Sbloccale nelle tue borse.',
+  'hudChrome.raidLockout.helperEntry':
+    "Hai già il blocco del bottino di questa run: puoi aiutare e dividere l'oro, ma non tirerai i dadi per gli oggetti.",
+  'hudChrome.riftDuel.countdown': 'Combatti tra {seconds}',
+  'hudChrome.riftDuel.draw': 'Pareggio!',
+  'hudChrome.riftDuel.fight': 'Combattete!',
+  'hudChrome.riftDuel.hint':
+    'Vinci il duello o infliggi più danni del tuo rivale in {seconds} sec, e continua a usare le tue abilità: se uno di voi resta inattivo, siete entrambi Umiliati e Durgan diventa più forte. Il vincitore ottiene Furia del Campione. Entrambi vi curate del {heal}% quando finisce.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} di {max} resistenza',
+  'hudChrome.riftDuel.thrown': 'Duello buttato! Entrambi Umiliati',
+  'hudChrome.riftDuel.timer': '{seconds} s',
+  'hudChrome.riftDuel.winner': '{name} vince!',
+  'hudChrome.riftDuel.winnerYou': 'Hai vinto!',
+  'hudChrome.riftForge.band.buyBtn': 'Compra',
+  'hudChrome.riftForge.band.colour.amber': 'Ambra',
+  'hudChrome.riftForge.band.colour.azure': 'Azzurro',
+  'hudChrome.riftForge.band.colour.crimson': 'Cremisi',
+  'hudChrome.riftForge.band.colour.golden': 'Dorato',
+  'hudChrome.riftForge.band.colour.ivory': 'Avorio',
+  'hudChrome.riftForge.band.colour.onyx': 'Onice',
+  'hudChrome.riftForge.band.colour.verdant': 'Verdeggiante',
+  'hudChrome.riftForge.band.colour.violet': 'Viola',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Ogni inserimento consuma un Fermaglio di Castone, ogni rimozione un Sigillo di Rilascio.',
+  'hudChrome.riftForge.band.coreMissing':
+    'Nucleo dello Squarcio: mancante. Chiedi a Maelis della tua missione.',
+  'hudChrome.riftForge.band.coreReady': 'Nucleo dello Squarcio: pronto',
+  'hudChrome.riftForge.band.done.buyPattern': 'Hai comprato {name}.',
+  'hudChrome.riftForge.band.done.forge': 'Hai forgiato il tuo Anello Forgiato nello Squarcio.',
+  'hudChrome.riftForge.band.done.insert': 'Hai incastonato {gem}.',
+  'hudChrome.riftForge.band.done.rankUp': 'Il tuo anello è ora di rango {rank}.',
+  'hudChrome.riftForge.band.done.reframe': "Hai sostituito la tua Montatura d'Anello.",
+  'hudChrome.riftForge.band.done.remove': 'Hai rimosso {gem}. È tornata nelle tue borse.',
+  'hudChrome.riftForge.band.done.transmute': 'Hai trasmutato {gem} in {result}.',
+  'hudChrome.riftForge.band.forgeBtn': 'Forgia anello',
+  'hudChrome.riftForge.band.forgeIntro':
+    "Forgia un Anello Forgiato nello Squarcio da un Nucleo dello Squarcio e una Montatura d'Anello.",
+  'hudChrome.riftForge.band.frameCompare': 'Montatura attuale: {old}. Sostituta: {next}.',
+  'hudChrome.riftForge.band.frameKeeps': "Il rango, le gemme e l'incantamento restano sull'anello.",
+  'hudChrome.riftForge.band.frameMissing': "Montatura d'Anello: mancante. La fabbricano gli orafi.",
+  'hudChrome.riftForge.band.frameOption': '{name}, slot della borsa {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, slot della borsa {slot}, capolavoro',
+  'hudChrome.riftForge.band.framePickAria': "Montatura d'Anello da usare",
+  'hudChrome.riftForge.band.gemCap': 'Accoglie gemme fino al rango {cap}',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.heading': 'Anello Forgiato nello Squarcio',
+  'hudChrome.riftForge.band.insertBtn': 'Inserisci',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} essenza',
+  'hudChrome.riftForge.band.insertPickAria': 'Gemma da inserire',
+  'hudChrome.riftForge.band.loseMark': 'Perderai il bonus del capolavoro.',
+  'hudChrome.riftForge.band.loseQuality': 'La sostituta ha una qualità inferiore.',
+  'hudChrome.riftForge.band.markedFrame': '{quality} capolavoro (+{amount} Tempra)',
+  'hudChrome.riftForge.band.noFittingGems': 'Nessuna gemma adatta nelle tue borse',
+  'hudChrome.riftForge.band.patternKnown': 'Appreso',
+  'hudChrome.riftForge.band.patternPrice': '{price} essenza',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Tempra)',
+  'hudChrome.riftForge.band.rank': 'Rango {rank}',
+  'hudChrome.riftForge.band.rankMax': 'Rango massimo raggiunto',
+  'hudChrome.riftForge.band.rankUpBtn': 'Aumenta rango',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Aumenta al rango {rank}: richiede {core} e {setting}. Accoglie gemme fino al rango {cap}.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Quella gemma non può diventare di quel colore.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Le tue borse sono piene.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Il tuo anello non può ancora accogliere una gemma di quel rango.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Possiedi già un Anello Forgiato nello Squarcio.',
+  'hudChrome.riftForge.band.reason.invalid': 'La forgia non può farlo.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Il tuo anello è già al rango massimo.',
+  'hudChrome.riftForge.band.reason.noBand':
+    'Il tuo Anello Forgiato nello Squarcio deve trovarsi nelle tue borse.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Ti serve un Fermaglio di Castone.',
+  'hudChrome.riftForge.band.reason.noCore': 'Ti serve un Nucleo dello Squarcio.',
+  'hudChrome.riftForge.band.reason.noFrame': "Ti serve una Montatura d'Anello.",
+  'hudChrome.riftForge.band.reason.noGem': 'Non hai una gemma del genere.',
+  'hudChrome.riftForge.band.reason.noSetting':
+    "Ti serve l'Incastonatura dello Squarcio per il rango successivo.",
+  'hudChrome.riftForge.band.reason.noSigil': 'Ti serve un Sigillo di Rilascio.',
+  'hudChrome.riftForge.band.reason.notFound': "Quell'oggetto non è nelle tue borse.",
+  'hudChrome.riftForge.band.reason.patternUnknown':
+    'Non hai appreso quello schema di trasmutazione.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Quella presa è vuota.',
+  'hudChrome.riftForge.band.reason.socketFull': 'Quella presa contiene già una gemma.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Quella gemma non si adatta a quella presa.',
+  'hudChrome.riftForge.band.recover':
+    "Ripristina il rango {rank} con {core}, una Montatura d'Anello e {fee} Essenza dello Squarcio.",
+  'hudChrome.riftForge.band.reframeHeading': 'Sostituisci Montatura',
+  'hudChrome.riftForge.band.removeBtn': 'Rimuovi ({fee} essenza)',
+  'hudChrome.riftForge.band.replace': 'Sostituisci Montatura ({fee} essenza)',
+  'hudChrome.riftForge.band.shopHeading': 'Schemi di trasmutazione',
+  'hudChrome.riftForge.band.socketEmpty': 'Vuota',
+  'hudChrome.riftForge.band.socketMain': 'Presa principale',
+  'hudChrome.riftForge.band.socketSecondary': 'Presa secondaria',
+  'hudChrome.riftForge.band.transmuteBtn': 'Trasmuta',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Colore in cui trasmutare',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (schema non appreso)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} essenza',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Gemma da trasmutare',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteHeading': 'Trasmuta una gemma',
+  'hudChrome.riftForge.band.transmuteNone':
+    'Nessuna gemma dello Squarcio da trasmutare nelle tue borse.',
+  'hudChrome.treasureMap.followed': 'Stai seguendo questa mappa. La sua X si trova in {zone}.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    "Il tuo ultimo tesoro sepolto è ancora aperto. Ripuliscilo, o attendi {time} che si chiuda, prima di seguire un'altra mappa.",
+  'hudChrome.treasureMap.inkMapGone': 'Non possiedi più quella mappa del tesoro.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Questa mappa non può essere migliorata ulteriormente.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Prima leggi la mappa del tesoro che vuoi ridisegnare.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Messa da parte ({count} possedute). La mappa ridisegnata non conserva questa X.',
+  'hudChrome.treasureMap.inkShort': 'Ridisegnare questa mappa richiede {inks} {item}.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Il tuo ultimo tesoro sepolto è ancora aperto. Si chiude entro {time}.',
+  'hudChrome.treasureMap.restWait':
+    "Devi riposare per {time} prima di partire per un'altra caccia al tesoro.",
+  'hudChrome.treasureMap.setAside':
+    'Hai messo da parte questa mappa. La sua X si trova ancora in {zone}.',
+  'hudChrome.treasureMap.switchWait': "Puoi passare a un'altra mappa del tesoro tra {time}.",
+  'hudChrome.tutorial.nextTipChat':
+    'Premi {key} per chattare. Inizia un messaggio con /p per il tuo gruppo o con /general per Generale.',
+  'loading.tips.chat':
+    "Suggerimento: inizia un messaggio di chat con /p per il tuo gruppo, /general per Generale o /gu per la tua gilda. Digita /channels per l'elenco completo.",
+  'questUi.logs.treasureMapSwitched':
+    "Metti da parte l'altra mappa e segui la {map}. La X si trova da qualche parte in {zone}. Puoi cambiare di nuovo mappa tra {time}.",
+  'riftwalk.description':
+    "Lancia Passo dello Squarcio per tornare alla Forgia dello Squarcio nel Prato della Vedetta, sul Farshore. Tieni l'anello equipaggiato e resta fuori dal combattimento. Lancio di 10 sec. Tempo di recupero di 15 min.",
+  'riftwalk.name': 'Passo dello Squarcio',
+  'sim.rift.bandForged': 'Anello dello squarcio forgiato: {name}.',
+  'sim.rift.bandGemInserted': 'Gemma dello squarcio inserita in {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Gemma dello squarcio rimossa da {name}: {gem}.',
+  'sim.rift.bandGemTransmuted': 'Gemma dello squarcio trasmutata: {gem} in {result}.',
+  'sim.rift.bandPatternBought': 'Schema dello squarcio acquistato: {name}.',
+  'sim.rift.bandPatternLearned': 'Schema di trasmutazione dello squarcio appreso: {name}.',
+  'sim.rift.bandRankUp':
+    "Rango dell'anello dello squarcio aumentato: {name} è ora di rango {rank}.",
+  'sim.rift.kit.log.corruptionMarked':
+    'La Corruzione Abissale filtra dentro di te. Purificala prima che si rompa!',
+  'sim.rift.kit.log.corruptionRupture':
+    "L'abisso si rompe dentro di te! Purifica subito o continuerà a lacerarti.",
+  'sim.rift.kit.log.duelDraw': 'La sfida finisce in parità.',
+  'sim.rift.kit.log.duelSolo':
+    'La Sfida di Spezzasquarci richiede due giocatori nella stanza. Da solo, ti viene risparmiato il duello.',
+  'sim.rift.kit.log.duelThrown':
+    'Un duello buttato! Siete entrambi Umiliati, e Durgan si fa sprezzante.',
+  'sim.rift.kit.log.duelWon': 'Hai vinto la sfida! La Furia del Campione arde in te.',
+  'sim.rift.kit.log.heartCarried':
+    'Un Cuore Gelato batte nel tuo petto. Passalo prima che si frantumi!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Il tuo riflesso esce dal vuoto accanto a te. Subisce metà dei danni da te: scambiatevi i bersagli con i tuoi alleati!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Il tuo riflesso esce dal vuoto accanto a te. Abbattilo prima che collassi dentro di te!',
+  'sim.rift.kit.log.shadesMend':
+    'Le Ombre Sepolcrali sprofondano in Ossenth e gli risanano le ossa.',
+  'sim.rift.kit.log.skeletonCursed':
+    'La tua carne si stacca. Usa la barra delle ossa: Artiglia gli scagnozzi, proteggi un alleato con un muro o colpiscilo con Scoppio.',
+  'sim.rift.kit.log.softEnrage':
+    'Lo squarcio nutre il suo padrone. La Furia dello Squarcio cresce!',
+  'sim.rift.kit.name.ambush': 'Agguato dal Soffitto',
+  'sim.rift.kit.name.ambushSplash': 'Schizzo di Veleno',
+  'sim.rift.kit.name.boneBurst': 'Scoppio',
+  'sim.rift.kit.name.boneClaw': 'Artiglio',
+  'sim.rift.kit.name.boneWall': "Muro d'Ossa",
+  'sim.rift.kit.name.champion': 'Furia del Campione',
+  'sim.rift.kit.name.charge': 'Carica di Spezzasquarci',
+  'sim.rift.kit.name.corruption': 'Corruzione Abissale',
+  'sim.rift.kit.name.corruptionDetonate': 'Rottura Abissale',
+  'sim.rift.kit.name.corruptionPool': 'Pozza Corrotta',
+  'sim.rift.kit.name.dazed': 'Stordito',
+  'sim.rift.kit.name.discharge': 'Scarica di Calore',
+  'sim.rift.kit.name.divide': 'Divisione Sepolcrale',
+  'sim.rift.kit.name.divideSkeleton': 'Ossa Inquiete',
+  'sim.rift.kit.name.duel': 'Sfida di Spezzasquarci',
+  'sim.rift.kit.name.echo': 'Eco Gelata',
+  'sim.rift.kit.name.emberRain': 'Grandine di Cenere',
+  'sim.rift.kit.name.eruption': 'Eruzione della Forgia',
+  'sim.rift.kit.name.forgeBlast': 'Vampata della Forgia',
+  'sim.rift.kit.name.heart': 'Cuore Gelato',
+  'sim.rift.kit.name.heartHurl': 'Cuore Scagliato',
+  'sim.rift.kit.name.heartPass': 'Passa il Cuore',
+  'sim.rift.kit.name.heartShatter': 'Frantumazione del Cuore',
+  'sim.rift.kit.name.heat': 'Calore della Forgia',
+  'sim.rift.kit.name.humbled': 'Umiliato',
+  'sim.rift.kit.name.overheat': 'Surriscaldato',
+  'sim.rift.kit.name.pounce': 'Balzo di Seta',
+  'sim.rift.kit.name.purify': 'Purifica',
+  'sim.rift.kit.name.reflectionBlow': 'Colpo Riflesso',
+  'sim.rift.kit.name.reflectionCollapse': 'Riflesso Collassante',
+  'sim.rift.kit.name.rimeBreath': 'Soffio di Brina',
+  'sim.rift.kit.name.rimeNova': 'Nova di Brina',
+  'sim.rift.kit.name.scorn': 'Disprezzo di Durgan',
+  'sim.rift.kit.name.selfMirror': 'Specchio del Sé',
+  'sim.rift.kit.name.skeleton': 'Maledizione Scheletrica',
+  'sim.rift.kit.name.skyStrike': 'Caduta dal Cielo',
+  'sim.rift.kit.name.softEnrage': 'Furia dello Squarcio',
+  'sim.rift.kit.name.tentacle': 'Sferzata Abissale',
+  'sim.rift.kit.name.tether': 'Vincolo Fulminante',
+  'sim.rift.kit.name.tetherOverload': 'Sovraccarico del Vincolo',
+  'sim.rift.kit.name.threads': 'Laccio di Seta',
+  'sim.rift.kit.name.undertowWave': 'Onda Frangente',
+  'sim.rift.kit.name.voidShards': 'Schegge del Vuoto',
+  'sim.rift.kit.reflectionOf': 'Riflesso di {name}',
+  'sim.rift.kit.yell.arcaneReflections': 'Affronta il vuoto dentro di te.',
+  'sim.rift.kit.yell.bruteChampion': 'Ah! Un campione degno. Fatti avanti, dunque!',
+  'sim.rift.kit.yell.bruteCharge': 'Non avete scampo!',
+  'sim.rift.kit.yell.bruteDazed': 'Graah! La mia testa!',
+  'sim.rift.kit.yell.bruteDuel': 'Voi due! Combattete per il mio divertimento!',
+  'sim.rift.kit.yell.bruteScorn': 'Codardi! Mi fate perdere tempo.',
+  'sim.rift.kit.yell.bruteSolo': 'Uno solo? Nessuno da metterti contro. Peccato.',
+  'sim.rift.kit.yell.emberEruption': 'Il pavimento della forgia si spacca!',
+  'sim.rift.kit.yell.emberRain': 'Al riparo, o bruciate!',
+  'sim.rift.kit.yell.frostHeart': 'Porta il mio cuore, se ne sopporti il gelo.',
+  'sim.rift.kit.yell.necroDivide': 'Metà di voi mi appartiene già.',
+  'sim.rift.kit.yell.necroSkeleton': 'Liberatevi di quella noiosa carne.',
+  'sim.rift.kit.yell.stormTether': 'Legati dalla tempesta!',
+  'sim.rift.kit.yell.tideCorruption': "L'abisso marcisce dentro di voi.",
+  'sim.rift.kit.yell.tideUndertow': 'Gli abissi vi riportano a casa!',
+  'sim.rift.kit.yell.venomAmbush': 'Guardate in alto, moscerini.',
+  'sim.rift.kit.yell.venomThreads': 'Attenti alla seta.',
+  'sim.rift.riftOccupancyFull':
+    'Questo squarcio può accogliere solo cinque avventurieri alla volta.',
+  'sim.rift.spoilsMailed':
+    'Le tue borse erano piene, perciò i corvi hanno portato il bottino dello squarcio nella tua cassetta postale.',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Tentacolo delle Fauci Profonde',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, il Veggente del Vuoto',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Spezzasquarci',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Sorvegliante delle Ceneri',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, il Vincolato alla Brina',
+  'worldContent.riftBossAliases.rift_boss_necro': "Ossenth, l'Evocatore di Tombe",
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Invocatore di Tempeste',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, le Fauci Profonde',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, la Madre della Seta',
 };

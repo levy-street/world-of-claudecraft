@@ -1436,4 +1436,50 @@ export const table: DeedLocaleTable = {
     desc: 'Ukończ całą Wigilię Dyniowych Świateł: pokonaj Starego Słomochichota, znajdź wszystkie nawiedzone dynie, ukończ każdy sprawunek Hester, zapukaj do wszystkich drzwi i przestrasz mieszkańca w każdym z trzech miast.',
     title: 'Zaprzysiężony Dyniom',
   },
+  dgn_helper_helper: {
+    name: 'Pomocnik',
+    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 10 razy, mając już blokadę łupów tego przebiegu.',
+    title: 'Pomocnik',
+  },
+  dgn_helper_assistant: {
+    name: 'Asystent',
+    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 25 razy, mając już blokadę łupów tego przebiegu.',
+    title: 'Asystent',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Strażnik Przysięgi',
+    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 50 razy, mając już blokadę łupów tego przebiegu.',
+    title: 'Strażnik Przysięgi',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Niosący Światło',
+    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 100 razy, mając już blokadę łupów tego przebiegu.',
+    title: 'Niosący Światło',
+  },
+  dgn_helper_selfless: {
+    name: 'Bezinteresowny',
+    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 250 razy, mając już blokadę łupów tego przebiegu.',
+    title: 'Bezinteresowny',
+  },
+  dgn_riftforged: {
+    name: 'Wykuty w Szczelinie',
+    desc: 'Wykuj swoją pierwszą Obręcz Wykutą w Szczelinie.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Związany z Zaświatem',
+    desc: 'Ulepsz swoją Obręcz Wykutą w Szczelinie do legendarnego Pierścienia Transcendencji.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Nieskazitelny Rezonans',
+    desc: 'Wypełnij wszystkie cztery gniazda Pierścienia Transcendencji klejnotami rangi SS lub wyższej.',
+  },
+  dgn_transcendence: {
+    name: 'Transcendencja',
+    desc: 'Wypełnij wszystkie cztery gniazda Pierścienia Transcendencji klejnotami rangi SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Mistrz Szczeliny',
+    desc: 'Zdobądź czyny Wykuty w Szczelinie, Związany z Zaświatem, Nieskazitelny Rezonans i Transcendencja.',
+    title: 'Mistrz Szczeliny',
+  },
 };
