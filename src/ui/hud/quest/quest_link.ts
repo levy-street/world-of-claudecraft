@@ -14,7 +14,11 @@
 // which answer "is this id safe to encode" once, here, beside the regex that
 // decides it. The raw encoders stay exported for the parser-agreement test only.
 
-import { CHAT_LINK_ID_CLASS, CHAT_LINK_TOKEN_SOURCE } from '../../../sim/chat_item_link';
+import {
+  CHAT_ITEM_LINK_REF_LEN,
+  CHAT_LINK_ID_CLASS,
+  CHAT_LINK_TOKEN_SOURCE,
+} from '../../../sim/chat_item_link';
 
 export type ChatSegment =
   | { kind: 'text'; value: string }
@@ -33,7 +37,7 @@ const CHAT_LINK_RE = new RegExp(CHAT_LINK_TOKEN_SOURCE, 'g');
 // the regex so the two can never answer the question differently, and it is the
 // ONE place the charset is read from (it is written down in chat_item_link.ts).
 const LINKABLE_ID_RE = new RegExp(`^[${CHAT_LINK_ID_CLASS}]+$`);
-const LINK_REF_RE = /^[0-9a-f]{8}$/;
+const LINK_REF_RE = new RegExp(`^[0-9a-f]{${CHAT_ITEM_LINK_REF_LEN}}$`);
 
 export function isLinkableId(id: string): boolean {
   return LINKABLE_ID_RE.test(id);

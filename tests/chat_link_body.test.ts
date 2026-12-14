@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from 'vitest';
 import { chatItemLinkRef, chatLinkInstanceView } from '../src/sim/chat_item_link';
-import { ITEMS } from '../src/sim/data';
+import { ITEMS, QUESTS } from '../src/sim/data';
 import type { ItemDef, ItemInstancePayload } from '../src/sim/types';
+import { questTitle } from '../src/ui/entity_display_core';
 import { itemDisplayName } from '../src/ui/entity_i18n';
 import {
   appendChatMessageBody,
@@ -79,5 +80,49 @@ describe('chat item links render the linked copy', () => {
     expect(chatLinkPlainText(`hi [[i:${BLADE}@${REF}]]`, undefined)).toBe(
       `hi [${itemDisplayName(ITEMS[BLADE])}]`,
     );
+  });
+});
+
+describe('chat quest links open the linked quest', () => {
+  function renderQuest(text: string) {
+    const opened: [string, number | undefined][] = [];
+    const deps: ChatLinkBodyDeps = {
+      doc: document,
+      maskChat: (s) => s,
+      itemTooltip: () => '',
+      attachTooltip: () => {},
+      openLinkedQuest: (questId, fromPid) => opened.push([questId, fromPid]),
+    };
+    const parent = document.createElement('div');
+    appendChatMessageBody(deps, parent, text, 7, undefined);
+    return { parent, opened };
+  }
+  const QUEST = Object.keys(QUESTS)[0];
+
+  it('a known quest is a focusable button that opens with the author pid', () => {
+    const { parent, opened } = renderQuest(`do [[q:${QUEST}]]`);
+    const link = parent.querySelector<HTMLElement>('.chat-quest-link')!;
+    expect(link.textContent).toBe(`[${questTitle(QUEST)}]`);
+    expect(link.getAttribute('role')).toBe('button');
+    expect(link.tabIndex).toBe(0);
+    link.click();
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    link.dispatchEvent(enter);
+    expect(enter.defaultPrevented).toBe(true);
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', cancelable: true }));
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', cancelable: true }));
+    expect(opened).toEqual([
+      [QUEST, 7],
+      [QUEST, 7],
+      [QUEST, 7],
+    ]);
+  });
+
+  it('an unknown or prototype quest id renders as [?]', () => {
+    for (const id of ['no_such_quest', 'constructor']) {
+      const { parent } = renderQuest(`[[q:${id}]]`);
+      expect(parent.querySelector('.chat-quest-link')).toBeNull();
+      expect(parent.textContent).toBe('[?]');
+    }
   });
 });
