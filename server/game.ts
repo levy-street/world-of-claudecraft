@@ -2003,7 +2003,7 @@ export class GameServer {
       jail: (moderator, target, minutes) => this.jailSession(moderator, target, minutes),
       unjail: (moderator, target) => this.unjailSession(moderator, target),
       realmMotd: (actor, command) => this.realmMotd.handle(actor, command),
-      ...gmToolsHost(this.sim, this.clients, (t, c) => this.broadcastSystem(t, c)),
+      ...gmToolsHost(this.sim, this.clients, (t, c) => this.broadcastSystem(t, c), this.social),
     };
   }
 
