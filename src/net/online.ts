@@ -1708,8 +1708,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', this.handleVisibilityChange);
     }
-    // A page leaving on purpose (Alt+F4, the window or tab closed, Quit, a
-    // reload) forfeits a live world PvP fight; see sendLeaving.
+    // A deliberate page close forfeits a live world PvP fight (page_hide_watch.ts).
     this.unwatchPageHide = watchPageHide(() => this.sendLeaving());
     // Inside a Capacitor WebView, document.visibilitychange above is the ONLY
     // signal driving the zombie-socket recovery below, but it is an indirect
@@ -1925,12 +1924,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     }
   }
 
-  // The page is going away on purpose (pagehide: Alt+F4, a closed window or
-  // tab, Quit, a reload). Tells the server so a live world PvP fight is
-  // forfeited, which a bare socket drop no longer does (a network blip must
-  // not kill a player who is still playing). Best effort and idempotent: a
-  // no-op once the session ended (sendLogout already said goodbye) or when the
-  // socket is not open.
+  // The t:'leaving' frame on pagehide; best effort and idempotent (page_hide_watch.ts).
   sendLeaving(): void {
     if (this.sessionEnded || this.ws.readyState !== WebSocket.OPEN) return;
     this.ws.send(JSON.stringify({ t: 'leaving' }));
