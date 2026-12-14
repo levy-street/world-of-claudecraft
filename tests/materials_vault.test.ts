@@ -30,6 +30,7 @@ import {
   vaultMaterialIds,
   vaultStoredCount,
 } from '../src/sim/materials_vault';
+import { RIFT_VAULT_MATERIAL_ITEM_IDS } from '../src/sim/rift/rift_vault_materials';
 import { Sim } from '../src/sim/sim';
 import type { Entity, InvSlot, WorldContent } from '../src/sim/types';
 import { tSim } from '../src/ui/sim_i18n';
@@ -1562,7 +1563,13 @@ describe('the vault material scope', () => {
       const quality = ITEMS[id]?.quality;
       return quality === 'epic' || quality === 'legendary';
     });
-    expect(epicOrBetter).toEqual(['lastflame_core']);
+    // The Rift Forge currency (rift/rift_vault_materials.ts) adds the epic
+    // rift gems by name; outside that list the arm stays exactly one id.
+    const rift = new Set(RIFT_VAULT_MATERIAL_ITEM_IDS);
+    expect(epicOrBetter.filter((id) => !rift.has(id))).toEqual(['lastflame_core']);
+    for (const id of epicOrBetter.filter((id) => rift.has(id))) {
+      expect(id.startsWith('rift_gem_'), id).toBe(true);
+    }
   });
 
   it('no material id collides with an inherited Object.prototype name', () => {
