@@ -1451,4 +1451,50 @@ export const table: DeedLocaleTable = {
     desc: 'Erlebe die gesamte Kürbislichtnacht: Besiege den Alten Thatchgrin, finde alle Spukkürbisse, erledige jeden Auftrag von Hester, klopfe an jede Tür und erschrecke je einen Bewohner in jeder der drei Städte.',
     title: 'der Kürbisgeschworene',
   },
+  dgn_helper_helper: {
+    name: 'Helfer',
+    desc: 'Hilf einer Gruppe 10-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    title: 'der Helfer',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistent',
+    desc: 'Hilf einer Gruppe 25-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    title: 'der Assistent',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Eidwahrer',
+    desc: 'Hilf einer Gruppe 50-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    title: 'der Eidwahrer',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Lichtträger',
+    desc: 'Hilf einer Gruppe 100-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    title: 'der Lichtträger',
+  },
+  dgn_helper_selfless: {
+    name: 'Selbstlos',
+    desc: 'Hilf einer Gruppe 250-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    title: 'der Selbstlose',
+  },
+  dgn_riftforged: {
+    name: 'Rissgeschmiedet',
+    desc: 'Schmiede deinen ersten Rissgeschmiedeten Ring.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Ans Jenseits gebunden',
+    desc: 'Werte deinen Rissgeschmiedeten Ring zum legendären Ring der Transzendenz auf.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Makellose Resonanz',
+    desc: 'Fülle alle vier Fassungen des Rings der Transzendenz mit Edelsteinen des Rangs SS oder höher.',
+  },
+  dgn_transcendence: {
+    name: 'Transzendenz',
+    desc: 'Fülle alle vier Fassungen des Rings der Transzendenz mit Edelsteinen des Rangs SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Meister des Risses',
+    desc: 'Erringe Rissgeschmiedet, Ans Jenseits gebunden, Makellose Resonanz und Transzendenz.',
+    title: 'Meister des Risses',
+  },
 };

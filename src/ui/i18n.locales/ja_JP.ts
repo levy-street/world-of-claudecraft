@@ -134,7 +134,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.dungeonTravel':
     '以下の戦闘情報を確認してから、グループを選ぶか入口へ向かってください。',
   'hudChrome.adventureGuide.raidTravel':
-    'レイドを集め、戦闘情報と入場制限を確認してから入場してください。',
+    'レイドを集め、戦闘情報と戦利品ロックアウトを確認してから入場してください。',
   'hudChrome.adventureGuide.soloTravel': 'ソロ用の冒険です。入口へ向かって開始してください。',
   'hudChrome.adventureGuide.browseOnly': '入口へ向かう',
   'hudChrome.adventureGuide.findGroup': 'グループを探す',
@@ -2131,7 +2131,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.professions.endgamePatternsBodyCollections':
     '従来の装備用型紙は購入ではなくドロップで入手します。従来の消耗品用型紙はヒロイック補給官がヒロイックの印と引き換えに販売し、農業用型紙は両方の経路で手に入ります。一方、坩堝セットの手引書と最後の炎の熱情の製法書は、坩堝のどちらのボスからも、どちらの難易度でもドロップします。共通のドロップ枠はボスごとに30%の確率で発生し、十二種の巻物から一つを等確率で選びます。坩堝の補給官はこれらすべてを核1個で販売しており、運に頼らず選んで入手することもできます。各セットの手引書は技能100で三つのレシピをまとめて教えます。一部を習得済みでも、未習得のレシピだけを補い、消費する巻物は1個です。手引書と製法書は取引できます。',
   'guide.professions.crucibleCollectionsBody':
-    '十一種の坩堝セットは、それぞれ本来の防具種別と役割に合う能力値で胸、腰、足を用意しています。完全化前でも任意の2部位で唯一のセットボーナスが有効になり、3部位ボーナスはありません。各品の初期アイテムレベルは35で、最後の炎の核3個と通常の高品質な採集素材を使います。したがって2部位は核6個で、手引書を購入する場合の費用は別です。基本製作に竜墜の核、日次制限のある中間素材、匠の残り火は不要です。完全化のランク4では主要能力値の配分がアイテムレベル38相当になります。完全化は引き続き週ごとの残り火による進行であり、基本装備の入手と着用とは別です。\n\n対応する製作所で、技能125かつ生存中、ほかの行動をしておらず戦闘外なら、同じセットに属する二つの個体の完全化ランクを交換できます。ランクは複製ではなく交換され、各部位に応じた完全化の能力値ボーナスが適用されます。素材もクールダウンも不要です。両方の品があなたに帰属しますが、固有の名前、エンチャント、製作者の印はそれぞれ元の品に残ります。',
+    '十一種の坩堝セットは、それぞれ本来の防具種別と役割に合う能力値で胸、腰、足を用意しています。完全化前でも任意の2部位で唯一のセットボーナスが有効になり、3部位ボーナスはありません。各品の初期アイテムレベルは35で、最後の炎の核3個と通常の高品質な採集素材を使います。したがって2部位は核6個で、手引書を購入する場合の費用は別です。基本製作に竜墜の核、日次制限のある中間素材、匠の残り火は不要です。完全化のランク4では品全体がアイテムレベル41になり、主要能力値、レーティング、防御力、呪文威力または治癒力がすべてそのアイテムレベルに合わせて上がります。完全化は引き続き週ごとの残り火による進行であり、基本装備の入手と着用とは別です。\n\n対応する製作所で、技能125かつ生存中、ほかの行動をしておらず戦闘外なら、同じセットに属する二つの個体の完全化ランクを交換できます。ランクは複製ではなく交換され、各部位に応じた完全化の能力値ボーナスが適用されます。素材もクールダウンも不要です。両方の品があなたに帰属しますが、固有の名前、エンチャント、製作者の印はそれぞれ元の品に残ります。',
   'guide.profPages.masterworkBodyRaidCollections':
     '製作に成功すればレシピどおりの品ができ、ときにはそれ以上になります。傑作なら同じ品の品質が1段階上がり、製作時に追加能力値が付きます。向上するだけで、劣化はしません。通常製作は従来の装備進行に従い、レイド素材を使う坩堝セットは現行レイド段階での別の選択肢となります。\n\n最高位の名匠鍛造品だけは例外で、同じ傑作の発動を別の形で受け取ります。すでにその製作系統の頂点なので、品質をさらに上げる代わりに完全化ランク1で完成します。生産職ページにある4ランクの道のりの最初の1ランクを無料で得る形です。この時点で能力値そのものは追加されず、発動率と条件は以下と同じです。\n\n確率は公開されています。基礎{base}%、技能がレシピより1段階高いごとに{perTier}%、署名入り素材を使うと{signed}%、特化で{spec}%を加え、高段階の素材でさらに1%から2%増え、合計上限は{cap}%です。能力値を持つ品だけが向上するため、能力値のないコモン品、道具、消耗品では発動しません。休眠中の職から傑作は生まれず、趣味の職では傑作でもレア品質の上限を超えません。\n\n良い仕事には作り手の名が残ります。レア以上の完成品はすべて製作者の署名入りで、採集素材には採集者の署名が付きます。傑作は品質にかかわらず必ず署名されます。署名は来歴であって取引制限ではなく、取引、郵送、ワールドマーケットへの出品は自由です。',
   'guide.profPages.specializationBodyUndiscounted':
@@ -3510,7 +3510,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.removeAccept': 'ランクを削除',
   'hudChrome.guildRanks.promoteTo': '{name} を {rank} に昇格',
   'hudChrome.guildRanks.demoteTo': '{name} を {rank} に降格',
-  'hudChrome.raidLockout.title': 'レイドロックアウト',
+  'hudChrome.raidLockout.title': 'レイド戦利品ロックアウト',
   'hudChrome.raidLockout.allReady': 'すべてのレイドが利用可能',
   'hudChrome.raidLockout.daysHours': '{d}日{h}時間',
   'hudChrome.raidLockout.hoursMinutes': '{h}時間{m}分',
@@ -3639,7 +3639,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '中に戦利品が残っている間はインスタンスをリセットできません。',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'すべてのインスタンスをリセットしますか？',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    '空のインスタンスを放棄し、次の攻略を選択した難易度で最初から始めます。ロックアウトは変わりません。中に誰かが残っている場合や未取得の戦利品がある場合はリセットできません。',
+    '空のインスタンスを放棄し、次の攻略を選択した難易度で最初から始めます。戦利品ロックアウトは変わりません。中に誰かが残っている場合や未取得の戦利品がある場合はリセットできません。',
   'hudChrome.dungeonDifficulty.resetConfirm': 'インスタンスをリセット',
   'hudChrome.dungeonDifficulty.resetCooldown': 'インスタンスをリセットできるのは5分に1回だけです。',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -4289,6 +4289,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay': '発言で会話中です（近くのプレイヤーのみ）。',
   'hudChrome.chatHints.channelsTitle':
     'チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。',
+  'hudChrome.chatHints.channelsRow': '{channel}：{command}',
   'hudChrome.chatHints.cannotSwitch': '現在、{channel}チャンネルでは発言できません。',
   'hudChrome.chatHints.channelsRowJoin': '{channel}：{join} の後に {command}',
   'hudChrome.tutorial.nextTipChat':
@@ -4862,7 +4863,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'character.takeOver': '引き継ぐ',
   'character.inWorldHint': 'すでに世界にいます。別の場所からログアウトするか、引き継いでください。',
   'character.currentLocation': '現在地: {zone}',
-  'character.lockouts': 'ロックアウト（{count}）',
+  'character.lockouts': '戦利品ロックアウト（{count}）',
   'character.lockoutRaids': 'レイド',
   'character.lockoutDungeons': 'ダンジョン',
   'character.lockoutWorldBosses': 'ワールドボス',
@@ -9953,7 +9954,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicRewardsBody':
     'ヒロイックのボスは見知った戦利品を落としますが、強化されており、ツールチップには「ヒロイック」と記されます。さらに各周回の最終ボスは、他では手に入らないエピックを加えます。その最後の一撃は参加者全員にヒロイックの刻印も残します。ハイウォッチの補給官ヴェックスのもとで使う通貨で、彼のカウンターは指輪と首飾りの棚であり、ヒロイックの深みの証以外では何も買えません。',
   'guide.dungeonsPage.heroicLockoutBody':
-    '通常のダンジョンは一日中回れます。ヒロイックは辛抱を求めます。最終ボスの討伐は、その周回にいた全員をそのダンジョンの一日一回のヒロイック攻略に縛り、レイドは難易度ごとに日次のロックアウトを持ちます。稼働中のワールドでは日次のロックアウトはすべて、そのワールド自身の夜間リセット時刻に一斉に解けるので、その時刻の直前に取った攻略と直後に取った攻略は別々の日に落ちます。代わりにブラウザでオフラインで遊べば、ロックアウトは自分の討伐から一日後に切れるだけです。攻略済みの五人周回は、亡骸への走りと戦利品のために、そのパーティ自身には開かれたままなので、そこで得たものから締め出される人はいません。レイドはより厳格です。その討伐に一度縛られると、扉はリセットまで閉じたままで、中へ戻る唯一の道は、まさにその周回で倒れた者による亡骸への走りだけです。ですから生きて外に出たレイダーは、その日は外に出たままです。アリーナを去る前に戦利品を集めてください。これらのロックアウトはいずれもそれを得たキャラクターのものなので、主力での攻略が他のキャラクターを縛ることはありません。',
+    '通常のダンジョンは一日中回れます。ヒロイックは辛抱を求めます。最終ボスを討伐すると、その周回にいた全員にそのヒロイックダンジョンの戦利品ロックアウトがその日のあいだ付き、各レイドは難易度ごとに戦利品ロックアウトを持ちます。日次か週次かはレイドによって異なります。稼働中のワールドでは日次の戦利品ロックアウトはすべて、そのワールド自身の夜間リセット時刻に一斉に解けるので、その時刻の直前に取った攻略と直後に取った攻略は別々の日に落ちます。代わりにブラウザでオフラインで遊べば、戦利品ロックアウトは自分の討伐から一日後に切れるだけです。戦利品ロックアウトが扉を閉ざすことはありません。どのグループとでも助っ人として中へ戻れば、仲間と並んで戦い討伐の功績も得られますが、ロックアウトが解けるまでどのアイテムのロールにも参加できません。まだ戦利品を得られるプレイヤーを手伝って最終ボスまで攻略すれば、その討伐のゴールドも分け合えます。助っ人だけのグループは討伐から何も得られず、ドロップするアイテムはまだロールできるプレイヤーに合わせて調整されます。これらの戦利品ロックアウトはいずれもそれを得たキャラクターのものなので、主力での攻略が他のキャラクターを縛ることはありません。',
   'guide.abilityHook.arcane_intellect':
     '知力を上げて仲間のマナ総量を増やします。プルの前に唱えておきましょう。',
   'guide.abilityHook.arcane_shot': '遠距離からの即時ショットで、手早く追加ダメージを与えます。',
@@ -14197,6 +14198,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.socketMain': 'メインソケット',
   'hudChrome.riftForge.band.socketSecondary': 'サブソケット',
   'hudChrome.riftForge.band.socketEmpty': '空き',
+  'hudChrome.riftForge.band.gemLine': '{name}（{bonus}）',
   'hudChrome.riftForge.band.insertOption': '{name} ({bonus})、エッセンス {fee}',
   'hudChrome.riftForge.band.insertPickAria': 'はめ込む宝石',
   'hudChrome.riftForge.band.insertBtn': 'はめ込む',
@@ -14207,6 +14209,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.rankUpBtn': 'ランクアップ',
   'hudChrome.riftForge.band.rankMax': '最高ランクに到達',
   'hudChrome.riftForge.band.transmuteHeading': '宝石を変成',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name}（{count}）',
   'hudChrome.riftForge.band.transmuteGemAria': '変成する宝石',
   'hudChrome.riftForge.band.transmuteColourAria': '変成後の色',
   'hudChrome.riftForge.band.transmuteColourUnknown': '{colour}（意匠図は未習得）',
@@ -14317,10 +14320,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.roleHealer': 'ヒーラー',
   'hudChrome.finder.roleDps': 'ダメージ',
   'hudChrome.finder.freeRoles': 'ロール自由',
-  'hudChrome.finder.lockoutDaily': '最終ボスにデイリーロックアウト',
-  'hudChrome.finder.lockoutWeekly': '各ボスに週間ロックアウト',
-  'hudChrome.finder.lockoutNone': 'ロックアウトなし',
-  'hudChrome.finder.lockedFor': '約 {minutes} 分ロック中',
+  'hudChrome.finder.lockoutDaily': '最終ボスにデイリー戦利品ロックアウト',
+  'hudChrome.finder.lockoutWeekly': '各ボスに週間戦利品ロックアウト',
+  'hudChrome.finder.lockoutNone': '戦利品ロックアウトなし',
+  'hudChrome.finder.lockedFor': '約 {minutes} 分間戦利品ロック中',
   'hudChrome.finder.attunement': '前提クエストが必要：{quest}',
   'hudChrome.finder.heroicMarks': 'ヒロイックの証：1 人 {count} 個',
   'hudChrome.finder.entrance': '入口：{zone}',
@@ -14794,8 +14797,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '拾ったものはすべて一つの共通の背嚢に入り、バッグを装備することでそれを広げます。バッグウィンドウにはバッグスロットが四つあります。背嚢の中のバッグをクリックすれば空きスロットに差し込めますし、身に着けたバッグはそれぞれ自分の収納を足します。素朴なバッグは安価な商人の品で、より広いものは獣が落とし、最上のものはダンジョンのボスから来るので、持てる量は装備と歩調を合わせて育ちます。積み重ねられる品はどれも、一つのスロットに何個入るかをツールチップに記しているので、ちょっとしたポーションの買い出しがスロット二つ分になることを前もって知ることができます。',
   'guide.gear.bagsTitle': 'バッグと収納容量',
   'guide.glossary.lockoutDef':
-    '最も大きな繰り返し報酬に設けられた一日ごとの上限です。各ヒロイックダンジョンは一日に一回分の攻略報酬を出し、レイドはノーマルとヒロイックを別々に記録し、ワールドボスをルートするとあなたのロックアウトが始まります。攻略済みの5人用ダンジョンはそのパーティに対しては開いたままですが、ロックされたレイドの扉はリセットまで再び開きません。',
-  'guide.glossary.lockoutTerm': 'ロックアウト',
+    '最も大きな繰り返し報酬があなたにドロップする頻度の上限です。各ヒロイックダンジョンでは戦利品を得られる攻略が一日一回、各レイドはノーマルとヒロイックを別々に記録し、ワールドボスをルートするとあなたのロックアウトが始まります。戦利品ロックアウトが扉を閉ざすことはありません。助っ人として周回に参加し、アイテムのロールには加わらずに討伐の功績を得ることはでき、その討伐にまだ戦利品を得られる人がいれば最終ボスのゴールドも分け合えます。',
+  'guide.glossary.lockoutTerm': '戦利品ロックアウト',
   'guide.glossary.metersDef':
     '現在の戦いのパーティ用スコアボードのウィンドウです。与えたダメージ、行った回復、そして誰が最も脅威を抱えているかを、戦闘ごとに記録します。キー割り当て（初期設定はShift+H）で開けます。',
   'guide.glossary.metersTerm': 'ダメージメーター',
@@ -15132,8 +15135,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': '進行中のクエストを完了',
   'devCommand.actions.raid.description': 'ナイスラクシスのレイドアリーナへ直接入ります。',
   'devCommand.actions.raid.label': 'レイドに入る',
-  'devCommand.actions.raidreset.description': '現在のレイドロックアウトを消去します。',
-  'devCommand.actions.raidreset.label': 'レイドロックアウトをリセット',
+  'devCommand.actions.raidreset.description': '現在のレイドの戦利品ロックアウトを消去します。',
+  'devCommand.actions.raidreset.label': 'レイドの戦利品ロックアウトをリセット',
   'devCommand.actions.resource.description': 'マナ、怒り、またはエネルギーを全回復します。',
   'devCommand.actions.resource.label': 'リソースを回復',
   'devCommand.actions.revive.description': '通常の蘇生経路で復活します。',
@@ -18516,7 +18519,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     '仕上がった頂点装備の物語は、そこで終わりではありません。持ち主は、その品を作ったクラフトの技能125があれば、装備を完全化の4つのランクへ歩ませられます。挑戦一回ごとに匠の残り火1個、断たれし精髄1個、プリズムガラスの石座1個を費やし、五回に四回成功します。外れても失うのは素材だけで、品が傷ついたり後戻りしたりすることはありません。最初の挑戦で品は完全化する本人にバインドされるので、売るつもりの品は仕事を始める前に売っておきましょう。完全化された品は元の性能に加えて能力値ボーナスを帯び、そして完全化こそ光輝の注入が待っているものです：エンチャントのページで「完全化品のみ」と記されたただ一つのエンチャントは、それ未満には決して宿りません。',
   'guide.professions.promotionBody':
-    '最後の一歩がオレンジへの昇格で、創造の証書の使い道はこれがすべてです。完全化された品と創造の証書1枚（銘文職の技能125の証文）を用意すれば、その品は自分で名を付けた伝説の品へと昇格します。ここに賽の目はありません：昇格は確定で、能力値はいっさい変わらず、変わるのは名前と色です。証書そのものは取引できるので、書き手と使い手が同じ人である必要はありません。そして一族の上限に加わった一行はここでも生きています：装備できる2つのうち、伝説の名匠鍛造の品は最大1つまでです。',
+    '最後の一歩がオレンジへの昇格で、創造の証書の使い道はこれがすべてです。完全化された品と創造の証書1枚（銘文職の技能125の証文）を用意すれば、その品は自分で名を付けた伝説の品へと昇格します。ここに賽の目はありません：昇格は確定で、能力値はいっさい変わらず、変わるのは名前と色です。証書そのものは取引できるので、書き手と使い手が同じ人である必要はありません。そしてキャラクターが持つ2つの名匠鍛造の品は、どちらも名を持つ伝説にできます。',
   'guide.professions.harvestBodyFamilies':
     '採集はノードで終わらない。倒した獣の多くは、通常の戦利品と並んで、死体から直接素材を採取できる：毛皮、牙、爪、大牙、角、えら、絹糸、毒、布、そして肉。各死体は早い者勝ちで一度だけ採取できる。相互作用キーで取れるのは戦利品だけで、採取は別の選択として、戦利品ウィンドウの「採取」欄から行う。加工できる素材をふたつ以上持つ獣なら、選択はあなたのものだ：その獣が差し出せるすべてを取るか、より少ない素材に集中して、実際に取る分だけはっきりと上のグレードで受け取るか。\n\n標本を宿す系統の獣でレア以上の採取を引き当てると、通常の産出に加えて署名入りの完璧な標本（極上の獣皮、極上の蜘蛛の糸、極上の毒腺、極上の爪、極上の肉のいずれか）も手に入り、功績の書に「申し分なき標本」が刻まれる。採取はどのキャラクターにもでき、訓練も要らない。手持ちの採集道具はどの職のものであれ、このレア以上の判定を後押しする。',
   'guide.professions.toolEffectsBody':
@@ -22680,7 +22683,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '新しい契約まで{time}',
   'hudChrome.guildHall.resetSoon': '新しい契約は次の週次リセットで',
   'hudChrome.guildHall.contractsIntro':
-    '契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接バッグに届く。',
+    '契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接あなたに支払われる。',
   'hudChrome.guildHall.kinds.boss': '討伐依頼',
   'hudChrome.guildHall.kinds.heroic': 'ヒロイック踏破',
   'hudChrome.guildHall.kinds.task': '遂行',
@@ -22733,7 +22736,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '報酬：{reward}',
   'hudChrome.guildHall.board.stamp': '封印済み',
   'hudChrome.guildHall.board.sealsTip':
-    '燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられている。',
+    '燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられた通貨で、バッグの枠を使わない。',
   'hudChrome.guildHall.shop.stockLabel': 'ギャリック・ホルトの品揃え',
   'hudChrome.guildHall.shop.kindMount': 'マウント',
   'hudChrome.guildHall.shop.kindSword': '剣の外見',

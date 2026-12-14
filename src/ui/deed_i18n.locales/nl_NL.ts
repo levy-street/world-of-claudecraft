@@ -1444,4 +1444,50 @@ export const table: DeedLocaleTable = {
     desc: 'Voltooi heel Pompoenlichtavond: versla Oude Thatchgrin, vind alle Spookpompoenen, voltooi elk klusje van Hester, klop bij elke deur aan en laat in elk van de drie steden een inwoner schrikken.',
     title: 'de Pompoengezworene',
   },
+  dgn_helper_helper: {
+    name: 'Helpende Hand',
+    desc: 'Help een groep 10 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    title: 'Helpende Hand',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistent',
+    desc: 'Help een groep 25 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    title: 'Assistent',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Eedhouder',
+    desc: 'Help een groep 50 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    title: 'Eedhouder',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Lichtdrager',
+    desc: 'Help een groep 100 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    title: 'Lichtdrager',
+  },
+  dgn_helper_selfless: {
+    name: 'Onbaatzuchtig',
+    desc: 'Help een groep 250 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    title: 'Onbaatzuchtige',
+  },
+  dgn_riftforged: {
+    name: 'Riftgesmeed',
+    desc: 'Smeed je eerste Riftgesmede Band.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Verbonden met het Voorbij',
+    desc: 'Verbeter je Riftgesmede Band tot de legendarische Ring der Transcendentie.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Feilloze Resonantie',
+    desc: 'Vul alle vier de sockets van de Ring der Transcendentie met juwelen van rang SS of hoger.',
+  },
+  dgn_transcendence: {
+    name: 'Transcendentie',
+    desc: 'Vul alle vier de sockets van de Ring der Transcendentie met juwelen van rang SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Meester van de Rift',
+    desc: 'Verdien Riftgesmeed, Verbonden met het Voorbij, Feilloze Resonantie en Transcendentie.',
+    title: 'Meester van de Rift',
+  },
 };

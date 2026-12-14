@@ -1769,7 +1769,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '从地下探险入口进入。在当地告示板选择层级；不支持自动匹配。',
   'hudChrome.adventureGuide.dungeonTravel': '查看下方的首领战介绍，然后选择队伍或前往入口。',
   'hudChrome.adventureGuide.raidTravel':
-    '集合团队，查看首领战介绍，并在进入前检查你的副本锁定状态。',
+    '集合团队，查看首领战介绍，并在进入前检查你的战利品锁定状态。',
   'hudChrome.adventureGuide.soloTravel': '单人冒险。前往入口即可开始。',
   'hudChrome.adventureGuide.browseOnly': '前往入口',
   'hudChrome.adventureGuide.findGroup': '寻找队伍',
@@ -3676,7 +3676,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.professions.endgamePatternsBodyCollections':
     '旧有的装备图样只能通过掉落获得；旧有的消耗品图样由英雄军需官以英雄印记出售，农耕图样则兼有两条获取路线。熔炉套装手册与末焰热忱配方改由熔炉的任一首领在任一难度下掉落。它们共用一个掉落组，每个首领有30%几率掉落其中一张，十二张卷轴等概率被选中。熔炉军需官也以每张1个末焰之核的价格出售全部卷轴，为等待幸运掉落提供确定的替代途径。每本套装手册在技能100时教授该套装全部三个配方。若已学过其中部分配方，使用手册只补齐未学内容，并只消耗一张卷轴。手册和附魔配方均可交易。',
   'guide.professions.crucibleCollectionsBody':
-    '十一种熔炉套装均按各自的原生护甲类型与职责属性提供胸部、腰部和脚部装备。任意两件即可激活唯一的套装加成，无须先臻至完美；没有三件套加成。每件基础物品为物品等级35，需3个末焰之核和普通的高品级采集材料，因此两件共需6个核心，另可选择付费购买手册。基础制作不需要坠龙核心、每日限次的中间材料或匠人余烬。达到臻至完美第四阶时，主属性预算提升至物品等级38。臻至完美仍沿用每周余烬进度，与获取并穿戴基础装备相互独立。\n\n在对应制作站旁，相关技能达到125且存活、空闲、脱离战斗时，可交换同一套装内两件物品的臻至完美阶数。阶数是互换而非复制，每个槽位应用自身的完美属性加成。交换不消耗材料，也没有冷却时间。两件物品都会与你绑定；各自名称、附魔与制作者印记仍保留在原物品上。',
+    '十一种熔炉套装均按各自的原生护甲类型与职责属性提供胸部、腰部和脚部装备。任意两件即可激活唯一的套装加成，无须先臻至完美；没有三件套加成。每件基础物品为物品等级35，需3个末焰之核和普通的高品级采集材料，因此两件共需6个核心，另可选择付费购买手册。基础制作不需要坠龙核心、每日限次的中间材料或匠人余烬。达到臻至完美第四阶时，整件装备提升至物品等级41：主属性、评分、护甲以及法术强度或治疗强度都会随之提升到该物品等级。臻至完美仍沿用每周余烬进度，与获取并穿戴基础装备相互独立。\n\n在对应制作站旁，相关技能达到125且存活、空闲、脱离战斗时，可交换同一套装内两件物品的臻至完美阶数。阶数是互换而非复制，每个槽位应用自身的完美属性加成。交换不消耗材料，也没有冷却时间。两件物品都会与你绑定；各自名称、附魔与制作者印记仍保留在原物品上。',
   'guide.profPages.masterworkBodyRaidCollections':
     '每次成功制作都会得到配方承诺的成品，有时还会更好：杰作会将同一物品的品质提升一级，并在制作时赋予额外属性。它只会提升，不会降级。普通制作沿用既有装备阶梯；由团队副本材料支持的熔炉套装则在当前团队副本层级提供独立的替代选择。\n\n巅峰大师锻造制品是唯一例外，同一次杰作触发会带来不同回报。巅峰物品已经位于本身路线的顶端，无法再提升品质，因此杰作会让物品直接获得臻至完美第一阶，即专业页面所述四阶进度中的免费第一阶。制作时不会直接增加属性，触发几率与条件如下。\n\n几率公开透明：基础{base}%，技能每高于配方一层加{perTier}%，使用任意署名材料加{signed}%，专精后加{spec}%，更高阶材料再加1%至2%，总上限为{cap}%。只有具有实际属性的物品才能提升，因此无属性的普通物品、工具和消耗品都不会触发；休眠专业不会产出杰作，业余专业的杰作品质也不能超过精良上限。\n\n佳作会记住制作者。每一件精良及以上的成品都会署名，标明“制作者”；采集材料则标明“采集者”。杰作无论品质如何总会署名。署名记录来源，并非锁定物品：署名商品仍可自由交易、邮寄和在世界市场上架。',
   'guide.profPages.specializationBodyUndiscounted':
@@ -5010,7 +5010,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.removeAccept': '移除阶级',
   'hudChrome.guildRanks.promoteTo': '将 {name} 晋升为 {rank}',
   'hudChrome.guildRanks.demoteTo': '将 {name} 降为 {rank}',
-  'hudChrome.raidLockout.title': '团队副本锁定',
+  'hudChrome.raidLockout.title': '团队副本战利品锁定',
   'hudChrome.raidLockout.allReady': '所有团队副本就绪',
   'hudChrome.raidLockout.daysHours': '{d}天{h}小时',
   'hudChrome.raidLockout.hoursMinutes': '{h}小时{m}分',
@@ -5129,7 +5129,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.dungeonDifficulty.resetLoot': '副本内仍有战利品时无法重置。',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': '重置所有副本？',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    '此操作会放弃你的空置副本，让下一次挑战以所选难度重新开始。锁定不会改变。若仍有人在里面，或有未拾取的战利品，则无法重置。',
+    '此操作会放弃你的空置副本，让下一次挑战以所选难度重新开始。战利品锁定不会改变。若仍有人在里面，或有未拾取的战利品，则无法重置。',
   'hudChrome.dungeonDifficulty.resetConfirm': '重置副本',
   'hudChrome.dungeonDifficulty.resetCooldown': '每5分钟只能重置一次副本。',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -5749,6 +5749,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': '现在在{channel}频道发言。输入 /s 可切回“说”。',
   'hudChrome.chatHints.switchedSay': '现在在“说”频道发言（仅附近玩家可见）。',
   'hudChrome.chatHints.channelsTitle': '聊天频道：在消息开头输入对应命令，或选择一个聊天标签。',
+  'hudChrome.chatHints.channelsRow': '{channel}：{command}',
   'hudChrome.chatHints.cannotSwitch': '你现在无法在{channel}频道发言。',
   'hudChrome.chatHints.channelsRowJoin': '{channel}：先输入 {join}，再用 {command}',
   'hudChrome.tutorial.nextTipChat':
@@ -6281,7 +6282,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'character.takeOver': '接管',
   'character.inWorldHint': '已在世界中。请在别处登出，或接管会话。',
   'character.currentLocation': '当前位置：{zone}',
-  'character.lockouts': '锁定（{count}）',
+  'character.lockouts': '战利品锁定（{count}）',
   'character.lockoutRaids': '团队副本',
   'character.lockoutDungeons': '地下城',
   'character.lockoutWorldBosses': '世界首领',
@@ -11431,7 +11432,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     '在队伍占用副本之前先选好难度：输入 /dungeon heroic，或在自己的头像菜单中选择“设置地下城难度”。独自一人时由你自己设定；在队伍中只有队长可以设定，而这一选择对所有人生效并在门口锁定，因此一段副本会始终保持它被占用时的样子。',
   'guide.dungeonsPage.heroicLockoutBody':
-    '普通地下城可以整天地跑。英雄难度则要求耐心：最终首领的击杀会把这趟副本中的所有人限制为该地下城每天一次英雄通关，而团队副本对每种难度各保有一份每日锁定。在联机的国度上，所有每日锁定都会在该国度自己的夜间重置时刻一并解除，因此在那个时刻之前不久完成的一趟，与刚过之后完成的一趟，会落在两个不同的日子里；若改在浏览器中离线游玩，锁定则只是在你自己击杀之后一天到期。已经通关的五人副本仍对它自己的队伍开放，可用于跑尸和拾取，因此没有人会被挡在自己在那里挣得的收获之外。团队副本更为严格：一旦它的击杀锁定了你，门便会关闭直到重置，而唯一回到里面的途径，是由恰好在那趟锁定他们的副本中倒下的人跑尸带入，因此活着走出去的团队成员，就是这一天都走出去了。离开竞技场之前请收齐你的战利品。这些锁定各自属于挣得它的那个角色，因此在主力角色上的一次通关，并不妨碍你其他角色的自由。',
+    '普通地下城可以整天地跑。英雄难度则要求耐心：最终首领被击杀后，这趟副本中的所有人当天都会获得该英雄地下城的战利品锁定，而每个团队副本对每种难度各保有一份战利品锁定，视副本而定为每日或每周。在联机的国度上，所有每日战利品锁定都会在该国度自己的夜间重置时刻一并解除，因此在那个时刻之前不久完成的一趟，与刚过之后完成的一趟，会落在两个不同的日子里；若改在浏览器中离线游玩，战利品锁定则只是在你自己击杀之后一天到期。战利品锁定从不会把门关上。以协助者身份随任何队伍重新进入，你都能与他们并肩作战并获得击杀记录，但在锁定解除之前，你不能对任何物品掷骰。帮助一名仍可拾取的玩家打过这趟副本的最终首领，你也能分得这次击杀的金币；全部由协助者组成的队伍从击杀中一无所获，掉落的物品也按仍可掷骰的玩家来调整。这些战利品锁定各自属于挣得它的那个角色，因此在主力角色上的一次通关，并不妨碍你其他角色的自由。',
   'guide.dungeonsPage.heroicRewardsBody':
     '英雄难度的首领掉落你熟悉的战利品，只是经过升级并在提示中标注为“英雄”，而每段副本的最终首领还会额外掉落别处找不到的史诗物品。那最后一次击杀也会为每位参与者留下英雄印记：一种在高瞭的军需官维克斯处使用的货币，他的柜台是一排戒指和吊坠，除了来自英雄深处的证明之外，别无他物能够购得。',
   'guide.dungeonsPage.heroicRewardsTitle': '英雄徽记与升级版战利品',
@@ -15131,6 +15132,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.socketMain': '主插槽',
   'hudChrome.riftForge.band.socketSecondary': '副插槽',
   'hudChrome.riftForge.band.socketEmpty': '空',
+  'hudChrome.riftForge.band.gemLine': '{name}（{bonus}）',
   'hudChrome.riftForge.band.insertOption': '{name} ({bonus})，{fee} 精华',
   'hudChrome.riftForge.band.insertPickAria': '要镶嵌的宝石',
   'hudChrome.riftForge.band.insertBtn': '镶嵌',
@@ -15139,6 +15141,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.rankUpBtn': '升级',
   'hudChrome.riftForge.band.rankMax': '已达最高等级',
   'hudChrome.riftForge.band.transmuteHeading': '转化宝石',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name}（{count}）',
   'hudChrome.riftForge.band.transmuteGemAria': '要转化的宝石',
   'hudChrome.riftForge.band.transmuteColourAria': '要转化成的颜色',
   'hudChrome.riftForge.band.transmuteColourUnknown': '{colour}（尚未学会设计图）',
@@ -15248,10 +15251,10 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.roleHealer': '治疗',
   'hudChrome.finder.roleDps': '输出',
   'hudChrome.finder.freeRoles': '不限职责',
-  'hudChrome.finder.lockoutDaily': '最终首领每日锁定',
-  'hudChrome.finder.lockoutWeekly': '每个首领每周锁定',
-  'hudChrome.finder.lockoutNone': '无锁定',
-  'hudChrome.finder.lockedFor': '锁定约 {minutes} 分钟',
+  'hudChrome.finder.lockoutDaily': '最终首领每日战利品锁定',
+  'hudChrome.finder.lockoutWeekly': '每个首领每周战利品锁定',
+  'hudChrome.finder.lockoutNone': '无战利品锁定',
+  'hudChrome.finder.lockedFor': '战利品锁定约 {minutes} 分钟',
   'hudChrome.finder.attunement': '需要完成前置任务：{quest}',
   'hudChrome.finder.heroicMarks': '英雄徽记：每人 {count} 枚',
   'hudChrome.finder.entrance': '入口：{zone}',
@@ -15693,8 +15696,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '你捡到的一切都装在同一个背囊里，而你通过装备背包来扩充它。你的背包窗口有四个背包栏位：点击背囊中的一个背包，即可把它塞进空着的栏位，你所背的每个背包都会加上它自己的空间。简朴的背包是廉价的商人货，更宽敞的从野兽身上掉落，最精良的则来自地下城首领，因此你的负重空间会与装备同步成长。任何可堆叠之物都会在提示中标明一个栏位能放多少，你正是借此提前知道，一次像样的药水采买将会占去你两个栏位。',
   'guide.gear.bagsTitle': '包袋与负重空间',
   'guide.glossary.lockoutDef':
-    '对最丰厚的可重复奖励设下的每日上限。每个英雄地下城每天只结算一次通关，团队副本的普通与英雄难度分别计算，而拾取世界首领便会开始你自己的锁定。已通关的五人副本对其原队伍仍保持开放；被锁上的团队副本之门要等到重置才会重新打开。',
-  'guide.glossary.lockoutTerm': '副本锁定',
+    '限制最丰厚的可重复奖励为你掉落的频率。每个英雄地下城每天给你一次可拾取的通关，每个团队副本的普通与英雄难度分别计算，而拾取世界首领便会开始你自己的锁定。战利品锁定从不挡住大门：你仍可以协助者身份加入副本并获得击杀记录，但不能对任何物品掷骰；只要这次击杀中有人仍可拾取，你就能分得最终首领的金币。',
+  'guide.glossary.lockoutTerm': '战利品锁定',
   'guide.glossary.metersDef':
     '当前战斗的小队记分板窗口：造成的伤害、完成的治疗，以及谁承受着最高威胁，均按遭遇战分别记录。用其快捷键打开（默认为 Shift+H）。',
   'guide.glossary.metersTerm': '伤害统计',
@@ -16014,8 +16017,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': '完成进行中的任务',
   'devCommand.actions.raid.description': '直接进入尼思拉克西斯竞技场。',
   'devCommand.actions.raid.label': '进入团队副本',
-  'devCommand.actions.raidreset.description': '清除当前团队副本锁定。',
-  'devCommand.actions.raidreset.label': '重置团队副本锁定',
+  'devCommand.actions.raidreset.description': '清除当前团队副本战利品锁定。',
+  'devCommand.actions.raidreset.label': '重置团队副本战利品锁定',
   'devCommand.actions.resource.description': '补满法力、怒气或能量。',
   'devCommand.actions.resource.label': '恢复资源',
   'devCommand.actions.revive.description': '通过正常复活流程复活。',
@@ -19270,7 +19273,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     '一件做好的顶级装备并不是它故事的终点。它的主人只要在做出它的那门手艺上有 125 点技能，就能带着这件装备走完臻至完美的四个等级。每次尝试花费一枚匠人余烬、一份断裂精华和一个棱晶琉璃镶座，五次里成功四次；失手只损失材料，别无其他，装备永远不会受损或倒退。第一次尝试就会把装备绑定给臻至它的人，所以打算出售的副本要在动工之前卖掉。臻至完美的装备在原有基础上带有属性加成，而臻至完美正是莹光灌注所等待的：附魔页面上标着"仅限臻至完美"的那一件附魔，非它不落。',
   'guide.professions.promotionBody':
-    '最后一步是橙色晋升，而这正是造物契据的全部用途。带上一件臻至完美的装备和一份造物契据（铭文师的 125 技能文书），这份副本就会晋升为一件由你亲自命名的传说装备。这里没有任何掷骰：晋升是确定性的，属性完全不变，变的只是名字和颜色。契据本身可以交易，所以书写者与佩戴者不必是同一个人；而家族上限多出的那一行依然生效：角色穿戴的两件之中，传说品质的大师锻造装备同时至多一件。',
+    '最后一步是橙色晋升，而这正是造物契据的全部用途。带上一件臻至完美的装备和一份造物契据（铭文师的 125 技能文书），这份副本就会晋升为一件由你亲自命名的传说装备。这里没有任何掷骰：晋升是确定性的，属性完全不变，变的只是名字和颜色。契据本身可以交易，所以书写者与佩戴者不必是同一个人；一个角色的两件大师锻造装备都可以成为自行命名的传说装备。',
   'guide.professions.harvestBodyFamilies':
     '采集并不止步于资源节点。许多被击杀的野兽都可以被采集一次，先到先得：兽皮、尖牙、利爪、獠牙、兽角、鱼鳃、丝线、毒液、布料与兽肉，与它的普通战利品一并直接取自尸体。互动键只会拾取战利品；采集是另一项选择，需在战利品窗口的“采集”一栏中进行。当一头野兽身上不止一种可用材料时，如何取舍便由你决定：把它能给的全部取走，或专注于更少的材料，换取你所取之物明显更精细的品级。\n\n在能产出标本的族群身上掷出精良或更高的采集品质时，除普通产出之外还会额外获得一件署名的完美标本（一块Pristine Hide、一份Pristine Silk、一枚Pristine Venom Gland、一只Pristine Claw或一份Prime Cut），并在你的功绩之书中记下A Perfect Specimen。任何角色都可以采集，无需训练；而你拥有的任何采集工具，无论属于哪一门行业，都会计入最上等材料的判定。',
   'guide.professions.toolEffectsBody':
@@ -23168,7 +23171,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '{time}后发布新契约',
   'hudChrome.guildHall.resetSoon': '下次每周重置时发布新契约',
   'hudChrome.guildHall.contractsIntro':
-    '每周三份契约，王国中的每位冒险者看到的都一样。无需签署：完成其中一份，它的印章就会直接放进你的背包，每周一次。',
+    '每周三份契约，王国中的每位冒险者看到的都一样。无需签署：完成其中一份，它的印章就会直接支付给你，每周一次。',
   'hudChrome.guildHall.kinds.boss': '悬赏',
   'hudChrome.guildHall.kinds.heroic': '英雄通关',
   'hudChrome.guildHall.kinds.task': '执行',
@@ -23216,7 +23219,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '奖励：{reward}',
   'hudChrome.guildHall.board.stamp': '已盖印',
   'hudChrome.guildHall.board.sealsTip':
-    '灯火印章由灯火大厅的每周契约发放，只能在军需官加里克·霍尔特处使用。它们与你绑定。',
+    '灯火印章由灯火大厅的每周契约发放，只能在军需官加里克·霍尔特处使用。它们是与你绑定的货币，不占背包空间。',
   'hudChrome.guildHall.shop.stockLabel': '加里克·霍尔特的货品',
   'hudChrome.guildHall.shop.kindMount': '坐骑',
   'hudChrome.guildHall.shop.kindSword': '剑的外观',

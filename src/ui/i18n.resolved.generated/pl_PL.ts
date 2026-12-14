@@ -12,8 +12,8 @@ import type { EnTranslations } from '../i18n.catalog';
 
 export const pl_PL: EnTranslations = {
   "riftwalk": {
-    "name": "Riftwalk",
-    "description": "Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown."
+    "name": "Krok przez Szczelinę",
+    "description": "Rzuć Krok przez Szczelinę, aby wrócić do Kuźni Szczeliny na Łące Straży na Dalekim Wybrzeżu. Miej obręcz założoną i pozostań poza walką. Rzucanie: 10 sek. Odnowienie: 15 min."
   },
   "referralCards": {
     "title": "Zaproś znajomego",
@@ -298,8 +298,8 @@ export const pl_PL: EnTranslations = {
         "description": "Wejdź bezpośrednio na arenę Nythraxis."
       },
       "raidreset": {
-        "label": "Zresetuj blokadę rajdu",
-        "description": "Wyczyść bieżące blokady rajdu."
+        "label": "Zresetuj blokady łupów w rajdach",
+        "description": "Wyczyść bieżące blokady łupów w rajdach."
       },
       "bot": {
         "label": "Przywołaj bota społecznościowego",
@@ -528,7 +528,7 @@ export const pl_PL: EnTranslations = {
       "delve": "Wyprawa",
       "delveTravel": "Wejdź przez wejście do wyprawy. Wybierz poziom przy miejscowej tablicy; automatyczne dobieranie graczy jest niedostępne.",
       "dungeonTravel": "Przejrzyj poniższe starcia, a następnie wybierz grupę lub udaj się do wejścia.",
-      "raidTravel": "Zbierz rajd, przejrzyj starcia i sprawdź swoją blokadę przed wejściem.",
+      "raidTravel": "Zbierz rajd, przejrzyj starcia i sprawdź swoją blokadę łupów przed wejściem.",
       "soloTravel": "Przygoda dla jednej osoby. Udaj się do wejścia, aby rozpocząć.",
       "browseOnly": "Udaj się do wejścia",
       "findGroup": "Znajdź grupę",
@@ -855,7 +855,7 @@ export const pl_PL: EnTranslations = {
       "seals": "Pieczęcie Latarni: {count}",
       "resetIn": "Nowe kontrakty za {time}",
       "resetSoon": "Nowe kontrakty przy następnym tygodniowym resecie",
-      "contractsIntro": "Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie trafią prosto do twoich toreb, raz w tygodniu.",
+      "contractsIntro": "Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie zostaną ci wypłacone od razu, raz w tygodniu.",
       "kinds": {
         "boss": "Nagroda za głowę",
         "heroic": "Ukończenie heroiczne",
@@ -904,7 +904,7 @@ export const pl_PL: EnTranslations = {
         "cardProgress": "{done}/{total} w tym tygodniu",
         "rewardLine": "Nagroda: {reward}",
         "stamp": "Zapieczętowane",
-        "sealsTip": "Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. Są przypisane do ciebie."
+        "sealsTip": "Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. To waluta przypisana do ciebie, która nie zajmuje miejsca w plecaku."
       },
       "shop": {
         "stockLabel": "Oferta Garricka Holta",
@@ -996,30 +996,30 @@ export const pl_PL: EnTranslations = {
       "promptCloserEffigy": "Podejdź w zasięg Słomianego Nadzorcy, odległość {yards} jardów"
     },
     "extraAction": {
-      "label": "Extra Action",
+      "label": "Dodatkowa akcja",
       "tooltip": {
-        "rift_purify": "Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.",
-        "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
-        "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
-        "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
-        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.",
-        "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
+        "rift_purify": "Kanałuj przez {seconds} sek., aby opróżnić swój pasek Otchłannego Skażenia, kiedy tylko zechcesz (wymaga co najmniej {purifyMin}). Zmyte skażenie zbiera się w kałużę tam, gdzie stoisz, na {poolSec} sek. i rani oraz skaża każdego, kto w niej stoi, więc wybierz miejsce rozważnie. Podczas kanałowania nie możesz atakować ani rzucać zaklęć, a ruch lub ogłuszenie je przerywa. Pasek zapełnia się sam przez całą walkę, szybciej w kałuży; gdy jest pełny, pozostaje pełny i pęka w tobie co {rupturePulse} sek., dopóki nie użyjesz Oczyszczenia.",
+        "rift_heart_pass": "Rzuć Zamarznięte Serce do wskazanego sojusznika w promieniu {passRange} jardów albo do najbliższego sojusznika, jeśli twój cel nim nie jest. Gdy żaden sojusznik nie jest w zasięgu, roztrzaskuje najbliższe Zamarznięte Echo (oba pękają), a gdy nie ma też echa, ciskasz nim w Kaelvyra: zostaje ogłuszony na {hurlStun} sek., traci {hurlPct}% swojego maksymalnego zdrowia, a serce wraca do ciebie {lodgeSec} sek. później. Nie można go rzucić w ciągu pierwszych {passLock} sek. po tym, jak do ciebie trafi. Każde podanie trwale je oziębia, a serce trzymane zbyt długo roztrzaskuje się na wszystkich.",
+        "rift_bone_claw": "Rozszarp przywołanego sługę w promieniu {clawRange} jardów (twój cel, w przeciwnym razie najbliższy) za {clawPct}% jego maksymalnego zdrowia. Gdy celem jest Ossenth albo żaden sługa nie jest w zasięgu, szarpie zamiast tego jego za {clawBossPct}% jego maksymalnego zdrowia. Odnowienie: {cooldown} sek. Pozostałe ataki szkieletu nie zadają obrażeń.",
+        "rift_bone_wall": "Wznieś ścianę kości wokół wskazanego sojusznika w promieniu {wallRange} jardów albo najbardziej rannego: pochłania obrażenia równe {wallPct}% maksymalnego zdrowia tego sojusznika przez {wallSec} sek. Odnowienie: {cooldown} sek.",
+        "rift_bone_burst": "Roztrzaskaj własne kości i natychmiast wróć do żywej postaci, z dowolnego miejsca. Gdy Przywoływacz Grobów jest w promieniu {burstRange} jardów, rozprysk zadaje mu też {burstPct}% jego maksymalnego zdrowia; z dalszej odległości tylko łamie klątwę.",
+        "rift_heat_discharge": "Wlej cały swój Żar Kuźni w Nadzorcę jednym wybuchem ognia: przy pełnym żarze zadaje mniej więcej tyle, ile twoje własne obrażenia z {heatSec} sek., mniej przy niższym żarze. Wymaga co najmniej {heatMin} żaru. Żar rośnie podczas walki i dodaje do {heatPct}% do twoich obrażeń; przy {heatMax} pali cię co sekundę za {burnPct}% twojego maksymalnego zdrowia."
       }
     },
     "boneForm": {
-      "title": "Skeleton Form",
-      "remaining": "Flesh returns in {seconds} sec"
+      "title": "Postać szkieletu",
+      "remaining": "Ciało wraca za {seconds} sek."
     },
     "riftDuel": {
-      "countdown": "Fight in {seconds}",
-      "fight": "Fight!",
-      "timer": "{seconds} sec",
-      "winner": "{name} wins!",
-      "winnerYou": "You win!",
-      "draw": "A draw!",
-      "thrown": "Thrown duel! Both Humbled",
-      "hint": "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
-      "staminaAria": "{name}: {value} of {max} stamina"
+      "countdown": "Walka za {seconds}",
+      "fight": "Walcz!",
+      "timer": "{seconds} sek.",
+      "winner": "{name} wygrywa!",
+      "winnerYou": "Wygrywasz!",
+      "draw": "Remis!",
+      "thrown": "Oddany pojedynek! Oboje Upokorzeni",
+      "hint": "Wygraj pojedynek albo zadaj rywalowi więcej obrażeń w ciągu {seconds} sek. i nie przestawaj używać zdolności: jeśli któreś z was stoi bezczynnie, oboje zostajecie Upokorzeni, a Durgan rośnie w siłę. Zwycięzca zyskuje Furię Czempiona. Po zakończeniu oboje leczycie się o {heal}%.",
+      "staminaAria": "{name}: {value} z {max} wytrzymałości"
     },
     "vehicle": {
       "title": "Armata Północnego Posterunku",
@@ -1978,7 +1978,7 @@ export const pl_PL: EnTranslations = {
       "nextTipQuestLog": "Otwórz dziennik zadań ({key}), aby znaleźć następne zadanie w pobliżu.",
       "nextTipMap": "Sprawdź mapę świata ({key}), aby zobaczyć, gdzie czekają zadania.",
       "nextTipSocial": "Otwórz Społeczność ({key}), aby znaleźć grupę do trudniejszych walk.",
-      "nextTipChat": "Press {key} to chat. Start a message with /p for your party or /general for General."
+      "nextTipChat": "Naciśnij {key}, aby pisać na czacie. Zacznij wiadomość od /p, aby pisać do drużyny, lub od /general, aby pisać na kanale Ogólny."
     },
     "bootcamp": {
       "title": "Pierwsze kroki",
@@ -2265,7 +2265,7 @@ export const pl_PL: EnTranslations = {
       "demoteTo": "Zdegraduj {name} do {rank}"
     },
     "raidLockout": {
-      "title": "Blokady rajdów",
+      "title": "Blokady łupów w rajdach",
       "allReady": "Wszystkie rajdy gotowe",
       "daysHours": "{d}d {h}h",
       "hoursMinutes": "{h}h {m}m",
@@ -2274,7 +2274,7 @@ export const pl_PL: EnTranslations = {
       "lockedToast": "Jesteś przypisany do rajdu {raid}. Odblokowanie za {time}.",
       "heroicName": "Heroiczny {name}",
       "heroicLocked": "Jesteś przypisany do heroicznego {name}.",
-      "helperEntry": "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items."
+      "helperEntry": "Masz już blokadę łupów tego przebiegu: możesz pomagać i dzielić się złotem, ale nie będziesz losować przedmiotów."
     },
     "practiceDps": {
       "title": "Manekin treningowy",
@@ -2575,9 +2575,9 @@ export const pl_PL: EnTranslations = {
       "targetPrev": "Przełączaj cel wstecz",
       "discord": "Discord",
       "bgFlag": "Akcja flagi pola bitwy",
-      "extraAction": "Extra Action Button",
-      "extraAction2": "Extra Action Button 2",
-      "extraAction3": "Extra Action Button 3",
+      "extraAction": "Przycisk Dodatkowej Akcji",
+      "extraAction2": "Przycisk Dodatkowej Akcji 2",
+      "extraAction3": "Przycisk Dodatkowej Akcji 3",
       "friendlyNameplates": "Przełącz plakietki sojuszników",
       "sheathe": "Schowaj/Wyciągnij Broń",
       "hideInterface": "Ukryj interfejs",
@@ -3651,23 +3651,23 @@ export const pl_PL: EnTranslations = {
       "hint": "Znajdź grunt pokazywany na mapie, stań na X i użyj mapy ponownie, aby kopać. Zakopane skarby otwierają się dla ciebie i twojej drużyny.",
       "upgradeNote": "Przerysowanie go jako mapę {rarity} wymaga {inks} Kartogarfa Atrament (posiadasz {held}). Kwatermistrzowie frakcji to sprzedają.",
       "upgradeMaxed": "Żaden kartograf nie mógł tego ulepszyć.",
-      "followed": "You are following this map. Its X lies in {zone}.",
-      "setAside": "You set this map aside. Its X still lies in {zone}.",
-      "switchWait": "You can switch to another treasure map in {time}.",
-      "restWait": "You need to rest for {time} before going on another treasure hunt.",
-      "hoardOpenRefusal": "Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.",
-      "openHoardWait": "Your last buried hoard is still open. It closes within {time}.",
+      "followed": "Podążasz za tą mapą. Jej X leży w {zone}.",
+      "setAside": "Odkładasz tę mapę. Jej X wciąż leży w {zone}.",
+      "switchWait": "Możesz przełączyć się na inną mapę skarbu za {time}.",
+      "restWait": "Musisz odpocząć przez {time}, zanim wyruszysz na kolejne poszukiwanie skarbu.",
+      "hoardOpenRefusal": "Twój ostatni zakopany skarbiec jest wciąż otwarty. Oczyść go albo poczekaj {time}, aż się zamknie, zanim pójdziesz za inną mapą.",
+      "openHoardWait": "Twój ostatni zakopany skarbiec jest wciąż otwarty. Zamknie się w ciągu {time}.",
       "inkPickerTitle": "Na której mapie użyć atramentu kartografa?",
       "inkPickerHeld": "Masz {held} atramentu kartografa.",
       "inkPickerRead": "Śledzona mapa: jej X znajduje się w strefie {zone}. X pozostanie na miejscu.",
       "inkPickerUnread": "Nieprzeczytana (w posiadaniu: {count})",
-      "inkPickerSetAside": "Set aside ({count} held). The redrawn map does not keep this X.",
+      "inkPickerSetAside": "Odłożona ({count} w posiadaniu). Narysowana od nowa mapa nie zachowa tego X.",
       "inkPickerCost": "Przerysuj na {rarity}: {inks} atramentu",
       "inkPickerCancel": "Anuluj",
-      "inkMapGone": "You no longer hold that treasure map.",
-      "inkNoMapRead": "Read the treasure map you want to redraw first.",
-      "inkMapMaxed": "This map cannot be improved any further.",
-      "inkShort": "Redrawing this map takes {inks} {item}.",
+      "inkMapGone": "Nie masz już tej mapy skarbu.",
+      "inkNoMapRead": "Najpierw przeczytaj mapę skarbu, którą chcesz narysować od nowa.",
+      "inkMapMaxed": "Tej mapy nie da się już bardziej ulepszyć.",
+      "inkShort": "Narysowanie tej mapy od nowa wymaga: {inks} {item}.",
       "rarity": {
         "common": "Zwyczajna",
         "rare": "Rzadka",
@@ -3683,7 +3683,7 @@ export const pl_PL: EnTranslations = {
       "delveMark": "Znak Wyprawy",
       "wocToken": "Token WoC",
       "heroicMarkNote": "Lochowiska heroiczne. Wydaj w kwatermistrzu heroicznym",
-      "lanternSealNote": "Lantern Hall's weekly contracts . spend at the guild quartermaster",
+      "lanternSealNote": "Tygodniowe kontrakty Sali Latarni . wydaj u kwatermistrza gildii",
       "honorNote": "Pola Bitwy, Arena i zadania światowe",
       "delveMarkNote": "Ukończone wyprawy",
       "wocTokenNote": "Saldo połączonego portfela",
@@ -3855,15 +3855,15 @@ export const pl_PL: EnTranslations = {
       "joinChannels": "Wskazówka: wpisz /join world lub /join lfg, aby rozmawiać z graczami z całego świata."
     },
     "chatHints": {
-      "joinedParty": "You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.",
-      "joinedGuild": "You joined a guild. Start a message with /gu to talk to your guild.",
-      "firstSay": "Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.",
-      "switched": "Now talking in {channel}. Type /s to go back to Say.",
-      "switchedSay": "Now talking in Say (nearby players only).",
-      "channelsTitle": "Chat channels: start a message with the command, or pick a chat tab.",
+      "joinedParty": "Dołączyłeś do drużyny. Zacznij wiadomość od /p albo użyj zakładki czatu Drużyna, aby pisać do swojej grupy.",
+      "joinedGuild": "Dołączyłeś do gildii. Zacznij wiadomość od /gu, aby pisać do swojej gildii.",
+      "firstSay": "Wskazówka: zwykłe wiadomości trafiają na kanał Mów, który widzą tylko gracze w pobliżu. Zacznij od /general, aby pisać na kanale Ogólny, lub od /p, aby pisać do drużyny. Wpisz /channels, aby zobaczyć pełną listę.",
+      "switched": "Teraz piszesz na kanale {channel}. Wpisz /s, aby wrócić do kanału Mów.",
+      "switchedSay": "Teraz piszesz na kanale Mów (tylko gracze w pobliżu).",
+      "channelsTitle": "Kanały czatu: zacznij wiadomość od komendy albo wybierz zakładkę czatu.",
       "channelsRow": "{channel}: {command}",
-      "channelsRowJoin": "{channel}: {join}, then {command}",
-      "cannotSwitch": "You can't talk in {channel} chat right now."
+      "channelsRowJoin": "{channel}: {join}, potem {command}",
+      "cannotSwitch": "Nie możesz teraz rozmawiać na czacie {channel}."
     },
     "itemHeroicTag": "[HEROICZNY]",
     "itemHeroicLabel": "Heroiczny",
@@ -4431,7 +4431,7 @@ export const pl_PL: EnTranslations = {
       "resetSameDifficulty": "Zmień trudność podziemia przed zresetowaniem tych instancji. Puste instancje resetują się automatycznie po 5 minutach.",
       "resetLoot": "Nie możesz zresetować instancji, dopóki w środku pozostaje łup.",
       "resetConfirmTitle": "Zresetować wszystkie instancje?",
-      "resetConfirmBody": "Porzucasz swoje puste instancje, aby kolejny przebieg zaczął się od nowa na wybranym poziomie trudności. Blokady się nie zmieniają. Każdy gracz wewnątrz lub nieodebrany łup uniemożliwia reset.",
+      "resetConfirmBody": "Porzucasz swoje puste instancje, aby kolejny przebieg zaczął się od nowa na wybranym poziomie trudności. Blokady łupów się nie zmieniają. Każdy gracz wewnątrz lub nieodebrany łup uniemożliwia reset.",
       "resetConfirm": "Zresetuj instancje",
       "resetCooldown": "Instancje można resetować tylko raz na 5 minut.",
       "resetAlreadyFresh": "Twoje instancje są już odświeżone. Nikt do nich nie wszedł od ostatniego resetu.",
@@ -4786,19 +4786,19 @@ export const pl_PL: EnTranslations = {
         "spentVoice": "Nie możesz odegrać kolejnej księżycowej płytki, dopóki inny gracz nie zagra następnej poprawnej nuty. Wejście na płytkę podczas efektu nie zeruje odpowiedzi ani cię nie rani. Nie można rozproszyć. Usuwane, gdy jesteś jedynym żywym graczem w instancji lub partytura się kończy."
       },
       "riftKit": {
-        "corruption": "When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.",
-        "tether": "Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.",
-        "champion": "You won the challenge: your damage against the rift boss is increased by {pct}%.",
-        "humbled": "The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.",
-        "scorn": "A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.",
-        "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
-        "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
-        "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
-        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).",
-        "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
-        "boneWall": "A wall of bone absorbs the damage you take.",
-        "silkSnare": "Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.",
-        "heat": "Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second."
+        "corruption": "Gdy pasek się zapełni, pęka w tobie i pozostaje pełny, rozdzierając cię co {pulse} sek., dopóki nie zostaniesz oczyszczony. Naciśnij Oczyszczenie na Przycisku Dodatkowej Akcji i stój nieruchomo przez {channel} sek., aby to zmyć.",
+        "tether": "Błyskawica łączy cię z innym celem: poruszasz się o {pct}% wolniej. Oddal się na co najmniej {yards} jardów, aby zerwać więź, inaczej gdy się skończy, przeciąży się i porazi was oboje.",
+        "champion": "Wygrałeś wyzwanie: twoje obrażenia zadawane bossowi Szczeliny są zwiększone o {pct}%.",
+        "humbled": "Wyzwanie zostało oddane walkowerem: obrażenia, jakie zadaje ci Durgan, są zwiększone o {pct}% przez {seconds} sek.",
+        "scorn": "Oddany pojedynek podsycił jego pogardę: wszystkie obrażenia zadawane przez Durgana są zwiększone o {pct}% do końca walki. Każdy oddany pojedynek dodaje {per}%, maksymalnie do {max}%.",
+        "riftFury": "Szczelina karmi swojego pana: wszystkie zadawane przez niego obrażenia są zwiększone o {pct}%. Co {every} sek. zyskuje kolejne {per}%.",
+        "riftFuryMax": "Szczelina karmi swojego pana: wszystkie zadawane przez niego obrażenia są zwiększone o {pct}%, co jest jej pełną siłą.",
+        "frozenHeart": "Zamarznięte Serce mrozi cię co sekundę. Przekaż je sojusznikowi w promieniu {range} jardów Przyciskiem Dodatkowej Akcji (nie w ciągu pierwszych {lock} sek. po tym, jak do ciebie trafi). Trzymaj je dłużej niż {hold} sek., a roztrzaska się na wszystkich.",
+        "skeleton": "Przez {seconds} sek. jesteś samymi kośćmi: twoje zaklęcia i ataki znikają i działa tylko pasek kości. Szarp powstałe sługi, otocz sojusznika ścianą albo użyj Rozprysku, by zakończyć to od razu z dowolnego miejsca (trafia też Przywoływacza Grobów, gdy jest w zasięgu).",
+        "skeletonDivide": "Twoja połowa sali to przez {seconds} sek. same kości: tylko ty możesz ranić Grobowe Cienie, a nie możesz ranić Przywoływacza Grobów. Rozszarp cienie, zanim połowy się zamienią, inaczej każdy pozostały go uleczy.",
+        "boneWall": "Ściana kości pochłania otrzymywane przez ciebie obrażenia.",
+        "silkSnare": "Jedwab lepi się do ciebie: poruszasz się o {pct}% wolniej przez {seconds} sek. Zhyra rzuca się na każdego, kto dotknie jej nici, więc przechodź nad nimi ostrożnie.",
+        "heat": "Żar Kuźni {heat} z {max}: twoje obrażenia są zwiększone o {pct}%. Rozładuj go Przyciskiem Dodatkowej Akcji. Przy {max} żaru pali cię co sekundę za {burn}% twojego maksymalnego zdrowia."
       },
       "bastion": {
         "brineColumn": "Unieruchomiony w kolumnie morskiej wody: otrzymujesz {min} do {max} obrażeń natury co {tick} s przez maksymalnie {seconds} s. Przerwij lub ogłusz Akolitę Przypływu, aby zakończyć efekt.",
@@ -5258,7 +5258,7 @@ export const pl_PL: EnTranslations = {
         "minimap": "Minimapa",
         "stanceBar": "Pasek postaw",
         "shardpikeBar": "Pasek Odłamkowej Piki",
-        "extraAction": "Extra Action Button",
+        "extraAction": "Przycisk Dodatkowej Akcji",
         "xpBar": "Pasek doświadczenia",
         "chat": "Czat",
         "actionBarGroup": "Paski akcji",
@@ -5388,9 +5388,9 @@ export const pl_PL: EnTranslations = {
     },
     "riftForge": {
       "title": "Kuźnia Szczeliny",
-      "subtitle": "Zespoły Riftbound",
+      "subtitle": "Obręcze Szczeliny",
       "currency": "{name}: {count}",
-      "empty": "Żadnego zespołu Riftbound w twoich torbach. Rankingowa Szczelina jako pierwsza wyczyści miętówki.",
+      "empty": "Brak Obręczy Szczeliny w twoich torbach. Pierwsze oczyszczenie rankingowej Szczeliny daje jedną.",
       "wornHint": "Zużyty. Zdemontuj go, aby go wykuć.",
       "upgradeBtn": "Uaktualnij do poziomu przedmiotu {level} (esencja {cost})",
       "upgradeMax": "W pełni zmodernizowany",
@@ -5402,9 +5402,9 @@ export const pl_PL: EnTranslations = {
       "noGems": "Żadnych klejnotów Rift w twoich torbach",
       "refused": "Kuźnia odmówiła. Stań u Riftwrighta i spróbuj ponownie.",
       "reason": {
-        "notFound": "Tego zespołu nie ma w twoich torbach.",
-        "notRiftGear": "Można stworzyć tylko bandę Riftbound.",
-        "maxUpgrade": "Ten zespół jest w pełni zmodernizowany.",
+        "notFound": "Tej obręczy nie ma w twoich torbach.",
+        "notRiftGear": "Wykuć można tylko Obręcz Szczeliny.",
+        "maxUpgrade": "Ta obręcz jest w pełni ulepszona.",
         "insufficientEssence": "Za mało Esencji Szczeliny.",
         "invalidGem": "Nie masz takiego klejnotu Rift.",
         "dead": "Nie możesz tego zrobić będąc martwym.",
@@ -5416,89 +5416,89 @@ export const pl_PL: EnTranslations = {
         "socketReplaced": "Włożono klejnot do {name}; {gem} został zniszczony."
       },
       "band": {
-        "heading": "Riftforged Band",
-        "forgeIntro": "Forge a Riftforged Band from a Rift Core and a Band Frame.",
-        "coreReady": "Rift Core: ready",
-        "coreMissing": "Rift Core: missing. Ask Maelis about your quest.",
-        "frameMissing": "Band Frame: missing. Jewelcrafters craft it.",
-        "frameOption": "{name}, bag slot {slot}",
-        "frameOptionMasterwork": "{name}, bag slot {slot}, masterwork",
-        "framePickAria": "Band Frame to use",
-        "forgeBtn": "Forge band",
-        "recover": "Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.",
-        "reframeHeading": "Replace Frame",
-        "markedFrame": "{quality} masterwork (+{amount} Stamina)",
-        "plainFrame": "{quality} (+{amount} Stamina)",
-        "frameCompare": "Current Frame: {old}. Replacement: {next}.",
-        "frameKeeps": "Your rank, gems and enchantment stay on the band.",
-        "loseMark": "You will lose the masterwork bonus.",
-        "loseQuality": "The replacement has lower quality.",
-        "replace": "Replace Frame ({fee} essence)",
-        "rank": "Rank {rank}",
-        "gemCap": "Holds gems up to rank {cap}",
-        "consumablesHint": "Each insert spends a Bezel Clasp, each removal a Releasing Sigil.",
-        "socketMain": "Main socket",
-        "socketSecondary": "Secondary socket",
-        "socketEmpty": "Empty",
+        "heading": "Obręcz Wykuta w Szczelinie",
+        "forgeIntro": "Wykuj Obręcz Wykutą w Szczelinie z Rdzenia Szczeliny i Oprawy Obręczy.",
+        "coreReady": "Rdzeń Szczeliny: gotowy",
+        "coreMissing": "Rdzeń Szczeliny: brak. Zapytaj Maelis o swoje zadanie.",
+        "frameMissing": "Oprawa Obręczy: brak. Wytwarzają ją jubilerzy.",
+        "frameOption": "{name}, miejsce w torbie {slot}",
+        "frameOptionMasterwork": "{name}, miejsce w torbie {slot}, arcydzieło",
+        "framePickAria": "Oprawa Obręczy do użycia",
+        "forgeBtn": "Wykuj obręcz",
+        "recover": "Przywróć rangę {rank} za pomocą: {core}, Oprawa Obręczy i {fee} Esencji Szczeliny.",
+        "reframeHeading": "Wymień Oprawę",
+        "markedFrame": "{quality}, arcydzieło (+{amount} Wytrzymałości)",
+        "plainFrame": "{quality} (+{amount} Wytrzymałości)",
+        "frameCompare": "Obecna Oprawa: {old}. Nowa: {next}.",
+        "frameKeeps": "Twoja ranga, klejnoty i zaklęcie pozostają na obręczy.",
+        "loseMark": "Stracisz premię arcydzieła.",
+        "loseQuality": "Nowa Oprawa ma niższą jakość.",
+        "replace": "Wymień Oprawę ({fee} esencji)",
+        "rank": "Ranga {rank}",
+        "gemCap": "Mieści klejnoty do rangi {cap}",
+        "consumablesHint": "Każde osadzenie zużywa Klamrę Oprawy, każde wyjęcie Pieczęć Uwolnienia.",
+        "socketMain": "Gniazdo główne",
+        "socketSecondary": "Gniazdo poboczne",
+        "socketEmpty": "Puste",
         "gemLine": "{name} ({bonus})",
-        "insertOption": "{name} ({bonus}), {fee} essence",
-        "insertPickAria": "Gem to insert",
-        "insertBtn": "Insert",
-        "noFittingGems": "No fitting gems in your bags",
-        "removeBtn": "Remove ({fee} essence)",
-        "rankUpLine": "Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.",
-        "rankUpBtn": "Rank up",
-        "rankMax": "Highest rank reached",
-        "transmuteHeading": "Transmute a gem",
+        "insertOption": "{name} ({bonus}), {fee} esencji",
+        "insertPickAria": "Klejnot do osadzenia",
+        "insertBtn": "Osadź",
+        "noFittingGems": "Brak pasujących klejnotów w torbach",
+        "removeBtn": "Wyjmij ({fee} esencji)",
+        "rankUpLine": "Podniesienie do rangi {rank}: wymaga {core} i {setting}. Mieści klejnoty do rangi {cap}.",
+        "rankUpBtn": "Podnieś rangę",
+        "rankMax": "Osiągnięto najwyższą rangę",
+        "transmuteHeading": "Transmutuj klejnot",
         "transmuteGemOption": "{name} ({count})",
-        "transmuteGemAria": "Gem to transmute",
-        "transmuteColourAria": "Colour to transmute into",
-        "transmuteColourUnknown": "{colour} (pattern not learned)",
-        "transmuteFee": "{fee} essence",
-        "transmuteBtn": "Transmute",
-        "transmuteNone": "No Rift gems in your bags to transmute.",
-        "shopHeading": "Transmute patterns",
-        "patternPrice": "{price} essence",
-        "patternKnown": "Learned",
-        "buyBtn": "Buy",
+        "transmuteGemAria": "Klejnot do transmutacji",
+        "transmuteColourAria": "Kolor docelowy transmutacji",
+        "transmuteColourUnknown": "{colour} (wzór niepoznany)",
+        "transmuteFee": "{fee} esencji",
+        "transmuteBtn": "Transmutuj",
+        "transmuteNone": "Brak Klejnotów Szczeliny w torbach do transmutacji.",
+        "shopHeading": "Wzory transmutacji",
+        "patternPrice": "{price} esencji",
+        "patternKnown": "Poznany",
+        "buyBtn": "Kup",
         "colour": {
-          "amber": "Amber",
-          "ivory": "Ivory",
-          "violet": "Violet",
-          "golden": "Golden",
-          "onyx": "Onyx",
-          "crimson": "Crimson",
-          "azure": "Azure",
-          "verdant": "Verdant"
+          "amber": "Bursztyn",
+          "ivory": "Kość słoniowa",
+          "violet": "Fiolet",
+          "golden": "Złoto",
+          "onyx": "Onyks",
+          "crimson": "Karmazyn",
+          "azure": "Lazur",
+          "verdant": "Zieleń"
         },
         "reason": {
-          "notFound": "That item is not in your bags.",
-          "invalid": "The forge cannot do that.",
-          "noBand": "Your Riftforged Band must be in your bags.",
-          "hasBand": "You already own a Riftforged Band.",
-          "noCore": "You need a Rift Core.",
-          "noFrame": "You need a Band Frame.",
-          "socketFull": "That socket already holds a gem.",
-          "socketEmpty": "That socket is empty.",
-          "wrongSocket": "That gem does not fit that socket.",
-          "gemRankCap": "Your band cannot hold a gem of that rank yet.",
-          "noGem": "You have no such gem.",
-          "noClasp": "You need a Bezel Clasp.",
-          "noSigil": "You need a Releasing Sigil.",
-          "noSetting": "You need the Rift Setting for the next rank.",
-          "maxRank": "Your band is already at its highest rank.",
-          "badTransmute": "That gem cannot become that colour.",
-          "patternUnknown": "You have not learned that transmute pattern.",
-          "bagsFull": "Your bags are full."
+          "notFound": "Tego przedmiotu nie ma w twoich torbach.",
+          "invalid": "Kuźnia nie może tego zrobić.",
+          "noBand": "Twoja Obręcz Wykuta w Szczelinie musi być w torbach.",
+          "hasBand": "Masz już Obręcz Wykutą w Szczelinie.",
+          "noCore": "Potrzebujesz Rdzenia Szczeliny.",
+          "noFrame": "Potrzebujesz Oprawy Obręczy.",
+          "socketFull": "W tym gnieździe jest już klejnot.",
+          "socketEmpty": "To gniazdo jest puste.",
+          "wrongSocket": "Ten klejnot nie pasuje do tego gniazda.",
+          "gemRankCap": "Twoja obręcz nie może jeszcze pomieścić klejnotu tej rangi.",
+          "noGem": "Nie masz takiego klejnotu.",
+          "noClasp": "Potrzebujesz Klamry Oprawy.",
+          "noSigil": "Potrzebujesz Pieczęci Uwolnienia.",
+          "noSetting": "Potrzebujesz Osadzenia Szczeliny na następną rangę.",
+          "maxRank": "Twoja obręcz ma już najwyższą rangę.",
+          "badTransmute": "Ten klejnot nie może przyjąć tego koloru.",
+          "patternUnknown": "Nie znasz tego wzoru transmutacji.",
+          "bagsFull": "Twoje torby są pełne."
         },
         "done": {
-          "forge": "Forged your Riftforged Band.",
-          "reframe": "Replaced your Band Frame.",
-          "insert": "Socketed {gem}.",
-          "remove": "Removed {gem}. It is back in your bags.",
-          "rankUp": "Your band is now rank {rank}.",
-          "transmute": "Transmuted {gem} into {result}.",
-          "buyPattern": "Bought {name}."
+          "forge": "Wykuto twoją Obręcz Wykutą w Szczelinie.",
+          "reframe": "Wymieniono twoją Oprawę Obręczy.",
+          "insert": "Osadzono: {gem}.",
+          "remove": "Wyjęto: {gem}. Wrócił do twoich toreb.",
+          "rankUp": "Twoja obręcz ma teraz rangę {rank}.",
+          "transmute": "Transmutowano {gem} w {result}.",
+          "buyPattern": "Kupiono: {name}."
         }
       }
     },
@@ -5516,37 +5516,37 @@ export const pl_PL: EnTranslations = {
       "riftTier": "Przedmiot Szczeliny rangi {tier}",
       "riftUpgrade": "Ulepszenie Szczeliny {level}/{max}",
       "riftSockets": "Klejnoty Szczeliny {used}/{total}",
-      "riftGemSocket": "Bonus za gniazdo dla zespołu Riftbound",
-      "bandOfTranscendence": "Band of Transcendence",
-      "riftforgedRank": "{rank}-rank Riftforged Band",
-      "riftforgedGemCap": "Holds gems up to {rank} rank",
-      "riftforgedSocketEmptyMain": "Empty main socket",
-      "riftforgedSocketEmptySecondary": "Empty secondary socket",
+      "riftGemSocket": "Premia za gniazdo dla Obręczy Szczeliny",
+      "bandOfTranscendence": "Pierścień Transcendencji",
+      "riftforgedRank": "Obręcz Wykuta w Szczelinie rangi {rank}",
+      "riftforgedGemCap": "Mieści klejnoty do rangi {rank}",
+      "riftforgedSocketEmptyMain": "Puste gniazdo główne",
+      "riftforgedSocketEmptySecondary": "Puste gniazdo poboczne",
       "riftforgedSocketGem": "{gem}: {bonus}",
-      "riftforgedGemRank": "{rank}-rank Rift gem",
-      "riftforgedGemMainSocket": "Fits a main socket",
-      "riftforgedGemSecondarySocket": "Fits a secondary socket",
-      "riftforgedGemBandMin": "Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge",
-      "riftforgedGemBandOnlyS": "Socket in an S-rank Riftforged Band at the Rift Forge",
-      "riftforgedGemLegacyBand": "Also fits a Riftbound band for the same bonus",
-      "riftforgedOnePerCharacter": "One per character",
-      "riftforgedCoreUse": "Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band",
-      "riftforgedCoreSource": "Complete the rank {rank} Rift race quest for Maelis to earn this Core.",
-      "riftforgedUpgradeCore": "Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.",
-      "riftforgedRecovery": "To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.",
-      "riftforgedReplace": "Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.",
-      "riftforgedNeedsCore": "Also consumes {core} from the Riftwright’s quest.",
-      "riftforgedFrameUse": "Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band",
-      "riftforgedFrameCarry": "The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.",
-      "riftforgedSettingUse": "Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge",
-      "riftforgedSettingResult": "The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems",
-      "riftforgedClaspUse": "Spent to insert a gem into your Riftforged Band at the Rift Forge",
-      "riftforgedSigilUse": "Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.",
-      "riftforgedEssenceFee": "Each use also costs {min} to {max} Rift Essence, by the rank of the gem",
-      "riftforgedPatternUse": "Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge",
-      "riftforgedPatternRequires": "Requires Jewelcrafting to learn. Once learned, it works forever.",
-      "riftforgedPatternNoLowRank": "D-rank and C-rank gems cannot become {colour}",
-      "riftforgedTransmuteFee": "Each transmute costs {min} to {max} Rift Essence, by the rank of the gem",
+      "riftforgedGemRank": "Klejnot Szczeliny rangi {rank}",
+      "riftforgedGemMainSocket": "Pasuje do gniazda głównego",
+      "riftforgedGemSecondarySocket": "Pasuje do gniazda pobocznego",
+      "riftforgedGemBandMin": "Osadź w Obręczy Wykutej w Szczelinie rangi {rank} lub wyższej w Kuźni Szczeliny",
+      "riftforgedGemBandOnlyS": "Osadź w Obręczy Wykutej w Szczelinie rangi S w Kuźni Szczeliny",
+      "riftforgedGemLegacyBand": "Pasuje też do Obręczy Szczeliny, dając tę samą premię",
+      "riftforgedOnePerCharacter": "Jedna na postać",
+      "riftforgedCoreUse": "Połącz z Oprawą Obręczy w Kuźni Szczeliny, aby wykuć Obręcz Wykutą w Szczelinie rangi {rank}",
+      "riftforgedCoreSource": "Ukończ zadanie wyścigu Szczeliny rangi {rank} dla Maelis, aby zdobyć ten Rdzeń.",
+      "riftforgedUpgradeCore": "Połącz z {setting} w Kuźni Szczeliny, aby ulepszyć obręcz do rangi {rank}.",
+      "riftforgedRecovery": "Aby odzyskać utraconą obręcz rangi {rank}, przynieś do Kuźni ten Rdzeń, Oprawę Obręczy i {fee} Esencji Szczeliny.",
+      "riftforgedReplace": "Wymień Oprawę istniejącej obręczy za {fee} Esencji Szczeliny. Zarówno jakość, jak i znak arcydzieła pochodzą z nowej Oprawy.",
+      "riftforgedNeedsCore": "Zużywa też {core} z zadania rzemieślniczki Szczelin.",
+      "riftforgedFrameUse": "Połącz z Rdzeniem Szczeliny w Kuźni Szczeliny, aby wykuć Obręcz Wykutą w Szczelinie rangi {rank}",
+      "riftforgedFrameCarry": "Obręcz zachowuje znak arcydzieła i jakość tej Oprawy. Znak arcydzieła dodaje {value} Wytrzymałości.",
+      "riftforgedSettingUse": "Podnosi twoją Obręcz Wykutą w Szczelinie z rangi {from} do rangi {to} w Kuźni Szczeliny",
+      "riftforgedSettingResult": "Obręcz zyskuje {value} Wytrzymałości, mieści klejnoty do rangi {cap} i zachowuje osadzone klejnoty",
+      "riftforgedClaspUse": "Zużywana do osadzenia klejnotu w Obręczy Wykutej w Szczelinie w Kuźni Szczeliny",
+      "riftforgedSigilUse": "Zużywana do wyjęcia klejnotu z Obręczy Wykutej w Szczelinie w Kuźni Szczeliny. Klejnot wraca do twoich toreb.",
+      "riftforgedEssenceFee": "Każde użycie kosztuje też od {min} do {max} Esencji Szczeliny, zależnie od rangi klejnotu",
+      "riftforgedPatternUse": "Użycie: uczy transmutacji Klejnotu Szczeliny w klejnot tej samej rangi w kolorze {colour} w Kuźni Szczeliny",
+      "riftforgedPatternRequires": "Wymaga Jubilerstwa, aby się nauczyć. Raz poznany działa na zawsze.",
+      "riftforgedPatternNoLowRank": "Klejnoty rangi D i C nie mogą zmienić koloru na: {colour}",
+      "riftforgedTransmuteFee": "Każda transmutacja kosztuje od {min} do {max} Esencji Szczeliny, zależnie od rangi klejnotu",
       "statEnchanted": "+{value} {stat} (Zaklęty)",
       "enchantedFallback": "Zaklęty",
       "partyTradeWindow": "Możesz wymienić ten przedmiot z graczami, z którymi wypadł, jeszcze przez {time}. Założenie go kończy okno wymiany.",
@@ -6639,7 +6639,7 @@ export const pl_PL: EnTranslations = {
       "toolEffectRechargeFull": "Już w pełni naładowane: {effect}.",
       "toolEffectRechargeToolCapped": "Weź lepsze narzędzie ({profession}), aby naładować {effect} wyżej.",
       "toolEffectRechargeMaterials": "Ładowanie ({effect}) wymaga: {material} x{count}.",
-      "toolEffectRechargeLocked": "Recharging {effect} needs {material} x{count}, but your copies are locked. Unlock them in your bags.",
+      "toolEffectRechargeLocked": "Naładowanie efektu {effect} wymaga {material} x{count}, ale twoje kopie są zablokowane. Odblokuj je w torbach.",
       "craftingProgress": "Wytwarzasz: pozostało {remaining}s z {total}s.",
       "disenchantingProgress": "Rozbrajasz: pozostało {remaining}s z {total}s.",
       "enchantingProgress": "Zaklinasz: pozostało {remaining}s z {total}s.",
@@ -6895,7 +6895,7 @@ export const pl_PL: EnTranslations = {
       "sameEnchant": "Ten przedmiot już ma to zaklęcie.",
       "notPerfected": "Tylko Udoskonalony przedmiot może nosić to zaklęcie.",
       "enchantSkillTooLow": "Twoja umiejętność Zaklinania jest zbyt niska dla tego zaklęcia.",
-      "riftGear": "Zespoły Riftbound przyjmują klejnoty Rift, a nie zaklęcia.",
+      "riftGear": "Obręcze Szczeliny przyjmują klejnoty Szczeliny, a nie zaklęcia.",
       "replaceTag": "Zastępuje {enchant}",
       "sameEnchantTag": "Już zastosowane",
       "plainTag": "Bez zaklęcia",
@@ -7115,10 +7115,10 @@ export const pl_PL: EnTranslations = {
       "roleHealer": "Uzdrowiciel",
       "roleDps": "Obrażenia",
       "freeRoles": "Wszystkie role mile widziane",
-      "lockoutDaily": "Dzienny blokada na ostatniego bossa",
-      "lockoutWeekly": "Cotygodniowa blokada każdego bossa",
-      "lockoutNone": "Brak blokady",
-      "lockedFor": "Zablokowany na około {minutes} min",
+      "lockoutDaily": "Dzienna blokada łupów na końcowego bossa",
+      "lockoutWeekly": "Cotygodniowa blokada łupów na każdego bossa",
+      "lockoutNone": "Brak blokady łupów",
+      "lockedFor": "Łupy zablokowane na około {minutes} min",
       "attunement": "Wymaga dostrojenia: {quest}",
       "heroicMarks": "Heroiczne Znaczniki: {count} na gracza",
       "entrance": "Wejście: {zone}",
@@ -9884,7 +9884,7 @@ export const pl_PL: EnTranslations = {
       "frameGroups": "{trackers} mogą łączyć zadania, czyny, rozdarcia, nurkowania, cele zbierania i śledzenie Relikwarii. {auras} mogą łączyć znaki celu i sześć ścieżek aury. Włącz każdą grupę w Ustawieniach Ramek lub pozostaw ją wyłączoną, aby przenosić każdą ramkę osobno. {tot} zawiera pasek zasobów. {focus} ma trzy niezależnie ruchome cele: Shift+F1 do Shift+F3 je przypisuje; Ctrl+F1 do Ctrl+F3 je wybiera. Przeciągnij miernik obrażeń lub zagrożenia gdzieś poza jego przyciski, aby go przenieść, i przeciągnij jego krawędzie, aby zmienić jego rozmiar, nawet gdy ramki są zablokowane. Gdy ramki są odblokowane, Pokaż lub Ukryj Ramki ma własne zgrupowane menu. Kliknij prawym przyciskiem myszy na odblokowaną ramkę, aby wybrać Resetuj rozmiar lub Opcje Ramki. Interfejs > Ramki zawiera również Ustawienia Ramek i zwijalne Opcje Ramki Drużyny. Zablokuj Cel Celu do Celu, aby utrzymać te ramki razem. Wyłącz, aby przenieść Cel Celu osobno; włączenie ponownie zachowuje osobne stanowisko na później. Przypisane ramki ostrości ukrywają ich kontrolki konfiguracji; kliknij prawym przyciskiem myszy i wybierz Ustaw Focus, aby je przywrócić. Rzucanie na myszkę również działa na ramkach ostrości.",
       "framesGovernedTalkingHead": "Edytuj ramki rozluźnia także panel Dialogu, który zawiera wypowiedź NPC, gdy ten NPC jest poza twoim polem widzenia; nosi chip z nazwą, gdy jest luzem.",
       "framesGovernedShardpike": "Edytuj ramki odblokowuje także pasek Odłamkowej Piki: krótki rząd działań narzędzia zadania, pojawiający się obok pasków akcji tylko podczas noszenia samej piki. W odblokowanym stanie ma etykietę nazwy, dzięki czemu możesz ustawić go przed walką, zamiast w jej trakcie.",
-      "framesGovernedExtraAction": "Edit Frames also loosens the Extra Action Button, the one big button a boss fight can hand you for a single job (such as washing off a deadly curse); it appears above your cast bar only while the fight grants it and wears its name chip while it is loose, so you can seat it where your hands already are before the pull.",
+      "framesGovernedExtraAction": "Edycja Ramek odblokowuje też Przycisk Dodatkowej Akcji, ten jeden duży przycisk, który walka z bossem może ci dać do jednego zadania (na przykład zmycia śmiertelnej klątwy); pojawia się nad paskiem rzucania tylko wtedy, gdy walka go przyznaje, i nosi etykietę z nazwą, gdy jest odblokowany, więc możesz go ustawić tam, gdzie już masz ręce, zanim zaczniesz walkę.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Edycja ramek pozwala też przenieść medalion kapłana Cienia z Mroczną dziesięciną i Bombą dziesięciny.",
       "framesGovernedResourceAndHill": "Włącz Odłącz pasek zasobów na karcie Ramki. Opcja Edytuj ramki odblokuje wtedy także pasek zasobów, dzięki czemu możesz umieścić manę, energię lub gniew osobno w dowolnym miejscu. Szerokość paska zasobów i Wysokość paska zasobów na tej samej karcie zmieniają jego rozmiar. Edytuj ramki odblokowuje także pasek Władcy wzgórza. Krycie tła Władcy wzgórza na tej karcie wygasza jego panel, zachowując czytelność tekstu.",
@@ -10103,8 +10103,8 @@ export const pl_PL: EnTranslations = {
       "renownDef": "Życiowy wynik, na który składają się twoje czyny. Zawsze tylko rośnie, a królestwo prowadzi jego zestawienie w Rankingu.",
       "heroicTerm": "Tryb heroiczny",
       "heroicDef": "Trudniejsza wersja lochu lub rajdu, dostrojona do wyposażonych drużyn endgame. Heroiczni bossowie upuszczają ulepszony łup, a ostatni boss płaci Znakami Heroicznymi.",
-      "lockoutTerm": "Blokada",
-      "lockoutDef": "Dzienny limit największych powtarzalnych nagród. Każdy heroiczny loch wypłaca jedno ukończenie na dzień, rajd liczy tryb normalny i heroiczny osobno, a złupienie bossa świata uruchamia twoją blokadę. Ukończony przebieg dla pięciu graczy pozostaje otwarty dla własnej drużyny; zablokowane drzwi rajdu nie otworzą się ponownie aż do resetu.",
+      "lockoutTerm": "Blokada łupów",
+      "lockoutDef": "Limit tego, jak często wypadają dla ciebie największe powtarzalne nagrody. Każdy heroiczny loch daje ci jedno ukończenie z łupem dziennie, każdy rajd liczy tryb normalny i heroiczny osobno, a złupienie bossa świata uruchamia twoją blokadę. Blokada łupów nigdy nie zamyka drzwi: wciąż możesz dołączyć do przebiegu jako pomocnik i zdobyć zaliczenie zabicia, nie losując żadnego przedmiotu, a złotem z końcowego bossa dzielisz się zawsze, gdy ktoś przy tym zabiciu wciąż może zebrać z niego łup.",
       "restedTerm": "Wypoczęcie",
       "restedDef": "Dodatkowe doświadczenie, które twoja postać gromadzi, odpoczywając w karczmie, poza walką. Twoje kolejne zabójstwa dają dodatkowe doświadczenie, dopóki pula się nie wyczerpie.",
       "petBarTerm": "Pasek zwierzęcia",
@@ -10657,7 +10657,7 @@ export const pl_PL: EnTranslations = {
       "heroicHowBody": "Wybierz poziom trudności, zanim twoja drużyna zajmie instancję: wpisz /dungeon heroic albo wybierz Ustaw trudność lochu w menu własnego portretu. Sam ustawiasz go ty; w drużynie może to tylko przywódca, a wybór obejmuje wszystkich i zatrzaskuje się przy drzwiach, więc przejście pozostaje tym, jako co je zajęto.",
       "heroicRewardsTitle": "Znaki Heroiczne i ulepszone zdobycze",
       "heroicRewardsBody": "Heroiczni bossowie upuszczają łup, który znasz, ulepszony i oznaczony jako Heroiczny w opisie, a końcowy boss każdego przejścia dokłada epiki nie do znalezienia nigdzie indziej. To ostatnie zabicie zostawia też Heroiczne Znaki każdemu uczestnikowi: walutę, którą wydaje się u kwatermistrza Vexa w Highwatch, którego lada to półka pierścieni i wisiorów, jakich nie kupi nic poza dowodem z heroicznych głębin.",
-      "heroicLockoutBody": "Zwykłe lochy można przemierzać cały dzień. Heroiczny wymaga cierpliwości: zabicie końcowego bossa ogranicza wszystkich w przejściu do jednego heroicznego ukończenia tego lochu na dzień, a rajd trzyma dzienną blokadę dla każdego poziomu trudności. Na żywym królestwie wszystkie dzienne blokady opadają razem o własnej nocnej godzinie resetu królestwa, więc ukończenie wzięte tuż przed tą godziną i inne tuż po niej wypadają w dwóch różnych dniach; zagraj zamiast tego offline w przeglądarce, a blokada po prostu wygasa dobę po twoim własnym zabiciu. Już ukończone pięcioosobowe przejście pozostaje otwarte dla własnej drużyny na biegi po zwłoki i łup, więc nikt nie zostaje odcięty od tego, na co tam zapracował. Rajd jest surowszy: gdy jego zabicie raz cię zablokuje, drzwi pozostają zamknięte do resetu, a jedyna droga z powrotem do środka to bieg po zwłoki kogoś, kto padł dokładnie w tym przejściu, które go zablokowało, więc żywy rajdowiec, który wychodzi, wyszedł na cały dzień. Zbierz swoje zdobycze, zanim opuścisz arenę. Każda z tych blokad należy do postaci, która na nią zapracowała, więc ukończenie na twojej głównej postaci zostawia pozostałe postacie wolne.",
+      "heroicLockoutBody": "Zwykłe lochy można przemierzać cały dzień. Heroiczny wymaga cierpliwości: zabicie końcowego bossa daje każdemu w przejściu blokadę łupów na ten heroiczny loch na dany dzień, a każdy rajd utrzymuje blokadę łupów dla każdego poziomu trudności, dzienną lub tygodniową zależnie od rajdu. Na żywym królestwie wszystkie dzienne blokady łupów opadają razem o własnej nocnej godzinie resetu królestwa, więc ukończenie wzięte tuż przed tą godziną i inne tuż po niej wypadają w dwóch różnych dniach; zagraj zamiast tego offline w przeglądarce, a blokada łupów po prostu wygasa dobę po twoim własnym zabiciu. Blokada łupów nigdy nie zamyka drzwi. Wejdź ponownie z dowolną drużyną jako pomocnik, a będziesz walczyć u jej boku i zdobywać zaliczenie zabicia, ale nie będziesz losować żadnego przedmiotu, dopóki twoja blokada nie wygaśnie. Pomóż graczowi, który wciąż może zbierać łupy, przejść przebieg aż do końcowego bossa, a podzielisz się też złotem z tego zabicia; drużyna złożona wyłącznie z pomocników nic nie zarabia na zabiciu, a przedmioty, które wypadają, są dostosowane do graczy, którzy wciąż mogą je losować. Każda z tych blokad łupów należy do postaci, która na nią zapracowała, więc ukończenie na twojej głównej postaci zostawia pozostałe postacie wolne.",
       "resetTitle": "Resetowanie instancji",
       "resetBody": "Puste zajęte przebiegi pozostają przez pewien czas, zanim same znikną. Przywódca grupy może porzucić je od razu: wybierz Zresetuj wszystkie instancje w menu własnego portretu lub wpisz /dungeon reset. Kolejny przebieg zaczyna się od nowa na obecnym poziomie trudności. Zmiana trudności robi to samo z przebiegami na poprzedniej trudności. Reset działa tylko wtedy, gdy nikt żywy ani martwy nie pozostaje wewnątrz i wszystkie zwłoki zostały całkowicie ograbione. Nigdy nie skraca blokady: zablokowany heroiczny loch lub rajd pozostaje zablokowany do swojego odnowienia. Resety dzieli krótki czas oczekiwania. Gdy dotrzesz do wejścia ze złą trudnością, gra ostrzeże przed rozpoczęciem. Rajd resetuje się tak samo, zachowując własne zasady blokad i powrotu do zwłok. Rajd zmieniający trudność pomija czas oczekiwania: grupa, która wybrała zły poziom lub nie poradziła sobie na Heroicznym, może od razu wrócić, bo to własna blokada ogranicza powtórzenia.",
       "templeLoreTitle": "Zatopiona Świątynia, nieco głębiej",
@@ -10691,9 +10691,9 @@ export const pl_PL: EnTranslations = {
       "raceHeading": "Wyścig o pierwsze oczyszczenie",
       "raceBody": "Każda drużyna w królestwie może naraz atakować tę samą Szczelinę, każda we własnej kopii, a zapieczętowuje ją tylko ta, która pierwsza powali to, co czeka na dole. Gdy drużyna wygrywa, królestwo słyszy jej imiona i czas, a wejście zamyka się za nią. Przegrana w wyścigu nie kończy twojego przebiegu: twoja kopia zostaje otwarta, to, co czeka na dole, wciąż pada z twojej ręki, i nadal wychodzisz o własnych siłach. Kosztuje cię to dokładnie tyle, ile zapłaciłoby ci zapieczętowanie tej Szczeliny. Boss nie zostawia niczego dla drużyny, która przyszła druga, więc do domu zabierasz tylko to, co spadło z pokonanych po drodze na dół, i nic więcej. Księga Czynów wciąż liczy to oczyszczenie, bo przecież to ty powaliłeś to coś. To jedyny wyścig w grze, który możesz przegrać, nigdy nie widząc na oczy ludzi, którzy cię pokonali.",
       "rewardsHeading": "Co wynosisz ze sobą",
-      "rewardsBody": "To zapieczętowanie Szczeliny popłaca, a nie samo jej przetrwanie. Powal Szczelinę jako pierwszy, a zapłaci ona tak, jak instancjowana treść, obok której stoi jej ranga, więc trudniejsze rangi są warte trudniejszego przebiegu. Zapieczętowanie wkłada też w ręce każdego, kto tam był, Obręcz Szczeliny, dobraną do roli twojej klasy i osobistą dla ciebie, a do tego zostawia w twoich torbach Esencję Szczeliny, do której na trudniejszych rangach dochodzą jeszcze klejnoty Szczeliny. Obok drogi do domu to, co czeka na dole, zostawia zapieczętowaną skrytkę, którą twoja drużyna może otworzyć dla dodatkowych łupów, korzystając z tego samego otwierania zamków ze Ścieżki bębenka, które znasz ze skrzyń w wyprawach, więc czysta, cierpliwa robota płaci lepiej niż pospieszna. Nic z tego nie trafia do drużyny, która przyszła druga: przegrany wyścig zostawia ci tylko to, co spadło z pokonanych po drodze na dół. Wyjątkiem jest Księga Czynów, która liczy twoje oczyszczenie tak czy inaczej, z czynem za zamknięcie pierwszej Szczeliny i kolejnym za pokonanie Szczeliny rangi S.",
+      "rewardsBody": "To zapieczętowanie Szczeliny popłaca, a nie samo jej przetrwanie. Powal Szczelinę jako pierwszy, a zapłaci ona tak, jak instancjowana treść, obok której stoi jej ranga, więc trudniejsze rangi są warte trudniejszego przebiegu. Każdy zwycięzca otrzymuje Esencję Szczeliny i szansę na klejnoty Szczeliny. Boss czasem zostawia na zwłokach wzór transmutacji albo część swojego skarbu. Obok drogi do domu to, co czeka na dole, zostawia zapieczętowaną skrytkę, którą twoja drużyna może otworzyć dla dodatkowych łupów, korzystając z tego samego otwierania zamków ze Ścieżki bębenka, które znasz ze skrzyń w wyprawach, więc czysta, cierpliwa robota płaci lepiej niż pospieszna. Nic z tego nie trafia do drużyny, która przyszła druga: przegrany wyścig zostawia ci tylko to, co spadło z pokonanych po drodze na dół. Wyjątkiem jest Księga Czynów, która liczy twoje oczyszczenie tak czy inaczej, z czynem za zamknięcie pierwszej Szczeliny i kolejnym za pokonanie Szczeliny rangi S.",
       "forgeHeading": "Kuźnia Szczeliny",
-      "forgeBody": "Zespół, który zajmuje pierwsze miejsce w czystych mennicach, nie jest gotowy w momencie jego otrzymania. Riftwright Maelis, który prowadzi kuźnię na Łące Strażniczej na Farshore, w górę brzegu od Gullhaven, obok Uczonego Przekroczenia, będzie podnosił poziom swoich przedmiotów krok po kroku i umieszczał w gniazdach kolorowe klejnoty wpadające przez szczeliny, każdy kolor ma jedną ocenę bojową. Pełny zespół zabiera nowy klejnot w miejsce najstarszego, więc możesz go później dostroić. Wszystko to jest płacone w Esencji Szczeliny i klejnotach Szczeliny, w walucie kuźni, która wypada z bossów szczeliny i którą można swobodnie handlować, dzięki czemu znajomy może przekazać Ci esencję, której brakuje. Zdejmij opaskę, zanim jej ją przyniesiesz: ona pracuje nad tym, co masz w torbach, a nie robi nic, chyba że stoisz w jej kuźni.",
+      "forgeBody": "Na poziomie 20 porozmawiaj z Maelis, rzemieślniczką Szczelin, na Łące Straży na Dalekim Wybrzeżu, w górę brzegu od Gullhaven. Przyjmij jej zadanie, wygraj wyścig Szczeliny rangi C i wróć po Rdzeń Szczeliny. Przynieś Oprawę Obręczy od jubilera, aby wykuć swoją Obręcz Wykutą w Szczelinie. Każde ulepszenie wymaga Rdzenia z kolejnego zadania wyścigowego i pasującego Osadzenia Szczeliny od skryby. Legendarny Pierścień Transcendencji daje Krok przez Szczelinę, który przenosi cię z powrotem do Kuźni. Maelis może wymienić twoją Oprawę albo pomóc ci odzyskać utraconą obręcz na jej dawnej randze. Każda obręcz ma cztery gniazda: dwa na klejnoty głównych atrybutów i dwa na klejnoty ocen bojowych. Klejnoty Szczeliny zdobywa się, wygrywając wyścigi Szczelin, w rangach od Pękniętych aż po Transcendentne, i można nimi swobodnie handlować. Osadzenie klejnotu zużywa Klamrę Oprawy, a wyjęcie go z powrotem zużywa Pieczęć Uwolnienia, do tego dochodzi opłata w Esencji Szczeliny zależna od rangi klejnotu. Gdy poznasz wzór transmutacji, Maelis może zmienić klejnot na kolor tego wzoru. Obręcz należy tylko do ciebie, jedna na postać. Starsze Obręcze Szczeliny wciąż działają i wciąż przyjmują trzy pierwotne klejnoty. Zdejmij obręcz, zanim jej ją przyniesiesz: Maelis pracuje na tym, co masz w torbach, i nie robi nic, jeśli nie stoisz przy jej kuźni.",
       "trackerHeading": "Podgląd na ekranie",
       "trackerBody": "Gdy jesteś w środku, mały pasek na ekranie utrzymuje twoją orientację: na którym jesteś piętrze z ilu w sumie, oraz żywy odliczający zegar. Czytaj ten zegar uważnie, bo to nie twój przebieg dobiega końca. To wejście z powrotem do świata się zamyka. Gdy już jesteś w środku, twoja drużyna gra Szczelinę we własnym tempie, jakkolwiek długo by to trwało, lecz gdy ten zegar dojdzie do zera, wejście znika dla wszystkich, więc dwa razy się zastanów, zanim wyjdziesz na zewnątrz pod koniec odliczania."
     },
@@ -11011,7 +11011,7 @@ export const pl_PL: EnTranslations = {
       "uniqueTitle": "Unikatowo zakładany: jedna legenda danego rodzaju",
       "uniqueBody": "Legendarne przedmioty są unikatowo zakładane: twoja postać może nosić naraz tylko jedną kopię danej legendy, a jej heroiczna wersja liczy się jako ten sam przedmiot. Druga kopia może leżeć w twoich torbach, w banku lub na rynku, ale próba założenia obu naraz zostaje odrzucona, a etykieta niesie złoty znacznik Unikatowo zakładany, byś widział tę zasadę, zanim zaplanujesz build wokół dwóch takich przedmiotów.",
       "masterwroughtTitle": "Mistrzowsko kute: szczyt rzemiosła",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "Najlepszy wytwarzany ekwipunek nosi w dymku złotą etykietę Wyposażenie jedyne w swoim rodzaju: mistrzowsko kute. Te elementy to szczyt profesji rzemieślniczych, wykonywane przez mistrzów rzemiosła z rzadkich materiałów i swobodnie sprzedawane na otwartym rynku, i stoją obok skarbów z najgłębszych lochów. Etykieta to jedna wspólna zasada rodziny: postać może nosić naraz najwyżej dwa mistrzowsko kute elementy, niezależnie od rzemiosła, z którego pochodzą, więc wybierz dwa sloty, w których najlepiej służą twojemu buildowi.",
       "masterwroughtBodyLegendary": "Najlepszy wykonany sprzęt ma w podpowiedzi złotą etykietę Unikatowe wyposażenie: Mistrzowsko kute. To szczyt profesji rzemieślniczych, wykonany przez mistrzów z rzadkich materiałów, swobodnie wymieniany na otwartym rynku i stojący obok skarbów z najgłębszych lochów. Etykieta jest wspólną zasadą rodziny: postać może jednocześnie nosić najwyżej dwie mistrzowsko kute części, niezależnie od profesji, z których pochodzą, więc wybierz dwa miejsca najlepiej pasujące do konfiguracji. Dla samego szczytu rodziny istnieje jeszcze jedna zasada: noszący, który Udoskonalił mistrzowsko kutą część, może awansować ją do legendy pod własną nazwą, co szczegółowo opisuje strona Profesje, a postać może nosić najwyżej jedną legendarną mistrzowsko kutą część spośród tych dwóch.",
       "setsTitle": "Zestawy i bonusy zestawów",
       "setsBody": "Część pancerza przychodzi w dobranych rodzinach, kilku elementach skrojonych tak, by wyglądać i walczyć jak jedno. Noś naraz dość elementów jednej rodziny, a komplet się budzi i daje premie ponad własne wartości każdego elementu, a im więcej elementów nosisz, tym staje się silniejszy. Kilka takich rodzin pojawia się jako pożądany łup, gdy pniesz się poziomami, a największe pochodzą z najtrudniejszej treści drużynowej blisko maksymalnego poziomu, więc pogoń za pełnym kompletem to klasyczny cel końcowej gry. Walka z innymi graczami ma własne dobrane rodziny, kupowane element po elemencie za Honor; budzą się przy innych liczbach elementów niż rodziny z łupów, a ich premie odpowiadają tylko wtedy, gdy wrogiem jest inny gracz.",
@@ -11035,7 +11035,7 @@ export const pl_PL: EnTranslations = {
       "bagsSort": "Gdy plecak robi się nieuporządkowany, przycisk Sortuj w oknie toreb porządkuje go jednym kliknięciem. Częściowe stosy tej samej rzeczy zostają połączone, a wszystko układa się od nowa w czytelnym porządku: najpierw broń i pancerz, potem torby, materiały zużywalne, narzędzia i wierzchowce, następnie materiały rzemieślnicze, przy czym każda wyborna odmiana leży obok swojej zwykłej wersji, potem przedmioty zadaniowe, a na końcu szary rupieć, byś od razu widział, co sprzedać. Nic nigdy nie zostaje stworzone ani utracone, tylko przełożone, więc naciśnięcie go jest zawsze bezpieczne.",
       "requiredLevelBody": "Niektóre elementy niosą też wymagany poziom, pokazany w podpowiedzi. Taki element możesz zdobyć jako łup, kupić albo otrzymać na dowolnym poziomie, ale nie założysz go, dopóki go nie osiągniesz. Wymóg wynika z tego, skąd pochodzi element, a nie tylko z jego koloru, więc rzadki przedmiot wygrany na twoim własnym poziomie zwykle da się założyć od razu, podczas gdy spadek po kimś dużo wyżej od ciebie czeka w torbach, aż go dogonisz.",
       "sourcesHonor": "Honor to nagroda za walkę z innymi graczami, a honorowi kwatermistrzowie, FURIA w Eastbrook i Marszałek Wojenny Draven Kole w Wysokiej Straży, prowadzą sklepy Działań Wojennych, które kupuje się wyłącznie za Honor: całe rodziny zbroi, biżuterię i broń, których nie sprzeda żaden kupiec za monety. Strona Areny opisuje, jak zdobywa się sam Honor.",
-      "sourcesRifts": "Szczeliny dodają jeszcze jedno źródło, gdy osiągniesz pułap poziomu, a Szczelina to wyścig: grupa, która oczyści ją pierwsza, zgarnia jej nagrody. Pierwsze oczyszczenie wypłaca ekwipunek ponad wszystko inne, co zostawia po sobie przebieg, w tym Obręcz Szczeliny dopasowaną do roli twojej klasy, pierścień, którego nie znajdziesz nigdzie indziej w świecie. Grupa, która skończy druga, wciąż kończy własny przebieg i zachowuje zaliczenie oczyszczenia; to, co traci, to nagrody za pierwsze oczyszczenie. Strona Szczelin opisuje sam wyścig.",
+      "sourcesRifts": "Szczeliny dodają jeszcze jedno źródło, gdy osiągniesz pułap poziomu, a Szczelina to wyścig: grupa, która oczyści ją pierwsza, zgarnia jej nagrody. Przed wyścigiem przyjmij próbę od Maelis, rzemieślniczki Szczelin. Wygraj na wymaganej randze i wróć do niej po Rdzeń, aby wykuć lub ulepszyć swoją Obręcz Wykutą w Szczelinie. Grupa, która skończy druga, wciąż kończy własny przebieg i zachowuje zaliczenie oczyszczenia; to, co traci, to nagrody za pierwsze oczyszczenie. Strona Szczelin opisuje sam wyścig.",
       "bindOnTradeBody": "Istnieje też łagodniejsza wersja tej samej zasady: niektóre rzeczy przywiązują się przy wymianie, co oznacza, że mogą zmienić właściciela dokładnie raz, a potem należą do tego, kto je otrzymał. Wyrób zrobiony na zamówienie przywiązuje się w chwili, gdy rzemieślnik go przekazuje. Kopia objęta tą zasadą nigdy nie trafia na rynek ani na pocztę, które są anonimowe; przechodzi z rąk do rąk twarzą w twarz albo wcale, a gdy już przejdzie, jest przywiązana. Podpowiedź mówi, jakiej zasadzie podlega dany przedmiot, więc sprawdź to, zanim zaplanujesz jego odsprzedaż.",
       "cosmeticsWeapons": "Skórki broni to trzecia linia, i zmieniają to, co niesiesz, a nie to, kto to niesie. Skórka przemalowuje typ broni, więc wygląd podąża za tym, jaki miecz, kostur czy łuk masz założone, i nigdy nie dotyka statystyk, zasięgu ani szybkości broni. Skórki odblokowują się dla całego twojego konta, a nie dla jednej postaci, i występują w kolekcjach z poziomami rzadkości jak wszystko inne. Są oferowane w sezonowych kolekcjach Zbrojowni, a nie znajdowane w świecie, i to w Zbrojowni je ustawiasz, jedną na typ broni, a nie z wiersza wyglądu. Każdy, kto stoi w pobliżu, widzi skórkę, którą nosisz.",
       "soulboundBodyBound": "Kilka szczególnych nagród jest związanych z duszą, przywiązanych do twojej postaci od chwili, gdy je zdobędziesz. Przedmiotu związanego z duszą nie można wymienić, wysłać pocztą, sprzedać sprzedawcy ani wystawić na targu; należy tylko i wyłącznie do ciebie. Chroni to nagrody-żetony, takie jak Znaki Heroiczne, i obejmuje każdy element ekwipunku Działań Wojennych kupiony za Honor, więc zestaw do walki gracz kontra gracz nosi wyłącznie postać, która go zdobyła. Większość ekwipunku zdobytego w świecie wciąż możesz swobodnie wymieniać, sprzedawać i udostępniać."
@@ -11076,9 +11076,9 @@ export const pl_PL: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Łańcuch zasilają trzy wspólne materiały. Rdzeń Wyrmfall jest katalizatorem możliwym do wymiany: każde z najgłębszych zwycięstw końcowej fazy gry wypłaca przypisanej postaci od 1 do 3 rdzeni, raz dziennie z każdego źródła, najwyższe ukończenia szczelin wypłacają własną stałą liczbę według tego samego dziennego zegara, a Bohaterski Kwatermistrz sprzedaje jeden za 12 Bohaterskich Odznak jako zabezpieczenie przed pechem, rdzenie można swobodnie wymieniać. Esencja Rozdarcia jest związana z duszą i rozdarcie jest jej jedynym źródłem: dowolna postać może rozdierać, bez wymaganej profesji, a działanie rozbija zdobyty w rajdzie epicki element wyposażenia, z dowolnego rajdu i dowolnego poziomu trudności, na dokładnie jedną esencję, przy czym ceną jest sam sprzęt. Żar Twórcy także jest związany z duszą i stanowi zegar łańcucha: jeden na tydzień na postać, przyznawany przy pierwszym kwalifikującym się ukończeniu końcowej zawartości w danym tygodniu, a pominięty tydzień nigdy nie przepada, ponieważ żary gromadzą się i wypłacają przy następnym ukończeniu.",
       "perfectingHeading": "Doskonalenie i pomarańczowa promocja",
-      "crucibleCollectionsBody": "Każda z jedenastu kolekcji Tygla oferuje elementy na tors, pas i stopy, odpowiednie dla właściwego jej typu pancerza i roli. Dowolne dwa elementy aktywują jedyny bonus zestawu, nawet przed doskonaleniem, nie ma bonusu za trzy elementy. Każdy przedmiot zaczyna na poziomie przedmiotu 35 i kosztuje 3 Rdzenie Ostatniego Płomienia oraz zwykłe materiały zbierackie wysokiej jakości, więc para kosztuje sześć rdzeni przed opcjonalnym zakupem podręcznika. Do podstawowego rzemiosła nie potrzeba Rdzenia Wyrmfall, codziennego półproduktu ani Żaru wytwórcy. Na randze czwartej Doskonalenie podnosi budżet głównych statystyk do poziomu przedmiotu 38. Doskonalenie nadal korzysta z własnego cotygodniowego postępu Żaru, niezależnie od zdobycia i noszenia podstawowego wyposażenia.\n\nMożesz wymieniać rangi doskonalenia między dwiema kopiami z tej samej kolekcji przy odpowiednim stanowisku rzemieślniczym, przy umiejętności 125, żywy, bezczynny i poza walką. Rangi są zamieniane, nigdy kopiowane, a każde miejsce wyposażenia stosuje własną premię do statystyk Udoskonalonego przedmiotu. Wymiana nie kosztuje materiałów i nie ma czasu odnowienia. Obie kopie wiążą się z tobą, a ich indywidualne nazwy, zaklęcia i znaki twórców pozostają przy swoich pierwotnych przedmiotach.",
+      "crucibleCollectionsBody": "Każda z jedenastu kolekcji Tygla oferuje elementy na tors, pas i stopy, odpowiednie dla właściwego jej typu pancerza i roli. Dowolne dwa elementy aktywują jedyny bonus zestawu, nawet przed doskonaleniem, nie ma bonusu za trzy elementy. Każdy przedmiot zaczyna na poziomie przedmiotu 35 i kosztuje 3 Rdzenie Ostatniego Płomienia oraz zwykłe materiały zbierackie wysokiej jakości, więc para kosztuje sześć rdzeni przed opcjonalnym zakupem podręcznika. Do podstawowego rzemiosła nie potrzeba Rdzenia Wyrmfall, codziennego półproduktu ani Żaru wytwórcy. Na randze czwartej Doskonalenie podnosi cały przedmiot do poziomu przedmiotu 41: jego główne statystyki, oceny, pancerz oraz Moc zaklęć lub Moc leczenia rosną do tego poziomu przedmiotu. Doskonalenie nadal korzysta z własnego cotygodniowego postępu Żaru, niezależnie od zdobycia i noszenia podstawowego wyposażenia.\n\nMożesz wymieniać rangi doskonalenia między dwiema kopiami z tej samej kolekcji przy odpowiednim stanowisku rzemieślniczym, przy umiejętności 125, żywy, bezczynny i poza walką. Rangi są zamieniane, nigdy kopiowane, a każde miejsce wyposażenia stosuje własną premię do statystyk Udoskonalonego przedmiotu. Wymiana nie kosztuje materiałów i nie ma czasu odnowienia. Obie kopie wiążą się z tobą, a ich indywidualne nazwy, zaklęcia i znaki twórców pozostają przy swoich pierwotnych przedmiotach.",
       "perfectingBody": "Ukończenie szczytowego przedmiotu nie kończy jego historii. Właściciel z umiejętnością 125 w profesji, która go wytworzyła, może podnieść go o cztery rangi doskonalenia. Każda próba zużywa jeden Żar wytwórcy, jedną Rozszczepioną esencję i jedną Oprawę pryzmatycznego szkła, a udaje się cztery razy na pięć. Porażka zużywa materiały i nic więcej: przedmiot nigdy nie zostaje uszkodzony ani zdegradowany. Pierwsza próba wiąże go z osobą, która go doskonali, więc egzemplarz przeznaczony na sprzedaż należy sprzedać przed rozpoczęciem pracy. Udoskonalony przedmiot otrzymuje premię do statystyk względem podstawy. Właśnie takiego przedmiotu wymaga Świetlisty Wlew: jedyne zaklęcie oznaczone na stronie Czarodziejstwa jako wymagające Udoskonalonego przedmiotu nie przyjmie niczego słabszego.\n\nŚcieżkę można rozpocząć o jedną rangę wyżej. Mistrzowskie wykonanie szczytowego przedmiotu nie może podnieść jego jakości, ponieważ jest już na najwyższym szczeblu swojej drabiny. Zamiast tego daje przewagę na starcie: przedmiot opuszcza stanowisko z pierwszą rangą doskonalenia, więc pozostają trzy rangi zamiast czterech. To ten sam rzut i te same szanse, które publikuje sekcja Mistrzowskich wykonań na każdej stronie profesji, wykorzystane do uzyskania rangi zamiast jakości.",
-      "promotionBody": "Ostatnim krokiem jest pomarańczowy awans i właśnie temu służy Akt stworzenia. Przynieś Udoskonalony przedmiot oraz jeden Akt stworzenia, dokument wytwarzany przez kaligrafa z umiejętnością 125, a przedmiot stanie się legendarny i otrzyma wybraną przez ciebie nazwę. Nie ma tu rzutu: awans jest deterministyczny, statystyki w ogóle się nie zmieniają, zmieniają się tylko nazwa i kolor. Aktem można handlować, więc skryba i osoba nosząca przedmiot nie muszą być tą samą osobą. Limit rodziny ma jeszcze jedną zasadę: spośród dwóch mistrzowsko kutych przedmiotów postać może nosić najwyżej jeden legendarny.",
+      "promotionBody": "Ostatnim krokiem jest pomarańczowy awans i właśnie temu służy Akt stworzenia. Przynieś Udoskonalony przedmiot oraz jeden Akt stworzenia, dokument wytwarzany przez kaligrafa z umiejętnością 125, a przedmiot stanie się legendarny i otrzyma wybraną przez ciebie nazwę. Nie ma tu rzutu: awans jest deterministyczny, statystyki w ogóle się nie zmieniają, zmieniają się tylko nazwa i kolor. Aktem można handlować, więc skryba i osoba nosząca przedmiot nie muszą być tą samą osobą, a oba mistrzowsko kute przedmioty postaci mogą być legendami z własną nazwą.",
       "stationsHeading": "Stacje i trzy centra",
       "stationsBody": "Sześć typów stanowisk obsługuje dziewięć profesji wymagających stanowiska, rozmieszczonych w trzech miejskich ośrodkach. Eastbrook ma kuźnię wspólną dla Wytwarzania Broni, Wytwarzania Pancerzy i Jubilerstwa, kuchnie, krosno oraz warsztat narzędziowy. Fenbridge ma garbarnię, a Highwatch aptekę wspólną dla Alchemii i Kaligrafii. Przy każdym stanowisku stoi miejscowy mistrz, który uczy receptur, wystawia zlecenia i oferuje usługę odwiązania.\n\nPromień działania wynosi 20 jardów, mniej więcej tyle co podwórze stanowiska, więc tworzysz przy kowadle, a nie z drugiego końca miasta. Tylko Czarodziejstwo nie wymaga stanowiska i z założenia działa wszędzie.",
       "deedsHeading": "Czyny pamiętające drogę",
@@ -14652,7 +14652,7 @@ export const pl_PL: EnTranslations = {
       "hoardStepBack": "Wchodzisz z powrotem przez wejście do skarbnicy.",
       "hoardNotYours": "Ten skarbiec został odkopany przez inną grupę.",
       "hoardEntrantsFull": "Ten skarbiec już przyjął pięciu przygodowców.",
-      "riftOccupancyFull": "This rift can hold only five adventurers at a time.",
+      "riftOccupancyFull": "Ta Szczelina może pomieścić naraz tylko pięciu poszukiwaczy przygód.",
       "portalOpens": "Szczelina rangi {tier} rozdziera się w {zone}!",
       "portalSealed": "Szczelina rangi {tier} w {zone} została zapieczętowana.",
       "portalCollapses": "Szczelina rangi {tier} w {zone} zapada się.",
@@ -14677,14 +14677,14 @@ export const pl_PL: EnTranslations = {
       "forgeEnchanted": "Ukończono zaklęcie Szczeliny dla {name}.",
       "forgeSocketed": "Osadzono klejnot Szczeliny w {name}.",
       "forgeGemReplaced": "Klejnot szczeliny zastąpiony dla {name}: {gem} zniszczony.",
-      "bandForged": "Rift band forged: {name}.",
-      "bandGemInserted": "Rift gem inserted into {name}: {gem}.",
-      "bandGemRemoved": "Rift gem removed from {name}: {gem}.",
-      "bandRankUp": "Rift band ranked up: {name} is now rank {rank}.",
-      "bandGemTransmuted": "Rift gem transmuted: {gem} into {result}.",
-      "bandPatternBought": "Rift pattern purchased: {name}.",
-      "bandPatternLearned": "Rift transmute pattern learned: {name}.",
-      "spoilsMailed": "Your bags were full, so the ravens carried your rift spoils to your mailbox.",
+      "bandForged": "Wykuto obręcz Szczeliny: {name}.",
+      "bandGemInserted": "Osadzono klejnot Szczeliny w {name}: {gem}.",
+      "bandGemRemoved": "Wyjęto klejnot Szczeliny z {name}: {gem}.",
+      "bandRankUp": "Podniesiono rangę obręczy Szczeliny: {name} ma teraz rangę {rank}.",
+      "bandGemTransmuted": "Transmutowano klejnot Szczeliny: {gem} w {result}.",
+      "bandPatternBought": "Kupiono wzór Szczeliny: {name}.",
+      "bandPatternLearned": "Poznano wzór transmutacji Szczeliny: {name}.",
+      "spoilsMailed": "Twoje torby były pełne, więc kruki zaniosły twoje łupy ze Szczeliny do twojej skrzynki pocztowej.",
       "detonateGlacialGrave": "Lodowaty Grób eksploduje!",
       "detonateAbsoluteZero": "Zero Absolutne wybucha!",
       "detonateMagmaWell": "Studnia Magmy wybucha!",
@@ -14848,84 +14848,84 @@ export const pl_PL: EnTranslations = {
       },
       "kit": {
         "name": {
-          "selfMirror": "Mirror of the Self",
-          "reflectionCollapse": "Collapsing Reflection",
-          "reflectionBlow": "Mirrored Blow",
-          "voidShards": "Void Shards",
-          "tether": "Lightning Tether",
-          "tetherOverload": "Tether Overload",
-          "undertowWave": "Breaking Wave",
-          "corruption": "Abyssal Corruption",
-          "corruptionDetonate": "Abyssal Rupture",
-          "purify": "Purify",
-          "duel": "Riftsunder's Challenge",
-          "champion": "Champion's Fury",
-          "humbled": "Humbled",
-          "scorn": "Durgan's Scorn",
-          "softEnrage": "Rift Fury",
-          "heart": "Frozen Heart",
-          "heartShatter": "Heart Shatter",
-          "heartPass": "Pass the Heart",
-          "rimeBreath": "Rime Breath",
-          "rimeNova": "Rime Nova",
-          "echo": "Frozen Echo",
-          "ambush": "Ceiling Ambush",
-          "ambushSplash": "Venom Splash",
-          "threads": "Silken Snare",
-          "pounce": "Silk Pounce",
-          "skeleton": "Skeletal Curse",
-          "boneClaw": "Claw",
-          "boneWall": "Bone Wall",
-          "boneBurst": "Burst",
-          "divide": "Grave Divide",
-          "divideSkeleton": "Restless Bones",
-          "heat": "Forge Heat",
-          "discharge": "Heat Discharge",
-          "overheat": "Overheated",
-          "eruption": "Forge Eruption",
-          "emberRain": "Cinder Hail",
-          "forgeBlast": "Forge Blast",
-          "charge": "Riftsunder Charge",
-          "dazed": "Dazed",
-          "skyStrike": "Skyfall",
-          "corruptionPool": "Corrupted Pool",
-          "tentacle": "Abyssal Lash",
-          "heartHurl": "Hurled Heart"
+          "selfMirror": "Zwierciadło Jaźni",
+          "reflectionCollapse": "Zapadające się Odbicie",
+          "reflectionBlow": "Odbity Cios",
+          "voidShards": "Odłamki Pustki",
+          "tether": "Piorunowa Więź",
+          "tetherOverload": "Przeciążenie Więzi",
+          "undertowWave": "Łamiąca się Fala",
+          "corruption": "Otchłanne Skażenie",
+          "corruptionDetonate": "Otchłanne Pęknięcie",
+          "purify": "Oczyszczenie",
+          "duel": "Wyzwanie Rozłupywacza Szczelin",
+          "champion": "Furia Czempiona",
+          "humbled": "Upokorzenie",
+          "scorn": "Pogarda Durgana",
+          "softEnrage": "Furia Szczeliny",
+          "heart": "Zamarznięte Serce",
+          "heartShatter": "Roztrzaskanie Serca",
+          "heartPass": "Podaj Serce",
+          "rimeBreath": "Szronowy Oddech",
+          "rimeNova": "Szronowa Nova",
+          "echo": "Zamarznięte Echo",
+          "ambush": "Zasadzka z Sufitu",
+          "ambushSplash": "Rozprysk Jadu",
+          "threads": "Jedwabne Sidła",
+          "pounce": "Jedwabny Skok",
+          "skeleton": "Szkieletowa Klątwa",
+          "boneClaw": "Szpon",
+          "boneWall": "Ściana Kości",
+          "boneBurst": "Rozprysk",
+          "divide": "Grobowy Podział",
+          "divideSkeleton": "Niespokojne Kości",
+          "heat": "Żar Kuźni",
+          "discharge": "Rozładowanie Żaru",
+          "overheat": "Przegrzanie",
+          "eruption": "Erupcja Kuźni",
+          "emberRain": "Grad Żaru",
+          "forgeBlast": "Podmuch Kuźni",
+          "charge": "Szarża Rozłupywacza Szczelin",
+          "dazed": "Oszołomienie",
+          "skyStrike": "Upadek Nieba",
+          "corruptionPool": "Skażona Kałuża",
+          "tentacle": "Otchłanny Bicz",
+          "heartHurl": "Ciśnięte Serce"
         },
         "yell": {
-          "tideUndertow": "The deep pulls you home!",
-          "tideCorruption": "The abyss festers in you.",
-          "stormTether": "Bound by the storm!",
-          "arcaneReflections": "Face the void within you.",
-          "bruteDuel": "You two! Fight for my amusement!",
-          "bruteChampion": "Ha! A worthy champion. Come, then!",
-          "frostHeart": "Carry my heart, if you can bear the cold.",
-          "venomAmbush": "Look up, little flies.",
-          "venomThreads": "Mind the silk.",
-          "necroSkeleton": "Shed that tiresome flesh.",
-          "necroDivide": "Half of you belong to me already.",
-          "emberEruption": "The forge floor breaks!",
-          "bruteCharge": "Nowhere to run!",
-          "bruteDazed": "Graah! My head!",
-          "bruteSolo": "Only one of you? No one to pit you against. Shame.",
-          "emberRain": "Into the shelter, or burn!",
-          "bruteScorn": "Cowards! You waste my time."
+          "tideUndertow": "Głębia wzywa cię do domu!",
+          "tideCorruption": "Otchłań jątrzy się w tobie.",
+          "stormTether": "Spętani przez burzę!",
+          "arcaneReflections": "Zmierz się z pustką w sobie.",
+          "bruteDuel": "Wy dwoje! Walczcie dla mojej rozrywki!",
+          "bruteChampion": "Ha! Godny czempion. No to chodź!",
+          "frostHeart": "Nieś moje serce, jeśli zniesiesz ten chłód.",
+          "venomAmbush": "Spójrzcie w górę, muszki.",
+          "venomThreads": "Uważajcie na jedwab.",
+          "necroSkeleton": "Zrzuć to męczące ciało.",
+          "necroDivide": "Połowa z was już należy do mnie.",
+          "emberEruption": "Podłoga kuźni pęka!",
+          "bruteCharge": "Nie ma dokąd uciec!",
+          "bruteDazed": "Grrah! Moja głowa!",
+          "bruteSolo": "Tylko jeden z was? Nie ma z kim cię zestawić. Szkoda.",
+          "emberRain": "Do schronienia albo spłoniecie!",
+          "bruteScorn": "Tchórze! Marnujecie mój czas."
         },
         "log": {
-          "corruptionMarked": "Abyssal Corruption seeps into you. Purify it before it ruptures!",
-          "reflectionGroup": "Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!",
-          "reflectionSolo": "Your reflection steps out of the void beside you. Strike it down before it collapses into you!",
-          "duelDraw": "The challenge ends in a draw.",
-          "duelWon": "You win the challenge! Champion's Fury burns in you.",
-          "softEnrage": "The rift feeds its master. Rift Fury grows!",
-          "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
-          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
-          "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
-          "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
-          "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
-          "duelThrown": "A thrown duel! You are both Humbled, and Durgan grows scornful."
+          "corruptionMarked": "Otchłanne Skażenie wsącza się w ciebie. Oczyść je, zanim pęknie!",
+          "reflectionGroup": "Twoje odbicie wychodzi z pustki obok ciebie. Otrzymuje od ciebie połowę obrażeń: zamień się celami z sojusznikami!",
+          "reflectionSolo": "Twoje odbicie wychodzi z pustki obok ciebie. Powal je, zanim zapadnie się w ciebie!",
+          "duelDraw": "Wyzwanie kończy się remisem.",
+          "duelWon": "Wygrywasz wyzwanie! Płonie w tobie Furia Czempiona.",
+          "softEnrage": "Szczelina karmi swojego pana. Furia Szczeliny rośnie!",
+          "heartCarried": "Zamarznięte Serce bije w twojej piersi. Przekaż je dalej, zanim się roztrzaska!",
+          "skeletonCursed": "Twoje ciało odpada. Użyj paska kości: szarp sługi, otocz sojusznika ścianą albo uderz go Rozpryskiem.",
+          "shadesMend": "Grobowe Cienie wnikają w Ossentha i scalają jego kości.",
+          "corruptionRupture": "Otchłań pęka w tobie! Oczyść się teraz, inaczej będzie cię dalej rozdzierać.",
+          "duelSolo": "Wyzwanie Rozłupywacza Szczelin wymaga dwóch graczy w sali. W pojedynkę jesteś oszczędzony od pojedynku.",
+          "duelThrown": "Oddany pojedynek! Oboje zostajecie Upokorzeni, a Durgan staje się pogardliwy."
         },
-        "reflectionOf": "Reflection of {name}"
+        "reflectionOf": "Odbicie: {name}"
       }
     },
     "delve": {
@@ -15582,7 +15582,7 @@ export const pl_PL: EnTranslations = {
       "dungeons": "Wskazówka: gdy twój ekwipunek stanie się zbyt dobry na zwykły poziom lochu, spróbuj poziomu heroicznego, aby stoczyć trudniejszą i bardziej opłacalną walkę.",
       "market": "Wskazówka: na Rynku Świata możesz kupować i sprzedawać z graczami z całego królestwa.",
       "guilds": "Wskazówka: dołączenie do gildii daje ci prywatny kanał czatu i wspólną listę członków gildii.",
-      "chat": "Tip: start a chat message with /p for your party, /general for General or /gu for your guild. Type /channels for the full list.",
+      "chat": "Wskazówka: zacznij wiadomość na czacie od /p, aby pisać do drużyny, od /general, aby pisać na kanale Ogólny, lub od /gu, aby pisać do gildii. Wpisz /channels, aby zobaczyć pełną listę.",
       "professions": "Wskazówka: profesje zbierackie i rzemieślnicze można szkolić równolegle z klasą bojową.",
       "loadouts": "Wskazówka: zapisz więcej niż jeden zestaw talentów, aby przełączać się między konfiguracjami bez ponownego wydawania punktów.",
       "pvp": "Wskazówka: wyzwij innego gracza na przyjazny pojedynek lub dołącz do kolejki na arenę Popielnego Koloseum, aby przetestować swoją konfigurację.",
@@ -15720,7 +15720,7 @@ export const pl_PL: EnTranslations = {
     "takeOver": "Przejmij",
     "inWorldHint": "Już w świecie. Wyloguj się gdzie indziej lub przejmij.",
     "currentLocation": "Obecna lokalizacja: {zone}",
-    "lockouts": "Blokady ({count})",
+    "lockouts": "Blokady łupów ({count})",
     "lockoutRaids": "Rajdy",
     "lockoutDungeons": "Podziemia",
     "lockoutWorldBosses": "Światowi czarowcy",
@@ -17357,7 +17357,7 @@ export const pl_PL: EnTranslations = {
       "treasureMapLost": "Każde zadanie światowe dnia jest ukończone, ale twoje torby nie mają miejsca na mapę skarbu.",
       "worldQuestRewardMailed": "Twoje torby są pełne. Nagrodę wysłano do twojej skrzynki: {items}.",
       "treasureMapRead": "Studiujesz {map}. X leży gdzieś w {zone}.",
-      "treasureMapSwitched": "You set your other map aside and follow the {map}. The X lies somewhere in {zone}. You can switch maps again in {time}.",
+      "treasureMapSwitched": "Odkładasz drugą mapę i podążasz za: {map}. X leży gdzieś w {zone}. Ponownie możesz zmienić mapę za {time}.",
       "treasureMapUpgraded": "Mapa jest przerysowana w lepszym atramencie: jest teraz {map}.",
       "treasureVaultOpened": "Grunt się rozchodzi. Zakopane skarby leżą przed tobą.",
       "treasureVaultLooted": "Skarb zawiera {money} i {items}.",
@@ -24827,202 +24827,202 @@ export const pl_PL: EnTranslations = {
         "name": "Pióro dyniowej wrony"
       },
       "riftforged_band": {
-        "name": "Riftforged Band"
+        "name": "Obręcz Wykuta w Szczelinie"
       },
       "rift_core": {
-        "name": "Rift Core"
+        "name": "Rdzeń Szczeliny"
       },
       "condensed_rift_core": {
-        "name": "Condensed Rift Core"
+        "name": "Zagęszczony Rdzeń Szczeliny"
       },
       "resonating_rift_core": {
-        "name": "Resonating Rift Core"
+        "name": "Rezonujący Rdzeń Szczeliny"
       },
       "prismatic_rift_core": {
-        "name": "Prismatic Rift Core"
+        "name": "Pryzmatyczny Rdzeń Szczeliny"
       },
       "riftforged_band_frame": {
-        "name": "Band Frame"
+        "name": "Oprawa Obręczy"
       },
       "rift_setting_b": {
-        "name": "Rift Setting: Rank B"
+        "name": "Osadzenie Szczeliny: ranga B"
       },
       "rift_setting_a": {
-        "name": "Rift Setting: Rank A"
+        "name": "Osadzenie Szczeliny: ranga A"
       },
       "rift_setting_s": {
-        "name": "Rift Setting: Rank S"
+        "name": "Osadzenie Szczeliny: ranga S"
       },
       "bezel_clasp": {
-        "name": "Bezel Clasp"
+        "name": "Klamra Oprawy"
       },
       "releasing_sigil": {
-        "name": "Releasing Sigil"
+        "name": "Pieczęć Uwolnienia"
       },
       "pattern_rift_transmute_amber": {
-        "name": "Pattern: Transmute to Amber"
+        "name": "Wzór: Transmutacja w Bursztyn"
       },
       "pattern_rift_transmute_ivory": {
-        "name": "Pattern: Transmute to Ivory"
+        "name": "Wzór: Transmutacja w Kość Słoniową"
       },
       "pattern_rift_transmute_violet": {
-        "name": "Pattern: Transmute to Violet"
+        "name": "Wzór: Transmutacja w Fiolet"
       },
       "pattern_rift_transmute_golden": {
-        "name": "Pattern: Transmute to Golden"
+        "name": "Wzór: Transmutacja w Złoto"
       },
       "pattern_rift_transmute_onyx": {
-        "name": "Pattern: Transmute to Onyx"
+        "name": "Wzór: Transmutacja w Onyks"
       },
       "pattern_rift_transmute_crimson": {
-        "name": "Pattern: Transmute to Crimson"
+        "name": "Wzór: Transmutacja w Karmazyn"
       },
       "pattern_rift_transmute_azure": {
-        "name": "Pattern: Transmute to Azure"
+        "name": "Wzór: Transmutacja w Lazur"
       },
       "pattern_rift_transmute_verdant": {
-        "name": "Pattern: Transmute to Verdant"
+        "name": "Wzór: Transmutacja w Zieleń"
       },
       "rift_gem_amber_d": {
-        "name": "Cracked Amber Rift Gem"
+        "name": "Pęknięty Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory_d": {
-        "name": "Cracked Ivory Rift Gem"
+        "name": "Pęknięty Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet_d": {
-        "name": "Cracked Violet Rift Gem"
+        "name": "Pęknięty Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden_d": {
-        "name": "Cracked Golden Rift Gem"
+        "name": "Pęknięty Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx_d": {
-        "name": "Cracked Onyx Rift Gem"
+        "name": "Pęknięty Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_amber_c": {
-        "name": "Clouded Amber Rift Gem"
+        "name": "Mętny Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory_c": {
-        "name": "Clouded Ivory Rift Gem"
+        "name": "Mętny Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet_c": {
-        "name": "Clouded Violet Rift Gem"
+        "name": "Mętny Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden_c": {
-        "name": "Clouded Golden Rift Gem"
+        "name": "Mętny Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx_c": {
-        "name": "Clouded Onyx Rift Gem"
+        "name": "Mętny Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_amber_b": {
-        "name": "Uncut Amber Rift Gem"
+        "name": "Nieoszlifowany Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory_b": {
-        "name": "Uncut Ivory Rift Gem"
+        "name": "Nieoszlifowany Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet_b": {
-        "name": "Uncut Violet Rift Gem"
+        "name": "Nieoszlifowany Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden_b": {
-        "name": "Uncut Golden Rift Gem"
+        "name": "Nieoszlifowany Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx_b": {
-        "name": "Uncut Onyx Rift Gem"
+        "name": "Nieoszlifowany Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_crimson_b": {
-        "name": "Uncut Crimson Rift Gem"
+        "name": "Nieoszlifowany Karmazynowy Klejnot Szczeliny"
       },
       "rift_gem_azure_b": {
-        "name": "Uncut Azure Rift Gem"
+        "name": "Nieoszlifowany Lazurowy Klejnot Szczeliny"
       },
       "rift_gem_verdant_b": {
-        "name": "Uncut Verdant Rift Gem"
+        "name": "Nieoszlifowany Zielony Klejnot Szczeliny"
       },
       "rift_gem_amber": {
-        "name": "Amber Rift Gem"
+        "name": "Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory": {
-        "name": "Ivory Rift Gem"
+        "name": "Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet": {
-        "name": "Violet Rift Gem"
+        "name": "Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden": {
-        "name": "Golden Rift Gem"
+        "name": "Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx": {
-        "name": "Onyx Rift Gem"
+        "name": "Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_amber_s": {
-        "name": "Exceptional Amber Rift Gem"
+        "name": "Wyjątkowy Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory_s": {
-        "name": "Exceptional Ivory Rift Gem"
+        "name": "Wyjątkowy Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet_s": {
-        "name": "Exceptional Violet Rift Gem"
+        "name": "Wyjątkowy Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden_s": {
-        "name": "Exceptional Golden Rift Gem"
+        "name": "Wyjątkowy Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx_s": {
-        "name": "Exceptional Onyx Rift Gem"
+        "name": "Wyjątkowy Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_crimson_s": {
-        "name": "Exceptional Crimson Rift Gem"
+        "name": "Wyjątkowy Karmazynowy Klejnot Szczeliny"
       },
       "rift_gem_azure_s": {
-        "name": "Exceptional Azure Rift Gem"
+        "name": "Wyjątkowy Lazurowy Klejnot Szczeliny"
       },
       "rift_gem_verdant_s": {
-        "name": "Exceptional Verdant Rift Gem"
+        "name": "Wyjątkowy Zielony Klejnot Szczeliny"
       },
       "rift_gem_amber_ss": {
-        "name": "Magnificent Amber Rift Gem"
+        "name": "Wspaniały Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory_ss": {
-        "name": "Magnificent Ivory Rift Gem"
+        "name": "Wspaniały Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet_ss": {
-        "name": "Magnificent Violet Rift Gem"
+        "name": "Wspaniały Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden_ss": {
-        "name": "Magnificent Golden Rift Gem"
+        "name": "Wspaniały Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx_ss": {
-        "name": "Magnificent Onyx Rift Gem"
+        "name": "Wspaniały Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_crimson_ss": {
-        "name": "Magnificent Crimson Rift Gem"
+        "name": "Wspaniały Karmazynowy Klejnot Szczeliny"
       },
       "rift_gem_azure_ss": {
-        "name": "Magnificent Azure Rift Gem"
+        "name": "Wspaniały Lazurowy Klejnot Szczeliny"
       },
       "rift_gem_verdant_ss": {
-        "name": "Magnificent Verdant Rift Gem"
+        "name": "Wspaniały Zielony Klejnot Szczeliny"
       },
       "rift_gem_amber_sss": {
-        "name": "Transcendent Amber Rift Gem"
+        "name": "Transcendentny Bursztynowy Klejnot Szczeliny"
       },
       "rift_gem_ivory_sss": {
-        "name": "Transcendent Ivory Rift Gem"
+        "name": "Transcendentny Kościany Klejnot Szczeliny"
       },
       "rift_gem_violet_sss": {
-        "name": "Transcendent Violet Rift Gem"
+        "name": "Transcendentny Fioletowy Klejnot Szczeliny"
       },
       "rift_gem_golden_sss": {
-        "name": "Transcendent Golden Rift Gem"
+        "name": "Transcendentny Złoty Klejnot Szczeliny"
       },
       "rift_gem_onyx_sss": {
-        "name": "Transcendent Onyx Rift Gem"
+        "name": "Transcendentny Onyksowy Klejnot Szczeliny"
       },
       "rift_gem_crimson_sss": {
-        "name": "Transcendent Crimson Rift Gem"
+        "name": "Transcendentny Karmazynowy Klejnot Szczeliny"
       },
       "rift_gem_azure_sss": {
-        "name": "Transcendent Azure Rift Gem"
+        "name": "Transcendentny Lazurowy Klejnot Szczeliny"
       },
       "rift_gem_verdant_sss": {
-        "name": "Transcendent Verdant Rift Gem"
+        "name": "Transcendentny Zielony Klejnot Szczeliny"
       },
       "membership_staff": {
         "name": "Kostur Przemiany"
@@ -25973,7 +25973,7 @@ export const pl_PL: EnTranslations = {
         "name": "Flaszka Wody Hartowniczej"
       },
       "rift_watchers_band": {
-        "name": "Opaska Strażnika Szczelin"
+        "name": "Obręcz Strażnika Szczelin"
       },
       "rift_surveyors_satchel": {
         "name": "Torba Geodety Szczelin"
@@ -25985,7 +25985,7 @@ export const pl_PL: EnTranslations = {
         "name": "Miecz Pustki Strażnika Szczelin"
       },
       "champion_rift_band": {
-        "name": "Opaska Rozdarcia Mistrza"
+        "name": "Obręcz Szczeliny Mistrza"
       },
       "order_prayer_beads": {
         "name": "Koraliki Modlitwy Porządku"
@@ -26647,7 +26647,7 @@ export const pl_PL: EnTranslations = {
         "name": "Powstały Kościsty Wędrowiec"
       },
       "rift_grave_shade": {
-        "name": "Grave Shade"
+        "name": "Grobowy Cień"
       },
       "rift_frost_revenant": {
         "name": "Zjawa Skuta Mrozem"
@@ -26722,58 +26722,58 @@ export const pl_PL: EnTranslations = {
         "name": "Otchłanna Paszcza"
       },
       "rift_void_reflection_warrior": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_warrior_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_paladin": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_paladin_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_hunter": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_hunter_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_rogue": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_rogue_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_priest": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_priest_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_shaman": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_shaman_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_mage": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_mage_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_warlock": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_warlock_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_druid": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "rift_void_reflection_druid_female": {
-        "name": "Void Reflection"
+        "name": "Odbicie Pustki"
       },
       "glimmerwisp": {
         "name": "Migoczący Wisp"
@@ -27904,7 +27904,7 @@ export const pl_PL: EnTranslations = {
       "riftwright_maelis": {
         "name": "Maelis, rzemieślniczka Szczelin",
         "title": "Mistrz Kuźni Szczeliny",
-        "greeting": "Zespół Riftbound pamięta przerwę, która go dokonała, {className}. Przynieś mi zespół i esencję przerw, a nauczę go zapamiętywać więcej."
+        "greeting": "Rozłamy zostawiają po sobie coś więcej niż ruinę, {className}. Na poziomie 20 możesz podjąć moje próby. Wygraj wyścig na każdej randze i wróć po jej Rdzeń. Zacznij od Oprawy Obręczy od jubilera. Każde ulepszenie wymaga Rdzenia i Osadzenia Szczeliny od skryby. Otwórz Kuźnię, aby odzyskać brakujący Rdzeń. Trzymaj obręcz w torbach, gdy pracuję."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Kwatermistrz Vaelen",
@@ -30150,82 +30150,82 @@ export const pl_PL: EnTranslations = {
         }
       },
       "q_band_fracture": {
-        "title": "A Fracture in Reality",
-        "text": "Hold your hand over the anvil, {playerName}. Feel the pull? A break leaves a little of itself behind when it seals. Win the race to close a C-rank Rift and I'll catch that last spark for you here in the Watch Meadow.",
-        "completion": "There, still warm. A jewelcrafter can make you a Band Frame. Bring it and this Rift Core to my Forge and we'll give that spark a home.",
+        "title": "Pęknięcie w rzeczywistości",
+        "text": "Potrzymaj dłoń nad kowadłem, {playerName}. Czujesz to ciążenie? Wyłom, gdy się zamyka, zostawia po sobie odrobinę siebie. Wygraj wyścig o zamknięcie Szczeliny rangi C, a złapię dla ciebie tę ostatnią iskrę tutaj, na Łące Straży.",
+        "completion": "Proszę, jeszcze ciepła. Jubiler może zrobić ci Oprawę Obręczy. Przynieś ją i ten Rdzeń Szczeliny do mojej Kuźni, a damy tej iskrze dom.",
         "objectives": {
           "0": {
-            "label": "Win a C-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi C"
           }
         }
       },
       "q_band_tempered": {
-        "title": "Tempered by the Rift",
-        "text": "See the hairline crack in the metal? A stronger core can draw those edges together. Win a B-rank Rift race, then come back while the anvil is still humming.",
-        "completion": "A clean seal, {playerName}. Set this Condensed Rift Core into your band with a Rank B Rift Setting from a scribe. Your gems can stay where they are.",
+        "title": "Zahartowana przez Szczelinę",
+        "text": "Widzisz to cieniutkie pęknięcie w metalu? Silniejszy rdzeń potrafi ściągnąć jego krawędzie. Wygraj wyścig Szczeliny rangi B, a potem wróć, póki kowadło jeszcze brzęczy.",
+        "completion": "Czysta pieczęć, {playerName}. Osadź ten Zagęszczony Rdzeń Szczeliny w swojej obręczy razem z Osadzeniem Szczeliny rangi B od skryby. Twoje klejnoty mogą zostać tam, gdzie są.",
         "objectives": {
           "0": {
-            "label": "Win a B-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi B"
           }
         }
       },
       "q_band_beyond": {
-        "title": "Beyond the Veil",
-        "text": "I used to hear the bells of Gullhaven in every break. Now I hear bells from places I've never seen. Be the first to seal an A-rank Rift. Bring that sound back to the Watch Meadow.",
-        "completion": "You heard them too? This Resonating Rift Core carries their echo. Bring a scribe's Rank A Rift Setting and your band to the Forge.",
+        "title": "Za Zasłoną",
+        "text": "Kiedyś przy każdym wyłomie słyszałam dzwony Gullhaven. Teraz słyszę dzwony z miejsc, których nigdy nie widziałam. Bądź pierwszym, który zapieczętuje Szczelinę rangi A. Przynieś ten dźwięk z powrotem na Łąkę Straży.",
+        "completion": "Ty też je słyszałeś? Ten Rezonujący Rdzeń Szczeliny niesie ich echo. Przynieś do Kuźni Osadzenie Szczeliny rangi A od skryby i swoją obręcz.",
         "objectives": {
           "0": {
-            "label": "Win an A-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi A"
           }
         }
       },
       "q_band_heart": {
-        "title": "The Heart of the Rift",
-        "text": "There is one last trick I can teach you. Every break you have sealed remembers the way home. Win an S-rank Rift race and I'll show you how to follow it.",
-        "completion": "Look into this Prismatic Rift Core. That's our meadow in there. Forge it into your band with a Rank S Rift Setting from a scribe. Wherever you go, Riftwalk will bring you back to us.",
+        "title": "Serce Szczeliny",
+        "text": "Jest jeszcze jedna, ostatnia sztuczka, której mogę cię nauczyć. Każdy wyłom, który zapieczętowałeś, pamięta drogę do domu. Wygraj wyścig Szczeliny rangi S, a pokażę ci, jak nią podążać.",
+        "completion": "Zajrzyj w ten Pryzmatyczny Rdzeń Szczeliny. To nasza łąka, tam w środku. Wkuj go w swoją obręcz razem z Osadzeniem Szczeliny rangi S od skryby. Dokądkolwiek pójdziesz, Krok przez Szczelinę sprowadzi cię z powrotem do nas.",
         "objectives": {
           "0": {
-            "label": "Win an S-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi S"
           }
         }
       },
       "q_band_recover_c": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another C-rank Rift race to rekindle its core. Bring a new Band Frame and 5 Rift Essence to my Forge. Your replacement will be rank C, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 5 Rift Essence.",
+        "title": "To, co utracone",
+        "text": "Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi C, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 5 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę C, puste gniazda i żadnego zaklęcia.",
+        "completion": "Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 5 Esencji Szczeliny.",
         "objectives": {
           "0": {
-            "label": "Win a C-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi C"
           }
         }
       },
       "q_band_recover_b": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another B-rank Rift race to rekindle its core. Bring a new Band Frame and 10 Rift Essence to my Forge. Your replacement will be rank B, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 10 Rift Essence.",
+        "title": "To, co utracone",
+        "text": "Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi B, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 10 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę B, puste gniazda i żadnego zaklęcia.",
+        "completion": "Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 10 Esencji Szczeliny.",
         "objectives": {
           "0": {
-            "label": "Win a B-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi B"
           }
         }
       },
       "q_band_recover_a": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another A-rank Rift race to rekindle its core. Bring a new Band Frame and 15 Rift Essence to my Forge. Your replacement will be rank A, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 15 Rift Essence.",
+        "title": "To, co utracone",
+        "text": "Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi A, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 15 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę A, puste gniazda i żadnego zaklęcia.",
+        "completion": "Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 15 Esencji Szczeliny.",
         "objectives": {
           "0": {
-            "label": "Win an A-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi A"
           }
         }
       },
       "q_band_recover_s": {
-        "title": "What Was Lost",
-        "text": "The anvil remembers the band I forged for you, {playerName}. Win another S-rank Rift race to rekindle its core. Bring a new Band Frame and 20 Rift Essence to my Forge. Your replacement will be rank S, with empty sockets and no enchantment.",
-        "completion": "Your core is ready. Choose a new Band Frame carefully. The quality and craftsmanship of that Frame will carry over to your replacement. The Forge will need 20 Rift Essence.",
+        "title": "To, co utracone",
+        "text": "Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi S, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 20 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę S, puste gniazda i żadnego zaklęcia.",
+        "completion": "Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 20 Esencji Szczeliny.",
         "objectives": {
           "0": {
-            "label": "Win an S-rank Rift race"
+            "label": "Wygraj wyścig Szczeliny rangi S"
           }
         }
       },
@@ -31370,14 +31370,14 @@ export const pl_PL: EnTranslations = {
         "body": "Twoje torby były pełne, gdy zdobyto tę nagrodę za zadanie światowe, więc kruki przyniosły ją tutaj. Zrób trochę miejsca i odbierz ją przy dowolnym kruczym filarze.\n\n- Krucza Poczta"
       },
       "rift_spoils": {
-        "sender": "The Ravenpost",
-        "subject": "Spoils of the Rift",
-        "body": "Your bags were full when your party claimed the rift, so the ravens have carried your spoils here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+        "sender": "Krucza Poczta",
+        "subject": "Łupy Szczeliny",
+        "body": "Twoje torby były pełne, gdy twoja drużyna zdobyła Szczelinę, więc kruki przyniosły twoje łupy tutaj. Zrób trochę miejsca i odbierz je z dowolnego kruczego słupa.\n\n- Krucza Poczta"
       },
       "rift_gems_returned": {
-        "sender": "The Ravenpost",
-        "subject": "Your Rift Gems",
-        "body": "Your bags were full when you parted with your Riftforged Band, so the ravens have carried its gems here instead. Make some room and collect them from any raven pillar.\n\n- The Ravenpost"
+        "sender": "Krucza Poczta",
+        "subject": "Twoje Klejnoty Szczeliny",
+        "body": "Twoje torby były pełne, gdy rozstałeś się ze swoją Obręczą Wykutą w Szczelinie, więc kruki przyniosły jej klejnoty tutaj. Zrób trochę miejsca i odbierz je z dowolnego kruczego słupa.\n\n- Krucza Poczta"
       }
     },
     "itemSets": {
@@ -31816,15 +31816,15 @@ export const pl_PL: EnTranslations = {
     "realmBuilderMonumentName": "Pomnik Budowniczego Królestw",
     "musterRackName": "Stojak na broń dla rekrutów",
     "riftBossAliases": {
-      "rift_boss_frost": "Kaelvyr, the Rimebound",
-      "rift_boss_ember": "Mavrok, Cinder Overseer",
-      "rift_boss_venom": "Zhyra, the Silkmother",
-      "rift_boss_necro": "Ossenth, the Gravecaller",
-      "rift_boss_brute": "Durgan Riftsunder",
-      "rift_boss_arcane": "Tholaris, the Voidseer",
-      "rift_boss_storm": "Ixavor, Stormcaller",
-      "rift_boss_tide": "Krellun, the Depthmaw",
-      "hoard_abyssal_tentacle": "Depthmaw Tentacle"
+      "rift_boss_frost": "Kaelvyr, Spętany Szronem",
+      "rift_boss_ember": "Mavrok, Nadzorca Żaru",
+      "rift_boss_venom": "Zhyra, Matka Jedwabiu",
+      "rift_boss_necro": "Ossenth, Przywoływacz Grobów",
+      "rift_boss_brute": "Durgan Rozłupywacz Szczelin",
+      "rift_boss_arcane": "Tholaris, Widzący Pustkę",
+      "rift_boss_storm": "Ixavor, Przywoływacz Burzy",
+      "rift_boss_tide": "Krellun, Paszcza Głębin",
+      "hoard_abyssal_tentacle": "Macka Paszczy Głębin"
     }
   }
 };

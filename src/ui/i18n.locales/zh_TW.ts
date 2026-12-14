@@ -1769,7 +1769,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '從地下探險入口進入。在當地告示板選擇層級；不支援自動配對。',
   'hudChrome.adventureGuide.dungeonTravel': '查看下方的首領戰介紹，然後選擇隊伍或前往入口。',
   'hudChrome.adventureGuide.raidTravel':
-    '集合團隊，查看首領戰介紹，並在進入前檢查你的副本鎖定狀態。',
+    '集合團隊，查看首領戰介紹，並在進入前檢查你的戰利品鎖定狀態。',
   'hudChrome.adventureGuide.soloTravel': '單人冒險。前往入口即可開始。',
   'hudChrome.adventureGuide.browseOnly': '前往入口',
   'hudChrome.adventureGuide.findGroup': '尋找隊伍',
@@ -3676,7 +3676,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.professions.endgamePatternsBodyCollections':
     '舊有的裝備圖樣只能透過掉落獲得；舊有的消耗品圖樣由英雄軍需官以英雄印記出售，農耕圖樣則兼有兩條取得路線。熔爐套裝手冊與末焰熱忱配方改由熔爐的任一首領在任一難度下掉落。它們共用一個掉落組，每個首領有30%機率掉落其中一張，十二張卷軸等機率被選中。熔爐軍需官也以每張1個末焰之核的價格出售全部卷軸，為等待幸運掉落提供確定的替代途徑。每本套裝手冊在技能100時教授該套裝全部三個配方。若已學過其中部分配方，使用手冊只補齊未學內容，並只消耗一張卷軸。手冊和附魔配方均可交易。',
   'guide.professions.crucibleCollectionsBody':
-    '十一種熔爐套裝均按各自的原生護甲類型與職責屬性提供胸部、腰部和腳部裝備。任意兩件即可啟動唯一的套裝加成，無須先臻至完美；沒有三件套加成。每件基礎物品為物品等級35，需3個末焰之核和普通的高品級採集材料，因此兩件共需6個核心，另可選擇付費購買手冊。基礎製作不需要墜龍核心、每日限次的中間材料或匠人餘燼。達到臻至完美第四階時，主屬性預算提升至物品等級38。臻至完美仍沿用每週餘燼進度，與取得並穿戴基礎裝備相互獨立。\n\n在對應製作站旁，相關技能達到125且存活、閒置、脫離戰鬥時，可交換同一套裝內兩件物品的臻至完美階數。階數是互換而非複製，每個欄位套用自身的完美屬性加成。交換不消耗材料，也沒有冷卻時間。兩件物品都會與你綁定；各自名稱、附魔與製作者印記仍保留在原物品上。',
+    '十一種熔爐套裝均按各自的原生護甲類型與職責屬性提供胸部、腰部和腳部裝備。任意兩件即可啟動唯一的套裝加成，無須先臻至完美；沒有三件套加成。每件基礎物品為物品等級35，需3個末焰之核和普通的高品級採集材料，因此兩件共需6個核心，另可選擇付費購買手冊。基礎製作不需要墜龍核心、每日限次的中間材料或匠人餘燼。達到臻至完美第四階時，整件裝備提升至物品等級41：主屬性、評分、護甲以及法術強度或治療強度都會隨之提升到該物品等級。臻至完美仍沿用每週餘燼進度，與取得並穿戴基礎裝備相互獨立。\n\n在對應製作站旁，相關技能達到125且存活、閒置、脫離戰鬥時，可交換同一套裝內兩件物品的臻至完美階數。階數是互換而非複製，每個欄位套用自身的完美屬性加成。交換不消耗材料，也沒有冷卻時間。兩件物品都會與你綁定；各自名稱、附魔與製作者印記仍保留在原物品上。',
   'guide.profPages.masterworkBodyRaidCollections':
     '每次成功製作都會得到配方承諾的成品，有時還會更好：傑作會將同一物品的品質提升一級，並在製作時賦予額外屬性。它只會提升，不會降級。普通製作沿用既有裝備階梯；由團隊副本材料支持的熔爐套裝則在當前團隊副本層級提供獨立的替代選擇。\n\n巔峰大師鍛造製品是唯一例外，同一次傑作觸發會帶來不同回報。巔峰物品已經位於本身路線的頂端，無法再提升品質，因此傑作會讓物品直接獲得臻至完美第一階，即專業頁面所述四階進度中的免費第一階。製作時不會直接增加屬性，觸發機率與條件如下。\n\n機率公開透明：基礎{base}%，技能每高於配方一層加{perTier}%，使用任意署名材料加{signed}%，專精後加{spec}%，更高階材料再加1%至2%，總上限為{cap}%。只有具有實際屬性的物品才能提升，因此無屬性的普通物品、工具和消耗品都不會觸發；休眠專業不會產出傑作，業餘專業的傑作品質也不能超過精良上限。\n\n佳作會記住製作者。每一件精良及以上的成品都會署名，標明「製作者」；採集材料則標明「採集者」。傑作無論品質如何總會署名。署名記錄來源，並非鎖定物品：署名商品仍可自由交易、郵寄和在世界市場上架。',
   'guide.profPages.specializationBodyUndiscounted':
@@ -5010,7 +5010,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.removeAccept': '移除階級',
   'hudChrome.guildRanks.promoteTo': '將 {name} 晉升為 {rank}',
   'hudChrome.guildRanks.demoteTo': '將 {name} 降為 {rank}',
-  'hudChrome.raidLockout.title': '團隊副本鎖定',
+  'hudChrome.raidLockout.title': '團隊副本戰利品鎖定',
   'hudChrome.raidLockout.allReady': '所有團隊副本就緒',
   'hudChrome.raidLockout.daysHours': '{d}天{h}小時',
   'hudChrome.raidLockout.hoursMinutes': '{h}小時{m}分',
@@ -5129,7 +5129,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.dungeonDifficulty.resetLoot': '地城副本內仍有戰利品時無法重置。',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': '重置所有地城副本？',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    '此操作會放棄你的空置副本，讓下一次挑戰以所選難度重新開始。鎖定不會改變。若仍有人在裡面，或有未拾取的戰利品，則無法重置。',
+    '此操作會放棄你的空置副本，讓下一次挑戰以所選難度重新開始。戰利品鎖定不會改變。若仍有人在裡面，或有未拾取的戰利品，則無法重置。',
   'hudChrome.dungeonDifficulty.resetConfirm': '重置副本',
   'hudChrome.dungeonDifficulty.resetCooldown': '每5分鐘只能重置一次副本。',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -5750,6 +5750,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': '現在在{channel}頻道發言。輸入 /s 可切回「說」。',
   'hudChrome.chatHints.switchedSay': '現在在「說」頻道發言（僅附近玩家可見）。',
   'hudChrome.chatHints.channelsTitle': '聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。',
+  'hudChrome.chatHints.channelsRow': '{channel}：{command}',
   'hudChrome.chatHints.cannotSwitch': '你現在無法在{channel}頻道發言。',
   'hudChrome.chatHints.channelsRowJoin': '{channel}：先輸入 {join}，再用 {command}',
   'hudChrome.tutorial.nextTipChat':
@@ -6281,7 +6282,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'character.takeOver': '接管',
   'character.inWorldHint': '已在世界中。請在別處登出，或接管工作階段。',
   'character.currentLocation': '目前位置：{zone}',
-  'character.lockouts': '鎖定（{count}）',
+  'character.lockouts': '戰利品鎖定（{count}）',
   'character.lockoutRaids': '團隊副本',
   'character.lockoutDungeons': '地城',
   'character.lockoutWorldBosses': '世界首領',
@@ -11188,7 +11189,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicRewardsBody':
     '英雄難度的首領掉落你熟悉的戰利品，只是經過升級並在提示中標註為「英雄」，而每段副本的最終首領還會額外掉落別處找不到的史詩物品。那最後一次擊殺也會為每位參與者留下英雄印記：一種在高瞭的軍需官維克斯處使用的貨幣，他的櫃檯是一排戒指和墜飾，除了來自英雄深處的證明之外，別無他物能夠購得。',
   'guide.dungeonsPage.heroicLockoutBody':
-    '普通地城可以整天地跑。英雄難度則要求耐心：最終首領的擊殺會把這趟副本中的所有人限制為該地城每天一次英雄通關，而團隊副本對每種難度各保有一份每日鎖定。在連線的國度上，所有每日鎖定都會在該國度自己的夜間重置時刻一併解除，因此在那個時刻之前不久完成的一趟，與剛過之後完成的一趟，會落在兩個不同的日子裡；若改在瀏覽器中離線遊玩，鎖定則只是在你自己擊殺之後一天到期。已經通關的五人副本仍對它自己的隊伍開放，可用於跑屍和拾取，因此沒有人會被擋在自己在那裡掙得的收穫之外。團隊副本更為嚴格：一旦它的擊殺鎖定了你，門便會關閉直到重置，而唯一回到裡面的途徑，是由恰好在那趟鎖定他們的副本中倒下的人跑屍帶入，因此活著走出去的團隊成員，就是這一天都走出去了。離開競技場之前請收齊你的戰利品。這些鎖定各自屬於掙得它的那個角色，因此在主力角色上的一次通關，並不妨礙你其他角色的自由。',
+    '普通地城可以整天地跑。英雄難度則要求耐心：最終首領被擊殺後，這趟副本中的所有人當天都會獲得該英雄地城的戰利品鎖定，而每個團隊副本對每種難度各保有一份戰利品鎖定，視副本而定為每日或每週。在連線的國度上，所有每日戰利品鎖定都會在該國度自己的夜間重置時刻一併解除，因此在那個時刻之前不久完成的一趟，與剛過之後完成的一趟，會落在兩個不同的日子裡；若改在瀏覽器中離線遊玩，戰利品鎖定則只是在你自己擊殺之後一天到期。戰利品鎖定從不會把門關上。以協助者身分隨任何隊伍重新進入，你都能與他們並肩作戰並獲得擊殺紀錄，但在鎖定解除之前，你不能對任何物品擲骰。幫助一名仍可拾取的玩家打過這趟副本的最終首領，你也能分得這次擊殺的金幣；全部由協助者組成的隊伍從擊殺中一無所獲，掉落的物品也按仍可擲骰的玩家來調整。這些戰利品鎖定各自屬於掙得它的那個角色，因此在主力角色上的一次通關，並不妨礙你其他角色的自由。',
   'guide.abilityHook.arcane_intellect': '提升智力以擴大友方的法力上限，開怪前先施放。',
   'guide.abilityHook.arcane_shot': '從遠處射出的瞬發一擊，迅速造成額外傷害。',
   'guide.abilityHook.aspect_of_the_hawk': '持續維持的姿態，用來強化你的遠程攻擊強度。',
@@ -15131,6 +15132,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.socketMain': '主插槽',
   'hudChrome.riftForge.band.socketSecondary': '副插槽',
   'hudChrome.riftForge.band.socketEmpty': '空',
+  'hudChrome.riftForge.band.gemLine': '{name}（{bonus}）',
   'hudChrome.riftForge.band.insertOption': '{name} ({bonus})，{fee} 精華',
   'hudChrome.riftForge.band.insertPickAria': '要鑲嵌的寶石',
   'hudChrome.riftForge.band.insertBtn': '鑲嵌',
@@ -15139,6 +15141,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.band.rankUpBtn': '升級',
   'hudChrome.riftForge.band.rankMax': '已達最高等級',
   'hudChrome.riftForge.band.transmuteHeading': '轉化寶石',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name}（{count}）',
   'hudChrome.riftForge.band.transmuteGemAria': '要轉化的寶石',
   'hudChrome.riftForge.band.transmuteColourAria': '要轉化成的顏色',
   'hudChrome.riftForge.band.transmuteColourUnknown': '{colour}（尚未學會設計圖）',
@@ -15248,10 +15251,10 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.roleHealer': '補師',
   'hudChrome.finder.roleDps': '輸出',
   'hudChrome.finder.freeRoles': '不限職責',
-  'hudChrome.finder.lockoutDaily': '最終首領每日鎖定',
-  'hudChrome.finder.lockoutWeekly': '每個首領每週鎖定',
-  'hudChrome.finder.lockoutNone': '無鎖定',
-  'hudChrome.finder.lockedFor': '鎖定約 {minutes} 分鐘',
+  'hudChrome.finder.lockoutDaily': '最終首領每日戰利品鎖定',
+  'hudChrome.finder.lockoutWeekly': '每個首領每週戰利品鎖定',
+  'hudChrome.finder.lockoutNone': '無戰利品鎖定',
+  'hudChrome.finder.lockedFor': '戰利品鎖定約 {minutes} 分鐘',
   'hudChrome.finder.attunement': '需要完成前置任務：{quest}',
   'hudChrome.finder.heroicMarks': '英雄徽記：每人 {count} 枚',
   'hudChrome.finder.entrance': '入口：{zone}',
@@ -15692,8 +15695,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '你撿到的一切都裝在同一個背囊裡，而你透過裝備背包來擴充它。你的背包視窗有四個背包欄位：點擊背囊中的一個背包，即可把它塞進空著的欄位，你所背的每個背包都會加上它自己的空間。簡樸的背包是廉價的商人貨，更寬敞的從野獸身上掉落，最精良的則來自地城首領，因此你的負重空間會與裝備同步成長。任何可堆疊之物都會在提示中標明一個欄位能放多少，你正是藉此提前知道，一次像樣的藥水採買將會佔去你兩個欄位。',
   'guide.gear.bagsTitle': '袋子與攜物空間',
   'guide.glossary.lockoutDef':
-    '對最豐厚可重複獎勵的每日上限。每座英雄地城每天只給予一次通關獎勵，團隊副本的普通與英雄模式分開計算，而拾取世界首領也會開始你的鎖定。已通關的五人副本仍對其原隊伍開放；而遭鎖定的團隊副本大門，要到重置後才會再度開啟。',
-  'guide.glossary.lockoutTerm': '鎖定',
+    '限制最豐厚的可重複獎勵為你掉落的頻率。每座英雄地城每天給你一次可拾取的通關，每個團隊副本的普通與英雄模式分開計算，而拾取世界首領也會開始你的鎖定。戰利品鎖定從不擋住大門：你仍可以協助者身分加入副本並獲得擊殺紀錄，但不能對任何物品擲骰；只要這次擊殺中有人仍可拾取，你就能分得最終首領的金幣。',
+  'guide.glossary.lockoutTerm': '戰利品鎖定',
   'guide.glossary.metersDef':
     '當前戰鬥的隊伍計分視窗：造成的傷害、完成的治療，以及誰握有最高威脅值，皆逐場戰鬥記錄。以其快捷鍵（預設為 Shift+H）開啟。',
   'guide.glossary.metersTerm': '傷害統計面板',
@@ -16014,8 +16017,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': '完成進行中的任務',
   'devCommand.actions.raid.description': '直接進入尼思拉克西斯競技場。',
   'devCommand.actions.raid.label': '進入團隊副本',
-  'devCommand.actions.raidreset.description': '清除目前的團隊副本鎖定。',
-  'devCommand.actions.raidreset.label': '重設團隊副本鎖定',
+  'devCommand.actions.raidreset.description': '清除目前的團隊副本戰利品鎖定。',
+  'devCommand.actions.raidreset.label': '重設團隊副本戰利品鎖定',
   'devCommand.actions.resource.description': '補滿法力、怒氣或能量。',
   'devCommand.actions.resource.label': '恢復資源',
   'devCommand.actions.revive.description': '透過正常復活流程復活。',
@@ -19274,7 +19277,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     '一件做好的頂級裝備並不是它故事的終點。它的主人只要在做出它的那門手藝上有 125 點技能，就能帶著這件裝備走完臻至完美的四個等級。每次嘗試花費一枚匠人餘燼、一份斷裂精華和一個稜晶琉璃鑲座，五次裡成功四次；失手只損失材料，別無其他，裝備永遠不會受損或倒退。第一次嘗試就會把裝備綁定給臻至它的人，所以打算出售的副本要在動工之前賣掉。臻至完美的裝備在原有基礎上帶有屬性加成，而臻至完美正是瑩光灌注所等待的：附魔頁面上標著「僅限臻至完美」的那一件附魔，非它不落。',
   'guide.professions.promotionBody':
-    '最後一步是橙色晉升，而這正是造物契據的全部用途。帶上一件臻至完美的裝備和一份造物契據（銘文師的 125 技能文書），這份副本就會晉升為一件由你親自命名的傳說裝備。這裡沒有任何擲骰：晉升是確定性的，屬性完全不變，變的只是名字和顏色。契據本身可以交易，所以書寫者與佩戴者不必是同一個人；而家族上限多出的那一行依然生效：角色穿戴的兩件之中，傳說品質的大師鍛造裝備同時至多一件。',
+    '最後一步是橙色晉升，而這正是造物契據的全部用途。帶上一件臻至完美的裝備和一份造物契據（銘文師的 125 技能文書），這份副本就會晉升為一件由你親自命名的傳說裝備。這裡沒有任何擲骰：晉升是確定性的，屬性完全不變，變的只是名字和顏色。契據本身可以交易，所以書寫者與佩戴者不必是同一個人；一個角色的兩件大師鍛造裝備都可以成為自行命名的傳說裝備。',
   'guide.professions.harvestBodyFamilies':
     '採集並不止於節點。許多被擊倒的野獸都可以各被採收一次，先到先得，取得獸皮、尖牙、利爪、獠牙、獸角、魚鰓、蛛絲、毒液、布料與獸肉，直接從屍體上與牠的普通戰利品一併取得。互動鍵只會拾取戰利品；採集是另一項選擇，需在戰利品視窗的「採集」一欄中進行。當一頭野獸身上帶有不只一種可用部件時，選擇便由你決定：把牠能給的一切盡數取走，或專注於較少的部件，換取你確實取得之物明顯更精細的品級。\n\n在會產出標本的野獸族類身上擲出精良或更高的採收品質，除了普通產出之外，還會額外給予一件署名的完美標本（完美的獸皮、完美的蜘蛛絲、完美的毒液腺、完美的爪或上等肉塊），並在你的功績之書中記下「完美標本」。任何角色都能採收，無需訓練，而你持有的任何採集工具都會計入最上等產出的判定，無論它屬於哪一門行業。',
   'guide.professions.toolEffectsBody':
@@ -23184,7 +23187,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '{time}後發布新契約',
   'hudChrome.guildHall.resetSoon': '下次每週重置時發布新契約',
   'hudChrome.guildHall.contractsIntro':
-    '每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接放進你的背包，每週一次。',
+    '每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接支付給你，每週一次。',
   'hudChrome.guildHall.kinds.boss': '懸賞',
   'hudChrome.guildHall.kinds.heroic': '英雄通關',
   'hudChrome.guildHall.kinds.task': '執行',
@@ -23232,7 +23235,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '獎勵：{reward}',
   'hudChrome.guildHall.board.stamp': '已蓋印',
   'hudChrome.guildHall.board.sealsTip':
-    '燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們與你綁定。',
+    '燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們是與你綁定的貨幣，不佔背包空間。',
   'hudChrome.guildHall.shop.stockLabel': '加里克·霍爾特的貨品',
   'hudChrome.guildHall.shop.kindMount': '坐騎',
   'hudChrome.guildHall.shop.kindSword': '劍的外觀',
