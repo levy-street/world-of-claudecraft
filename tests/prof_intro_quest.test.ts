@@ -8,20 +8,21 @@
 // ore-node harvests.
 
 import { describe, expect, it } from 'vitest';
-import { GATHER_NODES, NPCS, QUEST_ORDER, QUESTS } from '../src/sim/data';
-import { nodeMaterialFor } from '../src/sim/professions/gathering';
+import { NPCS, QUEST_ORDER, QUESTS } from '../src/sim/data';
+import { materialOfNode } from '../src/sim/professions/gathering';
+import { TIER2_TOOL_WIELD_PROFICIENCY } from '../src/sim/professions/wield_gate';
 import { Sim } from '../src/sim/sim';
 import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
-const ORE_NODE_ID = GATHER_NODES.find((n) => n.type === 'ore')!.id;
+// Ore veins live on the site engine (content/site_kinds.ts): a vein stands on one of
+// its site's spots as one grade of the zone mix. The fixtures stand each vein they
+// mine (a fixed spot and grade) and walk onto where it stands now.
+const ORE_NODE_ID = siteNodeId('ore', 'eastbrook_vale', 1);
 
-function teleportOntoNode(sim: Sim, pid: number, nodeId: string) {
-  const node = GATHER_NODES.find((n) => n.id === nodeId)!;
-  const p = sim.entities.get(pid)!;
-  p.pos.x = node.pos.x;
-  p.pos.z = node.pos.z;
-  p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-  p.prevPos = { ...p.pos };
+function teleportOntoNode(sim: Sim, pid: number, nodeId: string, grade: 1 | 2 | 3 = 1) {
+  standSiteNode(sim, nodeId, grade);
+  placeAtHarvestSpot(sim, pid, nodeId);
 }
 
 // harvestNode STARTS a gather cast; quest credit lands at
@@ -98,7 +99,8 @@ describe('q_prof_intro: mining, and only mining, satisfies the gather objective'
     expect(sim.countItem('chunk_of_ore', pid)).toBe(0);
     sim.harvestNode(ORE_NODE_ID, undefined, pid);
     completeCastNow(sim, pid);
-    expect(sim.countItem(nodeMaterialFor('ore', 'eastbrook_vale').itemId, pid)).toBe(1);
+    // A grade-1 vein is copper whatever zone it stands in.
+    expect(sim.countItem('copper_ore', pid)).toBe(1);
     expect(sim.countItem('chunk_of_ore', pid)).toBe(0);
     expect(sim.meta(pid)!.questLog.get('q_prof_intro')?.counts).toEqual([1]);
   });
@@ -120,8 +122,10 @@ describe('q_prof_intro: mining, and only mining, satisfies the gather objective'
     const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true });
     const pid = sim.addPlayer('warrior', 'Miner');
     // #2343: every node harvest needs the matching-profession tool in bags. The
-    // five nodes below are all tier 1, so the tier-1 pick covers the whole
-    // promotion loop.
+    // three Eastbrook veins stand as grade 1 (copper), so the tier-1 pick covers
+    // them; the two Mirefen veins stand as grade 2 (iron), its home grade, which
+    // takes a tier-2 pick (added below, after the copper, so the copper stays
+    // plain: a pick that out-tiers a vein gives the fine grade).
     sim.addItem('copper_mining_pick', 1, pid);
     const giver = NPCS.foreman_odell;
     const player = sim.entities.get(pid)!;
@@ -131,35 +135,41 @@ describe('q_prof_intro: mining, and only mining, satisfies the gather objective'
     player.prevPos = { ...player.pos };
     sim.acceptQuest('q_prof_intro', pid);
 
-    // Deliberately spans two zones. The objective counts ORE, not a material, and
-    // NODE_MATERIAL_TABLE is zone-keyed, so a run that stays in Eastbrook only
-    // proves the counter moves on copper. This used to span zones by accident,
-    // through `.slice(0, 5)` on a table where Eastbrook happened to hold three ore
-    // veins; when it grew to six the same slice quietly became five Eastbrook
-    // nodes and the cross-zone, cross-material coverage vanished with nothing red.
-    // Selecting by zone states the intent so table order cannot take it away again.
+    // Deliberately spans two zones and two ores. The objective counts ORE, not a
+    // material, so a run that mines only copper proves the counter moves on
+    // copper alone. Five DISTINCT veins: each player mines a standing vein once
+    // per life, so the quest needs five veins, never one vein five times.
     const oreNodes = [
-      ...GATHER_NODES.filter((node) => node.type === 'ore' && node.zoneId === 'eastbrook_vale')
-        .filter((node) => node.tier === 1)
-        .slice(0, 3),
-      ...GATHER_NODES.filter((node) => node.type === 'ore' && node.zoneId === 'mirefen_marsh')
-        .filter((node) => node.tier === 1)
-        .slice(0, 2),
+      ...[1, 2, 3].map((nth) => ({
+        id: siteNodeId('ore', 'eastbrook_vale', nth),
+        grade: 1 as const,
+      })),
+      ...[1, 2].map((nth) => ({ id: siteNodeId('ore', 'mirefen_marsh', nth), grade: 2 as const })),
     ];
-    expect(oreNodes).toHaveLength(5);
-    expect(new Set(oreNodes.map((n) => n.zoneId)).size, 'the run must cross a zone band').toBe(2);
+    expect(new Set(oreNodes.map((n) => n.id)).size).toBe(5);
+    const stood: string[] = [];
     oreNodes.forEach((node, index) => {
-      teleportOntoNode(sim, pid, node.id);
-      sim.harvestNode(node.id, undefined, pid);
+      if (node.grade === 2 && !sim.countItem('iron_mining_pick', pid)) {
+        sim.addItem('iron_mining_pick', 1, pid);
+        sim.meta(pid)!.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
+      }
+      teleportOntoNode(sim, pid, node.id, node.grade);
+      const live = sim.gatherNodes.find((n) => n.id === node.id)!;
+      stood.push(`${live.zoneId}:${materialOfNode(live).itemId}`);
+      expect(sim.harvestNode(node.id, undefined, pid), node.id).toBe(true);
       completeCastNow(sim, pid);
       expect(sim.meta(pid)!.questLog.get('q_prof_intro')?.counts).toEqual([index + 1]);
     });
+    expect(new Set(stood.map((s) => s.split(':')[0])).size, 'the run must cross a zone band').toBe(
+      2,
+    );
     expect(sim.questState('q_prof_intro', pid)).toBe('ready');
-    // Name the two materials rather than leaving "cross-material" implied by the
-    // zone-keyed table: the objective counts ore of any kind, so the run must have
-    // banked both zones' yields and still credited five.
-    const eastbrookOre = nodeMaterialFor('ore', 'eastbrook_vale').itemId;
-    const mirefenOre = nodeMaterialFor('ore', 'mirefen_marsh').itemId;
+    // Name the two materials: the objective counts ore of any kind, so the run
+    // must have banked both ores and still credited five.
+    const eastbrookOre = 'copper_ore';
+    const mirefenOre = 'iron_ore';
+    expect(stood).toContain(`eastbrook_vale:${eastbrookOre}`);
+    expect(stood).toContain(`mirefen_marsh:${mirefenOre}`);
     expect(eastbrookOre).not.toBe(mirefenOre);
     expect(sim.countItem(eastbrookOre, pid), eastbrookOre).toBeGreaterThan(0);
     expect(sim.countItem(mirefenOre, pid), mirefenOre).toBeGreaterThan(0);

@@ -73,6 +73,8 @@ const entrySource = `
   export { RIFT_PATTERN_ITEM_IDS, FARM_RIFT_DROP_ITEM_IDS } from './src/sim/rift/progression.ts';
   export { ENCHANTS } from './src/sim/content/enchants.ts';
   export { GATHER_NODES } from './src/sim/content/gather_nodes.ts';
+  export { WOOD_ZONES } from './src/sim/content/wood_sites.ts';
+  export { asSiteGrade, siteGradesOf } from './src/sim/professions/site_materials.ts';
   export { FISHING_TABLES_BY_BAND, FISHING_RARE_ID } from './src/sim/content/items.ts';
   export {
     TIER_SKILL_STEP, tierForSkill, REDUCED_TIER_MULTIPLIER, MINIMAL_TIER_MULTIPLIER,
@@ -80,7 +82,7 @@ const entrySource = `
   export { wieldRequirementFor } from './src/sim/professions/wield_gate.ts';
   export { TRAINING_FEE_BY_TIER, trainingFeeFor } from './src/sim/professions/training.ts';
   export {
-    NODE_HARVEST_TABLE, NODE_MATERIAL_TABLE, GATHER_CAST_BASE_SEC, GATHER_CAST_FLOOR_SEC,
+    NODE_HARVEST_TABLE, materialOfNode, NODE_MATERIAL_TABLE, GATHER_CAST_BASE_SEC, GATHER_CAST_FLOOR_SEC,
     GATHER_CAST_TOOL_TIER_REDUCTION_SEC, GATHER_CAST_BAND_REDUCTION_SEC,
     GATHER_GAIN_TIER_STEP, MATERIAL_RARITY_SHARE, MATERIAL_RARITY_MAX_PROFICIENCY,
     CORPSE_HARVEST_RARITY_BASELINE,
@@ -188,6 +190,10 @@ const {
   FARM_RIFT_DROP_ITEM_IDS,
   ENCHANTS,
   GATHER_NODES,
+  WOOD_ZONES,
+  asSiteGrade,
+  siteGradesOf,
+  materialOfNode,
   FISHING_TABLES_BY_BAND,
   FISHING_RARE_ID,
   TIER_SKILL_STEP,
@@ -1059,25 +1065,37 @@ const toolLadderFor = (professionId) => {
   return rows.sort((a, b) => a.tier - b.tier);
 };
 
+// Node kinds that live on the site engine (sim/professions/wood_trees.ts).
+const SITE_NODE_TYPES = new Set(['wood']);
+
 // Node lists per zone: count, node tier (which IS the required tool tier;
 // every tier requires its tool, tier 1 included, #2343), and the zone's
 // material.
 const nodeRowsFor = (professionId) => {
   const byKey = new Map();
-  for (const node of GATHER_NODES) {
+  // A tree stands as any wood of its zone, so trees are listed by the zone mix, each
+  // wood at its own tool tier.
+  const nodes = GATHER_NODES.flatMap((node) =>
+    siteGradesOf(node).map((grade) => asSiteGrade(node, grade)),
+  );
+  const share = (node) =>
+    node.type === 'wood' ? WOOD_ZONES[node.zoneId].mix[node.wood - 1] / 100 : 1;
+  for (const node of nodes) {
     if (NODE_HARVEST_TABLE[node.type].professionId !== professionId) continue;
-    const key = `${node.zoneId}:${node.tier}`;
+    const material = itemName(materialOfNode(node).itemId);
+    const key = `${node.zoneId}:${node.tier}:${material}`;
     if (!byKey.has(key)) {
       byKey.set(key, {
         zone: zoneById(node.zoneId)?.name ?? node.zoneId,
         tier: node.tier,
         toolTier: node.tier,
         count: 0,
-        material: itemName(NODE_MATERIAL_TABLE[node.type][node.zoneId].itemId),
+        material,
       });
     }
-    byKey.get(key).count += 1;
+    byKey.get(key).count += share(node);
   }
+  for (const row of byKey.values()) row.count = Math.max(1, Math.round(row.count));
   return [...byKey.values()].sort((a, b) => a.zone.localeCompare(b.zone) || a.tier - b.tier);
 };
 
@@ -1144,7 +1162,10 @@ const profGathering = GATHERING_PROFESSION_IDS.map((id) => {
   return {
     ...base,
     nodes: nodeRowsFor(id),
-    ...(harvest ? { respawnSeconds: harvest.respawnSeconds } : {}),
+    // A tree has no respawn timer: each is felled once per gatherer while it stands.
+    ...(harvest && !SITE_NODE_TYPES.has(nodeType)
+      ? { respawnSeconds: harvest.respawnSeconds }
+      : {}),
   };
 });
 

@@ -10,6 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createDeedRuntime } from '../src/sim/deeds';
 import { freshMusterArmy } from '../src/sim/mirefen_muster';
 import { createMobScanCounters } from '../src/sim/mob/scan_counters';
+import { WoodTreeState } from '../src/sim/professions/wood_trees';
 import { Rng } from '../src/sim/rng';
 import { freshSeasonalWorldState } from '../src/sim/seasonal';
 import { Sim } from '../src/sim/sim';
@@ -320,6 +321,7 @@ function makeFakeHost() {
     tradeInvites: new Map(),
     duelInvites: new Map(),
     feasts: new Map(),
+    woodTrees: new WoodTreeState(1, 0, undefined),
     nextId: 1,
     grid: new SpatialGrid(),
     playerGrid: new SpatialGrid(),

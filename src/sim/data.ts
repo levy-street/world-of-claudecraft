@@ -789,10 +789,12 @@ export const GATHER_NODES: GatherNodeDef[] = GATHER_NODES_CONTENT;
  * renderer went on drawing them, spending a third of an arena map's triangles
  * on ore inside its stadium.
  */
-export function activeGatherNodes(): GatherNodeDef[] {
-  return usesOverworldSiteDressing(getActiveWorldContent().presentationMode)
-    ? gatherNodesInActiveWorld()
-    : [];
+export function activeGatherNodes(
+  // The live list (IWorld.gatherNodes): trees move, so a caller that has the world
+  // passes it. The bare call lists the resting rows.
+  nodes: readonly GatherNodeDef[] = gatherNodesInActiveWorld(),
+): readonly GatherNodeDef[] {
+  return usesOverworldSiteDressing(getActiveWorldContent().presentationMode) ? nodes : [];
 }
 
 /**
@@ -816,8 +818,11 @@ export function farmPatchesInActiveWorld(): readonly FarmPatchDef[] {
 }
 
 /** One node of gatherNodesInActiveWorld by id (a click pick), or undefined. */
-export function activeGatherNodeById(id: string): GatherNodeDef | undefined {
-  return gatherNodesInActiveWorld().find((node) => node.id === id);
+export function activeGatherNodeById(
+  id: string,
+  nodes: readonly GatherNodeDef[] = gatherNodesInActiveWorld(),
+): GatherNodeDef | undefined {
+  return nodes.find((node) => node.id === id);
 }
 
 /** The dungeons the WORLD MAP may draw an overworld portal for.

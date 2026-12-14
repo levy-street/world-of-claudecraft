@@ -6,6 +6,7 @@ import { CRUCIBLE_COLLECTION_RECIPES } from '../src/sim/content/crucible_collect
 import { FORGEBREAKER_RECIPES } from '../src/sim/content/forgebreaker_recipe';
 import { GATHER_NODE_TYPES, GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { ALL_RECIPES, TOOL_RECIPES } from '../src/sim/content/recipes';
+import { WOOD_ZONES } from '../src/sim/content/wood_sites';
 import { ITEMS, QUESTS } from '../src/sim/data';
 import { NODE_MATERIAL_TABLE } from '../src/sim/professions/gathering';
 import {
@@ -20,6 +21,7 @@ import {
   planGradeRemoval,
   yieldsFineGrade,
 } from '../src/sim/professions/material_grades';
+import { asSiteGrade, materialOfNode, siteGradesOf } from '../src/sim/professions/site_materials';
 import { isGatherToolUse } from '../src/sim/professions/tools';
 
 // The fine-material axis (D8): a harvest whose tool outclasses the material
@@ -32,10 +34,16 @@ import { isGatherToolUse } from '../src/sim/professions/tools';
 
 const ZONES = ['eastbrook_vale', 'mirefen_marsh', 'thornpeak_heights'] as const;
 
-const highestTierIn = (zoneId: string, type: string) =>
-  Math.max(
-    ...GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type).map((n) => n.tier),
-  );
+// The grade most of a zone's site nodes of this kind stand as (the mix's largest
+// share): the zone's tier since the site rework.
+// A kind still on the static path (ore and herbs, this stage) keeps the tuned
+// ladder: Eastbrook 1, Mirefen 2, Thornpeak 3 (the ZONES order).
+const SITE_MIXES = { wood: WOOD_ZONES } as const;
+const homeGradeIn = (zoneId: string, type: string) => {
+  if (!(type in SITE_MIXES)) return (ZONES as readonly string[]).indexOf(zoneId) + 1;
+  const mix = SITE_MIXES[type as keyof typeof SITE_MIXES][zoneId].mix;
+  return mix.indexOf(Math.max(...mix)) + 1;
+};
 
 describe('MATERIAL_GRADES table', () => {
   it('fineGradeReachable pins the node-at-or-above-rung boundary directly', () => {
@@ -116,18 +124,37 @@ describe('MATERIAL_GRADES table', () => {
     }
   });
 
-  it('gatherTier IS the highest node tier its zone carries (content cannot drift off the gate)', () => {
+  it('gatherTier IS the grade a site node stands as, and each tuned zone row names its home grade', () => {
     // The whole point of keying the gate on the MATERIAL rather than the node.
-    // Derived from GATHER_NODES, so re-tiering a vein without revisiting the
-    // grade table fails here instead of quietly moving who can farm a grade.
-    // Scoped to the tuned zones: the v0.32.0 expansion zones re-grant rung 2
-    // and 3 materials from tier-1 starter nodes on purpose, and THEIR truth
-    // is the inverse relation the starter-zone arm below pins.
+    // Since the site rework (content/site_kinds.ts) a tree, vein or herb patch
+    // stands as one GRADE of its zone mix, and that grade is both its tier and its
+    // material's rung (gathering_materials.ts asSiteGrade + materialOfNode). Swept
+    // over every site row and every grade it can stand as, so re-tiering a grade
+    // table without revisiting MATERIAL_GRADES fails here.
+    let standing = 0;
+    // Ore and herbs stay on the static path this stage: their rows have no grade.
+    const siteRows = GATHER_NODES.filter((n) => n.type === 'wood');
+    for (const node of siteRows) {
+      for (const grade of siteGradesOf(node)) {
+        expect(grade, `${node.id} is a site node`).toBeDefined();
+        const live = asSiteGrade(node, grade);
+        expect(live.tier, `${node.id} as grade ${grade}`).toBe(grade);
+        const itemId = materialOfNode(live).itemId;
+        expect(gatherMaterialTier(itemId), `${node.id} as grade ${grade} gives ${itemId}`).toBe(
+          grade,
+        );
+        standing += 1;
+      }
+    }
+    // Every wood row, each over at least one grade.
+    expect(standing).toBeGreaterThan(siteRows.length);
+    // The zone-keyed row (the fallback a node with no grade reads) names the
+    // grade most of the tuned zone's nodes stand as: its home grade.
     let checked = 0;
     for (const type of GATHER_NODE_TYPES) {
       for (const zoneId of ZONES) {
         const itemId = NODE_MATERIAL_TABLE[type][zoneId].itemId;
-        expect(gatherMaterialTier(itemId), `${type}/${zoneId}`).toBe(highestTierIn(zoneId, type));
+        expect(gatherMaterialTier(itemId), `${type}/${zoneId}`).toBe(homeGradeIn(zoneId, type));
         checked += 1;
       }
     }
@@ -139,36 +166,41 @@ describe('MATERIAL_GRADES table', () => {
     expect(gatherMaterialTier('thorium_ore')).toBe(3);
   });
 
-  it('every starter-zone row sits BELOW its material rung, so no fine grade leaks there', () => {
-    // The v0.32.0 expansion zones grant rung 2 and 3 materials from tier-1
-    // hub-outskirt nodes. That is safe exactly as long as every such zone's
-    // highest node tier stays UNDER the granted material's gatherTier, since
-    // yieldsFineGrade demands nodeTier >= gatherTier: the moment an expansion
-    // zone gains a node at or above its material rung without a deliberate
-    // grade-table decision, fine thorium becomes farmable outside the tuned
-    // ladder and this arm reds first. Swept over every zone with a material
-    // row that is NOT one of the tuned three, derived, with non-vacuity.
+  it('in every other zone a standing node meets its own rung, so the tool alone gates the fine grade', () => {
+    // Before the site rework the v0.32.0 expansion zones granted rung 2 and 3
+    // materials from tier-1 starter nodes, and this arm pinned the node BELOW its
+    // material rung so no fine grade leaked there. The designer accepted the
+    // opposite (the gathering rework PR notes, economy impact): every grade a site
+    // stands as is its own material's rung, so fine Ashwood, Highpine, iron,
+    // Osmium, Goldleaf and Sunpetal are reachable wherever they stand, with a tool
+    // STRICTLY above the grade. Pinned per zone and per grade, both arms of
+    // yieldsFineGrade, with non-vacuity: a zone with a material row but no site
+    // rows of the type reds instead of counting.
     let checkedStarter = 0;
     for (const type of GATHER_NODE_TYPES) {
+      if (type !== 'wood') continue; // the static path: the row keeps its row tier
       for (const [zoneId, row] of Object.entries(NODE_MATERIAL_TABLE[type])) {
         if ((ZONES as readonly string[]).includes(zoneId)) continue;
-        const highest = highestTierIn(zoneId, type);
-        // Non-vacuity per arm: Math.max over an empty node list is
-        // -Infinity, which would pass the below-rung check AND count toward
-        // the 33, hiding a zone that shipped its material row before any
-        // node of the type.
-        expect(Number.isFinite(highest), `${type}/${zoneId} has no nodes`).toBe(true);
-        const rung = gatherMaterialTier(row.itemId);
-        expect(rung, `${type}/${zoneId} grants ungraded ${row.itemId}`).toBeDefined();
-        if (rung === undefined) continue;
-        expect(
-          highest,
-          `${type}/${zoneId} node tier ${highest} reaches material rung ${rung}`,
-        ).toBeLessThan(rung);
+        expect(gatherMaterialTier(row.itemId), `${type}/${zoneId} row is graded`).toBeDefined();
+        const sites = GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type);
+        expect(sites.length, `${type}/${zoneId} has site rows`).toBeGreaterThan(0);
+        const grades = siteGradesOf(sites[0]);
+        expect(grades.length, `${type}/${zoneId} stands as some grade`).toBeGreaterThan(0);
+        for (const grade of grades) {
+          if (grade === undefined) throw new Error(`${type}/${zoneId} has no grade`);
+          const itemId = materialOfNode(asSiteGrade(sites[0], grade)).itemId;
+          expect(fineGradeReachable(itemId, grade), `${type}/${zoneId} grade ${grade}`).toBe(true);
+          expect(yieldsFineGrade(grade, grade, grade), `${type}/${zoneId} at-tier tool`).toBe(
+            false,
+          );
+          expect(yieldsFineGrade(grade, grade, grade + 1), `${type}/${zoneId} tool above`).toBe(
+            true,
+          );
+        }
         checkedStarter += 1;
       }
     }
-    expect(checkedStarter).toBe(33);
+    expect(checkedStarter).toBe(11); // wood only; ore and herbs are static this stage
   });
 
   it('resolves both directions, and refuses ids that have no grade', () => {

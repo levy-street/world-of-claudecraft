@@ -9,8 +9,8 @@
     "applyTaunt pet auto-taunt arm (~8110)",
     "applyTaunt pet manual-taunt arm (petTaunt, ~4885)"
   ],
-  "draws": 1893,
-  "drawDigest": "754190bf",
+  "draws": 1900,
+  "drawDigest": "e2695396",
   "frames": [
     {
       "tick": 0,
@@ -268,8 +268,8 @@
       "state": "bc68a784",
       "events": "2e1ad3cc",
       "rng": {
-        "draws": 1695,
-        "digest": "e1941942"
+        "draws": 1693,
+        "digest": "52149cec"
       }
     },
     {
@@ -279,8 +279,8 @@
       "state": "d807c5ea",
       "events": "0c97c5c2",
       "rng": {
-        "draws": 1854,
-        "digest": "dc262af1"
+        "draws": 1860,
+        "digest": "e74c776b"
       }
     },
     {
@@ -290,8 +290,8 @@
       "state": "1c27099b",
       "events": "741638a5",
       "rng": {
-        "draws": 1854,
-        "digest": "dc262af1"
+        "draws": 1860,
+        "digest": "e74c776b"
       },
       "label": "pet-taunt",
       "players": [
@@ -577,11 +577,11 @@
       "tick": 224,
       "time": 11.2,
       "nextId": 1014,
-      "state": "f8d43f7d",
-      "events": "47b3696c",
+      "state": "c3445fa4",
+      "events": "f58c87b3",
       "rng": {
-        "draws": 1893,
-        "digest": "754190bf"
+        "draws": 1900,
+        "digest": "e2695396"
       },
       "label": "final",
       "players": [
@@ -761,7 +761,7 @@
           "facing": 1.570796,
           "fallStartY": -2,
           "fiveSecondRule": 99,
-          "hp": 341,
+          "hp": 342,
           "id": 1012,
           "inCombat": true,
           "kind": "mob",
@@ -813,7 +813,7 @@
           "forcedTargetId": 1012,
           "forcedTargetTimer": 2.8,
           "hostile": true,
-          "hp": 49967,
+          "hp": 49954,
           "id": 1013,
           "inCombat": true,
           "kind": "mob",
@@ -854,7 +854,7 @@
             ],
             [
               1012,
-              24
+              37
             ]
           ],
           "weapon": {

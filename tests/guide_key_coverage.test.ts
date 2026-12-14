@@ -111,6 +111,14 @@ const LIVE_OFF_SWEEP_KEYS: string[] = [
   'guide.profPages.toolCrafted',
   'guide.profPages.toolUnavailable',
 
+  // The generic nodes note (a flat per-player respawn timer): the static-node path.
+  // Every node profession page (logging, mining, herbalism) now renders its site-engine
+  // note instead (nodesNoteTrees / nodesNoteVeins / nodesNoteHerbs), since all three
+  // kinds moved onto the site engine (src/sim/content/site_kinds.ts), so the generic arm
+  // in nodesSection (src/guide/pages/professions_gathering.ts) is live fallback code
+  // that today's generated content never selects.
+  'guide.profPages.nodesNote',
+
   // The dish effect line's unmapped-buff-kind fallback (the wellfed_tooltip_view
   // rule: no dish ships a silent effect cell). Every shipped buff dish carries a
   // kind WELLFED_STAT_KEYS maps, so current generated content never selects this

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GATHER_NODES, WORLD_QUESTS } from '../src/sim/data';
+import { asSiteGrade } from '../src/sim/professions/site_materials';
 import type { QuestObjectiveRef } from '../src/sim/quest_targets';
 import type { QuestProgress, WorldQuestProgress } from '../src/sim/types';
 import { MapMarkerTooltipContent } from '../src/ui/hud/map/map_marker_tooltip_content';
@@ -14,7 +15,10 @@ import type {
 } from '../src/ui/map_window_view';
 import type { IWorld } from '../src/world_api';
 
-const GATHER_NODE = GATHER_NODES[0];
+// A vein site; the live list (IWorld.gatherNodes) carries its standing grade, and
+// the tooltip names the node by that grade.
+const GATHER_NODE = GATHER_NODES.find((n) => n.type === 'ore')!;
+const LIVE_GATHER_NODE = asSiteGrade(GATHER_NODE, 2);
 
 function makeWorld(
   options: {
@@ -26,6 +30,7 @@ function makeWorld(
   } = {},
 ): IWorld {
   return {
+    gatherNodes: [LIVE_GATHER_NODE],
     questLog: options.questLog ?? new Map(),
     worldQuestLog: options.worldQuestLog ?? new Map(),
     worldQuestExpiresAtMs: options.worldQuestExpiresAtMs ?? 0,
@@ -144,6 +149,7 @@ describe('MapMarkerTooltipContent', () => {
     } satisfies MapGatherNodeMarker;
 
     const cooldownHtml = content.gather(marker);
+    // Ore stays on the static path this stage: a static vein keeps the generic name.
     expect(cooldownHtml).toContain('<div class="tt-title">Ore Vein</div>');
     expect(cooldownHtml).toContain('Respawns in 1:05');
     expect(content.gather(marker)).toBe(cooldownHtml);

@@ -3,13 +3,13 @@
 // nonmatching actions never advance quest state.
 
 import { afterEach, describe, expect, it } from 'vitest';
-import { GATHER_NODES, QUESTS } from '../src/sim/data';
+import { QUESTS } from '../src/sim/data';
 import { nodeMaterialFor } from '../src/sim/professions/gathering';
 import { TIER2_TOOL_WIELD_PROFICIENCY } from '../src/sim/professions/wield_gate';
 import { Sim } from '../src/sim/sim';
 import type { QuestDef, QuestObjective, QuestProgress } from '../src/sim/types';
-import { terrainHeight } from '../src/sim/world';
 import { runCraft } from './helpers/enchant_family_cast';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
 const TEST_QUEST_ID = 'q_test_profession_objectives';
 const originalQuest = QUESTS[TEST_QUEST_ID];
@@ -49,13 +49,12 @@ function trackedSim(objectives: QuestObjective[]): { sim: Sim; pid: number; qp: 
   return { sim, pid, qp };
 }
 
+// Trees and veins live on the site engine (content/site_kinds.ts): each stands on
+// one spot of its site as one grade of the zone mix. These fixtures stand the node
+// as grade 1 (Eastbrook's home grade: copper, Ironbark) and walk onto where it stands.
 function teleportOntoNode(sim: Sim, pid: number, nodeId: string): void {
-  const node = GATHER_NODES.find((candidate) => candidate.id === nodeId)!;
-  const player = sim.entities.get(pid)!;
-  player.pos.x = node.pos.x;
-  player.pos.z = node.pos.z;
-  player.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-  player.prevPos = { ...player.pos };
+  standSiteNode(sim, nodeId, 1);
+  placeAtHarvestSpot(sim, pid, nodeId);
 }
 
 describe('craft quest objectives', () => {
@@ -116,8 +115,10 @@ describe('gather quest objectives', () => {
         label: 'Ore material gathered',
       },
     ]);
-    const ore = GATHER_NODES.find((node) => node.type === 'ore')!;
-    const wood = GATHER_NODES.find((node) => node.type === 'wood')!;
+    const ore = { id: siteNodeId('ore', 'eastbrook_vale') };
+    const wood = { id: siteNodeId('wood', 'eastbrook_vale') };
+    // Standing, so the denial below is the distance and not a resting vein.
+    standSiteNode(sim, ore.id, 1);
     // #2343: every node harvest needs the matching-profession tool in bags
     // (the too-far denial below still fires before the tool gate).
     sim.addItem('copper_mining_pick', 1, pid);
@@ -139,7 +140,8 @@ describe('gather quest objectives', () => {
     expect(qp.counts).toEqual([1, 1]);
     expect(qp.state).toBe('ready');
 
-    // The same node is now cooling down. Its denied replay cannot over-credit.
+    // The same vein is now spent for this player until it stands again. Its
+    // denied replay cannot over-credit.
     sim.harvestNode(ore.id, undefined, pid);
     expect(qp.counts).toEqual([1, 1]);
   });
@@ -156,16 +158,14 @@ describe('gather quest objectives across material grades', () => {
     const { sim, pid, qp } = trackedSim([
       { type: 'gather', itemId: baseItemId, count: 1, label: 'Ore material gathered' },
     ]);
-    // A tier-2 pick: eastbrook is all tier-1 veins at material tier 1, so this
-    // player can no longer produce the plain grade anywhere in the zone. The
+    // A tier-2 pick at a grade-1 (copper) vein: the pick out-tiers the grade, so
+    // this player cannot produce the plain grade there. The
     // wield counter has to be earned first (R22): a covering tool below its
     // threshold is a denial, not a downgrade, so an unearned pick would stop
     // this harvest before the grade axis this test is about ever resolves.
     sim.addItem('iron_mining_pick', 1, pid);
     sim.meta(pid)!.gatheringProficiency.mining = TIER2_TOOL_WIELD_PROFICIENCY;
-    const ore = GATHER_NODES.find(
-      (node) => node.zoneId === 'eastbrook_vale' && node.type === 'ore',
-    )!;
+    const ore = { id: siteNodeId('ore', 'eastbrook_vale') };
     teleportOntoNode(sim, pid, ore.id);
 
     expect(sim.harvestNode(ore.id, undefined, pid)).toBe(true);
@@ -185,9 +185,7 @@ describe('gather quest objectives across material grades', () => {
       { type: 'gather', itemId: 'copper_ore', count: 1, label: 'Ore material gathered' },
     ]);
     sim.addItem('handaxe', 1, pid);
-    const wood = GATHER_NODES.find(
-      (node) => node.zoneId === 'eastbrook_vale' && node.type === 'wood',
-    )!;
+    const wood = { id: siteNodeId('wood', 'eastbrook_vale') };
     teleportOntoNode(sim, pid, wood.id);
 
     expect(sim.harvestNode(wood.id, undefined, pid)).toBe(true);

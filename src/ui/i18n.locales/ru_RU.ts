@@ -15310,6 +15310,9 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': 'Вы подсекли слишком рано. Рыба ещё не клюнула.',
   'hudChrome.gathering.nodeName.ore': 'Рудная жила',
   'hudChrome.gathering.nodeName.wood': 'Древостой',
+  'hudChrome.gathering.treeName.1': 'Железнокорое дерево',
+  'hudChrome.gathering.treeName.2': 'Пепельное дерево',
+  'hudChrome.gathering.treeName.3': 'Горная сосна',
   'hudChrome.gathering.nodeName.herb': 'Заросли трав',
   'hudChrome.gathering.tierRequired.mining': 'Требуется шахтерская кирка {tier} уровня',
   'hudChrome.gathering.tierRequired.logging': 'Требуется лесорубный топор {tier} уровня',
@@ -18479,6 +18482,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': 'Залежи по зонам',
   'guide.profPages.nodesNote':
     'Где лежат залежи, их уровень, нужный инструмент и добыча; каждая залежь возрождается лично для вас через {respawn} секунд после вашего сбора.',
+  'guide.profPages.nodesNoteTrees':
+    'Где растут деревья, какой они породы, какой топор нужен для каждой древесины и что они дают. Дерево стоит около получаса, затем несколько минут отдыхает и снова вырастает неподалёку, возможно уже другой породы. Каждый собиратель может срубить каждое дерево один раз: после вашей добычи оно остаётся для вас пнём, пока не вырастет снова, а другие всё ещё могут его рубить.',
   'guide.profPages.toolsHeading': 'Инструменты',
   'guide.profPages.toolCrafted': 'Создается ({craft})',
   'guide.profPages.toolCraftedOrMarks': 'Изготовление ({craft}) или {marks} меток вылазок',

@@ -121,7 +121,9 @@ export function gatherMaterialTier(baseItemId: string): number | undefined {
  *   carrying the quest-granted starter tool can still gather there, and this
  *   arm is what keeps those nodes yielding the PLAIN material: without it a
  *   tier-3 pick would turn every Mirefen vein fine and the base material
- *   would stop being gatherable at all for its owner.
+ *   would stop being gatherable at all for its owner. A tree (a site node,
+ *   professions/wood_trees.ts) is always its own wood's tier, so for trees this
+ *   arm always holds and the fine grade follows the axe alone.
  *
  * Pure comparison, no rng, no allocation: safe to call on both sides of a
  * capacity pre-gate and again at the grant, which is exactly how gathering.ts

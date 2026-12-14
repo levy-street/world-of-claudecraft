@@ -32,6 +32,8 @@ import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import { FISHING_TABLES_BY_BAND } from '../src/sim/content/items';
 import { GATHERING_PROFESSIONS, STATIONS } from '../src/sim/content/professions';
 import { ALL_RECIPES, FARM_RECIPES, HOE_RECIPES } from '../src/sim/content/recipes';
+import { isSiteNodeType, SITE_NODE_TYPES } from '../src/sim/content/site_kinds';
+import { WOOD_ZONES } from '../src/sim/content/wood_sites';
 import { ZONE1_NPCS } from '../src/sim/content/zone1';
 import { ZONE2_NPCS } from '../src/sim/content/zone2';
 import { ZONE3_NPCS } from '../src/sim/content/zone3';
@@ -44,6 +46,7 @@ import {
   NODE_MATERIAL_TABLE,
 } from '../src/sim/professions/gathering';
 import { MATERIAL_GRADES } from '../src/sim/professions/material_grades';
+import { materialOfNode, siteGradesOf } from '../src/sim/professions/site_materials';
 import { wieldRequirementForTier } from '../src/sim/professions/wield_gate';
 import { Sim } from '../src/sim/sim';
 import { itemNames } from '../src/ui/i18n.catalog/items';
@@ -151,18 +154,21 @@ describe('the R37 professions zone-rollout guard', () => {
         `${zoneId} ships nodes by its row but has none`,
       ).toBeGreaterThan(0);
     }
-    // The starter shape EXACTLY, per type and per zone. The uniform
-    // two-per-type kit was the v0.32.0 release's authored shape; the phase
-    // 20 density pass (docs/design/professions-tuning-packet-review.md, the
-    // +36 bottom-three set, Q9 and Q12) grew willowfen, galecrest, and
-    // farshore_isle to six per type while their ledger rows deliberately
-    // stayed 'starter' (density is not rollout: a 'complete' flip also
-    // demands a crafting station, catch tables in every band, and the rest
-    // of the checklist below, which remains the zone-4 pass's decision). So
-    // the pin is a per-zone expected count rather than one number: a zone
-    // silently losing its herbs while keeping ore must still red here, and
-    // a density change that skips this ledger must too.
-    const STARTER_NODES_PER_TYPE: Readonly<Record<string, number>> = {
+    // The starter shape EXACTLY, per kind and per zone. Stated per kind because
+    // the kinds differ in this build. Trees are on the site engine
+    // (content/site_kinds.ts): the authored kit gave way to eight sites per
+    // zone (content/wood_sites.ts). Ore veins and herbs are still the authored
+    // static rows, so they keep the base kit: two per zone, six in willowfen,
+    // galecrest and farshore_isle after the phase 20 density pass
+    // (docs/design/professions-tuning-packet-review.md, Q9 and Q12). The
+    // ledger rows stay 'starter' either way (density is not rollout: a
+    // 'complete' flip also demands a crafting station, catch tables in every
+    // band, and the rest of the checklist below). The pin stays per zone and
+    // per kind, so a zone silently losing its herbs while keeping ore must
+    // still red here.
+    expect(SITE_NODE_TYPES).toEqual(['wood']);
+    const STARTER_SITES_PER_KIND = 8;
+    const STARTER_STATIC_PER_ZONE: Readonly<Record<string, number>> = {
       veiled_hollow: 2,
       drakelands: 2,
       frostveil: 2,
@@ -175,11 +181,18 @@ describe('the R37 professions zone-rollout guard', () => {
       galecrest: 6,
       farshore_isle: 6,
     };
-    expect(new Set(Object.keys(STARTER_NODES_PER_TYPE))).toEqual(STARTER_ZONES);
+    expect(new Set(Object.keys(STARTER_STATIC_PER_ZONE))).toEqual(STARTER_ZONES);
+    // Per kind, stated explicitly: wood is a site kind (eight sites), ore and
+    // herb are static (the base authored kit).
+    const starterCount = (zoneId: string, type: (typeof GATHER_NODE_TYPES)[number]) => {
+      if (type === 'wood') return STARTER_SITES_PER_KIND;
+      if (type === 'ore') return STARTER_STATIC_PER_ZONE[zoneId];
+      return STARTER_STATIC_PER_ZONE[zoneId];
+    };
     for (const zoneId of STARTER_ZONES) {
       for (const type of GATHER_NODE_TYPES) {
         const ofType = GATHER_NODES.filter((n) => n.zoneId === zoneId && n.type === type);
-        expect(ofType.length, `${zoneId} ${type} starter kit`).toBe(STARTER_NODES_PER_TYPE[zoneId]);
+        expect(ofType.length, `${zoneId} ${type} starter kit`).toBe(starterCount(zoneId, type));
       }
     }
   });
@@ -313,7 +326,24 @@ describe('the new-zone checklist: every complete zone arrives mechanically whole
     return zone;
   };
   const nodesIn = (zoneId: string) => GATHER_NODES.filter((n) => n.zoneId === zoneId);
-  const zoneTierOf = (zoneId: string) => Math.max(...nodesIn(zoneId).map((n) => n.tier));
+  // A zone's tier, read per kind. A site kind (trees here) reads the grade its
+  // sites stand as most of the time (the site mix, content/wood_sites.ts):
+  // Eastbrook 1 with a rare 2, Mirefen mostly 2, Thornpeak mostly 3. A static
+  // kind (ore veins and herbs here) reads its authored rows' highest tier, the
+  // base rule. The zone tier is the highest of the kinds.
+  const kindTierOf = (zoneId: string, type: (typeof GATHER_NODE_TYPES)[number]): number => {
+    if (isSiteNodeType(type)) {
+      const mix = WOOD_ZONES[zoneId]?.mix ?? [100, 0, 0];
+      return mix.indexOf(Math.max(...mix)) + 1;
+    }
+    return Math.max(
+      ...nodesIn(zoneId)
+        .filter((n) => n.type === type)
+        .map((n) => n.tier),
+    );
+  };
+  const zoneTierOf = (zoneId: string) =>
+    Math.max(...GATHER_NODE_TYPES.map((type) => kindTierOf(zoneId, type)));
   const landTools = Object.entries(ITEMS).filter(
     ([, def]) => def.use?.type === 'gatherTool' && def.use.professionId !== 'fishing',
   );
@@ -331,15 +361,34 @@ describe('the new-zone checklist: every complete zone arrives mechanically whole
       for (const type of GATHER_NODE_TYPES) {
         const ofType = nodesIn(zoneId).filter((n) => n.type === type);
         expect(ofType.length, `${zoneId} ${type} circuit floor`).toBeGreaterThanOrEqual(6);
-        expect(
-          ofType.some((n) => n.tier === 1),
-          `${zoneId} ${type} needs a tier-1 entry node`,
-        ).toBe(true);
+        if (isSiteNodeType(type)) {
+          // A site kind (wood here): the entry rung is the lowest grade the
+          // zone's sites stand as. Eastbrook and Mirefen keep grade 1 (any
+          // tool); Thornpeak's mix (0/15/85) starts at grade 2 by design, a
+          // tier-2 tool at 40 skill, under the gathering cap.
+          const grades = siteGradesOf({ type, zoneId });
+          const entry = Math.min(...grades.map((g) => g ?? 1));
+          expect(entry, `${zoneId} ${type} entry rung`).toBe(
+            zoneId === 'thornpeak_heights' ? 2 : 1,
+          );
+          expect(
+            grades.includes(zoneTier as 1 | 2 | 3),
+            `${zoneId} ${type} sites must stand as the zone tier`,
+          ).toBe(true);
+        } else {
+          // A static kind (ore veins and herbs here): the base rule. A tier-1
+          // entry node in every zone, and the zone tier carried by a real
+          // authored row.
+          expect(
+            ofType.some((n) => n.tier === 1),
+            `${zoneId} ${type} needs a tier-1 entry node`,
+          ).toBe(true);
+          expect(
+            ofType.some((n) => n.tier === zoneTier),
+            `${zoneId} ${type} tier assignment must be carried by a real node`,
+          ).toBe(true);
+        }
       }
-      expect(
-        nodesIn(zoneId).some((n) => n.tier === zoneTier),
-        `${zoneId} tier assignment must be carried by a real node`,
-      ).toBe(true);
     }
   });
 
@@ -679,7 +728,14 @@ describe('the new-zone checklist: every complete zone arrives mechanically whole
     expect(p.castingAbility, 'the gather cast must finish inside the drive').toBeNull();
     // The grant really landed: the mark writes only on the granted path, so
     // without this a silent denial would read as a template rename.
+    // Ore is a static kind in this build, so the node yields its zone's
+    // material (the base rule); the standing node must read the same row, so a
+    // static vein that picked a site grade's material would red here.
+    expect(isSiteNodeType(node.type), 'ore is static in this build').toBe(false);
+    const live = sim.gatherNodes.find((n) => n.id === node.id);
+    expect(live, `${node.id} must be standing`).toBeDefined();
     const material = NODE_MATERIAL_TABLE[node.type][node.zoneId];
+    expect(materialOfNode(live ?? node).itemId, `${node.id} zone material`).toBe(material.itemId);
     const grade = MATERIAL_GRADES[material.itemId];
     expect(grade, `${material.itemId} needs a fine-grade row`).toBeDefined();
     expect(

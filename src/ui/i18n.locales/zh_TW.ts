@@ -14297,6 +14297,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': '收線太早了，還沒有魚上鉤。',
   'hudChrome.gathering.nodeName.ore': '礦脈',
   'hudChrome.gathering.nodeName.wood': '林木',
+  'hudChrome.gathering.treeName.1': '鐵皮木樹',
+  'hudChrome.gathering.treeName.2': '灰木樹',
+  'hudChrome.gathering.treeName.3': '高松樹',
   'hudChrome.gathering.nodeName.herb': '草藥叢',
   'hudChrome.gathering.tierRequired.mining': '需要{tier}階採礦鎬',
   'hudChrome.gathering.tierRequired.logging': '需要{tier}階伐木斧',
@@ -17292,6 +17295,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': '各區域節點',
   'guide.profPages.nodesNote':
     '節點的位置、階級、所需工具與產出；每個節點在你採集後{respawn}秒才會為你本人重生。',
+  'guide.profPages.nodesNoteTrees':
+    '樹木的生長位置、木材種類、每種木材所需的斧頭與產出。一棵樹會存在約半小時，然後休息幾分鐘，再在附近重新長出，可能變成另一種木材。每位採集者對每棵樹只能砍伐一次：你採集後它對你而言會一直是樹樁，直到重新長出，而其他人仍可砍伐它。',
   'guide.profPages.toolsHeading': '工具',
   'guide.profPages.toolCrafted': '製作獲得（{craft}）',
   'guide.profPages.toolCraftedOrMarks': '由{craft}製作，或用 {marks} 祕境印記購買',

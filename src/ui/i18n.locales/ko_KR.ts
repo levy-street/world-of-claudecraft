@@ -13248,6 +13248,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '너무 일찍 줄을 감았습니다. 아직 아무것도 미끼를 물지 않았습니다.',
   'hudChrome.gathering.nodeName.ore': '광맥',
   'hudChrome.gathering.nodeName.wood': '벌목 나무',
+  'hudChrome.gathering.treeName.1': '무쇠껍질나무',
+  'hudChrome.gathering.treeName.2': '잿빛나무',
+  'hudChrome.gathering.treeName.3': '고산솔나무',
   'hudChrome.gathering.nodeName.herb': '약초 군락',
   'hudChrome.gathering.tierRequired.mining': '{tier}티어 채광 곡괭이 필요',
   'hudChrome.gathering.tierRequired.logging': '{tier}티어 벌목 도끼 필요',
@@ -16393,6 +16396,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.nodesHeading': '지역별 채집물',
   'guide.profPages.nodesNote':
     '채집물의 위치, 티어, 필요한 도구, 산출물. 각 채집물은 내가 채집한 뒤 {respawn}초가 지나야 나에게 다시 생겨난다.',
+  'guide.profPages.nodesNoteTrees':
+    '나무가 자라는 위치, 목재 종류, 목재별로 필요한 도끼와 산출물입니다. 나무는 약 30분 동안 서 있다가 몇 분 쉰 뒤 근처 다른 곳에서 다시 자라며, 다른 목재가 될 수도 있습니다. 채집가마다 각 나무를 한 번만 벨 수 있습니다. 채집한 뒤에는 다시 자랄 때까지 당신에게는 그루터기로 남지만, 다른 사람은 여전히 벨 수 있습니다.',
   'guide.profPages.toolsHeading': '도구',
   'guide.profPages.toolCrafted': '제작({craft})',
   'guide.profPages.toolCraftedOrMarks': '{craft}(으)로 제작하거나 탐굴 증표 {marks}개로 구매',

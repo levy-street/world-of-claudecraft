@@ -6,11 +6,14 @@
 // prior mirror) can be read and tested in one place, following the
 // bank_snapshot_wire.ts precedent.
 
+import { getActiveWorldContent } from '../sim/data';
 import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import {
   parseTownFocusPendingView,
   type TownFocusPendingView,
 } from '../sim/professions/town_focus_pending';
+import { decodeLiveNodes } from '../sim/professions/wood_trees';
+import type { GatherNodeDef } from '../sim/types';
 import type {
   CraftingIdentityView,
   FarmPlotView,
@@ -38,6 +41,7 @@ export interface ProfessionsSelfMirrors {
   gatheringProficiency: Record<string, number>;
   toolEffectSlots: readonly ToolEffectSlotView[];
   harvestPreference: HarvestPreference | null;
+  gatherNodes: readonly GatherNodeDef[];
   townFocusPending: TownFocusPendingView | null;
   gatheringGoal: GatheringGoalView | null;
   myFarmPlots: readonly FarmPlotView[];
@@ -60,6 +64,7 @@ export function applyProfessionsSelfMirror(
     gprof?: Record<string, number> | null;
     tslot?: readonly ToolEffectSlotView[] | null;
     hpref?: unknown;
+    wtree?: unknown;
     tfpend?: unknown;
     ggoal?: unknown;
     fplot?: readonly FarmPlotView[] | null;
@@ -85,6 +90,9 @@ export function applyProfessionsSelfMirror(
   if (s.tslot !== undefined) target.toolEffectSlots = s.tslot ?? [];
   // hpref: delta-omitted; present decodes via the shared wire leaf, which
   // refuses a malformed value to null rather than reviving All.
+  if (s.wtree !== undefined) {
+    target.gatherNodes = decodeLiveNodes(s.wtree, getActiveWorldContent().objectMoves);
+  }
   if (s.hpref !== undefined) target.harvestPreference = decodeHarvestPreferenceWire(s.hpref);
   // tfpend (#1144): delta-omitted; explicit null is the queue resolving or
   // being cancelled; anything else re-parses through the sim's own strict

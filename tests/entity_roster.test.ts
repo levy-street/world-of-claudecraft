@@ -20,6 +20,7 @@ import {
 } from '../src/sim/entity_roster';
 import { freshMusterArmy } from '../src/sim/mirefen_muster';
 import { createMobScanCounters } from '../src/sim/mob/scan_counters';
+import { WoodTreeState } from '../src/sim/professions/wood_trees';
 import type { PendingProjectile } from '../src/sim/projectile_travel';
 import { Rng } from '../src/sim/rng';
 import { freshSeasonalWorldState } from '../src/sim/seasonal';
@@ -96,6 +97,7 @@ function makeCtx() {
     tradeInvites: new Map(),
     duelInvites: new Map(),
     feasts: new Map(),
+    woodTrees: new WoodTreeState(1, 0, undefined),
     nextId: 1,
     get grid() {
       return grid;

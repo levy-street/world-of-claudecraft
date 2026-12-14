@@ -13,6 +13,7 @@
 // included, is walled in.
 import { describe, expect, it } from 'vitest';
 import { isBlocked } from '../src/sim/colliders';
+import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
 import { TEMPLE_PROPS } from '../src/sim/content/temple';
 import { DUNGEON_X_THRESHOLD, DUNGEONS, GATHER_NODES, GROUND_OBJECTS, NPCS } from '../src/sim/data';
 import {
@@ -30,6 +31,7 @@ import {
   drownedTempleStairSurface,
 } from '../src/sim/drowned_temple_stair';
 import { PLAYER_BODY_RADIUS, PLAYER_MAX_CLIMB_SLOPE } from '../src/sim/pathfind';
+import { woodSiteSpots } from '../src/sim/professions/wood_trees';
 import { Sim } from '../src/sim/sim';
 import type { MoveInput } from '../src/sim/types';
 import { groundHeight, terrainHeight } from '../src/sim/world';
@@ -526,18 +528,30 @@ describe('the Moon Stair walls nothing in', () => {
       npcs++;
       expect(setHits(npc.pos.x, npc.pos.z, 0.6), npc.id).toBe(false);
     }
-    let nodes = 0;
+    // Gather nodes move between surveyed spots (professions/wood_trees.ts), so every
+    // spot a node may stand on is checked, not only the row's first one.
+    let spots = 0;
+    const sites = new Set<string>();
     for (const node of GATHER_NODES) {
-      if (!near(node.pos.x, node.pos.z)) continue;
-      expect(setHits(node.pos.x, node.pos.z, 1.5), node.id).toBe(false);
-      nodes++;
+      // A static row (ore and herbs, this stage) stands only on its authored spot.
+      const nodeSpots = woodSiteSpots(node.id);
+      for (const spot of nodeSpots.length > 0 ? nodeSpots : [node.pos]) {
+        if (!near(spot.x, spot.z)) continue;
+        expect(setHits(spot.x, spot.z, 1.5), `${node.id} at ${spot.x},${spot.z}`).toBe(false);
+        spots++;
+        sites.add(node.id);
+      }
     }
-    // the guards are not vacuous: Ondrel, and the four stands of wood round the mere
+    // the guards are not vacuous: Ondrel, and the tree site round the mere (ore and
+    // herbs are static rows this stage, and none stands by the mere)
     expect(npcs).toBeGreaterThanOrEqual(1);
-    expect(nodes).toBeGreaterThanOrEqual(4);
-    // the wood under the weir is worked from the pit side
-    const wood = GATHER_NODES.find((n) => n.pos.x === -63 && n.pos.z === 771);
+    expect(sites.size).toBeGreaterThanOrEqual(1);
+    expect(spots).toBeGreaterThanOrEqual(10);
+    // the old wood row under the weir survives as a terrain anchor only, and its
+    // ground is still reachable from the pit side
+    const wood = GATHER_TERRAIN_ANCHORS.find((n) => n.pos.x === -63 && n.pos.z === 771);
     expect(wood?.type).toBe('wood');
+    expect(GATHER_NODES.some((n) => n.pos.x === -63 && n.pos.z === 771)).toBe(false);
     expect(isBlocked(SEED, -63 + 1.4, 771 - 1.2, PLAYER_BODY_RADIUS)).toBe(false);
   });
 

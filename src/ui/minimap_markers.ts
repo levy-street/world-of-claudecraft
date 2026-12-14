@@ -640,7 +640,7 @@ export function createMinimapMarkers(): MinimapMarkers {
       // classified ready/cooldown for THIS viewer only via nodeHarvestableByMe.
       // Built-in geography: an authored map has none, so its minimap draws no
       // phantom node dots where the shipped world's veins happen to sit.
-      const gatherNodes = activeGatherNodes();
+      const gatherNodes = activeGatherNodes(world.gatherNodes);
       // `locked` memoizes the wield-filtered usable-tool scan per profession,
       // lazily on the first in-rim node: the common no-nearby-node frame
       // skips the scan entirely at the minimap's 10Hz cadence. The memo is a

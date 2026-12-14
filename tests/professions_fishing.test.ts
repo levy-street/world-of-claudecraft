@@ -32,7 +32,6 @@ vi.mock('../server/db', () => ({
 import { type ClientSession, GameServer } from '../server/game';
 import { bagCapacity } from '../src/sim/bags';
 import { updateCasting } from '../src/sim/combat/casting_lifecycle';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import {
   FISHING_BAND_INTRODUCED_CATCH,
   FISHING_TABLES,
@@ -70,6 +69,7 @@ import { type PlayerMeta, Sim } from '../src/sim/sim';
 import { DT, type Entity, FISHING_CAST_ID, GATHER_CAST_ID, type SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 import { bareClient } from './helpers/bare_client';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
 function makeSim(seed = 467): Sim {
   return new Sim({ seed, playerClass: 'warrior', autoEquip: true });
@@ -1708,9 +1708,10 @@ describe('fishing band tool cap (Professions 2.0)', () => {
   it('useItem on the pick standing at an ore vein starts the standard gather cast (#2343)', () => {
     const sim = makeSim(4242);
     sim.addItem('copper_mining_pick', 1);
-    const vein = GATHER_NODES.find((n) => n.id === 'ore_eastbrook_1');
-    if (!vein) throw new Error('missing ore_eastbrook_1');
-    teleportTo(sim, vein.pos.x, vein.pos.z);
+    // An Eastbrook vein site standing as grade 1 (a tier-1 copper vein).
+    const vein = siteNodeId('ore', 'eastbrook_vale');
+    standSiteNode(sim, vein, 1);
+    placeAtHarvestSpot(sim, sim.playerId, vein);
     sim.events = [];
     sim.useItem('copper_mining_pick');
     // The tier-1 pick at the tier-1 vein casts the 2.5 s base (no tool-tier

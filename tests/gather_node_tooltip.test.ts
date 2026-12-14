@@ -104,11 +104,26 @@ describe('gatherNodeTooltipHtml', () => {
 
   it('each node family resolves its own name key', () => {
     expect(gatherNodeTooltipHtml(model({ type: 'wood', professionId: 'logging' }))).toContain(
-      'Timber Stand',
+      'Ironbark Tree',
     );
-    expect(gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism' }))).toContain(
-      'Herb Patch',
-    );
+    // Ore and herbs are static nodes in this stage: every tier is named by the
+    // base node-name key, never a per-vein or per-herb name.
+    for (const tier of [1, 2, 3] as const) {
+      expect(
+        gatherNodeTooltipHtml(model({ type: 'herb', professionId: 'herbalism', tier })),
+      ).toContain('<div class="tt-title">Herb Patch</div>');
+      expect(gatherNodeTooltipHtml(model({ tier }))).toContain(
+        '<div class="tt-title">Ore Vein</div>',
+      );
+    }
+    for (const key of [
+      'hudChrome.gathering.herbName.1',
+      'hudChrome.gathering.veinName.1',
+      'hudChrome.gathering.veinName.2',
+      'hudChrome.gathering.veinName.3',
+    ]) {
+      expect(hasTranslation(key), key).toBe(false);
+    }
     // The keys exist in the catalog (the hasTranslation floor).
     for (const key of [
       'hudChrome.gathering.nodeName.ore',

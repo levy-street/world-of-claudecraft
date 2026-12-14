@@ -10,6 +10,7 @@ import {
   lettersOf,
   mulberry32,
   type ObserverSample,
+  pickTourNode,
   sanitizeBaseUrl,
   terminalAwareGapMax,
 } from '../scripts/lib/prof_load_util.mjs';
@@ -300,5 +301,35 @@ describe('aggregateObservers', () => {
     );
     expect(out.gather?.gapP95Median).toBe(100);
     expect(out.gather?.gapMaxWorst).toBe(100);
+  });
+});
+
+describe('pickTourNode', () => {
+  const node = (id: string) => ({ id, type: 'wood', pos: { x: 0, z: 0 } });
+
+  it('returns null while nothing stands', () => {
+    expect(pickTourNode([], new Set(), () => 0)).toBeNull();
+  });
+
+  it('skips nodes the bot already harvested and records the pick', () => {
+    const visited = new Set(['a', 'b']);
+    const picked = pickTourNode([node('a'), node('b'), node('c')], visited, () => 0);
+    expect(picked?.id).toBe('c');
+    expect([...visited].sort()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('starts over once every standing node is visited', () => {
+    const visited = new Set(['a', 'b', 'gone']);
+    const picked = pickTourNode([node('a'), node('b')], visited, () => 0.99);
+    expect(picked?.id).toBe('b');
+    expect([...visited]).toEqual(['b']);
+  });
+
+  it('visits every standing node before repeating one', () => {
+    const live = ['a', 'b', 'c', 'd'].map(node);
+    const visited = new Set<string>();
+    const rng = mulberry32(7);
+    const seen = Array.from({ length: 4 }, () => pickTourNode(live, visited, rng)?.id);
+    expect(new Set(seen).size).toBe(4);
   });
 });

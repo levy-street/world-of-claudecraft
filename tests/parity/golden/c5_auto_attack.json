@@ -14,8 +14,8 @@
     "rangedSwing Wand (mage, arcane, no armor, no dead zone)",
     "stopAutoAttack public entry"
   ],
-  "draws": 887,
-  "drawDigest": "08d790d1",
+  "draws": 889,
+  "drawDigest": "f83f9a8d",
   "frames": [
     {
       "tick": 0,
@@ -247,37 +247,37 @@
       "state": "d9897340",
       "events": "741638a5",
       "rng": {
-        "draws": 574,
-        "digest": "e8584a74"
+        "draws": 575,
+        "digest": "987034e8"
       }
     },
     {
       "tick": 105,
       "time": 5.25,
       "nextId": 1021,
-      "state": "6456a61f",
-      "events": "7ed51fa5",
+      "state": "b69854b9",
+      "events": "703953fa",
       "rng": {
-        "draws": 643,
-        "digest": "bde28ffd"
+        "draws": 644,
+        "digest": "475847f7"
       }
     },
     {
       "tick": 110,
       "time": 5.5,
       "nextId": 1021,
-      "state": "550d2079",
-      "events": "0aa0963d",
+      "state": "ecf21d4f",
+      "events": "cf290c2e",
       "rng": {
-        "draws": 704,
-        "digest": "b15e6189"
+        "draws": 705,
+        "digest": "57ec74b4"
       }
     },
     {
       "tick": 115,
       "time": 5.75,
       "nextId": 1021,
-      "state": "d5af646d",
+      "state": "05345f85",
       "events": "741638a5",
       "rng": {
         "draws": 750,
@@ -288,22 +288,22 @@
       "tick": 120,
       "time": 6,
       "nextId": 1021,
-      "state": "77a138ff",
-      "events": "f0f8fbd1",
+      "state": "cb69d2f5",
+      "events": "791d3c57",
       "rng": {
-        "draws": 816,
-        "digest": "a4d81246"
+        "draws": 815,
+        "digest": "56bc7fca"
       }
     },
     {
       "tick": 120,
       "time": 6,
       "nextId": 1021,
-      "state": "77a138ff",
+      "state": "cb69d2f5",
       "events": "741638a5",
       "rng": {
-        "draws": 816,
-        "digest": "a4d81246"
+        "draws": 815,
+        "digest": "56bc7fca"
       },
       "label": "swings",
       "players": [
@@ -437,14 +437,14 @@
           "cls": "rogue",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 100,
+            "damageDealt": 101,
             "damageTaken": 18
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 100
+              "damageDealt": 101
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -642,14 +642,13 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 88
+            "damageDealt": 66
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "crits": 1,
-              "damageDealt": 88
+              "damageDealt": 66
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -744,14 +743,14 @@
           "cls": "mage",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 23
+            "damageDealt": 25
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
               "crits": 1,
-              "damageDealt": 23
+              "damageDealt": 25
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -1202,7 +1201,7 @@
           "fallStartY": -0.000665,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499900,
+          "hp": 499899,
           "id": 1017,
           "inCombat": true,
           "kind": "mob",
@@ -1238,7 +1237,7 @@
           "threat": [
             [
               1012,
-              102
+              103
             ]
           ],
           "weapon": {
@@ -1314,7 +1313,7 @@
           "fallStartY": 2.782034,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499912,
+          "hp": 499934,
           "id": 1019,
           "inCombat": true,
           "kind": "mob",
@@ -1349,7 +1348,7 @@
           "threat": [
             [
               1014,
-              89
+              67
             ]
           ],
           "wanderTarget": {
@@ -1376,7 +1375,7 @@
           "fallStartY": 1.192151,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499977,
+          "hp": 499975,
           "id": 1020,
           "inCombat": true,
           "kind": "mob",
@@ -1411,7 +1410,7 @@
           "threat": [
             [
               1015,
-              24
+              26
             ]
           ],
           "wanderTarget": {
@@ -1432,22 +1431,22 @@
       "tick": 125,
       "time": 6.25,
       "nextId": 1021,
-      "state": "b62d96a8",
-      "events": "e938f857",
+      "state": "58059442",
+      "events": "f864b150",
       "rng": {
-        "draws": 877,
-        "digest": "0e37fd13"
+        "draws": 880,
+        "digest": "14b92a82"
       }
     },
     {
       "tick": 126,
       "time": 6.3,
       "nextId": 1021,
-      "state": "d99c27f0",
+      "state": "e165c1e6",
       "events": "741638a5",
       "rng": {
-        "draws": 887,
-        "digest": "08d790d1"
+        "draws": 889,
+        "digest": "f83f9a8d"
       },
       "label": "after-stop",
       "players": [
@@ -1581,14 +1580,14 @@
           "cls": "rogue",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 100,
-            "damageTaken": 37
+            "damageDealt": 101,
+            "damageTaken": 18
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 100
+              "damageDealt": 101
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -1685,7 +1684,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 87,
-            "damageTaken": 55
+            "damageTaken": 57
           },
           "craftDaily": {},
           "craftSkills": {},
@@ -1786,14 +1785,13 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 88
+            "damageDealt": 66
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "crits": 1,
-              "damageDealt": 88
+              "damageDealt": 66
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -1888,14 +1886,14 @@
           "cls": "mage",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 23
+            "damageDealt": 25
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
               "crits": 1,
-              "damageDealt": 23
+              "damageDealt": 25
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -2046,7 +2044,7 @@
         {
           "aiState": "idle",
           "attackPower": 98,
-          "combatTimer": 0.25,
+          "combatTimer": 0.9,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
@@ -2055,7 +2053,7 @@
           "fallStartY": 0.368711,
           "fiveSecondRule": 105.3,
           "healPower": 6,
-          "hp": 79963,
+          "hp": 79982,
           "id": 1012,
           "inCombat": true,
           "kind": "player",
@@ -2119,7 +2117,7 @@
           "fallStartY": -2.811029,
           "fiveSecondRule": 105.3,
           "healPower": 14,
-          "hp": 79945,
+          "hp": 79943,
           "id": 1013,
           "inCombat": true,
           "kind": "player",
@@ -2335,7 +2333,7 @@
           "aggroTargetId": 1012,
           "aiState": "attack",
           "autoAttack": true,
-          "combatTimer": 0.25,
+          "combatTimer": 0.9,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -2344,7 +2342,7 @@
           "fallStartY": -0.000665,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499900,
+          "hp": 499899,
           "id": 1017,
           "inCombat": true,
           "kind": "mob",
@@ -2380,7 +2378,7 @@
           "threat": [
             [
               1012,
-              102
+              103
             ]
           ],
           "weapon": {
@@ -2456,7 +2454,7 @@
           "fallStartY": 2.782034,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499912,
+          "hp": 499934,
           "id": 1019,
           "inCombat": true,
           "kind": "mob",
@@ -2491,7 +2489,7 @@
           "threat": [
             [
               1014,
-              89
+              67
             ]
           ],
           "wanderTarget": {
@@ -2518,7 +2516,7 @@
           "fallStartY": 1.192151,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499977,
+          "hp": 499975,
           "id": 1020,
           "inCombat": true,
           "kind": "mob",
@@ -2553,7 +2551,7 @@
           "threat": [
             [
               1015,
-              24
+              26
             ]
           ],
           "wanderTarget": {
@@ -2574,11 +2572,11 @@
       "tick": 126,
       "time": 6.3,
       "nextId": 1021,
-      "state": "d99c27f0",
+      "state": "e165c1e6",
       "events": "741638a5",
       "rng": {
-        "draws": 887,
-        "digest": "08d790d1"
+        "draws": 889,
+        "digest": "f83f9a8d"
       },
       "label": "final",
       "players": [
@@ -2712,14 +2710,14 @@
           "cls": "rogue",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 100,
-            "damageTaken": 37
+            "damageDealt": 101,
+            "damageTaken": 18
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 100
+              "damageDealt": 101
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -2816,7 +2814,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 87,
-            "damageTaken": 55
+            "damageTaken": 57
           },
           "craftDaily": {},
           "craftSkills": {},
@@ -2917,14 +2915,13 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 88
+            "damageDealt": 66
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "crits": 1,
-              "damageDealt": 88
+              "damageDealt": 66
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -3019,14 +3016,14 @@
           "cls": "mage",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 23
+            "damageDealt": 25
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
               "crits": 1,
-              "damageDealt": 23
+              "damageDealt": 25
             },
             "dungeonClears": {},
             "itemsDiscovered": [
@@ -3177,7 +3174,7 @@
         {
           "aiState": "idle",
           "attackPower": 98,
-          "combatTimer": 0.25,
+          "combatTimer": 0.9,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
@@ -3186,7 +3183,7 @@
           "fallStartY": 0.368711,
           "fiveSecondRule": 105.3,
           "healPower": 6,
-          "hp": 79963,
+          "hp": 79982,
           "id": 1012,
           "inCombat": true,
           "kind": "player",
@@ -3250,7 +3247,7 @@
           "fallStartY": -2.811029,
           "fiveSecondRule": 105.3,
           "healPower": 14,
-          "hp": 79945,
+          "hp": 79943,
           "id": 1013,
           "inCombat": true,
           "kind": "player",
@@ -3466,7 +3463,7 @@
           "aggroTargetId": 1012,
           "aiState": "attack",
           "autoAttack": true,
-          "combatTimer": 0.25,
+          "combatTimer": 0.9,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -3475,7 +3472,7 @@
           "fallStartY": -0.000665,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499900,
+          "hp": 499899,
           "id": 1017,
           "inCombat": true,
           "kind": "mob",
@@ -3511,7 +3508,7 @@
           "threat": [
             [
               1012,
-              102
+              103
             ]
           ],
           "weapon": {
@@ -3587,7 +3584,7 @@
           "fallStartY": 2.782034,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499912,
+          "hp": 499934,
           "id": 1019,
           "inCombat": true,
           "kind": "mob",
@@ -3622,7 +3619,7 @@
           "threat": [
             [
               1014,
-              89
+              67
             ]
           ],
           "wanderTarget": {
@@ -3649,7 +3646,7 @@
           "fallStartY": 1.192151,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499977,
+          "hp": 499975,
           "id": 1020,
           "inCombat": true,
           "kind": "mob",
@@ -3684,7 +3681,7 @@
           "threat": [
             [
               1015,
-              24
+              26
             ]
           ],
           "wanderTarget": {

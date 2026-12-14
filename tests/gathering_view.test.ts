@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { GATHERING_PROFESSIONS, type GatheringProfessionId } from '../src/sim/content/professions';
 import { GATHER_NODES } from '../src/sim/data';
+import { asSiteGrade } from '../src/sim/professions/site_materials';
 import { TIER2_TOOL_WIELD_PROFICIENCY } from '../src/sim/professions/wield_gate';
 import type { InvSlot } from '../src/sim/types';
 import {
@@ -27,7 +28,13 @@ import {
 import { setLanguage, t } from '../src/ui/i18n';
 import type { IWorld } from '../src/world_api';
 
-const NODE = GATHER_NODES[0];
+// The tier-1 copper vein arm: Eastbrook's first vein site at its resting grade.
+const NODE = GATHER_NODES.find((n) => n.id === 'ore_eastbrook_1')!;
+// A tier-2 vein: Mirefen's first vein site standing as a grade-2 (iron) vein. A site's
+// grade is live state, so it reaches the views only through IWorld.gatherNodes.
+// Ore stays on the static path this stage: the base game's authored tier-2 vein.
+const T2 = asSiteGrade(GATHER_NODES.find((n) => n.id === 'ore_mirefen_t2')!, 2);
+const LIVE_NODES = GATHER_NODES.map((n) => (n.id === T2.id ? T2 : n));
 
 function makeWorld(opts: {
   pos?: { x: number; z: number };
@@ -70,6 +77,7 @@ function makeWorld(opts: {
       drinking: null,
       auras: opts.auras ?? [],
     },
+    gatherNodes: LIVE_NODES,
     bags: opts.bags ?? [null, null, null, null],
     // buildNearbyGatherNodes resolves the locked dimension from the viewer's
     // PACK (the inventory below, not the bag sockets above); an empty pack
@@ -154,10 +162,11 @@ describe('buildNearbyGatherNodes', () => {
 // USABLE tool, owned-but-unearned included, so
 // even a tier-1 node locks for a toolless viewer).
 describe('tool-tier lock dimension', () => {
-  // A literal NEW tier-2 vein; GATHER_NODES[0] stays the
-  // tier-1 arm.
-  const T2 = GATHER_NODES.find((n) => n.id === 'ore_mirefen_t2');
-  if (!T2) throw new Error('missing ore_mirefen_t2');
+  // T2 (top of file) is the tier-2 vein; NODE stays the tier-1 arm.
+  it('the fixtures are what the arms below assume', () => {
+    expect(NODE).toMatchObject({ type: 'ore', tier: 1 });
+    expect(T2).toMatchObject({ type: 'ore', tier: 2 });
+  });
   const PICK: InvSlot[] = [{ itemId: 'iron_mining_pick', count: 1 }];
   const T1_PICK: InvSlot[] = [{ itemId: 'copper_mining_pick', count: 1 }];
   // The tier-2 pick's wield requirement (R22): the client scan filters
@@ -223,6 +232,7 @@ describe('tool-tier lock dimension', () => {
     // as "no requirement") would unlock the vein and red this arm.
     const partial = {
       player: { pos: { x: T2.pos.x, z: T2.pos.z } },
+      gatherNodes: LIVE_NODES,
       inventory: PICK,
       nodeHarvestableByMe: () => true,
       professionsState: { skills: [] },

@@ -12,6 +12,7 @@ import {
   type ObjectMoveUndoEntry,
 } from '../src/editor/object_move_controller';
 import {
+  isRetiredObjectMove,
   MOVABLE_OBJECTS,
   movableObjectByKey,
   nearestMovableObject,
@@ -22,9 +23,11 @@ import {
 import { parseMap, serializeMap } from '../src/editor/persist';
 import { shiftMovedObjectInScene } from '../src/render/editor_api/moved_object_preview';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
+import { GATHER_TERRAIN_ANCHORS } from '../src/sim/content/gather_nodes';
 import { HUB_TRAINING_DUMMY_ID } from '../src/sim/content/practice_dummies';
+import { isSiteNodeType } from '../src/sim/content/site_kinds';
 import { DUNGEON_LIST, GATHER_NODES } from '../src/sim/data';
-import { freezeObjectMoves, type ObjectMoves } from '../src/sim/moved_objects';
+import { freezeObjectMoves, type ObjectMoves, objectMoveKey } from '../src/sim/moved_objects';
 
 const BED_KEY = 'farmBed:bed_eastbrook_1';
 
@@ -36,7 +39,19 @@ describe('object_moves_core: the roster', () => {
     const doors = DUNGEON_LIST.filter((d) => d.overworldDoor !== false).length;
     const count = (kind: string) => MOVABLE_OBJECTS.filter((o) => o.kind === kind).length;
     expect(count('farmBed')).toBe(beds);
-    expect(count('gatherNode')).toBe(GATHER_NODES.length);
+    // Trees pick their own ground (sim/professions/wood_trees.ts) and are not
+    // movable; every static gather row (ore and herbs in this stage) is, once each.
+    const staticNodes = GATHER_NODES.filter((n) => !isSiteNodeType(n.type));
+    expect(staticNodes.length).toBeGreaterThan(0);
+    expect(new Set(staticNodes.map((n) => n.type))).toEqual(new Set(['ore', 'herb']));
+    expect(count('gatherNode')).toBe(staticNodes.length);
+    for (const node of staticNodes) {
+      expect(movableObjectByKey(objectMoveKey('gatherNode', node.id))).toMatchObject({
+        kind: 'gatherNode',
+        id: node.id,
+        builtin: { x: node.pos.x, z: node.pos.z },
+      });
+    }
     expect(count('dungeonDoor')).toBe(doors);
     expect(count('practiceDummy')).toBe(7);
     const bed = movableObjectByKey(BED_KEY);
@@ -46,6 +61,57 @@ describe('object_moves_core: the roster', () => {
     );
     expect(practiceDummyKeyForTemplate('wild_boar')).toBeNull();
   });
+});
+
+describe('object_moves_core: retired gather-node moves', () => {
+  it('lists no site node, and retires the moves of every old static tree only', () => {
+    const siteAnchors = GATHER_TERRAIN_ANCHORS.filter((n) => isSiteNodeType(n.type));
+    const staticAnchors = GATHER_TERRAIN_ANCHORS.filter((n) => !isSiteNodeType(n.type));
+    expect(new Set(siteAnchors.map((n) => n.type))).toEqual(new Set(['wood']));
+    expect(new Set(staticAnchors.map((n) => n.type))).toEqual(new Set(['ore', 'herb']));
+    for (const node of siteAnchors) {
+      const key = objectMoveKey('gatherNode', node.id);
+      expect(isRetiredObjectMove(key)).toBe(true);
+      expect(movableObjectByKey(key)).toBeUndefined();
+    }
+    // Ore and herbs are static rows in this stage: their moves apply, so they never
+    // retire.
+    for (const node of staticAnchors) {
+      const key = objectMoveKey('gatherNode', node.id);
+      expect(isRetiredObjectMove(key)).toBe(false);
+      expect(movableObjectByKey(key)?.kind).toBe('gatherNode');
+    }
+    for (const node of GATHER_NODES.filter((n) => isSiteNodeType(n.type))) {
+      expect(movableObjectByKey(objectMoveKey('gatherNode', node.id))).toBeUndefined();
+    }
+    // Only old gather-node keys retire: a live kind, an unknown node and a bed are not.
+    expect(isRetiredObjectMove(BED_KEY)).toBe(false);
+    expect(isRetiredObjectMove('gatherNode:not_a_node')).toBe(false);
+    expect(isRetiredObjectMove(`farmBed:${GATHER_TERRAIN_ANCHORS[0].id}`)).toBe(false);
+  });
+
+  it('a retired key cannot be written into a record', () => {
+    const tree = GATHER_TERRAIN_ANCHORS.find((n) => n.type === 'wood');
+    if (!tree) throw new Error('no wood anchor');
+    const key = objectMoveKey('gatherNode', tree.id);
+    expect(withObjectMovedTo(undefined, key, { x: 1, z: 2 })).toBeUndefined();
+    const start = freezeObjectMoves({ [BED_KEY]: { x: 9, z: 9 } });
+    expect(withObjectMovedTo(start, key, { x: 1, z: 2 })).toBe(start);
+  });
+
+  for (const type of ['ore', 'herb'] as const) {
+    it(`a static ${type} row writes a move like any movable object`, () => {
+      const row = GATHER_NODES.find((n) => n.type === type);
+      if (!row) throw new Error(`no ${type} row`);
+      const key = objectMoveKey('gatherNode', row.id);
+      const moved = withObjectMovedTo(undefined, key, { x: row.pos.x + 3, z: row.pos.z });
+      expect(moved).toEqual({ [key]: { x: row.pos.x + 3, z: row.pos.z } });
+      const obj = movableObjectByKey(key);
+      if (!obj) throw new Error(`${type} not movable`);
+      expect(objectPosition(moved, obj)).toEqual({ x: row.pos.x + 3, z: row.pos.z });
+      expect(withObjectMovedTo(moved, key, obj.builtin)).toBeUndefined();
+    });
+  }
 });
 
 describe('object_moves_core: the record edit', () => {

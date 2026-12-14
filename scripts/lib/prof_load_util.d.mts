@@ -67,3 +67,15 @@ export declare function aggregateObservers(
     sampleStats: (values: ReadonlyArray<number>) => SampleStats;
   },
 ): Partial<Record<'gather' | 'fish', RoleAggregate>>;
+
+export interface TourNode {
+  id: string;
+  type: string;
+  pos: { x: number; z: number };
+}
+
+export declare function pickTourNode<T extends TourNode>(
+  live: ReadonlyArray<T>,
+  visited: Set<string>,
+  rng: () => number,
+): T | null;

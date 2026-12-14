@@ -18,8 +18,10 @@
 import { FARM_PATCHES } from './content/farm_patches';
 import { ESCORTS, gatherNodesInActiveWorld, getActiveWorldContent, MOBS, QUESTS } from './data';
 import { farmPatchesFor } from './moved_objects';
-import { nodeMaterialFor } from './professions/gathering';
+import { materialOfNode } from './professions/gathering';
 import { fineGradeReachable, fineMaterialFor } from './professions/material_grades';
+import { asSiteGrade, siteGradesOf } from './professions/site_materials';
+import { woodSiteSpots } from './professions/wood_trees';
 import { ambientNpcQuestMarkerKind } from './quests/ambient_quest_marker';
 import { type QuestMarkerKind, questMarkerRank } from './quests/quest_marker_kind';
 import {
@@ -184,14 +186,38 @@ export function nodeYieldClusters(
   if (hit) return hit;
   const clusters = clusterNodes(
     nodes.filter((n) => {
-      const base = nodeMaterialFor(n.type, n.zoneId).itemId;
-      if (base === itemId) return true;
-      return fineMaterialFor(base) === itemId && fineGradeReachable(base, n.tier);
+      // A tree or vein site stands as any wood or ore of its zone, so it counts for
+      // each of them.
+      return siteGradesOf(n).some((grade) => {
+        const node = asSiteGrade(n, grade);
+        const base = materialOfNode(node).itemId;
+        if (base === itemId) return true;
+        return fineMaterialFor(base) === itemId && fineGradeReachable(base, node.tier);
+      });
     }),
     linkYd,
   );
   memo.set(key, clusters);
   return clusters;
+}
+
+/**
+ * Every place the nodes of one cluster can stand. A site node (content/site_kinds.ts,
+ * professions/wood_trees.ts) stands on any surveyed spot of its site, which
+ * can lie up to the site's width from its row's resting `pos` (its first spot), so
+ * a circle around the row alone could miss the standing node entirely. A cluster
+ * point is a row's pos, so it resolves back to that row's spots; a static node is
+ * its own pos. The grouping itself (gatherNodeClusters) is unchanged.
+ */
+export function clusterStandingPoints(
+  group: readonly { x: number; z: number }[],
+  nodes: readonly GatherNodeDef[] = gatherNodesInActiveWorld(),
+): { x: number; z: number }[] {
+  return group.flatMap((point) => {
+    const row = nodes.find((n) => n.pos.x === point.x && n.pos.z === point.z);
+    const spots = row ? woodSiteSpots(row.id) : [];
+    return spots.length > 0 ? spots.map((spot) => ({ x: spot.x, z: spot.z })) : [point];
+  });
 }
 
 function clusterNodes(
@@ -374,12 +400,16 @@ export function questObjectiveAreas(
   };
   // The same enclosing circle for gather nodes, one per CLUSTER.
   const pushNodeCluster = (ref: QuestObjectiveRef, nodeType: GatherNodeType): void => {
-    for (const group of gatherNodeClusters(nodeType)) pushEnclosing(ref, group);
+    for (const group of gatherNodeClusters(nodeType)) {
+      pushEnclosing(ref, clusterStandingPoints(group));
+    }
   };
   // And per yield-matched cluster for a collect objective naming a
   // node-yield material (the UX pass; nodeYieldClusters above).
   const pushYieldClusters = (ref: QuestObjectiveRef, itemId: string): void => {
-    for (const group of nodeYieldClusters(itemId)) pushEnclosing(ref, group);
+    for (const group of nodeYieldClusters(itemId)) {
+      pushEnclosing(ref, clusterStandingPoints(group));
+    }
   };
   // One enclosing circle per farming patch for a farm objective: the patch
   // the objective names by patchId, else EVERY patch, because the credit arm

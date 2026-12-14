@@ -9,8 +9,8 @@
     "victory rush on-kill window + selfHealPctMax",
     "bladestorm self-centered channel ticks"
   ],
-  "draws": 1012,
-  "drawDigest": "6a403d83",
+  "draws": 1013,
+  "drawDigest": "7ad1000e",
   "frames": [
     {
       "tick": 0,
@@ -2413,84 +2413,84 @@
       "tick": 100,
       "time": 5,
       "nextId": 1017,
-      "state": "101bc3d2",
-      "events": "386d5878",
+      "state": "798a21fa",
+      "events": "1c83ac79",
       "rng": {
-        "draws": 548,
-        "digest": "408384eb"
+        "draws": 550,
+        "digest": "31a3e826"
       }
     },
     {
       "tick": 104,
       "time": 5.2,
       "nextId": 1017,
-      "state": "f2e1ec59",
+      "state": "915e77d1",
       "events": "741638a5",
       "rng": {
-        "draws": 579,
-        "digest": "9e51198c"
+        "draws": 580,
+        "digest": "def683b6"
       }
     },
     {
       "tick": 108,
       "time": 5.4,
       "nextId": 1017,
-      "state": "4807d51e",
+      "state": "ec835cce",
       "events": "741638a5",
       "rng": {
-        "draws": 623,
-        "digest": "2ffa985b"
+        "draws": 624,
+        "digest": "ba1d9dc3"
       }
     },
     {
       "tick": 112,
       "time": 5.6,
       "nextId": 1017,
-      "state": "14d313bf",
+      "state": "0d5b1317",
       "events": "e97052a4",
       "rng": {
-        "draws": 662,
-        "digest": "c64d78dd"
+        "draws": 663,
+        "digest": "203e7eb8"
       }
     },
     {
       "tick": 116,
       "time": 5.8,
       "nextId": 1017,
-      "state": "737e4ffb",
+      "state": "0ba640af",
       "events": "741638a5",
       "rng": {
-        "draws": 707,
-        "digest": "a281cda6"
+        "draws": 711,
+        "digest": "d549c20d"
       }
     },
     {
       "tick": 120,
       "time": 6,
       "nextId": 1017,
-      "state": "b5c3bf54",
-      "events": "d1472d7c",
+      "state": "e66eba48",
+      "events": "53563240",
       "rng": {
-        "draws": 743,
-        "digest": "b89f7173"
+        "draws": 747,
+        "digest": "0f48ee4b"
       }
     },
     {
       "tick": 124,
       "time": 6.2,
       "nextId": 1017,
-      "state": "07ca67d5",
-      "events": "6c314d53",
+      "state": "9ce8f22d",
+      "events": "a47b76b0",
       "rng": {
-        "draws": 794,
-        "digest": "d16f7701"
+        "draws": 795,
+        "digest": "5f386e69"
       }
     },
     {
       "tick": 128,
       "time": 6.4,
       "nextId": 1017,
-      "state": "95ce25d9",
+      "state": "0365ace5",
       "events": "7cecd312",
       "rng": {
         "draws": 845,
@@ -2501,7 +2501,7 @@
       "tick": 132,
       "time": 6.6,
       "nextId": 1017,
-      "state": "3e715d78",
+      "state": "d29d6d3a",
       "events": "741638a5",
       "rng": {
         "draws": 891,
@@ -2512,33 +2512,33 @@
       "tick": 136,
       "time": 6.8,
       "nextId": 1017,
-      "state": "af068095",
-      "events": "bf2d1fa3",
+      "state": "3bf680c8",
+      "events": "7f28e380",
       "rng": {
-        "draws": 931,
-        "digest": "0e762616"
+        "draws": 928,
+        "digest": "0d316e79"
       }
     },
     {
       "tick": 140,
       "time": 7,
       "nextId": 1017,
-      "state": "bec540bd",
+      "state": "f0b9c2a1",
       "events": "741638a5",
       "rng": {
-        "draws": 978,
-        "digest": "96285016"
+        "draws": 979,
+        "digest": "6dd4aef1"
       }
     },
     {
       "tick": 140,
       "time": 7,
       "nextId": 1017,
-      "state": "bec540bd",
+      "state": "f0b9c2a1",
       "events": "741638a5",
       "rng": {
-        "draws": 978,
-        "digest": "96285016"
+        "draws": 979,
+        "digest": "6dd4aef1"
       },
       "label": "bladestorm-done",
       "players": [
@@ -2569,15 +2569,15 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1203,
-            "damageTaken": 72,
+            "damageDealt": 1200,
+            "damageTaken": 56,
             "kills": 1
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 1203,
+              "damageDealt": 1200,
               "kills": 1
             },
             "dungeonClears": {},
@@ -2700,7 +2700,7 @@
           "cls": "priest",
           "companionUpgrades": {},
           "counters": {
-            "damageTaken": 2
+            "damageTaken": 3
           },
           "craftDaily": {},
           "craftSkills": {},
@@ -2780,7 +2780,7 @@
           "channelTickEvery": 1,
           "channelTickTimer": 1,
           "chargeTimeLeft": 2.4,
-          "combatTimer": 0.2,
+          "combatTimer": 0.95,
           "comboUntil": -1,
           "cooldowns": [
             [
@@ -2807,7 +2807,7 @@
           "fallStartY": 6.765431,
           "fiveSecondRule": 106,
           "healPower": 5,
-          "hp": 603,
+          "hp": 619,
           "id": 1004,
           "inCombat": true,
           "kind": "player",
@@ -2826,7 +2826,7 @@
             "z": 17.299013
           },
           "potionCooldownUntil": -1,
-          "resource": 82.425,
+          "resource": 80.225,
           "resourceType": "rage",
           "spawnPos": {
             "x": -94,
@@ -2866,7 +2866,7 @@
             }
           ],
           "autoAttack": true,
-          "combatTimer": 0.2,
+          "combatTimer": 4.05,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -2998,7 +2998,7 @@
           "fallStartY": 4.481729,
           "fiveSecondRule": 105.6,
           "healPower": 12,
-          "hp": 49,
+          "hp": 48,
           "id": 1014,
           "inCombat": true,
           "kind": "player",
@@ -3115,7 +3115,7 @@
           "fallStartY": 6.765431,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 8875,
+          "hp": 8878,
           "id": 1016,
           "inCombat": true,
           "kind": "mob",
@@ -3151,7 +3151,7 @@
           "threat": [
             [
               1004,
-              146.5
+              143.5
             ]
           ],
           "weapon": {
@@ -3166,22 +3166,22 @@
       "tick": 144,
       "time": 7.2,
       "nextId": 1017,
-      "state": "fc18c35d",
-      "events": "b118fe73",
+      "state": "4ed32228",
+      "events": "5a97aca7",
       "rng": {
-        "draws": 1012,
-        "digest": "6a403d83"
+        "draws": 1013,
+        "digest": "7ad1000e"
       }
     },
     {
       "tick": 144,
       "time": 7.2,
       "nextId": 1017,
-      "state": "fc18c35d",
+      "state": "4ed32228",
       "events": "741638a5",
       "rng": {
-        "draws": 1012,
-        "digest": "6a403d83"
+        "draws": 1013,
+        "digest": "7ad1000e"
       },
       "label": "final",
       "players": [
@@ -3212,15 +3212,15 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 1203,
-            "damageTaken": 72,
+            "damageDealt": 1200,
+            "damageTaken": 56,
             "kills": 1
           },
           "craftDaily": {},
           "craftSkills": {},
           "deedStats": {
             "counters": {
-              "damageDealt": 1203,
+              "damageDealt": 1200,
               "kills": 1
             },
             "dungeonClears": {},
@@ -3343,7 +3343,7 @@
           "cls": "priest",
           "companionUpgrades": {},
           "counters": {
-            "damageTaken": 2
+            "damageTaken": 3
           },
           "craftDaily": {},
           "craftSkills": {},
@@ -3423,7 +3423,7 @@
           "channelTickEvery": 1,
           "channelTickTimer": 1,
           "chargeTimeLeft": 2.4,
-          "combatTimer": 0.4,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "cooldowns": [
             [
@@ -3450,7 +3450,7 @@
           "fallStartY": 6.765431,
           "fiveSecondRule": 106.2,
           "healPower": 5,
-          "hp": 603,
+          "hp": 619,
           "id": 1004,
           "inCombat": true,
           "kind": "player",
@@ -3469,7 +3469,7 @@
             "z": 17.299013
           },
           "potionCooldownUntil": -1,
-          "resource": 82.425,
+          "resource": 80.225,
           "resourceType": "rage",
           "spawnPos": {
             "x": -94,
@@ -3509,7 +3509,7 @@
             }
           ],
           "autoAttack": true,
-          "combatTimer": 0.4,
+          "combatTimer": 4.25,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -3641,7 +3641,7 @@
           "fallStartY": 4.481729,
           "fiveSecondRule": 105.8,
           "healPower": 12,
-          "hp": 49,
+          "hp": 48,
           "id": 1014,
           "inCombat": true,
           "kind": "player",
@@ -3758,7 +3758,7 @@
           "fallStartY": 6.765431,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 8875,
+          "hp": 8878,
           "id": 1016,
           "inCombat": true,
           "kind": "mob",
@@ -3794,7 +3794,7 @@
           "threat": [
             [
               1004,
-              146.5
+              143.5
             ]
           ],
           "weapon": {

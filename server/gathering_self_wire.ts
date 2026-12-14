@@ -28,6 +28,7 @@ export interface GatheringSelfReaders {
   gatheringProficiencyFor(pid: number): Record<string, number>;
   toolEffectSlotsFor(pid: number): readonly ToolEffectSlotView[];
   harvestPreferenceFor(pid: number): HarvestPreference | null;
+  readonly woodTrees: { wireJson(): string };
 }
 
 /**
@@ -83,5 +84,8 @@ export function appendGatheringSelfWire(
   // snapshot always carries a real value; a malformed persisted preference
   // (the load-refused case) ships as explicit JSON null, never omitted,
   // exactly like the sim's own save encoding never revives it into All.
+  // The realm's trees, serialized once per change (at most every 15 seconds): the
+  // SAME string for every session, so a steady frame is one string compare.
+  maybeSerialized('wtree', sim.woodTrees.wireJson());
   maybe('hpref', encodeHarvestPreferenceWire(sim.harvestPreferenceFor(pid)));
 }

@@ -1,3 +1,4 @@
+import { WOOD_SITE_SPOTS } from '../sim/content/wood_site_spots';
 import {
   gatherNodesInActiveWorld,
   getActiveWorldContent,
@@ -32,6 +33,24 @@ const HUB_EXCLUSION_RADIUS = 15; // same radius the grass hub exclusion uses
 // that draw scree, which is exactly the cosmetic-richness-vs-actionable-info
 // line the fairness rules draw: the node prop IS actionable info.
 const NODE_EXCLUSION_RADIUS = 6;
+/** A tree may stand on any of its site's spots (professions/wood_trees.ts), and scree
+ *  has no collider to keep the site survey off it, so the scree keeps off the spots. */
+const TREE_SPOT_CLEAR = 3;
+let treeSpots: Set<string> | null = null;
+function nearTreeSpot(x: number, z: number): boolean {
+  // Spots sit on a 3 yd grid, so the clear circle touches at most nine of its points.
+  treeSpots ??= new Set(
+    Object.values(WOOD_SITE_SPOTS).flatMap((sites) =>
+      sites.flatMap((s) => s.flatMap((v, i) => (i % 2 ? [] : [`${v},${s[i + 1]}`]))),
+    ),
+  );
+  const gx = Math.round(x / 3) * 3;
+  const gz = Math.round(z / 3) * 3;
+  for (let i = gx - 3; i <= gx + 3; i += 3)
+    for (let j = gz - 3; j <= gz + 3; j += 3)
+      if (treeSpots.has(`${i},${j}`) && Math.hypot(i - x, j - z) < TREE_SPOT_CLEAR) return true;
+  return false;
+}
 
 // Kit rock dimensions at scale 1, baked from the shipped GLBs
 // (models/foliage/rock_1..3) via gltf-transform getBounds, kept constant so the
@@ -154,6 +173,7 @@ function computeSpot(seed: number, ci: number, cj: number): ScreeSpot | null {
   // The shipped node table on every world (a custom map authors no veins of
   // its own), at the spot the active map moved each one to, if it did
   // (sim/moved_objects.ts), so the scree stays clear of where a vein stands.
+  if (nearTreeSpot(x, z)) return null;
   for (const node of gatherNodesInActiveWorld()) {
     const dx = x - node.pos.x;
     const dz = z - node.pos.z;

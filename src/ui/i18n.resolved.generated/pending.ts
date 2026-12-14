@@ -9,25 +9,100 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "es_ES": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "fr_FR": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "fr_CA": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "de_DE": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "nl_NL": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "pl_PL": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "id_ID": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "tr_TR": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "sv_SE": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "vi_VN": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ],
+  "da_DK": [
+    "guide.profPages.nodesNoteTrees",
+    "hudChrome.gathering.treeName.1",
+    "hudChrome.gathering.treeName.2",
+    "hudChrome.gathering.treeName.3"
+  ]
 };

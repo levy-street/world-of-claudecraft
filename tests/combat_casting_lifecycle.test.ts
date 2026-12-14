@@ -15,7 +15,6 @@ import {
 } from '../src/sim/combat/casting_lifecycle';
 import { handleDeath } from '../src/sim/combat/damage';
 import { ABILITIES } from '../src/sim/content/classes';
-import { GATHER_NODES } from '../src/sim/content/gather_nodes';
 import { BUILTIN_WORLD, LAKE, MOBS } from '../src/sim/data';
 import { clearNythraxisWardChannelCast } from '../src/sim/encounters/nythraxis';
 import { createMob } from '../src/sim/entity';
@@ -36,6 +35,7 @@ import {
   GATHER_CAST_ID,
 } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 import { placePlayerInOpenField } from './helpers/open_field';
 
 type AnySim = Sim & Record<string, any>;
@@ -1550,12 +1550,13 @@ describe('casting_lifecycle: session starts clear the queued slot', () => {
   it('harvestNode drops a held queued press', () => {
     const { sim, p } = makeSim('priest', 40);
     armHeldQueuedPress(sim, p);
-    const node = GATHER_NODES[0];
+    // An ore vein for the copper pick. Ore is on the site engine
+    // (professions/wood_trees.ts): a row's static pos is only its first surveyed
+    // spot and the vein may be resting, so stand it (draw-free) and step onto where
+    // it lives, instead of reading GATHER_NODES[0] (a wood site since the rework).
+    const node = standSiteNode(sim, siteNodeId('ore', 'eastbrook_vale'));
     sim.addItem('copper_mining_pick', 1);
-    p.pos.x = node.pos.x;
-    p.pos.z = node.pos.z;
-    p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-    p.prevPos = { ...p.pos };
+    placeAtHarvestSpot(sim, p.id, node.id);
     expect(sim.harvestNode(node.id, undefined, p.id)).toBe(true);
     expect(p.castingAbility).toBe(GATHER_CAST_ID);
     expect(p.queuedCastAbility).toBeNull();

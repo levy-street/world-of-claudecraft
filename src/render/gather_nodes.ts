@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isSiteNodeType } from '../sim/content/site_kinds';
 import { activeGatherNodes } from '../sim/data';
 import type { GatherNodeDef, GatherNodeType } from '../sim/types';
 import { terrainHeight } from '../sim/world';
@@ -41,8 +42,11 @@ const NODE_FALLBACK_GEOMETRY: Record<GatherNodeType, () => THREE.BufferGeometry>
 
 const loadedNodeGltf = new Map<GatherNodeType, THREE.Group>();
 
+// Only the static kinds (content/site_kinds.ts) are drawn here, so only their GLBs are
+// preloaded; site nodes are built from code and drawn live (wood_trees.ts).
 if (typeof window !== 'undefined') {
   for (const [type, url] of Object.entries(NODE_ASSET_URL) as [GatherNodeType, string][]) {
+    if (isSiteNodeType(type)) continue;
     registerDeferredPreload(() =>
       loadGltf(url).then((gltf) => {
         loadedNodeGltf.set(type, gltf.scene);
@@ -450,7 +454,9 @@ export function buildGatherNodes(
   // authored map, ore and herbs through a town and 223k triangles a frame to
   // draw them). Building no templates at all also
   // keeps the node GLBs out of the world-entry decode.
-  const nodes = activeGatherNodes();
+  // Static kinds only: site nodes (trees and veins on the site engine) are drawn
+  // live by wood_trees.ts.
+  const nodes = activeGatherNodes().filter((n) => !isSiteNodeType(n.type));
   const templates = new Map<GatherNodeType, THREE.Object3D>();
   for (const node of nodes) {
     if (!templates.has(node.type)) templates.set(node.type, buildNodeTemplate(node.type));

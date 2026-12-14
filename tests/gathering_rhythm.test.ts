@@ -44,11 +44,8 @@ import {
   FISH_EARLY_REEL_GRACE_SEC,
   startFishing,
 } from '../src/sim/professions/fishing';
-import {
-  drainGatheringGrants,
-  gatherCastDurationSec,
-  nodeMaterialFor,
-} from '../src/sim/professions/gathering';
+import { drainGatheringGrants, gatherCastDurationSec } from '../src/sim/professions/gathering';
+import { asSiteGrade, materialOfNode } from '../src/sim/professions/site_materials';
 import { type PlayerMeta, Sim } from '../src/sim/sim';
 import { readyArenaFighter } from '../src/sim/social/arena';
 import { fiestaDownEntity } from '../src/sim/social/fiesta';
@@ -61,9 +58,14 @@ import {
   GATHER_CAST_ID,
 } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { placeAtHarvestSpot, siteNodeId, standSiteNode } from './helpers/harvest_spot';
 
-const NODE = GATHER_NODES[0]; // ore_eastbrook_1, tier 1
-const NODE_MATERIAL = nodeMaterialFor(NODE.type, NODE.zoneId);
+// An Eastbrook vein site, always stood as grade 1 (tier 1, copper) by
+// teleportOntoNode: a site node's tier and material are its live grade.
+const NODE_ROW = GATHER_NODES.find((n) => n.id === siteNodeId('ore', 'eastbrook_vale'));
+if (!NODE_ROW) throw new Error('no Eastbrook vein site');
+const NODE = NODE_ROW;
+const NODE_MATERIAL = materialOfNode(asSiteGrade(NODE, 1));
 
 function makeSim(seed = 4242): Sim {
   return new Sim({ seed, playerClass: 'warrior', autoEquip: true });
@@ -83,15 +85,11 @@ function teleportToValeShore(sim: Sim): void {
   sim.player.facing = Math.atan2(0, LAKE.z - pz);
 }
 
-function teleportOntoNode(sim: Sim, pid: number, nodeId: string): void {
-  const node = GATHER_NODES.find((n) => n.id === nodeId);
-  if (!node) throw new Error(`missing node ${nodeId}`);
-  const p = sim.entities.get(pid);
-  if (!p) throw new Error(`missing entity ${pid}`);
-  p.pos.x = node.pos.x;
-  p.pos.z = node.pos.z;
-  p.pos.y = terrainHeight(node.pos.x, node.pos.z, sim.cfg.seed);
-  p.prevPos = { ...p.pos };
+// Stand the site node as the given grade (held for the rest of the test), then
+// put the player where it lives now (tests/helpers/harvest_spot.ts).
+function teleportOntoNode(sim: Sim, pid: number, nodeId: string, grade: 1 | 2 | 3 = 1): void {
+  standSiteNode(sim, nodeId, grade);
+  placeAtHarvestSpot(sim, pid, nodeId);
 }
 
 // Mob damage cancels both non-spell casts; drives that tick the live world
@@ -365,10 +363,7 @@ describe('hidden-state wire invariant', () => {
     // Second session mid-GATHER-cast, so gatherCastNodeId is live too.
     const gatherer = server.sim.entities.get(sb.pid);
     if (!gatherer) throw new Error('missing gatherer');
-    gatherer.pos.x = NODE.pos.x;
-    gatherer.pos.z = NODE.pos.z;
-    gatherer.pos.y = terrainHeight(NODE.pos.x, NODE.pos.z, server.sim.cfg.seed);
-    gatherer.prevPos = { ...gatherer.pos };
+    teleportOntoNode(server.sim, sb.pid, NODE.id);
     server.sim.addItem('copper_mining_pick', 1, sb.pid); // #2343: node harvest needs the tool
     // A slotted effect makes the R47 cast-start capture non-inert too, so
     // the fifth hidden field is provably live at scan time (an inert field
@@ -438,11 +433,13 @@ describe('gather cast duration', () => {
   it('a started gather cast pins castTotal to the formula output (live)', () => {
     const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true });
     const pid = sim.addPlayer('warrior', 'Timed');
-    teleportOntoNode(sim, pid, 'ore_mirefen_t2'); // tier-2 vein
+    const vein = siteNodeId('ore', 'mirefen_marsh');
+    teleportOntoNode(sim, pid, vein, 2); // a Mirefen vein standing as grade 2 (tier 2)
+    expect(sim.gatherNodes.find((n) => n.id === vein)?.tier).toBe(2);
     sim.addItem('mithril_mining_pick', 1, pid); // mining tier 3
     mustMeta(sim, pid).gatheringProficiency.mining = 150; // band 1
     sim.drainEvents();
-    expect(sim.harvestNode('ore_mirefen_t2', undefined, pid)).toBe(true);
+    expect(sim.harvestNode(vein, undefined, pid)).toBe(true);
     const p = sim.entities.get(pid);
     if (!p) throw new Error('missing entity');
     // 2.5 - (3 - 2) * 0.4 - 1 * 0.15, independently computed (closeTo: the

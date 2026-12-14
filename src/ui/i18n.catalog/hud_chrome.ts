@@ -8121,6 +8121,12 @@ export const hudChromeStrings = {
       wood: 'Timber Stand',
       herb: 'Herb Patch',
     },
+    // A wood node is one of three trees, named for the log it gives.
+    treeName: {
+      '1': 'Ironbark Tree',
+      '2': 'Ashwood Tree',
+      '3': 'Highpine Tree',
+    },
     // Tooltip requirement line for tier 2+ nodes; doubles as the locked-state
     // line (red while the viewer's usable tool falls short: the R22
     // wield-filtered scan, so an owned but unwieldable tool reads short too).
