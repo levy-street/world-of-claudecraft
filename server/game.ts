@@ -542,7 +542,8 @@ import type { CharacterSaveArgs } from './woc_market';
 import { activeWorldBossIdsWireJson, writeWorldBossWireFields } from './world_boss_wire';
 import * as objectCmds from './world_object_commands';
 import {
-  forfeitWorldPvpFightOnSessionDeparture,
+  forfeitOnLeavingFrame,
+  forfeitSessionWorldFight,
   holdWorldFightSession,
   worldFightHoldsBody,
 } from './world_pvp_departure';
@@ -3658,9 +3659,7 @@ export class GameServer {
     session.linkdead = true;
     session.graceUntil = Date.now() + LINKDEAD_GRACE_MS;
     this.botDetector.setTrackingConnection(session.botTrackingContext, false);
-    // Forfeit a live world fight, then stop held movement (a linkdead body can still die).
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
-    stopDisconnectedPlayerInput(this.sim, session.pid);
+    stopDisconnectedPlayerInput(this.sim, session.pid); // no forfeit: world_pvp_departure.ts
     // Safety flush so a process crash during the grace window loses nothing.
     void this.saveCharacter(session, { withMarket: opts.withMarket ?? true }).catch((err) =>
       console.error(`linkdead save failed for ${session.name}:`, err),
@@ -3732,7 +3731,7 @@ export class GameServer {
   private async finishLeave(session: ClientSession): Promise<void> {
     if (session.left || !this.clients.has(session.pid)) return;
     const departingPresence = presence.copyPresenceSubject(session);
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
+    forfeitSessionWorldFight(this.sim, session);
     this.sim.leaveVehicle(session.pid);
     if (session.spectating) this.exitSpectate(session, false);
     if (session.jailVisit) this.exitJailVisit(session, false);
@@ -5941,6 +5940,7 @@ export class GameServer {
       if (!holdWorldFightSession(this, session)) void this.leave(session, 'logout');
       return;
     }
+    if (msg.t === 'leaving') return void forfeitOnLeavingFrame(sim, session); // deliberate page close
     if (msg.t === 'input') {
       if (!this.consumeLane(session, 'movement', receivedAtMs / 1000)) return;
       if (session.spectating) return;

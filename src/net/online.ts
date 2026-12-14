@@ -262,6 +262,7 @@ import {
 import { applyReconSelfWire, ReconWireState } from './movement_reconciliation_wire';
 import { createNativeAttestationProof } from './native_attestation';
 import { createNetPipelineStats, type NetPipelineStats } from './net_pipeline_stats';
+import { watchPageHide } from './page_hide_watch';
 import { applyPeerMajorCooldownWire } from './peer_major_cooldown_wire';
 import { perfectingCommand } from './perfecting_command';
 import {
@@ -1708,6 +1709,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', this.handleVisibilityChange);
     }
+    // A deliberate page close forfeits a live world PvP fight (page_hide_watch.ts).
+    this.unwatchPageHide = watchPageHide(() => this.sendLeaving());
     // Inside a Capacitor WebView, document.visibilitychange above is the ONLY
     // signal driving the zombie-socket recovery below, but it is an indirect
     // one the WebView itself must derive and forward: real-world Android/iOS
@@ -1760,6 +1763,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // explicitly: a no-op difference now, but it means a future third state
   // would also flush on entering it, matching the "flush on anything not
   // foregrounded" intent instead of silently skipping the flush.
+  // Optional: bare test clients built off the prototype skip the constructor.
+  private readonly unwatchPageHide?: () => void;
   private readonly handleVisibilityChange = (): void => {
     this.handleForegroundBackground(document.visibilityState === 'visible');
   };
@@ -1893,6 +1898,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     }
+    this.unwatchPageHide?.();
     // If the App.addListener promise in the constructor has not resolved yet,
     // its .then() callback checks sessionEnded itself and removes the handle
     // as soon as it lands; this covers the already-resolved case.
@@ -1917,6 +1923,12 @@ export class ClientWorld extends ReconWireState implements IWorld {
     if (this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify({ t: 'logout' }));
     }
+  }
+
+  // The t:'leaving' frame on pagehide; best effort and idempotent (page_hide_watch.ts).
+  sendLeaving(): void {
+    if (this.sessionEnded || this.ws.readyState !== WebSocket.OPEN) return;
+    this.ws.send(JSON.stringify({ t: 'leaving' }));
   }
 
   get player(): Entity {
