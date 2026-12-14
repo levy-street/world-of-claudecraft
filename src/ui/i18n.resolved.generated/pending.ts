@@ -9,25 +9,160 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "es_ES": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "fr_FR": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "fr_CA": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "de_DE": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "nl_NL": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "pl_PL": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "id_ID": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "tr_TR": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "sv_SE": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "vi_VN": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ],
+  "da_DK": [
+    "hudChrome.leaderboard.raidBoardsLabel",
+    "hudChrome.leaderboard.raidEmpty",
+    "hudChrome.leaderboard.raidGuildNote",
+    "hudChrome.leaderboard.raidHeroic",
+    "hudChrome.leaderboard.raidNormal",
+    "hudChrome.leaderboard.raidScore",
+    "hudChrome.leaderboard.raidScoringNote",
+    "hudChrome.leaderboard.tabRaids"
+  ]
 };

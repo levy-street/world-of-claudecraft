@@ -2114,6 +2114,14 @@ export const ko_KR: EnTranslations = {
         "bronze": "동"
       },
       "wqEmpty": "아직 이 점수판에 기록이 없습니다. 전역 퀘스트를 완료해 자리를 차지하세요.",
+      "tabRaids": "공격대",
+      "raidBoardsLabel": "공격대 순위표",
+      "raidNormal": "일반",
+      "raidHeroic": "영웅",
+      "raidScore": "공격대 점수",
+      "raidScoringNote": "공격대 우두머리를 처치할 때마다 1점, 영웅 난이도 처치는 {weight}점입니다.",
+      "raidGuildNote": "길드 점수는 현재 길드원 점수의 합계입니다.",
+      "raidEmpty": "이 순위표에는 아직 공격대 우두머리 처치 기록이 없습니다.",
       "podiumLabel": "상위 3명",
       "unclaimed": "비어 있음",
       "prestigeTitle": "명예 {rank}"

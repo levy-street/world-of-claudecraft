@@ -2114,6 +2114,14 @@ export const nl_NL: EnTranslations = {
         "bronze": "Brons"
       },
       "wqEmpty": "Nog geen scores op dit bord. Voltooi de wereldkwestopdracht en zet je naam op de kaart.",
+      "tabRaids": "Raids",
+      "raidBoardsLabel": "Raid boards",
+      "raidNormal": "Normal",
+      "raidHeroic": "Heroic",
+      "raidScore": "Raid Score",
+      "raidScoringNote": "Every raid boss kill scores 1 point. A heroic kill scores {weight}.",
+      "raidGuildNote": "A guild scores the total of its current members.",
+      "raidEmpty": "No raid boss kills on this board yet.",
       "podiumLabel": "Top drie",
       "unclaimed": "Niet opgeëist",
       "prestigeTitle": "Prestige {rank}"

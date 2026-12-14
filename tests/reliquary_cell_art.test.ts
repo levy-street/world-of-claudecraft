@@ -202,6 +202,12 @@ describe('title relics resolve the deed crest', () => {
       'pvp_flag_6h',
       'pvp_flag_24h',
       'pvp_flag_168h',
+      // The raid title chain rides the dungeon category crest until commissioned.
+      'dgn_raid_score_10',
+      'dgn_raid_score_25',
+      'dgn_raid_score_50',
+      'dgn_raid_score_100',
+      'dgn_raid_score_250',
     ]);
     for (const id of pending) {
       expect(DEED_ART_PENDING.has(id), id).toBe(true);

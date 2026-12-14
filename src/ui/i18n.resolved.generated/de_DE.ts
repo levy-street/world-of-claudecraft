@@ -2114,6 +2114,14 @@ export const de_DE: EnTranslations = {
         "bronze": "Bronze"
       },
       "wqEmpty": "Noch keine Wertungen auf dieser Tafel. Schließe die Weltquest ab, um dir einen Platz zu sichern.",
+      "tabRaids": "Raids",
+      "raidBoardsLabel": "Raid boards",
+      "raidNormal": "Normal",
+      "raidHeroic": "Heroic",
+      "raidScore": "Raid Score",
+      "raidScoringNote": "Every raid boss kill scores 1 point. A heroic kill scores {weight}.",
+      "raidGuildNote": "A guild scores the total of its current members.",
+      "raidEmpty": "No raid boss kills on this board yet.",
       "podiumLabel": "Top Drei",
       "unclaimed": "Unbeansprucht",
       "prestigeTitle": "Prestige-Stufe {rank}"

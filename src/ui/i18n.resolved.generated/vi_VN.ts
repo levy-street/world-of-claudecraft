@@ -2114,6 +2114,14 @@ export const vi_VN: EnTranslations = {
         "bronze": "Đồng"
       },
       "wqEmpty": "Chưa có điểm trên bảng này. Hoàn thành nhiệm vụ thế giới để xác nhận vị trí.",
+      "tabRaids": "Raids",
+      "raidBoardsLabel": "Raid boards",
+      "raidNormal": "Normal",
+      "raidHeroic": "Heroic",
+      "raidScore": "Raid Score",
+      "raidScoringNote": "Every raid boss kill scores 1 point. A heroic kill scores {weight}.",
+      "raidGuildNote": "A guild scores the total of its current members.",
+      "raidEmpty": "No raid boss kills on this board yet.",
       "podiumLabel": "Ba Hạng Đầu",
       "unclaimed": "Chưa Nhận",
       "prestigeTitle": "Vinh Quang {rank}"

@@ -41,6 +41,7 @@ import { canWearDevBadgeTitle, devBadgeTitleTier } from './dev_badge_titles';
 import { onKillForGuildContracts } from './guild_contracts';
 import { MUSTER_PIKE_MAX_LEVEL } from './lance_balance_core';
 import { LAUNCH_PAPERDOLL_SLOTS } from './launch_paperdoll_slots';
+import { raidScoreFromRecord } from './raid_board';
 import { emitReferralBossEvidence } from './referral_evidence';
 import { ownsReferralTitle } from './referral_rewards';
 import {
@@ -985,7 +986,8 @@ export const METER_DIRTY_KEYS: Record<DeedMeterId, readonly string[]> = {
  *  read by 'stat' alone; markItemDiscovered writes itemsDiscovered, read by
  *  'collectItems' and the two discovery meters; markVisited writes visited,
  *  read by 'visit'/'visits'; grantDeed writes deedsEarned, read by 'meta';
- *  the dungeon clear helper writes dungeonClears, read by 'dungeonClears').
+ *  the dungeon clear helper writes dungeonClears, read by 'dungeonClears'
+ *  and 'raidScore').
  *  Breaking it delays a grant to the player's next full pass; the
  *  deeds_dirty_keys test pins the mapping against the content table. */
 export function narrowKeysForTrigger(trigger: DeedTrigger): readonly string[] {
@@ -1001,6 +1003,7 @@ export function narrowKeysForTrigger(trigger: DeedTrigger): readonly string[] {
       // Also reads questsDone, but quest turn-ins request a full pass.
       return ['earned'];
     case 'dungeonClears':
+    case 'raidScore':
       return ['dungeonClears'];
     case 'meter':
       return METER_DIRTY_KEYS[trigger.meter];
@@ -1191,6 +1194,8 @@ export function checkDeedTrigger(meta: PlayerMeta, e: Entity, trigger: DeedTrigg
       return (
         dungeonClearCount(meta.deedStats, trigger.dungeonId, trigger.difficulty) >= trigger.count
       );
+    case 'raidScore':
+      return raidScoreFromRecord(meta.deedStats.dungeonClears) >= trigger.score;
     case 'delveClears':
       return delveClearCount(meta, trigger.delveId, trigger.tier) >= trigger.count;
     case 'arenaRating':

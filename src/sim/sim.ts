@@ -22,6 +22,7 @@ import type {
   LockpickView,
   MountRaceView,
   PlayerProfessionsView,
+  RaidBoardKind,
   ToolEffectSlotView,
 } from '../world_api';
 import type { GroundAimPointXZ } from '../world_api/combat';
@@ -444,7 +445,7 @@ import { farmPatchesFor } from './moved_objects';
 import { savedGearFor } from './muster_pike';
 import { updateNpc } from './npc_update';
 import * as nythraxisReadouts from './nythraxis_raid_readouts';
-import { offlineLeaderboardRows } from './offline_leaderboard';
+import { offlineLeaderboardRows, offlineRaidLeaderboard } from './offline_leaderboard';
 import {
   grantDevotionFromBlock,
   grantGroundAoEDevotionOnFirstHit,
@@ -4588,17 +4589,17 @@ export class Sim {
   guildRoster(_name: string): Promise<GuildRosterInfo | null> {
     return Promise.resolve(null);
   }
-  // The developer board is sourced from GitHub's contributor stats, which the
-  // offline world cannot fetch, so it ranks none: an empty page through the same
-  // helper. Online play overrides this with the cached server query.
+  // Server-sourced boards the offline world cannot rank resolve an empty page
+  // through the same helper: devs (GitHub stats), Renown (account-level, never
+  // a self row), raids (the server character table). Online reads the server.
   devLeaderboard(page = 0, pageSize = LEADERBOARD_PAGE_SIZE): Promise<DevLeaderboardPage> {
     return Promise.resolve(paginateDevLeaderboard([], page, pageSize));
   }
-  // The Renown board is account-level (accounts live only on the server), so
-  // the offline sandbox ranks none: an empty page through the same helper, and
-  // never a self row. Online play overrides this with the cached server query.
   deedsLeaderboard(page = 0, pageSize = LEADERBOARD_PAGE_SIZE): Promise<DeedsLeaderboardPage> {
     return Promise.resolve(paginateDeedsLeaderboard([], page, pageSize));
+  }
+  raidLeaderboard(kind: RaidBoardKind, page = 0, pageSize = LEADERBOARD_PAGE_SIZE) {
+    return offlineRaidLeaderboard(kind, page, pageSize);
   }
 
   // The offline constant readout (#1307) lives in daily_rewards_stub.ts, the

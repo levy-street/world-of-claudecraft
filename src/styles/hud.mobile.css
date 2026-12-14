@@ -8581,6 +8581,16 @@
   body.mobile-touch #leaderboard-window .lb-row.lb-daily {
     grid-template-columns: 36px minmax(0, 1fr) 96px;
   }
+  body.mobile-touch #leaderboard-window .lb-row-raids {
+    grid-template-columns: 36px minmax(0, 1fr) 40px 48px 48px 64px;
+  }
+  /* The Raids tab's players / guilds switch keeps the 40px touch floor. */
+  body.mobile-touch #leaderboard-window .lb-raid-chip {
+    min-height: 40px;
+    min-width: 88px;
+    box-sizing: border-box;
+    font-size: 12px;
+  }
   /* A phone gets the whole sheet: the board takes every pixel under the tabs
      (not the desktop 56vh cap), and the podium shrinks, keeping its detail line
      as one compact ellipsized row so no top-three stat is hidden on touch. */

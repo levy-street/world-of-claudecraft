@@ -13209,6 +13209,10 @@ export type DeedTrigger =
       difficulty?: 'normal' | 'heroic';
       count: number;
     }
+  // The raid board's score over deedStats.dungeonClears (every raid boss
+  // kill 1, a heroic kill RAID_HEROIC_WEIGHT; src/sim/raid_board.ts), so a
+  // raid title and the raid leaderboard always read the same number.
+  | { kind: 'raidScore'; score: number }
   // The EXISTING persisted PlayerMeta.delveClears (keys '<delveId>:<tierId>').
   // delveId absent sums every key (the all-delves total); tier absent sums the
   // delve's tiers.

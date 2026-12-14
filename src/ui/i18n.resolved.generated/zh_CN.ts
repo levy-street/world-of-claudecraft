@@ -2114,6 +2114,14 @@ export const zh_CN: EnTranslations = {
         "bronze": "铜牌"
       },
       "wqEmpty": "此榜单上还没有成绩。完成该世界任务即可上榜。",
+      "tabRaids": "团队副本",
+      "raidBoardsLabel": "团队副本榜单",
+      "raidNormal": "普通",
+      "raidHeroic": "英雄",
+      "raidScore": "团队副本积分",
+      "raidScoringNote": "每击杀一个团队副本首领得1分，英雄难度击杀得{weight}分。",
+      "raidGuildNote": "公会积分为其现有成员积分的总和。",
+      "raidEmpty": "此榜单上还没有团队副本首领击杀记录。",
       "podiumLabel": "前三名",
       "unclaimed": "虚位以待",
       "prestigeTitle": "声望 {rank}"

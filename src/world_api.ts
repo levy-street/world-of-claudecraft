@@ -125,6 +125,7 @@ export type {
   DevLeaderboardPage,
   GuildLeaderboardPage,
   LeaderboardPage,
+  RaidLeaderboardPage,
 } from './sim/leaderboard_page';
 export type {
   ArenaCombatant,
@@ -451,6 +452,8 @@ export type {
   GuildRosterEntry,
   GuildRosterInfo,
   LeaderboardEntry,
+  RaidBoardKind,
+  RaidLeaderboardEntry,
 } from './world_api/progression_xp';
 export type {
   ReliquaryCatalogCompletion,

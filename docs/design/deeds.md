@@ -106,7 +106,11 @@ server store always canonical.
    kinds in `src/sim/types.ts`: a predicate over persisted state (`level`,
    `lifetimeXp`, `quest`/`quests`, `arenaRating`, `craftSkill`, `gathering`,
    `meter`, `flag`), a lifetime counter threshold (`stat` over `deedStats`,
-   `dungeonClears`, `delveClears`), a collection (`collectItems`), an
+   `dungeonClears`, `delveClears`, and `raidScore`, the raid leaderboard's
+   weighted score over `dungeonClears` from `src/sim/raid_board.ts`; like the
+   all-delves `delveClears` total, `raidScore` is a deliberately GROWING
+   aggregate: a new raid room joins it, which can only make its rungs easier,
+   never retro-harder), a collection (`collectItems`), an
    interaction mark (`visit`/`visits`), a meta over other deeds (`meta`), or
    an explicit bespoke grant (`manual`, for encounter mechanical, perfection,
    restriction, and speed tasks). Do not invent a new kind when an existing

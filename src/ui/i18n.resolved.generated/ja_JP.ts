@@ -2114,6 +2114,14 @@ export const ja_JP: EnTranslations = {
         "bronze": "銅"
       },
       "wqEmpty": "このボードにはまだスコアがありません。ワールドクエストを完了して、ランクに名を刻もう。",
+      "tabRaids": "レイド",
+      "raidBoardsLabel": "レイドボード",
+      "raidNormal": "ノーマル",
+      "raidHeroic": "ヒロイック",
+      "raidScore": "レイドスコア",
+      "raidScoringNote": "レイドボスを1体倒すごとに1ポイント、ヒロイックでの撃破は{weight}ポイントです。",
+      "raidGuildNote": "ギルドのスコアは現在のメンバー全員のスコアの合計です。",
+      "raidEmpty": "このボードにはまだレイドボスの撃破記録がありません。",
       "podiumLabel": "トップ3",
       "unclaimed": "空席",
       "prestigeTitle": "威信 {rank}"

@@ -3,14 +3,17 @@ import type {
   GuildLeaderboardPage,
   GuildRosterInfo,
   LeaderboardPage,
+  RaidLeaderboardPage,
 } from '../sim/leaderboard_page';
 
 export type { GuildRosterEntry, GuildRosterInfo } from '../sim/leaderboard_page';
 
 import type { GuildBoardCategory } from '../sim/guild_board_category';
+import type { RaidBoardKind } from '../sim/raid_board';
 import type { PlayerClass } from '../sim/types';
 
 export type { GuildBoardCategory } from '../sim/guild_board_category';
+export type { RaidBoardKind } from '../sim/raid_board';
 
 // One officer-plus member the server saw ONLINE when it served the board row
 // (docs/prd/guild-pledge-board.md, "Officers online"): the Guild Master first,
@@ -86,6 +89,29 @@ export interface DevLeaderboardEntry {
   devTier: number;
 }
 
+// One ranked row of the RAID board: a character (kind 'players') or a guild
+// (kind 'guilds', the sum over its current members) ranked by weighted raid
+// boss kills (src/sim/raid_board.ts: a heroic kill counts RAID_HEROIC_WEIGHT
+// normal ones). Always computed server-side from the persisted Book of Deeds
+// clear record; the client only displays it.
+export interface RaidLeaderboardEntry {
+  rank: number;
+  /** The character name, or the guild name on the guilds board. */
+  name: string;
+  /** normalClears + RAID_HEROIC_WEIGHT * heroicClears, the ranked number. */
+  score: number;
+  normalClears: number;
+  heroicClears: number;
+  /** Players board only: the character's class, level, and guild tag
+   *  (omitted when unguilded). */
+  cls?: PlayerClass;
+  level?: number;
+  guild?: string;
+  /** Guilds board only: the eligible members the sum covers. */
+  memberCount?: number;
+  realm?: string; // present on the global (cross-realm) board
+}
+
 export interface IWorldProgressionXp {
   xp: number;
   // Post-cap progression (Max-Level XP Overflow). All server-authoritative;
@@ -144,5 +170,14 @@ export interface IWorldProgressionXp {
   // from the repo's GitHub pulls API and paged the same way. The same data for
   // every realm; the offline Sim resolves an empty page.
   devLeaderboard(page?: number, pageSize?: number): Promise<DevLeaderboardPage>;
+  // The realm-scoped raid board: characters, or guilds (summed over current
+  // members), ranked by weighted raid boss kills, paged server-side the same
+  // way. Ranked from the server's character table, so the offline Sim
+  // resolves an empty page of the requested kind.
+  raidLeaderboard(
+    kind: RaidBoardKind,
+    page?: number,
+    pageSize?: number,
+  ): Promise<RaidLeaderboardPage>;
   prestige(): void;
 }

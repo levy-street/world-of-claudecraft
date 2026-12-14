@@ -161,6 +161,21 @@ const API_REQUEST_CORPUS: readonly ApiRequestSpec[] = [
   // router-validated 401), the authz-gap-close class, and a token lookup is a
   // db read so it cannot live in this db-free corpus anyway.
   { name: 'leaderboard_deeds', method: 'GET', url: '/api/leaderboard?board=deeds' },
+  // ?board=raids / raidGuilds (the raid boss kill boards): both arms call the
+  // one serveRaidBoard builder over the same cache, and the pool-less refresh
+  // degrades to the empty page on both passes.
+  { name: 'leaderboard_raids', method: 'GET', url: '/api/leaderboard?board=raids' },
+  // pageSize=1 so an arm that dropped the pageSize decode would diverge (1 vs 50).
+  {
+    name: 'leaderboard_raids_page_size',
+    method: 'GET',
+    url: '/api/leaderboard?board=raids&pageSize=1',
+  },
+  {
+    name: 'leaderboard_raid_guilds_global',
+    method: 'GET',
+    url: '/api/leaderboard?board=raidGuilds&scope=global&page=2',
+  },
   { name: 'leaderboard_scope_global', method: 'GET', url: '/api/leaderboard?scope=global' },
   { name: 'leaderboard_scope_realm', method: 'GET', url: '/api/leaderboard?scope=realm' },
   { name: 'leaderboard_limit5', method: 'GET', url: '/api/leaderboard?limit=5' },

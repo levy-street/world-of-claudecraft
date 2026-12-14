@@ -14200,6 +14200,179 @@ export const TARGETS = [
     },
   },
   {
+    key: 'raid-board',
+    label: 'High-score window: the Raids tab (players and guilds boards)',
+    when: [
+      'src/ui/raid_leaderboard_view.ts',
+      'src/ui/raid_leaderboard_html.ts',
+      'src/sim/raid_board.ts',
+      'server/raid_board.ts',
+    ],
+    variants: [
+      {
+        key: 'players-desktop',
+        board: 'players',
+        charClass: 'warrior',
+        charName: 'Raidmark',
+        beforeLoad: lowGraphicsSeed,
+      },
+      {
+        key: 'guilds-desktop',
+        board: 'guilds',
+        charClass: 'warrior',
+        charName: 'Raidmark',
+        beforeLoad: lowGraphicsSeed,
+      },
+      {
+        key: 'players-mobile',
+        board: 'players',
+        charClass: 'warrior',
+        charName: 'Raidmark',
+        beforeLoad: lowGraphicsSeed,
+        mobile: true,
+      },
+      {
+        key: 'guilds-mobile',
+        board: 'guilds',
+        charClass: 'warrior',
+        charName: 'Raidmark',
+        beforeLoad: lowGraphicsSeed,
+        mobile: true,
+      },
+    ],
+    // The offline Sim resolves an EMPTY raid board (a sandbox has no realm
+    // population), so stub the IWorld read with representative ranked pages, the
+    // Renown target's approach: the real pure core + painter render them exactly
+    // as the live board would. On a base without the Raids tab the capture falls
+    // back to the window's default board, which is the honest BEFORE frame.
+    async capture(page, variant) {
+      await page.evaluate(() => {
+        document.querySelector('.camera-prompt-confirm')?.click();
+        document.querySelector('.tut-skip')?.click();
+        document.querySelector('.gpu-notice-dismiss')?.click();
+      });
+      await wait(300);
+      await page.evaluate(() => {
+        const game = window.__game;
+        if (!game) return;
+        const player = (rank, name, cls, level, normalClears, heroicClears, guild) => ({
+          rank,
+          name,
+          cls,
+          level,
+          normalClears,
+          heroicClears,
+          score: normalClears + 3 * heroicClears,
+          ...(guild ? { guild } : {}),
+        });
+        const guild = (rank, name, memberCount, normalClears, heroicClears) => ({
+          rank,
+          name,
+          memberCount,
+          normalClears,
+          heroicClears,
+          score: normalClears + 3 * heroicClears,
+        });
+        const pages = {
+          players: [
+            player(1, 'Aldwin', 'warrior', 20, 41, 37, 'Monarchs'),
+            player(2, 'Selene', 'priest', 20, 52, 24, 'Dawnward Company'),
+            player(3, 'Raidmark', 'warrior', 20, 33, 19, 'Monarchs'),
+            player(4, 'Morgatha', 'warlock', 20, 28, 12),
+            player(5, 'Brightoak', 'druid', 19, 19, 6, 'Ashen Pact'),
+          ],
+          guilds: [
+            guild(1, 'Monarchs', 14, 402, 211),
+            guild(2, 'Dawnward Company', 11, 355, 160),
+            guild(3, 'Ashen Pact', 9, 210, 88),
+            guild(4, 'Lanternwatch', 6, 120, 31),
+          ],
+        };
+        game.world.raidLeaderboard = async (kind) => ({
+          kind,
+          leaders: pages[kind] ?? [],
+          page: 0,
+          pageCount: 1,
+          total: (pages[kind] ?? []).length,
+          pageSize: 50,
+        });
+        game.hud.toggleLeaderboard();
+      });
+      let open = await pollForSize(page, '#leaderboard-window', 10, 300);
+      if (!open) throw new Error('leaderboard window did not open');
+      const hasRaids = await page.evaluate(() => {
+        const tab = document.querySelector('button[data-leaderboard-tab="raids"]');
+        tab?.click();
+        return Boolean(tab);
+      });
+      if (!hasRaids) {
+        await wait(600);
+        return { clip: '#leaderboard-window' };
+      }
+      open = await pollForSize(page, '#leaderboard-window .lb-row-raids', 10, 300);
+      if (!open) throw new Error('raid board rows did not render');
+      if (variant.board === 'guilds') {
+        await page.evaluate(() => {
+          document.querySelector('button[data-leaderboard-raid-board="guilds"]')?.click();
+        });
+        await wait(600);
+      }
+      return { clip: '#leaderboard-window' };
+    },
+  },
+  {
+    key: 'raid-score-deeds',
+    label: 'Book of Deeds: the raid title chain (Raid Score rungs) with progress',
+    when: ['src/sim/raid_board.ts', 'ui/deeds_view'],
+    // Score 60 (twenty heroic Nythraxis kills): the first three rungs earned, the
+    // Fearless and Unvanquished rungs in progress, so the card shows both states.
+    // On a base without the chain the search finds nothing, the honest BEFORE.
+    variants: [
+      { key: 'desktop', charClass: 'warrior', charName: 'Raidmark', beforeLoad: lowGraphicsSeed },
+      {
+        key: 'mobile',
+        charClass: 'warrior',
+        charName: 'Raidmark',
+        beforeLoad: lowGraphicsSeed,
+        mobile: true,
+      },
+    ],
+    async capture(page) {
+      await page.evaluate(() => {
+        document.querySelector('.camera-prompt-confirm')?.click();
+        document.querySelector('.tut-skip')?.click();
+        document.querySelector('.gpu-notice-dismiss')?.click();
+      });
+      await wait(300);
+      await page.evaluate(() => {
+        const sim = window.__game?.sim;
+        const meta = sim?.players?.get?.(sim.playerId);
+        if (!meta) return;
+        meta.deedStats.dungeonClears['nythraxis_boss_arena:heroic'] = 20;
+        sim.ctx.markDeedsDirty(meta.entityId);
+      });
+      await wait(1200);
+      let opened = false;
+      for (let attempt = 0; attempt < 3 && !opened; attempt++) {
+        await page.evaluate(() => {
+          const el = document.querySelector('#deeds-window');
+          if (el) el.style.display = 'none';
+          window.__game?.hud?.openDeeds?.('dungeon');
+        });
+        opened = await pollForSize(page, '#deeds-window', 10, 500);
+      }
+      if (!opened) throw new Error('deeds window did not open');
+      await page.evaluate(() => {
+        const input = document.querySelector('#deeds-window .deed-search');
+        if (!(input instanceof HTMLInputElement)) return;
+        input.value = 'Raid Score';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await wait(500);
+      return { clip: '#deeds-window' };
+    },
+  },
+  {
     key: 'professions',
     label: 'Professions wheel window',
     // content/professions: registering or retuning a profession in the content

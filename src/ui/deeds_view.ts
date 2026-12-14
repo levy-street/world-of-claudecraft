@@ -21,6 +21,7 @@
 import { type AccountEarner, accountEarnedDays } from '../sim/account_ledger';
 import { countsTowardCompletion } from '../sim/deeds_completion';
 import { wearableDevBadgeTitles } from '../sim/dev_badge_titles';
+import { raidScoreFromRecord } from '../sim/raid_board';
 import type { DeedDef, DeedStats, DeedTrigger } from '../sim/types';
 import type { DeedsRarity } from '../world_api';
 import { DEED_IMAGE_IDS } from './deed_image_ids';
@@ -164,6 +165,9 @@ export function deedProgress(
             ? heroic
             : normal + heroic;
       return clampProgress(current, trigger.count);
+    }
+    case 'raidScore': {
+      return clampProgress(raidScoreFromRecord(stats.dungeonClears), trigger.score);
     }
     case 'collectItems': {
       let current = 0;

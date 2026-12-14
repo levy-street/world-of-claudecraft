@@ -135,12 +135,26 @@ describe('leaderboard_window: async + page wiring contracts (the painter half)',
 
   it('stamps a render epoch and bails every stale board response against it', () => {
     // One class-wide seq (the DailyRewardsWindow renderSeq pattern): render()
-    // bumps it before the repaint and all five board arms (players, guilds,
-    // deeds, devs, daily) re-check it after their await, so a slow response for
+    // bumps it before the repaint and all six board arms (players, guilds,
+    // deeds, devs, daily, raids) re-check it after their await, so a slow response for
     // an older tab or page never paints the shared body nor mirrors its clamped
     // page into the wrong board's pager state.
     expect(code).toContain('const seq = ++this.renderSeq;');
-    expect(code.match(/seq !== this\.renderSeq/g)?.length).toBe(6);
+    expect(code.match(/seq !== this\.renderSeq/g)?.length).toBe(7);
+  });
+
+  it('the Raids switch resets the page, skips a no-op click and returns focus to the chip', () => {
+    const start = code.indexOf('private wireRaidSwitch');
+    expect(start).toBeGreaterThan(-1);
+    const body = code.slice(start, code.indexOf('\n  }\n', start));
+    expect(body).toContain('if (next === this.raidBoard) return;');
+    expect(body).toContain('this.raidPage = 0;');
+    expect(body).toContain("void this.render('raidSwitch');");
+    expect(code).toContain(
+      'querySelector<HTMLButtonElement>(`[data-leaderboard-raid-board="${this.raidBoard}"]`)',
+    );
+    // Opening the window starts on the default (players) raid board.
+    expect(code).toContain('this.raidBoard = DEFAULT_RAID_BOARD;');
   });
 
   it('mirrors the server-clamped page back into the pager state', () => {

@@ -167,6 +167,8 @@ import {
   type PartyInfo,
   PET_SPECIAL_WIRE_VERSION,
   type PlayerProfessionsView,
+  type RaidBoardKind,
+  type RaidLeaderboardPage,
   type RaidLockout,
   type RecipeDef,
   type ReliquaryCatalogCompletion,
@@ -271,6 +273,7 @@ import {
 import { decodePlayerIdentityWire } from './player_identity_wire';
 import { applyProfessionsSelfMirror } from './professions_self_mirror';
 import { optimisticQuestState } from './quest_state_optimistic';
+import { decodeRaidBoardPage, emptyRaidBoardPage, raidBoardPath } from './raid_board_wire';
 import {
   isTransientReconnectRejection,
   isTransientTimeoutRejection,
@@ -5145,6 +5148,23 @@ export class ClientWorld extends ReconWireState implements IWorld {
       };
     } catch {
       return empty;
+    }
+  }
+
+  // Raid board (REST GET, no wire command): characters or guilds ranked by
+  // weighted raid boss kills; any failure resolves the empty page of the kind
+  // asked for (raid_board_wire.ts re-validates every row).
+  async raidLeaderboard(
+    kind: RaidBoardKind,
+    page = 0,
+    pageSize = LEADERBOARD_PAGE_SIZE,
+  ): Promise<RaidLeaderboardPage> {
+    try {
+      const res = await fetch(apiUrl(raidBoardPath(kind, page, pageSize), this.base));
+      if (!res.ok) return emptyRaidBoardPage(kind, pageSize);
+      return decodeRaidBoardPage(await res.json(), kind, page, pageSize);
+    } catch {
+      return emptyRaidBoardPage(kind, pageSize);
     }
   }
 

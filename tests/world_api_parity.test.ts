@@ -536,6 +536,7 @@ export const IWORLD_MEMBERS = [
   { name: 'guildLeaderboard', kind: 'method' }, // async
   { name: 'guildRoster', kind: 'method' }, // async
   { name: 'devLeaderboard', kind: 'method' }, // async
+  { name: 'raidLeaderboard', kind: 'method' }, // async
   { name: 'prestige', kind: 'method' },
   // --- daily WOC-holder rewards (IWorldDailyRewards; all async) ---
   { name: 'dailyRewards', kind: 'method' },
@@ -1030,10 +1031,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Lantern Hall's guildContracts (data) and buyGuildCosmetic (method): 453/134/319.
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
-    // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // more: 471/140/331. The raid board's raidLeaderboard (method): 472/140/332.
+    expect(IWORLD_MEMBERS.length).toBe(472);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(332);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1363,6 +1364,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'questLog',
       'questState',
       'questsDone',
+      'raidLeaderboard',
       'raidLockouts',
       'reactiveAbilityWindowRemaining',
       'readyCheckRespond',
@@ -1884,6 +1886,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'prestige',
       'pvpResurrect',
       'questState',
+      'raidLeaderboard',
       'raidLockouts',
       'reactiveAbilityWindowRemaining',
       'readyCheckRespond',
@@ -2281,6 +2284,7 @@ const FACET_PROGRESSION_XP = [
   'guildLeaderboard',
   'guildRoster',
   'devLeaderboard',
+  'raidLeaderboard',
   'prestige',
 ] as const satisfies readonly (keyof IWorldProgressionXp)[];
 type _ExhaustProgressionXp = AssertNever<
@@ -2886,9 +2890,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // the dungeon objectives tracker's dungeonRun (one data member); the tavern
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
-    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // ranks method (PR 4390), unappliedDungeonDifficulty (PR 4625) and the
+    // raid board's raidLeaderboard.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(472);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(472);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

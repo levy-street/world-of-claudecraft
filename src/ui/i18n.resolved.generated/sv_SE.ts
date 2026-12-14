@@ -2114,6 +2114,14 @@ export const sv_SE: EnTranslations = {
         "bronze": "Brons"
       },
       "wqEmpty": "Inga poäng på denna tavla ännu. Avsluta världsäventyret för att göra anspråk på en plats.",
+      "tabRaids": "Raids",
+      "raidBoardsLabel": "Raid boards",
+      "raidNormal": "Normal",
+      "raidHeroic": "Heroic",
+      "raidScore": "Raid Score",
+      "raidScoringNote": "Every raid boss kill scores 1 point. A heroic kill scores {weight}.",
+      "raidGuildNote": "A guild scores the total of its current members.",
+      "raidEmpty": "No raid boss kills on this board yet.",
       "podiumLabel": "Topp tre",
       "unclaimed": "Ohämtad",
       "prestigeTitle": "Prestige {rank}"

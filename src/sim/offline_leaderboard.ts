@@ -4,6 +4,8 @@
 // Sim.leaderboard (the monolith ratchet); the Sim keeps the thin delegate that
 // pages these rows through paginateLeaderboard. Pure: no clock, no rng.
 import type { LeaderboardEntry } from '../world_api';
+import { paginateRanked, type RaidLeaderboardPage } from './leaderboard_page';
+import type { RaidBoardKind } from './raid_board';
 import type { PlayerMeta } from './sim';
 import { type Entity, virtualLevel } from './types';
 
@@ -38,4 +40,17 @@ export function offlineLeaderboardRows(
       // fill; offline that is always the case, since guilds are server-only.
       ...(e.guild ? { guild: e.guild } : {}),
     }));
+}
+
+// The offline raid board: always an empty page of the requested kind. The
+// raid board ranks the server's persisted character table (every character on
+// the realm, online or not), which a local sandbox does not have, so it ranks
+// none rather than a misleading local subset; paged through the shared helper
+// so the window renders its empty state exactly as online.
+export function offlineRaidLeaderboard(
+  kind: RaidBoardKind,
+  page: number,
+  pageSize: number,
+): Promise<RaidLeaderboardPage> {
+  return Promise.resolve({ ...paginateRanked([], page, pageSize), kind });
 }
