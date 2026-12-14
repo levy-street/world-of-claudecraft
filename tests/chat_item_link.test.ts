@@ -174,6 +174,13 @@ describe('clampChatText', () => {
     expect(clampChatText(`${token} tail`, token.length + 2)).toBe(`${token} t`);
   });
 
+  it('cuts a stray "[[" the player typed like any other character', () => {
+    const plain = `[[ ${'b'.repeat(40)}`;
+    expect(clampChatText(plain, 30)).toBe(plain.slice(0, 30));
+    const mid = `${'a'.repeat(20)} [[not a link ${'c'.repeat(20)}`;
+    expect(clampChatText(mid, 30)).toBe(mid.slice(0, 30));
+  });
+
   it('drops the link of a token the clamp cut, keeps one that survived', () => {
     const kept = { itemId: BLADE, ref: '0123abcd', instance: { name: 'Kept' } };
     const cut = { itemId: BLADE, ref: '89abcdef', instance: { name: 'Cut' } };

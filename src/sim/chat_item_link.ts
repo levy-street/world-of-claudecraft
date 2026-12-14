@@ -185,14 +185,18 @@ export function chatItemLinkFor(
   return undefined;
 }
 
+const LEADING_TOKEN_RE = new RegExp(`^${CHAT_LINK_TOKEN_SOURCE}`);
+
 /** Cut `text` to at most `max` characters without leaving half a link token
  *  at the end: a cut token would reach every reader as literal source text. */
 export function clampChatText(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
   const open = cut.lastIndexOf('[[');
-  if (open >= 0 && cut.indexOf(']]', open) < 0) return cut.slice(0, open).trimEnd();
-  return cut;
+  if (open < 0 || cut.indexOf(']]', open) >= 0) return cut;
+  // Only a real link token the cut would split moves the cut back; a stray
+  // "[[" the player typed keeps the plain character cut.
+  return LEADING_TOKEN_RE.test(text.slice(open)) ? cut.slice(0, open).trimEnd() : cut;
 }
 
 /** Keep only the links whose token still appears in `text`: a resolver that
