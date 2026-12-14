@@ -1,3 +1,5 @@
+import { chatItemLinkRef, chatLinkInstanceView } from '../../../sim/chat_item_link';
+import type { ItemInstancePayload } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
 import { CTX_MENU_PICKER_CLASS } from '../../bag_item_action_menu';
 import { esc } from '../../esc';
@@ -274,9 +276,14 @@ export class ChatWindowController {
     this.insertLink(`[${this.deps.questTitle(questId)}]`, token);
   }
 
-  insertItemLink(itemId: string): void {
-    const displayName = this.deps.itemDisplayName(itemId);
-    const token = tryEncodeItemLink(itemId);
+  // `instance` is the linked copy's payload when the player shift-clicked one
+  // specific copy: the token then names that copy by its reference, and the
+  // draft shows its chosen name (a promoted legendary). Readers see the
+  // sim-resolved snapshot, never anything from this draft.
+  insertItemLink(itemId: string, instance?: ItemInstancePayload): void {
+    const view = chatLinkInstanceView(instance);
+    const displayName = view?.name ?? this.deps.itemDisplayName(itemId);
+    const token = tryEncodeItemLink(itemId, view ? chatItemLinkRef(itemId, view) : null);
     if (displayName === null || token === null) return;
     this.insertLink(`[${displayName}]`, token);
   }

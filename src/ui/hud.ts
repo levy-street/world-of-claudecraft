@@ -477,6 +477,12 @@ import {
   chatRoleTagEl,
   chatStreamerBadgeEl,
 } from './hud/chat/chat_line';
+import {
+  appendChatItemLink,
+  appendChatMessageBody,
+  type ChatLinkBodyDeps,
+  chatLinkPlainText,
+} from './hud/chat/chat_link_body';
 import { type ChatClock, clampChatClock, formatChatTimestamp } from './hud/chat/chat_timestamp';
 import { ChatWindowController } from './hud/chat/chat_window_controller';
 import { DEED_NAME_TOKEN, deedChatLinkEl, deedLineNodes } from './hud/chat/deed_chat_line';
@@ -699,7 +705,6 @@ import { itemCompareBlocksHtml } from './item_compare_view';
 import { ItemDragState } from './item_drag_state';
 import {
   instanceBadgeLines,
-  instanceBaseName,
   instanceBindingLines,
   instanceLockLine,
   instancePartyTradeLine,
@@ -712,7 +717,6 @@ import {
 } from './item_instance_tooltip';
 import { itemKindLabel, itemQualityLabel } from './item_kind_label';
 import { itemLevelTooltipLines } from './item_level_tooltip';
-import { itemNameColor } from './item_name_color';
 import {
   equippedSetTooltipPieces,
   itemSetMemberCounts,
@@ -721,12 +725,10 @@ import {
 import { itemSlotLabel as itemSlotName } from './item_slot_labels';
 import { keeperReviveConfirm, keeperReviveDialogue } from './keeper_revive_dialog_core';
 import { bindActionDisplayName } from './keybind_action_names_core';
-import { knownItemDef, ownEntry } from './known_item';
 import { LeaderboardWindow } from './leaderboard_window';
 import { ReannounceMarker } from './live_region_reannounce';
 import { chatBubbleKind, isCombatFlavorLog, logEventCue } from './log_event_route';
 import { craftedLineBody, lootQualityReceiptBody } from './loot_quality_receipt';
-import { lootQualityAriaName } from './loot_quality_view';
 import { lootRollWinBanner } from './loot_roll_win_view';
 import { lowHealthVignette } from './low_health';
 import { type LowResourceView, lowResourceViewInto } from './low_resource';
@@ -4255,8 +4257,8 @@ export class Hud {
     this.chatWindow.insertQuestLink(questId);
   }
 
-  insertItemChatLink(itemId: string): void {
-    this.chatWindow.insertItemLink(itemId);
+  insertItemChatLink(itemId: string, instance?: ItemInstancePayload): void {
+    this.chatWindow.insertItemLink(itemId, instance);
   }
 
   clearPendingChatLinks(): void {
@@ -5261,7 +5263,7 @@ export class Hud {
       this.tradeOpen ? tradeOfferHeadroom(this.stagedTrade.items, this.sim.inventory, itemId) : 0,
     stageMarketSell: (itemId, instance) => this.marketWindow.stageSell(itemId, instance),
     stageMailParcel: (itemId, instance) => this.mailboxWindow.stageParcel(itemId, instance),
-    insertItemChatLink: (itemId) => this.insertItemChatLink(itemId),
+    insertItemChatLink: (itemId, instance) => this.insertItemChatLink(itemId, instance),
     showError: (text) => this.showError(text),
     setPendingPetFeed: (active) => {
       this.pendingPetFeed = active;
@@ -6394,6 +6396,7 @@ export class Hud {
     instance?: ItemInstancePayload,
     materialSources?: MaterialComposition,
     inspectedWearer?: MembershipTooltipWearer,
+    ownCopy = true, // false for a chat link: another player's copy, no viewer map state
   ): string {
     const wearer = inspectedWearer ?? this.sim.player;
     item = membershipTooltipItem(item, this.sim, inspectedWearer);
@@ -6596,7 +6599,9 @@ export class Hud {
     if (requiredClasses) {
       html += `<div class="tt-sub">${esc(t('itemUi.tooltip.classes', { classes: requiredClasses.map(classDisplayName).join(', ') }))}</div>`;
     }
-    html += itemRequiredLevelLine(item, wearer.level) + treasureMapTooltipLine(item, this.sim);
+    html +=
+      itemRequiredLevelLine(item, wearer.level) +
+      treasureMapTooltipLine(item, ownCopy ? this.sim : undefined);
     html += this.itemProcBlock(item) + trinketTooltipLines(item, this.sim.player);
     if (compare !== 'noset') html += this.itemSetBlock(item);
     html += materialMakersMarkLines(item, instance, materialSources);
@@ -12078,6 +12083,7 @@ export class Hud {
             typeof bubbleSpeakerId === 'number'
               ? this.sim.entities.get(bubbleSpeakerId)
               : undefined;
+          this.chatEventItemLinks = ev.itemLinks;
           switch (ev.channel) {
             case 'party':
               this.chatLogFrom(
@@ -12117,7 +12123,7 @@ export class Hud {
                   ev.classId,
                 );
                 audio.raidWarning();
-                this.raidWarningBanner.show(text);
+                this.raidWarningBanner.show(this.maskChat(chatLinkPlainText(text, ev.itemLinks)));
               }
               break;
             case 'yell':
@@ -12254,6 +12260,7 @@ export class Hud {
               );
               break;
           }
+          this.chatEventItemLinks = undefined;
           // Overhead speech bubbles. say/yell/emote carry the speaker's entity
           // id; party also anchors on the speaker because its emit sets
           // fromPid = the speaker entity (#1659), so it bubbles with no sim
@@ -12267,7 +12274,7 @@ export class Hud {
               ev.channel === 'yell'
                 ? localizeAuthoredYellText(ev.text, bubbleSpeaker?.kind, ev.classId)
                 : ev.text;
-            const masked = this.maskChat(this.chatLinkPlainText(visibleText));
+            const masked = this.maskChat(chatLinkPlainText(visibleText, ev.itemLinks));
             const bubble = ev.channel === 'emote' ? `${ev.from} ${masked}` : masked;
             this.renderer.showChatBubble(bubbleSpeakerId, bubble, bubbleStyle);
           }
@@ -13765,7 +13772,8 @@ export class Hud {
       aiTag: flair?.ai ? chatAiTagEl(document) : null,
       streamerBadge,
       sender,
-      appendBody: (parent) => this.appendChatMessageBody(parent, text, fromPid),
+      appendBody: (parent) =>
+        appendChatMessageBody(this.chatLinkDeps, parent, text, fromPid, this.chatEventItemLinks),
     });
     this.chatLogEl.appendChild(div);
     // Announce the player-chat line through the tab-independent #chat-live region.
@@ -13779,78 +13787,25 @@ export class Hud {
     this.chatWindow.noteLineAppended(chan, fromPid === this.sim.playerId);
   }
 
-  // Append a chat message body, rendering [[q:id]] links and masking only text.
-  // Links bind the author so party members can accept shared quests.
-  private appendChatMessageBody(parent: HTMLElement, text: string, fromPid?: number): void {
-    for (const seg of parseChatSegments(text)) {
-      if (seg.kind === 'text') {
-        if (seg.value) parent.append(document.createTextNode(this.maskChat(seg.value)));
-        continue;
-      }
-      if (seg.kind === 'item') {
-        this.appendChatItemLink(parent, seg.itemId);
-        continue;
-      }
-      const quest = QUESTS[seg.questId];
-      if (!quest) {
-        parent.append(document.createTextNode(this.maskChat('[?]')));
-        continue;
-      }
-      const link = document.createElement('span');
-      link.className = 'chat-quest-link';
-      link.textContent = `[${questTitle(seg.questId)}]`;
-      link.setAttribute('role', 'button');
-      link.tabIndex = 0;
-      const open = (): void => this.openLinkedQuestDialog(seg.questId, fromPid);
-      link.addEventListener('click', open);
-      link.addEventListener('keydown', (ev) => {
-        if (ev.key !== 'Enter' && ev.key !== ' ') return;
-        ev.preventDefault();
-        open();
-      });
-      parent.append(link);
-    }
+  // Chat bodies, quest links and item links live in hud/chat/chat_link_body.ts;
+  // the Hud supplies only its tooltip builder, mask and quest dialog. A getter,
+  // not a field: chat lines are event-rate, and prototype harnesses skip fields.
+  private get chatLinkDeps(): ChatLinkBodyDeps {
+    return {
+      doc: document,
+      maskChat: (text) => this.maskChat(text),
+      itemTooltip: (item, instance) =>
+        this.itemTooltip(item, true, instance, undefined, undefined, false),
+      attachTooltip: (el, html) => this.attachTooltip(el, html),
+      openLinkedQuest: (questId, fromPid) => this.openLinkedQuestDialog(questId, fromPid),
+    };
   }
+  // The `itemLinks` of the chat event being rendered: set around the 'chat'
+  // event's channel switch so every chatLogFrom arm sees it without a new param.
+  private chatEventItemLinks: unknown;
 
-  // Render a [[i:id]] chat segment as a quality-colored, inspectable item link.
-  // Quest kinds use quest gold (purpose class) via itemNameColor so chat matches
-  // bag / tooltip / loot name language. Hover/focus shows the same item tooltip
-  // the bags window uses; an unknown id (e.g. content drift between players)
-  // degrades to a plain [?].
-  private appendChatItemLink(
-    parent: HTMLElement,
-    itemId: string,
-    instance?: ItemInstancePayload,
-  ): void {
-    const def = knownItemDef(ITEMS, itemId);
-    if (!def) {
-      parent.append(document.createTextNode(this.maskChat('[?]')));
-      return;
-    }
-    const link = document.createElement('span');
-    link.className = 'chat-item-link';
-    const name = instanceBaseName(def, instance, itemDisplayName(def));
-    const item = { kind: def.kind, quality: tooltipEffectiveQuality(def, instance) };
-    link.style.color = itemNameColor(item);
-    link.textContent = `[${lootQualityAriaName(name, instance)}]`;
-    link.tabIndex = 0;
-    this.attachTooltip(link, () => this.itemTooltip(def, true, instance));
-    parent.append(link);
-  }
-
-  // The plain-text form of a chat string with [[q:id]]/[[i:id]] tokens replaced by
-  // [Name]: used for 3D chat bubbles, which can't host interactive spans.
-  private chatLinkPlainText(text: string): string {
-    return parseChatSegments(text)
-      .map((s) => {
-        if (s.kind === 'text') return s.value;
-        if (s.kind === 'item') {
-          const item = knownItemDef(ITEMS, s.itemId);
-          return `[${item ? itemDisplayName(item) : '?'}]`;
-        }
-        return `[${ownEntry(QUESTS, s.questId) ? questTitle(s.questId) : '?'}]`;
-      })
-      .join('');
+  private appendChatItemLink(parent: HTMLElement, id: string, copy?: ItemInstancePayload): void {
+    appendChatItemLink(this.chatLinkDeps, parent, id, copy);
   }
 
   /** Replace the server-supplied soft word list (online play only). */

@@ -1809,6 +1809,7 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
       'card_duel.ts',
       'card_duel_queue.ts',
       'chat.ts',
+      'chat_item_links_field.ts',
       'chat_readouts.ts',
       'duel.ts',
       'duel_zone.ts',

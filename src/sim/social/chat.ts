@@ -14,6 +14,7 @@
 // at the emit site (the S3 i18n guard scans this file + chat_readouts.ts).
 
 import { type AssistCandidate, resolveAssist } from '../assist';
+import { clampChatText } from '../chat_item_link';
 import { onEmoteForClueHunt } from '../clue_scrolls';
 import { isHeldInCombat } from '../combat/engaged_combat';
 import { YUMI_TEMPLATE_ID } from '../content/yumi';
@@ -38,6 +39,7 @@ import { dist2d, type Entity, type OverheadEmoteId, type PlayerClass, YELL_RANGE
 import { requestUnstuck } from '../unstuck';
 import { setAwayState } from './away';
 import { bgActiveFighterPids, bgActiveMatchForFighter } from './battleground';
+import { chatItemLinksField } from './chat_item_links_field';
 import * as readouts from './chat_readouts';
 
 const CHAT_BURST = 8; // messages a player may send back-to-back...
@@ -112,7 +114,7 @@ const ASSIST_RANGE = 120;
 export function chat(ctx: SimContext, text: string, pid?: number): SentChat | null {
   const r = ctx.resolve(pid);
   if (!r) return null;
-  const raw = text.trim().slice(0, MAX_CHAT_MESSAGE_LEN);
+  const raw = clampChatText(text.trim(), MAX_CHAT_MESSAGE_LEN);
   if (!raw) return null;
 
   // Local geometry recovery is a direct system command, not chat. Match it
@@ -172,6 +174,10 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
       pid: r.meta.entityId,
     });
   }
+
+  // Exact-copy item links resolve once, against the sender's own bags and
+  // worn gear, and ride every player-to-player line below (chat_item_link.ts).
+  const itemLinks = chatItemLinksField(r.meta, raw);
 
   // "/party" (no message) is a self-only roster readout; "/party <msg>"
   // and "/p <msg>" stay party chat (the trailing \s in that branch below).
@@ -748,6 +754,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
           from: r.meta.name,
           ...speakerTitle(r.meta),
           ...speakerClass(r.meta),
+          ...itemLinks,
           to: target.name,
           text: msg,
           channel: 'whisper',
@@ -770,6 +777,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
         from: r.meta.name,
         ...speakerTitle(r.meta),
         ...speakerClass(r.meta),
+        ...itemLinks,
         text: msg,
         channel: 'whisper',
         pid: target.entityId,
@@ -780,6 +788,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
       from: r.meta.name,
       ...speakerTitle(r.meta),
       ...speakerClass(r.meta),
+      ...itemLinks,
       to: target.name,
       text: msg,
       channel: 'whisper',
@@ -822,6 +831,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
         from: r.meta.name,
         ...speakerTitle(r.meta),
         ...speakerClass(r.meta),
+        ...itemLinks,
         text: clean,
         channel: 'party',
         pid: mPid,
@@ -850,6 +860,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
         from: r.meta.name,
         ...speakerTitle(r.meta),
         ...speakerClass(r.meta),
+        ...itemLinks,
         text: clean,
         channel: 'battleground',
         pid: mPid,
@@ -879,6 +890,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
         from: r.meta.name,
         ...speakerTitle(r.meta),
         ...speakerClass(r.meta),
+        ...itemLinks,
         text: clean,
         channel: 'raidWarning',
         pid: mPid,
@@ -899,6 +911,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
       from: r.meta.name,
       ...speakerTitle(r.meta),
       ...speakerClass(r.meta),
+      ...itemLinks,
       text: clean,
       channel: 'general',
     });
@@ -940,6 +953,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
           from: r.meta.name,
           ...speakerTitle(r.meta),
           ...speakerClass(r.meta),
+          ...itemLinks,
           text: clean,
           channel,
           pid: subPid,
@@ -1022,6 +1036,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
       from: r.meta.name,
       ...speakerTitle(r.meta),
       ...speakerClass(r.meta),
+      ...itemLinks,
       text: clean,
       channel,
       entityId: r.e.id,
