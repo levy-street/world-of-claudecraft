@@ -352,6 +352,9 @@ describe('settings_transfer_core', () => {
       'woc_chat_frame_hidden',
       'woc_chat_tabs',
       'woc_chat_active_tab',
+      // Which channels no longer open a tab on their own (a shown-once flag set,
+      // like woc.tutorial.v1): carrying it keeps a tab the player closed closed.
+      'woc_chat_auto_tabs',
       'woc_player_frame_pos',
       'woc_target_frame_pos',
       'woc_party_frame_pos',

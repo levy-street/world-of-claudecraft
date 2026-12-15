@@ -1774,6 +1774,9 @@ export const da_DK: EnTranslations = {
       "chat": "Chat",
       "combat": "Kamp"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Vis chat-tidsstempler",
       "format": "Tidsstempelformat",

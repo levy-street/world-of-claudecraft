@@ -10834,6 +10834,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.paperdoll.unequipHint': 'Нажмите ×, ПКМ или перетащите в сумку, чтобы снять',
   'skinEvent.unlocked': 'Косметика разблокирована!',
   'errors.api.webLoginOnly': 'Вход разрешён только из игрового клиента.',
+  'hudChrome.chatTabs.goTo': 'Перейти на вкладку чата «{channel}»',
   'hudChrome.chatTimestamps.clock12h': '12-часовой',
   'hudChrome.chatTimestamps.clock24h': '24-часовой',
   'hudChrome.chatTimestamps.format': 'Формат времени',

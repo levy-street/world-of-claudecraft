@@ -1774,6 +1774,9 @@ export const en_XA: EnTranslations = {
       "chat": "[Çĥáţ]",
       "combat": "[Çóɱƀáţ]"
     },
+    "chatTabs": {
+      "goTo": "[Ĝó ţó ţĥé {channel} çĥáţ ţáƀ]"
+    },
     "chatTimestamps": {
       "show": "[Šĥóŵ Çĥáţ Ţíɱéšţáɱþš]",
       "format": "[Ţíɱéšţáɱþ Ƒóŕɱáţ]",

@@ -1774,6 +1774,9 @@ export const zh_TW: EnTranslations = {
       "chat": "聊天",
       "combat": "戰鬥"
     },
+    "chatTabs": {
+      "goTo": "前往{channel}分頁"
+    },
     "chatTimestamps": {
       "show": "顯示聊天時間戳記",
       "format": "時間戳記格式",

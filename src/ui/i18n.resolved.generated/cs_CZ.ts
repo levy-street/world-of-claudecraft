@@ -1774,6 +1774,9 @@ export const cs_CZ: EnTranslations = {
       "chat": "Chat",
       "combat": "Souboj"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Zobrazit časové značky chatu",
       "format": "Formát časových značek",

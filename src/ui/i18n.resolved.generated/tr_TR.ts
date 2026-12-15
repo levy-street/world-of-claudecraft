@@ -1774,6 +1774,9 @@ export const tr_TR: EnTranslations = {
       "chat": "Sohbet",
       "combat": "Savaş"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Sohbet Zaman Damgalarını Göster",
       "format": "Zaman Damgası Biçimi",

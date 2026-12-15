@@ -1774,6 +1774,9 @@ export const fr_CA: EnTranslations = {
       "chat": "Clavardage",
       "combat": "Combat"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Afficher l'horodatage de la discussion",
       "format": "Format de l'horodatage",

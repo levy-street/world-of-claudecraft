@@ -1774,6 +1774,9 @@ export const ja_JP: EnTranslations = {
       "chat": "チャット",
       "combat": "戦闘"
     },
+    "chatTabs": {
+      "goTo": "{channel}タブを開く"
+    },
     "chatTimestamps": {
       "show": "チャットに時刻を表示",
       "format": "時刻の表記形式",

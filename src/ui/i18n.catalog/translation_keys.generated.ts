@@ -13649,6 +13649,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.chatQuota.limitReached'
   | 'hudChrome.chatQuota.pending'
   | 'hudChrome.chatQuota.unavailable'
+  | 'hudChrome.chatTabs.goTo'
   | 'hudChrome.chatTimestamps.clock12h'
   | 'hudChrome.chatTimestamps.clock24h'
   | 'hudChrome.chatTimestamps.format'

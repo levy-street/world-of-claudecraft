@@ -120,6 +120,9 @@ describe('mobile chat centered/large/in-front layout', () => {
     );
     expect(pane).toMatch(/display:\s*flex/);
     expect(pane).toMatch(/flex-direction:\s*column/);
+    // Clears the resize handle over the panel's last 15px, which would eat taps on the
+    // newest line's channel tag and sender name.
+    expect(pane).toMatch(/padding-bottom:\s*18px/);
     // The non-clipping bottom-anchor trick (collapses to 0 on overflow, unlike
     // justify-content:flex-end which would hide the top of a long log).
     const firstLine = ruleBody(

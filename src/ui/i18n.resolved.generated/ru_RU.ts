@@ -1774,6 +1774,9 @@ export const ru_RU: EnTranslations = {
       "chat": "Чат",
       "combat": "Бой"
     },
+    "chatTabs": {
+      "goTo": "Перейти на вкладку чата «{channel}»"
+    },
     "chatTimestamps": {
       "show": "Показывать время в чате",
       "format": "Формат времени",

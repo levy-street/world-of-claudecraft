@@ -5909,6 +5909,8 @@
     /* keep each tab its natural width and let the strip scroll, never squish */
     flex: 0 0 auto;
     height: 22px;
+    /* scrolled into view, a tab stops clear of the sticky "+" over the strip's end */
+    scroll-margin-right: 30px;
   }
   .chat-tab:focus-visible {
     outline: 2px solid var(--color-border-focus);
@@ -6192,6 +6194,21 @@
     filter: brightness(1.25);
   }
   .chat-player-name:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+  /* The channel tag at the head of a line ("[Guild]"): jumps to that channel's tab.
+     It keeps the line's own channel color. */
+  .chat-channel-tag {
+    cursor: var(--cursor-point);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .chat-channel-tag:hover {
+    filter: brightness(1.25);
+  }
+  .chat-channel-tag:focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
   }

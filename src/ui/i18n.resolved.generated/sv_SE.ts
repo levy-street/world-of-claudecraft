@@ -1774,6 +1774,9 @@ export const sv_SE: EnTranslations = {
       "chat": "Chatt",
       "combat": "Strid"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Visa chattidsstämplar",
       "format": "Tidsstämpelformat",

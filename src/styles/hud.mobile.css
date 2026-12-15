@@ -3096,6 +3096,9 @@
   body.mobile-touch.mobile-chat-open #chatlog-frame .chat-pane.active {
     display: flex;
     flex-direction: column;
+    /* The resize handle overlays the panel's last 15px: keep the newest line clear of
+       it, so its channel tag and sender name take a tap. */
+    padding-bottom: 18px;
   }
   body.mobile-touch.mobile-chat-open #chatlog-frame .chat-pane.active > :first-child {
     margin-top: auto;
@@ -3137,6 +3140,8 @@
      with the sticky + button (base rules in hud.css, pinned by
      tests/chat_tab_strip.test.ts). */
   body.mobile-touch .chat-tab {
+    /* clear of the wider touch "+" (.chat-tab-add) */
+    scroll-margin-right: 44px;
     min-height: 40px;
     display: inline-flex;
     align-items: center;

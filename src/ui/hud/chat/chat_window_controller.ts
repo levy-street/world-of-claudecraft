@@ -6,6 +6,13 @@ import { rovingTarget } from '../../roving_index';
 import { parseWhoCommand } from '../../who_tab_view';
 import { tryEncodeItemLink, tryEncodeQuestLink } from '../quest/quest_link';
 import {
+  type AutoTabChannel,
+  isAutoTabChannel,
+  parseSettledAutoTabs,
+  serializeSettledAutoTabs,
+} from './chat_auto_tab_core';
+import { chatChannelTagEl } from './chat_channel_tag';
+import {
   CHANNEL_LABEL_KEYS,
   CHAT_TAB_CHANNELS,
   type ChatInputTintTarget,
@@ -30,6 +37,9 @@ import {
 
 const CHAT_TABS_KEY = 'woc_chat_tabs';
 const CHAT_ACTIVE_TAB_KEY = 'woc_chat_active_tab';
+// Per-device record of the channels that no longer earn a tab on their own: the
+// player already talked there, or closed the tab.
+const CHAT_AUTO_TABS_KEY = 'woc_chat_auto_tabs';
 
 export interface ChatContextMenuPort {
   readonly element: HTMLElement;
@@ -94,6 +104,10 @@ export class ChatWindowController {
   // so a tab moved by drag or reorder stays the keyboard focus target.
   private rovingChatTab: ChatTabId | null = null;
   private readonly unreadTabs = new Map<ChatOpenTab, number>();
+  private settledAutoTabs = new Set<AutoTabChannel>();
+  // Opt-in channels the player typed "/leave" for: their old lines stay in the log,
+  // so a tag clicked on one has to join again (openChannelTab).
+  private readonly leftChannels = new Set<ChatTabChannel>();
 
   constructor(private readonly deps: ChatWindowControllerDeps) {}
 
@@ -102,13 +116,16 @@ export class ChatWindowController {
     this.initialized = true;
     let savedTabs: string | null = null;
     let savedActive: string | null = null;
+    let savedAutoTabs: string | null = null;
     try {
       savedTabs = this.deps.storage.getItem(CHAT_TABS_KEY);
       savedActive = this.deps.storage.getItem(CHAT_ACTIVE_TAB_KEY);
+      savedAutoTabs = this.deps.storage.getItem(CHAT_AUTO_TABS_KEY);
     } catch {
       // Storage can be unavailable in private browsing modes.
     }
     this.chatTabs = parseChatTabs(savedTabs);
+    this.settledAutoTabs = parseSettledAutoTabs(savedAutoTabs);
     this.activeChatTab =
       savedActive === 'all' ||
       savedActive === 'combat' ||
@@ -129,8 +146,13 @@ export class ChatWindowController {
     if (!match) return;
     const channel = match[2].toLowerCase();
     if (!isChatTabChannel(channel) || !channelNeedsJoin(channel)) return;
-    if (match[1].toLowerCase() === 'join') this.addTab(channel, { join: false });
-    else if (this.chatTabs.includes(channel)) this.removeTab(channel);
+    if (match[1].toLowerCase() === 'join') {
+      this.leftChannels.delete(channel);
+      this.addTab(channel, { join: false });
+      return;
+    }
+    this.leftChannels.add(channel);
+    if (this.chatTabs.includes(channel)) this.removeTab(channel);
   }
 
   hideIfFiltered(element: HTMLElement, channel: string): void {
@@ -148,6 +170,38 @@ export class ChatWindowController {
       | HTMLInputElement
       | null;
     if (input) this.presentInput(input);
+  }
+
+  /**
+   * A player chat line was just appended to the log. The player's first own guild
+   * or officer line opens that channel's tab (chat_auto_tab_core.ts), without
+   * stealing the view.
+   */
+  noteLineAppended(channel: string, fromSelf: boolean): void {
+    if (!fromSelf || !isAutoTabChannel(channel) || this.settledAutoTabs.has(channel)) return;
+    this.settleAutoTab(channel);
+    this.addTab(channel);
+  }
+
+  /**
+   * The builder for a line's clickable channel tag, or null when the channel has
+   * no tab to go to (raid warnings, system lines), which keeps its tag plain text.
+   */
+  channelTagFor(channel: string): ((tag: string) => Node) | null {
+    if (!isChatTabChannel(channel)) return null;
+    return (tag) =>
+      chatChannelTagEl(this.deps.document, channel, tag, () => this.openChannelTab(channel));
+  }
+
+  // Go to a channel's tab, adding it first when it is not open, and bring it into
+  // view: a full strip scrolls, and the player did not click the tab itself. An
+  // opt-in channel is joined only when the player left it since the line arrived (a
+  // second join answers with an error). On the tab already showing, do nothing, so a
+  // stray click never scrolls the player's history to the bottom.
+  private openChannelTab(channel: ChatTabChannel): void {
+    if (this.activeChatTab === channel) return;
+    this.addTab(channel, { join: this.leftChannels.has(channel), select: true });
+    this.tabButton(channel)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   // Remember the target a just-sent line reached as the sticky default for the next
@@ -245,6 +299,15 @@ export class ChatWindowController {
     return this.deps.isMobileLayout()
       ? t('hudChrome.mobile.chatPlaceholder')
       : t('hud.core.chatPlaceholder');
+  }
+
+  private settleAutoTab(channel: AutoTabChannel): void {
+    this.settledAutoTabs.add(channel);
+    try {
+      this.deps.storage.setItem(CHAT_AUTO_TABS_KEY, serializeSettledAutoTabs(this.settledAutoTabs));
+    } catch {
+      // Storage can be unavailable in private browsing modes.
+    }
   }
 
   private persist(): void {
@@ -439,10 +502,13 @@ export class ChatWindowController {
   }
 
   private focusTab(id: ChatTabId): void {
-    const button = Array.from(
+    this.tabButton(id)?.focus();
+  }
+
+  private tabButton(id: ChatTabId): HTMLButtonElement | undefined {
+    return Array.from(
       this.requireElement('chatlog-tabs').querySelectorAll<HTMLButtonElement>('.chat-tab'),
     ).find((candidate) => candidate.dataset.tab === id);
-    button?.focus();
   }
 
   // Safety net for the reorder-is-a-no-op and same-tab-drop cases, where
@@ -496,6 +562,7 @@ export class ChatWindowController {
     if (!this.chatTabs.includes(channel)) {
       this.chatTabs.push(channel);
       if (join && isChatTabChannel(channel) && channelNeedsJoin(channel)) {
+        this.leftChannels.delete(channel);
         this.deps.sendChat(`/join ${channel}`);
       }
       this.renderTabs();
@@ -508,6 +575,8 @@ export class ChatWindowController {
     const index = this.chatTabs.indexOf(channel);
     if (index < 0) return;
     this.chatTabs.splice(index, 1);
+    // Closing a tab is a choice: talking in the channel later must not undo it.
+    if (isAutoTabChannel(channel)) this.settleAutoTab(channel);
     this.unreadTabs.delete(channel);
     if (this.activeChatTab === channel) this.activeChatTab = 'all';
     if (this.rovingChatTab === channel) this.rovingChatTab = null;
@@ -594,11 +663,7 @@ export class ChatWindowController {
   }
 
   private paintUnreadBadge(tab: ChatOpenTab, target?: HTMLButtonElement): void {
-    const button =
-      target ??
-      Array.from(
-        this.requireElement('chatlog-tabs').querySelectorAll<HTMLButtonElement>('.chat-tab'),
-      ).find((candidate) => candidate.dataset.tab === tab);
+    const button = target ?? this.tabButton(tab);
     if (!button) return;
     button.querySelector<HTMLElement>('.ui-badge')?.remove();
     const count = this.unreadTabs.get(tab) ?? 0;

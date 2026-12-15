@@ -1168,6 +1168,10 @@ export const hudChromeStrings = {
     chat: 'Chat',
     combat: 'Combat',
   },
+  // The clickable channel tag at the head of a chat line ("[Guild]").
+  chatTabs: {
+    goTo: 'Go to the {channel} chat tab',
+  },
   chatTimestamps: {
     show: 'Show Chat Timestamps',
     format: 'Timestamp Format',
