@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOURNAMENT_MASTER_POSTS } from '../src/sim/content/fishing_tournament';
 import {
   GOURDLIGHT_EVE_ID,
   GOURDLIGHT_KEEPER_ENTITY_ID,
@@ -40,6 +41,9 @@ const RESERVED: Record<string, number> = {
   GOURDLIGHT_KEEPER_ENTITY_ID,
   GOURDLIGHT_KEEPER_FENBRIDGE_ENTITY_ID,
   GOURDLIGHT_KEEPER_HIGHWATCH_ENTITY_ID,
+  ...Object.fromEntries(
+    TOURNAMENT_MASTER_POSTS.map((post) => [`TOURNAMENT_MASTER:${post.id}`, post.entityId]),
+  ),
   ...Object.fromEntries(
     Object.entries(HEALING_TRAINING_ENTITY_IDS).map(([id, n]) => [`HEALING_TRAINING:${id}`, n]),
   ),

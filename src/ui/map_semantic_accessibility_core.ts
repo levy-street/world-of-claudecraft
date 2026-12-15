@@ -277,6 +277,8 @@ export type MapSemanticLabelId =
   | 'questObjective'
   | 'readyOre'
   | 'readyWood'
+  | 'fishSchool'
+  | 'closedFishSchool'
   | 'readyHerb'
   | 'readyLockedOre'
   | 'readyLockedWood'
@@ -406,6 +408,8 @@ function mapSummaryCategory(label: MapSemanticLabelId): MapSummaryCategory {
     case 'availableWorldQuest':
     case 'activeWorldQuest':
       return 'quest';
+    case 'fishSchool':
+    case 'closedFishSchool':
     case 'readyOre':
     case 'readyWood':
     case 'readyHerb':
@@ -1115,6 +1119,10 @@ export class MapSemanticAccessibilityCore {
     for (const worldBoss of model.worldBosses ?? [])
       this.add(worldBoss.mx, worldBoss.my, 'worldBoss', 'mob', worldBoss.bossId);
     for (const node of model.gatherNodes) {
+      if (node.type === 'fish') {
+        this.add(node.mx, node.my, node.locked || !node.ready ? 'closedFishSchool' : 'fishSchool');
+        continue;
+      }
       const label = node.ready
         ? node.locked
           ? node.type === 'ore'

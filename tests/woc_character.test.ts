@@ -1007,7 +1007,7 @@ describe('the seven class equipment sets (2026-09-18) on the shared bodies', () 
         ).toContain(clip);
       }
       for (const clip of Object.values(clips.castByAbility ?? {}))
-        expect(['Woc_Channel_Directed', 'Woc_Cast_Omni'], cls).toContain(clip);
+        expect(['Woc_Channel_Directed', 'Woc_Cast_Omni', 'Woc_Fish_Wait'], cls).toContain(clip);
     }
     // The hunter aims from the shot clip's raise and releases its tail.
     const hunter = VISUALS.player_hunter.clips;

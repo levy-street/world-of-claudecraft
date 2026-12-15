@@ -4,6 +4,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { ALL_MOUNT_SKIN_IDS, MOUNT_SKIN_IDS } from '../../src/sim/content/mount_skins';
+import { EMPTY_TOURNAMENT_BOARD } from '../../src/sim/fishing_tournament/board';
 import { CosmeticsWindow } from '../../src/ui/hud/cosmetics/cosmetics_window';
 import { axeSeriousViolations, cleanup, formatViolations, host, stubDeps } from './_harness';
 
@@ -37,6 +38,8 @@ function mountWindow() {
       weaponSkinLoadout: {},
       mechChromaIds: ['amber_crimson'],
     },
+    fishingTournamentBoard: () => Promise.resolve(EMPTY_TOURNAMENT_BOARD),
+    changeRodSkin: vi.fn(() => Promise.resolve({ ok: true as const })),
     changeMountSkin: vi.fn((id: string | null) => {
       world.player.mountSkinId = id;
     }),
@@ -122,7 +125,7 @@ describe('cosmetics accessibility and interaction', () => {
     expect(world.player.buddyKey).toBe('');
     expect(control().textContent).toBe('Summon');
   });
-  it.each(['mounts', 'skins', 'mech', 'buddies'] as const)(
+  it.each(['mounts', 'skins', 'rods', 'mech', 'buddies'] as const)(
     '%s has a named dialog and no serious WCAG violations',
     async (tab) => {
       await page.viewport(1280, 900);

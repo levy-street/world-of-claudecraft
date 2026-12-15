@@ -54,9 +54,13 @@ describe('FishingBobberVisual water feedback', () => {
       strengths.push(strength);
     });
 
-    // The renderer's per-view loop notes every drawn angler ahead of update.
+    // The renderer's per-view loop notes every drawn angler ahead of update. The
+    // float lands as the keyed cast releases, so it stays hidden that long.
     visual.noteAngler(player.id);
     visual.update(0.01, sim.entities, SEED);
+    expect(strengths).toEqual([]);
+    visual.noteAngler(player.id);
+    visual.update(0.75, sim.entities, SEED);
     expect(strengths).toEqual([]);
 
     visual.bite(player.id);
@@ -72,6 +76,77 @@ describe('FishingBobberVisual water feedback', () => {
 
     visual.update(0.1, sim.entities, SEED);
     expect(strengths).toEqual([0.65, 0.38, 0.35]);
+  });
+});
+
+describe('FishingBobberVisual line and landing', () => {
+  it('lands the float as the cast releases, then strings the line from the rod tip', () => {
+    const sim = new Sim({ seed: SEED, playerClass: 'hunter' });
+    const player = sim.player;
+    const spot = fishingShoreSpot();
+    player.pos.x = spot.x;
+    player.pos.y = groundHeight(spot.x, spot.z, SEED);
+    player.pos.z = spot.z;
+    player.facing = spot.facing;
+    player.castingAbility = FISHING_CAST_ID;
+    const scene = new THREE.Scene();
+    const visual = new FishingBobberVisual(scene);
+    const tip = new THREE.Vector3(spot.x, player.pos.y + 3, spot.z);
+    const holder = { fishingRodTip: (out: THREE.Vector3) => (out.copy(tip), true) };
+    const lines = () => scene.children.filter((o): o is THREE.Line => (o as THREE.Line).isLine);
+    const floats = () => scene.children.filter((o) => (o as THREE.Group).isGroup);
+
+    visual.noteAngler(player.id, holder);
+    visual.update(0.3, sim.entities, SEED);
+    expect(floats()[0].visible).toBe(false);
+    expect(lines()[0].visible).toBe(false);
+
+    visual.noteAngler(player.id, holder);
+    visual.update(0.5, sim.entities, SEED);
+    expect(floats()[0].visible).toBe(true);
+    const line = lines()[0];
+    expect(line.visible).toBe(true);
+    const p = line.geometry.getAttribute('position');
+    expect([p.getX(0), p.getY(0), p.getZ(0)]).toEqual([tip.x, tip.y, tip.z].map(Math.fround));
+
+    // A body with no rod drawn (culled, far LOD, or not a WOC body) shows the float alone.
+    visual.noteAngler(player.id, { fishingRodTip: () => false });
+    visual.update(0.1, sim.entities, SEED);
+    expect(floats()[0].visible).toBe(true);
+    expect(lines()[0].visible).toBe(false);
+
+    // The cast ends: the line goes at once, the float sinks out.
+    player.castingAbility = null;
+    visual.update(0.1, sim.entities, SEED);
+    expect(lines()[0].visible).toBe(false);
+  });
+});
+
+describe('FishingBobberVisual landing hold', () => {
+  it('a bite during the hold shows the float at once and splashes where it floats', () => {
+    const sim = new Sim({ seed: SEED, playerClass: 'mage' });
+    const player = sim.player;
+    const spot = fishingShoreSpot();
+    player.pos.x = spot.x;
+    player.pos.y = groundHeight(spot.x, spot.z, SEED);
+    player.pos.z = spot.z;
+    player.facing = spot.facing;
+    player.castingAbility = FISHING_CAST_ID;
+    const splashes: [number, number][] = [];
+    const scene = new THREE.Scene();
+    const visual = new FishingBobberVisual(scene, (x, z) => splashes.push([x, z]));
+    // A body that came into view mid-cast: its float is still landing.
+    visual.noteAngler(player.id);
+    visual.update(0.1, sim.entities, SEED);
+    const float = scene.children.find((o) => (o as THREE.Group).isGroup)!;
+    expect(float.visible).toBe(false);
+    visual.bite(player.id);
+    expect(splashes).toHaveLength(1);
+    expect(Math.hypot(splashes[0][0], splashes[0][1])).toBeGreaterThan(1); // not the origin
+    expect(splashes[0][0]).toBeCloseTo(float.position.x, 6);
+    visual.noteAngler(player.id);
+    visual.update(0.05, sim.entities, SEED);
+    expect(float.visible).toBe(true);
   });
 });
 
@@ -118,7 +193,7 @@ describe('the renderer is the one producer of noted anglers', () => {
       readFileSync(new URL('../src/render/renderer.ts', import.meta.url), 'utf8'),
     );
     const note = renderer.indexOf(
-      'if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id);',
+      'if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id, v.visual);',
     );
     expect(note).toBeGreaterThan(-1);
     // Inside the view loop, ahead of the draw-range rejection that hides a far view.
@@ -127,7 +202,7 @@ describe('the renderer is the one producer of noted anglers', () => {
     expect(loop).toBeGreaterThan(-1);
     expect(note).toBeLessThan(cull);
     const update = renderer.indexOf(
-      'this.fishingBobbers.update(dt, this.sim.entities, this.sim.cfg.seed);',
+      'this.fishingBobbers.update(dt, this.sim.entities, this.sim.cfg.seed, this.sim.fishingSchools);',
     );
     expect(update).toBeGreaterThan(note);
     expect(renderer.split('.noteAngler(')).toHaveLength(2);

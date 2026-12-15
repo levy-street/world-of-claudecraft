@@ -3224,6 +3224,48 @@ export const BASE_ITEMS: Record<string, ItemDef> = {
     use: { type: 'toolEffect', effectId: 'artisans_eye' },
     sellValue: 60,
   },
+  sunglint_lure: {
+    id: 'sunglint_lure',
+    name: 'Sunglint Lure',
+    kind: 'tool',
+    quality: 'rare',
+    use: { type: 'toolEffect', effectId: 'sunglint_lure' },
+    sellValue: 60,
+  },
+  // The Master Baiter Invitational's scoreboard token (content/fishing_tournament.ts):
+  // sold for 1 gold by the Tournament Master at the four ferry docks and kept for
+  // good. Carrying it is what lets a line into a tournament pool; nothing is ever
+  // put in it (the tournament is catch and release). One per character, never
+  // sold back, so it can never mint gold.
+  // The Master Baiter Invitational's title writ (content/fishing_tournament.ts
+  // TOURNAMENT_SHOP, 75 tokens, one per account): owning it earns the Master Baiter
+  // Feat and its title (content/deeds.ts feat_grand_angler). Mailed by the shop;
+  // worthless to a vendor and bound, so it is never a gold or trade faucet.
+  grand_angler_writ: {
+    id: 'grand_angler_writ',
+    name: "Master Baiter's Writ",
+    kind: 'junk',
+    quality: 'epic',
+    unique: true,
+    soulbound: true,
+    stackSize: 1,
+    sellValue: 0,
+    noVendorSell: true,
+    noMarketList: true,
+  },
+  grand_angling_catch_basket: {
+    id: 'grand_angling_catch_basket',
+    name: 'Catch Basket',
+    kind: 'junk',
+    quality: 'uncommon',
+    unique: true,
+    soulbound: true,
+    stackSize: 1,
+    buyValue: 10000,
+    sellValue: 0,
+    noVendorSell: true,
+    noMarketList: true,
+  },
 
   // --- Typed disenchant secondaries (Professions 2.0) -------------
   // A rare-or-better disenchant yields, alongside the universal ladder material

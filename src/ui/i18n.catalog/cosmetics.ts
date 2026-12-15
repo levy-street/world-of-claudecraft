@@ -10,6 +10,7 @@ export const cosmeticsStrings = {
   tabMounts: 'Mounts',
   tabSkins: 'Skins',
   tabMech: 'Mech',
+  tabRods: 'Rod Skins',
   buddyActive: 'Summoned',
   buddyDrag: 'Drag to action bar',
   legend: 'Account: shared by every character. Character: this character only.',
@@ -34,4 +35,7 @@ export const cosmeticsStrings = {
   skinsApplyHint: 'Equip a {type} to apply this skin.',
   mechIntro: "The Combat Mech replaces this character's body. One chroma is worn at a time.",
   mechEmpty: 'No Combat Mech chromas owned yet.',
+  rodsIntro:
+    'The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.',
+  rodSkinShop: 'Sold by Hollis Reedwater',
 };

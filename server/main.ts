@@ -267,6 +267,11 @@ import {
 import { pruneDiscordOAuthStates, pruneDiscordPendingLogins } from './discord_db';
 import { emailAccountCreated } from './email';
 import { stopEpicMirror } from './epic/mirror';
+import { FishingRodSkins } from './fishing_rod_skins';
+import { configureFishingTournamentRuntime } from './fishing_tournament';
+import { pgFishingTournamentStore } from './fishing_tournament_db';
+import { FishingTournamentService } from './fishing_tournament_service';
+import { FishingTournamentShop } from './fishing_tournament_shop';
 import { GameServer } from './game';
 import {
   closeGeneralChatQuotaPool,
@@ -2977,6 +2982,35 @@ configureDeedsRuntime({
   deedsRarity: getDeedsRarity,
 });
 
+// The Master Baiter Invitational (fishing_tournament_service.ts): durable heat
+// scores, the weekend payout and the K window board. It reads the live world
+// only once startServer has built it; ticked once a second from there.
+const fishingTournamentShop = new FishingTournamentShop({
+  parcels: () => gameInstance?.membership.parcelHost() ?? null,
+  entityPos: (pid) => gameInstance?.sim.entities.get(pid)?.pos ?? null,
+  pool,
+  query: (text, values) => pool.query(text, values),
+});
+const fishingTournament = new FishingTournamentService(
+  pgFishingTournamentStore(() => pool),
+  REALM,
+  () => gameInstance?.sim ?? null,
+  Date.now,
+  undefined,
+  (accountId) => fishingTournamentShop.viewerShop(accountId),
+);
+const fishingRodSkins = new FishingRodSkins({
+  query: (text, values) => pool.query(text, values),
+  session: (accountId) => gameInstance?.membership.parcelHost().session(accountId) ?? null,
+  entity: (pid) => gameInstance?.sim.entities.get(pid) ?? null,
+});
+configureFishingTournamentRuntime({
+  board: (accountId) => fishingTournament.board(accountId),
+  buy: (accountId, rewardId) => fishingTournamentShop.buy(accountId, rewardId),
+  changeRodSkin: (accountId, skin) => fishingRodSkins.change(accountId, skin),
+  join: (accountId, pid) => void fishingRodSkins.onJoin(accountId, pid),
+});
+
 // Same cycle-break for the reliquary rarity handler (server/reliquary.ts):
 // the read shares the deeds rarity cache entry and single flight above.
 configureReliquaryRuntime({
@@ -3805,6 +3839,7 @@ export async function startServer(): Promise<http.Server> {
   };
   warmLeaderboards();
   setInterval(warmLeaderboards, LEADERBOARD_TTL_MS).unref();
+  setInterval(() => fishingTournament.tick(), 1000).unref();
   console.log('database ready');
 
   // Select the /api dispatch path from the single API_DISPATCH flag on the one boot

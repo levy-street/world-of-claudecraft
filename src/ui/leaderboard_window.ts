@@ -39,6 +39,8 @@ import { devTierBadgeDataUrl, devTierByIndex, devTierDisplayName } from './dev_t
 import { markDialogRoot } from './dialog_root';
 import { classDisplayName } from './entity_i18n';
 import { esc } from './esc';
+import { fishingTournamentBoardHtml } from './fishing_tournament_board_html';
+import { tournamentPurse } from './fishing_tournament_purse';
 import { buildGuildLeaderboardView, type GuildLeaderboardRow } from './guild_leaderboard_view';
 import { guildTagHtml } from './guild_tag';
 import { formatNumber, t } from './i18n';
@@ -79,7 +81,14 @@ import {
 import { formatXp } from './xp_bar';
 
 /** Which high-score board the window is showing. */
-type LeaderboardBoard = 'players' | 'guilds' | 'deeds' | 'devs' | 'daily' | 'worldQuests';
+type LeaderboardBoard =
+  | 'players'
+  | 'guilds'
+  | 'deeds'
+  | 'devs'
+  | 'daily'
+  | 'worldQuests'
+  | 'fishingTournament';
 
 /**
  * Hud-supplied glue. The leaderboard window renders entirely from IWorld + these
@@ -268,6 +277,10 @@ export class LeaderboardWindow {
       await this.renderWorldQuestBoard(el, world, focus, seq);
       return;
     }
+    if (this.board === 'fishingTournament') {
+      await this.renderFishingTournamentBoard(el, world, focus, seq);
+      return;
+    }
 
     let result: LeaderboardPage | null = null;
     try {
@@ -321,6 +334,23 @@ export class LeaderboardWindow {
       this.stickyHtml(playersStandingBar(view.rows, view.standing)) +
       this.pagerHtml(view.pager);
     this.wirePager(body as HTMLElement, focus);
+  }
+
+  // The Fishing Tournament tab (the Master Baiter Invitational): one unpaged read
+  // that never rejects; fishing_tournament_board_html.ts builds the three rows.
+  private async renderFishingTournamentBoard(
+    el: HTMLElement,
+    world: IWorld,
+    focus: FocusTarget,
+    seq: number,
+  ): Promise<void> {
+    const board = await world.fishingTournamentBoard();
+    if (seq !== this.renderSeq || el.style.display !== 'flex') return;
+    const body = el.querySelector('.lb-body');
+    if (!body) return;
+    body.innerHTML = fishingTournamentBoardHtml(board);
+    tournamentPurse.noteBoard(board); // the Currencies tab shows the same balance
+    this.focusCloseAfterPage(focus);
   }
 
   // The guild tab: same async + page-control shape as the player path above, but
@@ -670,6 +700,7 @@ export class LeaderboardWindow {
       (this.deps.showDevBadges() ? tab('devs', t('hudChrome.leaderboard.tabDevs')) : '') +
       tab('daily', t('hudChrome.dailyRewards.leaderboard')) +
       tab('worldQuests', t('hudChrome.leaderboard.tabWorldQuests')) +
+      tab('fishingTournament', t('hudChrome.fishingTournament.tab')) +
       `</div>`
     );
   }

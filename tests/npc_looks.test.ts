@@ -542,6 +542,10 @@ describe('npc held props', () => {
       axe: [{ url: `${W}/axe_rare_a_ember.glb`, bone: 'handslot.r' }],
       dark_staff: [{ url: `${W}/staff_rare_a_violet.glb`, bone: 'handslot.r' }],
       wand: [{ url: `${W}/wand_rare_b_violet.glb`, bone: 'handslot.r' }],
+      angler: [
+        { url: 'models/props/angler_rod.glb', bone: 'handslot.r' },
+        { url: 'models/props/angler_hat.glb', bone: 'head', position: [0, 0.09, 0.03] },
+      ],
     });
   });
 
@@ -555,6 +559,9 @@ describe('npc held props', () => {
       'whittler_s_knife',
       // the Muster Drillmaster's own mallet (the muster effigy's asset set)
       'muster_mallet',
+      // the Master Baiter Invitational Master's rod and fly hat
+      'angler_rod',
+      'angler_hat',
     ]);
     for (const [propSet, attach] of Object.entries(NPC_PROP_ATTACH)) {
       for (const a of attach) {
@@ -629,9 +636,15 @@ describe('the cast', () => {
 
   // The props are things a hand holds. A prop on any other bone would be worn gear,
   // authored for one body's proportions and wrong on every other.
-  it('every prop rides a hand slot', () => {
+  it("every prop rides a hand slot, but the Tournament Master's hat", () => {
     for (const [propSet, attach] of Object.entries(NPC_PROP_ATTACH)) {
-      for (const a of attach) expect(a.bone, propSet).toMatch(/^handslot\.[lr]$/);
+      for (const a of attach) {
+        if (propSet === 'angler' && a.url.endsWith('/angler_hat.glb')) {
+          expect(a.bone).toBe('head');
+          continue;
+        }
+        expect(a.bone, propSet).toMatch(/^handslot\.[lr]$/);
+      }
     }
   });
 

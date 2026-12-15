@@ -552,6 +552,7 @@ import {
   setReferralProvider,
   setStandingProvider,
 } from './ui/hud/player_card/player_card_share';
+import { schoolMarkerIdAtScreen } from './ui/hud/professions/fishing_school_view';
 import { gatherToolNoNodeKey } from './ui/hud/professions/gathering_view';
 import {
   ensureLocaleLoaded,
@@ -4027,7 +4028,9 @@ async function startGame(
     canvas,
     world,
     hud,
-    (x, y) => renderer.picking.pickGatherNode(x, y),
+    (x, y) =>
+      renderer.picking.pickGatherNode(x, y) ??
+      schoolMarkerIdAtScreen(world, renderer.picking, x, y, world.player.pos),
     (x, y) => renderer.picking.pick(x, y),
     () => input.isDragging() || hud.isModalOpen(),
   );

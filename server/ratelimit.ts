@@ -913,6 +913,38 @@ export function resetReportsCreateRateLimits(): void {
   reportsCreateAccountAttempts.clear();
 }
 
+// The Master Baiter Invitational's two account writes (POST /api/fishing-tournament/buy
+// and /rod-skin, server/fishing_tournament.ts). Each runs a short transaction or an
+// UPDATE plus an identity re-serialize; the per-account busy set only serializes,
+// so this caps a scripted loop. A person buying or changing a skin never nears it.
+// Fused per-IP AND per-account, the reports shape.
+export const FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE = 20;
+const fishingTournamentIpAttempts = new Map<string, number[]>();
+const fishingTournamentAccountAttempts = new Map<number, number[]>();
+
+export function fishingTournamentWriteRateLimited(
+  req: http.IncomingMessage,
+  accountId: number,
+): RateLimitOutcome {
+  const ip = recordSlidingWindowAttempt(
+    fishingTournamentIpAttempts,
+    requestIp(req),
+    FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE,
+  );
+  const account = recordSlidingWindowAttempt(
+    fishingTournamentAccountAttempts,
+    accountId,
+    FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE,
+  );
+  return mergeFusedOutcomes(ip, account);
+}
+
+/** Reset the tournament write throttles. Test-only. */
+export function resetFishingTournamentWriteRateLimits(): void {
+  fishingTournamentIpAttempts.clear();
+  fishingTournamentAccountAttempts.clear();
+}
+
 // ---------------------------------------------------------------------------
 // Admin economy-oversight endpoints (player search / wealth / flagged
 // workflow). Dedicated buckets, NOT the shared `attempts` map, so dashboard

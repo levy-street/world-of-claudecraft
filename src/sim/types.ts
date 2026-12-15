@@ -8751,6 +8751,12 @@ export interface Entity extends ClientMirroredEntityFields {
   // reads it for gameplay (speed stays on mountKey). Set by Sim.setMountSkin and
   // synced in identity fields (terse `msk`), like `wsk`.
   mountSkinId: string | null;
+  // Worn Master Baiter Invitational rod skin (players only; content/fishing_tournament.ts
+  // ROD_SKIN_IDS): the look of the rod held while fishing. Render-only and
+  // account state: the server stamps it from the account's choice when the
+  // character joins and when it changes (server/fishing_rod_skins.ts), synced in
+  // identity fields (terse `rsk`). Absent = the plain rod.
+  rodSkinId?: string;
   // Full worn equipment (players only; empty otherwise). Render-only mirror of
   // PlayerMeta.equipment, recomputed in recalcPlayerStats and synced in identity
   // fields (terse `eq`) so another player can be inspected. Like mainhandItemId,
@@ -11220,6 +11226,8 @@ export type SimEvent = { pid?: number } & (
       quality: NonNullable<ItemDef['quality']>;
       zoneId: string;
       band: FishingCatchBand;
+      /** This catch spent the lure's last charge. */
+      effectDepleted?: true;
     }
   // Fishing bite (Professions 2.0): the hidden seeded bite fired
   // for this angler's running fishing session. Personal (pid = the angler)
@@ -11229,6 +11237,30 @@ export type SimEvent = { pid?: number } & (
   // session, at the seeded bite tick; carries no timing payload, so the
   // wire never reveals the delay distribution.
   | { type: 'fishingBite'; pid: number }
+  // Master Baiter Invitational (src/sim/fishing_tournament/): personal and
+  // text-free, the client composes every line. 'catch' is a landed tournament
+  // fish (catch and release: nothing enters the bags), weights in hundredths of
+  // a pound, totalCg the angler's running heat total. 'heatStart' / 'heatEnd'
+  // reach every online player at a heat edge; heatEnd carries the player's own
+  // total and place when they scored. 'heatOver' is a line that landed after its
+  // heat closed.
+  | {
+      type: 'fishingTournament';
+      kind: 'catch';
+      pid: number;
+      speciesId: string;
+      weightCg: number;
+      totalCg: number;
+    }
+  | {
+      type: 'fishingTournament';
+      kind: 'heatStart' | 'heatEnd';
+      pid: number;
+      heatIndex: number;
+      totalCg?: number;
+      place?: number;
+    }
+  | { type: 'fishingTournament'; kind: 'heatOver'; pid: number }
   // Fishing miss (Professions 2.0): the reel window closed with no
   // re-press ("it got away"), a session defensively timed out, or a landed
   // catch found no bag room (that branch spent its table draw and lost the

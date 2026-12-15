@@ -359,7 +359,8 @@ export function slotEffect(
  *  refusal is the design rather than a stopgap, so this banner is the
  *  standing guard for anyone who later reverses it. */
 export function promptSlotRefused(professionId: string): boolean {
-  return professionId === 'farming';
+  // A reel has no second press to ask on, so a lure always fires too.
+  return professionId === 'farming' || professionId === 'fishing';
 }
 
 /** Stable deny vocabulary for one slot request (the trainResult idiom: ids,
@@ -574,17 +575,21 @@ function charmIndexToConsume(
  *   not more honest.) Keyed off the catalog KIND, not the id, so a renamed
  *   charm cannot slip past the policy while the unknown-id arm refuses the
  *   old name. Refused until the bonus arm is wired for real.
- * - fishing, for every effect: `completeFishing` never consults the effect
- *   system, so a fishing slot would be mintable, HUD-rendered, and inert:
- *   never fires, never spends. Refused until an effect has real fishing
- *   behavior (wiring one needs its own draw-order review; the catch-table
- *   draw sits ahead of the grant).
+ * - fishing, for every LAND effect: a rod takes only an effect bound to
+ *   fishing (the lure, professions/lures.ts), and a bound effect fits nothing
+ *   but its own tool.
  *
  * Consulted by BOTH arms so they cannot drift: `resolveSlotToolEffect` (the
  * mint) and `normalizeToolEffectSlots` (the load), where a persisted row
  * minted before this policy existed drops exactly like a retired id.
  */
 export function slotToolEffectRefused(professionId: string, effectId: string): boolean {
+  const bound = Object.hasOwn(TOOL_EFFECTS, effectId)
+    ? TOOL_EFFECTS[effectId as ToolEffectId].professionId
+    : undefined;
+  // A bound effect (a lure) fits its own tool and nothing else; a rod takes
+  // nothing but a lure.
+  if (bound !== undefined) return professionId !== bound;
   if (professionId === 'fishing') return true;
   // Farming's shipless refusal arm was lifted by the hoe phase: the four hoe
   // gatherTool items exist and both live effects have real farming behavior
@@ -777,6 +782,7 @@ export function applyEffectBonus(
       // tests/professions_tools.test.ts; a bonus above 1 needs a real-tool
       // floor in the grade resolver first.
       return { ...outcome, gradeToolTier: outcome.gradeToolTier + def.bonus };
+    case 'prizedCatch': // never on a harvest: the rod's own path (lures.ts)
     case 'respawnSpeed':
       // Deliberately inert, and this arm is the record of why rather than an
       // oversight. A respawn-speed bonus shortens the node timer, which points

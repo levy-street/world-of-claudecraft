@@ -31,8 +31,10 @@ import { grantBuddy } from './buddies';
 import { BUDDY_DEED_REWARDS } from './content/buddy_sources';
 import { DEED_ORDER, DEEDS, DEEDS_ERA } from './content/deeds';
 import { FARM_CROP_IDS } from './content/farm_crops';
+import { FISHING_SCHOOL_ZONES, KIT_FISH } from './content/fishing_schools';
 import { GOURDLIGHT_THATCHGRIN_MARK } from './content/gourdlight_eve_deeds';
 import { THATCHGRIN_ID } from './content/gourdlight_eve_scarecrow';
+import { FISHING_RARE_ID } from './content/items';
 import { GATHERING_PROFESSION_IDS } from './content/professions';
 import { REFERRAL_TITLE } from './content/referral_rewards';
 import { pointsSpent } from './content/talents';
@@ -285,112 +287,29 @@ export const RARE_SLAIN_TEMPLATES = new Set([
 // which is the harder bug to find later; the deeds_content guard intersects
 // each row against the tables its zone ACTUALLY draws, so an unearned row would
 // red there instead of sitting dormant.
-export const ZONE_FISH: Record<string, readonly string[]> = {
-  eastbrook_vale: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  mirefen_marsh: [
-    'raw_marsh_pike',
-    'raw_bog_eel',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  thornpeak_heights: [
-    'raw_frostgill_trout',
-    'raw_stonescale_carp',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  // The three bottom-map zones (the phase 20 chronicle pairs, Q26): their
-  // waters draw the Vale FALLBACK tables until the zone-4 pass authors real
-  // ones (professions/fishing.ts, bandTables[zoneId] ?? eastbrook_vale), so
-  // the rows list the fallback's own fish and the deeds_content guard
-  // intersects them against the tables each zone ACTUALLY draws.
-  willowfen: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  galecrest: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  farshore_isle: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  // The remaining starter-tier zones (content/deeds.ts extends the same
-  // chronicle pair to them; drakelands skipped, see the comment there) draw
-  // the same Vale fallback table, so their rows list the same fish.
-  frostveil: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  amberfall: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  nightbloom: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  wraithwood: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  palmreach: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-  evergarden: [
-    'raw_mirror_trout',
-    'raw_river_perch',
-    'glimmerfin_koi',
-    'raw_deepbarb_catfish',
-    'raw_hollowgill_sturgeon',
-    'raw_stillmere_salmon',
-  ],
-};
+// DERIVED since the schools of fish: a row is every fish a school in that zone
+// can hold, plus the koi any water pays, so the marks can never drift from what
+// swims there. Thornpeak holds no schools; its row is its kit's own pair, and
+// onFishCaughtForDeeds credits it from wherever those fish are landed. The
+// Drakelands and the Proving Shore carry no chronicle, so no row either.
+export const ZONE_FISH: Record<string, readonly string[]> = Object.fromEntries([
+  ...Object.entries(FISHING_SCHOOL_ZONES)
+    .filter(
+      ([zoneId]) =>
+        zoneId !== 'drakelands' && zoneId !== 'proving_shore' && zoneId !== 'veiled_hollow',
+    )
+    .map(([zoneId, zone]) => [
+      zoneId,
+      [
+        ...new Set([
+          ...KIT_FISH[zone.kit],
+          ...zone.prized.map((row) => row.itemId),
+          FISHING_RARE_ID,
+        ]),
+      ],
+    ]),
+  ['thornpeak_heights', [...KIT_FISH.thornpeak_heights]],
+]);
 
 // Farming hub zones whose beds feed the chr_ first-harvest chronicle deeds:
 // harvesting a SURVIVING crop from a bed in a listed zone writes its
@@ -2235,6 +2154,10 @@ export function onFishCaughtForDeeds(
   itemId: string,
 ): void {
   if ((ZONE_FISH[zoneId] ?? []).includes(itemId)) markVisited(ctx, meta, `fish:${zoneId}`);
+  // The Glimmermere holds no schools, so its chronicle follows the mountain fish
+  // to the colder waters they moved to.
+  if (ZONE_FISH.thornpeak_heights.includes(itemId))
+    markVisited(ctx, meta, 'fish:thornpeak_heights');
 }
 
 /** A harvest collected a SURVIVING crop from a farm bed in `zoneId` (withered

@@ -185,6 +185,17 @@ export const apiErrorStrings = {
   deeds: {
     invalid_input: 'Invalid input.',
   },
+  // The Master Baiter Invitational token shop (server/fishing_tournament.ts).
+  fishing_tournament: {
+    unknown_reward: 'That reward is not sold here.',
+    not_in_world: 'Enter the world on this realm to spend tournament tokens.',
+    not_at_master: 'Stand by Hollis Reedwater at a ferry dock to spend tournament tokens.',
+    insufficient_tokens: 'You do not have enough tournament tokens.',
+    already_owned: 'Your account already owns that reward.',
+    busy: 'A purchase is already under way. Try again in a moment.',
+    failed: 'The purchase could not be completed. Try again later.',
+    not_owned: 'Buy that rod skin from Hollis Reedwater first.',
+  },
   // The public guild roster read behind the signpost guild board
   // (server/guild_roster.ts).
   guilds: {

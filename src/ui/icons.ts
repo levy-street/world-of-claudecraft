@@ -5781,6 +5781,10 @@ export const ITEM_IMAGE_IDS = new Set<string>([
   // tool-effect charms (the acquisition craft; original painted inventory art)
   'artisans_eye',
   'gatherers_cache',
+  'sunglint_lure',
+  // the Master Baiter Invitational's Catch Basket (an original SVG creel)
+  'grand_angling_catch_basket',
+  'grand_angler_writ',
   // junk
   'bandit_bandana',
   'briny_idol',
@@ -5905,6 +5909,8 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
+  // The Master Baiter Invitational's bought Master Baiter title: the feat crest until painted.
+  'feat_grand_angler',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */
 export function deedImageUrl(crestId: string): string | null {

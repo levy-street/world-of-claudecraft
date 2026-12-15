@@ -311,26 +311,26 @@ describe('i18n whole-catalog completeness', () => {
     // entrance labels are now translated in the Latin locales, so those fifteen
     // digests move; the non-Latin five are unchanged.
     const expected = {
-      es: '00e5c704dcd2633f9640f9bd038bd4ef3a19b940fc6b2a61ab8bbc35a71fe613',
-      es_ES: '00e5c704dcd2633f9640f9bd038bd4ef3a19b940fc6b2a61ab8bbc35a71fe613',
-      fr_FR: 'b311b529e3e718b396be21a86fed197df457eae7a4e33ed6b1fb840fb3db4e37',
-      fr_CA: 'b311b529e3e718b396be21a86fed197df457eae7a4e33ed6b1fb840fb3db4e37',
-      it_IT: '0c4ad2e3b2a21b11e7de5f1d8ed4b5731efb15e823f6f68861ebae566ee2d03a',
-      de_DE: 'd9b5edaa38fcb851a462088b8fd9eab1c03df3a5e8a342462e432496f93fbb4d',
-      zh_CN: '25a4447107be04d07da7839ea1f771572b70118ec1992f2cfabb447c0f774297',
-      zh_TW: '55598183fde49ce0a991f382968b45b49317fb42e58eebdcefa574dd96a364bf',
-      ko_KR: 'f85a6cdaf3fbcb285417d26ecd4720702530530f5b421e47db820e31987a8149',
-      ja_JP: '693f803807ac6d828a1d9f8bd156c10c913a1969df785b90ebcd06523b1283a5',
-      pt_BR: '6e50559c9066e4dfbfd76da4e47a87556c4334ccf7d01ade6a0aaed24049e055',
-      ru_RU: '6996bb8a44dfea40d44f884bb25651f0e18ce49e551547072917a4f096a972bd',
-      cs_CZ: 'c903e5c4d40e1eec3ac5ad062c5e854a4d9c4e23649884e2e7aa150359bd773b',
-      nl_NL: '109292f3d2ef6ebf99514351fc60dd6b25ce4f1452000e7b9228fe4bfb2a3fd1',
-      pl_PL: '64f5962e2719ea293155b60105067cf6f5a82755e551af2d79ed6c577c815186',
-      id_ID: '0edea36250a9fcf77a5bb6184610438e2b2eb862a79360655439bbea2f7eba13',
-      tr_TR: '32c221f59d9507528a1111960a95a9f7f9a687c0e26c922986420a842133b69f',
-      sv_SE: '1d024cf9fbdecd77ae9fd0b93bad3b958540eb70a0a20e7b456e3efb3303409f',
-      vi_VN: '7533ac03cbe1be269531a0e6c43939417cacda85bd3e96e9d22d401eca58cc2e',
-      da_DK: 'c5fb6b4cd9586ce1ca7e098f1306c6f5350b6eeb75185b88c5045aa12b9617fa',
+      es: 'd842f66bc8f8896d6dab6916946254434d7aecd4fe65c797d92b71968e9708f4',
+      es_ES: 'd842f66bc8f8896d6dab6916946254434d7aecd4fe65c797d92b71968e9708f4',
+      fr_FR: 'b4cefc5be6dfae7a9e4d3bf3edbfe81570bfa08eed4939941db15835ebb5ac53',
+      fr_CA: 'b4cefc5be6dfae7a9e4d3bf3edbfe81570bfa08eed4939941db15835ebb5ac53',
+      it_IT: 'ca4c80778f9791bc8f7851dd8ff4259848ed1d57663a1f2271f95928327d05d2',
+      de_DE: '662c35bc50d7c0508250d072b3cb2596bb99b8662b7904c75849dd1ea4029276',
+      zh_CN: '014181008fc5aa7dc3ec8bef988791d6720a357764ebaf3ce42231a632485e16',
+      zh_TW: '0f2fde3d52ac5d8aee5aed8cab46496fb71235feeb611baaf15235365d555fd2',
+      ko_KR: '2e7feb8b754069a207a27acb894d64b87cabc6b943516831b8ffb21b77564a2a',
+      ja_JP: '0084efa3b85e0e4d984b86d8f14dfa13d8c9dfa961b68c730dcdfa8ac84983fb',
+      pt_BR: '56f291e44d437b1ac65e9482f748de736a3ef238abeffeb25204a8809bf15116',
+      ru_RU: '6187120e679dacc083e0d61f5d7348ce5c6db83360a71e4f64919e57856f0eb0',
+      cs_CZ: '5d6207e863aa1de30ecfd0800a595b9797aab48a9bed3fa9872ec54fff07a4d3',
+      nl_NL: '20c7664f9645a134cbf0c18788065118b5a3e0d938d47681480ac264cdf7ddcf',
+      pl_PL: 'ede893bb5c2a882c99a466269ef080ae1aa0e8fbcff2f560948e014e3961e0ff',
+      id_ID: 'd939e0ba10004ce0397d94e8d6b235e3e323aab191cd629017479b77f6773c4d',
+      tr_TR: '538e87cf26c1a78b5bc8b497ef8ce380aae764dd98acfcd50b8efcbaeb136d16',
+      sv_SE: '6946f3278abcbafc9b151449748b399420da3bfbcbb97cc609fcbb3b7fb1d0c5',
+      vi_VN: '9efceddac0e981a91a0aa256ba277dd94e0540e26318e9808dfd6d154533e5d5',
+      da_DK: 'dc12a881d04351494cf1b8ffa51a013e6caa59c0bb9979a68f6e6d1f99f9d8d6',
     } as const satisfies Partial<Record<SupportedLanguage, string>>;
 
     for (const [lang, digest] of Object.entries(expected) as Array<
@@ -351,7 +351,8 @@ describe('i18n whole-catalog completeness', () => {
       // 106 with mapMarkerLabels.hoardReturnEntrance (the hoard's way back out,
       // 9b7ac4d5fe); every digest was re-derived and checked to reproduce the
       // prior 105-row digest with only that row removed.
-      expect(markerRows).toHaveLength(106);
+      // 108 with the two fish pool markers; every digest re-derived.
+      expect(markerRows).toHaveLength(108);
       expect(createHash('sha256').update(JSON.stringify(markerRows)).digest('hex'), lang).toBe(
         digest,
       );

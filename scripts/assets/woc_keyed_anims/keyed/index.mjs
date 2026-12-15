@@ -34,6 +34,7 @@ import { crouchIdle, crouchWalk } from './crouch.mjs';
 import * as death from './death.mjs';
 import { dualOff, dualPair } from './dual.mjs';
 import { agree, beckon, bow as bowEmote, disagree, laugh, muscle, point, wave } from './emotes.mjs';
+import { fishCast, fishWait } from './fishing.mjs';
 import { gripTrack } from './grip.mjs';
 import { flyBack, flyForward, flyLeft, flyRight, hoverIdle } from './hover.mjs';
 import * as idle from './idle.mjs';
@@ -117,6 +118,8 @@ export const KEYED = {
   Woc_Fly_Back: flyBack,
   Woc_Fly_Left: flyLeft,
   Woc_Fly_Right: flyRight,
+  Woc_Fish_Cast: fishCast,
+  Woc_Fish_Wait: fishWait,
 };
 
 // Blade resolution searches joint space; reuse it within one process per rig.

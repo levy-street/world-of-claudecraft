@@ -188,6 +188,8 @@ export function bareClient(pid: number, overrides: BareClientOverrides = {}): Cl
   // null until the first `hpref` snapshot decodes, matching the class field
   // default (src/net/online.ts).
   c.harvestPreference = null;
+  c.fishingSchools = [];
+  c.fishedOutSchools = [];
   // The tracked recipe/commission gathering goal (Intentional Gathering PR4):
   // null until the first `ggoal` snapshot decodes, matching the class field
   // default (src/net/online.ts).

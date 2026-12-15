@@ -554,7 +554,9 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED 17736 -> 17702 by the Master Baiter Invitational (the fishing event
+    // lines out to fishing_event_feedback.ts). Exact count, zero slack.
+    ceiling: 17702,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1318,7 +1320,11 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // LOWERED to 11398 with the Master Baiter Invitational: the per-player gather-node reads
+    // moved to professions/node_harvest_reads.ts. wc -l.
+    // LOWERED 11398 -> 11393 by the Master Baiter Invitational (the offline
+    // mount-skin gate out to mounts.ts changeOwnMountSkin). Exact count, zero slack.
+    ceiling: 11393,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

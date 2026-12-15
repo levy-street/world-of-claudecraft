@@ -12,7 +12,11 @@ import { tradeInfoFor } from '../src/sim/social/trade';
 import type { InvSlot } from '../src/sim/types';
 import { bankLedgerSaveEffects } from './bank_ledger_session';
 import type { ClientSession } from './game';
-import { CUSTODY_PARCEL_LETTERS, confirmCustodyParcelBooked } from './mail_custody_overlay';
+import {
+  CUSTODY_PARCEL_LETTERS,
+  type CustodyParcelRow,
+  confirmCustodyParcelBooked,
+} from './mail_custody_overlay';
 import { transferCourierAccountLeg } from './membership_bank_db';
 import { createMembershipBankService } from './membership_bank_service';
 import {
@@ -51,6 +55,14 @@ interface MembershipGameHost {
   /** Refresh live sessions after an annual reward persisted the account mount entitlement. */
   grantAnnualMount(accountId: number): void;
 }
+/** See MembershipGameServices.parcelHost. */
+export interface AccountParcelHost {
+  mailWrite<T>(job: () => Promise<T>, signal?: AbortSignal): Promise<T>;
+  database<T>(job: () => Promise<T>, signal?: AbortSignal): Promise<T>;
+  book(parcel: CustodyParcelRow): boolean;
+  session(accountId: number): { characterId: number; name: string; pid: number } | null;
+}
+
 export const MEMBERSHIP_REFRESH_WORKERS = 4;
 export const MEMBERSHIP_REFRESH_MS = 30_000;
 export const MEMBERSHIP_REFRESH_COALESCE_MS = 25;
@@ -189,18 +201,42 @@ export class MembershipGameServices {
       mailWrite: (job, signal) => this.host.mailWrite(job, signal),
       database: (job, signal) => this.host.database(job, signal),
       persist,
-      book: (parcel) => {
-        const booked = this.host.sim.mailSystemParcel(
-          parcel.recipient,
-          CUSTODY_PARCEL_LETTERS[parcel.letter],
-          parcel.items,
-          parcel.custodyRef,
-        );
-        if (!booked && !this.host.sim.hasCustodyParcel(parcel.custodyRef)) return false;
-        confirmCustodyParcelBooked(parcel);
-        return true;
-      },
+      book: (parcel) => this.bookParcel(parcel),
     });
+  }
+
+  /** Book a committed custody parcel into the live post office. False means it
+   *  is definitely not booked (its row then replays at the next boot). */
+  private bookParcel(parcel: CustodyParcelRow): boolean {
+    const booked = this.host.sim.mailSystemParcel(
+      parcel.recipient,
+      CUSTODY_PARCEL_LETTERS[parcel.letter],
+      parcel.items,
+      parcel.custodyRef,
+    );
+    if (!booked && !this.host.sim.hasCustodyParcel(parcel.custodyRef)) return false;
+    confirmCustodyParcelBooked(parcel);
+    return true;
+  }
+
+  /** The parcel hooks another account-paid good delivers through (the Master
+   *  Baiter Invitational token shop, server/fishing_tournament_shop.ts): the same
+   *  mail-write FIFO, background database permit and live booking membership
+   *  tokens use, plus the account's valid in-world session on this realm. */
+  parcelHost(): AccountParcelHost {
+    return {
+      mailWrite: (job, signal) => this.host.mailWrite(job, signal),
+      database: (job, signal) => this.host.database(job, signal),
+      book: (parcel) => this.bookParcel(parcel),
+      session: (accountId) => {
+        const group = this.accounts.get(accountId);
+        if (!group) return null;
+        for (const s of group.sessions) {
+          if (this.valid(s)) return { characterId: s.characterId, name: s.name, pid: s.pid };
+        }
+        return null;
+      },
+    };
   }
 
   private async exclusive<T>(

@@ -34,6 +34,7 @@ function clipMapNames(c: ClipMap): string[] {
     ...Object.values(c.attackByAbility ?? {}),
     ...(c.abilityAttack ?? []),
     ...Object.values(c.castByAbility ?? {}),
+    ...Object.values(c.castIntroByAbility ?? {}),
     ...Object.values(c.attackByHand ?? {}),
     ...(c.dualWieldPair ?? []),
     ...(c.hit ?? []),

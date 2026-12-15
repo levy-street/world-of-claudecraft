@@ -31,6 +31,7 @@ import type { IWorld } from '../world_api';
 import { paintBgFieldAtlas } from './bg_field_relief_core';
 import { drawHillMapMarker } from './hill_map_marker_painter';
 import { drawBgAtlasMarks } from './hud/battleground';
+import { drawFishSchoolMarker } from './map_fish_school_marker';
 import {
   EMPTY_MAP_MARKER_ART,
   gatherMarkerArtId,
@@ -1828,8 +1829,12 @@ export class MinimapPainter {
               : profile === 'compact'
                 ? 'minimapGatherCooldownCompact'
                 : 'minimapGatherCooldown';
-          const sprite = this.markerArt.sprite(gatherMarkerArtId(m.type), sizeId);
           const size = MAP_MARKER_SIZES[sizeId];
+          if (m.type === 'fish') {
+            drawFishSchoolMarker(ctx, m.mx, m.my, size, m, colors.outline);
+            break;
+          }
+          const sprite = this.markerArt.sprite(gatherMarkerArtId(m.type), sizeId);
           if (sprite) {
             ctx.drawImage(sprite, Math.round(m.mx - size / 2), Math.round(m.my - size / 2));
           } else {

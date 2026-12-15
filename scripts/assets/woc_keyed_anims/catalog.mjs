@@ -78,6 +78,8 @@ add('Woc_Shield_Bash', 'attack', { weapon: 'shield', side: 'l' });
 add('Woc_Special_1H', 'attack', { weapon: 'blade', side: 'r' });
 add('Woc_Special_2H', 'attack', { weapon: 'twohand', side: 'r' });
 add('Woc_Cast_Directed', 'cast', { loop: true });
+add('Woc_Fish_Cast', 'cast');
+add('Woc_Fish_Wait', 'cast', { loop: true });
 add('Woc_Cast_Omni', 'cast', { loop: true });
 add('Woc_Cast_Shoot', 'cast');
 add('Woc_Cast_Omni_Release', 'cast');
@@ -137,3 +139,8 @@ export const SHIPPED_CLIPS = Object.freeze([
   'Woc_Cast_Omni_Release',
   'Woc_Channel_Directed',
 ]);
+
+/** The fishing cast out and wait: a library of their own per fit
+ *  (`woc_fishing_<fit>.glb`), loaded with the body rather than before world entry,
+ *  so they stay out of the entry byte ceiling (tests/woc_entry_preload.test.ts). */
+export const FISHING_CLIPS = Object.freeze(['Woc_Fish_Cast', 'Woc_Fish_Wait']);

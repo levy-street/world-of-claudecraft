@@ -1272,6 +1272,30 @@ export const SURFACE_INVENTORY: readonly SurfaceRoute[] = [
     limiter: 'publicReadRateLimited',
     requireOwnedExpected: null,
   },
+  {
+    // The Master Baiter Invitational board (the K window's Fishing Tournament
+    // tab): public read with optional bearer for the viewer's own lines.
+    dispatcher: DISPATCH.mainApi,
+    method: 'GET',
+    path: '/api/fishing-tournament',
+    handler: 'server/fishing_tournament.ts boardHandler (registry-only RouteDef)',
+    contentType: PROBLEM_JSON,
+    authScope: AUTH_SCOPE.public,
+    limiter: null,
+    requireOwnedExpected: null,
+  },
+  {
+    // The Master Baiter Invitational token shop: an active account spends
+    // tokens at a Tournament Master; the reward is mailed.
+    dispatcher: DISPATCH.mainApi,
+    method: 'POST',
+    path: '/api/fishing-tournament/buy',
+    handler: 'server/fishing_tournament.ts buyHandler (registry-only RouteDef)',
+    contentType: PROBLEM_JSON,
+    authScope: AUTH_SCOPE.full,
+    limiter: null,
+    requireOwnedExpected: null,
+  },
 
   // The signpost guild board's roster drill-in: registry-only RouteDef born
   // after the migration, no legacy ladder arm (server/http/CLAUDE.md).

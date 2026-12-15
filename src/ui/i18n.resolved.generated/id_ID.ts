@@ -3541,6 +3541,72 @@ export const id_ID: EnTranslations = {
       "takeAllAria": "Ambil semua: {item}",
       "tooltip": "Menyimpan Tengkorak Trofi tanpa batas tanpa memakai ruang tas. Selama berada di tas, tengkorak yang dijarah langsung masuk ke dalamnya. Klik kantong di tas untuk menyimpan atau mengambil tengkorak."
     },
+    "fishingTournament": {
+      "eventName": "Master Baiter Invitational",
+      "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatOver": "The heat ended before you landed that fish.",
+      "species": {
+        "spritefin_darter": "Spritefin Darter",
+        "ribbonback_bream": "Ribbonback Bream",
+        "crowned_kingjaw": "Crowned Kingjaw"
+      },
+      "poolName": "Tournament Pool",
+      "poolHint": "Any rod, any skill. Carry a Catch Basket to fish here.",
+      "tab": "Fishing Tournament",
+      "rowCurrent": "Current score",
+      "rowWinners": "Latest winners",
+      "rowOverall": "Overall scoreboard",
+      "liveHeat": "Heat {heat} of 3 is running: {time} left.",
+      "weekendSoFar": "Weekend of {date}: best heat per angler so far. Next heat: {time}.",
+      "nextHeat": "Next heat: {time}.",
+      "schedule": "Three one-hour heats on the first and third Saturday of every month. Your best heat counts; tokens are paid when the weekend ends.",
+      "winnersOf": "Weekend of {date}, {count} anglers.",
+      "noWinners": "No tournament has been decided yet.",
+      "noScores": "No fish landed yet.",
+      "noOverall": "Nobody has earned tokens yet.",
+      "colPlace": "Place",
+      "colAngler": "Angler",
+      "colWeight": "Weight",
+      "colTokens": "Tokens",
+      "colWins": "Wins",
+      "pounds": "{weight} lb",
+      "yourPlace": "You: place {place}",
+      "yourTokens": "Your tournament tokens: {count}",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
+      "shopPrice": "{count} tokens",
+      "shopOwned": "Owned",
+      "shopBuy": "Buy",
+      "shopBuyAria": "Buy {item} for {count} tokens",
+      "shopMail": "Your reward arrives by mail at any mailbox.",
+      "shopVisit": "Visit Hollis Reedwater at any ferry dock to spend your tokens.",
+      "shopRealmOnly": "Tournament tokens are kept on the realm. Log in to spend them.",
+      "shopBought": "Bought! Your reward is on its way by mail.",
+      "shopBoughtSkin": "Bought! Wear it here or from the Cosmetics window.",
+      "shopTitle": "Tournament Rewards",
+      "shopConfirm": "Confirm: {count} tokens",
+      "shelfRods": "Fishing Rods",
+      "shelfGoods": "Lures and Titles",
+      "shelfSkins": "Rod Skins",
+      "skinsNote": "A rod skin changes the look of the rod you hold while fishing, for every character on your account.",
+      "rodSkins": {
+        "gilded_reel": "Gilded Reel",
+        "osmium_glowreel": "Osmium Glowreel",
+        "emberdrake_rod": "Emberdrake Rod",
+        "cogwound_rod": "Cogwound Rod",
+        "sweetheart_rod": "Sweetheart Rod"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "A gold rod with a gold spool reel. Now and then a glint runs up the blank.",
+        "osmium_glowreel": "A ringed osmium spool on a pale blank, wrapped in a faint violet glow.",
+        "emberdrake_rod": "A drake's eye ringed with talons on the reel, and lava veins in a red cross-hatched grip.",
+        "cogwound_rod": "Three cogs rocking in a steel housing, with riveted bands and brass collars.",
+        "sweetheart_rod": "A heart-shaped reel that softly beats, on a pink wrapped grip."
+      },
+      "gossipRewards": "Tournament rewards"
+    },
     "warfareShop": {
       "gossipOption": "Jelajahi Set Perang",
       "gossipOptionAria": "Jelajahi toko set Perang yang ditawarkan oleh {name}",
@@ -3616,6 +3682,8 @@ export const id_ID: EnTranslations = {
       "honorNote": "Medan Pertempuran, arena, dan Misi Dunia",
       "delveMarkNote": "Galian diselesaikan",
       "wocTokenNote": "Saldo dompet tertaut",
+      "tournamentToken": "Tournament Token",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Tidak ada dompet yang ditautkan",
       "wocPreview": "Saldo pratinjau, belum diverifikasi",
       "lifetime": "Seumur hidup {amount}",
@@ -6074,6 +6142,24 @@ export const id_ID: EnTranslations = {
       "harvestLineQty": "Anda memanen: {name} x{qty}.",
       "harvestSpecimenLine": "Anda juga mendapatkan {name}.",
       "catchLine": "Kamu menarik: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Sesuatu menggigit umpannya!",
       "gotAwayLine": "Ikannya kabur.",
       "earlyReelLine": "Kamu menarik terlalu cepat. Belum ada yang memakan umpan.",
@@ -6117,7 +6203,8 @@ export const id_ID: EnTranslations = {
         "mining": "Kamu membutuhkan Penambangan {skill} untuk mengayunkan beliung yang sudah ada di tasmu.",
         "logging": "Kamu membutuhkan Penebangan {skill} untuk mengayunkan kapak yang sudah ada di tasmu.",
         "herbalism": "Kamu membutuhkan Herbalisme {skill} untuk memakai sabit yang sudah ada di tasmu.",
-        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu."
+        "farming": "Kamu memerlukan Bertani {skill} untuk mengayunkan cangkul di tasmu.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Kamu membutuhkan keahlian pengumpulan {skill} untuk memakai alat terbaikmu.",
       "toolTierUnmetCorpse": "Kamu membutuhkan alat pengumpul tingkat {tier} untuk mendapatkan bahan terbaik.",
@@ -6387,7 +6474,8 @@ export const id_ID: EnTranslations = {
         "gatherersCache": "Simpanan Pengumpul",
         "artisansEye": "Mata Perajin",
         "quickeningCharm": "Jimat Pegas Balik",
-        "makersCharm": "Jimat Pembuat"
+        "makersCharm": "Jimat Pembuat",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Jimat Alat",
@@ -6395,11 +6483,15 @@ export const id_ID: EnTranslations = {
           "gatherersCache": "+1 hasil per panen selama masih memiliki muatan.",
           "artisansEye": "Meningkatkan mutu panen sebesar 1 tingkat alat selama masih memiliki muatan.",
           "quickeningCharm": "Mempersingkat penghitung waktu munculnya kembali simpul yang dipicunya.",
-          "makersCharm": "+2 hasil per panen saat terisi, atau +1 pada alat tani."
+          "makersCharm": "+2 hasil per panen saat terisi, atau +1 pada alat tani.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Pasangkan pada alat Penambangan, Penebangan, Herbalisme, atau Pertanian dari jendela Profesi. Habis terpakai saat dipasang.",
         "charges": "Dimulai dengan {base} muatan pada alat umum (+{bonus} per anak tangga kelangkaan).",
         "landOnly": "Tidak dapat dipasang pada joran pancing.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Buka Profesi untuk memasangnya pada alat pengumpulan."
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const id_ID: EnTranslations = {
       "tabMounts": "Tunggangan",
       "tabSkins": "Skin",
       "tabMech": "Mecha",
+      "tabRods": "Rod Skins",
       "buddyActive": "Dipanggil",
       "buddyDrag": "Seret ke bilah aksi",
       "legend": "Akun: dibagikan oleh semua karakter. Karakter: hanya karakter ini.",
@@ -7330,7 +7423,9 @@ export const id_ID: EnTranslations = {
       "skinsEmpty": "Belum memiliki skin senjata. Kunjungi Toko WOC.",
       "skinsApplyHint": "Kenakan {type} untuk menerapkan skin ini.",
       "mechIntro": "Mecha Tempur menggantikan tubuh karakter ini. Satu kroma dipakai pada satu waktu.",
-      "mechEmpty": "Belum memiliki kroma Mecha Tempur."
+      "mechEmpty": "Belum memiliki kroma Mecha Tempur.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
+      "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
       "title": "Relikuari",
@@ -8067,6 +8162,16 @@ export const id_ID: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "Masukan tidak valid."
+    },
+    "fishing_tournament": {
+      "unknown_reward": "That reward is not sold here.",
+      "not_in_world": "Enter the world on this realm to spend tournament tokens.",
+      "not_at_master": "Stand by Hollis Reedwater at a ferry dock to spend tournament tokens.",
+      "insufficient_tokens": "You do not have enough tournament tokens.",
+      "already_owned": "Your account already owns that reward.",
+      "busy": "A purchase is already under way. Try again in a moment.",
+      "failed": "The purchase could not be completed. Try again later.",
+      "not_owned": "Buy that rod skin from Hollis Reedwater first."
     },
     "guilds": {
       "invalid_roster_name": "Nama guild tidak valid.",
@@ -15652,6 +15757,8 @@ export const id_ID: EnTranslations = {
         "readyOre": "Urat bijih siap ditambang",
         "readyWood": "Tegakan pohon siap ditebang",
         "readyHerb": "Petak herba siap dipanen",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Urat bijih siap ditambang, alat belum dapat digunakan",
         "readyLockedWood": "Tegakan pohon siap ditebang, alat belum dapat digunakan",
         "readyLockedHerb": "Petak herba siap dipanen, alat belum dapat digunakan",
@@ -20779,6 +20886,15 @@ export const id_ID: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Simpanan Sang Pengumpul"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
+      },
+      "grand_angling_catch_basket": {
+        "name": "Catch Basket"
+      },
+      "grand_angler_writ": {
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Mata Sang Perajin"
@@ -27165,6 +27281,11 @@ export const id_ID: EnTranslations = {
         "title": "Penjaga Cahaya Labu",
         "greeting": "Labu sudah menyala dan lentera sudah digantung, jadi pastilah Malam Cahaya Labu telah tiba. Ketuk pintu warga Eastbrook, Jembatan Rawa, dan Menara Pengawas, lalu ucapkan: permen atau keisengan. Kebanyakan akan memberimu permen. Beberapa akan mengerjaimu. Bawa permen itu kepadaku di kiosku yang mana saja, dan akan kutukar dengan sesuatu untuk kau kenakan."
       },
+      "tournament_master": {
+        "name": "Hollis Reedwater",
+        "title": "Tournament Master",
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+      },
       "reeve_ottoline": {
         "name": "Demang Ottoline",
         "title": "Reeve Lanternmere",
@@ -30697,6 +30818,11 @@ export const id_ID: EnTranslations = {
         "sender": "Pos Gagak",
         "subject": "Token keanggotaanmu",
         "body": "Token yang kamu beli terlampir. Tukarkan untuk menambah 30 hari keanggotaan ke akunmu, atau perdagangkan dengan petualang lain."
+      },
+      "tournament_reward_delivery": {
+        "sender": "Hollis Reedwater",
+        "subject": "Your tournament reward",
+        "body": "Well fished! Here is what you bought with your tournament tokens. See you at the next heat."
       },
       "membership_annual_reward": {
         "sender": "Pos Gagak",

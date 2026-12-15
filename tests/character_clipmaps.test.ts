@@ -13,6 +13,7 @@ import {
   type VisualDef,
   visualAssetUrlForGraphics,
 } from '../src/render/characters/manifest';
+import { wocFishingAnimsUrl } from '../src/render/characters/woc_keyed_animations';
 
 // A clip name the shipped GLB does not carry fails SILENTLY at every layer:
 // baseAction() falls back, fadeTo()/playOneShot() return early, and the
@@ -134,6 +135,8 @@ function loadedClipNames(def: VisualDef, standardMaterials: boolean, key?: strin
     visualAssetUrlForGraphics(def.url, standardMaterials),
     ...(def.animUrls ?? []).map((url) => visualAssetUrlForGraphics(url, standardMaterials)),
   ];
+  // A WOC body binds its fishing clips after it is built (woc_late_clips.ts).
+  if (def.wocCharacter) urls.push(wocFishingAnimsUrl(def.wocCharacter.fit));
   const names = new Set<string>();
   for (const url of urls) for (const name of animationNamesOf(url)) names.add(name);
   // Hold-and-release halves minted at load from a GLB clip (ClipMap.clipSplits,
@@ -202,6 +205,7 @@ function requiredClipNames(clips: ClipMap): string[] {
     ...(clips.hit ?? []),
     ...Object.values(clips.attackByAbility ?? {}),
     ...Object.values(clips.castByAbility ?? {}),
+    ...Object.values(clips.castIntroByAbility ?? {}),
     ...Object.values(clips.attackByHand ?? {}),
     // cast-exit play-out entries name clips: a typo would silently disable
     // the recovery and bring the snap-to-idle back
@@ -320,6 +324,7 @@ const COVERED_CLIP_FIELDS = new Set<keyof ClipMap>([
   'attackByAbility',
   'attackTimeScaleByAbility',
   'castByAbility',
+  'castIntroByAbility',
   'castTimeScaleByAbility',
   'castHoldPointSeconds',
   'combatIdleHold',
@@ -554,6 +559,7 @@ describe('character ClipMaps match the shipped GLBs', () => {
         const sources = [
           bodyUrl,
           ...(def.animUrls ?? []).map((url) => visualAssetUrlForGraphics(url, standardMaterials)),
+          ...(def.wocCharacter ? [wocFishingAnimsUrl(def.wocCharacter.fit)] : []),
         ];
         for (const url of new Set(sources)) {
           for (const [clipName, targets] of clipTargetsOf(url)) {

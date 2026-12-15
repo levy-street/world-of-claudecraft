@@ -18,7 +18,7 @@ import { dedup, meshopt } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { animEncoder } from '../woc_character/anim_timeline.mjs';
 import { authorClip } from './author.mjs';
-import { CATALOG, SHIPPED_CLIPS } from './catalog.mjs';
+import { CATALOG, FISHING_CLIPS, SHIPPED_CLIPS } from './catalog.mjs';
 import { rigFromDocument } from './kinematics.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -128,6 +128,18 @@ async function main() {
       sha256: createHash('sha256').update(bytes).digest('hex'),
     };
     console.log(`${fit}: ${clips.length} hand-keyed clips, ${bytes.length} bytes`);
+    if (all) continue;
+    // The fishing clips ship apart, outside the entry set (catalog.mjs FISHING_CLIPS).
+    const fishing = await buildLibrary(await wocRig(io, fit), fit, FISHING_CLIPS);
+    const fishingDest = path.join(output, `woc_fishing_${fit}.glb`);
+    await io.write(fishingDest, fishing.doc);
+    const fishingBytes = fs.readFileSync(fishingDest);
+    report.fits[`fishing_${fit}`] = {
+      clips: fishing.clips,
+      bytes: fishingBytes.length,
+      sha256: createHash('sha256').update(fishingBytes).digest('hex'),
+    };
+    console.log(`${fit}: ${fishing.clips.length} fishing clips, ${fishingBytes.length} bytes`);
   }
   // The report stays out of public/, which deploys verbatim.
   const reports = path.join(ROOT, 'tmp/woc_keyed_anims');

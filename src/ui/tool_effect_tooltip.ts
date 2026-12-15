@@ -41,6 +41,7 @@ const BONUS_KEYS: Record<ToolEffectId, TranslationKey> = {
   artisans_eye: 'hudChrome.professions.toolEffectTooltip.bonus.artisansEye',
   quickening_charm: 'hudChrome.professions.toolEffectTooltip.bonus.quickeningCharm',
   makers_charm: 'hudChrome.professions.toolEffectTooltip.bonus.makersCharm',
+  sunglint_lure: 'hudChrome.professions.toolEffectTooltip.bonus.sunglintLure',
 };
 
 type ToolEffectUse = Extract<ItemUse, { type: 'toolEffect' }>;
@@ -101,9 +102,26 @@ function toolEffectBodyLines(effectId: string): string {
   const baseCharges = formatNumber(def.startingDurability, { maximumFractionDigits: 0 });
   const rarityBonus = formatNumber(RARITY_DURABILITY_BONUS, { maximumFractionDigits: 0 });
   return (
-    tooltipLine('tt-sub', t('hudChrome.professions.toolEffectTooltip.kind')) +
-    tooltipLine('tt-green', t(bonusKey)) +
-    tooltipLine('tt-desc', t('hudChrome.professions.toolEffectTooltip.howToSlot')) +
+    tooltipLine(
+      'tt-sub',
+      t(
+        def.professionId === 'fishing'
+          ? 'hudChrome.professions.toolEffectTooltip.lureKind'
+          : 'hudChrome.professions.toolEffectTooltip.kind',
+      ),
+    ) +
+    tooltipLine(
+      'tt-green',
+      t(bonusKey, { chance: formatNumber(def.bonus * 100, { maximumFractionDigits: 0 }) }),
+    ) +
+    tooltipLine(
+      'tt-desc',
+      t(
+        def.professionId === 'fishing'
+          ? 'hudChrome.professions.toolEffectTooltip.lureHowToSlot'
+          : 'hudChrome.professions.toolEffectTooltip.howToSlot',
+      ),
+    ) +
     tooltipLine(
       'tt-desc',
       t('hudChrome.professions.toolEffectTooltip.charges', {
@@ -111,7 +129,14 @@ function toolEffectBodyLines(effectId: string): string {
         bonus: rarityBonus,
       }),
     ) +
-    tooltipLine('tt-sub', t('hudChrome.professions.toolEffectTooltip.landOnly'))
+    tooltipLine(
+      'tt-sub',
+      t(
+        def.professionId === 'fishing'
+          ? 'hudChrome.professions.toolEffectTooltip.lureOnly'
+          : 'hudChrome.professions.toolEffectTooltip.landOnly',
+      ),
+    )
   );
 }
 

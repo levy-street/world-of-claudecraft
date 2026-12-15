@@ -208,6 +208,7 @@ import type { BoneDialDef } from './bone_dials';
 import type { ChargeGlowSpec } from './charge_glow_core';
 import type { ClipTrackDrops } from './clip_track_drops';
 import type { EyeGlowSpec } from './eye_glow_core';
+import { withFishingClips } from './fishing_pose';
 import type { MeshToggleDef } from './gesture_mesh_toggles';
 import type { GlowPulseSet } from './glow_pulse_core';
 import { NPC_PROP_SET_IDS, type NpcLook, type NpcPropSet, npcLookFor } from './npc_looks';
@@ -374,6 +375,10 @@ export interface ClipMap {
    *  cast differing from the rig's generic channel; the one-shot route in
    *  attackByAbility cannot cover held cast states). */
   castByAbility?: Record<string, string>;
+  /** Per-ability one-shot a cast opens with before its castByAbility loop takes
+   *  over (the fishing cast out, then the wait). Played once on entering the cast;
+   *  the loop follows when it ends, or at once if the cast ends first. */
+  castIntroByAbility?: Record<string, string>;
   /** Playback rate for per-ability cast clips whose authored length must land
    *  its key pose inside the cast window. Also re-applied every frame, since
    *  actions are cached per clip and a clip shared with attackByAbility would
@@ -8105,6 +8110,14 @@ SKINS.player_druid_female = [null, null, null, null, null, null];
 VISUALS.player_shaman_female = wocFemale(VISUALS.player_shaman, WOC_SHAMAN_FEMALE_MANIFEST);
 SKINS.player_shaman_female = [null, null, null, null, null, null];
 
+// Every WOC body fishes the same way whatever its class routes for its spells
+// (fishing_pose.ts): the male defs above and their female twins. The clips come
+// in after the body is built (woc_late_clips.ts), never through animUrls.
+for (const [key, def] of Object.entries(VISUALS)) {
+  if (key.startsWith('player_') && def.wocCharacter)
+    VISUALS[key] = { ...def, clips: withFishingClips(def.clips) };
+}
+
 /** The KayKit def each WOC-bodied class derives its `_modular` fallback from. */
 export const KAYKIT_BASELINES: Partial<Record<PlayerClass, VisualDef>> = {
   warrior: KAYKIT_KNIGHT_WARRIOR,
@@ -8242,6 +8255,12 @@ export const NPC_PROP_ATTACH: Readonly<Record<NpcPropSet, readonly AttachDef[]>>
     { url: `${WEAPONS}/shield_rare_b_ember.glb`, bone: 'handslot.l' },
   ],
   mallet: [{ url: `${WEAPONS}/muster_mallet.glb`, bone: 'handslot.r' }],
+  // The Master Baiter Invitational Master: his rod, and his bucket hat stuck full of
+  // flies on the head bone (scripts/fishing_tournament/build_angler_props_glb.mjs).
+  angler: [
+    { url: `${PROPS}/angler_rod.glb`, bone: 'handslot.r' },
+    { url: `${PROPS}/angler_hat.glb`, bone: 'head', position: [0, 0.09, 0.03] },
+  ],
   // The humanoid enemies' arms (npc_looks.ts, the enemy rows): the outlaws' paired
   // starter daggers, the brutes' axe, and the shadow cults' violet staff and wand.
   daggers: [

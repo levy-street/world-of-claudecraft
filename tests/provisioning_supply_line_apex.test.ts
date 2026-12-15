@@ -1493,8 +1493,8 @@ describe('masterwrought Phase 11h: what it did NOT touch', () => {
         (recipe) =>
           !CRUCIBLE_COLLECTION_RECIPES.includes(recipe) && !FORGEBREAKER_RECIPES.includes(recipe),
       ),
-    ).toHaveLength(175);
-    expect(ALL_RECIPES).toHaveLength(209);
+    ).toHaveLength(176); // + the Sunglint Lure
+    expect(ALL_RECIPES).toHaveLength(210);
     for (const row of APEX_ROWS) {
       expect(requireRecipe(row.id).skillReq, `${row.id} rung`).toBe(row.rung);
     }

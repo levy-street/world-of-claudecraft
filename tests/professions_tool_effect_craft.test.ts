@@ -97,6 +97,7 @@ describe('the craftable set derives from the R9 slot policy (no path mints what 
       'artisans_eye',
       'gatherers_cache',
       'makers_charm',
+      'sunglint_lure', // the rod's own, admitted on fishing alone
     ]);
     expect(
       effectItems.some((def) => def.use.effectId === 'quickening_charm'),

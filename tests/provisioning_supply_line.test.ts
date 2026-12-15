@@ -1011,7 +1011,8 @@ describe('masterwrought R18 and farming D24: the displacement guard', () => {
     // ladder at the counts 11i's retired capstone carried (catfish 4, sturgeon
     // 3, salmon 2, nine fish a craft), so retiring that row cost the line 9 and
     // the three replacements paid 27.
-    expect(totalFor(RAW_COOKING_CATCH_IDS), 'the whole fishing line').toBe(95);
+    // 97: the Sunglint Lure takes two koi.
+    expect(totalFor(RAW_COOKING_CATCH_IDS), 'the whole fishing line').toBe(97);
     // PER CATCH, NOT ONLY THE SUM (qr-11G-FISH, Phase 11g QA). The other three
     // lines above are single ids, so their totals ARE per-id and a reduction
     // cannot hide inside them. The fishing line is seven ids under one number,
@@ -1052,7 +1053,7 @@ describe('masterwrought R18 and farming D24: the displacement guard', () => {
     // the demand arm of tests/gathering_supply_coverage.test.ts for real, since
     // the band-5 catch has no fine grade to substitute through.
     const perCatch: Record<string, number> = {
-      glimmerfin_koi: 8,
+      glimmerfin_koi: 10, // +2 the Sunglint Lure
       raw_bog_eel: 4,
       raw_deepbarb_catfish: 34,
       raw_frostgill_trout: 4,
@@ -1089,7 +1090,7 @@ describe('masterwrought R18 and farming D24: the displacement guard', () => {
     expect(
       Object.values(perCatch).reduce((t, n) => t + n, 0),
       'the per-catch map must account for the whole fishing line',
-    ).toBe(95);
+    ).toBe(97);
     expect(Object.keys(perCatch).sort(), 'every shipped catch is accounted for').toEqual(
       [...RAW_COOKING_CATCH_IDS].sort(),
     );

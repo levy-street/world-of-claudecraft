@@ -117,6 +117,7 @@ import {
 import { WORLD_SEED } from '../../src/sim/world_seed';
 import { runCraft } from '../helpers/enchant_family_cast';
 import { OPEN_FIELD } from '../helpers/open_field';
+import { stockWaterAhead } from '../helpers/stock_water';
 import type { Recorder, Scenario } from './record';
 
 // ----- shared helpers ---------------------------------------------------------
@@ -5230,6 +5231,7 @@ function professionsFishingSession(seed = 1): Scenario {
       const pz = LAKE.z - LAKE.radius - 2;
       teleport(sim, p, LAKE.x, pz);
       p.facing = Math.atan2(0, LAKE.z - pz); // due north, into the vale lake
+      stockWaterAhead(sim, undefined, p);
 
       // Cast: the bite delay is the session's first rng draw.
       startFishing(sim.ctx, p, meta);

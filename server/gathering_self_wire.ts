@@ -15,6 +15,10 @@
 // other self field uses), passed in so the delta-gating stays centralized.
 
 import {
+  type FishedOutSchools,
+  NO_FISHED_OUT_SCHOOLS,
+} from '../src/sim/professions/fishing_schools';
+import {
   HARVEST_PREFERENCE_ALL_TOKEN,
   type HarvestPreference,
   savedHarvestPreference,
@@ -28,6 +32,8 @@ export interface GatheringSelfReaders {
   gatheringProficiencyFor(pid: number): Record<string, number>;
   toolEffectSlotsFor(pid: number): readonly ToolEffectSlotView[];
   harvestPreferenceFor(pid: number): HarvestPreference | null;
+  readonly fishingSchoolState: { wireJson(): string };
+  fishedOutSchoolsFor(pid: number): FishedOutSchools;
 }
 
 /**
@@ -83,5 +89,13 @@ export function appendGatheringSelfWire(
   // snapshot always carries a real value; a malformed persisted preference
   // (the load-refused case) ships as explicit JSON null, never omitted,
   // exactly like the sim's own save encoding never revives it into All.
+  // Schools of fish: the realm-wide list is serialized once per change and the
+  // SAME string is shared by every session, so a steady frame is one string
+  // compare. The pools the viewer has emptied are ids only: how many fish a
+  // pool holds or has left never reaches a client.
+  maybeSerialized('fsch', sim.fishingSchoolState.wireJson());
+  const shares = sim.fishedOutSchoolsFor(pid);
+  if (shares === NO_FISHED_OUT_SCHOOLS) maybeSerialized('fout', '[]');
+  else maybe('fout', shares);
   maybe('hpref', encodeHarvestPreferenceWire(sim.harvestPreferenceFor(pid)));
 }

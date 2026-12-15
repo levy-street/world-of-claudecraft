@@ -14,6 +14,9 @@ export const CURRENCY_IMAGE_IDS: ReadonlySet<string> = new Set([
 
 const CURRENCY_ICON_DIR = '/ui/currency';
 const HEROIC_MARK_IMAGE_URL = '/ui/items/heroic_mark.webp';
+/** The Master Baiter Invitational's token has no coin art of its own: it wears the
+ *  event's emblem, the Catch Basket's committed item art. */
+const TOURNAMENT_TOKEN_IMAGE_URL = '/ui/items/grand_angling_catch_basket.webp';
 
 export function currencyImageUrl(id: string): string | null {
   return CURRENCY_IMAGE_IDS.has(id) ? `${CURRENCY_ICON_DIR}/${id}.webp` : null;
@@ -38,4 +41,8 @@ export function currencyIconHtml(id: string): string {
 
 export function heroicMarkIconHtml(): string {
   return `<img class="currency-inline currency-heroic-mark" src="${HEROIC_MARK_IMAGE_URL}" alt="" draggable="false">`;
+}
+
+export function tournamentTokenIconHtml(): string {
+  return `<img class="currency-inline currency-tournament-token" src="${TOURNAMENT_TOKEN_IMAGE_URL}" alt="" draggable="false">`;
 }

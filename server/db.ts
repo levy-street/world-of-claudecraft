@@ -133,6 +133,8 @@ import { SCHEMA_ADVISORY_LOCK_KEY } from './schema_lock';
 export { recordReferral } from './referral_armour_db';
 
 import { migrateLegacyAccountSocial } from './account_social_migration';
+import { FISHING_TOURNAMENT_SCHEMA } from './fishing_tournament_db';
+import { FISHING_TOURNAMENT_SHOP_SCHEMA } from './fishing_tournament_shop_db';
 import { MEMBERSHIP_TOKEN_RECEIPTS_SCHEMA } from './membership_token_delivery_db';
 import { OAUTH_SCHEMA } from './oauth_db';
 import { runOfflineCharacterSave } from './offline_character_save_db';
@@ -1286,6 +1288,8 @@ export async function ensureSchema(): Promise<void> {
     // Local-recovery reports reference accounts/characters, so their additive
     // schema runs after the core tables under the same boot advisory lock.
     await client.query(UNSTUCK_SCHEMA);
+    // The Master Baiter Invitational's scores and purses reference accounts.
+    await client.query(FISHING_TOURNAMENT_SCHEMA + FISHING_TOURNAMENT_SHOP_SCHEMA);
     // Compact player analytics facts depend on accounts, characters, and
     // play_sessions from the core schema. The tables start empty and collect
     // lifecycle facts prospectively, so boot never runs a production backfill.

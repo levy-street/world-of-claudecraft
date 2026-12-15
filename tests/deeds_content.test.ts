@@ -16,6 +16,7 @@ import { DELVE_SHOPS } from '../src/sim/content/delves/shop';
 import { HEROIC_DUNGEON_TUNING } from '../src/sim/content/dungeon_difficulty';
 import { FARM_CROP_IDS, FARM_CROPS } from '../src/sim/content/farm_crops';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
+import { FISHING_SCHOOL_ZONES, KIT_FISH } from '../src/sim/content/fishing_schools';
 import { HEROIC_BOSS_LOOT } from '../src/sim/content/heroic_loot';
 import { HEROIC_VENDOR_STOCK } from '../src/sim/content/heroic_vendor';
 import {
@@ -93,6 +94,19 @@ const PREFIX_CATEGORY: Record<string, DeedCategory> = {
   hid_: 'hidden',
 };
 
+/** Everything a zone's pools can land: its water's fish, every prized catch, the koi. */
+function catchesOf(zoneId: string): Set<string> {
+  const zone = FISHING_SCHOOL_ZONES[zoneId];
+  if (!zone) return new Set();
+  return new Set([...KIT_FISH[zone.kit], ...zone.prized.map((row) => row.itemId), FISHING_RARE_ID]);
+}
+/** A fish each water never holds. */
+const WRONG_FISH = {
+  eastbrook_vale: 'raw_marsh_pike',
+  mirefen_marsh: 'raw_frostgill_trout',
+  thornpeak_heights: 'raw_river_perch',
+} as const;
+
 describe('audited launch totals (literals: update deliberately with the catalog)', () => {
   it('ships exactly 302 deeds worth 3330 total Renown', () => {
     // Release base (262 / 3145 after the WARFARE lifetime-honor ladder) plus
@@ -153,7 +167,9 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    expect(DEED_ORDER.length).toBe(369);
+    // 370 with the Master Baiter Invitational's bought title Feat (feat_grand_angler,
+    // renown 0, so the Renown sum is unchanged).
+    expect(DEED_ORDER.length).toBe(370);
     expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4010);
   });
 
@@ -207,7 +223,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       // +1 the release's ferry round trip (exp_harbor_to_harbor).
       exploration: 23,
       // +3 Lantern Hall's quartermaster titles (bought for Lantern Seals).
-      feat: 16,
+      feat: 17,
       hidden: 10,
     });
   });
@@ -493,6 +509,8 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'feat_gourdlight_errands',
       'feat_gourdlight_frights',
       'feat_gourdlight_eve_complete',
+      // The Master Baiter Invitational's bought title (renown 0, a Feat).
+      'feat_grand_angler',
     ]);
     expect(DEEDS.dgn_wildheart_basin.renown).toBe(10);
     expect(DEEDS.dgn_wildheart_basin_heroic.renown).toBe(10);
@@ -891,11 +909,12 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // three more, and the Clue Scroll tenth-casket title (Treasure Hunter)
     // one more, and the Drowned Temple lore guide's Witness of the Choir
     // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more.
-    expect(titles.length).toBe(66);
+    // 67 with the Master Baiter Invitational's Master Baiter.
+    expect(titles.length).toBe(67);
     expect(borders.length).toBe(4);
     // Titles and border slugs are unique (one deed per cosmetic).
     const titleTexts = titles.map((d) => (d.reward as { text: string }).text);
-    expect(new Set(titleTexts).size).toBe(66);
+    expect(new Set(titleTexts).size).toBe(67);
     const borderSlugs = borders.map((d) => (d.reward as { slug: string }).slug);
     expect([...borderSlugs].sort()).toEqual([
       'curators_gilt',
@@ -1138,7 +1157,9 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  const FROZEN_CATALOG_SHA256 = '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
+  // The Master Baiter Invitational appends its bought title Feat (feat_grand_angler)
+  // at the tail, re-minted the auditable way (6209fd36... rotated down below).
+  const FROZEN_CATALOG_SHA256 = '450bd4208d3315a63b46e557d4c8cef79b94414a3608eabe624e5556f341098b';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1219,20 +1240,13 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   //
   // The hard Wisp Maze deed now appends after the World PvP title ladder.
   // Stripping it reproduces the previous 325-deed mint.
+  //
+  // The Master Baiter Invitational appends feat_grand_angler after Gourdlight Eve's
+  // ten feats; the previous mint is the Halloween catalog's 6209fd36... literal
+  // (rotated down here), and stripping the one id must reproduce it exactly.
   const PRE_APPEND_CATALOG_SHA256 =
-    'f0b1e522f87715f2ffbf812095ea6fb172aa9116d57c706a9fe65f945b1b482d';
-  const APPENDED_SINCE: readonly string[] = [
-    'feat_gourdlight_guise',
-    'feat_old_thatchgrin',
-    'feat_title_gourdlit',
-    'feat_title_trickster',
-    'feat_title_hollow_grinned',
-    'feat_pumpkin_hunter',
-    'feat_gourdlight_doorsteps',
-    'feat_gourdlight_errands',
-    'feat_gourdlight_frights',
-    'feat_gourdlight_eve_complete',
-  ];
+    '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
+  const APPENDED_SINCE: readonly string[] = ['feat_grand_angler'];
 
   it('the catalog minus the ids appended since the previous mint reproduces the previous digest', () => {
     const appended = new Set(APPENDED_SINCE);
@@ -1243,8 +1257,8 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
     // the ferry round trip. Pin the two predecessors too: an append into a known seat,
     // never a scattered insert or a retro-edit (the digest below proves it).
     expect(DEED_ORDER.slice(-2 - APPENDED_SINCE.length)).toEqual([
-      'feat_guild_hallsworn',
-      'feat_guild_of_lantern_hall',
+      'feat_gourdlight_frights',
+      'feat_gourdlight_eve_complete',
       ...APPENDED_SINCE,
     ]);
     const priorRows = DEED_ORDER.filter((id) => !appended.has(id)).map((id) => {
@@ -1475,12 +1489,14 @@ describe('table shape', () => {
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
     // quartermaster's third title last.
-    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 41]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 17]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER.at(-1)).toBe('feat_gourdlight_eve_complete');
+    // The Master Baiter Invitational's bought title closes the tail behind them.
+    expect(DEED_ORDER[DEED_ORDER.length - 52]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 43]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 18]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 12]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER.at(-2)).toBe('feat_gourdlight_eve_complete');
+    expect(DEED_ORDER.at(-1)).toBe('feat_grand_angler');
   });
 
   it('every entry key matches its id and its prefix matches its category', () => {
@@ -1848,6 +1864,9 @@ describe('trigger references resolve against the real content tables', () => {
       // Reviewed at Gourdlight Eve: the seasonal Feat's trigger is exactly the
       // carved_pumpkin_head item, so naming the Carved Pumpkin Head is right.
       'feat_gourdlight_guise:Carved Pumpkin Head',
+      // Reviewed with the Master Baiter Invitational: the writ the desc names is
+      // exactly the item the Feat's collectItems trigger reads.
+      "feat_grand_angler:Master Baiter's Writ",
       // Reviewed at Gourdlight Eve phase 3: each title Feat is granted by reading
       // exactly the writ its desc names (GOURDLIGHT_TITLE_WRITS maps writ to deed).
       'feat_title_gourdlit:Writ of the Gourdlit',
@@ -1973,12 +1992,12 @@ describe('trigger references resolve against the real content tables', () => {
         expect(rows.length, `${deedId}: ${mark} needs ZONE_FISH rows to ever fire`).toBeGreaterThan(
           0,
         );
-        const drawn = new Set<string>();
-        for (const band of FISHING_TABLES_BY_BAND) {
-          for (const entry of band[zoneId] ?? band.eastbrook_vale) {
-            if (entry.itemId !== null) drawn.add(entry.itemId);
-          }
-        }
+        // Thornpeak holds no pools: its mark follows the mountain fish to colder
+        // water (onFishCaughtForDeeds), so its rows need only be drawn SOMEWHERE.
+        const drawn =
+          zoneId === 'thornpeak_heights'
+            ? new Set(Object.keys(FISHING_SCHOOL_ZONES).flatMap((id) => [...catchesOf(id)]))
+            : catchesOf(zoneId);
         for (const itemId of rows) {
           expect(
             drawn.has(itemId),
@@ -2069,10 +2088,11 @@ describe('trigger references resolve against the real content tables', () => {
       const meta = sim.meta(sim.playerId) as PlayerMeta;
       // markVisited only dirties the evaluation key; the deed evaluator runs
       // in the tick phase, so each probe ticks before reading the grant.
-      onFishCaughtForDeeds(sim.ctx, meta, zoneId, 'raw_marsh_pike'); // a Mirefen fish
+      const kit = FISHING_SCHOOL_ZONES[zoneId].kit;
+      onFishCaughtForDeeds(sim.ctx, meta, zoneId, WRONG_FISH[kit]);
       sim.tick();
       expect(meta.deedsEarned.has(deedId), `${deedId} on a wrong-zone fish`).toBe(false);
-      onFishCaughtForDeeds(sim.ctx, meta, zoneId, 'raw_mirror_trout');
+      onFishCaughtForDeeds(sim.ctx, meta, zoneId, KIT_FISH[kit][0]);
       sim.tick();
       expect(meta.deedsEarned.has(deedId), deedId).toBe(true);
       // Zone-keyed: this zone's catch earned nothing for the sibling zones.
@@ -2161,12 +2181,10 @@ describe('trigger references resolve against the real content tables', () => {
     expect(catchIds.has(FISHING_RARE_ID)).toBe(true);
     let zonesChecked = 0;
     for (const [zoneId, rows] of Object.entries(ZONE_FISH)) {
-      const drawn = new Set<string>();
-      for (const band of FISHING_TABLES_BY_BAND) {
-        for (const entry of band[zoneId] ?? band.eastbrook_vale) {
-          if (entry.itemId && catchIds.has(entry.itemId)) drawn.add(entry.itemId);
-        }
-      }
+      const drawn =
+        zoneId === 'thornpeak_heights'
+          ? new Set<string>(KIT_FISH.thornpeak_heights)
+          : new Set([...catchesOf(zoneId)].filter((id) => catchIds.has(id)));
       expect([...rows].sort(), `ZONE_FISH.${zoneId} vs the cells that zone draws`).toEqual(
         [...drawn].sort(),
       );

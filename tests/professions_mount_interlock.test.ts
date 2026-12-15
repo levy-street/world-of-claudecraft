@@ -16,6 +16,7 @@ import { startFishing } from '../src/sim/professions/fishing';
 import { Sim } from '../src/sim/sim';
 import { type Entity, FISHING_CAST_ID, GATHER_CAST_ID } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { floodWater } from './helpers/stock_water';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 const NODE = GATHER_NODES.find((n) => n.zoneId === 'veiled_hollow' && n.type === 'ore');
@@ -99,6 +100,7 @@ describe('starting a profession cast dismounts, like every other cast', () => {
     for (let i = 0; i < 100 && !p.mountKey; i++) sim.tick();
     expect(p.mountKey).toBe('valorsteed');
     p.facing = Math.atan2(0, LAKE.z - pz);
+    floodWater(sim);
     startFishing(sim.ctx, p, meta);
     expect(p.castingAbility).toBe(FISHING_CAST_ID);
     expect(p.mountKey).toBe('');

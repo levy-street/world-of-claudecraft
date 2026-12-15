@@ -386,6 +386,7 @@ import { APEX_PATTERN_ITEMS } from './content/apex_patterns';
 import { CRUCIBLE_PROFESSION_ITEMS } from './content/crucible_professions';
 import { DELVE_ITEMS } from './content/delves/items';
 import { FARM_PATTERN_ITEMS } from './content/farm_patterns';
+import { TOURNAMENT_MASTER_NPC } from './content/fishing_tournament';
 import { GUILD_CONTRACT_ITEMS } from './content/guild_contracts';
 import { HEROIC_ITEMS, RETIRED_HEROIC_ITEMS } from './content/heroic_loot';
 import { buildHeroicVariants } from './content/heroic_variants';
@@ -605,6 +606,9 @@ export const NPCS: Record<string, NpcDef> = {
   // Gourdlight Eve's keeper (content/gourdlight_eve.ts): a dynamic singleton under a
   // reserved id, raised only while the event runs (seasonal/seasonal_tick.ts).
   ...GOURDLIGHT_EVE_NPCS,
+  // The Master Baiter Invitational Master (content/fishing_tournament.ts): one
+  // dynamic template spawned at four ferry docks under reserved ids.
+  [TOURNAMENT_MASTER_NPC.id]: TOURNAMENT_MASTER_NPC,
 };
 
 // Graveyards + the Spirit Healer: re-exported so the Sim and spirit.ts import the

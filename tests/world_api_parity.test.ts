@@ -467,6 +467,11 @@ export const IWORLD_MEMBERS = [
   // The remembered corpse-harvest preference (Intentional Gathering PR3): a
   // settings read plus its command, never gated on kit/location/combat/cost.
   { name: 'harvestPreference', kind: 'data' },
+  { name: 'fishingSchools', kind: 'data' },
+  { name: 'fishingTournamentBoard', kind: 'method' },
+  { name: 'buyFishingTournamentReward', kind: 'method' },
+  { name: 'changeRodSkin', kind: 'method' },
+  { name: 'fishedOutSchools', kind: 'data' },
   { name: 'setHarvestPreference', kind: 'method' },
   { name: 'recipeList', kind: 'data' },
   { name: 'lastCraftResult', kind: 'data' },
@@ -1031,9 +1036,13 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
-    expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    // + the fish pools (fishingSchools, fishedOutSchools): 473/142/331.
+    // + the Master Baiter Invitational board (fishingTournamentBoard, method): 474/142/332.
+    // + its token shop (buyFishingTournamentReward, method): 475/142/333.
+    // + its rod skins (changeRodSkin, method): 476/142/334.
+    expect(IWORLD_MEMBERS.length).toBe(476);
+    expect(DATA_MEMBERS.length).toBe(142);
+    expect(METHOD_MEMBERS.length).toBe(334);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1112,6 +1121,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'boostWorldQuestGlider',
       'buyBackItem',
       'buyCrucibleVendorItem',
+      'buyFishingTournamentReward',
       'buyGuildCosmetic',
       'buyHeroicVendorItem',
       'buyItem',
@@ -1125,6 +1135,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'castAbilityOn',
       'cfg',
       'changeMountSkin',
+      'changeRodSkin',
       'changeSkin',
       'changeWeaponSkin',
       'characterProfile',
@@ -1214,6 +1225,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'farmPatches',
       'feedPet',
       'ferryView',
+      'fishedOutSchools',
+      'fishingSchools',
+      'fishingTournamentBoard',
       'forfeitCardDuel',
       'friendAdd',
       'friendRemove',
@@ -1580,6 +1594,8 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'factionCurrencies',
       'factions',
       'farmPatches',
+      'fishedOutSchools',
+      'fishingSchools',
       'gatheringGoal',
       'gatheringProficiency',
       'guildBankInfo',
@@ -1701,6 +1717,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'boostWorldQuestGlider',
       'buyBackItem',
       'buyCrucibleVendorItem',
+      'buyFishingTournamentReward',
       'buyGuildCosmetic',
       'buyHeroicVendorItem',
       'buyItem',
@@ -1712,6 +1729,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'castAbilityBySlot',
       'castAbilityOn',
       'changeMountSkin',
+      'changeRodSkin',
       'changeSkin',
       'changeWeaponSkin',
       'characterProfile',
@@ -1775,6 +1793,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'farmNowMs',
       'feedPet',
       'ferryView',
+      'fishingTournamentBoard',
       'forfeitCardDuel',
       'friendAdd',
       'friendRemove',
@@ -2622,6 +2641,8 @@ const FACET_PROFESSIONS = [
   'nodeRespawnSeconds',
   'harvestNode',
   'harvestPreference',
+  'fishingSchools',
+  'fishedOutSchools',
   'setHarvestPreference',
   'recipeList',
   'lastCraftResult',
@@ -2656,6 +2677,9 @@ const FACET_PROFESSIONS = [
   'clearGatheringGoal',
   'swapPerfectingRanks',
   'perfectingSwapInfo',
+  'fishingTournamentBoard',
+  'buyFishingTournamentReward',
+  'changeRodSkin',
 ] as const satisfies readonly (keyof IWorldProfessions)[];
 type _ExhaustProfessions = AssertNever<
   Exclude<keyof IWorldProfessions, (typeof FACET_PROFESSIONS)[number]>
@@ -2886,9 +2910,9 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // the dungeon objectives tracker's dungeonRun (one data member); the tavern
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
-    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), plus fishingTournamentBoard.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(476);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(476);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

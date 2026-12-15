@@ -191,6 +191,14 @@ const KNOWN_CODES = [
   'woc_market.stepup_wallet_mismatch',
   'woc_market.stepup_binding_mismatch',
   'woc_market.stepup_signature_invalid',
+  'fishing_tournament.unknown_reward',
+  'fishing_tournament.not_in_world',
+  'fishing_tournament.not_at_master',
+  'fishing_tournament.insufficient_tokens',
+  'fishing_tournament.already_owned',
+  'fishing_tournament.busy',
+  'fishing_tournament.failed',
+  'fishing_tournament.not_owned',
 ];
 
 // The parametric contract pins: the matcher

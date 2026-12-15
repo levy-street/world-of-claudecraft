@@ -35,6 +35,9 @@ export interface AnimState {
    *  alone is true for a hunter's tame_beast (6s) and revive_pet (3s) as well
    *  as Long Draw. Display-only; never gates gameplay. */
   castingAbility?: string | null;
+  /** The worn tournament rod skin (Entity.rodSkinId) the fishing rod draws as,
+   *  or null for the plain rod. Display-only. */
+  rodSkinId?: string | null;
   /** Channeling a self-centered whirl such as Bladestorm. This wins over the
    *  generic cast and locomotion poses. */
   spinning?: boolean;

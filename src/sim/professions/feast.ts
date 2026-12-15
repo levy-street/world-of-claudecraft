@@ -195,7 +195,7 @@ export interface FeastState {
  *  can never collide at the same number. `== null` on purpose, the null
  *  tolerance the untagged `??` form had: a typed host never writes null,
  *  but an untyped one must not key 'character:null'. */
-export function feastOwnerKey(meta: PlayerMeta): string {
+export function feastOwnerKey(meta: Pick<PlayerMeta, 'characterId' | 'entityId'>): string {
   return meta.characterId == null ? `entity:${meta.entityId}` : `character:${meta.characterId}`;
 }
 

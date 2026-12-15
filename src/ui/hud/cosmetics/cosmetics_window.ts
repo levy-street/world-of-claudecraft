@@ -1,6 +1,7 @@
 // The Cosmetics window painter: a cold window on the shared shell where a
 // player manages what the account owns and what this character wears (mount
-// skins, Season 1 Armory weapon skins, the Combat Mech chromas). Every read
+// skins, Season 1 Armory weapon skins, Master Baiter Invitational rod skins, the
+// Combat Mech chromas). Every read
 // and every change crosses the IWorld seam; the painter owns no optimistic
 // state of its own (both worlds mutate synchronously and the identity wire
 // reconciles). The card decisions live in cosmetics_view.ts (pure), the
@@ -11,10 +12,13 @@
 
 import { audio } from '../../../game/audio';
 import { buddyDef } from '../../../sim/content/buddies';
+import { rodSkinsFromRewards } from '../../../sim/content/fishing_tournament';
 import { skinnableWeaponTypesFor } from '../../../sim/content/weapon_skin_rules';
 import type { IWorld } from '../../../world_api';
+import { userFacingApiError } from '../../api_error_i18n';
 import { markDialogRoot } from '../../dialog_root';
 import { esc } from '../../esc';
+import { tournamentPurse } from '../../fishing_tournament_purse';
 import {
   captureFocusKey,
   findFocusKey,
@@ -56,6 +60,11 @@ export interface CosmeticsWindowDeps {
    *  host with no store window (a harness) gets an inert Preview and an
    *  unguarded close path rather than a throw. The Hud always has one. */
   store(): CosmeticsPreviewHost | null;
+  /** The error toast for a refused change (a rod skin the account no longer owns). */
+  showError?(text: string): void;
+  /** Wall clock (ms) for the purse refresh throttle; injected so this painter
+   *  reaches no clock itself. A host without one reads the purse once. */
+  now?(): number;
 }
 
 export interface CosmeticsPreviewHost {
@@ -146,6 +155,8 @@ export class CosmeticsWindow {
         : [],
       mechChromaIds: c.mechChromaIds,
       wornMech: { catalog: p?.skinCatalog ?? 'class', skin: p?.skin ?? 0 },
+      ownedRodSkins: rodSkinsFromRewards(tournamentPurse.owned),
+      wornRodSkin: p?.rodSkinId ?? null,
     };
   }
 
@@ -161,12 +172,20 @@ export class CosmeticsWindow {
     const focusKey = captureFocusKey(el);
     const s = this.snapshot();
     this.lastSig = cosmeticsSig(s);
+    // Rod-skin ownership is account state read over REST (the tournament board):
+    // refresh it (throttled) while that tab shows; a change repaints via the sig.
+    if (this.tab === 'rods') {
+      tournamentPurse.refresh(this.deps.world(), this.deps.now?.() ?? 0, () =>
+        this.refreshIfChanged(),
+      );
+    }
     const strip = cosmeticsTabStrip(
       this.tab,
       {
         buddies: t('hudChrome.collections.tabs.buddies'),
         mounts: t('hudChrome.cosmetics.tabMounts'),
         skins: t('hudChrome.cosmetics.tabSkins'),
+        rods: t('hudChrome.cosmetics.tabRods'),
         mech: t('hudChrome.cosmetics.tabMech'),
       },
       t('hudChrome.cosmetics.tabsLabel'),
@@ -247,6 +266,15 @@ export class CosmeticsWindow {
         break;
       case 'detach-skin':
         w.changeWeaponSkin(null, action.weaponType);
+        break;
+      // Rod skins are account state behind a REST write: repaint when it lands
+      // (the worn look arrives on the player entity's identity wire).
+      case 'wear-rod':
+      case 'takeoff-rod':
+        void w.changeRodSkin(action.kind === 'wear-rod' ? action.id : null).then((result) => {
+          if (!result.ok) this.deps.showError?.(userFacingApiError({ code: result.code }));
+          this.render();
+        });
         break;
       case 'wear-mech':
         w.changeSkin(action.index, 'mech');

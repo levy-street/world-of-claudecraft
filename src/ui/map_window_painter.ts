@@ -49,6 +49,7 @@ import { dungeonDisplayName, riftFloorLabel, zoneDisplayName, zonePoiLabel } fro
 import { drawFerryPortMapMarker } from './ferry_port_map_painter';
 import { drawHillMapMarker, drawMapSkull } from './hill_map_marker_painter';
 import { formatNumber } from './i18n';
+import { drawFishSchoolMarker } from './map_fish_school_marker';
 import {
   EMPTY_MAP_MARKER_ART,
   gatherMarkerArtId,
@@ -1226,8 +1227,12 @@ export class MapWindowPainter {
           : profile === 'compact'
             ? 'mapGatherCooldownCompact'
             : 'mapGatherCooldown';
-      const sprite = this.markerArt.sprite(gatherMarkerArtId(node.type), sizeId);
       const size = MAP_MARKER_SIZES[sizeId];
+      if (node.type === 'fish') {
+        drawFishSchoolMarker(ctx, node.mx, node.my, size, node, colors.outline);
+        continue;
+      }
+      const sprite = this.markerArt.sprite(gatherMarkerArtId(node.type), sizeId);
       if (sprite) {
         ctx.drawImage(sprite, Math.round(node.mx - size / 2), Math.round(node.my - size / 2));
       } else {

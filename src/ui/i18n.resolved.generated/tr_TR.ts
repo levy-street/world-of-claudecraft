@@ -3541,6 +3541,72 @@ export const tr_TR: EnTranslations = {
       "takeAllAria": "Hepsini al: {item}",
       "tooltip": "Çantanda yer kaplamadan sınırsız sayıda Hatıra Kafatası tutar. Çantalarında olduğu sürece yağmaladığın kafatasları doğrudan içine gider. Kafatası koymak veya çıkarmak için çantalarındaki simgesine tıkla."
     },
+    "fishingTournament": {
+      "eventName": "Master Baiter Invitational",
+      "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatOver": "The heat ended before you landed that fish.",
+      "species": {
+        "spritefin_darter": "Spritefin Darter",
+        "ribbonback_bream": "Ribbonback Bream",
+        "crowned_kingjaw": "Crowned Kingjaw"
+      },
+      "poolName": "Tournament Pool",
+      "poolHint": "Any rod, any skill. Carry a Catch Basket to fish here.",
+      "tab": "Fishing Tournament",
+      "rowCurrent": "Current score",
+      "rowWinners": "Latest winners",
+      "rowOverall": "Overall scoreboard",
+      "liveHeat": "Heat {heat} of 3 is running: {time} left.",
+      "weekendSoFar": "Weekend of {date}: best heat per angler so far. Next heat: {time}.",
+      "nextHeat": "Next heat: {time}.",
+      "schedule": "Three one-hour heats on the first and third Saturday of every month. Your best heat counts; tokens are paid when the weekend ends.",
+      "winnersOf": "Weekend of {date}, {count} anglers.",
+      "noWinners": "No tournament has been decided yet.",
+      "noScores": "No fish landed yet.",
+      "noOverall": "Nobody has earned tokens yet.",
+      "colPlace": "Place",
+      "colAngler": "Angler",
+      "colWeight": "Weight",
+      "colTokens": "Tokens",
+      "colWins": "Wins",
+      "pounds": "{weight} lb",
+      "yourPlace": "You: place {place}",
+      "yourTokens": "Your tournament tokens: {count}",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
+      "shopPrice": "{count} tokens",
+      "shopOwned": "Owned",
+      "shopBuy": "Buy",
+      "shopBuyAria": "Buy {item} for {count} tokens",
+      "shopMail": "Your reward arrives by mail at any mailbox.",
+      "shopVisit": "Visit Hollis Reedwater at any ferry dock to spend your tokens.",
+      "shopRealmOnly": "Tournament tokens are kept on the realm. Log in to spend them.",
+      "shopBought": "Bought! Your reward is on its way by mail.",
+      "shopBoughtSkin": "Bought! Wear it here or from the Cosmetics window.",
+      "shopTitle": "Tournament Rewards",
+      "shopConfirm": "Confirm: {count} tokens",
+      "shelfRods": "Fishing Rods",
+      "shelfGoods": "Lures and Titles",
+      "shelfSkins": "Rod Skins",
+      "skinsNote": "A rod skin changes the look of the rod you hold while fishing, for every character on your account.",
+      "rodSkins": {
+        "gilded_reel": "Gilded Reel",
+        "osmium_glowreel": "Osmium Glowreel",
+        "emberdrake_rod": "Emberdrake Rod",
+        "cogwound_rod": "Cogwound Rod",
+        "sweetheart_rod": "Sweetheart Rod"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "A gold rod with a gold spool reel. Now and then a glint runs up the blank.",
+        "osmium_glowreel": "A ringed osmium spool on a pale blank, wrapped in a faint violet glow.",
+        "emberdrake_rod": "A drake's eye ringed with talons on the reel, and lava veins in a red cross-hatched grip.",
+        "cogwound_rod": "Three cogs rocking in a steel housing, with riveted bands and brass collars.",
+        "sweetheart_rod": "A heart-shaped reel that softly beats, on a pink wrapped grip."
+      },
+      "gossipRewards": "Tournament rewards"
+    },
     "warfareShop": {
       "gossipOption": "Harp Setlerine Göz At",
       "gossipOptionAria": "{name} tarafından sunulan Harp seti dükkanına göz at",
@@ -3616,6 +3682,8 @@ export const tr_TR: EnTranslations = {
       "honorNote": "Savaş alanları, arena ve dünya görevleri",
       "delveMarkNote": "Tamamlanan Delve'ler",
       "wocTokenNote": "Bağlı cüzdan bakiyesi",
+      "tournamentToken": "Tournament Token",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Bağlı cüzdan yok",
       "wocPreview": "Ön izleme bakiyesi, henüz doğrulanmadı",
       "lifetime": "Yaşamboyu {amount}",
@@ -6074,6 +6142,24 @@ export const tr_TR: EnTranslations = {
       "harvestLineQty": "Yüzersiniz: {name} x{qty}.",
       "harvestSpecimenLine": "Ayrıca {name} elde edersiniz.",
       "catchLine": "Çekiyorsunuz: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Bir şey yemi aldı!",
       "gotAwayLine": "Kaçtı gitti.",
       "earlyReelLine": "Çok erken çektin. Henüz hiçbir şey yemi almamıştı.",
@@ -6117,7 +6203,8 @@ export const tr_TR: EnTranslations = {
         "mining": "Çantanızdaki kazmayı sallamak için Madencilik {skill} becerisine ihtiyacınız var.",
         "logging": "Çantanızdaki baltayı sallamak için Ağaç kesme {skill} becerisine ihtiyacınız var.",
         "herbalism": "Çantanızdaki orağı kullanmak için Bitkicilik {skill} becerisine ihtiyacınız var.",
-        "farming": "Çantandaki çapayı savurmak için Çiftçilik {skill} gerekir."
+        "farming": "Çantandaki çapayı savurmak için Çiftçilik {skill} gerekir.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "En iyi aletinizi iş başına koymak için {skill} toplama becerisine ihtiyacınız var.",
       "toolTierUnmetCorpse": "En iyi malzemeleri kurtarmak için {tier}. kademe toplama aracına ihtiyacınız var.",
@@ -6387,7 +6474,8 @@ export const tr_TR: EnTranslations = {
         "gatherersCache": "Toplayıcının Zulası",
         "artisansEye": "Ustanın Gözü",
         "quickeningCharm": "Yaylanma Tılsımı",
-        "makersCharm": "Ustanın Tılsımı"
+        "makersCharm": "Ustanın Tılsımı",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Alet tılsımı",
@@ -6395,11 +6483,15 @@ export const tr_TR: EnTranslations = {
           "gatherersCache": "Şarjlıyken hasat başına +1 verim.",
           "artisansEye": "Şarjlıyken hasat derecesini 1 alet kademesi yükseltir.",
           "quickeningCharm": "Tetiklediği düğüm yeniden oluşma süresini kısaltır.",
-          "makersCharm": "Yüklüyken hasat başına +2 verim veya çiftçilik aletinde +1."
+          "makersCharm": "Yüklüyken hasat başına +2 verim veya çiftçilik aletinde +1.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Meslekler penceresinden bir madencilik, ağaç kesme, bitkicilik ya da çiftçilik aletine yuvala. Yuvalandığında tüketilir.",
         "charges": "Sıradan bir alette {base} şarjla başlar (her nadirlik kademesinde +{bonus}).",
         "landOnly": "Olta kamışlarına yuvalanmaz.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Bunu bir toplama aletine yuvalamak için Meslekler'i aç."
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const tr_TR: EnTranslations = {
       "tabMounts": "Binekler",
       "tabSkins": "Görünümler",
       "tabMech": "Mek",
+      "tabRods": "Rod Skins",
       "buddyActive": "Çağrıldı",
       "buddyDrag": "Eylem çubuğuna sürükle",
       "legend": "Hesap: her karakter paylaşır. Karakter: yalnızca bu karakter.",
@@ -7330,7 +7423,9 @@ export const tr_TR: EnTranslations = {
       "skinsEmpty": "Henüz silah görünümün yok. WOC Mağazasını ziyaret et.",
       "skinsApplyHint": "Bu görünümü uygulamak için bir {type} kuşan.",
       "mechIntro": "Combat Mech bu karakterin bedeninin yerini alır. Aynı anda bir renk varyantı giyilir.",
-      "mechEmpty": "Henüz Combat Mech renk varyantın yok."
+      "mechEmpty": "Henüz Combat Mech renk varyantın yok.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
+      "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
       "title": "Yadigârlık",
@@ -8067,6 +8162,16 @@ export const tr_TR: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "Geçersiz girdi."
+    },
+    "fishing_tournament": {
+      "unknown_reward": "That reward is not sold here.",
+      "not_in_world": "Enter the world on this realm to spend tournament tokens.",
+      "not_at_master": "Stand by Hollis Reedwater at a ferry dock to spend tournament tokens.",
+      "insufficient_tokens": "You do not have enough tournament tokens.",
+      "already_owned": "Your account already owns that reward.",
+      "busy": "A purchase is already under way. Try again in a moment.",
+      "failed": "The purchase could not be completed. Try again later.",
+      "not_owned": "Buy that rod skin from Hollis Reedwater first."
     },
     "guilds": {
       "invalid_roster_name": "Geçersiz lonca adı.",
@@ -15652,6 +15757,8 @@ export const tr_TR: EnTranslations = {
         "readyOre": "Toplanmaya hazır cevher damarı",
         "readyWood": "Kesilmeye hazır ağaç kümesi",
         "readyHerb": "Toplanmaya hazır ot öbeği",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Toplanmaya hazır cevher damarı, alet kullanılamıyor",
         "readyLockedWood": "Kesilmeye hazır ağaç kümesi, alet kullanılamıyor",
         "readyLockedHerb": "Toplanmaya hazır ot öbeği, alet kullanılamıyor",
@@ -20779,6 +20886,15 @@ export const tr_TR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Toplayıcının Zulası"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
+      },
+      "grand_angling_catch_basket": {
+        "name": "Catch Basket"
+      },
+      "grand_angler_writ": {
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Zanaatkârın Gözü"
@@ -27165,6 +27281,11 @@ export const tr_TR: EnTranslations = {
         "title": "Kabak Işığı Bekçisi",
         "greeting": "Kabaklar yakıldı, fenerler asıldı; demek ki Kabak Işığı Gecesi geldi. Doğudere, Bataklık Köprüsü ve Yüksek Gözcü halkının kapısını çal ve şu sözleri söyle: şeker mi, şaka mı? Çoğu sana şeker verir. Birkaçı sana şaka yapar. Şekerleri tezgâhlarımdan herhangi birine getir; karşılığında giyecek bir şey veririm."
       },
+      "tournament_master": {
+        "name": "Hollis Reedwater",
+        "title": "Tournament Master",
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+      },
       "reeve_ottoline": {
         "name": "Vali Ottoline",
         "title": "Lanternmere Valisi",
@@ -30697,6 +30818,11 @@ export const tr_TR: EnTranslations = {
         "sender": "Kuzgun Postası",
         "subject": "Üyelik jetonun",
         "body": "Satın aldığın jeton ektedir. Hesabına 30 günlük üyelik eklemek için kullan veya başka maceracıyla takas et."
+      },
+      "tournament_reward_delivery": {
+        "sender": "Hollis Reedwater",
+        "subject": "Your tournament reward",
+        "body": "Well fished! Here is what you bought with your tournament tokens. See you at the next heat."
       },
       "membership_annual_reward": {
         "sender": "Kuzgun Postası",

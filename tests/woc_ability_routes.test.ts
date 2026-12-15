@@ -174,7 +174,12 @@ describe('WOC player ability routes', () => {
       cast: clips.cast,
       attackByAbility: clips.attackByAbility ?? {},
       castByAbility: clips.castByAbility ?? {},
-    }).toEqual(ROUTES[cls]);
+    }).toEqual({
+      ...ROUTES[cls],
+      // Every class fishes the same way (render/characters/fishing_pose.ts).
+      castByAbility: { ...ROUTES[cls].castByAbility, fishing: 'Woc_Fish_Wait' },
+    });
+    expect(clips.castIntroByAbility).toEqual({ fishing: 'Woc_Fish_Cast' });
   });
 
   it.each(Object.keys(ROUTES))('the female %s body shares the male routes', (cls) => {

@@ -272,7 +272,7 @@ describe('items.useItem', () => {
     expect(meta.pendingSkinRank).not.toBeNull();
   });
 
-  it('fishing routes to ctx.startFishing (in town it reports needing water, pole not consumed)', () => {
+  it('fishing routes to ctx.startFishing (in town it reports needing a pool, pole not consumed)', () => {
     const sim = makeWorld();
     const { pid } = vendorPlayer(sim);
     const ctx = ctxOf(sim);
@@ -281,7 +281,7 @@ describe('items.useItem', () => {
 
     items.useItem(ctx, 'simple_fishing_pole', pid);
     const errs = errorTexts(sim.drainEvents());
-    expect(errs.some((t) => /fishable water/.test(t))).toBe(true);
+    expect(errs.some((t) => /shoal or school of fish/.test(t))).toBe(true);
     expect(sim.countItem('simple_fishing_pole', pid)).toBe(1); // a tool is not consumed
   });
 });

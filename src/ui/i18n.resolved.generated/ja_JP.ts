@@ -3541,6 +3541,72 @@ export const ja_JP: EnTranslations = {
       "takeAllAria": "すべて取り出す：{item}",
       "tooltip": "バッグ枠を使わず任意の数の戦利品の頭蓋を保持します。バッグに入れている間、拾った頭蓋は直接ここに入ります。バッグ内でクリックすると保管または取り出せます。"
     },
+    "fishingTournament": {
+      "eventName": "グランド釣り大会",
+      "catchLine": "{name}（{weight}ポンド）を釣り上げ、放流した。今回の合計：{total}ポンド。",
+      "heatStart": "グランド釣り大会の第{heat}ヒート（全3回）が始まった！釣り籠を持って、これから1時間どの魚群でも釣ろう。",
+      "heatEnd": "グランド釣り大会の第{heat}ヒート（全3回）が終わった。",
+      "heatEndScored": "グランド釣り大会の第{heat}ヒート（全3回）が終わった。合計{total}ポンドで{place}位だった。",
+      "heatOver": "魚を釣り上げる前にヒートが終わってしまった。",
+      "species": {
+        "spritefin_darter": "スプライトフィン・ダーター",
+        "ribbonback_bream": "リボンバック・ブリーム",
+        "crowned_kingjaw": "クラウンド・キングジョー"
+      },
+      "poolName": "大会の魚群",
+      "poolHint": "竿もスキルも問わない。釣り籠を持っていればここで釣りができる。",
+      "tab": "釣り大会",
+      "rowCurrent": "現在のスコア",
+      "rowWinners": "最新の優勝者",
+      "rowOverall": "総合ランキング",
+      "liveHeat": "第{heat}ヒート（全3回）開催中：残り{time}。",
+      "weekendSoFar": "{date}の週末：釣り人ごとの最高ヒート（暫定）。次のヒート：{time}。",
+      "nextHeat": "次のヒート：{time}。",
+      "schedule": "毎月第1・第3土曜日に1時間のヒートを3回開催。最高のヒートが記録となり、トークンは週末の終わりに支払われる。",
+      "winnersOf": "{date}の週末、参加者{count}人。",
+      "noWinners": "まだ大会の結果は出ていない。",
+      "noScores": "まだ誰も魚を釣っていない。",
+      "noOverall": "まだ誰もトークンを獲得していない。",
+      "colPlace": "順位",
+      "colAngler": "釣り人",
+      "colWeight": "重さ",
+      "colTokens": "トークン",
+      "colWins": "優勝",
+      "pounds": "{weight}ポンド",
+      "yourPlace": "あなた：{place}位",
+      "yourTokens": "あなたの大会トークン：{count}",
+      "basketTooltip": "バッグに入れておくとグランド釣り大会に参加できる。釣った魚はすべて計量して放流するので、籠には何も入らない。",
+      "shopPrice": "トークン{count}枚",
+      "shopOwned": "所持済み",
+      "shopBuy": "Buy",
+      "shopBuyAria": "{item}をトークン{count}枚で購入",
+      "shopMail": "報酬はどの郵便箱でも受け取れる。",
+      "shopVisit": "トークンを使うには、渡し場のホリス・リードウォーターを訪ねよう。",
+      "shopRealmOnly": "大会トークンはレルムに保管されている。使うにはログインすること。",
+      "shopBought": "購入した！報酬は郵便で届く。",
+      "shopBoughtSkin": "購入した！ここかコスメティックウィンドウで装着しよう。",
+      "shopTitle": "大会の報酬",
+      "shopConfirm": "確定：トークン{count}枚",
+      "shelfRods": "釣り竿",
+      "shelfGoods": "ルアーと称号",
+      "shelfSkins": "釣り竿スキン",
+      "skinsNote": "釣り竿スキンは、釣りの間に持つ竿の見た目をアカウントの全キャラクターで変える。",
+      "rodSkins": {
+        "gilded_reel": "金張りのリール",
+        "osmium_glowreel": "オスミウムの光るリール",
+        "emberdrake_rod": "残り火竜の竿",
+        "cogwound_rod": "歯車巻きの竿",
+        "sweetheart_rod": "恋人の竿"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "金のスプールリールを付けた金の竿。ときおり竿先へきらめきが走る。",
+        "osmium_glowreel": "淡い竿に輪の入ったオスミウムのスプール。かすかな紫の光に包まれている。",
+        "emberdrake_rod": "リールに鉤爪で囲まれた竜の目、赤い網目のグリップに溶岩の筋。",
+        "cogwound_rod": "鋼のハウジングで揺れる三つの歯車に、鋲打ちの帯と真鍮の留め輪。",
+        "sweetheart_rod": "やさしく脈打つハート形のリールに、ピンクの巻きグリップ。"
+      },
+      "gossipRewards": "大会の報酬"
+    },
     "warfareShop": {
       "gossipOption": "ウォーフェアセットを見る",
       "gossipOptionAria": "{name}のウォーフェアセット商店を見る",
@@ -3616,6 +3682,8 @@ export const ja_JP: EnTranslations = {
       "honorNote": "戦場、闘技場、ワールドクエスト",
       "delveMarkNote": "完了したデルブ",
       "wocTokenNote": "連携済みウォレットの残高",
+      "tournamentToken": "大会トークン",
+      "tournamentTokenNote": "グランド釣り大会。ホリス・リードウォーターで使える",
       "walletNotLinked": "ウォレット未連携",
       "wocPreview": "プレビュー残高（未検証）",
       "lifetime": "累計 {amount}",
@@ -6074,6 +6142,24 @@ export const ja_JP: EnTranslations = {
       "harvestLineQty": "{name}を{qty}個剥ぎ取った。",
       "harvestSpecimenLine": "さらに{name}を得た。",
       "catchLine": "{name}を釣り上げた",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "鏡マス",
+          "raw_bog_eel": "沼ウナギ",
+          "raw_stonescale_carp": "石鰭コイ",
+          "raw_deepbarb_catfish": "深棘ナマズ",
+          "raw_hollowgill_sturgeon": "空エラチョウザメ",
+          "raw_stillmere_salmon": "静湖サケ"
+        },
+        "shoal": "{fish}の小さな群れ",
+        "school": "{fish}の大群",
+        "rich": "小さな群れの2倍の魚がいる",
+        "regular": "普通：{fish}",
+        "prized": "珍魚：{fish}",
+        "rod": "ティア{tier}の釣り竿が必要",
+        "skill": "釣り{skill}が必要",
+        "empty": "ここの魚はすべて釣り尽くしました"
+      },
       "biteLine": "何かが食いついた！",
       "gotAwayLine": "逃げられてしまった。",
       "earlyReelLine": "巻き上げるのが早すぎた。まだ何も食いついていなかった。",
@@ -6117,7 +6203,8 @@ export const ja_JP: EnTranslations = {
         "mining": "バッグにある採掘ピッケルを振るうには採掘{skill}が必要です。",
         "logging": "バッグにある伐採斧を振るうには伐採{skill}が必要です。",
         "herbalism": "バッグにある薬草鎌を扱うには薬草学{skill}が必要です。",
-        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。"
+        "farming": "バッグにある農耕鍬を振るうには農耕{skill}が必要です。",
+        "fishing": "ここで釣るには釣り{skill}が必要です。"
       },
       "wieldUnmetCorpse": "最高の道具を使いこなすには採集スキル{skill}が必要です。",
       "toolTierUnmetCorpse": "最高の素材を回収するにはティア{tier}の採集道具が必要です。",
@@ -6387,7 +6474,8 @@ export const ja_JP: EnTranslations = {
         "gatherersCache": "採集者の貯蔵袋",
         "artisansEye": "職人の眼",
         "quickeningCharm": "早戻りの護符",
-        "makersCharm": "匠のお守り"
+        "makersCharm": "匠のお守り",
+        "sunglintLure": "日映えのルアー"
       },
       "toolEffectTooltip": {
         "kind": "道具用の護符",
@@ -6395,11 +6483,15 @@ export const ja_JP: EnTranslations = {
           "gatherersCache": "充填中は採集ごとに産出+1。",
           "artisansEye": "充填中は収穫の品質がツール1段階ぶん上がる。",
           "quickeningCharm": "発動した資源ノードの再生タイマーを短縮する。",
-          "makersCharm": "充填中は採集ごとに産出+2、農具では+1。"
+          "makersCharm": "充填中は採集ごとに産出+2、農具では+1。",
+          "sunglintLure": "チャージがある間、かかった普通の魚は{chance}%の確率で珍魚になります。群れにいる珍魚の数には含まれません。"
         },
         "howToSlot": "専門技能ウィンドウから採掘・伐採・薬草学・農耕のツールに装着する。装着すると消費される。",
         "charges": "コモン品質のツールでは{base}回の充填から始まる（レア度が1段階上がるごとに+{bonus}回）。",
         "landOnly": "釣り竿には装着できない。",
+        "lureKind": "釣り用ルアー",
+        "lureHowToSlot": "専門技能ウィンドウで釣り竿に取り付けます。取り付けると消費されます。",
+        "lureOnly": "釣り竿専用。普通の魚がかかるたび、成否にかかわらずチャージを1消費します。珍魚、日映えの錦鯉、がらくたでは消費しません。",
         "openProfessions": "専門技能ウィンドウを開き、採集ツールに装着しよう。"
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const ja_JP: EnTranslations = {
       "tabMounts": "マウント",
       "tabSkins": "スキン",
       "tabMech": "メカ",
+      "tabRods": "釣り竿スキン",
       "buddyActive": "召喚中",
       "buddyDrag": "アクションバーへドラッグ",
       "legend": "アカウント：全キャラクターで共有。キャラクター：このキャラクターのみ。",
@@ -7330,7 +7423,9 @@ export const ja_JP: EnTranslations = {
       "skinsEmpty": "武器スキンをまだ所持していません。WOCストアをご覧ください。",
       "skinsApplyHint": "{type}を装備するとこのスキンを適用できます。",
       "mechIntro": "コンバットメカはこのキャラクターの身体を置き換えます。装着できるクロマは一度に一つです。",
-      "mechEmpty": "コンバットメカのクロマをまだ所持していません。"
+      "mechEmpty": "コンバットメカのクロマをまだ所持していません。",
+      "rodsIntro": "釣りの間に持つ竿の見た目。見た目だけで、釣果はバッグの竿で決まる。釣り竿スキンはグランド釣り大会のトークンで手に入る。",
+      "rodSkinShop": "ホリス・リードウォーターが販売"
     },
     "reliquary": {
       "title": "聖遺物庫",
@@ -8067,6 +8162,16 @@ export const ja_JP: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "入力が無効です。"
+    },
+    "fishing_tournament": {
+      "unknown_reward": "その報酬はここでは売っていない。",
+      "not_in_world": "大会トークンを使うには、このレルムのワールドに入ること。",
+      "not_at_master": "大会トークンを使うには、渡し場のホリス・リードウォーターのそばに立つこと。",
+      "insufficient_tokens": "大会トークンが足りない。",
+      "already_owned": "そのアカウントはすでにこの報酬を持っている。",
+      "busy": "別の購入を処理中だ。少し待ってからもう一度試してほしい。",
+      "failed": "購入を完了できなかった。後でもう一度試してほしい。",
+      "not_owned": "まずホリス・リードウォーターからその釣り竿スキンを買おう。"
     },
     "guilds": {
       "invalid_roster_name": "ギルド名が無効です。",
@@ -15652,6 +15757,8 @@ export const ja_JP: EnTranslations = {
         "readyOre": "採掘可能な鉱脈",
         "readyWood": "採集可能な木材",
         "readyHerb": "採集可能な薬草",
+        "fishSchool": "魚の群れ",
+        "closedFishSchool": "魚の群れ（釣れません）",
         "readyLockedOre": "採掘可能な鉱脈、道具未解放",
         "readyLockedWood": "採集可能な木材、道具未解放",
         "readyLockedHerb": "採集可能な薬草、道具未解放",
@@ -20779,6 +20886,15 @@ export const ja_JP: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "採集者の貯蔵袋"
+      },
+      "sunglint_lure": {
+        "name": "日映えのルアー"
+      },
+      "grand_angling_catch_basket": {
+        "name": "釣り籠"
+      },
+      "grand_angler_writ": {
+        "name": "グランドアングラーの証書"
       },
       "artisans_eye": {
         "name": "職人の眼"
@@ -27165,6 +27281,11 @@ export const ja_JP: EnTranslations = {
         "title": "ゴードライトの番人",
         "greeting": "カボチャに火が灯り、ランタンも吊るされた。ゴードライトの宵が来たのね。イーストブルック、フェンブリッジ、ハイウォッチの町の人の戸を叩いて、あの言葉を言いなさい。トリック・オア・トリート。たいていはお菓子をくれるけど、いたずらをする人もいるわ。お菓子を持ってきてくれたら、身につけるものと交換してあげる。"
       },
+      "tournament_master": {
+        "name": "ホリス・リードウォーター",
+        "title": "大会主催者",
+        "greeting": "グランド釣り大会は毎月第1・第3土曜日だ！釣り籠を持っていれば、釣った魚はすべて記録になる。"
+      },
       "reeve_ottoline": {
         "name": "代官オトリーヌ",
         "title": "ランタンミアの代官",
@@ -30697,6 +30818,11 @@ export const ja_JP: EnTranslations = {
         "sender": "レイヴンポスト",
         "subject": "メンバーシップトークンのお届け",
         "body": "購入したトークンを同封しました。使用するとアカウントのメンバーシップ期間に30日が追加されます。ほかの冒険者と取引することもできます。"
+      },
+      "tournament_reward_delivery": {
+        "sender": "ホリス・リードウォーター",
+        "subject": "大会の報酬",
+        "body": "よく釣ったな！大会トークンで買った品を同封する。次のヒートで会おう。"
       },
       "membership_annual_reward": {
         "sender": "レイヴンポスト",

@@ -21,6 +21,8 @@
 // drives directly; the per-call cost is bounded by the memoized helpers in
 // raid_reset.ts (each recomputes at most once per minute / per window).
 
+import type { HostHeat } from '../src/sim/fishing_tournament/state';
+import { hostTournamentHeatAt } from './fishing_tournament_calendar';
 import {
   dailyResetRemainingSec,
   eventLeadDayKey,
@@ -44,6 +46,9 @@ export interface SimCalendarSink {
   // The seasonal event the calendar says runs now (src/sim/seasonal/); optional so
   // a sink that has no seasonal state (an older harness) is simply not fed it.
   seasonal?: { hostEventId: string | null };
+  // The Master Baiter Invitational heat the calendar says runs now
+  // (src/sim/fishing_tournament/), optional for the same reason.
+  fishingSchoolState?: { tournament: { hostHeat: HostHeat | null } };
 }
 
 /** Read once per process: the operator's SEASONAL_EVENT_WINDOWS, else the defaults. */
@@ -58,5 +63,8 @@ export function feedRealmCalendar(sim: SimCalendarSink, nowMs: number, zone: str
   if (sim.seasonal) {
     seasonalWindows ??= configuredSeasonalWindows();
     sim.seasonal.hostEventId = activeSeasonalEventAt(nowMs, seasonalWindows);
+  }
+  if (sim.fishingSchoolState) {
+    sim.fishingSchoolState.tournament.hostHeat = hostTournamentHeatAt(nowMs);
   }
 }

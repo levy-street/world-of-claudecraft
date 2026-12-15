@@ -245,6 +245,21 @@ export function setMountSkin(ctx: SimContext, pid: number, skinId: string | null
   return true;
 }
 
+/** The offline Sim's own wear-or-remove of a mount skin: the account must own
+ *  it (bought, collectible reins, or the mount itself) before setMountSkin runs. */
+export function changeOwnMountSkin(ctx: SimContext, pid: number, skinId: string | null): void {
+  const meta = ctx.players.get(pid);
+  const owned = ctx.accountCosmetics;
+  if (
+    skinId !== null &&
+    !owned.mountSkinIds.includes(skinId) &&
+    !owned.collectibleMountSkinIds?.includes(skinId) &&
+    !(meta && mountOwned(meta, skinId))
+  )
+    return;
+  setMountSkin(ctx, pid, skinId);
+}
+
 export function summonMountItem(ctx: SimContext, pid: number, key: string): boolean {
   const meta = ctx.players.get(pid);
   const e = ctx.entities.get(pid);

@@ -1,3 +1,4 @@
+import { TOURNAMENT_MASTER_NPC_ID } from '../../../sim/content/fishing_tournament';
 import { isGuildServiceNpc } from '../../../sim/content/highwatch_guild';
 import { isOnProvingShore } from '../../../sim/content/proving_shore';
 import { DELVES, ITEMS, NPCS, QUESTS } from '../../../sim/data';
@@ -115,6 +116,8 @@ export interface QuestDialogControllerDeps {
   /** The World Quest taskmaster's board: the map window with its rail unfolded. */
   openWorldQuestBoard(): void;
   openDelveBoard(npcId: number): void;
+  /** The Master Baiter Invitational Master's rewards: the K window's tab. */
+  openFishingTournament?(): void;
   openCardDuel(): void;
   onOpenChange(open: boolean): void;
   voice: {
@@ -693,6 +696,10 @@ export class QuestDialogController {
       const label = delve ? this.deps.text.delveName(delve.id) : t('delveUi.board.openDelve');
       html += `<button type="button" class="qd-list-item ui-btn ui-btn--plate" data-delve-board="1" aria-label="${esc(t('delveUi.board.openDelveAria', { name: npcName }))}"><span class="gold">${svgIcon('skull')}</span> ${esc(label)}</button>`;
     }
+    if (npc.templateId === TOURNAMENT_MASTER_NPC_ID) {
+      const label = t('hudChrome.fishingTournament.gossipRewards');
+      html += `<button type="button" class="qd-list-item ui-btn ui-btn--plate" data-ft-rewards="1" aria-label="${esc(label)}"><span class="gold">${svgIcon('questlog')}</span> ${esc(label)}</button>`;
+    }
     if (hasCardMaster) {
       html += `<button type="button" class="qd-list-item ui-btn ui-btn--plate" data-card-duel="1" aria-label="${esc(t('cardDuel.title'))}"><span class="gold">&#9824;</span> ${esc(t('cardDuel.title'))}</button>`;
     }
@@ -729,6 +736,10 @@ export class QuestDialogController {
     this.bindRoute('[data-market]', this.deps.openMarket);
     this.bindRoute('[data-world-quest-board]', this.deps.openWorldQuestBoard);
     this.bindRoute('[data-delve-board]', () => this.deps.openDelveBoard(npc.id));
+    this.bindRoute('[data-ft-rewards]', () => {
+      this.close();
+      this.deps.openFishingTournament?.();
+    });
     // A dungeon guide's answer goes straight to the world (the sim validates
     // it; his reply arrives as his own line), then the dialog closes with the
     // trap's own focus restore, like the husk trade.

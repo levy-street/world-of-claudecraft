@@ -339,6 +339,8 @@ import { blockFctAmountText } from './fct_core';
 import { fctSpawnShape } from './fct_event';
 import { FctPainter } from './fct_painter';
 import { ferryBellHomeNoteToOpen, writeEastbrookGuidanceChoice } from './ferry_bell_home_note';
+import { presentFishingEvent } from './fishing_event_feedback';
+import { catchBasketTooltipLines } from './fishing_tournament_basket_tooltip';
 import { FocusManager, type FocusTrapHandle } from './focus_manager';
 import { captureFocusKey, restoreFirstEnabled } from './focus_restore';
 import { FocusTargetsController } from './focus_targets_controller';
@@ -506,6 +508,7 @@ import { DungeonTrackerPainter } from './hud/dungeon/dungeon_tracker_painter';
 import { createFinderSurfaces } from './hud/expeditions';
 import { factionRewardTooltipLines } from './hud/faction_reward_tooltip_view';
 import { FiestaController } from './hud/fiesta/fiesta_controller';
+import { TournamentShopWindow } from './hud/fishing_tournament';
 import { GuildBoardWindow } from './hud/guild_board';
 import { GuildHallWindow } from './hud/guild_hall';
 import { buildHillBarView, HillBar } from './hud/hill';
@@ -2493,6 +2496,7 @@ export class Hud {
       openMarket: () => this.openMarket(),
       openWorldQuestBoard: () => this.mapSidebarCollapse.openBoard(),
       openDelveBoard: (npcId) => this.openDelveBoard(npcId),
+      openFishingTournament: () => this.tournamentShopWindow.open(),
       openCardDuel: () => this.toggleCardDuel(),
       onOpenChange: (open) => this.onQuestDialogStateChange?.(open),
       voice: {
@@ -3802,6 +3806,9 @@ export class Hud {
         break;
       case 'rift-forge-window':
         this.riftForgeWindow.close();
+        break;
+      case 'ft-shop-window':
+        this.tournamentShopWindow.close();
         break;
       case 'daily-rewards-window':
         this.dailyRewardsWindow.close();
@@ -5485,6 +5492,8 @@ export class Hud {
     closeOthers: () => this.closeOtherWindows('#cosmetics-window'),
     hideTooltip: () => this.hideTooltip(),
     store: () => this.dailyRewardsWindow,
+    showError: (text) => this.showError(text),
+    now: () => Date.now(),
     ...this.windowFocus('#cosmetics-window'),
   });
   private readonly reliquaryWindow = new ReliquaryWindow({
@@ -5866,6 +5875,17 @@ export class Hud {
     onVisibilityChange: () => this.syncAnyWindowOpenState(),
     itemTooltip: (item, instance?: ItemInstancePayload) => this.itemTooltip(item, true, instance),
     attachTooltip: (el, html) => this.attachTooltip(el, html),
+  });
+  // The Tournament Master's shop (src/ui/hud/fishing_tournament/): opened by his
+  // "Tournament rewards" gossip row; what Master Baiter Invitational tokens buy.
+  private readonly tournamentShopWindow = new TournamentShopWindow({
+    root: () => $('#ft-shop-window'),
+    world: () => this.sim,
+    closeOthers: () => this.closeOtherWindows('#ft-shop-window'),
+    ...this.windowFocus('#ft-shop-window'),
+    onVisibilityChange: () => this.syncAnyWindowOpenState(),
+    hideTooltip: () => this.hideTooltip(),
+    ...this.presentationBag,
   });
   // The $WOC Exchange is online-only, browser web + website desktop. Its
   // launcher stays hidden until main.ts attaches hooks; a denied non-native
@@ -6549,7 +6569,7 @@ export class Hud {
     if (item.kind === 'recipe')
       html += recipePatternTooltipLines(item, this.sim.craftingIdentity, card);
     html += feastTooltipLines(item);
-    html += skullBagTooltipLines(item);
+    html += skullBagTooltipLines(item) + catchBasketTooltipLines(item);
     html += seasonalItemTooltipLines(item); // seasonal event toys (seasonal_item_tooltip.ts)
     // Quest story block (related quest, progress, rules, orphaned). Replaces the
     // old plain "Quest Item" desc that doubled the kind line.
@@ -6888,6 +6908,7 @@ export class Hud {
     this.noticeboardPopup.relocalize();
     this.realmBuilderPopup.relocalize();
     this.guildBoardWindow.relocalize();
+    this.tournamentShopWindow.relocalize();
     this.riftForgeWindow.relocalize();
     // The ring latches its page indicator on the page/count pair; dropping the
     // latch relabels it on the next paint (mobile layouts only build the ring).
@@ -11759,64 +11780,20 @@ export class Hud {
           }
           break;
         }
-        case 'fishingResult': {
-          // Reel-in feedback line (Professions 2.0), colored by the
-          // caught item's quality. Identical on every graphics tier (player
-          // feedback is never profile-gated). This is the ONLY line for the
-          // catch grant, and the reel cue (the splash-and-crank of the landed
-          // reel) its only cue: the grant hub's 'loot' event is emitted both
-          // silent and callerLogs for a landed catch (see fishing.ts
-          // completeFishing), which is what stopped a catch printing three
-          // lines and playing two cues (#2430).
-          this.log(
-            t('hudChrome.gathering.catchLine', {
-              name: grantItemToken(ev.itemId),
-            }),
-            QUALITY_COLOR[ev.quality],
-          );
-          audio.fishReel();
+        case 'fishingResult':
+        case 'fishingTournament':
+        case 'fishingBite':
+        case 'fishingGotAway':
+        case 'fishingEarlyReel':
+        case 'fishingEmptyHook':
+          // Lines, self-notes and cues: fishing_event_feedback.ts.
+          presentFishingEvent(ev, {
+            log: (text, color) => this.log(text, color),
+            selfNote: (text) => this.showSelfNote(text),
+            reelCue: () => audio.fishReel(),
+            biteCue: () => audio.fishBite(),
+          });
           break;
-        }
-        case 'fishingBite': {
-          // The hidden seeded bite fired (Professions 2.0). The cue
-          // rides the ALWAYS-AUDIBLE play() arm (timing/affordance: the reel
-          // window is running, so it must never be silenced by the feedback
-          // toggle), the bobber flips into its bite state via the renderer's
-          // own handleEvent arm, and this localized line keeps the moment
-          // visible in the log so it is never sound-only (accessibility).
-          this.log(t('hudChrome.gathering.biteLine'), HUD_LOG.CUE);
-          audio.fishBite();
-          break;
-        }
-        case 'fishingGotAway': {
-          // The reel window closed unanswered (Professions 2.0): a
-          // localized line only, NO cue (a miss costs nothing and a cue every
-          // missed bite would spam an AFK-adjacent moment); the bobber sinks
-          // out on its own as the cast ends.
-          this.log(t('hudChrome.gathering.gotAwayLine'), PROF_LOG_MISS);
-          break;
-        }
-        case 'fishingEarlyReel': {
-          // The angler reeled in before the bite (the spam-click fix): the
-          // line teaches the mechanic (wait for the bite), in the gotAwayLine
-          // register: grey, log only, NO cue (an early reel costs nothing,
-          // and a spammer would turn a cue into noise).
-          this.log(t('hudChrome.gathering.earlyReelLine'), PROF_LOG_MISS);
-          break;
-        }
-        case 'fishingEmptyHook': {
-          // Empty-hook feedback (the UX pass): this reel was CORRECTLY
-          // timed, so the press earns the reel cue (the timing
-          // confirmation) and an FCT self-note beside the sim's own grey
-          // "No fish are biting." line; without them a perfect press and a
-          // missed window read identically at the waterline. The absent
-          // catch line and loot ding are what say "empty", so nothing more
-          // stacks (the #2430 one-cue rule holds: this outcome and
-          // fishingResult are mutually exclusive).
-          this.showSelfNote(t('hudChrome.gathering.emptyHookNote'));
-          audio.fishReel();
-          break;
-        }
         case 'farmPlanted':
         case 'farmHarvested':
         case 'farmWithered':

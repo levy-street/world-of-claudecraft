@@ -35,6 +35,7 @@ import { routes as desktopLoginRoutes } from '../desktop_login_routes';
 import { routes as discordRoutes } from '../discord';
 import { routes as discordQueuePingsRoutes } from '../discord_queue_pings';
 import { routes as epicRoutes } from '../epic';
+import { routes as fishingTournamentRoutes } from '../fishing_tournament';
 import { routes as githubRoutes } from '../github';
 import { routes as guildRosterRoutes } from '../guild_roster';
 import { routes as internalRoutes } from '../internal';
@@ -162,6 +163,7 @@ export const apiRoutes: readonly RouteDef[] = [
   ...wocMarketRoutes,
   ...guildRosterRoutes,
   ...worldQuestLeaderboardRoutes,
+  ...fishingTournamentRoutes,
   // new:endpoint spreads appear above this line (npm run new:endpoint)
 ];
 

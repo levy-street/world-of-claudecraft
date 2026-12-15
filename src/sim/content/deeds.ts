@@ -994,7 +994,7 @@ export const DEEDS: Record<string, DeedDef> = {
   chr_peaks_glimmer_cast: {
     id: 'chr_peaks_glimmer_cast',
     name: 'Cold Water, Colder Light',
-    desc: 'Catch a fish from the Glimmermere.',
+    desc: 'Catch a Frostgill Trout or a Slatefin Carp.',
     category: 'chronicle',
     renown: 5,
     trigger: { kind: 'visit', markId: 'fish:thornpeak_heights' },
@@ -4120,6 +4120,20 @@ export const DEEDS: Record<string, DeedDef> = {
     trigger: { kind: 'visits', markIds: [...GOURDLIGHT_EVE_MARKS] },
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
+  },
+  // The Master Baiter Invitational's title (content/fishing_tournament.ts), appended at
+  // the tail: bought with tournament tokens as the Master Baiter's Writ, so it is a
+  // Feat (never a Book-completion requirement) and pays NO Renown (a purchase is not
+  // a deed of skill; the luck-deed rule's reasoning applies the same way).
+  feat_grand_angler: {
+    id: 'feat_grand_angler',
+    name: 'Master Baiter',
+    desc: "Obtain a Master Baiter's Writ from the Tournament Master with tournament tokens.",
+    category: 'feat',
+    renown: 0,
+    trigger: { kind: 'collectItems', itemIds: ['grand_angler_writ'] },
+    feat: true,
+    reward: { kind: 'title', text: 'Master Baiter' },
   },
 };
 

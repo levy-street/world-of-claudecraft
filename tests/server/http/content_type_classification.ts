@@ -157,6 +157,8 @@ export const API_CONTENT_TYPE: Readonly<Record<string, ContentTypeClass>> = {
   '/api/deeds/rarity': PROBLEM_JSON,
   '/api/realm-builder': PROBLEM_JSON,
   '/api/world-quests/leaderboard': PROBLEM_JSON,
+  '/api/fishing-tournament': PROBLEM_JSON,
+  '/api/fishing-tournament/buy': PROBLEM_JSON,
   '/api/guilds/roster': PROBLEM_JSON,
   '/api/reliquary/rarity': PROBLEM_JSON,
   '/api/deeds/broadcasts': PROBLEM_JSON,

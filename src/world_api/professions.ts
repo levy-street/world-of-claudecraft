@@ -1,7 +1,13 @@
 import type {
+  FishingTournamentBoard,
+  FishingTournamentBuyResult,
+  FishingTournamentRodSkinResult,
+} from '../sim/fishing_tournament/board';
+import type {
   CommissionOrderScope,
   CommissionOrderStatus,
 } from '../sim/professions/commission_order';
+import type { FishedOutSchools, FishingSchoolView } from '../sim/professions/fishing_schools';
 import type { MaterialRarity } from '../sim/professions/gathering';
 import type { GatheringGoalView } from '../sim/professions/gathering_goal_types';
 import type { HarvestPreference } from '../sim/professions/harvest_preference';
@@ -318,6 +324,26 @@ export interface IWorldProfessions {
   // (no bonus, no charge; the harvest itself proceeds). The sim re-validates
   // everything server-side; an 'always' slot ignores the flag entirely.
   harvestNode(nodeId: string, confirmEffectUse?: boolean): WorldInteractionOutcome;
+  /** Every live school of fish on the realm (professions/fishing_schools.ts):
+   *  the same list for every viewer, online from the shared `fsch` key. */
+  readonly fishingSchools: readonly FishingSchoolView[];
+  /** The live schools the LOCAL viewer has emptied, by id. How many fish a school
+   *  holds or has left is never readable. Online the `fout` self-delta. */
+  readonly fishedOutSchools: FishedOutSchools;
+  /** The Master Baiter Invitational board (sim/fishing_tournament/board.ts): latest
+   *  winners, the all-time scoreboard and the current score, for the K window's
+   *  Fishing Tournament tab. Online a REST read (GET /api/fishing-tournament);
+   *  offline only the live heat of the local world. Never rejects. */
+  fishingTournamentBoard(): Promise<FishingTournamentBoard>;
+  /** Spend tournament tokens at a Tournament Master (the board's shop line says
+   *  whether the viewer may): online a REST write (POST /api/fishing-tournament/buy);
+   *  the reward arrives by mail. Offline it always refuses. Never rejects. */
+  buyFishingTournamentReward(rewardId: string): Promise<FishingTournamentBuyResult>;
+  /** Wear (skinId) or take off (null) a rod skin the account bought in the token
+   *  shop: account wide, drawn on the rod held while fishing (the player entity's
+   *  `rodSkinId`). Online a REST write (POST /api/fishing-tournament/rod-skin);
+   *  offline it always refuses (no tokens off the realm). Never rejects. */
+  changeRodSkin(skinId: string | null): Promise<FishingTournamentRodSkinResult>;
   // The remembered corpse-harvest preference (Intentional Gathering PR3, src/sim/
   // professions/harvest_preference.ts): which material a corpse harvest
   // concentrates on, or the `{ kind: 'all' }` spread (the default). `null` is

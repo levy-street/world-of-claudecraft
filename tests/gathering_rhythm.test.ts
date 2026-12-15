@@ -61,6 +61,7 @@ import {
   GATHER_CAST_ID,
 } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { floodWater } from './helpers/stock_water';
 
 const NODE = GATHER_NODES[0]; // ore_eastbrook_1, tier 1
 const NODE_MATERIAL = nodeMaterialFor(NODE.type, NODE.zoneId);
@@ -81,6 +82,7 @@ function teleportToValeShore(sim: Sim): void {
   const pz = LAKE.z - LAKE.radius - 2;
   teleportTo(sim, LAKE.x, pz);
   sim.player.facing = Math.atan2(0, LAKE.z - pz);
+  floodWater(sim);
 }
 
 function teleportOntoNode(sim: Sim, pid: number, nodeId: string): void {
@@ -331,6 +333,7 @@ describe('hidden-state wire invariant', () => {
       };
     };
     const server = new GameServer();
+    floodWater(server.sim);
     const fcA = fakeWs();
     const fcB = fakeWs();
     const join = (fc: FakeClient, id: number, name: string): ClientSession => {

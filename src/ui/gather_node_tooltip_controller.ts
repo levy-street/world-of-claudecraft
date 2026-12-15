@@ -21,6 +21,7 @@
 
 import type { GatheringProfessionId } from '../sim/content/professions';
 import { ITEMS } from '../sim/data';
+import type { FishingSchoolView } from '../sim/professions/fishing_schools';
 import { NODE_HARVEST_TABLE } from '../sim/professions/gathering';
 import { canGatherTier } from '../sim/professions/tools';
 import { minWieldRequirementToWork } from '../sim/professions/wield_gate';
@@ -28,6 +29,8 @@ import type { GatherNodeDef, GatherNodeType } from '../sim/types';
 import type { IWorld } from '../world_api';
 import { clockSeconds } from './clock_seconds_core';
 import { esc } from './esc';
+import { fishingSchoolTooltipHtml } from './hud/professions/fishing_school_tooltip';
+import { schoolByMarkerId } from './hud/professions/fishing_school_view';
 import {
   buildGatherNodeTooltip,
   type GatherNodeTooltipModel,
@@ -230,8 +233,8 @@ export function attachGatherNodeHoverTooltip(
   // hud_perf_budget gate contracts it per tick under this file's
   // documented allowance; its body cuts at paintAt, whose writes elide
   // whole on unchanged HTML.
-  const armRefresh = (model: GatherNodeTooltipModel): void => {
-    if (model.state !== 'cooldown') {
+  const armRefresh = (model: GatherNodeTooltipModel | FishingSchoolView): void => {
+    if (!('state' in model) || model.state !== 'cooldown') {
       clearRefresh();
       return;
     }
@@ -241,7 +244,7 @@ export function attachGatherNodeHoverTooltip(
         clearRefresh();
         return;
       }
-      const next = buildGatherNodeTooltip(world, lastPaint.nodeId);
+      const next = modelFor(lastPaint.nodeId);
       if (next === null) {
         hide();
         return;
@@ -249,6 +252,10 @@ export function attachGatherNodeHoverTooltip(
       paintAt(next, lastPaint.nodeId, lastPaint.x, lastPaint.y);
     }, RESPAWN_TICK_MS);
   };
+
+  // A hovered school of fish shares this listener, box and cadence.
+  const modelFor = (id: string): GatherNodeTooltipModel | FishingSchoolView | null =>
+    schoolByMarkerId(world, id) ?? buildGatherNodeTooltip(world, id);
 
   // Only ever hide the shared box when THIS module painted it (the
   // hideMapAreaTip idiom), so an unrelated owner's tooltip is never wiped.
@@ -261,14 +268,22 @@ export function attachGatherNodeHoverTooltip(
   };
 
   let lastHtml = '';
-  const paintAt = (model: GatherNodeTooltipModel, nodeId: string, x: number, y: number): void => {
+  const paintAt = (
+    model: GatherNodeTooltipModel | FishingSchoolView,
+    nodeId: string,
+    x: number,
+    y: number,
+  ): void => {
     // Write elision on the tick path (the fix-round review): the 1 Hz
     // refresh below re-enters here, and when the rendered HTML did not
     // move (an untimed line, a sub-second world change) the innerHTML
     // rebuild AND both forced reads are skipped whole. A fresh hover
     // repaints regardless (`!shown`); a same-content pointer glide keeps
     // the box where it was, which the +14/-10 offsets make imperceptible.
-    const html = gatherNodeTooltipHtml(model);
+    const html =
+      'prizedItemId' in model
+        ? fishingSchoolTooltipHtml(world, model)
+        : gatherNodeTooltipHtml(model);
     // `display === 'none'` self-heals the shared-box case: if another owner
     // blanked #tooltip through hud.hideTooltip while our tip was up, an
     // unchanged-HTML tick must still repaint rather than skip (an inline
@@ -310,7 +325,7 @@ export function attachGatherNodeHoverTooltip(
     // mob/player tooltip in the fixed corner slot); only a bare node shows.
     const nodeId =
       pickEntity(ev.clientX, ev.clientY) === null ? pickGatherNode(ev.clientX, ev.clientY) : null;
-    const model = nodeId !== null ? buildGatherNodeTooltip(world, nodeId) : null;
+    const model = nodeId !== null ? modelFor(nodeId) : null;
     if (model === null || nodeId === null) {
       hide();
       return;

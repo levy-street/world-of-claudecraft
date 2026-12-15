@@ -21,10 +21,17 @@
 // and every deny arm is draw-free.
 
 import { isActionLockingFormAuraKind } from '../combat/forms';
-import { FISHING_RARE_ID, FISHING_TABLES_BY_BAND, isRawCookingCatch } from '../content/items';
+import { fishingKitForZone } from '../content/fishing_schools';
+import {
+  FISHING_RARE_ID,
+  FISHING_TABLES_BY_BAND,
+  type FishingEntry,
+  isRawCookingCatch,
+} from '../content/items';
 import { DEEPFEN_SHALLOWS_LAKE } from '../content/zone2';
 import { ITEMS, zoneAt } from '../data';
 import { onFishCaughtForDeeds } from '../deeds';
+import { landTournamentCatch, tournamentCastAllowed } from '../fishing_tournament/catch';
 import { gatheredMaterialSources } from '../material_gatherer';
 import { forceDismount } from '../mounts';
 import { PLAYER_SWIM_DEPTH } from '../pathfind';
@@ -38,10 +45,20 @@ import {
   type ItemDef,
   isConsuming,
 } from '../types';
-import { groundHeight, isInWaterBody, waterLevel } from '../world';
+import { groundHeight, isInWaterBody, waterLevel, waterLevelAt } from '../world';
 import { type FishingCatchBand, fishingCatchBandFor, fishingRodBandFor } from './fishing_bands';
+import {
+  type FishingSchool,
+  schoolAt,
+  schoolCatchFor,
+  schoolRodTier,
+  schoolShareFor,
+  schoolSkillRequired,
+  spendSchoolShare,
+} from './fishing_schools';
 import { rodTierRequiredForZone } from './fishing_zones';
 import { queueGatheringGrant } from './gathering';
+import { fishingLureChance, spendFishingLure } from './lures';
 import {
   bestOwnedGatherToolTier,
   canGatherTier,
@@ -337,6 +354,30 @@ export function firstFishableSampleAhead(
   return null;
 }
 
+/** The first facing-forward ring sample that drops the line into a school, or
+ *  null. Unlike the walk above it accepts any water a school can live in, the
+ *  open sea's shallows included: the school, not the footprint, is what makes
+ *  water fishable. The bobber anchors through this same function. */
+export function firstSchoolSampleAhead<T extends { x: number; z: number }>(
+  schools: readonly T[],
+  x: number,
+  z: number,
+  facing: number,
+  seed: number,
+): { x: number; z: number; water: number; school: T } | null {
+  const sin = Math.sin(facing);
+  const cos = Math.cos(facing);
+  for (const d of FISHING_SAMPLE_DISTANCES) {
+    const sx = x + sin * d;
+    const sz = z + cos * d;
+    const school = schoolAt(schools, sx, sz);
+    if (!school) continue;
+    const water = waterLevelAt(sx, sz, seed);
+    if (groundHeight(sx, sz, seed) < water - SWIM_DEPTH) return { x: sx, z: sz, water, school };
+  }
+  return null;
+}
+
 function isAtDeepfenShallowsFishingSpot(p: Entity): boolean {
   const d = Math.hypot(p.pos.x - DEEPFEN_SHALLOWS_LAKE.x, p.pos.z - DEEPFEN_SHALLOWS_LAKE.z);
   return d <= DEEPFEN_SHALLOWS_LAKE.radius + DEEPFEN_FISHING_SHORE_MARGIN;
@@ -485,9 +526,24 @@ export function startFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void
     });
     return;
   }
-  const probe = firstFishableSampleAhead(p.pos.x, p.pos.z, p.facing, ctx.cfg.seed);
+  // The Codfather is the one fish that lives outside the schools: its quest
+  // names the Deepfen Shallows, so an angler on it works that lake's open water
+  // first. A school surfacing there must never lock them out of their own quest.
+  const questWater = shouldCatchCodfather(ctx, p, meta)
+    ? firstFishableSampleAhead(p.pos.x, p.pos.z, p.facing, ctx.cfg.seed)
+    : null;
+  const cast = questWater
+    ? null
+    : firstSchoolSampleAhead(
+        [...ctx.fishingSchools.schools.values()],
+        p.pos.x,
+        p.pos.z,
+        p.facing,
+        ctx.cfg.seed,
+      );
+  const probe = questWater ?? cast;
   if (!probe) {
-    ctx.error(meta.entityId, 'You need to face fishable water.');
+    ctx.error(meta.entityId, 'You need to face a shoal or school of fish.');
     return;
   }
   // Zone rod gate (D9, the skill-versus-spot axis): each zone's water names
@@ -524,8 +580,18 @@ export function startFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void
   // today because the probe walk accepts declared water bodies only and
   // every lake is in the overworld, so the water check above refuses first.
   // Author fishable water inside an instance and this needs a real answer.
-  const probeZoneId = zoneAt(probe.x, probe.z).id;
-  const requiredRodTier = rodTierRequiredForZone(probeZoneId);
+  //
+  // A SCHOOL asks for the rod and the skill of its prized catch, the same rung
+  // of the same ladder, whatever zone it surfaced in. A Master Baiter Invitational
+  // pool asks for neither: only a Catch Basket (fishing_tournament/catch.ts).
+  const probeZoneId = cast ? cast.school.zoneId : zoneAt(probe.x, probe.z).id;
+  const tournamentPool = cast?.school.heatId ? cast.school : null;
+  if (tournamentPool && !tournamentCastAllowed(ctx, meta, tournamentPool)) return;
+  const requiredRodTier = tournamentPool
+    ? 1
+    : cast
+      ? schoolRodTier(cast.school.prizedItemId)
+      : rodTierRequiredForZone(probeZoneId);
   const ownedRodTier = bestOwnedGatherToolTier(meta.inventory, 'fishing', ITEMS);
   if (!canGatherTier(ownedRodTier, requiredRodTier)) {
     ctx.emit({
@@ -536,6 +602,25 @@ export function startFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void
       requiredTier: requiredRodTier,
     });
     return;
+  }
+  if (cast && !tournamentPool) {
+    const requiredSkill = schoolSkillRequired(cast.school.prizedItemId);
+    if ((meta.gatheringProficiency.fishing ?? 0) < requiredSkill) {
+      ctx.emit({
+        type: 'gatherDenied',
+        pid: meta.entityId,
+        surface: 'fishing',
+        professionId: 'fishing',
+        requiredTier: requiredRodTier,
+        wieldProficiency: requiredSkill,
+      });
+      return;
+    }
+    const share = schoolShareFor(cast.school, meta);
+    if (share.regular + share.prized <= 0) {
+      ctx.error(meta.entityId, 'You have caught all the fish here.');
+      return;
+    }
   }
   // Casting a line is a deliberate action and breaks stealth (rng-free),
   // AFTER every deny arm above: a refused attempt never reveals the player.
@@ -563,6 +648,10 @@ export function startFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void
   p.queuedCastAim = null;
   p.queuedCastTargetId = null;
   p.fishCastZoneId = probeZoneId;
+  // Pinned beside the zone: a school that despawns under a live line still pays
+  // that line.
+  if (cast) ctx.fishingSchools.casts.set(p.id, cast.school);
+  else ctx.fishingSchools.casts.delete(p.id);
   ctx.emit({
     type: 'castStart',
     entityId: p.id,
@@ -574,13 +663,16 @@ export function startFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void
   // rod pulling the max down only. Stored in TICKS on hidden Entity state
   // (ceil, the lockpick deadline precedent), NEVER on castTotal/castRemaining:
   // those broadcast in dynamicFields and must carry no bite information.
-  const effMax = fishBiteMaxSecFor(ownedRodTier);
+  // Every tournament angler waits on the plain pole's clock.
+  const effMax = fishBiteMaxSecFor(tournamentPool ? 1 : ownedRodTier);
   const delaySec = FISH_BITE_DELAY_MIN_SEC + ctx.rng.next() * (effMax - FISH_BITE_DELAY_MIN_SEC);
   p.fishBiteAtTick = ctx.tickCount + Math.ceil(delaySec / DT);
   p.fishReelDeadlineTick = 0;
 }
 
 export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void {
+  const school: FishingSchool | null = ctx.fishingSchools.casts.get(p.id) ?? null;
+  ctx.fishingSchools.casts.delete(p.id);
   if (shouldCatchCodfather(ctx, p, meta)) {
     // Deliberately NOT capacity-gated: this once-ever quest catch is guarded
     // to a single copy by shouldCatchCodfather, and losing it to full bags
@@ -589,6 +681,11 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     // material yield (it pays no proficiency and returns before the catch
     // path below), so it carries no provenance.
     ctx.addItem(THE_CODFATHER_ITEM_ID, 1, meta.entityId);
+    return;
+  }
+  // A tournament pool: catch and release, scored by weight, nothing else.
+  if (school?.heatId) {
+    landTournamentCatch(ctx, p, meta, school);
     return;
   }
   // The catch depends on which zone's water you're fishing and how skilled you
@@ -628,7 +725,7 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
   // The zone the rod gate validated, pinned at cast start; the position
   // fallback keeps direct test/parity drives (no startFishing) working.
   const zoneId = p.fishCastZoneId || zoneAt(p.pos.x, p.pos.z).id;
-  const table = bandTables[zoneId] ?? bandTables.eastbrook_vale;
+  const table = bandTables[school ? school.kit : fishingKitForZone(zoneId)];
   const total = table.reduce((sum, e) => sum + e.weight, 0);
   // ONE draw per cast (a pinned determinism contract). The angler's
   // companion is no longer a slice of it: Crystal Tide is the Master Angler
@@ -643,6 +740,17 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
       caught = entry.itemId;
       break;
     }
+  }
+  // The school decides WHICH fish: the table still owns the empty hooks, the junk
+  // and the koi at their shipped odds, and the whole of its fish slice maps onto
+  // the regular and prized fish this angler has left. The koi, like the junk, is an extra that
+  // never spends the share. Where the draw fell inside the fish slice picks the
+  // fish, so the one-draw-per-catch contract holds.
+  let landed: ReturnType<typeof schoolCatchFor> = null;
+  if (school && caught !== null && isSchoolFish(caught)) {
+    const frac = fishSliceFraction(table, u * total);
+    landed = schoolCatchFor(school, schoolShareFor(school, meta), frac, fishingLureChance(meta));
+    caught = landed?.itemId ?? null;
   }
   if (caught === null) {
     ctx.emit({ type: 'log', text: 'No fish are biting.', color: '#999', pid: p.id });
@@ -691,6 +799,11 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     callerLogs: true,
     materialSources: gatheredMaterialSources(meta, 1),
   });
+  let lureSpent = false;
+  if (school && landed) {
+    spendSchoolShare(ctx.fishingSchools, school, meta, landed.prized);
+    if (!landed.prized) lureSpent = spendFishingLure(meta);
+  }
   // Catch feedback event (Professions 2.0): personal (pid = the
   // angler), text-free on purpose (the gatherResult idiom): the client logs
   // its own localized reel-in line colored by the caught item's quality.
@@ -704,6 +817,7 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     quality: ITEMS[caught]?.quality ?? 'common',
     zoneId,
     band,
+    ...(lureSpent ? { effectDepleted: true as const } : {}),
   });
   // Book of Deeds: a real fish (never weeds or boots) from this zone's
   // waters feeds the per-zone first-cast mark.
@@ -739,7 +853,28 @@ export function completeFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): v
     fishingCatchGainAt(
       meta.gatheringProficiency.fishing ?? 0,
       isGreyFishingJunk,
-      rodTierRequiredForZone(zoneId),
+      school ? schoolRodTier(school.prizedItemId) : rodTierRequiredForZone(zoneId),
     ),
   );
+}
+
+/** A fish the school's share covers: every raw catch except the koi, which stays
+ *  the extra it always was. */
+function isSchoolFish(itemId: string | null): boolean {
+  return itemId !== null && itemId !== FISHING_RARE_ID && isRawCookingCatch(itemId);
+}
+
+/** Where a table roll that landed on a fish sits inside the table's whole fish
+ *  slice, in [0, 1). Pure: it reads the draw already spent. */
+function fishSliceFraction(table: readonly FishingEntry[], at: number): number {
+  let below = 0;
+  let total = 0;
+  for (const entry of table) {
+    const fish = isSchoolFish(entry.itemId) ? entry.weight : 0;
+    if (at >= entry.weight) below += fish;
+    else if (at >= 0) below += Math.min(fish, at);
+    at = at >= entry.weight ? at - entry.weight : -1;
+    total += fish;
+  }
+  return below / total;
 }

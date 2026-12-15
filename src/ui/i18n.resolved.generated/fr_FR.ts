@@ -3541,6 +3541,72 @@ export const fr_FR: EnTranslations = {
       "takeAllAria": "Tout retirer : {item}",
       "tooltip": "Contient un nombre illimité de Crânes-trophées sans occuper de place dans les sacs. Tant qu'il est dans vos sacs, les crânes ramassés y vont directement. Cliquez dessus pour ranger ou retirer des crânes."
     },
+    "fishingTournament": {
+      "eventName": "Master Baiter Invitational",
+      "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatOver": "The heat ended before you landed that fish.",
+      "species": {
+        "spritefin_darter": "Spritefin Darter",
+        "ribbonback_bream": "Ribbonback Bream",
+        "crowned_kingjaw": "Crowned Kingjaw"
+      },
+      "poolName": "Tournament Pool",
+      "poolHint": "Any rod, any skill. Carry a Catch Basket to fish here.",
+      "tab": "Fishing Tournament",
+      "rowCurrent": "Current score",
+      "rowWinners": "Latest winners",
+      "rowOverall": "Overall scoreboard",
+      "liveHeat": "Heat {heat} of 3 is running: {time} left.",
+      "weekendSoFar": "Weekend of {date}: best heat per angler so far. Next heat: {time}.",
+      "nextHeat": "Next heat: {time}.",
+      "schedule": "Three one-hour heats on the first and third Saturday of every month. Your best heat counts; tokens are paid when the weekend ends.",
+      "winnersOf": "Weekend of {date}, {count} anglers.",
+      "noWinners": "No tournament has been decided yet.",
+      "noScores": "No fish landed yet.",
+      "noOverall": "Nobody has earned tokens yet.",
+      "colPlace": "Place",
+      "colAngler": "Angler",
+      "colWeight": "Weight",
+      "colTokens": "Tokens",
+      "colWins": "Wins",
+      "pounds": "{weight} lb",
+      "yourPlace": "You: place {place}",
+      "yourTokens": "Your tournament tokens: {count}",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
+      "shopPrice": "{count} tokens",
+      "shopOwned": "Owned",
+      "shopBuy": "Buy",
+      "shopBuyAria": "Buy {item} for {count} tokens",
+      "shopMail": "Your reward arrives by mail at any mailbox.",
+      "shopVisit": "Visit Hollis Reedwater at any ferry dock to spend your tokens.",
+      "shopRealmOnly": "Tournament tokens are kept on the realm. Log in to spend them.",
+      "shopBought": "Bought! Your reward is on its way by mail.",
+      "shopBoughtSkin": "Bought! Wear it here or from the Cosmetics window.",
+      "shopTitle": "Tournament Rewards",
+      "shopConfirm": "Confirm: {count} tokens",
+      "shelfRods": "Fishing Rods",
+      "shelfGoods": "Lures and Titles",
+      "shelfSkins": "Rod Skins",
+      "skinsNote": "A rod skin changes the look of the rod you hold while fishing, for every character on your account.",
+      "rodSkins": {
+        "gilded_reel": "Gilded Reel",
+        "osmium_glowreel": "Osmium Glowreel",
+        "emberdrake_rod": "Emberdrake Rod",
+        "cogwound_rod": "Cogwound Rod",
+        "sweetheart_rod": "Sweetheart Rod"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "A gold rod with a gold spool reel. Now and then a glint runs up the blank.",
+        "osmium_glowreel": "A ringed osmium spool on a pale blank, wrapped in a faint violet glow.",
+        "emberdrake_rod": "A drake's eye ringed with talons on the reel, and lava veins in a red cross-hatched grip.",
+        "cogwound_rod": "Three cogs rocking in a steel housing, with riveted bands and brass collars.",
+        "sweetheart_rod": "A heart-shaped reel that softly beats, on a pink wrapped grip."
+      },
+      "gossipRewards": "Tournament rewards"
+    },
     "warfareShop": {
       "gossipOption": "Parcourir les tenues de Guerre",
       "gossipOptionAria": "Parcourir la boutique de tenues de Guerre proposée par {name}",
@@ -3616,6 +3682,8 @@ export const fr_FR: EnTranslations = {
       "honorNote": "Champs de bataille, arène et quêtes mondiales",
       "delveMarkNote": "Plongées terminées",
       "wocTokenNote": "Solde du portefeuille lié",
+      "tournamentToken": "Tournament Token",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Aucun portefeuille lié",
       "wocPreview": "Solde d'aperçu, pas encore vérifié",
       "lifetime": "À vie : {amount}",
@@ -6074,6 +6142,24 @@ export const fr_FR: EnTranslations = {
       "harvestLineQty": "Vous dépècez : {name} x{qty}.",
       "harvestSpecimenLine": "Vous récupérez aussi {name}.",
       "catchLine": "Vous remontez : {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Quelque chose mord à l'hameçon !",
       "gotAwayLine": "Il s'est échappé.",
       "earlyReelLine": "Vous remontez trop tôt. Rien n'avait mordu.",
@@ -6117,7 +6203,8 @@ export const fr_FR: EnTranslations = {
         "mining": "Vous avez besoin de Minage {skill} pour manier le pic déjà dans vos sacs.",
         "logging": "Vous avez besoin de Bûcheronnage {skill} pour manier la hache déjà dans vos sacs.",
         "herbalism": "Vous avez besoin d'Herboristerie {skill} pour manier la serpe déjà dans vos sacs.",
-        "farming": "Vous avez besoin de {skill} en culture pour manier la houe déjà dans vos sacs."
+        "farming": "Vous avez besoin de {skill} en culture pour manier la houe déjà dans vos sacs.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Vous avez besoin de {skill} en compétence de collecte pour mettre votre meilleur outil au travail.",
       "toolTierUnmetCorpse": "Vous avez besoin d'un outil de collecte de palier {tier} pour récupérer les meilleurs matériaux.",
@@ -6387,7 +6474,8 @@ export const fr_FR: EnTranslations = {
         "gatherersCache": "Cache du collecteur",
         "artisansEye": "Œil de l'artisan",
         "quickeningCharm": "Breloque à ressort",
-        "makersCharm": "Charme du fabricant"
+        "makersCharm": "Charme du fabricant",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Breloque d'outil",
@@ -6395,11 +6483,15 @@ export const fr_FR: EnTranslations = {
           "gatherersCache": "+1 rendement par récolte tant que l'effet est chargé.",
           "artisansEye": "Augmente la qualité de récolte d'un palier d'outil tant que l'effet est chargé.",
           "quickeningCharm": "Raccourcit le délai de réapparition du nœud qu'il déclenche.",
-          "makersCharm": "+2 de rendement par récolte quand la charge est active, ou +1 avec un outil de culture."
+          "makersCharm": "+2 de rendement par récolte quand la charge est active, ou +1 avec un outil de culture.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Sertissez-le sur un outil de Minage, de Bûcheronnage, d'Herboristerie ou d'Agriculture depuis la fenêtre Métiers. Consommé une fois serti.",
         "charges": "Commence avec {base} charges sur un outil commun (+{bonus} par échelon de rareté).",
         "landOnly": "Ne se sertit pas sur les cannes à pêche.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Ouvrez Métiers pour le sertir sur un outil de récolte."
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const fr_FR: EnTranslations = {
       "tabMounts": "Montures",
       "tabSkins": "Habillages",
       "tabMech": "Méca",
+      "tabRods": "Rod Skins",
       "buddyActive": "Invoqué",
       "buddyDrag": "Glisser vers la barre d'action",
       "legend": "Compte : partagé par tous les personnages. Personnage : ce personnage uniquement.",
@@ -7330,7 +7423,9 @@ export const fr_FR: EnTranslations = {
       "skinsEmpty": "Aucun habillage d’arme ne vous appartient encore. Rendez-vous dans la boutique WOC.",
       "skinsApplyHint": "Équipez un {type} pour appliquer cet habillage.",
       "mechIntro": "Le Méca de combat remplace le corps de ce personnage. Un seul chroma est équipé à la fois.",
-      "mechEmpty": "Aucun chroma de Méca de combat ne vous appartient encore."
+      "mechEmpty": "Aucun chroma de Méca de combat ne vous appartient encore.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
+      "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
       "title": "Le Reliquaire",
@@ -8067,6 +8162,16 @@ export const fr_FR: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "Saisie invalide."
+    },
+    "fishing_tournament": {
+      "unknown_reward": "That reward is not sold here.",
+      "not_in_world": "Enter the world on this realm to spend tournament tokens.",
+      "not_at_master": "Stand by Hollis Reedwater at a ferry dock to spend tournament tokens.",
+      "insufficient_tokens": "You do not have enough tournament tokens.",
+      "already_owned": "Your account already owns that reward.",
+      "busy": "A purchase is already under way. Try again in a moment.",
+      "failed": "The purchase could not be completed. Try again later.",
+      "not_owned": "Buy that rod skin from Hollis Reedwater first."
     },
     "guilds": {
       "invalid_roster_name": "Nom de guilde invalide.",
@@ -15652,6 +15757,8 @@ export const fr_FR: EnTranslations = {
         "readyOre": "Filon de minerai disponible",
         "readyWood": "Bosquet de bois disponible",
         "readyHerb": "Parcelle de plantes disponible",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Filon de minerai disponible, outil indisponible",
         "readyLockedWood": "Bosquet de bois disponible, outil indisponible",
         "readyLockedHerb": "Parcelle de plantes disponible, outil indisponible",
@@ -20779,6 +20886,15 @@ export const fr_FR: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Cache du collecteur"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
+      },
+      "grand_angling_catch_basket": {
+        "name": "Catch Basket"
+      },
+      "grand_angler_writ": {
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Œil de l'artisan"
@@ -27165,6 +27281,11 @@ export const fr_FR: EnTranslations = {
         "title": "Gardienne de la Veillée des courges",
         "greeting": "Les courges brillent et les lanternes sont suspendues : c’est donc la Veillée des courges. Frappez aux portes des habitants d’Eastbrook, de Fenbridge et de Highwatch, puis dites les mots : des bonbons ou un sort. La plupart vous donneront une friandise. Quelques-uns vous joueront un tour. Apportez-moi les friandises à n’importe lequel de mes étals et je vous les échangerai contre quelque chose à porter."
       },
+      "tournament_master": {
+        "name": "Hollis Reedwater",
+        "title": "Tournament Master",
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+      },
       "reeve_ottoline": {
         "name": "Prévôte Ottoline",
         "title": "Prévôte de Lanternmere",
@@ -30697,6 +30818,11 @@ export const fr_FR: EnTranslations = {
         "sender": "La Poste aux corbeaux",
         "subject": "Votre jeton d'abonnement",
         "body": "Le jeton acheté est joint. Utilisez-le pour ajouter 30 jours d'abonnement à votre compte, ou échangez-le avec un autre aventurier."
+      },
+      "tournament_reward_delivery": {
+        "sender": "Hollis Reedwater",
+        "subject": "Your tournament reward",
+        "body": "Well fished! Here is what you bought with your tournament tokens. See you at the next heat."
       },
       "membership_annual_reward": {
         "sender": "La Poste aux corbeaux",

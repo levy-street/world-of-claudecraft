@@ -117,6 +117,8 @@ import {
   shadowProxyShown,
   shadowStandInShown,
 } from './far_lod_reveal_core';
+import { castIntroClip, holdsFishingRod } from './fishing_pose';
+import { FishingRodProp } from './fishing_rod_prop';
 import { FormAdornments } from './form_adornments';
 import { GestureMeshToggles } from './gesture_mesh_toggles';
 import {
@@ -141,6 +143,7 @@ import { noteLookAttached } from './look_pieces';
 import type { ClipMap, EmoteClipSpec, VisualDef, WeaponLayoutOverride } from './manifest';
 import { createMetamorphWingPose, metamorphWingPoseInto } from './metamorph_wing_motion_core';
 import { clampWocBodyScale, type ModularAppearance, type ModularLook } from './modular';
+import { buildNpcOutfit, npcOutfitParent } from './npc_outfit';
 import {
   PALADIN_BASTION_SWEEP_CLIP,
   PALADIN_BASTION_SWEEP_DURATION,
@@ -149,6 +152,7 @@ import { PaladinBastionSweepFx } from './paladin_bastion_sweep_fx';
 import { PaladinTemplarsVerdictFx } from './paladin_templars_verdict_fx';
 import { applyRideGrip, newRideGripState, type RideArms, resolveRideArms } from './ride_grip_ik';
 import { aimBone, reinArmDirections, rideLegDirections } from './ride_pose';
+import { claimRodSkinFirstMount, rodSkinTemplate } from './rod_skin_models';
 import { SanguineWeaponSheath } from './sanguine_weapon_sheath';
 import { type SeatClipPhase, seatClip } from './seat_clips';
 import { attachSharedDepthMaterials } from './shadow_depth_materials';
@@ -192,6 +196,7 @@ import {
   disposeOwnedWeaponSkinMaterials,
   markOwnedWeaponSkinMaterials,
 } from './weapon_skin_materials';
+import type { WocFit } from './woc_armor_core';
 import {
   WocArmorDressing,
   type WocArmorDressingHost,
@@ -219,6 +224,7 @@ import { WocFarTint } from './woc_far_tint';
 import { wocHeadTypeForGender } from './woc_head_catalog';
 import { WocHeadDressing, type WocHeadHold } from './woc_head_dressing';
 import { type WocHeadAppearanceInput, wocWornHidesHair } from './woc_head_look_core';
+import { bindLateClipActions, wocLateClips } from './woc_late_clips';
 import { applyWocPartVisibility, resolveWocPartNodes, type WocPartNodes } from './woc_parts';
 import {
   WOC_DRESSABLE_EQUIP_SLOTS,
@@ -693,6 +699,25 @@ export class CharacterVisual {
     this.wocDefaultDressed = false;
     this.applyWocWorn(wocWornFromEquipment(manifest, equipped, helmHidden));
     return true;
+  }
+
+  /** Dress a WOC body in an authored NPC outfit (npc_outfit.ts) instead of its class kit:
+   *  every armor slot empty (the bare body under it), the outfit's skinned parts bound to
+   *  this body's skeleton, joining hidden until their programs link. Once per body. */
+  setNpcOutfit(url: string): void {
+    const manifest = this.def.wocCharacter;
+    if (!manifest || !this.model || this.disposed || this.npcOutfitUrl === url) return;
+    this.npcOutfitUrl = url;
+    const bare: Record<string, null> = {};
+    for (const slot of Object.keys(wocDefaultWorn(manifest))) bare[slot] = null;
+    this.applyWocWorn(bare);
+    const model = this.model;
+    void buildNpcOutfit(url, model).then((group) => {
+      const parent = group ? npcOutfitParent(model) : null;
+      if (!group || !parent || this.disposed || this.model !== model) return;
+      parent.add(group);
+      this.revealOnCompile(group, 'npc outfit');
+    });
   }
 
   /** Wear or take off the Gourdlight Eve pumpkin head (seasonal_head_core.ts
@@ -1176,6 +1201,12 @@ export class CharacterVisual {
   }[] = [];
   private weaponVfxSpriteScale = WORLD_FOV_SPRITE_SCALE;
   private stow = createStowTransition();
+  /** The rod in the right hand while fishing (fishing_rod_prop.ts); null otherwise. */
+  private fishingRod: FishingRodProp | null = null;
+  /** A freshly mounted rod-skin rod the renderer must compile-gate this frame. */
+  private rodCompileGate: THREE.Object3D | null = null;
+  /** The late fishing clips are bound (woc_late_clips.ts); never true off a WOC body. */
+  private lateClipsBound = false;
   // The clip set for what the hands hold (ClipMap.loadoutSwaps, weapon_loadout_core.ts): every
   // clip name the rig plays resolves through this map in action().
   private loadoutSwap: Readonly<Record<string, string>> | null = null;
@@ -1326,6 +1357,7 @@ export class CharacterVisual {
   // The worn seasonal head (seasonal_head_cosmetic.ts): built on first wear and
   // hung on the head bone (resolved once; null on a rig without one).
   private seasonalHead: THREE.Object3D | null = null;
+  private npcOutfitUrl: string | null = null;
   private seasonalHeadBone: THREE.Object3D | null | undefined = undefined;
   /**
    * The Shardpike aim reticle around that same eye. Built alongside the glow because it
@@ -1977,6 +2009,7 @@ export class CharacterVisual {
     this.wasAirborne = s.airborne;
 
     this.castingAbility = s.casting ? (s.castingAbility ?? null) : null;
+    this.syncFishingRod(dt, s.rodSkinId ?? null);
     this.seatAnim = s.seat ?? null;
     const rushChanged = this.warriorBody.updateRush(dt, s);
     // An aura swapping the idle loop (Balgath blinded) is a base change for a standing
@@ -2000,7 +2033,12 @@ export class CharacterVisual {
     this.stunIdle = stunIdle;
     if (!this.deadLock) {
       const desired = this.desiredBase(s);
-      const sittingStow = s.sitting || desired === 'sit' || desired === 'sitUp';
+      // Fishing puts the weapons on the back as a seat does: the rod takes the hand.
+      const sittingStow =
+        s.sitting ||
+        desired === 'sit' ||
+        desired === 'sitUp' ||
+        holdsFishingRod(this.castingAbility);
       if (sittingStow && !this.stow.sitting && this.currentIsOneShot && this.isStowOneShot()) {
         this.cancelOneShot();
         this.stowLift.t = -1;
@@ -2102,6 +2140,16 @@ export class CharacterVisual {
         // one cast chained into another without leaving the cast state: the
         // base-edge fade above never fires, so refresh the per-ability clip
         this.fadeTo(this.baseAction(), 0.15, false);
+      }
+      // A cast that opens with its own one-shot (the fishing cast out) plays it on
+      // entering; the looping castByAbility clip takes over when it ends.
+      if (
+        desired === 'cast' &&
+        (baseChanged || this.castClipAbility !== this.castingAbility) &&
+        !this.currentIsOneShot
+      ) {
+        const intro = castIntroClip(this.def.clips.castIntroByAbility, this.castingAbility);
+        if (intro) this.playOneShot(intro, 1);
       }
       if (desired === 'cast') this.castClipAbility = this.castingAbility;
       // a seated body's idle changing in place (it starts to eat or drink, or stops)
@@ -5265,7 +5313,62 @@ export class CharacterVisual {
     return true;
   }
 
+  /** Mount or drop the rod as the cast enters or leaves fishing; a worn rod skin
+   *  swaps in once its model is resident (the plain rod holds the hand until then). */
+  private syncFishingRod(dt: number, rodSkinId: string | null): void {
+    if (!this.lateClipsBound && this.def.wocCharacter)
+      this.bindLateClips(this.def.wocCharacter.fit);
+    // WOC bodies only: the rod is sized and aimed for their socket and keyed clips.
+    const want = !!this.def.wocCharacter && holdsFishingRod(this.castingAbility);
+    if (!want) {
+      this.fishingRod?.dispose();
+      this.fishingRod = null;
+      return;
+    }
+    const template = rodSkinTemplate(rodSkinId);
+    const skinId = template ? rodSkinId : null;
+    if (this.fishingRod?.skinId === skinId) {
+      this.fishingRod.animate(dt);
+      return;
+    }
+    this.fishingRod?.dispose();
+    this.fishingRod = null;
+    const hand = this.model.getObjectByName('handslotr');
+    if (!hand) return;
+    this.fishingRod = new FishingRodProp(template, skinId);
+    hand.add(this.fishingRod.root);
+    if (template && skinId && claimRodSkinFirstMount(skinId)) {
+      this.rodCompileGate = this.fishingRod.root;
+    }
+  }
+
+  /** The rod-skin rod mounted this frame, once: the renderer compile-gates it so
+   *  a first-seen skin never links its programs on a drawn frame. */
+  takeRodCompileGate(): THREE.Object3D | null {
+    const gate = this.rodCompileGate;
+    this.rodCompileGate = null;
+    return gate;
+  }
+
+  /** Bind the fit's late clips the first frame they are resident (woc_late_clips.ts).
+   *  Until then a fishing cast plays the generic cast clip baseAction falls back to. */
+  private bindLateClips(fit: WocFit): void {
+    const clips = wocLateClips.clipsFor(fit);
+    if (!clips || this.disposed) return;
+    bindLateClipActions(this.actions, this.mixer, clips);
+    this.lateClipsBound = true;
+  }
+
+  /** Where the fishing line leaves the rod, in world space; false with no rod out. */
+  fishingRodTip(out: THREE.Vector3): boolean {
+    if (!this.fishingRod?.drawn()) return false;
+    this.fishingRod.tip(out);
+    return true;
+  }
+
   dispose(): void {
+    this.fishingRod?.dispose();
+    this.fishingRod = null;
     this.actionProps?.restore();
     this.disposed = true;
     // first: whatever below throws, no bake goes on for a body that is gone

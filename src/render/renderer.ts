@@ -414,6 +414,7 @@ import {
 import { type FireballTravelVisual, syncFireballTravelVisual } from './fireball_travel_visual';
 import { FirstPersonRig } from './first_person_camera';
 import { buildFish, type FishView } from './fish';
+import { FishSchoolsVisual } from './fish_schools';
 import { FishingBobberVisual } from './fishing_bobber';
 import { applyFloorVfxLayer } from './floor_vfx_layer';
 import { applyFogScenePreset, resolveFogScene } from './fog_scene_state';
@@ -1384,6 +1385,8 @@ export interface RendererCreateOptions extends QuestObjectGateOptions, QuestGuid
   editorClutter?: boolean;
 }
 
+const NO_LEAPS: readonly { x: number; z: number }[] = [];
+
 export class Renderer {
   scene = new THREE.Scene();
   // A soft light pillar marking the local player's corpse during the ghost run.
@@ -1722,6 +1725,7 @@ export class Renderer {
   private jailScene: JailSceneView;
   private foliage: FoliageView;
   private fish: FishView;
+  private fishSchools: FishSchoolsVisual;
   private motes: MotesView;
   private bladeGrass: BladeGrassView;
   private bladeGrassBand: BladeGrassBandView;
@@ -2616,18 +2620,23 @@ export class Renderer {
     setRenderCategory(this.foliage.group, 'foliage');
     this.scene.add(this.foliage.group);
     bd('foliage');
-    this.fish = buildFish(this.sim.cfg.seed, (x, z, radius, strength) => {
+    const fishSplash = (x: number, z: number, radius: number, strength: number): void => {
       this.waterView.addSplash(x, z, radius, strength);
       const level = waterLevelAt(x, z, this.sim.cfg.seed);
       if (Number.isFinite(level)) {
         this.vfx.waterSplash(x, level, z, radius, strength);
       }
-    });
-    setRenderCategory(this.fish.group, 'fish');
-    this.scene.add(this.fish.group);
-    this.fish.setCompileGate(
-      this.asyncCompileSupported ? (root: THREE.Object3D) => this.compileGate(root) : null,
-    );
+    };
+    this.fish = buildFish(this.sim.cfg.seed, fishSplash);
+    this.fishSchools = new FishSchoolsVisual(fishSplash);
+    const fishGate = this.asyncCompileSupported
+      ? (root: THREE.Object3D) => this.compileGate(root)
+      : null;
+    for (const view of [this.fish, this.fishSchools]) {
+      setRenderCategory(view.group, 'fish');
+      this.scene.add(view.group);
+      view.setCompileGate(fishGate);
+    }
     this.motes = buildMotes(this.sim.cfg.seed);
     setRenderCategory(this.motes.group, 'ambient');
     this.scene.add(this.motes.group);
@@ -5043,7 +5052,8 @@ export class Renderer {
       this.reducedMotion(),
     );
     sceneryDetail.updateSceneryDetail(this.camera.position.x, this.camera.position.z);
-    this.fish.update(p.pos.x, p.pos.z, dt);
+    this.fish.update(p.pos.x, p.pos.z, dt, NO_LEAPS); // only schools leap (fish_schools.ts)
+    this.fishSchools.update(dt, p.pos.x, p.pos.z, this.sim.fishingSchools);
     this.abilityVfx.update(dt, this.reducedMotion());
     this.vfx.update(dt);
     this.vfx.prepareDraw(this.camera);
@@ -9687,7 +9697,7 @@ export class Renderer {
           this.entityViewDestroyRangeSq,
         );
       v.inDrawRange = inDrawRange;
-      if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id);
+      if (e.castingAbility === FISHING_CAST_ID) this.fishingBobbers.noteAngler(e.id, v.visual);
       if (!inDrawRange) {
         v.group.visible = false;
         continue;
@@ -10575,6 +10585,7 @@ export class Renderer {
       // Which ability, so the pose layer can tell a drawn shot from a pet
       // utility cast (tame_beast is a 6s cast; a bow must not sit aimed for it).
       st.castingAbility = characterCasting ? (e.castingAbility ?? null) : null;
+      st.rodSkinId = e.rodSkinId ?? null; // the held fishing rod's look (rod_skin_models.ts)
       st.spinning =
         st.casting &&
         e.castingAbility !== null &&
@@ -10876,8 +10887,11 @@ export class Renderer {
         const cadence = animCadenceFrames(d2, lodBands);
         animate = cadence <= 1 || (this.frameIdx + e.id) % cadence === 0;
       }
-      if (runCharacterPresentation) active.update(dt, st, animate, this.reducedMotion());
-      else active.advanceOffscreen(dt);
+      if (runCharacterPresentation) {
+        active.update(dt, st, animate, this.reducedMotion());
+        const rodGate = active.takeRodCompileGate?.(); // a first-seen rod skin
+        if (rodGate) this.gateSwapOnCompile(rodGate);
+      } else active.advanceOffscreen(dt);
       // Weapon-skin VFX ride the humanoid rig's held weapon. Hidden cosmetic
       // rigs skip their uniform writes until they return to view; the visible
       // ones shed with camera distance and the frame-budget governor's vfx
@@ -11141,7 +11155,7 @@ export class Renderer {
     this.groundFeedback.updateClickMarkers(dt);
     this.groundFeedback.updateAoeRings(dt);
     this.recklessSkulls.update(dt);
-    this.fishingBobbers.update(dt, this.sim.entities, this.sim.cfg.seed);
+    this.fishingBobbers.update(dt, this.sim.entities, this.sim.cfg.seed, this.sim.fishingSchools);
     this.groundFeedback.reticle?.update(dt);
     // dev-only Tab-target cone overlay: re-drape the front cone on the terrain
     // under the local player, oriented to the model's rendered facing.
@@ -11451,7 +11465,8 @@ export class Renderer {
     );
     sceneryDetail.updateSceneryDetail(camX, camZ);
     worldStart = this.markRendererWorldPhase(worldPhaseMs, 'foliage', worldStart);
-    this.fish.update(p.pos.x, p.pos.z, dt);
+    this.fish.update(p.pos.x, p.pos.z, dt, NO_LEAPS); // only schools leap (fish_schools.ts)
+    this.fishSchools.update(dt, p.pos.x, p.pos.z, this.sim.fishingSchools);
     worldStart = this.markRendererWorldPhase(worldPhaseMs, 'fish', worldStart);
     this.motes.update(p.pos.x, p.pos.z, dt);
     // The wilderness night layer rides beside the ambient motes: same

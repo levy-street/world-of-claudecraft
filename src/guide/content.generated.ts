@@ -6471,6 +6471,14 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "feat_grand_angler",
+    "name": "Master Baiter",
+    "category": "feat",
+    "renown": 0,
+    "feat": true,
+    "rewardTitle": "Master Baiter"
   }
 ];
 
@@ -8175,6 +8183,10 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "the Gourdsworn"
+      },
+      {
+        "kind": "title",
+        "name": "Master Baiter"
       }
     ]
   },
@@ -16220,6 +16232,49 @@ export const GUIDE_PROF_CRAFTS: GuideProfCraft[] = [
         ],
         "output": {
           "name": "Artisan's Eye",
+          "count": 1,
+          "quality": "rare"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 50,
+          "minimalAt": 75,
+          "zeroAt": 100
+        }
+      },
+      {
+        "id": "recipe_sunglint_lure",
+        "name": "Sunglint Lure",
+        "skillReq": 25,
+        "tier": 1,
+        "station": "toolworks",
+        "acquisition": "trainer",
+        "feeCopper": 2500,
+        "materials": [
+          {
+            "itemId": "arcane_shard",
+            "name": "Chime Shard",
+            "count": 1
+          },
+          {
+            "itemId": "arcane_essence",
+            "name": "Chime Essence",
+            "count": 14
+          },
+          {
+            "itemId": "arcane_dust",
+            "name": "Chime Dust",
+            "count": 10
+          },
+          {
+            "itemId": "glimmerfin_koi",
+            "name": "Sunglint Koi",
+            "count": 2
+          }
+        ],
+        "output": {
+          "name": "Sunglint Lure",
           "count": 1,
           "quality": "rare"
         },

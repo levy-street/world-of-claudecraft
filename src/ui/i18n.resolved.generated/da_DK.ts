@@ -3541,6 +3541,72 @@ export const da_DK: EnTranslations = {
       "takeAllAria": "Tag alle: {item}",
       "tooltip": "Rummer et vilkårligt antal trofækranier uden at optage taskeplads. Mens den er i dine tasker, lægges plyndrede kranier direkte i den. Klik på den i taskerne for at opbevare eller tage kranier."
     },
+    "fishingTournament": {
+      "eventName": "Master Baiter Invitational",
+      "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatOver": "The heat ended before you landed that fish.",
+      "species": {
+        "spritefin_darter": "Spritefin Darter",
+        "ribbonback_bream": "Ribbonback Bream",
+        "crowned_kingjaw": "Crowned Kingjaw"
+      },
+      "poolName": "Tournament Pool",
+      "poolHint": "Any rod, any skill. Carry a Catch Basket to fish here.",
+      "tab": "Fishing Tournament",
+      "rowCurrent": "Current score",
+      "rowWinners": "Latest winners",
+      "rowOverall": "Overall scoreboard",
+      "liveHeat": "Heat {heat} of 3 is running: {time} left.",
+      "weekendSoFar": "Weekend of {date}: best heat per angler so far. Next heat: {time}.",
+      "nextHeat": "Next heat: {time}.",
+      "schedule": "Three one-hour heats on the first and third Saturday of every month. Your best heat counts; tokens are paid when the weekend ends.",
+      "winnersOf": "Weekend of {date}, {count} anglers.",
+      "noWinners": "No tournament has been decided yet.",
+      "noScores": "No fish landed yet.",
+      "noOverall": "Nobody has earned tokens yet.",
+      "colPlace": "Place",
+      "colAngler": "Angler",
+      "colWeight": "Weight",
+      "colTokens": "Tokens",
+      "colWins": "Wins",
+      "pounds": "{weight} lb",
+      "yourPlace": "You: place {place}",
+      "yourTokens": "Your tournament tokens: {count}",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
+      "shopPrice": "{count} tokens",
+      "shopOwned": "Owned",
+      "shopBuy": "Buy",
+      "shopBuyAria": "Buy {item} for {count} tokens",
+      "shopMail": "Your reward arrives by mail at any mailbox.",
+      "shopVisit": "Visit Hollis Reedwater at any ferry dock to spend your tokens.",
+      "shopRealmOnly": "Tournament tokens are kept on the realm. Log in to spend them.",
+      "shopBought": "Bought! Your reward is on its way by mail.",
+      "shopBoughtSkin": "Bought! Wear it here or from the Cosmetics window.",
+      "shopTitle": "Tournament Rewards",
+      "shopConfirm": "Confirm: {count} tokens",
+      "shelfRods": "Fishing Rods",
+      "shelfGoods": "Lures and Titles",
+      "shelfSkins": "Rod Skins",
+      "skinsNote": "A rod skin changes the look of the rod you hold while fishing, for every character on your account.",
+      "rodSkins": {
+        "gilded_reel": "Gilded Reel",
+        "osmium_glowreel": "Osmium Glowreel",
+        "emberdrake_rod": "Emberdrake Rod",
+        "cogwound_rod": "Cogwound Rod",
+        "sweetheart_rod": "Sweetheart Rod"
+      },
+      "rodSkinDescs": {
+        "gilded_reel": "A gold rod with a gold spool reel. Now and then a glint runs up the blank.",
+        "osmium_glowreel": "A ringed osmium spool on a pale blank, wrapped in a faint violet glow.",
+        "emberdrake_rod": "A drake's eye ringed with talons on the reel, and lava veins in a red cross-hatched grip.",
+        "cogwound_rod": "Three cogs rocking in a steel housing, with riveted bands and brass collars.",
+        "sweetheart_rod": "A heart-shaped reel that softly beats, on a pink wrapped grip."
+      },
+      "gossipRewards": "Tournament rewards"
+    },
     "warfareShop": {
       "gossipOption": "Gennemse Krigsførelsessæt",
       "gossipOptionAria": "Gennemse Krigsførelsessæt-butikken tilbudt af {name}",
@@ -3616,6 +3682,8 @@ export const da_DK: EnTranslations = {
       "honorNote": "Slagmarker, arenaen og verdensopgaver",
       "delveMarkNote": "Dykninger afsluttet",
       "wocTokenNote": "Knyttet pungs saldo",
+      "tournamentToken": "Tournament Token",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Ingen pung knyttet",
       "wocPreview": "Forhåndsvisning af saldo, ikke endnu bekræftet",
       "lifetime": "Levetid {amount}",
@@ -6074,6 +6142,24 @@ export const da_DK: EnTranslations = {
       "harvestLineQty": "Du høster: {name} x{qty}.",
       "harvestSpecimenLine": "Du får også {name}.",
       "catchLine": "Du hiver ind: {name}",
+      "fishSchool": {
+        "living": {
+          "raw_mirror_trout": "Mirror Trout",
+          "raw_bog_eel": "Bog Eel",
+          "raw_stonescale_carp": "Slatefin Carp",
+          "raw_deepbarb_catfish": "Deepbarb Catfish",
+          "raw_hollowgill_sturgeon": "Hollowgill Sturgeon",
+          "raw_stillmere_salmon": "Stillmere Salmon"
+        },
+        "shoal": "{fish} Shoal",
+        "school": "{fish} School",
+        "rich": "Holds twice as many fish as a shoal",
+        "regular": "Common: {fish}",
+        "prized": "Prized: {fish}",
+        "rod": "Requires a tier {tier} fishing rod",
+        "skill": "Requires Fishing {skill}",
+        "empty": "You have caught all the fish here"
+      },
       "biteLine": "Noget tager madden!",
       "gotAwayLine": "Det slap væk.",
       "earlyReelLine": "Du hiver ind for tidligt. Der var intet, der havde taget madden.",
@@ -6117,7 +6203,8 @@ export const da_DK: EnTranslations = {
         "mining": "Du har brug for Minedrift {skill} for at svinge den hakke, du allerede har i taskerne.",
         "logging": "Du har brug for Skovhugst {skill} for at svinge den økse, du allerede har i taskerne.",
         "herbalism": "Du har brug for Urtekundskab {skill} for at bruge den segl, du allerede har i taskerne.",
-        "farming": "Du behøver landbrugsfærdighed {skill} for at bruge hakken i dine tasker."
+        "farming": "Du behøver landbrugsfærdighed {skill} for at bruge hakken i dine tasker.",
+        "fishing": "You need Fishing {skill} to fish here."
       },
       "wieldUnmetCorpse": "Du har brug for indsamlingsfærdighed {skill} for at sætte dit fineste værktøj i arbejde.",
       "toolTierUnmetCorpse": "Du har brug for et niveau {tier} indsamlingsværktøj for at genvinde de fineste materialer.",
@@ -6387,7 +6474,8 @@ export const da_DK: EnTranslations = {
         "gatherersCache": "Indsamlerens Depot",
         "artisansEye": "Håndværkerens Øje",
         "quickeningCharm": "Fjedrende Amulet",
-        "makersCharm": "Magerens charme"
+        "makersCharm": "Magerens charme",
+        "sunglintLure": "Sunglint Lure"
       },
       "toolEffectTooltip": {
         "kind": "Værktøjsamulet",
@@ -6395,11 +6483,15 @@ export const da_DK: EnTranslations = {
           "gatherersCache": "+1 udbytte pr. høst, mens den er opladet.",
           "artisansEye": "Hæver høstkvaliteten med 1 værktøjsniveau, mens den er opladet.",
           "quickeningCharm": "Forkorter genskabelsestiden for den ressourcekilde, effekten udløses på.",
-          "makersCharm": "+2 udbytte pr. høst når den er ladet, eller +1 på et landbrugsredskab."
+          "makersCharm": "+2 udbytte pr. høst når den er ladet, eller +1 på et landbrugsredskab.",
+          "sunglintLure": "While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds."
         },
         "howToSlot": "Sæt den i et minedrifts-, skovhugst-, urtekundskabs- eller landbrugsværktøj fra Erhverv-vinduet. Forbruges, når den sættes i.",
         "charges": "Starter med {base} ladninger på et almindeligt værktøj (+{bonus} pr. sjældenhedstrin).",
         "landOnly": "Kan ikke sættes i fiskestænger.",
+        "lureKind": "Fishing lure",
+        "lureHowToSlot": "Slot onto a fishing rod from the Professions window. Consumed when slotted.",
+        "lureOnly": "Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.",
         "openProfessions": "Åbn Erhverv for at sætte denne i et indsamlingsværktøj."
       },
       "mobileStationTooltip": {
@@ -7308,6 +7400,7 @@ export const da_DK: EnTranslations = {
       "tabMounts": "Ridedyr",
       "tabSkins": "Skind",
       "tabMech": "Mech",
+      "tabRods": "Rod Skins",
       "buddyActive": "Fremkaldt",
       "buddyDrag": "Træk til handlingslinjen",
       "legend": "Konto: deles af alle figurer. Figur: kun denne figur.",
@@ -7330,7 +7423,9 @@ export const da_DK: EnTranslations = {
       "skinsEmpty": "Du ejer endnu ingen våbenskind. Besøg WOC-butikken.",
       "skinsApplyHint": "Udstyr en {type} for at anvende dette skind.",
       "mechIntro": "Kampmechen erstatter denne figurs krop. Én farvevariant bæres ad gangen.",
-      "mechEmpty": "Du ejer endnu ingen farvevarianter til kampmechen."
+      "mechEmpty": "Du ejer endnu ingen farvevarianter til kampmechen.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
+      "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
       "title": "Relikvariet",
@@ -8067,6 +8162,16 @@ export const da_DK: EnTranslations = {
     },
     "deeds": {
       "invalid_input": "Ugyldig indtastning."
+    },
+    "fishing_tournament": {
+      "unknown_reward": "That reward is not sold here.",
+      "not_in_world": "Enter the world on this realm to spend tournament tokens.",
+      "not_at_master": "Stand by Hollis Reedwater at a ferry dock to spend tournament tokens.",
+      "insufficient_tokens": "You do not have enough tournament tokens.",
+      "already_owned": "Your account already owns that reward.",
+      "busy": "A purchase is already under way. Try again in a moment.",
+      "failed": "The purchase could not be completed. Try again later.",
+      "not_owned": "Buy that rod skin from Hollis Reedwater first."
     },
     "guilds": {
       "invalid_roster_name": "Ugyldigt laugsnavn.",
@@ -15652,6 +15757,8 @@ export const da_DK: EnTranslations = {
         "readyOre": "Tilgængelig malmåre",
         "readyWood": "Tilgængelig tømmerlund",
         "readyHerb": "Tilgængelig urteplet",
+        "fishSchool": "Shoal or school of fish",
+        "closedFishSchool": "Shoal or school of fish, closed to you",
         "readyLockedOre": "Tilgængelig malmåre, værktøj låst",
         "readyLockedWood": "Tilgængelig tømmerlund, værktøj låst",
         "readyLockedHerb": "Tilgængelig urteplet, værktøj låst",
@@ -20779,6 +20886,15 @@ export const da_DK: EnTranslations = {
       },
       "gatherers_cache": {
         "name": "Indsamlerens Gemme"
+      },
+      "sunglint_lure": {
+        "name": "Sunglint Lure"
+      },
+      "grand_angling_catch_basket": {
+        "name": "Catch Basket"
+      },
+      "grand_angler_writ": {
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Håndværkerens Øje"
@@ -27165,6 +27281,11 @@ export const da_DK: EnTranslations = {
         "title": "Græskarlygternes vogter",
         "greeting": "Græskarrene er tændt og lygterne hængt op, så det må være Græskarlygternes aften. Bank på hos byboerne i Østbæk, Sumpbroen og Højvagten, og sig ordene: slik eller ballade. De fleste giver dig noget sødt. Nogle få laver løjer med dig. Bring slikket til mig ved en af mine boder, så bytter jeg det for noget at tage på."
       },
+      "tournament_master": {
+        "name": "Hollis Reedwater",
+        "title": "Tournament Master",
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+      },
       "reeve_ottoline": {
         "name": "Foged Ottoline",
         "title": "Foged af Lygtesø",
@@ -30697,6 +30818,11 @@ export const da_DK: EnTranslations = {
         "sender": "Ravneposten",
         "subject": "Din medlemskabspolet",
         "body": "Din købte polet er vedlagt. Indløs den for at tilføje 30 dages medlemskab til din konto, eller handl den med en anden eventyrer."
+      },
+      "tournament_reward_delivery": {
+        "sender": "Hollis Reedwater",
+        "subject": "Your tournament reward",
+        "body": "Well fished! Here is what you bought with your tournament tokens. See you at the next heat."
       },
       "membership_annual_reward": {
         "sender": "Ravneposten",

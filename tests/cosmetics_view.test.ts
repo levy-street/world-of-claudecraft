@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ROD_SKIN_IDS } from '../src/sim/content/fishing_tournament';
 import { ALL_MOUNT_SKIN_IDS } from '../src/sim/content/mount_skins';
 import { MECH_CHROMAS } from '../src/sim/content/skins';
 import {
@@ -10,6 +11,7 @@ import {
   isCosmeticsTab,
   mechChromaCards,
   mountSkinCards,
+  rodSkinCards,
   weaponSkinGroups,
 } from '../src/ui/hud/cosmetics/cosmetics_view';
 
@@ -24,22 +26,25 @@ const snap = (over: Partial<CosmeticsSnapshot> = {}): CosmeticsSnapshot => ({
   applicableWeaponTypes: [],
   mechChromaIds: [],
   wornMech: { catalog: 'class', skin: 0 },
+  ownedRodSkins: [],
+  wornRodSkin: null,
   ...over,
 });
 
 describe('cosmetics tabs', () => {
-  it('is the closed four-tab set with a WAI-ARIA strip', () => {
-    expect(COSMETICS_TABS).toEqual(['mounts', 'skins', 'mech', 'buddies']);
+  it('is the closed five-tab set with a WAI-ARIA strip', () => {
+    expect(COSMETICS_TABS).toEqual(['mounts', 'skins', 'rods', 'mech', 'buddies']);
     expect(isCosmeticsTab('mech')).toBe(true);
     expect(isCosmeticsTab('buddies')).toBe(true);
     const strip = cosmeticsTabStrip(
       'skins',
-      { mounts: 'M', skins: 'S', mech: 'X', buddies: 'B' },
+      { mounts: 'M', skins: 'S', rods: 'R', mech: 'X', buddies: 'B' },
       'Sections',
     );
     expect(strip.tabs.map((t) => [t.id, t.label, t.selected])).toEqual([
       ['mounts', 'M', false],
       ['skins', 'S', true],
+      ['rods', 'R', false],
       ['mech', 'X', false],
       ['buddies', 'B', false],
     ]);
@@ -203,5 +208,40 @@ describe('cosmeticsSig', () => {
     expect(cosmeticsSig(snap({ wornMech: { catalog: 'mech', skin: 0 } }))).not.toBe(
       cosmeticsSig(base),
     );
+  });
+});
+
+describe('rodSkinCards (Master Baiter Invitational rod skins)', () => {
+  it('lists every rod skin in shop order, account owned and account worn', () => {
+    const cards = rodSkinCards(snap());
+    expect(cards.map((c) => c.id)).toEqual([...ROD_SKIN_IDS]);
+    for (const card of cards) {
+      expect(card).toMatchObject({ owned: false, worn: false, action: null });
+      expect(card.ownershipScope).toBe('account');
+      expect(card.wornScope).toBe('account');
+    }
+  });
+
+  it('offers Wear on an owned skin and Take off on the worn one', () => {
+    const cards = rodSkinCards(
+      snap({ ownedRodSkins: ['gilded_reel', 'cogwound_rod'], wornRodSkin: 'cogwound_rod' }),
+    );
+    const by = Object.fromEntries(cards.map((c) => [c.id, c]));
+    expect(by.gilded_reel).toMatchObject({ owned: true, worn: false, action: 'wear' });
+    expect(by.cogwound_rod).toMatchObject({ owned: true, worn: true, action: 'takeOff' });
+    expect(by.sweetheart_rod).toMatchObject({ owned: false, worn: false, action: null });
+  });
+
+  it('never reads a worn skin the account does not own as worn', () => {
+    const card = rodSkinCards(snap({ wornRodSkin: 'emberdrake_rod' })).find(
+      (c) => c.id === 'emberdrake_rod',
+    );
+    expect(card).toMatchObject({ owned: false, worn: false, action: null });
+  });
+
+  it('moves the change signature on rod ownership and on the worn rod', () => {
+    const base = cosmeticsSig(snap());
+    expect(cosmeticsSig(snap({ ownedRodSkins: ['gilded_reel'] }))).not.toBe(base);
+    expect(cosmeticsSig(snap({ wornRodSkin: 'gilded_reel' }))).not.toBe(base);
   });
 });

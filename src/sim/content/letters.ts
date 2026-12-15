@@ -32,6 +32,14 @@ export const MEMBERSHIP_TOKEN_LETTER: LetterDef = {
   body: 'Your purchased token is enclosed. Redeem it to add 30 days of membership to your account, or trade it with another adventurer.',
 };
 
+// A Master Baiter Invitational token-shop purchase (server/fishing_tournament_shop_db.ts).
+export const TOURNAMENT_REWARD_LETTER: LetterDef = {
+  letterId: 'tournament_reward_delivery',
+  senderName: 'Hollis Reedwater',
+  subject: 'Your tournament reward',
+  body: 'Well fished! Here is what you bought with your tournament tokens. See you at the next heat.',
+};
+
 export const MEMBERSHIP_ANNUAL_LETTER: LetterDef = {
   letterId: 'membership_annual_reward',
   senderName: 'The Ravenpost',
@@ -635,6 +643,7 @@ export function authoredLettersById(): Record<string, LetterDef> {
     [MEMBERSHIP_TOKEN_LETTER.letterId]: MEMBERSHIP_TOKEN_LETTER,
     [MEMBERSHIP_ANNUAL_LETTER.letterId]: MEMBERSHIP_ANNUAL_LETTER,
     [WORLD_QUEST_REWARD_LETTER.letterId]: WORLD_QUEST_REWARD_LETTER,
+    [TOURNAMENT_REWARD_LETTER.letterId]: TOURNAMENT_REWARD_LETTER,
   };
   for (const letter of Object.values(QUEST_LETTERS)) byId[letter.letterId] = letter;
   for (const letter of Object.values(GUILD_TREND_LETTERS)) byId[letter.letterId] = letter;

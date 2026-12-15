@@ -234,6 +234,7 @@ describe('station content', () => {
       'recipe_sablewax_vellum:apothecary',
       'recipe_silverleaf_primer:apothecary',
       'recipe_silverleaf_scroll:apothecary',
+      'recipe_sunglint_lure:toolworks',
       'recipe_sunpetal_grimoire:apothecary',
       'recipe_sunpetal_scroll:apothecary',
       'recipe_voidbound_grimoire:apothecary',

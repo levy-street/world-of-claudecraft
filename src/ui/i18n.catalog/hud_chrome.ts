@@ -4015,6 +4015,100 @@ export const hudChromeStrings = {
     tooltip:
       'Holds any number of Trophy Skulls without using bag space. While it is in your bags, skulls you loot go straight in. Click it in your bags to store or take skulls.',
   },
+  // The Master Baiter Invitational (src/sim/fishing_tournament/): the chat lines a
+  // heat prints, the three tournament fish, the K window's Fishing Tournament tab
+  // (src/ui/fishing_tournament_board_view.ts) and the Catch Basket tooltip.
+  // {weight}, {total} are pounds already formatted with two decimals.
+  fishingTournament: {
+    eventName: 'Master Baiter Invitational',
+    // {name} is a species name below.
+    catchLine: 'You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.',
+    // {heat} is 1, 2 or 3.
+    heatStart:
+      'Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.',
+    heatEnd: 'Master Baiter Invitational heat {heat} of 3 is over.',
+    // {place} is the player's place in that heat.
+    heatEndScored:
+      'Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.',
+    heatOver: 'The heat ended before you landed that fish.',
+    species: {
+      spritefin_darter: 'Spritefin Darter',
+      ribbonback_bream: 'Ribbonback Bream',
+      crowned_kingjaw: 'Crowned Kingjaw',
+    },
+    // The pool tooltip and map marker during a heat.
+    poolName: 'Tournament Pool',
+    poolHint: 'Any rod, any skill. Carry a Catch Basket to fish here.',
+    // The K window tab.
+    tab: 'Fishing Tournament',
+    rowCurrent: 'Current score',
+    rowWinners: 'Latest winners',
+    rowOverall: 'Overall scoreboard',
+    // {heat} is 1 to 3, {time} a remaining time like "34 min".
+    liveHeat: 'Heat {heat} of 3 is running: {time} left.',
+    // {date} is the weekend's Saturday, {time} the next heat's local start.
+    weekendSoFar: 'Weekend of {date}: best heat per angler so far. Next heat: {time}.',
+    // {time} is the next heat's local start time and date.
+    nextHeat: 'Next heat: {time}.',
+    schedule:
+      'Three one-hour heats on the first and third Saturday of every month. Your best heat counts; tokens are paid when the weekend ends.',
+    // {date} is the weekend's Saturday, {count} the number of anglers paid.
+    winnersOf: 'Weekend of {date}, {count} anglers.',
+    noWinners: 'No tournament has been decided yet.',
+    noScores: 'No fish landed yet.',
+    noOverall: 'Nobody has earned tokens yet.',
+    colPlace: 'Place',
+    colAngler: 'Angler',
+    colWeight: 'Weight',
+    colTokens: 'Tokens',
+    colWins: 'Wins',
+    // {weight} is pounds, two decimals.
+    pounds: '{weight} lb',
+    // {place} is the viewer's own place.
+    yourPlace: 'You: place {place}',
+    // {count} is the viewer's token balance.
+    yourTokens: 'Your tournament tokens: {count}',
+    basketTooltip:
+      'Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.',
+    // The token shop (the Tournament Master's window, src/ui/hud/fishing_tournament/).
+    // {count} is a token price.
+    shopPrice: '{count} tokens',
+    shopOwned: 'Owned',
+    shopBuy: 'Buy',
+    // {item} is the reward's name, {count} its token price.
+    shopBuyAria: 'Buy {item} for {count} tokens',
+    shopMail: 'Your reward arrives by mail at any mailbox.',
+    shopVisit: 'Visit Hollis Reedwater at any ferry dock to spend your tokens.',
+    shopRealmOnly: 'Tournament tokens are kept on the realm. Log in to spend them.',
+    shopBought: 'Bought! Your reward is on its way by mail.',
+    shopBoughtSkin: 'Bought! Wear it here or from the Cosmetics window.',
+    // The Tournament Master's shop window.
+    shopTitle: 'Tournament Rewards',
+    // {count} is the token price; the second press of Buy spends it.
+    shopConfirm: 'Confirm: {count} tokens',
+    shelfRods: 'Fishing Rods',
+    shelfGoods: 'Lures and Titles',
+    shelfSkins: 'Rod Skins',
+    skinsNote:
+      'A rod skin changes the look of the rod you hold while fishing, for every character on your account.',
+    rodSkins: {
+      gilded_reel: 'Gilded Reel',
+      osmium_glowreel: 'Osmium Glowreel',
+      emberdrake_rod: 'Emberdrake Rod',
+      cogwound_rod: 'Cogwound Rod',
+      sweetheart_rod: 'Sweetheart Rod',
+    },
+    rodSkinDescs: {
+      gilded_reel: 'A gold rod with a gold spool reel. Now and then a glint runs up the blank.',
+      osmium_glowreel: 'A ringed osmium spool on a pale blank, wrapped in a faint violet glow.',
+      emberdrake_rod:
+        "A drake's eye ringed with talons on the reel, and lava veins in a red cross-hatched grip.",
+      cogwound_rod: 'Three cogs rocking in a steel housing, with riveted bands and brass collars.',
+      sweetheart_rod: 'A heart-shaped reel that softly beats, on a pink wrapped grip.',
+    },
+    // The Tournament Master's gossip row.
+    gossipRewards: 'Tournament rewards',
+  },
   // The WARFARE quartermaster's sectioned honor shop (#warfare-window,
   // src/ui/hud/vendor/warfare_vendor_window.ts). Only the SECTIONING strings
   // live here: the honor price, the honor balance, the panel title, the close
@@ -4140,6 +4234,8 @@ export const hudChromeStrings = {
     honorNote: 'Battlegrounds, the arena, and world quests',
     delveMarkNote: 'Delves completed',
     wocTokenNote: 'Linked wallet balance',
+    tournamentToken: 'Tournament Token',
+    tournamentTokenNote: 'Master Baiter Invitational . spend at Hollis Reedwater',
     walletNotLinked: 'No wallet linked',
     wocPreview: 'Preview balance, not yet verified',
     lifetime: 'Lifetime {amount}',
@@ -8101,6 +8197,28 @@ export const hudChromeStrings = {
     // `caught` with count 1). A multi-fish catch would need the variant added
     // here, or the count would go unreported now that the hub line is gone.
     catchLine: 'You reel in: {name}',
+    // The school of fish hover and map tooltip
+    // (src/ui/hud/professions/fishing_school_tooltip.ts).
+    fishSchool: {
+      // The plain pool is a Shoal; the rich one, holding twice as much, a School.
+      // The prized fish as the pool's name wears it: no 'Raw', it is still swimming.
+      living: {
+        raw_mirror_trout: 'Mirror Trout',
+        raw_bog_eel: 'Bog Eel',
+        raw_stonescale_carp: 'Slatefin Carp',
+        raw_deepbarb_catfish: 'Deepbarb Catfish',
+        raw_hollowgill_sturgeon: 'Hollowgill Sturgeon',
+        raw_stillmere_salmon: 'Stillmere Salmon',
+      },
+      shoal: '{fish} Shoal',
+      school: '{fish} School',
+      rich: 'Holds twice as many fish as a shoal',
+      regular: 'Common: {fish}',
+      prized: 'Prized: {fish}',
+      rod: 'Requires a tier {tier} fishing rod',
+      skill: 'Requires Fishing {skill}',
+      empty: 'You have caught all the fish here',
+    },
     // Bite minigame lines (Professions 2.0), rendered from the
     // text-free personal fishingBite / fishingGotAway SimEvents. biteLine
     // keeps the bite moment visible in the log (never sound-only,
@@ -8186,6 +8304,7 @@ export const hudChromeStrings = {
       logging: 'You need Logging {skill} to swing the axe already in your bags.',
       herbalism: 'You need Herbalism {skill} to work the sickle already in your bags.',
       farming: 'You need Farming {skill} to swing the hoe already in your bags.',
+      fishing: 'You need Fishing {skill} to fish here.',
     },
     // The corpse flavor of the wield arm: profession-neutral like its
     // tier-based sibling below.
@@ -8741,6 +8860,7 @@ export const hudChromeStrings = {
       artisansEye: "Artisan's Eye",
       quickeningCharm: 'Springback Charm',
       makersCharm: "Maker's Charm",
+      sunglintLure: 'Sunglint Lure',
     },
     // Tool-effect charm tooltip copy (src/ui/tool_effect_tooltip.ts): what each
     // charm does, how to slot it, and the charge ladder. Shared by item tooltips
@@ -8762,11 +8882,17 @@ export const hudChromeStrings = {
         // at +1 (FARM_EFFECT_BONUS_PICK_CAP, masterwrought DECISION C);
         // mining, logging and herbalism pay the catalog's full 2.
         makersCharm: '+2 yield per harvest while charged, or +1 on a farming tool.',
+        sunglintLure:
+          'While charged, each common fish you hook has a {chance}% chance to be the prized fish instead, beyond the prized fish the pool holds.',
       },
       howToSlot:
         'Slot onto a mining, logging, herbalism, or farming tool from the Professions window. Consumed when slotted.',
       charges: 'Starts with {base} charges on a common tool (+{bonus} per rarity rung).',
       landOnly: 'Does not slot on fishing rods.',
+      lureKind: 'Fishing lure',
+      lureHowToSlot: 'Slot onto a fishing rod from the Professions window. Consumed when slotted.',
+      lureOnly:
+        'Fishing rods only. Each common fish hooked spends 1 charge, lucky or not. Prized fish, Sunglint Koi and junk spend none.',
       openProfessions: 'Open Professions to slot this onto a gathering tool.',
     },
     // Mobile-station tool tooltip copy (src/ui/hud/professions/mobile_station_tooltip.ts):

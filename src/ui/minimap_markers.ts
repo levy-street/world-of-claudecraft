@@ -64,6 +64,7 @@ import { WORLD_BOSSES, worldBossLockoutId } from '../sim/world_boss';
 import { playerActiveWorldQuests } from '../sim/world_quest_reroll';
 import type { IWorld } from '../world_api';
 import { dungeonMapActive } from './dungeon_map_view';
+import { fishingSchoolStateFor } from './hud/professions/fishing_school_view';
 import { viewerUsableToolTier } from './hud/professions/gathering_view';
 import {
   MAP_MARKER_SIZES,
@@ -310,7 +311,10 @@ export type MinimapMarker =
       kind: 'gather-node';
       mx: number;
       my: number;
-      type: GatherNodeType;
+      /** 'fish' is a live school (professions/fishing_schools.ts). */
+      type: GatherNodeType | 'fish';
+      prizedItemId?: string;
+      rich?: boolean;
       ready: boolean;
       locked: boolean;
     }
@@ -690,6 +694,26 @@ export function createMinimapMarkers(): MinimapMarkers {
           mx: half + dx,
           my: half + dz,
           type: node.type,
+          ready,
+          locked,
+        });
+      }
+
+      for (const school of world.fishingSchools ?? []) {
+        const dx = -(school.x - p.pos.x) * pxPerYard;
+        const dz = -(school.z - p.pos.z) * pxPerYard;
+        const dist2 = dx * dx + dz * dz;
+        if (dist2 > clipRadius2) continue;
+        const size = MAP_MARKER_SIZES[compact ? 'minimapGatherReadyCompact' : 'minimapGatherReady'];
+        if (!centerFits(dist2, S, minimapPaintedMarkerClearance(size))) continue;
+        const { ready, locked } = fishingSchoolStateFor(world, school);
+        markers.push({
+          kind: 'gather-node',
+          mx: half + dx,
+          my: half + dz,
+          type: 'fish',
+          prizedItemId: school.prizedItemId,
+          rich: school.rich,
           ready,
           locked,
         });

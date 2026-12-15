@@ -63,6 +63,7 @@ import { normalizeMoveFacing, sanitizeMoveInput } from '../sim/move_input';
 import { isPersistentEngineAura } from '../sim/persistent_aura';
 import { isPrimaryOwnedPetEntity } from '../sim/pet/pet_selection';
 import { getArchetypeTitle, getHobbyCraft } from '../sim/professions/archetype';
+import { NO_FISHED_OUT_SCHOOLS, NO_FISHING_SCHOOLS } from '../sim/professions/fishing_schools';
 import type { RespecPaymentTier } from '../sim/professions/focus';
 import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import type { PerfectingSwapRequest } from '../sim/professions/perfecting_swap';
@@ -228,6 +229,11 @@ import { decodeEntityFlairWire } from './entity_flair_wire';
 import { reanchorDecision } from './entity_reanchor';
 import { applyEntityStatusWire } from './entity_status_wire';
 import { decodeEquippedInstancesWire } from './equipped_instances_wire';
+import {
+  buyFishingTournamentReward,
+  changeFishingRodSkin,
+  fetchFishingTournamentBoard,
+} from './fishing_tournament_board_fetch';
 import { applyGroundTelegraphSnapshot } from './ground_telegraph_wire';
 import { GuildBankLogMirror } from './guild_bank_log_mirror';
 import { decodeGuildBoardPage, emptyGuildBoardPage, guildBoardPath } from './guild_board_wire';
@@ -1412,6 +1418,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // `hpref` below. null until the mirror syncs; reset null on reconnect
   // hello (the marketInfo precedent) so a resume never shows a stale choice.
   harvestPreference: HarvestPreference | null = null;
+  fishingSchools = NO_FISHING_SCHOOLS; // the shared `fsch` key
+  fishedOutSchools = NO_FISHED_OUT_SCHOOLS; // the viewer's own `fout` delta
   // Intentional Gathering PR4: the viewer's single explicit gathering goal,
   // mirrored from the `ggoal` self-delta below. null until the mirror syncs,
   // and reset null on reconnect hello (the harvestPreference/marketInfo
@@ -2637,6 +2645,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
         e.offhandItemId = w.oh ?? null; // equipped offhand → held weapon model (render-only)
         e.weaponSkinId = w.wsk ?? null; // active weapon-skin cosmetic (render-only)
         e.mountSkinId = w.msk ?? null; // worn mount skin cosmetic (render-only, like wsk)
+        e.rodSkinId = typeof w.rsk === 'string' ? w.rsk : undefined; // worn rod skin (render-only)
         e.equippedItems = w.eq ?? {}; // full worn set (render-only), for the inspect window
         // Worn per-slot public payloads (terse `eqi`) plus the worn tracked
         // copies' public history (`eqh`), for the inspect window; both sparse
@@ -5146,6 +5155,22 @@ export class ClientWorld extends ReconWireState implements IWorld {
     } catch {
       return empty;
     }
+  }
+
+  // Master Baiter Invitational board (REST GET, no wire command; never rejects).
+  fishingTournamentBoard() {
+    return fetchFishingTournamentBoard(this.base, this.token);
+  }
+  buyFishingTournamentReward(rewardId: string) {
+    return buyFishingTournamentReward(this.base, this.token, rewardId);
+  }
+  changeRodSkin(skinId: string | null) {
+    // The server stamps the entity too; mirror it now so the windows agree at once.
+    return changeFishingRodSkin(this.base, this.token, skinId).then((result) => {
+      const p = this.player;
+      if (result.ok && p) p.rodSkinId = skinId ?? undefined;
+      return result;
+    });
   }
 
   // Renown board (REST GET, no wire command): ?board=deeds ranks ACCOUNTS by

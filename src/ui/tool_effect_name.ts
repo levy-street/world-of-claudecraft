@@ -25,6 +25,7 @@ export const TOOL_EFFECT_NAME_KEYS: Record<string, TranslationKey> = {
   artisans_eye: 'hudChrome.professions.toolEffectName.artisansEye',
   quickening_charm: 'hudChrome.professions.toolEffectName.quickeningCharm',
   makers_charm: 'hudChrome.professions.toolEffectName.makersCharm',
+  sunglint_lure: 'hudChrome.professions.toolEffectName.sunglintLure',
 };
 
 /** hasOwn-safe read of the table above, the twin of

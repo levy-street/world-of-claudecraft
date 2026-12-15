@@ -20,6 +20,7 @@ import { Sim } from '../src/sim/sim';
 import { moveToGraveyardForUnstuck } from '../src/sim/spirit';
 import { type Entity, FISHING_CAST_ID, GATHER_CAST_ID } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { floodWater } from './helpers/stock_water';
 
 const NODE = GATHER_NODES[0]; // ore_eastbrook_1, tier 1
 
@@ -69,6 +70,7 @@ function startFishingSession(sim: Sim, pid: number): Entity {
   p.facing = Math.atan2(0, LAKE.z - pz);
   const meta = sim.players.get(pid);
   if (!meta) throw new Error('missing meta');
+  floodWater(sim);
   startFishing(sim.ctx, p, meta);
   expect(p.castingAbility).toBe(FISHING_CAST_ID);
   expect(p.fishCastZoneId).toBe('eastbrook_vale');

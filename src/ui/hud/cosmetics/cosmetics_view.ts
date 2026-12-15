@@ -11,6 +11,7 @@
 // body, and account state for the weapon-skin loadout. Each card model says
 // which, so the badge is never inferred in markup.
 
+import { ROD_SKIN_IDS, type RodSkinId } from '../../../sim/content/fishing_tournament';
 import {
   ALL_MOUNT_SKIN_IDS,
   type MountSkinId,
@@ -29,9 +30,15 @@ import { type TabStripModel, tabStripModel } from '../../tab_strip_view';
 import type { BuddyCosmeticsSnapshot } from './buddy_cosmetics_view';
 
 /** Closed set shared by the tab strip and panel painter. */
-export type CosmeticsTab = 'mounts' | 'skins' | 'mech' | 'buddies';
+export type CosmeticsTab = 'mounts' | 'skins' | 'rods' | 'mech' | 'buddies';
 
-export const COSMETICS_TABS: readonly CosmeticsTab[] = ['mounts', 'skins', 'mech', 'buddies'];
+export const COSMETICS_TABS: readonly CosmeticsTab[] = [
+  'mounts',
+  'skins',
+  'rods',
+  'mech',
+  'buddies',
+];
 
 export function isCosmeticsTab(value: string): value is CosmeticsTab {
   return (COSMETICS_TABS as readonly string[]).includes(value);
@@ -67,6 +74,38 @@ export interface CosmeticsSnapshot {
   applicableWeaponTypes: readonly string[];
   mechChromaIds: readonly string[];
   wornMech: { catalog: SkinCatalog; skin: number };
+  /** Master Baiter Invitational rod skins the account bought (account state). */
+  ownedRodSkins: readonly string[];
+  /** The rod skin the account wears (the player entity's rodSkinId), or null. */
+  wornRodSkin: string | null;
+}
+
+export interface RodSkinCard {
+  id: RodSkinId;
+  owned: boolean;
+  worn: boolean;
+  /** null: not bought (Hollis Reedwater sells it for tournament tokens). */
+  action: 'wear' | 'takeOff' | null;
+  /** Rod skins are bought, owned AND worn per account. */
+  ownershipScope: CosmeticsScope;
+  wornScope: CosmeticsScope;
+}
+
+/** Every rod skin in shop order, bought or not, so the tab also shows what the
+ *  tournament can still earn. */
+export function rodSkinCards(s: CosmeticsSnapshot): RodSkinCard[] {
+  return ROD_SKIN_IDS.map((id) => {
+    const owned = s.ownedRodSkins.includes(id);
+    const worn = owned && s.wornRodSkin === id;
+    return {
+      id,
+      owned,
+      worn,
+      action: !owned ? null : worn ? 'takeOff' : 'wear',
+      ownershipScope: 'account',
+      wornScope: 'account',
+    };
+  });
 }
 
 export interface MountSkinCard {
@@ -217,5 +256,7 @@ export function cosmeticsSig(s: CosmeticsSnapshot): string {
     s.mechChromaIds,
     s.wornMech.catalog,
     s.wornMech.skin,
+    s.ownedRodSkins,
+    s.wornRodSkin,
   ]);
 }

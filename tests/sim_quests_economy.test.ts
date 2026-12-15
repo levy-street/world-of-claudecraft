@@ -23,6 +23,7 @@ import {
   xpForLevel,
 } from '../src/sim/types';
 import { terrainHeight, WATER_LEVEL } from '../src/sim/world';
+import { floodWater } from './helpers/stock_water';
 import {
   despawnMobs,
   EMPTY_TEST_WORLD,
@@ -424,13 +425,14 @@ describe('food, drink, vendor', () => {
     expect(sim.events).toContainEqual(
       expect.objectContaining({
         type: 'error',
-        text: 'You need to face fishable water.',
+        text: 'You need to face a shoal or school of fish.',
       }),
     );
   });
 
   it('starts the capped fishing session near and facing Mirror Lake with the one bite-delay draw', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = mirrorLakeFishingSpot(sim.cfg.seed);
     teleportTo(sim, spot.x, spot.z);
     sim.player.facing = spot.facing;
@@ -467,6 +469,7 @@ describe('food, drink, vendor', () => {
 
   it('rolls the fishing catch table only at a reel press inside the bite window', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = mirrorLakeFishingSpot(sim.cfg.seed);
     despawnMobs(sim);
     teleportTo(sim, spot.x, spot.z);
@@ -506,6 +509,7 @@ describe('food, drink, vendor', () => {
 
   it('catches The Codfather in Deepfen Shallows while its quest is active', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = deepfenFishingSpot(sim.cfg.seed);
     const meta = sim.meta(sim.playerId)!;
     meta.questLog.set('q_the_codfather', {
@@ -545,6 +549,7 @@ describe('food, drink, vendor', () => {
 
   it('does not catch The Codfather without the active quest or outside Deepfen Shallows', () => {
     const deepfenSim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(deepfenSim);
     const deepfenSpot = deepfenFishingSpot(deepfenSim.cfg.seed);
     despawnMobs(deepfenSim);
     teleportTo(deepfenSim, deepfenSpot.x, deepfenSpot.z);
@@ -567,6 +572,7 @@ describe('food, drink, vendor', () => {
 
   it('does not catch The Codfather outside Deepfen Shallows even with the active quest', () => {
     const mirrorSim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(mirrorSim);
     const mirrorSpot = mirrorLakeFishingSpot(mirrorSim.cfg.seed);
     mirrorSim.meta(mirrorSim.playerId)?.questLog.set('q_the_codfather', {
       questId: 'q_the_codfather',
@@ -588,6 +594,7 @@ describe('food, drink, vendor', () => {
 
   it('movement cancels fishing before any catch is granted', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = mirrorLakeFishingSpot(sim.cfg.seed);
     teleportTo(sim, spot.x, spot.z);
     sim.player.facing = spot.facing;
@@ -608,6 +615,7 @@ describe('food, drink, vendor', () => {
 
   it('does not consume items while fishing is casting', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = mirrorLakeFishingSpot(sim.cfg.seed);
     teleportTo(sim, spot.x, spot.z);
     sim.player.facing = spot.facing;
@@ -631,6 +639,7 @@ describe('food, drink, vendor', () => {
 
   it('rejects fishing while in combat', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = mirrorLakeFishingSpot(sim.cfg.seed);
     teleportTo(sim, spot.x, spot.z);
     sim.player.facing = spot.facing;
@@ -649,6 +658,7 @@ describe('food, drink, vendor', () => {
 
   it('rejects fishing while swimming', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     teleportTo(sim, LAKE.x, LAKE.z);
     sim.player.facing = 0;
     sim.addItem('simple_fishing_pole', 1);
@@ -665,6 +675,7 @@ describe('food, drink, vendor', () => {
 
   it('damage cancels fishing instead of applying spell pushback', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const spot = mirrorLakeFishingSpot(sim.cfg.seed);
     const wolf = nearestMob(sim, 'forest_wolf');
     teleportTo(sim, spot.x, spot.z);
@@ -680,6 +691,7 @@ describe('food, drink, vendor', () => {
 
   it('fishing draws only from the zone the angler is standing in', () => {
     const sim = makeScopedSim(VENDOR_TEST_WORLD, 'warrior');
+    floodWater(sim);
     const meta = sim.meta(sim.player.id)!;
     // Eastbrook Vale water: every catch must come from the Vale table, never a
     // marsh/heights fish, and never an item outside the catch list.

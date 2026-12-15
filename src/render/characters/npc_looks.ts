@@ -77,7 +77,8 @@ export type NpcPropSet =
   | 'daggers'
   | 'axe'
   | 'dark_staff'
-  | 'wand';
+  | 'wand'
+  | 'angler';
 
 export const NPC_PROP_SET_IDS: readonly NpcPropSet[] = [
   'none',
@@ -100,6 +101,7 @@ export const NPC_PROP_SET_IDS: readonly NpcPropSet[] = [
   'axe',
   'dark_staff',
   'wand',
+  'angler',
 ];
 
 /** The appearance fields a WOC body draws (the face builder's record). */
@@ -134,6 +136,9 @@ export interface NpcLookDef {
   cls: PlayerClass;
   app: NpcFace;
   props: NpcPropSet;
+  /** An authored skinned outfit worn INSTEAD of the class kit (npc_outfit.ts), by fit.
+   *  Absent: the class kit. */
+  outfit?: { male?: string; female?: string };
 }
 
 /** A resolved look: the class, the normalized appearance its head and body
@@ -142,6 +147,7 @@ export interface NpcLook {
   readonly cls: PlayerClass;
   readonly app: ModularAppearance;
   readonly props: NpcPropSet;
+  readonly outfit?: { readonly male?: string; readonly female?: string };
 }
 
 // --- authoring helpers -------------------------------------------------------
@@ -2522,6 +2528,32 @@ export const NPC_LOOKS: Record<string, NpcLookDef> = {
     },
     props: 'none',
   },
+  // Hollis Reedwater, Tournament Master of the Master Baiter Invitational
+  // (content/fishing_tournament.ts): one man at all four ferry docks. An old
+  // angler, weathered and white-whiskered, rod in hand and his fly-stuck bucket
+  // hat on (the angler prop set; the one NPC whose prop sits on his head).
+  tournament_master: {
+    cls: 'hunter',
+    app: {
+      gender: 'male',
+      ...head('bald', 'long', 'relaxed', 'hooded', 'broad', 'smirk'),
+      ...skin(24, 0.5, 0.5),
+      ...hair(30, 0.06, 0.86),
+      ...eyes(205, 0.35, 0.42),
+      headShape: shape({
+        eyeSpacing: 0.18,
+        eyeSize: -0.22,
+        eyeTilt: 0.35,
+        browHeight: -0.3,
+        chinWidth: 0.58,
+      }),
+      bodyScale: 1.02,
+    },
+    props: 'angler',
+    // Flannel shirt, fishing vest, chest waders and boots
+    // (scripts/fishing_tournament/build_angler_outfit_glb.mjs).
+    outfit: { male: 'models/chars/npc/angler_outfit_male.glb' },
+  },
   // fisher_bram.
   fisher_bram: {
     cls: 'rogue',
@@ -3388,7 +3420,14 @@ export function npcLookFor(templateId: string, kind: EntityKind = 'npc'): NpcLoo
   let look = id === templateId ? undefined : resolved.get(id);
   if (look === undefined) {
     const def = NPC_LOOKS[id];
-    look = def ? { cls: def.cls, app: normalizeAppearance(def.app), props: def.props } : null;
+    look = def
+      ? {
+          cls: def.cls,
+          app: normalizeAppearance(def.app),
+          props: def.props,
+          ...(def.outfit ? { outfit: def.outfit } : {}),
+        }
+      : null;
     resolved.set(id, look);
   }
   resolved.set(templateId, look);

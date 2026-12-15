@@ -411,6 +411,23 @@ export const ERROR_CODES = deepFreeze({
   'woc_market.stepup_binding_mismatch': { params: [] },
   // The wallet signature did not verify against the challenge (403).
   'woc_market.stepup_signature_invalid': { params: [] },
+  // The Master Baiter Invitational token shop (server/fishing_tournament.ts).
+  // The reward id names nothing in the shop (400).
+  'fishing_tournament.unknown_reward': { params: [] },
+  // The account has no character in world on this realm (409).
+  'fishing_tournament.not_in_world': { params: [] },
+  // The buyer is not standing by a Tournament Master (403).
+  'fishing_tournament.not_at_master': { params: [] },
+  // Not enough tournament tokens (409).
+  'fishing_tournament.insufficient_tokens': { params: [] },
+  // A once-per-account reward the account already bought (409).
+  'fishing_tournament.already_owned': { params: [] },
+  // Another purchase for this account (or too many on the realm) is running (429).
+  'fishing_tournament.busy': { params: [] },
+  // The purchase could not be completed; nothing was charged that will not arrive (503).
+  'fishing_tournament.failed': { params: [] },
+  // A rod skin the account has not bought (403).
+  'fishing_tournament.not_owned': { params: [] },
 } as const);
 
 /** A stable error code: one of the keys of ERROR_CODES. */

@@ -925,10 +925,10 @@ describe('the professions blob growth bound (phase 16)', () => {
     // 204 -> 209 recipes and +8 retainable ids at the faction quartermasters
     // (src/sim/content/faction_vendors.ts, the Buried Hoards merge): five recipes
     // and three formula-taught etchings sold for faction marks.
-    expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(209);
+    expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(210);
     // 209 with the four learned faction formulas (content/enchants.ts), each
     // a retained `acquisition: 'drop'` enchant id like Zeal.
-    expect(RETAINABLE_KNOWN_IDS.size).toBe(217);
+    expect(RETAINABLE_KNOWN_IDS.size).toBe(218);
     expect(RETAINABLE_KNOWN_IDS.size).toBeLessThan(MAX_KNOWN_RECIPE_IDS);
     expect(s2.knownRecipes).toContain('enchant_weapon_lastflame_zeal');
     // Derived from the refusal policy so a profession becoming slottable
@@ -1218,8 +1218,8 @@ describe('the professions blob growth bound (phase 16)', () => {
     // One quest recipe adds exactly 30 UTF-8 bytes to retained knowledge.
     // +247 at the faction quartermasters (Buried Hoards merge, measured exactly):
     // the five vendor recipe ids and three vendor enchant ids in knownRecipes.
-    expect(bytes).toBeGreaterThan(18842);
-    expect(bytes).toBeLessThan(19223);
+    expect(bytes).toBeGreaterThan(18865);
+    expect(bytes).toBeLessThan(19246);
     // Strictly dominated by the band's upper edge while the band holds:
     // kept as documentation that the structural ceiling also bounds this
     // state, never the live guard.
@@ -2048,10 +2048,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // +39 for the fishing lure: its discovered id and its recipe id.
+    expect(baselineBytes).toBe(261519);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    expect(bytes).toBe(269803);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2090,8 +2091,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // professions arm pins, so the two measurements can never describe
     // different fixtures.
     const professions = professionsBytes(s2);
-    expect(professions).toBeGreaterThan(18842);
-    expect(professions).toBeLessThan(19223);
+    expect(professions).toBeGreaterThan(18865);
+    expect(professions).toBeLessThan(19246);
 
     // Every container really reached its ceiling through the load (the
     // `field in state` and non-empty pins above are the pattern): a load clamp
@@ -2257,14 +2258,27 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The three terms the prediction got EXACTLY right are the ones that are
     // pure content-table arithmetic with no shape question in them: `deeds`
     // (10,369), `questsDone` (4,620) and `raidLockouts` (541).
-    const bytes = Buffer.byteLength(JSON.stringify(s2), 'utf8');
+    // The fishing schools content (the lure and its recipe) strips first, so the
+    // historical ledger below replays untouched.
+    const withoutFishing = {
+      ...s2,
+      knownRecipes: (s2.knownRecipes ?? []).filter((id) => id !== 'recipe_sunglint_lure'),
+      deedStats: {
+        ...s2.deedStats,
+        itemsDiscovered: (s2.deedStats?.itemsDiscovered ?? []).filter(
+          (id) => id !== 'sunglint_lure',
+        ),
+      },
+    } as CharacterState;
+    const bytes = Buffer.byteLength(JSON.stringify(withoutFishing), 'utf8');
+    expect(Buffer.byteLength(JSON.stringify(s2), 'utf8') - bytes).toBe(39);
     // The maximal fixture fills every DEEDS row. Isolate the new seasonal Feat
     // before replaying the historical content ledger: exactly 35 bytes for
     // `"feat_pumpkin_hunter":"2026-08-08",`. This does not change any ceiling.
     const withoutPumpkinHunter: CharacterState = {
-      ...s2,
+      ...withoutFishing,
       deeds: Object.fromEntries(
-        Object.entries(s2.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
+        Object.entries(withoutFishing.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
       ),
     };
     expect(s2.deeds?.feat_pumpkin_hunter).toBe('2026-08-08');
@@ -2474,7 +2488,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     ).toBe(174);
 
     // Isolate this retune from all inherited content and identity changes.
-    const priorVault = structuredClone(s2);
+    const priorVault = structuredClone(withoutFishing);
     if (!priorVault.vault) throw new Error('maximal fixture lacks its vault');
     const stockRows = Object.keys(priorVault.vault.stock).length;
     priorVault.vault.upgrades = 5;

@@ -119,6 +119,8 @@ const hudStringsEn = {
         readyOre: 'Ready ore node',
         readyWood: 'Ready wood node',
         readyHerb: 'Ready herb node',
+        fishSchool: 'Shoal or school of fish',
+        closedFishSchool: 'Shoal or school of fish, closed to you',
         readyLockedOre: 'Ready ore node, tool locked',
         readyLockedWood: 'Ready wood node, tool locked',
         readyLockedHerb: 'Ready herb node, tool locked',

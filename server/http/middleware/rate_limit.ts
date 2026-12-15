@@ -37,6 +37,8 @@ import {
   discordRateLimited,
   EPIC_LINK_MAX_PER_MINUTE,
   epicLinkRateLimited,
+  FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE,
+  fishingTournamentWriteRateLimited,
   MAP_MUTATION_MAX_PER_MINUTE,
   mapMutationRateLimited,
   mergeFusedOutcomes,
@@ -498,6 +500,17 @@ export const ASSET_UPLOAD_POLICY: RateLimitPolicy = {
   limit: ASSET_UPLOAD_MAX_PER_MINUTE,
   windowSeconds: WINDOW_SECONDS,
   tier1: (ctx) => assetUploadRateLimited(ctx.req, ctxAccountId(ctx)),
+  tier2: 'global',
+};
+
+/** The tournament shop and rod-skin writes (server/fishing_tournament.ts); mounted
+ *  behind requireAccount, so ctx.account is set. */
+export const FISHING_TOURNAMENT_WRITE_POLICY: RateLimitPolicy = {
+  name: 'fishing_tournament_write',
+  keyClass: 'ip+account',
+  limit: FISHING_TOURNAMENT_WRITE_MAX_PER_MINUTE,
+  windowSeconds: WINDOW_SECONDS,
+  tier1: (ctx) => fishingTournamentWriteRateLimited(ctx.req, ctxAccountId(ctx)),
   tier2: 'global',
 };
 

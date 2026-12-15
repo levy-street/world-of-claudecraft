@@ -50,6 +50,7 @@ import { armWorldQuestTracingForDev } from './dev_world_quest_tracing';
 import { armWorldQuestWispMazeForDev } from './dev_world_quest_wisp_maze';
 import { createGroundObject } from './entity';
 import { awardFactionReputation, FACTION_IDS } from './factions';
+import { handleFishingTournamentDevChat } from './fishing_tournament';
 import {
   ignivarDevRaidTravelRoster,
   setupIgnivarDevRaid,
@@ -208,6 +209,7 @@ export function handleDevChat(
   }
   if (handleFerryDevChat(ctx, raw, pid)) return null; // /dev ferry (dev/ferry_dev.ts)
   if (handleSeasonalDevChat(ctx, raw, pid)) return null; // /dev season (seasonal/seasonal_dev.ts)
+  if (handleFishingTournamentDevChat(ctx, raw, pid)) return null; // /dev tournament (fishing_tournament/dev.ts)
   if (handleScarecrowDevChat(ctx, raw, pid)) return null; // /dev scarecrow (seasonal/scarecrow_dev.ts)
   if (handleHollowCryptDevChat(ctx, raw, pid)) return null; // /dev crypt (dev/hollow_crypt_dev.ts)
   if (handleSunkenBastionDevChat(ctx, raw, pid)) return null; // /dev bastion (dev/sunken_bastion_dev.ts)

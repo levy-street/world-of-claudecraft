@@ -33,6 +33,8 @@ import {
   worldQuestTimeRemainingText,
 } from '../../world_quest_view';
 import { stationNameText } from '../professions/crafting_window';
+import { fishingSchoolTooltipHtml } from '../professions/fishing_school_tooltip';
+import { schoolByMarkerId } from '../professions/fishing_school_view';
 import { buildGatherNodeTooltip } from '../professions/gathering_view';
 import { worldQuestTooltipHtml } from './world_quest_tooltip_html';
 import { buildWorldQuestTooltip } from './world_quest_tooltip_view';
@@ -148,6 +150,8 @@ export class MapMarkerTooltipContent {
 
   gather(marker: MapGatherNodeMarker): string {
     this.gatherMemo = resolveGatherTipMemo(this.gatherMemo, marker.nodeId, (nodeId) => {
+      const school = schoolByMarkerId(this.world, nodeId);
+      if (school) return fishingSchoolTooltipHtml(this.world, school);
       const model = buildGatherNodeTooltip(this.world, nodeId);
       return model ? gatherNodeTooltipHtml(model) : '';
     });

@@ -293,6 +293,7 @@ import {
 } from './entity_roster';
 import * as escortMod from './escort';
 import { initEscorts as initEscortsImpl, updateEscorts as updateEscortsImpl } from './escort';
+import * as tourneyBoard from './fishing_tournament/offline_board';
 import { fleeSpeed } from './flee_speed';
 import { forcedMoveGroundHeight } from './forced_move_ground';
 import { forcedStepBlocked } from './forced_move_step';
@@ -426,8 +427,8 @@ import {
   tickMountRace as tickMountRaceImpl,
 } from './mount_race';
 import {
+  changeOwnMountSkin,
   forceDismount as forceDismountImpl,
-  mountOwned,
   ownedMounts as ownedMountsImpl,
   setMountSkin as setMountSkinImpl,
   toggleMount as toggleMountImpl,
@@ -538,6 +539,7 @@ import {
 } from './professions/farming';
 import { consumeFeastAction, type FeastState, placeFeastAction } from './professions/feast';
 import * as fishing from './professions/fishing';
+import { FishingSchoolState, fishedOutSchoolsFor } from './professions/fishing_schools';
 import type { RespecPaymentTier } from './professions/focus';
 import {
   completeGatherCast as completeGatherCastImpl,
@@ -546,8 +548,6 @@ import {
   foldPendingGatherGrants,
   gatheringSkillsView,
   harvestNode as harvestNodeImpl,
-  isNodeHarvestableBy,
-  nodeRespawnRemainingSec,
   normalizeGatheringProficiency,
 } from './professions/gathering';
 import {
@@ -588,11 +588,8 @@ import {
   placeMobileStationForPlayer,
 } from './professions/mobile_station';
 import { dropMobileStationObject } from './professions/mobile_station_object';
-import {
-  applyNodeReadiness,
-  isLiveGatherNodeId,
-  nodeReadinessSaveFragment,
-} from './professions/node_persist';
+import { nodeHarvestableByFor, nodeRespawnSecondsFor } from './professions/node_harvest_reads';
+import { applyNodeReadiness, nodeReadinessSaveFragment } from './professions/node_persist';
 import type { PerfectItemRef, PerfectingInfoView } from './professions/perfecting';
 import type { PerfectingSwapRequest } from './professions/perfecting_swap';
 import {
@@ -1993,6 +1990,7 @@ export class Sim {
   tradeInvites = new Map<number, { fromPid: number; expires: number }>();
   duels = new Map<number, DuelState>(); // pid -> shared duel (both pids)
   duelInvites = new Map<number, { fromPid: number; expires: number }>();
+  readonly fishingSchoolState: FishingSchoolState; // professions/fishing_schools.ts
   feasts = new Map<number, FeastState>(); // entity id -> live shared feast (transient; professions/feast.ts)
   // Card Duel minigame (src/sim/social/card_duel.ts): its own FIFO queue and
   // live-match map, independent of the HP-based duels above.
@@ -2119,8 +2117,7 @@ export class Sim {
   // above); professions/commission_order.ts owns every mutation. Named
   // `commissionOrderBoard`, not `commissionOrders`, so it never collides with
   // the IWorldProfessions per-viewer projection below of the same name.
-  // In-memory only, like trades/duels, swept by updateCommissionOrders in
-  // the end-of-tick block.
+  // In-memory only, like trades/duels.
   commissionOrderBoard: CommissionOrder[] = [];
   // Change signal for the server's corder snapshot gate (the market
   // browseRevFor pattern). The counter lives here (state stays on Sim) but
@@ -2266,6 +2263,7 @@ export class Sim {
       idleMobTickRadius: cfg.idleMobTickRadius ?? 0,
       mintItemGuid: cfg.mintItemGuid,
     };
+    this.fishingSchoolState = new FishingSchoolState(cfg.seed, this.cfg.lockoutNowMs());
     const activeWorldContent = getActiveWorldContent();
     this.worldContent = cfg.world ?? activeWorldContent;
     const activeNoticeboardDefinitions = activeWorldContent.services?.noticeboards ?? [];
@@ -4324,15 +4322,7 @@ export class Sim {
   }
 
   changeMountSkin(skinId: string | null): void {
-    const meta = this.players.get(this.primaryId);
-    if (
-      skinId !== null &&
-      !this.accountCosmetics.mountSkinIds.includes(skinId) &&
-      !this.accountCosmetics.collectibleMountSkinIds?.includes(skinId) &&
-      !(meta && mountOwned(meta, skinId))
-    )
-      return;
-    this.setMountSkin(this.primaryId, skinId);
+    changeOwnMountSkin(this.ctx, this.primaryId, skinId);
   }
 
   // IWorldActionBar (offline arm). The action-bar layout is client presentation
@@ -4983,6 +4973,9 @@ export class Sim {
       },
       get feasts() {
         return sim.feasts;
+      },
+      get fishingSchools() {
+        return sim.fishingSchoolState;
       },
       get nextId() {
         return sim.nextId;
@@ -6127,12 +6120,10 @@ export class Sim {
     this.updateReadyChecks();
     this.updatePullTimers();
     resurrectionOfferMod.updateResurrectionOffers(this.ctx);
-    // Commission order board retention sweep (issue #1298): draws no rng, so
-    // appending here is safe (the Vale Cup zero-rng-phase precedent); expires
-    // stale open orders and prunes terminal ones past their retain window
-    // (each mutation advances the board revision through the module's own
-    // bump sites).
+    // Commission order board retention and the fish schools: both draw no
+    // ctx.rng, so appending here is safe.
     updateCommissionOrders(this.ctx);
+    this.fishingSchoolState.sweep(this.ctx);
     lap?.('trades');
     this.updateLootRolls();
     lap?.('lootRolls');
@@ -8196,41 +8187,40 @@ export class Sim {
     return harvestNodeImpl(this.ctx, nodeId, confirmEffectUse === true, pid);
   }
 
-  // IWorld read surface (IWorldProfessions): whether the given node is
-  // harvestable right now BY THIS PLAYER specifically (per-player respawn
-  // timer, #1121). Never reflects another player's cooldown for the same node.
-  // Takes an explicit pid (mirrors gatheringProficiencyFor) so both the
-  // local-viewer getter below and tests can check any player's own timer.
+  // IWorld per-player node reads (#1121): professions/node_harvest_reads.ts.
   nodeHarvestableByMeFor(nodeId: string, pid: number): boolean {
-    const meta = this.players.get(pid);
-    if (!meta) return false;
-    // Existence via the node_persist id map (O(1)), the same reasoning as
-    // nodeRespawnSecondsFor below: this read runs on the tooltip path and
-    // only needs membership, never the record.
-    if (!isLiveGatherNodeId(nodeId)) return false;
-    return isNodeHarvestableBy(meta, nodeId, this.time);
+    return nodeHarvestableByFor(this.ctx, nodeId, pid);
   }
 
   nodeHarvestableByMe(nodeId: string): boolean {
     return this.nodeHarvestableByMeFor(nodeId, this.primaryId);
   }
 
-  // The countdown read of the same per-player timer (IWorldProfessions
-  // nodeRespawnSeconds): remaining seconds until THIS player may harvest the
-  // node again, null when it is ready now or the id is unknown. Same explicit
-  // pid shape as nodeHarvestableByMeFor, same pure helper clock domain.
   nodeRespawnSecondsFor(nodeId: string, pid: number): number | null {
-    const meta = this.players.get(pid);
-    if (!meta) return null;
-    // Existence via the node_persist id map (O(1)): this read runs on the
-    // tooltip path, where gatherNodeById's linear GATHER_NODES scan would be
-    // paid per call for a lookup that only needs membership.
-    if (!isLiveGatherNodeId(nodeId)) return null;
-    return nodeRespawnRemainingSec(meta, nodeId, this.time);
+    return nodeRespawnSecondsFor(this.ctx, nodeId, pid);
   }
 
   nodeRespawnSeconds(nodeId: string): number | null {
     return this.nodeRespawnSecondsFor(nodeId, this.primaryId);
+  }
+
+  get fishingSchools() {
+    return this.fishingSchoolState.viewList();
+  }
+  get fishedOutSchools() {
+    return this.fishedOutSchoolsFor(this.primaryId);
+  }
+  fishedOutSchoolsFor(pid: number) {
+    return fishedOutSchoolsFor(this.ctx, pid);
+  }
+  fishingTournamentBoard() {
+    return tourneyBoard.offlineFishingTournamentBoard(this.ctx, this.primaryId);
+  }
+  buyFishingTournamentReward(rewardId: string) {
+    return tourneyBoard.offlineFishingTournamentBuy(rewardId);
+  }
+  changeRodSkin(skinId: string | null) {
+    return tourneyBoard.offlineChangeRodSkin(skinId);
   }
 
   // IWorld read surface (IWorldProfessions, #1127): the full recipe list
@@ -8389,10 +8379,7 @@ export class Sim {
 
   // Commission order board (Professions 2.0, issue #1298): four thin
   // delegates beside unbindItem above, one per verb (open/cancel/accept/
-  // deliver). The command emit bodies live in
-  // professions/commission_order_commands.ts (extracted at Masterwrought
-  // phase 12, the monolith ratchet); the durable order state converges
-  // through the per-viewer commissionOrders read below.
+  // deliver): bodies in professions/commission_order_commands.ts.
   openCommissionOrder(
     recipeId: string,
     scope: CommissionOrderScope,
@@ -8414,10 +8401,7 @@ export class Sim {
     deliverCommissionOrderCommand(this.ctx, orderId, pid);
   }
 
-  // IWorld read surface (IWorldProfessions): the local viewer's projection of
-  // the order board (their own requests at any status, any order they
-  // accepted, and every currently open order the open board or a 'crafter'
-  // scope names them for), newest first.
+  // IWorld: the local viewer's projection of the order board, newest first.
   get commissionOrders(): readonly CommissionOrderRow[] {
     return commissionOrderRowsFor(this.ctx, this.primaryId);
   }

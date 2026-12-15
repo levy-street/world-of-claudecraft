@@ -571,7 +571,10 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
       // Draw-free, same as the tier-only scan it replaces, so the bite arm
       // still moves no rng and the two-draws-per-landed-session contract is
       // untouched.
-      const rod = bestOwnedGatherToolFor(meta.inventory, 'fishing', ITEMS);
+      // A Master Baiter Invitational pool gives everyone the plain pole's window.
+      const rod = ctx.fishingSchools.casts.get(p.id)?.heatId
+        ? { tier: 1, rarity: 'common' as const }
+        : bestOwnedGatherToolFor(meta.inventory, 'fishing', ITEMS);
       p.fishReelDeadlineTick =
         ctx.tickCount + Math.ceil(fishReelWindowSecFor(rod.tier, rod.rarity) / DT);
     } else if (p.fishReelDeadlineTick > 0 && ctx.tickCount > p.fishReelDeadlineTick) {

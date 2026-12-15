@@ -111,6 +111,8 @@ const REGISTRY_ONLY_PATHS = new Set<string>([
   '/api/deeds/rarity',
   '/api/guilds/roster',
   '/api/world-quests/leaderboard',
+  '/api/fishing-tournament',
+  '/api/fishing-tournament/buy',
   '/api/reliquary/rarity',
   '/api/deeds/broadcasts',
   '/api/discord/queue-pings',
@@ -356,6 +358,10 @@ describe('registry completeness: migrated baseline (public reads + auth + charac
     // The world-quest scoreboards read (server/world_quest_leaderboard.ts):
     // registry-only on the same terms as the deeds family.
     { method: 'GET', path: '/api/world-quests/leaderboard' },
+    // The Master Baiter Invitational board and token shop (server/fishing_tournament.ts):
+    // registry-only on the same terms.
+    { method: 'GET', path: '/api/fishing-tournament' },
+    { method: 'POST', path: '/api/fishing-tournament/buy' },
     { method: 'GET', path: '/api/deeds/broadcasts' },
     { method: 'POST', path: '/api/deeds/broadcasts' },
     // The queue-pop Discord DM opt-in toggle (server/discord_queue_pings.ts):

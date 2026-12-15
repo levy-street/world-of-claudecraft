@@ -72,6 +72,8 @@ function freshTarget(): ProfessionsSelfMirrors {
     gatheringProficiency: {},
     toolEffectSlots: [],
     harvestPreference: null,
+    fishingSchools: [],
+    fishedOutSchools: [],
     townFocusPending: null,
     gatheringGoal: null,
     myFarmPlots: [],
