@@ -12,6 +12,7 @@
 // explicit write, and installWindowReflow's resize listener re-derives from
 // that stamp (never the last render) on a viewport change.
 
+import { restoreWindowLayouts } from './window_layout_memory';
 import { anchoredRequestedPos } from './window_reflow_core';
 
 /** Delay for the trailing post-resize re-derive, long enough for a
@@ -71,6 +72,10 @@ export interface WindowReflowDeps {
  * Returns a teardown (for tests).
  */
 export function installWindowReflow(deps: WindowReflowDeps): () => void {
+  // The opted-in windows (the bag window) get back the spot and size saved by
+  // window_layout_memory.ts before any of them opens: the open path then places
+  // them from the restored stamp, the same way it does after an in-session drag.
+  restoreWindowLayouts();
   const reflowAll = () => {
     for (const el of deps.movedWindows()) {
       // A resize firing mid-drag/mid-resize (window_drag.ts / window_resize.ts

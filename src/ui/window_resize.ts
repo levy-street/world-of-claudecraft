@@ -10,6 +10,8 @@
 // document-level pointer delegation, pointer capture on the window, and the
 // same visual-vs-author space correction (see src/ui/ui_scale.ts). Owned state
 // is one pending/active session; everything else is injected via deps (never Hud).
+
+import { saveWindowLayout } from './window_layout_memory';
 import {
   isInResizeCorner,
   isInTopLeftResizeCorner,
@@ -206,6 +208,8 @@ export function installWindowResize(deps: WindowResizeDeps): () => void {
     if (session.engaged && session.corner === 'nw') {
       deps.pinWindow(session.el, session.el.getBoundingClientRect());
     }
+    // The bag window keeps its new size and spot across a reload.
+    if (session.engaged) saveWindowLayout(session.el);
     document.removeEventListener('touchmove', touchGuard);
     session = null;
   };

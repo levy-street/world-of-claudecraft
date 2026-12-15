@@ -115,6 +115,7 @@ describe('settings_transfer_core', () => {
       'woc_target_auras_frame',
       'woc_warlock_doom_frame_pos',
       'woc_warlock_doom_frame_pos_hidden',
+      'woc_bags_window_layout',
     ] as const;
     for (const key of frameKeys) {
       expect(transferKeyAllowed('frames', key), key).toBe(true);
@@ -366,6 +367,7 @@ describe('settings_transfer_core', () => {
       'woc_target_auras_opacity',
       'woc_warlock_doom_frame_pos',
       'woc_warlock_doom_frame_pos_hidden',
+      'woc_bags_window_layout',
       'woc_player_frame_pos_hidden',
       'woc_target_frame_pos_hidden',
       'woc_party_frame_pos_hidden',
