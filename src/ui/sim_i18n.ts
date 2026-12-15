@@ -384,6 +384,7 @@ const baseEnTable = {
   // The mount rule for Ember Form (src/sim/combat/mount_rule_forms.ts).
   'error.cantInBattleground': "You can't do that in a battleground.",
   'error.cantAboardShip': "You can't do that aboard a ship.",
+  'error.cantCarryingFreight': "You can't do that while carrying freight.",
   'error.shellskinPreventsAttacks': 'Shellskin prevents attacks.',
   'error.tithefiendNeedsDirge': 'Your Tithefiend needs an enemy affected by Dirge of Decay.',
   'error.alreadyEating': 'You are already eating.',

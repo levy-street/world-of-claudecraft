@@ -4598,6 +4598,9 @@ export interface AbilityDef {
   // match and on a ship's deck, and dropped where a mount is taken away.
   requiresOutsideBattleground?: boolean;
   requiresOffShip?: boolean;
+  // Also the mount rule: refused while carrying World Quest freight, and dropped
+  // when freight is picked up.
+  requiresNoFreight?: boolean;
   // Usable only while the caster wears an aura of this kind (Victor's Surge's
   // on-kill window); runEffects consumes the enabling aura on a successful cast.
   requiresAuraKind?: AuraKind;

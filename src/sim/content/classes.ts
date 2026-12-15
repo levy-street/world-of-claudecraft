@@ -1573,9 +1573,11 @@ export const ABILITIES: Record<string, AbilityDef> = {
     school: 'fire',
     requiresTarget: false,
     requiresOutOfCombat: true,
-    // The mount rule: usable in dungeons, but not in a battleground match or on a ship.
+    // The mount rule: usable in dungeons, but not in a battleground match, on a
+    // ship, or while carrying freight.
     requiresOutsideBattleground: true,
     requiresOffShip: true,
+    requiresNoFreight: true,
     effects: [{ type: 'selfBuff', kind: 'form_fireball', value: 1.4, duration: 3600 }],
     description:
       'Transform into a blazing ember, increasing movement speed by $b%. You cannot attack or cast spells while transformed. Recast to return to your normal form.',

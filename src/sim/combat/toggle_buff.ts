@@ -22,7 +22,7 @@ export function isToggleBuff(ability: Pick<AbilityDef, 'id' | 'effects'>): boole
 
 /** Re-pressing a worn toggle is the way back out, so the gate skips the whole
  *  combat/place restriction for it when the toggle carries a place flag (instance,
- *  battleground, ship),
+ *  battleground, ship, freight),
  *  or when it is an action-locking form (Ember Form) that carries requiresOutOfCombat:
  *  a form that disables every other button must never trap the player in combat.
  *  Stealth-style toggles keep their combat gate. */
@@ -35,6 +35,7 @@ export function leavingRestrictedToggle(
     | 'requiresOutsideInstance'
     | 'requiresOutsideBattleground'
     | 'requiresOffShip'
+    | 'requiresNoFreight'
   >,
   auras: readonly { id?: string }[],
 ): boolean {
@@ -42,6 +43,7 @@ export function leavingRestrictedToggle(
     !!ability.requiresOutsideInstance ||
     !!ability.requiresOutsideBattleground ||
     !!ability.requiresOffShip ||
+    !!ability.requiresNoFreight ||
     (!!ability.requiresOutOfCombat && locksActions(ability));
   return restricted && isToggleBuff(ability) && auras.some((a) => a.id === ability.id);
 }

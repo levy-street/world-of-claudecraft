@@ -5,6 +5,7 @@
 // while death, leaving the work area, a disconnect, or completing the delivery
 // removes it without ever touching bags or character saves.
 
+import { dropMountRuleAuras } from './combat/mount_rule_forms';
 import type { SimContext } from './sim_context';
 import type { Entity } from './types';
 
@@ -37,7 +38,9 @@ export function takeWorldQuestDeliveryCargo(
 ): boolean {
   if (hasWorldQuestDeliveryCargo(entity)) return false;
   // Freight is carried on foot. This also cancels an in-flight mount summon.
+  // Ember Form follows the mount rule, so it comes off too.
   ctx.forceDismount(entity);
+  dropMountRuleAuras(ctx, entity, 'freight');
   ctx.applyAura(entity, {
     id: WORLD_QUEST_DELIVERY_AURA_ID,
     name: 'Carrying Freight',

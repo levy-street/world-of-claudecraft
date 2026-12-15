@@ -1,18 +1,19 @@
 // Ember Form follows the mount rule (src/sim/combat/mount_rule_forms.ts): usable in
 // dungeons, but refused during a battleground match and on a ship's deck, and taken
 // off where a mount is taken away (the battleground seat's clean slate, the ship
-// casting off).
+// casting off, picking up freight).
 import { describe, expect, it } from 'vitest';
 import {
   EASTBROOK_FERRY_HULL,
   EASTBROOK_NIGHTBLOOM_FERRY,
 } from '../src/sim/content/transport_ships';
-import { ABILITIES } from '../src/sim/data';
+import { ABILITIES, WORLD_QUESTS_BY_ID } from '../src/sim/data';
 import { Sim } from '../src/sim/sim';
 import { bgRespond } from '../src/sim/social/battleground';
 import { shipToWorld } from '../src/sim/transport_ship';
 import { DT, type Entity, type SimEvent } from '../src/sim/types';
-import { groundHeight, WATER_LEVEL } from '../src/sim/world';
+import { groundHeight, terrainHeight, WATER_LEVEL } from '../src/sim/world';
+import { hasWorldQuestDeliveryCargo } from '../src/sim/world_quest_delivery';
 import { WORLD_SEED } from '../src/sim/world_seed';
 import { placePlayerInOpenField } from './helpers/open_field';
 import { EMPTY_TEST_WORLD } from './sim_shared';
@@ -20,6 +21,7 @@ import { EMPTY_TEST_WORLD } from './sim_shared';
 const FORM_ID = 'fireball_form';
 const BG_MSG = "You can't do that in a battleground.";
 const SHIP_MSG = "You can't do that aboard a ship.";
+const FREIGHT_MSG = "You can't do that while carrying freight.";
 
 function must<T>(value: T | null | undefined, label: string): T {
   if (value == null) throw new Error(label);
@@ -50,6 +52,7 @@ describe('Ember Form flags', () => {
       requiresOutOfCombat: true,
       requiresOutsideBattleground: true,
       requiresOffShip: true,
+      requiresNoFreight: true,
     });
     expect(ABILITIES[FORM_ID].requiresOutsideInstance).toBeUndefined();
   });
@@ -176,5 +179,58 @@ describe('Ember Form aboard a ship', () => {
 
     expect(p.ferryRide).toBeTruthy();
     expect(wearsForm(p)).toBe(false);
+  });
+});
+
+describe('Ember Form while carrying freight', () => {
+  const quest = WORLD_QUESTS_BY_ID.wq_eastbrook_bandits;
+
+  /** A mage standing at the delivery quest's crate pile, quest active. */
+  function mageAtFreight(): { sim: Sim; pickup: Entity } {
+    const sim = new Sim({ seed: 424, playerClass: 'mage', autoEquip: true });
+    sim.setPlayerLevel(Math.max(quest.minLevel, 11));
+    sim.utcDay = '2026-08-31';
+    sim.resetDay = '2026-08-31';
+    const p = sim.player;
+    p.pos.x = quest.area.x;
+    p.pos.z = quest.area.z;
+    p.pos.y = terrainHeight(p.pos.x, p.pos.z, sim.cfg.seed);
+    p.prevPos = { ...p.pos };
+    sim.tick();
+    if (quest.objective.type !== 'delivery') throw new Error('Missing delivery fixture');
+    const objective = quest.objective;
+    const pickup = must(
+      [...sim.entities.values()].find((e) => e.objectItemId === objective.pickupObjectItemId),
+      'freight pickup',
+    );
+    return { sim, pickup };
+  }
+
+  it('takes Ember Form off when freight is picked up, like a mount', () => {
+    const { sim, pickup } = mageAtFreight();
+    const p = sim.player;
+    activate(sim, p.id);
+    p.pos = { ...pickup.pos };
+
+    expect(sim.pickUpObject(pickup.id)).toBe(true);
+
+    expect(hasWorldQuestDeliveryCargo(p)).toBe(true);
+    expect(wearsForm(p)).toBe(false);
+  });
+
+  it('refuses to cast Ember Form while carrying freight', () => {
+    const { sim, pickup } = mageAtFreight();
+    const p = sim.player;
+    p.pos = { ...pickup.pos };
+    expect(sim.pickUpObject(pickup.id)).toBe(true);
+    p.inCombat = false;
+    p.resource = p.maxResource;
+    sim.drainEvents();
+
+    sim.castAbility(FORM_ID);
+
+    expect(p.castingAbility).toBeNull();
+    expect(wearsForm(p)).toBe(false);
+    expect(errorTexts(sim.drainEvents())).toContain(FREIGHT_MSG);
   });
 });
