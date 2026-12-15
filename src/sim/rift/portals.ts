@@ -9,7 +9,7 @@
 // boundary the zone opens a new rift UNLESS its current one is still open, in
 // which case the boundary is skipped and the zone is re-judged at the next
 // one. A first-cleared (sealed) zone stays empty until the first boundary at
-// or after the seal and is never instantly refarmed, while an uncleared portal
+// or after the seal (unless a rank floor holds it, see below), while an uncleared portal
 // collapses at RIFT_PORTAL_LIFETIME (an exact multiple of the cycle), which
 // lands on a boundary, so its replacement is due immediately. "Still open"
 // for this scheduling purpose excludes a WON portal standing only for its
@@ -61,9 +61,9 @@ export const RIFT_PORTAL_LIFETIME = 2 * 60 * 60;
 export const RIFT_PORTAL_ZONE_CYCLE = 60 * 60;
 /** Backoff after a deterministic placement failure before rescanning zones. */
 export const RIFT_PORTAL_RETRY_DELAY = 60;
-/** Completed events retained for history AND per-zone cadence derivation
- * (riftZoneNextOpenAt). Must stay comfortably above the eligible-zone count or
- * a sealed zone's newest event could be trimmed and instantly refarm. */
+/** Completed events retained for history. Each zone's newest event (the
+ * cadence anchor riftZoneNextOpenAt reads) is exempt from the trim, so a burst
+ * of fast floor refills can never push a sealed zone's anchor out. */
 export const RIFT_EVENT_HISTORY_LIMIT = 64;
 
 /** How long a WON rift's portal keeps standing after the clear, so a party that
@@ -211,9 +211,24 @@ function eventForPortal(ctx: SimContext, portal: NaturalRiftPortal): RiftEvent |
   return ctx.riftEvents.find((event) => event.eventId === portal.eventId) ?? null;
 }
 
+/** Each zone's newest event, by opening time: the one riftZoneNextOpenAt
+ * reads. History trimming and the save projection must never drop it. */
+export function newestRiftEventPerZone(events: readonly RiftEvent[]): Set<RiftEvent> {
+  const newest = new Map<string, RiftEvent>();
+  for (const event of events) {
+    const prior = newest.get(event.zoneId);
+    if (!prior || event.openedAt > prior.openedAt) newest.set(event.zoneId, event);
+  }
+  return new Set(newest.values());
+}
+
 function trimEventHistory(ctx: SimContext): void {
+  // Floor-held zones refill the moment they close, so completions can pile up
+  // faster than one per zone per hour: never trim a zone's newest event, or a
+  // sealed zone would lose its cadence anchor and refarm at once.
+  const keep = newestRiftEventPerZone(ctx.riftEvents);
   const completed = ctx.riftEvents.filter(
-    (event) => event.status === 'cleared' || event.status === 'collapsed',
+    (event) => (event.status === 'cleared' || event.status === 'collapsed') && !keep.has(event),
   );
   const excess = completed.length - RIFT_EVENT_HISTORY_LIMIT;
   if (excess <= 0) return;
@@ -258,7 +273,8 @@ export function restoreNaturalRiftPortal(ctx: SimContext, event: RiftEvent): num
 }
 
 /** Spawn one deterministic event. False means no eligible/valid position was
- * available; the scheduler leaves the ordinal pending and retries later. */
+ * available; the cadence scheduler leaves the ordinal pending and retries
+ * later, while the floor pass burns it (spawnRankFloorPortal). */
 export function spawnNaturalRiftPortal(
   ctx: SimContext,
   ordinal: number,
@@ -433,43 +449,72 @@ function activeRiftZoneIds(ctx: SimContext): Set<string> {
   return new Set(admittingRiftPortals(ctx).map((portal) => portal.zoneId));
 }
 
-/** Open the next rift a rank floor is owed, ignoring zone cadence. Returns true
- * when one spawned (the pass's one spawn is spent). A zone whose placement
- * fails is skipped for the rest of this pass and arms the retry backoff, the
- * same as a failed cadence spawn, but unlike a cadence failure it also burns
- * the ordinal: a forced zone's placement rolls depend only on (seed, ordinal),
- * so retrying the same ordinal would fail identically forever and leave the
- * floor unmet until some unrelated spawn happened to advance it.
+/** What one floor pass did: opened a rift, tried and failed every zone it
+ * could use (the cadence roll must then sit this pass out, or it could fill
+ * the zone the floor wanted with a rank the floor did not ask for), or had
+ * nothing to do. */
+export type RiftFloorPassResult = 'spawned' | 'failed' | 'idle';
+
+/** Open the next rift a rank floor is owed, ignoring zone cadence. A zone
+ * whose placement fails is skipped for the rest of this pass and arms the
+ * retry backoff, the same as a failed cadence spawn, but unlike a cadence
+ * failure it also burns the ordinal: a forced zone's placement rolls depend
+ * only on (seed, ordinal), so retrying the same ordinal would fail identically
+ * forever and leave the floor unmet until some unrelated spawn advanced it.
+ * A later success in the same pass lifts that backoff again (the burned
+ * ordinal already made the retry fresh, so nothing is gained by stalling).
  *
  * A displacement plan (planRiftRankFloorSpawn) spawns the floor rift FIRST and
  * only then closes the untouched surplus portal it replaces, so a failed
- * placement never leaves the zone emptier than it was. */
-function spawnRankFloorPortal(ctx: SimContext, floors: readonly RiftRankFloor[]): boolean {
-  if (floors.length === 0) return false;
+ * placement never leaves the zone emptier than it was. "Untouched" means its
+ * event still reads 'open', no instance points at it, and no entrant was ever
+ * turned away for a full pool (contentLocked).
+ *
+ * `spawn` is the real spawner in production; a unit test passes a fake to
+ * force placement failures. */
+export function spawnRankFloorPortal(
+  ctx: SimContext,
+  floors: readonly RiftRankFloor[],
+  spawn: typeof spawnNaturalRiftPortal = spawnNaturalRiftPortal,
+): RiftFloorPassResult {
+  if (floors.length === 0) return 'idle';
   const zones = eligibleRiftZones();
   const admitting = admittingRiftPortals(ctx);
-  const open = admitting.map((portal) => ({
-    zoneId: portal.zoneId,
-    tier: portal.tier,
-    untouched:
-      eventForPortal(ctx, portal)?.status === 'open' &&
-      !ctx.riftInstances.some((instance) => instance.eventId === portal.eventId),
-  }));
+  const open = admitting.map((portal) => {
+    const event = eventForPortal(ctx, portal);
+    return {
+      zoneId: portal.zoneId,
+      tier: portal.tier,
+      untouched:
+        event?.status === 'open' &&
+        !event.contentLocked &&
+        !ctx.riftInstances.some((instance) => instance.eventId === portal.eventId),
+    };
+  });
   const failed = new Set<string>();
+  const backoffBefore = ctx.riftPortalNextAt;
   for (;;) {
     const plan = planRiftRankFloorSpawn(floors, open, zones, ctx.riftPortalSpawnCount, failed);
-    if (plan === null) return false;
+    if (plan === null) return failed.size > 0 ? 'failed' : 'idle';
     const resident = plan.displace
       ? admitting.find((portal) => portal.zoneId === plan.zoneId)
       : undefined;
-    const spawned = spawnNaturalRiftPortal(ctx, ctx.riftPortalSpawnCount, {
+    const spawned = spawn(ctx, ctx.riftPortalSpawnCount, {
       zoneId: plan.zoneId,
       tier: plan.tier,
     });
     ctx.riftPortalSpawnCount += 1;
     if (spawned) {
-      if (resident) closeNaturalRiftPortal(ctx, resident.id, 'collapsed');
-      return true;
+      if (failed.size > 0) ctx.riftPortalNextAt = backoffBefore;
+      if (resident) {
+        // Closed NOW, so its event's close time is this moment, not the
+        // future deadline it was opened with.
+        const event = eventForPortal(ctx, resident);
+        if (event) event.expiresAt = ctx.time;
+        resident.expiresAt = ctx.time;
+        closeNaturalRiftPortal(ctx, resident.id, 'collapsed');
+      }
+      return 'spawned';
     }
     failed.add(plan.zoneId);
     ctx.riftPortalNextAt = ctx.time + RIFT_PORTAL_RETRY_DELAY;
@@ -489,7 +534,9 @@ function spawnRankFloorPortal(ctx: SimContext, floors: readonly RiftRankFloor[])
  *
  * The rank floors go first and share that one-spawn budget: an unmet floor is
  * filled before any cadence roll, from the first-spawn warmup on a fresh world
- * and at once on a restored one.
+ * and at once on a restored one (subject to the restored retry backoff, at
+ * most RIFT_PORTAL_RETRY_DELAY). A floor pass that spawned OR failed ends the
+ * pass, so the cadence roll never fills a zone a failed floor still wants.
  * `floors` defaults to the shipped table; a cadence test passes [] to judge
  * the hourly schedule in isolation. */
 export function updateRiftPortals(
@@ -508,7 +555,7 @@ export function updateRiftPortals(
   // restart (sim time restarts near zero, but the restored event history is
   // there) a missing floor rift is owed at once, not two minutes later.
   const floorsLive = ctx.time >= RIFT_PORTAL_FIRST_AT || ctx.riftEvents.length > 0;
-  if (floorsLive && spawnRankFloorPortal(ctx, floors)) return;
+  if (floorsLive && spawnRankFloorPortal(ctx, floors) !== 'idle') return;
   const openZoneIds = activeRiftZoneIds(ctx);
   for (const zone of eligibleRiftZones()) {
     if (openZoneIds.has(zone.id)) continue;

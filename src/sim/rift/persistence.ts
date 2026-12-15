@@ -5,7 +5,12 @@
 import { ZONES, zoneAt } from '../data';
 import type { SimContext } from '../sim_context';
 import type { RiftTier } from '../types';
-import { RIFT_PORTAL_RETRY_DELAY, RIFT_TIER_INFO, restoreNaturalRiftPortal } from './portals';
+import {
+  newestRiftEventPerZone,
+  RIFT_PORTAL_RETRY_DELAY,
+  RIFT_TIER_INFO,
+  restoreNaturalRiftPortal,
+} from './portals';
 import { riftZoneRollsTier } from './rank_floors';
 import { generateRiftPlan } from './rift_gen';
 import type {
@@ -57,13 +62,28 @@ function finite(value: unknown, fallback = 0): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
+/** At most MAX_SAVED_EVENTS, always keeping every still-open event (its portal
+ * must survive a restart) and each zone's newest event (its cadence anchor),
+ * then the most recent of the rest, in their original order. A plain
+ * newest-N slice could drop an open portal once fast floor refills pile up
+ * completions inside one portal lifetime. */
+function eventsToSave(events: readonly RiftEvent[]): readonly RiftEvent[] {
+  if (events.length <= MAX_SAVED_EVENTS) return events;
+  const keep = newestRiftEventPerZone(events);
+  for (const event of events) {
+    if (event.status === 'open' || event.status === 'active') keep.add(event);
+  }
+  for (let i = events.length - 1; i >= 0 && keep.size < MAX_SAVED_EVENTS; i--) keep.add(events[i]);
+  return events.filter((event) => keep.has(event));
+}
+
 export function serializeRiftWorldState(ctx: SimContext, nowMs: number): RiftWorldStateV1 {
   return {
     version: 1,
     savedAtMs: nowMs,
     spawnCount: ctx.riftPortalSpawnCount,
     nextPortalAtMs: nowMs + Math.max(0, ctx.riftPortalNextAt - ctx.time) * 1000,
-    events: ctx.riftEvents.slice(-MAX_SAVED_EVENTS).map((event) => ({
+    events: eventsToSave(ctx.riftEvents).map((event) => ({
       eventId: event.eventId,
       ordinal: event.ordinal,
       status: event.status,

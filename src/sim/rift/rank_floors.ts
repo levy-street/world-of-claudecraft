@@ -14,8 +14,9 @@ import type { RiftTier, ZoneDef } from '../types';
 export interface RiftFloorPortal {
   readonly zoneId: string;
   readonly tier: RiftTier;
-  /** True while nobody has entered it yet (its event still reads 'open'): only
-   * an untouched portal may ever be displaced to make room for a floor. */
+  /** True while nobody has entered it and nobody was turned away from it (the
+   * host's definition: event still 'open', no instance, not contentLocked).
+   * Only an untouched portal may ever be displaced to make room for a floor. */
   readonly untouched?: boolean;
 }
 

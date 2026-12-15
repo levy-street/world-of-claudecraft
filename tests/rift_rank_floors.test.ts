@@ -9,10 +9,14 @@ import {
   closeNaturalRiftPortal,
   eligibleRiftZones,
   type NaturalRiftPortal,
+  newestRiftEventPerZone,
+  RIFT_EVENT_HISTORY_LIMIT,
   RIFT_PORTAL_FIRST_AT,
+  RIFT_PORTAL_RETRY_DELAY,
   RIFT_TIER_INFO,
   sealNaturalRiftPortalForRecovery,
   spawnNaturalRiftPortal,
+  spawnRankFloorPortal,
   updateRiftPortals,
 } from '../src/sim/rift/portals';
 import { planRiftRankFloorSpawn, riftZoneRollsTier } from '../src/sim/rift/rank_floors';
@@ -389,5 +393,138 @@ describe('rift rank floors: the live scheduler', () => {
         expect(riftZoneRollsTier(z, portal.tier), `${portal.zoneId} ${portal.tier}`).toBe(true);
       }
     }
+  });
+});
+
+describe('rift rank floors: placement failures, untouched, and history', () => {
+  /** The displacement fixture: every B-capable zone holds an A, all entered
+   * except the last, which is the one untouched surplus candidate. */
+  function noBWorld(): { sim: Sim; spare: NaturalRiftPortal } {
+    const sim = makeSim();
+    fill(sim);
+    const bCapable = eligibleRiftZones().filter((z) => riftZoneRollsTier(z, 'B'));
+    for (const z of bCapable) {
+      const resident = admitting(sim).find((portal) => portal.zoneId === z.id);
+      if (resident) closeNaturalRiftPortal(sim.ctx, resident.id, 'collapsed');
+      spawnNaturalRiftPortal(sim.ctx, sim.riftPortalSpawnCount++, { zoneId: z.id, tier: 'A' });
+    }
+    const residents = bCapable.map((z) => admitting(sim).find((portal) => portal.zoneId === z.id)!);
+    for (const portal of residents.slice(0, -1)) {
+      sim.riftEvents.find((event) => event.eventId === portal.eventId)!.status = 'active';
+    }
+    return { sim, spare: residents[residents.length - 1] };
+  }
+
+  it('an empty zone is filled before any untouched resident is displaced', () => {
+    const zones = [zone('a', { C: 1 }), zone('b', { B: 1 }), zone('c', { B: 1 })];
+    const floors: RiftRankFloor[] = [{ zoneIds: 'all', tier: 'B', min: 1 }];
+    const open = [
+      { zoneId: 'a', tier: 'C' as const },
+      { zoneId: 'b', tier: 'C' as const, untouched: true },
+    ];
+    expect(planRiftRankFloorSpawn(floors, open, zones, 0)).toEqual({ zoneId: 'c', tier: 'B' });
+  });
+
+  it('a failed placement burns its ordinal, skips that zone, and keeps the backoff unarmed on a later success', () => {
+    const sim = makeSim();
+    fill(sim);
+    for (const id of ['farshore_isle', 'willowfen']) {
+      const portal = admitting(sim).find((p) => p.zoneId === id)!;
+      closeNaturalRiftPortal(sim.ctx, portal.id, 'collapsed');
+    }
+    sim.riftPortalNextAt = -1;
+    const ordinalBefore = sim.riftPortalSpawnCount;
+    const tried: string[] = [];
+    let calls = 0;
+    const result = spawnRankFloorPortal(sim.ctx, RIFT_RANK_FLOORS, (ctx, ordinal, options) => {
+      tried.push(options?.zoneId ?? '?');
+      calls += 1;
+      return calls === 1 ? false : spawnNaturalRiftPortal(ctx, ordinal, options);
+    });
+    expect(result).toBe('spawned');
+    expect(tried).toEqual(['farshore_isle', 'willowfen']);
+    expect(sim.riftPortalSpawnCount - ordinalBefore, 'one ordinal per attempt').toBe(2);
+    expect(sim.riftPortalNextAt, 'the success restores the pre-pass backoff').toBe(-1);
+    expect(tierIn(sim, 'willowfen')).toBe('C');
+  });
+
+  it('a pass where every attempt fails reports failed and arms the retry backoff', () => {
+    const sim = makeSim();
+    fill(sim);
+    const farshore = admitting(sim).find((p) => p.zoneId === 'farshore_isle')!;
+    closeNaturalRiftPortal(sim.ctx, farshore.id, 'collapsed');
+    const ordinalBefore = sim.riftPortalSpawnCount;
+    expect(spawnRankFloorPortal(sim.ctx, RIFT_RANK_FLOORS, () => false)).toBe('failed');
+    expect(sim.riftPortalSpawnCount - ordinalBefore).toBe(1);
+    expect(sim.riftPortalNextAt).toBe(sim.time + RIFT_PORTAL_RETRY_DELAY);
+  });
+
+  it('a displacement whose spawn fails leaves the resident standing', () => {
+    const { sim, spare } = noBWorld();
+    expect(spawnRankFloorPortal(sim.ctx, RIFT_RANK_FLOORS, () => false)).toBe('failed');
+    expect(sim.entities.has(spare.id)).toBe(true);
+    expect(admitting(sim).some((p) => p.id === spare.id)).toBe(true);
+  });
+
+  it('a content-locked or instance-bound resident is not untouched, so it is never displaced', () => {
+    const locked = noBWorld();
+    locked.sim.riftEvents.find((e) => e.eventId === locked.spare.eventId)!.contentLocked = true;
+    expect(spawnRankFloorPortal(locked.sim.ctx, RIFT_RANK_FLOORS, () => true)).toBe('idle');
+
+    const bound = noBWorld();
+    bound.sim.riftInstances.push({ eventId: bound.spare.eventId } as never);
+    expect(spawnRankFloorPortal(bound.sim.ctx, RIFT_RANK_FLOORS, () => true)).toBe('idle');
+    bound.sim.riftInstances.pop();
+
+    const free = noBWorld();
+    expect(spawnRankFloorPortal(free.sim.ctx, RIFT_RANK_FLOORS)).toBe('spawned');
+    expect(free.sim.entities.has(free.spare.id)).toBe(false);
+  });
+
+  it('the same seed fills the same floors with the same rifts', () => {
+    const snapshot = () => {
+      const sim = makeSim(4242);
+      fill(sim);
+      return admitting(sim).map((p) => `${p.zoneId}:${p.tier}:${p.eventId}`);
+    };
+    const first = snapshot();
+    expect(first.length).toBeGreaterThan(0);
+    expect(snapshot()).toEqual(first);
+  });
+
+  it('fast refills never trim a zone newest event, and the save keeps every open event', () => {
+    const sim = makeSim();
+    fill(sim);
+    // Galecrest's sealed event becomes the OLDEST completion and its zone's
+    // only event (no floor refills it, no hourly boundary comes due): a plain
+    // oldest-first trim would drop it and lose Galecrest's cadence anchor.
+    const galecrest = admitting(sim).find((p) => p.zoneId === 'galecrest')!;
+    expect(galecrest).toBeDefined();
+    sealCleared(sim, galecrest);
+    pump(sim, 1);
+    expect(tierIn(sim, 'galecrest')).toBeUndefined();
+    for (let round = 0; round < RIFT_EVENT_HISTORY_LIMIT + 10; round++) {
+      const farshore = admitting(sim).find((p) => p.zoneId === 'farshore_isle')!;
+      sim.time += 5;
+      sealCleared(sim, farshore);
+      pump(sim, 1);
+    }
+    expect(sim.riftEvents.length).toBeGreaterThan(64);
+    expect(tierIn(sim, 'galecrest'), 'galecrest was never refilled').toBeUndefined();
+    expect(
+      sim.riftEvents.some((e) => e.eventId === galecrest.eventId),
+      'the zone newest event survives the trim',
+    ).toBe(true);
+    const newest = newestRiftEventPerZone(sim.riftEvents);
+    const saved = serializeRiftWorldState(sim.ctx, 1_800_000_000_000);
+    expect(saved.events.length).toBeLessThanOrEqual(64);
+    const savedIds = new Set(saved.events.map((e) => e.eventId));
+    for (const event of sim.riftEvents) {
+      if (event.status === 'open' || event.status === 'active') {
+        expect(savedIds.has(event.eventId), `open ${event.eventId} saved`).toBe(true);
+      }
+    }
+    for (const event of newest) expect(savedIds.has(event.eventId)).toBe(true);
+    expect(savedIds.has(galecrest.eventId)).toBe(true);
   });
 });

@@ -275,8 +275,14 @@ A scheduler opens ranked portals automatically. Tuning is `RIFT_TIER_INFO` plus 
   hourly roll run. A won portal standing for its loot-recovery grace does not
   count toward a floor. Floors share the one-spawn-per-pass budget and start at
   the first-spawn warmup on a fresh world, but at once after a restart (when
-  event history was restored). A floor spawn whose placement fails burns its
-  ordinal, so the retry draws fresh positions instead of failing identically.
+  event history was restored; only the restored retry backoff, at most 60 s,
+  applies). A floor spawn whose placement fails burns its ordinal, so the retry
+  draws fresh positions instead of failing identically, and a pass whose floor
+  spawn failed skips the cadence roll so it cannot fill that zone with a rank
+  the floor did not ask for. A floor spawn forces its rank (the roll is still
+  drawn, so the portal stream is unchanged). History trimming and the save
+  never drop a zone's newest event or a still-open one, since fast floor
+  refills can pile up completions far faster than the old hourly cadence.
   Only when no unmet floor has an empty zone may a floor DISPLACE an untouched
   (never entered) surplus portal, spawning the floor rift first and then
   collapsing the one it replaces; that covers the first boot after a retune,

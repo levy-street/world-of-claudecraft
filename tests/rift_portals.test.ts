@@ -160,6 +160,9 @@ describe('rift ranks: zone mapping and tuning', () => {
       expect(weightsOf(id)).toEqual({ B: 0.1, A: 0.55, S: 0.35 });
     }
     expect(weightsOf('galecrest')).toEqual({ A: 0.4, S: 0.6 });
+    for (const id of ['amberfall', 'frostveil', 'drakelands']) {
+      expect(weightsOf(id)).toEqual({ A: 0.35, S: 0.65 });
+    }
     const farshore = eligible.find((zone) => zone.id === 'farshore_isle')!;
     const nightbloom = eligible.find((zone) => zone.id === 'nightbloom')!;
     expect(riftTierForZone(farshore, 0)).toBe('C');
