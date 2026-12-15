@@ -253,8 +253,8 @@ function slotIdentityKey(slot: InvSlot): string {
 }
 
 /** The dependency the op must be refused for, or null when it may run.
- *  `live` is the acting player's EDITABLE book snapshot (guildBankInfoFor with
- *  canEdit; the host never calls this for a read-only view); `unsettled` sums
+ *  `live` is the acting player's book snapshot (guildBankInfoFor; the host
+ *  never calls this for an op whose right the player lacks); `unsettled` sums
  *  every OTHER holder's contribution for the same guild.
  *
  *  Every shape the sim refuses on its own passes through unjudged: the same

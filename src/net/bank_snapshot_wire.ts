@@ -284,7 +284,7 @@ export function applyGuildBankSelfWire(
   // `guildBank` follows the same delta contract; the server encodes null
   // away from a banker, on death, and outside a guild (the proximity +
   // membership gate lives in sim guildBankInfoFor; any rank sees it, the
-  // snapshot's canEdit flag marks officer-plus).
+  // snapshot's `rights` say what the viewer may do).
   if (s.guildBank !== undefined) {
     // BOTH EDGES of the gate reset the activity log, not just the losing
     // one. Losing it (walked away, died, left or switched guild)

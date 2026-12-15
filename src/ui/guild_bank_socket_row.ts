@@ -12,8 +12,8 @@
 // tooltip names the bags-grid click that fills it; the FIRST locked socket
 // offers the unlock at the WIRE price (nextSocketPrice), paid from the guild
 // TREASURY, and later locked sockets are informational. The guild-only
-// differences: a READ-ONLY viewer gets every cell inert (aria-disabled, no
-// action hints), and the unlock tooltip says whose money pays and flags an
+// differences: a cell whose action the viewer's rank does not allow is inert
+// (aria-disabled) and its tooltip says so, and the unlock tooltip says whose money pays and flags an
 // unaffordable treasury in words, never colour alone.
 //
 // Cold-pane contract (guild_bank_window.ts header): no layout reads, no
@@ -78,14 +78,14 @@ export function buildGuildBankSocketRow(
           slots: slotsLine,
         }),
       );
-      if (model.readOnly) btn.setAttribute('aria-disabled', 'true');
+      if (!model.canUnsocket) btn.setAttribute('aria-disabled', 'true');
       btn.addEventListener('click', () => {
         if (deps.consumePeek()) {
           deps.hideTooltip();
           return;
         }
-        // A read-only viewer inspects, never acts (the grid cells' rule).
-        if (model.readOnly) return;
+        // A viewer without the right inspects, never acts (the grid cells' rule).
+        if (!model.canUnsocket) return;
         deps.world().guildBankUnsocketBag(cell.socket);
         audio.click();
         deps.hideTooltip();
@@ -95,9 +95,10 @@ export function buildGuildBankSocketRow(
         const body = item
           ? deps.itemTooltip(item)
           : `<div class="tt-title">${esc(cell.itemId)}</div><div class="tt-sub">${esc(t('itemUi.bags.unknownItem'))}</div>`;
-        return model.readOnly
-          ? body
-          : `${body}<div class="tt-sub">${esc(t('hudChrome.bank.unsocketHint'))}</div>`;
+        const hint = model.canUnsocket
+          ? 'hudChrome.bank.unsocketHint'
+          : 'hudChrome.bank.guildNoWithdrawHint';
+        return `${body}<div class="tt-sub">${esc(t(hint))}</div>`;
       });
       row.appendChild(btn);
     } else if (cell.kind === 'empty') {
@@ -106,19 +107,17 @@ export function buildGuildBankSocketRow(
       empty.className = 'bag-socket bank-socket ui-socket ui-socket--bank empty';
       empty.setAttribute('aria-disabled', 'true');
       empty.setAttribute('aria-label', t('hudChrome.bank.socketEmpty'));
-      if (!model.readOnly) {
-        deps.attachTooltip(
-          empty,
-          () => `<div class="tt-sub">${esc(t('hudChrome.bank.guildSocketEmptyHint'))}</div>`,
-        );
-      }
+      const hint = model.canSocket
+        ? 'hudChrome.bank.guildSocketEmptyHint'
+        : 'hudChrome.bank.guildNoDepositItems';
+      deps.attachTooltip(empty, () => `<div class="tt-sub">${esc(t(hint))}</div>`);
       row.appendChild(empty);
     } else {
       const locked = document.createElement('button');
       locked.type = 'button';
       locked.className = 'bag-socket bank-socket ui-socket ui-socket--bank locked';
       locked.innerHTML = svgIcon('lock');
-      if (cell.unlockCost !== null && !model.readOnly) {
+      if (cell.unlockCost !== null && model.canUnlock) {
         const cost = cell.unlockCost;
         deps.purchase.markBusy(locked);
         locked.setAttribute(
@@ -147,12 +146,12 @@ export function buildGuildBankSocketRow(
       } else {
         locked.setAttribute('aria-disabled', 'true');
         locked.setAttribute('aria-label', t('hudChrome.bank.socketLocked'));
-        if (!model.readOnly) {
-          deps.attachTooltip(
-            locked,
-            () => `<div class="tt-sub">${esc(t('hudChrome.bank.socketLockedLater'))}</div>`,
-          );
-        }
+        const lines = model.canUnlock
+          ? (['hudChrome.bank.socketLockedLater'] as const)
+          : (['hudChrome.bank.guildBuyNote', 'hudChrome.bank.guildNoWithdrawGold'] as const);
+        deps.attachTooltip(locked, () =>
+          lines.map((key) => `<div class="tt-sub">${esc(t(key))}</div>`).join(''),
+        );
       }
       row.appendChild(locked);
     }

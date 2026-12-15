@@ -230,6 +230,15 @@ For off-box safety, sync the directory to S3 occasionally:
   cannot honor future expiry times. Operators must either remove still-active timed bans
   before rollback or explicitly accept that they will become permanent until manually
   unbanned. Do not alter the nullable `expires_at` column during rollback.
+- **Guild bank rights rollback (mixed fleet)**: `guilds.ranks` stores six bank rights
+  per rank; an older binary knows only the single `bank` permission. A rank holding all
+  six also stores `bank`, so it keeps its access there. A rank holding only some of them
+  has NO bank access on the older binary (fail closed), and the first rank save on it
+  permanently drops that guild's partial rights, even when only a title changed. Granting
+  `bank` there to compensate loads as all six rights after rolling forward, withdraw gold
+  included. Update every realm process in one pass, and before a rollback run
+  `CREATE TABLE guild_ranks_rollback AS SELECT id, ranks FROM guilds WHERE ranks IS NOT NULL;`
+  so the partial rights can be restored.
 - **Professions rollback caveats**: `characters.state` is written whole, so rolling
   back to a binary that predates a professions field erases that field on the first
   autosave. Across the professions persistence release specifically: node respawn

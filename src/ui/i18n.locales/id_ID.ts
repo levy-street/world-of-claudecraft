@@ -725,8 +725,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Obrolan Perwira',
   'hudChrome.guildRanks.perm.promote': 'Promosikan',
   'hudChrome.guildRanks.perm.remove': 'Hapus',
-  'hudChrome.guildRanks.permHint.bank':
-    'Setor dan tarik tembaga dan item di bank guild. Setiap anggota dapat melihatnya.',
   'hudChrome.guildRanks.permHint.events': 'Tambah dan hapus acara kalender guild.',
   'hudChrome.guildRanks.permHint.invite': 'Undang pemain ke guild dan jawab janji mereka.',
   'hudChrome.guildRanks.permHint.motd': 'Edit papan pengumuman guild.',
@@ -4927,7 +4925,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Medan Thornhollow dan Arena)',
   'hudChrome.auraEffect.carriedFlag':
     'Kamu membawa bendera musuh. Batalkan buff ini untuk menjatuhkannya.',
-  'hudChrome.bank.guildReadOnlyNote': 'Hanya perwira guild yang dapat mengubah bank guild.',
   'hudChrome.bank.guildUnopenedNote': 'Bank guild belum dibuka.',
   'hudChrome.bank.logUnavailable': 'Log bank guild tidak dapat dibaca saat ini.',
   'hudChrome.bg.azure': 'Biru',

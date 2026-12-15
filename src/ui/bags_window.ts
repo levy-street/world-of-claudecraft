@@ -21,6 +21,8 @@ import { audio } from '../game/audio';
 import { BACKPACK_SLOTS, BAG_SOCKETS, bagSlotsOf, stackSizeOf } from '../sim/bags';
 import { getItemCooldownDuration } from '../sim/content/item_cooldowns';
 import { ITEMS, QUESTS } from '../sim/data';
+import { guildBankItemRight } from '../sim/guild_bank_op_rights';
+import { type GuildBankRight, guildBankViewerCan } from '../sim/guild_bank_rights';
 import { FIREBOTTLE_COOLDOWN_SECS, FIREBOTTLE_ITEM_ID } from '../sim/interactions/firebottle_hut';
 import { baggedCopyAnchor } from '../sim/item_copy_anchor';
 import { itemCopyPin, type NamedSlotTarget } from '../sim/item_copy_ref';
@@ -268,7 +270,7 @@ export interface BagsWindowDeps extends PainterHostPresentation {
    *  shows, the personal grid is off screen too, so neither deposit is armed. */
   isPersonalBankTab(): boolean;
   /** The bank window is open ON ITS GUILD TAB: a click deposits into the guild
-   *  bank instead (officer-plus only; the tab exists only while guildBankInfo
+   *  bank instead (by the viewer's guild bank rights; the tab exists only while guildBankInfo
    *  is non-null, so this can never be true for a member or offline). */
   isGuildBankTab(): boolean;
   /** The bank window is open ON ITS VAULT TAB with the Materials Vault
@@ -1987,6 +1989,9 @@ export class BagsWindow {
       case 'guildBankDepositBlockedNoTransfer':
         this.deps.showError(tSim('error.guildBankNoTransfer'));
         return;
+      case 'guildBankDepositBlockedRank':
+        this.deps.showError(tSim('error.guildBankRank'));
+        return;
       case 'petFeedBlocked':
         this.deps.showError(t('hud.pet.petEatsFoodOnly'));
         return;
@@ -2175,6 +2180,13 @@ export class BagsWindow {
     grid.scrollTop = prevScrollTop;
   }
 
+  // Meaningful only beside guildBankDeposit. With no snapshot to read it stays
+  // permissive: the server re-checks the right on every op.
+  private guildRankCan(right: GuildBankRight): boolean {
+    const info = this.deps.world().guildBankInfo;
+    return !info || guildBankViewerCan(info, right);
+  }
+
   // The current open-window modes that change what a bag click does. Cross-window
   // state lives on the HUD; the painter reads it through the deps each click so it
   // never caches stale modes.
@@ -2204,11 +2216,13 @@ export class BagsWindow {
       bankSocketable:
         this.deps.isPersonalBankTab() && hasOpenBankSocket(this.deps.world().bankInfo),
       guildBankDeposit: this.deps.isGuildBankTab(),
-      // The guild twin of bankSocketable: gated on the Guild tab, the edit
-      // right, and an empty unlocked guild socket (hasOpenGuildBankSocket
+      // The guild twin of bankSocketable: gated on the Guild tab, the
+      // deposit-items right, and an empty unlocked guild socket (hasOpenGuildBankSocket
       // tolerates a thin world fake, reading it as false).
       guildBankSocketable:
         this.deps.isGuildBankTab() && hasOpenGuildBankSocket(this.deps.world().guildBankInfo),
+      guildDepositItems: this.guildRankCan('bankDepositItems'),
+      guildDepositMaterials: this.guildRankCan('bankDepositMaterials'),
       vaultDeposit: this.deps.isVaultBankTab(),
       petFeed: this.deps.pendingPetFeed(),
     };
@@ -2341,6 +2355,11 @@ export class BagsWindow {
     ) {
       return undefined;
     }
+    // A rank that may not deposit this can still inspect its sources: no session
+    // opens the read-only list, where a null one would silently do nothing.
+    if (this.deps.isGuildBankTab() && !this.guildRankCan(guildBankItemRight('deposit', s.itemId))) {
+      return undefined;
+    }
     return () => {
       const world = this.deps.world();
       const slotIndex = bagStackIndex(world.inventory, s);
@@ -2353,6 +2372,8 @@ export class BagsWindow {
             ? 'vault'
             : null;
       if (!destination) return null;
+      if (destination === 'guild' && !this.guildRankCan(guildBankItemRight('deposit', s.itemId)))
+        return null;
       const session = bagMaterialDepositSelection(world, s, destination, () => {
         this.deps.hideTooltip();
         this.render();

@@ -6897,6 +6897,14 @@ describe('full self-state snapshot delta fixture', () => {
       purchasedSlots: 30,
       nextExpansionPrice: 1250, // rung-2 literal
       canEdit: true,
+      rights: [
+        'bankDepositGold',
+        'bankWithdrawGold',
+        'bankDepositItems',
+        'bankWithdrawItems',
+        'bankDepositMaterials',
+        'bankWithdrawMaterials',
+      ],
       generalCapacity: 30,
       materialsCapacity: 0,
       generalUsed: 1,

@@ -720,8 +720,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Subay Sohbeti',
   'hudChrome.guildRanks.perm.promote': 'Terfi et',
   'hudChrome.guildRanks.perm.remove': 'Kaldır',
-  'hudChrome.guildRanks.permHint.bank':
-    'Lonca bankasında bakır ve öğeleri yatır ve çek. Her üye onu görebilir.',
   'hudChrome.guildRanks.permHint.events': 'Lonca takvim etkinliklerini ekle ve kaldır.',
   'hudChrome.guildRanks.permHint.invite': 'Oyuncuları loncaya davet et ve taahhütlerine cevap ver.',
   'hudChrome.guildRanks.permHint.motd': 'Lonca duyuru panasını düzenle.',
@@ -4858,8 +4856,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Dikenvadi Ovası ve Arenalar)',
   'hudChrome.auraEffect.carriedFlag':
     'Düşman sancağını taşıyorsun. Onu bırakmak için bu güçlendirmeyi iptal et.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Lonca bankasında yalnızca lonca subayları değişiklik yapabilir.',
   'hudChrome.bank.guildUnopenedNote': 'Lonca bankası henüz açılmadı.',
   'hudChrome.bank.logUnavailable': 'Lonca bankası günlüğü şu anda okunamıyor.',
   'hudChrome.bg.azure': 'Gök Mavisi',

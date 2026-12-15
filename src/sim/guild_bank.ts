@@ -10,8 +10,8 @@
 // guild, so the map stays empty and every IWorld guild-bank member is inert.
 //
 // Every op follows the bank/vendor validation order (state.md): resolve, dead
-// check, banker proximity, shape, policy (officer-plus rank via the session
-// stamp, then the anonymous-pipe item policy: quest, soulbound, noMarketList,
+// check, banker proximity, shape, policy (the bank right the op needs, via the
+// session stamp, then the anonymous-pipe item policy: quest, soulbound, noMarketList,
 // per-copy transfer locks; see guildBankPipeRefusal), price from the table,
 // affordability, capacity (inside moveBetweenContainers' all-or-nothing fit
 // check), then the atomic mutation, then emits. NO refusal path mutates
@@ -34,6 +34,12 @@ import {
   guildMaterialMoveFor,
   revertGuildMaterialMove,
 } from './guild_bank_material';
+import { guildBankItemRight } from './guild_bank_op_rights';
+import {
+  GUILD_BANK_RIGHTS,
+  type GuildBankRight,
+  sanitizeGuildBankRights,
+} from './guild_bank_rights';
 import {
   applyGuildBankSocketDelta,
   isGuildBankSocketOp,
@@ -169,12 +175,16 @@ export type GuildRank = (typeof GUILD_RANKS)[number];
 
 /** The session-only membership stamp the server writes onto PlayerMeta (see
  *  Sim.setPlayerGuildMembership): the authorization input the guild bank's
- *  officer-plus gate reads in Phase 2. Never persisted; guilds live in the
+ *  rights gate reads. Never persisted; guilds live in the
  *  server social DB and the stamp is re-applied at join and on every
  *  membership or rank change. */
 export interface GuildMembership {
   guildId: number;
   rank: GuildRank;
+  /** Exactly what this member may do in the guild bank. The server always
+   *  sends it (its stamp type requires it); omitted, the tier's own set applies:
+   *  every right for leader and officer, none for member. */
+  bankRights?: readonly GuildBankRight[];
 }
 
 export interface GuildBankState {
@@ -1141,7 +1151,14 @@ function normalizeGuildMembership(m: GuildMembership | null): GuildMembership | 
   if (!m || typeof m !== 'object') return null;
   if (!Number.isInteger(m.guildId) || m.guildId <= 0) return null;
   if (!GUILD_RANKS.includes(m.rank)) return null;
-  return { guildId: m.guildId, rank: m.rank };
+  // A supplied list is the whole answer, malformed included (no rights).
+  const bankRights =
+    m.bankRights !== undefined
+      ? sanitizeGuildBankRights(m.bankRights)
+      : m.rank === 'member'
+        ? []
+        : [...GUILD_BANK_RIGHTS];
+  return { guildId: m.guildId, rank: m.rank, bankRights };
 }
 
 // ---------------------------------------------------------------------------
@@ -1150,19 +1167,6 @@ function normalizeGuildMembership(m: GuildMembership | null): GuildMembership | 
 // pid-first `guildBank*For` entry points, while the offline IWorld facet arm
 // stays inert forever (offline play never has a guild).
 // ---------------------------------------------------------------------------
-
-/** The ranks that may EDIT the guild bank, as a POSITIVE allowlist: the op
- *  gate (requireOfficerBook) refuses everything outside it, and the info read
- *  (guildBankInfoFor) stamps it onto the snapshot as `canEdit` so the client
- *  renders a member's view read-only from the same fact that refuses their
- *  ops. Exactly leader and officer: a rank ever added to GUILD_RANKS (an
- *  initiate tier, say) is DENIED here until this set is deliberately
- *  revisited, because a shared treasury must fail closed, never open. The
- *  VIEW gate is deliberately wider (any stamped member: seeing the pooled
- *  goods and their history is how the guild audits its officers), and
- *  tests/guild_bank.test.ts sweeps every rank through both gates and pins
- *  each passing set. */
-const GUILD_BANK_EDIT_RANKS: ReadonlySet<GuildRank> = new Set(['leader', 'officer']);
 
 /** Resolve the REQUIRED acting pid, refusing a non-integer at runtime. The
  *  facade types pid as required, but Sim.resolve falls back to the primary
@@ -1173,21 +1177,26 @@ export function resolveActor(ctx: SimContext, pid: number): ReturnType<SimContex
   return Number.isInteger(pid) ? ctx.resolve(pid) : null;
 }
 
-/** The shared officer-plus authorization step every op runs AFTER the shape
- *  check: resolves the acting player's stamped membership and the guild's live
- *  book. A missing stamp and a rank outside GUILD_BANK_EDIT_RANKS each REFUSE
- *  with a player line; a stamped guild whose book is not loaded returns silently,
- *  because that is a host wiring state (Phase 3 boot-loads every book before
- *  players join), not a condition the player caused or can act on. Never
- *  mutates. */
-export function requireOfficerBook(ctx: SimContext, meta: PlayerMeta): GuildBankState | null {
+/** The shared authorization step every op runs AFTER the shape check: resolves
+ *  the acting player's stamped membership and the guild's live book. A missing
+ *  stamp, and a member holding NONE of the `anyOf` rights, each REFUSE with a
+ *  player line; a stamped guild whose book is not loaded returns silently,
+ *  because that is a host wiring state, not a condition the player caused or
+ *  can act on. The VIEW gate is deliberately wider (any stamped member: seeing
+ *  the pooled goods and their history is how the guild audits who moves them).
+ *  Never mutates. */
+export function requireGuildBankRight(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  ...anyOf: readonly GuildBankRight[]
+): GuildBankState | null {
   const m = meta.guildMembership;
   if (!m) {
     ctx.error(meta.entityId, 'You must be in a guild to use the guild bank.');
     return null;
   }
-  if (!GUILD_BANK_EDIT_RANKS.has(m.rank)) {
-    ctx.error(meta.entityId, 'Only guild officers may use the guild bank.');
+  if (!anyOf.some((right) => m.bankRights?.includes(right))) {
+    ctx.error(meta.entityId, 'Your guild rank does not allow that in the guild bank.');
     return null;
   }
   return ctx.guildBanks.get(m.guildId) ?? null;
@@ -1249,7 +1258,7 @@ export function guildBankDepositGold(ctx: SimContext, amount: number, pid: numbe
   }
   // Shape: malformed input (cheat/desync), no player line, the bank.ts idiom.
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankDepositGold');
   if (!book) return;
   if (meta.copper < amount) {
     ctx.error(meta.entityId, 'Not enough money.');
@@ -1278,7 +1287,7 @@ export function guildBankWithdrawGold(ctx: SimContext, amount: number, pid: numb
   }
   // Shape: malformed input (cheat/desync), no player line, the bank.ts idiom.
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
   if (!book) return;
   if (book.treasury < amount) {
     ctx.error(meta.entityId, 'The guild treasury does not hold that much.');
@@ -1317,9 +1326,9 @@ export function guildBankDeposit(
     return;
   }
   if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= meta.inventory.length) return;
-  const book = requireOfficerBook(ctx, meta);
-  if (!book) return;
   const slot = meta.inventory[slotIndex];
+  const book = requireGuildBankRight(ctx, meta, guildBankItemRight('deposit', slot.itemId));
+  if (!book) return;
   const refusal = guildBankPipeRefusal(slot);
   if (refusal !== null) {
     ctx.error(meta.entityId, refusal);
@@ -1392,11 +1401,14 @@ export function guildBankWithdraw(
     return;
   }
   // The primitive half of the shape check; the bounds half needs the book,
-  // which the rank gate resolves below.
+  // which the rights gate resolves below.
   if (!Number.isInteger(slotIndex) || slotIndex < 0) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawItems', 'bankWithdrawMaterials');
   if (!book) return;
   if (slotIndex >= book.inventory.length) return;
+  // Which of the two rights this move needs depends on what the slot holds.
+  const needed = guildBankItemRight('withdraw', book.inventory[slotIndex].itemId);
+  if (!requireGuildBankRight(ctx, meta, needed)) return;
   // The pipe policy holds on the way OUT too: a tampered or legacy Phase 3 row
   // holding a locked/soulbound copy must never complete a cross-character
   // transfer; it stays dormant in the book (items are never destroyed). The
@@ -1462,7 +1474,7 @@ export function guildBankBuySlots(ctx: SimContext, pid: number): void {
     ctx.error(meta.entityId, 'You are too far from the banker.');
     return;
   }
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
   if (!book) return;
   const rung = guildBankRungsBought(book.purchasedSlots);
   const price = GUILD_BANK_RUNG_PRICES[rung] ?? null;
@@ -1541,10 +1553,10 @@ export function guildBankMemberWireView(info: GuildBankInfo | null): GuildBankIn
 /** The proximity + membership gated guild bank snapshot the server's
  *  maybe('guildBank') stream reads (the bankInfoFor pattern): null unless the
  *  player is alive, within reach of a banker NPC, stamped into a guild (ANY
- *  rank: the view is guild-wide, only editing is officer-plus), and their
+ *  rank: the view is guild-wide, only acting needs a right), and their
  *  guild's book is loaded; else a boundary-cloned view whose `canEdit` flag
- *  carries the GUILD_BANK_EDIT_RANKS verdict for the client's read-only
- *  rendering. The DEAD gate is stricter than the personal bank's on purpose:
+ *  and `rights` carry the same authority the op gates check, for the client's
+ *  disabled controls. The DEAD gate is stricter than the personal bank's on purpose:
  *  the stream must go null on death, leave, kick, and walk-away (each pinned
  *  in tests/guild_bank.test.ts; a demotion to member keeps the stream and
  *  drops only canEdit). A pure read: it draws NO rng and never hands out live
@@ -1566,17 +1578,17 @@ export function guildBankInfoFor(ctx: SimContext, pid: number): GuildBankInfo | 
   if (!m) return null;
   const book = ctx.guildBanks.get(m.guildId);
   if (!book) return null;
-  return bookSnapshot(book, guildBankSlotView, GUILD_BANK_EDIT_RANKS.has(m.rank));
+  return bookSnapshot(book, guildBankSlotView, m.bankRights ?? []);
 }
 
 /** The one snapshot shape both reads hand back, parameterized ONLY by how a
- *  slot is viewed and by the viewer's edit verdict. Sharing the body keeps the
+ *  slot is viewed and by the viewer's rights. Sharing the body keeps the
  *  player read and the operator read from drifting in capacity / price /
- *  ordering; the slot view and canEdit are the two deliberate differences. */
+ *  ordering; the slot view and the rights are the two deliberate differences. */
 function bookSnapshot(
   book: GuildBankState,
   view: (slot: InvSlot) => InvSlot,
-  canEdit: boolean,
+  rights: readonly GuildBankRight[],
 ): GuildBankInfo {
   const pools = guildBankPools(book);
   // The same taxonomy predicate the deposit gate binds (moveBetweenContainers
@@ -1597,7 +1609,8 @@ function bookSnapshot(
     socketsUnlocked: book.unlockedSockets,
     socketBags: [...book.socketBags],
     nextSocketPrice: guildBankNextSocketPrice(book),
-    canEdit,
+    canEdit: rights.length > 0,
+    rights: [...rights],
   };
 }
 
@@ -1616,9 +1629,9 @@ function bookSnapshot(
 export function guildBankInfoForGuild(ctx: SimContext, guildId: number): GuildBankInfo | null {
   const book = ctx.guildBanks.get(guildId);
   if (!book) return null;
-  // canEdit true: there is no acting player to rank-gate, and the operator
-  // consumers (the admin projection, the op-diff ledger) never read the flag.
-  return bookSnapshot(book, cloneInvSlot, true);
+  // Every right: there is no acting player to gate, and the operator consumers
+  // (the admin projection, the op-diff ledger) never read them.
+  return bookSnapshot(book, cloneInvSlot, GUILD_BANK_RIGHTS);
 }
 
 /** The operator escape hatch for a DORMANT guild bank slot: remove exactly one

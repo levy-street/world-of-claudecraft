@@ -772,8 +772,6 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Discussion des officiers',
   'hudChrome.guildRanks.perm.promote': 'Promouvoir',
   'hudChrome.guildRanks.perm.remove': 'Exclure',
-  'hudChrome.guildRanks.permHint.bank':
-    'Déposer et retirer des pièces de cuivre et des objets dans la banque de guilde. Tous les membres peuvent la consulter.',
   'hudChrome.guildRanks.permHint.events':
     'Ajouter et supprimer des événements du calendrier de la guilde.',
   'hudChrome.guildRanks.permHint.invite':
@@ -5083,8 +5081,6 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'JcJ (Champs de Thornhollow et arènes)',
   'hudChrome.auraEffect.carriedFlag':
     'Vous portez le drapeau ennemi. Annulez cette amélioration pour le lâcher.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Seuls les officiers de la guilde peuvent apporter des modifications à la banque de guilde.',
   'hudChrome.bank.guildUnopenedNote': "La banque de guilde n'a pas encore été ouverte.",
   'hudChrome.bank.logUnavailable':
     'Le journal de la banque de guilde ne peut pas être consulté pour le moment.',

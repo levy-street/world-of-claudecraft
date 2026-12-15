@@ -1089,7 +1089,7 @@ export interface ClientSession
   // every SYNCHRONOUS stamp from a committed membership/rank mutation
   // (onGuildMembershipChanged); sendSocialSnapshot captures it before its DB
   // read and skips its own (possibly staler) stamp when the fence moved, so an
-  // in-flight snapshot can never roll the guild bank's officer gate back to a
+  // in-flight snapshot can never roll the guild bank's rights gate back to a
   // pre-demote rank.
   guildStampSeq: number;
   // Guild books this session dirtied (guild id -> a per-mark seq), awaiting the
@@ -2330,17 +2330,14 @@ export class GameServer {
       // (setPlayerGuildMembership) so the two can never diverge. The seq bump
       // fences the async snapshot chokepoint (sendSocialSnapshot): a snapshot
       // whose DB read STARTED before this commit must never re-apply its stale
-      // rank over this fresher stamp, because the guild bank's officer gate
+      // rank over this fresher stamp, because the guild bank's rights gate
       // reads it (a stale officer stamp is privilege-escalation-shaped).
       onGuildMembershipChanged: (id, membership) => {
         const s = this.sessionByCharacterId(id);
         if (!s) return; // offline: nothing live to stamp; the join path covers them
         s.guildStampSeq++;
         this.sim.setPlayerGuild(s.pid, membership?.guildName ?? '');
-        this.sim.setPlayerGuildMembership(
-          s.pid,
-          membership ? { guildId: membership.guildId, rank: membership.rank } : null,
-        );
+        this.sim.setPlayerGuildMembership(s.pid, membership);
       },
       // The paid creator has already committed the empty durable row beside
       // the founder charge and receipt. This hook mirrors only that known
@@ -7508,7 +7505,7 @@ export class GameServer {
       case 'weekly_loot_spec':
         void dispatchWeeklyRewardCommand(this, session, command, msg);
         break;
-      // Guild Bank: the officer-plus book and socket mutations, dispatched by
+      // Guild Bank: the rights-gated book and socket mutations, dispatched by
       // server/guild_bank_wire.ts (shape checks) through runGuildBankOp
       // (ledger evidence + the guild gold notice). The guard token is drawn
       // here, once per frame, before the shape check.

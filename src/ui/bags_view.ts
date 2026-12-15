@@ -59,8 +59,8 @@ export interface BagItemInfo {
   feast?: { charges: number; durationTicks: number; dishItemId: string };
   /** The id is in the Materials Vault's honest material set
    *  (vaultMaterialIds()). Computed by the CALLER (this info shape carries no
-   *  id to test); read only by the vaultDeposit mode arm, so every other
-   *  caller may omit it. */
+   *  id to test); read only by the vaultDeposit and guildBankDeposit
+   *  mode arms, so every other caller may omit it. */
   vaultMaterial?: boolean;
 }
 
@@ -104,6 +104,10 @@ export interface BagMode {
    *  instead of depositing as an item, the bankSocketable twin. Optional so
    *  every pre-socket mode literal keeps reading as false. */
   guildBankSocketable?: boolean;
+  /** The viewer's guild rank may deposit items / materials (meaningful only
+   *  beside guildBankDeposit; absent reads as allowed). */
+  guildDepositItems?: boolean;
+  guildDepositMaterials?: boolean;
   /** The bank window is open ON ITS VAULT TAB with the Materials Vault
    *  unlocked: a click deposits the material into the vault. The wiring sets
    *  at most ONE of the three bank deposit modes (keyed off the bank window's
@@ -140,6 +144,7 @@ export type BagAction =
   | 'guildBankDepositBlockedQuest'
   | 'guildBankDepositBlockedSoulbound'
   | 'guildBankDepositBlockedNoTransfer'
+  | 'guildBankDepositBlockedRank'
   | 'vaultDeposit'
   /** Not in the honest material set: the vault stores materials only. */
   | 'vaultDepositBlockedNotMaterial'
@@ -167,6 +172,7 @@ export type BagTooltipHintKey =
   | 'hudChrome.bank.guildDepositHint'
   | 'hudChrome.bank.guildSocketHint'
   | 'hudChrome.bank.guildCannotDeposit'
+  | 'hudChrome.bank.guildNoDepositHint'
   | 'hudChrome.bank.vaultDepositHint'
   | 'hudChrome.bank.vaultCannotDeposit'
   | 'itemUi.tooltip.clickDestroy'
@@ -192,6 +198,12 @@ export type BagTooltipHintKey =
   | 'hudChrome.mailbox.cannotMail'
   | 'hudChrome.mailbox.result.noMailBound'
   | '';
+
+/** The guild deposit right follows what the item IS (guild_bank_op_rights.ts):
+ *  a material needs the materials right, everything else the items right. */
+function guildRankMayDeposit(item: BagItemInfo, mode: BagMode): boolean {
+  return (item.vaultMaterial ? mode.guildDepositMaterials : mode.guildDepositItems) !== false;
+}
 
 /** Decide what a click on a bag item does. Mirrors the original click handler's
  *  priority order exactly: trade > mail-attach > market-sell > vendor >
@@ -250,6 +262,7 @@ export function bagItemAction(
     if (item.soulbound) return 'guildBankDepositBlockedSoulbound';
     if (item.noMarketList || isTransferLockedInstance(instance))
       return 'guildBankDepositBlockedNoTransfer';
+    if (!guildRankMayDeposit(item, mode)) return 'guildBankDepositBlockedRank';
     // The guild socket arm, the bankSocketBag twin: a payload-free bag with an
     // open guild socket SOCKETS; anything else (a payload-bearing copy, a full
     // or locked socket row) falls through to the plain guild deposit.
@@ -555,12 +568,14 @@ export function bagTooltipHintKey(
       item.noMarketList ||
       isTransferLockedInstance(instance)
       ? 'hudChrome.bank.guildCannotDeposit'
-      : item.kind === 'bag' &&
-          mode.guildBankSocketable === true &&
-          !instance &&
-          craftedRecipeId === undefined
-        ? 'hudChrome.bank.guildSocketHint'
-        : 'hudChrome.bank.guildDepositHint';
+      : !guildRankMayDeposit(item, mode)
+        ? 'hudChrome.bank.guildNoDepositHint'
+        : item.kind === 'bag' &&
+            mode.guildBankSocketable === true &&
+            !instance &&
+            craftedRecipeId === undefined
+          ? 'hudChrome.bank.guildSocketHint'
+          : 'hudChrome.bank.guildDepositHint';
   }
   if (mode.bankDeposit) {
     if (item.kind === 'quest') return 'hudChrome.bank.cannotDeposit';

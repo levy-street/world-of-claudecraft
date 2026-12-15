@@ -7,6 +7,8 @@
 // observability sinks it owns.
 
 import { type GuildBankOpDelta, guildBankRungsBought } from '../src/sim/guild_bank';
+import { guildBankOpRight } from '../src/sim/guild_bank_op_rights';
+import { guildBankViewerCan } from '../src/sim/guild_bank_rights';
 import type { InvSlot } from '../src/sim/types';
 import type { GuildBankInfo } from '../src/world_api';
 import { buildGuildBankLedgerRows, diffGuildBankOp, type GuildBankLedgerOp } from './bank_ledger';
@@ -116,16 +118,17 @@ export function runGuildBankOp(
   // is reserved, no row and no mark), and the holders feeding that dependency
   // are flushed so the retry lands a round trip later. Player targets only:
   // the operator purge removes a dormant copy, which can only be durable.
-  // EDIT AUTHORITY FIRST: guildBankInfoFor hands every guild member a view,
-  // read-only for a plain member (canEdit false), whose op the sim refuses on
-  // rank; that view never reaches the gate, so a member can neither buy an
-  // incident nor force a holder flush. The notice is English on the wire,
-  // re-localized by the client matcher (src/ui/server_i18n.ts
-  // guild.bankSettling).
+  // AUTHORITY FIRST: guildBankInfoFor hands every guild member a view, and the
+  // sim refuses an op whose right the member lacks. Such a request never
+  // reaches the gate, so nobody can buy an incident or force a holder flush
+  // with an op they may not run (the exact right, not "may do something"). The
+  // notice is English on the wire, re-localized by the client matcher
+  // (src/ui/server_i18n.ts guild.bankSettling).
   if (playerTarget && actingGuildId !== undefined && isGuildBankGatedOp(op)) {
     const live = host.sim.guildBankInfoFor(target.pid);
+    const right = guildBankOpRight(op, live?.slots[request.slot ?? -1]?.itemId);
     const refusal =
-      live === null || !live.canEdit
+      live === null || right === null || !guildBankViewerCan(live, right)
         ? null
         : guildBankUnsettledRefusal(op, request, live, host.unsettledGuildBook(actingGuildId));
     if (refusal !== null) {

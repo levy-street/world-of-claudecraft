@@ -101,6 +101,7 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'To můžeš udělat jen členům s nižší hodností, než máš ty.',
     'guild.titleNotAllowed': 'Tento název hodnosti není povolen.',
     'guild.ladderUpdated': 'Hodnosti cechu byly aktualizovány.',
+    'guild.clientOutdated': 'Tvoje hra není aktuální. Před změnou hodností cechu ji znovu načti.',
     'guild.rankNumbered': 'Hodnost {n}',
     'guild.onlyGmDisband': 'Cech může rozpustit jen vůdce cechu.',
     'guild.onlyGmPromote': 'Nového vůdce může povýšit jen vůdce cechu.',
@@ -262,6 +263,8 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Det kan du kun gøre ved medlemmer med lavere rang end din.',
     'guild.titleNotAllowed': 'Den rangtitel er ikke tilladt.',
     'guild.ladderUpdated': 'Lavets rangordener er blevet opdateret.',
+    'guild.clientOutdated':
+      'Dit spil er forældet. Genindlæs det, før du ændrer lavets rangordener.',
     'guild.rankNumbered': 'Rang {n}',
     'guild.onlyGmDisband': 'Kun Lavsmesteren kan opløse lavsforeningen.',
     'guild.onlyGmPromote': 'Kun Lavsmesteren kan forfremme en ny leder.',
@@ -423,6 +426,7 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Kamu hanya bisa melakukan itu pada anggota dengan pangkat di bawahmu.',
     'guild.titleNotAllowed': 'Nama pangkat itu tidak diizinkan.',
     'guild.ladderUpdated': 'Pangkat guild telah diperbarui.',
+    'guild.clientOutdated': 'Versi game-mu sudah usang. Muat ulang sebelum mengubah pangkat guild.',
     'guild.rankNumbered': 'Pangkat {n}',
     'guild.onlyGmDisband': 'Hanya Guild Master yang boleh membubarkan guild.',
     'guild.onlyGmPromote': 'Hanya Guild Master yang boleh mempromosikan pemimpin baru.',
@@ -586,6 +590,8 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Dat kan alleen bij leden met een lagere rang dan de jouwe.',
     'guild.titleNotAllowed': 'Die rangtitel is niet toegestaan.',
     'guild.ladderUpdated': 'De gildenrangen zijn bijgewerkt.',
+    'guild.clientOutdated':
+      'Je spel is verouderd. Laad het opnieuw voordat je gildenrangen wijzigt.',
     'guild.rankNumbered': 'Rang {n}',
     'guild.onlyGmDisband': 'Alleen de Gildemeester mag de gilde opheffen.',
     'guild.onlyGmPromote': 'Alleen de Gildemeester mag een nieuwe leider bevorderen.',
@@ -752,6 +758,8 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Możesz to zrobić tylko członkom o randze niższej niż twoja.',
     'guild.titleNotAllowed': 'Ta nazwa rangi jest niedozwolona.',
     'guild.ladderUpdated': 'Rangi gildii zostały zaktualizowane.',
+    'guild.clientOutdated':
+      'Twoja gra jest nieaktualna. Załaduj ją ponownie, zanim zmienisz rangi gildii.',
     'guild.rankNumbered': 'Ranga {n}',
     'guild.onlyGmDisband': 'Tylko Mistrz Gildii może rozwiązać gildię.',
     'guild.onlyGmPromote': 'Tylko Mistrz Gildii może mianować nowego przywódcę.',
@@ -914,6 +922,7 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Du kan bara göra det mot medlemmar med lägre rang än din.',
     'guild.titleNotAllowed': 'Den rangtiteln är inte tillåten.',
     'guild.ladderUpdated': 'Gillets ranger har uppdaterats.',
+    'guild.clientOutdated': 'Ditt spel är inaktuellt. Ladda om det innan du ändrar gillets ranger.',
     'guild.rankNumbered': 'Rang {n}',
     'guild.onlyGmDisband': 'Endast gillesmästaren kan upplösa gillet.',
     'guild.onlyGmPromote': 'Endast gillesmästaren kan befordra en ny ledare.',
@@ -1073,6 +1082,8 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Bunu yalnızca senden düşük rütbedeki üyelere yapabilirsin.',
     'guild.titleNotAllowed': 'Bu rütbe unvanına izin verilmiyor.',
     'guild.ladderUpdated': 'Lonca rütbeleri güncellendi.',
+    'guild.clientOutdated':
+      'Oyunun güncel değil. Lonca rütbelerini değiştirmeden önce yeniden yükle.',
     'guild.rankNumbered': 'Rütbe {n}',
     'guild.onlyGmDisband': 'Yalnızca Lonca Lideri loncayı dağıtabilir.',
     'guild.onlyGmPromote': 'Yalnızca Lonca Lideri yeni bir lider atayabilir.',
@@ -1237,6 +1248,8 @@ export const SERVER_NEW = {
     'guild.belowRankOnly': 'Bạn chỉ có thể làm vậy với thành viên có cấp bậc thấp hơn bạn.',
     'guild.titleNotAllowed': 'Tên cấp bậc đó không được phép.',
     'guild.ladderUpdated': 'Các cấp bậc của hội đã được cập nhật.',
+    'guild.clientOutdated':
+      'Phiên bản trò chơi của bạn đã cũ. Hãy tải lại trước khi thay đổi cấp bậc của hội.',
     'guild.rankNumbered': 'Cấp bậc {n}',
     'guild.onlyGmDisband': 'Chỉ Bang Chủ mới có thể giải tán bang hội.',
     'guild.onlyGmPromote': 'Chỉ Bang Chủ mới có thể thăng chức một thủ lĩnh mới.',

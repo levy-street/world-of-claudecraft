@@ -1,4 +1,4 @@
-// The guild bank COMMAND DISPATCH: the wire-shape checks for the officer-plus
+// The guild bank COMMAND DISPATCH: the wire-shape checks for the rights-gated
 // book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`, `_deposit`,
 // `_withdraw`, `_buy_slots`) and the three bag-socket commands
 // (`guild_bank_unlock_socket`, `_socket_bag`, `_unsocket_bag`), extracted from
@@ -8,7 +8,7 @@
 // precedent, rather than through new Sim facade delegates.
 //
 // Shape-only checks here (the bank_* idiom): the Sim owns every gameplay rule
-// (banker proximity, officer-plus rank via the session membership stamp,
+// (banker proximity, the rank's bank right via the session membership stamp,
 // quest-bind, treasury cap, table price, capacity). `slot` is a container
 // index, `count` optional (omit = whole stack), `amount` copper. Every op runs
 // through the host's runGuildBankOp (server/guild_bank_op_coordinator.ts): the

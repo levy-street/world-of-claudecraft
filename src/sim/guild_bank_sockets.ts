@@ -1,4 +1,4 @@
-// Guild bank bag sockets: the three officer-plus socket commands, the guild
+// Guild bank bag sockets: the three rights-gated socket commands, the guild
 // sibling of the personal bank's bank_sockets.ts. Four sockets sit as a tier
 // ABOVE the slot ladder; each unlock is bought from the guild TREASURY, in
 // order, cheapest first (GUILD_BANK_SOCKET_PRICES, the personal socket prices
@@ -6,8 +6,8 @@
 // book's two-pool budget (guild_bank.ts guildBankPools).
 //
 // Same validation order as every guild bank op (guild_bank.ts header):
-// resolve, dead check, banker proximity, shape, policy (officer-plus via the
-// session stamp, then the anonymous-pipe item policy), price, affordability,
+// resolve, dead check, banker proximity, shape, policy (the bank right via
+// the session stamp, then the anonymous-pipe item policy), price, affordability,
 // then the atomic mutation, then the notice. NO refusal path mutates anything.
 //
 // Where the guild rules deliberately differ from the personal bank's:
@@ -43,7 +43,7 @@ import {
   GUILD_BANK_SOCKET_PRICES,
   guildBankPipeRefusal,
   guildBankRungsBought,
-  requireOfficerBook,
+  requireGuildBankRight,
   resolveActor,
 } from './guild_bank';
 import {
@@ -69,7 +69,7 @@ export function guildBankUnlockSocket(ctx: SimContext, pid: number): void {
     ctx.error(meta.entityId, 'You are too far from the banker.');
     return;
   }
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
   if (!book) return;
   if (guildBankRungsBought(book.purchasedSlots) === 0) {
     ctx.error(meta.entityId, 'Open the guild bank before unlocking a bag socket.');
@@ -116,7 +116,7 @@ export function guildBankSocketBag(
   if (def?.kind !== 'bag') return;
   if (socket !== undefined && !inRange(socket)) return;
   if (slotIndex !== undefined && (!Number.isInteger(slotIndex) || slotIndex < 0)) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankDepositItems');
   if (!book) return;
   let target = socket;
   if (target === undefined) {
@@ -180,7 +180,7 @@ export function guildBankUnsocketBag(ctx: SimContext, socket: number, pid: numbe
     return;
   }
   if (!inRange(socket)) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawItems');
   if (!book) return;
   const itemId = book.socketBags[socket];
   if (!itemId) return;

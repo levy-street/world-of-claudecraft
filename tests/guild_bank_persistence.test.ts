@@ -92,6 +92,7 @@ import {
   type GuildBankOpDelta,
   type GuildBankState,
 } from '../src/sim/guild_bank';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import { captureMaterialStackSelection } from '../src/sim/material_stack_selection';
 import { type CharacterState, Sim } from '../src/sim/sim';
 import type { Entity } from '../src/sim/types';
@@ -2042,7 +2043,9 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     expect(server.sim.guildBanks.has(GUILD_ID)).toBe(true);
     expect(membershipSpy).toHaveBeenCalledWith(session.pid, {
       guildId: GUILD_ID,
+      guildName: 'Iron Vanguard',
       rank: 'leader',
+      bankRights: [...GUILD_BANK_RIGHTS],
     });
     const events = sent.flatMap((m) => ((m as { list?: unknown[] }).list ?? []) as never[]);
     expect(events).toContainEqual({
@@ -2084,7 +2087,9 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     expect(server.sim.guildBanks.has(GUILD_ID)).toBe(true);
     expect(membershipSpy).toHaveBeenCalledWith(session.pid, {
       guildId: GUILD_ID,
+      guildName: 'Iron Vanguard',
       rank: 'leader',
+      bankRights: [...GUILD_BANK_RIGHTS],
     });
     expect(kickSpy).toHaveBeenCalled();
     const events = sent.flatMap((message) => {

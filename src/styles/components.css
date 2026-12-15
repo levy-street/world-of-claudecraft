@@ -10662,7 +10662,7 @@
     font-size: 12px;
   }
   /* Personal/Guild tab strip: rendered only while guildBankInfo is non-null
-     (an officer-plus standing at a banker, online). Mirrors the .soc-tabs
+     (a guild member standing at a banker, online). Mirrors the .soc-tabs
      WAI-ARIA strip; the 40px min-height keeps the tabs comfortable on touch. */
   .bank-tabs {
     display: flex;
@@ -10955,7 +10955,8 @@
   }
   /* The member read-only legends (its own class, never a second
      gbank-dormant-note: the dormant selector must stay unambiguous). */
-  .gbank-readonly-note {
+  .gbank-readonly-note,
+  .gbank-gold-note {
     flex: none;
     font-size: 11px;
     color: var(--color-text-muted);
@@ -14696,9 +14697,10 @@
   /* Guild custom ranks (docs/prd/guild-custom-ranks.md): the Ranks tab's
      guild-control table (the .soc-billboard family card), one row per rank and
      one checkbox column per permission. It spans both .soc-body grid columns,
-     and on a narrow window the TABLE scrolls sideways inside its own box
-     rather than widening the window. */
+     and below the container query under it each rank becomes a card, since a
+     dozen columns cannot fit a phone. */
   .soc-ranks {
+    container: soc-ranks / inline-size;
     grid-column: 1 / -1;
     margin: 0 4px 6px;
     padding: 7px 9px;
@@ -14758,8 +14760,65 @@
   .soc-ranks-order .soc-x {
     margin-left: 2px;
   }
+  .soc-ranks-perm label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .soc-ranks-perm .ui-check:disabled {
     cursor: default;
+  }
+  .soc-ranks-table thead th.soc-ranks-group {
+    text-align: center;
+  }
+  .soc-ranks-card-label {
+    display: none;
+  }
+  @container soc-ranks (max-width: 860px) {
+    .soc-ranks-table,
+    .soc-ranks-table tbody {
+      display: block;
+    }
+    .soc-ranks-table thead {
+      display: none;
+    }
+    .soc-ranks-table tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border-showcase);
+    }
+    .soc-ranks-table tbody td,
+    .soc-ranks-table tbody th {
+      border-bottom: 0;
+      text-align: left;
+      white-space: normal;
+    }
+    .soc-ranks-table tbody .soc-ranks-title {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+    .soc-ranks-table tbody .soc-ranks-idx {
+      display: none;
+    }
+    .soc-ranks-table tbody .soc-ranks-count {
+      grid-column: 1 / -1;
+    }
+    .soc-ranks-table tbody .soc-ranks-order {
+      grid-column: 1 / -1;
+    }
+    .soc-ranks-perm label {
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    /* Deposit on the left, withdraw on the right, for each kind. */
+    .soc-ranks-perm[data-perm="bankDepositGold"],
+    .soc-ranks-perm[data-perm="officerChat"] {
+      grid-column-start: 1;
+    }
+    .soc-ranks-card-label {
+      display: inline;
+    }
   }
   .soc-ranks-actions {
     display: flex;

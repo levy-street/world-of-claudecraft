@@ -26,7 +26,9 @@ function model(
       GUILD_BANK_SOCKET_PRICES[socketsUnlocked] ?? null,
       lookup,
     ),
-    readOnly: false,
+    canUnlock: true,
+    canSocket: true,
+    canUnsocket: true,
     unlockAffordable: true,
     ...over,
   };
@@ -109,7 +111,13 @@ describe('buildGuildBankSocketRow', () => {
   });
 
   it('a read-only viewer can look but never unsocket or unlock', () => {
-    const h = harness(model(['linen_pouch', null, null, null], 1, { readOnly: true }));
+    const h = harness(
+      model(['linen_pouch', null, null, null], 1, {
+        canUnlock: false,
+        canSocket: false,
+        canUnsocket: false,
+      }),
+    );
     expect(h.cells[0].getAttribute('aria-disabled')).toBe('true');
     h.cells[0].click();
     expect(h.world.guildBankUnsocketBag).not.toHaveBeenCalled();
@@ -117,9 +125,27 @@ describe('buildGuildBankSocketRow', () => {
     expect(h.purchase.markBusy).not.toHaveBeenCalled();
     expect(h.purchase.show).not.toHaveBeenCalled();
     expect(h.cells[1].getAttribute('aria-disabled')).toBe('true');
-    // The filled cell still explains the bag, without the unsocket hint.
-    const html = h.tooltips.get(h.cells[0])?.() ?? '';
-    expect(html).toContain('Bag');
-    expect(h.tooltips.has(h.cells[1])).toBe(false);
+    // Every refused cell says why; the filled one still explains the bag.
+    const tip = (i: number) => h.tooltips.get(h.cells[i])?.() ?? '';
+    expect(tip(0)).toContain('Bag');
+    expect(tip(0)).toContain('Your guild rank cannot withdraw this.');
+    expect(tip(1)).toContain('Your guild rank cannot withdraw gold.');
+    const empty = harness(model([null, null, null, null], 1, { canSocket: false }));
+    expect(empty.tooltips.get(empty.cells[0])?.()).toContain(
+      'Your guild rank cannot deposit items.',
+    );
+  });
+
+  it('each socket action follows its own right', () => {
+    const buyOnly = harness(model(['linen_pouch', null, null, null], 1, { canUnsocket: false }));
+    buyOnly.cells[0].click();
+    expect(buyOnly.world.guildBankUnsocketBag).not.toHaveBeenCalled();
+    buyOnly.cells[1].click();
+    expect(buyOnly.purchase.show).toHaveBeenCalledTimes(1);
+    const takeOnly = harness(model(['linen_pouch', null, null, null], 1, { canUnlock: false }));
+    takeOnly.cells[0].click();
+    expect(takeOnly.world.guildBankUnsocketBag).toHaveBeenCalledExactlyOnceWith(0);
+    takeOnly.cells[1].click();
+    expect(takeOnly.purchase.show).not.toHaveBeenCalled();
   });
 });

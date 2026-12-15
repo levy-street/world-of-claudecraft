@@ -2,8 +2,8 @@
 // guild pooled store read off the IWorld guildBankInfo mirror. DOM/Three/
 // i18n-free: it maps the proximity+membership-gated GuildBankInfo snapshot
 // (null for the guildless, offline, away from a banker, dead, or while the
-// book is not loaded; `canEdit` false for a plain member, whose pane renders
-// READ-ONLY) to a flat render model the thin pane painter
+// book is not loaded; its `rights` say which controls the viewer may use, and a
+// viewer holding none sees the pane READ-ONLY) to a flat render model the thin pane painter
 // (guild_bank_window.ts) draws.
 // Money stays RAW COPPER here; the painter formats it through the i18n
 // formatMoney / moneyHtml at the boundary (the BankBuySlotsModel.nextCost
@@ -44,6 +44,8 @@ import {
   GUILD_BANK_TREASURY_CAP,
   guildBankRungsBought,
 } from '../sim/guild_bank';
+import { guildBankItemRight } from '../sim/guild_bank_op_rights';
+import { GUILD_BANK_RIGHTS, guildBankViewerCan } from '../sim/guild_bank_rights';
 import { isTransferLockedInstance } from '../sim/item_instance_transfer';
 import type { MaterialComposition } from '../sim/material_sources';
 import type { InvSlot, ItemInstancePayload } from '../sim/types';
@@ -97,6 +99,9 @@ export interface GuildBankSlotModel {
   qualityKey: string; // instance-effective quality ?? 'common' (bagQualityKey semantics)
   /** Pipe-refused (unwithdrawable) slot: renders visibly distinct, never hidden. */
   dormant: boolean;
+  /** The viewer's rank may take this item out (the items or the materials
+   *  right, by what the item is). Independent of `dormant`. */
+  canWithdraw: boolean;
   /** Per-copy payload passthrough for the tooltip's instance lines. Dormant
    *  slots arrive already projected (publicInstanceView) by the sim read. */
   instance?: ItemInstancePayload;
@@ -125,28 +130,32 @@ export interface GuildBankCapacityModel {
 }
 
 /** The guild bank's bag-socket row: the shared cells (bank_view.ts
- *  bankSocketCells) plus the guild-only facts. `readOnly` withholds every
- *  socket action (a plain member sees the bags, never a button);
+ *  bankSocketCells) plus the guild-only facts. The three `can*` flags withhold
+ *  each socket action the viewer's rank does not allow (the bags stay visible);
  *  `unlockAffordable` is whether the TREASURY covers the next unlock right now
  *  (informational styling only: the sim refuses with its own line). */
 export interface GuildBankSocketRowModel {
   cells: BankSocketCellModel[];
-  readOnly: boolean;
+  canUnlock: boolean;
+  canSocket: boolean;
+  canUnsocket: boolean;
   unlockAffordable: boolean;
 }
 
 /** The treasury row: raw copper plus the two gold-action enablements. The
  *  enablement reads only SNAPSHOT state (never the live purse), so the render
  *  signature the window diffs stays purse-free: deposit is possible while the
- *  viewer may edit and the treasury is below its cap, withdraw while the
- *  viewer may edit and it holds anything (a read-only member's buttons are
- *  always disabled; the pane's read-only note says why). The per-prompt
- *  maxima are resolved at prompt-open time from the live purse (see
+ *  viewer holds deposit gold and the treasury is below its cap, withdraw while
+ *  they hold withdraw gold and it holds anything. The per-prompt maxima are resolved at prompt-open time from the live purse (see
  *  guildBankGoldDepositMax / guildBankGoldWithdrawMax). */
 export interface GuildBankTreasuryModel {
   copper: number;
   canDepositGold: boolean; // treasury below GUILD_BANK_TREASURY_CAP
   canWithdrawGold: boolean; // treasury > 0
+  /** The gold moves the viewer's RANK rules out, for the pane to say in words: a
+   *  disabled button alone also means an empty or a full treasury. Empty for a
+   *  viewer with no bank right at all, whose pane note already says it. */
+  rankBlocked: ('deposit' | 'withdraw')[];
 }
 
 /** The expand-slots footer: the next block's copper price (null once maxed),
@@ -176,23 +185,24 @@ export interface GuildBankOpenModel {
  *  offline, away, dead, or the book not loaded); 'unopened' while the
  *  guild has bought no ladder rung yet (0 item slots: the treasury section
  *  renders as normal plus the open-the-bank row instead of the slot grid);
- *  else the populated grid + treasury + buy panel. `readOnly` (both visible
- *  variants) is the snapshot's inverted canEdit: a plain member sees the pane
- *  with every mutating affordance withheld and a note saying why. */
+ *  else the populated grid + treasury + buy panel. `access` (both visible
+ *  variants) drives the note above the controls: 'none' is a viewer with no
+ *  bank right (the read-only pane), 'some' holds only part of them. */
+export type GuildBankAccess = 'full' | 'some' | 'none';
 export type GuildBankViewModel =
   | { kind: 'hidden' }
   | {
       kind: 'unopened';
       treasury: GuildBankTreasuryModel;
-      // Null for a read-only viewer: the open-the-bank row is an officer
-      // action, and modeling its absence here (rather than a painter branch
-      // on readOnly) keeps the purse out of the member pane's model entirely,
+      // Null without the withdraw-gold right: opening spends like every other
+      // expansion, and modeling its absence here (rather than a painter branch)
+      // keeps the purse out of the member pane's model entirely,
       // so the window's refresh signature stays purse-free for them. Also
       // null when the snapshot quotes no price (nextExpansionPrice null,
       // unreachable off a real sim while unopened): the client never invents
       // a price the server did not send.
       open: GuildBankOpenModel | null;
-      readOnly: boolean;
+      access: GuildBankAccess;
     }
   | {
       kind: 'guild';
@@ -203,8 +213,8 @@ export type GuildBankViewModel =
       // book with used > total) clamp to 0, never a negative pad.
       emptyCells: number;
       empty: boolean; // no occupied slots
-      // Null for a read-only viewer, like `open`. A DELIBERATE product choice,
-      // not just signature hygiene: the row is an officer purchase affordance,
+      // Null without the withdraw-gold right, like `open`. A DELIBERATE product
+      // choice, not just signature hygiene: the row is a purchase affordance,
       // and the next-rung price it carries is procurement detail for the rank
       // that can act on it, not shared-state a member audits (the treasury and
       // contents, which members do audit, stay fully rendered).
@@ -213,7 +223,7 @@ export type GuildBankViewModel =
       // The bag-socket row (always exactly socketBags.length cells; the
       // length rides the wire, never a client constant).
       sockets: GuildBankSocketRowModel;
-      readOnly: boolean;
+      access: GuildBankAccess;
     };
 
 /** Map the gated guild bank snapshot to the render model. `info` is null
@@ -228,18 +238,28 @@ export function buildGuildBankView(
   purseCopper: number,
 ): GuildBankViewModel {
   if (!info) return { kind: 'hidden' };
-  const readOnly = !info.canEdit;
+  const held = GUILD_BANK_RIGHTS.filter((right) => guildBankViewerCan(info, right));
+  const access: GuildBankAccess =
+    held.length === GUILD_BANK_RIGHTS.length ? 'full' : held.length > 0 ? 'some' : 'none';
+  const canSpend = held.includes('bankWithdrawGold');
   const treasury: GuildBankTreasuryModel = {
     copper: info.treasury,
-    canDepositGold: !readOnly && info.treasury < GUILD_BANK_TREASURY_CAP,
-    canWithdrawGold: !readOnly && info.treasury > 0,
+    canDepositGold: held.includes('bankDepositGold') && info.treasury < GUILD_BANK_TREASURY_CAP,
+    canWithdrawGold: canSpend && info.treasury > 0,
+    rankBlocked:
+      access === 'some'
+        ? [
+            ...(held.includes('bankDepositGold') ? [] : (['deposit'] as const)),
+            ...(canSpend ? [] : (['withdraw'] as const)),
+          ]
+        : [],
   };
   if (guildBankRungsBought(info.purchasedSlots) === 0) {
     // No rung bought yet: the bank is unopened (0 item slots). Rung 0's price
     // rides the same nextExpansionPrice field, and the SERVER is the only
     // price authority: a snapshot without one (unreachable off a real sim,
     // which always quotes rung 0 while unopened) renders NO open row, the
-    // same shape a read-only viewer gets, never a client-invented price.
+    // same shape a viewer without the right gets, never a client-invented price.
     // (Guild rung prices are NOT host-tunable today: the phase 09 override
     // covers only the personal bank and vault tables. Wire-only rendering
     // here is guard hygiene, so a future guild retune needs no client work.)
@@ -248,7 +268,7 @@ export function buildGuildBankView(
       kind: 'unopened',
       treasury,
       open:
-        readOnly || price === null
+        !canSpend || price === null
           ? null
           : {
               purchasedSlots: info.purchasedSlots,
@@ -256,7 +276,7 @@ export function buildGuildBankView(
               price,
               affordable: Math.floor(purseCopper) >= price,
             },
-      readOnly,
+      access,
     };
   }
   const slots: GuildBankSlotModel[] = info.slots.map((slot, slotIndex) => {
@@ -269,6 +289,7 @@ export function buildGuildBankView(
       showCount: slot.count > 1,
       qualityKey: bagQualityKey(item ?? {}, slot.instance),
       dormant: guildBankSlotDormant(slot, item),
+      canWithdraw: held.includes(guildBankItemRight('withdraw', slot.itemId)),
       instance: slot.instance,
       craftedRecipeId: slot.craftedRecipeId,
       ...(slot.materialSources === undefined ? {} : { materialSources: slot.materialSources }),
@@ -296,7 +317,7 @@ export function buildGuildBankView(
     slots,
     emptyCells: Math.max(0, total - used),
     empty: used === 0,
-    buy: readOnly
+    buy: !canSpend
       ? null
       : {
           purchasedSlots: info.purchasedSlots,
@@ -315,22 +336,28 @@ export function buildGuildBankView(
         info.nextSocketPrice ?? null,
         lookup,
       ),
-      readOnly,
+      canUnlock: canSpend,
+      canSocket: held.includes('bankDepositItems'),
+      canUnsocket: held.includes('bankWithdrawItems'),
       unlockAffordable: info.nextSocketPrice !== null && info.treasury >= info.nextSocketPrice,
     },
-    readOnly,
+    access,
   };
 }
 
 /** True when a carried bag clicked on the Guild tab has somewhere to go RIGHT
- *  NOW: the viewer may edit and at least one unlocked guild socket is empty.
+ *  NOW: the viewer may deposit items and at least one unlocked guild socket is empty.
  *  The bags-side click ladder arms its guild socket action on this (a click
  *  with no open socket falls back to the plain guild deposit). Tolerant of
  *  thin world fakes: a missing or malformed socket shape reads as false. */
 export function hasOpenGuildBankSocket(
-  info: Pick<GuildBankInfo, 'socketsUnlocked' | 'socketBags' | 'canEdit'> | null | undefined,
+  info:
+    | Pick<GuildBankInfo, 'socketsUnlocked' | 'socketBags' | 'canEdit' | 'rights'>
+    | null
+    | undefined,
 ): boolean {
-  if (!info?.canEdit || !Array.isArray(info.socketBags)) return false;
+  if (!info || !guildBankViewerCan(info, 'bankDepositItems')) return false;
+  if (!Array.isArray(info.socketBags)) return false;
   const unlocked = typeof info.socketsUnlocked === 'number' ? info.socketsUnlocked : 0;
   for (let i = 0; i < unlocked && i < info.socketBags.length; i++) {
     if (info.socketBags[i] === null) return true;
@@ -369,9 +396,8 @@ export function guildBankSlotFocusKeys(slots: readonly GuildBankSlotModel[]): st
 
 /** What a click on a guild bank slot does: a whole-stack withdraw, the split
  *  prompt (shift on a multi-count fungible), or nothing (empty cell, or a
- *  READ-ONLY viewer: a member's click inspects, never withdraws, and sending
- *  the doomed op just to round-trip a refusal would spam the officer line at
- *  someone who was told the pane is read-only). A DORMANT
+ *  viewer whose rank may not take this item out: their click inspects, never
+ *  withdraws, since the pane already says so and the op would only bounce). A DORMANT
  *  slot still sends the plain withdraw (never the split prompt): the sim
  *  refuses it with its own localized line, so the refusal round-trips through
  *  the facet instead of being silenced client-side, and the same path covers
@@ -386,9 +412,9 @@ export function guildBankSlotAction(
   slotIndex: number,
   shift: boolean,
   dormant: boolean,
-  readOnly: boolean,
+  canWithdraw: boolean,
 ): GuildBankSlotAction {
-  if (!slot || readOnly) return { kind: 'none' };
+  if (!slot || !canWithdraw) return { kind: 'none' };
   if (!dormant && shift && slot.count > 1 && !slot.instance) {
     return { kind: 'withdrawPartial', slotIndex, max: slot.count };
   }

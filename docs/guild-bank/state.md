@@ -15,6 +15,10 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
 - Base `release/v0.34.0`, branch `feature/guild-bank`. PR A (`feature/guild-social-v1`)
   lands first; rebase this branch over the release branch after it merges (both touch
   `server/social.ts` / `server/game.ts` social wiring).
+- SUPERSEDED for edits (custom ranks, per-right bank access): `GUILD_BANK_EDIT_RANKS`
+  and `requireOfficerBook`, named below and in later entries, are gone. Each op checks
+  one of six per-rank rights (`src/sim/guild_bank_rights.ts`, `requireGuildBankRight`);
+  see `docs/prd/guild-custom-ranks.md`. The entries below are kept as history.
 - Officer+ only (leader included): see, deposit, withdraw, buy expansions. Members get no
   snapshot data and no UI tab.
   REVISED (2026-08-06, v0.35 member read-only view): the VIEW gate is now guild-wide.

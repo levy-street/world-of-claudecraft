@@ -1,4 +1,5 @@
 import type { CourierDispatchRequest, CourierInfo } from '../sim/courier';
+import { guildRankSaveFields } from '../sim/guild_ranks';
 import type { MaterialComposition } from '../sim/material_sources';
 import type { MaterialStackSelection } from '../sim/material_stack_selection';
 import type { ReferralCardsAction, ReferralCardsSnapshot } from '../sim/referral_contract';
@@ -1281,7 +1282,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // --- IWorldGuildBank: guild bank contents view, mirrored from the snapshot
   // self (`s.guildBank`, delta-omitted). Null away from a banker, while dead,
   // and outside a guild (proximity + membership gated by the server; ANY rank
-  // sees it and `canEdit` marks officer-plus), so it only rides the wire for
+  // sees it and `rights` say what they may do), so it only rides the wire for
   // a guild member actually standing at a bursar. ---
   guildBankInfo: GuildBankInfo | null = null;
   // The guild bank TRANSACTION HISTORY mirror (guild_bank_log_mirror.ts).
@@ -4422,7 +4423,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     this.cmd({ cmd: 'guild_buy_roster_page' });
   }
   guildSetRanks(ranks: readonly GuildRankDef[]): void {
-    this.cmd({ cmd: 'guild_set_ranks', ranks });
+    this.cmd({ cmd: 'guild_set_ranks', ...guildRankSaveFields(ranks) });
   }
   whoRequest(filter: string): void {
     this.cmd({ cmd: 'who', filter });
@@ -4661,9 +4662,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   vaultBuyUpgrade(): void {
     this.cmd({ cmd: 'vault_buy_upgrade' });
   }
-  // --- IWorldGuildBank: the officer-plus shared treasury + item store
+  // --- IWorldGuildBank: the rights-gated shared treasury + item store
   // (snake_case guild_bank_* wire strings, never a bank_* reuse). The server
-  // owns every gameplay rule (officer-plus rank, banker proximity, caps,
+  // owns every gameplay rule (guild bank rights, banker proximity, caps,
   // capacity, quest-item policy) and validates shape only at dispatch; these
   // sends are fire-and-forget like the personal bank's, with the result
   // arriving through the maybe('guildBank') snapshot mirror + event stream. ---
@@ -4683,7 +4684,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     this.cmd({ cmd: 'guild_bank_buy_slots' });
   }
   // Guild bank bag sockets: intent only, the server re-validates every rule
-  // (officer-plus, banker, open bank, treasury price, empty socket, pipe
+  // (guild bank right, banker, open bank, treasury price, empty socket, pipe
   // policy, carried fit). Socketing reuses the personal socket payload shape.
   guildBankUnlockSocket(): void {
     this.cmd({ cmd: 'guild_bank_unlock_socket' });

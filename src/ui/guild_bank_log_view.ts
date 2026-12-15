@@ -3,10 +3,10 @@
 // guildBankLog() mirror. DOM/Three/i18n-free, so every rule below is unit
 // tested in Node (tests/guild_bank_log_view.test.ts).
 //
-// WHY THE HISTORY EXISTS AT ALL: the guild bank is officer-only, so any officer
+// WHY THE HISTORY EXISTS AT ALL: a rank may hold withdraw rights, so any holder
 // can quietly drain shared property. The server has always recorded every op;
 // this view is what lets the guild SEE it, which is the social check that
-// makes officer-only withdrawals defensible.
+// makes rank-gated withdrawals defensible.
 //
 // The core decides the pane STATE (loading / refused / empty / rows), which
 // SENTENCE each row is, the raw values that sentence needs, which filter chip

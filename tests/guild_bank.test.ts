@@ -11,6 +11,7 @@
 // Constants and capacities are pinned to LITERAL numbers (never compared to the
 // exported constant, which would be a zero-protection self-comparison), so a
 // table regression flips an assertion.
+
 import { describe, expect, it } from 'vitest';
 // Type-only import (erased at compile, never executed): pins the sim-side rank
 // redeclaration to the server's source of truth so the two cannot drift silently.
@@ -43,6 +44,7 @@ import {
   revertGuildBankDeltasTo,
   sanitizeGuildBankState,
 } from '../src/sim/guild_bank';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import { isMaterialItemId, materialItemIds } from '../src/sim/material_ids';
 import { materialPayloadKey } from '../src/sim/material_payload_identity';
 import { materialSourceKey } from '../src/sim/material_sources';
@@ -586,7 +588,11 @@ describe('the session-only guild membership stamp (PlayerMeta.guildMembership)',
     const stamp = { guildId: 3, rank: 'officer' as const };
     sim.setPlayerGuildMembership(sim.playerId, stamp);
     const meta = sim.players.get(sim.playerId);
-    expect(meta?.guildMembership).toEqual({ guildId: 3, rank: 'officer' });
+    expect(meta?.guildMembership).toEqual({
+      guildId: 3,
+      rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
     // Cloned: the sim must never alias the host's object.
     expect(meta?.guildMembership).not.toBe(stamp);
   });
@@ -595,7 +601,11 @@ describe('the session-only guild membership stamp (PlayerMeta.guildMembership)',
     const sim = freshSim();
     sim.setPlayerGuildMembership(sim.playerId, { guildId: 3, rank: 'member' });
     sim.setPlayerGuildMembership(sim.playerId, { guildId: 3, rank: 'leader' });
-    expect(sim.players.get(sim.playerId)?.guildMembership).toEqual({ guildId: 3, rank: 'leader' });
+    expect(sim.players.get(sim.playerId)?.guildMembership).toEqual({
+      guildId: 3,
+      rank: 'leader',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
   });
 
   it('null clears the stamp (leave/kick/disband path)', () => {
@@ -894,7 +904,7 @@ describe('guild bank ops: the shared refusal dimensions (every op, one axis at a
       op.run(sim);
       expect(fingerprint(sim), op.name).toBe(before);
       expect(
-        hasErr(sim.drainEvents(), 'Only guild officers may use the guild bank.'),
+        hasErr(sim.drainEvents(), 'Your guild rank does not allow that in the guild bank.'),
         op.name,
       ).toBe(true);
     }
@@ -1803,7 +1813,8 @@ describe('guildBankInfoFor (the maybe(guildBank) stream read)', () => {
       socketsUnlocked: 0,
       socketBags: [null, null, null, null],
       nextSocketPrice: 937_500, // socket 1 literal
-      canEdit: true, // officer-plus viewer
+      canEdit: true,
+      rights: [...GUILD_BANK_RIGHTS], // officer-plus viewer
     });
     // Boundary clone: mutating the returned view never reaches the live book.
     if (!info) throw new Error('unreachable');
@@ -1897,7 +1908,8 @@ describe('guildBankInfoFor (the maybe(guildBank) stream read)', () => {
       socketsUnlocked: 0,
       socketBags: [null, null, null, null],
       nextSocketPrice: 937_500,
-      canEdit: true, // officer-plus viewer
+      canEdit: true,
+      rights: [...GUILD_BANK_RIGHTS], // officer-plus viewer
     });
   });
 
@@ -1980,7 +1992,7 @@ describe('guild bank authorization: the rank allowlist and per-guild isolation',
     }
   });
 
-  it('a rank outside the edit allowlist fails CLOSED on ops (the future-rank arm)', () => {
+  it('a rank outside the built-in tiers fails CLOSED on ops (the future-rank arm)', () => {
     // Stands in for a rank added to the ladder later (an initiate tier). The
     // stamp normalizer only admits current GUILD_RANKS, so the future rank is
     // written straight onto the meta, exactly as a later normalizer would.
@@ -1995,7 +2007,9 @@ describe('guild bank authorization: the rank allowlist and per-guild isolation',
     sim.drainEvents();
     sim.guildBankDepositGoldFor(sim.playerId, 1_000);
     expect(fingerprint(sim)).toBe(before);
-    expect(hasErr(sim.drainEvents(), 'Only guild officers may use the guild bank.')).toBe(true);
+    expect(
+      hasErr(sim.drainEvents(), 'Your guild rank does not allow that in the guild bank.'),
+    ).toBe(true);
     expect(sim.guildBankInfoFor(sim.playerId)?.canEdit).toBe(false);
   });
 
@@ -2076,7 +2090,9 @@ describe('guild bank ops: the stale-rank scenario and determinism', () => {
     sim.drainEvents();
     sim.guildBankDepositGoldFor(sim.playerId, 1_000);
     expect(book(sim).treasury).toBe(11_000); // the NEXT op is already refused
-    expect(hasErr(sim.drainEvents(), 'Only guild officers may use the guild bank.')).toBe(true);
+    expect(
+      hasErr(sim.drainEvents(), 'Your guild rank does not allow that in the guild bank.'),
+    ).toBe(true);
     // Still a member: the stream stays (read-only), the edit verdict is gone.
     expect(sim.guildBankInfoFor(sim.playerId)?.canEdit).toBe(false);
   });

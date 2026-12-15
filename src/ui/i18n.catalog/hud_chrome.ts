@@ -1997,7 +1997,14 @@ export const hudChromeStrings = {
       invite: 'Invite',
       remove: 'Remove',
       promote: 'Promote',
+      // The group header over the six bank rights below.
       bank: 'Guild Bank',
+      bankDepositGold: 'Deposit gold',
+      bankWithdrawGold: 'Withdraw gold',
+      bankDepositItems: 'Deposit items',
+      bankWithdrawItems: 'Withdraw items',
+      bankDepositMaterials: 'Deposit materials',
+      bankWithdrawMaterials: 'Withdraw materials',
       officerChat: 'Officer Chat',
       motd: 'Billboard',
       events: 'Calendar',
@@ -2007,11 +2014,26 @@ export const hudChromeStrings = {
       invite: 'Invite players to the guild and answer their pledges.',
       remove: 'Remove members who hold a lower rank.',
       promote: 'Promote and demote members who hold a lower rank, up to one rank below their own.',
-      bank: 'Deposit and withdraw copper and items in the guild bank. Every member can view it.',
+      bankDepositGold: 'Put money into the guild treasury.',
+      bankWithdrawGold:
+        'Take money out of the guild treasury, and spend it on bank slots and bag sockets.',
+      bankDepositItems: 'Put items into the guild bank, except materials.',
+      bankWithdrawItems: 'Take items out of the guild bank, except materials.',
+      bankDepositMaterials: 'Put crafting materials into the guild bank.',
+      bankWithdrawMaterials: 'Take crafting materials out of the guild bank.',
       officerChat: 'Read and speak in officer chat.',
       motd: 'Edit the guild billboard.',
       events: 'Add and remove guild calendar events.',
     },
+    // Sub-headers under the Guild Bank group: what moves, then which way.
+    // Always visible under the intro (a card layout has no column headings).
+    bankNote:
+      'Guild bank: items means everything except crafting materials, and withdrawing gold also covers buying bank slots and bag sockets.',
+    bankGold: 'Gold',
+    bankItems: 'Items',
+    bankMaterials: 'Materials',
+    bankDeposit: 'Deposit',
+    bankWithdraw: 'Withdraw',
     // Accessible names for the per-row controls ({rank} is the row's label).
     titleLabel: 'Title for {rank}',
     permLabel: '{perm} for {rank}',
@@ -7657,7 +7679,7 @@ export const hudChromeStrings = {
     vaultDepositHint: 'Click to deposit into your vault',
     vaultCannotDeposit: 'Cannot go in the vault',
     // The Guild tab (guild bank): the Personal/Guild strip renders only while
-    // guildBankInfo is non-null (officer-plus standing at a banker, online).
+    // guildBankInfo is non-null (a guild member standing at a banker, online).
     // Withdraw/deposit prompt bodies reuse the personal keys above; the gold
     // prompts reuse itemUi.money.* for the coin field labels. (Wordy values,
     // M16: the five non-Latin fills land in this same change.)
@@ -7727,12 +7749,18 @@ export const hudChromeStrings = {
     guildOpenAccept: 'Open',
     guildOpenNote: 'Paid from your own money, not the guild treasury',
     guildPurseShort: 'Not enough money',
-    // The read-only legend a plain member sees: every guild member can VIEW
-    // the bank (v0.35), only officer-plus can act, and the pane says so up
-    // front instead of leaving dead buttons to be discovered. Always-visible
+    // The access legends: every guild member can VIEW the bank (v0.35), what
+    // else they may do is set by their rank's bank rights, and the pane says so
+    // up front instead of leaving dead buttons to be discovered. Always-visible
     // text, the dormant-note precedent.
     // (Wordy values, M16: the five non-Latin fills land in this same change.)
-    guildReadOnlyNote: 'Only guild officers can make changes to the guild bank.',
+    guildViewOnlyNote: 'Your guild rank can look at the guild bank, but not change it.',
+    guildLimitedNote: 'Your guild rank allows only some actions in the guild bank.',
+    guildNoWithdrawHint: 'Your guild rank cannot withdraw this.',
+    guildNoDepositHint: 'Your guild rank cannot deposit this.',
+    guildNoDepositItems: 'Your guild rank cannot deposit items.',
+    guildNoDepositGold: 'Your guild rank cannot deposit gold.',
+    guildNoWithdrawGold: 'Your guild rank cannot withdraw gold.',
     // The member-facing line of the UNOPENED pane: the officer pane explains
     // that state through the open-the-bank row, which a read-only viewer does
     // not get, and a treasury with no grid and no explanation reads as broken.
@@ -7750,7 +7778,7 @@ export const hudChromeStrings = {
     // all right now (empty purse on deposit, full treasury, empty treasury).
     guildGoldCannotMove: 'That amount cannot be moved right now.',
     // The Guild pane's Contents / Log sub-strip and the ACTIVITY LOG itself.
-    // The log is the social trust mechanism the officer-only EDIT design rests
+    // The log is the social trust mechanism the per-rank EDIT design rests
     // on: every op already writes an audit row, and this is what lets the
     // whole guild (every member reads it, v0.35) see
     // who moved shared property. Sentences are plain language with the actor

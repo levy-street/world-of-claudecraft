@@ -3792,7 +3792,7 @@ export const guideStrings = {
     // Pointer only: the guild vault (src/sim/guild_bank.ts) rides a tab on the
     // same bank window. The social page owns the detail (fees, slots, ranks).
     guildBankNote:
-      'Your guild keeps a vault of its own alongside your personal one, opened at the same bursar and reached from a tab in the same window: a shared treasury of coin and a pooled store of goods. Every member can look at it, and officers are the ones who may move things in and out. The social page has the details.',
+      'Your guild keeps a vault of its own alongside your personal one, opened at the same bursar and reached from a tab in the same window: a shared treasury of coin and a pooled store of goods. Every member can look at it, and its ranks decide who may move things in and out. The social page has the details.',
   },
 
   // Social and Groups: chat channels, parties, party loot, friends, ignore, guilds.
@@ -3960,12 +3960,14 @@ export const guideStrings = {
       'Guilds are ranked too. The Leaderboard window keeps a Guilds board beside the player boards, ranking guilds on what their members have earned together, so a busy guild can see where it stands.',
 
     // The guild bank: a Guild tab inside the bank window at a banker. Every member
-    // may look; only the guild leader and officers may act. No slot or price tables.
+    // may look; who may act is set per rank on the Ranks tab. No slot or price tables.
     guildBankHeading: 'The guild bank',
     guildBankBody:
       'A guild also keeps a vault of its own. Step up to a banker in one of the hub towns, open your bank, and switch to the Guild tab: there you will find a treasury of coin and a pooled store of items the guild owns together. Every member can open it and look at what is inside, and the pane says plainly who can do more. Only the guild leader and officers can act, putting coin and goods in and handing them back out, and every deposit and withdrawal is written into a log the guild can read, so nothing moves without a record.',
+    guildBankRanksBody:
+      'That is how every guild starts out. On the Ranks tab of the guild window the leader decides, rank by rank, who may deposit and who may withdraw, with separate choices for gold, items, and crafting materials. Widening the bank spends guild gold, so it takes the right to withdraw gold.',
     guildBankRulesBody:
-      'The item store starts closed. An officer opens it out of their own pocket, and the guild can pay from the treasury to widen it later. Quest items, anything soulbound, and gear the Market will not take stay out of it, the same as the mail and the Market, so the bank is for goods that can still change hands.',
+      'The item store starts closed. The member who opens it pays out of their own pocket, and the guild can pay from the treasury to widen it later. Quest items, anything soulbound, and gear the Market will not take stay out of it, the same as the mail and the Market, so the bank is for goods that can still change hands.',
 
     // Linking your Discord account: nameplate colors, staff chat tags, status ladder.
     discordLinkBody:

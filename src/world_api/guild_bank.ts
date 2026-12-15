@@ -1,13 +1,15 @@
+import type { GuildBankRight } from '../sim/guild_bank_rights';
 import type { MaterialSourceTransferSelection } from '../sim/material_source_transfer_selection';
 import type { InvSlot } from '../sim/types';
 
 // ---------------------------------------------------------------------------
 // The Guild Bank: a shared, guild-owned treasury plus pooled item store, the
 // guild-scale sibling of the personal bank (bank.ts). Every guild member can
-// SEE it (the snapshot streams to any stamped member at a banker, `canEdit`
-// false), but only officer-plus (leader included) can EDIT: every op (deposit,
-// withdraw, gold moves, slot purchases) refuses a plain member server-side, and
-// the client renders the member view read-only. guildBankInfo streams only
+// SEE it (the snapshot streams to any stamped member at a banker), but ACTING
+// needs a right the member's guild rank holds: deposit and retrieve are granted
+// separately for gold, items, and materials, and buying space needs retrieve
+// gold. Every op re-checks its right server-side; the client only disables
+// what the snapshot's `rights` do not allow. guildBankInfo streams only
 // while a member stands at a banker NPC (the bankInfo pattern); offline
 // play never has a guild, so the offline Sim reads null and every command is
 // inert. A new guild's bank is UNOPENED (0 item slots; treasury gold ops work
@@ -49,18 +51,22 @@ export interface GuildBankInfo {
   // Copper price of the NEXT ladder rung (table lookup, never client-supplied;
   // rung 0 is purse-paid, rungs 1+ treasury-paid), null once the ladder is done.
   nextExpansionPrice: number | null;
-  // True for officer-plus (leader included), the ranks the op gate accepts;
-  // false for a plain member, whose view is READ-ONLY. Server-computed from the
-  // membership stamp, never client-derived: the UI renders from this flag, and
-  // the sim refuses every op regardless of what a tampered client sends.
+  // True when the viewer holds ANY guild bank right; false renders the whole
+  // pane READ-ONLY. Server-computed from the membership stamp, never
+  // client-derived: the sim refuses every op regardless of what a tampered
+  // client sends.
   canEdit: boolean;
+  // Exactly what the viewer may do, from the same stamp the op gates check.
+  // Read it through guildBankViewerCan (src/sim/guild_bank_rights.ts): a
+  // snapshot from a server that predates the rights carries only canEdit.
+  rights?: GuildBankRight[];
 }
 
 // ---------------------------------------------------------------------------
-// The guild bank ACTIVITY LOG: the social trust mechanism the officer-only
+// The guild bank ACTIVITY LOG: the social trust mechanism the per-rank
 // EDIT design rests on. Every guild bank op already writes an append-only
 // `bank_ledger` row; this read is what lets the guild SEE those rows, so a
-// quiet drain by one officer is visible to the rest instead of being knowledge
+// quiet drain by one member is visible to the rest instead of being knowledge
 // that exists only in the operator's database. Readable by EVERY guild member
 // (the same membership gate as the bank view itself), which is the point:
 // the members whose pooled goods the officers steward can see what moved.
@@ -236,7 +242,7 @@ export interface IWorldGuildBank {
     selection?: MaterialSourceTransferSelection,
   ): void;
   guildBankBuySlots(): void;
-  // --- Guild bank bag sockets: officer-plus, banker-gated, every rule in the
+  // --- Guild bank bag sockets: rights-gated, banker-gated, every rule in the
   // sim (src/sim/guild_bank_sockets.ts). Offline: inert (no guild). ---
   // Buy the next socket from the guild treasury.
   guildBankUnlockSocket(): void;

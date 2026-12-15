@@ -1428,7 +1428,7 @@ export interface PlayerMeta
   // bank.bonusSlots. Excluded from the parity meta sample (tests/parity/trace.ts).
   bankBonusSources: BankBonusSource[];
   // Server-stamped guild membership (guild id + rank), the authorization input
-  // the Guild Bank's officer-plus gate reads; written only through
+  // the Guild Bank's rights gate reads; written only through
   // setPlayerGuildMembership (guild_bank.ts). Session-only exactly like
   // bankBonusSources: guilds live in the server social DB, so this is never
   // serialized into CharacterState (the server re-stamps at join and on every
