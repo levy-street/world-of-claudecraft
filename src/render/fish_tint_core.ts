@@ -11,7 +11,7 @@ const FISH_TINTS: Readonly<Record<string, number>> = Object.freeze({
   raw_deepbarb_catfish: 0x5fd0a0,
   raw_hollowgill_sturgeon: 0xb48cff,
   raw_stillmere_salmon: 0xff7f8f,
-  // The Grand Angling Tournament (content/fishing_tournament.ts): its pools'
+  // The Master Baiter Invitational (content/fishing_tournament.ts): its pools'
   // prized swimmers and map mark wear the Kingjaw's crown gold.
   grand_angling_pool: 0xffcf3a,
   spritefin_darter: 0x8fd8ff,

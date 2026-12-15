@@ -1236,6 +1236,15 @@ and Fisch's Gilded Staff skin (Gilded Reel differs and gilded is stock), Fishing
 Clash's Grand Tournament feature (a generic event label), and Fisch's Sweetheart
 Shores and Sweetheart Sam (no Sweetheart Rod).
 
+Renamed before ship (2026-12-15, display only, ids kept): the event is now the
+Master Baiter Invitational and the bought title Master Baiter (the writ is
+Master Baiter's Writ). Exact-phrase search finds "Master Baiter" as the name of
+several unrelated fishing games: Legend of the Master Baiter (Kagura Games,
+Steam), a student project called Master Baiter, Master Baiters (itch.io) and
+Baiter Master (itch.io). Verdict: a common English pun that many titles share,
+not a term coined by one game. It is still the core of one commercial
+game's title, so the owner made the call to keep it.
+
 ## Locale-layer findings (same audit, second surface)
 
 - The v0.29.0-era locale fills had partially regressed the c55bf057c2

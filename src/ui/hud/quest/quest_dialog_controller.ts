@@ -116,7 +116,7 @@ export interface QuestDialogControllerDeps {
   /** The World Quest taskmaster's board: the map window with its rail unfolded. */
   openWorldQuestBoard(): void;
   openDelveBoard(npcId: number): void;
-  /** The Grand Angling Tournament Master's rewards: the K window's tab. */
+  /** The Master Baiter Invitational Master's rewards: the K window's tab. */
   openFishingTournament?(): void;
   openCardDuel(): void;
   onOpenChange(open: boolean): void;

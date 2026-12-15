@@ -202,7 +202,7 @@ describe('title relics resolve the deed crest', () => {
       'pvp_flag_6h',
       'pvp_flag_24h',
       'pvp_flag_168h',
-      // The Grand Angling Tournament's bought title, on the feat crest until painted.
+      // The Master Baiter Invitational's bought title, on the feat crest until painted.
       'feat_grand_angler',
     ]);
     for (const id of pending) {

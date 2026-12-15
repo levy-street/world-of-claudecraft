@@ -1,4 +1,4 @@
-// Grand Angling Tournament rod skins, server side: which rod skin an account
+// Master Baiter Invitational rod skins, server side: which rod skin an account
 // wears, and the stamp of that choice onto its character in world (the player
 // entity's `rodSkinId`, which the identity wire carries as `rsk`). Ownership is
 // the shop's receipt book (a rod skin's once-per-account reward,

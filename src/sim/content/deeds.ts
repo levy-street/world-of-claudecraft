@@ -4121,19 +4121,19 @@ export const DEEDS: Record<string, DeedDef> = {
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
   },
-  // The Grand Angling Tournament's title (content/fishing_tournament.ts), appended at
-  // the tail: bought with tournament tokens as the Grand Angler's Writ, so it is a
+  // The Master Baiter Invitational's title (content/fishing_tournament.ts), appended at
+  // the tail: bought with tournament tokens as the Master Baiter's Writ, so it is a
   // Feat (never a Book-completion requirement) and pays NO Renown (a purchase is not
   // a deed of skill; the luck-deed rule's reasoning applies the same way).
   feat_grand_angler: {
     id: 'feat_grand_angler',
-    name: 'Grand Angler',
-    desc: "Obtain a Grand Angler's Writ from the Tournament Master with tournament tokens.",
+    name: 'Master Baiter',
+    desc: "Obtain a Master Baiter's Writ from the Tournament Master with tournament tokens.",
     category: 'feat',
     renown: 0,
     trigger: { kind: 'collectItems', itemIds: ['grand_angler_writ'] },
     feat: true,
-    reward: { kind: 'title', text: 'Grand Angler' },
+    reward: { kind: 'title', text: 'Master Baiter' },
   },
 };
 

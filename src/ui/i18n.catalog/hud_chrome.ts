@@ -4015,21 +4015,21 @@ export const hudChromeStrings = {
     tooltip:
       'Holds any number of Trophy Skulls without using bag space. While it is in your bags, skulls you loot go straight in. Click it in your bags to store or take skulls.',
   },
-  // The Grand Angling Tournament (src/sim/fishing_tournament/): the chat lines a
+  // The Master Baiter Invitational (src/sim/fishing_tournament/): the chat lines a
   // heat prints, the three tournament fish, the K window's Fishing Tournament tab
   // (src/ui/fishing_tournament_board_view.ts) and the Catch Basket tooltip.
   // {weight}, {total} are pounds already formatted with two decimals.
   fishingTournament: {
-    eventName: 'Grand Angling Tournament',
+    eventName: 'Master Baiter Invitational',
     // {name} is a species name below.
     catchLine: 'You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.',
     // {heat} is 1, 2 or 3.
     heatStart:
-      'Grand Angling Tournament heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.',
-    heatEnd: 'Grand Angling Tournament heat {heat} of 3 is over.',
+      'Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.',
+    heatEnd: 'Master Baiter Invitational heat {heat} of 3 is over.',
     // {place} is the player's place in that heat.
     heatEndScored:
-      'Grand Angling Tournament heat {heat} of 3 is over. You landed {total} lb and placed {place}.',
+      'Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.',
     heatOver: 'The heat ended before you landed that fish.',
     species: {
       spritefin_darter: 'Spritefin Darter',
@@ -4069,7 +4069,7 @@ export const hudChromeStrings = {
     // {count} is the viewer's token balance.
     yourTokens: 'Your tournament tokens: {count}',
     basketTooltip:
-      'Carry this in your bags to fish in the Grand Angling Tournament. Every fish is weighed and released; nothing goes in the basket.',
+      'Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.',
     // The token shop (the Tournament Master's window, src/ui/hud/fishing_tournament/).
     // {count} is a token price.
     shopPrice: '{count} tokens',
@@ -4235,7 +4235,7 @@ export const hudChromeStrings = {
     delveMarkNote: 'Delves completed',
     wocTokenNote: 'Linked wallet balance',
     tournamentToken: 'Tournament Token',
-    tournamentTokenNote: 'Grand Angling Tournament . spend at Hollis Reedwater',
+    tournamentTokenNote: 'Master Baiter Invitational . spend at Hollis Reedwater',
     walletNotLinked: 'No wallet linked',
     wocPreview: 'Preview balance, not yet verified',
     lifetime: 'Lifetime {amount}',

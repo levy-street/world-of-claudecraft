@@ -5782,7 +5782,7 @@ export const ITEM_IMAGE_IDS = new Set<string>([
   'artisans_eye',
   'gatherers_cache',
   'sunglint_lure',
-  // the Grand Angling Tournament's Catch Basket (an original SVG creel)
+  // the Master Baiter Invitational's Catch Basket (an original SVG creel)
   'grand_angling_catch_basket',
   'grand_angler_writ',
   // junk
@@ -5909,7 +5909,7 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
-  // The Grand Angling Tournament's bought Grand Angler title: the feat crest until painted.
+  // The Master Baiter Invitational's bought Master Baiter title: the feat crest until painted.
   'feat_grand_angler',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */

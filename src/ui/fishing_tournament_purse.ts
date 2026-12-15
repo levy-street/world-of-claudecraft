@@ -1,4 +1,4 @@
-// The viewer's Grand Angling Tournament token purse (and the once-per-account
+// The viewer's Master Baiter Invitational token purse (and the once-per-account
 // rewards it bought, the rod skins among them), as the client last read it.
 // The purse is ACCOUNT state on the server (fishing_tournament_accounts), not a
 // per-tick world field, so it rides no snapshot: it is read through the board

@@ -1,4 +1,4 @@
-// A tiny deterministic GLB writer for code-built Grand Angling Tournament props: vertex-
+// A tiny deterministic GLB writer for code-built Master Baiter Invitational props: vertex-
 // coloured parts, each its own node (so a viewer or the game can animate a named part:
 // a cog, a twinkle), each with its own material (metalness, roughness, emissive).
 import fs from 'node:fs';

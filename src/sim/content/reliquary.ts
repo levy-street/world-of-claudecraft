@@ -549,7 +549,7 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_pumpkin_hunter',
   // Gourdlight Eve's whole-event meta (round 12): the Gourdsworn, same locked rule.
   'feat_gourdlight_eve_complete',
-  // The Grand Angling Tournament's bought title (the Grand Angler), same locked rule.
+  // The Master Baiter Invitational's bought title (the Master Baiter), same locked rule.
   'feat_grand_angler',
 ] as const;
 

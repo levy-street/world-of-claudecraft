@@ -1,4 +1,4 @@
-// Captures of the Grand Angling Tournament in the offline dev client, driven
+// Captures of the Master Baiter Invitational in the offline dev client, driven
 // through window.__game: a tournament pool with the three tournament fish
 // leaping, its tooltip, a run of catches in the chat log, and the K window's
 // Fishing Tournament tab during a practice heat.

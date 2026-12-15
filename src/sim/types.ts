@@ -8751,7 +8751,7 @@ export interface Entity extends ClientMirroredEntityFields {
   // reads it for gameplay (speed stays on mountKey). Set by Sim.setMountSkin and
   // synced in identity fields (terse `msk`), like `wsk`.
   mountSkinId: string | null;
-  // Worn Grand Angling Tournament rod skin (players only; content/fishing_tournament.ts
+  // Worn Master Baiter Invitational rod skin (players only; content/fishing_tournament.ts
   // ROD_SKIN_IDS): the look of the rod held while fishing. Render-only and
   // account state: the server stamps it from the account's choice when the
   // character joins and when it changes (server/fishing_rod_skins.ts), synced in
@@ -11237,7 +11237,7 @@ export type SimEvent = { pid?: number } & (
   // session, at the seeded bite tick; carries no timing payload, so the
   // wire never reveals the delay distribution.
   | { type: 'fishingBite'; pid: number }
-  // Grand Angling Tournament (src/sim/fishing_tournament/): personal and
+  // Master Baiter Invitational (src/sim/fishing_tournament/): personal and
   // text-free, the client composes every line. 'catch' is a landed tournament
   // fish (catch and release: nothing enters the bags), weights in hundredths of
   // a pound, totalCg the angler's running heat total. 'heatStart' / 'heatEnd'

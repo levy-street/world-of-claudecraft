@@ -1288,7 +1288,7 @@ export async function ensureSchema(): Promise<void> {
     // Local-recovery reports reference accounts/characters, so their additive
     // schema runs after the core tables under the same boot advisory lock.
     await client.query(UNSTUCK_SCHEMA);
-    // The Grand Angling Tournament's scores and purses reference accounts.
+    // The Master Baiter Invitational's scores and purses reference accounts.
     await client.query(FISHING_TOURNAMENT_SCHEMA + FISHING_TOURNAMENT_SHOP_SCHEMA);
     // Compact player analytics facts depend on accounts, characters, and
     // play_sessions from the core schema. The tables start empty and collect

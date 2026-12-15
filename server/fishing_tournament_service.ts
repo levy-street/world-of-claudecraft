@@ -1,4 +1,4 @@
-// The Grand Angling Tournament's server side: keeps the running heat's scores
+// The Master Baiter Invitational's server side: keeps the running heat's scores
 // durable, pays a weekend out once its last heat has closed, and answers the
 // Fishing Tournament board.
 //

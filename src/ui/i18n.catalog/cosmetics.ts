@@ -36,6 +36,6 @@ export const cosmeticsStrings = {
   mechIntro: "The Combat Mech replaces this character's body. One chroma is worn at a time.",
   mechEmpty: 'No Combat Mech chromas owned yet.',
   rodsIntro:
-    'The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Grand Angling Tournament tokens.',
+    'The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.',
   rodSkinShop: 'Sold by Hollis Reedwater',
 };

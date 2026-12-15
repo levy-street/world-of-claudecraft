@@ -167,7 +167,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    // 370 with the Grand Angling Tournament's bought title Feat (feat_grand_angler,
+    // 370 with the Master Baiter Invitational's bought title Feat (feat_grand_angler,
     // renown 0, so the Renown sum is unchanged).
     expect(DEED_ORDER.length).toBe(370);
     expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4010);
@@ -509,7 +509,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'feat_gourdlight_errands',
       'feat_gourdlight_frights',
       'feat_gourdlight_eve_complete',
-      // The Grand Angling Tournament's bought title (renown 0, a Feat).
+      // The Master Baiter Invitational's bought title (renown 0, a Feat).
       'feat_grand_angler',
     ]);
     expect(DEEDS.dgn_wildheart_basin.renown).toBe(10);
@@ -909,7 +909,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // three more, and the Clue Scroll tenth-casket title (Treasure Hunter)
     // one more, and the Drowned Temple lore guide's Witness of the Choir
     // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more.
-    // 67 with the Grand Angling Tournament's Grand Angler.
+    // 67 with the Master Baiter Invitational's Master Baiter.
     expect(titles.length).toBe(67);
     expect(borders.length).toBe(4);
     // Titles and border slugs are unique (one deed per cosmetic).
@@ -1157,7 +1157,7 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  // The Grand Angling Tournament appends its bought title Feat (feat_grand_angler)
+  // The Master Baiter Invitational appends its bought title Feat (feat_grand_angler)
   // at the tail, re-minted the auditable way (6209fd36... rotated down below).
   const FROZEN_CATALOG_SHA256 = '450bd4208d3315a63b46e557d4c8cef79b94414a3608eabe624e5556f341098b';
 
@@ -1241,7 +1241,7 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // The hard Wisp Maze deed now appends after the World PvP title ladder.
   // Stripping it reproduces the previous 325-deed mint.
   //
-  // The Grand Angling Tournament appends feat_grand_angler after Gourdlight Eve's
+  // The Master Baiter Invitational appends feat_grand_angler after Gourdlight Eve's
   // ten feats; the previous mint is the Halloween catalog's 6209fd36... literal
   // (rotated down here), and stripping the one id must reproduce it exactly.
   const PRE_APPEND_CATALOG_SHA256 =
@@ -1489,7 +1489,7 @@ describe('table shape', () => {
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
     // quartermaster's third title last.
-    // The Grand Angling Tournament's bought title closes the tail behind them.
+    // The Master Baiter Invitational's bought title closes the tail behind them.
     expect(DEED_ORDER[DEED_ORDER.length - 52]).toBe('exp_harbor_to_harbor');
     expect(DEED_ORDER[DEED_ORDER.length - 43]).toBe('cmb_balgath_ten');
     expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_point_taken');
@@ -1864,9 +1864,9 @@ describe('trigger references resolve against the real content tables', () => {
       // Reviewed at Gourdlight Eve: the seasonal Feat's trigger is exactly the
       // carved_pumpkin_head item, so naming the Carved Pumpkin Head is right.
       'feat_gourdlight_guise:Carved Pumpkin Head',
-      // Reviewed with the Grand Angling Tournament: the writ the desc names is
+      // Reviewed with the Master Baiter Invitational: the writ the desc names is
       // exactly the item the Feat's collectItems trigger reads.
-      "feat_grand_angler:Grand Angler's Writ",
+      "feat_grand_angler:Master Baiter's Writ",
       // Reviewed at Gourdlight Eve phase 3: each title Feat is granted by reading
       // exactly the writ its desc names (GOURDLIGHT_TITLE_WRITS maps writ to deed).
       'feat_title_gourdlit:Writ of the Gourdlit',

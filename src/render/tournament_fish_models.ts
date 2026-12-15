@@ -1,4 +1,4 @@
-// The three Grand Angling Tournament fish (content/fishing_tournament.ts), built
+// The three Master Baiter Invitational fish (content/fishing_tournament.ts), built
 // from code: vertex-coloured, no texture, nose along +z, about one yard long at
 // scale 1. Each body is a lofted profile (an elliptical section whose height and
 // width follow the species' own side and top outlines), with flat double-sided

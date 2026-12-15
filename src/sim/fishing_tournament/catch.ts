@@ -85,7 +85,7 @@ export function tournamentCastAllowed(
   pool: FishingSchool,
 ): boolean {
   if (ctx.countItem(CATCH_BASKET_ITEM_ID, meta.entityId) <= 0) {
-    ctx.error(meta.entityId, 'You need a Catch Basket to fish in the Grand Angling Tournament.');
+    ctx.error(meta.entityId, 'You need a Catch Basket to fish in the Master Baiter Invitational.');
     return false;
   }
   const share = schoolShareFor(pool, meta);

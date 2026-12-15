@@ -211,7 +211,7 @@ describe('cosmeticsSig', () => {
   });
 });
 
-describe('rodSkinCards (Grand Angling Tournament rod skins)', () => {
+describe('rodSkinCards (Master Baiter Invitational rod skins)', () => {
   it('lists every rod skin in shop order, account owned and account worn', () => {
     const cards = rodSkinCards(snap());
     expect(cards.map((c) => c.id)).toEqual([...ROD_SKIN_IDS]);

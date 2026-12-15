@@ -1,4 +1,4 @@
-"""The Grand Angling Tournament's five rod skins, modelled in Blender.
+"""The Master Baiter Invitational's five rod skins, modelled in Blender.
 
 Run through scripts/fishing_tournament/blender/export_rod_skins.mjs (background Blender).
 Each skin is written to <out>/<id>.glb to the weapon grip convention: the grip on the

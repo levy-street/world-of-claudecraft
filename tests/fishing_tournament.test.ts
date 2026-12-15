@@ -214,7 +214,7 @@ describe('fishing a tournament pool', () => {
     const from = a.sim.events.length;
     startFishing(a.sim.ctx, a.p, a.meta);
     const errs = a.sim.events.slice(from).flatMap((e) => (e.type === 'error' ? [e.text] : []));
-    expect(errs).toEqual(['You need a Catch Basket to fish in the Grand Angling Tournament.']);
+    expect(errs).toEqual(['You need a Catch Basket to fish in the Master Baiter Invitational.']);
     expect(a.p.castingAbility).toBeNull();
 
     a.sim.addItem(CATCH_BASKET_ITEM_ID, 1);

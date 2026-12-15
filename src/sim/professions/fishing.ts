@@ -582,7 +582,7 @@ export function startFishing(ctx: SimContext, p: Entity, meta: PlayerMeta): void
   // Author fishable water inside an instance and this needs a real answer.
   //
   // A SCHOOL asks for the rod and the skill of its prized catch, the same rung
-  // of the same ladder, whatever zone it surfaced in. A Grand Angling Tournament
+  // of the same ladder, whatever zone it surfaced in. A Master Baiter Invitational
   // pool asks for neither: only a Catch Basket (fishing_tournament/catch.ts).
   const probeZoneId = cast ? cast.school.zoneId : zoneAt(probe.x, probe.z).id;
   const tournamentPool = cast?.school.heatId ? cast.school : null;

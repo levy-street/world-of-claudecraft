@@ -1,4 +1,4 @@
-// The Grand Angling Tournament's host clock: which heat the calendar says runs
+// The Master Baiter Invitational's host clock: which heat the calendar says runs
 // at `nowMs`, in the shape the sim stores (src/sim/fishing_tournament/state.ts
 // HostHeat). The realm-calendar feed (sim_calendar_feed.ts) asks every tick, so
 // the answer is memoized until the next heat edge: a steady tick is one compare.

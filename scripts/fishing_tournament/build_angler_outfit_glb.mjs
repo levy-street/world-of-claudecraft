@@ -1,4 +1,4 @@
-// Builds the Grand Angling Tournament Master's outfit: a skinned clothing set on the
+// Builds the Master Baiter Invitational Master's outfit: a skinned clothing set on the
 // WOC male rig, written to public/models/chars/npc/angler_outfit_male.glb.
 //
 //   a red and cream flannel shirt   torso and arms down to the wrists

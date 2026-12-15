@@ -125,7 +125,7 @@ export class FishSchoolsVisual {
    *  quantized vertices must not be rewritten). */
   private readonly jumperBake = new THREE.Matrix4();
   private readonly rings: THREE.InstancedMesh;
-  /** A Grand Angling Tournament pool's leapers: one mesh per species, in
+  /** A Master Baiter Invitational pool's leapers: one mesh per species, in
    *  TOURNAMENT_SPECIES_IDS order, with its own model (tournament_fish_models.ts). */
   private readonly tourney: THREE.InstancedMesh[];
   private readonly tourneyN: number[];

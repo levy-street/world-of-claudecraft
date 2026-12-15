@@ -1,4 +1,4 @@
-// The Catch Basket's item tooltip line (the Grand Angling Tournament's scoreboard
+// The Catch Basket's item tooltip line (the Master Baiter Invitational's scoreboard
 // token, the skull_bag_tooltip_view.ts shape): what carrying it does. Pure string
 // builder: t() + esc, no DOM.
 

@@ -1,4 +1,4 @@
-// Build the Grand Angling Tournament's three fish in Blender (tournament_fish.py) and
+// Build the Master Baiter Invitational's three fish in Blender (tournament_fish.py) and
 // write public/models/creatures/tournament_fish.glb.
 //   node scripts/fishing_tournament/blender/export_tournament_fish.mjs [--blender=<path>]
 import { spawnSync } from 'node:child_process';

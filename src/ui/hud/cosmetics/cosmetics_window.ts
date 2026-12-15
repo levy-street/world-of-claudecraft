@@ -1,6 +1,6 @@
 // The Cosmetics window painter: a cold window on the shared shell where a
 // player manages what the account owns and what this character wears (mount
-// skins, Season 1 Armory weapon skins, Grand Angling Tournament rod skins, the
+// skins, Season 1 Armory weapon skins, Master Baiter Invitational rod skins, the
 // Combat Mech chromas). Every read
 // and every change crosses the IWorld seam; the painter owns no optimistic
 // state of its own (both worlds mutate synchronously and the identity wire

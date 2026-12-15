@@ -559,7 +559,7 @@ describe('npc held props', () => {
       'whittler_s_knife',
       // the Muster Drillmaster's own mallet (the muster effigy's asset set)
       'muster_mallet',
-      // the Grand Angling Tournament Master's rod and fly hat
+      // the Master Baiter Invitational Master's rod and fly hat
       'angler_rod',
       'angler_hat',
     ]);

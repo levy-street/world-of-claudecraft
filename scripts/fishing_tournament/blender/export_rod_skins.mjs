@@ -1,4 +1,4 @@
-// Build the Grand Angling Tournament's five rod skins in Blender (rod_skins.py) and
+// Build the Master Baiter Invitational's five rod skins in Blender (rod_skins.py) and
 // write them to public/models/tools/rod_skins/<id>.glb.
 //   node scripts/fishing_tournament/blender/export_rod_skins.mjs [--blender=<path>]
 import { spawnSync } from 'node:child_process';

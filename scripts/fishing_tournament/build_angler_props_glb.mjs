@@ -1,4 +1,4 @@
-// Builds the Grand Angling Tournament Master's hat (and, with --rod, the old code-built
+// Builds the Master Baiter Invitational Master's hat (and, with --rod, the old code-built
 // rod) for src/render/characters/manifest.ts NPC_PROP_ATTACH.angler, vertex coloured:
 //   public/models/props/angler_rod.glb  a fishing rod to the weapon grip
 //     convention (cork grip on the origin, the blank running up +y): a brass reel

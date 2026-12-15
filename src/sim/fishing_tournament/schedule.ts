@@ -1,4 +1,4 @@
-// The Grand Angling Tournament calendar: which UTC instants hold a heat.
+// The Master Baiter Invitational calendar: which UTC instants hold a heat.
 //
 // Pure integer math on an epoch-millisecond value the CALLER supplies; this file
 // never reads a clock and never builds a Date (the civil-date conversion is

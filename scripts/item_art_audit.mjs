@@ -169,7 +169,7 @@ const build = await buildItemArtAudit({
     // Wobbles the Slime's reins add one owner and one live definition.
     // + the sprite whistle and Lantern Hall seal/reins: 2186 owners / 2215 live items.
     // Recovered Season 2 feral staff and eight jewelry items, each with its own art.
-    // + the Grand Angling Tournament Catch Basket and Writ (measured): 2194 / 2223.
+    // + the Master Baiter Invitational Catch Basket and Writ (measured): 2194 / 2223.
     catalogCount: 2194,
     liveItemCount: 2223,
     // Companion items are removed; only the Infernal Quiver awaits artwork.

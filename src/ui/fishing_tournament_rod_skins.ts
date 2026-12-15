@@ -1,4 +1,4 @@
-// The Grand Angling Tournament rod skins' player-facing labels and card art,
+// The Master Baiter Invitational rod skins' player-facing labels and card art,
 // shared by the Tournament Master's shop window and the Cosmetics window's Rod
 // Skins tab. The art is the Blender card render of each skin's own model
 // (scripts/fishing_tournament/render_rod_skin_cards.mjs).

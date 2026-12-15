@@ -1,4 +1,4 @@
-// The K window's Fishing Tournament tab body (the Grand Angling Tournament): the
+// The K window's Fishing Tournament tab body (the Master Baiter Invitational): the
 // three rows the tab shows, top to bottom: the current score (the live heat,
 // else the open weekend's standings so far), the latest winners, and the
 // all-time scoreboard, plus the viewer's token purse and where to spend it (the

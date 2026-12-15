@@ -606,7 +606,7 @@ export const NPCS: Record<string, NpcDef> = {
   // Gourdlight Eve's keeper (content/gourdlight_eve.ts): a dynamic singleton under a
   // reserved id, raised only while the event runs (seasonal/seasonal_tick.ts).
   ...GOURDLIGHT_EVE_NPCS,
-  // The Grand Angling Tournament Master (content/fishing_tournament.ts): one
+  // The Master Baiter Invitational Master (content/fishing_tournament.ts): one
   // dynamic template spawned at four ferry docks under reserved ids.
   [TOURNAMENT_MASTER_NPC.id]: TOURNAMENT_MASTER_NPC,
 };

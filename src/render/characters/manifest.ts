@@ -8255,7 +8255,7 @@ export const NPC_PROP_ATTACH: Readonly<Record<NpcPropSet, readonly AttachDef[]>>
     { url: `${WEAPONS}/shield_rare_b_ember.glb`, bone: 'handslot.l' },
   ],
   mallet: [{ url: `${WEAPONS}/muster_mallet.glb`, bone: 'handslot.r' }],
-  // The Grand Angling Tournament Master: his rod, and his bucket hat stuck full of
+  // The Master Baiter Invitational Master: his rod, and his bucket hat stuck full of
   // flies on the head bone (scripts/fishing_tournament/build_angler_props_glb.mjs).
   angler: [
     { url: `${PROPS}/angler_rod.glb`, bone: 'handslot.r' },

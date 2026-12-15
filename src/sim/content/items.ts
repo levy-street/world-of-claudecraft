@@ -3232,18 +3232,18 @@ export const BASE_ITEMS: Record<string, ItemDef> = {
     use: { type: 'toolEffect', effectId: 'sunglint_lure' },
     sellValue: 60,
   },
-  // The Grand Angling Tournament's scoreboard token (content/fishing_tournament.ts):
+  // The Master Baiter Invitational's scoreboard token (content/fishing_tournament.ts):
   // sold for 1 gold by the Tournament Master at the four ferry docks and kept for
   // good. Carrying it is what lets a line into a tournament pool; nothing is ever
   // put in it (the tournament is catch and release). One per character, never
   // sold back, so it can never mint gold.
-  // The Grand Angling Tournament's title writ (content/fishing_tournament.ts
-  // TOURNAMENT_SHOP, 75 tokens, one per account): owning it earns the Grand Angler
+  // The Master Baiter Invitational's title writ (content/fishing_tournament.ts
+  // TOURNAMENT_SHOP, 75 tokens, one per account): owning it earns the Master Baiter
   // Feat and its title (content/deeds.ts feat_grand_angler). Mailed by the shop;
   // worthless to a vendor and bound, so it is never a gold or trade faucet.
   grand_angler_writ: {
     id: 'grand_angler_writ',
-    name: "Grand Angler's Writ",
+    name: "Master Baiter's Writ",
     kind: 'junk',
     quality: 'epic',
     unique: true,

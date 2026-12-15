@@ -219,8 +219,8 @@ export class MembershipGameServices {
     return true;
   }
 
-  /** The parcel hooks another account-paid good delivers through (the Grand
-   *  Angling Tournament token shop, server/fishing_tournament_shop.ts): the same
+  /** The parcel hooks another account-paid good delivers through (the Master
+   *  Baiter Invitational token shop, server/fishing_tournament_shop.ts): the same
    *  mail-write FIFO, background database permit and live booking membership
    *  tokens use, plus the account's valid in-world session on this realm. */
   parcelHost(): AccountParcelHost {

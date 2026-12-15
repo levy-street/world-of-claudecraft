@@ -318,7 +318,7 @@ const baseEnTable = {
   'error.faceWater': 'You need to face fishable water.',
   'error.faceSchool': 'You need to face a shoal or school of fish.',
   'error.schoolFishedOut': 'You have caught all the fish here.',
-  'error.needCatchBasket': 'You need a Catch Basket to fish in the Grand Angling Tournament.',
+  'error.needCatchBasket': 'You need a Catch Basket to fish in the Master Baiter Invitational.',
   // The /cast self-readout while the planting cast runs (castingReadout in
   // src/sim/social/chat_readouts.ts, routed through ctx.error like every other
   // readout). Registered here rather than parked in the v0.7 English backstop
@@ -1965,7 +1965,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.potionNotReady': 'That potion is not ready yet.',
     'error.faceSchool': 'You need to face a shoal or school of fish.',
     'error.schoolFishedOut': 'You have caught all the fish here.',
-    'error.needCatchBasket': 'You need a Catch Basket to fish in the Grand Angling Tournament.',
+    'error.needCatchBasket': 'You need a Catch Basket to fish in the Master Baiter Invitational.',
     'error.strongerEffectActive': 'A more powerful effect is already active.',
     'error.fullHealth': 'You are already at full health.',
     'error.nothingRestore': 'Nothing to restore.',
@@ -7951,7 +7951,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.strongerEffectActive': 'A more powerful effect is already active.',
     'error.faceSchool': 'You need to face a shoal or school of fish.',
     'error.schoolFishedOut': 'You have caught all the fish here.',
-    'error.needCatchBasket': 'You need a Catch Basket to fish in the Grand Angling Tournament.',
+    'error.needCatchBasket': 'You need a Catch Basket to fish in the Master Baiter Invitational.',
     'error.fullHealth': 'You are already at full health.',
     'error.nothingRestore': 'Nothing to restore.',
     'error.nothingToConsume': 'Nothing to consume.',

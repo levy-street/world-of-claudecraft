@@ -3542,11 +3542,11 @@ export const tr_TR: EnTranslations = {
       "tooltip": "Çantanda yer kaplamadan sınırsız sayıda Hatıra Kafatası tutar. Çantalarında olduğu sürece yağmaladığın kafatasları doğrudan içine gider. Kafatası koymak veya çıkarmak için çantalarındaki simgesine tıkla."
     },
     "fishingTournament": {
-      "eventName": "Grand Angling Tournament",
+      "eventName": "Master Baiter Invitational",
       "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
-      "heatStart": "Grand Angling Tournament heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
-      "heatEnd": "Grand Angling Tournament heat {heat} of 3 is over.",
-      "heatEndScored": "Grand Angling Tournament heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
       "heatOver": "The heat ended before you landed that fish.",
       "species": {
         "spritefin_darter": "Spritefin Darter",
@@ -3575,7 +3575,7 @@ export const tr_TR: EnTranslations = {
       "pounds": "{weight} lb",
       "yourPlace": "You: place {place}",
       "yourTokens": "Your tournament tokens: {count}",
-      "basketTooltip": "Carry this in your bags to fish in the Grand Angling Tournament. Every fish is weighed and released; nothing goes in the basket.",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
       "shopPrice": "{count} tokens",
       "shopOwned": "Owned",
       "shopBuy": "Buy",
@@ -3683,7 +3683,7 @@ export const tr_TR: EnTranslations = {
       "delveMarkNote": "Tamamlanan Delve'ler",
       "wocTokenNote": "Bağlı cüzdan bakiyesi",
       "tournamentToken": "Tournament Token",
-      "tournamentTokenNote": "Grand Angling Tournament . spend at Hollis Reedwater",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Bağlı cüzdan yok",
       "wocPreview": "Ön izleme bakiyesi, henüz doğrulanmadı",
       "lifetime": "Yaşamboyu {amount}",
@@ -7424,7 +7424,7 @@ export const tr_TR: EnTranslations = {
       "skinsApplyHint": "Bu görünümü uygulamak için bir {type} kuşan.",
       "mechIntro": "Combat Mech bu karakterin bedeninin yerini alır. Aynı anda bir renk varyantı giyilir.",
       "mechEmpty": "Henüz Combat Mech renk varyantın yok.",
-      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Grand Angling Tournament tokens.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
       "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
@@ -20894,7 +20894,7 @@ export const tr_TR: EnTranslations = {
         "name": "Catch Basket"
       },
       "grand_angler_writ": {
-        "name": "Grand Angler's Writ"
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Zanaatkârın Gözü"
@@ -27284,7 +27284,7 @@ export const tr_TR: EnTranslations = {
       "tournament_master": {
         "name": "Hollis Reedwater",
         "title": "Tournament Master",
-        "greeting": "Grand Angling Tournament, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
       },
       "reeve_ottoline": {
         "name": "Vali Ottoline",

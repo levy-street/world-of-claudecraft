@@ -1425,7 +1425,7 @@ describe('item-art consistency accepted-art provenance', () => {
               'gourdlight-eve-toy-icons-2026-10-18',
               // The fishing lure (placeholder).
               'fishing-sunglint-lure-icon-2026-12-01',
-              // The Grand Angling Tournament's Catch Basket.
+              // The Master Baiter Invitational's Catch Basket.
               'grand-angling-catch-basket-icon-2026-12-03',
             ].includes(batchId ?? ''),
           )
@@ -1694,7 +1694,7 @@ describe('item-art consistency accepted-art provenance', () => {
     // Staff of Changing batch (PR 4281) adds one: 1510.
     // Backlog adds 141 files; replacements preserve the remaining owner count.
     // + the sprite buddy's whistle render (buddy-whistle-icons batch): 1,652.
-    // + the Grand Angling Tournament's Catch Basket and the Grand Angler's Writ: 1,660 and 2,194 owners.
+    // + the Master Baiter Invitational's Catch Basket and the Master Baiter's Writ: 1,660 and 2,194 owners.
     expect(priorGeneratedIds).toHaveLength(1660);
     const allCurrentOwnerIds = [
       ...mapping.entries.map(({ itemId }) => itemId),
@@ -1838,7 +1838,7 @@ describe('item-art consistency accepted-art provenance', () => {
                 'gourdlight-eve-toy-icons-2026-10-18',
                 // The fishing lure (placeholder).
                 'fishing-sunglint-lure-icon-2026-12-01',
-                // The Grand Angling Tournament's Catch Basket.
+                // The Master Baiter Invitational's Catch Basket.
                 'grand-angling-catch-basket-icon-2026-12-03',
               ].includes(batchId),
           )

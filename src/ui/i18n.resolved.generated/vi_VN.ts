@@ -3542,11 +3542,11 @@ export const vi_VN: EnTranslations = {
       "tooltip": "Chứa không giới hạn Đầu Lâu Chiến Lợi Phẩm mà không tốn ô túi. Khi nằm trong hành trang, đầu lâu nhặt được sẽ vào thẳng túi này. Nhấp vào túi để cất hoặc lấy đầu lâu."
     },
     "fishingTournament": {
-      "eventName": "Grand Angling Tournament",
+      "eventName": "Master Baiter Invitational",
       "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
-      "heatStart": "Grand Angling Tournament heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
-      "heatEnd": "Grand Angling Tournament heat {heat} of 3 is over.",
-      "heatEndScored": "Grand Angling Tournament heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
       "heatOver": "The heat ended before you landed that fish.",
       "species": {
         "spritefin_darter": "Spritefin Darter",
@@ -3575,7 +3575,7 @@ export const vi_VN: EnTranslations = {
       "pounds": "{weight} lb",
       "yourPlace": "You: place {place}",
       "yourTokens": "Your tournament tokens: {count}",
-      "basketTooltip": "Carry this in your bags to fish in the Grand Angling Tournament. Every fish is weighed and released; nothing goes in the basket.",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
       "shopPrice": "{count} tokens",
       "shopOwned": "Owned",
       "shopBuy": "Buy",
@@ -3683,7 +3683,7 @@ export const vi_VN: EnTranslations = {
       "delveMarkNote": "Các khai quật đã hoàn thành",
       "wocTokenNote": "Số dư ví được liên kết",
       "tournamentToken": "Tournament Token",
-      "tournamentTokenNote": "Grand Angling Tournament . spend at Hollis Reedwater",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Không có ví nào được liên kết",
       "wocPreview": "Xem trước số dư, chưa được xác minh",
       "lifetime": "Trọn Đời {amount}",
@@ -7424,7 +7424,7 @@ export const vi_VN: EnTranslations = {
       "skinsApplyHint": "Trang bị {type} để áp dụng ngoại hình này.",
       "mechIntro": "Cỗ máy Chiến đấu thay thế cơ thể nhân vật này. Mỗi lần chỉ mặc một biến thể.",
       "mechEmpty": "Chưa sở hữu biến thể nào của Cỗ máy Chiến đấu.",
-      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Grand Angling Tournament tokens.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
       "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
@@ -20894,7 +20894,7 @@ export const vi_VN: EnTranslations = {
         "name": "Catch Basket"
       },
       "grand_angler_writ": {
-        "name": "Grand Angler's Writ"
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Con Mắt Nghệ Nhân"
@@ -27284,7 +27284,7 @@ export const vi_VN: EnTranslations = {
       "tournament_master": {
         "name": "Hollis Reedwater",
         "title": "Tournament Master",
-        "greeting": "Grand Angling Tournament, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
       },
       "reeve_ottoline": {
         "name": "Xã Trưởng Ottoline",

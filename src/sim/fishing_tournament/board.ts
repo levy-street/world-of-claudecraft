@@ -1,4 +1,4 @@
-// The Grand Angling Tournament board: what the K window's Fishing Tournament tab
+// The Master Baiter Invitational board: what the K window's Fishing Tournament tab
 // shows. Three rows: the latest weekend's winners, the all-time scoreboard, and
 // the current score (the live heat while one runs, else the open weekend's
 // standings so far). The types are the IWorld read shape (world_api/professions.ts);

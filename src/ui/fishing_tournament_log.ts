@@ -1,4 +1,4 @@
-// The chat lines of the Grand Angling Tournament (the sim's text-free
+// The chat lines of the Master Baiter Invitational (the sim's text-free
 // `fishingTournament` events, src/sim/fishing_tournament/): a landed fish reads
 // like a loot line in its species' quality colour; a heat start or end reads as
 // a system notice. Pure apart from t(): the HUD only logs what this returns.

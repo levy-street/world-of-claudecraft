@@ -1,4 +1,4 @@
-// SQL boundary for the Grand Angling Tournament (the *_db.ts convention): the
+// SQL boundary for the Master Baiter Invitational (the *_db.ts convention): the
 // running heat scores, the paid weekends and the per-account token purse.
 //
 // Growth story (no retention-sweep registration needed):

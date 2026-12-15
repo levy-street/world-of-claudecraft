@@ -1,4 +1,4 @@
-// /dev tournament: open or close a Grand Angling Tournament heat by hand for a
+// /dev tournament: open or close a Master Baiter Invitational heat by hand for a
 // playtest or a capture (ALLOW_DEV_COMMANDS only: reached through the
 // ctx.devCommands gate like every /dev branch). It moves only the dev override;
 // the host calendar keeps feeding underneath and `auto` hands control back.

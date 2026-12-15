@@ -1,4 +1,4 @@
-// GET /api/fishing-tournament: the Grand Angling Tournament board the K window's
+// GET /api/fishing-tournament: the Master Baiter Invitational board the K window's
 // Fishing Tournament tab reads (src/net/fishing_tournament_board_fetch.ts).
 // Public read with OPTIONAL auth: an anonymous caller gets the board, a signed-in
 // one also gets their own lines and token purse. The board itself is assembled by

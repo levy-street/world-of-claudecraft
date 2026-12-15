@@ -1,4 +1,4 @@
-// SQL boundary for the Grand Angling Tournament token shop: one purchase is ONE
+// SQL boundary for the Master Baiter Invitational token shop: one purchase is ONE
 // transaction that checks and debits the account's tokens, records the receipt,
 // and inserts the reward as a durable mail custody parcel to the buying
 // character (the membership-token delivery shape, membership_token_delivery_db.ts).

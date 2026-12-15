@@ -1,7 +1,7 @@
 // The Currencies tab's pure view core: every balance the character can spend
 // that is NOT coin, in two groups. Activities: Heroic Marks (a PlayerMeta
-// counter, src/sim/heroic_marks.ts), Honor, Delve Marks, the Grand Angling
-// Tournament's tokens (an account purse the painter reads through the board,
+// counter, src/sim/heroic_marks.ts), Honor, Delve Marks, the Master Baiter
+// Invitational's tokens (an account purse the painter reads through the board,
 // src/ui/fishing_tournament_purse.ts) and the $WOC token (the account-linked
 // wallet, injected by the painter because it is host state, not IWorld). Factions: one row per allied faction, PENDING until Stage 2 of
 // the World Quests scope chooses the currency model; standing is shown on the

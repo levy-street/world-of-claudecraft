@@ -1,4 +1,4 @@
-// The Grand Angling Tournament Master: one NPC template standing at all four
+// The Master Baiter Invitational Master: one NPC template standing at all four
 // ferry docks, spawned at world init under reserved singleton ids
 // (content/fishing_tournament.ts TOURNAMENT_MASTER_POSTS) by
 // built_world_keepers.ts. Year round: he sells the Catch Basket between

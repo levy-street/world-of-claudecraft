@@ -1,4 +1,4 @@
-// The Grand Angling Tournament token shop, server side. A purchase needs the
+// The Master Baiter Invitational token shop, server side. A purchase needs the
 // buyer's character in world on this realm and standing by a Tournament Master
 // (content/fishing_tournament.ts TOURNAMENT_SHOP_RANGE); the debit, the receipt
 // and the mailed reward are one transaction (fishing_tournament_shop_db.ts),

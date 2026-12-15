@@ -913,7 +913,7 @@ export function resetReportsCreateRateLimits(): void {
   reportsCreateAccountAttempts.clear();
 }
 
-// The Grand Angling Tournament's two account writes (POST /api/fishing-tournament/buy
+// The Master Baiter Invitational's two account writes (POST /api/fishing-tournament/buy
 // and /rod-skin, server/fishing_tournament.ts). Each runs a short transaction or an
 // UPDATE plus an identity re-serialize; the per-account busy set only serializes,
 // so this caps a scripted loop. A person buying or changing a skin never nears it.

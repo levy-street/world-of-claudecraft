@@ -542,7 +542,7 @@ const NPC_IDS = [
   'patron_ned_oxley',
   'patron_hester_quillby',
   'gourdlight_keeper', // Gourdlight Eve's keeper (content/gourdlight_eve.ts), Eastbrook
-  'tournament_master', // the Grand Angling Tournament Master, the four ferry docks
+  'tournament_master', // the Master Baiter Invitational Master, the four ferry docks
   // Lanternmere, the Amberfall
   'reeve_ottoline',
   'waywatcher_sorrel',

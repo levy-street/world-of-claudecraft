@@ -1,5 +1,5 @@
 // The chat lines, self-notes and cues of the fishing events (Professions 2.0
-// plus the Grand Angling Tournament), out of the HUD's event switch. The sim's
+// plus the Master Baiter Invitational), out of the HUD's event switch. The sim's
 // fishing events are personal and text-free; this module decides what each one
 // prints and plays, and the HUD hands it a sink. Identical on every graphics
 // tier: catch, bite and miss feedback is player-actionable, never profile-gated.

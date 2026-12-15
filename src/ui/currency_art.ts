@@ -14,7 +14,7 @@ export const CURRENCY_IMAGE_IDS: ReadonlySet<string> = new Set([
 
 const CURRENCY_ICON_DIR = '/ui/currency';
 const HEROIC_MARK_IMAGE_URL = '/ui/items/heroic_mark.webp';
-/** The Grand Angling Tournament's token has no coin art of its own: it wears the
+/** The Master Baiter Invitational's token has no coin art of its own: it wears the
  *  event's emblem, the Catch Basket's committed item art. */
 const TOURNAMENT_TOKEN_IMAGE_URL = '/ui/items/grand_angling_catch_basket.webp';
 

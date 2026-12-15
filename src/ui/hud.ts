@@ -5877,7 +5877,7 @@ export class Hud {
     attachTooltip: (el, html) => this.attachTooltip(el, html),
   });
   // The Tournament Master's shop (src/ui/hud/fishing_tournament/): opened by his
-  // "Tournament rewards" gossip row; what Grand Angling Tournament tokens buy.
+  // "Tournament rewards" gossip row; what Master Baiter Invitational tokens buy.
   private readonly tournamentShopWindow = new TournamentShopWindow({
     root: () => $('#ft-shop-window'),
     world: () => this.sim,

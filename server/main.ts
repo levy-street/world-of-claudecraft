@@ -2982,7 +2982,7 @@ configureDeedsRuntime({
   deedsRarity: getDeedsRarity,
 });
 
-// The Grand Angling Tournament (fishing_tournament_service.ts): durable heat
+// The Master Baiter Invitational (fishing_tournament_service.ts): durable heat
 // scores, the weekend payout and the K window board. It reads the live world
 // only once startServer has built it; ticked once a second from there.
 const fishingTournamentShop = new FishingTournamentShop({

@@ -1,4 +1,4 @@
-"""Hollis Reedwater's outfit (the Grand Angling Tournament Master), modelled in Blender.
+"""Hollis Reedwater's outfit (the Master Baiter Invitational Master), modelled in Blender.
 
 Run through scripts/fishing_tournament/blender/export_angler_outfit.mjs. Imports the WOC
 male body (an uncompressed copy of public/models/chars/players/woc/base_male.glb, written

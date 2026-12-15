@@ -6474,11 +6474,11 @@ export const GUIDE_DEEDS: GuideDeed[] = [
   },
   {
     "id": "feat_grand_angler",
-    "name": "Grand Angler",
+    "name": "Master Baiter",
     "category": "feat",
     "renown": 0,
     "feat": true,
-    "rewardTitle": "Grand Angler"
+    "rewardTitle": "Master Baiter"
   }
 ];
 
@@ -8186,7 +8186,7 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       },
       {
         "kind": "title",
-        "name": "Grand Angler"
+        "name": "Master Baiter"
       }
     ]
   },

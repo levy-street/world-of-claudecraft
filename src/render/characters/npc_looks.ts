@@ -2528,7 +2528,7 @@ export const NPC_LOOKS: Record<string, NpcLookDef> = {
     },
     props: 'none',
   },
-  // Hollis Reedwater, Tournament Master of the Grand Angling Tournament
+  // Hollis Reedwater, Tournament Master of the Master Baiter Invitational
   // (content/fishing_tournament.ts): one man at all four ferry docks. An old
   // angler, weathered and white-whiskered, rod in hand and his fly-stuck bucket
   // hat on (the angler prop set; the one NPC whose prop sits on his head).

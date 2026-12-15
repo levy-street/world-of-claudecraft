@@ -1,8 +1,8 @@
 # src/ui/hud/fishing_tournament/ - the Tournament Master's shop window
 
 Hollis Reedwater's "Tournament rewards" gossip row opens `#ft-shop-window`: what
-Grand Angling Tournament tokens buy (rods by tier, the Sunglint Lure, the Grand
-Angler title writ, the five rod skins).
+Master Baiter Invitational tokens buy (rods by tier, the Sunglint Lure, the Master
+Baiter title writ, the five rod skins).
 
 - `tournament_shop_view.ts` is the pure core (`UI_PURE_CORES`): the shelves and
   each offer's state from the board (`IWorld.fishingTournamentBoard`) and the

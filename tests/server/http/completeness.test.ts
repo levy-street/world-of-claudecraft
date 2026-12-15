@@ -358,7 +358,7 @@ describe('registry completeness: migrated baseline (public reads + auth + charac
     // The world-quest scoreboards read (server/world_quest_leaderboard.ts):
     // registry-only on the same terms as the deeds family.
     { method: 'GET', path: '/api/world-quests/leaderboard' },
-    // The Grand Angling Tournament board and token shop (server/fishing_tournament.ts):
+    // The Master Baiter Invitational board and token shop (server/fishing_tournament.ts):
     // registry-only on the same terms.
     { method: 'GET', path: '/api/fishing-tournament' },
     { method: 'POST', path: '/api/fishing-tournament/buy' },

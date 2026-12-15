@@ -1,4 +1,4 @@
-"""The Grand Angling Tournament rod skins' card art: one 512px subject render per
+"""The Master Baiter Invitational rod skins' card art: one 512px subject render per
 skin, from the shipped GLB (public/models/tools/rod_skins/<id>.glb), the rod laid
 on the card's diagonal with its grip and reel (each skin's signature) up front.
 The render is the SUBJECT on a transparent film; render_rod_skin_cards.mjs paints

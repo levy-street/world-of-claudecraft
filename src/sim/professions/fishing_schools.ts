@@ -86,7 +86,7 @@ export interface FishingSchool {
   /** What every angler may take. Hidden from every client. */
   readonly stock: SchoolShare;
   readonly expiresAtTick: number;
-  /** The Grand Angling Tournament heat this pool belongs to, or null for an
+  /** The Master Baiter Invitational heat this pool belongs to, or null for an
    *  ordinary school. A tournament pool's prizedItemId is TOURNAMENT_POOL_CATCH. */
   readonly heatId: string | null;
   /** What is LEFT for each angler who landed a fish here, by rename-proof key. */
@@ -116,7 +116,7 @@ export interface FishingSchoolView {
   readonly rich: boolean;
   readonly rodTier: number;
   readonly skill: number;
-  /** A Grand Angling Tournament pool: open to anyone with a Catch Basket. */
+  /** A Master Baiter Invitational pool: open to anyone with a Catch Basket. */
   readonly tournament: boolean;
 }
 
@@ -132,7 +132,7 @@ export class FishingSchoolState {
   readonly casts = new Map<number, FishingSchool>();
   /** The live schools each angler holds a ledger on: the self read's index. */
   readonly fishedBy = new Map<string, Set<FishingSchool>>();
-  /** The Grand Angling Tournament (src/sim/fishing_tournament/): while a heat
+  /** The Master Baiter Invitational (src/sim/fishing_tournament/): while a heat
    *  runs, every slot holds a tournament pool instead of its fish. */
   readonly tournament = new FishingTournamentState();
   /** The heat the slots were last filled for, so a heat edge refills them. */

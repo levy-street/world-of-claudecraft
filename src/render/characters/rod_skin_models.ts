@@ -1,4 +1,4 @@
-// The Grand Angling Tournament rod skins as held rods: the Blender models
+// The Master Baiter Invitational rod skins as held rods: the Blender models
 // (public/models/tools/rod_skins/<id>.glb, scripts/fishing_tournament/blender/
 // rod_skins.py) fitted to the fishing rod's socket frame (fishing_rod_prop.ts).
 // Loaded on first need and kept: five small files. Until a skin's file is

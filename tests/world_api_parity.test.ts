@@ -1037,7 +1037,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
     // + the fish pools (fishingSchools, fishedOutSchools): 473/142/331.
-    // + the Grand Angling Tournament board (fishingTournamentBoard, method): 474/142/332.
+    // + the Master Baiter Invitational board (fishingTournamentBoard, method): 474/142/332.
     // + its token shop (buyFishingTournamentReward, method): 475/142/333.
     // + its rod skins (changeRodSkin, method): 476/142/334.
     expect(IWORLD_MEMBERS.length).toBe(476);

@@ -185,7 +185,7 @@ export const apiErrorStrings = {
   deeds: {
     invalid_input: 'Invalid input.',
   },
-  // The Grand Angling Tournament token shop (server/fishing_tournament.ts).
+  // The Master Baiter Invitational token shop (server/fishing_tournament.ts).
   fishing_tournament: {
     unknown_reward: 'That reward is not sold here.',
     not_in_world: 'Enter the world on this realm to spend tournament tokens.',

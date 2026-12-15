@@ -330,7 +330,7 @@ export interface IWorldProfessions {
   /** The live schools the LOCAL viewer has emptied, by id. How many fish a school
    *  holds or has left is never readable. Online the `fout` self-delta. */
   readonly fishedOutSchools: FishedOutSchools;
-  /** The Grand Angling Tournament board (sim/fishing_tournament/board.ts): latest
+  /** The Master Baiter Invitational board (sim/fishing_tournament/board.ts): latest
    *  winners, the all-time scoreboard and the current score, for the K window's
    *  Fishing Tournament tab. Online a REST read (GET /api/fishing-tournament);
    *  offline only the live heat of the local world. Never rejects. */

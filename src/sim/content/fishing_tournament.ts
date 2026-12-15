@@ -1,4 +1,4 @@
-// The Grand Angling Tournament: a catch-and-release fishing contest held on the
+// The Master Baiter Invitational: a catch-and-release fishing contest held on the
 // first and third Saturday of every month. Declarative data only; the mechanics
 // live in src/sim/fishing_tournament/ and the schools it borrows in
 // src/sim/professions/fishing_schools.ts.
@@ -115,7 +115,7 @@ export const TOURNAMENT_PARTICIPATION_TOKENS = 1;
 // receipt itself is the account-wide unlock, worn from the Cosmetics window.
 // ---------------------------------------------------------------------------
 
-/** The writ the Grand Angler title Feat is earned by (content/deeds.ts
+/** The writ the Master Baiter title Feat is earned by (content/deeds.ts
  *  feat_grand_angler). */
 export const GRAND_ANGLER_WRIT_ITEM_ID = 'grand_angler_writ';
 
@@ -232,7 +232,7 @@ export const TOURNAMENT_MASTER_NPC: NpcDef = {
   // his one-item shop would otherwise classify as (sim/npc_role.ts).
   seasonalKeeper: true,
   greeting:
-    'Grand Angling Tournament, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts.',
+    'Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts.',
 };
 
 export interface TournamentMasterPost {

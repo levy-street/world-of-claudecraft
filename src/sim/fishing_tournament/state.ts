@@ -1,4 +1,4 @@
-// The Grand Angling Tournament's world state: which heat runs now and every
+// The Master Baiter Invitational's world state: which heat runs now and every
 // entrant's running score in it.
 //
 // THE SIM NEVER DECIDES THE DATE. The server writes `hostHeat` every tick from

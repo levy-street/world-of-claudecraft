@@ -32,7 +32,7 @@ export const MEMBERSHIP_TOKEN_LETTER: LetterDef = {
   body: 'Your purchased token is enclosed. Redeem it to add 30 days of membership to your account, or trade it with another adventurer.',
 };
 
-// A Grand Angling Tournament token-shop purchase (server/fishing_tournament_shop_db.ts).
+// A Master Baiter Invitational token-shop purchase (server/fishing_tournament_shop_db.ts).
 export const TOURNAMENT_REWARD_LETTER: LetterDef = {
   letterId: 'tournament_reward_delivery',
   senderName: 'Hollis Reedwater',

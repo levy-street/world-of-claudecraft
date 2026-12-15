@@ -48,7 +48,7 @@ await sharp(Buffer.from(svg))
   .toFile('public/ui/items/grand_angling_catch_basket.webp');
 console.log('public/ui/items/grand_angling_catch_basket.webp');
 
-// The Grand Angler's Writ (public/ui/items/grand_angler_writ.webp): a rolled
+// The Master Baiter's Writ (public/ui/items/grand_angler_writ.webp): a rolled
 // parchment tied with a blue ribbon, a gold wax seal stamped with a leaping fish.
 const writ = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
   <defs>

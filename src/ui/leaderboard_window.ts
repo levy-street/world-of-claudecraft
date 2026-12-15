@@ -336,7 +336,7 @@ export class LeaderboardWindow {
     this.wirePager(body as HTMLElement, focus);
   }
 
-  // The Fishing Tournament tab (the Grand Angling Tournament): one unpaged read
+  // The Fishing Tournament tab (the Master Baiter Invitational): one unpaged read
   // that never rejects; fishing_tournament_board_html.ts builds the three rows.
   private async renderFishingTournamentBoard(
     el: HTMLElement,

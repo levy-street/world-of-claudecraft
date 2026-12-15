@@ -32,7 +32,7 @@ function fishName(itemId: string): string {
   return def ? itemDisplayName(def) : '';
 }
 
-/** A Grand Angling Tournament pool: its three fish and what it asks (a basket). */
+/** A Master Baiter Invitational pool: its three fish and what it asks (a basket). */
 function tournamentPoolTooltipHtml(world: IWorld, school: FishingSchoolView): string {
   const lines = [
     `<div class="tt-title">${esc(t('hudChrome.fishingTournament.poolName'))}</div>`,

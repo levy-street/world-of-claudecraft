@@ -1,7 +1,7 @@
-<!-- src/sim/fishing_tournament/: the Grand Angling Tournament. Sim-wide rules
+<!-- src/sim/fishing_tournament/: the Master Baiter Invitational. Sim-wide rules
      (determinism, SimContext, the coordinator) live in ../CLAUDE.md. -->
 
-# src/sim/fishing_tournament/ : the Grand Angling Tournament
+# src/sim/fishing_tournament/ : the Master Baiter Invitational
 
 A catch-and-release fishing contest: three one-hour heats on the first and third
 Saturday of each month (10:00, 18:00 and 02:00 UTC). Data lives in

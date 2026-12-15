@@ -5157,7 +5157,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     }
   }
 
-  // Grand Angling Tournament board (REST GET, no wire command; never rejects).
+  // Master Baiter Invitational board (REST GET, no wire command; never rejects).
   fishingTournamentBoard() {
     return fetchFishingTournamentBoard(this.base, this.token);
   }

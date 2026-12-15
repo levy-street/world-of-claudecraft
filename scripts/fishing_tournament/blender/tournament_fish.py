@@ -1,4 +1,4 @@
-"""The Grand Angling Tournament's three fish, modelled in Blender.
+"""The Master Baiter Invitational's three fish, modelled in Blender.
 
 Run through scripts/fishing_tournament/blender/export_tournament_fish.mjs (background
 Blender). Writes <out>/tournament_fish.glb holding three objects named by species id:

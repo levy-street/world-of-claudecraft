@@ -1,4 +1,4 @@
-// The Grand Angling Tournament: public surface. Data in
+// The Master Baiter Invitational: public surface. Data in
 // src/sim/content/fishing_tournament.ts; see ./CLAUDE.md.
 
 export {

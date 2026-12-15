@@ -571,7 +571,7 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
       // Draw-free, same as the tier-only scan it replaces, so the bite arm
       // still moves no rng and the two-draws-per-landed-session contract is
       // untouched.
-      // A Grand Angling Tournament pool gives everyone the plain pole's window.
+      // A Master Baiter Invitational pool gives everyone the plain pole's window.
       const rod = ctx.fishingSchools.casts.get(p.id)?.heatId
         ? { tier: 1, rarity: 'common' as const }
         : bestOwnedGatherToolFor(meta.inventory, 'fishing', ITEMS);

@@ -411,7 +411,7 @@ export const ERROR_CODES = deepFreeze({
   'woc_market.stepup_binding_mismatch': { params: [] },
   // The wallet signature did not verify against the challenge (403).
   'woc_market.stepup_signature_invalid': { params: [] },
-  // The Grand Angling Tournament token shop (server/fishing_tournament.ts).
+  // The Master Baiter Invitational token shop (server/fishing_tournament.ts).
   // The reward id names nothing in the shop (400).
   'fishing_tournament.unknown_reward': { params: [] },
   // The account has no character in world on this realm (409).

@@ -3542,11 +3542,11 @@ export const pt_BR: EnTranslations = {
       "tooltip": "Guarda qualquer quantidade de Crânios de Troféu sem ocupar espaço nas bolsas. Enquanto estiver no inventário, os crânios saqueados vão direto para ela. Clique na bolsa para guardar ou retirar crânios."
     },
     "fishingTournament": {
-      "eventName": "Grand Angling Tournament",
+      "eventName": "Master Baiter Invitational",
       "catchLine": "You caught a {name} weighing {weight} lb and released it. Heat total: {total} lb.",
-      "heatStart": "Grand Angling Tournament heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
-      "heatEnd": "Grand Angling Tournament heat {heat} of 3 is over.",
-      "heatEndScored": "Grand Angling Tournament heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
+      "heatStart": "Master Baiter Invitational heat {heat} of 3 has begun! Carry a Catch Basket and fish any shoal or school for the next hour.",
+      "heatEnd": "Master Baiter Invitational heat {heat} of 3 is over.",
+      "heatEndScored": "Master Baiter Invitational heat {heat} of 3 is over. You landed {total} lb and placed {place}.",
       "heatOver": "The heat ended before you landed that fish.",
       "species": {
         "spritefin_darter": "Spritefin Darter",
@@ -3575,7 +3575,7 @@ export const pt_BR: EnTranslations = {
       "pounds": "{weight} lb",
       "yourPlace": "You: place {place}",
       "yourTokens": "Your tournament tokens: {count}",
-      "basketTooltip": "Carry this in your bags to fish in the Grand Angling Tournament. Every fish is weighed and released; nothing goes in the basket.",
+      "basketTooltip": "Carry this in your bags to fish in the Master Baiter Invitational. Every fish is weighed and released; nothing goes in the basket.",
       "shopPrice": "{count} tokens",
       "shopOwned": "Owned",
       "shopBuy": "Buy",
@@ -3683,7 +3683,7 @@ export const pt_BR: EnTranslations = {
       "delveMarkNote": "Incursões concluídas",
       "wocTokenNote": "Saldo da carteira vinculada",
       "tournamentToken": "Tournament Token",
-      "tournamentTokenNote": "Grand Angling Tournament . spend at Hollis Reedwater",
+      "tournamentTokenNote": "Master Baiter Invitational . spend at Hollis Reedwater",
       "walletNotLinked": "Nenhuma carteira vinculada",
       "wocPreview": "Saldo de pré-visualização, ainda não verificado",
       "lifetime": "Acumulado: {amount}",
@@ -7424,7 +7424,7 @@ export const pt_BR: EnTranslations = {
       "skinsApplyHint": "Equipe um {type} para aplicar esta aparência.",
       "mechIntro": "O Mecha de Combate substitui o corpo deste personagem. Um croma é usado por vez.",
       "mechEmpty": "Nenhum croma de Mecha de Combate adquirido ainda.",
-      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Grand Angling Tournament tokens.",
+      "rodsIntro": "The rod you hold while fishing. A look only: the rod in your bags still decides the catch. Rod skins are won with Master Baiter Invitational tokens.",
       "rodSkinShop": "Sold by Hollis Reedwater"
     },
     "reliquary": {
@@ -20894,7 +20894,7 @@ export const pt_BR: EnTranslations = {
         "name": "Catch Basket"
       },
       "grand_angler_writ": {
-        "name": "Grand Angler's Writ"
+        "name": "Master Baiter's Writ"
       },
       "artisans_eye": {
         "name": "Olhar do Artesão"
@@ -27284,7 +27284,7 @@ export const pt_BR: EnTranslations = {
       "tournament_master": {
         "name": "Hollis Reedwater",
         "title": "Tournament Master",
-        "greeting": "Grand Angling Tournament, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
+        "greeting": "Master Baiter Invitational, first and third Saturday of the month! Carry a Catch Basket and every fish you land counts."
       },
       "reeve_ottoline": {
         "name": "Prefeita Ottoline",

@@ -1,4 +1,4 @@
-// ClientWorld's Grand Angling Tournament board read: GET /api/fishing-tournament
+// ClientWorld's Master Baiter Invitational board read: GET /api/fishing-tournament
 // with the bearer (so the server can add the viewer's own line and token purse).
 // Never rejects: any failure (offline, 401, non-JSON) resolves the empty board,
 // like the other leaderboard reads. The body is re-shaped field by field so a

@@ -1,4 +1,4 @@
-// Builds the Grand Angling Tournament's five fishing-rod skins (25 tokens each), to the
+// Builds the Master Baiter Invitational's five fishing-rod skins (25 tokens each), to the
 // weapon grip convention (the grip on the origin, the blank running up +y, the reel on +z),
 // into public/models/tools/rod_skins/<id>.glb. Each moving or glowing piece is its own
 // named node so the game animates it:

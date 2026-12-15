@@ -74,7 +74,7 @@ export interface CosmeticsSnapshot {
   applicableWeaponTypes: readonly string[];
   mechChromaIds: readonly string[];
   wornMech: { catalog: SkinCatalog; skin: number };
-  /** Grand Angling Tournament rod skins the account bought (account state). */
+  /** Master Baiter Invitational rod skins the account bought (account state). */
   ownedRodSkins: readonly string[];
   /** The rod skin the account wears (the player entity's rodSkinId), or null. */
   wornRodSkin: string | null;

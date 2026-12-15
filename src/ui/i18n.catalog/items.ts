@@ -4124,7 +4124,7 @@ const APPENDED_ITEM_NAMES: Partial<Record<ItemEntityId, string>> = {
   gatherers_cache: "Gatherer's Cache",
   sunglint_lure: 'Sunglint Lure',
   grand_angling_catch_basket: 'Catch Basket',
-  grand_angler_writ: "Grand Angler's Writ",
+  grand_angler_writ: "Master Baiter's Writ",
   artisans_eye: "Artisan's Eye",
   reins_avian_strider: 'Reins of the Viridian Valestrider',
   reins_nightwing_chimera: 'Reins of the Nightwing Chimaera',

@@ -46,7 +46,7 @@ export interface SimCalendarSink {
   // The seasonal event the calendar says runs now (src/sim/seasonal/); optional so
   // a sink that has no seasonal state (an older harness) is simply not fed it.
   seasonal?: { hostEventId: string | null };
-  // The Grand Angling Tournament heat the calendar says runs now
+  // The Master Baiter Invitational heat the calendar says runs now
   // (src/sim/fishing_tournament/), optional for the same reason.
   fishingSchoolState?: { tournament: { hostHeat: HostHeat | null } };
 }

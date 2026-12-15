@@ -1,4 +1,4 @@
-// The Grand Angling Tournament rod skins' card art (the Cosmetics window's Rod
+// The Master Baiter Invitational rod skins' card art (the Cosmetics window's Rod
 // Skins tab and the Tournament Master's shop window): renders each shipped skin
 // GLB in Blender (blender/render_rod_skin_cards.py, the subject on a transparent
 // film), lays it on a dark water-blue ground with a soft vignette, and writes
