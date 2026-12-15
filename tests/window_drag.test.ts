@@ -469,8 +469,8 @@ describe('installWindowDrag', () => {
     }
   });
 
-  // window_layout_memory.ts: the bag window's dropped spot survives a reload.
-  it('saves the bag window spot once the drag commits, and nothing for other windows', () => {
+  // window_layout_memory.ts: a window's dropped spot survives a reload.
+  it('saves a window spot once the drag commits, and nothing for an excluded popup', () => {
     const stored = new Map<string, string>();
     const previousStorage = (globalThis as Record<string, unknown>).localStorage;
     (globalThis as Record<string, unknown>).localStorage = {
@@ -491,7 +491,7 @@ describe('installWindowDrag', () => {
         bags.fire('pointermove', { clientX: 230, clientY: 190 });
         expect(stored.size).toBe(0);
         bags.fire('pointerup', { clientX: 230, clientY: 190, buttons: 0 });
-        expect(JSON.parse(stored.get('woc_bags_window_layout') ?? 'null')).toEqual({
+        expect(JSON.parse(stored.get('woc_window_layout_bags') ?? 'null')).toEqual({
           left: 210,
           top: 170,
           vw: 1280,
@@ -502,7 +502,7 @@ describe('installWindowDrag', () => {
       }
 
       stored.clear();
-      const other = setup({ elId: 'vendor-window', onCommit: stamp });
+      const other = setup({ elId: 'loot-window', onCommit: stamp });
       try {
         other.fire('pointerdown', {});
         other.fire('pointermove', { clientX: 230, clientY: 190 });

@@ -11,7 +11,7 @@
 // same visual-vs-author space correction (see src/ui/ui_scale.ts). Owned state
 // is one pending/active session; everything else is injected via deps (never Hud).
 
-import { saveWindowLayout } from './window_layout_memory';
+import { restoreLateWindowLayout, saveWindowLayout } from './window_layout_memory';
 import {
   isInResizeCorner,
   isInTopLeftResizeCorner,
@@ -117,6 +117,9 @@ export function hasTopLeftResizeGrip(el: HTMLElement): boolean {
 export function markResizableWindow(el: HTMLElement): void {
   if (isResizableWindow(el)) el.classList.add('window-resizable');
   if (hasTopLeftResizeGrip(el)) el.classList.add('window-resizable-nw');
+  // A window added after boot gets its remembered layout back here, the one
+  // hook Hud's window observer already runs for it (window_layout_memory.ts).
+  restoreLateWindowLayout(el);
 }
 
 /**
