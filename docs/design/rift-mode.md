@@ -60,9 +60,10 @@ through the spawn-time stat transform in `rift/ranks.ts`, the rank mechanic
 budget (C=1 .. S=4 of a boss's `rankMechanics` kit), and the hazard gate.
 Rifts are group content at every rank including C.
 
-Rank also bounds the length of the descent at the top: an S-rank rift never
-runs more floors than `RIFT_S_FLOOR_CAP` (`rift/ranks.ts`), while C, B and A
-keep the generator's full procedural range. The cap shortens the run, not the
+The length of the descent is capped at every rank: no rift runs more floors
+than `RIFT_FLOOR_CAP` (`rift/ranks.ts`), however long its seed rolled (the
+2-floor citadel and the 1-room Buried Hoard keep their own lengths). The cap
+shortens the run, not the
 payout: the lockpick cache still pays on the length the seed rolled
 (`riftRolledFloorCount`, `riftCacheCopper`).
 

@@ -14,7 +14,7 @@ import {
   riftLightRigFor,
 } from '../src/render/rift_boss_room_light_core';
 import { MOBS } from '../src/sim/data';
-import { generateRiftFloor } from '../src/sim/rift/rift_gen';
+import { generateRiftFloor, riftFloorCount } from '../src/sim/rift/rift_gen';
 import { makeVaultSeed } from '../src/sim/rift/vault_seed';
 
 const RIFT_SEED = 15242;
@@ -71,7 +71,7 @@ describe('riftLightRigFor', () => {
   it('reads a real generated boss floor: the Sunken boss floor takes the tide grade', () => {
     let found = false;
     for (let seed = 1; seed < 400 && !found; seed++) {
-      const floor = generateRiftFloor(seed, 20, 3);
+      const floor = generateRiftFloor(seed, 20, riftFloorCount(seed, 20) - 1);
       const boss = floor.spawns.find((s) => s.boss);
       if (boss?.templateId !== 'rift_boss_tide') continue;
       found = true;

@@ -8,7 +8,8 @@
 //       drops from the sky on telegraphed circles (one on each of a few
 //       players, the rest spread across the room, always with gaps between).
 // His melee swings never knock anyone back while the kit runs
-// (mob/mob_swing.ts reads riftKitBoss).
+// (mob/mob_swing.ts asks riftKitShoveSuppressed, which also covers his
+// engage tick).
 
 import {
   RIFT_KIT_AURA,
