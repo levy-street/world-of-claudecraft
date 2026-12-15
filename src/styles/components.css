@@ -1279,17 +1279,24 @@
   }
 
   /* ---------- standard-heraldry ---------- */
-  /* Banner Heraldry (hud/heraldry/): a preview column beside the option
-     sections. Header and foot ride the .ui-win-head / .ui-win-foot primitives. */
+  /* Heraldry window (hud/heraldry/: the standard's banner and the glider's
+     canopy): a preview column beside the option sections. Header and foot ride
+     the .ui-win-head / .ui-win-foot primitives. The root is a COLUMN flexbox
+     so the content can shrink to its max-height: only then does the sections
+     column scroll instead of the whole window running off the screen. */
   #standard-heraldry-window {
+    flex-direction: column;
     width: 720px;
     max-width: calc(100vw - 20px);
-    max-height: calc(var(--app-vh, 100dvh) - 40px);
+    /* The house tall-window clamp: the window sits at top 10vh (layout.css .window),
+       so 78 percent of the app height keeps its footer on screen at any UI scale. */
+    max-height: calc(var(--app-vh, 100vh) * 0.78 / var(--window-scale) - 24px);
     --window-pad: var(--spacing-md);
     overflow: hidden;
   }
   .std-heraldry {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     width: 100%;
     min-width: 0;

@@ -10118,7 +10118,7 @@ export class Renderer {
           dt,
           this.reducedMotion(),
         );
-        syncRiftGlider(v, e, gliding, this.riftGliderHost);
+        syncRiftGlider(v, e, gliding, this.riftGliderHost, this.activeVisual(v));
         const oathChainSourceEntity =
           oathChainSourceId === null ? undefined : sim.entities.get(oathChainSourceId);
         const oathChainSourceView =
@@ -10395,10 +10395,10 @@ export class Renderer {
       // drawn, and a peer's weapon rides their back the moment they start
       // swimming without any wire traffic. (This diff sits here, after the swim
       // latch, precisely so both halves are known in the same frame.)
-      // Mounting folds into the SAME overlay for the same reason (nobody rides
-      // with a sword in hand); it must stay the single writer of
+      // Mounting and gliding (hands on the bar) fold into the SAME overlay for
+      // the same reason (nobody rides with a sword in hand); it must stay the single writer of
       // `v.weaponStowed` (see weaponStowedOverlay's header).
-      const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '');
+      const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '', false, gliding);
       if (stowed !== v.weaponStowed) {
         v.weaponStowed = stowed;
         v.visual.setWeaponStowed(stowed);

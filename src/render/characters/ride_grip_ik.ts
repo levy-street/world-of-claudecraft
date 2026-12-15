@@ -375,6 +375,43 @@ function solveArm(
   if (wristWant) setWorldQuat(wrist, wristWant, k);
 }
 
+const barDir = new THREE.Vector3();
+const barLeftAt = new THREE.Vector3();
+const barRightAt = new THREE.Vector3();
+
+/**
+ * Both hands onto a CROSSWISE bar held ahead and above (the Rift Feather Glider's control
+ * bar): each fist closes on its own end, `left` and `right` being the world points the
+ * hands want (marker nodes the glider hangs at its bar ends, so the grip follows the bar as
+ * built, at any body size). The same arm solve as the broom's handle, with the handle
+ * running between the two hands instead of along the rider's forward axis: the grip axis
+ * lies along the bar and the elbows drop down and out. Blended by `k`.
+ */
+export function applyBarGrip(
+  root: THREE.Object3D,
+  arms: RideArms,
+  left: THREE.Object3D,
+  right: THREE.Object3D,
+  k: number,
+): void {
+  // a rig frozen off-screen (rig_visibility_freeze.ts) stays frozen: no solve
+  if (!root.matrixWorldAutoUpdate) return;
+  if (k <= 0) return;
+  root.updateWorldMatrix(true, false);
+  root.getWorldQuaternion(rootQ);
+  left.updateWorldMatrix(true, false);
+  right.updateWorldMatrix(true, false);
+  posOf(left, barLeftAt);
+  posOf(right, barRightAt);
+  barDir.subVectors(barLeftAt, barRightAt);
+  if (barDir.lengthSq() < 1e-8) return;
+  barDir.normalize();
+  arms.left.upper.updateWorldMatrix(true, true);
+  arms.right.upper.updateWorldMatrix(true, true);
+  solveArm(arms.left, barLeftAt, barDir, 1, k);
+  solveArm(arms.right, barRightAt, barDir, -1, k);
+}
+
 /** Both hands onto the grip: the leading (right) hand ahead, the left behind it. With a
  *  `state`, each hand's place along the handle eases toward its target at `dt`. */
 export function applyRideGrip(

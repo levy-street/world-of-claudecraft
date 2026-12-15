@@ -24,6 +24,9 @@ export const GLIDER_BAR_HALF_W = 0.34;
 export const GLIDER_BAR_DROP = 1.05;
 export const GLIDER_BAR_FORWARD = 0.28;
 export const GLIDER_SPAR_R = 0.028;
+/** Where the hands close along the control bar, as a share of the way from its middle
+ *  out to each strut: about shoulder width on a reference body. */
+export const GLIDER_GRIP_SPREAD = 0.62;
 
 export interface Vec3 {
   x: number;

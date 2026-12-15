@@ -163,7 +163,7 @@ describe('character presentation sleep wiring', () => {
     // the PRESENTED ride: a rider whose death is held for a blade still in the air stays
     // mounted, and stowed, until the collapse (tests/melee_contact_wiring.test.ts)
     expect(renderer).toContain(
-      "const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '');",
+      "const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '', false, gliding);",
     );
   });
 });

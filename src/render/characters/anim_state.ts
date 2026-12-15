@@ -254,8 +254,9 @@ export function isSwimmingAtDepth(
 
 /**
  * Should the rig show its weapon sheathed this frame? An OVERLAY on the sim's
- * cosmetic `weaponStowed` bit, not a write to it: swimming, riding, and sitting
- * force the sheathed pose (nobody swims, rides, or sits with a sword in hand)
+ * cosmetic `weaponStowed` bit, not a write to it: swimming, riding, sitting and
+ * gliding (both hands on the Rift Feather Glider's bar) force the sheathed pose
+ * (nobody swims, rides, sits or hangs from a glider with a sword in hand)
  * without touching the player's own sheathe choice, so surfacing, dismounting,
  * or standing up restores exactly what they had drawn. The caller MUST diff the
  * result into a single write site (renderer.ts): a second write against the
@@ -267,8 +268,9 @@ export function weaponStowedOverlay(
   swimming: boolean,
   mounted: boolean,
   sitting = false,
+  gliding = false,
 ): boolean {
-  return weaponStowed || swimming || mounted || sitting;
+  return weaponStowed || swimming || mounted || sitting || gliding;
 }
 
 /**

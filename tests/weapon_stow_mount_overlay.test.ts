@@ -44,7 +44,8 @@ describe('the render-side stow cache stays single-writer with mount folded into 
     // rider killed by a blade still sits on until the blow lands: contact_queue.ts
     // heldUntilCollapse), so the overlay and the mount drawn can never disagree
     expect(rendererSource).toMatch(
-      /const stowed = weaponStowedOverlay\(e\.weaponStowed, swimming, mountKey !== ''\)/,
+      // (gliding folds into the same overlay: hands on the Rift Feather Glider's bar)
+      /const stowed = weaponStowedOverlay\(e\.weaponStowed, swimming, mountKey !== '', false, gliding\)/,
     );
     expect(rendererSource).not.toMatch(/if \(e\.weaponStowed !== v\.weaponStowed\)/);
   });

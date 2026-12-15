@@ -147,7 +147,13 @@ import {
 } from './paladin_bastion_sweep_clip';
 import { PaladinBastionSweepFx } from './paladin_bastion_sweep_fx';
 import { PaladinTemplarsVerdictFx } from './paladin_templars_verdict_fx';
-import { applyRideGrip, newRideGripState, type RideArms, resolveRideArms } from './ride_grip_ik';
+import {
+  applyBarGrip,
+  applyRideGrip,
+  newRideGripState,
+  type RideArms,
+  resolveRideArms,
+} from './ride_grip_ik';
 import { aimBone, reinArmDirections, rideLegDirections } from './ride_pose';
 import { SanguineWeaponSheath } from './sanguine_weapon_sheath';
 import { type SeatClipPhase, seatClip } from './seat_clips';
@@ -1426,6 +1432,10 @@ export class CharacterVisual {
   private rideArmChain: RideArms | null | undefined;
   /** Where each hand closes along the broom handle, eased frame to frame (ride_grip_ik). */
   private readonly rideGripState = newRideGripState();
+  /** The glider control bar's two ends (setBarHold), or null: the hands close on them. */
+  private barHoldLeft: THREE.Object3D | null = null;
+  private barHoldRight: THREE.Object3D | null = null;
+  private barHoldBlend = 0;
   private climbLegBones: (THREE.Object3D | null)[] | undefined;
   private climbShinBones: (THREE.Object3D | null)[] | undefined;
   private climbTorsoBone: THREE.Object3D | null | undefined;
@@ -2349,6 +2359,8 @@ export class CharacterVisual {
       this.applyClimbPose();
       // ...and for the straddle a mount asks its rider to hold.
       this.applyRidePose(dt);
+      // ...and for both hands on a glider's control bar.
+      this.applyBarHold(dt);
       const verdictTime =
         this.templarsVerdictAction &&
         this.current === this.templarsVerdictAction &&
@@ -2694,6 +2706,40 @@ export class CharacterVisual {
    */
   setRidePose(spec: MountRideSpec | null): void {
     this.rideSpec = spec;
+  }
+
+  /**
+   * Hold a crosswise bar with both hands (the Rift Feather Glider, rift_glider.ts): the
+   * two nodes are the bar's left and right ends, which the hands close on every animated
+   * frame (ride_grip_ik.ts applyBarGrip) until this is called with nulls. Presentation
+   * only. Cheap to call every frame: it only stores the ends.
+   */
+  setBarHold(left: THREE.Object3D | null, right: THREE.Object3D | null): void {
+    this.barHoldLeft = left;
+    this.barHoldRight = right;
+  }
+
+  /** The bar hold, after the mixer: eased in and out, yielding to a ride or a climb (which
+   *  own the arms) and to any one-shot the arms are playing (a swing, a cast, an emote). */
+  private applyBarHold(dt: number): void {
+    const left = this.barHoldLeft;
+    const right = this.barHoldRight;
+    const held = !!left?.parent && !!right?.parent;
+    const free =
+      held && !this.rideSpec && !this.climbOn && !this.currentIsOneShot && !this.deadLock;
+    this.barHoldBlend += ((free ? 1 : 0) - this.barHoldBlend) * Math.min(1, dt * RIDE_BLEND_RATE);
+    if (this.barHoldBlend < 1e-3) {
+      this.barHoldBlend = 0;
+      return;
+    }
+    if (!left || !right || !held) return;
+    if (this.rideArmChain === undefined) {
+      this.rideArmChain = resolveRideArms(this.model, CLIMB_ARM_BONES, CLIMB_FOREARM_BONES);
+      this.rideGripState.primed = false;
+    }
+    if (this.rideArmChain) {
+      applyBarGrip(this.root, this.rideArmChain, left, right, this.barHoldBlend);
+    }
   }
 
   /**

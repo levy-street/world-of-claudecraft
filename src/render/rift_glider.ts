@@ -3,7 +3,9 @@
 // window). The renderer's entity loop calls syncRiftGlider for every
 // character on screen with "is this body wearing the glider aura" and its
 // packed design; the visual exists exactly while that holds. A design change
-// mid-flight rebuilds it.
+// mid-flight rebuilds it. While it is up, the pilot's hands close on the
+// control bar (CharacterVisual.setBarHold, solved by ride_grip_ik.ts), and the
+// renderer's stow overlay keeps their weapon sheathed (anim_state.ts).
 //
 // Pure layout lives in rift_glider_core.ts; the canopy pixels come from the
 // ONE canopy painter (src/ui/glider_heraldry_canvas.ts), the same function
@@ -42,6 +44,7 @@ import { clothPixelSize } from '../ui/standard_heraldry_canvas';
 import { surfaceMat } from './gfx';
 import {
   canopyPoint,
+  GLIDER_GRIP_SPREAD,
   GLIDER_SPAR_R,
   gliderFrameLayout,
   gliderRootY,
@@ -57,6 +60,9 @@ const CANOPY_TEXTURE_PX_LOW = 256;
 
 export interface RiftGliderVisual {
   readonly root: THREE.Group;
+  /** Where the pilot's hands close on the control bar (empty nodes on the bar, the
+   *  character's left and right): CharacterVisual.setBarHold aims the arms at them. */
+  readonly grips: { readonly left: THREE.Object3D; readonly right: THREE.Object3D };
   /** The packed design this visual wears (undefined = the default canopy). */
   readonly design: number | undefined;
   dispose(): void;
@@ -67,6 +73,11 @@ export interface RiftGliderVisual {
 export interface RiftGliderHost {
   gateSwapOnCompile(root: THREE.Object3D): void;
   lowGfx(): boolean;
+}
+
+/** The rig holding the bar (CharacterVisual.setBarHold), when the view has one. */
+export interface RiftGliderPilot {
+  setBarHold(left: THREE.Object3D | null, right: THREE.Object3D | null): void;
 }
 
 /** The slice of a renderer entity view the glider rides on: it keeps its own
@@ -224,9 +235,18 @@ export function buildRiftGlider(
     spar(f.apex, f.barRight, frameMat),
     spar(f.barLeft, f.barRight, frameMat),
   );
+  // The hands close a little inside the struts, shoulder-width apart on the bar.
+  const gripAt = (p: Vec3): THREE.Object3D => {
+    const node = new THREE.Object3D();
+    node.position.set(p.x * GLIDER_GRIP_SPREAD, p.y, p.z);
+    root.add(node);
+    return node;
+  };
+  const grips = { left: gripAt(f.barLeft), right: gripAt(f.barRight) };
 
   return {
     root,
+    grips,
     design: packed,
     dispose() {
       root.removeFromParent();
@@ -246,6 +266,7 @@ export function syncRiftGlider(
   e: Pick<Entity, 'dead' | 'gliderDesign'>,
   gliding: boolean,
   host: RiftGliderHost,
+  pilot: RiftGliderPilot | null,
 ): void {
   const active = gliding && !e.dead;
   const current = view.riftGliderVisual;
@@ -253,9 +274,13 @@ export function syncRiftGlider(
     current.dispose();
     view.riftGliderVisual = null;
   }
-  if (!active || view.riftGliderVisual) return;
-  const built = buildRiftGlider(e.gliderDesign, view.height, host.lowGfx());
-  view.riderAnchor.add(built.root);
-  host.gateSwapOnCompile(built.root);
-  view.riftGliderVisual = built;
+  if (active && !view.riftGliderVisual) {
+    const built = buildRiftGlider(e.gliderDesign, view.height, host.lowGfx());
+    view.riderAnchor.add(built.root);
+    host.gateSwapOnCompile(built.root);
+    view.riftGliderVisual = built;
+  }
+  // Both hands on the bar while it is up; let go the moment it folds.
+  const grips = view.riftGliderVisual?.grips;
+  pilot?.setBarHold(grips?.left ?? null, grips?.right ?? null);
 }

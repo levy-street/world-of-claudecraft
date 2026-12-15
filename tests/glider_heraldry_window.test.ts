@@ -10,6 +10,7 @@
 
 import * as THREE from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { weaponStowedOverlay } from '../src/render/characters/anim_state';
 import {
   CANOPY_POOL_IDLE_MAX,
   canopyPoolSnapshot,
@@ -373,17 +374,20 @@ describe('3D glider sync (the renderer entity loop)', () => {
     const v = view();
     const h = host();
     const pilot = { dead: false, gliderDesign: undefined };
-    syncRiftGlider(v, pilot, false, h);
+    syncRiftGlider(v, pilot, false, h, null);
     expect(v.riftGliderVisual).toBeNull();
-    syncRiftGlider(v, pilot, true, h);
+    syncRiftGlider(v, pilot, true, h, null);
     const glider = v.riftGliderVisual;
     expect(glider?.root.parent).toBe(v.riderAnchor);
     expect(h.gateSwapOnCompile).toHaveBeenCalledExactlyOnceWith(glider?.root);
     expect(glider?.root.position.y).toBeCloseTo(gliderRootY(2));
-    // Canopy plus five spars (keel, crossbar, two struts, control bar).
-    expect(glider?.root.children).toHaveLength(6);
+    // Canopy plus five spars (keel, crossbar, two struts, control bar), and the two
+    // empty grip nodes the hands close on.
+    const kids = glider?.root.children ?? [];
+    expect(kids.filter((c) => c instanceof THREE.Mesh)).toHaveLength(6);
+    expect(kids).toHaveLength(8);
     // Steady state: no rebuild, no second gate.
-    syncRiftGlider(v, pilot, true, h);
+    syncRiftGlider(v, pilot, true, h, null);
     expect(v.riftGliderVisual).toBe(glider);
     expect(h.gateSwapOnCompile).toHaveBeenCalledOnce();
   });
@@ -392,13 +396,19 @@ describe('3D glider sync (the renderer entity loop)', () => {
     for (const end of ['landed', 'died'] as const) {
       const v = view();
       const h = host();
-      syncRiftGlider(v, { dead: false, gliderDesign: undefined }, true, h);
+      syncRiftGlider(v, { dead: false, gliderDesign: undefined }, true, h, null);
       const glider = v.riftGliderVisual;
       const key = `${DEFAULT_GLIDER_DESIGN_PACKED}:low`;
       const refs = () => canopyPoolSnapshot().find((e) => e.key === key)?.refs;
       const worn = refs() ?? 0;
       expect(worn, end).toBeGreaterThan(0);
-      syncRiftGlider(v, { dead: end === 'died', gliderDesign: undefined }, end !== 'landed', h);
+      syncRiftGlider(
+        v,
+        { dead: end === 'died', gliderDesign: undefined },
+        end !== 'landed',
+        h,
+        null,
+      );
       expect(v.riftGliderVisual, end).toBeNull();
       expect(glider?.root.parent, end).toBeNull();
       expect(refs(), end).toBe(worn - 1); // released, kept warm for the next glide
@@ -415,8 +425,8 @@ describe('3D glider sync (the renderer entity loop)', () => {
     // Two gliders in one design share one material.
     const a = view();
     const b = view();
-    syncRiftGlider(a, { dead: false, gliderDesign: designs[0] }, true, h);
-    syncRiftGlider(b, { dead: false, gliderDesign: designs[0] }, true, h);
+    syncRiftGlider(a, { dead: false, gliderDesign: designs[0] }, true, h, null);
+    syncRiftGlider(b, { dead: false, gliderDesign: designs[0] }, true, h, null);
     const canopyMat = (v: RiftGliderView): THREE.Material => {
       const mesh = v.riftGliderVisual?.root.children[0];
       if (!(mesh instanceof THREE.Mesh)) throw new Error('no canopy');
@@ -428,16 +438,16 @@ describe('3D glider sync (the renderer entity loop)', () => {
     matA.addEventListener('dispose', firstDisposed);
     disposed.set(firstKey, firstDisposed);
     // Landing one keeps it worn by the other; landing both leaves it idle, not freed.
-    syncRiftGlider(a, { dead: false, gliderDesign: designs[0] }, false, h);
+    syncRiftGlider(a, { dead: false, gliderDesign: designs[0] }, false, h, null);
     expect(canopyPoolSnapshot().find((e) => e.key === firstKey)?.refs).toBe(1);
-    syncRiftGlider(b, { dead: false, gliderDesign: designs[0] }, false, h);
+    syncRiftGlider(b, { dead: false, gliderDesign: designs[0] }, false, h, null);
     expect(canopyPoolSnapshot().find((e) => e.key === firstKey)?.refs).toBe(0);
     expect(firstDisposed).not.toHaveBeenCalled();
     // Gliding in enough other designs pushes the oldest idle one out.
     for (const design of designs.slice(1)) {
       const v = view();
-      syncRiftGlider(v, { dead: false, gliderDesign: design }, true, h);
-      syncRiftGlider(v, { dead: false, gliderDesign: design }, false, h);
+      syncRiftGlider(v, { dead: false, gliderDesign: design }, true, h, null);
+      syncRiftGlider(v, { dead: false, gliderDesign: design }, false, h, null);
     }
     const idle = canopyPoolSnapshot().filter((e) => e.refs === 0);
     expect(idle.length).toBeLessThanOrEqual(CANOPY_POOL_IDLE_MAX);
@@ -448,10 +458,10 @@ describe('3D glider sync (the renderer entity loop)', () => {
   it('a canopy change mid-flight rebuilds in the new design', () => {
     const v = view();
     const h = host();
-    syncRiftGlider(v, { dead: false, gliderDesign: undefined }, true, h);
+    syncRiftGlider(v, { dead: false, gliderDesign: undefined }, true, h, null);
     const before = v.riftGliderVisual;
     const packed = encodeGliderDesign(CUSTOM);
-    syncRiftGlider(v, { dead: false, gliderDesign: packed }, true, h);
+    syncRiftGlider(v, { dead: false, gliderDesign: packed }, true, h, null);
     expect(v.riftGliderVisual).not.toBe(before);
     expect(v.riftGliderVisual?.design).toBe(packed);
     expect(before?.root.parent).toBeNull();
@@ -461,8 +471,8 @@ describe('3D glider sync (the renderer entity loop)', () => {
   it('the canopy sheet spans the shape, nose forward, with the shared geometry reused', () => {
     const a = view();
     const b = view();
-    syncRiftGlider(a, { dead: false, gliderDesign: undefined }, true, host());
-    syncRiftGlider(b, { dead: false, gliderDesign: undefined }, true, host());
+    syncRiftGlider(a, { dead: false, gliderDesign: undefined }, true, host(), null);
+    syncRiftGlider(b, { dead: false, gliderDesign: undefined }, true, host(), null);
     const canopyA = a.riftGliderVisual?.root.children[0] as THREE.Mesh;
     const canopyB = b.riftGliderVisual?.root.children[0] as THREE.Mesh;
     expect(canopyA.geometry).toBe(canopyB.geometry); // one sheet per shape
@@ -472,5 +482,34 @@ describe('3D glider sync (the renderer entity loop)', () => {
     const shape = GLIDER_SHAPES[DEFAULT_GLIDER_DESIGN.shape];
     expect(box.max.x - box.min.x).toBeCloseTo(shape.w, 5);
     expect(box.max.z - box.min.z).toBeCloseTo(shape.h, 5);
+  });
+});
+
+describe('the pilot: both hands on the bar, weapon holstered', () => {
+  it('hands the bar ends to the rig while gliding and lets go on landing', () => {
+    const v: RiftGliderView = { riftGliderVisual: null, riderAnchor: new THREE.Group(), height: 2 };
+    const h = { gateSwapOnCompile: vi.fn<(root: THREE.Object3D) => void>(), lowGfx: () => true };
+    const setBarHold = vi.fn<(l: THREE.Object3D | null, r: THREE.Object3D | null) => void>();
+    const pilot = { setBarHold };
+    syncRiftGlider(v, { dead: false, gliderDesign: undefined }, true, h, pilot);
+    const grips = v.riftGliderVisual?.grips;
+    expect(setBarHold).toHaveBeenLastCalledWith(grips?.left, grips?.right);
+    // the grips ride the glider (so they follow it), on the bar: the character's left is +x
+    expect(grips?.left.parent).toBe(v.riftGliderVisual?.root);
+    expect(grips?.left.position.x).toBeGreaterThan(0);
+    expect(grips?.right.position.x).toBeCloseTo(-(grips?.left.position.x ?? 0));
+    const shape = GLIDER_SHAPES[DEFAULT_GLIDER_DESIGN.shape];
+    const bar = gliderFrameLayout(shape.w, shape.h).barLeft;
+    expect(grips?.left.position.y).toBeCloseTo(bar.y);
+    expect(Math.abs(grips?.left.position.x ?? 0)).toBeLessThan(bar.x); // inside the struts
+    syncRiftGlider(v, { dead: false, gliderDesign: undefined }, false, h, pilot);
+    expect(setBarHold).toHaveBeenLastCalledWith(null, null);
+  });
+
+  it('gliding holsters the weapon as an overlay, never a write to the sheathe choice', () => {
+    expect(weaponStowedOverlay(false, false, false, false, true)).toBe(true);
+    expect(weaponStowedOverlay(true, false, false, false, true)).toBe(true);
+    // landing restores exactly what the player had drawn
+    expect(weaponStowedOverlay(false, false, false, false, false)).toBe(false);
   });
 });
