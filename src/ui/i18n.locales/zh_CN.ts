@@ -10230,6 +10230,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.paperdoll.unequipHint': '点击 ×、右键点击或拖到背包以卸下',
   'skinEvent.unlocked': '外观已解锁！',
   'errors.api.webLoginOnly': '只能从游戏客户端登录。',
+  'hudChrome.chatTabs.goTo': '前往{channel}标签',
   'hudChrome.chatTimestamps.clock12h': '12小时制',
   'hudChrome.chatTimestamps.clock24h': '24小时制',
   'hudChrome.chatTimestamps.format': '时间戳格式',

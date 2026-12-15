@@ -1774,6 +1774,9 @@ export const ko_KR: EnTranslations = {
       "chat": "채팅",
       "combat": "전투"
     },
+    "chatTabs": {
+      "goTo": "{channel} 탭으로 이동"
+    },
     "chatTimestamps": {
       "show": "채팅 시각 표시",
       "format": "시각 표시 형식",

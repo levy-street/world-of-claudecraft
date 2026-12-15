@@ -8880,6 +8880,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.paperdoll.unequipHint': '× 클릭, 우클릭 또는 가방으로 드래그하여 장착 해제',
   'skinEvent.unlocked': '장식이 잠금 해제되었습니다!',
   'errors.api.webLoginOnly': '로그인은 게임 클라이언트에서만 허용됩니다.',
+  'hudChrome.chatTabs.goTo': '{channel} 탭으로 이동',
   'hudChrome.chatTimestamps.clock12h': '12시간제',
   'hudChrome.chatTimestamps.clock24h': '24시간제',
   'hudChrome.chatTimestamps.format': '시각 표시 형식',

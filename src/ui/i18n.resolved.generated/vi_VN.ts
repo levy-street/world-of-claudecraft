@@ -1774,6 +1774,9 @@ export const vi_VN: EnTranslations = {
       "chat": "Trò Chuyện",
       "combat": "Chiến Đấu"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Hiện Dấu Thời Gian Trò Chuyện",
       "format": "Định Dạng Dấu Thời Gian",

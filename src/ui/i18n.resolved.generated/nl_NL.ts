@@ -1774,6 +1774,9 @@ export const nl_NL: EnTranslations = {
       "chat": "Chat",
       "combat": "Gevecht"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Chat-tijdstempels tonen",
       "format": "Tijdstempelnotatie",

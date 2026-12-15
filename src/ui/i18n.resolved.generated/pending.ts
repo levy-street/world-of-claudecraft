@@ -9,25 +9,55 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "es_ES": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "fr_FR": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "fr_CA": [
+    "hudChrome.chatTabs.goTo"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "de_DE": [
+    "hudChrome.chatTabs.goTo"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.chatTabs.goTo"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "nl_NL": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "pl_PL": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "id_ID": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "tr_TR": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "sv_SE": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "vi_VN": [
+    "hudChrome.chatTabs.goTo"
+  ],
+  "da_DK": [
+    "hudChrome.chatTabs.goTo"
+  ]
 };

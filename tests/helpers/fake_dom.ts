@@ -193,6 +193,8 @@ export class FakeElement extends EventTarget {
     this.focused = true;
   }
 
+  scrollIntoView(): void {}
+
   blur(): void {
     this.focused = false;
   }

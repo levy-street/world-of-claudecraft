@@ -1774,6 +1774,9 @@ export const es: EnTranslations = {
       "chat": "Chat",
       "combat": "Combate"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Mostrar hora en el chat",
       "format": "Formato de hora",

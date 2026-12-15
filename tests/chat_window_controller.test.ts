@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { CHAT_TAB_CHANNELS } from '../src/ui/hud/chat/chat_channels';
 import {
   type ChatContextMenuPort,
   ChatWindowController,
@@ -686,5 +687,151 @@ describe('ChatWindowController pointer-only blur (Space must not re-click the la
     add.dispatchEvent(click(0));
     expect(menu.style.display).toBe('block');
     expect(add.focused).toBe(true);
+  });
+});
+
+describe('ChatWindowController guild and officer auto tabs', () => {
+  const openTabs = (harness: Harness) => harness.storage.getItem('woc_chat_tabs');
+
+  it.each(['guild', 'officer'])(
+    "opens a %s tab on the player's first own line, without taking the view",
+    (channel) => {
+      const harness = makeHarness({ woc_chat_tabs: '["general"]' });
+      harness.controller.init();
+      harness.controller.noteLineAppended(channel, false);
+      expect(openTabs(harness)).toBe('["general"]');
+
+      harness.controller.noteLineAppended(channel, true);
+      expect(openTabs(harness)).toBe(`["general","${channel}"]`);
+      expect(tabButton(harness, channel).getAttribute('aria-selected')).toBe('false');
+      expect(tabButton(harness, 'all').getAttribute('aria-selected')).toBe('true');
+      expect(harness.sent).toEqual([]);
+    },
+  );
+
+  it('a send that never comes back (no guild, no officer rank) opens no tab', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    for (const typed of ['/gu hello', '/o hello']) {
+      harness.controller.noteSentChannel(harness.controller.composeSend(typed), true);
+    }
+    expect(openTabs(harness)).toBe('[]');
+    expect(harness.storage.getItem('woc_chat_auto_tabs')).toBeNull();
+
+    // The refusal spends nothing: the first line that does arrive still opens it.
+    harness.controller.noteLineAppended('guild', true);
+    expect(openTabs(harness)).toBe('["guild"]');
+  });
+
+  it('never puts back a tab the player closed, this session or the next', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    harness.controller.noteLineAppended('guild', true);
+    tabButton(harness, 'guild').dispatchEvent(new Event('contextmenu', { cancelable: true }));
+    harness.controller.noteLineAppended('guild', true);
+    expect(openTabs(harness)).toBe('[]');
+
+    const later = makeHarness(Object.fromEntries(harness.storage.values));
+    later.controller.init();
+    later.controller.noteLineAppended('guild', true);
+    expect(openTabs(later)).toBe('[]');
+    // Officer chat is its own first time.
+    later.controller.noteLineAppended('officer', true);
+    expect(openTabs(later)).toBe('["officer"]');
+  });
+
+  it('a tab opened by hand and closed before ever talking stays closed too', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["guild"]' });
+    harness.controller.init();
+    tabButton(harness, 'guild').dispatchEvent(new Event('contextmenu', { cancelable: true }));
+    harness.controller.noteLineAppended('guild', true);
+    expect(openTabs(harness)).toBe('[]');
+  });
+
+  it('other channels never open a tab on their own', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    for (const channel of ['say', 'party', 'general', 'world', 'whisper']) {
+      harness.controller.noteLineAppended(channel, true);
+    }
+    expect(openTabs(harness)).toBe('[]');
+  });
+});
+
+describe('ChatWindowController channel tags', () => {
+  function clickTag(harness: Harness, channel: string): void {
+    const tag = harness.controller.channelTagFor(channel)?.(`[${channel}]`);
+    if (!tag) throw new Error(`no tag for ${channel}`);
+    tag.dispatchEvent(new Event('click'));
+  }
+
+  it('goes to an open tab, filtering the log to it', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["guild","party"]' });
+    harness.controller.init();
+    clickTag(harness, 'party');
+    expect(tabButton(harness, 'party').getAttribute('aria-selected')).toBe('true');
+    expect(harness.storage.getItem('woc_chat_tabs')).toBe('["guild","party"]');
+  });
+
+  it('adds a missing tab, then goes to it, without a second /join', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    clickTag(harness, 'world');
+    expect(harness.storage.getItem('woc_chat_tabs')).toBe('["world"]');
+    expect(harness.storage.getItem('woc_chat_active_tab')).toBe('world');
+    expect(harness.sent).toEqual([]);
+  });
+
+  it('joins again when the player left the channel after the line arrived, once', () => {
+    const harness = makeHarness({ woc_chat_tabs: '[]' });
+    harness.controller.init();
+    harness.controller.syncTabsForInput('/join world');
+    harness.controller.syncTabsForInput('/leave world');
+    clickTag(harness, 'world');
+    expect(harness.sent).toEqual(['/join world']);
+
+    // Joined again: closing the tab by hand and clicking once more needs no join.
+    tabButton(harness, 'world').dispatchEvent(new Event('contextmenu', { cancelable: true }));
+    clickTag(harness, 'world');
+    expect(harness.sent).toEqual(['/join world']);
+  });
+
+  it('scrolls the tab it goes to into view in a full strip', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["guild","party"]' });
+    harness.controller.init();
+    const calls: unknown[] = [];
+    Object.assign(tabButton(harness, 'party'), { scrollIntoView: (o: unknown) => calls.push(o) });
+    clickTag(harness, 'party');
+    expect(calls).toEqual([{ block: 'nearest', inline: 'nearest' }]);
+  });
+
+  it('does nothing on the tab already showing, so history does not jump', () => {
+    const harness = makeHarness({ woc_chat_tabs: '["party"]', woc_chat_active_tab: 'party' });
+    harness.controller.init();
+    const shown = harness.shownPanes.length;
+    clickTag(harness, 'party');
+    expect(harness.shownPanes.length).toBe(shown);
+  });
+
+  it('offers a tag for every tab channel and none for the rest', () => {
+    const { controller } = makeHarness();
+    for (const channel of CHAT_TAB_CHANNELS) {
+      expect(controller.channelTagFor(channel), channel).not.toBeNull();
+    }
+    for (const channel of ['raidWarning', 'whisper', 'emote', 'roll', 'system']) {
+      expect(controller.channelTagFor(channel), channel).toBeNull();
+    }
+  });
+});
+
+describe('Hud wiring of the chat line hooks', () => {
+  it("chatLogFrom hands each line its channel's tag and reports the player's own lines", () => {
+    const hud = readFileSync(new URL('../src/ui/hud.ts', import.meta.url), 'utf8');
+    const start = hud.indexOf('  private chatLogFrom(');
+    const body = hud.slice(start, hud.indexOf('\n  }\n', start));
+    expect(body).toContain('channelTag: this.chatWindow.channelTagFor(chan),');
+    expect(body).toContain(
+      'this.chatWindow.noteLineAppended(chan, isOwnChatLine(this.sim, name, fromPid));',
+    );
   });
 });

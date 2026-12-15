@@ -1774,6 +1774,9 @@ export const id_ID: EnTranslations = {
       "chat": "Obrolan",
       "combat": "Pertempuran"
     },
+    "chatTabs": {
+      "goTo": "Go to the {channel} chat tab"
+    },
     "chatTimestamps": {
       "show": "Tampilkan Cap Waktu Obrolan",
       "format": "Format Cap Waktu",

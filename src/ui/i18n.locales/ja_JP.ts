@@ -8928,6 +8928,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.paperdoll.unequipHint': '× をクリック、右クリック、またはバッグへドラッグで外す',
   'skinEvent.unlocked': '装いを解除しました！',
   'errors.api.webLoginOnly': 'ログインはゲームクライアントからのみ可能です。',
+  'hudChrome.chatTabs.goTo': '{channel}タブを開く',
   'hudChrome.chatTimestamps.clock12h': '12時間表記',
   'hudChrome.chatTimestamps.clock24h': '24時間表記',
   'hudChrome.chatTimestamps.format': '時刻の表記形式',

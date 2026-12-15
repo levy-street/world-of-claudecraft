@@ -1,4 +1,6 @@
 export * from './chat_announcer';
+export * from './chat_auto_tab_core';
+export * from './chat_channel_tag';
 export * from './chat_channels';
 export * from './chat_geometry_controller';
 export * from './chat_input_autosize';

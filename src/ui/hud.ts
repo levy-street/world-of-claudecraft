@@ -465,7 +465,7 @@ import {
 } from './hud/battleground';
 import { BgProposalPopup } from './hud/battleground/battleground_proposal_popup';
 import { openBuddyMenu as openBuddyMenuPopup } from './hud/buddy_menu';
-import { ChatAnnouncer, ChatScrollFollow } from './hud/chat';
+import { ChatAnnouncer, ChatScrollFollow, isOwnChatLine } from './hud/chat';
 import { chatChannelColor } from './hud/chat/chat_channels';
 import { ChatGeometryController } from './hud/chat/chat_geometry_controller';
 import {
@@ -13729,18 +13729,18 @@ export class Hud {
     // the player menu (which lists the streamer's channel links up top), and a
     // second tiny (12x12) tap target here would have no keyboard path, unlike the
     // name's Enter/Space handler above.
-    const streamerBadge = chatStreamerBadgeEl(document, flair?.links);
     const rendered = t(templateKey, {
       name: CHAT_NAME_TOKEN,
       message: CHAT_MESSAGE_TOKEN,
     });
     appendChatLineParts(div, rendered, {
+      channelTag: this.chatWindow.channelTagFor(chan),
       // The staff/special-role disclosure tag, resolved only from the
       // server-stamped flair (never from a local entity), so it cannot be
       // spoofed by anything a client controls.
       roleTag: chatRoleTagEl(document, flair?.role),
       aiTag: flair?.ai ? chatAiTagEl(document) : null,
-      streamerBadge,
+      streamerBadge: chatStreamerBadgeEl(document, flair?.links),
       sender,
       appendBody: (parent) => this.appendChatMessageBody(parent, text, fromPid),
     });
@@ -13753,6 +13753,7 @@ export class Hud {
       this.chatLogEl.removeChild(first);
     }
     if (wasNearBottom) this.chatFollow.scrollToBottom(this.chatLogEl);
+    this.chatWindow.noteLineAppended(chan, isOwnChatLine(this.sim, name, fromPid));
   }
 
   // Append a chat message body, rendering [[q:id]] links and masking only text.

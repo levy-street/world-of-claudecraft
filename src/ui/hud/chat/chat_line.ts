@@ -20,6 +20,7 @@ import { specialRoleColor } from '../../../sim/discord_roles';
 import { discordRoleTagLabel } from '../../discord_role_tag';
 import { t } from '../../i18n';
 import { svgIcon } from '../../ui_icons';
+import { splitChannelTag } from './chat_channel_tag';
 
 export const CHAT_NAME_TOKEN = '__WOC_CHAT_NAME__';
 export const CHAT_MESSAGE_TOKEN = '__WOC_CHAT_MESSAGE__';
@@ -27,6 +28,9 @@ export const CHAT_MESSAGE_TOKEN = '__WOC_CHAT_MESSAGE__';
 const SLOT_SPLIT_RE = new RegExp(`(${CHAT_NAME_TOKEN}|${CHAT_MESSAGE_TOKEN})`);
 
 export interface ChatLineParts {
+  /** builds the clickable channel tag from its localized text ("[Guild]"); null
+   * or omitted for a channel without a tab, whose tag stays plain text */
+  channelTag?: ((tag: string) => Node) | null;
   /** the colored staff/special-role tag ([Levy St], [Core Dev], ...), drawn
    * first among the name-slot marks; null for a sender with no special role */
   roleTag: Node | null;
@@ -134,7 +138,16 @@ export function appendChatLineParts(
       parts.appendBody(div);
       messageAppended = true;
     } else if (part) {
-      div.append(div.ownerDocument.createTextNode(part));
+      const doc = div.ownerDocument;
+      // Only the text ahead of the name can hold the channel tag.
+      const lead = parts.channelTag && !senderAppended ? splitChannelTag(part) : null;
+      if (parts.channelTag && lead) {
+        if (lead.before) div.append(doc.createTextNode(lead.before));
+        div.append(parts.channelTag(lead.tag));
+        if (lead.after) div.append(doc.createTextNode(lead.after));
+      } else {
+        div.append(doc.createTextNode(part));
+      }
     }
   }
   if (senderAppended && messageAppended) return;
