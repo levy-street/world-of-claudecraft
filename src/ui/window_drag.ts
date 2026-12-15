@@ -7,6 +7,7 @@
 // while two large store windows overlapped on high-DPI Chromium displays.
 
 import { draggedWindowPosition, type WindowDragPosition } from './window_drag_core';
+import { saveWindowLayout } from './window_layout_memory';
 import { isCoarsePointerDefault, resizeGripAt } from './window_resize';
 
 export interface WindowDragDeps {
@@ -77,6 +78,8 @@ export function installWindowDrag(deps: WindowDragDeps): WindowDragController {
         drag.current.top * drag.scale,
         finalRect,
       );
+      // Every remembered window keeps this spot across a reload (window_layout_memory.ts).
+      saveWindowLayout(drag.el);
     }
     drag.el.style.transform = 'none';
     drag.el.classList.remove('window-dragging');

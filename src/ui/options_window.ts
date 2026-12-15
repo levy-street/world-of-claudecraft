@@ -171,6 +171,7 @@ import {
   THEME_KNOB_ORDER,
 } from './theme';
 import { svgIcon } from './ui_icons';
+import { resetWindowLayouts } from './window_layout_memory';
 
 // The current sub-panel (the main menu plus the eight sub-views).
 type OptionsView = 'main' | OptionsPanelId;
@@ -1758,7 +1759,10 @@ export class OptionsWindow {
       const allKeys = interfaceResetKeys(tab, this.frameOptionsId, keys);
       hooks.settings.reset(allKeys);
       for (const k of allKeys) hooks.onSettingChange(k, hooks.settings.get(k));
-      if (tab === 'frames' && !this.frameOptionsId) this.deps.resetUnitFrames();
+      if (tab === 'frames' && !this.frameOptionsId) {
+        this.deps.resetUnitFrames();
+        resetWindowLayouts();
+      }
       this.render();
     });
   }

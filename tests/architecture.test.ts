@@ -823,6 +823,7 @@ const UI_PURE_CORES = [
   // Which boot a home page load takes, and the landing's touch-interface answer.
   'src/ui/landing_first_core.ts',
   'src/ui/window_drag_core.ts',
+  'src/ui/window_layout_memory_core.ts',
   'src/ui/window_reflow_core.ts',
   'src/ui/window_resize_core.ts',
   'src/ui/window_stack_state_core.ts',
@@ -3447,6 +3448,7 @@ const UI_DOM_MODULES = [
   'src/ui/wiki_link.ts',
   'src/ui/window_drag.ts',
   'src/ui/window_open_state.ts',
+  'src/ui/window_layout_memory.ts',
   'src/ui/window_reflow.ts',
   'src/ui/window_resize.ts',
   'src/ui/woc_market_link.ts',
