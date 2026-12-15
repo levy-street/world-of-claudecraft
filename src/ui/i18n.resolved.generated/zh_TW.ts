@@ -152,6 +152,7 @@ export const zh_TW: EnTranslations = {
       "spawns": "生成物",
       "inventory": "物品欄",
       "progress": "進度",
+      "professions": "專業技能",
       "travel": "移動",
       "scenarios": "情境"
     },
@@ -179,6 +180,8 @@ export const zh_TW: EnTranslations = {
       "quest": "任務",
       "profession": "專業技能",
       "amount": "數量",
+      "skill": "技能",
+      "grade": "等級",
       "x": "X",
       "z": "Z",
       "dungeon": "地城",
@@ -268,6 +271,22 @@ export const zh_TW: EnTranslations = {
       "attune": {
         "label": "解鎖前置資格",
         "description": "將所有前置資格要求標記為已完成。"
+      },
+      "profession": {
+        "label": "設定專業技能",
+        "description": "將一項專業技能設為指定數值。"
+      },
+      "professionmax": {
+        "label": "全部專業技能滿級",
+        "description": "將所有製造和採集技能提升至上限。"
+      },
+      "recipes": {
+        "label": "學會所有配方",
+        "description": "學會所有配方和附魔公式。"
+      },
+      "rift": {
+        "label": "開啟裂隙",
+        "description": "在你面前開啟一個所選等級的非排名裂隙。"
       },
       "gather": {
         "label": "授予採集技能",

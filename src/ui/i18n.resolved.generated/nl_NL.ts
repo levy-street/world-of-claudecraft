@@ -152,6 +152,7 @@ export const nl_NL: EnTranslations = {
       "spawns": "Spawns",
       "inventory": "Inventaris",
       "progress": "Voortgang",
+      "professions": "Professions",
       "travel": "Reizen",
       "scenarios": "Scenario's"
     },
@@ -179,6 +180,8 @@ export const nl_NL: EnTranslations = {
       "quest": "Missie",
       "profession": "Beroep",
       "amount": "Hoeveelheid",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Kerker",
@@ -268,6 +271,22 @@ export const nl_NL: EnTranslations = {
       "attune": {
         "label": "Afstemmingen ontgrendelen",
         "description": "Markeer alle afstemmingsvereisten als voltooid."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Verzamelvaardigheid verhogen",

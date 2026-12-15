@@ -28,7 +28,9 @@ import { handleFerryDevChat } from './dev/ferry_dev';
 import { handleGravewyrmSanctumDevChat } from './dev/gravewyrm_sanctum_dev';
 import { handleDevHoardTravel } from './dev/hoard_travel';
 import { handleHollowCryptDevChat } from './dev/hollow_crypt_dev';
+import { handleProfessionDevChat } from './dev/profession_dev';
 import { spawnDevPvpBot } from './dev/pvp_bot';
+import { handleRiftDevChat, MAX_ORDINARY_RIFT_SEED, openDevRiftPortal } from './dev/rift_dev';
 import { handleSunkenBastionDevChat } from './dev/sunken_bastion_dev';
 import { devTownLanding, devTownList, resolveDevTown } from './dev/town_teleport';
 import { handleTrashEngineDevChat } from './dev/trash_engine_dev';
@@ -48,7 +50,6 @@ import { armWorldQuestInvestigationForDev } from './dev_world_quest_investigatio
 import { armWorldQuestShadowForDev } from './dev_world_quest_shadow';
 import { armWorldQuestTracingForDev } from './dev_world_quest_tracing';
 import { armWorldQuestWispMazeForDev } from './dev_world_quest_wisp_maze';
-import { createGroundObject } from './entity';
 import { awardFactionReputation, FACTION_IDS } from './factions';
 import {
   ignivarDevRaidTravelRoster,
@@ -70,9 +71,8 @@ import { placeMobileStationForPlayer } from './professions/mobile_station';
 import { endHillNow, riseHillNow, spawnHillNow, warnNextHillNow } from './pvp/hill';
 import { HILL_DEV_USAGE, isHillDevCommand, parseHillDevCommand } from './pvp/hill_dev';
 import { completeAllQuestsForDev } from './quests/dev_quest_commands';
-import { riftFx } from './rift/fx';
 import { RIFT_RANK_BASE_LEVEL, riftRankForBaseLevel } from './rift/ranks';
-import { generateRiftFloor, generateRiftPlan, isSetPieceSeed } from './rift/rift_gen';
+import { generateRiftFloor, isSetPieceSeed } from './rift/rift_gen';
 import { handleScarecrowDevChat, handleSeasonalDevChat } from './seasonal';
 import type { SentChat } from './sim';
 import type { SimContext } from './sim_context';
@@ -92,7 +92,6 @@ const HEALING_TRAINING_DEV_FACING = Math.atan2(-39 - -36, -76 - -82);
 const MAX_DEV_SPAWNS = 20;
 const DEV_SPAWN_RADIUS = 4;
 const DEV_SPAWN_RING_SIZE = 8;
-const MAX_ORDINARY_RIFT_SEED = 1_000_000_000;
 
 function clampInteger(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Math.floor(value)));
@@ -215,6 +214,8 @@ export function handleDevChat(
   if (handleWildheartBasinDevChat(ctx, raw, pid)) return null; // /dev wildheart (dev/wildheart_basin_dev.ts)
   if (handleGravewyrmSanctumDevChat(ctx, raw, pid)) return null; // /dev sanctum (dev/gravewyrm_sanctum_dev.ts)
   if (handleTrashEngineDevChat(ctx, raw, pid)) return null; // /dev trashkit (dev/trash_engine_dev.ts)
+  if (handleProfessionDevChat(ctx, raw, pid)) return null; // /dev profession, /dev recipes (dev/profession_dev.ts)
+  if (handleRiftDevChat(ctx, raw, pid)) return null; // /dev rift (dev/rift_dev.ts)
   const levelMatch = /^\/(?:dev\s+level|devlevel)\s+(\d+)\s*$/i.exec(raw);
   if (levelMatch) {
     const level = Number(levelMatch[1]);
@@ -1103,18 +1104,7 @@ export function handleDevChat(
     const d = 5;
     const px = e.pos.x + Math.sin(e.facing) * d;
     const pz = e.pos.z + Math.cos(e.facing) * d;
-    const plan = generateRiftPlan(seed, baseLevel);
-    const portal = createGroundObject(ctx.nextId++, '', plan.name, ctx.groundPos(px, pz));
-    portal.templateId = 'rift_portal';
-    portal.objectItemId = null;
-    portal.lootable = true;
-    portal.riftSeed = seed;
-    portal.riftBaseLevel = baseLevel;
-    portal.riftTier = tier;
-    portal.facing = e.facing + Math.PI; // face back toward the player
-    portal.prevFacing = portal.facing;
-    ctx.addEntity(portal);
-    riftFx(ctx, portal.pos.x, portal.pos.z, 'arcane', 'burst', 'rift_portal_spawn');
+    const { plan } = openDevRiftPortal(ctx, e, { seed, baseLevel, tier, x: px, z: pz });
     ctx.emit({
       type: 'log',
       text: `[dev] Opened a ${tier}-rank portal to ${plan.name} (${plan.floorCount} floors, L${baseLevel}). Walk through it.`,
@@ -1171,18 +1161,7 @@ export function handleDevChat(
     const d = 5;
     const px = e.pos.x + Math.sin(e.facing) * d;
     const pz = e.pos.z + Math.cos(e.facing) * d;
-    const plan = generateRiftPlan(seed, baseLevel);
-    const portal = createGroundObject(ctx.nextId++, '', plan.name, ctx.groundPos(px, pz));
-    portal.templateId = 'rift_portal';
-    portal.objectItemId = null;
-    portal.lootable = true;
-    portal.riftSeed = seed;
-    portal.riftBaseLevel = baseLevel;
-    portal.riftTier = tier;
-    portal.facing = e.facing + Math.PI;
-    portal.prevFacing = portal.facing;
-    ctx.addEntity(portal);
-    riftFx(ctx, portal.pos.x, portal.pos.z, 'arcane', 'burst', 'rift_portal_spawn');
+    const { plan } = openDevRiftPortal(ctx, e, { seed, baseLevel, tier, x: px, z: pz });
     ctx.emit({
       type: 'log',
       text: `[dev] Opened a portal to ${plan.name} (L${baseLevel}); floor 1 has the ${wantMech} mechanic. Walk through it.`,
@@ -1542,7 +1521,7 @@ export function handleDevChat(
   if (/^\/dev(?:\s|$)/i.test(raw)) {
     ctx.error(
       pid,
-      'Dev commands: /dev gui, /dev level, /dev tp, /dev town, /dev wq [name], /dev salvage, /dev clue [hunt <huntId>|solve|casket], /dev map [rarity|site|coin], /dev caravan, /dev calligraphy, /dev spawn, /dev despawn, /dev killtarget, /dev give, /dev kit, /dev mounts, /dev buddies, /dev buddy <key>, /dev mountquest, /dev gold, /dev quest, /dev quests, /dev attune, /dev mobilestation, /dev gather, /dev bot, /dev pvpbot [name], /dev vendor, /dev bg, /dev bis, /dev lfg, /dev portal [seed] [level] [C|B|A|S] [infernal|random], /dev cascade, /dev sandbox, /dev smite, /dev god, /dev noaggro, /dev freezemobs, /dev immortal, /dev ignivarraid [boss], /dev varkhulraid [normal|heroic], /dev nythraxisraid [normal|heroic], /dev nyx <mechanic> [sec], /dev balgath <mechanic|wake|sleep|quests|trophy|weekly|drill|pound|loot|help>, /dev scarecrow [rain|call|swell|burst|break|puppet|reset|lockout|wake|sleep], /dev servertime <day|night|dawn|dusk|0..1|auto>, /dev heal, /dev hp <1-100>, /dev resource, /dev cooldowns, /dev revive, /dev combatreset, /dev daze, /dev fear, /dev dungeon, /dev crypt [enter|tp|gates|kill|pack|spawn|reset], /dev bastion [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev temple [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev wildheart [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev sanctum [enter|tp|gates|kill|pack|spawn|trigger|face|reset], /dev trashkit [demo|cast|wall|pool|split|freeze|brand|quench|clear], /dev raid, /dev kill, /dev hill [zone] | warn [zone] [seconds] | rise | end | next',
+      'Dev commands: /dev gui, /dev level, /dev tp, /dev town, /dev wq [name], /dev salvage, /dev clue [hunt <huntId>|solve|casket], /dev map [rarity|site|coin], /dev caravan, /dev calligraphy, /dev spawn, /dev despawn, /dev killtarget, /dev give, /dev kit, /dev mounts, /dev buddies, /dev buddy <key>, /dev mountquest, /dev gold, /dev quest, /dev quests, /dev attune, /dev mobilestation, /dev gather, /dev profession <id> <skill> | max, /dev recipes, /dev bot, /dev pvpbot [name], /dev vendor, /dev bg, /dev bis, /dev lfg, /dev portal [seed] [level] [C|B|A|S] [infernal|random], /dev rift <C|B|A|S>, /dev cascade, /dev sandbox, /dev smite, /dev god, /dev noaggro, /dev freezemobs, /dev immortal, /dev ignivarraid [boss], /dev varkhulraid [normal|heroic], /dev nythraxisraid [normal|heroic], /dev nyx <mechanic> [sec], /dev balgath <mechanic|wake|sleep|quests|trophy|weekly|drill|pound|loot|help>, /dev scarecrow [rain|call|swell|burst|break|puppet|reset|lockout|wake|sleep], /dev servertime <day|night|dawn|dusk|0..1|auto>, /dev heal, /dev hp <1-100>, /dev resource, /dev cooldowns, /dev revive, /dev combatreset, /dev daze, /dev fear, /dev dungeon, /dev crypt [enter|tp|gates|kill|pack|spawn|reset], /dev bastion [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev temple [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev wildheart [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev sanctum [enter|tp|gates|kill|pack|spawn|trigger|face|reset], /dev trashkit [demo|cast|wall|pool|split|freeze|brand|quench|clear], /dev raid, /dev kill, /dev hill [zone] | warn [zone] [seconds] | rise | end | next',
     );
     return null;
   }

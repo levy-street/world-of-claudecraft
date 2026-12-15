@@ -8,8 +8,8 @@ import { tsFilesUnder } from './helpers/ts_files_under';
 // the sim must never depend on, see src/sim/types.ts's `sfxKey?: string`
 // comment), so nothing type-checks a `riftFx(...)` call's sfxKey literal
 // against the real SFX manifest. This guard closes that gap the cheap way: it
-// scrapes every riftFx(...) call site under src/sim/rift/ AND src/sim/dev_commands.ts
-// (the dev `/rift_portal_spawn` command also calls riftFx directly, review
+// scrapes every riftFx(...) call site under src/sim/rift/ AND src/sim/dev/rift_dev.ts
+// (the dev portal helper also calls riftFx directly, review
 // finding, PR #2687 round 1 and round 2) for its sfxKey argument and asserts
 // each one names a real, shipped SFX catalog key, so a typo'd or renamed key
 // fails a test instead of silently playing nothing.
@@ -17,7 +17,7 @@ import { tsFilesUnder } from './helpers/ts_files_under';
 const RIFT_DIR = path.join(__dirname, '../src/sim/rift');
 const SIM_DIR = path.join(__dirname, '../src/sim');
 const EXTRA_SCAN_FILES = [
-  path.join(__dirname, '../src/sim/dev_commands.ts'),
+  path.join(__dirname, '../src/sim/dev/rift_dev.ts'),
   // Keep the treasure-vault module scanned if a future riftFx call is introduced.
   path.join(__dirname, '../src/sim/treasure_vault.ts'),
 ];
@@ -109,7 +109,7 @@ describe('src/sim/rift riftFx sfxKey literals stay in sync with the real SFX man
     expect(missed, `riftFx call sites outside the scanned set: ${missed.join(', ')}`).toEqual([]);
   });
 
-  it('picks up the dev_commands.ts call sites specifically', () => {
+  it('picks up the dev portal call site specifically', () => {
     // Pins the EXTRA_SCAN_FILES arm itself: dropping it leaves the union above
     // non-empty (the rift directory still yields keys), so only a per-file
     // assertion turns that revert red.

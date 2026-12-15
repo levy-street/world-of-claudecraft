@@ -244,6 +244,18 @@ export function restoreNaturalRiftPortal(ctx: SimContext, event: RiftEvent): num
   return entity.id;
 }
 
+/** Whether a portal may stand at (x, z): dry, standable ground clear of static
+ * collision and of the maze grounds. Pure and rng-free. */
+export function riftGroundClear(seed: number, x: number, z: number): boolean {
+  if (groundHeight(x, z, seed) < WATER_LEVEL + 0.5) return false;
+  // A portal must open on standable ground: the natural-relief crags make
+  // cliffside rolls real, and a portal on one is unreachable or a fall.
+  if (terrainSteepnessAt(x, z, seed) > 0.9) return false;
+  if (isBlocked(seed, x, z, 1.5)) return false;
+  if (inWispMazeFootprint(x, z, 8)) return false;
+  return !inGardenMaze(x, z);
+}
+
 /** Spawn one deterministic event. False means no eligible/valid position was
  * available; the scheduler leaves the ordinal pending and retries later. */
 export function spawnNaturalRiftPortal(
@@ -274,13 +286,7 @@ export function spawnNaturalRiftPortal(
     const z = rng.range(zMin, zMax);
     if (zoneAt(x, z).id !== zone.id) continue;
     if (Math.hypot(x - zone.hub.x, z - zone.hub.z) < zone.hub.radius + 30) continue;
-    if (groundHeight(x, z, ctx.cfg.seed) < WATER_LEVEL + 0.5) continue;
-    // A portal must open on standable ground: the natural-relief crags make
-    // cliffside rolls real, and a portal on one is unreachable or a fall.
-    if (terrainSteepnessAt(x, z, ctx.cfg.seed) > 0.9) continue;
-    if (isBlocked(ctx.cfg.seed, x, z, 1.5)) continue;
-    if (inWispMazeFootprint(x, z, 8)) continue;
-    if (inGardenMaze(x, z)) continue;
+    if (!riftGroundClear(ctx.cfg.seed, x, z)) continue;
     position = { x, z };
     break;
   }

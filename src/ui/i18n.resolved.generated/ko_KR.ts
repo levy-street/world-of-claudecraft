@@ -152,6 +152,7 @@ export const ko_KR: EnTranslations = {
       "spawns": "생성물",
       "inventory": "소지품",
       "progress": "진행",
+      "professions": "전문 기술",
       "travel": "이동",
       "scenarios": "시나리오"
     },
@@ -179,6 +180,8 @@ export const ko_KR: EnTranslations = {
       "quest": "퀘스트",
       "profession": "전문 기술",
       "amount": "수량",
+      "skill": "숙련도",
+      "grade": "등급",
       "x": "X",
       "z": "Z",
       "dungeon": "던전",
@@ -268,6 +271,22 @@ export const ko_KR: EnTranslations = {
       "attune": {
         "label": "선행 조건 해제",
         "description": "모든 선행 조건을 완료 처리합니다."
+      },
+      "profession": {
+        "label": "전문 기술 숙련도 설정",
+        "description": "전문 기술 하나를 지정한 숙련도로 설정합니다."
+      },
+      "professionmax": {
+        "label": "모든 전문 기술 최대",
+        "description": "모든 제작 및 채집 숙련도를 최대치로 설정합니다."
+      },
+      "recipes": {
+        "label": "모든 제조법 배우기",
+        "description": "모든 제조법과 마법부여 공식을 배웁니다."
+      },
+      "rift": {
+        "label": "균열 열기",
+        "description": "선택한 등급의 비순위 균열을 바로 앞에 엽니다."
       },
       "gather": {
         "label": "채집 기술 부여",

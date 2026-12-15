@@ -152,6 +152,7 @@ export const cs_CZ: EnTranslations = {
       "spawns": "Spawny",
       "inventory": "Inventář",
       "progress": "Postup",
+      "professions": "Professions",
       "travel": "Cestování",
       "scenarios": "Scénáře"
     },
@@ -179,6 +180,8 @@ export const cs_CZ: EnTranslations = {
       "quest": "Úkol",
       "profession": "Povolání",
       "amount": "Množství",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Dungeon",
@@ -268,6 +271,22 @@ export const cs_CZ: EnTranslations = {
       "attune": {
         "label": "Odemknout naladění",
         "description": "Označ všechny požadavky na naladění jako splněné."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Přidat sběračskou dovednost",

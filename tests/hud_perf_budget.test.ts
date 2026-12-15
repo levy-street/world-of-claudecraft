@@ -1251,6 +1251,13 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
     ],
   },
   { file: 'deeds_window.ts', reflowAllow: { '.scrollTop': 2 }, driverAllow: {} },
+  // The command list and the tab strip keep their scroll offsets (one read and one
+  // write each) across a repaint, which only a click or a keystroke triggers.
+  {
+    file: 'dev_command_window.ts',
+    reflowAllow: { '.scrollTop': 2, '.scrollLeft': 2 },
+    driverAllow: {},
+  },
   // The Harvest Journal's countdown clock: ONE 1 Hz interval armed on open and
   // cleared on close, the finest resolution any line in that window renders. It
   // is also the window's only refresh path (nothing else drives it but a

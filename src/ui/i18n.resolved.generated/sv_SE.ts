@@ -152,6 +152,7 @@ export const sv_SE: EnTranslations = {
       "spawns": "Skapade varelser",
       "inventory": "Inventarium",
       "progress": "Framsteg",
+      "professions": "Professions",
       "travel": "Resor",
       "scenarios": "Scenarier"
     },
@@ -179,6 +180,8 @@ export const sv_SE: EnTranslations = {
       "quest": "Uppdrag",
       "profession": "Yrke",
       "amount": "Mängd",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Fängelsehåla",
@@ -268,6 +271,22 @@ export const sv_SE: EnTranslations = {
       "attune": {
         "label": "Lås upp länkningar",
         "description": "Markera alla länkningskrav som slutförda."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Ge insamlingsfärdighet",

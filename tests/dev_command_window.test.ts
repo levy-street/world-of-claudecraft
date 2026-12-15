@@ -2,6 +2,8 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ZONES } from '../src/sim/data';
+import { devProfessions } from '../src/sim/dev/profession_dev';
+import { DEV_RIFT_GRADES } from '../src/sim/dev/rift_dev';
 import { devTownTargets } from '../src/sim/dev/town_teleport';
 import { DevCommandWindow, type DevCommandWindowDeps } from '../src/ui/dev_command_window';
 
@@ -91,5 +93,57 @@ describe('developer command window', () => {
     expect(fresh?.getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(fresh);
     expect(document.querySelector('[data-dev-action="spawn"]')).not.toBeNull();
+  });
+
+  it('offers every profession and rift grade the sim accepts', () => {
+    const { chat, window } = makeWindow();
+    window.toggle();
+    const open = (category: string) =>
+      document.querySelector<HTMLButtonElement>(`[data-dev-category="${category}"]`)?.click();
+    const field = (key: string) =>
+      document.querySelector<HTMLSelectElement>(`[data-dev-field="${key}"]`) as HTMLSelectElement;
+    const run = (id: string) =>
+      document.querySelector<HTMLButtonElement>(`[data-dev-run="${id}"]`)?.click();
+    const values = (key: string) => [...field(key).options].map((option) => option.value);
+
+    open('professions');
+    expect(values('skillProfession').sort()).toEqual(
+      devProfessions()
+        .map(({ id }) => id)
+        .sort(),
+    );
+    field('skillProfession').value = 'cooking';
+    field('skill').value = '55';
+    run('profession');
+    run('professionmax');
+    run('recipes');
+    open('travel');
+    expect(values('riftGrade')).toEqual([...DEV_RIFT_GRADES]);
+    field('riftGrade').value = 'A';
+    run('rift');
+    expect(chat.mock.calls.flat()).toEqual([
+      '/dev profession cooking 55',
+      '/dev profession max',
+      '/dev recipes',
+      '/dev rift A',
+    ]);
+  });
+
+  it('keeps the chosen fields and the list position after a run', () => {
+    const { window } = makeWindow();
+    window.toggle();
+    document.querySelector<HTMLButtonElement>('[data-dev-category="professions"]')?.click();
+    const field = (key: string) =>
+      document.querySelector<HTMLInputElement>(`[data-dev-field="${key}"]`) as HTMLInputElement;
+    const grid = () => document.querySelector('.dev-command-grid') as HTMLElement;
+    field('skillProfession').value = 'tailoring';
+    field('skill').value = '42';
+    grid().scrollTop = 30;
+    document.querySelector<HTMLButtonElement>('[data-dev-run="profession"]')?.click();
+    expect([field('skillProfession').value, field('skill').value]).toEqual(['tailoring', '42']);
+    expect(grid().scrollTop).toBe(30);
+
+    document.querySelector<HTMLButtonElement>('[data-dev-category="travel"]')?.click();
+    expect(grid().scrollTop).toBe(0);
   });
 });

@@ -25079,6 +25079,7 @@
   }
   .dev-command-header {
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
     padding: 18px 20px 14px;
@@ -25258,8 +25259,15 @@
     color: var(--color-text-muted);
     font-size: 11px;
   }
+  /* On the label row, so the input lines up with its neighbours. */
   .dev-item-status {
-    min-height: 13px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    max-width: 75%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--color-text-muted);
     font-size: 11px;
   }
@@ -25268,7 +25276,10 @@
   }
   .dev-command-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    /* Rows take their full content height and the list scrolls: an auto row is
+       squeezed toward the card min-height, which hid the Run buttons. */
+    grid-auto-rows: max-content;
     align-content: start;
     gap: 10px;
     padding: 14px 16px;
@@ -25299,11 +25310,30 @@
     font-size: 11px;
     line-height: 1.35;
   }
-  .dev-command-fields {
+  .dev-command-card.has-fields {
+    align-items: end;
+    align-content: start;
+  }
+  .dev-command-card.has-fields .dev-command-card-copy {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dev-command-fields {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
+    min-width: 0;
+  }
+  .dev-command-field {
+    flex: 1 1 64px;
+    min-width: 0;
+  }
+  .dev-command-field:has(> select),
+  .dev-item-pick {
+    flex: 3 1 150px;
+  }
+  .dev-command-field select {
+    width: 100%;
+    text-overflow: ellipsis;
   }
   .dev-command-run {
     min-width: 62px;

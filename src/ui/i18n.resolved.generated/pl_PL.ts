@@ -152,6 +152,7 @@ export const pl_PL: EnTranslations = {
       "spawns": "Przywołania",
       "inventory": "Ekwipunek",
       "progress": "Postęp",
+      "professions": "Professions",
       "travel": "Podróż",
       "scenarios": "Scenariusze"
     },
@@ -179,6 +180,8 @@ export const pl_PL: EnTranslations = {
       "quest": "Zadanie",
       "profession": "Profesja",
       "amount": "Ilość",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Loch",
@@ -268,6 +271,22 @@ export const pl_PL: EnTranslations = {
       "attune": {
         "label": "Odblokuj dostrojenia",
         "description": "Oznacz wszystkie wymagania dostrojenia jako spełnione."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Dodaj umiejętność zbierania",

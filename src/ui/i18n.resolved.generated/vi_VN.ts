@@ -152,6 +152,7 @@ export const vi_VN: EnTranslations = {
       "spawns": "Quái Đã Tạo",
       "inventory": "Túi Đồ",
       "progress": "Tiến Trình",
+      "professions": "Professions",
       "travel": "Di Chuyển",
       "scenarios": "Kịch Bản"
     },
@@ -179,6 +180,8 @@ export const vi_VN: EnTranslations = {
       "quest": "Nhiệm Vụ",
       "profession": "Nghề",
       "amount": "Số Lượng",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Hầm Ngục",
@@ -268,6 +271,22 @@ export const vi_VN: EnTranslations = {
       "attune": {
         "label": "Mở khóa đồng điệu",
         "description": "Đánh dấu hoàn tất mọi yêu cầu đồng điệu."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Tăng kỹ năng thu thập",

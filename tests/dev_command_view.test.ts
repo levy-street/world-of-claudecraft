@@ -40,6 +40,28 @@ describe('developer command view', () => {
     expect(buildDevCommand('farmgrow', { bed: 'bed_1; /dev gold 999' })).toBe('/dev farmgrow');
   });
 
+  it('builds the profession, recipe and rift commands and refuses bad values', () => {
+    const skill = (skillProfession: string, value: string) =>
+      buildDevCommand('profession', { skillProfession, skill: value });
+    expect(skill('alchemy', '61')).toBe('/dev profession alchemy 61');
+    expect(skill('alchemy', '0')).toBe('/dev profession alchemy 0');
+    for (const bad of ['', '-1', '1.5', '1e2', 'abc']) expect(skill('alchemy', bad)).toBeNull();
+    expect(skill('alchemy 5; x', '5')).toBeNull();
+    expect(buildDevCommand('professionmax', {})).toBe('/dev profession max');
+    expect(buildDevCommand('recipes', {})).toBe('/dev recipes');
+    expect(buildDevCommand('rift', { riftGrade: 'S' })).toBe('/dev rift S');
+    for (const bad of ['', 'D', 'SS', 's; x']) {
+      expect(buildDevCommand('rift', { riftGrade: bad })).toBeNull();
+    }
+    expect(filteredDevActions('professions', '').map(({ id }) => id)).toEqual([
+      'profession',
+      'professionmax',
+      'recipes',
+      'gather',
+      'farmgrow',
+    ]);
+  });
+
   it('shows the Spawns tab only to admin accounts', () => {
     expect(devCategoryVisible('spawns', true)).toBe(true);
     expect(devCategoryVisible('spawns', false)).toBe(false);
@@ -79,7 +101,7 @@ describe('developer command view', () => {
   it('keeps every action discoverable by category and search', () => {
     const categories = new Set(DEV_COMMAND_ACTIONS.map((action) => action.category));
     expect(categories).toEqual(
-      new Set(['player', 'spawns', 'inventory', 'progress', 'travel', 'scenarios']),
+      new Set(['player', 'spawns', 'inventory', 'progress', 'professions', 'travel', 'scenarios']),
     );
     const searchCopy = (key: string) =>
       key.includes('killtarget') || key.includes('despawntarget') ? 'selected mob' : key;

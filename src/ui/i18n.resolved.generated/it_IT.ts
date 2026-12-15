@@ -152,6 +152,7 @@ export const it_IT: EnTranslations = {
       "spawns": "Entità generate",
       "inventory": "Inventario",
       "progress": "Progresso",
+      "professions": "Professions",
       "travel": "Viaggio",
       "scenarios": "Scenari"
     },
@@ -179,6 +180,8 @@ export const it_IT: EnTranslations = {
       "quest": "Missione",
       "profession": "Mestiere",
       "amount": "Quantità",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Dungeon",
@@ -268,6 +271,22 @@ export const it_IT: EnTranslations = {
       "attune": {
         "label": "Sblocca le sintonie",
         "description": "Contrassegna come soddisfatti tutti i requisiti di sintonia."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Aumenta abilità di raccolta",

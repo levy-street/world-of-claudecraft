@@ -14,6 +14,13 @@ export function isEnchantKnown(
   return !!known && ('has' in known ? known.has(enchant.id) : known.includes(enchant.id));
 }
 
+/** Marks a drop formula's enchant known. False when there is nothing to learn. */
+export function learnEnchantFormula(meta: PlayerMeta, enchant: EnchantDef): boolean {
+  if (isEnchantKnown(enchant, meta.knownRecipes)) return false;
+  meta.knownRecipes = new Set([...meta.knownRecipes, enchant.id]);
+  return true;
+}
+
 /** A physical formula teaches an enchant, never a craftable surrogate item. */
 export function useEnchantFormula(
   ctx: SimContext,
@@ -38,7 +45,7 @@ export function useEnchantFormula(
   }
   const taken = consumeSelectedInventorySlot(meta.inventory, itemId, slotIndex);
   if (taken === null) return;
-  meta.knownRecipes = new Set([...meta.knownRecipes, enchant.id]);
+  learnEnchantFormula(meta, enchant);
   const spent = taken === undefined ? ctx.removeItem(itemId, 1, meta.entityId) : [taken.instance];
   if (taken !== undefined) ctx.onInventoryChangedForQuests?.(meta);
   // An epic formula is a tracked copy (item_tracking.ts): learning it ends it.

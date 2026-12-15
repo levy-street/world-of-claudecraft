@@ -152,6 +152,7 @@ export const id_ID: EnTranslations = {
       "spawns": "Kemunculan",
       "inventory": "Inventaris",
       "progress": "Kemajuan",
+      "professions": "Professions",
       "travel": "Perjalanan",
       "scenarios": "Skenario"
     },
@@ -179,6 +180,8 @@ export const id_ID: EnTranslations = {
       "quest": "Misi",
       "profession": "Profesi",
       "amount": "Jumlah",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Dungeon",
@@ -268,6 +271,22 @@ export const id_ID: EnTranslations = {
       "attune": {
         "label": "Buka penyelarasan",
         "description": "Tandai semua persyaratan penyelarasan sebagai selesai."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Berikan keterampilan mengumpulkan",

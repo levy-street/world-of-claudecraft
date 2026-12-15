@@ -152,6 +152,7 @@ export const ru_RU: EnTranslations = {
       "spawns": "Созданные существа",
       "inventory": "Инвентарь",
       "progress": "Прогресс",
+      "professions": "Профессии",
       "travel": "Перемещение",
       "scenarios": "Сценарии"
     },
@@ -179,6 +180,8 @@ export const ru_RU: EnTranslations = {
       "quest": "Задание",
       "profession": "Профессия",
       "amount": "Количество",
+      "skill": "Навык",
+      "grade": "Ранг",
       "x": "X",
       "z": "Z",
       "dungeon": "Подземелье",
@@ -268,6 +271,22 @@ export const ru_RU: EnTranslations = {
       "attune": {
         "label": "Открыть все допуски",
         "description": "Отметить все требования допуска выполненными."
+      },
+      "profession": {
+        "label": "Задать навык профессии",
+        "description": "Установить точное значение навыка одной профессии."
+      },
+      "professionmax": {
+        "label": "Все профессии на максимум",
+        "description": "Поднять все навыки ремесла и сбора до предела."
+      },
+      "recipes": {
+        "label": "Выучить все рецепты",
+        "description": "Выучить все рецепты и формулы чар."
+      },
+      "rift": {
+        "label": "Открыть разлом",
+        "description": "Открыть перед вами нерейтинговый разлом выбранного ранга."
       },
       "gather": {
         "label": "Дать навык сбора",

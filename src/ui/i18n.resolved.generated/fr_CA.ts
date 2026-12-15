@@ -152,6 +152,7 @@ export const fr_CA: EnTranslations = {
       "spawns": "Apparitions",
       "inventory": "Inventaire",
       "progress": "Progression",
+      "professions": "Professions",
       "travel": "Déplacement",
       "scenarios": "Scénarios"
     },
@@ -179,6 +180,8 @@ export const fr_CA: EnTranslations = {
       "quest": "Quête",
       "profession": "Métier",
       "amount": "Quantité",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Donjon",
@@ -268,6 +271,22 @@ export const fr_CA: EnTranslations = {
       "attune": {
         "label": "Déverrouiller les harmonisations",
         "description": "Marque toutes les conditions d’harmonisation comme remplies."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Augmenter la compétence de récolte",
