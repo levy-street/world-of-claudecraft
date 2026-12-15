@@ -258,6 +258,8 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'auth.wocBuilder.cat.skinTone': 'Teint de peau',
   'auth.wocBuilder.section.eyes': 'Forme des yeux',
   'auth.wocBuilder.slider.eyeSize': 'Taille des yeux',
+  'sim.rift.pvpCombatEntry':
+    "Vous ne pouvez pas entrer dans une faille tant que vous combattez d'autres joueurs.",
   'sim.rift.riftOccupancyFull': 'Cette faille ne peut accueillir que cinq aventuriers à la fois.',
   'sim.rift.bandForged': 'Anneau de faille forgé : {name}.',
   'sim.rift.bandGemInserted': 'Gemme de faille enchâssée dans {name} : {gem}.',

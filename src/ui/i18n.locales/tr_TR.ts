@@ -13045,6 +13045,7 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Yuva Anasının Damgası patlıyor!',
   'sim.rift.detonateCoreMeltdown': 'Çekirdek Erimesi patlıyor!',
   'sim.rift.detonateCrushingDepth': 'Ezici Derinlik eziyor!',
+  'sim.rift.pvpCombatEntry': 'Diğer oyuncularla savaşırken bir Yarığa giremezsin.',
   'sim.rift.yell.mushroomEngage': 'Sporlar sizi alacak.',
   'sim.rift.yell.mushroomSummon': 'Büyüyün, küçüklerim!',
   'sim.rift.yell.moleEngage': 'Bu toprak benim.',

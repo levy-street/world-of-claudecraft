@@ -14658,7 +14658,7 @@ export const cs_CZ: EnTranslations = {
       "portalCollapses": "Trhlina stupně {tier} v {zone} se hroutí.",
       "lootRecoveryNotice": "Vchod do trhliny ještě chvíli vydrží: pokud tvá skupina padne, můžeš se pro to, co sis vysloužil(a), i tak vrátit pěšky.",
       "levelGate": "Do této trhliny mohou vstoupit jen dobrodruzi na úrovni {level} nebo vyšší.",
-      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
+      "pvpCombatEntry": "Nemůžeš vstoupit do trhliny, když bojuješ s jinými hráči.",
       "deadEntry": "Nemůžeš vstoupit do trhliny, když jsi mrtvý.",
       "deadEntryCombat": "Tvá skupina je stále v boji. Mrtví mohou vstoupit znovu, jakmile boj skončí.",
       "iceGoalLit": "Mrazivé znamení vzplane. Cesta se pohne.",

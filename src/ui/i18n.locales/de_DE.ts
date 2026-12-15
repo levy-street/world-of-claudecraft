@@ -254,6 +254,8 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'auth.wocBuilder.cat.skinTone': 'Hautton',
   'auth.wocBuilder.section.eyes': 'Augenform',
   'auth.wocBuilder.slider.eyeSize': 'Augengröße',
+  'sim.rift.pvpCombatEntry':
+    'Du kannst keinen Riss betreten, während du gegen andere Spieler kämpfst.',
   'sim.rift.riftOccupancyFull': 'Dieser Riss kann nur fünf Abenteurer gleichzeitig aufnehmen.',
   'sim.rift.bandForged': 'Rissring geschmiedet: {name}.',
   'sim.rift.bandGemInserted': 'Riss-Edelstein in {name} eingesetzt: {gem}.',

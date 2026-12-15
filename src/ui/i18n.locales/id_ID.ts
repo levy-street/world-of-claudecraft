@@ -416,6 +416,7 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'sim.factionVendor.currencyRequired': 'Anda memerlukan {amount} {currency} untuk membeli itu.',
   'sim.rift.hoardEnter': 'Anda turun ke dalam {name}.',
   'sim.rift.hoardEntrantsFull': 'Harta karun ini telah mengakui lima petualang.',
+  'sim.rift.pvpCombatEntry': 'Kamu tidak dapat memasuki rift saat bertarung melawan pemain lain.',
   'sim.rift.riftOccupancyFull': 'Rift ini hanya bisa menampung lima petualang sekaligus.',
   'sim.rift.hoardExitOpens':
     'Harta karun adalah milik Anda. Kembali ke pintu masuk untuk naik ke atas.',

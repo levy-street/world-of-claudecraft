@@ -14658,7 +14658,7 @@ export const da_DK: EnTranslations = {
       "portalCollapses": "{tier}-rangs riften i {zone} kollapser.",
       "lootRecoveryNotice": "Riftens indgang holder sig åben endnu et stykke tid: skulle din gruppe falde, kan I stadig gå tilbage efter det, I har optjent.",
       "levelGate": "Kun eventyrere på niveau {level} eller højere må gå ind i denne rift.",
-      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
+      "pvpCombatEntry": "Du kan ikke gå ind i en rift, mens du kæmper mod andre spillere.",
       "deadEntry": "Du kan ikke gå ind i en rift, mens du er død.",
       "deadEntryCombat": "Din gruppe er stadig i kamp. De døde kan gå ind igen, når kampen stopper.",
       "iceGoalLit": "Frosttegnet blusser op. Vejen rører sig.",

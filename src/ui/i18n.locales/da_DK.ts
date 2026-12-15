@@ -15939,6 +15939,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Yngelmoderens Mærke detonerer!',
   'sim.rift.detonateCoreMeltdown': 'Kernenedsmeltning detonerer!',
   'sim.rift.detonateCrushingDepth': 'Knusende Dybde knuser!',
+  'sim.rift.pvpCombatEntry': 'Du kan ikke gå ind i en rift, mens du kæmper mod andre spillere.',
   'sim.rift.yell.mushroomEngage': 'Sporerne skal nok få jer.',
   'sim.rift.yell.mushroomSummon': 'Voks, mine små!',
   'sim.rift.yell.moleEngage': 'Jorden er min.',
