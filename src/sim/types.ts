@@ -4594,6 +4594,10 @@ export interface AbilityDef {
   // raid instance. Toggle buffs may still be cancelled there to avoid trapping the
   // player in an action-locking form.
   requiresOutsideInstance?: boolean;
+  // The mount rule (combat/mount_rule_forms.ts): refused during a battleground
+  // match and on a ship's deck, and dropped where a mount is taken away.
+  requiresOutsideBattleground?: boolean;
+  requiresOffShip?: boolean;
   // Usable only while the caster wears an aura of this kind (Victor's Surge's
   // on-kill window); runEffects consumes the enabling aura on a successful cast.
   requiresAuraKind?: AuraKind;
