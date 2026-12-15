@@ -56,6 +56,8 @@ export interface PickInteractionHud {
   openQuestDialog(npcId: number): void;
   openDelveBoard(npcId: number): void;
   openMailbox(): void;
+  // Optional so the many interaction fakes need not grow it; Hud implements it.
+  openStandardHeraldry?(design: number | undefined): void;
   showError(text: string): void;
   closeContextMenu(): void;
   requestSpiritHealerResurrect(): void;
@@ -289,6 +291,13 @@ export function handlePickedEntity(
       if (e.templateId === 'dungeon_exit') return world.leaveDungeon();
       if (e.templateId === 'mailbox') {
         hud.openMailbox();
+        return true;
+      }
+      // Your own planted Dawn Battle Standard: right-click opens its heraldry.
+      // Anyone else's is scenery (nothing to pick up either).
+      if (e.templateId === 'dawn_battle_standard') {
+        if (e.tappedById !== (world.playerId ?? world.player.id)) return false;
+        hud.openStandardHeraldry?.(e.standardDesign);
         return true;
       }
       return world.pickUpObject(id);

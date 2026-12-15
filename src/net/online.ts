@@ -2637,6 +2637,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
         e.offhandItemId = w.oh ?? null; // equipped offhand → held weapon model (render-only)
         e.weaponSkinId = w.wsk ?? null; // active weapon-skin cosmetic (render-only)
         e.mountSkinId = w.msk ?? null; // worn mount skin cosmetic (render-only, like wsk)
+        e.standardDesign = typeof w.sdn === 'number' ? w.sdn : undefined; // standard heraldry
+        e.gliderDesign = typeof w.gdn === 'number' ? w.gdn : undefined; // glider canopy
         e.equippedItems = w.eq ?? {}; // full worn set (render-only), for the inspect window
         // Worn per-slot public payloads (terse `eqi`) plus the worn tracked
         // copies' public history (`eqh`), for the inspect window; both sparse
@@ -3974,6 +3976,14 @@ export class ClientWorld extends ReconWireState implements IWorld {
     const p = this.entities.get(this.playerId);
     if (p && !p.dead) p.weaponStowed = !p.weaponStowed;
     this.cmd({ cmd: 'stow_weapon' });
+  }
+  // Standard heraldry: command only (the setHarvestPreference precedent); the
+  // server re-validates and replants, and the new standard's `sdn` reconciles.
+  setStandardDesign(design: number): void {
+    this.cmd({ cmd: 'set_standard_design', design });
+  }
+  setGliderDesign(design: number): void {
+    this.cmd({ cmd: 'set_glider_design', design });
   }
   setHelmHidden(hidden: boolean): void {
     // Optimistic local nudge (the toggleWeaponStow idiom) so the recompose and

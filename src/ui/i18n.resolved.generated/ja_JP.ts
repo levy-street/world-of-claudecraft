@@ -6605,6 +6605,8 @@ export const ja_JP: EnTranslations = {
     },
     "itemMenu": {
       "use": "使用する",
+      "customizeHeraldry": "紋章をカスタマイズ",
+      "customizeGlider": "グライダーをカスタマイズ",
       "equip": "装備する",
       "disenchant": "魔力分解",
       "salvage": "解体",
@@ -7961,6 +7963,111 @@ export const ja_JP: EnTranslations = {
       "chosen": "週間クエストを受注：{category}",
       "progress": "{label}：{count}/{required}",
       "done": "週間クエスト完了：{category}"
+    },
+    "standardHeraldry": {
+      "title": "軍旗の紋章",
+      "subtitle": "立てた軍旗はすべてこの色で翻ります。",
+      "previewLabel": "軍旗のプレビュー",
+      "applyButton": "適用",
+      "cancelButton": "キャンセル",
+      "randomizeButton": "ランダム",
+      "resetButton": "リセット",
+      "itemHint": "右クリックメニューの「紋章をカスタマイズ」を選ぶか、立てた自分の軍旗を右クリックすると紋章を変更できます。",
+      "sections": {
+        "shape": "形",
+        "field": "地色",
+        "pattern": "分割",
+        "accent": "分割の色",
+        "emblem": "紋章",
+        "emblemColor": "紋章の色",
+        "finial": "旗頭飾り"
+      },
+      "shapes": {
+        "swallowtail": "燕尾旗",
+        "banner": "垂れ幕",
+        "pennon": "三角長旗",
+        "gonfalon": "房付き垂れ幕",
+        "shield": "盾形垂れ幕",
+        "flame": "炎の旗"
+      },
+      "tinctures": {
+        "gold": "Gold",
+        "silver": "銀",
+        "crimson": "深紅",
+        "azure": "紺碧",
+        "verdant": "若草",
+        "sable": "漆黒",
+        "violet": "菫",
+        "ember": "残り火",
+        "tidewater": "潮色",
+        "rose": "Rose",
+        "bronze": "青銅",
+        "frost": "霜白"
+      },
+      "patterns": {
+        "plain": "無地",
+        "perPale": "縦分割",
+        "perFess": "横分割",
+        "quarterly": "四分割",
+        "perBend": "斜め分割",
+        "chevron": "山形",
+        "saltire": "斜め十字",
+        "cross": "十字",
+        "pale": "Pale",
+        "bordure": "縁取り",
+        "chequy": "市松",
+        "sunburst": "日輪光"
+      },
+      "emblems": {
+        "none": "None",
+        "sun": "Sun",
+        "moon": "Moon",
+        "star": "Star",
+        "crown": "王冠",
+        "swords": "交差剣",
+        "tower": "塔",
+        "skull": "髑髏",
+        "tree": "Tree",
+        "flame": "炎",
+        "rose": "Rose",
+        "anchor": "錨",
+        "eye": "Eye",
+        "hammer": "槌",
+        "wings": "翼",
+        "antlers": "角"
+      },
+      "finials": {
+        "spear": "槍",
+        "sunDisc": "Sun Disc",
+        "crescent": "三日月",
+        "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "グライダーの翼布",
+      "subtitle": "リフトの羽根グライダーはこの色で広がります。",
+      "previewLabel": "グライダーのプレビュー",
+      "itemHint": "右クリックメニューの「グライダーをカスタマイズ」で翼布を変更できます。",
+      "sections": {
+        "shape": "翼の形",
+        "field": "翼布の色",
+        "frame": "骨組み"
+      },
+      "shapes": {
+        "delta": "デルタ翼",
+        "diamond": "ひし形の凧",
+        "swallowtail": "燕尾翼",
+        "batwing": "コウモリ翼",
+        "featherwing": "羽根の翼",
+        "crescent": "三日月翼"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "真鍮",
+        "silver": "銀",
+        "ebony": "黒檀",
+        "bone": "Bone"
+      }
     }
   },
   "gatherEvent": {

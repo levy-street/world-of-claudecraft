@@ -6605,6 +6605,8 @@ export const ko_KR: EnTranslations = {
     },
     "itemMenu": {
       "use": "사용",
+      "customizeHeraldry": "문장 꾸미기",
+      "customizeGlider": "글라이더 꾸미기",
       "equip": "장착",
       "disenchant": "마력 추출",
       "salvage": "분해",
@@ -7961,6 +7963,111 @@ export const ko_KR: EnTranslations = {
       "chosen": "주간 퀘스트 수락: {category}",
       "progress": "{label}: {count}/{required}",
       "done": "주간 퀘스트 완료: {category}"
+    },
+    "standardHeraldry": {
+      "title": "깃발 문장",
+      "subtitle": "꽂는 모든 군기가 이 색으로 휘날립니다.",
+      "previewLabel": "깃발 미리보기",
+      "applyButton": "적용",
+      "cancelButton": "취소",
+      "randomizeButton": "무작위",
+      "resetButton": "초기화",
+      "itemHint": "우클릭 메뉴에서 문장 꾸미기를 고르거나 꽂아 둔 자신의 군기를 우클릭하면 문장을 바꿀 수 있습니다.",
+      "sections": {
+        "shape": "모양",
+        "field": "바탕색",
+        "pattern": "분할",
+        "accent": "분할 색",
+        "emblem": "문양",
+        "emblemColor": "문양 색",
+        "finial": "깃대 장식"
+      },
+      "shapes": {
+        "swallowtail": "제비꼬리 깃발",
+        "banner": "늘어뜨린 깃발",
+        "pennon": "삼각 깃발",
+        "gonfalon": "톱니 늘어뜨린 깃발",
+        "shield": "방패형 깃발",
+        "flame": "불꽃 깃발"
+      },
+      "tinctures": {
+        "gold": "Gold",
+        "silver": "은색",
+        "crimson": "진홍",
+        "azure": "하늘색",
+        "verdant": "초록",
+        "sable": "칠흑",
+        "violet": "보라",
+        "ember": "잉걸불",
+        "tidewater": "물빛",
+        "rose": "Rose",
+        "bronze": "청동",
+        "frost": "서리"
+      },
+      "patterns": {
+        "plain": "단색",
+        "perPale": "세로 분할",
+        "perFess": "가로 분할",
+        "quarterly": "사분할",
+        "perBend": "대각 분할",
+        "chevron": "갈매기",
+        "saltire": "엑스자",
+        "cross": "십자",
+        "pale": "Pale",
+        "bordure": "테두리",
+        "chequy": "체크",
+        "sunburst": "햇살"
+      },
+      "emblems": {
+        "none": "None",
+        "sun": "Sun",
+        "moon": "Moon",
+        "star": "Star",
+        "crown": "왕관",
+        "swords": "교차한 검",
+        "tower": "탑",
+        "skull": "해골",
+        "tree": "Tree",
+        "flame": "불꽃",
+        "rose": "Rose",
+        "anchor": "닻",
+        "eye": "Eye",
+        "hammer": "망치",
+        "wings": "날개",
+        "antlers": "뿔"
+      },
+      "finials": {
+        "spear": "창",
+        "sunDisc": "Sun Disc",
+        "crescent": "초승달",
+        "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "글라이더 날개천",
+      "subtitle": "균열 깃털 글라이더가 이 색으로 펼쳐집니다.",
+      "previewLabel": "글라이더 미리보기",
+      "itemHint": "오른쪽 클릭 메뉴에서 글라이더 꾸미기를 선택해 날개천을 바꿉니다.",
+      "sections": {
+        "shape": "날개 모양",
+        "field": "날개천 색",
+        "frame": "골조"
+      },
+      "shapes": {
+        "delta": "델타 날개",
+        "diamond": "마름모 연",
+        "swallowtail": "제비꼬리 날개",
+        "batwing": "박쥐 날개",
+        "featherwing": "깃털 날개",
+        "crescent": "초승달 날개"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "황동",
+        "silver": "은",
+        "ebony": "흑단",
+        "bone": "Bone"
+      }
     }
   },
   "gatherEvent": {

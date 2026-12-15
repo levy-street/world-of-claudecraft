@@ -1278,6 +1278,131 @@
     cursor: default;
   }
 
+  /* ---------- standard-heraldry ---------- */
+  /* Heraldry window (hud/heraldry/: the standard's banner and the glider's
+     canopy): a preview column beside the option sections. Header and foot ride
+     the .ui-win-head / .ui-win-foot primitives. The root is a COLUMN flexbox
+     so the content can shrink to its max-height: only then does the sections
+     column scroll instead of the whole window running off the screen. */
+  #standard-heraldry-window {
+    flex-direction: column;
+    width: 720px;
+    max-width: calc(100vw - 20px);
+    /* The house tall-window clamp: the window sits at top 10vh (layout.css .window),
+       so 78 percent of the app height keeps its footer on screen at any UI scale. */
+    max-height: calc(var(--app-vh, 100vh) * 0.78 / var(--window-scale) - 24px);
+    --window-pad: var(--spacing-md);
+    overflow: hidden;
+  }
+  .std-heraldry {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .std-heraldry-header {
+    flex: 0 0 auto;
+    font-size: 16px;
+  }
+  .std-heraldry-subtitle {
+    margin: var(--spacing-sm) 0 var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+  .std-heraldry-body {
+    display: flex;
+    gap: var(--spacing-md);
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .std-heraldry-preview-col {
+    display: flex;
+    flex: 0 0 180px;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  .std-heraldry-preview {
+    width: 180px;
+    height: 240px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    background: radial-gradient(
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--color-accent) 14%, var(--panel-base)),
+      var(--panel-base)
+    );
+  }
+  .std-heraldry-tools {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+  .std-heraldry-tools .btn {
+    flex: 1;
+    min-height: 40px;
+  }
+  .std-heraldry-sections {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-y: auto;
+    padding-right: var(--spacing-xs);
+  }
+  .std-heraldry-section + .std-heraldry-section {
+    margin-top: var(--spacing-sm);
+  }
+  .std-heraldry-label {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .std-heraldry-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+  .std-heraldry-option {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    background: var(--panel-base);
+    cursor: var(--cursor-point);
+  }
+  .std-heraldry-option canvas {
+    width: 36px;
+    height: 36px;
+    pointer-events: none;
+  }
+  .std-heraldry-option:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+  .std-heraldry-option[aria-checked="true"] {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 16%, var(--panel-base));
+  }
+  .std-heraldry-actions {
+    flex: 0 0 auto;
+    margin-top: var(--spacing-md);
+    padding-inline: 0;
+  }
+  .std-heraldry-actions .btn {
+    flex: 1;
+    min-height: 40px;
+  }
+  @media (forced-colors: active) {
+    .std-heraldry-option[aria-checked="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
   /* ---------- harvest-preference ---------- */
   /* One framed picker across corpse, Field Kit and Professions entrances.
      The inner column must fill the flex window, not shrink to label width. */

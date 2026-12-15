@@ -6605,6 +6605,8 @@ export const en_XA: EnTranslations = {
     },
     "itemMenu": {
       "use": "[Úšé]",
+      "customizeHeraldry": "[Çúšţóɱížé Ĥéŕáļðŕý]",
+      "customizeGlider": "[Çúšţóɱížé Ĝļíðéŕ]",
       "equip": "[Éɋúíþ]",
       "disenchant": "[Ðíšéñçĥáñţ]",
       "salvage": "[Šáļʋáĝé]",
@@ -7961,6 +7963,111 @@ export const en_XA: EnTranslations = {
       "chosen": "[Ŵééķļý ɋúéšţ ţáķéñ: {category}]",
       "progress": "[{label}: {count}/{required}]",
       "done": "[Ŵééķļý ɋúéšţ çóɱþļéţé: {category}]"
+    },
+    "standardHeraldry": {
+      "title": "[Ɓáññéŕ Ĥéŕáļðŕý]",
+      "subtitle": "[Éʋéŕý šţáñðáŕð ýóú þļáñţ ƒļíéš ţĥéšé çóļóŕš.]",
+      "previewLabel": "[Ɓáññéŕ þŕéʋíéŵ]",
+      "applyButton": "[Áþþļý]",
+      "cancelButton": "[Çáñçéļ]",
+      "randomizeButton": "[Ŕáñðóɱížé]",
+      "resetButton": "[Ŕéšéţ]",
+      "itemHint": "[Çĥóóšé Çúšţóɱížé Ĥéŕáļðŕý ƒŕóɱ íţš ŕíĝĥţ-çļíçķ ɱéñú, óŕ ŕíĝĥţ-çļíçķ ýóúŕ þļáñţéð šţáñðáŕð, ţó çĥáñĝé íţš ĥéŕáļðŕý.]",
+      "sections": {
+        "shape": "[Šĥáþé]",
+        "field": "[Ƒíéļð]",
+        "pattern": "[Ðíʋíšíóñ]",
+        "accent": "[Ðíʋíšíóñ Çóļóŕ]",
+        "emblem": "[Éɱƀļéɱ]",
+        "emblemColor": "[Éɱƀļéɱ Çóļóŕ]",
+        "finial": "[Ƒíñíáļ]"
+      },
+      "shapes": {
+        "swallowtail": "[Šŵáļļóŵţáíļ]",
+        "banner": "[Ĥáñĝíñĝ Ɓáññéŕ]",
+        "pennon": "[Þéññóñ]",
+        "gonfalon": "[Ĝóñƒáļóñ]",
+        "shield": "[Šĥíéļð Ɓáññéŕ]",
+        "flame": "[Ƒļáɱé Þéññáñţ]"
+      },
+      "tinctures": {
+        "gold": "[Ĝóļð]",
+        "silver": "[Šíļʋéŕ]",
+        "crimson": "[Çŕíɱšóñ]",
+        "azure": "[Ážúŕé]",
+        "verdant": "[Ʋéŕðáñţ]",
+        "sable": "[Šáƀļé]",
+        "violet": "[Ʋíóļéţ]",
+        "ember": "[Éɱƀéŕ]",
+        "tidewater": "[Ţíðéŵáţéŕ]",
+        "rose": "[Ŕóšé]",
+        "bronze": "[Ɓŕóñžé]",
+        "frost": "[Ƒŕóšţ]"
+      },
+      "patterns": {
+        "plain": "[Þļáíñ]",
+        "perPale": "[Šþļíţ]",
+        "perFess": "[Ĥáļʋéð]",
+        "quarterly": "[Ɋúáŕţéŕéð]",
+        "perBend": "[Ðíáĝóñáļ]",
+        "chevron": "[Çĥéʋŕóñ]",
+        "saltire": "[Šáļţíŕé]",
+        "cross": "[Çŕóšš]",
+        "pale": "[Þáļé]",
+        "bordure": "[Ɓóŕðéŕ]",
+        "chequy": "[Çĥéçķéŕéð]",
+        "sunburst": "[Šúñƀúŕšţ]"
+      },
+      "emblems": {
+        "none": "[Ñóñé]",
+        "sun": "[Šúñ]",
+        "moon": "[Ɱóóñ]",
+        "star": "[Šţáŕ]",
+        "crown": "[Çŕóŵñ]",
+        "swords": "[Çŕóššéð Šŵóŕðš]",
+        "tower": "[Ţóŵéŕ]",
+        "skull": "[Šķúļļ]",
+        "tree": "[Ţŕéé]",
+        "flame": "[Ƒļáɱé]",
+        "rose": "[Ŕóšé]",
+        "anchor": "[Áñçĥóŕ]",
+        "eye": "[Éýé]",
+        "hammer": "[Ĥáɱɱéŕ]",
+        "wings": "[Ŵíñĝš]",
+        "antlers": "[Áñţļéŕš]"
+      },
+      "finials": {
+        "spear": "[Šþéáŕ]",
+        "sunDisc": "[Šúñ Ðíšç]",
+        "crescent": "[Çŕéšçéñţ]",
+        "orb": "[Óŕƀ]"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "[Ĝļíðéŕ Çáñóþý]",
+      "subtitle": "[Ýóúŕ Ŕíƒţ Ƒéáţĥéŕ Ĝļíðéŕ úñƒóļðš íñ ţĥéšé çóļóŕš.]",
+      "previewLabel": "[Ĝļíðéŕ þŕéʋíéŵ]",
+      "itemHint": "[Çĥóóšé Çúšţóɱížé Ĝļíðéŕ ƒŕóɱ íţš ŕíĝĥţ-çļíçķ ɱéñú ţó çĥáñĝé íţš çáñóþý.]",
+      "sections": {
+        "shape": "[Ŵíñĝ Šĥáþé]",
+        "field": "[Çáñóþý Çóļóŕ]",
+        "frame": "[Ƒŕáɱé]"
+      },
+      "shapes": {
+        "delta": "[Ðéļţá Ŵíñĝ]",
+        "diamond": "[Ðíáɱóñð Ķíţé]",
+        "swallowtail": "[Šŵáļļóŵţáíļ]",
+        "batwing": "[Ɓáţŵíñĝ]",
+        "featherwing": "[Ƒéáţĥéŕŵíñĝ]",
+        "crescent": "[Çŕéšçéñţ Ŵíñĝ]"
+      },
+      "frames": {
+        "wood": "[Ŵóóð]",
+        "brass": "[Ɓŕášš]",
+        "silver": "[Šíļʋéŕ]",
+        "ebony": "[Éƀóñý]",
+        "bone": "[Ɓóñé]"
+      }
     }
   },
   "gatherEvent": {

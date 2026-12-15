@@ -196,6 +196,15 @@ export const ENTITY_GATE_STAND_INS: readonly EntityGateStandIn[] = [
     standIn: 'the whole character, which keeps animating and drawing',
   },
   {
+    gate: 'gateSwapOnCompile',
+    file: 'src/render/renderer.ts',
+    // The gate is invoked from rift_glider.ts syncRiftGlider through the
+    // renderer's one RiftGliderHost; this is the host arm the scan sees.
+    callSite: 'gateSwapOnCompile: (root) => this.gateSwapOnCompile(root),',
+    hides: 'only the unfolded Rift Feather Glider (canopy and frame) over a gliding body',
+    standIn: 'the gliding character, which keeps falling slowly and drawing; its glide buff shows',
+  },
+  {
     gate: 'spiritCompileGate',
     file: 'src/render/ability_vfx/spirits.ts',
     callSite: 'if (this.compileGate && !puppet.compiled) {',

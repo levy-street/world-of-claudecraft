@@ -138,7 +138,7 @@ describe('one death hold per body, read by the pose, the mount and the wings', (
     // weapon, the look the audio and the presentation key on, and the transition FX, whose
     // lastMountKey record is what the next held frame presents
     expect(renderer).toContain(
-      "const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '');",
+      "const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '', false, gliding);",
     );
     expect(renderer).toContain('const mountLook = mountPresentationKey(mountKey, e.mountSkinId);');
     const transition = between(

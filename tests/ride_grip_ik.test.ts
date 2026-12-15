@@ -17,6 +17,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
+  applyBarGrip,
   applyRideGrip,
   newRideGripState,
   type RideArms,
@@ -199,6 +200,70 @@ describe('hands round the broom handle', () => {
     root.matrixWorldAutoUpdate = false;
     const rest = arms.left.upper.quaternion.clone();
     applyRideGrip(root, arms, GRIP, 1);
+    expect(arms.left.upper.quaternion.equals(rest)).toBe(true);
+  });
+});
+
+// The Rift Feather Glider's control bar (applyBarGrip): the same arm solve with the handle
+// running CROSSWISE between the hands, each fist on its own end of a bar held ahead of the
+// chest (the glider hangs two marker nodes there, rift_glider.ts).
+describe('hands on a glider control bar', () => {
+  function bar(root: THREE.Object3D) {
+    const left = new THREE.Object3D();
+    const right = new THREE.Object3D();
+    left.position.set(0.21, 1.42, 0.32);
+    right.position.set(-0.21, 1.42, 0.32);
+    root.add(left, right);
+    return { left, right };
+  }
+  function held(root: THREE.Object3D, arms: RideArms, k = 1) {
+    const ends = bar(root);
+    applyBarGrip(root, arms, ends.left, ends.right, k);
+    root.updateMatrixWorld(true);
+    return {
+      ends,
+      hands: [arms.left, arms.right].map((arm) => {
+        const slot = arm.slot as THREE.Object3D;
+        return {
+          pos: slot.getWorldPosition(v()),
+          axis: new THREE.Vector3(0, 1, 0).applyQuaternion(slot.getWorldQuaternion(q())),
+          wrist: arm.wrist.getWorldPosition(v()),
+        };
+      }),
+    };
+  }
+
+  it('closes each fist on its own end of the bar, the grip axis along the bar', () => {
+    const { root, arms } = rider();
+    const { ends, hands } = held(root, arms);
+    const want = [ends.left.getWorldPosition(v()), ends.right.getWorldPosition(v())];
+    for (let i = 0; i < 2; i++) {
+      expect(hands[i].pos.distanceTo(want[i])).toBeLessThan(0.01);
+      expect(Math.abs(hands[i].axis.x)).toBeGreaterThan(0.99);
+      // the forearm comes from the shoulder's side: the wrist sits behind the bar
+      expect(hands[i].wrist.z).toBeLessThan(want[i].z);
+    }
+  });
+
+  it('mirrors the two hands and keeps the answer whatever the clip did', () => {
+    const { root, arms } = rider();
+    const first = held(root, arms).hands;
+    expect(first[0].pos.x).toBeCloseTo(-first[1].pos.x, 3);
+    expect(first[0].pos.y).toBeCloseTo(first[1].pos.y, 3);
+    scramble(arms, 3);
+    const again = held(root, arms).hands;
+    for (let i = 0; i < 2; i++) expect(again[i].pos.distanceTo(first[i].pos)).toBeLessThan(0.01);
+  });
+
+  it('a zero blend moves nothing, and a frozen rig is left alone', () => {
+    const { root, arms } = rider();
+    const before = arms.left.wrist.getWorldPosition(v());
+    held(root, arms, 0);
+    expect(arms.left.wrist.getWorldPosition(v()).distanceTo(before)).toBeLessThan(1e-9);
+    root.matrixWorldAutoUpdate = false;
+    const rest = arms.left.upper.quaternion.clone();
+    const ends = bar(root);
+    applyBarGrip(root, arms, ends.left, ends.right, 1);
     expect(arms.left.upper.quaternion.equals(rest)).toBe(true);
   });
 });

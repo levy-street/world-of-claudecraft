@@ -41,4 +41,12 @@ export interface IWorldCosmetics {
   // and portraits present the chosen look, and persists per character through
   // the sim's own save. Explicit boolean, not a toggle, so it is idempotent.
   setHelmHidden(hidden: boolean): void;
+  // Dawn Battle Standard heraldry: the packed design (sim standard_heraldry.ts)
+  // this character's planted standard wears. The server validates it, saves it
+  // per character, and replants a standing standard in the new colors.
+  setStandardDesign(design: number): void;
+  // Rift Feather Glider canopy heraldry: the packed design (sim
+  // glider_heraldry.ts) drawn over this character while the glider is
+  // unfolded. The server validates it and saves it per character.
+  setGliderDesign(design: number): void;
 }

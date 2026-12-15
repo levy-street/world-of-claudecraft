@@ -298,6 +298,7 @@ import {
   type CharacterLodBands,
   characterLodBandsInto,
 } from './crowd_lod';
+import { buildDawnStandard } from './dawn_standard';
 import { buildDawnholdFeatures, type DawnholdFeaturesView } from './dawnhold_features';
 import { currentDayNightPhase, currentLunarPhase, dayNightPhaseOverride } from './day_night_clock';
 import {
@@ -782,6 +783,7 @@ import type { RevealGateCore } from './reveal_gate_core';
 import { type RickshawMountViewState, updateRollingMountLoop } from './rickshaw_mount';
 import { FOOT_RUN_SPEED, updateRiddenMountAudio } from './ridden_mount_audio';
 import { createRiderAnchor, syncRiderAnchor } from './rider_anchor';
+import { type RiftGliderHost, type RiftGliderVisual, syncRiftGlider } from './rift_glider';
 import { createRiftAwareGroundSampler } from './rift_ground_sample';
 import { buildRiftRankBadge } from './rift_rank';
 import { syncRigMatrixFreeze, unfreezeRigMatrices } from './rig_visibility_freeze';
@@ -1245,6 +1247,7 @@ export interface EntityView extends RickshawMountViewState, WorldQuestCarryViewS
   priestMarkersVisual: PriestMarkersVisual | null; // static Doctrine/Vigil/Effigy/Gloomtithe cues
   paladinAscensionVisual: PaladinAscensionVisual | null;
   paladinAvengingWrathVisual: PaladinAvengingWrathVisual | null;
+  riftGliderVisual: RiftGliderVisual | null; // Rift Feather Glider while gliding (rift_glider.ts)
   paladinOathChainVisual: PaladinOathChainVisual | null;
   paladinAegisVisual: PaladinAegisVisual | null;
   paladinSunVerdictVisual: PaladinSunVerdictVisual | null;
@@ -7941,19 +7944,18 @@ export class Renderer {
       e.kind === 'object' &&
       (e.templateId?.startsWith('bg_') || e.templateId === 'dawn_battle_standard')
     ) {
-      // Battleground flags/runes and Dawn Battle Standard: stateful (team color, carrier), so skip the
-      // object pool (the delve_ precedent) and build the dedicated body. No
-      // loot sparkle: the flag pennant / rune glow is the beacon.
+      // Battleground flags/runes and the Dawn Battle Standard (owner heraldry,
+      // dawn_standard.ts; no bg refs): stateful, so skip the object pool (the
+      // delve_ precedent). No loot sparkle: the pennant / rune glow is the beacon.
       objectPoolKey = null;
-      const template = e.templateId === 'dawn_battle_standard' ? 'bg_flag' : e.templateId;
-      const flagColor = e.templateId === 'dawn_battle_standard' ? (e.color ?? 0xffd700) : e.color;
-      const built = buildBattlegroundObject(template, flagColor, this.lowGfx);
+      const built =
+        e.templateId === 'dawn_battle_standard'
+          ? buildDawnStandard(e.standardDesign, this.lowGfx)
+          : buildBattlegroundObject(e.templateId, e.color, this.lowGfx);
       body = built.group;
       height = built.height;
       objectMesh = body;
-      if (e.templateId !== 'dawn_battle_standard') {
-        group.userData.bg = built.group.userData.bg;
-      }
+      group.userData.bg = built.group.userData.bg;
     } else if (e.kind === 'object') {
       // Pool MISS keeps its pool key (mirrors the character-visual pool's
       // "Pool MISS: build a fresh visual but KEEP its pool key" above): see
@@ -8092,6 +8094,7 @@ export class Renderer {
       priestMarkersVisual: null,
       paladinAscensionVisual: null,
       paladinAvengingWrathVisual: null,
+      riftGliderVisual: null,
       paladinOathChainVisual: null,
       paladinAegisVisual: null,
       paladinSunVerdictVisual: null,
@@ -8330,6 +8333,10 @@ export class Renderer {
     );
   }
 
+  private readonly riftGliderHost: RiftGliderHost = {
+    gateSwapOnCompile: (root) => this.gateSwapOnCompile(root),
+    lowGfx: () => this.lowGfx,
+  };
   // Sibling to gateViewOnCompile for a live material-variant swap on an
   // ALREADY-VISIBLE entity (a gear/weapon-skin prop just attached to a
   // character already on screen, see #2571 commit 2). Hiding the WHOLE
@@ -9461,6 +9468,7 @@ export class Renderer {
     v.mageBarrierVisual?.dispose();
     v.paladinAscensionVisual?.dispose();
     v.paladinAvengingWrathVisual?.dispose();
+    v.riftGliderVisual?.dispose();
     v.paladinOathChainVisual?.dispose();
     v.paladinAegisVisual?.dispose();
     v.paladinSunVerdictVisual?.dispose();
@@ -9712,6 +9720,7 @@ export class Renderer {
       let mageBarrierState: MageBarrierState | null = null;
       let sunVerdictAura: PaladinSunVerdictAuraSource | null = null;
       let hasPaladinWings = false;
+      let gliding = false;
       let oathChainSourceId: number | null = null;
       let characterEffects = 0;
       for (const a of e.auras) {
@@ -9739,6 +9748,7 @@ export class Renderer {
         mageBarrierState ??= mageBarrierStateForAura(a, this.mageBarrierStateScratch);
         sunVerdictAura = selectPaladinSunVerdictAura(sunVerdictAura, a, this.sim.playerId);
         if (isPaladinWingAura(a)) hasPaladinWings = true;
+        if (a.id === 'rift_feather_glider') gliding = true;
         if (isOathChainAura(a) && oathChainSourceId === null) oathChainSourceId = a.sourceId;
       }
       const requestedForm = requestedCharacterForm(formMask);
@@ -10108,6 +10118,7 @@ export class Renderer {
           dt,
           this.reducedMotion(),
         );
+        syncRiftGlider(v, e, gliding, this.riftGliderHost, this.activeVisual(v));
         const oathChainSourceEntity =
           oathChainSourceId === null ? undefined : sim.entities.get(oathChainSourceId);
         const oathChainSourceView =
@@ -10384,10 +10395,10 @@ export class Renderer {
       // drawn, and a peer's weapon rides their back the moment they start
       // swimming without any wire traffic. (This diff sits here, after the swim
       // latch, precisely so both halves are known in the same frame.)
-      // Mounting folds into the SAME overlay for the same reason (nobody rides
-      // with a sword in hand); it must stay the single writer of
+      // Mounting and gliding (hands on the bar) fold into the SAME overlay for
+      // the same reason (nobody rides with a sword in hand); it must stay the single writer of
       // `v.weaponStowed` (see weaponStowedOverlay's header).
-      const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '');
+      const stowed = weaponStowedOverlay(e.weaponStowed, swimming, mountKey !== '', false, gliding);
       if (stowed !== v.weaponStowed) {
         v.weaponStowed = stowed;
         v.visual.setWeaponStowed(stowed);

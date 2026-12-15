@@ -6605,6 +6605,8 @@ export const ru_RU: EnTranslations = {
     },
     "itemMenu": {
       "use": "Использовать",
+      "customizeHeraldry": "Настроить геральдику",
+      "customizeGlider": "Настроить планер",
       "equip": "Надеть",
       "disenchant": "Распылить",
       "salvage": "Разобрать",
@@ -7961,6 +7963,111 @@ export const ru_RU: EnTranslations = {
       "chosen": "Взято еженедельное задание: {category}",
       "progress": "{label}: {count}/{required}",
       "done": "Еженедельное задание выполнено: {category}"
+    },
+    "standardHeraldry": {
+      "title": "Геральдика знамени",
+      "subtitle": "Каждый установленный вами штандарт несёт эти цвета.",
+      "previewLabel": "Предпросмотр знамени",
+      "applyButton": "Применить",
+      "cancelButton": "Отмена",
+      "randomizeButton": "Случайно",
+      "resetButton": "Сбросить",
+      "itemHint": "Выберите «Настроить геральдику» в меню правой кнопки или щёлкните правой кнопкой по своему установленному штандарту, чтобы изменить его геральдику.",
+      "sections": {
+        "shape": "Форма",
+        "field": "Поле",
+        "pattern": "Деление",
+        "accent": "Цвет деления",
+        "emblem": "Эмблема",
+        "emblemColor": "Цвет эмблемы",
+        "finial": "Навершие"
+      },
+      "shapes": {
+        "swallowtail": "Ласточкин хвост",
+        "banner": "Хоругвь",
+        "pennon": "Вымпел",
+        "gonfalon": "Гонфалон",
+        "shield": "Щитовое знамя",
+        "flame": "Огненный вымпел"
+      },
+      "tinctures": {
+        "gold": "Gold",
+        "silver": "Серебро",
+        "crimson": "Багрянец",
+        "azure": "Лазурь",
+        "verdant": "Зелень",
+        "sable": "Чернь",
+        "violet": "Фиолетовый",
+        "ember": "Жар",
+        "tidewater": "Морская волна",
+        "rose": "Rose",
+        "bronze": "Бронза",
+        "frost": "Иней"
+      },
+      "patterns": {
+        "plain": "Без деления",
+        "perPale": "Рассечённое",
+        "perFess": "Пересечённое",
+        "quarterly": "Четверочастное",
+        "perBend": "Скошенное",
+        "chevron": "Стропило",
+        "saltire": "Андреевский крест",
+        "cross": "Крест",
+        "pale": "Pale",
+        "bordure": "Кайма",
+        "chequy": "Шахматное",
+        "sunburst": "Лучи"
+      },
+      "emblems": {
+        "none": "None",
+        "sun": "Sun",
+        "moon": "Moon",
+        "star": "Star",
+        "crown": "Корона",
+        "swords": "Скрещённые мечи",
+        "tower": "Башня",
+        "skull": "Череп",
+        "tree": "Tree",
+        "flame": "Пламя",
+        "rose": "Rose",
+        "anchor": "Якорь",
+        "eye": "Eye",
+        "hammer": "Молот",
+        "wings": "Крылья",
+        "antlers": "Рога"
+      },
+      "finials": {
+        "spear": "Копьё",
+        "sunDisc": "Sun Disc",
+        "crescent": "Полумесяц",
+        "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "Купол планера",
+      "subtitle": "Ваш Перьевой планер Разлома раскрывается в этих цветах.",
+      "previewLabel": "Предпросмотр планера",
+      "itemHint": "Выберите «Настроить планер» в контекстном меню, чтобы изменить купол.",
+      "sections": {
+        "shape": "Форма крыла",
+        "field": "Цвет купола",
+        "frame": "Каркас"
+      },
+      "shapes": {
+        "delta": "Дельтакрыло",
+        "diamond": "Ромбовидный змей",
+        "swallowtail": "Ласточкин хвост",
+        "batwing": "Крыло летучей мыши",
+        "featherwing": "Перистое крыло",
+        "crescent": "Крыло-полумесяц"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "Латунь",
+        "silver": "Серебро",
+        "ebony": "Эбен",
+        "bone": "Bone"
+      }
     }
   },
   "gatherEvent": {

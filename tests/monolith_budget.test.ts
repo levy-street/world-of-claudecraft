@@ -554,7 +554,10 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED to 17735 by the Dawn Battle Standard's bag-menu Customize row: the
+    // heraldry opener became a two-line arrow property (it defaults to the saved
+    // design), paying for the menu wiring with a line to spare. wc -l, exact count.
+    ceiling: 17735,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1318,7 +1321,13 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // LOWERED to 11408 by the Dawn Battle Standard heraldry: the gathering-goal save
+    // and load halves moved to gathering_goal_persist.ts, paying for the heraldry
+    // command and its sparse save. wc -l, exact count.
+    // LOWERED to 11406 by the Rift Feather Glider canopy: the weapon-stow, helm and
+    // both heraldries' save and load halves moved to cosmetic_preference_persist.ts,
+    // paying for setGliderDesign. wc -l, exact count.
+    ceiling: 11406,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

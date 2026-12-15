@@ -211,6 +211,9 @@ const baseEnTable = {
   // byte-identical to arenaQueueLeave's own 1v1 leave text so both paths give
   // a still-connected player the same "you left the queue" line.
   'log.arenaQueueAutoLeave1v1': 'You leave the Ashen Coliseum queue.',
+  // Rift Feather Glider use (src/sim/content/faction_rewards.ts
+  // useRiftFeatherGlider). Placeholder-free: EXACT matcher.
+  'log.riftGliderUnfold': 'You unfold the Rift Feather Glider.',
   // Mount collection pivot (src/sim/mounts.ts toggleMount, src/sim/items.ts
   // buyItem): the toggle with nothing owned, and the two stablemaster buy gates.
   // Placeholder-free, so they register in the EXACT matcher automatically.

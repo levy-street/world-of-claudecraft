@@ -6605,6 +6605,8 @@ export const pl_PL: EnTranslations = {
     },
     "itemMenu": {
       "use": "Użyj",
+      "customizeHeraldry": "Customize Heraldry",
+      "customizeGlider": "Customize Glider",
       "equip": "Załóż",
       "disenchant": "Rozbroić",
       "salvage": "Odzyskaj",
@@ -7961,6 +7963,111 @@ export const pl_PL: EnTranslations = {
       "chosen": "Tygodniowe zadanie wzięte: {category}",
       "progress": "{label}: {count}/{required}",
       "done": "Tygodniowe zadanie ukończone: {category}"
+    },
+    "standardHeraldry": {
+      "title": "Banner Heraldry",
+      "subtitle": "Every standard you plant flies these colors.",
+      "previewLabel": "Banner preview",
+      "applyButton": "Apply",
+      "cancelButton": "Cancel",
+      "randomizeButton": "Randomize",
+      "resetButton": "Reset",
+      "itemHint": "Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.",
+      "sections": {
+        "shape": "Shape",
+        "field": "Field",
+        "pattern": "Division",
+        "accent": "Division Color",
+        "emblem": "Emblem",
+        "emblemColor": "Emblem Color",
+        "finial": "Finial"
+      },
+      "shapes": {
+        "swallowtail": "Swallowtail",
+        "banner": "Hanging Banner",
+        "pennon": "Pennon",
+        "gonfalon": "Gonfalon",
+        "shield": "Shield Banner",
+        "flame": "Flame Pennant"
+      },
+      "tinctures": {
+        "gold": "Gold",
+        "silver": "Silver",
+        "crimson": "Crimson",
+        "azure": "Azure",
+        "verdant": "Verdant",
+        "sable": "Sable",
+        "violet": "Violet",
+        "ember": "Ember",
+        "tidewater": "Tidewater",
+        "rose": "Rose",
+        "bronze": "Bronze",
+        "frost": "Frost"
+      },
+      "patterns": {
+        "plain": "Plain",
+        "perPale": "Split",
+        "perFess": "Halved",
+        "quarterly": "Quartered",
+        "perBend": "Diagonal",
+        "chevron": "Chevron",
+        "saltire": "Saltire",
+        "cross": "Cross",
+        "pale": "Pale",
+        "bordure": "Border",
+        "chequy": "Checkered",
+        "sunburst": "Sunburst"
+      },
+      "emblems": {
+        "none": "None",
+        "sun": "Sun",
+        "moon": "Moon",
+        "star": "Star",
+        "crown": "Crown",
+        "swords": "Crossed Swords",
+        "tower": "Tower",
+        "skull": "Skull",
+        "tree": "Tree",
+        "flame": "Flame",
+        "rose": "Rose",
+        "anchor": "Anchor",
+        "eye": "Eye",
+        "hammer": "Hammer",
+        "wings": "Wings",
+        "antlers": "Antlers"
+      },
+      "finials": {
+        "spear": "Spear",
+        "sunDisc": "Sun Disc",
+        "crescent": "Crescent",
+        "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "Glider Canopy",
+      "subtitle": "Your Rift Feather Glider unfolds in these colors.",
+      "previewLabel": "Glider preview",
+      "itemHint": "Choose Customize Glider from its right-click menu to change its canopy.",
+      "sections": {
+        "shape": "Wing Shape",
+        "field": "Canopy Color",
+        "frame": "Frame"
+      },
+      "shapes": {
+        "delta": "Delta Wing",
+        "diamond": "Diamond Kite",
+        "swallowtail": "Swallowtail",
+        "batwing": "Batwing",
+        "featherwing": "Featherwing",
+        "crescent": "Crescent Wing"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "Brass",
+        "silver": "Silver",
+        "ebony": "Ebony",
+        "bone": "Bone"
+      }
     }
   },
   "gatherEvent": {

@@ -168,6 +168,10 @@ export interface BagItemActionMenuDeps {
   /** Open the shared source details/picker dialog. Optional until the HUD supplies
    *  the one root/focus-manager bridge; source mutation rows remain live without it. */
   openMaterialSources?: (options: MaterialSourcesDialogOptions) => void;
+  /** Open the heraldry window on the player's saved design: the Dawn Battle
+   *  Standard's banner (Customize Heraldry) or the Rift Feather Glider's canopy
+   *  (Customize Glider). Optional: absent, neither row is offered. */
+  openHeraldry?: (kind: 'standard' | 'glider') => void;
 }
 
 export class BagItemActionMenu {
@@ -216,8 +220,10 @@ export class BagItemActionMenu {
             runDestroy !== undefined,
           ).filter(
             (action) =>
-              this.deps.openMaterialSources !== undefined ||
-              (action.id !== 'viewSources' && action.id !== 'takeChosenQuantity'),
+              (this.deps.openMaterialSources !== undefined ||
+                (action.id !== 'viewSources' && action.id !== 'takeChosenQuantity')) &&
+              (this.deps.openHeraldry !== undefined ||
+                (action.id !== 'customizeHeraldry' && action.id !== 'customizeGlider')),
           )
         : vendorSellContextActions(vendorSellCount);
     const rows = actions.map((action) => ({
@@ -235,7 +241,10 @@ export class BagItemActionMenu {
       else if (id === 'sellAll' && vendorSellCount !== undefined) {
         runSellAll?.();
       } else if (id === 'destroy') runDestroy?.();
-      else if (id === 'disenchant') this.confirmDestroy('disenchant', itemId, target.index);
+      else if (id === 'customizeHeraldry' || id === 'customizeGlider') {
+        this.deps.ctxMenu.element().style.display = 'none';
+        this.deps.openHeraldry?.(id === 'customizeGlider' ? 'glider' : 'standard');
+      } else if (id === 'disenchant') this.confirmDestroy('disenchant', itemId, target.index);
       else if (id === 'salvage') this.confirmDestroy('salvage', itemId, target.index);
       else if (id === 'sunder') this.confirmDestroy('sunder', itemId, target.index);
       else if (id === 'applyEnchant') this.openEnchantPicker(itemId, x, y);

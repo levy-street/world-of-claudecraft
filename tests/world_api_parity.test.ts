@@ -249,6 +249,8 @@ export const IWORLD_MEMBERS = [
   { name: 'changeMountSkin', kind: 'method' },
   { name: 'toggleWeaponStow', kind: 'method' },
   { name: 'setHelmHidden', kind: 'method' },
+  { name: 'setStandardDesign', kind: 'method' },
+  { name: 'setGliderDesign', kind: 'method' },
   { name: 'unstuck', kind: 'method' },
   { name: 'releaseSpirit', kind: 'method' },
   { name: 'resurrectAtCorpse', kind: 'method' },
@@ -1031,9 +1033,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // The Dawn Battle Standard heraldry's setStandardDesign (method): 472/140/332.
+    // The Rift Feather Glider canopy's setGliderDesign (method): 473/140/333.
+    expect(IWORLD_MEMBERS.length).toBe(473);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(333);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1419,6 +1423,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'setActiveTitle',
       'setBuddyAutoloot',
       'setDungeonDifficulty',
+      'setGliderDesign',
       'setGuildPledgeSettings',
       'setHarvestPreference',
       'setHelmHidden',
@@ -1430,6 +1435,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'setPetAutoWaterJet',
       'setPetMode',
       'setSpec',
+      'setStandardDesign',
       'setStopAutoAttackOnTargetSwitch',
       'setTownFocus',
       'setWeeklyLootSpec',
@@ -1928,6 +1934,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'setActiveTitle',
       'setBuddyAutoloot',
       'setDungeonDifficulty',
+      'setGliderDesign',
       'setGuildPledgeSettings',
       'setHarvestPreference',
       'setHelmHidden',
@@ -1939,6 +1946,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'setPetAutoWaterJet',
       'setPetMode',
       'setSpec',
+      'setStandardDesign',
       'setStopAutoAttackOnTargetSwitch',
       'setTownFocus',
       'setWeeklyLootSpec',
@@ -2220,6 +2228,8 @@ const FACET_COSMETICS = [
   'changeMountSkin',
   'toggleWeaponStow',
   'setHelmHidden',
+  'setStandardDesign',
+  'setGliderDesign',
 ] as const satisfies readonly (keyof IWorldCosmetics)[];
 type _ExhaustCosmetics = AssertNever<
   Exclude<keyof IWorldCosmetics, (typeof FACET_COSMETICS)[number]>
@@ -2886,9 +2896,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // the dungeon objectives tracker's dungeonRun (one data member); the tavern
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
-    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), the
+    // standard's setStandardDesign and the glider's setGliderDesign.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(473);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(473);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

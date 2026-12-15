@@ -3,10 +3,11 @@
 
 import { DUNGEON_X_THRESHOLD, isArenaPos, isDelvePos, isRiftPos, MOBS } from '../data';
 import { displacePlayer } from '../displacement';
-import { createGroundObject, createMob } from '../entity';
+import { createMob } from '../entity';
 import type { FactionId } from '../factions';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
+import { createDawnStandard, standardDesignFor } from '../standard_heraldry';
 import {
   ALLIED_HEARTHSTONE_CAST_ID,
   dist2d,
@@ -191,7 +192,7 @@ export function useRiftFeatherGlider(ctx: SimContext, p: Entity, meta: PlayerMet
   p.cooldowns.set('rift_feather_glider', 120);
   ctx.emit({
     type: 'log',
-    text: 'You unfold the Rift Feather Glider and glide forward.',
+    text: 'You unfold the Rift Feather Glider.',
     color: '#4a7a9a',
     pid: meta.entityId,
   });
@@ -271,16 +272,9 @@ export function useDawnBattleStandard(ctx: SimContext, p: Entity, meta: PlayerMe
     }
   }
 
+  // 5 minutes, wearing the player's chosen heraldry (standard_heraldry.ts).
   const standardPos = ctx.groundPos(p.pos.x, p.pos.z);
-  const standard = createGroundObject(ctx.nextId++, '', 'Dawn Battle Standard', standardPos);
-  standard.templateId = 'dawn_battle_standard';
-  standard.objectItemId = null;
-  standard.lootable = false;
-  standard.respawnTimer = Infinity;
-  standard.hardDespawnTimer = 300; // 5 minutes duration
-  standard.color = 0xffd700; // Consecrated Dawn gold
-  standard.tappedById = meta.entityId;
-  ctx.addEntity(standard);
+  ctx.addEntity(createDawnStandard(ctx, p, standardPos, standardDesignFor(p), 300));
 
   meta.dawnStandardReadyAt = ctx.time + 300; // 5 min cooldown
   p.cooldowns.set('dawn_battle_standard', 300);
